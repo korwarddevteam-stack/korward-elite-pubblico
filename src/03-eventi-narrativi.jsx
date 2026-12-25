@@ -476,6 +476,10 @@ function volonta769(p){try{if(!p)return null;const now=absW154(p);let b=null;
   note.forEach(n=>{if(n&&n.k==="decisione"&&n.s&&n.w)metti(n.v,((n.s-1)*38)+n.w,"procuratore");});
   const m=p.impMem||{};for(const id in IMP_VOL769){const o=m[id];if(o&&o.c!=null&&o.c>=0&&IMP_VOL769[id][o.c])metti(IMP_VOL769[id][o.c],o.a,id);}
   const d=p.dich769;if(d&&d.v&&d.a)metti(d.v,d.a,d.f||"dichiarazione");
+  /* [giro 2387 · PO-2614] la firma «a vita» non scade dopo dodici settimane come una frase detta in confidenza: vale finche' resti in quel
+     club e non dici il contrario (altra volonta' piu' recente, o lista trasferimenti). Rosso __CPM_NO_G2387 */
+  const vt=(typeof window!=="undefined"&&window.__CPM_NO_G2387)?null:p.vita2384;
+  if(vt&&vt.id&&p.club&&vt.id===p.club.id&&!p.transferListed){const va=vt.a||(((vt.s||1)-1)*38)+1;if(!b||b.a<=va||b.v==="restare")return{v:"restare",a:va,f:"vita"};}
   if(!b||now-b.a>FIN769)return null;return b;}catch(_e){return null;}}
 /* la ragione per cui un procuratore forza: il contratto scade, sei sottopagato, sei in lista, o gli hai chiesto tu di farti contare */
 function anni769(p){const c=(p&&p.contract)||{};if(c.expiresAtSeason!=null)return c.expiresAtSeason-((p.season)||1);return c.years!=null?+c.years:9;}
@@ -491,6 +495,21 @@ function spinta769(p){try{const v=volonta769(p);
   const wage=(p.contract&&+p.contract.wage)||0;
   return typeof _sottopagato378==="function"&&_sottopagato378(+p.value||0,wage);}catch(_e){return false;}}
 const restare769=(p)=>{const v=volonta769(p);return !!(v&&v.v==="restare");};
+/* [giro 2501 · PO-2728] «GIOCHI POCO: RESTI O VAI?» UNA VOLTA SOLA. La stessa domanda aveva tre voci che non si parlavano: il procuratore che
+   si fa avanti dopo due stagioni in panchina (giro 2385), il momento «Giocare, a Ogni Costo» e l'impulso del prestito d'inverno. Le prime due
+   potevano uscire nella stessa settimana. Ora chi arriva dopo aspetta dodici settimane (FIN769, quanto vale una parola data), e il procuratore
+   non richiama chi gli ha detto che resta, o ha firmato a vita. `chi` = chi vuole parlare adesso: "agente" | "momento" | "impulso" | "carta".
+   `minuti2501` {a,r}: campo opzionale. Rosso window.__CPM_NO_G2501. */
+function domandaMinuti2501(p,chi,sett){try{
+  if((typeof window!=="undefined"&&window.__CPM_NO_G2501)||!p)return false;
+  const now=absW154(p),S=p.season||1,N=sett||FIN769,vicina=a=>!!a&&now-a<N;
+  const q=p.panchina2385,ci=p.agentCheckin;
+  if(chi!=="agente"&&((ci&&ci.due&&ci.tema==="panchina")||(q&&(q.a?vicina(q.a):q.s===S))))return true;
+  if(chi!=="momento"&&vicina(p.minuti2501&&p.minuti2501.a))return true;
+  if(chi!=="impulso"&&vicina(((p.impMem||{}).wi_prestito_inverno||{}).a))return true;
+  return(chi==="momento"||chi==="impulso")&&typeof vuoleRestare2387==="function"&&vuoleRestare2387(p);
+}catch(_e){return false;}}
+if(typeof window!=="undefined")window.domandaMinuti2501=domandaMinuti2501;
 /* la sosta per le nazionali e' una settimana di sosta vera, non una settimana qualunque senza partita */
 const sosta769=(p)=>{try{const S=(typeof SOSTE723!=="undefined")?SOSTE723:[9,19,28,35];return S.indexOf(p.week||1)>=0;}catch(_e){return false;}};
 /* il compleanno e' quello della carriera (stessa formula dell'evento di vita vita_compleanno) */
@@ -782,7 +801,7 @@ const WEEKLY_IMPULSES=[
     {txt:"💪 Prendo le responsabilità — sono pronto",ef:{coachTrust:10,morale:6,fatigue:5,form:4}},
     {txt:"😐 Faccio il mio — nient'altro",ef:{coachTrust:2,morale:2}},
   ]},
-  {id:"wi_prestito_inverno",cat:"opportunità",cond:p=>{/* [7.31.1 collaudo PO «l'opportunità non ha senso!»] il prestito in categoria inferiore ha senso SOLO per un giovane che NON gioca: mai per un titolare affermato (usciva a un 77 OVR da 117 gol in carriera) */const r=(typeof calcSquadRole==="function")?calcSquadRole(p):(p.squadRole||"rotazione");return(r==="riserva"||r==="primavera")&&(p.age||24)<=25&&(p.matches||0)<Math.max(3,Math.floor((p.week||1)/3))&&(no377()||(_pro154(p)&&!p.loan&&_mktOk(p)&&(p.week||1)>=13&&(p.week||1)<=21));}/* [giro 377] «inverno»: esce prima/durante il mercato di gennaio (settimane 13-21), mai in Primavera (il mercato del ragazzo lo decide il merito, giro 323), mai a chi e' gia' in prestito */,get txt(){return no377()?"Un club di una categoria inferiore ti vuole in prestito per giocare con continuità. Il club lascia a te la scelta.":"Un club meno blasonato ti vuole in prestito nel mercato di gennaio, per giocare con continuità. Il club lascia a te la scelta.";},get choices(){return no377()?[
+  {id:"wi_prestito_inverno",cat:"opportunità",cond:p=>{if(domandaMinuti2501(p,"impulso"))return false;/* [giro 2501] *//* [7.31.1 collaudo PO «l'opportunità non ha senso!»] il prestito in categoria inferiore ha senso SOLO per un giovane che NON gioca: mai per un titolare affermato (usciva a un 77 OVR da 117 gol in carriera) */const r=(typeof calcSquadRole==="function")?calcSquadRole(p):(p.squadRole||"rotazione");return(r==="riserva"||r==="primavera")&&(p.age||24)<=25&&(p.matches||0)<Math.max(3,Math.floor((p.week||1)/3))&&(no377()||(_pro154(p)&&!p.loan&&_mktOk(p)&&(p.week||1)>=13&&(p.week||1)<=21));}/* [giro 377] «inverno»: esce prima/durante il mercato di gennaio (settimane 13-21), mai in Primavera (il mercato del ragazzo lo decide il merito, giro 323), mai a chi e' gia' in prestito */,get txt(){return no377()?"Un club di una categoria inferiore ti vuole in prestito per giocare con continuità. Il club lascia a te la scelta.":"Un club meno blasonato ti vuole in prestito nel mercato di gennaio, per giocare con continuità. Il club lascia a te la scelta.";},get choices(){return no377()?[
     {txt:"✅ Vado — ho bisogno di giocare",ef:{form:8,morale:9,coachTrust:-5,value:0.06}},
     {txt:"❌ Resto e mi batto qui",ef:{coachTrust:5,morale:4,fatigue:5}}]:[
     {txt:"✅ Vado — ho bisogno di giocare",ef:{morale:6,coachTrust:-5}},/* [giro 377] prima dava +8 di forma e +9 di morale e nessun prestito: ora la forma te la dara' il campo, e l'offerta di prestito arriva davvero nella finestra (attesa377) */
@@ -1182,10 +1201,10 @@ const SEGUITI_2393=[
   _s93(2395,"wi_s93_rivale_no","sm_rival_tension",1,3,10,1,"{compagno} si fermava a lavorare e tu eri andato via con un sorriso. Oggi il mister ha lodato lui, davanti a tutti.",[
     {txt:"🏋️ Da domani resto anch'io",ef:{form:3,fatigue:5},bond:2},
     {txt:"👏 Applaudo: se l'è meritato",ef:{chem:3,morale:-1},bond:3}]),
-  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
+  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
     {txt:"💪 «E non è finita»",ef:{form:2,chem:2},bond:4},
     {txt:"🤝 «L'abbiamo cambiata tutti»",ef:{chem:4},bond:4}],p=>_punti2395(p)!=null&&_punti2395(p)>=0.5),
-  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
+  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
     {txt:"😔 «È vero. Ripartiamo da me»",ef:{coachTrust:2,morale:-2},bond:3},
     {txt:"😤 «Non dipende solo da me»",ef:{chem:-3},bond:-3}],p=>_punti2395(p)!=null&&_punti2395(p)<=0.34),
   _s93(2395,"wi_s93_sistema","sm_bad_result",1,2,8,1,"Dopo la sconfitta avevi dato la colpa al sistema di gioco. La frase è arrivata al mister, e {compagno} giura di non averla detta a nessuno.",[
@@ -1296,6 +1315,130 @@ function settimana2456(p){try{if(!_g2456()||!p||(p.proStatus||"u18")!=="pro"||p.
   return L[0];}catch(_e){return null;}}
 function segna2456(p){try{const f=settimana2456(p);if(!f)return null;const s=p.season||1,w=p.week||1,m=p.sett2456;if(m&&m.s===s&&m.w===w&&m.k===f.k)return null;
   return {s,w,k:f.k,v:[...(m&&m.s===s?m.v||[]:[]),f.k].slice(-45)};}catch(_e){return null;}}
+/* [giro 2457 · PO-2684] I MOMENTI DELLE SOSTE E DI FINE STAGIONE. Misurato su due carriere di tre stagioni: nelle soste (9, 19, 28, 35) e a
+   campionato finito (39) usciva un impulso qualunque del mazzo, lo stesso che poteva capitare in una settimana di gara. Ora in quelle
+   settimane la scelta (che c'era gia', una a settimana) e' di quella settimana e parla di fatti veri: classifica, gare, gol, voti, prossima
+   avversaria, partite in casa che restano. Nessuna finestra in piu', nessuna probabilita' cambiata: gli effetti stanno nella misura degli
+   altri impulsi. Un momento senza il suo fatto non esce. Rosso window.__CPM_NO_G2457. */
+const _no2457=()=>typeof window!=="undefined"&&!!window.__CPM_NO_G2457;
+function dati2457(p){try{if((p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const W=p.week||1,S=p.season||1,cal=(p.calendar||[]).filter(Boolean);
+  if(!cal.length||cal.some(m=>m.week===W))return null;/* sosta vera: nessuna gara questa settimana, ne' giocata ne' da giocare */
+  const lega=cal.filter(m=>!m.type).sort((a,b)=>a.week-b.week),resta=lega.filter(m=>!m.played),fatte=lega.filter(m=>m.played&&m.result);
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),i=st.findIndex(r=>r.id===(p.club&&p.club.id)),io=st[i];if(!io||!fatte.length)return null;
+  const mie=(p.matchHistory||[]).filter(m=>m&&m.season===S&&!m.national&&!m.injured&&!m.svincolato&&!m.squalificato&&typeof m.rating==="number"&&isFinite(m.rating)),ord=[...mie].sort((a,b)=>a.rating-b.rating);
+  const v=(m)=>m.rating.toFixed(1).replace(".",",");const pr=resta[0]||null,an=pr&&fatte.find(m=>m.opponentId===pr.opponentId)||null,u=fatte[fatte.length-1];
+  const casa=resta.filter(m=>m.isHome),gc=mie.filter(m=>(m.goals||0)>0&&fatte.some(c=>c.week===m.week&&c.isHome&&c.opponentName===m.opponent)).slice(-1)[0]||null;
+  return{W,n:fatte.length,resta:resta.length,posto:i+1,squadre:st.length,pos:_al2456(i+1)+" con "+_pl2456(io.pts||0,"punto","punti"),gol:p.goals||0,ass:p.assists||0,gare:p.matches||0,
+    peg:mie.length>=3?{v:v(ord[0]),n:ord[0].rating,o:ord[0].opponent}:null,mig:mie.length>=3?{v:v(ord[ord.length-1]),n:ord[ord.length-1].rating,o:ord[ord.length-1].opponent}:null,
+    pr,an:an?an.result.homeScore+"–"+an.result.awayScore:"",u:{o:u.opponentName,r:u.result.homeScore+"–"+u.result.awayScore},casa,gc:gc?gc.opponent:"",
+    prima:(p.history||[]).filter(h=>h&&!h.youthHalf323&&h.season===S-1).slice(-1)[0]||null};}catch(_e){return null;}}
+const _conto2457=(d)=>_pl2456(d.gare,"partita","partite")+", "+_gol2456(d.gol)+(d.ass?", "+_pl2456(d.ass,"assist","assist"):"");
+const MOMENTI_2457=[
+  /* settimana 9: la prima sosta */
+  ["campetto",9,"Tre giorni liberi. Torni al campetto dove hai cominciato e i ragazzini ti riconoscono.",d=>d.gol>0&&`Tre giorni liberi, i primi dopo ${_pl2456(d.n,"giornata","giornate")}. Torni al campetto dove hai cominciato: un ragazzino sa già che quest'anno sei a ${_gol2456(d.gol)} e vuole vedere dal vivo come tiri.`,[
+    {txt:"⚽ Gioco con loro finché fa buio",ef:{morale:5,popularity:3,fatigue:3}},{txt:"✍️ Due autografi e a riposare",ef:{popularity:2,fatigue:-4}}]],
+  ["pochi",9,"C'è la sosta, al campo siete in pochi. Il mister ne approfitta per parlare con chi è rimasto.",d=>`C'è la sosta, al campo siete in pochi. Il mister ne approfitta e si siede con chi è rimasto: «Siamo ${d.pos}. Quello che fate adesso decide come ripartiamo».`,[
+    {txt:"🏃 Chiedo una seduta in più",ef:{coachTrust:4,form:2,fatigue:5}},{txt:"🍝 Porto tutti a pranzo fuori",ef:{chem:4,morale:3}}]],
+  ["video",9,"Nella settimana senza partite lo staff video ti lascia le tue prime gare da rivedere.",d=>d.peg&&d.mig&&d.peg.o!==d.mig.o&&d.peg.n<6.2&&`Settimana senza partite: hai sul tavolo i video di questo inizio. In cima la gara con ${d.mig.o}, voto ${d.mig.v}. In fondo quella con ${d.peg.o}, voto ${d.peg.v}.`,[
+    {txt:"📽️ Comincio dalla peggiore",ef:{form:3,coachTrust:2,morale:-1}},{txt:"😌 Riguardo la migliore",ef:{morale:5}}]],
+  /* settimana 19: la sosta d'inverno */
+  ["frigo",19,"Sosta d'inverno, sei a casa. Sul frigo c'è un foglio scritto a mano con la tua stagione.",d=>`Sosta d'inverno, sei a casa. Sul frigo c'è un foglio scritto a mano con la tua stagione: ${_conto2457(d)}.${d.mig&&d.mig.n>=7?` Una riga è cerchiata: ${d.mig.o}, voto ${d.mig.v}.`:""}`,[
+    {txt:"📒 Aggiungo io l'obiettivo di primavera",ef:{morale:3,form:2}},{txt:"🍲 Lo lascio lì e mi siedo a tavola",ef:{morale:5,fatigue:-4}}]],
+  ["richiamo",19,"Sosta d'inverno. Il preparatore del club ti propone il richiamo atletico.",d=>d.gare>=5&&`Sosta d'inverno. Il preparatore del club ha il tuo foglio in mano: «Hai ${d.gare} partite nelle gambe e ne restano ${d.resta} di campionato. Decidi tu come arrivarci».`,[
+    {txt:"🏋️ Richiamo completo, da subito",ef:{form:4,coachTrust:2,fatigue:6}},{txt:"🛌 Prima stacco davvero",ef:{fatigue:-8,morale:3}}]],
+  ["parete",19,"Sosta d'inverno. Il capitano appende la classifica nello spogliatoio e vuole un impegno da ognuno.",d=>`Sosta d'inverno. Il capitano appende la classifica nello spogliatoio: siete ${d.pos}. Sotto lascia un pennarello: «Ognuno scriva dove vuole vederci a maggio».`,[
+    {txt:"✍️ Scrivo: più in alto di così",ef:{morale:3,chem:3},if:d=>d.posto>1},{txt:"🤐 Lo tengo per me",ef:{form:2,morale:2}}]],
+  /* settimana 28: la sosta di primavera */
+  ["andata",28,"Ultima curva della stagione. Il mister vi lascia scegliere come preparare la prossima gara.",d=>d.pr&&d.an&&`Sosta di primavera. Alla ripresa c'è ${d.pr.opponentName}, all'andata finì ${d.an}. Il video di quella partita è già pronto, il sole fuori anche.`,[
+    {txt:"📽️ Mi chiudo in sala video",ef:{form:3,coachTrust:3,fatigue:2}},{txt:"☀️ Due giorni lontano dal campo",ef:{fatigue:-6,morale:4}}]],
+  ["annoprima",28,"Sosta di primavera, tempo di conti: ripensi a com'era finita la stagione scorsa.",d=>d.prima&&d.prima.goals>0&&d.gol>0&&`Sosta di primavera, tempo di conti. L'anno scorso avevi chiuso a ${_gol2456(d.prima.goals)}, adesso sei a ${d.gol} e restano ${d.resta} giornate. Il preparatore ti guarda: «Che facciamo?»`,[
+    {txt:"🎯 Tiri in porta, tutti i giorni",ef:{form:4,fatigue:5}},{txt:"🧘 Con calma: i gol arrivano",ef:{morale:4,fatigue:-3}}]],
+  ["volata",28,"Sosta di primavera. A cena coi compagni si finisce sempre a parlare della classifica.",d=>`Sosta di primavera, cena con mezza squadra. Al dolce qualcuno tira fuori la classifica: siete ${d.pos}, mancano ${d.resta} giornate. Si girano tutti verso di te.`,[
+    {txt:"🔥 «Ce le giochiamo tutte»",ef:{chem:4,morale:3}},{txt:"🤫 «Una partita alla volta»",ef:{coachTrust:3,form:1}}]],
+  /* settimana 35: l'ultima sosta */
+  ["stadio",35,"Ultima sosta. Il custode ti apre lo stadio vuoto per un'ora.",d=>d.casa.length>0&&`Ultima sosta. Il custode ti apre lo stadio vuoto: «Qui si gioca ancora ${d.casa.length===1?"una volta":d.casa.length+" volte"} in campionato. L'ultima è con ${d.casa[d.casa.length-1].opponentName}».`,[
+    {txt:"⚽ Resto a calciare da solo",ef:{form:3,fatigue:3,morale:2}},{txt:"🪑 Mi siedo in tribuna e guardo",ef:{morale:5}}]],
+  ["lettera",35,"Ultima sosta. In portineria c'è una lettera scritta a mano, per te.",d=>d.gc&&`Ultima sosta. In portineria c'è una lettera scritta a mano: è di una bambina che era allo stadio il giorno del tuo gol con ${d.gc}. Ha disegnato l'esultanza.`,[
+    {txt:"💌 Le rispondo a mano",ef:{morale:5,popularity:3}},{txt:"🎟️ La invito all'ultima in casa",ef:{popularity:5,morale:3},if:d=>d.casa.length>0},{txt:"📌 La appendo nell'armadietto",ef:{morale:6}}]],
+  ["riunione",35,"Ultima sosta. Il mister vi riunisce a metà campo prima dello sprint finale.",d=>`Ultima sosta. Il mister vi riunisce a metà campo: «Siamo ${d.pos}. ${d.resta===1?"Resta una giornata":"Restano "+d.resta+" giornate"}, poi si tirano le somme». Chiede se qualcuno vuole dire qualcosa.`,[
+    {txt:"🗣️ Parlo io, due parole",ef:{chem:3,morale:3,popularity:1}},{txt:"👊 Annuisco e torno a correre",ef:{coachTrust:3,form:2,fatigue:3}}]],
+  /* settimana 39: a campionato finito */
+  ["armadietto",39,"Campionato finito. Svuoti l'armadietto, e in fondo c'è la maglia della tua partita migliore.",d=>d.mig&&`Campionato finito, si svuotano gli armadietti. ${_conto2457(d)[0].toUpperCase()+_conto2457(d).slice(1)}. In fondo c'è la maglia della partita con ${d.mig.o}, voto ${d.mig.v}: la tua migliore.`,[
+    {txt:"🎁 La regalo al magazziniere",ef:{chem:4,morale:3}},{txt:"🖼️ La porto a casa",ef:{morale:6}}]],
+  ["saluti",39,"Campionato finito. Il mister saluta uno per uno e a te fa una domanda sola.",d=>`Campionato finito: ${d.pos}. Il mister saluta uno per uno, e a te fa una domanda sola: «Che cosa ti porti via da quest'anno?»`,[
+    {txt:"📚 «Quello che ho sbagliato»",ef:{coachTrust:4,morale:1}},{txt:"😄 «Lo spogliatoio»",ef:{chem:4,morale:3}}]],
+  ["grigliata",39,"Campionato finito, grigliata di fine anno con tutta la squadra.",d=>`Campionato finito con ${d.u.r} contro ${d.u.o}. Alla grigliata di squadra nessuno parla più di calcio, tranne uno: tutti aspettano che tocchi a te il discorso.`,[
+    {txt:"🎤 Mi alzo e parlo",ef:{chem:5,morale:2}},{txt:"🏖️ Brindo e parto per il mare",ef:{fatigue:-6,morale:4}}]]
+].map(([k,w,txt,f,choices])=>({id:"wi_cal57_"+k,cal2457:w,cat:"scelta",txt,choices:choices.map(({if:_i,...c})=>c),cond:p=>{if(_no2457()||(p.week||1)!==w)return false;const d=dati2457(p);return !!d&&!!f(d)&&choices.every(c=>!c.if||c.if(d));},f2457:p=>{const d=dati2457(p);return (d&&f(d))||txt;}}));
+/* le settimane di Nazionale: chi e' convocato gioca durante la sosta, e il momento parla di quella convocazione */
+function datiN2457(p){try{if((p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const W=p.week||1,m=(p.calendar||[]).find(x=>x&&x.week===W&&x.type==="national"&&!x.played&&x.opponentName);if(!m)return null;
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),i=st.findIndex(r=>r.id===(p.club&&p.club.id)),io=st[i];
+  return{eta:p.age||18,av:artNaz1426(m.opponentName,"contro"),c:p.nationalCaps||0,g:p.nationalGoals||0,pos:io&&(io.played||0)>0?_al2456(i+1)+" con "+_pl2456(io.pts||0,"punto","punti"):""};}catch(_e){return null;}}
+const NAZ_2457=[
+  ["prima","Ritiro della Nazionale. Sul letto della tua camera c'è la maglia piegata.",d=>d.c===0&&`Ritiro della Nazionale, si gioca ${d.av}. Sul letto della tua camera c'è la maglia piegata: non l'hai ancora mai indossata in partita.`,[
+    {txt:"📸 La foto la mando a casa",ef:{morale:6}},{txt:"🧘 La guardo e spengo la luce",ef:{form:2,morale:3}}]],
+  ["saluto","Prima della Nazionale il mister del club ti ferma sulla porta.",d=>d.pos&&`Prima di partire per la Nazionale il mister ti ferma sulla porta: «Siamo ${d.pos}. Fai la tua partita, e torna con le gambe a posto».`,[
+    {txt:"🤝 «Torno pronto, mister»",ef:{coachTrust:4}},{txt:"😏 «Adesso penso alla Nazionale»",ef:{morale:4,coachTrust:-1}}]],
+  ["contagol","In ritiro con la Nazionale un compagno più giovane ti fa una domanda.",d=>d.eta>=27&&d.c>=3&&d.g>0&&`In ritiro con la Nazionale il più giovane del gruppo si siede accanto a te: «${_pl2456(d.c,"presenza","presenze")} e ${_gol2456(d.g)}. Come si fa la prima volta a non tremare?»`,[
+    {txt:"😄 «Si trema, poi si gioca»",ef:{morale:4,popularity:1}},{txt:"🎯 «Vieni, ti faccio vedere»",ef:{form:2,morale:3,fatigue:2}}]],
+  ["digiuno","In ritiro con la Nazionale il commissario tecnico ti prende da parte.",d=>d.c>=3&&d.g===0&&`In ritiro con la Nazionale il commissario tecnico ti prende da parte prima della gara ${d.av}: «${_pl2456(d.c,"presenza","presenze")} e il gol non è ancora arrivato. A me non serve quello, da te».`,[
+    {txt:"💪 «Mi basta esserci»",ef:{morale:5}},{txt:"🔥 «Arriva, vedrà»",ef:{form:3,fatigue:2}}]],
+  ["inno","La sera prima della Nazionale, in albergo.",d=>`Vigilia ${d.av}. In albergo qualcuno mette l'inno dal telefono e uno alla volta vi alzate tutti in piedi, in ciabatte.`,[
+    {txt:"🎶 Canto più forte di tutti",ef:{morale:5,popularity:1}},{txt:"📖 Poi torno a studiare gli avversari",ef:{form:3}}]],
+  ["cancello","Fuori dal ritiro della Nazionale c'è gente che aspetta.",d=>d.c>=1&&`Fuori dal ritiro della Nazionale c'è gente che aspetta sotto la pioggia. Hai ${_pl2456(d.c,"presenza","presenze")}, e qualcuno ha già la maglia col tuo nome.`,[
+    {txt:"✍️ Esco e firmo tutto",ef:{popularity:4,fatigue:2}},{txt:"👋 Saluto dal pullman",ef:{fatigue:-3,morale:2}}]]
+].map(([k,txt,f,choices])=>({id:"wi_cal57_n_"+k,cal2457:"naz",cat:"scelta",txt,choices,cond:p=>{if(_no2457())return false;const d=datiN2457(p);if(!d||!f(d))return false;const o=((p.impMem||{})["wi_cal57_n_"+k]);return !o||(p.season||1)-(o.s||0)>=2;},f2457:p=>{const d=datiN2457(p);return (d&&f(d))||txt;}}));/* lo stesso momento non torna prima di due stagioni: altrimenti c'e' il mazzo di sempre */
+/* [giro 2458 · PO-2685] LE ULTIME TRE GIORNATE (settimane 36-38). Misurato: la scelta era quella di sempre anche con lo scudetto o la salvezza in ballo.
+   Che cosa c'e' in ballo lo dice la matematica che gia' ferma la corsa (`inLizza1102`/`verdettoDeciso`, src/08), mai una soglia nuova.
+   Stesse regole del giro 2457: stessa finestra, una scelta a settimana, un momento non torna prima di due stagioni. Rosso window.__CPM_NO_G2458. */
+function finale2458(p){try{if((typeof window!=="undefined"&&window.__CPM_NO_G2458)||(p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const W=p.week||1;if(W<36||W>38)return null;
+  const lega=(p.calendar||[]).filter(m=>m&&!m.type),lg=lega.find(m=>m.week===W&&!m.played);if(!lg)return null;const R=lega.filter(m=>!m.played).length;if(R<1||R>4)return null;
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),n=st.length,mp=st.findIndex(r=>r.id===(p.club&&p.club.id)),io=st[mp];if(!io||n<8||!(io.played>0))return null;
+  const v=verdettoDeciso(p,st,W)||{},z=inLizza1102(p,st,mp,W);if(z==="errore")return null;const nome=(r)=>r?(r.n||r.name||""):"",my=io.pts||0;
+  const altra=mp===0?st[1]:st[0],lontano=(z==="titolo"&&mp>0&&(st[0].pts||0)-my>2*R)||(z==="salvezza"&&mp<n-3&&my-(st[n-3].pts||0)>2*R);/* aperto solo sulla carta: ne' corsa ne' classifica ferma */
+  const k=v.titoloVinto?"campioni":v.retroCerta?"giu":lontano?"carta":z||"fermo";
+  return{k,R,mp,resta:R===1?"resta una giornata":"restano "+R+" giornate",av:lg.opponentName,casa:!!lg.isHome,pos:_al2456(mp+1)+" con "+_pl2456(my,"punto","punti"),
+    capo:nome(altra),stacco:Math.abs((altra&&altra.pts||0)-my),sotto:mp>=n-3,salv:mp>=n-3?(st[n-4].pts||0)-my:my-(st[n-3].pts||0),
+    gol:p.goals||0,ass:p.assists||0,gare:p.matches||0,prima:(p.history||[]).filter(h=>h&&!h.youthHalf323&&h.season===(p.season||1)-1).slice(-1)[0]||null};}catch(_e){return null;}}
+const _pt2458=(n)=>_pl2456(n,"punto","punti"),_M2458=(x)=>x.charAt(0).toUpperCase()+x.slice(1);
+const FINALE_2458=[
+  ["primi","Siete primi, e nello spogliatoio c'è una parola che nessuno vuole dire.",d=>d.k==="titolo"&&d.mp===0&&`Siete primi, ${d.stacco?_pt2458(d.stacco)+" sopra "+d.capo:"a pari punti con "+d.capo}, e ${d.resta}. Nello spogliatoio c'è una parola che nessuno vuole dire per primo.`,[
+    {txt:"🤫 «Non la dico nemmeno io»",ef:{coachTrust:3,form:2}},{txt:"🏆 «Scudetto. Ecco, l'ho detta»",ef:{morale:4,chem:2,popularity:1}}]],
+  ["caccia","Chi vi sta davanti in classifica è ancora a portata.",d=>d.k==="titolo"&&d.mp>0&&`${d.capo} è davanti${d.stacco?" di "+_pt2458(d.stacco):" a pari punti"} e ${d.resta}. Il mister cancella la lavagna e ci scrive un nome solo: ${d.av}.`,[
+    {txt:"🔥 «Pensiamo a questa, poi guardiamo»",ef:{coachTrust:3,form:2}},{txt:"📻 «Ma la radio la tengo accesa»",ef:{morale:4,chem:2}}]],
+  ["bandiere","In città sono comparse le prime bandiere ai balconi.",d=>d.k==="titolo"&&d.mp<=2&&`In città sono comparse le prime bandiere ai balconi: ${d.mp===0?"siete primi":"il primo posto è a "+_pt2458(d.stacco)} e ${d.resta}. Al semaforo ti riconoscono.`,[
+    {txt:"✊ Abbasso il finestrino e saluto",ef:{popularity:3,morale:3}},{txt:"🎧 Musica, e dritto a casa",ef:{form:2,fatigue:-3}}]],
+  ["porta","Il capitano chiude la porta dello spogliatoio: oggi parlano solo i giocatori.",d=>d.k==="salvezza"&&`Il capitano chiude la porta dello spogliatoio: oggi parlano solo i giocatori. ${d.sotto?(d.salv?"La salvezza è a "+_pt2458(d.salv):"Siete a pari punti con la salvezza"):(d.salv?"La zona retrocessione è "+_pt2458(d.salv)+" sotto di voi":"Siete a pari punti con chi retrocede")}, e ${d.resta}.`,[
+    {txt:"🗣️ «Comincio da me: posso dare di più»",ef:{chem:4,coachTrust:2,morale:-1}},{txt:"💪 «Ce la facciamo, punto»",ef:{morale:4,chem:2}}]],
+  ["maglia","Il magazziniere piega la tua maglia più piano del solito.",d=>d.k==="salvezza"&&`Il magazziniere piega la tua maglia più piano del solito. Siete ${d.pos}, ${d.resta}: «Se si scende, qui qualcuno perde il posto».`,[
+    {txt:"🤝 «Non si scende»",ef:{morale:3,form:2}},{txt:"🏃 Resto a lavorare un'ora in più",ef:{form:3,coachTrust:2,fatigue:5}}]],
+  ["cancello","I tifosi aspettano la squadra al cancello. Nessuno grida.",d=>d.k==="salvezza"&&`I tifosi aspettano la squadra al cancello. Nessuno grida. Uno ti dice solo: «Con ${d.av} ci siamo tutti».`,[
+    {txt:"👕 Gli lascio la maglia d'allenamento",ef:{popularity:4,morale:2}},{txt:"👀 «Anche noi»",ef:{morale:3,form:1}}]],
+  ["promossi","La promozione è lì, e il presidente gira per il centro sportivo.",d=>d.k==="promozione"&&`La promozione è ancora lì: siete ${d.pos} e ${d.resta}. Il presidente gira per il centro sportivo facendo finta di niente.`,[
+    {txt:"😄 «Presidente, prepari la cena»",ef:{morale:4,popularity:1,chem:2}},{txt:"🎯 Torno a calciare in porta",ef:{form:3,fatigue:3}}]],
+  ["europa","L'Europa è ancora aperta, e qualcuno ha già guardato le trasferte possibili.",d=>d.k==="europa"&&`L'Europa è ancora aperta: siete ${d.pos} e ${d.resta}. In fondo al pullman qualcuno sta già guardando le trasferte dell'anno prossimo.`,[
+    {txt:"✈️ Mi siedo e guardo anch'io",ef:{chem:3,morale:3}},{txt:"📵 «Prima arriviamoci»",ef:{coachTrust:3,form:1}}]],
+  ["conti","Un compagno fa i conti della classifica sul tovagliolo della mensa.",d=>(d.k==="europa"||d.k==="promozione")&&`Un compagno fa i conti sul tovagliolo della mensa: ${d.resta}, voi siete ${d.pos}, e tutto passa dalla gara con ${d.av}.`,[
+    {txt:"🧮 Rifaccio i conti con lui",ef:{chem:4}},{txt:"🍝 «Mangia, che si fredda»",ef:{morale:4}}]],
+  ["campioni","Siete già campioni, e il campionato non è ancora finito.",d=>d.k==="campioni"&&`Siete già campioni e ${d.resta}. All'allenamento si ride, ma il mister fischia lo stesso: «Con ${d.av} voglio vedere la squadra che ha vinto».`,[
+    {txt:"🏆 Mi alleno come se mancasse tutto",ef:{coachTrust:4,form:2,fatigue:3}},{txt:"🥳 Mi godo la settimana",ef:{morale:6,fatigue:-3}}]],
+  ["giu","La matematica ha già deciso: si retrocede.",d=>d.k==="giu"&&`La matematica ha già deciso: si retrocede, e ${d.resta}. Nello spogliatoio nessuno accende la musica.`,[
+    {txt:"🧍 Ci metto la faccia coi tifosi",ef:{popularity:3,morale:-1,coachTrust:2}},{txt:"🤝 Mi siedo accanto a chi sta peggio",ef:{chem:5}}]],
+  ["fermo","La classifica ormai dice quello che doveva dire.",d=>d.k==="fermo"&&`Siete ${d.pos}: in campionato da qui non si vince e non si perde più niente, ma ${d.resta}. Il mister pensa a chi si è visto poco e ti chiede che ne dici.`,[
+    {txt:"🙋 «Io ci sono, sempre»",ef:{coachTrust:3,form:2,fatigue:3}},{txt:"🔄 «Se lo meritano anche loro»",ef:{chem:4,fatigue:-3}}]],
+  ["annoprima","Prima delle ultime partite dai un'occhiata ai tuoi numeri.",d=>d.prima&&d.prima.goals>0&&d.gol>0&&`${_M2458(d.resta)}. L'anno scorso avevi chiuso a ${_gol2456(d.prima.goals)}, adesso sei a ${d.gol}${d.gol>d.prima.goals?": hai già fatto meglio":d.gol===d.prima.goals?": siete pari, tu e te stesso":""}.`,[
+    {txt:"🎯 Ne voglio ancora",ef:{form:3,fatigue:3,morale:1}},{txt:"😌 I numeri li guardo a giugno",ef:{morale:4}}]],
+  ["ultima","È la settimana dell'ultima giornata.",d=>d.R===1&&d.gare>=5&&`Ultima giornata: ${d.av}, ${d.casa?"in casa":"in trasferta"}. Ci arrivi con ${_pl2456(d.gare,"partita","partite")} e ${_gol2456(d.gol)}.`,[
+    {txt:"📞 Chiamo a casa: «Venite tutti»",ef:{morale:5}},{txt:"🥾 Preparo la gara come le altre",ef:{form:3,coachTrust:2}}]]
+].map(([k,txt,f,choices])=>({id:"wi_cal58_"+k,cal2457:"fin",cat:"scelta",txt,choices,cond:p=>{const d=finale2458(p);if(!d||!f(d))return false;const o=((p.impMem||{})["wi_cal58_"+k]);return !o||(p.season||1)-(o.s||0)>=2;},f2457:p=>{const d=finale2458(p);return (d&&f(d))||txt;}}));
+MOMENTI_2457.concat(NAZ_2457,FINALE_2458).forEach(x=>WEEKLY_IMPULSES.push(x));
+/* il momento della settimana: fra quelli che hanno il loro fatto, il meno visto in carriera; la vecchia scelta della sosta resta nel giro */
+function momento2457(p){try{if(_no2457())return null;const seen=p.impulseSeen||{};let c=WEEKLY_IMPULSES.filter(im=>(im.cal2457||(im.id==="wi_sosta_nazionali"&&(p.proStatus||"u18")==="pro"&&(p.week||1)!==39&&!!dati2457(p)))&&im.cond(p));if(!c.some(im=>im.cal2457))return null;
+  {const x=c.filter(im=>im.cal2457==="fin"&&!/_(annoprima|ultima)$/.test(im.id));if(x.length)c=x;}/* prima quello che c'e' in ballo */const mn=Math.min(...c.map(im=>seen[im.id]||0)),q=c.filter(im=>(seen[im.id]||0)===mn);return q[Math.abs(hashStr((p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
+/* [giro 2457] un avviso corto non si ferma a meta' parola: prima le frasi intere che ci stanno, altrimenti l'ultima parola intera e i puntini */
+function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(_no2457())return s.slice(0,n);
+  let a="";for(const m of s.matchAll(/[.!?»]+(?=\s)/g)){const k=m.index+m[0].length;if(k<=n)a=s.slice(0,k);}
+  if(a.length>=Math.min(14,n*0.4))return a;const x=s.slice(0,n-1),i=x.lastIndexOf(" ");return x.slice(0,i>0?i:n-1).replace(/[\s,;:.–—-]+$/,"")+"…";}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
@@ -1324,7 +1467,7 @@ function dopoGara2397(p,g){try{if(!g||!g.club)return null;
   if(o&&o.r&&_mister2394(p)&&!_chiusa2397(p,"pr_2394")&&!g.persa&&+g.voto>=7&&!_giocate2397(p,o.a,m=>+m.rating>=7&&!(!m.won&&!m.drew)))
     return{tipo:"mister",frase:"“"+o.r+"”: me l'avevi detto "+_quando2393(o.d)+", e oggi l'ho visto."};
   return null;}catch(_e){return null;}}
-function vesti2393(im,p){try{if(!im||!im.seg)return{im,extra:{}};const o=impMem154(p,im.seg.da)||{},mio=SEGUITI_2393.indexOf(im)>=0;
+function vesti2393(im,p){try{if(im&&im.f2457)return{im:{...im,txt:im.f2457(p)},extra:{}};if(!im||!im.seg)return{im,extra:{}};const o=impMem154(p,im.seg.da)||{},mio=SEGUITI_2393.indexOf(im)>=0;
   const extra={};if(o.n){const tm=(p.teammates||[]).find(t=>t&&t.name===o.n);if(tm)extra.teammate={name:tm.name,icon:tm.icon,archetype:tm.archetype};}
   if(!_no2393(2396)&&!o.r&&o.c>=0){const og=WEEKLY_IMPULSES.find(x=>x.id===im.seg.da)||SPOGLIATOIO_MOMENTS.find(x=>x.id===im.seg.da);const c=og&&impScelte289(og.choices,p)[o.c];
     if(c&&c.txt)extra.ricorda={s:String(c.txt),q:_quando2393(absW154(p)-(o.a||0))};}
@@ -1692,7 +1835,7 @@ const CAREER_MOMENTS=[
      {txt:"🤝 «Mi dia solo una gara vera.»",ef:{coachTrust:5,morale:3},mem:"Chiedesti solo una chance vera dopo l'ultimatum. Onesto, diretto."},
    ]},
   {id:"cm_lotta_prestito_giocare",name:"Giocare, a Ogni Costo",phase:"lotta",tier:"raro",
-   trigger:(p)=>careerPhase(p)==="lotta"&&(p.age||18)<=25&&(p.season||1)>=2&&!p.loan/* [7.161.0 A2] mai proporre il prestito a chi è GIÀ in prestito */&&!!p.hasAgent/* «il procuratore chiama» */,
+   trigger:(p)=>careerPhase(p)==="lotta"&&(p.age||18)<=25&&(p.season||1)>=2&&!p.loan/* [7.161.0 A2] mai proporre il prestito a chi è GIÀ in prestito */&&!!p.hasAgent/* «il procuratore chiama» */&&!domandaMinuti2501(p,"momento")/* [giro 2501] */,
    prob:0.14,
    txt:"📞 Il procuratore chiama: «Una squadra di categoria inferiore ti vuole titolare da subito. Meno vetrina, ma giochi ogni settimana. Che fai?»",
    choices:[

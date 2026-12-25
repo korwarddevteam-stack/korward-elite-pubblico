@@ -113,13 +113,17 @@ for (let i = 0; i < 140 * STAG && stag < STAG; i++) {
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(60);
   const c = await snap();
   const th = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25));
+  /* [giro 2427] PROFILO=1: ogni passo anche il testo del Profilo (seguaci, post) e della pagina Club (notizie), poi di nuovo la Home */
+  /* [giro 2489] NOTIZIE=1: ogni passo le notizie della settimana del riquadro Notizie (generateLeagueNews, chiuso a fisarmonica: non e' nel testo a schermo) */
+  let nw = null; if (process.env.NOTIZIE) { try { nw = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return (typeof generateLeagueNews === 'function' && (p.proStatus || 'u18') === 'pro') ? generateLeagueNews(p).map(n => (n.e || '') + ' ' + n.txt) : []; }); } catch (e) {} }
+  let tp = null; if (process.env.PROFILO) { tp = {}; for (const tab of ['profile', 'club']) { try { await page.evaluate((t) => window.__CPM_CAREER.goTab(t), tab); await sleep(500); tp[tab] = await page.evaluate(() => document.body.innerText.split('\n').map(x => x.trim()).filter(x => x.length >= 25)); } catch (e) {} } try { await page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(300); } catch (e) {} }
   const ml = await page.evaluate(() => { const x = (window.__MLOG || []).slice(); if (window.__MLOG) window.__MLOG.length = 0; return x; });
   const lg = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const t = x => typeof x === 'string' ? x : (x && (x.t || x.txt || x.text || x.title)) || JSON.stringify(x); return { log: (p.log || []).slice(0, 15).map(t), diary: (p.diary || []).slice(-8).map(t), inbox: (p.inbox || p.messages || []).slice(-8).map(t) }; });
   /* [giro 1602] cosa tiene ferma la settimana: la fila delle finestre (testimone del giro 1130) e il confronto col procuratore */
   const fila = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const f = window.__CPM_FILA1130 || {};
     return { aperte: Object.keys(f).filter(k => f[k] === true).concat(f.ivCtx ? ["iv:" + f.ivCtx] : [], f.salta163 ? ["salta:" + f.salta163] : []), ci: p.agentCheckin || null, agente: !!p.hasAgent, wl: !!p.weekLived, scr: window.__CPM_CAREER.screen() }; });
   const toast = await page.evaluate(() => { const t = window.__CPM_TOAST1667 || []; window.__CPM_TOAST1667 = []; return t; }).catch(() => []);/* [giro 1667] avvisi andati a schermo, con la settimana in cui sono nati */
-  out.write(JSON.stringify({ r, a, b, c, ml, tb, th, clic, lg, fila, toast }) + '\n');
+  out.write(JSON.stringify({ r, a, b, c, ml, tb, th, clic, lg, fila, toast, tp, nw }) + '\n');
   /* [giro 1602] STOP="s:w": alla settimana chiesta foto e fine (per guardare la finestra che blocca) */
   if (process.env.STOP && c && `${c.fatti ? '' : ''}` === '' && await page.evaluate((st) => { const p = window.__CPM_CAREER.snapshot(); return `${p.season || 1}:${p.week || 1}` === st; }, process.env.STOP)) {
     await page.screenshot({ path: (process.env.OUT || '/tmp/x') + '.png' }); fs.writeFileSync((process.env.OUT || '/tmp/x') + '.save.json', JSON.stringify(await page.evaluate(() => window.__CPM_CAREER.snapshot()))); fs.writeFileSync((process.env.OUT || '/tmp/x') + '.txt', await page.evaluate(() => JSON.stringify({ iv: !!document.querySelector('[data-cpm="intervista231"]'), blk: window.__CPM_IVBLK231, fila: window.__CPM_FILA1130 }) + '\n' + document.body.innerText)); break; }
