@@ -2355,6 +2355,7 @@
     "testi-2238": "node testi-2235-2236.mjs 2238 && node testi-2235-2236.mjs 2238 --rosso",
     "scene-2253": "node scene-2253.mjs && node scene-2253.mjs --rosso",
     "contesta-2808": "node contesta-2808.mjs && CPM_ROSSO=1 node contesta-2808.mjs",
+    "lite-2809": "node lite-2809.mjs && CPM_ROSSO=1 node lite-2809.mjs",
     "gente-2580": "node gente-2580.mjs && CPM_ROSSO=1 node gente-2580.mjs",
     "staff-2576": "node staff-2576.mjs && CPM_ROSSO=1 node staff-2576.mjs",
     "prova-2579": "node prova-2579.mjs && CPM_ROSSO=1 node prova-2579.mjs",
