@@ -2949,6 +2949,15 @@ function contesta2808(p){try{if(!p||!p.club||(p.proStatus||"u18")!=="pro"||p.inj
   if(!((F.senza>=5&&F.perse>=3)||F.fila>=4)||!(F.zona||!F.ob||F.pos>F.ob-1))return null;const u=F.fatte[F.fatte.length-1];if(!u||F.W-(u.week||0)>2)return null;
   const R=(p.matchHistory||[]).filter(m=>m&&m.rating!=null&&!m.national).slice(-F.senza),voto=R.length?R.reduce((a,m)=>a+m.rating,0)/R.length:6;return {senza:F.senza,perse:F.perse,voto:Math.round(voto*10)/10};}catch(_e){return null;}}
 /* scendere piace alla gente e toglie un peso; tirare dritto tiene la testa sulla prossima gara, ma non piace alla gente (la fiducia del mister no: in una serie nera il suo tetto, giro 2099, se la rimangia) */
-const EFFETTI2808={contesta:[{popularity:3,morale:1},{popularity:-3,form:2}]};
+/* ══ [giro 2809 · PO-3036] LA LITE NELLO SPOGLIATOIO: quando. Il giorno dopo una sconfitta, due perse nelle ultime tre e uno spogliatoio gia' teso (intesa sotto 66), mai da
+   infortunato e mai se nelle ultime venti settimane una lite c'e' gia' stata negli avvisi della settimana (wi_compagno_lite, wi_tensione_spo: e' la stessa storia). I due nomi sono
+   compagni veri, scelti dal seme della settimana. La scelta entra nella memoria di wi_compagno_lite: i seguiti che gia' esistono (pace fatta, i due tavoli a pranzo) valgono anche qui. */
+function lite2809(p,rosa){try{if(!p||!p.club||p.injured||p.contractExpired||(p.teamChemistry==null?60:p.teamChemistry)>=66)return null;const F=stato2588(p);if(!F||F.W<5||F.W>35||!F.fila||F.dopo<2)return null;
+  const u=F.fatte[F.fatte.length-1];if(!u||F.W-(u.week||0)>1||F.fatte.slice(-3).filter(m=>!m.result.won&&!m.result.drew).length<2)return null;
+  for(const k of ["wi_compagno_lite","wi_tensione_spo"]){const m=(p.impMem||{})[k];if(m&&absW154(p)-(m.a||0)<20)return null;}
+  const R=(rosa||[]).filter(x=>x&&x.name&&x.name!==p.name&&!/^(POR|GK|PT)/i.test(x.role||"")).slice(0,16);if(R.length<4)return null;const h=Math.abs(hashStr("lite2809|"+(p.name||"")+"|"+F.S+"|"+F.W)),N=[];for(let i=0;N.length<4&&i<60;i++){const q=R[(h+i*(1+h%5))%R.length]||R[i%R.length];if(N.indexOf(q.name)<0)N.push(q.name);}
+  for(const q of R)if(N.length<4&&N.indexOf(q.name)<0)N.push(q.name);return {a:N[0],b:N[1],c:N[2],d:N[3],opp:u.opponentName||""};}catch(_e){return null;}}
+const EFFETTI2808={contesta:[{popularity:3,morale:1},{popularity:-3,form:2}],lite:[{teamChemistry:4,fatigue:3},{teamChemistry:-3,morale:3},{teamChemistry:-2}]};
 function applica2808(p,k,i,diario){const e=(EFFETTI2808[k]||[])[i];if(!e)return p;const q={...p};for(const n in e)q[n]=clamp((q[n]==null?50:q[n])+e[n],0,100);
-  if(diario)q.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:diario[0],headline:diario[1],body:diario[2],color:"#b45309"}]);return q;}
+  if(diario)q.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:diario[0],headline:diario[1],body:diario[2],color:"#b45309"}]);
+  if(k==='lite')q.impMem={...(p.impMem||{}),wi_compagno_lite:{c:[0,-1,1][i],s:p.season||1,w:p.week||1,a:absW154(p),...(typeof _clubK154==='function'?{k:_clubK154(p)}:{})}};return q;}
