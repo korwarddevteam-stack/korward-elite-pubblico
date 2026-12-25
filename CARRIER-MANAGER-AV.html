@@ -78105,7 +78105,20 @@ function _verti1884(av,re){const T=THREE,out=[],a=new T.Vector3(),v=new T.Vector
     for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3]||1;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);out.push(v.x,v.y,v.z);}
     /* [giro 2148] modello lontano (riserve): i vertici distano piu' di 5 cm, si campionano anche i triangoli */if(av.userData.rado2148&&g.index){const I=g.index,b0=out.length-ps.count*3;for(let i=0;i+2<I.count;i+=3){const p=[0,1,2].map(k=>b0+I.getX(i+k)*3);for(let a1=0;a1<=4;a1++)for(let b1=0;b1<=4-a1;b1++){const c1=4-a1-b1;for(let k=0;k<3;k++)out.push((out[p[0]+k]*a1+out[p[1]+k]*b1+out[p[2]+k]*c1)/4);}}}});return out;}
 /* la quota della coscia (pantaloncino compreso) in un punto della pianta: il punto piu' alto entro 3 cm, sfumato fino a 5 */
-function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
+/* [giro 2354 · PO-2581] LA COSCIA SI INTERROGA SENZA STRINGHE NE' RADICI INUTILI. Misurato sul percorso vero (sito, processore x2, tocco subito
+   su «Ingresso in campo»): dei 35 s del velo d'ingresso 6,3 s stavano nella quota della coscia qui sotto, chiamata per ogni vertice della mano
+   dei seduti in panchina (_maniSu1884 → _posaMano1882 → _pelleMano1882, fino a 4 giri per mano): per ogni punto 9 chiavi di testo, 9 ricerche
+   e una radice (Math.hypot) per ogni vertice della coscia nelle 9 celle, anche lontano. Ora le celle hanno una chiave numerica (stessa cella:
+   la si ricava dallo stesso Math.floor((x+a·c)/c)) e i vertici delle celle stanno in un vettore; in ogni cella i vertici stanno dall'alto in basso e ci si
+   ferma appena la quota del vertice e' sotto il massimo gia' trovato (il valore non la supera mai); la radice si calcola solo se il quadrato della
+   distanza e' sotto 0,0025 con un margine, e il confronto resta quello di prima su Math.hypot. Stessi vertici, stessi conti: quote e pose
+   identiche. Rosso __CPM_NO_G2354. Guardiano `npm run mani-2354`. */
+const _g2354=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2354);
+function _coscia2354(V){const c=0.05,K=new Map();for(let i=0;i<V.length;i+=3){const q=Math.floor(V[i]/c)*100000+Math.floor(V[i+2]/c);let a=K.get(q);if(!a)K.set(q,a=[]);a.push(V[i],V[i+1],V[i+2]);}
+  const F=new Map();for(const [q,a] of K){const o=[];for(let i=0;i<a.length;i+=3)o.push(i);o.sort((i,j)=>a[j+1]-a[i+1]);const A=new Float64Array(a.length);o.forEach((i,k)=>{A[k*3]=a[i];A[k*3+1]=a[i+1];A[k*3+2]=a[i+2];});F.set(q,A);}/* in ogni cella dall'alto in basso: il valore non supera la quota del vertice, quindi sotto il migliore gia' trovato ci si ferma */
+  return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++){const kx=Math.floor((x+a*c)/c)*100000;for(let b=-1;b<=1;b++){const A=F.get(kx+Math.floor((z+b*c)/c));if(!A)continue;
+    for(let j=0;j<A.length;j+=3){if(A[j+1]<y)break;const dx=A[j]-x,dz=A[j+2]-z;if(dx*dx+dz*dz>=0.0025000001)continue;const d=Math.hypot(dx,dz);if(d<0.05)y=Math.max(y,A[j+1]-(d>0.03?(d-0.03)*1.5:0));}}}return y;};}
+function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);if(_g2354())return _coscia2354(V);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
   /* [giro 2287] giu1884: quanto il telo rado del corpo lontano sta sopra la coscia (la piega fra due vertici) */return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y-(av.userData.giu1884||0);};}
 function _maniGiu1884(av){const S=av.userData.m1884;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
 /* w: 0 = la clip, 1 = le mani sulle cosce */
