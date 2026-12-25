@@ -255,6 +255,7 @@
     "abbraccio-raccordo-2688": "node abbraccio-raccordo-2688.mjs",
     "festa-2678": "node festa-2678.mjs && CPM_ROSSO=1 node festa-2678.mjs",
     "coro-2679": "node coro-2679.mjs && CPM_ROSSO=1 node coro-2679.mjs",
+    "spalle-2680": "node spalle-2680.mjs && CPM_ROSSO=1 node spalle-2680.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
