@@ -9301,7 +9301,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            sul posto invece di fare la curva, e la linea di porta e' un vincolo (sotto). Deterministico, nessun sorteggio. */
         const _tsm=(mesh._port850||mesh._g265)?1:Math.min(dt*(1.25+mesh._react*0.95),1);mesh._ctx+=(tx-mesh._ctx)*_tsm;mesh._ctz+=(tz-mesh._ctz)*_tsm;// bersaglio commesso smussato, con prontezza PER GIOCATORE · [7.850] il portatore non ha bersaglio commesso: e' sul pallone
         const cdx=mesh._ctx-mesh.position.x,cdz=mesh._ctz-mesh.position.z,cd=Math.hypot(cdx,cdz);
-        const _dn=cd>1e-3?1/cd:0,_ds=Math.min(cd*3,mesh._port850?(cd>3?13.0:mesh._vmax):mesh._vmax);/* [7.850] il portatore in ritardo di piu' di 3u scatta a 13 u/s */
+        const _dn=cd>1e-3?1/cd:0,_ds=Math.min(cd*3,mesh._port850?(cd>3?(mesh._um2747?9.6:13.0):mesh._vmax):mesh._vmax);/* [giro 2747 PO-2974, rosso __CPM_NO_G2747, guardiano marcatore-2747] IL DIFENSORE CHE CHIUDE CORRE COME UN UOMO: 13 u/s sono 49 km/h (caccia larga: 17 azioni su 46, sempre nella costruzione); per chi marca o va sul pallone vagante il tetto e' 9,6 u/s, 36 km/h. Il portatore resta a 13: deve stare sul pallone *//* [7.850] il portatore in ritardo di piu' di 3u scatta a 13 u/s */
         /* RAMPA D'ARRIVO CONTINUA invece della soglia secca. Con una deadzone netta la velocità-obiettivo
            saltava fra 0 e piena a ogni oscillazione attorno alla soglia: misurato, faceva triplicare gli strappi
            (jerk 9.9 → 40.9) e quasi raddoppiare gli arresti secchi. Ora la velocità sfuma dentro l'ultimo metro:
@@ -9336,7 +9336,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            lo strappo al 90° percentile arrivava a 35-40 u/s² (baseline 9.9), cioè un'accelerazione da cartone
            animato. Ora la variazione di velocità per frame è limitata da un'accelerazione massima PER GIOCATORE:
            lo strappo è vincolato per costruzione e chi è più pesante ci mette di più a lanciarsi e a fermarsi. */
-        const _amax=(5.3+mesh._acc*1.5)*(mesh._port850?2.5:1);/* [7.850] il portatore si lancia · 7.6-9.2 u/s²: un calciatore vero accelera 4-8 m/s², e il tetto è ciò che rende la partenza «pesante» invece che a scatto */
+        const _amax=(5.3+mesh._acc*1.5)*(mesh._port850?(mesh._um2747?1.6:2.5):1);/* [7.850] il portatore si lancia · 7.6-9.2 u/s²: un calciatore vero accelera 4-8 m/s², e il tetto è ciò che rende la partenza «pesante» invece che a scatto */
         const _dvx=_tvx-(mesh._vx||0),_dvz=_tvz-(mesh._vz||0),_dv=Math.hypot(_dvx,_dvz),_lim=_amax*dt;
         if(_dv>_lim&&_dv>1e-4){mesh._vx=(mesh._vx||0)+_dvx/_dv*_lim;mesh._vz=(mesh._vz||0)+_dvz/_dv*_lim;}
         else{mesh._vx=_tvx;mesh._vz=_tvz;}
@@ -15439,7 +15439,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             continue;}// FREEZE #2: off-ball fermi (ma rivolti alla palla) durante la fase di lettura
           if(pp.mesh._frz685){if(_CPM_TEST)pp.mesh._b798={x:pp.mesh._frz685.x,z:pp.mesh._frz685.z};pp.mesh._frz685=null;}/* [7.685.0] fuori dalla lettura la base del respiro si butta: tenerla vorrebbe dire far ripartire la prossima attesa da un punto vecchio */
           {const _q850=_pt31?{x:_pt31.x,y:_pt31.y,gk:false}:(_ci850===i||_ch850===i)?(P.allPlayers||[])[i]:(_mk143?{x:_mk143.x,y:_mk143.y,gk:false}:null);/* [giro 31] il portatore della scena difensiva sul suo punto *//* [giro 17 PO-123] il marcatore del motore va sul suo punto (_mk143), come il portatore */
-           if(_q850&&_q850.x!=null&&!_q850.gk){pp.mesh._port850=true;animOne(pp.mesh,G2X(clamp(+_q850.x,2,98)),G2Z(clamp(+_q850.y,2,98)),aDt,ak,bx,bz);}/* [7.850.0] il portatore: punto logico, niente offset */
+           if(_q850&&_q850.x!=null&&!_q850.gk){pp.mesh._port850=true;pp.mesh._um2747=!!_mk143&&!_pt31&&_ci850!==i&&_ch850!==i&&!(typeof window!=='undefined'&&window.__CPM_NO_G2747);animOne(pp.mesh,G2X(clamp(+_q850.x,2,98)),G2Z(clamp(+_q850.y,2,98)),aDt,ak,bx,bz);if(_CPM_TEST&&_mk143&&typeof window!=='undefined'){const _L=(window.__CPM_W2747=window.__CPM_W2747||[]),_v=Math.hypot(pp.mesh._vx||0,pp.mesh._vz||0),_u=_L[_L.length-1];if(_u&&_u.k===P.hlSitKey){_u.v=Math.max(_u.v,+_v.toFixed(2));_u.n++;_u.f=+Math.hypot(pp.mesh.position.x-G2X(_q850.x),pp.mesh.position.z-G2Z(_q850.y)).toFixed(2);}else _L.push({k:P.hlSitKey,v:+_v.toFixed(2),n:1,f:0});}/* [giro 2747, solo sonde] velocita' massima del marcatore e distanza finale dal suo punto */}/* [7.850.0] il portatore: punto logico, niente offset */
            else{pp.mesh._port850=false;const _r42=(pp.mesh._rea42&&pp.mesh._rea42.k===P.hlSitKey&&isResult&&!(typeof window!=='undefined'&&window.__CPM_NO_REAZ252))?pp.mesh._rea42:((_g804&&_g804.m===pp.mesh)?_g804:null);/* [giro 804] il difensore della deviazione del motore corre sulla linea del tiro *//* [PO-252/8 giro 42] reazione di movimento */
              if(_r42)_r42.hit=(_r42.hit|0)+1;
              {const _X0=_r42?_r42.x:G2X(clamp(t.x+(t.rx||0),2,98)),_Z0=_r42?_r42.z:G2Z(clamp(t.y+(t.ry||0),2,98)),_s28=_r42?null:_tgt2428(pp.mesh,i,_X0,_Z0);
@@ -16970,7 +16970,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                commesso in ritardo, freno per girarsi, sterzata limitata) camminava a ~2 u/s, allargava la curva di 2 u di lato e arrivava sul pallone
                solo a fine scena (2,4 s): per tutto l'esito il pallone restava solo sul prato. Ora durante l'avvicinamento ha la guida del portatore
                (_port850 del 7.850: niente bersaglio commesso, niente freno, scatto oltre 3 u): va dritto sul pallone come chi lo deve giocare. */
-            const _pv96=_pc415._port850,_on96=!(typeof window!=='undefined'&&window.__CPM_NO_G1496);if(_on96)_pc415._port850=true;
+            const _pv96=_pc415._port850,_on96=!(typeof window!=='undefined'&&window.__CPM_NO_G1496);if(_on96)_pc415._port850=true;_pc415._um2747=_on96&&!(typeof window!=='undefined'&&window.__CPM_NO_G2747);
             animOne(_pc415,ball.position.x,ball.position.z,aDt,ak,ball.position.x,ball.position.z);_pc415._port850=_pv96;
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1496)){try{const _W96=(window.__CPM_G1496=window.__CPM_G1496||{});const _kk=String(P.hlSitKey);
               const _d96=Math.hypot(ball.position.x-_pc415.position.x,ball.position.z-_pc415.position.z);const _e=(_W96[_kk]=_W96[_kk]||{d0:+_d96.toFixed(2),t:0,arr:0,dmin:99});
