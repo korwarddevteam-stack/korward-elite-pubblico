@@ -9751,9 +9751,9 @@ const getThisWeekMatchday=()=>{
   /* ═══ [giro 2794 · PO-3021] «IL FILO»: il montaggio delle quattro schede. I pezzi sono in src/17. */
   const _MESS2794=[[/rinnovo/,"Rinnovo"],[/squadra$/,"Senza squadra"],[/avvia la stagione/,"Prima avvia"],[/stagione finita/,"Fine stagione"],[/Nazionale/,"Nazionale"],[/convocato/,"Prima squadra"],[/chiave/,"Partita chiave"]];
   const _barra2794=()=>{const corsa=!!(salta163&&salta163.fase==="corsa");let fr=null;
-    if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"fine stagione"};}}
+    if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"fine stagione"};}}
     return <Barra2794 cs={getContinuaState()} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
-      onFreccia={()=>{if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
+      onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
   const _ingr2794=()=><button type="button" onClick={()=>setShowSettings(true)} aria-label="Opzioni" className="cpm-press cpm-focus" style={{width:48,height:48,flexShrink:0,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontSize:FS.title,cursor:"pointer",padding:0}}>⚙</button>;
   const _sopra2794=()=>{const c=player.club||{},_t={standings:"Classifica",calendar:"Calendario",coppe:"Coppe",club:"Club",profile:"Profilo",nazionale:"Nazionale",agente:player.hasAgent?{contr:"Contratto",merc:"Offerte",proc:"Procuratore"}[_sub2466a]:"Agente",ufficio:{conto:"Conto",staff:"Staff privato",prop:"Proprietà"}[_sub2466u]}[tab];
@@ -9781,13 +9781,14 @@ const getThisWeekMatchday=()=>{
         {k:"proprieta",t:"Proprietà",largo:1,s:"Investimenti, acquisti, casa",f:()=>{setSub2466u("prop");goTab("ufficio");}}]}/></>);};
   /* Adesso: prima la corsa e il suo racconto, poi UN momento da decidere, poi la settimana */
   const _adesso2794=(voci)=>{const sw=(player.season||1)+"|"+(player.week||1),dopo=dopo2794.w===sw?dopo2794.k:[],corsa=salta163&&(salta163.fase==="corsa"||salta163.fase==="conferma");
-    const salto=(corsa||saltaFine163)?_pz2794.corsa:null;if(corsa&&salto)return salto;
+    const salto=(corsa||saltaFine163)?_pz2794.corsa:null;if(corsa&&salto)return salta163.fase==="conferma"?<section data-cpm="conferma2794" style={{background:TINTE.sup,border:"1px solid "+TINTE.oro,borderRadius:RAD.lg,padding:"14px 14px 4px",marginBottom:_sb(SP.md)}}>{salto}</section>:salto;
     const coda=voci.filter(v=>dopo.indexOf(v.k)<0),v0=coda[0],cs=getContinuaState();
     let mom=null;if(v0){const v=v0.node?v0:_tit1253(v0.k);const c=v0.node?v0.corpo:_sc199[v0.k];
       mom=<Momento2794 key={v0.k} v={{...v,k:v0.k}} n={voci.length-coda.length+1} tot={voci.length} onDopo={()=>{setDopo2794({w:sw,k:[...dopo,v0.k]});_scorri113(false);}} corpo={<div className="f2794-corpo" data-t={v0.node?0:1}>{c}</div>}/>;}
     const poi=!_pz2794.gara&&(player.calendar||[]).filter(m=>m&&!m.played&&m.week>(player.week||1)).sort((a,b)=>a.week-b.week)[0];
-    return(<>{salto}{mom||<>
+    return(<>{mom||<>
       {voci.length>0&&<button type="button" data-cpm="riprendi2794" onClick={()=>setDopo2794({w:sw,k:[]})} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm),borderColor:TINTE.oro}}><span style={{fontSize:FS.small,fontWeight:FW.bold}}>{voci.length===1?"Hai lasciato una scelta per dopo":"Hai lasciato "+voci.length+" scelte per dopo"}</span><span style={{color:TINTE.oro,fontSize:FS.small,fontWeight:FW.bold}}>Riprendi ›</span></button>}
+      {salto}
       {_pz2794.gara?<div className="f2794-gara">{_pz2794.gara}</div>:<Settimana2794 cs={cs} passi={_passi2545(cs)} poi={poi||null}/>}</>}{_g621()&&_mercVis621&&!_unMerc2392()&&<button type="button" data-cpm="mercato2794" onClick={()=>{setSub2466a("merc");goTab("agente");}} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>{(player.week||1)===23?"Ultima settimana di mercato":"Mercato aperto fino alla settimana 23"}</span><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>}{_pz2794.nov1}{_pz2794.nov2}</>);};
   /* il fondo delle quattro schede: in Adesso il resto della settimana, raccolto; nelle altre le porte verso le schermate intere */
   const _sotto2794=()=>{const na=(player.nationalCaps|0),st=player.stadium;
@@ -11420,7 +11421,7 @@ const getThisWeekMatchday=()=>{
       {(()=>{_corsa2544=null;const _nodo=(tab==="dashboard"||(_fil&&tab==="tu"&&(player.proStatus||"u18")==="u18"))&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
         /* [giro 165] da professionista la card porta solo il tasto «Vai al prossimo momento» (niente Indice Primavera) */
         const _isPro=(player.proStatus||"u18")!=="u18";
-        const _noIP=_isPro||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||_nuovo2254(player);
+        const _noIP=_isPro||(_fil&&tab==="dashboard")/* [giro 2794] la corsa alla prima squadra sta in Tu */||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||_nuovo2254(player);
         if(_noIP&&_noSa)return null;
         if(_g2544(2547)&&_noIP&&!saltaFine163&&!salta163&&(player.week||1)>38)return null;/* [giro 2547] a campionato finito il salto non c'e': l'unica cosa da fare e' «Chiudi la stagione», subito sopra */
         /* [giro 1644 · PO-1871, percorso del tester nuovo 24/12] il primo giorno di stagione questa card (tacche a zero e tasto spento «prima avvia
@@ -11453,7 +11454,7 @@ const getThisWeekMatchday=()=>{
           {(typeof window==='undefined'||!window.__CPM_NO_G916)&&(<div data-cpm="corsa916" className="cpm-num" style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:SP.xs}}>{/* [giro 916 · PO-1117] i numeri della Corsa vengono da p.ps153 (giro 912); rosso __CPM_NO_G916 = riga assente */}{(()=>{const _x=ps153Di912(player);return "Convocazioni "+_x.chiamate+" · Presenze "+_x.presenze+" · Gol "+_x.gol;})()}</div>)}
           </div>)}
           {!_noSa&&(<div data-cpm="salta163" data-salta163={_corsa?"corsa":(salta163&&salta163.fase)||"fermo"}>
-            {!_corsa&&!_prev&&(<>
+            {!_corsa&&!_prev&&!_fil&&(<>
               {(typeof window!=='undefined'&&window.__CPM_NO_G194C)?<Btn data-cpm="salta163-tasto" data-g173={_rinnAperto173(player)?"rinnovo":undefined} v="secondary" fw size="lg" disabled={!!_mot&&!_rinnAperto173(player)} aria-disabled={_mot?"true":undefined} style={_rinnAperto173(player)?{opacity:0.55}:undefined} onClick={_rinnAperto173(player)?openNegoModal/* [giro 173 punto 6] spento col motivo, ma il tocco apre la trattativa del rinnovo */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}>{_isPro?"⏩ Vai al prossimo momento":"⏩ Vai al prossimo momento importante"}</Btn>
               :(()=>{/* [giro 194 · PO-411, decisione PO] IL TASTO PIENO NEL COLORE DEL CLUB, come il riquadro «Prossima»: testo in grassetto e
                   sotto, in piccolo, dove si fermera' (la stessa proiezione del pannello di conferma). L'inchiostro e' quello del kit
@@ -11500,7 +11501,7 @@ const getThisWeekMatchday=()=>{
               <div data-cpm="salta163-prossima" className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_prev.chiave?("Con la classifica di oggi: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+", poi "+_prev.chiave.perche+" contro "+_prev.chiave.opp+" (sett. "+_prev.chiave.w+")."):("Con la classifica di oggi nessuna partita chiave da qui alla fine: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+".")}</div>
               {/* [giro 1543 · PO-1770] col testo al 200% la spiegazione spingeva «Simula fino alla sett. N» sotto la striscia in basso: i tasti
                  della conferma restano attaccati al fondo visibile mentre la spiegazione scorre. Rosso __CPM_NO_G1543. */}
-              {_g1013()?(<div data-g1013="tasti" data-cpm="salta163-piede1543" style={{display:"flex",flexDirection:"column",gap:SP.xs,...((typeof window!=="undefined"&&window.__CPM_NO_G1543)?{}:{position:"sticky",bottom:0,zIndex:3,padding:"10px 0 8px",background:`linear-gradient(to top, ${TH.bg} 78%, transparent)`})}}>
+              {_g1013()?(<div data-g1013="tasti" data-cpm="salta163-piede1543" style={{display:"flex",flexDirection:"column",gap:SP.xs,...((typeof window!=="undefined"&&window.__CPM_NO_G1543)?{}:{position:"sticky",bottom:0,zIndex:3,padding:"10px 0 8px",background:_fil?TINTE.sup:`linear-gradient(to top, ${TH.bg} 78%, transparent)`})}}>
                 <Btn data-cpm="salta163-vai" v="primary" fw size="lg" disabled={!!_mot} onClick={_mot?undefined:_saltaAvvia163}>{_prev.chiave?("⏩ Simula fino alla sett. "+_prev.chiave.w):"⏩ Simula fino a fine stagione"}</Btn>
                 <Btn data-cpm="salta163-annulla" v="ghost" fw onClick={()=>setSalta163(null)}>Annulla</Btn>
               </div>):(<div style={{display:"flex",gap:SP.sm}}>
