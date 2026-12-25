@@ -872,6 +872,8 @@
     "cartoncini-1732": "node cartoncini-1732.mjs",
     "coriandoli-2474": "node coriandoli-2474.mjs",
     "tamburini-2475": "node tamburini-2475.mjs",
+    "sotto-curva-2583": "node sotto-curva-2583.mjs",
+    "curva-gambe-2614": "node curva-gambe-2614.mjs",
     "parata-gente-2534": "node parata-gente-2534.mjs",
     "festa-spalti-2473": "node festa-spalti-2473.mjs",
     "cartoncini-puliti-2472": "node cartoncini-puliti-2472.mjs && ! CPM_ROSSO=1 node cartoncini-puliti-2472.mjs",
