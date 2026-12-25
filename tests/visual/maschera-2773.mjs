@@ -22,7 +22,9 @@ async function braccio(volto, rosso) {
   await pg.waitForFunction(() => { const v = window.__CPM_VELO1029; return v && v.velate > 0 && v.rivelate >= v.velate; }, null, { timeout: 100000 }).catch(() => {});
   await sleep(1500);
   const r = { n: 0, bordo: 0, buca: 0, elast: 0, tuboA: 0, tuboB: 0, err: null };
-  for (let i = 0; i < 8; i++) {
+  const moto = () => r.ys ? (Math.max(...r.ys) - Math.min(...r.ys)) * 1000 : 0;
+  // almeno 8 momenti, e si va avanti (fino a 30) finche' la testa non ha fatto un passo intero: a pochi fotogrammi al secondo 8 campioni possono cadere nello stesso punto della falcata
+  for (let i = 0; i < 30 && (i < 8 || moto() <= 6); i++) {
     const m = await pg.evaluate(() => {
       const T = THREE, S = window.__CPM_S2576, mm = v => v * 1000; if (S.errMaschera || S.errTubo) return { err: S.errMaschera || S.errTubo };
       const q = S.mas2773 && S.mas2773(); let guscio, viso, bordo = [], elast = [];
@@ -47,12 +49,12 @@ async function braccio(volto, rosso) {
       let tuboA = 99, tuboB = 99; if (q && q.tubo) { const p = new T.Vector3(), d = new T.Vector3(); q.bocca(p, d); const t = q.tubo.geometry.attributes.position, cen = i => { const s = new T.Vector3(); for (let k = 0; k < 10; k++) s.add(new T.Vector3().fromBufferAttribute(t, i * 10 + k)); return s.multiplyScalar(0.1); }; tuboA = mm(cen(0).distanceTo(p)); const e = cen(t.count / 10 - 1); let R = q.tubo; while (R.parent) R = R.parent; const rc = new T.Raycaster(e.clone().add(new T.Vector3(0, 0.05, 0)), new T.Vector3(0, -1, 0)); const h = rc.intersectObjects(R.children.filter(o => !o.isSkinnedMesh && o !== q.tubo), true).filter(x => x.object !== q.tubo && !x.object.isSkinnedMesh); tuboB = h.length ? mm(Math.abs(h[0].point.y - e.y)) : 99; }
       const ord = bordo.slice().sort((x, y) => x - y); return { scala, bordo: mm(ord[Math.floor(ord.length * 0.95)]), elast: elast.length ? mm(elast.sort((x, y) => x - y)[Math.floor(elast.length * 0.95)]) : 0, buca: mm(Math.max(0, buca)), tuboA, tuboB, y: W[0].y };
     });
-    if (m.err) { r.err = m.err; break; } r.n++; for (const k of ['bordo', 'buca', 'elast', 'tuboA', 'tuboB']) r[k] = Math.max(r[k], m[k]); (r.ys = r.ys || []).push(m.y); await sleep(330);
+    if (m.err) { r.err = m.err; break; } r.n++; for (const k of ['bordo', 'buca', 'elast', 'tuboA', 'tuboB']) r[k] = Math.max(r[k], m[k]); (r.ys = r.ys || []).push(m.y); await sleep(170 + (i % 5) * 60);
   }
-  r.corre = r.ys ? (Math.max(...r.ys) - Math.min(...r.ys)) * 1000 : 0; delete r.ys; r.pe = pe.join('|'); await ctx.close();
+  r.corre = moto(); delete r.ys; r.pe = pe.join('|'); await ctx.close();
   console.log(`${rosso ? 'ROSSO' : 'VERDE'} volto ${volto}: ` + Object.entries(r).map(([k, v]) => k + ' ' + (typeof v === 'number' ? v.toFixed(1) : v)).join(' · ')); return r;
 }
-const contatto = r => !r.err && r.n === 8 && r.bordo <= 6 && r.buca <= 0.5;
+const contatto = r => !r.err && r.n >= 8 && r.bordo <= 6 && r.buca <= 0.5;
 for (const v of [7, 23, 64]) { const r = await braccio(v, false); no(contatto(r), `volto ${v}: bordo ${r.bordo.toFixed(1)} mm (max 6), viso fuori dal guscio ${r.buca.toFixed(1)} mm (max 0,5) ${r.err || ''}`); no(r.elast <= 14, `volto ${v}: elastico a ${r.elast.toFixed(1)} mm (max 14)`); no(r.tuboA <= 6 && r.tuboB <= 25, `volto ${v}: capi del tubo ${r.tuboA.toFixed(1)} / ${r.tuboB.toFixed(1)} mm`); no(r.corre > 5, `volto ${v}: la testa non si muove, prova non valida`); no(!r.pe, 'errore pagina ' + r.pe); }
-const R = await braccio(7, true); no(!R.err && R.n === 8 && !contatto(R), 'il rosso doveva fallire: ' + JSON.stringify(R));
+const R = await braccio(7, true); no(!R.err && R.n >= 8 && !contatto(R), 'il rosso doveva fallire: ' + JSON.stringify(R));
 await b.close(); srv.close(); console.log(ok ? 'maschera-2773 VERDE (3 volti in corsa, rosso rosso)' : 'maschera-2773 ROSSO'); process.exit(ok ? 0 : 1);
