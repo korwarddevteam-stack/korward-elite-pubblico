@@ -11535,11 +11535,21 @@ function calcSquadRole(player){
     const _ord94=['primavera','riserva','rotazione','titolare','leader'];
     const _r94=(isCap&&ovr>=80&&trust>=75)?'leader':(ovr>=78&&trust>=72&&avgRat>=6.8)?'titolare':(ovr>=68&&trust>=55&&avgRat>=6.2)?'rotazione':(ovr>=58&&trust>=40)?'riserva':'primavera';
     return _ord94.indexOf(_r94)>=_ord94.indexOf(_pr94.r)?_r94:_pr94.r;}
+  /* [giro 2437 · PO-2664 «posto minimo», scelta di Antonio 25/12 20:08] il ruolo non dipende SOLO dalla fiducia: chi e' fra i migliori del suo
+     club (il prestigio del club vale la media dei compagni, come in calcCoachDecision) non finisce in fondo. Margine = ovr - prestigio:
+     >= -3 titolare, >= -10 rotazione, >= -18 riserva. Un ovr 91 in un club da 99 (margine -8) non scende sotto rotazione; vale per ogni club
+     perche' e' relativo. Rosso __CPM_NO_G2437. */
+  const _r0=(()=>{
   if(isCap&&ovr>=80&&trust>=75)return'leader';
   if(ovr>=78&&trust>=72&&avgRat>=6.8)return'titolare';
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
-  return'primavera';
+  return'primavera';})();
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp)return _r0;
+  const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
+  const _pav=_mg>=-3?'titolare':_mg>=-10?'rotazione':_mg>=-18?'riserva':'primavera';
+  return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
 /* ========================================
@@ -88956,6 +88966,20 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
 function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating!=null&&!m.nonConvocato&&!m.squalificato).slice(-6);
   if(!M.length)return 55;const avg=M.reduce((a,m)=>a+(+m.rating||0),0)/M.length,g=M.reduce((a,m)=>a+(m.goals||0),0);
   return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
+/* [giro 2437 · PO-2664] I VOTI MUOVONO LA FIDUCIA, PIANO (scelta di Antonio 25/12 20:08 «Voti e posto minimo»). Misurato sulla 7.999.719:
+   in 19 settimane di partite con voti 7,1-7,3 la fiducia del mister restava ferma (64,4) e un ovr 91 in un club da 99 e' finito «primavera»
+   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: >=7,5 +1,0 · >=7,0 +0,6 · >=6,5 +0,2 ·
+   <=6,0 -0,3 · <=5,5 -0,8 · <=5,0 -1,2 (tetto dei risultati del giro 2099 invariato: frenoFid2099 lo applica a ogni rialzo). Si legge da
+   matchHistory, quindi vale per partita dal vivo, simulata e della Nazionale, senza toccare i punti in cui la partita si chiude. Al primo
+   passaggio (salvataggi vecchi) si contano solo le partite gia' presenti come viste: niente arretrati. Rosso __CPM_NO_G2437 = come prima. */
+function votiFid2437(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return p;}catch(_e){}
+  if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
+  if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
+  if(f.n===n)return p;if(n<f.n)return {...p,fidN2437:{s,n}};
+  let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;const r=+m.rating||0;
+    d+=r>=7.5?1:r>=7?0.6:r>=6.5?0.2:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;}
+  const cur=+p.coachTrust||0;const v=Math.max(0,Math.min(100,Math.round((cur+d)*10)/10));
+  return {...p,coachTrust:v,fidN2437:{s,n}};}
 function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
   if(!p||p.proStatus!=='pro')return p;const cur=+p.coachTrust||0;const prev=typeof p.fidRif2099==='number'?p.fidRif2099:cur;
   const T=tettoFid2099(p);let v=cur;if(v>prev&&v>T)v=Math.max(T,prev);
@@ -91725,6 +91749,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
   useEffect(()=>{setPlayer(p=>frenoPop1511(p));},[player.week,player.season,player.popularity]);
+  useEffect(()=>{setPlayer(p=>votiFid2437(p));},[(player.matchHistory||[]).length,player.season]);/* [giro 2437] i voti muovono la fiducia (src/17); il tetto 2099 gira subito dopo sul cambio di coachTrust */
+  useEffect(()=>{const _t2437=setTimeout(()=>setPlayer(p=>votiFid2437(p)),0);return()=>clearTimeout(_t2437);},[]);/* [giro 2437] dopo la migrazione del caricamento (riscrive il giocatore): come il 2099, altrimenti il contatore armato al montaggio andava perso */
   useEffect(()=>{setPlayer(p=>frenoFid2099(p));},[player.week,player.season,player.coachTrust]);/* [giro 2099] fiducia del mister fino al tetto dei risultati (src/17) */
   useEffect(()=>{const _t2099=setTimeout(()=>setPlayer(p=>frenoFid2099(p)),0);return()=>clearTimeout(_t2099);},[]);/* [giro 2099] dopo la migrazione del caricamento (che riscrive il giocatore e cancellava il riferimento): senza, il primo rialzo dopo ogni caricamento passava libero *//* [giro 1511] popolarita' piu' lenta in alto: a ogni rialzo, da qualunque fonte. [giro 1512] PRIMA dei seguaci (allinea853): leggono la popolarita' gia' frenata, niente «sale» e poi «cala» nella stessa settimana */
   useEffect(()=>{setPlayer(p=>allinea853(p));},[player.matchHistory,player.popularity,player.club,player.season,player.contractExpired,player.transferListed,player.loan]);/* [giro 1059] scadenza, lista cessioni e prestito entrano nell'istantanea del saluto */
