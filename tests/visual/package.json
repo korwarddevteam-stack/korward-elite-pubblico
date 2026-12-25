@@ -38,6 +38,7 @@
     "gesti-difesa-2321": "node gesti-difesa-2321.mjs && CPM_ROSSO=1 node gesti-difesa-2321.mjs",
     "allungo-2431": "node allungo-2431.mjs && CPM_ROSSO=1 node allungo-2431.mjs",
     "testa-angolo-2698": "node testa-angolo-2698.mjs && CPM_ROSSO=1 node testa-angolo-2698.mjs",
+    "testo-gol-2699": "node testo-gol-2699.mjs && CPM_ROSSO=1 node testo-gol-2699.mjs",
     "compiti-2432": "node compiti-2432.mjs && CPM_ROSSO=1 node compiti-2432.mjs",
     "anticipo-2530": "node anticipo-2530.mjs && CPM_ROSSO=1 node anticipo-2530.mjs",
     "ricevente-2532": "node ricevente-2532.mjs && CPM_ROSSO=1 node ricevente-2532.mjs",
