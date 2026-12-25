@@ -201,6 +201,8 @@
     "rigore-posti-2112": "node rigore-posti-2112.mjs",
     "rigore-camera-1244": "node rigore-camera-1244.mjs",
     "cross-camera-1261": "node cross-camera-1261.mjs",
+    "apertura-libera-2368": "node apertura-libera-2368.mjs",
+    "respinto-prato-2369": "node respinto-prato-2369.mjs",
     "catena-gol-1262": "node catena-gol-1262.mjs",
     "raccoglitore-1263": "node raccoglitore-1263.mjs",
     "contrasto-camera-1280": "node contrasto-camera-1280.mjs",
