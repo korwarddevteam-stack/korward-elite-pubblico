@@ -394,3 +394,23 @@ compagno corre per tutto il volo e arriva col pallone. Rosso `__CPM_NO_G2320`, t
 **Misura**: la striscia più lunga da fermo col pallone a più di 1 u, dal primo fotogramma dell'esito alla ricezione: verde 0 s, rosso
 0,69-0,79 s. Guardiano `npm run arriva-col-pallone-2320` (verde ≤ 0,3 s, rosso ≥ 0,6 s). Verdi area-1894, stop-1891, finalizzatore-415.
 Il braccio rosso di finalizzatore-415 non separa (7/12 senza questa modifica, 6/12 con): è un difetto del guardiano, già presente prima.
+
+## Giro 2321 / PO-2548 — un gesto per ogni intervento difensivo dell'eroe
+
+**Sintomo** (collaudo 7.999.706, 5 partite vere, corpi accesi): «Contrasto pulito senza fallo», «Chiusura immediata», «Anticipo» e il
+duello perso mostravano tutti lo stesso affondo, col busto a 20-30 cm da terra (5 contrasti su 5, foto 21 del rapporto di collaudo).
+
+**Causa misurata**: le quattro scelte della scena difensiva costruita dal motore (P6_DIFESA in src/04: chiusura, contrasto, anticipo,
+raddoppio) stanno tutte nella famiglia «lunge», che monta allungo582 (gamba d'appoggio piegata fino in fondo, calf_l −112°). Visto in
+partita vera con un testimone del gesto montato: semi 1/2 e 5/2 «Contrasto pulito», 2/2, 3/1 e 4/1 «Chiusura immediata», tutti allungo582.
+Peggiorato rispetto alla 703 perché dalla 704 la scena difensiva del motore compare più spesso. È un'ipotesi, non verificata a fondo:
+nelle chiavi di allungo582 e nelle smussature non è cambiato niente.
+
+**Correzione** (src/12, `_scegliGesto23` + `_difesa582`): a intervento RIUSCITO dell'eroe, contrasto → contrasto582 in piedi; chiusura e
+raddoppio → chiusura582 (nuovo, di traverso sulla linea, gamba aperta di lato, busto alto); anticipo → anticipo582 (nuovo, passo lungo in
+piedi davanti all'avversario). A intervento FALLITO resta l'allungo (si allunga e non ci arriva). La scivolata resta solo dove la scelta la
+dice. I tre gesti in piedi passano dall'attesa del giro 605, quindi il piede arriva sul pallone (0,17-0,30 u). Rosso `__CPM_NO_G2321`,
+testimone `__CPM_G2321`.
+
+**Misura**: guardiano `npm run gesti-difesa-2321`. Verde: seme 1/2 contrasto582, seme 2/2 chiusura582. Rosso: allungo582 in tutte e due.
+contrasto-1690 verde. allungo-605 rosso sul «pallone basso» di gi31 e gi54 falliti: è già così sulla 706 senza questa modifica (13/15).
