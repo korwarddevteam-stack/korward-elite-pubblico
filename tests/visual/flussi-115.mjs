@@ -57,7 +57,7 @@ const altezza = async (page, f, p, sch) => { await sleep(200); const a = await p
   if (PC413(f, sch)) { const t = await page.evaluate(() => { const pp = document.querySelector('[data-cpm="provino-pre"]'); if (!pp) return null;
       const vis = el => { const cs = getComputedStyle(el); const q = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && q.width > 0 && q.height > 0; };
       const btn = [...pp.querySelectorAll('button')].find(x => /Inizia il provino/i.test(x.textContent || '')); if (!btn) return null;
-      const figli = [...pp.firstElementChild.children].filter(vis); if (!figli.length) return null; const ult = figli[figli.length - 1].getBoundingClientRect(); const qb = btn.getBoundingClientRect();
+      const col = [...pp.children].find(x => x.tagName === 'DIV' && x.children.length > 1 && !x.contains(btn)) || pp.firstElementChild;/* [giro 2655] il primo figlio e' l'altoparlante (giro 427), non la colonna dei riquadri */ const figli = [...col.children].filter(vis); if (!figli.length) return null; const ult = figli[figli.length - 1].getBoundingClientRect(); const qb = btn.getBoundingClientRect();
       return { attacco: Math.round(qb.top - ult.bottom), fondo: Math.round(qb.bottom), H: innerHeight }; }).catch(() => null);
     if (!t) return esito(f, p, null, `${sch}: tasto o riquadri del provino non trovati (decisione PO-551)`);
     return esito(f, p, t.attacco >= 0 && t.attacco <= 24 && t.fondo <= t.H, `${sch} da PC (decisione PO-551): tasto a ${t.attacco} px dall'ultimo riquadro (max 24), fondo del tasto ${t.fondo}/${t.H} · vuoto in fondo ${a.vuoto} px = ${a.pct}% stampato, non giudicato da PC`); }

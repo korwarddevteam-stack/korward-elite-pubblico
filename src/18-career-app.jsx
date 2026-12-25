@@ -700,6 +700,10 @@ function Passi2545({passi,ink,style}){
 /* [giro 2256 · PO-2483] difetti del testo grande trovati da testo-grande-400 su 7.999.709: barra Gioca (riga troppo bassa per l'emoji) e
    strisce in basso (src/01 adatta1575). Rosso __CPM_NO_G2256 = come prima. */
 function _g2256(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2256);}catch(_e){return true;}}
+/* [giro 2686 · PO-2913] LA BARRA «GIOCA» NON E' UN RIQUADRO. Aveva un fondo e una riga sopra tutti suoi, squadrati, appoggiati sulle strisce con gli angoli
+   tondi (rosa-angoli-299, 412 px): un blocco squadrato contro uno tondo. Il fondo era gia' quello della barra in basso che la contiene: sul telefono restano
+   solo il tasto e il blocco tondo sotto. Rosso __CPM_NO_G2686 */
+const _css2686=()=>(typeof window!=='undefined'&&window.__CPM_NO_G2686)?'':'.cpm-v2nav [data-cpm="barra1939"]{background:transparent!important;border-top:none!important;}';
 function BarraGioca1939({cs,onGo}){
   const [vis,setVis]=useState(false);
   const ref=useRef(null),altaRef=useRef(0);
@@ -733,7 +737,7 @@ function BarraGioca1939({cs,onGo}){
   },[]);
   if(!vis||!cs)return null;
   return(<div ref={ref} data-cpm="barra1939" style={{padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
-    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'}</style>
+    <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'+_css2686()}</style>
     <button data-cpm="gioca1939" onClick={cs.disabled?undefined:onGo} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
       style={{width:"100%",minHeight:44,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"4px 12px",fontFamily:"inherit"}}>
       <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%",...(_g2256()?{lineHeight:1.35}:{})/* [giro 2256 · PO-2483] col testo grande l'emoji ⚡ usciva di 3 px dalla riga ritagliata (testo-grande-400) */}}>{cs.label}</span>
@@ -816,6 +820,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 929 · PO-714 pezzo 2] suggerimento del primo avanzamento veloce: la prima volta che in Home «Simula» e' acceso (il blocco del tasto
      scrive simulaPronto929Ref nel disegno, la guardia delle finestre la scrive guardia929Ref), dopo il disegno compare la nuvoletta. Mai sopra
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
+  /* [giro 2655 · PO-2882] ultima lezione della guida: la fiducia del mister, in Home dopo la prima partita ufficiale, a finestre chiuse */
+  const _g55c=useGuida2655(screen==="dashboard"&&tab==="dashboard"&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
+  const _sett2655=React.useRef(null);if(_g55c.k)_sett2655.current=player.season+"|"+player.week;/* un avviso per volta: «Hai poco tempo?» aspetta la settimana dopo la lezione */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
     if(_g2654()&&_nuovo2254(player))return;/* [giro 2654] il consiglio arriva insieme al tasto del salto (giro 2254: dopo due partite), non prima della partita d'esordio */
@@ -2745,6 +2752,10 @@ const getThisWeekMatchday=()=>{
       if(!player.weekLived){liveCurrentWeek();return;} // rehab session
       _arma2391(1);doAdvanceWeek();return;                            // advance with injury penalty
     }
+    /* [giro 2692 · PO-2919] LA NAZIONALE D'ESTATE NON SI SALTA. Dal giro 723 Coppa Nazioni, Europeo e Mondiale si giocano alla W.39; il giro 2163 chiudeva la
+       stagione al primo tocco di quella settimana SENZA guardare se c'era un torneo aperto: la card diceva «Coppa Nazioni · Finale» e il tasto «Chiudi la
+       stagione», che buttava via il torneo. Prima le gare della Nazionale, poi la chiusura in un tocco. Guardiano estate-2692, rosso __CPM_NO_G2692. */
+    {const _nz=_naz2692();if(_nz){if(_nz.kind==="nationsCup")startNationsCupMatch();else startEuroMondialeMatch();return;}}
     if(_g2163()&&(player.week||1)>38){doAdvanceWeek();return;}/* [giro 2163 · PO-2390] stagione finita: un tocco chiude la stagione (prima il primo tocco segnava solo la settimana vissuta) */
     if(!player.weekLived){liveCurrentWeek();return;}
     // Sprint 158: national match priority routing
@@ -2796,8 +2807,15 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{const t=weekLiveModal&&weekLiveModal.coachMsg;if(t)setPlayer(p=>{const v=misterVista2263(p,t);return v?{...p,misterVisti2263:v}:p;});},[weekLiveModal]);/* [giro 2263] in un posto solo, anche durante la corsa */// eslint-disable-line
   const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
-    if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
+    if(!(salta163&&salta163.fase==="corsa")){const sg=weekLiveModal.quieta2459?segno2459(player):null;/* [giro 2459] la settimana senza scelta dice un fatto vero */setSett1265({...weekLiveModal,...(sg?{segno:sg}:{}),w:player.week||1,s:player.season||1});setAp1265(false);if(sg)setPlayer(p=>memSegno2459(p,sg.k));}
     setWeekLiveModal(null);},[weekLiveModal]);// eslint-disable-line
+  /* [giro 2459] la settimana vissuta che lascia la riga vuota (intervista, verifica del mister, niente): dopo le finestre la stessa riga dice un fatto vero. Una volta a settimana: se la chiudi non torna */
+  const una2459=useRef("");
+  useEffect(()=>{const ch=(player.season||1)+"."+(player.week||1),ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);
+    if(ora(sett1265)){una2459.current=ch;return;}
+    if(!player.weekLived||una2459.current===ch||ora(cresc2243)||weekLiveModal||interviewModal||monthlyReviewModal||salta163||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return;
+    const t=setTimeout(()=>{una2459.current=ch;const sg=segno2459(player);if(!sg)return;setSett1265({changes:{},event:{txt:""},segno:sg,w:player.week||1,s:player.season||1});setAp1265(false);setPlayer(p=>memSegno2459(p,sg.k));},450);
+    return()=>clearTimeout(t);});// eslint-disable-line
   /* [giro 2243] la crescita della settimana appena passata: differenza fra gli attributi di ieri e quelli di oggi nel momento in cui la settimana
      cambia, in un posto solo (i cinque percorsi che fanno passare la settimana non si toccano). Durante la corsa la racconta il riepilogo. */
   const statRef2243=useRef(null);const[cresc2243,setCresc2243]=useState(null);
@@ -3215,7 +3233,17 @@ const getThisWeekMatchday=()=>{
       doAdvanceWeek();
     }catch(_e){_saltaStop163("errore");}
   },[saltaTick163]);// eslint-disable-line
+  /* [giro 2655] la conferma del salto si apriva sotto la barra in basso (tasto coperto a 375x667): si porta in vista. */
+  useEffect(()=>{if(!(salta163&&salta163.fase==="conferma")||!_g2544(2655))return;const t=requestAnimationFrame(()=>{try{const e=document.querySelector('[data-cpm="salta163-conferma"]');if(e)e.scrollIntoView({block:"end"});}catch(_e){}});return()=>cancelAnimationFrame(t);},[salta163&&salta163.fase]);// eslint-disable-line
   useEffect(()=>{if(salta163&&salta163.fase==="corsa"&&(player.proStatus||"u18")!==(salta163.ps0||"u18"))setSalta163(null);},[player.proStatus]);// eslint-disable-line
+  /* [giro 2715 · PO-2942] le teste degli autografi si preparano prima: a pochi punti dal gradino sul disco, a gradino raggiunto per la scena; mai in partita */
+  const aut2715=(typeof prossimoAut2715==='function')?prossimoAut2715(player):null,chi2715=aut2715?aut2715.n+'|'+aut2715.ora:'';
+  useEffect(()=>{if(!chi2715||screen==="match"||autScena883)return;if(aut2715.ora){scaldaAutografi2715(player,aut2715);return;}
+    if(screen!=="dashboard")return;const t=setTimeout(()=>{try{scaldaAutografi2715(player,aut2715);}catch(_e){}},(+window.__CPM_MS2356)||4000);return()=>clearTimeout(t);},[chi2715,screen,player.season,player.club&&player.club.id]);// eslint-disable-line
+  /* [giro 2716 · PO-2943] le teste della parata: sul disco dalla Home nel finale di stagione, per la scena appena la stagione e' vinta */
+  const par2716=typeof parataVicina2716==='function'&&screen==="dashboard"&&parataVicina2716(player);
+  useEffect(()=>{if(typeof scaldaParata2716!=='function')return;const D=seasonEndData;if(D&&(screen==="seasonAwards"||screen==="seasonEnd")&&(D.isChampion||(D.euro&&D.euro.champion))){scaldaParata2716(D.club?{...player,club:D.club,season:D.season||player.season}:player,true);return;}
+    if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
@@ -5848,6 +5876,9 @@ const getThisWeekMatchday=()=>{
     return null;
   };
 
+  /* [giro 2692] alla W.39, se il torneo estivo della Nazionale e' aperto, la gara da giocare (altrimenti null). Usata da comando e da «Continua». */
+  const _naz2692=()=>(_g2163()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2692)&&estate723(player)&&!player.injured)?prossimaNazionale131():null;
+
   /* [giro 133 · PO-333 «Sì, nella 188»] la gara del CLUB che segue un'amichevole della Nazionale (voce type "national" del
      calendario del club): la prima gara di club non giocata dopo l'amichevole, dal calendario. Serve alla riga «Poi:» della
      card, la stessa del giro 131. */
@@ -5906,6 +5937,7 @@ const getThisWeekMatchday=()=>{
        e presentazioni»: chi l'aveva appena fatto non capiva cosa restasse. Senza passi d'apertura in sospeso il tasto dice cosa fa
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
+    {const _nz=_naz2692();if(_nz)return{label:_nz.label,sub:_nz.sub,color:_nz.color,disabled:false,action:_nz.action};}/* [giro 2692] prima il torneo della Nazionale */
     if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
     if(!player.weekLived)return{label:L.liveWeek,sub:(_g2456()&&(player.proStatus||"u18")==="pro"&&!player.contractExpired&&(tema2456()||{}).t)||L.liveWeekSub/* [giro 2456] «allenamento, eventi e crescita» era la stessa riga ogni settimana: ora il titolo della settimana */,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
@@ -6740,7 +6772,7 @@ const getThisWeekMatchday=()=>{
              const _wm=ev.mem?{worldMemory:[...(p.worldMemory||[]),{type:"vita",label:ev.mem,season:p.season||1,week:p.week||1}].slice(-WORLD_MEM_CAP)}:{};
              return{...p,weekLived:true,...extras,..._mk,..._wm};
            });
-           setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_tx416},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg}),50);
+           setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_tx416},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:(ev.r==="c"||((player.vitaSeen||{})[ev.id]||{}).n>0)&&!ev.mem&&!_vDue416&&ev.id!=="vita_compleanno"/* [giro 2459] la vita di tutti i giorni, o un racconto che hai gia' letto: gli eventi rari e nuovi restano la notizia */}),50);
            return;
          }
        }
@@ -6879,10 +6911,10 @@ const getThisWeekMatchday=()=>{
         if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
-        else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg}),50);
+        else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:!ev.pres873&&!ev.studio392}),50);
       }else{
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
-        else setTimeout(()=>setWeekLiveModal({event:{txt:"⚽ Settimana di allenamento regolare. Nessun evento particolare."},changes:{},coachMsg:_liveCoachMsg}),50);
+        else setTimeout(()=>setWeekLiveModal({event:{txt:"⚽ Settimana di allenamento regolare. Nessun evento particolare."},changes:{},coachMsg:_liveCoachMsg,quieta2459:1}),50);
       }
       return{...p,...upd};
     });
@@ -8882,8 +8914,9 @@ const getThisWeekMatchday=()=>{
   /* [giro 161 — decisione PO 11/11] fuori dalla partita la musica suona SOLO nelle cerimonie: premiazioni, serata/schermata di
      presentazione, fine stagione. Un solo effetto dichiara quale cerimonia e' in scena (null = nessuna) e l'AudioMgr accende o
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
-  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?"presentazione":/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData)?"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
+  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?"presentazione":/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
   useEffect(()=>{try{AudioMgr.ceremony(_cer161);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
+  useTema2696((richiamo198||negoModal||cess870)&&screen==="dashboard"?"presidente":null);/* [giro 2696] richiami, trattativa e cessione */
   // Sprint 49: Season Awards screen (before SeasonEnd)
   if(screen==="seasonAwards"&&seasonAwardsData)return(
     <div style={{width:"100%"}}>
@@ -9602,15 +9635,15 @@ const getThisWeekMatchday=()=>{
      Aperto mostra il racconto intero, le variazioni e la riga del mister. Misurato col guardiano settimana-1265 (360 px testo 130%). */
   const _box1265=()=>{const _ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);const cr=(_g2243()&&_ora(cresc2243))?cresc2243:null;
     const m=_ora(sett1265)?sett1265:(cr?{cresc:1,s:cr.s,w:cr.w,changes:{},event:{e:cr.d[0].d>0?"📈":"📉",txt:(cr.d[0].d>0?"Allenamento: ":"Gli anni pesano: ")+cr.d.filter(x=>x.d*cr.d[0].d>0).map(x=>x.n+" "+(x.d>0?"+":"−")+Math.abs(x.d)).join(", ")}}:null);if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
-    const ap=ap1265,_t0=String(m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
-    const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
+    const ap=ap1265,sg=m.segno||null,_t0=String((sg&&(ap?sg.d:sg.b))||m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
+    const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=sg?sg.e:m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
     const vv=[["morale","Morale",1],["form","Forma",1],["fatigue","Fatica",-1]].map(([k,lb,sg])=>{const v=(m.changes||{})[k];if(!v)return null;return{k,lb,v,buono:v*sg>0};}).filter(Boolean);
     /* [giro 2237 · PO-2464] test critico: «tocco la notizia della mixed zone e non si apre niente, cambia solo SETTIMANA 3». Misurato: si apre,
        ma aperta aggiungeva solo l'etichetta e il resto della frase; l'effetto che la notizia racconta (popolarita', la clip che gira)
        non c'era, perche' le variazioni portano solo morale/forma/fatica. Ora la popolarita' dell'evento ha la sua pillola. Rosso __CPM_NO_G2237 */
     {const _pp=(m.event&&m.event.ef&&m.event.ef.popularity)||0;if(_pp&&!(typeof window!=='undefined'&&window.__CPM_NO_G2237))vv.push({k:"popularity",lb:"Popolarità",v:_pp,buono:_pp>0,tx:_pp>0?"Popolarità in salita":"Popolarità in calo"});}/* il numero vero lo decide popGain (freno, tetto): qui la direzione, mai un numero grezzo */
-    const eff=m.eff||[],primo=eff[0],rac=m.scelta?String((m.event&&m.event.txt)||"").trim():"";
-    return(<section data-cpm="settimana1265" data-aperta={ap?1:0} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
+    const eff=m.eff||[],primo=eff[0],rac=(m.scelta||(sg&&!/Nessun evento particolare/.test((m.event&&m.event.txt)||"")))?String((m.event&&m.event.txt)||"").trim():"";
+    return(<section data-cpm="settimana1265" data-aperta={ap?1:0} data-segno2459={sg?sg.k:undefined} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
       <div style={{display:"flex",alignItems:"center",minHeight:36}}>
         <button type="button" data-cpm="settimana1265-apri" aria-expanded={ap} onClick={()=>setAp1265(a=>!a)} className="cpm-press cpm-focus"
           style={{flex:"1 1 0",minWidth:0,minHeight:36,display:"flex",alignItems:ap?"flex-start":"center",gap:SP.sm,padding:ap?`${SP.sm}px 0 ${SP.xs}px ${SP.md}px`:`0 0 0 ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>
@@ -9775,6 +9808,7 @@ const getThisWeekMatchday=()=>{
           {/* [6.84.0 collaudo PO «l'esporta salvataggio in fondo a tutto»] Export save — ULTIMA voce del sottotab Profilo */}
           <Card style={{padding:"7px 12px"}} shadow={false}>
             {_g922()&&<button data-cpm="guida922-rivedi" onClick={()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");}} style={{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>📘 Rivedi la guida del primo giorno</button>}{/* [giro 922 · PO-714] */}
+            {_g2655()&&<button data-cpm="guida2655-rivedi" onClick={()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);}} style={{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>⚽ Rivedi la guida della partita</button>}{/* [giro 2655 · PO-2882] */}
             <button onClick={()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}} style={{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.faint,marginBottom:6}}>🎬 Rivedi l'intro</button>{/* [7.32.0 collaudo PO «rivedibile»] */}
             <button onClick={exportSave} style={{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.faint}}>📁 {L.export||"Esporta salvataggio JSON"}</button>
           </Card>
@@ -9812,7 +9846,8 @@ const getThisWeekMatchday=()=>{
           onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}}
         />
       )}
-      {simula929&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
+      {_g55c.nodo}{/* [giro 2655] */}
+      {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
       {/* Week event toast */}
       {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
       {/* Sprint 74: Jersey number picker modal */}
@@ -9870,7 +9905,7 @@ const getThisWeekMatchday=()=>{
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
               return <TestaFinestra1266 vis={vis} occhiello={via2549(2642)?null:`${L.weekHeader} ${player.week}`/* [giro 2642 · PO-2869] la settimana e' in testata, dietro la finestra. Rosso __CPM_NO_G2642 */}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
                 titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
-                sotto={via2549(2642)&&m.isImpulse&&!/^(addio|esordio|primopro|seguito)$/.test(m.cat||"")?null/* [giro 2642] «Scelta», «Tensione», «personale»: categorie interne, il testo sotto le dice gia' */:m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse&&m.cat!=="ricordo"?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",seguito:"Il seguito"})[m.cat]||m.cat):null}
+                sotto={via2549(2642)&&m.isImpulse&&!/^(addio|esordio|primopro|seguito|raro)$/.test(m.cat||"")?null/* [giro 2642] «Scelta», «Tensione», «personale»: categorie interne, il testo sotto le dice gia' */:m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse&&m.cat!=="ricordo"?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",seguito:"Il seguito"})[m.cat]||m.cat):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
             <div style={{display:"flex",alignItems:"center",gap:SP.md}}>

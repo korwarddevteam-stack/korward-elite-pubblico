@@ -551,3 +551,26 @@ dopo un recupero passa a 5 u dalla camera (seme 55 h1) non dipende dal giro 2428
 Verifiche: gate PASS 00001505 · scatti-2212 verde · filtrante-intercetto rosso una volta (7,6 u) e verde rifatto (spegne il blocco 92: non
 dipende da questo giro) · daievai-92 KO anche col rosso `__CPM_NO_G2533` (pallone fermo 528-761 ms su gi152/gi179, a caso fra le corse):
 rosso già sulla base, non di questo giro.
+
+## Giro 2698 / PO-2925 — sul calcio d'angolo l'eroe stacca di testa
+
+Mandato del 25/12: calci d'angolo e mischie. Prima ho guardato 14 angoli forzati al banco (a favore, contro, corto, lungo, col gol e
+senza) e i due angoli veri usciti in cinque partite (semi 300-304). Il difetto più visibile è nelle partite vere, seme 301 highlight 4,
+«CALCIO D'ANGOLO: IL PALLONE SPIOVE IN AREA», scelta «Colpo di testa in corsa». Per l'eroe quella scelta è la variante header_diving,
+il tuffo di testa: il pallone arriva alla quota del tuffo (1,31) e il pre-stacco solleva il corpo di 0,08. Ma il corpo CGTrader non ha
+una clip di tuffo: colpisce in piedi con la clip 'header', e così il pallone gli passava sotto il mento (pallone 1,49, osso della testa
+1,67). Ora, sull'angolo che nasce dal motore (`_ORIG26.at` 'corner'), il colpo di testa in corsa diventa uno stacco: il pallone arriva
+alla quota del colpo di testa, il pre-stacco balistico porta la testa all'apice quando arriva il pallone e non vale più la regola del
+tuffo (`_angolo2698` in src/11). Rosso `__CPM_NO_G2698`. Guardiano `testa-angolo-2698` (film-1700, seme 301 highlight 4): verde stacco
+0,376 e pallone 0,15 sopra l'osso della testa (cioè sulla fronte), rosso stacco 0,079 e scarto -0,18. Controllato a mano anche il seme
+303 highlight 6 (angolo di Thornton): stacco 0,37, pallone 1,92 sulla testa a 1,97.
+
+## Giro 2699 / PO-2926 — la frase del gol nomina il colpo giusto
+
+Negli angoli del catalogo chiusi di testa e in gol (gi76 «Colpo di testa sul primo palo»), visti con la costruzione vera accesa, la riga
+dell'esito diceva «Destro perfetto — nessuna speranza!». È una delle otto frasi del gol (OUTCOME_TX.goal) e usciva per qualunque gol:
+anche di testa, anche coi mancini. Ora, sul colpo di testa la frase diventa «Stacco perfetto», col piede sinistro «Sinistro perfetto».
+Rosso `__CPM_NO_G2699`. Guardiano `testo-gol-2699` (banco gi76:2 e gi6:0 in gol, frase imposta con `__CPM_OUTTX_FORZA`): verde
+«Stacco» su entrambe, rosso «Destro». misura-1887 ora legge i testimoni `CPM_LEGGI` anche sulle scene forzate (campo `v`).
+Il caso del mancino non ha un guardiano: il salvataggio di prova è di un destro.
+Verifiche: gate PASS 00001505.
