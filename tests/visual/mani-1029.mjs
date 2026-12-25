@@ -38,7 +38,7 @@ for (const nome of scelte) {
   const [comp, props] = SCENE[nome];
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(r => { window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; if (r) window.__CPM_NO_G1029D = 1; }, !!process.env.CPM_ROSSO_DITA);
+  await page.addInitScript(([r, l]) => { window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; if (r) window.__CPM_NO_G1029D = 1; for (const k of l) window[k] = 1; }, [!!process.env.CPM_ROSSO_DITA, (process.env.CPM_FLAG || '').split(',').filter(Boolean)]);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const mont = await page.evaluate(([comp, props]) => { try {

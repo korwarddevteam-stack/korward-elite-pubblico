@@ -599,3 +599,11 @@ Foto: `panchina-2289-prima-dopo.jpg` (sopra prima, sotto dopo).
 - `ritiro-1905`: il braccio rosso spegne anche le camere nuove (2227, 2290, 2292, 2343), che curavano da sole gli stessi tagli.
 - Guardate anche: gala' (presentatori interi e vivi), scuola (il palleggio non ha giunte), autografi (lo strappo misurato e' lo stacco sulla foto): niente da correggere.
 - Foto: `scatti-2343.jpg` (partenza, corsa, frenata).
+
+## Giro 2344 / PO-2571: rossi del treno grande sulle scene fuori partita (25/12)
+Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste scene.
+- **Difetti veri, corretti (2344):** ritiro di giorno, mani e avambracci arancioni accanto al viso (`CORPO1879['ritiro-day']`, rosso `__CPM_NO_G2344`): mano/viso da 17 a 5, avambraccio/viso da 9 a 3-8. Gala', il presentatore passava di 3 mm l'altezza massima (1,95 m): ora la statura estratta si ferma prima.
+- **Gioco giusto, controlli da riparare:** `viso-braccia-1879` (materiale di misura diviso fra gruppi con e senza colore per copia: three r128 cade; ora misura anche la mano), `dita-1029` (la presa del 1711 scrive gia' le dita: i bracci che provano la correzione spengono anche il 1711), `autografi-883` (fiducia 70 sopra il tetto del giro 2099, scendeva da sola: ora 55), `passi-1029` (l'arbitro non e' piu' disegnato in scelta: il suo sobbalzo si legge alla fonte, soglia 0,01 nel verde e 0,05 nel rosso), `coppa-mani-191` (il difetto del 191 non nasce piu', che il controllo veda lo prova il rosso del 443).
+- **Verdi al primo giro qui:** coppa-in-mano-1711, mani-1876, mani-1747, pantaloni-1717, firma-1019, spogliatoio-854.
+- Resta rosso `festa-882` (prova SECCHIO), gia' rosso prima di questi giri.
+- Foto: `ritiro-colore-2344-prima-dopo.jpg` (a sinistra prima).

@@ -8,7 +8,7 @@ const FLAG = (process.env.CPM_FLAG || '').split(',').filter(Boolean), TAG = proc
 const dir = `out/coppa-1582/${TAG}`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const srv = await startServer(); const b = await launchBrowser();
 const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; for (const k of f) window[k] = 1; }, FLAG);
-const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Coppa1582' }, { viewport: { width: 412, height: 915 }, prepara });
+const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Coppa1582' }, { viewport: { width: +((process.env.CPM_VP || '412x915').split('x')[0]), height: +((process.env.CPM_VP || '412x915').split('x')[1]) }, prepara });
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
 await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 90000 });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 1, policy: 'seeded', tickMs: 300 }));
