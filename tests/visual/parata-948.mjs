@@ -16,7 +16,7 @@ const med = (v) => { v = v.slice().sort((a, b) => a - b); return v.length ? v[Ma
 const g = [];
 for (const arm of ARMI) {
   const js = `/tmp/parata-948-${arm}-${process.pid}.json`;
-  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G948' : '' };
+  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G948,__CPM_NO_G1807'/* [giro 2658] dal giro 1807 sul tiro del compagno stringe anche la sua camera: col solo 948 spento la parata restava vicina */ : '' };
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   let out = null; try { out = JSON.parse(fs.readFileSync(js, 'utf8')); fs.unlinkSync(js); } catch (e) {}
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }

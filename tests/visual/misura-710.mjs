@@ -56,8 +56,8 @@ for (const o of out) for (const S of o.W) { if (S.m298 && S.m298 !== 'saved') co
   sc.push({ sd: o.sd, k: S.k, tC, tD, lead: (tC != null && tD != null) ? tC - tD : null, dz: +dz.toFixed(2), on: +on.toFixed(2), h, md, nf: f.length }); }
 for (const s of sc) console.log('  parata ' + JSON.stringify(s));
 const cont = sc.filter(s => s.tC != null);
-const dzC = []; for (const o of out) for (const S of o.W) { if (S.ok !== 'chance' || (S.m298 && S.m298 !== 'saved')) continue; const f = S.f; const iC = f.findIndex(x => x[1] !== 'assist_shot'); if (iC < 0) continue; dzC.push(+Math.abs(f[iC][12] - f[0][12]).toFixed(2)); }
-const RIEP = { parate: sc.length, conContatto: cont.length, tuffoPrima: cont.filter(s => s.tD != null && s.tD <= s.tC).length, dzContatto: dzC, forzate: out.reduce((a, o) => a + (o.P || 0), 0), assist: es, arrivati: arr, gol };
+const dzC = [], gesC = []; for (const o of out) for (const S of o.W) { if (S.ok !== 'chance' || (S.m298 && S.m298 !== 'saved')) continue; const f = S.f; const iC = f.findIndex(x => x[1] !== 'assist_shot'); if (iC < 0) continue; dzC.push(+Math.abs(f[iC][12] - f[0][12]).toFixed(2)); gesC.push((f.slice(0, iC + 1).filter(x => /^gk_/.test(x[3])).pop() || [])[3] || ''); }
+const RIEP = { parate: sc.length, conContatto: cont.length, tuffoPrima: cont.filter(s => s.tD != null && s.tD <= s.tC).length, dzContatto: dzC, gesto: gesC, forzate: out.reduce((a, o) => a + (o.P || 0), 0), assist: es, arrivati: arr, gol };
 const ok = sc.filter(s => s.lead != null); const med = (v) => { v = v.slice().sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
 console.log('PARATE ' + sc.length + ' · con tuffo ' + ok.length + ' · anticipo tuffo->contatto mediano ' + med(ok.map(s => s.lead)) + ' ms · spostamento portiere mediano ' + med(sc.map(s => s.dz)) + ' u · portiere nel quadro ' + med(sc.map(s => s.on)) + ' · altezza apparente mediana ' + med(sc.map(s => s.h)) + ' · distanza minima mediana ' + med(sc.map(s => s.md)));
 console.log('RIEPILOGO ' + JSON.stringify(RIEP));
