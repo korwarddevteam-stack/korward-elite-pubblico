@@ -16,7 +16,7 @@ const TESTIMONE = rosso => {
     const B = window.__CPM_BALL(), bx = B.x - 50, bz = (B.y - 50) * 0.68, by = B.worldY; let m = 9;
     for (const q of window.__CPM_AV1029()) {
       if (!q || !q.root || !q.root.visible || !q.proc || q.proc._isGk || q.proc._isHero || q.proc._squadra1861 !== 'away' || Math.hypot(bx - q.root.position.x, bz - q.root.position.z) > 7) continue;
-      if (!q._o63) { q._o63 = []; q.root.traverse(o => { if (o.isBone && o.parent && o.parent.isBone && !/finger|thumb|index|middle|ring|pinky|hair|root|twist|^ik_/i.test(o.name)) q._o63.push(o); }); }
+      if (!q._o63 || q._r63 !== (q.visualRoot || q.root)) { q._r63 = q.visualRoot || q.root; q._o63 = []; (q.visualRoot || q.root).traverse(o => { if (o.isBone && o.parent && o.parent.isBone && !/finger|thumb|index|middle|ring|pinky|hair|root|twist|^ik_/i.test(o.name)) q._o63.push(o); }); }
       for (const o of q._o63) { const e = o.matrixWorld.elements, p = o.parent.matrixWorld.elements, dx = p[12] - e[12], dy = p[13] - e[13], dz = p[14] - e[14], l = dx * dx + dy * dy + dz * dz; if (l > 1.2) continue;
         const t = l ? Math.max(0, Math.min(1, ((bx - e[12]) * dx + (by - e[13]) * dy + (bz - e[14]) * dz) / l)) : 0; m = Math.min(m, Math.hypot(bx - e[12] - dx * t, by - e[13] - dy * t, bz - e[14] - dz * t)); } }
     window.__M63.push([bx, bz, m, performance.now()]);
