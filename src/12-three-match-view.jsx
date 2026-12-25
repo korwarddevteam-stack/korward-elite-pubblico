@@ -3935,6 +3935,16 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
    ognuno in una cache diversa: invece di rincorrerli uno per uno, qui si annota (con riferimenti deboli) chi riceve un ascoltatore 'dispose' e
    allo smontaggio si staccano solo quelli del renderer finito. Le sue funzioni si riconoscono perche' stanno su quasi tutto cio' che ha disegnato. */
 const _REG2482=[],_VISTI2482=new WeakSet();
+/* [giro 2482b] I TESTIMONI SU window CHE TENEVANO UNA SCENA FINITA. Misurato col robot giocatore (tocchi veri, senza ?cpmtest=1, istantanea della
+   memoria nella Home dopo la 2a partita): la scena della partita finita restava viva da window.__CPM_LUCE1676.F (le luci del giro 1676 con il loro
+   bersaglio di disegno, ascoltato dal renderer finito) e quella degli autografi da window.__CPM_AUT883 (il pennarello e i corpi). Allo smontaggio
+   il testimone resta leggibile dalle sonde ma solo coi suoi valori semplici: numeri, testi, elenchi di valori e oggetti semplici di valori. */
+function _spoglia2482(o,d){try{if(!o||typeof o!=='object'||(typeof window!=='undefined'&&window.__CPM_NO_G2482))return o;d=d|0;
+  for(const k of Object.keys(o)){const v=o[k];if(v===null||typeof v!=='object'&&typeof v!=='function')continue;
+    if(Array.isArray(v)){if(v.every(x=>x===null||typeof x!=='object'&&typeof x!=='function'))continue;if(d<3&&v.every(x=>x&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype)){v.forEach(x=>_spoglia2482(x,d+1));continue;}}
+    else if(ArrayBuffer.isView(v))continue;
+    else if(d<3&&Object.getPrototypeOf(v)===Object.prototype){_spoglia2482(v,d+1);continue;}
+    try{delete o[k];}catch(_e){}}}catch(_e){}return o;}
 (function(){try{if(typeof THREE==='undefined'||typeof WeakRef==='undefined')return;for(const P of [THREE.BufferGeometry.prototype,THREE.Material.prototype,THREE.Texture.prototype]){const a0=P.addEventListener;if(!a0||a0._p2482)continue;
   const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}return a0.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
 function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(),g=(o,k)=>{if(!o||V.has(o))return;V.add(o);const L=o._listeners&&o._listeners.dispose;if(L)for(const f of L)C[k].set(f,(C[k].get(f)||0)+1);};
@@ -24909,6 +24919,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
 
       };const _p3_219=()=>{
       try{_stacca2482(_F2482);}catch(_e2482){}
+      try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
+      try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
       if(typeof window!=='undefined'&&window.__CPM_NO_G219){_p1_219();_p2_219();_p3_219();}

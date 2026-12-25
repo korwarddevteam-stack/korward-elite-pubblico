@@ -64,3 +64,56 @@ tema-unico, griglia-mobile, render-3d-023, tunnel-285, home-298, web-237, career
 le altre sentinelle. **battito-264 rosso** (verde: divergenti 3 su 3, prima voce diversa al minuto 3): rosso identico
 sulla 713 senza questa modifica (stessa riga «divergenti 3 su 3 coppie», copia pulita di HEAD), quindi non viene da qui.
 Non è fra i rossi del treno grande di stanotte (commit 0aa41b37): da guardare a parte.
+
+## Secondo pezzo (2482b): la corsa rara con due scene
+
+Prese tre istantanee in più; nella terza (617 MB, 2 scene) la scena vecchia restava per una strada sola:
+`TESTE470.fb590` → `WebGLFramebuffer` → contesto della partita finita → tela 410×773 → suo ascoltatore → vista intera.
+È il framebuffer con cui la difesa delle teste (giri 590/1035, src/16) legge una riga della trama dalla scheda: stava in
+`TESTE470`, che vive per tutta la sessione, ed era sempre del contesto della partita in cui era nato.
+
+Correzione (src/16, stesso rosso `__CPM_NO_G2482`): un framebuffer per contesto in una `WeakMap` (`_fb2482`), che muore
+col contesto; allo smontaggio della vista (src/12) le letture ancora in viaggio su quel contesto escono dalla coda
+`Q1035` (`_lasciaGl2482`). Le letture e il confronto restano identici.
+
+Misura (3 partite, tappa senza agganci): **1 scena in 5 corse su 5** (prima 2 corse su 10 con 2 scene). Da sola
+403 MB alla 3ª partita; quattro corse insieme 431-444 MB (le corse in parallelo gonfiano il numero di 20-30 MB, i volti
+cotti sono gli stessi: 38). Il residuo sopra la 1ª partita (355 MB) è la cache dei volti piena (48 teste).
+
+## Terzo pezzo (2482b): il percorso del giocatore
+
+La prova da giocatore sulla 721 (robot del thread «Provare ogni versione come un giocatore»,
+`/mnt/project-files/giri/test-player-2516/bot721.mjs`: tocchi veri, niente `?cpmtest=1`, 2×) leggeva 520/805/674 MB al
+fischio, senza raccolta forzata e con la scena in campo ancora montata. Rifatto lo stesso percorso con una copia del
+robot che **forza la raccolta** e **conta scene e renderer vivi** (`Runtime.queryObjects` sul prototipo di
+`THREE.Scene`/`WebGLRenderer`) al fischio, al ritorno in Home e ogni 40 passi.
+
+⚠️ Trappola dello strumento: `queryObjects` senza `objectGroup` + `releaseObjectGroup` lascia l'elenco in mano alla
+console di DevTools, che tiene vive le scene contate: i primi conteggi (1→2→4→5) erano in parte la sonda. I numeri
+sotto sono col gruppo rilasciato.
+
+**Istantanea nella Home dopo la 2ª partita** (corsa sulla mia versione, 4 scene contate, 2 reali): la scena della
+partita restava viva da `window.__CPM_LUCE1676.F` (le luci del giro 1676, col loro bersaglio di disegno ascoltato dal
+renderer finito: renderer → contesto → tela → vista), quella degli autografi da `window.__CPM_AUT883` (il pennarello e i
+corpi). Lo stesso schema (`window.__CPM_X=stato` con dentro corpi e scena) l'hanno altre sette scene fuori campo.
+
+**Correzione** (rosso `__CPM_NO_G2482`): `_spoglia2482` (src/12) lascia al testimone, allo smontaggio, i soli valori
+semplici (numeri, testi, elenchi di valori, oggetti semplici di valori fino a tre livelli); le sonde leggono ancora
+gli stessi campi. Chiamata allo smontaggio della partita (luci 1676) e di autografi 883, impegni 863, infermeria 1018,
+ritiro 481, sala stampa 1187, ufficio 862, firma 1019, bordocampo 876 (in queste dopo lo smontaggio, `setTimeout 0`,
+perché il rilascio legge ancora i campi dello stato).
+
+| robot giocatore, GC forzato | Home dopo 1ª | Home dopo 2ª | fischio 3ª | fine corsa |
+|---|---|---|---|---|
+| 721 (corsa c) | 329 MB · 1 scena | 543 MB · 2 scene | 558 MB · 2 scene | pagina chiusa |
+| 721 (corsa b, conteggio non rilasciato) | 323 · 1 | — | 779 · 4 | 983 · 5 |
+| mia versione | **129 MB · 0 scene** | **144 MB · 0 scene** | 344 MB · 1 scena (quella in campo) | 347 MB · 1 |
+
+Il robot non fa due volte lo stesso percorso (scelte e settimane diverse), quindi i bracci si confrontano sullo stesso
+momento, non riga per riga. Non confermato sul telefono.
+
+Catena del pezzo 2482b (`node ci-runner.mjs giro memoria-vera-1840 autografi-1184 sala-1187 ufficio-1169
+infermeria-1183 ritiro-1182 bordocampo-1173 firma-1178 impegni-863 zona-mista-2048`): **25/27 verdi**. Rossi:
+battito-264 e bordocampo-1173 («B prato: verde 6.97 < 2 x rosso 3.54»), entrambi identici sulla 713 senza questa
+modifica (copia pulita di HEAD). volti-gpu-590 (giro precedente) nel braccio rosso «non giudicato» sia sulla 713 sia qui
+(5-7 trame lette, ne servono 10): strumento, non questa modifica.
