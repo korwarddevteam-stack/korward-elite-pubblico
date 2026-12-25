@@ -28,3 +28,4 @@ Non girati: gate completo e partita-vera (il motore non è toccato).
 - **`guida-2655` a 384×758**: le lezioni «voto» e «avanti» nel gioco compaiono (foto della fine del provino). Il controllo aveva due debolezze: cercando un tasto che comincia per «Salta» poteva premere «Salta la guida», e il tetto di 700 s poteva finire a partita in corso su una macchina lenta. Corrette tutte e due; quale delle due abbia prodotto i due rossi segnalati non è confermato.
 - **`indietro-1570`**: gira sul sito vero, quindi vede la freccia; cercava il tasto dal testo, ora anche dall'etichetta.
 - `strisce-1433` e `ferma-salto` sono rossi uguali sulla 7.999.722: non toccati.
+- **Fine partita col testo al 200% a 360 px**: il nome di chi segna usciva di pochi punti dal riquadro (`testo-grande-400`, rosso uguale sulla 7.999.722). Ora va a capo: rosso prima, verde dopo.
