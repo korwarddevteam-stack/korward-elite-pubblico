@@ -48,7 +48,9 @@ try {
       for (const x of [r1, v1, v2]) if (x.pe.length) no(`B ${id}: ${x.pe[0]}`); if (r1.t) no(`B ${id}: il rosso non spegne`); if (!v1.t || !v2.t) { no(`B ${id}: testimone assente`); continue; }
       if (v1.t.tema === v2.t.tema) no(`B ${id}: due anni uguali (${v1.t.tema})`);
       for (const v of [v1, v2]) { const q = `C ${id} ${v.t.tema}`; if (v.folla > v.t.spettatori) no(`B ${id}: ${v.folla} sagome per ${v.t.spettatori} spettatori`); if (v.tri > r1.tri * 1.02) no(`${q}: triangoli ${v.tri} contro ${r1.tri}`); if (v.calls > r1.calls + (v.t.lv ? 6 : 26)) no(`${q}: chiamate ${v.calls} contro ${r1.calls}`); if (v.mpx > r1.mpx * 1.02) no(`${q}: tele ${v.mpx} contro ${r1.mpx}`);
-        if (v.ms > r1.ms * 1.15) no(`${q}: disegno ${v.ms} contro ${r1.ms} ms`); } }
+        if (v.ms > r1.ms * 1.15) { // macchina contesa: una sola rimisura, dei due bracci di fila
+          const r = await scena(id, sn, true), w = await scena(id, v === v1 ? sn : sn + 1, false); console.log(`${q}: rimisurato ${w.ms} contro ${r.ms} ms (prima ${v.ms} contro ${r1.ms})`);
+          if (w.ms > r.ms * 1.15) no(`${q}: disegno ${w.ms} contro ${r.ms} ms`); } } }
     if (!(V[0].folla * 2 < V[1].folla && V[1].folla < V[2].folla)) no(`B sagome ${V.map(v => v.folla)}`);
   }
   if (SOLO.includes('D')) for (const [id, attesi] of [['sal', 3], ['gen', 4], ['juve', 5]]) for (const rosso of [false, true]) {
@@ -56,6 +58,7 @@ try {
     const page = await pagina(rosso, { phase: 'career', player: { name: 'Presenta Prova', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 4, week: 1, age: 24, ovr: 80, tutorialDone: true, campDone: true, jerseyNum: 9, jerseyNumSeason: 4, presidentModalSeason: 4, drawSeen: 4, mercatoSeen: 4, coachPactSeason: 4, presentedClub: id, presentSeason: 4, club, stats: { 'velocità': 78, tecnica: 78, fisico: 76, 'mentalità': 76, tiro: 80, passaggio: 76, dribbling: 79, posizionamento: 78 }, form: 80, morale: 72, fatigue: 25, coachTrust: 70, teamChemistry: 60, popularity: 45, bankBalance: 1e6, goals: 0, assists: 0, matches: 0, matchHistory: [], contract: { duration: 3, wage: 400000, expiresAtSeason: 8 } } });
     await sleep(900); await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 25000 }); await sleep(800);
     const testi = []; await page.evaluate(() => window.__CPM_CAREER.apriPresentazione(0)); await sleep(1500);
+    await page.waitForFunction(() => !/caricamento dei giocatori/i.test(document.body.innerText || ''), null, { timeout: 60000 }).catch(() => no(`D ${id}: il caricamento non finisce`)); // il cartello copriva la riga dello speaker
     for (let k = 0; k < 9; k++) { testi.push(await page.evaluate(() => (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 220))); const av = page.getByRole('button', { name: /^Avanti/i }).first(); if (!(await av.count())) break; await av.click({ timeout: 8000 }); await sleep(700); }
     const chiamati = testi.length - 3; console.log('D', id, rosso ? 'ROSSO' : 'verde', chiamati, '·', testi[0], '·', testi[1]);
     if (page.pe.length) no(`D ${id}: ${page.pe[0]}`); if (chiamati !== (rosso ? 5 : attesi)) no(`D ${id} ${rosso ? 'rosso' : 'verde'}: ${chiamati} chiamati`); if (!rosso && !/\d\.\d{3} SPETTATORI/.test(testi[0])) no(`D ${id}: niente spettatori all'apertura`); if (rosso && !/SERATA DI PRESENTAZIONE/.test(testi[0])) no(`D ${id}: rosso senza la riga di prima`); await page.context().close(); }
