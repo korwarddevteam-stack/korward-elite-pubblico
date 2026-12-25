@@ -1802,6 +1802,7 @@
     "scene-2253": "node scene-2253.mjs && node scene-2253.mjs --rosso",
     "home-2254": "node home-2254.mjs && node home-2254.mjs --rosso",
     "guida-2255": "node guida-2255.mjs && node guida-2255.mjs --rosso",
+    "testo-2256": "CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256 node testo-grande-400.mjs && (CPM_ROSSO400=2256 CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256r node testo-grande-400.mjs; test $? -ne 0)",
     "intro-2202": "node intro-2202.mjs && node intro-2202.mjs --rosso",
     "finestre-2164": "node finestre-2164.mjs && node finestre-2164.mjs --rosso",
     "riepilogo-2119": "node riepilogo-2119.mjs && node riepilogo-2119.mjs --rosso",

@@ -14722,7 +14722,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           return(<div data-cpm="tuo2080" style={{display:"grid",gridTemplateColumns:"repeat("+_t2080.length+",1fr)",gap:6}}>
             {_t2080.map(s=>(
               <Card key={s.l} style={{padding:"8px 4px",textAlign:"center"}}>
-                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
+                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:(typeof window!=="undefined"&&window.__CPM_NO_G2257)?1:1.15/* [giro 2257 · PO-2484] a 430 px col testo al 200% il numero alto una riga sola copriva l'etichetta sotto (testo-grande-400) */,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
               </Card>
             ))}
           </div>);})()}
