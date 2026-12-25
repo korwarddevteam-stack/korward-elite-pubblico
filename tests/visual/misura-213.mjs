@@ -118,6 +118,8 @@ for (const dove of DOVE) {
     const TRIAL = { ph: 'offers', slot: 0, res: [{ goals: 2, assists: 1, rating: 7.4 }, { goals: 2, assists: 0, rating: 7.6 }, { goals: 3, assists: 1, rating: 8.1 }],
       p: { name: 'Tocco Probe', nation: 'Italia', avatarId: 0, ovr: 58, age: 16, proStatus: 'youth', archetype: 'finalizzatore', stats: { 'velocità': 60, tecnica: 58, fisico: 56, 'mentalità': 57, tiro: 62, passaggio: 56, dribbling: 60, posizionamento: 58 } } };
     await p.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO ? ['__CPM_NO_G213'] : [], trial: TRIAL });
+    /* [giro 1325, sul modello del 2165] INIT del banco spegne i modelli 3D (__CPM_GLB=false: misura della presentazione 2D); questa sonda giudica la scena 3D della partita e la vuole col gioco vero, a corpi accesi */
+    await p.addInitScript(() => { try { delete window.__CPM_GLB; } catch (e) { window.__CPM_GLB = undefined; } });
     try { await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
       await p.waitForFunction(() => /Offerte ricevute/.test(document.body.innerText || ''), null, { timeout: 60000 }); await sleep(800);
       const t = await p.evaluate(() => [...document.querySelectorAll('button')].filter(x => x.offsetParent).map(x => (x.textContent || '').trim().slice(0, 30)));

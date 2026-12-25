@@ -19,6 +19,12 @@
    Ganci di collaudo: ?cpmtest=1 (fase della partita, avvio della partita dal salvataggio, risoluzione della scelta). Nessuna rete esterna.
    Prova del rosso (CPM_PROVA_ROSSO=1): __CPM_NO_G1200 + __CPM_NO_G1200B = il gioco della 7.999.523, la partita intera DEVE cadere su (1);
    e uno strato finto semitrasparente con testo sopra la partita DEVE cadere su (3) (il metro delle sovrapposizioni vede davvero).
+   [giro 2353 · PO-2580] IL VELO SI MISURA DENTRO LA PAGINA. Sotto il velo dell'ingresso la pagina e' occupata (corpi, programmi
+   grafici, prime trame): il campione successivo della prova arrivava 28-33 s dopo, a velo gia' tolto, e un velo di 17-27 s veniva
+   scritto «velo massimo 0 s» (misurato il 25/12 su 7.999.703 e 704, 3 passate ciascuna). Ora un registro in pagina (un controllo a
+   ogni fotogramma, tempi di performance.now) segna apertura e chiusura di ogni velo, e la durata vera vale per veloMax e per il
+   limite VELO; e un velo visto da un campione ma durato 0 s rende la prova rossa (strumento cieco). Rosso CPM_NO_G2353=1 (solo il
+   campionamento di prima). Guardiano `npm run velo-2353`.
    Uso: node prova-sito.mjs   (CPM_SITO_DIR=<cartella> per non ricostruire; CPM_PARTITE=intera|salienti per una sola) */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -71,7 +77,8 @@ const STATO = () => {
     if (conTesto.length >= 2) { conTesto.forEach(k => insieme.add(k)); punto = punto || [fx, fy]; }
   }
   const nome = e => (e.getAttribute('data-cpm') || e.className && String(e.className).slice(0, 30) || e.tagName) + ':' + (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-  return { ph: typeof window.__CPM_PHASE === 'function' ? window.__CPM_PHASE() : null, veli, sovrapposte: insieme.size >= 2 ? { strati: [...insieme].map(k => nome(strati[k])), punto } : null };
+  const V = window.__CPM_VELO2353, vIn = V ? Math.max(V.max, V.da != null ? performance.now() - V.da : 0) / 1000 : 0;
+  return { ph: typeof window.__CPM_PHASE === 'function' ? window.__CPM_PHASE() : null, veli, vIn, sovrapposte: insieme.size >= 2 ? { strati: [...insieme].map(k => nome(strati[k])), punto } : null };
 };
 
 async function partita(tipo) {
@@ -86,9 +93,14 @@ async function partita(tipo) {
   page.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
   await page.route(/^https?:\/\//, r => { const u = r.request().url(); if (/^https?:\/\/(localhost|127\.0\.0\.1)/.test(u)) return r.fallback();/* fallback: passa al tubo del contesto */ esterne.push(u.slice(0, 80)); return r.abort(); });
   await page.addInitScript(o => { if (!sessionStorage.getItem('ps1199')) { sessionStorage.setItem('ps1199', '1'); localStorage.setItem('cpm-v3', o.s); }
+    if (!o.n2353) { const V = window.__CPM_VELO2353 = { da: null, max: 0, n: 0 };/* [giro 2353] registro del velo in pagina */
+      const vis = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; };
+      const giro = () => { try { const on = [...document.querySelectorAll('[data-cpm="attesa196"],[data-cpm="attesa233"]')].some(vis), t = performance.now();
+        if (on && V.da == null) { V.da = t; V.n++; } else if (!on && V.da != null) { V.max = Math.max(V.max, t - V.da); V.da = null; } } catch (e) {} requestAnimationFrame(giro); };
+      requestAnimationFrame(giro); }
     window.__CPM_PRESENT = 1;/* in cpmtest il taglio del teatro e' spento: la prova vuole il percorso del telefono */
     window.__CPM_GLB = true;/* in cpmtest i corpi 3D sono spenti: il telefono li carica, e il blocco al 95% stava li' */ window.__CPM_TOD = 'night'; window.__CPM_T196ON = 1;/* in cpmtest l'attesa dei corpi (giro 196) e' spenta: sul telefono c'e', e il velo del 95% e' lei */
-    if (o.r) { window.__CPM_NO_G1200 = 1; window.__CPM_NO_G1200B = 1; } if (o.f) Object.assign(window, o.f);/* CPM_FLAGS: bandiere rosse dei guardiani che usano questa prova */ }, { s: SAVE, r: ROSSO && tipo === 'intera', f: process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : null });
+    if (o.r) { window.__CPM_NO_G1200 = 1; window.__CPM_NO_G1200B = 1; } if (o.f) Object.assign(window, o.f);/* CPM_FLAGS: bandiere rosse dei guardiani che usano questa prova */ }, { s: SAVE, n2353: process.env.CPM_NO_G2353 === '1', r: ROSSO && tipo === 'intera', f: process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : null });
   const out = { tipo, fasi: [], veloMax: 0, velo: null, sovrapposte: null, risolto: false, fine: null };
   let veloDa = null, ultimaFase = null; const t0 = Date.now(); const epis = {};
   try {
@@ -108,6 +120,9 @@ async function partita(tipo) {
       if (s.veli.length) { if (veloDa == null) veloDa = t; const d = t - veloDa; if (d > out.veloMax) { out.veloMax = +d.toFixed(1); out.velo = s.veli.join(','); }
         if (d > VELO) { out.veloDiag = await page.evaluate(() => { const e = document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'); const c = e && getComputedStyle(e), r = e && e.getBoundingClientRect(); return { el: e ? [c.opacity, c.zIndex, c.background.slice(0, 60), Math.round(r.width), Math.round(r.height)] : null, centro: document.elementsFromPoint(innerWidth / 2, innerHeight / 2).slice(0, 4).map(x => x.tagName + ':' + (x.getAttribute('data-cpm') || '')) }; }).catch(() => null); await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo.jpg`) }).catch(() => {}); out.fine = 'velo'; break; } }
       else veloDa = null;
+      if (s.veli.length) out.veloVisto = true;
+      if (s.vIn > out.veloMax) { out.veloMax = +s.vIn.toFixed(1); out.velo = out.velo || 'velo (registro in pagina)'; out.veloInPagina = true;
+        if (s.vIn > VELO && !out.fine) { await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo.jpg`) }).catch(() => {}); out.fine = 'velo'; break; } }
       if (s.sovrapposte) for (const st of s.sovrapposte.strati) { const k = st.split(':')[0];/* un episodio per STRATO: dura finche' quello strato resta sovrapposto a qualcosa (il testo e lo strato sotto possono cambiare) */
         let e = epis[k]; if (!e || e.chiuso) e = epis[k + '@' + t.toFixed(1)] = epis[k] = { strato: k, strati: s.sovrapposte.strati, ph: s.ph, da: t, a: t, foto: false }; e.a = t;
         if (e.a - e.da > SOVR && !e.foto) { e.foto = true; e.strati = s.sovrapposte.strati; await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-sovrapposte.jpg`) }).catch(() => {}); } }
@@ -146,6 +161,7 @@ for (const r of R) {
   else if (r.fine === 'tempo') ko.push(`${r.tipo}: la partita non arriva al primo momento saliente risolto in ${TMAX} s (fasi ${r.fasi.map(f => f[0] + '@' + f[1]).join(' ')})`);
   if (r.tipo === 'intera' && !r.fasi.some(f => f[0] === 'walkout') && r.fine !== 'velo') ko.push('intera: l\'ingresso in campo non si e\' visto');
   if (r.sovrapposte) ko.push(`${r.tipo}: due schermate sovrapposte per ${r.sovrapposte.s} s (> ${SOVR}) da ${r.sovrapposte.da} s in ${r.sovrapposte.ph}: ${r.sovrapposte.strati.join(' | ')}`);
+  if (r.veloVisto && !(r.veloMax > 0)) ko.push(`${r.tipo}: velo visto a schermo ma misurato 0 s (strumento cieco: il registro in pagina non c'e')`);
   if (r.errori.length) ko.push(`${r.tipo}: errori di pagina ${r.errori.join(' | ')}`);
   if (r.esterne.length) ko.push(`${r.tipo}: richieste esterne ${r.esterne.join(' ')}`);
 }
