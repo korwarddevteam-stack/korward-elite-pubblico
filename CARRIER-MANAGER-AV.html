@@ -4271,7 +4271,7 @@ function stato2588(p){try{const S=p.season||1,W=p.week||1,st=ordinaClassifica259
 function momento2588(p){try{if(no2588()||!p||!p.club)return null;const F=stato2588(p);if(!F||!F.io||F.gioc<3)return null;const m=p.pres2588||{},visto=t=>(m.v||[]).some(x=>x&&x.s===F.S&&x.t===t);
   if((F.W===18||F.W===19)&&!visto("natale"))return{tipo:"natale",F};
   if(F.u18)return null;
-  if(F.W>=7&&F.W<=34&&F.W!==17&&F.W!==18&&F.W!==19&&F.resta.length>=3&&!visto("conforto")&&((F.zona&&F.senza>=3&&F.perse>=2)||(F.senza>=4&&F.perse>=3)))return{tipo:"conforto",F};
+  if(F.W>=7&&F.W<=34&&F.W!==17&&F.W!==18&&F.W!==19&&F.resta.length>=3&&!(F.L&&F.L.retroCerta)&&!visto("conforto")&&((F.zona&&F.senza>=3&&F.perse>=2)||(F.senza>=4&&F.perse>=3))&&(typeof puo2593!=="function"||puo2593(p,"presidente.conforto",{ogni:0,dist:2}).si))return{tipo:"conforto",F};
   if(!F.resta.length&&F.fatte.length>=10&&!visto("grazie")){const tit=typeof titleClinchedNow==="function"&&titleClinchedNow(p),sal=p.salv394&&p.salv394.s===F.S,pp=F.prima&&F.prima.playerPos||0;
     if(!tit&&!sal&&!F.zona&&F.pos>1&&((F.ob&&F.pos<=F.ob)||(pp&&F.pos<pp)))return{tipo:"grazie",F,meglio:!!(pp&&F.pos<pp&&!(F.ob&&F.pos<=F.ob)),pp};}
   return null;}catch(_e){return null;}}
@@ -4313,9 +4313,11 @@ function dati2588(p,m){try{const F={...m.F,pp:m.pp},t=m.tipo,us=(p.pres2588&&p.p
   return{tipo:t,vr:F.S-1,f2588:t==="conforto",chi,ids:id,frase1:f1,frase2:f2,capNome:"presidente-"+((p&&p.club)||""),capRuolo:chi,frase:f1,parole:f2,testata:nat?"Brindisi di Natale":t==="grazie"?"Il grazie del club":"Il club vi è vicino",
     brindisi:t==="conforto"?"":pe(BRINDISI2588[t],"b_"+t,"c"),domanda:"Ti passano la parola. Cosa dici?",
     scelte:nat?[{k:"compagni",t:"Brinda ai compagni",dici:pe(BRINDA2588,"m","d"),eff:"Intesa di squadra +2 · Morale +2"},{k:"presidente",t:"Ringrazia il "+F.art,dici:pe(GRAZIE2588,"g","e"),eff:F.u18?"Morale +4":"Rapporto col presidente +3 · Morale +2"}]:null};}catch(_e){return null;}}
+try{if(typeof window!=="undefined"&&/[?&]cpmtest=1/.test(location.search))window.__CPM_2588={momento:momento2588,dati:dati2588,applica:applica2588,frasi:{FATTI2588,SECONDA2588,PERTE2588,BRINDISI2588,BRINDA2588,GRAZIE2588}};}catch(_e){}
 /* gli effetti: uno solo, alla fine della scena (o al «Salta»); senza scelta resta il morale */
 function applica2588(p,D,come,k){if(!p||!D)return p;const m=p.pres2588||{},S=p.season||1,W=p.week||1;if((m.v||[]).some(x=>x.s===S&&x.t===D.tipo))return p;
   const q={...p,pres2588:{v:[...(m.v||[]),{s:S,w:W,t:D.tipo,k:k||null}].slice(-60),u:[...(m.u||[]).filter(x=>!D.ids.includes(x)),...(come==="no"?[]:D.ids)].slice(-90)}};if(come==="no")return q;
+  if(typeof segna2593==="function"){const g=segna2593(p,"presidente."+D.tipo,D.vr|0);if(g)q.regia2593=g;}/* la regia comune delle scene (giro 2593), se c'e' */
   const u18=(p.proStatus||"u18")!=="pro";let mo=D.tipo==="natale"?2:D.tipo==="conforto"?4:3;
   if(D.tipo==="natale"&&k==="compagni")q.teamChemistry=clamp((p.teamChemistry!=null?p.teamChemistry:60)+2,0,100);
   if(D.tipo==="natale"&&k==="presidente"){if(u18)mo+=2;else{const r=typeof tocca1008==="function"?tocca1008(p,3):null;if(r)q.pres870=r;}}
@@ -88033,7 +88035,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const scena1307Ref=useRef(false);/* [giro 1307] scena a tutto schermo aperta (vedi l'effetto sotto notify) */
   /* [giro 1308 · PO-1535] le altre scene e cerimonie a tutto schermo della carriera (spogliatoio della festa e della fascia, bordocampo,
      galà, pullman, aereo, firma) non hanno uno stato qui: si riconoscono dal loro velo nel DOM. Rosso __CPM_NO_G1308. */
-  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
+  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="discorso2588"]';
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
   /* [giro 2521 · PO-2748] IL BILANCIO NON ASPETTA FINESTRE CHE NON SI VEDONO. Misurato (salvataggio pro nato sulla 7.999.690, settimana 40,
      anche sulla 710): la stagione si chiude con l'intervista della settimana ancora aperta; sul bilancio l'intervista non e' disegnata, quindi
