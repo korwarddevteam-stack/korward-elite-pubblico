@@ -87208,7 +87208,7 @@ function LeggendeCorpo382({lista}){const[sel,setSel]=useState([]);const ord=[...
       <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>
       <div style={{flex:1,minWidth:0}}>
         <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.nome}</div>
-        <div style={{fontSize:FS.caption,color:TH.muted}}>{x.club} · {x.stagioni} stagioni · {x.gol} gol · {x.trofei} trofei</div>
+        <div style={{fontSize:FS.caption,color:TH.muted}}>{_renameClub6(x.club)} · {x.stagioni} stagioni · {x.gol} gol · {x.trofei} trofei</div>
         <div style={{fontSize:FS.caption,color:TH.goldText}}>{x.gradoE} {x.grado}</div>
       </div></div>))}
     {A&&B&&<div data-cpm="leggende-382-confronto" style={{marginTop:SP.md,borderTop:"1px solid "+TH.cardBorder,paddingTop:SP.sm}}>
@@ -87247,7 +87247,7 @@ function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.leng
     {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
         <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
-        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {c.club}</div>
+        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {_renameClub6(c.club)}</div>
           <div style={{fontSize:FS.caption,color:TH.muted}}>{c.gol} gol · {c.ast} assist · {c.pres} presenze · OVR {c.ovr}</div></div></div>
       {c.trofei.length>0&&<div style={{fontSize:FS.caption,color:TH.goldText,marginTop:3}}>🏆 {c.trofei.join(" · ")}</div>}
       {c.momento&&<div style={{fontSize:FS.caption,color:TH.text,marginTop:3}}>⭐ {c.momento}</div>}
@@ -87573,7 +87573,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
           {trophies.map((t,i)=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<trophies.length-1?"1px solid "+TH.cardBorder:"none"}}>
               <span style={{fontSize:FS.bodyLg}}>🏆</span>
-              <div><div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>S.{t.season} · {t.club}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{compLbl(t.league)}</div></div>
+              <div><div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>S.{t.season} · {_renameClub6(t.club)}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{compLbl(t.league)}</div></div>
             </div>
           ))}
         </Card></Fisarmonica>
@@ -108320,7 +108320,7 @@ function App(){
     {_ris167&&<Modal open cpm="riserva-167" pannelloCpm="riserva-167-pannello" dismissable={false} title="Copia di riserva trovata"
       footer={<><Btn v="secondary" onClick={()=>setRiservaNo(a=>[...a,_ris167.slot])}>Non ora</Btn><Btn v="primary" onClick={()=>ripristinaSlot(_ris167.slot)}>Ripristina</Btn></>}>
       <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{_ris167.motivo==="corrotto"?`Il salvataggio ${_ris167.slot+1} non si riesce a leggere.`:`Il salvataggio ${_ris167.slot+1} risulta vuoto.`} C'è una copia di riserva della tua carriera:</div>
-      <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>{_ris167.name} · {_ris167.club}</div>
+      <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>{_ris167.name} · {_renameClub6(_ris167.club)}</div>
       <div style={{fontSize:FS.small,color:TH.muted}}>Stagione {_ris167.season} · settimana {_ris167.week}</div>
       <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>Vuoi ripristinarla?</div>
     </Modal>}{/* [PO-167 · giro 29] finestra standard (Modal → ModalPannello) */}
