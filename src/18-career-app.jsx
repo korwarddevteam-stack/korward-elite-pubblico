@@ -489,7 +489,7 @@ function _g1243(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G124
 function _ord1243(st){try{return ordinaClassifica259(st||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));}catch(_e){return (st||[]).slice();}}/* [giro 1375] niente secondo ordinamento di ripiego: la classifica si ordina solo con ordinaClassifica259 (invariante del giro 259, statico di classifica-259) */
 function fotoCorsa1243(p){try{const st=p.standings||[],me=(p.club&&p.club.id)||null,so=_ord1243(st),pts={};so.forEach(x=>{if(x&&x.id)pts[x.id]=x.pts||0;});
   return {s:p.season||1,w:p.week||1,club:me,pos:me?so.findIndex(x=>x.id===me):-1,pts,caps:p.nationalCaps||0,ng:p.nationalGoals||0,
-    form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured};}catch(_e){return null;}}
+    form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured,stats:{...(p.stats||{})}};}catch(_e){return null;}}
 function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boolean);const R={squadra:null,tu:null,fatti:[]};
   const lega=mh.filter(m=>!m.cup&&!m.euro&&!m.friendly);
   const v=mh.filter(m=>m.won).length,n=mh.filter(m=>m.drew).length,pe=mh.length-v-n;
@@ -506,6 +506,7 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   /* [giro 1376 · PO-1603] i cambi sono numeri interi: la fiducia del mister cresce a decimali e il riquadro scriveva «Fiducia del mister +15.299999999999997» (treno grande 22/12, foto di gioca-188). Rosso __CPM_NO_G1376 */const _r1376=x=>(typeof window!=="undefined"&&window.__CPM_NO_G1376)?x:Math.round(x);
   if(Math.abs(dO)>=1)tu.cambi.push({k:"Valore",d:_r1376(dO)});if(Math.abs(dT)>=5)tu.cambi.push({k:"Fiducia del mister",d:_r1376(dT)});if(Math.abs(dF)>=8)tu.cambi.push({k:"Forma",d:_r1376(dF)});
   if(mh.length||tu.cambi.length)R.tu=tu;
+  if(R.tu&&_g2243()&&f.stats&&(p.season||1)===f.s)crescita2243(f.stats,p.stats).slice(0,3).forEach(x=>tu.cambi.push({k:x.n,d:x.d}));/* [giro 2243] anche il salto dice in che cosa sei cresciuto: al massimo tre attributi */
   /* da ricordare: al massimo tre, in ordine d'importanza */
   const F=[];const tr=(p.trophies||[]).slice(f.troph);
   tr.forEach(t=>F.push({p:100,e:"🏆",t:"Hai vinto "+String((t&&typeof t==='object'?(t.league||t.name||t.title):t)||"un trofeo")+(t&&t.club&&!t.isNational?(" con "+t.club):"")}));
@@ -522,6 +523,25 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
+/* [giro 2243 · PO-2470, Antonio 25/12 «Prendi spunto dal test critico e correggiamo / evolviamo il gioco» — test: «La settimana e' sottile …
+   la promessa "allenamento, eventi e crescita" si vede poco»] IL CONTO DELLA SETTIMANA. Misurato (misura-2243, una stagione di Primavera e una
+   da professionista): dopo 30 settimane su 38 in Home non restava niente (la scelta si chiudeva con un avviso di 3 secondi), la riga del mister
+   si calcolava e si buttava ogni volta che c'era una scelta, e la crescita dell'allenamento automatico (14 settimane su 38) non era scritta
+   da nessuna parte. Ora il riquadro di una riga del giro 1265 resta anche dopo una scelta, una verifica del mister e un'intervista della
+   settimana, con quello che e' cambiato davvero, e a inizio settimana dice in che cosa sei cresciuto. Nessuna finestra e nessuna fermata in
+   piu', nessun effetto cambiato: si mostra soltanto. Rosso __CPM_NO_G2243. */
+function _g2243(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G2243||window.__CPM_NO_G1265));}catch(_e){return true;}}
+const ATTR2243={"velocità":"Velocità",tecnica:"Tecnica",fisico:"Fisico","mentalità":"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};
+function crescita2243(prima,dopo){return Object.keys(ATTR2243).map(k=>({k,n:ATTR2243[k],d:Math.round((dopo&&dopo[k]||0)-(prima&&prima[k]||0)),v:Math.round(dopo&&dopo[k]||0)})).filter(x=>x.d&&(prima||{})[x.k]!=null).sort((a,b)=>b.d-a.d||b.v-a.v);}
+/* gli effetti come sono arrivati davvero: col tetto raggiunto il +6 dichiarato puo' essere un +2 */
+function effetti2243(p,ef,x){const o=[],e=ef||{},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const una=(k,n,c,d,a,b,sg)=>{if(!e[k])return;const v=Math.round(cl(c+e[k],a,b)-c);if(v)o.push({k,n,t:(v>0?"+":"−")+Math.abs(v),buono:v*sg>0});};
+  una("morale","Morale",p.morale||70,0,0,100,1);una("form","Forma",p.form||70,0,30,95,1);una("fatigue","Fatica",p.fatigue||0,0,0,100,-1);
+  una("coachTrust","Fiducia del mister",p.coachTrust||60,0,0,100,1);
+  {const v=Math.round(e.popularity?popAvviso155(p,e.popularity):0);if(v)o.push({k:"popularity",n:"Popolarità",t:(v>0?"+":"−")+Math.abs(v),buono:v>0});}
+  una("chem","Intesa di squadra",p.teamChemistry||60,0,0,100,1);
+  {const c=Math.round(p.bankBalance||0),v=e.bank!=null?Math.max(0,Math.round(c+e.bank))-c:0;if(v)o.push({k:"bank",n:"Conto",t:(v>0?"+":"−")+fmtEuro23(Math.abs(v)),buono:v>0});}
+  if(x&&x.bond)o.push({k:"bond",n:"Legame con "+x.chi,t:(x.bond>0?"+":"−")+Math.abs(x.bond),buono:x.bond>0});return o;}
 function _g2119(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2119);}catch(_e){return true;}}
 /* [giro 2164 · PO-2391] AL MASSIMO UNA FINESTRA DA SOLA A SETTIMANA. Misurato (carriera 691, prima settimana da professionista,
    save-1531, 360x640 testo +30%): la Home apriva da sola tre finestre _pop224 in fila («La tua storia», «Cambio di clima» col mister,
@@ -1549,7 +1569,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     }
   };
   /* [7.994.0] chiusura dalla prima pagina: stesso seguito di prima (dopo la conferenza pre-partita parla il mister) */
-  const chiudiIntervista24=()=>{const wasPre=(interviewModal?.matchCtx==="prematch"||interviewModal?.matchCtx==="presentazione");setInterviewModal(null);
+  const chiudiIntervista24=()=>{if(interviewModal&&interviewModal.matchCtx==="weekly"&&interviewModal.tot){const _t=interviewModal.tot,_pn=(interviewModal.paper&&interviewModal.paper.name)||"",_e=[["Morale",_t.m],["Popolarità",_t.p],["Fiducia del mister",_t.t],["Forma",_t.f]].filter(x=>x[1]).map(([n,v])=>({k:n,n,t:(v>0?"+":"−")+Math.abs(v),buono:v>0}));
+    const _q0=String((interviewModal.q0&&interviewModal.q0.q)||"").replace(/^[«"]|[»"]$/g,"");conto2243({event:{e:"🎙️",txt:_q0?"«"+_q0+"»":"Hai risposto ai giornalisti."},chi:"Intervista"+(_pn?" · "+_pn:""),scelta:"Intervista della settimana",intervista:1,eff:_e});}/* [giro 2243] */
+    const wasPre=(interviewModal?.matchCtx==="prematch"||interviewModal?.matchCtx==="presentazione");setInterviewModal(null);
     if(wasPre){const _disc=pendingMisterDiscorsoRef.current;pendingMisterDiscorsoRef.current=null;if(_disc)setTimeout(()=>setMisterDiscorsoModal(_disc),350);else if(attesaConf194Ref.current)setScreen("match");attesaConf194Ref.current=false;}};
 
   // global keyboard shortcuts
@@ -2573,6 +2595,13 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
     if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
     setWeekLiveModal(null);},[weekLiveModal]);// eslint-disable-line
+  /* [giro 2243] la crescita della settimana appena passata: differenza fra gli attributi di ieri e quelli di oggi nel momento in cui la settimana
+     cambia, in un posto solo (i cinque percorsi che fanno passare la settimana non si toccano). Durante la corsa la racconta il riepilogo. */
+  const statRef2243=useRef(null);const[cresc2243,setCresc2243]=useState(null);
+  useEffect(()=>{const s=player.season||1,w=player.week||1,r=statRef2243.current;statRef2243.current={s,w,stats:{...(player.stats||{})}};
+    if(!r||(r.s===s&&r.w===w))return;const corsa=!!(salta163&&salta163.fase==="corsa");
+    const d=(_g2243()&&!corsa&&r.s===s)?crescita2243(r.stats,player.stats):[];setCresc2243(d.length?{s,w,d}:null);if(d.length)setAp1265(false);},[player.season,player.week,player.stats]);// eslint-disable-line
+  const conto2243=(o)=>{try{if(!_g2243()||(salta163&&salta163.fase==="corsa"))return;setSett1265({changes:{},...o,w:player.week||1,s:player.season||1});setAp1265(false);}catch(_e){}};
   /* [giro 1006 · PO-1160, scelta di Antonio sulla scheda 15/12 20:01 UTC «Toglila del tutto»] NIENTE FINESTRA PRE-PARTITA. Il prompt resta lo
      stato che porta la partita della settimana (decisione del mister, «Vai al prossimo momento», scorciatoie), ma non si disegna piu':
      appena la decisione del mister c'e', si fa da soli quello che faceva il tasto giusto della finestra.
@@ -2652,6 +2681,7 @@ const getThisWeekMatchday=()=>{
                     diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:"🧑‍💼",headline:`Verifica trimestrale: ${_m660.perf==="excellent"?"ottima forma":"media forma"}`,body:`W.${p.week||1} — risposta: "${ch.txt}"`,color:_m660.perf==="excellent"?TH.txGreen:_m660.perf==="bad"?"#dc2626":"#ca8a04"}]),
                   }));
                   setMonthlyReviewModal(null);
+                  conto2243({event:{e:"🧑‍💼",txt:"«"+String(_m660.line||"")+"»"},chi:"Verifica del mister",scelta:String(ch.txt||""),eff:effetti2243(player,ef)});/* [giro 2243] */
                   const cts=(ef.coachTrust||0);notify(`${ch.txt.slice(0,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
   };
   /* [giro 660 · PO-851] durante la corsa passano da sole le finestre di ROUTINE (opzione consigliata, scheda al PO 05/12):
@@ -3110,7 +3140,7 @@ const getThisWeekMatchday=()=>{
          Non cambia il gioco: nessun pescaggio, nessun contatore. Zona G ferma per tutto il resto. Rosso __CPM_NO_APRIIMP157. */
       apriImpulso:(id)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_APRIIMP157)return "spento";const im=(WEEKLY_IMPULSES||[]).find(x=>x&&x.id===id);if(!im)return "sconosciuto";
         const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[im.cat]||"💡";
-        setWeekLiveModal({event:{txt:resolveEvText(im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id});return true;}catch(e){return "error:"+(e&&e.message);}},
+        setWeekLiveModal({event:{txt:resolveEvText(im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id,coachMsg:pickCoachWeekMsg(player)});return true;}catch(e){return "error:"+(e&&e.message);}},
       avv166:()=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id));return av?{id:av.id,peso:calcMatchWeight(player,av.id,player.standings||[],player.week||1)}:null;}catch(e){return null;}},/* [giro 166] sola sonda: l'avversario che apriPartita mette nel prompt e il suo peso */
       apriPartita:(stato,tipo166)=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id))||{id:"x",n:"FC Avversario"};
         setCoachDecision({status:stato||"starter",reason:"Sei tra i migliori della rosa: il mister non può lasciarti fuori."});
@@ -6319,13 +6349,15 @@ const getThisWeekMatchday=()=>{
       }
       return upd;
     });
+    const _eff2243=effetti2243(player,ef,(choice.bond&&weekLiveModal&&weekLiveModal.teammate&&weekLiveModal.teammate.name)?{bond:choice.bond,chi:weekLiveModal.teammate.name}:null);
+    const efV={...ef};if(_g2243())["morale","form","fatigue","coachTrust"].forEach(k=>{if(!ef[k])return;const x=_eff2243.find(e=>e.k===k);efV[k]=x?+x.t.replace("−","-"):0;});/* [giro 2243] l'avviso e il riquadro dicono lo stesso numero, quello vero: col tetto raggiunto l'avviso scriveva +6 e il morale saliva di 3 */
     const bits=[];
-    if(ef.morale)bits.push(`${(ef.morale<0&&!_no190("A"))?"😟":"😄"}${ef.morale>0?"+":""}${ef.morale}`);/* [giro 190 G181-01] faccina triste sul morale che scende */
-    if(ef.form)bits.push(`💪${ef.form>0?"+":""}${ef.form}`);
-    if(ef.fatigue)bits.push(`⚡${ef.fatigue>0?"+":""}${ef.fatigue}`);
+    if(efV.morale)bits.push(`${(efV.morale<0&&!_no190("A"))?"😟":"😄"}${efV.morale>0?"+":""}${efV.morale}`);/* [giro 190 G181-01] faccina triste sul morale che scende */
+    if(efV.form)bits.push(`💪${efV.form>0?"+":""}${efV.form}`);
+    if(efV.fatigue)bits.push(`⚡${efV.fatigue>0?"+":""}${efV.fatigue}`);
     {const _dp155=popAvviso155(player,ef.popularity);/* [giro 155 B6, collaudo 177: «+3 dichiarato, +1 effettivo»] l'avviso dice cio' che si applica (popGain), non il valore grezzo. Rosso __CPM_NO_G155_B6 */
     if(_dp155)bits.push(`⭐${_dp155>0?"+":""}${_dp155}`);}
-    if(ef.coachTrust)bits.push(`🤝${ef.coachTrust>0?"+":""}${ef.coachTrust}`);
+    if(efV.coachTrust)bits.push(`🤝${efV.coachTrust>0?"+":""}${efV.coachTrust}`);
     if(bits.length)notify(bits.join(" "));
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
     // Sprint 69: notify bond milestone
@@ -6339,6 +6371,8 @@ const getThisWeekMatchday=()=>{
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
     try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
+    if(weekLiveModal)conto2243({event:weekLiveModal.event,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
+      eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
     setWeekLiveModal(null);
   };
 
@@ -9244,30 +9278,35 @@ const getThisWeekMatchday=()=>{
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
   /* [giro 1265 · PO-1492] il riquadro della settimana: una riga (icona · racconto · freccia · ×), alta come un tasto, sopra «Da decidere».
      Aperto mostra il racconto intero, le variazioni e la riga del mister. Misurato col guardiano settimana-1265 (360 px testo 130%). */
-  const _box1265=()=>{const m=sett1265;if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
-    if(m.s!==(player.season||1)||m.w!==(player.week||1))return null;
-    const ap=ap1265,_t0=String((m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
+  const _box1265=()=>{const _ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);const cr=(_g2243()&&_ora(cresc2243))?cresc2243:null;
+    const m=_ora(sett1265)?sett1265:(cr?{cresc:1,s:cr.s,w:cr.w,changes:{},event:{e:cr.d[0].d>0?"📈":"📉",txt:(cr.d[0].d>0?"Allenamento: ":"Gli anni pesano: ")+cr.d.filter(x=>x.d*cr.d[0].d>0).map(x=>x.n+" "+(x.d>0?"+":"−")+Math.abs(x.d)).join(", ")}}:null);if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
+    const ap=ap1265,_t0=String(m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
     const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
     const vv=[["morale","Morale",1],["form","Forma",1],["fatigue","Fatica",-1]].map(([k,lb,sg])=>{const v=(m.changes||{})[k];if(!v)return null;return{k,lb,v,buono:v*sg>0};}).filter(Boolean);
+    const eff=m.eff||[],primo=eff[0],rac=m.scelta?String((m.event&&m.event.txt)||"").trim():"";
     return(<section data-cpm="settimana1265" data-aperta={ap?1:0} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
       <div style={{display:"flex",alignItems:"center",minHeight:36}}>
         <button type="button" data-cpm="settimana1265-apri" aria-expanded={ap} onClick={()=>setAp1265(a=>!a)} className="cpm-press cpm-focus"
           style={{flex:"1 1 0",minWidth:0,minHeight:36,display:"flex",alignItems:ap?"flex-start":"center",gap:SP.sm,padding:ap?`${SP.sm}px 0 ${SP.xs}px ${SP.md}px`:`0 0 0 ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>
           <span aria-hidden="true" style={{flexShrink:0,fontSize:FS.body,lineHeight:1.2}}>{ic}</span>
           <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
-            <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted,display:ap?"block":"none"}}>{m.isRehab?"Riabilitazione":"Settimana "+m.w}</span>
-            <span style={{fontSize:FS.small,lineHeight:ap?1.45:1.25,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{txt}</span>
+            <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted,display:ap?"block":"none"}}>{m.isRehab?"Riabilitazione":m.cresc?"La settimana scorsa":"Settimana "+m.w+(m.chi?" · "+m.chi:"")}</span>
+            <span style={{fontSize:FS.small,lineHeight:ap?1.45:1.25,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{ap&&m.scelta&&!m.intervista?"Hai scelto: ":""}{txt}</span>
           </span>
+          {!ap&&primo&&<span data-cpm="settimana2243-effetto" className="cpm-num" style={{flexShrink:0,...fsTV(FS.caption,FW.bold),color:primo.buono?TH.txGreen:TH.txRed}}>{primo.n==="Fiducia del mister"?"Fiducia":primo.n.indexOf("Legame")===0?"Legame":primo.n} {primo.t}</span>}
           <span aria-hidden="true" style={{flexShrink:0,alignSelf:"center",display:"inline-block",color:TH.muted,fontSize:FS.small,transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span>
         </button>
-        <button type="button" data-cpm="settimana1265-chiudi" aria-label="Chiudi" onClick={()=>{setSett1265(null);setAp1265(false);}} className="cpm-press cpm-focus"
+        <button type="button" data-cpm="settimana1265-chiudi" aria-label="Chiudi" onClick={()=>{setSett1265(null);setCresc2243(null);setAp1265(false);}} className="cpm-press cpm-focus"
           style={{flexShrink:0,alignSelf:ap?"flex-start":"center",width:44,height:36,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:0,color:TH.muted,fontSize:FS.bodyLg,cursor:"pointer",fontFamily:"inherit"}}>×</button>
       </div>
-      {ap&&(vv.length>0||m.isRehab||m.coachMsg)&&(
+      {ap&&(vv.length>0||m.isRehab||m.coachMsg||rac||eff.length>0||cr)&&(
         <div data-cpm="settimana1265-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:`0 ${SP.md}px ${SP.md}px`}}>
           {m.isRehab&&<div style={{fontSize:FS.small,color:TH.txAmber}}>{m.injuryLabel} — ancora {m.injuryWeeks} settiman{m.injuryWeeks===1?"a":"e"} di stop</div>}
+          {rac&&<div data-cpm="settimana2243-racconto" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{rac}</div>}
+          {eff.length>0&&<div data-cpm="settimana2243-effetti" style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{eff.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:TH.bgRed,color:x.buono?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.t}</span>)}</div>}
           {vv.length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{vv.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:(x.k==="fatigue"?TH.bgAmber:TH.bgRed),color:x.buono?TH.txGreen:(x.k==="fatigue"?TH.txAmber:TH.txRed),...fsTV(FS.caption,FW.bold)}}>{x.lb} {x.v>0?"+":""}{x.v}</span>)}</div>}
           {m.coachMsg&&!m.isRehab&&<div style={{borderLeft:`3px solid ${TH.cardBorder}`,paddingLeft:SP.sm}}><div style={{...fsTV(FS.caption,FW.bold),color:TH.muted,textTransform:"uppercase",letterSpacing:"0.08em"}}>Il mister</div><div style={{fontSize:FS.small,color:TH.text,fontStyle:"italic"}}>«{m.coachMsg}»</div></div>}
+          {cr&&<div data-cpm="settimana2243-crescita" style={{display:"flex",flexDirection:"column",gap:SP.xs}}><div style={{...fsTV(FS.caption,FW.bold),color:TH.muted,textTransform:"uppercase",letterSpacing:"0.08em"}}>{cr.d[0].d>0?"Allenamento":"Condizione fisica"}</div><div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{cr.d.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.d>0?TH.bgGreen:TH.bgRed,color:x.d>0?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.v-x.d} → {x.v}</span>)}</div></div>}
         </div>)}
     </section>);};
   const _cima335=(<>

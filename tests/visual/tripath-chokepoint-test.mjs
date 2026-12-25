@@ -30,7 +30,7 @@ const lines = src.split('\n');
 // I 3 path d'avanzamento settimana della carriera, per firma UNIVOCA (2-space indent = livello CareerApp).
 // ⚠️ `onMatchEnd=result=>` (career) e NON `onMatchEnd=r=>` (TrialFlow, che non fa avanzare la carriera).
 const PATHS = [
-  { name: 'simulateAndAdvance', start: /^  const simulateAndAdvance=\(\)=>\{/ },
+  { name: 'simulateAndAdvance', start: /^  const simulateAndAdvance=\([^)]*\)=>\{/ },
   { name: 'onMatchEnd (career)', start: /^  const onMatchEnd=result=>\{/ },
   { name: 'doAdvanceWeek',       start: /^  const doAdvanceWeek=\(\)=>\{/ },
 ];
