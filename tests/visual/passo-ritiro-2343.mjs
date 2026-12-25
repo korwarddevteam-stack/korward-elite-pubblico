@@ -1,0 +1,11 @@
+#!/usr/bin/env node
+/* [giro 2343 · PO-2570] RITIRO: IL PASSO NASCE DALLA VELOCITA'. Orologio finto (1/30 s), scatti e partitella, 14 s, misura di fluidita-2224: di quanto un piede o una mano salta in un passo solo rispetto ai passi vicini (metri del corpo)
+   e quante volte il bacino cambia velocita' di oltre 0,7 m/s in un trentesimo di secondo (partenze e fermate secche).
+   Verde: nessun salto oltre 0,12 m, al massimo 3 cambi secchi per scena. Rosso __CPM_NO_G2343: salti oltre 0,18 m, negli scatti oltre 15 cambi secchi. */
+import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { conta, leggi } from './fluidita-2224.mjs';
+const srv = await startServer(), b = await launchBrowser(), O = {}, ko = [], J = ['scatti', 'partitella'].flatMap(m => [[m, 0], [m, 1]]);
+const uno = async (modo, x) => { let W; const r = await apri(b, srv.address().port, 'ritiro', { conta, props: { modo }, flag: x ? ['__CPM_NO_G2343'] : [], sec: 14, eti: 'g2343' + modo + x, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__W24 && window.__W24.L); return k(); }; } });
+  const R = leggi(W || {}).filter(q => q.quadro > 0.1 && q.vmax > 1); return { corpi: R.length, salto: Math.max(0, ...R.flatMap(q => q.sc.map(z => z[1]))), secchi: R.reduce((a, q) => a + q.pa.length, 0), err: r.pe.concat(r.err1610 || []) }; };
+await Promise.all([0, 1].map(async () => { while (J.length) { const [m, x] = J.shift(), o = O[m + x] = await uno(m, x); console.log(x ? 'rosso' : 'verde', m, JSON.stringify(o)); if (o.corpi < 6) ko.push(m + ': non giudicato'); if (o.err.length) ko.push(m + ': ' + o.err[0]); } })); await b.close(); srv.close();
+for (const m of ['scatti', 'partitella']) { const v = O[m + 0], x = O[m + 1]; if (v.salto > 0.12) ko.push(`${m}: salto ${v.salto} m`); if (v.secchi > 3) ko.push(`${m}: ${v.secchi} partenze secche`); if (!(x.salto > 0.18)) ko.push(`${m}: il rosso non cade`); } if (!(O.scatti1.secchi > 15)) ko.push('scatti: partenze del rosso');
+console.log(ko.length ? '❌ passo-ritiro-2343 ' + ko.join(' · ') : '✅ passo-ritiro-2343: verde col verde, rosso col rosso'); process.exit(ko.length ? 1 : 0);
