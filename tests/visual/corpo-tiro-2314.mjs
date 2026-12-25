@@ -5,12 +5,12 @@
    ogni fotogramma: uno SCATTO e' un fotogramma in cui l'osso gira di almeno 20 gradi e piu' di 2,2 volte i fotogrammi vicini. Si contano braccia (omero,
    avambraccio) e, fuori dai gesti, gambe (coscia, polpaccio). Il testimone __CPM_G2313 dice chi si butta: fra pallone e porta, 1,5-8 u avanti.
    Soglie da 5 corse per braccio: braccia verde 0-2, rosso 6-10; gambe verde 2-5, rosso 10-14 (tetto a meta).
-   Bracci: verde (tutto acceso) · rosso (__CPM_NO_G2313..2316). I due bracci girano insieme. CPM_GI per altre scene. */
+   Bracci: verde (tutto acceso) · rosso (__CPM_NO_G2313..2316, e 2268, 2268B, 2271B, 2272 del ramo dei portieri che coprono una parte degli stessi scatti). I due bracci girano insieme. CPM_GI per altre scene. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const GI = process.env.CPM_GI || '9,49,72,65', ROSSO = ['2313', '2314', '2315', '2316'].map(n => '__CPM_NO_G' + n).join(',');
+const GI = process.env.CPM_GI || '9,49,72,65', ROSSO = ['2313', '2314', '2315', '2316', '2268', '2268B', '2271B', '2272'].map(n => '__CPM_NO_G' + n).join(',');
 const SONDA = `window.__OS=[];(()=>{const N=/^(upperarm_[lr]|lowerarm_[lr]|thigh_[lr]|calf_[lr])$/;let B=null,A=null;
 setInterval(()=>{try{if(!window.__CPM_PHASE||window.__CPM_PHASE()!=='hl_result'){B=null;return;}
 const a=(window.__CPM_AV1029()||[]).find(x=>x&&x.proc&&x.proc._isHero);if(!a)return;

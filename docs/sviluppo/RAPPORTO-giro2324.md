@@ -27,3 +27,9 @@ Tempo di calcolo sul banco, 3 azioni: 2316 fra 0,043 e 0,054 ms a fotogramma (tu
 
 ## Guardiano
 `npm run arbitro-braccio-2324`: verde 17,6 e 18,4 gradi, rosso 94,2 e 98,0 (soglie 35 e 60).
+
+## Controlli
+Verdi: validate-situations, replay, test:logic, mappa-unica, arbitro-braccio-2324, braccia-portiere-2323, testo-fallo-1699, rialzo-1698.
+Tre guardiani erano rossi solo sul braccio rosso, perché le correzioni unite si coprono: `portiere-fluido-2268` spegne ora anche 2314,
+`corpo-tiro-2314` anche 2268, 2268B, 2271B e 2272, `scatto-1591` anche 2271B. Soglie invariate, tutti e tre verdi. `scatto-1591` ha il braccio
+rosso vicino alla soglia (4,08 contro 4): può tornare instabile. Non girati: partita-vera, career-critical, design-system.
