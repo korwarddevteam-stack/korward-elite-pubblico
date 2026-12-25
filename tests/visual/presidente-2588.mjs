@@ -10,6 +10,7 @@
    E) NON ORA  il riquadro sparisce, nessun effetto; salvataggio vecchio (senza pres2588) aperto senza errori
    F) MEMORIA  [giro 2592] le cinque serate (Natale al club e in trattoria, conforto nello spogliatoio e a cena, grazie) aperte e chiuse due volte:
                a scena chiusa nessuna tela nella pagina, nessun contesto grafico vivo; nel secondo giro oggetti 3D e memoria non crescono piu' rispetto alla fine del primo (cio' che resta sono i modelli tenuti in cache)
+   G) VISO     per tre club il presidente ha lo stesso ritratto alla firma del contratto, a tavola e nello spogliatoio, e i club non hanno tutti lo stesso
    ROSSO window.__CPM_NO_G2588: nessun riquadro in B, C e D.
    Uso: node presidente-2588.mjs · CPM_SOLO=A,B,... (parziale, non vale) · CPM_FOTO=1 foto in out/presidente-2588/ */
 import fs from 'node:fs';
@@ -133,6 +134,17 @@ async function memoria(page, ctx) {
   const f = k => { const x = T['grazie'] && T['grazie'][k]; return x ? x.mb : null; }; if (!(f(1) <= f(0) + 12)) falli.push(`memoria a fine giro ${f(0)} → ${f(1)} MB`);
   return { base, fine: [T.grazie && T.grazie[0], T.grazie && T.grazie[1]], falli };
 }
+/* [giro 2592 bis] IL PRESIDENTE E' UNA PERSONA SOLA: per tre club il viso della tavolata, quello del discorso nello spogliatoio e quello della firma del contratto (scena vera) sono lo stesso ritratto */
+async function visoG(page) {
+  return page.evaluate(async () => { const F = window.figurina240, out = []; let P = {};
+    window.figurina240 = function (av, chiave, scena, ruolo, tipo) { const fg = F.apply(this, arguments); if (ruolo === 'presidente' || (typeof tipo === 'string' && tipo === 'dirigente')) P[scena] = fg && fg.file; return fg; };
+    const mister = { name: 'Carlo Bruni' }, compagni = ['Marin', 'Bertelli', 'Costa', 'Ruggeri', 'Sala', 'Donadel'].map((n, i) => ({ name: 'A. ' + n, num: 12 + i })), S0 = window.__CPM_CAREER.snapshot();
+    const monta = async (C, props, pronta) => { P = {}; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:99999'; document.body.appendChild(el); const r = ReactDOM.createRoot(el); r.render(React.createElement(C, props)); const t0 = Date.now(); while (!Object.values(P).length && Date.now() - t0 < 60000) await new Promise(q => setTimeout(q, 200)); const v = { ...P }; r.unmount(); el.remove(); await new Promise(q => setTimeout(q, 400)); return v; };
+    for (const id of ['juve', 'alm', 'ata']) { const club = CLUBS.find(c => c.id === id) || S0.club, D = t => ({ tipo: t, vr: 0, testata: 'x', chi: 'x', frase1: 'x', frase2: 'x', brindisi: 'x' }), com = { club, mister, compagni, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante' };
+      const dc = window.__CPM_2588.dati({ ...S0, club, pres2588: undefined }, { tipo: 'conforto', F: window.__F2588 });
+      out.push({ id, firma: Object.values(await monta(FirmaStage1019, { club, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }))[0] || null, tavola: Object.values(await monta(DiscorsoStage2588, { ...com, dati: D('natale') }))[0] || null, spogliatoio: Object.values(await monta(Spogliatoio854, { ...com, tipo: 'sconfitta', dopo: dc }))[0] || null }); }
+    window.figurina240 = F; return out; });
+}
 async function giro(rosso) {
   const b = rosso ? 'rosso' : 'verde', { page, err, ctx } = await apri(rosso); console.log(`── braccio ${b}`);
   if (!rosso && fa('A')) { const r = await regoleA(page), M = r.momenti;
@@ -153,12 +165,15 @@ async function giro(rosso) {
   if (!rosso && fa('E')) { await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ pres2588: undefined }); window.__stato2588({ week: 18, es: ['V'], pos: 8 }); }); await home(page);
     const p0 = await snap(page), r0 = await riq(page); if (r0) await clicca(page, 'pres2588-no'); await sleep(700); const p1 = await snap(page), r1 = await riq(page);
     add(b, 'E NON ORA', !!r0 && !r1 && p1.mo === p0.mo && p1.tc === p0.tc && p1.pr && p1.pr.v.length === 1 && !err.length, `riquadro ${!!r0} → ${!!r1} · morale +${p1.mo - p0.mo} · ${JSON.stringify(p1.pr)} · errori ${JSON.stringify(err)}`); }
+  if (!rosso && fa('G')) { await page.evaluate(() => { window.__CPM_CAREER.patch({ pres2588: undefined }); window.__stato2588({ week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }); }); await sleep(400);
+    await page.evaluate(() => { const m = window.__CPM_2588.momento(window.__CPM_CAREER.snapshot()); window.__F2588 = m && m.F; }); const v = await visoG(page);
+    add(b, 'G STESSO VISO', v.length === 3 && v.every(x => x.firma && x.firma === x.tavola && x.firma === x.spogliatoio) && new Set(v.map(x => x.firma)).size >= 2 && !err.length, `${JSON.stringify(v)} · errori ${JSON.stringify(err)}`); }
   if (!rosso && fa('F')) { const m = await memoria(page, ctx); add(b, 'F MEMORIA', !m.falli.length && !err.length, `prima ${JSON.stringify(m.base)} · dopo 5 scene ${JSON.stringify(m.fine[0])} · dopo 10 ${JSON.stringify(m.fine[1])} · falli ${JSON.stringify(m.falli)} · errori ${JSON.stringify(err)}`); }
   await ctx.close();
 }
 for (const r of (process.env.CPM_BRACCIO === 'verde' ? [false] : process.env.CPM_BRACCIO === 'rosso' ? [true] : [false, true])) await giro(r);
 await browser.close(); srv.close();
 const V = esiti.filter(x => x.b === 'verde'), R = esiti.filter(x => x.b === 'rosso'), parz = SOLO.length || process.env.CPM_BRACCIO;
-const verde = V.length === 6 && V.every(x => x.ok), cade = R.length === 3 && R.every(x => !x.ok), ok = !parz && verde && cade;
+const verde = V.length === 7 && V.every(x => x.ok), cade = R.length === 3 && R.every(x => !x.ok), ok = !parz && verde && cade;
 console.log(`\npresidente-2588: ${parz ? 'PARZIALE (non vale)' : ok ? 'VERDE' : 'ROSSO'} — verde ${V.filter(x => x.ok).length}/${V.length} · rosso ${R.length ? (cade ? 'cade su Natale, conforto e grazie' : 'NON cade') : 'non girato'}`);
 process.exit(ok ? 0 : 1);

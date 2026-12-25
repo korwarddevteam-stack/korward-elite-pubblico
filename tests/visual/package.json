@@ -1157,6 +1157,7 @@
     "spogliatoio-2415": "node spogliatoio-2415.mjs",
     "ufficio-2416": "node ufficio-2416.mjs",
     "ritiro-2417": "node ritiro-2417.mjs",
+    "presidente-club-2620": "node presidente-club-2620.mjs",
     "presidente-2588": "node presidente-2588.mjs",
     "citta-2508": "node citta-2508.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
