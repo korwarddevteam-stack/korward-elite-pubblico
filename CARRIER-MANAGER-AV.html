@@ -73876,7 +73876,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       {_presLine100&&(()=>{const _v23=!(typeof window!=='undefined'&&window.__CPM_NO_PRES23);/* [23/09 POC] «standardizza»: il Presidente parlava da una card marrone scura fuori kit; ora Card chiara con la figurina del dirigente. Rosso __CPM_NO_PRES23 */
         return <Card data-cpm={_v23?"presidente23":undefined} style={_v23?{marginBottom:8,padding:"12px 14px"}:{marginBottom:8,padding:"12px 14px",background:"linear-gradient(135deg,#1c0d04,#2d1507)",border:"1px solid rgba(234,179,8,0.3)"}}>
         <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
-          {_v23?<Figurina tipo="dirigente" chiave={"presidente-"+(player.club||"")} larg={44}/>:<div style={{fontSize:FS.h,lineHeight:1}}>🏛️</div>}
+          {_v23?<Figurina tipo="dirigente" chiave={chiavePres2620(player.club)} larg={44}/>:<div style={{fontSize:FS.h,lineHeight:1}}>🏛️</div>}
           <div style={{flex:1}}>
             <div style={{fontSize:FS.caption,color:_v23?TH.muted:"#fde68a",fontWeight:_v23?800:undefined,marginBottom:4,textTransform:"uppercase",letterSpacing:1}}>Il Presidente — fine stagione</div>
             <div style={{fontSize:FS.small,color:_v23?TH.text:"#fef3c7",fontStyle:"italic",lineHeight:1.5}} className="cpm-leggi289">{_presLine100.txt}</div>
@@ -80728,7 +80728,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
           scene.add(av);const u={av,alt:o.alt,ruolo:o.ruolo};u.r0=[];av.traverse(b=>{if(b.isBone)u.r0.push([b,b.quaternion.clone(),b.position.clone()]);});return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
         E0=nuovo({kit:kitCasa,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,num:heroNum,chiave:nome||'eroe',ruolo:'eroe'});
-        P0=nuovo({kit:kitPres,alt:1.79,girth:1.04,chiave:"presidente-"+(club||""),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
+        P0=nuovo({kit:kitPres,alt:1.79,girth:1.04,chiave:chiavePres2620(club),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
         if(!E0||!P0){stato.errore='corpi';return;}
         stato.corpi=2;E0.idle=cIdle;
         /* ── tempo 1: seduti ai lati della scrivania, ognuno nella sua meta' ── */
@@ -80836,6 +80836,10 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:"#16181d"}}/>;
 }
+/* [giro 2620 · PO-2847] OGNI CLUB HA IL SUO PRESIDENTE. Il club e' un oggetto: la chiave della figurina era sempre «presidente-[object Object]» e dovunque,
+   dalla scheda alla firma, il presidente aveva lo stesso viso. Ora la chiave porta il club (gli U18 hanno quello della prima squadra). Rosso __CPM_NO_G2620. */
+function _g2620(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2620);}catch(_e){return true;}}
+function chiavePres2620(club){if(!_g2620())return "presidente-"+(club||"");const c=club||"";return "presidente-"+(typeof c==='object'?String(c.id||c.n||c.name||""):String(c)).replace(/[-_ ]?u18$/i,"");}
 const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si scrive la storia: firma pure.","Ti volevamo da tempo. Ora sei dei nostri."],rinnovo:["Contento che tu resti con noi.","Altri anni insieme: la città sarà felice.","Hai scelto di restare. Lo ricorderemo."]};
 function FirmaScena1019({firma,player,onFine}){
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
