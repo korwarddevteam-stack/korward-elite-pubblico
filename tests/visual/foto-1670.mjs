@@ -26,7 +26,7 @@ for (const caso of L('CPM_CASI', 'moderno_it:50000,inglese:30000,comunale:14000,
     /* [giro 2538] bandiera-p0, bandiera-m3, bandiera-g1: la N-esima bandiera della taglia, vista da 3,4 u verso il campo */
     const bd = /^bandiera-([pmg])(\d+)$/.exec(v); let cam = VISTE[v];
     if (bd) cam = await page.evaluate(([t, i]) => { const P = (window.__CPM_B1730 && window.__CPM_B1730.piedi || []).filter(p => p[4] === t && /sud|nord/.test(p[5])), p = P[i % Math.max(1, P.length)]; if (!p) return null;
-      const l = Math.hypot(p[0], p[2]), d = t === 'g' ? 6.5 : t === 'm' ? 4.2 : 3.2; return { x: p[0] - p[0] / l * d, y: p[1] + 0.5, z: p[2] - p[2] / l * d, lx: p[0], ly: p[1] + (t === 'g' ? 1.6 : 0.2), lz: p[2] }; }, [bd[1], +bd[2]]);
+      const l = Math.hypot(p[0], p[2]), d = t === 'g' ? 6.5 : t === 'm' ? 4.2 : 3.2; return { x: p[0] - p[0] / l * d, y: p[1] + (t === 'm' ? 1.4 : 0.5) + (p[3] ? 0 : 1.1), z: p[2] - p[2] / l * d, lx: p[0], ly: p[1] + (t === 'g' ? 1.6 : t === 'm' ? 1.2 : 0.2) + (p[3] ? 0 : 1.1), lz: p[2] }; }, [bd[1], +bd[2]]);
     await page.evaluate(c => { window.__CPM_CAM904 = c; }, cam); await sleep(1800);
     const f = path.join(OUT, `${tpl}-${tod}${wfx ? '-' + wfx : ''}-${v}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 88, timeout: 90000 });
     const r = await page.evaluate(() => window.__CPM_RINFO769 && window.__CPM_RINFO769()); console.log(tpl, luce, v, r ? `disegni ${r.calls} tri ${r.tri} programmi ${r.programs} texture ${r.tex}` : '');

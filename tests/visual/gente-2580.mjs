@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* [giri 2580-2581 · PO-2807-2808] GUARDIANO: due scelte con la gente si vedono in 3D.
+/* [giri 2580-2582 · PO-2807-2809] GUARDIANO: due scelte con la gente si vedono in 3D, e anni dopo il ragazzo dell'accademia arriva in prima squadra.
    Da giocatore: l'invito al murale, «Vado di persona» → la scena col ritratto vero dell'eroe e i tifosi; «Ringrazio con un video» → niente.
    Scheda Ufficio, l'accademia fondata → si aprono i cancelli col nome vero sull'insegna; ogni livello comprato ha la sua scena; dopo la chiusura non torna.
    Le scene: tutti i corpi, nessun errore, al massimo 100 chiamate di disegno, titolo e testo che non finiscono sotto «Salta» col testo al 200%, memoria grafica liberata.
@@ -45,6 +45,15 @@ ok(!!s && s.modo === 'accademia1', 'accademia fondata: si aprono i cancelli ' + 
 for (const [lv, nome] of [[2, 'centro tecnico'], [3, 'convitto']]) { await settimana(); ok(await tocca('[data-cpm="accademia816-potenzia"]'), nome + ': si compra'); s = await scena(ROSSO ? 6000 : 25000); ac = (await salvato()).academy24;
   ok(!!ac && ac.lv === lv, `${nome}: livello ${ac && ac.lv} nel salvataggio`); ok(!!s && s.modo === 'accademia' + lv, nome + ': la sua scena ' + (s ? s.testo.slice(0, 110) : '(niente)')); if (s) { sana(s, 5, nome); await foto('3-accademia' + lv); await grande(nome); await chiusa(nome); } }
 await libera(); s = await scena(4000); ok(!s, 'dopo la chiusura non torna');
+/* [giro 2582 · PO-2809] l'accademia negli anni: il ragazzo uscito da li' si allena con la prima squadra, solo se e' tutto vero */
+{ const G = (r, s0) => ({ n: 'Luca Marchetti', pos: 'ATT', r, s: s0 }), p0 = await salvato(), S = 9, A = (founded, grads) => ({ name: ac.name, founded, lv: 2, tot: grads.length, grads }); let w = 4;
+  const prova = async (nome, dati, ms) => { w += 3; await page.evaluate(d => window.__CPM_CAREER.patch(d), { season: S, week: w, injured: false, ...dati }); await sleep(900); await libera(); const c = await page.waitForSelector('[data-cpm="scelta2569"]', { timeout: ms }).catch(() => null); if (!c) return null; const r = await scena(5000); if (r && r.tipo !== 'vivaio') { console.log('  (altra scena in mezzo: ' + r.tipo + ')'); await salta(); return prova(nome, dati, ms); } return r; };
+  ok(!(await prova('voto basso', { academy24: A(S - 5, [G(66, S - 2)]) }, 5000)), 'nessun ragazzo da 70: nessuna scena');
+  ok(!(await prova('accademia giovane', { academy24: A(S - 2, [G(74, S - 1)]) }, 5000)), 'accademia di due stagioni: nessuna scena');
+  const n0 = ((await salvato()).diary || []).length, v = await prova('vero', { academy24: A(S - 5, [G(66, S - 3), G(74, S - 2)]) }, ROSSO ? 6000 : 25000);
+  ok(!!v && v.modo === 'vivaio2', 'accademia di cinque stagioni, ragazzo da 74: la scena ' + (v ? v.testo.slice(0, 130) : '(niente)'));
+  if (v) { sana(v, 5, 'vivaio'); ok(/Luca Marchetti/.test(v.testo), 'vivaio: nel titolo il nome vero del registro'); await sleep(3000); await foto('4-vivaio'); await grande('vivaio'); await chiusa('vivaio'); const q = await salvato(), d = (q.diary || []).filter(x => /Luca Marchetti si allena/.test(x.headline || '')); ok(d.length === 1, 'vivaio: una riga nel diario (' + d.length + ')'); }
+  ok(!(await prova('ancora', { academy24: A(S - 5, [G(74, S - 2), G(77, S - 1)]) }, 6000)), 'una volta in carriera: non torna'); }
 ok(!pe.length, 'nessun errore in pagina ' + (pe[0] || ''));
 await b.close(); srv.close(); if (ROSSO) { console.log(guai.length ? `VERDE braccio rosso gente-2580: ${guai.length} guai trovati` : 'ROSSO braccio rosso gente-2580: non separa'); process.exit(guai.length ? 0 : 1); }
 console.log(guai.length ? `ROSSO gente-2580 (${guai.length}): ${guai[0]}` : 'VERDE gente-2580'); process.exit(guai.length ? 1 : 0);
