@@ -13811,13 +13811,14 @@ const getThisWeekMatchday=()=>{
                     </div>
                   </div>
                   {!(_g200x()&&player.contractExpired)&&(<>{/* [giro 200] da svincolato niente fiducia del mister */}
+{via2549(2671)?<GradiniV235 k="fiducia" l="Fiducia del mister" v={_ct}/>/* [giro 2671 · PO-2898] la stessa forma della Home, a cinque tacche: qui era rimasta la barra sottile. Rosso __CPM_NO_G2671 */:<>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:3}}>
                     <div style={{fontSize:FS.caption,color:TH.muted}}>Fiducia del mister</div>{/* [7.999.49 parte A] una riga sola: numero e giudizio insieme */}
                     <div className="cpm-num" style={{fontSize:FS.caption,fontWeight:700,color:legCol944(_ctColor)}}>{via2549(2550)?Math.round(_ct):_ct}/100 ({_ctLabel.charAt(0)+_ctLabel.slice(1).toLowerCase()})</div>
                   </div>
                   <div style={{height:4,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
                     <div style={{height:"100%",width:`${_ct}%`,background:_ctColor,borderRadius:RAD.pill,transition:"width .4s"}}/>
-                  </div></>)}
+                  </div></>}</>)}
                 </Card>
               </Fisarmonica>
               );
