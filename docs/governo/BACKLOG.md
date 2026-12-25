@@ -1085,6 +1085,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3002 | 25/12 | giro 2775: pollici su penne e bicchieri | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-3003 | 25/12 | giro 2776: tablet dello staff in mano | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-2995 | 25/12 | giro 2768: barba che segue la mandibola | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3012 | 25/12 | giro 2785: sul gol il portiere stacca in tempo | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
