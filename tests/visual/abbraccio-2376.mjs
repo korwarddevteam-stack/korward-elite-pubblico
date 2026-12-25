@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+/* [giro 2376 PO-2603 · Antonio 25/12 «ora concentriamoci sul realismo, la fluidita' dei movimenti (braccia, gambe, ecc)»]
+   GUARDIANO «l'abbraccio dopo il gol entra ed esce senza scatto». Partita vera a passo fisso da film-1700 (corpi accesi, 384x758), seme 605
+   scena 3 (gol normale, un compagno viene ad abbracciare il marcatore). Per ogni corpo con un posto nell'abbraccio (_slot2112), a ogni
+   fotogramma dell'esito: la rotazione del braccio destro rispetto al bacino riportata a gradi per trentesimo di secondo, e lo scatto
+   del corpo in pianta (passo di un fotogramma meno il passo del fotogramma prima). Verde: braccio <= 45 gradi, scatto <= 0,25 u. Rosso (__CPM_NO_G2376, abbraccio di prima): il braccio
+   saltava di 115-129 gradi all'ingresso e all'uscita (IK a peso parziale coi poli forzati) e il corpo di 0,38 u (la distanza «calma» di 1,0 u
+   del giro 1569 che a gesto finito lo spingeva via): braccio >= 100 gradi e scatto >= 0,3 u (misurato 122 e 0,42 contro 36 e 0,20). */
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const SONDA = "(function(){window.__AB=[];const S={};let q1,q2;function step(){requestAnimationFrame(step);try{const ph=window.__CPM_PHASE&&window.__CPM_PHASE();if(ph!=='hl_result')return;const AV=window.__CPM_AV1029&&window.__CPM_AV1029();if(!AV)return;if(!q1){q1=new THREE.Quaternion();q2=new THREE.Quaternion();}const t=+(window.__CPM_SCENET||0);AV.forEach((a,i)=>{if(!a||!a.proc||a.proc._slot2112==null)return;const r=a.visualRoot||a.root;if(!r||!r.visible)return;let o=S[i];if(!o||o.r!==r){let sk=null;r.traverseVisible(x=>{if(!sk&&x.isSkinnedMesh&&x.skeleton)sk=x.skeleton;});if(!sk)return;o=S[i]={r,P:sk.bones.find(b=>b.name==='pelvis'),U:sk.bones.find(b=>b.name==='upperarm_r'),p:null,t:-1};}r.updateMatrixWorld(true);o.P.getWorldQuaternion(q1).invert();o.U.getWorldQuaternion(q2);const U=q1.clone().multiply(q2),x=a.root.position.x,z=a.root.position.z;if(o.p&&t>o.t&&t-o.t<0.12){if(window.__AB.length<5000)window.__AB.push([+t.toFixed(3),i,+(U.angleTo(o.p)*57.3/((t-o.t)*30)).toFixed(1),+Math.hypot(x-o.x,z-o.z).toFixed(3)]);}o.p=U;o.t=t;o.x=x;o.z=z;});}catch(e){}}requestAnimationFrame(step);})();";
+function braccio(flag) {
+  const out = `/tmp/abbraccio-2376-${flag ? 'rosso' : 'verde'}`; fs.rmSync(out, { recursive: true, force: true });
+  execFileSync('node', ['film-1700.mjs'], { cwd: new URL('.', import.meta.url).pathname, stdio: 'ignore', timeout: 290000, env: { ...process.env, CPM_INIT: SONDA, CPM_ARRAY: '__AB', CPM_FLAGS: flag, CPM_SEME: process.env.CPM_SEME || '605', CPM_HL: process.env.CPM_HL || '3', CPM_W: '384', CPM_H: '758', CPM_OGNI: '80', CPM_OUT: out } });
+  const R = JSON.parse(fs.readFileSync(`${out}/array.json`, 'utf8')).filter(r => Array.isArray(r));
+  let sc = 0; const L = {}; for (const r of R) { const p = L[r[1]]; if (p && r[0] - p[0] < 0.12) sc = Math.max(sc, Math.abs(r[3] - p[3])); L[r[1]] = r; }
+  const res = { campioni: R.length, braccio_max: R.length ? Math.max(...R.map(r => r[2])) : null, scatto_corpo: +sc.toFixed(3) };
+  console.log(`  ${flag || 'verde'}: ${JSON.stringify(res)}`); return res;
+}
+const V = braccio(''), Rr = braccio('__CPM_NO_G2376');
+const okV = V.campioni >= 8 && V.braccio_max <= 45 && V.scatto_corpo <= 0.25, okR = Rr.campioni >= 8 && Rr.braccio_max >= 100 && Rr.scatto_corpo >= 0.3;
+console.log(okV && okR ? 'ABBRACCIO-2376 VERDE' : `ABBRACCIO-2376 ROSSO (verde ${okV} · rosso separa ${okR})`);
+process.exit(okV && okR ? 0 : 1);

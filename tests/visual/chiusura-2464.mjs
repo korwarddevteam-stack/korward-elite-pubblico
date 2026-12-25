@@ -20,11 +20,16 @@ const KO = (fase) => ({ nationalCaps: 9, euroMondiale: { ...BASE, phase: 'ko', g
   koPhase: fase, koOpponent: 'Francia', koResults: KOR.slice(0, ['r16', 'quarti', 'semi', 'final'].indexOf(fase)) } });
 const GIR = { nationalCaps: 5, euroMondiale: { ...BASE, phase: 'group', groupMatchIdx: 2, groupPts: 0, groupResults: [], koResults: [],
   groupMatches: [{ opp: 'Belgio', won: false, drew: false, homeScore: 0, awayScore: 2, goals: 0 }, { opp: 'Croazia', won: false, drew: false, homeScore: 1, awayScore: 3, goals: 1 }] } };
+const CUP = { cup: { active: true, round: 4, eliminated: false, champion: false, results: [{ round: 1, name: 'Ottavi di Finale', opponent: 'FC Ponente', homeScore: 2, awayScore: 0, won: true }, { round: 2, name: 'Quarti di Finale', opponent: 'AC Collina', homeScore: 1, awayScore: 1, won: true, penalties: true }, { round: 3, name: 'Semifinale', opponent: 'Real Marina', homeScore: 3, awayScore: 1, won: true }] } };
+const UCL = { euro: { active: true, competition: 'UCL', phase: 'final', groupResults: [{ won: true }, { won: true }, { drew: true }], koResults: [{ phase: 'r16', opp: 'Nord United', homeScore: 2, awayScore: 1, won: true }, { phase: 'quarti', opp: 'Sporting Valle', homeScore: 0, awayScore: 0, won: true, penalties: true }, { phase: 'sf', opp: 'Olympique Rive', homeScore: 2, awayScore: 0, won: true }] } };
 const CASI = [
   { k: 'G', nome: 'finale vinta', patch: KO('final'), r: { won: true, homeScore: 2, awayScore: 1, goals: 1 }, titolo: /Campioni del mondo/i, foto: 'campione' },
   { k: 'H', nome: 'finale persa', patch: KO('final'), r: { won: false, homeScore: 0, awayScore: 1 }, titolo: /Finale persa/i, foto: 'finale' },
   { k: 'I', nome: 'fuori ai quarti', patch: KO('quarti'), r: { won: false, homeScore: 1, awayScore: 2 }, titolo: /Fuori ai quarti/i, foto: 'quarti' },
   { k: 'J', nome: 'fuori ai gironi', patch: GIR, r: { won: false, homeScore: 0, awayScore: 2, opponent: 'Scozia', context: 'euroMondiale_group' }, titolo: /Fuori ai gironi/i, foto: 'gironi' },
+  /* [giro 2514 · PO-2741] le finali di coppa col club: persa = argento e cammino; vinta = la premiazione c'e' gia', niente titolo */
+  { k: 'Y', nome: 'club · finale di Coppa persa', club: 'cup', patch: CUP, r: { won: false, homeScore: 0, awayScore: 1, goals: 0, opponent: 'FC Koln', context: 'career', mt: 'cup' }, titolo: /Finale persa/i, foto: 'coppa', rossoG: '__CPM_NO_G2514' },
+  { k: 'Z', nome: 'club · finale di Champions Cup vinta', club: 'euro', patch: UCL, r: { won: true, homeScore: 2, awayScore: 1, goals: 1, opponent: 'Olympique Rive', context: 'euro_ko', mt: 'euro' }, titolo: /coppa alzata/i, beats: ['cammino', 'numeri', 'tifosi'], foto: 'champions' },
   { k: 'K', nome: 'quarti vinti (si continua)', patch: KO('quarti'), r: { won: true, homeScore: 2, awayScore: 0 }, nessuna: true },
 ];
 const BEATS = ['fine', 'cammino', 'numeri', 'tifosi'];
@@ -33,7 +38,11 @@ async function caso(C, init) {
   const A = await apriCarriera166({ init, nome: 'Marco Collaudini', reseed: 2464, vp: { width: 384, height: 758 }, dsf: FOTO ? 2 : 1 });
   const O = { k: C.k, nome: C.nome };
   try {
-    await A.page.evaluate(p => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.patch({ weekLived: true, ...p }); }, C.patch); await sleep(600);
+    await A.page.evaluate(({ p, club }) => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} const C0 = window.__CPM_CAREER, s = C0.snapshot();
+      let extra = {}; if (club) { const w = s.week || 1, o = (s.calendar || []).find(m => m.week === w && !m.type) || { week: w };
+        const md = club === 'cup' ? { ...o, matchday: 997, played: false, result: null, type: 'cup', cupRound: 4, cupRoundName: 'Finale' } : { ...o, matchday: 998, played: false, result: null, type: 'euro', euroPhase: 'final', competition: 'UCL' };
+        extra = { calendar: [...(s.calendar || []).filter(m => !(m.week === w && m.type === md.type)), md] }; }
+      C0.patch({ weekLived: true, ...p, ...extra }); }, { p: C.patch, club: C.club || null }); await sleep(600);
     await A.page.evaluate(() => { const V = window.__V2464 = { vista: null, chiusa: null, beats: [], larga: 0, vw: innerWidth, testo: '' };
       setInterval(() => { const el = document.querySelector('[data-cpm="festa2461"]'); const t = performance.now();
         if (el) { if (V.vista == null) V.vista = t; const s = window.__CPM_SCENA2461; if (s && s.tipo === 'chiusura' && V.beats[V.beats.length - 1] !== s.beat) V.beats.push(s.beat);
@@ -64,11 +73,11 @@ async function caso(C, init) {
 }
 const giudica = (C, O) => { const R = O.R || {}, V = R.V || {}; if (O.fine !== true || O.err || (O.errs || []).length) return false;
   if (C.nessuna) return V.vista == null && R.ult && R.ult.scena === false;
-  return V.vista != null && V.chiusa != null && JSON.stringify(V.beats) === JSON.stringify(BEATS) && C.titolo.test(V.testo) && V.larga <= V.vw && R.screen === 'dashboard' && R.ferma === true; };
+  return V.vista != null && V.chiusa != null && JSON.stringify(V.beats) === JSON.stringify(C.beats || BEATS) && C.titolo.test(V.testo) && V.larga <= V.vw && R.screen === 'dashboard' && R.ferma === true; };
 const riga = (n, O) => { const R = O.R || {}, V = R.V || {}; return `  ${n} · ${O.nome}: scena ${V.vista != null ? 'SI' : 'no'} · momenti ${JSON.stringify(V.beats || [])} · larga ${V.larga}/${V.vw} px${V.larga > V.vw ? ' (' + V.chi + ')' : ''} · aperta ${V.vista != null && V.chiusa != null ? Math.round(V.chiusa - V.vista) + ' ms' : '—'} · dopo ${R.screen || '?'} · orologio fermo ${R.ferma} · fine ${JSON.stringify(R.ult)} · errori ${JSON.stringify([O.errs, O.err || null, O.fine === true ? null : O.fine])}`; };
 let verde = null, rosso = null;
 if (PARTE !== 'rosso') { verde = true; for (const C of CASI) { const O = await caso(C, {}); const ok = giudica(C, O); console.log(riga('verde ' + C.k, O) + ` → ${ok ? 'ok' : 'NO'}`); verde = verde && ok; } }
-if (PARTE !== 'verde') { rosso = true; for (const C of CASI.filter(c => c.k === 'G')) { const O = await caso(C, { __CPM_NO_G2464: true }); const R = O.R || {}; const cade = O.fine === true && !!R.V && R.V.vista == null && !O.err;
+if (PARTE !== 'verde') { rosso = true; for (const C of CASI.filter(c => c.k === 'G' || c.k === 'Y')) { const O = await caso(C, { [C.rossoG || '__CPM_NO_G2464']: true }); const R = O.R || {}; const cade = O.fine === true && !!R.V && R.V.vista == null && !O.err;
   console.log(riga('rosso ' + C.k, O) + ` → ${cade ? 'scena assente (cade)' : 'NON cade'}`); rosso = rosso && cade; } }
 if (verde !== null) console.log(`VERDE: ${verde ? 'PASSA (chiusura del torneo: trionfo, finale persa, eliminazione; cammino, numeri, tifosi; torna al club; orologio fermo)' : 'NON PASSA'}`);
 if (rosso !== null) console.log(`ROSSO: ${rosso ? 'CADE come deve (__CPM_NO_G2464: solo l\'avviso di prima)' : 'NON CADE come deve — il guardiano e\' cieco'}`);
