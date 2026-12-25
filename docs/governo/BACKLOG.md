@@ -1060,6 +1060,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2939 | 25/12 | giro 2712: tiro ravvicinato del compagno parato con le mani | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
 | PO-2974 | 25/12 | giro 2747: difensore che chiude a velocità umana | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
 | PO-2975 | 25/12 | giro 2748: palla al piede e tiro a velocità umana | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2928 | 25/12 | giro 2701: cross mancato, il portiere raccoglie il pallone | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
