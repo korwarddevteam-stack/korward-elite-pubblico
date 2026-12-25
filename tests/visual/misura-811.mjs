@@ -20,7 +20,7 @@ for (let c = 1; c <= CORSE; c++) {
   await installCdnRoutes(page); page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   if (CPU > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
   await page.addInitScript(([br, noa, nob]) => { window.__CPM_GLB = false; window.__CPM_P758 = []; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; window.__CPM_CUT807 = [];
-    if (br === 'A') window.__CPM_PROV811A = 1; else window.__CPM_PROV811 = 1;
+    window.__CPM_NO_G1626 = 1; /* [giro 2371] dal 1626 un ri-taglio ancora in attesa muore quando parte il gesto: qui si sceglie dopo mezzo secondo e il caso da giudicare (nero mai arrivato) spariva nei due bracci */ window.__CPM_NO_G1231 = 1; /* [giro 2371] dal 1231/1289 anche il pallone chiede il suo stacco e copre pure il ri-taglio: qui si giudica la rete del 811 da sola */ if (br === 'A') window.__CPM_PROV811A = 1; else window.__CPM_PROV811 = 1;
     if (noa) window.__CPM_NO_G811A = 1; if (nob) window.__CPM_NO_G811B = 1;
     try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [BR, NOA, NOB]);
   try {
@@ -29,7 +29,7 @@ for (let c = 1; c <= CORSE; c++) {
       await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'fail'; }).catch(() => {});
       await forceSituation(page, GI, { settle: 300, choose: true }).catch(() => {});
       await page.waitForFunction(() => { try { return window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose'; } catch (e) { return false; } }, { timeout: 20000 }).catch(() => {});
-      await sleep(500);
+      await sleep(BR === 'A' ? 2400 : 500); /* [giro 2371] oltre il tetto di 2,5 s dell'attesa, contata dall'apertura: scegliendo subito il nero dell'esito copriva il ri-taglio e il rosso cadeva una corsa su due */
       await page.evaluate(() => window.__CPM_RESOLVE && window.__CPM_RESOLVE(0)).catch(() => {});
       await page.waitForFunction(() => { try { return (window.__CPM_CAM792 || []).length > 0; } catch (e) { return false; } }, { timeout: 9000 }).catch(() => {});
       await sleep(1500);

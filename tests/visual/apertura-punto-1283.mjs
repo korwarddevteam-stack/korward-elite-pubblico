@@ -20,7 +20,7 @@ async function gioca(sd) {
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 200)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
   await page.addInitScript(([s, rosso]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night';
-    window.__CPM_PROV1283 = 1; if (rosso) { window.__CPM_NO_G1283 = 1; window.__CPM_NO_G1565 = 1; }/* giro 1325: il giro 1565 porta subito il pallone al suo punto sotto il velo dell'intro, quindi il rosso del 1283 non si vedeva piu' (0/3): il comportamento di prima ha due interruttori */ localStorage.setItem('cpm-match-speed', '1');
+    window.__CPM_PROV1283 = 1; window.__CPM_NO_G2253 = 1;/* giro 2371: il 2253 ridistribuisce le scene, col seme 13 non usciva piu' nessuna apertura dalla fascia o dalla bandierina */ if (rosso) { window.__CPM_NO_G1283 = 1; window.__CPM_NO_G1565 = 1; }/* giro 1325: il giro 1565 porta subito il pallone al suo punto sotto il velo dell'intro, quindi il rosso del 1283 non si vedeva piu' (0/3): il comportamento di prima ha due interruttori */ localStorage.setItem('cpm-match-speed', '1');
     if (!sessionStorage.getItem('__p1283')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1283', '1'); } }, [sv, ROSSO]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
