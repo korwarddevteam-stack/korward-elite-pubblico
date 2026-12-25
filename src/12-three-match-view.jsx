@@ -17053,7 +17053,26 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                      Finche' sta dal lato della camera e a meno di 3,2 u dalla sua retta, corre verso un punto 3,4 u di lato (dal lato dove gia' sta)
                      e 3 u piu' vicino all'eroe (mai oltre un passo dietro di lui): entra di fianco, fuori dal quadro, e solo accanto all'eroe va al suo posto. Rosso __CPM_NO_G1506. */
                   else if(!(typeof window!=='undefined'&&window.__CPM_NO_G1506)){let A=pp.mesh._a15;if(!A||A.k!==_pl.key)A=pp.mesh._a15={k:_pl.key,vx:_vx,vz:_vz,sd:Math.abs(_lt)>0.3?Math.sign(_lt):_sl};/* asse e lato fissati al primo fotogramma: la camera dell'abbraccio scivola via da chi ha davanti, e un bersaglio che girasse con lei la inseguirebbe */
-                    const _aa=_rx*A.vx+_rz*A.vz,_la=_rx*A.vz-_rz*A.vx;if(_aa>0&&Math.abs(_la)<3.2&&_d>0.9){const _aw=Math.max(-0.25,_aa-3);/* la punta del giro sta un passo DIETRO il piano dell'eroe: da li' al posto non si attraversa la linea della camera */_tx=hero.position.x+A.vx*_aw+A.vz*A.sd*3.4;_tz=hero.position.z+A.vz*_aw-A.vx*A.sd*3.4;}}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */}
+                    const _aa=_rx*A.vx+_rz*A.vz,_la=_rx*A.vz-_rz*A.vx;if(_aa>0&&Math.abs(_la)<3.2&&_d>((typeof window!=='undefined'&&(window.__CPM_NO_G2125))?0.9:2.6)){/* [giro 2125] sotto 2,6 u il giro largo non vale: lo rimandava a 3,4 u di lato e il posto lo richiamava, avanti e indietro a 2 u dal marcatore */const _aw=Math.max(-0.25,_aa-3);/* la punta del giro sta un passo DIETRO il piano dell'eroe: da li' al posto non si attraversa la linea della camera */_tx=hero.position.x+A.vx*_aw+A.vz*A.sd*3.4;_tz=hero.position.z+A.vz*_aw-A.vx*A.sd*3.4;}}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */
+                /* [giro 2125 · PO-2355, rosso __CPM_NO_G2125] L'ULTIMO METRO NON PASSA DAVANTI ALL'EROE. Misurato (seme 1 scena 1, gol all'intensita' 3,
+                   384x758): il compagno arriva a 0,5 u dall'eroe a -55 gradi dalla camera ma il suo posto (assegnato quando l'eroe correva ancora)
+                   sta a +100: da li' all'ultimo metro va dritto, la spinta a 0,44 u lo fa girare attorno all'eroe e gli passa DAVANTI (da -53 a +96
+                   gradi in 0,5 s, a schermo sopra il corpo dell'eroe). Ora sotto i 2,5 u, se il posto sta dall'altra parte della linea della camera,
+                   lo scambia col compagno del suo lato piu' lontano dall'eroe (non ancora arrivato); se non c'e', gira dietro l'eroe.
+                   Nella stessa misura (4 corse, rosso) il coro non abbracciava MAI dentro i 7 s: a 2 u dal marcatore il giro largo del 1506 lo rimandava a
+                   3,4 u di lato e il posto lo richiamava (avanti e indietro). Ora il giro largo vale oltre 2,6 u: due compagni abbracciano a 2,6 e 4,6 s.
+                   (Provato e tolto: l'ultimo tratto al passo da 3,2 u invece di 1,6 rompeva esultanze-637 sulla corsa sotto la curva.) */
+                if(_d<2.5&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2125))){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z);
+                  const _relOf=m=>((Math.atan2(m.position.x-hero.position.x,m.position.z-hero.position.z)-_a0+Math.PI*3)%(Math.PI*2))-Math.PI;
+                  const _rel=_relOf(pp.mesh);let _ps=_POSTI2112[pp.mesh._slotI2112|0];
+                  if(Math.sign(_rel)!==Math.sign(_ps)&&Math.abs(_rel)<2.62){/* prima scambia il posto con un compagno del suo lato che non e' ancora arrivato */
+                    const _R=sr.current._coro637.run;let _b=null,_bd=-1;_R.forEach(m=>{if(!m||m===pp.mesh||m._slotI2112==null)return;const _pm=_POSTI2112[m._slotI2112];if(Math.sign(_pm)!==Math.sign(_rel))return;
+                      const _dm=Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z);if(_dm>_d&&_dm>_bd){_bd=_dm;_b=m;}});
+                    if(_b&&pp.mesh._sw2125!==_pl.key&&_b._sw2125!==_pl.key){pp.mesh._sw2125=_pl.key;_b._sw2125=_pl.key;/* uno scambio solo a testa per esultanza */const _si=_b._slotI2112;_b._slotI2112=pp.mesh._slotI2112;_b._slot2112=_POSTI2112[_b._slotI2112];pp.mesh._slotI2112=_si;pp.mesh._slot2112=_POSTI2112[_si];_ps=_POSTI2112[_si];
+                      const _sa=_a0+_ps;_tx=hero.position.x+0.48*Math.sin(_sa);_tz=hero.position.z+0.48*Math.cos(_sa);
+                      if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2125=window.__CPM_G2125||{n:0,sc:0});W.sc++;}catch(_e){}}}
+                    else{const _sb=_a0+Math.sign(_rel||1)*3.05;_tx=hero.position.x+1.0*Math.sin(_sb);_tz=hero.position.z+1.0*Math.cos(_sb);/* nessuno da scambiare: gira dietro */
+                      if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2125=window.__CPM_G2125||{n:0,sc:0});W.n++;}catch(_e){}}}}}}
               const _q15=pp.mesh.position.x,_q15z=pp.mesh.position.z;
               pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_h2112?hero.position.x:_tx,_h2112?hero.position.z:_tz);
               if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,2.4*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
