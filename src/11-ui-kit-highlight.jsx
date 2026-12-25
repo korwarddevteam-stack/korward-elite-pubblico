@@ -129,13 +129,17 @@ const AvvisoSalienti290=({style})=>{
    player.suggerimenti929 (salvataggio, migrazione additiva in migratePlayer). Mai sopra il wizard d'apertura o un'altra finestra.
    Sul banco (?cpmtest=1) sono spente: le accende solo window.__CPM_TIP929 (il guardiano). Rosso __CPM_NO_G929 = nessun suggerimento. */
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
+const CORTI2654={
+  saliente:{icona:"⚽",titolo:"Come si gioca",testo:"Ora guarda la partita: quando la palla arriva a te si ferma tutto e scegli tu la giocata. Il numero accanto a ogni giocata è la tua abilità: più è alto, più spesso riesce."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. «Vai al prossimo momento» salta le settimane tranquille e si ferma quando serve una tua scelta."},
+};
 const TESTI929={
   partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
   saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
-  const t=TESTI929[k];if(!t)return null;
+  const t=(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
   return <div data-cpm="sugg929" data-sugg929={k} data-pausa417ok="" role="dialog" aria-label={t.titolo} onClick={onChiudi}
     style={{position:dentro?"absolute":"fixed",inset:0,zIndex:dentro?31:9990,background:"rgba(5,8,20,0.62)",display:"flex",alignItems:sopra?"flex-start":"flex-end",justifyContent:"center",padding:sopra?"calc(16px + env(safe-area-inset-top,0px)) 16px 16px":"16px 16px calc(24px + env(safe-area-inset-bottom,0px))",cursor:"pointer"}}>
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
@@ -1445,7 +1449,7 @@ function pallone2258(g){const W=g.parameters.widthSegments,H=g.parameters.height
   return (re,cam,m)=>{let rado=false;if(!_pieno2258()&&cam.isPerspectiveCamera){re.getDrawingBufferSize(z);w.setFromMatrixPosition(cam.matrixWorld);
       const e=m.matrixWorld.elements,dist=Math.hypot(w.x-e[12],w.y-e[13],w.z-e[14]);rado=0.20*m.scale.y*z.y/(2*Math.max(0.1,dist)*Math.tan(cam.fov*Math.PI/360))<24;}
     if(rado)g.setDrawRange(n,I.length-n);else g.setDrawRange(0,n);};}
-function _folla499Geo(acc){
+function _folla499Geo(acc,lontano){
   const G16=_g1670();
   const P=[],N=[],R=[],A=[],I=[];
   const v=(x,y,z,nx,ny,nz,reg,sd,sg,kd)=>{P.push(x,y,z);const l=Math.hypot(nx,ny,nz)||1;N.push(nx/l,ny/l,nz/l);R.push(reg);A.push(sd,sg,kd);return P.length/3-1;};
@@ -1458,7 +1462,14 @@ function _folla499Geo(acc){
   const side=(r0,r1,cx,cy,cz)=>{const k=r0.length;for(let i=0;i<k;i++){const j=(i+1)%k;tri(r0[i],r0[j],r1[j],cx,cy,cz);tri(r0[i],r1[j],r1[i],cx,cy,cz);}};
   const cap=(r,cx,cy,cz,refY)=>{for(let i=1;i<r.length-1;i++)tri(r[0],r[i],r[i+1],cx,refY,cz);};
   const R4=Math.PI/4;
-  if(!acc){
+  if(lontano){/* [giro 2559 · PO-2786] il tifoso delle file alte, visto da 40 metri e piu': stesse regioni, stesse braccia che si alzano, 24 triangoli invece di 74
+     (facce a V verso il campo, il retro non c'e'). Lo chiede solo la presentazione della squadra (stadCfg.lontani2559) */
+    const D=(X,y0,y1,w0,w1,z0,z1,reg,sd,sg)=>{for(const l of [-1,1]){const q=[v(X,y0,z0,l*.35,0,.9,reg,sd,sg,0),v(X+l*w0,y0,0,l*.8,0,.6,reg,sd,sg,0),v(X,y1,z1,l*.35,.2,.9,reg,sd,sg,0),v(X+l*w1,y1,0,l*.8,.2,.6,reg,sd,sg,0)];tri(q[0],q[1],q[3],X,(y0+y1)/2,-1);if(w1>.001)tri(q[0],q[3],q[2],X,(y0+y1)/2,-1);}};
+    const F=(x,y0,y1,w,reg,sd,sg)=>{const q=[v(x-w,y0,.02,-.3,0,.9,reg,sd,sg,0),v(x+w,y0,.02,.3,0,.9,reg,sd,sg,0),v(x-w,y1,.02,-.3,0,.9,reg,sd,sg,0),v(x+w,y1,.02,.3,0,.9,reg,sd,sg,0)];tri(q[0],q[1],q[3],x,(y0+y1)/2,-1);tri(q[0],q[3],q[2],x,(y0+y1)/2,-1);};
+    F(0,-.06,.84,.16,0,0,0);D(0,.78,1.36,.165,.215,.1,.115,1,0,0);{const q=[v(-.215,1.36,0,-.3,1,.5,1,0,0,0),v(.215,1.36,0,.3,1,.5,1,0,0,0),v(0,1.36,.115,0,1,.8,1,0,0,0),v(0,1.50,0,0,1,.5,1,0,0,0)];tri(q[0],q[2],q[3],0,1.2,-1);tri(q[2],q[1],q[3],0,1.2,-1);}
+    D(0,1.46,1.69,.09,.115,.075,.11,2,0,0);D(0,1.69,1.77,.115,.0005,.11,0,3,0,0);
+    for(const sd of [-1,1]){F(sd*.205,1.08,1.42,.055,1,sd,1);F(sd*.205,.78,1.09,.05,2,sd,2);}
+  }else if(!acc){
   /* gambe (una sagoma sola: da seduti affondano dietro il gradino come la sagoma) */
   if(G16){/* due falde a V verso il campo: si leggono due gambe, il retro sta sempre dietro la fila */
     for(const sd of [-1,1]){const q=[v(0,-0.06,0.05,-sd*0.5,0,0.9,0,0,0,0),v(sd*0.165,-0.06,0.0,sd*0.7,0,0.7,0,0,0,0),v(0,0.84,0.08,-sd*0.3,0,0.9,0,0,0,0),v(sd*0.17,0.84,0.0,sd*0.7,0,0.7,0,0,0,0)];
@@ -1771,7 +1782,13 @@ function buildFolla129(scene,planes,o){
   const _R2471=_R2398&&!(typeof window!=='undefined'&&window.__CPM_NO_G2471);
   const R71s=_R2471?"float in71=0.0,t71=0.0;if(uG.z>=0.0&&vip<0.5&&hot<0.5){float x71=abs(instanceMatrix[3].x),q71=fract(ph*4.37+iA.x*0.23);t71=uG.z<100.0?uG.z-0.2-0.035*x71-1.2*q71:1.0;in71=(uG.z<100.0?smoothstep(0.0,0.45,t71):1.0-smoothstep(0.0,0.6,uG.z-100.0-2.2*q71))*step(x71,54.0)*step(x71*0.55,abs(instanceMatrix[3].z))*step(fract(ph*6.91+iA.x*0.19),mix(0.72,0.90,isH));standUp=max(standUp,step(0.5,iB.y)*in71);}":"";
   const R71b=_R2471?"if(in71>0.5&&ola<=0.5){dy=0.0;pose=rr<0.22?9.0:(rr<0.34?(t71<3.0?1.0:9.0):(rr<0.44?6.0:(rr<0.90?8.0:0.0)));if(rr>0.22&&rr<0.44&&t71<4.0)dy=0.16*uRH*abs(sin(uT*7.0+ph));}":"";
-  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)},uLu36:{value:0}};
+  /* [giro 2583 PO-2810 — rosso __CPM_NO_G2583] LA SQUADRA CHIEDE SCUSA SOTTO LA CURVA. uQ = (tifoseria: 1 casa, -1 ospiti, per l'intensita' 0..1 · 0
+     applausi, 1 fischi). A zero la folla e' quella di prima. Applausi: in piedi, chi batte le mani al petto, chi sopra la testa, qualcuno fermo.
+     Fischi: braccia aperte di protesta, pugni che battono, mani in testa, qualcuno resta fermo a braccia basse. Lo scrive src/12. */
+  const _R2583=_R2471&&!(typeof window!=='undefined'&&window.__CPM_NO_G2583);
+  const R83s=_R2583?"float q83=(1.0-vip)*(1.0-hot)*(uQ.x>0.0?isH:1.0-isH)*step(rr*0.8+0.1,abs(uQ.x));standUp=max(standUp,step(0.5,iB.y)*q83*step(rr,0.86));":"";
+  const R83b=_R2583?"if(q83>0.5&&ola<=0.5){dy=0.0;if(uQ.y<0.5)pose=rr<0.24?9.0:(rr<0.80?8.0:(rr<0.88?5.0:0.0));else{float b83=step(0.0,sin(uT*(4.0+2.0*rr)+ph*3.0));pose=rr<0.34?(b83>0.5?7.0:0.0):(rr<0.56?6.0:(rr<0.70?3.0:(rr<0.80?(b83>0.5?1.0:7.0):0.0)));}}":"";
+  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uQ:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)},uLu36:{value:0}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
   const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
   /* [giro 2472 PO-2699 — rosso __CPM_NO_G2472] COI CARTONCINI ALZATI NIENTE SPUNTA DAVANTI. Bandierine e braccia dei tifosi bucavano il disegno: la scritta
@@ -1820,8 +1837,8 @@ function buildFolla129(scene,planes,o){
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
   const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
-    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
+    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
+    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "vec3 transformed=vec3(position);",
       "float ex=uEx,gs=uGs,ph=iA.y,vip=step(29.5,iA.x);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
       "float isH=step(0.5,iB.x);",
@@ -1833,14 +1850,14 @@ function buildFolla129(scene,planes,o){
       "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
       "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
       "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-      R34a,R98s,R71s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+      R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
       "float dy=0.0,pose=0.0;",
       "if(vip<0.5){",
       " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
       " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
       " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
       "}",
-      R34b,R98b,R71b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),_R2471?"if(pose>7.5)pose=pose>8.5?1.0:(sin(uT*10.0+ph*3.0)>0.0?2.0:0.0);":"","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
+      R34b,R98b,R71b,R83b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),_R2471?"if(pose>7.5)pose=pose>8.5?1.0:(sin(uT*10.0+ph*3.0)>0.0?2.0:0.0);":"","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
       "transformed.y+=dy;",
       "float u=uv.x*0.94+0.03;if(iB.w>0.5)u=1.0-u;",
       "vAtl=vec2((iA.x+u)/32.0,(3.0-pose+uv.y*0.985+0.005)/4.0);",
@@ -1865,8 +1882,8 @@ function buildFolla129(scene,planes,o){
   const mk3d=()=>{const G36=G16&&_g2536(),G37=G36&&_g2537(),base=_folla499Geo(false),baseA=_folla499Geo(true);
     const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(G36)mat.extensions={derivatives:true};
     mat.onBeforeCompile=sh=>{
-      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;
-      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+
+      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;
+      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+
         "vec3 rA499(vec3 v,float sd,float a,float f){float c=cos(-f),s=sin(-f);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);float t=sd*a;c=cos(t);s=sin(t);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}\n"+
         sh.vertexShader.replace("#include <beginnormal_vertex>",[
         "float ex=uEx,gs=uGs,ph=iA.y,va=iA.x,vip=step(29.5,va);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
@@ -1879,14 +1896,14 @@ function buildFolla129(scene,planes,o){
         "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
         "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
         "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-        R34a,R98s,R71s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+        R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
         "float dy=0.0,pose=0.0;",
         "if(vip<0.5){",
         " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
         " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
         " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
         "}",
-        R34b,R98b,R71b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),
+        R34b,R98b,R71b,R83b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),
         "float isFlag=step(21.5,va)*step(va,23.5),isUmb=step(23.5,va)*step(va,26.5),isScarf=step(17.5,va)*step(va,21.5),isCap=step(13.5,va)*step(va,17.5),isChild=step(26.5,va)*step(va,29.5);",
         "float kd=aArm.z;float keep=kd<0.5?1.0:(kd<1.5?isScarf:(kd<2.5?isFlag:isUmb));",
         "vec3 p499=vec3(position);vec3 nn499=vec3(normal);",
@@ -1955,11 +1972,11 @@ function buildFolla129(scene,planes,o){
         im.onBeforeRender=(re,sc,cam)=>{let ok=!_pieno2258()&&!!cam.isPerspectiveCamera;if(ok){w.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(iv.copy(im.matrixWorld).invert());
             for(let i=0;i<m;i++){const o=i*4,dx=w.x-Q[o],dz=w.z-Q[o+1],d=dx*Q[o+2]+dz*Q[o+3];if(d<1||d*d<0.41*(dx*dx+dz*dz)||w.y-E[i*16+13]>1.4*d){ok=false;break;}}}
           geo.setDrawRange(0,ok?dv:tot);};}};
-    let nAcc=0,nSp=0;
-    for(const ids of bins){if(!ids.length)continue;mkSub(base,ids,"folla129");nSp++;
+    let nAcc=0,nSp=0,nL=0;const baseL=o.lontani2559>0&&n>6000?_folla499Geo(false,true):null,_yL=baseL?L.slice(0,n).map(e=>e.y).sort((a,b)=>a-b)[Math.floor(n*(1-o.lontani2559))]:0;/* [giro 2559] le file alte coi tifosi leggeri */
+    for(const ids of bins){if(!ids.length)continue;if(baseL){const a=ids.filter(k=>L[k].y<=_yL),z=ids.filter(k=>L[k].y>_yL);if(a.length)mkSub(base,a,"folla129");if(z.length){mkSub(baseL,z,"folla129");nL+=z.length;}}else mkSub(base,ids,"folla129");nSp++;
       const ia=[];for(const k of ids){const va=iA[k*4];if(va>17.5&&va<26.5)ia.push(k);}if(ia.length){mkSub(baseA,ia,"folla499-acc");nAcc+=ia.length;}}
-    base.dispose();baseA.dispose();
-    return {im:G,tri:+((n*triB+nAcc*triA)/Math.max(1,n)).toFixed(1),triTot:n*triB+nAcc*triA,nv,sp:nSp,mat,tex:[]};};
+    base.dispose();baseA.dispose();if(baseL)baseL.dispose();
+    return {im:G,tri:+((n*triB+nAcc*triA)/Math.max(1,n)).toFixed(1),triTot:n*triB+nAcc*triA-nL*(triB-24),nv,sp:nSp,mat,tex:[]};};
   const forma=o.forma==="3d"?"3d":"sagome";
   let cur=null;try{cur=forma==="3d"?mk3d():mkSagome();}catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA499_ERR=String(e&&e.message||e);}catch(_e){}cur=mkSagome();}
   const im=cur.im;scene.add(im);
@@ -2926,6 +2943,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let d=(typeof window!=='undefined'&&window.__CPM_FOLLA129_DENS)||null;if(!d){try{d=localStorage.getItem('cpm-folla');}catch(_e){}}
     return {dens:d==="oggi"?"oggi":"vera",forma:formaFolla499().forma};}catch(_e){return {dens:"vera",forma:"sagome"};}})();
   const _f129Planes=[];
+  const _fi=(k,v)=>stadCfg.riemp2559&&stadCfg.riemp2559[k]!=null?stadCfg.riemp2559[k]:v;/* [giro 2559 · PO-2786] la presentazione riempie ogni tribuna per conto suo (il club piccolo apre solo quella davanti) */
   const _seat1239=(typeof window!=='undefined'&&window.__CPM_NO_G1239C)?0:(typeof window!=='undefined'&&window.__CPM_SEAT1239!=null)?(window.__CPM_SEAT1239|0)/* solo sonde */:T?(T.seatScheme|0):0;/* [giro 1239 parte 3] */
   const mkSpec=(key,sec,isAway,width,fillOv,rowsMul)=>({key,homeHex,awayHex,width,isMobile:isMob,soloCasa314:_g314,cnt192:stadCfg.cnt192||null,seedKey:key+"_"+(crowd.seed||0),f129:_F129,
     fill:fillOv!=null?fillOv:crowd.fill,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
@@ -2943,10 +2961,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
   const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5,wedgeDx:!(typeof window!=='undefined'&&window.__CPM_NO_G2473)/* [giro 2473] le colonne delle due tribune corrono in versi opposti: qui la meta' ospite finiva accanto alla curva di casa */}:SEC.tribunaOvest;
-  const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fillCurva,_sudRM));/* [7.187.0] curva compatta */
-  const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fillCurvaAw,_nrdRM));
-  const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fillTrib,_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
-  const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fillTrib,_ovRM));
+  const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fi('sud',_fillCurva),_sudRM));/* [7.187.0] curva compatta */
+  const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fi('nord',_fillCurvaAw),_nrdRM));
+  const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fi('est',_fillTrib),_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
+  const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fi('ovest',_fillTrib),_ovRM));
   const crowdAnims=_F129?null:[_ovest.redraw,_est.redraw,_sud.redraw,_nord.redraw];/* [giro 129] a sagome nessuna tela si ridisegna: il tifo e' nel vertex shader */
 
   // Helper: gradinata a DUE ANELLI inclinati verso il campo (§1 profondità reale, via muro piatto)
@@ -3256,7 +3274,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      luce della bocca (5,4), profondo fin davanti alla struttura posteriore della tribuna, al massimo 14. Rosso __CPM_NO_G411. */
   const _G411=!(typeof window!=='undefined'&&(window.__CPM_NO_G411||window.__CPM_NO_STADI246||window.__CPM_NO_G245));
   const _v411=_G411?{w:5.4,d:Math.max(4,Math.min(14,(endD+3)/2+0.23*endD-0.15))}:null;
-  const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,crowd.fill,true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
+  const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,_fi('ovest',crowd.fill),true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
   /* [giro 860 · PO-1087] il PALCO VIP della Tribuna Ovest (campata centrale della fila alta dell'anello basso, x fra 40 e 60% della
      tribuna): un punto sulla gradinata, nel riferimento della tribuna (il fronte guarda -z), per il padre del figlio d'arte. x locale +6:
      dentro il palco (largo +-0,1 x endW) e fuori dal varco del tunnel (+-4,77, giro 245). Il gruppo della tribuna gira con lo stadio
@@ -3264,9 +3282,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let _vip860=null;try{if(_ovStand&&_ovStand.g&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){const nt=_tiers||2;
     const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:-endD*0.10,y1=nt===1?endH+0.6:endH*0.62,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
     _vip860={g:_ovStand.g,x:Math.min(6,endW*0.09),y:+(y0+f*(y1-y0)).toFixed(3),z:+(z0+f*(z1-z0)).toFixed(3),pend:Math.atan2(y1-y0,z1-z0)};}}catch(_e860){_vip860=null;}
-  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,crowd.fill,true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
-  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
-  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
+  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,_fi('est',crowd.fill),true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
+  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,_fi('sud',crowd.fill),true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
+  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,_fi('nord',crowd.awayFill),false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
   try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
@@ -4017,7 +4035,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   let _folla129=null;
-  if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill,sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill,sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
@@ -5977,6 +5995,17 @@ function intentLabelDedup(lbl,idx,arr){
    Rosso window.__CPM_NO_G389 = nessuna riga. Guardiano opzioni-389. */
 const _VANT389={goal:"punti al gol",assist:"servi un compagno",recovery:"recuperi palla",save:"chiudi il tiro",possession:"tieni palla"};
 const _ERR389={miss_easy:"occasione sprecata",miss:"tiro fuori",intercept:"palla persa",nothing:"niente di grave",foul:"fallo",through:"ti superano",goal_against:"gol subito",loose:"palla vagante"};
+/* [giro 2653 · PO-2880] I PRIMI DIECI MINUTI. Giocati da zero con tocchi veri a 384x758: dal titolo al fischio d'inizio i tre passi si
+   leggevano tre volte, ogni provino si apriva con due schermate di sfida di fila, l'esito di una giocata ripeteva la stessa frase nel titolo e
+   sotto. Regola: una cosa da fare, un tasto, ogni spiegazione una volta sola e quando serve. Rosso __CPM_NO_G2653. */
+function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2653);}catch(_e){return true;}}
+/* [giro 2654 · PO-2881] dalla scelta del club alla prima partita in Primavera: quattro schede di guida, tre nuvolette, e tre finestre per aprire
+   la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
+   calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
+   Rosso __CPM_NO_G2654. */
+function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
+/* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
+function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}
 function rischioVantaggio389(a,arr){
   if(!a||(typeof window!=='undefined'&&window.__CPM_NO_G389))return "";
   const bons=(arr||[]).map(x=>(x&&typeof x.bon==="number")?x.bon:0),b=(typeof a.bon==="number")?a.bon:0;

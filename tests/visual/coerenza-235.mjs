@@ -5,7 +5,7 @@
         (apriSettimana/apriPartita) e' in carattere TV maiuscolo e ha il fondo della regola unica — il colore del club, o il negativo crema
         quando sta sopra un riquadro gia' nel colore del club. Almeno 3 tasti censiti, se no la prova non vale.
      H  STESSA TESTATA: ogni scheda ha il suo titolo nella testata compatta (decisione 02/11: senza ingrossarla), nello stesso posto e
-        con lo stesso corpo in tutte e otto.
+        con lo stesso corpo dentro ciascun gruppo (giro 2671: Club e Carriera senza la riga del club, le altre sei con).
      V  la testata non ingrossa: altezza della testata e quota di «Vivi la settimana» in Home, a 375 e 1366, entro 4 px dal braccio
         rosso (che non ha il titolo). Un titolo aggiunto nel contenuto spingeva il tasto sotto la barra a 375x667 (tocco-213 rosso).
      M  STESSO MENU fuori e dentro la carriera: voce di solo testo (una riga), stesso carattere, maiuscolo, corpo e altezza minima
@@ -13,7 +13,7 @@
      P  PROFILO in 4-5 gruppi (data-gruppo235), nessuna fisarmonica rimasta fuori dai gruppi, nessuna parola inglese nei titoli
         (Milestone, Achievement, Timeline, Status, MVP...).
      C  CONTRATTO per intero (stipendio + durata/scadenza) solo in Agente; in Profilo un rimando (data-rimando235); in Club niente (giro 337 · PO-617, aggiornato al giro 344).
-     F  FIDUCIA e POPOLARITA' con la stessa forma in Home e in Club, a gradini (PO-391).
+     F  FIDUCIA a gradini in Home e in Club, POPOLARITA' a gradini solo in Home (PO-391, giri 2550 e 2671).
      G  TESTO GRANDE a due gradini: in Opzioni › Lettura un gruppo «Testo grande» con tre scelte (Normale · +15% · +30%); corpo minimo
         della Classifica a 375: +15% fra 13,5 e il +30% (escluso), +30% >= 15,5; il vecchio valore «1» del giro 234 = +30%.
    Bracci: VERDE (gioco) deve passare tutto; ROSSO window.__CPM_NO_G235 deve essere bocciato su T, H, M, P, C, F, G e U; [giro 260] il ROSSO
@@ -52,7 +52,11 @@ async function braccio(b, port, rosso, flags = rosso ? ['__CPM_NO_G235'] : [], l
     const pos = new Set(SCHEDE.map(t => { const h = R.schede[t] && R.schede[t].testata; return h && h.inTestata ? h.inTestata.y + '/' + h.inTestata.x + '/' + h.inTestata.corpo : 'x'; }));
     const alt = new Set(SCHEDE.map(t => R.schede[t] && R.schede[t].testata ? R.schede[t].testata.altTestata : 'x'));
     num['testata' + w] = `posti ${pos.size} · altezze ${[...alt].join('/')}`;
-    if (pos.size !== 1) no('H', `${w}: il titolo della testata cambia posto o corpo fra le schede (${[...pos].join(' ')})`);
+    /* [giro 2671] il giro 2549 (Antonio 25/12, niente informazioni doppie) toglie la riga del club dalla testata di Club e Carriera, che il club lo
+       mostrano subito sotto: li' il titolo prende il suo posto, nelle altre sei schede sta sotto quella riga. Un posto solo per ciascun gruppo, mai tre. */
+    for (const [gr, schede] of [['Home, Stagione, Agente e Ufficio', ['dashboard', 'standings', 'calendar', 'coppe', 'agente', 'ufficio']], ['Club e Carriera', ['club', 'profile']]]) {
+      const p = new Set(schede.map(t => { const h = R.schede[t] && R.schede[t].testata; return h && h.inTestata ? h.inTestata.y + '/' + h.inTestata.x + '/' + h.inTestata.corpo : 'x'; }));
+      if (p.size !== 1 || p.has('x')) no('H', `${w}: in ${gr} il titolo della testata cambia posto o corpo (${[...p].join(' ')})`); }
     /* U [giro 260 · decisione PO 17/11 C] titolo SOLO nella testata: niente titolo grande nel contenuto di Stagione (Classifica,
        Calendario, Coppe), Agente e Ufficio; in Classifica distanza dalla vetta e forma visibili sotto la testata, nel primo schermo */
     for (const t of ['standings', 'calendar', 'coppe', 'agente', 'ufficio']) { const h = R.schede[t] && R.schede[t].testata;
@@ -89,7 +93,11 @@ async function braccio(b, port, rosso, flags = rosso ? ['__CPM_NO_G235'] : [], l
     /* F */
     const fh = R.schede.dashboard.forma || {}, fc = R.schede.club.forma || {};
     num['forma' + w] = `Home ${fh['Fiducia del mister']}/${fh['Popolarit']} · Club ${fc['Fiducia del mister']}/${fc['Popolarit']}`;
-    for (const k of ['Fiducia del mister', 'Popolarit']) { if (!fh[k] || !fc[k]) no('F', `${w}: ${k} non trovata — non giudicato`); else if (fh[k] !== fc[k] || fh[k] !== 'gradini') no('F', `${w}: ${k} Home ${fh[k]} · Club ${fc[k]}`); }
+    if (!fh['Fiducia del mister'] || !fc['Fiducia del mister'] || !fh.Popolarit) no('F', `${w}: fiducia o popolarita' non trovate — non giudicato`);
+    else { if (fh['Fiducia del mister'] !== 'gradini' || fc['Fiducia del mister'] !== 'gradini') no('F', `${w}: Fiducia del mister Home ${fh['Fiducia del mister']} · Club ${fc['Fiducia del mister']}`);
+      if (fh.Popolarit !== 'gradini') no('F', `${w}: Popolarita' in Home ${fh.Popolarit}`);
+      /* [giro 2671] la popolarita' sta solo in Home (giro 2550): se torna nel Club e' di nuovo doppia */
+      if (fc.Popolarit) no('F', `${w}: Popolarita' ripetuta anche nel Club (${fc.Popolarit})`); }
     /* G (scelte) */
     const L = R.lettura; if (!L) no('G', `${w}: Opzioni › Lettura non trovata — non giudicato`);
     else if (L.gruppo !== 'Testo grande' || L.scelte.length !== 3 || !/15/.test(L.scelte.map(x => x.t).join(' ')) || !/30/.test(L.scelte.map(x => x.t).join(' '))) no('G', `${w}: in Opzioni niente due gradini (gruppo ${L.gruppo}, scelte ${L.scelte.map(x => x.t).join('/')}, interruttori ${L.interruttori.join('/')})`);

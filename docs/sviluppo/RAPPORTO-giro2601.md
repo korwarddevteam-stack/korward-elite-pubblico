@@ -30,6 +30,6 @@ Non girati qui: catena completa e partita-vera (il giro non tocca il motore).
 - In parallelo ad altri controlli `pullman-1020` e i tempi di `citta-vita-2602` possono uscire rossi per il carico; da soli sono verdi.
 
 ## Versione consegnata
-Unita a main 7.999.714 e alle punte o36jtm 4e1f412b, knij7d 2e0bf2e3, fod1n8 448e014d, 2tedza ac15e13d.
-Rifatti sulla versione unita: citta-2508 (pullman), citta-vita-2602, presidente-2588 (8/8), vita-2570, memoria-2570, pullman-1020, pullman-gente-2535, autista-2450, parata-bus-2625, mappa-unica.
+Unita a main 7.999.715 e alle punte o36jtm 4e1f412b, knij7d 2e0bf2e3, fod1n8 448e014d, 2tedza ac15e13d.
+Rifatti sulla versione unita alla 715: citta-2508 (pullman), citta-vita-2602, pullman-gente-2535, autista-2450, mappa-unica. Sulla stessa versione unita alla 714: presidente-2588 (8/8), vita-2570, memoria-2570, pullman-1020, parata-bus-2625.
 Finestra del presidente: 84 chiamate e 136.591 triangoli nei due bracci; il tempo di disegno del banco qui non e' attendibile (0,6 ms) e non lo uso come prova.
