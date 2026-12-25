@@ -35,3 +35,10 @@ Piega di gomiti e polsi guardata con `braccia-2576` (eroe e tre ragazzini, sei i
 - Le ombre sotto i piedi sono le stesse macchie scure delle altre scene di questa famiglia.
 - Un club senza riga nella tabella delle città mostra solo cielo e palazzi.
 - Fluidità vista solo sul banco, non su un telefono.
+
+## Ritocco: il cinque e i piedi (dopo la misura con `corpo-2629`)
+
+- **Cinque.** Il palmo dell'eroe era piegato di 99-108 gradi sul polso e a braccia in salita le mani si incrociavano. Ora la mano segue l'avambraccio (al massimo 38 gradi), il gomito sta sotto, le dita si stendono verso l'alto e il punto d'incontro è 10 cm più lontano e 4 più in alto. Il bambino alza la mano per primo e la abbassa per ultimo. La voce «polso» non esce più in nessuna delle due versioni.
+- **Piedi.** L'eroe si gira coi passetti di `_volta2628`. Nel giro finale il corpo cambia anche clip (da fermo ad applauso): col nuovo parametro `tieni` il piede d'appoggio resta dov'era e va al posto nuovo solo col suo passo. Strisciate del giro finale: da 12-15 cm a 4-7 cm, quasi tutte dentro il passo. Nel primo giro restano 11-12 cm in 0,3-0,7 s: è il passo del piede esterno, che si alza di 8 cm (letto osso per osso).
+- Il murale chiama `_volta2628` senza `tieni`: per lui non cambia niente.
+- `campetto-2816` verde e braccio rosso. Misura fatta con lo stesso conteggio di `corpo-2629` sulle due versioni; la corsa intera di `corpo-2629` su tutte le scene dello staff non è arrivata in fondo.
