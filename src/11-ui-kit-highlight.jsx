@@ -977,13 +977,14 @@ function makeCrowdTex(spec){
      posti per tratto), e la rampa di profondita' saturava a 1 sulle prime file buttando via massa. Solo a sagome: la catena
      parte dal suo stato stazionario e la rampa si sposta di un offset tarato (bisezione deterministica, nessun dado) perche'
      la media attesa sui posti veri (non corridoio, non VIP) sia il riempimento del settore. La folla di prima resta com'era. */
+  const _inW73=(cl,rc)=>!!S.wedge&&(S.wedgeDx?cl>=rc-Math.round(rc*S.wedge):cl<Math.round(rc*S.wedge));/* [giro 2473] da quale capo del settore stanno gli ospiti */
   const _calib129=(target,wedgeSide)=>{if(!F129)return 0;let lo=-1,hi=1;
     const _ev=(c)=>{let sum=0,cnt=0;
       const rowsDef=[];for(let r=0;r<rowsUp;r++)rowsDef.push(["up",r,colsUp]);for(let r=0;r<rowsLow;r++)rowsDef.push(["low",r,colsLow]);
       for(const [band,r,rc] of rowsDef){const depth=band==="up"?(r/Math.max(1,rowsUp-1))*0.45:0.5+(r/Math.max(1,rowsLow-1))*0.5;
         for(let cl=0;cl<rc;cl++){const _u=cl/Math.max(1,rc);if(_isAisle(_u))continue;
           if(band==="low"&&r===0&&cl>=vipC0&&cl<vipC1)continue;
-          const inW=!!S.wedge&&cl<Math.round(rc*S.wedge);if(inW!==wedgeSide)continue;
+          const inW=_inW73(cl,rc);if(inW!==wedgeSide)continue;
           const b=Math.max(0,Math.min(1,target+(depth-_dMean)*0.85+c));
           sum+=Math.max(0,Math.min(1,b+(_clAt(_u)-0.5)*_clAmp));cnt++;}}
       return cnt?sum/cnt:target;};
@@ -1005,7 +1006,7 @@ function makeCrowdTex(spec){
       const bx=cl*cW;
       const vip=band==="low"&&r===0&&cl>=vipC0&&cl<vipC1;
       // spicchio ospiti in Tribuna Est (§5): colonne adiacenti alla Curva Nord
-      const inWedge=!!S.wedge&&cl<Math.round(rowCols*S.wedge);
+      const inWedge=_inW73(cl,rowCols);
       const _u=cl/Math.max(1,rowCols);
       const _wf=(spec.wedgeFill!=null?spec.wedgeFill:fill);
       const _base=inWedge?Math.max(0,Math.min(1,_wf+(depth-_dMean)*0.85+_c129w)):rowFill;
@@ -2675,7 +2676,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // [6.78.0 direttiva PO] FINALE in campo neutro = TIFO 50/50: Est e Ovest divise a metà tra le due
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
-  const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5}:SEC.tribunaOvest;
+  const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5,wedgeDx:!(typeof window!=='undefined'&&window.__CPM_NO_G2473)/* [giro 2473] le colonne delle due tribune corrono in versi opposti: qui la meta' ospite finiva accanto alla curva di casa, e la coppa si alzava davanti agli sconfitti */}:SEC.tribunaOvest;
   const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fillCurva,_sudRM));/* [7.187.0] curva compatta */
   const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fillCurvaAw,_nrdRM));
   const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fillTrib,_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
