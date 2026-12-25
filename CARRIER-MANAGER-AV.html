@@ -41531,7 +41531,7 @@ sr.current._c1272v=true;
        const ok5=isResult&&!P.hlDef&&(P.hlType==='shot'||P.hlType==='header')&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&!_W5.__CPM_NO_G1805&&!_W5.__CPM_NO_G1703;
        let L5=S5._l1805;if(L5&&(!ok5||L5.k!==k5))L5=S5._l1805=null;
        if(ok5&&ballArcActive&&!L5){const gx=hero.position.x-48.6,gz=hero.position.z,D=Math.hypot(gx,gz),th=Math.atan2(gx,gz),ca=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z);
-         L5=S5._l1805={k:k5,on:D<34&&Math.abs(gz)>7&&Math.abs(d5(ca-th))>0.6,w:0,fine:0,t:0,off:null};}
+         L5=S5._l1805={k:k5,on:D<(_W5.__CPM_NO_G2492?34:60)/* [giro 2492] */&&Math.abs(gz)>7&&Math.abs(d5(ca-th))>0.6,w:0,fine:0,t:0,off:null};}
        /* lo stacco dell'azione parte insieme al tiro armato: si aspetta il nero pieno (al massimo 0,3 s di scena); senza stacco, o a stacco gia' passato, si gira subito */
        let v5=false;if(L5&&L5.on){v5=L5.off!=null;if(!v5){let u=9;try{const e=document.querySelector('[data-cut758]'),an=e&&e.getAnimations&&e.getAnimations()[0],g=an&&an.effect&&an.effect.getTiming();if(g&&an.currentTime!=null)u=(+an.currentTime-(+g.delay||0))/(+g.duration||1);}catch(_e){}
          L5.t+=dt;L5.nero=u>=0.18&&u<=0.6;v5=L5.nero||u>0.6||L5.t>0.3;if(v5&&_W5.__CPM_F1805)_W5.__CPM_F1805.push({nero:L5.nero,u:+u.toFixed(2),t:+L5.t.toFixed(2)});}}
