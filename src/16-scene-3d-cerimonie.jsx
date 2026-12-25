@@ -3856,6 +3856,7 @@ function _chioma470(geo,M,kf){const S=TESTE470,T=THREE,n=geo.attributes.position
   for(let i=0;i<n;i++){const l=Math.hypot(nor[i*3],nor[i*3+1],nor[i*3+2])||1;nor[i*3]/=l;nor[i*3+1]/=l;nor[i*3+2]/=l;}
   if(_g596())_naso596(pos,nor,n);/* [giro 596] ali del naso: normali piegate verso il raggio della testa (vedi _naso596) */
   if(_g604())_orbite604(pos,nor,n);/* [giro 604] orbite e piega sotto le sopracciglia: stessa piega, facce rivolte in basso (vedi _orbite604) */
+  if(_g2737())_fronte2737(pos,nor,n);/* [giro 2737] fronte senza piega a mezzaluna (vedi _fronte2737) */
   if(_g627())_guance627(pos,nor,n);/* [giro 627] guance lontane dal sole: normali piegate verso il raggio della testa (vedi _guance627) */
   g.setAttribute('normal',new T.BufferAttribute(nor,3));
   if(_g1047()){const n47=new Float32Array(nor);_volto1047(pos,n47,n);g.setAttribute('n1047',new T.BufferAttribute(n47,3));}/* [giro 1047] seconda normale del viso, piegata in avanti: la usa lo shader solo col sole basso (vedi _volto1047) */if(_g1056())g.setAttribute('o1056',new T.BufferAttribute(_ombra1056(pos,nor,n),1));/* [giro 1056] ombra morbida sotto il mento (vedi _ombra1056) */if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
@@ -3892,6 +3893,17 @@ function _orbite604(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.75;for(let i=0;i<n
    pannello spento → la macchia cresce (63-84 %); normali piegate verso il raggio ORIZZONTALE dall'asse della testa all'80 % → 0-6 %.
    Il ritratto cotto ha GIA' l'ombreggiatura dipinta della guancia. Qui, nella zona guance (|x| 0,03-0,095 dall'asse, y 1,52-1,65,
    davanti, bordi sfumati) la normale si piega verso quel raggio come per naso e orbite; la forma resta. Rosso window.__CPM_NO_G627. */
+/* [giro 2737 · PO-2964 «migliora tutti i dettagli 3D»] LA PIEGA A MEZZALUNA SULLA FRONTE. Sulla testa del pacchetto, 5 cm sopra gli occhi, la fronte
+   ha un gradino: salendo si inclina all'indietro (normale y 0,24 → 0,42 a y 1,680), poi torna quasi verticale (0,08 a y 1,692) e riparte (0,3 a
+   y 1,702). Con la luce dall'alto (spot, scuola calcio, testa china) ne usciva una mezzaluna chiara e scura in mezzo alla fronte, uguale su TUTTI i
+   volti e ferma togliendo trama della pelle e ombre: e' la normale. Qui, sulla sola fronte (bordi sfumati), l'inclinazione della normale cresce
+   regolare dalle sopracciglia all'attaccatura e il verso di lato si avvicina al raggio dall'asse della testa; posizioni e volto dipinto restano. */
+function _g2737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2737);}
+function _fronte2737(pos,nor,n){const S=TESTE470,ss=_ss470;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<0.03||y<1.664||y>1.724||ax>0.066)continue;
+  const k=(1-ss(0.048,0.066,ax))*ss(1.664,1.674,y)*(1-ss(1.708,1.724,y))*ss(0.03,0.05,z);if(k<=0)continue;
+  const b0=nor[i*3+1],t=0.24+0.13*Math.min(1,Math.max(0,(y-1.666)/0.044)),b=b0+(t-b0)*k;
+  const dz=z-S.CZ,l=Math.hypot(x,dz)||1,h=Math.hypot(nor[i*3],nor[i*3+2])||1,q=0.6*k;
+  let a=nor[i*3]/h*(1-q)+x/l*q,c=nor[i*3+2]/h*(1-q)+dz/l*q;const m=Math.hypot(a,c)||1,o=Math.sqrt(Math.max(0,1-b*b));nor[i*3]=a/m*o;nor[i*3+1]=b;nor[i*3+2]=c/m*o;}}
 function _g627(){return !(typeof window!=='undefined'&&window.__CPM_NO_G627);}
 function _guance627(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.8;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<0||y<1.52||y>1.65||ax<0.03||ax>0.095)continue;
   const k=K*ss(0.03,0.042,ax)*(1-ss(0.085,0.095,ax))*ss(1.52,1.535,y)*(1-ss(1.635,1.65,y))*ss(0,0.015,z);if(k<=0)continue;
