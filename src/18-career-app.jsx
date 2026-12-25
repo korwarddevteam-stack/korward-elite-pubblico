@@ -2660,6 +2660,7 @@ const getThisWeekMatchday=()=>{
      chiude con la ×; vive quanto la sua settimana. Le settimane CON scelte restano finestre. Quali eventi fermano «Vai al prossimo
      momento» non cambia: durante la corsa la settimana senza scelte si chiudeva gia' da sola, e qui non passa nel riquadro.
      Rosso __CPM_NO_G1265 = la finestra di prima. */
+  useEffect(()=>{if(segna2456(player))setPlayer(p=>{const m=segna2456(p);return m?{...p,sett2456:m}:p;});},[player.season,player.week,player.proStatus]);/* [giro 2456] il titolo della settimana resta scritto: non torna nella stagione */
   useEffect(()=>{const t=weekLiveModal&&weekLiveModal.coachMsg;if(t)setPlayer(p=>{const v=misterVista2263(p,t);return v?{...p,misterVisti2263:v}:p;});},[weekLiveModal]);/* [giro 2263] in un posto solo, anche durante la corsa */// eslint-disable-line
   const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
@@ -3748,6 +3749,8 @@ const getThisWeekMatchday=()=>{
     if(!lg&&!cal.length)return{k:"sosta",e:"🧘",t:"Settimana di lavoro",d:"Niente partita: campo, palestra e testa alla prossima."};
     return{k:"crociera",e:"📅",t:"Settimana di campionato",d:lg?`Si prepara ${lg.opponentName||"la prossima"}: routine — ma nel calcio la routine non esiste.`:"Ritmo di stagione."};
   }catch(_e){return null;}};
+  /* [giro 2456] il tema come lo LEGGE il giocatore: derby e finali com'erano, il resto dal fatto vero. weekTheme (morale, eventi) non cambia */
+  const tema2456=()=>{const t=weekTheme(player);if(t&&(t.k==="derby"||t.k==="finale"))return t;const f=settimana2456(player);return f?{k:"f2456",e:f.e,t:f.t,d:f.d}:t;};
   // [7.26.0 ONDA 1 — §S13] IL METEO INTERIORE: stato psicologico DERIVATO dai fatti (mai una barra da
   //   gestire, mai random): infortunio/rientro, striscia reale di gol/voti, forma+morale. Display-only in
   //   v1 (il roll d'azione già pesa forma/morale: qui lo stato prende NOME e voce — «nulla si inventa»).
@@ -5750,7 +5753,7 @@ const getThisWeekMatchday=()=>{
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
     if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
-    if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
+    if(!player.weekLived)return{label:L.liveWeek,sub:(_g2456()&&(player.proStatus||"u18")==="pro"&&!player.contractExpired&&(tema2456()||{}).t)||L.liveWeekSub/* [giro 2456] «allenamento, eventi e crescita» era la stessa riga ogni settimana: ora il titolo della settimana */,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
        la legge la card «Prossima» della home, cosi' card e comando non possono piu' divergere. */
@@ -9650,7 +9653,7 @@ const getThisWeekMatchday=()=>{
             {_g1266()?(()=>{const m=weekLiveModal;/* [giro 1266 · PO-1493] la testa comune delle finestre */
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
               return <TestaFinestra1266 vis={vis} occhiello={`${L.weekHeader} ${player.week}`}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
-                titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":"Questa settimana"}
+                titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
                 sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||m.cat):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
@@ -12049,7 +12052,7 @@ const getThisWeekMatchday=()=>{
         </div>
       )}{/* [7.432.0] la stagione d'addio si vede ogni settimana, non solo il giorno dell'annuncio */}
       {tab==="dashboard"&&(()=>{
-        const th26=weekTheme(player);const iw26=innerWeather(player);
+        const th26=tema2456();const iw26=innerWeather(player);/* [giro 2456] il titolo dal fatto vero; derby e finali restano */
         if(!th26&&!iw26)return null;
         return(
           <Card momento="La tua settimana" momentoNota={th26&&th26.k!=="crociera"?th26.t:null}/* [7.999.49 parte A] «Settimana di campionato» non aggiungeva nulla al titolo */ style={{marginBottom:_sb(9)}}>{/* [7.972 — collaudo PO «la home e' ancora incasinata»] IL BLOCCO PIU' GRANDE DELLA HOME DIVENTA UNA

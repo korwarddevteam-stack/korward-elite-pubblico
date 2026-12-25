@@ -3303,6 +3303,96 @@ function _riempi2393(t,im,p){const o=impMem154(p,im.seg.da)||{},q=_quando2393(ab
   return String(t).replace(/\{risposta\}/g,/[.!?…]$/.test(r)?r:r+".").replace(/\{quando\}/g,q).replace(/\{Quando\}/g,q.charAt(0).toUpperCase()+q.slice(1)).replace(/\{testata\}/g,o.t?(/^[AEIOUaeiou]/.test(o.t)?"ad ":"a ")+o.t:"a un giornale")
     .replace(/\{compagno\}/g,o.n||"un compagno").replace(/\{voto\}/g,v==null?"":v.toFixed(1).replace(".",","));}
 /* quello che la finestra e il riquadro mostrano di un seguito: testo riempito, compagno, e la riga «Avevi scelto» (2396) */
+/* [giro 2456 · PO-2683, voce del coordinatore 25/12] OGNI SETTIMANA HA IL SUO TITOLO, PRESO DA UN FATTO VERO.
+   Misurato (misura-2456, 3 carriere × 3 stagioni da professionista): 244 settimane di campionato su 268 non avevano in Home nemmeno una riga
+   solo loro, e le soste portavano sempre «Settimana di lavoro». Il tema (weekTheme) resta com'e' perche' ne dipendono morale ed eventi: qui
+   cambiano solo le parole di «La tua settimana». Ogni fatto si legge dal salvataggio (calendario, classifica, gol, club passati, infortunio);
+   nella stessa stagione un titolo non torna (`sett2456`, additivo). Nessun effetto. Rosso __CPM_NO_G2456. */
+function _g2456(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2456);}catch(_e){return true;}}
+const _pl2456=(n,a,b)=>n+" "+(n===1?a:b);
+const _al2456=(n)=>(n===8||n===11?"all'":"al ")+n+"° posto",_i2456=(n)=>(n===8||n===11||n===18?"gli ":"i ")+n;
+const _dopo2456=(r)=>/^0/.test(r)?"opo lo "+r:/^(1–|8–|11–)/.test(r)?"opo l'"+r:"opo il "+r;
+const _dal2456=(r)=>/^0/.test(r)?"dallo "+r:/^(1–|8–|11–)/.test(r)?"dall'"+r:"dal "+r;/* dopo lo 0–4 · dopo l'1–1 · dopo il 3–0 */
+const _gol2456=(n)=>n===1?"un gol":n+" gol";
+function _corto2456(n){const s=String(n||"");return ((typeof nomeCorto296==="function"&&nomeCorto296({n:s}))||s.replace(/^(FC|AC|AS|US|SS|CF)\s+|\s+(FC|AC|CF)$/g,"")).trim();}
+function fatti2456(p){const out=[];try{
+  const W=p.week||1,S=p.season||1,cal=(p.calendar||[]).filter(Boolean),qui=cal.filter(m=>m.week===W&&!m.played);
+  const add=(k,e,t,d)=>out.push({k,e,t,d});if(!cal.length)return out;
+  const lega=cal.filter(m=>!m.type).sort((a,b)=>(a.matchday||0)-(b.matchday||0)),lgT=cal.find(m=>!m.type&&m.week===W),lg=lgT&&!lgT.played?lgT:null;
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),mio=st.findIndex(r=>r.id===(p.club&&p.club.id)),io=st[mio]||null,gioc=io?(io.played||0):0,frasi=(...a)=>a.map(x=>String(x||"").trim()).filter(Boolean).join(" ");
+  const ris=(m)=>m&&m.result?m.result.homeScore+"–"+m.result.awayScore:"";/* nel calendario homeScore e' sempre la tua squadra */
+  const fatte=lega.filter(m=>m.played&&m.result&&m.week<=W),ult=fatte[fatte.length-1]||null,resta=lega.filter(m=>!m.played).length;
+  const posto=io&&gioc>0?`${_al2456(mio+1)} con ${_pl2456(io.pts||0,"punto","punti")}`:"";
+  const gol=p.goals||0,prima=(p.history||[]).filter(h=>h&&!h.youthHalf323&&h.season===S-1).slice(-1)[0]||null;
+  const bil=io?`${_pl2456(io.wins||0,"vinta","vinte")}, ${io.draws||0} pari e ${_pl2456(io.losses||0,"persa","perse")}`:"";
+  if(p.injured){const r=Math.max(1,p.injuryWeeks||1),tot=Math.max(r,p.originalInjuryWeeks||r);
+    add("inj"+r+"_"+W,"🩹",tot===1?"Una settimana ai box":r===1?"L'ultima settimana ai box":`Ai box per ${r} settimane`,(tot>1?`Settimana ${tot-r+1} di ${tot} lontano dal campo.`:"Poi si torna in gruppo.")+(lg?` Contro ${lg.opponentName} giocano gli altri.`:""));return out;}
+  const naz=qui.find(m=>m.type==="national");
+  if(naz){const c=p.nationalCaps||0,g=p.nationalGoals||0,av=naz.opponentName||"";
+    add("naz"+W,"🌍",!c?"La prima Nazionale":av?"Nazionale: "+av:"Settimana di Nazionale",`Si gioca ${artNaz1426(naz.opponentName||"…","contro")}. `+(c?`Finora ${_pl2456(c,"presenza","presenze")}${g?` e ${_gol2456(g)}`:", ancora senza gol"} con la Nazionale.`:"Non hai ancora una presenza in Nazionale."));return out;}
+  const eu=qui.find(m=>m.type==="euro"||m.type==="euro_group");
+  if(eu){const gir=cal.filter(m=>m.type==="euro_group"),pr=cal.find(m=>m.type===eu.type&&m.played&&m.result&&m.opponentId===eu.opponentId&&m.week<W),nf=gir.filter(m=>m.played).length,c=_corto2456(eu.opponentName);
+    const dopo=lg?` In campionato c'è ${lg.opponentName}.`:"";
+    if(pr)add("eur"+W,"⭐",`Ancora ${c}`,`${eu.opponentName}, di nuovo: la prima volta è finita ${ris(pr)}${pr.result.won?" per voi":pr.result.drew?"":" per loro"}.`+dopo);
+    else if(eu.type==="euro_group"&&!nf)add("eu1","⭐","Si parte in Europa",`Prima notte europea della stagione, contro ${eu.opponentName}.`+dopo);
+    else add("eu"+W,"⭐",(eu.type==="euro"?"Dentro o fuori: ":"Europa: ")+c,(eu.type==="euro"?`Contro ${eu.opponentName} si decide chi va avanti.`:`Contro ${eu.opponentName}, partita ${nf+1} del girone.`)+dopo);
+    return out;}
+  if(!lg&&lgT&&lgT.result){const a=lgT.result,h=(p.matchHistory||[]).find(m=>m&&m.season===S&&m.week===W&&m.opponent===lgT.opponentName&&!m.injured),g=h&&h.goals||0;/* gia' giocata: la settimana non e' una sosta */
+    add("gia"+W,a.won?"✅":a.drew?"➖":"❌",`${ris(lgT)} con ${_corto2456(lgT.opponentName)}`,`La partita con ${lgT.opponentName} è andata: ${a.won?"vinta":a.drew?"pari":"persa"} ${ris(lgT)}${g?`, con ${_gol2456(g)} ${g===1?"tuo":"tuoi"}`:""}.`);return out;}
+  if(!lg){if(qui.length||lgT)return out;/* coppa da sola: resta il tema di prima */
+    const rec=io&&gioc?`${bil}, ${mio+1}° posto.`:"",pg=gol?`Tu sei a ${_gol2456(gol)} in ${_pl2456(p.matches||0,"partita","partite")}.`:(p.matches?`Tu hai giocato ${_pl2456(p.matches,"partita","partite")}, ancora senza gol.`:"");
+    if(!fatte.length)add("s0","🧘","Prima che si cominci","Il campionato non è ancora partito: campo, palestra e gambe da ritrovare.");
+    else if(!resta)add("s5","🧘","A campionato finito",frasi(rec?"Si chiude così: "+rec:"La stagione è finita.",prima?`${gol} gol tuoi, l'anno scorso ${prima.goals||0}.`:pg));
+    else{const pros=lega.find(m=>!m.played),dop=pros?` Si riparte ${pros.isHome?"in casa contro":"in trasferta contro"} ${pros.opponentName}.`:"";
+      if(W<=12)add("s1","🧘","La prima sosta",frasi(_pl2456(fatte.length,"giornata","giornate")+" alle spalle"+(rec?": "+rec:"."),pg));
+      else if(W<=23)add("s2","❄️","La sosta d'inverno",frasi(rec?"Finora "+rec:"",`${prima&&prima.goals?`L'anno scorso hai chiuso a ${_gol2456(prima.goals)}: adesso sei a ${gol}.`:pg}`));
+      else if(W<=31)add("s3","🌱","La sosta di primavera",frasi(`Ne ${resta===1?"resta una":"restano "+resta} da giocare.`,rec,dop));
+      else add("s4","🏁","L'ultima sosta",frasi(`Poi ${resta===1?"una partita":resta+" partite"} e basta.`,rec,dop));}
+    return out;}
+  /* settimana di campionato: dal fatto piu' raro al piu' comune */
+  const o=lg.opponentName||"l'avversaria",c=_corto2456(o),n=lega.indexOf(lg)+1,tot=lega.length,iO=st.findIndex(r=>r.id===lg.opponentId),ro=st[iO]||null,resto=lega.slice(n);
+  const dove=lg.isHome?"in casa":"in trasferta",dp=ro&&io?(ro.pts||0)-(io.pts||0):0,loro=ro&&io&&gioc>0?(dp===0?` Avete gli stessi punti, ${io.pts||0}.`:` Loro sono ${_al2456(iO+1)}, ${_pl2456(Math.abs(dp),"punto","punti")} ${dp>0?"sopra":"sotto"} di voi.`):"";
+  if(resta===1)add("fine","🏁","L'ultima giornata",`Si chiude ${dove} contro ${o}.${posto?` Ci arrivate ${posto}.`:""}${gol?` Tu a ${_gol2456(gol)}.`:""}`);
+  else if(lg.isHome&&!resto.some(m=>m.isHome))add("casa","🏟️","L'ultima in casa",`Contro ${o}, poi quest'anno solo trasferte.${posto?` Siete ${posto}.`:""}`);
+  if(n===1)add("via","🚩","Si comincia",`Prima giornata, ${dove} contro ${o}.${prima&&prima.goals?` L'anno scorso hai fatto ${_gol2456(prima.goals)}.`:""}`);
+  const ex=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId===lg.opponentId&&h.clubId!==(p.club&&p.club.id));
+  if(ex.length){const g=ex.reduce((s,h)=>s+(h.goals||0),0),m=ex.reduce((s,h)=>s+(h.matches||0),0);if(m)add("ex"+lg.opponentId+(n>tot/2),"🔁","Contro il tuo passato",`${o}: con quella maglia hai giocato ${_pl2456(m,"partita","partite")}${g?` e segnato ${_gol2456(g)}`:""}.`);}
+  if(prima&&prima.goals>=3&&gol===prima.goals-1)add("pari","🎯","A un gol dal tuo anno",`Un altro gol e pareggi ${_i2456(prima.goals)} dell'anno scorso.`);
+  if(prima&&prima.goals>=3&&gol===prima.goals)add("oltre","🎯","Il prossimo vale doppio",`Hai già ${_i2456(prima.goals)} gol dell'anno scorso: col prossimo li superi.`);
+  if(iO>-1&&mio>-1&&gioc>=8){const df=(io.pts||0)-(ro.pts||0),dst=df===0?"stessi punti":_pl2456(Math.abs(df),"punto","punti")+(df>0?" in più per voi":" in più per loro");
+    if(resta<=12&&mio===0)add("vetta","👑",`Primi, ne restano ${resta}`,`Davanti a tutti con ${io.pts} punti. ${lg.isHome?"In casa arriva":"Si va da"} ${o}, ${iO+1}ª.`);
+    else if(resta<=12&&mio>0&&mio<4&&(st[0].pts||0)-(io.pts||0)<=6)add("caccia","👑",(st[0].pts||0)===(io.pts||0)?"A pari punti coi primi":`A ${_pl2456((st[0].pts||0)-(io.pts||0),"punto","punti")} dai primi`,`Restano ${resta} giornate, davanti c'è ${st[0].n||st[0].name}. Adesso tocca a ${o}.`);
+    if(iO<3&&mio!==0)add("big","⚡","Big match",`${o} è ${_al2456(iO+1)}: ${dst}.`);
+    if(iO===0)add("prima","⚡","Contro la prima",`${o} guida la classifica: ${dst}.`);
+    if(iO===st.length-1)add("ultima","⚠️","Contro l'ultima",`${o} è in fondo con ${_pl2456(ro.pts||0,"punto","punti")}: sulla carta è facile, e per questo è pericolosa.`);
+    if(Math.abs(iO-mio)===1&&Math.abs(df)<=3)add("vicini","⚖️","Vicini di classifica",`${o} vi sta ${iO<mio?"appena sopra":"appena sotto"}: ${dst}.`);}
+  if(ult){const a=ult.result,sc=Math.abs((a.homeScore||0)-(a.awayScore||0)),uo=ult.opponentName,ora=ult.week>=W-2;
+    const f=[];for(let i=fatte.length-1;i>=0;i--){const r=fatte[i].result,x=r.won?"V":r.drew?"P":"S";if(f.length&&f[0]!==x)break;f.push(x);}
+    if(ora&&!a.won&&!a.drew&&sc>=3)add("crollo","🧯","D"+_dopo2456(ris(ult)),`Contro ${uo} è finita male. Ora ${o}, ${dove}.`);
+    if(ora&&a.won&&sc>=4)add("festa","🔥","D"+_dopo2456(ris(ult)),`${uo} travolta. La prossima è ${o}, ${dove}.`);
+    if(f[0]==="V"&&f.length===3)add("v3","🔥","Tre di fila",`Tre vittorie di seguito in campionato. ${o} prova a fermarvi.${loro}`);
+    if(f[0]==="V"&&f.length===6)add("v6","🔥","Sei di fila",`Sei vittorie di seguito in campionato. ${o} prova a fermarvi.${loro}`);
+    if(f[0]==="S"&&f.length===3)add("s_3","🕳️","Tre sconfitte di fila",`Serve una risposta contro ${o}, ${dove}.${loro}`);
+    if(f[0]==="P"&&f.length===3)add("p_3","➖","Tre pareggi di fila",`Un punto alla volta non basta: ${o}, ${dove}.${loro}`);
+    const mh=(p.matchHistory||[]).filter(m=>m&&!m.injured&&m.season===S),um=mh[mh.length-1];
+    if(um&&(um.goals||0)>=2&&um.week>=W-2)add("dopp","⚽",um.goals===2?"Dopo la doppietta":"Dopo i tuoi "+um.goals+" gol",`Contro ${um.opponent} hai segnato ${_gol2456(um.goals)}: ${o} avrà preso nota.`);}
+  if(n===Math.floor(tot/2))add("boa","🔃","Il giro di boa",`Con ${o} finisce l'andata.${posto?` Siete ${posto}.`:""}${gol?` Tu a ${_gol2456(gol)}.`:""}`);
+  if(n===Math.floor(tot/2)+1)add("rit","🔃","Comincia il ritorno",`Si ricomincia da ${o}, stavolta ${dove}.${posto?` Siete ${posto}.`:""}`);
+  if(resta===10||resta===5)add("m"+resta,"⏳",(resta===10?"Dieci":"Cinque")+" alla fine",`${o}, ${dove}: da qui in poi il calendario si accorcia.${loro}`);
+  if(n>1&&n<tot&&lega[n-2].week<W-1&&W>1)add("ripr"+(W<=13?1:W<=24?2:W<=32?3:4),"🔔",W<=13?"Si riparte":W<=24?"Si torna in campo":W<=32?"Fuori dalla pausa":"Lo sprint finale",`Dopo la pausa${ult?` e ${ult.result.won?"la vittoria":ult.result.drew?"il pareggio":"la sconfitta"} con ${ult.opponentName}`:""} tocca a ${o}, ${dove}.`);
+  if(resto[0]&&resto[0].week>W+1)add("pausa"+(W<=12?1:W<=23?2:W<=31?3:4),"🧳",W<=12?"Prima della pausa":W<=23?"Prima dell'inverno":"Poi ci si ferma",`Contro ${o}, ${dove}, e il risultato resta addosso due settimane.`);
+  if(n>=6&&!gol&&(p.matches||0)>=5&&(p.position||"")!=="DIF"&&(p.position||"")!=="POR")add("zero","🫁","Il primo gol che manca",`${_pl2456(p.matches,"partita","partite")} e ancora nessun gol. Ci riprovi contro ${o}, ${dove}.`);
+  const and=lega.find(m=>m!==lg&&m.played&&m.result&&m.opponentId===lg.opponentId);
+  if(and){const a=and.result,h=(p.matchHistory||[]).find(m=>m&&m.season===S&&m.week===and.week&&m.opponent===and.opponentName&&!m.injured),hg=h&&h.goals||0,cod=hg?` Quel giorno segnasti ${_gol2456(hg)}.`:"";
+    add("and"+lg.opponentId,hg?"⚽":a.won?"🗓️":a.drew?"🗓️":"💢",hg?`${c}, segnasti tu`:a.won?`${c} vuole rifarsi`:a.drew?`${c}, d${_dopo2456(ris(and))}`:`Un conto con ${c}`,`All'andata finì ${ris(and)}${a.won?" per voi":a.drew?"":" per loro"}.${cod}${loro}`);}
+  add("opp"+lg.opponentId+(lg.isHome?"c":"t"),"📅",`${c} ${dove}`,`${n}ª giornata su ${tot}.${ult?` Arrivate ${_dal2456(ris(ult))} con ${ult.opponentName}.`:""}${loro}`);
+}catch(_e){}return out;}
+function settimana2456(p){try{if(!_g2456()||!p||(p.proStatus||"u18")!=="pro"||p.contractExpired)return null;
+  const L=fatti2456(p),m=p.sett2456;if(!L.length)return null;
+  if(m&&m.s===(p.season||1)){if(m.w===(p.week||1)){const x=L.find(f=>f.k===m.k);if(x)return x;}const v=m.v||[];return L.find(f=>v.indexOf(f.k)<0)||L[L.length-1];}
+  return L[0];}catch(_e){return null;}}
+function segna2456(p){try{const f=settimana2456(p);if(!f)return null;const s=p.season||1,w=p.week||1,m=p.sett2456;if(m&&m.s===s&&m.w===w&&m.k===f.k)return null;
+  return {s,w,k:f.k,v:[...(m&&m.s===s?m.v||[]:[]),f.k].slice(-45)};}catch(_e){return null;}}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
@@ -87549,6 +87639,7 @@ const getThisWeekMatchday=()=>{
      chiude con la ×; vive quanto la sua settimana. Le settimane CON scelte restano finestre. Quali eventi fermano «Vai al prossimo
      momento» non cambia: durante la corsa la settimana senza scelte si chiudeva gia' da sola, e qui non passa nel riquadro.
      Rosso __CPM_NO_G1265 = la finestra di prima. */
+  useEffect(()=>{if(segna2456(player))setPlayer(p=>{const m=segna2456(p);return m?{...p,sett2456:m}:p;});},[player.season,player.week,player.proStatus]);/* [giro 2456] il titolo della settimana resta scritto: non torna nella stagione */
   useEffect(()=>{const t=weekLiveModal&&weekLiveModal.coachMsg;if(t)setPlayer(p=>{const v=misterVista2263(p,t);return v?{...p,misterVisti2263:v}:p;});},[weekLiveModal]);/* [giro 2263] in un posto solo, anche durante la corsa */// eslint-disable-line
   const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
@@ -88637,6 +88728,8 @@ const getThisWeekMatchday=()=>{
     if(!lg&&!cal.length)return{k:"sosta",e:"🧘",t:"Settimana di lavoro",d:"Niente partita: campo, palestra e testa alla prossima."};
     return{k:"crociera",e:"📅",t:"Settimana di campionato",d:lg?`Si prepara ${lg.opponentName||"la prossima"}: routine — ma nel calcio la routine non esiste.`:"Ritmo di stagione."};
   }catch(_e){return null;}};
+  /* [giro 2456] il tema come lo LEGGE il giocatore: derby e finali com'erano, il resto dal fatto vero. weekTheme (morale, eventi) non cambia */
+  const tema2456=()=>{const t=weekTheme(player);if(t&&(t.k==="derby"||t.k==="finale"))return t;const f=settimana2456(player);return f?{k:"f2456",e:f.e,t:f.t,d:f.d}:t;};
   // [7.26.0 ONDA 1 — §S13] IL METEO INTERIORE: stato psicologico DERIVATO dai fatti (mai una barra da
   //   gestire, mai random): infortunio/rientro, striscia reale di gol/voti, forma+morale. Display-only in
   //   v1 (il roll d'azione già pesa forma/morale: qui lo stato prende NOME e voce — «nulla si inventa»).
@@ -90639,7 +90732,7 @@ const getThisWeekMatchday=()=>{
        davvero, «Vivi la Settimana». Rosso __CPM_NO_G1366. */
     if(!player.weekLived&&(player.week||1)===1&&((typeof window!=='undefined'&&window.__CPM_NO_G1366)||openingPending().length>0))return{label:L.startSeason,sub:_sub1368(),color:TH.brandText,disabled:false};
     if(_g2163()&&(player.week||1)>38&&!player.injured)return{label:"🏁 Chiudi la stagione",sub:`S.${player.season||1} completata — premi e verdetti`,color:TH.brandText,disabled:false};/* [giro 2163 · PO-2390] alla W.39 il tasto diceva «Vivi la settimana · allenamento, eventi e crescita» e serviva solo a segnare la settimana: un tocco a vuoto prima di «Chiudi la stagione» */
-    if(!player.weekLived)return{label:L.liveWeek,sub:L.liveWeekSub,color:TH.brandText,disabled:false};
+    if(!player.weekLived)return{label:L.liveWeek,sub:(_g2456()&&(player.proStatus||"u18")==="pro"&&!player.contractExpired&&(tema2456()||{}).t)||L.liveWeekSub/* [giro 2456] «allenamento, eventi e crescita» era la stessa riga ogni settimana: ora il titolo della settimana */,color:TH.brandText,disabled:false};
     // Sprint 158: national team matches have priority over club matches
     /* [giro 131 · PO-331] le gare della Nazionale vengono da prossimaNazionale131(): la stessa descrizione
        la legge la card «Prossima» della home, cosi' card e comando non possono piu' divergere. */
@@ -94539,7 +94632,7 @@ const getThisWeekMatchday=()=>{
             {_g1266()?(()=>{const m=weekLiveModal;/* [giro 1266 · PO-1493] la testa comune delle finestre */
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
               return <TestaFinestra1266 vis={vis} occhiello={`${L.weekHeader} ${player.week}`}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
-                titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":"Questa settimana"}
+                titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
                 sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||m.cat):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
@@ -96938,7 +97031,7 @@ const getThisWeekMatchday=()=>{
         </div>
       )}{/* [7.432.0] la stagione d'addio si vede ogni settimana, non solo il giorno dell'annuncio */}
       {tab==="dashboard"&&(()=>{
-        const th26=weekTheme(player);const iw26=innerWeather(player);
+        const th26=tema2456();const iw26=innerWeather(player);/* [giro 2456] il titolo dal fatto vero; derby e finali restano */
         if(!th26&&!iw26)return null;
         return(
           <Card momento="La tua settimana" momentoNota={th26&&th26.k!=="crociera"?th26.t:null}/* [7.999.49 parte A] «Settimana di campionato» non aggiungeva nulla al titolo */ style={{marginBottom:_sb(9)}}>{/* [7.972 — collaudo PO «la home e' ancora incasinata»] IL BLOCCO PIU' GRANDE DELLA HOME DIVENTA UNA
