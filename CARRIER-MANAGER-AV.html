@@ -48949,10 +48949,18 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;}
       if(_T939){_T939.n=(_T939.n|0)+1;const _c939=performance.now();try{disegna939();}finally{_T939.ms=+((_T939.ms||0)+performance.now()-_c939).toFixed(2);}}else disegna939();
     };
+    let _R2198=null;const _ro2198=(cv)=>{try{if(typeof ResizeObserver==='undefined')return null;if(!_R2198){_R2198={el:null,wh:null,ro:new ResizeObserver(()=>{const c=_R2198.el;if(!c||!vivo)return;const w=c.clientWidth,h=c.clientHeight;const pr=_R2198.wh;_R2198.wh=[w,h];
+        if(pr&&(pr[0]!==w||pr[1]!==h))try{disegna939();}catch(_e){}})};}if(_R2198.el!==cv){_R2198.ro.disconnect();_R2198.el=cv;_R2198.wh=null;_R2198.ro.observe(cv);}return _R2198;}catch(_e){return null;}};
     const disegna939=()=>{
       const cv=cRef.current;if(!cv)return;
       const dpr=Math.min(2,(typeof window!=='undefined'&&window.devicePixelRatio)||1);
-      const W=cv.clientWidth||320,H=cv.clientHeight||200;
+      /* [giro 2198 · PO-2425] LA MISURA DELLA TELA NON OBBLIGA PIU' IL BROWSER A RICALCOLARE LA PAGINA A OGNI DISEGNO. Nel gioco fluido
+         (70% della partita) React cambia il DOM (cronometro, cronaca) e cv.clientWidth letto qui, 30 volte al secondo, faceva un layout
+         sincrono in piu' a ogni disegno: misurato nel gioco vero a CPU x4, 22,6 ms al secondo su questa sola riga, la prima del campo 2D.
+         Ora le due misure si leggono nel ResizeObserver della tela (gira a layout gia' fatto, nessun costo) e restano in _wh2198; quando
+         cambiano il campo si ridisegna subito, nello stesso fotogramma, come faceva prima la lettura diretta. Prima del primo avviso, o
+         senza ResizeObserver, si legge come prima. Rosso __CPM_NO_G2198 = lettura diretta a ogni disegno. Guardiano campo2d-2198. */
+      let W,H;{const R=_ro2198(cv);if(R&&R.wh&&!(typeof window!=='undefined'&&window.__CPM_NO_G2198)){W=R.wh[0]||320;H=R.wh[1]||200;}else{W=cv.clientWidth||320;H=cv.clientHeight||200;if(R)R.wh=[cv.clientWidth,cv.clientHeight];}}
       if(W<8||H<8)return;
       if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
       const g=cv.getContext('2d');if(!g)return;
@@ -48983,7 +48991,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       const s=Math.min((W-padx*2)/(vert?LAR:LUN),(H-_t12-_b12-pady*2)/(vert?LUN:LAR));
       const pw=(vert?LAR:LUN)*s,ph=(vert?LUN:LAR)*s;
       const ox=(W-pw)/2,oy=_t12+(H-_t12-_b12-ph)/2;
-      try{if(typeof window!=='undefined'){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
+      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
       /* metri del campo → pixel dello schermo. In verticale la casa attacca verso l'ALTO. */
       const PX=(mx,my)=>vert?(ox+my*s):(ox+mx*s);
       const PY=(mx,my)=>vert?(oy+(LUN-mx)*s):(oy+my*s);
@@ -49426,7 +49434,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     rafRef.current=requestAnimationFrame(disegna);
     const _vis12=()=>{try{if(document.visibilityState==='visible')memRef.current.rifai=true;}catch(_e){}};/* [7.999.12] al ritorno dal background lo sfondo si ridisegna */
     try{document.addEventListener('visibilitychange',_vis12);if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_RIFAI12=()=>{memRef.current.rifai=true;};/* solo collaudo: il danno che fa il telefono (tela di servizio svuotata) e la tela visibile da campionare */window.__CPM_DANNO12=()=>{const M=memRef.current;if(M.sfondo){const v=document.createElement('canvas');v.width=M.sfondo.width;v.height=M.sfondo.height;M.sfondo=v;M.sfondoCtx=v.getContext('2d');return true;}return false;};window.__CPM_CAMPO2D_CV=()=>cRef.current;}}catch(_e){}
-    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
+    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
   },[motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,clubPrato,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla]);
   return <canvas ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
 }
