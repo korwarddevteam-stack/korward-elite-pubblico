@@ -82789,6 +82789,59 @@ function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)ret
       ct:(ct&&ct.name)||"Il CT",frase,tifosi:msg,cammino,gare,gol,voto:voto!=null?voto.toFixed(1):null,eroe:p.name||"Tu",
       opp:r0.opponent||"",oppFlag:flagDi(r0.opponent),n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 if(typeof window!=='undefined'){window.__CPM_CHIUSURA2464=chiusura2464;}
+/* [giro 2513 · PO-2740 / giro 2514 · PO-2741, seguito di PO-2688] LE FINALI DI COPPA COL CLUB. Misurato su main: prima della finale di
+   Coppa Nazionale o di una coppa europea (Champions, Europa, Conference) c'erano solo il capitolo del diario «La vigilia della finale»,
+   la conferenza e il discorso del mister; dopo, la premiazione in campo SOLO se vinta, e per la finale persa un avviso di una riga.
+   Ora, con la scena dei giri 2461-2464 (una sola, nessun doppione):
+     · 2513 vigilia (prima del discorso del mister, solo partita giocata, una volta per finale): notte prima · cammino coi risultati
+       veri · il mister · i messaggi coi fatti della carriera;
+     · 2514 chiusura (solo gara giocata): finale persa = argento · cammino · numeri · messaggi; finale vinta = la premiazione c'e' gia',
+       quindi niente titolo: solo cammino, numeri e messaggi.
+   Rossi __CPM_NO_G2513 / __CPM_NO_G2514. */
+function _g2513(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2513);}
+function _g2514(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2514);}
+const _NOMI2513={UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"};
+const _FASIC2513={r16:"Ottavi",quarti:"Quarti",sf:"Semifinale",semi:"Semifinale",final:"Finale"};
+function _finaleClub2513(md){return !!(md&&((md.type==="cup"&&(md.cupRound===4||/^\s*finale\s*$/i.test(md.cupRoundName||"")))||(md.type==="euro"&&md.euroPhase==="final")));}
+function _datiClub2513(p,tipo,extra){const ss=p.season||1,club=p.club||{},eu=p.euro||{};
+  const torneo=tipo==="cup"?"Coppa Nazionale":(_NOMI2513[eu.competition]||"Coppa europea");
+  const cammino=[];
+  if(tipo==="cup")((p.cup&&p.cup.results)||[]).forEach(r=>{if(!r)return;cammino.push({et:r.name&&r.name.length<12?r.name:(["","Ottavi","Quarti","Semifinale","Finale"][r.round|0]||"Turno"),o:r.opponent||"",d:(r.homeScore|0)+"-"+(r.awayScore|0)+(r.penalties?" (rig.)":""),ok:!!r.won});});
+  else{const gr=eu.groupResults||[];if(gr.length)cammino.push({et:"Girone",d:gr.reduce((a,r)=>a+(r.won?3:r.drew?1:0),0)+" punti",ok:true});
+    (eu.koResults||[]).forEach(r=>{if(!r)return;cammino.push({et:_FASIC2513[r.phase]||"Turno",o:r.opp||r.opponent||"",d:(r.homeScore|0)+"-"+(r.awayScore|0)+(r.penalties?" (rig.)":""),ok:!!r.won});});}
+  if(extra)cammino.push(extra);
+  const hist=(p.matchHistory||[]).filter(m=>m&&(m.season==null||m.season===ss)&&(tipo==="cup"?m.cup:m.euro));
+  const padre=p.famiglia&&p.famiglia.padre&&p.famiglia.padre.nome?String(p.famiglia.padre.nome):null;
+  return{ss,club,torneo,cammino,hist,padre,del:tipo==="cup"?"della Coppa Nazionale":"della "+torneo,tuo:"La tua "+torneo,al:"in "+torneo,
+    col:club.c||"#1e3a8a",col2:club.c2||"#ffffff",mister:(p.coach&&p.coach.name)||"Il mister",nome:club.n||"La tua squadra"};}
+function vigiliaClub2513(p,md,opp){try{if(!_g2513()||!p||!_finaleClub2513(md))return null;const tipo=md.type==="cup"?"cup":"euro";
+  const D=_datiClub2513(p,tipo,null),chiave="club|"+D.ss+"|"+tipo;
+  if(((p.convocazioni848||{}).tornei||[]).includes(chiave))return null;
+  const oppN=(opp&&opp.n)||md.opponentName||"Avversario";
+  const golT=D.hist.reduce((a,m)=>a+((m.goals)|0),0);
+  const h=(typeof _mix32==="function"?_mix32(hashStr(chiave+"|"+(p.name||""))):hashStr(chiave))>>>0;
+  const FR=tipo==="cup"?["Un trofeo vero, a novanta minuti da noi. Giochiamola come se fosse l'ultima.","Ci siamo arrivati battendo tutti. Domani ci prendiamo il resto.","Le finali non si giocano, si vincono. Testa e cuore."]
+    :["Tutta l'Europa ci guarda. Domani giocate per chi vi ha portato fin qui.","Una notte così capita una volta nella vita. Prendetevela.","Domani nessuno ricorderà come ci siamo arrivati. Ricorderanno chi l'ha alzata."];
+  const tifosi=[D.padre?["Tuo padre · "+D.padre,"Domani ti guardo io dal divano, come facevi tu con me. Goditela."]:["La tua famiglia","Tutti davanti alla TV domani. Siamo fieri di te, comunque vada."],
+    golT>0?["La curva",golT+(golT===1?" gol":" gol")+" in questa "+D.torneo+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
+    p.isCaptain?["Lo spogliatoio","Capitano, domani ti seguiamo. Guidaci tu."]:(p.season|0)>=3?["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."]:["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"]];
+  return{chiave,dati:{titolo:"Vigilia della finale · "+D.torneo,punteggio:D.nome,avversario:"Domani contro "+oppN,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,
+    scena2461:{tipo:"vigilia",fase:"final",club:true,torneo:D.torneo,del:D.del,tuo:D.tuo,al:D.al,host:null,opp:oppN,oppFlag:"",nation:D.nome,flag:"",col:D.col,col2:D.col2,
+      ct:D.mister,frase:FR[h%FR.length],tifosi,cammino:D.cammino,golT,capitano:!!p.isCaptain,eroe:p.name||"Tu",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:0,girone:[]}}};}catch(_e){return null;}}
+function chiusuraClub2514(p,tipo,result,vinta){try{if(!_g2514()||!p||!result||result.simulated)return null;const r0=result;
+  const fase=tipo==="cup"?"Finale":"Finale";
+  const D=_datiClub2513(p,tipo,{et:fase,o:r0.opponent||"",d:(r0.homeScore|0)+"-"+(r0.awayScore|0)+(r0.drew?" (rig.)":""),ok:!!vinta});
+  const gm=D.hist.slice();gm.push({goals:r0.goals|0,rating:r0.rating});
+  const gare=gm.length,gol=gm.reduce((a,m)=>a+((m.goals)|0),0),voti=gm.filter(m=>m.rating!=null).map(m=>+m.rating);
+  const voto=voti.length?(voti.reduce((a,b)=>a+b,0)/voti.length):null;
+  const frase=vinta?"Questa coppa è vostra. Ve la siete presa partita dopo partita.":"Fa male, e deve far male. Ma ci siamo arrivati, e ci torneremo.";
+  const msg=vinta?[[D.padre?"Tuo padre · "+D.padre:"La tua famiglia","Abbiamo urlato così forte che ci hanno sentito i vicini. Bravo."],["La curva",gol>0?gol+(gol===1?" gol":" gol")+" e una coppa. Questa notte non dorme nessuno!":"Campioni! Questa notte non dorme nessuno!"]]
+    :[[D.padre?"Tuo padre · "+D.padre:"La tua famiglia","Siamo fieri di te. Sempre."],["La curva","Grazie ragazzi. Ci avete fatto sognare. L'anno prossimo ci riprendiamo tutto."]];
+  const titoloGrande=vinta?"Coppa alzata":"Finale persa";
+  return{titolo:"Fine della "+D.torneo+(vinta?" · trionfo":" · argento"),punteggio:D.nome,avversario:titoloGrande,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,dopo:"dashboard",
+    scena2461:{tipo:"chiusura",club:true,premiata:!!vinta,esito:vinta?"campione":"finale",torneo:D.torneo,del:D.del,tuo:D.tuo,al:D.al,host:null,titoloGrande,nation:D.nome,flag:"",col:D.col,col2:D.col2,
+      ct:D.mister,frase,tifosi:msg,cammino:D.cammino,gare,gol,voto:voto!=null?voto.toFixed(1):null,eroe:p.name||"Tu",opp:r0.opponent||"",oppFlag:"",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:0,girone:[]}};}catch(_e){return null;}}
+if(typeof window!=='undefined'){window.__CPM_VIGILIA2513=vigiliaClub2513;window.__CPM_CHIUSURA2514=chiusuraClub2514;}
 function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
 const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
 function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
@@ -82824,7 +82877,7 @@ function Convocati2461({dati,onChiudi}){
   const righe=React.useMemo(()=>{const o=[];if(!S)return o;S.gruppi.forEach(g=>{if(!torneo&&g.r!==S.rep)return;g.l.forEach(x=>o.push({...x,r:g.r}));});return o;},[S,torneo]);
   const iE=righe.findIndex(x=>x.eroe);
   const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
-  const beats=chi?[["fine",3200],["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],["tifosi",4600]]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
+  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],["tifosi",4600]]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
@@ -82923,9 +82976,9 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .5s ease-out 1s both"}}>{S.flag} {S.nation}{S.opp?(oro?" batte ":" contro ")+S.opp+" "+S.oppFlag:""}</div>
     </div>);}
   else if(k==="numeri")corpo=(<div key="nu" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.lg,textAlign:"center"}}>
-      <div style={{...occh,color:_C2461.fioco}}>Il tuo {S.torneo}</div>
+      <div style={{...occh,color:_C2461.fioco}}>{S.tuo||("Il tuo "+S.torneo)}</div>
       <div style={{display:"flex",justifyContent:"center",gap:SP.md}}>
-        {[[S.gare,"gare"],[S.gol,"gol"],[S.voto||"–","voto medio"]].map((v,i)=>(<div key={"nm"+i} style={{flex:1,maxWidth:104,padding:SP.md+"px "+SP.xs+"px",borderRadius:RAD.md,
+        {[[S.gare,S.gare===1?"gara":"gare"],[S.gol,"gol"],[S.voto||"–","voto medio"]].map((v,i)=>(<div key={"nm"+i} style={{flex:1,maxWidth:104,padding:SP.md+"px "+SP.xs+"px",borderRadius:RAD.md,
           background:"rgba(255,255,255,0.07)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.2+i*0.3).toFixed(2)+"s both"}}>
           <div style={{fontSize:FS.display,fontWeight:FW.black,color:i===1&&S.gol>0?_C2461.oro:_C2461.testo,fontVariantNumeric:"tabular-nums"}}>{v[0]}</div>
           <div style={{fontSize:FS.caption,color:_C2461.fioco,textTransform:"uppercase",letterSpacing:.6}}>{v[1]}</div></div>))}
@@ -82992,7 +83045,7 @@ function Convocati2461({dati,onChiudi}){
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" al "+S.torneo+(S.host?" in "+S.host:"")+" · "+S.gol+" gol per "+S.eroe):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" del "+S.torneo+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
         </div>
       </div>}
       {corpo}
@@ -87095,7 +87148,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     _pp912Ref.current={src:pl,out};return out;};
   const[lastSaved,setLastSaved]=useState(null);           // timestamp
   const[nationalCallupData,setNationalCallupData]=useState(null);
-  const[festa848,setFesta848]=useState(null);/* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
+  const[festa848,setFesta848]=useState(null);const vig2513Ref=React.useRef(null);/* [giro 2513] *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
   const[retirementData,setRetirementData]=useState(null);
   const[currentMatchDerby,setCurrentMatchDerby]=useState(null);
   const[interviewModal,setInterviewModal]=useState(null); // {q, paper, opponent, matchCtx}
@@ -88201,6 +88254,13 @@ const getThisWeekMatchday=()=>{
     setPlayer(p=>({...p,matchStatus:_cd116.status}));
     if(_cd116.status==="bench")notify("🪑 "+_cd116.reason,TH.warning);
     else if(_cd116.status==="not_called"){_playingMdRef.current=null;/* [P0 #3] non convocato: la gara non si apre, il riferimento si invalida */notify("⛔ Non sei convocato questa settimana.",TH.danger);setCoachDecision(null);return;}
+    /* [giro 2513 · PO-2740] la vigilia della finale di coppa col club (src/17 vigiliaClub2513): una volta per finale, mai sulla ripresa.
+       Alla chiusura si riparte da qui con le stesse scelte (modo, soli highlight); la chiave vista sta anche nel ref, perche' questa
+       chiusura di funzione legge ancora il giocatore di prima. */
+    {const _v2513=(typeof vigiliaClub2513==="function"&&vig2513Ref.current!==(player.season||1)+"|"+md.matchday)?vigiliaClub2513(player,md,opp):null;
+      try{if(typeof window!=='undefined')window.__CPM_ULT2513={md:md.matchday,tipo:md.type,scena:!!_v2513};}catch(_e){}
+      if(_v2513){vig2513Ref.current=(player.season||1)+"|"+md.matchday;const _m903=modo903Ref.current,_s166=soloHL166Ref.current;
+        setFesta848({dati:_v2513.dati,chiavi:["t:"+_v2513.chiave],poi:()=>{modoChiesto903Ref.current=_m903;soloChiesta166Ref.current=_s166;startMatch();}});setScreen("convocazione848");return;}}
     // Sprint 24A + 25C: pre-match speech based on match weight + captain status
     const mw=calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1);
     let _disc=null;
@@ -89054,7 +89114,7 @@ const getThisWeekMatchday=()=>{
       forceOffer:(cid1305)=>{try{let o=generateTransferOffer(player);/* [giro 1305] club scelto dalla sonda */if(o&&cid1305){const c=(CLUBS||[]).find(x=>x.id===cid1305);if(c)o={...o,club:c};}if(o)setTransferOffer(o);return !!o;}catch(e){return "error:"+(e&&e.message);}},/* [24/09 POC] la sonda dell'offerta (situazione del club offerente) */
       bordoCampo876:(forza)=>{try{const md=getThisWeekMatchday();if(!md)return "nessuna gara";if(!forza&&!bigMatch876(player,md))return false;const nc=compito876(player,md);if(!nc)return false;setPlayer(p=>({...p,compito876:nc}));return nc;}catch(e){return "error:"+(e&&e.message);}},/* [giro 876] solo collaudo: assegna il compito di questa settimana (forza = anche se non e' un big match) */
       compito876:()=>{try{return player.compito876||null;}catch(e){return null;}},
-      fine2464:(r)=>{try{onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:7,minutesPlayed:90,opponent:"Francia",context:"euroMondiale_ko",...(r||{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2464] solo collaudo: la fine VERA di una gara di Europeo/Mondiale col risultato chiesto */
+      fine2464:(r)=>{try{if(r&&r.mt)matchTypeRef.current=r.mt;/* [giro 2514] collaudo delle finali di club */onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:7,minutesPlayed:90,opponent:"Francia",context:"euroMondiale_ko",...(r||{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2464] solo collaudo: la fine VERA di una gara di Europeo/Mondiale col risultato chiesto */
       fine965:(r)=>{try{onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:6.5,minutesPlayed:90,opponent:(player.compito876&&player.compito876.opp)||null,...(r||{}),context:"career"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 965] solo collaudo: la fine VERA di una gara di campionato (onMatchEnd) col risultato chiesto, per giudicare la verifica del compito */
       stato965:()=>{try{const d=(player.diary||[]).filter(x=>x&&x.e==="🎯");return {fiducia:player.coachTrust,compito:player.compito876||null,diario:d.length,ultimaDiario:d.length?d[d.length-1].headline:null,log965:(player.log||[]).slice(0,6).filter(x=>/^🎯 Compito/.test(x))};}catch(e){return "error:"+(e&&e.message);}},
       misterUfficio862:(tema)=>{try{const d=(COACH_DIALOGUES||[]).find(x=>x&&x.proactive&&(tema?x.ufficio===tema:!x.ufficio));if(!d)return false;setCoachModal({dialogue:d,chosen:null,proactive:true});return d.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 862] solo collaudo: apre il colloquio di un tema (null = uno qualunque, fuori dall'ufficio) */
@@ -92045,6 +92105,10 @@ const getThisWeekMatchday=()=>{
       if(result.won&&result.context==="euro_ko")setTimeout(()=>notify(`🌍 PASSA il turno europeo! Prossimo avversario in programma.`,TH.success),300);
       if(result.context==="euro_ko"&&result.won){const _r=player.euro;if(_r?.competition)setTimeout(()=>{const _sg=euroSig(_r.competition);if(_r.phase==="r16")notify(`🏆 Ai Quarti di Finale ${_sg}!`,"#f59e0b",2500);else if(_r.phase==="quarti")notify(`🏆 In SEMIFINALE ${_sg}!`,"#f59e0b",2500);else if(_r.phase==="sf")notify(`🏆 In FINALE ${_sg}!`,"#f59e0b",2500);/* [5.97.0] _r.phase = turno appena VINTO */},800);}
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
+      /* [giro 2514 · PO-2741] finale europea giocata: chiusura col cammino e i tuoi numeri (vinta: senza titolo, la premiazione c'e' gia' stata) */
+      if(result.context==="euro_ko"&&player.euro?.phase==="final"&&typeof chiusuraClub2514==="function"){const _wE=result.won||(result.drew&&koShootoutWin(player,"euroko|"+(player.season||1)+"|final"));
+        const _d2514=chiusuraClub2514(player,"euro",result,_wE);try{if(typeof window!=='undefined')window.__CPM_ULT2514={tipo:"euro",vinta:!!_wE,scena:!!_d2514};}catch(_e){}
+        if(_d2514){setFesta848({dati:_d2514,chiavi:[],iv:_iv243});setScreen("convocazione848");return;}}
       _iv243();
       return;
     }
@@ -92211,6 +92275,11 @@ const getThisWeekMatchday=()=>{
       if(isCupFinal)setTimeout(()=>notify("🏆🏆 HAI VINTO LA COPPA NAZIONALE! Straordinario!","#f59e0b"),2000);
     }
     _intervistaPost231();/* [giro 19 PO-243] l'intervista post partita vive in una funzione sola, chiamata anche dai rami Nazionale/Europeo/Mondiale */
+    /* [giro 2514 · PO-2741] finale di Coppa Nazionale giocata: chiusura col cammino e i tuoi numeri (vinta: senza il titolo, la premiazione
+       c'e' gia' stata). L'intervista resta in coda e si apre al ritorno alla Home. */
+    if(cupCalEntry&&(player.cup?.round||1)===4&&typeof chiusuraClub2514==="function"){const _d2514=chiusuraClub2514(player,"cup",result,isCupWon);
+      try{if(typeof window!=='undefined')window.__CPM_ULT2514={tipo:"cup",vinta:!!isCupWon,scena:!!_d2514};}catch(_e){}
+      if(_d2514){setFesta848({dati:_d2514,chiavi:[]});setScreen("convocazione848");}}
     // S11.4 / Sprint 28: derby morale swing + worldMemory
     if(currentMatchDerby){
       const drbyName=currentMatchDerby.name||"Derby";
@@ -94847,7 +94916,7 @@ const getThisWeekMatchday=()=>{
   }
 
   if(screen==="convocazione848"&&festa848)return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
-    <div style={{minHeight:"100vh",background:TH.bg}}><Convocazione848 dati={festa848.dati} onChiudi={()=>{const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;setFesta848(null);if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");}}/></div>);
+    <div style={{minHeight:"100vh",background:TH.bg}}><Convocazione848 dati={festa848.dati} onChiudi={()=>{const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");}}/></div>);
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
