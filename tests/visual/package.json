@@ -470,6 +470,7 @@
     "porta-cross-2744": "node porta-cross-2744.mjs",
     "contrasto-perso-2761": "node contrasto-perso-2761.mjs",
     "lato-libero-2746": "node lato-libero-2746.mjs",
+    "gol-compagno-2779": "node gol-compagno-2779.mjs",
     "scambio-indietro-2742": "node scambio-indietro-2742.mjs",
     "testa-prato-2493": "node testa-prato-2493.mjs",
     "tiro-lontano-2492": "node tiro-lontano-2492.mjs",
