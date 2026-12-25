@@ -2147,6 +2147,11 @@ function _braccia1693(av){try{if(!av||!av._hyper||!av.visualRoot||typeof THREE==
  const u=av.visualRoot.userData;let m=u._m1693;if(!m||!m.visible||!m.skeleton){m=null;av.visualRoot.traverseVisible(o=>{if(!m&&o.isSkinnedMesh&&o.skeleton)m=o;});_nc1952(u,'_m1693',m);_nc1952(u,'_b1693',null);}if(!m)return;
  let B=u._b1693;if(!B){B={};m.skeleton.bones.forEach(b=>{if(/^(pelvis|neck_01|upperarm_[lr]|lowerarm_[lr])$/.test(b.name))B[b.name]=b;});_nc1952(u,'_b1693',B);}if(!B.pelvis||!B.neck_01||!B.upperarm_l||!B.upperarm_r||!B.lowerarm_l||!B.lowerarm_r)return;
  if(!_w1693){for(let i=0;i<6;i++)_v1693[i]=new THREE.Vector3();_q1693[0]=new THREE.Quaternion();_q1693[1]=new THREE.Quaternion();_w1693={n:0,max:0};if(typeof window!=='undefined')window.__CPM_G1693=_w1693;}
+ /* [giro 2284 · PO-2511 — rosso __CPM_NO_G2284] DA FERMO LA MANO DESTRA SCATTAVA DI 13 CM. Il mixer non riscrive un osso che nella clip non e' cambiato: a corpo quasi immobile l'omero arrivava qui
+    gia' corretto da questa regola, dalla postura e dalle spalle del fotogramma prima, veniva corretto un'altra volta e da li' saltava fra due pose. Prima di misurare, le ossa non riscritte tornano come
+    le aveva messe la clip (spalle, clavicole, busto: gli ingressi che le altre regole hanno gia' salvato; omero: il suo, salvato qui). */
+ const g84=!window.__CPM_NO_G2284;if(g84){const r84=(b,o,i)=>{if(b&&b.userData[o]&&b.userData[i]&&b.quaternion.equals(b.userData[o])){b.quaternion.copy(b.userData[i]);return true;}return false;};r84(B.neck_01,'q23o','q23i');r84(B.neck_01.parent,'q23o','q23i');
+  for(const s of ['l','r']){const U=B['upperarm_'+s];r84(U.parent,'q21o','q21i');if(r84(U,'q22o','q22i')&&U.userData.i84)U.quaternion.copy(U.userData.i84);(U.userData.i84||(U.userData.i84=new THREE.Quaternion())).copy(U.quaternion);}}
  const [pe,up,lat,fw,d,t]=_v1693;B.neck_01.updateWorldMatrix(true,false);{const S3=B.neck_01.parent,ok=S3&&B.upperarm_l.parent&&B.upperarm_l.parent.parent===S3&&B.upperarm_r.parent&&B.upperarm_r.parent.parent===S3;const G3=ok&&_g1958()&&!S3._gel1334?(S3._gel1334=true,S3._g1958=true,S3):null;/* [giro 1958] spine_03 appena calcolato col collo: le due braccia si fermano li' */try{B.lowerarm_l.updateWorldMatrix(true,false);B.lowerarm_r.updateWorldMatrix(true,false);}finally{_sgel1958(G3);}}
  pe.setFromMatrixPosition(B.pelvis.matrixWorld);up.setFromMatrixPosition(B.neck_01.matrixWorld).sub(pe).normalize();
  lat.setFromMatrixPosition(B.upperarm_l.matrixWorld);t.setFromMatrixPosition(B.upperarm_r.matrixWorld);lat.sub(t);lat.addScaledVector(up,-lat.dot(up));if(lat.lengthSq()<1e-8)return;lat.normalize();fw.copy(up).cross(lat);
@@ -8379,7 +8384,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     // Cammina verso lo slot di walkout, fronte alla camera (-x)
     const animWalk=(mesh,dt,k)=>{
       // 5.47.17: prima del proprio turno il giocatore ASPETTA alla bocca del tunnel (idle leggero), poi entra
-      if(walkT<(mesh._wDelay||0)&&_in411(mesh)){/* [giro 411 PO-677 — rosso __CPM_NO_G411] l'attesa e' la strada dentro il tunnel: la colonna
+      /* [giro 2283] il fotogramma in cui la colonna arriva alla bocca si divide: il resto del tempo e' gia' passo sul prato (prima andava perso e il corpo faceva 2,1 -> 0,2 -> 2,1 u/s) */
+      let _dm83=dt;if(!(typeof window!=='undefined'&&(window.__CPM_NO_G2283||window.__CPM_NO_G503))&&walkT<(mesh._wDelay||0)&&walkT+dt>mesh._wDelay&&_in411(mesh)){mesh.position.x=mesh._wStartX;mesh.position.z=mesh._wStartZ;_dm83=walkT+dt-mesh._wDelay;}
+      else if(walkT<(mesh._wDelay||0)&&_in411(mesh)){/* [giro 411 PO-677 — rosso __CPM_NO_G411] l'attesa e' la strada dentro il tunnel: la colonna
            cammina verso la bocca a passo d'ingresso e chi ha il ritardo d la raggiunge proprio a walkT = d (stesso orario d'uscita di prima) */
         mesh.position.x=mesh._wStartX;mesh.position.z=_z411(mesh,walkT+((typeof window!=='undefined'&&window.__CPM_NO_G503)?0:dt));/* [giro 503 — rosso __CPM_NO_G503] la colonna nel tunnel si mette dove sara' a FINE fotogramma (walkT+dt), come chi cammina fuori (passo v*dt nello stesso fotogramma): col walkT di prima la posizione restava un fotogramma indietro rispetto al tempo di scena e, quando un fotogramma breve seguiva uno lungo, il passo disegnato superava 2,2 u/s (misurato 2,32 sul runner, 2,51 con __CPM_DTREAL) */
         const rawSp=Math.hypot(mesh.position.x-mesh._px,mesh.position.z-mesh._pz)/Math.max(dt,0.001);
@@ -8388,7 +8395,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         if(mesh._lL){if(sp>0.4){mesh._ph=(mesh._ph||0)+sp*dt*2.6;const amp=Math.min(sp*0.11,0.72);mesh._lL.rotation.x=Math.sin(mesh._ph)*amp;mesh._lR.rotation.x=-Math.sin(mesh._ph)*amp;mesh._aL.rotation.x=-Math.sin(mesh._ph)*amp*0.5;mesh._aR.rotation.x=Math.sin(mesh._ph)*amp*0.5;mesh.position.y=Math.abs(Math.sin(mesh._ph))*Math.min(sp*0.018,0.12);}
           else{mesh._lL.rotation.x*=0.82;mesh._lR.rotation.x*=0.82;mesh._aL.rotation.x*=0.82;mesh._aR.rotation.x*=0.82;mesh.position.y*=0.8;}}
         return;}
-      if(walkT<(mesh._wDelay||0)){mesh._idle=(mesh._idle||0)+dt*1.4;mesh.rotation.z=Math.sin(mesh._idle)*0.025;mesh.rotation.y+=(-Math.PI/2-mesh.rotation.y)*Math.min(dt*4,1);
+      if(_dm83===dt&&walkT<(mesh._wDelay||0)){mesh._idle=(mesh._idle||0)+dt*1.4;mesh.rotation.z=Math.sin(mesh._idle)*0.025;mesh.rotation.y+=(-Math.PI/2-mesh.rotation.y)*Math.min(dt*4,1);
         if(mesh._lL){mesh._lL.rotation.x*=0.85;mesh._lR.rotation.x*=0.85;mesh._aL.rotation.x*=0.85;mesh._aR.rotation.x*=0.85;}mesh.position.y*=0.85;return;}
       const dx=mesh._wx-mesh.position.x,dz=mesh._wz-mesh.position.z,d=Math.hypot(dx,dz);
       /* [giro 19 PO-245, collaudo 165 N3 — rosso __CPM_NO_ING245] l'avvicinamento esponenziale da' una velocita' proporzionale alla
@@ -8397,16 +8404,19 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          l'ingresso (10,5 s). */
       const _v245=(typeof window!=='undefined'&&window.__CPM_NO_CAMM245)?6.5:WALK_V245;/* [giro 23 PO-245, questionario 15/10 «camminata vera, ingresso piu' lungo» — rosso __CPM_NO_CAMM245] 6,5 u/s era un passo svelto: ora camminata (1,8 u/s, ~1,9 m/s) e l'ingresso dura quanto serve (WALK_DUR calcolato all'avvio) */
       let _f245=k*0.85;if(!(typeof window!=='undefined'&&window.__CPM_NO_ING245)&&d>0.001&&d*_f245>_v245*dt)_f245=_v245*dt/d;
+      /* [giro 2283 · PO-2510 — rosso __CPM_NO_G2283] MISURATO a passi di 1/30 s: a 0,15 u dal posto il corpo ci saltava in un fotogramma (12-15 cm, 4 m/s da una camminata a 1) e si girava
+         verso la camera a 24 gradi nel primo fotogramma. Ora gli ultimi passi frenano (1,5 u/s^2, mai sotto 0,3) fino al posto esatto e il giro ha una velocita' che sale e scende. */
+      const _g83=!(typeof window!=='undefined'&&window.__CPM_NO_G2283);if(_g83&&d>0.0005)_f245=Math.min(1,Math.min(_v245,Math.max(0.3,Math.sqrt(3*d)))*_dm83/d);
       mesh.position.x+=dx*_f245;mesh.position.z+=dz*_f245;// passo d'ingresso calmo (coerente col gioco più lento)
       /* [7.999.115 collaudo PO-197 «i giocatori corrono sul posto, non sono in modalita' idle nel prepartita»] MISURATO (testimone
          __CPM_WALK197, salvataggio S12 del PO): l'avvicinamento esponenziale lasciava una coda di strisciamento a 0,1-0,5 u/s e il corpo
          arrivato teneva la clip di corsa piena per 1-1,5 s; arrivando sfalsati, per 5 s ce n'era sempre qualcuno che correva da fermo.
          A meno di 0,15u dal posto ci si ferma li'. Rosso __CPM_NO_FERMI197. */
-      if(d<0.15&&!(typeof window!=='undefined'&&window.__CPM_NO_FERMI197)){mesh.position.x=mesh._wx;mesh.position.z=mesh._wz;}
+      if(d<(_g83?0.004:0.15)&&!(typeof window!=='undefined'&&window.__CPM_NO_FERMI197)){mesh.position.x=mesh._wx;mesh.position.z=mesh._wz;}
       const rawSp=Math.hypot(mesh.position.x-mesh._px,mesh.position.z-mesh._pz)/Math.max(dt,0.001);
       mesh._px=mesh.position.x;mesh._pz=mesh.position.z;mesh._sp+=(rawSp-mesh._sp)*Math.min(dt*8,1);const sp=mesh._sp;
-      const ta=d>0.5?Math.atan2(dx,dz):-Math.PI/2; // verso movimento, altrimenti fronte camera
-      const da=((ta-mesh.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;const _rotAw=da*Math.min(8*dt,1);mesh.rotation.y+=_rotAw;
+      const ta=d>(_g83?0.25:0.5)?Math.atan2(dx,dz):-Math.PI/2; // verso movimento, altrimenti fronte camera
+      const da=((ta-mesh.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;let _rotAw=da*Math.min(8*dt,1);if(_g83){const _w=clamp(da*5,-3.4,3.4);mesh._rv83=(mesh._rv83||0)+(_w-(mesh._rv83||0))*Math.min(dt*9,1);_rotAw=mesh._rv83*dt;}mesh.rotation.y+=_rotAw;
       if(mesh._torso){mesh._tRot=(mesh._tRot||0)*(1-Math.min(dt*4.5,0.95))-_rotAw*0.5;mesh._torso.rotation.y=clamp(mesh._tRot,-0.45,0.45);}
       if(sp>0.4){mesh._ph+=sp*dt*2.6;const amp=Math.min(sp*0.11,0.72);mesh._lL.rotation.x=Math.sin(mesh._ph)*amp;mesh._lR.rotation.x=-Math.sin(mesh._ph)*amp;mesh._aL.rotation.x=-Math.sin(mesh._ph)*amp*0.5;mesh._aR.rotation.x=Math.sin(mesh._ph)*amp*0.5;mesh.position.y=Math.abs(Math.sin(mesh._ph))*Math.min(sp*0.018,0.12);}
       else{mesh._lL.rotation.x*=0.82;mesh._lR.rotation.x*=0.82;mesh._aL.rotation.x*=0.82;mesh._aR.rotation.x*=0.82;mesh.position.y*=0.8;mesh._idle=(mesh._idle||0)+dt*1.5;mesh.rotation.z=Math.sin(mesh._idle)*0.02;}
@@ -20876,7 +20886,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_ferC455&&_a._spS!=null&&Number.isFinite(_a._spS))_a._spS+=(_spd-_a._spS)*Math.min(dt*20,1);
           const _idleHero=_CPM_IDLE&&_ai===0;
           const _bt=_ferC455?0:_idleHero?Math.min(Math.max((_a._spS-0.6)/1.0,0),1):Math.min(Math.max((_a._spS-0.12)/0.7,0),1);
-          _a._locB=(_a._locB==null)?_bt:_a._locB+(_bt-_a._locB)*Math.min(dt*(_ferC455?20/* [giro 469] a 20/s col fotogramma da 0,05 s il passo e' 1 (misura-469: la posa cambia in UN fotogramma); i PIEDI ora restano piantati e scendono a passi (_passi469), il busto no: dubbio per il PO. 8/s misurato: 1 appoggio con la corsa accesa (32-53 cm), ferma-455 rosso */:(_bt<_a._locB&&propsRef.current&&propsRef.current.matchPhase==="walkout"&&!(typeof window!=='undefined'&&window.__CPM_NO_FERMI197))?14:((_pr29||_up2209)&&_bt>_a._locB)?16:5),1);/* [7.999.115 PO-197] anche la miscela corsa/riposo scende in fretta nel walkout */
+          const _wo83=!!(propsRef.current&&propsRef.current.matchPhase==="walkout")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2283),_bs83=_wo83?Math.min(_bt,Math.min(Math.max((_spd-0.35)/0.8,0),1)):_bt;/* [giro 2283] all'ingresso gli ultimi passi frenano: la camminata si scioglie nella posa ferma MENTRE il corpo rallenta (da 1,15 a 0,35 u/s), non in un fotogramma dopo l'arrivo (il peso scendeva da 0,67 a 0,28: 18 gradi di braccio) */
+          _a._locB=(_a._locB==null)?_bt:_a._locB+(_bs83-_a._locB)*Math.min(dt*((_wo83&&_bs83<_a._locB)?10:_ferC455?20/* [giro 469] a 20/s col fotogramma da 0,05 s il passo e' 1 (misura-469: la posa cambia in UN fotogramma); i PIEDI ora restano piantati e scendono a passi (_passi469), il busto no: dubbio per il PO. 8/s misurato: 1 appoggio con la corsa accesa (32-53 cm), ferma-455 rosso */:(_bt<_a._locB&&propsRef.current&&propsRef.current.matchPhase==="walkout"&&!(typeof window!=='undefined'&&window.__CPM_NO_FERMI197))?14:((_pr29||_up2209)&&_bt>_a._locB)?16:5),1);/* [7.999.115 PO-197] anche la miscela corsa/riposo scende in fretta nel walkout */
           if(typeof window!=='undefined'&&window.__CPM_WALK197&&propsRef.current&&propsRef.current.matchPhase==="walkout"){try{const _W=window.__CPM_WALK197;(_W.c=_W.c||{})[_ai]={sp:+_spd.toFixed(3),spS:+(_a._spS||0).toFixed(3),locB:+(_a._locB||0).toFixed(3),run:_a.run?+_a.run.weight.toFixed(3):null,it:_a.idle?+_a.idle.time.toFixed(2):null,x:+_p.position.x.toFixed(2),z:+_p.position.z.toFixed(2)};}catch(_e197){}}/* [7.999.115 PO-197] testimone di collaudo: velocita' vera e peso della corsa di ogni corpo nel walkout */
           if(!Number.isFinite(_a._locB)&&!(typeof window!=='undefined'&&window.__CPM_NO_TPOSE56))_a._locB=Number.isFinite(_bt)?_bt:0;/* [7.999.56] rete: un peso non finito non deve mai congelare un corpo in T-pose */// item 5: transizione idle↔corsa più graduale (τ≈0.2s) → crossfade animazioni fluido
           if(_idleHero&&_a.idle)_a.idle.timeScale=0.5;// #4: idle dell'Eroe rallentato → posizione d'attesa calma, non palleggio
