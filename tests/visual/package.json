@@ -458,6 +458,8 @@
     "dieci-anni-447": "node dieci-anni-447.mjs && CPM_NO_G447=1 node dieci-anni-447.mjs; test $? -eq 1",
     "gol-tappe-435": "node gol-tappe-435.mjs && CPM_NO_G435=1 node gol-tappe-435.mjs; test $? -eq 1",
     "sfide-390": "node sfide-390.mjs && CPM_NO_G390=1 node sfide-390.mjs; test $? -eq 1",
+    "sfide-2434": "node sfide-2434.mjs && CPM_NO_G2434=1 node sfide-2434.mjs; test $? -eq 1",
+    "ritiro-svincolato-2433": "node ritiro-svincolato-2433.mjs && CPM_NO_G2433=1 node ritiro-svincolato-2433.mjs",
     "compagni-437": "node compagni-437.mjs && CPM_NO_G437=1 node compagni-437.mjs; test $? -eq 1",
     "contratto-438": "node contratto-438.mjs && CPM_NO_G438=1 node contratto-438.mjs; test $? -eq 1",
     "eta-2438": "node eta-2438.mjs && CPM_NO_G2438=1 node eta-2438.mjs; test $? -eq 1",

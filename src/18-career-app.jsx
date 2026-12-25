@@ -1099,6 +1099,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 1137 · PO-447] «Dieci anni di te»: alla chiusura della stagione 10 e 15 scrive il riassunto (una volta) */
   useEffect(()=>{try{setPlayer(p=>passoDieciAnni447(p)||p);}catch(_e447){}},[player.seasonClosedAt]);// eslint-disable-line
   /* [giro 1137 · PO-390] sfide da grande: un passo quando cambiano stagione, trofei, fascia o presenze in Nazionale */
+  useEffect(()=>{try{const r=passoSfide2434(player);if(!r)return;setPlayer(p=>{const x=passoSfide2434(p);return x?x.p:p;});r.msgs.forEach((m,i)=>setTimeout(()=>notify(m,TH.goldText),700+i*2400));}catch(_e2434){}},[player.season,player.week,(player.trophies||[]).length,player.totalMatches]);// eslint-disable-line
   useEffect(()=>{try{const r=passoSfide390(player);if(!r)return;setPlayer(p=>{const x=passoSfide390(p);return x?x.p:p;});r.msgs.forEach((m,i)=>setTimeout(()=>notify(m,TH.goldText),700+i*2400));}catch(_e390){}},[player.season,player.proStatus,(player.trophies||[]).length,player.nationalCaps,player.isCaptain]);// eslint-disable-line
   /* [7.55.0 ONDA 7] SEED SILENZIOSO del baseline stanceSeen (puro-lazy, no bump/migration): al mount e ad ogni
      cambio club fissa la stance CORRENTE come riferimento → stanceShift fira SOLO le transizioni successive
@@ -9413,6 +9414,13 @@ const getThisWeekMatchday=()=>{
           {statoPausa913(player)!=="ferma"&&<Btn data-cpm="svincolato198-home-tratta" onClick={openNegoModal} v="primary" fw>📋 Negozia rinnovo</Btn>}
           {puoFermarsi913(player)&&<Btn data-cpm="svincolato913-home-fermati" onClick={_fermati913} v="ghost" fw style={{marginTop:6}}>⏸ Fermati un anno</Btn>}
           {!(typeof window!=='undefined'&&window.__CPM_NO_C3D3)&&statoPausa913(player)!=="ferma"&&<Btn data-cpm="svincolato198-home-agente" onClick={_vaiAgente198} v="ghost" fw style={{marginTop:6}}>💼 Cerca una squadra (Agente)</Btn>}
+          {/* [giro 2433 · PO-2660] DAI 36 ANNI, SENZA CONTRATTO, IL RITIRO STA SULLA STESSA SCHERMATA: accanto a «Cerca una squadra», senza forzarlo (apre la conferma del Profilo). Rosso __CPM_NO_G2433. */}
+          {!(typeof window!=='undefined'&&window.__CPM_NO_G2433)&&(player.age||17)>=36&&!showRetireConfirm&&<Btn data-cpm="svincolato2433-ritiro" onClick={()=>setShowRetireConfirm(true)} v="ghost" fw style={{marginTop:6}}>👟 Ritirati dal calcio</Btn>}
+          {!(typeof window!=='undefined'&&window.__CPM_NO_G2433)&&(player.age||17)>=36&&showRetireConfirm&&<div data-cpm="svincolato2433-conferma" style={{marginTop:8,padding:"10px 12px",borderRadius:RAD.sm,border:`1.5px solid ${TH.bdRed}`,background:TH.bgRed,textAlign:"center"}}>
+            <div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.txRed,marginBottom:4}}>Fine di un'era?</div>
+            <div style={{fontSize:FS.caption,color:TH.txRed,marginBottom:8,lineHeight:1.45}}>Appendi gli scarpini al chiodo dopo {Math.max(0,(player.season||1)-1)} stagioni, {player.totalGoals||player.goals||0} gol e {player.totalMatches||player.matches||0} presenze. Ti attende la cerimonia d'addio. La scelta è definitiva.</div>
+            <div style={{display:"flex",gap:8}}><Btn onClick={()=>setShowRetireConfirm(false)} v="secondary" fw>Continua a giocare</Btn><Btn data-cpm="svincolato2433-ritiro-ok" onClick={doRetire} v="danger" fw>👟 Ritirati con onore</Btn></div>
+          </div>}
         </Card>
       )}
       {tab==="dashboard"&&_g199()&&_sc199N.length>0&&(
@@ -10374,6 +10382,7 @@ const getThisWeekMatchday=()=>{
             <Btn data-cpm="svincolato198-tratta" v="primary" fw onClick={()=>{setSvinc198(null);openNegoModal();}}>📋 Torna a trattare con {svinc198.club}</Btn>
             <Btn data-cpm="svincolato198-agente" v="outline" fw onClick={()=>{setSvinc198(null);_vaiAgente198();}}>💼 Cerca una squadra (Agente)</Btn>
             {puoFermarsi913(player)&&<Btn data-cpm="svincolato913-fermati" v="outline" fw onClick={()=>{setSvinc198(null);_fermati913();}}>⏸ Fermati un anno</Btn>}
+              {!(typeof window!=='undefined'&&window.__CPM_NO_G2433)&&(player.age||17)>=36&&<Btn data-cpm="svincolato2433-ritiro-modale" v="ghost" fw onClick={()=>{setSvinc198(null);setShowRetireConfirm(true);}}>👟 Ritirati dal calcio</Btn>}
             {puoFermarsi913(player)&&<div data-cpm="svincolato913-spiega" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.45}}>Un anno senza squadra: niente partite, ti alleni da solo (crescita e forma rallentano). Nella stagione {(player.season||1)+1} si riparte, con offerte più basse.</div>}
             <Btn data-cpm="svincolato198-casa" v="ghost" fw onClick={()=>setSvinc198(null)}>Ho capito</Btn>
           </div>
@@ -14870,7 +14879,7 @@ const getThisWeekMatchday=()=>{
           {(player.proStatus||"u18")==="pro"&&(player.age||17)>=32&&(
             !showRetireConfirm?(
               /* [6.58.0] «Fine di un'era» — card d'addio curata (al posto del bottone spartano) */
-              <Card style={{padding:0,border:`1px solid ${TH.bdRed}`,background:TH.bgRed,overflow:"hidden"}}>
+              <Card data-cpm="ritiro2433" style={{padding:0,border:`1px solid ${TH.bdRed}`,background:TH.bgRed,overflow:"hidden"}}>
                 <div style={{height:3,background:"linear-gradient(90deg,#a3263a,#f0b33a,#a3263a)"}}/>
                 <div style={{display:"flex",alignItems:"center",gap:9,padding:"9px 12px"}}>
                   <div style={{fontSize:30,lineHeight:1}}>👟</div>
@@ -14882,7 +14891,7 @@ const getThisWeekMatchday=()=>{
                 </div>
               </Card>
             ):(
-              <Card style={{padding:0,border:`1.5px solid ${TH.bdRed}`,background:TH.bgRed,overflow:"hidden"}}>
+              <Card data-cpm="ritiro2433" style={{padding:0,border:`1.5px solid ${TH.bdRed}`,background:TH.bgRed,overflow:"hidden"}}>
                 <div style={{height:3,background:"linear-gradient(90deg,#a3263a,#f0b33a,#a3263a)"}}/>
                 <div style={{padding:"18px 16px",textAlign:"center"}}>
                   <div style={{fontSize:36,marginBottom:4,lineHeight:1}}>🏁</div>
