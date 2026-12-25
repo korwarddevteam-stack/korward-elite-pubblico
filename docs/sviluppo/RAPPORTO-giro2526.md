@@ -19,3 +19,5 @@ Durante gli highlight la telecamera guarda in basso: negli stadi alti la città 
 **Foto:** `foto-giro2526/salerno.jpg` (stadio con forma e capienza di quello di Salerno, giocato sul banco con le squadre di prova: giorno prima e dopo, tramonto, notte prima e dopo), `newcastle.jpg` (percorso vero, stessa sequenza).
 
 **Controlli:** verdi mappa-unica, test:logic, fondale-2476, stadi-70, stadi-1239, campagna-notte-2480, leggero-2258, collina-2479, save-compat, career-critical, budget-1631 giorno/notte/pioggia (prima dell'ultimo ritocco all'ingrandimento), citta-stadio-2526. Rosso `citta-2508` per la parata (triangoli +2,5% contro +2%), che questo giro non tocca: segnalato al suo thread. Non girati: sentinelle, gate completo, telefono vero.
+
+Dopo l'unione con la 7.999.711: budget-1631 di giorno rosso una volta (solo jsP90 119,5 ms contro 109,2) e verde alla ripetizione (81,5 ms); pioggia verde; triangoli e chiamate nei tetti.
