@@ -22,6 +22,7 @@ const [V, R] = (await Promise.all([film(false), film(true)])).map(misura);
 for (const s of V) console.log('  verde ' + JSON.stringify(s)); for (const s of R) console.log('  rosso ' + JSON.stringify(s));
 if (V.length < 3 || R.length < 3 || [...V, ...R].some(s => s.n < 25)) no('non giudicato: scene o fotogrammi mancanti');
 for (const s of V) { if (s.alto < 0.14) no(`${s.scena}: compagno alto ${s.alto}`); for (const k of s.scena === 'gi46' ? ['compagno', 'pallone'] : ['compagno', 'pallone', 'palo']) if (s[k] < 0.9) no(`${s.scena}: ${k} nel quadro ${s[k]}`); }
-if (R.some(s => s.alto > 0.135)) no('il rosso non cade');
+// [giro 2274] gi46 parte da posizioni diverse a ogni corsa: a codice uguale il rosso misura 0,130 o 0,139 (sei corse). Li' il rosso si giudica contro il verde della stessa scena (0,23-0,25): almeno un quarto piu' piccolo.
+for (const s of R) { const v = V.find(x => x.scena === s.scena), tetto = s.scena === 'gi46' ? (v ? v.alto * 0.75 : 0) : 0.135; if (s.alto > tetto) no(`${s.scena}: il rosso non cade (${s.alto} > ${tetto.toFixed(3)})`); }
 console.log(ko ? '❌ cross-vicino-1808 ROSSO' : '✅ cross-vicino-1808 verde');
 process.exit(ko ? 1 : 0);

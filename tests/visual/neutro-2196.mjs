@@ -15,8 +15,8 @@ try {
   const { page } = await apriPartita780(b, port, { name: 'Neutro2196' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => {
     await p.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; }); } });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.waitForFunction(() => { try { return TESTE470.geo && TESTE470.geo.lod0 && TESTE470.geo.lod0.userData.neu474; } catch (e) { return false; } }, null, { timeout: 240000 });
-  const R = await page.evaluate(rosso => { const S = TESTE470, g0 = S.geo.lod0, out = [];
+  await page.waitForFunction(() => { try { return TESTE470.geo && TESTE470.geo.lod0 && (TESTE470.file2186 || TESTE470.geo.lod0).userData.neu474; } catch (e) { return false; } }, null, { timeout: 240000 });
+  const R = await page.evaluate(rosso => { const S = TESTE470, g0 = S.file2186 || S.geo.lod0,/* [giro 2232] dal 2186 il campo nasce dalla geometria del file, prima della testa tonda */ out = [];
     const fresco = g => { const h = new THREE.BufferGeometry(); for (const k in g.attributes) h.setAttribute(k, g.attributes[k]); h.setIndex(g.index); return h; };
     const una = (g, spenta) => { window.__CPM_NO_G2196 = spenta ? 1 : 0; const h = fresco(g), t0 = performance.now(); const p = _neutro474(h); const ms = performance.now() - t0; window.__CPM_NO_G2196 = 0; return { p, ms }; };
     const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
