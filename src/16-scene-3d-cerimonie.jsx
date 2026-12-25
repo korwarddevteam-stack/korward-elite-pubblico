@@ -14215,6 +14215,9 @@ function _firma1719(av,scena,t,penna,W){try{const T=THREE,sk=W.B||(W.B=(()=>{con
   const v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3())),q=W.q||(W.q=[0,1,2].map(()=>new T.Quaternion()));av.updateMatrixWorld(true);av.getWorldQuaternion(q[0]).normalize();const bac=sk.pelvis.getWorldPosition(v[0]),H=(sk.head.getWorldPosition(v[1]).y-av.position.y)/1.62;
   const punto=(o,x,y,z)=>o.set(x*H,0,z*H).applyQuaternion(q[0]).add(av.position).setY(av.position.y+y*H);
   /* lo sguardo: giu' sul foglio mentre scrive, su verso il tifoso fra una firma e l'altra */
+  /* [giro 2444 · PO-2671] LA FIRMA FINISCE PRIMA DELLA FOTO. La fila dura 4,6 s, dedica e firma ne chiedevano 5,7: lo stacco arrivava a meta' firma. Ora le due righe
+     stanno nella fila (tempo della penna x1,2); finita la firma la penna si alza dal foglio, resta li' e l'eroe guarda il tifoso. Rosso __CPM_NO_G2444. */
+  const g44=!(typeof window!=='undefined'&&window.__CPM_NO_G2444);if(g44)t=0.3+t*1.2;
   const g=t%3.2,scrive=Math.min(1,Math.max(0,(g-0.15)/0.35))*Math.min(1,Math.max(0,(2.5-g)/0.35)),e=scrive*scrive*(3-2*scrive);W.scrive=e;
 _capo1719(sk,q[0],0.10+0.42*e,W,0.30*e+(W.tifoso||0)*(1-e));
   if(!W.foglio){const c=document.createElement('canvas');c.width=128;c.height=180;const x=c.getContext('2d');x.fillStyle='#fdfcf7';x.fillRect(0,0,128,180);x.fillStyle=W.colore||'#b01c2e';x.fillRect(8,8,112,74);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(64,34,12,0,7);x.fill();x.fillRect(44,50,40,32);const tx=new T.CanvasTexture(c);try{tx.encoding=T.sRGBEncoding;}catch(_e){}
@@ -14232,7 +14235,7 @@ _capo1719(sk,q[0],0.10+0.42*e,W,0.30*e+(W.tifoso||0)*(1-e));
   /* [giro 2346 · PO-2573, Antonio 25/12 «concentriamoci sul realismo, la fluidita' dei movimenti»] FRA UNA FIRMA E L'ALTRA LA PENNA TORNA INDIETRO.
      Misurato (fluidita-2224): finita la firma la punta tornava all'inizio del foglio nel fotogramma in cui il ciclo ricomincia, e la mano saltava di
      7,8 cm. Ora torna a penna alzata, piano, fra 2,45 e 3,15 s del ciclo; anche il tremolio della scrittura si spegne. Rosso __CPM_NO_G2346. */
-  const g46=!(typeof window!=='undefined'&&window.__CPM_NO_G2346),k46=g46?Math.min(1,Math.max(0,(g-2.45)/0.7)):0;
+  const g46=!(typeof window!=='undefined'&&window.__CPM_NO_G2346),k46=g46&&!(g44&&t>=3.2)?Math.min(1,Math.max(0,(g-2.45)/0.7)):0;
   const u=Math.min(1,Math.max(0,(g-0.4)/1.9))*(1-k46*k46*(3-2*k46)),sx=-0.045+0.09*u+0.006*Math.sin(g*17)*(g46?e:1),g47=!(typeof window!=='undefined'&&window.__CPM_NO_G2347),riga=g47?((t%6.4)<3.2?-0.028+0.036*k46*k46*(3-2*k46)*-1:-0.064+0.036*k46*k46*(3-2*k46)):-0.045,
     /* [giro 2347 · PO-2574] LA DEDICA, POI LA FIRMA. Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora la prima volta scrive
        la dedica, alza gli occhi verso il tifoso e firma sulla riga sotto: niente si cancella finche' le due righe non sono piene. Rosso __CPM_NO_G2347. */
@@ -14243,7 +14246,7 @@ _capo1719(sk,q[0],0.10+0.42*e,W,0.30*e+(W.tifoso||0)*(1-e));
     const P=sk.index_03_r.getWorldPosition(v[2]).lerp(sk.thumb_03_r.getWorldPosition(v[4]),0.5);v[4].copy(W.tip);v[4].y+=0.042*H;v[4].sub(P);v[4].applyQuaternion(q[1].copy(q[0]).invert()).multiplyScalar(1/H);if(k===0||v[4].length()>0.004)sp.addScaledVector(v[4],k?0.5:1);}
   const P=sk.index_03_r.getWorldPosition(v[2]).lerp(sk.thumb_03_r.getWorldPosition(v[4]),0.5);W.pizzico=+P.distanceTo(W.tip).toFixed(3);v[4].copy(P).sub(W.tip).normalize();if(_g2050())_penna1819(sk,W.tip,v[4]);/* [giro 2050] l'asta poggia nell'incavo fra pollice e indice, come nella firma del contratto */
   penna.visible=true;penna.position.copy(W.tip).addScaledVector(v[4],0.07);penna.quaternion.setFromUnitVectors(v[1].set(0,1,0),v[4]);
-  if(e>0.9){const cx=(sx/0.15+0.5)*128,cy=(0.5-sy/0.21)*180;if(W.pr&&g>W.pg){W.gc.strokeStyle='#16214f';W.gc.lineWidth=2.4;W.gc.beginPath();W.gc.moveTo(W.pr[0],W.pr[1]);W.gc.lineTo(cx,cy);W.gc.stroke();W.tx.needsUpdate=true;}W.pr=[cx,cy];}else{W.pr=null;if(W.pg>g&&!(g47&&(t%6.4)>=3.2)){W.bianco2347=(W.bianco2347||0)+1;W.gc.fillStyle='#fdfcf7';W.gc.fillRect(0,84,128,96);W.tx.needsUpdate=true;}}W.pg=g;
+  if(e>0.9){const cx=(sx/0.15+0.5)*128,cy=(0.5-sy/0.21)*180;if(W.pr&&g>W.pg){W.gc.strokeStyle='#16214f';W.gc.lineWidth=2.4;W.gc.beginPath();W.gc.moveTo(W.pr[0],W.pr[1]);W.gc.lineTo(cx,cy);W.gc.stroke();W.tx.needsUpdate=true;}W.pr=[cx,cy];W.riga2444=(t%6.4)<3.2?1:2;W.fino2444=+u.toFixed(2);}else{W.pr=null;if(W.pg>g&&!(g47&&(t%6.4)>=3.2)){W.bianco2347=(W.bianco2347||0)+1;W.gc.fillStyle='#fdfcf7';W.gc.fillRect(0,84,128,96);W.tx.needsUpdate=true;}}W.pg=g;
 }catch(_e){W.err=String(_e&&_e.message||_e);}}
 /* [giro 1877 · PO-2104] AGLI AUTOGRAFI: il telefono stava per aria sopra il polso (attaccato con uno scarto fisso) e nella foto le braccia dell'eroe
    erano tese in orizzontale, come una T. Ora il telefono sta nel palmo, di traverso alle dita che lo stringono; i due tifosi accanto stanno piu' vicini
@@ -15365,7 +15368,9 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     for(let i=0;i<12;i++){const a=new T.Mesh(new T.ConeGeometry(1.3,4.0,7),new T.MeshStandardMaterial({color:[0x2c6a2e,0x356f33,0x24572a][i%3],roughness:1}));a.position.set(i<6?-15+i*1.6:9+(i-6)*1.7,2.0,-9-R(40+i)*3);scene.add(a);}
     if(_g1184()){try{const U=scene.userData;_aut1184({T,scene,piazzale:U._paz1184,muro:U._muro1184,vetro:U._vetro1184,porta:U._porta1184,homeHex,escludi:tavolo991});}catch(_e){console.warn('aut1184',_e);}}
     /* ── la regia: fila (camera di lato, l'eroe a sinistra e la fila che va a destra) poi foto (camera davanti al gruppo, come il fotografo) ── */
-    const CAM=_g1023()?{fila:{a:[1.0,1.8,6.6],b:[0.7,1.72,5.9],g:[0,1.1,-0.35]},foto:{a:[0,1.45,5.8],b:[0,1.4,5.1],g:[0,1.15,0]}}:_g991()?{fila:{a:[-1.7,1.5,5.4],b:[-1.25,1.45,4.6],g:[1.0,1.15,-1.5]},foto:{a:[0,1.3,7.0],b:[0,1.25,6.3],g:[0,0.95,0]}}:{fila:{a:[-1.7,1.7,5.4],b:[-1.25,1.6,4.6],g:[1.2,0.95,-1.5]},foto:{a:[0,1.45,6.6],b:[0,1.4,5.7],g:[0,1.05,0]}};
+    /* [giro 2445 · PO-2672] LA CAMERA SI AVVICINA A CHI FIRMA. A 412x915 l'eroe era alto un quinto dello schermo e la firma non si vedeva: meta' quadro era piazzale.
+       Ora dal capannello intero si arriva al mezzo busto in 3,1 s e si resta sulla penna fino alla foto. Rosso __CPM_NO_G2445. */
+    const g45=!(typeof window!=='undefined'&&window.__CPM_NO_G2445),CAM=_g1023()?{fila:g45?{a:[0.55,1.75,5.6],b:[0.15,1.66,2.9],g:[0,1.12,-0.2],h:[0,1.22,0.3]}:{a:[1.0,1.8,6.6],b:[0.7,1.72,5.9],g:[0,1.1,-0.35]},foto:{a:[0,1.45,5.8],b:[0,1.4,5.1],g:[0,1.15,0]}}:_g991()?{fila:{a:[-1.7,1.5,5.4],b:[-1.25,1.45,4.6],g:[1.0,1.15,-1.5]},foto:{a:[0,1.3,7.0],b:[0,1.25,6.3],g:[0,0.95,0]}}:{fila:{a:[-1.7,1.7,5.4],b:[-1.25,1.6,4.6],g:[1.2,0.95,-1.5]},foto:{a:[0,1.45,6.6],b:[0,1.4,5.7],g:[0,1.05,0]}};
     /* ── i corpi ── */
     const uomini=[];let eroe=null;const bimbi=[];const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
@@ -15462,8 +15467,8 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
         else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
       if(stato.f1719)_togli1719(stato.f1719);for(const u of uomini){if(u.tel)_molla1877(u);u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);if(u.tel&&_g1877())_telefono1877(u,stato.w1877||(stato.w1877={}));}
       if(eroe&&stato.f1719){const w=stato.f1719;if(fase==='fila')_firma1719(eroe.av,scene,Math.max(0,el)/1000,w.pen,w);else{w.pen.visible=false;if(_g1023())_spalla1719(eroe.av,[['l',bimbi[1]],['r',bimbi[0]]],w);}}/* [giro 1719] */
-      const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0))),e=k*k*(3-2*k);
-      cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);cam.lookAt(C.g[0],C.g[1],C.g[2]);
+      const C=CAM[fase],t0=fase==='fila'?0:FASE883,t1=fase==='fila'?FASE883:DURATA883,k=Math.max(0,Math.min(1,(el-t0)/(t1-t0)/(C.h?0.68:1))),e=k*k*(3-2*k);
+      cam.position.set(C.a[0]+(C.b[0]-C.a[0])*e,C.a[1]+(C.b[1]-C.a[1])*e,C.a[2]+(C.b[2]-C.a[2])*e);{const h=C.h||C.g;cam.lookAt(C.g[0]+(h[0]-C.g[0])*e,C.g[1]+(h[1]-C.g[1])*e,C.g[2]+(h[2]-C.g[2])*e);}
       _antiZ1241(scene,'autografi',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       if(!stato.foto&&el>=FLASH883&&stato.pronta){/* la foto ricordo: il fotogramma appena disegnato (stesso compito del disegno: il buffer e' ancora pieno) */
         try{const cv=renderer.domElement,w=cv.width,h=cv.height,s=Math.min(1,480/Math.max(w,h)),c2=document.createElement("canvas");c2.width=Math.round(w*s);c2.height=Math.round(h*s);
