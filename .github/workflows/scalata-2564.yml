@@ -1,0 +1,49 @@
+name: Scalata del club (giro 2564)
+# [giro 2564, PO-2791] Sonda sola, nessuna scrittura nel repo: carriere di 15 stagioni con gli handler veri, prima (rosso) e dopo.
+# Solo a mano, oppure al push di questo file sul ramo del giro.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ey2vpu]
+    paths: [".github/workflows/scalata-2564.yml"]
+permissions:
+  contents: read
+jobs:
+  carriere:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        eroe: ['sal 72 88 8', 'sal 62 74 8', 'sal 66 82 10', 'milan 80 92 6', 'pis 72 88 8']
+        semi: ['11 12 13', '14 15 16']
+        flag: ['', '__CPM_NO_G2564']
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Carriere
+        working-directory: tests/visual
+        env:
+          EROE: ${{ matrix.eroe }}
+          SEMI: ${{ matrix.semi }}
+          FLAG: ${{ matrix.flag }}
+        run: |
+          set -- $EROE
+          for s in $SEMI; do
+            CLUB=$1 OVR0=$2 OVR1=$3 ANNI=$4 SEED=$s STAG=15 timeout 1000 node misura-scalata-2564.mjs > s$s.log 2>&1 &
+          done
+          wait
+          for s in $SEMI; do echo "#### $EROE seme $s ${FLAG:-dopo}"; cut -c1-260 s$s.log; done
