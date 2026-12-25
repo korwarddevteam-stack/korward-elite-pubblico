@@ -9,3 +9,4 @@
 - **Interruttore:** `__CPM_NO_G2366`. **Guardiano:** `npm run fermi-guardano-2366` (~45 s, verde e rosso).
 - **Video:** `giri/giro2366/prima-dopo.mp4` nella cartella del progetto.
 - **Non cambia:** esiti, probabilità, durata delle azioni, posizioni in campo.
+- **Controllo corretto nello stesso giro:** `barriera-vera-439` (primi fotogrammi sotto lo stacco nero esclusi, soglie invariate).
