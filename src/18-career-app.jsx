@@ -660,6 +660,22 @@ const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borde
    2546 un tasto solo finche' la settimana non e' vissuta (Simula compare quando si puo' usare); 2547 parole al posto di «W.35 → W.36» e
    il motivo del salto spento senza il tasto spento; 2548 niente informazioni doppie nella card della stagione. */
 const _g2544=(k)=>!(typeof window!=='undefined'&&(window.__CPM_NO_G2544||(k&&window['__CPM_NO_G'+k])));
+/* [giro 2651 · PO-2878] la Home senza doppioni, dalla prova coi tocchi veri: nell'offerta di sponsor aperta il titolo era scritto due volte
+   (riga del riquadro e occhiello); da svincolato, vissuta la settimana, «Simula» stava accanto ad «Avanza settimana» e faceva la stessa cosa
+   (nessuna partita da simulare). Rosso __CPM_NO_G2651.
+   [giro 2652 · PO-2879] il prossimo passo anche fuori dalla Home: Stagione, Club e Carriera sono schermate da leggere e non dicevano come si va
+   avanti. Una riga in cima, con le stesse parole del tasto principale della Home (getContinuaState), porta al tasto. Rosso __CPM_NO_G2652. */
+const _g2651=(k)=>!(typeof window!=='undefined'&&window['__CPM_NO_G'+(k||2651)]);
+function PassoDopo2652({testo,dove,onGo}){
+  return(<button type="button" data-cpm="passo2652" onClick={onGo} className="cpm-press cpm-focus" aria-label={"Il prossimo passo: "+testo+". Vai a "+dove}
+    style={{display:"flex",alignItems:"center",gap:SP.sm,width:"100%",minHeight:44,padding:"6px 14px",marginBottom:_sb(SP.md),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TH.card,color:TH.text,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
+    <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:1}}>
+      <span style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.2}}>Il prossimo passo</span>
+      <span data-passo2652="" style={{...fsTV(FS.body,FW.bold),lineHeight:1.25,overflowWrap:"anywhere"}}>{testo}</span>
+    </span>
+    <span style={{flexShrink:0,...fsTV(FS.caption,FW.bold),color:TINTE.oro,whiteSpace:"nowrap"}}>{dove} <span aria-hidden="true">›</span></span>
+  </button>);
+}
 /* la guida: i passi della settimana, fatto ✓ / adesso / dopo. Solo lettura, mai un comando: il comando e' il tasto subito sotto. */
 function Passi2545({passi,ink,style}){
   if(!passi||passi.length<2)return null;
@@ -4064,7 +4080,7 @@ const getThisWeekMatchday=()=>{
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
     if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
     if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:sostegno2427(lg,tm.name,sn,wk),db:3,chem:1,mor:3};
-    if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
+    if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: ${_g2651()?"vi trovate sempre più spesso":"in campo l'intesa sta nascendo"}, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
     return null;
   }catch(_e){return null;}};
@@ -5842,6 +5858,14 @@ const getThisWeekMatchday=()=>{
     return{label:L.advanceWeek,sub:_g2544(2547)?((player.week||1)>=38?"chiudi l'ultima settimana di stagione":((player.calendar||[]).find(m=>m&&m.week===(player.week||1)&&m.played)?"partita giocata: ":"nessuna partita: ")+"si passa alla settimana "+((player.week||1)+1)):`W.${player.week||1} → W.${(player.week||1)+1}`/* [giro 2547] */,color:TH.brandText,disabled:false};
   };
 
+  /* [giro 2652 · PO-2879] una riga sola, sotto le schede e sopra i contenuti. Non si disegna dove il comando c'e' gia' (Calendario col suo
+          «Gioca», Nazionale e Coppe col torneo in corso), durante «Vai al prossimo momento» e quando non c'e' niente da fare. */
+  const _riga2652=()=>{if(!_g2651(2652)||["standings","calendar","coppe","club","profile","nazionale"].indexOf(tab)<0||(salta163&&salta163.fase==="corsa"))return null;
+        try{if(svincolato2100(player)&&statoPausa913(player)!=="ferma")return <PassoDopo2652 testo="💼 Cerca una squadra" dove="Agente" onGo={()=>_vaiAgente198()}/>;/* nell'anno fermo si va avanti a settimane, come in Home */
+          const cs=getContinuaState();if(!cs||cs.disabled||!cs.label)return null;
+          if(player.weekLived&&tab==="calendar"&&getThisWeekMatchday())return null;
+          if((tab==="nazionale"||tab==="coppe")&&player.weekLived&&prossimaNazionale131())return null;
+          return <PassoDopo2652 testo={cs.label} dove="Home" onGo={()=>goTab("dashboard")}/>;}catch(_e){return null;}};
   /* [giro 2545 · PO-2772] i passi della settimana per la guida della Home: stessi dati di getContinuaState, nessuna regola nuova. */
   const _passi2545=(cs)=>{try{
     const w=player.week||1;if(!_g2544(2545)||w>38)return null;
@@ -5854,6 +5878,7 @@ const getThisWeekMatchday=()=>{
     const P=[{t:gara||fatta?"Settimana":"Settimana "+w,st:viv?"fatto":"ora"}];
     if(gara)P.push({t:"Partita",st:viv?"ora":"poi"});
     else{if(fatta)P.push({t:"Partita",st:"fatto"});P.push({t:w>=38?"Fine stagione":poi,st:viv?"ora":"poi"});}
+    if(fatta&&!viv&&_g2651())P.unshift(P.splice(1,1)[0]);/* [giro 2651] gara gia' giocata dal Calendario e settimana ancora da vivere: il passo fatto sta davanti, non in mezzo */
     return P;}catch(_e){return null;}};
 
   const [lastPressReport,setLastPressReport]=useState(null);
@@ -9164,7 +9189,7 @@ const getThisWeekMatchday=()=>{
         const _of1016=(typeof scarpinoOfferte1016==="function")?scarpinoOfferte1016(player):null;/* [giro 1016 · PO-1205] lo sponsor dello scarpino: tre offerte, una scelta */
         if(_of1016)return(
         <Card data-cpm="scarpino1016" momentoAperto={aperto} momento="Lo sponsor dello scarpino · tre offerte" momentoInk={_n30("#fff",undefined)} style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>👟 Lo sponsor dello scarpino</div>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380,...(_g2651()?{display:"none"}:{})/* [giro 2651] e' gia' il titolo del riquadro */}}>👟 Lo sponsor dello scarpino</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}} data-intro1253="1">Tre marchi vogliono vederti in campo con le loro scarpe. Ne puoi firmare uno solo, e l'accordo resta.</div>
           {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerte <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.</div>}
           <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:8}}>
@@ -9179,7 +9204,7 @@ const getThisWeekMatchday=()=>{
         </Card>);
         return(
         <Card data-cpm="sponsor335" momentoAperto={aperto} momento={`Offerta di sponsor · ${sp.brand}`}/* [7.999.49 parte A] era un secondo «Il tuo procuratore»: il titolo ora dice cosa c'e' dentro */ momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
-          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{sp.e} Sponsor — nuova offerta</div>
+          <div style={{fontSize:FS.caption,color:_n30("#93c5fd",semTesto945("#93c5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380,...(_g2651()?{display:"none"}:{})/* [giro 2651] idem */}}>{sp.e} Sponsor — nuova offerta</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>{_logo1929(sp.brand)}<strong>{sp.brand}</strong> ti propone un contratto da <strong>{sp.label}</strong>: {_eur49(sp.weekly)} a settimana. {player.agentStyle==="global"?"Il tuo procuratore global ha aperto la porta prima del previsto.":"Il tuo nome comincia a valere fuori dal campo."}</div>
           {sp.seg859&&<div data-cpm="sponsor-seguaci859" style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.85)",TH.muted),lineHeight:1.5,marginBottom:8}}>📱 Guardano i tuoi <strong className="cpm-num">{fmtSeguaci853(sp.seg859.n)}</strong> seguaci{sp.seg859.f!==1?<>: offerta <strong className="cpm-num">{sp.seg859.f>1?"+":"−"}{Math.round(Math.abs(sp.seg859.f-1)*100)}%</strong></>:null}.{sp.seg859.prima?" Ti cercano prima del previsto.":""}</div>}{/* [giro 859 · PO-956] l'offerta dice quanto pesano i seguaci */}
           <div style={{display:"flex",gap:8}}>
@@ -10985,12 +11010,14 @@ const getThisWeekMatchday=()=>{
       {(tab==="calendar"||tab==="standings"||tab==="coppe")&&(
         <Tabs /* [23/09 POC — collaudo PO «tab troppo semplici e poco uniformi»] il segmented control del kit */ items={[{id:"standings",icon:"📊",label:"Classifica"},{id:"calendar",icon:"📅",label:"Calendario"},{id:"coppe",icon:"🏆",label:"Coppe"}]} value={tab} onChange={goTab} style={{marginBottom:_sb(SP.md)}}/>
       )}
+      {(tab==="calendar"||tab==="standings"||tab==="coppe")&&_riga2652()}
       {(tab==="calendar"||tab==="standings"||tab==="coppe")&&_testa1369(true)}
       {/* Sub-nav pills — Carriera container */}
       {(tab==="profile"||tab==="nazionale")&&(
         <Tabs /* [23/09 POC — collaudo PO «tab troppo semplici e poco uniformi»] il segmented control del kit */ items={[{id:"profile",icon:"👤",label:"Profilo"},{id:"nazionale",icon:"🌍",label:"Nazionale"}]} value={tab} onChange={goTab} style={{marginBottom:_sb(SP.md)}}/>
       )}
 
+      {tab!=="calendar"&&tab!=="standings"&&tab!=="coppe"&&_riga2652()}
       {tab==="dashboard"&&_g484()&&_pres484()}{/* [giro 484 · PO-711] la presentazione al club nuovo per prima: sopra «Da decidere» e il tasto principale */}
       {_card867()}{/* [giro 867 · PO-1003] la notte del mercato: sotto la presentazione, sopra il riquadro del mercato */}
       {tab==="dashboard"&&_g621()&&_merc621()}{/* [giro 621 · PO-795] il mercato aperto in primo piano: sotto le decisioni, sopra il tasto principale */}
@@ -11380,7 +11407,7 @@ const getThisWeekMatchday=()=>{
                   mister, squalifica, infortunio) con la scelta gia' fatta. Quando non e' possibile resta spento e dice perche'. */
                 const _nq=player.nationsCupQueue,_em=player.euroMondiale;
                 const _natSim=(typeof window!=="undefined"&&window.__CPM_NO_GSIMHOME)?null:(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?simulateNationsCupMatch:(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?simulateEuroMondialeMatch:null;/* [giro Simula-Home, PO 13/12 «Il pulsante simula e' bloccato»: con una gara della Nazionale da giocare il Simula della Home la SIMULA, come il «Simula» della scheda del torneo. Rosso __CPM_NO_GSIMHOME] */
-                const _mot=cs.disabled?(cs.sub||"non disponibile ora"):_natSim?null:player.injured?"sei infortunato":!player.weekLived?"prima vivi la settimana":(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?"prima la Nazionale":(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?"prima il torneo della Nazionale":null;
+                const _mot=cs.disabled?(cs.sub||"non disponibile ora"):_natSim?null:player.injured?"sei infortunato":!player.weekLived?"prima vivi la settimana":(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?"prima la Nazionale":(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?"prima il torneo della Nazionale":(_g2651()&&svincolato2100(player))?"senza squadra non c'è partita da simulare"/* [giro 2651] */:null;
                 /* [giro 263 · PO-514] i due pulsanti hanno la stessa larghezza (e la stessa altezza: la riga li stira). Rosso __CPM_NO_G263 = com'era. */
                 const _g263=!(typeof window!=="undefined"&&window.__CPM_NO_G263);
                 if(!_mot)simulaPronto929Ref.current=true;/* [giro 929] Simula acceso: il primo avanzamento veloce e' possibile */
