@@ -1268,6 +1268,7 @@
     "piedi-252": "node piedi-252.mjs",
     "gambe-2208": "node gambe-2208.mjs",
     "partenze-2209": "node partenze-2209.mjs",
+    "frenata-2210": "node frenata-2210.mjs",
     "rete-252": "node rete-252.mjs",
     "difesa-252": "node difesa-252.mjs",
     "rinvio-252": "node rinvio-252.mjs",
