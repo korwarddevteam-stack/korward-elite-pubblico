@@ -34,7 +34,7 @@ async function gioca(sd, rosso) {
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd; pl.position = 'Attaccante';
   await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'dusk';
-    if (r) window.__CPM_NO_G1591 = 1;
+    if (r) window.__CPM_NO_G1591 = window.__CPM_NO_G2314 = window.__CPM_NO_G2316 = 1; /* il giro 2316 toglie da solo lo stesso scatto: nel rosso si spegne */
     const W = window.__CPM_G1591 = { n: 0, cambi: [] }; let prev = null, act = null, gn = null, pend = null, lastJ = 0;
     const giro = () => { requestAnimationFrame(giro); try { const AV = window.__CPM_AV1029 && window.__CPM_AV1029(); if (!AV) return;
       const a = AV.find(x => x && x.proc && x.proc._isHero); if (!a || !a.root) return; const r = a.root;
