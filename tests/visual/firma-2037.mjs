@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 2037 · PO-2264] GUARDIANO: NEL PRIMO PIANO DELLA FIRMA NESSUN VISO TAGLIATO A META'. Monta la firma col suo involucro (titolo,
-   frase, «Salta») a 384x758 e a 412x915, corpi accesi, e a OGNI fotogramma disegnato con la camera del primo piano (a meno di 1,4 m dalla
+   frase, «Salta») a 384x758 e a 412x915, corpi accesi, e a OGNI fotogramma disegnato con la camera del primo piano (a meno di 1,75 m dalla
    mano che firma) proietta per ogni corpo due punti della testa: la base (osso della testa) e la cima (osso della testa + 2 volte il
    tratto collo->testa). Viso tagliato = uno dei due dentro il quadro e l'altro fuori in verticale. Verde: 0 fotogrammi tagliati su almeno
    8 del primo piano, a ogni misura. Con CPM_ROSSO=1 gira col rimedio spento (__CPM_NO_G2037) e deve VEDERE il taglio. */
@@ -13,14 +13,14 @@ const PL = { name: 'Marco Ferrante', avatarId: 3, jerseyNum: 9, season: 1, club:
 const esiti = [];
 for (const [w, h] of VPS) {
   const ctx = await b.newContext({ viewport: { width: w, height: h } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2037 = true; });
+  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2037 = true; window.__CPM_NO_G2446 = true; });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const mont = await page.evaluate(([props]) => { try {
     const W = window.__G2037 = { primo: 0, tagli: 0, es: null }; const Orig = THREE.WebGLRenderer; const V = new THREE.Vector3(), A = new THREE.Vector3(), N = new THREE.Vector3(), M = new THREE.Vector3(0.22, 0.8, 0.27);
     const dentro = (p, cam) => { V.copy(p).project(cam); return V.z <= 1 && Math.abs(V.x) <= 1 && Math.abs(V.y) <= 1; };
     const Nuovo = function (o) { const rr = new Orig(o); const Or = rr.render.bind(rr); rr.render = function (s, c) { const r = Or(s, c); try {
-      if (s && s.isScene && c && c.isPerspectiveCamera && c.position.distanceTo(M) < 1.4) { W.primo++; c.updateMatrixWorld(true); let t = 0; const visti = new Set();
+      if (s && s.isScene && c && c.isPerspectiveCamera && c.position.distanceTo(M) < 1.75) { W.primo++; c.updateMatrixWorld(true); let t = 0; const visti = new Set();
         s.traverse(q => { if (!q.isSkinnedMesh || !q.skeleton || visti.has(q.skeleton)) return; visti.add(q.skeleton); for (let p = q; p; p = p.parent) if (p.visible === false) return;
           const bs = q.skeleton.bones, hd = bs.find(x => /head$/i.test(x.name)), nk = bs.find(x => /^neck/i.test(x.name) || /neck$/i.test(x.name)); if (!W.nomi) W.nomi = bs.map(x => x.name).filter(n => /head|neck|nuca|collo/i.test(n)); if (!hd || !nk) return;
           hd.getWorldPosition(A); nk.getWorldPosition(N); const cima = A.clone().addScaledVector(A.clone().sub(N), 2);

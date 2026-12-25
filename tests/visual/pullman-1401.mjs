@@ -31,7 +31,7 @@ async function braccio(rosso) {
       await page.waitForFunction(() => window.__CPM_G1020 && (window.__CPM_G1020.tScena >= 2.99 || window.__CPM_G1020.errore), null, { timeout: 120000 }).catch(() => {});
       await sleep(400);
       o.banco.push(await page.evaluate(([tipo, id]) => { const G = window.__CPM_G1020 || {}, P = window.__CPM_PULL1180 || {}, f = G.facciata1315 || {};
-        return { tipo, id, stile: f.stile, fondo: f.fondo || null, fondoDisegnato: P.fondo1400 || null, extra: G.extra1400 ? G.extra1400.pezzi : 0, bus: G.bus1401 ? G.bus1401.rake : null,
+        return { tipo, id, stile: f.stile, fondo: (typeof citta2508 === 'function' && (citta2508(CLUBS.find(c => c.id === id)) || {}).nome) || f.fondo || null,/* [giro 2508] la citta' vera del club al posto del fondale generico */ fondoDisegnato: P.fondo1400 || null, extra: G.extra1400 ? G.extra1400.pezzi : 0, bus: G.bus1401 ? G.bus1401.rake : null,
           figure: G.figure1315 || 0, tifosi: G.tifosi, errore: G.errore }; }, [tipo, id]));
     }
   } catch (e) { o.motivo = String(e.message).slice(0, 200); }
