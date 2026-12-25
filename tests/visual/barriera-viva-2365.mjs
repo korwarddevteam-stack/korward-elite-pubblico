@@ -19,8 +19,8 @@ function giudica(D) { if (!D) return { no: 'film non riuscito' }; const W = (D._
   /* calcio = primo fotogramma in cui il pallone si allontana di 0,3 u dal suo punto fermo */
   const k = W.findIndex((x, i) => i > 3 && Math.hypot(x.b[0] - W[i - 1].b[0], x.b[2] - W[i - 1].b[2]) > 0.3); if (k < 0 || W.length < k + 36) return { no: `calcio non trovato (${k}, ${W.length})` };
   const n = W[k].m.length; if (n < 3) return { no: 'uomini di barriera ' + n }; const U = [];
-  for (let i = 0; i < n; i++) { const pre = W[k - 2].m[i], ser = W.slice(k - 1, k + 36).map(x => x.m[i]); let st = ser.findIndex(x => x.f > pre.f + 0.06); const pic = Math.max(...ser.map(x => x.f)) - pre.f; if (st < 0) st = 99;
-    U.push({ giro: Math.round(pre.g), piega: +(pre.h - Math.min(...ser.slice(0, Math.min(st, 12) + 1).map(x => x.h))).toFixed(3), salto: +pic.toFixed(2), st, fine: +Math.abs(ser[34].f - pre.f).toFixed(3) }); }
+  for (let i = 0; i < n; i++) { const pre = W[Math.max(0, k - 8)].m[i], ser = W.slice(k - 6, k + 36) /* [giro 2367] la piega comincia 0,12 s prima del calcio: il riferimento e' prima ancora */.map(x => x.m[i]); let st = ser.findIndex(x => x.f > pre.f + 0.06); const pic = Math.max(...ser.map(x => x.f)) - pre.f; if (st < 0) st = 99;
+    U.push({ giro: Math.round(pre.g), piega: +(pre.h - Math.min(...ser.slice(0, Math.min(st, 17) + 1).map(x => x.h))).toFixed(3), salto: +pic.toFixed(2), st, fine: +Math.abs(ser[39].f - pre.f).toFixed(3) }); }
   const s = U.map(u => u.st); return { U, scarto: +((Math.max(...s) - Math.min(...s)) * 0.033).toFixed(3) }; }
 const LAV = []; if (SOLO !== 'rosso') LAV.push(['verde81', 81, 'success', 0], ['verde13', 13, 'fail', 0]); if (SOLO !== 'verde') LAV.push(['rosso81', 81, 'success', 1]);
 let ok = true; await Promise.all(LAV.map(async ([nome, gi, es, rosso]) => { const G = giudica(await film(nome, gi, es, rosso)); let p = false;
