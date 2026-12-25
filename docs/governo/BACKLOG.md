@@ -982,6 +982,21 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2940 | 25/12 | giro 2713: fascia diagonale della maglia dritta | giro (treno 25/12) | FATTO — su main con la 7.999.717 (25/12) | — | — | — | — |
 | PO-2941 | 25/12 | giro 2714: banda verticale della maglia uguale | giro (treno 25/12) | FATTO — su main con la 7.999.717 (25/12) | — | — | — | — |
 | PO-2942 | 25/12 | giro 2715: autografi: ogni tifoso con la sua faccia fin dall'inizio | giro (treno 25/12) | FATTO — su main con la 7.999.717 (25/12) | — | — | — | — |
+| PO-2811 | 25/12 | giro 2584: sotto la curva: cinque feste e tre scuse | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2854 | 25/12 | giro 2627: fisioterapista che massaggia | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2855 | 25/12 | giro 2628: murale: ci si volta sui piedi | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2882 | 25/12 | giro 2655: guida alla prima partita | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2904 | 25/12 | giro 2677: compagni stretti all'eroe dopo l'assolo | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2915 | 25/12 | giro 2688: raccordo dell'abbraccio | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2920 | 25/12 | giro 2693: tamburi e cori | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2921 | 25/12 | giro 2694: boati per stadio e casa/trasferta | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2922 | 25/12 | giro 2695: suoni di calcio, rete e parata | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2923 | 25/12 | giro 2696: musica per vigilia, vittoria, sconfitta, vita e ufficio | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2926 | 25/12 | giro 2699: frasi d'esito del colpo di testa | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2943 | 25/12 | giro 2716: festa sul pullman con i volti pronti | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2944 | 25/12 | giro 2717: camice del medico in un capo solo | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2946 | 25/12 | giro 2719: presentazione di cross e angolo con eroe e pallone in quadro | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
+| PO-2947 | 25/12 | giro 2720: dribbling fallito: si vede l'avversario che fugge | giro (treno 25/12) | FATTO — su main con la 7.999.718 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
