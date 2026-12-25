@@ -6776,6 +6776,10 @@ function _busFesta2625(o){const {T,scene,bus,wheels,awayHex,sigla}=o,B=(a,b,c)=>
   const co=document.createElement('canvas');co.width=64;co.height=128;{const g=co.getContext('2d'),d=g.createImageData(64,128);for(let y=0;y<128;y++)for(let x=0;x<64;x++){const f=(v,n)=>{const k=Math.min(1,Math.min(v+0.5,n-v-0.5)/(n===64?13:13));return k*k*(3-2*k);};d.data[(y*64+x)*4+3]=205*f(x,64)*f(y,128);}g.putImageData(d,0,0);}
   const om=new T.Mesh(new T.PlaneGeometry(8.6,18.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(co),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));om.rotation.x=-Math.PI/2;om.position.set(bus.position.x,0.075,bus.position.z);om.renderOrder=1;om.name='ombra2625';scene.add(om);
   return {pannelli:pan,ruote:wheels.length,vasche:Rr.length,retro:re,ombra:om,sotto,gomma:w0.material};}
+/* [giro 2611 · PO-2838, Antonio 25/12 «Cura tutte le scene 3d»] IL PIANO SCOPERTO DEL PULLMAN DELLA PARATA HA UN PAVIMENTO. Da vicino (la camera fra i
+   giocatori) il tetto era la scocca stessa: una distesa liscia del colore del club, lunga 16 m e larga 6, che sembrava una piattaforma e non un pullman.
+   Ora un pavimento di gomma antiscivolo (doghe, giunti, bordo giallo) dentro il parapetto. Rosso __CPM_NO_G2611. */
+function _g2611(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2611);}catch(_e){return true;}}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachName=null,rosa=null,nome=null}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -7133,6 +7137,14 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       const eg=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.1,bevelSegments:3,curveSegments:10});eg.translate(0,0,-D/2);eg.rotateY(-Math.PI/2);
       const mS=new T.MeshStandardMaterial({color:0xffffff,roughness:0.36,metalness:0});if(_g2450()&&_g1615())_maglia1615(mS.color.set(homeHex),_LSC2450,mS);else _liv192(mS);mS.userData.scocca2450=homeHex;/* sola lettura: guardiano */
       const sc=new T.Mesh(eg,mS);bus.add(sc);
+      if(_g2611()){/* [giro 2611] il pavimento del piano scoperto: gomma antiscivolo grigio scuro, doghe lungo il pullman, giunti ogni 1,6 m, bordo giallo */
+        const c=document.createElement('canvas');c.width=128;c.height=512;const g=c.getContext('2d');g.fillStyle='#3b4048';g.fillRect(0,0,128,512);
+        for(let x=3;x<128;x+=6){g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x,0,1.5,512);g.fillStyle='rgba(255,255,255,.05)';g.fillRect(x+1.5,0,1,512);}
+        for(let k=1;k<10;k++){const y=Math.round(k*512/10);g.fillStyle='#22262c';g.fillRect(0,y,128,2);}
+        g.fillStyle='#c9a227';g.fillRect(0,0,5,512);g.fillRect(123,0,5,512);g.fillRect(0,0,128,5);g.fillRect(0,507,128,5);
+        const t=new T.CanvasTexture(c);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;t.anisotropy=4;
+        const pv=new T.Mesh(new T.PlaneGeometry(6.12,15.9),new T.MeshStandardMaterial({map:t,roughness:0.92,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+        pv.rotation.x=-Math.PI/2;pv.position.y=5.402;pv.name='ponte2611';bus.add(pv);try{window.__CPM_PONTE2611=1;}catch(_e){}}
       const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t;};
       /* vetrata continua: vetro scuro con riflesso, montanti sottili, angoli arrotondati */
       const vetro=tela(1024,128,(g,w,h)=>{g.clearRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0d141f');gr.addColorStop(0.5,'#233246');gr.addColorStop(1,'#101826');
