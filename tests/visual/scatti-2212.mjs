@@ -50,7 +50,7 @@ function misura(A) {
   return { n, tot, ex, nt, et };
 }
 console.log('[scatti-2212] nessun corpo raddoppia la velocita\' in un fotogramma, partita vera');
-const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217')]);
+const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333')]);
 const bracci = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; bracci[j] = await LAVORI[j](); } };
   await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta: sei insieme finiscono la memoria */
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }

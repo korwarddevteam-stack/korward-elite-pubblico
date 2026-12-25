@@ -394,3 +394,56 @@ compagno corre per tutto il volo e arriva col pallone. Rosso `__CPM_NO_G2320`, t
 **Misura**: la striscia più lunga da fermo col pallone a più di 1 u, dal primo fotogramma dell'esito alla ricezione: verde 0 s, rosso
 0,69-0,79 s. Guardiano `npm run arriva-col-pallone-2320` (verde ≤ 0,3 s, rosso ≥ 0,6 s). Verdi area-1894, stop-1891, finalizzatore-415.
 Il braccio rosso di finalizzatore-415 non separa (7/12 senza questa modifica, 6/12 con): è un difetto del guardiano, già presente prima.
+
+## Giro 2321 / PO-2548 — un gesto per ogni intervento difensivo dell'eroe
+
+**Sintomo** (collaudo 7.999.706, 5 partite vere, corpi accesi): «Contrasto pulito senza fallo», «Chiusura immediata», «Anticipo» e il
+duello perso mostravano tutti lo stesso affondo, col busto a 20-30 cm da terra (5 contrasti su 5, foto 21 del rapporto di collaudo).
+
+**Causa misurata**: le quattro scelte della scena difensiva costruita dal motore (P6_DIFESA in src/04: chiusura, contrasto, anticipo,
+raddoppio) stanno tutte nella famiglia «lunge», che monta allungo582 (gamba d'appoggio piegata fino in fondo, calf_l −112°). Visto in
+partita vera con un testimone del gesto montato: semi 1/2 e 5/2 «Contrasto pulito», 2/2, 3/1 e 4/1 «Chiusura immediata», tutti allungo582.
+Peggiorato rispetto alla 703 perché dalla 704 la scena difensiva del motore compare più spesso. È un'ipotesi, non verificata a fondo:
+nelle chiavi di allungo582 e nelle smussature non è cambiato niente.
+
+**Correzione** (src/12, `_scegliGesto23` + `_difesa582`): a intervento RIUSCITO dell'eroe, contrasto → contrasto582 in piedi; chiusura e
+raddoppio → chiusura582 (nuovo, di traverso sulla linea, gamba aperta di lato, busto alto); anticipo → anticipo582 (nuovo, passo lungo in
+piedi davanti all'avversario). A intervento FALLITO resta l'allungo (si allunga e non ci arriva). La scivolata resta solo dove la scelta la
+dice. I tre gesti in piedi passano dall'attesa del giro 605, quindi il piede arriva sul pallone (0,17-0,30 u). Rosso `__CPM_NO_G2321`,
+testimone `__CPM_G2321`.
+
+**Misura**: guardiano `npm run gesti-difesa-2321`. Verde: seme 1/2 contrasto582, seme 2/2 chiusura582. Rosso: allungo582 in tutte e due.
+contrasto-1690 verde. allungo-605 rosso sul «pallone basso» di gi31 e gi54 falliti: è già così sulla 706 senza questa modifica (13/15).
+
+## Giro 2322 / PO-2549 — dopo il dribbling perso l'eroe si gira e rincorre
+
+**Sintomo** (collaudo 7.999.706, partita vera seme 5 scena 1 «Finta e cambio di passo» fallita): finita la finta l'eroe restava fermo 2,4 s
+(disappunto, poi fiato con le mani sui fianchi) mentre Okoro gli portava via il pallone: distanza da 2,6 a 13,3 u.
+
+**Causa**: l'inseguimento del battuto (giro 1495) vale solo negli highlight difensivi (`_hold31`). Sul dribbling d'attacco fallito la guida
+dell'eroe lo teneva sul punto, e il disappunto e il fiato sono pose da fermo.
+
+**Correzione** (src/12, guida dell'eroe): su un dribbling fallito, quando un loro ha il pallone (entro 2,5 u) e l'eroe ha finito il gesto,
+l'eroe punta 2,2 u dietro il portatore, al più 9 u dal punto in cui si è fermato. Mentre insegue non monta né il disappunto né il fiato.
+Rosso `__CPM_NO_G2322`, testimone `__CPM_G2322`.
+
+**Misura**: guardiano `npm run insegue-2322`. Verde: strada 9,96 u nella seconda metà dell'esito, pallone a 4,1 u alla fine. Rosso: 0 u e
+14,4 u. fiato-2121 verde, braccio verde di disappunto-1590 verde.
+
+## Giro 2428 / PO-2655 — dopo la conclusione i vicini seguono il pallone
+
+Mandato del 25/12 (realismo e fluidita' dei movimenti, corpi senza palla nel quadro). Censimento su 8 scene di partite vere (film-1700):
+nell'esito, seme 4 scena 3 (punizione parata) aveva 15-21 corpi su 22 immobili per tutto l'esito, seme 3 scena 3 (palo) 7-17, le altre
+1-2 corpi fermi per 1-4 s. Causa misurata: i bersagli di reparto (`_tg`, src/12) leggono il pallone LOGICO (`P.ballX`, fisso per la
+scena), non quello disegnato; col pallone parato o respinto altrove il reparto resta dove la scena lo aveva messo.
+
+Correzione (src/12, blocco 2428 prima del ciclo dei giocatori, ramo generico di `animOne`): nell'esito, a volo finito, se il pallone
+disegnato sta a oltre 6 u dal logico, chi e' entro 18 u ha un compito. Dei due piu' vicini per squadra chi attacca va sul pallone (fermo
+a 2,4 u, 5 se e' nell'area del portiere) o si offre di lato a 6 u; chi difende si mette fra pallone e porta (1,8 e 5 u). Gli altri
+accorciano (attacco) o rientrano verso la loro porta (difesa) di un terzo, max 4 u, col piccolo giro d'attesa del 334. Rampa 0,6 s, spento
+col pallone in rete. Chi ha un canale suo (ricevente, raccoglitore, portatore, reazione 252, portieri, barriera ferma fuori dai 18 u) non
+cambia. Testimone `__CPM_G2428`, rosso `__CPM_NO_G2428`.
+
+Guardiano `npm run vicini-seguono-2428`: quota mediana dei corpi di movimento entro 14 u dal pallone fermi e senza gesto, per fotogramma
+d'esito. Verde 0,17 (seme 4) e 0,13 (seme 3), soglia 0,33; rosso 0,56 e 0,67, soglia 0,45. Gate PASS 00001505; contropiede-2138 e
+rientro-2139 verdi (verde e rosso).
