@@ -2096,6 +2096,7 @@
     "maglia-scene-2451": "node maglia-scene-2451.mjs",
     "parata-rosa-2452": "node parata-rosa-2452.mjs",
     "stemma-righe-2455": "node stemma-righe-2455.mjs && FL=__CPM_NO_G2455 node stemma-righe-2455.mjs",
+    "fascia-2713": "node fascia-2713.mjs && FL=__CPM_NO_G2713 node fascia-2713.mjs",
     "fianco-2454": "node fianco-2454.mjs && FL=__CPM_NO_G2454 node fianco-2454.mjs",
     "calzettoni-2453": "node calzettoni-2453.mjs && FL=__CPM_NO_G2453 node calzettoni-2453.mjs",
     "viso-spogliatoio-2619": "node viso-spogliatoio-2619.mjs",
