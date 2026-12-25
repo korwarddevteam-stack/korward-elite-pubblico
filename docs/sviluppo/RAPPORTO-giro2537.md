@@ -13,3 +13,5 @@
 - `cartoncini-puliti-2472`: il braccio rosso ora spegne anche il 2536; coi colori nuovi le schegge scendevano a 7,7 contro il limite di 8 e il rosso passava. Il verde è a 2,4.
 
 **Controlli.** Verdi: viso-2536 (verde e due rossi), folla-1670, folla-499, leggero-2258, tifo-1730, reazioni-1734 (verde e rosso), cartoncini-puliti-2472, scene-tifo-1737, pullman-tifo-1738, mappa-unica. Budget-1631: di giorno un primo giro fuori di un soffio sul tempo per fotogramma (110 contro 109,2 ms), il secondo dentro; notte non rifatta dopo questo pezzo. Non girati: sentinelle e mappa intera (al treno), telefono vero.
+
+**Tempo per fotogramma** (2536 e 2537 insieme, bracci alternati, banco senza scheda grafica): visuale di gioco 497 ms contro 513, gradinata da vicino 379 contro 394. Nessun rallentamento misurabile.
