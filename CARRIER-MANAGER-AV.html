@@ -73372,8 +73372,16 @@ function scenaVaria(kind,elenco,seme){try{if(!_gVar()||!elenco||!elenco.length)r
 /* tempi (s d'orologio dalla scena pronta). Festa: 0 si balla · 1 il momento · 2 il mister ride · 3 la foto · 4 il nero; «acqua» = l'istante
    del momento (acqua sulla testa, salto, scatto del selfie): la polaroid si scatta 0,45 s dopo */
 const TEMPI_FESTA={gavettone:{gav:2.4,acqua:3.2,mister:6.3,foto:7.7,nero:8.5,fine:9.2},cerchio:{gav:2.2,acqua:3.6,mister:6.6,foto:8.0,nero:8.8,fine:9.5},selfie:{gav:2.2,acqua:4.7,mister:6.6,foto:8.0,nero:8.8,fine:9.5}};
-const TEMPI_CER={mister:3.5,frase:3.8,applauso:6.2,eroe:6.2,alzati:6.2,giro:8.4,stretti:10.6,urlo:11.2,cammina:12.4,uscita:15.2,fine:16.1};
+const TEMPI_CER={mister:3.5,frase:3.8,applauso:6.2,eroe:6.2,alzati:6.2,giro:8.4,stretti:10.6,urlo:11.2,cammina:12.4,uscita:15.5,fine:16.4};
 const TEMPI_CAP={mister:3.5,frase:3.8,cap:6.6,applauso:9.6,eroe:10.6,alzati:10.9,cammina:13.1,uscita:16.7,fine:17.6};
+/* [giro 2350 · PO-2577] il cerchio prima della partita (rosso __CPM_NO_G2350): 1) dopo la camminata verso il cerchio l'ancora dei piedi dell'alzata riportava l'eroe verso la panca (47 cm in un fotogramma, per 0,3 s); 2) dal cerchio alla porta andava dritto, a 10 cm dal centro di un compagno: ora esce largo; 3) la camera della camminata stava alle spalle del mister, che copriva lo schermo: ora guarda dal lato della panca. La stessa camera serve la scena del capitano, che passava davanti all'eroe. */
+const _g2350=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2350);
+/* la via piu' corta (curva con un punto di controllo) da a a b che resta ad almeno `min` dal centro di ogni altro corpo */
+function _via2350(a,b,altri,min){let best=null;const P=(c,t)=>[(1-t)*(1-t)*a.x+2*t*(1-t)*c.x+t*t*b.x,(1-t)*(1-t)*a.z+2*t*(1-t)*c.z+t*t*b.z];
+  const prova=(c,pena)=>{let L=0,d=9,q=null;const T=[0];for(let i=0;i<=40;i++){const p=P(c,i/40);if(q){L+=Math.hypot(p[0]-q[0],p[1]-q[1]);T.push(L);}q=p;for(const o of altri)d=Math.min(d,Math.hypot(p[0]-o.x,p[1]-o.z));}const v=L+pena+(d<min?20*(min-d):0);if(!best||v<best.v)best={v,L,d,c,T};};
+  prova({x:(a.x+b.x)/2,z:(a.z+b.z)/2},0);for(let k=0;k<24;k++)for(const r of [0.8,1.2,1.6,2]){const w=k*Math.PI/12,c={x:a.x+r*Math.sin(w),z:a.z+r*Math.cos(w)};if(c.x>-3&&c.x<3.2&&c.z>-1.7&&c.z<3)prova(c,0);}
+  const B=best;B.a_t=(d)=>{let i=1;while(i<40&&B.T[i]<d)i++;const l=B.T[i]-B.T[i-1];return Math.min(1,Math.max(0,(i-1+(l>1e-6?(d-B.T[i-1])/l:0))/40));};
+  B.dir=(t)=>Math.atan2((1-t)*(B.c.x-a.x)+t*(b.x-B.c.x),(1-t)*(B.c.z-a.z)+t*(b.z-B.c.z));B.punto=(t)=>P(B.c,t);return B;}
 const CERF={x:0,z:-0.85,r:1.0},CERP={x:0.3,z:-0.75,r:1.0},CAPP={x:0.9,z:0.55};/* centro e raggio del cerchio (festa / prima della partita), il capitano in piedi */
 const SELFIE882=[[-0.55,-0.55],[0.55,-0.55],[-1.05,-0.95],[1.05,-0.95],[-0.3,-1.25],[0.4,-1.3]];/* dietro al marcatore che scatta, due file */
 const CAPPRE={derby:["Questa è la partita che la gente aspetta da mesi. Diamogli una notte da ricordare.","Nel derby non ci sono favoriti. C'è chi ne ha più voglia: noi."],
@@ -74573,7 +74581,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const sm879=(x)=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k);};
     /* [giro 1718 · PO-1945] CHI SI ALZA VIENE AVANTI SOPRA I SUOI PIEDI. Misurato: la clip sit-to-stand ha il bacino inchiodato al sedile e tira
        indietro i piedi di 45 cm: l'eroe finiva in piedi dentro la panca e dentro gli scarpini. Il punto medio dei piedi resta quello di chi sta seduto. */
-    const ALZATA17=(u)=>{if(!_g1718()||!u.B||!u.B.foot_l||!u.B.foot_r||!u.cur||u.w858)return;const c=u.cur.getClip().name.replace(/-sopra1026$/,'');u.av.updateMatrixWorld(true);const l=u.B.foot_l.getWorldPosition(_v),x0=l.x,z0=l.z,q=u.B.foot_r.getWorldPosition(_v),x=(x0+q.x)/2,z=(z0+q.z)/2;
+    const ALZATA17=(u)=>{if(!_g1718()||!u.B||!u.B.foot_l||!u.B.foot_r||!u.cur||u.w858||u.via2350)return;const c=u.cur.getClip().name.replace(/-sopra1026$/,'');u.av.updateMatrixWorld(true);const l=u.B.foot_l.getWorldPosition(_v),x0=l.x,z0=l.z,q=u.B.foot_r.getWorldPosition(_v),x=(x0+q.x)/2,z=(z0+q.z)/2;
       if(!alzato||!u.anc17){if(!alzato||c==='sit-to-stand')u.anc17={x,z};return;}if(c!=='sit-to-stand'&&c!=='idle')return;u.av.position.x+=u.anc17.x-x;u.av.position.z+=u.anc17.z-z;};
     const alza858=(u)=>{if(D){/* [giro 879] a testa bassa finche' il capitano non parla, poi lo guardano; tu, se taci, la riabbassi */let k=1-sm879((G.tScena-TT.cap)/0.8);
         if(u===S.eroe&&sceltaRef.current==='taci')k=Math.max(k,sm879((G.tScena-TT.scelta)/0.8));u.k858=k;return;}
@@ -74607,9 +74615,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         ord.forEach((u,i)=>{const q=sl[(i+best)%n];S.cer.push({u,x1:q.x,z1:q.z});});W.membri=n;}
       for(const c of S.cer){const u=c.u,p=u.av.position;
         if(u.alz!=null&&u.cur&&u.cur.getClip().name==='sit-to-stand'){const a=u.cur,du=a.getClip().duration;a.paused=true;a.time=Math.min(du-0.001,0.05+(s-u.alz)*0.85);if(a.time>=du-0.01)suona(u,'idle',{vel:0.8,sfuma:0.4});}
-        if(u===S.eroe&&s>=TT.cammina-0.1){if(!c.nr){c.nr=true;const rd=Math.atan2(PORTA858.x-p.x,PORTA858.z-p.z);u.av.rotation.y=rd-la(0,rd-u.av.rotation.y,1);}continue;}/* da qui lo porta al tunnel la camminata del giro 858 */
+        if(u===S.eroe&&s>=TT.cammina-0.1){if(!c.nr){c.nr=true;const rd=_g2350()?0:Math.atan2(PORTA858.x-p.x,PORTA858.z-p.z);u.av.rotation.y=rd-la(0,rd-u.av.rotation.y,1);}continue;}/* da qui lo porta al tunnel la camminata del giro 858 */
         if(s<TT.giro)continue;
-        if(!c.w){c.w={x0:p.x,z0:p.z,ry0:u.av.rotation.y,L:Math.hypot(c.x1-p.x,c.z1-p.z),ry:Math.atan2(c.x1-p.x,c.z1-p.z),ryC:Math.atan2(CERP.x-c.x1,CERP.z-c.z1),tp:null};if(c.w.L>0.05){u.base=null;suona(u,'walk',{vel:0.3,sfuma:0.3});}}
+        if(!c.w){c.w={x0:p.x,z0:p.z,ry0:u.av.rotation.y,L:Math.hypot(c.x1-p.x,c.z1-p.z),ry:Math.atan2(c.x1-p.x,c.z1-p.z),ryC:Math.atan2(CERP.x-c.x1,CERP.z-c.z1),tp:null};if(_g2350())u.via2350=true;/* da qui la posizione la comanda la camminata: l'ancora dell'alzata non vale piu' */if(c.w.L>0.05){u.base=null;suona(u,'walk',{vel:0.3,sfuma:0.3});}}
         const D2=TT.stretti-TT.giro,k=Math.min(1,Math.max(0,(s-TT.giro)/D2)),e=k*k*(3-2*k);const nx=c.w.x0+(c.x1-c.w.x0)*e,nz=c.w.z0+(c.z1-c.w.z0)*e;
         const tn=performance.now();if(c.w.tp!=null&&tn>c.w.tp+1){const vv=Math.hypot(nx-p.x,nz-p.z)/((tn-c.w.tp)/1000);if(vv>W.vmax)W.vmax=+vv.toFixed(2);}c.w.tp=tn;
         p.x=nx;p.z=nz;const v=c.w.L*6*k*(1-k)/D2;if(u.cur&&u.cur.getClip().name==='walk')u.cur.timeScale=Math.max(0.25,v/(1.83*u.alt/1.8));
@@ -74660,11 +74668,11 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(!D&&s>=TT.alzati&&!alzato&&S.eroe){alzato=true;S.eroe.base=null;suona(S.eroe,'sit-to-stand',{una:true,vel:0.85,t:0.05,sfuma:0.1});}
         if(alzato&&S.eroe&&S.eroe.cur&&S.eroe.cur.getClip().name==='sit-to-stand'){const a=S.eroe.cur,du=a.getClip().duration;a.paused=true;a.time=Math.min(du-0.001,0.05+(s-(D?G.alzaT:TT.alzati))*(D?0.9:0.85));/* sull'orologio della pagina: su un telefono lento l'eroe si alza lo stesso in 2,1 s */if(a.time>=du-0.01)suona(S.eroe,'idle',{vel:0.8,sfuma:0.5,gambe:D?{clip:'idle',t:0}:null});}/* [giro 1026] dopo la sconfitta l'eroe in piedi parla: gambe ferme */
         if(!D&&c858&&S.eroe&&s>=TT.cammina){const u=S.eroe,p=u.av.position;/* [giro 858] la camminata: distanza in funzione dell'orologio (rampa 0,6 s poi passo costante), arriva alla porta a fine scena */
-          if(!u.w858){const dx=PORTA858.x-p.x,dz=PORTA858.z-p.z,L=Math.hypot(dx,dz);u.w858={x0:p.x,z0:p.z,ry0:u.av.rotation.y,L,ux:dx/L,uz:dz/L,ry:Math.atan2(dx,dz),ta:0.6};u.w858.vc=L/((TT.fine-TT.cammina)-u.w858.ta/2);u.base=null;suona(u,'walk',{vel:0.3,sfuma:0.35});
+          if(!u.w858){const dx=PORTA858.x-p.x,dz=PORTA858.z-p.z,L=Math.hypot(dx,dz);u.w858={x0:p.x,z0:p.z,ry0:u.av.rotation.y,L,ux:dx/L,uz:dz/L,ry:Math.atan2(dx,dz),ta:0.6};if(_g2350()&&scP==='cerchio'){const w=u.w858,v=_via2350({x:p.x,z:p.z},PORTA858,uomini.filter(o=>o!==u).map(o=>o.av.position),0.6);w.via=v;w.L=v.L;w.ta=0.8;const r0=v.dir(0);w.ry=r0;w.ry0=r0+Math.atan2(Math.sin(w.ry0-r0),Math.cos(w.ry0-r0));G.via2350={d:+v.d.toFixed(2),L:+v.L.toFixed(2)};}u.w858.vc=u.w858.L/((TT.fine-TT.cammina)-u.w858.ta/2);u.base=null;suona(u,'walk',{vel:0.3,sfuma:0.35});
             G.cammina={x0:+p.x.toFixed(2),z0:+p.z.toFixed(2),L:+L.toFixed(2),d:0,vmax:0,clip:'walk',dPorta:null,kNero:null};}
           const w=u.w858,t=s-TT.cammina,d=Math.min(w.L,t<w.ta?w.vc*t*t/(2*w.ta):w.vc*(t-w.ta/2)),v=d>=w.L?0:(t<w.ta?w.vc*t/w.ta:w.vc);
-          const tn=performance.now();if(w.tp!=null&&tn>w.tp+1){const vv=Math.hypot(w.x0+w.ux*d-p.x,w.z0+w.uz*d-p.z)/((tn-w.tp)/1000);if(vv>G.cammina.vmax)G.cammina.vmax=+vv.toFixed(2);}w.tp=tn;/* velocita' d'orologio (m/s), mai per fotogramma */
-          p.x=w.x0+w.ux*d;p.z=w.z0+w.uz*d;const kr=Math.min(1,t/w.ta);u.av.rotation.y=w.ry0+(w.ry-w.ry0)*(kr*kr*(3-2*kr));
+          const t50=w.via?w.via.a_t(d):0,q50=w.via?w.via.punto(t50):[w.x0+w.ux*d,w.z0+w.uz*d];const tn=performance.now();if(w.tp!=null&&tn>w.tp+1){const vv=Math.hypot(q50[0]-p.x,q50[1]-p.z)/((tn-w.tp)/1000);if(vv>G.cammina.vmax)G.cammina.vmax=+vv.toFixed(2);}w.tp=tn;/* velocita' d'orologio (m/s), mai per fotogramma */
+          p.x=q50[0];p.z=q50[1];if(w.via)w.ry=w.via.dir(t50);const kr=Math.min(1,t/w.ta);u.av.rotation.y=w.ry0+(w.ry-w.ry0)*(kr*kr*(3-2*kr));
           if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=_g1718()?_passoClip1718(u.av,u.cur.getClip()):0;u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));if(G)G.v17=u.v17;}/* il passo segue la velocita' vera: niente piedi che scivolano */
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
@@ -74710,7 +74718,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       else if(b===1&&scP==='capitano'&&S.cap&&G.capOra){if(!G._capCam){G._capCam=true;G._sv=true;}_tp.set(0.2,1.38,-0.95);_tg.set(CAPP.x,1.5,CAPP.z);}/* [Voce nuova] il capitano visto dalla panca */
       else if(b===1){_tp.set(-0.15,1.42,-0.75);_tg.set(-1.6,1.38,0.6);}
       else if(b===2&&scP==='cerchio'){if(s<TT.giro){_tp.set(2.4,1.8,2.5);_tg.set(0.2,1.05,-1.6);}else{const k=sm882((s-TT.giro)/1.6);_tp.set(CERP.x+1.9-1.5*k,1.9+0.65*k,CERP.z+2.6+0.2*k);_tg.set(CERP.x,1.25-0.25*k,CERP.z-0.2*k);}}/* [Voce nuova] il cerchio dall'alto */
-      else if(b>=3&&c858){_tp.set(-0.6,1.7,0.0);{const e=Math.min(1,Math.max(0,(s-TT.cammina-0.5)/1.6)),kp=_g1718()?0.3*e*e*(3-2*e):0.3;/* [giro 1718] allo stacco si vede l'eroe che parte, poi lo sguardo si apre verso la porta: prima per quasi un secondo c'era solo il muro */_tg.set(ex?ex.x*(1-kp)+PORTA858.x*kp:2,1.2,ex?ex.z*(1-kp)+3.58*kp:0);}}/* lo sguardo fra l'eroe e la porta: la porta resta in quadro accanto a lui *//* [giro 858] la camminata vista di tre quarti dal centro della stanza: l'eroe esce verso la porta del tunnel */
+      else if(b>=3&&c858){if(_g2350()&&(scP==='cerchio'||scP==='capitano'))_tp.set(3.35,1.65,-1.35);else _tp.set(-0.6,1.7,0.0);{const e=Math.min(1,Math.max(0,(s-TT.cammina-0.5)/1.6)),kp=_g1718()?0.3*e*e*(3-2*e):0.3;/* [giro 1718] allo stacco si vede l'eroe che parte, poi lo sguardo si apre verso la porta: prima per quasi un secondo c'era solo il muro */_tg.set(ex?ex.x*(1-kp)+PORTA858.x*kp:2,1.2,ex?ex.z*(1-kp)+3.58*kp:0);}}/* lo sguardo fra l'eroe e la porta: la porta resta in quadro accanto a lui *//* [giro 858] la camminata vista di tre quarti dal centro della stanza: l'eroe esce verso la porta del tunnel */
       else{let hy=1.0;if(S.eroe&&S.eroe.B.head){S.eroe.av.updateMatrixWorld(true);hy=S.eroe.B.head.getWorldPosition(_v).y;}_tp.set(0.5,Math.max(1.15,hy-0.05),-0.55);_tg.set(ex?ex.x:0,Math.max(0.9,hy-0.25),-2.2);if(b===4){const k=Math.min(1,(s-TT.uscita));_tp.x+=2.0*k;_tp.z+=1.2*k;}}
       if(F&&scF==='gavettone'&&b===1&&_gVar()&&s>GAV887.giu1){const k=sm882((s-GAV887.giu1)/1.6);_tp.x+=0.5*k;_tp.y+=0.12*k;_tp.z+=1.0*k;}/* [Voce nuova] il gavettone piu' lungo: la camera si allarga sul marcatore bagnato che ride */
       const snap=(fot<3)||(G._bPrec!==b&&b!==4)||!!G._sv;G._sv=false;G._bPrec=b;

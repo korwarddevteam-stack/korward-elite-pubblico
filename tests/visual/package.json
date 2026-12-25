@@ -2096,6 +2096,7 @@
     "partitella-2292": "node partitella-2292.mjs",
     "ritiro-quadro-2227": "node ritiro-quadro-2227.mjs",
     "passo-ritiro-2343": "node passo-ritiro-2343.mjs",
+    "cerchio-2350": "node cerchio-2350.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

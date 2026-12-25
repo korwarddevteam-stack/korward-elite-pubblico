@@ -639,3 +639,11 @@ del femore, tetto 13). Rimessa la sottrazione, il conto veloce resta. Ora 10,8-1
 2348: ogni seduto prendeva la posa in un fotogramma suo e le mani saltavano (fino a 18 cm); fra una fase e l'altra del ritiro lo stacco non passa dal nero, quindi si vedeva. Ora si posano in mezzo secondo (massimo 2 cm a fotogramma).
 Guardiano `riposo-2287`, secondo braccio rosso `__CPM_NO_G2348` + `__CPM_NO_G2349`. `mani-2354` verde (solo braccio verde letto). Foto `riposo-2349-prima-dopo.jpg`.
 Infermeria, ospedale e beneficenza rimisurati: nessuno scatto. Non girati: gate completo, partita-vera.
+
+## Giro 2350 · PO-2577 — il cerchio nello spogliatoio (25/12)
+Le varianti dello spogliatoio (cerchio, capitano, sconfitta, fascia, festa in cerchio, selfie) non erano mai state misurate: la sonda apriva sempre la prima.
+Difetti nel cerchio prima della partita: 1) il protagonista saltava di 47 cm in un fotogramma e tornava dopo 0,3 s (l'ancora dei piedi dell'alzata, `ALZATA17`, valeva ancora dopo la camminata);
+2) uscendo passava a 9 cm dal centro di un compagno; 3) la camera della camminata stava alle spalle del mister, che copriva lo schermo per circa 4 s. Nella scena del capitano il capitano copriva l'eroe nel 29% dei fotogrammi.
+Correzione: `_g2350` (src/16), via larga `_via2350`, camera dal lato della panca, 0,3 s in piu' alla fine del cerchio. Rosso `__CPM_NO_G2350`.
+Guardiano `cerchio-2350`: salto 5,1 cm (rosso 47,2) · compagno piu' vicino 65 cm (9) · corpo davanti alla camera 214 cm (25) · eroe coperto 0% (100; capitano 0% contro 29). Foto cerchio-2350-prima-dopo.jpg.
+Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», «incrocio» e «potenza» del ritiro sono tipi di tiro, non fasi: il loro zero del censimento precedente non vale.
