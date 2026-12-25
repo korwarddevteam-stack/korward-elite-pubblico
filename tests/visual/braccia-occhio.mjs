@@ -4,7 +4,7 @@ secondo occhio: node occhio.mjs <Componente> <nome> '<props>' ; CPM_FOTO, CPM_SE
 import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
 const [comp, nome, pr = '{}'] = process.argv.slice(2), E = process.env, CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
 const P = JSON.parse(pr); if (P.club) P.club = CLUB; if (P.player) P.player = { name: 'Marco Ferrante', nation: 'Italia', avatarId: 3, season: 6, week: 6, age: 24, club: CLUB, beni24: [], jerseyNum: 9, life: { stage: 'genitore', name: 'Giulia', since: { s: 6, w: 1 } }, teammates: [{ name: 'Luca Bassani', position: 'Difensore' }, { name: 'Tiago Moreira', position: 'Centrocampista' }, { name: 'Jonas Keller', position: 'Attaccante' }], ...P.player };
-SCENE[nome] = [comp, P, +(E.CPM_ALTO || 915)];
+if (comp !== '-') SCENE[nome] = [comp, P, +(E.CPM_ALTO || 915)]; /* '-' = scena del censimento zfight-1241 */
 const conta = `const P=window.__P1610;if(!P||!P.s)return;const O=window.__OCC=window.__OCC||{t0:P.t,m:{}};P.nn=(P.nn||0)+1;if(P.nn%3)return;const t=(P.t-O.t0)/1000,V=()=>new THREE.Vector3();P.s.updateMatrixWorld(true);
 const visti=new Set();let n=0;P.s.traverseVisible(o=>{if(!o.isSkinnedMesh)return;const sk=o.skeleton;const b={};for(const x of sk.bones)b[x.name.toLowerCase().replace(/^mixamorig:?/,'')]=x;const id=(sk._b80&&sk._b80.id);const key=b.hand_r||b.righthand;if(!key||visti.has(key))return;visti.add(key);
  const g=(x)=>{const v=V();x.getWorldPosition(v);return v;};const nome=id==null?'n'+n:'c'+id;n++;
