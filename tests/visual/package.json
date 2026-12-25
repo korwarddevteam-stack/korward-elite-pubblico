@@ -1954,6 +1954,7 @@
     "titoli-2456": "node titoli-2456.mjs && node titoli-2456.mjs --rosso",
     "momenti-2457": "node momenti-2457.mjs && node momenti-2457.mjs --rosso",
     "storia-2631": "node storia-2631.mjs && node storia-2631.mjs --rosso",
+    "ritorni-2635": "node ritorni-2635.mjs && node ritorni-2635.mjs --rosso",
     "colloqui-2633": "node colloqui-2633.mjs && node colloqui-2633.mjs --rosso",
     "finale-2458": "node finale-2458.mjs && node finale-2458.mjs --rosso",
     "memoria-2393": "node memoria-2393.mjs && node memoria-2393.mjs --rosso",
