@@ -74,7 +74,7 @@ try {
     await page.click('[data-cpm="tutorial-avanti"]'); await sleep(350);
     if (ultimo) break; g = await guida();
   }
-  ok(visti.length === 8, `schede viste: ${visti.length} (attese 8)`);
+  ok(visti.length === 4, `schede viste: ${visti.length} (attese 4: giro 2255)`);
   ok(visti.every((v, i) => v.passo === String(i)), 'ogni scheda dichiara il suo numero (data-guida922)');
   const fuori = visti.filter(v => v.top < 0 || v.bottom > v.h);
   ok(visti.length > 0 && fuori.length === 0, `ogni scheda sta nello schermo 412x915 (${fuori.length} fuori)`);
