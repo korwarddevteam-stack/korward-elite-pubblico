@@ -685,7 +685,7 @@ function adatta1575(el,minPx){
       const piena=(c)=>{let w=c.scrollWidth;if(getComputedStyle(c).display.indexOf('flex')>=0&&c.children.length){let t=0;const g=parseFloat(getComputedStyle(c).columnGap)||0;for(const d of c.children)t+=d.scrollWidth;w=Math.max(w,t+g*Math.max(0,c.children.length-1));}return w;};
       let sw=el.scrollWidth;if(cs.display.indexOf('flex')>=0&&cs.flexDirection.indexOf('column')<0&&el.children.length){let t=0;const g=parseFloat(cs.columnGap)||0;for(const c of el.children)if(getComputedStyle(c).display!=='none')t+=piena(c);sw=Math.max(sw,t+g*Math.max(0,el.children.length-1));}
       if(!(cw>0)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','attesa');if((el._t1575=(el._t1575||0)+1)<8)setTimeout(fit,350);return;}/* non ancora disegnata: resta com'era e si riprova */
-      if(sw<=cw+1){el.removeAttribute('data-k1575');return;}
+      if(sw<=cw+1){el.removeAttribute('data-k1575');if(!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});}/* [giro 2256 · PO-2483] ci sta: si toglie il nowrap messo per misurare. Prima restava, e se il testo cresceva dopo (testo del telefono ingrandito senza un resize) la voce finiva coi puntini invece di andare a capo */return;}
       const fs=parseFloat(getComputedStyle(el.querySelector('[data-a1575-fs]')||el).fontSize)||14;
       let k=Math.floor(cw/sw*100)/100;
       if(fs*k<(minPx||13)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','a-capo');return;}
@@ -694,7 +694,8 @@ function adatta1575(el,minPx){
     }catch(_f){}};
     fit();
     if(!el._a1575){el._a1575=1;const r=()=>fit();window.addEventListener('resize',r);window.addEventListener('cpm-testo234',()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);});
-      try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}/* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
+      try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}
+      try{if(window.ResizeObserver&&!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el._fs2256=getComputedStyle(el).fontSize;const ro2=new ResizeObserver(()=>{const f=getComputedStyle(el).fontSize;if(f!==el._fs2256){el._fs2256=f;fit();}});ro2.observe(el);}}catch(_e){}/* [giro 2256] il corpo del testo cambia senza che cambi la larghezza (testo del telefono ingrandito): si rifa' la misura *//* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
       try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);}catch(_e){}setTimeout(fit,900);}
   }catch(_e){}
 }
@@ -64862,7 +64863,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           return(<div data-cpm="tuo2080" style={{display:"grid",gridTemplateColumns:"repeat("+_t2080.length+",1fr)",gap:6}}>
             {_t2080.map(s=>(
               <Card key={s.l} style={{padding:"8px 4px",textAlign:"center"}}>
-                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
+                <div style={{fontSize:FS.body,marginBottom:1}}>{s.e}</div><div className="cpm-num" style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:(typeof window!=="undefined"&&window.__CPM_NO_G2257)?1:1.15/* [giro 2257 · PO-2484] a 430 px col testo al 200% il numero alto una riga sola copriva l'etichetta sotto (testo-grande-400) */,whiteSpace:"nowrap"}}>{(typeof s.v==="string"&&/%$/.test(s.v)&&!(typeof window!=="undefined"&&window.__CPM_NO_G1144))?<>{s.v.slice(0,-1)}<span style={{fontSize:"0.6em"}}>%</span></>:s.v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{s.l}</div>
               </Card>
             ))}
           </div>);})()}
@@ -86556,6 +86557,9 @@ const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borde
    resta quello: quando nessun tasto principale e' a vista sopra la barra di navigazione, sopra le strisce compare una barra sottile con
    lo stesso comando (stesso handler, stessa etichetta); sparisce appena il tasto torna sullo schermo. Solo col telefono (con la barra
    laterale non serve), mai sopra una finestra aperta e mai sopra il fondo di una scelta aperta. Testimone window.__CPM_B1939, rosso __CPM_NO_G1939. */
+/* [giro 2256 · PO-2483] difetti del testo grande trovati da testo-grande-400 su 7.999.709: barra Gioca (riga troppo bassa per l'emoji) e
+   strisce in basso (src/01 adatta1575). Rosso __CPM_NO_G2256 = come prima. */
+function _g2256(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2256);}catch(_e){return true;}}
 function BarraGioca1939({cs,onGo}){
   const [vis,setVis]=useState(false);
   const ref=useRef(null),altaRef=useRef(0);
@@ -86592,7 +86596,7 @@ function BarraGioca1939({cs,onGo}){
     <style>{'.cpm-root:has([data-cpm="barra1939"]) .cpm-scroll{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;}'}</style>
     <button data-cpm="gioca1939" onClick={cs.disabled?undefined:onGo} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
       style={{width:"100%",minHeight:44,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"4px 12px",fontFamily:"inherit"}}>
-      <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{cs.label}</span>
+      <span data-tronca263="" title={String(cs.label||"")} style={{...fsTV(FS.body,FW.black),letterSpacing:"0.05em",textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%",...(_g2256()?{lineHeight:1.35}:{})/* [giro 2256 · PO-2483] col testo grande l'emoji ⚡ usciva di 3 px dalla riga ritagliata (testo-grande-400) */}}>{cs.label}</span>
     </button>
   </div>);
 }
