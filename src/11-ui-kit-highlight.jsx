@@ -3492,7 +3492,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      colore del club); nell'arena e nel catino i pannelli restano quelli del club (LED dove l'impianto e' moderno). */
   const _BORGO46=[new THREE.Color(0xd8ccb0),_hC,new THREE.Color(0x2f5a36),new THREE.Color(0x9a4a2a)];
   const _str1086=[];const _scuro74=new THREE.Color(0x15181f);/* [giro 1674] in partita questa fila sta DIETRO quella dei marchi: negli angoli ne spuntavano pezzi granata e rosa senza scritta. Ora e' il retro scuro */
+  /* [giro 2261 / PO-2488] LA FILA VECCHIA IN PARTITA NON SI COSTRUISCE. Dal giro 1674 era il «retro scuro» dei cartelloni dei marchi, ma dietro
+     le porte sta 3 u piu' indietro: dall'alto erano lastre nere staccate, coi buchi in mezzo, e sui lati lunghi ne sporgeva un pezzo oltre l'ultimo
+     cartellone. Il retro vero lo fa src/12 (`_retro2261`), attaccato ai cartelloni. Resta dove i marchi non ci sono (serata, cerimonie).
+     Rosso __CPM_NO_G2261. */
+  const _via2261=_g1674()&&stadCfg.tod1673&&!stadCfg.sponsor&&!(typeof window!=='undefined'&&window.__CPM_NO_G2261);
   const addAd=(ax,az,aw,ah,rotY,idx)=>{
+    if(_via2261)return;
     const col=(_g1674()&&stadCfg.tod1673&&!stadCfg.sponsor)?_scuro74:K46==="borgo"?_BORGO46[idx%4]:idx%3===0?_hC:idx%3===1?hLight:hDark;
     const m=new THREE.Mesh(new THREE.BoxGeometry(aw,ah,0.22),stadCfg&&stadCfg.sponsor?_spMat(col,(idx>>1)%2?"k":"s"):(_led?new THREE.MeshBasicMaterial({color:col}):new THREE.MeshLambertMaterial({color:col})));
     m.position.set(ax,ah/2,az);m.rotation.y=rotY;m.userData.ost245='cartellone-stadio';/* [giro 245] etichetta inerte per il testimone tunnel-245 */scene.add(m);

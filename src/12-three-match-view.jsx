@@ -6364,6 +6364,20 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        a terra apre lo stesso varco (_varco2112 piu' sotto). */
     const _pan2112=!(typeof window!=='undefined'&&(window.__CPM_NO_G2112Q||window.__CPM_NO_STADI246));
     [-37.8,-25.2,-12.6,0,12.6,25.2,37.8].forEach((x,i)=>{const _sotto2112=_pan2112&&(i===2||i===4);if(!(i===((typeof window!=='undefined'&&window.__CPM_NO_G245)?1:3)&&!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)))/* [giro 46 PO-071] varco del tunnel d'ingresso · [giro 245 PO-510] la bocca e' a meta' campo: il varco e' il pannello centrale (x -6,55..6,55), quello a x -25,2 torna */{if(_pan2112&&(i===1||i===5)){const _s=Math.sign(x);_mkAdBoard(_s*26.175,-34.8-i*0.03,0,i,true,11.15);}/* [pezzo 18] il board accanto alla panchina parte dove la panchina finisce (|x| 20,6) */else if(!_sotto2112)_mkAdBoard(x,-34.8-i*0.03,0,i,true,13.1);}_mkAdBoard(x,34.8+i*0.03,Math.PI,i+4,true,13.1);});/* passo 12.6, w 13.1 (overlap 0.5), z-stagger anti-flicker → strip continua */
+    /* [giro 2261 / PO-2488] IL RETRO DEI CARTELLONI: i cartelloni sono fogli senza spessore. Dietro a ognuno: cassa scura, bordo d'alluminio in alto
+       e due piedi a terra. Una mesh per lato (il lato panchine in due meta': la scatola non deve coprire il varco del tunnel). */
+    if(_g1674()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2261)){try{const gr={},B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),/* senza la faccia verso il campo (sta 5 cm dietro la scritta: con la profondita' a 16 bit le si accavallava a strisce) e senza il fondo */C=(w,h,d)=>{const g=B(w,h,d),q=Array.from(g.index.array);g.setIndex([...q.slice(0,18),...q.slice(30)]);return g;},O=new THREE.Object3D(),
+        cC=_adK064==="borgo"||_adK064==="mattoni"?new THREE.Color(0x4a3a2a):new THREE.Color(0x2a2f38),cB=new THREE.Color(0x9aa4b0),
+        mR=new THREE.MeshLambertMaterial({vertexColors:true});
+      _cart222.forEach(m=>{const w=m.geometry.parameters.width,k=Math.round(m.rotation.y*100)+'|'+(Math.abs(m.position.z)>34?Math.sign(m.position.z)+'|'+Math.sign(m.position.x):'');
+        const F=new THREE.Vector3(-m.position.x,0,-m.position.z);Math.abs(m.position.z)>34?F.setX(0):F.setZ(0);F.normalize();
+        const L=(gr[k]=gr[k]||[]),pz=(g,dx,y,ind,c)=>{O.position.copy(m.position).addScaledVector(F,-ind);O.position.y=y;O.rotation.y=m.rotation.y;O.updateMatrix();O.matrix.multiply(new THREE.Matrix4().makeTranslation(dx,0,0));L.push({geo:g,m4:O.matrix.clone(),c});};
+        pz(C(w-0.04,1.64,0.16),0,0.98,0.13,cC);pz(C(w-0.04,0.05,0.18),0,1.825,0.13,cB);[-1,1].forEach(s=>pz(B(0.12,0.1,0.7),s*w*0.3,0.05,0.5,cB));});
+      Object.values(gr).forEach(L=>{const g=_unisci1086(L),n=g.attributes.position.count,col=new Float32Array(n*3);let i=0;
+        L.forEach(p=>{const q=p.geo.index?p.geo.index.count:p.geo.attributes.position.count;for(let j=0;j<q;j++,i++)p.c.toArray(col,i*3);p.geo.dispose();});
+        if(i!==n)throw new Error('retro2261 '+i+'/'+n);
+        g.setAttribute('color',new THREE.BufferAttribute(col,3));const M=new THREE.Mesh(g,mR);M.name='retro2261';M.userData.ost245='cartellone-retro';M.matrixAutoUpdate=false;scene.add(M);});
+    }catch(_e){try{console.warn('retro2261',_e);}catch(_x){}}}
     // [7.119.0 collaudo PO «i cartelloni si vedono su tutti i lati ma senza sponsor»] i board a BORDO CAMPO delle
     //   LINEE LATERALI (tribuna/distinti) sono di TAGLIO rispetto alla camera dietro la porta → leggono come strisce
     //   vuote. Solo la curva di fondo mostra sponsor leggibili. FIX: una fascia LED di sponsor RIALZATA e INCLINATA
