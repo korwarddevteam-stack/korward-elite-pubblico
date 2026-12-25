@@ -295,6 +295,7 @@
     "aereo-fermo-2681": "node aereo-fermo-2681.mjs && CPM_ROSSO=1 node aereo-fermo-2681.mjs",
     "arbitro-2682": "node arbitro-2682.mjs && CPM_ROSSO=1 node arbitro-2682.mjs",
     "fiato-2683": "node fiato-2683.mjs && CPM_ROSSO=1 node fiato-2683.mjs",
+    "scivolata-2684": "node scivolata-2684.mjs && CPM_ROSSO=1 node scivolata-2684.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
