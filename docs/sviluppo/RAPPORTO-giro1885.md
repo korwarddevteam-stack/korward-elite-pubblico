@@ -481,3 +481,21 @@ alla stessa quota perche' `_terra582` non lasci un piede per aria. Vale per ogni
 
 Guardiano `npm run allungo-2431`: bacino del corpo disegnato sopra la radice, punto piu' basso in allungo582 su quota in piedi. Verde 0,76
 (0,748 su 0,983), rosso 0,57 (0,558).
+difesa-582: soglie dell'allungo riscritte sul gesto nuovo (bacino giu' fra 15 e 32 cm, misurato 23,6/27,2), verde; allungo-629 e gesti-difesa-2321 verdi. Gate PASS 00001505.
+
+## Passetti laterali dopo un duello perso (punto 3 del mandato): non riprodotti
+
+Partite vere seme 5 h1 (duello perso, OKORO salta l'eroe) e seme 6 h3, corpi accesi, ogni 2 fotogrammi: gli spostamenti di lato dei corpi
+senza palla sono il 5-7% dei passi, a ~1 u/s (marcatura). Nel seme 6 la corsa laterale sta tutta nella barriera della punizione (thread
+dei piazzati). Dopo il giro 2428 nessuna correzione da fare qui.
+
+## Giro 2432 / PO-2659 — ogni compito ha il suo gesto
+
+Dopo il 2428 i vicini del pallone vanno al loro posto nell'esito, tutti con la stessa corsa: nessun gesto. Ora (src/12, accanto al blocco
+2428, canale per corpo `sr.current._g2432` letto per ultimo nella scelta delle clip) una volta per scena chi si offre di lato chiama palla
+(chiamata582, 1,4 s, a 4-8 u dal pallone) e chi chiude fa il pressing (pressing582, max 1,2 s, mentre arriva da 2,2-8 u). Visto in foto
+(seme 4 h3: il compagno al limite alza il braccio, il difensore chiude curvo verso il pallone). Rosso `__CPM_NO_G2432`.
+
+Guardiano `npm run compiti-2432` (semi 4/3 e 3/3): verde chiamata 21/15 e pressing 16/13 fotogrammi; rosso chiamata 0/0 (il pressing resta
+8 fotogrammi nel seme 3 da un altro canale, per questo il rosso giudica la chiamata).
+Gate PASS 00001505, vicini-seguono-2428 verde e rosso.

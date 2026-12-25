@@ -35790,7 +35790,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             for(let q=0;q<_players.length;q++){const pq=_players[q],sq=AP[q];if(!pq||!pq.mesh||!sq||sq.gk||pq.mesh===hero)continue;
               const o=((sq.team==='away')===(R.def>0))?2:0,dq=Math.hypot(pq.mesh.position.x-bx,pq.mesh.position.z-bz);/* 0-1 attacco, 2-3 difesa */
               if(dq<R.d[o]){R.d[o+1]=R.d[o];R.a[o+1]=R.a[o];R.d[o]=dq;R.a[o]=pq.mesh;}else if(dq<R.d[o+1]){R.d[o+1]=dq;R.a[o+1]=pq.mesh;}}
-            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2428=window.__CPM_G2428||{f:0,k:null});W.f++;W.k=P.hlSitKey;}catch(_e){}}}}
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2428=window.__CPM_G2428||{f:0,k:null});W.f++;W.k=P.hlSitKey;}catch(_e){}}}
+          /* [giro 2432 PO-2659, rosso __CPM_NO_G2432] OGNI COMPITO HA IL SUO GESTO. Dopo il 2428 i vicini vanno al loro posto, ma tutti con
+             la stessa corsa: misurato (partite vere semi 4/3, 3/3, 5/1, banco) nell'esito nessun corpo senza palla faceva un gesto. Qui, una
+             volta per scena: chi si offre di lato (attacco, secondo) arrivato a 4-8 u dal pallone chiama palla (chiamata582, 1,4 s); chi
+             chiude (difesa, primo) mentre arriva da 2,2-8 u fa il pressing (pressing582, al massimo 1,2 s). Canale per corpo (_g2432),
+             letto nella scelta delle clip dopo i canali dei gesti di scena, mai sopra di loro. */
+          {const G=R.g||(R.g={k:null,c:null,ct:0,cf:0,p:null,pt:0,pf:0});if(G.k!==P.hlSitKey){G.k=P.hlSitKey;G.c=G.p=null;G.ct=G.pt=0;G.cf=G.pf=0;}
+            if(R.on&&!(typeof window!=='undefined'&&window.__CPM_NO_G2432)){const _dB=m=>m?Math.hypot(m.position.x-bx,m.position.z-bz):1e9;
+              if(!G.cf&&R.a[1]){const d=_dB(R.a[1]);if(d>4&&d<8){G.c=R.a[1];G.cf=1;G.ct=0;}}
+              if(!G.pf&&R.a[2]){const d=_dB(R.a[2]);if(d>2.2&&d<8){G.p=R.a[2];G.pf=1;G.pt=0;}}}
+            if(G.c){G.ct+=aDt;if(G.ct>1.4||!R.on)G.c=null;}if(G.p){G.pt+=aDt;if(G.pt>1.2||!R.on||Math.hypot(G.p.position.x-bx,G.p.position.z-bz)<1.6)G.p=null;}
+            sr.current._g2432=(G.c||G.p)?G:null;
+            if((G.c||G.p)&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2432=window.__CPM_G2432||{c:0,p:0});if(G.c&&G.ct<=aDt)W.c++;if(G.p&&G.pt<=aDt)W.p++;}catch(_e){}}}}
         const _tgt2428=(mesh,i,X,Z)=>{const R=sr.current._r2428;if(!R||!R.on)return null;const dx=bx-mesh.position.x,dz=bz-mesh.position.z,d=Math.hypot(dx,dz);if(d>18)return null;
           const sq=(P.allPlayers||[])[i]||{},dif=((sq.team==='away')===(R.def>0)),gX=R.def*48.6,gx=gX-bx,gz=-bz,gl=Math.hypot(gx,gz)||1,ux=gx/gl,uz=gz/gl;
           const _gkBox=Math.abs(bx)>41&&Math.abs(bz)<11;let tx,tz,giro=true;
@@ -42747,8 +42759,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              la finestra lo rimonta da capo: bacino da 1,01 a 0,28 e su di nuovo, tre volte. Qui il rialzo si suona UNA volta: visto
              montato e poi spento, la finestra non lo chiede piu'. Rosso __CPM_NO_G1698. */
           {const _V98=sr.current._vit1022;if(_V98&&_V98.mesh===_a.proc&&!(typeof window!=='undefined'&&window.__CPM_NO_G1698)){if(_a._gName==='standUp')_V98.su1698=1;else if(_V98.su1698&&!_V98.fin1698){_V98.fin1698=1;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G1698=(window.__CPM_G1698||0)+1;}}}
-          const _vit1022=sr.current._vit1022,_vw1022=(_vit1022&&_vit1022.mesh===_a.proc&&_vit1022.t>=0&&!_vit1022.fin1698&&_a.gestures)?(_vit1022.t<1.45?'trip':_vit1022.t<2.45?'fallen':_vit1022.t<4.4?'standUp':null):null;
-          const _mateWant=(_vw1022&&_a.gestures[_vw1022])?_vw1022:(_mfx&&_mfx.mesh===_a.proc&&_mfx.t>0&&!(_mfx.s1885&&!(typeof window!=='undefined'&&window.__CPM_NO_G1885)))?_mfx.name:((_a.proc&&_esu577(_a.proc._cel577)&&_a.gestures&&_a.gestures[_a.proc._cel577])?_a.proc._cel577:_brainWant);/* [giro 577] il compagno arrivato accanto al marcatore fa il suo gesto */
+          const _G2432=sr.current._g2432,_cw2432=(_G2432&&_a.gestures&&_ai!==0&&!_a._isGk)?((_G2432.c===_a.proc&&_a.gestures.chiamata)?'chiamata':(_G2432.p===_a.proc&&_a.gestures.pressing)?'pressing':null):null;const _vit1022=sr.current._vit1022,_vw1022=(_vit1022&&_vit1022.mesh===_a.proc&&_vit1022.t>=0&&!_vit1022.fin1698&&_a.gestures)?(_vit1022.t<1.45?'trip':_vit1022.t<2.45?'fallen':_vit1022.t<4.4?'standUp':null):null;
+          const _mateWant=(_vw1022&&_a.gestures[_vw1022])?_vw1022:(_mfx&&_mfx.mesh===_a.proc&&_mfx.t>0&&!(_mfx.s1885&&!(typeof window!=='undefined'&&window.__CPM_NO_G1885)))?_mfx.name:((_a.proc&&_esu577(_a.proc._cel577)&&_a.gestures&&_a.gestures[_a.proc._cel577])?_a.proc._cel577:(_brainWant||_cw2432));/* [giro 2432: _cw2432 per ultimo] [giro 577] il compagno arrivato accanto al marcatore fa il suo gesto */
           if(_mfx&&_mfx.w343&&_mfx.w343.g==null&&_mfx.mesh===_a.proc&&_mfx.t>0)_mfx.w343.g=+(sr.current._clk343||0).toFixed(3);
           /* [giro 415, PO-679 «il compagno ha segnato calciando come se fosse spalla alla porta»] TESTIMONE (solo collaudo): per ogni fotogramma
              del gesto di conclusione del compagno, l'angolo fra il davanti VERO del corpo (perpendicolare alla linea delle spalle e delle anche
