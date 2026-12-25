@@ -5457,7 +5457,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       const _sag225=_g225();
       _cfg={..._cfg,noFolla129:_g192c&&!_sag225,cnt192:_cnt192,soloCasa314:!(typeof window!=='undefined'&&window.__CPM_NO_G314),fari492:!_no492,notte206:!giorno25&&(!_no492||!!_cfg.notte206)};/* [giro 492 · PO-715 «i riflettori si vedono male»] torre moderna con testata a volume e alone di notte (src/11) *//* [giro 314 · PO-601] la serata e' la festa del club: nessun settore ospiti, tutti i settori coi colori di casa e pieni come gli altri (src/11 buildStadium). Rosso __CPM_NO_G314 = la serata della 7.999.200. Guardiano npm run serata-314 */
       const _n0=scene.children.length;const _luci25=()=>{if(!tema25)return;const k=tema25.ora==='day'?.25:tema25.ora==='dusk'?.5:tema25.buio?.10:tema25.id==='droni'?.4:tema25.lv===0?.8:1;if(k!==1)scene.children.slice(_n0).forEach(g=>g.traverse(l=>{if(l.isLight)l.intensity*=k;}));};
-      let _stad=buildStadium(scene,homeHex,awayHex,_cfg);_luci25();
+      _cfg.casa2_2704=awayHex;/* [giro 2704] qui il secondo parametro e' il secondo colore del club */let _stad=buildStadium(scene,homeHex,awayHex,_cfg);_luci25();
       t225.folla=(_stad&&_stad.folla129)||null;t225.modo=t225.folla?'sagome':'dipinti';
       /* la serata moltiplica le luci (LUCE178.presentazione 2,3) e la partita di notte scurisce gli spalti (giro 206, 0,42): senza questo
          fattore la folla esce bruciata (misurato: luminanza degli spalti 0,38-0,46 contro 0,30-0,32 della partita di notte). */
