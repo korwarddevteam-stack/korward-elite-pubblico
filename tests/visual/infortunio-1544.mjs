@@ -11,6 +11,7 @@ const BASE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1540-partita-ch
 const INF = { injured: true, injuryWeeks: 3, originalInjuryWeeks: 4, injuryType: 'Stiramento muscolare', injurySeverity: 'medio', returnPenaltyWeeks: 0, justRecovered: false };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const errori = [];
+/* [giro 2547] spento, il tasto resta nella pagina ma non si vede: il motivo e' la riga «Salto in pausa: prima gioca questa partita ↑» */
 async function caso(patch) {
   const S = { ...BASE, player: { ...BASE.player, ...patch } };
   const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
@@ -21,7 +22,7 @@ async function caso(patch) {
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /Continua/i.test(x.textContent || '')), null, { timeout: 90000 }); await sleep(800);
   await page.evaluate(() => [...document.querySelectorAll('button')].find(x => /Continua/i.test(x.textContent || '')).click());
   let m = null;
-  try { await page.waitForSelector('[data-cpm="salta163-tasto"]', { timeout: 30000 }); await sleep(4000);
+  try { await page.waitForSelector('[data-cpm="salta163-tasto"]', { state: 'attached', timeout: 30000 }); await sleep(4000);
     m = await page.evaluate(() => { const x = document.querySelector('[data-cpm="salta163-tasto"]'); const mo = document.querySelector('[data-cpm="salta163-motivo"]');
       return { spento: !!x.disabled, sotto: (x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 80), motivo: mo ? (mo.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 80) : '' }; });
   } catch (e) {}
@@ -31,7 +32,7 @@ async function caso(patch) {
 const A = await caso(INF), B = await caso({ isSuspended: true }), C = await caso({});
 await b.close(); srv.close();
 console.log(`A infortunato ${JSON.stringify(A)}\nB squalificato ${JSON.stringify(B)}\nC sano ${JSON.stringify(C)}`); if (errori.length) console.log('errori: ' + errori.slice(0, 3).join(' | '));
-const giud = A && B && C, cOk = !!(C && C.spento && /giocala/.test(C.motivo));
+const giud = A && B && C, cOk = !!(C && C.spento && /giocala|prima gioca questa partita/.test(C.motivo));
 const anteprimaOk = giud && !/sett\. 30/.test(A.sotto) && !/sett\. 30/.test(B.sotto);
 const ok = giud && !A.spento && !B.spento && cOk && anteprimaOk && !errori.length;
 console.log(`[${ROSSO ? 'rosso' : 'verde'}] infortunio-1544: ${giud ? (ok ? 'tasto acceso da infortunato e squalificato, spento da sano' : 'difetto') : 'NON GIUDICATO'} → ${ok ? 'VERDE' : 'ROSSO'}`);

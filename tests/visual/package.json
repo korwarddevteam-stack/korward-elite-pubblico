@@ -1973,6 +1973,7 @@
     "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
+    "home-2544": "node home-2544.mjs && node home-2544.mjs --rosso",
     "avanti-1648": "node avanti-1648.mjs && node avanti-1648.mjs --rosso",
     "pop-1647": "node pop-1647.mjs && node pop-1647.mjs --rosso",
     "scelte-1646": "node scelte-1646.mjs && CPM_ROSSO=1 node scelte-1646.mjs",
