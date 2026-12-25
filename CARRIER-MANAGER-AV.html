@@ -30759,11 +30759,25 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              fotogrammi (runner, telefono lento) l'inseguitore tappato (1,7 u a fotogramma) o la colla a un corpo lo tenevano dove l'aveva
              lasciato la scena prima: misurato col browser del runner su cross-origine, in scelta a 52-76 u dal crossatore. Solo in
              attacco, solo nell'introduzione (velo scuro con la domanda), solo oltre 12 u. Testimone __CPM_G1565. */
+          /* [giro 2372] solo collaudo, nei due bracci di velo-nero-2372: a stacco finito il pallone viene portato a 25 u dal suo punto, una volta per scena */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST2372&&P.matchPhase==='hl_intro'&&!P.hlDef&&!ballArcActive){let H=sr.current._pr2372;const n=performance.now();if(!H||H.k!==P.hlSitKey)H=sr.current._pr2372={k:P.hlSitKey,t:n,f:0};
+            if(!H.f&&n-H.t>1500&&n-_CUT471.at>(_CUT471.dur||0)+150){H.f=1;ball.position.x=_btX+(_btX>0?-25:25);ball.position.z=_btZ;window.__CPM_PR2372=(window.__CPM_PR2372|0)+1;}}
+          let _fer72=false;
           {const _q1565=Math.hypot(_btX-ball.position.x,_btZ-ball.position.z);
-           if(_q1565>12&&P.matchPhase==='hl_intro'&&!P.hlDef&&!ballArcActive&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565)){
+           const _H72=sr.current._h2372,_ult72=!!_H72&&_H72.k===P.hlSitKey&&!_H72.d&&P.matchPhase!=='hl_intro';if(_ult72)_H72.d=1;/* la domanda finisce prima del nero (telefono molto lento): si va subito, nel primo fotogramma della scelta il pallone e' gia' al suo posto */
+           if(_q1565>12&&(P.matchPhase==='hl_intro'||(_ult72&&/^hl_(move|choose)$/.test(P.matchPhase||'')))&&!P.hlDef&&!ballArcActive&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565)){
+             /* [giro 2372 PO-2599, rosso __CPM_NO_G2372, guardiano velo-nero-2372] MA SOLO A NERO PIENO. MISURATO (aperture-748, terza scena): il colpo cadeva
+                un fotogramma dopo la fine dello stacco, 25,5 u in vista sotto il velo, che e' solo scuro. Se il nero e' passato se ne chiede uno (due al
+                massimo, il primo puo' essere rifiutato) e si salta li' dentro, come lo scatto di scena del giro 1289; tetto 2,2 s, poi si va comunque; sotto i 6 fotogrammi al
+                secondo (misurati su due) non si aspetta: la domanda finirebbe prima del nero (origine-lenta-1565 rosso 7 su 7); il pallone non resta mai lontano. */
+             let _va72=true;if(!_ult72&&!(typeof window!=='undefined'&&window.__CPM_NO_G2372)){try{const n=performance.now(),fd=Math.min(900,Math.max(16,_raw708*1000)),el=document.querySelector('[data-cut758]'),an=el&&el.getAnimations?el.getAnimations()[0]:null;
+               const dd=an?(+(an.effect&&an.effect.getTiming().duration)||(_CUT471.dur||0)):0,ag=an&&an.currentTime!=null?+an.currentTime:-1;
+               if(!(an&&dd>0&&ag>=0.18*dd&&ag+1.5*fd<=0.52*dd)){let H=sr.current._h2372;if(!H||H.k!==P.hlSitKey)H=sr.current._h2372={k:P.hlSitKey,t0:n,r:0};
+                 H.n=(H.n|0)+1;H.m=Math.min(H.m||1e9,fd);if(n-H.t0<2200&&!(H.n>=2&&H.m>=160)){_va72=false;_fer72=true;if(H.n>=2&&H.r<2&&!(n-H.rq<Math.max(500,5*fd))&&(!an||ag+1.5*fd>0.52*dd)){H.r++;H.rq=n;if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(400,12*fd))));}}}}catch(_e){}}
+             if(_va72){if(_H72)_H72.d=1;
              ball.position.x=_btX;ball.position.z=_btZ;if(sr.current._bj0){sr.current._bj0.src='velo1565';sr.current._bj0.srcs.push('velo1565');}
-             if(typeof window!=='undefined'){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;if(_q1565>W.dmax)W.dmax=+_q1565.toFixed(1);}catch(_e){}}}}
-          const _dx=_btX-ball.position.x,_dz=_btZ-ball.position.z,_dd=Math.hypot(_dx,_dz);sr.current._d1567=_dd;
+             if(typeof window!=='undefined'){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;{const el=document.querySelector('[data-cut758]'),an=el&&el.getAnimations?el.getAnimations()[0]:null,dd=an&&an.effect?+an.effect.getTiming().duration:0,u=an&&dd?(+an.currentTime||0)/dd:-1;(W.u||(W.u=[])).push(+u.toFixed(2));}if(_q1565>W.dmax)W.dmax=+_q1565.toFixed(1);}catch(_e){}}}}}
+          const _kx72=_fer72?0:1,_dx=(_btX-ball.position.x)*_kx72,_dz=(_btZ-ball.position.z)*_kx72,_dd=Math.hypot(_dx,_dz);sr.current._d1567=_dd;/* [giro 2372] mentre aspetta il nero sta fermo, non rotola via sotto il velo */
           /* [7.515.0 R2/4 — ARBITRO LEGGERO INSEGUITORE/COLLA: audit «62 scrittori, vince l'ultimo»] La firma
              F2 ha scoperchiato 605 fotogrammi/3 partite in cui l'inseguitore muoveva la palla e la COLLA della
              conduzione (7.323, r.~12868) la ricollocava DALLO STESSO fotogramma: lavoro buttato e doppio
@@ -44161,6 +44175,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            del semiquadro e questa chiusura lo portava a -1,22, fuori per 0,4 s proprio mentre ricadeva. Tiro da fuori e largo: eroe, pallone e
            porta insieme chiedono un'ottica oltre il tetto (1,4 volte), e la parte che non ci sta si divideva fra i due bordi. Ora chi supera 0,85
            viene riportato li' girando la camera attorno alla verticale: se tutto non ci sta, resta fuori un pezzo di porta, non l'eroe. */
+        /* [giro 2371] solo collaudo, nei due bracci di quadro-1859: la scena di allora oggi tiene l'eroe in quadro da sola, la prova lo porta fuori di lato (semiquadri) */
+        if(_CPM_TEST&&window.__CPM_OST1859&&Z7&&S7._w1703>0.5&&!S7._on1700&&!_og7){camera.quaternion.premultiply(Z7.q.setFromAxisAngle(Z7.c.set(0,1,0),Math.atan(window.__CPM_OST1859*Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75))));camera.updateMatrixWorld(true);}
         if(Z7&&S7._w1703>0.002&&!S7._on1700&&!_og7&&!(typeof window!=='undefined'&&window.__CPM_NO_G1859)){const tH9=Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75),A9=Math.atan((0.93-0.08*Math.min(1,S7._w1703*2))*tH9);/* a peso pieno 0,85: sdraiato il corpo occupa piu' di un punto */
           for(let g=0;g<4;g++){camera.updateMatrixWorld(true);let l9=-9,h9=9,ok9=true;
             for(const y9 of [0.05,1.85]){const v=Z7.v.set(hero.position.x,y9,hero.position.z).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3){ok9=false;break;}const a=Math.atan2(v.x,-v.z);l9=Math.max(l9,a-A9);h9=Math.min(h9,a+A9);}

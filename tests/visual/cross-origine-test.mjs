@@ -18,12 +18,12 @@ for (const C of CASI) {
   await openMatch(page, port, { skipLoadAll: true, name: 'CrossOrig' }); await sleep(3000);
   await page.evaluate(c => { _ORIG26 = { sit: SITUATIONS[c.gi], kind: c.k, at: c.k === 'angolo' ? 'corner' : 'wing', x: c.x, y: c.y, hl: 9999, active: true }; }, C);
   await page.evaluate(g => window.__CPM_FORCE_SIT(g, false), C.gi); await page.evaluate(() => { window.__CPM_FROZEN = false; });
-  const T = []; let res = false;
+  const T = []; let res = false, iR = 1e9;
   for (let i = 0; i < 60; i++) { const s = await page.evaluate(() => { const s = window.__CPM_STATE(); return { ph: window.__CPM_PHASE && window.__CPM_PHASE(), b: [s.ball.x, s.ball.y, +(s.ball.worldY || 0)], t: performance.now() }; }); T.push(s);
-    if (s.ph === 'hl_choose' && !res && T.filter(x => x.ph === 'hl_choose').length >= 6) { res = true; await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }); }
+    if (s.ph === 'hl_choose' && !res && T.filter(x => x.ph === 'hl_choose').length >= 6) { res = true; iR = T.length; await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }); }
     await sleep(100); }
   await page.close();
-  const ch = T.filter(t => t.ph === 'hl_choose'), rs = T.filter(t => t.ph === 'hl_result');
+  const ch = T.filter((t, i) => t.ph === 'hl_choose' && i < iR)/* [giro 2371] solo la lettura: a telefono lento la fase resta «scelta» per qualche campione DOPO la scelta, col cross gia' partito (quota 1,3-1,8, rosso 3 corse su 9) */, rs = T.filter(t => t.ph === 'hl_result');
   if (process.env.CPM_DUMP) console.log(C.k, JSON.stringify(T.map(t => [t.ph && t.ph.slice(3, 6), ...t.b.map(v => +(+v).toFixed(1))])));
   const dCh = ch.length ? Math.max(...ch.map(t => Math.hypot(t.b[0] - C.x, t.b[1] - C.y))) : 99, yCh = ch.length ? Math.max(...ch.map(t => t.b[2])) : 99;
   const picco = rs.length ? Math.max(...rs.slice(0, 22).map(t => t.b[2])) : 0;
