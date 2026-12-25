@@ -334,6 +334,10 @@ let _rs909c=null;
 function riduciScossa909(){if(typeof window!=='undefined'&&window.__CPM_NO_G909)return false;if(_rs909c!==null)return _rs909c;let v=null;try{v=localStorage.getItem('cpm-riduci-scossa');}catch(_e){}
   if(v==='1')_rs909c=true;else if(v==='0')_rs909c=false;else{let s=false;try{s=!!(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_e){}_rs909c=s;}
   return _rs909c;}
+/* [giro 2248 PO-2475] «SENZA FRETTA»: preferenza del DISPOSITIVO (localStorage cpm-senza-fretta, niente SAVE bump). Spenta di default: il ritmo
+   resta quello di sempre (9/12/16 s). Accesa, il tempo per scegliere la giocata negli highlights e' x4 (36/48/64 s): chi legge piano
+   o gioca per la prima volta non perde l'azione. Chi cambia la durata della scelta passa da durataEsitazione221. Rosso window.__CPM_NO_G2248. */
+function senzaFretta2248(){if(typeof window!=='undefined'&&window.__CPM_NO_G2248)return false;try{return localStorage.getItem('cpm-senza-fretta')==='1';}catch(_e){return false;}}
 function impostaScossa909(on){try{localStorage.setItem('cpm-riduci-scossa',on?'1':'0');}catch(_e){}_rs909c=!!on;}
 function dimenticaScossa909(){_rs909c=null;}
 function applicaTesto234(on){const k=on===true?1.3:(on===15?1.15:on===30?1.3:1);for(const n in FS_BASE234)FS[n]=Math.round(FS_BASE234[n]*k);}

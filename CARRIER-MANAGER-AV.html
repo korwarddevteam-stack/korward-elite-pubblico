@@ -708,6 +708,10 @@ let _rs909c=null;
 function riduciScossa909(){if(typeof window!=='undefined'&&window.__CPM_NO_G909)return false;if(_rs909c!==null)return _rs909c;let v=null;try{v=localStorage.getItem('cpm-riduci-scossa');}catch(_e){}
   if(v==='1')_rs909c=true;else if(v==='0')_rs909c=false;else{let s=false;try{s=!!(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_e){}_rs909c=s;}
   return _rs909c;}
+/* [giro 2248 PO-2475] «SENZA FRETTA»: preferenza del DISPOSITIVO (localStorage cpm-senza-fretta, niente SAVE bump). Spenta di default: il ritmo
+   resta quello di sempre (9/12/16 s). Accesa, il tempo per scegliere la giocata negli highlights e' x4 (36/48/64 s): chi legge piano
+   o gioca per la prima volta non perde l'azione. Chi cambia la durata della scelta passa da durataEsitazione221. Rosso window.__CPM_NO_G2248. */
+function senzaFretta2248(){if(typeof window!=='undefined'&&window.__CPM_NO_G2248)return false;try{return localStorage.getItem('cpm-senza-fretta')==='1';}catch(_e){return false;}}
 function impostaScossa909(on){try{localStorage.setItem('cpm-riduci-scossa',on?'1':'0');}catch(_e){}_rs909c=!!on;}
 function dimenticaScossa909(){_rs909c=null;}
 function applicaTesto234(on){const k=on===true?1.3:(on===15?1.15:on===30?1.3:1);for(const n in FS_BASE234)FS[n]=Math.round(FS_BASE234[n]*k);}
@@ -48099,7 +48103,7 @@ function scalaTesto1545(){try{if(_sc1545==null||_sc1545.w!==window.innerWidth){l
   if(!e){e=document.createElement('span');e.id='cpm-sc1545';e.setAttribute('aria-hidden','true');e.style.cssText='position:absolute;left:-9999px;top:0;font-size:20px;line-height:1;visibility:hidden';e.textContent='M';document.body.appendChild(e);}
   _sc1545={w:window.innerWidth,k:(parseFloat(getComputedStyle(e).fontSize)||20)/20};}return _sc1545.k;}catch(_e){return 1;}}
 function testoGrande1545(){if(typeof window==='undefined'||window.__CPM_NO_G1545)return false;try{return (typeof testoGrande234==='function'&&testoGrande234())||scalaTesto1545()>=1.15;}catch(_e){return false;}}
-function durataEsitazione221(dd){return dd>60?16000:dd>35?12000:9000;}
+function durataEsitazione221(dd){return(dd>60?16000:dd>35?12000:9000)*(senzaFretta2248()?4:1);/* [giro 2248] «Senza fretta» in Accessibilita' */}
 function _tocco292(){try{return _pctab292()&&window.innerWidth>=640&&!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches);}catch(_e){return false;}}
 /* [7.662.0 — L2 DELLA LIBRERIA AZIONI SALIENTI: IL COMPOSITORE, DIETRO IL VETRO.
    Direttiva PO 29/08 («libreria ampia, mai ripetitiva») → docs/LIBRERIA-AZIONI-SALIENTI.md +
@@ -99433,6 +99437,7 @@ function Lettura234(){
       </div>
     </div>);
   const[ra,setRa]=useState(()=>{try{return document.documentElement.classList.contains('cpm-riduci234');}catch(_e){return false;}});
+  const[sf,setSf]=useState(()=>{try{return senzaFretta2248();}catch(_e){return false;}});/* [giro 2248] */
   const[rs,setRs]=useState(()=>{try{return riduciScossa909();}catch(_e){return false;}});/* [giro 909 PO-574] */
   const riga=(nome,nota,on,cambia)=>(
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:10}}>
@@ -99446,6 +99451,7 @@ function Lettura234(){
       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
+      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata. Il ritmo normale resta quello di prima.",sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G909)&&<div data-cpm="scossa909">{riga("⚡ Riduci scossa e lampi","In partita: niente scossa dell'inquadratura e niente lampi a schermo. Gli stacchi neri restano.",rs,()=>{const v=!rs;impostaScossa909(v);setRs(v);})}</div>}
     </Card>);
 }
