@@ -17035,6 +17035,7 @@ function bordo1679(scene,seed){
   let h=Math.abs(hashStr("bordo1679_"+(seed||'')))>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
   const Y=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3(),q=new THREE.Quaternion(),M=new THREE.Matrix4(),S=new THREE.Vector3(),v=new THREE.Vector3(),N3=new THREE.Matrix3();
   const SF=new THREE.SphereGeometry(1,6,4),SP=new THREE.SphereGeometry(1,4,2),SM=new THREE.SphereGeometry(1,5,3),BX=new THREE.BoxGeometry(1,1,1);
+  const _g2342=!(typeof window!=='undefined'&&window.__CPM_NO_G2342);
   const lato=(sx,gente)=>{let I=[];let rado=false;
     const P=[],N=[],U=[];const F=new THREE.Matrix4(),T=new THREE.Matrix4();
     const put=(g,m,c)=>{T.multiplyMatrices(F,m);N3.getNormalMatrix(T);const b0=P.length/3,p=g.attributes.position,n=g.attributes.normal,ix=g.index.array;
@@ -17044,12 +17045,34 @@ function bordo1679(scene,seed){
     const cassa=(x,y,z,w,al,p,c,rx)=>put(BX,M.compose(a.set(x,y,z),q.setFromAxisAngle(b.set(1,0,0),rx||0),S.set(w,al,p)),c);
     const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,rado?(r0>0.12?5:3):r0>0.12?7:r0>0.03?4:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
     const testa=(y,z,pe,ca,cap)=>{osso([0,y-0.17,z-0.03],[0,y-0.05,z-0.01],0.05,0.048,pe);palla(0,y,z,0.083,0.113,0.098,pe);
-      palla(0,y+0.028,z-0.02,0.090,0.105,0.098,cap?cap:ca);if(cap)cassa(0,y+0.058,z+0.105,0.13,0.014,0.10,cap,0.12);
+      if(_g2342)palla(0,y+0.043,z-0.034,0.088,0.090,0.092,cap?cap:ca);else palla(0,y+0.028,z-0.02,0.090,0.105,0.098,cap?cap:ca);/* [giro 2342] i capelli scendevano fin sugli occhi */if(cap)cassa(0,y+0.058,z+0.105,0.13,0.014,0.10,cap,0.12);
       for(const s2 of [-1,1])palla(s2*0.084,y-0.012,z-0.004,0.016,0.028,0.018,pe);};
-    const Zp=[];const fai=()=>{for(const e of gente){Zp.push([e.z,I.length]);
+    let nf=0;const Zp=[];const fai=()=>{nf=0;for(const e of gente){Zp.push([e.z,I.length]);
       const al=0.96+R()*0.08,pe=6+((R()*4)|0),ca=10+((R()*3)|0);
       F.compose(new THREE.Vector3(sx*e.x,0,e.z),new THREE.Quaternion().setFromAxisAngle(Y,e.yaw),new THREE.Vector3(al,al,al));
-      if(e.t==='foto'){
+      if(e.t==='foto'&&_g2342){
+        /* [giro 2342 · PO-2569 — rosso __CPM_NO_G2342] nei primi piani del gol i fotografi erano cloni nella stessa posa, col teleobiettivo nero al posto della faccia.
+           Tre pose (scatta · guarda sopra la macchina · piegato in avanti), obiettivo piu' stretto e di lato all'occhio col vetro chiaro, maniche diverse, busto girato ognuno a modo suo */
+        const n=nf++,po=(n+(sx>0?0:1))%3,br=[0,1,13,14][(R()*4)|0],mn=[14,13,1,5,15][(n*2+((R()*2)|0))%5],le=R()<0.4?2:1,cap=R()<0.35?[0,13,15][(R()*3)|0]:0;
+        const ln=po===2?0.13:po===1?-0.02:0.03,gi=(R()-0.5)*0.5,yS=0.90-ln*0.35,zS=0.04+ln,mano=po===1?1:-1;
+        F.multiply(new THREE.Matrix4().makeRotationY(gi));
+        cassa(0,0.36,-0.06,0.36,0.04,0.30,0);for(const s1 of [-1,1])osso([s1*0.15,0,-0.18],[s1*0.13,0.35,0.05],0.014,0.014,5);
+        palla(0,0.47,-0.05,0.17,0.12,0.16,br);
+        osso([0,0.45,-0.05],[0,yS,zS],0.150,0.185,3,0.70);palla(0,yS,zS,0.20,0.075,0.125,3);
+        cassa(0,yS-0.20,zS+0.095-ln*0.4,0.17,0.10,0.012,2,-0.19-ln);cassa(0,yS-0.18,zS-0.185-ln*0.4,0.20,0.13,0.012,2,-0.19-ln);
+        const yT=yS+0.23,zT=zS+0.08;testa(yT,zT,pe,pe>7&&ca===12?10:ca,cap);
+        /* macchina: all'occhio (di lato, mezza faccia si vede) oppure abbassata al petto */
+        const xm=po===1?0.02:0.072*mano,ym=po===1?yS-0.03:yT-0.015,zm=po===1?zS+0.27:zT+0.135,za=zm+0.30,ya=ym-(po===1?0.05:0.012);
+        for(const s2 of [-1,1]){const sp=0.15+R()*0.07,av=0.36+R()*0.10;
+          osso([s2*0.09,0.46,0],[s2*sp,0.47,0.40],0.085,0.062,br);palla(s2*sp,0.47,0.40,0.064,0.064,0.064,br);osso([s2*sp,0.47,0.40],[s2*(sp+0.02),0.08,av],0.060,0.045,br);
+          palla(s2*(sp+0.02),0.045,av+0.06,0.048,0.045,0.13,0);
+          const sa=[s2*0.20,yS-0.01,zS+0.01],ma=s2>0?[xm+0.075,ym-0.02,zm]:[xm-0.02,ym-0.065,zm+0.19],go=s2>0?[0.27,yS-0.20,zS+0.17]:[-0.23,yS-0.19,zS+0.25];
+          palla(sa[0],sa[1],sa[2],0.066,0.066,0.066,mn);osso(sa,go,0.058,0.046,mn);palla(go[0],go[1],go[2],0.047,0.047,0.047,mn);osso(go,ma,0.045,0.032,mn);palla(ma[0],ma[1],ma[2],0.040,0.040,0.044,pe);}
+        cassa(xm,ym,zm,0.105,0.080,0.07,0);cassa(xm,ym+0.052,zm,0.05,0.03,0.055,0);
+        osso([xm,ym-0.005,zm+0.03],[xm,ya,za-0.08],0.034,0.040,le);osso([xm,ya,za-0.08],[xm,ya,za],0.0661*0.72,0.050,0);osso([xm,ya,za-0.004],[xm,ya,za+0.003],0.036,0.036,13);
+        osso([xm,0,za-0.08],[xm,ya-0.04,za-0.14],0.008,0.010,14);
+        if(R()<0.5){const cb=R()<0.5?1:14;cassa(e.b*0.42,0.10,0.02,0.20,0.19,0.32,cb);cassa(e.b*0.42,0.205,0.02,0.13,0.03,0.22,0);}
+      }else if(e.t==='foto'){
         const br=[0,1,13,14][(R()*4)|0],le=R()<0.45?2:0,g=(R()-0.5)*0.05,cap=R()<0.3?[0,13,15][(R()*3)|0]:0;
         cassa(0,0.36,-0.06,0.36,0.04,0.30,0);for(const s1 of [-1,1])osso([s1*0.15,0,-0.18],[s1*0.13,0.35,0.05],0.014,0.014,5);
         palla(0,0.47,-0.05,0.17,0.12,0.16,br);
