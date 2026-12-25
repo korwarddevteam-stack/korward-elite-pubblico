@@ -1470,7 +1470,17 @@ const CLUB_NOMI_453={
   vill:["FC Naranjal","NRJ"],rsoc:["FC Donostiarra","DNS"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
   bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
   sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
-  pau:["FC Béarnais","BEA"],mon:["FC Rocher","ROC"],
+  /* [giro francesi · Antonio 25/12 «Occhio al copyright delle squadre Francesi, alcuni nomi sono identici» · «Non devono essere super trasformati ma
+     facilmente riconoscibili»] I club di Ligue Nationale 1 e 2 col nome IDENTICO a quello del club vero (o al suo esonimo italiano) prendono
+     l'AGGETTIVO della citta' in italiano, come FC Lillese / Rennese / Nantese (gia' nel gioco): niente nome di club vero (Olympique, AS, Stade...).
+     Gli id non cambiano; la migrazione (src/09 _DEF453) porta ogni nome di prima al nome nuovo. Monaco e Pau tolti da NOMI_VERI_464.
+     Rosso window.__CPM_NO_G453 (tabella intera). */
+  mon:["FC Monegasca","MNG"],pau:["FC Pauese","PAU"],
+  marse:["FC Marsigliese","MRS"],lyon:["FC Lionese","LIO"],nice:["FC Nizzarda","NZD"],str:["FC Strasburghese","STR"],mtp:["FC Montpellierese","MPL"],
+  rei:["FC Remense","REM"],len:["FC Lensese","LEN"],bre2:["FC Brestese","BRT"],cle:["FC Clermontese","CLM"],hac:["FC Havrese","HVR"],
+  gre:["FC Grenoblese","GRN"],nic2:["FC Niortese","NRT"],cae:["FC Caenese","CAE"],lav:["FC Lavalese","LVL"],ann:["FC Annecese","ANC"],
+  tro:["FC Troyese","TRY"],ami:["FC Amienese","AMI"],dun:["FC Dunkerquese","DKQ"],gui:["FC Guingampese","GUI"],rod:["FC Rodezese","ROD"],
+  aja2:["FC Aiaccina","AIA"],bas2:["FC Bastiese","BAS"],aux:["FC Auxerrese","AUX"],con2:["FC Concarnese","CON"],val2:["FC Valenciennese","VCN"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -1489,8 +1499,7 @@ if(!_NO_G460)Object.keys(SOPRANNOMI_460).forEach(id=>{_RIT460[id]=CLUB_NOMI_453[
    (parola del proprio club + il suo stadio). Rosso window.__CPM_NO_G464 = stato del giro 460. */
 const _NO_G464=typeof window!=="undefined"&&!!window.__CPM_NO_G464;
 const _g464=(nuovo,prima)=>(_NO_G453||!_NO_G464)?prima:nuovo;
-const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",mon:"Monaco",pau:"FC Pau",
-  farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
+const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
 const _RIT464={};/* id → [nome, sigla] del giro 453 tolti: la migrazione li porta al nome di prima */
 if(!_NO_G464)Object.keys(NOMI_VERI_464).forEach(id=>{_RIT464[id]=CLUB_NOMI_453[id];delete CLUB_NOMI_453[id];});
 const _PRIMA453={};/* id → [nome, sigla] effettivi del 7.999.219 (251 se c'era, altrimenti mkT): la migrazione li porta al nome nuovo */
@@ -1921,7 +1930,7 @@ const LEAGUE_RECORDS={
   },
   "Ligue Nationale":{
     allTimeScorer:{name:"Pierre Delacroix",goals:274,club:_nc251("psg",_g248("FC Parigi Ovest","FC Lumeranza")),era:"1980–2002"},
-    seasonRecord:{name:"Alain Mercier",goals:37,club:"FC Marseille",season:"1972-73"},
+    seasonRecord:{name:"Alain Mercier",goals:37,club:_nc251("marse","FC Marseille"),season:"1972-73"},
     topScorers:[
       {name:"Pierre Delacroix",goals:274},{name:"Jacques Fontaine",goals:238},
       {name:"Alain Mercier",goals:211},{name:"René Dubois",goals:183},{name:"Michel Garnier",goals:152},
@@ -2066,9 +2075,9 @@ const clubFoundedYear=(id)=>((!_NO_G458B&&!_NO_G453&&CLUB_NOMI_453[id])?0:CLUB_F
    Guardiano tests/visual/rigori-296.mjs (statico: tutti i club hanno un nome corto <= 10, unico, diverso dalla sigla). */
 const CLUB_CORTI_296={
   lazio:"Celesti",sam:"Sampierd.",mun:"Rovers",wol:"Wolverh.",cel:"Ría Vigo",ray:"Madrid E.",mgb:"Niederrh.",ber:"Köpenick",psg:"Paris IdF",
-  mtp:"Montpell.",spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
+  spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
-  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",val2:"Valencien.",lev:"Val. Nord",
+  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",str:"Strasburg.",mtp:"Montpell.",cle:"Clermont.",dun:"Dunkerque.",val2:"Valencien.",marse:"Marsigl.",gui:"Guingamp.",brn:"Braunschw.",lev:"Val. Nord",
 };
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
@@ -6927,8 +6936,8 @@ const CLUB_STADIUMS={
   "vill":"Estadio Amarillo","ath":"Estadio Vasco","rsoc":"Estadio Donostiarra","cel":_g248("Estadio de la Ría","Estadio Oriolan"),
   "bay":_g464("Alpenland Arena","München Arena"),"bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Leipzig Arena","b04":"Werkstadt Arena",
   "fra":"Frankfurt Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlin Arena",
-  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lyon Stadium","lille":"Lille Stadium",
-  "mon":"Stade de la Corniche","ren":"Rennes Park","nice":"Riviera Stadium","len":"Lens Stadium",
+  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lionese Stadium","lille":"Lillese Stadium",
+  "mon":"Stade de la Corniche","ren":"Rennese Park","nice":"Riviera Stadium","len":"Lensese Stadium",
   "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdam Stadion","az":"Alkmaar Stadion",/* [6.74.0 QA-P0] */
   "ben":"Estádio Lisboa","por":"Estádio Azul","spo":_g248("Estádio Lisboa Norte","Estádio Rendalto"),
   "gal":"Istanbul Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",
@@ -14430,7 +14439,7 @@ const _CR_ZONE453=["Luton","Middlesbrough","Teesside","Coventry","Swansea","Shef
   "Bristol","Millwall","Bermondsey","Blackburn","Preston","Cardiff","Watford","Hornets","Stoke","Queens Park","Queensway","Hatters","Canaries",
   "Clarets","Baggies","Hammers","Goodison","Foxes","Foxshire","Craven","Griffin","Stamford","Aston","Villa Park","Submarino","Sociedad","Pucela",
   "Sarrià","Manzanares","Munchen","München","Koln","Köln","Salernitana","1919","Leonessa","Antwerp","Farense","Kasimpasa","Kasımpaşa","Monaco",
-  "FC Pau","Emscher 04","Klassiker","Klassieker","Clásico","Classique","Madrileño"];
+  "FC Pau","Marseille","Lyon","Nizza","Strasburgo","Strasbourg","Montpellier","Reims","Lensois","Brest","Clermont","Havre","Grenoble","Niort","Caen","Laval","Annecy","Annecien","Troyes","Amiens","Dunkerque","Guingamp","Rodez","Ajaccio","Bastia","Auxerre","Concarneau","Valenciennes","Emscher 04","Klassiker","Klassieker","Clásico","Classique","Madrileño"];
 /* [giro 460 PO-695, decisione PO 28/11 «I soprannomi vanno bene» · «Tutti i 14», rischio a carico del PO come per le citta' del
    17/11] ECCEZIONE DICHIARATA: la parola del soprannome resta nella lista e si ammette SOLO dentro il nome del proprio club (anche
    Primavera/U19, albo e record che lo citano). Altrove (un altro club, uno stadio, un derby) continua a essere un riferimento.
