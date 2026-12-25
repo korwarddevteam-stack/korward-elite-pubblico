@@ -33169,7 +33169,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  if(_bm){const _cm=_castDif23(null,_bq.qx,_bq.qz,14);if(_cm&&_cm!==_bm){const qc=_prj(_cm);if(qc.d<=_bq.d+3){_bm=_cm;_bq=qc;}}
                    _ix=_bq.qx;_iz=_bq.qz;ballArcTgtX=_ix;ballArcTgtZ=_iz;_im=_bm;sr.current._int10={d:_bq.d,m:_bm};if(typeof window!=='undefined'&&window.__CPM_INT1051!==undefined){try{(window.__CPM_INT1051=window.__CPM_INT1051||[]).push({k:P.hlOutcomeKind||null,u:+_bq.u.toFixed(3),L:+Math.sqrt(_l2).toFixed(1)});}catch(_e){}}/* [giro 1051] testimone del taglio: frazione della linea passatore-ricevente (solo sonde) */}
                }catch(_e10){sr.current._int10=null;}}
-               if(!sr.current._int10)_im=_castDif23(_im,_ix,_iz,14);if(_im){oppActType="opp_tackle";oppActT=0;oppMesh=_im;oppMesh._divePz=_im.position.z;oppDiveDir=_iz>=_im.position.z?1:-1;oppMesh._slideToX=_ix;oppMesh._slideToZ=_iz;_im._src598=["intercetto",P.hlSitKey];sr.current._int640={m:_im,k:P.hlSitKey};/* [giro 640] chi ha intercettato: il pallone restera' suo */}
+               if(!sr.current._int10)_im=_castDif23(_im,_ix,_iz,14);if(_im){const _i2430=_im,_x2430=_ix,_z2430=_iz,_go2430=()=>{oppActType="opp_tackle";oppActT=0;oppMesh=_i2430;oppMesh._divePz=_i2430.position.z;oppDiveDir=_z2430>=_i2430.position.z?1:-1;oppMesh._slideToX=_x2430;oppMesh._slideToZ=_z2430;return null;};
+                 _im._src598=["intercetto",P.hlSitKey];sr.current._int640={m:_im,k:P.hlSitKey};/* [giro 640] chi ha intercettato: il pallone restera' suo */
+                 /* [giro 2430 · PO-2657, rosso __CPM_NO_G2430] L'INTERCETTO PARTE AL PASSAGGIO, NON ALL'ARMO. Visto al banco (misura-1887, gi121
+                    «Triangolo veloce» azione 1 «Dai e vai subito», esito fallito): il difensore scivolava a 11 u dal pallone, che restava fermo ai
+                    piedi dell'eroe ancora ~1,8 s, poi restava a terra ad aspettarlo; lo stesso su gi27. Come il muro e la reazione di reparto (giro
+                    343), la scivolata dell'intercetto si mette in coda e parte nel fotogramma del contatto: il volo e' gia' dosato perche' lui ci
+                    arrivi (7.999.10). Il «murato» addosso al passatore (_blk331) resta all'armo: e' a un passo. */
+                 if(!_blk331&&!(typeof window!=='undefined'&&window.__CPM_NO_G2430))_dif343(P,"intercetto",t,_go2430);else _go2430();}
                passTargetMesh=null;}
              /* [7.341.0 setaccio delle azioni · gi111 «Assist rasoterra in area piccola» FALLITO: l'esito diceva
                 «intercettato» e la palla finiva IN RETE] UN PASSAGGIO NON ENTRA IN PORTA. Dentro l'area piccola il
