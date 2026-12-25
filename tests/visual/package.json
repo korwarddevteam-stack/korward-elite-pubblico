@@ -174,6 +174,7 @@
     "palo-volo-2033": "node palo-volo-2033.mjs",
     "rigore-verso-2035": "node rigore-verso-2035.mjs",
     "portiere-nostro-2036": "node portiere-nostro-2036.mjs",
+    "portiere-fluido-2268": "node portiere-fluido-2268-test.mjs",
     "portiere-223": "node portiere-223.mjs && CPM_ROSSO=1 node portiere-223.mjs",
     "portiere-265": "node portiere-265.mjs",
     "portiere-295": "node portiere-295.mjs",
