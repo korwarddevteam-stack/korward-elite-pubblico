@@ -1439,6 +1439,35 @@ function momento2457(p){try{if(_no2457())return null;const seen=p.impulseSeen||{
 function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(_no2457())return s.slice(0,n);
   let a="";for(const m of s.matchAll(/[.!?»]+(?=\s)/g)){const k=m.index+m[0].length;if(k<=n)a=s.slice(0,k);}
   if(a.length>=Math.min(14,n*0.4))return a;const x=s.slice(0,n-1),i=x.lastIndexOf(" ");return x.slice(0,i>0?i:n-1).replace(/[\s,;:.–—-]+$/,"")+"…";}
+/* ══ [giro 2593 · PO-2820, Antonio 25/12 «I player non devono stufarsi mai di giocare, deve essere una sorpresa continua»] LA REGIA ══
+   MISURATO (misura-2593.mjs, 10 stagioni, club piccolo e grande): i testi non si ripetono quasi mai, le SCENE 3D invece non le governa nessuno:
+   16-17 delle 20-23 scene cadono nelle prime cinque stagioni, dalla sesta resta solo il gala'; la stessa scena dell'infermeria torna 4 volte.
+   Un registro solo per scene ed eventi speciali. Memoria pigra p.regia2593 (un salvataggio vecchio non la ha e va bene):
+     v:{id:{n:volte, a:settimana assoluta, k:[varianti viste, l'ultima in fondo]}} · u: ultima scena · r: ultime scene non obbligate · q: scene rimandate.
+   USO: const d=puo2593(p,id,{ogni,dist,varianti}); if(d.si){ apri(d.variante); setPlayer(p=>({...p,regia2593:segna2593(p,id,d.variante)})); }
+     ogni = settimane prima di rivedere LO STESSO id (38 = una stagione; 0 = sempre) · dist = settimane dall'ultima scena QUALUNQUE (3 per il colore,
+     0 per cio' che conta o risponde a una scelta) · varianti = quante ne esistono: prima quelle mai viste, poi quella vista da piu' tempo.
+   Dentro LiveMatch non si scrive il giocatore: nota2593(id,variante), e la carriera la raccoglie all'uscita. Le scene dopo una scelta passano da
+   apriScena2569 (src/18), che chiede gia' qui. Nessun sorteggio, nessun effetto di gioco. Rosso window.__CPM_NO_G2593. Guardiano npm run regia-2593. */
+function _g2593(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2593);}catch(_e){return true;}}
+const NOTE2593=[];/* le scene viste dentro la partita, in attesa di essere salvate */
+function nota2593(id,vr){try{if(_g2593())NOTE2593.push([id,vr|0]);}catch(_e){}}
+function _scrivi2593(m,a,id,vr,obbligata){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};
+  const K=Object.keys(v);if(K.length>140)K.sort((x,y)=>(v[x].a||0)-(v[y].a||0)).slice(0,K.length-140).forEach(x=>{delete v[x];});
+  return {...m,v,u:a,r:obbligata?(m.r||[]):[...(m.r||[]),a].slice(-6)};}
+function memoria2593(p){let m=(p&&p.regia2593)||{};const a=absW154(p);for(const [id,vr] of NOTE2593)m=_scrivi2593(m,a,id,vr,false);return m;}
+function segna2593(p,id,vr,obbligata){return _g2593()?_scrivi2593((p&&p.regia2593)||{},absW154(p),id,vr,!!obbligata):((p&&p.regia2593)||null);}
+function variante2593(p,id,N,gia){if(!(N>1))return 0;const k=((memoria2593(p).v||{})[id]||{}).k||gia||[],nuove=[];for(let i=0;i<N;i++)if(k.indexOf(i)<0)nuove.push(i);
+  if(nuove.length)return nuove[Math.abs(hashStr(String((p&&p.name)||"x")+"|"+id+"|"+k.length))%nuove.length];
+  let b=0;for(let i=1;i<N;i++)if(k.lastIndexOf(i)<k.lastIndexOf(b))b=i;return b;}
+function puo2593(p,id,o){o=o||{};if(!_g2593())return {si:true,variante:0};try{
+  const m=memoria2593(p),a=absW154(p),x=(m.v||{})[id],vr=variante2593(p,id,o.varianti||1),ogni=o.ogni==null?38:o.ogni,dist=o.dist==null?3:o.dist;
+  if(x&&ogni>0&&a-(x.a||0)<ogni)return {si:false,variante:vr,perche:"vista"};
+  if(m.u!=null&&dist>0&&a-m.u<dist)return {si:false,variante:vr,perche:"vicina"};
+  return {si:true,variante:vr};}catch(_e){return {si:true,variante:0};}}
+/* due scene non obbligate nelle ultime quattro settimane bastano */
+function affollata2593(p){try{if(!_g2593())return false;const a=absW154(p);return (memoria2593(p).r||[]).filter(x=>a-x>=0&&a-x<4).length>=2;}catch(_e){return false;}}
+if(typeof window!=='undefined'){try{window.__CPM_P2593={puo:puo2593,segna:segna2593,nota:nota2593,memoria:memoria2593,variante:variante2593,affollata:affollata2593,NOTE:NOTE2593};}catch(_e){}}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
