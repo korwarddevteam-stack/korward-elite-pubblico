@@ -607,3 +607,12 @@ Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste
 - **Verdi al primo giro qui:** coppa-in-mano-1711, mani-1876, mani-1747, pantaloni-1717, firma-1019, spogliatoio-854.
 - Resta rosso `festa-882` (prova SECCHIO), gia' rosso prima di questi giri.
 - Foto: `ritiro-colore-2344-prima-dopo.jpg` (a sinistra prima).
+
+## Giro 2345 · PO-2572 — il secchio d'acqua cade sulla testa di chi ha segnato
+- **Difetto vero** (rosso nel treno grande: `gavettone-887`, `festa-882` voce SECCHIO). A 30 fotogrammi al secondo di orologio finto arrivavano sulla testa 8-56 gocce su 170: il resto cadeva davanti al viso.
+- **Cause misurate**: (1) il centro della testa si calcolava dalla direzione collo-testa; dal giro 2157 chi aspetta l'acqua usa la clip da fermo, che ha il collo inclinato di 50 gradi e la testa dritta, e la mira finiva 8 cm davanti; (2) appena arriva la prima goccia il giocatore si scuote e la testa si sposta di 10 cm, con il getto ancora in volo (0,6 s); (3) con pochi fotogrammi al secondo l'acqua scendeva al rallentatore (passo massimo 0,05 s).
+- **Correzione** (src/16): `_cranio2345` legge il centro del cranio dai vertici della testa; le gocce ancora in alto correggono piano verso la testa; il volo si calcola a passi brevi. Ora 170 su 170. Rosso `__CPM_NO_G2345` (33%).
+- **Guardiano**: prova «acqua» dentro `gavettone-887` (verde almeno 90%, rosso al massimo 60%).
+- **Controlli riparati**: `polsini-1105` (la fila degli autografi dal giro 2051 finisce prima della misura), `piedi-a-terra-1716` (i giri 1744 e 2049 curano gli stessi difetti: il braccio rosso spegne anche loro).
+- `mister-578`: il verde passa; il rosso non riproduce piu' la frase doppia. E' una scheda della partita, non toccata qui.
+- Foto: `secchio-2345-prima-dopo.jpg` (tre momenti prima, tre dopo).

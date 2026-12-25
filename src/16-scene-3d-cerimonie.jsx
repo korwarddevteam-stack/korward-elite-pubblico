@@ -10384,7 +10384,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           const g9=_g930(),hA=g9?CR930.top:0.06,hp=Math.max(P[3*i+1],hy+(_g931()?P931().ap:g9?0.32:0.22))+0.015*R(800+i)/* [giro 931] lo slancio: l'acqua sale sopra la testa e ricade */,vy=Math.sqrt(2*9.8*Math.max(0,hp-P[3*i+1])),tf=vy/9.8+Math.sqrt(2*Math.max(0.05,hp-(hy+hA))/9.8)/* [giro 930] mirata alla CIMA del cranio (prima: hy+0,06, la base del cranio: il getto entrava nella testa da dietro) */,k=0.96+R(700+i)*0.08;
           const ax=(g9&&Ac.c930x!=null)?Ac.c930x+Ac.u930x*(CR930.top-CR930.c):hx,az=(g9&&Ac.c930x!=null)?Ac.c930z+Ac.u930z*(CR930.top-CR930.c):hz;/* [giro 930] la cima del cranio vera */
           V[3*i]=(ax-P[3*i])/tf*k+(R(750+i)-0.5)*0.06;V[3*i+1]=vy;V[3*i+2]=(az-P[3*i+2])/tf*k+(R(900+i)-0.5)*0.06;
-          const eta=Math.min(0.1,Math.max(0,s-(TT.acqua+0.75*i/Ac.N)));if(eta>0){P[3*i]+=V[3*i]*eta;P[3*i+1]+=V[3*i+1]*eta-4.9*eta*eta;P[3*i+2]+=V[3*i+2]*eta;V[3*i+1]-=9.8*eta;}continue;}
+          const eta=Math.min((typeof window!=='undefined'&&window.__CPM_NO_G2345)?0.1:0.3,Math.max(0,s-(TT.acqua+0.75*i/Ac.N)));if(eta>0){P[3*i]+=V[3*i]*eta;P[3*i+1]+=V[3*i+1]*eta-4.9*eta*eta;P[3*i+2]+=V[3*i+2]*eta;V[3*i+1]-=9.8*eta;}continue;}
         P[3*i]=A.E.x+(R(600+i)-0.5)*0.14;P[3*i+1]=A.E.y;P[3*i+2]=A.E.z+(R(650+i)-0.5)*0.1;
         const hp=Math.max(P[3*i+1],hy+0.22)+0.04*R(800+i),vy=Math.sqrt(2*9.8*Math.max(0,hp-P[3*i+1])),tf=vy/9.8+Math.sqrt(2*Math.max(0.05,hp-(hy+0.06))/9.8),k=0.88+R(700+i)*0.24;/* lo slancio: l'acqua sale un poco e cade sulla testa */
         V[3*i]=(hx-P[3*i])/tf*k+(R(750+i)-0.5)*0.22;V[3*i+1]=vy;V[3*i+2]=(hz-P[3*i+2])/tf*k+(R(900+i)-0.5)*0.22;}Ac.nate=Math.max(Ac.nate,quante);};
@@ -10449,10 +10449,12 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         for(let i=A.nate;i<quante;i++){const P=A.pos,V=A.vel;P[3*i]=_w882b.x+(R(600+i)-0.5)*0.14;P[3*i+1]=_w882b.y;P[3*i+2]=_w882b.z+(R(650+i)-0.5)*0.1;
           const tf=Math.sqrt(2*Math.max(0.12,P[3*i+1]-(hy+0.08))/9.8),k=0.8+R(700+i)*0.45;/* mirata alla testa del marcatore: arriva sopra di lui nel tempo di caduta */
           V[3*i]=(hx-P[3*i])/tf*k+(R(750+i)-0.5)*0.35;V[3*i+1]=-0.3*R(800+i);V[3*i+2]=(hz-P[3*i+2])/tf*k+(R(900+i)-0.5)*0.35;}A.nate=Math.max(A.nate,quante);}}
-      if(A.nate>0){const P=A.pos,V=A.vel,h=Math.min(dt,0.05);let aTerra=0;A.testa=A.testa||new Uint8Array(A.N);const g930c=_g887()&&_g930();if(g930c&&!G.c930)G.c930={n:0,alto:0};let ux=0,uy=1,uz=0;
-        if(g930c&&S.marc&&S.marc.B.neck_01){S.marc.B.neck_01.getWorldPosition(_w882b);ux=hx-_w882b.x;uy=hy-_w882b.y;uz=hz-_w882b.z;const L=Math.hypot(ux,uy,uz);if(L>0.02){ux/=L;uy/=L;uz/=L;}else{ux=0;uy=1;uz=0;}}
+      if(A.nate>0){const P=A.pos,V=A.vel,n45=(typeof window!=='undefined'&&window.__CPM_NO_G2345)?1:Math.max(1,Math.min(8,Math.ceil(dt/0.05))),h=Math.min(dt/n45,0.05);let aTerra=0;/* [giro 2345 · PO-2572] l'acqua cade col tempo della scena anche a pochi fotogrammi al secondo: con un passo solo da 0,05 s, su un telefono lento, restava in aria al rallentatore e la testa si era gia' tolta (un quarto delle gocce a segno). Rosso __CPM_NO_G2345 */A.testa=A.testa||new Uint8Array(A.N);const g930c=_g887()&&_g930();if(g930c&&!G.c930)G.c930={n:0,alto:0};let ux=0,uy=1,uz=0;
+        if(g930c&&S.marc&&S.marc.B.neck_01){S.marc.B.neck_01.getWorldPosition(_w882b);ux=hx-_w882b.x;uy=hy-_w882b.y;uz=hz-_w882b.z;const L=Math.hypot(ux,uy,uz);if(L>0.02){ux/=L;uy/=L;uz/=L;}else{ux=0;uy=1;uz=0;}
+          const cr=_cranio2345(S.marc.av,S.marc.B.head);if(cr){_w882b.copy(cr);S.marc.B.head.localToWorld(_w882b);ux=_w882b.x-hx;uy=_w882b.y-hy;uz=_w882b.z-hz;const l=Math.hypot(ux,uy,uz)||1;ux/=l;uy/=l;uz/=l;}}
         A.c930x=hx+ux*CR930.c;A.c930y=hy+uy*CR930.c;A.c930z=hz+uz*CR930.c;A.u930x=ux;A.u930y=uy;A.u930z=uz;/* [giro 930] il centro del cranio lungo l'asse collo->testa (la testa si incassa e si gira: il cranio non sta sopra l'osso head) */
-        for(let i=0;i<A.nate;i++){if(P[3*i+1]<=0.021){aTerra++;continue;}V[3*i+1]-=9.8*h;P[3*i]+=V[3*i]*h;P[3*i+1]+=V[3*i+1]*h;P[3*i+2]+=V[3*i+2]*h;
+        const k45=g930c&&!(typeof window!=='undefined'&&window.__CPM_NO_G2345)?1-Math.exp(-7*h):0;for(let z45=0;z45<n45;z45++){aTerra=0;for(let i=0;i<A.nate;i++){if(P[3*i+1]<=0.021){aTerra++;continue;}V[3*i+1]-=9.8*h;
+          if(k45&&!A.testa[i]){const d=P[3*i+1]-A.c930y-0.06,vy=V[3*i+1];if(d>0.08){const tf=(vy+Math.sqrt(vy*vy+19.6*d))/9.8;V[3*i]+=(A.c930x+A.u930x*0.05-P[3*i]-V[3*i]*tf)/tf*k45;V[3*i+2]+=(A.c930z+A.u930z*0.05-P[3*i+2]-V[3*i+2]*tf)/tf*k45;}}/* [giro 2345] sotto l'acqua fredda la testa si sposta di 10 cm mentre il getto e' in volo (0,6 s): le gocce ancora in alto correggono piano verso di lei */P[3*i]+=V[3*i]*h;P[3*i+1]+=V[3*i+1]*h;P[3*i+2]+=V[3*i+2]*h;
           const dx=P[3*i]-hx,dy=P[3*i+1]-(hy+0.05),dz=P[3*i+2]-hz;if(g930c){let ex=P[3*i]-A.c930x,ey=P[3*i+1]-A.c930y,ez=P[3*i+2]-A.c930z;if(!A.testa[i]&&ex*ex+ey*ey+ez*ez<CR930.r*CR930.r){A.testa[i]=1;Gv.sullaTesta++;
             if(_g931()){/* [giro 931] con lo slancio la goccia cade da piu' in alto (~3 m/s, 15 cm a passo da 0,05 s, piu' del raggio del cranio): l'urto si cercava DENTRO la testa,
                spesso sotto il centro. Si torna al punto d'ingresso sulla sfera lungo il passo appena fatto (segmento-sfera): lo spruzzo parte dalla superficie, dove si vede. */
@@ -10461,7 +10463,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
             const L=Math.hypot(ex,ez)||1,Lu=Math.hypot(A.u930x,A.u930z),th=6.2832*R(950+i),cx=0.15*ex/L+(Lu>0.05?0.6*A.u930x/Lu:0)+Math.cos(th),cz=0.15*ez/L+(Lu>0.05?0.6*A.u930z/Lu:0)+Math.sin(th),Lc=Math.hypot(cx,cz)||1,v=0.5+0.4*R(960+i);/* lo SPRUZZO sul cranio: fuori dalla sagoma (dentro il corpo le gocce non si vedono) e un poco in su, una corona d'acqua intorno alla testa */V[3*i]=cx/Lc*v;V[3*i+2]=cz/Lc*v;V[3*i+1]=0.2+0.6*R(970+i);
             if(G.c930){if(ex*A.u930x+ey*A.u930y+ez*A.u930z>0.04)G.c930.alto++;G.c930.n++;}}}
           else if(!A.testa[i]&&dx*dx+dy*dy+dz*dz<0.2*0.2){A.testa[i]=1;Gv.sullaTesta++;const L=Math.hypot(dx,dz)||1;V[3*i]=dx/L*0.9;V[3*i+2]=dz/L*0.9;V[3*i+1]*=0.3;}/* sulla testa: scivola via di lato */
-          if(P[3*i+1]<=0.02){P[3*i+1]=0.02;V[3*i]=V[3*i+1]=V[3*i+2]=0;aTerra++;}}
+          if(P[3*i+1]<=0.02){P[3*i+1]=0.02;V[3*i]=V[3*i+1]=V[3*i+2]=0;aTerra++;}}}
         Gv.gocce=A.nate;if(A.geo)A.geo.attributes.position.needsUpdate=true;const r=0.6*Math.min(1,aTerra/(A.N*0.6));Gv.pozza=+r.toFixed(2);A.poz.scale.setScalar(Math.max(0.001,r));}
       if(S.ride882&&S.mister&&S.mister.B.neck_01&&s<TT.foto+0.6){const t=s-TT.mister,b=S.mister.B.neck_01;const ang=-(0.2+0.08*Math.sin(t*17))*sm882((t+0.1)/0.35);/* la testa all'indietro, a scatti: ride */
         const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);b.parent.getWorldQuaternion(_qp882);_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
@@ -14188,6 +14190,12 @@ function _telefono1877(u,W){try{const T=THREE,B=u.o1719||(u.o1719=(()=>{const B=
 const _g2291=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2291);
 const _g2219=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2219);
 function _disfa2219(u){const W=u.ms2219;if(W&&W.sal){for(const [b,q] of W.sal)b.quaternion.copy(q);W.sal=null;}}
+/* [giro 2345 · PO-2572] il centro del cranio nel riferimento dell'osso della testa, letto una volta dai vertici legati alla testa (uno ogni tre). La direzione collo->testa
+   vale solo a busto chinato: con la clip da fermo il collo e' inclinato di 50 gradi e la testa e' dritta, l'acqua veniva mirata 8 cm davanti al viso. */
+function _cranio2345(av,hb){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2345)return null;if(!av||!hb)return null;const U=av.userData;if(U.cranio2345!==undefined)return U.cranio2345;U.cranio2345=null;
+  let n=0;const c=new THREE.Vector3(),v=new THREE.Vector3();av.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;const h=o.skeleton.bones.findIndex(b=>b===hb||b.name==='head');if(h<0)return;const g=o.geometry.attributes,p=g.position,a=g.skinIndex,w=g.skinWeight;if(!p||!a||!w)return;
+    for(let i=0;i<p.count;i+=3){const q=(a.getX(i)===h?w.getX(i):0)+(a.getY(i)===h?w.getY(i):0)+(a.getZ(i)===h?w.getZ(i):0)+(a.getW(i)===h?w.getW(i):0);if(q<0.9)continue;v.fromBufferAttribute(p,i).applyMatrix4(o.bindMatrix).applyMatrix4(o.skeleton.boneInverses[h]);c.add(v);n++;}});
+  if(n>30)U.cranio2345=c.multiplyScalar(1/n);return U.cranio2345;}catch(_e){return null;}}
 function _mani2219(u,sg,y,k){const W=u.ms2219||(u.ms2219={});try{const T=THREE,av=u.av;if(!W.B){W.B={};av.traverse(o=>{if(o.isBone)W.B[o.name]=o;});W.L=[];for(const l of ['l','r'])W.B['upperarm_'+l].traverse(o=>{if(o.isBone)W.L.push(o);});}
   const B=W.B;if(!av.userData.nb1019)av.userData.nb1019=B;W.sal=W.L.map(b=>[b,b.quaternion.clone()]);if(!(k>0.001))return;const V=()=>new T.Vector3();
   av.updateMatrixWorld(true);sg.updateMatrixWorld(true);const qs=sg.getWorldQuaternion(new T.Quaternion()).normalize(),qi=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),sc=sg.scale.x,raggio=0.13+0.04*(y+0.14)/0.28;
