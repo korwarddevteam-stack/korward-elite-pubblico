@@ -84,7 +84,7 @@ const SCENE = {
 };
 /* [giro 2508 · PO-2735] la citta' vera del club: `<scena>@<id del club>`, es. parata@sal, pullman@sal, pullmangiorno@sal, autografi@sal. Nel pullman il club
    e' quello di casa (in trasferta si vede la citta' di chi ospita); i dati del club sono quelli veri del gioco (CLUBS). */
-const CITTA2508 = { parata: 'club', primavera0: 'club', primavera1: 'club', primavera2: 'club', primavera5: 'club', pullman: 'opp', pullmangiorno: 'opp', pullmansera: 'opp', autografi: 'club', impegno: 'club', presentazione0: 'club', presentazione1: 'club', presentazione5: 'club', ritiro: 'club', aereo: 'opp', ufficio: 'club', firma: 'club' };
+const CITTA2508 = { parata: 'club', primavera0: 'club', primavera1: 'club', primavera2: 'club', primavera5: 'club', pullman: 'opp', pullmangiorno: 'opp', pullmansera: 'opp', autografi: 'club', impegno: 'club', scuola: 'club', presentazione0: 'club', presentazione1: 'club', presentazione5: 'club', ritiro: 'club', aereo: 'opp', ufficio: 'club', firma: 'club' };
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE);
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const ris = fs.existsSync(new URL('censimento.json', OUT)) ? JSON.parse(fs.readFileSync(new URL('censimento.json', OUT))) : {};
