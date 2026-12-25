@@ -3991,7 +3991,7 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;const tms=p.teammates||[];if(!tms.length)return null;
     if(p.bondEv&&p.bondEv.s===sn&&(wk-(p.bondEv.w||0))<3)return null;
     const _ks=(p.bondEv&&p.bondEv.s===sn&&p.bondEv.ks)||[];/* [7.32.7 collaudo PO «ripetitivo questo evento!»] ogni EPISODIO esce UNA volta a stagione (la condizione «2+ assist» resta vera per settimane → la cena tornava in loop) */
-    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured);
+    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured&&giocata2488(m));/* [giro 2488] */
     const l3=lg.slice(-3);if(!l3.length)return null;
     const a3=l3.reduce((s,m)=>s+(m.assists||0),0),g3=l3.reduce((s,m)=>s+(m.goals||0),0),w3=l3.filter(m=>m.won).length;
     /* [7.307.0 collaudo PO «Nicolas Amato è il portiere, è più credibile con un altro attaccante o
@@ -4011,7 +4011,7 @@ const getThisWeekMatchday=()=>{
     const ix=tms.indexOf(_tmAny),tm=_tmAny;if(!tm)return null;
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
     if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
-    if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${tm.name} negli spogliatoi.`,db:3,chem:1,mor:3};
+    if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:sostegno2427(lg,tm.name,sn,wk),db:3,chem:1,mor:3};
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
     return null;
@@ -5213,7 +5213,7 @@ const getThisWeekMatchday=()=>{
       if((p.proStatus||"u18")!=="u18"&&true){}else return null;
       const sn=p.season||1,wk=p.week||1,seen=p.arcSeen||{};
       const K=(k)=>k+"_S"+sn;
-      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured&&giocata2488(m));/* [giro 2488] una gara saltata per squalifica o in tribuna non e' «a secco» */
       // — [7.22.0 LA SETTIMANA DELLA FINALE — backlog favola] la vigilia di una FINALE (Coppa Nazionale round 4
       //   o Coppa Europea euroPhase final, dal calendario) e il suo verdetto (dalla fonte AUTORITATIVA
       //   cup.champion/euro.champion — robusta ai rigori su ogni path) sono i capitoli più alti in priorità. —

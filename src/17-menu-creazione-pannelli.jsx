@@ -3017,13 +3017,17 @@ const generateLeagueNews=(player)=>{
   const items=[];
   const lead=sd[0],sec=sd[1];
   const gap=Math.max(0,(lead.pts||0)-(sec.pts||0));
+  /* [giro 2489] in 3 carriere da due stagioni «Miglior attacco» uscì 108 volte, «La difesa più solida» 101, «Momento nero» 92, sempre
+     con la stessa frase: ora tre forme ciascuna dal seme della settimana, e una notizia su di te (marcatori, digiuno) quando c'e' il
+     fatto. Rosso window.__CPM_NO_G2489: le frasi di prima. */
+  const _no2489=typeof window!=="undefined"&&!!window.__CPM_NO_G2489;const _f2489=(k,arr)=>_no2489?arr[0]:arr[Math.abs(hashStr(`${player.season||1}_${wk}_${k}_n2489`))%arr.length];
   items.push({e:"🏆",txt:gap<=2?`Lotta al titolo apertissima: ${nm(sec)} ${gap===0?"a pari punti con":`a ${gap===1?"un punto":gap+" punti"} da`} ${nm(lead)}.`:`${nm(lead)} capolista a quota ${lead.pts||0} punti: +${gap} su ${nm(sec)}.`});
   const bestAtk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
-  if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`});
+  if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:_f2489("atk",[`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`,`Nessuno segna come ${artClub1426(nm(bestAtk),"")}: ${bestAtk.gf} gol in ${quanti1426(bestAtk.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(bestAtk),""))} ha l'attacco più prolifico: ${bestAtk.gf} reti finora.`])});
   const bestDef=[...sd].sort((a,b)=>(a.ga||0)-(b.ga||0))[0];
-  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
+  if(bestDef){const _ga=bestDef.ga||0,_gs=_no2489?`${_ga} gol subiti`:quanti1426(_ga,"gol subito","gol subiti");items.push({e:"🧤",txt:_f2489("def",[`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${_gs} in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`,`Muro ${artClub1426(nm(bestDef),"di")}: solo ${_gs} in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`,`Contro ${artClub1426(nm(bestDef),"")} si segna poco: ${_gs}, la miglior difesa della lega.`])});}
   const last=sd[sd.length-1];
-  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`});
+  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:_f2489("ult",[`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(last),""))} è in fondo alla classifica: ${quanti1426(last.pts||0,"punto","punti")} in ${quanti1426(last.played||0,"giornata","giornate")}.`,`Ultimo posto per ${nm(last)}, fermo a ${quanti1426(last.pts||0,"punto","punti")}.`])});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
     if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
@@ -3032,6 +3036,13 @@ const generateLeagueNews=(player)=>{
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
+  /* [giro 2489] la notizia su di te va per prima quando c'e' il fatto: posto fra i marcatori (2°-5°) o digiuno di almeno 3 gare giocate di campionato */
+  if(!_no2489)try{const S=String(player.name||"").split(" ").slice(-1)[0];const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;let me=null;
+    const ix=sc?sc.findIndex(x=>x&&(x.isPlayer||x.name===player.name)):-1;
+    if(ix>=1&&ix<=4&&(sc[ix].goals||0)>0){const d=(sc[0].goals||0)-(sc[ix].goals||0);me=`${S} è ${["","secondo","terzo","quarto","quinto"][ix]} fra i marcatori con ${quanti1426(sc[ix].goals,"rete","reti")}${d>0?", a "+quanti1426(d,"rete","reti")+" da "+sc[0].name:", a pari con "+sc[0].name}.`;}
+    if(!me){const MH=(player.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.national&&!m.injured&&(typeof giocata2488!=="function"||giocata2488(m)));let z=0;for(let i=MH.length-1;i>=0&&!((MH[i].goals)|0);i--)z++;
+      if(z>=3&&z<MH.length)me=_f2489("dig",[`${S} non segna in campionato da ${z} partite.`,`Digiuno per ${S}: ${z} partite di campionato senza gol.`,`${z} gare a secco in campionato per ${S}: la piazza aspetta il suo gol.`]);}
+    if(me&&S){out.unshift({e:"🗞️",txt:me,k:"eroe2489"});out.length=Math.min(out.length,3);}}catch(_e){}
   /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
   try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
     if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
@@ -3237,7 +3248,7 @@ const MISTER_PRIMAVERA_2244={
   volo:["Stai facendo le cose per bene. Adesso falle anche quando nessuno guarda.","Di sopra mi hanno chiesto il tuo nome. Io ho risposto: «Lasciatemelo ancora un po'».","Bravo. Ma sabato ti conoscono già: dovrai trovare qualcosa di nuovo.","In questo momento ti riesce tutto. È la settimana giusta per provare il piede debole.","Ti do qualche pallone in più da giocare. Usali per far segnare anche gli altri.","Hai il passo giusto. Non correre a guardare la prima squadra: guarda la prossima palla.","Continua così e il problema sarà mio: trovarti avversari alla tua altezza."],
   crisi:["Le ultime non sono andate. Succede a tutti quelli che poi ce la fanno.","Ripartiamo dal controllo e dal passaggio. Le cose semplici non tradiscono mai.","Hai la testa piena. Questa settimana ti chiedo una cosa sola: divertiti con la palla.","Dopo l'allenamento ti fermi con me dieci minuti. Guardiamo due azioni, senza processi.","Non ti giudico per tre partite. Ti giudico per come ti alleni dopo tre partite così.","Stai cercando la giocata difficile per farti perdonare. Fai quella giusta e basta.","Un ragazzo che sbaglia va bene. Uno che si nasconde no: voglio vederti chiedere palla."],
   norma:["Settimana piena: tecnica martedì, partitella giovedì. Arriva dieci minuti prima.","I compiti prima, il campo dopo. Su questo con me non si tratta.","Lavoriamo su come ti smarchi: la palla arriva a chi si fa trovare.","Questa settimana ti voglio sentire in campo. Parlare è già giocare.","Cura i primi due tocchi. A questa età fanno tutta la differenza.","Chi sta attento alla lavagna corre la metà. Io la spiego una volta sola.","Niente di speciale in programma: allenarsi bene è già la cosa speciale.","Oggi si gioca a due tocchi. Chi pensa prima di ricevere si diverte, gli altri rincorrono.","I palloni li riporta dentro chi arriva ultimo. Vale anche per chi segna.","Ho messo un'ora di palle inattive. Noiosa, sì. Poi sabato mi ringraziate.","Prova una cosa nuova in allenamento, ogni giorno. In partita porti solo quelle che riescono.","Guarda come si muove chi gioca nel tuo ruolo, qui e di sopra. Poi fallo a modo tuo.","I genitori fuori dal cancello, le scuse fuori dallo spogliatoio. Dentro si lavora.","Chi gioca bene si nota. Chi corre per un compagno si ricorda."]};
-const MISTER_PRO_472={kaput:["Sei a pezzi. Riposo assoluto — non si allena in queste condizioni.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],
+const MISTER_PRO_472={kaput:["Sei a pezzi. Riposo assoluto: in queste condizioni non ci si allena.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],
   stanco:["Stai spingendo troppo. Lavoro leggero e poi recupero.","Gestiamo il carico: metà campo e piscina, la brillantezza va protetta.","Regime ridotto in settimana: mi servi fresco alla prossima.","Un po' di stanchezza si vede. Alleggeriamo, senza esagerare.","Meglio prevenire: settimana calibrata, niente strappi inutili.","Ti tengo a scartamento ridotto. Alla domenica devi arrivare pimpante.","Occhio ai carichi: la condizione è un tesoro, non la buttiamo via ora."],
   volo:["Stai volando — intensifico il lavoro tecnico per sfruttare il momento.","Il momento è d'oro: aggiungo rifinitura e palle inattive, cavalchiamolo.","Chi è in fiducia deve toccare più palloni: settimana ad alta intensità tecnica.","Sei in fiducia e si vede: lavoriamo sulle giocate che ti stanno riuscendo.","Non cambio nulla di quello che funziona, ci metto solo un po' di brillantezza in più.","Quando uno è così, va assecondato: più libertà negli esercizi offensivi.","Continua a fare quello che fai. Io aggiungo solo qualche schema per te."],
   crisi:["Dobbiamo migliorare. Doppio lavoro tecnico e fisico.","Ripartiamo dalle basi: possesso, movimenti, letture. Testa bassa.","Settimana di lavoro sporco: video, campo e ancora video. Ti rimetto in carreggiata.","Analisi degli errori e poi campo: voglio vederti reagire con i fatti.","Ti serve fiducia: lavoriamo su cose semplici che ti riescano bene.","Rivediamo insieme le ultime gare. Poi si suda per correggere.","Niente panico: torniamo all'essenziale e da lì risaliamo, passo dopo passo."],
@@ -4478,6 +4489,22 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2488] «tre partite a secco» contava anche le gare non giocate: squalificato (misurato: «Terza partita di fila a secco» con
+   l'ultima saltata per squalifica), fuori in tribuna, svincolato. Giocata = come per i post (importante853): voto presente, senza
+   squalifica ne' svincolo. Rosso window.__CPM_NO_G2488: conta tutte come prima. */
+function giocata2488(m){if(typeof window!=="undefined"&&window.__CPM_NO_G2488)return true;return !!(m&&m.rating!=null&&!m.squalificato&&!m.svincolato);}
+if(typeof window!=="undefined")window.giocata2488=giocata2488;
+/* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
+   stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
+   dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */
+function sostegno2427(lg,nome,sn,wk){const vec=`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`;
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G2427)return vec;
+    let z=0;for(let i=(lg||[]).length-1;i>=0&&!((lg[i]&&lg[i].goals)||0);i--)z++;if(z<3)return vec;
+    const F=[`Da ${z} partite non segni e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`,
+      `${nome} ti aspetta all'uscita dagli spogliatoi: «Sei a secco da ${z} partite, e allora? Non cancellano niente. Continua ad attaccare la porta, il resto viene da sé.»`,
+      `Dopo l'allenamento ${nome} resta a tirare con te: «Lo so, sono ${z} partite. Smetti di contarle e torna a divertirti.»`];
+    return F[Math.abs(((sn||1)*31+(wk||1))|0)%F.length];}catch(e){return vec;}}
+if(typeof window!=="undefined")window.sostegno2427=sostegno2427;
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_gNaz1783(n);/* [giro 1783] anche qui l'Italia vuole l'apostrofo */if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
