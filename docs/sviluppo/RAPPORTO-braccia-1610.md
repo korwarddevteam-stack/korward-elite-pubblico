@@ -632,3 +632,10 @@ Non girati: gate completo, partita-vera.
 ## Giro 2347 · PO-2574 — Autografi: la dedica, poi la firma
 Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora scrive la dedica, alza gli occhi verso il tifoso e comincia la firma sulla riga sotto.
 Nella scena (4,6 s) la seconda riga si vede solo cominciare. Guardiano `autografi-1719`: cartoncino cancellato 0 volte nel verde, 1 nel rosso `__CPM_NO_G2347`.
+
+## Giri 2348 e 2349 · PO-2575 e PO-2576 — Ritiro, riposo: le mani sulle cosce
+2349: regressione della 7.999.708. Il conto veloce della coscia (giro 2354) non sottraeva più `giu1884`, i 3,5 cm del telo rado dei corpi lontani: le mani galleggiavano sopra le cosce (14,3-16,4 cm dall'asse
+del femore, tetto 13). Rimessa la sottrazione, il conto veloce resta. Ora 10,8-12,9 cm.
+2348: ogni seduto prendeva la posa in un fotogramma suo e le mani saltavano (fino a 18 cm); fra una fase e l'altra del ritiro lo stacco non passa dal nero, quindi si vedeva. Ora si posano in mezzo secondo (massimo 2 cm a fotogramma).
+Guardiano `riposo-2287`, secondo braccio rosso `__CPM_NO_G2348` + `__CPM_NO_G2349`. `mani-2354` verde (solo braccio verde letto). Foto `riposo-2349-prima-dopo.jpg`.
+Infermeria, ospedale e beneficenza rimisurati: nessuno scatto. Non girati: gate completo, partita-vera.

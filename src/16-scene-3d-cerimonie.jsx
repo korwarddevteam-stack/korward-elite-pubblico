@@ -9106,7 +9106,10 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
               /* a coppie: per 3-5 s uno verso l'altro, poi il campo; ognuno col suo ritardo */
               const cp=c.i>>1,P=6.5+R(8700+cp)*3,f=((t+R(8710+cp)*P-(c.i%2)*0.45)%P+P)%P,m=f<P*0.62?C87[c.i%6]*(0.62+R(8720+c.i)*0.18):(R(8730+c.i+Math.floor(t/P))-0.5)*0.5;c.v+=((m-c.y)*9-c.v*5.2)*Math.min(dt,0.05);c.y+=c.v*Math.min(dt,0.05);U87.set(0,1,0);
               if(!d[1])gira(c.B.spine_03,U87,c.y*0.12);/* chi ha le mani sulle cosce non gira il busto: le porterebbe via dalla gamba */gira(c.B.neck_01,U87,c.y*0.35);gira(c.B.head,U87,c.y*0.53);av.userData.posa2287={giro:+c.y.toFixed(3)};}};
-          sc.fine=()=>{let n=0;for(const c of os){if(c.i>pronti)break;const av=c.u.av;if(c.i===pronti&&n++===0)pronti++;_gambale2012(av,1);if(D87[c.i%6][1])_maniSu1884(av,1);}};}
+          sc.fine=()=>{let n=0;for(const c of os){if(c.i>pronti)break;const av=c.u.av;if(c.i===pronti&&n++===0)pronti++;_gambale2012(av,1);if(D87[c.i%6][1]){
+              /* [giro 2348 · PO-2575] LE MANI SI POSANO SULLE COSCE. Ogni seduto prende la posa in un fotogramma suo (il conto costa): le mani ci arrivavano di colpo, fino a 16 cm, a camera
+                 ferma, perche' fra una fase e l'altra del ritiro lo stacco non passa dal nero. Ora ci scendono in mezzo secondo. Rosso __CPM_NO_G2348. */
+              const g48=!(typeof window!=='undefined'&&window.__CPM_NO_G2348);c.w48=c.w48==null?(g48?0.04:1):Math.min(1,c.w48+Math.max(0,Math.min(0.05,el-(c.e48==null?el:c.e48)))/0.5);c.e48=el;_maniSu1884(av,c.w48);}}};}
         const cam5=[altri[5],altri[6]].filter(Boolean);cam5.forEach((u,i)=>{u._s=i*7;cl518(u,'walk',{t:R(6100+i),vel:0.8,sfuma:0});});
         fermo(altri[7],21.9,15.2,verso(21.9,15.2,22.6,16.0));fermo(gk,22.6,16.0,verso(22.6,16.0,21.9,15.2));
         fermo(altri[8],20.8,25.2,-0.6,_g701()?'idle':'look-over-shoulder',{vel:0.4});fermo(sf,27.7,20.2,-Math.PI/2);fermo(mi,22.2,27.4,verso(22.2,27.4,25.4,20));
@@ -14103,7 +14106,7 @@ function _coscia2354(V){const c=0.05,K=new Map();for(let i=0;i<V.length;i+=3){co
   const F=new Map();for(const [q,a] of K){const o=[];for(let i=0;i<a.length;i+=3)o.push(i);o.sort((i,j)=>a[j+1]-a[i+1]);const A=new Float64Array(a.length);o.forEach((i,k)=>{A[k*3]=a[i];A[k*3+1]=a[i+1];A[k*3+2]=a[i+2];});F.set(q,A);}/* in ogni cella dall'alto in basso: il valore non supera la quota del vertice, quindi sotto il migliore gia' trovato ci si ferma */
   return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++){const kx=Math.floor((x+a*c)/c)*100000;for(let b=-1;b<=1;b++){const A=F.get(kx+Math.floor((z+b*c)/c));if(!A)continue;
     for(let j=0;j<A.length;j+=3){if(A[j+1]<y)break;const dx=A[j]-x,dz=A[j+2]-z;if(dx*dx+dz*dz>=0.0025000001)continue;const d=Math.hypot(dx,dz);if(d<0.05)y=Math.max(y,A[j+1]-(d>0.03?(d-0.03)*1.5:0));}}}return y;};}
-function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);if(_g2354())return _coscia2354(V);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
+function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);if(_g2354()){const q=_coscia2354(V);return (typeof window!=='undefined'&&window.__CPM_NO_G2349)?q:(x,z)=>q(x,z)-(av.userData.giu1884||0);}/* [giro 2349 · PO-2576] il conto veloce aveva perso giu1884: al riposo del ritiro le mani galleggiavano 3,5 cm sopra le cosce. Rosso __CPM_NO_G2349 */for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
   /* [giro 2287] giu1884: quanto il telo rado del corpo lontano sta sopra la coscia (la piega fra due vertici) */return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y-(av.userData.giu1884||0);};}
 function _maniGiu1884(av){const S=av.userData.m1884;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
 /* w: 0 = la clip, 1 = le mani sulle cosce */
