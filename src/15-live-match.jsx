@@ -2289,6 +2289,18 @@ function Sovra1987({d}){const fermo=riduciScossa909();const t=d.team||{};const c
       </div>
     </div>
   </div>);}
+/* [giro 2356 · PO-2583] I NOMI DEI VENTIDUE DELLA PROSSIMA PARTITA, FUORI DALLA PARTITA. La stessa ricetta delle rose in campo di LiveMatch
+   (homeRoster/awayRoster: rosa del club senza infortunati e coi cognomi ceduti all'avversario, il rivale nell'undici del suo club) e lo
+   stesso staff della panchina, nell'ordine dei ventidue (casa poi ospiti), con l'eroe in testa. Serve alla carriera per far cuocere le teste
+   gia' nella Home (preparaTeste502 con {casa:true}, src/16). Solo club (campionato e coppa): la Nazionale ha un'altra rosa. Un nome
+   sbagliato costa una cottura in piu', mai un volto sbagliato (la partita chiede comunque i suoi). Guardiano casa-2356 (stessi nomi). */
+function nomiPartita2356(player,opp,isHome){try{if(!player||!opp||typeof generateTeamRoster!=='function')return null;const s=player.season||1,own=player.club||opp;
+  const mio=((typeof rosaInCampo914==='function')?rosaInCampo914(generateTeamRoster(own,s),player):generateTeamRoster(own,s)).slice(0,11);mio[10]={name:player.name};
+  let lo=generateTeamRoster(opp,s);try{if(typeof contro368==='function')lo=contro368(lo,(generateTeamRoster(own,s)||[]).concat([{name:player.name||""}]),opp,s);}catch(_e){}
+  lo=lo.slice(0,11);const rv=player.rival;if(rv&&rv.name&&((rv.club&&rv.club.id)===opp.id||(rv.club&&rv.club.n)===opp.n))lo[10]={...lo[10],name:rv.name};
+  const L=[player.name].concat((isHome!==false?mio.concat(lo):lo.concat(mio)).map(r=>String((r&&r.name)||"").trim()));
+  try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G553)&&typeof staff553==='function'){const st=staff553((misterInPartita(player,"career")||{}).name||'mister',chiaveOspiti553(opp));if(st)['casaM','ospM','casaV','ospV'].forEach(k=>{if(st[k]&&st[k].fg)L.push(st[k].fg);});}}catch(_e){}
+  return L;}catch(_e){return null;}}
 function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   // Dynamic HL count — based on match conditions, NOT random
