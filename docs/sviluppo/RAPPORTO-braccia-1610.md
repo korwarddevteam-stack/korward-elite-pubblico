@@ -616,3 +616,6 @@ Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste
 - **Controlli riparati**: `polsini-1105` (la fila degli autografi dal giro 2051 finisce prima della misura), `piedi-a-terra-1716` (i giri 1744 e 2049 curano gli stessi difetti: il braccio rosso spegne anche loro).
 - `mister-578`: il verde passa; il rosso non riproduce piu' la frase doppia. E' una scheda della partita, non toccata qui.
 - Foto: `secchio-2345-prima-dopo.jpg` (tre momenti prima, tre dopo).
+- `capelli-1029` riparato: dal giro 1521 i corpi nascono uno alla volta e le mappe non si moltiplicano piu' da sole; il braccio rosso spegne anche quello (rosso 9 mappe, verde 3).
+- `vesti-1522` (ritiro): immagini identiche fra i bracci, ma il fermo piu' lungo ora e' il primo disegno della scena (programmi della scheda grafica, 2-3,7 s sul banco senza scheda), uguale nei due bracci. Provata e SCARTATA la nascita della squadra un corpo alla volta: il fermo di 1,1-1,3 s si spezza, ma la scena e' pronta 3 s dopo e il fermo maggiore resta. Voce per le prestazioni.
+- Corpi aggiornati (mani dei giri 2113 e 2182): riguardati da vicino autografi, ospedale, scuola, beneficenza, firma, ufficio, panchina: nessun difetto.
