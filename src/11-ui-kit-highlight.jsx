@@ -2913,8 +2913,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     if(_fenceT!=="none"){// inglese: niente recinzione, tribune a filo campo
       const _fH=_fenceT==="high"?2.6:_fenceT==="plexi"?1.1:0.9;// sudamericano alta · moderna plexi · legacy/metal
       const _fM=_fenceT==="plexi"?new THREE.MeshLambertMaterial({color:0xbfd8e8,transparent:true,opacity:0.35}):new THREE.MeshLambertMaterial({color:_fenceT==="high"?0x3a3f46:0x2a6038});
-      const fence=new THREE.Mesh(new THREE.BoxGeometry(standW,_fH,0.3),_fM);
-      fence.position.set(0,_fH/2,-(standD/2+0.15));g.add(fence);
+      /* [giro 2352 PO-2579] la recinzione della Tribuna Ovest attraversava il corridoio del tunnel: nell'ingresso in campo i ventidue ci passavano attraverso, con le gambe tagliate. Si apre sulla bocca, come il basamento (giro 411). Rosso __CPM_NO_G2352. */
+      const _a2352=opts.varco411&&!(typeof window!=='undefined'&&window.__CPM_NO_G2352)?opts.varco411.w/2:0;
+      (_a2352?[-1,1].map(sd=>[standW/2-_a2352,sd*(standW/2+_a2352)/2]):[[standW,0]]).forEach(([w,xc])=>{const fence=new THREE.Mesh(new THREE.BoxGeometry(w,_fH,0.3),_fM);
+        fence.position.set(xc,_fH/2,-(standD/2+0.15));fence.userData.recinto2352=1;g.add(fence);});
     }
     // LOD1 — prime file 3D: busti instanziati appena dietro la balaustra (seedati, deterministici)
     let front=null;
