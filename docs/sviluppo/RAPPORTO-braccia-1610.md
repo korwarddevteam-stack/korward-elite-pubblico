@@ -444,3 +444,69 @@ Foto: `spalle-2019-prima-dopo.jpg`.
 - `panchina-293`: piedi 0,039 (prima 0,151, rosso sulla base) e bacino 0,078 in regola; fallisce solo il pavimento dei fotogrammi (2,54 contro 3), uguale nel braccio di prima: e' la macchina software.
 - Verdi anche ritiro-489 e mani-cosce-1884.
 - Non girati qui: tunnel-245 (oltre 15 minuti), catena completa, partita-vera, validate-situations.
+
+## Giro 2149 / PO-2376: i bambini dell'ingresso in campo
+
+Ingresso vero, corpi accesi. Prima: collo del bambino in avanti di 45-57 gradi, caviglie a 32-54 cm, pelle e capelli bianchi e grigi (il colore del materiale, gia' sRGB, veniva schiarito dal disegno). Ora: collo a 14 gradi, caviglie a 14 cm, colori convertiti una volta (`_bimboGiu2149`, `_bimboSu2149`, `_bimboColore2149` in src/12). Rosso `__CPM_NO_G2149`.
+
+## Giro 2150 / PO-2377: mano nella mano, davvero
+
+Il codice diceva «mano nella mano», ma le mani stavano a 48 cm in cammino e 54 in fila. Ora le due braccia si cercano prima del disegno (2-3 cm fra le dita, in cammino e in fila) e le ossa del calciatore si rimettono subito dopo (`_filaSu2150`, `_mano2150`): cosi' le regole del passo ritrovano il corpo come l'avevano lasciato (rimetterle piu' tardi accumulava la rotazione delle cosce: gambe a calcio). Arrivati in fila i calciatori si voltano verso la camera come i bambini (prima restavano di profilo, 83 gradi di scarto), caviglie da 48 a 27 cm, collo da 31 a 16 gradi. Rosso `__CPM_NO_G2150`.
+
+Guardiano unico `ingresso-2149` (meno di due minuti, verde e rosso). Foto `ingresso-2149-prima-dopo.jpg`.
+
+Controlli dei giri 2149-2150: verdi ingresso-2149, bimbo-1109 (braccio verde; la mano destra e' fuori dallo scarto di posa perche' tiene quella del calciatore), bambini-294, ingresso-camminata-245, fila-206, fila-227, walkout-fermi-197, ingresso-1439, mappa-unica, test:logic. Oltre 9 minuti sul banco, quindi non giudicati qui: ingresso-206, ingresso-285, bambini-124. Non girati: catena intera, partita-vera, validate-situations.
+
+## Giro 2151 / PO-2378: l'indice al cielo non passa piu' sulla fronte
+
+Clip `rohr-pointing-up-cheering` (parata, gavettone, festa, autografi): due volte in 3,7 s l'avambraccio copriva la fronte (mano a 14 cm di lato dal centro della testa). Il braccio resta ora nella parte buona della stessa clip (mano sempre a 29 cm o piu' di lato, scatto massimo 5 cm in 1/12 s, anche alla ripartenza) e medio, anulare e mignolo sono chiusi. `_indice2151` in src/11, rosso `__CPM_NO_G2151`, guardiano `indice-2151` (mezzo minuto). Foto `indice-2151-prima-dopo.jpg`.
+
+## Giro 2152 / PO-2379: i vestiti dei tifosi
+
+Agli autografi: (F) la fascia di maglione e felpa si strappava a punta sulla cucitura in mezzo al petto, perche' la mappa del busto era mediata su 5 texel a cavallo dei due teli: ora si usa la mappa esatta; (M) maglioni, felpe e giubbotti avevano sulle maniche la riga della tuta: tolta; (C) fra le cosce la stoffa prendeva la luce piena del davanti (17 contro 10 delle cosce accanto) e si leggeva una toppa chiara dal bordo strappato: ora e' in ombra (5-13 contro 9-10), per chiunque abbia tuta o pantaloni lunghi. Rosso `__CPM_NO_G2152`, guardiano `vesti-2152` (un minuto). `orlo-2049` giudica le pieghe con l'ombra nuova spenta. Foto `vesti-2152-prima-dopo.jpg`.
+
+## Giro 2153 / PO-2380: puntini chiari sulle maniche della tuta
+
+`tuta-2091` era diventato rosso con le maniche lunghe del giro 2014: l'orlo della manica corta, sotto il tubo, e' una scheggia vista di taglio; la sfumatura dei bordi del motivo cresceva con l'inclinazione e le dava mezza riga bianca (puntini 175,166,167 su 68,4,18). Ora la sfumatura ha un tetto di otto volte il lato corto dell'impronta del punto, solo nel motivo della tuta. Rosso `__CPM_NO_G2153` dentro `tuta-2091` (salto dei bordi 0 mm, senza 0,277).
+
+Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' stati corretti dal giro 2050 (PO-2277, altro thread). Resta la sua correzione; del 2152 resta solo il guardiano `vesti-2152`, col rosso `__CPM_NO_G2050`.
+
+## Giro 2154 / PO-2381: il pugno al cielo spinge davvero
+
+`parata-838` era rosso dal giro 2021: tre compagni sul pullman con le mani ferme (0,023 contro la soglia 0,05), perche' la spinta era di 7 cm. Ora 18 cm sulla stessa strada, salita piu' svelta della discesa (`_CORSA2154` in src/11): 0,068. Rosso `__CPM_NO_G2154`. Guardiani `parata-838` e `pugno-2021`.
+
+## Giro 2155 · PO-2382 — Parata: ognuno con la sua pelle e il suo volto
+- Visto: sul pullman scoperto tutti con la pelle quasi bianca (249,234,216) e la stessa testa.
+- Causa misurata: `ParataBus3D` era l'unica scena coi corpi a non aspettare l'elenco delle figurine. Aperta su una pagina appena ricaricata, `figurina240` non trovava nessuno: 0 corpi su 17 con figurina e tinta. Se le figurine sono gia' in memoria il difetto non c'e'.
+- Correzione: `voltiPronti225(4000)` nell'attesa dei corpi (src/16). Rosso `__CPM_NO_G2155`.
+- Misura: 17 su 17 con figurina e tinta, 17 volti diversi; differenza viso-avambracci da 8-15 a 1-4 (eroe 15 a 4).
+- Provato e scartato: tagliare il riflesso sulla pelle (differenza 7 invece di 3).
+- Guardiano `npm run parata-figurine-2155` (verde + rosso). `viso-braccia-1879` ora ha l'eroe con la figurina e l'opzione DSF.
+- Foto: `docs/sviluppo/parata-figurine-2155-prima-dopo.jpg`.
+
+## Giro 2156 · PO-2383 — Infermeria e fisioterapia: seduto sul lettino sul serio
+- Visto: dalla camera si guardava dentro i gambali, fra le gambe il pantaloncino pendeva come un sacco, le mani stavano sopra le cosce senza toccarle.
+- Causa misurata: la posa viene da chi si alza da una panca bassa, con le ginocchia 9 cm sopra le anche (pendenza 0,20-0,22); la correzione del pantaloncino da seduti (giro 2012) e le mani sulle cosce (1884) erano collegate solo a spogliatoio e panchina.
+- Correzione (src/16): `_cosceGiu2156` distende le cosce sul lettino tenendo il verso degli stinchi, poi `_gambale2012` e `_maniSu1884` sulla posa ferma. Rosso `__CPM_NO_G2156`.
+- Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
+- Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
+- Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.
+
+## Giro 2218 · PO-2445 — Festa col selfie: in piedi diritti, telefono in mano
+- Visto: chi scattava stava piegato all'indietro con le braccia larghe e il telefono appoggiato al polso.
+- Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
+- Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
+- Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
+
+## Giro 2219 · PO-2446 — Festa: le mani di chi rovescia il secchio stanno sul secchio
+- Segnalazione del thread ambienti (braccio corto, polso piegato agli autografi e in festa). Misurate le braccia in 14 scene: ossa sempre della stessa lunghezza, nessun polso visibile oltre 60 gradi. Il difetto vero era il compagno col secchio: mano sinistra storta davanti alla parete senza toccarla, dita della destra dentro il secchio quando si rovescia.
+- Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
+- Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
+- Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
