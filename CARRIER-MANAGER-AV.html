@@ -22316,7 +22316,7 @@ function _gambe1031(root,dx,dz){try{if(!root)return 0;const T=THREE;const W=_wg1
   return k;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1031=String(_e&&_e.message||_e);}catch(_e2){}return 0;}}
 function _disG1031(root){try{if(!root||!root.userData)return;{const B0=root.userData.g1031l,P=B0&&B0.P;if(P){const u=P.userData;if(u.p1031o){if(P.position.equals(u.p1031o))P.position.copy(u.p1031i);u.p1031o=null;}}}for(const K of ['g1031l','g1031r']){const B=root.userData[K];if(!B)continue;for(const b of [B.H,B.F,B.U]){const u=b.userData;if(u.q1031go){if(b.quaternion.equals(u.q1031go))b.quaternion.copy(u.q1031gi);u.q1031go=null;}}}}catch(_e){}}
 /* A abbraccia B: rA/rB radici disegnate, w peso, t tempo di scena (pacche) */
-function _abbraccio1025(rA,rB,w,t,ry,basso){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
+function _abbraccio1025(rA,rB,w,t,ry,basso,mix){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
   const b=PB.pe.getWorldPosition(new T.Vector3());const n=new T.Vector3(Math.sin(ry),0,Math.cos(ry));/* dove guarda A (la schiena di B sta oltre il suo petto lungo questa retta) */
   const dx=new T.Vector3(-n.z,0,n.x);/* destra di A: guardando +x la destra e' +z */
   const pat=(t>7.35&&t<8.05)?0.035*Math.max(0,Math.sin((t-7.35)/0.35*Math.PI*2)):0;
@@ -22332,7 +22332,14 @@ function _abbraccio1025(rA,rB,w,t,ry,basso){try{const T=THREE,PB=_ossa1025(rB);i
   let pR=_n31,pL=_n31;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1580)){tR.copy(b).addScaledVector(n,0.10).addScaledVector(dx,0.13);tR.y+=0.05+pat;tL.copy(b).addScaledVector(n,0.09).addScaledVector(dx,-0.15);tL.y-=0.10;
     pR=new T.Vector3(0,1,0).addScaledVector(dx,0.7);pL=new T.Vector3(0,-0.6,0).addScaledVector(dx,-1);}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
-  let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
+  let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}
+  /* [giro 2376 PO-2603, rosso __CPM_NO_G2376, guardiano abbraccio-2376] NEL CORO IL BRACCIO ENTRA NELL'ABBRACCIO SENZA SCATTO. MISURATO (partita vera seme 605
+     scena 3, compagno a 8 u dalla camera): omero destro 115 gradi in un fotogramma al primo fotogramma dell'abbraccio e 129 all'ultimo. Il peso del coro
+     (_w2112) sale in rampa, ma qui spostava solo il BERSAGLIO della mano: il gomito andava subito dal lato imposto (sopra la spalla dell'altro, giro 1580)
+     anche col bersaglio quasi sulla mano della clip. Col coro (mix) l'IK si risolve a bersaglio pieno e omero e avambraccio si mescolano per rotazione
+     dalla posa della clip a quella dell'IK col peso: a peso piccolo il braccio e' quello della clip. Lo scambio di maglia resta com'era. */
+  if(mix&&!(typeof window!=='undefined'&&window.__CPM_NO_G2376)){const mx=(B,tg,p)=>{if(!_ik1025(B,tg,1,p))return false;const s=Math.max(0,Math.min(1,w)),e=s*s*(3-2*s);for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;if(!u.q1025o)u.q1025o=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(u.q1025o,e);u.q1025o.copy(b.quaternion);}B.U.updateMatrixWorld(true);return true;};if(mx(BR,tR,pR))k++;if(mx(BL,tL,pL))k++;return k;}
+  if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
 /* [giro 1582 · PO-1809] «festeggiamenti alla vittoria di una coppa» (Antonio 23/12, con la foto: braccia che si contorcono). MISURATO nella
    premiazione vera (sonda coppa-strip-1582 + ossa dei corpi visibili): applauso577 non chiudeva MAI le mani (distanza minima fra le mani 0,63
    larghezze di spalle, circa 20 cm) e a fine clip si fermava a mani aperte all'altezza della gola coi gomiti in fuori (0,79 larghezze): i
@@ -43396,8 +43403,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              cioe' dove parte il suo braccio alzato: avambraccio dentro il suo braccio (60-91% dei fotogrammi). Ora, quanto piu' le sue mani salgono dal petto
              alla testa, tanto piu' le mani di chi abbraccia scendono (fino a 0,45 u la destra, 0,36 u la sinistra): la vita, sotto le sue braccia. */
           let _bs1279=0,_yh1279=0,_yt1279=9;try{const PB=_rh&&_ossa1025(_rh);if(PB){const _yh=Math.max(PB.hl.getWorldPosition(new THREE.Vector3()).y,PB.hr.getWorldPosition(new THREE.Vector3()).y),_yt=PB.te.getWorldPosition(new THREE.Vector3()).y,_yp=PB.pe.getWorldPosition(new THREE.Vector3()).y;_yh1279=_yh;_yt1279=_yt;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1279))_bs1279=0.45*clamp((_yh-_yp)/Math.max(0.05,_yt-_yp),0,1);}}catch(_e1279){}
+          /* [giro 2376] l'esultanza si chiude di colpo (celebT torna a -1) anche col peso dell'abbraccio ancora a 0,6: negli ultimi 0,4 s il braccio torna alla clip */
+          const _pl2376=P.celebPlan||sr.current._celPlan393,_fd2376=(!(typeof window!=='undefined'&&window.__CPM_NO_G2376)&&_pl2376&&_pl2376.dur>0)?clamp((_pl2376.dur-celebT)/0.4,0,1):1;
           sr.current._coro637.run.forEach(m=>{if(!m)return;if(_on2112&&celebT>=0&&m._slot2112!=null){const _qx=m.position.x-hero.position.x,_qz=m.position.z-hero.position.z,_ql=Math.hypot(_qx,_qz);if(_ql<0.44&&_ql>1e-4){m.position.x=hero.position.x+_qx/_ql*0.44;m.position.z=hero.position.z+_qz/_ql*0.44;{const a0=(glbAvatars||[]).find(x=>x&&x.proc===m);if(a0&&a0.root){a0.root.position.x=m.position.x;a0.root.position.z=m.position.z;}}}}/* mai dentro il marcatore, anche se e' lui a muoversi */const a=(glbAvatars||[]).find(x=>x&&x.proc===m),r=a&&(a.visualRoot||a.root);if(!r)return;
-            if(m._ik2112){_dis1025(r);m._ik2112=0;}const w=(celebT>=0&&_on2112)?(m._w2112||0):0;if(w>0.02&&_rh&&r.visible!==false){m._ik2112=_abbraccio1025(r,_rh,Math.min(1,w),0,m.rotation.y,_bs1279)||0;if(m._ik2112)_n2112++;}});
+            if(m._ik2112){_dis1025(r);m._ik2112=0;}const w=(celebT>=0&&_on2112)?(m._w2112||0):0;if(w>0.02&&_rh&&r.visible!==false){m._ik2112=_abbraccio1025(r,_rh,Math.min(1,w)*_fd2376,0,m.rotation.y,_bs1279,true)||0;if(m._ik2112)_n2112++;}});
           if(celebT>=0&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G1279&&_rh){try{const W=window.__CPM_G1279,T=THREE,V=()=>new T.Vector3();
             const sg=[];for(const l of ['l','r']){const B=_braccio1025(_rh,l);if(B){const a=B.U.getWorldPosition(V()),b=B.F.getWorldPosition(V()),c=B.H.getWorldPosition(V());sg.push([a,b],[b,c]);}}
             const dseg=(p,a,b)=>{const ab=b.clone().sub(a),t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/Math.max(1e-6,ab.lengthSq())));return p.distanceTo(a.clone().addScaledVector(ab,t));};
@@ -44465,6 +44474,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            fra l'eroe (anche nel suo gesto di reazione, «miss») e un corpo senza gesto in corso la distanza minima e' 1,0 u (il pallone non e' entro 1,2 u da nessuno dei due): cede
            l'altro, come sempre. Nei duelli e nei gesti resta 0,62. */
         const _calm1569=!(typeof window!=='undefined'&&window.__CPM_NO_G1569)&&P.matchPhase==='hl_result'&&!ballArcActive&&!tlOn&&!!hero&&!!ball;
+        /* [giro 2376] chi viene ad abbracciare il marcatore (coro e compagni del gol normale), fino a fine scena: vedi la distanza minima qui sotto (seme 605 scena 3) */
+        const _ab2376=(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2376)return null;const S=sr.current;if(celebT>=0&&S._coro637&&S._coro637.run)S._ab2376={k:P.hlSitKey,run:S._coro637.run};return(S._ab2376&&S._ab2376.k===P.hlSitKey)?S._ab2376.run:null;})();/* resta fino a fine scena: a festa finita la distanza di 1,0 u li spingeva via in un fotogramma */
         for(let it=0;it<3;it++){let mv=0;
           for(let i=0;i<_L96.length;i++)for(let j=i+1;j<_L96.length;j++){const A=_L96[i],B=_L96[j];let dx=B._sx96-A._sx96,dz=B._sz96-A._sz96,d=Math.hypot(dx,dz);
             /* [giro 1411 PO-1638, rosso __CPM_NO_G1411] EROE E PORTIERE NON FINISCONO UNO DENTRO L'ALTRO. MISURATO (gi0 1 contro 1,
@@ -44472,7 +44483,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
                coi due corpi compenetrati per tutta la presa. Nell'esito, col portiere gia' nel suo gesto (o il pallone in volo), fra eroe e portiere la distanza minima e' 1,15 u e a cedere e' l'EROE, perche' il portiere sta prendendo il pallone. */
             const _gk11=_on1411&&((A.proc===hero&&B.proc===awayGkMesh)||(B.proc===hero&&A.proc===awayGkMesh));
             const _c69=!_gk11&&_calm1569&&(A.proc===hero?!B._gName:(B.proc===hero&&!A._gName))&&Math.hypot(ball.position.x-A._sx96,ball.position.z-A._sz96)>1.2&&Math.hypot(ball.position.x-B._sx96,ball.position.z-B._sz96)>1.2;
-            const _M11=_gk11?1.15:(_c69?1.0:_MIN96);
+            let _M11=_gk11?1.15:(_c69?1.0:_MIN96);
+            /* [giro 2376] per chi abbraccia il marcatore la distanza minima dall'eroe cambia a 1,2 u/s invece che in un fotogramma: fra 1,0 (senza gesto) e 0,62 (col gesto) il corpo saltava di 0,38 u all'inizio e alla fine dell'abbraccio */
+            if(_ab2376&&!_gk11&&(A.proc===hero||B.proc===hero)){const o=A.proc===hero?B:A;if(_ab2376.indexOf(o.proc)>=0){if(o._mk2376!==P.hlSitKey||o._mm2376==null){o._mk2376=P.hlSitKey;o._mm2376=_M11;}else if(it===0)o._mm2376+=clamp(_M11-o._mm2376,-aDt*1.2,aDt*1.2);_M11=o._mm2376;}}
             if(_c69&&d<1.0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G1569=window.__CPM_G1569||{n:0,dmin:9});W.n++;if(d<W.dmin)W.dmin=+d.toFixed(2);}catch(_e){}}
             if(d>=_M11)continue;if(d<1e-3){dx=(i%2?1:-1);dz=0.3;d=Math.hypot(dx,dz);}const ux=dx/d,uz=dz/d,g=_M11-d;
             const eA=A.proc===hero,eB=B.proc===hero;const _pA=!_no2270()&&A._isGk&&!eB&&!B._isGk,_pB=!_no2270()&&B._isGk&&!eA&&!A._isGk;/* [giro 2270] un compagno che gli passava accanto lo spostava di 0,15 u e lo rimetteva a posto in un fotogramma: cede chi passa */const gA=(A._y96||_pA)&&!eB?1:0,gB=(B._y96||_pB)&&!eA?1:0;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:gA!==gB?gB:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:gA!==gB?gA:0.5));
