@@ -24525,6 +24525,13 @@ function _difesa582(idle,jog,root){const out={};const W=(typeof window!=='undefi
       if(c)W[c.name]={durata:+c.duration.toFixed(3),tracce:c.tracks.length,giu:c._giu582!=null?+c._giu582.toFixed(3):null};}
     out[k]=r;}
   return out;}
+/* [giro 2687 PO-2914, rosso __CPM_NO_G2687] PRESSING E CHIAMATA SULLO SCATTO. Il giro 2617 fa seguire la velocita' alla corsetta, ma
+   la corsetta al tetto di passi copre ~5,4 u/s: sopra (pressing a 9-12 u/s, seme 73) il piede strisciava ancora. Qui le stesse chiavi
+   del gesto (CHIAVI582) sopra la clip dello scatto ripetuta tre volte; la sceglie _scegliGesto23 se il corpo corre oltre 5 u/s.
+   Costruite una volta per clip dello scatto, azioni create sul corpo solo alla prima richiesta. */
+function _scatto2687(spr,root){if(!spr||!root)return null;if(spr._s2687!==undefined)return spr._s2687;let out=null;
+  try{const co=_ripeti582(spr,3);out={};for(const k of ['pressing','chiamata']){let c=_sterzata570(co,root,1,k+'582s2687',CHIAVI582[k]);if(c&&k==='pressing')c=_terra582(c,root,co);if(c&&k==='chiamata')c=_tieni1697(c,'r');if(c)c._cyc2687=3;out[k]=c||null;}}catch(_e){out=null;}
+  spr._s2687=out;return out;}
 /* DIFESA582-FINE */
 /* [7.999.20] LA MIRA DEL CORPO DURANTE IL GESTO, in un posto solo.
    (a) senza bersaglio nessuna mira: nel 7.999.19 `null + 0` valeva 0 e il corpo si girava verso l'angolo zero;
@@ -24680,6 +24687,8 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
   const _Ldif=(w)=>!!(a._gDifL582&&a._gDifL582[w]&&((_g79&&_g79.lato)?_g79.lato==='L':_PIEDE31==='L'));
   if(want==='spalla'||want==='corto'){const _x79=_Ldif(want)?a._gDifL582[want]:a.gestures[want];if(_x79)return _segna(_x79,_nm(_x79));want='allungo';}
   if(want==='chiusura'||want==='anticipo'){const _x2321=_Ldif(want)?a._gDifL582[want]:a.gestures[want];return _x2321?_segna(_x2321,_nm(_x2321)):_x2321;}
+  if((want==='pressing'||want==='chiamata')&&(a._spS||0)>5&&a._spr252&&a._spr252.getClip&&a.mx&&!(typeof window!=='undefined'&&window.__CPM_NO_G2687)){try{const S=_scatto2687(a._spr252.getClip(),a.mx.getRoot());const c=S&&S[want];
+    if(c){const G=a._gS2687||(a._gS2687={});let x=G[want];if(!x||x._mx2687!==a.mx){x=a.mx.clipAction(c);x.setLoop(THREE.LoopOnce,1);x.clampWhenFinished=true;x.setEffectiveWeight(0);x._mx2687=a.mx;G[want]=x;}return _segna(x,_nm(x));}}catch(_e){}}
   if(want==='contrasto'||want==='allungo'||want==='pressing'||want==='chiamata'){const _x582=(ai===0&&((want==='contrasto'||want==='allungo')?_Ldif(want):(_PIEDE31==='L'&&a._gDifL582&&a._gDifL582[want])))?a._gDifL582[want]:a.gestures[want];return _x582?_segna(_x582,_nm(_x582)):_x582;}/* [giro 582 PO-758] gli interventi difensivi fatti da noi; il mancino usa lo specchio */
   if(want==='velo'){const _v578=(ai===0&&_PIEDE31==='L'&&a._gVeloL578)?a._gVeloL578:a.gestures.velo;return _v578?_segna(_v578,_nm(_v578)):_v578;}/* [giro 578 PO-759] il velo fatto da noi; il mancino usa lo specchio */
   if(want==='sombrero'){const _s586=(ai===0&&_PIEDE31==='L'&&a._gSombreroL586)?a._gSombreroL586:a.gestures.sombrero;return _s586?_segna(_s586,_nm(_s586)):_s586;}/* [giro 586 PO-759] il sombrero fatto da noi; il mancino usa lo specchio */
@@ -28000,7 +28009,7 @@ function ThreeMatchView(props){
             if(ok.length>=N/8){ok.sort((x,y)=>x-y);const med=ok[ok.length>>1];for(let i=0;i<N;i++)v[i]=clamp(v[i]==null?med:v[i],med*0.5,med*2);let h=0;while(h<N/4&&Math.max(...P[h+1].map((x,j)=>Math.abs(x-P[h][j])))<1e-4*alt)h++;out={D,v,med,tH:D*h/N,alt};}}}
         try{mx.stopAllAction();mx.uncacheRoot(c);}catch(_e){}}
       _PROF76.set(clip.uuid,out);return out;}catch(_e){return null;}};
-    const _passoNaturale7=(av)=>{try{const clip=av&&av.run&&av.run.getClip&&av.run.getClip();if(!clip)return 0;if(_PASSO7.has(clip.uuid))return _PASSO7.get(clip.uuid);
+    const _passoNaturale7=(av,cl)=>{try{const clip=cl||(av&&av.run&&av.run.getClip&&av.run.getClip());if(!clip)return 0;if(_PASSO7.has(clip.uuid))return _PASSO7.get(clip.uuid);
       let rap=0;const src=av.visualRoot||av.root;
       if(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone&&src){const c=THREE.SkeletonUtils.clone(src);c.position.set(0,0,0);c.rotation.set(0,0,0);c.updateMatrixWorld(true);
         const mx=new THREE.AnimationMixer(c);const act=mx.clipAction(clip);act.play();
@@ -45272,10 +45281,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                di corsa (meta' clip): le chiavi del gesto sono uguali fra u 0,20 e 0,72 e le gambe ritrovano la stessa fase, quindi il salto non si vede. */
             if(_a._gAct&&!_a._isGk){const _c17=_a._gAct.getClip&&_a._gAct.getClip(),_n17=(_c17&&_c17.name)||'';
               if(/(pressing|chiamata)582/.test(_n17)){if(!_a._v2617&&_a.run&&(_a.run===_a._runFwd||!_a._runFwd)&&(!_a._locoName||_a._locoName==='run'))_a._v2617=_passoNaturale7(_a)||0;
-                const _D17=_c17.duration/2,_v17=(_a._v2617||0)*(_a._h7||1),_ts17=_v17>0?clamp((_a._spS||0)/_v17,0.5,_PASSI2208*_D17/2):1;
+                const _y17=_c17._cyc2687||2,_D17=_c17.duration/_y17,_v17=(_c17._cyc2687?_passoNaturale7(_a,_c17):(_a._v2617||0))*(_a._h7||1),/* [giro 2687] clip sullo scatto: tre cicli, velocita' naturale della clip stessa */_ts17=_v17>0?clamp((_a._spS||0)/_v17,0.5,_PASSI2208*_D17/2):1;
                 if(!(typeof window!=='undefined'&&window.__CPM_NO_G2617)){if(_a._gName)_a._gAct.timeScale=_ts17;
                   if(_a._gName&&_a._gAct.time>0.70*_c17.duration&&_a._gAct.time<0.98*_c17.duration)_a._gAct.time-=_D17;}
-                if(_a._gName&&_v17>0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2617=window.__CPM_G2617||{n:0,sc:0,max:0,v:0});const _sc=Math.abs((_a._spS||0)-_v17*Math.abs(_a._gAct.timeScale||0));W.n++;W.sc+=_sc;W.v+=(_a._spS||0);if(_sc>W.max)W.max=_sc;}catch(_e){}}/* testimone: scarto fra la velocita' del corpo e quella che le gambe della clip coprono (in tutti e due i versi: gambe troppo lente = il piede striscia, troppo svelte = gambe all'impazzata) */}}
+                if(_a._gName&&_v17>0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G2617=window.__CPM_G2617||{n:0,sc:0,max:0,v:0});const _sc=Math.abs((_a._spS||0)-_v17*Math.abs(_a._gAct.timeScale||0));W.n++;W.sc+=_sc;W.v+=(_a._spS||0);if(_sc>W.max)W.max=_sc;if((_a._spS||0)>5){W.n5=(W.n5||0)+1;W.sc5=(W.sc5||0)+_sc;}/* [giro 2687] la parte sopra 5 u/s, quella dello scatto */}catch(_e){}}/* testimone: scarto fra la velocita' del corpo e quella che le gambe della clip coprono (in tutti e due i versi: gambe troppo lente = il piede striscia, troppo svelte = gambe all'impazzata) */}}
             if(_ai===0&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G664)&&sr.current._cad8T>0&&window.__CPM_G664.length<400){try{/* [giro 664 PO-848] testimone (solo banco): a ogni fotogramma della caduta, gesto montato, clip e pesi delle azioni vive, bacino e testa sopra la radice */
               const _r=_a.visualRoot||_a.root;if(_a._pel664===undefined){_a._pel664=_findBone904(_r,/(^|[^a-z])pelvis$|Hips$/i)||null;_a._tes664=_findBone904(_r,/(^|[^a-z])head$/i)||null;}
               const _ry=_a.root?_a.root.getWorldPosition(new THREE.Vector3()).y:0;const _yb=_a._pel664?new THREE.Vector3().setFromMatrixPosition(_a._pel664.matrixWorld).y-_ry:null,_yh=_a._tes664?new THREE.Vector3().setFromMatrixPosition(_a._tes664.matrixWorld).y-_ry:null;
