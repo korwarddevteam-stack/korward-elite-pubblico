@@ -57,7 +57,7 @@ async function scena(sc, kind) {
   const lento = sc.geo ? LENTO_GEO : LENTO;
   if (lento > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: lento }); }
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(([r, glb, geo, lat, no1623]) => { window.__CPM_GLB = !!glb; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_CAMSTEP93ON = 1; if (r === 1) window.__CPM_NO_G223 = 1; if (r === 2) window.__CPM_NO_GK229L = 1; if (geo) window.__CPM_GK229GEO = geo; if (lat) window.__CPM_LAT295 = lat;/* [giro 1623] quinto campo della scena: distanza di lato chiesta all'armo (solo palo) */ if (no1623) window.__CPM_NO_G1623 = 1; }, [ROSSO_L ? 2 : ROSSO ? 1 : 0, process.env.CPM_GLB ? 1 : 0, sc.geo || null, +(sc.lat || 0), !!process.env.CPM_NO1623]);
+  await page.addInitScript(([r, glb, geo, lat, no1623, no2033]) => { window.__CPM_GLB = !!glb; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_CAMSTEP93ON = 1; if (r === 1) window.__CPM_NO_G223 = 1; if (r === 2) window.__CPM_NO_GK229L = 1; if (geo) window.__CPM_GK229GEO = geo; if (lat) window.__CPM_LAT295 = lat;/* [giro 1623] quinto campo della scena: distanza di lato chiesta all'armo (solo palo) */ if (no1623) window.__CPM_NO_G1623 = 1; if (no2033) window.__CPM_NO_G2033 = 1; }, [ROSSO_L ? 2 : ROSSO ? 1 : 0, process.env.CPM_GLB ? 1 : 0, sc.geo || null, +(sc.lat || 0), !!process.env.CPM_NO1623, !!process.env.CPM_NO2033]);
   try {
     await openMatch(page, port); await sleep(800);
     let gi = sc.gi, ai = /^\d+$/.test(String(sc.ai)) ? +sc.ai : sc.ai;

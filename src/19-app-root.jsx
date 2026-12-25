@@ -244,10 +244,15 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
   const[beat,setBeat]=useState(0);
   const[flash,setFlash]=useState(false);
   const stRef=React.useRef({t0:0});
+  /* [giro 2202 · PO-2429] PRIMI 10 MINUTI: il video d'apertura e' l'unico posto che spiega i comandi della partita, ma le sue tre righe
+     non usavano le parole che il giocatore trova poi sullo schermo («highlight» in inglese, «movimenti negli spazi», «l'azione»): in
+     partita la scheda dice «Sposta l'eroe con le frecce, poi scegli la giocata», il tasto e' «Scegli» e l'esito «LA GIOCATA». Ora le tre
+     righe dicono le stesse parole. Rosso __CPM_NO_G2202 = le righe di prima. Guardiano intro-2202. */
+  const _no2202=()=>{try{return !!(typeof window!=='undefined'&&window.__CPM_NO_G2202);}catch(_e){return false;}};
   const CAPS=[
     {t:0,   big:"KORWARD ELITE",sub:"La tua storia comincia stanotte."},
     {t:4,   big:null,sub:_nm17?(_nm17+". Una carriera vera, una settimana alla volta."):(EROE_INTRO_320.nome+". Numero 9. Una carriera vera, una settimana alla volta.")},/* [giro 320 PO-619] nome di fantasia *//* [7.37.0 direttiva PO: l'eroe dell'intro ha un NOME] */
-    {t:6.3, big:null,sub:"Il live match, come lo giocherai davvero:",chips:["⏱️ 1 · Tieniti pronto: arriva l'highlight","🕹️ 2 · Effettua i movimenti negli spazi","👆 3 · Scegli l'azione — anche su rigori e punizioni"]},
+    {t:6.3, big:null,sub:"Il live match, come lo giocherai davvero:",chips:_no2202()?["⏱️ 1 · Tieniti pronto: arriva l'highlight","🕹️ 2 · Effettua i movimenti negli spazi","👆 3 · Scegli l'azione — anche su rigori e punizioni"]:["⏱️ 1 · Arriva la tua azione: la partita si ferma","🕹️ 2 · Sposta l'eroe con le frecce","👆 3 · Scegli la giocata, anche su rigori e punizioni"]},/* [giro 2202] le parole della partita */
     {t:8.4,big:null,sub:null},
     {t:9.6,big:"⚽ GOOOL DI "+_cog17+"!",sub:"Vivi il momento — in 3D, azione per azione."},
     {t:12.8,big:null,sub:"Ogni gol scrive la tua leggenda."},
@@ -860,6 +865,7 @@ function Lettura234(){
       </div>
     </div>);
   const[ra,setRa]=useState(()=>{try{return document.documentElement.classList.contains('cpm-riduci234');}catch(_e){return false;}});
+  const[sf,setSf]=useState(()=>{try{return senzaFretta2248();}catch(_e){return false;}});/* [giro 2248] */
   const[rs,setRs]=useState(()=>{try{return riduciScossa909();}catch(_e){return false;}});/* [giro 909 PO-574] */
   const riga=(nome,nota,on,cambia)=>(
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:10}}>
@@ -873,6 +879,7 @@ function Lettura234(){
       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
+      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata. Il ritmo normale resta quello di prima.",sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G909)&&<div data-cpm="scossa909">{riga("⚡ Riduci scossa e lampi","In partita: niente scossa dell'inquadratura e niente lampi a schermo. Gli stacchi neri restano.",rs,()=>{const v=!rs;impostaScossa909(v);setRs(v);})}</div>}
     </Card>);
 }
@@ -1645,7 +1652,13 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
        con 200 e con 600 ms fra i due tocchi). Un tocco su un tasto DIVERSO da quello appena premuto, entro SCAMBIO1935 ms (1 s, contato sul dito: nessuno legge e sceglie un tasto nuovo in meno) e a meno di
        32 px dal punto del tocco prima, si assorbe: quel tasto un attimo prima non era li' (o era coperto). Solo tocco e penna: col mouse il
        puntatore si vede. Il pad della partita e' escluso. Rosso window.__CPM_NO_G1935. */
-    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const C=cur1935,P=prec1935;try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
+    if(!window.__CPM_NO_G1935&&!(el.closest&&el.closest('[data-cpm="dpad"]'))){const C=cur1935,P=prec1935;
+      /* [giro 1938 · PO-2165] seconda stagione da tester: durante «Vai al prossimo momento» la corsa chiude da sola le finestre
+         (giro 1100); un tocco su «Ho letto» di una finestra che spariva SOTTO il dito ha aperto «Segnala un problema»: il clic cade
+         sul tasto che c'era dietro. Riprodotto a 360x640 (dito giu' sul tasto, finestra tolta, dito su: clic su «Problemi e idee»).
+         Se il clic arriva su un tasto diverso da quello che il dito ha toccato (e non e' lo stesso tasto ridisegnato con la stessa
+         scritta), si assorbe. Rosso __CPM_NO_G1938. */
+      if(!window.__CPM_NO_G1938&&C&&(C.tp==="touch"||C.tp==="pen")&&e.timeStamp-C.t<1000&&Math.hypot((e.clientX||C.x)-C.x,(e.clientY||C.y)-C.y)<32&&C.el&&C.el!==el&&!C.el.contains(el)&&!el.contains(C.el)&&!(!C.el.isConnected&&C.tx===el.textContent)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_FANT1938=(window.__CPM_FANT1938|0)+1;}catch(_e){}return;}try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
       if(C&&P&&P.el&&(C.tp==="touch"||C.tp==="pen")&&C.t-P.t<SCAMBIO1935&&Math.hypot(C.x-P.x,C.y-P.y)<32&&((P.el!==el&&!P.el.contains(el)&&!el.contains(P.el))||P.tx!==C.tx)/* un tasto diverso, o lo STESSO nodo con un'altra scritta: React lo riusa («Vivi la settimana» diventa «Gioca vs …» sotto il dito) */){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}}
     if(attese.has(el)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_DOPPIO213=(window.__CPM_DOPPIO213|0)+1;}catch(_e){}return;}
     const a={t:performance.now(),fatto:false,ov:null};attese.set(el,a);guarda();

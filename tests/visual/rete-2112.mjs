@@ -12,7 +12,7 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(flag) {
-  const prepara = async p => { await p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; if (f) window[f] = 1;
+  const prepara = async p => { await p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_NO_G1676 = window.__CPM_NO_G1677 = window.__CPM_NO_G1678 = 1;/* la luce per ora schiarisce il fondo in entrambi i bracci: qui si misura solo la rete */ if (f) window[f] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const add = T.Object3D.prototype.add; T.Object3D.prototype.add = function () { if (this.isScene) window.__SC2112 = this; return add.apply(this, arguments); };
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o); window.__RN2112 = r; return r; }; W.prototype = R.prototype; Object.assign(W, R); T.WebGLRenderer = W; }, 2); }, flag); };

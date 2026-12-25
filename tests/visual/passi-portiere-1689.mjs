@@ -5,6 +5,8 @@
    gambe ferme (nessun piede si muove rispetto al bacino piu' del 35% della sua velocita'). Prima: meta' o piu'.
    Verde: <= 0,3 in ogni scena. Rosso (__CPM_NO_G1689): >= 0,4. Una scena in cui il portiere non deve spostarsi (meno di 15 fotogrammi) non si
    giudica; meno di 3 scene giudicate in entrambi i bracci = rosso.
+   [giro 2031] In entrambi i bracci il portiere parte dalla posizione avanzata di prima (__CPM_NO_G2031): con quella nuova su gi97 si sposta quasi
+   niente (6-15 fotogrammi invece di 45-63) e i passi non si potevano giudicare. Le soglie non cambiano.
    CPM_CASI="gi:azione:nome,...". */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -14,7 +16,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 
 async function scena(gi, az, nome, flag) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  if (f) window[f] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; window.__CPM_NO_G2188 = 1;/* [giro 2272] in entrambi i bracci: col 2188 la parata comoda parte gia' sul pallone, il portiere si sposta poco e la misura non ha piu' materia (gi97: 16 fotogrammi invece di 58). Soglie invariate */  window.__CPM_NO_G2031 = 1; if (f) window[f] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M1689; if (M && !r.getRenderTarget() && S.isScene) { try { M.tick(S); } catch (e) { M.err = String(e); } } return M ? undefined : orig(S, C); }; return r; };
@@ -59,7 +61,10 @@ const braccio = async flag => { const r = [], coda = CASI.slice(); await Promise
 const V = await braccio(''), R = await braccio('__CPM_NO_G1689');
 await b.close(); srv.close();
 const coppie = V.map(v => [v, R.find(r => r.gi === v.gi && r.nome === v.nome)]).filter(c => c[1] && c[0].quota != null && c[1].quota != null);
-const okV = coppie.length >= 3 && coppie.every(([v]) => v.quota <= 0.3), okR = coppie.length >= 3 && coppie.every(([, r]) => r.quota >= 0.4);
+/* [giro 2272] si giudica la MEDIA delle ripetizioni della stessa scena (fotogrammi fermi / fotogrammi in moto): misurato su 8 corse di gi97, la singola
+   ripetizione va da 0,16 a 0,36 a parita' di codice. Soglie invariate. */
+const scene = [...new Set(coppie.map(([v]) => v.gi))], media = (gi, k) => { const c = coppie.filter(([v]) => v.gi === gi).map(x => x[k]); return c.reduce((t, x) => t + x.ferme, 0) / c.reduce((t, x) => t + x.moto, 0); };
+const okV = coppie.length >= 3 && scene.every(g => media(g, 0) <= 0.3), okR = coppie.length >= 3 && scene.every(g => media(g, 1) >= 0.4);
 console.log(`quota dello spostamento a gambe ferme, verde e rosso: ${coppie.map(([v, r]) => `gi${v.gi} ${v.quota} / ${r.quota}`).join(' · ')}`);
 console.log(okV && okR ? 'PASSI-PORTIERE-1689 VERDE' : `PASSI-PORTIERE-1689 ROSSO (${okV ? '' : 'il portiere si sposta a gambe ferme, o meno di 3 scene giudicate; '}${okR ? '' : 'il braccio rosso non separa'})`);
 process.exit(okV && okR ? 0 : 1);

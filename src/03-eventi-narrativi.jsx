@@ -304,7 +304,7 @@ const TEAMMATE_ARCHETYPES=[
   {id:"ex_capitano",name:"L'Ex Capitano",icon:"🎖️",desc:"Ti ha ceduto la fascia dopo anni da leader. La sua esperienza resta preziosa.",bond_bonus:{coachTrust:3,morale:4}},// [7.5.0] ruolo assunto dal vecchio capitano quando l'eroe eredita la fascia (niente due capitani)
 ];
 const SPOGLIATOIO_MOMENTS=[
-  {id:"sm_derby",cond:p=>{const md=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played);return !!(md&&(md.type||(typeof isDerby==="function"&&isDerby(p.club?.id,md.opponentId))));},/* [6.90.0] «non è una partita normale» ⇒ coppa/europa/nazionale o derby in settimana */txt:'{nome} ti mette la mano sulla spalla: «Oggi non è una partita normale.»',archetype:"capitano",choices:[
+  {id:"sm_derby",cond:p=>{const md=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played);return !!(md&&(md.type||(typeof isDerby==="function"&&isDerby(p.club?.id,md.opponentId))));},/* [6.90.0] «non è una partita normale» ⇒ coppa/europa/nazionale o derby in settimana */txt:'{nome} ti mette la mano sulla spalla: «Oggi non è una partita normale.»',alt:['{nome} ti aspetta sulla porta dello spogliatoio: «Questa la giochiamo per tutti quelli fuori.»','{nome} gira per lo spogliatoio e si ferma da te: «Stavolta si parla solo sul campo.»']/* [giro 2264] */,archetype:"capitano",choices:[
     {txt:'«Lo so. Sono pronto.»',ef:{morale:7,coachTrust:3},bond:6},
     {txt:'«Ci penserò durante il riscaldamento.»',ef:{morale:2},bond:2},
   ]},
@@ -316,31 +316,31 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'«Perfetto, ci conto sul serio.»',ef:{morale:9,fatigue:-4},bond:8},
     {txt:'«Dormi. Ci vediamo domani.»',ef:{morale:3},bond:3},
   ]},
-  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
+  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.','{nome} arriva al campo mezz\'ora prima di tutti. Quando entri sta già calciando e non saluta.','In partitella {nome} ti entra duro due volte. A fine seduta resta sul campo, da solo, a lavorare.','{nome} chiede al mister di rifare l\'esercizio che ti è riuscito meglio. Poi resta a provarlo ancora.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
-  {id:"sm_bad_result",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',archetype:null,choices:[
+  {id:"sm_bad_result",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',alt:['{nome} chiude la porta dello spogliatoio: «L\'ultima non era sfortuna. Diciamocelo.»','Si parla ancora della sconfitta. {nome} guarda tutti, poi te: «Così non andiamo da nessuna parte.»','{nome} spegne la musica: «Chi ha voglia di ridere dopo l\'ultima partita, esca.» Poi ti chiede cosa ne pensi.','{nome} si siede accanto a te mentre ti cambi: «Abbiamo perso in troppi modi diversi. Qualcosa non va.»']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Hai ragione. Da lunedì si cambia.»',ef:{coachTrust:5,morale:4},bond:4},
     {txt:'«È colpa del sistema di gioco.»',ef:{coachTrust:-3,morale:-2},bond:-2},
   ]},
-  {id:"sm_celebration",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',archetype:null,choices:[
+  {id:"sm_celebration",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',alt:['{nome} ha appeso al tuo armadietto la foto del tuo ultimo gol: «Così te la ricordi quando piove.»','{nome} rifà il tuo ultimo gol con una bottiglietta, in mezzo allo spogliatoio. Ridono tutti: «Uguale, no?»','{nome} ti passa accanto e ti dà una pacca: «Quel pallone l\'ho visto entrare prima che calciassi.»','{nome} racconta il tuo ultimo gol a chi quel giorno guardava altrove: ogni volta il tiro parte da più lontano.']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Facciamolo ancora insieme.»',ef:{morale:10,popularity:6},bond:8},
     {txt:'Sorridi senza dire nulla.',ef:{morale:5},bond:3},
   ]},
-  {id:"sm_crisis",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',archetype:"capitano",choices:[
+  {id:"sm_crisis",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',alt:['Il mister ferma il video della sconfitta e chiede chi doveva coprire. {nome} ti tocca il braccio: «Lascialo finire.»','Il mister sbatte la lavagna sul tavolo. {nome}, senza girarsi, ti dice piano: «Adesso si ascolta.»']/* [giro 2264] */,archetype:"capitano",choices:[
     {txt:'Annuisci e ascolti.',ef:{coachTrust:6,morale:2},bond:5},
     {txt:'Prendi parola comunque.',ef:{coachTrust:-5,morale:5},bond:-3},
   ]},
-  {id:"sm_mentor_storia",txt:'{nome} ti racconta quella volta che perse la finale: «Quella notte ho capito tutto.»',archetype:"mentore",choices:[
+  {id:"sm_mentor_storia",txt:'{nome} ti racconta quella volta che perse la finale: «Quella notte ho capito tutto.»',alt:['{nome} ti mostra una cicatrice sul ginocchio: «Otto mesi fermo. È lì che ho imparato a leggere le partite.»','{nome} ti racconta del suo esordio: «Sbagliai i primi tre palloni. Al quarto smisi di pensarci.»','{nome} tira fuori dal borsone una vecchia maglia: «Con questa siamo retrocessi. La tengo per ricordarmi come si evita.»']/* [giro 2264] */,archetype:"mentore",choices:[
     {txt:'«Grazie per avermi detto questo.»',ef:{morale:8,form:3},bond:9},
     {txt:'Annuisci educatamente e vai a cambiarti.',ef:{morale:2},bond:1},
   ]},
-  {id:"sm_amico_problema",txt:'{nome} non si allena bene da due settimane. Ti chiede un consiglio.',archetype:"amico",choices:[
+  {id:"sm_amico_problema",txt:'{nome} non si allena bene da due settimane. Ti chiede un consiglio.',alt:['{nome} resta seduto quando gli altri sono già usciti: «Non mi riesce più niente. A te è mai successo?»','{nome} ti chiama la sera: ha letto i commenti dopo la partita e non riesce a dormire.']/* [giro 2264] */,archetype:"amico",choices:[
     {txt:'«Parliamo stasera. Ti sei fatto condizionare.»',ef:{morale:6,coachTrust:4},bond:9},
     {txt:'«Non sono il tipo adatto a questi discorsi.»',ef:{morale:1},bond:-2},
   ]},
-  {id:"sm_rientro",txt:'{nome} ti aspetta fuori dalla sala medica: «Bentornato. Ci mancavi.»',archetype:null,requiresRecovery:true,choices:[
+  {id:"sm_rientro",txt:'{nome} ti aspetta fuori dalla sala medica: «Bentornato. Ci mancavi.»',alt:['{nome} ti fa trovare lo scarpino lucidato davanti all\'armadietto: «Era ora che tornassi.»','Entri in campo col gruppo e {nome} fa partire l\'applauso: «Il posto te l\'abbiamo tenuto in caldo.»']/* [giro 2264] */,archetype:null,requiresRecovery:true,choices:[
     {txt:'«Avete retto bene senza di me.»',ef:{morale:10,fatigue:-6},bond:6},
     {txt:'«Sono solo contento di essere qui.»',ef:{morale:7,fatigue:-3},bond:4},
   ]},
@@ -1208,7 +1208,7 @@ const VITA_EVENTS=[
   {id:"vita_tendenza",cat:"social",r:"r",cond:p=>(p.popularity||20)>=55,txt:p=>`🔥 Sei in tendenza. Migliaia di post sul tuo nome, metà complimenti e metà consigli tattici non richiesti. ${(p.club&&p.club.n)||"Il club"} ripubblica il migliore.`,ef:{popularity:8,morale:5},mem:"Il giorno in tendenza"},
   {id:"vita_opinionista",cat:"social",r:"c",cond:p=>(p.form||70)<55,txt:"💬 Un opinionista ti definisce «discontinuo come il wifi in galleria». Fa male perché è scritto bene.",ef:{morale:-4}},
   {id:"vita_bimbo_maglia",cat:"social",r:"r",cond:p=>no352()||nuovo352(p)/* [giro 352] «non c'erano ancora le tue»: il primo anno nel club */,txt:"🧒 Allo stadio un bambino ha la maglia bianca col tuo nome scritto a pennarello: non c'erano ancora le tue nella sua taglia. Gliela firmi. Non smette più di saltare.",ef:{morale:8,popularity:3},mem:"La maglia scritta a pennarello"},
-  {id:"vita_mixed_zone",cat:"social",r:"c",txt:"🎙️ In mixed zone: «Preferisci segnare o far segnare?» Rispondi «Vincere» e te ne vai. Il clip diventa un gif.",ef:{popularity:3,morale:2}},
+  {id:"vita_mixed_zone",cat:"social",r:"c",txt:"🎙️ In mixed zone: «Preferisci segnare o far segnare?» Rispondi «Vincere» e te ne vai. La clip diventa una gif.",ef:{popularity:3,morale:2}},
   {id:"vita_meme_scivolata",cat:"social",r:"c",cond:p=>(p.form||70)<50,txt:"🙈 La tua scivolata a vuoto è diventata un meme. Lo posti tu per primo con scritto «pattinaggio artistico: 9.5». I tifosi ti perdonano tutto.",ef:{morale:2,popularity:4}},
   // ---- VITA DELL'EROE ----
   {id:"vita_primo_stipendio",cat:"vita",r:"u",cond:p=>(p.salary||0)>=10,txt:"💶 Il primo stipendio VERO. Lo guardi sul telefono per dieci minuti. Poi chiami casa: stasera offri tu, e non si discute.",ef:{morale:8},mem:"Il primo stipendio vero"},
@@ -1568,15 +1568,32 @@ const _LUNGO1481=[
   "🏋️ Palestra differenziata e fisioterapia, due volte al giorno. Il lavoro è lungo: mancano {n}.",
   "💧 Piscina, cyclette e terapie. Il fisio segna i progressi su un quaderno: mancano {n}.",
   "🧠 Il recupero è anche testa: rivedi le partite dalla tribuna e lavori con lo staff. Mancano {n}.",
+  /* [giro 2064 · PO-2291] MISURATO (carriera vera, infortunio di 14 settimane): le tre frasi tornavano 4 volte ciascuna, a turno.
+     Altre quattro forme dello stesso passo, stessi effetti; rosso __CPM_NO_G2064 = le tre di prima. */
+  "🦵 Esercizi di forza col preparatore, sempre senza carico. È lavoro lento e noioso, ma va fatto: mancano {n}.",
+  "🩺 Controllo dal medico: il decorso è quello previsto. Nessuna scorciatoia, mancano {n}.",
+  "📺 Guardi la squadra dalla tribuna, poi di nuovo in palestra. I compagni passano a salutarti: mancano {n}.",
+  "🏊 Corsa in acqua e mobilità, un giorno dopo l'altro. Il fisio ti fa vedere i progressi: mancano {n}.",
 ];
-function rehab1481(type,wk,orig){const R=INJURY_REHAB,base=(R[type]&&R[type][wk])||null;
+/* [giro 2058 · PO-2285, coordinatore 24/12 «eventi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni): la stessa
+   contusione dava sempre «Crioterapia, ghiaccio e bendaggio…» e lo stesso stiramento «Corsetta leggera sul campo col preparatore…»
+   (3 volte ciascuna). Ora ogni passo dei tre infortuni piu' frequenti ha altre forme, scelte dalla settimana in cui cade: stessi effetti,
+   stessi tempi. Rosso __CPM_NO_G2058. */
+const ALT_REHAB2058={
+  contusione:{1:["🧊 Ghiaccio e riposo, poi un massaggio dal fisio. «Botta brutta, ma niente di serio: torni presto in gruppo.»","🧊 Il medico tasta la zona e sorride: solo una contusione. Qualche giorno di terapie e si riparte.","🧊 Bendaggio, crioterapia e una notte tranquilla. Il fisio non è preoccupato: «Tra pochi giorni sei con gli altri.»"]},
+  stiramento:{2:["🏥 Ecografia e prime terapie sul muscolo. Fa ancora male, ma lo staff è fiducioso: un'altra settimana e si valuta.","⚡ Tecar e massaggi decontratturanti. Il fastidio cala piano: il fisio vuole un'altra settimana di prudenza."],1:["🏃 Primi scatti leggeri a bordo campo col preparatore: il muscolo risponde bene. Ci sei quasi.","🏃 Allunghi e cambi di passo senza dolore. Il preparatore annuisce: «Settimana prossima sei a disposizione.»","✅ Lavoro col pallone, a ritmo basso. La gamba tiene, il mister ti guarda dalla tribuna: stai tornando."]},
+  distorsione:{2:["🚴 Bici e piscina, la caviglia si sgonfia giorno dopo giorno. Il fisio è contento dei progressi."],1:["✅ Il dottore muove la caviglia in tutte le direzioni: nessun dolore. «Domani torni in gruppo.»"]},
+};
+function rehab1481(type,wk,orig,sem){const R=INJURY_REHAB;let base=(R[type]&&R[type][wk])||null;
+  const _alt=(!(typeof window!=='undefined'&&window.__CPM_NO_G2058)&&base&&ALT_REHAB2058[type]&&ALT_REHAB2058[type][wk])||null;
+  if(_alt&&sem!=null){const L=[base.txt].concat(_alt);base={...base,txt:L[Math.abs(sem|0)%L.length]};}
   const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G1481)return base||R._fallback;
   const sett=n=>(typeof quanti1426==="function")?quanti1426(n,"settimana","settimane"):(n+(n===1?" settimana":" settimane"));
   const keys=Object.keys(R[type]||{}).map(Number).filter(k=>k>0);const M=keys.length?Math.max(...keys):0;
   const o=Math.max(orig|0,wk|0);const meta=(typeof INJURY_TYPES_META!=='undefined'&&INJURY_TYPES_META[type])||{label:"Infortunio",icon:"🩹"};
   if(o>M){
     if(wk===o)return{txt:"🩻 Gli esami parlano chiaro: "+meta.label.toLowerCase()+", "+sett(o)+" di stop. Il dottore non gira intorno alle cose: «Ci vuole pazienza, un passo alla volta.»",ef:{fatigue:-4,morale:-8},icon:"🩻"};
-    if(wk>M)return{txt:_LUNGO1481[wk%_LUNGO1481.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};
+    if(wk>M){const _L2064=(typeof window!=="undefined"&&window.__CPM_NO_G2064)?_LUNGO1481.slice(0,3):_LUNGO1481;return{txt:_L2064[wk%_L2064.length].replace("{n}",sett(wk)),ef:{fatigue:-6},icon:"🏋️"};}
     if(wk===M&&base)return{...base,txt:"🩺 Il dottore rivede gli esami: il peggio è alle spalle. Ora "+sett(M)+" per tornare in gruppo, con i tempi del campo."};
   }
   if(base)return base;

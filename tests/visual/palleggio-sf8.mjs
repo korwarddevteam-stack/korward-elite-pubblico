@@ -27,7 +27,9 @@ await page.evaluate(([c, t]) => { const O = THREE.WebGLRenderer; const N = funct
     return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
   document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:412px;height:915px;overflow:hidden'; document.body.appendChild(el);
   ReactDOM.createRoot(el).render(React.createElement(ImpegnoStage863, { tipo: t, club: c, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 })); }, [CLUB, TIPO]);
-await sleep(8000); await page.evaluate(() => { window.__PW = null; }); await sleep(12000);
+await sleep(8000); await page.evaluate(() => { window.__PW = null; });
+  /* [giro 2220] a fotogrammi e a tocchi, non a secondi: su una macchina lenta 12 s davano 68 fotogrammi e 6 tocchi («non giudicato») */
+  await sleep(12000); await page.waitForFunction(() => window.__PW && window.__PW.n >= 100 && window.__CPM_IMP863 && window.__CPM_IMP863.palla && window.__CPM_IMP863.palla.tocchi >= 10, null, { timeout: 50000, polling: 500 }).catch(() => {});
   const [W, E, P] = await page.evaluate(() => [window.__PW, window.__PWE, window.__CPM_IMP863 && window.__CPM_IMP863.palla]);
   await page.screenshot({ path: OUT + `${rosso ? 'rosso' : 'verde'}-${TIPO}.jpg`, type: 'jpeg', quality: 85 }); await ctx.close(); return { W, E, P, errori }; }
 let ok = true;
@@ -37,5 +39,5 @@ for (const rosso of [false, true]) { if (SOLO === (rosso ? 'verde' : 'rosso')) c
     else if (x.W.pen > 0) msg.push(`${tipo}: pallone dentro la gamba in ${x.W.pen}/${x.W.n} fotogrammi (fino a ${(-x.W.max * 100).toFixed(1)} cm)`);
     if (x.errori.length) msg.push(`${tipo}: errori di pagina ${x.errori[0]}`); }
   console.log(rosso ? 'rosso' : 'verde', JSON.stringify(dati), msg.length ? (rosso ? 'ROSSO (atteso): ' : 'ROSSO: ') + msg.join('; ') : (rosso ? 'VERDE (NON atteso)' : 'VERDE'));
-  if (rosso ? !msg.length : msg.length) ok = false; }
+  if (rosso ? !msg.some(m => /dentro la gamba/.test(m)) : msg.length) ok = false; }/* il rosso deve cadere per il pallone nella gamba, non per una misura mancata */
 await b.close(); srv.close(); console.log(ok ? 'ESITO: VERDE' : 'ESITO: ROSSO'); process.exit(ok ? 0 : 1);

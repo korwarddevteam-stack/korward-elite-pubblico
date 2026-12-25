@@ -17,7 +17,7 @@ const leggi = (page, png, box) => page.evaluate(async ([src, box]) => { const im
   return { r: Math.round(med(0)), g: Math.round(med(1)), b: Math.round(med(2)), fasce: +(l[Math.floor(l.length * 0.9)] / Math.max(1, l[Math.floor(l.length * 0.1)])).toFixed(3), grana: +(grana / ng).toFixed(2), bianchi: +(bianchi / tot).toFixed(3) }; }, [png, box]);
 async function braccio(no, tod, wfx) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = o.tod; if (o.wfx) window.__CPM_WFX458 = o.wfx; window.__CPM_STADIUM_TPL_FORCE = 'inglese'; window.__CPM_STADIUM_CAP_FORCE = 30000; if (o.no) window.__CPM_NO_G1671 = 1; }, { no, tod, wfx });
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_NO_G1676 = 1; /* [giro 1676] l'ombra della tribuna taglia il riquadro: qui si giudica il taglio dell'erba a luce uniforme, in tutti e due i bracci */ window.__CPM_TOD = o.tod; if (o.wfx) window.__CPM_WFX458 = o.wfx; window.__CPM_STADIUM_TPL_FORCE = 'inglese'; window.__CPM_STADIUM_CAP_FORCE = 30000; if (o.no) window.__CPM_NO_G1671 = 1; }, { no, tod, wfx });
   await openMatch(page, srv.address().port, { skipLoadAll: true, name: 'Prato1671' }); await sleep(600);
   /* il campo 2D: il pixel mediano della tela e' prato */
   const due = await page.evaluate(() => { const c = document.querySelector('[data-cpm="campo2d"]'); if (!c) return null; try { const t = document.createElement('canvas'); t.width = 200; t.height = 200; const x = t.getContext('2d'); x.drawImage(c, c.width * 0.2, c.height * 0.25, c.width * 0.6, c.height * 0.5, 0, 0, 200, 200);

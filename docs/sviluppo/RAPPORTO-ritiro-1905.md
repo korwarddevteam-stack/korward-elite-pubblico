@@ -155,3 +155,94 @@ giro. Non girati: gate, partita-vera (partita non toccata: l'involucro restituis
 
 Restano: firma a 412×915 (altro cantiere); controllo «testi sopra i visi» coi rettangoli dei testi; spogliatoio e parata in orizzontale;
 gruppo dell'ospedale spostato di lato in orizzontale; lati neri del galà vincitore in orizzontale.
+
+## Giro 2037 (PO-2264): primo piano della firma senza viso tagliato
+
+Base: unione in locale di o36jtm (fd983302, mani/penna/dita/foto della firma) e tb6wqd (d2b4b924, ambienti: ombre, stemma, viaggi).
+Misura a quattro momenti (1,2 · 3,8 · 5,6 · 9,5 s, tempo virtuale fermo): **384×758 e 412×915 danno lo stesso quadro**, perché la tela della
+scena ha sempre la stessa forma (aspetto 0,833). La «testa fuori a 412» del giro 1914 era un confronto fra due momenti diversi.
+Il difetto vero, uguale su tutti i telefoni: nel **primo piano** (1,9-5,05 s) il bordo alto passava sul naso dell'eroe, con bocca e baffi
+dentro e occhi fuori.
+
+Correzione (`PRIMO2037`, src/16): la camera resta dov'era, lo sguardo scende da 0,80 a 0,71 m e va verso il foglio (z 0,27 → 0,20).
+Il bordo passa sotto il mento; si vedono spalla, braccio, mano, penna e foglio intero. Provini di sei inquadrature, scelta su foto a 2,6, 3,8
+e 4,6 s. Foto: `giri/ritiro-1905/firma-primo-piano-prima-dopo.jpg`.
+
+Guardiano `npm run firma-2037` (384 e 412, ogni fotogramma del primo piano: collo e cima della testa entrambi dentro o entrambi fuori):
+verde 0 su 59 e 0 su 54; rosso `__CPM_NO_G2037` 49 su 49 e 46 su 46. Verdi: penna-firma-1819, mani-firma-1882, dita-firma-1883,
+foto-firma-1820, firma-1754, firma-1617, firma-1019, firma-1029 (camera a 0,87 m dalla mano), piano-1899, revisione-1775, firma-1178,
+test:logic 81, orizzontale-1914.
+
+**Sala stampa, ufficio, viaggi in orizzontale (stesso giro, solo misura).** 384, 915×412, 1180×820, tempo fermo: ufficio, pullman, aereo,
+sorteggio e bordo campo in orizzontale riempiono lo schermo, nessuno tagliato (bordo campo a 384 tocca il bordo sinistro, come prima).
+La sala stampa è una striscia in alto per costruzione della schermata. La firma nel gioco vive dentro il suo involucro a forma fissa
+(0,833): in orizzontale non cambia. Nessuna correzione.
+
+## Giro 2038 / PO-2265 — testi e tasti sopra i visi (fuori campo e partita)
+
+Controllo nuovo `tests/visual/testi-visi-2038.mjs`: rettangoli veri delle righe di testo (Range.getClientRects) e dei tasti contro il riquadro del viso costruito sull'osso della testa (raggio = distanza collo-testa proiettata).
+
+- **Scene fuori campo** (20 scene × 5 misure: 360x640, 384x758, 412x915, tablet, orizzontale): nessun viso coperto.
+- **Partita, scelta degli highlight** (12 scene × 5 misure, corpi accesi): la scheda delle scelte copriva la testa dell'eroe in 6 scene su 12 a 360x640 (gi0, 14, 50, 79, 133, 138) e in gi79 anche a 384x758. Causa: lo scorrimento della finestra di proiezione (7.999.72/86/88, src/12) supponeva la scheda sotto ndc -0,30; misurata, l'orlo alto sta a ndc 0,0-0,05 a 384 e 0,17-0,34 a 360.
+- **Correzione** (src/12, blocco `_cur72`): ogni 12 fotogrammi della scelta si legge l'orlo vero di `[data-cpm=scelte]`; soglia +0,04 e bersaglio +0,14 sopra l'orlo (tetto 0,55, sotto il tabellone), tetto dello scorrimento al 50% solo quando lo chiede la scheda. Rosso `__CPM_NO_G2038`.
+- Misura: eroe coperto 0 su 12 (verde) contro 6 su 12 (rosso). A 384x758 l'aspetto cambia solo dove l'eroe stava sotto la scheda (gi79, gi14 al bordo). Foto `scheda-eroe-prima-dopo.jpg`.
+- Guardiano `npm run scheda-2038` (riga src/12 della mappa). Verdi: pannello-72, sotto-86, test:logic, mappa-unica. `apre-88` è rosso anche col mio rimedio spento (2 campioni contro 3-4, tutti al 2° campione con la camera ancora in viaggio, valori -571..-4930 px): preesistente, non mio. Non girati: hero-in-frame, framing-guard (lo scorrimento vale solo nella scelta).
+- In orizzontale alcune teste di AVVERSARI piccole stanno sotto i tasti (gi146, 161, 168): non toccato.
+
+## Giro 2039 / PO-2266 — partita su schermi estremi e telefono girato (solo misura)
+
+Sonda `tests/visual/schermi-2039.mjs` (corpi accesi): 8 scene × 6 schermi (915x412, 740x360, 1180x820, 820x1180, 884x1104, 412x960), nella scelta e in 14 campioni dell'esito; testa e piedi dell'eroe, pallone e pali proiettati contro testi, tasti e riquadri opachi. Modo `CPM_GIRO=1`: telefono girato a metà scena (verticale→orizzontale e ritorno).
+- Nessun difetto legato allo schermo. Eroe nel quadro e non coperto nell'86-100% dei campioni ovunque; le coperture rimaste sono lo stacco nero voluto (riquadro `inset:0` sopra la tela). gi133 esce dal quadro anche a 384x758 (dipende dall'esito, non dallo schermo). Un caso di eroe minuscolo (alt 0,03) su tablet non si ripete su pagina nuova (0,145).
+- Telefono girato: aspetto della camera sempre uguale alla tela (0 scarti su 112 campioni), nessun ritaglio.
+- Grafiche TV del ramo 1gj7dl (426c7d5d), sonda `tests/visual/tv-2039.mjs`: cartello del recupero 0-4% del campo, mai fuori schermo. **Tabellone dei rigori in orizzontale**: copre il 48% della tela a 740x360 (pali coperti, pallone 1 volta su 2) e 40% a 915x412; a 740x360 sotto la tela resta una fascia nera di 37 px. Misure e foto (`rigori-orizzontale-2039.jpg`) mandate al thread della grafica televisiva, che lo corregge.
+
+## Giro 2040 / PO-2267 — tagli di teste, mani e spalle dopo i cambi del 24/12 (base main 7.999.691)
+
+Sonda `inquadra-1914.mjs` estesa: per i protagonisti (alti almeno metà del più grande, per metà nel quadro) conta testa, mani e spalle fuori dal quadro (`protTesta/protMani/protSpalle/protDett`). 26 scene fuori campo × 7 schermi (384x758, 360x640, 412x915, 915x412, 740x360, 820x1180, 1180x820), corpi accesi, `CPM_FERMO=1` per numeri e foto nello stesso istante.
+- Unico taglio vero: **autografi in verticale**, la fila della foto (9 persone) usciva dai due bordi con spalle e mani (3 protagonisti a 360/384/412, 1 a 820x1180). Firma: è il primo piano voluto sulle mani; ritiro: un giocatore in corsa al bordo; bordocampo: vive in un riquadro al 46%, a schermo pieno non si giudica.
+- Correzione (src/16 `AutografiStage883`, `_fov`): con lo schermo più alto che largo il campo orizzontale non scende sotto tan 0,277 (`_FILA2040`), tetto 68; orizzontale invariato. 3→0 a ogni misura verticale, 1→0 su tablet. Costo: la fila è più piccola (altezza 0,31→0,255 a 384). Foto `autografi-fila-prima-dopo.jpg`.
+- Guardiano `npm run autografi-2040` (riga src/16), rosso `__CPM_NO_G2040`. Verdi: autografi-1877, autografi-1023, autografi-883, orizzontale-1914, test:logic, mappa-unica.
+- Panchine 2107-2108 non ancora su main: da provare quando arrivano. Zona mista dell'intervista: in rifacimento, da provare alla riconsegna.
+
+## Giro 2041 (PO-2268): zona mista col telefono in orizzontale
+
+Misurato con `zm-2041.mjs` sul ramo della zona mista (d217bce3), corpi accesi, 5 istanti per misura:
+- in verticale (360, 384, 412, anche col testo +30%) e sul tablet la zona mista e' a posto; le risposte si raggiungono sempre;
+- a 915x412 la scena era una striscia di 50 px sotto il foglio della domanda (teste coperte 10 su 10, mani 40, spalle 40);
+- a 740x360 scena 155 px e mani sotto il foglio.
+
+Correzione (src/16, `pc416`/`_oriz2041`): da 640 px di larghezza, schermo largo almeno 1,25 volte l'altezza e basso meno di 600 px,
+l'impaginazione del PC (giro 416): scena a sinistra, foglio a destra largo meta' schermo (300-520 px). Dopo: 915x412 scena 279 px,
+740x360 220 px, zero parti coperte. Guardiano `npm run zona-mista-2041` (verde e rosso `__CPM_NO_G2041`). Verdi: zona-mista-2048
+(verde e rosso), intervista-pc-416, test:logic, mappa-unica. Foto: zona-mista-orizzontale-prima-dopo-2041.jpg. Commit d1f990ad.
+
+## Giro 2042 (PO-2269): le panchine nuove (2107-2108) non coprono nessuno — solo misura
+
+Sonda `pa-2042.mjs` (tunnel-245 + testimone dei corpi coperti da panchina/pensilina), corpi accesi, ingresso in campo e sostituzione,
+panchine di prima (main 7.999.691) contro panchine nuove (c8eyn1 815c69b6):
+
+| Misura | Ingresso: coperte prima / dopo | Sostituzione, scelta: mani+teste coperte prima / dopo |
+|---|---|---|
+| 412x915 | 0 / 0 | 89 / 58 |
+| 360x640 | 0 / 0 | 232 / 169 |
+| 915x412 | 0 / 0 | 23 / 0 |
+| 820x1180 | 0 / 0 | 20 / 22 |
+
+All'ingresso nessuno e' coperto, con le panchine vecchie e con le nuove; nessun tratto fuori quadro nuovo. Il residuo della
+sostituzione c'era gia': la camera segue il sostituto da dietro la panchina e chi sta sotto la pensilina (x -6,5, z -36,2) o
+appena oltre si vede attraverso la panchina. Non e' un difetto delle panchine nuove: nessuna correzione. Foto
+panchine-ingresso-prima-dopo-2042.jpg (360, 412, 915x412, tablet; prima a sinistra, dopo a destra).
+
+## Giro 2043 (PO-2270): ripasso delle scene fuori dal campo sulla 7.999.699 — solo misura
+
+`inquadra-1914` (CPM_FERMO=1) su 18 scene × 5 misure (384x758, 360x640, 412x915, 915x412, 820x1180), esclusi aerei, presentazione
+e alberi del ritiro (li rifa' il thread degli ambienti). La sonda ora monta anche la festa dello spogliatoio (`festa` da
+zfight-scene-1241; varianti con `CPM_FLAGS='{"__CPM_SCENA_festa":"selfie"}'`).
+- Protagonisti con testa, mani o spalle fuori: solo firma (primo piano voluto sulle mani, altro thread), bordocampo (vive nel
+  riquadro del 46%), parata sul tablet (un compagno a bordo quadro, il gruppo continua fuori: non e' un difetto sicuro).
+- Lettino (infermeria, fisio), pullman della parata, beneficenza (impegno, ospedale, scuola), sala, galà, autografi: puliti.
+  autografi-2040 verde (0 tagli su 5 misure) e rosso.
+- Festa (secchio, cerchio, selfie) a 9 s: nessun protagonista tagliato su nessuna misura; a 6 s e' ancora il mister.
+- Ingresso coi bambini per mano (pa-2042, nazionale e partita normale, 384x758 e 915x412): nessuno coperto dalle panchine; la fila
+  nella carrellata scorre oltre il bordo per regia (giro 255). Foto ingresso-bambini-384-orizzontale-2043.jpg.
+Nessuna correzione: nessun taglio nuovo nato coi cambi della 7.999.692-699.

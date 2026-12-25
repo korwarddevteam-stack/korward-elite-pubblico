@@ -4,6 +4,8 @@
    il riflesso in piedi (gk_block).
    Misura: la distanza dal pallone della mano piu' LONTANA, nel fotogramma migliore (in piedi si para a due mani). Prima: 0,65-0,73 u, e gi115
    andava 2,2 u dalla parte opposta e tornava di corsa. Verde: ogni scena <= 0,55 u e mediana <= 0,46. Rosso (__CPM_NO_G1682): mediana >= 0,55.
+   [giro 2031] In entrambi i bracci il portiere parte dalla posizione avanzata di prima (__CPM_NO_G2031): con quella nuova il braccio rosso scende a
+   mediana 0,54 (soglia 0,55) e non separa piu'; il verde non cambia (misurato 0,25 0,31 0,32 0,42 anche con la posizione nuova). Soglie invariate.
    Meno di 2 riflessi giudicati = non giudicato = rosso. CPM_CASI="gi:azione,..." per scene nominate. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -14,7 +16,7 @@ const LIM = 0.55, MED = 0.46, MED_ROSSO = 0.55;
 
 async function scena(gi, az, flag) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  if (f) window[f] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  window.__CPM_NO_G2031 = 1; if (f) window[f] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M1682; if (M && !r.getRenderTarget() && S.isScene) { try { M.tick(S); } catch (e) { M.err = String(e); } } return M ? undefined : orig(S, C); }; return r; };

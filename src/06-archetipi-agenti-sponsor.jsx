@@ -484,6 +484,24 @@ const AGENT_CHECKIN_OPTS=[
   {id:"guardo", label:"Credo sia il momento di guardarci intorno.",    eff:{rapport:2,nota:"esplora",task:"cerca_offerte"}},
   {id:"via",    label:"Voglio cambiare completamente aria.",           eff:{rapport:1,morale:-2,nota:"partire",task:"cerca_offerte",listed:true}},
 ];
+/* [giro 2057 · PO-2284, coordinatore 24/12 «eventi e dialoghi fuori dal campo su tre stagioni»] MISURATO (carriera vera di 3 stagioni,
+   misura-racconti-1480 + misura-ripetizioni-1981): il confronto col procuratore torna 5 volte e le quattro risposte (e le sue
+   repliche) erano identiche ogni volta. Ora ruotano con l'apertura del giro 1981 (stesso indice), stesso senso e stessi effetti:
+   la scelta resta la stessa, cambia come la dici. La prima forma della risposta «felice» comincia sempre con «Sto benissimo qui.».
+   Rosso __CPM_NO_G2057. */
+const ALT_OPTS2057={
+  felice:["Sto benissimo qui.","Sto benissimo qui. Non cambierei niente.","Sto benissimo qui. Mi sento a casa.","Sto benissimo qui. Per me si resta."],
+  ruolo:["Sto bene, ma vorrei sentirmi più importante.","Mi trovo bene, però voglio contare di più.","Qui sto bene, ma mi manca un ruolo più centrale.","Va bene così, ma vorrei pesare di più in squadra."],
+  guardo:["Credo sia il momento di guardarci intorno.","Forse è ora di sentire cosa c'è in giro.","Non chiudo nessuna porta: guardiamoci intorno.","Vediamo chi si fa avanti, senza fretta."],
+  via:["Voglio cambiare completamente aria.","Ho bisogno di andare via, di ripartire altrove.","È ora di cambiare squadra, senza dubbi.","Voglio una piazza nuova, il prima possibile."],
+};
+const ALT_REPLY2057={
+  felice:["Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.","Bene così. Teniamo la barra dritta e facciamo crescere il tuo valore qui.","È la risposta che speravo. Resto vigile, ma niente telefonate per ora.","Allora si lavora qui. Se cambia qualcosa, me lo dici tu per primo."],
+  ruolo:["Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.","Ne parlo io con la società. Tu continua a dare tutto in allenamento: il resto lo porto io sul tavolo.","Lo farò presente, con i modi giusti. Lo spazio si conquista, ma va anche chiesto.","Ci penso io a farlo sapere. Tu fatti trovare pronto quando arriva l'occasione."],
+  guardo:["Va bene. Giro il tuo nome con discrezione e vediamo chi si muove — senza forzare niente.","D'accordo. Qualche telefonata discreta e vediamo che aria tira.","Ricevuto. Ascolto il mercato in silenzio e ti porto solo cose serie.","Va bene: comincio a sondare, senza far rumore."],
+  via:["Ricevuto. Da adesso lavoro perché tu abbia una scelta vera davanti, non la prima che capita.","Chiaro. Mi muovo da subito, ma voglio portarti una destinazione giusta, non una qualsiasi.","Capito. Da oggi cerco la strada per farti partire, e bene.","D'accordo. Lavoro per portarti via, ma alle condizioni giuste."],
+};
+function agentReply2057(id,p,ag){try{if(typeof window!=="undefined"&&window.__CPM_NO_G2057)return AGENT_CHECKIN_REPLY[id];const q=agentCheckinAsk(p,ag);const L=ALT_REPLY2057[id];return (L&&L[(q.n2057|0)%L.length])||AGENT_CHECKIN_REPLY[id];}catch(_e){return AGENT_CHECKIN_REPLY[id];}}
 const AGENT_CHECKIN_REPLY={
   felice:"Mi fa piacere sentirlo. Allora non ho fretta di muovermi: si costruisce da qui.",
   ruolo:"Questo è un discorso che posso fare io, e lo farò. Il campo devi guadagnartelo, ma qualcuno deve anche ricordarglielo.",
@@ -519,8 +537,14 @@ function agentCheckinAsk(p,ag){
   const _n1981=(typeof window!=="undefined"&&window.__CPM_NO_G1981)?0:(((_p.season||1)-1)*3+Math.floor((_p.week||1)/13)+((typeof hashStr==="function")?Math.abs(hashStr(String((a&&a.name)||"ag"))):0))%4;
   const _AP1981=["Abbiamo fatto parecchia strada negli ultimi mesi.","Volevo fare il punto con te, con calma.","Ci sentiamo spesso, ma oggi voglio parlarti per bene.","Prima di fare qualsiasi telefonata voglio sentire te."];
   const _DO1981=["Dimmi sinceramente: sei felice qui?","Parliamoci chiaro: qui stai bene?","Te lo chiedo senza giri di parole: sei contento qui?","Una domanda sola, e voglio la verità: qui ti trovi bene?"];
+  /* [giro 2057] anche la lettura del procuratore ha piu' forme per lo stesso tema (stipendio: 4 volte identica in 3 stagioni) */
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G2057)){const LT={
+    "Il tuo contratto non rispecchia più il giocatore che sei diventato.":["Il tuo contratto non rispecchia più il giocatore che sei diventato.","Guadagni come il giocatore di due anni fa: non sei più quello.","Il tuo ingaggio è rimasto indietro rispetto a quello che dai in campo.","Sul contratto sei sottovalutato, e lo sanno tutti."],
+    "Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.":["Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.","Le cose vanno bene, a te e alla squadra: non c'è motivo di correre.","Stai facendo bene e il gruppo ti segue. Io starei tranquillo.","Il momento è buono, per te e per il club. Nessuna fretta."],
+    "Ti seguo da un po' e volevo sentire la tua, prima di muovermi.":["Ti seguo da un po' e volevo sentire la tua, prima di muovermi.","Prima di qualsiasi mossa voglio capire cosa pensi tu.","Non faccio niente senza sentirti: dimmi tu come la vedi.","Ho delle idee, ma prima voglio la tua opinione."]};
+    const _L=LT[lettura];if(_L)lettura=_L[_n1981%_L.length];}
   return{apertura:_AP1981[_n1981],ricordo,lettura,
-    domanda:_DO1981[_n1981],opzioni:AGENT_CHECKIN_OPTS,temi:adv.temi};
+    domanda:_DO1981[_n1981],opzioni:(typeof window!=="undefined"&&window.__CPM_NO_G2057)?AGENT_CHECKIN_OPTS:AGENT_CHECKIN_OPTS.map(o=>({...o,label:(ALT_OPTS2057[o.id]||[o.label])[_n1981%((ALT_OPTS2057[o.id]||[1]).length)]||o.label})),n2057:_n1981,temi:adv.temi};
 }
 
 /* L'esito, puro: dalla scelta ai campi da scrivere. Chi chiama applica — cosi' la regola e'
@@ -539,7 +563,7 @@ function agentCheckinApply(p,optId){
   return out;
 }
 if(typeof window!=='undefined'){window.agentCheckinDue=agentCheckinDue;window.agentCheckinAsk=agentCheckinAsk;
-  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;}
+  window.agentCheckinApply=agentCheckinApply;window.AGENT_CHECKIN_OPTS=AGENT_CHECKIN_OPTS;window.AGENT_CHECKIN_REPLY=AGENT_CHECKIN_REPLY;window.agentReply2057=agentReply2057;}
 
 /* [Voce nuova · richiesta PO 14/12 «All'agente devo poter chiedere se fattibile di andare a giocare nella squadra del cuore» + 11/12
    «potrebbe essere interessante anche mettere voglio fare un'esperienza all'estero, se sì dove, prova a cercarmi qualche squadra»]
@@ -641,7 +665,45 @@ function contattoClubAgente(p,clubId){
   if(_noCuore())return null;const v=valutaClubAgente(p,clubId);if(v.esito!=="si")return null;
   const o=generateTransferOffer(p,{mode:"club",clubId,forza:true});
   return(o&&o.club&&o.club.id===clubId)?{...o,pista:(p.pistaAgente&&p.pistaAgente.tipo)||"cuore"}:null;}
-if(typeof window!=='undefined'){window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
+/* [giro 2278 · PO-2505, Antonio 25/12 «L'agente chiede se vuoi giocare nella squadra del cuore, o viceversa l'eroe può chiederlo»]
+   LA DOMANDA DELL'AGENTE. Il lato dell'eroe c'era (tasto nel tab Agente), quello dell'agente no. Non e' una finestra in piu': quando il
+   confronto periodico e' maturo e le condizioni ci sono, quel confronto parla della squadra del cuore invece di chiedere «sei felice
+   qui?» (`agentCheckin.tema`="cuore", deciso nel chokepoint settimanale). Quindi stessa cadenza e stesse fermate di «Vai al prossimo
+   momento». Condizioni: professionista sotto contratto, non in prestito, non infortunato ne' in ritiro, mercato aperto con la ricerca
+   ancora da usare, nessuna trattativa in corso, almeno un confronto gia' fatto. Se il cuore non l'hai mai detto te lo fa scegliere; se lo
+   sa, chiede solo quando valutaClubAgente dice «si'». `cuoreChiesto` {r,s,w,n}: «no» e «fatto» (contatto avviato) = mai piu'; «attesa» =
+   torna una sola volta, quando diventa possibile. Campi opzionali e additivi: nessun SAVE bump. Rosso window.__CPM_NO_G2278. */
+function cuoreAgente2278(p){
+  if(_noCuore()||(typeof window!=="undefined"&&window.__CPM_NO_G2278)||typeof CLUBS==="undefined")return null;
+  const _p=p||{},S=+_p.season||1,ag=_p.agent,q=_p.cuoreChiesto||null;
+  if((_p.proStatus||"u18")!=="pro"||!_p.hasAgent||!ag||!ag.lastCheckin||!_p.club)return null;
+  const _sn=ag.since||{};if(+ag.lastCheckin.s===+_sn.s&&+ag.lastCheckin.w===+_sn.w)return null;/* l'ingaggio timbra lastCheckin: il primo confronto resta quello di sempre */
+  if(_p.loan||_p.contractExpired||_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0)||_p.retireAnnounced===S)return null;
+  try{if(typeof statoPausa913==="function"&&statoPausa913(_p)==="ferma")return null;}catch(_e){}
+  try{if(typeof addio1514==="function"&&addio1514(_p))return null;}catch(_e){}
+  if(!mercatoApertoAg(_p)||_p.windowOfferUsed||_p.offerta201)return null;
+  if(_p.transferSaga&&!_p.transferSaga.delivered&&_p.transferSaga.season===S)return null;
+  if(_p.pistaAgente&&_p.pistaAgente.tipo!=="cuore")return null;
+  if(q&&(q.r==="no"||q.r==="fatto"||(+q.n||0)>=2))return null;
+  const club=_p.cuoreClub?CLUBS.find(c=>c.id===_p.cuoreClub):null;
+  if(!club)return q?null:{tipo:"scegli",club:null,apertura:"Oggi niente contratti e niente numeri: voglio sapere una cosa di te.",
+    lettura:"Quasi tutti, da bambini, hanno una squadra per cui fanno il tifo. Se la conosco, posso tenerla d'occhio per te.",
+    domanda:"Ti piacerebbe giocare nella tua squadra del cuore?",si:"Sì. Ti dico qual è.",no:"No, preferisco non mischiare le cose."};
+  if(club.id===_p.club.id||valutaClubAgente(_p,club.id).esito!=="si")return null;
+  return{tipo:"cuore",club,apertura:(q||_p.pistaAgente)?`Ti ricordi quando abbiamo parlato ${artClub1426(club.n,"di")}?`:"C'è una cosa che non c'entra con i soldi, e te la devo chiedere.",
+    lettura:`So quanto conta per te. Ho guardato il tuo livello e i loro conti: oggi non è più solo un sogno.`,
+    domanda:`Vuoi giocare ${artClub1426(club.n,"in")}, la tua squadra del cuore?`,si:"Sì, è quello che ho sempre voluto.",no:"No, sto bene dove sono."};}
+/* l'esito, puro. r: "no" | "attesa" | "fatto"; cuore = id scelto; pista = true lascia la pista aperta sul club del cuore */
+function cuoreRisposta2278(p,{r,cuore,pista}={}){
+  const _p=p||{};const S=_p.season||1,W=_p.week||1,id=cuore||_p.cuoreClub||null;
+  const out={agentCheckin:{due:false,s:S,w:W},cuoreChiesto:{r:r||"no",s:S,w:W,n:((_p.cuoreChiesto&&+_p.cuoreChiesto.n)||0)+1}};
+  if(id)out.cuoreClub=id;
+  if(_p.agent){out.agent={..._p.agent,rapport:Math.max(0,Math.min(100,(+_p.agent.rapport||50)+3)),lastCheckin:{s:S,w:W}};
+    if(pista&&typeof agentRemember==="function")out.agent.memory=agentRemember(_p.agent.memory,{k:"decisione",v:"esplora",s:S,w:W});}
+  if(pista&&id){const c=CLUBS.find(x=>x.id===id);out.pistaAgente={tipo:"cuore",id,lg:(c&&c.lg)||null,s:S,w:W};}
+  else if(_p.pistaAgente&&_p.pistaAgente.tipo==="cuore")out.pistaAgente=null;
+  return out;}
+if(typeof window!=='undefined'){window.cuoreAgente2278=cuoreAgente2278;window.cuoreRisposta2278=cuoreRisposta2278;window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
   window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
   window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;}
 

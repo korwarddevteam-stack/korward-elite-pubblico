@@ -140,7 +140,7 @@ if (!process.env.CPM_SOLO_NODE) {
       if (tabOk !== res.length) fail.push('B verde: tabellino della gara con gol attribuiti male o assente');
       if (conRiep.length === 0) console.log('(B) ⚠️ nessuna partita con scelta: il ramo DOM non e\' giudicato (il banco A resta il giudice)');
     } else {
-      const vec = conRiep.filter(p => p.racconti.length && p.racconti.every(r => p.riep.includes(r.breve)) && !p.riep.includes('fino al fischio')).length;
+      const vec = conRiep.filter(p => p.racconti.length && p.racconti.every(r => p.riep.includes(r.breve)) && !p.riep.includes('fino al fischio') && !p.riep.includes('prima del fischio')/* [giro 2235] la riga nuova */).length;
       console.log(`(B) rosso: riepilogo con la riga a +5' ${vec}/${conRiep.length}`); if (!conRiep.length || vec !== conRiep.length) fail.push('B rosso non riconosciuto');
     }
   }));

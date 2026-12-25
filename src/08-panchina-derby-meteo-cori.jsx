@@ -680,7 +680,11 @@ function calcCoachDecision(player,matchWeight=1,rng){
   //   sopra la media si prende il posto, chi è sotto livello resta più spesso in panchina (realismo "2-3 stagioni da riserva")
   const _clubLvl=player.club?.prestige||player.club?.p||65;
   const _ovrEdge=(player.ovr||60)-_clubLvl;
-  score+=clamp(_ovrEdge*0.7,-12,14);
+  /* [giro 2098 · scelta di Antonio 24/12 17:50 Roma «Sì, convocazioni dalla forza»] SOTTO IL LIVELLO DELLA ROSA SI GIOCA MENO. Il malus
+     si fermava a -12 da 17 punti sotto in giu': una punta da 48 in un club da 95 valeva come una da 78 e giocava 32 gare su 34 (carriera
+     vera Torino Athletic). Fino a 15 punti sotto resta com'era (le fasi di difficolta-156 stanno tutte li'); oltre, 1,2 a punto fino a -45. */
+  const _g2098=(player.proStatus||'u18')==='pro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G2098);
+  score+=(_g2098&&_ovrEdge<-15)?Math.max(-45,-10.5+(_ovrEdge+15)*1.2):clamp(_ovrEdge*0.7,-12,14);
   /* [giro 69 PO-156 «A — Curva netta», rosso __CPM_NO_156] L'ETA' PESA SULLA SCELTA DEL MISTER, E LA SCELTA E' GRADUATA. Misurato
      (banco L6-bis, giro 67 §4): titolare 93,5% a 17-20 anni e 95% a 31+, nessuna gavetta e nessun declino. E il punteggio ha una
      distribuzione strettissima (sonda giro 69: una penalita' fissa di 13 punti portava la gavetta da 86% a 0% di titolarita'):
@@ -693,9 +697,12 @@ function calcCoachDecision(player,matchWeight=1,rng){
     const _u156=(Math.abs(hashStr("cd156|"+(player.season||1)+"|"+(player.week||1)+"|"+(player.name||"")))%1000)/1000;_tit156=_u156<1/(1+Math.exp(-(score-50)/8));}
   score=clamp(score,0,100);
   let status,reason,entryMinute=60;
-  if(trust<12||(score<25&&trust<30)){
+  /* [giro 2098] TRIBUNA: molto sotto il livello della rosa (15+ punti) e col punteggio basso il mister a volte non ti porta. Probabilita'
+     da 0 (punteggio 35) a 0,8 (punteggio 11), estratta da un hash di stagione/settimana/nome: la stessa gara da' sempre la stessa scelta. */
+  const _tr2098=_g2098&&_ovrEdge<=-15&&score<35&&((Math.abs(hashStr("cd2098|"+(player.season||1)+"|"+(player.week||1)+"|"+(player.name||"")))%1000)/1000)<clamp((35-score)/30,0,0.8);
+  if(trust<12||(score<25&&trust<30)||_tr2098){
     status="not_called";
-    reason=trust<12
+    reason=_tr2098&&trust>=12&&!(score<25&&trust<30)?"Il mister ha scelto altri: la rosa è di un altro livello. In tribuna stavolta, il posto si conquista in allenamento.":trust<12
       ?"Il mister non ha fiducia in te in questo momento. Non sei nei convocati."
       :(fatigue>80?"Non sei in condizione fisica di giocare. Ti serve riposo.":"Il tecnico ha preferito altri. Lavora in allenamento per riconquistare un posto.");
   } else if((_tit156!=null?!_tit156:score<50)||fatigue>78){
@@ -974,7 +981,7 @@ function applicaPartenze437(p,newSeason,newTeammates){
 }
 /* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
 function CardSaluti437({player,onChiudi}){
-  const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
+  const S=player&&player.saluti437;if(_no437()||(typeof svincolato2100==="function"&&svincolato2100(player))/* [giro 2100] lo svincolato non e' piu' in quello spogliatoio */||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
   return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Lo spogliatoio cambia</div>
     {S.list.map(x=>{const ar=archDi1514(x.arch,{age:x.te},x.nome,x.eta)||{};
@@ -1177,8 +1184,16 @@ function pattoProposta872(p){try{
   const cid=p.club.id||p.club.n,capo=capoCurva872(cid),N=cognome872(p.name),d=pattoDerby872(p);
   const h=hashStr((p.name||"x")+"|"+cid+"|"+sn+"|patto872");
   const k=d&&(h%3)!==0?"derby":(h%2?"resta":"curva");
-  const t=k==="derby"?"«"+N+", il "+d.name+" contro "+d.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d.week+".»"
-    :k==="resta"?"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»"
+  /* [giro 2062 · PO-2289] MISURATO (carriera vera di 4 stagioni): la richiesta del derby usciva identica ogni stagione alla settimana 3;
+     nella stagione dell'addio annunciato il «resta» parlava di «valigie a gennaio». Ora quattro forme del derby (dalla stagione) e un
+     «resta» d'addio. Patto, scadenza ed effetti invariati. Rosso __CPM_NO_G2062. */
+  const _n2062=typeof window!=="undefined"&&window.__CPM_NO_G2062,_v2062=_n2062?0:((sn-1)%4),_ad2062=!_n2062&&typeof addio1514==="function"&&addio1514(p);
+  const _der2062=["«"+N+", il "+d?.name+" contro "+d?.oppN+" è la nostra partita. Promettici un gol lì, alla settimana "+d?.week+".»",
+    "«"+N+", segnati la settimana "+d?.week+": "+d?.name+" contro "+d?.oppN+". Lì un gol vale una stagione. Ce lo prometti?»",
+    "«Il "+d?.name+" non è una partita come le altre, "+N+". Contro "+d?.oppN+", alla settimana "+d?.week+", vogliamo il tuo gol. Promesso?»",
+    "«Quest'anno il "+d?.name+" lo decidi tu, "+N+". Settimana "+d?.week+", contro "+d?.oppN+": promettici che la butti dentro.»"];
+  const t=k==="derby"?_der2062[_v2062]
+    :k==="resta"?(_ad2062?"«Sappiamo che è l'ultima, "+N+". Promettici che la chiudi qui, con questa maglia, fino all'ultima giornata.»":"«Leggiamo i giornali, "+N+". Promettici che resti con noi fino a fine stagione: niente valigie a gennaio.»")
     :"«Quando si perde, i nostri vengono sotto la curva a metterci la faccia. Promettici che dopo la prossima sconfitta ci vieni.»";
   return {k,capo,cid,t,dw:d&&k==="derby"?d.week:null,dopp:d&&k==="derby"?d.opp:null,dn:d&&k==="derby"?d.name:null,doppN:d&&k==="derby"?d.oppN:null};
 }catch(_e){return null;}}

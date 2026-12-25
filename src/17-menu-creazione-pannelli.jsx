@@ -801,6 +801,7 @@ function promesseOfferta915(club,player,usati){try{/* usati: mister gia' promess
 }catch(_e){return null;}}
 if(typeof window!=="undefined"){window.__CPM_PROM915=promesseOfferta915;window.__CPM_PROMS915=promesseOfferte915;window.__CPM_MIS915=misuraProvini915;}/* [giro 915] solo collaudo */
 function OffersScreen({player,trialStats,onChoose}){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308] */
   const _dk=window.innerWidth>=640;
   /* [giro 289 · PO-548, decisione PO 19/11 «Riquadro compatto»] DA PC (>= 1024 px) i due «Scegli» avevano due stili: MISURATO, non era un
      difetto del riquadro ma la selezione da tastiera (selIdx parte da 0, il tasto selezionato e' «primary», gli altri «secondary»), che col
@@ -874,7 +875,7 @@ function OffersScreen({player,trialStats,onChoose}){
               </div>
               {_g915()&&(()=>{const pr=prom915[i];if(!pr)return null;const riga=(l,v,n)=>(<div style={{display:"flex",gap:SP.sm,alignItems:"baseline"}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:76,flexShrink:0}}>{l}</span><span style={{fontSize:FS.caption,color:TH.text,lineHeight:1.4}}><strong>{v}</strong>{n?<span style={{color:TH.muted}}> · {n}</span>:null}</span></div>);
                 return(<div data-cpm="offerta915" style={{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.divider,display:"flex",flexDirection:"column",gap:3}}>
-                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",`tu ${pr.livello}, la rosa ${pr.livelloRosa}`)}
+                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",(typeof window!=="undefined"&&window.__CPM_NO_G2233)?`tu ${pr.livello}, la rosa ${pr.livelloRosa}`:null)/* [giro 2233 · PO-2460] test critico A2: «la rosa 23» era il prestigio del club (gia' scritto sopra, «Prestigio 23/100»), non la forza della squadra: il confronto col tuo 65 non aveva senso. Rosso __CPM_NO_G2233 */}
                   {pr.mister&&riga("Mister",String(pr.mister.name).replace(/^Mister /,""),pr.mister.style)}
                   {pr.stadio&&riga("Dove giochi",pr.stadio.name,`${(pr.stadio.cap||0).toLocaleString("it-IT")} posti${pr.stadio.tipo?" · "+pr.stadio.tipo:""}`)}
                   {riga("Crescita",`+${pr.crescita}% in allenamento`,`3 di base${pr.titolare?" + 2 da titolare":""}${pr.crescita-3-(pr.titolare?2:0)>0?" + 2 strutture":""}, per la stagione`)}
@@ -908,6 +909,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
   const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
      erano (prop resume dal boot: provino corrente, risultati, stessi avversari) e ogni avanzamento viene
      PERSISTITO su cpm-trial-prog → chiudere l'app a metà non azzera più la creazione. */
@@ -2397,6 +2399,14 @@ function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
+/* [giro 2247 · PO-2474] IL DUELLO C'E' FINCHE' SI PUO' VINCERE. La card «Duello capocannoniere» usciva a qualunque distacco (visto «a -13»), e
+   guardava solo chi sta un posto sopra, non il primo. Ora conta il distacco dal PRIMO contro le giornate di campionato che restano: al massimo
+   un gol da rosicchiare ogni tre giornate (chi segna per primo continua a segnare). A pari gol o davanti la card resta sempre.
+   Rosso __CPM_NO_G2247. */
+function giornateResta2247(p){const c=(p&&p.calendar)||[];const w=(p&&p.week)||1;const L=c.filter(m=>m&&(!m.type||m.type==="league")&&(m.matchday||0)<900);/* coppe e Nazionale hanno giornate da 900 in su */
+  return L.length?L.filter(m=>!m.played&&!m.result&&(m.week||0)>=w).length:Math.max(0,34-Math.max(0,((p&&p.week)||1)-1));}
+function duelloAperto2247(p,tb){if(typeof window!=='undefined'&&window.__CPM_NO_G2247)return true;const io=(tb||[]).find(x=>x&&x.isPlayer);if(!io||!tb[0])return true;
+  const d=(tb[0].goals||0)-(io.goals||0);return d<=0||d<=Math.ceil(giornateResta2247(p)/3);}
 function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,{week:wk,all:true})||[];
   if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
   const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
@@ -2421,6 +2431,42 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
   const wk=(p.season||1)*100+(p.week||1);let cal=p.popCalo1511||0;
   if(v>T&&prev>T&&((p.week||1)%2===0)&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
   if(v===cur&&p.popRif1511===v&&(p.popCalo1511||0)===cal)return p;return {...p,popularity:v,popRif1511:v,popCalo1511:cal};}
+/* [giro 2099] FIDUCIA DEL MISTER DAI RISULTATI (in prova, scheda ad Antonio 24/12 «Le parole col mister devono poter portare la fiducia a
+   100 senza risultati?», consigliata «No, tetto dai risultati»). Misurato su tre carriere con risposte miste: in due stagioni +85 di fiducia
+   dalle risposte alle finestre e -6 dalle partite; una punta da 48 al Torino Athletic passa da 30 a 100 con 0 gol in 31 gare e la scelta
+   «convocazioni dalla forza» (giro 2098) vale solo il primo anno. Ora le risposte alzano la fiducia solo fino al tetto dei risultati:
+   55 senza voti, poi 55 + 30 per decimo di voto medio sopra 6,3 nelle ultime 6 gare con voto + 5 a gol in quelle gare, fra 55 e 100.
+   I cali passano sempre; chi e' gia' sopra il tetto (salvataggi, periodo no) scende di 1 a settimana. Rosso __CPM_NO_G2099 = come prima. */
+function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating!=null&&!m.nonConvocato&&!m.squalificato).slice(-6);
+  if(!M.length)return 55;const avg=M.reduce((a,m)=>a+(+m.rating||0),0)/M.length,g=M.reduce((a,m)=>a+(m.goals||0),0);
+  return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
+function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
+  if(!p||p.proStatus!=='pro')return p;const cur=+p.coachTrust||0;const prev=typeof p.fidRif2099==='number'?p.fidRif2099:cur;
+  const T=tettoFid2099(p);let v=cur;if(v>prev&&v>T)v=Math.max(T,prev);
+  const wk=(p.season||1)*100+(p.week||1);let cal=p.fidCalo2099||0;
+  if(v>T&&prev>T&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
+  if(v===cur&&p.fidRif2099===v&&(p.fidCalo2099||0)===cal)return p;return {...p,coachTrust:v,fidRif2099:v,fidCalo2099:cal};}
+/* [giro 2100] SVINCOLATO = SENZA SQUADRA (coordinatore 25/12, dal thread «Trovare errori giocando carriere intere» sulla 7.999.698).
+   Misurato: svincolato dopo un rinnovo rifiutato (fiducia bassa), «Fermati un anno» → «Vivi la settimana» proponeva il torneo di padel
+   coi compagni, «L'Ultimatum» del mister («o a gennaio saluti») e la Home «Gioca vs …» del club lasciato, che apriva il prompt e
+   registrava una gara simulata «non schierato». Chi e' svincolato non ha mister ne' compagni: la settimana vissuta e' una settimana
+   da solo (SVINC2100, solo testo, nessun effetto), i momenti di carriera e le saghe del club non partono, e la Home dice «Avanza»
+   (il campionato del vecchio club va avanti senza di te, come col tasto Avanza di prima). La Nazionale resta com'e' (gia' esclusa
+   da svincolato). Rosso window.__CPM_NO_G2100. */
+function svincolato2100(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2100)return false;
+  return !!p&&!!p.contractExpired&&(p.proStatus||"u18")==="pro"&&!p.loan&&!p.retired;}catch(_e){return false;}}
+const SVINC2100=[
+  {e:"🏃",t:"Corsa al parco all'alba, da solo. Nessun preparatore a contare le ripetute: le conti tu."},
+  {e:"🏋",t:"Palestra di quartiere: pesi, elastici e un vecchio sacco. Ti tieni in forma come puoi."},
+  {e:"⚽",t:"Partitella del giovedì con gli amici di sempre. Ti riconoscono, ma qui nessuno ti chiede niente."},
+  {e:"📺",t:"Guardi le partite in TV, quaderno sulle ginocchia. Segni i movimenti degli attaccanti che ti piacciono."},
+  {e:"🧘",t:"Stretching, sonno, cibo pulito. Senza un club la disciplina la metti tu, ogni giorno."},
+  {e:"🎯",t:"Un campo comunale libero e una rete di sacchi di palloni. Tiri in porta finché fa buio."},
+  {e:"📞",t:"Il telefono resta muto quasi tutta la settimana. Ti alleni lo stesso: quando chiameranno, devi farti trovare pronto."},
+];
+function settSvinc2100(p){const s=(p&&p.season)||1,w=(p&&p.week)||1;const ul=p&&p.svinc2100;
+  let i=Math.abs(hashStr("sv2100|"+s+"|"+w+"|"+((p&&p.name)||"")))%SVINC2100.length;if(ul===i)i=(i+1)%SVINC2100.length;return{i,...SVINC2100[i]};}
+if(typeof window!=='undefined'){window.svincolato2100=svincolato2100;window.settSvinc2100=settSvinc2100;}
 /* [giro 1510, PO-1732] gol della stagione segnati col club attuale: nella stagione del trasferimento si tolgono quelli segnati
    prima col club lasciato (gPrima1510 sulla memoria ex_club). Salvataggio vecchio senza il dato: 0 (non si sa, quindi nessun
    «record col club»). Rosso __CPM_NO_G1510: tutti i gol della stagione, come prima. */
@@ -2922,8 +2968,102 @@ const MONTHLY_COACH_REVIEWS=[
        andando), ma la battuta ora si sceglie dentro la fascia con la stessa regola delle risposte —
        ordine seedato dalla stagione+settimana invece che `pick` casuale — cosi' la sequenza e'
        riproducibile e la rotazione e' completa invece che casuale-con-ripescaggi. */
+/* [giro 2244 · PO-2471, Antonio 25/12 «Prendi spunto dal test critico e correggiamo / evolviamo il gioco»] LA PRIMAVERA HA LA SUA SETTIMANA.
+   Il mister parlava ogni settimana solo da professionista: in Primavera, la fase con cui il gioco comincia, la riga mancava 38 settimane
+   su 38. Stesse cinque fasce e stessa rotazione (nessuna frase torna prima delle altre della sua fascia), con le parole di chi allena un
+   ragazzo: la scuola, le basi, la prima squadra vista da sotto. Solo testo, nessun effetto. Rosso __CPM_NO_G2244. */
+function _g2244(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2244);}catch(_e){return true;}}
+const MISTER_PRIMAVERA_2244={
+  kaput:["Hai le gambe vuote. Questa settimana ti fermi, e non è un premio né una punizione.","Alla tua età ci si crede di gomma. Non lo sei: riposo, e ne riparliamo lunedì.","Ho parlato col preparatore: niente campo per te. Dormi, mangia bene, torna fresco.","Oggi guardi gli altri da bordo campo. Anche da lì si impara, se stai attento.","Il fisico di un ragazzo va aspettato. Io lo aspetto, tu non tirare la corda.","Niente partitelle, nemmeno al parco con gli amici. Mi hai capito benissimo.","Preferisco perderti una settimana che tre mesi. Scarico completo."],
+  stanco:["Ti vedo in ritardo di mezzo passo: è stanchezza, non voglia. Carico leggero.","Metà seduta con il gruppo, poi vai in piscina. Mi servi vivo sabato.","Tra scuola e campo le giornate sono lunghe. Questa settimana ti alleggerisco.","Riscaldamento, un po' di palla e via sotto la doccia. Le energie si contano.","Meno corsa e più testa: riguardati i movimenti e lascia respirare le gambe.","Non fare il giro in più per farti vedere. Ti vedo lo stesso.","Settimana calma. Chi impara a gestirsi adesso dura quindici anni."],
+  volo:["Stai facendo le cose per bene. Adesso falle anche quando nessuno guarda.","Di sopra mi hanno chiesto il tuo nome. Io ho risposto: «Lasciatemelo ancora un po'».","Bravo. Ma sabato ti conoscono già: dovrai trovare qualcosa di nuovo.","In questo momento ti riesce tutto. È la settimana giusta per provare il piede debole.","Ti do qualche pallone in più da giocare. Usali per far segnare anche gli altri.","Hai il passo giusto. Non correre a guardare la prima squadra: guarda la prossima palla.","Continua così e il problema sarà mio: trovarti avversari alla tua altezza."],
+  crisi:["Le ultime non sono andate. Succede a tutti quelli che poi ce la fanno.","Ripartiamo dal controllo e dal passaggio. Le cose semplici non tradiscono mai.","Hai la testa piena. Questa settimana ti chiedo una cosa sola: divertiti con la palla.","Dopo l'allenamento ti fermi con me dieci minuti. Guardiamo due azioni, senza processi.","Non ti giudico per tre partite. Ti giudico per come ti alleni dopo tre partite così.","Stai cercando la giocata difficile per farti perdonare. Fai quella giusta e basta.","Un ragazzo che sbaglia va bene. Uno che si nasconde no: voglio vederti chiedere palla."],
+  norma:["Settimana piena: tecnica martedì, partitella giovedì. Arriva dieci minuti prima.","I compiti prima, il campo dopo. Su questo con me non si tratta.","Lavoriamo su come ti smarchi: la palla arriva a chi si fa trovare.","Questa settimana ti voglio sentire in campo. Parlare è già giocare.","Cura i primi due tocchi. A questa età fanno tutta la differenza.","Chi sta attento alla lavagna corre la metà. Io la spiego una volta sola.","Niente di speciale in programma: allenarsi bene è già la cosa speciale.","Oggi si gioca a due tocchi. Chi pensa prima di ricevere si diverte, gli altri rincorrono.","I palloni li riporta dentro chi arriva ultimo. Vale anche per chi segna.","Ho messo un'ora di palle inattive. Noiosa, sì. Poi sabato mi ringraziate.","Prova una cosa nuova in allenamento, ogni giorno. In partita porti solo quelle che riescono.","Guarda come si muove chi gioca nel tuo ruolo, qui e di sopra. Poi fallo a modo tuo.","I genitori fuori dal cancello, le scuse fuori dallo spogliatoio. Dentro si lavora.","Chi gioca bene si nota. Chi corre per un compagno si ricorda."]};
+const MISTER_PRO_472={kaput:["Sei a pezzi. Riposo assoluto — non si allena in queste condizioni.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],
+  stanco:["Stai spingendo troppo. Lavoro leggero e poi recupero.","Gestiamo il carico: metà campo e piscina, la brillantezza va protetta.","Regime ridotto in settimana: mi servi fresco alla prossima.","Un po' di stanchezza si vede. Alleggeriamo, senza esagerare.","Meglio prevenire: settimana calibrata, niente strappi inutili.","Ti tengo a scartamento ridotto. Alla domenica devi arrivare pimpante.","Occhio ai carichi: la condizione è un tesoro, non la buttiamo via ora."],
+  volo:["Stai volando — intensifico il lavoro tecnico per sfruttare il momento.","Il momento è d'oro: aggiungo rifinitura e palle inattive, cavalchiamolo.","Chi è in fiducia deve toccare più palloni: settimana ad alta intensità tecnica.","Sei in fiducia e si vede: lavoriamo sulle giocate che ti stanno riuscendo.","Non cambio nulla di quello che funziona, ci metto solo un po' di brillantezza in più.","Quando uno è così, va assecondato: più libertà negli esercizi offensivi.","Continua a fare quello che fai. Io aggiungo solo qualche schema per te."],
+  crisi:["Dobbiamo migliorare. Doppio lavoro tecnico e fisico.","Ripartiamo dalle basi: possesso, movimenti, letture. Testa bassa.","Settimana di lavoro sporco: video, campo e ancora video. Ti rimetto in carreggiata.","Analisi degli errori e poi campo: voglio vederti reagire con i fatti.","Ti serve fiducia: lavoriamo su cose semplici che ti riescano bene.","Rivediamo insieme le ultime gare. Poi si suda per correggere.","Niente panico: torniamo all'essenziale e da lì risaliamo, passo dopo passo."],
+  norma:["Questa settimana puntiamo su tecnica e fisico. Segui il piano.","Programma standard ma fatto bene: cura i dettagli, fanno la differenza.","Lavoro equilibrato: tattica, ritmo e un occhio al recupero.","Routine collaudata: qualità negli esercizi, testa sul pezzo.","Settimana normale, ma la normalità fatta bene è già tanto.","Manteniamo la barra dritta: allenamento pulito e concentrazione.","Nulla di speciale in programma, se non farlo tutto al 100%."]};/* [giro 2263] le righe di sempre, in un posto solo: le usano pickCoachWeekMsg (rosso) e misterRiga2263 */
+/* [giro 2263 · PO-2490, Antonio 25/12 «Prendi spunto dal test critico…» e «spingi, spingi»] IL MISTER PARLA DELLA TUA SETTIMANA.
+   Misurato su 3 carriere × 3 stagioni da professionista (misura-2263): 26-33 righe del mister a stagione, 7 diverse, la piu' ripetuta 5-6 volte;
+   e tutte generiche, senza la partita che arriva ne' quella appena giocata. Ora: (1) le righe nascono da fatti veri (avversario, campo, coppa,
+   ultimo risultato, gol, classifica, momento dell'anno) e ogni fatto ha il suo mazzo; (2) memoria `misterVisti2263` (additiva, impronte delle ultime
+   60): una riga torna solo quando le altre adatte sono finite. {A} = avversario della settimana. Solo testo, nessun effetto. Rosso __CPM_NO_G2263. */
+function _g2263(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2263);}catch(_e){return true;}}
+const MISTER_FATTI_2263={
+  derby:["È la settimana del derby. In allenamento voglio intensità, fuori voglio silenzio.","Contro {A} non serve che ti carichi io. Mi serve che resti lucido.","In città parlano solo del derby. Noi parliamo di marcature e palle inattive.","{A}: questa la ricordano per anni. Prepariamola come tutte le altre, solo meglio."],
+  coppa:["C'è la coppa: gara secca, non si rimedia la settimana dopo. Attenzione ai dettagli.","{A} in coppa: proviamo i rigori a fine seduta. Non si sa mai.","In coppa chi sottovaluta va a casa. {A} non aspetta altro.","Gestisco le forze in vista della coppa, ma {A} la prendiamo sul serio.","La coppa è la strada più corta per alzare qualcosa. Teniamola aperta."],
+  europa:["Notte europea contro {A}. Ritmi diversi: la palla va mossa a un tocco in meno.","In Europa ogni errore costa il doppio. Oggi solo uscita dal basso.","{A} gioca un calcio che qui non vedi spesso. Studia i filmati che ti ho mandato.","Per queste serate si lavora un anno intero. Dormi bene e arriva sereno.","Contro {A} serve personalità. Quella non la alleno io, la porti tu."],
+  grande:["{A} è più forte sulla carta. Settimana di lavoro senza palla, poi ripartiamo.","Contro {A} avremo poche occasioni. Alleniamoci a non sprecarle.","Con {A} si soffre, è normale. Voglio vedere come soffriamo insieme.","Una partita come quella con {A} ti dice a che punto sei. Vai a scoprirlo.","{A} ti lascerà mezzo metro una volta sola. Fatti trovare pronto.","Nessuno ci dà favoriti con {A}. A me sta benissimo così."],
+  piccola:["{A} si chiuderà dietro. Questa settimana lavoriamo sugli spazi stretti.","Tutti danno per scontata la gara con {A}. Io no, e nemmeno tu.","Contro {A} servirà pazienza: far girare la palla finché non si apre un varco.","Le partite come {A} sono quelle in cui si perdono i campionati. Testa accesa.","Con {A} avremo noi il pallone. Conta quello che ci fai negli ultimi venti metri.","{A} corre per novanta minuti. Se pareggiamo la corsa, il resto viene da sé."],
+  fuori:["Si va in casa di {A}. I primi quindici minuti si gioca semplice.","Trasferta da {A}: poca gente dalla nostra parte, quindi ci facciamo sentire noi.","Da {A} il campo sembra più piccolo. Oggi alleniamo i passaggi di prima.","In trasferta conta come rientri quando perdi palla. Lavoriamo su quello.","A casa di {A} ti fischieranno. Vuol dire che ti conoscono.","Viaggio, albergo, riunione, partita. Fuori casa la routine è metà del lavoro."],
+  casa:["Giochiamo davanti ai nostri. Con {A} voglio pressione alta dal primo minuto.","In casa il pubblico ti spinge, ma le giocate le scegli tu. Con {A} niente fretta.","{A} viene qui per un punto. Prepariamo il modo di non darglielo.","Il nostro campo è un vantaggio solo se lo usiamo in larghezza. Oggi lavoro sulle fasce.","Contro {A} partiamo forte: esercizi brevi e intensi, come i primi venti minuti.","Davanti alla nostra gente si corre anche quando le gambe dicono no. Alleniamo quello."],
+  sosta:["Niente partita questa settimana: si lavora sul fondo, che poi in campo si vede.","Settimana senza gara. Ne approfitto per rivedere i tuoi movimenti con calma.","Pausa dal campionato, non dagli allenamenti. Doppia seduta a metà settimana.","Senza partita la testa si distrae. Tienila qui.","Una settimana libera è un regalo: chi la usa bene riparte davanti.","Questa settimana si gioca solo tra noi. Partitella vera, chi perde raccoglie i palloni."],
+  vinta:["Bella vittoria. Oggi rivediamo le tre cose che non mi sono piaciute.","Dopo una vittoria si allenano tutti volentieri. Voglio la stessa faccia fra un mese.","Abbiamo vinto, adesso confermiamoci. È la parte più difficile.","L'ultima è andata bene. Da oggi vale zero, si riparte.","Vincere aiuta a lavorare meglio. Alziamo un po' l'asticella."],
+  persa:["L'ultima fa ancora male. Usala: oggi si va forte sui contrasti.","Ho rivisto la sconfitta due volte. Non manca molto, manca attenzione.","Dopo una sconfitta non cerco colpevoli, cerco chi vuole il pallone.","Abbiamo perso, succede. Quello che facciamo oggi invece lo decidiamo noi.","Niente musi lunghi. La risposta si dà alla prossima, e si prepara adesso."],
+  pari:["Un punto non mi basta e spero nemmeno a te. Lavoriamo sull'ultimo passaggio.","Col pareggio si resta a metà. Questa settimana voglio cattiveria sotto porta.","Potevamo vincerla. Oggi alleniamo i finali di partita.","Il pareggio lo accetto, l'abitudine al pareggio no."],
+  gol:["Hai segnato l'ultima volta. Adesso ti marcheranno più stretto: lavoriamo sullo smarcamento.","Bel gol. Mettilo via e cercane un altro, magari diverso.","Chi segna si sente leggero. Approfittane per provare qualcosa di nuovo.","Il gol dell'ultima gara nasce da un movimento giusto. Lo rifacciamo dieci volte."],
+  asciutto:["Il gol manca da qualche partita. Non inseguirlo: fatti trovare dove arriva la palla.","Un attaccante vive di gol, lo so. Oggi mezz'ora di tiri e poi basta pensarci.","Non segni da un po', ma ti muovi bene. Continua, che la porta si riapre.","Lascia stare le statistiche. Entra in area una volta di più, solo quello."],
+  panchina:["Oggi giochi con la squadra che di solito parte fuori. Dammi un motivo per cambiare idea.","Il posto non te lo regalo, ma ti guardo. Ogni seduta è una gara.","Quando entri hai venti minuti per lasciare il segno. Alleniamo quei venti minuti.","So che vorresti giocare di più. Fammi vedere che cambi la partita anche dalla panchina."],
+  vetta:["Siamo lassù e tutti giocano contro di noi la partita della vita. Teniamo i piedi per terra.","La classifica è bella da guardare. Io guardo l'allenamento di oggi.","Stare davanti stanca la testa prima delle gambe. Una cosa alla volta.","Chi è in alto non può permettersi settimane distratte. Nemmeno questa."],
+  bassa:["La classifica la conosci. Da qui si esce lavorando, non parlando.","Ci servono punti, non belle giocate. Oggi seconde palle e marcature.","In questa posizione pesa ogni contrasto. Vinciamoli già in allenamento.","Siamo in basso, ma nessuno qui si è arreso. Voglio vederlo in campo."],
+  avvio:["Siamo all'inizio: adesso si costruisce la condizione che serve in primavera.","Le prime giornate dicono poco. Come ti alleni adesso dice molto.","Stagione appena partita: fissiamo due o tre idee e ripetiamole fino alla noia."],
+  finale:["Ultime giornate: chi ha ancora energie fa la differenza.","Mancano poche partite. Niente esperimenti, facciamo bene quello che sappiamo.","Il finale di stagione resta negli occhi della gente. Chiudiamolo forte."]};
+const MISTER_BASE_2263={
+  kaput:["Le analisi parlano chiaro: serve riposo. Ci rivediamo in campo quando torni verde.","Oggi piscina e lettino. Il pallone resta nello sgabuzzino.","Se insisti ora, perdi un mese. Fermati tre giorni e ne guadagni dieci."],
+  stanco:["Accorcio la tua seduta. Quello che fai, fallo bene.","Il preparatore ti segue da vicino questa settimana. Digli la verità su come stai.","Lavoro a parte per due giorni, poi rientri in gruppo.","Le gambe chiedono tregua e io le ascolto. Tattica da fermo e poco altro."],
+  volo:["Ti riesce tutto. È il momento giusto per lavorare su quello che ti riesce meno.","I compagni ti cercano di più. Preparati ad avere sempre un uomo addosso.","Non ti dico niente, ti guardo e basta. Va bene così.","Questa settimana ti lascio inventare qualcosa. Poi mi spieghi come ti è venuto."],
+  crisi:["Ti fermi con me dopo la seduta: venti minuti, solo le cose di base.","Hai cambiato qualcosa nelle ultime gare. Ritroviamo com'eri prima.","Meno giocate, più corsa. Quando torna la gamba torna anche il resto.","Non ti chiedo la partita perfetta. Te ne chiedo una ordinata."],
+  norma:["Primo controllo e postura: oggi lavoriamo solo su quello. Sembra poco, non lo è.","Seduta sulle palle inattive. Metà delle partite si decide lì.","Partitella a campo ridotto: due tocchi, si pensa prima di ricevere.","Voglio sentirti parlare in campo. Chi guida gli altri gioca meglio.","Un'ora di possesso palla e una di finalizzazione. Semplice, ma fatto a cento all'ora.","Lavoriamo sulle transizioni: cinque secondi per riprendere il pallone, poi si rientra.","Oggi ti provo in una posizione un po' diversa. Mi interessa come leggi gli spazi.","Video di gruppo la mattina, campo il pomeriggio. Porta il quaderno, non il telefono.","Palestra leggera e poi scatti brevi. La brillantezza si costruisce così.","Questa settimana cura il piede debole: dieci minuti in più ogni giorno."]};
+function fattiMister2263(p){const out=[];try{
+  if((p.week||1)>38)return{c:[],A:null};/* stagione finita */
+  const w=p.week||1,sn=p.season||1,pro=(p.proStatus||"u18")==="pro",fuoriRosa=!!(p.isSuspended||p.contractExpired);
+  const md=(p.calendar||[]).filter(m=>m&&m.week===w&&!m.played)[0]||null;
+  const A=md&&md.opponentName;
+  if(md&&A&&!fuoriRosa){const t=md.type||"";
+    const av=(typeof CLUBS!=="undefined"?CLUBS:[]).find(c=>c.id===md.opponentId),mio=(p.club&&p.club.p)||0;
+    if(!t&&typeof isDerby==="function"&&isDerby(p.club&&p.club.id,md.opponentId))out.push("derby");
+    if(t==="cup")out.push("coppa");
+    if(t==="euro"||t==="euro_group")out.push("europa");
+    if(!t||t==="cup"){if(av&&mio){if(av.p>=mio+10)out.push("grande");else if(av.p<=mio-10)out.push("piccola");}}
+    if(!t)out.push(md.isHome?"casa":"fuori");
+  }else if(!(p.calendar||[]).some(m=>m&&m.week===w)&&w>1&&(p.calendar||[]).some(m=>m&&!m.played&&m.week>w))out.push("sosta");
+  const mh=(p.matchHistory||[]).filter(m=>m&&m.season===sn),u=mh[mh.length-1];
+  if(u&&(w-(u.week||0))<=2){const mia=!u.injured&&!u.svincolato&&!u.squalificato&&u.rating!=null;
+    out.push(u.won?"vinta":u.drew?"pari":"persa");if(mia&&(u.goals||0)>0)out.push("gol");}
+  const g4=mh.filter(m=>m.rating!=null).slice(-4);
+  if(p.position==="ATT"&&g4.length===4&&!g4.some(m=>(m.goals||0)>0))out.push("asciutto");
+  if(pro&&(p.squadRole==="riserva"||p.squadRole==="rotazione"))out.push("panchina");
+  const st=[...(p.standings||[])].sort((a,b)=>(b.pts||0)-(a.pts||0)),mp=st.findIndex(t=>p.club&&(t.id===p.club.id));
+  if(pro&&w>=10&&mp>=0&&st.length>6){if(mp<=1)out.push("vetta");else if(mp>=st.length-4)out.push("bassa");}
+  if(w<=3)out.push("avvio");if(w>=34&&w<38)out.push("finale");
+  return{c:out,A};}catch(_e){return{c:[],A:null};}}
+const misterImpronta2263=(l)=>hashStr(String(l)),MISTER_DETTE_2263=new Map();/* testo detto → impronta della riga */
+function misterRiga2263(p){
+  const f=p.fatigue||0,r=(p.matchHistory||[]).filter(m=>m&&!m.injured).slice(-3),a=r.length?r.reduce((s,m)=>s+(m.rating||6.5),0)/r.length:6.5;
+  const k=f>85?"kaput":f>65?"stanco":a>=7.5?"volo":a<=5.5?"crisi":"norma",pro=(p.proStatus||"u18")==="pro";
+  const seme=(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1),visti=p.misterVisti2263||[];
+  const base=pro?[...MISTER_PRO_472[k],...MISTER_BASE_2263[k]]:MISTER_PRIMAVERA_2244[k];
+  const F=(k==="kaput"||k==="stanco")?{c:[],A:null}:fattiMister2263(p);
+  const testo=(l)=>l.replace(/\{A\}/g,F.A||"l'avversario");
+  const nuova=(l)=>visti.indexOf(misterImpronta2263(l))<0;
+  /* i mazzi dei fatti: prima le gare speciali, poi gli altri in ordine seedato della settimana */
+  const spec=["derby","europa","coppa"].filter(x=>F.c.indexOf(x)>=0),altri=seededShuffle(F.c.filter(x=>spec.indexOf(x)<0),hashStr("mf|"+seme));
+  const mazzi=[...spec,...altri].map(x=>MISTER_FATTI_2263[x]);
+  const giro=Math.abs(hashStr("mg|"+seme))%10<(spec.length?9:7)?[...mazzi,base]:[base,...mazzi];
+  for(const m of giro){const l=seededShuffle(m,hashStr("ml|"+seme)).find(nuova);if(l)return{l,t:testo(l)};}
+  /* tutte viste: quella di piu' tempo fa */
+  const tutte=giro.flat();tutte.sort((x,y)=>visti.lastIndexOf(misterImpronta2263(x))-visti.lastIndexOf(misterImpronta2263(y)));
+  return{l:tutte[0],t:testo(tutte[0])};}
+function misterVista2263(p,t){/* la riga mostrata entra in memoria (ultime 60). Si riconosce dal testo detto, non ricalcolando: gli effetti della settimana cambiano fatica e forma */
+  const h=_g2263()&&t?MISTER_DETTE_2263.get(t):null,v=p.misterVisti2263||[];
+  return h==null||v[v.length-1]===h?null:[...v,h].slice(-60);}
 function pickCoachWeekMsg(p){
-  if((p.proStatus||"u18")!=="pro")return null;
+  if(_g2263()&&((p.proStatus||"u18")==="pro"||_g2244())){const r=misterRiga2263(p);if(MISTER_DETTE_2263.size>300)MISTER_DETTE_2263.clear();MISTER_DETTE_2263.set(r.t,misterImpronta2263(r.l));return r.t;}
+  if((p.proStatus||"u18")!=="pro"){if(!_g2244())return null;/* [giro 2244] */
+    const f=p.fatigue||0,r=(p.matchHistory||[]).filter(m=>m&&!m.injured).slice(-3),a=r.length?r.reduce((s,m)=>s+(m.rating||6.5),0)/r.length:6.5;
+    const k=f>85?"kaput":f>65?"stanco":a>=7.5?"volo":a<=5.5?"crisi":"norma",o=seededShuffle(MISTER_PRIMAVERA_2244[k],hashStr("cmu|"+(p.name||"")+"|"+(p.season||1)+"|"+k));
+    return o[(((p.season||1)-1)*38+(p.week||1))%o.length];}
       const _f=p.fatigue||0;const _r=(p.matchHistory||[]).slice(-3);
       const _a=_r.length?_r.reduce((s,m)=>s+(m.rating||6.5),0)/_r.length:6.5;
       // [6.85.0 collaudo PO «dialoghi mister ripetitivi»] 3 varianti per fascia, ruotate DETERMINISTICAMENTE
@@ -2939,11 +3079,11 @@ function pickCoachWeekMsg(p){
       const _lw=(((p.season||1)-1)*38+(p.week||1));
       const _no472=(typeof window!=='undefined'&&window.__CPM_NO472);/* prova del rosso: rimette il modulo con reimmissione */
       const _cmV=(arr,band)=>{if(_no472)return arr[Math.abs(hashStr("cm|"+(p.season||1)+"|"+(p.week||1)))%arr.length];const o=seededShuffle(arr,hashStr("cm|"+(p.season||1)+"|"+band));return o[((_lw%o.length)+o.length)%o.length];};/* [7.107.0] varianti ampliate 3→7 per fascia */
-      return _f>85?_cmV(["Sei a pezzi. Riposo assoluto — non si allena in queste condizioni.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],"kaput")
-        :_f>65?_cmV(["Stai spingendo troppo. Lavoro leggero e poi recupero.","Gestiamo il carico: metà campo e piscina, la brillantezza va protetta.","Regime ridotto in settimana: mi servi fresco alla prossima.","Un po' di stanchezza si vede. Alleggeriamo, senza esagerare.","Meglio prevenire: settimana calibrata, niente strappi inutili.","Ti tengo a scartamento ridotto. Alla domenica devi arrivare pimpante.","Occhio ai carichi: la condizione è un tesoro, non la buttiamo via ora."],"stanco")
-        :_a>=7.5?_cmV(["Stai volando — intensifico il lavoro tecnico per sfruttare il momento.","Il momento è d'oro: aggiungo rifinitura e palle inattive, cavalchiamolo.","Chi è in fiducia deve toccare più palloni: settimana ad alta intensità tecnica.","Sei in fiducia e si vede: lavoriamo sulle giocate che ti stanno riuscendo.","Non cambio nulla di quello che funziona, ci metto solo un po' di brillantezza in più.","Quando uno è così, va assecondato: più libertà negli esercizi offensivi.","Continua a fare quello che fai. Io aggiungo solo qualche schema per te."],"volo")
-        :_a<=5.5?_cmV(["Dobbiamo migliorare. Doppio lavoro tecnico e fisico.","Ripartiamo dalle basi: possesso, movimenti, letture. Testa bassa.","Settimana di lavoro sporco: video, campo e ancora video. Ti rimetto in carreggiata.","Analisi degli errori e poi campo: voglio vederti reagire con i fatti.","Ti serve fiducia: lavoriamo su cose semplici che ti riescano bene.","Rivediamo insieme le ultime gare. Poi si suda per correggere.","Niente panico: torniamo all'essenziale e da lì risaliamo, passo dopo passo."],"crisi")
-        :_cmV(["Questa settimana puntiamo su tecnica e fisico. Segui il piano.","Programma standard ma fatto bene: cura i dettagli, fanno la differenza.","Lavoro equilibrato: tattica, ritmo e un occhio al recupero.","Routine collaudata: qualità negli esercizi, testa sul pezzo.","Settimana normale, ma la normalità fatta bene è già tanto.","Manteniamo la barra dritta: allenamento pulito e concentrazione.","Nulla di speciale in programma, se non farlo tutto al 100%."],"norma");
+      return _f>85?_cmV(MISTER_PRO_472.kaput,"kaput")
+        :_f>65?_cmV(MISTER_PRO_472.stanco,"stanco")
+        :_a>=7.5?_cmV(MISTER_PRO_472.volo,"volo")
+        :_a<=5.5?_cmV(MISTER_PRO_472.crisi,"crisi")
+        :_cmV(MISTER_PRO_472.norma,"norma");
 
 }
 
@@ -4042,6 +4182,9 @@ const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contr
    («dell'Italia», «l'Italia»), anche se la tabella sbaglia. Rosso window.__CPM_NO_G1783. */
 function _gNaz1783(nome){const n=String(nome==null?"":nome).trim();let g=_NAZ1426[n];
   if((g==="f"||g==="m")&&/^[AEIOUÀ-Ü]/i.test(n)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1783))g=g+"v";return g;}
+/* [giro 2005 · PO-2232, coordinatore 24/12 «italiano: articoli, preposizioni»] «a» davanti a un nome che comincia per a diventa «ad»
+   («hai dato la tua parola ad Al Lungàn», «va ad Aurora»). Rosso __CPM_NO_G2005. */
+function adA2005(nome){const n=String(nome==null?"":nome);return ((/^[aAàÀ]/.test(n)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2005))?"ad ":"a ")+n;}
 function artNaz1426(nome,prep){const pr=prep||"";const g=_gNaz1783(nome);if(!g||_no1426())return (pr?pr+" ":"")+(nome==null?"":nome);return _ART1426[pr][g]+String(nome).trim();}
 /* [giro 1426] «${artClub1426(club,"")}» / «${artClub1426(club,"di")}» con un nome qualsiasi: club («il FC Sardo», «dell'AT Manzanares»), nazionale
    («l'Italia», «della Francia», quando si gioca in Nazionale il nome della squadra e' la nazione) o ripiego gia' articolato

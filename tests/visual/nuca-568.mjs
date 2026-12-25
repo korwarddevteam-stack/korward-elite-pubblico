@@ -24,7 +24,7 @@ const bgF = c => c[0] > 232 && c[1] > 230 && c[2] > 226 && Math.max(...c) - Math
 export async function nuche(camp, opz = {}) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
   const ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(([no, k, x, no597, k597]) => { if (k597) window.__CPM_K597 = JSON.parse(k597); if (no597) window.__CPM_NO_G597 = 1; if (no) window.__CPM_NO_G568 = 1; if (k) window.__CPM_K568 = JSON.parse(k); if (x) window.__CPM_X568 = x; }, [!!opz.no, process.env.CPM_K568 || '', process.env.CPM_X568 || '', !!opz.no597, process.env.CPM_K597 || '']);
+  await p.addInitScript(([no, k, x, no597, k597]) => { if (k597) window.__CPM_K597 = JSON.parse(k597); if (no597) window.__CPM_NO_G597 = 1; if (no) window.__CPM_NO_G568 = window.__CPM_NO_G2090 = 1;/* [giro 2090] coi riccioli pieni la nuca e' chiusa anche senza il 568: il rosso torna ai riccioli di allora */ if (k) window.__CPM_K568 = JSON.parse(k); if (x) window.__CPM_X568 = x; }, [!!opz.no, process.env.CPM_K568 || '', process.env.CPM_X568 || '', !!opz.no597, process.env.CPM_K597 || '']);
   await p.goto(`http://localhost:${port}/tests/visual/teste-470.html`); await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 });
   { const e = await p.evaluate(() => window.LAB_ERR); if (e) throw new Error(e); }
   await p.evaluate(() => new Promise(r => _prep470(r)));

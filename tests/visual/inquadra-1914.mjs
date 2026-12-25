@@ -20,7 +20,7 @@ if (process.env.CPM_INV) { const C = SCENE.impegno[1].club; PL.club = C; Object.
   fisio: ['InfermeriaScena1018', { inf: { tipo: 'fisio', club: C, label: 'Fisioterapia' }, player: PL }],
   autografi: ['AutografiScena883', { aut: { gradino: 2 }, player: PL }], parata: ['ParataCompleta198', { club: C, avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampo876', { compito: null, club: C, coachName: 'Rinaldi' }] }); }
-{ const { SCENE: Z } = await import('./zfight-scene-1241.mjs'); if (Z.ritiro) SCENE.ritiro = [Z.ritiro[0], Z.ritiro[1]]; }
+{ const { SCENE: Z } = await import('./zfight-scene-1241.mjs'); if (Z.ritiro) SCENE.ritiro = [Z.ritiro[0], Z.ritiro[1]]; if (Z.festa) SCENE.festa = [Z.festa[0], Z.festa[1]]; }
 const OUT = new URL('./out/inquadra-1914' + (process.env.CPM_SUF || '') + '/', import.meta.url); fs.mkdirSync(OUT, { recursive: true });
 const VPS = (process.env.CPM_VPS || '384x758,360x640,412x915,820x1180,915x412').split(',').map(s => s.split('x').map(Number));
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE).filter(n => n !== 'intervista');
@@ -53,14 +53,17 @@ for (const nome of scelte) {
       const misura = (vw, vh) => { const cam = W.cam; cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
         const sk = new Map(); W.sc.traverse(q => { if (q.isSkinnedMesh && q.skeleton) { let v = true; for (let p = q; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && !sk.has(q.skeleton.bones[0])) sk.set(q.skeleton.bones[0], q.skeleton); } });
         const V = new THREE.Vector3(); const pers = [];
-        for (const s of sk.values()) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, dentro = 0, tot = 0, testa = null;
+        for (const s of sk.values()) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, dentro = 0, tot = 0, testa = null; const mani = [], spalle = [];
           for (const bn of s.bones) { bn.getWorldPosition(V); V.project(cam); if (V.z > 1) continue; tot++; const inn = Math.abs(V.x) <= 1 && Math.abs(V.y) <= 1; if (inn) dentro++;
-            x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); if (/head$/i.test(bn.name)) testa = inn; }
-          if (tot) pers.push({ dentro, tot, testa, alt: (y1 - y0) / 2, x0, x1 }); }
+            x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); if (/head$/i.test(bn.name)) testa = inn; if (/^(hand_[lr]|[lr]_?hand|.*hand)$/i.test(bn.name) && !/thumb|index|middle|ring|pinky/i.test(bn.name)) { mani.push(inn); } if (/^(upperarm|clavicle|shoulder).*|.*(upperarm|clavicle|shoulder)$/i.test(bn.name) && !/twist/i.test(bn.name)) spalle.push(inn); }
+          if (tot) pers.push({ dentro, tot, testa, mani, spalle, alt: (y1 - y0) / 2, x0, x1 }); }
         const vis = pers.filter(p => p.dentro > 0);
         return { fov: +cam.fov.toFixed(1), asp: +cam.aspect.toFixed(3), persone: pers.length, inQuadro: pers.filter(p => p.dentro === p.tot).length, tagliate: pers.filter(p => p.dentro > 0 && p.dentro < p.tot).length,
           fuori: pers.filter(p => p.dentro === 0).length, testeFuori: vis.filter(p => p.testa === false).length, altMax: +Math.max(0, ...vis.map(p => p.alt)).toFixed(3),
-          largo: vis.length ? +((Math.min(1, Math.max(...vis.map(p => p.x1))) - Math.max(-1, Math.min(...vis.map(p => p.x0)))) / 2).toFixed(2) : null, nomi: pers.map(p => p.dentro === p.tot ? 'q' : p.dentro ? 't' : 'f').join('') }; };
+          largo: vis.length ? +((Math.min(1, Math.max(...vis.map(p => p.x1))) - Math.max(-1, Math.min(...vis.map(p => p.x0)))) / 2).toFixed(2) : null, /* [giro 2040] i protagonisti (alti almeno meta' del piu' grande e per meta' dentro): testa, mani, spalle fuori dal quadro */
+          ...(() => { const am = Math.max(0, ...vis.map(p => p.alt)); const pr = vis.filter(p => p.alt >= am * 0.5 && p.dentro >= p.tot * 0.5);
+            return { prot: pr.length, protTesta: pr.filter(p => p.testa === false).length, protMani: pr.filter(p => p.mani.some(x => !x)).length, protSpalle: pr.filter(p => p.spalle.some(x => !x)).length, protDett: pr.filter(p => p.testa === false || p.mani.some(x => !x) || p.spalle.some(x => !x)).map(p => [+p.x0.toFixed(2), +p.x1.toFixed(2), +p.alt.toFixed(2), p.testa ? 1 : 0]) }; })(),
+          nomi: pers.map(p => p.dentro === p.tot ? 'q' : p.dentro ? 't' : 'f').join('') }; };
       const HMAX = +(window.__HMAX1914 || 0);
       const conRegola = (vw, vh) => { const cam = W.cam, f0 = cam.fov, a = cam.aspect, hf = 2 * Math.atan(Math.tan(f0 * Math.PI / 360) * a) * 180 / Math.PI;
         if (!(HMAX && a > 1 && hf > HMAX)) return null; cam.fov = 2 * Math.atan(Math.tan(HMAX * Math.PI / 360) / a) * 180 / Math.PI; const m = misura(vw, vh); cam.fov = f0; cam.updateProjectionMatrix(); return m; };
@@ -75,6 +78,11 @@ for (const nome of scelte) {
       await page.setViewportSize({ width: w, height: h }); if (cdp) await avanza(); else await sleep(2500);
       const k = w + 'x' + h; await page.screenshot({ path: new URL(`${nome}-${k}.jpg`, OUT).pathname, type: 'jpeg', quality: 70 });
       R.vp[k] = await page.evaluate(() => { const W = window.__R1914; if (!W.sc || !W.cam) return null;
+        { const L = []; for (const e of document.querySelectorAll('body *')) { if (e.tagName === 'CANVAS' || e.tagName === 'SCRIPT' || e.tagName === 'STYLE') continue;
+            const tasto = e.matches('button,[role=button]'); const testo = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+            if (!tasto && !testo) continue; if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+            const et = (tasto ? 'tasto: ' : '') + (e.innerText || '').replace(/\s+/g, ' ').slice(0, 40); const rs = tasto ? [e.getBoundingClientRect()] : [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()]; });/* il testo vero, non la scatola del blocco */ for (const r of rs) if (r.width >= 2 && r.height >= 2) L.push([r.left, r.top, r.right, r.bottom, et]); continue; L.push([0, 0, 0, 0, (e.innerText || '').replace(/\s+/g, ' ').slice(0, 40)]); }
+          window.__TXT2038 = L; }
         const cam = W.cam, cv = W.rr.domElement, rc = cv.getBoundingClientRect(); cam.updateMatrixWorld(true);
         /* l'ottica del giro 1914 vale solo durante il disegno: per misurare cio' che si vede la si rimette */ const f1914 = (typeof _oriz1914 === 'function') ? _oriz1914(W.sc, cam) : null;
         const sk = new Map(); W.sc.traverse(o => { if (o.isSkinnedMesh && o.skeleton) { let v = true; for (let p = o; p; p = p.parent) if (p.visible === false) { v = false; break; } if (v && !sk.has(o.skeleton.bones[0])) sk.set(o.skeleton.bones[0], o.skeleton); } });
@@ -87,7 +95,11 @@ for (const nome of scelte) {
             tot++; const inn = px >= 0 && px <= vw && py >= 0 && py <= vh; if (inn) dentro++;
             x0 = Math.min(x0, px / vw); x1 = Math.max(x1, px / vw); y0 = Math.min(y0, py / vh); y1 = Math.max(y1, py / vh);
             if (/head$/i.test(bn.name) && !/end|top|nub/i.test(bn.name)) { testa = inn; if (inn) tp = [px, py]; } }
-          let cop = null; if (tp) { const e = document.elementFromPoint(tp[0], tp[1]); if (e && e.tagName !== 'CANVAS') { const bt = e.closest('button,[role=button]'); cop = (bt ? 'tasto: ' : '') + ((bt || e).innerText || e.tagName).replace(/\s+/g, ' ').slice(0, 40); } }
+          let cop = null; if (tp) { /* [giro 2038] il viso = cerchio attorno all'osso della testa, raggio = tratto collo->testa sullo schermo;
+            coperto se il rettangolo VERO di un testo o di un tasto visibile lo tocca (elementFromPoint non vede gli strati senza puntatore) */
+            const nk = s.bones.find(x => /^neck|neck$/i.test(x.name)); let rr = 14; if (nk) { nk.getWorldPosition(V); V.project(cam); const nx = rc.left + (V.x + 1) / 2 * rc.width, ny = rc.top + (1 - V.y) / 2 * rc.height; rr = Math.max(6, Math.hypot(nx - tp[0], ny - tp[1])); }
+            const fx0 = tp[0] - rr * 0.8, fx1 = tp[0] + rr * 0.8, fy0 = tp[1] - rr * 1.6, fy1 = tp[1] + rr * 0.2;
+            for (const r of (window.__TXT2038 || [])) if (r[0] < fx1 && r[2] > fx0 && r[1] < fy1 && r[3] > fy0) { cop = r[4] + ' @' + tp.map(Math.round) + ' r' + Math.round(rr); break; } }
           if (!tot) continue; pers.push({ dentro, tot, testa, alt: +(y1 - y0).toFixed(3), x0, x1, y0, y1, dietro, cop });
           if (dentro > 0) { ux0 = Math.min(ux0, x0); ux1 = Math.max(ux1, x1); uy0 = Math.min(uy0, y0); uy1 = Math.max(uy1, y1); } }
         const vis = pers.filter(p => p.dentro > 0); if (f1914 !== null) { cam.fov = f1914; cam.updateProjectionMatrix(); }
