@@ -68131,6 +68131,11 @@ function _passoClip1718(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),a
   mx.stopAllAction();mx.uncacheRoot(av);for(const [o,a,b] of ini){o.quaternion.copy(a);o.position.copy(b);}av.updateMatrixWorld(true);
   const lo=Math.min(...tab.flat().map(x=>x[0])),V=[];for(let k=0;k<K;k++)for(const l of [0,1]){const a=tab[k][l],b=tab[(k+1)%K][l];if(a[0]<lo+0.035&&b[0]<lo+0.035&&a[1]>b[1])V.push((a[1]-b[1])/(clip.duration/K));}
   V.sort((a,b)=>a-b);return V.length>3?V[V.length>>1]:0;}catch(_e){return 0;}}
+/* [giro 2343 · PO-2570] a che punto della clip il piede sinistro e' piu' avanti (prima armonica di sinistro meno destro): serve a mescolare passo, corsetta e corsa con le gambe d'accordo. */
+function _fase2343(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),act=mx.clipAction(clip),v=new T.Vector3(),q=new T.Quaternion();const L=av.getObjectByName('ball_l')||av.getObjectByName('foot_l'),D=av.getObjectByName('ball_r')||av.getObjectByName('foot_r');if(!L||!D)return 0;
+  const ini=[];av.traverse(o=>{if(o.isBone)ini.push([o,o.quaternion.clone(),o.position.clone()]);});act.play();av.getWorldQuaternion(q).invert();const K=24;let a=0,b=0;
+  for(let k=0;k<K;k++){act.time=clip.duration*k/K;mx.update(0);av.updateMatrixWorld(true);L.getWorldPosition(v);const w=D.getWorldPosition(new T.Vector3());const z=v.sub(w).applyQuaternion(q).z;a+=z*Math.cos(2*Math.PI*k/K);b+=z*Math.sin(2*Math.PI*k/K);}
+  mx.stopAllAction();mx.uncacheRoot(av);for(const [o,x,y] of ini){o.quaternion.copy(x);o.position.copy(y);}av.updateMatrixWorld(true);return Math.atan2(b,a)/(2*Math.PI);}catch(_e){return 0;}}
 /* [giro 2013 · PO-2240] L'APPOGGIO E' IL PIEDE CHE ARRETRA. Si prendeva la punta piu' bassa: a ogni passo, quando il piede davanti atterra di tallone,
    la punta piu' bassa e' quella dell'altro piede che sta gia' passando in avanti; la strada restava ferma per sei campioni e la gamba li saltava in un
    fotogramma (il piede scattava di 45 cm in 1/15 s, e a volte trascinava con se' quello a terra). Rosso __CPM_NO_G2013. */
@@ -72534,7 +72539,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const kitGk={stemma:club,shirt:gkCol,shorts:gkCol,socks:gkCol,shoes:'#141418',pattern:'solid'},kitMi={shirt:'#1c2330',shorts:'#1c2330',socks:'#1c2330',shoes:'#141418',pattern:'solid'};
     const NM=(st.current.nomi)||{};const ora489='ritiro-'+_tod;
     const calmo701=(u)=>{const s=(u&&u.o&&u.o.slot)|0;return (u&&u.o&&u.o.ruolo==='mister')?['rohr-swaying-arms',0.5]:CALMI701[s%CALMI701.length];};
-    const suona=(u,nome,o)=>{o=o||{};if(nome==='idle'&&campoV&&_g701()&&u&&u.o&&st.current.modo!=='foto'/* la foto di squadra resta com'era: i visi sono tarati su quella posa (ritiro-489) */){const k=calmo701(u);if(clipDi(k[0])){nome=k[0];o=Object.assign({},o,{vel:k[1]});}}const c=clipDi(nome);if(!c||!u)return null;const a=u.mx.clipAction(c);a.reset();a.setLoop(o.una?T.LoopOnce:T.LoopRepeat,o.una?1:Infinity);a.clampWhenFinished=!!o.una;a.timeScale=o.vel||1;
+    const suona=(u,nome,o)=>{o=o||{};if(nome==='idle'&&campoV&&_g701()&&u&&u.o&&st.current.modo!=='foto'/* la foto di squadra resta com'era: i visi sono tarati su quella posa (ritiro-489) */){const k=calmo701(u);if(clipDi(k[0])){nome=k[0];o=Object.assign({},o,{vel:k[1]});}}const c=clipDi(nome);if(!c||!u)return null;if(u._L43){for(const n in u._L43.a)u._L43.a[n].stop();if(u._L43.ge)u._L43.ge.stop();u._L43=null;u.cur=null;}const a=u.mx.clipAction(c);a.reset();a.setLoop(o.una?T.LoopOnce:T.LoopRepeat,o.una?1:Infinity);a.clampWhenFinished=!!o.una;a.timeScale=o.vel||1;
       if(u.cur&&u.cur!==a)a.crossFadeFrom(u.cur,o.sfuma==null?0.18:o.sfuma,false);a.play();if(o.t!=null)a.time=o.t;a.paused=!!o.ferma;u.cur=a;return a;};
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):Promise.resolve(null);
     if(typeof copri233==='function')try{copri233(host,['./assets/cgtrader-review-lod1-kit-adapter.glb'],_pr,'ritiro');}catch(_e){}
@@ -72617,6 +72622,18 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const _ang518=(a)=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI;};
     const caso2221=n=>{let x=Math.imul(seme^Math.imul(n,0x9E3779B1),0x85EBCA6B);x^=x>>>13;x=Math.imul(x,0xC2B2AE35);x^=x>>>16;return (x>>>0)/4294967296;};/* [giro 2221] indici vicini, valori lontani: con R la meta dopo cadeva quasi dov'era quella di prima e si stava fermi sei secondi su dieci */
     const passo2221=(i,n)=>((R(70)+i*0.618034)%1)*((clipDi(n)||{}).duration||1);/* [giro 2221] R(n) di indici vicini da' valori vicini (somiglianza dei passi 0,98): lo sfasamento viene dalla sezione aurea */
+    /* [giro 2343 · PO-2570] IL PASSO NASCE DALLA VELOCITA'. Prima ogni cambio (fermo, passo, corsetta, corsa) faceva ripartire una clip da capo: piedi e mani saltavano fino a 38 cm in un fotogramma. Ora le quattro clip girano insieme con le gambe in fase
+       e il loro peso segue la velocita' del corpo; un gesto (il passaggio) entra ed esce sopra. Rosso __CPM_NO_G2343. */
+    const PASSI43={v:{},f:{}};
+    const loco2343=(u,v,dt,gesto)=>{if(!u)return;let L=u._L43;if(!L){const ki=calmo701(u),idle=clipDi(ki[0])||clipDi('idle');u.mx.stopAllAction();L={a:{},w:{idle:1,walk:0,jog:0,running:0},v:v,f:((u.o&&u.o.slot|0)*0.618034)%1,g:0,ge:null};
+          for(const n of ['walk','jog','running']){const c=clipDi(n);if(!(n in PASSI43.v)){PASSI43.v[n]=_passoClip1718(u.av,c)||({walk:1.4,jog:2.6,running:4.6})[n];PASSI43.f[n]=_fase2343(u.av,c);}}
+          for(const n in L.w){const a=u.mx.clipAction(n==='idle'?idle:clipDi(n));a.reset();a.setLoop(T.LoopRepeat,Infinity);a.play();a.timeScale=n==='idle'?(clipDi(ki[0])?ki[1]:0.5):0;L.a[n]=a;}L.a.idle.time=R(3000+(u.o&&u.o.slot|0))*3;u._L43=L;u._c518='loco';u.cur=L.a.idle;}
+        const V=PASSI43.v,k9=1-Math.exp(-dt*10);L.v+=(v-L.v)*k9;const s=L.v,m=(a,b)=>{const x=Math.max(0,Math.min(1,(s-a)/(b-a)));return x*x*(3-2*x);},A=m(0.12,Math.max(0.7,V.walk*0.7)),B=m(V.walk*1.05,V.jog*0.92),C=m(V.jog*1.15,Math.max(V.running*0.92,V.jog*1.5));
+        const w=L.w,z={idle:1-A,walk:A*(1-B),jog:A*B*(1-C),running:A*B*C};let S0=0,W0=0;for(const n in z){w[n]+=(z[n]-w[n])*k9;if(n!=='idle'){S0+=w[n]*V[n]*L.a[n].getClip().duration;W0+=w[n];}}
+        const passo=W0>1e-3?S0/W0:1;L.f=(L.f+Math.min(2.4,s/passo)*dt)%1;
+        if(gesto){const c=clipDi(gesto.n);if(c){const a=u.mx.clipAction(c);a.reset();a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true;a.timeScale=gesto.vel||1;a.play();L.ge=a;L.gt=0;L.gd=gesto.dura;}}
+        if(L.ge){L.gt+=dt;L.g+=((L.gt<L.gd?1:0)-L.g)*(1-Math.exp(-dt*(L.gt<L.gd?16:8)));if(L.gt>L.gd&&L.g<0.01){L.ge.stop();L.ge=null;L.g=0;}else L.ge.setEffectiveWeight(L.g);}
+        let mx=-1;for(const n in L.a){const a=L.a[n];if(n!=='idle')a.time=(((L.f+PASSI43.f[n])%1+1)%1)*a.getClip().duration;a.setEffectiveWeight(w[n]*(1-L.g));if(w[n]>mx){mx=w[n];u.cur=a;}}};
     const cl518=(u,n,o)=>{if(!u||u._c518===n)return;u._c518=n;suona(u,n,Object.assign({sfuma:0.25},o||{}));};
     const rot518=(u,ry,dt)=>{u._ry=(u._ry==null||dt<0)?ry:u._ry+_ang518(ry-u._ry)*Math.min(1,dt*7);return u._ry;};
     const v518=new T.Vector3(),g518=new T.Vector3(),d518=new T.Vector3();
@@ -72664,13 +72681,19 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const X=[-4.5,-1.5,1.5,4.5],T5=15,cont=[0,0,0,0];const cor=tutti.map((u,i)=>{const l=_g2227()&&i>=tutti.length-tutti.length%4&&tutti.length%4<3?1+i%4:i%4,k=_g2227()?i>>2:cont[l];cont[l]++;/* [giro 2227] l'ultima batteria, se sono in due, nelle corsie centrali */return {u,l,k};});
         const nMx=Math.max(1,...cont);cor.forEach((c,i)=>{c.i=i;c.ta=_g2221()?2.9+[0,0.22,0.1,0.3][(c.l+c.k)%4]:2.9;/* [giro 2221] non si arriva tutti nello stesso istante */const n=cont[c.l];c.off=_g1907()?c.k*(T5/nMx):c.k*(T5/n)+c.l*0.9;});/* [giro 1907] le quattro corsie partono insieme: si vede una batteria, non corse sparse */
         fermo(gk,0,0.6,0,'gk-ready');if(_g1907())fermo(sf,0.2,10.2,0.1);else if(_g1905())fermo(sf,6.3,15.2,-Math.PI/2);/* [giro 1907] il preparatore dietro il traguardo, verso chi arriva */else fermo(sf,7.0,11.4,-Math.PI/2);/* [giro 1905] il preparatore era a 4 m dalla camera, mezza testa sul bordo basso */fermo(mi,-7.2,31,Math.PI/2);
-        sc.upd=(dt)=>{const t=el-sc.t0;for(const c of cor){const x=X[c.l],p=(t+c.off)%T5;let px,pz,ry,cl;
+        /* [giro 2343] lo scatto vero: spinta (velocita' piena dopo un secondo e mezzo), traguardo, frenata in 1,1 s, fiato, ritorno di corsetta. Prima si passava da 0 a 6 m/s e da 6 a 0 in un fotogramma. */
+        const VM=7.2,TA=0.55,TF=1.1,DF=VM*TF/2,spinta=(q,vm)=>q<=0?0:vm*(q-TA*(1-Math.exp(-q/TA))),zs=(p,vm)=>{const tr=18/vm+TA;return p<tr?30-spinta(p,vm):30-spinta(tr,vm)-DF*(1-Math.pow(1-Math.min(1,(p-tr)/TF),2));};sc.zs43=q=>zs(q,VM);
+        if(_g2343())sc.upd=(dt)=>{const t=el-sc.t0;for(const c of cor){const x=X[c.l],p=(t+c.off)%T5-[0.04,0.11,0,0.07][(c.l+c.k)%4],vm=VM*(1+[0.02,-0.03,0.04,-0.015][(c.l*3+c.k)%4]),fa=5.5+0.35*((c.l*2+c.k)%3),fb=14.3,z0=zs(9,vm),lato=x<0?-0.9:0.9;let px=x,pz,ry=Math.PI;
+            if(p<fa)pz=zs(p,vm);else if(p<fb){const T0=fb-fa,e=0.9,v=(30.4-z0)/(T0-e),q=p-fa,d=q<e?v*q*q/(2*e):q>T0-e?v*(T0-e)-v*(T0-q)*(T0-q)/(2*e):v*(q-e/2);pz=z0+d;const k=q/T0,h=Math.max(0,Math.min(1,Math.min(k,1-k)*7));px=x+lato*h*h*(3-2*h);ry=0;}else pz=p<0?30.4:30.4-0.4*Math.min(1,(p-fb)/0.5);
+            const vv=dt>1e-4&&c.pz!=null?Math.hypot(px-c.px,pz-c.pz)/dt:0;c.px=px;c.pz=pz;metti(c.u,px,0,pz,rot518(c.u,ry,dt*0.8));loco2343(c.u,vv>12?0:vv,Math.max(0,dt||0));}
+          const C=A518.cron1907;if(_g1907()&&C){const b=Math.floor((t-3.1+T5)/(T5/nMx));if(b!==C.ultimo){C.ultimo=b;C.scrivi((2.92+R(9100+((b%97)+97)%97)*0.3).toFixed(2));}}};
+        else sc.upd=(dt)=>{const t=el-sc.t0;for(const c of cor){const x=X[c.l],p=(t+c.off)%T5;let px,pz,ry,cl;
             if(p<c.ta){px=x;pz=30-18*(p/c.ta);ry=Math.PI;cl='running';}else if(p<3.7){px=x;pz=12-0.5*Math.min(1,(p-c.ta)/0.4);ry=Math.PI;cl='idle';}
             else if(p<14.5){const k=(p-3.7)/10.8;px=x+0.9*Math.min(1,Math.min(k,1-k)*8);pz=11.5+18.9*k;ry=0;cl='walk';}else{px=x;pz=30.4;ry=Math.PI;cl='idle';}
             metti(c.u,px,0,pz,rot518(c.u,ry,dt));cl518(c.u,cl,{vel:cl==='running'?1.15:(cl==='walk'?0.9:0.6),t:_g2221()?passo2221(c.i,cl):undefined});}
           const C=A518.cron1907;if(_g1907()&&C){const b=Math.floor((t-2.9+T5)/(T5/nMx));if(b!==C.ultimo){C.ultimo=b;C.scrivi((2.52+R(9100+((b%97)+97)%97)*0.38).toFixed(2));}}};
         if(_g2227()){/* [giro 2227 · PO-2454] al telefono la camera ferma all'arrivo vedeva una corsia sola: ora sta di lato, corre con la batteria e la riprende dalla partenza con uno stacco */
-          const PB=T5/nMx,K={b:null,z:26};sc.cam={segue:(p,g,dt)=>{const t=el-sc.t0+0.5,b=Math.floor(t/PB),q=t-b*PB-0.5,zr=q<0?30.4:30-18*Math.min(1,q/2.95);if(b!==K.b){K.b=b;K.z=zr-0.6;}else K.z+=(zr-(q>0&&q<2.95?0.9:0)-K.z)*(1-Math.exp(-(dt||0)*4.5));p.set(12.5,2.7,K.z-4);g.set(1.5,0.95,K.z);}};}
+          const PB=T5/nMx,K={b:null,z:26};sc.cam={segue:(p,g,dt)=>{const t=el-sc.t0+0.5,b=Math.floor(t/PB),q=t-b*PB-0.5,zr=q<0?30.4:sc.zs43&&_g2343()?Math.max(9.2,sc.zs43(q)):30-18*Math.min(1,q/2.95);if(b!==K.b){K.b=b;K.z=zr-0.6;}else K.z+=(zr-(q>0&&q<2.95?0.9:0)-K.z)*(1-Math.exp(-(dt||0)*4.5));p.set(12.5,2.7,K.z-4);g.set(1.5,0.95,K.z);}};}
         else sc.cam=_g1907()?{pos:[10.4,2.5,6.4],look:[0,0.9,16.8]}:_g1905()?{pos:[8.9,3.6,4.2],look:[0,0.7,20]}:{pos:[7.4,3.0,7.6],look:[0,0.7,20]};}/* [giro 1905] chi torna al passo sulla corsia di destra passava a 4 m dalla camera, piedi tagliati */
       else if(id==="partitella"){/* ranghi ridotti: quattro contro quattro fra due porticine, il pallone passa di piede in piede */
         const gi=altri.slice(0,7).concat([er]).filter(Boolean);
@@ -72808,7 +72831,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       return (dt0)=>{const dt=Math.max(0,Math.min(0.05,dt0||0));G.t+=dt;G.giro+=dt*0.33;const o=G.o,po=pos(o),b=palla.position,uo=gi[o];
         /* il pallone e chi lo gioca */
         if(G.fase==='tiene'&&G.t>G.dur){G.a=scegli();G.fase='gira';G.t=0;}
-        if(G.fase==='gira'&&G.a>=0){const q=pos(G.a),ang=Math.abs(_ang518(Math.atan2(q.x-po.x,q.z-po.z)-uo._ry));if(ang<0.3||G.t>0.9){G.fase='calcia';G.t=0;uo._c518=null;cl518(uo,'pass',{una:true,sfuma:0.14,vel:0.85});uo._ps92=0;}}
+        if(G.fase==='gira'&&G.a>=0){const q=pos(G.a),ang=Math.abs(_ang518(Math.atan2(q.x-po.x,q.z-po.z)-uo._ry));if(ang<0.3||G.t>0.9){G.fase='calcia';G.t=0;if(_g2343())uo._ge43={n:'pass',vel:0.85,dura:0.6};else{uo._c518=null;cl518(uo,'pass',{una:true,sfuma:0.14,vel:0.85});}uo._ps92=0;}}
         if(G.fase==='calcia'&&G.t>=0.27){const q=pos(G.a),v=V[G.a],d=di(q.x,q.z,b.x,b.z),Tv=0.35+d/8.5;let mx=q.x+v[0]*Tv*0.7,mz=q.z+v[1]*Tv*0.7;G.n++;G.da=[b.x,b.z];G.chi=G.a;
           if(caso2221(9400+G.n)<0.24||G.senza>=6){let m=1.9,k=-1,kk=0;for(let e=0;e<gi.length;e++)if(sq(e)!==att){const [w,c]=linea(G.da,[mx,mz],pos(e));if(c>0.3&&c<0.9&&w<m){m=w;k=e;kk=c;}}if(k>=0){G.chi=k;mx=G.da[0]+(mx-G.da[0])*kk;mz=G.da[1]+(mz-G.da[1])*kk;}}G.senza=G.chi===G.a?(G.senza||0)+1:0;
           G.mira=[mx,mz];G.T=0.35+di(mx,mz,b.x,b.z)/8.5;G.fase='volo';G.t=0;G.ult=o;}
@@ -72827,9 +72850,9 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
           if(u._ps92!=null){u._ps92+=dt;wx*=0.15;wz*=0.15;if(u._ps92>0.62)u._ps92=null;}
           const v=V[i],ex=wx-v[0],ez=wz-v[1],e=Math.hypot(ex,ez),am=6.5*dt;if(e>am){v[0]+=ex/e*am;v[1]+=ez/e*am;}else{v[0]=wx;v[1]=wz;}
           let nx=p.x+v[0]*dt,nz=p.z+v[1]*dt;for(let j=0;j<gi.length;j++){if(j===i)continue;const q=pos(j),rx=nx-q.x,rz=nz-q.z,w=Math.hypot(rx,rz)||1e-3;if(w<0.66){nx+=rx/w*(0.66-w);nz+=rz/w*(0.66-w);}}
-          const vv=Math.hypot(v[0],v[1]);let ry=u._ry;const vb=Math.atan2(b.x-p.x,b.z-p.z);if(i===G.o&&(G.fase==='gira'||G.fase==='calcia')){const q=pos(G.a);ry=Math.atan2(q.x-p.x,q.z-p.z);}else if(u._ps92==null){if(vv>(u._c518==='idle'?0.9:0.6))ry=Math.atan2(v[0],v[1]);else if(i!==G.o)ry=vb;if(G.fase==='volo'&&i===G.chi&&di(p.x,p.z,b.x,b.z)<3)ry=vb;}
+          const vv=Math.hypot(v[0],v[1]);let ry=u._ry;const vb=Math.atan2(b.x-p.x,b.z-p.z);if(i===G.o&&(G.fase==='gira'||G.fase==='calcia')){const q=pos(G.a);ry=Math.atan2(q.x-p.x,q.z-p.z);}else if(u._ps92==null){if(vv>((u._L43?u._L43.v<0.5:u._c518==='idle')?0.9:0.6))ry=Math.atan2(v[0],v[1]);else if(i!==G.o)ry=vb;if(G.fase==='volo'&&i===G.chi&&di(p.x,p.z,b.x,b.z)<3)ry=vb;}
           metti(u,nx,0,nz,rot518(u,ry,dt));
-          if(u._ps92==null){const c=u._c518,h=(n)=>c===n?0.25:0,n=vv<0.45-(c==='idle'?-0.2:0)?'idle':vv<1.7+h('walk')?'walk':vv<3.3+h('jog')?'jog':'running';if(n!==c){cl518(u,n,n==='idle'?{sfuma:0.3,vel:0.6}:{sfuma:0.28,t:passo2221(i,n)});}if(n!=='idle'&&u.cur)u.cur.timeScale=Math.max(0.55,Math.min(1.6,vv/vc(n)));}}
+          if(_g2343()){const g=u._ge43;u._ge43=null;loco2343(u,vv,dt,g);}else if(u._ps92==null){const c=u._c518,h=(n)=>c===n?0.25:0,n=vv<0.45-(c==='idle'?-0.2:0)?'idle':vv<1.7+h('walk')?'walk':vv<3.3+h('jog')?'jog':'running';if(n!==c){cl518(u,n,n==='idle'?{sfuma:0.3,vel:0.6}:{sfuma:0.28,t:passo2221(i,n)});}if(n!=='idle'&&u.cur)u.cur.timeScale=Math.max(0.55,Math.min(1.6,vv/vc(n)));}}
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_P2292={o:G.o,fase:G.fase,n:G.n,att,b:[+b.x.toFixed(3),+b.z.toFixed(3)]};};};
     const cam518=(dt)=>{const C=S.sc.cam;if(C.segue){C.segue(v518,g518,dt);S.sc.snap=true;}/* [giro 2290] la strada e' gia' liscia: niente inseguimento in ritardo */else
       if(C.orbit){const a=C.a0+el*C.w;v518.set(C.c[0]+Math.sin(a)*C.r,C.y,C.c[2]+Math.cos(a)*C.r);g518.set(C.c[0],C.ly||0.9,C.c[2]);}
@@ -73431,6 +73454,7 @@ function _respira2224(av,o){if(!av||!_g2224()||typeof THREE==='undefined')return
    correzione si spegne, un piede quasi verticale e' in spinta e resta alla clip. Rosso __CPM_NO_G2225. */
 const _g2287=()=>typeof window==='undefined'||!window.__CPM_NO_G2287;
 const _g2227=()=>typeof window==='undefined'||!window.__CPM_NO_G2227;
+const _g2343=()=>typeof window==='undefined'||!window.__CPM_NO_G2343;
 const _g2292=()=>typeof window==='undefined'||!window.__CPM_NO_G2292;
 const _g2290=()=>typeof window==='undefined'||!window.__CPM_NO_G2290;
 const _g2286=()=>typeof window==='undefined'||!window.__CPM_NO_G2286;

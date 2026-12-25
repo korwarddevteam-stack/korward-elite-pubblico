@@ -592,3 +592,10 @@ Foto: `panchina-2289-prima-dopo.jpg` (sopra prima, sotto dopo).
 - **2227** (src/16, rosso `__CPM_NO_G2227`). Scatti: camera di lato che corre con la batteria, stacco alla partenza dopo, tabellone in fondo alle corsie, ultima batteria da due nelle corsie centrali. Discorso: il mister era tagliato a meta' dal bordo, ora e' intero col gruppo davanti e il preparatore accanto.
 - Guardiano `npm run ritiro-quadro-2227` (verde e rosso): almeno due corridori nel quadro nel 94% delle letture (prima 34%), mister intero 100% (prima 15%).
 - Foto: `partitella-2292-prima-dopo.jpg`, `ritiro-quadro-2227-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+## Giro 2343 / PO-2570: ritiro, il passo nasce dalla velocita' (25/12)
+- **2343** (src/16 `loco2343`, `_fase2343`, rosso `__CPM_NO_G2343`). Negli scatti si passava da 0 a 6 m/s e da 6 a 0 in un fotogramma (52 partenze o fermate secche in 14 s) e a ogni cambio di passo la clip ripartiva da capo: piedi e mani saltavano fino a 38 cm. Ora le clip di passo, corsetta e corsa girano insieme con le gambe in fase e pesano secondo la velocita' del corpo; il passaggio entra ed esce sopra. Lo scatto ha spinta, traguardo, frenata, fiato e ritorno di corsetta; ognuno parte e corre con tempi suoi; il tabellone segna 2,92-3,22.
+- Guardiano `npm run passo-ritiro-2343` (verde e rosso): salto massimo 7-8 cm (rosso 38 e 22), cambi secchi 0 e 1 (rosso 52 negli scatti). `ritiro-corpi-2221`: il braccio rosso spegne anche il 2343.
+- `ritiro-1905`: il braccio rosso spegne anche le camere nuove (2227, 2290, 2292, 2343), che curavano da sole gli stessi tagli.
+- Guardate anche: gala' (presentatori interi e vivi), scuola (il palleggio non ha giunte), autografi (lo strappo misurato e' lo stacco sulla foto): niente da correggere.
+- Foto: `scatti-2343.jpg` (partenza, corsa, frenata).
