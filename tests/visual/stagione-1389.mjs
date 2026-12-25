@@ -23,7 +23,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
     const voto = [...sec.querySelectorAll('span')].filter(x => x.classList.contains('cpm-num')).map(x => x.innerText.trim()).find(t => /partit|gare/.test(t)) || '';
     return { righe, voto }; });
   if (process.env.CPM_FOTO) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` });
-  const ok = !!r && r.righe.length === 3 && r.righe.every(n => n <= 1) && /^\d+,\d+ · \d+ partit[ae]$/.test(r.voto);
+  const ok = !!r && r.righe.length >= 2 /* [giro 2550] l'ambizione uguale all'obiettivo non fa piu' riga a se' */ && r.righe.every(n => n <= 1) && /^\d+,\d+ · \d+ partit[ae]$/.test(r.voto);
   if (!ok) tutteVerdi = false;
   righe.push(`${w}/${pc}%: righe delle etichette ${r ? r.righe.join('/') : '?'} · media voto «${r ? r.voto : '?'}» → ${ok ? 'ok' : 'NO'}`);
   await page.close();
