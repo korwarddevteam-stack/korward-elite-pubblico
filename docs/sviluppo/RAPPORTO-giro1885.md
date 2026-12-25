@@ -296,3 +296,10 @@ Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho gu
   - Il portiere resta a terra con il pallone libero a 2 u (seme 228 h3): thread parate.
   - I tiri dell'eroe murati e parati (semi 229-230): thread tiri.
   - La camera resta 3 s sul portiere dopo la parata (seme 231 h1): thread regia.
+
+## Giro 2144 / PO-2371 — chi aspetta il cross basso non scappa dal pallone
+
+- **Visto** (segnalato dal thread fluidità): partita vera, seme 6, scena 1 «Cross a rientrare». Il pallone arriva sul piede del compagno a 0,8 u e continua a venirgli incontro; il suo punto (1,6 u dietro il pallone, ramo `else` del ricevente del cross in src/12) gli finisce alle spalle e lui scivolava all'indietro di 0,6-0,7 u in 4 fotogrammi (4,5 u/s, con la clip di corsa in avanti), poi il calcio lo inchiodava in un fotogramma.
+- **Correzione:** col pallone entro 2,4 u il ricevente non arretra (x tenuta), calcia dove sta. Esito invariato. Rosso `__CPM_NO_G2144`.
+- **Guardiano:** `npm run cross-basso-2144` (testimone `__CPM_G2144`): verde arretramento 0 u su 5 fotogrammi, rosso 0,71 u.
+- **Controlli:** gate verde (00001505); fasce-364 rosso una volta su un cross diverso a ogni corsa anche col 2144 spento (instabile), verde rifatto.

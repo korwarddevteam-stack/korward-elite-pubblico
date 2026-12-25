@@ -520,3 +520,21 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Guardiano `npm run palleggio-mani-2220`, rosso `__CPM_NO_G2220`. Foto `palleggio-2220-prima-dopo.jpg`.
 - `palleggio-sf8` riparato: aspettava 12 s di orologio e qui misurava 68-102 fotogrammi (non giudicato, anche sulla 7.999.697); ora aspetta 100 fotogrammi e 10 tocchi, e il rosso deve cadere per il pallone nella gamba. Verdi anche saluto-1881, mani-secchio-2219, mappa-unica, test:logic.
 - Guardati senza difetti: ufficio, bordocampo, ospedale, beneficenza.
+
+## Giro 2221 · PO-2448 · nel ritiro nessuno attraversa nessuno
+- Difetto (misurato sulle dieci scene del ritiro, distanza fra ogni coppia di corpi a orologio finto): nella corsa di gruppo il mister stava sulla corsia esterna e quattro giocatori, eroe compreso, gli passavano dentro (5-21 cm fra i bacini). Nella partitella i compagni si attraversavano (12-20 cm) e stavano fermi il 60% del tempo. Negli scatti i dieci correvano con passi identici e arrivavano nello stesso istante; anche corsa e slalom avevano passi quasi uguali (somiglianza 0,98).
+- Causa: i sorteggi `R(n)` di indici vicini danno valori vicini; la meta dopo cadeva quasi dov'era quella di prima.
+- Correzione (src/16): mister fuori dalla pista (`_g2221`); nella partitella chi ha un altro davanti gli gira attorno e nessuno sceglie una meta occupata; mete sparse davvero (`caso2221`); passi sfasati (`passo2221`); arrivi degli scatti distanziati fino a 0,3 s.
+- Misura: nessuna coppia sotto 45 cm in tutte e dieci le scene; somiglianza dei passi sotto 0,3; partitella ferma il 28% del tempo invece del 60%, strada percorsa in 34 s 87-103 m a testa.
+- Guardiano `npm run ritiro-corpi-2221`, rosso `__CPM_NO_G2221`. Foto `ritiro-2221-prima-dopo.jpg`.
+
+## Giro 2222 · PO-2449 · nel tuffo il gomito del portiere non cambia lato
+- Difetto (segnalato dal controllo tuffo-braccio-2000 sulla 7.999.699): sulla presa, a 1,16 s della clip, l'omero destro girava di 104 gradi in un fotogramma.
+- Causa misurata: non la regola delle spalle ma la presa del pallone (`_ik1025`). Il pallone e' a mezzo braccio dalla spalla e la mano della clip gli sta quasi davanti: il lato del gomito, ricavato dalla clip, si ribaltava due volte in 0,15 s. Il giro 2018 spostava la spalla di pochi centimetri, quanto bastava per cadere nella zona incerta.
+- Correzione (src/12 `_polo2222`): nel tuffo e nelle parate dei rigori il lato del gomito parte da quello del fotogramma prima e gira al massimo di 420 gradi al secondo.
+- Misura: rotazione massima del braccio 55 gradi per fotogramma invece di 104. Guardiano `npm run tuffo-braccio-2000` con un terzo braccio, rosso `__CPM_NO_G2222`.
+
+## Giro 2223 · PO-2450 · serata di presentazione: il primo fotogramma del saluto si misura da solo
+- Segnalazione: serata-261 parte C rossa («gradino al primo fotogramma del saluto: omero destro 4,3°, avambraccio destro 4,2° > 4»).
+- Misura: il saluto non fa nessuno scatto. Confrontando il braccio prima e dopo il saluto nello stesso fotogramma il gradino e' 0,03 e 0,09 gradi. Il controllo confrontava due fotogrammi vicini, e fra i due c'e' anche la fine del passo, che non e' rallentata: 1,5-2,1 gradi qui, 4,3 su una macchina piu' lenta.
+- Correzione, solo nel controllo: testimone di banco `g2223` in src/16 e soglia 1 grado invece di 4 (piu' stretta). Il rosso `__CPM_NO_G261` da' 1,3 e 3,2 gradi e cade.

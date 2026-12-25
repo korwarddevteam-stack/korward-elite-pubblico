@@ -2708,6 +2708,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const modCasa112Ref=useRef(null),modOsp112Ref=useRef(null);
   if(modCasa112Ref.current==null){try{modCasa112Ref.current=moduloClub(_heroSideClub);modOsp112Ref.current=moduloClub(opponent);}catch(_e){modCasa112Ref.current="4-3-3";modOsp112Ref.current="4-3-3";}}
   // 22 players + referee — generated once per match
+  /* [giro 2199 · PO-2426] NEL GIOCO FLUIDO LE POSIZIONI NON RIDISEGNANO L'INTERFACCIA. Misurato nel gioco vero (CPU x4): LiveMatch si
+     ridisegnava ~16 volte al secondo perche' ogni sotto-passo del motore (_specchi898, 13 al secondo) chiama setMatchPlayers e setPPos,
+     ma nel gioco fluido i giocatori li disegna il campo 2D dal motore e la vista 3D e' sospesa sotto di lui: React rifaceva l'albero
+     intero (pannelli, nomi, vista 3D) per niente, ~10% del filo. Ora, solo con la fase «playing» CONFERMATA da un disegno e il campo 2D
+     sopra il 3D (__CPM_SOSP917), ogni scrittura dei ventidue e dell'eroe si applica SUBITO, nell'ordine, ai loro riferimenti
+     (matchPlayersRef/pPosRef: chi li legge li trova freschi, gli aggiornamenti a funzione ricevono l'ultimo valore come farebbe React) e
+     lo stato di React riceve il valore a ogni minuto di gioco e PRIMA di ogni cambio di fase o della visione del rigore (setPhase e
+     setVis204 passano di qui), nello stesso disegno. Se la condizione cade, il valore in sospeso si consegna prima di ogni altra
+     scrittura. Rosso __CPM_NO_G2199 = tutto come prima. Testimone (banco) __CPM_R2199 {tenute, consegne}. Guardiano ridisegni-2199. */
+  const _d2199=useRef({ok:false,pmp:false,ppp:false,flush:null}).current;
+  const _on2199=()=>{const on=_d2199.ok&&!(typeof window!=='undefined'&&window.__CPM_NO_G2199);if(!on&&(_d2199.pmp||_d2199.ppp)&&_d2199.flush)_d2199.flush();return on;};
   const matchPlayersRef=useRef(null);/* [BL-07] specchio live per l'hook diagnostico __CPM_MP (pattern ref standard) */
   /* [7.186.0 collaudo PO «punizione senza barriera e giocatori mal posizionati»] predicato UNICO di set-piece:
      lo schieramento (muro/area) e la sospensione del pressing erano legati a `lockMovement`, che copre solo una
@@ -2774,7 +2785,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      scrittori usano tutti `prev.map`, quindi non e' un elenco ricostruito: e' una SCRITTURA. Qui il
      setter si annota da QUALE RIGA parte ogni aggiornamento e quanto sposta l'indice sorvegliato: la
      riga colpevole si legge, non si indovina. Nessun costo a bandiera spenta. */
-  const setMatchPlayers=React.useMemo(()=>{
+  const _setMP588=React.useMemo(()=>{
     if(typeof window==='undefined'||(!window.__CPM_W588&&!window.__CPM_WHO959))return _setMPraw;
     return (u)=>{const st=(new Error()).stack||"";return _setMPraw(prev=>{
       const nx=(typeof u==='function')?u(prev):u;
@@ -2803,6 +2814,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       return nx;
     });};
   },[_setMPraw]);
+  const setMatchPlayers=React.useCallback((u)=>{if(matchPlayersRef.current&&_on2199()){const nx=(typeof u==='function')?u(matchPlayersRef.current):u;matchPlayersRef.current=nx;_d2199.pmp=true;
+      try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.tenute++;}}catch(_e){}return;}return _setMP588(u);},[_setMP588]);/* [giro 2199] */
   const _mpC699=useRef(null);
   /* [giro 756 PO-928] i ventuno del MOTORE nella forma di matchPlayers (stesso ordine: gioc[0..20] <-> matchPlayers[0..20], l'eroe resta fuori come nello specchio); null senza motore o col rosso __CPM_NO_G756 (forza=true lo ignora: misura per le sonde). Sola lettura: stato() copia. */
   /* [giro 813 PO-1001 — I LETTORI DEL TICK LEGGONO I VENTUNO DEL MOTORE. Rosso window.__CPM_NO_G813 = lo specchio matchPlayersRef]
@@ -2910,7 +2923,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const t=setTimeout(()=>{setOnBench(false);setBenchPhase("watching");},4600);// durata cinematica (era 2000)
     return()=>clearTimeout(t);
   },[benchPhase,onBench]);
-  const [phase,setPhase]=useState(resumeState?"playing":(context==="trial"?((_g246&&prePartita246&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_PREP246)))?"matchday"/* [giro 246] il provino passa dalla pre-partita */:"playing"):"matchday"));/* [7.150.0] ripresa: dritto in campo, salta matchday/formations/walkout */
+  const [phase,_setPhase2199]=useState(resumeState?"playing":(context==="trial"?((_g246&&prePartita246&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_PREP246)))?"matchday"/* [giro 246] il provino passa dalla pre-partita */:"playing"):"matchday"));/* [7.150.0] ripresa: dritto in campo, salta matchday/formations/walkout */
+  const setPhase=React.useCallback((v)=>{_d2199.ok=false;if(_d2199.flush)_d2199.flush();return _setPhase2199(v);},[]);/* [giro 2199] prima di un cambio di fase le posizioni in sospeso entrano nello stesso disegno */
   /* [7.179.0] zoom tipografico: OFF solo quando il canvas 3D è vivo (walkout→rigori/cerimonia) — matchday,
      formazioni e giornale (ended) sono DOM puro e restano ingranditi come il resto del gioco. */
   const _zoomDom184=!["walkout","playing","hl_intro","hl_move","hl_choose","hl_result","shootout","ceremony"].includes(phase);/* fasi DOM (matchday/formazioni/giornale) vs fasi col canvas 3D vivo */
@@ -3212,7 +3226,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      vedeva. Ora si vede: per ~4 s il cronometro si ferma, il 3D rifa' QUEL calcio con la resa gia' collaudata della lotteria (un solo
      rigore: battitore, portiere sulla linea, tuffo, pallone) con la direzione e l'esito del motore, e sopra c'e' solo il racconto — nessuna
      scelta, nessun gol in piu' (il gol, se c'e', il motore l'ha gia' contato). vis204 = {key,side,dir,high,scored,wide,post,nome,esito,min}. */
-  const [vis204,setVis204]=useState(null);const vis204Ref=useRef(null);useEffect(()=>{vis204Ref.current=vis204;},[vis204]);
+  const [vis204,_setVis2199]=useState(null);const setVis204=React.useCallback((v)=>{_d2199.ok=false;if(_d2199.flush)_d2199.flush();return _setVis2199(v);},[]);/* [giro 2199] */const vis204Ref=useRef(null);useEffect(()=>{vis204Ref.current=vis204;},[vis204]);
   const vis204N=useRef(0);
   const VIS204_MS=4200,VIS204_ESITO_MS=2300;/* l'esito si legge dopo che il pallone e' arrivato (rincorsa 0,6+0,85 s, volo 0,5 s nel 3D) */
   const [vis204Rev,setVis204Rev]=useState(false);
@@ -3345,7 +3359,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _rvwChainOkRef=useRef(true),_rvwChainArmRef=useRef(false);/* [7.227.0 #44] esito da propagare al secondo tempo + armamento one-shot per ciclo di revisione */
   // position resets to situation startZone on each new highlight
   const eroe0_175Ref=useRef(null);/* [giro 175] l'eroe del calcio d'inizio, come nasce: il motore parte da qui (vedi creaMotorePossesso) */
-  const [pPos,setPPos]=useState(()=>{const _p0=getStartPos(situations[0],_rnd175("eroe0")||undefined)||{x:58,y:50};eroe0_175Ref.current={x:_p0.x,y:_p0.y};return _p0;});/* [giro 175] l'eroe consegnato al motore al calcio d'inizio (misurato: 58,38 contro 45,48 fra due giri uguali) */
+  const [pPos,_setPPos2199]=useState(()=>{const _p0=getStartPos(situations[0],_rnd175("eroe0")||undefined)||{x:58,y:50};eroe0_175Ref.current={x:_p0.x,y:_p0.y};return _p0;});/* [giro 175] l'eroe consegnato al motore al calcio d'inizio (misurato: 58,38 contro 45,48 fra due giri uguali) */
   const pPosRef=useRef({x:58,y:50});
   const _contKeyRef=useRef(null);/* [7.399.0 codice 002] chiave «continuita' gia' applicata» per scena (hlIdx+forceSeq) */
   const _stagedSpotRef=useRef(null);/* [7.402.0 codice 001] il punto-palla che lo staging ha usato per piazzare il battitore: il piazzamento della palla lo RIUSA — una sorgente sola, niente doppio calcolo di hlBallSpot con esiti diversi */
@@ -3354,6 +3368,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _batRef=useRef({arm:null,done:null});/* [7.538.0] il piazzato battuto: `arm` = scena in cui il timer e' partito, `done` = scena in cui la palla ha gia' lasciato la bandierina (da li' in poi il ramo NON la rimette piu' li') */
   const meshDefRef=useRef(null);/* [7.322.0] ponte verso le posizioni VERE dei difensori nella scena 3D (lettura a richiesta, nessun costo per frame) — il marcatore dev'essere quello che l'utente vede */
   useEffect(()=>{pPosRef.current=pPos;},[pPos]);
+  const setPPos=React.useCallback((u)=>{if(_on2199()){const nx=(typeof u==='function')?u(pPosRef.current):u;pPosRef.current=nx;_d2199.ppp=true;return;}return _setPPos2199(u);},[]);/* [giro 2199] */
+  _d2199.flush=()=>{const a=_d2199.pmp,b=_d2199.ppp;_d2199.pmp=false;_d2199.ppp=false;if(a)_setMP588(matchPlayersRef.current);if(b)_setPPos2199(pPosRef.current);
+    if(a||b){try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.consegne++;}}catch(_e){}}};
+  useEffect(()=>{_d2199.ok=phase==="playing"&&typeof window!=='undefined'&&window.__CPM_SOSP917===true;});/* [giro 2199] dopo i due specchi qui sopra: la condizione la conferma un disegno */
   const [mStats,setMStats]=useState((resumeState&&resumeState.ms&&typeof resumeState.ms.goals==="number")?{goals:resumeState.ms.goals||0,assists:resumeState.ms.assists||0,rb:resumeState.ms.rb||0,xg:resumeState.ms.xg||0}:{goals:0,assists:0,rb:0,xg:0});
   const [festa942,setFesta942]=useState(null);/* [7.942] la festa cartoon di fine partita: null = niente da festeggiare */
   const voto29Ref=useRef({k:null,v:null});/* [7.999.29] voto del riquadro di fine scena, uno per esito */
@@ -3583,7 +3601,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
          dell'eroe] a fotogrammi lentissimi, dopo 2,6 s di parete il renderer non ha ancora COMINCIATO la conclusione: «non occupata» non
          vuol dire «finita». La riserva aspetta anche i suoi 2,6 s DI SCENA dalla risoluzione (a 20+ fps sono gia' passati). Rosso __CPM_NO_G103A. */
       if(_gv&&typeof ckR==='number'&&!window.__CPM_NO_G103A&&_c&&typeof _c.ck==='number'&&((_c.ck-ckR)<2.6||(o.waitPA&&!(_c.nb>0)&&(_c.ck-ckR)<8.6))&&Date.now()-(t0||Date.now())<_par103)/* sulle scene col tiro del compagno (waitPA) l'esito E' il 3D: finche' la conclusione non e' nemmeno cominciata non si rivela (tetto 8,6 s di scena) */{fxTimeout(()=>_rr(t0||Date.now(),ck0,pa,ckR,o0),180);return;}
-      if(_gv&&_c&&_c.on&&(_c.tl||_c.arc||((pa||o.waitPA)&&_c.pa))){const _ck=typeof _c.ck==='number'?_c.ck:null;
+      /* [giro 2207 PO-2434] TIRO DEL COMPAGNO PARATO: L'ESITO ARRIVA SUBITO DOPO LA PARATA. Misurato (partite vere, semi 82 e 84, terzo saliente):
+         il portiere respinge e poi per 2,5 s di scena il pallone rotola via da solo; quella coda («deflect») contava come conclusione ancora
+         in corso e il riquadro la aspettava tutta. La conclusione e' finita quando la respinta si e' vista: 0,5 s dopo il contatto. Vale solo
+         sulle scene che aspettano il tiro del compagno (waitPA); esito e testi non cambiano. Rosso __CPM_NO_G2207. */
+      const _fin2207=!!(o.waitPA&&_c&&_c.pat==='deflect'&&+_c.pt>=0.5&&!window.__CPM_NO_G2207);
+      if(_gv&&_c&&_c.on&&(_c.tl||_c.arc||((pa||o.waitPA)&&_c.pa&&!_fin2207))){const _ck=typeof _c.ck==='number'?_c.ck:null;
         if(ck0==null)ck0=_ck;const _r103=typeof ckR==='number'&&_ck!=null&&!window.__CPM_NO_G103A&&(_ck-ckR)<8.6;
         if((((_ck!=null&&ck0!=null)?(_ck-ck0):0)<6||_r103)&&Date.now()-(t0||Date.now())<_par103){fxTimeout(()=>_rr(t0||Date.now(),ck0,pa,ckR,o0),180);return;}
         o.cap=(Date.now()-(t0||Date.now())>=_par103)?'parete':'scena';o.rr103={ms:Date.now()-(t0||Date.now()),ck0:ck0,ck:_ck};}}catch(_e){}/* [giro 95] testimone: la riserva ha smesso di aspettare per un tetto (parete = fotogrammi troppo lenti, non giudicabile) */
@@ -6595,6 +6618,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       }
       if(_CPM_TEST)batt187Ref.current=(clockRef.current|0)+1;/* [giro 187] testimone: il minuto che questo battito apre, scritto PRIMA di setClock */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G712))fuori712Ref.current={min:(clockRef.current|0)+1,salt:0,k:"minuto"};/* [giro 712] il battito del minuto e' chiesto: finche' React non lo applica, nessun altro battito */
+      if(_d2199.flush)_d2199.flush();/* [giro 2199] a ogni minuto le posizioni entrano nello stato */
       setClock(c=>{
         if(fuori712Ref.current&&fuori712Ref.current.k==="minuto")fuori712Ref.current=null;/* [giro 712] il battito del minuto e' applicato */
         const nx=c+1;
@@ -11922,28 +11946,31 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(res.outKind==="goal"){const _pw=clamp((+res.pErr||0)/Math.max(0.02,1-(+res.pGoalEV||0)),0,1);
         res.outKind=(!opt.chip&&_M3.risolviEroe.dado(_pw))?"wide":"saved";res.ok=false;if(opt.chip&&res.outKind==="saved")res.chipStay=true;}
       if(typeof window!=='undefined'&&window.__CPM_REC)(window.__CPM_SP3=window.__CPM_SP3||[]).push({p:res.pGoalEV,prima:_prima3,dopo:res.outKind,k:_aimIntent,chip:!!opt.chip,min:clockRef.current|0});}catch(_e3){}}
+    if(_CPM_TEST&&typeof window!=='undefined'&&/^(goal|saved|wide|post)$/.test(String(window.__CPM_FORCE_SP||''))){res.outKind=window.__CPM_FORCE_SP;res.ok=res.outKind==='goal';res.chipStay=!!opt.chip&&res.outKind==='saved';}/* [giro 2035, SOLO SONDE ?cpmtest=1] esito del piazzato dell'eroe provocato */
     try{if(!(typeof window!=='undefined'&&window.__CPM_NO_RISOLVI)&&_M3&&_M3.registra)_M3.registra('tiro','home',{esito:res.outKind==="goal"?'gol':res.outKind==="saved"?'parato':res.outKind==="post"?'legno':'fuori',xg:+res.pGoalEV||0});}catch(_e3r){}/* nel motore «home» e' sempre la squadra dell'eroe */
     try{const _M94=motoreRef.current;if(_M94&&_M94.chiedi&&_M94.chiedi.piazzatoGiocato){const _f94=(typeof window!=='undefined'&&window.__CPM_REC)?(_M94._S&&_M94._S.fermo?(_M94._S.fermo.kind+':'+(_M94._S.fermo._o27|0)):('nullo:'+(_M94._S&&_M94._S.poss&&_M94._S.poss.stato))):null;const _sc94=(typeof window!=='undefined'&&window.__CPM_REC)?!!(_M94.stato()||{}).scena:null;const _g94=_M94.chiedi.piazzatoGiocato();if(typeof window!=='undefined'&&window.__CPM_REC)(window.__CPM_PEN94=window.__CPM_PEN94||[]).push({min:clockRef.current|0,t:'piazzato_giocato',tolto:!!_g94,fermo:_f94,scena:_sc94});}}catch(_e94p){}/* [giro 94 D2] la scena ha calciato il piazzato dell'eroe: il motore non lo ricalcia */
-    gkDiveRef.current=res.gkDir;const gkLabel=RIGORE_DIRS[res.gkDir]||"";
+    const _no35=!!(typeof window!=='undefined'&&window.__CPM_NO_G2035);const _dir35=_no35?null:versoPiazzato2035(opt.id,res.outKind,_seed,ballPos&&ballPos.y);/* [giro 2035] il verso del tiro, dopo che l'esito e' definitivo */
+    gkDiveRef.current=_no35?res.gkDir:_dir35;const gkLabel=_no35?(RIGORE_DIRS[res.gkDir]||""):(VERSO_TX2035[_dir35]||"");
     setEnergy(e=>clamp(e-(opt.nrg||8),0,100));
     setMxStats(st=>({...st,shots:st.shots+1}));
     const _tx=(pool)=>pool[(Math.abs(hashStr("tx|"+opt.id+"|"+_seed))>>>0)%pool.length];
     if(res.outKind==="saved"){
       const txt=opt.chip&&res.chipStay
         ?`🧤 Il portiere NON si muove! Legge il cucchiaio e raccoglie il pallone — che freddezza la SUA.`
+        :(_dir35==="tc"||_dir35==="bc")?_tx([`🧤 PARATA! Forte ma centrale: il portiere resta in piedi e respinge.`,`🧤 Respinge! Il portiere non si muove e la ferma al centro della porta.`,`🧤 C'è arrivato! Gran botta, ma addosso al portiere.`])
         :_tx([`🧤 PARATA! Il portiere vola ${gkLabel} e ci arriva!`,`🧤 Respinge! Intervento super del portiere, disteso ${gkLabel}.`,`🧤 C'è arrivato! Il portiere legge la traiettoria e la toglie ${gkLabel}.`]);
       setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
       fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.4)",dur:500});},1000);
-      setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:"saved",outKey:"save"});setChosenAct({label:shotLabel,stat:"tiro",nrg:opt.nrg||8});
+      setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:"saved",outKey:"save",spDir:_dir35});setChosenAct({label:shotLabel,stat:"tiro",nrg:opt.nrg||8});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:"saved"});}catch(_e){}
       try{const _af=_missKindNorm("saved");cpmEmit("CoherenceCheck",{gi:hlIdxRef.current,kind:"overlay_arc",outKey:"miss",outKind:"saved",arcFam:_af,overlayFam:_af,ok:true});}catch(_e){}
       setMomentum(m=>clamp(m-15,0,100));
       try{const _mm=matchMemRef.current;if(_mm){_mm.misses=(_mm.misses||0)+1;_mm.gkSaves=(_mm.gkSaves||0)+1;}}catch(_e){}
     }else if(res.outKind==="goal"){
-      const txt=opt.chip?`🥄 CUCCHIAIO! Il portiere si tuffa ${gkLabel} e la palla scende dolcissima in rete. Gelo, poi boato.`
-        :opt.id==="pen_top"||opt.id==="fk_curl"?_tx([`🚀 ALL'INCROCIO! Traiettoria perfetta — imprendibile. Il portiere ${gkLabel} può solo guardare.`,`⚽ Sotto l'incrocio! Esecuzione da fuoriclasse.`])
+      const txt=opt.chip?`🥄 CUCCHIAIO! Il portiere si tuffa${_no35?` ${gkLabel}`:""} e la palla scende dolcissima in rete. Gelo, poi boato.`
+        :opt.id==="pen_top"||opt.id==="fk_curl"?_tx([`🚀 ALL'INCROCIO! Traiettoria perfetta — imprendibile. Il portiere${_no35?` ${gkLabel}`:""} può solo guardare.`,`⚽ Sotto l'incrocio! Esecuzione da fuoriclasse.`])
         :opt.id==="pen_power"||opt.id==="fk_power"||opt.id==="fk_far"?_tx([`💥 POTENZA PURA! Il portiere la tocca ma non basta — dentro!`,`⚽ Fucilata! Troppo forte per chiunque.`])
-        :_tx([`⚽ GOOOAL! Piazzato all'angolo — il portiere va ${gkLabel}, la palla dall'altra parte.`,`⚽ Freddezza glaciale: angolo scelto, portiere battuto.`]);
+        :_tx([_no35?`⚽ GOOOAL! Piazzato all'angolo — il portiere va ${gkLabel}, la palla dall'altra parte.`:`⚽ GOOOAL! Piazzato all'angolo, ${gkLabel}: il portiere non ci arriva.`,`⚽ Freddezza glaciale: angolo scelto, portiere battuto.`]);
       /* [7.373.0 §14/§15] IL PIAZZATO ORA ESULTA. Il piano si costruisce PRIMA dell'incremento del
          punteggio: `goalContext` pesa il gol sul risultato di PARTENZA, e leggerlo dopo l'incremento
          avrebbe classificato ogni rigore come se il vantaggio ci fosse gia'. E si arma anche `waveEvent`,
@@ -11970,19 +11997,19 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       setMStats(st=>({...st,goals:st.goals+1,rb:st.rb+5}));
       try{const _mm=matchMemRef.current;if(_mm)_mm.goals=(_mm.goals||0)+1;}catch(_e){}
       setActionEffect({type:"goal",key:Date.now()});
-      setOutcome({text:txt,ok:true,actionLabel:shotLabel,revealMs:1450,outKind:"goal",outKey:"goal"});
+      setOutcome({text:txt,ok:true,actionLabel:shotLabel,revealMs:1450,outKind:"goal",outKey:"goal",spDir:_dir35});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:true,key:"goal"});}catch(_e){}
       setMomentum(m=>clamp(m+20,0,100));
       setChosenAct({label:shotLabel,stat:"tiro",nrg:opt.nrg||8});
     }else{
       const _missK=res.outKind;/* post|wide, deciso dal motore */
-      const txt=_missK==="post"?_tx([`❌ PALO! Un urlo strozzato — centimetri dal gol.`,`❌ TRAVERSA piena! Che sfortuna.`,`❌ Sul legno! Il portiere era battuto ${gkLabel}.`])
+      const txt=_missK==="post"?_tx([`❌ PALO! Un urlo strozzato — centimetri dal gol.`,`❌ TRAVERSA piena! Che sfortuna.`,`❌ Sul legno! Il portiere era battuto${_no35?` ${gkLabel}`:""}.`])
         :opt.chip?`❌ Cucchiaio LUNGO — scavalca anche la traversa. Coraggio sprecato.`
         :_tx([`❌ Fuori! La cerca troppo precisa e la manda a lato.`,`❌ Alta! La potenza c'era, la mira no.`,`❌ Non trova lo specchio — occasione sprecata.`]);
       setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
       fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.3)",dur:400});},1000);
       setMStats(st=>({...st,rb:st.rb-2}));
-      setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:_missK,outKey:_missK});
+      setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:_missK,outKey:_missK,woodwork:_no35?null:_missK==="post"?(/TRAVERSA/.test(txt)?"bar":/PALO/.test(txt)?"post":null):(/Alta!|scavalca anche la traversa/.test(txt)?"alto":null)/* [giro 2035] «Traversa», «Palo» e «Alta» della frase li obbedisce il 3D */});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:_missK});}catch(_e){}
       try{const _af=_missKindNorm(_missK);cpmEmit("CoherenceCheck",{gi:hlIdxRef.current,kind:"overlay_arc",outKey:"miss",outKind:_missK,arcFam:_af,overlayFam:_af,ok:true});}catch(_e){}
       setMomentum(m=>clamp(m-10,0,100));
@@ -13335,7 +13362,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 ballX={ballPos.x} ballY={ballPos.y} ballLock811={ballLock811} half={_tempo143}/* [7.561.0 richiesta PO «opterei anche per il cambio campo tra il primo ed il secondo tempo come nella realta'»] La simulazione NON scambia le porte — toccarla vorrebbe dire rimettere mano al segno di ogni gol, e non si fa per un'inquadratura. Cambia la CAMERA: nella ripresa la regia larga di cronaca ruota di 180 gradi attorno all'asse verticale, cosi' chi attaccava verso destra ora attacca verso sinistra e le tribune si scambiano di posto — che e' esattamente cio' che si vede in TV dopo il cambio campo. */ fermo={fermoRef}/* [7.559.0] LA SCENA DEVE SAPERE CHE IL GIOCO E' FERMO. Il primo giro del guardiano ha misurato 0 fermi su 9 interruzioni armate: bloccare il BERSAGLIO logico non basta, perche' nel 3D la palla ha altri padroni — il portatore la tiene ai piedi e cammina, e la palla cammina con lui. Il fermo viaggia come ref (stesso schema di `deliver`/`meshDef`: il renderer lo legge ogni fotogramma senza un re-render per tick). */ hlSitKey={phase==="playing"||phase==="matchday"?-1:(hlIdx+(_forceSeqRef.current||0)*10000)}/* [7.212.0] +progressivo: rigiocare la stessa situation riarma lo snap di scena */ stageStamp={stageStamp}/* [7.456.0 codice 007] il commit in cui atterra lo staging fresco — vedi il ri-taglio nel render-loop */ meshDef={meshDefRef} deliver={deliverRef} hlType={_hlType} hlIntent={situations[hlIdx]?.intent||null} hlSetPiece={_hlSetPiece} hlBall={_hlBall} hlWood={_hlWood} hlRaso1624={!!(outcome&&!outcome.ok&&/rasoterra|raso terra|di piatto/i.test(String(outcome.actionLabel||"")))} hlVariant={_hlVariant} hlPattern={_hlPattern} hlThrough={_hlThrough} hlOneTwo={_hlOneTwo} hlPass424={!!(situations[hlIdx]&&situations[hlIdx].type!=='def'&&(situations[hlIdx].actions||[]).some(a=>a&&(a.rew==='assist'||/passaggio|filtrant|assist|appoggi|scaric|servi|uno-due|dai e vai|sponda|verticale|triangol|giocata corta/i.test(String(a.label||'')))))}/* [giro 424] la scena ha un passaggio/assist dell'eroe: il 3D sceglie il ricevente gia' all'apertura */ hlChain={!!(situations[hlIdx]&&situations[hlIdx]._chainDepth)}/* [7.234.0 #51] il 3D sa se la scena è un SECONDO TEMPO (catena) */ hlOutcomeKind={_hlOutcomeKind} onDev642={onDev642} hlDev796={dev796} hlSpreca102={!!(outcome&&outcome.mate298)} hlMate298={(outcome&&outcome.mate298&&!(typeof window!=="undefined"&&window.__CPM_NO_G726))?outcome.mate298:null}/* [giro 726 PO-968, rosso __CPM_NO_G726] l'esito del tiro del compagno (parato/fuori/palo/murato) arriva alla scena: dal giro 93 il 3D lo leggeva ma nessuno glielo passava, e ogni spreco si vedeva come una parata (misurato: 8 su 8) *//* [giro 102] il motore ha scritto il tiro del compagno (parato/fuori/palo/murato): la consegna in area si chiude col tiro sul portiere */ hlQuality={_hlQuality} hlGkOut={_hlGkOut} adaptShift={_adaptShift} adaptHotY={_adaptHotY} adaptStr={_adaptStr} bgAction={bgAction} hlZone={hlZone}
                 timeOfDay={timeOfDay} weather={weather} kickoffHour={kickoffHour} attendance={attendance} crowd={crowdCtx}
                 waveEvent={waveEvent} isDerby={!!drby} isBigGame={mw>=7} ingresso206={_ing206} partita244={(player.season||1)+"|"+(player.week||1)+"|"+context+"|"+((homeTeamObj&&homeTeamObj.id)||"")+"|"+((awayTeamObj&&awayTeamObj.id)||"")}/* [giro 244] la partita, per la memoria delle coreografie */
-                hlSuccess={outcome?.ok??null} hlReward={chosenAct?.rew||null} hlActLbl={chosenAct?.label||null} hlOutText={outcome?.text||null} hlOvl={outcome?.overlay||null}/* [giro 2142] il 3D legge anche il titolo dell'esito («Spazza via il pericolo») *//* [23/09 POC] decisione PO «il gesto segue il testo»: il 3D legge la frase dell'esito */ support={(function(){const _s=situations[hlIdx];const _t=_s&&(_s.tactic||_s.ctx);return (_t&&_t.support)||0;})()}/* [7.775.0] i compagni di supporto DICHIARATI dalla situation arrivano al costruttore della scena: senza questo filo `o.support` era undefined e il ramo del terzo uomo non poteva accendersi (misurato: 0 differenze fra acceso e rosso) */ salienteOn={_sal689} gkSave={gkSave695} pgRef={pendingGoalRef} carrierRef={carrierRef} chaserRef850={chaserRef850}/* [7.813.0] il portatore della simulazione al renderer, come ref *//* [7.807.0] il piano vivo (occasione o gol in costruzione): ref stabile, il renderer lo legge a ogni fotogramma senza re-render *//* [7.695.0] il segnale della parata: ref stabile, letto dal renderer a ogni fotogramma *//* [7.689.0] scena saliente extra-eroe in corso: il renderer riaccende i corpi e va in tribuna est */ hlDef={_isDefHL} hlDefTraj={outcome?.defTraj||null} hlDefGesto={chosenAct?.defGesto||null} hlOffBall={!!situations[hlIdx]?.offBall} marca143={(function(){const _s=situations[hlIdx];return (_s&&_s._p6&&_s._p6dif!=null&&_s._p6dist!=null&&!/^(difesa|punizione|rigore)$/.test(_s._p6))?{i:_s._p6dif,d:+_s._p6dist}:null;})()/* [giro 17 PO-123] il marcatore e la distanza dichiarati dal motore: li mostra il 3D, la logica non cambia */} stagedSpot={_stagedSpotRef} cineBusy={cineBusyRef}/* [7.405.0 codice 001] il punto-palla staggiato: il renderer tiene la MESH del battitore sul punto (vedi la colla nel blocco giocatori) */                isDesktop={!isNarrow} ceremony={ceremony} heroCaptain={!!(player&&player.isCaptain)} capitani1748={capitani1748}/* [giro 192 PO-404] se l'eroe e' il capitano la coppa resta a lui */ shootout={phase==="shootout"?{kick:soFx,stacco567:(st191!=null)/* [giro 567] il 3D sa se il nero dello stacco e' in pagina */,serie:(soState&&!(typeof window!=="undefined"&&window.__CPM_NO_G208))?{h:(isMatchHome?soState.hs:soState.as),a:(isMatchHome?soState.as:soState.hs)}:null/* [giro 208 PO-468 — rosso __CPM_NO_G208] il punteggio della SERIE al maxischermo, orientato come scoreHome/scoreAway (H = la squadra dell'eroe) */}:(vis204&&phase==="playing"?{kick:vis204,visione:true}:null)} onWalkoutDone={()=>{if(benchStart)setOnBench(true);
+                hlSuccess={outcome?.ok??null} hlReward={chosenAct?.rew||null} hlActLbl={chosenAct?.label||null} hlSpDir={_isHL&&outcome&&outcome.spDir||null} hlOutText={outcome?.text||null} hlOvl={outcome?.overlay||null}/* [giro 2142] il 3D legge anche il titolo dell'esito («Spazza via il pericolo») *//* [23/09 POC] decisione PO «il gesto segue il testo»: il 3D legge la frase dell'esito */ support={(function(){const _s=situations[hlIdx];const _t=_s&&(_s.tactic||_s.ctx);return (_t&&_t.support)||0;})()}/* [7.775.0] i compagni di supporto DICHIARATI dalla situation arrivano al costruttore della scena: senza questo filo `o.support` era undefined e il ramo del terzo uomo non poteva accendersi (misurato: 0 differenze fra acceso e rosso) */ salienteOn={_sal689} gkSave={gkSave695} pgRef={pendingGoalRef} carrierRef={carrierRef} chaserRef850={chaserRef850}/* [7.813.0] il portatore della simulazione al renderer, come ref *//* [7.807.0] il piano vivo (occasione o gol in costruzione): ref stabile, il renderer lo legge a ogni fotogramma senza re-render *//* [7.695.0] il segnale della parata: ref stabile, letto dal renderer a ogni fotogramma *//* [7.689.0] scena saliente extra-eroe in corso: il renderer riaccende i corpi e va in tribuna est */ hlDef={_isDefHL} hlDefTraj={outcome?.defTraj||null} hlDefGesto={chosenAct?.defGesto||null} hlOffBall={!!situations[hlIdx]?.offBall} marca143={(function(){const _s=situations[hlIdx];return (_s&&_s._p6&&_s._p6dif!=null&&_s._p6dist!=null&&!/^(difesa|punizione|rigore)$/.test(_s._p6))?{i:_s._p6dif,d:+_s._p6dist}:null;})()/* [giro 17 PO-123] il marcatore e la distanza dichiarati dal motore: li mostra il 3D, la logica non cambia */} stagedSpot={_stagedSpotRef} cineBusy={cineBusyRef}/* [7.405.0 codice 001] il punto-palla staggiato: il renderer tiene la MESH del battitore sul punto (vedi la colla nel blocco giocatori) */                isDesktop={!isNarrow} ceremony={ceremony} heroCaptain={!!(player&&player.isCaptain)} capitani1748={capitani1748}/* [giro 192 PO-404] se l'eroe e' il capitano la coppa resta a lui */ shootout={phase==="shootout"?{kick:soFx,stacco567:(st191!=null)/* [giro 567] il 3D sa se il nero dello stacco e' in pagina */,serie:(soState&&!(typeof window!=="undefined"&&window.__CPM_NO_G208))?{h:(isMatchHome?soState.hs:soState.as),a:(isMatchHome?soState.as:soState.hs)}:null/* [giro 208 PO-468 — rosso __CPM_NO_G208] il punteggio della SERIE al maxischermo, orientato come scoreHome/scoreAway (H = la squadra dell'eroe) */}:(vis204&&phase==="playing"?{kick:vis204,visione:true}:null)} onWalkoutDone={()=>{if(benchStart)setOnBench(true);
                   // [6.88.0 collaudo PO «maggiore pathos durante la cronaca»] il calcio d'inizio dei BIG MATCH
                   //   apre con una riga d'atmosfera dedicata (finale > big match), scelta deterministica.
                   if(mw>=7||_isNeutralFinal){const _bmPool=_isNeutralFinal
