@@ -2,6 +2,7 @@
    Per ogni fotogramma di `hl_intro` registra (testimone `__CPM_SC758`, solo sonde): chi ha scritto il pallone, di quanto,
    da quanti ms e' partito lo stacco nero, chiave di scena. Variabili: CPM_SCENES (6), CPM_DT758=1 (tempo di scena reale,
    `__CPM_DTREAL`), CPM_CPU (3), CPM_BUDGET_MS (420000), CPM_JSON (file), CPM_NO_G758=1 (braccio rosso). */
+/* [giro 2493] salto-scena-1231, braccio rosso: spegne anche il 1979 (ingresso gia' a nero pieno), che da solo copre lo scatto. Misurato: rosso senza 1979 spento 0 scoperti su 5 scatti, con 1979 spento 4 su 6 e 2 su 4. Soglie invariate. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, matchPhase } from './lib/harness.mjs';
 import fs from 'node:fs';
 const TARGET = +(process.env.CPM_SCENES || 6), BUDGET = +(process.env.CPM_BUDGET_MS || 420000);
