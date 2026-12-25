@@ -54553,6 +54553,16 @@ function Intervallo1986({d,isNarrow,occ}){const fermo=riduciScossa909();
    motore (cartellini dei 22), falli dell'eroe negli highlight, uscita e ingresso dell'eroe. DOM, niente nel ciclo dei fotogrammi.
    Rosso __CPM_NO_G1987 = nessuna linguetta. Guardiano `npm run sovra-1987`. */
 const _no1987=()=>(typeof window!=='undefined'&&window.__CPM_NO_G1987);
+/* [giro 2750 · PO-2977] test critico 7.999.719, 360x640 col testo grande: la linguetta «RAIMONDI AMMONITO · 19'» scendeva sopra la carta
+   della scena («LA TUA GIOCATA», il titolo e il tasto ⏩), e in gioco fluido sopra la pillola del coro («FORZA CHE SI TORNA!»). Ora una
+   linguetta lanciata mentre la carta della scena e' aperta (hl_intro/hl_move/hl_choose) aspetta la fine della scelta; e quella che arriva
+   seconda fra linguetta e coro si posa sotto l'altra. Rosso __CPM_NO_G2750 = come prima. Guardiano `npm run linguetta-2750`. */
+const _no2750=()=>(typeof window!=='undefined'&&window.__CPM_NO_G2750);
+const _HL2750=/^hl_(intro|move|choose)$/;
+const _sotto2750=(el,sel)=>{try{if(!el||_no2750())return;const par=el.offsetParent;if(!par)return;const o=document.querySelector(sel);if(!o)return;
+  const a=(el.firstElementChild&&el.firstElementChild.getBoundingClientRect().height>0?el.firstElementChild:el).getBoundingClientRect(),b=o.getBoundingClientRect();
+  if(!(b.height>0&&a.top<b.bottom&&a.bottom>b.top&&a.left<b.right&&a.right>b.left))return;
+  const pr=par.getBoundingClientRect(),k=par.offsetHeight>0?pr.height/par.offsetHeight:1;el.style.top=Math.round((b.bottom-pr.top+6)/k)+"px";el.dataset.sotto2750="1";}catch(_e){}};
 const SOVRA1987={ammonizione:{et:"AMMONITO",col:"#facc15"},espulsione:{et:"ESPULSO",col:"#dc2626"},entra:{et:"ENTRA",col:null},esce:{et:"ESCE",col:null},gol:{et:"GOL",col:null}};
 /* [giro 1989 · PO-2216 «la grafica della partita come una vera diretta»] IL GOL NEL GIOCO FLUIDO HA LA SUA GRAFICA. I gol dei compagni e degli
    avversari raccontati dalla cronaca uscivano come una pillola «⚽ GOL — Okoro» in mezzo al campo, diversa da tutto il resto; quello
@@ -54572,7 +54582,7 @@ function Recupero2009({n}){const fermo=riduciScossa909();
       <div data-cpm="recupero2009-n" style={{background:"#050505",color:"#4ade80",fontSize:FS.h,fontWeight:800,lineHeight:1,padding:"4px 10px",fontVariantNumeric:"tabular-nums",textShadow:"0 0 8px rgba(74,222,128,0.55)",display:"flex",alignItems:"center"}}>+{n}</div>
     </div></div>);}
 function Sovra1987({d}){const fermo=riduciScossa909();const t=d.team||{};const c=t.col||t.c||"#2563eb";const K=SOVRA1987[d.k]||SOVRA1987.ammonizione;
-  return(<div data-cpm="sovra1987" data-k={d.k} style={{position:"absolute",top:8,[d.dx?"right":"left"]:8,maxWidth:"72%",zIndex:21,pointerEvents:"none",fontFamily:FONT_TV,display:"flex",borderRadius:RAD.sm,overflow:"hidden",boxShadow:"0 6px 18px rgba(0,0,0,0.5)",border:"1px solid rgba(255,255,255,0.14)",flexDirection:d.dx?"row-reverse":"row",animation:(fermo?"sv1987f":"sv1987")+" 4.5s cubic-bezier(.16,.9,.3,1) both"}}>
+  return(<div data-cpm="sovra1987" ref={el=>_sotto2750(el,'[data-cpm="coro-pill"]')} data-k={d.k} style={{position:"absolute",top:8,[d.dx?"right":"left"]:8,maxWidth:"72%",zIndex:21,pointerEvents:"none",fontFamily:FONT_TV,display:"flex",borderRadius:RAD.sm,overflow:"hidden",boxShadow:"0 6px 18px rgba(0,0,0,0.5)",border:"1px solid rgba(255,255,255,0.14)",flexDirection:d.dx?"row-reverse":"row",animation:(fermo?"sv1987f":"sv1987")+" 4.5s cubic-bezier(.16,.9,.3,1) both"}}>
     <style>{"@keyframes sv1987{0%{opacity:0;transform:translateY(-10px)}9%,90%{opacity:1;transform:translateY(0)}100%{opacity:0}}@keyframes sv1987f{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0}}"}</style>
     <div style={{width:6,flex:"0 0 auto",background:c,...bordoStriscia1985(c,t.col2||t.c2)}}/>
     <div style={{display:"flex",alignItems:"center",gap:SP.sm,background:"rgba(9,12,20,0.94)",padding:"5px 10px 5px 8px",minWidth:0,flexDirection:d.dx?"row-reverse":"row"}}>
@@ -55743,10 +55753,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   },[phase]);// eslint-disable-line
   const [mxStats,setMxStats]=useState({shots:0,oppShots:0,fouls:0,corners:0});
   const [matchEvents,setMatchEvents]=useState([]); // Sprint 113: {min,type,txt} key events for ended screen
-  const [rec2009,setRec2009]=useState(null);const fatto2009=useRef(false);/* [giro 2009] cartello del recupero */const [sovra1987,setSovra1987]=useState(null);const nSv1987=useRef(0);/* [giro 1987] linguetta di cartellini e cambi */
-  const _sovra1987=(k,nome,mio,min)=>{try{if(_no1987())return;try{if(typeof window!=='undefined'&&window.__CPM_REC){(window.__CPM_SV2092=window.__CPM_SV2092||[]).push({k,nome:String(nome||''),min:min|0});}}catch(_e){}/* [giro 2092] testimone delle linguette */const key=++nSv1987.current;setSovra1987({k,nome:String(nome||""),mio:!!mio,min:min|0,key});
+  const [rec2009,setRec2009]=useState(null);const fatto2009=useRef(false);/* [giro 2009] cartello del recupero */const [sovra1987,setSovra1987]=useState(null);const att2750=useRef(null);const nSv1987=useRef(0);/* [giro 1987] linguetta di cartellini e cambi */
+  const _sovra1987=(k,nome,mio,min)=>{try{if(_no1987())return;if(!_no2750()&&_HL2750.test(phaseRef.current||'')){att2750.current={k,nome,mio,min};return;}/* [giro 2750] la carta della scena e' aperta: dopo */try{if(typeof window!=='undefined'&&window.__CPM_REC){(window.__CPM_SV2092=window.__CPM_SV2092||[]).push({k,nome:String(nome||''),min:min|0});}}catch(_e){}/* [giro 2092] testimone delle linguette */const key=++nSv1987.current;setSovra1987({k,nome:String(nome||""),mio:!!mio,min:min|0,key});
     try{if(typeof window!=='undefined'){const W=(window.__CPM_SOVRA1987=window.__CPM_SOVRA1987||[]);if(W.length<40)W.push({k,nome:String(nome||""),mio:!!mio,min:min|0});}}catch(_e){}
     setTimeout(()=>setSovra1987(x=>(x&&x.key===key)?null:x),4600);}catch(_e){}};
+  if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_SOVRA2750=_sovra1987;/* [giro 2750] solo banco: il guardiano lancia una linguetta quando vuole */
+  useEffect(()=>{/* [giro 2750] finita la scelta, la linguetta rimasta in attesa scende (in campo, non sopra la carta) */if(_HL2750.test(phase)||phase==='ended')return;const q=att2750.current;if(!q)return;att2750.current=null;const t=setTimeout(()=>_sovra1987(q.k,q.nome,q.mio,q.min),700);return()=>clearTimeout(t);},[phase]);
   const [ht1986,setHt1986]=useState(null);const mEv1986=useRef([]);useEffect(()=>{mEv1986.current=matchEvents;},[matchEvents]);/* [giro 1986] grafica dell'intervallo */
   // [6.5.0 R2-residuo] LEDGER UNICO degli eventi partita: unica via di scrittura del match-event feed.
   //   Applica in UN SOLO posto il clamp MONOTÒNO del minuto (mai a ritroso / mai collisione) + cap 90' + slice(-12).
@@ -66206,7 +66218,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {pressureCinema&&<div key={pressureCinema.key} style={{position:"absolute",inset:0,zIndex:23,pointerEvents:"none",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
-              {sovra1987&&!_no1987()&&!_big2077/* [giro 2077] */&&(()=>{const _mt=isMatchHome===false?awayTeamObj:homeTeamObj,_lt=isMatchHome===false?homeTeamObj:awayTeamObj;const _sxH=!_swap893;/* la squadra di casa sta a sinistra fino al 45' */const _isH=sovra1987.mio?(isMatchHome!==false):(isMatchHome===false);return <Sovra1987 key={"sv"+sovra1987.key} d={{...sovra1987,team:sovra1987.mio?_mt:_lt,dx:_isH!==_sxH,punti:((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`}}/>;})()}{/* [giro 1987] */}
+              {sovra1987&&!_no1987()&&!_big2077/* [giro 2077] */&&(_no2750()||!_HL2750.test(phase))/* [giro 2750] */&&(()=>{const _mt=isMatchHome===false?awayTeamObj:homeTeamObj,_lt=isMatchHome===false?homeTeamObj:awayTeamObj;const _sxH=!_swap893;/* la squadra di casa sta a sinistra fino al 45' */const _isH=sovra1987.mio?(isMatchHome!==false):(isMatchHome===false);return <Sovra1987 key={"sv"+sovra1987.key} d={{...sovra1987,team:sovra1987.mio?_mt:_lt,dx:_isH!==_sxH,punti:((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`}}/>;})()}{/* [giro 1987] */}
               {rec2009&&!_no2009()&&!_big2077/* [giro 2077] */&&<Recupero2009 key={"rc"+rec2009.key} n={rec2009.n}/>}{/* [giro 2009] */}{ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow} occ={_occ2408}/>}{/* [giro 1986] */}
               {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
               {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
@@ -66319,7 +66331,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   const lg=document.querySelector('[data-cpm="linguette918"]'),lr=lg&&lg.getBoundingClientRect(),rg=lg&&lg.firstElementChild&&lg.firstElementChild.getBoundingClientRect();
                   if(lr&&rg&&rg.height>0&&lr.height>rg.height+20)giu=rg.bottom-pr.top+6;
                   el.style.top=Math.round(giu/k)+"px";el.dataset.giu1302="1";}catch(_e1302){}};
-                return <div data-cpm="coro" ref={_rif1302} key={crowdChant.key} style={{position:"absolute",..._pos541,left:_alto1976?"15%":"5%",right:_alto1976?"15%":"5%",textAlign:"center",animation:"chantPulse 2.8s ease-out forwards",zIndex:22,pointerEvents:"none",...(_no548c?{fontSize:fs,fontWeight:900,color:col,textShadow:`0 0 22px ${col},0 2px 10px rgba(0,0,0,0.95)`,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 10px",background:isGoal?`linear-gradient(90deg,transparent,rgba(0,0,0,0.55),transparent)`:"transparent",borderRadius:RAD.sm}:{})}}>
+                return <div data-cpm="coro" ref={el=>{_rif1302(el);_sotto2750(el,'[data-cpm="sovra1987"]');}} key={crowdChant.key} style={{position:"absolute",..._pos541,left:_alto1976?"15%":"5%",right:_alto1976?"15%":"5%",textAlign:"center",animation:"chantPulse 2.8s ease-out forwards",zIndex:22,pointerEvents:"none",...(_no548c?{fontSize:fs,fontWeight:900,color:col,textShadow:`0 0 22px ${col},0 2px 10px rgba(0,0,0,0.95)`,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 10px",background:isGoal?`linear-gradient(90deg,transparent,rgba(0,0,0,0.55),transparent)`:"transparent",borderRadius:RAD.sm}:{})}}>
                   {_no548c?<EmoText>{crowdChant.text}</EmoText>:(
                     <span data-cpm="coro-pill" style={{display:"inline-flex",alignItems:"center",gap:SP.sm,maxWidth:"92%",background:_COL918.vetro,border:"1px solid "+_COL918.bordo,borderLeft:"3px solid "+col,boxShadow:"0 6px 20px rgba(0,0,0,0.45)",borderRadius:RAD.md,padding:"6px 14px"}}>{/* [7.919 — C13 · richiesta PO 16/09 «bisogna armonizzare anche i cori dei tifosi»] Il coro parlava un'altra lingua: pillola nerissima (8,12,20), anello COLORATO tutto intorno e alone al neon, mentre il resto della partita e' vetro ardesia con bordo neutro e una barra di colore a sinistra. Stesso vetro del pannello statistiche, stesso raggio, stesso bordo: il colore del coro resta — ma come ACCENTO (la barra e l'icona), non come insegna luminosa. */}
                       <span style={{fontSize:_fs536+1,lineHeight:1}}>{_ico536}</span>
@@ -91540,6 +91552,13 @@ function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};c
 const _on1248=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1248);
 const _t1248=()=>_on1248()?{minHeight:44,padding:"10px 14px"}:{};
 const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md,color:TH.muted,fontSize:FS.small,fontWeight:FW.semibold,fontFamily:"inherit"}:{};
+/* [giro 2751 · PO-2978] test critico 7.999.719, 360x640 col testo grande: il tasto principale della card «Prossima», accanto a «Simula»,
+   diceva «⚽ GIOCA / VS FC EMP…»: il nome della squadra tagliato coi tre puntini (contro la regola del giro 182). Ora la riga «vs …» scende
+   la scala dei nomi (candidatiSquadra182: intero → U19 → senza sigla → nome corto) finche' il nome ci sta; i puntini restano solo se non
+   ci sta neanche l'ultimo gradino. Rosso __CPM_NO_G2751 = com'era. Guardiano `npm run vs-2751`. */
+function vs2751(el,riga){try{if(!el||(typeof window!=="undefined"&&window.__CPM_NO_G2751))return;const m=/^(vs)\s+(.+)$/i.exec(String(riga||""));if(!m)return;
+  const c=(typeof candidatiSquadra182==="function")?candidatiSquadra182(null,m[2]):[m[2]];el.textContent=riga;if(el.scrollWidth<=el.clientWidth+1){el.dataset.g2751="0";return;}
+  for(let i=1;i<c.length;i++){el.textContent=m[1]+" "+c[i];if(el.scrollWidth<=el.clientWidth+1){el.dataset.g2751=String(i);return;}}el.dataset.g2751="x";}catch(_e){}}
 /* [giro 1939 · PO-2166, scelta di Antonio 24/12 14:14 «Barra Gioca fissa in basso»] con «Da decidere» aperto, a 360x640 col testo
    grande, il tasto principale della Home (Gioca / Vivi la settimana, data-cpm="avanza23") finiva sotto la piega. L'ordine della Home
    resta quello: quando nessun tasto principale e' a vista sopra la barra di navigazione, sopra le strisce compare una barra sottile con
@@ -102463,7 +102482,7 @@ const getThisWeekMatchday=()=>{
                     const _lb=String(cs.label||""),_iv=_lb.search(/\s(vs)\s/i);const _r1={display:"block",maxWidth:"100%",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
                     const _sub=_poi?String(cs.sub||"").replace(/\s*·\s*poi:.*$/i,""):cs.sub;
                     return(<>
-                      <span data-p263="titolo" style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05,maxWidth:"100%"}}>{_iv>0?(<><span data-tronca263="" title={_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")} style={_r1}>{_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")}</span><span data-tronca263="" title={_lb.slice(_iv+1)} style={_r1}>{_lb.slice(_iv+1)}</span></>):(<span data-tronca263="" title={_lb} style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",overflowWrap:"anywhere"}}>{_lb}</span>)}</span>
+                      <span data-p263="titolo" style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05,maxWidth:"100%"}}>{_iv>0?(<><span data-tronca263="" title={_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")} style={_r1}>{_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")}</span><span data-tronca263="" data-cpm="vs2751" title={_lb.slice(_iv+1)} ref={el=>vs2751(el,_lb.slice(_iv+1))} style={_r1}>{_lb.slice(_iv+1)}</span></>):(<span data-tronca263="" title={_lb} style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",overflowWrap:"anywhere"}}>{_lb}</span>)}</span>
                       {_sub&&<span data-p263="dettaglio" data-tronca263="" title={_sub} data-motivo221={cs.disabled?"":undefined} style={{fontSize:FS.caption,fontWeight:FW.semibold,color:cs.disabled?TH.faint:"rgba(13,15,20,0.75)",textAlign:"center",..._r1}}>{_sub}</span>}
                     </>);})():(<>
                   <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05}}>{cs.label}</span>
