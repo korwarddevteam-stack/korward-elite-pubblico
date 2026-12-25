@@ -34,7 +34,7 @@ export async function schermo(page) {
       let crop = null; try { const R = v.rad, x0 = Math.max(0, v.c[0] - 4 * R), y0 = Math.max(0, v.c[1] - 3 * R), w = Math.min(cv.width - x0, 8 * R), h = Math.min(cv.height - y0, 12 * R); const c2 = document.createElement('canvas'); c2.width = 240; c2.height = 360; c2.getContext('2d').drawImage(cv, x0, y0, w, h, 0, 0, 240, 360); crop = c2.toDataURL('image/jpeg', 0.9); } catch (e) {}
       return { r: v.ruolo, cotta: v.cotta, rad: +v.rad.toFixed(1), crop, viso: leggi(v.c, v.rad * 0.6), mano: ms.length ? ms.sort((a, b) => b.n - a.n)[0] : null, collo: v.collo ? leggi(v.collo.c, v.collo.rad) : null, fig: f && f.p }; }); });
 }
-export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto = null, w = 412, h = 915, dsf = 1, flag = null } = {}) {
+export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto = null, w = 412, h = 915, dsf = 1, flag = null, primaDiChiudere = null } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_FIRMA1019 = 1; window.__CPM_INFERMERIA1018 = 1; window.__CPM_IMPEGNI863 = 1; window.__CPM_UFFICIO862 = 1; window.__CPM_AUTOGRAFI883 = 1;
@@ -85,6 +85,7 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
     const fz = await page.evaluate(() => window.__CPM_F1019 ? window.__CPM_F1019.fase + (window.__CPM_F1019.lampi ? '/l' + window.__CPM_F1019.lampi : '') : null);
     if (Array.isArray(C)) R.visi.push(...C.map(c => ({ fase: fase ? fz : null, r: c.r, cotta: c.cotta, px: c.px, dFig: (c.reso && c.fig) ? de(c.reso, hex(c.fig)) : null, dRit: (c.rif && c.reso532) ? de(c.reso532, c.rif) : null, reso: c.reso, reso532: c.reso532, fig: c.fig, rif: c.rif })));
     else R.errore = C.errore; }
+    if (primaDiChiudere) R.extra = await primaDiChiudere(page);/* [giro 2507] */
     R.mem = await page.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null);
   }
   R.pe = pe; await ctx.close(); return R;
