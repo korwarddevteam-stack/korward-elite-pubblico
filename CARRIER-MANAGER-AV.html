@@ -22176,6 +22176,12 @@ function hlBallState(sit){
    sui piazzati (palla ferma per definizione) e in ogni situazione che il motore non classifica `aerial`.
    Le quote sono quelle del GESTO, non un valore unico: si incorna alla fronte, si va di volée/rovesciata sul
    collo del piede alto, un cross al volo si prende a mezza altezza. */
+/* [giro 2698 PO-2925] COLPO DI TESTA SUL CALCIO D'ANGOLO VERO. Sull'angolo che nasce dal motore (_ORIG26.at 'corner') la variante
+   «in corsa» (header_diving) faceva arrivare il pallone a 1,31 (quota del tuffo) e l'eroe staccava di 0,08: ma il corpo CGTrader non ha una
+   clip di tuffo, colpisce in piedi con la clip 'header', e il pallone gli passava sotto il mento (MISURATO seme 301 h4: pallone 1,48, osso
+   della testa 1,68, corpo a 0,08 dal prato). Sull'angolo il colpo in corsa e' uno stacco: quota del colpo di testa e salto balistico vero.
+   Rosso __CPM_NO_G2698. */
+function _angolo2698(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2698)return false;}catch(_e){}return !!(_ORIG26&&_ORIG26.active&&_ORIG26.at==='corner');}
 function aerialContactY(P,isHL,isResult,preStrike){const _y=_aerialContactY0(P,isHL,isResult,preStrike);if(_y==null)return _y;try{if(typeof window!=='undefined'&&window.__CPM_CGTRADER_HIGHLIGHT_OPTIMIZED&&!window.__CPM_NO_SCALA21)return _y*0.9;}catch(_e){}return _y;}/* [7.999.21] con i corpi CGTrader ridotti del 10% il contatto aereo scende nella stessa misura */
 function _aerialContactY0(P,isHL,isResult,preStrike){
   /* [7.220.0 revisione PO «la rovesciata non parte con il pallone a mezz'aria ma va PRIMA a terra»] la quota
@@ -22185,7 +22191,7 @@ function _aerialContactY0(P,isHL,isResult,preStrike){
      chiude appena il pallone è stato colpito, così dopo l'azione la palla torna a terra come deve. */
   if(!isHL||!P||P.hlBall!=="aerial"||P.hlSetPiece)return null;
   if(isResult&&!preStrike)return null;
-  if(P.hlType==="header")return P.hlVariant==="header_diving"?1.45:2.15;// tuffo di testa = più basso, in caduta
+  if(P.hlType==="header")return P.hlVariant==="header_diving"&&!_angolo2698()?1.45:2.15;// tuffo di testa = più basso, in caduta (sull'angolo vero no: giro 2698)
   if(P.hlVariant==="shot_volley")return 1.35;                            // volée · mezza volée · rovesciata
   if(P.hlType==="cross")return 1.85;                                     // traversone di prima su palla che scende
   return 1.75;
@@ -38806,7 +38812,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              su «Stacco in corsa potente» (variante header_diving) il pallone era alla testa a 2,25 s con l'eroe fermo e SENZA gesto; il gesto
              partiva dopo il contatto e la testa toccava il picco 0,66 s dopo, a pallone gia' lontano. Il pre-stacco 7.999.33 escludeva il
              tuffo. Ora vale anche per il tuffo, con un salto BASSO (il tuffo e' un lancio in avanti, non in alto). Rosso __CPM_NO_TUFFO109. */
-          const _tuffo109=P.hlVariant==='header_diving'&&!(typeof window!=='undefined'&&window.__CPM_NO_TUFFO109);
+          const _tuffo109=P.hlVariant==='header_diving'&&!(typeof window!=='undefined'&&window.__CPM_NO_TUFFO109)&&!(typeof _angolo2698==='function'&&_angolo2698());/* [giro 2698] sull'angolo vero il colpo in corsa stacca come un colpo di testa */
           /* [giro 342 PO-629 «non c'e' il sincronismo ed il movimento non e' naturale», rosso __CPM_NO_G342] MISURATO (testa-342, GLB acceso,
              passo 1/60, 29 azioni di testa x riuscita/fallita): (1) il pre-stacco guardava solo l'ULTIMO tratto della costruzione, che sui cross
              e' il «controllo» di 0,13 s: la clip di testa si montava 0,16 s prima del contatto e, montata con actType ancora nullo, prendeva la
@@ -38838,7 +38844,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               const _dd569=(_u569.dur||0)-0.02;_x569.dur=(_x569.dur||0)+_dd569;_u569.dur=0.02;
               if(typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_G569=window.__CPM_G569||[]).push({k:P.hlSitKey,cross:+_x569.dur.toFixed(3),ctrl:_u569.dur,dd:+_dd569.toFixed(3)});}catch(_e){}}}}
           const _on342=_g342On();let _end342=acc+((tlSeg[bi]&&tlSeg[bi].dur)||0);if(_on342){_end342=0;for(let j=0;j<tlBuildN;j++)_end342+=tlSeg[j].dur;}
-          if(P.hlType==='header'&&(P.hlVariant!=='header_diving'||_tuffo109)&&!actType&&tlBuildN>0&&!_prova422()&&(_on342?(bi>=tlBuildN-2&&bi<tlBuildN):bi===tlBuildN-1)&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA33)){
+          
+          if(P.hlType==='header'&&(P.hlVariant!=='header_diving'||_tuffo109||(typeof _angolo2698==='function'&&_angolo2698()))&&!actType&&tlBuildN>0&&!_prova422()&&(_on342?(bi>=tlBuildN-2&&bi<tlBuildN):bi===tlBuildN-1)&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA33)){
             const _rem33=_end342-tlT,_PRE33=0.5*gwOf('header','vita');
             if(_rem33<=_PRE33){const S33=sr.current;
               if(!S33._pre33||S33._pre33.k!==P.hlSitKey){let _hs=1.67;try{const _hav=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hav&&_findBone904(_hav.visualRoot||_hav.root,/^(head|(mixamorig:?)?Head)$/i);if(_hb){const _v=new THREE.Vector3();_hb.getWorldPosition(_v);_hs=_v.y-(hero.position.y||0);}}catch(_e){}
