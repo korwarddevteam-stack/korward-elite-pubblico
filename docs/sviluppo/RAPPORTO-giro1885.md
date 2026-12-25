@@ -447,3 +447,15 @@ cambia. Testimone `__CPM_G2428`, rosso `__CPM_NO_G2428`.
 Guardiano `npm run vicini-seguono-2428`: quota mediana dei corpi di movimento entro 14 u dal pallone fermi e senza gesto, per fotogramma
 d'esito. Verde 0,17 (seme 4) e 0,13 (seme 3), soglia 0,33; rosso 0,56 e 0,67, soglia 0,45. Gate PASS 00001505; contropiede-2138 e
 rientro-2139 verdi (verde e rosso).
+
+## Giro 2429 / PO-2656 — il muro non fa la capriola
+
+Visto in partita vera (film-1700, seme 1 scena 1, `__CPM_FORCE_KIND=blocked`): il difensore che mura il tiro (canale del muro 241, `_src598`
+«muro») suonava `mx-soccer-tackle`, che dopo la scivolata cade all'indietro con una gamba e un braccio al cielo e, con la traslazione tolta
+dal giro 1996, lo fa sul posto: una capriola. Poi restava disteso sulla schiena.
+
+Correzione (src/12, `_scegliGesto23`): sul muro di questa scena si pesca solo `mx-soccer-tackle-2`, la scivolata che finisce di fianco a
+terra; poi si rialza. Palla persa, fallo e cronaca non cambiano. Testimone `__CPM_G2429`, rosso `__CPM_NO_G2429`.
+
+Guardiano `npm run muro-capriola-2429`: verde mx-soccer-tackle-2 e mai mx-soccer-tackle; rosso torna mx-soccer-tackle. Gate PASS 00001505,
+muro-1596 e scivolata-1996 verdi.
