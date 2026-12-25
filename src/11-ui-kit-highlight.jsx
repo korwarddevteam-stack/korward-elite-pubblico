@@ -5590,10 +5590,28 @@ function contestoMomento2418(scoreDiff,min,cx){
   if(c.derby)P.push("derby");else if(c.final)P.push("finale");else if((c.mw|0)>=8)P.push("partita pesante");
   return P.slice(0,2).join(" · ");
 }
+/* [giro 2418 pezzo 2, richiesta coordinatore 25/12 «il 40% resta Tentativo di X»] titoli da telecronaca PER INTENTO, quattro varianti ciascuno, scelte dal seme
+   testo+minuto (stessa scena = stesso titolo). Dicono solo cio' che l'intento garantisce (mai piede, lato, fuorigioco, esito): il titolo non promette nulla che
+   il 3D non mostri. Rosso __CPM_NO_G2418B = «Tentativo di X» di prima. */
+const TITOLI_TV2418={penalty:["🎯 Rigore: tocca a te dal dischetto","🎯 Sul dischetto: la porta è lì davanti","🎯 Rigore! Calma e mira","🎯 Dagli undici metri: scegli l'angolo"],
+  freekick:["🎯 Punizione: palla sul punto","🎯 Palla ferma: punizione a favore","🎯 Si va alla battuta: punizione","🎯 Punizione per i tuoi: tocca a te"],
+  recover:["🛡️ Pressione sul portatore: rubi palla?","🛡️ Occasione per riprendersi il pallone","🛡️ Ti stringi sul portatore di palla","🛡️ Duello per il possesso"],
+  anticipate:["🛡️ Leggi la linea: anticipi?","🛡️ Occhio al passaggio: si può anticipare","🛡️ Scatto per anticipare l'avversario","🛡️ L'avversario sta per ricevere: anticipo?"],
+  intercept:["🛡️ Passaggio in arrivo: puoi intercettarlo","🛡️ La traiettoria passa vicino: intercetto?","🛡️ Linea di passaggio da chiudere","🛡️ Si può tagliare la strada al pallone"],
+  cross:["↗️ Spazio per il cross in area","↗️ Cerchi il compagno in area: cross","↗️ Si può crossare: occhio ai compagni","↗️ Traversone in area: la palla è tua"],
+  through:["🎯 Spazio tra le linee: il filtrante c'è","🎯 Si apre un corridoio: passaggio filtrante","🎯 Cerchi la profondità: filtrante","🎯 Un varco per il passaggio in verticale"],
+  dribble:["🌀 Uno contro uno: palla al piede","🌀 Il difensore ti aspetta: puoi saltarlo","🌀 Duello sull'uomo: provi la finta","🌀 Spazio per puntare l'avversario"],
+  onetwo:["🤝 Compagno vicino: scambio veloce","🤝 Si può triangolare: uno-due","🤝 Dai e vai col compagno","🤝 Triangolazione stretta"],
+  insertion:["✈️ Ti inserisci in area","✈️ Smarcamento tra i difensori","✈️ Corsa verso l'area: palla in arrivo","✈️ Alle spalle della difesa: inserimento"],
+  shot:["⚡ Spazio per la conclusione","⚡ Palla buona per il tiro","⚡ Si apre la porta: tiro?","⚡ Conclusione a portata"],
+  progression:["🏃 Palla al piede: provi a salire","🏃 Avanzi con il pallone","🏃 Si può avanzare palla al piede","🏃 Progressione palla al piede"],
+  switch:["🔀 Gioco chiuso: cambio di fronte?","🔀 Cambio gioco sul lato opposto","🔀 Ribalti il fronte di gioco","🔀 Pallone lungo dall'altra parte"],
+  _:["⚡ Palla buona per la conclusione","⚡ Spazio per concludere","⚡ Conclusione a portata","⚡ Si apre la porta: tiro?"]};
 function titoloMomento2418(text,intent,scoreDiff,min,cx){
-  const base=intentTitle(text,intent,scoreDiff);
+  let base=intentTitle(text,intent,scoreDiff);
   if(typeof window!=='undefined'&&window.__CPM_NO_G2418)return base;
   if(base===text)return base;/* titolo di scena proprio: resta com'e' */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2418B)){const L=TITOLI_TV2418[(intent&&TITOLI_TV2418[intent])?intent:"_"];let h=0;const k=String(text||"")+"|"+(min|0);for(let i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;base=L[h%L.length];}
   const c=contestoMomento2418(scoreDiff,min,cx);
   return c?base+" · "+c:base;
 }
