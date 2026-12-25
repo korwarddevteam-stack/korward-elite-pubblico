@@ -2726,6 +2726,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const frontRows=[];
   const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
+  const _ins2262={};/* [giro 2262] dove si appoggia l'insegna col nome dello stadio, tribuna per tribuna: sul filo della copertura o sul bordo alto dei posti */
   const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
     const g=new THREE.Group();
@@ -2825,6 +2826,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       _bn.position.set(0,1.85,-(standD+3)/2-0.06);_bn.rotation.y=Math.PI;g.add(_bn);}}
     // Roof: PENSILINA arretrata sopra il fondo dell'anello alto — il vecchio sbalzo in avanti, visto
     // dalla camera broadcast alta, COPRIVA l'anello inferiore (banda opaca al posto dei tifosi)
+    if(cx===0){const _lv=opts.lvl!=null?opts.lvl:_lvl437,D=standD,H=standH,tre=_nt>=3,rt=tre?H*1.34+2.4:H+1.8,zb=D*(tre?0.52:_lv<=0?0.34:0.36),dp=_lv<=0?D*0.20:D*(_lv>=3?0.62:_lv>=2?0.52:0.40);
+      _ins2262[cz<0?'ovest':'est']=_roofOn?{tetto:true,z:Math.abs(cz)+(_lv<=0?zb-dp/2:zb-dp),y:_lv<=0?rt+0.4+dp*0.05:rt+0.65+Math.sin(_lv>=3?0.16:0.12)*dp,pend:_lv<=0?-0.10:_lv>=3?-0.16:-0.12,prof:dp}
+        :{tetto:false,z:Math.abs(cz)+D*(_nt===1?0.44:_nt===2?0.32:0.52)+0.5,y:_nt===1?H+0.8:_nt===2?H+1.4:H*1.34+2.2};}
     if(_roofOn){
       const _rTop=(_nt>=3)?standH*1.34+2.4:standH+1.8;
       const _lv=opts.lvl!=null?opts.lvl:_lvl437;
@@ -2841,13 +2845,16 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
         const _zBack=standD*((_nt>=3)?0.52:0.36);/* attacco posteriore */
         const _zFront=_zBack-_dp;/* filo campo della falda */
         const _slope=_lv>=3?0.16:0.12;
+        /* [giro 2293 / PO-2520] LA GRONDA STA SUL BORDO DEL TETTO: la falda sale verso il campo, ma gronda, vetro, striscia di luce, fari e frontone erano alla quota
+           del bordo dietro: pendevano staccati sotto il filo, fino a 2,9 u. Ora salgono col bordo. Rosso __CPM_NO_G2293. */
+        const _al2293=(typeof window!=='undefined'&&window.__CPM_NO_G2293)?0:Math.sin(_slope)*_dp;
         const roof=new THREE.Mesh(new THREE.BoxGeometry(standW+8,0.55,_dp),roofM);
-        roof.position.set(0,_rTop+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);roof.rotation.x=_slope;g.add(roof);
+        roof.position.set(0,_rTop+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);roof.rotation.x=_slope;roof.name='falda2293';roof.userData.gronda2293=_rTop+0.1+_al2293;g.add(roof);
         const under=new THREE.Mesh(new THREE.PlaneGeometry(standW+7.6,_dp*0.96),_roofDarkM);
         under.position.set(0,_rTop-0.34+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);under.rotation.x=Math.PI/2+_slope;g.add(under);
         /* fascia di gronda sul filo (bordo visibile dalla broadcast) */
-        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);_gronde1673.push({g,y:_rTop+0.65,z:_zFront,w:standW});
-        fascia.position.set(0,_rTop+0.1,_zFront);g.add(fascia);
+        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);_gronde1673.push({g,y:_rTop+0.65+_al2293,z:_zFront,w:standW});
+        fascia.position.set(0,_rTop+0.1+_al2293,_zFront);g.add(fascia);
         /* [7.439.0 collaudo PO «tralicci sulle coperture brutti e senza senso»] le aste diagonali
            spuntavano SOPRA la falda dalle inquadrature basse. Ora CENTINE sotto-falda: costole
            trasversali che seguono la pendenza, sempre SOTTO il piano del tetto — la struttura si
@@ -2870,17 +2877,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
           portal.position.set(0,_pyTop+0.4,_zBack+0.6);g.add(portal);}
         if(_lv>=2){/* fascia frontale semitrasparente sotto la gronda (vetro/policarbonato) */
           const px2=new THREE.Mesh(new THREE.PlaneGeometry(standW+7,2.0),_plexiM);
-          px2.position.set(0,_rTop-1.2,_zFront+0.02);g.add(px2);
+          px2.position.set(0,_rTop-1.2+_al2293,_zFront+0.02);g.add(px2);
           /* striscia luminosa sottocopertura */
           const led=new THREE.Mesh(new THREE.BoxGeometry(standW+6,0.16,0.16),_ledM437);
-          led.position.set(0,_rTop-0.55,_zFront+0.35);g.add(led);}
+          led.position.set(0,_rTop-0.55+_al2293,_zFront+0.35);g.add(led);}
         if(opts.gable){/* [giro 46] STORICO IN MATTONI: frontone sul colmo della tribuna principale, nel colore del club con cornice chiara */
           const _gw=Math.min(26,standW*0.24),_gh=_gw*0.26;
           const _tri=(w,h)=>{const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);return new THREE.ShapeGeometry(sh);};
           const gT=new THREE.Mesh(_tri(_gw+1.2,_gh+0.5),new THREE.MeshLambertMaterial({color:0xe9e2d0,side:THREE.DoubleSide}));
-          gT.position.set(0,_rTop+0.2,_zFront+0.05);g.add(gT);
+          gT.position.set(0,_rTop+0.2+_al2293,_zFront+0.05);g.add(gT);
           const gC=new THREE.Mesh(_tri(_gw,_gh),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex),side:THREE.DoubleSide}));
-          gC.position.set(0,_rTop+0.45,_zFront-0.02);g.add(gC);
+          gC.position.set(0,_rTop+0.45+_al2293,_zFront-0.02);g.add(gC);
           try{if(typeof window!=='undefined')(window.__CPM_STADI246=window.__CPM_STADI246||{}).gable=true;}catch(_e){}}
       }
     }
@@ -3678,7 +3685,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const on=_roofFor("sud"),lv=_lvl437;let roofTop=null,roofFrontX=null;
     if(on){roofTop=(nt>=3)?_sudH*1.34+2.4:_sudH+1.8;const zb=D*((nt>=3)?0.52:(lv<=0?0.34:0.36)),dp=(lv<=0)?D*0.20:D*(lv>=3?0.62:lv>=2?0.52:0.40);roofFrontX=sideX+((lv<=0)?(zb-dp/2):(zb-dp));}
     return {h:+_sudH.toFixed(2),tiers:nt,baseX:+(sideX-(D+3)/2).toFixed(2),frontX:+(sideX-D/2+0.6).toFixed(2),top:+top.toFixed(2),topX:+topX.toFixed(2),roofTop:roofTop==null?null:+roofTop.toFixed(2),roofFrontX:roofFrontX==null?null:+roofFrontX.toFixed(2)};}catch(_e){return null;}})();
-  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
+  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo,insegna:_ins2262};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
