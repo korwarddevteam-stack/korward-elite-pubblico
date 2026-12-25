@@ -2170,6 +2170,11 @@ function storia2423(P,opp,context){try{
   return {pre:pre.pre,k:pre.k,tutti:L.map(x=>x.k),gol};
 }catch(_e){return null;}}
 if(typeof window!=='undefined')window.storia2423=storia2423;
+/* [giro 2425] la riga dell'intervallo era identica in 8 partite su 8: quattro forme dal seme della gara (nome, stagione,
+   settimana), stessa energia. Rosso window.__CPM_NO_G2425: sempre la prima. */
+function intervallo2425(player){const F=["🥤 Intervallo: recuperi un po' di fiato (energia +25).","🥤 Negli spogliatoi bevi e tiri il fiato (energia +25).","🥤 Quindici minuti per rifiatare: le gambe tornano (energia +25).","🥤 Pausa: acqua, due parole col mister e si riparte (energia +25)."];
+  try{if(typeof window!=='undefined'&&window.__CPM_NO_G2425)return F[0];return F[Math.abs(hashStr("int2425|"+((player&&player.name)||"")+"|"+((player&&player.season)||0)+"|"+((player&&player.week)||0)))%F.length];}catch(e){return F[0];}}
+if(typeof window!=='undefined')window.intervallo2425=intervallo2425;
 /* [giro 20 — PO-241 «non mi piace il messaggio "caricamento giocatori"… mostra delle statistiche, delle curiosita'»] Schede del
    riquadro che copre l'attesa dei corpi (PO-232) al posto della scritta tecnica. SOLO DATI VERI della partita in corso: punteggio e
    possesso se il cronometro e' gia' partito; altrimenti l'eroe (eta', valutazione, punto forte, piede, numeri di stagione) e i nomi
@@ -7199,7 +7204,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
           addCoach(_htD77>0?"⏸️ «Siamo in vantaggio — testa dritta nel secondo!»":_htD77<0?"⏸️ «Reagiamo nel secondo tempo — ci crediamo!»":"⏸️ «Tutto ancora aperto — il gol cambia tutto.»",45);/* [7.532.0 NO540] l'evento resta in telecronaca, il DISCORSO e' del mister */
           /* [giro 2250 PO-2477, test critico 24/12] «L'energia scende e non risale mai, neanche all'intervallo»: ogni giocata toglie 12,8 punti in media e dopo ~6 scene la barra e'
              rossa. All'intervallo si recuperano 25 punti (senza superare 100), con una riga che lo dice. Rosso __CPM_NO_G2250 = come prima. */
-          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2250)){setEnergy(e=>clamp(e+25,0,100));addCom("🥤 Intervallo: recuperi un po' di fiato (energia +25).","#93c5fd");}
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2250)){setEnergy(e=>clamp(e+25,0,100));addCom(intervallo2425(player),"#93c5fd");}
           if(motoreRef.current&&!(typeof window!=='undefined'&&window.__CPM_NO870)){try{motoreRef.current.chiedi.riprendi({centro:true,lato:(isMatchHome?"away":"home")});}catch(_e870){}}/* [7.870] secondo tempo: calcio d'inizio nel motore */
           if(!(typeof window!=='undefined'&&window.__CPM_NO536)){kickRef.current=3;ripT0Ref.current=Date.now();/* [7.590.0] anche il duplice fischio e' una ripresa */kickoffSideRef.current=(isMatchHome?"away":"home");if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(isMatchHome?-1:1,"secondo-tempo");if(!(typeof window!=='undefined'&&window.__CPM_NO732))addCom(["↔️ Le squadre si scambiano il campo: nella ripresa si attacca sotto l'altra curva.","↔️ Cambio di campo: nel secondo tempo si attacca verso l'altra curva.","↔️ Si riparte a campi invertiti: ora la porta da attaccare è sotto l'altra curva.","↔️ Campi invertiti per la ripresa: si attacca sotto l'altra curva."][_i2004],"#93c5fd",45);/* [7.732.0] la riga dice cio' che lo stadio mostra: le curve si scambiano dietro le porte */}/* [7.532.0 collaudo PO «a fine primo tempo, il secondo non riparte da centrocampo»] IL SECONDO TEMPO HA IL SUO CALCIO D'INIZIO: stessa macchina della ripartenza (conto → palla al centro → 2 battute recitate); convenzione: il secondo lo batte l'altra squadra */
           if(!_inHL77)chantFor("half",2000);
