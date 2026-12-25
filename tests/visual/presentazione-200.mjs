@@ -37,7 +37,7 @@ for (const rosso of [false, true]) {
   await sleep(2500);
   for (let k = 0; k < 2; k++) { try { await page.getByRole('button', { name: /^Avanti/i }).first().click({ timeout: 4000 }); } catch (e) {} await sleep(1200); }
   let info = null;
-  for (let t = 0; t < 40; t++) { info = await page.evaluate(() => ({ serata: /SERATA DI PRESENTAZIONE/.test(document.body.innerText || ''), cg: (window.__CPM_PRES200 || {}).cg || 0,
+  for (let t = 0; t < 40; t++) { info = await page.evaluate(() => ({ serata: /(SERATA|FESTA) DI PRESENTAZIONE|PRESENTAZIONE AL TRAMONTO|SPETTATORI · STAGIONE/.test(document.body.innerText || ''), cg: (window.__CPM_PRES200 || {}).cg || 0,
     tv: document.querySelectorAll('[data-cpm="pres200-tv"]').length, schieramento: document.querySelectorAll('[data-cpm-pres23]').length })); if (info.cg >= 2 || (rosso && t >= 10)) break; await sleep(1000); }
   if (!rosso) await page.screenshot({ path: 'out/presentazione-200-verde.png' }).catch(() => {});
   esito[rosso ? 'rosso' : 'verde'] = info; await page.close();

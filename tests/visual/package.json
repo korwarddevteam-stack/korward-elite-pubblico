@@ -1144,6 +1144,7 @@
     "ufficio-2416": "node ufficio-2416.mjs",
     "ritiro-2417": "node ritiro-2417.mjs",
     "citta-2508": "node citta-2508.mjs",
+    "presentazione-2559": "node presentazione-2559.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
     "infermeria-1753": "node infermeria-1753.mjs",
     "firma-1754": "node firma-1754.mjs",

@@ -1334,7 +1334,7 @@ function pallone2258(g){const W=g.parameters.widthSegments,H=g.parameters.height
   return (re,cam,m)=>{let rado=false;if(!_pieno2258()&&cam.isPerspectiveCamera){re.getDrawingBufferSize(z);w.setFromMatrixPosition(cam.matrixWorld);
       const e=m.matrixWorld.elements,dist=Math.hypot(w.x-e[12],w.y-e[13],w.z-e[14]);rado=0.20*m.scale.y*z.y/(2*Math.max(0.1,dist)*Math.tan(cam.fov*Math.PI/360))<24;}
     if(rado)g.setDrawRange(n,I.length-n);else g.setDrawRange(0,n);};}
-function _folla499Geo(acc){
+function _folla499Geo(acc,lontano){
   const G16=_g1670();
   const P=[],N=[],R=[],A=[],I=[];
   const v=(x,y,z,nx,ny,nz,reg,sd,sg,kd)=>{P.push(x,y,z);const l=Math.hypot(nx,ny,nz)||1;N.push(nx/l,ny/l,nz/l);R.push(reg);A.push(sd,sg,kd);return P.length/3-1;};
@@ -1347,7 +1347,14 @@ function _folla499Geo(acc){
   const side=(r0,r1,cx,cy,cz)=>{const k=r0.length;for(let i=0;i<k;i++){const j=(i+1)%k;tri(r0[i],r0[j],r1[j],cx,cy,cz);tri(r0[i],r1[j],r1[i],cx,cy,cz);}};
   const cap=(r,cx,cy,cz,refY)=>{for(let i=1;i<r.length-1;i++)tri(r[0],r[i],r[i+1],cx,refY,cz);};
   const R4=Math.PI/4;
-  if(!acc){
+  if(lontano){/* [giro 2559 · PO-2786] il tifoso delle file alte, visto da 40 metri e piu': stesse regioni, stesse braccia che si alzano, 24 triangoli invece di 74
+     (facce a V verso il campo, il retro non c'e'). Lo chiede solo la presentazione della squadra (stadCfg.lontani2559) */
+    const D=(X,y0,y1,w0,w1,z0,z1,reg,sd,sg)=>{for(const l of [-1,1]){const q=[v(X,y0,z0,l*.35,0,.9,reg,sd,sg,0),v(X+l*w0,y0,0,l*.8,0,.6,reg,sd,sg,0),v(X,y1,z1,l*.35,.2,.9,reg,sd,sg,0),v(X+l*w1,y1,0,l*.8,.2,.6,reg,sd,sg,0)];tri(q[0],q[1],q[3],X,(y0+y1)/2,-1);if(w1>.001)tri(q[0],q[3],q[2],X,(y0+y1)/2,-1);}};
+    const F=(x,y0,y1,w,reg,sd,sg)=>{const q=[v(x-w,y0,.02,-.3,0,.9,reg,sd,sg,0),v(x+w,y0,.02,.3,0,.9,reg,sd,sg,0),v(x-w,y1,.02,-.3,0,.9,reg,sd,sg,0),v(x+w,y1,.02,.3,0,.9,reg,sd,sg,0)];tri(q[0],q[1],q[3],x,(y0+y1)/2,-1);tri(q[0],q[3],q[2],x,(y0+y1)/2,-1);};
+    F(0,-.06,.84,.16,0,0,0);D(0,.78,1.36,.165,.215,.1,.115,1,0,0);{const q=[v(-.215,1.36,0,-.3,1,.5,1,0,0,0),v(.215,1.36,0,.3,1,.5,1,0,0,0),v(0,1.36,.115,0,1,.8,1,0,0,0),v(0,1.50,0,0,1,.5,1,0,0,0)];tri(q[0],q[2],q[3],0,1.2,-1);tri(q[2],q[1],q[3],0,1.2,-1);}
+    D(0,1.46,1.69,.09,.115,.075,.11,2,0,0);D(0,1.69,1.77,.115,.0005,.11,0,3,0,0);
+    for(const sd of [-1,1]){F(sd*.205,1.08,1.42,.055,1,sd,1);F(sd*.205,.78,1.09,.05,2,sd,2);}
+  }else if(!acc){
   /* gambe (una sagoma sola: da seduti affondano dietro il gradino come la sagoma) */
   if(G16){/* due falde a V verso il campo: si leggono due gambe, il retro sta sempre dietro la fila */
     for(const sd of [-1,1]){const q=[v(0,-0.06,0.05,-sd*0.5,0,0.9,0,0,0,0),v(sd*0.165,-0.06,0.0,sd*0.7,0,0.7,0,0,0,0),v(0,0.84,0.08,-sd*0.3,0,0.9,0,0,0,0),v(sd*0.17,0.84,0.0,sd*0.7,0,0.7,0,0,0,0)];
@@ -1840,11 +1847,11 @@ function buildFolla129(scene,planes,o){
         im.onBeforeRender=(re,sc,cam)=>{let ok=!_pieno2258()&&!!cam.isPerspectiveCamera;if(ok){w.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(iv.copy(im.matrixWorld).invert());
             for(let i=0;i<m;i++){const o=i*4,dx=w.x-Q[o],dz=w.z-Q[o+1],d=dx*Q[o+2]+dz*Q[o+3];if(d<1||d*d<0.41*(dx*dx+dz*dz)||w.y-E[i*16+13]>1.4*d){ok=false;break;}}}
           geo.setDrawRange(0,ok?dv:tot);};}};
-    let nAcc=0,nSp=0;
-    for(const ids of bins){if(!ids.length)continue;mkSub(base,ids,"folla129");nSp++;
+    let nAcc=0,nSp=0,nL=0;const baseL=o.lontani2559>0&&n>6000?_folla499Geo(false,true):null,_yL=baseL?L.slice(0,n).map(e=>e.y).sort((a,b)=>a-b)[Math.floor(n*(1-o.lontani2559))]:0;/* [giro 2559] le file alte coi tifosi leggeri */
+    for(const ids of bins){if(!ids.length)continue;if(baseL){const a=ids.filter(k=>L[k].y<=_yL),z=ids.filter(k=>L[k].y>_yL);if(a.length)mkSub(base,a,"folla129");if(z.length){mkSub(baseL,z,"folla129");nL+=z.length;}}else mkSub(base,ids,"folla129");nSp++;
       const ia=[];for(const k of ids){const va=iA[k*4];if(va>17.5&&va<26.5)ia.push(k);}if(ia.length){mkSub(baseA,ia,"folla499-acc");nAcc+=ia.length;}}
-    base.dispose();baseA.dispose();
-    return {im:G,tri:+((n*triB+nAcc*triA)/Math.max(1,n)).toFixed(1),triTot:n*triB+nAcc*triA,nv,sp:nSp,mat,tex:[]};};
+    base.dispose();baseA.dispose();if(baseL)baseL.dispose();
+    return {im:G,tri:+((n*triB+nAcc*triA)/Math.max(1,n)).toFixed(1),triTot:n*triB+nAcc*triA-nL*(triB-24),nv,sp:nSp,mat,tex:[]};};
   const forma=o.forma==="3d"?"3d":"sagome";
   let cur=null;try{cur=forma==="3d"?mk3d():mkSagome();}catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA499_ERR=String(e&&e.message||e);}catch(_e){}cur=mkSagome();}
   const im=cur.im;scene.add(im);
@@ -2765,6 +2772,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let d=(typeof window!=='undefined'&&window.__CPM_FOLLA129_DENS)||null;if(!d){try{d=localStorage.getItem('cpm-folla');}catch(_e){}}
     return {dens:d==="oggi"?"oggi":"vera",forma:formaFolla499().forma};}catch(_e){return {dens:"vera",forma:"sagome"};}})();
   const _f129Planes=[];
+  const _fi=(k,v)=>stadCfg.riemp2559&&stadCfg.riemp2559[k]!=null?stadCfg.riemp2559[k]:v;/* [giro 2559 · PO-2786] la presentazione riempie ogni tribuna per conto suo (il club piccolo apre solo quella davanti) */
   const _seat1239=(typeof window!=='undefined'&&window.__CPM_NO_G1239C)?0:(typeof window!=='undefined'&&window.__CPM_SEAT1239!=null)?(window.__CPM_SEAT1239|0)/* solo sonde */:T?(T.seatScheme|0):0;/* [giro 1239 parte 3] */
   const mkSpec=(key,sec,isAway,width,fillOv,rowsMul)=>({key,homeHex,awayHex,width,isMobile:isMob,soloCasa314:_g314,cnt192:stadCfg.cnt192||null,seedKey:key+"_"+(crowd.seed||0),f129:_F129,
     fill:fillOv!=null?fillOv:crowd.fill,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
@@ -2782,10 +2790,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
   const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5}:SEC.tribunaOvest;
-  const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fillCurva,_sudRM));/* [7.187.0] curva compatta */
-  const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fillCurvaAw,_nrdRM));
-  const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fillTrib,_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
-  const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fillTrib,_ovRM));
+  const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fi('sud',_fillCurva),_sudRM));/* [7.187.0] curva compatta */
+  const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fi('nord',_fillCurvaAw),_nrdRM));
+  const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fi('est',_fillTrib),_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
+  const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fi('ovest',_fillTrib),_ovRM));
   const crowdAnims=_F129?null:[_ovest.redraw,_est.redraw,_sud.redraw,_nord.redraw];/* [giro 129] a sagome nessuna tela si ridisegna: il tifo e' nel vertex shader */
 
   // Helper: gradinata a DUE ANELLI inclinati verso il campo (§1 profondità reale, via muro piatto)
@@ -3093,7 +3101,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      luce della bocca (5,4), profondo fin davanti alla struttura posteriore della tribuna, al massimo 14. Rosso __CPM_NO_G411. */
   const _G411=!(typeof window!=='undefined'&&(window.__CPM_NO_G411||window.__CPM_NO_STADI246||window.__CPM_NO_G245));
   const _v411=_G411?{w:5.4,d:Math.max(4,Math.min(14,(endD+3)/2+0.23*endD-0.15))}:null;
-  const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,crowd.fill,true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
+  const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,_fi('ovest',crowd.fill),true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
   /* [giro 860 · PO-1087] il PALCO VIP della Tribuna Ovest (campata centrale della fila alta dell'anello basso, x fra 40 e 60% della
      tribuna): un punto sulla gradinata, nel riferimento della tribuna (il fronte guarda -z), per il padre del figlio d'arte. x locale +6:
      dentro il palco (largo +-0,1 x endW) e fuori dal varco del tunnel (+-4,77, giro 245). Il gruppo della tribuna gira con lo stadio
@@ -3101,9 +3109,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let _vip860=null;try{if(_ovStand&&_ovStand.g&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){const nt=_tiers||2;
     const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:-endD*0.10,y1=nt===1?endH+0.6:endH*0.62,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
     _vip860={g:_ovStand.g,x:Math.min(6,endW*0.09),y:+(y0+f*(y1-y0)).toFixed(3),z:+(z0+f*(z1-z0)).toFixed(3),pend:Math.atan2(y1-y0,z1-z0)};}}catch(_e860){_vip860=null;}
-  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,crowd.fill,true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
-  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,crowd.fill,true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
-  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
+  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,_fi('est',crowd.fill),true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
+  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,_fi('sud',crowd.fill),true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
+  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,_fi('nord',crowd.awayFill),false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
   try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
@@ -3853,7 +3861,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   let _folla129=null;
-  if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill,sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,fill:crowd.fill,awayFill:crowd.awayFill,sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
