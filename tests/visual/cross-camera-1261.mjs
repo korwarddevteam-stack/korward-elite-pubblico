@@ -16,7 +16,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function scena(gi, esito, flag) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(([f, e]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'night';
-    window.__CPM_FORCE_OUTCOME = e; if (e === 'fail') window.__CPM_FORCE_KIND = 'blocked'; if (f) window[f] = 1; window.__CPM_NO_G1282 = 1; }, [flag, esito]);/* [giro 1282] sul banco il pallone nasce sull'eroe e la costruzione (il volo del cross che questo guardiano misura) ora non si gioca: la si riaccende per misurare lo stacco, che in partita vale per il cross del motore (_o26) */
+    window.__CPM_FORCE_OUTCOME = e; if (e === 'fail') window.__CPM_FORCE_KIND = 'blocked'; if (f) window[f] = 1; window.__CPM_NO_G1282 = 1; window.__CPM_NO_G2114 = 1;/* [giro 2368] dal 2114 se il pallone arriva alle spalle dell'eroe la camera resta dietro di lui verso la porta, senza stacco: qui si misura lo stacco, che vale per gli altri arrivi */  }, [flag, esito]);/* [giro 1282] sul banco il pallone nasce sull'eroe e la costruzione (il volo del cross che questo guardiano misura) ora non si gioca: la si riaccende per misurare lo stacco, che in partita vale per il cross del motore (_o26) */
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi).catch(() => {});
   /* la fase subito dopo la forzatura e' ancora la vecchia (lezione 237e4201): si aspetta che la scena sia davvero partita */
