@@ -25,7 +25,7 @@ async function gioca(sd, rosso) {
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd; pl.position = 'Attaccante';
   await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'dusk';
-    if (r) window.__CPM_NO_G1590 = 1;
+    if (r) { window.__CPM_NO_G1590 = 1; window.__CPM_NO_G2123 = 1; }
     const W = window.__CPM_G1590 = { n: 0, mazza: 0, testa: 0, minQ: 9, minD: 9 };
     const giro = () => { requestAnimationFrame(giro); try { const AV = window.__CPM_AV1029 && window.__CPM_AV1029(); if (!AV) return;
       const a = AV.find(x => x && x.proc && x.proc._isHero); if (!a || !a.root || !a._gAct || !a._gAct.getClip || a._gAct.getClip().name !== 'mx-disappunto' || !((a._gw || 0) > 0.5)) return;
