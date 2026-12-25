@@ -15243,7 +15243,7 @@ function _inf1183(o){const {T,scene,pav,sof,lettino,carrello,solidi,tipo,homeHex
    la sacca del ghiaccio sul polpaccio sinistro restava li' senza nessuno. Ora si china accanto alla gamba (seduto su uno sgabello a rotelle, busto in avanti, suole sul pavimento
    misurate sui vertici delle scarpe), con le due mani tiene premuta la sacca sul polpaccio, e guarda la gamba. Rosso __CPM_NO_G2607. */
 const _g2607=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2607);
-const F2607=()=>Object.assign({t:0.02,dx:0.4,dz:0.26,busto:0.7,polso:0.075,palmo:0.058,passo:0.055,mira:0.3,sx:-1,ang:0.42,anello:[2,6]},(typeof window!=='undefined'&&window.__CPM_F2607)||{});
+const F2607=()=>Object.assign({t:0.02,dx:0.4,dz:0.26,busto:0.7,polso:0.075,palmo:0.058,passo:0.055,mira:0.3,sx:-1,ang:0.42,anello:[2,6]},_g2627()?{dz:0.2,polo:[-0.4,-0.8,-0.5]}/* [giro 2627] seduto 6 cm piu' indietro e gomito vicino al corpo: il polso alto era piegato di 79 gradi */:{},(typeof window!=='undefined'&&window.__CPM_F2607)||{});
 /* una volta, a posa della clip applicata: busto in avanti verso la gamba, poi giu' finche' la suola tocca il pavimento */
 function _posaFisio2607(av,F){const T=THREE;av.updateMatrixWorld(true);const B={};av.traverse(o=>{if(o.isBone&&/^(spine_01|spine_02)$/.test(o.name))B[o.name]=o;});
   const qa=av.getWorldQuaternion(new T.Quaternion()).normalize(),f=new T.Vector3(0,0,1).applyQuaternion(qa),L=new T.Vector3().crossVectors(new T.Vector3(0,1,0),f).normalize();
@@ -15260,6 +15260,7 @@ function _sgabello2607(T,scene,av){av.updateMatrixWorld(true);let pv=null;av.tra
   const raggio=new T.BoxGeometry(0.25,0.024,0.036),ruota=new T.SphereGeometry(0.024,10,8);for(let k=0;k<5;k++){const a=k*Math.PI*2/5,r=new T.Mesh(raggio,acc);r.position.set(Math.cos(a)*0.125,0.06,Math.sin(a)*0.125);r.rotation.y=-a;g.add(r);
     const w=new T.Mesh(ruota,nero);w.position.set(Math.cos(a)*0.24,0.024,Math.sin(a)*0.24);g.add(w);}
   g.position.set(pv.x,0,pv.z);g.userData.n2607='sgabello';scene.add(g);return +top.toFixed(3);}
+const _g2627=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2627);
 /* a ogni fotogramma, dopo la regola delle spalle: le due mani sulla gamba (polso messo indietro dal punto di contatto di mezzo palmo, palmo verso la pelle) */
 function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),loc=w=>{const x=w.clone().applyQuaternion(qi);return [x.x,x.y,x.z];},out={};
   /* i due punti di contatto, una volta: sulla FASCIA vera (giro 2441), sul davanti del polpaccio fra gli elettrodi e la camera, uno vicino al ginocchio e uno sotto */
@@ -15274,8 +15275,12 @@ function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Q
   /* la mano piu' vicina al ginocchio prende il punto alto, scelta una volta: le mani non si scambiano fra un fotogramma e l'altro */
   const ks=fis.a1,man={};for(const l of ['l','r']){const b=av.userData.nb1019&&av.userData.nb1019['hand_'+l];man[l]=b?b.getWorldPosition(new T.Vector3()).distanceTo(ks):(l==='l'?0:1);}
   const su=av.userData.su2607||(av.userData.su2607=man.l<man.r?'l':'r'),giu=su==='l'?'r':'l';
-  const pole=l=>{const s=l==='l'?1:-1;return [s*0.8,-0.5,-0.3];};
-  for(const [l,P] of [[su,fis.punti[0]],[giu,fis.punti[1]]]){const a=P.tan,nrm=P.nrm,t=P.p.clone().addScaledVector(nrm,F.palmo).addScaledVector(a,-F.polso);/* il polso mezzo palmo prima del punto, le dita che girano attorno alla gamba */
+  const pole=l=>{const s=l==='l'?1:-1,p=_g2627()&&F.polo&&l===su?F.polo:[0.8,-0.5,-0.3];return [s*p[0],p[1],p[2]];};
+  /* [giro 2627 · PO-2854] LE MANI LAVORANO. Misurato: il fisioterapista era una statua per tutti i 16 s della scena (mani, testa e busto sotto 4 mm/s). Ora i palmi scorrono piano
+     lungo la gamba, 1,8 cm su e giu' in 2,8 s, la mano bassa un po' dopo l'alta, restando sulla fascia (il raggio cambia con la pendenza fra i due punti). Rosso __CPM_NO_G2627. */
+  let sc=null;if(_g2627()){if(av.userData.t2627==null)av.userData.t2627=performance.now();const el=(performance.now()-av.userData.t2627)/1000,k=Math.min(1,el/1.2),[A,B]=fis.punti,d=B.p.clone().sub(A.p),h=d.dot(fis.dir),rag=P=>{const x=P.p.clone().sub(fis.a1);return x.addScaledVector(fis.dir,-x.dot(fis.dir)).length();},pend=Math.abs(h)>0.01?(rag(B)-rag(A))/h:0;
+    sc=(i)=>{const x=0.018*k*k*(3-2*k)*Math.sin(el*2*Math.PI/2.8-(i?0.25:0));return[x,pend*x];};}
+  let i27=0;for(const [l,P] of [[su,fis.punti[0]],[giu,fis.punti[1]]]){const nrm=P.nrm,a=P.tan,t=P.p.clone().addScaledVector(nrm,F.palmo).addScaledVector(a,-F.polso);if(sc){const [x,y]=sc(i27++);t.addScaledVector(fis.dir,x).addScaledVector(nrm,y);}/* il polso mezzo palmo prima del punto, le dita che girano attorno alla gamba */
     const c=new T.Vector3().crossVectors(nrm,a).normalize().multiplyScalar((l==='l'?1:-1)*F.sx);
     const r=_mano1019(av,l,t,loc(a),loc(c),pole(l),true);try{_ditaSF5(av.userData.nb1019,l);}catch(_e){}out[l]=r&&r.scarto;
     try{/* verso del palmo, dalle dita piegate: il lato dove vanno le punte; 1 = palmo sulla gamba */const N=av.userData.nb1019,h=N['hand_'+l].getWorldPosition(new T.Vector3()),m1=N['middle_01_'+l].getWorldPosition(new T.Vector3()),m3=(N['middle_03_'+l]||N['middle_02_'+l]).getWorldPosition(new T.Vector3()),v=m1.clone().sub(h).normalize(),w=m3.clone().sub(m1);w.addScaledVector(v,-w.dot(v));if(w.lengthSq()>1e-8)out[l+'palmo']=+(-w.normalize().dot(nrm)).toFixed(2);}catch(_e){}}
@@ -15551,7 +15556,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       const F26=medico&&medico.userData.f2607;/* [giro 2607] chino sulla gamba: niente gambe dritte, braccia a riposo, respiro delle mani */
       if(medico&&!F26){try{const g=_gambeSu1821(medico,0.3,1);if(g)stato.gambe1821=g;}catch(_e){}}/* [giro 1821] */
       if(medico&&!F26){try{const r=braccia_SF3(medico,12);if(r)stato.bracciaSF3=r;}catch(_e){}}/* [SF3] braccia a riposo del medico in piedi (posa riscritta in assoluto qui sopra), prima della regola delle spalle */
-      try{if(eroe&&baseEroe)_respira2224(eroe,{mani:true});if(medico&&baseMed&&!F26)_respira2224(medico,{mani:true});}catch(_e){}/* [giro 2224] */
+      try{if(eroe&&baseEroe)_respira2224(eroe,{mani:true});if(medico&&baseMed&&!F26)_respira2224(medico,{mani:true});else if(medico&&baseMed&&_g2627())_respira2224(medico,{k:0.7});/* [giro 2627] chino respira anche lui; le mani le mette _maniFisio2607 */}catch(_e){}/* [giro 2224] */
       for(const a of [eroe,medico]){if(a&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(a));}catch(_e){}}if(a&&!(F26&&a===medico)){try{_piedi1716(a,0);}catch(_e){}}/* [giro 1716] */}
       if(F26&&fis2607){try{const r=_maniFisio2607(medico,fis2607,F26);if(stato.fis2607&&((fot%30)===1||!stato.fis2607.mani))stato.fis2607.mani=r;}catch(_e){stato.errF2607=String(_e&&_e.message||_e).slice(0,80);}}
       if(eroe&&medico&&typeof _sguardo891==='function'&&!SG.off){try{/* si guardano: l'eroe alza gli occhi sul medico, il medico guarda l'eroe (giro 891: collo e testa riscritti in assoluto, al massimo 46°) */
