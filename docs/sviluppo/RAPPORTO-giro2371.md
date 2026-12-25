@@ -15,4 +15,6 @@
 - Rosso `__CPM_NO_G2372`, guardiano `velo-nero-2372` (provocato, `__CPM_OST2372`): verde 0 colpi fuori dal nero, rosso 3 su 3.
 - Limiti: `origine-lenta-1565` (CPU 6x) balla già senza questo giro (3 rossi su 9; con il giro 2 su 9): in quei casi il pallone sta a 1,8 u d'altezza
   in scelta. Causa non trovata. Anche il suo braccio rosso una volta non è uscito rosso.
-- `apertura-punto-1283`: vedi sotto.
+- `apertura-punto-1283`: col seme 13 non capitavano più aperture da giudicare (giro 2253); spento nei due bracci, verde 3 su 3 a 0 u, rosso 3 su 3
+  oltre 8 u. Una corsa rossa su due non giudicata (0 aperture).
+- Gate completo non girato: lo copre il treno.
