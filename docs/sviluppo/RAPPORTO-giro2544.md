@@ -28,3 +28,8 @@ Solo presentazione (`src/18-career-app.jsx`): nessun campo salvato nuovo, nessun
 - guida-929: braccio verde e braccio rosso come attesi; il processo ha superato i 9 minuti del banco in chiusura.
 - Non girati: gate completo e partita-vera (il motore non è toccato).
 - Prova da giocatore a 384×758: tre provini di una carriera nuova; salvataggio di Primavera dalla settimana 15 alla 17 (settimana, partita, ritorno in Home, due volte). Nessun errore di pagina.
+
+## Dopo l'unione con main
+Conflitti in src/18 (due blocchi aggiunti nello stesso punto) e nella riga della MAPPA: tenuti entrambi. Rifatti sulla versione unita, tutti verdi:
+home-2544, mappa-unica, settimana-1265, motivo-1531, salto-1457, titoli-2456, simula-v2, barra-1939, test:logic, design-system, prossima-1936,
+scelte-1253, save-compat. testo-2256 non ha finito nei 9 minuti del banco: non giudicato qui, lo gira il treno.
