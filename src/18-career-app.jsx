@@ -2328,6 +2328,7 @@ const getThisWeekMatchday=()=>{
       };
       const lines=styleLines[player.coach.style]||styleLines.Bilanciato;
       _disc={coachName:player.coach.name,line:pick(lines),mw,oppName:opp.n,isCaptainTalk:false};
+      {const _r2397=discorso2397(player);if(_r2397){_disc={..._disc,line:_r2397.testo+" E vale per tutti. "+_disc.line};setPlayer(p=>({...p,impMem:{...(p.impMem||{}),..._r2397.segna}}));}}/* [giro 2397 · PO-2624] il mister richiama la tua promessa: solo parole */
     } else if(mw>=5&&player.isCaptain){
       _disc={coachName:player.name,line:pick(CAPTAIN_TEAM_TALKS),mw,oppName:opp.n,isCaptainTalk:true};
     }

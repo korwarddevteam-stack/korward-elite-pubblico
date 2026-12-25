@@ -3303,6 +3303,34 @@ function _riempi2393(t,im,p){const o=impMem154(p,im.seg.da)||{},q=_quando2393(ab
   return String(t).replace(/\{risposta\}/g,/[.!?…]$/.test(r)?r:r+".").replace(/\{quando\}/g,q).replace(/\{Quando\}/g,q.charAt(0).toUpperCase()+q.slice(1)).replace(/\{testata\}/g,o.t?(/^[AEIOUaeiou]/.test(o.t)?"ad ":"a ")+o.t:"a un giornale")
     .replace(/\{compagno\}/g,o.n||"un compagno").replace(/\{voto\}/g,v==null?"":v.toFixed(1).replace(".",","));}
 /* quello che la finestra e il riquadro mostrano di un seguito: testo riempito, compagno, e la riga «Avevi scelto» (2396) */
+/* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
+   spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
+   Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
+   avevi aiutato (si legge dalle gare vere, niente da salvare); mai due richiami nella stessa schermata. Rosso window.__CPM_NO_G2397. */
+const _cogn2397=(n)=>{const x=String(n||"").trim().split(/\s+/);return x.length>1?x.slice(1).join(" "):(x[0]||"");};
+const _chiusa2397=(p,da)=>{const m=(p&&p.impMem)||{},o=m[da];return !!o&&SEGUITI_2393.some(x=>x.seg.da===da&&m[x.id]&&(m[x.id].a||0)>=(o.a||0));};
+const _viva2397=(p,da,max)=>{if(_no2393(2397))return null;const o=impMem154(p,da);if(!o||(o.k&&o.k!==_clubK154(p)))return null;const d=absW154(p)-(o.a||0);return d>=1&&d<=max?{...o,d}:null;};
+const _giocate2397=(p,a,ok)=>((p&&p.matchHistory)||[]).some(m=>m&&!m.simulated&&!m.national&&(((m.season||1)-1)*38+(m.week||1))>=a&&ok(m));
+/* la promessa nel discorso prima della partita: {testo, segna} — `segna` si scrive in impMem, cosi' la stessa promessa si cita una volta */
+function discorso2397(p){try{const o=_viva2397(p,"pr_2394",12);if(!o||!o.r||!_mister2394(p)||_chiusa2397(p,"pr_2394"))return null;
+  if((((p.impMem||{}).gd_2397)||{}).a===o.a)return null;
+  return{testo:_cogn2397(p.name)+", "+_quando2393(o.d)+" mi hai detto: “"+o.r+"” Oggi è la partita giusta per farmelo vedere.",segna:{gd_2397:{a:o.a}}};}catch(_e){return null;}}
+/* lo spogliatoio 3D prima di derby e finali: il mister ha letto l'intervista; il capitano, se e' lui il compagno che avevi rimesso in piedi */
+function spogliatoio2397(p,tipo){try{if(tipo!=="derby"&&tipo!=="finale")return null;const iv=_viva2397(p,"iv_2395",5),am=_viva2397(p,"sm_amico_problema",20),r={};
+  if(iv&&!_chiusa2397(p,"iv_2395"))r.mister=iv.c===1?"Qualcuno di voi ha detto la sua ai giornali. Bene: adesso deve dirlo il campo.":"Sui giornali ho letto le parole giuste. Oggi voglio vederle in campo.";
+  if(am&&am.c===0&&am.n)r.cap={n:am.n,frase:"Quando non mi riusciva niente, "+_cogn2397(p.name)+" mi ha rimesso in piedi. Oggi facciamolo tutti, uno per l'altro."};
+  return r.mister||r.cap?r:null;}catch(_e){return null;}}
+const COMPAGNO_2397={sm_amico_problema:{0:["Quando non mi riusciva niente mi hai aiutato tu. Oggi, quando hai segnato, ho esultato più che per un gol mio.","Quando ero giù mi hai rimesso in piedi. Vederti segnare oggi, per me, vale doppio."]},
+  sm_rival_tension:{0:["Tutte quelle ore a tirare insieme, e poi segni tu. Domani ricominciamo: tocca a me.","L'hai calciata come nelle nostre sfide dopo l'allenamento. Lì, però, vincevo io."]},
+  sm_mentor_advice:{0:["Te l'avevo detto come si muovevano, e tu ci hai lavorato davvero. Il gol è tuo, un pezzetto è mio."]}};
+/* il fischio finale: {tipo:'compagno',nome,frase} oppure {tipo:'mister',frase} */
+function dopoGara2397(p,g){try{if(!g||!g.club)return null;
+  if((g.gol|0)>0&&!g.persa){const c=Object.keys(COMPAGNO_2397).map(da=>({da,o:_viva2397(p,da,20)})).filter(x=>x.o&&x.o.n&&COMPAGNO_2397[x.da][x.o.c]&&(p.teammates||[]).some(t=>t&&t.name===x.o.n)&&!_giocate2397(p,x.o.a,m=>(m.goals|0)>0&&!(!m.won&&!m.drew))).sort((a,b)=>b.o.a-a.o.a)[0];
+    if(c){const L=COMPAGNO_2397[c.da][c.o.c];return{tipo:"compagno",nome:c.o.n,frase:L[Math.abs(hashStr(c.o.n+"|"+c.o.a))%L.length]};}}
+  const o=_viva2397(p,"pr_2394",12);
+  if(o&&o.r&&_mister2394(p)&&!_chiusa2397(p,"pr_2394")&&!g.persa&&+g.voto>=7&&!_giocate2397(p,o.a,m=>+m.rating>=7&&!(!m.won&&!m.drew)))
+    return{tipo:"mister",frase:"“"+o.r+"”: me l'avevi detto "+_quando2393(o.d)+", e oggi l'ho visto."};
+  return null;}catch(_e){return null;}}
 function vesti2393(im,p){try{if(!im||!im.seg)return{im,extra:{}};const o=impMem154(p,im.seg.da)||{},mio=SEGUITI_2393.indexOf(im)>=0;
   const extra={};if(o.n){const tm=(p.teammates||[]).find(t=>t&&t.name===o.n);if(tm)extra.teammate={name:tm.name,icon:tm.icon,archetype:tm.archetype};}
   if(!_no2393(2396)&&!o.r&&o.c>=0){const og=WEEKLY_IMPULSES.find(x=>x.id===im.seg.da)||SPOGLIATOIO_MOMENTS.find(x=>x.id===im.seg.da);const c=og&&impScelte289(og.choices,p)[o.c];
@@ -62024,7 +62052,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {sc879&&<Spogliatoio854 tipo="sconfitta" dopo={sc879.dopo} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc879.rosa} onFine={(come,k)=>{const d=sc879.dopo;setSc879(null);let es='taci';try{es=esito879(k,d);}catch(_e){}try{window.__CPM_FINE879={come,k,es};}catch(_e){}onMatchEnd({..._buildEndResult(),spog879:{k:es,scelta:k,come}});}}/>}{/* [giro 879 · PO-1008] */}
       {bus1020&&bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Aereo1348 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;window.__CPM_FINE1348=come;}catch(_e){}}}/>}{/* [giro 1117 · PO-1348] */}
       {bus1020&&!bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Pullman1020 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} neutro={!!bus1020.neutro} comp={bus1020.comp||null} tod={bus1020.tod||null} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;}catch(_e){}}}/>}{/* [giro 1020 · PO-1209] */}
-      {phase==="formations"&&spog854&&<Spogliatoio854 tipo={spog854} club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>}{/* [giro 854 · PO-975] */}
+      {phase==="formations"&&spog854&&<Spogliatoio854 tipo={spog854} memo2397={spogliatoio2397(player,spog854)}/* [giro 2397] */ club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>}{/* [giro 854 · PO-975] */}
       {phase==="formations"&&<FormationView tinta1120={(isNatCtx&&!(typeof window!=="undefined"&&window.__CPM_NO_G1120))?((isMatchHome===false?awayTeamObj:homeTeamObj)||{}).c||null:null}/* [giro 1120] il tasto «Ingresso in campo» della Nazionale nel colore della squadra per cui si gioca. Rosso __CPM_NO_G1120 */ homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(!_leagueCtx&&context!=="euro_group"&&context!=="euro_ko")?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
 
       {(show3D||phase==="walkout"||_pre714v)&&(
@@ -64048,7 +64076,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           </Sez210>
           </div>
           <div data-scheda200={_g224()?"2":"1"} style={_v200(_g224()?1:0)}>{/* [giro 224] pagella, mister e momenti chiave passano alla scheda 2 */}
-          {(()=>{const rating=_voto2238();const rc=rating>=8?TH.success:rating>=6.5?TH.warning:TH.danger;const rcInk=semTesto945(rc,TH.surface2);/* [7.976.0 A19] misurato dalla griglia sul tabellino: TH.warning (#d97706) su TH.surface2 (#f1eee8) = 2,75:1 sia sul voto da 46 px sia sull'etichetta. Il TONO PIENO resta alla barra (e' un riempimento, non un inchiostro); il TESTO prende l'inchiostro scurito della stessa famiglia — #92400e, gia' in INK945, 6,12:1 */return(<div style={{marginBottom:_g202()?4:14}}>
+          {(()=>{const rating=_voto2238();const _r2397=dopoGara2397(player,{club:/^(career|cup|euro_group|euro_ko)$/.test(String(context||"career")),gol:mStats.goals,voto:rating,persa:!!losing});const rc=rating>=8?TH.success:rating>=6.5?TH.warning:TH.danger;const rcInk=semTesto945(rc,TH.surface2);/* [7.976.0 A19] misurato dalla griglia sul tabellino: TH.warning (#d97706) su TH.surface2 (#f1eee8) = 2,75:1 sia sul voto da 46 px sia sull'etichetta. Il TONO PIENO resta alla barra (e' un riempimento, non un inchiostro); il TESTO prende l'inchiostro scurito della stessa famiglia — #92400e, gia' in INK945, 6,12:1 */return(<div style={{marginBottom:_g202()?4:14}}>
             {/* [7.86.0 collaudo PO «standardizza UX/UI»] PAGELLA: voto + meter (voto/10) in un pannello del kit */}
             {!_g202()&&<div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>PAGELLA</div>}
             <div style={{display:"flex",alignItems:"center",gap:14,padding:_g202()?"8px 12px":"12px 14px",background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,textAlign:"left"}}>{/* [giro 202] pagella piu' bassa */}
@@ -64065,7 +64093,15 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="mister" chiave={(misterInPartita(player,context)||{}).name||"mister"} larg={36}/>;}catch(_e){return null;}})()}</div>
               <div style={{flex:1}}>
                 <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,letterSpacing:1,marginBottom:2,textTransform:"uppercase"}}>{(misterInPartita(player,context)||{}).name||"Il mister"} · dopo la partita</div>
-                <div style={{fontSize:FS.small,color:TH.text,lineHeight:_g202()?1.4:1.5}}>{coachPostMatch(winning,!winning&&!losing,mStats.goals,mStats.assists,rating,opponent?.p||opponent?.prestige||65,{elim:!!(losing&&(context==="cup"||context==="euro_ko"||context==="euroMondiale_ko")),nat:/^(national|nazionale|nationsCup|euroMondiale)/.test(String(context||''))})}</div>
+                <div style={{fontSize:FS.small,color:TH.text,lineHeight:_g202()?1.4:1.5}}>{coachPostMatch(winning,!winning&&!losing,mStats.goals,mStats.assists,rating,opponent?.p||opponent?.prestige||65,{elim:!!(losing&&(context==="cup"||context==="euro_ko"||context==="euroMondiale_ko")),nat:/^(national|nazionale|nationsCup|euroMondiale)/.test(String(context||''))})}{_r2397&&_r2397.tipo==="mister"?<span data-cpm="mister2397">{" "+_r2397.frase}</span>:null}</div>
+              </div>
+            </div>}
+            {/* [giro 2397 · PO-2624] il compagno che avevi aiutato ti cita al primo gol dopo quel giorno */}
+            {_r2397&&_r2397.tipo==="compagno"&&<div data-cpm="compagno2397" style={{marginTop:SP.sm,padding:`${SP.sm}px ${SP.md}px`,background:TH.surface2,borderRadius:RAD.md,textAlign:"left",display:"flex",gap:SP.md,alignItems:"center"}}>
+              <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={_r2397.nome} larg={36}/>;}catch(_e){return null;}})()}</div>
+              <div style={{flex:1}}>
+                <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,letterSpacing:1,marginBottom:2,textTransform:"uppercase"}}>{_r2397.nome} · in spogliatoio</div>
+                <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4}}>«{_r2397.frase}»</div>
               </div>
             </div>}
             {/* Sprint 113 — Key match events timeline */}
@@ -74237,7 +74273,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
     perMat.forEach((Li,mat)=>{if(Li.length<2)return;const n=mat.isMeshLambertMaterial?mat:new T.MeshLambertMaterial({color:mat.color.clone(),map:mat.map});const m=new T.Mesh(fondi(Li,false),n);m.userData.s1177=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_SPOG1177=W;}catch(_e){}
   return W;}
-function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null}){
+function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null,memo2397=null}){
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
   const stile=(mister&&mister.style)||"Bilanciato",nomeMister=(mister&&mister.name)||"Il mister";const [capOra,setCapOra]=React.useState(false);
@@ -74246,9 +74282,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     if(F){const fz=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_SCENA_festa)||null;v.fe=!_gVar()?'gavettone':(SCENE_FESTA.indexOf(F.scena)>=0?F.scena:(SCENE_FESTA.indexOf(fz)>=0?fz:'gavettone'));}
     else if(!D){const cn=cap854&&cap854!==heroName?(compagni||[]).find(c=>c&&c.name===cap854):null;
       if(_g858())v.pre=scenaVaria('pre',cn?SCENE_PRE:SCENE_PRE.filter(x=>x!=='capitano'),sm);
-      if(v.pre==='capitano'&&cn){const L=CAPPRE[tipo]||CAPPRE.debutto;v.cap={name:cn.name,num:cn.num!=null?cn.num:null,frase:L[(sm>>>3)%L.length]};}else if(v.pre==='capitano')v.pre='mister';
+      if(v.pre==='capitano'&&cn){const L=CAPPRE[tipo]||CAPPRE.debutto;v.cap={name:cn.name,num:cn.num!=null?cn.num:null,frase:memo2397&&memo2397.cap&&memo2397.cap.n===cn.name?memo2397.cap.frase:L[(sm>>>3)%L.length]};}else if(v.pre==='capitano')v.pre='mister';
       v.alt=scenaVaria('frase',['a','b'],sm)==='b';}}catch(_e){}return v;},[]);
-  const frase=fraseMister854(stile,tipo,V.alt);
+  const frase=(memo2397&&memo2397.mister)||fraseMister854(stile,tipo,V.alt);/* [giro 2397 · PO-2624] il mister ha letto la tua intervista */
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G854;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(F)AudioMgr.festa882(false);}catch(_e){}try{if(cbRef.current)cbRef.current(come,sceltaRef.current||'taci',fotoRef.current);}catch(_e){}},[]);/* [giro 882] + la foto della festa *//* [giro 879] la scelta (Salta = silenzio) */
   const scegli879=(k)=>{if(sceltaRef.current||fineRef.current)return;sceltaRef.current=k;setScelta(k);try{const g=window.__CPM_G854;if(g){g.scelta=k;g.esito=esito879(k,D);g.tScelta=g.tScena;}}catch(_e){}};
@@ -86215,6 +86251,7 @@ const getThisWeekMatchday=()=>{
       };
       const lines=styleLines[player.coach.style]||styleLines.Bilanciato;
       _disc={coachName:player.coach.name,line:pick(lines),mw,oppName:opp.n,isCaptainTalk:false};
+      {const _r2397=discorso2397(player);if(_r2397){_disc={..._disc,line:_r2397.testo+" E vale per tutti. "+_disc.line};setPlayer(p=>({...p,impMem:{...(p.impMem||{}),..._r2397.segna}}));}}/* [giro 2397 · PO-2624] il mister richiama la tua promessa: solo parole */
     } else if(mw>=5&&player.isCaptain){
       _disc={coachName:player.name,line:pick(CAPTAIN_TEAM_TALKS),mw,oppName:opp.n,isCaptainTalk:true};
     }

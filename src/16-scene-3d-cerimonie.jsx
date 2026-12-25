@@ -10077,7 +10077,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
     perMat.forEach((Li,mat)=>{if(Li.length<2)return;const n=mat.isMeshLambertMaterial?mat:new T.MeshLambertMaterial({color:mat.color.clone(),map:mat.map});const m=new T.Mesh(fondi(Li,false),n);m.userData.s1177=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_SPOG1177=W;}catch(_e){}
   return W;}
-function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null}){
+function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null,memo2397=null}){
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
   const stile=(mister&&mister.style)||"Bilanciato",nomeMister=(mister&&mister.name)||"Il mister";const [capOra,setCapOra]=React.useState(false);
@@ -10086,9 +10086,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     if(F){const fz=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_SCENA_festa)||null;v.fe=!_gVar()?'gavettone':(SCENE_FESTA.indexOf(F.scena)>=0?F.scena:(SCENE_FESTA.indexOf(fz)>=0?fz:'gavettone'));}
     else if(!D){const cn=cap854&&cap854!==heroName?(compagni||[]).find(c=>c&&c.name===cap854):null;
       if(_g858())v.pre=scenaVaria('pre',cn?SCENE_PRE:SCENE_PRE.filter(x=>x!=='capitano'),sm);
-      if(v.pre==='capitano'&&cn){const L=CAPPRE[tipo]||CAPPRE.debutto;v.cap={name:cn.name,num:cn.num!=null?cn.num:null,frase:L[(sm>>>3)%L.length]};}else if(v.pre==='capitano')v.pre='mister';
+      if(v.pre==='capitano'&&cn){const L=CAPPRE[tipo]||CAPPRE.debutto;v.cap={name:cn.name,num:cn.num!=null?cn.num:null,frase:memo2397&&memo2397.cap&&memo2397.cap.n===cn.name?memo2397.cap.frase:L[(sm>>>3)%L.length]};}else if(v.pre==='capitano')v.pre='mister';
       v.alt=scenaVaria('frase',['a','b'],sm)==='b';}}catch(_e){}return v;},[]);
-  const frase=fraseMister854(stile,tipo,V.alt);
+  const frase=(memo2397&&memo2397.mister)||fraseMister854(stile,tipo,V.alt);/* [giro 2397 · PO-2624] il mister ha letto la tua intervista */
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G854;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(F)AudioMgr.festa882(false);}catch(_e){}try{if(cbRef.current)cbRef.current(come,sceltaRef.current||'taci',fotoRef.current);}catch(_e){}},[]);/* [giro 882] + la foto della festa *//* [giro 879] la scelta (Salta = silenzio) */
   const scegli879=(k)=>{if(sceltaRef.current||fineRef.current)return;sceltaRef.current=k;setScelta(k);try{const g=window.__CPM_G854;if(g){g.scelta=k;g.esito=esito879(k,D);g.tScelta=g.tScena;}}catch(_e){}};

@@ -1206,6 +1206,34 @@ function _riempi2393(t,im,p){const o=impMem154(p,im.seg.da)||{},q=_quando2393(ab
   return String(t).replace(/\{risposta\}/g,/[.!?…]$/.test(r)?r:r+".").replace(/\{quando\}/g,q).replace(/\{Quando\}/g,q.charAt(0).toUpperCase()+q.slice(1)).replace(/\{testata\}/g,o.t?(/^[AEIOUaeiou]/.test(o.t)?"ad ":"a ")+o.t:"a un giornale")
     .replace(/\{compagno\}/g,o.n||"un compagno").replace(/\{voto\}/g,v==null?"":v.toFixed(1).replace(".",","));}
 /* quello che la finestra e il riquadro mostrano di un seguito: testo riempito, compagno, e la riga «Avevi scelto» (2396) */
+/* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
+   spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
+   Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
+   avevi aiutato (si legge dalle gare vere, niente da salvare); mai due richiami nella stessa schermata. Rosso window.__CPM_NO_G2397. */
+const _cogn2397=(n)=>{const x=String(n||"").trim().split(/\s+/);return x.length>1?x.slice(1).join(" "):(x[0]||"");};
+const _chiusa2397=(p,da)=>{const m=(p&&p.impMem)||{},o=m[da];return !!o&&SEGUITI_2393.some(x=>x.seg.da===da&&m[x.id]&&(m[x.id].a||0)>=(o.a||0));};
+const _viva2397=(p,da,max)=>{if(_no2393(2397))return null;const o=impMem154(p,da);if(!o||(o.k&&o.k!==_clubK154(p)))return null;const d=absW154(p)-(o.a||0);return d>=1&&d<=max?{...o,d}:null;};
+const _giocate2397=(p,a,ok)=>((p&&p.matchHistory)||[]).some(m=>m&&!m.simulated&&!m.national&&(((m.season||1)-1)*38+(m.week||1))>=a&&ok(m));
+/* la promessa nel discorso prima della partita: {testo, segna} — `segna` si scrive in impMem, cosi' la stessa promessa si cita una volta */
+function discorso2397(p){try{const o=_viva2397(p,"pr_2394",12);if(!o||!o.r||!_mister2394(p)||_chiusa2397(p,"pr_2394"))return null;
+  if((((p.impMem||{}).gd_2397)||{}).a===o.a)return null;
+  return{testo:_cogn2397(p.name)+", "+_quando2393(o.d)+" mi hai detto: “"+o.r+"” Oggi è la partita giusta per farmelo vedere.",segna:{gd_2397:{a:o.a}}};}catch(_e){return null;}}
+/* lo spogliatoio 3D prima di derby e finali: il mister ha letto l'intervista; il capitano, se e' lui il compagno che avevi rimesso in piedi */
+function spogliatoio2397(p,tipo){try{if(tipo!=="derby"&&tipo!=="finale")return null;const iv=_viva2397(p,"iv_2395",5),am=_viva2397(p,"sm_amico_problema",20),r={};
+  if(iv&&!_chiusa2397(p,"iv_2395"))r.mister=iv.c===1?"Qualcuno di voi ha detto la sua ai giornali. Bene: adesso deve dirlo il campo.":"Sui giornali ho letto le parole giuste. Oggi voglio vederle in campo.";
+  if(am&&am.c===0&&am.n)r.cap={n:am.n,frase:"Quando non mi riusciva niente, "+_cogn2397(p.name)+" mi ha rimesso in piedi. Oggi facciamolo tutti, uno per l'altro."};
+  return r.mister||r.cap?r:null;}catch(_e){return null;}}
+const COMPAGNO_2397={sm_amico_problema:{0:["Quando non mi riusciva niente mi hai aiutato tu. Oggi, quando hai segnato, ho esultato più che per un gol mio.","Quando ero giù mi hai rimesso in piedi. Vederti segnare oggi, per me, vale doppio."]},
+  sm_rival_tension:{0:["Tutte quelle ore a tirare insieme, e poi segni tu. Domani ricominciamo: tocca a me.","L'hai calciata come nelle nostre sfide dopo l'allenamento. Lì, però, vincevo io."]},
+  sm_mentor_advice:{0:["Te l'avevo detto come si muovevano, e tu ci hai lavorato davvero. Il gol è tuo, un pezzetto è mio."]}};
+/* il fischio finale: {tipo:'compagno',nome,frase} oppure {tipo:'mister',frase} */
+function dopoGara2397(p,g){try{if(!g||!g.club)return null;
+  if((g.gol|0)>0&&!g.persa){const c=Object.keys(COMPAGNO_2397).map(da=>({da,o:_viva2397(p,da,20)})).filter(x=>x.o&&x.o.n&&COMPAGNO_2397[x.da][x.o.c]&&(p.teammates||[]).some(t=>t&&t.name===x.o.n)&&!_giocate2397(p,x.o.a,m=>(m.goals|0)>0&&!(!m.won&&!m.drew))).sort((a,b)=>b.o.a-a.o.a)[0];
+    if(c){const L=COMPAGNO_2397[c.da][c.o.c];return{tipo:"compagno",nome:c.o.n,frase:L[Math.abs(hashStr(c.o.n+"|"+c.o.a))%L.length]};}}
+  const o=_viva2397(p,"pr_2394",12);
+  if(o&&o.r&&_mister2394(p)&&!_chiusa2397(p,"pr_2394")&&!g.persa&&+g.voto>=7&&!_giocate2397(p,o.a,m=>+m.rating>=7&&!(!m.won&&!m.drew)))
+    return{tipo:"mister",frase:"“"+o.r+"”: me l'avevi detto "+_quando2393(o.d)+", e oggi l'ho visto."};
+  return null;}catch(_e){return null;}}
 function vesti2393(im,p){try{if(!im||!im.seg)return{im,extra:{}};const o=impMem154(p,im.seg.da)||{},mio=SEGUITI_2393.indexOf(im)>=0;
   const extra={};if(o.n){const tm=(p.teammates||[]).find(t=>t&&t.name===o.n);if(tm)extra.teammate={name:tm.name,icon:tm.icon,archetype:tm.archetype};}
   if(!_no2393(2396)&&!o.r&&o.c>=0){const og=WEEKLY_IMPULSES.find(x=>x.id===im.seg.da)||SPOGLIATOIO_MOMENTS.find(x=>x.id===im.seg.da);const c=og&&impScelte289(og.choices,p)[o.c];
