@@ -7,7 +7,7 @@
    a ogni fotogramma (__CPM_J469: cadenza 1 del LOD delle animazioni), giocatori di movimento senza gesto (ne' eroe ne' portieri).
    Fotogrammi di PARTENZA: velocita' vera fra 4 e 30 u/s e salita di almeno 2 u/s negli ultimi tre fotogrammi. Grandezza: stima della
    velocita' usata dalle gambe / velocita' vera (1 = le gambe sanno quanto corre il corpo).
-   Due bracci sulle stesse partite: verde (gioco) e rosso (window.__CPM_NO_G2209 = stima a 6/s come prima).
+   Due bracci sulle stesse partite: verde (gioco) e rosso (window.__CPM_NO_G2209 = stima a 6/s come prima; dal giro 2330 anche __CPM_NO_G2330, che accelera la stessa stima per l'eroe e altrimenti nasconde il difetto nel braccio rosso; e 2331-2333, che rampano le partenze dei difensori).
    GIUDICA: verde mediana >= 0,78 · rosso mediana <= 0,70 (il guardiano vede il difetto). Meno di 6 fotogrammi utili in un braccio = 2.
    USO: node partenze-2209.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
@@ -44,7 +44,7 @@ function misura(A) {
   return L;
 }
 console.log('[partenze-2209] le gambe sanno quanto corre il corpo quando parte, partita vera');
-const bracci = await Promise.all(SEMI.flatMap(s => [film(s, ''), film(s, '__CPM_NO_G2209')]));
+const bracci = await Promise.all(SEMI.flatMap(s => [film(s, ''), film(s, '__CPM_NO_G2209,__CPM_NO_G2330,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333')]));
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
 const V = [], R = [];
 SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); V.push(...v); R.push(...r);

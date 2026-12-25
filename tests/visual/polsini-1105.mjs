@@ -37,7 +37,7 @@ async function braccio(rosso) { const denti = [], pe = [], morb = [];
     await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
     await page.evaluate(([comp, props]) => { const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, cm) => { window.__S1105 = s; return R(s, cm); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
       const C = window[comp] || eval(comp); document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(C, props)); }, [comp, props]);
-    await sleep(9000);
+    await sleep(nome === 'autografi' ? 5500 : 9000);/* [25/12] dal giro 2051 la fila degli autografi dura 8,5 s: a 9 s la scena era gia' chiusa e i corpi misurati restavano 3 */
     let r = await page.evaluate(() => { const out = [], visti = new Set(); const S0 = window.__S1105; if (!S0) return out; out.mb = [0, 0]; const gt = ['getX', 'getY', 'getZ', 'getW'];
       S0.traverse(m => { if (!m.isSkinnedMesh || !m.skeleton) return; const mats = Array.isArray(m.material) ? m.material : [m.material]; const T = mats.map(x => x && x.map && x.map.userData && x.map.userData.mano1105).find(Boolean); if (!T || visti.has(m.geometry.uuid + T.S)) return; visti.add(m.geometry.uuid + T.S);
         const G = m.geometry, uv = G.attributes.uv, si = G.attributes.skinIndex, sw = G.attributes.skinWeight, pos = G.attributes.position, ix = G.index, B = m.skeleton.bones, S = T.S, M = T.M;
