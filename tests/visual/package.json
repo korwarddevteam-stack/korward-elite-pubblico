@@ -1995,6 +1995,7 @@
     "mandibola-2160": "node mandibola-2160.mjs",
     "barba-bordo-2161": "node barba-bordo-2161.mjs",
     "tempia-rasati-2311": "node tempia-rasati-2311.mjs",
+    "fronte-rasati-2312": "node fronte-rasati-2312.mjs",
     "ombra-2310": "node ombra-2310.mjs",
     "rasati-2309": "node rasati-2309.mjs",
     "rasati-2112": "node rasati-2112.mjs",

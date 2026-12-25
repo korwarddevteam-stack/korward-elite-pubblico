@@ -2983,6 +2983,10 @@ function _leggi470(n,file,riga,pelleHex,poi){const S=TESTE470,k=n+'';if(S.rit[k]
 /* [giro 2311 · PO-2538 «migliora tutti i dettagli 3D»] L'ATTACCATURA DEI RASATI E' UN ARCO SOLO. Fra la linea letta sulla fronte e quella anatomica dei lati restava un'insenatura con lo spigolo
    vivo, e sul davanti il ritratto schiarito dall'accordo della luce faceva una toppa. Nella figurina la linea scende dalla fronte alla tempia senza rientrare: _arco2311 la porta giu' di 9,5 cm
    fra 28° e 88°, dalla quota della fronte; la linea che scende gia' di piu' resta. Dentro la ricrescita il ritratto cede. Rosso window.__CPM_NO_G2311. */
+/* [giro 2312 · PO-2539 «migliora tutti i dettagli 3D»] VIA LE RIGHINE GRIGIE SULLA FRONTE. Al centro la ricrescita si leggeva punto per punto da un'ombra quasi uguale alla pelle: ne uscivano isole e buchi, e il
+   loro contorno si vedeva come una riga sottile, chiara e scura. Ora anche al centro c'e' una quota sola (_tempia2158: quella che sbaglia meno punti), piena sopra e pulita sotto; vicino alla quota
+   resta la sfumatura del ritratto. Rosso window.__CPM_NO_G2312. */
+function _g2312(){return _g2311()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2312);}
 function _g2311(){return _g2310()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2311);}
 function _arco2311(yf,az){return yf-0.095*Math.pow(_ss470(28,88,az),1.1);}
 function _g2310(){return _g2309()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2310);}
@@ -3137,7 +3141,10 @@ function* _tempia2158(M,cop,Y){const S=TESTE470,A=S.atl,L=A.lista,NA=32,NP=60,A0
     let buoni=0;for(let x=0;x<NA;x++)buoni+=ok[x];if(buoni<NA*0.6)return null;for(let x=0;x<NA;x++)if(!ok[x]){let a=x,b=x;while(a>=0&&!ok[a])a--;while(b<NA&&!ok[b])b++;h[x]=a<0?h[b]:b>=NA?h[a]:h[a]+(h[b]-h[a])*(x-a)/(b-a);}
     let t=h.slice();for(let x=0;x<NA;x++){const v=[];for(let k=-3;k<=3;k++)v.push(h[Math.min(NA-1,Math.max(0,x+k))]);v.sort((p,q)=>p-q);t[x]=v[3];}for(let g=0;g<4;g++){const u=t.slice();for(let x=0;x<NA;x++)t[x]=(u[Math.max(0,x-1)]+2*u[x]+u[Math.min(NA-1,x+1)])/4;}return t;});
   if(pieno2309&&linea[0]&&linea[1])for(let x=0;x<NA;x++){const a=linea[0][x],b=linea[1][x],m=Math.max(a,b)-0.008;linea[0][x]=Math.max(a,m);linea[1][x]=Math.max(b,m);}/* [giro 2309] un lato in ombra si leggeva come capelli fin sulla fronte: i due lati non si scostano piu' di 8 mm */
-  let f2311=0;if(pieno2309&&!Q.l2310&&_g2311()&&linea[0]&&linea[1]){for(let x=0;x<5;x++)f2311+=(linea[0][x]+linea[1][x])/10;for(const h of linea)for(let x=0;x<NA;x++)h[x]=Math.min(h[x],_arco2311(f2311,A0+DA*(x+0.5)));}
+  let f2311=0;if(pieno2309&&!Q.l2310&&_g2311()&&linea[0]&&linea[1]){for(let x=0;x<5;x++)f2311+=(linea[0][x]+linea[1][x])/10;}
+  let c2312=0;if(f2311&&_g2312()){const sm=new Float32Array(NP),nn=new Float32Array(NP);for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<P0||A.or[i]>0.1)continue;const y=Math.floor((py-P0)/DP);if(y>=NP)continue;const az=dove(i)[1];if(az>13)continue;sm[y]+=cop[i];nn[y]++;}
+    let er=0;for(let y=0;y<NP;y++)if(nn[y])er+=1-sm[y]/nn[y]/M.dens;let best=er,q=0;for(let y=0;y<NP;y++)if(nn[y]){er+=2*sm[y]/nn[y]/M.dens-1;if(er<best){best=er;q=y+1;}}c2312=Math.min(f2311+0.006,Math.max(f2311-0.022,P0+q*DP));f2311=c2312;}
+  if(f2311)for(const h of linea)for(let x=0;x<NA;x++)h[x]=Math.min(h[x],_arco2311(f2311,A0+DA*(x+0.5)));
   M.linea2158=linea;
   if(f2311)for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],px=A.pos[i*3],py=A.pos[i*3+1],pz=A.pos[i*3+2];if(py<P0-0.02||A.or[i]>0.3)continue;const [s,az]=dove(i);if(az<24)continue;const yl=_arco2311(f2311,az);
     cop[i]=Math.max(cop[i],M.dens*_ss470(yl-0.009,yl+0.009,py+(_n470(px*160,py*160,pz*160)-0.5)*0.006)*_ss470(24,30,az)*(1-A.or[i]));}
@@ -3148,6 +3155,8 @@ function* _tempia2158(M,cop,Y){const S=TESTE470,A=S.atl,L=A.lista,NA=32,NP=60,A0
     /* chioma segnata dove il ritratto mostra pelle: restava coperta dal ritratto e, tolto quello, usciva come una macchia sopra il sopracciglio (figurine 703 e 60) */
     if(netto&&az<60&&cop[i]>0.02&&e<-0.005){const m=simile(i);if(m!==-1)cop[i]*=1-_ss470(12,18,az)*Math.max((1-_ss470(-0.012,-0.005,e))*(1-_ss470(om[s]+0.18,om[s]+0.42,m)),1-_ss470(-0.018,-0.010,e));}
     if(netto&&cop[i]<0.5&&az<60&&py>S.YSOPR){const m=simile(i);if(m>om[s]+0.15)D[i]=Math.max(D[i],_ss470(om[s]+0.15,om[s]+0.40,m)*Math.max(_ss470(24,32,az),_ss470(12,18,az)*(1-_ss470(-0.014,-0.007,e)))*_ss470(S.YSOPR+0.002,S.YSOPR+0.008,py)*(1-2*cop[i]));}/* ciuffi del ritratto rimasti fuori dalla chioma */}
+  if(c2312)for(let a=0;a<L.length;a++){if((a&Y)===0)yield 0;const i=L[a],py=A.pos[i*3+1];if(py<S.YSOPR+0.004||A.or[i]>0.3)continue;const az=dove(i)[1];if(az>70)continue;
+    const e=py-_arco2311(f2311,az)+(_n470(A.pos[i*3]*420,py*70,A.pos[i*3+2]*420)-0.5)*0.003,k=1-_ss470(54,70,az);cop[i]+=(M.dens*_ss470(-0.012,0.016,e)-cop[i])*k;D[i]=Math.max(D[i],0.9*_ss470(-0.016,0.002,e)*k);}
   /* il ciuffo tolto lasciava il suo contorno sul ritratto: il cambio si allarga di 6 texel, a scalare */
   const N=S.S;for(let g=0;g<6;g++){yield 0;const T=D.slice();for(const i of Z){let m=D[i];if(m>0.9)continue;for(const j of [i-1,i+1,i-N,i+N])if(j>=0&&j<D.length&&D[j]-0.10>m)m=D[j]-0.10;T[i]=m;}D.set(T);}
   return D;}
@@ -4040,8 +4049,8 @@ function _apri502(poi){const D=_DB502;if(D.stato===2){poi(D.db);return;}if(D.sta
     rq.onsuccess=()=>chiudi(rq.result);rq.onerror=()=>chiudi(null);rq.onblocked=()=>chiudi(null);}catch(_e){chiudi(null);}}
 function _h502(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return (h>>>0).toString(36);}
 /* la firma: il testo delle funzioni che fanno la testa (cambiato il codice, cambia la chiave) + gli interruttori del banco */
-function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2186,_tondo2186,_liscio2186,_fermi2186,_gira2186,_cuoio2186,_spezza2186,_g2158,_tempia2158,_g2159,_pulisci2159,_g2160,_mandibola2160,_g2161,_orlo2161,_g2112,_cima2112,_ricrescita2112,_g2309,_g2310,_g2311,_arco2311,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
-  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158(),_g2159(),_g2160(),_g2161(),_g2186(),_g2309(),_g2310(),_g2311()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
+function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2186,_tondo2186,_liscio2186,_fermi2186,_gira2186,_cuoio2186,_spezza2186,_g2158,_tempia2158,_g2159,_pulisci2159,_g2160,_mandibola2160,_g2161,_orlo2161,_g2112,_cima2112,_ricrescita2112,_g2309,_g2310,_g2311,_g2312,_arco2311,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
+  const fl=[_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158(),_g2159(),_g2160(),_g2161(),_g2186(),_g2309(),_g2310(),_g2311(),_g2312()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
   D.firma=_h502(t)+'.'+t.length.toString(36)+'.'+fl+'.'+_h502(x);return D.firma;}
 function _chiave502(n,riga,pelle){const S=TESTE470,k=n+'';let ex='';try{ex=JSON.stringify([riga,S.volti&&S.volti[k],S.visi&&S.visi[k],S.visi493&&S.visi493[k]]);}catch(_e){}return k+'|'+_firma502()+'|'+(pelle||'')+'|'+_h502(ex);}
 async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=new Uint8Array(tot);let o=0;for(const a of parti){u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength;}
