@@ -15,6 +15,7 @@
    (foto out/ufficio-862/rosso-seduto.png). Terzo braccio window.__CPM_NO_G869: testa bassa (scarto > 15°) e chioma fuori soglia; foto out/ufficio-862/*-869.png. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { visoSchermo } from './viso-ufficio-2507.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const OUT = new URL('./out/ufficio-862/', import.meta.url); fs.mkdirSync(OUT, { recursive: true });
 const RAGGIO = 0.18, DE_PELLE = 12;/* stesso metro e stessa soglia di pelle-240 (lab, dE e misura copiati da li') */
@@ -62,7 +63,9 @@ async function braccio(rosso, r869, rSed) {
     const p1 = await page.evaluate(() => window.__CPM_UFF862 && window.__CPM_UFF862.pos);
     R.fermo = (p0 && p1) ? Math.max(...['head', 'hand_l', 'hand_r'].map(k => (p0[k] && p1[k]) ? Math.hypot(p0[k][0] - p1[k][0], p0[k][1] - p1[k][1], p0[k][2] - p1[k][2]) * (k === 'head' ? 0.25 : 1)/* [giro 2224] il mister respira: la testa puo' spostarsi di 2 cm, le mani sulla scrivania restano entro 0,5 */ : 9)) : null; }
   if (!rosso) { const M = await misura(page, 'ufficio', 0, 30000); const c = (M.corpi || []).find(x => x.tipo === 'mister' || x.ruolo === 'mister');
-    if (c) { const F = (c.cotta532 && c.rif532 && c.reso532) ? { rif: c.rif532, reso: c.reso532, tipo: 'ritratto' } : { rif: c.viso, reso: c.reso, tipo: 'figurina' }; R.pelle = { dEfig: (c.viso && c.reso) ? +dE(c.viso, c.reso).toFixed(1) : null, nome: c.nome, tipo: F.tipo, rif: F.rif, reso: F.reso, px: c.px, dE: (F.rif && F.reso) ? +dE(F.rif, F.reso).toFixed(1) : null, capelli: c.capelli }; } else R.pelle = { errore: M.errore || 'mister non trovato' }; }
+    if (c) { const F = (c.cotta532 && c.rif532 && c.reso532) ? { rif: c.rif532, reso: c.reso532, tipo: 'ritratto' } : { rif: c.viso, reso: c.reso, tipo: 'figurina' }; R.pelle = { dEfig: (c.viso && c.reso) ? +dE(c.viso, c.reso).toFixed(1) : null, nome: c.nome, tipo: F.tipo, rif: F.rif, reso: F.reso, px: c.px, dE: (F.rif && F.reso) ? +dE(F.rif, F.reso).toFixed(1) : null, capelli: c.capelli }; } else R.pelle = { errore: M.errore || 'mister non trovato' }; 
+    /* [giro 2507] il primo piano del testimone inquadra la bocca, in ombra sotto la luce dall'alto: ci si tarava il viso e a schermo era sbiancato. Si giudica il viso nel fotogramma del giocatore (mister seduto, riquadro fisso), stessa soglia */
+    if (R.pelle.nome) { const S = await visoSchermo(page, R.pelle.nome, [.42, .235, .59, .325]); R.pelle = { nome: R.pelle.nome, tipo: 'ritratto a schermo', rif: S.rif, reso: S.reso, px: S.px, dE: S.dE == null ? null : +S.dE.toFixed(1), bocca: R.pelle.dE }; } }
   if (!rosso) { /* [giro 869] sguardo e calotta: si aspetta la chioma cotta misurabile (evento), poi lo sguardo dopo qualche secondo di clip */
     let C = null; const t0 = Date.now(); while (Date.now() - t0 < 60000) { await page.evaluate(() => { window.__CPM_G869W = { chiedi: true, esiti: [] }; });
       await page.waitForFunction(() => { const W = window.__CPM_G869W; return W && (W.esiti.length || W.errore); }, null, { timeout: 15000 }).catch(() => {});
