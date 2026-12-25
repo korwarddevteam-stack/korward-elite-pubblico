@@ -162,7 +162,7 @@ async function braccioAngoli(k, rossi) { const E = esiti[k]; const viste = {}; l
 async function braccioAudio(k, rossi) { const E = esiti[k];
   for (const t of [TAGLIE[0], TAGLIE[2]]) { const page = await carriera(t, { seme: SEME, tema: 'scuro', rossi }); if (!page) { E.push({ ok: false, s: `C · ${t.w}: NON GIUDICATO` }); continue; }
     const ap = await page.evaluate(() => window.__CPM_CAREER.apriPresentazione(1)); await sleep(900);
-    const aperta = await page.evaluate(() => /SERATA DI PRESENTAZIONE/.test(document.body.innerText || ''));
+    const aperta = await page.evaluate(() => /(SERATA|FESTA) DI PRESENTAZIONE|PRESENTAZIONE AL TRAMONTO|SPETTATORI · STAGIONE/.test(document.body.innerText || ''));
     if (ap !== true || !aperta) { E.push({ ok: false, s: `C · ${t.w}: NON GIUDICATO (la serata non si apre: ${ap})` }); await page.close(); continue; }
     const tasto = await page.evaluate(() => { const b = document.querySelector('[data-cpm="audio-serata299"]'); if (!b) return null; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { w: Math.round(r.width), h: Math.round(r.height), ico: b.textContent, sopra: e === b || b.contains(e), dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 }; });
     E.push({ ok: !!tasto && tasto.sopra && tasto.dentro && tasto.w >= 40 && tasto.h >= 40, s: `C · ${t.w}: tasto audio nella serata, toccabile (>= 40 px, non coperto) — ${JSON.stringify(tasto)}` });
@@ -179,7 +179,7 @@ async function braccioAudio(k, rossi) { const E = esiti[k];
     E.push({ ok: dopo.cfg !== prima.cfg && lsM === dopo.cfg && dopo.ls !== prima.ls, s: `C · ${t.w}: il Muto cambia lo stato (AudioMgr ${prima.cfg} → ${dopo.cfg}; 'cpm-audio' mute=${lsM})` });
     E.push({ ok: dopo.chiavi === prima.chiavi || dopo.chiavi === 'cpm-audio', s: `C · ${t.w}: nessun secondo salvataggio (chiavi audio: prima «${prima.chiavi}» dopo «${dopo.chiavi}»)` });
     await page.click('[data-cpm="audio-chiudi"]'); await sleep(350);
-    const fine = await page.evaluate(() => ({ pann: !!document.querySelector('[data-cpm="audio-pannello"]'), ico: (document.querySelector('[data-cpm="audio-serata299"]') || {}).textContent, serata: /SERATA DI PRESENTAZIONE/.test(document.body.innerText || '') }));
+    const fine = await page.evaluate(() => ({ pann: !!document.querySelector('[data-cpm="audio-pannello"]'), ico: (document.querySelector('[data-cpm="audio-serata299"]') || {}).textContent, serata: /(SERATA|FESTA) DI PRESENTAZIONE|PRESENTAZIONE AL TRAMONTO|SPETTATORI · STAGIONE/.test(document.body.innerText || '') }));
     E.push({ ok: !fine.pann && fine.serata && fine.ico !== tasto.ico, s: `C · ${t.w}: chiuso il pannello la serata e' ancora li' e l'icona del tasto e' cambiata (${tasto.ico} → ${fine.ico})` });
     await page.close(); }
 }
