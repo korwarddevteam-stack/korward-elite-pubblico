@@ -3821,10 +3821,10 @@ function sviluppoColore178(renderer,scene,opts){try{
   let luce=(opts&&opts.luce)||1;
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_G178_LUCE&&opts&&window.__CPM_G178_LUCE[opts.nome])luce=+window.__CPM_G178_LUCE[opts.nome];}catch(_e){}/* solo banco di prova: taratura del guadagno */
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=SVIL178.expo;
-  const pB=scene.onBeforeRender,pA=scene.onAfterRender,L=[];
+  const pB=scene.onBeforeRender,pA=scene.onAfterRender,L=[],C2298={v:-1,l:null,s:null,giri:0,rifatti:0,diversi:0};
   scene.onBeforeRender=function(r,s,c,t){try{L.length=0;
       if(s.fog&&s.fog.color&&!s.fog._f178){s.fog.color.convertSRGBToLinear();s.fog._f178=1;}
-      s.traverse(o=>{if(o.isLight){if(luce!==1){L.push(o,o.intensity);o.intensity*=luce;}return;}const m=o.material;if(!m)return;
+      const visita=o=>{if(o.isLight){if(luce!==1){L.push(o,o.intensity);o.intensity*=luce;}return;}const m=o.material;if(!m)return;
         if(m.vertexColors&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.color&&!(o.geometry.userData&&o.geometry.userData._v178)){/* colori per vertice (coriandoli): anch'essi sRGB, una volta */
           const A=o.geometry.attributes.color,a=A.array,f=v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);
           /* [giro 516 · PO-737 «i presentatori sono spariti»] dal giro 403 (WebP, glTF-Transform) i GLB degli attori Rocketbox hanno i
@@ -3834,7 +3834,21 @@ function sviluppoColore178(renderer,scene,opts){try{
           if(A.isInterleavedBufferAttribute&&!(typeof window!=='undefined'&&window.__CPM_NO_G516)){if(a instanceof Float32Array){const G=['getX','getY','getZ','getW'],S=['setX','setY','setZ','setW'],k4=Math.min(4,A.itemSize);for(let i=0;i<A.count;i++)for(let k=0;k<k4;k++)A[S[k]](i,f(A[G[k]](i)));A.data.needsUpdate=true;}
             try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const w=(window.__CPM_G516=window.__CPM_G516||{interfogliati:0});w.interfogliati++;}}catch(_e){}}
           else if(a&&!(a instanceof Uint8Array)){for(let i=0;i<a.length;i++)a[i]=f(a[i]);A.needsUpdate=true;}(o.geometry.userData||(o.geometry.userData={}))._v178=1;}
-        if(Array.isArray(m)){for(let i=0;i<m.length;i++)_linMat178(m[i]);}else _linMat178(m);});}catch(_e){}
+        if(Array.isArray(m)){for(let i=0;i<m.length;i++)_linMat178(m[i]);}else _linMat178(m);};
+      /* [giro 2298 · PO-2525, Antonio 25/12 01:44 «la fluidita' dei movimenti»] LA VISITA DEI COLORI NON RIPERCORRE PIU' TUTTA LA SCENA.
+         Questa funzione girava s.traverse a ogni fotogramma su tutti i nodi (2.005 nella parata, quasi tutti ossa senza materiale):
+         misurato a CPU x4 9 ms a fotogramma su 55 di JavaScript, il pezzo piu' caro dopo il disegno. Ora si tiene l'elenco dei soli
+         oggetti con materiale o luce, nell'ordine della visita, e lo si rifa' quando la scena cambia forma (la versione _VER1338 di
+         src/12 conta add/remove/clear di three: il gioco non tocca mai `children` a mano, giri 1338 e 2195). Colori, trame e luci si
+         leggono dal vivo dagli oggetti dell'elenco: stessa conversione, stesso guadagno. Testimone window.__CPM_V2298[nome] {giri,
+         rifatti, diversi: elenchi diversi da una visita completa, contati solo con __CPM_VERIFICA2298}. Rosso __CPM_NO_G2298 (= visita
+         completa a ogni fotogramma). Guardiano npm run colori-2298. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2298)&&typeof _VER1338!=='undefined'){
+        if(!C2298.l||C2298.v!==_VER1338||C2298.s!==s){const l=[];s.traverse(o=>{if(o.isLight||o.material)l.push(o);});C2298.l=l;C2298.v=_VER1338;C2298.s=s;C2298.rifatti++;}
+        const l=C2298.l;for(let i=0;i<l.length;i++)visita(l[i]);C2298.giri++;
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=(window.__CPM_V2298=window.__CPM_V2298||{});W[(opts&&opts.nome)||'?']=C2298;
+          if(window.__CPM_VERIFICA2298){const q=[];s.traverse(o=>{if(o.isLight||o.material)q.push(o);});if(q.length!==l.length||q.some((o,i)=>o!==l[i]))C2298.diversi++;}}}
+      else s.traverse(visita);}catch(_e){}
     if(pB)pB.call(this,r,s,c,t);};
   scene.onAfterRender=function(r,s,c){for(let i=0;i<L.length;i+=2)L[i].intensity=L[i+1];L.length=0;if(pA)pA.call(this,r,s,c);};
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const w=(window.__CPM_G178=window.__CPM_G178||{});(w.scene=w.scene||[]).push({nome:(opts&&opts.nome)||'?',luce,expo:SVIL178.expo});}}catch(_e){}
