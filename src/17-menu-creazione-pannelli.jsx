@@ -3599,8 +3599,65 @@ function pickCoachReview(p,perf,week){
   /* si COMPLETA con le meno recenti invece di buttare via la freschezza appena non bastano tre: prima,
      con `_cFresh.length<3`, si ricadeva sull'intero mazzo e le risposte fresche trovate andavano perse */
   const choices=[..._cFresh,..._cOk.filter(c=>_cFresh.indexOf(c)<0),..._cShuf].filter((c,i,a)=>a.indexOf(c)===i).slice(0,3);
+  const _v2633=colloquio2633(p,perf,week,_rap421);if(_v2633)return {..._v2633,rap421:_rap421};/* [giro 2633] */
   return {line,choices,rap421:_rap421};
 }
+/* [giro 2633 · PO-2860] IL COLLOQUIO COL MISTER PARLA DI TE. Misurato su nove stagioni (due carriere): la verifica trimestrale torna 32-35 volte e da'
+   15-20 risposte diverse in tutto; e' la scelta che si ripete di piu'. Dalla terza stagione da professionista (stesso confine del 2631) battuta E tre
+   risposte nascono da un fatto vero: i tuoi gol contro quelli dell'anno prima alla stessa settimana, la striscia, il digiuno, i voti, la classifica,
+   gli assist, l'ultima volta contro il prossimo avversario, il piu' piccolo della rosa, gli anni nel club, quello che gli avevi risposto. Lo stesso
+   argomento non torna prima di due stagioni; se nessun fatto regge, il mazzo di sempre. Stessa finestra, effetti dentro quelli del mazzo.
+   Memoria additiva `rev2633` {e:{argomento:settimana assoluta},u:[ultime risposte]}. Rosso window.__CPM_NO_G2633. */
+const _no2633=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2633;}catch(_e){return false;}};
+const _vo2633=(n)=>(Math.round(n*10)/10).toFixed(1).replace(".",",");
+function fatti2633(p){const d=typeof storia2631==="function"?storia2631(p):null;if(!d)return null;const S=d.S,W=d.W;
+  const G=(p.matchHistory||[]).filter(m=>m&&!m.national&&typeof m.rating==="number"&&isFinite(m.rating)),q=G.filter(m=>(m.season||1)===S),a=G.filter(m=>(m.season||1)===S-1&&(m.week||1)<W),som=(l,k)=>l.reduce((t,m)=>t+(m[k]||0),0),med=(l)=>l.length?som(l,"rating")/l.length:0;
+  let dig=0;for(let i=G.length-1;i>=0&&!(G[i].goals>0);i--)dig++;let str=0;for(let i=q.length-1;i>=0&&q[i].goals>0;i--)str++;
+  const nx=(p.calendar||[]).filter(m=>m&&!m.played&&m.type!=="national"&&m.week>=W&&m.week<=W+1&&m.opponentName).sort((x,y)=>x.week-y.week)[0]||null,pr=nx?G.filter(m=>m.opponent===nx.opponentName&&((m.season||1)<S||W-(m.week||1)>=3)).slice(-1)[0]||null:null;
+  const n=d.st.length,capo=d.st[0]||null,mio=d.mia>=0?d.st[d.mia]:null;
+  return{...d,pm:q.length,pg:som(q,"goals"),pa:som(q,"assists"),am:a.length,ag:som(a,"goals"),dig,tot:som(G,"goals"),str,u4:med(q.slice(-4)),p4:q.length>=8?med(q.slice(-8,-4)):0,nx,pr,n,gap:capo&&mio?(capo.pts||0)-(mio.pts||0):0,att:/ATT|PUN|CEN|ALA|TRQ|W|ST|CAM|CM/i.test(p.position||"")};}
+/* [argomento, in quali fasce, solo con un mister che ti conosce (0/1), battuta, tre risposte] ; fasce: e = ottima, m = media, b = bassa */
+const COLLOQUI_2633=[
+  ["piugol","em",0,(d)=>d.am>=6&&d.pm>=6&&d.pg>=d.ag+3&&`L'anno scorso a questo punto avevi ${_gol2456(d.ag)}, oggi ${d.pg}. Dimmi che cos'hai cambiato, che lo faccio fare anche agli altri.`,[
+    {txt:"😴 Dormo di più, mister. Sul serio.",ef:{morale:5,form:5,coachTrust:4}},{txt:"🤝 I compagni sanno dove voglio il pallone.",ef:{coachTrust:7,morale:4}},{txt:"😅 Niente. Prima prendevo i pali.",ef:{morale:7,popularity:3}}]],
+  ["menogol","mb",0,(d)=>d.am>=6&&d.pm>=6&&d.pg<=d.ag-3&&`L'anno scorso a questo punto avevi ${_gol2456(d.ag)}, oggi ${d.pg}. Non sono arrabbiato, sono curioso: dove li hai lasciati gli altri?`,[
+    {txt:"🎥 Riguardiamo insieme i miei movimenti.",ef:{coachTrust:8,form:4}},{txt:"⏱️ Ci arrivo sempre un attimo dopo. Ci lavoro.",ef:{form:6,coachTrust:5,fatigue:6}},{txt:"🧱 Adesso mi marcano in due.",ef:{morale:6,coachTrust:-1}}]],
+  ["striscia","em",0,(d)=>d.str>=3&&`Segni da ${d.str} partite di fila. Domani in conferenza mi chiederanno quando ti faccio riposare. Che cosa rispondo?`,[
+    {txt:"🌴 Che mi riposo a giugno.",ef:{morale:6,form:4,fatigue:4}},{txt:"🪑 Che decide lei, e a me va bene.",ef:{coachTrust:9,morale:3}},{txt:"🧊 Che mezz'ora in panchina non mi offende.",ef:{coachTrust:6,fatigue:-6}}]],
+  ["digiuno","mb",0,(d)=>d.att&&d.tot>=8&&d.dig>=6&&d.pm>=5&&`Sono ${d.dig} partite che non segni. Lo so io, lo sai tu, lo sa anche il custode. Troviamo un'idea.`,[
+    {txt:"🎯 Venti tiri in più dopo ogni seduta.",ef:{form:6,coachTrust:6,fatigue:7}},{txt:"🧠 Smetto di contarle e torno a giocare.",ef:{morale:7,coachTrust:3}},{txt:"↔️ Mi provi qualche metro più indietro.",ef:{coachTrust:4,form:4,morale:2}}]],
+  ["votisu","em",0,(d)=>d.p4>0&&d.u4-d.p4>=0.5&&`Ho qui le tue ultime otto partite. Le prime quattro: ${_vo2633(d.p4)} di media. Le ultime quattro: ${_vo2633(d.u4)}. In mezzo che cosa è successo?`,[
+    {txt:"🗣️ Una chiacchierata col preparatore.",ef:{coachTrust:8,morale:4}},{txt:"🔁 Ho rifatto le cose semplici.",ef:{form:6,coachTrust:5}},{txt:"🤫 Me lo tengo per me, porta bene.",ef:{morale:8}}]],
+  ["votigiu","mb",0,(d)=>d.p4>0&&d.p4-d.u4>=0.5&&`Ho qui le tue ultime otto partite. Le prime quattro: ${_vo2633(d.p4)} di media. Le ultime quattro: ${_vo2633(d.u4)}. Che cosa è cambiato in un mese?`,[
+    {txt:"🪫 Sono stanco. Non volevo dirlo.",ef:{coachTrust:6,fatigue:-8,morale:-2}},{txt:"💪 Niente scuse: mi dia due partite.",ef:{form:5,morale:5,coachTrust:2}},{txt:"📋 Torno a fare quello che mi chiedeva.",ef:{coachTrust:8,form:3}}]],
+  ["vetta","em",0,(d)=>d.giocate>=8&&d.mia>=0&&d.mia<=3&&(d.mia===0?`Siamo primi. Da qui si può solo restare o scendere, e a me le scale non piacciono. Che cosa ci può far male?`:`Siamo ${_al2456(d.mia+1)}, ${d.gap===0?"a pari punti con la prima":"a "+_pl2456(d.gap,"punto","punti")+" dalla prima"}. Secondo te che cosa ci manca?`),[
+    {txt:"🌧️ Le partite brutte: quelle vanno vinte lo stesso.",ef:{coachTrust:8,form:3}},{txt:"🤐 Un po' di silenzio intorno.",ef:{coachTrust:6,morale:4}},{txt:"🔥 Crederci ad alta voce.",ef:{morale:8,popularity:4,coachTrust:1}}]],
+  ["fondo","mb",0,(d)=>d.giocate>=8&&d.mia>=0&&d.n>=12&&d.mia>=d.n-5&&`Siamo ${_al2456(d.mia+1)} su ${d.n}. Da qui si esce in undici, però qualcuno deve tirare il gruppo. Me lo dai tu questo qualcuno?`,[
+    {txt:"✋ Sì. Cominciando da oggi.",ef:{coachTrust:9,fatigue:5,morale:3}},{txt:"👥 In due o tre, non da solo.",ef:{coachTrust:6,morale:5}},{txt:"😬 Prima devo rimettere in piedi me.",ef:{form:6,coachTrust:-1}}]],
+  ["assist","em",0,(d)=>d.pa>=4&&d.pa>=d.pg+2&&`${d.pa} assist e ${_gol2456(d.pg)}. Fai felici gli altri, ed è una bella cosa. Però ogni tanto potresti fare felice anche me.`,[
+    {txt:"😂 La prossima la tiro, promesso.",ef:{morale:6,form:4,coachTrust:3}},{txt:"🅰️ Un assist vale quanto un gol.",ef:{coachTrust:3,morale:6}},{txt:"🧭 Mi dica lei quando.",ef:{coachTrust:9,morale:2}}]],
+  ["precedente","emb",0,(d)=>d.pr&&d.nx&&`Il prossimo è ${artClub1426(d.nx.opponentName,"")}. L'ultima volta contro di loro: ${_vo2633(d.pr.rating)} in pagella${d.pr.goals>0?" e "+_gol2456(d.pr.goals):""}, partita ${d.pr.won?"vinta":d.pr.drew?"pareggiata":"persa"}. Che cosa ti ricordi di quella partita?`,[
+    {txt:"🔍 Il lato dove lasciano spazio.",ef:{form:6,coachTrust:5}},{txt:"😤 Chi mi marcava. Benissimo.",ef:{morale:7,form:3}},{txt:"🤷 Niente. Ogni partita è nuova.",ef:{morale:4,coachTrust:3}}]],
+  ["piccolo","em",0,(d)=>d.u&&d.u.eta!=null&&d.u.eta<=21&&d.eta>=d.u.eta+4&&`Guarda ${d.u.n} quando si allena: ${d.u.eta} anni, e copia tutto quello che fai. Anche le cose sbagliate. Soprattutto quelle.`,[
+    {txt:"🎓 Allora gli insegno quelle giuste.",ef:{coachTrust:9,morale:3,fatigue:3}},{txt:"😳 Quali sarebbero, quelle sbagliate?",ef:{coachTrust:6,form:4}},{txt:"😎 Se copia, vuol dire che funziona.",ef:{morale:8,coachTrust:-1}}]],
+  ["trentenne","emb",0,(d)=>d.eta>=30&&d.pm>=10&&`${d.eta} anni, e ${_pl2456(d.pm,"partita","partite")} nelle gambe da inizio stagione. Le tue gambe le conosci meglio di me: come le portiamo in fondo?`,[
+    {txt:"🧊 Un allenamento leggero ogni tanto.",ef:{fatigue:-8,coachTrust:4}},{txt:"🚀 A tutta, poi si vede.",ef:{morale:6,form:5,fatigue:6}},{txt:"📆 Scelga lei quali partite saltare.",ef:{coachTrust:9,fatigue:-3}}]],
+  ["trofeo","em",1,(d)=>d.tr0&&`Nel corridoio c'è la foto della coppa dell'anno scorso. Accanto ho fatto lasciare un chiodo vuoto. Ci passi davanti ogni mattina: lo vedi?`,[
+    {txt:"🔨 Lo vedo. Tenga pronto il martello.",ef:{morale:7,coachTrust:5}},{txt:"📷 Io guardo la foto, per ora.",ef:{morale:6,popularity:2}},{txt:"🧹 Lo tolga: porta sfortuna.",ef:{coachTrust:3,morale:5}}]],
+  ["primoanno","em",0,(d)=>d.k===0&&d.pm>=5&&d.XC.length>0&&`Primo anno qui, e hai già giocato ${_pl2456(d.pm,"partita","partite")}. Prima eri ${artClub1426(d.XC[0].club,"a")||d.XC[0].club}. Che cosa facevano là meglio di noi? Sii sincero, prendo appunti.`,[
+    {txt:"🍝 La mensa. Il resto è meglio qui.",ef:{morale:7,coachTrust:4}},{txt:"⚡ Si ripartiva più in fretta.",ef:{coachTrust:7,form:3}},{txt:"🚪 Quella porta l'ho chiusa.",ef:{coachTrust:6,morale:3}}]],
+  ["bandiera","emb",0,(d)=>d.k>=3&&`È la tua ${d.k+1}ª stagione qui. I nuovi chiedono a te dove si parcheggia. Devo poter contare su di te anche nelle giornate in cui non ti riesce niente.`,[
+    {txt:"🏠 Qui è casa. Ci conti.",ef:{coachTrust:9,morale:4}},{txt:"🅿️ Il posto all'ombra però è mio.",ef:{morale:8,coachTrust:2}},{txt:"📣 Allora mi faccia parlare di più.",ef:{morale:6,coachTrust:4}}]],
+  ["risposta","emb",1,(d)=>d.ris&&`${d.S-d.ris.s===1?"L'anno scorso":_n2631(d.S-d.ris.s).replace(/^./,c=>c.toUpperCase())+" anni fa"}, seduto lì, mi avevi risposto: «${d.ris.r}» Me lo sono segnato. Lo diresti ancora?`,[
+    {txt:"✅ Parola per parola.",ef:{coachTrust:7,morale:4}},{txt:"🌱 Oggi lo direi con più calma.",ef:{coachTrust:6,morale:3,form:3}},{txt:"🙈 Lei si segna proprio tutto?",ef:{morale:8,coachTrust:2}}]]
+];
+function colloquio2633(p,perf,week,rap){try{if(_no2633()||(rap&&rap.freddo))return null;const d=fatti2633(p);if(!d)return null;const S=d.S,ora=(S-1)*38+(week||1),M=(p.rev2633||{}),e=M.e||{},mis=p.coach&&p.coach.name;
+  d.ris=(M.u||[]).filter(x=>x&&x.s<S&&x.m&&x.m===mis&&x.r).slice(-1)[0]||null;d.tr0=(p.trophies||[]).some(t=>t&&!t.isNational&&t.season===S-1&&t.type==="cup"&&(t.club===d.cn));
+  const f=perf==="excellent"?"e":perf==="bad"?"b":"m",c=COLLOQUI_2633.map(([id,fa,sto,fn,ch],i)=>{if(fa.indexOf(f)<0||(sto&&rap&&rap.nuovo)||(e[id]!=null&&ora-e[id]<76))return null;const t=fn(d);return t?{id,line:t,choices:ch,at:e[id]==null?-1:e[id],h:Math.abs(hashStr("c2633|"+(p.name||"")+"|"+S+"|"+week+"|"+i))}:null;}).filter(Boolean);
+  if(!c.length)return null;c.sort((x,y)=>x.at-y.at||x.h-y.h);return{line:c[0].line,choices:c[0].choices,arg2633:c[0].id};}catch(_e){return null;}}
+/* cosa si scrive quando il colloquio si apre (argomento) e quando rispondi (parole, stagione, mister) */
+const segnaColloquio2633=(p,id)=>_no2633()||!id?{}:{rev2633:{...(p.rev2633||{}),e:{...((p.rev2633||{}).e||{}),[id]:((p.season||1)-1)*38+(p.week||1)}}};
+const risposta2633=(p,t)=>{if(_no2633()||(p.proStatus||"u18")!=="pro")return{};const r=String(t||"").replace(/^[^A-Za-zÀ-ú]+/,"").trim();return r&&r.length<=70?{rev2633:{...(p.rev2633||{}),u:[...((p.rev2633||{}).u||[]).slice(-3),{s:p.season||1,w:p.week||1,r,m:(p.coach&&p.coach.name)||null}]}}:{};};
 
 const generateBio=(p)=>{
   const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
