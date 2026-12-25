@@ -296,3 +296,18 @@ Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho gu
   - Il portiere resta a terra con il pallone libero a 2 u (seme 228 h3): thread parate.
   - I tiri dell'eroe murati e parati (semi 229-230): thread tiri.
   - La camera resta 3 s sul portiere dopo la parata (seme 231 h1): thread regia.
+
+## Giro 2144 / PO-2371 — chi aspetta il cross basso non scappa dal pallone
+
+- **Visto** (segnalato dal thread fluidità): partita vera, seme 6, scena 1 «Cross a rientrare». Il pallone arriva sul piede del compagno a 0,8 u e continua a venirgli incontro; il suo punto (1,6 u dietro il pallone, ramo `else` del ricevente del cross in src/12) gli finisce alle spalle e lui scivolava all'indietro di 0,6-0,7 u in 4 fotogrammi (4,5 u/s, con la clip di corsa in avanti), poi il calcio lo inchiodava in un fotogramma.
+- **Correzione:** col pallone entro 2,4 u il ricevente non arretra (x tenuta), calcia dove sta. Esito invariato. Rosso `__CPM_NO_G2144`.
+- **Guardiano:** `npm run cross-basso-2144` (testimone `__CPM_G2144`): verde arretramento 0 u su 5 fotogrammi, rosso 0,71 u.
+- **Controlli:** gate verde (00001505); fasce-364 rosso una volta su un cross diverso a ogni corsa anche col 2144 spento (instabile), verde rifatto.
+
+## Giro 2145 / PO-2372 — sul contrasto perso il portatore corre col pallone
+
+- **Visto** (test critico 7.999.700): partite vere, seme 4 h1 «MITCHELL ti punta a centrocampo: fermalo!» e seme 1 h2 «LANE esce palla al piede». Sul contrasto perso il pallone d'esito partiva da solo, 4-5 u oltre l'eroe in 0,4 s, col portatore piantato dietro che partiva da fermo (1,4 u nello stesso tempo).
+- **Correzione** (src/12): (1) mentre l'esito aspetta il contatto il portatore va incontro all'eroe col pallone al piede, fino a 1,8 u da lui; (2) durante l'arco del contrasto perso il vincitore (il portatore) corre 0,7 u dietro il pallone lungo il verso del tocco, con un passo in più di al più 11 u/s di scena sopra la sua corsa (`_tw2145`, dopo il canale `_carry526`). Esito invariato. Rosso `__CPM_NO_G2145`.
+- **Guardiano:** `npm run portatore-2145` (seme 4 h1): distanza massima pallone-portatore in corsa verde 1,89 u, rosso 4,37 u.
+- **duello-perso-1593:** col 2145 anche il rosso del 1593 prende il pallone (fermo 0,15 s, non separava piu'); il suo rosso ora spegne anche `__CPM_NO_G2145` (vincitore fermo 2,8 s che non prende mai il pallone: il difetto al massimo).
+- **Controlli:** gate verde (00001505), perde-palla-1594, duello-perso-1593, allungo-605 verdi.

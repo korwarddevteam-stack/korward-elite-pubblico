@@ -1316,6 +1316,24 @@ const _g1670=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1670);
    (nessuna ombra fra una fila e l'altra), tutti nella stessa posa, bandierine a rombo. Ora, a parita' di disegni e di triangoli: spalle vere, ombra della fila davanti su gambe e fianchi e ombra sotto la copertura (nel vertex shader, nessuna luce in piu'),
    otto modi di vestire (maglia, maglia con fascia, a righe, bianca col colore al centro, giacca aperta sulla maglia, felpa scura, piumino,
    camicia), braccia conserte / in tasca / pugno alzato, larghezze diverse. Il vestito viaggia in iB.w: 0,5 × specchio + 0,02 + 0,05 × tipo. */
+/* [giro 2258 · PO-2485, rosso __CPM_NO_G2258] MENO TRIANGOLI, STESSA IMMAGINE. Misurato su budget-1631 (giorno, gi50): tetto 54.503 e scena fra 51.700 e
+   56.300 secondo l'inquadratura; fuori dai corpi pesavano folla (~10.400), gente a bordo campo (5.132) e pallone (2.160). Tre tagli che l'occhio non
+   vede, tutti scelti un attimo prima del disegno con drawRange (nessuna chiamata, nessun materiale e nessuna geometria in piu'):
+   · tifosi: schiena e nuca si saltano quando la telecamera li ha tutti di fronte (entro 50 gradi);
+   · fotografi e steward: solo quelli nel quadro, e oltre 24 u (a parita' di ottica) nella versione con meno lati;
+   · pallone: sotto i 24 punti di raggio bastano 20 spicchi invece di 40.
+   window.__CPM_PIENO2258 (solo banco) rimette tutto pieno nello stesso fotogramma: e' cosi' che il guardiano confronta i punti. */
+const LONTANO2258=10;/* distanza x tan(mezza ottica): 24 u con l'ottica da 45 gradi */
+const _g2258=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2258);
+const _pieno2258=()=>typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&!!window.__CPM_PIENO2258;
+/* il pallone: gli stessi vertici presi uno si' e uno no, in coda allo stesso indice (la geometria resta la SphereGeometry di sempre) */
+function pallone2258(g){const W=g.parameters.widthSegments,H=g.parameters.heightSegments;if(!_g2258()||W%2||H%2)return null;
+  const I=Array.from(g.index.array),n=I.length,k=(x,y)=>y*(W+1)+x;
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const a=k(x+2,y),b=k(x,y),c=k(x,y+2),d=k(x+2,y+2);if(y>0)I.push(a,b,d);if(y+2<H)I.push(b,c,d);}
+  g.setIndex(I);g.setDrawRange(0,n);const w=new THREE.Vector3(),z=new THREE.Vector2();
+  return (re,cam,m)=>{let rado=false;if(!_pieno2258()&&cam.isPerspectiveCamera){re.getDrawingBufferSize(z);w.setFromMatrixPosition(cam.matrixWorld);
+      const e=m.matrixWorld.elements,dist=Math.hypot(w.x-e[12],w.y-e[13],w.z-e[14]);rado=0.20*m.scale.y*z.y/(2*Math.max(0.1,dist)*Math.tan(cam.fov*Math.PI/360))<24;}
+    if(rado)g.setDrawRange(n,I.length-n);else g.setDrawRange(0,n);};}
 function _folla499Geo(acc){
   const G16=_g1670();
   const P=[],N=[],R=[],A=[],I=[];
@@ -1366,7 +1384,11 @@ function _folla499Geo(acc){
   }
   const g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(N,3));
-  g.setAttribute("aReg",new THREE.Float32BufferAttribute(R,1));g.setAttribute("aArm",new THREE.Float32BufferAttribute(A,3));g.setIndex(I);
+  g.setAttribute("aReg",new THREE.Float32BufferAttribute(R,1));g.setAttribute("aArm",new THREE.Float32BufferAttribute(A,3));
+  if(!acc&&_g2258()){const da=[],di=[];for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],wx=P[c]-P[a],wy=P[c+1]-P[a+1],wz=P[c+2]-P[a+2];
+      const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const dietro=A[I[i]*3+1]===0&&nz<-0.92*Math.hypot(nx,ny,nz);(dietro?di:da).push(I[i],I[i+1],I[i+2]);}
+    g.setIndex(da.concat(di));g.userData.davanti2258=da.length;return g;}
+  g.setIndex(I);
   return g;
 }
 /* [giro 1679 · PO-1906 — rosso __CPM_NO_G1679] DIETRO LA PORTA C'E' GENTE, E LA RETE SI VEDE. Visto dagli highlight a 412 px (non dall'alto): la rete
@@ -1381,19 +1403,19 @@ function bordo1679(scene,seed){
   const mat=new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide});/* stessa forma del materiale dell'usura del prato: e' lo stesso programma grafico, zero in piu' */
   let h=Math.abs(hashStr("bordo1679_"+(seed||'')))>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
   const Y=new THREE.Vector3(0,1,0),a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3(),q=new THREE.Quaternion(),M=new THREE.Matrix4(),S=new THREE.Vector3(),v=new THREE.Vector3(),N3=new THREE.Matrix3();
-  const SF=new THREE.SphereGeometry(1,6,4),SP=new THREE.SphereGeometry(1,4,2),BX=new THREE.BoxGeometry(1,1,1);
-  const lato=(sx,gente)=>{
-    const P=[],N=[],U=[],I=[];const F=new THREE.Matrix4(),T=new THREE.Matrix4();
+  const SF=new THREE.SphereGeometry(1,6,4),SP=new THREE.SphereGeometry(1,4,2),SM=new THREE.SphereGeometry(1,5,3),BX=new THREE.BoxGeometry(1,1,1);
+  const lato=(sx,gente)=>{let I=[];let rado=false;
+    const P=[],N=[],U=[];const F=new THREE.Matrix4(),T=new THREE.Matrix4();
     const put=(g,m,c)=>{T.multiplyMatrices(F,m);N3.getNormalMatrix(T);const b0=P.length/3,p=g.attributes.position,n=g.attributes.normal,ix=g.index.array;
       for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(T);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(N3).normalize();N.push(v.x,v.y,v.z);U.push((c+0.5)/16,0.5);}
       for(let i=0;i<ix.length;i++)I.push(ix[i]+b0);};
-    const palla=(x,y,z,rx,ry,rz,c)=>put(Math.max(rx,ry)<0.07?SP:SF,M.compose(a.set(x,y,z),q.identity(),S.set(rx,ry,rz)),c);
+    const palla=(x,y,z,rx,ry,rz,c)=>put(rado?(Math.max(rx,ry)<0.13?SP:SM):Math.max(rx,ry)<0.07?SP:SF,M.compose(a.set(x,y,z),q.identity(),S.set(rx,ry,rz)),c);
     const cassa=(x,y,z,w,al,p,c,rx)=>put(BX,M.compose(a.set(x,y,z),q.setFromAxisAngle(b.set(1,0,0),rx||0),S.set(w,al,p)),c);
-    const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,r0>0.12?7:r0>0.03?4:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
+    const osso=(p0,p1,r0,r1,c,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new THREE.CylinderGeometry(r1,r0,l,rado?(r0>0.12?5:3):r0>0.12?7:r0>0.03?4:3,1,r0!==0.0661);put(g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),c);g.dispose();};
     const testa=(y,z,pe,ca,cap)=>{osso([0,y-0.17,z-0.03],[0,y-0.05,z-0.01],0.05,0.048,pe);palla(0,y,z,0.083,0.113,0.098,pe);
       palla(0,y+0.028,z-0.02,0.090,0.105,0.098,cap?cap:ca);if(cap)cassa(0,y+0.058,z+0.105,0.13,0.014,0.10,cap,0.12);
       for(const s2 of [-1,1])palla(s2*0.084,y-0.012,z-0.004,0.016,0.028,0.018,pe);};
-    for(const e of gente){
+    const Zp=[];const fai=()=>{for(const e of gente){Zp.push([e.z,I.length]);
       const al=0.96+R()*0.08,pe=6+((R()*4)|0),ca=10+((R()*3)|0);
       F.compose(new THREE.Vector3(sx*e.x,0,e.z),new THREE.Quaternion().setFromAxisAngle(Y,e.yaw),new THREE.Vector3(al,al,al));
       if(e.t==='foto'){
@@ -1420,16 +1442,26 @@ function bordo1679(scene,seed){
         for(const s2 of [-1,1]){const sp=[s2*0.225,1.39,0],go=av?[s2*0.30,1.12,-0.09]:[s2*0.265,1.10,-0.02],ma=av?[s2*0.05,0.98,-0.20]:[s2*0.27,0.84,0.07];
           palla(sp[0],sp[1],sp[2],0.072,0.072,0.072,4);osso(sp,go,0.064,0.050,4);palla(go[0],go[1],go[2],0.050,0.050,0.050,4);osso(go,ma,0.048,0.036,4);palla(ma[0],ma[1],ma[2],0.040,0.048,0.040,pe);}
       }
-    }
+    }};
+    const h0=h;fai();const pieno=I.length;let giri=null;
+    if(_g2258()){h=h0;rado=true;fai();rado=false;/* [giro 2258] la versione con meno lati sta in coda allo stesso indice: stesse persone, stessi colori. Le persone si mettono in fila lungo la linea di fondo: si disegna solo il tratto che la telecamera inquadra */
+      const n=gente.length,J=[];giri=[0,1].map(k=>Zp.slice(k*n,k*n+n).map((e,i)=>({z:e[0],da:e[1],a:(Zp[k*n+i+1]||[0,I.length])[1]})).sort((u,w)=>u.z-w.z).map(e=>{const q0=J.length;for(let i=e.da;i<e.a;i++)J.push(I[i]);return {z:e.z,da:q0,a:J.length};}));I=J;}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeBoundingSphere();
-    const m=new THREE.Mesh(g,mat);m.name='bordo1679';m.castShadow=true;m.raycast=()=>{};scene.add(m);return I.length/3;};
+    const m=new THREE.Mesh(g,mat);m.name='bordo1679';m.castShadow=true;m.raycast=()=>{};scene.add(m);
+    if(giri){g.setDrawRange(0,pieno);const w=new THREE.Vector3(),fr=new THREE.Frustum(),mp=new THREE.Matrix4(),sf=new THREE.Sphere(new THREE.Vector3(sx*49.9,0.95,0),1.7);
+      m.onBeforeRender=(re,sc,cam)=>{if(_pieno2258()||!cam.isPerspectiveCamera){g.setDrawRange(0,pieno);return;}w.setFromMatrixPosition(cam.matrixWorld);
+        const lon=Math.hypot(w.x-sx*49.9,w.y-1,Math.max(0,Math.abs(w.z)-25))*Math.tan(cam.fov*Math.PI/360)>LONTANO2258,L=giri[lon?1:0];
+        fr.setFromProjectionMatrix(mp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));let p0=-1,p1=-1;for(let i=0;i<L.length;i++){sf.center.z=L[i].z;if(fr.intersectsSphere(sf)){if(p0<0)p0=i;p1=i;}}
+        if(p0<0)g.setDrawRange(0,0);else g.setDrawRange(L[p0].da,L[p1].a-L[p0].da);};
+      m.onAfterRender=()=>g.setDrawRange(0,pieno);/* la mappa delle ombre non passa di qui: vuole tutti */}
+    return pieno/3;};
   let tri=0;const tutti=[];
   for(const sx of [-1,1]){const G=[],verso=sx>0?-Math.PI/2:Math.PI/2;
     for(const sz of [-1,1]){const n=3+((R()*2)|0);let z=6.6+R()*1.2;
       for(let i=0;i<n;i++){G.push({t:'foto',x:49.80+R()*0.10,z:sz*z,yaw:verso+sz*sx*0.30+(R()-0.5)*0.2,b:R()<0.5?-1:1});z+=0.95+R()*1.0;}
       for(const k of [z+1.8+R(),z+9+R()*2])if(k<25)G.push({t:'steward',x:49.92,z:sz*k,yaw:-verso+(R()-0.5)*0.5});}
     tri+=lato(sx,G);for(const e of G)tutti.push([e.t,+(sx*e.x).toFixed(2),+e.z.toFixed(2)]);}
-  SF.dispose();SP.dispose();BX.dispose();
+  SF.dispose();SP.dispose();SM.dispose();BX.dispose();
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_X1679={tri,tutti};}catch(_e){}
 }
 /* [giro 2107 · PO-2334 e giro 2108 · PO-2335 — rossi __CPM_NO_G2107 e __CPM_NO_G2108] LE PANCHINE. Da vicino erano quattro scatole lisce: un pavimento
@@ -1749,7 +1781,12 @@ function buildFolla129(scene,planes,o){
       let cx=0,cy=0,cz=0;for(const k of ids){cx+=L[k].x;cy+=L[k].y;cz+=L[k].z;}cx/=m;cy/=m;cz/=m;let r=0;for(const k of ids){const e=L[k];r=Math.max(r,Math.hypot(e.x-cx,e.y-cy,e.z-cz));}
       geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,cy+1,cz),r+3);
       const im=new THREE.InstancedMesh(geo,mat,m);im.count=m;im.name=nome;im.userData.forma499="3d";im.frustumCulled=true;
-      im.instanceMatrix.array.set(sub(MAT,16,ids,Float32Array));im.instanceMatrix.needsUpdate=true;G.add(im);};
+      im.instanceMatrix.array.set(sub(MAT,16,ids,Float32Array));im.instanceMatrix.needsUpdate=true;G.add(im);
+      const dv=bg.userData.davanti2258;if(dv){/* [giro 2258] */const Q=new Float32Array(m*4),E=im.instanceMatrix.array,tot=geo.index.count,w=new THREE.Vector3(),iv=new THREE.Matrix4();
+        for(let i=0;i<m;i++){const o=i*16,fx=E[o+8],fz=E[o+10],l=Math.hypot(fx,fz)||1;Q[i*4]=E[o+12];Q[i*4+1]=E[o+14];Q[i*4+2]=fx/l;Q[i*4+3]=fz/l;}
+        im.onBeforeRender=(re,sc,cam)=>{let ok=!_pieno2258()&&!!cam.isPerspectiveCamera;if(ok){w.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(iv.copy(im.matrixWorld).invert());
+            for(let i=0;i<m;i++){const o=i*4,dx=w.x-Q[o],dz=w.z-Q[o+1],d=dx*Q[o+2]+dz*Q[o+3];if(d<1||d*d<0.41*(dx*dx+dz*dz)||w.y-E[i*16+13]>1.4*d){ok=false;break;}}}
+          geo.setDrawRange(0,ok?dv:tot);};}};
     let nAcc=0,nSp=0;
     for(const ids of bins){if(!ids.length)continue;mkSub(base,ids,"folla129");nSp++;
       const ia=[];for(const k of ids){const va=iA[k*4];if(va>17.5&&va<26.5)ia.push(k);}if(ia.length){mkSub(baseA,ia,"folla499-acc");nAcc+=ia.length;}}
@@ -2695,7 +2732,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     // struttura posteriore in cemento (chiude la sagoma dello stadio dietro l'anello alto)
     const _bank46=!!opts.bank&&!!_grassM46;/* [giro 46] borgo: terrapieno d'erba al posto della gradinata in cemento */
     const back=new THREE.Mesh(new THREE.BoxGeometry(standW,standH,standD*0.26),_bank46?_grassM46:cM);
-    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;g.add(back);
+    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;back.name='retro2260';g.add(back);
+    /* [giro 2260 · PO-2487 — rosso __CPM_NO_G2260] IL MURO DIETRO NON BUCA PIU' LA GRADINATA. Lo spigolo alto davanti di questo blocco stava sopra il piano dei
+       posti e usciva fra le file come una striscia bianca a denti di sega, lunga quanto la tribuna. Lo spigolo arretra fin dove il piano dei posti e' gia' piu' alto del
+       blocco: stessa sagoma da dietro e di lato, nessun triangolo in piu'. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G2260)){const [a0,b0,a1,b1]=_nt===1?[-standD/2+0.6,3.0,standD*0.40,standH+0.6]:[-standD*0.02,standH*0.68,standD*0.32,standH+1.4];
+      const zf=Math.min(standD*0.47,a0+(a1-a0)*(standH+0.15-b0)/(b1-b0)+0.35)-standD*0.36,P=back.geometry.attributes.position;
+      if(zf>-standD*0.13){for(let i=0;i<P.count;i++)if(P.getY(i)>0&&P.getZ(i)<0)P.setZ(i,zf);back.geometry.computeVertexNormals();}}
     if(_bank46){/* il fianco esterno del terrapieno scende verso la campagna */
       const _bz=standD*0.49,_run=standH*1.7,_L=Math.hypot(_run,standH+0.8);
       const sl=new THREE.Mesh(new THREE.PlaneGeometry(standW,_L),_grassM46);sl.position.set(0,(standH+0.8)/2,_bz+_run/2);
@@ -5578,8 +5621,11 @@ if(typeof window!=='undefined'){window.__CPM_TIMELINE=function(){try{return MATC
    PROVA DEL ROSSO: `__CPM_NOEV` spegne la registrazione → il guardiano deve diventare CIECO, che e' il
    modo in cui una sonda di misura dimostra di leggere davvero cio' che dice di leggere. */
 const MATCH_EV=[]; const MATCH_EV_MAX=400;
-function cpmEv(type,payload){if(typeof window!=='undefined'&&window.__CPM_NOEV)return;try{const e={ev:type,ts:Date.now()};/* [7.717 strumentazione] il TIMESTAMP su ogni voce del registro: il banco dell'accordo copione<->ombra allineava per minuto (5-8 righe confrontabili a partita) — per timestamp il campione decuplica */if(payload)for(const k in payload)e[k]=payload[k];MATCH_EV.push(e);if(MATCH_EV.length>MATCH_EV_MAX)MATCH_EV.shift();}catch(_e){}}
-function cpmEvReset(){try{MATCH_EV.length=0;}catch(_e){}}
+/* [giro 2238 · PO-2465] i minuti dei gol della partita (lato home = noi, away = loro), fuori dall'anello da 400 voci che li perde nelle partite
+   lunghe: li legge il riepilogo delle scelte per dire «gol subito al 54'» invece di «prima del 74'». Si azzera con cpmEvReset. */
+const MATCH_GOL2238=[];
+function cpmEv(type,payload){if(type==='goal'&&payload)try{MATCH_GOL2238.push({min:payload.min|0,side:payload.side});}catch(_e){}if(typeof window!=='undefined'&&window.__CPM_NOEV)return;try{const e={ev:type,ts:Date.now()};/* [7.717 strumentazione] il TIMESTAMP su ogni voce del registro: il banco dell'accordo copione<->ombra allineava per minuto (5-8 righe confrontabili a partita) — per timestamp il campione decuplica */if(payload)for(const k in payload)e[k]=payload[k];MATCH_EV.push(e);if(MATCH_EV.length>MATCH_EV_MAX)MATCH_EV.shift();}catch(_e){}}
+function cpmEvReset(){try{MATCH_EV.length=0;MATCH_GOL2238.length=0;}catch(_e){}}
 if(typeof window!=='undefined'){window.__CPM_EV=function(){try{return MATCH_EV.slice();}catch(_e){return[];}};window.__CPM_EV_RESET=cpmEvReset;}
 /* [7.471.0 codice 007] TIMBRO CONDIVISO DELLO STACCO NERO. `setCutFx` e' uno stato di LiveMatch e il
    renderer non lo vede; ma per sapere se un teletrasporto di camera e' MASCHERATO bisogna sapere se un

@@ -808,6 +808,21 @@ function resolveSetPieceShot(kind,choice,ctx){
   const dirs=["tl","tc","tr","bl","bc","br"];const gkDir=dirs[Math.floor(rr(6)*6)%6];
   const pGoalEV=+(((1-pErr)*(1-(isPen||choice.chip?choice._svEV:clamp(choice._svEV*1.35+0.10,0.10,0.80))))).toFixed(3);
   return{outKind,ok:outKind==="goal",chipStay,skill:+sk.toFixed(3),gk,pressure:+pr.toFixed(3),pGoalEV,pErr:+pErr.toFixed(3),gkDir};}/* [7.999.3] pErr esposto: il motore decide il gol e poi, se sbaglia, fra errore di mira e parata nella stessa proporzione */
+/* [giro 2035 PO-2262 «rigori dell'eroe: la direzione della parata e' a caso», rosso __CPM_NO_G2035, guardiano rigore-verso-2035]
+   DOVE VA IL PIAZZATO DELL'EROE, una volta sola: lo leggono il pallone in 3D (e il portiere, che segue il pallone), la frase e il riquadro.
+   Prima la frase sorteggiava una delle sei direzioni senza guardare ne' il tiro scelto ne' il pallone («Tiro angolato, rasoterra» → «vola alto
+   centro»). Verso visto da chi calcia: l = sinistra (z negativa in scena), r = destra. Prima lettera t alto, b basso. Solo aspetto: l'esito e' gia' deciso. */
+function versoPiazzato2035(id,outKind,seed,y){
+  const n=k=>{let z=((seed>>>0)+Math.imul(k,0x6D2B79F5))>>>0;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return((z^(z>>>14))>>>0)/4294967296;};
+  const lato=n(1)<0.5?"l":"r";
+  if(id==="pen_precise"||id==="fk_under")return"b"+lato;
+  if(id==="pen_top"||id==="fk_curl")return"t"+lato;
+  if(id==="fk_soft")return"t"+((y!=null?y:50)<50?"r":"l");/* secondo palo = quello lontano da dove si batte */
+  if(id==="pen_power"||id==="fk_power"||id==="fk_far"){const c=n(2);
+    if(outKind==="saved"&&c<0.55)return c<0.35?"tc":"bc";/* la botta parata e' spesso centrale; quella che entra no */
+    return(n(3)<0.6?"t":"b")+lato;}
+  return null;}/* cucchiaio: centrale, lo decide la scena */
+const VERSO_TX2035={tl:"in alto a sinistra",tr:"in alto a destra",bl:"in basso a sinistra",br:"in basso a destra"};
 function pickSetPieceChoiceAI(kind,attrs,ctx,seed){
   const list=setPieceChoices(kind,attrs);const s=(seed>>>0)||1;let best=list[0],bv=-1;
   for(let i=0;i<list.length;i++){const c=list[i];

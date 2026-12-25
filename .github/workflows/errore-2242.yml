@@ -1,0 +1,36 @@
+name: Errore in partita 2242 (temporaneo)
+on:
+  push:
+    branches: ['claude/project-thread-e7n5wx']
+    paths: ['.github/workflows/errore-2242.yml']
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { nome: v698, sha: 5da2668dcb83da699092206ec2d1201714470140 }
+          - { nome: v701, sha: 873a850b9d144888dea7c3f3e611e9ade00cd90e }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          cp tests/visual/errore-2242.mjs /tmp/
+          git checkout -q ${{ matrix.sha }}
+          cp /tmp/errore-2242.mjs tests/visual/
+      - uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - working-directory: tests/visual
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          export CPM_CHROME=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          GIRI=10 node errore-2242.mjs
