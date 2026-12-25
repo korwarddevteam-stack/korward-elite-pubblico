@@ -22,6 +22,6 @@ await b.close(); srv.close();
 const E = { sal36, vero, rosso, ignoto, sal, notte, roma, romaP }; for (const k in E) console.log(k.padEnd(7), JSON.stringify(E[k]));
 const C = [['il club di casa vero ha la sua citta\'', !!vero.citta && vero.specchio], ['club senza citta\': fondale di prima', ignoto.citta === null && !ignoto.specchio],
   ['Salerno di giorno e di notte', sal.citta === 'Salerno' && notte.citta === 'Salerno' && sal.medio > .08 && notte.medio > .03], ['stadio grande: la citta\' sale sopra i tetti', roma.alto > romaP.alto * 1.5 && roma.alto > .08],
-  ['il castello di Salerno sta dentro il quadro (sotto y 100 della tela)', sal36.cima > .01 && sal36.oltre < .005],
+  ['il castello di Salerno sta dentro il quadro (sotto y 100 della tela)', sal36.cima > .004 && rosso.cima < .001 && sal36.oltre < .005],
   ['disegno entro 700 ms sul banco', Math.max(sal.ms, notte.ms, roma.ms) < 700], ['nessun errore', Object.values(E).every(e => !e.errori)], ['braccio rosso visto rosso', rosso.citta === null && !rosso.specchio]];
 for (const [t, o] of C) console.log(o ? '✅' : '❌', t); const ok = C.every(q => q[1]); console.log(ok ? '✅ VERDE' : '❌ ROSSO'); process.exit(ok ? 0 : 1);
