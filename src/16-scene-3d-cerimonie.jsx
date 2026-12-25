@@ -2839,6 +2839,10 @@ function _passa2503(M,c,az,py,cop,barba){const G=G2503,S=TESTE470,h=py-S.EY-G.H0
 /* [giro 2504 · PO-2731] LA FRONTE PULITA. In alto e di lato la fronte del ritratto portava lo sfondo grigio di studio (un arco chiaro, evidente sulle pelli scure) e trattini di
    capelli isolati. 1) Il passaggio di tono del 2503 sale fino all'attaccatura; 2) sopra le sopracciglia il ritratto lascia fra 24 e 38 gradi, e dovunque verso il bordo sia grigio
    rispetto alla pelle; 3) nei rasati le isole di capelli staccate dal resto spariscono tutte (il 2361 ne lasciava di piccole). Rosso window.__CPM_NO_G2504. */
+/* [giro 2738 · PO-2965 «migliora tutti i dettagli 3D»] LA PELLE CHE TRASPARIVA IN MEZZO AI CAPELLI. Dove la chioma e' piena il colore dei capelli copriva la pelle solo al
+   90-100 %, secondo un rumore da 4 mm: i texel sotto il 100 % lasciavano passare la pelle chiara in linee chiuse, e sopra la testa si vedeva una rete di macchie, uguale su
+   ogni figurina (sui neri +50 % di luce). Ora il rumore resta solo sul bordo (copertura sotto 0,9), dove fa i capelli radi. Rosso window.__CPM_NO_G2738. */
+function _g2738(){const M=_VM496;if(M&&M.g2738!==undefined)return M.g2738;const r=!(typeof window!=='undefined'&&window.__CPM_NO_G2738);if(M)M.g2738=r;return r;}
 function _g2504(){const M=_VM496;if(M&&M.g2504!==undefined)return M.g2504;let r=false;try{r=_g2503()&&_g2309()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2504);}catch(_e){}if(M)M.g2504=r;return r;}
 function _cede2504(c,m0,m1,m2,az,fr,py,cop){const h=py-TESTE470.EY;if(h<0.026||cop>=0.4)return 1;const L=c[0]*0.3+c[1]*0.59+c[2]*0.11,Lm=Math.max(1,m0*0.3+m1*0.59+m2*0.11),g=1-(c[0]/Math.max(1,L)-1)/Math.max(0.05,m0/Lm-1);
   return 1-Math.max(_ss470(24,38,az)*_ss470(0.030,0.042,h),_ss470(0.12,0.40,g)*_ss470(0.93,0.78,fr)*_ss470(0.026,0.036,h))*(1-_ss470(0.05,0.4,cop));}
@@ -3586,6 +3590,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
      arriva fino alla basetta e prende la grana del pelo. */
   const v488c=R.lim&&_v488(),v493g=R.lim&&_v493(),gm493=[];
   /* [giro 493] solo banco: window.__CPM_X493 spegne uno strato per l'attribuzione delle chiazze (S cucitura dei lati · C cucitura del mento · B barba · R ritratto · G accordo della luce sotto la bocca) */
+  const v2738=_g2738();
   const X493=(typeof window!=='undefined'&&typeof window.__CPM_X493==='string')?window.__CPM_X493:'';
   const grana=M.V[3],v568N=_v568('N'),K568=_k568(),K502=_k502(M),K507f=K502&&_v507()&&!_x507('F')?_k507():null;
   /* [giro 488] il volto non si porta piu' alla carnagione del catalogo sui bordi (era la toppa arancione su mandibola e mento dei volti
@@ -3696,7 +3701,7 @@ function* _cuoci470g(M,pelleHex){const Y502=_v502()?255:1023;/* [giro 502] cessi
         if(R.k4&&R.k4.pepe&&grana<0.9){/* fili di pepe: striature sottili lungo il verso dei capelli (due scale), nella quota misurata sul ritratto; il sale si schiarisce di quanto serve a tenere la luce media */
           const P4=R.k4.pepe,r=Math.hypot(dx,py-S.CY,dz)||1,fl=_flusso474(dx/r,(py-S.CY)/r,dz/r),nf=_n470(fl[0]*260,fl[1]*2.6,3.3)*0.55+_n470(fl[0]*520+5.1,fl[1]*4.4,8.7)*0.45,fq=Math.min(0.5,P4.f*1.15),sg=0.5+(0.5-fq)*0.55,k=0.72*_ss470(sg-0.07,sg+0.07,nf),ls=0.94+0.12*lum;
           const comp=1+0.5*fq*(1-(P4.c[0]+P4.c[1]+P4.c[2])/Math.max(1,ca[0]+ca[1]+ca[2]));h0=(ca[0]*lum*comp)*(1-k)+P4.c[0]*ls*k;h1=(ca[1]*lum*comp)*(1-k)+P4.c[1]*ls*k;h2=(ca[2]*lum*comp)*(1-k)+P4.c[2]*ls*k;}
-        const ka=Math.min(1,c*(0.90+0.20*_n470(px*260,py*260,pz*260)));m0=m0*(1-ka)+h0*ka;m1=m1*(1-ka)+h1*ka;m2=m2*(1-ka)+h2*ka;}}
+        const ka=Math.min(1,c*(0.90+0.20*_n470(px*260,py*260,pz*260)+(v2738?0.10*_ss470(0.55,0.9,c):0)));m0=m0*(1-ka)+h0*ka;m1=m1*(1-ka)+h1*ka;m2=m2*(1-ka)+h2*ka;}}
     let w=X493.indexOf('R')>=0?0:wfr[i];if(c685&&w>0){const f6=1-_ss470(K6.x4,K6.x5,Math.abs(dx));if(f6>0)w*=1-f6*(1-_ss470(y685-K6.f0,y685+K6.f1,py));}/* [giro 685] sotto il fondo del pizzetto il ritratto (collo chiaro) cede al colore del fondo */
     if(w>0.003){R.col(dati[i*2],dati[i*2+1],tmp);
       if(acc&&!(X493.indexOf('G')>=0&&py<S.MY-0.008)){const hz=Math.hypot(dx,dz)||1,r3=Math.hypot(dx,py-S.CY,dz)||1,eA=_ss470(0.94,0.72,dz/hz),eB=1-_ss470(S.MENTO+0.004,S.MENTO+0.035,py),eT=(1-_ss470(0.60,0.92,dz/r3))*_ss470(0.15,0.45,(py-S.CY)/r3);
@@ -3909,6 +3914,7 @@ function _chioma470(geo,M,kf){const S=TESTE470,T=THREE,n=geo.attributes.position
   for(let i=0;i<n;i++){const l=Math.hypot(nor[i*3],nor[i*3+1],nor[i*3+2])||1;nor[i*3]/=l;nor[i*3+1]/=l;nor[i*3+2]/=l;}
   if(_g596())_naso596(pos,nor,n);/* [giro 596] ali del naso: normali piegate verso il raggio della testa (vedi _naso596) */
   if(_g604())_orbite604(pos,nor,n);/* [giro 604] orbite e piega sotto le sopracciglia: stessa piega, facce rivolte in basso (vedi _orbite604) */
+  if(_g2737())_fronte2737(pos,nor,n);/* [giro 2737] fronte senza piega a mezzaluna (vedi _fronte2737) */
   if(_g627())_guance627(pos,nor,n);/* [giro 627] guance lontane dal sole: normali piegate verso il raggio della testa (vedi _guance627) */
   g.setAttribute('normal',new T.BufferAttribute(nor,3));
   if(_g1047()){const n47=new Float32Array(nor);_volto1047(pos,n47,n);g.setAttribute('n1047',new T.BufferAttribute(n47,3));}/* [giro 1047] seconda normale del viso, piegata in avanti: la usa lo shader solo col sole basso (vedi _volto1047) */if(_g1056())g.setAttribute('o1056',new T.BufferAttribute(_ombra1056(pos,nor,n),1));/* [giro 1056] ombra morbida sotto il mento (vedi _ombra1056) */if(geo.boundingSphere)g.boundingSphere=geo.boundingSphere.clone();else g.computeBoundingSphere();g.boundingSphere.radius+=0.06;g.userData.mosso470=mosso;return g;}
@@ -3945,6 +3951,17 @@ function _orbite604(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.75;for(let i=0;i<n
    pannello spento → la macchia cresce (63-84 %); normali piegate verso il raggio ORIZZONTALE dall'asse della testa all'80 % → 0-6 %.
    Il ritratto cotto ha GIA' l'ombreggiatura dipinta della guancia. Qui, nella zona guance (|x| 0,03-0,095 dall'asse, y 1,52-1,65,
    davanti, bordi sfumati) la normale si piega verso quel raggio come per naso e orbite; la forma resta. Rosso window.__CPM_NO_G627. */
+/* [giro 2737 · PO-2964 «migliora tutti i dettagli 3D»] LA PIEGA A MEZZALUNA SULLA FRONTE. Sulla testa del pacchetto, 5 cm sopra gli occhi, la fronte
+   ha un gradino: salendo si inclina all'indietro (normale y 0,24 → 0,42 a y 1,680), poi torna quasi verticale (0,08 a y 1,692) e riparte (0,3 a
+   y 1,702). Con la luce dall'alto (spot, scuola calcio, testa china) ne usciva una mezzaluna chiara e scura in mezzo alla fronte, uguale su TUTTI i
+   volti e ferma togliendo trama della pelle e ombre: e' la normale. Qui, sulla sola fronte (bordi sfumati), l'inclinazione della normale cresce
+   regolare dalle sopracciglia all'attaccatura e il verso di lato si avvicina al raggio dall'asse della testa; posizioni e volto dipinto restano. */
+function _g2737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2737);}
+function _fronte2737(pos,nor,n){const S=TESTE470,ss=_ss470;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<0.03||y<1.664||y>1.724||ax>0.066)continue;
+  const k=(1-ss(0.048,0.066,ax))*ss(1.664,1.674,y)*(1-ss(1.708,1.724,y))*ss(0.03,0.05,z);if(k<=0)continue;
+  const b0=nor[i*3+1],t=0.24+0.13*Math.min(1,Math.max(0,(y-1.666)/0.044)),b=b0+(t-b0)*k;
+  const dz=z-S.CZ,l=Math.hypot(x,dz)||1,h=Math.hypot(nor[i*3],nor[i*3+2])||1,q=0.6*k;
+  let a=nor[i*3]/h*(1-q)+x/l*q,c=nor[i*3+2]/h*(1-q)+dz/l*q;const m=Math.hypot(a,c)||1,o=Math.sqrt(Math.max(0,1-b*b));nor[i*3]=a/m*o;nor[i*3+1]=b;nor[i*3+2]=c/m*o;}}
 function _g627(){return !(typeof window!=='undefined'&&window.__CPM_NO_G627);}
 function _guance627(pos,nor,n){const S=TESTE470,ss=_ss470,K=0.8;for(let i=0;i<n;i++){const x=pos[i*3]-S.CX,y=pos[i*3+1],z=pos[i*3+2],ax=Math.abs(x);if(z<0||y<1.52||y>1.65||ax<0.03||ax>0.095)continue;
   const k=K*ss(0.03,0.042,ax)*(1-ss(0.085,0.095,ax))*ss(1.52,1.535,y)*(1-ss(1.635,1.65,y))*ss(0,0.015,z);if(k<=0)continue;
@@ -4397,8 +4414,8 @@ function _apri502(poi){const D=_DB502;if(D.stato===2){poi(D.db);return;}if(D.sta
     rq.onsuccess=()=>chiudi(rq.result);rq.onerror=()=>chiudi(null);rq.onblocked=()=>chiudi(null);}catch(_e){chiudi(null);}}
 function _h502(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return (h>>>0).toString(36);}
 /* la firma: il testo delle funzioni che fanno la testa (cambiato il codice, cambia la chiave) + gli interruttori del banco */
-function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2504,_cede2504,_isole2504,_g2503,_lati2503,_cede2503,_tono2503,_passa2503,_g2186,_tondo2186,_liscio2186,_fermi2186,_gira2186,_cuoio2186,_spezza2186,_g2158,_tempia2158,_g2159,_pulisci2159,_g2160,_mandibola2160,_g2161,_orlo2161,_g2112,_cima2112,_ricrescita2112,_g2309,_g2310,_g2311,_g2312,_g2358,_curva2358,_vero2358,_dove2358,_porta2358,_g2359,_basetta2359,_g2360,_att2360,_g2362,_conche2362,_alza2362,_g2361,_macchie2361,_toglie2361,_fascia2361,_isola2361,_arco2311,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
-  const fl=[_g2504(),_g2503(),_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158(),_g2159(),_g2160(),_g2161(),_g2186(),_g2309(),_g2310(),_g2311(),_g2312(),_g2358(),_g2359(),_g2360(),_g2361(),_g2362()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
+function _firma502(){const D=_DB502;if(D.firma)return D.firma;let t='';try{[_g2738,_g2504,_cede2504,_isole2504,_g2503,_lati2503,_cede2503,_tono2503,_passa2503,_g2186,_tondo2186,_liscio2186,_fermi2186,_gira2186,_cuoio2186,_spezza2186,_g2158,_tempia2158,_g2159,_pulisci2159,_g2160,_mandibola2160,_g2161,_orlo2161,_g2112,_cima2112,_ricrescita2112,_g2309,_g2310,_g2311,_g2312,_g2358,_curva2358,_vero2358,_dove2358,_porta2358,_g2359,_basetta2359,_g2360,_att2360,_g2362,_conche2362,_alza2362,_g2361,_macchie2361,_toglie2361,_fascia2361,_isola2361,_arco2311,_leggi470,_capelli474g,_grana502,_k502,_modello470,_cuoci470g,_pos502x,_neutro474,_forma491,_atlante470,_zona470,_zona474,_ciocche474,_flusso474,_fili474,_n470,_salda470,_tex502,_naso507,_att507,_k507,_lati507,_k667].forEach(f=>{t+=String(f);});}catch(_e){t+='?';}
+  const fl=[_g2738(),_g2504(),_g2503(),_v474(),_v478(),_v488(),_v491(),_v493(),_v496(),_v496x('C'),_v496x('R'),typeof _v502c==='function'?_v502c():'-',_v507(),_v589(),_v597(),_v624(),_v667(),_v685(),_v2089(),_g2111(),_g2112(),_g2158(),_g2159(),_g2160(),_g2161(),_g2186(),_g2309(),_g2310(),_g2311(),_g2312(),_g2358(),_g2359(),_g2360(),_g2361(),_g2362()/* [giro 2112] anche questi: due bracci nello stesso profilo si passavano le teste dal disco */].map(x=>x?1:0).join('');let x='';try{x=String(window.__CPM_X496||'')+'|'+String(window.__CPM_X493||'')+'|'+String(window.__CPM_X507||'')+'|'+JSON.stringify(window.__CPM_K507||null);}catch(_e){}
   D.firma=_h502(t)+'.'+t.length.toString(36)+'.'+fl+'.'+_h502(x);return D.firma;}
 function _chiave502(n,riga,pelle){const S=TESTE470,k=n+'';let ex='';try{ex=JSON.stringify([riga,S.volti&&S.volti[k],S.visi&&S.visi[k],S.visi493&&S.visi493[k]]);}catch(_e){}return k+'|'+_firma502()+'|'+(pelle||'')+'|'+_h502(ex);}
 async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=new Uint8Array(tot);let o=0;for(const a of parti){u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength;}

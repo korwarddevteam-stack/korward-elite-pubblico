@@ -25,17 +25,19 @@ async function braccio(flag) {
   await page.close().catch(() => {}); if (process.env.CPM_DUMP1593) fs.writeFileSync(process.env.CPM_DUMP1593 + (flag || 'verde') + '.json', JSON.stringify({ c0, R }));
   const L = R[R.length - 1], bb = L.b; let wi = -1, wd = 1e9;
   L.P.forEach((p, i) => { if (p[2]) { const d = Math.hypot(p[0] - bb.x, p[1] - bb.y); if (d < wd) { wd = d; wi = i; } } });
-  let land = null, take = null, fermo = 0, run = 0;
+  let land = null, take = null, fermo = 0, run = 0, vicino = null;
   for (let j = 1; j < R.length; j++) { const o = R[j], a = R[j - 1], t = o.t - c0, dt = o.t - a.t; if (t < 0.9 || dt <= 0) continue;
     const mv = Math.hypot(o.b.x - a.b.x, (o.b.y - a.b.y) * 0.68), w = o.P[wi], w0 = a.P[wi];
     const dd = Math.hypot(w[0] - o.b.x, (w[1] - o.b.y) * 0.68), vw = Math.hypot(w[0] - w0[0], (w[1] - w0[1]) * 0.68) / dt;
+    if (t > 4) vicino = Math.min(vicino ?? 9, dd);
     if (land == null && mv < 0.02 && dd > 0.9) land = t;
     if (land != null && take == null) { if (mv > 0.02 && dd < 0.9) take = t; else { run = vw < 0.5 ? run + dt : 0; fermo = Math.max(fermo, run); } } }
-  const r = { atterra: land == null ? null : +land.toFixed(2), presa: take == null ? null : +take.toFixed(2), nessuno: land != null && take != null ? +(take - land).toFixed(2) : null, fermo: +fermo.toFixed(2), campioni: R.length };
+  const r = { atterra: land == null ? null : +land.toFixed(2), presa: take == null ? null : +take.toFixed(2), nessuno: land != null && take != null ? +(take - land).toFixed(2) : null, fermo: +fermo.toFixed(2), vicino: vicino == null ? null : +vicino.toFixed(2), campioni: R.length };
   console.log(`  ${flag || 'verde'}: ${JSON.stringify(r)}`); return r;
 }
 const V = await braccio(''), Rr = await braccio('__CPM_NO_G1593,__CPM_NO_G2145');/* [giro 2145] il portatore che corre col pallone sul contrasto perso accorcia anche la presa: il rosso spegne entrambi */
 await b.close(); srv.close();
-const okV = V.nessuno != null && V.nessuno <= 0.8 && V.fermo <= 0.2, okR = Rr.atterra != null && Rr.fermo >= 0.4;/* [giro 2145] col rosso doppio il vincitore resta fermo e non prende mai il pallone (presa null): e' il difetto al massimo */
+/* [giro 2709] il pallone non si ferma piu': rotola finche' il vincitore lo riprende. Allora vale: mai fermo e alla fine e' suo (entro 1,2 u) */
+const okV = V.fermo <= 0.2 && (V.nessuno != null ? V.nessuno <= 0.8 : V.atterra == null && V.vicino != null && V.vicino <= 1.2), okR = Rr.atterra != null && Rr.fermo >= 0.4;/* [giro 2145] col rosso doppio il vincitore resta fermo e non prende mai il pallone (presa null): e' il difetto al massimo */
 console.log(okV && okR ? 'DUELLO-PERSO-1593 VERDE' : `DUELLO-PERSO-1593 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);

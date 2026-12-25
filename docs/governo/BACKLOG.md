@@ -1014,6 +1014,19 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2948 | 25/12 | giro 2721: tiro del compagno parato dopo il cross nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
 | PO-2956 | 25/12 | giro 2729: settimana corta | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
 | PO-2959 | 25/12 | giro 2732: LED dello stadio appoggiato al tetto | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
+| PO-2949 | 25/12 | giro 2722: la camera segue subito l'eroe saltato dall'avversario | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
+| PO-2964 | 25/12 | giro 2737: fronte liscia sotto la luce dall alto | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
+| PO-2905 | 25/12 | giro 2678: finito il fiato la festa dell'eroe continua verso il pubblico | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
+| PO-2972 | 25/12 | giro 2745: nomi dei club francesi cambiati per il copyright ma riconoscibili (aggettivo della città) | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
+| PO-2770 | 25/12 | giro 2543: tiro del compagno a velocita costante | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2935 | 25/12 | giro 2708: cross sulla testa senza scatto finale | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2936 | 25/12 | giro 2709: pallone che rotola quando ti saltano | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2937 | 25/12 | giro 2710: compagno porta il pallone e crossa per il terzo uomo | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2938 | 25/12 | giro 2711: gol di testa in area | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2945 | 25/12 | giro 2718: barra Vivi la settimana non copre Non ora | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2950 | 25/12 | giro 2723: camera sulla fascia senza retro dei cartelloni | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2965 | 25/12 | giro 2738: capelli a ciocche visti dall alto | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2709 | 25/12 | giro 2482: la partita finita non resta più in memoria (3ª partita 776-816 → 399-426 MB) | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
