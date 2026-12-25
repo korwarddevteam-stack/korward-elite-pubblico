@@ -88229,7 +88229,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 2593 · PO-2820] la regia: le scene viste in partita entrano nel salvataggio all'uscita; quelle rimandate escono alla prima settimana libera, oltre le 6 settimane si lasciano perdere */
   useEffect(()=>{if(screen==="match"||!_g2593()||!NOTE2593.length)return;const L=NOTE2593.splice(0);setPlayer(p=>{let q=p;for(const [id,vr] of L)q={...q,regia2593:segna2593(q,id,vr)};return q;});},[screen]);// eslint-disable-line
   useEffect(()=>{try{const q=(player.regia2593&&player.regia2593.q)||[];if(!q.length||!_g2593()||screen==="match"||screen==="seasonEnd")return;const a=absW154(player),vive=q.filter(x=>x&&a-x.a<=6&&a>=x.a);
-    if(vive.length!==q.length){setPlayer(p=>({...p,regia2593:{...(p.regia2593||{}),q:vive}}));return;}if(a>vive[0].a)apriScena2569(vive[0].fam,vive[0].k,vive[0].dati);}catch(_e){}},[player.week,player.season,screen,player.regia2593]);// eslint-disable-line
+    if(vive.length!==q.length){setPlayer(p=>({...p,regia2593:{...(p.regia2593||{}),q:vive}}));return;}
+    if(_g2596()&&((player.week||1)>=37||(player.week||1)<=2))return;/* [giro 2596] MISURATO: una scena rimasta in coda da settimana 38 si apriva alla 1, addosso al gala' e all'apertura della stagione (3 stagioni su 5 col club piccolo) */
+    if(a>vive[0].a)apriScena2569(vive[0].fam,vive[0].k,vive[0].dati);}catch(_e){}},[player.week,player.season,screen,player.regia2593]);// eslint-disable-line
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
   /* [giro 2521 · PO-2748] IL BILANCIO NON ASPETTA FINESTRE CHE NON SI VEDONO. Misurato (salvataggio pro nato sulla 7.999.690, settimana 40,
      anche sulla 710): la stagione si chiude con l'intervista della settimana ancora aperta; sul bilancio l'intervista non e' disegnata, quindi

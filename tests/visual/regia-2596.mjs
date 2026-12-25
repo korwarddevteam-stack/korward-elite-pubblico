@@ -3,16 +3,17 @@
    A gli autografi hanno chiesto il posto e nei loro 400 ms parte l'infermeria: si vede una scena sola, e gli autografi restano da vedere.
    B la serata di presentazione si scrive nel registro come obbligata: allontana le scene di colore, non conta nell'affollamento.
    C una finestra rara o «prima volta» non porta l'etichetta sopra il testo.
-   Rosso: CPM_ROSSO=1 (window.__CPM_NO_G2596) deve trovare A e B. */
+   D una scena rimasta in coda non si apre nelle settimane del gala' e dell'apertura: aspetta la terza.
+   Rosso: CPM_ROSSO=1 (window.__CPM_NO_G2596) deve trovare A, B e D. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1', guai = [], ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
 const srv = await startServer(), b = await launchBrowser(), err = [];
 const base = { name: 'Dino Prova', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 12, weekLived: false, age: 22, ovr: 72, tutorialDone: true, position: 'ATT', club: { id: 'sal', n: 'FC Salernum', a: 'SAL', p: 45, c: '#7a1f1f', c2: '#fff', nat: '🇮🇹', lg: 'Lega B' },
   stats: Object.fromEntries(['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].map(k => [k, 72])), form: 65, morale: 62, fatigue: 10, coachTrust: 62, popularity: 45, matchHistory: [], log: [],
   contract: { duration: 5, wage: 9000, expiresAtSeason: 8 }, estateSeason955: 3, campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3, autografi883: 3 };
-const carriera = async (x) => { const p = await (await b.newContext({ viewport: { width: 384, height: 758 } })).newPage(); await installCdnRoutes(p); p.on('pageerror', e => err.push(e.message.slice(0, 160)));
+const carriera = async (x, prima) => { const p = await (await b.newContext({ viewport: { width: 384, height: 758 } })).newPage(); await installCdnRoutes(p); p.on('pageerror', e => err.push(e.message.slice(0, 160)));
   await p.addInitScript(([d, r]) => { window.__CPM_AUTOGRAFI883 = 1; window.__CPM_INFERMERIA1018 = 1; window.__CPM_NO_G912 = 1; if (r) window.__CPM_NO_G2596 = 1; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: d })); }, [{ ...base, ...x }, ROSSO]);
-  await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await p.getByText('CONTINUA', { exact: false }).first().click({ timeout: 90000 }); await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); return p; };
+  await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); if (prima) { await p.waitForFunction(() => !!window.__CPM_P2593, null, { timeout: 90000 }); await p.evaluate(prima); } await p.getByText('CONTINUA', { exact: false }).first().click({ timeout: 90000 }); await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); return p; };
 let p = await carriera({ autografi883: 2, injured: true, injuryWeeks: 5, originalInjuryWeeks: 5, injuryType: 'stiramento', injurySeverity: 'medio', returnPenaltyWeeks: 0 });
 const a = await p.evaluate(async () => { const C = () => window.__CPM_CAREER, dorme = (ms) => new Promise(r => setTimeout(r, ms)); const t0 = Date.now(); C().resolveOpening(); C().dismiss(); C().goTab('dashboard');
   while (C().snapshot().autografi883 === 2 && Date.now() - t0 < 30000) await dorme(10); const partiti = C().snapshot().autografi883; const passo = String(C().step()); const viste = new Set(); let insieme = 0, tp = Date.now(); const t1 = Date.now();
@@ -24,6 +25,9 @@ const r = await p.evaluate(() => { const q = window.__CPM_CAREER.snapshot(), R =
 ok(r.n === 1 && r.r === 0, 'la presentazione sta nel registro, una volta, come obbligata: ' + JSON.stringify(r)); ok(!r.dopo && r.poi, 'una scena di colore aspetta tre settimane'); await p.context().close();
 p = await carriera({}); await p.evaluate(() => { const C = window.__CPM_CAREER; C.resolveOpening(); C.dismiss(); C.goTab('dashboard'); }); await sleep(400); const et = await p.evaluate(async () => { const o = []; for (const id of ['wi_raro_ospedale', 'wi_prima_gol']) { const x = window.__CPM_CAREER.apriImpulso(id); await new Promise(r => setTimeout(r, 500)); o.push([id, String(x).slice(0, 40), /Un momento raro|Una prima volta/i.test(document.body.innerText), /Impulso/i.test(document.body.innerText)]); } return o; });
 ok(et.every(x => !x[2] && x[3]), 'niente etichetta sopra il testo: ' + JSON.stringify(et)); await p.context().close();
+for (const [w, atteso] of [[1, false], [4, true]]) { p = await carriera({ week: w, regia2593: { q: [{ fam: 'banco', k: 'd', dati: { x: 7 }, a: 2 * 38 + w - 1 }] } }, () => { const V = eval('Velo2569'); eval('registraScene2569')('banco', ({ onFine }) => React.createElement(V, { titolo: 'Rimandata', durata: 60000, onFine }), { d: { rimanda: true } }); window.__CPM_SCENE2569 = 1; });
+  await p.evaluate(() => { const C = window.__CPM_CAREER; C.resolveOpening(); C.dismiss(); C.goTab('dashboard'); });
+  const si = await p.waitForSelector('[data-cpm="scelta2569"]', { timeout: atteso ? 30000 : 6000 }).then(() => true, () => false); ok(si === atteso, `scena rimasta in coda, settimana ${w}: ${si ? 'si apre' : 'aspetta'}`); await p.context().close(); }
 ok(!err.length, 'nessun errore in pagina ' + (err[0] || '')); await b.close(); srv.close();
-if (ROSSO) { const s = guai.length >= 3 && guai.some(g => /scena sola/.test(g)) && guai.some(g => /registro/.test(g)); console.log(s ? `VERDE braccio rosso regia-2596: ${guai.length} guai trovati` : 'ROSSO braccio rosso regia-2596: non separa'); process.exit(s ? 0 : 1); }
+if (ROSSO) { const s = guai.length >= 3 && guai.some(g => /scena sola/.test(g)) && guai.some(g => /registro/.test(g)) && guai.some(g => /settimana 1:/.test(g)); console.log(s ? `VERDE braccio rosso regia-2596: ${guai.length} guai trovati` : 'ROSSO braccio rosso regia-2596: non separa'); process.exit(s ? 0 : 1); }
 console.log(guai.length ? `ROSSO regia-2596 (${guai.length}): ${guai[0]}` : 'VERDE regia-2596'); process.exit(guai.length ? 1 : 0);
