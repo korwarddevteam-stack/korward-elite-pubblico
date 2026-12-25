@@ -6597,7 +6597,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         PER TIPOLOGIA: con la copertura il pannello si posa sul TETTO (bordo basso 0,5 sopra il colmo), senza copertura su due montanti che
         salgono da dietro la gradinata (bordo basso 2,4 sopra il bordo alto). La larghezza va col livello dell'impianto (provincia/borgo
         12 · medi 13 · grandi 14 · arene 15; rapporto del pannello invariato, 7,7/17): lassu' c'e' cielo, non coreografia. */
-     let _rotY458=-Math.PI/2,_bX458=55,_bZ458=0,_pil458=null;
+     let _rotY458=-Math.PI/2,_bX458=55,_bZ458=0,_pil458=null,_pan2296=null;
      const _cg458=(_sc455&&_sc455.curve)||null;
      if(_cg458&&_cg458.sud&&!_fissa455&&!(typeof window!=="undefined"&&window.__CPM_NO_G458)){try{
        const _sd=_cg458.sud,_tetto=_sd.roofTop!=null;
@@ -6612,7 +6612,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        /* col tetto sul FILO ANTERIORE della copertura: piu' indietro la falda lo nasconde (misurato: tedesco 100% del pannello coperto
           dal tetto con il pannello sulla verticale del bordo alto) */
        _bX458=_tetto?(_roofX<1e8?_roofX+0.4:(_sd.roofFrontX!=null?_sd.roofFrontX+0.4:_sd.topX)):_sd.topX;_bY=_base+_bH/2;
-       _pil458={x:_bX458,base:+_base.toFixed(2),maxY:isFinite(_maxY)?+_maxY.toFixed(2):null,roofX:_roofX<1e8?+_roofX.toFixed(2):null,tetto:_tetto,top:_sd.top,roofTop:_sd.roofTop,topX:_sd.topX};
+       /* [giro 2296 PO-2523] ferro di cavallo: dietro il terrapieno c'e' gia' un pannello su tralicci e se ne vedevano due sovrapposti: il tabellino si monta al centro di quello */
+       if(!(typeof window!=="undefined"&&window.__CPM_NO_G2296))scene.traverse(o=>{if(o.isMesh&&o.userData.s1239==="tabellone")_pan2296=o;});
+       if(_pan2296){_bX458=_pan2296.position.x-1.35;_bY=_pan2296.position.y;}
+       _pil458={x:_bX458,base:+(_pan2296?_bY-_bH/2:_base).toFixed(2),maxY:isFinite(_maxY)?+_maxY.toFixed(2):null,roofX:_roofX<1e8?+_roofX.toFixed(2):null,tetto:_tetto,top:_sd.top,roofTop:_sd.roofTop,topX:_sd.topX};
      }catch(_e458){_bX458=55;_pil458=null;}}
      try{if(typeof window!=="undefined"&&_pil458&&window.__CPM_JUMBO455){const J=window.__CPM_JUMBO455;J.prima458={y:J.y,h:J.h,w:J.w,x:J.x};J.y=+_bY.toFixed(2);J.h=+_bH.toFixed(2);J.w=+_bW.toFixed(2);J.x=+_bX458.toFixed(2);
        J.sostegno458={tetto:_pil458.tetto,colmo:_pil458.maxY,base:_pil458.base,montantiDa:_pil458.tetto?Math.max(0,_pil458.base-0.8):0,montantiA:+(_bY-_bH/2).toFixed(2)};}}catch(_e){}/* [giro 458] il testimone del 455/C7 dice dove sta DAVVERO il pannello (prima del 458 restava ai numeri di prima) */
@@ -6624,13 +6627,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
      const _nX458=Math.sin(_rotY458),_nZ458=Math.cos(_rotY458);
      const _frame=new THREE.Mesh(new THREE.BoxGeometry(0.5,_bH*0.96,_bW*1.06),new THREE.MeshLambertMaterial({color:0x0a0f1c}));_frame.position.set(_bX458-_nX458*0.3,_bY,_bZ458-_nZ458*0.3);_frame.rotation.y=_rotY458+Math.PI/2;scene.add(_frame);
      sr.current._jb458={board:_board,frame:_frame,w:_bW,h:_bH};/* [giro 458] i pezzi del maxischermo, per il testimone di copertura (__CPM_COPRE458) */
-     if(_pil458){/* il sostegno: due montanti dal terreno (dentro e dietro la gradinata: si vedono solo sopra il bordo alto o sopra il
+     if(_pil458&&!_pan2296){/* il sostegno: due montanti dal terreno (dentro e dietro la gradinata: si vedono solo sopra il bordo alto o sopra il
          tetto) fino al telaio, e una traversa sotto il pannello */
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
        const _y0=_pil458.tetto?Math.max(0,_pil458.base-0.8):0,_lh=Math.max(0.3,_bY-_y0);/* col tetto i montanti partono dalla falda: da terra passerebbero davanti ai tifosi */
        for(const _o of [-_bW*0.34,_bW*0.34]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.45,_lh,0.45),_tm);_leg.position.set(_bX458+0.75,_y0+_lh/2,_o);scene.add(_leg);}
        const _cr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cr.position.set(_bX458+0.75,_bY-_bH/2-0.15,0);scene.add(_cr);}
-     else if(_lvS455<=0){/* traliccio: due montanti e una traversa, dal terreno al telaio */
+     else if(_lvS455<=0&&!_pan2296){/* traliccio: due montanti e una traversa, dal terreno al telaio */
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
        for(const _tz of [-_bW*0.36,_bW*0.36]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.42,_bY,0.42),_tm);_leg.position.set(55.35,_bY/2,_tz);scene.add(_leg);}
        const _cross=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cross.position.set(55.35,_bY*0.52,0);scene.add(_cross);}}

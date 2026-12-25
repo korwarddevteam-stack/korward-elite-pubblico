@@ -2973,10 +2973,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
   try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
-      const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_ay=_sudH+11;
+      const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
       const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
       const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
-      const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(q.y<_rT+2)continue;_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
+      const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(q.y<_rT+2||(_g2296&&Math.abs(q.z)<11))continue;_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
       if(_pts.length){const _cg=new THREE.BufferGeometry();_cg.setAttribute('position',new THREE.Float32BufferAttribute(_pts,3));
         const _cb=new THREE.LineSegments(_cg,new THREE.LineBasicMaterial({color:0xc8ccd2}));_cb.userData.s1239="cavi";scene.add(_cb);}
       try{(window.__CPM_X1239=window.__CPM_X1239||{}).arco=+_ay.toFixed(1);}catch(_e){}}
@@ -3115,7 +3115,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
        con la copertura completa, ha il suo tetto. Le curve (storico, sudamericano, catino) e l'arena (corona) restano com'erano.
        Rosso __CPM_NO_G2112O. */
     const _chiuso2112=!!(T&&T.corner==="closed"&&K46!=="arena"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112O));
-    const cH=_chiuso2112?Math.min(endH,sideH)+(_tiers>=2?1.4:0.6):Math.round((endH+sideH)/2)*0.8;
+    const _g2297=K46==="catino"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2297);/* [giro 2297 PO-2524] catino: gli angoli salivano all'80% e la trave del coronamento li scavalcava sospesa nel vuoto; ora arrivano in cima e il coronamento ci poggia sopra */
+    const cH=_g2297?((x>0?_sudH:sideH)+endH)/2+0.6:_chiuso2112?Math.min(endH,sideH)+(_tiers>=2?1.4:0.6):Math.round((endH+sideH)/2)*0.8;
     // angoli vicino Curva Sud (+x, casa) → texture casa; vicino Curva Nord (-x) → texture ospiti
     if(!(typeof window!=='undefined'&&window.__CPM_NO_ANGOLI70)){/* [7.999.70 stadi fase 2 — galleria fase 1: «blocco a puntini dietro la curva». Rosso __CPM_NO_ANGOLI70]
        IL SETTORE D'ANGOLO ERA UN CUBO col pubblico dipinto su TUTTE e sei le facce: visto di sbieco, una torre rosa a puntini.
@@ -3168,13 +3169,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const P=[/* [x,z,y] in senso orario: Ovest (z-), angolo, Sud (x+), angolo, Est (z+), angolo, Nord (x-), angolo */
       [-endW/2,-(endZ+oV.z),oV.y],[endW/2,-(endZ+oV.z),oV.y],[sideX+sU.z,-sideW/2,sU.y],[sideX+sU.z,sideW/2,sU.y],
       [endW/2,endZ+eS.z,eS.y],[-endW/2,endZ+eS.z,eS.y],[-(sideX+nO.z),sideW/2,nO.y],[-(sideX+nO.z),-sideW/2,nO.y]];
+    if(K46==="catino"&&hasCorners&&!(typeof window!=='undefined'&&window.__CPM_NO_G2297)){/* [giro 2297] nell'angolo il coronamento segue il bordo alto della gradinata d'angolo (24 u a 45 gradi, muro di fondo a 12,4 u dal centro) */
+      const e=12*Math.SQRT1_2,f=12.4*Math.SQRT1_2,A=(sx,sz,prima)=>{const y=((sx>0?_sudH:sideH)+endH)/2+1.25,k=prima?1:-1;return [sx*(sideX+f)+sx*k*e,sz*(endZ+f)-sz*k*e,y];};
+      P.splice(8,0,A(-1,-1,true),A(-1,-1,false));P.splice(6,0,A(-1,1,false),A(-1,1,true));P.splice(4,0,A(1,1,true),A(1,1,false));P.splice(2,0,A(1,-1,false),A(1,-1,true));}
+    const _nP=P.length;
     const _segH=_isA?0.7:1.3,_segD=_isA?0.6:2.2;
     const _cMat=_isA?new THREE.MeshBasicMaterial({color:new THREE.Color(homeHex).lerp(new THREE.Color(0xffffff),0.25)}):cM;
-    const _im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),_cMat,8);_im.frustumCulled=false;
-    const _st=_isA?null:new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)}),8);
+    const _im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),_cMat,_nP);_im.frustumCulled=false;
+    const _st=_isA?null:new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)}),_nP);
     if(_st)_st.frustumCulled=false;
-    const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_ax=new THREE.Vector3(0,1,0);
-    for(let i=0;i<8;i++){const a=P[i],b=P[(i+1)%8];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)+_segD*0.6,y=(a[2]+b[2])/2;
+    _im.name="coronamento46";const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_ax=new THREE.Vector3(0,1,0);
+    for(let i=0;i<_nP;i++){const a=P[i],b=P[(i+1)%_nP];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)+_segD*0.6,y=(a[2]+b[2])/2;
       _q.setFromAxisAngle(_ax,-Math.atan2(dz,dx));
       _m4.compose(new THREE.Vector3((a[0]+b[0])/2,y,(a[1]+b[1])/2),_q,new THREE.Vector3(L,_segH,_segD));_im.setMatrixAt(i,_m4);
       if(_st){_m4.compose(new THREE.Vector3((a[0]+b[0])/2,y+_segH*0.5+0.18,(a[1]+b[1])/2),_q,new THREE.Vector3(L,0.36,_segD*1.04));_st.setMatrixAt(i,_m4);}
@@ -3184,7 +3189,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
         const rf=new THREE.Mesh(new THREE.BoxGeometry(L,0.5,Ds),roofM);
         rf.position.set(cx+nx*(Ds/2-0.4),y-0.9,cz+nz*(Ds/2-0.4));rf.rotation.y=ang;scene.add(rf);}}
     _im.instanceMatrix.needsUpdate=true;scene.add(_im);if(_st){_st.instanceMatrix.needsUpdate=true;scene.add(_st);}
-    _crown46=8;
+    if(_nP===16){/* [giro 2297] sotto gli otto raccordi fra tribuna e angolo restava uno spicchio di cielo: muro pieno fino a terra, arretrato di mezza trave */
+      const mu=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),cM,8);mu.frustumCulled=false;mu.name="muri2297";let n=0;
+      for(let i=0;i<16;i++){if(i%4!==1&&i%4!==3)continue;const a=P[i],b=P[(i+1)%16],dx=b[0]-a[0],dz=b[1]-a[1],y=(a[2]+b[2])/2;
+        _q.setFromAxisAngle(_ax,-Math.atan2(dz,dx));_m4.compose(new THREE.Vector3((a[0]+b[0])/2,y/2,(a[1]+b[1])/2),_q,new THREE.Vector3(Math.hypot(dx,dz)+0.6,y,0.8));mu.setMatrixAt(n++,_m4);}
+      mu.instanceMatrix.needsUpdate=true;scene.add(mu);}
+    _crown46=_nP;
   }catch(_e46){}}
   // Floodlights — colour from league palette
   let lightColor=stadCfg.floodColor||0xf4f8ff;
