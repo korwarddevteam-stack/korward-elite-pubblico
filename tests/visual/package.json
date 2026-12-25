@@ -7,6 +7,7 @@
   "scripts": {
     "coreo-occasione-2703": "node coreo-occasione-2703.mjs",
     "braccia-vicino-2705": "node braccia-vicino-2705.mjs",
+    "sagome-2706": "node sagome-2706.mjs",
     "tifosi-giusti-2704": "node tifosi-giusti-2704.mjs",
     "tamburi-2675": "node tamburi-2675.mjs",
     "prese-2050": "node prese-2050.mjs",
