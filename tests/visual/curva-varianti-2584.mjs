@@ -56,8 +56,19 @@ async function doni(p) {
   o = await scena(p, 'scuse', 'solo', false, [5, 7, 8.2]); metti('B. scuse: si fa avanti da solo', avanti(o[0]) > 0.8); dono(o, 'scuse');
   o = await scena(p, 'scuse', 'solo', true, [5, 8.2]); metti('B. coi fischi niente maglia: palmi alzati, la curva fischia', !o[0].stoffa && !o[0].nuda && !o[1].stoffa && o[0].gesti === 1 && o[1].fischi === true, `gesti ${o[0].gesti}`);
 }
+/* [giro 2587, Antonio 25/12 «occhio sempre alle braccia, migliora il lancio della maglia»] mostra dritta, carica, distacco e presa, tutto in quadro */
+async function lancio(p) {
+  for (const [tipo, v, d] of [['festa', 'maglia', 0], ['scuse', 'solo', 0.85]]) { const t = x => +(x + d).toFixed(2), o = await scena(p, tipo, v, false, [t(4), t(4.3), t(4.95), t(5.2), t(5.3), t(5.45), t(5.7), t(6.1), t(7.1)]), D = o.map(x => x.dono || [0, 9, 999, 9]);
+    metti(`B. ${tipo}: la maglia si mostra dritta, mani alla stessa altezza`, D.slice(0, 2).every(x => Math.abs(x[0] - x[1]) <= 0.05), D.slice(0, 2).map(x => `${x[0]}/${x[1]}`).join(' '));
+    metti(`B. ${tipo}: polsi dritti mentre mostra, carica e lancia (tetto 50 gradi)`, D.slice(0, 6).every(x => x[2] >= 0 && x[2] <= 50), D.slice(0, 6).map(x => x[2]).join(' '));
+    metti(`B. ${tipo}: la maglia sta in mano fino al lancio, poi se ne stacca`, D.slice(0, 5).every(x => x[3] <= 0.15) && D[5][3] > 0.4 && D[6][3] > 1.2, D.map(x => x[3]).join(' '));
+    metti(`B. ${tipo}: carica, lancio, volo e presa nella stessa ripresa e dentro il quadro`, new Set(o.slice(2).map(x => x.rip)).size === 1 && o.slice(2).every(x => x.quadro && Math.abs(x.quadro[0]) < 0.9 && Math.abs(x.quadro[1]) < 0.8), o.slice(2).map(x => (x.quadro || []).join(',')).join(' '));
+    metti(`B. ${tipo}: un tifoso la prende e la tiene con le due mani`, o[8].braccia > 0.3 && o[8].braccia <= 0.8, `braccia ${o[8].braccia} u`); }
+  const o = await scena(p, 'scuse', 'insieme', false, [8.2, 8.3, 8.4, 8.5]), a = o.flatMap(x => x.polsi.filter((q, i) => i % 4 !== 3)); await p.evaluate(() => { window.__CPM_NO_G2587 = 1; }); const w = await scena(p, 'scuse', 'insieme', false, [8.2, 8.4]), z = mx(w.flatMap(x => x.polsi)); await p.evaluate(() => { window.__CPM_NO_G2587 = 0; });
+  metti('B. scuse: applauso coi polsi dritti (tetto 50 gradi), e il difetto di prima si vede', mn(a) >= 0 && mx(a) <= 50 && z >= 65, `polso piu' piegato ${mx(a)} gradi, com'era ${z}`);
+}
 async function scene(p, dono2) {
-  if (dono2) return doni(p);
+  if (dono2) { await doni(p); return lancio(p); }
   let o = await scena(p, 'festa', 'onda', false, [3.6, 4.1, 5.9]); const cima = x => x.quote.indexOf(mx(x.quote)); metti('B. l\'onda corre lungo la fila e finisce con tutti su', mx(o[0].quote) - mn(o[0].quote) > 0.6 && cima(o[1]) - cima(o[0]) >= 3 && mn(o[2].quote) > 1.6 && o[2].presa <= 0.16, `onda dal posto ${cima(o[0])} al ${cima(o[1])}, dislivello ${(mx(o[0].quote) - mn(o[0].quote)).toFixed(2)} u, prese ${(+o[2].presa).toFixed(3)}`);
   o = await scena(p, 'festa', 'giu', false, [3.2, 4.6, 5.9]); metti('B. tutti giu\', poi in piedi', o[0].bacino.every((x, i) => o[1].bacino[i] < x * 0.72) && o[2].bacino.every((x, i) => x > o[1].bacino[i] * 1.3), `bacino ${mx(o[0].bacino)} -> ${mx(o[1].bacino)} -> ${mn(o[2].bacino)}`);
   o = await scena(p, 'festa', 'trasferta', false, [4, 4.1, 4.2, 4.3, 4.4, 4.5]); { const g = o.flatMap(x => x.polsi || [999]), m = mx(g); await p.evaluate(() => { window.__CPM_NO_G2587 = 1; }); const v = await scena(p, 'festa', 'trasferta', false, [4, 4.2, 4.4]), mr = mx(v.flatMap(x => x.polsi || [0])); await p.evaluate(() => { window.__CPM_NO_G2587 = 0; });

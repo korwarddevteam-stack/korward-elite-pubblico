@@ -13,6 +13,7 @@
    VERDE, ogni scena: c'e' un ricevente che e' un compagno; nell'ultimo fotogramma della lettura e' nel quadro; e' nel quadro per almeno
           il 60% dei fotogrammi di lettura; sta entro 22 u dall'eroe.
    ROSSO (__CPM_NO_G424): almeno 3 scene che violano un criterio del verde (dal giro 503; prima: solo «fuori a fine lettura»).
+   [giro 2540] gi3, gi40, gi61, gi69 sono retropassaggi: chi riceve sta alle spalle dell'eroe (dal giro 1720) e deve gia' essere in scena; il rosso spegne anche __CPM_NO_G2540.
    Una scena senza fotogrammi di lettura o senza ricevente = NON GIUDICATA = rosso nel verde; nel rosso conta come non dimostrata.
    Almeno 8 scene giudicate per braccio. Uso: npm run ricevente-424 · CPM_SOLO=verde|rosso */
 import { startServer, launchBrowser } from './lib/harness.mjs';
@@ -24,7 +25,7 @@ export const SCENE = [[37, 2], [40, 2], [49, 1], [61, 2], [62, 2], [69, 1], [76,
 async function braccio(b, port, rosso) {
   const R = []; let pg = null;
   for (let n = 0; n < SCENE.length; n++) { const [gi, k] = SCENE[n];
-    if (n % 4 === 0) { if (pg) await pg.close().catch(() => {}); pg = await apri(b, port, rosso ? ['__CPM_NO_G424'] : []); }
+    if (n % 4 === 0) { if (pg) await pg.close().catch(() => {}); pg = await apri(b, port, rosso ? ['__CPM_NO_G424', '__CPM_NO_G2540'] : []); }
     let run; try { run = await gioca(pg, { gi }, k, 'success', { letturaMs: 2500, letturaScena: true }); } catch (e) { run = { err: String(e.message || e).slice(0, 120) }; }
     const m = run.err ? { cieco: run.err } : run.letturaS != null && run.letturaS < 2.5 ? { cieco: `lettura di ${run.letturaS} s di scena (servono 2,5)` } : run.fineOk === false ? { cieco: 'scena non finita in 120 s' } : metriche424(run); R.push({ gi, k, m });
     const q = m.ric; console.log(`  [${rosso ? 'rosso' : 'verde'}] gi${gi}/${k} ${m.cieco ? 'NON GIUDICATA: ' + m.cieco : m.senzaRicevente ? 'NON GIUDICATA: senza ricevente' : m.ricEroe ? 'NON GIUDICATA: ricevente = eroe' : `ric#${m.id} (${q.xA},${q.zA}) quadro ${q.qA} quota ${m.quotaQuadro} (${m.nPre} fotogrammi, ${run.letturaS} s) dEroe ${m.dEroe} corsa ${m.corsa}`}`);

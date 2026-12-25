@@ -59,7 +59,7 @@ try {
     await sleep(900); await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 25000 }); await sleep(800);
     const testi = []; await page.evaluate(() => window.__CPM_CAREER.apriPresentazione(0)); await sleep(1500);
     await page.waitForFunction(() => !/caricamento dei giocatori/i.test(document.body.innerText || ''), null, { timeout: 60000 }).catch(() => no(`D ${id}: il caricamento non finisce`)); // il cartello copriva la riga dello speaker
-    for (let k = 0; k < 9; k++) { testi.push(await page.evaluate(() => (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 220))); const av = page.getByRole('button', { name: /^Avanti/i }).first(); if (!(await av.count())) break; await av.click({ timeout: 8000 }); await sleep(700); }
+    for (let k = 0; k < 9; k++) { testi.push(await page.evaluate(() => (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 420))); const av = page.getByRole('button', { name: /^Avanti/i }).first(); if (!(await av.count())) break; await av.click({ timeout: 8000 }); await sleep(700); }
     const chiamati = testi.length - 3; console.log('D', id, rosso ? 'ROSSO' : 'verde', chiamati, '·', testi[0], '·', testi[1]);
     if (page.pe.length) no(`D ${id}: ${page.pe[0]}`); if (chiamati !== (rosso ? 5 : attesi)) no(`D ${id} ${rosso ? 'rosso' : 'verde'}: ${chiamati} chiamati`); if (!rosso && !/\d\.\d{3} SPETTATORI/.test(testi[0])) no(`D ${id}: niente spettatori all'apertura`); if (rosso && !/SERATA DI PRESENTAZIONE/.test(testi[0])) no(`D ${id}: rosso senza la riga di prima`); await page.context().close(); }
 } catch (e) { no('ERRORE ' + e.message); }
