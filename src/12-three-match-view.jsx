@@ -22313,15 +22313,19 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           if(!_via){const f0=camera.fov,t0=Math.tan(f0*Math.PI/360),as=camera.aspect||0.75,hx=hero.position.x,hz=hero.position.z,hy=Math.max(0,hero.position.y);
             const pt=[[hx,hy,hz],[hx,hy+1.95,hz],[ball.position.x,Math.min(4,ball.position.y),ball.position.z],[_gx7,0,3.7],[_gx7,0,-3.7],[_gx7,2.5,3.7],[_gx7,2.5,-3.7]];
             Z7.q0.copy(camera.quaternion);let ok=true,T=0,fu=0;const hv=[0,0,0,0],_g1804=!window.__CPM_NO_G1804;
-            for(let g=0;g<3&&ok;g++){camera.updateMatrixWorld(true);let x0=9,x1=-9,y0=9,y1=-9;
-              let i7=0;for(const p7 of pt){const v=Z7.v.set(p7[0],p7[1],p7[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.8){ok=false;break;}const a=v.x/-v.z,b=v.y/-v.z;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);if(i7<2){hv[0]=x0;hv[1]=x1;hv[2]=y0;hv[3]=y1;}i7++;}
-              if(!ok)break;if(!g)fu=Math.max(Math.max(-x0,x1)/(t0*as),y1/t0,-y0/t0/0.76);
+            /* [giro 2205 PO-2432, rosso __CPM_NO_G2205, guardiano corpo-tiro-2205] L'EROE HA UNA LARGHEZZA. MISURATO (partita vera seme 80, tiro dal limite a sinistra): nel riquadro l'eroe era una linea, dai piedi
+               alla testa; appoggiata al bordo, braccia e gamba che calcia restavano fuori per tutto il tiro. Ora conta 0,8 u per lato, fino a 0,91 del
+               quadro: il centro si sposta e l'ottica si apre solo se non basta. */
+            const _l2205=!window.__CPM_NO_G2205;
+            for(let g=0;g<3&&ok;g++){camera.updateMatrixWorld(true);let x0=9,x1=-9,y0=9,y1=-9,b0=9,b1=-9;
+              let i7=0;for(const p7 of pt){const v=Z7.v.set(p7[0],p7[1],p7[2]).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.8){ok=false;break;}const a=v.x/-v.z,b=v.y/-v.z;x0=Math.min(x0,a);x1=Math.max(x1,a);if(i7<2&&_l2205){b0=Math.min(b0,a-0.8/-v.z);b1=Math.max(b1,a+0.8/-v.z);}y0=Math.min(y0,b);y1=Math.max(y1,b);if(i7<2){hv[0]=x0;hv[1]=x1;hv[2]=y0;hv[3]=y1;}i7++;}
+              if(!ok)break;if(!g)fu=Math.max(Math.max(-x0,x1,_l2205?-b0:0,_l2205?b1:0)/(t0*as),y1/t0,-y0/t0/0.76);
               /* quadro libero: |x| <= 0,86, y fra -0,70 e 0,55. Quando si apre il riquadro dell'esito la tela sale di 165 px (misurato a 412x915): cio' che si vede passa da [-0,76 · 1] a [-0,88 · 0,61]; dentro questa fascia porta ed eroe restano visibili prima e dopo */
-              T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/(_conta2178?2.2:1.35)/* [giro 2178] appena un avvicinamento */)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;let cy=(y0+y1)/2+0.075*T,cx=(x0+x1)/2;
+              T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/(_conta2178?2.2:1.35)/* [giro 2178] appena un avvicinamento */)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;if(_l2205)T=Math.max(T,Math.max(b1-x0,x1-b0)/(1.77*as),(b1-b0)/(1.82*as));let cy=(y0+y1)/2+0.075*T,cx=(x0+x1)/2;if(_l2205){const h=T*as;cx=Math.max(Math.min(cx,x0+0.86*h,b0+0.91*h),x1-0.86*h,b1-0.91*h);}
               {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
               /* [giro 1804 PO-2031, rosso __CPM_NO_G1804, guardiano quadro-tiro-1804] SE NON CI STA TUTTO, RESTA L'EROE. MISURATO (gi77 finita sul palo): eroe e porta agli estremi, riquadro
                  piu' largo dell'apertura massima (1,4): centrandolo l'eroe usciva dal quadro per 0,9 s, tocco compreso. Ora il centro si sposta finche' l'eroe intero e' dentro; esce la porta. */
-              if(_g1804){const Tc=Math.min(T,t0/0.7),mx=0.84*Tc*as;cx=Math.max(Math.min(cx,hv[0]+mx),hv[1]-mx);cy=Math.max(Math.min(cy,hv[2]+0.72*Tc),hv[3]-0.8*Tc);}
+              if(_g1804){const Tc=Math.min(T,t0/0.7),mx=0.84*Tc*as;cx=Math.max(Math.min(cx,hv[0]+mx),hv[1]-mx);if(_l2205){const m5=0.91*Tc*as;cx=Math.max(Math.min(cx,b0+m5),b1-m5);}cy=Math.max(Math.min(cy,hv[2]+0.72*Tc),hv[3]-0.8*Tc);}
               Z7.c.set(cx,cy,-1).applyMatrix4(camera.matrixWorld);camera.lookAt(Z7.c);}
             if(!ok&&_g1804&&Z7.k7)Z7.k7-=Z7.k7*Math.min(1,aDt/0.12);/* un palo dietro la camera: la correzione vecchia non vale piu', si scioglie */
             if(ok&&T>0){const r=clamp(t0/T,0.7,2.2),k=Math.max(clamp((r-1)/0.12,0,1),clamp((fu-0.9)/0.1,0,1));Z7.q.copy(Z7.q0).invert().multiply(camera.quaternion);
