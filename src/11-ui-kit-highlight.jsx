@@ -3639,11 +3639,23 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }catch(_e){}
   }
   // [5.88.0 S2] 2° MAXISCHERMO decorativo (top club, screens≥2) sulla Curva Nord — il TABELLONE resta a Sud (charter)
-  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&stadCfg.isDesktop){
+  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
     const _scr2=new THREE.Mesh(new THREE.BoxGeometry(14,7,0.8),new THREE.MeshLambertMaterial({color:0x0a0e16}));
-    _scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;scene.add(_scr2);
     const _scrF=new THREE.Mesh(new THREE.PlaneGeometry(12.6,5.8),new THREE.MeshBasicMaterial({color:0x18324a}));
-    _scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;scene.add(_scrF);
+    if(!(typeof window!=="undefined"&&window.__CPM_NO_G2295)&&_nordStand&&_nordStand.g){
+      /* [giro 2295 PO-2522] lo schermo della Curva Nord stava a quota fissa: azzurro spento davanti ai tifosi o infilato nel tetto. Ora segue la regola del
+         tabellone di casa (giro 458): sul filo della copertura, oppure su due montanti sopra l'ultima fila. In partita src/12 gli da' il tabellino vero. */
+      const g=_nordStand.g,bb=new THREE.Box3(),R=[];let my=-1e9,fx=-1e9;g.updateMatrixWorld(true);
+      g.traverse(o=>{if(o.isMesh&&o.geometry&&!o.isInstancedMesh){bb.setFromObject(o);if(isFinite(bb.max.y)){R.push([bb.max.x,bb.max.y]);my=Math.max(my,bb.max.y);}}});
+      const tetto=!!_roofFor("nord");for(const q of R)if(q[1]>my-2.5&&q[0]>fx)fx=q[0];
+      const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
+      _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
+      /* telaio e montanti: un pezzo solo */
+      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));
+      _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
+      _scrF.userData.g2295={base,colmo:my,tetto};
+    }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
+    _scr2.name='telaio2295';_scrF.name='schermo2295';scene.add(_scr2);scene.add(_scrF);
   }
 
   /* [7.190.0 collaudo PO «c'è SEMPRE quella fascia grigia o verde chiaro all'altezza della rimessa laterale»]
