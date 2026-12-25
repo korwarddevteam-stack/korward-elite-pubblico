@@ -84,18 +84,19 @@ FILE = [('tamburo-1', lambda: gruppo(74, 3, 11), 1.0), ('tamburo-2', lambda: gru
 def lufs(x):
     p = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=x.T.astype('<f4').tobytes(), capture_output=True).stderr.decode()
     return float(p.rsplit('I:', 1)[1].split()[0])
-def main():
-    dest = os.path.join(OUT, 'sfx', 'tifo'); os.makedirs(dest, exist_ok=True); reg = json.load(open(os.path.join(OUT, 'LICENZE.json'), encoding='utf8'))
-    for nome, fa, _ in FILE:
-        x = hp(fa(), 45); corto = _ is not None; pk = np.max(np.abs(x))
-        if corto: x *= 10 ** (-3 / 20) / pk
+def scrivi(elenco, cartella, prefisso, giro):
+    """scrive ogg+mp3 e le righe di licenza: None = sostenuto (-18 LUFS), altrimenti impatto (picco -3 dBFS)"""
+    dest = os.path.join(OUT, 'sfx', cartella); os.makedirs(dest, exist_ok=True); reg = json.load(open(os.path.join(OUT, 'LICENZE.json'), encoding='utf8')); me = 'tools/audio-2693/' + os.path.basename(sys.argv[0])
+    for nome, fa, forza in elenco:
+        x = hp(fa(), 45); pk = np.max(np.abs(x))
+        if forza is not None: x *= 10 ** (-3 / 20) / pk
         else:
             x *= 10 ** ((-18 - lufs(x / pk)) / 20) / pk; pk = np.max(np.abs(x)); x *= min(1, 10 ** (-1.5 / 20) / pk)
         e = np.max(np.abs(x), 0); ultimo = len(e) - np.argmax(e[::-1] > 10 ** (-50 / 20)); x = x[:, :ultimo]; f = min(x.shape[1], int(.04 * SR)); x[:, -f:] *= np.linspace(1, 0, f)
-        mono = nome.startswith(('rullo', 'tamburo-solo', 'mani-poche')); raw = (x.mean(0) if mono else x.T).astype('<f4').tobytes(); byte = {}
+        mono = cartella == 'campo' or nome.startswith(('rullo', 'tamburo-solo', 'mani-poche')); raw = (x.mean(0) if mono else x.T).astype('<f4').tobytes(); byte = {}
         for est, cod in (('ogg', ['-c:a', 'libopus', '-b:a', '40k' if mono else '64k']), ('mp3', ['-c:a', 'libmp3lame', '-b:a', '64k' if mono else '96k'])):
             p = os.path.join(dest, f'{nome}.{est}'); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1' if mono else '2', '-i', '-', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', *cod, p], input=raw, check=True); byte[est] = os.path.getsize(p)
-        for est in byte: reg['altri'][f'sfx/tifo/{nome}.{est}'] = {'evento': 'tifo.' + nome, 'licenza': 'nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)', 'cc0': True, 'generatore': 'tools/audio-2693/genera.py', 'durata_s': round(x.shape[1] / SR, 3), 'canali': 1 if mono else 2, 'byte': byte}
+        for est in byte: reg['altri'][f'sfx/{cartella}/{nome}.{est}'] = {'evento': prefisso + nome, 'licenza': f'nessuna di terzi: generato da noi ({me}, giro {giro}, seme fisso)', 'cc0': True, 'generatore': me, 'durata_s': round(x.shape[1] / SR, 3), 'canali': 1 if mono else 2, 'byte': byte}
         print(nome, round(x.shape[1] / SR, 2), 's', byte, 'picco', round(20 * np.log10(np.max(np.abs(x))), 1), flush=True)
     json.dump(reg, open(os.path.join(OUT, 'LICENZE.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-if __name__ == '__main__': main()
+if __name__ == '__main__': scrivi(FILE, 'tifo', 'tifo.', 2693)

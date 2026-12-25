@@ -2751,6 +2751,246 @@
     "ogg": 9376,
     "mp3": 16436
    }
+  },
+  "sfx/campo/cuoio-1.ogg": {
+   "evento": "campo.cuoio-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.405,
+   "canali": 1,
+   "byte": {
+    "ogg": 2094,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-1.mp3": {
+   "evento": "campo.cuoio-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.405,
+   "canali": 1,
+   "byte": {
+    "ogg": 2094,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-2.ogg": {
+   "evento": "campo.cuoio-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.402,
+   "canali": 1,
+   "byte": {
+    "ogg": 2056,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-2.mp3": {
+   "evento": "campo.cuoio-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.402,
+   "canali": 1,
+   "byte": {
+    "ogg": 2056,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-3.ogg": {
+   "evento": "campo.cuoio-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.378,
+   "canali": 1,
+   "byte": {
+    "ogg": 1961,
+    "mp3": 3476
+   }
+  },
+  "sfx/campo/cuoio-3.mp3": {
+   "evento": "campo.cuoio-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.378,
+   "canali": 1,
+   "byte": {
+    "ogg": 1961,
+    "mp3": 3476
+   }
+  },
+  "sfx/campo/rete-2.ogg": {
+   "evento": "campo.rete-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.097,
+   "canali": 1,
+   "byte": {
+    "ogg": 5333,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-2.mp3": {
+   "evento": "campo.rete-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.097,
+   "canali": 1,
+   "byte": {
+    "ogg": 5333,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-3.ogg": {
+   "evento": "campo.rete-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.095,
+   "canali": 1,
+   "byte": {
+    "ogg": 5330,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-3.mp3": {
+   "evento": "campo.rete-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.095,
+   "canali": 1,
+   "byte": {
+    "ogg": 5330,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/guanto-1.ogg": {
+   "evento": "campo.guanto-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-1.mp3": {
+   "evento": "campo.guanto-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-2.ogg": {
+   "evento": "campo.guanto-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-2.mp3": {
+   "evento": "campo.guanto-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/tonfo-1.ogg": {
+   "evento": "campo.tonfo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.439,
+   "canali": 1,
+   "byte": {
+    "ogg": 2238,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/tonfo-1.mp3": {
+   "evento": "campo.tonfo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.439,
+   "canali": 1,
+   "byte": {
+    "ogg": 2238,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/scivolata-1.ogg": {
+   "evento": "campo.scivolata-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.573,
+   "canali": 1,
+   "byte": {
+    "ogg": 2886,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-1.mp3": {
+   "evento": "campo.scivolata-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.573,
+   "canali": 1,
+   "byte": {
+    "ogg": 2886,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-2.ogg": {
+   "evento": "campo.scivolata-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.563,
+   "canali": 1,
+   "byte": {
+    "ogg": 2883,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-2.mp3": {
+   "evento": "campo.scivolata-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.563,
+   "canali": 1,
+   "byte": {
+    "ogg": 2883,
+    "mp3": 5012
+   }
   }
  }
 }
