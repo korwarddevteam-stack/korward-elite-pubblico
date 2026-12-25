@@ -5988,6 +5988,7 @@ function _oriz1914(s,c){try{const H=s&&s.userData&&s.userData.oriz1914;if(!H||!c
    pezzo; la resa vera sotto il velo (quella che prepara i materiali, giro 1029) resta. Rosso window.__CPM_NO_G2052. Testimone
    __CPM_VELO1029.neri2052 = disegni fatti durante la preparazione. */
 function _g2052(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2052);}catch(_e){return true;}}
+function _g2716(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2716);}catch(_e){return true;}}
 function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,velato:false,k:0};
   const W=()=>{try{return window.__CPM_VELO1029||(window.__CPM_VELO1029={velate:0,rivelate:0,tetto:0,msMax:0,frSenza:0});}catch(_e){return {};}};
   const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
@@ -5995,7 +5996,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
       if(!V.velato&&!V.v1343){V.v1343=true;if(_g1343()&&_VP1343.t>0&&performance.now()-_VP1343.t<5000&&typeof window!=='undefined'&&window.__CPM_GLB!==false){_VP1343.t=0;V.a1343=true;}}/* [giro 1343] scena coi corpi: velo dal primo fotogramma */
       if(!V.velato){if(V.a1343||_voltiInArrivo1029(s)){V.cam=c;V.velato=true;V.t0=performance.now();if(_VELATI1029===0)_VT1029.da=V.t0;_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
       else if(V.velato){if(V.a1343&&!V.c1343&&V.k%4===0&&_corpiVisti1343(s)){V.c1343=true;V.tc1343=performance.now();}
-        if(V.ok)mostra(V.ok===2);else if(performance.now()-(V.c1343?V.tc1343:V.t0)>_tetto1050())V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s)&&(!V.a1343||V.c1343))V.ok=1;else if(c===V.cam&&_TIENI1521>0){if(V.n2052&&_g2052())return;V.n2052=true;W().neri2052=(W().neri2052|0)+1;}}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
+        if(V.ok)mostra(V.ok===2);else if(performance.now()-(V.c1343?V.tc1343:V.t0)>_tetto1050())V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s)&&(!V.a1343||V.c1343))V.ok=1;else if(c===V.cam&&_TIENI1521>0){if(V.n2052&&_g2052())return;V.n2052=true;W().neri2052=(W().neri2052|0)+1;}else if(c===V.cam&&_g1029w()&&_g2716()){const q=V.c1343?2:1;if(V.n2716===q)return;V.n2716=q;}/* [giro 2716] anche mentre arrivano i volti: un disegno all'inizio e uno coi corpi (cosi' i materiali non si preparano tutti alla fine), poi tutto il tempo va alle teste; la resa che prepara i materiali resta */}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
     const _f1914=_oriz1914(s,c);if(_f1914===null)return R(s,c);try{return R(s,c);}finally{c.fov=_f1914;c.updateProjectionMatrix();}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
   r.__velo1029=V;}catch(_e){}return r;}
@@ -6468,6 +6469,15 @@ function rosaParata2452(p){try{if(!p||!p.club||(typeof window!=='undefined'&&win
   const R=rosaClub434(p),io=String(p.name||''),t=R.slice(0,10),L=t.slice(1).reverse();if(t[0])L.splice(4,0,t[0]);/* il portiere fra i compagni, non in ultima fila */
   R.slice(10).forEach(x=>{if(x&&!/portiere/i.test(x.role||''))L.push(x);});const v={};
   return L.filter(x=>x&&x.name&&x.name!==io&&!v[x.name]&&(v[x.name]=1)).slice(0,POSTI1163.length).map(x=>({n:x.name,num:x.jerseyNum,gk:/portiere/i.test(x.role||'')}));}catch(_e){return null;}}
+/* [giro 2716 · PO-2943 «migliora tutti i dettagli 3D»] LA FESTA SUL PULLMAN COI VISI GIA' PRONTI. Le sedici teste (eroe e compagni) si cuocevano
+   solo a parata montata: al tetto del velo (10 s) quattordici su diciassette avevano la testa del pacchetto, tutte uguali, e cambiavano in vista.
+   Dalla settimana SETT2716 chi e' primo o secondo, o e' ancora in corsa in Europa, le fa cuocere dalla Home e le lascia sul disco (via del giro
+   2356: niente in memoria); alle premiazioni di fine stagione, se c'e' la parata, si chiedono per la scena. Rosso __CPM_NO_G2716. */
+const SETT2716=32;
+function parataVicina2716(p){try{if(!p||!p.club||(p.week||1)<SETT2716)return false;const e=p.euro;if(e&&(e.champion||(e.active&&!e.eliminated)))return true;
+  const me=p.club.id||p.club.n,S=ordinaClassifica259([...(p.standings||[])],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0)));const i=S.findIndex(t=>t&&(t.id===me||t.n===me));return i>=0&&i<2;}catch(_e){return false;}}
+function scaldaParata2716(p,ora){try{if(typeof window==='undefined'||window.__CPM_NO_G2716||typeof voltiPronti225!=='function')return null;const R=rosaParata2452(p);if(!R||!R.length)return null;
+  return voltiPronti225(8000,false).then(()=>{const L=[p.name||'eroe'].concat(R.map(x=>x.n)),m=p.coach&&p.coach.name&&aspettoFigurina225(p.coach.name,'mister');if(m)L.push(m);try{window.__CPM_PAR2716={ora:!!ora,nomi:L};}catch(_e){}preparaTeste502(L,ora?undefined:{casa:true});return L;});}catch(_e){return null;}}
 /* la maglia del portiere: dai colori dei portieri della partita, il piu' lontano dalla maglia del club */
 function _coloreGk2452(home){let k='#facc15',b=-1;try{['#facc15','#16a34a','#db2777','#06b6d4','#f97316','#1d1d1f'].forEach(c=>{const m=colorDist(home,c);if(m>b){b=m;k=c;}});}catch(_e){}return k;}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachName=null,rosa=null,nome=null}){
