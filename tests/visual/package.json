@@ -251,6 +251,8 @@
     "compagni-2373": "node compagni-2373.mjs",
     "esultanze-2374": "node esultanze-2374.mjs",
     "cielo-2044": "node cielo-2044.mjs --giudica && CPM_FLAG=__CPM_NO_G2044 node cielo-2044.mjs --rosso",
+    "scene-2603": "node scene-2603.mjs && node scene-2603.mjs --rosso",
+    "targhette-2605": "node targhette-2605.mjs && node targhette-2605.mjs --rosso",
     "polsi-2375": "node polsi-2375.mjs",
     "abbraccio-2376": "node abbraccio-2376.mjs",
     "abbraccio-fianco-2377": "node abbraccio-fianco-2377.mjs",

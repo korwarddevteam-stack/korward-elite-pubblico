@@ -24009,11 +24009,17 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const _hd49=_R51._hd49||(_R51._hd49=new THREE.Vector3());const _no49=typeof window!=='undefined'&&window.__CPM_NO_G1449;
             for(const t of _vis){const px=_tpx*(t.g.gold?1.12:1);let y=2.35;let _hy49=null;
               {try{const av=_R51._av102&&_R51._av102.get(t.g.m);if(av&&av.root){if(av._hb1449===undefined)av._hb1449=_findBone904(av.visualRoot||av.root,/head$/i)||null;
-                if(av._hb1449){av._hb1449.getWorldPosition(_hd49);_hy49=_hd49.y+0.14;}}}catch(_e49){}if(_hy49==null||!(_hy49>0.8&&_hy49<2.6))_hy49=1.95;}
+                if(av._hb1449){av._hb1449.getWorldPosition(_hd49);_hy49=_hd49.y+0.14;t.hr2605=_hy49;
+                  /* [giro 2605 · PO-2832, Antonio 25/12 «Cura tutte le scene 3d»] A TERRA LA TARGHETTA SCENDE COL CORPO. Misurato a 384x758
+                     (gi168 «Tackle duro», esito): con l'eroe e l'avversario caduti la testa sta a 0,3-0,5 u, sotto il pavimento di 0,8 della
+                     regola 1449, e la targhetta tornava alla quota fissa 1,95: «10 VALIDATOR» e «23 STANCO» galleggiavano ~100 px sopra
+                     due corpi distesi, sul prato vuoto. Ora fino a 0,2 u vale la testa vera, e la targhetta sta sopra la TESTA anche in
+                     pianta (a terra la testa e' lontana dal bacino). Rosso __CPM_NO_G2605. */
+                  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2605)&&_hy49>0.2&&_hy49<=0.8){t.x=_hd49.x;t.z=_hd49.z;t.terra2605=1;_hy49=Math.max(_hy49,0.45);}}}}catch(_e49){}if(_hy49==null||!((t.terra2605?_hy49>0.2:_hy49>0.8)&&_hy49<2.6))_hy49=1.95;}
               _pv.set(t.x,y,t.z);const d=_pv.clone().sub(camera.position).dot(_fw);if(d<0.3){t.g.sp.visible=false;continue;}
               const hW=px/_Hp*2*d*_tV;t.g.sp.scale.set(hW*2.1/0.39,hW,1);if(_hy49!=null&&!_no49)y=_hy49+hW*0.62;
               if(t.g.gold&&(_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_REC))){try{const _hh=_hy49!=null?_hy49:1.95;_pv.set(t.x,_hh,t.z).project(camera);const _a=_pv.y;_pv.set(t.x,y-hW/2,t.z).project(camera);
-                window.__CPM_G1449={y:+y.toFixed(2),hy:+_hh.toFixed(2),d:+d.toFixed(1),gap:+((_pv.y-_a)*_Hp/2).toFixed(1),px:+px.toFixed(1),ph:_ph51};}catch(_e){}}
+                window.__CPM_G1449={y:+y.toFixed(2),hy:+_hh.toFixed(2),d:+d.toFixed(1),gap:+((_pv.y-_a)*_Hp/2).toFixed(1),px:+px.toFixed(1),ph:_ph51,terra:t.terra2605?1:0,hr:t.hr2605!=null?+t.hr2605.toFixed(2):null};}catch(_e){}}
               const hN=2*px/_Hp,wN=2*px*(2.1/0.39)*(t.g.sp._w96||1)/_Wp;
               const box=(yy)=>{_pv.set(t.x,yy,t.z).project(camera);return[_pv.x-wN/2,_pv.y-hN/2,_pv.x+wN/2,_pv.y+hN/2,_pv.z];};
               const hit=(b)=>_placed.some(q=>{const ox=Math.max(0,Math.min(b[2],q[2])-Math.max(b[0],q[0])),oy=Math.max(0,Math.min(b[3],q[3])-Math.max(b[1],q[1]));return ox*oy>0.12*(b[2]-b[0])*(b[3]-b[1]);});
