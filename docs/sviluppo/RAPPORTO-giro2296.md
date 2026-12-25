@@ -7,4 +7,5 @@
 **Guardiano `tabellone-2296`** (in partita, vista telefono): vela 45 raggi, 0 coperti, 0 cavi davanti (rosso 13 e 4); ferro scarto di quota 0 u (rosso 1,8).
 
 **Controlli verdi:** stadi-1239, jumbotron-anchor, schermo-2295, budget-1631 con la pioggia, mappa-unica, test:logic.
-**Non girati:** maxischermo-458 dopo questo giro, budget di giorno e di notte dopo questo giro, sentinelle, gate completo, telefono vero. Nella foto del ferro il prima è con la pioggia, il dopo no.
+Dopo l'unione con la 7.999.705: tabellone-2296, schermo-2295, leggero-2258, mappa-unica, test:logic e budget-1631 di giorno verdi.
+**Non girati:** maxischermo-458 dopo questo giro, budget di notte dopo questo giro, sentinelle, gate completo, telefono vero. Nella foto del ferro il prima è con la pioggia, il dopo no.

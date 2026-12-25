@@ -550,3 +550,22 @@ Guardiano `npm run fluidita-2224` (verde + tre rossi, circa 2 minuti e mezzo).
 Controlli adattati: `infermeria-1018` (mani ammesse 3 cm di strada, piedi sempre 5 mm), `ufficio-862` (lo spostamento della testa pesa un quarto, mani sempre entro 0,5 cm), `lettino-2156` (il rosso deve far cadere A e B: l'orlo non distingue più i due bracci, già così sulla 7.999.700).
 Trovato e corretto dai controlli: nella foto della firma le braccia tornavano davanti alla sciarpa.
 Rosso già sulla base: `piedi-a-terra-1716`. Oltre 9 minuti qui, non giudicato: `ritiro-518`.
+
+## Giri 2283-2285 / PO-2510-2512: l'ingresso in campo scorre (25/12)
+
+Richiesta di Antonio 25/12 01:44 UTC: «ora concentriamoci sul realismo, la fluidità dei movimenti (braccia, gambe, ecc)».
+Misura: ventidue corpi a passi di 1/30 s dell'orologio finto, dalla bocca del tunnel alla fila.
+
+- **2283** (src/12 `animWalk`, rosso `__CPM_NO_G2283`). A 15 cm dal posto ogni giocatore ci saltava in un fotogramma (4,45 u/s contro una camminata a 2) e si girava di colpo; chi usciva dal tunnel perdeva un passo (2,1 / 0,2 / 2,1 u/s). Ora gli ultimi passi frenano fino al posto esatto, il giro verso la camera ha una velocita' che sale e scende, il fotogramma sulla bocca del tunnel si divide fra colonna e prato, e la camminata si scioglie nella posa ferma mentre il corpo rallenta (da 1,15 a 0,35 u/s). Velocita' massima 2,2, passi persi 0.
+- **2284** (src/12 `_braccia1693`, rosso `__CPM_NO_G2284`). Il mixer non riscrive un osso che nella clip non e' cambiato: a corpo fermo la correzione delle braccia ripartiva dal proprio risultato e la mano destra saltava di 13 cm e tornava. Ora prima di misurare si rimette l'ingresso della clip. Vale anche per i giocatori fermi in partita.
+- **2285** (src/11 `_giunta2285` al caricamento, rosso `__CPM_NO_G2285`). Le clip di camminata, corsa, corsa all'indietro e passi laterali finivano mezzo fotogramma prima di tornare alla prima chiave: a ogni falcata tutto il corpo saltava quel mezzo fotogramma (ginocchio 3,9 gradi, omero 2,5, mano 3-4 cm). Si aggiunge la chiave di chiusura alla distanza che tiene la velocita' delle chiavi vicine. Scatti della mano in tutto l'ingresso: 85 prima, 4 dopo. Vale per ogni scena e per la partita.
+
+Guardiano `npm run ingresso-fluido-2283` (verde e tre rossi).
+
+## Giri 2286-2287 / PO-2513-2514: ritiro, tiri e riposo (25/12)
+- **2286** (src/16 modo «tiri», rosso `__CPM_NO_G2286`). Al tiro dopo il pallone saltava dalla porta al dischetto (15,9 m in un fotogramma). Ora il preparatore passa rasoterra un pallone nuovo, quello calciato rallenta e si ferma, e i palloni tornano al mucchio solo dopo quattro tiri. Guardiano `pallone-ritiro-2286`: passo massimo 0,82 m, 3 palloni arrivati rotolando, 3 fermi; rosso 15,89.
+- **2287** (src/16 modo «riposo», rosso `__CPM_NO_G2287`). I sei seduti erano la stessa posa sei volte, chini e fermi, col bacino 10 cm sotto il piano di un cassone alto 46. Ora la panca a doghe e' alta 31, i busti sono diversi, a coppie si voltano a parlarsi e poi guardano il campo, quattro hanno le mani sulle gambe e il pantaloncino e' chiuso sulla coscia. `_gambale2012` ha l'opzione `cavallo2287` (il telo fra le gambe resta fermo: assegnato a una gamba o all'altra faceva denti chiari) e `_coscia1884` l'opzione `giu1884` (3,5 cm: il telo rado del corpo lontano). Guardiano `riposo-2287`: bacino 5 cm sopra la panca, 6 teste che si voltano, mani a 10,5-12,7 cm dall'asse del femore; rosso: bacino 10 cm sotto, 0 teste.
+- `walkout-fermi-197`: il braccio rosso spegne anche 2283, che da solo gia' cura quel difetto.
+- `fluidita-2224`: ripresa dello spogliatoio 13 s (il passo misurato cadeva sul bordo), il rosso del riposo spegne anche 2287.
+- Rossi GIA' sulla base 5f76ed47: mani-cosce-1884 (37 mm, ora 28), braccia-1875, panchina-2015, passi-1718, passi-1029 (il braccio rosso non e' rosso).
+- Foto e filmato: `riposo-2287-prima-dopo.jpg`, `ingresso-2283-prima-dopo.mp4`.
