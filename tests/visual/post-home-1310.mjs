@@ -40,7 +40,8 @@ async function giro(rosso) {
   console.log('  A ' + JSON.stringify({ a, avviso: q }));
   if (!a) o.A.push('A: nessun riquadro del post nella Home dopo la partita importante');
   else { if (a.toni < 4) o.A.push('A: tasti dei toni ' + a.toni + ' (attesi 4)'); if (a.y > 915 * 2.5) o.A.push('A: riquadro troppo in basso y=' + a.y); }
-  if (!q.some(x => /Home/.test(x))) o.A.push('A: l\'avviso non dice dove trovare il post: ' + JSON.stringify(q));
+  const inTesta = await page.evaluate(() => !!document.querySelector('[data-cpm="scelte199"] [data-cpm="post-home1310"]'));/* [giro 2758] il post sta in cima, in «Da decidere»: l'avviso non serve piu' */
+  if (!inTesta && !q.some(x => /Home/.test(x))) o.A.push('A: l\'avviso non dice dove trovare il post: ' + JSON.stringify(q));
   if (FOTO && !rosso && a) { await page.locator('[data-cpm="post-home1310"]').scrollIntoViewIfNeeded(); await page.screenshot({ path: FOTO + '-home.png' }); }
   if (a) {
     await page.click('[data-cpm="post-home1310"] [data-tono853="umile"]').catch(e => o.B.push('B: clic Umile: ' + String(e.message).slice(0, 80))); await sleep(900);

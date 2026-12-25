@@ -139,7 +139,7 @@ const TESTI929={
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
-  const t=(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
+  const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. La freccia dorata in basso salta le settimane tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
   return <div data-cpm="sugg929" data-sugg929={k} data-pausa417ok="" role="dialog" aria-label={t.titolo} onClick={onChiudi}
     style={{position:dentro?"absolute":"fixed",inset:0,zIndex:dentro?31:9990,background:"rgba(5,8,20,0.62)",display:"flex",alignItems:sopra?"flex-start":"flex-end",justifyContent:"center",padding:sopra?"calc(16px + env(safe-area-inset-top,0px)) 16px 16px":"16px 16px calc(24px + env(safe-area-inset-bottom,0px))",cursor:"pointer"}}>
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
@@ -295,7 +295,8 @@ function PostoToast1937({alto,basso,calc,chiave,children}){
     const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height;
       const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar')));
       const conta=(t,bt,piccoli)=>bs.filter(b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(!piccoli&&r.width<60)return false;return r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;}).length;
-      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const v=nB>0&&nT<nB;setSu(x=>x===v?x:v);
+      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const _pr2759=(t,bt)=>window.__CPM_NO_G2759?false:bs.some(b=>{if(!/\b(Gioca|Simula|Vivi la settimana|Avanza)/i.test(b.textContent||''))return false;const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;});/* [giro 2759 · PO-2986] il tasto principale vale piu' di tutto: se sta sotto l'avviso in basso e non in alto, l'avviso sale (prima, a parita' di tasti coperti, restava su Gioca) */
+      const _bp=_pr2759(H-basso-h,H-basso),_tp=_pr2759(14,14+h);const v=(_bp!==_tp)?_bp:(nB>0&&nT<nB);setSu(x=>x===v?x:v);
       try{window.__CPM_T1937={su:v,nB,nT,msg:chiave.slice(0,40)};}catch(_e){}}catch(_e){}};
     misura();const sc=document.querySelector('.cpm-scroll');const on=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(misura);};
     if(sc)sc.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);const iv=setInterval(misura,500);
@@ -674,7 +675,7 @@ function Fisarmonica({id,titolo,icona,quante,aperta=false,children,style={}}){
     if(_g341()){const _ra=_g299()?RAGGI299.annidato:RAD.xs;
       const cambia341=()=>{setApr341(p=>{const n=!p;try{safeLS.set(_k341,n?"1":"0");}catch(_e){}return n;});};
       return(
-      <div data-sezione235={typeof t==="string"?t:id} data-sez341={id} style={{...style,marginBottom:0}}>
+      <div data-sezione235={typeof t==="string"?t:id} data-sez341={id} data-fis={id} style={{...style,marginBottom:0}}>
         <button onClick={cambia341} aria-expanded={apr341} className="cpm-press cpm-t40 cpm-t40h"
           style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 11px",minHeight:_tocco292()?44:(_mouse110()?36:undefined),cursor:"pointer",
             background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:apr341?(_ra+"px "+_ra+"px 0 0"):(_ra+"px"),
@@ -708,7 +709,7 @@ function Fisarmonica({id,titolo,icona,quante,aperta=false,children,style={}}){
   const[apr,setApr]=useState(()=>{try{if(_tutteAperte)return true;const v=safeLS.get(_k);return v==null?!!aperta:v==="1";}catch(_e){return !!aperta;}});
   const cambia=()=>{setApr(p=>{const n=!p;try{safeLS.set(_k,n?"1":"0");}catch(_e){}return n;});};
   return(
-    <div data-cpm-fis="1" style={{marginBottom:_sb(SP.md),...style}}>{/* [giro 91 PO-296] data-cpm-fis: dentro una colonna flex con `gap` lo spazio lo da' il gap, non il margine (regola in src/19) */}
+    <div data-cpm-fis="1" data-fis={id} style={{marginBottom:_sb(SP.md),...style}}>{/* [giro 91 PO-296] data-cpm-fis: dentro una colonna flex con `gap` lo spazio lo da' il gap, non il margine (regola in src/19) */}
       <button onClick={cambia} aria-expanded={apr} className="cpm-press cpm-t40 cpm-t40h"
         style={{width:"100%",display:"flex",alignItems:"center",gap:8,padding:"7px 11px",minHeight:_tocco292()?44:(_mouse110()?36:undefined),cursor:"pointer",
           background:TH.card,border:"1px solid "+TH.cardBorder,borderRadius:apr?(_R299+"px "+_R299+"px 0 0"):(_R299+"px"),

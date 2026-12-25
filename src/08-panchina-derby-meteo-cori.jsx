@@ -357,7 +357,7 @@ function uffAvviso289(spec){const t=String(spec).split(":")[0];
 function impScelte289(ch,p){if(no289()||!ch||!ch.some(function(c){return c&&c.v289;}))return ch;
   return ch.map(function(c){const v=c&&c.v289;if(!v)return c;const out={...c,...v};delete out.v289;
     if(v.uff289){const co=uffCosto289(p,v.uff289),sw=uffSett289(p,v.uff289);out.ef={...(v.ef||{})};if(co>0)out.ef.bank=-co;
-      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");}
+      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");out.txt=luogo2794(out.txt);}
     return out;});}
 /* [giro 981 · PO-1068, scelta PO 15/12 «Conta a metà come i beni»] L'ACCADEMIA ENTRA NEL PATRIMONIO NETTO A META' DEL SUO COSTO, come i beni:
    somma dei prezzi dei livelli posseduti (1 Accademia 150 mila · 2 Centro tecnico 1,2 mln · 3 Convitto 3 mln) × 0,5. Nessun campo nuovo (legge
@@ -654,11 +654,21 @@ function calcSquadRole(player){
     const _ord94=['primavera','riserva','rotazione','titolare','leader'];
     const _r94=(isCap&&ovr>=80&&trust>=75)?'leader':(ovr>=78&&trust>=72&&avgRat>=6.8)?'titolare':(ovr>=68&&trust>=55&&avgRat>=6.2)?'rotazione':(ovr>=58&&trust>=40)?'riserva':'primavera';
     return _ord94.indexOf(_r94)>=_ord94.indexOf(_pr94.r)?_r94:_pr94.r;}
+  /* [giro 2437 · PO-2664 «posto minimo», scelta di Antonio 25/12 20:08] il ruolo non dipende SOLO dalla fiducia: chi e' fra i migliori del suo
+     club (il prestigio del club vale la media dei compagni, come in calcCoachDecision) non finisce in fondo. Margine = ovr - prestigio:
+     >= -3 titolare, >= -10 rotazione, >= -18 riserva. Un ovr 91 in un club da 99 (margine -8) non scende sotto rotazione; vale per ogni club
+     perche' e' relativo. Rosso __CPM_NO_G2437. */
+  const _r0=(()=>{
   if(isCap&&ovr>=80&&trust>=75)return'leader';
   if(ovr>=78&&trust>=72&&avgRat>=6.8)return'titolare';
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
-  return'primavera';
+  return'primavera';})();
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp)return _r0;
+  const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
+  const _pav=_mg>=-3?'titolare':_mg>=-10?'rotazione':_mg>=-18?'riserva':'primavera';
+  return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
 /* ========================================
