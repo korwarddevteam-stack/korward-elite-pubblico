@@ -585,3 +585,24 @@ va sul punto il compagno con quel cognome. Rosso `__CPM_NO_G2700`. Guardiano `ba
 Visto e lasciato: il nome dell'assist sul gol dell'eroe lo decide il motore quando risolve la scena (giro 437). Non ho trovato in
 questi semi un gol di testa da angolo con l'assist mostrato, quindi non l'ho toccato.
 Verifiche: gate PASS 00001505 · testa-angolo-2698 verde.
+
+## Giro 2701 / PO-2928: sulla palla che balla il portiere ci va sopra
+
+**Difetto** (segnalato dal test sulla 7.999.721, foto 74). Scena gi50 «Triangolo e cross», esito riuscito «il compagno non riesce a concludere: palla che balla». Il pallone moriva a 2-3 u dal portiere e a un metro dal compagno che l'aveva mancato (22 Bailey). I due restavano fermi a guardarlo fino al finale sull'eroe. Il pallone lo veniva a prendere un difensore partito da 8 u.
+
+**Causa.** Il raccoglitore del 7.618 esclude il portiere, e la raccolta del giro 1687/2660 (il portiere scatta, raccoglie il pallone a terra e lo porta al petto) valeva solo sul parato.
+
+**Correzione** (src/12):
+- La consegna mancata del cross (cross_goal con esito occasione, che diventa deflect) arma `_ch2701`.
+- Il blocco 1687 la tratta come una respinta: il portiere raccoglie subito se il pallone è entro 2,3 u, altrimenti scatta (regola 2660) se è entro 6 u. Qui il motore ha già deciso che il compagno non segna, quindi l'attaccante più vicino non gli toglie il pallone.
+- La chiusura della scena (cineBusy) e il finale dei cross sull'eroe (giro 1802) aspettano la presa, al massimo 1,2 s di raccolta, poi partono.
+
+**Misura** (film-1700, seme 42, 384×758):
+- Prima: portiere fermo (1,3 u di strada), pallone mai in mano.
+- Dopo: 4,4 u di strada e pallone in mano al fotogramma 170. Il finale sull'eroe arriva dopo la presa, sempre a nero pieno.
+
+**Guardiano:** `npm run palla-che-balla-2701`, rosso `__CPM_NO_G2701`.
+
+**Verifiche:**
+- cross-finale-1802 verde, con lo stacco di gi17 spostato da 148 a 197.
+- Gate 14/14 PASS, fingerprint 00001505.

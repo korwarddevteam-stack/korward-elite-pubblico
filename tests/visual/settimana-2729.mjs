@@ -36,7 +36,7 @@ async function notizia(w, h, t) { /* A */
 async function intervista(page, fine) { let n = 0; const t = Date.now(); while (Date.now() - t < 28000) { const s = await stato(page); if (fine(s)) break; const c = await page.evaluate(() => { const V = x => x.offsetParent && !x.disabled && !x.closest('.cpm-nav-bar'), M = [...document.querySelectorAll('.cpm-velo150,[role="dialog"]')].reverse(); for (const m of M) { const q = [...m.querySelectorAll('button')].filter(V), x = q.find(x => /^chiudi/i.test(x.innerText.trim())) || q.find(x => x.innerText.trim().length > 8); if (x) { x.click(); return 1; } } return 0; }); n += c; await sleep(500); } return n; }
 async function dopo(tipo, ferma) { /* B C D */
   const naz = tipo === 'naz';
-  const page = naz ? await apri(() => { const q = JSON.parse(fs.readFileSync(new URL('./fixtures/save-2729-nazionale.json', import.meta.url), 'utf8')); const P = q.player || q; return { ...P, weekLived: true, hasAgent: false, agentCheckin: null }; }) : await apri({ week: 36, weekLived: true });
+  const page = naz ? await apri(() => { const q = JSON.parse(fs.readFileSync(new URL('./fixtures/save-2729-nazionale.json', import.meta.url), 'utf8')); const P = q.player || q; return { ...P, weekLived: true, hasAgent: false, agentCheckin: null, agentHint: { n: 9, s: 2, w: 9, due: null } }; }) : await apri({ week: 36, weekLived: true });
   await pulisci(page); await sleep(400); const w0 = (await stato(page)).w;
   const in1 = await page.evaluate(n => n ? window.__CPM_CAREER.apriNaz55() : null, naz);
   if (!naz) { await tasto(page, '^(⚽|🏆|🌍)? ?gioca vs', 8000); await sleep(1500); }
