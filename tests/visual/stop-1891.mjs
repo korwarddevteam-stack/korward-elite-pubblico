@@ -8,12 +8,12 @@
    dov'e' rispetto alla radice.
    Misure per scena: passo del pallone nel primo fotogramma dello stop; distanza piede-pallone nell'ultimo fotogramma dello stop.
    Verde: in ogni scena passo <= 0,7 u e piede-pallone <= 0,45 u (almeno 5 scene con lo stop).
-   Rosso CPM_ROSSO=1 (__CPM_NO_G1891): almeno 4 scene con passo > 0,9 u o piede-pallone > 0,6 u. ~4 minuti a braccio. */
+   Rosso CPM_ROSSO=1 (__CPM_NO_G1891 + 2708 + 2710): almeno 4 scene fuori dalle soglie del verde (dal giro 2708 il pallone arriva piu' piano e lo scarto senza correzione e' 0,8-1,1 u). ~4 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/stop-1891' + (ROSSO ? '-rosso' : '');
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '187:0,52:2,188:1,111:0,141:2,113:2', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1891' : '' } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '187:0,52:2,188:1,111:0,141:2,113:2', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1891,__CPM_NO_G2708,__CPM_NO_G2710' : '' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const d = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'));
 const pos = b => [b.x - 50, (b.y - 50) * 0.68];
@@ -29,6 +29,6 @@ for (const [gk, fr] of Object.entries(d)) {
 }
 console.log((ROSSO ? '[rosso] ' : '[verde] ') + 'stop del compagno: ' + righe.join(' · ') + ` → scene con lo stop ${scene}, fuori soglia ${male}, brutte ${brutte}`);
 if (scene < 5) { console.log('❌ NON GIUDICATO: meno di 5 scene con lo stop del compagno'); process.exit(2); }
-if (ROSSO) { if (brutte >= 4) { console.log('✅ prova del rosso riuscita: senza la correzione il pallone salta sul compagno o gli resta accanto'); process.exit(0); } console.log('❌ PROVA DEL ROSSO FALLITA'); process.exit(2); }
+if (ROSSO) { if (male >= 4) { console.log('✅ prova del rosso riuscita: senza la correzione il pallone salta sul compagno o gli resta accanto'); process.exit(0); } console.log('❌ PROVA DEL ROSSO FALLITA'); process.exit(2); }
 if (male) { console.log('❌ lo stop del compagno non e\' sul suo piede'); process.exit(2); }
 console.log('✅ lo stop del compagno e\' sul suo piede e il pallone ci rotola');
