@@ -23374,14 +23374,14 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_eh948){}out.y=0;return out;};
       {const S9=sr.current,K9=S9._k96,_W9=(typeof window!=='undefined')?window:{};
        if(S9._hm1700){S9._hm1700=0;heroMark.visible=true;}if(S9._on1700||(S9._o1800&&S9._o1800.L&&S9._o1800.L[3]>0.4)){S9._hm1700=1;heroMark.visible=false;}/* [giro 1700] nel primo piano niente freccia */
-       S9._sh948=1;if(S9._hm1276){S9._hm1276=0;heroMark.visible=true;}/* [giro 1276] finito lo zoom torna la freccia */try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
+       S9._sh948=1;S9._z2658=null;if(S9._hm1276){S9._hm1276=0;heroMark.visible=true;}/* [giro 1276] finito lo zoom torna la freccia */try{const _k9=S9._actSitKey403,_Z9=S9._z710;let Z9=S9._p948;
         if(!_W9.__CPM_NO_G948&&K9&&K9.on&&awayGkMesh&&ball&&isResult&&!P.ceremony&&!P.shootout&&_Z9&&_Z9.k===_k9&&_Z9.arm&&((Z9&&Z9.k===_k9)||hlPostArcType==='assist_shot'||_W9.__CPM_NO_G1979)/* [giro 1979] la bandiera della parata resta armata dall'azione prima finche' la nuova non parte: lo zoom scattava sulla corsa dell'eroe, fuori quadro per 1,1 s */&&!(S9._a1807&&S9._a1807.on)&&!(S9._o1800&&S9._o1800.tg&&S9._o1800.t>=0)/* [giro 1807] li' la camera e' gia' sulla porta e stringe da se'; e finito il primo piano non riparte sopra il finale dell'eroe */){
           if(!Z9||Z9.k!==_k9)Z9=S9._p948={k:_k9,t:0,tc:null,w:0};
           Z9.t+=aDt;if(Z9.tc==null&&hlPostArcType!=="assist_shot")Z9.tc=Z9.t;
           const _sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};const _e9=(Z9.tc==null)?0:Z9.t-Z9.tc;
           const w9=_sm(Z9.t/0.35)*(1-_sm((_e9-1.2)/0.45))*(1-_sm((Z9.t-2.6)/0.45));Z9.w=w9;
           if(w9>0.002&&!_W9.__CPM_NO_G1276){heroMark.visible=w9<0.15;S9._hm1276=1;}if(w9>0.15&&_W9.__CPM_HM1276){try{const H=_W9.__CPM_HM1276;H.zoom=(H.zoom|0)+1;if(heroMark.visible)H.vis=(H.vis|0)+1;}catch(_e){}}/* testimone: fotogrammi di zoom e quanti con la freccia accesa *//* [giro 1276 PO-1503, rosso __CPM_NO_G1276] LA FRECCIA DELL'EROE NON ENTRA NEL PRIMO PIANO DEL PORTIERE. La freccia e' un cono di misura fissa nel mondo, 3 u sopra l'eroe: con l'ottica stretta a 14 gradi lo zoom la ingrandiva 3,3 volte e, con l'eroe fuori dal quadro sotto la camera (ndc y -2,04), restava solo lei, enorme, in basso nel primo piano (partita vera seme 21 al tramonto, «Cross sul secondo palo», segnalato dal thread delle azioni). In questo quadro la storia e' il portiere: la freccia si spegne finche' lo zoom pesa e torna quando esce. */
-          if(w9>0.002){const Q9=S9._q948||(S9._q948={q:new THREE.Quaternion(),l:new THREE.Quaternion(),c:new THREE.Vector3(),v:new THREE.Vector3(),h:new THREE.Vector3()});
+          const _str2658=(w9)=>{const Q9=S9._q948||(S9._q948={q:new THREE.Quaternion(),l:new THREE.Quaternion(),c:new THREE.Vector3(),v:new THREE.Vector3(),h:new THREE.Vector3()});
             const gp=_gk948(Q9.h),bx=ball.position.x,by=Math.max(0.11,ball.position.y),bz=ball.position.z,f0=camera.fov;
             const _nb=Z9.tc==null&&Math.hypot(bx-gp.x,bz-gp.z)<14;/* dopo il contatto la respinta esce dal quadro: si resta sul portiere (seguirla allargava e stringeva l'ottica a ogni rimbalzo) */
             Q9.q.copy(camera.quaternion);Q9.c.set(gp.x,0.9,gp.z);if(_nb)Q9.c.set(gp.x*0.65+bx*0.35,0.9*0.65+by*0.35,gp.z*0.65+bz*0.35);
@@ -23394,7 +23394,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               camera.quaternion.copy(Q9.q).slerp(Q9.l,w9);const _f9=Math.atan(t0+(tT-t0)*w9)*360/Math.PI;
               if(Math.abs(_f9-camera.fov)>1e-4){camera.fov=_f9;camera.updateProjectionMatrix();}S9._sh948=(t0+(tT-t0)*w9)/t0;}
             else camera.quaternion.copy(Q9.q);
-            camera.updateMatrixWorld(true);}}
+            camera.updateMatrixWorld(true);}
+          /* [giro 2658 PO-2885, rosso __CPM_NO_G2658, guardiano parata-cross-2658] SUL CROSS LA CAMERA DEL COMPAGNO (giro 1281) VIENE DOPO E RISCRIVE POSIZIONE E SGUARDO: senza ripetere qui sotto
+             la stessa mira restava solo l'ottica stretta. MISURATO (partita vera seme 1234, cross parato): ottica a 17 gradi sul pallone che rotola, portiere fuori dal quadro per 1,2 s, prato ingrandito. */
+          if(w9>0.002){S9._z2658={w:w9,f:camera.fov,s:_str2658};_str2658(w9);}}
         else if(Z9&&Z9.k!==_k9)Z9.w=0;}catch(_e948){}}
       /* [giro 1703 PO-1930, rosso __CPM_NO_G1703, guardiano volo-1703] LA CAMERA CHIUDE SUL TIRO DELL'EROE. MISURATO (film-1700, 412 px): dal
          calcio alla rete l'eroe sta a meta' quadro con mezzo schermo di prato vuoto sotto di lui, la porta larga 0,45 del quadro e il pallone
@@ -23721,7 +23724,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             if(A.f74){const am=Math.atan2(m8.position.x-A.p.x,m8.position.z-A.p.z),e=Math.atan2(47-A.p.x,-A.p.z)-am,c=am+clamp(Math.atan2(Math.sin(e),Math.cos(e)),-0.13,0.13);x8=A.p.x+Math.sin(c)*14;z8=A.p.z+Math.cos(c)*14;}
             if(!_no88&&!A.f74){const ab=Math.atan2(ball.position.x-A.p.x,ball.position.z-A.p.z),r=Math.hypot(x8-A.p.x,z8-A.p.z),e=Math.atan2(x8-A.p.x,z8-A.p.z)-ab,d=Math.atan2(Math.sin(e),Math.cos(e));const u8=hlPostArcType==='in_net'&&!window.__CPM_NO_G2134?0.11:0.12;if(!fly&&Math.abs(d)>u8){const c=ab+Math.sign(d)*u8;x8=A.p.x+Math.sin(c)*r;z8=A.p.z+Math.cos(c)*r;}}if(A.h75&&!A.f74){const am=Math.atan2(m8.position.x-A.p.x,m8.position.z-A.p.z),r=Math.hypot(x8-A.p.x,z8-A.p.z),e=Math.atan2(x8-A.p.x,z8-A.p.z)-am,c=am+clamp(Math.atan2(Math.sin(e),Math.cos(e)),-A.h75,A.h75);x8=A.p.x+Math.sin(c)*r;z8=A.p.z+Math.cos(c)*r;}/* [giro 2275] ma sulla parata mai tanto da perdere il compagno: niente andata e ritorno *//* il pallone ha l'ultima parola: respinta o tiro, resta lui nel quadro */
             A.L.x+=(x8-A.L.x)*k;A.L.y+=(ty+0.7*w8-A.L.y)*k;A.L.z+=(z8-A.L.z)*k;/* [giro 1808] un poco verso la porta, e piu' in alto: a camera bassa meta' schermo era prato */
-            if(!_no81){camera.position.copy(A.p);camera.lookAt(A.L);camera.updateMatrixWorld(true);}
+            if(!_no81){camera.position.copy(A.p);camera.lookAt(A.L);camera.updateMatrixWorld(true);const z58=S81._z2658;if(z58&&!(typeof window!=='undefined'&&window.__CPM_NO_G2658)){camera.fov=z58.f;camera.updateProjectionMatrix();z58.s(z58.w);}/* [giro 2658] il primo piano del portiere, da questa camera */}
             /* [giro 1285] il testimone del dribbling (__CPM_G226W, scritto PRIMA di questo blocco) legge la camera della regia: da qui la
                camera disegnata e' questa. La riga del fotogramma prende la posizione vera (regola 241: si misura lo schermo). */
             if(!_no81&&typeof window!=='undefined'&&window.__CPM_G226W){try{const W=window.__CPM_G226W,w=W[W.length-1];if(w&&w.ck===+(S81._ck226||0).toFixed(3))w.c=[+A.p.x.toFixed(2),+A.p.y.toFixed(2),+A.p.z.toFixed(2)];}catch(_e){}}
