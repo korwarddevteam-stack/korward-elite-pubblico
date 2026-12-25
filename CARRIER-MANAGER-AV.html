@@ -21549,7 +21549,7 @@ function _specchiaClip23(clip,root,nome){try{
    della base. Lato +1 = tocco col destro verso destra; lato -1 = specchio (ossa _l<->_r, angoli laterali col segno opposto).
    SCHEMA RIUSABILE per il doppio passo (PO-505): stessa funzione, altra tabella di chiavi. Rosso __CPM_NO_G570 (torna `change`). */
 const CHIAVI570=[
-  {u:0.00},
+  {u:0.00,lenta:[0.56,0.16]},
   {u:0.18,o:{pelvis:{U:9},spine_02:{F:-6},thigh_r:{R:-10},calf_r:{R:-42}}},
   {u:0.38,o:{pelvis:{U:-12},spine_02:{F:10,R:-6},thigh_r:{F:-28,U:26,R:16},calf_r:{R:-22},foot_r:{R:-14},thigh_l:{R:6},calf_l:{R:-24},upperarm_l:{F:38},upperarm_r:{F:-22}}},
   {u:0.56,o:{pelvis:{U:-26},spine_02:{F:12,R:-10},thigh_r:{F:-10,R:24},calf_r:{R:-40},thigh_l:{R:-16},calf_l:{R:-26},upperarm_l:{F:30},upperarm_r:{F:-14}}},
@@ -21559,13 +21559,15 @@ const CHIAVI570=[
    sombrero, hocus pocus e velo nascono sopra la clip di conduzione (1,375 s) e si giocano in 0,55 s: la corsa sotto la finta girava a 2,5
    volte la sua velocita' (polpacci a 40-50 gradi per fotogramma). La durata del gesto non cambia: qui la base viene ricampionata piu' lenta
    (0,42), cosi' nel tempo del gesto le gambe fanno i passi che farebbero davvero, e sopra restano le stesse pose della finta. */
-function _lenta2317(base,K){if(!base||(typeof window!=='undefined'&&window.__CPM_NO_G2317))return base;
-  if([CHIAVI570,CHIAVI572,CHIAVI575R,CHIAVI575F,CHIAVI578V,CHIAVI584,CHIAVI585,CHIAVI586,CHIAVI588].indexOf(K)<0)return base;
-  if(base._lenta2317)return base._lenta2317;
+function _lenta2317(base,K,lato){if(!base||(typeof window!=='undefined'&&window.__CPM_NO_G2317))return base;
+  if(!(K&&K[0]&&K[0].lenta))return base;/* la tabella lo chiede nella prima riga */
+  /* lenta = [destro, mancino]: punto della corsa (secondi della clip) da cui parte la base. Scelto misurando undici punti del passo per ogni
+     finta e per ogni lato, perche' la gamba che lavora sia libera e il gesto resti largo come prima; fra i due lati c'e' circa mezzo passo. */
+  const off=K[0].lenta[lato<0?1:0],c0='_lenta2317_'+off;if(base[c0])return base[c0];
   const D=base.duration,NF=Math.max(2,Math.round(D*30)+1),T=[];for(let i=0;i<NF;i++)T.push(Math.min(D,i/30));
-  const tr=base.tracks.map(t=>{const f=t.createInterpolant(),v=[];T.forEach(x=>{const r=f.evaluate(x*0.42);for(let j=0;j<r.length;j++)v.push(r[j]);});return new t.constructor(t.name,T.slice(),v);});
-  return base._lenta2317=new THREE.AnimationClip(base.name,D,tr);}
-function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(base,K);/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
+  const tr=base.tracks.map(t=>{const f=t.createInterpolant(),v=[];T.forEach(x=>{const r=f.evaluate(Math.min(D,off+x*0.42));for(let j=0;j<r.length;j++)v.push(r[j]);});return new t.constructor(t.name,T.slice(),v);});
+  return base[c0]=new THREE.AnimationClip(base.name,D,tr);}
+function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(base,K,lato);/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
   if(!base||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
   /* [giro 1347 PO-1574] il corpo di riserva («regular») chiama la testa «Head»: senza questo nessun gesto costruito qui nasceva su di lui
      (scambio di maglia, esultanze: stava fermo nella sua idle). La riga «head» delle tabelle vale per «Head». Rosso __CPM_NO_G1347B. */
@@ -21607,7 +21609,7 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(
    destra; coscia R+ = piede avanti, F- = piede a destra, polpaccio R- = ginocchio piegato; busto F+ = testa verso destra; bacino
    U- = si gira a destra. Lato -1 = specchio (si comincia col sinistro). Rosso __CPM_NO_G572 (torna `change`). */
 const CHIAVI572=[
-  {u:0.00},
+  {u:0.00,lenta:[0.56,0.16]},
   {u:0.10,o:{spine_02:{F:-4},calf_l:{R:-10},calf_r:{R:-14}}},
   {u:0.20,o:{pelvis:{U:8},spine_02:{F:-7},thigh_r:{R:34,F:22},calf_r:{R:-46},thigh_l:{R:-4},calf_l:{R:-14},upperarm_r:{F:-16},upperarm_l:{F:10}}},
   {u:0.31,o:{pelvis:{U:-8},spine_02:{F:8},thigh_r:{R:36,F:-14,U:18},calf_r:{R:-58},foot_r:{R:-10},thigh_l:{R:-6},calf_l:{R:-16},upperarm_l:{F:30},upperarm_r:{F:-14}}},
@@ -21630,7 +21632,7 @@ function _doppio572(base,root,lato,nome){return _sterzata570(base,root,lato,nome
    gira a sinistra. Lato -1 = specchio (mancino). Arriva sull'eroe come gesto di PREPARAZIONE (hlPreDribble -> 'elastico', tratto
    «feint» della sequenza), come il velo del giro 578. Rosso __CPM_NO_G584 (niente clip: la scena torna sospesa dalla pesca). */
 const CHIAVI584=[
-  {u:0.00},
+  {u:0.00,lenta:[0.32,0.64]},
   {u:0.16,o:{pelvis:{U:-6},spine_02:{F:6,R:-4},thigh_r:{R:16,F:-6},calf_r:{R:-30},calf_l:{R:-20},upperarm_l:{F:16},upperarm_r:{F:-12}}},
   {u:0.34,o:{pelvis:{U:-14},spine_02:{F:14,R:-6},thigh_r:{R:22,F:-28},calf_r:{R:-22},foot_r:{U:-22},thigh_l:{R:-4},calf_l:{R:-24},upperarm_l:{F:36},upperarm_r:{F:-18}}},
   {u:0.48,o:{pelvis:{U:8},spine_02:{F:-8,R:-6},thigh_r:{R:26,F:26},calf_r:{R:-30},foot_r:{U:18},thigh_l:{R:-6},calf_l:{R:-26},upperarm_l:{F:14},upperarm_r:{F:-36}}},
@@ -21650,7 +21652,7 @@ function _elastico584(base,root,lato,nome){return _sterzata570(base,root,lato,no
    _somb586 nel ciclo e il tratto «feint» di DRIBBLE_SHOT in src/11). Rosso __CPM_NO_G586. */
 const SOMB586_H=2.9;/* quota massima del pallone sopra il suo centro a terra (u): sopra la testa del difensore, misurata dal testimone */
 const CHIAVI586=[
-  {u:0.00},
+  {u:0.00,lenta:[0.32,0.08]},
   {u:0.16,o:{spine_02:{R:-6},thigh_r:{R:14},calf_r:{R:-26},calf_l:{R:-18},upperarm_l:{F:12},upperarm_r:{F:-12}}},
   {u:0.30,o:{pelvis:{R:4},spine_02:{R:6},thigh_r:{R:30},calf_r:{R:-8},foot_r:{R:18},thigh_l:{R:-6},calf_l:{R:-32},upperarm_l:{F:28},upperarm_r:{F:-28}}},
   {u:0.44,o:{pelvis:{R:8},spine_02:{R:14},thigh_r:{R:62},calf_r:{R:-6},foot_r:{R:-16},thigh_l:{R:-10},calf_l:{R:-26},upperarm_l:{F:40},upperarm_r:{F:-40}}},
@@ -21672,7 +21674,7 @@ function _sombrero586(base,root,lato,nome){return _sterzata570(base,root,lato,no
    polpaccio R- = ginocchio piegato; piede U- = punta in fuori; busto R- = avanti; bacino U+ = si gira a sinistra. Lato -1 =
    specchio (mancino). Il pallone fra le gambe lo fa il volo del tratto (tipo 'tunnel', vedi «TUNNEL585 VOLO»). Rosso __CPM_NO_G585. */
 const CHIAVI585=[
-  {u:0.00},
+  {u:0.00,lenta:[0.48,0.08]},
   {u:0.12,o:{pelvis:{U:-4},spine_02:{R:-6},thigh_r:{R:-18},calf_r:{R:-40},calf_l:{R:-22},upperarm_l:{F:14},upperarm_r:{F:-10}}},
   {u:0.24,o:{pelvis:{U:-8},spine_02:{R:-12,F:-4},thigh_r:{R:50,F:8},calf_r:{R:-4},foot_r:{U:-34},thigh_l:{R:-6},calf_l:{R:-30},upperarm_l:{F:24},upperarm_r:{F:-24}}},
   {u:0.36,o:{pelvis:{U:-4},spine_02:{R:-12,F:-6},thigh_r:{R:20,F:4},calf_r:{R:-40},foot_r:{U:-10},calf_l:{R:-22},upperarm_l:{F:18},upperarm_r:{F:-16}}},
@@ -21696,7 +21698,7 @@ function _tunnel585(base,root,lato,nome){return _sterzata570(base,root,lato,nome
    F- = testa a sinistra; bacino U- = si gira a destra). Lato -1 = specchio (mancino). Arriva sull'eroe come gesto di PREPARAZIONE
    (hlPreDribble -> 'hocus', tratto «feint» della sequenza), come elastico (584) e velo (578). Rosso __CPM_NO_G588. */
 const CHIAVI588=[
-  {u:0.00},
+  {u:0.00,lenta:[0.52,0.24]},
   {u:0.15,o:{pelvis:{U:-6},spine_02:{F:-4},thigh_l:{R:6},calf_l:{R:-18},upperarm_l:{F:16},upperarm_r:{F:-14}}},
   {u:0.32,o:{pelvis:{U:-12},spine_02:{F:-8,R:4},thigh_l:{R:4},calf_l:{R:-22},thigh_r:{R:-12,F:18},calf_r:{R:-32},upperarm_l:{F:30},upperarm_r:{F:-26}}},
   {u:0.48,o:{pelvis:{U:-16},spine_02:{F:-10,R:6},thigh_l:{R:4},calf_l:{R:-24},thigh_r:{R:-16,F:32},calf_r:{R:-38},foot_r:{U:14},upperarm_l:{F:40},upperarm_r:{F:-32}}},
@@ -21717,14 +21719,14 @@ function _hocus588(base,root,lato,nome){return _sterzata570(base,root,lato,nome|
    FINTA DI CORPO (lato +1): baricentro giu', passo e spalla a SINISTRA senza toccare il pallone, poi spinta dall'altra parte e uscita
    a destra col destro d'esterno. Lato -1 = specchio (mancino). Rosso __CPM_NO_G575 (tornano entrambi `change`). */
 const CHIAVI575R=[
-  {u:0.00},
+  {u:0.00,lenta:[0.48,0.56]},
   {u:0.16,o:{pelvis:{U:-7},spine_02:{F:5},thigh_r:{R:-10},calf_r:{R:-42},calf_l:{R:-14}}},
   {u:0.36,o:{pelvis:{U:14},spine_02:{F:-10,R:-6},thigh_r:{R:22,F:20,U:-28},calf_r:{R:-20},foot_r:{R:-12},thigh_l:{R:6},calf_l:{R:-26},upperarm_r:{F:-38},upperarm_l:{F:22}}},
   {u:0.56,o:{pelvis:{U:30},spine_02:{F:-12,R:-10},thigh_r:{R:-14,F:8},calf_r:{R:-38},thigh_l:{R:22},calf_l:{R:-30},upperarm_r:{F:-30},upperarm_l:{F:14}}},
   {u:0.78,o:{pelvis:{U:16},spine_02:{F:-6,R:-5},thigh_l:{R:10},calf_l:{R:-15},upperarm_r:{F:-14},upperarm_l:{F:6}}},
   {u:1.00}];
 const CHIAVI575F=[
-  {u:0.00},
+  {u:0.00,lenta:[0.16,0.56]},
   {u:0.14,o:{spine_02:{F:-4},calf_l:{R:-16},calf_r:{R:-16}}},
   {u:0.32,o:{pelvis:{U:16},spine_02:{F:-28,R:-8},thigh_l:{F:16,R:10},calf_l:{R:-30},thigh_r:{R:-6},calf_r:{R:-22},upperarm_r:{F:-30},upperarm_l:{F:10}}},
   {u:0.48,o:{pelvis:{U:2},spine_02:{F:4,R:-8},thigh_l:{F:8},calf_l:{R:-34},thigh_r:{R:-4},calf_r:{R:-26}}},
@@ -22598,7 +22600,7 @@ function _esulta577(idle,root,nome){return _sterzata570(_fermo577(idle),root,1,n
    specchio (mancino). Arriva sull'eroe come gesto di PREPARAZIONE (hlPreDribble → 'velo', tratto «feint» della sequenza). Rosso
    __CPM_NO_G578 (niente clip: il tratto torna alla finta generica, la scena torna sospesa). */
 const CHIAVI578V=[
-  {u:0.00},
+  {u:0.00,lenta:[0.16,0.56]},
   {u:0.14,o:{spine_02:{R:-6},calf_l:{R:-18},calf_r:{R:-18},upperarm_l:{F:8},upperarm_r:{F:-8}}},
   {u:0.32,o:{pelvis:{U:6},spine_02:{F:-6,R:-4},thigh_r:{R:42,F:-6},calf_r:{R:-62},foot_r:{R:12},thigh_l:{R:-4},calf_l:{R:-22},upperarm_l:{F:24},upperarm_r:{F:-26}}},
   {u:0.48,o:{pelvis:{U:16},spine_02:{F:8,R:-6},thigh_r:{R:34,F:24},calf_r:{R:-66},foot_r:{R:10},thigh_l:{R:-6},calf_l:{R:-24},upperarm_l:{F:30},upperarm_r:{F:-20}}},
@@ -25623,13 +25625,18 @@ function ThreeMatchView(props){
       const _n2315=!(typeof window!=='undefined'&&window.__CPM_NO_G2315);
       for(let i=0;i<2;i++){const F=P.f[i];
         if(on&&!F.pin&&!F.st){F.pin=F.p.copy(T[i]);if(P.o29)F.pin.add(P.o29[i]);/* [giro 2029] chi si ferma tiene il piede dov'era */F.q.copy(Q[i]);F.gr1022=T[i].y<=Math.min(T[0].y,T[1].y)+0.03;}/* anche il piede in aria: se la posa lo chiede altrove ci va con un passo, non in un fotogramma */
+        /* [giro 2364 PO-2591, rosso __CPM_NO_G2364] IL PIEDE CHE SI STACCA NON SCATTA. Quando parte un gesto la presa si scioglie in 0,15 s; se in quel
+           tempo la posa si allontanava piu' di 0,6 (rovesciata, colpo di testa) la presa saltava sulla posa in UN fotogramma, un piede alla volta:
+           55-65 gradi di caviglia in 33 ms. Ora il punto di presa resta a quella distanza massima e si consuma col peso, senza salto. */
+        if(!on&&F.pin&&!av._isGk&&!(typeof window!=='undefined'&&window.__CPM_NO_G2364)){const m=_PASSI469.salto*0.98,d=F.pin.distanceTo(T[i]);if(d>m)F.pin.sub(T[i]).multiplyScalar(m/d).add(T[i]);
+          if(!F.sc64&&F.qo){F.sc64=true;F.q.copy(F.qo);}}else F.sc64=false;/* anche la direzione: dal piede com'era disegnato alla posa, senza ricavare l'imbardata (con la punta in giu' l'asse di riferimento cambiava e il piede si girava di 120-156 gradi in un fotogramma) */
         if(F.pin&&F.pin.distanceTo(T[i])>(P.tol1022?1.2:_n29?0.95:_PASSI469.salto)){F.pin.copy(T[i]);F.q.copy(Q[i]);F.st=null;F.gr1022=T[i].y<=Math.min(T[0].y,T[1].y)+0.03;}}
       if(on&&!passa){let k=-1,dk=P.tol1022||_PASSI469.tol;for(let i=0;i<2;i++){const F=P.f[i];if(!F.pin)continue;const d=Math.hypot(F.pin.x-T[i].x,F.pin.z-T[i].z);if(d>dk&&!(_vy500&&T[1-i].y>T[i].y+0.02)){dk=d;k=i;}}/* [giro 500] si passa solo con l'altro piede in appoggio nella posa (non piu' alto di 2 cm): se la clip alza l'altro piede il passo aspetta che torni giu' */
         if(k>=0){const F=P.f[k];F.st={from:F.sf.copy(F.pin),qf:F.sq.copy(F.q),u:0,h:_n2315?Math.min(_PASSI469.alza,0.035+0.3*Math.hypot(F.pin.x-T[k].x,F.pin.z-T[k].z)):null};}}
       for(let i=0;i<2;i++){const F=P.f[i];if(!F.pin)continue;
         if(F.st){F.st.u=Math.min(1,F.st.u+(aDt>0?aDt/(F.st.h!=null?0.26:_PASSI469.dur):1));const u=F.st.u,uh=Math.min(1,Math.max(0,(u-0.2)/0.6)),e=uh*uh*(3-2*uh);F.pin.lerpVectors(F.st.from,T[i],e);F.lift500=F.st.h!=null?Math.pow(Math.sin(Math.PI*u),2)*F.st.h:Math.sqrt(Math.sin(Math.PI*u))*_PASSI469.alza;F.pin.y+=F.lift500;/* prima si alza, poi va, poi scende: il piede non striscia */F.q.copy(F.st.qf).slerp(Q[i],e);if(u>=1){F.pin.copy(T[i]);F.q.copy(Q[i]);F.st=null;F.gr1022=true;}}
-        W.G.copy(T[i]).lerp(F.pin,P.w);if(_vy500)W.G.y=T[i].y+(F.st?F.lift500:0)*P.w;if(P.tol1022)W.G.y=T[i].y+(Math.min(T[0].y,T[1].y)-T[i].y)*P.w;/* [giro 1022 pezzo 5] corsetta da ferma: i due piedi alla quota del piede piu' basso della posa, cioe' a terra, niente marcia sul posto *//* [giro 500] quota dalla posa */W.qg.copy(Q[i]).slerp(F.q,P.w);if(_vy500&&!P.tol1022&&!(F.gr1022&&!F.st&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022D)))_imbardata500(W.qg,Q[i]);/* [giro 1022 pezzo 5, rosso __CPM_NO_G1022D] piede piantato A TERRA (presa col piede in appoggio o fine di un passo): tiene tutta la sua direzione, non solo l'imbardata; la posa ferma ondeggia e la punta strisciava (misurato: 6% dei fotogrammi in presa oltre 0,4 u/s di punta). Il piede piantato in aria resta come al giro 500 *//* [giro 1022 pezzo 5] corsetta da ferma: il piede piantato tiene anche la sua direzione (quella della posa oscilla e la punta strisciava) */
-        if(W.G.distanceToSquared(T[i])>1e-8||Math.abs(W.qg.dot(Q[i]))<0.99999){const g=gambe[i];_gamba469(g[0],g[1],g[2],W.G,W.qg,fw);}
+        W.G.copy(T[i]).lerp(F.pin,P.w);if(_vy500)W.G.y=T[i].y+(F.st?F.lift500:0)*P.w;if(P.tol1022)W.G.y=T[i].y+(Math.min(T[0].y,T[1].y)-T[i].y)*P.w;/* [giro 1022 pezzo 5] corsetta da ferma: i due piedi alla quota del piede piu' basso della posa, cioe' a terra, niente marcia sul posto *//* [giro 500] quota dalla posa */W.qg.copy(Q[i]).slerp(F.q,P.w);if(_vy500&&!F.sc64&&!P.tol1022&&!(F.gr1022&&!F.st&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022D)))_imbardata500(W.qg,Q[i]);/* [giro 1022 pezzo 5, rosso __CPM_NO_G1022D] piede piantato A TERRA (presa col piede in appoggio o fine di un passo): tiene tutta la sua direzione, non solo l'imbardata; la posa ferma ondeggia e la punta strisciava (misurato: 6% dei fotogrammi in presa oltre 0,4 u/s di punta). Il piede piantato in aria resta come al giro 500 *//* [giro 1022 pezzo 5] corsetta da ferma: il piede piantato tiene anche la sua direzione (quella della posa oscilla e la punta strisciava) */
+        (F.qo||(F.qo=new THREE.Quaternion())).copy(W.qg);if(W.G.distanceToSquared(T[i])>1e-8||Math.abs(W.qg.dot(Q[i]))<0.99999){const g=gambe[i];_gamba469(g[0],g[1],g[2],W.G,W.qg,fw);}
 }
       gambe.forEach(g=>g.forEach(_uscita469));P.w0=P.w;if(P.o29)P.o29.forEach(o=>o.set(0,0,0));
       if(typeof window!=='undefined'&&window.__CPM_PIEDI451){const S=window.__CPM_P469||(window.__CPM_P469={att:0,passi:0});S.att++;}
@@ -25711,11 +25718,17 @@ function ThreeMatchView(props){
     const _togli2316=av=>{const L=av._l2316;if(!L||!L.attivo||L.v!==av.visualRoot)return;for(const o of L.o){const b=o.b;if(o.g){const u=b.userData;if(u.q469o&&b.quaternion.equals(u.q469o))b.quaternion.copy(u.q469i);}if(o.s&&b.quaternion.equals(o.out))b.quaternion.copy(o.raw);}};
     const _liscio2316=(av,dt)=>{const ph=propsRef.current&&propsRef.current.matchPhase,L0=av._l2316;
       if(av._isGk||av._carta9||!ph||ph.slice(0,3)!=='hl_'||ceremonyT>=0||dt>0.06||!(dt>0)||(typeof window!=='undefined'&&window.__CPM_NO_G2316)){if(L0)L0.attivo=false;return;}
-      const v=av.visualRoot,p=av.root.position;let L=L0;if(!L||L.v!==v){L=av._l2316={v,attivo:false,o:[],x:0,z:0};v.traverse(b=>{if(b.isBone&&_OS2316.test(b.name)&&!L.o.some(o=>o.b.name===b.name))L.o.push({b,g:/^(pelvis|thigh|calf|foot)/.test(b.name),s:false,vel:0,raw:b.quaternion.clone(),out:b.quaternion.clone(),d:new THREE.Quaternion()});});}
-      const nuovo=!L.attivo||Math.hypot(p.x-L.x,p.z-L.z)>1.2;L.attivo=true;L.x=p.x;L.z=p.z;const gesto=!!(av._gName||av._gPrev||(av._gw||0)>0.9),k=Math.exp(-dt/0.055),passo=dt*30;
+      const v=av.visualRoot,p=av.root.position;let L=L0;if(!L||L.v!==v){L=av._l2316={v,attivo:false,o:[],x:0,z:0};v.traverse(b=>{if(b.isBone&&_OS2316.test(b.name)&&!L.o.some(o=>o.b.name===b.name))L.o.push({b,g:/^(pelvis|thigh|calf|foot)/.test(b.name),pie:/^foot/.test(b.name),s:false,vel:0,raw:b.quaternion.clone(),out:b.quaternion.clone(),d:new THREE.Quaternion()});});}
+      const nuovo=!L.attivo||Math.hypot(p.x-L.x,p.z-L.z)>1.2;L.attivo=true;L.x=p.x;L.z=p.z;const gesto=!!(av._gName||av._gPrev||(av._gw||0)>0.9);
+      /* [giro 2363 PO-2590, rosso __CPM_NO_G2363] L'INIZIO DEL GESTO NON SCATTA PIU' NEMMENO NELLE GAMBE. Misurato (stesse 15 scene): nel secondo
+         fotogramma del calcio polpaccio 44-56 gradi e piede 51, all'avvio della rovesciata piede 65, nel colpo di testa piede 59 con vicini a 20 e a
+         16. Nei primi quattro fotogrammi del gesto (peso che sale, sotto 0,82) lo scarto vale anche per le gambe e si consuma prima del contatto
+         (0,24 s dopo); nel colpo di testa, dove il piede non tocca il pallone, vale per i piedi fino alla fine. */
+      const on63=!(typeof window!=='undefined'&&window.__CPM_NO_G2363),ini63=on63&&!!av._gName&&(av._gw||0)<(av._gName==='volley'?0.95:0.82)/* la rovesciata colpisce piu' tardi (0,36 s) */,testa63=on63&&av._gName==='header';
+      const k=Math.exp(-dt/0.055),passo=dt*30;
       for(const o of L.o){const q=o.b.quaternion;if(nuovo){o.raw.copy(q);o.out.copy(q);o.s=false;o.vel=0;continue;}
         const w=q.angleTo(o.raw)/passo;/* radianti per trentesimo di secondo */if(o.s){o.d.slerp(_id2316,1-k);if(o.d.angleTo(_id2316)<0.004)o.s=false;}
-        if(w>0.21&&w>2*o.vel&&!(o.g&&gesto)){/* scarto = da dove l'osso si vedeva a dove la posa lo vuole, meno il passo che stava gia' facendo */
+        if(w>0.21&&w>2*o.vel&&!(o.g&&gesto&&!(ini63||(testa63&&o.pie)))){/* scarto = da dove l'osso si vedeva a dove la posa lo vuole, meno il passo che stava gia' facendo */
           _q2316.copy(q).normalize().invert();o.d.copy(o.out).normalize().multiply(_q2316);const a=o.d.angleTo(_id2316),l=Math.min(a,(o.vel*1.2+0.05)*passo);if(a>1e-4){o.d.slerp(_id2316,l/a);o.s=true;if(typeof window!=='undefined'&&window.__CPM_G2316){window.__CPM_G2316.n=(window.__CPM_G2316.n||0)+1;}}o.vel=Math.min(w,o.vel*1.5+0.05);}
         else o.vel=w;
         o.raw.copy(q);if(o.s)q.premultiply(o.d);o.out.copy(q);}};
