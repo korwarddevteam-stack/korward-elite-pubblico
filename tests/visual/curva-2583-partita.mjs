@@ -22,6 +22,7 @@ export async function partita2583(b, port, o) {
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1200);
   /* il salvataggio non ha derby: la coppia della giornata diventa un derby vero nella tabella del gioco */
   if (o.derby) await page.evaluate(([x, y]) => { DERBIES[x + '-' + y] = { name: 'Derby di prova', e: '⚡' }; }, [io, opp]);
+  if (o.v) await page.evaluate(v => { const f = variante2584; variante2584 = (r, a) => f(r, { ...a, ...v }); }, o.v);/* [giro 2584] solo per i film: fatti dell'eroe e scene gia' viste a richiesta */
   const via = await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} return window.__CPM_CAREER.playMatch(); }); if (via !== true) throw new Error('partita non aperta: ' + via);
   if (process.env.CPM_FOTO) { await sleep(900); await page.screenshot({ path: process.env.CPM_FOTO }); }
   await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 60000 });

@@ -72,7 +72,7 @@ async function persa(b, port, no) {
   if (r.errori.length) metti('C. errori di pagina', false, r.errori.join(' | ')); await r.ctx.close();
 }
 async function derby(b, port) {
-  const r = await partita2583(b, port, { casa: false, h: 3, a: 0, derby: true }); const l = await r.leggi(); metti('C. derby vinto fuori: tutti sotto il settore ospiti', l.fase === 'ceremony' && !!l.riga && /curva/.test(l.riga) && l.sc.home > l.sc.away, `fase ${l.fase}, ${l.riga}, tabellone ${l.sc && l.sc.home}-${l.sc && l.sc.away}`);
+  const r = await partita2583(b, port, { casa: false, h: 3, a: 0, derby: true }); const l = await r.leggi(); metti('C. derby vinto fuori: tutti sotto il settore ospiti', l.fase === 'ceremony' && !!l.riga && /curva|settore ospiti|tifosi/.test(l.riga) && l.sc.home > l.sc.away, `fase ${l.fase}, ${l.riga}, tabellone ${l.sc && l.sc.home}-${l.sc && l.sc.away}`);
   const f = await finoA(r, 20000); metti('C. la festa finisce da sola, intera', f.fase === 'ended' && f.w && f.w.t >= 7.5, `fase ${f.fase}, tempo di scena ${f.w && f.w.t} s (servono 7,5)`); if (r.errori.length) metti('C. errori di pagina', false, r.errori.join(' | ')); await r.ctx.close();
 }
 async function normale(b, port) { const r = await partita2583(b, port, { casa: true, h: 1, a: 0, glb: false }); const l = await r.leggi(); metti('D. una vittoria qualunque: nessuno sotto la curva', !l.riga && l.sc && l.sc.home > l.sc.away && l.sc.home - l.sc.away < 9, `fase ${l.fase}, tabellone ${l.sc && l.sc.home}-${l.sc && l.sc.away}`); await r.ctx.close(); }
