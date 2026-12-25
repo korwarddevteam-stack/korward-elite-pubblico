@@ -2461,6 +2461,7 @@ const getThisWeekMatchday=()=>{
       const newFired=[...(p.momentsFired||[]),careerMomentModal?.id].filter(Boolean);
       return{...p,
         worldMemory:newMem,momentsFired:newFired,
+        ...(careerMomentModal?.id==="cm_lotta_prestito_giocare"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2501)?{minuti2501:{a:absW154(p),r:ef.transferListed===true?"via":"resto"},...(ef.transferListed===true?{}:{dich769:{v:"restare",a:absW154(p),f:"agente"}})}:{}),/* [giro 2501] la risposta vale anche per il procuratore che si fa avanti */
         morale:clamp((p.morale||70)+(ef.morale||0),0,100),
         form:clamp((p.form||70)+(ef.form||0),30,95),
         coachTrust:clamp((p.coachTrust||60)+(ef.coachTrust||0),0,100),
@@ -4702,7 +4703,7 @@ const getThisWeekMatchday=()=>{
       d:(p)=>`Una volta la gente ti chiedeva una foto. Adesso ti chiede conto: del gol sbagliato, della partita di domenica, di dove finirà la stagione. ${piazzaVoice(p.club).luo.charAt(0).toUpperCase()+piazzaVoice(p.club).luo.slice(1)} parlano di te anche quando non ci sei.`,
       fx:(q)=>({morale:clamp((q.morale||70)-1,0,100),popularity:clamp((q.popularity||50)+2,0,100)})},
     {k:"concorrenza",f:"titolare",e:"⚔️",t:"È arrivato uno che gioca nel tuo ruolo",
-      can:(p)=>(p.age||18)>=23&&(p.age||18)<=31&&(p.season||1)>=4&&((p.coachTrust||60)<78),
+      can:(p)=>(p.age||18)>=23&&(p.age||18)<=31&&(p.season||1)>=4&&((p.coachTrust||60)<78)&&!domandaMinuti2501(p,"carta",3)/* [giro 2501] non nella settimana in cui ti chiedono se resti o vai */,
       d:(p)=>`Il club ha preso un giocatore del tuo ruolo, giovane e con la fila di gente che lo aspetta. Nessuno ti dice niente — e proprio per questo il messaggio arriva forte. La differenza la farà chi regge meglio le prossime settimane.`,
       fx:(q)=>({morale:clamp((q.morale||70)-2,0,100),form:clamp((q.form||60)+3,0,100)})},
     /* — IL VETERANO — */
