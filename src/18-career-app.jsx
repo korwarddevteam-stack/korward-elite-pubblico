@@ -15085,12 +15085,12 @@ const getThisWeekMatchday=()=>{
               return(<Card data-cpm="agente198-ora" style={{padding:"10px 12px 4px",borderLeft:"3px solid "+TH.warning,...((typeof window!=="undefined"&&window.__CPM_NO_G268)?{}:{scrollMarginTop:SP.sm})/* [giro 268] dal giro 260 (titolo solo in testata) lo scorrimento lo incollava al bordo, -0,11 px: un respiro sopra; rosso __CPM_NO_G268 */}}>
                 <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:TH.muted,marginBottom:2}}>Da fare ora</div>
                 {_rinOk&&_riga("contratto",player.contractExpired?"⛔ Contratto scaduto: sei svincolato":"📋 Il contratto scade a fine stagione",
-                  player.contractExpired?"Senza contratto non giochi: rinnova col club o cerca una squadra qui sotto.":("Il rinnovo si tratta fino alla settimana 35"+(player.hasAgent?" · il compito «Prepara rinnovo» vale +10% sull'offerta":"")+"."),
+                  player.contractExpired?((typeof window!=="undefined"&&window.__CPM_NO_G2470)?"Senza contratto non giochi: rinnova col club o cerca una squadra qui sotto.":(_mkt?"Senza contratto non giochi: rinnova col club o fai girare il nome qui sotto.":txOpen?"Senza contratto non giochi: rinnova col club o valuta le offerte delle squadre.":"Senza contratto non giochi: rinnova col club. Per cercare un'altra squadra il mercato riapre "+(week<19?"alla settimana 19.":"a inizio stagione."))):/* [giro 2470 · PO-2697] da svincolato a mercato chiuso «qui sotto» non c'era niente */("Il rinnovo si tratta fino alla settimana 35"+(player.hasAgent?" · il compito «Prepara rinnovo» vale +10% sull'offerta":"")+"."),
                   <Btn data-cpm="agente198-rinnovo" v="primary" fw onClick={openNegoModal}>📋 Negozia rinnovo</Btn>)}
                 {_tsk&&(()=>{var _cons2467=null;if(_g2467&&player.agent){try{var _a2467=agentAdvice(player,player.agent);_cons2467={sponsor:"immagine",spazio:"cerca_offerte",stipendio:"rinnovo",scadenza:isExpired49?null:"rinnovo"}[(_a2467.temi||[])[0]]||null;}catch(_e){}}
                   return _riga("compito","🤵 Compito della settimana",_g2467?"Scegline uno: vale fino alla prossima settimana.":"Ancora da assegnare per questa settimana.",
                   <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6}}>
-                    {TASKS.map(function(t){return(<button key={t.k} data-cpm={"agente198-compito-"+t.k} onClick={function(){_assegna198(t);}} className="cpm-press" title={t.d}
+                    {TASKS.filter(function(t){return !(t.k==="silenzio"&&(player.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G2470)));}).map(function(t){return(<button key={t.k} data-cpm={"agente198-compito-"+t.k} onClick={function(){_assegna198(t);}} className="cpm-press" title={t.d}
                       style={{minHeight:44,display:"flex",alignItems:"center",gap:6,padding:"6px 8px",borderRadius:RAD.sm,border:"1px solid "+(t.k==="rinnovo"&&_rinOk&&!player.contractExpired?TH.warning:TH.cardBorder),background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,lineHeight:1.2}}>
                       <span aria-hidden="true" style={{fontSize:FS.bodyLg,flexShrink:0}}>{t.e}</span><span style={{minWidth:0,display:"flex",flexDirection:"column",gap:1}}><span>{t.l}</span>
                         {_g2467&&<span data-cpm="effetto2467" style={{fontSize:FS.caption,fontWeight:FW.regular,color:(t.k==="cerca_offerte"&&!txOpen)?TH.faint:TH.muted,lineHeight:1.25}}>{t.k==="cerca_offerte"&&!txOpen?"solo a mercato aperto":t.b}</span>}
@@ -15113,6 +15113,7 @@ const getThisWeekMatchday=()=>{
                     o fondava l'accademia non vedeva quanto restava. Le voci sono le STESSE di weeklyEconomyFields (stipendio + sponsor −
                     commissione − staff − accademia); il premio gol dello scarpino non si conta perche' dipende dai gol. Solo lettura,
                     nessun numero del gioco cambia. Rosso __CPM_NO_G2469. */}
+                {!(typeof window!=='undefined'&&(window.__CPM_NO_G2469||window.__CPM_NO_G2470))&&player.contractExpired&&<div data-cpm="flusso2470-fermo" style={{margin:"8px 0 10px",padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider,fontSize:FS.caption,color:TH.muted,lineHeight:1.45}}><b style={{color:TH.text}}>Ogni settimana · conto fermo</b><br/>Senza contratto non entrano stipendio e sponsor, e procuratore, staff e accademia non costano finché non firmi.</div>}{/* [giro 2470] weeklyEconomyFields non muove il conto da svincolato */}
                 {!(typeof window!=='undefined'&&window.__CPM_NO_G2469)&&!player.contractExpired&&(()=>{const wg=player.contract?.wage||0;
                   const sp=(player.sponsors||[]).reduce((a,x)=>a+(x&&x.weekly||0),0);
                   const fee=player.hasAgent?Math.round(wg*(player.agentStyle==="boutique"?0.08:0.10)):0;
@@ -15125,6 +15126,15 @@ const getThisWeekMatchday=()=>{
                     {r("Entrano · stipendio"+(sp>0?" e sponsor":""),"+"+_eur49(inn),TH.txGreen)}
                     {out>0&&r("Escono · "+[fee?"procuratore":null,st?"staff":null,ac?"accademia":null].filter(Boolean).join(", "),"\u2212"+_eur49(out),TH.txRed)}
                     <div style={{borderTop:"1px solid "+TH.divider,marginTop:4,paddingTop:4}}>{r("Restano sul conto",(net<0?"\u2212":"+")+_eur49(Math.abs(net)),net<0?TH.txRed:TH.text)}</div>
+                    {/* [giro 2470 · PO-2697] MISURATO su 5 settimane vere (banco g0, con e senza partita, trainer livello 1 + accademia appena
+                        fondata): il conto e' cresciuto di 186.400 a settimana, il riquadro dice «+€186 mila»; la fondazione dell'accademia
+                        (−150.000) e' una spesa di una volta. Qui si dice cosa il riquadro non conta, e cosa succede se il conto non basta
+                        (weeklyEconomyFields ferma staff e accademia). Rosso __CPM_NO_G2470. */}
+                    {!(typeof window!=='undefined'&&window.__CPM_NO_G2470)&&(()=>{const _sc=(player.sponsors||[]).reduce((a,x)=>a+((x&&x.gol1016&&x.gol1016.eur)||0),0);return(<>
+                      {_sc>0&&<div data-cpm="flusso2470-gol">{r("Premio dello scarpino · per ogni gol","+"+_eur49(_sc),TH.txGreen)}</div>}
+                      {net<0&&<div data-cpm="flusso2470-rosso" style={{fontSize:FS.caption,color:TH.txRed,lineHeight:1.4,marginTop:4}}>Se il conto non basta, lo staff si ferma e l'accademia va in pausa.</div>}
+                      <div data-cpm="flusso2470-nota" style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4,marginTop:4}}>Non contati: {_sc>0?"premi gol, ":""}premi, bonus alla firma, scelte della settimana e acquisti, che arrivano una volta sola.</div>
+                    </>);})()}
                   </div>);})()}
                 {(()=>{/* [PO-303 · V2UfficioPC] IL PATRIMONIO NEL TEMPO: barre degli ultimi 12 mesi registrati (player.patrimonio303, un punto ogni
                    4 settimane), l'ultima in verde; sopra, la differenza con il mese prima. Solo dati veri: con meno di due mesi lo dice. Rosso __CPM_NO_PATR303 */
@@ -15561,8 +15571,8 @@ const getThisWeekMatchday=()=>{
                 {/* Finestra di Mercato */}
                 {txOpen&&_in("merc")&&(
                   <Fisarmonica id="s24-finestra-di-mercato-sett" titolo={<>🌊 Finestra di Mercato — {week>=19?"Inverno":"Estate"} · Sett. {week}</>} aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px",background:TH.bgGreen,border:"1px solid #6ee7b7"}}>
-                    {/* Transfer listed toggle */}
-                    {player.transferListed?(
+                    {/* Transfer listed toggle */}{/* [giro 2470, indicazione del coordinatore 25/12] senza club la lista trasferimenti non ha senso: torna quando firmi */}
+                    {(player.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G2470))?null:player.transferListed?(
                       <div style={{padding:"9px 11px",borderRadius:RAD.sm,background:TH.bgRed,border:"1px solid #fca5a5",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
                         <div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txRed}}>{t1665("📋 Sei in lista trasferimenti","📋 Sei in lista transfer")}</div>
@@ -15636,7 +15646,7 @@ const getThisWeekMatchday=()=>{
                     const _d=Math.max(1,player.contract?.duration||seasonLeft||1),_rest=Math.max(0,isExpired49?0:seasonLeft),_pas=Math.max(0,Math.min(1,(_d-_rest)/_d));
                     const _col=isExpired49||_rest<=0?TINTE.rosso:_rest<=1?TINTE.giallo:TINTE.verde;
                     return(<div data-cpm="contratto-v2" style={{display:"flex",flexDirection:"column",gap:6,marginBottom:10}}>
-                      <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:FS.small,color:TINTE.sec}}><span>{_no190("A")?"Contratto trascorso":"Contratto in corso"} · scade a fine St. {expiresS}</span><span className="cpm-num" style={{color:_col,fontWeight:FW.bold,whiteSpace:"nowrap"}}>{isExpired49?"scaduto":_rest===1?"1 stagione":_rest+" stagioni"}</span></div>
+                      <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:FS.small,color:TINTE.sec}}><span>{(isExpired49&&!(typeof window!=="undefined"&&window.__CPM_NO_G2470))?"Nessun contratto in corso":<>{_no190("A")?"Contratto trascorso":"Contratto in corso"} · scade a fine St. {expiresS}</>}</span>{/* [giro 2470] da svincolato diceva «Contratto in corso» */}<span className="cpm-num" style={{color:_col,fontWeight:FW.bold,whiteSpace:"nowrap"}}>{isExpired49?"scaduto":_rest===1?"1 stagione":_rest+" stagioni"}</span></div>
                       <div role="img" aria-label={"Contratto: "+Math.round(_pas*100)+"% trascorso"} style={{height:6,borderRadius:RAD.pill,background:TINTE.anello,overflow:"hidden"}}><div style={{width:Math.round(_pas*100)+"%",height:"100%",background:_col}}/></div>
                     </div>);})()}
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:8}}>
@@ -15782,7 +15792,7 @@ const getThisWeekMatchday=()=>{
                     <div>
                       <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:8}}>Scegli il compito del tuo procuratore per questa settimana:</div>
                       <div style={{display:"flex",flexDirection:"column",gap:6}}>
-                        {TASKS.map(function(t){return(
+                        {TASKS.filter(function(t){return !(t.k==="silenzio"&&(player.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G2470)));}).map(function(t){return(
                           <button key={t.k} onClick={function(){setPlayer(function(p){return{...p,agentTask:t.k};});notify("🤵 Compito assegnato: "+t.l,TH.primary);}} style={{display:"flex",alignItems:"flex-start",gap:8,padding:"9px 10px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,cursor:"pointer",textAlign:"left",fontFamily:"inherit",width:"100%"}}>
                             <span style={{fontSize:FS.subhead,flexShrink:0,lineHeight:1.1}}>{t.e}</span>
                             <div>

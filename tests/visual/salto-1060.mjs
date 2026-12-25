@@ -6,6 +6,8 @@
    Passano da soli (verde): maglia allo store e battesimo (primo anno da pro), prestito personale al compagno, intervista a sorpresa.
    Pezzo 3 (Antonio 19/12 «deve fare tutto da solo»): passano da soli anche il procuratore del primo anno, il procuratore che forza
    e la figlia del mister.
+   [giro 2387] Un «momento con firma» (giro 2386: contratto da decidere) puo' uscire a caso nelle stesse settimane e ferma apposta: non e'
+   la finestra di routine, che deve comunque aver avuto la sua risposta da sola.
    Rosso window.__CPM_NO_G1060: gli impulsi di routine fermano la corsa col motivo di prima.
    Uscita 0 solo se il verde passa E il rosso viene bocciato. Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node salto-1060.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -58,7 +60,7 @@ try {
       if (v.errors.length) ok(false, `${braccio} ${nome}: errori di pagina (${v.errors[0]})`);
       if (!rout) { ok(fermataQui, `${braccio} ${nome}: ferma ancora la corsa («${v.prima}»)`); continue; }
       routine++;
-      if (braccio === 'verde') ok(!fermataQui && v.g.length >= 1, `verde ${nome}: passa da sola (risposta registrata, nessuna fermata «${prima.source}» alla settimana 5-6)`);
+      if (braccio === 'verde') ok((!fermataQui || /momento con firma/.test(v.prima)) && v.g.length >= 1, `verde ${nome}: passa da sola (risposta registrata, nessuna fermata «${prima.source}» alla settimana 5-6)`);
       else if (fermataQui) bocciati++;
     }
     if (braccio === 'rosso') ok(bocciati === routine, `rosso bocciato: ${bocciati}/${routine} finestre di routine fermano la corsa col motivo di prima`);
