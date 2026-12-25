@@ -1499,6 +1499,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
     return true;}catch(_e){return false;}};
   /* [giro 2576 · PO-2803] lo staff appena ingaggiato (o salito di livello) si vede al lavoro; a inizio stagione l'investimento chiuso molto bene o molto male. Rosso __CPM_NO_G2576 */
+  /* [giri 2580-2581 · PO-2807-2808] le scelte con la gente: il murale inaugurato, l'accademia che apre o cresce. Rosso __CPM_NO_G2580 */
+  const scenaGente2580=(k,dati)=>typeof _g2580==='function'&&_g2580()&&apriScena2569('gente',k,dati);
   const scenaStaff2576=(k,liv)=>{const tipo=_g2576()&&STAFF2576[k];if(tipo&&tipo!=='mental'&&player.injured&&_g2579())return false;/* chi e' infortunato non corre sul tappeto */return !!tipo&&apriScena2569('staff',tipo+liv,{tipo,liv});};
   /* [giro 2579 · PO-2806] il secondo test: prima la foto dei valori all'ingaggio, poi (almeno 16 settimane dopo, una volta a stagione) il confronto nella stessa scena; appena si vede, oggi diventa il nuovo «prima» */
   useEffect(()=>{if(!_g2579()||screen==="match"||screen==="seasonEnd")return;try{const n=registro2579(player);if(n){setPlayer(p=>({...p,prove2579:registro2579(p)||p.prove2579}));return;}
@@ -6619,7 +6621,8 @@ const getThisWeekMatchday=()=>{
     if(efV.coachTrust)bits.push(`🤝${efV.coachTrust>0?"+":""}${efV.coachTrust}`);
     if(bits.length)notify(bits.join(" "));
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
-    {const u=String(choice.uff289||'').split(':');if(u[0]==='staff'&&!staffLv24(player,u[1])){const d=STAFF24.find(x=>x.k===u[1]);if(d)scenaStaff2576(u[1],typeof player[d.lv]==='number'&&player[d.lv]>=1?Math.min(3,player[d.lv]|0):1);}}/* [giro 2576] ingaggiato in una scelta della settimana */
+    {const u=String(choice.uff289||'').split(':');if(u[0]==='staff'&&!staffLv24(player,u[1])){const d=STAFF24.find(x=>x.k===u[1]);if(d)scenaStaff2576(u[1],typeof player[d.lv]==='number'&&player[d.lv]>=1?Math.min(3,player[d.lv]|0):1);}else if(choice.uff289==='accademia'&&!player.academy24)scenaGente2580('accademia1',{tipo:'accademia',liv:1});}/* [giro 2576] ingaggiato in una scelta della settimana */
+    if(weekLiveModal&&weekLiveModal.impId==='wi_murale'&&(weekLiveModal.choices||[]).indexOf(choice)===0)scenaGente2580('murale',{tipo:'murale'});
     // Sprint 69: notify bond milestone
     if(bondMilestone){
       const bb=bondMilestone.arcData?.bond_bonus||{};
@@ -15399,7 +15402,7 @@ const getThisWeekMatchday=()=>{
                       </div>
                       <button className="cpm-t40" data-cpm="accademia24-fonda" disabled={!okF} aria-disabled={!okF} onClick={function(){if((player.bankBalance||0)<co.found){notify("💸 Fondi insufficienti: fondare l'accademia costa "+k(co.found),TH.danger);return;}
                         setPlayer(function(p){var c=academyCost24(p);if((p.bankBalance||0)<c.found)return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-c.found),academy24:{name:academyName24(p),founded:p.season||1,grads:[],tot:0,paused:false},log:["🏫 Hai fondato la "+academyName24(p)+" (stagione "+(p.season||1)+")",...(p.log||[])].slice(0,60)};});
-                        notify("🏫 "+academyName24(player)+" fondata! Il primo ragazzo esce a fine stagione.",TH.success);}} style={okF?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>FONDA →</button>
+                        notify("🏫 "+academyName24(player)+" fondata! Il primo ragazzo esce a fine stagione.",TH.success);scenaGente2580("accademia1",{tipo:"accademia",liv:1});}} style={okF?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>FONDA →</button>
                     </div>);
                   var last=(ac.grads||[]).slice().reverse();/* [7.999.54 censimento riquadri] tutti i ragazzi conservati (prima 3 senza dirlo) */
                   return(
@@ -15420,7 +15423,7 @@ const getThisWeekMatchday=()=>{
                           </div>
                           <button className="cpm-t40" data-cpm="accademia816-potenzia" disabled={!okU} aria-disabled={!okU} onClick={function(){if((player.bankBalance||0)<nx.c){notify("💸 Fondi insufficienti: il "+nx.l.toLowerCase()+" costa "+k(nx.c),TH.danger);return;}
                             setPlayer(function(p){var n2=academyNext816(p);if(!n2||n2.lv!==nx.lv||(p.bankBalance||0)<n2.c)return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-n2.c),academy24:{...p.academy24,lv:n2.lv},log:["🏫 "+(p.academy24.name||academyName24(p))+": apre il "+n2.l.toLowerCase()+" (livello "+n2.lv+"/3)",...(p.log||[])].slice(0,60)};});
-                            notify("🏫 "+nx.l+" aperto: livello "+nx.lv+"/3",TH.success);}} style={okU?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>COMPRA</button>
+                            notify("🏫 "+nx.l+" aperto: livello "+nx.lv+"/3",TH.success);scenaGente2580("accademia"+nx.lv,{tipo:"accademia",liv:nx.lv});}} style={okU?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>COMPRA</button>
                         </div>);})()}
                       {last.length>0&&(ac.tot|0)>last.length&&<div style={{fontSize:FS.caption,color:TH.faint,marginTop:6,paddingLeft:30}}>Gli ultimi {last.length} di {ac.tot|0}</div>}{last.length>0&&<div style={{display:"flex",flexDirection:"column",gap:2,marginTop:6,paddingLeft:30,maxHeight:150,overflowY:"auto"}}>{last.map(function(g,i){return <div key={i} style={{display:"flex",gap:8,fontSize:FS.caption,color:TH.text}}><span className="cpm-num" style={{color:TH.muted,minWidth:34}}>S.{g.s}</span><span style={{flex:1}}>{g.n}</span><span style={{color:TH.muted}}>{g.pos}</span><b className="cpm-num" style={{color:g.r>=70?TH.success:TH.text,minWidth:22,textAlign:"right"}}>{g.r}</b></div>;})}</div>}
                     </div>);
