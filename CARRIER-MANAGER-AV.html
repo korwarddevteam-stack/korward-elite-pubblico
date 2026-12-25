@@ -44464,6 +44464,8 @@ sr.current._c1272v=true;
          const _A9=_at9&&S9._a1281&&S9._a1281.on&&S9._a1281.p&&!_no9(1802)&&!_no9(1281)?S9._a1281:(_at9&&S9._a1807&&S9._a1807.on&&S9._a1807.p?S9._a1807:null),_p9=_A9?_A9.p:camera.position;
          /* [giro 2720 PO-2947, rosso __CPM_NO_G2720, guardiano finta-persa-2720] LO STESSO DEL GIRO 2640 QUANDO LA FINTA DELL'EROE NON RIESCE. MISURATO (partita vera seme 192 hl 2): la camera restava sull'eroe che
             rincorre, chi gli ha tolto il pallone usciva dal quadro e per 2,5 s si vedeva lui solo sul prato. */
+         /* [giro 2722 PO-2949, rosso __CPM_NO_G2722, guardiano saltato-subito-2722] e anche quando l'avversario salta l'eroe non si aspetta il riquadro dell'esito: MISURATO (partita vera seme 202 hl 1) per
+            un secondo chi andava via col pallone stava tagliato sul bordo destro e l'eroe solo a sinistra. */
          const _pd20=_at9===4&&!P.hlDef&&P.hlType==='dribble'&&!_no9(2720);
          if(_at9===1)O9.f=P.es1801&&!ballArcActive&&(!hlPostArcType||(hlPostArcType==='onetwo_back'&&!_no9(2082)&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<3))?O9.f+dt:0;
          else if(_at9===2)O9.f=O9.f>0||(ball.position.x>48.4&&Math.abs(ball.position.z)<3.7)?O9.f+dt:0;
@@ -44474,7 +44476,7 @@ sr.current._c1272v=true;
            O9.f=p9<0.02&&(O9.z9||(_A9&&P.es1801&&!ballArcActive&&(_A9!==S9._a1807||(_conta2178&&_A9.z>=1)||_A9.t>4.5))||(!_A9&&P.hlType==='freekick'&&P.es1801&&!ballArcActive&&p9<0.02&&!_no9(2137))/* [giro 2137 PO-2364, rosso __CPM_NO_G2137, guardiano cross-piazzato-2137] cross su punizione con occasione creata: nessuna camera sul compagno e nessuna parata, quindi il finale non partiva mai (gi14: eroe piccolo in cima e solo prato fino a fine scena) */||(_A9&&_A9.tt>1&&!ballArcActive&&!_no9(1979)&&p9<0.02)/* [giro 1979] tiro del compagno respinto: il riquadro dell'esito arriva quasi 4 s dopo e la camera restava 5 s ferma sulla schiena del compagno */)/* [giro 1807] l'esito e' dichiarato gia' prima del tiro del compagno: si aspetta la parata */?O9.f+dt:0;}
          /* [giro 1803 PO-2030, rosso __CPM_NO_G1803, guardiano fallita-1803] ANCHE L'AZIONE FALLITA SI CHIUDE SULL'EROE. MISURATO (16 azioni fallite, 8 s): eroe di spalle, 0,11-0,18
             dell'immagine, camera a 5-6,5 u e sotto solo prato; le mani alla testa si vedevano da dietro. Ora, 0,6 s dopo l'esito dichiarato, a pallone senza volo, la camera scende davanti a lui. */
-         else if(_at9===4)O9.f=(P.es1801||_pd20&&!_conta2178&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>4/* il pallone e' gia' dell'altro: non si aspetta il riquadro */)&&!ballArcActive&&!(S9._p948&&S9._p948.k===_k9&&S9._p948.w>0.02)?O9.f+dt:0;
+         else if(_at9===4)O9.f=(P.es1801||(_pd20||_dp9&&!_no9(2722))&&!_conta2178&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>4/* il pallone e' gia' dell'altro: non si aspetta il riquadro */)&&!ballArcActive&&!(S9._p948&&S9._p948.k===_k9&&S9._p948.w>0.02)?O9.f+dt:0;
          else O9.f=O9.arco&&!ballArcActive?O9.f+dt:0;
          const via78=()=>O9.f>=(_at9===4?0.6:0.12);/* [giro 1978] fine del contrasto: le stesse soglie del finale */
          /* [giro 2203 PO-2430, rosso __CPM_NO_G2203, guardiano assist-subito-2203] GOL DEL COMPAGNO SUL TUO CROSS, CHI HA SEGNATO E' FUORI DAL QUADRO. MISURATO (partita vera seme 75): il tocco e' a 14 u dalla rete, la camera
