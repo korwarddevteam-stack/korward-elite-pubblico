@@ -81,7 +81,7 @@ for (const [t, cap] of [['provincia', 3000], ['storico_it', 18000], ['moderno_it
 const CALLS_MAX = Math.round(Math.max(...rif.map(x => x.calls || 0)) * (1 + MARG)), TRI_MAX = Math.round(Math.max(...rif.map(x => x.tri || 0)) * (1 + MARG)), LUCI_MAX = Math.max(...rif.map(x => x.lights || 0));
 console.log(`tetti: draw call ${CALLS_MAX} · triangoli ${TRI_MAX} · luci ${LUCI_MAX} · mesh ${MESH_MAX}`);
 if (!rif.every(x => x.calls > 0)) g.push('riferimento cieco: draw call non lette');
-const firma = { borgo: s => s.bank === 3, catino: s => s.crown === 8, mattoni: s => s.gable === true, arena: s => s.crown === 8 };
+const firma = { borgo: s => s.bank === 3, catino: s => s.crown === 16, mattoni: s => s.gable === true, arena: s => s.crown === 8 };
 for (const [t, cap] of [['borgo', 3000], ['catino', 24000], ['mattoni', 22000], ['arena', 60000]]) {
   const v = await costruisci(t, cap, false);
   const s = v.s || {}, calls = v.ri ? v.ri.calls : null;

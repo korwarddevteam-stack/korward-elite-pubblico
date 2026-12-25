@@ -26,7 +26,7 @@ const gioca = async (s) => {
   while (Date.now() - t0 < 40000) {
     const p = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => '?');
     if (p === 'hl_intro') await page.mouse.click(206, 560).catch(() => {});
-    if (p === 'hl_choose' && !resolved && Date.now() - t0 > 2500) { await sleep(1000); resolved = true; tRes = Date.now(); await page.evaluate(a => { window.__CPM_WS38 = []; window.__CPM_RESOLVE(a); }, ai).catch(() => {}); }
+    if (p === 'hl_choose' && !resolved && Date.now() - t0 > 2500) { await page.waitForFunction(() => (window.__CPM_WS38 || []).some(e => e[1] === 1), null, { timeout: 12000 }).catch(() => {}); /* [giro 2371] il pallone va al suo posto sotto il nero pieno (758/1289): a macchina lenta la scelta arrivava prima, e lo spostamento di scena contava come un secondo cross */ await sleep(1000); resolved = true; tRes = Date.now(); await page.evaluate(a => { window.__CPM_WS38 = []; window.__CPM_RESOLVE(a); }, ai).catch(() => {}); }
     if (resolved && Date.now() - tRes > 8000) break;
     await sleep(200);
   }

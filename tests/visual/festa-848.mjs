@@ -49,7 +49,7 @@ async function caso(C, init) {
     /* il testimone: quando compare la festa, cosa dice, se sta nei 412 px, quando sparisce (orologio della pagina) */
     await A.page.evaluate(() => { const V = window.__V848 = { vista: null, chiusa: null, testo: '', larga: 0, vw: innerWidth, sc: [] };
       setInterval(() => { const el = document.querySelector('[data-cpm="convocazione848"]'); const t = performance.now();
-        if (el && V.vista == null) { V.vista = t; V.testo = ((el.querySelector('[data-cpm="festa942"]') || el).innerText || '').replace(/\s+/g, ' ').slice(0, 160);
+        if (el && V.vista == null) { V.vista = t; V.s2461 = !!el.querySelector('[data-cpm="festa2461"]'); V.testo = ((el.querySelector('[data-cpm="festa942"]') || el).innerText || '').replace(/\s+/g, ' ').slice(0, 160);
           let m = 0; el.querySelectorAll('*').forEach(x => { const r = x.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.right > m && x.tagName !== 'SPAN') m = r.right; }); V.larga = Math.round(m); }
         if (!el && V.vista != null && V.chiusa == null) V.chiusa = t;
         try { const s = window.__CPM_CAREER.screen(); if (V.sc[V.sc.length - 1] !== s) V.sc.push(s); } catch (e) {} }, 40); });
@@ -57,10 +57,10 @@ async function caso(C, init) {
     else await A.page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.goTab('nazionale'); });
     await sleep(700);
     let tocco = null, foto = false;
-    const guarda = (async () => { for (let i = 0; i < 200; i++) { const v = await A.page.evaluate(() => window.__V848).catch(() => null);
+    const guarda = (async () => { for (let i = 0; i < 400; i++) { const v = await A.page.evaluate(() => window.__V848).catch(() => null);
       if (v && v.vista != null && v.chiusa == null) {
         if (FOTO && C.foto && !foto) { foto = true; await sleep(450); try { await A.page.screenshot({ path: `${FOTO}/848-${C.foto}-412.png` }); } catch (e) {} }
-        if (C.salta && tocco == null) { tocco = await A.page.evaluate(() => performance.now()); await A.page.click('[data-cpm="festa942"]').catch(() => {}); } }
+        if (C.salta && tocco == null) { tocco = await A.page.evaluate(() => performance.now()); await A.page.click((await A.page.$('[data-cpm="salta2461"]')) ? '[data-cpm="salta2461"]' : '[data-cpm="festa942"]').catch(() => {}); } }
       if (v && v.chiusa != null) return; await sleep(80); } })();
     Object.assign(O, await percorri707(A.page, 'f848', null));
     await Promise.race([guarda, sleep(1500)]);
@@ -78,7 +78,7 @@ const giudica = (C, O) => {
   if (!C.festa) return base && !vista && (!C.avviso || (O.ult && O.ult.r === 'avviso'));
   if (!(base && vista && C.festa.test(V.testo) && V.larga <= V.vw)) return false;
   if (C.salta) return O.tocco != null && V.chiusa != null && V.chiusa - O.tocco <= 1200;
-  return durata != null && durata <= 4500 && (C.ricorda ? O.ricorda === true : true);
+  return durata != null && durata <= (V.s2461 ? 22000 : 4500) &&/* [giro 2461] la lista dei convocati e' una scena a tempi (saltabile) */ (C.ricorda ? O.ricorda === true : true);
 };
 const riga = (n, O) => { const V = O.V || {}; return `  ${n} · ${O.nome}: festa ${V.vista != null ? 'SI' : 'no'}${V.vista != null ? ` («${(V.testo || '').slice(0, 70)}» · larga ${V.larga}/${V.vw} px · aperta ${V.chiusa != null ? Math.round(V.chiusa - V.vista) + ' ms' : '—'}${O.tocco != null && V.chiusa != null ? ' · chiusa ' + Math.round(V.chiusa - O.tocco) + ' ms dopo il tocco' : ''})` : ''} · annuncio ${O.ult ? O.ult.r : '—'} · ricordata ${O.ricorda} · schermate ${J(V.sc || [])} · arrivo ${O.arrivo || 'NON GIUDICATO'} · errori ${J([O.errs, O.err || null])}`; };
 

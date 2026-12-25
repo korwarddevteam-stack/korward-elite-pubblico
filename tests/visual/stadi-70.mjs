@@ -22,7 +22,7 @@ const casi = [['provincia:3000', 'paese', 0], ['tedesco:50000', 'citta', 4]];
 for (const [c, tipo, angoli] of casi) {
   const v = await leggi(c, false), r = await leggi(c, true);
   console.log(`${c}: verde fondale ${v.f ? v.f.tipo : 'NESSUNO'} · angoli a gradinata ${v.a} · grana prato ${v.erba} · LED opaco ${v.led} | rosso fondale ${r.f ? r.f.tipo : 'nessuno'} · angoli ${r.a} · grana ${r.erba} · LED opaco ${r.led}${v.ok && r.ok ? '' : ' · CIECO (scena non costruita)'}`);
-  if (!v.ok || !r.ok || !v.f || v.f.tipo !== tipo || v.a !== angoli || r.f || r.a !== 0 || !v.erba || r.erba || !v.led || r.led) ok = false;
+  if (!v.ok || !r.ok || !v.f || v.f.tipo !== tipo || v.a !== angoli || r.f || r.a !== 0 || !v.erba || r.erba || v.led !== !!angoli/* [giro 2341] nello stadio piccolo l'insegna luminosa non c'e' piu' */ || r.led) ok = false;
 }
 await b.close(); srv.close();
 console.log(ok ? '✅ stadi-70 verde (e il rosso si vede)' : '❌ stadi-70 ROSSO'); process.exit(ok ? 0 : 1);

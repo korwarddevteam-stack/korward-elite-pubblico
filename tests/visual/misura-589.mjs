@@ -18,8 +18,8 @@ const MAN = JSON.parse(fs.readFileSync(new URL('../../assets/portraits/ai/manife
 const PELLE = JSON.parse(fs.readFileSync(new URL('../../tools/ritratti/pelle-225.json', import.meta.url)));
 const FIG = JSON.parse(fs.readFileSync(new URL('../../assets/teste470/figurine.json', import.meta.url))).t;
 const man = n => MAN.find(x => +x.id.replace(/\D/g, '') === +n);
-const PZ589 = process.env.CPM_P589 ? process.env.CPM_P589.split(',').map(Number) : [0.014, 0.030, 0.004, 0.030];/* [giro 599] quota z della zona basetta (prova) */
-const CZ599 = (process.env.CPM_C599 || '0.012,0.014,0.016,0.018,0.020,0.022').split(',').map(Number);/* [giro 599] colonne della striscia */
+const PZ589 = process.env.CPM_P589 ? process.env.CPM_P589.split(',').map(Number) : [0.006, 0.020, 0.010, 0.030];/* [giro 599] quota z della zona basetta (prova) · [giro 2359] 6-20 mm e da 10 mm sotto gli occhi (sopra c'e' la punta dei capelli, anche di chi non ha barba): l'orecchio comincia a z 0 (misurato sul lod0), la zona di prima (14-30) stava dove cadeva la vecchia colonna, staccata dall'orecchio */
+const CZ599 = (process.env.CPM_C599 || '0.004,0.006,0.008,0.010,0.012,0.014').split(',').map(Number);/* [giro 599] colonne della striscia · [giro 2359] accanto all'orecchio, come sopra */
 export const tipoBarba = b => /piena/.test(b) ? 'piena' : /corta/.test(b) ? 'corta' : /pizzetto/.test(b) ? 'pizzetto' : /baffi/.test(b) ? 'baffi' : 'rasato';
 export const CAMPIONE = (() => { const vis = new Set(), out = [];
   for (const m of MAN) { const n = +m.id.replace(/\D/g, ''); const r = FIG[n + '']; if (!r || m.categoria !== 'giocatore') continue; const k = tipoBarba(m.barba) + '|' + r[8]; if (vis.has(k)) continue; vis.add(k); out.push(n); }
@@ -68,10 +68,10 @@ export async function misura589({ no589 = false, no620 = false, rosso496 = false
           /* basetta: davanti all'orecchio, dalla quota degli occhi in giu' */ P: [pj(X, S0.EY - PZ[2], PZ[1]), pj(X, S0.EY - PZ[3], PZ[1]), pj(X, S0.EY - PZ[2], PZ[0]), pj(X, S0.EY - PZ[3], PZ[0])],
           /* zigomo di lato (sotto l'occhio, davanti alla basetta): la pelle di riferimento */ C: [pj(S0.CX + s * 0.062, S0.EY - 0.008, 0.072), pj(S0.CX + s * 0.062, S0.EY - 0.018, 0.072), pj(S0.CX + s * 0.062, S0.EY - 0.008, 0.048), pj(S0.CX + s * 0.062, S0.EY - 0.018, 0.048)],
           /* [giro 620] guancia di lato davanti alla basetta, stessa quota */ G2: [pj(X, S0.MY + 0.006, 0.048), pj(X, S0.EY - 0.012, 0.048), pj(X, S0.MY + 0.006, 0.028), pj(X, S0.EY - 0.012, 0.028)],
-          /* [giro 620] fascia della basetta */ Bb: [pj(X, S0.MY + 0.006, 0.024), pj(X, S0.EY - 0.012, 0.024), pj(X, S0.MY + 0.006, 0.012), pj(X, S0.EY - 0.012, 0.012)],
+          /* [giro 620] fascia della basetta · [giro 2359] accanto all'orecchio (era z 12-24) */ Bb: [pj(X, S0.MY + 0.006, 0.016), pj(X, S0.EY - 0.012, 0.016), pj(X, S0.MY + 0.006, 0.004), pj(X, S0.EY - 0.012, 0.004)],
           cima: pj(S0.CX, S0.CIMA, -0.004), occhio: pj(S0.CX, S0.EY, 0.0),
           /* [giro 599] finestre da disegnare (CPM_SALVA599): guancia di lato del 470 (zz 12-45 mm, y 1,598-1,626) e guancia dei barbuti dopo la ritaratura (zz 44-72 mm, y 1,618-1,632) */ box: { g470: [pj(X, 1.598, S0.CZ + 0.012), pj(X, 1.626, S0.CZ + 0.045)], g599: [pj(X, 1.618, S0.CZ + 0.044), pj(X, 1.632, S0.CZ + 0.072)] },
-          /* [giro 599] colonne verticali davanti all'orecchio (z 12-22 mm, ~68-76 gradi), dal mento a sopra gli occhi, un punto per mm: la striscia di pelle fra barba e capelli */ col: CZ599.map(z => { const a = []; for (let y = S0.MENTO + 0.016; y <= S0.EY + 0.06; y += 0.001) a.push(pj(X, y, z)); return a; }) }; }
+          /* [giro 599] colonne verticali davanti all'orecchio (CZ599), dal mento a sopra gli occhi, un punto per mm: la striscia di pelle fra barba e capelli */ col: CZ599.map(z => { const a = []; for (let y = S0.MENTO + 0.016; y <= S0.EY + 0.06; y += 0.001) a.push(pj(X, y, z)); return a; }) }; }
       out.fig = await new Promise(res => { const im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = L; const gg = cv.getContext('2d'); gg.drawImage(im, 0, 0, L, L); res(cv.toDataURL('image/png')); }; im.src = file; });
       out.chioma = U && U.mod ? { cls: U.mod.cls } : null; return out; }, [n, '../../' + mm.file, PELLE[n] || null, L, PZ589, CZ599, luce, resa]);
     if (!r) { if (log) console.log(`  ${n}: non cotta`); continue; }

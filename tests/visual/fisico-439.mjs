@@ -44,7 +44,7 @@ if (!(I.inf > N.inf * 1.15)) errs.push('preparazione intensa non alza il rischio
 if (!(Mi.inf < N.inf * 0.8)) errs.push('gestione dei minuti non riduce gli infortuni');
 if (!(Mi.fat < N.fat - 2)) errs.push('gestione dei minuti non riduce la stanchezza');
 if (!(Te.caloTec === 0 && N.caloTec > 0)) errs.push('lavoro sulla tecnica non protegge la tecnica');
-if (!r.card || r.n !== 3) errs.push('card «La tua stagione fisica» assente');
+if (!r.card || r.n !== 4) errs.push('card «La tua stagione fisica» assente (attesi 4 piani: giro 2438 aggiunge «Qualche metro piu\' indietro»)');
 if (r.salvato !== 'minuti' || r.dopo) errs.push('la scelta non si salva o la card non si chiude');
 if (r.giovane !== false) errs.push('card aperta sotto i 30 anni');
 if (r.over) errs.push('scroll orizzontale a 412 px');

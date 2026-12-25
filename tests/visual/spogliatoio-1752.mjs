@@ -34,7 +34,9 @@ async function braccio(rosso, doppio = false) {
     const el = document.createElement('div'); el.id = 'banco1752'; el.style.cssText = 'position:fixed;left:0;top:0;width:384px;height:758px;background:#000;overflow:hidden';
     document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(Spogliatoio854, { club, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby', compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) })); return true;
   }, CLUB);
-  await page.waitForFunction(() => window.__CPM_G854 && window.__CPM_G854.pronta && window.__CPM_G854.tScena >= 1 && window.__R1752.n > 3, null, { timeout: 120000 }); await sleep(3000);
+  await page.waitForFunction(() => window.__CPM_G854 && window.__CPM_G854.pronta && window.__CPM_G854.tScena >= 1 && window.__R1752.n > 3, null, { timeout: 120000 });
+  /* [giro 2415] si aspetta che il velo nero si alzi, non tre secondi: sul banco carico la foto era nera e il guardiano rosso senza motivo */
+  for (let i = 0; i < 40; i++) { await sleep(1000); const q = PNG.sync.read(await page.screenshot()); let l = 0, n = 0; for (let k = 0; k < q.data.length; k += 400) { l += q.data[k + 1]; n++; } if (l / n > 30) break; } await sleep(1500);
   const f = new URL(rosso ? 'rosso.png' : 'verde.png', OUT).pathname;
   await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 384, height: 758 } });
   const png = PNG.sync.read(fs.readFileSync(f));
