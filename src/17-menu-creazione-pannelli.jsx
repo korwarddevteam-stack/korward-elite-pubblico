@@ -4210,6 +4210,11 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2488] «tre partite a secco» contava anche le gare non giocate: squalificato (misurato: «Terza partita di fila a secco» con
+   l'ultima saltata per squalifica), fuori in tribuna, svincolato. Giocata = come per i post (importante853): voto presente, senza
+   squalifica ne' svincolo. Rosso window.__CPM_NO_G2488: conta tutte come prima. */
+function giocata2488(m){if(typeof window!=="undefined"&&window.__CPM_NO_G2488)return true;return !!(m&&m.rating!=null&&!m.squalificato&&!m.svincolato);}
+if(typeof window!=="undefined")window.giocata2488=giocata2488;
 /* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
    stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
    dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */

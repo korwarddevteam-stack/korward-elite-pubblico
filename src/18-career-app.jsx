@@ -3931,7 +3931,7 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;const tms=p.teammates||[];if(!tms.length)return null;
     if(p.bondEv&&p.bondEv.s===sn&&(wk-(p.bondEv.w||0))<3)return null;
     const _ks=(p.bondEv&&p.bondEv.s===sn&&p.bondEv.ks)||[];/* [7.32.7 collaudo PO «ripetitivo questo evento!»] ogni EPISODIO esce UNA volta a stagione (la condizione «2+ assist» resta vera per settimane → la cena tornava in loop) */
-    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured);
+    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured&&giocata2488(m));/* [giro 2488] */
     const l3=lg.slice(-3);if(!l3.length)return null;
     const a3=l3.reduce((s,m)=>s+(m.assists||0),0),g3=l3.reduce((s,m)=>s+(m.goals||0),0),w3=l3.filter(m=>m.won).length;
     /* [7.307.0 collaudo PO «Nicolas Amato è il portiere, è più credibile con un altro attaccante o
@@ -5153,7 +5153,7 @@ const getThisWeekMatchday=()=>{
       if((p.proStatus||"u18")!=="u18"&&true){}else return null;
       const sn=p.season||1,wk=p.week||1,seen=p.arcSeen||{};
       const K=(k)=>k+"_S"+sn;
-      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured&&giocata2488(m));/* [giro 2488] una gara saltata per squalifica o in tribuna non e' «a secco» */
       // — [7.22.0 LA SETTIMANA DELLA FINALE — backlog favola] la vigilia di una FINALE (Coppa Nazionale round 4
       //   o Coppa Europea euroPhase final, dal calendario) e il suo verdetto (dalla fonte AUTORITATIVA
       //   cup.champion/euro.champion — robusta ai rigori su ogni path) sono i capitoli più alti in priorità. —

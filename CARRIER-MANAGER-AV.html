@@ -83736,6 +83736,11 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2488] «tre partite a secco» contava anche le gare non giocate: squalificato (misurato: «Terza partita di fila a secco» con
+   l'ultima saltata per squalifica), fuori in tribuna, svincolato. Giocata = come per i post (importante853): voto presente, senza
+   squalifica ne' svincolo. Rosso window.__CPM_NO_G2488: conta tutte come prima. */
+function giocata2488(m){if(typeof window!=="undefined"&&window.__CPM_NO_G2488)return true;return !!(m&&m.rating!=null&&!m.squalificato&&!m.svincolato);}
+if(typeof window!=="undefined")window.giocata2488=giocata2488;
 /* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
    stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
    dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */
@@ -87772,7 +87777,7 @@ const getThisWeekMatchday=()=>{
     const sn=p.season||1,wk=p.week||1;const tms=p.teammates||[];if(!tms.length)return null;
     if(p.bondEv&&p.bondEv.s===sn&&(wk-(p.bondEv.w||0))<3)return null;
     const _ks=(p.bondEv&&p.bondEv.s===sn&&p.bondEv.ks)||[];/* [7.32.7 collaudo PO «ripetitivo questo evento!»] ogni EPISODIO esce UNA volta a stagione (la condizione «2+ assist» resta vera per settimane → la cena tornava in loop) */
-    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured);
+    const lg=(p.matchHistory||[]).filter(m=>m&&!m.injured&&giocata2488(m));/* [giro 2488] */
     const l3=lg.slice(-3);if(!l3.length)return null;
     const a3=l3.reduce((s,m)=>s+(m.assists||0),0),g3=l3.reduce((s,m)=>s+(m.goals||0),0),w3=l3.filter(m=>m.won).length;
     /* [7.307.0 collaudo PO «Nicolas Amato è il portiere, è più credibile con un altro attaccante o
@@ -88994,7 +88999,7 @@ const getThisWeekMatchday=()=>{
       if((p.proStatus||"u18")!=="u18"&&true){}else return null;
       const sn=p.season||1,wk=p.week||1,seen=p.arcSeen||{};
       const K=(k)=>k+"_S"+sn;
-      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+      const lh=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured&&giocata2488(m));/* [giro 2488] una gara saltata per squalifica o in tribuna non e' «a secco» */
       // — [7.22.0 LA SETTIMANA DELLA FINALE — backlog favola] la vigilia di una FINALE (Coppa Nazionale round 4
       //   o Coppa Europea euroPhase final, dal calendario) e il suo verdetto (dalla fonte AUTORITATIVA
       //   cup.champion/euro.champion — robusta ai rigori su ogni path) sono i capitoli più alti in priorità. —
