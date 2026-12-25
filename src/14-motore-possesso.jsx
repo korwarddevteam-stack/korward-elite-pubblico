@@ -1782,7 +1782,11 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.g
        pallone) e i passaggi contati evento per evento divergevano: banco 48 partite, scarto mediano 10 punti, massimo 21, 23 su 48 oltre 10.
        Il possesso che si legge nel tabellino e' quello delle statistiche vere (quota dei passaggi): una sola misura per due righe. */
     const _pp=(h.passaggi|0)+(a.passaggi|0);
-    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*(h.passaggi|0)/_pp);return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
+    /* [giro 2249 PO-2476, test critico 24/12] «3% · 97% al 5'» in una partita di campionato vera: le prime 40 passate bastano a far passare la quota dal tempo ai passaggi,
+       ma un campione cosi' piccolo e' sbilanciato (18/82 al 10', 33/67 al 25'). La quota si calcola con 20 passate di partenza per lato (50/50) che SVANISCONO linearmente
+       fino a 200 passate totali: oltre, il numero e' quello di prima, identico (il possesso finale non cambia). Rosso __CPM_NO_G2249. */
+    const _k2249=_W14.__CPM_NO_G2249?0:20*Math.max(0,1-_pp/200);
+    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*((h.passaggi|0)+_k2249)/(_pp+2*_k2249));return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
     return{home:Object.assign({},h,{possesso:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:_p(a.possesso||0)})};};
   /* [7.915.0 — IL TABELLINO VEDE ANCHE GLI HIGHLIGHT] Il PO ha fotografato una partita vinta 3-0 con il
      tabellino che dichiarava 4 tiri e 2 in porta per la sua squadra: i suoi tre gol non erano contati. Non era
