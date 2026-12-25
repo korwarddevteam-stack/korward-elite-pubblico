@@ -34,11 +34,11 @@ try {
     if (r.x !== undefined && !vista) { vista = r; await sleep(600); fs.writeFileSync(`out/sovra-1987-${ROSSO ? 'rosso' : 'verde'}.png`, await page.screenshot()); foto = true;
       await sleep(6200); vista.resta = await page.evaluate(() => { const e = document.querySelector('[data-cpm="sovra1987"]'); return !!e; }); }
     if (r.ph === 'ended' || r.ph === 'ceremony') break;
-    const carte = await page.evaluate(re => (window.__CPM_TXT487 || []).filter(x => new RegExp(re).test(x.txt)).length, CARTA.source);
+    const carte = await page.evaluate(re => (window.__CPM_TXT487 || []).filter(x => new RegExp(re).test(x.txt)).length + (window.__CPM_CARTE2092 || []).length, CARTA.source);/* [giro 2092] il giallo del fallo non ha piu' 🟨 nella riga */
     if (vista && carte >= 1) break; if (ROSSO && carte >= 2) break;
     await sleep(120);
   }
-  const R = await page.evaluate(re => ({ carte: (window.__CPM_TXT487 || []).filter(x => new RegExp(re).test(x.txt)).map(x => ({ m: x.m, t: x.txt.slice(0, 60) })), sv: window.__CPM_SOVRA1987 || [], eroeCasa: null }), CARTA.source);
+  const R = await page.evaluate(re => ({ carte: [...(window.__CPM_TXT487 || []).filter(x => new RegExp(re).test(x.txt)).map(x => ({ m: x.m, t: x.txt.slice(0, 60) })), ...(window.__CPM_CARTE2092 || []).map(x => ({ m: x.m, t: 'riga del fallo · ' + x.k }))].filter((x, i, A) => A.findIndex(y => y.m === x.m) === i), sv: window.__CPM_SOVRA1987 || [], eroeCasa: null }), CARTA.source);
   const lati = await page.evaluate(() => ({ swap: document.querySelector('[data-cpm="barra"]').dataset.specchio }));
   const coperte = R.carte.filter(c => R.sv.some(s => Math.abs(s.min - c.m) <= 1)).length;
   console.log(`[${ROSSO ? 'rosso' : 'verde'}] righe di cartellino ${R.carte.length} (${JSON.stringify(R.carte.slice(0, 3))}) · linguette ${R.sv.length} ${JSON.stringify(R.sv.slice(0, 3))} · coperte ${coperte} · prima vista ${JSON.stringify(vista)} · errori ${errs.length}`);
