@@ -37,7 +37,15 @@ Otto salvataggi veri di versioni vecchie da professionista (7.999.278, 287, 441,
 settimana della stagione. Il livello può cambiare solo al cambio di stagione. Limite: sono tutti dello stesso club; svincolato, ritiro e figlio li prova `salvataggi-1516`.
 
 ## Controlli
-ESITI
+Verdi sul banco: crescita-2567 (completo, col rosso), velo-2668 (col rosso), presidente-2588 (da solo; un campione solo era mancato con due prove insieme),
+presidente-club-2620, scalata-2564, carriera-2413, spogliatoio-2415, ufficio-2416, career-invariants, career-critical, save-compat, salvataggi-1516,
+tripath-chokepoint, serata-261, volti-1029, griglia-mobile, design-system, test:logic, testi-1665, attesa-2055, mappa-unica.
+Rosso NON nostro: presentazione-225 (resa degli spalti 0,337 contro 0,195 della partita): su main 713 senza queste modifiche dà 0,336 contro 0,195.
+Prova da giocatore: una stagione intera dal salvataggio medio e una dal grande, gare simulate: zero errori, nessuna finestra sopra un'altra.
+Dopo l'unione di main 714: rifatti crescita-2567 (A, C), test:logic, mappa-unica, design-system.
+Non girati: gate completo delle scene, partita-vera (motore di partita non toccato), treno grande.
+La festa rispetta le 5 settimane dall'ultima visita del presidente (campo `dopo` di stato2588, giro 2592).
+Nelle foto della firma i visi chiarissimi sono il lampo dei fotografi (0,25 s), non la luce della stanza.
 
 ## Per il treno
 - Il ramo contiene il pezzo nuovo del presidente (2tedza, 2e33313c): unire prima quello, poi questo.
