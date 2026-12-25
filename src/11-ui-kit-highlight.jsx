@@ -2732,7 +2732,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     // struttura posteriore in cemento (chiude la sagoma dello stadio dietro l'anello alto)
     const _bank46=!!opts.bank&&!!_grassM46;/* [giro 46] borgo: terrapieno d'erba al posto della gradinata in cemento */
     const back=new THREE.Mesh(new THREE.BoxGeometry(standW,standH,standD*0.26),_bank46?_grassM46:cM);
-    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;g.add(back);
+    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;back.name='retro2260';g.add(back);
+    /* [giro 2260 · PO-2487 — rosso __CPM_NO_G2260] IL MURO DIETRO NON BUCA PIU' LA GRADINATA. Lo spigolo alto davanti di questo blocco stava sopra il piano dei
+       posti e usciva fra le file come una striscia bianca a denti di sega, lunga quanto la tribuna. Lo spigolo arretra fin dove il piano dei posti e' gia' piu' alto del
+       blocco: stessa sagoma da dietro e di lato, nessun triangolo in piu'. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G2260)){const [a0,b0,a1,b1]=_nt===1?[-standD/2+0.6,3.0,standD*0.40,standH+0.6]:[-standD*0.02,standH*0.68,standD*0.32,standH+1.4];
+      const zf=Math.min(standD*0.47,a0+(a1-a0)*(standH+0.15-b0)/(b1-b0)+0.35)-standD*0.36,P=back.geometry.attributes.position;
+      if(zf>-standD*0.13){for(let i=0;i<P.count;i++)if(P.getY(i)>0&&P.getZ(i)<0)P.setZ(i,zf);back.geometry.computeVertexNormals();}}
     if(_bank46){/* il fianco esterno del terrapieno scende verso la campagna */
       const _bz=standD*0.49,_run=standH*1.7,_L=Math.hypot(_run,standH+0.8);
       const sl=new THREE.Mesh(new THREE.PlaneGeometry(standW,_L),_grassM46);sl.position.set(0,(standH+0.8)/2,_bz+_run/2);
