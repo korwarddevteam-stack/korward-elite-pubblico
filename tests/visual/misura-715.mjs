@@ -36,12 +36,12 @@ for (const sc of SCENE) {
     if (!T.length || ic < 0) { console.log(`gi${sc.gi}:${sc.ai} nessun contatto (campioni ${T.length})`); out.push({ gi: sc.gi, nc: 1 }); await page.close(); continue; }
     const qh = ih >= 0 ? T[ih] : null, qc = T[ic];
     // inizio del volo del cross = primo campione (prima del tuffo) col pallone sopra quota 0,6
-    const ix = T.findIndex((q, i) => (ih < 0 || i < ih) && q.by > 0.6); const qx = ix >= 0 ? T[ix] : T[0];
+    const ix = T.findIndex((q, i) => (ih < 0 || i < ih) && q.by > 0.6); const qx = { ...(ix >= 0 ? T[ix] : T[0]) }; { const c = (G[1] || []).find(e => e.ev === 'cross'); if (c) qx.pz = c.z0; } /* [giro 2405] la partenza e' quella annotata dal gioco all'armo del cross: il primo campione arriva quando il portiere si e' gia' mosso (gi46: -1,4 invece di -0,8) */
     const qa = qh || qc; const gap0 = +Math.abs(qa.bz - qx.pz).toFixed(2), gap1 = +Math.abs(qa.bz - qa.pz).toFixed(2);
     const vis = (qc.vz != null && qc.vy != null) ? +Math.hypot(qc.bz - qc.vz, qc.by - qc.vy).toFixed(2) : null;
     const dt = qh ? +((qc.t - qh.t) / 1000).toFixed(2) : null;
     const ragg = +Math.abs(Math.max(-2.5, Math.min(2.5, qa.bz * 0.55)) - qx.pz).toFixed(2);
-    const r = { gi: sc.gi, ai: sc.ai, pzCross: qx.pz, ragg, pzTesta: qa.pz, bzTesta: qa.bz, guadagno: +(gap0 - gap1).toFixed(2), gap0, opp: qc.opp, ct: qc.ct, vy: qc.vy, bz: qc.bz, by: qc.by, vz: qc.vz, vis, dtParete: dt, G };
+    const r = { gi: sc.gi, ai: sc.ai, pzCross: qx.pz, ragg, pzTesta: qa.pz, bzTesta: qa.bz, guadagno: +(gap0 - gap1).toFixed(2), gap0, opp: qc.opp, ct: qc.ct, vy: qc.vy, hy: qc.hy, bz: qc.bz, by: qc.by, vz: qc.vz, vis, dtParete: dt, G };
     out.push(r); console.log(`gi${sc.gi}:${sc.ai} ` + JSON.stringify(r));
     if (process.env.CPM_TRACCIA) console.log(JSON.stringify(T.map(q => [q.t, q.opp, q.oppT, q.pz, q.bx, q.bz, q.by, q.gx, q.cur, q.ct, q.vy])));
     if (process.env.CPM_FOTO) { /* rigioca non serve: foto al contatto richiede congelamento; vedi foto-715 */ }

@@ -59,8 +59,10 @@ const MISURA = () => {
 function giudica(m, c) {
   if (!m || m.motivo === 'pulsanti assenti' || m.wA == null) return 'non giudicato (pulsanti assenti)';
   const out = [];
-  const rap = m.wA / m.wS; if (!(rap >= 0.95 && rap <= 1.05)) out.push(`rapporto larghezze ${rap.toFixed(2)} (${m.wA}/${m.wS})`);
-  if (Math.abs(m.hA - m.hS) > 2) out.push(`altezze ${m.hA}/${m.hS}`);
+  /* [giro 2546 · PO-2773] Simula spento non si vede piu': il principale resta solo e largo; il motivo resta nel pulsante per chi legge lo schermo */
+  const solo = c.spento && m.wS === 0 && m.hS === 0;
+  const rap = solo ? 1 : m.wA / m.wS; if (!(rap >= 0.95 && rap <= 1.05)) out.push(`rapporto larghezze ${rap.toFixed(2)} (${m.wA}/${m.wS})`);
+  if (!solo && Math.abs(m.hA - m.hS) > 2) out.push(`altezze ${m.hA}/${m.hS}`);
   if (!(m.rTit >= 1 && m.rTit <= 2)) out.push(`titolo su ${m.rTit} righe`);
   if (m.rDet > 1) out.push(`dettaglio su ${m.rDet} righe`);
   if (m.poiNelPulsante) out.push('«poi:» ripetuto nel pulsante');
