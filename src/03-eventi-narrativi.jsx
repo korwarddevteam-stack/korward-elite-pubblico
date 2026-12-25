@@ -476,6 +476,10 @@ function volonta769(p){try{if(!p)return null;const now=absW154(p);let b=null;
   note.forEach(n=>{if(n&&n.k==="decisione"&&n.s&&n.w)metti(n.v,((n.s-1)*38)+n.w,"procuratore");});
   const m=p.impMem||{};for(const id in IMP_VOL769){const o=m[id];if(o&&o.c!=null&&o.c>=0&&IMP_VOL769[id][o.c])metti(IMP_VOL769[id][o.c],o.a,id);}
   const d=p.dich769;if(d&&d.v&&d.a)metti(d.v,d.a,d.f||"dichiarazione");
+  /* [giro 2387 · PO-2614] la firma «a vita» non scade dopo dodici settimane come una frase detta in confidenza: vale finche' resti in quel
+     club e non dici il contrario (altra volonta' piu' recente, o lista trasferimenti). Rosso __CPM_NO_G2387 */
+  const vt=(typeof window!=="undefined"&&window.__CPM_NO_G2387)?null:p.vita2384;
+  if(vt&&vt.id&&p.club&&vt.id===p.club.id&&!p.transferListed){const va=vt.a||(((vt.s||1)-1)*38)+1;if(!b||b.a<=va||b.v==="restare")return{v:"restare",a:va,f:"vita"};}
   if(!b||now-b.a>FIN769)return null;return b;}catch(_e){return null;}}
 /* la ragione per cui un procuratore forza: il contratto scade, sei sottopagato, sei in lista, o gli hai chiesto tu di farti contare */
 function anni769(p){const c=(p&&p.contract)||{};if(c.expiresAtSeason!=null)return c.expiresAtSeason-((p.season)||1);return c.years!=null?+c.years:9;}
@@ -491,6 +495,21 @@ function spinta769(p){try{const v=volonta769(p);
   const wage=(p.contract&&+p.contract.wage)||0;
   return typeof _sottopagato378==="function"&&_sottopagato378(+p.value||0,wage);}catch(_e){return false;}}
 const restare769=(p)=>{const v=volonta769(p);return !!(v&&v.v==="restare");};
+/* [giro 2501 · PO-2728] «GIOCHI POCO: RESTI O VAI?» UNA VOLTA SOLA. La stessa domanda aveva tre voci che non si parlavano: il procuratore che
+   si fa avanti dopo due stagioni in panchina (giro 2385), il momento «Giocare, a Ogni Costo» e l'impulso del prestito d'inverno. Le prime due
+   potevano uscire nella stessa settimana. Ora chi arriva dopo aspetta dodici settimane (FIN769, quanto vale una parola data), e il procuratore
+   non richiama chi gli ha detto che resta, o ha firmato a vita. `chi` = chi vuole parlare adesso: "agente" | "momento" | "impulso" | "carta".
+   `minuti2501` {a,r}: campo opzionale. Rosso window.__CPM_NO_G2501. */
+function domandaMinuti2501(p,chi,sett){try{
+  if((typeof window!=="undefined"&&window.__CPM_NO_G2501)||!p)return false;
+  const now=absW154(p),S=p.season||1,N=sett||FIN769,vicina=a=>!!a&&now-a<N;
+  const q=p.panchina2385,ci=p.agentCheckin;
+  if(chi!=="agente"&&((ci&&ci.due&&ci.tema==="panchina")||(q&&(q.a?vicina(q.a):q.s===S))))return true;
+  if(chi!=="momento"&&vicina(p.minuti2501&&p.minuti2501.a))return true;
+  if(chi!=="impulso"&&vicina(((p.impMem||{}).wi_prestito_inverno||{}).a))return true;
+  return(chi==="momento"||chi==="impulso")&&typeof vuoleRestare2387==="function"&&vuoleRestare2387(p);
+}catch(_e){return false;}}
+if(typeof window!=="undefined")window.domandaMinuti2501=domandaMinuti2501;
 /* la sosta per le nazionali e' una settimana di sosta vera, non una settimana qualunque senza partita */
 const sosta769=(p)=>{try{const S=(typeof SOSTE723!=="undefined")?SOSTE723:[9,19,28,35];return S.indexOf(p.week||1)>=0;}catch(_e){return false;}};
 /* il compleanno e' quello della carriera (stessa formula dell'evento di vita vita_compleanno) */
@@ -782,7 +801,7 @@ const WEEKLY_IMPULSES=[
     {txt:"💪 Prendo le responsabilità — sono pronto",ef:{coachTrust:10,morale:6,fatigue:5,form:4}},
     {txt:"😐 Faccio il mio — nient'altro",ef:{coachTrust:2,morale:2}},
   ]},
-  {id:"wi_prestito_inverno",cat:"opportunità",cond:p=>{/* [7.31.1 collaudo PO «l'opportunità non ha senso!»] il prestito in categoria inferiore ha senso SOLO per un giovane che NON gioca: mai per un titolare affermato (usciva a un 77 OVR da 117 gol in carriera) */const r=(typeof calcSquadRole==="function")?calcSquadRole(p):(p.squadRole||"rotazione");return(r==="riserva"||r==="primavera")&&(p.age||24)<=25&&(p.matches||0)<Math.max(3,Math.floor((p.week||1)/3))&&(no377()||(_pro154(p)&&!p.loan&&_mktOk(p)&&(p.week||1)>=13&&(p.week||1)<=21));}/* [giro 377] «inverno»: esce prima/durante il mercato di gennaio (settimane 13-21), mai in Primavera (il mercato del ragazzo lo decide il merito, giro 323), mai a chi e' gia' in prestito */,get txt(){return no377()?"Un club di una categoria inferiore ti vuole in prestito per giocare con continuità. Il club lascia a te la scelta.":"Un club meno blasonato ti vuole in prestito nel mercato di gennaio, per giocare con continuità. Il club lascia a te la scelta.";},get choices(){return no377()?[
+  {id:"wi_prestito_inverno",cat:"opportunità",cond:p=>{if(domandaMinuti2501(p,"impulso"))return false;/* [giro 2501] *//* [7.31.1 collaudo PO «l'opportunità non ha senso!»] il prestito in categoria inferiore ha senso SOLO per un giovane che NON gioca: mai per un titolare affermato (usciva a un 77 OVR da 117 gol in carriera) */const r=(typeof calcSquadRole==="function")?calcSquadRole(p):(p.squadRole||"rotazione");return(r==="riserva"||r==="primavera")&&(p.age||24)<=25&&(p.matches||0)<Math.max(3,Math.floor((p.week||1)/3))&&(no377()||(_pro154(p)&&!p.loan&&_mktOk(p)&&(p.week||1)>=13&&(p.week||1)<=21));}/* [giro 377] «inverno»: esce prima/durante il mercato di gennaio (settimane 13-21), mai in Primavera (il mercato del ragazzo lo decide il merito, giro 323), mai a chi e' gia' in prestito */,get txt(){return no377()?"Un club di una categoria inferiore ti vuole in prestito per giocare con continuità. Il club lascia a te la scelta.":"Un club meno blasonato ti vuole in prestito nel mercato di gennaio, per giocare con continuità. Il club lascia a te la scelta.";},get choices(){return no377()?[
     {txt:"✅ Vado — ho bisogno di giocare",ef:{form:8,morale:9,coachTrust:-5,value:0.06}},
     {txt:"❌ Resto e mi batto qui",ef:{coachTrust:5,morale:4,fatigue:5}}]:[
     {txt:"✅ Vado — ho bisogno di giocare",ef:{morale:6,coachTrust:-5}},/* [giro 377] prima dava +8 di forma e +9 di morale e nessun prestito: ora la forma te la dara' il campo, e l'offerta di prestito arriva davvero nella finestra (attesa377) */
@@ -1182,10 +1201,10 @@ const SEGUITI_2393=[
   _s93(2395,"wi_s93_rivale_no","sm_rival_tension",1,3,10,1,"{compagno} si fermava a lavorare e tu eri andato via con un sorriso. Oggi il mister ha lodato lui, davanti a tutti.",[
     {txt:"🏋️ Da domani resto anch'io",ef:{form:3,fatigue:5},bond:2},
     {txt:"👏 Applaudo: se l'è meritato",ef:{chem:3,morale:-1},bond:3}]),
-  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
+  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
     {txt:"💪 «E non è finita»",ef:{form:2,chem:2},bond:4},
     {txt:"🤝 «L'abbiamo cambiata tutti»",ef:{chem:4},bond:4}],p=>_punti2395(p)!=null&&_punti2395(p)>=0.5),
-  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
+  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"Dopo quella sconfitta {compagno} si era sentito dire da te: «Da lunedì si cambia». Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
     {txt:"😔 «È vero. Ripartiamo da me»",ef:{coachTrust:2,morale:-2},bond:3},
     {txt:"😤 «Non dipende solo da me»",ef:{chem:-3},bond:-3}],p=>_punti2395(p)!=null&&_punti2395(p)<=0.34),
   _s93(2395,"wi_s93_sistema","sm_bad_result",1,2,8,1,"Dopo la sconfitta avevi dato la colpa al sistema di gioco. La frase è arrivata al mister, e {compagno} giura di non averla detta a nessuno.",[
@@ -1816,7 +1835,7 @@ const CAREER_MOMENTS=[
      {txt:"🤝 «Mi dia solo una gara vera.»",ef:{coachTrust:5,morale:3},mem:"Chiedesti solo una chance vera dopo l'ultimatum. Onesto, diretto."},
    ]},
   {id:"cm_lotta_prestito_giocare",name:"Giocare, a Ogni Costo",phase:"lotta",tier:"raro",
-   trigger:(p)=>careerPhase(p)==="lotta"&&(p.age||18)<=25&&(p.season||1)>=2&&!p.loan/* [7.161.0 A2] mai proporre il prestito a chi è GIÀ in prestito */&&!!p.hasAgent/* «il procuratore chiama» */,
+   trigger:(p)=>careerPhase(p)==="lotta"&&(p.age||18)<=25&&(p.season||1)>=2&&!p.loan/* [7.161.0 A2] mai proporre il prestito a chi è GIÀ in prestito */&&!!p.hasAgent/* «il procuratore chiama» */&&!domandaMinuti2501(p,"momento")/* [giro 2501] */,
    prob:0.14,
    txt:"📞 Il procuratore chiama: «Una squadra di categoria inferiore ti vuole titolare da subito. Meno vetrina, ma giochi ogni settimana. Che fai?»",
    choices:[
