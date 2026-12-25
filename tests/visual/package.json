@@ -2242,6 +2242,7 @@
     "pullman-arrivo-2623": "node pullman-arrivo-2623.mjs",
     "palco-microfono-2624": "node palco-microfono-2624.mjs",
     "parata-bus-2625": "node parata-bus-2625.mjs",
+    "fisio-mani-2627": "node fisio-mani-2627.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
