@@ -51018,8 +51018,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      lo stato di React riceve il valore a ogni minuto di gioco e PRIMA di ogni cambio di fase o della visione del rigore (setPhase e
      setVis204 passano di qui), nello stesso disegno. Se la condizione cade, il valore in sospeso si consegna prima di ogni altra
      scrittura. Rosso __CPM_NO_G2199 = tutto come prima. Testimone (banco) __CPM_R2199 {tenute, consegne}. Guardiano ridisegni-2199. */
-  const _d2199=useRef({ok:false,pmp:false,ppp:false,flush:null}).current;
-  const _on2199=()=>{const on=_d2199.ok&&!(typeof window!=='undefined'&&window.__CPM_NO_G2199);if(!on&&(_d2199.pmp||_d2199.ppp)&&_d2199.flush)_d2199.flush();return on;};
+  const _d2199=useRef({ok:false,pmp:false,ppp:false,pbp:false,bpN:null,flush:null,fb:null}).current;
+  const _on2199=()=>{const on=_d2199.ok&&!(typeof window!=='undefined'&&window.__CPM_NO_G2199);if(!on&&(_d2199.pmp||_d2199.ppp||_d2199.pbp)&&_d2199.flush)_d2199.flush();return on;};
   const matchPlayersRef=useRef(null);/* [BL-07] specchio live per l'hook diagnostico __CPM_MP (pattern ref standard) */
   /* [7.186.0 collaudo PO «punizione senza barriera e giocatori mal posizionati»] predicato UNICO di set-piece:
      lo schieramento (muro/area) e la sospensione del pressing erano legati a `lockMovement`, che copre solo una
@@ -51143,7 +51143,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     if(!g)s.senzaM++;if(mc>0.011){s.dc++;if(mc>s.maxc)s.maxc=+mc.toFixed(2);}if(g&&mm>0.011){s.dm++;if(mm>s.maxm)s.maxm=+mm.toFixed(2);}
     if((mc>0.011||(g&&mm>0.011))&&s.es.length<12)s.es.push({min:clockRef.current|0,ph:String(phaseRef.current||''),c:+mc.toFixed(2),m:g?+mm.toFixed(2):null});}catch(_e){}};
   const _npdM756=(forza)=>{try{if(!forza&&typeof window!=='undefined'&&window.__CPM_NO_G756)return null;const _M=motoreRef.current;if(!_M||typeof _M.stato!=='function')return null;const _s=_M.stato();return (_s&&_s.gioc)?_s.gioc.map(q=>({x:q.x,y:q.y,team:q.t===1?'away':'home',gk:!!q.gk})):null;}catch(_e){return null;}};/* [giro 699 PO-903] le posizioni dell'ULTIMO DISEGNO CONFERMATO: le scrive solo l'effetto qui sotto. `matchPlayersRef` invece lo scrivono anche tre aggiornamenti DENTRO la loro funzione (motore 870, scena 23, palla 84), e React quella funzione la esegue o subito (stato «a riposo») o al disegno dopo: in quale dei due casi si cade dipende da quanti disegni ha fatto la pagina, non dalla partita. Misurato (sonda-npd-699): stessa partita su due pagine nuove, al 5' una pagina leggeva le posizioni gia' avanzate e l'altra no (npd 2,0 contro 0,6); le posizioni confermate erano identiche. */
-  useEffect(()=>{matchPlayersRef.current=matchPlayers;_mpC699.current=matchPlayers;},[matchPlayers]);/* [BL-07] specchio live per __CPM_MP */
+  useEffect(()=>{if(!_d2199.pmp)matchPlayersRef.current=matchPlayers;_mpC699.current=matchPlayers;},[matchPlayers]);/* [giro 2200] con posizioni tenute il riferimento e' piu' nuovo dello stato appena consegnato: non tornare indietro *//* [BL-07] specchio live per __CPM_MP */
 
   // Sprint 3D-1 — renderer 3D (default; resta dentro il sistema HL). 2D Classic/Phaser selezionabili dal toggle.
   const render3D=true;// 5.46.3: solo motore 3D (PitchCanvas/Phaser rimossi)
@@ -51668,9 +51668,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _dlvSeenRef=useRef(null);/* [7.383.0] una consegna per scena: l'effetto che la contiene dipende da `pPos` e si ri-esegue di continuo */
   const _batRef=useRef({arm:null,done:null});/* [7.538.0] il piazzato battuto: `arm` = scena in cui il timer e' partito, `done` = scena in cui la palla ha gia' lasciato la bandierina (da li' in poi il ramo NON la rimette piu' li') */
   const meshDefRef=useRef(null);/* [7.322.0] ponte verso le posizioni VERE dei difensori nella scena 3D (lettura a richiesta, nessun costo per frame) — il marcatore dev'essere quello che l'utente vede */
-  useEffect(()=>{pPosRef.current=pPos;},[pPos]);
+  useEffect(()=>{if(!_d2199.ppp)pPosRef.current=pPos;},[pPos]);/* [giro 2200] */
   const setPPos=React.useCallback((u)=>{if(_on2199()){const nx=(typeof u==='function')?u(pPosRef.current):u;pPosRef.current=nx;_d2199.ppp=true;return;}return _setPPos2199(u);},[]);/* [giro 2199] */
-  _d2199.flush=()=>{const a=_d2199.pmp,b=_d2199.ppp;_d2199.pmp=false;_d2199.ppp=false;if(a)_setMP588(matchPlayersRef.current);if(b)_setPPos2199(pPosRef.current);
+  _d2199.flush=()=>{const a=_d2199.pmp,b=_d2199.ppp;_d2199.pmp=false;_d2199.ppp=false;if(a)_setMP588(matchPlayersRef.current);if(b)_setPPos2199(pPosRef.current);if(_d2199.pbp&&_d2199.fb)_d2199.fb();
     if(a||b){try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.consegne++;}}catch(_e){}}};
   useEffect(()=>{_d2199.ok=phase==="playing"&&typeof window!=='undefined'&&window.__CPM_SOSP917===true;});/* [giro 2199] dopo i due specchi qui sopra: la condizione la conferma un disegno */
   const [mStats,setMStats]=useState((resumeState&&resumeState.ms&&typeof resumeState.ms.goals==="number")?{goals:resumeState.ms.goals||0,assists:resumeState.ms.assists||0,rb:resumeState.ms.rb||0,xg:resumeState.ms.xg||0}:{goals:0,assists:0,rb:0,xg:0});
@@ -51697,11 +51697,20 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const possessionRef=useRef(50);
   useEffect(()=>{possessionRef.current=possession;},[possession]);
   const lastShoutRef=useRef({ck:-99,txt:""});// MISTER #5: spaziatura + anti-ripetizione delle grida da bordo campo
-  const [ballPos,setBallPos]=useState({x:50,y:50});
+  const [ballPos,_setBP2200]=useState({x:50,y:50});
   const preSp41Ref=useRef(null);/* [7.999.41b] punto del piazzato del brain, scelto all'apertura della scena */
   const ballPosRef=useRef({x:50,y:50});
   const ripresaSemeRef=useRef(null),minBattito161Ref=useRef(null);/* [7.999.161 SEME-a] punto di ripresa LOGICO consegnato al motore in `riprendi`: {x,y,eroe}. Rosso __CPM_NO_SEME */
-  useEffect(()=>{ballPosRef.current=ballPos;},[ballPos]);
+  useEffect(()=>{if(!_d2199.pbp)ballPosRef.current=ballPos;},[ballPos]);/* [giro 2200] */
+  /* [giro 2200 · PO-2427] ANCHE IL PALLONE, COME LE POSIZIONI DEL GIRO 2199. Dopo il 2199 la prima sorgente di disegni di LiveMatch
+     nel gioco fluido era lo specchio del pallone del motore (setBallPos nel battito, ~3 al secondo): il pallone a schermo lo disegna
+     il campo 2D dal motore, e `ballPos` lo legge solo il 3D sospeso (ballX/ballY). Nel gioco fluido il setter scrive in ballPosRef e
+     lo stato lo riceve con le posizioni (a ogni minuto, a ogni cambio di fase). Rosso __CPM_NO_G2200 (oltre a __CPM_NO_G2199). */
+  const _on2200=()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2200){if(_d2199.pbp&&_d2199.fb)_d2199.fb();return false;}return _on2199();};
+  const setBallPos=React.useCallback((u)=>{if(_on2200()){const _b=(_d2199.bpN!=null)?_d2199.bpN:ballPosRef.current;const nx=(typeof u==='function')?u(_b):u;_d2199.bpN=nx;_d2199.pbp=true;
+    /* il riferimento si aggiorna DOPO il codice in corso, come faceva il disegno di React: chi legge ballPosRef nello stesso battito vede il valore di prima (misurato: aggiornarlo subito cambiava la partita dal 36') */
+    queueMicrotask(()=>{if(_d2199.bpN===nx){ballPosRef.current=nx;_d2199.bpN=null;}});return;}return _setBP2200(u);},[]);
+  _d2199.fb=()=>{if(_d2199.bpN!=null){ballPosRef.current=_d2199.bpN;_d2199.bpN=null;}_d2199.pbp=false;_setBP2200(ballPosRef.current);try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.palla=(W.palla|0)+1;}}catch(_e){}};
   /* [7.999.161 SEME-a C2e — LA FOTO DELL'EROE SI PRENDE SUL PASSAGGIO DI FASE, NON SU CHI LO CAUSA. Rosso __CPM_NO_SEME] MISURATO
      (seme 2311, partita intera, 2 giri su 4 al 20'): a `riprendi` arrivava l'eroe del motore 68,9/46,8865 invece di quello di fine
      scena 68,9/47,5, perche' la scena si era chiusa in 'playing' prima che `handleContinue` la fotografasse. Qui la foto si prende
