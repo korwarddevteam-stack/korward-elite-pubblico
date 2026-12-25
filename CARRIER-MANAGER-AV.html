@@ -22287,6 +22287,7 @@ function _occhi2325(av,dt,bp,fermo,cam){try{const S=av&&(av._s2325||(av._s2325={
    figura di sotto si', lui no). Ora, dal calcio, ognuno piega le gambe, stacca, raccoglie i piedi e ammortizza l'arrivo coi suoi tempi (0-0,07 s) e la sua
    altezza (0,38-0,48 u, volo con la gravita' vera); mani davanti al corpo o braccia incrociate; guarda il pallone e, tornato a terra, si volta a seguirlo.
    Come il 2325 la posa si scrive subito prima del disegno e si toglie dopo. */
+const _no2366=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2366;
 const _no2365=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2365||window.__CPM_NO_G1760);
 function _uomo2365(k,i,j){const h=_mix32((hashStr(String(k))^(i*7919))>>>0),g=_mix32(hashStr(String(k)+'m')>>>0),u=(h%1000)/1000,H=0.38+0.10*u;
   return{k,d:((j*2+(j>1?1:0)+g)%4)/3*0.07,H,T:Math.sqrt(8*H/9.81),br:(j+g)%3,rac:0.75+0.5*(((h>>>10)%1000)/1000),as:((h>>>20)%2)?1:-1,dg:0.05+0.3*(((h>>>8)%100)/100)};}
@@ -25932,6 +25933,20 @@ function ThreeMatchView(props){
     const _findBone904=(root,re)=>{let b=null;root.traverse(o=>{if(!b&&o.isBone&&re.test(o.name||""))b=o;});return b;};
     /* [giro 650 PO-834] */
     /* facing del CORPO disegnato (media di spalle e anche): alcune clip (slide-tackle) girano il bacino di 90° rispetto alla radice */
+    /* [giro 2366 PO-2593, rosso __CPM_NO_G2366, guardiano fermi-guardano-2366] CHI STA FERMO E' RIVOLTO AL GIOCO. Il corpo disegnato di compagni e avversari
+       si gira solo camminando: arrivato, resta dove puntava la corsa. MISURATO (6 azioni, corpi fermi senza gesto a meno di 45 u dal pallone): 83 gradi in
+       mediana fra corpo e pallone, 63% oltre 60, 42% oltre 100, cioe' di spalle all'azione con la sola testa girata (giro 2325). Ora chi e' fermo da 0,15 s e
+       ha il pallone oltre 45 gradi di lato si volta coi suoi passi (piedi del giro 469) finche' lo ha davanti, entro 14-31 gradi: non tutti uguali.
+       Partenza e arrivo morbidi, al massimo 3,4 rad/s. Non tocca: eroe, portieri, arbitro, chi fa un gesto, chi ha il pallone fra i piedi, il
+       difensore del duello, la barriera (giro 2365); a pallone fermo dopo l'esito nessuno si muove piu' per questo. */
+    const _fermo2366=(a,p,gsp,dt)=>{const P=propsRef.current,F=a._f2366||(a._f2366={t:0,v:0,on:false,x:null,z:null});const via=F.x==null||Math.hypot(p.position.x-F.x,p.position.z-F.z)>1.2;F.x=p.position.x;F.z=p.position.z;
+      if(_no2366()||!P||!/^hl_/.test(P.matchPhase||'')||a._isHero||a._isGk||a._isRef||a._gName||p===hero||p._mur1760||!ball||!(dt>0)||gsp/dt>0.35){F.t=0;F.v=0;F.on=false;return false;}
+      const du=sr.current._du226,Z=sr.current._f2325,dx=ball.position.x-p.position.x,dz=ball.position.z-p.position.z,ds=Math.hypot(dx,dz);
+      if(ds<1.6||(du&&du.m===p&&du.k===P.hlSitKey)||p===_tackleCarrier||(Z&&Z.t>1.5)){F.v=0;F.on=false;return false;}
+      F.t+=dt;if(F.sg==null)F.sg=0.25+0.3*(((_mix32((p._num||0)*131+(a._team==='home'?7:0))>>>4)%100)/100);
+      const g=((Math.atan2(dx,dz)-a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI,m=Math.abs(g);if(!F.on&&F.t>=0.15&&m>0.79)F.on=true;if(F.on&&m<=F.sg&&Math.abs(F.v)<0.4)F.on=false;
+      let vv=F.on?clamp((g-Math.sign(g)*F.sg*0.9)*4.5,-3.4,3.4):0;if(m>2.6&&F.on&&F.v&&vv*F.v<0)vv=-vv;/* quasi alle spalle: non cambia verso a meta' */
+      F.v+=clamp(vv-F.v,-dt*13,dt*13);a.root.rotation.y+=F.v*dt;return true;};
     const _yaw650=(A)=>{try{const R=A.visualRoot||A.root;const B=A._b650||(A._b650={sl:_findBone904(R,/^(upperarm_l|(mixamorig:?)?LeftArm)$/i),sr:_findBone904(R,/^(upperarm_r|(mixamorig:?)?RightArm)$/i),hl:_findBone904(R,/^(thigh_l|(mixamorig:?)?LeftUpLeg)$/i),hr:_findBone904(R,/^(thigh_r|(mixamorig:?)?RightUpLeg)$/i)});
       const V=sr.current._v650||(sr.current._v650=[new THREE.Vector3(),new THREE.Vector3()]);let sx=0,cx=0,n=0;
       for(const [L,Rr] of [[B.sl,B.sr],[B.hl,B.hr]]){if(!L||!Rr)continue;L.getWorldPosition(V[0]);Rr.getWorldPosition(V[1]);const y=Math.atan2(V[1].z-V[0].z,-(V[1].x-V[0].x));sx+=Math.sin(y);cx+=Math.cos(y);n++;}
@@ -42670,6 +42685,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             const _b65=ball.position,_y65=Math.atan2(_b65.x-_p.position.x,_b65.z-_p.position.z),_d65=((_y65-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
             if(_a._f65!==_p._mu65.k){_a._f65=_p._mu65.k;_a.root.rotation.y=_y65;_a._v65=0;}else if(_p._t65==null||_p._giu65){const _w65=clamp(_d65*4,-3.6,3.6),_v65=_a._v65||0;_a._v65=_v65+clamp(_w65-_v65,-dt*14,dt*14);_a.root.rotation.y+=Math.abs(_d65)<Math.abs(_a._v65*dt)?_d65:_a._v65*dt;}else _a._v65=0;}
           else if(_gsp>0.03&&!_a._isGk&&!_fin415){const _ta=Math.atan2(_gdx,_gdz);let _da=((_ta-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da*Math.min(dt*5.5,1);}
+          else if(_fermo2366(_a,_p,_gsp,dt)){/* [giro 2366] */}
           else if(_g2150()&&!_a._gName&&propsRef.current&&propsRef.current.matchPhase==="walkout"&&_p._wx!=null&&_p._wx<900&&Math.hypot(_p.position.x-_p._wx,_p.position.z-_p._wz)<0.001){let _d50=((_p.rotation.y-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_d50*Math.min(dt*4,1);}/* [giro 2150] arrivato in fila il calciatore restava di profilo (il corpo girava solo camminando) e guardava la nuca del vicino, il bambino la camera: ora si voltano insieme, come gia' faceva la figura di sotto */
           else if(_ai===0&&!_a._gName&&propsRef.current&&(propsRef.current.hlType==="penalty"||propsRef.current.hlType==="freekick"||propsRef.current.hlSetPiece)){
             /* [7.311.0 collaudo PO «postura sbagliata sulle punizioni»] il CH38 ruota SOLO col movimento: fermo

@@ -43,7 +43,8 @@ const CAMPIONE = (L) => { try {
   let fuori = null, nf = 0;
   if (s && s.players) for (const q of s.players) { if (q.team !== 'away' || q.gk) continue; const qx = q.x - 50, qz = (q.y - 50) * 0.68;
     if (pm.some(b => Math.hypot(b[0] - qx, b[1] - qz) < 0.25)) continue; nf++; const d = Math.hypot(qx - W0.x, qz - W0.z); if (fuori == null || d < fuori) fuori = d; }
-  return { ph, min, k: w.k, n: pm.length, mur: (window.__CPM_MUR72 || []).length, ball: [W0.x, W0.z], area: w.area, centro: c, lato, minB: mn, fuori, nf, nG, cG, lG, minG, fuoriG, sit };
+  let cut = 0; try { cut = window.__CPM_CUTLIVE && window.__CPM_CUTLIVE() ? 1 : 0; } catch (e) {} /* [giro 2366] stacco nero vivo: a schermo non si vede niente */
+  return { ph, min, k: w.k, cut, n: pm.length, mur: (window.__CPM_MUR72 || []).length, ball: [W0.x, W0.z], area: w.area, centro: c, lato, minB: mn, fuori, nf, nG, cG, lG, minG, fuoriG, sit };
 } catch (e) { return { err: String(e.message).slice(0, 80) }; } };
 
 async function partita(b, url, nome, idx, rosso, cap, ferma, basta) {
@@ -88,7 +89,13 @@ export function giudica(sc) {
      al passaggio alla scena dopo il testimone porta ancora la chiave vecchia per un fotogramma, misurato: 1 campione su 15-19) */
   const conta = {}; for (const c of sc.campioni) conta[c.sit] = (conta[c.sit] | 0) + 1;
   const sit = Object.keys(conta).sort((a, z) => conta[z] - conta[a])[0];
-  const C = sc.campioni.filter(c => String(c.sit) === sit); sc.altre = sc.campioni.length - C.length; if (!C.length) return { ng: 'nessun campione', motivi: ['non giudicata'] };
+  const C0 = sc.campioni.filter(c => String(c.sit) === sit); sc.altre = sc.campioni.length - C0.length;
+  /* [giro 2366] L'APERTURA. La barriera nasce gia' al posto giusto rispetto al punto della punizione, ma il pallone ci arriva in pochi fotogrammi: al ritmo
+     del telefono (film-1700, 33 ms) il terzo fotogramma, 66 ms, sotto lo stacco nero che ne dura 350; su un banco a 3-6 fotogrammi al secondo sono invece
+     fino a sei letture. Non si giudicano: le letture sotto lo stacco nero e quelle d'apertura (solo hl_intro) finche' il pallone non e' sul suo punto,
+     cioe' dove sta nell'ultima lettura. Dalla prima lettura col pallone al suo posto in poi vale tutto. */
+  const _u = C0[C0.length - 1], _i = C0.findIndex((c, i) => c.ph !== 'hl_intro' || (!c.cut && !(i === 0 && !c.n) /* il primo fotogramma, prima della passata della barriera */ && Math.hypot(c.ball[0] - _u.ball[0], c.ball[1] - _u.ball[1]) < 0.05));
+  const C = _i < 0 ? [] : C0.slice(_i).filter(c => !c.cut); sc.ap = C0.length - C.length; if (!C.length) return { ng: 'nessun campione', motivi: ['non giudicata'] };
   /* il primo fotogramma della scena: il testimone gira PRIMA della passata che scrive la barriera della scena nuova (_w72, src/12),
      quindi non ha ancora i suoi uomini (misurato: n=0 con 4 corpi gia' a 9,15 m). Li' vale la barriera riconosciuta dai corpi,
      dichiarata nel conto (geo). */
@@ -115,7 +122,7 @@ export async function partite439({ b, port, nomi, rosso = false, par = 2, cap = 
     log(`[${res.length}/${nomi.length}] ${r.nome} fine=${r.fine} ${r.s}s errs=${r.errs} score=${r.impronta} punizioni=${r.scene.length} testi=${(r.testi || []).length} senzaTestimone=${(r.senza || []).map(t => t.min + "'" + t.sit).join('|') || 0}${r.err ? ' ERR ' + r.err : ''}`);
     for (const sc of r.scene) { const g = giudica(sc); const c0 = sc.campioni[0] || {};
       if (g.ng) { log(`   ${sc.min}' ${sc.k}: NON GIUDICATA (${g.ng})`); continue; }
-      log(`   ${sc.min}' ${sc.k}: ${g.campioni} campioni (${g.geo} dai soli corpi, ${sc.altre | 0} di un'altra scena) · apertura n=${c0.n} centro=${c0.centro == null ? '—' : c0.centro.toFixed(2)} fuori=${c0.fuori == null ? '—' : c0.fuori.toFixed(2)} · peggiore n=${g.n} centro=${g.centro == null ? '—' : g.centro.toFixed(2)} lato=${g.lato.toFixed(2)} minB=${g.minB.toFixed(2)} fuori=${g.fuori.toFixed(2)} pallone=${(c0.ball || []).join(',')}${g.motivi.length ? ' ✗ ' + g.motivi.join(' · ') : ' ✓'}`); } } }
+      log(`   ${sc.min}' ${sc.k}: ${g.campioni} campioni (${g.geo} dai soli corpi, ${sc.altre | 0} di un'altra scena, ${sc.ap | 0} d'apertura) · apertura n=${c0.n} centro=${c0.centro == null ? '—' : c0.centro.toFixed(2)} fuori=${c0.fuori == null ? '—' : c0.fuori.toFixed(2)} · peggiore n=${g.n} centro=${g.centro == null ? '—' : g.centro.toFixed(2)} lato=${g.lato.toFixed(2)} minB=${g.minB.toFixed(2)} fuori=${g.fuori.toFixed(2)} pallone=${(c0.ball || []).join(',')}${g.motivi.length ? ' ✗ ' + g.motivi.join(' · ') : ' ✓'}`); } } }
   await Promise.all(Array.from({ length: par }, lav)); return res;
 }
 
