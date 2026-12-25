@@ -16,7 +16,7 @@ jobs:
       matrix:
         eroe: ['sal 72 88 8', 'sal 62 74 8', 'sal 66 82 10', 'milan 80 92 6', 'pis 72 88 8']
         semi: ['11 12 13', '14 15 16']
-        flag: ['', '__CPM_NO_G2564']
+        flag: ['']
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

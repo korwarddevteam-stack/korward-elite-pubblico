@@ -79,7 +79,7 @@ async function braccio(flag) {
   const C = await page.evaluate(() => { const e = document.querySelector('[data-cpm="scalata-2566"]'); if (!e) return null; const r = e.getBoundingClientRect(), s = e.closest('section').getBoundingClientRect(); e.scrollIntoView({ block: 'center' }); return { t: e.innerText, dentro: r.left >= s.left && r.right <= s.right, orizz: document.documentElement.scrollWidth <= 385, prog: /La scalata/.test(e.parentElement.innerText) }; });
   for (let i = 0; i < 6; i++) { const f = page.getByText(/^(🎉 )?(Festeggia|Annulla)$/).first(); if (!(await f.count())) break; await f.click({ timeout: 2000 }).catch(() => {}); await sleep(500); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400); }
   await sleep(300); await page.screenshot({ path: `out/scalata-2564-club${flag ? '-rosso' : ''}.png` });
-  ok(C && /da 45 a 59/.test(C.t) && C.dentro && C.orizz, `C riga nella scheda Club (${C && C.t})`);
+  ok(C && C.t.includes(`da 45 a ${B.p}`) && C.dentro && C.orizz, `C riga nella scheda Club (${C && C.t})`);
   ok(C && C.prog, 'C il progetto del club è «La scalata»');
   await sleep(800); await apri(); await entra(); const R = await leggi();
   ok(R.p === B.p && R.albo === B.p && R.sh === B.sh, `C ricaricando resta uguale (${R.p})`);

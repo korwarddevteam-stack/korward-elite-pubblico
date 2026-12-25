@@ -4407,7 +4407,7 @@ const getThisWeekMatchday=()=>{
       "La società ha smesso di programmare e cerca solo di arrivare a giugno. Chi resta lo fa per orgoglio."]),"bad");
     /* [giro 2566] il club ha appena passato una tappa della crescita: per due stagioni è questa la notizia */
     const _sc2566=p.scalata2564,_cr2566=crescita2566(p);
-    if(_cr2566&&_sc2566.sTappa&&(p.season||1)-_sc2566.sTappa<=1)return R("scalata","📈","La scalata",V("scalata",[
+    if(_cr2566&&_sc2566.sTappa&&(p.season||1)-_sc2566.sTappa<=1)return R("scalata","🧗","La scalata",V("scalata",[
       `Da ${_cr2566.da} a ${_cr2566.ora} di prestigio con te in squadra: in sede hanno smesso di chiedersi se durerà e hanno cominciato a costruirci sopra.`,
       "Gli stessi avversari che venivano qui a fare tre punti adesso studiano la partita da una settimana prima. È cambiato il peso della maglia.",
       "Più tifosi, più incassi, giocatori che prima non rispondevano al telefono. Il club cresce, e tutti sanno da dove è partita la storia."]),"good");
@@ -7800,6 +7800,7 @@ const getThisWeekMatchday=()=>{
         /* [giro 2564] la stella che resta: il suo club cresce di più (spintaStella2564) e perde meno di quanto ha costruito (4% e non 8%) */
         const _spinta2564=(_g2564&&ck===_pcId35&&(p.proStatus||"u18")==="pro")?spintaStella2564({ovr:p.ovr,forza:_ep,gol:p.goals,assist:p.assists,presenze:p.matches,stagioni:_stelle2564,resta:!!nextClub84&&(nextClub84.id||nextClub84.n)===_pcId35,retrocesso:!!_playerNextLgPre&&!!_pairPre&&_playerNextLgPre===_pairPre[1],sottoAttese:frac>_ef+0.12}):0;
         base+=_spinta2564;
+        if(_g2564&&ck!==_pcId35&&base>0&&_ep>88)base*=clamp((PRESTIGIO_MAX_2564-_ep)/11,0,1);/* [giro 2564] misurato su 15 stagioni: cinque grandi dello stesso campionato finivano tutte a 99; più sono in alto più salgono piano, così restano diverse */
         let next=cur*(_spinta2564>=1&&cur>0?0.96:0.92)+base;// momentum: consolida la tendenza, poi mean-reversion verso 0 (8%/stagione)
         /* [giro 310 · decisione PO 21/11 «meno yo-yo», rosso __CPM_NO_G310C] LA NEOPROMOSSA CHE SI SALVA TIENE IL SUO SCALINO. Misurato al
            giro 309: dopo il salto d'ufficio a 56 effettivi (qui sotto, 7.200.0) la deriva di fine stagione riportava giu' il club anche

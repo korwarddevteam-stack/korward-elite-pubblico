@@ -438,7 +438,9 @@ function consolida2564(p,n,tot){try{
 }catch(_e){if(typeof console!=="undefined")console.warn("[CPM] consolida2564",_e);return n;}}
 /* [giro 2566 · PO-2793] quanto è salito il club da quando ci giochi, per chi lo racconta (scheda Club, procuratore, biografia). null = niente da dire */
 function crescita2566(p){const st=p&&p.scalata2564,c=p&&p.club;
-  return(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n)||(st.ora-st.da)<8)?null:{da:st.da,ora:st.ora,s:st.s,punti:st.ora-st.da};}
+  if(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n))return null;
+  const ora=Math.round(clamp((c.p||60)+((p.clubPrestigeShifts||{})[st.id]||0),1,99));/* lo stesso numero scritto nella scheda Club */
+  return ora-st.da<8?null:{da:st.da,ora,s:st.s,punti:ora-st.da};}
 
 // Sprint 84: Paired leagues for promotion/relegation [upper, lower]
 const LEAGUE_PAIRS=[["Lega A","Lega B"],["Premier Division","Championship"],["Deutsche Liga","Deutsche Liga 2"],["Ligue Nationale","Ligue Nationale 2"],["Liga Ibérica","Liga Ibérica 2"]];
