@@ -18045,7 +18045,7 @@ function notte2804(p,dati){try{const S=dati&&dati.scena2461;if(!_g2804()||!_g256
   const d=puo2593(p,"vigilia.notte",{ogni:24,dist:1,varianti:3});if(!d.si)return null;const compagno=stanza2804(p,S);if(!compagno)return null;return {variante:d.variante||0,compagno,torneo:S.torneo,del:S.del||null,opp:S.opp,tifosi:S.tifosi||[],col:S.col,col2:S.col2,club:!!S.club};}catch(_e){return null;}}
 const NOTTE2804={
   apre:[["Dormi?","No. E tu? Continuo a pensare al primo pallone."],["Hai controllato gli scarpini tre volte. Ti ho visto.","Quattro, a dire il vero."],["Domani a quest'ora sarà tutto finito.","In un modo o nell'altro."]],
-  compagno:[["Da bambino la finale la giocavo in cortile contro mio fratello. Perdevo sempre.","Domani no. Domani siamo in due."],["Se domani me la passi al novantesimo, giuro che non la tiro in tribuna.","Promesso. Ma ridi piano, che svegli il mister."],["Comunque vada, fin qui ci siamo arrivati insieme.","E allora domani finiamola insieme."]],
+  compagno:[["Da bambino la finale la giocavo in cortile contro mio fratello. Perdevo sempre.","Domani no. Domani siamo in due."],["Se domani me la passi al novantesimo, giuro che non la spedisco in tribuna.","Promesso. Ma ridi piano, che svegli il mister."],["Comunque vada, fin qui ci siamo arrivati insieme.","E allora domani finiamola insieme."]],
   dormi:["Buonanotte.","Buonanotte. A domani."],
   scelte:[["compagno","💬","Resta a parlare con lui"],["telefono","📱","Rispondi ai messaggi"],["dormi","🌙","Spegni tutto e dormi"]],
   fx:{compagno:{teamChemistry:3,morale:2},telefono:{morale:5,fatigue:3},dormi:{fatigue:-5}},
