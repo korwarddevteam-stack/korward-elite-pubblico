@@ -54,6 +54,7 @@ async function apri(vp, player, extra = {}) {
   await installCdnRoutes(page);
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 200)));
   await page.addInitScript(([pl, rosso, ex]) => {
+    window.__CPM_NO_G2254 = 1; /* [giro 2254] carriere sintetiche a 0 partite: qui il tasto del salto si vuole da subito */
     window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (rosso) window.__CPM_NO_G165 = 1; Object.assign(window, ex || {});
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl }));
   }, [player, ROSSO, extra]);

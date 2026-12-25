@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+/* [giro 2461 · PO-2688] GUARDIANO convocati-2461 — `npm run convocati-2461`.
+   Antonio 25/12: «Le convocazioni in nazionale in particolare per le fasi finali di un torneo devono essere molto coinvolgenti e
+   scenografiche!». Gioca dalle porte vere (scheda Nazione per il Mondiale, finestra della settimana per la prima chiamata) a 384x758
+   (il telefono di Antonio) e guarda lo schermo, non il sorgente.
+   VERDE: A) Mondiale, prima gara della fase finale: la scena passa per annuncio → lista → maglia → girone, nella lista c'e' il TUO
+      nome evidenziato e la lista si ferma su di lui, niente esce dai 384 px, alla fine si entra in campo;
+      B) prima chiamata: telefono → lista del reparto col tuo nome → maglia, poi in campo;
+      C) il tasto «Salta» chiude la scena entro 1,2 s e si entra in campo.
+   ROSSO window.__CPM_NO_G2461 (la festa breve di prima): sui casi A e B la scena non compare. «Non giudicato» = rosso.
+   Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node convocati-2461.mjs   (CPM_PARTE=verde|rosso, CPM_FOTO=<cartella>, CPM_SOLO=D,E)
+   [giro 2462] D vigilia della semifinale ed E della finale: notte prima → cammino coi risultati veri → CT → tifosi; F finale gia' vista: niente. Rosso D con __CPM_NO_G2462. */
+import { apriCarriera166, sleep } from './lib/partita-166.mjs';
+import { percorri707 } from './misura-707.mjs';
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+const PARTE = process.env.CPM_PARTE || 'tutto'; const FOTO = process.env.CPM_FOTO || null;
+const EM = { nationalCaps: 4, convocazioni848: { prima: true, tornei: [] }, nationsCupQueue: null, euroMondiale: { active: true, done: false, type: 'Mondiale', season: 2, phase: 'group', host: 'Germania',
+  qualOpponents: ['Belgio', 'Croazia'], qualMatchIdx: 2, qualPts: 6, qualDone: true, qualQualified: true,
+  groupOpponents: ['Belgio', 'Croazia', 'Scozia'], groupMatchIdx: 0, groupPts: 0, groupResults: [], groupMatches: [], koResults: [] } };
+const KO = (fase, tornei) => ({ nationalCaps: 9, convocazioni848: { prima: true, tornei }, nationsCupQueue: null, euroMondiale: { ...EM.euroMondiale, phase: 'ko', groupMatchIdx: 3, groupPts: 7, groupDone: true, qualified: true,
+  koPhase: fase, koOpponent: 'Francia', koResults: [{ phase: 'r16', opp: 'Svizzera', won: true, homeScore: 2, awayScore: 1 }, { phase: 'quarti', opp: 'Olanda', won: true, homeScore: 1, awayScore: 1, penalties: true }].concat(fase === 'final' ? [{ phase: 'semi', opp: 'Spagna', won: true, homeScore: 3, awayScore: 2 }] : []) } });
+const CASI = [
+  { k: 'A', nome: 'Mondiale · fase finale', porta: 'lobby', patch: EM, beats: ['annuncio', 'lista', 'maglia', 'girone'], foto: 'mondiale' },
+  { k: 'B', nome: 'prima chiamata', porta: 'prompt', patch: { nationalCaps: 0, convocazioni848: null }, beats: ['telefono', 'lista', 'maglia'], foto: 'prima' },
+  { k: 'C', nome: 'Mondiale · saltata', porta: 'lobby', patch: EM, salta: true },
+  /* [giro 2462 · PO-2689] la vigilia di semifinale e finale */
+  { k: 'D', nome: 'vigilia della semifinale', porta: 'lobby', patch: KO('semi', ['Mondiale|2']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'semi', vig: true, rossoG: '__CPM_NO_G2462' },
+  { k: 'E', nome: 'vigilia della finale', porta: 'lobby', patch: KO('final', ['Mondiale|2', 'Mondiale|2|semi']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'finale', vig: true },
+  { k: 'F', nome: 'finale gia\' vista', porta: 'lobby', patch: KO('final', ['Mondiale|2', 'Mondiale|2|final']), nessuna: true },
+];
+const SOLO = process.env.CPM_SOLO ? process.env.CPM_SOLO.split(',') : null; if (SOLO) CASI.splice(0, CASI.length, ...CASI.filter(c => SOLO.includes(c.k)));
+async function settimana(page, W) {
+  await page.evaluate(({ w }) => { const C = window.__CPM_CAREER, p = C.snapshot(); const o = (p.calendar || []).find(m => m.week === w && !m.type);
+    const md = { ...o, matchday: 996, played: false, result: null, type: 'national', opponentName: 'Francia', opponentId: 'nat_francia' };
+    C.patch({ week: w, weekLived: false, nationsCupQueue: null, euroMondiale: null, calendar: [...(p.calendar || []).filter(m => m.week !== w), md] }); }, { w: W });
+  for (let i = 0; i < 25; i++) { const ok = await page.evaluate((w) => { const C = window.__CPM_CAREER; return !!C.thisWeekMd() && C.snapshot().week === w; }, W).catch(() => false); if (ok) break; await sleep(200); }
+}
+async function caso(C, init) {
+  const A = await apriCarriera166({ init, nome: 'Marco Collaudini', reseed: 2461, vp: { width: 384, height: 758 }, dsf: FOTO ? 2 : 1 });
+  const O = { k: C.k, nome: C.nome };
+  try {
+    if (!A.W) throw new Error('nessuna settimana con giornata di lega');
+    if (C.porta === 'prompt') { await settimana(A.page, A.W); await A.page.evaluate(p => window.__CPM_CAREER.patch(p), C.patch); await sleep(500); }
+    else { await A.page.evaluate(({ w, p }) => window.__CPM_CAREER.patch({ week: w, weekLived: true, ...p }), { w: A.W, p: C.patch }); await sleep(600); }
+    /* testimone: i momenti visti, il nome dell'eroe evidenziato, la larghezza, la chiusura (orologio della pagina) */
+    await A.page.evaluate(() => { const V = window.__V2461 = { vista: null, chiusa: null, beats: [], eroe: false, sosta: false, larga: 0, vw: innerWidth, nome: '' };
+      setInterval(() => { const el = document.querySelector('[data-cpm="festa2461"]'); const t = performance.now();
+        if (el) { if (V.vista == null) V.vista = t; const s = window.__CPM_SCENA2461; if (s && V.beats[V.beats.length - 1] !== s.beat) V.beats.push(s.beat);
+          const e = el.querySelector('[data-cpm="eroe2461"]'); if (e && getComputedStyle(e).opacity > 0.9) { V.eroe = true; V.nome = e.innerText; }
+          if (/C'È IL TUO NOME/i.test(el.innerText)) V.sosta = true;
+          const cm = el.innerText.match(/Il cammino fin qui/i) ? (el.innerText.match(/Girone|Ottavi|Quarti|Semifinale|Finale/gi) || []).length : 0; V.cammino = Math.max(V.cammino | 0, cm);
+          el.querySelectorAll('*').forEach(x => { if (x.tagName === 'SPAN' && x.style.position === 'absolute') return; if (x.closest('[clip-path]')) return; if (x.closest('[style*="overflow: hidden"]') && x.style.position === 'absolute') return; const r = x.getBoundingClientRect(); if (r.width > 0 && r.right > V.larga) { V.larga = Math.round(r.right); V.chi = (x.tagName + ' ' + (x.innerText || '').slice(0, 30)); } }); }
+        if (!el && V.vista != null && V.chiusa == null) V.chiusa = t; }, 60); });
+    if (C.porta === 'prompt') await A.page.evaluate(() => window.__CPM_CAREER.apriPartita('starter', 'national'));
+    else await A.page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.goTab('nazionale'); });
+    await sleep(500);
+    let tocco = null; const fatte = new Set();
+    const guarda = (async () => { for (let i = 0; i < 600; i++) { const v = await A.page.evaluate(() => ({ V: window.__V2461, s: window.__CPM_SCENA2461 || null, tuo: /C'È IL TUO NOME/i.test((document.querySelector('[data-cpm="festa2461"]') || {}).innerText || '') })).catch(() => null);
+      if (v && v.V.vista != null && v.V.chiusa == null) {
+        if (FOTO && C.foto && v.s) { const key = v.s.beat + (v.tuo && v.s.beat === 'lista' ? '-tuo' : ''); if (!fatte.has(key)) { fatte.add(key); await sleep(v.s.beat === 'lista' && !v.tuo ? 0 : 1100); try { await A.page.screenshot({ path: `${FOTO}/2461-${C.foto}-${key}.png` }); } catch (e) {} } }
+        if (C.salta && tocco == null && v.V.beats.length) { await sleep(800); tocco = await A.page.evaluate(() => performance.now()); await A.page.click('[data-cpm="salta2461"]').catch(() => {}); } }
+      if (v && v.V.chiusa != null) return; await sleep(70); } })();
+    Object.assign(O, await percorri707(A.page, 'g2461', null));
+    await Promise.race([guarda, sleep(1500)]);
+    const r = await A.page.evaluate(() => ({ V: window.__V2461 }));
+    O.V = r.V; O.tocco = tocco;
+  } catch (e) { O.err = String(e.message).slice(0, 160); }
+  O.errs = A.errs ? A.errs.slice(0, 3) : [];
+  await A.b.close().catch(() => {}); A.srv.close();
+  return O;
+}
+const giudica = (C, O) => { const V = O.V || {}; const base = !!O.arrivo && !O.err && !(O.errs || []).length && V.vista != null && V.chiusa != null && V.larga <= V.vw;
+  if (C.nessuna) return !!O.arrivo && !O.err && !(O.errs || []).length && V.vista == null;
+  if (!base) return false;
+  if (C.vig) return JSON.stringify(V.beats) === JSON.stringify(C.beats) && V.cammino >= 3;
+  if (C.salta) return O.tocco != null && V.chiusa - O.tocco <= 1200;
+  return JSON.stringify(V.beats) === JSON.stringify(C.beats) && V.eroe && V.sosta && /Collaudini/i.test(V.nome); };
+const riga = (n, O) => { const V = O.V || {}; return `  ${n} · ${O.nome}: scena ${V.vista != null ? 'SI' : 'no'} · momenti ${JSON.stringify(V.beats || [])} · tuo nome ${V.eroe ? '«' + (V.nome || '').trim() + '»' : 'no'} · sosta ${V.sosta} · cammino ${V.cammino | 0} · larga ${V.larga}/${V.vw} px${V.larga > V.vw ? ' (' + V.chi + ')' : ''} · aperta ${V.vista != null && V.chiusa != null ? Math.round(V.chiusa - V.vista) + ' ms' : '—'}${O.tocco != null && V.chiusa != null ? ' · chiusa ' + Math.round(V.chiusa - O.tocco) + ' ms dopo Salta' : ''} · arrivo ${O.arrivo || 'NON GIUDICATO'} · errori ${JSON.stringify([O.errs, O.err || null])}`; };
+let verde = null, rosso = null;
+if (PARTE !== 'rosso') { verde = true; for (const C of CASI) { const O = await caso(C, {}); const ok = giudica(C, O); console.log(riga('verde ' + C.k, O) + ` → ${ok ? 'ok' : 'NO'}`); verde = verde && ok; } }
+if (PARTE !== 'verde') { rosso = true; for (const C of CASI.filter(c => !c.salta && !c.nessuna && (c.k !== 'E'))) { const O = await caso(C, { [C.rossoG || '__CPM_NO_G2461']: true }); const cade = !!O.arrivo && !(O.V && O.V.vista != null);
+  console.log(riga('rosso ' + C.k, O) + ` → ${cade ? 'scena assente (cade)' : 'NON cade'}`); rosso = rosso && cade; } }
+if (verde !== null) console.log(`VERDE: ${verde ? 'PASSA (lista dei convocati in diretta col tuo nome, maglia, girone; saltabile; 384 px)' : 'NON PASSA'}`);
+if (rosso !== null) console.log(`ROSSO: ${rosso ? 'CADE come deve (__CPM_NO_G2461: la festa breve di prima)' : 'NON CADE come deve — il guardiano e\' cieco'}`);
+process.exit((verde === null || verde) && (rosso === null || rosso) ? 0 : 1);

@@ -759,6 +759,35 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2660 | 25/12 | giro 2433: ritirati dal calcio dai 36 anni | giro (treno 25/12) | FATTO — su main con la 7.999.709 (25/12) | — | — | — | — |
 | PO-2661 | 25/12 | giro 2434: sfide da campione | giro (treno 25/12) | FATTO — su main con la 7.999.709 (25/12) | — | — | — | — |
 | PO-2665 | 25/12 | giro 2438: calo fisico dai 33 anni | giro (treno 25/12) | FATTO — su main con la 7.999.709 (25/12) | — | — | — | — |
+| PO-2481 | 25/12 | giro 2254: tasto «prossimo momento» solo dopo 2 partite | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2482 | 25/12 | giro 2255: guida della Home a 4 schede | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2569 | 25/12 | giro 2342: fotografi dietro la porta | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2579 | 25/12 | giro 2352: siepe e tunnel | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2583 | 25/12 | giro 2356: volti preparati nella Home | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2584 | 25/12 | giro 2357: misure dei lavori piccoli della formazione | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2598 | 25/12 | giro 2371: prove notturne riparate | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2599 | 25/12 | giro 2372: pallone cambia posto a schermo nero | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2602 | 25/12 | giro 2375: polsi senza frullio | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2613 | 25/12 | giro 2386: «Vai al prossimo momento» non firma contratti da solo | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2629 | 25/12 | giro 2402: coreografie d'ingresso piene | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2641 | 25/12 | giro 2414: sala stampa col club | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2643 | 25/12 | giro 2416: ufficio col club | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2646 | 25/12 | giro 2419: etichette degli highlights | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2652 | 25/12 | giro 2425: riga dell'intervallo | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2653 | 25/12 | giro 2426: record vicino nella telecronaca | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2656 | 25/12 | giro 2429: muro senza capriola | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2668 | 25/12 | giro 2441: fascia in fisioterapia | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2669 | 25/12 | giro 2442: mani sulle cosce da seduti | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2670 | 25/12 | giro 2443: mister seduto in ufficio | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2678 | 25/12 | giro 2451: maglia del club nelle scene | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2679 | 25/12 | giro 2452: compagni veri sul pullman | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2683 | 25/12 | giro 2456: titolo e racconto della settimana | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2688 | 25/12 | giro 2461: convocazioni in Nazionale come diretta TV | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2689 | 25/12 | giro 2462: vigilia di semifinale e finale | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2693 | 25/12 | giro 2466: sotto-schede Agente e Ufficio | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2694 | 25/12 | giro 2467: compito della settimana in Da fare ora | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2695 | 25/12 | giro 2468: procuratore in un riquadro | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
+| PO-2696 | 25/12 | giro 2469: ogni settimana in Ufficio Conto | giro (treno 25/12) | FATTO — su main con la 7.999.710 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
