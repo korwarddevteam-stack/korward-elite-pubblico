@@ -1437,7 +1437,21 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const scena1307Ref=useRef(false);/* [giro 1307] scena a tutto schermo aperta (vedi l'effetto sotto notify) */
   /* [giro 1308 · PO-1535] le altre scene e cerimonie a tutto schermo della carriera (spogliatoio della festa e della fascia, bordocampo,
      galà, pullman, aereo, firma) non hanno uno stato qui: si riconoscono dal loro velo nel DOM. Rosso __CPM_NO_G1308. */
-  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
+  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
+  /* [giro 2569 · PO-2796] la scena 3D dopo una scelta (pezzo comune in fondo a src/16): si chiama DOPO gli effetti, non ne cambia nessuno.
+     Se e' aperta una finestra o un'altra scena aspetta che si chiuda (al massimo 40 s, poi rinuncia). */
+  const[scelta2569,setScelta2569]=useState(null);const coda2569=useRef(null);useEffect(()=>()=>{clearInterval(coda2569.current);},[]);
+  const apriScena2569=(fam,k,dati)=>{try{if(typeof decidi2569!=='function'||scelta2569||coda2569.current)return false;const d=decidi2569(player,fam,k);if(!d)return false;
+    if(d.rimanda){setPlayer(p=>{const m=p.regia2593||{},q=(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k));return {...p,regia2593:{...m,q:[...q,{fam,k,dati:dati||null,a:absW154(p)}].slice(-4)}};});return false;}/* [giro 2593] settimane piene: la scena aspetta */
+    const sc={...(dati||{}),fam,k,variante:d.variante},t0=Date.now();scenaInArrivo1242.current=t0;
+    const libero=()=>!modaleAperto256()&&!document.querySelector(SCENE1308);
+    coda2569.current=setInterval(()=>{if(Date.now()-t0>40000){clearInterval(coda2569.current);coda2569.current=null;return;}if(Date.now()-t0<250||!libero())return;
+      clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
+    return true;}catch(_e){return false;}};
+  /* [giro 2593 · PO-2820] la regia: le scene viste in partita entrano nel salvataggio all'uscita; quelle rimandate escono alla prima settimana libera, oltre le 6 settimane si lasciano perdere */
+  useEffect(()=>{if(screen==="match"||!_g2593()||!NOTE2593.length)return;const L=NOTE2593.splice(0);setPlayer(p=>{let q=p;for(const [id,vr] of L)q={...q,regia2593:segna2593(q,id,vr)};return q;});},[screen]);// eslint-disable-line
+  useEffect(()=>{try{const q=(player.regia2593&&player.regia2593.q)||[];if(!q.length||!_g2593()||screen==="match"||screen==="seasonEnd")return;const a=absW154(player),vive=q.filter(x=>x&&a-x.a<=6&&a>=x.a);
+    if(vive.length!==q.length){setPlayer(p=>({...p,regia2593:{...(p.regia2593||{}),q:vive}}));return;}if(a>vive[0].a)apriScena2569(vive[0].fam,vive[0].k,vive[0].dati);}catch(_e){}},[player.week,player.season,screen,player.regia2593]);// eslint-disable-line
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
   /* [giro 2521 · PO-2748] IL BILANCIO NON ASPETTA FINESTRE CHE NON SI VEDONO. Misurato (salvataggio pro nato sulla 7.999.690, settimana 40,
      anche sulla 710): la stagione si chiude con l'intervista della settimana ancora aperta; sul bilancio l'intervista non e' disegnata, quindi
@@ -1500,11 +1514,12 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 1307 · PO-1534] le scene a tutto schermo (impegno, infermeria, autografi) come l'intervista: un avviso gia' a schermo torna in
      testa alla coda e lo rivedi a scena chiusa; mentre la scena e' aperta la coda aspetta. Prima «⚡ Apertura veloce: tutto a posto»
      restava sopra la scena degli autografi e ne copriva il titolo. Rosso __CPM_NO_G1307. */
-  useEffect(()=>{const ap=!!(impScena863||infScena1018||autScena883);const era=scena1307Ref.current;scena1307Ref.current=ap;
+  useEffect(()=>{const ap=!!(impScena863||scelta2569||infScena1018||autScena883);const era=scena1307Ref.current;scena1307Ref.current=ap;
+    if(ap&&!era&&!scelta2569&&_g2593()){const id=impScena863?"impegno863."+impScena863.tipo:infScena1018?"infermeria1018."+infScena1018.tipo:"autografi883";setPlayer(p=>({...p,regia2593:segna2593(p,id,0,!!(infScena1018&&infScena1018.tipo==="visita"))}));}/* [giro 2593] anche queste passano dal registro */
     if(typeof window!=='undefined'&&window.__CPM_NO_G1307)return;
     if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}
     else if(!ap&&era){setTimeout(_drainNotif,350);}
-  },[impScena863,infScena1018,autScena883]);// eslint-disable-line
+  },[impScena863,scelta2569,infScena1018,autScena883]);// eslint-disable-line
   /* [giro 1308] mentre un avviso e' a schermo o in attesa, ogni 400 ms: se e' comparsa una scena a tutto schermo l'avviso torna in coda;
      se la scena non c'e' piu' la coda riparte. Gira solo con un avviso vivo (3,6 s al massimo, o finche' la coda aspetta). */
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1308)return;if(!notif&&!notifPending)return;
@@ -2965,14 +2980,14 @@ const getThisWeekMatchday=()=>{
     /* [giro 1242 · PO-1469, 22/12, Antonio «Quando vai al prossimo momento, si deve mettere in sospensione ... quando ci sono scene 3D»]
        la tela non basta: una scena gia' decisa (stato aperto, o in arrivo nei 250-400 ms fra la scelta e il montaggio) o il suo
        riquadro senza tela (caricamento lento sul telefono) mettono in pausa lo stesso. Rosso __CPM_NO_G1242. */
-    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1242)){if(impScena863||infScena1018||autScena883)return true;
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G1242)){if(impScena863||scelta2569||infScena1018||autScena883)return true;
       if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;
-      try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;}catch(_e){}}
+      try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;}catch(_e){}}
     try{const cs=document.getElementsByTagName('canvas');for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(r.width>0&&r.height>0)return true;}}catch(_e){}return false;};
   /* [giro 2120 · PO-2347, foto di Antonio 24/12: la pillola «Salto in pausa · Riparte da solo a fine scena» sulla Home, nessuna scena a
      schermo, due «Ferma» e la card che dice «Passo alla settimana dopo»] la pillola serve SOLO quando una scena copre la card: si mostra
      se la scena si vede davvero (il centro della tela non e' coperto da altro); altrimenti la pausa la dice la card, col suo unico «Ferma». */
-  const _scenaVista2120=()=>{try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;
+  const _scenaVista2120=()=>{try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;
     const cs=document.getElementsByTagName('canvas'),W=window.innerWidth,H=window.innerHeight;
     for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(!(r.width>0&&r.height>0)||r.bottom<=0||r.top>=H||r.right<=0||r.left>=W)continue;
       const e=document.elementFromPoint(Math.min(Math.max(r.left+r.width/2,1),W-1),Math.min(Math.max(r.top+r.height/2,1),H-1));if(!e)continue;if(e===c)return true;
@@ -3118,8 +3133,9 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
     if(d.init!=null){setPlayer(p=>(typeof p.autografi883==='number')?p:{...p,autografi883:d.init});return;}
     if(autScena883||weekLiveModal||showMatchPrompt||careerMomentModal||transferOffer||milestoneModal||negoModal||screen==="match"||screen==="seasonEnd"||screen==="clubPresentation")return;
+    if(_g2593()&&((player.week||1)>=37||!puo2593(player,"autografi883",{ogni:0,dist:3}).si))return;/* [giro 2593] aspetta la prima settimana libera, mai addosso al gala' */
     setPlayer(p=>({...p,autografi883:Math.max(d.scena,(typeof p.autografi883==='number')?p.autografi883:0)}));
-    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
+    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
 
   // [6.1.0 ARC-19/§11] HARNESS CARRIERA (test-only, MAI nella store build): espone il giro-settimana
   //   REALE per la suite di non-regressione — abilita il test «N stagioni» che l'audit QA v2 dichiarava
@@ -6525,7 +6541,7 @@ const getThisWeekMatchday=()=>{
       if(bb.fatigue&&bb.fatigue<0)bonusBits.push(`⚡${bb.fatigue}`);
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
-    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
+    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863&&puo2593(player,'impegno863.'+_i863,{ogni:38,dist:0}).si){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
     if(weekLiveModal)conto2243({event:weekLiveModal.event,ricorda:weekLiveModal.ricorda||null,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
       eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
     setWeekLiveModal(null);
@@ -6552,7 +6568,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
-      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&puo2593(player,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     if(svincolato2100(player)&&!_f873on){/* [giro 2100] svincolato: una settimana da solo, senza mister ne' compagni (solo testo) */
@@ -9528,7 +9544,7 @@ const getThisWeekMatchday=()=>{
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
   return(
     <div className="cpm-career">
-      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current))?null:notif?.msg} color={notif?.color} alto={!!interviewModal||!!(notif&&notif.alto)}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
+      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current))?null:notif?.msg} color={notif?.color} alto={!!interviewModal||!!(notif&&notif.alto)}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
       {showSettings&&<SettingsScreen strumenti={<>
@@ -9830,6 +9846,7 @@ const getThisWeekMatchday=()=>{
       {infScena1018&&typeof InfermeriaScena1018==='function'&&<InfermeriaScena1018 inf={infScena1018} player={player} onFine={()=>setInf1018(null)}/>}{/* [giro 1018 · PO-1207] l'infermeria: visite mediche dopo la firma, fisioterapia nella prima settimana d'infortunio; «Salta» sempre visibile */}
       {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>{const _poi=firma1019&&firma1019.poi;setFirma1019(null);if(_poi)setInf1018(_poi);}}/>}{/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
       {impScena863&&typeof ImpegnoScena863==='function'&&<ImpegnoScena863 imp={impScena863} player={player} onFine={()=>setImpegno863(null)}/>}{/* [giro 863 · PO-977] la scena dell'impegno fuori dal campo, «Salta» sempre visibile */}
+      {scelta2569&&typeof SceltaScena2569==='function'&&<SceltaScena2569 key={scelta2569.fam+scelta2569.k} sc={scelta2569} player={player} onFine={()=>setScelta2569(null)}/>}{/* [giro 2569 · PO-2796] la conseguenza di una scelta, in 3D */}
       {autScena883&&typeof AutografiScena883==='function'&&<AutografiScena883 aut={autScena883} player={player} onFine={()=>setAut883(null)}/>}{/* [giro 883 · PO-1010] la fila degli autografi al centro sportivo, «Salta» sempre visibile */}
       {/* == Sprint 25A — Career Moment Modal == */}
       {careerMomentModal&&!_att354()&&((typeof window!=='undefined'&&window.__CPM_NO_CODA23)||!(transferOffer||weekLiveModal))&&(()=>{/* [24/09 POC — anteprima 05: il «momento» si apriva SOPRA il confronto col procuratore, due finestre impilate] il momento aspetta in coda che l'altra finestra sia chiusa. Rosso __CPM_NO_CODA23 */
@@ -11742,8 +11759,8 @@ const getThisWeekMatchday=()=>{
           <div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{lv.t}</div>
           <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5,marginBottom:8}}>{lv.d}</div>
           {lv.st==="incontro"&&<Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,life:{stage:"coppia",name:lv.name,since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+4,0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"❤️",headline:"L'incontro con "+lv.name,body:"La serata finita a parlare di tutto tranne che di calcio.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`❤️ Hai conosciuto ${lv.name}: c'è qualcosa di nuovo nell'aria.`,...(p.log||[])].slice(0,60)}))}>Usciamo di nuovo →</Btn>}
-          {lv.st==="matrimonio"&&<Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,life:{...p.life,stage:"sposato",since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+8,0,100),popularity:clamp((p.popularity||20)+3,0,100),...ledgerPush(p,{t:"gratitudine",who:"la squadra",what:"tutti al matrimonio: il gruppo c'era"}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"💍",headline:"Il matrimonio con "+(p.life?.name||""),body:"La squadra al completo tra gli invitati: un'estate da ricordare.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`💍 Ti sei sposato con ${p.life?.name||""}: la festa è durata fino all'alba.`,...(p.log||[])].slice(0,60)}))}>Il giorno più bello →</Btn>}
-          {lv.st==="figlio"&&<Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,life:{...p.life,stage:"genitore",since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+6,0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"👶",headline:"Sei diventato papà",body:"Da questa settimana giochi per qualcuno.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`👶 È nato il tuo primo figlio: la carriera ha un significato nuovo.`,...(p.log||[])].slice(0,60)}))}>Giochi per qualcuno →</Btn>}
+          {lv.st==="matrimonio"&&<Btn v="outline" fw onClick={()=>{setPlayer(p=>({...p,life:{...p.life,stage:"sposato",since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+8,0,100),popularity:clamp((p.popularity||20)+3,0,100),...ledgerPush(p,{t:"gratitudine",who:"la squadra",what:"tutti al matrimonio: il gruppo c'era"}),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"💍",headline:"Il matrimonio con "+(p.life?.name||""),body:"La squadra al completo tra gli invitati: un'estate da ricordare.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`💍 Ti sei sposato con ${p.life?.name||""}: la festa è durata fino all'alba.`,...(p.log||[])].slice(0,60)}));apriScena2569('vita','matrimonio');}}>Il giorno più bello →</Btn>}
+          {lv.st==="figlio"&&<Btn v="outline" fw onClick={()=>{setPlayer(p=>({...p,life:{...p.life,stage:"genitore",since:{s:p.season||1,w:p.week||1}},morale:clamp((p.morale||70)+6,0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"👶",headline:"Sei diventato papà",body:"Da questa settimana giochi per qualcuno.",color:_n30("#db2777",semTesto945("#db2777"))}]),log:[`👶 È nato il tuo primo figlio: la carriera ha un significato nuovo.`,...(p.log||[])].slice(0,60)}));apriScena2569('vita','nascita');}}>Giochi per qualcuno →</Btn>}
         </Card>);})()}
       {/* [7.29.0 ONDA 4 — §S5] IL PROCURATORE CON UNA FACCIA — la scelta di filosofia */}
       {/* [7.375.0 Procuratore R2 §2] IL REMINDER. Compare sul cruscotto quando la regola pura ha
@@ -15281,7 +15298,7 @@ const getThisWeekMatchday=()=>{
                       {own?<span style={{fontSize:FS.caption,fontWeight:800,color:TH.success,minWidth:78,textAlign:"center"}}>✓ TUO</span>:
                       <button className="cpm-t40" data-cpm={"bene24-compra-"+d.k} disabled={!okB} aria-disabled={!okB} onClick={function(){if(b<d.c){notify("💸 Fondi insufficienti: "+d.l+" costa "+kk,TH.danger);return;}
                         setPlayer(function(p){if((p.bankBalance||0)<d.c||(p.beni24||[]).indexOf(d.k)>=0||(d.req&&(p.beni24||[]).indexOf(d.req)<0))return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-d.c),beni24:[...(p.beni24||[]),d.k],popularity:clamp((p.popularity||20)+d.pop,0,100),coachTrust:clamp((p.coachTrust||60)+d.trust,0,100),log:[d.e+" "+d.l+": "+d.tif+" "+d.mis,...(p.log||[])].slice(0,60)};});
-                        notify(d.e+" "+d.tif,d.st==="vistoso"?TH.warning:TH.success);setTimeout(function(){notify("🧑‍💼 "+d.mis,TH.muted);},1400);}}
+                        notify(d.e+" "+d.tif,d.st==="vistoso"?TH.warning:TH.success);setTimeout(function(){notify("🧑‍💼 "+d.mis,TH.muted);},1400);if(!d.req||(player.beni24||[]).indexOf(d.req)>=0)apriScena2569('beni',d.k);/* [giro 2570] la scena di quello che hai comprato */}}
                         style={{padding:"6px 12px",borderRadius:RAD.sm,border:"1px solid "+(okB?(_no108("22")?TH.primary:TINTE.oro):TH.cardBorder),background:"transparent",color:okB?TH.brandText:TH.muted,fontSize:FS.caption,fontWeight:800,cursor:okB?"pointer":"default",fontFamily:"inherit",minWidth:78,textAlign:"center",opacity:okB?1:0.45}}>COMPRA</button>}
                     </div>);})}
                   {((player.beni24||[]).length>0||!!player.academy24)&&(player.stampa281||[]).length>0&&<div data-cpm="beni281-reazioni" style={{marginTop:4,display:"flex",flexDirection:"column",gap:3}}>{/* [PO-281] le reazioni nel tempo, le ultime tre */}
