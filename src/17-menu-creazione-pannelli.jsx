@@ -4942,3 +4942,96 @@ function Classifica2794({player,onApri}){
       <span className="cpm-num" style={{width:22,textAlign:"right",color:io?TINTE.oro:TINTE.sec}}>{da+k+1}</span><TeamBadge team={t} size={20}/>
       <span style={{flex:"1 1 0",minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{t.n||t.name}</span><span className="cpm-num" style={{fontWeight:FW.bold}}>{t.pts}</span></span>);})}
     <span style={{display:"block",marginTop:6,fontSize:FS.small,fontWeight:FW.bold,color:TINTE.sec}}>Tutta la classifica ›</span></button>);}
+/* ===== [giro 2810 · PO-3037/3038] «ATTRIBUTI» E «STORIA E TROFEI» DEL FILO =====
+   Prima le due porte di «Tu» aprivano la stessa colonna lunghissima (il Profilo). Ora sono due pagine che si leggono senza scorrere; il
+   resto del Profilo sta in pagine brevi, una per argomento, dietro le porte della Storia. I pezzi sono QUELLI del Profilo di sempre: qui si
+   sfoglia l'albero gia' costruito in src/18 (nessuna copia) e si mostra solo la parte della pagina aperta. Un pezzo nuovo del Profilo che
+   nessuna pagina nomina finisce in «Ricordi» (`resto`): non sparisce mai in silenzio. FUORI2810 = i pezzi che nel filo hanno gia' casa
+   altrove (numeri di stagione in Tu; contratto, mercato e prestito in Affari; squalifica in Adesso). `b` = nome corto sul tasto indietro.
+   Solo col filo acceso; guardiano profilo-2810. */
+const VISTE2810={
+  attributi:{t:"Attributi",b:"Attributi"},
+  storia:{t:"Storia e trofei",b:"Storia"},
+  ruolo:{t:"Il tuo posto in squadra",da:"attributi",p:["gradino2810","capitano2810","premi238","profilo-status-u18","profilo-stile"]},
+  trofei:{t:"Trofei e premi",da:"storia",p:["profilo-trofei","s24-record-premi-personali","profilo-corsa-premi","profilo-mvp-mese","profilo-maglie868"]},
+  stagioni:{t:"Stagioni",da:"storia",p:["profilo-timeline","s24-statistiche-carriera","profilo-biografia"]},
+  record:{t:"Record",da:"storia",p:["profilo-record","s24-record-di-carriera","CardGolTappe435"]},
+  imprese:{t:"Imprese",da:"storia",p:["CardSfide390","profilo-milestone","profilo-achievement","s24-modalita-sfida","CardDieciAnni447","profilo-club-sogni"]},
+  ricordi:{t:"Diario e ricordi",da:"storia",p:["profilo-diario","profilo-memoria","profilo-match-cuore","CardCartoline383","s24-la-citta-ti-ricorda","primavera-saluta-1135","primavera-2551"],resto:1},
+  persone:{t:"Persone",da:"storia",p:["profilo-rivale","profilo-allenatori","profilo-stampa","Famiglia857"]},
+  tifosi:{t:"Tifosi",da:"storia"},
+  ritiro:{t:"Fine carriera",da:"storia",p:["ritiro2433"]}};
+const FUORI2810=["carriera-v2","profilo-statistiche","contratto2810","profilo-contratto","mercato2810","prestito2810","squalifica2810","profilo-attributi"];
+const vista2810d=v=>VISTE2810[v]||VISTE2810.storia;
+/* i componenti che si disegnano da soli: il campo del salvataggio che li riempie (vuoto = non c'e' niente da mostrare) */
+const PIENO2810={CardGolTappe435:p=>(p.golTappe435||[]).length>0,CardCartoline383:p=>(p.cartoline383||[]).length>0,CardDieciAnni447:p=>(p.dieciAnni447||[]).length>0,CardSfide390:p=>sfide390Attive(p).length>0,Famiglia857:p=>stirpe857(p).length>0};
+function pezzi2810(albero,player){
+  const tipi=new Map([[CardGolTappe435,"CardGolTappe435"],[CardCartoline383,"CardCartoline383"],[CardDieciAnni447,"CardDieciAnni447"],[CardSfide390,"CardSfide390"],[Famiglia857,"Famiglia857"]]),out=[];
+  const giro=x=>{if(Array.isArray(x)){x.forEach(giro);return;}if(!React.isValidElement(x))return;
+    if(x===albero||x.type===React.Fragment||x.type===GruppoProfilo235){giro(x.props.children);return;}
+    const n=tipi.get(x.type);if(n&&!PIENO2810[n](player))return;
+    out.push({k:n||x.props.id||x.props["data-cpm"]||x.key||"senza-nome",el:x});};
+  giro(albero);return out;}
+/* su che cosa ti alleni davvero: lo stesso criterio di weeklyGrowthFields (src/18), il valore piu' basso decide il lavoro principale, che fa crescere una coppia: [il piu' basso, il compagno] */
+const LAVORI2810=[["fisico","velocità"],["tecnica","tiro"],["passaggio","posizionamento"],["mentalità","dribbling"]];
+function cresci2810(p){const o=Object.entries(p.stats||{}).sort((a,b)=>a[1]-b[1]),L=[];
+  for(const [k] of o){const l=LAVORI2810.find(x=>x.includes(k));if(l){L.push(l);break;}}
+  if(!L.length)return[];const k=o[0][0];return[k,L[0].find(x=>x!==k)];}
+function Attributi2810({player,vai,onStaff,ruolo}){
+  const st=player.stats||{},su=cresci2810(player),piano=trainerFocus281(player),anni=player.age||18,cap=k=>k.charAt(0).toUpperCase()+k.slice(1);
+  const chi=[(player.position||"Attaccante"),piedeTesto369(player.foot),player.altezzaCm?player.altezzaCm+" cm":"",player.pesoKg?player.pesoKg+" kg":""].filter(Boolean).join(" · ");
+  const posto=player.isCaptain?"Capitano":(player.proStatus||"u18")!=="pro"?"Primavera":({primavera:"Fuori rosa",riserva:"Riserva",rotazione:"In rotazione",titolare:"Titolare",leader:"Leader dello spogliatoio"}[player.squadRole||"riserva"]||"Riserva");
+  return(<div data-cpm="attributi2810">
+    <div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:_sb(SP.md)}}>
+      <span style={{flexShrink:0,display:"flex",flexDirection:"column",alignItems:"center"}}><span className="cpm-num" style={{...fsTV(FS.display,FW.black),lineHeight:1,color:TINTE.testo}}>{Math.round(player.ovr||60)}</span><span style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.sec}}>OVR</span></span>
+      <span className="cpm-num" style={{flex:"1 1 0",minWidth:0,fontSize:FS.body,color:TINTE.testo,lineHeight:1.4}}>{chi}</span>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",columnGap:SP.lg,rowGap:_sb(SP.md),marginBottom:_sb(SP.lg)}}>
+      {TRAINER_ATTR281.map(k=>{const v=Math.round(st[k]||0),c=su.includes(k)||piano===k;return(<div key={k} data-attr2810={k} data-cresce={c?1:0} style={{minWidth:0}}>
+        <span style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}>
+          <span style={{fontSize:FS.small,color:c?TINTE.oro:TINTE.sec,minWidth:0,overflowWrap:"anywhere",lineHeight:1.25}}>{cap(k)}</span>
+          <span className="cpm-num" style={{...fsTV(FS.subhead,FW.black),lineHeight:1.1,color:TINTE.testo}}>{v}</span></span>
+        <span aria-hidden="true" style={{display:"block",height:6,marginTop:4,borderRadius:RAD.pill,background:TINTE.tasto,overflow:"hidden"}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,v))+"%",borderRadius:RAD.pill,background:c?TINTE.oro:TINTE.sec}}/></span></div>);})}
+    </div>
+    <button type="button" data-porta="piano2810" onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
+      <span style={{...fsTV(FS.body,FW.bold),color:TINTE.oro}}>Dove cresci</span>
+      <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4}}>{su.length?"In allenamento parti da "+su[0]+", il tuo punto più debole. Insieme cresce "+su[1]+"."+(anni>=31?" Dai 31 anni il fisico cala.":""):"Ti alleni su dove sei più indietro."}</span>
+      <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
+    {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
+      <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
+  </div>);}
+function Bacheca2810({player,onApri}){
+  const T=player.trophies||[],a=player.playerAwards||{},n=T.length,premi=["palloneOros","scarpaOros","youngYears","leagueMvpYears","leagueTopScorerYears","teamOfYearYears"].reduce((s,k)=>s+((a[k]||[]).length),0)+(player.goldenBoys||[]).length+(player.mvpMonthAwards||[]).length;
+  const naz=T.filter(t=>t.type==="int"||t.isNational).length,cop=T.filter(t=>t.type==="cup"&&!t.isNational).length,eu=T.filter(t=>t.type==="euro"&&!t.isNational).length,cam=n-naz-cop-eu;
+  const righe=[[cam,"campionato","campionati"],[cop,"coppa nazionale","coppe nazionali"],[eu,"coppa europea","coppe europee"],[naz,"con la Nazionale","con la Nazionale"]].filter(r=>r[0]>0),u=T.slice().sort((x,y)=>(x.season|0)-(y.season|0))[n-1];
+  const Tag=onApri?"button":"section";
+  return(<Tag type={onApri?"button":undefined} data-cpm="bacheca2810" data-porta={onApri?"trofei":undefined} onClick={onApri||undefined} className={onApri?"cpm-press cpm-focus":undefined} style={{..._tess2794,width:"100%",cursor:onApri?"pointer":"default",padding:"14px 16px",marginBottom:_sb(SP.md),...(n?{borderColor:TINTE.oro}:{})}}>
+    <span style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%"}}>
+      {n>0&&<span className="cpm-num" style={{...fsTV(FS.display,FW.black),lineHeight:1,color:TINTE.oro,flexShrink:0}}>{n}</span>}
+      <span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15}}>{n?(n===1?"trofeo vinto":"trofei vinti"):"Il primo trofeo è da vincere"}{onApri&&<span aria-hidden="true" style={{color:TINTE.sec}}> ›</span>}</span>
+        <span className="cpm-num" style={{display:"block",marginTop:3,fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{n?righe.map(r=>r[0]+" "+r[r[0]===1?1:2]).join(", "):"Arriva col campionato, con una coppa o con la Nazionale."}</span></span></span>
+    {u&&<span className="cpm-num" style={{fontSize:FS.small,lineHeight:1.4}}>{"L'ultimo: "+(compLbl(u.league)||"Campionato")+", stagione "+u.season}</span>}
+    <span className="cpm-num" style={{fontSize:FS.small,color:premi?TINTE.testo:TINTE.sec,lineHeight:1.4}}>{premi?(premi===1?"1 premio personale":premi+" premi personali"):"Nessun premio personale, per ora"}</span>
+  </Tag>);}
+function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
+  const v=VISTE2810[vista]?vista:"storia",P=pezzi2810(albero,player),note=new Set(FUORI2810.concat(...Object.values(VISTE2810).map(x=>x.p||[])));
+  const di=k=>{const d=VISTE2810[k];return (d.p||[]).flatMap(id=>P.filter(x=>x.k===id)).concat(d.resto?P.filter(x=>!note.has(x.k)):[]);};
+  if(typeof window!=="undefined"&&window.__CPM_V2810)window.__CPM_V2810={vista:v,pezzi:P.map(x=>x.k),resto:P.filter(x=>!note.has(x.k)).map(x=>x.k)};
+  if(v==="attributi")return <Attributi2810 player={player} vai={vai} onStaff={onStaff} ruolo={di("ruolo").length>0}/>;
+  if(v==="storia"){const H=player.history||[],club=new Set(H.map(h=>h&&h.club).filter(Boolean)).size,gol=Math.max(0,(player.records||{}).topSeasonGoals||0,...H.map(h=>(h&&h.goals)||0)),D=(player.diary||[]).length,r=player.rival,c=k=>di(k).length>0,porta=(k,t,s,x)=>c(k)&&{k,t,s,f:()=>vai(k),...x},pari=["stagioni","record","imprese","ricordi","persone"].filter(c).length%2===1;
+    return(<div data-cpm="storia2810"><Bacheca2810 player={player} onApri={c("trofei")?()=>vai("trofei"):null}/>
+      <Porte2794 voci={[
+        porta("stagioni","Stagioni",H.length?(H.length===1?"1 conclusa":H.length+" concluse")+(club>1?", "+club+" club":""):"La prima è in corso"),
+        porta("record","Record",gol>0?gol+" gol in una stagione":"Ancora da scrivere"),
+        porta("imprese","Imprese",(player.achievements||[]).length+" su "+ACHIEVEMENTS.length),
+        porta("ricordi","Diario",D?(D===1?"1 pagina":D+" pagine")+" e i ricordi":"Quello che ti è successo"),
+        porta("persone","Persone",r&&r.name?"Il tuo rivale è "+r.name:"Allenatori e giornalisti"),
+        _g853()&&{k:"tifosi",largo:pari?0:1,t:"Tifosi",s:fmtSeguaci853(seguaci853(player))+" seguaci",f:()=>vai("tifosi")},
+        porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:1})]}/></div>);}
+  const L=di(v);
+  return(<div data-cpm="vista2810" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
+    {v==="tifosi"?<SocialProfilo853 player={player} setPlayer={setPlayer}/>
+      :L.length?<GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{x.el}</React.Fragment>)}</GruppoCtx235.Provider>
+      :<p style={{margin:0,padding:"14px 16px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo,fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>Qui non c'è ancora niente: si riempie giocando.</p>}
+  </div>);}
