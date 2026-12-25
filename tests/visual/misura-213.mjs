@@ -52,7 +52,7 @@ for (const dove of DOVE) {
     await A.b.close(); A.srv.close(); }
   if (GR.includes('vai')) { const A = await apriCarriera166({ vp, mobile, init }); const p = A.page; const cdp = mobile ? await A.ctx.newCDPSession(p) : null;
     try { await registra(dove, 'Vai al prossimo momento', p, cdp, mobile, { trova: perSel('[data-cpm="salta163-tasto"]'), effetto: TESTO });
-      await sleep(400); await registra(dove, 'Vai (conferma corsa)', p, cdp, mobile, { trova: perSel('[data-cpm="salta163-vai"]'), effetto: TESTO, finestra: 6000 });
+      await sleep(1300);/* [giro 2655] la conferma compare sotto il dito: per 0,8 s non prende il tocco, apposta (giro 1935) */ await registra(dove, 'Vai (conferma corsa)', p, cdp, mobile, { trova: perSel('[data-cpm="salta163-vai"]'), effetto: TESTO, finestra: 6000 });
     } catch (e) { console.log('  ! vai: ' + e.message); }
     await A.b.close(); A.srv.close(); }
   /* 2) prompt della partita: Simula */

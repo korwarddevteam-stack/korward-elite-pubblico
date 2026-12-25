@@ -120,6 +120,8 @@ function giudica(r) {
   if (r.festa) {
     if (!r.schermo) return { ...out, esito: 'rosso', perche: 'festa senza la fascia del punteggio a schermo' };
     const casa = r.d.casa; const atteso = (casa ? r.score.home : r.score.away) + ' – ' + (casa ? r.score.away : r.score.home);
+    /* [giro 2584] sotto la curva il risultato sta solo in testata (niente doppioni): nel riquadro ci dev'essere la frase, e nessun punteggio */
+    if (r.curva) return !/[a-zà-ù]{4}/i.test(r.schermo.punteggio) || /\d+ [–-] \d+/.test(r.schermo.punteggio) ? { ...out, esito: 'rosso', perche: `riquadro sotto la curva «${r.schermo.punteggio}»: serve la frase, senza risultato` } : { ...out, esito: 'verde' };
     if (r.schermo.punteggio !== atteso) return { ...out, esito: 'rosso', perche: `punteggio a schermo «${r.schermo.punteggio}», tabellone ${atteso}` };
   }
   return { ...out, esito: 'verde' };

@@ -7,7 +7,7 @@
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
 const CONTA = `const P=window.__P1610,S=window.__B80;if(!P.s||!S.on)return;const T=THREE,D=S.g1710=S.g1710||{n:0};if(++D.n!==60)return;P.s.updateMatrixWorld(true);const visti=new Set(),R=[];
-P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||visti.has(o.skeleton.bones[0]))return;visti.add(o.skeleton.bones[0]);const B={};o.skeleton.bones.forEach(b=>B[b.name]=b);if(!B.pelvis||!B.head||!B.thigh_l)return;const p=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld);
+P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||visti.has(o.skeleton.bones[0]))return;visti.add(o.skeleton.bones[0]);const B={};o.skeleton.bones.forEach(b=>B[b.name]=b);if(!B.pelvis||!B.head||!B.thigh_l)return;for(let a=o;a;a=a.parent)if(a.userData&&a.userData.f2607)return;/* [giro 2627] si giudica l'eroe: il fisioterapista sullo sgabello ha la sua prova, fisio-mani-2627 */const p=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld);
  const cs=p('calf_l').sub(p('thigh_l'));if(cs.y<-0.2)return;/* in piedi */const X=p('thigh_l').sub(p('thigh_r'));X.y=0;X.normalize();const Z=new T.Vector3().crossVectors(X,new T.Vector3(0,1,0)),v=p('head').sub(p('neck_01')),sp=p('upperarm_l').add(p('upperarm_r')).multiplyScalar(0.5),q={collo:Math.atan2(v.dot(Z),v.y)*57.2958,spalle:100*(p('neck_01').y-sp.y)};
  for(const l of ['l','r']){const sg=l==='l'?1:-1,A=p('thigh_'+l),u=p('calf_'+l).sub(A).normalize(),h=p('hand_'+l).sub(A),k=h.dot(u);q['gomito_'+l]=100*sg*p('lowerarm_'+l).sub(p('upperarm_'+l)).dot(X);q['lungo_'+l]=100*k;q['sopra_'+l]=100*(h.y-u.y*k);}
  for(const k in q)q[k]=+q[k].toFixed(1);R.push(q);});D.r=R;

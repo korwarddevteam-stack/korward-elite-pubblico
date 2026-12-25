@@ -27,7 +27,7 @@ AV.forEach((a,i)=>{if(!a||a===h||!a.proc||!a.root)return;const m=a.proc;const d=
 function film(gi, seme) {
   const out = `/tmp/abbraccio-2676-${ROSSO ? 'r' : 'v'}-${gi}`; fs.rmSync(out, { recursive: true, force: true });
   const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '11', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
-  if (ROSSO) env.CPM_FLAGS = '__CPM_NO_G2676';
+  env.CPM_FLAGS = ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_G2677';/* [giro 2677] qui si giudica lo strato del 2676 da solo: col 2677 le mani vanno sulla spalla (pacca, braccio piegato) e le misura vita-2677 */
   try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
   try { return JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) { return []; }
 }
