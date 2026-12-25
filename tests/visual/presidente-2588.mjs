@@ -68,7 +68,7 @@ async function regoleA(page) {
         const D = A.dati(P, m), D2 = A.dati(P, m); if (JSON.stringify(D) !== JSON.stringify(D2)) out.falli.push('dati diversi alla seconda lettura');
         for (const t of testi(D)) if (/undefined|NaN|null|\[object/.test(t)) out.falli.push(t);
         out.ape.push(D.frase1); out.sal.push(D.parole); out.scel.push(D.scelte[0].dici);
-        const Q = A.applica(P, D, 'fine', k % 2 ? 'presidente' : 'compagni'); if (k === 0) out.eff = [Q.morale - P.morale, Q.teamChemistry - P.teamChemistry]; if (A.momento(Q)) out.falli.push('due volte nella stessa stagione'); if (A.applica(Q, D, 'fine', 'compagni').morale !== Q.morale) out.falli.push('effetto doppio'); P = Q; }
+        const Q = A.applica(P, D, 'fine', k % 2 ? 'presidente' : 'compagni'); if (k === 0) out.eff = [Q.morale - P.morale, Q.teamChemistry - P.teamChemistry]; if (k === 1) { out.rap = rapporto1008(Q) - rapporto1008(P); if (out.rap !== 3) out.falli.push('rapporto col presidente +' + out.rap); } if (A.momento(Q)) out.falli.push('due volte nella stessa stagione'); if (A.applica(Q, D, 'fine', 'compagni').morale !== Q.morale) out.falli.push('effetto doppio'); P = Q; }
       const U = { ...P, proStatus: 'u18', season: 20, week: 18 }; for (let k = 0; k < 14; k++) { const m = A.momento({ ...U, season: 20 + k }); if (!m) { out.falli.push('Primavera senza Natale'); break; } const D = A.dati({ ...U, season: 20 + k }, m); if (/figli/.test(testi(D).join(' '))) out.falli.push('Primavera: figli'); if (!/dirigente/i.test(D.chi)) out.falli.push('Primavera: ' + D.chi); }
       return out; }, cat);
     const u = a => new Set(a).size; r.apU = u(r.ape); r.saU = u(r.sal); ris[cat] = r; ris.falli.push(...r.falli);
