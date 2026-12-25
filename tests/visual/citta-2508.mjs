@@ -10,7 +10,7 @@ const srv = await startServer(), url = `http://localhost:${srv.address().port}/C
 let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 async function pagina(rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }), page = await ctx.newPage(); await installCdnRoutes(page); page.pe = [];
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G2508 = 1; let _s = 2508; Math.random = () => ((_s = (_s * 16807) % 2147483647) - 1) / 2147483646;/* stesso sorteggio nei due bracci: abiti e gesti della gente cambiavano i punti delle tele di 1 Mpx */ window.__CPM_FERMA1020 = 0.5; }, rosso);
+  await page.addInitScript(r => { if (r === true) window.__CPM_NO_G2508 = 1; let _s = 2508; Math.random = () => ((_s = (_s * 16807) % 2147483647) - 1) / 2147483646;/* stesso sorteggio nei due bracci: abiti e gesti della gente cambiavano i punti delle tele di 1 Mpx */ if (r === true || !r) window.__CPM_FERMA1020 = 0.5; if (r === 3) window.__CPM_NO_G2601 = 1; }, rosso);
   page.on('pageerror', e => page.pe.push(String(e.message).slice(0, 160))); page.on('console', m => { if (/^(parata1755|pullman1180|aut1184|aereo1181|uff1771)/.test(m.text())) page.pe.push(m.text().slice(0, 160)); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400); return page;
 }
@@ -60,6 +60,11 @@ try {
     for (const r of F) if (r.sp === 1 && !r.ok) no(`F ${r.id}: mare o monumenti non stanno piu' dove dicono le fonti`); else if (r.sp === -1 && r.ok && !(FATTI[r.id][0] === 0 && FATTI[r.id].length < 3)) no(`F ${r.id}: allo specchio passa lo stesso, il controllo e' cieco`);
     console.log(`F: ${F.filter(r => r.sp === 1 && r.ok).length}/${Object.keys(FATTI).length} citta' come le fonti · allo specchio ${F.filter(r => r.sp === -1 && r.ok).length}`); }
   const NOME = await (async () => ID)();
+  /* (P) [giro 2601 · PO-2828] la ripresa del pullman per intero: il centro della citta' resta nel quadro oltre meta' dell'arrivo (rosso __CPM_NO_G2601) */
+  if ((process.env.CPM_SOLO || 'pullman').includes('pullman')) { const fino = {}; for (const m of [2, 3]) { const p = await pagina(m); await p.evaluate(id => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
+      ReactDOM.createRoot(el).render(React.createElement(eval('Pullman1020'), { club: { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, opp: eval('CLUBS').find(c => c.id === id), stadio: 'Stadio' })); }, ID);
+      const q = await p.waitForFunction(() => { const G = window.__CPM_G1020; return G && (G.nero || G.fineS) ? { fino: G.finoCitta2601 || 0, ins: (G.insFermo || []).length } : null; }, null, { timeout: 90000, polling: 50 }).then(h => h.jsonValue()); fino[m] = q; if (p.pe.length) no('P errore di pagina ' + p.pe[0]); await p.context().close(); }
+    if (!(fino[2].fino >= 4)) no(`P la citta' esce dal quadro a ${fino[2].fino} s`); if (!(fino[2].ins >= 3)) no(`P insegna vista in ${fino[2].ins} campioni`); if (!(fino[3].fino < 3.7)) no(`P il rosso la tiene fino a ${fino[3].fino} s`); console.log(`P: citta' nel quadro fino a ${fino[2].fino} s (rosso ${fino[3].fino}) · insegna in ${fino[2].ins} campioni`); }
   for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio,scuola').split(',')) {
     const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms), mpx: Math.min(v1.mpx, v2.mpx), mf: Math.min(v1.mf, v2.mf), tri: Math.min(v1.tri, v2.tri) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms), mpx: Math.min(r1.mpx, r2.mpx), mf: Math.min(r1.mf, r2.mf), tri: Math.max(r1.tri, r2.tri) };
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);

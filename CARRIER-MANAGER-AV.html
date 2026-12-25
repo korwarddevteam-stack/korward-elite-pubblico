@@ -77486,6 +77486,7 @@ function _bus2623(o){const {T,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno,scocca,
   const w0=_unisci1772(T,R,new T.MeshStandardMaterial({vertexColors:true,roughness:0.5,metalness:0.25,side:T.DoubleSide}));w0.geometry.computeVertexNormals();const gA=w0.geometry.rotateX(Math.PI/2),gB=gA.clone().rotateY(Math.PI);
   for(const x of RUOTE2623)for(const sg of [1,-1]){const m=new T.Mesh(sg>0?gA:gB,w0.material);m.position.set(x,0.54,sg*1.10);bus.add(m);ruote.push(m);}
   return {file,ruote:RUOTE2623.length*2,salone:sal,vetro:mv};}
+function _g2601(){return !(typeof window!=='undefined'&&(window.__CPM_NO_G2601||window.__CPM_NO_G2508));}
 function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null,tod=null}){
   /* [giro 1362 · PO-1589] il pullman arriva all'ORA della partita (timeOfDay di LiveMatch: day/dusk/night): prima era sempre notte
      con «stasera», anche prima di una partita alle 15 col sole. Rosso __CPM_NO_G1362 (sempre notte, come prima). */
@@ -77854,7 +77855,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     let aut2450=null,attesa2450=false;if(G.muso2450&&typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false){attesa2450=true;scene.userData.noVelo1029=true;/* l'autista e' piccolo nel quadro: il suo volto puo' arrivare a scena aperta. Senza questo il velo nero dei volti (giro 1029) copriva l'arrivo del pullman */Promise.all([loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'),(typeof voltiPronti225==='function')?voltiPronti225(2500,false):null]).then(([pkg])=>{if(alive&&pkg)aut2450=_autista2450({T,parent:G.muso2450.muso,pos:[0.52,1.10,12.4/2-1.12],k:1,pkg,club,scena:'pullman-'+ora1362,crudo:true});}).catch(()=>{}).then(()=>{attesa2450=false;});}
     const gente35=_g2535()?gente2535({T,scene,cam,noi,noi2,seme,vivo:()=>alive,ZB:-6.3}):null;G.gente2535=gente35;
     bus.rotation.y=Math.PI;/* il muso guarda verso -x: arriva da destra e si ferma davanti all'ingresso */
-    const X0=62,XF=0,ZB=-6.3;const posBus=s=>{if(s<=0)return X0;if(s>=TEMPI1020.arrivo)return XF;const u=s/TEMPI1020.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.2);};
+    const C26=_g2601()&&!!scene.getObjectByName('citta2508');G.citta2601=C26;/* [giro 2601 · PO-2828] la verifica sulla 713: a Salerno, all'arrivo, si vedeva quasi solo la facciata */const X0=62,XF=0,ZB=-6.3;const posBus=s=>{if(s<=0)return X0;if(s>=TEMPI1020.arrivo)return XF;const u=s/TEMPI1020.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.2);};
     bus.position.set(X0,0,ZB);
     /* ── regia: dal bordo della corsia, bassa, il pullman che arriva; poi si avvicina al muso fermo con l'insegna dello stadio sopra ── */
     const camA=new T.Vector3(-17,3.0,10.5),camB=_g1900()?new T.Vector3(-12,1.8,8)/* fra le due fioriere: muso, nome e insegna lunga stanno nel quadro */:new T.Vector3(-15.5,3.2,11.5),mira=new T.Vector3(),camP=new T.Vector3();
@@ -77867,9 +77868,9 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       for(const r of ruote)r.rotation.z=-giro;if(bagnato1900){const L=bagnato1900.material.uniforms.l.value;L[6].x=L[7].x=x-6.4;}
       const acc=sc>=TEMPI1020.arrivo-0.2&&Math.floor(sc*2.2)%2===0;for(const f of frecce){if(f.position.x>0)f.material.color.setHex(acc?0xffa21f:0x553300);else f.material.color.setHex(acc?0xff3b2a:(vx>0.5?0x6a0a0a:0xff2a1a));}
       if(acc)G.frecce++;
-      const k=Math.min(1,Math.max(0,(sc-2.4)/(TEMPI1020.fermo-2.4)));const ke=k*k*(3-2*k);
-      const kp=Math.min(1,Math.max(0,(sc-2.4)/(TEMPI1020.arrivo-2.4))),kpe=kp*kp*(3-2*kp);/* [giro 1020 b] camera e panoramica verso l'insegna finiscono quando il pullman si ferma */camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
-      mira.set(Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);
+      const DA=C26?3.5:2.4,k=Math.min(1,Math.max(0,(sc-DA)/(TEMPI1020.fermo-DA)));const ke=k*k*(3-2*k);
+      const kp=Math.min(1,Math.max(0,(sc-DA)/((C26?5.8:TEMPI1020.arrivo)-DA))),kpe=kp*kp*(3-2*kp);/* [giro 1020 b] camera e panoramica verso l'insegna finiscono quando il pullman si ferma */camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
+      if(C26)/* la citta' resta nel quadro mentre il pullman le passa davanti, poi si va all'insegna */mira.x=Math.min(16,Math.max(8.5,x*0.6+1.5))*(1-kpe)-4.9*kpe;else mira.x=Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe;mira.set(mira.x,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);
       for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}cam.lookAt(mira);
       for(const t of tifo1738)t.passo(sc,0.6);if(fumo1738){const a=Math.min(1,Math.max(0,(sc-0.3)/1.2));fumo1738.m.visible=a>0.01;fumo1738.U.uT.value=sc+9;fumo1738.U.uA.value.set(a,0);}
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sc;U.uEx.value=0.55+0.25*Math.sin(sc*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
@@ -77880,7 +77881,8 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       if(s>=0&&(fot%3===0||!G.bus.length)){cam.updateMatrixWorld(true);_v.set(x,1.9,ZB).project(cam);_t.set(x,3.9,ZB).project(cam);_b.set(x,0,ZB).project(cam);
         G.bus.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3)]);
         if(G.bus.length>400){G.bus.shift();G.quadro.shift();}}
-      if(s>=0&&G._ins&&(fot%3===0)){/* [giro 1020 b] l'insegna nel quadro: angoli proiettati */let xm=9,xM=-9,ym=9,yM=-9;for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){_v.set(dx*G._insW/2,9.4+(G._insH-3)/2+dy*G._insH/2,-22.75).project(cam);xm=Math.min(xm,_v.x);xM=Math.max(xM,_v.x);ym=Math.min(ym,_v.y);yM=Math.max(yM,_v.y);}G.insQ=[+sc.toFixed(2),+xm.toFixed(3),+xM.toFixed(3),+ym.toFixed(3),+yM.toFixed(3)];if(sc>=TEMPI1020.arrivo)(G.insFermo||(G.insFermo=[])).push(G.insQ);}
+      if(s>=0&&G._ins&&(fot%3===0)){/* [giro 1020 b] l'insegna nel quadro: angoli proiettati */let xm=9,xM=-9,ym=9,yM=-9;for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){_v.set(dx*G._insW/2,9.4+(G._insH-3)/2+dy*G._insH/2,-22.75).project(cam);xm=Math.min(xm,_v.x);xM=Math.max(xM,_v.x);ym=Math.min(ym,_v.y);yM=Math.max(yM,_v.y);}G.insQ=[+sc.toFixed(2),+xm.toFixed(3),+xM.toFixed(3),+ym.toFixed(3),+yM.toFixed(3)];if(sc>=(C26?5.8:TEMPI1020.arrivo))(G.insFermo||(G.insFermo=[])).push(G.insQ);
+        if(sc>0){cam.updateMatrixWorld(true);_v.set(186,34,-74).project(cam);if(_v.z<1&&Math.abs(_v.x)<0.92&&Math.abs(_v.y)<0.92)G.finoCitta2601=+sc.toFixed(2);}/* fino a quando il centro della citta' sta nel quadro */}
       G.fot=fot;};
     tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.fov=fovV();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};window.addEventListener('resize',onR);
