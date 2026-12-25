@@ -1080,6 +1080,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3008 | 25/12 | giro 2781: avversario non copre l eroe nel primo piano dell esultanza | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-3009 | 25/12 | giro 2782: cross senza compagni: camera sull eroe | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-3036 | 25/12 | giro 2809: lite nello spogliatoio | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3010 | 25/12 | giro 2783: camera davanti all eroe quando recupera il pallone | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
