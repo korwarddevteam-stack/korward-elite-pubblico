@@ -20990,11 +20990,38 @@ function _aggiorna1950(scene){if(scene.matrixAutoUpdate)scene.updateMatrix();
   for(let i=0;i<ch.length;i++){const c=ch[i];if(c.visible){c.updateMatrixWorld(forza);continue;}
     if(c.matrixAutoUpdate)c.updateMatrix();c.matrixWorld.multiplyMatrices(scene.matrixWorld,c.matrix);c.matrixWorldNeedsUpdate=true;n++;}
   _W1950.fot++;_W1950.saltati=n;_W1950.figli=ch.length;}
+/* [giro 2197 · PO-2424] LA MAPPA DELLE OMBRE SI RIDISEGNA SOLO QUANDO CAMBIA QUALCOSA CHE FA OMBRA. Sul telefono (corpi senza ombra) le
+   ombre vengono solo da pali e bandierine, fermi come il sole: misurato a gi14, 10 oggetti fermi. Three pero' rifaceva la mappa a ogni
+   fotogramma: visita di tutto l'albero visibile (1.779 nodi, 1.050 ossa), cambio di bersaglio e pulizia sulla scheda grafica. Qui, nel solo
+   disegno principale e solo con le matrici gia' aggiornate (giro 1950), la mappa si rifa' se cambia la sua impronta: per ogni oggetto che
+   fa ombra ed e' visibile, matrice, geometria (versione, intervallo), materiali (lato, alphaTest, mappa), strati della camera; per ogni luce
+   che fa ombra, matrice, bersaglio e camera dell'ombra; tipo della mappa. Un oggetto scheletrato, a morfologie, a istanze o con materiale di
+   profondita' proprio la fa rifare sempre (sul PC i corpi fanno ombra: li' non cambia niente). Se qualcun altro ha disegnato le ombre nel
+   frattempo (prove, maschere) o il contesto grafico e' tornato, si rifa'. Fuori da qui three resta com'era. Rosso __CPM_NO_G2197,
+   guardiano ombre-2197 (stessi pixel della mappa rifatta, mappa rifatta di rado). */
+function _ombre2197(renderer,scene,camera,R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2197)return false;const SM=renderer.shadowMap;if(!SM||!SM.enabled||SM.autoUpdate!==true)return false;
+  let W=SM._w2197;if(!W){W={n:0};const f=SM.render;Object.defineProperty(SM,'_w2197',{value:W,enumerable:false});SM.render=function(L){if(this.enabled&&(this.autoUpdate||this.needsUpdate)&&L&&L.length)W.n++;return f.apply(this,arguments);};
+    try{renderer.domElement.addEventListener('webglcontextrestored',()=>{W.n++;});}catch(_e){}}
+  const C=R.o2197||(R.o2197={sg:null,n:-1,fot:0,rif:0});if(!C.l||C.v!==_VER1338){const l=[],lu=[];scene.traverse(o=>{if(o.material)l.push(o);else if(o.isLight)lu.push(o);});C.l=l;C.lu=lu;C.v=_VER1338;C.sg=null;}
+  const A=[];let din=false;const vis=o=>{for(let x=o;x;x=x.parent){if(!x.visible)return false;if(x===scene)return true;}return false;};const mat=e=>{for(let i=0;i<16;i++)A.push(e[i]);};
+  A.push(SM.type,camera.layers.mask);
+  for(let i=0;i<C.lu.length;i++){const L=C.lu[i];if(!L.castShadow||!L.shadow||!vis(L))continue;const S=L.shadow,c=S.camera;if(S.autoUpdate===false)return false;
+    A.push(L.id,S.mapSize.x,S.mapSize.y,S.bias,S.normalBias||0,S.radius,c.left||0,c.right||0,c.top||0,c.bottom||0,c.near,c.far,c.zoom||1,c.fov||0,L.angle||0,L.distance||0,L.penumbra||0);mat(L.matrixWorld.elements);if(L.target)mat(L.target.matrixWorld.elements);}
+  for(let i=0;i<C.l.length;i++){const o=C.l[i];if(!o.castShadow||!(o.isMesh||o.isLine||o.isPoints)||!vis(o))continue;
+    if(o.isSkinnedMesh||o.isInstancedMesh||(o.morphTargetInfluences&&o.morphTargetInfluences.length)||o.customDepthMaterial||o.customDistanceMaterial){din=true;break;}
+    const g=o.geometry,P=g&&g.attributes&&g.attributes.position;A.push(o.id,g?g.id:0,P?P.version:0,g&&g.index?g.index.version:-1,g?g.drawRange.start:0,g?g.drawRange.count:0,o.layers.mask,o.frustumCulled?1:0);
+    const ms=Array.isArray(o.material)?o.material:[o.material];for(let k=0;k<ms.length;k++){const m=ms[k];A.push(m.id,m.side,m.shadowSide==null?-1:m.shadowSide,m.alphaTest||0,m.map?m.map.id:0,m.alphaMap?m.alphaMap.id:0,m.visible?1:0,m.clippingPlanes?m.clippingPlanes.length:0);}
+    if(Array.isArray(o.material)&&g)for(let k=0;k<g.groups.length;k++)A.push(g.groups[k].start,g.groups[k].count,g.groups[k].materialIndex);
+    mat(o.matrixWorld.elements);}
+  let need=din||!C.sg||C.n!==W.n||C.sg.length!==A.length;if(!need)for(let i=0;i<A.length;i++)if(A[i]!==C.sg[i]){need=true;break;}
+  C.sg=A;C.fot++;if(need)C.rif++;SM.autoUpdate=false;SM.needsUpdate=need;C.att=true;
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_O2197={fot:C.fot,rifatte:C.rif,dinamici:din,voci:A.length};}catch(_e){}return true;}catch(_e){return false;}}
+function _ombre2197fine(renderer,R){try{const C=R&&R.o2197;if(!C||!C.att)return;C.att=false;const SM=renderer.shadowMap;SM.autoUpdate=true;SM.needsUpdate=false;if(SM._w2197)C.n=SM._w2197.n;}catch(_e){}}
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
-  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;}
+  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}const _o2197=_m1950&&_ombre2197(renderer,scene,camera,R);try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;if(_o2197)_ombre2197fine(renderer,R);}
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _g1810(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1810);}catch(_e){return true;}}/* PO-2037 */
 function _g1811(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1811);}catch(_e){return true;}}/* PO-2038 */
