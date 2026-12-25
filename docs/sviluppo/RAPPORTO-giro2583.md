@@ -41,7 +41,9 @@ Su Actions («Guardiano singolo», commit e0ad5c4c, prima del 2614): verdi breve
   Rifatto li' sul codice nuovo (6aa6cca1): verde 20 su 20, festa 8,42 s.
 - ROSSO li' `budget-1631` per 4 tempi JS (gi14, gi50). Rifatto fianco a fianco: main 0d2ffe1a ROSSO con 23 sfori, questo ramo 6aa6cca1 VERDE con 6 scene su 6 (e il suo rosso bocciato). E' la velocita' della macchina, non il giro.
 - verdi anche festa-537 (verde e due rossi) e career-critical.
-- non finiti alla consegna: memoria-938 e pelle-240 (corse 51788477397 e 51788479317), partiti su e0ad5c4c.
+- ROSSO `memoria-938`, ma uguale su main (stesse macchine, stessa ora): alla terza partita main 0d2ffe1a 811 MB, questo ramo c4a1be6e 807 MB (tetto 400).
+  Oggetti 3D 15.675 → 29.417 → 43.053: la scena della partita prima non viene liberata. Non nasce da questo giro; il 12/12 erano 322 MB. **Voce nuova** da assegnare.
+- ROSSO `pelle-240`, uguale su main: «premiazione non giudicata, corpi con figurina 0» (solo main, braccio verde) e «rosso630 metro non giudicato» (tutti e due). Su questo ramo il gioco com'e' non ha visi sbagliati nella seconda corsa; nella prima due visi della festa sopra 12.
 - Dopo l'unione di main e lo sfalsamento delle braccia: rifatti `sotto-curva-2583` (20 su 20, rosso visto) e `mappa-unica`; il resto no.
 - Trenino del giro: 24 guardiani NON GIUDICATI (nessun posto libero, treno in corsa), nessun rosso nuovo ne' verde: li gioca il treno.
 
