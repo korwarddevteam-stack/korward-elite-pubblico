@@ -28,3 +28,8 @@ Non girati qui: catena completa e partita-vera (il giro non tocca il motore).
 ## Limiti
 - Nelle scene della vita la città occupa una striscia a sinistra: dal 4,5% dello schermo (comune) al 10% (villa).
 - In parallelo ad altri controlli `pullman-1020` e i tempi di `citta-vita-2602` possono uscire rossi per il carico; da soli sono verdi.
+
+## Versione consegnata
+Unita a main 7.999.714 e alle punte o36jtm 4e1f412b, knij7d 2e0bf2e3, fod1n8 448e014d, 2tedza ac15e13d.
+Rifatti sulla versione unita: citta-2508 (pullman), citta-vita-2602, presidente-2588 (8/8), vita-2570, memoria-2570, pullman-1020, pullman-gente-2535, autista-2450, parata-bus-2625, mappa-unica.
+Finestra del presidente: 84 chiamate e 136.591 triangoli nei due bracci; il tempo di disegno del banco qui non e' attendibile (0,6 ms) e non lo uso come prova.
