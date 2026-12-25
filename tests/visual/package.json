@@ -1931,6 +1931,7 @@
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
     "fine-2388": "node fine-2388.mjs && node fine-2388.mjs --rosso",
     "passaggi-2391": "node passaggi-2391.mjs && node passaggi-2391.mjs --rosso",
+    "bilancio-2521": "node bilancio-2521.mjs && node bilancio-2521.mjs --rosso",
     "gala-2246": "node gala-2246.mjs && node gala-2246.mjs --rosso",
     "gara-2397": "node gara-2397.mjs && node gara-2397.mjs --rosso",
     "titoli-2456": "node titoli-2456.mjs && node titoli-2456.mjs --rosso",

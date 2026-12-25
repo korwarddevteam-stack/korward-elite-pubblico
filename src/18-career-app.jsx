@@ -1436,9 +1436,14 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      galà, pullman, aereo, firma) non hanno uno stato qui: si riconoscono dal loro velo nel DOM. Rosso __CPM_NO_G1308. */
   const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
+  /* [giro 2521 · PO-2748] IL BILANCIO NON ASPETTA FINESTRE CHE NON SI VEDONO. Misurato (salvataggio pro nato sulla 7.999.690, settimana 40,
+     anche sulla 710): la stagione si chiude con l'intervista della settimana ancora aperta; sul bilancio l'intervista non e' disegnata, quindi
+     non si puo' chiudere, ma la coda degli avvisi la aspettava lo stesso e «Riepilogo in corso…» restava spento per sempre. Ora sul
+     bilancio intervista e scene contano solo se sono davvero nel DOM. Rosso __CPM_NO_G2521. */
+  const _invisibile2521=(sel)=>{try{return scr1548Ref.current==="seasonEnd"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2521)&&!document.querySelector(sel);}catch(_e){return false;}};
   const _drainNotif=()=>{if(notifBusyRef.current)return;
-    if(ivAperta247Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247)){if(notifQRef.current.length)setNotifPending(true);return;}
-    if((scena1307Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G1307))||scenaDom1308()){if(notifQRef.current.length)setNotifPending(true);return;}/* [giro 1307 · PO-1534] una scena a tutto schermo e' aperta: la coda aspetta la sua chiusura */
+    if(ivAperta247Ref.current&&!_invisibile2521('[data-cpm="intervista231"]')&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247)){if(notifQRef.current.length)setNotifPending(true);return;}
+    if((scena1307Ref.current&&!_invisibile2521(SCENE1308)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1307))||scenaDom1308()){if(notifQRef.current.length)setNotifPending(true);return;}/* [giro 1307 · PO-1534] una scena a tutto schermo e' aperta: la coda aspetta la sua chiusura */
     if(modaleAperto256()){if(notifQRef.current.length)setNotifPending(true);return;}/* [giro 26 PO-256] un Modal e' aperto: la coda aspetta la sua chiusura (il registro la riavvia) */
     if(scr1548Ref.current==="seasonEnd"&&_g1548()){const _tutti=notifQRef.current.splice(0);if(_tutti.length){
         if(_CPM_TEST)try{for(const x of _tutti)(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(x.msg));}catch(_t){}
@@ -1504,6 +1509,14 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(sc&&notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}
       else if(!sc&&!notif&&notifPending&&!notifBusyRef.current)_drainNotif();},400);
     return()=>clearInterval(t);},[notif,notifPending]);// eslint-disable-line
+  /* [giro 2522 · PO-2749] IL TASTO DEL BILANCIO NON RESTA MAI SPENTO. Qualunque cosa trattenga la coda, dopo 8 s sul bilancio gli avvisi
+     rimasti entrano tutti nel riquadro e «Inizia Stagione» si accende (la via normale ne chiede 4). Rosso __CPM_NO_G2522. */
+  useEffect(()=>{if(screen!=="seasonEnd"||!(notifPending||attesa1548)||(typeof window!=='undefined'&&window.__CPM_NO_G2522))return;
+    const t=setTimeout(()=>{const q=notifQRef.current.splice(0);
+      if(q.length){if(_CPM_TEST)try{for(const x of q)(window.__CPM_TOAST223=window.__CPM_TOAST223||[]).push(String(x.msg));}catch(_t){}setRiep1548(r=>[...r,...q.map(x=>({msg:x.msg,color:x.color}))].slice(-8));}
+      setNotifPending(false);setAttesa1548(false);
+      if(_CPM_TEST)try{window.__CPM_G2522=(window.__CPM_G2522||0)+1;}catch(_t){}},8000);
+    return()=>clearTimeout(t);},[screen,notifPending||attesa1548]);// eslint-disable-line
   /* [giro 1309 · PO-1536] intervista sul telefono: il riquadro delle risposte e' alto al massimo 71vh e scorre dentro. A 360 px col
      testo al 130% la terza risposta stava tutta sotto lo schermo (dopo la partita: «Umile» a 795-920 su 800). Dove si sceglie non si
      scorre: se il contenuto non ci sta il riquadro sale sopra la scena fino a lasciarne 56 px (la striscia LIVE resta). Solo telefono
