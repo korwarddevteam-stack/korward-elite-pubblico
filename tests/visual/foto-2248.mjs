@@ -1,0 +1,18 @@
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const srv = await startServer(); const b = await launchBrowser();
+const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+const page = await ctx.newPage(); await installCdnRoutes(page); page.on('pageerror', e => console.log('ERR', String(e).slice(0, 150)));
+await page.addInitScript(() => { window.__CPM_GLB = false; });
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
+await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
+console.log('opzioni', await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(x => x.getAttribute('aria-label') === 'Opzioni' || x.title === 'Impostazioni'); if (!x) return false; x.click(); return true; })); await sleep(900);
+const sel = '[data-cpm="senza-fretta2248"]';
+await page.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), sel); await sleep(300);
+const sw = () => page.evaluate(s => document.querySelector(s + ' [role=switch]').getAttribute('aria-checked'), sel);
+console.log('prima', await sw(), await page.evaluate(() => document.documentElement.scrollWidth + '/' + innerWidth));
+await page.screenshot({ path: '/mnt/project-files/giri/giro2248/senza-fretta-384-spento.png' });
+await page.click(sel + ' [role=switch]'); await sleep(300);
+console.log('dopo', await sw(), await page.evaluate(() => localStorage.getItem('cpm-senza-fretta')));
+await page.screenshot({ path: '/mnt/project-files/giri/giro2248/senza-fretta-384-acceso.png' });
+await b.close(); srv.close();
