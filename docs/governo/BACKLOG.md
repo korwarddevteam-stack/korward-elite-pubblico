@@ -820,6 +820,31 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2719 | 25/12 | giro 2492: tiro largo da lontano visto da dietro | giro (treno 25/12) | FATTO — su main con la 7.999.711 (25/12) | — | — | — | — |
 | PO-2723 | 25/12 | giro 2496: rilettura dei testi nuovi | giro (treno 25/12) | FATTO — su main con la 7.999.711 (25/12) | — | — | — | — |
 | PO-2644 | 25/12 | giro 2417: ritiro pre-stagione che cambia col club | giro (treno 25/12) | FATTO — su main con la 7.999.711 (25/12) | — | — | — | — |
+| PO-2483 | 25/12 | giro 2256: barra Gioca e strisce senza testo tagliato | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2484 | 25/12 | giro 2257: tabellino senza numeri sovrapposti | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2603 | 25/12 | giro 2376: abbraccio dei compagni senza scatti | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2639 | 25/12 | giro 2412: Europeo e Mondiale nella grafica TV | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2658 | 25/12 | giro 2431: allungo del difensore non seduto | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2659 | 25/12 | giro 2432: compagni chiamano palla e fanno pressing | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2673 | 25/12 | giro 2446: firma contratto col volto | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2674 | 25/12 | giro 2447: camera a scuola e in ospedale | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2685 | 25/12 | giro 2458: ultime tre giornate con la posta in gioco | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2700 | 25/12 | giro 2473: festa in tribuna | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2701 | 25/12 | giro 2474: coriandolo gigante ridotto | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2705 | 25/12 | giro 2478: gradoni nei campi di paese | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2706 | 25/12 | giro 2479: collina con pendio e bosco | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2720 | 25/12 | giro 2493: tiro da vicino con l'eroe al centro | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2724 | 25/12 | giro 2497: sonda esito-280 riparata | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2728 | 25/12 | giro 2501: una sola domanda resti o vai | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2730 | 25/12 | giro 2503: guancia senza stacco | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2735 | 25/12 | giro 2508: citta' vera dietro le scene | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2736 | 25/12 | giro 2509: citta' vera: arrivo del pullman | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2737 | 25/12 | giro 2510: citta' vera: autografi | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2738 | 25/12 | giro 2511: citta' vera: parata | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2740 | 25/12 | giro 2513: vigilia delle finali di coppa col club | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2741 | 25/12 | giro 2514: chiusura delle finali di coppa col club | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2748 | 25/12 | giro 2521: bilancio di fine stagione non si blocca | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2749 | 25/12 | giro 2522: rete di sicurezza del tasto Inizia stagione | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

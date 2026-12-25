@@ -311,7 +311,7 @@ function adatta1575(el,minPx){
       const piena=(c)=>{let w=c.scrollWidth;if(getComputedStyle(c).display.indexOf('flex')>=0&&c.children.length){let t=0;const g=parseFloat(getComputedStyle(c).columnGap)||0;for(const d of c.children)t+=d.scrollWidth;w=Math.max(w,t+g*Math.max(0,c.children.length-1));}return w;};
       let sw=el.scrollWidth;if(cs.display.indexOf('flex')>=0&&cs.flexDirection.indexOf('column')<0&&el.children.length){let t=0;const g=parseFloat(cs.columnGap)||0;for(const c of el.children)if(getComputedStyle(c).display!=='none')t+=piena(c);sw=Math.max(sw,t+g*Math.max(0,el.children.length-1));}
       if(!(cw>0)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','attesa');if((el._t1575=(el._t1575||0)+1)<8)setTimeout(fit,350);return;}/* non ancora disegnata: resta com'era e si riprova */
-      if(sw<=cw+1){el.removeAttribute('data-k1575');return;}
+      if(sw<=cw+1){el.removeAttribute('data-k1575');if(!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});}/* [giro 2256 · PO-2483] ci sta: si toglie il nowrap messo per misurare. Prima restava, e se il testo cresceva dopo (testo del telefono ingrandito senza un resize) la voce finiva coi puntini invece di andare a capo */return;}
       const fs=parseFloat(getComputedStyle(el.querySelector('[data-a1575-fs]')||el).fontSize)||14;
       let k=Math.floor(cw/sw*100)/100;
       if(fs*k<(minPx||13)){el.style.whiteSpace='';el.style.flexWrap='';fig.forEach(c=>{c.style.flexWrap='';});el.removeAttribute('data-k1575');el.setAttribute('data-a1575','a-capo');return;}
@@ -320,7 +320,8 @@ function adatta1575(el,minPx){
     }catch(_f){}};
     fit();
     if(!el._a1575){el._a1575=1;const r=()=>fit();window.addEventListener('resize',r);window.addEventListener('cpm-testo234',()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);});
-      try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}/* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
+      try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}
+      try{if(window.ResizeObserver&&!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el._fs2256=getComputedStyle(el).fontSize;const ro2=new ResizeObserver(()=>{const f=getComputedStyle(el).fontSize;if(f!==el._fs2256){el._fs2256=f;fit();}});ro2.observe(el);}}catch(_e){}/* [giro 2256] il corpo del testo cambia senza che cambi la larghezza (testo del telefono ingrandito): si rifa' la misura *//* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
       try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);}catch(_e){}setTimeout(fit,900);}
   }catch(_e){}
 }
