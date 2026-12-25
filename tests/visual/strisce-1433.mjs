@@ -18,7 +18,7 @@ for (const [w, h, pc, max] of [[360, 640, 130, 60], [412, 915, 100, 46]]) {
   await page.evaluate(() => { window.__CPM_CAREER.dismiss(); }); await sleep(1000);
   const r = await page.evaluate(() => { const st = document.querySelector('.cpm-nav-strisce'), tb = document.querySelector('.cpm-nav-tabs'); if (!st || !tb) return null;
     const bs = [...st.querySelectorAll('button')]; const q = st.getBoundingClientRect(), t = tb.getBoundingClientRect();
-    return { h: Math.round(q.height), sopra: q.bottom <= t.top + 1, bt: bs.map(x => Math.round(x.getBoundingClientRect().height)), testo: bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()) }; });
+    return { h: Math.round(q.height), sopra: q.bottom <= t.top + 1, bt: bs.map(x => Math.round(Math.max(x.getBoundingClientRect().height, parseFloat(getComputedStyle(x, '::after').height) || 0)))/* [giro 2234] area di tocco = riquadro ∪ ::after di .cpm-t40 */, testo: bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()) }; });
   const ok = !!r && r.h <= max && r.sopra && r.bt.every(x => x >= 44) && /Sostieni il progetto/.test(r.testo[0] || '');
   if (!ok) tutteVerdi = false;
   righe.push(`${w}x${h}/${pc}%: striscia ${r ? r.h : '?'} px (tetto ${max}) · tasti ${r ? r.bt.join('/') : '?'} px · sopra le schede ${r ? r.sopra : '?'} → ${ok ? 'ok' : 'NO'}`);

@@ -281,3 +281,68 @@ Mandato del coordinatore (24/12 22:41): sistemare «Spazza via il pericolo» riu
   - `recupero-1494` verde, sia col verde che col rosso.
   - `conduzione-1498` verde, sia col verde che col rosso.
 - **Visto e non fatto:** il calcio parte circa 1 s dopo la presa, perché prima si chiude il gesto «allungo» della chiusura; a schermo l'eroe controlla e poi spazza. La camera finale (thread regia) resta sull'eroe e non segue il pallone.
+
+## Giro 2143 / PO-2370 — Il difensore che mura il tiro del compagno è davanti a lui quando calcia
+
+Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho guardato cinque partite con la sonda film-1700, semi 228-232, politica «assist», notte, tre highlight per partita.
+
+- **Visto:** due volte, seme 230 h2 e seme 231 h2 «Uno-due con HOWARD» con il tiro del compagno murato. Mentre il compagno controllava nessuno gli stava davanti. Al calcio il difensore del muro (giro 726: il più vicino, quasi sempre alle spalle) entrava in scivolata da fuori quadro, 4-9 u di lato o da dietro, quando il pallone era già partito.
+- **Correzione (src/12, prima del blocco `_post31`):** con un esito «occasione» e il tiro del compagno deciso murato (`hlMate298==="blocked"`), dal passaggio dell'eroe fino al tiro il difensore di movimento più vicino al punto di chiusura (2,2 u davanti al ricevente, verso il centro della porta, 0,5 u dal suo lato) ci va col canale `_carry526`. Al tiro è già lì, e il muro del giro 726 sceglie lui, a un passo. Esito invariato. Il rosso è `__CPM_NO_G2143`, che viene spento anche da `__CPM_NO_G726` e `__CPM_NO_ASSIST298`.
+- **Guardiano** `npm run muro-compagno-2143`: misura, nel fotogramma del calcio, la distanza del difensore più vicino dal punto davanti al tiratore.
+  - Verde: 0,39 e 1,48 u (soglia 2).
+  - Rosso: 8,71 e 5,62 u.
+- **Controlli:** gate verde (00001505); verdi anche tiri-726 (murato mostrato come deciso) e muro-735.
+- **Visto e non mio:**
+  - Il portiere resta a terra con il pallone libero a 2 u (seme 228 h3): thread parate.
+  - I tiri dell'eroe murati e parati (semi 229-230): thread tiri.
+  - La camera resta 3 s sul portiere dopo la parata (seme 231 h1): thread regia.
+
+## Giro 2144 / PO-2371 — chi aspetta il cross basso non scappa dal pallone
+
+- **Visto** (segnalato dal thread fluidità): partita vera, seme 6, scena 1 «Cross a rientrare». Il pallone arriva sul piede del compagno a 0,8 u e continua a venirgli incontro; il suo punto (1,6 u dietro il pallone, ramo `else` del ricevente del cross in src/12) gli finisce alle spalle e lui scivolava all'indietro di 0,6-0,7 u in 4 fotogrammi (4,5 u/s, con la clip di corsa in avanti), poi il calcio lo inchiodava in un fotogramma.
+- **Correzione:** col pallone entro 2,4 u il ricevente non arretra (x tenuta), calcia dove sta. Esito invariato. Rosso `__CPM_NO_G2144`.
+- **Guardiano:** `npm run cross-basso-2144` (testimone `__CPM_G2144`): verde arretramento 0 u su 5 fotogrammi, rosso 0,71 u.
+- **Controlli:** gate verde (00001505); fasce-364 rosso una volta su un cross diverso a ogni corsa anche col 2144 spento (instabile), verde rifatto.
+
+## Giro 2145 / PO-2372 — sul contrasto perso il portatore corre col pallone
+
+- **Visto** (test critico 7.999.700): partite vere, seme 4 h1 «MITCHELL ti punta a centrocampo: fermalo!» e seme 1 h2 «LANE esce palla al piede». Sul contrasto perso il pallone d'esito partiva da solo, 4-5 u oltre l'eroe in 0,4 s, col portatore piantato dietro che partiva da fermo (1,4 u nello stesso tempo).
+- **Correzione** (src/12): (1) mentre l'esito aspetta il contatto il portatore va incontro all'eroe col pallone al piede, fino a 1,8 u da lui; (2) durante l'arco del contrasto perso il vincitore (il portatore) corre 0,7 u dietro il pallone lungo il verso del tocco, con un passo in più di al più 11 u/s di scena sopra la sua corsa (`_tw2145`, dopo il canale `_carry526`). Esito invariato. Rosso `__CPM_NO_G2145`.
+- **Guardiano:** `npm run portatore-2145` (seme 4 h1): distanza massima pallone-portatore in corsa verde 1,89 u, rosso 4,37 u.
+- **duello-perso-1593:** col 2145 anche il rosso del 1593 prende il pallone (fermo 0,15 s, non separava piu'); il suo rosso ora spegne anche `__CPM_NO_G2145` (vincitore fermo 2,8 s che non prende mai il pallone: il difetto al massimo).
+- **Controlli:** gate verde (00001505), perde-palla-1594, duello-perso-1593, allungo-605 verdi.
+
+## Giro 2146 · PO-2373 — Sul duello perso in attacco il difensore scivola solo se il testo lo dice
+
+**Difetto (test critico 25/12, partite vere su 7.999.700):** quattro duelli persi su quattro col difensore in scivolata e poi disteso,
+anche con «La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone» o «entra pulito… niente fallo».
+
+**Causa misurata:** nel ramo del dribbling perso (src/12, `fireConclusion`) e nella corsa a chiudere del giro 665 il difensore riceveva
+sempre `_mateFx` «tackle» (clip slide-tackle); finita quella, `opp_tackle` rimontava da solo la scivolata di ripiego.
+
+**Correzione:** `_gestoPersa2146` sceglie il contrasto in piedi (`contrasto582`) se la frase d'esito non nomina scivolata/tackle/falciata;
+il difensore porta `_g2146` e la scivolata di ripiego di `opp_tackle` non riparte per lui. Rosso `__CPM_NO_G2146`; `__CPM_TX2146`
+forza la frase sul banco.
+
+**Misure:** banco gi30 k0 fail: verde contrasto582 una volta sola (prima: slide-tackle); con la frase «entra in scivolata» slide-tackle;
+rosso slide-tackle. Partita vera seme 5 scena 1 (la frase del test critico): nessun difensore a terra. chiusura-665 verde 5/5 (il suo braccio
+rosso non separa gia' sul commit 9a2b6a25, prima di 2145/2146: duello 2,51 u). Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-piedi-2146` (tre bracci: verde · testo · rosso).
+
+## Giro 2147 · PO-2374 — Nel duello perso dall'eroe il difensore interviene una volta, al contatto, e in piedi
+
+**Difetto (rifilmato sulla 7.999.702/703, seme 5 scena 1, seme 6 scena 3, seme 3 scena 4):** il difensore entra ancora in scivolata.
+
+**Causa misurata:** il motore della partita consegna l'evento `contrasto` (modo «scivolata» se il difensore e' nella sua trequarti) gia'
+in `hl_choose`, e `BRAIN_GESTI` montava mx-soccer-tackle 1,2 s prima del contatto; poi il canale della scena (giro 2146) suonava un
+secondo intervento. Registro `__CPM_SCENA23`: montati `tackle` (hl_choose) poi `contrasto` (hl_result) sullo stesso corpo.
+
+**Correzione (src/12):** `_salta2147` — l'evento di scena con l'eroe come vittima (`su.eroe`) negli `hl_*` non monta gesti dal motore: lo
+suona solo il canale della scena, al contatto, con la regola della frase. `_modo23` segue la frase; la scivolata di ripiego di
+`opp_tackle` non riparte per il difensore del 2146 neppure col modo «piedi». Rosso `__CPM_NO_G2147`.
+
+**Misure:** seme 5 scena 1: verde contrasto582 una volta; rosso mx-soccer-tackle poi contrasto582. Seme 3 scena 4: un solo contrasto582.
+duello-piedi-2146 verde. Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-motore-2147` (partita vera, verde + rosso).

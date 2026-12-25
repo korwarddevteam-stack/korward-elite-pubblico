@@ -504,3 +504,68 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
 - Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
 - `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
+
+## Giro 2219 · PO-2446 — Festa: le mani di chi rovescia il secchio stanno sul secchio
+- Segnalazione del thread ambienti (braccio corto, polso piegato agli autografi e in festa). Misurate le braccia in 14 scene: ossa sempre della stessa lunghezza, nessun polso visibile oltre 60 gradi. Il difetto vero era il compagno col secchio: mano sinistra storta davanti alla parete senza toccarla, dita della destra dentro il secchio quando si rovescia.
+- Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
+- Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
+- Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
+
+## Giro 2220 · PO-2447 · chi palleggia ha le mani sciolte e i piedi per terra (spot e scuola calcio)
+
+- Difetto (visto ingrandendo la camera vera): per tutta la scena l'eroe teneva le mani a tenaglia, polso piegato di 28-33 gradi e dita chiuse a C, uguali a ogni tocco. La cattura del palleggio non contiene le mani.
+- I piedi sembravano sospesi sul prato. Misurato sulle suole vere: il piede d'appoggio e' a terra e piatto (2-6 gradi). Mancava l'ombra di contatto: il cerchio sotto il corpo e' largo e pallido.
+- Correzione (`_palleggia2220`, src/16): la mano segue l'avambraccio col palmo verso la coscia, dita appena piegate e accostate; un'ombra stretta sotto ogni scarpa, che si spegne quando il piede sale. Le braccia restano quelle della cattura.
+- Misura: polso 3-4 gradi (prima 28-33), palmo verso il corpo 0,88-0,91, ombra a 4 cm dal piede d'appoggio.
+- Guardiano `npm run palleggio-mani-2220`, rosso `__CPM_NO_G2220`. Foto `palleggio-2220-prima-dopo.jpg`.
+- `palleggio-sf8` riparato: aspettava 12 s di orologio e qui misurava 68-102 fotogrammi (non giudicato, anche sulla 7.999.697); ora aspetta 100 fotogrammi e 10 tocchi, e il rosso deve cadere per il pallone nella gamba. Verdi anche saluto-1881, mani-secchio-2219, mappa-unica, test:logic.
+- Guardati senza difetti: ufficio, bordocampo, ospedale, beneficenza.
+
+## Giro 2221 · PO-2448 · nel ritiro nessuno attraversa nessuno
+- Difetto (misurato sulle dieci scene del ritiro, distanza fra ogni coppia di corpi a orologio finto): nella corsa di gruppo il mister stava sulla corsia esterna e quattro giocatori, eroe compreso, gli passavano dentro (5-21 cm fra i bacini). Nella partitella i compagni si attraversavano (12-20 cm) e stavano fermi il 60% del tempo. Negli scatti i dieci correvano con passi identici e arrivavano nello stesso istante; anche corsa e slalom avevano passi quasi uguali (somiglianza 0,98).
+- Causa: i sorteggi `R(n)` di indici vicini danno valori vicini; la meta dopo cadeva quasi dov'era quella di prima.
+- Correzione (src/16): mister fuori dalla pista (`_g2221`); nella partitella chi ha un altro davanti gli gira attorno e nessuno sceglie una meta occupata; mete sparse davvero (`caso2221`); passi sfasati (`passo2221`); arrivi degli scatti distanziati fino a 0,3 s.
+- Misura: nessuna coppia sotto 45 cm in tutte e dieci le scene; somiglianza dei passi sotto 0,3; partitella ferma il 28% del tempo invece del 60%, strada percorsa in 34 s 87-103 m a testa.
+- Guardiano `npm run ritiro-corpi-2221`, rosso `__CPM_NO_G2221`. Foto `ritiro-2221-prima-dopo.jpg`.
+
+## Giro 2222 · PO-2449 · nel tuffo il gomito del portiere non cambia lato
+- Difetto (segnalato dal controllo tuffo-braccio-2000 sulla 7.999.699): sulla presa, a 1,16 s della clip, l'omero destro girava di 104 gradi in un fotogramma.
+- Causa misurata: non la regola delle spalle ma la presa del pallone (`_ik1025`). Il pallone e' a mezzo braccio dalla spalla e la mano della clip gli sta quasi davanti: il lato del gomito, ricavato dalla clip, si ribaltava due volte in 0,15 s. Il giro 2018 spostava la spalla di pochi centimetri, quanto bastava per cadere nella zona incerta.
+- Correzione (src/12 `_polo2222`): nel tuffo e nelle parate dei rigori il lato del gomito parte da quello del fotogramma prima e gira al massimo di 420 gradi al secondo.
+- Misura: rotazione massima del braccio 55 gradi per fotogramma invece di 104. Guardiano `npm run tuffo-braccio-2000` con un terzo braccio, rosso `__CPM_NO_G2222`.
+
+## Giro 2223 · PO-2450 · serata di presentazione: il primo fotogramma del saluto si misura da solo
+- Segnalazione: serata-261 parte C rossa («gradino al primo fotogramma del saluto: omero destro 4,3°, avambraccio destro 4,2° > 4»).
+- Misura: il saluto non fa nessuno scatto. Confrontando il braccio prima e dopo il saluto nello stesso fotogramma il gradino e' 0,03 e 0,09 gradi. Il controllo confrontava due fotogrammi vicini, e fra i due c'e' anche la fine del passo, che non e' rallentata: 1,5-2,1 gradi qui, 4,3 su una macchina piu' lenta.
+- Correzione, solo nel controllo: testimone di banco `g2223` in src/16 e soglia 1 grado invece di 4 (piu' stretta). Il rosso `__CPM_NO_G261` da' 1,3 e 3,2 gradi e cade.
+
+## Giri 2224-2226 (PO-2451, PO-2452, PO-2453) · fluidità fuori dalla partita
+Richiesta di Antonio, 25/12: «ora concentriamoci sul realismo, la fluidità dei movimenti (braccia, gambe, ecc)».
+Censimento nuovo `tests/visual/fluidita-2224.mjs <scene>`: per ogni corpo visibile, tratti senza alcun movimento e scatti fra due passi dell'orologio finto.
+- **2224** · In infermeria, fisioterapia, ufficio, firma, sala stampa, bordocampo, ritiro (riposo) e spogliatoio i corpi fermi restavano immobili come statue. `_respira2224` (src/16): petto, collo e peso si muovono piano; le mani appoggiate restano al loro posto (IK a due ossa). Non rimette mai la posa del fotogramma prima: lo fa chi riscrive la posa. Rosso `__CPM_NO_G2224`.
+- **2225** · Spogliatoio: il piede in spinta scattava quando `_piedi1716` lo prendeva quasi verticale (ora sfuma fra 59 e 72 gradi) e le braccia del mister saltavano dopo l'applauso (ora in 0,6 s). Rosso `__CPM_NO_G2225`.
+- **2226** · Ritiro, tiri: il portiere restava disteso e ricompariva in piedi al centro. Ora si rialza, torna in porta camminando e riprende la guardia. Il corpo specchiato passa dalla regola delle spalle raddrizzato e poi rispecchiato (i quaternioni di mondo di un corpo specchiato non sono rotazioni). Rosso `__CPM_NO_G2226`. Foto `portiere-ritiro-2226-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+Guardiano `npm run fluidita-2224` (verde + tre rossi, circa 2 minuti e mezzo).
+Controlli adattati: `infermeria-1018` (mani ammesse 3 cm di strada, piedi sempre 5 mm), `ufficio-862` (lo spostamento della testa pesa un quarto, mani sempre entro 0,5 cm), `lettino-2156` (il rosso deve far cadere A e B: l'orlo non distingue più i due bracci, già così sulla 7.999.700).
+Trovato e corretto dai controlli: nella foto della firma le braccia tornavano davanti alla sciarpa.
+Rosso già sulla base: `piedi-a-terra-1716`. Oltre 9 minuti qui, non giudicato: `ritiro-518`.
+
+## Giri 2283-2285 / PO-2510-2512: l'ingresso in campo scorre (25/12)
+
+Richiesta di Antonio 25/12 01:44 UTC: «ora concentriamoci sul realismo, la fluidità dei movimenti (braccia, gambe, ecc)».
+Misura: ventidue corpi a passi di 1/30 s dell'orologio finto, dalla bocca del tunnel alla fila.
+
+- **2283** (src/12 `animWalk`, rosso `__CPM_NO_G2283`). A 15 cm dal posto ogni giocatore ci saltava in un fotogramma (4,45 u/s contro una camminata a 2) e si girava di colpo; chi usciva dal tunnel perdeva un passo (2,1 / 0,2 / 2,1 u/s). Ora gli ultimi passi frenano fino al posto esatto, il giro verso la camera ha una velocita' che sale e scende, il fotogramma sulla bocca del tunnel si divide fra colonna e prato, e la camminata si scioglie nella posa ferma mentre il corpo rallenta (da 1,15 a 0,35 u/s). Velocita' massima 2,2, passi persi 0.
+- **2284** (src/12 `_braccia1693`, rosso `__CPM_NO_G2284`). Il mixer non riscrive un osso che nella clip non e' cambiato: a corpo fermo la correzione delle braccia ripartiva dal proprio risultato e la mano destra saltava di 13 cm e tornava. Ora prima di misurare si rimette l'ingresso della clip. Vale anche per i giocatori fermi in partita.
+- **2285** (src/11 `_giunta2285` al caricamento, rosso `__CPM_NO_G2285`). Le clip di camminata, corsa, corsa all'indietro e passi laterali finivano mezzo fotogramma prima di tornare alla prima chiave: a ogni falcata tutto il corpo saltava quel mezzo fotogramma (ginocchio 3,9 gradi, omero 2,5, mano 3-4 cm). Si aggiunge la chiave di chiusura alla distanza che tiene la velocita' delle chiavi vicine. Scatti della mano in tutto l'ingresso: 85 prima, 4 dopo. Vale per ogni scena e per la partita.
+
+Guardiano `npm run ingresso-fluido-2283` (verde e tre rossi).
+
+## Giri 2286-2287 / PO-2513-2514: ritiro, tiri e riposo (25/12)
+- **2286** (src/16 modo «tiri», rosso `__CPM_NO_G2286`). Al tiro dopo il pallone saltava dalla porta al dischetto (15,9 m in un fotogramma). Ora il preparatore passa rasoterra un pallone nuovo, quello calciato rallenta e si ferma, e i palloni tornano al mucchio solo dopo quattro tiri. Guardiano `pallone-ritiro-2286`: passo massimo 0,82 m, 3 palloni arrivati rotolando, 3 fermi; rosso 15,89.
+- **2287** (src/16 modo «riposo», rosso `__CPM_NO_G2287`). I sei seduti erano la stessa posa sei volte, chini e fermi, col bacino 10 cm sotto il piano di un cassone alto 46. Ora la panca a doghe e' alta 31, i busti sono diversi, a coppie si voltano a parlarsi e poi guardano il campo, quattro hanno le mani sulle gambe e il pantaloncino e' chiuso sulla coscia. `_gambale2012` ha l'opzione `cavallo2287` (il telo fra le gambe resta fermo: assegnato a una gamba o all'altra faceva denti chiari) e `_coscia1884` l'opzione `giu1884` (3,5 cm: il telo rado del corpo lontano). Guardiano `riposo-2287`: bacino 5 cm sopra la panca, 6 teste che si voltano, mani a 10,5-12,7 cm dall'asse del femore; rosso: bacino 10 cm sotto, 0 teste.
+- `walkout-fermi-197`: il braccio rosso spegne anche 2283, che da solo gia' cura quel difetto.
+- `fluidita-2224`: ripresa dello spogliatoio 13 s (il passo misurato cadeva sul bordo), il rosso del riposo spegne anche 2287.
+- Rossi GIA' sulla base 5f76ed47: mani-cosce-1884 (37 mm, ora 28), braccia-1875, panchina-2015, passi-1718, passi-1029 (il braccio rosso non e' rosso).
+- Foto e filmato: `riposo-2287-prima-dopo.jpg`, `ingresso-2283-prima-dopo.mp4`.

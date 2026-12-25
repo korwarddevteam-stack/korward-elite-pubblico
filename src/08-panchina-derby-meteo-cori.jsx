@@ -981,7 +981,7 @@ function applicaPartenze437(p,newSeason,newTeammates){
 }
 /* [PO-437] i saluti di inizio stagione: chi si e' ritirato e chi e' stato ceduto, con le sue parole. Un tocco e la card si chiude (morale +2). */
 function CardSaluti437({player,onChiudi}){
-  const S=player&&player.saluti437;if(_no437()||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
+  const S=player&&player.saluti437;if(_no437()||(typeof svincolato2100==="function"&&svincolato2100(player))/* [giro 2100] lo svincolato non e' piu' in quello spogliatoio */||!S||S.letto||S.s!==(player.season||1)||(player.week||1)>6||!(S.list||[]).length)return null;
   return(<Card data-cpm="saluti-437" style={{padding:"12px 14px",marginBottom:8}}>
     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:6,fontWeight:_W1380}}>Lo spogliatoio cambia</div>
     {S.list.map(x=>{const ar=archDi1514(x.arch,{age:x.te},x.nome,x.eta)||{};

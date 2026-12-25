@@ -206,13 +206,24 @@ const INT259={
   finaleEsito(r){const d=(k)=>((r.dopo[k]|0)-(r.prima[k]|0));const gF=d('gNoi'),gS=d('gLoro');
     if(!r.panca&&gF>0&&gS>0){const o=INT259.opz(r.fatto,r.idx)||{et:''};const g=(n)=>n===1?"un gol":n+" gol";
       return{k:'golEntrambi',n:gF+gS,testo:"⚖️ Dopo «"+o.et+"»: "+g(gF)+" nostr"+(gF===1?"o":"i")+" e "+g(gS)+" loro"+INT259.fino(r)+".",breve:g(gF)+" fatt"+(gF===1?"o":"i")+" e "+g(gS)+" subit"+(gS===1?"o":"i")+INT259.fino(r)};}
-    const e=INT259.racconta(r);return Object.assign({},e,{breve:r.panca?e.breve:(String(e.breve).replace(/ in \d+'$/,"")+INT259.fino(r))});},
+    const e=INT259.racconta(r);return Object.assign({},e,{breve:r.panca?e.breve:(String(e.breve).replace(/ in \d+'$/,"")+INT259.coda2238(r,e))});},
+  /* [giro 2238 · PO-2465] ritocco del test critico A6 (rigiocata sulla 700): «gol subito prima del 74'» col gol al 54' non convinceva ancora.
+     Quando la riga parla dei gol di una parte sola e il riepilogo conosce i loro minuti (r.golNoiMin / r.golLoroMin, uno per gol), la riga dice
+     il minuto vero: «gol subito al 54'», «2 gol subiti al 54' e al 70'». Senza minuti (o con un conto che non torna) resta «prima del 74'».
+     Rosso __CPM_NO_G2238. */
+  coda2238(r,e){const L=e&&(e.k==='golLoro'?r.golLoroMin:(e.k==='golNoi'?r.golNoiMin:null));
+    if((typeof window!=='undefined'&&window.__CPM_NO_G2238)||!Array.isArray(L)||!L.length||L.length!==(e.n|0))return INT259.fino(r);
+    return " "+L.map(m=>{m=m|0;return (/^(1|8|11|8\d)$/.test(String(m))?"all'":"al ")+m+"'";}).join(" e ");},
   /* [PO-280 bis — decisione PO 17/10 «La prima finisce alla seconda», rosso __CPM_NO_FIN280] con due scelte nella stessa partita la finestra di
      giudizio di una scelta va dal suo minuto al minuto della scelta successiva (fotogramma preso li', prima che la seconda tocchi il motore);
      l'ultima fino al fischio. Prima (giro 57, prima stesura) tutte arrivavano al fischio e lo stesso gol veniva raccontato da due scelte.
      L = elenco delle scelte (con .m0 .foto .occ .occ0), fF/mF = fotogramma e minuto del fischio. Restituisce per ogni scelta {m1,dopo,occ,fino}. */
   attivoFin280(){return !(typeof window!=='undefined'&&window&&window.__CPM_NO_FIN280);},
-  fino(r){if(r.fino==null)return " fino al fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" fino all'":" fino al ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
+  fino(r){if(typeof window!=='undefined'&&window.__CPM_NO_G2235){if(r.fino==null)return " fino al fischio";const m0=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m0))?" fino all'":" fino al ")+m0+"'";}
+    /* [giro 2235 · PO-2462] test critico A6: «ci hanno puniti: gol subito fino al 74'» col gol al 54' si leggeva come un errore (il gol «fino al
+       74'»?). Il minuto e' la FINE della finestra di giudizio (la scelta dopo, o il fischio): si dice «prima del 74'», che e' vero e non suona
+       sbagliato. Rosso __CPM_NO_G2235 = «fino al». */
+    if(r.fino==null)return " prima del fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" prima dell'":" prima del ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
   finestre(L,fF,mF){const on=INT259.attivoFin280();return L.map((r,i)=>{const nx=on?L.slice(i+1).find(q=>q&&q.foto&&(q.m0|0)>=(r.m0|0)):null;
     const dopo=nx?nx.foto:fF,m1=nx?(nx.m0|0):mF;const ok=(o)=>o!=null&&o>=(r.m0|0)&&o!==r.occ0&&(!nx||o<m1);
     return{m1,dopo,fino:nx?m1:null,occ:ok(r.occ)?r.occ:(dopo&&ok(dopo.occ)?dopo.occ:null)};});},
@@ -675,7 +686,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
          e' la giocata che il calcio fa quando il centro e' chiuso. */
       if(Math.abs(q.y-50)>=24&&fw>-4)sc+=(advDi(P.x,l)>=50?9:6)+(pressioneSu(P)<3?5:0)+5*TAT[l].amp;
       if(golReq){sc+=Math.max(0,advQ-advDi(P.x,l))*0.8+(advQ>=70?8:0);}
-      if(q.eroe&&_EG){if(!_aspetta345(q))sc+=BONUS_EROE+_cerca44()+_bStile67(q);}/* [giro 67 PO-098] + lo stile *//* [7.999.6] l'eroe si cerca per fiducia e forma, non per decreto */
+      if(q.eroe&&_EG){if(!_aspetta345(q))sc+=BONUS_EROE+_cerca44()+_bStile67(q)+_bon2253();}/* [giro 67 PO-098] + lo stile *//* [7.999.6] l'eroe si cerca per fiducia e forma, non per decreto */
       else if(q.eroe){let _b879=(S.richieste.scenaEroe&&!cfg.brainLive&&!(_W14.__CPM_COLL_NOB879))?26:0;/* [collaudo PO-202, solo sonda] */
         /* [23/09 POC — punto 4] con un TIPO chiesto il bonus pieno scatta solo quando l'eroe e' gia' dove quel tipo nasce (entro 9u dal
            suo punto): prima gli arrivava il pallone ovunque fosse, e l'occasione nasceva sempre sulla soglia della trequarti.
@@ -1220,7 +1231,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        Il limite resta la fisica della partita: palla all'eroe nell'ultimo terzo. Rosso __CPM_NO_DIN15 = tetto fisso 7.999.13 */
     const _din15=_v14&&!(_W14.__CPM_NO_DIN15);
     const _g221=!!cfg.brainLive&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_221||window.__CPM_NO_GAP221));/* solo la partita vissuta: la simulazione rapida resta al suo passo (brain-202 A: il talento alzava i gol 1,19 volte invece di >=1,2 col passo nuovo anche in simulazione) *//* [7.999.156 PO-221, decisione PO 09/10] 16' fra due occasioni invece di 12' (sotto nella ripresa 13', avanti di 2+ 20'): le scene erano 9,2 a partita, obiettivo 5-7 */
-    let _gap=_v14?(_g221?16:12):5;if(_din15){const _o=P.team==="home"?"away":"home",_df=(S.conta.gol[P.team]|0)-(S.conta.gol[_o]|0);
+    let _gap=_v14?(_g221?16+(_on2253()?GAP2253:0):12):5;if(_din15){const _o=P.team==="home"?"away":"home",_df=(S.conta.gol[P.team]|0)-(S.conta.gol[_o]|0);
       if(_df<0&&S.min>=46)_gap=_g221?13:9;else if(_df>=2)_gap=_g221?20:16;}
     if(S.richieste.s259&&S.richieste.s259.gap)_gap=Math.max(5,_gap+S.richieste.s259.gap);/* [PO-259] la scelta avvicina o allontana la PROSSIMA occasione dell'eroe (si consuma quando arriva) */
     /* [giro 52 PO-226 — rosso __CPM_NO_PROM52] «la prossima palla buona arriva a te»: misurato (sonda-promessa52, base 171) dopo la scelta l'eroe
@@ -1229,7 +1240,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     /* [7.999.172] SPENTA per decisione (DECISIONI 17/10, giri 50-57): il PO ha approvato le interazioni 2D col mister (PO-226 VERIFICATO)
        e il giro 52 non doveva cambiarle. Il codice resta; per riaccenderla in prova: window.__CPM_SI_PROM52=1. */
     const _soglia52=((_W14.__CPM_SI_PROM52)&&S.richieste.s259&&S.richieste.s259.cerca&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_PROM52||window.__CPM_NO_PROM44)))?56:64;
-    return advDi(P.x,P.team)>=_soglia52&&(S.min-(S._ultOccV2==null?-99:S._ultOccV2))>=_gap&&(!_v14||_din15||(S._nOccV2|0)<6);}
+    return advDi(P.x,P.team)>=_soglia2253(_soglia52)&&(S.min-(S._ultOccV2==null?-99:S._ultOccV2))>=_gap&&(!_v14||_din15||(S._nOccV2|0)<6);}
   /* la scelta automatica: la giocata che il profilo dell'eroe rende piu' sensata in quel punto. Regola MIA, dichiarata */
   function sceltaAutoV2(P){const l=P.team,adv=advDi(P.x,l),zona=zonaDi(adv,P.y),press=pressioneSu(P),spazio=spazioAvanti(P);
     const pr=(cfg.eroe&&cfg.eroe.profilo)||{};const v=(k)=>(+pr[k]||+(cfg.eroe&&cfg.eroe.ovr)||70)/70;
@@ -1664,6 +1675,19 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.g
      l'occasione nasce quando l'eroe ha palla nell'ultimo terzo, e se i compagni non gliela danno l'attesa non conta (sonda: finestra aperta dal 60'
      al 92', zero palloni utili). Finche' l'occasione promessa non arriva, nel punteggio del passaggio l'eroe vale K259.cerca in piu': e' il prezzo
      dichiarato sulla scheda («tutto passa da te: i compagni tirano meno»). */
+  /* [giro 2253 · PO-2480] IL VUOTO LUNGO SI CHIUDE DAL GIOCO. Test critico 24/12 + misura (8 partite vere, cervello 137): media 5,5 scene ma in
+     5 partite su 8 un tratto di 32-50 minuti senza scene dell'eroe (es. 10' → 52'): l'occasione nasce solo con l'eroe col pallone oltre
+     l'avanzamento 64, e per mezz'ora il pallone non gli arriva li'. Dopo SECCA2253 minuti senza occasione (dal calcio d'inizio o
+     dall'ultima) l'eroe si cerca di piu' (+8 sul ricevente) e l'occasione nasce gia' dalla trequarti (56); dopo SECCA2253B minuti +18 e dalla meta' campo avanzata (50). Nessun sorteggio in
+     piu', solo nella partita vissuta (la simulazione rapida resta com'e'). Il passo fra due occasioni sale di GAP2253 per tenere la
+     media (decisione PO 09-11/10: 5-7 scene, tetto 7). Misurato sugli stessi 8 semi: vuoti di 30' o piu' 5 -> 1, vuoto massimo medio
+     31,5' -> 25,3', scene 5,50 -> 5,75. Guardiano scene-2253. Rosso __CPM_NO_G2253. */
+  const SECCA2253=20,SECCA2253B=27,GAP2253=3;
+  const _on2253=()=>!!cfg.brainLive&&!(_W14.__CPM_NO_G2253);
+  const _vuoto2253=()=>_on2253()?((S.min|0)-(S._ultOccV2==null?0:S._ultOccV2)):0;
+  const _secca2253=()=>_vuoto2253()>=SECCA2253;
+  const _bon2253=()=>{const v=_vuoto2253();return v>=SECCA2253B?18:v>=SECCA2253?8:0;};/* il vuoto che si allunga cerca l'eroe sempre di piu' */
+  const _soglia2253=(s0)=>{const v=_vuoto2253();return v>=SECCA2253B?Math.min(50,s0):v>=SECCA2253?Math.min(56,s0):s0;};
   const _cerca44=()=>(S.richieste.s259&&S.richieste.s259.cerca&&!(_W14.__CPM_NO_PROM44))?K259.cerca:0;
   function _esp259(lt){const R=S.richieste.s259;if(!R||lt!==AWAY)return 0;const T=TAT[HOME];return Math.max(0,T.linea-R.base.linea)+K259.press*Math.max(0,T.press-R.base.press);}
   function _fine259(){const R=S.richieste.s259;if(!R)return;const T=TAT[HOME];T.press=R.base.press;T.linea=R.base.linea;T.diretto=R.base.diretto;if(R.att)S.richieste.att226[HOME]=0;S.richieste.s259=null;}
@@ -1782,7 +1806,11 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.g
        pallone) e i passaggi contati evento per evento divergevano: banco 48 partite, scarto mediano 10 punti, massimo 21, 23 su 48 oltre 10.
        Il possesso che si legge nel tabellino e' quello delle statistiche vere (quota dei passaggi): una sola misura per due righe. */
     const _pp=(h.passaggi|0)+(a.passaggi|0);
-    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*(h.passaggi|0)/_pp);return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
+    /* [giro 2249 PO-2476, test critico 24/12] «3% · 97% al 5'» in una partita di campionato vera: le prime 40 passate bastano a far passare la quota dal tempo ai passaggi,
+       ma un campione cosi' piccolo e' sbilanciato (18/82 al 10', 33/67 al 25'). La quota si calcola con 20 passate di partenza per lato (50/50) che SVANISCONO linearmente
+       fino a 200 passate totali: oltre, il numero e' quello di prima, identico (il possesso finale non cambia). Rosso __CPM_NO_G2249. */
+    const _k2249=_W14.__CPM_NO_G2249?0:20*Math.max(0,1-_pp/200);
+    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*((h.passaggi|0)+_k2249)/(_pp+2*_k2249));return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
     return{home:Object.assign({},h,{possesso:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:_p(a.possesso||0)})};};
   /* [7.915.0 — IL TABELLINO VEDE ANCHE GLI HIGHLIGHT] Il PO ha fotografato una partita vinta 3-0 con il
      tabellino che dichiarava 4 tiri e 2 in porta per la sua squadra: i suoi tre gol non erano contati. Non era
