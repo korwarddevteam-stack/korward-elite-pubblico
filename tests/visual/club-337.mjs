@@ -134,7 +134,7 @@ for (const [w, h] of RIS) {
       const errs = [];
       if (cl.usato !== att) errs.push(`Club ${cl.usato} ≠ regola ${att}`);
       if (hm.usato !== att) errs.push(`Home ${hm.usato} ≠ regola ${att}`);
-      if (norm(cl.amTxt) !== norm((hm.txt || '').replace(/^Ambizione del club:\s*/, ''))) errs.push(`testo Club «${norm(cl.amTxt)}» ≠ Home «${norm(hm.txt)}»`);
+      if (cl.amTxt != null/* [giro 2550] uguale all'obiettivo: una riga sola */ && norm(cl.amTxt) !== norm((hm.txt || '').replace(/^Ambizione del club:\s*/, ''))) errs.push(`testo Club «${norm(cl.amTxt)}» ≠ Home «${norm(hm.txt)}»`);
       if (cl.t !== m.target || hm.t !== m.target) errs.push(`obiettivo Club ${cl.t} / Home ${hm.t} ≠ salvataggio ${m.target}`);
       if (norm(cl.obTxt) !== norm(m.label)) errs.push(`obiettivo «${norm(cl.obTxt)}» ≠ «${m.label}»`);
       if (!hm.lab.includes(m.label)) errs.push(`la Home non mostra «${m.label}»`);

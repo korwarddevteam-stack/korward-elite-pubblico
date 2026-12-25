@@ -8117,7 +8117,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       <section data-cpm="finestagione-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"6px 2px 0",marginBottom:_sb(SP.sm),marginTop:4}}>
         <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase",color:TH.goldText}}>Stagione {season} · bilancio</span>
         <h1 style={{margin:0,...fsTV(FS.display,FW.bold),textTransform:"uppercase",letterSpacing:"0.02em",color:TH.text,overflowWrap:"anywhere"}}>{playerPos+1}° in {club?.lg||"Pro"}</h1>
-        <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name} · <span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span> · {playerPos+1}/{numTeams}</span>
+        <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name}{" · "}{(!via2549(2555)||isChampion||!_isEuroZone132)&&/* [giro 2555 · PO-2782] in zona Europa lo dice gia' «IN EUROPA!» qui sotto; il posto e' nel titolo */<><span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span>{" · "}</>}{via2549(2555)?"fra "+numTeams+" squadre":(playerPos+1)+"/"+numTeams}</span>
         <div style={{fontSize:FS.body,fontWeight:FW.bold,fontStyle:"italic",color:TH.text,marginTop:4}}>{headline}</div>
         {isChampion&&<div style={{marginTop:8,fontSize:FS.body,fontWeight:800,color:TH.goldText,letterSpacing:0.5}}>🎊 Campioni! La lega è vostra! 🎊</div>}
         {/* [7.8.3 collaudo PO «la qualificazione in Europa va festeggiata, soprattutto per una piccola come la Salernitana!»] festeggiamento dedicato per la qualificazione europea (e la promozione), con enfasi per le piazze piccole (prestigio basso) */}
@@ -8173,7 +8173,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       {(()=>{
         const _sn=player.season||1;
         const _prio={cup_trophy:0,first_national:1,first_national_goal:1,story:1,milestone:2,pledge:3};/* [7.14.0] i capitoli della storia entrano nel film */
-        const _mo=(player.diary||[]).filter(d=>d&&d.season===_sn).sort((a,b)=>((_prio[a.type]!=null?_prio[a.type]:4)-(_prio[b.type]!=null?_prio[b.type]:4))).slice(0,6).sort((a,b)=>(a.week||0)-(b.week||0));
+        const _mo=(player.diary||[]).filter(d=>d&&d.season===_sn&&!(via2549(2555)&&/^Infortunio in squadra|torna disponibile$/.test(String(d.headline||"")))/* [giro 2555] il film e' tuo: gli stiramenti dei compagni restano nel diario */).sort((a,b)=>((_prio[a.type]!=null?_prio[a.type]:4)-(_prio[b.type]!=null?_prio[b.type]:4))).slice(0,6).sort((a,b)=>(a.week||0)-(b.week||0));
         const _best=(player.matchHistory||[]).filter(m=>m&&m.rating).sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
         if(_mo.length===0&&!_best)return null;
         return(
@@ -8185,7 +8185,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
               <div style={{fontSize:FS.caption,fontWeight:800,color:d.color||TH.text}}>{d.headline}</div>
               {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(d.body).slice(0,90)}</div>}
             </div>
-            <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>W{d.week||"–"}</span>
+            <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>{via2549(2555)?"sett. ":"W"}{d.week||"–"}</span>
           </div>))}
         </Card></Fisarmonica>);})()}
 
@@ -8240,11 +8240,11 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
             <div style={{fontSize:FS.caption,color:TH.muted}}>{phase.desc}</div>
           </div>
         </div>
-        <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,fontStyle:"italic",borderTop:"1px solid "+phase.border,paddingTop:8,marginTop:2}}><div className="cpm-leggi289">"{narrative}"</div></div>
+        {!via2549(2555)&&<div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,fontStyle:"italic",borderTop:"1px solid "+phase.border,paddingTop:8,marginTop:2}}><div className="cpm-leggi289">"{narrative}"</div></div>}{/* [giro 2555] stessa frase del primo riquadro */}
       </Card>
 
       {/* Momento della stagione */}
-      {bestMatch&&(bestMatch.goals>0||bestMatch.assists>0||(bestMatch.rating||0)>=8)&&(
+      {bestMatch&&(!via2549(2555)||!(player.matchHistory||[]).some(m=>m&&m.rating))/* [giro 2555] la partita dell'anno e' gia' la prima riga del film */&&(bestMatch.goals>0||bestMatch.assists>0||(bestMatch.rating||0)>=8)&&(
         <Fisarmonica id="fine-momento-della-stagione" titolo="⚡ Momento della stagione" aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:12,padding:"12px 14px"}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
             <div style={{fontSize:FS.h,lineHeight:1}}>{bestMatch.goals>=2?"🔥":bestMatch.goals>=1?"⚽":bestMatch.assists>=1?"🎯":"⭐"}</div>
@@ -8283,7 +8283,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           </div>}
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}>
             <span style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text}}>{euroChamp?"Il cammino in coppa":_lab}</span>
-            <span className="cpm-num" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.bold,color:_ac,border:"1px solid "+_ac+"66",borderRadius:RAD.pill,padding:"2px 10px"}}>{euro.pts||0} pt nel girone</span>
+            {!(via2549(2555)&&euroElim&&!(euro.koResults||[]).length)/* [giro 2555] fuori ai gironi: i punti sono nella frase sotto */&&<span className="cpm-num" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.bold,color:_ac,border:"1px solid "+_ac+"66",borderRadius:RAD.pill,padding:"2px 10px"}}>{euro.pts||0} pt nel girone</span>}
           </div>
           {(euro.groupResults||[]).length>0&&(
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:(euro.koResults||[]).length?8:0}}>
@@ -8334,7 +8334,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       )}
 
       {/* Champion banner */}
-      {champion&&!isChampion&&(
+      {champion&&!isChampion&&(!via2549(2555)||_isYouth99)/* [giro 2555] fra i professionisti il primo posto e' in testa al riquadro qui sotto */&&(
         <Card style={{marginBottom:12,padding:"10px 14px",textAlign:"center"}} bg={TH.bgAmber} border="#fde68a">
           <div style={{fontSize:FS.small,fontWeight:700,color:TH.txAmber}}>🏆 Campione: <strong>{champion.n||champion.name}</strong> · {champion.pts} pt</div>
         </Card>
