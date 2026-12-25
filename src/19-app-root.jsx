@@ -806,7 +806,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
         {_g234()&&<Lettura234/>}
         {_g1250m()&&<Misura1250/>}
         {strumenti&&(
-          <Card style={{padding:'12px 14px'}}>
+          <Card style={{padding:'12px 14px',...(_F2794()?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
             <div data-cpm="strumenti23" style={{display:'flex',flexDirection:'column',gap:8}}>{strumenti}</div>
           </Card>)}
