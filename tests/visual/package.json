@@ -264,6 +264,8 @@
     "contrasti-2379": "node contrasti-2379.mjs && CPM_ROSSO=1 node contrasti-2379.mjs",
     "aereo-2381": "node aereo-2381.mjs && CPM_ROSSO=1 node aereo-2381.mjs",
     "abbraccio-2676": "node abbraccio-2676.mjs && CPM_ROSSO=1 node abbraccio-2676.mjs",
+    "vita-2677": "node vita-2677.mjs && CPM_ROSSO=1 node vita-2677.mjs",
+    "abbraccio-raccordo-2688": "node abbraccio-raccordo-2688.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
