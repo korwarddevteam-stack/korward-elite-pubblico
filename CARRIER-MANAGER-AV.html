@@ -20926,8 +20926,13 @@ function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G133
 (function(){try{const P=(typeof THREE!=='undefined')&&THREE.Object3D&&THREE.Object3D.prototype;if(!P||P._ver1338)return;
   Object.defineProperty(P,'_ver1338',{value:1,enumerable:false});
   for(const k of ['add','remove','clear']){const f=P[k];if(typeof f!=='function')continue;P[k]=function(){_VER1338++;return f.apply(this,arguments);};}}catch(_e){}})();
-function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */if(C.l&&C.v===_VER1338&&(C.g++%8)!==0)return C.l;
-  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;return l;}
+/* [giro 2195 · PO-2422] L'ELENCO SI RIFA' SOLO QUANDO LA SCENA CAMBIA FORMA. Il rifacimento «per prudenza» ogni 8 giri (2 s) visitava di
+   nuovo i 13.600 nodi: misurato a CPU x4 18-25 ms in un colpo solo, un fotogramma perso ogni 2 s negli highlight. Misurato su una partita
+   intera coi corpi veri (90', 98 rifacimenti a versione invariata): 0 elenchi diversi da quello tenuto. Nel codice nessuno tocca
+   `children` o `parent` a mano (add/remove/clear di three contano la versione). Rosso __CPM_NO_G2195 (= prudenza di prima), guardiano
+   elenco-2195 (sotto il banco confronta l'elenco tenuto con una visita completa). */
+function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */const _p2195=(typeof window!=='undefined'&&window.__CPM_NO_G2195);if(C.l&&C.v===_VER1338&&(!_p2195||(C.g++%8)!==0))return C.l;
+  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_C2195=C;}catch(_e){}return l;}
 /* [giro 1407 PO-1634] esito «corner» su tiro, colpo di testa, punizione o rigore dell'eroe = deviazione del portiere (rosso __CPM_NO_G1407) */
 /* [giro 1408 PO-1635] per ogni clip di presa: [istante delle mani al pallone, istante in cui fermarsi col pallone stretto], misurati sulle clip
    a corpo fermo (quota delle mani ogni 0,1 s): gk-high-catch mani in alto 1,0-1,3 e poi cade all'indietro; catch-3 salta, mani in alto a 1,6,
