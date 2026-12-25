@@ -13964,7 +13964,7 @@ const getThisWeekMatchday=()=>{
           {/* Sprint D1: badge gerarchia */}
           {(()=>{
             const roleColors={'primavera':'#94a3b8','riserva':'#f59e0b','rotazione':'#3b82f6','titolare':'#16a34a','leader':'#7c3aed'};
-            const roleLabels={'primavera':'Primavera','riserva':'Riserva','rotazione':'In Rotazione','titolare':'Titolare','leader':'Leader Spogliatoio'};
+            const roleLabels={'primavera':(!(typeof window!=='undefined'&&window.__CPM_NO_G2435)&&(player.proStatus||'u18')==='pro'?'Fuori rosa':'Primavera'),'riserva':'Riserva','rotazione':'In Rotazione','titolare':'Titolare','leader':'Leader Spogliatoio'};/* [giro 2435] un professionista col mister che non si fida (fiducia sotto 40, ovr 81 a 34 anni nella corsa lunga) non e' «Primavera»: la squadra giovanile non c'entra. Rosso __CPM_NO_G2435. */
             const role=player.squadRole||'riserva';
             /* [7.39.0 §9.2] il gradino successivo è TRASPARENTE: soglie 1:1 di calcSquadRole coi tuoi valori vivi */
             const _rec5=(player.matchHistory||[]).slice(-5);
