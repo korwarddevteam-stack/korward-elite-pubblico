@@ -2153,6 +2153,14 @@ function storia2423(P,opp,context){try{
   if(by.digiuno){const [z]=by.digiuno.n;L.push({k:"digiuno",pri:78,pre:S+" non segna da "+z+" partite: "+by.digiuno.v+".",z});}
   if(by.trag_stag){const [d,T]=by.trag_stag.n;L.push({k:"trag_stag",pri:76,pre:S+" è a "+d+" "+pl(d,"gol","gol")+" dai "+T+" in stagione.",T,d});}
   if(by.andata&&on)L.push({k:"andata",pri:70,pre:"All'andata contro "+on+": "+by.andata.v+"."});
+  /* [giro 2426] record stagionale della lega vicino (stessa regola della Home, src/08: almeno 8 gol in campionato, a 0-2 dal record;
+     record del gioco o quello gia' battuto dall'eroe, leagueRecordOverrides). Solo in campionato. Rosso window.__CPM_NO_G2426. */
+  if(context==="career"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2426)){try{const lg=P.club&&P.club.lg;
+    let rec=(typeof LEAGUE_RECORDS!=="undefined"&&lg)?((LEAGUE_RECORDS[lg]||(typeof _LR_DEFAULT!=="undefined"?_LR_DEFAULT:{})).seasonRecord):null;
+    const ov=(P.leagueRecordOverrides||{})[lg];if(ov&&ov.goals>((rec&&rec.goals)||0))rec={name:ov.name,goals:ov.goals};
+    const lgG=(typeof leagueGoalsOf==="function")?leagueGoalsOf(P):(P.goals||0);
+    if(rec&&rec.goals&&lgG>=8&&rec.goals-lgG>=0&&rec.goals-lgG<=2){const R=rec.goals,mio=ov&&ov.goals===R&&String(ov.name||"")===String(P.name||"");
+      L.push({k:"record",pri:96,pre:mio?(S+" ha "+lgG+" gol in campionato: il record stagionale è il suo, "+R+"."):(S+" ha "+lgG+" gol in campionato: il record stagionale è "+R+(rec.name?", di "+rec.name:"")+"."),R,lgG,mio});}}catch(_e){}}
   if(!naz&&club&&utili>=4)L.push({k:"serie",pri:66,pre:"Risultati utili di fila "+artClub1426(club,"di")+": "+utili+"."});
   if(!L.length)return null;
   L.sort((a,b)=>b.pri-a.pri);
@@ -2162,6 +2170,7 @@ function storia2423(P,opp,context){try{
   const gol=(n)=>{
     if(by.ex&&n===1)return "Il gol dell'ex! "+S+" segna alla sua vecchia squadra.";
     const tg=L.find(x=>x.k==="trag_gol");if(tg&&n===tg.d)return "Gol numero "+tg.T+" in carriera per "+S+"!";
+    const rc=L.find(x=>x.k==="record");if(rc&&!rc.mio){if(rc.lgG+n===rc.R)return "Record stagionale eguagliato: "+rc.R+" gol in campionato per "+S+"!";if(rc.lgG+n===rc.R+1)return "Record stagionale battuto: "+(rc.R+1)+" gol in campionato per "+S+"!";}
     const rn=L.find(x=>x.k==="rientro");if(rn&&n===1)return "Al rientro dall'infortunio, "+S+" segna subito.";
     const dg=L.find(x=>x.k==="digiuno");if(dg&&n===1)return "Finisce il digiuno: "+S+" non segnava da "+dg.z+" partite.";
     const sr=L.find(x=>x.k==="striscia");if(sr&&n===1)return "E sono "+(sr.n+1)+" partite di fila in gol per "+S+".";
