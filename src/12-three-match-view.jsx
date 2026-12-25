@@ -8504,6 +8504,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
                 al tiro vero il riflesso partiva da quel corpo spostato e `_rad410` conservava lo scarto: pallone a 1,4-1,8 u dal corpo visibile.
                 Nelle scene la parata del portiere avversario la suona SOLO il canale di reazione (oppActType: armato al tiro, chiuso al
                 contatto, giri 223/295/410). Nel gioco vivo (playing) il brain resta com'era. */
+             /* [giro 2319 · PO-2546, rosso __CPM_NO_G2319] I GESTI D'AZIONE DEL MOTORE NON SI MONTANO PRIMA DELLA SCENA. Il motore consegna gli
+                eventi della scena gia' nelle fasi di lettura (hl_intro/hl_move/hl_choose), prima della scelta: misurato seme 5 scena 2 («Uno-due con
+                Russell»), al fotogramma 78 in hl_choose il compagno calciava (kick) e il difensore scivolava (slide-tackle) col pallone a 15 u, e la
+                scena li rigiocava al loro momento. In lettura i gesti d'azione (calcio, passaggio, intervento, ricezione) li suona solo la scena;
+                restano quelli d'attesa (portiere pronto, pressione). */
+             if(_p1b&&m!==hero&&/^hl_(intro|move|choose)$/.test(String(_ph23||''))&&/^(tiro|passaggio|cross|contrasto|murato|intercetto|recupero|spazzata|ricezione|controllo)$/.test(e.t)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2319)){if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_G2319=(window.__CPM_G2319|0)+1;continue;}
              if(_p1b&&m===awayGkMesh&&(e.t==='tuffo'||e.t==='parata'||e.t==='presa')&&!(typeof window!=='undefined'&&window.__CPM_NO_G525)){if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_G525=(window.__CPM_G525|0)+1;continue;}
              m._brainG={nomi:_nomi23(e,idx,nomi),t:0.6,seq:e._seq,idx,ev:e.t};_rq.add(m);
              if(_W){_W.richieste++;if(_W.log.length<400)_W.log.push({seq:e._seq,ev:e.t,idx,nomi:nomi.join('|')});}}}

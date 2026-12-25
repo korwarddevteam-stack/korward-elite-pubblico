@@ -361,3 +361,21 @@ Rosso `__CPM_NO_G2318`.
 **Misure:** seme 1 scena 1: verde contrasto582, rosso mx-soccer-tackle-2. squad-react e difesa-343 verdi. Gate PASS 00001505.
 
 **Guardiano:** `npm run tiro-passato-2318` (partita vera, verde + rosso).
+
+## Giro 2319 · PO-2546 — I gesti d'azione del motore non partono prima della scena
+
+**Difetto (seme 5 scena 2 «Uno-due con Russell», visto cercando il «murato» segnalato):** al fotogramma 78, in `hl_choose`, il compagno
+calciava e il difensore scivolava col pallone a 15 u; poi la scena li rigiocava al loro momento (ricezione 156, calcio 165, muro 174).
+
+**Causa misurata:** P1-b (7.999.142) monta negli `hl_*` i gesti degli eventi di scena del motore; il motore li consegna gia' nelle fasi
+di lettura, prima della scelta. Come il portiere del giro 525, nelle fasi di lettura i gesti d'AZIONE (tiro, passaggio, cross, contrasto,
+murato, intercetto, recupero, spazzata, ricezione, controllo) dei corpi non eroe non si montano dal motore; restano quelli d'attesa.
+Rosso `__CPM_NO_G2319`.
+
+**Misure:** verde nessun gesto d'azione nei primi 18 fotogrammi di hl_result (poi receive, kick, slide-tackle); rosso kick e slide-tackle
+dal fotogramma 81. gesti-scena-p1b verde 10/12 (0,83), rosso 0,58. Gate PASS 00001505.
+
+**Guardiano:** `npm run anticipo-2319` (partita vera, verde + rosso).
+
+**Russell murato, il resto della segnalazione:** sul ramo il tiro si vede e la camera resta su Russell fino al riquadro; sulla 7.999.704
+seme 5 scena 2 e' un'altra azione: non riprodotto, chiesti seme e scena nuovi.
