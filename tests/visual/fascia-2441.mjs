@@ -1,0 +1,17 @@
+/* [giro 2441 · PO-2668] GUARDIANO: in fisioterapia la fascia AVVOLGE il polpaccio (corpi accesi, scena vera).
+   A) raggi verso la gamba da ogni punto della fascia, tutt'attorno: la prima cosa colpita e' la fascia, mai la calza che la buca (almeno il 98%);
+   B) la fascia sta addosso: fra lei e la calza al massimo 3 cm in ogni punto, in media sotto 1,5;
+   C) i due cavi scendono verso terra (punto piu' basso sotto 25 cm) senza toccare il pavimento.
+   Rosso __CPM_NO_G2441: niente fascia, la vecchia placca rigida e' visibile e i cavi restano a mezz'aria. */
+import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const srv = await startServer(), b = await launchBrowser(); let ok = true;
+const leggi = () => { const T = window.THREE, S = window.__P1610.s, v = new T.Vector3(); S.updateMatrixWorld(true); let f = null, sac = null; const pelle = [], cavi = [];
+  S.traverse(o => { if (o.userData.n2441 === 'fascia') f = o; if (o.userData.n1018 === 'sacca') sac = o; if (o.isSkinnedMesh && o.visible) { o.geometry.boundingSphere = new T.Sphere(new T.Vector3(), 1e6); o.geometry.boundingBox = null; pelle.push(o); } if (o.isMesh && o.geometry.type === 'TubeGeometry' && o.geometry.parameters.path && o.geometry.parameters.path.points && o.geometry.parameters.radius <= 0.0051) { const p = o.geometry.attributes.position; let y = 9; for (let i = 0; i < p.count; i++) y = Math.min(y, p.getY(i)); cavi.push(+y.toFixed(3)); } });
+  const o = { fascia: !!f, sacca: !!(sac && sac.visible), cavi, n: 0, fuori: 0, max: 0, med: 0 }; if (!f) return o;
+  const P = f.geometry.attributes.position, N = f.geometry.attributes.normal, R = new T.Raycaster(), c = new T.Vector3(), row = 29; let s = 0, m = 0;
+  for (let j = 1; j < P.count / row - 1; j++) { c.set(0, 0, 0); for (let k = 0; k < row - 1; k++) c.add(v.fromBufferAttribute(P, j * row + k)); c.multiplyScalar(1 / (row - 1)); for (let k = 0; k < row - 1; k += 2) { const p = new T.Vector3().fromBufferAttribute(P, j * row + k), d = c.clone().sub(p).normalize(); R.set(p.clone().addScaledVector(d, -0.04), d); R.far = 0.09; const h = R.intersectObjects([f, ...pelle], false), a = h.find(q => q.object === f), g = h.find(q => q.object !== f); o.n++; if (!a || (g && g.distance < a.distance - 0.0005)) o.fuori++; if (a && g) { const w = g.distance - a.distance; o.max = Math.max(o.max, w); s += w; m++; } } }
+  o.max = +o.max.toFixed(3); o.med = +(s / Math.max(1, m)).toFixed(4); o.m = m; return o; };
+await Promise.all([false, true].map(async rosso => { let o, err = ''; try { await apri(b, srv.address().port, 'fisio', { sec: 3, eti: 'g2441' + (rosso ? 'r' : 'v'), flag: rosso ? ['__CPM_NO_G2441'] : [], pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { o = await p.evaluate(leggi); return k(); }; } }); } catch (e) { err = String(e).slice(0, 200); }
+  if (!o) { ok = false; console.log('NO  ' + (rosso ? 'rosso' : 'verde') + ': non giudicato ' + err); return; } const A = o.n >= 90 && o.fuori <= o.n * 0.02, B = o.m >= 90 && o.max <= 0.03 && o.med <= 0.015, C = o.cavi.length === 2 && o.cavi.every(y => y > 0.01 && y < 0.25), q = rosso ? !o.fascia && o.sacca && o.cavi.length === 2 && !C : o.fascia && !o.sacca && A && B && C; if (!q) ok = false;
+  console.log(`${q ? 'ok ' : 'NO '} ${rosso ? 'rosso' : 'verde'}: ${JSON.stringify(o)}`); }));
+await b.close(); console.log(ok ? '✅ fascia-2441' : '❌ fascia-2441'); process.exit(ok ? 0 : 1);

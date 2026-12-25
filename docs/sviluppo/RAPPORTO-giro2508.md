@@ -24,7 +24,7 @@ Antonio, 25/12: «prendi spunto dalla vera città se puoi nelle scenografie fuor
 Il guardiano ora usa lo stesso sorteggio nei due bracci: abiti e gesti casuali della gente spostavano da soli i triangoli e i punti delle tele. Presentazione: +5 ms sul banco (limite +15%).
 
 ## Fonti
-Salerno: italia.it (castello d'Arechi), cultura.gov.it (campanile del duomo), marcotogni.it, finestresullarte.info, pagine lette. Bergamo, Bologna, Palermo, Napoli, Lione, Dortmund: trovata una fonte per il riferimento (italia.it, bolognawelcome.com, napolike.it, atlasobscura.com, dortmund.de), solo il titolo, pagina non letta. **Le altre città sono disegnate da conoscenza generale e non sono state verificate su una fonte.** I colori delle singole case sono una scelta nostra.
+Salerno: italia.it (castello d'Arechi), cultura.gov.it (campanile del duomo), marcotogni.it, finestresullarte.info, consultate. Bergamo, Bologna, Palermo, Napoli, Lione, Dortmund: trovata una fonte per il riferimento (italia.it, bolognawelcome.com, napolike.it, atlasobscura.com, dortmund.de), solo il titolo, pagina non letta. **Le altre città sono disegnate da conoscenza generale e non sono state verificate su una fonte.** I colori delle singole case sono una scelta nostra.
 
 ## Controlli
 Verdi: citta-2508 (252 club su 252, tre ore), pullman-1020/1180/1401, viaggi-1759, aereo-1348, autografi-1184, parata-705/1755, revisione-1775, carico-2052, dettagli-2054, ufficio-2416, mappa-unica @ALTRI@.
