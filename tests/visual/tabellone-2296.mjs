@@ -1,5 +1,5 @@
 /* Giro 2296 / PO-2523 — il tabellone di casa e' uno solo e niente gli passa davanti. In partita, vista da telefono:
-   vela = nessun raggio da cinque punti del campo ai nove punti del tabellone incontra l'arco, nessun cavo nella sua larghezza;
+   vela = nessun raggio da cinque punti del campo ai nove punti del tabellone incontra l'arco, nessun cavo appeso all'arco (giro 2340);
    ferro = il tabellino sta al centro del pannello su tralicci (stessa quota, dentro la sagoma, davanti). Rosso: __CPM_NO_G2296. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -13,7 +13,7 @@ async function braccio(tpl, rosso) {
     s.traverse(m => { const k = m.userData && m.userData.s1239; if (k) o[k] = m; }); const out = {};
     if (o.arco) { const rc = new THREE.Raycaster(); out.coperti = 0;
       for (const p of [[0, 8, 0], [-20, 5, 10], [-40, 12, -8], [10, 4, 14], [20, 3, -6]]) for (const u of [-.48, 0, .48]) for (const v of [-.48, 0, .48]) { const da = new V(...p), d = new V(J.x, J.y + v * J.h, J.z + u * J.w).sub(da); rc.far = d.length(); rc.set(da, d.normalize()); const h = []; THREE.Mesh.prototype.raycast.call(o.arco, rc, h); if (h.length) out.coperti++; }
-      const P = o.cavi && o.cavi.geometry.attributes.position; out.cavi = 0; if (P) for (let i = 0; i < P.count; i++) if (Math.abs(P.getZ(i)) < J.w / 2) out.cavi++; }
+      const P = o.cavi && o.cavi.geometry.attributes.position; out.cavi = 0; if (P) out.cavi = P.count; }
     if (o.tabellone) { const q = o.tabellone, g = q.geometry.parameters; out.dy = +Math.abs(q.position.y - J.y).toFixed(2); out.dentro = J.w <= g.depth && J.h <= g.height; out.davanti = +(q.position.x - g.width / 2 - J.x).toFixed(2); }
     return out; });
   await ctx.close(); return { ...r, errori: errs.length };
