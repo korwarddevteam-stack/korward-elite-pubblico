@@ -1955,6 +1955,13 @@ function numeroIniziale639(p){try{if(_noMaglie()||!p)return 0;
 function rosaConEroe600(r,club,season,heroNum,heroName){
   if(!Array.isArray(r)||_noMaglie())return r;const M=maglie600(club,season,heroNum);if(!M)return r;
   return r.map((q,i)=>{if(!q)return q;if(heroName&&q.name===heroName)return{...q,num:heroNum||10};const _j=(q.o914!=null&&M[q.o914]!=null)?q.o914:i;/* [giro 914] la riserva entrata per un infortunato porta il SUO numero */return{...q,num:M[_j]!=null?M[_j]:q.num};});}
+/* [giro 2229 · PO-2456] il numero di maglia di ogni compagno, per nome: lo stesso della partita. Serve alle scene che conoscono solo i nomi (serata di
+   presentazione, ritiro): dal numero dipendono gli scarpini del giro 1791, e senza numero erano bianchi per tutti. Rosso __CPM_NO_G2229 (null). */
+const _g2229=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2229);
+function numeriRosa2229(club,season,heroNum){const M={};if(!_g2229()||!club)return M;
+  try{for(const q of rosaConEroe600(generateTeamRoster(club,season||1),club,season||1,heroNum||10,null)||[])if(q&&q.name&&q.num!=null&&M[q.name]==null)M[q.name]=q.num;}catch(_e){}return M;}
+/* gli scarpini di chi non mostra il numero (o non e' piu' in rosa: allora li decide il nome). null = regola del giro 1791 */
+function scarpe2229(M,nome){if(!_g2229()||!nome||typeof _scarpe1791!=='function')return null;return _scarpe1791(M&&M[nome]!=null?M[nome]:1+hashStr(String(nome))%30);}
 /* [giro 368 PO-417 «Nomi senza equivoci»] MISURATO (misura-368.mjs, 13.770 incontri di lega in 3 stagioni, rose generate):
    9.100 (66%) avevano almeno un cognome uguale fra i due undici in campo, 13.425 (97%) fra le due rose intere; nei testi della
    cronaca (BG_MATCH, SITUATIONS) due cognomi del pool sono parole del racconto: «testa» 28 volte, «cross» 27 (+ «mediano»,

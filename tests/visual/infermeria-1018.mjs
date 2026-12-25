@@ -96,7 +96,7 @@ for (const [tipo, come] of prove) {
       E.fine = s1; const D = [s0 && s0.dentro, s1 && s1.dentro];
       for (const d of D) { if (!d || !d.eroe || !d.medico) { E.guasti.push('D: compenetrazione non misurata'); break; } if (d.eroe.n || d.medico.n) { E.guasti.push('D: corpi dentro gli oggetti ' + JSON.stringify({ eroe: d.eroe.per, medico: d.medico.per })); break; } }
       const S = s1 && s1.strada; if (!S || !S.eroe || !S.medico || S.eroe.n < 4 || S.medico.n < 4) E.guasti.push('E: strada non misurata ' + JSON.stringify(S));
-      else for (const k of ['eroe', 'medico']) for (const q of ['mani', 'piedi']) if (S[k][q] > STRADA) E.guasti.push(`E: ${k} si muove (${q} ${S[k][q]} m)`);
+      else for (const k of ['eroe', 'medico']) for (const q of ['mani', 'piedi']) if (S[k][q] > (q === 'mani' ? 0.03 : STRADA)/* [giro 2224] chi sta fermo respira (Antonio 25/12: fluidita' dei movimenti): la strada SOMMATA delle mani puo' arrivare a 3 cm in tutta la scena (l'IK le tiene sul posto, fluidita-2224 misura quanto si spostano davvero: 12 mm al massimo), i piedi restano a 5 mm */) E.guasti.push(`E: ${k} si muove (${q} ${S[k][q]} m)`);
       await page.waitForFunction(() => !document.querySelector('[data-cpm=infermeria1018]'), null, { timeout: 20000 }).catch(() => {});
       /* [giro 1213 · PO-1439] la durata si misura come la conta il gioco: dall'apertura del velo (testimone __CPM_INF1213.tApre, lo stesso istante
          del timer) meno il tempo sotto il velo dei volti. Prima partiva da __CPM_INF1018.t0, cioe' da quando la scena 3D e' pronta, piu' tardi:
