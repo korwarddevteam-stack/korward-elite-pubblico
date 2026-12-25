@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* [giro 2379] la scena misurata qui dal giro 2379 monta il contrasto in piedi: il guardiano spegne il 2379 per guardare ancora allungo582. */
 /* [giro 2431, PO-2658] GUARDIANO — L'ALLUNGO NON SI SIEDE.
    Collaudo 7.999.709, partita vera seme 32 highlight 1 («Contrasto pulito senza fallo», perso): l'eroe suonava allungo582 seduto sul
    tallone della gamba d'appoggio, busto a un palmo da terra. Misura (film-1700, corpi accesi): quota del bacino del corpo DISEGNATO
@@ -11,7 +12,7 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const ROSSO = !!process.env.CPM_ROSSO;
 const INIT = 'window.__RB2431=()=>{try{const AV=window.__CPM_AV1029?window.__CPM_AV1029():[];const a=AV.find(a=>a&&a.proc&&a.proc._isHero);if(!a||!a.root)return null;let sk=null;a.root.traverseVisible(o=>{if(!sk&&o.isSkinnedMesh&&o.skeleton)sk=o.skeleton;});if(!sk)return null;const b=sk.bones.find(b=>/pelvis/i.test(b.name));if(!b)return null;const v=new b.position.constructor();b.getWorldPosition(v);const r=new b.position.constructor();a.root.getWorldPosition(r);const c=a._gName&&a._gAct&&a._gAct.getClip?(a._gAct.getClip().name||""):"";return [Math.round((v.y-r.y)*1000)/1000,c];}catch(e){return null}};';
 const OUT = `out/allungo-2431${ROSSO ? '-rosso' : ''}`;
-const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'ignore', env: { ...process.env, CPM_OUT: OUT, CPM_INIT: INIT, CPM_SEME: '32', CPM_HL: '1', CPM_OGNI: '2', CPM_LEGGI: '__RB2431', CPM_FLAGS: ROSSO ? '__CPM_NO_G2431' : '' } });
+const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'ignore', env: { ...process.env, CPM_OUT: OUT, CPM_INIT: INIT, CPM_SEME: '32', CPM_HL: '1', CPM_OGNI: '2', CPM_LEGGI: '__RB2431', CPM_FLAGS: ROSSO ? '__CPM_NO_G2431,__CPM_NO_G2379' : '__CPM_NO_G2379' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/indice.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const I = (JSON.parse(fs.readFileSync(OUT + '/indice.json', 'utf8')) || []).map(f => f.v && f.v.__RB2431).filter(Boolean);
 const piedi = I.filter(x => !x[1]).map(x => x[0]).sort((a, b) => a - b);
