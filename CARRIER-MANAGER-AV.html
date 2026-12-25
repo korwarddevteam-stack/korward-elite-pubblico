@@ -91122,7 +91122,7 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
   if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
-const _CSS2794=`.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
+const _CSS2794=`.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
 .cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
@@ -91219,8 +91219,8 @@ function Porte2794({voci,alte}){return(<div data-cpm="porte2794" style={{display
     {ICO2797[v.k]&&<span aria-hidden="true" style={{position:"absolute",right:12,top:12,color:v.oro?TINTE.oro:TINTE.sec}}><Ico2797 k={v.k} d={24}/></span>}
     <span style={{...fsTV(FS.bodyLg,FW.bold),lineHeight:1.2,overflowWrap:"anywhere",paddingRight:ICO2797[v.k]?30:0}}>{v.t}{!ICO2797[v.k]&&<span aria-hidden="true" style={{color:TINTE.sec}}> ›</span>}</span>
     {v.s&&<span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.35,overflowWrap:"anywhere"}}>{v.s}</span>}</button>)}</div>);}
-function Testa2794({t,s,destra,dietro,club}){return(<header data-cpm="testa2794" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:48,marginBottom:_sb(SP.sm),...(club?{padding:"10px 10px 10px 16px",borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:fascia2797(club)}:{}),...(dietro?{position:"sticky",top:0,zIndex:20,background:TINTE.bg,boxShadow:"0 -24px 0 "+TINTE.bg}:{})}}>
-  {dietro&&<button type="button" data-cpm="dietro2794" onClick={dietro.f} aria-label={"Torna a "+dietro.t} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 14px 0 10px",borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>‹ {dietro.t}</button>}
+function Testa2794({t,s,destra,dietro,club}){return(<header data-cpm="testa2794" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:48,marginBottom:_sb(SP.sm),...(club?{padding:"10px 10px 10px 16px",borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:fascia2797(club)}:{}),...(dietro?{position:"sticky",top:0,zIndex:20,padding:"5px 12px 5px 6px",borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:"var(--f2797,"+TINTE.sup+")",boxShadow:"0 -24px 0 "+TINTE.bg}:{})}}>
+  {dietro&&<button type="button" data-cpm="dietro2794" onClick={dietro.f} aria-label={"Torna a "+dietro.t} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 14px 0 10px",borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>‹ {dietro.t}</button>}
   <span style={{flex:"1 1 0",minWidth:0}}><span aria-hidden="true" style={{display:"block",...fsTV(FS.h,FW.bold),lineHeight:1.1,color:TINTE.testo,overflowWrap:"anywhere"}}>{t}</span>
     {s&&<span className="cpm-num" style={{display:"block",fontSize:FS.small,color:club?TINTE.testo:TINTE.sec,lineHeight:1.35}}>{s}</span>}</span>{destra}</header>);}
 /* cinque righe di classifica attorno alla tua */
@@ -91423,6 +91423,125 @@ function Calendario2795({player,morta}){
     {Poi.length>0?<section data-cpm="poi2795" style={{..._carta2795,padding:"4px 14px"}}>{mostra.map((m,i)=>riga(m,i))}</section>:<p style={{margin:0,..._carta2795,fontSize:FS.body,color:TINTE.sec}}>Non ci sono altre partite in programma.</p>}
     {(altre>0||tutte)&&tasto("altre2795",tutte,()=>setTutte(a=>!a),tutte?"Mostra solo le prossime cinque":altre===1?"E un'altra partita":"Altre "+altre+" partite fino a fine stagione")}
   </div>);}
+
+/* ===== [giro 2796 · PO-3024/3025] «AFFARI» E «COPPE» DEL FILO =====
+   Contratto e Offerte aprono con lo stato vero e la cosa da fare (svincolato, in scadenza, in prestito, mercato aperto o chiuso); Procuratore col
+   compito della settimana; Staff e Proprietà con quello che hai e le porte verso il resto; Coppe con la prossima partita e una porta per coppa.
+   I comandi sono QUELLI delle schede di sempre, trovati nell'albero gia' costruito in src/18 (data-cpm, id o key); le finestre del procuratore
+   (Modal) si rendono sempre. FUORI2796 = i riquadri che qui si leggono in altra forma; un riquadro nuovo che nessuna pagina nomina compare in fondo
+   alla prima pagina della sua scheda e fa cadere il guardiano. Solo col filo acceso; guardiano affari-2796. */
+const VISTE2796={
+  contr:{t:"Contratto",b:"Contratto"},merc:{t:"Offerte",b:"Offerte"},proc:{t:"Procuratore",b:"Procuratore"},conto:{t:"Conto",b:"Conto"},staff:{t:"Staff privato",b:"Staff"},prop:{t:"Proprietà",b:"Proprietà"},coppe:{t:"Coppe",b:"Coppe"},
+  cessione:{t:"Lasciare il club",da:"merc",p:["agente-cessione"]},
+  chiedi:{t:"Chiedigli",da:"proc",p:["agente-chiedi"]},piano:{t:"Piano e rapporto",da:"proc",p:["staff-consiglio"]},
+  investi:{t:"Investimento",da:"conto",p:["uff-invest2466"]},
+  accademia:{t:"Accademia",da:"prop"},compra:{t:"Da comprare",da:"prop",p:["uff-acquisti"]},voci:{t:"Cosa si dice di te",da:"prop"},
+  nazionale:{t:"Coppa Nazionale",da:"coppe",b:"Coppa",p:["s24-coppa-nazionale-s-2","s24-capocannonieri-coppa-s"]},
+  europa:{t:"Europa",da:"coppe",b:"Europa"},partite:{t:"Le tue partite",da:"europa"},marcatori:{t:"Marcatori",da:"europa",p:["s24-capocannonieri-europa-s"]},
+  torneo:{t:"Con la Nazionale",da:"coppe",p:["s24-s"]},guida:{t:"Come funzionano",da:"coppe"},storico:{t:"Storico delle coppe",da:"coppe",p:["coppe340-storico"]}};
+STAFF24.forEach(d=>{VISTE2796["s-"+d.k]={t:d.l,da:"staff"};});
+const FUORI2796=["staff-patrimonio","uff-staff-privato","agente-mercato2466","s24-finestra-di-mercato-sett","s24-situazione-contratto","s24-stato-prestito","agente-task","s24-opinione-agente-offerta-atti","staff-procuratore","coppa-tabellone-2553"];
+/* la pagina da mostrare: quella chiesta, se appartiene alla scheda aperta; altrimenti la prima della scheda */
+const vista2796d=(tab,sub,v)=>{const base=tab==="coppe"?"coppe":sub,su=k=>VISTE2796[k].da?su(VISTE2796[k].da):k;return v&&VISTE2796[v]&&su(v)===base?v:base;};
+function trova2796(x,f,out=[]){if(Array.isArray(x)){x.forEach(y=>trova2796(y,f,out));return out;}if(!React.isValidElement(x))return out;if(f(x)){out.push(x);return out;}return trova2796(x.props.children,f,out);}
+const uno2796=(albero,k)=>trova2796(albero,x=>x.key===k||x.props.id===k||x.props["data-cpm"]===k)[0]||null;
+/* un pezzo preso da dentro un riquadro: senza il filetto e i margini che aveva la' */
+const sciolto2796=(el,st)=>el&&React.cloneElement(el,{style:{...el.props.style,borderTop:"none",marginTop:0,marginBottom:0,paddingTop:0,...st}});
+function Decidi2796({t,s,tono,cpm,children}){return(<section data-cpm="decidi2796" data-stato={cpm} style={{..._carta2795,padding:"16px",border:"1px solid "+(tono==="male"?TH.txRed:tono==="ora"?TINTE.oro:TINTE.bordo),display:"flex",flexDirection:"column",gap:10}}>
+  <span><span style={{display:"block",...fsTV(FS.h,FW.bold),lineHeight:1.12,overflowWrap:"break-word"}}>{t}</span>{s&&<span className="cpm-num" style={{display:"block",marginTop:6,fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>{s}</span>}</span>{children}</section>);}
+function Righe2796({r}){const R=r.filter(Boolean);return R.length?<section data-cpm="righe2796" style={{..._carta2795,padding:"4px 14px"}}>{R.map(([k,v,c],i)=><div key={k} style={{display:"flex",alignItems:"baseline",flexWrap:"wrap",columnGap:SP.md,padding:"9px 0",borderTop:i?"1px solid "+TINTE.bordo:"none",fontSize:FS.body,lineHeight:1.35}}><span style={{color:TINTE.sec,flex:"1 1 auto"}}>{k}</span><b className="cpm-num" style={{color:c||TINTE.testo,textAlign:"right",marginLeft:"auto"}}>{v}</b></div>)}</section>:null;}
+function Affari2796({vista:v,albero,player,vai,apri,dati:d}){
+  const pro=(player.proStatus||"u18")==="pro",k=player.contract||{},c=player.club||{},nc=c.n||c.name||"il club",ag=!!player.hasAgent,w=d.week,ln=player.loan,ferma=statoPausa913(player)==="ferma",addio=player.retireAnnounced===(player.season||1),conto=player.bankBalance||0;
+  const P=id=>uno2796(albero,id),nudo=id=>{const e=P(id);return e&&<React.Fragment key={id}>{nudo2795(e)}</React.Fragment>;},carta=(kk,x,st)=>x&&<section key={kk} style={{..._carta2795,...st}}>{x}</section>,riapre=w<19?"alla settimana 19":"a inizio della prossima stagione";
+  const fis=trova2796(albero,x=>x.type===Fisarmonica).map(x=>x.props.id),note=new Set(FUORI2796.concat(...Object.values(VISTE2796).map(x=>x.p||[]))),resto=fis.filter(x=>!note.has(x));
+  if(typeof window!=="undefined"&&window.__CPM_V2796)window.__CPM_V2796={vista:v,pezzi:fis,resto};
+  const finestre=trova2796(albero,x=>x.type===Modal),serve=(t,s)=><Decidi2796 cpm="senza" t={t} s={s}><Btn v="outline" fw onClick={()=>apri("agente","proc")}>Cerca un procuratore</Btn></Decidi2796>;
+  const pagina=()=>{
+    if(v==="contr"){
+      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s={"Stagione "+Math.min(2,(player.u18Seasons||0)+1)+" di 2 in Primavera. Poi arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno. Finora: "+[[player.totalMatches|0,"presenza","presenze"],[player.totalGoals|0,"gol","gol"],[player.totalAssists|0,"assist","assist"]].map(x=>x[0]+" "+(x[0]===1?x[1]:x[2])).join(", ")+"."}/>;
+      const an=d.seasonLeft,puo=(k.duration||2)<=1&&w<=35&&(player.renewalSeason||0)!==(player.season||1),bonus=Math.round((player.agentRenewalBonus||0)*100),prep=ag&&!d.compito&&bonus<30&&w<35,cerca=d.txOpen&&ag&&!player.windowOfferUsed;let su;
+      const off=d.offerta&&d.offerta.o;
+      if(d.scaduto)su=ferma?<Decidi2796 cpm="ferma" t="Anno fermo" s={"Hai scelto di fermarti. Si riparte nella stagione "+((player.season||1)+1)+"."}/>:
+        <Decidi2796 cpm="svincolato" tono="male" t="Sei senza contratto" s={"Finché non firmi non giochi. "+(off?((off.club&&off.club.n)||"Un club")+" ti ha fatto un'offerta: rispondi prima della settimana "+d.offerta.scad+".":"Puoi rinnovare con "+nc+(cerca?" o cercare un'altra squadra: il mercato è aperto.":d.txOpen?". Il giro di mercato l'hai già fatto, ma altre offerte possono arrivare.":". Per un'altra squadra il mercato riapre "+riapre+"."))}>
+          {off&&<Btn data-cpm="rispondi2796" v="outline" fw onClick={()=>d.rispondi(off)}>Guarda l'offerta</Btn>}<Btn data-cpm="tratta2796" v={off?"ghost":"outline"} fw onClick={d.tratta}>{"Tratta con "+nc}</Btn>{cerca&&!off&&<Btn data-cpm="altrove2796" v="ghost" fw onClick={()=>apri("agente","merc")}>Cerca un'altra squadra</Btn>}</Decidi2796>;
+      else if(ln){const ty=ln.type||"prestito",madre=(ln.parentClub&&ln.parentClub.n)||"club proprietario",torni="torni "+artClub1426(madre,"a");su=<Decidi2796 cpm="prestito" t={"In prestito dal "+madre} s={"Adesso non c'è niente da firmare. A fine stagione "+(ty==="prestito con obbligo"?"resti se scatta l'obbligo di riscatto, altrimenti "+torni:ty==="prestito con opzione"?"resti se il club ti riscatta, altrimenti "+torni:torni)+"."}/>;}
+      else if(addio)su=<Decidi2796 cpm="addio" t="È la tua ultima stagione" s="Hai annunciato il ritiro: non c'è più niente da firmare."/>;
+      else if(puo)su=<Decidi2796 cpm="scadenza" tono="ora" t={an<=0?"Scade a fine stagione":"Puoi trattare il rinnovo"} s={(w<35?"Puoi rinnovare fino alla settimana 35, "+(35-w===1?"ne manca una":"ne mancano "+(35-w))+".":"È l'ultima settimana per rinnovare.")+(an<=0?" Dopo resti senza contratto.":"")+(prep?" Se prima il procuratore lo prepara, l'offerta sale del 10%.":"")}>
+          <Btn data-cpm="tratta2796" v="outline" fw onClick={d.tratta}>Tratta il rinnovo</Btn>{prep&&<Btn data-cpm="prepara2796" v="ghost" fw onClick={d.assegna}>Prima fallo preparare</Btn>}{d.compito&&d.compito.k==="rinnovo"&&<span style={{fontSize:FS.small,color:TH.txGreen,lineHeight:1.4}}>Il procuratore lo sta preparando: l'offerta sale dalla prossima settimana.</span>}</Decidi2796>;
+      else if(an<=0)su=<Decidi2796 cpm="chiusa" tono="male" t="Scade a fine stagione" s={w>35?"Il tempo per rinnovare è finito. A fine stagione sei libero: potrai trattare col club o firmare altrove.":"Per questa stagione la trattativa è chiusa."}/>;
+      else if(d.sottopagato)su=<Decidi2796 cpm="sottopagato" tono="ora" t="Meriti di più" s={"Altrove ti pagherebbero meglio. Il rinnovo si tratta nell'ultimo anno; prima, per guadagnare di più serve un'offerta."}><Btn v="outline" fw onClick={()=>apri("agente","merc")}>Vai alle offerte</Btn></Decidi2796>;
+      else su=<Decidi2796 cpm="posto" t="Tutto a posto" s={"Sei legato al "+nc+" fino alla fine della stagione "+d.expiresS+". Del rinnovo si parla nell'ultimo anno."}/>;
+      const tot=Math.max(1,k.duration||an||1),pas=Math.max(0,Math.min(1,(tot-Math.max(0,an))/tot)),anno=x=>_eur49(x*52)+" l'anno";
+      return <>{su}<Righe2796 r={[[d.scaduto?"Ultimo stipendio":"Stipendio",anno(d.wage)],!d.scaduto&&["Ogni settimana",Math.round(d.wage).toString().replace(/\B(?=(\d{3})+$)/g,".")+" €"],["Altrove ti darebbero",anno(_ovrToWageWeekly133(player.ovr||65,c.p||60)),d.sottopagato?TINTE.oro:null],
+          !d.scaduto&&!ln&&["Scade a fine stagione",d.expiresS+(an===0?", cioè questa":"")],ln&&["Il prestito finisce a fine stagione",(ln.untilSeason||1)-1],ln&&ln.buyClause&&["Prezzo del riscatto",_eur49(ln.buyClause,1)],ln&&(ln.minMatches||ln.type==="prestito con opzione")&&["Presenze per il riscatto",d.presenze+" su "+(ln.minMatches||d.minOpz)],bonus>0&&["Preparato dal procuratore","+"+bonus+"%",TH.txGreen]]}/>
+        {d.tetto>0&&!ln&&<p style={{margin:"0 2px",fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>{"Oggi sei pagato sopra il mercato: al rinnovo si partirà da circa "+anno(d.tetto)+"."}</p>}</>;}
+    if(v==="merc"){
+      if(!pro)return <Decidi2796 cpm="primavera" t="Ancora presto" s="Le offerte dei club arrivano da professionista. In Primavera conta farsi notare."/>;
+      const fino=w<=5?5:23,off=d.offerta&&d.offerta.o;let su;
+      if(off){const r=d.offerta.scad-w;su=<Decidi2796 cpm="offerta" tono="ora" t={((off.club&&off.club.n)||"Un club")+" ti vuole"} s={_eur49(off.wage||0)+" a settimana"+(off.duration?" per "+off.duration+(off.duration===1?" anno":" anni"):"")+(off.type?", "+off.type:"")+". "+(r>0?"Aspettano fino alla settimana "+d.offerta.scad+".":"Vogliono una risposta questa settimana.")}><Btn data-cpm="rispondi2796" v="outline" fw onClick={()=>d.rispondi(off)}>Guarda l'offerta</Btn></Decidi2796>;}
+      else if(ferma)su=<Decidi2796 cpm="ferma" t="Anno fermo" s={"Nessun club ti cerca fino alla stagione "+((player.season||1)+1)+"."}/>;
+      else if(ln)su=<Decidi2796 cpm="prestito" t="Ferme fino a fine stagione" s="Finché sei in prestito gli altri club non possono farti offerte."/>;
+      else if(addio)su=<Decidi2796 cpm="addio" t="Nessuna offerta" s="Hai annunciato il ritiro a fine stagione: i club non ti cercano più."/>;
+      else if(!ag)su=serve(d.scaduto?"Sei senza squadra":"Nessuno ti cerca squadra","È il procuratore che fa girare il tuo nome. "+(d.txOpen?"Il mercato è aperto fino alla settimana "+fino+".":"Il mercato riapre "+riapre+"."));
+      else if(d.txOpen&&!player.windowOfferUsed)su=<Decidi2796 cpm="aperto" tono="ora" t={d.scaduto?"Trovati una squadra":"Il mercato è aperto"} s={(d.scaduto?"Il mercato è aperto fino":"Hai tempo fino")+" alla settimana "+fino+". Il procuratore può far girare il tuo nome una volta sola: se un club è interessato, l'offerta arriva subito."}><Btn data-cpm="cerca2796" v="outline" fw onClick={d.cerca}>Fai girare il nome</Btn>{d.scaduto&&<Btn data-cpm="resta2796" v="ghost" fw onClick={()=>apri("agente","contr")}>{"O rinnova con "+nc}</Btn>}</Decidi2796>;
+      else if(d.txOpen)su=<Decidi2796 cpm="cercato" t="Il giro è già fatto" s={"Il procuratore ha già sentito i club. Fino alla settimana "+fino+" qualcuno può ancora farsi avanti; un nuovo giro si fa "+(w>=19?"in estate.":"a gennaio.")}>{d.scaduto&&<Btn data-cpm="resta2796" v="outline" fw onClick={()=>apri("agente","contr")}>{"Rinnova con "+nc}</Btn>}</Decidi2796>;
+      else su=<Decidi2796 cpm="chiuso" tono={d.scaduto?"male":null} t="Il mercato è chiuso" s={"Riapre "+riapre+"."+(d.scaduto?" Fino ad allora puoi giocare solo se rinnovi con "+nc+".":"")}>{d.scaduto&&<Btn data-cpm="resta2796" v="outline" fw onClick={()=>apri("agente","contr")}>{"Rinnova con "+nc}</Btn>}</Decidi2796>;
+      const tr=player.transferRequest,st=player.transferListed?"Sei in lista trasferimenti":tr&&tr.status==="pending"?"Il club sta valutando la richiesta":tr&&tr.status==="rejected"?"Il club ha detto no":"Chiedi al club di cederti";
+      return <>{su}<Righe2796 r={[["Quanto vali",_eur49((player.value||0.5)*1e6)]]}/>{!d.scaduto&&(!ln||player.transferListed||player.transferRequest)&&(P("agente-cessione")||P("lista2796"))&&<Porte2794 voci={[{k:"cessione",t:"Lasciare il club",s:st,largo:1,f:()=>vai("cessione")}]}/>}{carta("voci",sciolto2796(P("voci2796")),{padding:"9px 14px"})}</>;}
+    if(v==="cessione")return <>{sciolto2796(P("lista2796"),{padding:"12px 14px",paddingTop:12,borderRadius:RAD.lg})}{nudo("agente-cessione")}</>;
+    if(v==="proc"){
+      if(!ag)return P("nessuno2796");
+      const nome=d.agentName,rap=player.agent&&agentRapportTier(player.agent.rapport),comp=sciolto2796(P("agente198-compito"),{paddingBottom:0}),pista=player.pistaAgente&&CLUBS.find(x=>x.id===player.pistaAgente.id);
+      return <>{!d.proposta&&<section data-cpm="chi2796" style={{..._carta2795,display:"flex",flexDirection:"column",gap:8}}><span style={{display:"flex",alignItems:"center",gap:SP.md}}><Figurina tipo="procuratore" chiave={nome} larg={44}/><span style={{minWidth:0}}><span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.2}}>{nome}</span>{rap&&<span style={{display:"block",fontSize:FS.small,color:rap==="conflittuale"?TH.txRed:TINTE.sec}}>{"Rapporto "+rap}</span>}</span></span>
+          {sciolto2796(P("temi2796"))||<span style={{fontSize:FS.body,lineHeight:1.45}}>{"«"+d.discorso+"»"}</span>}</section>}
+        {d.compito?<Decidi2796 cpm="compito" t={"Lavora a: "+d.compito.l.toLowerCase()} s={d.compito.d+". Il risultato arriva quando avanzi la settimana."}/>:carta("compito",comp,{border:"1px solid "+TINTE.oro})}
+        <Porte2794 voci={[P("agente-chiedi")&&{k:"chiedi",t:"Chiedigli",s:pista?"Pista aperta: "+pista.n:"Cosa vorresti",f:()=>vai("chiedi")},P("staff-consiglio")&&{k:"piano",t:"Piano e rapporto",largo:P("agente-chiedi")?0:1,s:"Obiettivo e intesa",f:()=>vai("piano")}]}/></>;}
+    if(v==="chiedi")return nudo("agente-chiedi");
+    if(v==="piano")return <>{carta("piano",P("piano2796")&&sciolto2796(P("piano2796"),{background:"transparent",border:"none",padding:0}))}{carta("dice",<>{P("temi2796")&&<span style={{display:"block",fontSize:FS.body,lineHeight:1.45,marginBottom:6}}>{"«"+d.discorso+"»"}</span>}{sciolto2796(P("verso2796"))}{sciolto2796(P("rotto2796"),{marginTop:8,padding:"9px 10px"})}</>)}{P("proc2468")?carta("rapporto",sciolto2796(P("proc2468"))):nudo("staff-procuratore")}</>;
+    if(v==="conto")return <>{nudo("staff-patrimonio")}{P("uff-invest2466")&&(()=>{const iv=player.invest24;return <Porte2794 voci={[{k:"investi",largo:1,t:"Investimento",s:iv&&iv.amt>0?_eur49(iv.amt)+" al lavoro fino a fine stagione":quarto659(conto)<10000?"Serve un conto di almeno 40 mila euro":"Puoi far lavorare "+_eur49(quarto659(conto)),f:()=>vai("investi")}]}/>;})()}</>;
+    if(v==="investi")return nudo("uff-invest2466");
+    if(v==="staff"){const tot=staffCostTot24(player);return <><p className="cpm-num" style={{margin:"0 2px",fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>{tot>0?<>In tutto ti costano <b style={{color:TINTE.testo}}>{_eur49(tot)}</b> a settimana.</>:"Persone che paghi tu, ogni settimana, per rendere di più."}</p>
+        <Porte2794 voci={STAFF24.map(x=>{const lv=staffLv24(player,x.k),m=Math.max(1,Math.min(3,(player[x.lv]|0)||1));return {k:"s-"+x.k,t:x.l,largo:1,oro:lv>0,s:lv?"Livello "+lv+" su 3, "+_eur49(staffCost24(player,x.k))+" a settimana. "+((x.k==="perkTrainer"&&trainerFx281(player,lv))||x.fx[lv-1]).split(" · ")[0]:"Non lavora per te. Da "+_eur49(staffCost24(player,x.k,m))+" a settimana",f:()=>vai("s-"+x.k)};})}/></>;}
+    if(v.slice(0,2)==="s-")return sciolto2796(P("staff24-"+v.slice(2)),{padding:"12px 14px",paddingTop:12,borderRadius:RAD.lg});
+    if(v==="prop"){const R=beniRighe759(player),miei=R.filter(x=>x.own),vend=R.filter(x=>!x.own),ok=vend.filter(x=>beneComprabile759(player,x.d)).length,ac=player.academy24,co=academyCost24(player);
+      return <>{miei.length?<section data-cpm="miei2796" style={{..._carta2795,padding:"4px 14px"}}>{miei.map((x,i)=><div key={x.d.k} style={{display:"flex",alignItems:"baseline",gap:SP.sm,padding:"9px 0",borderTop:i?"1px solid "+TINTE.bordo:"none",lineHeight:1.35}}><span aria-hidden="true">{x.d.e}</span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.body}}>{x.d.l}</b><span style={{fontSize:FS.small,color:TINTE.sec}}>{x.d.fx}</span></span></div>)}</section>
+          :<Decidi2796 cpm="niente" t="Niente di tuo, per ora" s="Quello che compri cambia come ti vedono i tifosi, il mister e la stampa."/>}
+        <Porte2794 voci={[{k:"accademia",t:"Accademia",s:!ac?"Un vivaio col tuo nome, "+_eur49(co.found):ac.paused?"In pausa":(ac.tot|0)+((ac.tot|0)===1?" ragazzo uscito":" ragazzi usciti"),f:()=>vai("accademia")},
+          vend.length>0&&{k:"compra",t:"Da comprare",s:ok?ok+" alla tua portata":"Oggi niente alla tua portata",f:()=>vai("compra")},P("beni281-reazioni")&&{k:"voci",largo:1,t:"Cosa si dice di te",s:"Stampa e mister sul tuo stile di vita",f:()=>vai("voci")}]}/></>;}
+    if(v==="accademia")return carta("accademia",sciolto2796(P("accademia24")));
+    if(v==="voci")return carta("voci",sciolto2796(P("beni281-reazioni")));
+    if(v==="compra"){const L=trova2796(albero,x=>/^bene24-/.test(x.props["data-cpm"]||"")&&x.props["data-own"]===0);return carta("compra",L.map((x,i)=>React.cloneElement(x,{style:{...x.props.style,padding:"10px 0",borderTop:i?"1px solid "+TINTE.bordo:"none"}})),{padding:"4px 14px"});}
+    return null;};
+  return(<div className="f2796" data-cpm="affari2796" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:_sb(SP.sm)}}>{pagina()}{!VISTE2796[v].da&&v!=="staff"&&v!=="prop"&&resto.map(nudo)}{finestre.map((x,i)=><React.Fragment key={"f"+i}>{x}</React.Fragment>)}</div>);}
+function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){
+  const pro=(player.proStatus||"u18")==="pro",cup=player.cup,eu=player.euro&&player.euro.active?player.euro:null,em=player.euroMondiale&&player.euroMondiale.active?player.euroMondiale:null,w=player.week||1,P=id=>uno2796(albero,id),basso=t=>{t=String(t||"");return t.charAt(0).toLowerCase()+t.slice(1).replace(" di Finale"," di finale");};
+  const fis=trova2796(albero,x=>x.type===Fisarmonica).map(x=>x.props.id),note=new Set(FUORI2796.concat(...Object.values(VISTE2796).map(x=>x.p||[]))),resto=fis.filter(x=>!note.has(x));
+  if(typeof window!=="undefined"&&window.__CPM_V2796)window.__CPM_V2796={vista:v,pezzi:fis,resto};
+  const nudo=id=>{const e=P(id);return e&&<React.Fragment key={id}>{nudo2795(e)}</React.Fragment>;},carta=(k,x)=>x&&<section key={k} style={_carta2795}>{x}</section>;
+  const sCup=!cup?null:cup.champion?"L'hai vinta":cup.lasciata950?"Lasciata col trasferimento":ex?"Giocata col "+ex:cup.eliminated?"Eliminato "+basso(_roundPrep91(turni[cup.round-1]||"")):"In corsa: "+basso(turni[cup.round]||"primo turno");
+  const G=eu&&(eu.groupOpponents||[]).length?euroGroupTable(eu,player.club):[],pos=G.findIndex(x=>x.isPlayer)+1,gare=(eu&&eu.groupResults||[]).length,totG=(eu&&eu.groupOpponents||[]).length*2,nomeE=eu&&(EURO_NOME1665[eu.competition]||"Coppa europea");
+  const sEu=!eu?null:eu.champion?"L'hai vinta":eu.phase==="eliminated"?"Eliminato":eu.phase==="group"?(gare?pos+"º nel girone, "+gare+(gare===1?" partita su ":" partite su ")+totG:"Girone, "+totG+" partite da giocare"):"In corsa: "+basso(KO_NOME659[eu.phase]||"eliminazione diretta");
+  const sEm=!em?null:em.champion?"L'avete vinto":em.eliminated?"Eliminati":em.phase==="qualificazioni"?(q=>"Qualificazioni, gara "+q.g+" di "+q.tot)(qual1662(player,em)):em.qualified?"Fase a eliminazione":"Girone, "+(em.groupPts||0)+" punti";
+  const pagina=()=>{
+    if(v==="coppe"){const n=(player.calendar||[]).filter(m=>m&&!m.played&&m.week>=w&&["cup","euro","euro_group"].includes(m.type)&&!morta(m)).sort((a,b)=>a.week-b.week)[0];
+      const voci=[pro&&cup&&{k:"nazionale",t:"Coppa Nazionale",s:sCup,f:()=>vai("nazionale")},eu&&{k:"europa",t:nomeE,s:sEu,f:()=>vai("europa")},em&&{k:"torneo",t:em.type||"Nazionale",s:sEm,f:()=>vai("torneo")},P("coppe340-storico")&&{k:"storico",t:"Storico",s:"Chi ha vinto, anno per anno",f:()=>vai("storico")}].filter(Boolean);if(voci.length%2)voci[voci.length-1].largo=1;
+      const sq=n&&(CLUBS.find(x=>x.id===n.opponentId)||CLUBS.find(x=>x.n===n.opponentName)),comp=n&&(n.type==="cup"?"Coppa Nazionale, "+basso(n.cupRoundName||turni[cup&&cup.round]||"turno"):nomeE+", "+(n.type==="euro_group"?"girone":basso(n.cupRoundName||KO_NOME659[n.euroPhase]||"eliminazione diretta")));
+      const an=trova2796(albero,x=>x.type===AnteprimaSezione)[0];
+      return <>{an?<><Decidi2796 cpm="anteprima" t={an.props.titolo} s={an.props.sotto}/><Righe2796 r={an.props.voci.map(x=>[x.t,x.q])}/><Porte2794 voci={[{k:"guida",largo:1,t:"Come funzionano",s:"Come ci si arriva, turno per turno",f:()=>vai("guida")}]}/></>
+          :n?<section data-cpm="prossima2796" data-w={n.week} style={{..._carta2795,display:"flex",alignItems:"center",gap:SP.md,padding:"16px"}}>{sq&&<TeamBadge team={sq} size={48}/>}<span style={{flex:"1 1 0",minWidth:0}}><span className="cpm-num" style={{display:"block",fontSize:FS.small,color:TINTE.sec,fontWeight:FW.bold}}>{n.week===w?"Questa settimana":"Settimana "+n.week+(n.week-w===1?", la prossima":", fra "+(n.week-w))}</span>
+            <span style={{display:"block",...fsTV(FS.h,FW.bold),lineHeight:1.15,marginTop:2,overflowWrap:"break-word"}}>{n.opponentName||"Avversario da sorteggiare"}</span><span style={{display:"block",fontSize:FS.body,color:TINTE.sec,lineHeight:1.4,marginTop:3}}>{(n.isHome!==false?"In casa":"Fuori casa")+". "+comp}</span></span></section>
+          :pro&&(cup||eu)?<Decidi2796 cpm="ferme" t={(cup&&cup.champion)||(eu&&eu.champion)?"Coppa in bacheca":"Niente coppe da giocare"} s={(cup&&cup.champion)||(eu&&eu.champion)?"Per questa stagione le tue coppe sono finite, e una l'hai alzata.":"Per questa stagione le coppe col club sono finite. Se ne riparla l'anno prossimo."}/>:null}
+        {voci.length>0&&<Porte2794 voci={voci}/>}{resto.map(id=>nudo(id))}</>;}
+    if(v==="guida")return trova2796(albero,x=>x.type===AnteprimaSezione).map((x,i)=><React.Fragment key={i}>{x}</React.Fragment>);
+    if(v==="nazionale")return <>{nudo("s24-coppa-nazionale-s-2")}{P("s24-capocannonieri-coppa-s")}</>;
+    const part=carta("partite",P("partite2796")||P("ko2796"));
+    if(v==="europa"){const gir=P("girone2796"),ko=eu&&eu.phase!=="group",mar=P("s24-capocannonieri-europa-s");return <><Decidi2796 cpm="europa" t={nomeE||"Europa"} s={sEu?sEu+".":""}/>{ko&&part?part:carta("girone",gir)}
+        <Porte2794 voci={[part&&{k:"partite",t:ko?"Girone e partite":"Le tue partite",largo:mar?0:1,s:"Risultati e prossime",f:()=>vai("partite")},mar&&{k:"marcatori",t:"Marcatori",s:"Chi segna di più in coppa",f:()=>vai("marcatori")}]}/></>;}
+    if(v==="partite")return <>{part}{eu&&eu.phase!=="group"&&carta("girone",P("girone2796"))}</>;
+    if(v==="marcatori")return nudo("s24-capocannonieri-europa-s");
+    if(v==="torneo")return nudo("s24-s");
+    return nudo("coppe340-storico");};
+  return(<div className="f2796" data-cpm="coppe2796" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:_sb(SP.sm)}}><GruppoCtx235.Provider value={true}>{pagina()}</GruppoCtx235.Provider></div>);}
 /* [7.686.0] LA REGOLA IN UN POSTO SOLO, e pura: «in questa gara si alza la Coppa delle Nazioni?».
    Stava scritta due volte in due modi diversi — qui la cerimonia («fine girone con 7+ punti») e piu'
    sopra l'assegnazione vera («solo vincendo la finale») — e nessuna delle due sapeva dell'altra.
@@ -92278,7 +92397,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const _epR2794=useRef(null);/* [giro 2794] l'episodio di spogliatoio lasciato in sospeso resta con lo stesso compagno e le stesse parole, non cambia nome ogni settimana */
   const _fil=_F2794(),_pz2794={};const _fermo2794=(k,n)=>{if(!_fil)return n;_pz2794[k]=n||null;return null;};const _casa=(t)=>tab===(_fil?t:"dashboard");
   const[dopo2794,setDopo2794]=useState({w:"",k:[]});const[racc2794,setRacc2794]=useState(null),visto2794=useRef(null);/* il racconto del salto: aperto a mano · fermata gia' gestita da una scelta */const[altre2794,setAltre2794]=useState(null);const[vista2810,setVista2810]=useState(null);/* [giro 2810 · PO-3037] dentro il Profilo del filo: null = «Storia e trofei», "attributi", o una delle pagine di VISTE2810 (src/17) */
-  useEffect(()=>{if(tab!=="profile")setVista2810(null);if(tab!=="club")setVista2795(null);},[tab]);
+  useEffect(()=>{if(tab!=="profile")setVista2810(null);if(tab!=="club")setVista2795(null);if(!["agente","ufficio","coppe"].includes(tab))setVista2796(null);},[tab]);
+  const[vista2796,setVista2796]=useState(null);/* [giro 2796 · PO-3024/3025] dentro Affari e Coppe del filo: null = la prima pagina, o una di VISTE2796 (src/17) */
+  const _vai2796=v=>{setVista2796(v);_scorri113(false);},_apri2796=(t,sub)=>{setVista2796(null);if(t==="agente")setSub2466a(sub);if(t==="ufficio")setSub2466u(sub);if(t===tab)_scorri113(false);else goTab(t);},_qui2796=()=>vista2796d(tab,tab==="ufficio"?_sub2466u:_sub2466a,vista2796);
   const[vista2795,setVista2795]=useState(null);/* [giro 2795 · PO-3022] dentro la scheda Club del filo: null = «Club», "rosa", o una delle pagine di VISTE2795 (src/17) */
   const _vai2795=v=>{setVista2795(v);if(tab!=="club")goTab("club");else _scorri113(false);};
   const _vai2810=v=>{setVista2810(v);if(tab!=="profile")goTab("profile");else _scorri113(false);};
@@ -93414,6 +93535,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
       if(_fil&&screen==="club"){const da=vista2795d(vista2795).da;if(da){_vai2795(da);return "handled";}}/* [giro 2795] indietro di un passo */
+      if(_fil&&["agente","ufficio","coppe"].includes(screen)){const da=VISTE2796[_qui2796()].da;if(da){_vai2796(da);return "handled";}goTab(_tabToContainer(screen));return "handled";}/* [giro 2796] indietro di un passo */
       if(_fil){const c=_tabToContainer(screen);if(["tu","squadra","affari"].includes(c)){goTab(c===screen?"dashboard":c);return "handled";}}
       if(_fil&&screen==="profile"){const da=vista2810d(vista2810).da;if(da)_vai2810(da);else goTab("tu");return "handled";}/* [giro 2810] indietro di un passo, non fino in cima */
       if(["stagione","standings","calendar","coppe","club","carriera","profile","nazionale","agente","ufficio"].includes(screen)){goTab("dashboard");return "handled";}
@@ -101196,29 +101318,31 @@ const getThisWeekMatchday=()=>{
       onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
   const _ingr2794=()=><button type="button" onClick={()=>setShowSettings(true)} aria-label="Opzioni" className="cpm-press cpm-focus" style={{width:48,height:48,flexShrink:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",padding:0}}><Ico2797 k="opzioni" d={24}/></button>;
-  const _sopra2794=()=>{const c=player.club||{},_t={standings:"Classifica",calendar:"Calendario",coppe:"Coppe",club:"Club",profile:"Profilo",nazionale:"Nazionale",agente:player.hasAgent?{contr:"Contratto",merc:"Offerte",proc:"Procuratore"}[_sub2466a]:"Agente",ufficio:{conto:"Conto",staff:"Staff privato",prop:"Proprietà"}[_sub2466u]}[tab];
+  const _sopra2794=()=>{const c=player.club||{},_t={standings:"Classifica",calendar:"Calendario",coppe:"Coppe",club:"Club",profile:"Profilo",nazionale:"Nazionale",agente:1,ufficio:1}[tab];
     const fig=figAperta23&&<div data-cpm="figurina-completa" onClick={()=>setFigAperta23(false)} style={{position:"fixed",inset:0,zIndex:9000,background:"rgba(2,6,23,0.72)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:16}}>
       <Figurina tipo="giocatore" chiave={player.name} nome={player.name} ruolo={player.position||"Attaccante"} col={c.c} col2={c.c2} larg={Math.min(260,Math.round(window.innerWidth*0.64))}/><div style={{color:"#e2e8f0",fontSize:FS.caption,fontWeight:FW.semibold}}>Tocca per chiudere</div></div>;
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
-    return(<><style>{_CSS2794}</style>{fig}
+    return(<><style>{_CSS2794+":root{--f2797:"+fascia2797(c)+"}"}</style>{fig}
       {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
       {tab==="tu"&&<Testa2794 t="Tu" club={c} destra={_ingr2794()}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
       {tab==="affari"&&_affari2794()}
-      {_t&&(tab==="profile"?<Testa2794 t={vista2810d(vista2810).t} dietro={vista2810d(vista2810).da?{t:VISTE2810[vista2810d(vista2810).da].b,f:()=>_vai2810(vista2810d(vista2810).da)}:{t:nomi[su],f:()=>goTab(su)}}/>:tab==="club"&&player.club?(d=><Testa2794 t={d.t} dietro={d.da?{t:VISTE2795[d.da].b,f:()=>_vai2795(d.da)}:{t:nomi[su],f:()=>goTab(su)}}/>)(vista2795d(vista2795)):<Testa2794 t={_t} dietro={{t:nomi[su],f:()=>goTab(su)}}/>)}</>);};
-  const _affari2794=()=>{const k=player.contract||{},w=player.week||1,merc=(w>=1&&w<=5)||(w>=19&&w<=23),pro=(player.proStatus||"u18")==="pro",an=(k.expiresAtSeason||0)-(player.season||1),va=x=>{setSub2466a(x);goTab("agente");};
+      {_t&&(tab==="profile"?<Testa2794 t={vista2810d(vista2810).t} dietro={vista2810d(vista2810).da?{t:VISTE2810[vista2810d(vista2810).da].b,f:()=>_vai2810(vista2810d(vista2810).da)}:{t:nomi[su],f:()=>goTab(su)}}/>:tab==="club"&&player.club?(d=><Testa2794 t={d.t} dietro={d.da?{t:VISTE2795[d.da].b,f:()=>_vai2795(d.da)}:{t:nomi[su],f:()=>goTab(su)}}/>)(vista2795d(vista2795)):["agente","ufficio","coppe"].includes(tab)?(d=><Testa2794 t={d.t} dietro={d.da?{t:VISTE2796[d.da].b,f:()=>_vai2796(d.da)}:{t:nomi[su],f:()=>goTab(su)}}/>)(VISTE2796[_qui2796()]):<Testa2794 t={_t} dietro={{t:nomi[su],f:()=>goTab(su)}}/>)}</>);};
+  const _affari2794=()=>{const k=player.contract||{},w=player.week||1,merc=mercatoApertoAg(player),pro=(player.proStatus||"u18")==="pro",an=(k.expiresAtSeason||0)-(player.season||1),va=x=>_apri2796("agente",x),off=_offAtt201(player),beni=((player.beni24||[]).length|0)+(player.academy24?1:0),chi=pro?STAFF24.filter(d=>staffLv24(player,d.k)).length:0;
+    const contratto={k:"contratto",t:"Contratto",oro:!!player.contractExpired||(pro&&k.wage>0&&an<=0),s:player.contractExpired?"Scaduto: sei svincolato":!pro?"Quello da professionista è da conquistare":player.loan?"Sei in prestito":k.wage?(an>0?"Ancora "+an+(an===1?" stagione":" stagioni"):"Scade a fine stagione"):"Nessun contratto da professionista",f:()=>va("contr")},
+      agente={k:"agente",t:"Procuratore",oro:!!(pro&&player.hasAgent&&!player.agentTask),s:!(player.hasAgent&&player.agent)?"Non ne hai uno":pro&&!player.agentTask?"Aspetta il compito della settimana":player.agent.name,f:()=>va("proc")};
+    /* in Primavera quello che non esiste ancora non ha una porta: una riga dice quando arriva */
+    if(!pro)return(<><Testa2794 t="Affari" club={player.club||{}} destra={_ingr2794()}/><Porte2794 alte voci={[contratto,agente]}/><section data-cpm="chiuso2796" style={{..._carta2795,fontSize:FS.body,lineHeight:1.45,color:TINTE.sec}}><b style={{color:TINTE.testo}}>Il resto si apre col primo contratto da professionista:</b> offerte dei club, conto in banca, staff privato e proprietà.</section></>);
     return(<><Testa2794 t="Affari" club={player.club||{}} destra={_ingr2794()}/>
-      <button type="button" data-porta="ufficio" onClick={()=>{setSub2466u("conto");goTab("ufficio");}} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.md)}}><span style={{fontSize:FS.small,color:TINTE.sec}}>Sul conto ›</span>
+      <button type="button" data-porta="ufficio" onClick={()=>_apri2796("ufficio","conto")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.md)}}><span style={{fontSize:FS.small,color:TINTE.sec}}>Sul conto ›</span>
         <span className="cpm-num" style={{...fsTV(FS.display,FW.black),lineHeight:1.05}}>{fmtEuro23(player.bankBalance||0)}</span>
         {k.wage>0&&!player.contractExpired&&<span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec}}>{"Entrano "+Math.round(k.wage).toString().replace(/\B(?=(\d{3})+$)/g,".")+" € di stipendio a settimana"}</span>}</button>
-      <Porte2794 alte voci={[
-        {k:"contratto",t:"Contratto",oro:!!player.contractExpired||(k.wage>0&&an<=0),s:player.contractExpired?"Scaduto: sei svincolato":k.wage?(an>0?"Ancora "+an+(an===1?" stagione":" stagioni"):"Scade a fine stagione"):"Nessun contratto da professionista",f:()=>va("contr")},
-        {k:"offerte",t:"Offerte",oro:!!(player.offerta201||(merc&&pro&&player.hasAgent&&!player.windowOfferUsed)),s:player.offerta201?"Un club aspetta la tua risposta":!pro?"Arrivano da professionista":merc?"Mercato aperto":"Mercato chiuso: riapre alla settimana "+(w<19?19:1),f:()=>va("merc")},
-        {k:"agente",t:"Procuratore",oro:!!(player.hasAgent&&!player.agentTask),s:!(player.hasAgent&&player.agent)?"Non ne hai uno":!player.agentTask?"Aspetta il compito della settimana":player.agent.name,f:()=>va("proc")},
-        {k:"staff",t:"Staff privato",s:"Chi lavora per te",f:()=>{setSub2466u("staff");goTab("ufficio");}},
-        {k:"proprieta",t:"Proprietà",largo:1,s:"Investimenti, acquisti, casa",f:()=>{setSub2466u("prop");goTab("ufficio");}}]}/></>);};
+      <Porte2794 alte voci={[contratto,
+        {k:"offerte",t:"Offerte",oro:!!(off||(merc&&player.hasAgent&&!player.windowOfferUsed&&!player.loan)),s:off?"Un club aspetta la tua risposta":player.loan?"Ferme finché sei in prestito":merc?"Mercato aperto":"Mercato chiuso: riapre "+(w<19?"alla settimana 19":"a inizio stagione"),f:()=>va("merc")},agente,
+        {k:"staff",t:"Staff privato",s:chi?(chi===1?"Una persona":chi+" persone")+", "+_eur49(staffCostTot24(player))+" a settimana":"Nessuno lavora per te",f:()=>_apri2796("ufficio","staff")},
+        {k:"proprieta",t:"Proprietà",largo:1,s:beni?(beni===1?"Una cosa tua":beni+" cose tue")+", e cosa puoi comprare":"Casa, auto, accademia: niente di tuo ancora",f:()=>_apri2796("ufficio","prop")}]}/></>);};
   /* Adesso: prima la corsa e il suo racconto, poi UN momento da decidere, poi la settimana */
   const _adesso2794=(voci)=>{const sw=(player.season||1)+"|"+(player.week||1),dopo=dopo2794.w===sw?dopo2794.k:[],corsa=salta163&&(salta163.fase==="corsa"||salta163.fase==="conferma");
     const salto=(corsa||saltaFine163)?_pz2794.corsa:null;if(corsa&&salto)return salta163.fase==="conferma"?<section data-cpm="conferma2794" style={{background:TINTE.sup,border:"1px solid "+TINTE.oro,borderRadius:RAD.lg,padding:"14px 14px 4px",marginBottom:_sb(SP.md)}}>{salto}</section>:salto;
@@ -103823,7 +103947,7 @@ const getThisWeekMatchday=()=>{
           di aprire un secondo posto in cui farla. */}
       {/* [7.999.49 parte A] la proposta del procuratore sta in Home solo la settimana in cui arriva (e la successiva); poi passa
           nella linguetta del procuratore, invece di restare uguale in Home per mesi. Rosso __CPM_NO_PROC49 = sempre in Home. */}
-      {player.hasAgent&&player.agent&&player.agentInit&&player.agentInit.open&&(()=>{const _fr49=(typeof window!=="undefined"&&window.__CPM_NO_PROC49)||(((player.season||1)-(player.agentInit.s||player.season||1))*38+((player.week||1)-(player.agentInit.w||player.week||1)))<=1;return _fr49?tab==="dashboard":tab==="agente";})()&&(()=>{
+      {player.hasAgent&&player.agent&&player.agentInit&&player.agentInit.open&&(()=>{const _fr49=(typeof window!=="undefined"&&window.__CPM_NO_PROC49)||(((player.season||1)-(player.agentInit.s||player.season||1))*38+((player.week||1)-(player.agentInit.w||player.week||1)))<=1;return _fr49?tab==="dashboard":tab==="agente"&&(!_fil||_qui2796()==="proc")/* [giro 2796] la proposta sta nella pagina del procuratore, non ripetuta in Contratto e Offerte */;})()&&(()=>{
         const _nm378=(player.agent&&player.agent.name)||agentNameFor(player);
         const _tx378=agentInitLine(player.agentInit.k,player.agentInit.why);
         if(!_tx378)return null;
@@ -106967,7 +107091,7 @@ const getThisWeekMatchday=()=>{
                     <div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.brandText}}>{_eur49(valRaw*1e6)}</div>
                   </div>);
         var _assegna198=function(t){setPlayer(function(p){return{...p,agentTask:t.k};});notify("🤵 Compito assegnato: "+t.l,TH.primary);};
-        return(
+        const _alb2796=(
           <div style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:8}}>
             {_uff13&&!(_g260()&&_g235())/* [giro 260 · decisione PO 17/11 C] titolo solo nella testata del 235; rosso __CPM_NO_G260 */&&<TitoloV2 cpm={tab==="ufficio"?"ufficio-v2":"agente-v2"} occhiello={tab==="ufficio"?"Patrimonio e staff":"Mercato e contratto"} titolo={tab==="ufficio"?"Ufficio":"Agente"}
 />}{/* [PO-302 tappa 2 · V2Agente/V2Ufficio] */}
@@ -107188,7 +107312,7 @@ const getThisWeekMatchday=()=>{
                 </Card>}
                 {_g1260()?<Stato1260 compatto tipo="bloccato" icona="🏢" titolo="L'ufficio completo è ancora chiuso" testo="Patrimonio, staff privato e investimenti." requisito="Si apre col primo contratto da professionista"/>:<div style={{fontSize:FS.caption,color:TH.faint,textAlign:"center",lineHeight:1.4,padding:"2px 8px"}}>L'ufficio completo (patrimonio, staff privato, investimenti) si apre col primo contratto da professionista.</div>}
               </div>);})():(_g1260()?<Stato1260 tipo="bloccato" icona="🏢" titolo="L'ufficio si apre da professionista" testo="Qui gestirai patrimonio, staff privato e investimenti." requisito="Firma il primo contratto da professionista"/>:<Card style={{padding:"20px",textAlign:"center",fontSize:FS.small,color:TH.muted}}>L'ufficio si apre col primo contratto da professionista: qui gestirai patrimonio, staff privato e investimenti.</Card>)):null):!player.hasAgent?(
-              <Card style={{padding:"20px",textAlign:"center"}}>
+              <Card key="nessuno2796" style={{padding:"20px",textAlign:"center"}}>
                 <div style={{marginBottom:8,display:"flex",justifyContent:"center",opacity:0.9}}><Figurina tipo="procuratore" chiave="procuratore-libero" larg={40}/></div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text,marginBottom:6}}>Nessun procuratore</div>
                 <div style={{fontSize:FS.small,color:TH.muted,marginBottom:12,lineHeight:1.7}}>Un procuratore apre porte, negozia contratti migliori (+15%) e gestisce la tua immagine. <b style={{color:TH.text}}>Costa il 10% del tuo stipendio (8% con agenzia boutique).</b></div>
@@ -107235,14 +107359,14 @@ const getThisWeekMatchday=()=>{
                     </div>
                     <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«{speechLine}»</div>
                     {_adv379.temi.length>0&&(
-                      <div className="cpm-leggi289" style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«Guarda, {_TEMA[_tema49]||"c'è qualcosa di cui parlare"}.{_tkD49?" Assegnami «"+_tkD49.l+"» questa settimana.":""}»{_g2467&&_g198()&&_tkD49&&!currentTask&&!(!(typeof window!=="undefined"&&window.__CPM_NO_G2525A))&&<span style={{display:"block",fontSize:FS.caption,color:TH.muted,marginTop:2}}>↑ Lo scegli in «Da fare ora», in cima alla scheda.</span>}</div>)}
+                      <div key="temi2796" className="cpm-leggi289" style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«Guarda, {_TEMA[_tema49]||"c'è qualcosa di cui parlare"}.{_tkD49?" Assegnami «"+_tkD49.l+"» questa settimana.":""}»{_g2467&&_g198()&&_tkD49&&!currentTask&&!(!(typeof window!=="undefined"&&window.__CPM_NO_G2525A))&&<span style={{display:"block",fontSize:FS.caption,color:TH.muted,marginTop:2}}>↑ Lo scegli in «Da fare ora», in cima alla scheda.</span>}</div>)}
                     {_tkD49&&(currentTask===_tkD49.k
                       ?<div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700,marginBottom:7}}>✓ «{_tkD49.l}» è il compito di questa settimana</div>
                       :!currentTask&&!(_g2467&&_g198())&&<Btn v="ghost" style={{padding:"8px 10px",fontSize:FS.caption,marginBottom:7}} onClick={()=>{setPlayer(p=>({...p,agentTask:_tkD49.k}));notify("🤵 Compito assegnato: "+_tkD49.l,TH.primary);}}>{_tkD49.e} Assegna «{_tkD49.l}»</Btn>)}
-                    {_adv379.verso&&<div style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,fontWeight:700}}>«{_VERSO[_adv379.verso]}»</div>}
-                    {_rot379&&<div style={{marginTop:9,padding:"9px 10px",borderRadius:RAD.sm,background:"rgba(239,68,68,0.10)",fontSize:FS.caption,color:TH.text,lineHeight:1.6}}>«{_rot379.txt}»</div>}
+                    {_adv379.verso&&<div key="verso2796" style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,fontWeight:700}}>«{_VERSO[_adv379.verso]}»</div>}
+                    {_rot379&&<div key="rotto2796" style={{marginTop:9,padding:"9px 10px",borderRadius:RAD.sm,background:"rgba(239,68,68,0.10)",fontSize:FS.caption,color:TH.text,lineHeight:1.6}}>«{_rot379.txt}»</div>}
                     {/* [7.40.0 §9.7] IL PIANO DEL PROCURATORE — [7.999.49 parte A] la barra misura dal punto di partenza, non dallo zero */}
-                    <div style={{marginTop:9,padding:"8px 10px",borderRadius:RAD.xs,background:TH.surface2,border:`1px solid ${TH.divider}`}}>
+                    <div key="piano2796" style={{marginTop:9,padding:"8px 10px",borderRadius:RAD.xs,background:TH.surface2,border:`1px solid ${TH.divider}`}}>
                       <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:3}}>🤵 Obiettivo della stagione {player.season||1}</div>
                       <div style={{fontSize:FS.caption,color:TH.text,marginBottom:4,lineHeight:1.4}}>{ap.hold?`«Difendiamo la valutazione: chiudere la stagione a ${_eur49(ap.target*1e6)}.»`:`«Ti porto da ${_eur49(ap.base*1e6)} a ${_eur49(ap.target*1e6)} entro fine stagione.»`}{done?" ✅":""}</div>
                       <div style={{height:5,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
@@ -107483,7 +107607,7 @@ const getThisWeekMatchday=()=>{
                   <Fisarmonica id="s24-finestra-di-mercato-sett" titolo={<>🌊 Finestra di Mercato — {week>=19?"Inverno":"Estate"} · Sett. {week}</>} aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px",background:TH.bgGreen,border:"1px solid #6ee7b7"}}>
                     {/* Transfer listed toggle */}{/* [giro 2470, indicazione del coordinatore 25/12] senza club la lista trasferimenti non ha senso: torna quando firmi */}
                     {(player.contractExpired&&!(typeof window!=='undefined'&&window.__CPM_NO_G2470))?null:player.transferListed?(
-                      <div style={{padding:"9px 11px",borderRadius:RAD.sm,background:TH.bgRed,border:"1px solid #fca5a5",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
+                      <div key="lista2796" style={{padding:"9px 11px",borderRadius:RAD.sm,background:TH.bgRed,border:"1px solid #fca5a5",display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
                         <div>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txRed}}>{t1665("📋 Sei in lista trasferimenti","📋 Sei in lista transfer")}</div>
                           <div style={{fontSize:FS.caption,color:TH.txRed,marginTop:1}}>Il mercato si muove — aspetta le offerte.</div>
@@ -107493,7 +107617,7 @@ const getThisWeekMatchday=()=>{
                         </button>
                       </div>
                     ):(
-                      <button onClick={function(){setPlayer(function(p){return{...p,transferListed:true,coachTrust:clamp((p.coachTrust||60)-8,0,100)};});notify(t1665("📋 In lista trasferimenti. −8 fiducia mister.","📋 In lista transfer. −8 fiducia mister."),TH.warning);}} style={{width:"100%",padding:"9px 12px",borderRadius:RAD.sm,border:"1px solid #6ee7b7",background:TH.bgGreen,display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",fontFamily:"inherit",marginBottom:8}}>
+                      <button key="lista2796" onClick={function(){setPlayer(function(p){return{...p,transferListed:true,coachTrust:clamp((p.coachTrust||60)-8,0,100)};});notify(t1665("📋 In lista trasferimenti. −8 fiducia mister.","📋 In lista transfer. −8 fiducia mister."),TH.warning);}} style={{width:"100%",padding:"9px 12px",borderRadius:RAD.sm,border:"1px solid #6ee7b7",background:TH.bgGreen,display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",fontFamily:"inherit",marginBottom:8}}>
                         <div style={{textAlign:"left"}}>
                           <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>{t1665("📋 Mettiti in lista trasferimenti","📋 Mettiti in lista transfer")}</div>
                           <div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>Più visibilità — ma il mister lo saprà</div>
@@ -107534,7 +107658,7 @@ const getThisWeekMatchday=()=>{
                       if(_sgC57)_rumors.unshift({club:_sgC57,int:"🔥 Trattativa in corso",col:TH.danger});
                       if(!_rumors.length)return null;
                       return(
-                        <div style={{marginTop:10,paddingTop:10,borderTop:"1px solid #a7f3d0"}}>
+                        <div key="voci2796" style={{marginTop:10,paddingTop:10,borderTop:"1px solid #a7f3d0"}}>
                           <div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700,textTransform:"uppercase",letterSpacing:1.2,marginBottom:6}}>Voci di Mercato</div>
                           {_rumors.map(function(r,i){return(
                             <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<_rumors.length-1?"1px solid #d1fae5":"none"}}>
@@ -107728,6 +107852,7 @@ const getThisWeekMatchday=()=>{
             )}
           </div>
         );
+        return _fil?<Affari2796 vista={_qui2796()} albero={_alb2796} player={player} vai={_vai2796} apri={_apri2796} dati={{week,txOpen,wage,seasonLeft,expiresS,scaduto:isExpired49,sottopagato:isUnderpaid,tetto:isOverpaid49?_cap49:0,compito:taskDef,agentName,discorso:speechLine,proposta:!!(player.agentInit&&player.agentInit.open),cerca:_cercaOfferta,assegna:()=>_assegna198(TASKS[1]),tratta:openNegoModal,offerta:_offAtt201(player)?player.offerta201:null,rispondi:o=>{setPlayer(p=>({...p,offerta201:null}));setTransferOffer(o);},presenze:_ln1967?_pres1963(player,_ln1967):0,minOpz:OPZ_MIN_1965}}/>:_alb2796;/* [giro 2796] */
       })()}
 
       {/* Sprint 135 — TAB NAZIONALE */}
@@ -108142,7 +108267,7 @@ const getThisWeekMatchday=()=>{
         const getAbbr=id=>{const c=CLUBS.find(c=>c.id===id||c.n===id);return c?.a||String(id||"?").slice(0,3).toUpperCase();};
         const _bar=(won)=><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:won?TH.winFg:TH.lossFg,background:won?TH.winBg:TH.lossBg,padding:"1px 6px",borderRadius:RAD.pill,minWidth:16,textAlign:"center",display:"inline-block"}}>{won?"V":"X"}</span>;
         const _cupEx=(cup&&cup.club&&player.club&&cup.club!==player.club.id)?((CLUBS.find(c=>c.id===cup.club)||{}).n||null):null;/* [7.293.0] cammino di una maglia lasciata */
-        return(
+        const _alb2796=(
           <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
             {/* COPPA NAZIONALE */}
             {_isPro&&cup&&(
@@ -108281,7 +108406,7 @@ const getThisWeekMatchday=()=>{
                     )}
                     {/* Classifica girone completa */}
                     {groupOpps.length>0&&(
-                      <div>
+                      <div key="girone2796">
                         <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:700,marginBottom:6}}>Classifica Girone</div>
                         <div style={{borderRadius:RAD.sm,overflow:"hidden",border:"1px solid "+TH.cardBorder}}>
                           <div style={{display:"grid",gridTemplateColumns:"18px 1fr 26px 54px 28px",gap:"0 3px",padding:"4px 8px",background:TH.bg}}>
@@ -108309,7 +108434,7 @@ const getThisWeekMatchday=()=>{
                     )}
                     {/* Calendario completo */}
                     {euroCal.length>0&&(
-                      <div>
+                      <div key="partite2796">
                         <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:700,marginBottom:6}}>Calendario</div>
                         <div style={{display:"flex",flexDirection:"column",gap:2}}>
                           {euroCal.map((m,i)=>{
@@ -108362,7 +108487,7 @@ const getThisWeekMatchday=()=>{
                     )}
                     {/* KO results (se non nel calendario) */}
                     {koR.length>0&&euroCal.filter(m=>m.type==="euro").length===0&&(
-                      <div>
+                      <div key="ko2796">
                         <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:700,marginBottom:6}}>Fase KO</div>
                         {koR.map((r,i)=>(
                           <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"5px 0",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
@@ -108489,6 +108614,7 @@ const getThisWeekMatchday=()=>{
                 via2549(2553)?{e:"🌍",t:"Tornei con la Nazionale",q:"In estate",d:TORNEI2553}:{e:"🌍",t:"Tornei con la Nazionale",q:"Da sett. 20",d:!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"Coppa delle Nazioni nelle stagioni pari, Europeo ogni 4, Mondiale ogni 8: da sett. 20, con presenze in Nazionale.":"Coppa delle Nazioni nelle stagioni pari, Europeo ogni 4 stagioni, Mondiale ogni 8: si giocano dalla settimana 20 e servono presenze in Nazionale."}]}/>}
           </div>
         );
+        return _fil?<Coppe2796 vista={_qui2796()} albero={_alb2796} player={player} vai={_vai2796} morta={m=>_isStaleMd(player,m)} turni={ROUNDS} ex={_cupEx}/>:_alb2796;/* [giro 2796] */
       })()}
 
       {/* BOTTOM NAV */}
