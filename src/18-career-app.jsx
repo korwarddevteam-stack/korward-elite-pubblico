@@ -745,6 +745,10 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const L=LOCALE[lang]||LOCALE.IT;
   const _dk=window.innerWidth>=640; // desktop = keyboard hints visible
   const[player,setPlayer]=useState(init);
+  /* [giro 2564 · PO-2791] il prestigio dei club di QUESTA carriera, prima di ogni lettura (caricamento, cambio di stagione); uscendo si torna all'albo */
+  React.useMemo(()=>applicaForza2564(player&&player.forza2564),[player&&player.forza2564]);
+  React.useMemo(()=>ricordaEvo2567(player),[player&&player.clubEvo,player&&player.club,player&&player.proStatus]);/* [giro 2567 · PO-2794] lo stadio ampliato del suo club */
+  useEffect(()=>()=>{applicaForza2564(null);ricordaEvo2567(null);},[]);
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
@@ -4483,7 +4487,7 @@ const getThisWeekMatchday=()=>{
     if((p.proStatus||"u18")!=="pro"||!p.club)return null;
     const cid=p.club.id||p.club.n;
     const evo=(p.clubEvo&&p.clubEvo.clubId===cid)?p.clubEvo:null;
-    const shift=(p.clubPrestigeShifts||{})[cid]||0;
+    const shift=spostamento2564(p,cid);/* [giro 2564] parte consolidata compresa */
     const sd=ordinaClassifica259(p.standings||[],(a,b)=>((b.pts||0)-(a.pts||0))||(((b.gf||0)-(b.ga||0))-((a.gf||0)-(a.ga||0))));
     const pos=(sd.length&&confronto530(p,sd))?sd.findIndex(t=>t.id===cid||(t.n||t.name)===p.club.n)+1:0;/* [giro 530 · PO-741] prima dell'8ª giornata il progetto non si confronta col posto */
     const N=sd.length||18;const wk=p.week||1;const lg=p.club.lg||"";
@@ -4503,6 +4507,12 @@ const getThisWeekMatchday=()=>{
       "Conti in rosso e classifica che brucia: il club deve vendere i pezzi pregiati e il mister vive alla giornata. Restare e riportarla su vale doppio.",
       "Si naviga a vista: stipendi pagati in ritardo, mercato bloccato, spogliatoio che si guarda le spalle.",
       "La società ha smesso di programmare e cerca solo di arrivare a giugno. Chi resta lo fa per orgoglio."]),"bad");
+    /* [giro 2566] il club ha appena passato una tappa della crescita: per due stagioni è questa la notizia */
+    const _sc2566=p.scalata2564,_cr2566=crescita2566(p);
+    if(_cr2566&&_sc2566.sTappa&&(p.season||1)-_sc2566.sTappa<=1)return R("scalata","🧗","La scalata",V("scalata",[
+      `Da ${_cr2566.da} a ${_cr2566.ora} di prestigio con te in squadra: in sede hanno smesso di chiedersi se durerà e hanno cominciato a costruirci sopra.`,
+      "Gli stessi avversari che venivano qui a fare tre punti adesso studiano la partita da una settimana prima. È cambiato il peso della maglia.",
+      "Più tifosi, più incassi, giocatori che prima non rispondevano al telefono. Il club cresce, e tutti sanno da dove è partita la storia."]),"good");
     if(shift<=-8||(evo&&(evo.seasonsLow||0)===1))return R("ricostruzione","🧱","Ricostruzione",V("ricostruzione",[
       "Anno zero tecnico: si riparte dalle fondamenta. Spazio a chi si fa trovare pronto — le gerarchie sono tutte da scrivere.",
       "Rosa svuotata e ricostruita coi giovani: il club chiede pazienza e in cambio offre spazio a chi se lo prende.",
@@ -7589,7 +7599,7 @@ const getThisWeekMatchday=()=>{
       }
     }
     // S11.2: club crisis alert (once at week 1 per season)
-    if((player.week||1)===1){const cid=player.club?.id||player.club?.n;const cShift=(player.clubPrestigeShifts||{})[cid||""]||0;if(cid&&cShift<=-10)setTimeout(()=>notify(`⚠️ ${player.club?.n||"Il tuo club"} è in crisi! Presidenza instabile.`,"#ef4444"),1500);}
+    if((player.week||1)===1){const cid=player.club?.id||player.club?.n;const cShift=spostamento2564(player,cid||"");if(cid&&cShift<=-10)setTimeout(()=>notify(`⚠️ ${player.club?.n||"Il tuo club"} è in crisi! Presidenza instabile.`,"#ef4444"),1500);}
     // S41: cup auto-sim notifications are fired inside the auto-sim block (via setTimeout)
     // ── National team call-up check (BUG4 fix: skip busy weeks to avoid modal/screen conflicts) ──
     /* [7.544.0 collaudo PO «ci ha messo troppo per la prima convocazione» — MISURATO: il controllo
@@ -7846,7 +7856,8 @@ const getThisWeekMatchday=()=>{
       // S10.1: compute prestige shifts based on final standings
       const sortedForShifts=ordinaClassifica259(p.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);
       const nT=sortedForShifts.length;
-      const prevShifts=p.clubPrestigeShifts||{};
+      const _g2564=!_no2564();
+      const prevShifts=_g2564?(()=>{const o={...(p.clubPrestigeShifts||{})};Object.keys(p.forza2564||{}).forEach(id=>{o[id]=spostamento2564(p,id);});return o;})():(p.clubPrestigeShifts||{});/* [giro 2564] spostamenti TOTALI rispetto all'albo: la parte consolidata rientra nel conto e si separa in fondo (consolida2564) */
       const updatedShifts={...prevShifts};
       // [7.6.0 FASE 2] EVOLUZIONE PRESTIGIO PLURIENNALE (direttiva PO «l'Atalanta, il Como, il Leicester»): non più
       //   un delta fisso ±15, ma MOMENTUM con MEAN-REVERSION morbida → i risultati sostenuti NEL TEMPO compongono
@@ -7862,7 +7873,7 @@ const getThisWeekMatchday=()=>{
          node: neopromossa p45 stabile 10ª → 54 in 10 stagioni (prima: inchiodata a 43) · in crescita → 65 ·
          big p88 in crisi → 73 · dominio invariato · big che vince la B → +5 moderato. */
       const _lgTop34=!LEAGUE_PAIRS.some(([u,l])=>l===p.club?.lg);/* lega del pool = lega del giocatore */
-      const _effP34={};sortedForShifts.forEach(t=>{const ck=t.id||t.n;const c=CLUBS.find(x=>x.id===ck);_effP34[ck]=((c&&c.p)||60)+(prevShifts[ck]||0);});
+      const _effP34={};sortedForShifts.forEach(t=>{const ck=t.id||t.n;const c=CLUBS.find(x=>x.id===ck);_effP34[ck]=(_g2564?prestigioAlbo2564(ck,c&&c.p):((c&&c.p)||60))+(prevShifts[ck]||0);});
       const _epRank34={};Object.keys(_effP34).sort((a,b)=>_effP34[b]-_effP34[a]).forEach((ck,i)=>{_epRank34[ck]=i;});
       /* [7.35.3 collaudo PO «il prestigio è corretto dopo 5/6 stagioni in A con DUE qualificazioni in
          Conference?»] le CAMPAGNE EUROPEE del club del giocatore ora pesano ESPLICITAMENTE sulla reputazione
@@ -7895,7 +7906,11 @@ const getThisWeekMatchday=()=>{
         const _eu=_tr.filter(t=>t&&t.type==="euro"&&t.club===_cn).length;
         const _cp=_tr.filter(t=>t&&t.type==="cup"&&t.club===_cn).length;
         const _lg=(p.leagueArchive||[]).filter(a=>a&&a.champion===_cn).length;
+        if(_g2564){/* [giro 2564] anche le stagioni fra le prime otto della massima divisione alzano il tetto, non solo i trofei; mai oltre 97 effettivi */
+          const _alt=(p.leagueArchive||[]).filter(a=>a&&a.playerClubId===_pcId35&&a.playerPos>=1&&a.playerPos<=8&&!LEAGUE_PAIRS.some(([u,l])=>l===a.league)).length;
+          return Math.max(0,Math.min(97-prestigioAlbo2564(_pcId35,p.club?.p),24+Math.min(33,_eu*7+_lg*3+_cp+_alt*2)));}
         return 24+Math.min(26,_eu*7+_lg*3+_cp);}catch(_e){return 24;}})();
+      const _stelle2564=stagioniClub2384(p)+1;/* stagioni giocate in questo club, compresa quella che si chiude */
       const _prom310=(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G310C)return false;const _pr=p.promo310;
         if(!_pr||_pr.id!==_pcId35||!_pairPre||_myLgPre!==_pairPre[0])return false;/* solo nella divisione superiore della coppia */
         if(!!_playerNextLgPre&&_playerNextLgPre===_pairPre[1])return false;/* retrocessa: la regola di prima */
@@ -7913,14 +7928,18 @@ const getThisWeekMatchday=()=>{
         if(_lgTop34&&_ep<48)base+=1.2;else if(!_lgTop34&&_ep>62)base-=Math.min(2.4,(_ep-62)*0.09);// àncora di categoria
         if(ck===_pcId35&&_euB35>0)base+=_euB35;// [7.35.3] la notte europea resta addosso al club
         if(ck===_pcId35&&_cupB164>0)base+=_cupB164;// [7.165.0] finale di Coppa Nazionale raggiunta/vinta
-        let next=cur*0.92+base;// momentum: consolida la tendenza, poi mean-reversion verso 0 (8%/stagione)
+        /* [giro 2564] la stella che resta: il suo club cresce di più (spintaStella2564) e perde meno di quanto ha costruito (4% e non 8%) */
+        const _spinta2564=(_g2564&&ck===_pcId35&&(p.proStatus||"u18")==="pro")?spintaStella2564({ovr:p.ovr,forza:_ep,gol:p.goals,assist:p.assists,presenze:p.matches,stagioni:_stelle2564,resta:!!nextClub84&&(nextClub84.id||nextClub84.n)===_pcId35,retrocesso:!!_playerNextLgPre&&!!_pairPre&&_playerNextLgPre===_pairPre[1],sottoAttese:frac>_ef+0.12}):0;
+        base+=_spinta2564;
+        if(_g2564&&ck!==_pcId35&&base>0&&_ep>88)base*=clamp((PRESTIGIO_MAX_2564-_ep)/11,0,1);/* [giro 2564] misurato su 15 stagioni: cinque grandi dello stesso campionato finivano tutte a 99; più sono in alto più salgono piano, così restano diverse */
+        let next=cur*(_spinta2564>=1&&cur>0?0.96:0.92)+base;// momentum: consolida la tendenza, poi mean-reversion verso 0 (8%/stagione)
         /* [giro 310 · decisione PO 21/11 «meno yo-yo», rosso __CPM_NO_G310C] LA NEOPROMOSSA CHE SI SALVA TIENE IL SUO SCALINO. Misurato al
            giro 309: dopo il salto d'ufficio a 56 effettivi (qui sotto, 7.200.0) la deriva di fine stagione riportava giu' il club anche
            quando si salvava, e 7 promosse su 11 tornavano in Lega B entro due anni. Ora, nelle prime due stagioni dopo la promozione,
            se il club del giocatore resta nella divisione superiore lo spostamento non scende (niente deriva negativa ne' decadimento):
            sale se merita, resta dov'e' se no. Retrocessa, la regola di prima. La stagione della promozione sta in promo310. */
         if(ck===_pcId35&&_prom310&&next<cur)next=cur;
-        updatedShifts[ck]=clamp(Math.round(next*10)/10,-24,ck===_pcId35?_capB199:24);/* [7.199.0] tetto allargato dall'albo d'oro (solo il club del giocatore: degli altri non conosciamo i trofei) */
+        updatedShifts[ck]=clamp(Math.round(next*10)/10,-24,ck===_pcId35?_capB199:_g2564?Math.max(0,Math.min(24,PRESTIGIO_MAX_2564-prestigioAlbo2564(ck,60)))/* [giro 2564] nessun club oltre 99: in partita e in classifica 99 era già il massimo, il resto era una scorta invisibile */:24);/* [7.199.0] tetto allargato dall'albo d'oro (solo il club del giocatore: degli altri non conosciamo i trofei) */
       });
       // S10.2: detect relegation/promotion using Sprint 84 pre-computed values
       const playerClubRelegated=!!_playerNextLgPre&&!!_pairPre&&_playerNextLgPre===_pairPre[1];
@@ -7936,7 +7955,7 @@ const getThisWeekMatchday=()=>{
          +12 in un colpo e mai verso il basso. L'àncora di categoria 7.34.0 continua poi il lavoro lento. */
       if(playerClubPromoted&&_pcId35){
         const _cur200=updatedShifts[_pcId35]||0;
-        const _baseP200=((CLUBS.find(c=>(c.id||c.n)===_pcId35)||{}).p)||(p.club?.p||60);
+        const _baseP200=_g2564?prestigioAlbo2564(_pcId35,p.club?.p):((CLUBS.find(c=>(c.id||c.n)===_pcId35)||{}).p)||(p.club?.p||60);
         const _need200=Math.min(12,Math.max(0,56-(_baseP200+_cur200)));
         if(_need200>0)updatedShifts[_pcId35]=clamp(Math.round((_cur200+_need200)*10)/10,-24,_capB199);
       }
@@ -7954,19 +7973,26 @@ const getThisWeekMatchday=()=>{
       const _lowSeason=playerClubRelegated||_placeFrac>=0.80;// retrocesso o bottom 20%
       const _seasTop=_highSeason?(_prevEvo.seasonsTop||0)+1:0;
       const _seasLow=_lowSeason?(_prevEvo.seasonsLow||0)+1:0;
-      let _fanbase=clamp((_prevEvo.fanbase||0)+(_highSeason?(2+Math.min(_seasTop,4)):_lowSeason?-(2+Math.min(_seasLow,3)):-0.5),0,30);// cresce coi successi SOSTENUTI, cala col declino, deriva lieve al ribasso
+      /* [giro 2565 · PO-2792] LA SALVEZZA CONQUISTATA E L'EUROPA CONTANO. Il tifo saliva solo fra le prime quattro o cinque e la cassa viveva del solo
+         sponsor: una neopromossa salva per quattro anni di fila perdeva tifosi, e una coppa europea non portava un euro. Ora una stagione sopra le
+         attese in prima divisione fa crescere il tifo, l'Europa porta incassi e quattro stagioni così valgono come tre al vertice per ampliare lo stadio. */
+      const _forzaIx2565=_epRank34[_evoClubId]||0;
+      const _cresce2565=_g2564&&(p.proStatus||"u18")==="pro"&&!_highSeason&&!_lowSeason&&_lgTop34&&_pIdxEvo>=0&&_forzaIx2565-_pIdxEvo>=2;
+      const _serieCr2565=(_highSeason||_cresce2565)&&_g2564?(_prevEvo.cresce2565||0)+1:0;
+      const _incassi2565=(_g2564&&p.euro&&p.euro.competition&&!_loanReturnClub)?({UCL:14,UEL:7,UECL:4}[p.euro.competition]||4)*1e6+(p.euro.champion?({UCL:12,UEL:6,UECL:3}[p.euro.competition]||3)*1e6:0):0;
+      let _fanbase=clamp((_prevEvo.fanbase||0)+(_highSeason?(2+Math.min(_seasTop,4)):_lowSeason?-(2+Math.min(_seasLow,3)):_cresce2565?1.5:-0.5),0,30);// cresce coi successi SOSTENUTI, cala col declino, deriva lieve al ribasso
       let _stadTier=_prevEvo.stadiumTier||0;
       let _budget=Math.round((_prevEvo.budget||0)*0.55);// [7.7.0 FASE 3] COSTI OPERATIVI: il club spende ~45% del tesoro/stagione (stipendi, gestione) → il budget converge (~1.2× ricavi annui), niente runaway; l'eccedenza finanzia gli ampliamenti
       // [7.131.0] SPONSOR DI MAGLIA: l'annuale del contratto sponsor versa nel budget del club + BONUS ai traguardi (promozione/top25%)
       const _spOld=(p.clubSponsor&&p.clubSponsor.clubId===_evoClubId)?p.clubSponsor:null;
-      _budget+=(_spOld?(_spOld.annual||0):0);
+      _budget+=(_spOld?(_spOld.annual||0):0)+_incassi2565;
       const _spBonus=(_spOld&&_highSeason)?Math.round((_spOld.annual||0)*0.4):0;_budget+=_spBonus;
       const _spBonusLog=_spBonus>0?`💰 Lo sponsor ${_spOld.name} premia la stagione: bonus di €${virgola1559((_spBonus/1000000).toFixed(1))}M nelle casse del club.`:null;
       const _expCost=[9000000,22000000][_stadTier]||1e12;// costo ampliamento 0→1, 1→2
-      if(_stadTier<2&&_seasTop>=3&&_fanbase>=(_stadTier===0?10:18)&&_budget>=_expCost){_budget-=_expCost;_stadTier++;}// AMPLIAMENTO: solo successo sostenuto + fanbase + budget
-      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0))?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
+      if(_stadTier<2&&(_seasTop>=3||_serieCr2565>=4)&&_fanbase>=(_stadTier===0?10:18)&&_budget>=_expCost){_budget-=_expCost;_stadTier++;}// AMPLIAMENTO: solo successo sostenuto + fanbase + budget
+      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0)&&(!_g2564||no2567()))/* [giro 2567] col numero vero dei posti, in consolida2564 */?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
       const newClubEvo=(_nextEvoClubId===_evoClubId)
-        ?{fanbase:+_fanbase.toFixed(1),stadiumTier:_stadTier,budget:Math.round(_budget),seasonsTop:_seasTop,seasonsLow:_seasLow,clubId:_evoClubId}
+        ?{fanbase:+_fanbase.toFixed(1),stadiumTier:_stadTier,budget:Math.round(_budget),seasonsTop:_seasTop,seasonsLow:_seasLow,clubId:_evoClubId,...(_g2564?{cresce2565:_serieCr2565}:{})}
         :{fanbase:0,stadiumTier:0,budget:0,seasonsTop:0,seasonsLow:0,clubId:_nextEvoClubId};// club cambiato → evoluzione fresca
       // S11.1: coach change (20% per season)
       let newCoach=p.coach||{name:"Mister "+pick(COACH_NAMES),style:"Bilanciato",trustMod:0};
@@ -7980,9 +8006,11 @@ const getThisWeekMatchday=()=>{
         const midClubs=sortedForShifts.filter((_,i)=>i>=4&&i<=nT-5);
         if(midClubs.length){
           const rising=pick(midClubs);const rk=rising.id||rising.n;
-          updatedShifts[rk]=clamp((updatedShifts[rk]||0)+12,-15,20);
+          updatedShifts[rk]=_g2564?Math.max(updatedShifts[rk]||0,Math.min(PRESTIGIO_MAX_2564-prestigioAlbo2564(rk,60),clamp((updatedShifts[rk]||0)+12,-15,20)))/* [giro 2564] un club già oltre +20 non torna giù perché «emergente» */:clamp((updatedShifts[rk]||0)+12,-15,20);
         }
       }
+      /* [giro 2564] il club che avevi fatto crescere e hai lasciato torna piano verso il suo livello (5% a stagione), se non è nella tua lega */
+      if(_g2564)Object.keys(p.forza2564||{}).forEach(id=>{if(!sortedForShifts.some(t=>(t.id||t.n)===id))updatedShifts[id]=Math.round((prevShifts[id]||0)*0.95*10)/10;});
       // S11.6: generational phenomenon every 8 seasons
       const phenomNames=["E. Santos","K. Müller","A. Diallo","T. Nakamura","R. Alvarez","M. Okafor","F. Dupont","L. Costa"];
       const isPhenomSeason=(newSeason%8===0||newSeason%8===1)&&Math.random()<0.45;
@@ -8158,7 +8186,7 @@ const getThisWeekMatchday=()=>{
         return null;}catch(_e){return null;}})();
       const relegLog=playerClubRelegated?`⬇️ ${p.club?.n||"Club"} RETROCESSA in ${_playerNextLgPre}!`:playerClubPromoted?`🆙 ${p.club?.n||"Club"} PROMOSSA in ${_playerNextLgPre}!`:null; // Sprint 84
       // [5.89.0 STADI S3] EVOLUZIONE VISIBILE: la promozione amplia lo stadio (config derivato) → il diario lo racconta
-      const stadiumEvoLog=(playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
+      const stadiumEvoLog=((_no2564()||no2567())/* [giro 2567] prometteva posti che lo stadio poi non aveva: ora lo dice consolida2564, e solo se cambia */&&playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
       const gbLog=isGB?`🏆 Miglior Giovane d'Europa Stagione ${p.season||1}! Riconoscimento continentale.`:null;
       const newTeammates=portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
       const _p437=(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
@@ -8182,14 +8210,14 @@ const getThisWeekMatchday=()=>{
       const _ch70={name:p.coach?.name||"Il Mister",style:p.coach?.style||"Bilanciato",season:p.season||1,club:p.club?.n||p.club?.name||null,/* [7.999.135 PO-215] il club: due mister con lo stesso cognome si distinguono */goals:Math.max(0,(p.goals||0)-quota1014(p).goals),assists:Math.max(0,(p.assists||0)-quota1014(p).assists),matches:Math.max(0,(p.matches||0)-quota1014(p).matches),/* [giro 1014] dopo un esonero i numeri fino all'esonero restano al mister cacciato */ovr:p.ovr||60,coachTrust:p.coachTrust||60,coachChanged};
       _fx61={objLogs,willContractExpire:((typeof window!=='undefined'&&window.__CPM_NO_G1532)?willContractExpire:contractExpired)/* [giro 1532 · PO-1759] l'avviso «Contratto scaduto! Rinnova o cerca un nuovo club» guardava il contratto del PRESTITO (durata 1): al rientro dal prestito il contratto del club madre torna (scadenza st. 4) e l'avviso usciva lo stesso a inizio stagione 3, in mezzo all'apertura col club madre (misurato giocando una carriera nuova). Ora dice la scadenza vera, la stessa che scrive contractExpired. Rosso __CPM_NO_G1532 */,coachChanged,newCoach,isPhenomSeason,isGB,isNewGoalRecord,isNewAssistRecord,_willEuroPre,_euroCompPre,_playerNextLgPre,_pairPre,_nextClubPre,_g662,_euroFin662:newEuro?.competition||null,_euroVia662};/* [giro 662] l'avviso legge la coppa VERA del rollover (classifica, campione in carica o Coppa Nazionale) *//* [6.1.0] pacchetto per le notifiche post-rollover */
       const newCoachHistory=[...(p.coachHistory||[]),_ch70].slice(-20);
-      const _rin1091=sponsorRinnovo1091(p,newSeason,nextClub84||p.club);const _rinP1091=(()=>{const{_sponsorLog1091:_x,..._r}=_rin1091;return _r;})();const _ret24={...p,season:newSeason,age:newAge,week:1,..._rinP1091,weekLived:false,estate955:newSeason,/* [giro 851] apre «La tua estate» nel wizard */windowOfferUsed:false,agentPlan:p.hasAgent?agentPlanFor({...p,age:newAge},newSeason):null,/* [7.40.0 §9.7] piano procuratore a baseline di stagione (solo con agente) */...((p.investmentPending&&typeof window!=='undefined'&&window.__CPM_NO_INV281)?{bankBalance:Math.round((p.bankBalance||0)+(invLegacy223(p)?55000:invEsiti223(p).reduce((a,e)=>a+e.ret,0))),investmentPending:false,investimenti223:[]}:{}),/* [PO-281] senza rosso la chiude chiudiInvestimenti281, insieme a quella dell'Ufficio *//* [PO-223] resa = puntata × esito seedato (era 55.000 fissi) */goals:0,assists:0,matches:0,fatigue:0,skillPoints:0,stats:agedStats,ovr:newOvr,contract:newContract,contractExpired,club:nextClub84||p.club,loan:_loanE3,...((_loanReturnClub&&!(typeof window!=='undefined'&&window.__CPM_NO_G1923))?{presentedClub:(_loanReturnClub.id||_loanReturnClub.n||"")}:{}),/* [giro 1923 · PO-2150] rientro dal prestito: il club e' il tuo, niente «Presentazione ufficiale: sciarpa, maglia e prima domanda» come a un acquisto nuovo (misurato, prestito semplice e opzione non esercitata). Rosso __CPM_NO_G1923 */leagueOverrides:_newOvPre,morale:clamp((p.morale||70)+bonM+(playerClubRelegated?-10:playerClubPromoted?8:0)+(isGB?15:0),0,100),coachTrust:clamp((p.coachTrust||60)+bonCT+(playerClubRelegated?-8:playerClubPromoted?5:0)+(coachChanged?newCoach.trustMod:0)+_promiseTrustDelta,0,100),coachPromise:null,popularity:clamp((p.popularity||20)+(_g993()?bonPop+(isGB?25:0):popGain(p,bonPop+(isGB?25:0))),0,100)/* [giro 993 · PO-841] obiettivi e premio di fine stagione passano dal freno */,value:(function(){const v=(p.value||0.8)+bonVal+(playerClubRelegated?-0.3:playerClubPromoted?0.15:0)+(isGB?0.8:0);if((p.proStatus||"u18")==='u18'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1136)){const t=newAge<=16?0.9:newAge<=17?1.2:newAge<=18?1.6:2.0;return Math.round(clamp(v,0.2,t)*100)/100;}return Math.max(0.5,v);})()/* [giro 1136 · PO-424] in Primavera il valore resta sotto il tetto d'eta' */,log:[agingLog,...objLogs,...[_euroQualLog83,_growthLog102,gbLog,coachLog,phenomLog,relegLog,stadiumEvoLog,_stadEvoLog,_spBonusLog,_rin1091._sponsorLog1091].filter(Boolean),...(p.log||[])].slice(0,60),standings:newStandings,calendar:newCalendar,matchHistory:[],seasonObjectives:newObjectives,history:((p.history||[]).some(h=>h.season===p.season)?(p.history||[]):[...(p.history||[]),prevHist]).slice(-50),/* [6.74.0 QA-4] il blocco di fine stagione ha già pushato la entry → niente doppione in Timeline Stagioni */...(function(){const _chg325=nextClub84&&p.club&&((nextClub84.id||nextClub84.n)!==(p.club.id||p.club.n));return _chg325?{fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:48}:{};})(),/* [7.325.0] rientro dal prestito / cambio club al rollover = spogliatoio nuovo: i rapporti non viaggiano col giocatore (48 e non 42: il club madre lo conosci gia') */clubPrestigeShifts:updatedShifts,promo310:_promo310,posti722:((p.proStatus||"u18")==="pro"&&p.club&&sortedForShifts.length)?{s:newSeason,lg:p.club.lg,ids:sortedForShifts.map(t=>t.id||t.n),ov:p.leagueOverrides||{}}:null,/* [giro 722 · PO-952] la classifica VERA appena chiusa (ordine dei club) e le leghe della stagione finita: il mercato estivo la legge per dare al club nuovo la coppa del SUO piazzamento */clubEvo:newClubEvo,clubSponsor:(function(){/* [7.131.0] rinnova lo sponsor a scadenza o al cambio club, sennò mantiene */const _sp=p.clubSponsor,_nc=nextClub84||p.club,_ncid=_nc&&(_nc.id||_nc.n);if(_sp&&_sp.clubId===_ncid&&_sp.until>newSeason)return _sp;return genClubSponsor(_nc,newSeason,((updatedShifts||{})[_ncid]||0)+((_nc&&_nc.p)||60));})(),cup:newCup,euro:newEuro,
+      const _rin1091=sponsorRinnovo1091(p,newSeason,nextClub84||p.club);const _rinP1091=(()=>{const{_sponsorLog1091:_x,..._r}=_rin1091;return _r;})();const _ret24={...p,season:newSeason,age:newAge,week:1,..._rinP1091,weekLived:false,estate955:newSeason,/* [giro 851] apre «La tua estate» nel wizard */windowOfferUsed:false,agentPlan:p.hasAgent?agentPlanFor({...p,age:newAge},newSeason):null,/* [7.40.0 §9.7] piano procuratore a baseline di stagione (solo con agente) */...((p.investmentPending&&typeof window!=='undefined'&&window.__CPM_NO_INV281)?{bankBalance:Math.round((p.bankBalance||0)+(invLegacy223(p)?55000:invEsiti223(p).reduce((a,e)=>a+e.ret,0))),investmentPending:false,investimenti223:[]}:{}),/* [PO-281] senza rosso la chiude chiudiInvestimenti281, insieme a quella dell'Ufficio *//* [PO-223] resa = puntata × esito seedato (era 55.000 fissi) */goals:0,assists:0,matches:0,fatigue:0,skillPoints:0,stats:agedStats,ovr:newOvr,contract:newContract,contractExpired,club:nextClub84||p.club,loan:_loanE3,...((_loanReturnClub&&!(typeof window!=='undefined'&&window.__CPM_NO_G1923))?{presentedClub:(_loanReturnClub.id||_loanReturnClub.n||"")}:{}),/* [giro 1923 · PO-2150] rientro dal prestito: il club e' il tuo, niente «Presentazione ufficiale: sciarpa, maglia e prima domanda» come a un acquisto nuovo (misurato, prestito semplice e opzione non esercitata). Rosso __CPM_NO_G1923 */leagueOverrides:_newOvPre,morale:clamp((p.morale||70)+bonM+(playerClubRelegated?-10:playerClubPromoted?8:0)+(isGB?15:0),0,100),coachTrust:clamp((p.coachTrust||60)+bonCT+(playerClubRelegated?-8:playerClubPromoted?5:0)+(coachChanged?newCoach.trustMod:0)+_promiseTrustDelta,0,100),coachPromise:null,popularity:clamp((p.popularity||20)+(_g993()?bonPop+(isGB?25:0):popGain(p,bonPop+(isGB?25:0))),0,100)/* [giro 993 · PO-841] obiettivi e premio di fine stagione passano dal freno */,value:(function(){const v=(p.value||0.8)+bonVal+(playerClubRelegated?-0.3:playerClubPromoted?0.15:0)+(isGB?0.8:0);if((p.proStatus||"u18")==='u18'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1136)){const t=newAge<=16?0.9:newAge<=17?1.2:newAge<=18?1.6:2.0;return Math.round(clamp(v,0.2,t)*100)/100;}return Math.max(0.5,v);})()/* [giro 1136 · PO-424] in Primavera il valore resta sotto il tetto d'eta' */,log:[agingLog,...objLogs,...[_euroQualLog83,_growthLog102,gbLog,coachLog,phenomLog,relegLog,stadiumEvoLog,_stadEvoLog,_spBonusLog,_rin1091._sponsorLog1091].filter(Boolean),...(p.log||[])].slice(0,60),standings:newStandings,calendar:newCalendar,matchHistory:[],seasonObjectives:newObjectives,history:((p.history||[]).some(h=>h.season===p.season)?(p.history||[]):[...(p.history||[]),prevHist]).slice(-50),/* [6.74.0 QA-4] il blocco di fine stagione ha già pushato la entry → niente doppione in Timeline Stagioni */...(function(){const _chg325=nextClub84&&p.club&&((nextClub84.id||nextClub84.n)!==(p.club.id||p.club.n));return _chg325?{fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:48}:{};})(),/* [7.325.0] rientro dal prestito / cambio club al rollover = spogliatoio nuovo: i rapporti non viaggiano col giocatore (48 e non 42: il club madre lo conosci gia') */clubPrestigeShifts:updatedShifts,promo310:_promo310,posti722:((p.proStatus||"u18")==="pro"&&p.club&&sortedForShifts.length)?{s:newSeason,lg:p.club.lg,ids:sortedForShifts.map(t=>t.id||t.n),ov:p.leagueOverrides||{}}:null,/* [giro 722 · PO-952] la classifica VERA appena chiusa (ordine dei club) e le leghe della stagione finita: il mercato estivo la legge per dare al club nuovo la coppa del SUO piazzamento */clubEvo:newClubEvo,clubSponsor:(function(){/* [7.131.0] rinnova lo sponsor a scadenza o al cambio club, sennò mantiene */const _sp=p.clubSponsor,_nc=nextClub84||p.club,_ncid=_nc&&(_nc.id||_nc.n);if(_sp&&_sp.clubId===_ncid&&_sp.until>newSeason)return _sp;return genClubSponsor(_nc,newSeason,((updatedShifts||{})[_ncid]||0)+(_g2564?prestigioAlbo2564(_ncid,_nc&&_nc.p):((_nc&&_nc.p)||60)));})(),cup:newCup,euro:newEuro,
         // [6.33.0 STAB-3] i tornei Nazionali durano DENTRO la stagione (W20-34) → al rollover sono finiti:
         // DEVO deattivarli, altrimenti un euroMondiale rimasto {active:true,done:true} (rami W24/W27 che
         // settavano done senza active:false) BLOCCA il trigger 4 stagioni dopo (!p.euroMondiale?.active) →
         // lockout permanente di Europei/Mondiali. La voce resta per display/albo; worldMemory tiene il record.
         euroMondiale:p.euroMondiale?{...p.euroMondiale,active:false}:p.euroMondiale,
         nationsCupQueue:p.nationsCupQueue?{...p.nationsCupQueue,active:false,done:true}:p.nationsCupQueue,
-        coach:newCoach,goldenBoys:gbSeasons,records:newRecords,teammates:_p437.teammates,...(_p437.saluti437?{saluti437:_p437.saluti437,exCompagni437:_p437.exCompagni437}:{}),journalists:newJournalists,fanLegend:updFanLegend,leagueArchive:newLeagueArchive,...((_euroDiary662||_promoDiary1786||_euroFin1788||_tit1825||_loanDiary1924||(_p437.diario&&_p437.diario.length))?{diary:capDiary([...(p.diary||[]),...(_loanDiary1924?[_loanDiary1924]:[]),...(_euroFin1788?[_euroFin1788]:[]),...(_tit1825?[_tit1825]:[]),...(_promoDiary1786?[_promoDiary1786]:[]),...(_euroDiary662?[_euroDiary662]:[]),...(_p437.diario||[])])}:{})/* [giro 662 PO-853] */,...(function(){/* [giro 340 PO-569/570] almanacco di TUTTE le leghe e delle coppe della stagione che si chiude (campi facoltativi, ultime 30 stagioni) */const _s=p.season||1,_keep=x=>x&&(+x.s||0)>_s-30;const _l=fotoLeghe340(p,sortedForShifts);const _c=fotoCoppe340(p);return{albo340:[...(p.albo340||[]).filter(x=>_keep(x)&&x.s!==_s),..._l],alboCoppe340:[...(p.alboCoppe340||[]).filter(x=>_keep(x)&&x.s!==_s),...(_c?[_c]:[])]};})(),coachHistory:newCoachHistory,jerseyNumSeason:0,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0},lastLeagueShift:_lastShiftPre,campDone:false,sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null,/* [7.114.0 audit carriera · fix PROG-2] reset dello stato training-settimana al rollover: se la stagione finiva con sessionsThisWeek=3 la W1 nuova restava con l'auto-training congelato (guardia <3 + allDone), stessa classe del fix live 7.8.28 */...(captainReset?{isCaptain:false}:{})}; return chiudiInvestimenti281(academySeason24(_ret24,p),p);/* [7.991.0 F3] e chiude l'investimento della stagione *//* [7.990.0 Patrimonio F2] il vivaio col tuo nome consegna il suo ragazzo */ // Sprint 84 + E-3: club+loan updated · Sprint C: reset ritiro
+        coach:newCoach,goldenBoys:gbSeasons,records:newRecords,teammates:_p437.teammates,...(_p437.saluti437?{saluti437:_p437.saluti437,exCompagni437:_p437.exCompagni437}:{}),journalists:newJournalists,fanLegend:updFanLegend,leagueArchive:newLeagueArchive,...((_euroDiary662||_promoDiary1786||_euroFin1788||_tit1825||_loanDiary1924||(_p437.diario&&_p437.diario.length))?{diary:capDiary([...(p.diary||[]),...(_loanDiary1924?[_loanDiary1924]:[]),...(_euroFin1788?[_euroFin1788]:[]),...(_tit1825?[_tit1825]:[]),...(_promoDiary1786?[_promoDiary1786]:[]),...(_euroDiary662?[_euroDiary662]:[]),...(_p437.diario||[])])}:{})/* [giro 662 PO-853] */,...(function(){/* [giro 340 PO-569/570] almanacco di TUTTE le leghe e delle coppe della stagione che si chiude (campi facoltativi, ultime 30 stagioni) */const _s=p.season||1,_keep=x=>x&&(+x.s||0)>_s-30;const _l=fotoLeghe340(p,sortedForShifts);const _c=fotoCoppe340(p);return{albo340:[...(p.albo340||[]).filter(x=>_keep(x)&&x.s!==_s),..._l],alboCoppe340:[...(p.alboCoppe340||[]).filter(x=>_keep(x)&&x.s!==_s),...(_c?[_c]:[])]};})(),coachHistory:newCoachHistory,jerseyNumSeason:0,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0},lastLeagueShift:_lastShiftPre,campDone:false,sessionsThisWeek:0,sessionLog:[],weeklyFocusType:null,/* [7.114.0 audit carriera · fix PROG-2] reset dello stato training-settimana al rollover: se la stagione finiva con sessionsThisWeek=3 la W1 nuova restava con l'auto-training congelato (guardia <3 + allDone), stessa classe del fix live 7.8.28 */...(captainReset?{isCaptain:false}:{})}; return chiudiInvestimenti281(academySeason24(consolida2564(p,_ret24,updatedShifts)/* [giro 2564] */,p),p);/* [7.991.0 F3] e chiude l'investimento della stagione *//* [7.990.0 Patrimonio F2] il vivaio col tuo nome consegna il suo ragazzo */ // Sprint 84 + E-3: club+loan updated · Sprint C: reset ritiro
     });
     // S41: double achievement — won league + cup same season
     {const _sd=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);const _ch=_sd[0];const _pid=player.club?.id||player.club?.n;if(player.cup?.champion&&_ch&&(_ch.id===_pid||_ch.n===player.club?.n)&&!(player.achievements||[]).includes("double")){setTimeout(()=>{setPlayer(p=>({...p,achievements:[...(p.achievements||[]),"double"]}));notify("🏆🏆🏆 DOPPIO! Campionato + Coppa nella stessa stagione! Leggendario!","#f59e0b");},1200);}}
@@ -11572,7 +11600,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&!pres2588&&(()=>{/* [giro 2588 · PO-2815] IL PRESIDENTE PARLA ALLA SQUADRA: il brindisi di Natale, il conforto nel momento nero, il grazie a fine stagione (src/03 momento2588).
         [giro 2590] riga compatta SOTTO la prossima partita e «Vai al prossimo momento», mai sopra: si nota e non copre la partita. Col testo grande i due tasti vanno a capo. */
         const m=momento2588(player);if(!m)return null;const T=m.tipo,F=m.F,nat=T==="natale",Il=F.chi,_tr=(dati2588(player,m)||{}).luogo==="trattoria";
-        const _t=m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
+        const _t=T==="scalata"?["🏛️",F.scal.l===2?"Ora siete fra i grandi":"Il club cambia casa",`${Il} vi aspetta nella sala nuova: ${F.cl} è cresciuto, e vuole festeggiarlo con voi.`,"🥂 Vai alla festa"]/* [giro 2568] */:m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
           :T==="conforto"?(_tr?["🤝",`${Il} vi porta a cena`,F.senza===1?"Un momento difficile: una tavolata per guardarsi in faccia.":`${F.senza} partite senza vincere: una tavolata per guardarsi in faccia.`,"🍝 Vai alla cena"]
             :["🤝",`${Il} vuole parlarvi`,F.senza===1?"Un momento difficile: scende nello spogliatoio per starvi vicino.":`${F.senza} partite senza vincere: scende nello spogliatoio per starvi vicino.`,"🚪 Vai nello spogliatoio"])
           :["🥂","Un grazie alla squadra",`Campionato finito ${F.pos<=10?"da "+F.posT:F.posT}: ${Il.toLowerCase()} vuole ringraziarvi tutti insieme.`,"🥂 Vai alla cena"];
@@ -13613,7 +13641,7 @@ const getThisWeekMatchday=()=>{
         // [7.5.4 collaudo PO «il prestigio delle squadre può cambiare nel tempo?»] il prestigio MOSTRATO ora riflette
         //   l'evoluzione già esistente (clubPrestigeShifts, ±15 dai piazzamenti stagionali) → non è più un numero
         //   congelato. (L'evoluzione PIENA stile Atalanta/Como/Leicester — range ampio + fanbase/stadi — è la Fase 2.)
-        const prestige=clamp((club.p||60)+((player.clubPrestigeShifts||{})[club.id||club.n]||0),1,99);
+        const prestige=Math.round(clamp((club.p||60)+((player.clubPrestigeShifts||{})[club.id||club.n]||0),1,99));/* [giro 2566] intero, come nella riga della crescita */
         const stars=Math.round(prestige/20);
         // [7.5.3 collaudo PO «la capienza dello stadio è sbagliata nella schermata club!»] usava una VECCHIA banda di
         //   prestigio (p42→2800="3k") scollegata dal nuovo modello 7.4.0 → incoerente con la partita (che mostrava ~25k).
@@ -13658,6 +13686,7 @@ const getThisWeekMatchday=()=>{
                  ora vanno sotto, larghi quanto la fascia; in alto restano stemma, nome, lega e prestigio. Rosso __CPM_NO_G234 */
               const _det234=(<>
                 {pj&&<span style={{fontSize:FS.small,fontWeight:FW.bold}}>{pj.e} {/progetto/i.test(pj.t)?pj.t:"Progetto: "+pj.t}</span>}
+                {(()=>{const g=crescita2566(player);/* [giro 2566] la crescita del club da quando ci giochi */return g&&<span data-cpm="scalata-2566" style={{fontSize:FS.small,fontWeight:FW.bold}}>📈 Con te il club è salito da {g.da} a {g.ora} di prestigio</span>;})()}
                 {cv&&<span style={{fontSize:FS.small,fontWeight:FW.bold}}>{cv.st.e} Curva: {cv.st.l}</span>}
                 {cv&&cv.contest&&<span style={{fontSize:FS.small,fontStyle:"italic"}}>📢 Sette gare senza gol: la Sud non canta più per te — un gol e tornerà a farlo.</span>}
                 {sf&&<span style={{fontSize:FS.small}}>🩺 Dr. {sf.med} (medico sociale) · 📋 {sf.ds} (DS)</span>}

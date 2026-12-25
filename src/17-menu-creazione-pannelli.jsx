@@ -2016,6 +2016,7 @@ function generateRetirementBio(p,legacyScore){
   }
   if(caps>0)bio+=t1665(` ${caps} presenz${caps>1?"e":"a"} con la Nazionale.`,` ${caps} cap${caps>1?"s":""} con la Nazionale.`);
   if(clubs.length>1)bio+=` Ha vestito la maglia di ${clubs.slice(-3).join(", ")}.`;
+  const _g2566=crescita2566(p);if(_g2566&&_g2566.punti>=12)bio+=` Con lui ${lastClub} è salito da ${_g2566.da} a ${_g2566.ora} di prestigio.`;/* [giro 2566] */
   bio+=` Ultima squadra: ${lastClub}. ${t1665("Punteggio di carriera","Legacy score")}: ${legacyScore} — "${grade.label}".`;
   return bio;
 }
@@ -2655,7 +2656,7 @@ const SFIDE390=[
   {id:"capitano",e:"🎖️",t:"Diventare capitano",d:"La fascia al braccio, per merito.",premio:{pop:5,mor:6},
    prog:p=>({v:p.isCaptain===true?1:0,m:1})},
   {id:"coppa_piccolo",e:"⭐",t:"Vincere una coppa europea con un club piccolo",d:"Una coppa europea con un club di prestigio 72 o meno.",premio:{pop:8,mor:7},
-   prog:p=>({v:(p.trophies||[]).some(t=>{if(!t||t.type!=="euro")return false;const c=CLUBS.find(x=>x.n===t.club);return !!c&&(c.p||99)<=72;})?1:0,m:1})},
+   prog:p=>({v:(p.trophies||[]).some(t=>{if(!t||t.type!=="euro")return false;const c=CLUBS.find(x=>x.n===t.club);return !!c&&prestigioAlbo2564(c.id,c.p||99)<=72;/* [giro 2564] il prestigio d'albo: chi l'ha fatto diventare grande non perde la sfida */})?1:0,m:1})},
   {id:"caps100",e:"🛡️",t:"100 presenze in Nazionale",d:"Cento volte con la maglia della tua Nazionale.",premio:{pop:7,mor:6},
    prog:p=>({v:Math.min(100,p.nationalCaps||0),m:100})}
 ];
