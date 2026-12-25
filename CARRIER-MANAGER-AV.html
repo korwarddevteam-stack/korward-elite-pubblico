@@ -12338,6 +12338,16 @@ const AudioMgr=(function(){
   let _intro430=false;
   let _suona429=null;
   const _cerMk316=(c)=>(c==='presentazione'&&_g316On())?'music.presentazione':CER161[c];
+  // [giro 2562 · PO-2789, Antonio 25/12 12:56 «non sempre i soliti fuochi d'artificio… si deve distinguere se l'eroe gioca in una squadra piccola o un club piu'
+  //   prestigioso»] LA MUSICA DELLA SERATA cambia col club e di anno in anno: solo brani CC0 gia' nel gioco (LICENZE.json). Piccolo: leggera e piu' bassa; medio e
+  //   grande: il brano scelto dal PO al giro 316 alternato con un altro. I file che non stanno nel precaricamento si scaricano quando servono e non si tengono in
+  //   memoria. Nessun brano passato (convocati, premiazioni, fine stagione) = come prima. Rosso window.__CPM_NO_G2562. Guardiano musica-2562.
+  const BRANI2562=[['music/career/avventura-loop','music/ceremony/il-mondo-e-nostro'],['music/ceremony/cacciatori-di-tempeste','music/ceremony/il-mondo-e-nostro'],['music/ceremony/cacciatori-di-tempeste','music/menu/429-c-stadio']],GUAD2562=[0.38,0.48,0.6];
+  const brano2562=(lv,i)=>{const L=BRANI2562[lv];return(L&&_g316On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2562))?{f:L[Math.abs(i|0)%L.length],g:GUAD2562[lv],loop:true}:null;};
+  let _br2562=null;
+  function _suona2562(key,b){const go=buf=>{if(_br2562!==b||mus||inMatch||!cfg.on.music||!buf)return;try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(b.g,now(),0.5);
+      const s=ctx.createBufferSource();s.buffer=buf;s.loop=b.loop;s.connect(g);s.start();musScene=key;mus={g,S:null,step:0,key,src:s,mk:b.f,vol:b.g};}catch(_e){}};
+    const k=Object.keys(F149).find(x=>F149[x].f[0]===b.f&&_buf149[x]&&_buf149[x][0]);if(k)go(_buf149[k][0]);else _tryFetchDecode([A149+b.f+'.ogg',A149+b.f+'.mp3',A149+'music/ceremony/cacciatori-di-tempeste.ogg'/* senza rete e mai scaricato: il brano di sempre, che e' nel precaricamento */],0,go);}
   let _cer161=null,_ga161=0;
   // [giro 172 — PO-369 «l'audio del pubblico e' terribile» (finto/sporco · troppo forte · sempre uguale) e PO-370 «effetti nel menu»
   //   («piu' discreti e brevi»)] MISURATO prima (tools/audio-172/misura-file.py, tests/visual/misura-172.mjs): il letto era un file
@@ -12695,6 +12705,7 @@ const AudioMgr=(function(){
     if(!ready||!cfg.on.music)return;
     if(mus&&musScene===key)return;
     musicStop(true);musScene=key;
+    if(_br2562&&key==='cer:presentazione'){musScene=null;_suona2562(key,_br2562);return;}/* [giro 2562] */
     if(String(key).indexOf('cer:')===0){const mk=_cerMk316(key.slice(4)),L=mk&&_buf149[mk];
       if(!L||!L[0]){musScene=null;return;}
       try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(F149[mk].g,now(),0.5);
@@ -12802,7 +12813,7 @@ const AudioMgr=(function(){
   function intro(on){on=!!on;if(!_g430On()||on===_intro430)return;_intro430=on;if(SILENT()||!ready||inMatch)return;if(on){_mus23('intro');ambienceStop();}else scene(_curPhase);}
   function _cerStart161(){if(!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
   // [giro 161] la cerimonia accende il suo brano all'ingresso e lo spegne in dissolvenza all'uscita (CareerApp, un solo effetto)
-  function ceremony(k){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;
+  function ceremony(k,brano){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;_br2562=v?(brano||null):null;
     if(SILENT()||!_g161On()||!ready)return;
     if(v)_cerStart161();else if(musScene&&String(musScene).indexOf('cer:')===0)musicStop(true);}
   function scene(phase){
@@ -12920,7 +12931,7 @@ const AudioMgr=(function(){
   // [giro 429] testimone (solo lettura): scelta, file di music.home, se e' decodificato, cosa suona ORA in loop (null = niente)
   if(typeof window!=='undefined')window.__CPM_MENU429S=()=>{const B=_buf149['music.home'],b=B&&B[0];return {g430:_g430On(),intro:_intro430,file:F149['music.home'].f[0],caricato:!!b,durata:b?+b.duration.toFixed(3):0,
     suona:(mus&&mus.src&&(musScene==='home'||musScene==='menu'))?_suona429:null,scena:musScene||null,brusio:!!amb};};
-  if(typeof window!=='undefined')window.__CPM_AUDIO161=()=>({on:_g161On(),ready,cerimonia:_cer161,musica:musScene,brano:(mus&&mus.mk)||null,g316:_g316On(),golSubiti:_ga161,plays:{..._plays149}});
+  if(typeof window!=='undefined')window.__CPM_AUDIO161=()=>({on:_g161On(),ready,cerimonia:_cer161,musica:musScene,brano:(mus&&mus.mk)||null,loop:!!(mus&&mus.src&&mus.src.loop),vol:(mus&&mus.vol)||null/* [giro 2562] */,g316:_g316On(),golSubiti:_ga161,plays:{..._plays149}});
   function debug(){ return {ready,unlocked,silent:SILENT(),ctx:ctx?ctx.state:'none',inMatch,scene:musScene,bed:!!bed,played:_played,cfg:getCfg(),catalog:Object.keys(SFX)}; }
 
   /* [giro 172 PO-370] il listener delegato dei tocchi: col verde suona SOLO sugli elementi marcati data-suono (conferma importante,
@@ -12929,7 +12940,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,festa882,inno,intro,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,play,tocco,scene,ceremony,brano2562,festa882,inno,intro,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
@@ -82094,6 +82105,7 @@ const CREDITI254=[
     ...((typeof window!=='undefined'&&window.__CPM_NO_G316)?[{n:"«The World Is Ours»",d:"Musica di presentazione e fine stagione. Fonte: opengameart.org",aut:"Zane Little Music",lic:"CC0 1.0 (pubblico dominio)"}]:[
     /* [giro 316 PO-602] la serata di presentazione ha il suo brano (CC0, attribuzione non richiesta: voce di cortesia). Rosso __CPM_NO_G316 → voce di prima */
     {n:"«The World Is Ours»",d:"Musica di fine stagione. Fonte: opengameart.org",aut:"Zane Little Music",lic:"CC0 1.0 (pubblico dominio)"},
+    {n:"«Fever Stadium»",d:"Musica della serata nei grandi club. Fonte: opengameart.org",aut:"MintoDog",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«The Storm Chasers»",d:"Musica della serata di presentazione. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 1.0 (pubblico dominio)"}])])]),
     ...(_c290?[{n:"Brusio di folla",d:"Creato al computer per il gioco, senza registrazioni di terzi.",aut:"Realizzato per Korward Elite"}]:[{n:"Brusio di folla",aut:"generato per Korward Elite (giro 20, 14/10)",lic:"nostra: nessun campione di terzi, solo sintesi da numeri pseudo-casuali con seme fisso"}]),
     {n:_c290?"Effetti sonori":"Effetti sonori sintetizzati con Web Audio",d:_c290?"Creati al computer per il gioco.":undefined,aut:"Realizzati per Korward Elite"}]},
@@ -95354,7 +95366,7 @@ const getThisWeekMatchday=()=>{
      presentazione, fine stagione. Un solo effetto dichiara quale cerimonia e' in scena (null = nessuna) e l'AudioMgr accende o
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
   const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?"presentazione":/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData)?"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
-  useEffect(()=>{try{AudioMgr.ceremony(_cer161);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
+  useEffect(()=>{try{let _b=null;if(_cer161==="presentazione"&&screen!=="convocazione848"){const _arr=!presEvent&&!!presentationData,_c=(_arr?presentationData.club:player.club)||{};_b=AudioMgr.brano2562(livello2413(_c),Math.abs(hashStr(String(_c.id||_c.n||"x")))%2+(player.season|0)+(_arr?1:0));}/* [giro 2562] la musica segue il club; l'arrivo non ha quella della squadra dello stesso anno */AudioMgr.ceremony(_cer161,_b);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
   // Sprint 49: Season Awards screen (before SeasonEnd)
   if(screen==="seasonAwards"&&seasonAwardsData)return(
     <div style={{width:"100%"}}>
