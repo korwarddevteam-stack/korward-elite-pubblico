@@ -538,3 +538,15 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Segnalazione: serata-261 parte C rossa («gradino al primo fotogramma del saluto: omero destro 4,3°, avambraccio destro 4,2° > 4»).
 - Misura: il saluto non fa nessuno scatto. Confrontando il braccio prima e dopo il saluto nello stesso fotogramma il gradino e' 0,03 e 0,09 gradi. Il controllo confrontava due fotogrammi vicini, e fra i due c'e' anche la fine del passo, che non e' rallentata: 1,5-2,1 gradi qui, 4,3 su una macchina piu' lenta.
 - Correzione, solo nel controllo: testimone di banco `g2223` in src/16 e soglia 1 grado invece di 4 (piu' stretta). Il rosso `__CPM_NO_G261` da' 1,3 e 3,2 gradi e cade.
+
+## Giri 2224-2226 (PO-2451, PO-2452, PO-2453) · fluidità fuori dalla partita
+Richiesta di Antonio, 25/12: «ora concentriamoci sul realismo, la fluidità dei movimenti (braccia, gambe, ecc)».
+Censimento nuovo `tests/visual/fluidita-2224.mjs <scene>`: per ogni corpo visibile, tratti senza alcun movimento e scatti fra due passi dell'orologio finto.
+- **2224** · In infermeria, fisioterapia, ufficio, firma, sala stampa, bordocampo, ritiro (riposo) e spogliatoio i corpi fermi restavano immobili come statue. `_respira2224` (src/16): petto, collo e peso si muovono piano; le mani appoggiate restano al loro posto (IK a due ossa). Non rimette mai la posa del fotogramma prima: lo fa chi riscrive la posa. Rosso `__CPM_NO_G2224`.
+- **2225** · Spogliatoio: il piede in spinta scattava quando `_piedi1716` lo prendeva quasi verticale (ora sfuma fra 59 e 72 gradi) e le braccia del mister saltavano dopo l'applauso (ora in 0,6 s). Rosso `__CPM_NO_G2225`.
+- **2226** · Ritiro, tiri: il portiere restava disteso e ricompariva in piedi al centro. Ora si rialza, torna in porta camminando e riprende la guardia. Il corpo specchiato passa dalla regola delle spalle raddrizzato e poi rispecchiato (i quaternioni di mondo di un corpo specchiato non sono rotazioni). Rosso `__CPM_NO_G2226`. Foto `portiere-ritiro-2226-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+Guardiano `npm run fluidita-2224` (verde + tre rossi, circa 2 minuti e mezzo).
+Controlli adattati: `infermeria-1018` (mani ammesse 3 cm di strada, piedi sempre 5 mm), `ufficio-862` (lo spostamento della testa pesa un quarto, mani sempre entro 0,5 cm), `lettino-2156` (il rosso deve far cadere A e B: l'orlo non distingue più i due bracci, già così sulla 7.999.700).
+Trovato e corretto dai controlli: nella foto della firma le braccia tornavano davanti alla sciarpa.
+Rosso già sulla base: `piedi-a-terra-1716`. Oltre 9 minuti qui, non giudicato: `ritiro-518`.
