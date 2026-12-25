@@ -5584,6 +5584,48 @@ function intentTitle(text,intent,scoreDiff){
   if(scoreDiff!=null&&stateIncoherent(t,scoreDiff))return intentT;
   return text; // titoli di scena coerenti restano
 }
+/* [giro 2418 PO-2645, idea del coordinatore 25/12] IL TITOLO CONOSCE IL MOMENTO. Il titolo generico («Tentativo di tiro»: 76 scene su 191, 40%) era uguale
+   in ogni partita. Ora, SOLO quando il titolo e' stato riscritto dall'intento (le scene col titolo proprio restano com'erano), si aggiunge un contesto vero:
+   punteggio e minuto (dal 60': «sotto di un gol», «avanti di 2 gol», dal 75' anche «all'85'» e «in parita'»), poi «11 contro 10», poi derby / finale / partita
+   pesante. Al massimo due pezzi. E' solo testo: probabilita', opzioni e gol non cambiano. cx = {opp10,derby,final,mw}. Rosso __CPM_NO_G2418. */
+function contestoMomento2418(scoreDiff,min,cx){
+  const m=Math.max(0,min|0),d=scoreDiff==null?null:scoreDiff,c=cx||{},P=[];
+  const gol=(n)=>n===1?"di un gol":"di "+n+" gol";
+  const al=(m)=>(m>=80&&m<90?"all'":"al ")+m+"'";/* «all'85'» ma «al 78'» e «al 92'» */
+  if(d!=null&&m>=60){
+    if(d<0)P.push("sotto "+gol(-d)+(m>=75?" "+al(m):""));
+    else if(d>0)P.push("avanti "+gol(d)+(m>=75?" "+al(m):""));
+    else if(m>=75)P.push("in parità "+al(m));
+  }
+  if(c.opp10)P.push("11 contro 10");
+  if(c.derby)P.push("derby");else if(c.final)P.push("finale");else if((c.mw|0)>=8)P.push("partita pesante");
+  return P.slice(0,2).join(" · ");
+}
+/* [giro 2418 pezzo 2, richiesta coordinatore 25/12 «il 40% resta Tentativo di X»] titoli da telecronaca PER INTENTO, quattro varianti ciascuno, scelte dal seme
+   testo+minuto (stessa scena = stesso titolo). Dicono solo cio' che l'intento garantisce (mai piede, lato, fuorigioco, esito): il titolo non promette nulla che
+   il 3D non mostri. Rosso __CPM_NO_G2418B = «Tentativo di X» di prima. */
+const TITOLI_TV2418={penalty:["🎯 Rigore: tocca a te dal dischetto","🎯 Sul dischetto: la porta è lì davanti","🎯 Rigore! Calma e mira","🎯 Dagli undici metri: scegli l'angolo"],
+  freekick:["🎯 Punizione: palla sul punto","🎯 Palla ferma: punizione a favore","🎯 Si va alla battuta: punizione","🎯 Punizione per i tuoi: tocca a te"],
+  recover:["🛡️ Pressione sul portatore: rubi palla?","🛡️ Occasione per riprendersi il pallone","🛡️ Ti stringi sul portatore di palla","🛡️ Duello per il possesso"],
+  anticipate:["🛡️ Leggi la linea: anticipi?","🛡️ Occhio al passaggio: si può anticipare","🛡️ Scatto per anticipare l'avversario","🛡️ L'avversario sta per ricevere: anticipo?"],
+  intercept:["🛡️ Passaggio in arrivo: puoi intercettarlo","🛡️ La traiettoria passa vicino: intercetto?","🛡️ Linea di passaggio da chiudere","🛡️ Si può tagliare la strada al pallone"],
+  cross:["↗️ Spazio per il cross in area","↗️ Cerchi il compagno in area: cross","↗️ Si può crossare: occhio ai compagni","↗️ Traversone in area: la palla è tua"],
+  through:["🎯 Spazio tra le linee: il filtrante c'è","🎯 Si apre un corridoio: passaggio filtrante","🎯 Cerchi la profondità: filtrante","🎯 Un varco per il passaggio in verticale"],
+  dribble:["🌀 Uno contro uno: palla al piede","🌀 Il difensore ti aspetta: puoi saltarlo","🌀 Duello sull'uomo: provi la finta","🌀 Spazio per puntare l'avversario"],
+  onetwo:["🤝 Compagno vicino: scambio veloce","🤝 Si può triangolare: uno-due","🤝 Dai e vai col compagno","🤝 Triangolazione stretta"],
+  insertion:["✈️ Ti inserisci in area","✈️ Smarcamento tra i difensori","✈️ Corsa verso l'area: palla in arrivo","✈️ Alle spalle della difesa: inserimento"],
+  shot:["⚡ Spazio per la conclusione","⚡ Palla buona per il tiro","⚡ Si apre la porta: tiro?","⚡ Conclusione a portata"],
+  progression:["🏃 Palla al piede: provi a salire","🏃 Avanzi con il pallone","🏃 Si può avanzare palla al piede","🏃 Progressione palla al piede"],
+  switch:["🔀 Gioco chiuso: cambio di fronte?","🔀 Cambio gioco sul lato opposto","🔀 Ribalti il fronte di gioco","🔀 Pallone lungo dall'altra parte"],
+  _:["⚡ Palla buona per la conclusione","⚡ Spazio per concludere","⚡ Conclusione a portata","⚡ Si apre la porta: tiro?"]};
+function titoloMomento2418(text,intent,scoreDiff,min,cx){
+  let base=intentTitle(text,intent,scoreDiff);
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2418)return base;
+  if(base===text)return base;/* titolo di scena proprio: resta com'e' */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2418B)){const L=TITOLI_TV2418[(intent&&TITOLI_TV2418[intent])?intent:"_"];let h=0;const k=String(text||"")+"|"+(min|0);for(let i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;base=L[h%L.length];}
+  const c=contestoMomento2418(scoreDiff,min,cx);
+  return c?base+" · "+c:base;
+}
 // true se il testo assume uno stato (sotto/rimonta o in vantaggio) che CONTRADDICE il punteggio reale
 function stateIncoherent(t,scoreDiff){
   const losing=/sotto|rimonta|speranza|ci crediamo|svantaggio|riaprire|accorci|disperazione|\b0 ?- ?[1-9]\b/.test(t);
