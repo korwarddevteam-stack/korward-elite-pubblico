@@ -153,4 +153,6 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
       - name: Critical Career Suite
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run career-critical
