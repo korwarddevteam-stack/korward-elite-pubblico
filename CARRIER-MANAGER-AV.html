@@ -81227,7 +81227,7 @@ function Convocati2461({dati,onChiudi}){
             background:x.io?S.col:"rgba(255,255,255,0.06)",border:"1px solid "+(x.io?S.col2:_C2461.riga),animation:"cpm2461In .4s ease-out "+(0.15+i*0.25).toFixed(2)+"s both"}}>
             <span style={{fontSize:FS.h,lineHeight:1}}>{x.f}</span>
             <span style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:x.io?(S.col2==="#fff"?"#ffffff":S.col2):_C2461.testo}}>{x.n}</span>
-            {x.n===S.opp&&<span style={{marginLeft:"auto",fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase"}}>{S.idx>0?"Prossima":"Primo match"}</span>}
+            {x.n===S.opp&&<span style={{marginLeft:"auto",fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase"}}>{S.idx>0?"Prossima":"Prima partita"}</span>}
           </div>))}
       </div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out 1.4s both"}}>{S.idx>0?"La prossima è contro "+S.opp+".":"Si comincia contro "+S.opp+"."}</div>
@@ -81254,7 +81254,7 @@ function Convocati2461({dati,onChiudi}){
         {beats.map((x,i)=><span key={"p"+i} style={{width:i===b?22:8,height:6,borderRadius:RAD.pill,background:i<=b?_C2461.oro:"rgba(255,255,255,0.25)",transition:"width .25s"}}/>)}
       </div>
       {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
-        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{chi?"Torna al club":vig?(S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?(S.idx>0?"Verso la partita":"Verso il primo match"):"Verso la partita"}</button>}
+        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{chi?"Torna al club":vig?(S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?(S.idx>0?"Verso la partita":"Verso la prima partita"):"Verso la partita"}</button>}
     </div>);
 }
 if(typeof window!=='undefined'){window.__CPM_SCENA2461F=scena2461;}
