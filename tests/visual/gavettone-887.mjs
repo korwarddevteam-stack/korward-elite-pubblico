@@ -61,10 +61,16 @@ for (const braccio of ['verde', 'rosso']) {
     console.log(`[${braccio} · ${eroe ? 'tu' : 'compagno'}]`, JSON.stringify(c), '\n   ', JSON.stringify({ q: r.q, sopra: r.gav && r.gav.sopraTesta, gocce: r.gav && [r.gav.sullaTesta, r.gav.gocce], piedi: r.piedi, fot: r.fot, errs: r.errs, err: r.err }));
   }
 }
+/* [giro 2345 · PO-2572] L'ACQUA PRENDE LA TESTA, a 30 fotogrammi al secondo di orologio finto (come su un telefono vero). Misurato: prima 8-56 gocce su 170
+   (mira 8 cm davanti al viso con la testa dritta della posa ferma, e testa che si sposta sotto l'acqua fredda), ora 170. Verde >= 90%, rosso (__CPM_NO_G2345) <= 60%. */
+const { apri } = await import('./braccia-passi-1610.mjs'), acqua = {};
+for (const x of SOLO ? [] : ['verde', 'rosso']) { let g = null; const r = await apri(browser, port, 'festa', { conta: '', flag: x === 'rosso' ? ['__CPM_NO_G2345'] : [], sec: 12, eti: '-g2345' + x, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { g = await p.evaluate(() => window.__CPM_G854 && window.__CPM_G854.gav); return k(); }; } });
+  acqua[x] = g && g.gocce >= 170 && !r.pe.length ? g.sullaTesta / g.gocce : null; console.log(`[acqua · ${x}] sulla testa ${acqua[x] == null ? 'non giudicata' : (100 * acqua[x]).toFixed(0) + '%'}`); }
+const ACQUA = acqua.verde >= 0.9 && acqua.rosso != null && acqua.rosso <= 0.6;
 await browser.close(); srv.close();
 const tutti = (b) => b && Object.values(b).every(c => Object.values(c).every(Boolean));
 const rossiTutti = (b) => b && Object.values(b).every(c => ['PRESA', 'ALZA', 'REAZIONE', 'POSA'].every(k => c[k] === false));
 const V = tutti(esiti.verde), R = rossiTutti(esiti.rosso);
 if (SOLO) { console.log(`PARZIALE (${SOLO}) verde ${V ? 'VERDE' : 'ROSSO'} · rosso ${R ? 'ROSSO' : 'NON ROSSO'} — non vale come esito`); process.exit(SOLO === 'verde' ? (V ? 0 : 1) : (R ? 0 : 1)); }
-console.log(V && R ? 'PASS (verde VERDE · rosso ROSSO su PRESA/ALZA/REAZIONE/POSA)' : `FAIL (verde ${V ? 'VERDE' : 'ROSSO'} · rosso ${R ? 'ROSSO' : 'NON ROSSO'})`);
-process.exit(V && R ? 0 : 1);
+console.log(V && R && ACQUA ? 'PASS (verde VERDE · rosso ROSSO su PRESA/ALZA/REAZIONE/POSA · acqua sulla testa)' : `FAIL (verde ${V ? 'VERDE' : 'ROSSO'} · rosso ${R ? 'ROSSO' : 'NON ROSSO'} · acqua ${ACQUA ? 'ok' : 'no'})`);
+process.exit(V && R && ACQUA ? 0 : 1);

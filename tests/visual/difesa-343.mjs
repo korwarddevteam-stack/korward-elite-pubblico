@@ -95,6 +95,10 @@ async function braccio(b, port, rosso) {
   /* (C) interventi difensivi */
   await page.close(); page = await apri(false); glb = glb && await page.evaluate(() => !!window.__CPM_GLB && (window.__CPM_MXCLIP | 0) > 0);
   const dif = []; let fotoFatta = false;
+  /* [giro 2317] UNA RICHIESTA DELLA PARTITA VERA NON E' DELLA SCENA FORZATA. Misurato (gi65, 9 pagine nuove): se il highlight della partita
+     sotto si risolve nello stesso istante in cui si forza la scena, la sua richiesta entra nel testimone con la chiave della partita (0) e,
+     con la scena sostituita, non arriva mai al contatto: contava come «non giudicato». Le scene forzate hanno chiave da 10000 in su (giro x 10000 + indice). */
+  const diQui = w => +w.k >= 10000; let altre = 0;
   for (const [gi, kind] of SCENE) {
     await page.evaluate(() => { window.__CPM_DIF343.length = 0; window.__CPM_FROZEN = false; });
     await forceSituation(page, gi, { settle: 900, choose: true });
@@ -103,11 +107,12 @@ async function braccio(b, port, rosso) {
       if (fz) { const L = () => { if ((window.__CPM_DIF343 || []).some(w => w.cont != null)) { window.__CPM_FROZEN = true; return; } requestAnimationFrame(L); }; requestAnimationFrame(L); }
       window.__CPM_RESOLVE(0); }, [kind, fotoQui]);
     const t0 = Date.now(); let d = [];
-    while (Date.now() - t0 < 14000) { await sleep(200); d = await page.evaluate(() => (window.__CPM_DIF343 || []).map(w => ({ ...w }))); if (d.length && d.every(w => w.cont != null && w.int != null)) break; }
+    while (Date.now() - t0 < 14000) { await sleep(200); d = await page.evaluate(() => (window.__CPM_DIF343 || []).map(w => ({ ...w }))); altre = Math.max(altre, d.filter(w => !diQui(w)).length); d = d.filter(diQui); if (d.length && d.every(w => w.cont != null && w.int != null)) break; }
     if (fotoQui) { fotoFatta = true; await sleep(400); await foto(`intervento-${rosso ? 'prima' : 'dopo'}.jpg`); await page.evaluate(() => { window.__CPM_FROZEN = false; }); await sleep(600); }
     dif.push({ gi, kind, d });
     await page.evaluate(() => { window.__CPM_FORCE_KIND = undefined; });
   }
+  if (altre) console.log(`  (C) scartate ${altre} richieste della partita sotto (chiave non della scena forzata)`);
   await page.close();
   return { glb, pun, dif };
 }
