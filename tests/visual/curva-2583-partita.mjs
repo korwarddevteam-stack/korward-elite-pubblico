@@ -1,9 +1,9 @@
 /* [giro 2583 PO-2810] UNA PARTITA VERA CHE FINISCE COME VOGLIO: salvataggio dei controlli (Frankfurt, campionato), provini e scelte no.
    La partita comincia davvero; dopo il calcio d'inizio il varco __CPM_SALTA297 porta orologio e tabellone all'87' e il fischio e'
-   quello del gioco (_goEndOrCeremony). o = {casa, h, a, derby, no:[interruttori], glb, vp, tod}. h e a: gol nostri e loro. */
+   quello del gioco (_goEndOrCeremony). o = {casa, h, a, derby, no:[interruttori], glb, vp, tod, ferma (la scena non si chiude: per i film)}. h e a: gol nostri e loro. */
 import fs from 'node:fs';
-import { installCdnRoutes, sleep } from './harness.mjs';
-const base = JSON.parse(fs.readFileSync(new URL('../fixtures/save-c177-s5w20.json', import.meta.url)));
+import { installCdnRoutes, sleep } from './lib/harness.mjs';
+const base = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.json', import.meta.url)));
 export function salva2583({ casa = true } = {}) {
   const S = JSON.parse(JSON.stringify(base)), v = JSON.parse(S['cpm-v3']), p = v.player; delete S['cpm-match-resume']; delete S['cpm-v3-riserva'];
   /* in trasferta: la giornata dopo, che nel calendario del salvataggio e' gia' fuori casa (girare la sede a mano fa rifare il calendario) */
@@ -15,7 +15,7 @@ export function salva2583({ casa = true } = {}) {
 export async function partita2583(b, port, o) {
   const { S, io, opp } = salva2583(o), ctx = await b.newContext({ viewport: o.vp || { width: 384, height: 758 }, deviceScaleFactor: o.dsf || 1, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errori = [];
   page.on('pageerror', e => errori.push(String(e.message).slice(0, 200))); await installCdnRoutes(page);
-  await page.addInitScript(([s, no, glb, tod]) => { window.__CPM_GLB = glb; window.__CPM_PRESENT = 1; if (tod) window.__CPM_TOD = tod; for (const k of no) window[k] = 1; for (const k of Object.keys(s)) localStorage.setItem(k, s[k]); }, [S, o.no || [], o.glb !== false, o.tod || null]);
+  await page.addInitScript(([s, no, glb, tod, ferma]) => { window.__CPM_GLB = glb; window.__CPM_PRESENT = 1; if (ferma) window.__CPM_CER_HOLD = true; if (tod) window.__CPM_TOD = tod; for (const k of no) window[k] = 1; for (const k of Object.keys(s)) localStorage.setItem(k, s[k]); }, [S, o.no || [], o.glb !== false, o.tod || null, !!o.ferma]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}

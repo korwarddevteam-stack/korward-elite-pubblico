@@ -10,7 +10,7 @@
    ROSSO (CPM_ROSSO=1 -> window.__CPM_NO_G2583): 0-4 in casa e la squadra se ne va: il guardiano deve accorgersene (A e C).
    Uso: npm run sotto-curva-2583 (verde poi rosso) · CPM_SOLO=verde|rosso */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) E.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583 } = await import('./lib/curva-2583.mjs');
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583 } = await import('./curva-2583-partita.mjs');
 const TETTI = JSON.parse(fs.readFileSync(new URL('./tetti-1631.json', import.meta.url)));
 const righe = []; let rosso = false;
 const metti = (nome, ok, dett = '') => { righe.push({ nome, ok }); console.log(`  ${ok ? 'ok ' : 'NO '} ${nome}${dett ? ' · ' + dett : ''}`); };
