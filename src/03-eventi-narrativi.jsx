@@ -1551,7 +1551,7 @@ const STORIA_2631=[
     {txt:"🛏️ Mi sdraio sul lettino, comanda lui",ef:{fatigue:-5,morale:2}},{txt:"🍷 «Stasera a cena da me»",ef:{morale:5}}]],
   ["amici","I due compagni che avevi fatto pace te lo ricordano.",d=>{const n=d.sc("wi_compagno_lite",0,2);return n&&`Ti arriva un invito a un battesimo: uno dei due che avevi fatto riappacificare nello spogliatoio, ${_fa2631(n)}, ha scelto l'altro come padrino.`;},[
     {txt:"🎉 Ci vado, in prima fila",ef:{morale:5,fatigue:2}},{txt:"💌 Un regalo e un biglietto lungo",ef:{morale:3,chem:1}}]]
-].map(([k,txt,f,choices])=>({id:"wi_st_"+k,st2631:1,cat:"scelta",txt,choices,cond:p=>{const d=storia2631(p);if(!d)return false;const m=p.impMem||{},o=m["wi_st_"+k];if(o&&(!TORNA2631.includes(k)||absW154(p)-(o.a||0)<114))return false;try{return !!f(d,_v2631(p,k));}catch(_e){return false;}},f2457:p=>{const d=storia2631(p);try{return (d&&f(d,_v2631(p,k)))||txt;}catch(_e){return txt;}}}));
+].map(([k,txt,f,choices])=>({id:"wi_st_"+k,st2631:1,cat:"ricordo",txt,choices,cond:p=>{const d=storia2631(p);if(!d)return false;const m=p.impMem||{},o=m["wi_st_"+k];if(o&&(!TORNA2631.includes(k)||absW154(p)-(o.a||0)<114))return false;try{return !!f(d,_v2631(p,k));}catch(_e){return false;}},f2457:p=>{const d=storia2631(p);try{return (d&&f(d,_v2631(p,k)))||txt;}catch(_e){return txt;}}}));
 STORIA_2631.forEach(x=>WEEKLY_IMPULSES.push(x));
 /* la memoria lunga di questa settimana: mai due in quattro settimane; fra quelle che hanno il loro fatto, prima le gare che si giocano adesso, poi la meno vista */
 function momento2631(p){try{const d=storia2631(p);if(!d)return null;const m=p.impMem||{},now=absW154(p);if(STORIA_2631.some(x=>m[x.id]&&now-(m[x.id].a||0)<4)||!puo2593(p,"storia",{ogni:4,dist:0}).si)return null;

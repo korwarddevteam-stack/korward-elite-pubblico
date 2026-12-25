@@ -7,6 +7,7 @@
 - Al massimo uno ogni quattro settimane, nel registro della regia (`regia2593`, voce «storia», solo testo).
 - Un ricordo unico esce una volta sola in carriera. Sette possono tornare dopo tre stagioni, perché cambiano nomi e numeri: sei di loro hanno anche altre parole.
 - Ordine: seguiti, addii, momenti di calendario, eventi rari (2594), ricordi, mazzo comune.
+- Nella finestra l'etichetta è «Un ricordo che torna», con un'icona sua.
 - Effetti dentro i massimi già esistenti. Nessun campo nuovo obbligatorio nel salvataggio.
 - Contiene l'unione del ramo `claude/project-thread-rk7pxs`, commit 9ff0f852 (regia ed eventi rari).
 
@@ -17,4 +18,5 @@ La sonda si ferma quando l'eroe compie 34 anni: non risponde alla domanda sul ri
 **Guardiano** `npm run storia-2631` (verde; rosso `__CPM_NO_G2631`: cadono A e D). `eta-352`: cinque testi nuovi classificati.
 
 **Girati:** storia-2631, rari-2594, regia-2593, memoria-2393, momenti-2457, finale-2458, eta-352, impulsi-contesto, save-compat, career-critical, salto-1100, test:logic, mappa-unica, audit-copyright, check-src.
+Dopo l'unione con main 7.999.713 rifatti: storia-2631, rari-2594, mappa-unica, salto-1100, eta-352, save-compat, test:logic, check-src.
 **Non girati:** gate 14/14, partita-vera, sentinelle, griglia-mobile, scelte-2569.
