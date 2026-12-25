@@ -2,7 +2,7 @@
 /* [giro 2564 · PO-2791] SONDA (non guardiano): quanto cresce il club dell'eroe in N stagioni simulate con gli handler veri.
    Una riga per stagione: lega, piazzamento, prestigio di base (club.p), spostamento, effettivo, evoluzione, coppe; alla fine
    i club della lega e il confronto coi grandi. L'eroe resta sempre nel club (contratto rinfrescato, offerte chiuse).
-   Env: CLUB=sal STAG=15 SEED=1 OVR0=72 OVR1=88 ANNI=8 (l'eroe passa da OVR0 a OVR1 in ANNI stagioni) FLAG=__CPM_NO_G2564 OUT=file.json */
+   Env: CLUB=sal STAG=15 SEED=1 OVR0=72 OVR1=88 ANNI=8 (l'eroe passa da OVR0 a OVR1 in ANNI stagioni) FLAG=__CPM_NO_G2564 OUT=file.json SALVA=cartella (un salvataggio a stagione) */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const E = process.env, CLUB = E.CLUB || 'sal', STAG = +(E.STAG || 15), SEED = +(E.SEED || 1), O0 = +(E.OVR0 || 72), O1 = +(E.OVR1 || 88), ANNI = +(E.ANNI || 8);
@@ -37,6 +37,7 @@ while (fatte < STAG) {
     const post = await page.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss(); const p = C.snapshot(), id = p.club.id, sh = (p.clubPrestigeShifts || {})[id] || 0, ev = p.clubEvo || {}; return { s: p.season, base: p.club.p, sh, eff: Math.round((p.club.p + sh) * 10) / 10, lgN: p.club.lg, fan: ev.fanbase, std: ev.stadiumTier, bud: Math.round((ev.budget || 0) / 1e6), wage: (p.contract || {}).wage, id, diario: (p.diary || []).filter(d => d && d.season >= p.season - 1 && d.k2564).map(d => d.headline) }; });
     const riga = { stag: post.s - 1, ovr: ovrDi(post.s - 1), ...pre, ...post }; righe.push(riga); fatte++;
     console.log(`S${riga.stag} ovr${riga.ovr} ${pre.lg} ${pre.pos}° ${pre.pt}pt gol${pre.gol}/${pre.pres} coppa ${pre.coppa} eu ${pre.eu || '-'} → base ${post.base} sh ${post.sh} EFF ${post.eff} fan ${post.fan} stadio ${post.std} cassa ${post.bud}M ${pre.id !== post.id ? 'CAMBIO CLUB' : ''} ${post.diario.join(' | ')}`);
+    if (E.SALVA) fs.writeFileSync(`${E.SALVA}/s${post.s}.json`, JSON.stringify({ phase: 'career', player: await page.evaluate(() => window.__CPM_CAREER.snapshot()) }));/* [giro 2567] il salvataggio vero all'inizio di ogni stagione */
     await prepara(post.s); await sleep(250); continue;
   }
   if (String(r.res).startsWith('blocked:')) await page.evaluate(() => window.__CPM_CAREER.clearTournaments());

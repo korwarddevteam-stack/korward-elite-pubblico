@@ -4310,6 +4310,82 @@ function rapporto1008(p){try{if(no1008()||!p||(p.proStatus||"u18")!=="pro")retur
 function tocca1008(p,d){try{if(no1008()||!d||!p)return null;const c=cid1008(p);if(!c)return null;
   const q=(p.pres870&&p.pres870.cid===c)?(+p.pres870.v||0):0;return{cid:c,v:clamp(Math.round(q+d),-100,100),s:p.season||1,w:p.week||1};}catch(_e){return null;}}
 function fascia1008(v){return v>=30?"buono":v<=-30?"teso":"neutro";}
+/* [giro 2588 · PO-2815/2817/2818, Antonio 25/12 13:05 «Il dirigente o il presidente che in momenti particolari della stagione oppure nel periodo natalizio
+   parla con la squadra per festeggiare oppure rincuorare la squadra oppure ringraziare la squadra del lavoro svolto»] QUANDO E COSA DICE.
+   Tre momenti, al massimo uno per tipo a stagione: «natale» (settimane 18-19, la sosta di dicembre), «conforto» (da professionista, fra la 7ª e la 34ª:
+   almeno tre gare di campionato senza vittorie con due sconfitte in zona retrocessione, oppure quattro senza vittorie con tre sconfitte), «grazie» (campionato
+   finito, obiettivo di classifica raggiunto o piazzamento migliore dell'anno prima; mai col titolo o con la salvezza all'ultima giornata, che hanno gia' la loro festa).
+   Le parole partono da fatti veri letti dal salvataggio (posto, punti, strisce, avversari, i tuoi gol, il rapporto col presidente) e chi e' gia' uscito
+   non torna finche' ce ne sono altri: campo pigro pres2588 {v:[{s,w,t}],u:[id usati]}, nessun bump del salvataggio. Rosso window.__CPM_NO_G2588. */
+const no2588=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2588;}catch(_e){return false;}};
+const POSTI2588=["","primi","secondi","terzi","quarti","quinti","sesti","settimi","ottavi","noni","decimi"];
+function stato2588(p){try{const S=p.season||1,W=p.week||1,st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)||(b.gf||0)-(a.gf||0));
+  const i=st.findIndex(r=>r&&r.id===(p.club&&p.club.id)),io=i>=0?st[i]:null,lega=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")).sort((a,b)=>(a.week||0)-(b.week||0)||(a.matchday||0)-(b.matchday||0));
+  const fatte=lega.filter(m=>m.played&&m.result),resta=lega.filter(m=>!m.played);let senza=0,perse=0,fila=0,rotta=false;
+  for(let k=fatte.length-1;k>=0;k--){const r=fatte[k].result;if(r.won)break;senza++;if(!r.drew){perse++;if(!rotta)fila++;}else rotta=true;}
+  const prima=(p.leagueArchive||[]).find(a=>a&&a.season===S-1&&a.playerClubId===(p.club&&p.club.id)&&a.league===(p.club&&p.club.lg))||null,L=typeof lottaSalvezza394==="function"?lottaSalvezza394(p):null,ob=(p.seasonObjectives||[]).find(o=>o&&o.type==="standing");
+  const pos=i+1,lv=typeof livello2413==="function"?livello2413(p.club):1,u18=(p.proStatus||"u18")!=="pro";
+  return {S,W,st,io,pos,n:st.length,posT:pos>0&&pos<=10?POSTI2588[pos]:"al "+pos+"° posto",pts:io?io.pts||0:0,v:io?io.wins||0:0,gioc:io?io.played||0:0,fatte,resta,senza,perse,fila,prima,L,zona:!!(L&&L.inZona),dist:L?L.distanza:0,
+    ult:(fatte[fatte.length-1]||{}).opponentName||"",pros:(resta[0]||{}).opponentName||"",casa:!!(resta[0]||{}).isHome,ob:ob?ob.target:null,gol:p.goals||0,ass:p.assists||0,pres:p.matches||0,cog:String(p.name||"").trim().split(/\s+/).pop()||"",cl:(p.club&&(p.club.n||p.club.name))||"il club",rap:typeof rapporto1008==="function"?rapporto1008(p):0,u18,
+    chi:lv===0||u18?"Il dirigente":"Il presidente",art:lv===0||u18?"dirigente":"presidente"};}catch(_e){return null;}}
+/* quale momento e' aperto adesso (o null) */
+function momento2588(p){try{if(no2588()||!p||!p.club)return null;const F=stato2588(p);if(!F||!F.io||F.gioc<3)return null;const m=p.pres2588||{},visto=t=>(m.v||[]).some(x=>x&&x.s===F.S&&x.t===t);
+  if((F.W===18||F.W===19)&&!visto("natale"))return{tipo:"natale",F};
+  if(F.u18)return null;
+  if(F.W>=7&&F.W<=34&&F.W!==17&&F.W!==18&&F.W!==19&&F.resta.length>=3&&!(F.L&&F.L.retroCerta)&&!visto("conforto")&&((F.zona&&F.senza>=3&&F.perse>=2)||(F.senza>=4&&F.perse>=3))&&(typeof puo2593!=="function"||puo2593(p,"presidente.conforto",{ogni:0,dist:2}).si))return{tipo:"conforto",F};
+  if(!F.resta.length&&F.fatte.length>=10&&!visto("grazie")){const tit=typeof titleClinchedNow==="function"&&titleClinchedNow(p),sal=p.salv394&&p.salv394.s===F.S,pp=F.prima&&F.prima.playerPos||0;
+    if(!tit&&!sal&&!F.zona&&F.pos>1&&((F.ob&&F.pos<=F.ob)||(pp&&F.pos<pp)))return{tipo:"grazie",F,meglio:!!(pp&&F.pos<pp&&!(F.ob&&F.pos<=F.ob)),pp};}
+  return null;}catch(_e){return null;}}
+const _pt2588=n=>n===1?"un punto":n+" punti";
+/* prima frase: il fatto */
+const FATTI2588={
+  n_primo:[F=>`Primi a Natale. Guardatela bene, quella classifica: l'avete scritta voi.`,F=>`${_pt2588(F.pts)} e nessuno davanti. Un Natale così lo aspettavo da un pezzo.`,F=>`In testa alla sosta, con ${F.v} vittorie. Adesso viene il difficile: restarci.`,F=>`Stasera ${F.cl} guarda tutti dall'alto. Godetevelo.`,F=>`Mi chiamano per farmi i complimenti, ma siete voi i primi in classifica.`],
+  n_alto:[F=>`Siamo ${F.posT}, con ${_pt2588(F.pts)}. Alla sosta ci avrei messo la firma.`,F=>`${F.v} vittorie prima di Natale: ne sono fiero, e non lo dico spesso.`,F=>`Siamo ${F.posT}: chi viene a giocare contro di noi adesso ci pensa.`,F=>`${_pt2588(F.pts)} in ${F.gioc} partite. I numeri parlano bene di voi.`,F=>`Lassù ci siamo anche noi: ${F.posT} alla sosta. Teniamocelo stretto.`],
+  n_meta:[F=>`Siamo ${F.posT}, con ${_pt2588(F.pts)}. Né da vantarsi né da vergognarsi: da migliorare.`,F=>`${F.v} vittorie finora. So quanto sono costate, vi ho visti tutti i giorni.`,F=>`La classifica dice ${F.posT}. Io dico che ci manca ancora qualcosa di bello.`,F=>`${F.gioc} partite alle spalle e ${_pt2588(F.pts)} in tasca. Il resto lo scriviamo da gennaio.`,F=>`Metà strada, e siamo lì in mezzo. Mi piace come vi allenate: continuate così.`],
+  n_basso:[F=>`Siamo ${F.posT}, lo so. Ma stasera a questa tavola non si parla di classifica.`,F=>`${_pt2588(F.pts)} sono pochi, ce lo diciamo in faccia. Ma nessuno qui ha mollato.`,F=>`Non è l'autunno che volevamo. Le squadre vere però si vedono da gennaio.`,F=>`Ho visto facce stanche in questi mesi, mai una resa. Per questo brindo con voi.`],
+  n_zona:[F=>`Passiamo il Natale in zona retrocessione. Non mi piace, ma da voi non scappo.`,F=>`La classifica stasera fa male. La tavola è piena lo stesso: siamo una squadra.`,F=>`${_pt2588(F.pts)} e la salvezza da prendere. A gennaio comincia un altro campionato.`,F=>`Fuori ci danno per spacciati. Qui dentro nessuno ci crede, e nemmeno io.`],
+  c_fila:[F=>`${F.fila} sconfitte di fila. Non sono sceso qui per fare processi.`,F=>`Dopo ${F.ult} non ho dormito. Immagino neanche voi.`,F=>`Lo so quante ne abbiamo perse. So anche quante ne possiamo vincere.`],
+  c_senza:[F=>`${F.senza} partite senza vincere. Alzate la testa, per favore.`,F=>`Non vinciamo da ${F.senza} giornate. Succede a tutti, si esce solo insieme.`,F=>`Mi chiedono se cambio qualcosa. Rispondo che ho fiducia in chi è in questa stanza.`],
+  c_zona:[F=>F.dist>0?`Siamo a ${_pt2588(F.dist)} dalla salvezza. Non sono una montagna.`:`Siamo lì, a un passo dalla salvezza. È tutto nelle nostre mani.`,F=>`Siamo in zona retrocessione, e non ho paura a dirlo. Ho paura solo di chi si arrende.`,F=>`Questa città si salva con voi, non con le mie parole. Ma ve le dico lo stesso.`,F=>`Mancano ${F.resta.length} giornate. Bastano e avanzano, se ci crediamo tutti.`],
+  g_ob:[F=>`Volevamo arrivare nei primi ${F.ob}. Siamo ${F.posT}. Grazie.`,F=>`Siamo ${F.posT}, con ${_pt2588(F.pts)}. Avete fatto quello che avevate promesso.`,F=>`${F.v} vittorie e un traguardo centrato. Stasera offro io.`,F=>`Ad agosto vi ho chiesto i primi ${F.ob} posti. Non l'ho dovuto chiedere due volte.`,F=>`Stagione finita, obiettivo raggiunto. Ho una squadra di cui vantarmi.`,F=>`${_pt2588(F.pts)}: me li ricordo quasi tutti, uno per uno.`],
+  g_su:[F=>`L'anno scorso ${F.pp}° posto, quest'anno siamo ${F.posT}. Avete fatto un passo avanti.`,F=>`Dal ${F.pp}° posto a ${F.pos<=10?F.posT:"qui"}: una crescita così non si compra.`,F=>`Siamo cresciuti, lo dice la classifica: ${F.posT}. Grazie a tutti voi.`]};
+/* seconda frase: l'augurio, la carezza o il grazie */
+const SECONDA2588={
+  natale:["Adesso a casa dalle famiglie. Il pallone ci aspetta a gennaio.","Riposatevi, mangiate, abbracciate i vostri. Ve lo siete meritato.","Grazie anche a chi lavora qui dentro e non va mai sul giornale.","Il regalo più bello me lo fate la domenica. Il panettone lo metto io.","Spegnete il telefono almeno per un giorno. È un ordine del club.","Ai vostri figli dite che il loro papà fa parte di qualcosa di bello.","Chi è lontano da casa non passi le feste da solo: la mia porta è aperta.","Un pensiero a chi quest'anno ha lavorato in silenzio e non ha giocato.","Niente discorsi lunghi, si raffredda la cena. Auguri di cuore.","L'anno nuovo comincia da questa tavola: restiamo così, uniti.","Vi chiedo una cosa sola per il nuovo anno: divertitevi quando giocate.","Mangiate pure: con il preparatore ci parlo io.","Una maglia si indossa. Una squadra come questa si costruisce. Buone feste.","Che l'anno nuovo vi porti salute, e a noi qualche gol in più."],
+  conforto:["Io domenica sono in tribuna, come sempre. E so che uscirete a testa alta.","Fate una cosa sola: correte uno per l'altro. Al resto penso io.","Il mister resta, voi restate, io resto. Da qui se ne esce insieme.","Nessuno verrà lasciato solo. Né chi segna, né chi sbaglia.","Dimenticate i giornali. Ricordatevi perché avete cominciato a giocare.","Una vittoria cambia tutto. Andiamo a prenderci la prossima.","Ho visto stagioni peggiori finire con un abbraccio. Può succedere ancora.","Non vi chiedo miracoli: vi chiedo novanta minuti di cuore.","Se avete qualcosa da dirmi, il mio ufficio è aperto. Anche stasera.","Chi porta questa maglia cade e si rialza. Adesso è il momento."],
+  grazie:["Grazie a ognuno di voi, anche a chi ha giocato meno.","Dietro ogni punto c'è una mattina di allenamento. Io le ho viste tutte.","Andate in vacanza fieri. Da luglio si ricomincia, e si alza l'asticella.","Un grazie al mister e a chi lavora qui dall'alba. Senza di loro niente.","Le maglie si scoloriscono, stagioni così restano.","La gente vi ferma per strada e sorride. È il risultato più bello.","Non so cosa succederà nel mercato. So cosa avete fatto voi quest'anno.","Riposatevi. Poi tornate con la stessa fame."]};
+/* parole per te: solo se i fatti ci sono */
+const PERTE2588={
+  buono:[F=>F.gol>=5&&`E ${F.cog}, ${F.gol} gol: continua così, che qui ti vogliamo bene.`,F=>`${F.cog}, di te mi fido. Trascinali.`,F=>F.ass>=4&&`${F.cog}, ${F.ass} assist: gli altri segnano anche grazie a te.`],
+  teso:[F=>`Con qualcuno di voi ho discusso. Stasera no: stasera siamo una squadra.`,F=>`${F.cog}, ne parleremo. Ma non oggi: oggi si sta insieme.`]};
+const BRINDISI2588={natale:["Buon Natale a tutti!","Alla squadra!","A noi, e a chi ci aspetta a casa!","Buone feste!","All'anno che viene!","Alla salute di tutti voi!"],grazie:["A voi!","Alla squadra!","Alla prossima stagione!","A tutti noi!"]};
+const BRINDA2588=["A chi mi passa il pallone!","A questo gruppo: non lo cambierei.","A noi, sempre uno per l'altro!","A chi corre quando io non ce la faccio più!","Alla squadra, prima di tutto!","A chi stasera sparecchia!","Ai compagni: fuori dal campo siete anche meglio.","All'anno nuovo, insieme!"];
+const GRAZIE2588=["Grazie per averci creduto.","Grazie, a nome di tutti. Ripagheremo sul campo.","Grazie di esserci sempre, anche quando si perde.","Un grazie a chi ci fa sentire a casa.","Grazie. Il prossimo brindisi speriamo di farlo con una coppa.","Grazie della fiducia: la sento, e pesa il giusto."];
+/* sceglie senza ripetere: fra i non usati col seme della stagione; se sono finiti, il piu' vecchio */
+function pesca2588(L,pre,usati,h){const c=L.map((x,i)=>({x,id:pre+i})).filter(a=>a.x),liberi=c.filter(a=>!usati.includes(a.id));if(!c.length)return null;
+  return liberi.length?liberi[h%liberi.length]:c.slice().sort((a,b)=>usati.lastIndexOf(a.id)-usati.lastIndexOf(b.id))[0];}
+function dati2588(p,m){try{const F={...m.F,pp:m.pp},t=m.tipo,us=(p.pres2588&&p.pres2588.u)||[],seme=k=>_mix32(hashStr((p.name||"")+"|2588|"+t+"|"+F.S+"|"+k))>>>0,id=[];
+  const q=F.n?F.pos/F.n:0.5,cat=t==="natale"?(F.pos===1?"n_primo":F.zona?"n_zona":q<=0.35?"n_alto":q<=0.7?"n_meta":"n_basso"):t==="conforto"?(F.zona?"c_zona":F.fila>=3?"c_fila":"c_senza"):m.meglio?"g_su":"g_ob";
+  const pe=(L,pre,k)=>{const r=pesca2588(L,pre,us,seme(k));if(r)id.push(r.id);return r?r.x:"";};
+  const f1=pe(FATTI2588[cat].map(f=>f(F)),cat,"a");let f2="";
+  if(!F.u18&&Math.abs(F.rap)>=30&&seme("r")%100<60){const k=F.rap>0?"buono":"teso",r=pesca2588(PERTE2588[k].map(f=>f(F)||null),k+t,us,seme("p"));if(r&&!us.includes(r.id)){f2=r.x;id.push(r.id);}}
+  if(!f2)f2=pe(SECONDA2588[t].map(x=>F.u18&&/figli|preparatore|non ha giocato/.test(x)?null:x),"s_"+t,"b");
+  const nat=t==="natale",chi=F.chi+" · "+F.cl;
+  return{tipo:t,vr:F.S-1,f2588:t==="conforto",chi,ids:id,frase1:f1,frase2:f2,capNome:"presidente-"+((p&&p.club)||""),capRuolo:chi,frase:f1,parole:f2,testata:nat?"Brindisi di Natale":t==="grazie"?"Il grazie del club":"Il club vi è vicino",
+    brindisi:t==="conforto"?"":pe(BRINDISI2588[t],"b_"+t,"c"),domanda:"Ti passano la parola. Cosa dici?",
+    scelte:nat?[{k:"compagni",t:"Brinda ai compagni",dici:pe(BRINDA2588,"m","d"),eff:"Intesa di squadra +2 · Morale +2"},{k:"presidente",t:"Ringrazia il "+F.art,dici:pe(GRAZIE2588,"g","e"),eff:F.u18?"Morale +4":"Rapporto col presidente +3 · Morale +2"}]:null};}catch(_e){return null;}}
+try{if(typeof window!=="undefined"&&/[?&]cpmtest=1/.test(location.search))window.__CPM_2588={momento:momento2588,dati:dati2588,applica:applica2588,frasi:{FATTI2588,SECONDA2588,PERTE2588,BRINDISI2588,BRINDA2588,GRAZIE2588}};}catch(_e){}
+/* gli effetti: uno solo, alla fine della scena (o al «Salta»); senza scelta resta il morale */
+function applica2588(p,D,come,k){if(!p||!D)return p;const m=p.pres2588||{},S=p.season||1,W=p.week||1;if((m.v||[]).some(x=>x.s===S&&x.t===D.tipo))return p;
+  const q={...p,pres2588:{v:[...(m.v||[]),{s:S,w:W,t:D.tipo,k:k||null}].slice(-60),u:[...(m.u||[]).filter(x=>!D.ids.includes(x)),...(come==="no"?[]:D.ids)].slice(-90)}};if(come==="no")return q;
+  if(typeof segna2593==="function"){const g=segna2593(p,"presidente."+D.tipo,D.vr|0);if(g)q.regia2593=g;}/* la regia comune delle scene (giro 2593), se c'e' */
+  const u18=(p.proStatus||"u18")!=="pro";let mo=D.tipo==="natale"?2:D.tipo==="conforto"?4:3;
+  if(D.tipo==="natale"&&k==="compagni")q.teamChemistry=clamp((p.teamChemistry!=null?p.teamChemistry:60)+2,0,100);
+  if(D.tipo==="natale"&&k==="presidente"){if(u18)mo+=2;else{const r=typeof tocca1008==="function"?tocca1008(p,3):null;if(r)q.pres870=r;}}
+  q.morale=clamp((p.morale!=null?p.morale:70)+mo,0,100);const sc=D.scelte&&D.scelte.find(x=>x.k===k);
+  q.diary=capDiary([...(p.diary||[]),{season:S,week:W,type:"story",e:D.tipo==="natale"?"🎄":D.tipo==="conforto"?"🤝":"🥂",headline:D.tipo==="natale"?"Il brindisi di Natale":D.tipo==="conforto"?"Il club nello spogliatoio":"Il grazie di fine stagione",body:`${D.chi.split(" · ")[0]} alla squadra: «${D.frase1}»${sc?` Tu: «${sc.dici}»`:""}`,color:TH.goldText}]);
+  return q;}
+/* fine 2588 */
 /* rinnovo: moltiplicatore dell'offerta di partenza (±8%) e soglia di fiducia sotto cui il club non tratta */
 function stipendio1008(p){return 1+0.08*rapporto1008(p)/100;}
 function sogliaRifiuto1008(p){return rapporto1008(p)<=-50?48:40;}
@@ -65994,6 +66070,7 @@ const LUCI1895={
   bordocampo:{da:[-6,8,3],c:[0,0,-0.5],r:6,o:0.45,y:0.03,alto:3.2},
   gala:{da:[-3.2,6.5,2.4],c:[0,0,-0.8],r:5,o:0.7,y:0.04,alto:3.2},
   presentazione:{da:[7,12,-8],c:[0,0,6.5],r:11,o:0.6,y:0.03,alto:3,solo:1},
+  sala2588:{da:[2.4,5,2.2],c:[0,0,-0.6],r:3.6,o:0.42,alto:2.5},
   autografi:{da:[5,7,-5.5],c:[0,0,-1],r:8,o:0.48,alto:4.6},
 };
 /* [giro 1899 · PO-2126] LE OMBRE SUL PIANO E SUL MURO. Sala stampa, ufficio e firma si guardano dalla scrivania in su: l'ombra a terra li' non si vede, e mani,
@@ -76338,6 +76415,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         const b=s<0?0:s<TT.cap?0:s<TT.alza?1:s<TT.taglio?2:s<TT.nero?3:4;if(!G.beats)G.beats=[0];if(b!==G.beat){G.beat=b;G.beats.push(b);setBeat(b);}
         if(s>=TT.fine){if(!G.fineS)G.fineS=G.tScena;finisci('fine');}return s;}
       if(D){/* [giro 879] 0 stanza · 1 il capitano parla · 2 la scelta (la cronologia aspetta) · 3 la risposta · 4 il nero */
+        if(D.f2588&&s>=TT.scelta&&!sceltaRef.current)sceltaRef.current='ascolta';/* [giro 2588] nessuna scelta: dopo la prima frase viene la seconda */
         if(s>=TT.scelta&&!sceltaRef.current){s=TT.scelta;tPronta=now-s*1000;G.tScena=+s.toFixed(2);}
         const b=s<0?0:s<TT.cap?0:s<TT.scelta?1:!sceltaRef.current?2:s<TT.scelta+TT.risp?3:4;if(b!==G.beat){G.beat=b;setBeat(b);}
         if(sceltaRef.current&&s>=TT.scelta+TT.risp+TT.nero){if(!G.fineS)G.fineS=G.tScena;finisci('fine');}return s;}
@@ -76449,14 +76527,15 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,_prR,_prP]).then(([pkg,_v,rohr,po])=>{if(!alive)return;if(!pkg){G.errore=G.errore||'corpi';return;}
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||(po&&(po.animations||[]).find(c=>c&&c.name===n))||null;
       const fai=(o)=>{const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
-        const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const kit=mi?kitMi:kitCasa;
+        const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
         const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;
         try{if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined));}catch(_e){}
         if(mi){try{if(K&&K._vesti573)K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
+        if(pres)try{if(K&&K._vesti573)K._vesti573(av,'tuta',kit);}catch(_e){}/* l'abito lo da' il kit (giro 1902) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
         try{cgCorporatura(av,{girth:o.eroe?ce431.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
         if(festa)av.userData.corpo1879='festa';/* [giro 1879] */
-        const fg=(typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,'spogliatoio',o.eroe?'eroe':(mi?'mister':'compagno'),mi?'mister':undefined):null;
+        const fg=(typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,'spogliatoio',o.eroe?'eroe':pres?'presidente':(mi?'mister':'compagno'),pres?'dirigente':mi?'mister':undefined):null;
         if(fg)G.figurine++;else{try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
         if(mi&&av.userData.chi240)av.userData.chi240.tipo='mister';
         av.position.set(o.x,0,o.z);av.rotation.y=o.ry||0;scene.add(av);
@@ -76987,18 +77066,21 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     return <div data-cpm="spogliatoio854" data-dopo879="1" style={{position:"fixed",inset:0,zIndex:1000,background:"#0b0d12",overflow:"hidden"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
     <div style={{position:"absolute",left:0,right:0,top:0,padding:"calc(env(safe-area-inset-top,0px) + 12px) 16px 0",display:"flex",alignItems:"center",justifyContent:"space-between",pointerEvents:"none"}}>
-      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.82)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)",...etich1775()}}>Spogliatoio · Sconfitta {D.io}-{D.lo}</div>
+      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.82)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)",...etich1775()}}>{D.f2588?<>{D.testata}</>:<>Spogliatoio · Sconfitta {D.io}-{D.lo}</>}</div>
       <button data-cpm="salta854" onClick={()=>finisci('salta')} style={{pointerEvents:"auto",minHeight:44,minWidth:88,padding:"0 16px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(10,12,18,0.62)",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>Salta ⏭</button>
     </div>
     <div data-cpm="frase879" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",opacity:(beat===1||beat===2||beat===3)?1:0,transition:"opacity .5s",pointerEvents:"none"}}>
       <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
         {beat<3?<>
-          <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{D.capRuolo} · {D.capNome}</div>
+          <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{D.capRuolo}{D.f2588?null:<> · {D.capNome}</>}</div>
           <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>«{D.frase}»</div>
-          {beat===2&&<div data-cpm="scelta879" style={{pointerEvents:"auto",display:"flex",gap:SP.sm,marginTop:SP.md,flexWrap:"wrap",justifyContent:"center"}}>
+          {beat===2&&!D.f2588&&<div data-cpm="scelta879" style={{pointerEvents:"auto",display:"flex",gap:SP.sm,marginTop:SP.md,flexWrap:"wrap",justifyContent:"center"}}>
             <button data-cpm="parla879" onClick={()=>scegli879('parla')} style={{minHeight:52,flex:"1 1 140px",padding:"0 14px",borderRadius:RAD.md,border:"none",background:TINTE.oro,color:"#111",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>🗣️ Prendi la parola</button>
             <button data-cpm="taci879" onClick={()=>scegli879('taci')} style={{minHeight:52,flex:"1 1 140px",padding:"0 14px",borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(255,255,255,0.08)",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>🤐 Resta in silenzio</button>
           </div>}
+        </>:D.f2588?<>
+          <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{D.capRuolo}</div>
+          <div data-cpm="parole2588" style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>«{D.parole}»</div>
         </>:<>
           {scelta==='parla'?<><div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>Tu</div><div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>«{D.parole}»</div></>
             :<div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3,fontStyle:"italic"}}>Resti in silenzio.</div>}
@@ -77028,6 +77110,219 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
 try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_387={dati:datiFestaTitolo387,on:_g387};window.__CPM_394F=datiFestaSalvezza394;window.__CPM_434F=datiFascia434;}catch(_e387){}/* [PO-387] solo banco */
 try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_CONTA854=contaSpogliatoio854;window.__CPM_879={conta:contaSconfitta879,settimana:settimana879,esito:esito879,dati:datiSconfitta879,SPOG879};window.__CPM_882={conta:contaFesta882,gol:golDecisivo882,dati:datiFesta882,voce:vocefesta882,capFoto:capFoto882,T:TEMPI882,TF:TEMPI_FESTA,varia:scenaVaria};window.__CPM_APRI854=(p)=>{try{if(!_g854())return null;let el=document.getElementById('banco854');if(el){try{el._r.unmount();}catch(_e){}el.remove();}
   el=document.createElement('div');el.id='banco854';document.body.appendChild(el);const r=ReactDOM.createRoot(el);el._r=r;r.render(React.createElement(Spogliatoio854,Object.assign({},p,{onFine:(come)=>{try{window.__CPM_FINE854=come;}catch(_e){}}})));return true;}catch(e){return String(e&&e.message||e);}};}}catch(_e854){}
+/* [giro 2588 · PO-2815, Antonio 25/12 13:05 «Il dirigente o il presidente che in momenti particolari della stagione oppure nel periodo natalizio parla con la
+   squadra per festeggiare oppure rincuorare la squadra oppure ringraziare la squadra del lavoro svolto, sempre come scene 3D spot»] IL PRESIDENTE PARLA ALLA
+   SQUADRA. Una tavolata nella sala del club: lui in piedi in fondo col bicchiere in mano, la squadra seduta ai lati, il mister accanto. Due frasi legate a
+   fatti veri (dati2588 in src/03), una scelta tua (solo a Natale), il brindisi, il nero. Tre sale secondo il club (livello2413): la mensa con la tovaglia di
+   carta e i bicchieri di plastica e il dirigente in felpa; la sala del club; la sala elegante coi completi scuri. A Natale albero, luci, festoni, panettone e due cappellini;
+   nel «grazie» di fine stagione fiori e trofei. Il conforto nei momenti neri usa invece lo spogliatoio (Spogliatoio854, ramo f2588).
+   I bicchieri: sul tavolo finche' la mano non li prende, poi nella mano (IK di _mano1019 dopo la regola delle spalle, disfatta in testa al fotogramma).
+   Sotto ?cpmtest=1 spenta salvo window.__CPM_G2588_ON. Rosso window.__CPM_NO_G2588. Testimone window.__CPM_G2588. */
+const TEMPI2588={parla:1.8,due:5.4,scelta:9.0,brindisi:3.6,nero:0.8};
+/* il cappello di Babbo Natale: cono che ricade di lato, bordo e pompon bianchi. Tutto in una maglia */
+function _cappello2588(T){const h=0.25,c=new T.CylinderGeometry(0.012,0.112,h,18,8,true),p=c.attributes.position;
+  for(let i=0;i<p.count;i++){const t=(p.getY(i)+h/2)/h,e=Math.max(0,t-0.25)/0.75;p.setXYZ(i,p.getX(i)+0.135*e*e,p.getY(i)+h/2-0.115*e*e,p.getZ(i)*1.12-0.02*e);}c.computeVertexNormals();
+  const o=new T.TorusGeometry(0.112,0.025,8,20);o.rotateX(Math.PI/2);o.scale(1,1.15,1.12);const m=_unisci1772(T,[[c,'#c4161c',0,0,0],[o,'#f4f2ee',0,0.004,0],[new T.SphereGeometry(0.032,10,8),'#f4f2ee',0.15,h-0.125,-0.02]],new T.MeshStandardMaterial({vertexColors:true,roughness:0.95,side:T.DoubleSide}));return m;}
+/* l'albero di Natale: i rami del giro 2054, palle e luci sul bordo dei palchi, stella, pacchi. Le luci in due gruppi che respirano a turno */
+function _natale2588(T,k,c1,c2){const G=new T.Group(),S=0.205*k,al=new T.Mesh(_abete1759(T),new T.MeshStandardMaterial({color:0x2f6b3a,vertexColors:true,roughness:0.95,side:T.DoubleSide}));al.scale.setScalar(S);al.position.y=-0.12*k;G.add(al);
+  const L=[[new T.CylinderGeometry(0.05*k,0.06*k,0.4*k,10),'#4a3220',0,0.3*k,0],[new T.CylinderGeometry(0.17*k,0.13*k,0.24*k,16),'#7a1f22',0,0.12*k,0]],A=[],B=[],pal=['#c9202b','#e2b53e',c1,'#e9edf2',c2==='#ffffff'?'#e2b53e':c2],lu=['#ffd98a','#ffe9c0','#ff9d7a'];
+  const sf=new T.SphereGeometry(1,10,8),pt=new T.SphereGeometry(1,6,5),su=(i,n,a)=>{const t=Math.pow((i+0.5)/n,1.25),y=(2.5+t*6.4)*S-0.12*k,r=(2.42*(1-t*0.86)+0.05)*S*a,u=i*2.39996+0.4;return [Math.cos(u)*r,y,Math.sin(u)*r];};
+  for(let i=0;i<34;i++){const q=su(i,34,0.97);L.push([sf,pal[i%5],q[0],q[1]-0.02,q[2],0,0,0,(0.030-0.010*i/34)*k]);}
+  for(let i=0;i<70;i++){const q=su(i+0.37,70,0.93);(i%2?A:B).push([pt,lu[i%3],q[0],q[1],q[2],0,0,0,0.0095*k]);}
+  {const s=new T.Shape();for(let i=0;i<10;i++){const r=i%2?0.045:0.11,a=i*Math.PI/5+Math.PI/2;s[i?'lineTo':'moveTo'](Math.cos(a)*r*k,Math.sin(a)*r*k);}s.closePath();A.push([new T.ExtrudeGeometry(s,{depth:0.02,bevelEnabled:false}),'#ffd257',0,9.75*S-0.1*k,-0.01]);}
+  [[0.42,0.24,0.2,'#b3202a','#f0d9a0',0.4],[-0.36,0.3,0.26,c1,'#f4f1ea',-0.3],[0.12,0.44,0.15,'#e8e2d2','#b3202a',0.15]].forEach(([x,z,h,a,n,r])=>{const w=0.26;L.push([new T.BoxGeometry(w,h,w*0.8),a,x*k,h/2,z*k,0,r,0],[new T.BoxGeometry(0.035,h+0.006,w*0.8+0.006),n,x*k,h/2,z*k,0,r,0],[new T.BoxGeometry(w+0.006,h+0.006,0.035),n,x*k,h/2,z*k,0,r,0]);});
+  G.add(_unisci1772(T,L,new T.MeshStandardMaterial({vertexColors:true,roughness:0.35,metalness:0.12})));const lA=_unisci1772(T,A,new T.MeshBasicMaterial({vertexColors:true})),lB=_unisci1772(T,B,new T.MeshBasicMaterial({vertexColors:true}));G.add(lA,lB);G.userData.luci=[lA,lB];return G;}
+/* il festone d'abete: una catenaria di ciuffi verdi con le palline. pezzi per _unisci1772 */
+function _festone2588(T,x0,x1,y,giu,z,oro,luci){const n=Math.max(14,Math.round((x1-x0)*13)),ci=new T.ConeGeometry(0.036,0.13,5),pa=new T.SphereGeometry(0.026,8,6),lu=new T.SphereGeometry(0.009,5,4),L=[];
+  for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,yy=y-giu*4*t*(1-t);for(let q=0;q<3;q++){const a=q*2.1+i*1.7;L.push([ci,q===1?'#2c5a34':q?'#376b3c':'#21482a',x,yy+Math.sin(a)*0.028,z+0.03+Math.cos(a)*0.022,Math.cos(a)*0.9,a*0.3,1.1+Math.sin(a)*0.8]);}if(i%4===2)L.push([pa,i%8===2?'#c9202b':oro,x,yy-0.05,z+0.06]);if(i%2)luci.push([lu,'#ffe2a0',x,yy+0.03*Math.sin(i*2.3),z+0.085]);}return L;}
+/* piani con la loro tela in una maglia sola (posizioni gia' nel mondo) */
+function _fondi2588(T,L){const G=new T.BufferGeometry(),A={position:[],normal:[],uv:[]};for(const g0 of L){const g=g0.toNonIndexed();for(const k in A)A[k].push(...g.attributes[k].array);g.dispose();g0.dispose();}for(const k in A)G.setAttribute(k,new T.Float32BufferAttribute(A[k],k==='uv'?2:3));return G;}
+function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,trofei=null,onFine=null}){
+  const D=dati||{},nat=D.tipo==='natale';const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const [scelta,setScelta]=React.useState(null);const sRef=React.useRef(null),fineRef=React.useRef(false),cb=React.useRef(onFine);cb.current=onFine;
+  const conScelta=!!(D.scelte&&D.scelte.length);
+  const finisci=React.useCallback(come=>{if(fineRef.current)return;fineRef.current=true;try{if(window.__CPM_G2588)window.__CPM_G2588.fine=come;}catch(_e){}try{if(cb.current)cb.current(come,sRef.current);}catch(_e){}},[]);
+  const scegli=k=>{if(sRef.current||fineRef.current)return;sRef.current=k;setScelta(k);try{if(window.__CPM_G2588)window.__CPM_G2588.scelta=k;}catch(_e){}};
+  React.useEffect(()=>{const host=ref.current,TT=TEMPI2588,lv=livello2413(club);
+    const G={tipo:D.tipo,liv:lv,pronta:false,corpi:0,beat:0,beats:[0],tScena:0,errore:null,mani:{},presi:0,fine:null,fot:0};try{window.__CPM_G2588=G;}catch(_e){}
+    let alive=true,raf=0,t0=-1,avvio=performance.now(),virt=avvio;const VL=_vl2055();
+    const ritmo=()=>{const p=_passo1040(),d=_fermoVelo1029(VL);let now;if(p){if(!(d>0))virt+=p*1000;now=virt;}else{now=performance.now();avvio+=d;if(t0>=0)t0+=d;}
+      if(t0<0&&(G.pronta||now-avvio>5000))t0=now;let s=t0<0?-1:(now-t0)/1000;
+      try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){if(window.__CPM_SCEGLI2588&&s>=TT.scelta&&!sRef.current)scegli(window.__CPM_SCEGLI2588);if(window.__CPM_FERMA2588!=null&&s>+window.__CPM_FERMA2588){s=+window.__CPM_FERMA2588;t0=now-s*1000;}}}catch(_e){}/* solo banco */
+      if(conScelta&&s>=TT.scelta&&!sRef.current){s=TT.scelta;t0=now-s*1000;}
+      G.tScena=+s.toFixed(2);const b=s<TT.parla?0:s<TT.due?1:s<TT.scelta?2:conScelta&&!sRef.current?3:s<TT.scelta+TT.brindisi?4:5;if(b!==G.beat){G.beat=b;G.beats.push(b);setBeat(b);}
+      if(s>=TT.scelta+TT.brindisi+TT.nero)finisci('fine');return s;};
+    const T=typeof THREE!=='undefined'?THREE:null;let renderer=null;if(T&&host){try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){G.errore='webgl';}}
+    if(!renderer){const iv=setInterval(()=>{if(alive)ritmo();},120);return()=>{alive=false;clearInterval(iv);};}
+    const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());renderer.setClearColor(0x0b0d12,1);
+    host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
+    const scene=new T.Scene();scene.userData.capelli1029=1024;if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'sala2588'});
+    const fovV=()=>{const a=W()/H();return a<1?Math.min(74,2*Math.atan(Math.tan(31*Math.PI/180)/a)*180/Math.PI):44;};const cam=new T.PerspectiveCamera(fovV(),W()/H(),0.1,40);
+    const c1=(club&&club.c)||'#6c1f2e',c2=(club&&club.c2)||'#f5f5f5',nomeClub=String((club&&club.n)||'Il club'),FONT="'Barlow Condensed','Barlow',Arial,sans-serif";
+    const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=2;return t;};
+    const R=n=>{const v=Math.sin(n*12.9898+lv*3.1+4.1)*43758.5453;return v-Math.floor(v);},scuro=(h,k)=>'#'+new T.Color(h).lerp(new T.Color(0x14161c),k).getHexString();
+    /* ── la sala ── */
+    /* di anno in anno la sala non e' mai la stessa: lato dell'albero e della finestra, tovaglia, dolce, scritta, chi porta il cappellino (vr2588 = la stagione) */
+    const vr=Math.max(0,D.vr|0),Q=vr%2?-1:1;const X=[2.35,2.7,3.2][lv],HS=[2.85,3.05,3.5][lv],ZB=[-2.75,-3.0,-3.25][lv],ZF=3.5,PR=ZF-ZB,ZM=(ZF+ZB)/2;
+    const pavT=tela(256,256,(g,w,h)=>{if(!lv){g.fillStyle='#a9aca6';g.fillRect(0,0,w,h);for(let i=0;i<1600;i++){g.fillStyle=i%2?'rgba(255,255,255,0.12)':'rgba(50,55,55,0.12)';g.fillRect(R(i)*w,R(i+5000)*h,2,2);}g.strokeStyle='rgba(60,66,70,0.35)';g.lineWidth=2;g.strokeRect(0,0,w/2,h/2);g.strokeRect(w/2,h/2,w/2,h/2);return;}
+      const L=lv===1?['#8a5c36','#7d5230','#94653d','#84572f']:['#4a2f1e','#42291a','#533522','#3d2617'];g.fillStyle=L[1];g.fillRect(0,0,w,h);for(let r=0;r<8;r++){const y=r*32,d=(r*83)%128;for(let q=-1;q<3;q++){g.fillStyle=L[(r*3+q+4)%4];g.fillRect(q*128+d,y,126,30);g.fillStyle='rgba(0,0,0,0.07)';for(let j=0;j<4;j++)g.fillRect(q*128+d,y+4+j*7+R(r*9+q+j)*3,126,1);}}});
+    pavT.wrapS=pavT.wrapT=T.RepeatWrapping;pavT.repeat.set(X*0.9,PR*0.45);const pav=new T.Mesh(new T.PlaneGeometry(X*2,PR),new T.MeshStandardMaterial({map:pavT,roughness:lv===2?0.32:0.6}));pav.rotation.x=-Math.PI/2;pav.position.z=ZM;scene.add(pav);
+    const muroT=tela(512,512,(g,w,h)=>{const zo=h*[0.62,0.66,0.64][lv];if(!lv){g.fillStyle='#d8d2c2';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=i%2?'rgba(255,255,255,0.06)':'rgba(70,60,45,0.05)';g.fillRect(R(i+90)*w,R(i+7000)*h,3+i%5,2);}g.fillStyle=scuro(c1,0.15);g.fillRect(0,zo,w,h-zo);g.fillStyle='#f0ede4';g.fillRect(0,zo-5,w,5);}
+      else{g.fillStyle=lv===1?'#cfc3ab':'#2c3038';g.fillRect(0,0,w,h);g.fillStyle=lv===1?'rgba(120,95,60,0.10)':'rgba(214,180,110,0.09)';for(let x=8;x<w;x+=32)g.fillRect(x,0,lv===1?14:3,zo);g.fillStyle=lv===1?'#6e4a2d':'#1d1f25';g.fillRect(0,zo,w,h-zo);for(let q=0;q<4;q++){g.strokeStyle=lv===1?'rgba(0,0,0,0.35)':'rgba(214,180,110,0.65)';g.lineWidth=lv===1?4:2;g.strokeRect(q*128+14,zo+20,100,h-zo-52);g.strokeStyle='rgba(255,255,255,0.10)';g.lineWidth=2;g.strokeRect(q*128+18,zo+24,100,h-zo-52);}g.fillStyle=lv===1?'#8a6240':'#b8935a';g.fillRect(0,zo-7,w,7);}
+      g.fillStyle='rgba(0,0,0,0.45)';g.fillRect(0,h-14,w,14);});muroT.wrapS=T.RepeatWrapping;
+    {const P=[],pn=(w,x,z,ry)=>{const g=new T.PlaneGeometry(w,HS),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*w/HS);g.rotateY(ry);g.translate(x,HS/2,z);P.push({geo:g,m4:new T.Matrix4()});};pn(X*2,0,ZB,0);pn(PR,-X,ZM,Math.PI/2);pn(PR,X,ZM,-Math.PI/2);pn(X*2,0,ZF,Math.PI);
+      const mt=new T.MeshStandardMaterial({map:muroT,roughness:0.9});scene.add(new T.Mesh(_fondi2588(T,P.map(p=>p.geo)),mt));
+      const so=new T.Mesh(new T.PlaneGeometry(X*2,PR),new T.MeshStandardMaterial({color:lv===2?0x4a4640:0xe6e2d8,emissive:lv===2?0x14110d:0x2c2a26,roughness:1}));so.rotation.x=Math.PI/2;so.position.set(0,HS,ZM);scene.add(so);}
+    const F=[],LU=[],O=[],V=[];/* fermi opachi · luminosi · oro e metallo · vetro */const box=(w,h,d,c,x,y,z,ry)=>F.push([new T.BoxGeometry(w,h,d),c,x,y,z,0,ry||0,0]);
+    /* lampade */
+    if(lv===0)for(const z of [-1.2,1.2]){box(1.3,0.05,0.32,'#e8e8e4',0,HS-0.03,z);LU.push([new T.BoxGeometry(1.2,0.02,0.24),'#fffaf0',0,HS-0.065,z]);}
+    else if(lv===1)for(const z of [-0.2]){O.push([new T.CylinderGeometry(0.008,0.008,0.3,6),'#b8935a',0,HS-0.15,z]);F.push([new T.CylinderGeometry(0.1,0.24,0.2,24,1,true),scuro(c1,0.1),0,HS-0.36,z]);LU.push([new T.SphereGeometry(0.085,16,12),'#fff0cf',0,HS-0.42,z]);}
+    else{O.push([new T.CylinderGeometry(0.012,0.012,0.6,6),'#d6b46e',0,HS-0.3,-0.4],[new T.TorusGeometry(0.42,0.014,6,28),'#d6b46e',0,HS-0.62,-0.4,Math.PI/2],[new T.TorusGeometry(0.24,0.012,6,22),'#d6b46e',0,HS-0.47,-0.4,Math.PI/2]);for(let i=0;i<14;i++){const e=i<9,a=i/(e?9:5)*Math.PI*2,r=e?0.42:0.24;LU.push([new T.SphereGeometry(0.03,8,6),'#fff1cc',Math.cos(a)*r,HS-(e?0.58:0.43),-0.4+Math.sin(a)*r]);}}
+    /* il muro di fondo: scritta, stemma, finestra con la neve */
+    const scritta=nat?[['BUON NATALE A TUTTI','AUGURI A TUTTI','BUONE FESTE RAGAZZI'],['BUONE FESTE','BUON NATALE','AUGURI RAGAZZI']][lv?1:0][vr%3]:['GRAZIE RAGAZZI','GRAZIE A TUTTI','FIERI DI VOI'][vr%3];
+    {const w=lv?1.9:2.1,ban=new T.Mesh(new T.PlaneGeometry(w,w*0.17),new T.MeshStandardMaterial({roughness:0.9,transparent:!lv,map:tela(768,130,(g,W0,h)=>{const N=scritta.length;if(!lv){/* lettere di cartoncino appese a un filo */g.clearRect(0,0,W0,h);g.strokeStyle='#6b6458';g.lineWidth=2;g.beginPath();g.moveTo(0,14);g.quadraticCurveTo(W0/2,40,W0,14);g.stroke();g.textAlign='center';g.textBaseline='middle';for(let i=0;i<N;i++){if(scritta[i]===' ')continue;const x=(i+0.5)*W0/N,y=66+Math.sin((i+0.5)/N*Math.PI)*12;g.save();g.translate(x,y);g.rotate((R(i+40)-0.5)*0.16);g.fillStyle=[c1,'#c9202b','#2c6b3a'][i%3];g.fillRect(-W0/N*0.46,-44,W0/N*0.92,84);g.fillStyle='#fff8ea';g.font='900 64px '+FONT;g.fillText(scritta[i],0,2);g.restore();}}
+        else{g.fillStyle=lv===2?'#1b1d23':scuro(c1,0.1);g.fillRect(0,0,W0,h);g.strokeStyle='#d6b46e';g.lineWidth=4;g.strokeRect(8,8,W0-16,h-16);g.fillStyle='#f0d9a0';g.textAlign='center';g.textBaseline='middle';g.font='800 76px '+FONT;g.fillText(scritta.split('').join(' '),W0/2,h/2+4,W0-70);}})}));ban.position.set(lv?0:-0.22*Q,HS-0.52,ZB+0.03);scene.add(ban);}
+    {const q=new T.Mesh(new T.PlaneGeometry(0.56,0.56),new T.MeshStandardMaterial({roughness:0.7,map:tela(256,256,(g,w,h)=>{g.fillStyle='#f3ede1';g.fillRect(0,0,w,h);if(club)try{g.save();g.translate(24,24);g.scale(2.08,2.08);_disegna1838(g,club);g.restore();}catch(_e){g.restore();}})}));const y=HS-1.14;q.position.set(-0.02,y,ZB+0.035);scene.add(q);const oc=lv?'#b8935a':'#3a3f46';for(const s of [-1,1]){box(0.64,0.045,0.05,oc,-0.02,y+s*0.3,ZB+0.03);box(0.045,0.64,0.05,oc,-0.02+s*0.3,y,ZB+0.03);}}
+    {const fx=X*0.66*Q,fw=lv===2?1.0:0.86,fh=lv===2?1.9:1.15,fy=lv===2?1.55:1.72;const fin=new T.Mesh(new T.PlaneGeometry(fw,fh),new T.MeshBasicMaterial({map:tela(192,320,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);if(nat){s.addColorStop(0,'#0c1530');s.addColorStop(1,'#33456b');}else{s.addColorStop(0,'#5d7fb4');s.addColorStop(0.7,'#f0b98a');s.addColorStop(1,'#e59a6a');}g.fillStyle=s;g.fillRect(0,0,w,h);
+        g.fillStyle=nat?'#141b2c':'#4b4a55';g.fillRect(0,h*0.72,w,h*0.28);for(const x of [0.16,0.8]){g.fillRect(w*x,h*0.42,4,h*0.32);g.fillStyle=nat?'#fff3cf':'#d8d3cc';g.fillRect(w*x-12,h*0.38,28,14);g.fillStyle=nat?'#141b2c':'#4b4a55';}g.fillStyle=c1;g.fillRect(0,h*0.72,w,5);
+        if(nat){for(let i=0;i<150;i++){g.fillStyle='rgba(255,255,255,'+(0.35+0.6*R(i+300)).toFixed(2)+')';g.beginPath();g.arc(R(i+400)*w,R(i+600)*h,0.8+R(i+800)*1.7,0,7);g.fill();}g.fillStyle='#e9eef6';g.fillRect(0,h-22,w,22);}})}));fin.position.set(fx,fy,ZB+0.03);scene.add(fin);const tc=lv?'#efe9dc':'#dfe2e2';for(const s of [-1,1]){box(fw+0.12,0.06,0.07,tc,fx,fy+s*(fh/2+0.03),ZB+0.04);box(0.06,fh+0.06,0.07,tc,fx+s*(fw/2+0.03),fy,ZB+0.04);}box(0.035,fh,0.05,tc,fx,fy,ZB+0.045);box(fw,0.035,0.05,tc,fx,fy+0.1,ZB+0.045);
+      if(lv)for(const s of [-1,1])for(let i=0;i<4;i++)F.push([new T.CylinderGeometry(0.045,0.055,fh+0.45,8),scuro(c1,i%2?0.32:0.18),fx+s*(fw/2+0.06+i*0.065),fy+0.02,ZB+0.1]);}
+    /* le pareti ai lati: fotografie di squadra incorniciate, e la porta dal lato di chi guarda */
+    {const fo=tela(256,170,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'#8fb0cf');s.addColorStop(0.5,'#c8d6df');s.addColorStop(0.51,'#4f8a45');s.addColorStop(1,'#3b7036');g.fillStyle=s;g.fillRect(0,0,w,h);for(let r=0;r<2;r++)for(let i=0;i<6;i++){const x=34+i*37+r*9,y=62+r*34;g.fillStyle=['#e3b690','#b98660','#8a5c40'][(i*2+r)%3];g.beginPath();g.arc(x,y,8,0,7);g.fill();g.fillStyle=c1;g.fillRect(x-13,y+9,26,30);g.fillStyle=c2;g.fillRect(x-13,y+17,26,4);}});
+      const mf=new T.MeshStandardMaterial({map:fo,roughness:0.6}),FF=[];for(const s of [-1,1])for(let i=0;i<3;i++){const z=-1.5+i*1.55,m=new T.PlaneGeometry(0.78,0.52);m.rotateY(-s*Math.PI/2);m.translate(s*(X-0.03),1.85,z);FF.push(m);box(0.035,0.6,0.86,lv===2?'#8f6f3c':'#2a2521',s*(X-0.012),1.85,z);}
+      scene.add(new T.Mesh(_fondi2588(T,FF),mf));box(0.98,2.1,0.06,lv?'#5d3d25':'#8d949a',X*0.45,1.05,ZF-0.03);box(1.1,0.07,0.08,lv?'#3f2817':'#6f757a',X*0.45,2.13,ZF-0.03);O.push([new T.SphereGeometry(0.03,10,8),'#d6b46e',X*0.45-0.4,1.02,ZF-0.09]);}
+    /* ── la tavola: piano, tovaglia che scende ai bordi, piatti, posate, bottiglie, panettone o fiori ── */
+    const TY=0.755,TW=0.86,TZ0=-1.42,TZ1=1.02,TL=TZ1-TZ0,TZ=(TZ0+TZ1)/2,tov=nat?(lv===2?['#f2efe8','#f2efe8','#24523a'][vr%3]:['#b5222b','#2a6140','#f0ebdf'][vr%3]):(lv===2||vr%2?'#f2efe8':scuro(c1,0.05));
+    box(TW,0.03,TL,tov,0,TY-0.015,TZ);for(const s of [-1,1]){box(0.012,0.13,TL,tov,s*(TW/2),TY-0.075,TZ);box(TW,0.13,0.012,tov,0,TY-0.075,TZ+s*TL/2);}
+    box(0.24,0.004,TL+0.02,nat?(lv===2?['#a81f28','#24523a','#d9b566'][vr%3]:['#f4efe2','#f4efe2','#b5222b'][vr%3]):(vr%2&&lv<2?c1:c2),0,TY+0.002,TZ);/* il runner */for(const x of [-1,1])for(const z of [TZ0+0.12,TZ1-0.12])box(0.06,TY-0.04,0.06,lv?'#3b2617':'#8b9096',x*0.34,(TY-0.04)/2,z);
+    const POSTI=[];for(const s of [-1,1])for(let i=0;i<3;i++)POSTI.push({s,z:-0.95+i*0.74,x:s*0.80,ry:s<0?Math.PI/2+0.42:-Math.PI/2-0.42});/* eroe: il piu' vicino a chi guarda, a sinistra */
+    const pia=new T.CylinderGeometry(0.115,0.075,0.016,24),dent=new T.CylinderGeometry(0.078,0.078,0.004,24),fet=(()=>{const f=new T.Shape();f.moveTo(0,0);f.lineTo(0.088,0);f.absarc(0,0,0.088,0,0.72,false);f.closePath();const g=new T.ExtrudeGeometry(f,{depth:0.07,bevelEnabled:false,curveSegments:6});g.rotateX(-Math.PI/2);return g;})(),cro=fet.clone();cro.scale(1.02,0.16,1.02);
+    POSTI.forEach((p,i)=>{const x=p.s*0.285,z=p.z-0.1;F.push([pia,'#f4f3ef',x,TY+0.01,z],[dent,lv===2?'#e2c98a':'#dfe0dc',x,TY+0.019,z]);if(nat)F.push([fet,'#eac36c',x-0.03,TY+0.022,z+0.02,0,i*1.3,0],[cro,'#7a4a22',x-0.03,TY+0.09,z+0.02,0,i*1.3,0]);
+      box(0.17,0.005,0.075,nat?'#2f7040':lv===2?c1:'#efe9dc',x,TY+0.004,z+0.155);box(0.15,0.004,0.013,'#d3d8df',x,TY+0.009,z+0.14);box(0.14,0.004,0.013,'#d3d8df',x,TY+0.009,z+0.168);box(0.15,0.004,0.013,'#d3d8df',x,TY+0.004,z-0.135);});
+    const bott=(x,z,oro)=>{const pr=[[0.036,0],[0.038,0.01],[0.038,0.15],[0.034,0.19],[0.016,0.235],[0.014,0.29],[0,0.29]].map(a=>new T.Vector2(...a));F.push([new T.LatheGeometry(pr,14),oro?'#23452c':'#3a1f22',x,TY,z],[new T.CylinderGeometry(0.0385,0.0385,0.07,14,1,true),'#ece2c8',x,TY+0.09,z]);O.push([new T.CylinderGeometry(0.016,0.021,0.075,10),oro?'#d6b04a':'#9a2028',x,TY+0.262,z]);};
+    bott(0.07,-0.98,true);bott(-0.06,0.42,true);if(lv)bott(0.05,-0.05,false);
+    if(nat){/* il panettone: pirottino a pieghe, cupola con la crosta e i canditi; uno gia' tagliato */
+      F.push([new T.CylinderGeometry(0.16,0.16,0.012,28),lv?'#d9dde2':'#e9e6dd',0,TY+0.012,-0.5]);if(vr%2){/* il pandoro: stella a otto punte che sale stringendosi, spolverata di zucchero */const st=new T.Shape();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?0.094:0.128;st[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q);}st.closePath();const g=new T.ExtrudeGeometry(st,{depth:0.2,bevelEnabled:false});g.rotateX(-Math.PI/2);const q=g.attributes.position;for(let i=0;i<q.count;i++){const t=1-0.34*q.getY(i)/0.2;q.setX(i,q.getX(i)*t);q.setZ(i,q.getZ(i)*t);}g.computeVertexNormals();const z=g.clone();z.scale(1.015,0.32,1.015);F.push([g,'#d79a3e',0,TY+0.018,-0.5],[z,'#fbf6ea',0,TY+0.16,-0.5,0,0,0,[0.785,1,0.785]]);}
+      else{const cup=new T.SphereGeometry(0.118,20,10,0,Math.PI*2,0,Math.PI/2);cup.scale(1,0.72,1);const pir=new T.CylinderGeometry(0.112,0.1,0.105,24,1);F.push([pir,'#6b3f20',0,TY+0.07,-0.5],[cup,'#a9672c',0,TY+0.12,-0.5]);
+      for(let i=0;i<16;i++){const a=R(i+20)*6.28,b=0.25+R(i+60)*0.95;F.push([new T.SphereGeometry(0.009,6,5),i%3?'#4a2814':'#e0a33c',Math.sin(b)*Math.cos(a)*0.118,TY+0.12+Math.cos(b)*0.085,-0.5+Math.sin(b)*Math.sin(a)*0.118]);}}
+      for(let i=0;i<9;i++)F.push([new T.SphereGeometry(0.028,8,6),i%4===3?'#7a4a22':'#e58a2a',Math.cos(i*2.4)*0.06*(i?1:0),TY+0.03+(i>5?0.035:0),0.7+Math.sin(i*2.4)*0.06*(i?1:0)]);F.push([new T.CylinderGeometry(0.115,0.07,0.035,20,1,true),'#efe9dc',0,TY+0.018,0.7]);}
+    else{F.push([new T.CylinderGeometry(0.05,0.04,0.12,14),'#e9ebee',0,TY+0.06,-0.45]);for(let i=0;i<22;i++){const a=i*2.4,r=0.02+0.075*Math.sqrt(i/22);F.push([new T.SphereGeometry(0.027,8,6),[c1,'#f3efe6',c2,'#4c7a3e'][i%4],Math.cos(a)*r,TY+0.17+0.05*(1-i/22)+R(i)*0.015,-0.45+Math.sin(a)*r]);}
+      F.push([new T.CylinderGeometry(0.13,0.11,0.07,26),'#f6efe2',0,TY+0.05,0.68],[new T.CylinderGeometry(0.131,0.131,0.012,26,1,true),c1,0,TY+0.06,0.68],[new T.CylinderGeometry(0.16,0.16,0.012,26),'#d9dde2',0,TY+0.01,0.68]);}
+    if(lv===2)for(const z of [-0.78,0.2]){O.push([new T.CylinderGeometry(0.012,0.04,0.16,10),'#d6b46e',0,TY+0.08,z]);F.push([new T.CylinderGeometry(0.011,0.012,0.15,8),'#f7f2e6',0,TY+0.235,z]);LU.push([new T.SphereGeometry(0.011,6,6),'#ffd98a',0,TY+0.325,z,0,0,0,[1,1.8,1]]);}
+    /* ── il Natale: albero, festoni ── · ── la fine stagione: la vetrina ── */
+    let alb=null,vet=null;if(nat){alb=_natale2588(T,[0.86,1.0,1.22][lv],c1,c2);alb.position.set((-X+[0.62,0.7,0.85][lv])*Q,0,ZB+[0.6,0.68,0.85][lv]);scene.add(alb);const oro='#e2b53e';for(const l of [_festone2588(T,-X+0.05,X-0.05,HS-0.13,0.09,ZB,oro,LU)])for(const p of l)F.push(p);
+      if(lv)for(const s of [-1,1]){/* la ghirlanda sulla porta e le candele no: due stelle di carta alle pareti */const L=[];L.push([new T.TorusGeometry(0.17,0.045,6,18),'#2c5a34',s*(X-0.05),2.42,0.02,0,Math.PI/2,0],[new T.SphereGeometry(0.035,8,6),'#c9202b',s*(X-0.1),2.27,0.02]);for(const p of L)F.push(p);}}
+    const VT=trofei2413(trofei,club);G.trofei=VT.length;if(!nat&&VT.length)try{vet=vetrina2413(T,{trofei:VT,liv:lv,c:c1,base:0.8,vetro:false});vet.position.set((-X+0.62)*Q,0,ZB+0.32);vet.rotation.y=0.35*Q;scene.add(vet);}catch(_e){}
+    const muto=new T.MeshStandardMaterial({vertexColors:true,roughness:0.72});const env=typeof riflessi1750==='function'?riflessi1750('sala',true):null;
+    scene.add(_unisci1772(T,F,muto));if(O.length)scene.add(_unisci1772(T,O,new T.MeshStandardMaterial({vertexColors:true,roughness:0.28,metalness:env?1:0.6,envMap:env,envMapIntensity:1.5})));const luM=_unisci1772(T,LU,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}));scene.add(luM);
+    /* ── luci: le stesse forze dello spogliatoio (la pelle e' tarata li') ── */
+    scene.add(new T.AmbientLight(0xc6c4cc,0.42));scene.add(new T.HemisphereLight(0xfff0da,0x3a332c,0.35));for(const z of [-1.3,0.9]){const l=new T.PointLight(0xffe4bd,0.72,8,1.6);l.position.set(0,Math.min(2.7,HS-0.35),z);scene.add(l);}
+    {const k=new T.DirectionalLight(0xffffff,0.35);k.position.set(1.5,3,4);scene.add(k);const f=new T.PointLight(0xffe6cc,0.7,9,1.2);f.position.set(0.4,1.6,2.4);scene.add(f);if(alb){const a=new T.PointLight(0xffc06a,0.35,2.6,1.6);a.position.set(alb.position.x+0.4*Q,1.2,alb.position.z+0.4);scene.add(a);}}
+    const omb=typeof _ombre1029==='function'?_ombre1029(scene,[pav]):null;
+    /* il bicchiere: flute (sala), calice semplice (club), bicchiere di plastica (mensa); il vino e' un pezzo a parte, colorato */
+    const flute=lv>0,PB=flute?0.105:0.036;/* quota della presa */const vM=new T.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:0.12,side:T.DoubleSide,depthWrite:false});/* vetro e vino in una maglia sola: la trasparenza sta nel colore dei vertici (r127+), un disegno per bicchiere */
+    const vG=new T.LatheGeometry((flute?[[0.030,0],[0.028,0.003],[0.004,0.008],[0.0038,0.075],[0.014,0.088],[0.023,0.115],[0.024,0.15],[0.0205,0.19]]:[[0.026,0],[0.028,0.002],[0.037,0.112],[0.0385,0.112]]).map(a=>new T.Vector2(...a)),16),wG=flute?new T.CylinderGeometry(0.0215,0.012,0.058,14):new T.CylinderGeometry(0.0335,0.0285,0.072,14);wG.translate(0,flute?0.12:0.042,0);
+    const bG=(()=>{const P=[],N=[],C=[];for(const [g0,c,a] of [[wG,'#efc65c',0.9],[vG,lv?'#eef6fb':'#f7f7f5',lv?0.36:0.58]]){const g=g0.toNonIndexed(),q=new T.Color(c);P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)C.push(q.r,q.g,q.b,a);g.dispose();g0.dispose();}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,4));return G;})();
+    const calice=()=>{const g=new T.Mesh(bG,vM);g.renderOrder=3;scene.add(g);return g;};
+    /* ── i corpi ── */
+    const U=[],S={};const _v=new T.Vector3(),_w=new T.Vector3(),_q=new T.Quaternion();
+    const URL='./assets/cgtrader-review-lod1-kit-adapter.glb',pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB(URL):Promise.resolve(null);if(typeof copri233==='function')try{copri233(host,[URL],pr,'sala2588');}catch(_e){}
+    Promise.all([pr,typeof voltiPronti225==='function'?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){G.errore='corpi';return;}
+      const clip=n=>(pkg.animations||[]).find(c=>c&&c.name===n)||null,cS=clip('sit-to-stand'),cI=clip('idle'),K=typeof kitCG489==='function'?kitCG489(new Map()):null,ce=typeof corpoEroe431==='function'?corpoEroe431(avatarId):{height:1.86,girth:1};
+      const kC=typeof buildKit==='function'?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kC.stemma=club;const abito=Object.assign({},kitPres1902(c1,c2)),kP=lv===2?Object.assign({},abito,{shirt:'#3a3f4a',pantaloni:'#30353f'}):lv?abito:Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,scuro(c1,0.2),c2));/* il dirigente del piccolo club: felpa sociale */
+      const fai=o=>{const f4=(!o.eroe&&!o.dir&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null,alt=o.eroe?Math.min(1.95,ce.height||1.86):o.dir?1.79:f4?f4.h:1.8;
+        const kit=o.dir?kP:lv===2?abito:kC,av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{if(K){K._applyHyperKit(av,kit,null,undefined);if(K._vesti573)K._vesti573(av,'tuta',kit);}}catch(_e){}
+        const ap=typeof appearanceFromSeed==='function'?appearanceFromSeed(hashStr((o.mister?'mister/':'giocatore/')+_slugVolto(o.nome||('s2588_'+o.i)))):null;try{cgCorporatura(av,{girth:o.eroe?ce.girth:o.dir?1.04:(f4?f4.girth:(ap&&ap.girth)||1)});}catch(_e){}
+        const fg=typeof figurina240==='function'?figurina240(av,o.nome||('ospite'+o.i),'spogliatoio',o.eroe?'eroe':o.dir?'presidente':o.mister?'mister':'compagno',o.dir?'dirigente':o.mister?'mister':undefined):null;if(!fg)try{if(ap)cgCapelli142(av,ap);}catch(_e){}
+        av.position.set(o.x,0,o.z);av.rotation.y=o.ry;scene.add(av);const B={};av.traverse(b=>{if(b.isBone)B[b.name]=b;});const u={av,B,alt,o,mx:new T.AnimationMixer(av),sed:!!o.sed,ch:o.ch,suola:0.126*alt/1.8};
+        const c=o.sed?cS:cI;if(c){const a=u.mx.clipAction(c);a.play();if(o.sed){a.time=0.02+R(o.i+70)*0.09;a.paused=true;}else{a.time=R(o.i+80)*5;a.timeScale=0.55+R(o.i+90)*0.2;}u.mx.update(0);}
+        u.sg=typeof _sguardo891==='function'?_sguardo891(av):null;u.vetro=calice();U.push(u);return u;};
+      S.pres=fai({i:10,dir:true,nome:'presidente-'+(club||''),x:0,z:TZ0-0.42,ry:0});/* per primo: la fila dei volti cuoce il suo per primo */S.mister=fai({i:11,mister:true,nome:(mister&&mister.name)||'Il mister',x:0.86*Q,z:TZ0-0.36,ry:-0.42*Q});
+      const cg=(compagni||[]).filter(c=>c&&c.name&&c.name!==heroName);let k=0;POSTI.forEach((p,i)=>{const io=i===2,c=io?null:(cg[k++]||{name:null});const u=fai({i,eroe:io,nome:io?(heroName||'eroe'):c.name,x:p.x,z:p.z,ry:p.ry,sed:true});if(u){u.p=p;if(io)S.eroe=u;/* seduti: il bacino sul posto, la sedia sotto */
+          _suola(u);u.av.updateMatrixWorld(true);u.B.pelvis.getWorldPosition(_v);u.av.position.x+=p.x-_v.x;u.av.position.z+=p.z-_v.z;u.av.updateMatrixWorld(true);u.B.pelvis.getWorldPosition(_v);u.casa=u.av.position.clone();SED.push([_v.x,_v.y-0.115,_v.z,p.ry+Math.PI]);}});
+      if(lv===2)S.vice=fai({i:12,mister:true,nome:'direttore/'+((club&&club.id)||'x'),x:-0.82*Q,z:TZ0-0.5,ry:0.4*Q});
+      for(const u of U)if(!u.sed)u.casa=u.av.position.clone();
+      sedie();if(nat)for(const i of [[1,3],[0,4],[5],[3,0],[1]][vr%5]){const u=U.find(q=>q.o.i===i);if(!u)continue;const h=_cappello2588(T);scene.add(h);u.cap=h;_vestiCap(u);}
+      G.corpi=U.length;G.pronta=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G2588_DBG={U,S,scene,cam,renderer};}catch(_e){}
+    }).catch(e=>{G.errore='caricamento: '+String(e&&e.message||e).slice(0,90);});
+    const SED=[];/* le sedie: una maglia sola */
+    const sedie=()=>{const L=[],s=new T.Vector3(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0),leg=lv===2?'#2a1c13':lv?'#5d3d25':'#6d747b',cu=lv===2?scuro(c1,0.35):lv?scuro(c1,0.2):'#3f5f8a',pz=[[0.44,0.05,0.42,cu,0,0,0],[0.42,0.34,0.035,cu,0,0.42,0.2],[0.035,0.62,0.035,leg,-0.2,0.28,0.205],[0.035,0.62,0.035,leg,0.2,0.28,0.205]];
+      for(const [x,y,z,ry] of SED){q.setFromAxisAngle(Y,ry);const met=(w,h,d,c,px,py,pz2)=>{s.set(px,py,pz2).applyQuaternion(q);L.push([new T.BoxGeometry(w,h,d),c,x+s.x,y+s.y,z+s.z,0,ry,0]);};pz.forEach(a=>met(...a));for(const a of [-1,1])for(const b of [-1,1])met(0.032,y,0.032,leg,a*0.19,-y/2,b*0.18);}scene.add(_unisci1772(T,L,muto));};
+    const _suola=u=>{const a=u.B.foot_l,b=u.B.foot_r;if(!a||!b)return;u.av.updateMatrixWorld(true);u.av.position.y+=u.suola-Math.min(a.getWorldPosition(_v).y,b.getWorldPosition(_w).y);};
+    /* il cappellino segue la testa: riferimento del corpo diritto portato nell'osso (come lo sguardo del giro 891) */
+    const _vestiCap=u=>{let sm=null;u.av.traverse(o=>{if(!sm&&o.isSkinnedMesh&&o.skeleton&&o.skeleton.bones.includes(u.B.head))sm=o;});if(!sm)return;const p=new T.Vector3(),s=new T.Vector3(),q=new T.Quaternion();new T.Matrix4().copy(sm.skeleton.boneInverses[sm.skeleton.bones.indexOf(u.B.head)]).invert().premultiply(sm.bindMatrix).decompose(p,q,s);u.qCap=q.invert();u.smCap=sm;u.cCap=_cranio2345(u.av,u.B.head);};
+    const cappelli=()=>{for(const u of U){if(!u.cap)continue;const h=u.B.head;u.av.updateMatrixWorld(true);const a=h.getWorldQuaternion(new T.Quaternion()).normalize(),m=u.smCap.getWorldQuaternion(new T.Quaternion()).normalize().invert(),r=u.av.getWorldQuaternion(new T.Quaternion()).normalize();
+      u.cap.quaternion.copy(a.multiply(u.qCap).multiply(m).multiply(r));if(u.cCap)h.localToWorld(_v.copy(u.cCap));else h.getWorldPosition(_v);const kk=u.alt/1.8;u.cap.scale.setScalar(kk);_w.set(0,CAP.y*kk,CAP.z*kk).applyQuaternion(u.cap.quaternion);u.cap.position.copy(_v).add(_w);}};
+    const CAP={y:0.045,z:-0.012};
+    /* ── il braccio destro e il bicchiere: posa (0 riposo) → presa sul tavolo → brindisi. Pesi e tempi diversi per ognuno ── */
+    const sm=x=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k);},OSB=['upperarm_r','lowerarm_r','lowerarm_twist_01_r','hand_r'];for(const d of ['thumb','index','middle','ring','pinky'])for(let i=1;i<4;i++)OSB.push(d+'_0'+i+'_r');
+    const disfa=u=>{if(u.sal){for(const [b,q] of u.sal)b.quaternion.copy(q);u.sal=null;}},A3=[0.42,0.06,0.9],P3=[0.9,0,-0.42];/* dita · palmo, nel riferimento del corpo (+x = sua sinistra) */
+    const presa=new T.Vector3(),spalla=new T.Vector3(),mira=new T.Vector3(),su=new T.Vector3();
+    const braccio=(u,s)=>{const i=u.o.i,sta=!u.sed,tb=s-TT.scelta-(u===S.pres?0:0.25+R(i+120)*0.45),k=u.alt/1.8;let w=1,al=0;
+      if(conScelta&&!sRef.current)al=0;else al=sm((tb-(sta?0:0.55))/0.8);if(!sta)w=(conScelta&&!sRef.current)?0:sm(tb/0.55);
+      u.av.updateMatrixWorld(true);u.av.getWorldQuaternion(_q).normalize();u.B.upperarm_r.getWorldPosition(spalla);
+      /* dove sta il bicchiere: sul tavolo, davanti al petto di chi e' in piedi, in alto al brindisi (con un tocco di vita) */
+      if(!u.tav){u.tav=new T.Vector3(sta?0:u.p.s*0.27,TY+0.002,sta?0:u.p.z-0.245);}
+      if(sta)presa.set(0.05,-0.27*k,0.30*k).applyQuaternion(_q).add(spalla);else presa.copy(u.tav).setY(TY+PB);
+      const os=Math.sin(s*(1.3+R(i+130)*0.5)+i)*0.008;su.set(sta?-0.08:-0.03,(0.10+0.06*R(i+140))*k+os,(sta?0.38:0.41-0.03*R(i+150))*k).applyQuaternion(_q).add(spalla);mira.copy(presa).lerp(su,al);if(!sta)mira.y+=0.05*Math.sin(Math.PI*al);
+      if(w>0){u.sal=OSB.map(n=>u.B[n]).filter(Boolean).map(b=>[b,b.quaternion.clone()]);const a=_v.set(...A3).normalize().clone(),p=_w.set(...P3).normalize().clone(),t=mira.clone().addScaledVector(a.clone().applyQuaternion(_q),-0.088*k).addScaledVector(p.clone().applyQuaternion(_q),-(flute?0.026:0.045)*k);
+        const r=_mano1019(u.av,'r',t,[a.x,a.y,a.z],[0.05,1,0.05],[-0.55,-1,-0.1],true);_presa1019(u.av,'r',flute?1.15:0.85);u.B.hand_r.userData.perno1875=0;if(r&&w>=1){G.mani[i]=Math.max(G.mani[i]||0,r.scarto);}
+        if(w<1)for(const [b,q] of u.sal){const f=b.quaternion.clone();b.quaternion.copy(q).normalize().slerp(f,w);}u.av.updateMatrixWorld(true);}
+      if(sta||w>=1){if(!u.preso){u.preso=true;G.presi++;}/* nella mano: il punto del palmo misurato sull'osso, il bicchiere resta quasi diritto */const h=u.B.hand_r.getWorldPosition(_v),a=_w.set(...A3).normalize().applyQuaternion(_q);h.addScaledVector(a,0.088*k);a.set(...P3).normalize().applyQuaternion(_q);h.addScaledVector(a,(flute?0.026:0.045)*k);
+        u.vetro.position.copy(h);u.vetro.position.y-=PB;u.vetro.rotation.set(0.05*al,0,0.04*al*Math.sin(i));}
+      else if(!u.preso)u.vetro.position.copy(u.tav);};
+    /* ── le inquadrature ── */
+    const cp=new T.Vector3(),cg=new T.Vector3(),tp=new T.Vector3(),tg=new T.Vector3();let bP=-1,s0=0;const clock=new T.Clock();const PZ=TZ0-0.42;
+    const PARLA={f:null,t:new T.Vector3(),has:false};
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);try{const t9=window.__CPM_TOCCO219;if(!window.__CPM_NO_G219&&t9&&(t9.n>0||t9.tieni)&&performance.now()<t9.fino){if(t9.n>0)t9.n--;clock.getDelta();return;}}catch(_e){}
+      const dt=_passo1040()||Math.min(0.05,clock.getDelta());if(_passo1040())clock.getDelta();G.fot++;const s=ritmo(),b=G.beat;
+      if(G.pronta){for(const u of U){disfa(u);_gambeGiu1821(u.av);_maniGiu1884(u.av);_respiraGiu2224(u.av);u.mx.update(dt);u.av.position.x=u.casa.x;u.av.position.z=u.casa.z;}
+        /* chi parla: il braccio libero accompagna le frasi, lo sguardo gira fra i seduti; al brindisi guarda tutti */
+        const pr=S.pres;if(pr){if(!PARLA.f)PARLA.f=_parla884(pr.av);const w=sm((s-TT.parla+0.3)/0.5)*(1-sm((s-TT.scelta+0.3)/0.5));if(PARLA.f){pr.av.updateMatrixWorld(true);PARLA.f(w*0.85,Math.max(0,s-TT.parla)*0.8);}
+          const sed=U.filter(u=>u.sed),q=sed[[1,4,0,5,2,3][Math.floor(Math.max(0,s)/1.5)%6]%sed.length];if(q){q.B.head.getWorldPosition(_v);if(!PARLA.has){PARLA.t.copy(_v);PARLA.has=true;}else PARLA.t.lerp(_v,Math.min(1,dt/0.35));if(pr.sg)pr.sg(0.8,PARLA.t);}}
+        for(const u of U){if(u===pr||!u.sg||!pr)continue;pr.B.head.getWorldPosition(_v);_v.y-=0.03;_v.x+=(R(u.o.i+160)-0.5)*0.15;u.sg(0.72+0.2*R(u.o.i+170)+0.06*Math.sin(s*0.7+u.o.i*1.9),_v);}
+        for(const u of U){_suola(u);if(!u.sed){try{_gambeSu1821(u.av,0.32,1);if(!(u===pr&&s>TT.parla-0.4&&s<TT.scelta+0.3))braccia_SF3(u.av,12);}catch(_e){}}try{_respira2224(u.av,{mani:false,k:1});}catch(_e){}try{if(_spalle146(_ossa23(u.av),null,0))G.spalle=(G.spalle|0)+1;if(!u.sed)_piedi1716(u.av,0.012);if(u.sed)_maniSu1884(u.av,1);}catch(e){G.err=String(e&&e.message||e);}}
+        for(const u of U)try{braccio(u,s);}catch(e){G.errB=String(e&&e.message||e);}
+        cappelli();if(G.fot%30===0)for(const u of U)try{rifaiPelle240(u.av);}catch(_e){}}
+      if(alb){const l=alb.userData.luci;for(let i=0;i<2;i++){const v=0.62+0.38*Math.sin((s+5)*1.5+i*Math.PI);l[i].material.color.setRGB(v,v,v);}}
+      /* 0 la sala dal fondo · 1 lui, oltre le teste · 2 la squadra, da dietro la sua spalla · 3 tu · 4 il brindisi */
+      if(b===0){const k=sm((s+0.4)/(TT.parla+0.4));tp.set((0.75-0.4*k)*Q,1.95-0.12*k,2.75-0.5*k);tg.set(-0.05*Q,1.02,-1.6);}
+      else if(b===1){const k=sm((s-TT.parla)/3.6);tp.set((0.3-0.12*k)*Q,1.6,0.42-0.32*k);tg.set(0.06*Q,1.38,PZ);}
+      else if(b===2){const k=sm((s-TT.due)/3.6);tp.set(0.3-0.3*k,1.98,Math.max(ZB+0.22,PZ-0.75));tg.set(0,0.98,0.2);}
+      else if(b===3){const e=S.eroe;let x=-0.8,y=1.2,z=0.5;if(e){e.B.head.getWorldPosition(_v);x=_v.x;y=_v.y;z=_v.z;}tp.set(x+0.78,y+0.17,z-1.02);tg.set(x+0.1,y-0.17,z);}
+      else{const k=sm((s-TT.scelta)/2.6);tp.set(0.12,1.78+0.22*k,1.25+0.95*k);tg.set(0,1.12,-1.35);}
+      if(bP!==b)for(const u of U){/* la squadra vista da lui: chi e' in piedi sta dietro la camera */const su2=u.sed||b!==2;u.av.visible=su2;u.vetro.visible=su2;}
+      if(bP!==b&&!(b===5)){cp.copy(tp);cg.copy(tg);bP=b;}else{cp.lerp(tp,Math.min(1,dt*3));cg.lerp(tg,Math.min(1,dt*3));}cam.position.copy(cp);cam.lookAt(cg);s0=s;
+      if(omb)omb.agg(U.filter(u=>!u.sed).map(u=>u.av))/* chi e' seduto ha l'ombra della tavola */;_antiZ1241(scene,'sala2588',renderer);renderer.render(scene,cam);try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('sala2588-'+b,renderer,scene,cam);}catch(_e){}};
+    tick();const onR=()=>{try{cam.aspect=W()/H();cam.fov=fovV();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};window.addEventListener('resize',onR);
+    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(env)env.dispose();const e=vet&&vet.userData.vetrina2413.env;if(e)e.dispose();}catch(_e){}try{U.forEach(u=>u.mx.stopAllAction());}catch(_e){}
+      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(x=>{if(x.map)x.map.dispose();if(x.dispose)x.dispose();});});}catch(_e){}try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}try{renderer.domElement.remove();}catch(_e){}};
+  },[]);
+  const sc=scelta&&(D.scelte||[]).find(x=>x.k===scelta),btn={minHeight:52,flex:"1 1 140px",padding:"6px 12px",borderRadius:RAD.md,fontWeight:800,fontSize:FS.body,cursor:"pointer"};
+  return <div data-cpm="discorso2588" data-tipo={D.tipo||""} style={{position:"fixed",inset:0,zIndex:1000,background:"#0b0d12",overflow:"hidden"}}>
+    <div ref={ref} style={{position:"absolute",inset:0}}/>
+    <div style={{position:"absolute",left:0,right:0,top:0,padding:"calc(env(safe-area-inset-top,0px) + 12px) 16px 0",display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm,pointerEvents:"none"}}>
+      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.88)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)",...etich1775(),minWidth:0}}>{D.testata}</div>
+      <button data-cpm="salta2588" onClick={()=>finisci('salta')} style={{pointerEvents:"auto",flexShrink:0,minHeight:44,minWidth:88,padding:"0 16px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(10,12,18,0.62)",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>Salta ⏭</button>
+    </div>
+    <div data-cpm="frase2588" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",opacity:beat>=1&&beat<=4?1:0,transition:"opacity .5s",pointerEvents:"none"}}>
+      <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.76)",color:"#fff"}}>
+        {beat<3?<>
+          <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{D.chi}</div>
+          <div data-cpm="testo2588" style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>«{beat===2?D.frase2:D.frase1}»</div>
+        </>:beat===3?<>
+          <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>{D.domanda}</div>
+          <div data-cpm="scelta2588" style={{pointerEvents:"auto",display:"flex",gap:SP.sm,marginTop:SP.md,flexWrap:"wrap",justifyContent:"center"}}>
+            {(D.scelte||[]).map((x,i)=><button key={x.k} data-cpm={"scelta2588-"+x.k} onClick={()=>scegli(x.k)} style={{...btn,border:i?"1px solid rgba(255,255,255,0.45)":"none",background:i?"rgba(255,255,255,0.08)":TINTE.oro,color:i?"#fff":"#111"}}>{x.t}</button>)}
+          </div>
+        </>:<>
+          <div style={{fontSize:FS.bodyLg,fontWeight:800,lineHeight:1.3}}>{sc?<>«{sc.dici}»</>:<>«{D.brindisi}»</>}</div>
+          {sc&&sc.eff&&<div data-cpm="effetto2588" style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",marginTop:6}}>{sc.eff}</div>}
+        </>}
+      </div>
+    </div>
+    <div style={{position:"absolute",inset:0,background:"#000",opacity:beat>=5?1:0,transition:"opacity .7s",pointerEvents:"none"}}/>
+  </div>;
+}
 /* [giro 1020 · PO-1209 «Il viaggio di trasferta», versione PICCOLA scelta dal PO sulla scheda del 15/12 («Fai più piccola»)]
    IL PULLMAN CHE ARRIVA ALLO STADIO. Prima delle trasferte che contano (peso della gara >= 6, oppure Coppa Europa in trasferta) il
    gioco, uscendo dal pre-partita verso le formazioni, mostra una breve scena 3D VISTA DA FUORI: piazzale di notte, la facciata dello
@@ -87214,6 +87509,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
   const[fascia434,setFascia434]=useState(null);/* [PO-434] la consegna della fascia nello spogliatoio: {fascia,rosa,mister} finche' la scena e' aperta */
+  const[pres2588,setPres2588]=useState(null);/* [giro 2588] il presidente parla alla squadra: {dati,rosa} finche' la scena e' aperta */
   /* [PO-434] la fascia per merito si controlla a ogni settimana (i tre percorsi della settimana cambiano `week`): quando il merito
      dell'eroe supera quello del capitano, la fascia passa a lui (isCaptain, captainSince) e il vecchio capitano diventa l'ex capitano;
      fascia434 {s,w,ex,exNum,vista:false} fa comparire in Home il riquadro «Il mister ti aspetta nello spogliatoio». */
@@ -87937,7 +88233,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const scena1307Ref=useRef(false);/* [giro 1307] scena a tutto schermo aperta (vedi l'effetto sotto notify) */
   /* [giro 1308 · PO-1535] le altre scene e cerimonie a tutto schermo della carriera (spogliatoio della festa e della fascia, bordocampo,
      galà, pullman, aereo, firma) non hanno uno stato qui: si riconoscono dal loro velo nel DOM. Rosso __CPM_NO_G1308. */
-  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
+  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="discorso2588"]';
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
   /* [giro 2521 · PO-2748] IL BILANCIO NON ASPETTA FINESTRE CHE NON SI VEDONO. Misurato (salvataggio pro nato sulla 7.999.690, settimana 40,
      anche sulla 710): la stagione si chiude con l'intervista della settimana ancora aperta; sul bilancio l'intervista non e' disegnata, quindi
@@ -97570,6 +97866,23 @@ const getThisWeekMatchday=()=>{
           <div style={{fontSize:FS.title,fontWeight:900,color:TH.text,letterSpacing:.4,marginBottom:6}}>NUOVO CAPITANO</div>
           <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,marginBottom:10}}>Anni nel club, presenze, voti e rapporto coi compagni: nessuno lo merita più di te. <strong>{fa.ex||"Il capitano"}</strong> ti aspetta nello spogliatoio per consegnarti la fascia.</div>
           <Btn v="outline" fw onClick={_vai} style={{border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>🚪 Vai nello spogliatoio</Btn>
+        </Card>);})()}
+      {pres2588&&(()=>{const f=pres2588,fine=(come,k)=>{setPres2588(null);try{window.__CPM_FINE2588={come,k:k||null};}catch(_e){}setPlayer(p=>applica2588(p,f.dati,come,k));},io={club:player.club||null,avatarId:player.avatarId|0,heroNum:player.jerseyNum||10,heroName:player.name||"",compagni:f.rosa,mister:player.coach||null,trofei:player.trophies||null};
+        return f.dati.f2588?<Spogliatoio854 {...io} tipo="sconfitta" dopo={f.dati} onFine={come=>fine(come,null)}/>:<DiscorsoStage2588 {...io} dati={f.dati} onFine={fine}/>;})()}
+      {tab==="dashboard"&&!pres2588&&(()=>{/* [giro 2588 · PO-2815] IL PRESIDENTE PARLA ALLA SQUADRA: il brindisi di Natale, il conforto nel momento nero, il grazie a fine stagione (src/03 momento2588) */
+        const m=momento2588(player);if(!m)return null;const T=m.tipo,F=m.F,nat=T==="natale",Il=F.chi;
+        const _t=nat?["🎄","Il brindisi di Natale",`${Il} vi aspetta ${player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi prima della sosta.`,"🥂 Vai al brindisi"]
+          :T==="conforto"?["🤝",`${Il} vuole parlarvi`,F.senza===1?"Un momento difficile: scende nello spogliatoio per starvi vicino.":`${F.senza} partite senza vincere: scende nello spogliatoio per starvi vicino.`,"🚪 Vai nello spogliatoio"]
+          :["🥂","Un grazie alla squadra",`Campionato finito ${F.pos<=10?"da "+F.posT:F.posT}: ${Il.toLowerCase()} vuole ringraziarvi tutti insieme.`,"🥂 Vai alla cena"];
+        const _vai=()=>{const dati=dati2588(player,m);if(!dati)return;let ok=false;try{ok=typeof THREE!=="undefined"&&(!_CPM_TEST||!!window.__CPM_G2588_ON);}catch(_e){}
+          if(ok){try{setPres2588({dati,rosa:rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}))});return;}catch(_e){}}setPlayer(p=>applica2588(p,dati,"fine",null));};
+        return(<Card data-cpm="pres2588-card" data-tipo={T} style={{marginBottom:8,padding:"14px 16px",background:TH.card,border:"1px solid "+TH.goldText}}>
+          <div style={{display:"flex",gap:SP.md,alignItems:"flex-start"}}><div aria-hidden="true" style={{fontSize:28,lineHeight:1.1}}>{_t[0]}</div>
+            <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text,lineHeight:1.25}}>{_t[1]}</div>
+              <div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.45,marginTop:3}}>{_t[2]}</div></div></div>
+          <div style={{display:"flex",gap:SP.sm,marginTop:SP.md}}>
+            <Btn v="outline" data-cpm="pres2588-vai" onClick={_vai} style={{flex:"1 1 auto",border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>{_t[3]}</Btn>
+            <Btn v="outline" data-cpm="pres2588-no" onClick={()=>{const d=dati2588(player,m);if(d)setPlayer(p=>applica2588(p,d,"no",null));}} style={{flex:"0 0 auto",color:TH.muted}}>Non ora</Btn></div>
         </Card>);})()}
       {tab==="dashboard"&&(()=>{/* [PO-394] SALVI ALL'ULTIMA GIORNATA: riquadro in cima alla Home e festa nello spogliatoio (stessa strada del titolo, PO-387) */
         if(typeof lottaSalvezza394!=="function"||!_g394())return null;

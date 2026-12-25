@@ -1,0 +1,33 @@
+# Giri 2588-2592: il presidente parla alla squadra (PO-2815 … PO-2819)
+
+Richiesta di Antonio, 25/12 13:05: «Il dirigente o il presidente che in momenti particolari della stagione oppure nel periodo natalizio parla con la squadra per festeggiare oppure rincuorare la squadra oppure ringraziare la squadra del lavoro svolto, sempre come scene 3D spot.»
+
+Ramo `claude/project-thread-2tedza`, base main 7.999.712.
+
+Voce nuova: PO-2815 brindisi di Natale 3D (settimane 18-19, anche Primavera).
+Voce nuova: PO-2816 tre ambienti secondo il club (mensa, sala del club, sala elegante).
+Voce nuova: PO-2817 il presidente rincuora la squadra nello spogliatoio.
+Voce nuova: PO-2818 il grazie di fine stagione a tavola.
+Voce nuova: PO-2819 parole da fatti veri, senza ripetizioni, con effetti.
+
+## Cosa cambia
+- `src/03`: `stato2588`, `momento2588`, `dati2588`, `applica2588`. Un momento per tipo a stagione. Natale 18-19; conforto da pro fra la 7ª e la 34ª (zona retrocessione con 3 gare senza vittorie e 2 sconfitte, oppure 4 senza vittorie con 3 sconfitte; mai a retrocessione certa); grazie a campionato finito con obiettivo centrato o posto migliore dell'anno prima, mai col titolo o con la salvezza all'ultima giornata (hanno già la loro festa).
+- `src/16`: `DiscorsoStage2588`; il conforto usa `Spogliatoio854` (ramo `f2588`).
+- `src/18`: riquadro in Home con «Vai» e «Non ora»; la scena è fra quelle che fermano le notifiche.
+- Effetti: Natale morale +2, più intesa +2 (brindi ai compagni) o rapporto col presidente +3 (lo ringrazi; in Primavera morale +4); conforto morale +4; grazie morale +3. «Non ora»: nessun effetto.
+- Salvataggio: campo pigro `pres2588`, nessun bump. Se c'è `segna2593`/`puo2593` (giro 2593) le usa, altrimenti funziona da solo: nessun ordine di unione obbligato.
+- Rosso unico `__CPM_NO_G2588`. Guardiano `npm run presidente-2588` (righe 03, 16 e 18 della MAPPA), sonda `misura-2588.mjs`.
+
+## Misure
+- Guardiano: verde 5/5, rosso cade su Natale, conforto e grazie. 12 Natali di fila nello stesso tipo di classifica: 12 saluti diversi; aperture diverse 4-5, poi la più vecchia torna (coi numeri della stagione nuova).
+- Costo a 384x758: ~60 chiamate nelle inquadrature strette, 84-85 nella più larga del brindisi (il riferimento era circa 70; spogliatoio 78, firma 99 sullo stesso banco). ~139 mila triangoli.
+- Memoria: 24 MB prima, 36 MB dopo quattro aperture di fila, senza crescita fra la prima e la quarta; nessuna tela rimasta.
+- Prova da giocatore (pagina vera, tocco vero, 384x758): settimana 17 → riquadro alla 18 → scena → scelta → ricarica del salvataggio (il riquadro non torna) → partita successiva iniziata e giocata in parte. 0 errori di pagina. La settimana 20 non è stata raggiunta dal robot (tempo finito in partita).
+- Verdi: test:logic, tripath-chokepoint, mappa-unica, eta-352, design-system, save-compat, career-critical, fascia-434, mister-2263, spalle-146, spogliatoio-2415, salvezza-394, griglia-mobile.
+- Rossi: spogliatoio-871 (fiducia +0) e spogliatoio-879 (CATENA). Rifatti su main 7.999.712 senza questo giro: stessi controlli rossi, stessi valori.
+- Non girati: gate completo, partita-vera (nessun file della partita toccato).
+
+## Da sapere
+- «Vai al prossimo momento» non si ferma per queste scene: il riquadro resta in Home alle settimane 18 e 19.
+- Il brindisi non ha musica né voce.
+- Difetto già presente, non toccato: la chiave del volto del presidente usa `player.club` come oggetto («presidente-[object Object]»), quindi il presidente ha lo stesso volto in tutti i club. La scena usa la stessa chiave per restare coerente con l'ufficio.
