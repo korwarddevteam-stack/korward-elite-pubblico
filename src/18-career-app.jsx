@@ -2261,36 +2261,39 @@ const getThisWeekMatchday=()=>{
      — lo stesso diff rosa-di-quest'anno contro rosa-dell'anno-scorso del passo mercato (7.147.0) — e le facce
      note dello spogliatoio (`p.teammates`: capitano, mentore, amico, rivale — nomi REALI della rosa), completate
      dai ruoli offensivi se restano posti. L'eroe chiude sempre. */
+  /* [giro 2559 · PO-2786] la festa segue il club e l'anno: quanti compagni si chiamano, cosa dice lo speaker, come si chiama l'evento. Rosso __CPM_NO_G2559 */
+  const voce2559p=(p)=>{try{return _g2559()?voce2559(p.club||{},p.season||1,(p.proStatus||"u18")!=="pro",getStadiumName(p.club||{})):null;}catch(_e){return null;}};
   const presBeats=()=>{try{
     const p=player,cl=p.club||{},sn=p.season||1;
     let ros=[],prev=[];
     try{ros=generateTeamRoster(cl,sn)||[];}catch(_e){}
     try{prev=(sn>1)?(generateTeamRoster(cl,sn-1)||[]):[];}catch(_e){}
     const _yt=(p.proStatus||"u18")!=="pro";
+    const _v2559=voce2559p(p),_max2559=_v2559?CHIAMATI2559[_v2559.t.lv]:5;
     const seen=new Set(),out=[];
     /* [7.302.0 collaudo PO «il calciatore e' un portiere ma e' vestito come gli altri»] il beat porta il
        flag PORTIERE (dal ruolo VERO in rosa o dall'etichetta): la scena 3D veste di conseguenza. */
-    const add=(r,tag)=>{if(!r||!r.name||seen.has(r.name)||out.length>=5)return;if(typeof ferito918==="function"&&ferito918(p,r.name))return;/* [giro 918 PO-1118] un compagno infortunato non viene chiamato in serata */seen.add(r.name);
+    const add=(r,tag)=>{if(!r||!r.name||seen.has(r.name)||out.length>=_max2559)return;if(typeof ferito918==="function"&&ferito918(p,r.name))return;/* [giro 918 PO-1118] un compagno infortunato non viene chiamato in serata */seen.add(r.name);
       const _gk=/portiere/i.test(String((r&&r.role)||""))||/portiere/i.test(String(tag||""));
       out.push({t:tag||r.role,n:r.name,gk:_gk});};
     /* 1. i nuovi acquisti (max 3): chi occupa uno slot che l'anno scorso era di un altro */
-    ros.forEach((r,i)=>{if(out.length<3&&prev[i]&&prev[i].name&&prev[i].name!==r.name)add(r,`Nuovo acquisto · ${r.role}`);});
+    ros.forEach((r,i)=>{if(out.length<Math.min(3,_max2559-(_v2559?1:0))&&prev[i]&&prev[i].name&&prev[i].name!==r.name)add(r,`Nuovo acquisto · ${r.role}`);});
     /* 2. le facce note dello spogliatoio, col loro ruolo vero in rosa */
     (p.teammates||[]).forEach(t=>{if(!t||!t.name)return;const r=ros.find(x=>x&&x.name===t.name);
       const lbl=((archDi1514(t.archetype,p,t.name)||{}).name||"")||null;
       add(r||{name:t.name,role:"La squadra"},lbl?`${lbl} · ${(r&&r.role)||"La squadra"}`:undefined);});
     /* 3. se restano posti, i ruoli che il pubblico aspetta */
     [10,7,8,5].forEach(i=>add(ros[i]));
-    return[{t:"Buonasera e benvenuti allo",n:(getStadiumName?getStadiumName(cl):null)||"nostro stadio"},
-      {t:"Signore e signori… ecco a voi",n:`${_yt?"LA ":"IL VOSTRO "}${(cl.n||"SQUADRA").toUpperCase()}!`},
+    return[{t:_v2559?_v2559.a:"Buonasera e benvenuti allo",n:(getStadiumName?getStadiumName(cl):null)||"nostro stadio"},
+      {t:_v2559?_v2559.b:"Signore e signori… ecco a voi",n:`${_yt?"LA ":"IL VOSTRO "}${(cl.n||"SQUADRA").toUpperCase()}!`},
       ...out,
       {t:`…e il vostro numero ${p.jerseyNum||10}`,n:(p.name||"").toUpperCase()+"!"}];
   }catch(_e){return[{t:"Presentazione",n:"LA SQUADRA!"}];}};
   const doSerataPres=()=>{setPresEvent(null);setPlayer(p=>({...p,presentSeason:p.season||1,
     morale:clamp((p.morale||70)+3,0,100),teamChemistry:clamp((p.teamChemistry||50)+3,0,100),
-    diary:capDiary([...(p.diary||[]),{season:p.season||1,week:1,type:"story",e:"🏟️",headline:"La serata di presentazione",
-      body:`${(p.club&&p.club.n)||"Il club"} si presenta ai tifosi allo stadio: la stagione può cominciare.`,color:TH.goldText}]),
-    log:[`🏟️ Serata di presentazione: ${(p.club&&p.club.n)||"la squadra"} davanti ai propri tifosi.`,...(p.log||[])].slice(0,60)}));};
+    diary:capDiary([...(p.diary||[]),{season:p.season||1,week:1,type:"story",e:"🏟️",headline:(v=>v&&v.nome!=="Serata di presentazione"?(v.t.lv===0?"La festa di presentazione":"La presentazione al tramonto"):"La serata di presentazione")(voce2559p(p)),
+      body:`${(p.club&&p.club.n)||"Il club"} si presenta ai tifosi allo stadio${(v=>v?`, ${String(v.t.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} sugli spalti`:'')(voce2559p(p))}: la stagione può cominciare.`,color:TH.goldText}]),
+    log:[`🏟️ ${(voce2559p(p)||{nome:"Serata di presentazione"}).nome}: ${(p.club&&p.club.n)||"la squadra"} davanti ai propri tifosi.`,...(p.log||[])].slice(0,60)}));};
   /* [7.337.0 direttiva PO — RITIRO 2.0] «L'eroe deve VIVERE il ritiro, non organizzarlo»: via la
      scelta manuale della preparazione (decideva l'eroe = irreale). Il racconto (località/hotel/staff/
      gerarchie/amichevoli) è derivato dai motori puri ritiroPlan/ritiroHierarchyVerdict/ritiroFriendlies;
@@ -8865,12 +8868,13 @@ const getThisWeekMatchday=()=>{
       <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
       {!(typeof window!=='undefined'&&(window.__CPM_NO_G299||window.__CPM_NO_G172))&&<button data-cpm="audio-serata299" onClick={()=>setAudio299(true)} aria-label="Audio" title="Audio" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 6px)",right:8,zIndex:2,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{(()=>{let m=false;try{m=!!AudioMgr.getCfg().mute;}catch(_e){}return m?"🔇":"🔊";})()}</button>}{/* [giro 299 PO-567] stesso altoparlante della barra di partita (giro 172), stessa icona e stesso inchiostro */}
       {audio299&&<PannelloAudio172 onClose={()=>setAudio299(false)} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
+      {voce2559p(player)&&<div style={{position:"absolute",left:0,right:0,top:0,height:_i===0?"40%":"26%",background:"linear-gradient(180deg,rgba(5,8,16,0.72) 0%,rgba(5,8,16,0.58) 62%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}/>}{/* [giro 2559] di giorno e con gli spalti pieni la voce dello speaker non si leggeva */}
       <div style={{position:"absolute",left:0,right:0,top:"9%",display:"flex",justifyContent:"center",padding:"0 14px",pointerEvents:"none"}}>
         <div key={_i} style={{textAlign:"center",animation:"logoIn 0.45s ease-out"}}>
           {(_i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G_STAD))&&<div data-cpm="stemma-stadio" style={{display:"flex",justifyContent:"center",marginBottom:8}}><TeamBadge team={_cl} size={72}/></div>}{/* [PO 13/12 «lo stadio di presentazione non e' quello del club? Sembra sempre lo stesso»] nella prima battuta lo stemma del club e il nome dello stadio grandi: si capisce subito dove si e'. Rosso __CPM_NO_G_STAD */}
           <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,textTransform:"uppercase",color:_last?"#fde68a":"rgba(255,255,255,0.75)",textShadow:"0 2px 10px rgba(0,0,0,0.85)"}}>{_b.t}</div>
           <div style={{fontSize:_last?26:((_i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G_STAD))?32:19),fontWeight:900,letterSpacing:1.4,color:_last?TH.goldText:"#fff",textShadow:"0 3px 16px rgba(0,0,0,0.9)",marginTop:2}}>{_b.n}</div>
-          <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.8)",marginTop:6,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ SERATA DI PRESENTAZIONE · STAGIONE {player.season||1}</div>
+          <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.8)",marginTop:6,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ {(v=>v?(_i===0?`${String(v.t.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} SPETTATORI`:v.nome.toUpperCase()):"SERATA DI PRESENTAZIONE")(voce2559p(player))}{_i===0||!voce2559p(player)?` · STAGIONE ${player.season||1}`:""}</div>
         </div>
       </div>
       <div style={{position:"absolute",left:0,right:0,bottom:"7%",display:"flex",flexDirection:"column",alignItems:"center",gap:8,padding:"0 18px"}}>
@@ -10827,7 +10831,7 @@ const getThisWeekMatchday=()=>{
               </div>
             </div>)}
             {k==="presentazione"&&(<div>
-              <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{via2549(2557)?"Lo stadio si riempie:":<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>serata di presentazione</strong>:</>} luci accese, speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{(v=>v&&v.t.lv===0?<>🏟️ Al campo c'è la <strong style={{color:TH.text}}>festa di presentazione</strong>: la gente del posto, uno speaker e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>:v&&v.t.ora!=="night"?<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>presentazione al tramonto</strong>: speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>:<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>serata di presentazione</strong>: luci accese, speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>)(voce2559p(player))}</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
                 <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setPresEvent({beat:0});}}>🏟️ Vai allo stadio</Btn>
                 <Btn v="ghost" onClick={doSerataPres} style={{flexShrink:0}}>Salta</Btn>
