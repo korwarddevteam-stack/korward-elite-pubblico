@@ -52,6 +52,7 @@ async function giocaCarriera(nome, prof) {
   page.on('pageerror', e => { const m = String(e.message).slice(0, 200); if (C.pageerror.length < 30) { C.pageerror.push({ ctx: ctxLabel, m }); console.log('PAGEERROR', nome, ctxLabel, m); } });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (/BABEL|in-browser Babel|Failed to load resource/.test(t)) return; if (C.errori.length < 30) { C.errori.push({ ctx: ctxLabel, m: t }); console.log('CONSOLE-ERROR', nome, t); } } });
   page.on('crash', () => dif('crash', 'CRASH DELLA PAGINA'));
+  if (process.env.CPM_OFFERTE) await page.addInitScript(() => { /* [giro 2437] conta le offerte/indiscrezioni di mercato arrivate da sole (transferSaga) per stagione, leggendo l'autosalvataggio */ window.__OFF = {}; setInterval(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = j && j.player; if (p && p.transferSaga) { const k = 'S' + p.transferSaga.season + ' ' + p.transferSaga.club + ' w' + p.transferSaga.week + (p.transferSaga.delivered ? ' UFFICIALE' : ''); window.__OFF[k] = (p.club && p.club.n) + ' ovr' + p.ovr + ' club.p' + (p.club && p.club.p); } } catch (e) {} }, 400); });
   await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_CALLUP = []; });
   const apri = async () => {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
@@ -261,6 +262,7 @@ async function giocaCarriera(nome, prof) {
     const tot = cu.length, q = (f) => cu.filter(f).length;
     C.convocazioni = { valutazioni: tot, svincolato: q(x => x.sv), infortunato: q(x => x.inj), occupata: q(x => x.busy), passa: q(x => x.passa), sopraSoglia: q(x => x.ovr >= (x.gate || 999)), eligNeg: q(x => x.elig != null && x.elig <= 0), ultime: cu.slice(-4) };
     console.log('CONVOCAZIONI', nome, JSON.stringify(C.convocazioni).slice(0, 600)); }
+  if (process.env.CPM_OFFERTE) C.offerte = await page.evaluate(() => window.__OFF).catch(() => null);
   const fin = await snapP(); if (fin) C.finale = { s: fin.season, w: fin.week, eta: fin.age, ovr: fin.ovr, club: fin.club && fin.club.n, gol: fin.totalGoals, pres: fin.totalMatches, nat: fin.natCaps != null ? fin.natCaps : undefined };
   /* funzioni attese ma mai viste */
   if (nome === 'veterano' && stagFatte >= 4) {
