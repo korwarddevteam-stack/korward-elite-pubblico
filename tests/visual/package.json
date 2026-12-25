@@ -2018,6 +2018,7 @@
     "messaggi-2077": "node messaggi-2077.mjs && FL=__CPM_NO_G2077 node messaggi-2077.mjs",
     "cronaca-2078": "node cronaca-2078.mjs && FL=__CPM_NO_G2078 node cronaca-2078.mjs",
     "testi-2065": "node testi-2065.mjs",
+    "breve-2238": "node breve-2238.mjs && node breve-2238.mjs --rosso",
     "tabellino-2079": "node tabellino-2079.mjs && FL=__CPM_NO_G2079 node tabellino-2079.mjs",
     "passo2-2080": "node passo2-2080.mjs && FL=__CPM_NO_G2080 node passo2-2080.mjs",
     "rigori-2081": "node rigori-2081.mjs && FL=__CPM_NO_G2081 node rigori-2081.mjs",
