@@ -1820,6 +1820,7 @@
     "fascia-1435": "node fascia-1435.mjs && CPM_ROSSO=1 node fascia-1435.mjs",
     "titolo-1434": "node titolo-1434.mjs && CPM_ROSSO=1 node titolo-1434.mjs",
     "strisce-1433": "node strisce-1433.mjs && CPM_ROSSO=1 node strisce-1433.mjs",
+    "strisce-2234": "node strisce-2234.mjs",
     "mvp-1432": "node mvp-1432.mjs && CPM_ROSSO=1 node mvp-1432.mjs",
     "guida-1640": "node guida-1640.mjs && CPM_ROSSO=1 node guida-1640.mjs",
     "tasto-1579": "node tasto-1579.mjs && CPM_ROSSO=1 node tasto-1579.mjs",
