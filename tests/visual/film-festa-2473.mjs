@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 2473] SONDA, non giudica: la premiazione vista dal giocatore in uno stadio pieno, una foto a meta' di ogni momento.
-   CPM_TOD=day|dusk|night · CPM_KINDS=league,cup,int,euro,promo · CPM_NO=interruttori · CPM_OUT=cartella · CPM_GLB=0 corpi spenti · CPM_LIGHT=1 festa senza coppa · CPM_VERA=1 dentro la finale di coppa della carriera (stadio, bandiere e bandierone veri). */
+   CPM_TOD=day|dusk|night · CPM_KINDS=league,cup,int,euro,promo · CPM_NO=interruttori · CPM_OUT=cartella · CPM_GLB=0 corpi spenti · CPM_LIGHT=1 festa senza coppa · CPM_TEMPO=2 stadio girato come al 90' · CPM_VERA=1 dentro la finale di coppa della carriera (stadio, bandiere e bandierone veri). */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 const { settori2473 } = await import('./lib/settori-2473.mjs'); const OUT = E.CPM_OUT || '/tmp/festa'; fs.mkdirSync(OUT, { recursive: true });
@@ -15,6 +15,7 @@ if (E.CPM_VERA === '1') { const sv = JSON.parse(fs.readFileSync(new URL('./fixtu
   await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(1200); await p.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.playMatch(); }); const ph = () => p.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
   for (let k = 0; k < 160 && (await ph()) !== 'playing'; k++) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua|Salta/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(500); } console.log('fase', await ph()); }
 else await openMatch(p, srv.address().port, { name: 'Festa2473' }); await sleep(3000);
+if (E.CPM_TEMPO === '2') { await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1500); }
 console.log('settori [casa, ospiti]', JSON.stringify(await settori2473(p)));
 for (const k of (E.CPM_KINDS || 'cup').split(',')) {
   await p.evaluate(([k, l]) => window.__CPM_FORCE_CEREMONY({ name: 'COPPA NAZIONALE', kind: k, light: l }), [k, E.CPM_LIGHT === '1']); await p.waitForFunction(() => window.__CPM_CER425 && window.__CPM_CER425.beatsD, null, { timeout: 40000 }); const sc = await p.evaluate(() => window.__CPM_CER425); let acc = 0;
