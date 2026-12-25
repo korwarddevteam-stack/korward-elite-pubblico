@@ -165,10 +165,10 @@ async function giro(rosso) {
   if (!rosso && fa('E')) { await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ pres2588: undefined }); window.__stato2588({ week: 18, es: ['V'], pos: 8 }); }); await home(page);
     const p0 = await snap(page), r0 = await riq(page); if (r0) await clicca(page, 'pres2588-no'); await sleep(700); const p1 = await snap(page), r1 = await riq(page);
     add(b, 'E NON ORA', !!r0 && !r1 && p1.mo === p0.mo && p1.tc === p0.tc && p1.pr && p1.pr.v.length === 1 && !err.length, `riquadro ${!!r0} → ${!!r1} · morale +${p1.mo - p0.mo} · ${JSON.stringify(p1.pr)} · errori ${JSON.stringify(err)}`); }
+  if (!rosso && fa('F')) { const m = await memoria(page, ctx); add(b, 'F MEMORIA', !m.falli.length && !err.length, `prima ${JSON.stringify(m.base)} · dopo 5 scene ${JSON.stringify(m.fine[0])} · dopo 10 ${JSON.stringify(m.fine[1])} · falli ${JSON.stringify(m.falli)} · errori ${JSON.stringify(err)}`); }
   if (!rosso && fa('G')) { await page.evaluate(() => { window.__CPM_CAREER.patch({ pres2588: undefined }); window.__stato2588({ week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }); }); await sleep(400);
     await page.evaluate(() => { const m = window.__CPM_2588.momento(window.__CPM_CAREER.snapshot()); window.__F2588 = m && m.F; }); const v = await visoG(page);
     add(b, 'G STESSO VISO', v.length === 3 && v.every(x => x.firma && x.firma === x.tavola && x.firma === x.spogliatoio) && new Set(v.map(x => x.firma)).size >= 2 && !err.length, `${JSON.stringify(v)} · errori ${JSON.stringify(err)}`); }
-  if (!rosso && fa('F')) { const m = await memoria(page, ctx); add(b, 'F MEMORIA', !m.falli.length && !err.length, `prima ${JSON.stringify(m.base)} · dopo 5 scene ${JSON.stringify(m.fine[0])} · dopo 10 ${JSON.stringify(m.fine[1])} · falli ${JSON.stringify(m.falli)} · errori ${JSON.stringify(err)}`); }
   await ctx.close();
 }
 for (const r of (process.env.CPM_BRACCIO === 'verde' ? [false] : process.env.CPM_BRACCIO === 'rosso' ? [true] : [false, true])) await giro(r);
