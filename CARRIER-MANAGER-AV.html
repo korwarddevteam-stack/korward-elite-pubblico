@@ -19019,7 +19019,9 @@ function buildFolla129(scene,planes,o){
   const _mesh=(geo,mat,forma)=>{const im=new THREE.InstancedMesh(geo,mat,Math.max(1,n));im.count=n;im.frustumCulled=false;im.name="folla129";im.userData.forma499=forma;/* il nome resta «folla129» per entrambe le forme: i guardiani della folla la trovano cosi' */im.instanceMatrix.array.set(MAT);im.instanceMatrix.needsUpdate=true;return im;};
   const pezzi2538=[];/* [giro 2538] spicchio -> tifosi, per alzare il braccio di chi regge una bandiera */
   /* LE SAGOME (giro 129): un quadrato per tifoso dall'atlante */
-  const mkSagome=()=>{AT=AT||_folla129Atlas();
+  const _g2706=!(typeof window!=="undefined"&&(window.__CPM_NO_G2706||window.__CPM_NO_G2704));
+  const _bi2704=()=>[0,1].map(i=>{const w=_se2704[i];return{value:w?new THREE.Vector3(w.v[0]/255,w.v[1]/255,w.v[2]/255):new THREE.Vector3(0.80,0.80,0.80)};});
+  const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
   const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
@@ -19034,7 +19036,7 @@ function buildFolla129(scene,planes,o){
       "float cheer=hot*mine,desp=hot*(1.0-mine);",
       "float wf=mod(uT*5.0,iC.y+10.0)-5.0;",
       "float ola=(1.0-cheer)*(1.0-desp)*step(0.5,iB.z)*max(0.0,1.0-abs(iC.x-wf)/2.4)*(1.0-ex);",
-      "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
+      "float clap=(1.0-vip)*step(0.5,mod(iC.z,2.0))*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
       "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
       "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
       R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
@@ -19048,15 +19050,19 @@ function buildFolla129(scene,planes,o){
       "transformed.y+=dy;",
       "float u=uv.x*0.94+0.03;if(iB.w>0.5)u=1.0-u;",
       "vAtl=vec2((iA.x+u)/32.0,(3.0-pose+uv.y*0.985+0.005)/4.0);",
-      "vSh=cSh;vSk=cSk;vHa=cHa;vAu=cAu;"].join("\n"));
-    sh.fragmentShader="uniform sampler2D uMask;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.fragmentShader.replace("#include <map_fragment>",[
+      "vSh=cSh;vSk=cSk;vHa=cHa;vAu=cAu;"+(_g2706?"vBi6=iB.x>0.5?uBiH:uBiO;vFa6=iA.x>17.5&&iA.x<23.5?(iA.x>21.5?2.0:1.0):0.0;":"")].join("\n"));
+    if(_g2706){sh.uniforms.uBiH=_biU2704[0];sh.uniforms.uBiO=_biU2704[1];sh.vertexShader="uniform vec3 uBiH;uniform vec3 uBiO;varying vec3 vBi6;varying float vFa6;\n"+sh.vertexShader;}
+    if(_g2706&&_g2536()){sh.uniforms.uLu36=U.uLu36;sh.fragmentShader="uniform float uLu36;\n"+sh.fragmentShader.replace("#include <envmap_fragment>",LUCE2536);}
+    sh.fragmentShader=(_g2706?"varying vec3 vBi6;varying float vFa6;\n":"")+"uniform sampler2D uMask;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.fragmentShader.replace("#include <map_fragment>",[
       "vec4 tcol=texture2D(map,vAtl);vec3 mk=texture2D(uMask,vAtl).rgb;",
       "float wH=mk.r*mk.g;float wS=max(mk.r-wH,0.0);float wK=max(mk.g-wH,0.0);float wA=mk.b;",
       "float wB=clamp(1.0-wH-wS-wK-wA,0.0,1.0);float lum=tcol.g*1.18;",
-      "vec3 cc=tcol.rgb*wB+lum*(vSh*wS+vSk*wK+vHa*wH+vAu*wA);",
+      /* [giro 2706 PO-2933 — rosso __CPM_NO_G2706] anche le sagome dei telefoni lenti portano il secondo colore vero: fascia in mezzo alla bandierina, righe sulla sciarpa tesa */
+      "vec3 au6=vAu;",_g2706?"if(vFa6>0.5&&wA>0.5){float r6=floor(vAtl.y*4.0),py=(1.0-fract(vAtl.y*4.0))*128.0,px6=fract(vAtl.x*32.0)*64.0;bool su6=abs(r6-2.0)<0.5;float a6=su6?1.0:11.0;if(vFa6>1.5){if(py>a6+4.4&&py<a6+8.8)au6=vBi6;}else if(su6&&py<10.5&&mod(px6,9.0)<4.0)au6=vBi6;}":"",
+      "vec3 cc=tcol.rgb*wB+lum*(vSh*wS+vSk*wK+vHa*wH+au6*wA);",
       "diffuseColor*=vec4(cc,tcol.a);"].join("\n"));
   };
-  mat.customProgramCacheKey=()=>"folla129"+(_R2471?"i":"")+(_R2472?"t":"");
+  mat.customProgramCacheKey=()=>"folla129"+(_g2706?"6":"")+(_R2471?"i":"")+(_R2472?"t":"");
   geo.setAttribute("iA",new THREE.InstancedBufferAttribute(iA,4));geo.setAttribute("iB",new THREE.InstancedBufferAttribute(iB,4));geo.setAttribute("iC",new THREE.InstancedBufferAttribute(iC,4));
   geo.setAttribute("cSh",new THREE.InstancedBufferAttribute(cSh,3,true));geo.setAttribute("cSk",new THREE.InstancedBufferAttribute(cSk,3,true));
   geo.setAttribute("cHa",new THREE.InstancedBufferAttribute(cHa,3,true));geo.setAttribute("cAu",new THREE.InstancedBufferAttribute(cAu,3,true));
@@ -19080,7 +19086,7 @@ function buildFolla129(scene,planes,o){
         "float cheer=hot*mine,desp=hot*(1.0-mine);",
         "float wf=mod(uT*5.0,iC.y+10.0)-5.0;",
         "float ola=(1.0-cheer)*(1.0-desp)*step(0.5,iB.z)*max(0.0,1.0-abs(iC.x-wf)/2.4)*(1.0-ex);",
-        "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
+        "float clap=(1.0-vip)*step(0.5,mod(iC.z,2.0))*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
         "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
         "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
         R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
@@ -19147,7 +19153,7 @@ function buildFolla129(scene,planes,o){
       if(G36){sh.uniforms.uLu36=U.uLu36;sh.fragmentShader="uniform float uLu36;\n"+sh.fragmentShader.replace("#include <envmap_fragment>",LUCE2536);}
     };
     mat.customProgramCacheKey=()=>"n"+(G16?"folla1670":"folla499")+(_g1730()?"b":"")+(_R2471?"i":"")+(_R2472?"t":"")+(G36?"v":"")+(G37?"m":"")+(G72?"p":"")+(G75?"r":"");
-    const _bi2704=[0,1].map(i=>{const w=_se2704[i];return{value:w?new THREE.Vector3(w.v[0]/255,w.v[1]/255,w.v[2]/255):new THREE.Vector3(0.80,0.80,0.80)};});_biU2704=_bi2704;
+    _biU2704=_bi2704();
     const triB=base.index.count/3,triA=baseA.index.count/3,nv=base.attributes.position.count;
     /* A SPICCHI, in partita e nella serata: misurato (out/g499/vista.mjs) che in un highlight il quadro contiene il 3-8% dei tifosi
        sul telefono e il 13-27% sul PC, quindi la folla si divide in 24 spicchi d'angolo attorno al centro del campo, ognuno con la sua
