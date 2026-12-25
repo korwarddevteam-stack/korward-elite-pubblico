@@ -80941,6 +80941,9 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
     else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);comp=compNaz1351(md,comp);}/* [giro 1351] */
     if(caps===0&&!fatte.prima)chiavi.push("prima");
     if(torneo&&!(fatte.tornei||[]).includes(torneo))chiavi.push("t:"+torneo);
+    if(!chiavi.length&&k.tipo==="euroMondiale"&&_g2462()){const em=p.euroMondiale||{},t=em.type||"";/* [giro 2462] vigilia di semifinale e finale */
+      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&(t==="Europeo"||t==="Mondiale")){
+        const vig=t+"|"+(em.season||p.season||1)+"|"+em.koPhase;if(!(fatte.tornei||[]).includes(vig)){const d=vigilia2462(p,k,vig);if(d)return{grande:true,chiavi:["t:"+vig],dati:d};}}}
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
       const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per il "+tt;
       return{grande:true,chiavi,dati:{titolo,punteggio:nd.flag+" "+nation,avversario:"Si comincia contro "+opp+" · "+comp,
@@ -80970,6 +80973,29 @@ if(typeof window!=='undefined'){window.__CPM_CONV848={convocazione848,segnaConvo
    La lista e' quella vera della Nazionale (generateTeamRoster sulla nazionale: i giocatori dei club con quella bandiera, giro 947),
    il CT e' quello della nazione (ctDiNazione), nessun campo nuovo nel salvataggio: la scena si ricorda con le chiavi del giro 848.
    Le convocazioni normali restano un avviso in alto (decisione PO-916). Rosso __CPM_NO_G2461 = la festa breve di prima. */
+/* [giro 2462 · PO-2689, seguito di PO-2688 «in particolare per le fasi finali di un torneo»] LA VIGILIA DI SEMIFINALE E FINALE.
+   Misurato su main: dopo il girone le gare a eliminazione diretta di Europeo/Mondiale partivano senza una riga (convocazione848
+   restituiva null). Ora la semifinale e la finale hanno la loro vigilia, una volta per edizione e per turno (chiave nel giro 848):
+   la notte prima («Domani: Italia – Francia») · il cammino fin qui (girone e turni passati coi risultati veri) · il CT che parla
+   alla squadra · i messaggi dei tifosi · «Entra in campo». Stessa scena del giro 2461, saltabile. Rosso __CPM_NO_G2462. */
+function _g2462(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2462);}
+const _FASI2462={r16:"Ottavi",quarti:"Quarti",semi:"Semifinale",final:"Finale"};
+function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Torneo",fase=em.koPhase==="final"?"final":"semi";
+  const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
+  const flagDi=o=>(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️";
+  const opp=k.opp||em.koOpponent||"Avversario";
+  const cammino=[{et:"Girone",d:(em.groupPts!=null?em.groupPts:(em.pts||0))+" punti",ok:true}];
+  (em.koResults||[]).forEach(r=>{if(!r)return;const hs=r.homeScore|0,as=r.awayScore|0;cammino.push({et:_FASI2462[r.phase]||"Turno",f:flagDi(r.opp||r.opponent),o:r.opp||r.opponent||"",d:hs+"-"+as+(r.penalties?" (rig.)":""),ok:!!r.won});});
+  const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
+  const h=(typeof _mix32==="function"?_mix32(hashStr(chiave+"|"+(p.name||""))):hashStr(chiave))>>>0;
+  const FR=fase==="final"?["Novanta minuti ci separano dalla storia. Domani giocate per chi vi ha portato fin qui.","Le finali non si giocano, si vincono. Testa, cuore e nessuna paura.","Domani nessuno ricorderà come ci siamo arrivati. Ricorderanno chi l'ha alzata."]
+    :["Un passo dalla finale. Non pensate a domenica: pensate al primo pallone.","Siamo tra le quattro migliori. Adesso voglio vedere chi ha fame davvero.","Domani si decide se torniamo a casa o se restiamo a scrivere la storia."];
+  const TF=[["La curva","Siamo tutti con voi, fino alla fine!"],["Tua madre","Sono fiera di te. Dormi tranquillo stanotte."],["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."],["@ultras_"+String(nation).toLowerCase().replace(/[^a-z]/g,""),"Un paese intero in piazza domani sera!"],["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"],["Tuo fratello","Già pronto il divano. Fai un gol per me."]];
+  const tifosi=[0,1,2].map(i=>TF[(h+i*5)%TF.length]).filter((x,i,a)=>a.indexOf(x)===i);
+  const titolo=(fase==="final"?"Vigilia della finale · ":"Vigilia della semifinale · ")+t;
+  return{titolo,punteggio:nd.flag+" "+nation,avversario:"Domani contro "+opp,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,
+    scena2461:{tipo:"vigilia",fase,torneo:t,host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+      ct:(ct&&ct.name)||"Il CT",frase:FR[h%FR.length],tifosi,cammino,eroe:p.name||"Tu",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
 const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
 function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
@@ -81000,12 +81026,12 @@ const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}t
   "@keyframes cpm2461Onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}";
 const _PASSO2461=95,_SOSTA2461=1500;
 function Convocati2461({dati,onChiudi}){
-  const S=dati&&dati.scena2461;const torneo=!!S&&S.tipo==="torneo";
+  const S=dati&&dati.scena2461;const torneo=!!S&&S.tipo==="torneo",vig=!!S&&S.tipo==="vigilia";
   /* le righe della lista nell'ordine di lettura; nella prima chiamata solo il tuo reparto */
   const righe=React.useMemo(()=>{const o=[];if(!S)return o;S.gruppi.forEach(g=>{if(!torneo&&g.r!==S.rep)return;g.l.forEach(x=>o.push({...x,r:g.r}));});return o;},[S,torneo]);
   const iE=righe.findIndex(x=>x.eroe);
   const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
-  const beats=torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
+  const beats=vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],["tifosi",4600]]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
@@ -81085,6 +81111,43 @@ function Convocati2461({dati,onChiudi}){
       <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out .9s both"}}>{S.flag} {S.nation} · numero {S.num} · presenza n. {S.caps+1}</div>
     </div>);}
+  else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+      {Array.from({length:28},(_, i)=><span key={"st"+i} style={{position:"absolute",left:((i*37+i*i*7)%96+2)+"%",top:((i*17+i*i*3)%48+2)+"%",width:i%5?2:3,height:i%5?2:3,borderRadius:RAD.pill,background:"#ffffff",opacity:.25+((i*13)%6)/10,pointerEvents:"none"}}/>)}
+      <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>{S.torneo}{S.host?" · "+S.host:""} · la notte prima</div>
+      <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,textTransform:"uppercase",animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both"}}>{S.fase==="final"?"Finale":"Semifinale"}</div>
+      <div style={{display:"flex",alignItems:"center",gap:SP.md,fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo,animation:"cpm2461In .5s ease-out .8s both"}}>
+        <span>{S.flag}</span><span style={{fontSize:FS.bodyLg}}>{S.nation}</span><span style={{fontSize:FS.small,color:_C2461.oro}}>contro</span><span style={{fontSize:FS.bodyLg}}>{S.opp}</span><span>{S.oppFlag}</span></div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.oro,fontWeight:FW.bold,animation:"cpm2461In .5s ease-out 1.3s both"}}>{S.fase==="final"?"Domani si gioca per il titolo":"Domani c'è in palio la finale"}</div>
+    </div>);
+  else if(k==="cammino")corpo=(<div key="ca" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.sm,maxWidth:320,width:"100%",margin:"0 auto"}}>
+      <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>Il cammino fin qui</div>
+      {(S.cammino||[]).map((x,i)=>(<div key={"cm"+i} style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+        background:"rgba(255,255,255,0.06)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.3+i*0.45).toFixed(2)+"s both"}}>
+        <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase",minWidth:78}}>{x.et}</span>
+        {x.f&&<span style={{fontSize:FS.subhead,lineHeight:1}}>{x.f}</span>}
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.semibold,color:_C2461.testo,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.o||""}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.testo,fontVariantNumeric:"tabular-nums"}}>{x.d}</span></div>))}
+      <div style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,background:_C2461.oro,
+        animation:"cpm2461In .4s ease-out "+(0.3+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>
+        <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oroScuro,textTransform:"uppercase",minWidth:78}}>{S.fase==="final"?"Finale":"Semifinale"}</span>
+        <span style={{fontSize:FS.subhead,lineHeight:1}}>{S.oppFlag}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{S.opp}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro}}>domani</span></div>
+    </div>);
+  else if(k==="ct")corpo=(<div key="ct" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.lg}}>
+      <div style={{...occh,color:_C2461.fioco}}>Riunione tecnica · albergo della squadra</div>
+      <div style={{width:72,height:72,borderRadius:RAD.pill,background:S.col,border:"3px solid "+S.col2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.display}}>📋</div>
+      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
+      <div style={{fontSize:FS.subhead,lineHeight:1.4,color:_C2461.testo,maxWidth:330,fontStyle:"italic",animation:"cpm2461In .6s ease-out .5s both"}}>«{S.frase}»</div>
+    </div>);
+  else if(k==="tifosi")corpo=(<div key="tf" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,maxWidth:330,width:"100%",margin:"0 auto"}}>
+      <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>Sul tuo telefono, a mezzanotte</div>
+      {(S.tifosi||[]).map((x,i)=>(<div key={"tf"+i} style={{alignSelf:i%2?"flex-end":"flex-start",maxWidth:"86%",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.lg,
+        background:i%2?S.col:"rgba(255,255,255,0.10)",border:"1px solid "+(i%2?S.col2:_C2461.riga),animation:"cpm2461In .45s ease-out "+(0.3+i*0.9).toFixed(2)+"s both"}}>
+        <div style={{fontSize:FS.caption,fontWeight:FW.black,color:i%2?(S.col2==="#fff"?"#ffffff":S.col2):_C2461.oro}}>{x[0]}</div>
+        <div style={{fontSize:FS.bodyLg,color:_C2461.testo,lineHeight:1.35}}>{x[1]}</div></div>))}
+      <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.oro,textAlign:"center",animation:"cpm2461In .4s ease-out 3s both"}}>Spegni il telefono. Domani tocca a te.</div>
+    </div>);
   else if(k==="girone")corpo=(<div key="gi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,textAlign:"center"}}>
       <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · in "+S.host:""}</div>
       <div style={{fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo}}>Il tuo girone</div>
@@ -81109,11 +81172,11 @@ function Convocati2461({dati,onChiudi}){
         <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
           border:"1px solid rgba(255,255,255,0.28)",background:"rgba(0,0,0,0.35)",color:_C2461.testo,fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>
       </div>
-      {torneo&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
+      {(torneo||vig)&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</span>
+            {vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" del "+S.torneo+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
         </div>
       </div>}
       {corpo}
@@ -81121,7 +81184,7 @@ function Convocati2461({dati,onChiudi}){
         {beats.map((x,i)=><span key={"p"+i} style={{width:i===b?22:8,height:6,borderRadius:RAD.pill,background:i<=b?_C2461.oro:"rgba(255,255,255,0.25)",transition:"width .25s"}}/>)}
       </div>
       {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
-        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{torneo?"Verso il primo match":"Verso la partita"}</button>}
+        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{vig?(S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?"Verso il primo match":"Verso la partita"}</button>}
     </div>);
 }
 if(typeof window!=='undefined'){window.__CPM_SCENA2461F=scena2461;}
