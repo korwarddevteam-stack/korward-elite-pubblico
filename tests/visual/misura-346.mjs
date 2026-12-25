@@ -40,6 +40,10 @@ export async function caso(b, port, c, rosso, glb = GLB) {
     Object.assign(o, { gi: sc.idx, ai: sc.k, sit: sc.text, act: sc.label, acts: sc.acts, ht: sc.ht, hv: sc.hv });
     if (!await page.evaluate(([g, ch]) => window.__CPM_FORCE_SIT(g, ch), [sc.idx, !c.passi])) { o.err = 'force fallito'; await page.close(); return o; }
     await sleep(1500);
+    /* [25/12] a macchina lenta 1,5 s finivano prima che il pallone fosse messo in scena: partiva dal posto della scena prima (x 32 da qualunque punto) e il suo
+       spostamento contava come «torna indietro» (20 u). Si aspetta il pallone vicino all'eroe, tetto 20 s. */
+    await page.evaluate(() => { window.__CPM_FROZEN = false; });
+    o.messo = await page.waitForFunction(() => { const p = window.__CPM_PROBE && window.__CPM_PROBE(); if (!p || !p.hero || !p.ball) return false; return Math.hypot(p.hero.world.x - p.ball.world.x, p.hero.world.z - p.ball.world.z) < 6 && !(window.__CPM_CUTLIVE && window.__CPM_CUTLIVE()); }, null, { timeout: 20000, polling: 200 }).then(() => 1).catch(() => 0);
     if (c.passi) { o.passi = 0; await page.evaluate(() => { window.__CPM_FROZEN = false; });/* i passi veri, dai tasti (stesso ingresso del pad: _moveGain317 + _passo346) */
       for (let i = 0; i < c.passi; i++) { const m0 = await page.evaluate(() => window.__CPM_MOVES); await page.keyboard.down(c.dir || 'ArrowUp');/* il tasto resta giu' finche' il gioco non ha contato il passo (evento, non tempo fisso: il ciclo dei tasti gira a fotogrammi, e sul banco un fotogramma puo' durare piu' del tocco) */
         let m1 = m0; for (let q = 0; q < 80 && !(m1 < m0); q++) { await sleep(100); m1 = await page.evaluate(() => window.__CPM_MOVES); }
@@ -58,8 +62,8 @@ export async function caso(b, port, c, rosso, glb = GLB) {
     const d = await page.evaluate(() => { const snap = (window.__CPM_WATCH_SNAP && window.__CPM_WATCH_SNAP()) || null; let ctx = null, bozza = null;
       try { ctx = window.__CPM_BUGCTX ? window.__CPM_BUGCTX() : null; bozza = (typeof draftBugNote === 'function' && snap) ? draftBugNote(snap, ctx) : null; } catch (e) { bozza = 'ERR ' + e.message; }
       const S = snap ? snap.samples.filter(q => ctx && ctx.sceneKey != null ? q.sk === ctx.sceneKey : true).map(q => ({ t: Math.round(q.t), x: +q.x.toFixed(2), y: +q.y.toFixed(2), z: +q.z.toFixed(2), f: q.f, ws: q.ws })) : [];
-      return { sc137: (window.__CPM_SCENA137 || []).slice(-1)[0] || null, pa: (window.__CPM_PA457 || []).slice(), bozza, S, w: (window.__CPM_G346W || []).slice(0, 400), vic: window.__CPM_VIC346 ? window.__CPM_VIC346() : null }; });
-    Object.assign(o, { sc137: d.sc137, pa: d.pa, bozza: d.bozza, S: d.S, w: d.w, vic: d.vic, errs: errs.slice(0, 2) });
+      return { sc137: (window.__CPM_SCENA137 || []).slice(-1)[0] || null, pa: (window.__CPM_PA457 || []).slice(), bozza, S, w: (window.__CPM_G346W || []).slice(0, 400), vic: window.__CPM_VIC346 ? window.__CPM_VIC346() : null, g42: window.__CPM_G2542 || null }; });
+    Object.assign(o, { sc137: d.sc137, pa: d.pa, bozza: d.bozza, S: d.S, w: d.w, vic: d.vic, g42: d.g42, errs: errs.slice(0, 2) });
     /* [giro 1625] dal giro 1263 il difensore che raccoglie il pallone lo porta via di corsa (scrittore 63, fino a 8 u): quello e' un uomo che gioca, non il
        pallone che «torna indietro da solo» del giro 346. Il conto si ferma al primo fotogramma in cui il raccoglitore lo ha (il punto piu' vicino nella finestra d'esito). */
     { const q = d.S.find(r => r.ws === 63); if (q) { d.S = d.S.slice(0, d.S.indexOf(q)); let j = -1, m = 1.5, da = 0; d.pa.forEach((r, i) => { if (r.pt || r.arc) da = da || i; }); d.pa.forEach((r, i) => { const D = Math.hypot(r.bx - q.x, r.bz - q.z); if (i > da && r.bx <= q.x + 0.3 && r.pt && D < m) { m = D; j = i; } }); o.preso = +q.x.toFixed(1); if (j > 0) o.paUomo = j; } }

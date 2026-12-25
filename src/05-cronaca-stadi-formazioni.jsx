@@ -515,7 +515,7 @@ const _OVL_FAM_ICON={post:"🎯",saved:"🧤",blocked:"🧱",intercepted:"✂️
 const STADIUMS=["Stadio Olimpico Giovanile","Arena Primavera","Centro Sportivo Terre Rosse","Stadio Accademia del Borgo","Arena della Gioventù","Campo Sportivo Lambro","Stadio Bertolotti","Arena Giovanile Sismondi","Centro Federale Valdarno","Stadio del Settore Giovanile","Campo dei Tigli","Arena Academy Nord"];// [5.96.0 CR-1] bonifica: via Coverciano/Braglia/Vismara/Galli (riferimenti reali)
 const STADIUM_POOLS=[
   {min:88,s:[_g248("Stadio Milano Ovest","Stadio Valmora"),_g248("Stadio del Foro","Stadio Alcavera"),"Stadio Valcolle",_g248("Stadio di Fuorigrotta","Stadio Vellamare"),"Albion Stadium","Mersey Stadium","Estadi del Mar","Estadio Capital","Stadion am Hang","City Stadium","Northwich Stadium","Parc Royal","Grachten Arena",_g453("Alpenland Arena","München Arena"),"Estadio Coloso","Riverside Park","Islington Park","North Stadium","Stade du Littoral","Estádio Azul"]},
-  {min:76,s:["Stadio Toscano","Bergamo Stadium","Stadio dell'Arena Vecchia","Stadio Felsineo","Stadio Ligure","Volkswiese Stadion","Power Stadium","Estadio Naranja","Estadio Hispalense","Stade des Verts",_g248("Estádio Lisboa Norte","Estádio Rendalto"),"Estádio do Grifo","Estádio Norte","Stade de la Corniche","Stadio dei Navigli","Fiandria Stadion","Arena Halych","Stade de la Cathédrale","Estadio de los Naranjos","Stade du Littoral"]},
+  {min:76,s:["Stadio Toscano","Bergamasca Stadium","Stadio dell'Arena Vecchia","Stadio Felsineo","Stadio Ligure","Volkswiese Stadion","Power Stadium","Estadio Naranja","Estadio Hispalense","Stade des Verts",_g248("Estádio Lisbonese Norte","Estádio Rendalto"),"Estádio do Grifo","Estádio Norte","Stade de la Corniche","Stadio dei Navigli","Fiandria Stadion","Arena Halych","Stade de la Cathédrale","Estadio de los Naranjos","Stade du Littoral"]},
   {min:63,s:["Stadio Monferrato","Stadio Costa Est","Stadio del Palladio","Stadio del Valdarno","Estadio de las Islas","Stade de la Loire","Estadio del Norte Verde","Arena Orobica",_g248("Estadio de la Ría","Estadio Oriolan"),"Estadio de la Sierra","Stade des Puys","Gradski Stadion","Stadion Steiermark","Estadio Andaluz","Stade de la Rivière","Arena della Torre","Stadio delle Dolomiti","Stade de la Champagne","Stadio Scaligero Sud","Estadio del Somontano"]},
   {min:50,s:["Stadio Brumana","Campo Sportivo Comunale","Stadio del Piceno","Campo Crespi","Arena Cimini","Stadio Parmense","Stadio degli Etruschi","Stadio della Ghirlandina","Estadio del Sur","Arena Poltava","Stade des Volcans","Estadio de la Meseta","Stadio della Valle","Campo de la Costa Brava","Arena Kielce","Stadion Górniczy","Stade des Tilleuls","Estadio del Miño","Stadio delle Cave","Arena Cracovia"]},
   {min:35,s:["Stadio Comunale del Melandro","Campo Sportivo del Golfo","Arena Città di Castello","Stadio dell'Elefante B","Campo Sportivo dei Pini","Estadio de la Bahía B","Stade de l'Aveyron","Stadion Wschodni","Arena Lublin","Stadio dello Ionio","Campo San Nicolò","Estadio del Atlántico","Stade des Pyrénées","Arena Czeladź","Stadio dei Due Mari","Campo Sportivo degli Ulivi"]},
@@ -526,27 +526,27 @@ const CLUB_STADIUMS={
   //   collisione "mon" risolta: mon=FC Monaco→Stade Princier, mon2=FC Brianzolo→Brianza Stadium)
   //   + valori bonificati dai riferimenti reali (Kuip/Olympia/Trafford/Amsterdam Arena/Power).
   "juve":"Stadio Valcolle","inter":_g248("Stadio Milano Ovest","Stadio Valmora"),"milan":_g248("Stadio Milano Ovest","Stadio Valmora"),"napoli":_g248("Stadio di Fuorigrotta","Stadio Vellamare"),/* [giro 248 PO-511] stadi per citta' o quartiere */
-  "roma":_g248("Stadio del Foro","Stadio Alcavera"),"lazio":_g248("Stadio del Foro","Stadio Alcavera"),"ata":"Bergamo Stadium","fio":"Stadio Toscano",
+  "roma":_g248("Stadio del Foro","Stadio Alcavera"),"lazio":_g248("Stadio del Foro","Stadio Alcavera"),"ata":"Bergamasca Stadium","fio":"Stadio Toscano",
   "tor":_g248("Stadio Santa Rita","Stadio Torvelle"),"bol":"Stadio Felsineo","udi":"Stadio Friulano",
   "gen":"Stadio Ligure","sam":"Stadio Ligure","par":"Stadio Parmense",
   "mon2":"Brianza Stadium","sas":"Emilia Stadium","lec":"Stadio Salentino",
   "sal":_g464("Stadio della Costiera","Stadio Salernum")/* [giro 453 PO-694 · giro 464 torna] */,"ver":"Stadio Scaligero","spe":"Stadio Spezzino",
-  "cre":"Stadio Cremonese","mcy":"City Stadium","liv":"Mersey Stadium","ars":"Islington Park",
+  "cre":"Stadio Torrazzo","mcy":"City Stadium","liv":"Mersey Stadium","ars":"Islington Park",
   "che":"Riverside Park","mun":"Northwich Stadium","tot":"North Stadium",
-  "avl":_g464("Heathmoor Park","Aston Park"),"new":"Tyne Park","eve":"Merseyside Park","lei":"Midlands Stadium",
-  "whu":"East Stadium","wol":"Wanderers Stadium","cry":"Croydon Park",
+  "avl":"Birminghamese Park","new":"Tyne Park","eve":"Merseyside Park","lei":"Midlands Stadium",
+  "whu":"East Stadium","wol":"Wanderers Stadium","cry":"Croydonese Park",
   "bha":"Sussex Stadium","bur":"Lancashire Stadium","bou":"Dorset Stadium",
   "rma":"Estadio Capital","bar":"Estadi del Mar","atm":"Estadio Coloso",
   "sev":"Estadio Hispalense","bet":_g248("Estadio de Heliópolis","Estadio Ventrana"),"val":"Estadio Naranja",
   "vill":"Estadio Amarillo","ath":"Estadio Vasco","rsoc":"Estadio Donostiarra","cel":_g248("Estadio de la Ría","Estadio Oriolan"),
-  "bay":_g464("Alpenland Arena","München Arena"),"bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Leipzig Arena","b04":"Werkstadt Arena",
-  "fra":"Frankfurt Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlin Arena",
-  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lyon Stadium","lille":"Lille Stadium",
-  "mon":"Stade de la Corniche","ren":"Rennes Park","nice":"Riviera Stadium","len":"Lens Stadium",
-  "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdam Stadion","az":"Alkmaar Stadion",/* [6.74.0 QA-P0] */
-  "ben":"Estádio Lisboa","por":"Estádio Azul","spo":_g248("Estádio Lisboa Norte","Estádio Rendalto"),
-  "gal":"Istanbul Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",
-  "club":"Fiandria Stadion","and":"Bruxella Park","gent":"Gent Arena","std":"Stade des Ardennes",/* [6.74.0 QA-P0] */
+  "bay":"Monacense Arena","bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Lipsiense Arena","b04":"Werkstadt Arena",
+  "fra":"Francofortese Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlinese Arena",
+  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lionese Stadium","lille":"Lillese Stadium",
+  "mon":"Stade de la Corniche","ren":"Rennese Park","nice":"Riviera Stadium","len":"Lensese Stadium",
+  "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdamese Stadion","az":"Alkmaarese Stadion",/* [6.74.0 QA-P0] */
+  "ben":"Estádio Lisbonese","por":"Estádio Azul","spo":_g248("Estádio Lisbonese Norte","Estádio Rendalto"),
+  "gal":"Istanbulese Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",
+  "club":"Fiandria Stadion","and":"Bruxella Park","gent":"Gantese Arena","std":"Stade des Ardennes",/* [6.74.0 QA-P0] */
 };
 // Sprint C — per-club stadium style: 0=standard 1=modern dark 2=compact bowl 3=traditional
 const CLUB_STADIUM_STYLE={

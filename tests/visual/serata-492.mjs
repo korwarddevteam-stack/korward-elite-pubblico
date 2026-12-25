@@ -13,7 +13,10 @@ const { misura492 } = await import('./misura-492.mjs');
 const SC_M = 0.05, SC_PX = 3, ROT = 0.5, ALT_Q = 0.03, SC_ROSSO = 2;
 fs.mkdirSync('out/g492', { recursive: true });
 const srv = await startServer(), port = srv.address().port, browser = await launchBrowser();
-const [V, R] = await Promise.all([misura492(browser, port, 'pc', [], null), misura492(browser, port, 'pc', ['__CPM_NO_G492'], null)]);
+/* [giro 2559] la serata ora usa lo stadio vero del club (luci sul tetto): le torri «legacy» della segnalazione si giudicano nella scena di prima; le porte anche nella nuova */
+const NO = '__CPM_NO_G2559';
+const N = await misura492(browser, port, 'pc', [], null);
+const [V, R] = await Promise.all([misura492(browser, port, 'pc', [NO], null), misura492(browser, port, 'pc', [NO, '__CPM_NO_G492'], null)]);
 await browser.close(); srv.close();
 const giudica = m => { const ko = [];
   if (!m || m.errore) return ['non giudicato: ' + (m && m.errore)];
@@ -23,7 +26,7 @@ const giudica = m => { const ko = [];
   const f = m.fari; if (!f.testeInQuadro) ko.push('non giudicato: nessuna testata di riflettore in quadro');
   else { if (!(f.teste >= 4 && f.aloni >= f.teste)) ko.push(`aloni ${f.aloni} su ${f.teste} testate`); if (!(f.testaAltQ >= ALT_Q)) ko.push(`testata alta ${f.testaAltQ} del quadro < ${ALT_Q}`); }
   return ko; };
-const kv = giudica(V), kr = giudica(R);
+const kv = giudica(V).concat(giudica(N).filter(x => !/riflettore|testata|testate/.test(x)).map(x => 'serata nuova: ' + x)), kr = giudica(R);
 const cade = R && !R.errore && R.porte.every(p => !p.errore && Math.abs(p.scartoM) >= SC_ROSSO) && R.fari.aloni === 0;
 fs.writeFileSync('out/g492/serata-492.json', JSON.stringify({ verde: V, rosso: R }, null, 1));
 const breve = m => m && !m.errore ? { porte: m.porte.map(p => `${p.lato}: ${p.scartoM} m ${p.scartoPx} px ${p.rotGradi}°`), fari: m.fari } : m;

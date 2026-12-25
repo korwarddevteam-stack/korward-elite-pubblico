@@ -17,13 +17,13 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   await entraInCarriera(page, errori);
   await page.evaluate(() => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('profile'); }); await sleep(1400);
-  const r = await page.evaluate(() => { const v = [...document.querySelectorAll('[data-cpm="stat1293"]')].filter(x => x.offsetParent); if (v.length < 6) return null;
+  const r = await page.evaluate(() => { const v = [...document.querySelectorAll('[data-cpm="stat1293"]')].filter(x => x.offsetParent); if (v.length < 3) return null;/* [giro 2551] gol e assist di carriera stanno nella striscia sotto la figurina: qui tre caselle e il valore */
     v[0].scrollIntoView({ block: 'center' });
     const top = v.map(x => Math.round(x.getBoundingClientRect().top));
     const lab = v.map(x => { const l = x.previousElementSibling; const lh = parseFloat(getComputedStyle(l).lineHeight) || parseFloat(getComputedStyle(l).fontSize) * 1.3; return Math.round(l.getBoundingClientRect().height / lh); });
     return { top, lab }; });
   if (process.env.CPM_FOTO) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` });
-  const ok = !!r && [0, 3].every(i => Math.max(...r.top.slice(i, i + 3)) - Math.min(...r.top.slice(i, i + 3)) <= 1) && r.lab.every(n => n <= 1);
+  const ok = !!r && [0, 3].filter(i => r.top.length > i).every(i => Math.max(...r.top.slice(i, i + 3)) - Math.min(...r.top.slice(i, i + 3)) <= 1) && r.lab.every(n => n <= 1);
   if (!ok) tutteVerdi = false;
   righe.push(`${w}/${pc}%: numeri in alto a ${r ? r.top.join('/') : '?'} · righe delle etichette ${r ? r.lab.join('/') : '?'} → ${ok ? 'ok' : 'NO'}`);
   await page.close();

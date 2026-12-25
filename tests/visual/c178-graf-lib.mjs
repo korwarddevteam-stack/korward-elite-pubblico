@@ -5,8 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
-if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+/* [giro 2692] solo se il browser della sessione cloud esiste davvero: su GitHub Actions il Chromium e' quello di playwright install. */
+if (fs.existsSync('/opt/pw-browsers/chromium')) {
+  if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+  if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+}
 export { startServer, launchBrowser, installCdnRoutes, sleep, SAVE, INIT };
 
 export const SCRATCH = process.env.C178_SCRATCH || '/tmp/claude-0/-home-user-Carrier-manager-/bcecd0e7-e3fe-58f3-9b5c-481bfdeae003/scratchpad/c178';

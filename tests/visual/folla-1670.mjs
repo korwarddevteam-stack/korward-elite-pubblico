@@ -9,7 +9,7 @@ const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await
 const srv = await startServer(), b = await launchBrowser(), guai = [];
 async function braccio(no) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(no => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; window.__CPM_FOLLA499 = '3d'; window.__CPM_STADIUM_TPL_FORCE = 'moderno_it'; window.__CPM_STADIUM_CAP_FORCE = 50000; if (no) window.__CPM_NO_G1670 = 1;
+  await page.addInitScript(no => { window.__CPM_GLB = false; window.__CPM_NO_G2538 = 1; window.__CPM_NO_G2673 = 1; /* [giro 2673] anche la fila vuota sotto il tetto e' uguale nei due bracci */ /* [giro 2538] bandiere in mano e gruppi di sciarpe sono uguali nei due bracci e annacquano il rapporto: qui si giudica la gente */ window.__CPM_TOD = 'day'; window.__CPM_FOLLA499 = '3d'; window.__CPM_STADIUM_TPL_FORCE = 'moderno_it'; window.__CPM_STADIUM_CAP_FORCE = 50000; if (no) window.__CPM_NO_G1670 = 1;
     window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: 0.88, awayFill: 0.8, intensity: 0.8, capacity: 50000, attendance: 44000, seed: 7 }; }, no);
   await openMatch(page, srv.address().port, { skipLoadAll: true, name: 'Folla1670' }); await page.evaluate(() => window.__CPM_FORCE_SIT(13, true));
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }).catch(() => {});

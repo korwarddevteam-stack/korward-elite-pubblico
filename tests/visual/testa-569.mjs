@@ -9,6 +9,8 @@
    La sosta si stampa ma NON si giudica: dipende dal passo dei fotogrammi (due bracci in parallelo sul banco: verde 0,05-0,09 s,
    rosso 0,08-0,15 s, si sovrappongono); la velocita' e' misurata su 0,1 s di tempo di scena e separa (verde 14,9-18,7 · rosso 0,9-6,9).
    Braccio rosso: CPM_ROSSO=__CPM_NO_G569 arma l'interruttore e il guardiano deve vedere il difetto (almeno meta' delle scene fuori soglia).
+   [25/12] Dal giro 1282 molte scene di testa non rigiocano il cross dopo la scelta (il pallone e' gia' sulla testa): l'arco era al primo fotogramma e
+   il controllo diceva «non visto». Qui si giudica l'arrivo del cross: __CPM_NO_G1282 lo riaccende in entrambi i bracci. Le scene senza cross le giudica testa-consegna-1282.
    Il braccio e il motivo si stampano per ultimi. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 const CASI = (process.env.CPM_CASI || '7:0,55:0,86:0,90:0,76:2,171:1').split(',').map(x => x.split(':').map(Number));
@@ -26,7 +28,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const out = [];
   for (const [gi, ai] of CASI) {
     const page = await b.newPage({ viewport: { width: 380, height: 300 } }); await installCdnRoutes(page);
-    await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TESTA33_REC = 1; if (r) window[r] = 1; }, ROSSO);
+    await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TESTA33_REC = 1; window.__CPM_NO_G1282 = 1; if (r) window[r] = 1; }, ROSSO);
     await openMatch(page, port, { skipLoadAll: true, name: 'Testa569' }); await sleep(1500);
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, { timeout: 60000 }).catch(() => {});
     await page.evaluate(g => { window.__CPM_TESTA33 = null; window.__CPM_G569 = []; window.__CPM_FORCE_SIT(g, false); window.__CPM_FROZEN = false; }, gi);

@@ -70,6 +70,8 @@ jobs:
       # [7.386.0] la tastiera non deve rubare i tasti a chi scrive: difetto trovato negli appunti di
       #   collaudo del PO (mancava ogni «p»), non da una sonda. Costa pochi secondi e sta prima del gate.
       - name: Tastiera — le scorciatoie non mangiano il testo
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096  # la prima pagina tradotta in node (14,9 MB di sorgente) sfiora il tetto di 2 GB: OOM misurato 25/12 sul gate 720/721
         run: npm run typing-shortcuts
 
       - name: Run quality gate (191 Situations, 14 categorie)
@@ -151,4 +153,6 @@ jobs:
           npm install
           npx playwright install --with-deps chromium
       - name: Critical Career Suite
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run career-critical

@@ -19,7 +19,7 @@ const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; if (r) window.__CPM_NO_G1279 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; if (r) { window.__CPM_NO_G1279 = 1; window.__CPM_NO_G2676 = 1; window.__CPM_NO_G2679 = 1; } }, rosso);/* [giro 2679] nel coro l'eroe ora alza un pugno solo (pugni577) e non le due braccia: il difetto delle braccia dentro a braccia alzate torna solo col coro di prima *//* [giro 2676] chi sta di fianco all'eroe ora gli passa il braccio dietro la schiena (_cingi2676) e non entra piu' nell'abbraccio petto contro petto: il difetto di prima si riproduce solo spegnendo anche quello */
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await openMatch(page, port, { name: rosso ? 'Abbr1279r' : 'Abbr1279' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});

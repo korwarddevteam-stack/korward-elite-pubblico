@@ -20,6 +20,10 @@
    stare su UNA riga: si misurano i rettangoli del testo (Range.getClientRects) dal nome del club alla cifra della settimana.
    Sottotitolo senza «poi: <club> W.N» = non giudicato = rosso. BRACCIO ROSSO 137: __CPM_NO_G137W (spazi normali) — deve cadere
    SOLO su questo controllo.
+   [giro 2686] dal giro 723 (PO-961, scelta di Antonio 07/12) Coppa Nazioni, Europeo e Mondiale si giocano in ESTATE (sett. 39), quando il club ha finito: i tre
+   casi di torneo li metteva a stagione in corso, dove il gioco mostra giustamente la gara del club, e risultavano rossi. Ora stanno alla sett. 39 col
+   calendario del club finito (nessuna riga «Poi:»), e si aggiungono due casi: «nc-attesa» (stessa coppa a stagione in corso: card e comando del CLUB) e
+   «qualif» (qualificazione nella sosta: Nazionale in primo piano e riga «Poi:» col club, cio' che prima provavano i tre casi). Nessun controllo tolto. E il rosso aveva anche una ragione vera: alla sett. 39 il comando diceva «Chiudi la stagione» col torneo aperto (giro 2692).
    Uso: P131_FORMATI=s360,s412,pc  P131_BRACCI=verde,rosso  P131_FOTO=<cartella>. Esce !=0 se il verde e' rosso o il rosso non cade. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,11 +35,14 @@ const FOTO = process.env.P131_FOTO || '';
 if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 const NAZ = SAVE.player.nation || 'Italia';
 const CASI = [
-  { id: 'nc-finale', opp: 'Inghilterra', turno: /Finale/i, patch: { nationsCupQueue: { active: true, done: false, opponents: ['Francia', 'Germania', 'Olanda', 'Inghilterra'], matchIdx: 3, pts: 6, isFinal: true, matches: [], season: SAVE.player.season } } },
-  { id: 'nc-girone', opp: 'Germania', turno: /Partita 2\/3/i, patch: { nationsCupQueue: { active: true, done: false, opponents: ['Francia', 'Germania', 'Olanda'], matchIdx: 1, pts: 3, matches: [], season: SAVE.player.season } } },
-  { id: 'euro-girone', opp: 'Spagna', turno: /Girone · Giornata 1\/3/i, patch: { nationsCupQueue: null, euroMondiale: { active: true, done: false, type: 'Europeo', phase: 'group', qualDone: true, groupOpponents: ['Spagna', 'Croazia', 'Svezia'], groupMatchIdx: 0, groupPts: 0, season: SAVE.player.season } } },
+  { id: 'nc-attesa', opp: null, patch: { euroMondiale: null, nationsCupQueue: { active: true, done: false, opponents: ['Francia', 'Germania', 'Olanda'], matchIdx: 1, pts: 3, matches: [], season: SAVE.player.season } } },
+  { id: 'qualif', opp: 'Spagna', turno: /Qualificazione \d+\/\d+/i, qualif: true, patch: { nationsCupQueue: null, euroMondiale: { active: true, done: false, type: 'Europeo', phase: 'qualificazioni', qualDone: false, qualOpponents: ['Spagna', 'Croazia'], qualMatchIdx: 0, qualPts: 0, qualMatches: [], season: SAVE.player.season } } },
   { id: 'nessuna', opp: null, patch: { nationsCupQueue: null, euroMondiale: null } },
   { id: 'amichevole', opp: 'Portogallo', amich: true, turno: /Amichevole Internazionale/i, patch: { nationsCupQueue: null, euroMondiale: null } },
+  /* i tre tornei d'estate stanno in fondo: chiudono il calendario del club, e il gioco ricorda per tutta la pagina le giornate gia' giocate */
+  { id: 'nc-finale', estate: true, opp: 'Inghilterra', turno: /Finale/i, patch: { nationsCupQueue: { active: true, done: false, opponents: ['Francia', 'Germania', 'Olanda', 'Inghilterra'], matchIdx: 3, pts: 6, isFinal: true, matches: [], season: SAVE.player.season } } },
+  { id: 'nc-girone', estate: true, opp: 'Germania', turno: /Partita 2\/3/i, patch: { nationsCupQueue: { active: true, done: false, opponents: ['Francia', 'Germania', 'Olanda'], matchIdx: 1, pts: 3, matches: [], season: SAVE.player.season } } },
+  { id: 'euro-girone', estate: true, opp: 'Spagna', turno: /Girone · Giornata 1\/3/i, patch: { nationsCupQueue: null, euroMondiale: { active: true, done: false, type: 'Europeo', phase: 'group', qualDone: true, groupOpponents: ['Spagna', 'Croazia', 'Svezia'], groupMatchIdx: 0, groupPts: 0, season: SAVE.player.season } } },
 ];
 /* [giro 263 · PO-514] decisione della madre (notte 17/11): il pulsante principale NON ripete piu' «poi: <club> W.N» (c'e' gia' la riga
    «Poi:» della card). I controlli 134/137 sul sottotitolo valgono quindi sul pulsante di prima: i loro bracci (e il braccio «storico263»,
@@ -91,14 +98,17 @@ for (const braccio of BRACCI) {
     for (const c of CASI) {
       let r = { nomi: null }, md = cal.md, motivo = [], am = null;
       if (dentro && md) {
-        await page.evaluate(pt => { const C = window.__CPM_CAREER; C.dismiss(); C.patch({ ...pt, weekLived: true }); }, c.patch); await sleep(400);
+        await page.evaluate(([pt, c]) => { const C = window.__CPM_CAREER; C.dismiss(); const p = C.snapshot(); const b = window.__P131B || (window.__P131B = { cal: p.calendar, w: p.week });
+          const o = { calendar: b.cal, week: b.w }; if (c.estate) { o.week = 39; o.calendar = b.cal.map(m => ({ ...m, played: true, result: m.result || { homeScore: 1, awayScore: 1, won: false, drew: true } })); }
+          if (c.qualif) pt.euroMondiale.qualWeeks = [b.w, 45];/* la sosta e' questa settimana */
+          C.patch({ ...pt, ...o, weekLived: !c.estate/* come ci si arriva giocando: settimana 39 appena aperta */ }); }, [c.patch, { estate: !!c.estate, qualif: !!c.qualif }]); await sleep(400);
         if (c.amich) { am = await page.evaluate(PREP_AMICH, c.opp).catch(() => null); await sleep(500); if (!am) motivo.push('non giudicato (nessuna settimana libera per l\'amichevole)'); }
         await page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(900);
         await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(300);
         for (let i = 0; i < 4; i++) { const chiuso = await page.evaluate(CHIUDI_OVL).catch(() => false); if (!chiuso) break; await sleep(700); }
         md = await page.evaluate(() => window.__CPM_CAREER.thisWeekMd()).catch(() => null);
         r = await page.evaluate(LEGGI, NAZ);
-        if (c.opp && vecchio263 && RIGA137.includes(f.k)) r.wn = await page.evaluate(RIGHE_WN).catch(e => ({ motivo: 'misura fallita ' + String(e).slice(0, 60) }));
+        if (c.opp && !c.estate && vecchio263 && RIGA137.includes(f.k)) r.wn = await page.evaluate(RIGHE_WN).catch(e => ({ motivo: 'misura fallita ' + String(e).slice(0, 60) }));
         if (FOTO) await page.screenshot({ path: path.join(FOTO, `prossima131-${c.id}-${f.k}-${braccio}.png`) }).catch(() => {});
       }
       if (!r.nomi || r.nomi.length !== 2 || !r.cmd) motivo.push('non giudicato (card o comando assenti)');
@@ -113,7 +123,8 @@ for (const braccio of BRACCI) {
           if (!c.turno.test(r.testa || '') || (!c.amich && !c.turno.test(r.cmd))) motivo.push(`turno: testata «${r.testa}» / comando non concordi su ${c.turno}`);
           if (r.pos) motivo.push('posizione in classifica di campionato su una gara della Nazionale');
           const poiAtt = c.amich ? (am && am.poi) : (md && md.opp);
-          if (!poiAtt) motivo.push('non giudicato (gara del club attesa per «Poi» sconosciuta)');
+          if (c.estate) { if (r.poi) motivo.push(`riga «Poi» «${r.poi}» col campionato del club finito`); }
+          else if (!poiAtt) motivo.push('non giudicato (gara del club attesa per «Poi» sconosciuta)');
           else if (!norm(r.poi).includes(norm(poiAtt))) motivo.push(`riga «Poi» «${r.poi}» non porta ${poiAtt}`);
           else if (c.amich && !(r.poi || '').includes('sett. ' + am.poiW)) motivo.push(`riga «Poi» «${r.poi}» non porta la settimana ${am.poiW}`);
           if (!vecchio263 && /poi:/i.test(r.cmd || '')) motivo.push(`comando «${(r.cmd || '').slice(0, 90)}» ripete «poi:» (giro 263)`);
@@ -121,7 +132,7 @@ for (const braccio of BRACCI) {
             if (!mc) motivo.push(`comando «${(r.cmd || '').slice(0, 90)}» senza «poi: <club> W.N»`);
             else if (norm(mc[1]) !== norm(am.poi) || +mc[2] !== am.poiW || !norm(r.poi).includes(norm(mc[1])) || !mp || +mp[1] !== +mc[2]) motivo.push(`comando «poi: ${mc[1]} W.${mc[2]}» ≠ riga «Poi» «${r.poi}» (attesa ${am.poi} W.${am.poiW})`); }
           if (r.forma) motivo.push('forma del club sotto la Nazionale');
-          if (vecchio263 && RIGA137.includes(f.k)) { if (!r.wn || r.wn.righe == null) motivo.push(`riga137: non giudicato (${r.wn && r.wn.motivo})`); else if (r.wn.righe !== 1) motivo.push(`riga137: «${r.wn.gruppo}» spezzato su ${r.wn.righe} righe`); }
+          if (vecchio263 && !c.estate && RIGA137.includes(f.k)) { if (!r.wn || r.wn.righe == null) motivo.push(`riga137: non giudicato (${r.wn && r.wn.motivo})`); else if (r.wn.righe !== 1) motivo.push(`riga137: «${r.wn.gruppo}» spezzato su ${r.wn.righe} righe`); }
           if (!r.fondoNaz || r.fondo !== r.fondoNaz) motivo.push(`fondo ${r.fondo} ≠ colore della Nazionale ${r.fondoNaz}`);
         } else if (r.poi) motivo.push(`riga «Poi» presente senza Nazionale: «${r.poi}»`);
       }
@@ -142,6 +153,6 @@ for (const e of esito) {
   else if (e.braccio === 'rosso134') { const ok = e.n === CASI.length * SCELTI.length && e.casiRossi.length === 1 && e.casiRossi[0] === 'amichevole' && e.rossi === SCELTI.length; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G134A): ${e.rossi}/${e.n} rossi, casi caduti: ${e.casiRossi.join(',') || 'nessuno'} → ${ok ? 'CADE COME DEVE (solo il pulsante dell\'amichevole)' : 'NON CADE COME DEVE'}`); }
   else if (e.braccio === 'rosso137w') { const ok = e.n === CASI.length * SCELTI.length && e.rossi > 0 && e.tuttiRiga; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G137W): ${e.rossi}/${e.n} rossi, casi caduti: ${e.casiRossi.join(',') || 'nessuno'} → ${ok ? 'CADE COME DEVE (solo «<club> W.N» spezzato)' : 'NON CADE COME DEVE'}`); }
   else if (e.braccio === 'rosso133') { const ok = e.n === CASI.length * SCELTI.length && e.casiRossi.length === 1 && e.casiRossi[0] === 'amichevole' && e.rossi === SCELTI.length; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G133): ${e.rossi}/${e.n} rossi, casi caduti: ${e.casiRossi.join(',') || 'nessuno'} → ${ok ? 'CADE COME DEVE (solo l\'amichevole, casi del giro 131 verdi)' : 'NON CADE COME DEVE'}`); }
-  else { const ok = e.rossi > 0 && e.primoRosso === CASI[0].id; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G131): ${e.rossi}/${e.n} rossi, primo caso caduto: ${e.primoRosso || 'nessuno'} → ${ok ? 'CADE COME DEVE' : 'NON CADE: il guardiano e\' cieco'}`); }
+  else { const ok = e.rossi > 0 && e.primoRosso === CASI.find(c => c.opp).id; if (!ok) fallito = true; console.log(`  ROSSO (__CPM_NO_G131): ${e.rossi}/${e.n} rossi, primo caso caduto: ${e.primoRosso || 'nessuno'} → ${ok ? 'CADE COME DEVE' : 'NON CADE: il guardiano e\' cieco'}`); }
 }
 process.exit(fallito ? 1 : 0);

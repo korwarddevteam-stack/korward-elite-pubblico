@@ -200,18 +200,21 @@ const BENI759=[
   {k:"fondazione2",base:"fondazione",lv:2,req:"fondazione",e:"🤝",l:"Centro sportivo per ragazzi",c:900000,st:"sobrio",pop:3,trust:1,mor:0,tif:"Il centro sportivo della tua fondazione apre nel quartiere.",mis:"Il mister porta la squadra all'inaugurazione."},
   {k:"fondazione3",base:"fondazione",lv:3,req:"fondazione2",e:"🤝",l:"Fondazione internazionale",c:2500000,st:"sobrio",pop:5,trust:2,mor:0,tif:"La tua fondazione apre scuole calcio in tre paesi.",mis:"Il mister in conferenza: «Un campione anche fuori dal campo.»"},
   {k:"ristorante",e:"🍝",l:"Ristorante col tuo nome",c:800000,st:"sobrio",pop:2,trust:1,mor:0,tif:"Al tuo ristorante la sera si mangia sotto le tue maglie incorniciate.",mis:"Il mister prenota per la cena di fine girone."},
+  /* [giro 2570 · PO-2797, Antonio 25/12 «se compro la casa al mare, faccio vedere la scena della casa al mare con la famiglia»] rosso __CPM_NO_G2570 */
+  {k:"casamare",e:"🏖️",l:"Casa al mare",c:1500000,st:"sobrio",pop:2,trust:0,mor:0,tif:"D'estate ti trovano in spiaggia coi bambini del paese: due palleggi per tutti.",mis:"Il mister: «Il mare fa bene. A luglio però ti voglio in ritiro.»"},
   {k:"arte",e:"🎨",l:"Collezione d'arte",c:2000000,st:"sobrio",pop:2,trust:0,mor:0,tif:"Presti due quadri al museo della città: la piazza apprezza.",mis:"Il mister non commenta: «Basta che non li appenda nello spogliatoio.»"},
   {k:"quotaclub",e:"🏟️",l:"Quota del club della tua città",c:3500000,st:"sobrio",pop:5,trust:2,mor:0,tif:"Compri una quota del club dove hai tirato i primi calci: festa in paese.",mis:"Il mister: «Pensa già al dopo, ma con la testa giusta.»"},
   {k:"hotel",e:"🏨",l:"Hotel sul lungomare",c:4000000,st:"sobrio",pop:3,trust:0,mor:0,tif:"Il tuo hotel ospita il ritiro della squadra giovanile.",mis:"Il mister ti chiede lo sconto per le famiglie dei ragazzi."},
   {k:"jet",e:"🛩️",l:"Jet privato",c:5000000,st:"vistoso",pop:4,trust:-3,mor:0,tif:"Il jet privato atterra in città: lo vede tutto il paese.",mis:"Il mister: «Con la squadra si viaggia in pullman.»"}].map(function(d){return {...d,fx:fx759(d)};});
 const BENI_LINEE759=["casa","auto","barca","fondazione"];
-function beniCatalogo759(){return no759()?BENI24:BENI24.concat(BENI759);}
+function _g2570(){return !(typeof window!=="undefined"&&window.__CPM_NO_G2570);}
+function beniCatalogo759(){return no759()?BENI24:BENI24.concat(_g2570()?BENI759:BENI759.filter(function(d){return d.k!=="casamare";}));}
 function bene759(k){const C=beniCatalogo759();for(let i=0;i<C.length;i++)if(C[i].k===k)return C[i];return null;}
 /* righe dell'Ufficio: per ogni linea il livello piu' alto posseduto («✓ TUO») e il prossimo da comprare; poi i beni nuovi, in ordine di prezzo */
 function beniRighe759(p){const b=(p&&p.beni24)||[],C=beniCatalogo759(),own=function(k){return b.indexOf(k)>=0;},out=[];
   BENI_LINEE759.forEach(function(ln){const L=C.filter(function(d){return d.k===ln||d.base===ln;}).sort(function(x,y){return (x.lv||1)-(y.lv||1);});
     let top=0;L.forEach(function(d,i){if(own(d.k))top=i+1;});if(top)out.push({d:L[top-1],own:true,liv:top,n:L.length});if(L[top])out.push({d:L[top],own:false,liv:top+1,n:L.length});});
-  BENI759.filter(function(d){return !d.base&&!no759();}).sort(function(x,y){return x.c-y.c;}).forEach(function(d){out.push({d,own:own(d.k),liv:own(d.k)?1:0,n:1});});
+  beniCatalogo759().filter(function(d){return !d.base&&BENI_LINEE759.indexOf(d.k)<0;}).sort(function(x,y){return x.c-y.c;}).forEach(function(d){out.push({d,own:own(d.k),liv:own(d.k)?1:0,n:1});});
   return out;}
 function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
 function beniMorale24(p){if(typeof window!=="undefined"&&window.__CPM_NO_BENI24)return 0;const b=(p&&p.beni24)||[];return BENI24.reduce(function(a,d){return a+(b.indexOf(d.k)>=0?d.mor:0);},0);}
@@ -374,6 +377,7 @@ const BENI_REAZ281={
   fondazione:{w:["stampa","La tua fondazione inaugura un campetto: servizio al telegiornale locale.",{pop:2}],l:["compagni","Nella settimana storta i compagni vengono con te all'evento della fondazione.",{chem:2}]},
   /* [giro 827 · PO-1019/PO-1069] i cinque beni nuovi del 759 parlano come le quattro linee: sobri difesi dai tifosi, vistosi costano fiducia dopo una sconfitta */
   ristorante:{w:["tifosi","I tifosi riempiono il tuo ristorante dopo la partita: «Si mangia bene e si vince.»",{pop:1}],l:["compagni","Dopo la sconfitta la squadra cena al tuo ristorante: lo spogliatoio si ricompatta.",{chem:1}]},
+  casamare:{w:["tifosi","«L'abbiamo visto in spiaggia a giocare coi ragazzini»: il paese di mare ti adotta.",{pop:1}],l:["compagni","Dopo la sconfitta porti due compagni nella casa al mare: una giornata di silenzio che serviva.",{chem:1}]},
   arte:{w:["stampa","Un critico d'arte elogia la tua collezione: «Un calciatore con occhio.»",{pop:1}],l:["stampa","«Pensa ai quadri, non al campo»: un editoriale ti rimprovera dopo la sconfitta.",{pop:-1}]},
   quotaclub:{w:["tifosi","Nel club della tua città ti applaudono come un presidente onorario.",{pop:2}],l:["tifosi","Dopo la sconfitta la piazza ti difende: «Ha messo i suoi soldi nel club, non è un mercenario.»",{pop:1}]},
   hotel:{w:["stampa","Il tuo hotel sul lungomare finisce sulle guide: «L'investimento del bomber.»",{pop:1}],l:["compagni","Dopo la sconfitta i compagni ti scrivono: «Offri tu all'hotel?» Lo spogliatoio sorride.",{chem:1}]},
@@ -650,11 +654,21 @@ function calcSquadRole(player){
     const _ord94=['primavera','riserva','rotazione','titolare','leader'];
     const _r94=(isCap&&ovr>=80&&trust>=75)?'leader':(ovr>=78&&trust>=72&&avgRat>=6.8)?'titolare':(ovr>=68&&trust>=55&&avgRat>=6.2)?'rotazione':(ovr>=58&&trust>=40)?'riserva':'primavera';
     return _ord94.indexOf(_r94)>=_ord94.indexOf(_pr94.r)?_r94:_pr94.r;}
+  /* [giro 2437 · PO-2664 «posto minimo», scelta di Antonio 25/12 20:08] il ruolo non dipende SOLO dalla fiducia: chi e' fra i migliori del suo
+     club (il prestigio del club vale la media dei compagni, come in calcCoachDecision) non finisce in fondo. Margine = ovr - prestigio:
+     >= -3 titolare, >= -10 rotazione, >= -18 riserva. Un ovr 91 in un club da 99 (margine -8) non scende sotto rotazione; vale per ogni club
+     perche' e' relativo. Rosso __CPM_NO_G2437. */
+  const _r0=(()=>{
   if(isCap&&ovr>=80&&trust>=75)return'leader';
   if(ovr>=78&&trust>=72&&avgRat>=6.8)return'titolare';
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
-  return'primavera';
+  return'primavera';})();
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp)return _r0;
+  const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
+  const _pav=_mg>=-3?'titolare':_mg>=-10?'rotazione':_mg>=-18?'riserva':'primavera';
+  return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
 /* ========================================

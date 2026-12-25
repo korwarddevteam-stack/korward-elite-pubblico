@@ -351,8 +351,17 @@ const STADIUM_LG_TPL={
 // Resolver PURO e SEEDATO (hash del club → sempre lo stesso stadio, run-to-run e save-to-save).
 // evo={prestigeShift,promoted,relegated,trophiesRecent} → EVOLUZIONE AUTOMATICA derivata (decisione PO #4).
 // Override DATA-DRIVEN: un campo opzionale stadium:{...} sull'entry CLUBS personalizza senza toccare codice.
+/* [giro 2567 · PO-2794, seguito della richiesta di Antonio 25/12 «un club piccolo che diventa più prestigioso»] LO STADIO AMPLIATO SI VEDE OVUNQUE.
+   Misurato: gli ampliamenti del club (clubEvo.stadiumTier, +22% e +44%) li passava solo la partita e la scheda Club. La serata di presentazione, la
+   tipologia nella scheda Club e la facciata dell'arrivo chiedevano lo stadio senza: FC Salernum a 85 giocava in un'arena da 65.500 posti e si presentava
+   nel vecchio impianto da 45.500. Ora l'ampliamento del club dell'eroe lo ricorda la carriera aperta (come il prestigio, applicaForza2564) e chi non
+   dice niente lo trova gia' dentro. Rosso window.__CPM_NO_G2567. */
+let EVO2567=null;
+function no2567(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2567;}catch(_e){return false;}}
+function ricordaEvo2567(p){const e=p&&p.clubEvo,c=p&&p.club;EVO2567=(e&&c&&!c.isU18&&(p.proStatus||"u18")==="pro"&&e.stadiumTier>0&&e.clubId===(c.id||c.n)&&!no2567())?{id:e.clubId,t:e.stadiumTier}:null;return EVO2567;}
 function stadiumConfigFor(club,evo){
   evo=evo||{};
+  if(EVO2567&&evo.stadiumTier==null&&club&&!club.isU18&&!/Primavera|Provini/.test(club.lg||"")&&(club.id||club.n)===EVO2567.id)evo={...evo,stadiumTier:EVO2567.t};/* [giro 2567] */
   const isU18=!!(club&&club.isU18)||!!(club&&club.lg&&/Primavera|Provini/.test(club.lg));
   const h=Math.abs(hashStr(String((club&&(club.id||club.n))||"club")+"|stadio"));
   const p=clamp(((club&&(club.p||club.prestige))||60)+(evo.prestigeShift||0),30,99);
