@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+/* [giri 2570-2575 · Antonio 25/12 «Mi raccomando alle braccia, la scena con il neonato c'è un braccio storto»] GUARDIANO delle braccia nelle scene
+   della vita privata: in ogni scena, per OGNI persona (uomini, donne, bambini, invitati) e per tutta la durata, dalle ossa disegnate:
+   polso piegato <= 50 gradi · gomito mai chiuso sotto 50 · gomito mai rovesciato (l'avambraccio va avanti, «avanti» dalla punta dei piedi) ·
+   gomito almeno 10 cm sotto la spalla · braccio teso (oltre 165) solo se pende lungo il fianco.
+   Soglie del thread delle braccia (giri 1875 e 2624). Rosso: CPM_ROSSO=1 (window.__CPM_NO_BRACCIA2570 = le prese di prima). CPM_SOLO=<scena,scena>. */
+import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const ROSSO = process.env.CPM_ROSSO === '1', SOLO = (process.env.CPM_SOLO || '').split(',').filter(Boolean);
+const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
+const G = (x, y) => ({ player: { name: 'Marco Ferrante', nation: 'Italia', avatarId: 3, season: 6, week: 6, age: 24, club: CLUB, beni24: [], jerseyNum: 9, teammates: [{ name: 'Luca Bassani', position: 'Difensore' }, { name: 'Tiago Moreira', position: 'Centrocampista' }, { name: 'Jonas Keller', position: 'Attaccante' }], ...x }, ...y });
+const L = (stage, s, name = 'Giulia') => ({ life: { stage, name, since: { s, w: 1 } } }), PADRE = { famiglia: { padre: { nome: 'Sergio Ferrante' } } };
+const CASI = { neonato: ['NascitaStage2572', G(L('genitore', 6))], neonatob: ['NascitaStage2572', G({ ...L('genitore', 6, 'Elena'), avatarId: 5 })], nozze: ['NozzeStage2571', G(L('sposato', 6))], nozzemare: ['NozzeStage2571', G({ ...L('sposato', 6, 'Chiara'), ...PADRE, beni24: ['casamare'] })],
+  maresolo: ['CasaMareStage2570', G({})], marepadre: ['CasaMareStage2570', G(PADRE)], marecoppia: ['CasaMareStage2570', G(L('coppia', 4))], marecarrozzina: ['CasaMareStage2570', G(L('genitore', 5))], marefiglio3: ['CasaMareStage2570', G(L('genitore', 3))], marefiglio5: ['CasaMareStage2570', G(L('genitore', 1))], marefiglio9: ['CasaMareStage2570', G({ ...L('genitore', 1), season: 10 })],
+  villa: ['AcquistoStage2573', G(L('coppia', 4), { k: 'casa2' })], auto: ['AcquistoStage2573', G({}, { k: 'auto' })], autofamiglia: ['AcquistoStage2573', G(L('genitore', 3), { k: 'auto2' })], barca: ['AcquistoStage2573', G(L('genitore', 1), { k: 'barca' })], ristorante: ['AcquistoStage2573', G(L('coppia', 4), { k: 'ristorante' })] };
+const PER_ROSSO = ['neonato', 'marecoppia'];
+const conta = `const P=window.__P1610;if(!P||!P.s)return;const O=window.__BV2570=window.__BV2570||{t0:P.t,m:{},n:0};P.nn=(P.nn||0)+1;if(P.nn%2)return;const t=(P.t-O.t0)/1000,g=x=>x.getWorldPosition(new THREE.Vector3());O.n++;
+P.s.updateMatrixWorld(true);const visti=new Set();let n=0;P.s.traverseVisible(o=>{if(!o.isSkinnedMesh)return;const b={};for(const x of o.skeleton.bones)b[x.name.toLowerCase().replace(/[^a-z0-9_]/g,'').replace(/^(mixamorig|bip01)_?/,'')]=x;
+ const uomo=!!b.hand_r,key=b.hand_r||b.r_hand||b.rhand;if(!key||visti.has(key))return;visti.add(key);const nome=(uomo?'u':'d')+(n++);
+ for(const l of ['l','r']){const q=(a,c)=>b[a+'_'+l]||b[l+'_'+c]||b[l+c],U=q('upperarm','upperarm'),F=q('lowerarm','forearm'),H=q('hand','hand'),M=q('middle_01','finger2'),fo=q('foot','foot'),to=q('ball','toe0');if(!U||!F||!H||!M)continue;const u=g(U),f=g(F),h=g(H),m=g(M),a=f.clone().sub(u).normalize(),c=h.clone().sub(f).normalize(),d=m.clone().sub(h).normalize();
+  const polso=c.angleTo(d)*57.3,gom=180-a.angleTo(c)*57.3,giu=h.clone().sub(u).normalize().angleTo(new THREE.Vector3(0,-1,0))*57.3;let av=0;if(fo&&to){const w=g(to).sub(g(fo));w.y=0;w.normalize();av=c.clone().sub(a).dot(w);}
+  const R=O.m[nome+l]||(O.m[nome+l]={polso:0,gmin:999,gmax:0,teso:0,su:-9,av:9});if(polso>R.polso){R.polso=polso;R.tp=t;}if(gom<R.gmin){R.gmin=gom;R.tg=t;}R.gmax=Math.max(R.gmax,gom);if(gom>165&&giu>32)R.teso=Math.max(R.teso,giu);if(f.y-u.y>R.su){R.su=f.y-u.y;R.ts=t;}if(gom<165&&av<R.av){R.av=av;R.ta=t;}}});
+window.__B80.occ={m:O.m,n:O.n};`;
+const guai = [], srv = await startServer(), b = await launchBrowser();
+async function caso(n) {
+  SCENE[n] = [CASI[n][0], CASI[n][1], 758]; const r = await apri(b, srv.address().port, n, { sec: 7, foto: [], conta, flag: ROSSO ? ['__CPM_NO_BRACCIA2570'] : [] }), O = r.occ || { m: {}, n: 0 }, righe = Object.entries(O.m), qui = [];
+  if (righe.length < 2 || O.n < 12) qui.push(`non giudicata (braccia ${righe.length}, letture ${O.n}) ${(r.pe || []).join('|')}`);
+  for (const [k, m] of righe) { const e = []; if (m.polso > 50) e.push(`polso ${m.polso.toFixed(0)}@${m.tp.toFixed(1)}`); if (m.gmin < 50) e.push(`gomito chiuso ${m.gmin.toFixed(0)}@${m.tg.toFixed(1)}`); if (m.av < -0.15) e.push(`gomito rovesciato ${m.av.toFixed(2)}`); if (m.su > -0.10) e.push(`gomito a ${(m.su * 100).toFixed(0)} cm dalla spalla @${m.ts.toFixed(1)}`); if (m.teso) e.push(`teso e alzato di ${m.teso.toFixed(0)}`);
+    if (process.env.CPM_TUTTO) console.log(`    ${n} ${k} polso ${m.polso.toFixed(0)} gomito ${m.gmin.toFixed(0)}-${m.gmax.toFixed(0)} spalla ${(m.su * 100).toFixed(0)} avanti ${m.av.toFixed(2)}`); if (e.length) qui.push(k + ': ' + e.join(', ')); }
+  console.log(`${qui.length ? '  ROSSO' : '  ok   '} ${n}: ${righe.length} braccia, ${O.n} letture ${qui.join(' · ')}`); guai.push(...qui.map(x => n + ' ' + x));
+}
+const L0 = SOLO.length ? SOLO : ROSSO ? PER_ROSSO : Object.keys(CASI); for (let i = 0; i < L0.length; i += 3) await Promise.all(L0.slice(i, i + 3).map(caso));
+await b.close(); srv.close();
+if (ROSSO) { const s = PER_ROSSO.every(n => guai.some(g => g.startsWith(n + ' ') && !/non giudicata/.test(g))); console.log(s ? 'VERDE braccio rosso braccia-vita-2570: le prese di prima sono viste' : 'ROSSO braccio rosso braccia-vita-2570: non separa'); process.exit(s ? 0 : 1); }
+console.log(guai.length ? `ROSSO braccia-vita-2570 (${guai.length}): ${guai[0]}` : 'VERDE braccia-vita-2570'); process.exit(guai.length ? 1 : 0);
