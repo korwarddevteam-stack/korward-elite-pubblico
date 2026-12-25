@@ -14562,16 +14562,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         const _via1806=m=>{const _o78=sr.current._o1800&&sr.current._o1800.c78?sr.current._o1800:null,_w78=_o78?1.6:1,_x78=hero.position.x+(_o78&&_o78.m78?_o78.m78[0]:0),_z78=hero.position.z+(_o78&&_o78.m78?_o78.m78[1]:0);/* [giro 1978] nel contrasto si libera la vista sul duello intero, non solo sull'eroe */const cx=camera.position.x-_x78,cz=camera.position.z-_z78,L=Math.hypot(cx,cz)||1,ux=cx/L,uz=cz/L,mx=aDt*5;
           let rx=m.position.x-_x78,rz=m.position.z-_z78;const d=Math.hypot(rx,rz)||1;
           if(m===awayGkMesh&&!_o78&&d<1.6){const v=Math.min(1.6-d,mx);m.position.x+=rx/d*v;m.position.z+=rz/d*v;rx=m.position.x-hero.position.x;rz=m.position.z-hero.position.z;}/* l'eroe esulta anche a ridosso della porta: il portiere non gli sta addosso */
-          const al=rx*ux+rz*uz,la=-rx*uz+rz*ux;if(al<0.2||al>L+1.2){m._l1806=null;return;}
+          /* [giro 2216 PO-2443 — rosso __CPM_NO_G2216] nel corridoio la spinta laterale cambia verso frenando: quando la camera superava il corpo
+             (o lui ne usciva) la spinta passava in un fotogramma da 12,6 u/s da una parte a 4 u/s dall'altra (seme 1 hl 1, corpo 8). Ora la sua
+             velocita' laterale, col segno, cambia al massimo di 90 u/s al secondo, anche quando finisce. */
+          const _no2216=typeof window!=='undefined'&&!!window.__CPM_NO_G2216,_n2216=sr.current._n798,_p2216=(m._f2216===_n2216-1&&m._s2216!=null)?m._s2216:0;
+          const _fr2216=()=>{if(_no2216||!_p2216||!m._d2216)return;const w=_p2216>0?Math.max(0,_p2216-90*aDt):Math.min(0,_p2216+90*aDt);m.position.x+=m._d2216[0]*w*aDt;m.position.z+=m._d2216[1]*w*aDt;m._s2216=w;m._f2216=_n2216;};
+          const al=rx*ux+rz*uz,la=-rx*uz+rz*ux;if(al<0.2||al>L+1.2){m._l1806=null;_fr2216();return;}
           /* [giro 2082] nel finale chi sta nei primi 5 u davanti all'obiettivo esce proprio dal quadro (mezza larghezza dell'immagine a quella distanza + mezzo corpo): con 1 u fisso restava una spalla enorme sul bordo (gi133: un terzo dell'immagine per 1,3 s) */
           const _c82=L-al,_l82=!_o78&&!sr.current._on1700&&!(typeof window!=='undefined'&&window.__CPM_NO_G2082)?Math.max(1,Math.min(1,Math.max(0,(5.5-_c82)*2))*(Math.max(0,_c82)*0.22+0.9)/* 0,65 lasciava mezzo corpo sul bordo: il corpo disegnato resta fino a 0,3 u piu' dentro del suo punto (giro 2084) */):_w78;
           /* parete: chi e' gia' dentro ne esce a 5 u/s, chi e' fuori non rientra (una spinta sola a velocita' limitata la vinceva chi correva piu' forte: misurato 6-8 u/s) */
           let S=m._l1806;if(!S||S.k!==P.hlSitKey)S=m._l1806={k:P.hlSitKey,s:la<0?-1:1,r:Math.min(_l82,Math.abs(la))};else{if(la*S.s<-0.05){S.s=-S.s;S.r=Math.abs(la);}/* la camera girando l'ha superato: esce dal lato dove si trova */S.r=Math.min(_l82,S.r+mx*(_l82>1.001||(!_o78&&!sr.current._on1700&&_c82<2.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G2082))?1.8:1));}
-          let v=S.s*S.r-la;if(v*S.s<=0)return;
+          let v=S.s*S.r-la;if(v*S.s<=0){_fr2216();return;}
           const _r2215=!(typeof window!=='undefined'&&window.__CPM_NO_G2215),_n2215=sr.current._n798;
           /* [giro 2215 PO-2442 — rosso __CPM_NO_G2215] nel corridoio si esce accelerando: la spinta partiva subito a 5-11 u/s di lato, un corpo
              fermo scivolava coi piedi piantati (seme 1 hl 1, corpo 8, da 0,7 a 6,9 u/s in due fotogrammi). Ora la velocita' sale di 90 u/s al secondo. */
-          const mv=aDt*(_r2215?Math.min(11,((m._f2215===_n2215-1&&m._v2215!=null)?m._v2215:0)+90*aDt):11);if(Math.abs(v)>mv)v=S.s*mv;/* mentre la camera gira il corridoio spazza il campo: nessuno viene trascinato piu' in fretta di uno scatto (11 u/s) */m.position.x-=uz*v;m.position.z+=ux*v;
+          const mv=aDt*(_r2215?Math.min(11,((m._f2215===_n2215-1&&m._v2215!=null)?m._v2215:0)+90*aDt):11);if(Math.abs(v)>mv)v=S.s*mv;/* mentre la camera gira il corridoio spazza il campo: nessuno viene trascinato piu' in fretta di uno scatto (11 u/s) */
+          if(!_no2216){const _q=Math.max(aDt,1e-3),_t=Math.max(_p2216-90*aDt,Math.min(_p2216+90*aDt,v/_q));v=_t*_q;m._s2216=_t;m._f2216=_n2216;m._d2216=[-uz,ux];}
+          m.position.x-=uz*v;m.position.z+=ux*v;
           if(_r2215){m._v2215=Math.abs(v)/Math.max(aDt,1e-3);m._f2215=_n2215;}};
         /* [giro 1978] solo banco (__CPM_OST1806): a ogni primo piano l'avversario piu' vicino attraversa a passo d'uomo la vista a meta' strada fra camera ed eroe. Prima il braccio rosso di festa-libera-1806
            dipendeva da chi passava di li' per caso (quota coperta 3-12% fra una corsa e l'altra): ora il difetto si provoca. */
@@ -14589,17 +14596,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(_CPM_TEST&&_c83&&_c83.L&&(_c83.s83=(_c83.s83||0)+1)>3&&typeof window!=='undefined'&&window.__CPM_OST2083){let q=_c83.o83;if(!q){const i=_players.findIndex((p,i)=>p&&p.mesh&&all[i]&&all[i].team==='away'&&!all[i].gk),l=Math.hypot(_c83.L.x-_c83.p.x,_c83.L.z-_c83.p.z)||1;
               q=_c83.o83={m:i<0?null:_players[i].mesh,t:0,x:_c83.p.x+(_c83.L.x-_c83.p.x)/l*4,z:_c83.p.z+(_c83.L.z-_c83.p.z)/l*4};}q.t+=aDt;if(q.m&&q.t<1.2){q.m.position.x=q.x;q.m.position.z=q.z;}}
           if(_c83&&_c83.L&&!(typeof window!=='undefined'&&window.__CPM_NO_G2083)){_c83.n83=(_c83.n83||0)+1;let ux=_c83.L.x-_c83.p.x,uz=_c83.L.z-_c83.p.z;const l=Math.hypot(ux,uz)||1;ux/=l;uz/=l;
+            /* [giro 2217 PO-2444 — rosso __CPM_NO_G2217] USCITO DAL CONO NON SI PIANTA. Arrivato al bordo la spinta laterale passava da 9 u/s a zero
+               in un fotogramma (seme 6 hl 1: corpo 16 da 13,8 a 5,9 u/s, corpo 14 da 13,1 a 6,2, corpo 15): ora la spinta non si ferma sul bordo
+               e fuori dal cono si spegne frenando di 90 u/s al secondo nella direzione in cui andava. */
+            const _no2217=typeof window!=='undefined'&&!!window.__CPM_NO_G2217,_n17=sr.current._n798,
+              _cz2217=(m)=>{m._l2083=null;if(_no2217||m._f2213!==_n17-1||!(m._v2213>0)||!m._d2217)return;const w=Math.max(0,m._v2213-90*aDt);
+                m.position.x+=m._d2217[0]*w*aDt;m.position.z+=m._d2217[1]*w*aDt;m._v2213=w;m._f2213=_n17;};
             for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk)||m===crossRcvMesh||m===passTargetMesh||m===_c83.m||m===_c83.m8)continue;
-              const rx=m.position.x-_c83.p.x,rz=m.position.z-_c83.p.z,av=rx*ux+rz*uz;if(av<-0.5||av>6.5||(ball&&Math.hypot(m.position.x-ball.position.x,m.position.z-ball.position.z)<1.6)){m._l2083=null;continue;}
-              const la=-rx*uz+rz*ux,W=Math.max(0,av)*0.23+0.7;if(Math.abs(la)>=W){m._l2083=null;continue;}
+              const rx=m.position.x-_c83.p.x,rz=m.position.z-_c83.p.z,av=rx*ux+rz*uz;if(av<-0.5||av>6.5||(ball&&Math.hypot(m.position.x-ball.position.x,m.position.z-ball.position.z)<1.6)){_cz2217(m);continue;}
+              const la=-rx*uz+rz*ux,W=Math.max(0,av)*0.23+0.7;if(Math.abs(la)>=W){_cz2217(m);continue;}
               const sg=m._l2083||(m._l2083=la<0?-1:1);
               /* [giro 2213 PO-2440 — rosso __CPM_NO_G2213] FUORI DAL CONO SI ESCE ACCELERANDO. Dopo il taglio la spinta partiva subito a 9 u/s:
                  un corpo fermo passava da 0,9 a 9,5 u/s in un fotogramma, di lato, coi piedi che scivolavano (seme 6 hl 1, corpi 15 e 16).
                  Ora la velocita' laterale sale di 90 u/s al secondo (a 9 u/s in un decimo di secondo, tre fotogrammi); il salto a nero pieno resta. */
               const _r2213=!(typeof window!=='undefined'&&window.__CPM_NO_G2213),_n2213=sr.current._n798,
                 _vl2213=_r2213?Math.min(9,((m._f2213===_n2213-1&&m._v2213!=null)?m._v2213:0)+90*aDt):9;
-              const mv=_c83.n83<=2?W+1:aDt*_vl2213,v=Math.min(Math.abs(sg*W-la),mv)*sg;m.position.x-=uz*v;m.position.z+=ux*v;
-              if(_r2213){m._v2213=_c83.n83<=2?0:Math.abs(v)/Math.max(aDt,1e-3);m._f2213=_n2213;}}}
+              const mv=_c83.n83<=2?W+1:aDt*_vl2213,v=((_no2217||_c83.n83<=2)?Math.min(Math.abs(sg*W-la),mv):mv)*sg;m.position.x-=uz*v;m.position.z+=ux*v;
+              if(_r2213){m._v2213=_c83.n83<=2?0:Math.abs(v)/Math.max(aDt,1e-3);m._f2213=_n2213;m._d2217=[-uz*sg,ux*sg];}}}
           if(_c83&&_c83.o83&&_c83.o83.m){_c83.o83.x=_c83.o83.m.position.x;_c83.o83.z=_c83.o83.m.position.z;}}
         if(_q06){const [q,ux,uz]=_q06;q.la=-(q.m.position.x-hero.position.x)*uz+(q.m.position.z-hero.position.z)*ux;}
         /* [7.383.0 collaudo PO — nove segnalazioni: #163 #114 #12 #11 #103 #4 #63 #27 #180
@@ -15213,7 +15226,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                    con i piedi che pattinavano. Ora la velocita' sale al massimo di 24 u/s per secondo (da 5 a 13 u/s in un terzo di secondo). */
                 const _n2212=sr.current._n798,_v2212=(!(typeof window!=='undefined'&&window.__CPM_NO_G2212)&&m._f2212===_n2212-1&&m._v2212!=null)?m._v2212:(typeof window!=='undefined'&&window.__CPM_NO_G2212?13:_mv6/Math.max(aDt,1e-3)),
                   _c2212=Math.min(13,_v2212+24*aDt),_ex6=Math.min(_c2212*aDt-_mv6,_rm6-0.25);
-                if(_ex6>0&&_rm6>0.3){m.position.x+=(_tx6-m.position.x)/_rm6*_ex6;m.position.z+=(_tz6-m.position.z)/_rm6*_ex6;m._px=m.position.x;m._pz=m.position.z;}
+                if(_ex6>0&&_rm6>0.3){m.position.x+=(_tx6-m.position.x)/_rm6*_ex6;m.position.z+=(_tz6-m.position.z)/_rm6*_ex6;m._px=m.position.x;m._pz=m.position.z;
+                  m._e2212=_ex6/Math.max(aDt,1e-3);m._d2212=[(_tx6-m.position.x)/_rm6,(_tz6-m.position.z)/_rm6];sr.current._m2212=m;}
+                /* arrivato sul punto lo scatto in piu' si smaltisce a 90 u/s al secondo (pochi centimetri oltre il punto): si piantava da 12,9 a 6,9 u/s.
+                   Frenare prima dell'arrivo lo faceva arrivare tardi alla finta (dribbling-226 gi98) */
+                else if(!(typeof window!=='undefined'&&window.__CPM_NO_G2212)&&m._f2212===_n2212-1&&m._e2212>0&&m._d2212){const w=Math.max(0,m._e2212-90*aDt);
+                  m.position.x+=m._d2212[0]*w*aDt;m.position.z+=m._d2212[1]*w*aDt;m._px=m.position.x;m._pz=m.position.z;m._e2212=w;}
+                else m._e2212=0;
                 m._v2212=Math.hypot(m.position.x-_px6,m.position.z-_pz6)/Math.max(aDt,1e-3);m._f2212=_n2212;}});
             /* [7.227.0 #45 revisione PO «il pallone va prima a terra» + misura in condizioni wizard] l'override
                di conduzione (5.43.5) incollava la palla all'EROE per OGNI segmento carry — ma nel build-up di
@@ -15347,6 +15366,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            lo ha gia' saltato: misurato (partite vere semi 1 e 6) il corpo si ferma di colpo per un fotogramma (3,8 -> 0 -> 1,2 u/s) e riparte.
            Qui, dopo l'esecutore, chi e' stato saltato e in questo fotogramma nessuno ha guidato (animOne non l'ha visto: _n798) prosegue verso il suo ultimo bersaglio. Un passo di animOne in piu'
            solo in quel fotogramma, per i pochi attori della costruzione. */
+        /* [giro 2217] il difensore del duello che smette di essere guidato dall'esecutore (fine costruzione) smaltisce lo scatto in piu' a 90 u/s al secondo
+           invece di perderlo in un fotogramma (seme 6 hl 1, corpo 16: da 12,9 a 6,9 u/s) */
+        {const _m12=sr.current._m2212;if(_m12&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2212||window.__CPM_NO_G2217))&&_m12._f2212===sr.current._n798-1&&_m12._e2212>0&&_m12._d2212){
+          const w=Math.max(0,_m12._e2212-90*aDt);_m12.position.x+=_m12._d2212[0]*w*aDt;_m12.position.z+=_m12._d2212[1]*w*aDt;_m12._e2212=w;_m12._f2212=sr.current._n798;if(!(w>0))sr.current._m2212=null;}}
         {const _L10=sr.current._sk2210;if(_L10&&_L10.f===sr.current._n798&&_L10.a.length){for(const _m10 of _L10.a){if(_m10&&!_m10._isHero&&_m10._n798!==sr.current._n798&&_m10._tx798!=null)animOne(_m10,_m10._tx798,_m10._tz798,aDt,ak,ball.position.x,ball.position.z);}_L10.a.length=0;}}
         /* [7.237.0 #52] PLANATA D'ARRIVO: il tratto finale della consegna aerea vive durante il wind-up del
            gesto — avvicinamento esponenziale al punto di contatto (a 0.5s resta ~1u, a 1s ~0.3u: sempre in
