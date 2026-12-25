@@ -7,12 +7,12 @@
    C fine del gesto: rotazione massima delle braccia nei 20 fotogrammi (gi1 e gi70, dove finisce un tuffo o una respinta: le mani alla testa non avevano il difetto)         verde <= 18   rosso >= 30   (2271B)
    D rialzata: salto della velocita' del bacino fra due fotogrammi, u/s (massimo)               verde <= 4    rosso >= 8    (2269, 2271)
    E si volta verso il pallone: velocita' massima, rad/s (massimo)                              verde <= 4    rosso >= 7    (2270)
-   Rosso = __CPM_NO_G2268, 2268B, 2269, 2270, 2271, 2271B, 2272. Scena non giudicata = rosso (una ripetizione). CPM_BRACCIO=verde|rosso. */
+   Rosso = __CPM_NO_G2268, 2268B, 2269, 2270, 2271, 2271B, 2272, e 2323 (il suo raccordo delle braccia copre il difetto del 2271B: senza, C rosso dava 12). Scena non giudicata = rosso (una ripetizione). CPM_BRACCIO=verde|rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const CASI = [{ g: 1, o: 'fail', k: 'saved', n: 'Id' }, { g: 70, o: 'fail', k: 'wide', n: 'Ig' }, { g: 97, o: 'success', k: '', n: 'Ib' }, { g: 3, o: 'success', k: '', n: 'If' }];
-const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272'].map(x => '__CPM_NO_G' + x);
+const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2323'].map(x => '__CPM_NO_G' + x);
 const srv = await startServer(), b = await launchBrowser();
 
 async function scena(c, rosso) {
