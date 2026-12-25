@@ -4160,7 +4160,7 @@ function _ciocca2090(g,ox,oy,h,tipo,verso,a0){const giri=tipo<2?0.62+0.22*h(1):(
   const lar=t=>W0*(0.45+0.55*_ss470(0,0.25,t))*(1-0.86*_ss470(0.25,1,t)),P=(i,off)=>{const q=pt[Math.min(44,i+1)],o=pt[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,w=lar(i/44)*off;return [ox+32+pt[i][0]-mx-dy/l*w,oy+32+pt[i][1]-my+dx/l*w];};
   const seg=(off,i,lw,l)=>{const a=P(i,off),b=P(Math.min(44,i+3),off);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=lw;g.strokeStyle='rgb('+l+','+l+','+l+')';g.stroke();};
   for(let i=0;i<44;i+=2)seg(0,i,lar((i+1)/44)*0.86,164);
-  const nf=8;for(let f=0;f<nf;f++){const u=(f+0.5)/nf-0.5,luce=184+30*Math.cos(u*3.1416)+30*(h(10+f)-0.5);for(let i=0;i<44;i+=2){const t=i/44,l=Math.max(150,Math.min(255,luce*(0.90+0.16*Math.sin(t*3.1416)+0.08*(h(20+f*5+(i>>2))-0.5))))|0;seg(u,i,Math.max(0.8,lar(t)/nf*0.88),l);}}}
+  const nf=8;for(let f=0;f<nf;f++){const u=(f+0.5)/nf-0.5,luce=184+30*Math.cos(u*3.1416)+(_g2740()?110:30)*(h(10+f)-0.5);for(let i=0;i<44;i+=2){const t=i/44,l=Math.max(_g2740()?105:150,Math.min(255,luce*(0.90+0.16*Math.sin(t*3.1416)+0.08*(h(20+f*5+(i>>2))-0.5))))|0;seg(u,i,Math.max(0.8,lar(t)/nf*0.88),l);}}}
 /* i punti vuoti prendono la tinta dei pieni piu' vicini (allargamento a giri), poi la media: nessun nero sotto il filtro */
 function _pieno2090(cv,N){const d=cv.getContext('2d').getImageData(0,0,N,N).data,o=new Uint8Array(d),n=N*N;let ok=new Uint8Array(n),sm=0,k=0;for(let i=0;i<n;i++)if(d[i*4+3]>200){ok[i]=1;sm+=d[i*4];k++;}const md=k?Math.round(sm/k):180;
   for(let giro=0;giro<10;giro++){const nu=ok.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ok[i])continue;let a=0,c=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<0||Y<0||X>=N||Y>=N)continue;const j=Y*N+X;if(ok[j]){a+=o[j*4];c++;}}if(c){const v=Math.round(a/c);o[i*4]=o[i*4+1]=o[i*4+2]=v;nu[i]=1;}}ok=nu;}
@@ -4185,11 +4185,15 @@ function _atl478(){const S=TESTE470;if(S.atl478)return S.atl478;const v2090=_v20
   const t=v2090?new T.DataTexture(_pieno2090(cv,N),N,N,T.RGBAFormat):new T.CanvasTexture(cv);t.flipY=false;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;S.atl478=t;S.cv478=cv;return t;}
 /* il materiale dei riccioli: lo STESSO della testa (stessa tinta 225, stessa compensazione delle luci 240, stessa correzione uK470), con
    l'atlante al posto della trama cotta, il colore per vertice e il ritaglio per alfa */
-function _matRicci478(mt){const S=TESTE470,T=THREE,gia=S.fatti.get(mt);if(!gia||!gia.sotto)return null;if(gia.ricci)return gia.ricci;const sotto=gia.sotto,c=sotto.clone();c.userData=Object.assign({},sotto.userData||{});c.userData.suo2739=_g2739()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2739B);/* [giro 2739] la mappa dei capelli del pacchetto, se arriva tardi, non finisce su ricci, ciocche e codino */
+/* [giro 2740 · PO-2967 «migliora tutti i dettagli 3D»] I RICCI ERANO FOGLIE GRIGIE. Il materiale dei riccioli viene da quello della testa e teneva il riflesso della PELLE: sulla chioma
+   cotta e' spento dal giro 496, sulle ciocche di geometria no, e ogni lamina girata verso una luce diventava grigia accanto a una nera. Rosso window.__CPM_NO_G2740. */
+function _g2740(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2740);}
+function _matRicci478(mt){const S=TESTE470,T=THREE,gia=S.fatti.get(mt);if(!gia||!gia.sotto)return null;if(gia.ricci)return gia.ricci;const sotto=gia.sotto,c=sotto.clone();c.userData=Object.assign({},sotto.userData||{});c.userData.suo2739=_g2739()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2739B);/* [giro 2739] la mappa dei capelli del pacchetto, se arriva tardi, non finisce su ricci, ciocche e codino */const v2740=_g2740();
   const prima=sotto.onBeforeCompile,chiave=sotto.customProgramCacheKey?sotto.customProgramCacheKey():'';c.map=_atl478();if(c.color)c.color.set(0xffffff);c.vertexColors=true;c.alphaTest=0.42;c.transparent=false;c.side=T.FrontSide;if('skinning' in c)c.skinning=false;if('morphTargets' in c)c.morphTargets=false;c.normalMap=null;
   c.onBeforeCompile=(sh,r)=>{try{if(prima)prima.call(sotto,sh,r);}catch(_e){}sh.uniforms.uK470={value:_k2230(gia)};sh.uniforms.uResa470=sh.uniforms.uResa240||{value:new T.Vector3(1,1,1)};
-    sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\n'+sh.fragmentShader.replace('#include <color_fragment>','{vec4 t478=texture2D(map,vUv);diffuseColor.rgb=pow(t478.rgb,vec3(2.2))*uK470*uResa470;diffuseColor.a=t478.a;}\n#include <color_fragment>');};
-  c.customProgramCacheKey=()=>chiave+'|r478';c.needsUpdate=true;gia.ricci=c;return c;}
+    sh.fragmentShader='uniform vec3 uK470;\nuniform vec3 uResa470;\n'+sh.fragmentShader.replace('#include <color_fragment>','{vec4 t478=texture2D(map,vUv);diffuseColor.rgb=pow(t478.rgb,vec3(2.2))*uK470*uResa470;diffuseColor.a=t478.a;}\n#include <color_fragment>');
+    if(v2740)sh.fragmentShader=sh.fragmentShader.replace('#include <aomap_fragment>','reflectedLight.directSpecular*=0.15;reflectedLight.indirectSpecular*=0.15;\n#include <aomap_fragment>');};
+  c.customProgramCacheKey=()=>chiave+'|r478'+(v2740?'|s2740':'');c.needsUpdate=true;gia.ricci=c;return c;}
 function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSkinnedMesh||!sm.skeleton)return;const io=sm.skeleton.bones.findIndex(b=>/^head$/i.test(b.name));if(io<0)return;const osso=sm.skeleton.bones[io];
     osso.children.filter(c=>c.userData&&c.userData.ricci478).forEach(c=>{osso.remove(c);try{c.geometry.dispose();}catch(_e){}});
     if(!_v478()||!M||!(M.V[3]>=0.9)||!M.R.cotta||!M.R.cotta.cov8)return;
@@ -4204,8 +4208,8 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
     /* DAVANTI la ciocca non deve cadere sulla pelle (fronte, tempie): la sua punta si controlla contro la copertura del vertice piu' vicino */
     const FV=[];for(let i=0,n=P.length/3;i<n;i++){if(Nr[i*3+2]>-0.1&&P[i*3+1]>1.60)FV.push(P[i*3],P[i*3+1],P[i*3+2],cv(i));}
     const sulla=(x,y,z)=>{let bd=1e9,bc=1;for(let j=0;j<FV.length;j+=4){const d=(FV[j]-x)*(FV[j]-x)+(FV[j+1]-y)*(FV[j+1]-y)+(FV[j+2]-z)*(FV[j+2]-z);if(d<bd){bd=d;bc=FV[j+3];}}return bc;};
-    const v2090=_v2090(),kn=v2090?0.65:0.55,kl=v2090?0.45:0.55,ka=v2090?0.25:0.3;/* [giro 2090] la luce della ciocca segue di piu' il cranio: meno chiazze chiare e scure una accanto all'altra */
-    const pos=[],nor=[],uv=[],col=[],ind=[];let nc=0,alt=0,altMax=0;const cl=[_lin470(ca[0]),_lin470(ca[1]),_lin470(ca[2])];
+    const v2740=_g2740(),v2090=_v2090(),kn=v2090?0.65:0.55,kl=v2090?0.45:0.55,ka=v2090?0.25:0.3;/* [giro 2090] la luce della ciocca segue di piu' il cranio: meno chiazze chiare e scure una accanto all'altra */
+    const pos=[],nor=[],uv=[],col=[],ind=[];let nc=0,alt=0,altMax=0;const cl=[_lin470(ca[0]),_lin470(ca[1]),_lin470(ca[2])],ch40=_ss470(30,75,ca[0]*0.3+ca[1]*0.59+ca[2]*0.11);/* [giro 2740] chioma chiara: la ciocca resta alla luce del cranio, senza radici nere */
     for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2],ca0=cv(a),cb0=cv(b),cc0=cv(c);if(ca0<0.2&&cb0<0.2&&cc0<0.2)continue;
       const ax=P[a*3],ay=P[a*3+1],az=P[a*3+2],e1x=P[b*3]-ax,e1y=P[b*3+1]-ay,e1z=P[b*3+2]-az,e2x=P[c*3]-ax,e2y=P[c*3+1]-ay,e2z=P[c*3+2]-az,area=0.5*Math.hypot(e1y*e2z-e1z*e2y,e1z*e2x-e1x*e2z,e1x*e2y-e1y*e2x);
       const att=area*perM2,n=Math.floor(att+_h470(t*0.37,1.3,7.7));if(!n)continue;
@@ -4222,7 +4226,7 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
         const rt=(gl>1e-7?bordo*0.55*L/gl:0),ox=gx*rt,oy=gy*rt,oz=gz*rt;if(nz>0.1&&py>1.60){let fuori=0;for(const e of [-0.5,0,0.5])if(sulla(px+ox+axx*L*0.74+bx*W*e,py+oy+axy*L*0.74+by*W*e,pz+oz+axz*L*0.74+bz*W*e)<0.5)fuori++;if(sulla(px+ox-axx*L*0.26,py+oy-axy*L*0.26,pz+oz-axz*L*0.26)<0.5)fuori++;if(fuori)continue;}/* la ciocca di bordo arretra dentro la chioma di mezza lunghezza */
         for(let q=0;q<4;q++){const su=q>>1,dx=(q&1)?0.5:-0.5,la=su?0.74:-0.26,x=px+ox+axx*L*la+bx*W*dx+nx*0.0008,y=py+oy+axy*L*la+by*W*dx+ny*0.0008,z=pz+oz+axz*L*la+bz*W*dx+nz*0.0008;pos.push(x,y,z);
           let qx=mx+bx*dx*kl+axx*(su?ka:-ka),qy=my+by*dx*kl+axy*(su?ka:-ka),qz=mz+bz*dx*kl+axz*(su?ka:-ka),ql=Math.hypot(qx,qy,qz)||1;nor.push(qx/ql,qy/ql,qz/ql);
-          uv.push(cu+((q&1)?0.25:0),cw+(su?0:0.25));const lu=lv*(su?1.22:0.90)*1.75;col.push(cl[0]*lu*tin,cl[1]*lu,cl[2]*lu*(2-tin));}
+          uv.push(cu+((q&1)?0.25:0),cw+(su?0:0.25));const lu=v2740?lv*(su?1.30:0.45+0.25*ch40)*(1.4+0.4*ch40):lv*(su?1.22:0.90)*1.75;col.push(cl[0]*lu*tin,cl[1]*lu,cl[2]*lu*(2-tin));}
         ind.push(b0,b0+1,b0+2,b0+1,b0+3,b0+2,b0,b0+2,b0+1,b0+1,b0+2,b0+3);nc++;const hp=L*0.74*sn;alt+=hp;if(hp>altMax)altMax=hp;}}
     if(!nc)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(nor),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));g.setAttribute('color',new T.BufferAttribute(new Float32Array(col),3));g.setIndex(ind);g.computeBoundingSphere();_lin1841(g);
     const me=new T.Mesh(g,mat);me.userData.ricci478={n:nc,tri:nc*4,altMm:+(alt/nc*1000).toFixed(2),altMaxMm:+(altMax*1000).toFixed(2),lod};me.frustumCulled=false;me.matrixAutoUpdate=false;me.matrix.copy(sm.skeleton.boneInverses[io]);osso.add(me);U.ricci=me.userData.ricci478;}catch(_e){try{window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}}}
