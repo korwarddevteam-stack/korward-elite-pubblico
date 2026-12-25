@@ -250,6 +250,7 @@
     "cielo-2044": "node cielo-2044.mjs --giudica && CPM_FLAG=__CPM_NO_G2044 node cielo-2044.mjs --rosso",
     "polsi-2375": "node polsi-2375.mjs",
     "abbraccio-2376": "node abbraccio-2376.mjs",
+    "abbraccio-fianco-2377": "node abbraccio-fianco-2377.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
