@@ -394,3 +394,108 @@ compagno corre per tutto il volo e arriva col pallone. Rosso `__CPM_NO_G2320`, t
 **Misura**: la striscia più lunga da fermo col pallone a più di 1 u, dal primo fotogramma dell'esito alla ricezione: verde 0 s, rosso
 0,69-0,79 s. Guardiano `npm run arriva-col-pallone-2320` (verde ≤ 0,3 s, rosso ≥ 0,6 s). Verdi area-1894, stop-1891, finalizzatore-415.
 Il braccio rosso di finalizzatore-415 non separa (7/12 senza questa modifica, 6/12 con): è un difetto del guardiano, già presente prima.
+
+## Giro 2321 / PO-2548 — un gesto per ogni intervento difensivo dell'eroe
+
+**Sintomo** (collaudo 7.999.706, 5 partite vere, corpi accesi): «Contrasto pulito senza fallo», «Chiusura immediata», «Anticipo» e il
+duello perso mostravano tutti lo stesso affondo, col busto a 20-30 cm da terra (5 contrasti su 5, foto 21 del rapporto di collaudo).
+
+**Causa misurata**: le quattro scelte della scena difensiva costruita dal motore (P6_DIFESA in src/04: chiusura, contrasto, anticipo,
+raddoppio) stanno tutte nella famiglia «lunge», che monta allungo582 (gamba d'appoggio piegata fino in fondo, calf_l −112°). Visto in
+partita vera con un testimone del gesto montato: semi 1/2 e 5/2 «Contrasto pulito», 2/2, 3/1 e 4/1 «Chiusura immediata», tutti allungo582.
+Peggiorato rispetto alla 703 perché dalla 704 la scena difensiva del motore compare più spesso. È un'ipotesi, non verificata a fondo:
+nelle chiavi di allungo582 e nelle smussature non è cambiato niente.
+
+**Correzione** (src/12, `_scegliGesto23` + `_difesa582`): a intervento RIUSCITO dell'eroe, contrasto → contrasto582 in piedi; chiusura e
+raddoppio → chiusura582 (nuovo, di traverso sulla linea, gamba aperta di lato, busto alto); anticipo → anticipo582 (nuovo, passo lungo in
+piedi davanti all'avversario). A intervento FALLITO resta l'allungo (si allunga e non ci arriva). La scivolata resta solo dove la scelta la
+dice. I tre gesti in piedi passano dall'attesa del giro 605, quindi il piede arriva sul pallone (0,17-0,30 u). Rosso `__CPM_NO_G2321`,
+testimone `__CPM_G2321`.
+
+**Misura**: guardiano `npm run gesti-difesa-2321`. Verde: seme 1/2 contrasto582, seme 2/2 chiusura582. Rosso: allungo582 in tutte e due.
+contrasto-1690 verde. allungo-605 rosso sul «pallone basso» di gi31 e gi54 falliti: è già così sulla 706 senza questa modifica (13/15).
+
+## Giro 2322 / PO-2549 — dopo il dribbling perso l'eroe si gira e rincorre
+
+**Sintomo** (collaudo 7.999.706, partita vera seme 5 scena 1 «Finta e cambio di passo» fallita): finita la finta l'eroe restava fermo 2,4 s
+(disappunto, poi fiato con le mani sui fianchi) mentre Okoro gli portava via il pallone: distanza da 2,6 a 13,3 u.
+
+**Causa**: l'inseguimento del battuto (giro 1495) vale solo negli highlight difensivi (`_hold31`). Sul dribbling d'attacco fallito la guida
+dell'eroe lo teneva sul punto, e il disappunto e il fiato sono pose da fermo.
+
+**Correzione** (src/12, guida dell'eroe): su un dribbling fallito, quando un loro ha il pallone (entro 2,5 u) e l'eroe ha finito il gesto,
+l'eroe punta 2,2 u dietro il portatore, al più 9 u dal punto in cui si è fermato. Mentre insegue non monta né il disappunto né il fiato.
+Rosso `__CPM_NO_G2322`, testimone `__CPM_G2322`.
+
+**Misura**: guardiano `npm run insegue-2322`. Verde: strada 9,96 u nella seconda metà dell'esito, pallone a 4,1 u alla fine. Rosso: 0 u e
+14,4 u. fiato-2121 verde, braccio verde di disappunto-1590 verde.
+
+## Giro 2428 / PO-2655 — dopo la conclusione i vicini seguono il pallone
+
+Mandato del 25/12 (realismo e fluidita' dei movimenti, corpi senza palla nel quadro). Censimento su 8 scene di partite vere (film-1700):
+nell'esito, seme 4 scena 3 (punizione parata) aveva 15-21 corpi su 22 immobili per tutto l'esito, seme 3 scena 3 (palo) 7-17, le altre
+1-2 corpi fermi per 1-4 s. Causa misurata: i bersagli di reparto (`_tg`, src/12) leggono il pallone LOGICO (`P.ballX`, fisso per la
+scena), non quello disegnato; col pallone parato o respinto altrove il reparto resta dove la scena lo aveva messo.
+
+Correzione (src/12, blocco 2428 prima del ciclo dei giocatori, ramo generico di `animOne`): nell'esito, a volo finito, se il pallone
+disegnato sta a oltre 6 u dal logico, chi e' entro 18 u ha un compito. Dei due piu' vicini per squadra chi attacca va sul pallone (fermo
+a 2,4 u, 5 se e' nell'area del portiere) o si offre di lato a 6 u; chi difende si mette fra pallone e porta (1,8 e 5 u). Gli altri
+accorciano (attacco) o rientrano verso la loro porta (difesa) di un terzo, max 4 u, col piccolo giro d'attesa del 334. Rampa 0,6 s, spento
+col pallone in rete. Chi ha un canale suo (ricevente, raccoglitore, portatore, reazione 252, portieri, barriera ferma fuori dai 18 u) non
+cambia. Testimone `__CPM_G2428`, rosso `__CPM_NO_G2428`.
+
+Guardiano `npm run vicini-seguono-2428`: quota mediana dei corpi di movimento entro 14 u dal pallone fermi e senza gesto, per fotogramma
+d'esito. Verde 0,17 (seme 4) e 0,13 (seme 3), soglia 0,33; rosso 0,56 e 0,67, soglia 0,45. Gate PASS 00001505; contropiede-2138 e
+rientro-2139 verdi (verde e rosso).
+
+## Giro 2429 / PO-2656 — il muro non fa la capriola
+
+Visto in partita vera (film-1700, seme 1 scena 1, `__CPM_FORCE_KIND=blocked`): il difensore che mura il tiro (canale del muro 241, `_src598`
+«muro») suonava `mx-soccer-tackle`, che dopo la scivolata cade all'indietro con una gamba e un braccio al cielo e, con la traslazione tolta
+dal giro 1996, lo fa sul posto: una capriola. Poi restava disteso sulla schiena.
+
+Correzione (src/12, `_scegliGesto23`): sul muro di questa scena si pesca solo `mx-soccer-tackle-2`, la scivolata che finisce di fianco a
+terra; poi si rialza. Palla persa, fallo e cronaca non cambiano. Testimone `__CPM_G2429`, rosso `__CPM_NO_G2429`.
+
+Guardiano `npm run muro-capriola-2429`: verde mx-soccer-tackle-2 e mai mx-soccer-tackle; rosso torna mx-soccer-tackle. Gate PASS 00001505,
+muro-1596 e scivolata-1996 verdi.
+
+## Giro 2430 / PO-2657 — l'intercetto parte al passaggio, non all'armo
+
+Uno-due intercettato al banco (misura-1887, esito fallito): gi27 «Triangolazione perfetta» azione 1 «Dai e vai» e gi121 «Triangolo veloce»
+azione 1 «Dai e vai subito». Il difensore dell'intercetto (canale opp_tackle, src/12) scivolava nel fotogramma in cui l'arco si arma, a 8-11 u
+dal pallone ancora fermo ai piedi dell'eroe (~1,8 s prima del passaggio), e restava a terra ad aspettarlo. Ora la scivolata va nella coda
+del giro 343 (`_dif343`) e parte al contatto; il volo era gia' dosato perche' lui ci arrivi (7.999.10). Il «murato» addosso al passatore
+resta all'armo. Rosso `__CPM_NO_G2430`.
+
+Guardiano `npm run intercetto-2430`: anticipo della scivolata sul pallone verde 2 campioni su entrambe, rosso 21. Gate PASS 00001505,
+intercetto-credibile verde (mediana 6,7 m/s, 3% sopra 10). filtrante-intercetto rosso anche sulla base senza la correzione (pallone che
+arretra 7,4 u), il braccio rosso di intercetto-credibile e' cieco (0 intercetti misurati): difetti dei guardiani, non di questo giro.
+
+## Giro 2431 / PO-2658 — l'allungo non si siede
+
+Collaudo 7.999.709 (partita vera seme 32, highlight 1, «Contrasto pulito senza fallo» perso): l'eroe suonava allungo582, che il giro 2321
+lascia all'intervento fallito, con la gamba d'appoggio piegata a 106-112 gradi e il busto proteso di 68: seduto sul tallone. Ora le due
+chiavi distese di allungo582 (src/12, `_alza2431` dopo `_ritocca1696`) tengono l'appoggio a 76-80 gradi e il busto a ~45, coi due piedi
+alla stessa quota perche' `_terra582` non lasci un piede per aria. Vale per ogni allungo582 (eroe e compagni). Rosso `__CPM_NO_G2431`.
+
+Guardiano `npm run allungo-2431`: bacino del corpo disegnato sopra la radice, punto piu' basso in allungo582 su quota in piedi. Verde 0,76
+(0,748 su 0,983), rosso 0,57 (0,558).
+difesa-582: soglie dell'allungo riscritte sul gesto nuovo (bacino giu' fra 15 e 32 cm, misurato 23,6/27,2), verde; allungo-629 e gesti-difesa-2321 verdi. Gate PASS 00001505.
+
+## Passetti laterali dopo un duello perso (punto 3 del mandato): non riprodotti
+
+Partite vere seme 5 h1 (duello perso, OKORO salta l'eroe) e seme 6 h3, corpi accesi, ogni 2 fotogrammi: gli spostamenti di lato dei corpi
+senza palla sono il 5-7% dei passi, a ~1 u/s (marcatura). Nel seme 6 la corsa laterale sta tutta nella barriera della punizione (thread
+dei piazzati). Dopo il giro 2428 nessuna correzione da fare qui.
+
+## Giro 2432 / PO-2659 — ogni compito ha il suo gesto
+
+Dopo il 2428 i vicini del pallone vanno al loro posto nell'esito, tutti con la stessa corsa: nessun gesto. Ora (src/12, accanto al blocco
+2428, canale per corpo `sr.current._g2432` letto per ultimo nella scelta delle clip) una volta per scena chi si offre di lato chiama palla
+(chiamata582, 1,4 s, a 4-8 u dal pallone) e chi chiude fa il pressing (pressing582, max 1,2 s, mentre arriva da 2,2-8 u). Visto in foto
+(seme 4 h3: il compagno al limite alza il braccio, il difensore chiude curvo verso il pallone). Rosso `__CPM_NO_G2432`.
+
+Guardiano `npm run compiti-2432` (semi 4/3 e 3/3): verde chiamata 21/15 e pressing 16/13 fotogrammi; rosso chiamata 0/0 (il pressing resta
+8 fotogrammi nel seme 3 da un altro canale, per questo il rosso giudica la chiamata).
+Gate PASS 00001505, vicini-seguono-2428 verde e rosso.

@@ -21,7 +21,8 @@ for (let i = 0; i < 12 && g; i++) {
   const ultimo = await page.evaluate(() => /Inizia la carriera|Torna al gioco/.test(document.querySelector('[data-cpm="tutorial-avanti"]')?.textContent || ''));
   await page.click('[data-cpm="tutorial-avanti"]'); await sleep(400); if (ultimo) break; g = await guida();
 }
-if (viste.length !== 8) difetti.push(`schede viste ${viste.length} (attese 8)`);
+const ATTESE = ROSSO ? 8 : 4; /* [giro 2255] la guida del primo giorno ha 4 schede; il rosso di questo guardiano torna ai testi del 922 (8) */
+if (viste.length !== ATTESE) difetti.push(`schede viste ${viste.length} (attese ${ATTESE})`);
 for (const v of viste) {
   const m = v.testo.match(TECNICHE); if (m) difetti.push(`scheda ${+v.passo + 1}: parola tecnica «${m[0]}»`);
   if (v.testo.length > 240) difetti.push(`scheda ${+v.passo + 1}: ${v.testo.length} caratteri (tetto 240)`);

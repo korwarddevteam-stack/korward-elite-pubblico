@@ -21,12 +21,12 @@ const INIT = `window.__SC2212=()=>{try{const A=(window.__CPM_AV1029&&window.__CP
 A.forEach((a,i)=>{if(!a||!a.root)return;for(let q=a.root;q;q=q.parent)if(q.visible===false)return;
 o.push([i,a.proc&&a.proc._isHero?1:0,a._isGk?1:0,+a.root.position.x.toFixed(3),+a.root.position.z.toFixed(3)]);});
 window.__SC2212A.push({p:window.__CPM_PHASE?window.__CPM_PHASE():'',o});}catch(e){}return 0;};`;
-const SEMI = (process.env.CPM_SEMI || '1,6,16').split(',');
+const SEMI = (process.env.CPM_SEMI || '1,6,16,45:shot:fail:day').split(','); /* [giro 2334] seme 45: chi vince il contrasto (spinta 2145) partiva da 0 a 8 u/s */
 function film(seme, flags) {
   return new Promise(res => {
     const out = fs.mkdtempSync('/tmp/scatti-2212-');
     const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],
-      env: { ...process.env, CPM_INIT: INIT, CPM_LEGGI: '__SC2212', CPM_ARRAY: '__SC2212A', CPM_OUT: out, CPM_SEME: seme, CPM_HL: '1', CPM_OGNI: '1', CPM_TUTTO: '1', CPM_MAXF: '330', CPM_FLAGS: flags } });
+      env: { ...process.env, CPM_INIT: INIT, CPM_LEGGI: '__SC2212', CPM_ARRAY: '__SC2212A', CPM_OUT: out, CPM_SEME: seme.split(':')[0], ...(seme.includes(':') ? { CPM_POLITICA: seme.split(':')[1], CPM_ESITO: seme.split(':')[2], CPM_TOD: seme.split(':')[3] } : {}), CPM_HL: '1', CPM_OGNI: '1', CPM_TUTTO: '1', CPM_MAXF: '330', CPM_FLAGS: flags } });
     let err = ''; p.stderr.on('data', d => { err += d; });
     const t = setTimeout(() => p.kill('SIGKILL'), 560000);
     p.on('close', code => { clearTimeout(t); const f = path.join(out, 'array.json');
@@ -34,7 +34,7 @@ function film(seme, flags) {
       const A = JSON.parse(fs.readFileSync(f)); fs.rmSync(out, { recursive: true, force: true }); res(A); });
   });
 }
-function misura(A) {
+function misura(A, soloPartenze) {
   let n = 0, tot = 0, nt = 0; const ex = [], et = [], slowK = new Set();
   const mp = fr => new Map(fr.map(q => [q[0], q]));
   for (let k = 2; k < A.length; k++) { if (A[k].p !== 'hl_result' || A[k - 1].p !== 'hl_result' || A[k - 2].p !== 'hl_result') continue;/* nell'introduzione la scena si mette in posa a nero pieno */
@@ -44,21 +44,21 @@ function misura(A) {
       if (c >= 3 && d1 < 0.75 * d0) { slowK.add(k); slowK.add(k + 1); } if (slowK.has(k)) continue; }
     for (const q of A[k].o) { const i = q[0]; if (q[1] || q[2] || !P.has(i) || !PP.has(i)) continue; tot++;
       const s = (a, b) => Math.hypot(a[3] - b[3], a[4] - b[4]) * 30, v0 = s(P.get(i), PP.get(i)), v = s(q, P.get(i));
-      if (v - v0 > 3 && v < 40) { n++; if (ex.length < 6) ex.push(`f${k} c${i} ${v0.toFixed(1)}->${v.toFixed(1)}`); }
+      if (v - v0 > 3 && v < 40 && (!soloPartenze || v0 < 3)) { n++; if (ex.length < 6) ex.push(`f${k} c${i} ${v0.toFixed(1)}->${v.toFixed(1)}`); }
       const a0 = P.get(i), b0 = PP.get(i), dv = Math.hypot((q[3] - a0[3]) - (a0[3] - b0[3]), (q[4] - a0[4]) - (a0[4] - b0[4])) * 30;
-      if (dv > 6 && Math.max(v, v0) >= 6 && v < 40 && v0 < 40) {/* sotto 6 u/s e' un passo, non una corsa */ nt++; if (et.length < 6) et.push(`f${k} c${i} ${v0.toFixed(1)}->${v.toFixed(1)} (cambio ${dv.toFixed(1)})`); } } }
+      if (!soloPartenze && dv > 6 && Math.max(v, v0) >= 6 && v < 40 && v0 < 40) {/* sotto 6 u/s e' un passo, non una corsa */ nt++; if (et.length < 6) et.push(`f${k} c${i} ${v0.toFixed(1)}->${v.toFixed(1)} (cambio ${dv.toFixed(1)})`); } } }
   return { n, tot, ex, nt, et };
 }
 console.log('[scatti-2212] nessun corpo raddoppia la velocita\' in un fotogramma, partita vera');
-const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217')]);
+const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333,__CPM_NO_G2334')]);
 const bracci = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; bracci[j] = await LAVORI[j](); } };
   await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta: sei insieme finiscono la memoria */
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
 let nV = 0, nR = 0, tV = 0, tR = 0, sV = 0, sR = 0;
-SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); tV += v.tot; tR += r.tot; sV += v.nt; sR += r.nt;
+SEMI.forEach((s, j) => { const sp = s.includes(':'), v = misura(bracci[2 * j], sp), r = misura(bracci[2 * j + 1], sp);/* [giro 2334] sul seme 45 si giudicano solo le partenze da fermo (< 3 u/s): uno scatto da 8,6 a 16 u/s esce 1 corsa su 3 e con la trappola sulla posizione non si riproduce */ tV += v.tot; tR += r.tot; sV += v.nt; sR += r.nt;
   const conta = s !== '1';/* seme 1: uno scatto 5,5 -> 14,8 che non si ripete a ogni corsa, non attribuito: lo scatto non si giudica li' */
   if (conta) { nV += v.n; nR += r.n; }
-  console.log(`  seme ${s}: verde ${v.n} scatti${conta ? '' : ' (non giudicati)'} ${v.ex.join(' ')} · ${v.nt} sterzate ${v.et.join(' ')} · rosso ${r.n} scatti ${r.ex.join(' ')} · ${r.nt} sterzate ${r.et.join(' ')}`); });
+  console.log(`  seme ${s}: verde ${v.n} ${sp ? 'partenze da fermo' : 'scatti'}${conta ? '' : ' (non giudicati)'} ${v.ex.join(' ')} · ${v.nt} sterzate ${v.et.join(' ')} · rosso ${r.n} scatti ${r.ex.join(' ')} · ${r.nt} sterzate ${r.et.join(' ')}`); });
 console.log(`  corpi-fotogrammi verde ${tV} · rosso ${tR}`);
 if (tV < 1500 || tR < 1500) { console.log('NON GIUDICATO: troppo pochi corpi-fotogrammi'); process.exit(2); }
 const okV = nV === 0 && sV === 0, okR = nR >= 2 && sR >= 1;
