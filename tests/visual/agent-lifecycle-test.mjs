@@ -67,7 +67,7 @@ const congedaImpulsi = async () => {
       const W = innerWidth, H = innerHeight;
       const strati = [...document.querySelectorAll('div')].filter(e => {
         const cs = getComputedStyle(e); if (cs.position !== 'fixed') return false;
-        const r = e.getBoundingClientRect(); return r.width >= W * 0.8 && r.height >= H * 0.8 && e.querySelector('button') && !/Dimmi sinceramente|Il primo incontro/.test(e.innerText || ''); /* le scene del procuratore non si congedano: sono quelle che si provano */
+        const r = e.getBoundingClientRect(); return r.width >= W * 0.8 && r.height >= H * 0.8 && e.querySelector('button') && !/Dimmi sinceramente: sei felice qui|Parliamoci chiaro: qui stai bene|Te lo chiedo senza giri di parole|Una domanda sola, e voglio la verità|Il primo incontro/.test(e.innerText || ''); /* le scene del procuratore non si congedano: sono quelle che si provano */
       });
       if (!strati.length) return false;
       const bs = [...strati[strati.length - 1].querySelectorAll('button')];
@@ -132,7 +132,7 @@ for (let iter = 0; iter < (process.env.CPM_NO_G774 ? 40 : 150); iter++) {/* il b
     /* [giro 774] davanti al confronto possono esserci altre finestre (verifica trimestrale, impulso): si congedano come farebbe il giocatore («Rimanda a dopo»), finche' la domanda del procuratore non e' a schermo */
     for (let k = 0; k < 14; k++) {
       await congedaImpulsi();
-      if (await page.waitForFunction(() => /Dimmi sinceramente/.test(document.body.innerText), { timeout: 2500 }).then(() => true).catch(() => false)) break;
+      if (await page.waitForFunction(() => /Dimmi sinceramente: sei felice qui|Parliamoci chiaro: qui stai bene|Te lo chiedo senza giri di parole|Una domanda sola, e voglio la verità/.test(document.body.innerText), { timeout: 2500 }).then(() => true).catch(() => false)) break;
       await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /Rimanda a dopo/.test(x.textContent || '')); if (b) b.click(); });
       /* [giro 1130 PO-1361] la fila che tiene dietro il confronto (_filaProc984: storia della carriera, offerta di mercato, ...) dal giro
          1100/1037 sta nella Home come riquadri «Da decidere», non piu' come finestre fisse: congedaImpulsi non li vedeva e il confronto restava
@@ -143,7 +143,7 @@ for (let iter = 0; iter < (process.env.CPM_NO_G774 ? 40 : 150); iter++) {/* il b
       await sleep(400);
     }
     const r = await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button')].find(x => /Sto benissimo|piu' importante|più importante|guardarci intorno|cambiare completamente/i.test(x.textContent || ''));
+      const b = [...document.querySelectorAll('button')].find(x => /Sto benissimo/i.test(x.textContent || ''));/* [giro 2278] la risposta «felice» comincia sempre cosi' (giro 2057); la domanda gira su quattro forme (giro 1981): cercarne una sola lasciava il controllo cieco */
       if (!b) return 'nessuna risposta proposta'; b.click(); return true;
     });
     if (r !== true) issues.push('il confronto e\' comparso ma non e\' rispondibile: ' + r);
@@ -173,7 +173,7 @@ if (visto.checkin && (await leggi()).hasAgent) {
   const fila = await page.evaluate(() => window.__CPM_FILA1130 || null);
   let domanda = false;
   for (let k = 0; k < 14 && !domanda; k++) {
-    domanda = await page.evaluate(() => /Dimmi sinceramente/.test(document.body.innerText));
+    domanda = await page.evaluate(() => /Dimmi sinceramente: sei felice qui|Parliamoci chiaro: qui stai bene|Te lo chiedo senza giri di parole|Una domanda sola, e voglio la verità/.test(document.body.innerText));
     if (domanda) break;
     await congedaImpulsi(); await rispondiHome(); await sleep(500);
   }

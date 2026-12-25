@@ -18,6 +18,8 @@ async function gioca(sd) {
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 200)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
   await page.addInitScript(([s, rosso]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night';
+    window.__CPM_NO_G2253 = 1; /* il 2253 ridistribuisce le scene dell'eroe: spento, il seme ritrova i due cross su cui sono tarate le soglie */
+    window.__CPM_NO_G2275 = 1; /* [giro 2275] dopo una respinta lunga la camera resta su chi ha tirato e lascia andare il pallone: lo giudica respinta-lunga-2275, qui si misura la sola regola 1281 */
     window.__CPM_REC1281 = 1; if (rosso) window.__CPM_NO_G1281 = 1; localStorage.setItem('cpm-match-speed', '1');
     if (!sessionStorage.getItem('__p1281')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1281', '1'); } }, [sv, ROSSO]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });

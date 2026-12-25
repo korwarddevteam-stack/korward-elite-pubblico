@@ -801,6 +801,7 @@ function promesseOfferta915(club,player,usati){try{/* usati: mister gia' promess
 }catch(_e){return null;}}
 if(typeof window!=="undefined"){window.__CPM_PROM915=promesseOfferta915;window.__CPM_PROMS915=promesseOfferte915;window.__CPM_MIS915=misuraProvini915;}/* [giro 915] solo collaudo */
 function OffersScreen({player,trialStats,onChoose}){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308] */
   const _dk=window.innerWidth>=640;
   /* [giro 289 · PO-548, decisione PO 19/11 «Riquadro compatto»] DA PC (>= 1024 px) i due «Scegli» avevano due stili: MISURATO, non era un
      difetto del riquadro ma la selezione da tastiera (selIdx parte da 0, il tasto selezionato e' «primary», gli altri «secondary»), che col
@@ -908,6 +909,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
   const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
      erano (prop resume dal boot: provino corrente, risultati, stessi avversari) e ogni avanzamento viene
      PERSISTITO su cpm-trial-prog → chiudere l'app a metà non azzera più la creazione. */
@@ -2444,6 +2446,27 @@ function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G20
   const wk=(p.season||1)*100+(p.week||1);let cal=p.fidCalo2099||0;
   if(v>T&&prev>T&&cal!==wk){v=Math.max(T,v-1);cal=wk;}/* una volta sola per settimana */
   if(v===cur&&p.fidRif2099===v&&(p.fidCalo2099||0)===cal)return p;return {...p,coachTrust:v,fidRif2099:v,fidCalo2099:cal};}
+/* [giro 2100] SVINCOLATO = SENZA SQUADRA (coordinatore 25/12, dal thread «Trovare errori giocando carriere intere» sulla 7.999.698).
+   Misurato: svincolato dopo un rinnovo rifiutato (fiducia bassa), «Fermati un anno» → «Vivi la settimana» proponeva il torneo di padel
+   coi compagni, «L'Ultimatum» del mister («o a gennaio saluti») e la Home «Gioca vs …» del club lasciato, che apriva il prompt e
+   registrava una gara simulata «non schierato». Chi e' svincolato non ha mister ne' compagni: la settimana vissuta e' una settimana
+   da solo (SVINC2100, solo testo, nessun effetto), i momenti di carriera e le saghe del club non partono, e la Home dice «Avanza»
+   (il campionato del vecchio club va avanti senza di te, come col tasto Avanza di prima). La Nazionale resta com'e' (gia' esclusa
+   da svincolato). Rosso window.__CPM_NO_G2100. */
+function svincolato2100(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2100)return false;
+  return !!p&&!!p.contractExpired&&(p.proStatus||"u18")==="pro"&&!p.loan&&!p.retired;}catch(_e){return false;}}
+const SVINC2100=[
+  {e:"🏃",t:"Corsa al parco all'alba, da solo. Nessun preparatore a contare le ripetute: le conti tu."},
+  {e:"🏋",t:"Palestra di quartiere: pesi, elastici e un vecchio sacco. Ti tieni in forma come puoi."},
+  {e:"⚽",t:"Partitella del giovedì con gli amici di sempre. Ti riconoscono, ma qui nessuno ti chiede niente."},
+  {e:"📺",t:"Guardi le partite in TV, quaderno sulle ginocchia. Segni i movimenti degli attaccanti che ti piacciono."},
+  {e:"🧘",t:"Stretching, sonno, cibo pulito. Senza un club la disciplina la metti tu, ogni giorno."},
+  {e:"🎯",t:"Un campo comunale libero e una rete di sacchi di palloni. Tiri in porta finché fa buio."},
+  {e:"📞",t:"Il telefono resta muto quasi tutta la settimana. Ti alleni lo stesso: quando chiameranno, devi farti trovare pronto."},
+];
+function settSvinc2100(p){const s=(p&&p.season)||1,w=(p&&p.week)||1;const ul=p&&p.svinc2100;
+  let i=Math.abs(hashStr("sv2100|"+s+"|"+w+"|"+((p&&p.name)||"")))%SVINC2100.length;if(ul===i)i=(i+1)%SVINC2100.length;return{i,...SVINC2100[i]};}
+if(typeof window!=='undefined'){window.svincolato2100=svincolato2100;window.settSvinc2100=settSvinc2100;}
 /* [giro 1510, PO-1732] gol della stagione segnati col club attuale: nella stagione del trasferimento si tolgono quelli segnati
    prima col club lasciato (gPrima1510 sulla memoria ex_club). Salvataggio vecchio senza il dato: 0 (non si sa, quindi nessun
    «record col club»). Rosso __CPM_NO_G1510: tutti i gol della stagione, come prima. */

@@ -45,7 +45,8 @@ async function braccio(b, port, rosso, flags = rosso ? ['__CPM_NO_G235'] : [], l
     num['stili' + w] = stili.size;
     if (fuori.length) no('T', `${w}: ${fuori.length} tasti fuori regola (${fuori.slice(0, 4).map(x => `«${x.testo.slice(0, 24)}» ${x.fondo}${x.tv ? '' : ' non-TV'}${x.up ? '' : ' minusc.'} in ${x.dove}`).join(' · ')})`);
     /* H */
-    const ATT = { dashboard: 'Home', standings: 'Classifica', calendar: 'Calendario', coppe: 'Coppe', club: 'Club', profile: 'Profilo', agente: 'Agente', ufficio: 'Ufficio' };
+    /* [giro 2239 · PO-2466] la testata porta il nome della voce della barra in basso: Stagione (tre linguette) e Carriera */
+    const ATT = { dashboard: 'Home', standings: 'Stagione', calendar: 'Stagione', coppe: 'Stagione', club: 'Club', profile: 'Carriera', agente: 'Agente', ufficio: 'Ufficio' };
     const senza = SCHEDE.filter(t => { const h = R.schede[t] && R.schede[t].testata; return !h || !h.inTestata || h.inTestata.t.toLowerCase() !== ATT[t].toLowerCase(); });
     if (senza.length) no('H', `${w}: schede senza il loro titolo nella testata: ${senza.join(',')}`);
     const pos = new Set(SCHEDE.map(t => { const h = R.schede[t] && R.schede[t].testata; return h && h.inTestata ? h.inTestata.y + '/' + h.inTestata.x + '/' + h.inTestata.corpo : 'x'; }));

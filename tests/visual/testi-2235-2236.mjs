@@ -10,7 +10,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
 const G = process.argv[2], ROSSO = process.argv.includes('--rosso');
-if (!['2235', '2236'].includes(G)) { console.log('uso: testi-2235-2236.mjs 2235|2236 [--rosso]'); process.exit(2); }
+if (!['2235', '2236', '2238'].includes(G)) { console.log('uso: testi-2235-2236.mjs 2235|2236|2238 [--rosso]'); process.exit(2); }
 const srv = await startServer(); const b = await launchBrowser(); const errs = [];
 const ctx = await b.newContext({ viewport: { width: 360, height: 640 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
 page.on('pageerror', e => errs.push(e.message.slice(0, 160)));
@@ -30,6 +30,28 @@ if (G === '2235') {
   else { const bad = [r.a, r.b, r.c].filter(t => /fino al/.test(t));
     const good = /prima del 74'$/.test(r.a) && /prima del fischio$/.test(r.b) && /prima dell'81'$/.test(r.c);
     ok = !bad.length && good; motivo = ok ? 'la fine della finestra e\' «prima del …»' : (bad.length ? 'ancora «fino al»: ' + bad.join(' | ') : 'riga inattesa'); }
+} else if (G === '2238') {
+  /* [giro 2238 · PO-2465] ritocco A6: col minuto del gol noto la riga dice «gol subito al 54'»; il registro dei gol della partita
+     (MATCH_GOL2238, riempito da cpmEv('goal')) tiene i minuti e si azzera con cpmEvReset. */
+  const r = await page.evaluate(() => { try {
+    const I = INT259; const base = { fatto: 'eroe_marcato', idx: 0, eroe: 'Tester', m0: 50, m1: 74, fino: 74, prima: { gNoi: 0, gLoro: 0 } };
+    cpmEvReset(); cpmEv('goal', { min: 54, side: 'away', src: 'prova' }); cpmEv('goal', { min: 81, side: 'home', src: 'prova' });
+    const reg = MATCH_GOL2238.map(q => q.min + q.side).join(','); cpmEvReset(); const vuoto = MATCH_GOL2238.length;
+    return { reg, vuoto,
+      a: I.finaleEsito({ ...base, dopo: { gNoi: 0, gLoro: 1 }, golLoroMin: [54] }).breve,
+      b: I.finaleEsito({ ...base, dopo: { gNoi: 0, gLoro: 2 }, golLoroMin: [54, 70] }).breve,
+      c: I.finaleEsito({ ...base, fino: null, dopo: { gNoi: 1, gLoro: 0 }, golNoiMin: [81] }).breve,
+      d: I.finaleEsito({ ...base, dopo: { gNoi: 0, gLoro: 2 }, golLoroMin: [54] }).breve };
+  } catch (e) { return { err: String(e).slice(0, 160) }; } });
+  console.log('righe: ' + JSON.stringify(r));
+  if (r.err) motivo = 'non giudicato: ' + r.err;
+  else { const ko = [];
+    if (r.reg !== '54away,81home' || r.vuoto !== 0) ko.push('registro gol ' + r.reg + ' / dopo azzeramento ' + r.vuoto);
+    if (!/gol subito al 54'$/.test(r.a)) ko.push('a: ' + r.a);
+    if (!/2 gol subiti al 54' e al 70'$/.test(r.b)) ko.push('b: ' + r.b);
+    if (!/gol all'81'$/.test(r.c)) ko.push('c: ' + r.c);
+    if (!/prima del 74'$/.test(r.d)) ko.push('d (conto che non torna): ' + r.d);
+    ok = !ko.length; motivo = ok ? 'la riga dice il minuto vero del gol' : ko.join(' · '); }
 } else {
   const r = await page.evaluate(async () => { try {
     const ev = (VITA_EVENTS || []).find(e => e && e.id === 'vita_mixed_zone');

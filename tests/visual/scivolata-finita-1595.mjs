@@ -4,14 +4,16 @@
    sul prato fermo nella posa finale (banco gi31 az.0: 0,35 s e 2,75 u; partita vera seme 137 tramonto Difensore: 0,85 s e 6,5 u, piedi fino
    a 0,3 u da terra). Corpi accesi, teatro e costruzione accesi, pagina nuova per braccio. Testimone __CPM_SCIV381 (corpo dell'eroe: clip,
    frazione, peso, radice). Misura in tempo di scena: strada della radice con la clip a fine (t >= 0,98) e peso >= 0,85, e strada dopo la
-   fine della clip (l'eroe continua a portare il pallone). Verde: pattinata <= 0,8 u e dopo >= 1 u. Rosso (__CPM_NO_G1595): pattinata >= 1,5 u. */
+   fine della clip (l'eroe continua a portare il pallone). Verde: pattinata <= 0,8 u e dopo >= 1 u. Rosso (__CPM_NO_G1595): pattinata >= 1,5 u.
+   [giro 2121] entrambi i bracci col rialzo del 2121 spento (__CPM_NO_G2121): il rialzo tiene fermo l'eroe fino a fine clip e coprirebbe la
+   regola 1595 (che resta per le scivolate che non finiscono a terra); il rialzo ha il suo guardiano, rialzo-2121. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(flag) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript((f) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; if (f) window[f] = 1; }, flag);
+  await page.addInitScript((f) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_NO_G2121 = 1; if (f) window[f] = 1; }, flag);
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   const scena = () => page.evaluate(() => window.__CPM_SCENET || 0).catch(() => 0);
   await page.evaluate(() => window.__CPM_FORCE_SIT(31, true)).catch(() => {});
