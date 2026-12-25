@@ -20,7 +20,12 @@ Richiesta di Antonio (23/12): «i tiri sbagliati li vede sempre un pò irreali e
 
 ## Controllo riparato
 - `respinta-1686`: contava 330 fotogrammi dall'armo; a banco carico il tiro parte anche 290 fotogrammi dopo e la scena finiva prima della respinta («9 = mai»). Ora conta dal gesto. Soglie invariate. gi53 resta vicino alla soglia (1,6-2,1 s) da una corsa all'altra.
+- `portiere-fluido-2268`: il braccio rosso non separava più dal 7.999.719 (C 16, D 4: i giri 2541-2542 cambiano come si arriva al tuffo). Nel solo braccio rosso si spengono anche quelli. Il braccio verde gira sul gioco di adesso, soglie invariate.
 
 ## Non difetti
 - Rigore parato (gi88) col pallone vicino: il portiere lascia la posa 0,9 s dopo il contatto e lo raccoglie (misurato, seme 2 azione 0).
 - Portiere fermo col pallone oltre 40 u: normale.
+
+## Controlli
+- `validate-situations` 14/14, 0 failure, impronta 00001505 (base 7.999.719). Verdi: portiere-410, pallone-libero-2660, respinta-1686, raccolta-1687, guardia-1683, battuto-2027, mappa-unica, test:logic.
+- Non girati: partita-vera, portiere-1200 completo. anticipo-1598 rosso solo nel braccio al contrario, come prima.
