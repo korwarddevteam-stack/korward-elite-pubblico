@@ -19,7 +19,7 @@ const T = await page.evaluate((U) => {
   o.idem = r ? (passoSfide2434(r.p) === null ? 'null' : 'altro') : 'x'; return o; }, U);
 await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(2500);
 await page.getByText(/^\s*carriera\s*$/i).last().click(); await sleep(1500);
-const C = await page.evaluate(() => { const e = document.querySelector('[data-cpm="sfide-390"]'); return { has: !!e, n: e ? e.querySelectorAll('[data-sfida2433]').length : 0, over: document.documentElement.scrollWidth > 412 }; });
+const C = await page.evaluate(() => { const e = document.querySelector('[data-cpm="sfide-390"]'); return { has: !!e, n: e ? e.querySelectorAll('[data-sfida2433]').length : 0, f: e && e.querySelector('[data-cpm="sfide2433-fatte"]') ? 1 : 0, over: document.documentElement.scrollWidth > 412 }; });
 await browser.close(); srv.close();
 const err = [];
 console.log(`braccio ${ROSSO ? 'ROSSO' : 'VERDE'} · ${JSON.stringify(T)} · card ${JSON.stringify(C)}`);
@@ -28,7 +28,7 @@ if (T.base !== '0/8') err.push('base: attese 0 su 8, trovate ' + T.base);
 if (T.meta !== 'titoli3,titoli5') err.push('con 5 titoli devono essere compiuti solo i titoli 3 e 5: ' + T.meta);
 if (T.pieno !== 8 || T.msgs !== 8 || T.dopo !== 8 || T.popUp < 40 || T.diary < 8) err.push('il passo non chiude le 8 tappe con premio e diario');
 if (T.idem !== 'null') err.push('il passo non e idempotente');
-if (!C.has || C.n !== 8) err.push('card del Profilo senza le 8 tappe');
+if (!C.has || C.n !== 3 || C.f) err.push('card del Profilo: attese le prossime 3 tappe aperte e nessuna riga «raggiunte» a inizio carriera: ' + JSON.stringify(C));
 if (C.over) err.push('scroll orizzontale a 412 px');
 if (errors.length) err.push('errori: ' + errors.join(' | '));
 console.log(err.length ? '❌ ROSSO — ' + err.join(' · ') : '✅ VERDE'); process.exit(err.length ? 1 : 0);
