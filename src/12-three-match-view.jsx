@@ -8607,7 +8607,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            non un gap di inseguimento: ora si teleporta SOLO su salto del bersaglio (>12u/frame, o desync
            estremo >30u di sicurezza); un bersaglio in fuga continua si INSEGUE, con punta da scatto. */
         const _tj51=(mesh._htx!=null)?Math.hypot(tx-mesh._htx,tz-mesh._htz):1e9;
-        mesh._htx=tx;mesh._htz=tz;
+        mesh._htx=tx;mesh._htz=tz;mesh._f2328=sr.current._n798;/* [giro 2328] fotogramma in cui l'eroe e' stato guidato */
         /* [7.324.0 QA massivo anim-sync-sweep] IL TELEPORT E' SOLO PER LO STACCO DI SCENA. La regola 7.236
            «salto del bersaglio = cut» teleportava anche sui salti del bersaglio A META' ESITO — misurato su
            gi135 (HL difensivo): l'assestamento del recupero sposta il punto logico di ~32u e l'eroe si
@@ -8623,7 +8623,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           mesh._hvx=(mesh._hvx||0)+(dx*_n*_want-(mesh._hvx||0))*_a;
           mesh._hvz=(mesh._hvz||0)+(dz*_n*_want-(mesh._hvz||0))*_a;
           mesh.position.x+=mesh._hvx*dt;mesh.position.z+=mesh._hvz*dt;
-        } else {mesh._hvx=(mesh._hvx||0)*0.7;mesh._hvz=(mesh._hvz||0)*0.7;}
+        } else {mesh._hvx=(mesh._hvx||0)*0.7;mesh._hvz=(mesh._hvz||0)*0.7;
+          /* [giro 2328 PO-2555 — rosso __CPM_NO_G2328] ARRIVATO SUL PUNTO DEL TIRO NON SI INCHIODA. L'eroe che arriva di corsa sul punto della
+             conclusione (fine della costruzione) restava fermo un fotogramma mentre tutti gli altri correvano, poi ripartiva col gesto: un
+             singhiozzo proprio sul tiro o sul passaggio (partite vere semi 1, 6 e 16: da 12, 9 e 4 u/s a zero). Ora quel fotogramma porta
+             avanti lo slancio gia' smorzato, finche' la velocita' e' quella di una corsa. */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2328)&&Math.hypot(mesh._hvx,mesh._hvz)>2.5){mesh.position.x+=mesh._hvx*dt;mesh.position.z+=mesh._hvz*dt;}}
       }
       else{
         if(mesh._ctx==null){mesh._ctx=tx;mesh._ctz=tz;}
@@ -15660,6 +15665,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            invece di perderlo in un fotogramma (seme 6 hl 1, corpo 16: da 12,9 a 6,9 u/s) */
         {const _m12=sr.current._m2212;if(_m12&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2212||window.__CPM_NO_G2217))&&_m12._f2212===sr.current._n798-1&&_m12._e2212>0&&_m12._d2212){
           const w=Math.max(0,_m12._e2212-90*aDt);_m12.position.x+=_m12._d2212[0]*w*aDt;_m12.position.z+=_m12._d2212[1]*w*aDt;_m12._e2212=w;_m12._f2212=sr.current._n798;if(!(w>0))sr.current._m2212=null;}}
+        /* [giro 2328] anche l'EROE: nel fotogramma in cui la costruzione finisce il ciclo dell'eroe lo salta (lo guida l'esecutore) e l'esecutore,
+           chiudendo, non lo muove piu': restava fermo un fotogramma a 12 u/s, proprio sul tiro (seme 1) o sul passaggio (seme 6) */
+        if(hero&&isResult&&hero._f2328===sr.current._n798-1&&hero._htx!=null&&!(celebT>=0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2328))
+          animOne(hero,hero._htx,hero._htz,aDt,ak,ball.position.x,ball.position.z);
+        /* [giro 2329 PO-2556 — rosso __CPM_NO_G2329] DOPO IL GOL L'EROE NON SI BLOCCA A META' CORSA. Nell'attesa che finisca il gesto del tiro
+           (ritardo dell'esultanza, _cdel) nessuno lo guida: si fermava di colpo da 5,6 u/s con le gambe ferme a meta' passo (seme 1 hl 1, gol)
+           fino all'esultanza. Ora finche' nessuno lo guida lo slancio si spegne a 20 u/s al secondo (tre decimi di secondo, meno di un metro). */
+        else if(hero&&isResult&&celebT>=0&&hero._f2328!==sr.current._n798&&!(typeof window!=='undefined'&&window.__CPM_NO_G2329)){const _v29=Math.hypot(hero._hvx||0,hero._hvz||0);
+          if(_v29>0.3){const _w29=Math.max(0,_v29-20*aDt)/_v29;hero._hvx*=_w29;hero._hvz*=_w29;hero.position.x+=hero._hvx*aDt;hero.position.z+=hero._hvz*aDt;}}
         {const _L10=sr.current._sk2210;if(_L10&&_L10.f===sr.current._n798&&_L10.a.length){for(const _m10 of _L10.a){if(_m10&&!_m10._isHero&&_m10._n798!==sr.current._n798&&_m10._tx798!=null)animOne(_m10,_m10._tx798,_m10._tz798,aDt,ak,ball.position.x,ball.position.z);}_L10.a.length=0;}}
         /* [7.237.0 #52] PLANATA D'ARRIVO: il tratto finale della consegna aerea vive durante il wind-up del
            gesto — avvicinamento esponenziale al punto di contatto (a 0.5s resta ~1u, a 1s ~0.3u: sempre in
