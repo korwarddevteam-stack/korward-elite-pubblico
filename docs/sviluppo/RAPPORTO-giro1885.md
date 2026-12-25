@@ -574,3 +574,14 @@ Rosso `__CPM_NO_G2699`. Guardiano `testo-gol-2699` (banco gi76:2 e gi6:0 in gol,
 «Stacco» su entrambe, rosso «Destro». misura-1887 ora legge i testimoni `CPM_LEGGI` anche sulle scene forzate (campo `v`).
 Il caso del mancino non ha un guardiano: il salvataggio di prova è di un destro.
 Verifiche: gate PASS 00001505.
+
+## Giro 2700 / PO-2927 — l'angolo lo batte chi lo batte nel motore
+
+«Chi colpisce davvero rispetto al nome scritto». Nella partita vera seme 301 highlight 4 il motore dichiara l'angolo con crossatore
+SPENCER, ma nel 3D andava sulla bandierina e calciava il compagno più vicino al punto, THORNTON. Lo staging del battitore (src/15,
+`_bi402`) non sapeva chi aveva crossato. Ora l'origine del motore lascia il nome in `cross2700Ref` (accanto a `_ORIG26`) e, sugli angoli,
+va sul punto il compagno con quel cognome. Rosso `__CPM_NO_G2700`. Guardiano `battitore-2700` (testimone `__CPM_BATT2700`, armato da
+`__CPM_BATT2700REC`): verde SPENCER che calcia, rosso THORNTON. `testa-angolo-2698` resta verde sulla stessa scena.
+Visto e lasciato: il nome dell'assist sul gol dell'eroe lo decide il motore quando risolve la scena (giro 437). Non ho trovato in
+questi semi un gol di testa da angolo con l'assist mostrato, quindi non l'ho toccato.
+Verifiche: gate PASS 00001505 · testa-angolo-2698 verde.

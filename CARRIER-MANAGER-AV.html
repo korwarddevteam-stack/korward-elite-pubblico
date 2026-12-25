@@ -34218,6 +34218,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!(_cm26&&_cd26<4)&&!(typeof window!=='undefined'&&window.__CPM_NO_BANDIERINA60)){let _cx60=null,_cdx60=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='home'||src.gk||!pp.mesh||pp.mesh===hero)return;const d=Math.hypot(pp.mesh.position.x-ball.position.x,pp.mesh.position.z-ball.position.z);if(d<_cdx60){_cdx60=d;_cx60=pp.mesh;}});
               if(_cx60&&hero){const _dx=hero.position.x-ball.position.x,_dz=hero.position.z-ball.position.z,_dl=Math.hypot(_dx,_dz)||1;_cx60.position.x=ball.position.x-_dx/_dl*1.1;_cx60.position.z=ball.position.z-_dz/_dl*1.1;_cx60._px=_cx60.position.x;_cx60._pz=_cx60.position.z;_cx60._vx=0;_cx60._vz=0;_cx60.rotation.y=Math.atan2(_dx,_dz);_cm26=_cx60;_cd26=1.1;}}
             if(_cm26&&_cd26<4&&!(typeof window!=="undefined"&&window.__CPM_O26FX)){_cm26._rcvT=0;}else if(_cm26&&_cd26<4){_cm26._rcvT=0;sr.current._mateFx={mesh:_cm26,name:"kick",t:0.55};if(!(typeof window!=='undefined'&&window.__CPM_NO_G1887))sr.current._p1887={m:_cm26,k:P.hlSitKey,rem:0,via:1};}
+            try{if(typeof window!=='undefined'&&window.__CPM_BATT2700REC){let _ix=-1;sr.current.players.forEach((pp,ii)=>{if(pp.mesh===_cm26)_ix=ii;});window.__CPM_BATT2700={ix:_ix,nm:_ix>=0&&(P.allPlayers||[])[_ix]?(P.allPlayers[_ix].name||null):null,d:+(+_cd26).toFixed(2)};}}catch(_e){}/* [giro 2700] testimone: chi batte il cross/angolo d'origine nel 3D */
             const _dl26=Math.hypot(_hx26-_sx26,_hy26-_sy26);
             tlSeg=[{tag:"orig26",kind:"cross",dur:clamp(0.55+_dl26*0.018,0.7,1.25),from:[_sx26,_sy26],to:[_hx26,_hy26],before:{},after:{}}];
             tlBuildN=1;tlMap=null;tlOn=true;tlT=0;_tlc=null;
@@ -53606,7 +53607,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      ⚠️ Il gol del micro-simulatore e' ESENTE: un gol si racconta quando accade, non quando la pausa lo
      consente. */
   /* [7.879] la richiesta di scena al motore e il fatto che ne e' nato */
-  const chiestaScena879Ref=useRef(null);const promEroe44Ref=useRef(null);/* [giro 44 PO-226] la promessa della scheda «la risolvo io» */const occEroe879Ref=useRef(null);const occPos137Ref=useRef(null);/* [7.999.137] dove il motore ha visto l'occasione */const mov346Ref=useRef({dx:0,dy:0,sm:0,n:0});/* [giro 346 PO-561] i passi dell'eroe nella scena: spostamento vero e stacco dal marcatore */const nessunaScena6Ref=useRef(false);const extra26Ref=useRef(0);const extra27Ref=useRef(0);/* [7.999.26] scene in piu' aperte dal brain (cross/angolo fuori finestra) *//* [7.999.6] la cronaca spiega una volta sola perche' l'eroe non ha avuto scene */
+  const chiestaScena879Ref=useRef(null);const promEroe44Ref=useRef(null);/* [giro 44 PO-226] la promessa della scheda «la risolvo io» */const occEroe879Ref=useRef(null);const cross2700Ref=useRef(null);/* [giro 2700] chi ha crossato nel motore la scena di cross/angolo in corso */const occPos137Ref=useRef(null);/* [7.999.137] dove il motore ha visto l'occasione */const mov346Ref=useRef({dx:0,dy:0,sm:0,n:0});/* [giro 346 PO-561] i passi dell'eroe nella scena: spostamento vero e stacco dal marcatore */const nessunaScena6Ref=useRef(false);const extra26Ref=useRef(0);const extra27Ref=useRef(0);/* [7.999.26] scene in piu' aperte dal brain (cross/angolo fuori finestra) *//* [7.999.6] la cronaca spiega una volta sola perche' l'eroe non ha avuto scene */
   const bgCoolRef=useRef(0);
   const msPend167Ref=useRef(null);const rip2003Ref=useRef(null);/* [giro 2003] ultima volta (minuto) che ogni frase della cronaca e' uscita in questa partita *//* [giro 167] conti (tiri/falli/angoli) dei fatti vecchi non raccontati, in attesa della prossima riga */
   /* [7.486.0] LA COPPIA DI QUESTA PARTITA, seedata su avversario+stagione+settimana: stessa gara, stesse
@@ -54278,6 +54279,13 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
               let _bi402=-1,_bd402=1e9;
               prev.forEach((pl,idx)=>{if(pl.team!=="home"||pl.gk||idx===0)return;
                 const _d=Math.hypot(pl.x-_bs402.x,pl.y-_bs402.y);if(_d<_bd402){_bd402=_d;_bi402=idx;}});
+              /* [giro 2700 PO-2927, rosso __CPM_NO_G2700] L'ANGOLO LO BATTE CHI LO BATTE NEL MOTORE. Il battitore era il compagno piu' vicino
+                 alla bandierina: partita vera seme 301 h4, il motore fa crossare SPENCER e nel 3D batteva THORNTON. Se l'occasione viene da un
+                 angolo del motore, va sul punto il compagno col nome del crossatore. */
+              try{const _o2700=!(typeof window!=="undefined"&&window.__CPM_NO_G2700)&&_bs402.at==="corner"&&cross2700Ref.current&&cross2700Ref.current.hl===hlIdxRef.current&&cross2700Ref.current.ang?cross2700Ref.current:null;
+                const _n2700=_o2700&&_o2700.nome?String(_o2700.nome).trim().split(/\s+/).pop().toUpperCase():"";
+                if(_n2700){const _w2700=prev.findIndex((pl,idx)=>idx!==0&&pl.team==="home"&&!pl.gk&&String(pl.name||"").trim().split(/\s+/).pop().toUpperCase()===_n2700);
+                  if(_w2700>=0&&_w2700!==_bi402){_bi402=_w2700;_bd402=1e9;}}}catch(_e2700){}
               if(_bi402>=0&&_bd402<=3&&prev[_bi402]&&prev[_bi402]._taker402&&_stagedSpotRef.current&&_stagedSpotRef.current.sit===sit0)_stagedSpotRef.current.taker=_bi402;/* [giro 43 PO-266] lo staging rigira: il battitore gia' sul punto resta il battitore */
               /* [giro 73 PO-284 «apertura dell'angolo: pallone ai piedi di nessuno, compagno piu' vicino 6,2 u, eroe >= 43,7 u» (001)]
                  MISURATO (corpi-073 284v, flusso vero, angoli dichiarati dal motore): 001 in tutti i campioni su due aperture su tre, compagno
@@ -55817,7 +55825,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                  const _p6x=!!(_pick880&&(_pick880._p6==='cross'||_pick880._p6==='angolo'));/* [7.999.151 strato 6] la scena di cross/angolo e' gia' costruita dal motore: si tiene, e l'origine (crossatore, bandierina) viaggia con lei */
                  if(_p6x||_cand26.length){if(!_p6x)_pick880=_cand26[(hashStr("orig26|"+_lzSeed+"|"+hlIdx)>>>0)%_cand26.length];
                    {const _flag60=_ang26&&!(typeof window!=='undefined'&&window.__CPM_NO_BANDIERINA60);/* [7.999.60 taccuino PO #76/#6 «001 apertura scena, la palla rimbalza»] MISURATO sul flusso vero: l'angolo partiva da (78,76) — la posizione di chi passa nel motore, non la bandierina — con volo di 0 unita' sull'eroe. L'angolo parte dalla bandierina del lato giusto (stessa regola dei corner di hlBallSpot). Rosso __CPM_NO_BANDIERINA60. */
-                   _ORIG26={sit:_pick880,kind:_og26.kind,at:_ang26?"corner":"wing",x:_flag60?97:clamp(+_og26.x||90,2,98),y:_flag60?((+_og26.y||50)<50?2.5:97.5):clamp(+_og26.y||50,1,99),hl:hlIdx,min:nx|0,active:true};}}
+                   _ORIG26={sit:_pick880,kind:_og26.kind,at:_ang26?"corner":"wing",x:_flag60?97:clamp(+_og26.x||90,2,98),y:_flag60?((+_og26.y||50)<50?2.5:97.5):clamp(+_og26.y||50,1,99),hl:hlIdx,min:nx|0,active:true};cross2700Ref.current={hl:hlIdx,ang:_ang26,nome:String((_og26.chi&&!_og26.chi.eroe&&_og26.chi.nome)||"")};}}
                  else _ORIG26=null;
                }catch(_e26){_ORIG26=null;}} else _ORIG26=null;}
               /* [giro 17 PO-022, Passo 6 strato 8b — MISURA] TESTIMONE INERTE: da dove nasce la scena dell'eroe che si sta aprendo (motore o catalogo
