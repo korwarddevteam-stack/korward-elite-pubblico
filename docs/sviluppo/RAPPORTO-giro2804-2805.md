@@ -23,3 +23,7 @@ Richiesta di Antonio (25/12/2026): scene nuove sulla vita del calciatore, senza 
 ## Strumenti e limiti
 - Foto: `foto-2804.mjs` (`CPM_SCENA=mercato` per il salotto), pelle: `pelle-2576.mjs notte2804,mercato2805`.
 - La toppa sui pantaloni riguarda anche le altre scene con persone sedute in tuta: qui non toccate. Voce nuova: usare `_seduta2804` anche li'.
+
+## Prove
+Verdi: notte-2804, mercato-2805, test:logic, design-system, save-compat, career-critical, griglia-mobile, notte-867, convocati-2461, festa-848, regia-2593, scelte-2569, memoria-2576, mappa-unica, asset-pubblici.
+Rosse gia' prima di questi giri, con lo stesso esito sulla base: cessione-870 (si aspetta fiducia +4, ma il tetto dei risultati del giro 2099 la ferma a 69) e regia-2596 (etichetta sopra il testo).
