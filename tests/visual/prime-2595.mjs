@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+/* [giro 2595 · PO-2822] GUARDIANO DELLE PRIME VOLTE (PRIME_2595 in src/03).
+   A ogni prima volta esce col suo fatto e tace senza; testo intero, senza buchi.
+   B mai dopo la quarta stagione, mai da infortunato, mai due volte, mai due in cinque settimane (la busta paga dopo tre; 14 andando veloci); un fatto vecchio o un elenco di gare incompleto non fanno uscire niente.
+   C l'elenco delle gare si svuota a ogni stagione: nel secondo anno da professionista niente «primo gol da professionista».
+   D carriera vera in Primavera: «Vivi la settimana» apre il primo gol, la scelta si prende, il registro resta nel salvataggio.
+   Rosso: CPM_ROSSO=1 (window.__CPM_NO_G2595) = nessuna prima volta: buono solo se trova i guai. */
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const ROSSO = process.env.CPM_ROSSO === '1', guai = [], ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
+const srv = await startServer(), b = await launchBrowser(), page = await (await b.newContext({ viewport: { width: 384, height: 758 } })).newPage(), err = []; page.on('pageerror', e => err.push(e.message.slice(0, 160))); await installCdnRoutes(page);
+const gara = (w, h, a, x = {}) => ({ season: 1, week: w, opponent: 'Virtus Prova', homeScore: h, awayScore: a, goals: 0, assists: 0, rating: 6.5, won: h > a, drew: h === a, ...x });
+const base = { name: 'Dino Prova', nation: 'Italia', avatarId: 0, proStatus: 'u18', season: 1, week: 10, weekLived: false, age: 17, ovr: 56, tutorialDone: true, position: 'ATT', club: { id: 'milan', n: 'AC Milano', a: 'MIL', p: 88, c: '#7a1f1f', c2: '#000', nat: '🇮🇹' },
+  stats: Object.fromEntries(['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].map(k => [k, 56])), form: 65, morale: 62, fatigue: 10, coachTrust: 62, popularity: 9, matchHistory: [gara(8, 1, 1), gara(9, 0, 0)], totalMatches: 2, log: [],
+  contract: null, estateSeason955: 1, campDone: true, presidentModalSeason: 1, jerseyNumSeason: 1, drawSeen: 1, mercatoSeen: 1, presentSeason: 1, agentCheckin: { season: 1, week: 9 } };
+await page.addInitScript(([d, r]) => { for (const k of ['__CPM_IMPEGNI863', '__CPM_AUTOGRAFI883', '__CPM_NO_G912']) window[k] = 1; if (r) window.__CPM_NO_G2595 = 1; Math.random = () => 0.5;
+  localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: d })); }, [{ ...base, matchHistory: [gara(8, 1, 1), gara(9, 2, 1, { goals: 1, rating: 7.2 })], totalGoals: 1, goals: 1 }, ROSSO]);
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length && !!window.__CPM_P2595, null, { timeout: 90000 });
+const r = await page.evaluate((base) => {
+  const P = window.__CPM_P2595, m = (w, h, a, x = {}) => ({ ...base.matchHistory[0], week: w, homeScore: h, awayScore: a, won: h > a, drew: h === a, ...x }), pari = [2, 3, 4, 5, 6].map(w => m(w, 1, 1));
+  const con = (l, x) => ({ matchHistory: l, totalMatches: l.length, ...x }), pro = (l, x) => ({ proStatus: 'pro', season: 2, proSeason: 2, matchHistory: l.map(q => ({ ...q, season: 2 })), totalMatches: 34 + l.length, ...x });
+  const ps = (gol) => ({ ps153: { s: 1, chiamate: 1, presenze: 1, gol, assist: 0, ultimaW: 9, partite: [{ w: 9, opp: 'FC Prova', entrata: 71, gol }] } }), cal = [{ week: 12, opponentId: 'inter', opponentName: 'FC Rivale' }];
+  const F = { gol_grandi: ps(1), grandi: ps(0), gol: con([m(8, 0, 0), m(9, 2, 1, { goals: 1 })]), debutto_pro: pro([m(9, 1, 0)]), gol_pro: pro([m(8, 0, 0), m(9, 1, 0, { goals: 1 })]), derby: con([m(8, 0, 0), m(9, 1, 0, { opponent: 'FC Rivale' })], { calendar: cal }),
+    doppietta: con([...pari, m(9, 3, 0, { goals: 2 })].map((q, i) => i ? q : { ...q, goals: 1 })), decisivo: con([...pari, m(9, 1, 0, { goals: 1 })].map((q, i) => i ? q : { ...q, goals: 1 })), assist: con([m(8, 0, 0), m(9, 2, 1, { assists: 1 })]), striscia: con([m(6, 0, 0), m(7, 1, 1, { goals: 1 }), m(8, 1, 1, { goals: 1 }), m(9, 1, 1, { goals: 1 })]),
+    batosta: con([m(8, 0, 0), m(9, 0, 4)]), voto: con([...pari, m(9, 2, 0, { rating: 8.4 })]), anno: { season: 2, proStatus: 'pro', proSeason: 2, history: [{ season: 1, clubId: 'milan' }] } };
+  const V = { derby_perso: ['derby', con([m(9, 0, 1, { opponent: 'FC Rivale' })], { calendar: cal })], derby_pari: ['derby', con([m(9, 1, 1, { opponent: 'FC Rivale' })], { calendar: cal })], derby_pro: ['derby', pro([m(8, 0, 0), m(9, 1, 0, { opponent: 'FC Rivale' })], { calendar: cal })] };
+  const im = (k) => P.PRIME.find(i => i.id === 'wi_prima_' + k), si = (k, p) => im(k).cond({ ...base, ...p }), T = (k, p) => si(k, p) ? im(k).f2457({ ...base, ...p }) : '', out = {};
+  for (const i of P.PRIME) { const k = i.id.slice(9), p = F[k]; out[k] = { fatto: !!p, t: p ? T(k, p) : '', senza: i.cond(base), seg: si(k, { ...p, impulseSeen: { [i.id]: 1 } }), rott: si(k, { ...p, injured: true }), tardi: si(k, { ...p, season: 5 }), scelte: i.choices.length }; }
+  const var3 = Object.fromEntries(Object.entries(V).map(([k, [q, p]]) => [k, T(q, p)]));
+  const R = window.__CPM_P2593, due = (dw, v, x) => { const p = { ...base, ...F.gol, week: 10 - 0 }; const q = { ...p, regia2593: R.segna({ ...p, week: 14 - dw }, 'prima', 0, true, true), week: 14, ...x }; const e = P.prima(q, v); return e ? e.id : ''; };
+  const paga = { ...pro([]), week: 4, matchHistory: [], contract: { duration: 2, wage: 900, expiresAtSeason: 4 } };
+  return { out, var3, vecchio: P.PRIME.filter(i => si(i.id.slice(9), { matchHistory: [m(2, 2, 1, { goals: 2, assists: 1, rating: 9 })], totalMatches: 1, week: 12 })).map(i => i.id), monco: P.PRIME.filter(i => si(i.id.slice(9), { ...F.gol, totalMatches: 90 })).map(i => i.id),
+    anno2: P.PRIME.filter(i => si(i.id.slice(9), { ...F.gol_pro, season: 3, matchHistory: F.gol_pro.matchHistory.map(q => ({ ...q, season: 3 })), totalMatches: 80 })).map(i => i.id), a4: due(4), a5: due(5), v13: due(13, true, { week: 14 }), v14: due(14, true, { week: 14 }),
+    paga: (P.prima({ ...base, ...paga }) || {}).id || '', paga3: (P.prima({ ...base, ...paga, week: 6, regia2593: R.segna({ ...base, ...paga, week: 3 }, 'prima', 0, true, true) }) || {}).id || '', paga2: (P.prima({ ...base, ...paga, week: 5, regia2593: R.segna({ ...base, ...paga, week: 3 }, 'prima', 0, true, true) }) || {}).id || '', pagaU: (P.prima({ ...base, week: 4, matchHistory: [], totalMatches: 0 }) || {}).id || '', lontana: (R.segna(base, 'prima', 0, true, true) || {}).u };
+}, base);
+const E = Object.entries(r.out); console.log(`  prime volte: ${E.length}`); if (process.env.CPM_TESTI) for (const [k, t] of [...E.map(([k, v]) => [k, v.t]), ...Object.entries(r.var3)]) console.log(`    ${k}: ${t}`);
+const no = (f) => E.filter(([, v]) => !f(v)).map(e => e[0]).join(' '), buchi = t => !(t.length > 60) || /undefined|NaN|null|\{|\bfalse\b/.test(t);
+ok(!no(v => v.fatto && !buchi(v.t)), 'ognuna esce col suo fatto, testo intero ' + no(v => v.fatto && !buchi(v.t))); ok(!Object.values(r.var3).some(buchi) && /da professionista/.test(r.var3.derby_pro), 'derby vinto, pari, perso e da professionista');
+ok(!no(v => !v.senza), 'senza il fatto tacciono ' + no(v => !v.senza)); ok(!no(v => !v.seg && !v.rott && !v.tardi && v.scelte === 2), 'una volta sola, mai da infortunato, mai dopo la quarta stagione ' + no(v => !v.seg && !v.rott && !v.tardi && v.scelte === 2));
+ok(!r.vecchio.length, 'un fatto di dieci settimane fa non esce ' + r.vecchio); ok(!r.monco.length, 'con l\'elenco delle gare incompleto non si dice «primo» ' + r.monco); ok(!r.anno2.length, 'nel secondo anno da professionista niente «primo gol» ' + r.anno2);
+ok(!r.a4 && r.a5 === 'wi_prima_gol', 'mai due in meno di 5 settimane'); ok(!r.v13, 'andando veloci non prima di 14'); ok(r.paga === 'wi_es_busta' && r.paga3 === 'wi_es_busta' && !r.paga2 && !r.pagaU, 'la prima busta paga arriva sempre, dopo tre settimane, e mai in Primavera'); ok(r.lontana == null, 'una prima volta non allontana le scene');
+await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(600);
+await page.evaluate(() => { window.__CPM_CAREER.resolveOpening(); window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('dashboard'); }); await sleep(300); await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(900);
+const f = await page.evaluate(() => { const x = window.__CPM_CAREER.finestra2393() || {}, p = window.__CPM_CAREER.snapshot(); return { id: x.id, t: document.body.innerText, seen: (p.impulseSeen || {}).wi_prima_gol, reg: !!((p.regia2593 || {}).v || {}).prima, largo: document.documentElement.scrollWidth <= innerWidth }; });
+ok(f.id === 'wi_prima_gol' && !/Una prima volta/i.test(f.t) && /2-1 contro Virtus Prova/.test(f.t), 'la settimana apre il primo gol, col risultato vero: ' + f.id); ok(f.seen === 1 && f.reg && f.largo, 'resta nel salvataggio, niente scorrimento di lato');
+if (process.env.CPM_FOTO) await page.screenshot({ path: process.env.CPM_FOTO });
+const prima = await page.evaluate(() => window.__CPM_CAREER.snapshot().morale); await page.evaluate(() => window.__CPM_CAREER.scegli(0)); await sleep(900);
+ok(await page.evaluate((m) => window.__CPM_CAREER.snapshot().morale > m, prima) && f.id === 'wi_prima_gol', 'la scelta ha effetto'); ok(!err.length, 'nessun errore in pagina ' + (err[0] || ''));
+await b.close(); srv.close(); if (ROSSO) { console.log(guai.length >= 4 ? `VERDE braccio rosso prime-2595: ${guai.length} guai trovati` : 'ROSSO braccio rosso prime-2595: non separa'); process.exit(guai.length >= 4 ? 0 : 1); }
+console.log(guai.length ? `ROSSO prime-2595 (${guai.length}): ${guai[0]}` : 'VERDE prime-2595'); process.exit(guai.length ? 1 : 0);

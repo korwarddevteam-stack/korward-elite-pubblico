@@ -40,7 +40,7 @@ const base = {
 async function apri(rosso, p, vp) {
   const page = await b.newPage({ viewport: vp || { width: 412, height: 915 } });
   await installCdnRoutes(page);
-  await page.addInitScript(a => { window.__CPM_GLB = true; if (a.rosso) window.__CPM_NO_G421 = 1; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: a.p })); }, { p, rosso });
+  await page.addInitScript(a => { window.__CPM_GLB = true; window.__CPM_NO_G2633 = 1; /* [giro 2633] qui si giudica il MAZZO: i colloqui sui fatti veri, che lo precedono, li giudica colloqui-2633 */ if (a.rosso) window.__CPM_NO_G421 = 1; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: a.p })); }, { p, rosso });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, { timeout: 60000 });
   await sleep(1600);

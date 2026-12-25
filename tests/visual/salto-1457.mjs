@@ -8,7 +8,8 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 const ROSSO = process.env.CPM_ROSSO === '1';
 // [giro 1458 · PO-1685] secondo caso, stessa classe: alla sett. 8 la corsa si ferma sulla «Chiamata» in prima squadra e il tasto
 // restava acceso con «Simula fino alla sett. 12», che si rifermava subito. Rosso: __CPM_NO_G1457 + __CPM_NO_G1458.
-const CASI = [['save-1457-sett5-chiave.json', '5', /questa settimana: giocala/], ['save-1458-chiamata.json', '8', /convocato in prima squadra questa settimana/]];
+/* [giro 2547] spento, il tasto non si vede piu' e la riga dice «Salto in pausa: prima gioca questa partita ↑» */
+const CASI = [['save-1457-sett5-chiave.json', '5', /questa settimana: giocala|prima gioca questa partita/], ['save-1458-chiamata.json', '8', /convocato in prima squadra questa settimana|prima gioca con la prima squadra/]];
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const errori = []; let okTutti = true;
 for (const [FIX, SETT, MOT] of CASI) {

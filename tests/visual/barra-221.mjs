@@ -117,7 +117,7 @@ async function parteA(rosso) {
 /* B: tasto spento */
 async function provaSpento(rosso, mobile, ridotto) {
   const D = [], NG = [], N = []; const dove = (mobile ? 'telefono' : 'PC') + (ridotto ? ' moto ridotto' : '');
-  const A = await apriCarriera166({ vp: mobile ? { width: 375, height: 667 } : { width: 1366, height: 768 }, mobile, init: rosso ? { __CPM_NO_G221: 1 } : {} });
+  const A = await apriCarriera166({ vp: mobile ? { width: 375, height: 667 } : { width: 1366, height: 768 }, mobile, init: { __CPM_NO_G2546: 1, ...(rosso ? { __CPM_NO_G221: 1 } : {}) } });/* [giro 2546] sulla Home Simula spento non si vede piu': qui lo si rimette in vista per provare la vibrazione dei tasti spenti */
   const p = A.page; if (ridotto) await p.emulateMedia({ reducedMotion: 'reduce' });
   try {
     const b0 = await p.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); const m = b.querySelector('[data-cpm="simula-motivo"]');
