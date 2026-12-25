@@ -690,3 +690,14 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - 2449: alla serata di presentazione chi viene chiamato occupa il 43% dello schermo (era 22%), l'eroe 33% (18%), il primo della fila 23% (6%). Rosso `__CPM_NO_G2449`, guardiano `serata-vicino-2449`. Foto `presentazione-2449-prima-dopo.jpg`.
 - Verdi: autista-2450, festa-vicino-2448, serata-vicino-2449, parata-705, 833, 838, 1163, 1755, vicino-1448, figurine-2155, legibility, pullman-1180, 1315, 1361, 1401, viaggi-1900, festa-882, gavettone-930, gocce-893, mani-secchio-2219, selfie-2218, spogliatoio-1752.
 - Rossi anche sulla base: pullman-1020 (scena vera ferma in formazioni), pullman-1362 (luce 0 sul banco), pullman-204 (maglie della premiazione). Non finiti qui: cerimonie-192. Non girati: gate completo, partita-vera.
+
+## Giri 2623-2624 (PO-2850, PO-2851): il pullman dell'arrivo allo stadio, la serata di beneficenza
+- 2623, Antonio 25/12: «Cura tutte le scene 3d». Il pullman dell'arrivo aveva ruote staccate dalla carrozzeria, muso a scatola e finestrini dipinti. Ora passaruota scavati con dentro scuro, ruote con pneumatico, cerchio e dadi, muso e paraurti curvi, fari a LED, stemma sulla mascherina, vetri trasparenti con file di sedili, cappelliere e luci. Rosso `__CPM_NO_G2623`. Foto `pullman-arrivo-2623.jpg`.
+  Guardiano `pullman-arrivo-2623`: raggi nel vano ruota sul fondo scuro e mai sulla carrozzeria (rosso 45 sulla carrozzeria), sedili veri dietro i vetri (rosso 0), sei ruote a terra entro 2 cm, 94 disegni contro 107.
+- 2624: alla serata della fondazione l'eroe stava muto con le braccia lungo i fianchi, alto il 36% dello schermo. Ora tiene il microfono con la sinistra davanti alla bocca, saluta con la destra, e a meta' scena la camera gli e' davanti sopra la spalla della prima fila (44%). Rosso `__CPM_NO_G2624`. Foto `beneficenza-2624.jpg`.
+  Platea (vale anche in sala stampa): un ciuffo squadrato copriva un orecchio solo (il centro della testa era spostato di 1,2 cm), capelli piu' fini.
+  Guardiano `palco-microfono-2624`: testata a 8-10 cm dalla bocca, polso piegato al massimo 33 gradi, palmo verso il centro.
+- `saluto-1881`: sul palco misura la posa senza microfono; due pagine alla volta invece di tre (sotto carico l'orologio di scena saltava il saluto).
+- Verdi: pullman-arrivo-2623, palco-microfono-2624, autista-2450, pullman-1180, 1315, 1361, viaggi-1900, dettagli-2053, impegni-863, mappa-unica, test:logic 81/0.
+- Rossi non di questi giri: pullman-1401 (aspetta i fondali di prima dei giri 2508-2511), ritmo-2051 sullo spogliatoio (9,75 s contro 10, uguale sulla base). Non girati: gate completo, partita-vera.
+- Trovato da `ritmo-2051`: dal giro 2450 la scena aspettava l'autista fino a 3 s e l'arrivo durava 9,3 s. Ora l'attesa e' al massimo 0,4 s: 7,15 s. Verdi anche ritmo-2051 (pullman), saluto-1881, capelli-2230.
