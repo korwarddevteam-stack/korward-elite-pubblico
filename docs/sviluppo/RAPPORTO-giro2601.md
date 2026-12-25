@@ -33,3 +33,9 @@ Non girati qui: catena completa e partita-vera (il giro non tocca il motore).
 Unita a main 7.999.715 e alle punte o36jtm 4e1f412b, knij7d 2e0bf2e3, fod1n8 448e014d, 2tedza ac15e13d.
 Rifatti sulla versione unita alla 715: citta-2508 (pullman), citta-vita-2602, pullman-gente-2535, autista-2450, mappa-unica. Sulla stessa versione unita alla 714: presidente-2588 (8/8), vita-2570, memoria-2570, pullman-1020, parata-bus-2625.
 Finestra del presidente: 84 chiamate e 136.591 triangoli nei due bracci; il tempo di disegno del banco qui non e' attendibile (0,6 ms) e non lo uso come prova.
+
+## Dopo la 719: citta-2508 rosso su main (25/12 sera). Riparato il controllo, il gioco non cambia
+- **Presentazione** (4,38 contro 3,66 Mpx): dal giro 2559 la serata di giorno ha la citta' vera (2048x352, 0,72 Mpx) al posto del paese dipinto (2048x256, 0,52). Il braccio rosso non rimetteva il paese, quindi il confronto era col vuoto. Peso vero in piu': 0,20 Mpx. Le tele della scena sono 4,38 Mpx, nel giro 2508 erano 5,49. Ora il margine conta il paese sostituito.
+- **Autografi e presidente**: sotto il velo nero d'apertura (giri 2052 e 2716) i disegni sono sospesi; il controllo a volte misurava li' (0,5 ms, conti di un disegno di prima). Ora aspetta che il velo si alzi e usa una camera sua.
+- **Parata (anche Juve)**: folla e accessori cambiano dettaglio da soli, fino a 6.500 triangoli fra due corse uguali contro un margine di circa 6.000. Ora li' si giudica la sola citta', accesa e spenta nello stesso istante: 96 triangoli, 1 chiamata. Il rosso visto dal treno non si e' riprodotto qui: questa e' la causa probabile, non confermata.
+- **27 club francesi rinominati** (ramo della 720, 5e8eb9c4): tutti con la loro citta'. La citta' si trova dall'id, che non cambia.

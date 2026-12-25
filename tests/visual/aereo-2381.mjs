@@ -22,7 +22,7 @@ r.push(Math.round(up.angleTo(new T.Vector3(0,1,0))*57.3));if(window.__G2381.leng
 function film(cel, heat) {
   const out = `/tmp/aereo-2381-${ROSSO ? 'r' : 'v'}-${cel}`; fs.rmSync(out, { recursive: true, force: true });
   const env = { ...process.env, CPM_OUT: out, CPM_SEME: '22', CPM_GI: '81', CPM_ESITO: 'success', CPM_SEC: '10', CPM_OGNI: '999', CPM_CEL: cel, CPM_INIT: SONDA, CPM_ARRAY: '__G2381' };
-  if (heat != null) env.CPM_HEAT = String(heat); if (ROSSO) env.CPM_FLAGS = '__CPM_NO_G2381';
+  if (heat != null) env.CPM_HEAT = String(heat); env.CPM_FLAGS = ROSSO ? '__CPM_NO_G2381,__CPM_NO_G2681' : '__CPM_NO_G2681';/* [giro 2681] da fermo l'aeroplano ora diventa l'urlo coi pugni (sembrava una T): qui si misura la posa dell'aeroplano, quindi lo si tiene */
   try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
   try { return JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) { return []; }
 }
