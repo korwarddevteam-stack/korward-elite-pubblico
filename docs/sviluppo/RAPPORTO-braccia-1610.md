@@ -757,3 +757,23 @@ Antonio 25/12: «La maschera dell'ossigeno. Quando urlo non è disegnata molto b
 - Misure in corsa, tre volti: bordo a 1,7 mm dalla pelle, viso mai fuori dal guscio, elastici entro 7,6 mm, mano mai a meno di 9 cm dal tubo.
 - Guardiano `maschera-2773`, rosso `__CPM_NO_G2773`. Verdi: staff-2576, memoria-2576, prova-2579, mappa-unica, test:logic 81/0. Guardati a occhio sette volti (barba, ricci, chiari, scuri). Non girati: gate completo, partita-vera.
 - Foto: maschera-2773.jpg.
+
+## Giri 2770-2772 · PO-2997-2999: sotto la curva gambe e braccia non scattano
+Antonio 25/12 20:10: «Occhio sempre alla naturalezza della braccia, mani, gambe e piedi nelle scene 3d».
+- 2770 salti della fila: il salto si carica e atterra con le ginocchia (`_salto2583`); ginocchia che scattano 47 → 0 (massimo 11,4 cm → 0).
+- 2771 passi rimasti accesi: spegnendo un canale di passo a meta' dissolvenza restava un peso che muoveva le gambe di chi era fermo; compagni con un passo acceso 8 → 0. ⚠️ La pulizia sta nel codice dei corpi usato anche in partita (src/12, dopo `_locoFade`).
+- 2772 gomiti: il verso del gomito passa dalla clip al gesto insieme al peso del gesto (`_polo2772`), e la mano di chi applaude fa un arco invece di tagliare davanti al viso; scatti dell'avambraccio 26 → 0 nelle scuse, 19 → 1 (4 cm) in trasferta.
+- Guardiano `curva-gambe-2770`, rossi `__CPM_NO_G2770/2771/2772`. Verdi: sotto-curva-2583, curva-gambe-2614, loco-directional, fluidita-2224, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giri 2774-2776 (PO-3001/3002/3003): oggetti addosso e in mano
+
+Richiesta: Antonio 25/12 21:29 «mi raccomando, tutti i dettagli delle scene 3D». Primi piani di teste e mani in 14 scene (sonda `macro-2774.mjs`).
+
+| Voce | Prima | Dopo |
+|---|---|---|
+| 2774 cappello di Natale: bordo-testa, spicchio peggiore | 36-41 mm (un anello rigido, storto) | 2-4 mm, costruito sul contorno della testa; lo chignon sta sotto |
+| 2775 pollice-oggetto: firma · autografo · bicchieri · penna della cartellina | 35 · 30 · 10-15 · 15 mm | a contatto (circa -1 mm) |
+| 2776 tavoletta e cartellina dello staff: osso della nocca dal fondo | 102-105 mm, sospesa | 24-25 mm (lo spessore della mano), pollice sul bordo |
+
+Guardiano `oggetti-2774` (verde + rosso, `__CPM_NO_G2774` · `__CPM_NO_G2775` · `__CPM_NO_G2776`). Verdi anche staff-2576, presidente-2588, autografi-1719, firma-volto-2446, maschera-2773, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `oggetti-2774-prima-dopo.jpg`.
+Aperto: sciarpa della firma non stretta fra dita e pollice.
