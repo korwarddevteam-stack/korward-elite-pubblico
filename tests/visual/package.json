@@ -2099,6 +2099,7 @@
     "fianco-2454": "node fianco-2454.mjs && FL=__CPM_NO_G2454 node fianco-2454.mjs",
     "calzettoni-2453": "node calzettoni-2453.mjs && FL=__CPM_NO_G2453 node calzettoni-2453.mjs",
     "viso-spogliatoio-2619": "node viso-spogliatoio-2619.mjs",
+    "viso-impegni-2663": "node viso-impegni-2663.mjs",
     "viso-intero-2622": "node viso-intero-2622.mjs",
     "autografi-gemelli-2621": "node autografi-gemelli-2621.mjs",
     "presidente-club-2620": "node presidente-club-2620.mjs",

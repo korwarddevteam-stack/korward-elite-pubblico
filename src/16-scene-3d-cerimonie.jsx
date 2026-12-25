@@ -14353,6 +14353,9 @@ if(typeof D532!=='undefined'&&!D532.infermeria&&!(typeof window!=='undefined'&&w
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1043))Object.assign(D532,{'impegno-spot':[1.16,0.94,0.92],'impegno-scuola':[1.10,0.89,0.87],'autografi-883':[0.95,0.81,0.86]});
 /* [giro 1879 · PO-2106] il viso dell'eroe, piu' chino sul pallone di quando fu tarato, era sceso a 12-16 dalla figurina (scuro): ritarato con pelle-1043. Rosso __CPM_NO_G1879 */
 if(typeof D532!=='undefined'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1043||window.__CPM_NO_G1879)))Object.assign(D532,{'impegno-spot':[1.84,1.5,1.58],'impegno-scuola':[1.65,1.38,1.47]});
+/* [giro 2663 · PO-2890] ALLO SPOT E A SCUOLA CALCIO IL VISO DELL'EROE USCIVA PALLIDO, piu' chiaro delle sue braccia (blu/rosso 1,16-1,45 volte il ritratto):
+   era tarato sulla bocca, in ombra col capo chino sul pallone. Ritarata la sola testa sul fotogramma vero, su quattro carnagioni. Rosso __CPM_NO_G2663. */
+if(!(typeof window!=='undefined'&&(window.__CPM_NO_G2663||window.__CPM_NO_G1879||window.__CPM_NO_G1043)))Object.assign(D532,{'impegno-spot':[1.67,1.14,1.04],'impegno-scuola':[1.5,1.0,0.95]});
 function infermeria1018(tipo){try{if(!_g1018()||!TITOLI1018[tipo]||typeof window==='undefined')return null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_INFERMERIA1018)return null;
   if(window.__CPM_GLB===false)return null;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test(window.location.search||''))return null;}catch(_e){}
