@@ -2036,6 +2036,7 @@
     "stemma-righe-2455": "node stemma-righe-2455.mjs && FL=__CPM_NO_G2455 node stemma-righe-2455.mjs",
     "fianco-2454": "node fianco-2454.mjs && FL=__CPM_NO_G2454 node fianco-2454.mjs",
     "calzettoni-2453": "node calzettoni-2453.mjs && FL=__CPM_NO_G2453 node calzettoni-2453.mjs",
+    "fronte-pulita-2504": "node fronte-pulita-2504.mjs",
     "stacco-guancia-2503": "node stacco-guancia-2503.mjs",
     "aloni-guancia-2362": "node aloni-guancia-2362.mjs",
     "ombra-2310": "node ombra-2310.mjs",
