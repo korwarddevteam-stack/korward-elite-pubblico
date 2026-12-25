@@ -3384,7 +3384,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const [resultReveal,setResultReveal]=useState(true);// [5.92.0 FIX PO «niente suspense»] l'esito si LEGGE solo dopo che il 3D l'ha mostrato
   const revealAt95=useRef(0);useEffect(()=>{revealAt95.current=resultReveal?Date.now():0;try{if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_REVAT95=revealAt95.current;}catch(_e){}},[resultReveal]);
   useEffect(()=>{if(phase==="hl_result"){revealAt95._in=1;return;}if(revealAt95._in){revealAt95._in=0;try{if(typeof window!=='undefined'&&window.__CPM_REC)(window.__CPM_VIS95=window.__CPM_VIS95||[]).push({rev:revealAt95.current,out:Date.now()});}catch(_e){}}},[phase]);/* [giro 95 D4] testimone: per ogni scena, quando e' comparso l'esito e quando la scena si e' chiusa (orologio della pagina) *//* [giro 95 D4] quando l'esito e' comparso (0 = non ancora) */
-  useEffect(()=>{const n=golSubito85Ref.current|0;if(!n)return;if((phase==="hl_result"&&resultReveal)||(phase!=="hl_result"&&phase!=="hl_choose"&&phase!=="hl_move"&&phase!=="hl_intro")){golSubito85Ref.current=0;setScore(sc=>({...sc,away:sc.away+n}));golSubito161("scena-difensiva");/* [giro 161] i fischi quando il gol si vede, come il tabellone */}},[phase,resultReveal]);/* [7.999.85] il gol subito entra nel tabellone quando l'esito si vede, non prima */
+  useEffect(()=>{const n=golSubito85Ref.current|0;if(!n)return;if((phase==="hl_result"&&resultReveal)||(phase!=="hl_result"&&phase!=="hl_choose"&&phase!=="hl_move"&&phase!=="hl_intro")){golSubito85Ref.current=0;setScore(sc=>({...sc,away:sc.away+n}));if(!(typeof window!=='undefined'&&window.__CPM_NO_G2401))setWaveEvent({t:Date.now(),home:false,stadiumHome:!isMatchHome});/* [giro 2401 PO-2628 — rosso __CPM_NO_G2401] il boato della curva avversaria, i coriandoli e il «GOL!» sui cartelloni partivano alla scelta, secondi prima che il pallone entrasse: ora con il tabellone */golSubito161("scena-difensiva");/* [giro 161] i fischi quando il gol si vede, come il tabellone */}},[phase,resultReveal]);/* [7.999.85] il gol subito entra nel tabellone quando l'esito si vede, non prima */
   const [chosenAct,setChosenAct]=useState(null);
   const [selectedActionIdx,setSelectedActionIdx]=useState(0);
   // Possession: based on player OVR vs opponent prestige (read directly from prop, not from oppPrestige var)
@@ -11703,7 +11703,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     //   curva che vedevi esultare era di un evento precedente/microsim, sul lato sbagliato per l'occhio).
     //   Ora emette l'esultanza sul lato GIUSTO: mesh avversario (home:false) + tribuna dell'avversario
     //   (stadiumHome=!isMatchHome → se l'eroe gioca in TRASFERTA, l'avversario è la squadra di CASA).
-    if(!ok&&key==="goal_against")setWaveEvent({t:Date.now(),home:false,stadiumHome:!isMatchHome});
+    if(!ok&&key==="goal_against"&&typeof window!=='undefined'&&(window.__CPM_NO_G2401||window.__CPM_NO_GA85))setWaveEvent({t:Date.now(),home:false,stadiumHome:!isMatchHome});
     if(ok&&(key==="recovery"||key==="intercept"))setPossession(p=>clamp(p+1,20,80));
     // [5.92.0 FIX PO] SUSPENSE: prima la simulazione 3D, POI la scritta — cronaca dell'esito, riga
     //   difensiva e flash rosso si rivelano quando l'arco è arrivato (gol/assist ~1.25s, conclusioni 1.1s, resto 0.85s).

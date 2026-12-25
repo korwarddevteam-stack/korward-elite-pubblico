@@ -13463,11 +13463,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         const _an=!_CPM_TEST||(typeof window!=='undefined'&&!!window.__CPM_FOLLA129_ANIM);
         _U.uT.value=_an?now*0.001:0;_U.uEx.value=_an?_atmoExc:0;_U.uGs.value=_an?(goalBurstT>=0?(goalBurstStadHome?1:-1):0):0;
         if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FOLLA129_EX!=null){_U.uEx.value=+window.__CPM_FOLLA129_EX;_U.uGs.value=+(window.__CPM_FOLLA129_GS||0);}
+        /* [giri 2398-2400 — rosso __CPM_NO_G2398] il gol dura nella curva finche' dura l'esultanza (10,6 s), e muore se comincia un'altra scena */
+        if(_U.uG&&!(typeof window!=='undefined'&&window.__CPM_NO_G2398)){
+          if(goalBurstT>=0&&goalBurstT<0.4&&!(sr.current._g2398&&sr.current._g2398.t<0.45))sr.current._g2398={t:goalBurstT,s:goalBurstStadHome?1:-1};
+          const g=sr.current._g2398,Pq=propsRef.current||{};if(g){g.t+=dt;if(g.t>10.8||/^hl_(intro|move|choose)/.test(_curPh||"")||isWalk)sr.current._g2398=null;}
+          const g2=sr.current._g2398;_U.uG.value.x=g2?g2.t:-1;if(g2&&_an)_U.uGs.value=g2.s;
+          const eC=Pq.heroStandHome!==false;_U.uG.value.y=Pq.shootout?0:((eC===!Pq.hlDef)?1:-1);
+          /* pericolo sventato da noi: le mani nei capelli vanno a chi attaccava, l'applauso ai nostri */
+          if(Pq.hlDef&&Pq.hlSuccess===true&&_curPh==="hl_result"){let d=sr.current._d2398;if(!d||d.k!==Pq.hlSitKey)d=sr.current._d2398={k:Pq.hlSitKey,v:false,f:false};if(ballArcActive&&ballArcT>0)d.v=true;else if(d.v&&!d.f&&!ballArcActive){d.f=true;sr.current._oh1734={t:0,casa:!eC};}}
+          if(_CPM_TEST&&typeof window!=='undefined'){const F=window.__CPM_G2398F;if(F){_U.uG.value.set(F[0],F[2]||0);_U.uGs.value=F[1];if(F[3]!=null)_U.uT.value=F[3];}const T=window.__CPM_G2398=window.__CPM_G2398||{max:0,n:0};T.t=_U.uG.value.x;T.s=_U.uGs.value;T.y=_U.uG.value.y;T.max=Math.max(T.max,T.t);if(g2)T.n++;}}
         /* [giro 1734 PO-1961 — rosso __CPM_NO_G1734] LE REAZIONI: occasione mancata (palo, parata, fuori: 2,8 s, solo la tifoseria di chi ha tirato),
            attesa del rigore (tutti in piedi, a braccetto o con le mani giunte), ultimi cinque minuti in bilico (in piedi, chi batte le mani).
            Quattro numeri per fotogramma, smorzati: nessuna matrice riscritta. Testimone __CPM_R1734. */
         if(_U.uR){const o=sr.current._oh1734,w=_U.uR.value;let a=0;if(o){o.t+=dt;a=o.t<0.3?o.t/0.3:clamp((2.8-o.t)/0.9,0,1);if(o.t>=2.8)sr.current._oh1734=null;}
-          const Pr=propsRef.current||{},ph=_curPh||"",k=Math.min(1,dt*3),rig=(/^hl_(intro|move|choose)/.test(ph)&&(Pr.hlType==="penalty"||Pr.hlSetPiece==="penalty"||Pr.hlPattern==="PENALTY")&&!Pr.hlDef)||(!!Pr.shootout&&goalBurstT<0)?1:0,
+          const Pr=propsRef.current||{},ph=_curPh||"",k=Math.min(1,dt*3),rig=(/^hl_(intro|move|choose)/.test(ph)&&(Pr.hlType==="penalty"||Pr.hlSetPiece==="penalty"||Pr.hlPattern==="PENALTY")&&(!Pr.hlDef||!(typeof window!=="undefined"&&window.__CPM_NO_G2398)))||(!!Pr.shootout&&goalBurstT<0)?1:0,
             fin=(_clkA>=85&&!isWalk&&Math.abs((Pr.scoreHome|0)-(Pr.scoreAway|0))<=1)?0.75:0;
           w.x=o&&o.casa?a:0;w.y=o&&!o.casa?a:0;w.z+=(rig-w.z)*k;w.w+=(fin-w.w)*k;
           if(_CPM_TEST&&typeof window!=='undefined'){const F=window.__CPM_R1734F;if(F)w.set(+F[0]||0,+F[1]||0,+F[2]||0,+F[3]||0);const T=window.__CPM_R1734=window.__CPM_R1734||{ooh:0,oohC:0,att:0,fin:0};T.ooh=Math.max(T.ooh,w.x,w.y);T.oohC=Math.max(T.oohC,w.x);T.att=Math.max(T.att,w.z);T.fin=Math.max(T.fin,w.w);}}}
@@ -22306,8 +22315,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         const cq=[999,999];for(const s of o.S){if(goalBurstT>=0&&goalBurstT<0.4&&!!goalBurstStadHome===s.casa&&(s.g<0||s.g>1))s.g=0;if(s.g>=0){s.g+=d;if(s.g>11)s.g=-1;}
           const F=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736F)||null,f=F?F[s.casa?0:1]:-2,v=isWalk?0:f>=0?f:(s.g>0.5||(f<-1.5&&_clkA<=15))?1:0;s.a=v>s.a?Math.min(v,s.a+d/2.4):Math.max(v,s.a-d/1.7);
           s.m.visible=s.a>0.01;if(s.m.visible){s.U.uA.value=s.a;s.U.uT.value=o.t;}if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736){const W=window.__CPM_F1736,i=s.casa?0:1;W.ora[i]=+s.a.toFixed(2);W.max[i]=Math.max(W.max[i],W.ora[i]);}if(s.a>0.01){const i=s.casa?0:1;cq[i]=o.alto[i]+(o.basso[i]-o.alto[i])*s.a;}}const F1=(sr.current.crowdMats||{}).folla129,al=Math.max(o.alto[0],o.alto[1]);for(const u of [_b1730&&_b1730.S.U,_s1731&&_s1731.S.U,F1&&F1.U])if(u&&u.uCo)u.uCo.value.set(cq[0],cq[1],16.6,al);}
-      if(_b1730){const _gs=goalBurstT>=0?(goalBurstStadHome?1:-1):0,U=_b1730.S.U,dt3=Math.min(0.1,dt);const _eH=Math.max(_gs>0?_goalExcite:0,_walkExc,_atmoExc*0.35*(_gs<0?0:1)),_eA=Math.max(_gs<0?_goalExcite:0,_walkExc,_atmoExc*0.35*(_gs>0?0:1));
-        const k=1-Math.exp(-dt3*4);U.uE.value.x+=(_eH-U.uE.value.x)*k;U.uE.value.y+=(_eA-U.uE.value.y)*k;U.uG.value.x+=((_gs<0?_goalExcite:0)-U.uG.value.x)*k;U.uG.value.y+=((_gs>0?_goalExcite:0)-U.uG.value.y)*k;
+      if(_b1730){const _gs=goalBurstT>=0?(goalBurstStadHome?1:-1):0,U=_b1730.S.U,dt3=Math.min(0.1,dt);const _g98=sr.current._g2398,_e98=_g98?(_g98.t<4?1:Math.max(0,1-(_g98.t-4)/6.6)):0;/* [giro 2398] le bandiere di chi ha segnato sventolano quanto dura il boato */const _eH=Math.max(_gs>0?_goalExcite:0,_g98&&_g98.s>0?_e98:0,_walkExc,_atmoExc*0.35*(_gs<0?0:1)),_eA=Math.max(_gs<0?_goalExcite:0,_g98&&_g98.s<0?_e98:0,_walkExc,_atmoExc*0.35*(_gs>0?0:1));
+        const k=1-Math.exp(-dt3*4);U.uE.value.x+=(_eH-U.uE.value.x)*k;U.uE.value.y+=(_eA-U.uE.value.y)*k;U.uG.value.x+=((_gs<0?_goalExcite:(_g98&&_g98.s<0?0.8*_e98:0))-U.uG.value.x)*k;U.uG.value.y+=((_gs>0?_goalExcite:(_g98&&_g98.s>0?0.8*_e98:0))-U.uG.value.y)*k;
         U.uF.value.x+=dt3*(1+1.1*U.uE.value.x)*(1-0.6*U.uG.value.x);U.uF.value.y+=dt3*(1+1.1*U.uE.value.y)*(1-0.6*U.uG.value.y);U.uO.value=_olaOn?(-32+((now*_olaSpd)%1)*64):-999;if(_s1731)_s1731.S.U.uO.value=U.uO.value;}
       // 3DV-TIFO: onda sciarpe sulle curve — saliscendi lento, ampiezza maggiore al gol
       {const _gsB=goalBurstT>=0?(goalBurstStadHome?1:-1):0;scarfMs.forEach((m,si)=>{const mine=_gsB===0?0:((m._home&&_gsB>0)||(!m._home&&_gsB<0)?1:-1);const _ex=Math.max(mine>0?_goalExcite:0,_walkExc),_scA=0.28+_ex*0.9,by=m._baseY||3.0;m.position.y=(mine<0?by-0.5*_goalExcite:by)+Math.sin(now*0.0026+si*0.85)*_scA;m.rotation.z=Math.sin(now*0.0017+si)*0.05;});}// 5.45.2: esultanza per LATO; item 7: tifo pre-partita · [7.124.0] onda coordinata (phase più stretta → muro che ondeggia insieme)
