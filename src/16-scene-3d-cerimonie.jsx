@@ -1795,7 +1795,7 @@ function PresentazioneScena2D({club,beat=0,total=6,seed=7,youth=false,avatarId=0
      Rosso __CPM_NO_PRES200 (lo schieramento di figurine della 7.947). */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)){
     if(b<2||!_ann23)return(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none"}}><StrisciaScena948 club={club} tono={null}/></div>);
-    const _nm=_eroe23?(_ann23.n||""):(_ann23.n||""),_nr=_eroe23?(heroNum||""):(_ann23.num||"");
+    const _nm=String(_eroe23?(_ann23.n||""):(_ann23.n||"")).replace((typeof window!=="undefined"&&window.__CPM_NO_G2236)?/$^/:/\s*!+$/,"")/* [giro 2236 · PO-2463] test critico A7: «90 MARCO BELLINI!» col punto esclamativo dentro il nome. Il «!» e' del grido dello speaker, non della targhetta. Rosso __CPM_NO_G2236 */,_nr=_eroe23?(heroNum||""):(_ann23.num||"");
     return(
     <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none",background:"transparent"}}>
       <div data-cpm="pres200-tv" style={{position:"absolute",left:12,bottom:"calc(19% + env(safe-area-inset-bottom, 0px))",display:"flex",alignItems:"center",gap:8,
@@ -3396,7 +3396,17 @@ function _neutro474(geo){if(geo.userData.neu474)return geo.userData.neu474;const
   /* il campo si calcola sul livello piu' fitto (lod0) e si RIPORTA sugli altri: sui livelli bassi un passo di Laplace sposta di centimetri
      (i vicini stanno a 15 mm) e il volto dipinto non cadeva piu' sulla sua geometria (misurato: somiglianza del lod2 da 0,76-0,86 a 0,66-0,78) */
   const g0=S.geo.lod0;if(g0&&g0.isBufferGeometry&&g0!==geo){const q0=_neutro474(g0),p0=g0.attributes.position.array,n0=g0.attributes.position.count,out=new Float32Array(P.array);
-    for(let i=0;i<n;i++){const x=out[i*3],y=out[i*3+1],z=out[i*3+2];if(y<1.53)continue;let b=1e9,bj=-1;for(let j=0;j<n0;j++){const dx=p0[j*3]-x,dy=p0[j*3+1]-y,dz=p0[j*3+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<b){b=d;bj=j;}}
+    /* [giro 2196 · PO-2423] IL VERTICE PIU' VICINO SI CERCA IN UNA GRIGLIA. Prima ogni vertice del livello basso provava tutti i vertici del
+       lod0 (1.911 x 4.943 distanze): misurato 19 ms in un colpo (CPU piena, ~80 ms a CPU x4) la prima volta che si cuoce una testa. Il
+       vertice si usa solo se sta entro 12 mm: basta guardare le 27 celle da 12 mm attorno, stessa distanza calcolata allo stesso modo e, a
+       pari distanza, l'indice piu' basso (come la scansione in ordine). Stessi numeri bit per bit (guardiano neutro-2196). Rosso
+       __CPM_NO_G2196. */
+    const _g2196=!(typeof window!=='undefined'&&window.__CPM_NO_G2196),C2196=0.012,G2196=_g2196?new Map():null;
+    if(G2196)for(let j=0;j<n0;j++){const k=Math.floor(p0[j*3]/C2196)+','+Math.floor(p0[j*3+1]/C2196)+','+Math.floor(p0[j*3+2]/C2196);let c=G2196.get(k);if(!c)G2196.set(k,c=[]);c.push(j);}
+    for(let i=0;i<n;i++){const x=out[i*3],y=out[i*3+1],z=out[i*3+2];if(y<1.53)continue;let b=1e9,bj=-1;
+      if(G2196){const cx=Math.floor(x/C2196),cy=Math.floor(y/C2196),cz=Math.floor(z/C2196);for(let ax=-1;ax<=1;ax++)for(let ay=-1;ay<=1;ay++)for(let az=-1;az<=1;az++){const c=G2196.get((cx+ax)+','+(cy+ay)+','+(cz+az));if(!c)continue;
+          for(let q=0;q<c.length;q++){const j=c[q],dx=p0[j*3]-x,dy=p0[j*3+1]-y,dz=p0[j*3+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<b||(d===b&&j<bj)){b=d;bj=j;}}}}
+      else for(let j=0;j<n0;j++){const dx=p0[j*3]-x,dy=p0[j*3+1]-y,dz=p0[j*3+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<b){b=d;bj=j;}}
       if(bj>=0&&b<0.012*0.012){out[i*3]+=q0[bj*3]-p0[bj*3];out[i*3+1]+=q0[bj*3+1]-p0[bj*3+1];out[i*3+2]+=q0[bj*3+2]-p0[bj*3+2];}}
     const rp=_salda470(geo);for(let i=0;i<n;i++){const r=rp[i];if(r!==i){out[i*3]=out[r*3];out[i*3+1]=out[r*3+1];out[i*3+2]=out[r*3+2];}}geo.userData.neu474=out;return out;}
   const rep=_salda470(geo),I=geo.index.array,pos=new Float32Array(P.array),m=new Float32Array(n);
@@ -10009,6 +10019,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         A.x.subVectors(A.h0.r,A.h0.l);if(A.x.lengthSq()<1e-6)A.x.set(Math.cos(ry),0,-Math.sin(ry));A.x.normalize();A.y.set(0,1,0).addScaledVector(A.x,-A.x.y).normalize();A.z.crossVectors(A.x,A.y);
         if(A.z.x*fx+A.z.z*fz<0){A.x.negate();A.z.negate();}A.m.makeBasis(A.x,A.y,A.z);sg.quaternion.setFromRotationMatrix(A.m);A.q.setFromAxisAngle(A.t.set(1,0,0),c.ang);sg.quaternion.multiply(A.q);
         A.P.addVectors(A.h0.l,A.h0.r).multiplyScalar(0.5);A.t.set(0,presaY895(c.ku,c.kg)*GAV887.sc,0).applyQuaternion(sg.quaternion);sg.position.copy(A.P).sub(A.t);/* la presa: in basso vicino al bordo (si porta), in alto verso il fondo (si alza sopra la testa e si rovescia in avanti, come si fa davvero) */
+        if(_g2219())_mani2219(u,sg,presaY895(c.ku,c.kg),1-sm882((s-GAV887.lascia+0.3)/0.28));
         const gap=Math.abs(md-2*mezza887(presaY895(c.ku,c.kg)));
         if(s<GAV887.giu0){sg.updateMatrixWorld(true);for(const hh of [A.h0.l,A.h0.r]){A.D.copy(hh);sg.worldToLocal(A.D);const rw=0.13+0.04*Math.min(1,Math.max(0,(A.D.y+0.14)/0.28)),mu=(Math.hypot(A.D.x,A.D.z)-rw)*GAV887.sc;if(Q.muro895==null||mu>Q.muro895)Q.muro895=+mu.toFixed(3);}}/* [giro 895] testimone: quanto il polso sta fuori dalla parete del secchio alla sua quota (m, il palmo e' ~0,045) */if(s<GAV887.giu0){Q.presa=Math.max(Q.presa,+gap.toFixed(3));Q.presaN++;}
         if(s<1.8&&(Q.yBasso==null||sg.position.y<Q.yBasso))Q.yBasso=+sg.position.y.toFixed(3);if(s>=GAV887.su1-0.05&&s<TT.acqua+0.8&&(Q.yAlto==null||sg.position.y>Q.yAlto))Q.yAlto=+sg.position.y.toFixed(3);
@@ -10286,7 +10297,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=_g1718()?_passoClip1718(u.av,u.cur.getClip()):0;u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));if(G)G.v17=u.v17;}/* il passo segue la velocita' vera: niente piedi che scivolano */
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
-        if(S.marc&&S.marc.sf2218)_disfa2218(S.marc);for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
+        if(S.marc&&S.marc.sf2218)_disfa2218(S.marc);if(S.secchio&&S.secchio.ms2219)_disfa2219(S.secchio);for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
         GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
@@ -13761,6 +13772,23 @@ function _telefono1877(u,W){try{const T=THREE,B=u.o1719||(u.o1719=(()=>{const B=
   _presa1019(u.av,'r',0.75);const v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3())),h=H.getWorldPosition(v[0]),a=M.getWorldPosition(v[1]),k=v[4].copy(a);a.sub(h).normalize();const c=I.getWorldPosition(v[2]).sub(P.getWorldPosition(v[3]));c.addScaledVector(a,-c.dot(a)).normalize();const e=v[3].crossVectors(a,c).negate();/* verso il palmo */
   const S=u.tel.parent;k.addScaledVector(a,-0.022).addScaledVector(e,0.028).addScaledVector(c,0.012);const m=W.m||(W.m=new T.Matrix4()),q=W.q1||(W.q1=new T.Quaternion()),pq=W.q2||(W.q2=new T.Quaternion());m.makeBasis(a,c,v[0].crossVectors(a,c));q.setFromRotationMatrix(m);
   S.worldToLocal(k);u.tel.position.copy(k);S.getWorldQuaternion(pq).normalize();u.tel.quaternion.copy(pq.invert().multiply(q));}catch(_e){W.err=String(_e&&_e.message||_e);}}
+/* [giro 2219 · PO-2446] LE MANI STANNO SUL SECCHIO. Il secchio si appoggiava a meta' fra i polsi, ma palmi e dita restavano quelli dell'applauso: da portato la
+   sinistra pendeva storta davanti alla parete senza toccarla, e quando si rovesciava le dita della destra entravano dentro. Ora ogni palmo e' appoggiato alla
+   sua parete (che si inclina col secchio) con le dita distese lungo la parete, e la segue mentre ruota. y = quota della presa sull'asse del secchio, k = peso.
+   Rosso __CPM_NO_G2219. */
+const _g2219=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2219);
+function _disfa2219(u){const W=u.ms2219;if(W&&W.sal){for(const [b,q] of W.sal)b.quaternion.copy(q);W.sal=null;}}
+function _mani2219(u,sg,y,k){const W=u.ms2219||(u.ms2219={});try{const T=THREE,av=u.av;if(!W.B){W.B={};av.traverse(o=>{if(o.isBone)W.B[o.name]=o;});W.L=[];for(const l of ['l','r'])W.B['upperarm_'+l].traverse(o=>{if(o.isBone)W.L.push(o);});}
+  const B=W.B;if(!av.userData.nb1019)av.userData.nb1019=B;W.sal=W.L.map(b=>[b,b.quaternion.clone()]);if(!(k>0.001))return;const V=()=>new T.Vector3();
+  av.updateMatrixWorld(true);sg.updateMatrixWorld(true);const qs=sg.getWorldQuaternion(new T.Quaternion()).normalize(),qi=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),sc=sg.scale.x,raggio=0.13+0.04*(y+0.14)/0.28;
+  for(const l of ['l','r']){const S=B['upperarm_'+l].getWorldPosition(V()),E=B['lowerarm_'+l].getWorldPosition(V()),H=B['hand_'+l].getWorldPosition(V()),lato=sg.worldToLocal(H.clone()).x>0?1:-1;
+    const n=V().set(lato,-0.143,0).normalize().applyQuaternion(qs),asse=V().set(lato*0.143,1,0).normalize().applyQuaternion(qs),P=sg.localToWorld(V().set(lato*raggio,y,0));
+    const a=H.clone().sub(E).normalize();a.addScaledVector(n,-a.dot(n));if(a.lengthSq()<0.04)a.copy(asse);a.normalize().addScaledVector(asse,a.dot(asse)>=0?0.5:-0.5);a.addScaledVector(n,-a.dot(n)).normalize();/* le dita distese sulla parete, dalla parte dove va l'avambraccio */
+    const c=l==='l'?a.clone().cross(n):n.clone().cross(a),palmo=B['middle_01_'+l].getWorldPosition(V()).distanceTo(H)*0.95,t=P.clone().addScaledVector(n,0.026*u.alt/1.8).addScaledVector(a,-palmo);
+    const d=t.clone().sub(S).normalize(),pole=E.clone().sub(S);pole.addScaledVector(d,-pole.dot(d));if(pole.lengthSq()<1e-6)pole.set(0,-1,0);void sc;
+    for(const v of [a,c,pole])v.applyQuaternion(qi);_mano1019(av,l,t,a.toArray(),c.toArray(),pole.toArray(),true);try{_ditaSF5(B,l);}catch(_e){}B['hand_'+l].userData.perno1875=0;}
+  if(k<0.999)for(const [b,q] of W.sal){const f=b.quaternion.clone();b.quaternion.copy(q).normalize().slerp(f,k);}av.updateMatrixWorld(true);
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_MS2219={k,y};}catch(e){W.err=String(e&&e.message||e);try{window.__CPM_MS2219={err:W.err};}catch(_e){}}}
 /* [giro 2218 · PO-2445] IL SELFIE DELLA FESTA SI FA IN PIEDI DIRITTI. La clip rohr-standing-selfie piega il busto e il collo all'indietro, allarga le braccia e
    tiene il telefono sopra il polso. Ora chi scatta sta diritto sulla clip da fermo, il braccio destro porta il telefono davanti e un poco sopra il viso,
    il telefono sta nel palmo con le dita chiuse e lo schermo guarda gli occhi. k = quanto e' alzato il braccio. Rosso __CPM_NO_G2218. */

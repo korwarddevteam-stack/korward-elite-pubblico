@@ -4,7 +4,8 @@
    allocava un vettore e lanciava un'eccezione intercettata dal try. MISURATO sulla 690 col profilo riga per riga, 2 highlight,
    CPU x2: quella riga valeva il 70% del JS (5,4 s su 7,7 s in 29 s), le altre righe con agganci __CPM insieme ~6 ms al secondo.
    Questa sonda gioca la partita VERA (pagina senza ?cpmtest=1, tocchi veri: Continua, Vivi la Settimana, Gioca, Ingresso,
-   Salta ingresso), 10 s di gioco fluido e 2 highlight (6 s di scelta + 8 s dopo il tocco), e giudica due cose:
+   Salta ingresso), modelli 3D ACCESI (giro 2165: INIT del banco li spegne), 10 s di gioco fluido e fino a 2 highlight (almeno 1;
+   6 s di scelta + 8 s dopo il tocco), e giudica due cose:
    A) eccezioni intercettate (Debugger, pausa su tutte) per fotogramma DISEGNATO in 3D: nessun punto del codice ne lancia piu' di una ogni
       10 fotogrammi (SOGLIA_ECC);
    B) profilo per riga: il tempo delle righe che contengono «__CPM_» resta sotto il 15% del JS (SOGLIA_CPM).
@@ -22,6 +23,8 @@ async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: [], save: SAVE });
+  /* [giro 2165] INIT del banco spegne i modelli 3D (window.__CPM_GLB=false, misura della presentazione 2D): il gioco vero li ha accesi */
+  await page.addInitScript(() => { try { delete window.__CPM_GLB; } catch (e) { window.__CPM_GLB = undefined; } });
   await page.addInitScript(() => { try { const v = sessionStorage.getItem('v2s'); if (v) localStorage.setItem('cpm-v3', v); } catch (e) {} });
   if (rosso && ROSSO_GIOCO) await page.addInitScript(() => { window.__CPM_NO_G1957 = 1; });
   else if (rosso) await page.addInitScript(() => { const R = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = cb => R(t => {
@@ -37,16 +40,17 @@ async function braccio(rosso) {
     p.standings = p.standings.map(t => ({ ...t, played: Math.min(t.played, m.matchday - 1) })); p.weekLived = false;
     sessionStorage.setItem('v2s', JSON.stringify(s)); });
   await page.goto(base, { waitUntil: 'load', timeout: 120000 }); await pronta(); await sleep(1500);
-  const vero = await page.evaluate(() => !/cpmtest/.test(location.search) && typeof window.__CPM_CAREER === 'undefined');
+  const vero = await page.evaluate(() => !/cpmtest/.test(location.search) && typeof window.__CPM_CAREER === 'undefined' && window.__CPM_GLB !== false);
   const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   const clic = (re) => page.evaluate((s) => { const re = new RegExp(s); const x = [...document.querySelectorAll('button,[role=button]')].filter(b => b.offsetParent !== null && !b.disabled && re.test((b.textContent || '').trim()))[0]; if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }, re.source);
   const passi = []; const t0 = Date.now(); let inPartita = false;
-  while (Date.now() - t0 < 180000) {
+  while (Date.now() - t0 < +(process.env.CPM_T1949 || 180000)) {
     inPartita = await page.evaluate(() => { const tx = document.body.innerText; return /POSSESSO/i.test(tx) && /\b\d{1,2}'/.test(tx); });
     if (inPartita) break;
-    let c = null; for (const re of [/^🤐|^Ignoro/, /^⚽ Gioca/, /^Continua/, /Gioca la partita/, /Ingresso in campo/, /Salta l'ingresso|Salta ingresso/, /⚡ Vivi la Settimana/, /^(Avanti|Ho capito|Chiudi|Prosegui|Conferma|Inizia|OK|Ok)/]) { c = await clic(re); if (c) break; }
-    if (c) passi.push(c); await sleep(1200);
+    let c = null; for (const re of [/^🤐|^Ignoro|^⏱/, /^×$/, /^⚽ Gioca/, /^Continua/, /Gioca la partita/, /Ingresso in campo/, /Salta l'ingresso|Salta ingresso/, /⚡ Vivi la Settimana/, /^(Avanti|Ho capito|Chiudi|Prosegui|Conferma|Inizia|OK|Ok)/]) { c = await clic(re); if (c) break; }
+    if (c) passi.push(c); if (process.env.CPM_PASSI1949 && c) console.log('  tocco ' + Math.round((Date.now() - t0) / 1000) + ' s ' + c); await sleep(1200);
   }
+  if (!inPartita && process.env.CPM_FOTO1949) { await page.screenshot({ path: process.env.CPM_FOTO1949 }); console.log('  bottoni: ' + (await page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(b => b.offsetParent !== null).map(b => (b.disabled ? '(off)' : '') + (b.textContent || '').trim().slice(0, 25)).join(' | '))).slice(0, 900)); }
   const scripts = {}; cdp.on('Debugger.scriptParsed', e => { scripts[e.scriptId] = e.url; });
   await cdp.send('Debugger.enable'); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 });
   const ecc = {}; let nEcc = 0;
@@ -74,7 +78,7 @@ async function braccio(rosso) {
     jsMs: Math.round(js / 1000), cpmMs: Math.round(cpm / 1000), quotaCpm: +(cpm / Math.max(1, js)).toFixed(3), righe: Object.entries(righe).sort((a, b) => b[1].us - a[1].us).slice(0, 3).map(([k, v]) => k + ' ' + Math.round(v.us / 1000) + ' ms · ' + v.t), errs: errs.slice(0, 2) };
   await ctx.close(); return r;
 }
-const giudica = r => !r.vero ? 'non giudicato: la pagina non e\' il gioco vero' : !r.inPartita ? 'non giudicato: la partita non e\' partita' : r.hl < 2 ? `non giudicato: ${r.hl} highlight su 2` : r.fot < 100 ? `non giudicato: ${r.fot} fotogrammi` : null;
+const giudica = r => !r.vero ? 'non giudicato: la pagina non e\' il gioco vero' : !r.inPartita ? 'non giudicato: la partita non e\' partita' : r.hl < 1 ? `non giudicato: nessun highlight` : r.fot < 100 ? `non giudicato: ${r.fot} fotogrammi` : null;
 const male = r => (r.peggiore && r.peggiore.perFot > SOGLIA_ECC) || r.quotaCpm > SOGLIA_CPM;
 const rosso = process.env.CPM_SOLO_VERDE ? null : await braccio(true); if (rosso) console.log('[rosso]', JSON.stringify(rosso));
 const verde = process.env.CPM_SOLO_ROSSO ? null : await braccio(false); if (verde) console.log('[verde]', JSON.stringify(verde));

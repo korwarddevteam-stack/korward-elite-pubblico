@@ -576,6 +576,18 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2431 | 24/12 | giro 2204: entrando nell'esultanza la camera scavalca dall'alto chi e' fermo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
 | PO-2436 | 24/12 | giro 2209: le gambe di compagni e avversari partono insieme al corpo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
 | PO-2445 | 24/12 | giro 2218: nel selfie della festa l'eroe sta diritto col telefono in mano | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2392 | 24/12 | giro 2165: il controllo del gioco vero gioca coi modelli 3D accesi | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2422 | 24/12 | giro 2195: fluidita in partita e negli highlights | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2423 | 24/12 | giro 2196: il viso neutro delle teste cerca il vertice vicino in una griglia | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2424 | 24/12 | giro 2197: la mappa delle ombre fisse sul telefono si rifa di rado | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2437 | 24/12 | giro 2210: a fine costruzione dell'azione nessun giocatore si ferma di colpo | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2446 | 24/12 | giro 2219: nella festa le mani seguono il secchio mentre ruota | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2475 | 24/12 | giro 2248: Senza fretta: tempo di scelta negli highlights x4 (Accessibilita) | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2460 | 24/12 | giro 2233: offerte e Home: «Prestigio: loro N · voi M» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2461 | 24/12 | giro 2234: striscia Sostieni/Idee piu' bassa e tocco 44 px a 360x640 | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2462 | 24/12 | giro 2235: consiglio tattico «prima del 74'» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2463 | 24/12 | giro 2236: errori d'italiano (mixed zone, «!» nell'annuncio) | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
+| PO-2464 | 24/12 | giro 2237: notizia della settimana aperta con «Popolarita' in salita» | giro (treno 25/12) | FATTO — su main con la 7.999.700 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
