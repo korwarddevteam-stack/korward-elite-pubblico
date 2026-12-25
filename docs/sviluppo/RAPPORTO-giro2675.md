@@ -54,4 +54,14 @@ Antonio 25/12 16:49: «… ed occhio che i tifosi siano quelli giusti».
 Antonio, 25/12: «Occhio sempre alle braccia». Al gol un tifoso su cinque sta a braccetto coi vicini: chi stava accanto alla scala o a un posto vuoto
 stendeva il braccio dritto nel nulla. Ora ogni tifoso sa se ha un vicino a destra e a sinistra (due segni in `iC.z`, nessun triangolo in piu'):
 col vicino il braccio passa dietro la schiena, senza vicino va su. Misura in partita vera: 10.028 tifosi, 17.354 lati col vicino, 0 abbracci a
-nessuno. Guardiano `braccia-vicino-2705`, rosso `__CPM_NO_G2705` (cade). Limite: le sagome piatte dei telefoni lenti non cambiano.
+nessuno. Guardiano `braccia-vicino-2705`, rosso `__CPM_NO_G2705` (cade).
+
+Correzione dopo la prima consegna (2488ac0d): i segni dei vicini finivano anche nella condizione dell'applauso prima del gol, che partiva pure
+nell'anello alto. Ora la condizione legge solo il suo segno (`mod(iC.z,2.0)`), nelle sagome e nei corpi 3D.
+
+# Giro 2706 · PO-2933 — i telefoni lenti hanno gli stessi colori
+
+Le sagome (telefoni lenti, sotto 22 fotogrammi al secondo) di giorno si slavavano: granata diventava rosa. Ora hanno la stessa regola di luce dei
+corpi 3D (giro 2536), la bandierina con la fascia del secondo colore e la sciarpa tesa a righe. Misura: rosa dall'8,27% allo 0,03% del quadro.
+Guardiano `sagome-2706`, rosso `__CPM_NO_G2706` (cade). Limite: nelle sagome le braccia restano quelle dell'atlante.
+Verificate anche le 32 Nazionali: 166 abbinamenti su 992 avevano il primo colore simile, ora nessuno.
