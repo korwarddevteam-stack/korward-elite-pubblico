@@ -72623,12 +72623,15 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         if(_g1908()){const pe=gi.filter((u,i)=>i%2===1);let np=0;for(const u of pe)np+=_pettorina1908(u.av,true);A518.pett1908={corpi:pe.length,maglie:np};const via0=sc.via;sc.via=()=>{if(via0)try{via0();}catch(_e){}for(const u of pe)_pettorina1908(u.av,false);for(const c of _PETT1908.values())c.dispose();_PETT1908.clear();A518.pett1908=null;};}
         sc.cam={orbit:true,c:[0,0,22],r:12.5,y:6.2,w:0.045,a0:0.9,ly:0.4};}
       else if(id==="tiri"){/* tiri in porta: quattro tiratori a ventaglio, a turno; il portiere si tuffa (clip gk-dive, specchiata dal lato del tiro) */
-        const tir=[er,altri[0],altri[1],altri[2]].filter(Boolean),A=[-0.5,-0.17,0.17,0.5];
+        /* [giro 2290 · PO-2517] LA CAMERA STA DIETRO A CHI CALCIA. Sul telefono (quadro stretto) il primo tiratore era l'eroe ed era fuori quadro: si vedeva un compagno fermo e il portiere che si tuffava su un pallone partito da nessuno. Ora la
+           camera sta dietro al tiratore di turno con la porta intera davanti e fra un tiro e l'altro scorre lungo l'arco fino al prossimo; si tira andando e tornando sull'arco (mai il salto dall'ultimo al primo) e l'eroe, secondo da sinistra, calcia
+           per primo. Chi aspetta sta di lato, fuori dalla strada della camera. Rosso __CPM_NO_G2290. */
+        const g90=_g2290()&&altri.length>2,ORD90=[1,2,3,2,1,0],tir=g90?[altri[0],er,altri[1],altri[2]]:[er,altri[0],altri[1],altri[2]].filter(Boolean),A=[-0.5,-0.17,0.17,0.5],turno=n=>g90?ORD90[n%6]:n%tir.length;
         if(!S.palle518){S.palle518=A.map(()=>{const b=new T.Mesh(geoPalla,matPalla);scene.add(b);return b;});}
         const spot=A.map(a=>[Math.sin(a)*14,Math.cos(a)*14]);
         tir.forEach((u,i)=>{const [x,z]=spot[i];fermo(u,x-Math.sin(A[i])*0.55,z+Math.cos(A[i])*0.55,verso(x,z,0,0),'idle',{vel:0.5});S.palle518[i].visible=true;S.palle518[i].position.set(x,0.11,z);});
-        altri.slice(3).forEach((u,i)=>fermo(u,-8.2+i*0.95,21.5+(i%2)*0.8,verso(-8.2+i*0.95,21.5,0,2),'idle',{vel:0.45}));
-        fermo(gk,0,0.6,0,'gk-ready');fermo(mi,7.2,12.6,-2.4);fermo(sf,6.6,2.2,_g2286()?-0.92:-1.9);
+        altri.slice(3).forEach((u,i)=>{const x=g90?-9.2-(i%3)*1.05:-8.2+i*0.95,z=g90?7.6+(i/3|0)*1.5+(i%2)*0.35:21.5+(i%2)*0.8;fermo(u,x,z,verso(x,g90?z:21.5,0,2),'idle',{vel:0.45});});
+        fermo(gk,0,0.6,0,'gk-ready');if(g90)fermo(mi,8.9,9.8,verso(8.9,9.8,0,4));else fermo(mi,7.2,12.6,-2.4);fermo(sf,6.6,2.2,_g2286()?-0.92:-1.9);
         /* [giro 2286 · PO-2513] IL PALLONE NON RICOMPARE SUL PUNTO. Prima, al tiro dopo, il pallone calciato saltava dalla porta (o da dove rotolava, senza fermarsi mai) al dischetto. Ora si ferma da solo, resta a terra, e il
            preparatore accanto alla porta passa a chi ha appena calciato un pallone di quelli che ha ai piedi: rotola, rallenta e si ferma sul punto. Un pallone rientra nel mucchio solo dopo quattro tiri. Rosso __CPM_NO_G2286. */
         const g86=_g2286(),M86=[[7.25,2.45],[7.5,2.75],[7.2,2.85],[7.55,2.4]],F86=[6.32,2.66],P86={su:[0,1,2,3],mu:[4,5,6,7],terra:[],giu:null,pass:-1,n:-1},QR86=new T.Quaternion(),AX86=new T.Vector3();
@@ -72652,16 +72655,17 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
             const m=Math.min(1,G26.t/0.45),u=m*m*(3-2*m),fi=Math.max(0,Math.min(1,(0.75-resta)/0.6)),w=fi*fi*(3-2*fi);gk.av.rotation.y=G26.ry*u*(1-w);if(gk.passo26)gk.passo26.timeScale=Math.max(0.3,G26.v/gk.v17);if(resta<0.12&&!G26.fine){G26.fine=true;gk._c518=null;cl518(gk,'gk-ready',{sfuma:0.35});}if(resta<0.01&&G26.t>1)G26.fase=2,G26.t=0;}
           else if(G26.fase===2){G26.t+=dt;G26.x=0;G26.z=0.6;if(G26.t>0.5){G26.fase=3;}}
           if(G26.fase===1||G26.fase===2)ancora26();};sc.dopo=dopo26;
-        sc.upd=(dt)=>{const t=el-sc.t0,n=Math.floor(t/CT),ts=t-n*CT,k=n%tir.length,u=tir[k],i86=g86&&P86.n===n?P86.cal:P86.su[k],b=S.palle518[g86?i86:k],[sx,sz]=spot[k];passa86(ts,n,k,dt);
+        sc.upd=(dt)=>{const t=el-sc.t0,n=Math.floor(t/CT),ts=t-n*CT,k=turno(n),u=tir[k],i86=g86&&P86.n===n?P86.cal:P86.su[k],b=S.palle518[g86?i86:k],[sx,sz]=spot[k];passa86(ts,n,k,dt);
           const lato=R(7000+n)<0.5?-1:1,tx=lato*(1.1+R(7100+n)*2.2),ty=0.3+R(7200+n)*1.6,para=R(7300+n)>=0.55,tz=para?0.55:-0.9;
-          if(n!==ult){if(ult>=0){const kp=ult%tir.length;if(!g86)S.palle518[kp].position.set(spot[kp][0],0.11,spot[kp][1]);if(tir[kp]){tir[kp]._c518=null;cl518(tir[kp],'idle',{sfuma:0.3});}}
+          if(n!==ult){if(ult>=0){const kp=turno(ult);if(!g86)S.palle518[kp].position.set(spot[kp][0],0.11,spot[kp][1]);if(tir[kp]){tir[kp]._c518=null;cl518(tir[kp],'idle',{sfuma:0.3});}}
             ult=n;if(g86){P86.cal=P86.su[k];}u._c518=null;cl518(u,'penalty',{una:true,sfuma:0.12});if(gk){gk.tuffo=null;gk.av.scale.x=Math.abs(gk.av.scale.x);if(!g26||G26.fase!==3)gk._c518=null;/* [giro 2226] se e' gia' in guardia al centro resta com'e' */if(g26&&G26.fase&&G26.fase!==3){gk.av.position.x=0;gk.av.position.z=0.6;gk.av.rotation.y=0;}cl518(gk,'gk-ready',{sfuma:0.2});gk.om.visible=true;Object.assign(G26,{fase:0,fine:false});}}
           if(g26&&ts>=1.45&&u._c518==='penalty')cl518(u,'idle',{sfuma:0.45,vel:0.5});
           if(ts>=TC){const q=Math.min(1,(ts-TC)/VOLO);b.position.set(sx+(tx-sx)*q,0.11+(ty-0.11)*q+Math.sin(q*Math.PI)*0.7,sz+(tz-sz)*q);b.rotation.x-=dt*18;
             if(q>=1){const d=ts-TC-VOLO,_e86=0.55*(1-Math.exp(-d/0.55));if(g86){const X=para?tx+lato*_e86*2.2:tx*0.96,Z=para?tz+_e86*2.4:Math.max(-1.25,tz-_e86*1.2),y0=para?ty+d*1.5-d*d*5:ty-d*d*5;b.rotation.x+=dt*18*(1-Math.exp(-d/0.55));b.position.set(X,Math.max(0.11,y0),Z);}else if(!para)b.position.set(tx*0.96,Math.max(0.11,ty-d*d*5),Math.max(-1.25,tz-d*1.2));else b.position.set(tx+lato*d*2.2,Math.max(0.11,ty+d*1.5-d*d*5),tz+d*2.4);}}
           if(gk){const part=para?TC-0.26:TC+0.02;if(ts>=part&&!gk.tuffo&&ts<3.2){gk.tuffo=suona(gk,'gk-dive',{una:true,sfuma:g26?0.2:0.1,vel:1.9});gk._c518='gk-dive';if(tx<0)gk.av.scale.x=-Math.abs(gk.av.scale.x);gk.om.visible=false;}
             if(!g26&&gk.tuffo&&gk.tuffo.time>=2.0)gk.tuffo.paused=true;}};
-        sc.cam={pos:[4.6,3.0,24.5],look:[0,1.0,4]};}
+        sc.cam=g90?{segue:(p,g)=>{const t=Math.max(0,el-sc.t0),n=Math.floor(t/CT),q=Math.max(0,Math.min(1,(t-n*CT-3.5)/2.5)),w=q*q*q*(q*(q*6-15)+10),a=A[turno(n)]+(A[turno(n+1)]-A[turno(n)])*w+0.06+Math.sin(el*0.21)*0.008;
+          p.set(Math.sin(a)*26.5,2.7+Math.sin(el*0.17)*0.1,Math.cos(a)*26.5);g.set(Math.sin(a)*3,1.15,Math.cos(a)*3);}}:{pos:[4.6,3.0,24.5],look:[0,1.0,4]};}
       else if(id==="stretching"){/* stretching in cerchio, il preparatore al centro detta i tempi */
         const gr=[gk].concat(tutti).filter(Boolean),cx=0,cz=21,r=3.7;
         const g971=_g971()&&typeof _stretch971==='function',base971=g971&&clipDi('rohr-clapping-and-agree')?'rohr-clapping-and-agree':'idle';
@@ -72714,7 +72718,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         sc.upd=(dt)=>{if(g7)return;att.forEach((u,i)=>{u._s+=dt*0.9;const P=18,s=u._s%P,z=s<9?13.5+s*1.4:13.5+(P-s)*1.4,x=-19.0+(i%3)*0.9;metti(u,x,0,z,rot518(u,s<9?0:Math.PI,dt));});};
         sc.cam={pos:[-13.2,2.4,27.6],look:[-23.8,1.3,18.8]};}
       sc.snap=true;cam.fov=36;cam.updateProjectionMatrix();};
-    const cam518=(dt)=>{const C=S.sc.cam;
+    const cam518=(dt)=>{const C=S.sc.cam;if(C.segue){C.segue(v518,g518);S.sc.snap=true;}/* [giro 2290] la strada e' gia' liscia: niente inseguimento in ritardo */else
       if(C.orbit){const a=C.a0+el*C.w;v518.set(C.c[0]+Math.sin(a)*C.r,C.y,C.c[2]+Math.cos(a)*C.r);g518.set(C.c[0],C.ly||0.9,C.c[2]);}
       else{g518.set(C.look[0],C.look[1],C.look[2]);d518.set(C.pos[0]-C.look[0],0,C.pos[2]-C.look[2]);const a=Math.sin(el*0.21)*0.1;d518.applyAxisAngle(new T.Vector3(0,1,0),a);v518.set(C.look[0]+d518.x,C.pos[1]+Math.sin(el*0.17)*0.15,C.look[2]+d518.z);}
       if(S.sc.snap){cam.position.copy(v518);S.guarda.copy(g518);S.sc.snap=false;}else{cam.position.lerp(v518,Math.min(1,dt*1.2));S.guarda.lerp(g518,Math.min(1,dt*1.5));}
@@ -73313,6 +73317,7 @@ function _respira2224(av,o){if(!av||!_g2224()||typeof THREE==='undefined')return
    punta passa sotto la caviglia e questa regola, che raddrizza il piede nella direzione in cui guarda la punta, lo girava dall'altra parte. Da fermo il piede scende di 53-57 gradi: fra 59 e 72 la
    correzione si spegne, un piede quasi verticale e' in spinta e resta alla clip. Rosso __CPM_NO_G2225. */
 const _g2287=()=>typeof window==='undefined'||!window.__CPM_NO_G2287;
+const _g2290=()=>typeof window==='undefined'||!window.__CPM_NO_G2290;
 const _g2286=()=>typeof window==='undefined'||!window.__CPM_NO_G2286;
 const _g2226=()=>typeof window==='undefined'||!window.__CPM_NO_G2226;
 const _g2225=()=>typeof window==='undefined'||!window.__CPM_NO_G2225;

@@ -576,3 +576,8 @@ Guardiano `npm run ingresso-fluido-2283` (verde e tre rossi).
 
 Guardiano aggiornato: `npm run panchina-2015` (verde e rosso). Il busto si misura dal bacino al collo.
 Foto: `panchina-2289-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+## Giro 2290 / PO-2517: ritiro, tiri, si vede chi calcia (25/12)
+- **2290** (src/16 modo «tiri», `cam518` con `segue`, rosso `__CPM_NO_G2290`). Partito dalla pausa del portiere fra un tiro e l'altro: misurata e guardata al telefono, e' gia' a posto dal 2226. Il difetto era un altro: nel quadro stretto del telefono tre tiri su quattro partivano da fuori quadro (l'eroe, primo tiratore, a 4 mezzi quadri di distanza). Ora la camera sta dietro al tiratore con la porta intera davanti e scorre lungo l'arco fino al prossimo; l'ordine va e torna sull'arco, l'eroe calcia per primo e due volte ogni sei tiri; mister e compagni in attesa stanno di lato.
+- Guardiano `npm run tiratore-quadro-2290` (verde e rosso): tiratore e pali nel quadro a ogni tiro, nessuno davanti, camera senza strappi (passo massimo 0,23 m, cambio 0,009 m).
+- Foto: `tiri-camera-2290-prima-dopo.jpg` (la prima a sinistra e' il prima).
