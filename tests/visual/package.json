@@ -243,6 +243,7 @@
     "compagni-2373": "node compagni-2373.mjs",
     "esultanze-2374": "node esultanze-2374.mjs",
     "cielo-2044": "node cielo-2044.mjs --giudica && CPM_FLAG=__CPM_NO_G2044 node cielo-2044.mjs --rosso",
+    "scene-2603": "node scene-2603.mjs && node scene-2603.mjs --rosso",
     "polsi-2375": "node polsi-2375.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",

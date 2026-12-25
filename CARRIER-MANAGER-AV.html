@@ -77196,12 +77196,20 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       for(const z of [-0.45,0.45]){const b=add(new T.Mesh(new T.PlaneGeometry(160,0.08),mGs));b.rotation.x=-Math.PI/2;b.position.set(40,0.021,z);}
       const stop=add(new T.Mesh(new T.PlaneGeometry(0.5,9),mG));stop.rotation.x=-Math.PI/2;stop.position.set(-12.6,0.022,0);/* la barra d'arresto sotto il muso */
       for(const z of [-26]){const bordo=add(new T.Mesh(new T.PlaneGeometry(220,0.25),mG));bordo.rotation.x=-Math.PI/2;bordo.position.set(20,0.02,z*0.6);}
-      const mBlu=new T.MeshBasicMaterial({color:_g2054()?0xb4ceff:0x3b6bff}),gBlu=new T.SphereGeometry(0.16,8,6);
+      const mBlu=new T.MeshBasicMaterial({color:_g2054()?0xb4ceff:0x3b6bff}),gBlu=new T.SphereGeometry(0.16,8,6);let _cupola2603=null;
       const aloneB=tela(64,64,g=>{const rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(90,140,255,0.9)");rg.addColorStop(1,"rgba(60,110,255,0)");g.fillStyle=rg;g.fillRect(0,0,64,64);});
       const mAB=new T.SpriteMaterial({map:aloneB,blending:T.AdditiveBlending,depthWrite:false,transparent:true});
       const mRif=new T.MeshBasicMaterial({map:aloneB,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0.55});
-      for(let x=-60;x<=140;x+=9)for(const z of [-15.6,15.6]){const l=add(new T.Mesh(gBlu,mBlu));l.position.set(x,0.25,z);const a=new T.Sprite(mAB);a.scale.set(1.3,1.3,1);a.position.set(x,0.3,z);scene.add(a);G.luciBlu++;
+      /* [giro 2603 · PO-2830, Antonio 25/12 «Cura tutte le scene 3d»] le luci di bordo del raccordo erano palline azzurre sospese a 25 cm dal cemento,
+         e la prima fila sta a 3 u dalla camera: a 384×758 sembravano bolle che galleggiano. Ora ogni luce e' come quelle vere: base gialla
+         a terra, stelo scuro e una cupoletta azzurra in cima, alone piu' piccolo. Steli e basi in due InstancedMesh (2 chiamate per 46 luci).
+         Rosso __CPM_NO_G2603. */
+      const _g2603=!(typeof window!=='undefined'&&window.__CPM_NO_G2603);const _pos2603=[];
+      for(let x=-60;x<=140;x+=9)for(const z of [-15.6,15.6]){const l=add(new T.Mesh(_g2603?_cupola2603||(_cupola2603=new T.SphereGeometry(0.11,10,6,0,Math.PI*2,0,Math.PI*0.62)):gBlu,mBlu));l.position.set(x,_g2603?0.36:0.25,z);if(_g2603)_pos2603.push([x,z]);const a=new T.Sprite(mAB);a.scale.set(_g2603?0.75:1.3,_g2603?0.75:1.3,1);a.position.set(x,_g2603?0.4:0.3,z);scene.add(a);G.luciBlu++;
         const rf=new T.Mesh(new T.PlaneGeometry(0.9,3.2),mRif);rf.rotation.x=-Math.PI/2;rf.position.set(x,0.03,z+1.5);if(!_g1900())scene.add(rf);/* [giro 1900] andavano tutti dalla stessa parte: ora il riflesso lo fa il velo, verso chi guarda */}/* il riflesso allungato sul bagnato */
+      if(_pos2603.length){const gS=new T.CylinderGeometry(0.028,0.034,0.34,6);gS.translate(0,0.17,0);const gB=new T.CylinderGeometry(0.09,0.11,0.05,10);gB.translate(0,0.025,0);
+        const iS=new T.InstancedMesh(gS,new T.MeshStandardMaterial({color:0x2a2e33,roughness:0.6,metalness:0.4}),_pos2603.length),iB=new T.InstancedMesh(gB,new T.MeshStandardMaterial({color:0xd9b21f,roughness:0.7}),_pos2603.length);
+        const mm=new T.Matrix4();_pos2603.forEach(([x,z],i)=>{mm.makeTranslation(x,0,z);iS.setMatrixAt(i,mm);iB.setMatrixAt(i,mm);});add(iS);add(iB);G.steli2603=_pos2603.length;}/* [giro 2603] stelo e base delle luci di bordo */
       /* la pista lontana: due file di luci bianche e la soglia verde */
       const mW=new T.MeshBasicMaterial({color:0xfff7e0}),gW=new T.SphereGeometry(0.22,6,4);
       for(let x=-200;x<=200;x+=12)for(const z of [-95,-131]){const l=add(new T.Mesh(gW,mW));l.position.set(x,0.3,z);}
@@ -78918,7 +78926,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
            anche sulle scatole di scarpe del set. Rosso __CPM_NO_G1972 = anello e barra col nome, come prima */
         if(_g1972())disegnaMarchio1926(g,mc,512,192,1000,false,'#f3f3f1');else{g.strokeStyle=homeHex;g.lineWidth=26;g.beginPath();g.arc(170,192,92,0,Math.PI*2);g.stroke();g.fillStyle=homeHex;g.fillRect(118,180,104,24);
         g.fillStyle="#15181f";g.font="900 150px 'Barlow Condensed',Arial,sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(mc.toUpperCase(),300,200,700);}
-        const m=new T.Mesh(new T.PlaneGeometry(4.2,1.575),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));m.position.set(0,2.55,-4.3);m.userData.marchio863=mc;scene.add(m);}
+        const m=new T.Mesh(new T.PlaneGeometry(4.2,1.575),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));m.position.set(0,2.55,-4.3);m.userData.marchio863=mc;scene.add(m);stato._logo2603=m;}
       /* due softbox sui cavalletti, la telecamera sul treppiede con la luce rossa, l'asta del microfono */
       [[-2.6,1.2],[2.6,-1.2]].forEach(([x,r])=>{const g=new T.Group();g.position.set(x,0,0.8);g.rotation.y=r*0.6;scene.add(g);
         const asta=new T.Mesh(new T.CylinderGeometry(0.025,0.025,2.1,8),new T.MeshStandardMaterial({color:0x22252c,roughness:0.6}));asta.position.y=1.05;g.add(asta);
@@ -79073,6 +79081,12 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}/* [PO-1234] solo banco: primo piano di un bambino per la foto */
+      /* [giro 2603 · PO-2831, Antonio 25/12 «Cura tutte le scene 3d»] il marchio sul fondale dello spot e' largo 4,2 u: nel quadro verticale del
+         telefono (384×758) usciva dal bordo destro («ALTREV…»). Ora sta nel quadro: centrato dove guarda la camera e, se serve, rimpicciolito
+         fino al 92% della larghezza visibile. Rosso __CPM_NO_G2603. Testimone stato.logo2603 = [scala, x, mezza larghezza in NDC]. */
+      if(stato._logo2603&&!(typeof window!=='undefined'&&window.__CPM_NO_G2603)){const L=stato._logo2603,v0=stato._v2603||(stato._v2603=new T.Vector3());cam.updateMatrixWorld(true);
+        v0.set(0,2.55,-4.3).project(cam);const a0=v0.x;v0.set(1,2.55,-4.3).project(cam);const b=v0.x-a0;
+        if(Math.abs(b)>1e-4){const x0=-a0/b,sc=Math.min(1,0.92/(Math.abs(b)*2.1));L.position.x=x0;L.scale.set(sc,sc,1);stato.logo2603=[+sc.toFixed(3),+x0.toFixed(2),+(Math.abs(b)*2.1*sc).toFixed(3)];}}
       if(stato.vivi1903&&stato.vivi1903.g2053)stato.vivi1903.vedi(cam);_antiZ1241(scene,'impegno',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       if(eroe&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&(tipo==='ospedale'||tipo==='beneficenza')){try{const m=_mis1881(eroe.av,stato.saluto1881);m.t=(now-stato.t0)/1000;if(eroe.v1881)m.e=[eroe.v1881.err,eroe.v1881.of];(stato.mis1881=stato.mis1881||[]).push(m);if(stato.mis1881.length>900)stato.mis1881.shift();}catch(_e){}}
       try{if(typeof misuraCorpi212==='function')misuraCorpi212('impegno',scene,cam);}catch(_e){}
