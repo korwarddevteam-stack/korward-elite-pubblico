@@ -63193,10 +63193,17 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        ~2,5 s di un solo stato; runner del treno 46856538154: partita finita prima degli stati di riscaldamento e sostituzione, tasti-498 «non giudicato»).
        Una sonda che giudica la GEOMETRIA di quegli stati fissa il minuto con questo, invece di sperare che la macchina sia lenta. */
     const _max513=(_CPM_TEST&&typeof window!=='undefined'&&typeof window.__CPM_LOTTO513==='number')?window.__CPM_LOTTO513:66;
+    /* [giro 2300 · PO-2527] NEI SOLI HIGHLIGHT IL PALLONE RINVIATO DAL 2200 ENTRA NEL RIFERIMENTO DOPO OGNI BATTITO, NON DOPO IL LOTTO.
+       Il thread dei guardiani (giro 1325) ha misurato battito-264 rosso dal 2200: partita intera e soli highlight divergevano gia' al 3'
+       (prima «recita» con arco tackle invece di pass). Il lotto fa piu' battiti in un solo compito: il microtask del 2200 aggiornava
+       ballPosRef solo alla fine del lotto, mentre col disegno di React lo aggiornava l'effetto alla fine di ogni flushSync. Ora lo
+       aggiorna il lotto subito dopo ogni flushSync, cioe' dopo gli effetti come faceva React. La partita intera non cambia: li' il
+       microtask cade gia' dopo il battito (misurato, sequenza a 2x identica a prima del 2199, 68 righe su 68); provato a chiudere anche
+       li' dentro il flushSync e la partita cambiava al 31' (troppo presto rispetto agli effetti). Rosso __CPM_NO_G2300. Guardiano battito-264. */
     const _lotto166=()=>{const _t0=performance.now();let _n=0;
       if(golFino173Ref.current){if(_t0<golFino173Ref.current)return;golFino173Ref.current=0;setGolAvv173(null);}/* [giro 173] l'avviso sul gol: si aspetta, poi si riparte */
       if(_g253&&benchStart&&onBenchRef.current&&!subbedOffRef.current&&(clockRef.current|0)>=(((_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_BENCH_MIN)||benchMinRef226.current)|0))return;/* [giro 253] al minuto d'ingresso la cronaca veloce aspetta la sostituzione */
-      while(_vivo166&&phaseRef.current==="playing"&&_n<_max513&&(performance.now()-_t0)<12&&!(_g253&&benchStart&&onBenchRef.current&&!subbedOffRef.current&&(clockRef.current|0)>=(((_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_BENCH_MIN)||benchMinRef226.current)|0))){ReactDOM.flushSync(_batt166);_n++;
+      while(_vivo166&&phaseRef.current==="playing"&&_n<_max513&&(performance.now()-_t0)<12&&!(_g253&&benchStart&&onBenchRef.current&&!subbedOffRef.current&&(clockRef.current|0)>=(((_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_BENCH_MIN)||benchMinRef226.current)|0))){ReactDOM.flushSync(_batt166);_n++;if(!(typeof window!=='undefined'&&window.__CPM_NO_G2300)&&_d2199.bpN!=null){ballPosRef.current=_d2199.bpN;_d2199.bpN=null;}/* [giro 2300] vedi sotto */
         if(golPend173Ref.current){const _g=golPend173Ref.current;golPend173Ref.current=null;
           if(_sh173&&phaseRef.current==="playing"){golFino173Ref.current=performance.now()+2000;setGolAvv173(_g);
             if(_CPM_TEST&&typeof window!=='undefined'){try{(window.__CPM_GOL173=window.__CPM_GOL173||[]).push({..._g,t:Math.round(performance.now())});}catch(_e){}}
