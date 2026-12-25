@@ -4292,15 +4292,15 @@ function _disco502(n,riga,pelle,poi){const S=TESTE470,k=n+'';let chiamato=false;
         S.rit[k]=R;_lru496(n,R);_DB502.trovati++;_DB502.msLettura.push(Math.round(_ora502()-t0));try{const w=db.transaction('teste','readwrite');w.objectStore('teste').put(Object.assign({},v,{t:Date.now()}));}catch(_e){}
         _testim502();via();})().catch(e=>{try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}via();});};}catch(_e){via();}});}
 /* scrittura: dopo la cottura, a filo principale libero (la codifica PNG e la compressione non stanno sul filo principale) */
-function _salva502(R,pelle){try{if(!R||!R.tex||!R.mod||R.disco502||!_disco502ok()||!R.riga)return;const S=TESTE470,M=R.mod,n=R.n;let lv=0;const L3=['lod0','lod1','lod2'];
-  const tutti=()=>{if(++lv<3)return;try{if(!M.pos502||!L3.every(l=>M.pos502[l]))return;const ch=_chiave502(n,S.dati.t[n+''],pelle);const cv=R.tex.image;if(!cv||!cv.toBlob)return;
-    cv.toBlob(png=>{(async()=>{if(!png)return;const NN=S.S*S.S,parti=[R.cotta.cov8];if(R.cotta.den8)parti.push(R.cotta.den8);const pos={},mosso={};for(const l of L3){parti.push(M.pos502[l].pos);pos[l]=M.pos502[l].pos.length;mosso[l]=M.pos502[l].mosso;}
+function _salva502(R,pelle,poi2356){const _fine2356=ok=>{if(poi2356){const f=poi2356;poi2356=null;try{f(ok);}catch(_e){}}};/* [giro 2356] chi chiede la scrittura sa quando e' sul disco (ok) o quando non ci andra' (false) */try{if(!R||!R.tex||!R.mod||R.disco502||!_disco502ok()||!R.riga){_fine2356(false);return;}const S=TESTE470,M=R.mod,n=R.n;let lv=0;const L3=['lod0','lod1','lod2'];
+  const tutti=()=>{if(++lv<3)return;try{if(!M.pos502||!L3.every(l=>M.pos502[l])){_fine2356(false);return;}const ch=_chiave502(n,S.dati.t[n+''],pelle);const cv=R.tex.image;if(!cv||!cv.toBlob){_fine2356(false);return;}
+    cv.toBlob(png=>{(async()=>{if(!png){_fine2356(false);return;}const NN=S.S*S.S,parti=[R.cotta.cov8];if(R.cotta.den8)parti.push(R.cotta.den8);const pos={},mosso={};for(const l of L3){parti.push(M.pos502[l].pos);pos[l]=M.pos502[l].pos.length;mosso[l]=M.pos502[l].mosso;}
       const bin=await _zip502(parti);const meta={pe:R.pe,ca:R.ca,lim:!!R.lim,lato:R.cotta.lato,bc:R.cotta.bc,bMento:R.cotta.bMento,cls:M.cls,clsCat:M.clsCat,V:M.V,tm:M.tm,passo:M.passo,k496:M.k496==null?null:M.k496,tLati:M.tLati==null?null:M.tLati,t624:M.t624!==undefined?M.t624:(M.R&&M.R.t624!==undefined?M.R.t624:null),den:!!R.cotta.den8,pos,mosso};
-      _apri502(db=>{if(!db)return;try{const tx=db.transaction('teste','readwrite'),st=tx.objectStore('teste');st.put({k:ch,n,t:Date.now(),png,bin,meta});_DB502.scritti++;_DB502.byte+=png.size+bin.size;
+      _apri502(db=>{if(!db){_fine2356(false);return;}try{const tx=db.transaction('teste','readwrite'),st=tx.objectStore('teste');st.put({k:ch,n,t:Date.now(),png,bin,meta});tx.onerror=tx.onabort=()=>_fine2356(false);_DB502.scritti++;_DB502.byte+=png.size+bin.size;
         const cr=st.count();cr.onsuccess=()=>{let via=cr.result-_DB502.CAP;if(via<=0)return;const cu=st.index('t').openCursor();cu.onsuccess=()=>{const c=cu.result;if(!c||via<=0)return;c.delete();via--;c.continue();};};
-        tx.oncomplete=()=>_testim502();}catch(_e){}});})().catch(e=>{try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}});},'image/png');}catch(e){try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}}};
+        tx.oncomplete=()=>{_testim502();_fine2356(true);};}catch(_e){_fine2356(false);}});})().catch(e=>{try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}_fine2356(false);});},'image/png');}catch(e){try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}_fine2356(false);}};
   /* un livello per compito: tutti e tre insieme facevano un compito da ~80 ms nelle schermate d'attesa */
-  const uno=i=>{if(i>=3)return;_geo470(L3[i],g=>{try{_pos502(g,M);}catch(_e){}tutti();_dopo496(()=>uno(i+1));});};uno(0);}catch(e){try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}}}
+  const uno=i=>{if(i>=3)return;_geo470(L3[i],g=>{try{_pos502(g,M);}catch(_e){}tutti();_dopo496(()=>uno(i+1));});};uno(0);}catch(e){try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}_fine2356(false);}}
 function _testim502(){try{if(typeof window==='undefined')return;const D=_DB502;window.__CPM_DISCO502S={letti:D.letti,trovati:D.trovati,scritti:D.scritti,kb:Math.round(D.byte/1024),msLettura:D.msLettura.slice(-30)};}catch(_e){}}
 /* ---- pre-cottura ---- */
 /* [giro 502] IL CORPO NON ASPETTA LA FILA. Misurato col telefono simulato (CPU x4): all'ingresso in campo le 7 teste gia' cotte non si
@@ -4314,7 +4314,23 @@ function _subito502(wav,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE4
   if(_PRE502.stato[k]==='coda'){(_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{const av=wav.deref();if(av&&av.userData.testa470===U)_dopo496(()=>lavoro(()=>{}));});return true;}
   return false;}catch(_e){return false;}}
 
-const _PRE502={attese:{},stato:{},chiesti:0,pronti:0,disco:0,memoria:0,cotti:0,t0:0,tFine:0};
+/* [giro 2356 · PO-2583] LE TESTE DELLA PROSSIMA PARTITA SI CUOCIONO GIA' NELLA HOME. Misurato (banco, sito, CPU x2, percorso vero):
+   una testa costa ~3 s di processore; delle 25 chieste dalla partita (22 + eroe + staff) dopo 145 s ne erano pronte 5, e il resto cuoceva
+   sotto il velo d'ingresso e durante il gioco. Ora la carriera (src/18), ferma sulla Home con una partita in calendario e l'ultima giocata
+   dal vivo, chiede le stesse figurine (nomiPartita2356, src/15) con {casa:true}: SOLO col disco (giro 502), in fila dietro a ogni altra testa,
+   e la testa cotta va sul disco e LASCIA la memoria (_lascia2356): in partita si legge dal disco. Se la partita chiede una testa ancora della
+   Home, la testa resta (promossa). «Simula» ferma la fila (fermaTeste2356): le teste non cominciate si tolgono. Rosso __CPM_NO_G2356. */
+function _g2356(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2356);}
+const _W2356={gia:0,chieste:0,promosse:0,annullate:0,lasciate:0,tenute:0,fermate:0};
+function _t2356(){try{if(typeof window!=='undefined')window.__CPM_T2356=Object.assign({},_W2356,{gen:_PRE502.gen2356,rit:Object.keys(TESTE470.rit||{}).filter(k=>TESTE470.rit[k]&&TESTE470.rit[k].tex).length});}catch(_e){}}
+function _lascia2356(k,R,ok){try{const P=_PRE502,S=TESTE470;if(!P.casa2356[k]){_W2356.tenute++;_t2356();return;}delete P.casa2356[k];
+  if(!ok){_W2356.tenute++;_t2356();return;}/* non e' sul disco: resta in memoria, la partita la trova li' */
+  if(S.rit[k]===R){delete S.rit[k];const i=_LRU496.indexOf(k);if(i>=0)_LRU496.splice(i,1);}try{if(R.tex)R.tex.dispose();}catch(_e){}R.tex=null;R.cotta=null;R.mod=null;
+  delete P.stato[k];P.chiesti--;P.pronti--;P.cotti--;_W2356.lasciate++;_t2356();}catch(_e){}}
+function _su2356(n,riga,pelle,poi){/* la testa e' gia' sul disco? solo la chiave, senza leggerla */try{if(!_disco502ok()){poi(false);return;}const ch=_chiave502(n,riga,pelle);
+  _apri502(db=>{if(!db){poi(false);return;}try{const rq=db.transaction('teste','readonly').objectStore('teste').getKey(ch);rq.onsuccess=()=>poi(rq.result!==undefined);rq.onerror=()=>poi(false);}catch(_e){poi(false);}});}catch(_e){poi(false);}}
+function fermaTeste2356(){try{const P=_PRE502;P.gen2356++;_W2356.fermate++;_t2356();}catch(_e){}}
+const _PRE502={casa2356:{},gen2356:1,attese:{},stato:{},chiesti:0,pronti:0,disco:0,memoria:0,cotti:0,t0:0,tFine:0};
 function _corpiCg502(){try{if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test((window.location&&window.location.search)||''))return false;}catch(_e){}
   return typeof _hyperQ23==='function'&&_hyperQ23()==='cgtrader-highlight-optimized';}catch(_e){return false;}}
 /* [giro 553 · PO-699 «anche il mister ha la sua figurina!»] LO STAFF DELLA PANCHINA DALLA FIGURINA «MISTER». casa = nome del mister della
@@ -4338,15 +4354,20 @@ function figurinaPadre860(pd){try{if(!pd||!pd.nome||(typeof window!=='undefined'
   const fg=aspettoFigurina225(ch,tipo);if(!fg)return null;const sl=(typeof _slugVolto==='function')?_slugVolto(pd.nome):String(pd.nome);
   const ap=Object.assign({},appearanceFromSeed(hashStr('padre860/'+sl)),fg.hair?{hair:fg.hair}:null,{_fig240:fg});
   return {nome:pd.nome,chiave:ch,tipo,fg,ap,h:+(1.74+(hashStr('statura860/'+sl)%13)/100).toFixed(2)};}catch(_e){return null;}}
-function preparaTeste502(nomi){try{if(!_v502()||typeof window==='undefined'||window.__CPM_NO_PRE502||!_g470()||typeof THREE==='undefined'||typeof document==='undefined')return null;if(!_corpiCg502()||typeof _g240!=='function'||!_g240())return null;
+function preparaTeste502(nomi,opz2356){try{const casa=!!(opz2356&&opz2356.casa)&&_g2356();if(casa&&!_disco502ok())return null;/* [giro 2356] dalla Home solo col disco: la testa cotta va sul disco e lascia la memoria */if(!_v502()||typeof window==='undefined'||window.__CPM_NO_PRE502||!_g470()||typeof THREE==='undefined'||typeof document==='undefined')return null;if(!_corpiCg502()||typeof _g240!=='function'||!_g240())return null;
   const P=_PRE502,L=[];(nomi||[]).forEach(x=>{if(x&&typeof x==='object'){if(x.n!=null&&x.file&&!L.some(y=>y&&typeof y==='object'&&y.n===x.n))L.push(x);return;}/* [giro 553] una figurina gia' risolta (lo staff della panchina: figurine «mister») */const s=String(x||'').trim();if(s&&L.indexOf(s)<0)L.push(s);});if(!L.length)return P;
   const testim=()=>{try{window.__CPM_PRE502={chiesti:P.chiesti,pronti:P.pronti,disco:P.disco,memoria:P.memoria,cotti:P.cotti,msDaInizio:P.t0?Math.round(_ora502()-P.t0):0,msTutte:P.tFine?Math.round(P.tFine-P.t0):null,avvio:Math.round(P.t0)};}catch(_e){}};
-  const vai=()=>{L.forEach(nome=>{const fg=(nome&&typeof nome==='object')?nome:aspettoFigurina225(nome);if(!fg||!fg.file)return;const k=fg.n+'';if(P.stato[k])return;P.stato[k]='coda';P.chiesti++;if(!P.t0)P.t0=_ora502();P.tFine=0;testim();
+  const vai=()=>{L.forEach(nome=>{const fg=(nome&&typeof nome==='object')?nome:aspettoFigurina225(nome);if(!fg||!fg.file)return;const k=fg.n+'';if(P.stato[k]){if(!casa&&P.casa2356[k]){P.casa2356[k]=0;try{_W2356.promosse++;}catch(_e){}}/* [giro 2356] la partita vuole la testa chiesta dalla Home: resta in memoria e in fila normale */return;}P.stato[k]='coda';P.chiesti++;if(casa){P.casa2356[k]=P.gen2356;_W2356.chieste++;}if(!P.t0)P.t0=_ora502();P.tFine=0;testim();
       const chiudi=(st,fatto)=>{P.stato[k]=st;{const A=P.attese[k];if(A){delete P.attese[k];A.forEach(f=>{try{f();}catch(_e){}});}}/* i corpi che aspettavano questa testa passano davanti */if(st!=='senza'){P.pronti++;if(st==='disco')P.disco++;else if(st==='memoria')P.memoria++;else P.cotti++;}if(P.pronti>=P.chiesti)P.tFine=_ora502();testim();fatto();};
-      _turno496(fatto=>{_prep470(()=>{const S=TESTE470,riga=S.dati&&S.dati.t[k];if(!riga){chiudi('senza',fatto);return;}const R0=S.rit[k];if(R0&&R0.ok&&R0.tex){_lru496(fg.n,R0);chiudi('memoria',fatto);return;}
+      const job=fatto=>{if(P.casa2356[k]){if(P.casa2356[k]!==P.gen2356){delete P.casa2356[k];delete P.stato[k];P.chiesti--;_W2356.annullate++;_t2356();fatto();return;}/* [giro 2356] simulata: la fila della Home si ferma */
+          if(_TURNO496.q.some(j=>!j._c2356)){fatto();_turno496(job);return;}/* la Home cede il passo a ogni altra testa in fila (cerimonie, partita) */}
+        _prep470(()=>{const S=TESTE470,riga=S.dati&&S.dati.t[k];if(!riga){chiudi('senza',fatto);return;}const R0=S.rit[k];if(R0&&R0.ok&&R0.tex){_lru496(fg.n,R0);chiudi('memoria',fatto);return;}
+        if(P.casa2356[k]){_su2356(fg.n,riga,fg.p,c=>{if(c){delete P.casa2356[k];delete P.stato[k];P.chiesti--;_W2356.gia++;_t2356();fatto();return;}/* gia' sul disco: niente da fare (e niente in memoria) */
+          _leggi470(fg.n,fg.file,riga,fg.p,R=>{try{if(!R.mod)R.mod=_modello470(R);_lru496(fg.n,R);if(R.tex){chiudi('memoria',fatto);return;}if(R.cuoce){R.cuoce.push(()=>{});chiudi('cotta',fatto);return;}R.cuoce=[];
+            _cotto496(R.mod,fg.p,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});chiudi('cotta',fatto);_salva502(R,fg.p,P.casa2356[k]?(ok=>_lascia2356(k,R,ok)):undefined);});}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}chiudi('senza',fatto);}});});return;}
         _disco502(fg.n,riga,fg.p,()=>{const R1=S.rit[k];if(R1&&R1.ok&&R1.tex){chiudi(R1.disco502?'disco':'memoria',fatto);return;}
           _leggi470(fg.n,fg.file,riga,fg.p,R=>{try{if(!R.mod)R.mod=_modello470(R);_lru496(fg.n,R);if(R.tex){chiudi('memoria',fatto);return;}if(R.cuoce){R.cuoce.push(()=>{});chiudi('cotta',fatto);return;}R.cuoce=[];
-              _cotto496(R.mod,fg.p,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});chiudi('cotta',fatto);_salva502(R,fg.p);});}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}chiudi('senza',fatto);}});});});});});};
+              _cotto496(R.mod,fg.p,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});chiudi('cotta',fatto);_salva502(R,fg.p,P.casa2356[k]?(ok=>_lascia2356(k,R,ok)):undefined);});}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}chiudi('senza',fatto);}});});});};job._c2356=casa;_turno496(job);});};
   if(typeof VOLTI23!=='undefined'&&VOLTI23.idx)vai();else if(typeof voltiPronti225==='function')voltiPronti225(8000,false).then(vai);return P;}catch(_e){return null;}}
 
 /* [giro 520 · PO-736] DIFESA DELLE TESTE + TESTIMONE SUL DISPOSITIVO (decisione PO 03/12 «Difesa nel codice + testimone»).

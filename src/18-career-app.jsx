@@ -2256,6 +2256,17 @@ const getThisWeekMatchday=()=>{
     setTimeout(()=>notify(`🏕️ Ritiro concluso: ${plan.days} giorni a ${plan.loc.n}. ${verdict.msg}`,TH.primary),250);
   };
   const doOpeningPledge=(tone)=>{setPlayer(p=>({...p,seasonPledge:{season:p.season||1,tone},...ledgerPush(p,{t:"promessa",who:"la piazza",what:`Conferenza d'apertura: tono ${tone}`}),/* [7.26.0 S2] la parola data entra nel registro */popularity:clamp((p.popularity||20)+(tone==="ambizioso"?4:tone==="equilibrato"?1:0),0,100),morale:clamp((p.morale||70)+(tone==="prudente"?3:tone==="equilibrato"?2:0),0,100),log:[`🎙️ Conferenza d'apertura S.${p.season||1}: hai scelto un tono ${tone}`,...(p.log||[])].slice(0,60)}));notify(tone==="ambizioso"?"🎙️ Parole forti in conferenza: la piazza sogna (+popolarità). Ora mantienile.":tone==="prudente"?"🤫 Basso profilo: zero pressione — e spazio per sorprendere tutti.":"🎯 Messaggio equilibrato: obiettivi chiari, piazza con te.",TH.accent);};
+  /* [giro 2356 · PO-2583] ferma sulla Home con la partita della settimana da giocare, la carriera fa cuocere le teste di quella partita
+     (nomiPartita2356, src/15 · preparaTeste502 {casa:true}, src/16: solo col disco, la testa cotta lascia la memoria). Solo se l'ultima
+     partita giocata e' stata giocata dal vivo (chi simula non paga il lavoro), mai da infortunato/squalificato/svincolato, solo club.
+     «Simula» la ferma (fermaTeste2356 in simulateAndAdvance). Rosso __CPM_NO_G2356. */
+  React.useEffect(()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G2356||typeof preparaTeste502!=='function'||typeof nomiPartita2356!=='function')return;
+    if(screen!=="dashboard"||tab!=="dashboard")return;if(player.injured||player.isSuspended||player.contractExpired)return;
+    const md=getThisWeekMatchday();if(!md||md.played||(md.type&&md.type!=="league"&&md.type!=="cup"))return;if(chiamata912(player))return;
+    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));if(!gioc.length||gioc[gioc.length-1].simulated===true)return;
+    const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
+      if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},(+window.__CPM_MS2356)||3000);
+    return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
   const startMatch=(resumeSnap=null)=>{
     if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
     soloHL166Ref.current=(resumeSnap&&resumeSnap.v)?!!resumeSnap.s166:!!soloChiesta166Ref.current;soloChiesta166Ref.current=false;
@@ -5470,6 +5481,7 @@ const getThisWeekMatchday=()=>{
 
   // Simulate current week's match then advance
   const simulateAndAdvance=(_pronto1520)=>{
+    try{if(typeof fermaTeste2356==='function')fermaTeste2356();}catch(_e){}/* [giro 2356] la partita si simula: le teste preparate nella Home non servono */
     if(openingGate())return;/* [7.16.0] W1 vincolante */
     if(_corsa1520Ref.current&&!_pronto1520)return;/* [giro 1520] una Simula a pezzi e' gia' in corsa: il secondo tocco non conta */
     if(!_pronto1520&&typeof preparaSimula1520==='function'&&!player.isSuspended&&!chiamata912(player)){

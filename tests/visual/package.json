@@ -340,6 +340,7 @@
     "gesti-2167": "node gesti-2167.mjs",
     "copie-2168": "node copie-2168.mjs",
     "cottura-2170": "node cottura-2170.mjs",
+    "casa-2356": "node casa-2356.mjs && CPM_ROSSO2356=1 node casa-2356.mjs",
     "mani-2354": "node mani-2354.mjs && CPM_ROSSO2354=1 node mani-2354.mjs",
     "maschera-1551": "node maschera-1551.mjs",
     "gz-1552": "node gz-1552.mjs && ! CPM_ROSSO1552=1 CPM_GZ_NOBUILD=1 node gz-1552.mjs",
