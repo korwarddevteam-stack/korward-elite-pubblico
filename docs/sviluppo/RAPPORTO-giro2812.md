@@ -5,7 +5,7 @@ Richiesta di Antonio (25/12, scheda «Tutte e sette»): due scene della vita del
 ## Cosa vede il giocatore
 - **Il ritorno (2812)**: prima gara in casa col club dopo uno stop di almeno 6 settimane. Il mister ti chiama dalla panchina, tutto lo stadio si alza, saluti. 12 secondi, «Salta» sempre visibile. Se parti dalla panchina il testo lo dice.
 - **L'ultima in casa (2813)**: ultima di campionato in casa della stagione d'addio. Esci dal tunnel col figlio per mano (dai 2 anni; statura secondo l'eta', pelle fra i due genitori, capelli del papa'), striscione «GRAZIE COGNOME», saluto. Senza figli c'e' un bambino del vivaio. 13,5 secondi.
-- Si aprono da «Ingresso in campo», al posto dello spogliatoio (mai tutte e due). Nessun effetto su equilibrio o risultato. Chi sceglie «momenti salienti» o «Salta formazioni e ingresso» non le vede.
+- Si aprono da «Ingresso in campo», al posto dello spogliatoio (mai tutte e due). Nessun effetto su equilibrio o risultato. Giro 2814 / PO-3041: si vedono in OGNI modo di giocare, anche con «Gioca solo i momenti salienti», «Salta l'ingresso» e «Salta formazioni e ingresso»; finita o saltata la scena si va dove il giocatore aveva scelto (dest2812Ref in src/15). Rosso `__CPM_NO_G2814`. Non si vedono se la partita e' simulata.
 
 ## Dove
 - src/16 in fondo: stadio2812, montaRitorno2812, montaAddio2813, regole rientro2812/addio2813. Tabelle della pelle `stadio2812-night|dusk|day` (eroe, addio, compagno, mister).
