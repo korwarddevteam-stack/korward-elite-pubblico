@@ -255,6 +255,7 @@
     "campo2d-2198": "node campo2d-2198.mjs",
     "ridisegni-2199": "node ridisegni-2199.mjs",
     "ridisegni-2200": "node ridisegni-2200.mjs",
+    "antiz-2201": "node antiz-2201.mjs && CPM_ROSSO2201=1 node antiz-2201.mjs",
     "riflessi-1636": "node riflessi-1636.mjs",
     "compila-1637": "node compila-1637.mjs",
     "corpo-1942": "node corpo-1942.mjs",
