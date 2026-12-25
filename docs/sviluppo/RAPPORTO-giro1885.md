@@ -499,3 +499,13 @@ Dopo il 2428 i vicini del pallone vanno al loro posto nell'esito, tutti con la s
 Guardiano `npm run compiti-2432` (semi 4/3 e 3/3): verde chiamata 21/15 e pressing 16/13 fotogrammi; rosso chiamata 0/0 (il pressing resta
 8 fotogrammi nel seme 3 da un altro canale, per questo il rosso giudica la chiamata).
 Gate PASS 00001505, vicini-seguono-2428 verde e rosso.
+
+## Giro 2529 / PO-2756 — due controlli riparati
+
+- `filtrante-intercetto` era rosso anche sulla base senza il giro 2430: l'«arretramento» di 7,4-7,6 u e' la conduzione del raccoglitore
+  del giro 1263 (voluta), come lo era la ripartenza del 7.999.92. Spegnendola in entrambi i bracci (`__CPM_NO_G1263`): verde 0-0,7 u,
+  rosso 2,1 u col taglio al 25% della linea.
+- Il braccio rosso di `intercetto-credibile` era cieco per colpa del mio giro 2430: il testimone leggeva `oppMesh._slideToX` all'armo
+  dell'arco, che ora e' in coda fino al contatto. Il bersaglio in coda resta in `sr.current._w2430` e il testimone lo legge da li'.
+  Rosso: 30 intercetti misurati, mediana 11,7 m/s, 63% sopra 10 (rosso come atteso).
+Gate PASS 00001505, intercetto-credibile verde (mediana 6,5 m/s).
