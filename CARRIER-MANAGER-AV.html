@@ -51434,6 +51434,50 @@ function scegli279(P,opp,context){
   if(pick.pri<60){const top=ord.slice(0,Math.min(3,ord.length));pick=top[seed%top.length];}
   return [pick].concat(C.filter(c=>c!==pick).sort((x,y)=>(visti.has(x.t+"|"+x.v)?1:0)-(visti.has(y.t+"|"+y.v)?1:0)||y.pri-x.pri));
 }
+/* [giro 2423 · coordinatore 25/12 «la telecronaca deve ricordare la storia dell'eroe»] LA TELECRONACA SA CHI E' L'EROE. Misurato (8 partite,
+   920 righe di cronaca, misura-cronaca-1354): nessuna riga parlava della sua storia, e le stesse frasi di gioco tornavano in 5-8 partite
+   su 8. I fatti veri li conosceva gia' fatti279 (ex squadra, traguardi in carriera, gol di fila, digiuno, andata); qui si aggiungono il
+   rientro dall'infortunio (partite saltate da infortunato in coda a matchHistory) e la serie di risultati utili del club. Il commento
+   tecnico ne dice UNO dopo il fischio d'inizio, e al gol dell'eroe la voce ricorda il fatto che quel gol cambia (digiuno finito, traguardo
+   raggiunto, gol all'ex, serie di gol allungata, gol al rientro). Solo fatti del salvataggio, nessun effetto. Rosso window.__CPM_NO_G2423. */
+function storia2423(P,opp,context){try{
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2423)return null;
+  P=P||{};if((P.proStatus||"u18")!=="pro"&&!(P.matchHistory||[]).length)return null;
+  const S=String(P.name||"").split(" ").slice(-1)[0]||"";if(!S)return null;
+  const naz=/^(national|nationsCup|euroMondiale)/.test(context||"");const on=opp?(opp.n||opp.name||""):"";
+  const pl=(n,a,b)=>n===1?a:b;
+  const F=fatti279(P,opp,context).filter(f=>f&&f.k!=="stagione"&&f.k!=="carriera"&&f.k!=="nazionale");
+  const by={};F.forEach(f=>{by[f.k]=f;});
+  const MH=(P.matchHistory||[]).filter(h=>h&&typeof h==="object");
+  let inj=0;for(let i=MH.length-1;i>=0&&MH[i].injured;i--)inj++;
+  const club=(P.club&&(P.club.n||P.club.name))||"";
+  let utili=0;if(!naz){const C=MH.filter(h=>!h.national&&!h.svincolato);for(let i=C.length-1;i>=0&&(C[i].won||C[i].drew);i--)utili++;}
+  const L=[];
+  if(by.ex){L.push({k:"ex",pri:100,pre:"Per "+S+" è la partita contro la sua ex squadra: "+by.ex.v+"."});}
+  if(!P.injured&&inj>=2)L.push({k:"rientro",pri:97,pre:S+" torna in campo dopo l'infortunio: "+inj+" "+pl(inj,"partita saltata","partite saltate")+"."});
+  if(by.trag_gol){const [d,T]=by.trag_gol.n;L.push({k:"trag_gol",pri:95,pre:S+" è a "+d+" "+pl(d,"gol","gol")+" dai "+T+" in carriera.",T,d});}
+  if(by.trag_pres){const [T]=by.trag_pres.n;L.push({k:"trag_pres",pri:94,pre:"Per "+S+" questa è la presenza numero "+T+" in carriera."});}
+  if(by.striscia){const [n]=by.striscia.n;L.push({k:"striscia",pri:80,pre:S+" arriva da "+n+" partite di fila in gol.",n});}
+  if(by.digiuno){const [z]=by.digiuno.n;L.push({k:"digiuno",pri:78,pre:S+" non segna da "+z+" partite: "+by.digiuno.v+".",z});}
+  if(by.trag_stag){const [d,T]=by.trag_stag.n;L.push({k:"trag_stag",pri:76,pre:S+" è a "+d+" "+pl(d,"gol","gol")+" dai "+T+" in stagione.",T,d});}
+  if(by.andata&&on)L.push({k:"andata",pri:70,pre:"All'andata contro "+on+": "+by.andata.v+"."});
+  if(!naz&&club&&utili>=4)L.push({k:"serie",pri:66,pre:"Risultati utili di fila "+artClub1426(club,"di")+": "+utili+"."});
+  if(!L.length)return null;
+  L.sort((a,b)=>b.pri-a.pri);
+  const top=L.slice(0,Math.min(3,L.length)),seed=Math.abs(hashStr("st2423|"+P.name+"|"+on+"|"+(P.season||1)+"|"+(P.week||1)));
+  const pre=top[0].pri>=94?top[0]:top[seed%top.length];
+  /* al gol dell'eroe: il fatto che QUEL gol cambia (n = gol dell'eroe in questa partita) */
+  const gol=(n)=>{
+    if(by.ex&&n===1)return "Il gol dell'ex! "+S+" segna alla sua vecchia squadra.";
+    const tg=L.find(x=>x.k==="trag_gol");if(tg&&n===tg.d)return "Gol numero "+tg.T+" in carriera per "+S+"!";
+    const rn=L.find(x=>x.k==="rientro");if(rn&&n===1)return "Al rientro dall'infortunio, "+S+" segna subito.";
+    const dg=L.find(x=>x.k==="digiuno");if(dg&&n===1)return "Finisce il digiuno: "+S+" non segnava da "+dg.z+" partite.";
+    const sr=L.find(x=>x.k==="striscia");if(sr&&n===1)return "E sono "+(sr.n+1)+" partite di fila in gol per "+S+".";
+    const ts=L.find(x=>x.k==="trag_stag");if(ts&&n===ts.d)return S+" arriva a "+ts.T+" gol in stagione.";
+    return null;};
+  return {pre:pre.pre,k:pre.k,tutti:L.map(x=>x.k),gol};
+}catch(_e){return null;}}
+if(typeof window!=='undefined')window.storia2423=storia2423;
 /* [giro 20 — PO-241 «non mi piace il messaggio "caricamento giocatori"… mostra delle statistiche, delle curiosita'»] Schede del
    riquadro che copre l'attesa dei corpi (PO-232) al posto della scritta tecnica. SOLO DATI VERI della partita in corso: punteggio e
    possesso se il cronometro e' gia' partito; altrimenti l'eroe (eta', valutazione, punto forte, piede, numeri di stagione) e i nomi
@@ -54049,7 +54093,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         if(!_ks&&!e.chi&&!e.su&&e.scena){_su190="{P}";_ks=true;}const su2=_su190;
         txt=_kc?_pk(["🟡 Fischia l'arbitro: fallo di "+c+", punizione "+_dove(e,e.per||l)+".","🟡 Entrata in ritardo di "+c+": punizione per "+_club(e.per||l)+"."],"fl")
           :_ks?_pk(["🟡 Fischia l'arbitro: fallo su "+su2+", punizione "+_dove(e,e.per||l)+".","🟡 "+su2+" viene steso: punizione per "+_club(e.per||l)+"."],"fl")
-          :_pk(["🟡 Fischia l'arbitro: fallo, punizione "+_dove(e,e.per||l)+".","🟡 Contatto duro e fischio: punizione per "+_club(e.per||l)+"."],"fl");}
+          :_pk(_v2003(["🟡 Fischia l'arbitro: fallo, punizione "+_dove(e,e.per||l)+".","🟡 Contatto duro e fischio: punizione per "+_club(e.per||l)+"."],/* [giro 2424] il fallo senza nomi aveva due sole forme: in 8 partite «fallo, punizione dalle retrovie» 8 volte, due volte in 10 minuti */["🟡 Gioco fermo per un fallo: punizione "+_dove(e,e.per||l)+".","🟡 Trattenuta e fischio: la punizione è per "+_club(e.per||l)+".","🟡 L'arbitro interrompe per un contatto: punizione "+_dove(e,e.per||l)+"."]),"fl");}
       else txt=_pk(_v2003(["🟡 Fischia l'arbitro: fallo di "+c+" su "+su+", punizione "+_dove(e,e.per||l)+".","🟡 "+c+" stende "+su+": punizione per "+_club(e.per||l)+"."],["🟡 Intervento falloso di "+c+" su "+su+": punizione per "+_club(e.per||l)+".","🟡 "+su+" a terra dopo l'intervento di "+c+": l'arbitro fischia.","🟡 Contatto fra "+c+" e "+su+": è fallo, punizione per "+_club(e.per||l)+"."].concat(_g2006?[]:["🟡 Fallo di "+c+": "+su+" resta a terra, punizione per "+_club(e.per||l)+".","🟡 L'arbitro ferma il gioco: "+c+" ha messo giù "+su+".","🟡 "+c+" commette fallo su "+su+": punizione.","🟡 Fischio dell'arbitro per l'intervento di "+c+" su "+su+".","🟡 "+su+" subisce fallo da "+c+": punizione per "+_club(e.per||l)+"."])),"fl");}
     else if(e.t==='ammonizione'||e.t==='espulsione'){const c=_nm(e.chi);txt=e.t==='ammonizione'?"🟨 Ammonito "+c+".":"🟥 Espulso "+c+(e.per==="seconda ammonizione"?" per doppia ammonizione":"")+": "+_club(e.chi.team||l)+" in dieci.";}/* [giro 1390] cartellino senza fallo nello stesso battito */
     else if(e.t==='rigore'){const c=_nm(e.chi),su=_nm(e.su);ms={fouls:1};txt=_pk(["📢 RIGORE! Fallo di "+c+" su "+su+" in piena area: l'arbitro indica il dischetto.","📢 RIGORE per "+_club(e.per||l)+": "+su+" atterrato in area da "+c+"!"],"rg");}
@@ -54106,6 +54150,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const telecronistiRef=useRef(null);
   if(!telecronistiRef.current)telecronistiRef.current=pickTelecronisti((opponent&&(opponent.id||opponent.n))+"_"+(player.season||1)+"_"+(player.week||1));
   const tcPresRef=useRef(false);/* la presentazione esce una volta sola */
+  const storiaRef2423=useRef(undefined);if(storiaRef2423.current===undefined){storiaRef2423.current=storia2423(player,opponent,context);if(storiaRef2423.current)storiaRef2423.current={...storiaRef2423.current,detto:false,golPend:null,golDetto:false};}/* [giro 2423] la storia dell'eroe per la telecronaca */
   const tcCountRef=useRef(0);/* ogni quante righe la seconda voce interviene */
   const tcUsateRef=useRef({});/* [7.882.0] cio' che la seconda voce ha gia' detto, per situazione: non si ripesca finche' restano frasi non dette (rosso __CPM_NO882) */
   const bgSubjRef=useRef(null);/* [7.487.0] il protagonista corrente della cronaca: e' il filo dell'azione */
@@ -58537,6 +58582,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             try{const _pp=(typeof pattoInPartita872==="function")?pattoInPartita872(player,opponent&&opponent.id,context):null;
               if(_pp&&_pp.str){const _t872=_pp.tipo==="pro"?"🧣 In curva lo striscione per "+player.name+": «"+_pp.str+"».":"📢 Fischi dalla curva per "+player.name+". Lo striscione dice: «"+_pp.str+"».";
                 addCom(_t872,_pp.tipo==="pro"?"#4ade80":"#f87171",nx);if(typeof window!=='undefined')(window.__CPM_COR872=window.__CPM_COR872||[]).push({k:"cronaca",t:_t872});}}catch(_e872){}}
+          try{const _s2423=storiaRef2423.current,_tc2423=telecronistiRef.current;/* [giro 2423] la storia dell'eroe: una volta dopo il fischio d'inizio, poi al suo gol */
+            if(_s2423&&!(typeof window!=='undefined'&&window.__CPM_NO_G2423)){let _t2423=null;
+              if(_s2423.golPend){_t2423="⭐ "+_s2423.golPend;_s2423.golPend=null;addCom(_t2423,"#fde68a",nx);}
+              else if(!_s2423.detto&&nx>=4){_s2423.detto=true;_t2423="🎧 "+(_tc2423?_tc2423.t:"Commento tecnico")+": «"+_s2423.pre+"»";addCom(_t2423,"#c4b5fd",nx);}
+              if(_t2423&&typeof window!=='undefined')(window.__CPM_STORIA2423=window.__CPM_STORIA2423||[]).push({min:nx,t:_t2423,k:_s2423.k});}}catch(_e2423){}
           let _evName170=null;
           /* [giro 325 · PO-377 — IL MARCATORE LO DECIDE IL MOTORE, E TUTTE LE VOCI LO LEGGONO. Rosso __CPM_NO_G325]
              Misurato (marcatore-325, partite vere): quando la riga del gol nasce dal narratore del motore (narra870) il nome di chi
@@ -60789,7 +60839,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       if(!ok&&/dispossessed|blocked|beaten/.test(String(_outKind||""))) _N.duelliP++;
       if(!ok&&/miss|saved|wide|post/.test(String(_outKind||""))) _N.occFallite++;
       if(ok) _N.giocate++;
-      if(ok&&key==="goal"){_N.eroeGol=(_N.eroeGol|0)+1;_N.eroeGolMn=clockRef.current|0;}/* [7.721.0] il gol dell'EROE entra nello stato narrativo: finora nessuna scheda sapeva che aveva segnato */
+      if(ok&&key==="goal"){_N.eroeGol=(_N.eroeGol|0)+1;_N.eroeGolMn=clockRef.current|0;
+        try{const _s=storiaRef2423.current;if(_s&&!_s.golDetto){const _g=_s.gol(_N.eroeGol|0);if(_g){_s.golPend=_g;_s.golDetto=true;}}}catch(_e2423){}}/* [giro 2423] il fatto che questo gol cambia: lo dice la cronaca alla ripresa *//* [7.721.0] il gol dell'EROE entra nello stato narrativo: finora nessuna scheda sapeva che aveva segnato */
     }catch(_e669){}
     if(_outKind==="corner")setMxStats(s=>({...s,corners:(s.corners||0)+1}));/* [6.4.1 R2.2] l angolo guadagnato dall azione dell eroe entra nel box-score (prima solo la cronaca BG) */
     if(_outKind==="fouled"||_outKind==="win_freekick")setMxStats(s=>({...s,fouls:(s.fouls||0)+1}));/* [6.4.2 R2.3] fallo subito → conta tra i falli avversari */
