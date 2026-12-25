@@ -424,7 +424,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
-                  <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{s.club} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===s.club)||{n:s.club}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
+                  <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{_renameClub6(s.club)} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro francesi] il nome passa da _renameClub6: un salvataggio vecchio mostra il nome nuovo gia' nella lista, senza riscrivere il salvataggio */}{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===_renameClub6(s.club))||{n:_renameClub6(s.club)}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
                   <div style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>
                 </div>
                 <OvrRing value={s.ovr} size={40}/>
@@ -978,7 +978,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
     const _m915=misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
     const _fa=_on915?_m915.fascia:(_r>=7.5?3:_r>=6.5?2:_r>=5.5?1:0);
     const _emoji=["😕","🙂","👏","🌟"][_fa];
-    const _title=["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"][_fa];
+    const _title=(_on915&&!(typeof window!=="undefined"&&window.__CPM_NO_G2752)?["I club per ora restano alla finestra","I club ti stanno valutando","Gli scout ti hanno notato","I club più forti ti vogliono"]:["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"])[_fa];/* [giro 2752 · PO-2979] la fascia misura l'interesse dei club sui tre provini insieme: il titolo lo dice con parole di club, non con un giudizio sulla prova («Prova sufficiente» dopo un 8 sembrava un brutto voto). Rosso __CPM_NO_G2752 */
     const _mis915=!_on915?null:_m915.k>=3
       ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
       :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
@@ -2838,6 +2838,20 @@ function frenoPop1511(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G15
 function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating!=null&&!m.nonConvocato&&!m.squalificato).slice(-6);
   if(!M.length)return 55;const avg=M.reduce((a,m)=>a+(+m.rating||0),0)/M.length,g=M.reduce((a,m)=>a+(m.goals||0),0);
   return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
+/* [giro 2437 · PO-2664] I VOTI MUOVONO LA FIDUCIA, PIANO (scelta di Antonio 25/12 20:08 «Voti e posto minimo»). Misurato sulla 7.999.719:
+   in 19 settimane di partite con voti 7,1-7,3 la fiducia del mister restava ferma (64,4) e un ovr 91 in un club da 99 e' finito «primavera»
+   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: >=7,5 +1,0 · >=7,0 +0,6 · >=6,5 +0,2 ·
+   <=6,0 -0,3 · <=5,5 -0,8 · <=5,0 -1,2 (tetto dei risultati del giro 2099 invariato: frenoFid2099 lo applica a ogni rialzo). Si legge da
+   matchHistory, quindi vale per partita dal vivo, simulata e della Nazionale, senza toccare i punti in cui la partita si chiude. Al primo
+   passaggio (salvataggi vecchi) si contano solo le partite gia' presenti come viste: niente arretrati. Rosso __CPM_NO_G2437 = come prima. */
+function votiFid2437(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return p;}catch(_e){}
+  if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
+  if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
+  if(f.n===n)return p;if(n<f.n)return {...p,fidN2437:{s,n}};
+  let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;const r=+m.rating||0;
+    d+=r>=7.5?1:r>=7?0.6:r>=6.5?0.2:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;}
+  const cur=+p.coachTrust||0;const v=Math.max(0,Math.min(100,Math.round((cur+d)*10)/10));
+  return {...p,coachTrust:v,fidN2437:{s,n}};}
 function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
   if(!p||p.proStatus!=='pro')return p;const cur=+p.coachTrust||0;const prev=typeof p.fidRif2099==='number'?p.fidRif2099:cur;
   const T=tettoFid2099(p);let v=cur;if(v>prev&&v>T)v=Math.max(T,prev);
