@@ -190,7 +190,7 @@ async function percorso(P, rosso) {
       await clickByText(A.page, 'Inizia il provino');
       for (let i = 0; i < 80; i++) { const f = await A.page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null); if (f) break; await sleep(400); }
       r = await alPrepartita(A.page, fuori) || { nonGiudicato: 'partita del provino mai montata' };
-      registrata = p => p.evaluate(() => /Prestazione da predestinato|Bella prova|Prova sufficiente|Provino in salita/.test(document.body.innerText || ''));
+      registrata = p => p.evaluate(() => /Prestazione da predestinato|Bella prova|Prova sufficiente|Provino in salita|I club per ora restano alla finestra|I club ti stanno valutando|Gli scout ti hanno notato|I club più forti ti vogliono/.test(document.body.innerText || ''));
     } else {
       A = await apriCarriera166({ init, nome: NOME, reseed: 4246 });
       if (!A.W) throw new Error('nessuna settimana con giornata di lega');
