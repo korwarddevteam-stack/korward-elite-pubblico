@@ -8704,7 +8704,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const tetto=new T.Mesh(new T.ConeGeometry(3.1,0.95,4),new T.MeshStandardMaterial({color:homeHex,roughness:0.85,side:T.DoubleSide}));tetto.rotation.y=Math.PI/4;tetto.scale.set(0.82,1,1.15);tetto.position.y=2.95;gz.add(tetto);
         const fascia=new T.Mesh(new T.BoxGeometry(3.6,0.26,5.0),new T.MeshStandardMaterial({color:awayHex,roughness:0.85}));fascia.position.y=2.42;gz.add(fascia);
         const legno=new T.MeshStandardMaterial({color:0x8a5a34,roughness:0.9});
-        [18.8,21.2].forEach(z=>{const b=new T.Mesh(new T.BoxGeometry(0.42,0.46,2.2),legno);b.position.set(25.4-26.2,0.23,z-20);gz.add(b);});
+        [18.8,21.2].forEach(z=>{if(_g2287()){const p=_panca1905(T,2.2);p.rotation.y=Math.PI/2;p.scale.y=0.67;p.position.set(25.4-26.2,0,z-20);gz.add(p);return;}/* [giro 2287] la panca di prima era un cassone alto 46 cm e chi sedeva (bacino a 40) ci affondava di 15: ora e' la panca a doghe della foto, alta 31 */const b=new T.Mesh(new T.BoxGeometry(0.42,0.46,2.2),legno);b.position.set(25.4-26.2,0.23,z-20);gz.add(b);});
         const tav=new T.Mesh(new T.BoxGeometry(0.8,0.06,1.3),new T.MeshStandardMaterial({color:0xf3f4f6,roughness:0.7}));tav.position.set(0.9,0.74,0);gz.add(tav);
         [[0.6,0.37,-0.5],[0.6,0.37,0.5],[1.2,0.37,-0.5],[1.2,0.37,0.5]].forEach(([x,y,z])=>{const g=new T.Mesh(new T.CylinderGeometry(0.03,0.03,0.74,5),legno);g.position.set(x,y,z);gz.add(g);});
         const bg=new T.CylinderGeometry(0.045,0.05,0.26,10),bm=new T.MeshStandardMaterial({color:homeHex,roughness:0.5}),tm=new T.MeshStandardMaterial({color:0xf2f2f2,roughness:0.5});
@@ -8936,7 +8936,19 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const spot=A.map(a=>[Math.sin(a)*14,Math.cos(a)*14]);
         tir.forEach((u,i)=>{const [x,z]=spot[i];fermo(u,x-Math.sin(A[i])*0.55,z+Math.cos(A[i])*0.55,verso(x,z,0,0),'idle',{vel:0.5});S.palle518[i].visible=true;S.palle518[i].position.set(x,0.11,z);});
         altri.slice(3).forEach((u,i)=>fermo(u,-8.2+i*0.95,21.5+(i%2)*0.8,verso(-8.2+i*0.95,21.5,0,2),'idle',{vel:0.45}));
-        fermo(gk,0,0.6,0,'gk-ready');fermo(mi,7.2,12.6,-2.4);fermo(sf,6.6,2.2,-1.9);
+        fermo(gk,0,0.6,0,'gk-ready');fermo(mi,7.2,12.6,-2.4);fermo(sf,6.6,2.2,_g2286()?-0.92:-1.9);
+        /* [giro 2286 · PO-2513] IL PALLONE NON RICOMPARE SUL PUNTO. Prima, al tiro dopo, il pallone calciato saltava dalla porta (o da dove rotolava, senza fermarsi mai) al dischetto. Ora si ferma da solo, resta a terra, e il
+           preparatore accanto alla porta passa a chi ha appena calciato un pallone di quelli che ha ai piedi: rotola, rallenta e si ferma sul punto. Un pallone rientra nel mucchio solo dopo quattro tiri. Rosso __CPM_NO_G2286. */
+        const g86=_g2286(),M86=[[7.25,2.45],[7.5,2.75],[7.2,2.85],[7.55,2.4]],F86=[6.32,2.66],P86={su:[0,1,2,3],mu:[4,5,6,7],terra:[],giu:null,pass:-1,n:-1},QR86=new T.Quaternion(),AX86=new T.Vector3();
+        const rot86=(b,x,z)=>{const dx=x-b.position.x,dz=z-b.position.z,d=Math.hypot(dx,dz);if(d>1e-5)b.quaternion.premultiply(QR86.setFromAxisAngle(AX86.set(dz/d,0,-dx/d),d/0.11));b.position.set(x,0.11,z);};
+        if(g86){while(S.palle518.length<8){const b=new T.Mesh(geoPalla,matPalla);scene.add(b);S.palle518.push(b);}for(let i=4;i<8;i++){const b=S.palle518[i],q=i===4?F86:M86[i-4];b.visible=true;b.position.set(q[0],0.11,q[1]);b.rotation.set(i,i*2,0);}}
+        const passa86=(ts,n,k,dt)=>{if(!g86||!sf)return;const [sx,sz]=spot[k];
+          let da=Math.atan2(sx-6.6,sz-2.2)-sf.av.rotation.y;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;if(ts>1.6)sf.av.rotation.y+=da*Math.min(1,dt*2.2);
+          if(ts>=3.3&&P86.pass!==n){P86.pass=n;sf._c518=null;cl518(sf,'pass',{una:true,sfuma:0.2,vel:0.62});}
+          if(ts>=3.62&&P86.n!==n&&P86.mu.length){P86.n=n;P86.terra.push(P86.cal);P86.giu={i:P86.mu.shift(),k,t:0,L:Math.hypot(sx-F86[0],sz-F86[1])};P86.su[k]=P86.giu.i;if(P86.terra.length>3)P86.mu.push(P86.terra.shift());P86.mu.forEach((i,j)=>{const b=S.palle518[i];if(Math.hypot(b.position.x-7.3,b.position.z-2.6)>1.2)b.position.set(M86[3][0],0.11,M86[3][1]);});}
+          if(ts>=4.2&&sf._c518==='pass')cl518(sf,'idle',{sfuma:0.4,vel:0.5});
+          if(P86.giu){const g=P86.giu;g.t=Math.min(2.5,g.t+dt);const q=1-Math.pow(1-g.t/2.5,2),[gx,gz]=spot[g.k];rot86(S.palle518[g.i],F86[0]+(gx-F86[0])*q,F86[1]+(gz-F86[1])*q);if(g.t>=2.5)P86.giu=null;}
+          if(ts>=4.6&&P86.mu.length){const b=S.palle518[P86.mu[0]],q=Math.min(1,dt*3.2);rot86(b,b.position.x+(F86[0]-b.position.x)*q,b.position.z+(F86[1]-b.position.z)*q);}};
         const g26=_g2226(),CT=g26?6.4:4.0,TC=0.68,VOLO=0.62;let ult=-1;
         /* [giro 2226 · PO-2453] IL PORTIERE SI RIALZA E TORNA IN PORTA. MISURATO (fluidita-2224): a ogni tiro il portiere, disteso a tre metri, si ritrovava in piedi al centro in 0,2 s (bacino a 15 m/s,
            mani e piedi di 60 cm in un fotogramma); chi aveva calciato restava fermo nell'ultimo fotogramma del calcio. Ora la clip del tuffo va avanti fino al rialzo (a terra 1,3-2,3 s, in piedi a 3,2), il corpo
@@ -8948,13 +8960,13 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
             const m=Math.min(1,G26.t/0.45),u=m*m*(3-2*m),fi=Math.max(0,Math.min(1,(0.75-resta)/0.6)),w=fi*fi*(3-2*fi);gk.av.rotation.y=G26.ry*u*(1-w);if(gk.passo26)gk.passo26.timeScale=Math.max(0.3,G26.v/gk.v17);if(resta<0.12&&!G26.fine){G26.fine=true;gk._c518=null;cl518(gk,'gk-ready',{sfuma:0.35});}if(resta<0.01&&G26.t>1)G26.fase=2,G26.t=0;}
           else if(G26.fase===2){G26.t+=dt;G26.x=0;G26.z=0.6;if(G26.t>0.5){G26.fase=3;}}
           if(G26.fase===1||G26.fase===2)ancora26();};sc.dopo=dopo26;
-        sc.upd=(dt)=>{const t=el-sc.t0,n=Math.floor(t/CT),ts=t-n*CT,k=n%tir.length,u=tir[k],b=S.palle518[k],[sx,sz]=spot[k];
+        sc.upd=(dt)=>{const t=el-sc.t0,n=Math.floor(t/CT),ts=t-n*CT,k=n%tir.length,u=tir[k],i86=g86&&P86.n===n?P86.cal:P86.su[k],b=S.palle518[g86?i86:k],[sx,sz]=spot[k];passa86(ts,n,k,dt);
           const lato=R(7000+n)<0.5?-1:1,tx=lato*(1.1+R(7100+n)*2.2),ty=0.3+R(7200+n)*1.6,para=R(7300+n)>=0.55,tz=para?0.55:-0.9;
-          if(n!==ult){if(ult>=0){const kp=ult%tir.length;S.palle518[kp].position.set(spot[kp][0],0.11,spot[kp][1]);if(tir[kp]){tir[kp]._c518=null;cl518(tir[kp],'idle',{sfuma:0.3});}}
-            ult=n;u._c518=null;cl518(u,'penalty',{una:true,sfuma:0.12});if(gk){gk.tuffo=null;gk.av.scale.x=Math.abs(gk.av.scale.x);if(!g26||G26.fase!==3)gk._c518=null;/* [giro 2226] se e' gia' in guardia al centro resta com'e' */if(g26&&G26.fase&&G26.fase!==3){gk.av.position.x=0;gk.av.position.z=0.6;gk.av.rotation.y=0;}cl518(gk,'gk-ready',{sfuma:0.2});gk.om.visible=true;Object.assign(G26,{fase:0,fine:false});}}
+          if(n!==ult){if(ult>=0){const kp=ult%tir.length;if(!g86)S.palle518[kp].position.set(spot[kp][0],0.11,spot[kp][1]);if(tir[kp]){tir[kp]._c518=null;cl518(tir[kp],'idle',{sfuma:0.3});}}
+            ult=n;if(g86){P86.cal=P86.su[k];}u._c518=null;cl518(u,'penalty',{una:true,sfuma:0.12});if(gk){gk.tuffo=null;gk.av.scale.x=Math.abs(gk.av.scale.x);if(!g26||G26.fase!==3)gk._c518=null;/* [giro 2226] se e' gia' in guardia al centro resta com'e' */if(g26&&G26.fase&&G26.fase!==3){gk.av.position.x=0;gk.av.position.z=0.6;gk.av.rotation.y=0;}cl518(gk,'gk-ready',{sfuma:0.2});gk.om.visible=true;Object.assign(G26,{fase:0,fine:false});}}
           if(g26&&ts>=1.45&&u._c518==='penalty')cl518(u,'idle',{sfuma:0.45,vel:0.5});
           if(ts>=TC){const q=Math.min(1,(ts-TC)/VOLO);b.position.set(sx+(tx-sx)*q,0.11+(ty-0.11)*q+Math.sin(q*Math.PI)*0.7,sz+(tz-sz)*q);b.rotation.x-=dt*18;
-            if(q>=1){const d=ts-TC-VOLO;if(!para)b.position.set(tx*0.96,Math.max(0.11,ty-d*d*5),Math.max(-1.25,tz-d*1.2));else b.position.set(tx+lato*d*2.2,Math.max(0.11,ty+d*1.5-d*d*5),tz+d*2.4);}}
+            if(q>=1){const d=ts-TC-VOLO,_e86=0.55*(1-Math.exp(-d/0.55));if(g86){const X=para?tx+lato*_e86*2.2:tx*0.96,Z=para?tz+_e86*2.4:Math.max(-1.25,tz-_e86*1.2),y0=para?ty+d*1.5-d*d*5:ty-d*d*5;b.rotation.x+=dt*18*(1-Math.exp(-d/0.55));b.position.set(X,Math.max(0.11,y0),Z);}else if(!para)b.position.set(tx*0.96,Math.max(0.11,ty-d*d*5),Math.max(-1.25,tz-d*1.2));else b.position.set(tx+lato*d*2.2,Math.max(0.11,ty+d*1.5-d*d*5),tz+d*2.4);}}
           if(gk){const part=para?TC-0.26:TC+0.02;if(ts>=part&&!gk.tuffo&&ts<3.2){gk.tuffo=suona(gk,'gk-dive',{una:true,sfuma:g26?0.2:0.1,vel:1.9});gk._c518='gk-dive';if(tx<0)gk.av.scale.x=-Math.abs(gk.av.scale.x);gk.om.visible=false;}
             if(!g26&&gk.tuffo&&gk.tuffo.time>=2.0)gk.tuffo.paused=true;}};
         sc.cam={pos:[4.6,3.0,24.5],look:[0,1.0,4]};}
@@ -8976,6 +8988,19 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       else if(id==="riposo"){/* recupero: sei seduti sulle panchine sotto il gazebo, due camminano, le borracce sul tavolo */
         const sed=[altri[0],er,altri[1],altri[2],altri[3],altri[4]].filter(Boolean),Z=[18.1,18.8,19.5,20.5,21.2,21.9];
         sed.forEach((u,i)=>{metti(u,25.4,-0.58,Z[i],-Math.PI/2);u._ry=-Math.PI/2;cl518(u,'sit-to-stand',{t:0.02,ferma:true,una:true,sfuma:0});});
+        /* [giro 2287 · PO-2514] AL RIPOSO SI PARLA. Prima i sei seduti erano la stessa posa sei volte: chini, a testa bassa, fermi, col pantaloncino gonfio di chi sta in piedi. Ora siedono sulla panca (prima ci affondavano di 15 cm), busto piu' o meno dritto, mani sulle cosce per
+           meta' di loro, testa alta; a coppie si voltano a parlarsi e ogni tanto guardano il campo; il pantaloncino e' quello di chi e' seduto. Rosso __CPM_NO_G2287. */
+        if(_g2287()){const V87=new T.Quaternion(),W87=new T.Quaternion(),U87=new T.Vector3(),Q87=new T.Quaternion(),D87=[[13,1],[3,0],[8,1],[15,1],[0,0],[10,1]],C87=[1,-1,1,-1,1,-1];let pronti=0;
+          const gira=(b,ax,a)=>{if(!b||!b.parent||!a)return;b.parent.getWorldQuaternion(V87).normalize();W87.copy(V87).invert().multiply(Q87.setFromAxisAngle(ax,a)).multiply(V87);b.quaternion.premultiply(W87);b.updateMatrixWorld(true);};
+          const os=sed.map((u,i)=>{const B={},tutte=[];u.av.userData.giu1884=0.035;u.av.userData.cavallo2287=1;u.av.traverse(o=>{if(o.isBone){B[o.name]=o;tutte.push(o);}});return {u,i,B,tutte,base:null,y:0,v:0};});
+          sc.via=()=>{for(const c of os){_maniGiu1884(c.u.av);c.u.av.userData.m1884=null;c.u.av.userData.giu1884=0;_gambale2012(c.u.av,0);c.u.av.userData.g2012=null;c.u.av.userData.cavallo2287=0;_gambale2012(c.u.av,0);c.u.av.userData.g2012=null;if(c.base)for(const [b,q] of c.base)b.quaternion.copy(q);c.u.av.userData.posa2287=null;}};
+          sc.dopo=(dt)=>{const t=el-sc.t0;for(const c of os){const av=c.u.av;if(!c.base){c.base=c.tutte.map(b=>[b,b.quaternion.clone()]);}
+              for(const [b,q] of c.base)b.quaternion.copy(q);av.updateMatrixWorld(true);const d=D87[c.i%6];U87.set(0,0,1);/* seduti verso -x: indietro = attorno a +z negativo */gira(c.B.spine_01,U87,-d[0]*Math.PI/180*0.6);gira(c.B.spine_03,U87,-d[0]*Math.PI/180*0.4);
+              if(typeof alzaTesta564==='function'){alzaTesta564(av,av,5+c.i%3*3);alzaTesta564(av,av,5+c.i%3*3);}
+              /* a coppie: per 3-5 s uno verso l'altro, poi il campo; ognuno col suo ritardo */
+              const cp=c.i>>1,P=6.5+R(8700+cp)*3,f=((t+R(8710+cp)*P-(c.i%2)*0.45)%P+P)%P,m=f<P*0.62?C87[c.i%6]*(0.62+R(8720+c.i)*0.18):(R(8730+c.i+Math.floor(t/P))-0.5)*0.5;c.v+=((m-c.y)*9-c.v*5.2)*Math.min(dt,0.05);c.y+=c.v*Math.min(dt,0.05);U87.set(0,1,0);
+              if(!d[1])gira(c.B.spine_03,U87,c.y*0.12);/* chi ha le mani sulle cosce non gira il busto: le porterebbe via dalla gamba */gira(c.B.neck_01,U87,c.y*0.35);gira(c.B.head,U87,c.y*0.53);av.userData.posa2287={giro:+c.y.toFixed(3)};}};
+          sc.fine=()=>{let n=0;for(const c of os){if(c.i>pronti)break;const av=c.u.av;if(c.i===pronti&&n++===0)pronti++;_gambale2012(av,1);if(D87[c.i%6][1])_maniSu1884(av,1);}};}
         const cam5=[altri[5],altri[6]].filter(Boolean);cam5.forEach((u,i)=>{u._s=i*7;cl518(u,'walk',{t:R(6100+i),vel:0.8,sfuma:0});});
         fermo(altri[7],21.9,15.2,verso(21.9,15.2,22.6,16.0));fermo(gk,22.6,16.0,verso(22.6,16.0,21.9,15.2));
         fermo(altri[8],20.8,25.2,-0.6,_g701()?'idle':'look-over-shoulder',{vel:0.4});fermo(sf,27.7,20.2,-Math.PI/2);fermo(mi,22.2,27.4,verso(22.2,27.4,25.4,20));
@@ -9080,11 +9105,12 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         if(fot<3||!S.gv){S.gv=1;S.guarda.copy(_c);}else S.guarda.lerp(_c,Math.min(1,dt*(_g1824()?6:0.9)));}
       if(idea==="foto"){const zz=10.2-Math.min(1,el/6)*1.5;cam.position.z+=(zz-cam.position.z)*Math.min(1,dt*2);}
       const g2020=campoV&&_g2020();if(g2020)for(const u of uomini)_guarda2020(u,dt,true);
-      for(let i=0;i<uomini.length;i++){_respiraGiu2224(uomini[i].av);uomini[i].mx.update(dt);}
+      for(let i=0;i<uomini.length;i++){_maniGiu1884(uomini[i].av);_respiraGiu2224(uomini[i].av);uomini[i].mx.update(dt);}
       if(S.sc&&S.sc.dopo)S.sc.dopo(dt);/* [giro 971] pose per ossa dopo il mixer, prima di _spalle146 */
       if(S.tif701){if(!S.sc&&S.tif701[0]&&S.tif701[0].f==null){for(const u of S.tif701){u.f=false;suona(u,u.sed?'rohr-sitting-phone-video':'rohr-swaying-arms',{t:R(7900+u.i)*3,vel:0.5,sfuma:0});}}
         for(const u of S.tif701){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}}
       if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(let i=0;i<uomini.length;i++){const sp26=uomini[i].av.scale.x<0&&_g2226();try{const u=uomini[i];let pt=0;if(sp26)u.av.scale.x*=-1;/* [giro 2226] il portiere che si tuffa dall'altro lato e' specchiato (scala negativa): i quaternioni di mondo di un corpo specchiato non sono rotazioni e la regola delle spalle gli allungava un braccio fino a coprire lo schermo per un fotogramma. Si calcola sul corpo dritto, poi si rispecchia */if(_g1822()&&u===S.mister){const v=_petto1613(u._c518);pt=u.pt1822=u.pt1822==null?v:u.pt1822+Math.max(-dt/0.3,Math.min(dt/0.3,v-u.pt1822));}/* [giro 1822] */if(FERMI2224(u))_respira2224(u.av,{mani:true});_spalle146(_ossa23(u.av),null,pt);_piedi1716(u.av,0);}catch(_e){}if(sp26){uomini[i].av.scale.x*=-1;uomini[i].av.updateMatrixWorld(true);}}
+      if(S.sc&&S.sc.fine)try{S.sc.fine(dt);}catch(_e){}/* [giro 2287] mani sulle cosce e pantaloncino, dopo la regola delle spalle */
       if(g2020)for(const u of uomini)if(u.av.visible)_guarda2020(u,dt,false);/* [giro 2020] */
       if(S.guarda)cam.lookAt(S.guarda);
       _antiZ1241(scene,'ritiro',renderer);renderer.render(scene,cam);
@@ -9594,6 +9620,8 @@ function _respira2224(av,o){if(!av||!_g2224()||typeof THREE==='undefined')return
 /* [giro 2225 · PO-2452] IL PIEDE CHE SPINGE NON SCATTA. MISURATO (fluidita-2224): chi camminava nello spogliatoio, a ogni passo, spostava il piede di 20 cm in un fotogramma. Quando il tallone si alza la
    punta passa sotto la caviglia e questa regola, che raddrizza il piede nella direzione in cui guarda la punta, lo girava dall'altra parte. Da fermo il piede scende di 53-57 gradi: fra 59 e 72 la
    correzione si spegne, un piede quasi verticale e' in spinta e resta alla clip. Rosso __CPM_NO_G2225. */
+const _g2287=()=>typeof window==='undefined'||!window.__CPM_NO_G2287;
+const _g2286=()=>typeof window==='undefined'||!window.__CPM_NO_G2286;
 const _g2226=()=>typeof window==='undefined'||!window.__CPM_NO_G2226;
 const _g2225=()=>typeof window==='undefined'||!window.__CPM_NO_G2225;
 function _piedi1716(av,suolo){if(!av||!_g1716()||typeof THREE==='undefined')return 0;const T=THREE,P=_P1716;
@@ -13911,7 +13939,7 @@ function _verti1884(av,re){const T=THREE,out=[],a=new T.Vector3(),v=new T.Vector
     /* [giro 2148] modello lontano (riserve): i vertici distano piu' di 5 cm, si campionano anche i triangoli */if(av.userData.rado2148&&g.index){const I=g.index,b0=out.length-ps.count*3;for(let i=0;i+2<I.count;i+=3){const p=[0,1,2].map(k=>b0+I.getX(i+k)*3);for(let a1=0;a1<=4;a1++)for(let b1=0;b1<=4-a1;b1++){const c1=4-a1-b1;for(let k=0;k<3;k++)out.push((out[p[0]+k]*a1+out[p[1]+k]*b1+out[p[2]+k]*c1)/4);}}}});return out;}
 /* la quota della coscia (pantaloncino compreso) in un punto della pianta: il punto piu' alto entro 3 cm, sfumato fino a 5 */
 function _coscia1884(av){const V=_verti1884(av,/^Hyper(Shorts|Leg)/),K=new Map(),c=0.05,k=(x,z)=>Math.floor(x/c)+','+Math.floor(z/c);for(let i=0;i<V.length;i+=3){const q=k(V[i],V[i+2]);if(!K.has(q))K.set(q,[]);K.get(q).push(i);}
-  return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y;};}
+  /* [giro 2287] giu1884: quanto il telo rado del corpo lontano sta sopra la coscia (la piega fra due vertici) */return (x,z)=>{let y=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of K.get(k(x+a*c,z+b*c))||[]){const d=Math.hypot(V[i]-x,V[i+2]-z);if(d<0.05)y=Math.max(y,V[i+1]-(d>0.03?(d-0.03)*1.5:0));}return y-(av.userData.giu1884||0);};}
 function _maniGiu1884(av){const S=av.userData.m1884;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
 /* w: 0 = la clip, 1 = le mani sulle cosce */
 function _maniSu1884(av,w){if(!_g1884()||!(w>0))return null;let S=av.userData.m1884;const T=THREE;
@@ -13954,7 +13982,7 @@ function _gambale2012(av,k){if(!_g2012())return;const T=THREE;let S=av.userData.
         for(let i=0;i<ps.count;i++)segna(v.fromArray(V,3*i),l);/* la pelle coperta ha i vertici ma non i triangoli (giro 1740) */}
       for(const l of ['l','r'])A[l].R=liscia(A[l].R);
       const g0=o.geometry,ps=g0.attributes.position,da=new Float32Array(ps.count*3),M=matr(o),inv=new T.Matrix4(),nrm=g0.attributes.normal,nn=new T.Vector3();/* la fodera (normali verso la gamba) resta sotto il telo */for(let i=0;i<ps.count;i++)v.fromBufferAttribute(ps,i).toArray(da,3*i);const aa=new Float32Array(da);let n=0,pr=0,dp=0;
-      for(let i=0;i<ps.count;i++){fusa(o,M,i,m4);v.fromBufferAttribute(ps,i).applyMatrix4(m4);const l=lato(v);if(!l)continue;const X=A[l],q=polo(v,X);if(q.t<0.12)continue;const f=Math.min(1,(q.t-0.12)/0.3),u=f*f*(3-2*f);let rr=0;rr=leggi(X.R,q.t,q.g);if(!(rr>0))continue;
+      for(let i=0;i<ps.count;i++){fusa(o,M,i,m4);v.fromBufferAttribute(ps,i).applyMatrix4(m4);const l=lato(v);if(!l)continue;const X=A[l],q=polo(v,X);if(q.t<0.12)continue;const cv=av.userData.cavallo2287?Math.max(0,Math.min(1,(Math.abs(ps.getX(i))-0.03)/0.05)):1,f=Math.min(1,(q.t-0.12)/0.3),u=f*f*(3-2*f)*cv;/* [giro 2287] cavallo2287: il telo fra le gambe non e' di nessuna delle due e resta com'e' */let rr=0;rr=leggi(X.R,q.t,q.g);if(!(rr>0))continue;
         const nr=Math.min(q.r,rr+(nrm&&nn.fromBufferAttribute(nrm,i).transformDirection(m4).dot(p1.copy(X.x).multiplyScalar(q.x).addScaledVector(X.y,q.y))<0?0.001:0.008)),r1=q.r+(nr-q.r)*u;if(q.t>0.45){pr=Math.max(pr,q.r-rr);dp=Math.max(dp,r1-rr);}v.copy(X.h).addScaledVector(X.d,q.t*X.L).addScaledVector(X.x,q.x*r1/q.r).addScaledVector(X.y,q.y*r1/q.r).applyMatrix4(inv.copy(m4).invert());v.toArray(aa,3*i);n++;}
       const g=new T.BufferGeometry();for(const c in g0.attributes)g.setAttribute(c,c==='position'?new T.BufferAttribute(new Float32Array(da),3):g0.attributes[c]);if(g0.index)g.setIndex(g0.index);for(const q of g0.groups)g.addGroup(q.start,q.count,q.materialIndex);g.boundingSphere=g0.boundingSphere;g.boundingBox=g0.boundingBox;g.userData=g0.userData;S.m.push({o,g0,g,da,aa,n,pr,dp});}}
   if(Math.abs(S.k-k)<0.001)return;S.k=k;for(const m of S.m){if(!(k>0)){m.o.geometry=m.g0;continue;}const p=m.g.attributes.position.array;for(let i=0;i<p.length;i++)p[i]=m.da[i]+(m.aa[i]-m.da[i])*k;m.g.attributes.position.needsUpdate=true;m.o.geometry=m.g;}}
