@@ -311,3 +311,38 @@ Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho gu
 - **Guardiano:** `npm run portatore-2145` (seme 4 h1): distanza massima pallone-portatore in corsa verde 1,89 u, rosso 4,37 u.
 - **duello-perso-1593:** col 2145 anche il rosso del 1593 prende il pallone (fermo 0,15 s, non separava piu'); il suo rosso ora spegne anche `__CPM_NO_G2145` (vincitore fermo 2,8 s che non prende mai il pallone: il difetto al massimo).
 - **Controlli:** gate verde (00001505), perde-palla-1594, duello-perso-1593, allungo-605 verdi.
+
+## Giro 2146 · PO-2373 — Sul duello perso in attacco il difensore scivola solo se il testo lo dice
+
+**Difetto (test critico 25/12, partite vere su 7.999.700):** quattro duelli persi su quattro col difensore in scivolata e poi disteso,
+anche con «La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone» o «entra pulito… niente fallo».
+
+**Causa misurata:** nel ramo del dribbling perso (src/12, `fireConclusion`) e nella corsa a chiudere del giro 665 il difensore riceveva
+sempre `_mateFx` «tackle» (clip slide-tackle); finita quella, `opp_tackle` rimontava da solo la scivolata di ripiego.
+
+**Correzione:** `_gestoPersa2146` sceglie il contrasto in piedi (`contrasto582`) se la frase d'esito non nomina scivolata/tackle/falciata;
+il difensore porta `_g2146` e la scivolata di ripiego di `opp_tackle` non riparte per lui. Rosso `__CPM_NO_G2146`; `__CPM_TX2146`
+forza la frase sul banco.
+
+**Misure:** banco gi30 k0 fail: verde contrasto582 una volta sola (prima: slide-tackle); con la frase «entra in scivolata» slide-tackle;
+rosso slide-tackle. Partita vera seme 5 scena 1 (la frase del test critico): nessun difensore a terra. chiusura-665 verde 5/5 (il suo braccio
+rosso non separa gia' sul commit 9a2b6a25, prima di 2145/2146: duello 2,51 u). Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-piedi-2146` (tre bracci: verde · testo · rosso).
+
+## Giro 2147 · PO-2374 — Nel duello perso dall'eroe il difensore interviene una volta, al contatto, e in piedi
+
+**Difetto (rifilmato sulla 7.999.702/703, seme 5 scena 1, seme 6 scena 3, seme 3 scena 4):** il difensore entra ancora in scivolata.
+
+**Causa misurata:** il motore della partita consegna l'evento `contrasto` (modo «scivolata» se il difensore e' nella sua trequarti) gia'
+in `hl_choose`, e `BRAIN_GESTI` montava mx-soccer-tackle 1,2 s prima del contatto; poi il canale della scena (giro 2146) suonava un
+secondo intervento. Registro `__CPM_SCENA23`: montati `tackle` (hl_choose) poi `contrasto` (hl_result) sullo stesso corpo.
+
+**Correzione (src/12):** `_salta2147` — l'evento di scena con l'eroe come vittima (`su.eroe`) negli `hl_*` non monta gesti dal motore: lo
+suona solo il canale della scena, al contatto, con la regola della frase. `_modo23` segue la frase; la scivolata di ripiego di
+`opp_tackle` non riparte per il difensore del 2146 neppure col modo «piedi». Rosso `__CPM_NO_G2147`.
+
+**Misure:** seme 5 scena 1: verde contrasto582 una volta; rosso mx-soccer-tackle poi contrasto582. Seme 3 scena 4: un solo contrasto582.
+duello-piedi-2146 verde. Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-motore-2147` (partita vera, verde + rosso).

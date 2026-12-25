@@ -511,6 +511,10 @@ function candidatiEroe23(avatarId){
   let c=giov.filter(r=>r.k===k&&r.h===h);if(c.length<4)c=c.concat(giov.filter(r=>r.k===k&&r.h!==h));
   return c.slice(0,24).map(r=>r.n);
 }
+/* [giro 2308 · PO-2535] CHI E' L'EROE SI DICHIARA IN UN PUNTO SOLO. Lo faceva soltanto CareerApp: nei provini, che vengono prima della carriera, il corpo dell'eroe prendeva un volto
+   sorteggiato dal nome e non quello scelto alla creazione (misurato dal menu: scelto 1, in campo 63, lo stesso di un avversario), ne' altezza e peso scelti; e chi cominciava una carriera
+   nuova dopo averne aperta un'altra aveva ancora i dati di quella. Lo chiamano CareerApp, TrialFlow (club granata) e OffersScreen. */
+function pubblicaEroe23(player){if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}}
 function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)||null;}catch(_e){return null;}}
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */

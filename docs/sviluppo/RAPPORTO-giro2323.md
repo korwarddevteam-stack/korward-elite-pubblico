@@ -17,3 +17,6 @@ Dopo: 2 scatti; massimo circa 40-42 gradi (dentro tuffi veloci, non isolato). Ma
 - `tuffo-braccio-2000`: una corsa rossa su tre, con 0 salti ma clip «null» (il campionamento ogni 200 ms non ha visto la clip); le altre due verdi. Intermittente da sistemare. Legge le ossa fuori dal disegno: non misura il 2323.
 - Verdi: mani-parata-1680, presa-tenuta-1681, mani-riflesso-1682, rigori-parata-1685, pallone-in-mano-2030, inchino-1684, gomito-1592, disegno-1957, mappa-unica.
 - Non girati: partita-vera, career-critical, design-system, replay. Costo per fotogramma non misurato (16 ossa).
+
+### Unione con la 7.999.705
+Conflitto sulla riga del disegno col giro 2232 (corpi leggeri): tenuti entrambi, il raccordo sta fuori. Rifatti dopo l'unione: validate-situations, braccia-portiere-2323, portiere-fluido-2268, mappa-unica, test:logic. Gli altri sono di prima dell'unione.
