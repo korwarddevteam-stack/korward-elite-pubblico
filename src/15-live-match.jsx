@@ -75,7 +75,7 @@ function scalaTesto1545(){try{if(_sc1545==null||_sc1545.w!==window.innerWidth){l
   if(!e){e=document.createElement('span');e.id='cpm-sc1545';e.setAttribute('aria-hidden','true');e.style.cssText='position:absolute;left:-9999px;top:0;font-size:20px;line-height:1;visibility:hidden';e.textContent='M';document.body.appendChild(e);}
   _sc1545={w:window.innerWidth,k:(parseFloat(getComputedStyle(e).fontSize)||20)/20};}return _sc1545.k;}catch(_e){return 1;}}
 function testoGrande1545(){if(typeof window==='undefined'||window.__CPM_NO_G1545)return false;try{return (typeof testoGrande234==='function'&&testoGrande234())||scalaTesto1545()>=1.15;}catch(_e){return false;}}
-function durataEsitazione221(dd){return dd>60?16000:dd>35?12000:9000;}
+function durataEsitazione221(dd){return(dd>60?16000:dd>35?12000:9000)*(senzaFretta2248()?4:1);/* [giro 2248] «Senza fretta» in Accessibilita' */}
 function _tocco292(){try{return _pctab292()&&window.innerWidth>=640&&!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches);}catch(_e){return false;}}
 /* [7.662.0 — L2 DELLA LIBRERIA AZIONI SALIENTI: IL COMPOSITORE, DIETRO IL VETRO.
    Direttiva PO 29/08 («libreria ampia, mai ripetitiva») → docs/LIBRERIA-AZIONI-SALIENTI.md +
