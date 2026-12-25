@@ -44,3 +44,25 @@ Memoria: otto aperture e chiusure di fila, 19-22 MB stabili, nessuna tela rimast
 - Causa: finito lo sguardo il busto tornava verso la camera mentre la mano restava sul petto di lui: serviva un braccio quasi teso attraverso la pancia.
 - Correzione: in coppia lei resta di tre quarti verso di lui (testa verso la camera), gomito in basso e in fuori, mano sul lato vicino del petto.
 - Guardiano braccia-vita-2570: per tutta la durata, in quattro punti del braccio, un raggio dal davanti deve incontrare prima la manica del busto (max 8 cm); gomito non oltre 5 cm dentro la linea della spalla (misurato 4,4: una mano che arriva al petto di chi sta accanto porta per forza il gomito un po' avanti).
+
+## Si arriva davvero a queste scene? (25/12)
+Carriere simulate sugli handler veri del gioco (base carriere-intere-1245), il giocatore accetta l'invito quando compare e rinnova il contratto; nessuna forzatura della vita privata.
+Dieci carriere (tre da 11 stagioni, sette da 9: nessuna portata fino al ritiro). Eta' dell'incontro · nozze · figlio; soldi per la casa in citta' e per quella al mare:
+- Primavera, 4 carriere da 16 anni: 20 · 21 · 22; casa a 18 (una a 20), mare a 20-21 (una a 24).
+- Club piccolo da 20 anni, 2 carriere, e riserva in un grande club da 21: 21-22 · 22-23 · 23-24; casa a 20-21, mare a 24-25.
+- Attaccante debole da 24 anni (OVR 48), 2 carriere: 25-27 · 26-28 · 27-29; casa a 24, mare a 30 in una, mai nell'altra.
+- Veterano da 29 anni, 1 carriera: 30 · 31 · 32; casa a 29, mare a 31.
+Tutti ci arrivano: frequenze e soglie non toccate. Limite: simulazione senza finestre, quindi la concorrenza fra finestre e' stata misurata a parte, qui sotto.
+- Trovato: nella settimana delle nozze (una all'anno) in 3 prove su 8 «La tua storia» prendeva la finestra e il matrimonio restava un riquadro chiuso in Home. Ora quella settimana la finestra e' delle nozze (8 su 8). Rosso __CPM_NO_G2575C, guardiano nozze-finestra-2575.
+- Trovato: dopo la nascita la vita privata taceva per sempre; il figlio cresceva solo nelle scene. Ora quattro tappe (1, 4, 6, 10 anni), una volta ciascuna, morale +3, diario; a 4 anni scena 3D col pallone. Campo pigro life.cresc: un salvataggio vecchio vede solo la tappa della sua eta'. Rosso __CPM_NO_G2575B, guardiano figlio-2575.
+- Nelle scene il figlio era un ragazzo rimpicciolito e serio: testa in proporzione all'eta', sorriso, labbra e sopracciglia.
+- Lettera d'addio: «nostro figlio» (il figlio e' uno), prima «nostri figli».
+
+## Il bambino meno rigido (seconda rifinitura, richiesta dal secondo occhio)
+- La mano del papa' spariva dietro la testa del figlio: ora si vede, sulla testa se e' alto meno di 1,02 m, sulla spalla vicina se e' piu' alto.
+- Il bambino stava sull'attenti: gomiti un po' piegati, guarda il papa' mentre i genitori guardano lui, e nel «primo pallone» tiene la palla sotto il braccio.
+- La copia delle rotazioni dal corpo adulto gli lasciava il palmo sinistro girato in avanti: le mani si orientano sulle sue ossa (`mani2575`), e la palla si appoggia al palmo vero.
+- Guardiano braccia-vita-2570: palla fra 0 e 8 cm dal polso del bambino, letta per tutta la scena. Rosso `__CPM_NO_G2575B`.
+- Terzo passaggio: il corpo-guida ha le braccia piu' corte di quelle del bambino e arrivava sempre teso (gomiti 173-177, polso con la palla 57). Il gomito si risolve sulle ossa del bambino: 151-155 a braccia libere, 125 con la palla, polso 31 al massimo.
+- Mano del papa': col figlio di 9 anni spariva dietro il collo, ora sta sulla spalla; nel primo pallone il braccio non e' piu' teso (140-159).
+- Guardiano braccia-vita-2570: misura anche le braccia del bambino (ossa `L_/R_`), rosso se il gomito supera 172.
