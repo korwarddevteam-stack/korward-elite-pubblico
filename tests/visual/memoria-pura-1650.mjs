@@ -24,7 +24,10 @@ const agg = () => page.evaluate(() => Object.getOwnPropertyNames(window).filter(
 const a0 = await agg(); console.log('RIS agganci __CPM* all\'apertura:', a0.length, a0.slice(0, 10).join(','));
 const leggi = async () => { const grezzo = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)); const n = (await agg()).length;
   await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage');
-  const gc = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)); const tele = await page.evaluate(() => document.getElementsByTagName('canvas').length); return { grezzo, gc, agganci: n, tele }; };
+  const gc = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)); const tele = await page.evaluate(() => document.getElementsByTagName('canvas').length);
+  /* stessa lettura dopo 6 s e dopo 20 s (con due GC ogni volta): distingue un picco del momento da una scena non liberata */
+  const dopo = async (ms) => { await sleep(ms); await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); return page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)); };
+  const gc6 = await dopo(6000), gc20 = await dopo(14000); return { grezzo, gc, gc6, gc20, agganci: n, tele }; };
 const bottoni = () => page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).map(b => b.innerText.replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean));
 const clic = async (re) => {
   const t = await page.evaluate((src) => { document.querySelectorAll('[data-pura]').forEach(e => e.removeAttribute('data-pura')); const r = new RegExp(src, 'i'); const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).find(b => r.test(b.innerText.replace(/\s+/g, ' ').trim())); if (!b) return null; b.setAttribute('data-pura', '1'); return b.innerText.replace(/\s+/g, ' ').trim().slice(0, 30); }, re.source);
@@ -57,7 +60,7 @@ while (fatte < N && (Date.now() - t0) / 1000 < MAXS) {
   if (toccato && process.env.CPM_VERBOSO) console.log('TOCCO', Math.round((Date.now() - t0) / 1000), toccato);
   await sleep(1200);
 }
-console.log('TABELLA n | heap grezzo | heap dopo GC | agganci __CPM* | tele'); righe.forEach((r, i) => console.log(`${i + 1} | ${r.grezzo} | ${r.gc} | ${r.agganci} | ${r.tele}`));
+console.log('TABELLA n | grezzo | GC subito | GC +6s | GC +20s | agganci __CPM* | tele'); righe.forEach((r, i) => console.log(`${i + 1} | ${r.grezzo} | ${r.gc} | ${r.gc6} | ${r.gc20} | ${r.agganci} | ${r.tele}`));
 console.log('ERRORI', errori.length, errori.slice(0, 3).join(' || '));
 console.log(fatte >= N ? 'ESITO: partite giocate ' + fatte : 'ESITO: NON GIUDICATO (partite ' + fatte + '/' + N + ')');
 await browser.close(); srv.close(); process.exit(fatte >= N ? 0 : 2);

@@ -9,7 +9,7 @@ on:
         default: '1'
       partite:
         description: 'partite vere di fila'
-        default: '5'
+        default: '8'
   push:
     branches: [claude/project-thread-1hqbdu]
     paths: [".github/workflows/memoria-pura-1650.yml"]
@@ -43,7 +43,7 @@ jobs:
       - name: Sonda pura
         working-directory: tests/visual
         run: |
-          CPM_VERBOSO=1 CPM_PARTITE="${{ inputs.partite || '5' }}" CPM_MAX_S=6000 node memoria-pura-1650.mjs 2>&1 | tee ../../pura.log
+          CPM_VERBOSO=1 CPM_PARTITE="${{ inputs.partite || '5' }}" CPM_MAX_S=9000 node memoria-pura-1650.mjs 2>&1 | tee ../../pura.log
       - name: Riepilogo
         if: always()
         run: |

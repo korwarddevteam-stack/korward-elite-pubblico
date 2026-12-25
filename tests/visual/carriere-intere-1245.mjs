@@ -83,6 +83,7 @@ async function giocaCarriera(nome, prof) {
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
     club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
+  if (process.env.CPM_POS) player.position = process.env.CPM_POS;
   if (prof.ruolo) player.squadRole = prof.ruolo;
   if (prof.caps0) { player.nationalCaps = prof.caps0; player.nationalGoals = prof.gol0; }
   await page.evaluate(p => localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: p })), player);
