@@ -27,3 +27,11 @@ Non girati: gate 191 scene, partita-vera, sentinelle (al treno).
 
 ## Giro 2790 · PO-3017 — La riunione della Nazionale
 Ottavi, quarti, semifinale e finale di Europeo e Mondiale: sala dell'albergo, commissario tecnico (`ctDiNazione`), compagni di Nazionale, una volta per gara (`naz2790`, aggancio in `startEuroMondialeMatch`). Rosso `__CPM_NO_G2790`, bracci N e NR dello stesso guardiano. Il braccio N ha trovato un difetto della prima stesura, corretto: i compagni seduti non avevano i nomi della rosa.
+
+## Giro 2791 · PO-3018 — Chi parla muove la bocca, e i ritocchi visti da vicino
+- **Bocca ferma.** Chi parlava muoveva solo braccio e testa. Ora labbro inferiore e mento scendono a sillabe per la durata del testo (`bocca2791`, `voce2791`); gli altri stanno a bocca chiusa.
+- **Mister e vice con lo stesso volto.** Pescavano dallo stesso gruppo di ritratti. `facce2791` passa al volto successivo; su 40 riunioni i tre dello staff sono sempre diversi.
+- **Piedi dei seduti.** Le suole stavano da 26 mm sotto a 12 mm sopra il pavimento; ora entro 6 mm (`suole2791`).
+- **Inquadratura.** Nel terzo momento chi parla era tagliato sul bordo: la camera arretra.
+- **Uscita.** Nessuna scena, trama o materiale resta raggiungibile da `window`; tolta anche la maschera del test da sforzo di livello 3, che teneva viva la sua scena (`stato.bocca`).
+Rosso `__CPM_NO_G2791`, bracci K e KR di `riunione-2789`. Verdi sul build finale: riunione-2789, memoria-2576, staff-2576, test:logic, design-system, check-src.
