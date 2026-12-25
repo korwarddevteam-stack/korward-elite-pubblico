@@ -537,3 +537,17 @@ all'eroe) e gli fa fare una corsa di sostegno dietro: al passaggio sta a x 26,9 
 (dietro la palla) e serve un altro. Correzione (src/12, `mapCineActors`): il ricevente nominato resta fuori dal copione e tiene il suo
 punto. Rosso `__CPM_NO_G2532`. Guardiano `ricevente-2532` (due partite vere): verde usato 1, scartato 0, al lancio 9 (motore 9) e 6
 (motore 6); rosso al lancio 8 e 7.
+
+## Giro 2533 / PO-2760 — dopo la finta l'eroe non torna indietro
+
+Censimento a fotogrammi interi su semi nuovi (240-241, politiche assist e dribble), con conta automatica per corpo di giravolte, scatti
+e corse di schiena (posizioni ogni 0,1 s di scena). Il difetto più visibile: seme 241 highlight 2 «Finta e cambio di passo» riuscita,
+l'eroe a fine finta torna indietro di 2,1-2,4 u in un fotogramma. Trappola sul setter della x dell'eroe: lo scrive il blocco 7.999.92
+(chi riparte col pallone dopo un esito chance), che prende il punto di partenza all'elezione; per 0,3 s il corpo lo muove ancora il suo
+driver (24,2 → 26,7) e la prima scrittura lo riporta a 24,2. Ora, finché non scrive, il blocco segue corpo e pallone. Rosso
+`__CPM_NO_G2533`. Guardiano `balzo-2533` (salti all'indietro 0,8-6 u in hl_result): verde 0 su 439 scritture, rosso 1 (26,67 → 24,22).
+Visti e lasciati: lo stop secco di tutti all'apertura della scelta cade dentro lo stacco d'apertura (non si vede); l'avversario che
+dopo un recupero passa a 5 u dalla camera (seme 55 h1) non dipende dal giro 2428 (stessa distanza col rosso).
+Verifiche: gate PASS 00001505 · scatti-2212 verde · filtrante-intercetto rosso una volta (7,6 u) e verde rifatto (spegne il blocco 92: non
+dipende da questo giro) · daievai-92 KO anche col rosso `__CPM_NO_G2533` (pallone fermo 528-761 ms su gi152/gi179, a caso fra le corse):
+rosso già sulla base, non di questo giro.
