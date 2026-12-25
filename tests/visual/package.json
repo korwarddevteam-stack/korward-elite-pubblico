@@ -2099,6 +2099,7 @@
     "cerchio-2350": "node cerchio-2350.mjs",
     "intro-2351": "node intro-2351.mjs",
     "tunnel-siepe-2352": "node tunnel-siepe-2352.mjs",
+    "fascia-2441": "node fascia-2441.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
