@@ -724,3 +724,12 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - Due guardiani adeguati, perche' davano per scontato un fisioterapista immobile: `infermeria-1018` (strada delle mani del solo fisioterapista fino a 3 m sommati; i piedi restano fermi) e `seduto-1710` (giudica solo l'eroe).
 - Verdi: fascia-2441, lettino-2156, seduto-1710, infermeria-1183, infermeria-1018 verde (visita e fisio, chiusura a tempo), mappa-unica, test:logic 81/0. Non girati: bracci rossi di infermeria-1018, gate completo, partita-vera.
 - Foto: fisio-mani-2627.jpg (prima e dopo).
+
+## Giro 2628 / PO-2855: al murale ognuno si volta sui piedi
+- Difetto misurato: a meta' scena eroe e cinque tifosi cambiavano verso di 180 gradi nello stesso fotogramma, con la camera quasi ferma; prima della scopertura i tifosi erano statue per 3,6-4 secondi (caricamento compreso).
+- Correzione (src/16, `_volta2628`): si volta prima l'eroe, poi gli altri con partenze sfalsate; tre passi sul posto con un piede sempre piantato, lo sguardo accompagna il corpo; la camera scende sui volti in una ripresa sola; chi aspetta respira. La mano sul cuore parte a voltata finita.
+- Misure: al massimo 7,2 gradi per fotogramma (prima 180), partenze distribuite in 0,87 s, piede fermo entro 1,4 cm (mediana 0,07), statue fino a 0,5 s i tifosi e 0,9 s l'eroe.
+- Guardiano: `volta-2628`, rosso `__CPM_NO_G2628`. Verdi anche gente-2580 (braccio verde), mappa-unica, test:logic 81/0. Non girati: braccio rosso di gente-2580, gate completo, partita-vera.
+- La sonda `fluidita-2224` ora legge anche le ossa dei bambini: scuola calcio, ospedale e autografi senza scatti ne' statue.
+- Misurate e a posto anche nozze, neonato, casa al mare, discorso del presidente, trainer, mental coach, preparatore, investimenti, accademia, vivaio.
+- Foto: volta-2628.jpg.
