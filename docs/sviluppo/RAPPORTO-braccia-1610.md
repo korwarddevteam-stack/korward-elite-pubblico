@@ -619,3 +619,13 @@ Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste
 - `capelli-1029` riparato: dal giro 1521 i corpi nascono uno alla volta e le mappe non si moltiplicano piu' da sole; il braccio rosso spegne anche quello (rosso 9 mappe, verde 3).
 - `vesti-1522` (ritiro): immagini identiche fra i bracci, ma il fermo piu' lungo ora e' il primo disegno della scena (programmi della scheda grafica, 2-3,7 s sul banco senza scheda), uguale nei due bracci. Provata e SCARTATA la nascita della squadra un corpo alla volta: il fermo di 1,1-1,3 s si spezza, ma la scena e' pronta 3 s dopo e il fermo maggiore resta. Voce per le prestazioni.
 - Corpi aggiornati (mani dei giri 2113 e 2182): riguardati da vicino autografi, ospedale, scuola, beneficenza, firma, ufficio, panchina: nessun difetto.
+
+## Giro 2346 · PO-2573 — Autografi: la mano non salta più fra una firma e l'altra
+Causa: il ciclo della firma dura 3,2 s e nel fotogramma in cui ricomincia la punta della penna tornava dalla fine all'inizio del foglio (7,8 cm in un fotogramma, camera ferma).
+Ora torna indietro a penna alzata fra 2,45 e 3,15 s. Polso al massimo: 2,35 m/s prima, 0,41 dopo. Guardiano `autografi-1719` (tetto del polso da 4 a 1 m/s, braccio rosso `__CPM_NO_G2346`).
+Foto: `autografi-2346-prima-dopo.jpg`.
+Sonda `fluidita-2224` corretta: scarta gli scatti coperti dal velo nero (filtro CSS, invisibile nelle foto della tela) o da uno stacco di camera.
+Sospetti chiusi senza modifiche: spogliatoio (mani a 0,13 s sotto il velo; arresto a fine scena, a dissolvenza in corso da 0,9 s), autografi a 6,3 s (stacco), firma (cambio di posto a schermo nero),
+scuola calcio (saltello registrato a 0,77 s dentro la clip: prima e ultima chiave sono uguali). Galà e parata: nessuno scatto.
+Non corretto: fra le due firme il cartoncino torna bianco in un fotogramma, senza che lo si veda cambiare.
+Non girati: gate completo, partita-vera.
