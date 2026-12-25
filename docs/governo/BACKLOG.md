@@ -640,6 +640,16 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2487 | 24/12 | giro 2260: stadi con meno triangoli | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
 | PO-2500 | 24/12 | giro 2273: highlights dell'eroe | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
 | PO-2505 | 24/12 | giri 2278-2279: il procuratore chiede della squadra del cuore | giro (treno 25/12) | FATTO — su main con la 7.999.703 (25/12) | — | — | — | — |
+| PO-2349 | 24/12 | giro 2121 bis: fiato dopo l'esultanza | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2350 | 24/12 | giro 2121 ter: fiato dopo un tiro sbagliato | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2373 | 24/12 | giro 2146: contrasto in piedi sul duello perso | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2395 | 24/12 | giro 2168: niente scatto all'inizio del gioco | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2428 | 24/12 | giro 2201: passate anti-sfarfallio più leggere | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2459 | 24/12 | giro 2232: calciatori piccoli con forma leggera | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2488 | 24/12 | giro 2261: retro dei cartelloni | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2501 | 24/12 | giro 2274: camera sul compagno nel tiro fuori | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2525 | 24/12 | giro 2298: colori delle scene fuori partita più veloci | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2535 | 24/12 | giro 2308: volto scelto alla creazione nei provini | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
