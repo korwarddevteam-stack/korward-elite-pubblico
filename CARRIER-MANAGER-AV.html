@@ -90987,6 +90987,27 @@ function effetti2243(p,ef,x){const o=[],e=ef||{},cl=(v,a,b)=>Math.max(a,Math.min
   una("chem","Intesa di squadra",p.teamChemistry||60,0,0,100,1);
   {const c=Math.round(p.bankBalance||0),v=e.bank!=null?Math.max(0,Math.round(c+e.bank))-c:0;if(v)o.push({k:"bank",n:"Conto",t:(v>0?"+":"−")+fmtEuro23(Math.abs(v)),buono:v>0});}
   if(x&&x.bond)o.push({k:"bond",n:"Legame con "+x.chi,t:(x.bond>0?"+":"−")+Math.abs(x.bond),buono:x.bond>0});return o;}
+/* [giro 2729 · PO-2956] SETTIMANA NORMALE DA PROFESSIONISTA, dal fischio finale al calcio d'inizio dopo. MISURATO giocando (Augusta, stagione 2, sett. 12-18):
+   in sette settimane la Home si era fermata cinque volte su una finestra con un tasto solo. Tre di quelle finestre sono NOTIZIE («Il progetto del club»,
+   «Cambio di clima», «Il mondo fuori»): si leggevano e si chiudevano, senza una scelta. Ora la notizia e' una riga in cima alla Home (titolo ed effetto, il tocco apre il racconto) per tutta la
+   sua settimana, con l'effetto che ha avuto; effetto, diario e registro sono quelli di prima. Una notizia a settimana, le altre aspettano. Restano finestre le
+   scelte, la vita privata, lo spogliatoio, «La tua storia» e i verdetti. Sotto ?cpmtest=1 spento salvo __CPM_G2729 (le sonde vecchie leggono i riquadri).
+   Rosso __CPM_NO_G2729. */
+function _g2729(n){try{return !window["__CPM_NO_G"+(n||2729)]&&(!_CPM_TEST||!!window.__CPM_G2729);}catch(_e){return false;}}
+const VOCI2729=[["morale","Morale",70],["popularity","Popolarità",30],["coachTrust","Fiducia del mister",60],["teamChemistry","Intesa di squadra",60]];
+function applica2729(p,nv){const q=nv.f(p),eff=VOCI2729.map(([k,n,d])=>{const v=Math.round(q[k]==null?d:q[k])-Math.round(p[k]==null?d:p[k]);return v?{n,t:(v>0?"+":"−")+Math.abs(v),buono:v>0}:null;}).filter(Boolean);
+  return{...q,nov2729:{s:p.season||1,w:p.week||1,e:nv.e,t:nv.t,d:nv.d,eff}};}
+function Notizia2729({n}){const[ap,setAp]=useState(false);return(<section data-cpm="notizia2729" data-aperta={ap?1:0} aria-label={n.t} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* una riga sola in cima, come quella della settimana (giro 1265): titolo ed effetto; il tocco apre il racconto. Sotto la carta «Prossima» finiva due schermate piu' giu' (misurato: 1424 px su 758) */}
+  <button type="button" data-cpm="notizia2729-apri" aria-expanded={ap} onClick={()=>setAp(a=>!a)} className="cpm-press cpm-focus" style={{width:"100%",minHeight:44,display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.xs}px ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>
+    <span aria-hidden="true" style={{flexShrink:0,fontSize:FS.body,lineHeight:1.2}}>{n.e}</span>
+    <span style={{flex:"1 1 0",minWidth:0,fontSize:FS.small,lineHeight:1.25,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{n.t}</span>
+    {(n.eff||[]).slice(0,1).map(x=><span key={x.n} className="cpm-num" style={{flexShrink:0,...fsTV(FS.caption,FW.bold),color:x.buono?TH.txGreen:TH.txRed}}>{x.n==="Fiducia del mister"?"Fiducia":x.n==="Intesa di squadra"?"Intesa":x.n} {x.t}</span>)}
+    <span aria-hidden="true" style={{flexShrink:0,color:TH.muted,fontSize:FS.small,display:"inline-block",transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span>
+  </button>
+  {ap&&<div data-cpm="notizia2729-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:`0 ${SP.md}px ${SP.md}px`}}>
+    <div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{n.d}</div>
+    {(n.eff||[]).length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{n.eff.map(x=><span key={x.n} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:TH.bgRed,color:x.buono?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.t}</span>)}</div>}
+  </div>}</section>);}
 function _g2119(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2119);}catch(_e){return true;}}
 /* [giro 2164 · PO-2391] AL MASSIMO UNA FINESTRA DA SOLA A SETTIMANA. Misurato (carriera 691, prima settimana da professionista,
    save-1531, 360x640 testo +30%): la Home apriva da sola tre finestre _pop224 in fila («La tua storia», «Cambio di clima» col mister,
@@ -93194,16 +93215,35 @@ const getThisWeekMatchday=()=>{
      vive da sola 0,7 s dopo, col gestore di sempre (liveCurrentWeek: stessi sorteggi, stessi effetti). Se nel frattempo si apre un'altra
      finestra o il giocatore tocca qualcosa non succede nulla e il tasto resta li'. Dopo una partita, giocata o simulata, NON parte: li' c'e'
      il risultato da leggere. Prima stagione esclusa fino alla settimana 3 (la guida insegna quel tasto). Rosso __CPM_NO_G2391. */
+  const nov2729Ref=useRef(null);
+  useEffect(()=>{const nv=nov2729Ref.current;if(!nv||screen!=="dashboard")return;nov2729Ref.current=null;const s=player.season||1,w=player.week||1;
+    setPlayer(p=>(p.nov2729&&p.nov2729.s===s&&p.nov2729.w===w)||(p.season||1)!==s||(p.week||1)!==w?p:applica2729(p,nv));});// eslint-disable-line
+  const _occupata2391=()=>!!(["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
   const vai2391Ref=useRef(null);const[tick2391,setTick2391]=useState(0);const[via2391,setVia2391]=useState(0);
   const _arma2391=(dw)=>{const s=player.season||1,w=(player.week||1)+dw;if((typeof window!=='undefined'&&window.__CPM_NO_G2391)||w>38||(s===1&&w<=3))return;vai2391Ref.current={s,w};if(!dw)setTick2391(t=>t+1);};
   useEffect(()=>{const a=vai2391Ref.current;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1))return;
     const giu=()=>{vai2391Ref.current=null;};document.addEventListener("pointerdown",giu,true);
-    const t=setTimeout(()=>{document.removeEventListener("pointerdown",giu,true);if(vai2391Ref.current)setVia2391(x=>x+1);},700);
+    const t=setTimeout(()=>{document.removeEventListener("pointerdown",giu,true);if(vai2391Ref.current)setVia2391(x=>x+1);},a.ms||700);
     return()=>{clearTimeout(t);document.removeEventListener("pointerdown",giu,true);};},[player.season,player.week,tick2391]);// eslint-disable-line
-  useEffect(()=>{if(!via2391)return;const a=vai2391Ref.current;vai2391Ref.current=null;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1)||player.weekLived)return;
-    if(["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'))return;
+  useEffect(()=>{if(!via2391)return;const a=vai2391Ref.current;vai2391Ref.current=null;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1)||!!player.weekLived!==!!a.avanza)return;
+    if(_occupata2391())return;
     try{if(_CPM_TEST)(window.__CPM_G2391=window.__CPM_G2391||[]).push({s:a.s,w:a.w});}catch(_e){}
+    if(a.avanza){gara2730.current=null;handleContinua();return;}
     liveCurrentWeek();},[via2391]);// eslint-disable-line
+  /* [giro 2730 · PO-2957] DOPO UNA PARTITA GIOCATA la settimana nuova si vive da sola, come dopo «Avanza Settimana» (giro 2391). Il 2391 la escludeva
+     perche' in Home c'era il risultato da leggere: chi ha GIOCATO l'ha gia' letto nelle quattro schede, e l'unica cosa da fare era toccare «Vivi la
+     Settimana». Aspetta 1,5 s, si annulla se tocchi qualcosa o se c'e' un'altra finestra; dopo una partita SIMULATA non parte. Rosso __CPM_NO_G2730.
+     [giro 2731 · PO-2958] Dopo la gara della Nazionale la settimana e' finita e in Home restava solo «Avanza Settimana»: col club la settimana passa da
+     sola a fine partita, ora anche con la Nazionale (mai se c'e' un'altra gara da giocare o oltre la 37). Rosso __CPM_NO_G2731.
+     Se dopo il fischio si apre una finestra (intervista, verifica, procuratore) si riparte quando si chiude. */
+  const schermo2730=useRef(null),gara2730=useRef(null),ctx2730=useRef("career"),iv2730=useRef(false);
+  const _dopoGara2730=()=>{const a=gara2730.current,s=player.season||1,w=player.week||1,g=a&&a.c;try{if(_CPM_TEST)(window.__CPM_G2730W=window.__CPM_G2730W||[]).push({a,s,w,viva:!!player.weekLived,l:getContinuaState().label});}catch(_e){}if(!a||a.s!==s||a.w!==w||!_g2729(2730)||g==="primaSquadra912"||w>38||(s===1&&w<=3)||(typeof window!=='undefined'&&window.__CPM_NO_G2391))return;
+    if(!player.weekLived)vai2391Ref.current={s,w,ms:1500};
+    else if(_g2729(2731)&&w<38&&!player.injured&&/^(nation|euroMondiale)/.test(g)&&getContinuaState().label===L.advanceWeek)vai2391Ref.current={s,w,ms:1500,avanza:1};
+    else return;setTick2391(t=>t+1);};
+  useEffect(()=>{if(screen==="match")ctx2730.current=matchContext||"career";},[screen,matchContext]);
+  useEffect(()=>{const da=schermo2730.current;schermo2730.current=screen;if(da!=="match"||screen!=="dashboard")return;gara2730.current={c:ctx2730.current,s:player.season||1,w:player.week||1};_dopoGara2730();},[screen]);// eslint-disable-line
+  useEffect(()=>{if(!gara2730.current)return;const c=screen==="dashboard"&&!!(interviewFeedback||_occupata2391()),era=iv2730.current;iv2730.current=c;if(era&&!c&&screen==="dashboard")_dopoGara2730();});/* chiusa l'ultima finestra del dopo partita (intervista, verifica, procuratore) si riparte da qui */
 
   /* [giro 163 · PO-356 idea 3, decisioni PO 11/11: «solo in Primavera», «si ferma solo sui momenti importanti (partite chiave,
      chiamate, mercato), non sugli impulsi di routine»] «VAI AL PROSSIMO MOMENTO IMPORTANTE». Non e' un quarto percorso della
@@ -94555,6 +94595,9 @@ const getThisWeekMatchday=()=>{
      uno alla volta: il primo che si disegna prende la finestra, gli altri aspettano che sia risolto. Sotto ?cpmtest=1 restano riquadri
      (le sonde cliccano la home) salvo __CPM_POP224; rosso __CPM_NO_POP224. */
   let _popTaken224=false;
+  /* [giro 2729] le notizie senza scelta non passano dalla finestra: la prima della settimana si applica da sola (effetto sotto) e resta scritta in Home */
+  const _notizia2729=(nv)=>{if(!nov2729Ref.current&&!(player.nov2729&&player.nov2729.s===(player.season||1)&&player.nov2729.w===(player.week||1)))nov2729Ref.current=nv;return null;};
+  nov2729Ref.current=null;
   /* [7.999.159 PO-224, collaudatrice giro 6 e rilascio giro 3] la finestra non si apre SOTTO un altro dialogo bloccante (il confronto col procuratore, non chiudibile, la copriva in 90 settimane su 92 della sonda; la finestra della settimana): aspetta che si chiuda. Estesa ai riquadri con scelta del censimento: «La tua storia», scelte narrative, esonero, procuratore (ingaggio e boutique/global). */
   const _nozze2575=()=>{try{const L=player.life;if(!L||L.stage!=='coppia'||(player.week||1)!==1)return false;const v=lifeView(player);return !!(v&&v.st==='matrimonio');}catch(_e){return false;}};
   const _pop224=(node)=>{if(!node)return null;const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_POP224||(_CPM_TEST&&!_w.__CPM_POP224))return node;if(_popTaken224)return null;if(!_w.__CPM_NO_G2575C&&!(node.props&&/Vita privata/.test(String(node.props.momento||"")))&&_nozze2575())return node;/* [25/12] la settimana delle nozze la finestra e' loro: il matrimonio ha una settimana l'anno e, se una storia prendeva il posto, restava un riquadro chiuso e slittava di un'estate (3 carriere su 8) */const _k2164=(player.name||'')+'|'+(player.season||1)+'|'+(player.week||1),_i2164=_id2164(node);const _co2164=!!(salta163&&salta163.fase==="corsa");if(_g2164()&&!_co2164&&_win2164.k===_k2164&&_win2164.id!==_i2164)return node;/* [giro 2164] una finestra da sola a settimana: le altre restano riquadri della Home (non durante «Vai al prossimo momento», che le sceglie da sola: salto-1100) */if(!_w.__CPM_NO_POPAP224&&React.isValidElement(node)&&node.props&&node.props.momento!=null)node=React.cloneElement(node,{momentoAperto:true});/* [7.999.160] in finestra la fisarmonica parte aperta: un tocco solo */if(!_w.__CPM_NO_POPWAIT224&&((player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent)||weekLiveModal||(!_w.__CPM_NO_IV224&&interviewModal)))return null;/* [7.999.161 PO-224, collaudatrice giro 8: a 360 px «La tua storia» stava sotto l'intervista «Zona Mista» settimanale] la finestra aspetta anche l'intervista. Rosso __CPM_NO_IV224 */_popTaken224=true;if(!_co2164&&_win2164.k!==_k2164){_win2164={k:_k2164,id:_i2164};if(_CPM_TEST)try{(window.__CPM_W2164=window.__CPM_W2164||[]).push(_k2164+' '+_i2164);}catch(_e){}}
@@ -101575,6 +101618,7 @@ const getThisWeekMatchday=()=>{
       {_card867()}{/* [giro 867 · PO-1003] la notte del mercato: sotto la presentazione, sopra il riquadro del mercato */}
       {tab==="dashboard"&&_g621()&&_merc621()}{/* [giro 621 · PO-795] il mercato aperto in primo piano: sotto le decisioni, sopra il tasto principale */}
       {_box1265()}{/* [giro 1265 · PO-1492] la settimana senza scelte: una riga sopra «Da decidere» */}
+      {tab==="dashboard"&&_g2729()&&player.nov2729&&player.nov2729.s===(player.season||1)&&player.nov2729.w===(player.week||1)&&<Notizia2729 n={player.nov2729}/>}{/* [giro 2729] */}
       {_g335()&&_cima335}{/* [giro 335 · PO-615, decisione PO: le decisioni in sospeso in un'unica sezione in cima alla Home, sotto la testata e sopra i tasti] */}
       {/* [6.5.4 collaudo PO] CTA PRIMARIA STICKY in cima al dashboard — «vivi settimana / gioca / avanza» sempre
           visibile senza scorrere (prima era in fondo alla prima card, sotto stats/forma → serviva scorrere). */}
@@ -102351,6 +102395,8 @@ const getThisWeekMatchday=()=>{
            quattro volte), ognuno chiuso da «la direzione del club è chiara». Nello stesso club e nella stessa stagione un annuncio nuovo arriva
            solo 6 settimane dopo il precedente e mai per tornare a uno stato gia' annunciato. Rosso __CPM_NO_G1829. */
         if(!(typeof window!=="undefined"&&window.__CPM_NO_G1829)&&seen&&seen.cid===(player.club?.id||player.club?.n)&&seen.season===(player.season||1)&&(((player.week||1)-(seen.w||0))<6||(seen.ks||[seen.k]).includes(pj.k)))return null;
+        const _fa2729=p=>({...p,clubProjSeen:{k:pj.k,cid:p.club?.id||p.club?.n,season:p.season||1,w:p.week||1,ks:[...(((p.clubProjSeen||{}).season===(p.season||1)&&(p.clubProjSeen||{}).cid===(p.club?.id||p.club?.n))?((p.clubProjSeen.ks)||[p.clubProjSeen.k]):[]),pj.k]},morale:clamp((p.morale||70)+(pj.tone==="good"?2:pj.tone==="bad"?-2:0),0,100),log:[`${pj.e} ${pj.t} — la direzione del club è chiara.`,...(p.log||[])].slice(0,60)});
+        if(_g2729())return _notizia2729({e:pj.e,t:pj.t,d:pj.d,f:(p)=>{const q=_fa2729(p);return{...q,diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pj.e,headline:pj.t,body:pj.d,color:TH.muted}])};}});
         return _pop224B(
         <Card momento="Il progetto del club" momentoInk={_n30(pj.tone==="bad"||pj.tone==="good"?"#fff":TH.text,undefined)}/* [G10] l'inchiostro segue il FONDO: col tono neutro questa card non e' scura ma `TH.card`, e il bianco dichiarato a mano dava bianco su bianco (misurato dalla griglia: 1,00:1) */ /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(pj.tone==="bad"?"linear-gradient(150deg,#2a1a0e,#33210f)":pj.tone==="good"?"linear-gradient(150deg,#1a1610,#2a2113)":TH.card,TH.card),border:_n30(pj.tone==="bad"?"1px solid #7a4a2a":pj.tone==="good"?"1px solid #8a6d1a":`1px solid ${TH.cardBorder}`,"1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30(pj.tone==="bad"?"#fdba74":pj.tone==="good"?"#fcd34d":TH.muted,pj.tone==="bad"?semTesto945("#fdba74"):pj.tone==="good"?semTesto945("#fcd34d"):TH.muted),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il progetto del club</div>
@@ -102361,7 +102407,7 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:_n30(pj.tone!=="neutral"?"rgba(255,255,255,0.78)":TH.muted,pj.tone!=="neutral"?TH.muted:TH.muted),lineHeight:1.5}}>{pj.d}</div>
             </div>
           </div>
-          <Btn v="outline" fw onClick={()=>setPlayer(p=>({...p,clubProjSeen:{k:pj.k,cid:p.club?.id||p.club?.n,season:p.season||1,w:p.week||1,ks:[...(((p.clubProjSeen||{}).season===(p.season||1)&&(p.clubProjSeen||{}).cid===(p.club?.id||p.club?.n))?((p.clubProjSeen.ks)||[p.clubProjSeen.k]):[]),pj.k]},morale:clamp((p.morale||70)+(pj.tone==="good"?2:pj.tone==="bad"?-2:0),0,100),log:[`${pj.e} ${pj.t} — la direzione del club è chiara.`,...(p.log||[])].slice(0,60)}))}>Si vede in campo →</Btn>
+          <Btn v="outline" fw onClick={()=>setPlayer(_fa2729)}>Si vede in campo →</Btn>
         </Card>);})()}
       {/* [7.55.0 ONDA 7 — §S6b] CAMBIO DI CLIMA — la TRANSIZIONE di stance di uno stakeholder (presidente/mister/
           curva) come EVENTO una-tantum (pattern clubProjSeen): fira solo verso stati FORTI, baseline seedato in
@@ -102371,17 +102417,19 @@ const getThisWeekMatchday=()=>{
         /* [giro 1851] il titolo della finestra diceva «Sponsor» (copiato dalla card degli sponsor): ora dice chi ha cambiato clima, e l'occhiello
            che lo ripeteva sparisce. Rosso __CPM_NO_G1851. */
         const _g1851=!(typeof window!=="undefined"&&window.__CPM_NO_G1851);
-        return _pop224B(
-        <Card momento={_g1851?`${ss.e} Cambio di clima · ${ss.label}`:"Sponsor"} momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
-          {_g1851?null:<div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>}
-          <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.86)",TH.muted),lineHeight:1.5,marginBottom:8}}>{ss.t}</div>
-          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};
+        const _fa2729=p=>{const _ds=deriveStances(p)||{cid:p.club&&(p.club.id||p.club.n)};const fx=ss.fx||{};
             /* [giro 1851 · PO-2078] il tocco fissava come «gia' detto» lo stato di TUTTI E TRE: chi era passato in silenzio a neutro (il presidente
                dopo «È tornato a sorridere») tornava contento e il diario lo ripeteva. MISURATO (Francia/FC Cremona S4): W6 e W15 «Il presidente:
                è tornato a sorridere in tribuna», in mezzo solo il cambio di clima del mister (W12) e nessun raffreddamento raccontato. Ora si
                aggiorna solo chi e' cambiato. Rosso __CPM_NO_G1851. */
             const _ss1851=(!(typeof window!=="undefined"&&window.__CPM_NO_G1851)&&p.stanceSeen&&p.stanceSeen.cid===_ds.cid)?{...p.stanceSeen,[ss.who]:ss.to}:_ds;
-            return{...p,stanceSeen:_ss1851,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};})}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
+            return{...p,stanceSeen:_ss1851,morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||30)+(fx.popularity||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ss.e,headline:`${ss.label}: cambio di clima`,body:ss.t,color:_n30(_up?TH.txGreen:"#dc2626",_up?TH.txGreen:semTesto945("#dc2626"))}]),log:[`${ss.e} ${ss.label}: ${ss.t}`,...(p.log||[])].slice(0,60)};};
+        if(_g2729())return _notizia2729({e:ss.e,t:ss.label+": cambio di clima",d:ss.t,f:_fa2729});
+        return _pop224B(
+        <Card momento={_g1851?`${ss.e} Cambio di clima · ${ss.label}`:"Sponsor"} momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30(_up?"linear-gradient(150deg,#0d2418,#12301e)":"linear-gradient(150deg,#2a1010,#331414)",TH.card),border:_n30(_up?"1px solid #1d6b45":"1px solid #7a2a2a","1px solid "+TH.cardBorder)}}>
+          {_g1851?null:<div style={{fontSize:FS.caption,color:_n30(_up?"#6ee7b7":"#fca5a5",_up?semTesto945("#6ee7b7"):semTesto945("#fca5a5")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{ss.e} Cambio di clima · {ss.label}</div>}
+          <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.86)",TH.muted),lineHeight:1.5,marginBottom:8}}>{ss.t}</div>
+          <Btn v={_up?"primary":"ghost"} fw onClick={()=>setPlayer(_fa2729)}>{_up?"Me lo tengo stretto →":"Rispondo sul campo →"}</Btn>
         </Card>);})()}
       {/* [7.29.0 ONDA 4 — §S10] SPONSOR — offerta a fascia di fama */}
       {tab==="dashboard"&&(!_g199()||!_g335())&&_sponsorCard335(false)}{/* [giro 335 · PO-615] con il blocco «Da decidere» acceso l'offerta sale li' (rosso __CPM_NO_G335: resta qui) */}
@@ -102717,6 +102765,10 @@ const getThisWeekMatchday=()=>{
       {/* [7.270.0 P2] IL MONDO TI ATTRAVERSA — rivale, ex compagni, ex club, CT */}
       {tab==="dashboard"&&(()=>{
         const wt=worldTouch(player);if(!wt)return null;
+        const _fa2729=p=>({...p,...wt.fx(p),
+            worldSeen:{s:p.season||1,w:p.week||1,k:[...(((p.worldSeen&&p.worldSeen.s===(p.season||1))?p.worldSeen.k:[])||[]),wt.k]},
+            log:[`${wt.e} ${wt.t}`,...(p.log||[])].slice(0,60)});
+        if(_g2729())return _notizia2729({e:wt.e,t:wt.t,d:wt.d,f:_fa2729});
         return _pop224(
         <Card momento="Il mondo fuori" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"13px 15px",background:_n30("linear-gradient(150deg,#0b1a22,#0f2430)",TH.card),border:_n30("1px solid #2a5a6b","1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30("#7dd3fc",semTesto945("#7dd3fc")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>Il mondo fuori</div>
@@ -102727,9 +102779,7 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.76)",TH.muted),lineHeight:1.55}}>{wt.d}</div>
             </div>
           </div>
-          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...wt.fx(p),
-            worldSeen:{s:p.season||1,w:p.week||1,k:[...(((p.worldSeen&&p.worldSeen.s===(p.season||1))?p.worldSeen.k:[])||[]),wt.k]},
-            log:[`${wt.e} ${wt.t}`,...(p.log||[])].slice(0,60)}))}>Ho letto →</Btn>
+          <Btn v="ghost" fw onClick={()=>setPlayer(_fa2729)}>Ho letto →</Btn>
         </Card>);})()}
       {/* [7.270.0 P4] IL LEDGER SI RISCUOTE — le parole tornano indietro, coi fatti alla mano */}
       {tab==="dashboard"&&(()=>{
