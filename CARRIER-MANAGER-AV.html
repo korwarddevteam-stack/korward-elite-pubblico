@@ -79089,6 +79089,9 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       else for(let i=0;i<12;i++){const l=new T.Mesh(new T.SphereGeometry(0.04,8,6),new T.MeshBasicMaterial({color:0xffd27a}));l.position.set(-3.3+i*0.6,0.43,0.62);scene.add(l);}
       camA=[0.1,1.85,6.6];camB=[0.3,1.75,3.9];guarda=[0,1.5,-0.8];}
     if(tipo==="ospedale"&&_g1775())guarda=[guarda[0],guarda[1]+0.42,guarda[2]];/* [giro 1775] lo striscione «Forza campioni» finiva sotto il titolo e il quarto basso del quadro era pavimento vuoto */
+    /* [giro 2447 · PO-2674] AL GRUPPO SI ARRIVA A META' SCENA. A scuola e in ospedale la camera raggiungeva l'eroe solo all'ultimo secondo: per quasi tutta la scena era lontano,
+       sopra mezzo quadro di pavimento. Ora arriva in meta' tempo e resta li' (la distanza finale e' quella che tiene dentro tutti, giro 1095). Rosso __CPM_NO_G2447. */
+    const g2447=!(typeof window!=='undefined'&&window.__CPM_NO_G2447)&&(tipo==='scuola'||tipo==='ospedale');
     cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
     /* ── i corpi ── */
     const uomini=[];let eroe=null,palla=null,piedi=null;const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
@@ -79166,7 +79169,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
         if(!SG1816.off&&typeof _sguardo891==='function'){try{if(!SG1816.f){SG1816.f=_sguardo891(eroe.av);if(!SG1816.f)SG1816.off=true;else SG1816.p=p.clone();}
           if(SG1816.f){SG1816.p.lerp(p,1-Math.exp(-dt/0.25));const no=typeof window!=='undefined'&&window.__CPM_NO_G1816,r=SG1816.f(no?1e-6:0.6,SG1816.p);if(r)stato.sguardo1816={err0:r.err0,err:r.err,giu0:r.giu0,giu:r.giu,rip:r.rip,n:((stato.sguardo1816&&stato.sguardo1816.n)||0)+1};}}catch(_e){SG1816.off=true;stato.err1816=String(_e&&_e.message||_e).slice(0,80);}}}
       if(stato._rec)stato._rec.visible=(Math.floor(now/500)%2)===0;if(stato.vivi1903&&(fot&1))stato.vivi1903.passo((now-(stato.t0||0))/1000);
-      const k=Math.min(1,(now-stato.t0)/DURATA863),e=k*k*(3-2*k);
+      const k=Math.min(1,(now-stato.t0)/DURATA863/(g2447?0.5:1)),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}/* [PO-1234] solo banco: primo piano di un bambino per la foto */
       if(stato.vivi1903&&stato.vivi1903.g2053)stato.vivi1903.vedi(cam);_antiZ1241(scene,'impegno',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
@@ -80130,6 +80133,16 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     box(8,lv===2?0.05:0.12,0.06,lv===2?new T.MeshBasicMaterial({color:_luce2416(T,homeHex,awayHex)}):std(homeHex,0.7),0,2.78,-2.23);/* la fascia del club sotto il soffitto */
     {const sof=new T.Mesh(new T.PlaneGeometry(8,8),std(lv===2?0x33363d:0xefe9dd,1));sof.rotation.x=Math.PI/2;sof.position.y=3.0;scene.add(sof);
       if(lv===1)for(let i=-3;i<=3;i++){box(8,0.06,0.08,std(0xe2dacb,1),0,2.97,i*1.1);box(0.08,0.06,8,std(0xe2dacb,1),i*1.1,2.97,0);}}
+    /* [giro 2446 · PO-2673] IL VOLTO DI CHI FIRMA. A 412x915 le due riprese larghe avevano al centro la libreria: l'eroe usciva dal bordo (restava il braccio), il presidente era
+       tagliato a meta'; nel primo piano mezzo quadro era la cartella scura. Ora la camera sta dalla parte del presidente: viso, mani, penna e foglio insieme. Da li' si vede
+       la parete che non c'era (alle spalle dell'eroe): carta, boiserie, porta e foto. E' a una faccia sola: per la foto finale la camera le sta dietro e non la vede. Rosso __CPM_NO_G2446. */
+    const g2446=!(typeof window!=='undefined'&&window.__CPM_NO_G2446)&&_g1029m();let parete2446=null;
+    if(g2446){const Z=3.9,gr=parete2446=new T.Group();gr.name='parete2446';scene.add(gr);const lam=(w,h,m,x,y,d)=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),m);q.rotation.y=Math.PI;q.position.set(x,y,Z-d);q.receiveShadow=true;gr.add(q);return q;};
+      const noce=std(lv?0x5b3a22:0xdfe2df,0.5),specchio=std(lv?0x4a3020:0xcfd4d1,0.5)/* [giro 2416] porta e parete dello stesso livello dell'ufficio */,ott=std(0xb08a3e,0.35);
+      lam(6.4,3.2,muroM,0,1.6,0);lam(6.4,1.0,boiserie,0,0.5,0.01);lam(6.4,0.05,cornice,0,1.02,0.02);if(lv)for(let i=0;i<7;i++)lam(0.82,0.62,specchio,-2.85+i*0.95,0.5,0.015);lam(6.4,lv===2?0.05:0.12,lv===2?new T.MeshBasicMaterial({color:_luce2416(T,homeHex,awayHex)}):std(homeHex,0.7),0,2.78,0.01);
+      lam(1.16,2.32,cornice,-2.25,1.16,0.03);lam(1.0,2.2,noce,-2.25,1.1,0.035);for(const x of [-2.48,-2.02])for(const [y,h] of [[0.5,0.7],[1.5,0.95]])lam(0.36,h,specchio,x,y,0.04);lam(0.05,0.16,ott,-1.83,1.05,0.045);
+      const foto=tela(256,180,(g,w,h)=>{g.fillStyle="#efe6d2";g.fillRect(0,0,w,h);const c=g.createLinearGradient(0,14,0,h-30);c.addColorStop(0,"#b9d3e6");c.addColorStop(0.5,"#e8ddc4");c.addColorStop(0.52,"#5f8f4a");c.addColorStop(1,"#3f6f35");g.fillStyle=c;g.fillRect(14,14,w-28,h-28);g.fillStyle="#8d8f96";g.fillRect(14,64,w-28,30);g.fillStyle=homeHex;for(let i=0;i<11;i++)g.fillRect(22+i*20,70,10,18);g.strokeStyle="rgba(255,255,255,0.7)";g.lineWidth=2;g.beginPath();g.ellipse(w/2,132,34,12,0,0,Math.PI*2);g.moveTo(w/2,94);g.lineTo(w/2,h-14);g.stroke();});/* lo stadio, incorniciato */
+      lam(1.06,0.78,cornice,-0.85,1.75,0.03);lam(0.96,0.68,new T.MeshStandardMaterial({map:foto,roughness:0.6}),-0.85,1.75,0.04);}
     /* ── la finestra sullo stadio (dietro il presidente, a destra) ── */
     const vista=tela(lv===1?512:768,lv===1?288:498,(g,w,h)=>{if(lv!==1){g.scale(w/1024,h/664);_vista2416(g,1024,664,lv,homeHex,awayHex,sigla);return;}/* [giro 2416] */const s=g.createLinearGradient(0,0,0,h*0.32);s.addColorStop(0,"#6fa6de");s.addColorStop(1,"#cfe5f7");g.fillStyle=s;g.fillRect(0,0,w,h*0.32);
       g.fillStyle="#5d6470";g.fillRect(0,h*0.2,w,h*0.18);for(let x=0;x<w;x+=6){g.fillStyle=(x/6)%3?"rgba(255,255,255,0.10)":"rgba(0,0,0,0.12)";g.fillRect(x,h*0.21,3,h*0.16);}
@@ -80213,6 +80226,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const lampo=new T.PointLight(0xffffff,0,12);scene.add(lampo);
     /* ── le inquadrature ── */
     const SH={largo:{p:[2.7,1.75,2.4],p2:[2.45,1.65,2.15],g:[0,0.92,0]},primo:_g1029m()?(_primo2037()||{p:[1.0,1.42,-0.18],p2:[0.92,1.34,-0.1],g:[0.22,0.8,0.27]}):{p:[0.66,1.1,-0.02],p2:[0.6,1.06,0.02],g:[0.22,0.8,0.27]},foto:{p:[0,1.42,3.4],p2:[0,1.4,3.15],g:[0,1.25,0.9]}};
+    if(g2446){SH.largo={p:[1.85,1.75,-1.75],p2:[1.7,1.66,-1.6],g:[0.08,0.95,0.42]};SH.primo={p:[1.15,1.5,-0.95],p2:[1.05,1.42,-0.85],g:[0.14,0.92,0.42]};SH.pres={p:[0.95,1.62,1.75],p2:[0.9,1.6,1.65],g:[0.0,1.0,-0.8]};}
     const setCam=(k,e)=>{const s=SH[k];cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);let gx=s.g[0];if(k==='foto'&&_g1617()){gx+=0.05;cam.position.x+=0.05;cam.position.z=Math.max(cam.position.z,0.9+_dist1617(cam)*(1.05-0.05*e));}cam.lookAt(gx,s.g[1],s.g[2]);};
     setCam('largo',0);stato.stanza=true;
     if(_g2413()){try{const L=trofei2413(trofei,club);stato.g2416.trofei=L.length;if(L.length){vet2416=vetrina2413(T,{trofei:L,liv:lv,c:homeHex,vetro:false});vet2416.position.set(-2.88,0,-1.1);vet2416.rotation.y=Math.PI/2;scene.add(vet2416);}}catch(_e){try{console.warn('vetrina2416',_e);}catch(_e2){}}}/* [giro 2416] i trofei vinti con questo club, accanto al mobile del presidente */
@@ -80326,7 +80340,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       if(nuovaFase!==fase){fase=nuovaFase;stato.fase=['carica','seduti','firma','sguardi','nero','foto'][fase];try{onFase&&onFase(stato.fase);}catch(_e){}}
       const vuoleNero=t0&&el>=TEMPI1019.nero[0]&&el<TEMPI1019.nero[1];if(vuoleNero!==nero){nero=vuoleNero;try{onNero&&onNero(nero);}catch(_e){}}
       if(fase===5&&!sciarpa&&E0&&P0){try{inPiedi();}catch(_e){stato.errore='foto: '+String(_e&&_e.message||_e).slice(0,100);}}
-      if(fase<=1)setCam('largo',Math.min(1,el/TEMPI1019.primo));else if(fase===2)setCam('primo',Math.min(1,(el-TEMPI1019.primo)/3));else if(fase===3)setCam('largo',1);else if(fase>=4)setCam('foto',Math.min(1,Math.max(0,(el-TEMPI1019.foto)/4)));
+      if(fase<=1)setCam('largo',Math.min(1,el/TEMPI1019.primo));else if(fase===2)setCam('primo',Math.min(1,(el-TEMPI1019.primo)/3));else if(fase===3)setCam(SH.pres?'pres':'largo',SH.pres?Math.min(1,(el-TEMPI1019.largo)/1.2):1);else if(fase>=4)setCam('foto',Math.min(1,Math.max(0,(el-TEMPI1019.foto)/4)));
       /* i corpi: posa ferma riscritta in assoluto, poi la sola mano che firma, le spalle, gli sguardi */
       for(const u of [E0,P0])if(u&&u.base){posa(u);try{_respira2224(u.av,{mani:true});}catch(_e){}/* [giro 2224] */}
       if(E0&&E0.base&&fase>=1&&fase<=(_g1875()?4:3)){const f0=TEMPI1019.firma[0],f1=TEMPI1019.firma[1];const k=Math.max(0,Math.min(1,(el-f0)/(f1-f0)));
