@@ -855,6 +855,7 @@
     "testata-475": "node testata-475.mjs",
     "pulsantini-658": "node pulsantini-658.mjs",
     "testo-grande-400": "node testo-grande-400.mjs",
+    "doppioni-2525": "node doppioni-2525.mjs",
     "testo-1232": "CPM_LARG=360 CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-1232 node testo-grande-400.mjs && (CPM_ROSSO400=1232 CPM_LARG=360 CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-1232r node testo-grande-400.mjs; test $? -ne 0)",
     "zero-288": "node zero-288.mjs",
     "folla": "node folla-129.mjs",
