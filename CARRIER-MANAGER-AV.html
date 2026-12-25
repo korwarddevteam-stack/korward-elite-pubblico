@@ -86990,7 +86990,7 @@ function BarraGioca1939({cs,onGo}){
       /* una scelta aperta di «Da decidere» viene prima: la barra non ne copre il fondo (giro 1253: la scelta aperta sta tutta a schermo) */
       if(mia>0)altaRef.current=mia;/* l'altezza vera, ricordata: col testo grande la barra e' piu' alta di 58 e una stima corta la farebbe comparire e sparire */
       const ap=document.querySelector("[data-dec1253-corpo]"),ar=ap&&ap.getBoundingClientRect(),alta=Math.max(altaRef.current,58)+4;
-      const copre=!!(ar&&ar.height>0&&ar.bottom>cima-alta&&ar.top<cima);
+      const copre=!!(ar&&ar.height>0&&ar.bottom>cima-alta&&ar.top<cima)||(!(typeof window!=="undefined"&&window.__CPM_NO_G2718)&&[...document.querySelectorAll('.cpm-scroll [data-cpm="scelte199"] button')].some(b=>{const r=b.getBoundingClientRect();return r.height>0&&r.bottom>cima-alta&&r.top<cima;}));/* [giro 2718 · PO-2945] con UNA scelta sola «Da decidere» resta aperta senza [data-dec1253-corpo]: la barra copriva «Non ora» della carta scarpino. Ogni tasto della sezione delle scelte che finirebbe sotto la barra la tiene nascosta. Rosso __CPM_NO_G2718 */
       const v=tt.length>0&&!avista&&!copre&&!(typeof modaleAperto256==="function"&&modaleAperto256());
       setVis(v);window.__CPM_B1939={vis:v,tasti:tt.length,avista,copre};
     }catch(_e){}};
