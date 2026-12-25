@@ -801,6 +801,7 @@ function promesseOfferta915(club,player,usati){try{/* usati: mister gia' promess
 }catch(_e){return null;}}
 if(typeof window!=="undefined"){window.__CPM_PROM915=promesseOfferta915;window.__CPM_PROMS915=promesseOfferte915;window.__CPM_MIS915=misuraProvini915;}/* [giro 915] solo collaudo */
 function OffersScreen({player,trialStats,onChoose}){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308] */
   const _dk=window.innerWidth>=640;
   /* [giro 289 · PO-548, decisione PO 19/11 «Riquadro compatto»] DA PC (>= 1024 px) i due «Scegli» avevano due stili: MISURATO, non era un
      difetto del riquadro ma la selezione da tastiera (selIdx parte da 0, il tasto selezionato e' «primary», gli altri «secondary»), che col
@@ -908,6 +909,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
   const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
      erano (prop resume dal boot: provino corrente, risultati, stessi avversari) e ogni avanzamento viene
      PERSISTITO su cpm-trial-prog → chiudere l'app a metà non azzera più la creazione. */

@@ -33,9 +33,7 @@ Scheda 1 a 360x640: 1,00 → 1,09 schermi (tetto 1,3). Nel caso lungo di rassegn
   e +30%. Verde; rosso cade su A, B, D ed E.
 - Verdi: mappa-unica, test:logic, design-system, save-compat, coerenza-235 (titoli attesi aggiornati al 2239), avanti-1648, passo2-2080,
   tabellino-2079, rassegna-200, 202, 224, 232, fine-2007, partita-v2, fine-1304, partita-336.
-- piede-1371: sulla 7.999.698 col mio lavoro cadeva 3 volte su 4 a 412 px col testo grande per un errore di pagina in partita («Cannot read
-  properties of undefined (reading 'position')»); la striscia misurata era giusta. Dopo l'unione con la 7.999.701: verde 2 volte su 2. Causa
-  non trovata: non posso confermare che sia sparito del tutto.
+- piede-1371: sulla 7.999.698 cadeva 3 volte su 4 per un errore di pagina in partita. Causa trovata, vedi in fondo.
 - Dopo l'unione con la 7.999.701 rifatti: breve-2238 verde, mappa-unica, test:logic, piede-1371 (braccio verde).
 - accessibilita-234: instabile. «☕ Sostieni il progetto» tagliato di 3-10 px col testo +30%, non sempre: sul ramo rosso 2 volte su 2, sulla base
   intatta verde 2 volte e rosso 1. Striscia della Home non toccata qui.
@@ -44,3 +42,13 @@ Scheda 1 a 360x640: 1,00 → 1,09 schermi (tetto 1,3). Nel caso lungo di rassegn
 ## Aperto
 - Coppe europee: il conteggio di gol e presenze è letto dal codice (onMatchEnd li somma), non giocato nel guardiano.
 - Sul telefono di Antonio: non posso confermarlo, la prova è nel browser a misura di telefono.
+
+## L'errore in partita (chiuso, nessuna modifica nuova al gioco)
+Testo esatto: `TypeError: Cannot read properties of undefined (reading 'position')`, nel ciclo del disegno, fase `hl_result`, minuto 32.
+- **Punto:** src/12, camera del cross, `Math.atan2(m8.position.x-A.p.x, ...)`: col pallone in rete si leggeva la posizione del ricevente (`A.m8`) anche
+  quando nella scena non ce n'era uno.
+- **Storia:** introdotto dal giro 2134 (soglia da 7 a 10 u), tolto dal giro 2034 (`m8||...` nella condizione), online dalla 7.999.699. La 698 lo ha.
+- **Dieci giri su Actions** (corsa 51712069320, sonda `errore-2242.mjs`, 20 partite per versione): 0 errori sulla 698 e 0 sulla 701. Non
+  distinguono: il ramo si attiva solo se la camera del cross è viva col pallone in rete, e dipende dai tempi della macchina.
+- **Prova mirata** (ricevente tolto a mano, sul banco): 703 com'è, 13 fotogrammi in quel punto e 0 errori. 703 con `__CPM_NO_G2034`, due
+  partite: 2 fotogrammi e 2 errori, 4 fotogrammi e 4 errori, stessa riga. Sulla 698 il ramo quella volta non si è attivato (0 fotogrammi).
