@@ -1379,6 +1379,44 @@ const _g1670=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1670);
    · pallone: sotto i 24 punti di raggio bastano 20 spicchi invece di 40.
    window.__CPM_PIENO2258 (solo banco) rimette tutto pieno nello stesso fotogramma: e' cosi' che il guardiano confronta i punti. */
 const LONTANO2258=10;/* distanza x tan(mezza ottica): 24 u con l'ottica da 45 gradi */
+/* [giro 2536 · PO-2763 — Antonio 23/12 «migliora bandiere, sciarpe, tifosi e coreografie!». Rosso __CPM_NO_G2536] I TIFOSI HANNO UN VISO. Da vicino le
+   teste erano lisce, coi capelli ridotti a un cappuccetto a punta, e di giorno la luce sbiancava tutto: maglie granata rosa e pelle di gesso.
+   Attaccatura, basette, capelli lunghi, sopracciglia, occhi, naso, bocca (aperta quando canta o esulta) e barba si calcolano punto per punto nel
+   colore: nessun triangolo e nessun disegno in piu'; da lontano svaniscono da soli. Di giorno (U.uLu36, lo scrive src/12: 1 giorno, 0,5
+   tramonto, 0 notte e cerimonie) la luce di troppo si comprime: il chiaroscuro resta, il colore del club anche. */
+const _g2536=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2536);
+const VISO2536=[
+  "if(vP1670.w>1.5&&vP1670.w<3.5&&vP1670.y>1.46&&abs(vP1670.x)<0.135){float x=vP1670.x,ax=abs(x),y=vP1670.y,z=vP1670.z,s=vHa36.w;vec3 ha=mix(vec3(dot(vHa36.rgb,vec3(0.3,0.59,0.11))),vHa36.rgb,0.72);",
+  " float px=max(fwidth(y),fwidth(x)),vic=1.0-smoothstep(0.010,0.026,px),e=max(px*0.7,0.002),lato=1.0-smoothstep(0.045,0.078,z);",
+  " if(vP1670.w<2.5){",
+  "  float fr=step(0.03,z);",
+  "  c16*=1.0-0.20*fr*(1.0-smoothstep(0.040,0.058,ax))*(1.0-smoothstep(0.010,0.024,abs(y-1.611)));",/* orbite: restano anche da lontano */
+  "  if(s>0.70){float ba=max(1.0-smoothstep(1.550-e,1.550+e,y),lato*(1.0-smoothstep(1.60-e,1.60+e,y)));c16=mix(c16,ha*0.85,ba*(s>0.86?0.80:0.38));}",/* barba piena o appena fatta */
+  "  float na=fr*(1.0-smoothstep(0.012-e,0.012+e,ax))*(1.0-smoothstep(0.004,0.004+e,abs(y-1.566)));c16*=1.0-0.32*vic*na-0.10*vic*fr*step(0.0,x)*(1.0-smoothstep(0.014,0.018,ax))*step(1.566,y)*(1.0-smoothstep(1.60,1.61,y));",
+  "  float oc=length(vec2((ax-0.030)/0.0125,(y-1.608)/0.0085)),so=(1.0-smoothstep(0.018,0.018+e,abs(ax-0.031)))*(1.0-smoothstep(0.0045,0.0045+e,abs(y-1.630-0.10*(ax-0.028))));",
+  "  c16=mix(c16,vec3(0.07,0.05,0.05),0.88*vic*fr*(1.0-smoothstep(0.8,1.0+e*60.0,oc)));c16=mix(c16,ha*0.7,0.75*vic*fr*so);",
+  "  float bo=length(vec2(x/mix(0.024,0.021,vBo36),(y-1.532)/mix(0.0045,0.019,vBo36)));c16=mix(c16,mix(c16*vec3(0.62,0.40,0.38),vec3(0.20,0.05,0.05),vBo36),fr*mix(vic,1.0,0.6*vBo36)*(1.0-smoothstep(0.85,1.0+e*30.0,bo)));",/* la bocca aperta si legge da piu' lontano */
+  "  float hl=mix(1.672+0.016*sin(s*40.0)-0.6*max(0.0,ax-0.035),s<0.22?1.475:(s<0.45?1.545:1.585),lato);c16=mix(c16,ha,smoothstep(hl-e,hl+e,y));",
+  " }else c16*=0.92+0.08*sin((x+z*0.6)*150.0)*vic;}"/* ciocche */].join("\n");
+/* [giro 2537 · PO-2764 — rosso __CPM_NO_G2537] LE BRACCIA FINIVANO IN UN MONCONE NUDO, uguale per tutti, anche sotto la giacca e il piumino. Giacche, felpe,
+   piumini, camicie (e una parte di chi veste la maglia) hanno la manica lunga col polsino; in fondo c'e' la mano con le dita; qualcuno porta il
+   braccialetto del club. Il busto ha le pieghe della stoffa e l'ombra sotto il braccio. Sempre nel colore: nessun triangolo in piu'.
+   Sull'avambraccio vAu1670 porta il colore della manica; il braccio ha regione 1,3: la fascia bianca
+   del petto non gli lascia piu' una toppa sopra il gomito. */
+const _g2537=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2537);
+const MANI2537=[
+  "{float ax=abs(vP1670.x),y=vP1670.y,z=vP1670.z,s=vHa36.w,ty=vTy1670,px=max(fwidth(y),fwidth(vP1670.x)),vic=1.0-smoothstep(0.010,0.026,px),e=max(px*0.7,0.002);",
+  " if(vP1670.w>1.5&&vP1670.w<2.5&&ax>0.14&&y<1.12){",
+  "  float lunga=ty>3.5?1.0:step(0.52,fract(s*7.3)),k=smoothstep(0.892-e,0.892+e,y)*lunga,u=ax*41.0+z*23.0;",
+  "  vec3 pe=c16*(1.0-0.42*vic*(1.0-smoothstep(0.862-e,0.866+e,y))*smoothstep(0.72,0.98,abs(sin(u*3.14159))));",/* le dita: solchi scuri dalla nocca in giu' */
+  "  pe*=1.0-0.16*(1.0-smoothstep(0.0,0.012+e,abs(y-0.872)));",/* nocche */
+  "  if(lunga<0.5&&fract(s*13.7)<0.34)pe=mix(pe,vAu1670*0.9,smoothstep(0.900-e,0.900+e,y)*(1.0-smoothstep(0.918-e,0.918+e,y)));",/* braccialetto */
+  "  vec3 ma=ty>8.5?vAu1670:vAu1670*(1.0-0.13*vic*(0.5+0.5*sin(y*74.0+u*0.9)));",
+  "  ma=mix(ma,ty>8.5?vec3(0.62):ma*0.68,1.0-smoothstep(0.912-e,0.912+e,y));c16=mix(pe,ma,k);",/* polsino: bianco sotto l'abito, a costine sugli altri */
+  " }else if(vP1670.w>0.5&&vP1670.w<1.5&&ax<0.23&&y<1.44&&ty<8.5){",
+  "  float pi=sin((vP1670.x+0.35*(y-1.1)*sign(vP1670.x))*46.0+sin(y*17.0+s*40.0)*1.7);",
+  "  c16*=1.0-0.10*vic*(0.5+0.5*pi)*(1.0-smoothstep(1.24,1.40,y))-0.22*smoothstep(0.125,0.20,ax)*(1.0-smoothstep(1.22,1.36,y));}}"/* pieghe e ombra sotto il braccio */].join("\n");
+const LUCE2536="{vec3 d36=max(diffuseColor.rgb,vec3(0.004)),q36=outgoingLight/d36;float l36=max(q36.r,max(q36.g,q36.b));if(uLu36>0.0&&l36>0.72)outgoingLight*=mix(1.0,(0.72+0.34*(1.0-exp(-(l36-0.72)/0.34)))/l36,uLu36);}\n#include <envmap_fragment>";
 const _g2258=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2258);
 const _pieno2258=()=>typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&!!window.__CPM_PIENO2258;
 /* il pallone: gli stessi vertici presi uno si' e uno no, in coda allo stesso indice (la geometria resta la SphereGeometry di sempre) */
@@ -1415,7 +1453,7 @@ function _folla499Geo(acc){
      calotta e nuca in capelli (le facce della fascia alta dietro sono capelli), una faccia piatta verso il campo */
   {const K=6,ro=Math.PI/2+Math.PI/6,H0=[0,1.60,0];
    const A=ring(0,1.47,0.005,0.07,0.068,K,ro,2,0,0,0,-0.5),B=ring(0,1.60,0.005,0.118,0.115,K,ro,2,0,0,0,0);
-   const Bh=ring(0,1.60,0.005,0.118,0.115,K,ro,3,0,0,0,0),Cs=ring(0,1.70,0.0,0.108,0.106,K,ro,2,0,0,0,0.4),Ch=ring(0,1.70,0.0,0.108,0.106,K,ro,3,0,0,0,0.4);
+   const Bh=ring(0,1.60,0.005,0.118,0.115,K,ro,3,0,0,0,0),_y36=_g2536()?1.715:1.70,Cs=ring(0,_y36,0.0,0.108,0.106,K,ro,2,0,0,0,0.4),Ch=ring(0,_y36,0.0,0.108,0.106,K,ro,3,0,0,0,0.4);
    const T=v(0,1.765,-0.015,0,1,0,3,0,0,0);
    side(A,B,0,1.55,0);
    for(let i=0;i<K;i++){const j=(i+1)%K;const zc=(P[B[i]*3+2]+P[B[j]*3+2])/2;const hair=zc<0.03;const b=hair?Bh:B,c=hair?Ch:Cs;
@@ -1715,7 +1753,7 @@ function buildFolla129(scene,planes,o){
   const _R2471=_R2398&&!(typeof window!=='undefined'&&window.__CPM_NO_G2471);
   const R71s=_R2471?"float in71=0.0,t71=0.0;if(uG.z>=0.0&&vip<0.5&&hot<0.5){float x71=abs(instanceMatrix[3].x),q71=fract(ph*4.37+iA.x*0.23);t71=uG.z<100.0?uG.z-0.2-0.035*x71-1.2*q71:1.0;in71=(uG.z<100.0?smoothstep(0.0,0.45,t71):1.0-smoothstep(0.0,0.6,uG.z-100.0-2.2*q71))*step(x71,54.0)*step(x71*0.55,abs(instanceMatrix[3].z))*step(fract(ph*6.91+iA.x*0.19),mix(0.72,0.90,isH));standUp=max(standUp,step(0.5,iB.y)*in71);}":"";
   const R71b=_R2471?"if(in71>0.5&&ola<=0.5){dy=0.0;pose=rr<0.22?9.0:(rr<0.34?(t71<3.0?1.0:9.0):(rr<0.44?6.0:(rr<0.90?8.0:0.0)));if(rr>0.22&&rr<0.44&&t71<4.0)dy=0.16*uRH*abs(sin(uT*7.0+ph));}":"";
-  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)}};
+  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)},uLu36:{value:0}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
   const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
   /* [giro 2472 PO-2699 — rosso __CPM_NO_G2472] COI CARTONCINI ALZATI NIENTE SPUNTA DAVANTI. Bandierine e braccia dei tifosi bucavano il disegno: la scritta
@@ -1805,11 +1843,11 @@ function buildFolla129(scene,planes,o){
      STESSI attributi d'istanza e STESSE tre uniform delle sagome: il tifo (gol nostro/loro, ola, applauso, chi si alza, chi si siede)
      e' la stessa logica, solo che le quattro pose dell'atlante qui sono angoli delle braccia. Nessuna texture: i colori sono per
      vertice (regione) x per istanza. Una draw call. */
-  const mk3d=()=>{const base=_folla499Geo(false),baseA=_folla499Geo(true);
-    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});
+  const mk3d=()=>{const G36=G16&&_g2536(),G37=G36&&_g2537(),base=_folla499Geo(false),baseA=_folla499Geo(true);
+    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(G36)mat.extensions={derivatives:true};
     mat.onBeforeCompile=sh=>{
       sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;
-      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
+      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+
         "vec3 rA499(vec3 v,float sd,float a,float f){float c=cos(-f),s=sin(-f);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);float t=sd*a;c=cos(t);s=sin(t);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}\n"+
         sh.vertexShader.replace("#include <beginnormal_vertex>",[
         "float ex=uEx,gs=uGs,ph=iA.y,va=iA.x,vip=step(29.5,va);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
@@ -1852,9 +1890,11 @@ function buildFolla129(scene,planes,o){
         "vec3 pc=mix(vec3(0.24,0.28,0.38),vec3(0.20,0.20,0.25),fract(va*0.37));",
         "float rg=aReg;vCol499=rg<0.5?pc:(rg<1.5?cSh:(rg<2.5?cSk:(rg<3.5?mix(cHa,cAu,isCap):cAu)));",
         G16?"vP1670=vec4(position,aReg);vAu1670=cAu;vTy1670=floor((mod(iB.w,0.5)-0.02)/0.05+0.5);float ao1670=mix(0.30,1.0,smoothstep(0.50+sit*0.35,1.30,p499.y));if(kd<0.5)vCol499*=aReg>1.5&&aArm.y<0.5?mix(0.72,1.0,smoothstep(1.46,1.58,position.y)):ao1670;if(vip>0.5)vTy1670=9.0;":"",/* ombra della fila davanti e del mento */
+        G36?"vHa36=vec4(mix(cHa,cAu,isCap),isChild>0.5?0.5:0.05+0.9*fract(ph*8.31+va*0.373));vBo36=pose>7.5?0.35:(pose>2.5&&pose<3.5?0.55:(pose>0.5&&pose<1.5||pose>3.5&&pose<4.5||pose>5.5?0.55+0.45*sin(uT*6.0+ph*9.0):step(0.45,inT)*max(0.0,0.6*sin(uT*3.1+ph*7.0))));":"",/* [giro 2536] chi canta o esulta ha la bocca aperta */
+        G37?"if(aArm.y>1.5&&aReg>1.5&&aReg<2.5)vAu1670=cSh*ao1670;if(aArm.y>0.5&&aArm.y<1.5)vP1670.w=1.3;":"",
         "vec3 objectNormal=nn499;"].join("\n")).replace("#include <begin_vertex>","vec3 transformed=p499;");
-      sh.fragmentShader="#define K499 1.0\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+sh.fragmentShader.replace("#include <map_fragment>",G16?[
-        "vec3 c16=vCol499;if(vP1670.w>0.5&&vP1670.w<1.5&&abs(vP1670.x)<0.2){float ty=vTy1670,ax=abs(vP1670.x),y=vP1670.y;float k16=max(vCol499.r,max(vCol499.g,vCol499.b));",
+      sh.fragmentShader="#define K499 1.0\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+sh.fragmentShader.replace("#include <map_fragment>",G16?[
+        "vec3 c16=vCol499;if(vP1670.w>0.5&&vP1670.w<"+(G37?"1.1":"1.5")+"&&abs(vP1670.x)<0.2){float ty=vTy1670,ax=abs(vP1670.x),y=vP1670.y;float k16=max(vCol499.r,max(vCol499.g,vCol499.b));",
         " vec3 bi=vec3(0.80)*clamp((y-0.55)*1.5,0.3,1.0);vec3 te=vAu1670*clamp((y-0.55)*1.5,0.3,1.0);",
         " if(ty<0.5)c16=y>1.41?bi:c16;",/* colletto */
         " else if(ty<1.5)c16=(y>1.10&&y<1.22)?bi:c16;",/* fascia sul petto */
@@ -1865,9 +1905,10 @@ function buildFolla129(scene,planes,o){
         " else if(ty<6.5)c16*=mod(y,0.13)<0.03?0.62:1.0;",/* piumino: trapunte */
         " else if(ty<7.5)c16*=ax<0.012?0.55:1.0;}",/* camicia: abbottonatura */
         "if(vP1670.w>3.5){float y=vP1670.y,x=vP1670.x;if(y<0.7)c16=((y>0.385&&y<0.475)?vec3(0.78):c16)*(0.80+0.20*sin(x*17.0+vP1670.y*3.0));else if(y<1.6)c16=mod(x+0.03,0.09)<0.035?vec3(0.72):c16;else c16*=0.72+0.28*step(0.0,sin(atan(x,vP1670.z-0.08)*4.0));}",/* bandierina a bande con la piega, sciarpa a righe, spicchi dell'ombrello */
-        "diffuseColor.rgb*=c16*K499;"].join("\n"):"diffuseColor.rgb*=vCol499*K499;");
+        G36?VISO2536:"",G37?MANI2537:"","diffuseColor.rgb*=c16*K499;"].join("\n"):"diffuseColor.rgb*=vCol499*K499;");
+      if(G36){sh.uniforms.uLu36=U.uLu36;sh.fragmentShader="uniform float uLu36;\n"+sh.fragmentShader.replace("#include <envmap_fragment>",LUCE2536);}
     };
-    mat.customProgramCacheKey=()=>(G16?"folla1670":"folla499")+(_g1730()?"b":"")+(_R2471?"i":"")+(_R2472?"t":"");
+    mat.customProgramCacheKey=()=>(G16?"folla1670":"folla499")+(_g1730()?"b":"")+(_R2471?"i":"")+(_R2472?"t":"")+(G36?"v":"")+(G37?"m":"");
     const triB=base.index.count/3,triA=baseA.index.count/3,nv=base.attributes.position.count;
     /* A SPICCHI, in partita e nella serata: misurato (out/g499/vista.mjs) che in un highlight il quadro contiene il 3-8% dei tifosi
        sul telefono e il 13-27% sul PC, quindi la folla si divide in 24 spicchi d'angolo attorno al centro del campo, ognuno con la sua
