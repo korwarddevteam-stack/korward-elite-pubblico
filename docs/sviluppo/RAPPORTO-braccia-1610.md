@@ -491,3 +491,16 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
 - Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
 - Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.
+
+## Giro 2218 · PO-2445 — Festa col selfie: in piedi diritti, telefono in mano
+- Visto: chi scattava stava piegato all'indietro con le braccia larghe e il telefono appoggiato al polso.
+- Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
+- Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
+- Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
