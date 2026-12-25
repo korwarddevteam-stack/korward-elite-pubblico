@@ -2343,6 +2343,7 @@
     "maschera-2773": "node maschera-2773.mjs",
     "curva-gambe-2770": "node curva-gambe-2770.mjs",
     "oggetti-2774": "node oggetti-2774.mjs",
+    "sciarpa-2777": "node sciarpa-2777.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

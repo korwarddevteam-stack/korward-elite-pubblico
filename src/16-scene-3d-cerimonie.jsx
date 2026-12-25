@@ -16139,6 +16139,20 @@ function _spalla1719(av,vicini,W){try{const T=THREE,v=W.v||(W.v=[0,1,2,3,4].map(
 /* [giro 1883 · PO-2110] LE DITA CHE TENGONO LA PENNA NON SI INCASTRANO. La chiusura si somma alla piega che la mano ha gia': medio, anulare e mignolo si
    arrotolavano su se stessi e nel primo piano l'anulare usciva a pezzi fra le altre dita. Ora si accostano, ognuno si piega attorno al SUO asse e la chiusura e' quella di chi scrive. Rosso __CPM_NO_G1883. */
 const _g1883=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1883);
+/* [giro 2777 · PO-3004] LA SCIARPA DELLA FIRMA SI TIENE, NON SI APPOGGIA. Nella foto le dita stavano dritte dietro il tessuto e spuntavano
+   sopra il bordo: la sciarpa galleggiava 4 cm davanti ai palmi. Ora le quattro dita scavalcano il bordo e lo chiudono contro il palmo, il
+   pollice resta dietro. Torna il punto dove passa il bordo. Rosso __CPM_NO_G2777. */
+function _g2778(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2778);}
+function _g2777(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2777);}
+const _ANG2777=[0.4,1.2,0.75];/* con la mano inclinata di 49 gradi in avanti le ultime falangi pendono a piombo davanti al tessuto */
+function _stringe2777(B,l,fw){const T=THREE,V=()=>new T.Vector3(),h=V(),a=V(),c=V(),e=V(),q=new T.Quaternion(),bw=new T.Quaternion(),pw=new T.Quaternion();
+  B['hand_'+l].updateWorldMatrix(true,true);B['hand_'+l].getWorldPosition(h);B['middle_01_'+l].getWorldPosition(a);a.sub(h).normalize();B['index_01_'+l].getWorldPosition(c);B['pinky_01_'+l].getWorldPosition(e);
+  c.sub(e);c.addScaledVector(a,-c.dot(a)).normalize();if(e.crossVectors(c,a).dot(fw)<0)c.negate();
+  for(const d of ['index','middle','ring','pinky'])for(let i=1;i<=3;i++){const b=B[d+'_0'+i+'_'+l];if(!b)continue;b.parent.updateMatrixWorld(true);b.getWorldQuaternion(bw).normalize();b.parent.getWorldQuaternion(pw).normalize();
+    q.setFromAxisAngle(c,_ANG2777[i-1]);b.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();b.updateMatrixWorld(true);}
+  /* il bordo passa dietro l'ultima falange piu' arretrata (mezzo dito) e all'altezza della sua giuntura */
+  const p=V(),t=V();let f=9;for(const d of ['index','middle','ring','pinky']){const b=B[d+'_03_'+l];b.getWorldPosition(t);p.addScaledVector(t,0.25);f=Math.min(f,t.dot(fw));}
+  return p.addScaledVector(fw,f-p.dot(fw)-0.011);}
 function _presa1019(av,l,k){try{const T=THREE,nb=av.userData.nb1019;if(!nb)return;const Hd=nb['hand_'+l],M=nb['middle_01_'+l],I=nb['index_01_'+l],Pk=nb['pinky_01_'+l];if(!Hd||!M||!I||!Pk)return;
   av.updateMatrixWorld(true);const h=new T.Vector3(),a=new T.Vector3(),c=new T.Vector3(),e=new T.Vector3(),pw=new T.Quaternion(),bw=new T.Quaternion(),q=new T.Quaternion();
   Hd.getWorldPosition(h);M.getWorldPosition(a);a.sub(h).normalize();I.getWorldPosition(c);Pk.getWorldPosition(e);c.sub(e);c.addScaledVector(a,-c.dot(a)).normalize();e.crossVectors(a,c);if(l==='r')e.negate();/* e: il lato del palmo (a x c punta al palmo a sinistra e al dorso a destra: misurato, la mano destra si chiudeva all'indietro) */
@@ -16505,30 +16519,48 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const scCoda=tela(64,256,(g,w,h)=>{const N=8;for(let i=0;i<N;i++){g.fillStyle=i%2?awayHex:homeHex;g.fillRect(i*w/N,0,w/N+1,h-24);}for(let x=2;x<w;x+=5){g.fillStyle=i2(x)?homeHex:awayHex;g.fillRect(x,h-24,2,24);}function i2(x){return (x/5|0)%2;}});
     const inPiedi=()=>{if(!E0||!P0)return;
       const pk=(u,x,z)=>{const av=u.av;av.position.set(x,0,z);av.rotation.set(0,0,0);riposo(u);av.updateMatrixWorld(true);};
-      pk(E0,-0.22,0.92);pk(P0,0.36,0.84);P0.av.rotation.y=-0.3;E0.av.rotation.y=0.08;
+      pk(E0,-0.22,0.92);if(_g2778())pk(P0,0.21,0.745);else pk(P0,0.36,0.84);/* [giro 2778] mezzo passo piu' vicino e piu' indietro: da dov'era il braccio non arrivava all'altra spalla per 9 cm */P0.av.rotation.y=-0.3;E0.av.rotation.y=0.08;
       const ic=E0.idle;if(ic){clipPosa(E0,ic,0.4);clipPosa(P0,ic,1.3);}
       if(_g1820()){try{stato.gambe1820=[_gambe1820(E0.av,0.3),_gambe1820(P0.av,0.28)];stato.braccia1820=braccia_SF3(P0.av,10);}catch(_e){}}/* [giro 1820] gambe da foto e braccio libero del presidente lungo il fianco (la mano sulla spalla la rimette l'IK qui sotto) */
       E0.av.updateMatrixWorld(true);P0.av.updateMatrixWorld(true);
       for(const u of [E0,P0]){const B=ossa(u);const yp=Math.min(B.foot_l.getWorldPosition(_v).y,B.foot_r.getWorldPosition(_v).y);u.yp0=yp;}
       sediaE.position.set(-1.35,sediaE.position.y,1.2);sediaE.rotation.y=0.6;penna.visible=false;
-      const B=ossa(E0);const sl=B.upperarm_l.getWorldPosition(new T.Vector3()),sr=B.upperarm_r.getWorldPosition(new T.Vector3());const yC=(sl.y+sr.y)/2-0.2;
+      const B=ossa(E0);const sl=B.upperarm_l.getWorldPosition(new T.Vector3()),sr=B.upperarm_r.getWorldPosition(new T.Vector3());const yC=(sl.y+sr.y)/2-(_g2777()?0.11:0.2);/* [giro 2777] la sciarpa all'altezza del petto: avambracci che salgono, polsi dritti */
       const fw=new T.Vector3(0,0,1).applyQuaternion(E0.av.quaternion),dx=new T.Vector3(1,0,0).applyQuaternion(E0.av.quaternion);const mid=sl.clone().add(sr).multiplyScalar(0.5);mid.y=yC;mid.addScaledVector(fw,0.3);
         const tL=mid.clone().addScaledVector(dx,0.3),tR=mid.clone().addScaledVector(dx,-0.3);
-      stato.ik.sciarpaL=_mano1019(E0.av,'l',tL,[0.15,1,0.25],[-1,0,0],[0.8,-1,-0.4],true);stato.ik.sciarpaR=_mano1019(E0.av,'r',tR,[-0.15,1,0.25],[1,0,0],[-0.8,-1,-0.4],true);
+      stato.ik.sciarpaL=_mano1019(E0.av,'l',tL,_g2777()?[0.1,0.65,0.75]:[0.15,1,0.25],[-1,0,0],[0.8,-1,-0.4],true);stato.ik.sciarpaR=_mano1019(E0.av,'r',tR,_g2777()?[-0.1,0.65,0.75]:[-0.15,1,0.25],[1,0,0],[-0.8,-1,-0.4],true);
       if(_g1617()){try{_pollici1617(ossa(E0),fw);}catch(_e){}}
+      let pz=null;if(_g2777()){try{const O=ossa(E0);pz=[_stringe2777(O,'l',fw),_stringe2777(O,'r',fw)];}catch(_e){stato.err2777=String(_e&&_e.message||_e);}}
       /* il presidente: la mano interna sulla spalla dell'eroe (sopra la spalla, poco dietro), dita verso il collo */
       const sp=B.upperarm_r.getWorldPosition(new T.Vector3());/* la spalla dell'eroe dal lato del presidente */sp.y+=0.08;sp.addScaledVector(fw,-0.04);
-      stato.ik.spalla=_mano1019(P0.av,'r',sp,[1,-0.3,0.15],[0,0.3,1],[-0.2,-1,-0.6],true);
+      if(_g2778()){/* [giro 2778 · PO-3005] il braccio passa DIETRO il collo dell'eroe (gomito indietro) e la mano si posa di piatto sull'altra spalla, dita verso il braccio: prima la mano era sepolta nella spalla e il polso piegato di 80 gradi */
+        const k=(typeof window!=='undefined'&&window.__CPM_K2778)||{x:0.092,z:-0.035,g:[-0.075,0.035],s:0.038,d:0.058};B.upperarm_r.getWorldPosition(sp);const M=[];E0.av.traverseVisible(o=>{if(o.isSkinnedMesh)M.push(o);});
+        /* la quota vera della tuta sotto il polso e sotto le nocche: i vertici della spalla con le ossa applicate */
+        const V=[],v=new T.Vector3();for(const o of M){const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){if(P.getY(i)<1.2)continue;v.fromBufferAttribute(P,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);if(v.y<sp.y+0.14&&v.distanceTo(sp)<0.25)V.push(v.clone());}}
+        const su=(x,z)=>{const o=sp.clone().addScaledVector(dx,x).addScaledVector(fw,z);let y=-9;for(const q of V)if(Math.hypot(q.x-o.x,q.z-o.z)<0.03&&q.y>y)y=q.y;o.y=y;return y>-9?o:null;};
+        const p0=su(k.x,k.z),p1=su(k.x+k.g[0],k.z+k.g[1]);if(!p0||!p1)throw new Error('spalla '+V.length);p0.y+=k.s;p1.y+=k.d;const D=p1.clone().sub(p0).normalize(),qi=P0.av.getWorldQuaternion(new T.Quaternion()).invert(),lo=v=>{v.applyQuaternion(qi);return [v.x,v.y,v.z];};
+        const C=fw.clone().multiplyScalar(0.9).addScaledVector(dx,0.45);stato.ik.spalla=_mano1019(P0.av,'r',p0,lo(D.clone()),lo(C),[0,-0.35,-1],true);
+        /* le dita scendono, una per una, finche' toccano la tuta (spalle di statura diversa) */
+        {const B2=ossa(P0),as=new T.Vector3(),w1=new T.Vector3(),w2=new T.Vector3(),q=new T.Quaternion(),bw=new T.Quaternion(),pw=new T.Quaternion(),alto=p=>{let y=-9;for(const o of V)if(o.y>y&&Math.hypot(o.x-p.x,o.z-p.z)<0.03)y=o.y;return y>-9?p.y-y:0;};as.crossVectors(new T.Vector3(0,1,0),D).normalize();
+          for(const d of ['index','middle','ring','pinky']){const F=[1,2,3].map(n=>B2[d+'_0'+n+'_r']);let sg=0;for(let g=0;g<9;g++){F[1].getWorldPosition(w1);F[2].getWorldPosition(w2);let m=Math.min(alto(w1),alto(w2));w2.addScaledVector(w1.sub(w2).negate(),0.7);m=Math.min(m,alto(w2));if(!sg)sg=m<0.014?-1:1;if(sg>0?m<(d==='index'?0.040:0.026):m>=0.014)break;/* gia' dentro la tuta: il dito si rialza */
+            for(const f of [0,1]){F[f].getWorldQuaternion(bw).normalize();F[f].parent.getWorldQuaternion(pw).normalize();q.setFromAxisAngle(as,sg*(f?0.025:0.04));F[f].quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();F[f].updateMatrixWorld(true);}}}}
+        const hw=ossa(P0).hand_r.getWorldPosition(new T.Vector3());stato.spalla2778={manca:+(hw.distanceTo(p0)*1000).toFixed(0),p0:p0.toArray().map(x=>+x.toFixed(3)),p1:p1.toArray().map(x=>+x.toFixed(3)),sp:sp.toArray().map(x=>+x.toFixed(3)),us:ossa(P0).upperarm_r.getWorldPosition(new T.Vector3()).toArray().map(x=>+x.toFixed(3))};}
+      else stato.ik.spalla=_mano1019(P0.av,'r',sp,[1,-0.3,0.15],[0,0.3,1],[-0.2,-1,-0.6],true);
       fissa(E0);fissa(P0);E0.B=ossa(E0);P0.B=ossa(P0);
       /* la sciarpa: la parte tesa fra le mani (con un poco di pancia) e le due code che pendono */
       const hl=E0.B.hand_l.getWorldPosition(new T.Vector3()),hr=E0.B.hand_r.getWorldPosition(new T.Vector3());const ml=E0.B.middle_01_l.getWorldPosition(new T.Vector3()),mr=E0.B.middle_01_r.getWorldPosition(new T.Vector3());
-      const a=hl.clone().lerp(ml,0.7),b=hr.clone().lerp(mr,0.7);const L=a.distanceTo(b)+0.1;
-      const g=new T.PlaneGeometry(L,0.17,24,2);const pa=g.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i)/(L/2);pa.setY(i,pa.getY(i)-0.035*(1-x*x));pa.setZ(i,0.012*Math.sin(x*9));}g.computeVertexNormals();
+      const a=pz?pz[0]:hl.clone().lerp(ml,0.7),b=pz?pz[1]:hr.clone().lerp(mr,0.7);const L=a.distanceTo(b)+(pz?0.125:0.1);
+      const g=new T.PlaneGeometry(L,0.17,24,2);const pa=g.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i)/(L/2);pa.setY(i,pa.getY(i)-0.035*(1-x*x));pa.setZ(i,0.012*Math.sin(x*9)*(pz?Math.max(0,1-x*x/0.5):1));}g.computeVertexNormals();
       sciarpa=new T.Group();sciarpa.userData.sciarpa1019=true;const tesa=new T.Mesh(g,new T.MeshStandardMaterial({map:scTex,roughness:0.95,side:T.DoubleSide}));sciarpa.add(tesa);
       for(const s of [-1,1]){const cg=new T.PlaneGeometry(0.15,0.34,2,8);const cp=cg.attributes.position;for(let i=0;i<cp.count;i++){const y=cp.getY(i);cp.setZ(i,0.015*Math.sin((y+0.17)*12));}cg.computeVertexNormals();
         const coda=new T.Mesh(cg,new T.MeshStandardMaterial({map:scCoda,roughness:0.95,side:T.DoubleSide}));coda.position.set(s*(L/2-0.03),-0.24,-0.008);coda.rotation.z=s*0.06;sciarpa.add(coda);}
+      if(pz){/* il bordo alto passa per i due punti stretti, che seguono le mani a ogni fotogramma (respiro e spalle le spostano di un centimetro): il piano guarda avanti, perpendicolare alla retta fra le mani */
+        const xm=1-(L-a.distanceTo(b))/L,su=0.085-0.035*(1-xm*xm),HL=E0.B.hand_l,HR=E0.B.hand_r;for(const H of [HL,HR])H.updateWorldMatrix(true,false);const la=HL.worldToLocal(a.clone()),lb=HR.worldToLocal(b.clone()),X=new T.Vector3(),Y=new T.Vector3(),Z=new T.Vector3(),m=new T.Matrix4();
+        E0.tiene2777=()=>{HL.updateWorldMatrix(true,false);HR.updateWorldMatrix(true,false);HL.localToWorld(a.copy(la));HR.localToWorld(b.copy(lb));X.subVectors(a,b).normalize();Z.copy(fw).addScaledVector(X,-fw.dot(X)).normalize();Y.crossVectors(Z,X);
+          sciarpa.quaternion.setFromRotationMatrix(m.makeBasis(X,Y,Z));sciarpa.position.copy(a).add(b).multiplyScalar(0.5).addScaledVector(Y,-su);};E0.tiene2777();}
+      else{
       sciarpa.position.copy(a).add(b).multiplyScalar(0.5).addScaledVector(fw,_g1617()?AV1617:0.035);sciarpa.lookAt(sciarpa.position.clone().add(fw));
-      {const d=new T.Vector3().subVectors(b,a);const ang=Math.atan2(d.y,Math.hypot(d.x,d.z));sciarpa.rotateZ(-ang*Math.sign(d.dot(dx)||1));}
+      {const d=new T.Vector3().subVectors(b,a);const ang=Math.atan2(d.y,Math.hypot(d.x,d.z));sciarpa.rotateZ(-ang*Math.sign(d.dot(dx)||1));}}
       scene.add(sciarpa);stato.sciarpa={larga:+L.toFixed(2),mani:+a.distanceTo(b).toFixed(2)};
       E0.sg=(typeof _sguardo891==='function')?_sguardo891(E0.av):null;P0.sg=(typeof _sguardo891==='function')?_sguardo891(P0.av):null;};
     /* ── testimoni: mani nella propria meta' e sopra il piano, corpi fermi ── */
@@ -16568,6 +16600,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       if(fase===5){for(let i=0;i<TEMPI1019.lampi.length;i++){if(el>=TEMPI1019.lampi[i]&&!lampoT[i]){lampoT[i]=1;tLampo=el;stato.lampi++;}}const d=el-tLampo;lampo.intensity=d>=0&&d<0.25?6*(1-d/0.25):0;lampo.position.copy(cam.position);lampo.position.y+=0.3;}
       if(E0&&E0.B&&P0&&P0.B&&(fot%3)===0){if(fase>=1&&fase<=3){segna(E0,'eroe');segna(P0,'pres');stato.mani.n++;fermo(P0,'seduti');}if(fase===5)fermo(E0,'foto');}
       if(_omb1029)try{_omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
+      if(fase===5&&E0&&E0.tiene2777)try{E0.tiene2777();}catch(_e){}/* [giro 2777] la sciarpa segue le mani */
       _antiZ1241(scene,'firma',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('firma',renderer,scene,cam);}catch(_e){}
       if((fot%20)===0||fot<90){for(const u of [E0,P0])if(u&&typeof rifaiPelle240==='function'){try{rifaiPelle240(u.av);}catch(_e){}}}};
