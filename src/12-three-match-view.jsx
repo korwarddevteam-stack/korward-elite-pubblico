@@ -7180,17 +7180,18 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        let _maxY=-1e9,_roofX=1e9;try{const _g=_sc455.sud458;if(_g){_g.updateMatrixWorld(true);const _bb=new THREE.Box3(),_all=[];
          _g.traverse(o=>{if(o.isMesh&&o.geometry&&!o.isInstancedMesh){_bb.setFromObject(o);if(isFinite(_bb.max.y)){_all.push([_bb.min.x,_bb.max.y]);if(_bb.max.y>_maxY)_maxY=_bb.max.y;}}});
          for(const [mx,my] of _all)if(my>_maxY-2.5&&mx<_roofX)_roofX=mx;}}catch(_eb){}
-       const _base=_tetto?Math.max(_sd.top,_sd.roofTop,isFinite(_maxY)?_maxY:-1e9)+0.5:Math.max(_sd.top+2.4,isFinite(_maxY)?_maxY+1.0:-1e9);
+       let _base=_tetto?Math.max(_sd.top,_sd.roofTop,isFinite(_maxY)?_maxY:-1e9)+0.5:Math.max(_sd.top+2.4,isFinite(_maxY)?_maxY+1.0:-1e9);
        /* col tetto sul FILO ANTERIORE della copertura: piu' indietro la falda lo nasconde (misurato: tedesco 100% del pannello coperto
           dal tetto con il pannello sulla verticale del bordo alto) */
-       _bX458=_tetto?(_roofX<1e8?_roofX+0.4:(_sd.roofFrontX!=null?_sd.roofFrontX+0.4:_sd.topX)):_sd.topX;_bY=_base+_bH/2;
+       _bX458=_tetto?(_roofX<1e8?_roofX+0.4:(_sd.roofFrontX!=null?_sd.roofFrontX+0.4:_sd.topX)):_sd.topX;const _f27=_tetto?falda2732(_sc455.sud458,_bX458,_bW,1,_maxY):null;if(_f27)_base=_f27.max+0.9;_bY=_base+_bH/2;
+       if(_f27){/* [giro 2732] il timpano dei quattro spalti sta davanti al pannello abbassato: il pannello gli si monta davanti */const _rc=new THREE.Raycaster(),_h=[];let _dx=6;for(const u of [-0.45,-0.25,0,0.25,0.45])for(const v of [-0.4,0,0.4]){_rc.set(new THREE.Vector3(_bX458-6,_bY+v*_bH,u*_bW),new THREE.Vector3(1,0,0));_rc.far=6;_h.length=0;_sc455.sud458.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)THREE.Mesh.prototype.raycast.call(o,_rc,_h);});for(const q of _h)if(q.distance<_dx)_dx=q.distance;}if(_dx<6)_bX458-=6-_dx+0.3;}
        /* [giro 2296 PO-2523] ferro di cavallo: dietro il terrapieno c'e' gia' un pannello su tralicci e se ne vedevano due sovrapposti: il tabellino si monta al centro di quello */
        if(!(typeof window!=="undefined"&&window.__CPM_NO_G2296))scene.traverse(o=>{if(o.isMesh&&o.userData.s1239==="tabellone")_pan2296=o;});
        if(_pan2296){_bX458=_pan2296.position.x-1.35;_bY=_pan2296.position.y;}
-       _pil458={x:_bX458,base:+(_pan2296?_bY-_bH/2:_base).toFixed(2),maxY:isFinite(_maxY)?+_maxY.toFixed(2):null,roofX:_roofX<1e8?+_roofX.toFixed(2):null,tetto:_tetto,top:_sd.top,roofTop:_sd.roofTop,topX:_sd.topX};
+       _pil458={x:_bX458,base:+(_pan2296?_bY-_bH/2:_base).toFixed(2),maxY:isFinite(_maxY)?+_maxY.toFixed(2):null,roofX:_roofX<1e8?+_roofX.toFixed(2):null,tetto:_tetto,falda:_f27,top:_sd.top,roofTop:_sd.roofTop,topX:_sd.topX};
      }catch(_e458){_bX458=55;_pil458=null;}}
      try{if(typeof window!=="undefined"&&_pil458&&window.__CPM_JUMBO455){const J=window.__CPM_JUMBO455;J.prima458={y:J.y,h:J.h,w:J.w,x:J.x};J.y=+_bY.toFixed(2);J.h=+_bH.toFixed(2);J.w=+_bW.toFixed(2);J.x=+_bX458.toFixed(2);
-       J.sostegno458={tetto:_pil458.tetto,colmo:_pil458.maxY,base:_pil458.base,montantiDa:_pil458.tetto?Math.max(0,_pil458.base-0.8):0,montantiA:+(_bY-_bH/2).toFixed(2)};}}catch(_e){}/* [giro 458] il testimone del 455/C7 dice dove sta DAVVERO il pannello (prima del 458 restava ai numeri di prima) */
+       J.sostegno458={tetto:_pil458.tetto,colmo:_pil458.maxY,base:_pil458.base,falda:_pil458.falda,montantiDa:_pil458.falda?_pil458.falda.min-0.1:_pil458.tetto?Math.max(0,_pil458.base-0.8):0,montantiA:+(_bY-_bH/2).toFixed(2)};}}catch(_e){}/* [giro 458] il testimone del 455/C7 dice dove sta DAVVERO il pannello (prima del 458 restava ai numeri di prima) */
      try{if(typeof window!=="undefined")window.__CPM_JUMBO458={x:+_bX458.toFixed(2),y:+_bY.toFixed(2),z:+_bZ458.toFixed(2),w:+_bW.toFixed(2),h:+_bH.toFixed(2),ry:+_rotY458.toFixed(3),lvl:_lvS455,angolo:!!_pil458,tasca:_pil458,curva:_cg458?{sideX:_cg458.sideX,sideW:_cg458.sideW,endZ:_cg458.endZ,depthEnd:_cg458.depthEnd,depthHome:_cg458.depthHome,hEnd:_cg458.hEnd}:null,tpl:(sr.current._stad455||{}).tpl||null};}catch(_e){}
      const _n2341=scene.children.length;
      const _board=new THREE.Mesh(new THREE.PlaneGeometry(_bW,_bH),new THREE.MeshBasicMaterial({map:_sbTex,transparent:true,opacity:0.98,side:THREE.DoubleSide}));
@@ -7203,10 +7204,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
      if(_pil458&&!_pan2296){/* il sostegno: due montanti dal terreno (dentro e dietro la gradinata: si vedono solo sopra il bordo alto o sopra il
          tetto) fino al telaio, e una traversa sotto il pannello */
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
-       const _y0=_pil458.tetto?Math.max(0,_pil458.base-0.8):0,_lh=Math.max(0.3,_bY-_y0);/* col tetto i montanti partono dalla falda: da terra passerebbero davanti ai tifosi */
+       const _y0=_pil458.falda?_pil458.falda.min-0.1:_pil458.tetto?Math.max(0,_pil458.base-0.8):0,_lh=Math.max(0.3,_bY-_y0);/* col tetto i montanti partono dalla falda: da terra passerebbero davanti ai tifosi */
        for(const _o of [-_bW*0.34,_bW*0.34]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.45,_lh,0.45),_tm);_leg.position.set(_bX458+0.75,_y0+_lh/2,_o);scene.add(_leg);}
        const _cr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cr.position.set(_bX458+0.75,_bY-_bH/2-0.15,0);scene.add(_cr);
-       if(!_pil458.tetto&&!(typeof window!=='undefined'&&window.__CPM_NO_G2341)){/* [giro 2341] senza copertura i due montanti sottili sparivano dietro i tifosi e il pannello sembrava appeso al cielo: base piena dalla cima della curva al telaio */const _a=_pil458.top-0.5,_b=_bY-_bH/2+0.3,_bs=new THREE.Mesh(new THREE.BoxGeometry(0.5,_b-_a,_bW*0.86),_frame.material);_bs.name='base2341';_bs.position.set(_bX458+0.75,(_a+_b)/2,0);scene.add(_bs);}}
+       if(_pil458.falda||(!_pil458.tetto&&!(typeof window!=='undefined'&&window.__CPM_NO_G2341))){/* [giro 2341] senza copertura i due montanti sottili sparivano dietro i tifosi e il pannello sembrava appeso al cielo: base piena dalla cima della curva al telaio */const _a=_pil458.falda?_pil458.falda.min-0.1:_pil458.top-0.5,_b=_bY-_bH/2+0.3,_bs=new THREE.Mesh(new THREE.BoxGeometry(0.5,_b-_a,_bW*(window.__CPM_NO_G2732?0.86:1.04)),_frame.material);_bs.name='base2341';_bs.position.set(_bX458+(window.__CPM_NO_G2732?0.75:0.37),(_a+_b)/2,0);scene.add(_bs);}}
      else if(_lvS455<=0&&!_pan2296){/* traliccio: due montanti e una traversa, dal terreno al telaio */
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
        for(const _tz of [-_bW*0.36,_bW*0.36]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.42,_bY,0.42),_tm);_leg.position.set(55.35,_bY/2,_tz);scene.add(_leg);}
@@ -7773,7 +7774,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           for(let i=0;i<6;i++){const x=(i-2.5)*W2/6;
             if(q.tetto){/* puntello obliquo dalla cima della cassa alla falda, dietro */const d=Math.min(2.6,q.prof*0.5)/k,y0=H*0.5,y1=(q.y-0.5+q.pend*d*k-y)/k,l=Math.hypot(d,y0-y1),m=new THREE.Matrix4().makeRotationX(Math.atan2(d,y0-y1));m.setPosition(x,(y0+y1)/2,-0.4-d/2);L.push({geo:new THREE.BoxGeometry(0.16,l,0.16),m4:m});}
             else L.push({geo:new THREE.BoxGeometry(0.24,5,0.24),m4:_m4_1086(x,-H*0.675-2,-0.4,0)});}
-          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2341)){const h=(q.tetto?0.1:alza+0.5)/k+H*0.225;L.push({geo:new THREE.BoxGeometry(W2*0.96,h,0.3),m4:_m4_1086(0,-H*0.45-h/2,-0.4,0)});mC.color.setHex(0x0c1018);}/* [giro 2341] base piena da dietro la scritta fin sotto l'ultima fila (col tetto: fino alla falda): fra scritta e cassa si vedeva il cielo */
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2341)){const r27=!!window.__CPM_NO_G2732,h=(q.tetto?(r27?0.1:0.35):alza+0.5)/k+H*0.225;/* [giro 2732] la base parte dal filo della scritta: arretrata, dal prato si vedeva una riga di cielo fra il LED e la gronda */L.push({geo:new THREE.BoxGeometry(W2*(r27?0.96:1),h,r27?0.3:0.5),m4:_m4_1086(0,-H*0.45-h/2,r27?-0.4:-0.37,0)});mC.color.setHex(0x0c1018);}/* [giro 2341] base piena da dietro la scritta fin sotto l'ultima fila (col tetto: fino alla falda): fra scritta e cassa si vedeva il cielo */
           const c=new THREE.Mesh(_unisci1086(L),mC);c.name='insegna2262';L.forEach(p=>p.geo.dispose());G.add(c);G.name='nome2262';G.userData.lato2262=lato;
           G.position.set(0,y,sg*(q.z-(q.tetto?0.05:-0.3)));G.rotation.y=sg<0?0:Math.PI;G.scale.set(k,k,k);R.add(G);});
       }else{

@@ -3088,6 +3088,17 @@ function tifi2704(c,c2,o,o2){if(!_g2704())return{casa:[c,null],osp:[o,null]};
   const H=una(c,c2);let O=una(o,o2);if(O[1]&&distTifo2704(H[0],O[0])<30&&distTifo2704(H[0],O[1])>distTifo2704(H[0],O[0]))O=[O[1],O[0]];return{casa:H,osp:O};}
 /* il vestito in borghese: se somiglia al colore dell'altra tifoseria (e non al proprio) diventa un grigio, senza toccare i dadi */
 const abito2704=(c,mio,altro)=>(!_g2704()||mio===altro||distTifo2704(c,altro)>=34||distTifo2704(c,altro)>=distTifo2704(c,mio))?c:"#5f646e";
+/* [giro 2732 PO-2959, Antonio 25/12 «Per striscia, intendo il led dello stadio che vola» — rosso __CPM_NO_G2732] quota VERA della falda sotto un
+   pannello luminoso largo w sul filo x (verso = da che parte sale la tribuna): si scende coi raggi sulle mesh della curva. Il colmo sta 2-5 u piu' su
+   (timpano, fari): appoggiandosi a quello il pannello restava nel cielo su due montanti sottili. null = nessuna falda, vale la regola di prima. */
+function falda2732(g,x,w,verso,colmo){
+  if(!g||!isFinite(colmo)||(typeof window!=='undefined'&&window.__CPM_NO_G2732))return null;
+  const rc=new THREE.Raycaster(),da=new THREE.Vector3(),giu=new THREE.Vector3(0,-1,0),M=[],h=[];let max=-1e9,min=1e9;
+  g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&o.geometry&&!o.isInstancedMesh)M.push(o);});
+  for(const k of [-0.45,-0.22,0,0.22,0.45])for(const d of [0.3,0.8]){rc.set(da.set(x+verso*d,colmo+1,k*w),giu);rc.far=12;h.length=0;
+    for(const o of M)THREE.Mesh.prototype.raycast.call(o,rc,h);if(!h.length)return null;let y=-1e9;for(const q of h)if(q.point.y>y)y=q.point.y;if(y>max)max=y;if(y<min)min=y;}
+  return {max,min};
+}
 function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // Scale by prestige: XL(>88) / LG(>72) / MD(>55) / SM(<55)
   const p=typeof stadCfg==="number"?stadCfg:stadCfg.prestige||65;
@@ -4230,12 +4241,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const g=_nordStand.g,bb=new THREE.Box3(),R=[];let my=-1e9,fx=-1e9;g.updateMatrixWorld(true);
       g.traverse(o=>{if(o.isMesh&&o.geometry&&!o.isInstancedMesh){bb.setFromObject(o);if(isFinite(bb.max.y)){R.push([bb.max.x,bb.max.y]);my=Math.max(my,bb.max.y);}}});
       const tetto=!!_roofFor("nord");for(const q of R)if(q[1]>my-2.5&&q[0]>fx)fx=q[0];
-      const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
+      const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,_f27=tetto?falda2732(g,x,w,-1,my):null,base=my+(tetto?0.5:1.4),y=base+h/2;
       _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
       /* telaio e montanti: un pezzo solo */
-      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));if(!tetto&&_g2341)Q.push(new THREE.BoxGeometry(0.4,base+0.3-my+0.5,w*0.86).translate(-0.35,(base+0.3+my-0.5)/2,0));
+      const giu=_f27?_f27.min-0.1:tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));if(_f27)Q.push(new THREE.BoxGeometry(0.4,base+0.3-_f27.min+0.1,w*1.04).translate(-0.35,(base+0.3+_f27.min-0.1)/2,0));if(!tetto&&_g2341)Q.push(new THREE.BoxGeometry(0.4,base+0.3-my+0.5,w*(window.__CPM_NO_G2732?0.86:1.04)).translate(-0.35,(base+0.3+my-0.5)/2,0));
       _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
-      _scrF.userData.g2295={base,colmo:my,tetto};
+      _scrF.userData.g2295={base,colmo:my,tetto,falda:_f27};
     }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
     _scr2.name='telaio2295';_scrF.name='schermo2295';scene.add(_scr2);scene.add(_scrF);
   }
