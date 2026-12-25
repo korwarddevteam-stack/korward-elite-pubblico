@@ -5097,9 +5097,12 @@ function _pres1758(o){const {T,scene,homeHex,awayHex,club,larg,piccolo}=o;const 
   try{window.__CPM_PRES1758=W;}catch(_e){}return W;}
 /* [giro 2054 · PO-2281] attorno al campo piccolo la tribuna bassa lascia vedere il vuoto nero: terra battuta fin sotto le gradinate e, dietro, le case
    del paese di sera (colline, tetti, alberi, qualche finestra accesa). Due disegni soli, senza luci. */
-function _paese2054(T,scene){let q=2054;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
+function _paese2054(T,scene,club){let q=2054;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
   const te=new T.Mesh(new T.CircleGeometry(170,48),new T.MeshLambertMaterial({color:0x3d4634}));te.rotation.x=-Math.PI/2;te.position.y=-0.045;te.name='terra2054';scene.add(te);
   const w=2048,h=256,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  const CT=citta2508(club);if(CT){/* [giro 2512] la serata nel campo piccolo ha dietro la citta' del club: due volte mezzo giro, il centro oltre i due lati lunghi */panorama2508(g,w,h,CT,'night',{az0:-60,az1:60,el0:-2,seme:7});{const b=g.createLinearGradient(0,h-46,0,h);b.addColorStop(0,'rgba(10,16,14,0)');b.addColorStop(0.75,'rgba(10,16,14,0.92)');b.addColorStop(1,'rgb(10,16,14)');g.fillStyle=b;g.fillRect(0,h-46,w,46);}/* il piede della citta' si perde nel buio del prato */
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;t.repeat.x=-2;const a=22.5*Math.PI/180*168,m=new T.Mesh(new T.CylinderGeometry(168,168,a,48,1,true,-Math.PI/2+0.4),new T.MeshBasicMaterial({map:t,transparent:true,side:T.BackSide,depthWrite:false,fog:false}));m.material.color.setRGB(1.5,1.5,1.5);m.position.y=a/2-4;m.renderOrder=-1.5;m.name='paese2054';scene.add(m);
+    try{window.__CPM_CITTA2508={citta:CT.nome,ora:'night',tela:[w,h],segni:[].concat(CT.segni||[],CT.davanti||[]).map(z=>z[0]),scena:'presentazione'};}catch(_e){}return;}
   const colle=(b,a,k,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=8)g.lineTo(x,b-a*(Math.sin(x/w*Math.PI*2*k)+0.5*Math.sin(x/w*Math.PI*2*(k*2+1)+1.3)));g.lineTo(w,h);g.fill();};
   colle(92,26,3,'#1a2543');colle(132,16,5,'#141d33');
   for(let i=0;i<90;i++){const x=rn()*(w-60),b=150+rn()*50,l=22+rn()*34,a=16+rn()*26,tono=26+rn()*16|0;g.fillStyle=`rgb(${tono+8},${tono+10},${tono+24})`;g.fillRect(x,b-a,l,h-b+a);
@@ -5186,7 +5189,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
          Nei campi piccoli ora si danno tutti e due, gli stessi della partita; niente fiamme, fasci, fuochi e bandierone. */
       if(_g2054()&&(youth||_cfg.capacity<=5000)){const _c54=(club&&youth&&!club.isU18&&!/Primavera|Provini/.test(club.lg||""))?{...club,isU18:true}:(club||{});const _t54=stadiumConfigFor(_c54,null);
         if(_t54.capacity<=5000){picc54=true;const _f54=computeCrowdContext({context:"career",homeClub:{..._c54,isU18:true},capacity:_t54.capacity,week:1,season:1});
-          _cfg={..._t54,tpl:_t54,crowd:_f54};_paese2054(THREE,scene);ground.visible=false;}}
+          _cfg={..._t54,tpl:_t54,crowd:_f54};_paese2054(THREE,scene,club);ground.visible=false;}}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_SPONSOR23))_cfg={..._cfg,sponsor:sponsorDi947(club)};
       /* [giro 192 · PO-406 «mancano un po' di tifosi alla presentazione»] Foto del PO (telefono, stagione 15): sedute dipinte nelle tele
          degli spalti, NESSUNA persona. In headless la stessa scena ha 13.433 tifosi della folla a sagome (giro 129), che e' un secondo
@@ -6312,7 +6315,7 @@ const LUOGHI2508={
   tra:['marNero',310],riz:['marNero',312],sam2:['marNero',314],ant2:['costaTurca',316],ala:['costaTurca',318,{segni:[['castello',-14,3.4,{c:'#b89a74',w:4,h:.8}]],monti:[{cat:[-6,90,11,8],s:318,t:'alpi',d:.5,neve:9},{p:[[-24,.4],[-18,3.4],[-13,4.2],[-9,3]],d:.18,c:['#a89468','#8c9058'],s:319,r:.4}]}],ada:['anatolica',320,{palme:1,mare:[-90,90],davanti:[['minareti',0,1.6,{m:[-3.4,-2.6,2.6,3.4]}]]}],hat:['anatolica',321],siv:['anatolica',322],ank:['anatolica',323,{segni:[['castello',9,4.4,{c:'#b08a64',w:4.4,h:1.2}]],monti:[{cat:[-90,90,4.6,6],s:323,t:'brulli'},{p:[[0,2],[6,4.4],[12,4.6],[18,2.4]],d:.18,c:['#b09468','#a48a60'],s:324,r:.3}]}],kon:['anatolica',325,{monti:_piana(325)}],kay:['anatolica',326,{monti:[{p:[[-90,2.4],[-40,3],[-20,6],[-6,11.4],[0,13],[5,11.6],[18,6.4],[40,3.4],[90,2.4]],d:.42,c:['#8c8290','#a0989c'],s:326,r:.4,neve:7.4,liscio:.5}],davanti:[['minareti',-6,1.6,{m:[-3,3]}]]}]
 };
 FAM2508.feyenoord=()=>({...CITTA2508.feye});
-function luogo2508(id){const L=LUOGHI2508[id];if(!L)return null;const B=FAM2508[L[0]](L[1]),o=L[2]||{};if(B.case&&B.case.pal)return CITTA2508[id]=B;const k=B.case,da=o.da!=null?o.da:B.da||-90;return CITTA2508[id]={palme:B.palme,mare:B.mare,segni:[],...B,...o,seme:L[1],case:{pal:o.pal||k[0],da,a:90,su:o.su||[[da,da>-90?1.2:1.9],[da+14,1.9],[90,2]],fila:4,tetto:o.tetto||k[1],camini:k[2],seme:L[1]}};}
+function luogo2508(id){const L=LUOGHI2508[id];if(!L)return null;const B={nome:L[0]+' '+L[1],...FAM2508[L[0]](L[1])},o=L[2]||{};if(B.case&&B.case.pal)return CITTA2508[id]=B;const k=B.case,da=o.da!=null?o.da:B.da||-90;return CITTA2508[id]={palme:B.palme,mare:B.mare,segni:[],...B,...o,seme:L[1],case:{pal:o.pal||k[0],da,a:90,su:o.su||[[da,da>-90?1.2:1.9],[da+14,1.9],[90,2]],fila:4,tetto:o.tetto||k[1],camini:k[2],seme:L[1]}};}
 /* Il panorama attorno alla scena: `dir` = direzione di mondo (x,z) del centro della vista, `zoom` avvicina la citta' (monti e case piu' grandi), `y` = quota
    dell'occhio. Una tela, un disegno, senza nebbia; sta dietro a tutto. */
 function cilindro2508(T,scene,C,o){const R=o.raggio||200,z=o.zoom||1,L=o.largo||110,W=o.w||1536,el0=o.el0==null?-3:o.el0,H=o.h||288,D=Math.PI/180,az=L/2/z,cv=document.createElement('canvas');cv.width=W;cv.height=H;
@@ -6321,6 +6324,9 @@ function cilindro2508(T,scene,C,o){const R=o.raggio||200,z=o.zoom||1,L=o.largo||
   const alto=H/(W/L)*D*R,g=new T.CylinderGeometry(R,R,alto,48,1,true,Math.atan2(o.dir[0],o.dir[1])-L/2*D,L*D),m=new T.Mesh(g,new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,side:T.BackSide}));
   if(o.luce)m.material.color.setRGB(o.luce,o.luce,o.luce);m.position.y=(o.y||0)+el0*z*D*R+alto/2;m.renderOrder=o.ordine||0;m.name='citta2508';scene.add(m);
   try{window.__CPM_CITTA2508={citta:C.nome,ora:o.ora||'day',tela:[W,H],segni:[].concat(C.segni||[],C.davanti||[]).map(s=>s[0]),scena:o.scena||null};}catch(_e){}return m;}
+/* La citta' dentro una vista gia' dipinta (la finestra di un ufficio): la striscia di cielo x,y,w,h coi gradi scelti. Rende false se il club non ha citta'. */
+function finestra2508(g,club,x,y,w,h,az,el0,scena){const C=citta2508(club);if(!C)return false;const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);panorama2508(c.getContext('2d'),c.width,c.height,C,'day',{az0:-az,az1:az,el0,seme:7});g.drawImage(c,x,y);c.width=c.height=1;
+  try{window.__CPM_CITTA2508={citta:C.nome,ora:'day',tela:[Math.round(w),Math.round(h)],segni:[].concat(C.segni||[],C.davanti||[]).map(q=>q[0]),scena};}catch(_e){}return true;}
 /* Le palme: due piani incrociati ciascuna, tutte in un disegno solo. lista = [x, y, z, altezza] */
 function palme2508(T,lista,o){o=o||{};let _s=2508;const R=()=>{_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296;};const cv=document.createElement('canvas');cv.width=256;cv.height=512;const g=cv.getContext('2d'),n=!!o.notte;
   g.lineCap='round';for(let k=0;k<44;k++){const u=k/43,y=508-u*376,w=13-u*4.5;g.fillStyle=n?`rgb(${120-u*50|0},${88-u*34|0},${56-u*18|0})`:(k%2?'#8a7254':'#6f5a40');g.beginPath();g.ellipse(128+Math.sin(u*2.2)*6,y,w,6,0,0,7);g.fill();}
@@ -12280,7 +12286,7 @@ const TEMPI1348=_g2051()?{arrivo:5.6,fermo:7.4,fine:8.1}:{arrivo:5.6,fermo:8.4,f
    e della pista (sfere, riflessi sul bagnato) e i pezzi fermi del piazzale vengono UNITI (per finitura, e i riflessi per materiale), cosi' le
    chiamate scendono. Rosso window.__CPM_NO_G1181 = di prima. Testimone window.__CPM_AEREO1181. Guardiano npm run aereo-1181. */
 function _g1181(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1181);}catch(_e){return true;}}
-function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazzale:0,segni:0,coni:0,mezzi:0,nuvole:0,colline:0,pezzi:0,unite:0,chiamateUnite:0};
+function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo,ospite}=o;const W={piazzale:0,segni:0,coni:0,mezzi:0,nuvole:0,colline:0,pezzi:0,unite:0,chiamateUnite:0};
   const ag=(m,p)=>{m.userData.s1181=1;(p||scene).add(m);W.pezzi++;return m;};const S=(c,r,me)=>new T.MeshStandardMaterial({color:c,roughness:r==null?0.6:r,metalness:me||0});
   const t1=(w,h,f)=>{const t=tela(w,h,f);t.anisotropy=1;return t;};
   /* 1. il piazzale: due lastre per lato (5 m) coi giunti sigillati, tinte diverse, inerti, segni di gomme, macchie d'olio */
@@ -12318,9 +12324,10 @@ function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazz
         for(const dx of [-1024,0,1024]){const rg=g.createRadialGradient(0,0,0,0,0,1);const a=0.18+R(i+9400)*0.24;rg.addColorStop(0,`rgba(${104+(y/3|0)},${92+(y/5|0)},${120},${a})`);rg.addColorStop(1,"rgba(60,60,90,0)");
           g.save();g.translate(x+dx,y);g.scale(rx,ry);g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}}});
     tn.wrapS=T.RepeatWrapping;const nv=new T.Mesh(new T.CylinderGeometry(330,330,150,48,1,true),new T.MeshBasicMaterial({map:tn,transparent:true,depthWrite:false,fog:false,side:T.BackSide}));nv.position.y=95;ag(nv);W.nuvole=1;
+    const CT=citta2508(ospite);if(CT){/* [giro 2512] si atterra nella citta' di chi ospita */const m=cilindro2508(T,scene,CT,{scena:'aereo',ora:'night',dir:[.84,-.55],raggio:360,y:6,largo:150,w:1280,h:248,el0:-1,zoom:1.6});m.userData.s1181=1;m.material.transparent=false;m.material.alphaTest=0.3;W.colline=1;}else{
     const tc=t1(2048,128,g=>{g.clearRect(0,0,2048,128);g.fillStyle="#0a0f1c";g.beginPath();g.moveTo(0,128);for(let x=0;x<=2048;x+=16){const y=52+30*Math.sin(x*0.004+1.3)+18*Math.sin(x*0.013)+8*R(x+9500);g.lineTo(x,y);}g.lineTo(2048,128);g.closePath();g.fill();
       for(let i=0;i<900;i++){const x=R(i+9600)*2048,base=52+30*Math.sin(x*0.004+1.3)+18*Math.sin(x*0.013)+10;const y=base+R(i+9700)*(126-base);if(R(i+9800)<0.55&&R(x*0.01|0)<0.6){g.fillStyle=R(i+9900)<0.8?"rgba(255,196,120,0.9)":"rgba(220,230,255,0.8)";g.fillRect(x,y,2,2);}}});
-    tc.wrapS=T.RepeatWrapping;const col=new T.Mesh(new T.CylinderGeometry(360,360,56,64,1,true),new T.MeshBasicMaterial({map:tc,transparent:true,alphaTest:0.3,fog:false,side:T.BackSide}));col.position.y=25;if(_g1900())col.material.transparent=false;/* [giro 1900] il ritaglio basta: niente fusione */ag(col);W.colline=1;
+    tc.wrapS=T.RepeatWrapping;const col=new T.Mesh(new T.CylinderGeometry(360,360,56,64,1,true),new T.MeshBasicMaterial({map:tc,transparent:true,alphaTest:0.3,fog:false,side:T.BackSide}));col.position.y=25;if(_g1900())col.material.transparent=false;/* [giro 1900] il ritaglio basta: niente fusione */ag(col);W.colline=1;}
 }
   /* 6. UNIONE dei pezzi fermi del piazzale (non l'aereo): Standard per finitura coi colori nei vertici, luci Basic in una, riflessi per materiale */
   {scene.updateMatrixWorld(true);const no=new Set([aereo]);const per=new Map(),luci=[],perMat=new Map();const ob0=T.Material.prototype.onBeforeCompile;
@@ -12507,7 +12514,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const lampD=new T.SpotLight(0xffffff,1.0,24,0.5,0.7,1.5);lampD.position.set(-8,YF+2.5,0);const ldt=new T.Object3D();ldt.position.set(-16,YF+7,0);aereo.add(ldt);lampD.target=ldt;aereo.add(lampD);/* il faro che illumina la deriva */
       const ombraT=tela(128,64,g=>{const rg=g.createRadialGradient(64,32,4,64,32,64);rg.addColorStop(0,"rgba(0,0,0,0.7)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(0,0,128,64);});
       const ombra=add(new T.Mesh(new T.PlaneGeometry(38,30),new T.MeshBasicMaterial({map:ombraT,transparent:true,depthWrite:false})),aereo);ombra.rotation.x=-Math.PI/2;ombra.position.set(-2,0.03,0);}
-    if(_g1181()){try{_aereo1181({T,scene,aereo,tela,R,cA,cB,suolo:scene.userData._suolo1181});}catch(_e){console.warn('aereo1181',_e);}}
+    if(_g1181()){try{_aereo1181({T,scene,aereo,tela,R,cA,cB,suolo:scene.userData._suolo1181,ospite:opp});}catch(_e){console.warn('aereo1181',_e);}}
     if(_g1759()){try{_aereo1759({T,scene,aereo,R,tela});}catch(_e){console.warn('viaggi1759',_e);}}
     if(_g2054()){try{_aereo2054({T,scene,aereo,tela,nomeClub,cA,RF,YF});}catch(_e){console.warn('aereo2054',_e);}}
     if(_g1900()){const pz=scene.getObjectByName('pozze1759');if(pz){scene.remove(pz);pz.geometry.dispose();}/* da vicino erano tre macchie nere */
@@ -12867,11 +12874,11 @@ function _g1169(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1169);}
    campetto con la rete e gli alberi. Grande: legno nero, pareti antracite, schermo con la tattica, luce nel colore del club, dalla finestra uno
    stadio a due anelli. Nella firma anche la vetrina coi trofei vinti con quel club. Rosso __CPM_NO_G2413 (livello 1 dappertutto). */
 const LEGNI2416=[{'#4b3020':'#a3a9ad','#2f1d12':'#7d848a','#5f3f2a':'#b1b7bb','#6a4a30':'#c3c7ca','#2a2d34':'#34465c','#363a43':'#40546c'},null,{'#4b3020':'#3b332f','#2f1d12':'#211c1a','#5f3f2a':'#4a403b','#6a4a30':'#4a403b','#5c3d28':'#453b36','#6b4831':'#52463f','#93684a':'#7a6a60','#8a6044':'#6f6057','#4a2f1f':'#332b28'}];
-function _vista2416(g,w,h,lv,c1,c2,sigla){const r=i=>{const a=Math.sin(i*12.9898+4.1)*43758.5453;return a-Math.floor(a);},o0=h*(lv?0.6:0.52);let q=g.createLinearGradient(0,0,0,o0);q.addColorStop(0,lv?'#3f7fc6':'#86a9c4');q.addColorStop(1,lv?'#cfe4f5':'#dfe6e8');g.fillStyle=q;g.fillRect(0,0,w,h);
+function _vista2416(g,w,h,lv,c1,c2,sigla,club,scena){const r=i=>{const a=Math.sin(i*12.9898+4.1)*43758.5453;return a-Math.floor(a);},o0=h*(lv?0.6:0.52);let q=g.createLinearGradient(0,0,0,o0);q.addColorStop(0,lv?'#3f7fc6':'#86a9c4');q.addColorStop(1,lv?'#cfe4f5':'#dfe6e8');g.fillStyle=q;g.fillRect(0,0,w,h);
   for(let i=0;i<40;i++){const x=r(i*3)*w,y=20+r(i*5)*h*(lv?0.1:0.2),R=18+r(i*7)*34;q=g.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,'rgba(255,255,255,0.45)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(x-R,y-R,2*R,2*R);}
-  if(!lv){/* la collina, le case, gli alberi, una tribunetta di tubi con quattro gatti, la rete e un palo della luce */
+  if(!lv){const cit=finestra2508(g,club,0,o0-360,w,350,29,-1,scena);/* [giro 2512] la citta' del club oltre la rete */if(!cit){/* la collina, le case, gli alberi, una tribunetta di tubi con quattro gatti, la rete e un palo della luce */
     g.fillStyle='#7f9a80';g.beginPath();g.moveTo(0,o0);for(let x=0;x<=w;x+=16)g.lineTo(x,o0-90-34*Math.sin(x*0.006+1)-14*Math.sin(x*0.021));g.lineTo(w,o0);g.fill();
-    for(let i=0;i<7;i++){const x=r(i*17)*w,a=62+r(i*7)*30,b=44+r(i*11)*30,y=o0-26;g.fillStyle=['#d9cdb6','#c9a88a','#e4dccb'][i%3];g.fillRect(x,y-b,a,b);g.fillStyle='#9a5a44';g.beginPath();g.moveTo(x-7,y-b);g.lineTo(x+a/2,y-b-24);g.lineTo(x+a+7,y-b);g.fill();g.fillStyle='#5b6a74';for(let k=0;k<3;k++)g.fillRect(x+9+k*a/3.4,y-b+12,9,12);}
+    for(let i=0;i<7;i++){const x=r(i*17)*w,a=62+r(i*7)*30,b=44+r(i*11)*30,y=o0-26;g.fillStyle=['#d9cdb6','#c9a88a','#e4dccb'][i%3];g.fillRect(x,y-b,a,b);g.fillStyle='#9a5a44';g.beginPath();g.moveTo(x-7,y-b);g.lineTo(x+a/2,y-b-24);g.lineTo(x+a+7,y-b);g.fill();g.fillStyle='#5b6a74';for(let k=0;k<3;k++)g.fillRect(x+9+k*a/3.4,y-b+12,9,12);}}
     for(let i=0;i<34;i++){const x=i*w/33+(r(i)-0.5)*24,R=17+r(i*3)*17;g.fillStyle=['#4d7a3e','#3f6a35','#5d8a49'][i%3];g.beginPath();g.arc(x,o0-20-R*0.5,R,0,7);g.arc(x+R*0.7,o0-14-R*0.3,R*0.7,0,7);g.fill();}
     g.fillStyle='#8b9298';g.fillRect(w*0.06,o0-60,w*0.4,60);for(let k=0;k<4;k++){g.fillStyle=k%2?'#a9afb4':'#c3c8cc';g.fillRect(w*0.06,o0-58+k*14,w*0.4,9);}for(let i=0;i<13;i++){const x=w*0.08+r(i*13)*w*0.36,y=o0-60+Math.floor(r(i*5)*4)*14;g.fillStyle=[c1,'#2f3f5a','#8a8f96',c2][i%4];g.fillRect(x,y-4,9,13);g.fillStyle='#d9a47e';g.beginPath();g.arc(x+4.5,y-8,4.4,0,7);g.fill();}
     g.fillStyle='#707880';g.fillRect(w*0.8,30,8,o0-30);g.fillStyle='#e9eef0';g.fillRect(w*0.8-20,22,48,16);}
@@ -12956,8 +12963,9 @@ function _uff1771(o){const {T,scene,S,homeHex,awayHex,club}=o,W=window.__CPM_UFF
   const nuova=(tex,w,h,f)=>{const c=document.createElement('canvas'),q=0.65;c.width=Math.round(w*q);c.height=Math.round(h*q);const x=c.getContext('2d');x.scale(q,q);f(x,w,h);tex.image=c;/* disegnate grandi, tenute al 65%: sul telefono non si vede differenza e pesano meno della meta' */tex.needsUpdate=true;},nome=String((club&&(club.n||club.name))||'').toUpperCase(),sigla=String((club&&(club.a||club.n))||'FC').slice(0,3).toUpperCase();
   const scudo=(g,x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);const f=()=>{g.beginPath();g.moveTo(-40,-46);g.quadraticCurveTo(0,-58,40,-46);g.lineTo(40,6);g.quadraticCurveTo(36,40,0,58);g.quadraticCurveTo(-36,40,-40,6);g.closePath();};f();g.fillStyle=homeHex;g.fill();g.save();g.clip();g.fillStyle=awayHex;g.fillRect(-9,-60,18,130);g.fillRect(-42,-16,84,34);g.restore();f();g.lineWidth=6;g.strokeStyle='#d9b65c';g.stroke();g.fillStyle=homeHex;g.font="900 34px 'Barlow Condensed',Arial";g.textAlign='center';g.textBaseline='middle';g.fillText(sigla,0,2);g.restore();};
   /* oltre il vetro: cielo con le nuvole, tribuna coperta coi tifosi a posti, cartelloni, prato in prospettiva, porta e fari */
-  nuova(S.vista,1024,664,(g,w,h)=>{if(lv!==1){_vista2416(g,w,h,lv,homeHex,awayHex,sigla);W.vista=1;return;}/* [giro 2416] */const o0=h*0.46;let q=g.createLinearGradient(0,0,0,o0);q.addColorStop(0,'#4f8fd0');q.addColorStop(1,'#d3e7f6');g.fillStyle=q;g.fillRect(0,0,w,o0);
+  nuova(S.vista,1024,664,(g,w,h)=>{if(lv!==1){_vista2416(g,w,h,lv,homeHex,awayHex,sigla,club,'ufficio');W.vista=1;return;}/* [giro 2416] */const o0=h*0.46;let q=g.createLinearGradient(0,0,0,o0);q.addColorStop(0,'#4f8fd0');q.addColorStop(1,'#d3e7f6');g.fillStyle=q;g.fillRect(0,0,w,o0);
     for(let i=0;i<60;i++){const c=i%4,x=[150,430,700,930][c]+(r(i*3)-0.5)*190,y=[70,120,60,130][c]+(r(i*5)-0.5)*34,R=14+r(i*7)*26,s=g.createRadialGradient(x,y,0,x,y,R);s.addColorStop(0,'rgba(255,255,255,0.55)');s.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=s;g.fillRect(x-R,y-R,2*R,2*R);}
+    finestra2508(g,club,0,0,w,h*0.215-24,46,1.5,'ufficio');/* [giro 2512] sopra la tribuna spunta la citta' del club */
     /* i fari dietro la tribuna */
     for(const x of [120,880]){g.fillStyle='#6d7682';g.fillRect(x-4,40,8,o0-60);g.fillStyle='#454d58';g.fillRect(x-44,16,88,40);for(let i=0;i<5;i++)for(let j=0;j<2;j++){g.fillStyle='#f4f8fb';g.beginPath();g.arc(x-34+i*17,27+j*18,6,0,7);g.fill();}}
     /* la copertura con le capriate */
@@ -15246,7 +15254,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       const foto=tela(256,180,(g,w,h)=>{g.fillStyle="#efe6d2";g.fillRect(0,0,w,h);const c=g.createLinearGradient(0,14,0,h-30);c.addColorStop(0,"#b9d3e6");c.addColorStop(0.5,"#e8ddc4");c.addColorStop(0.52,"#5f8f4a");c.addColorStop(1,"#3f6f35");g.fillStyle=c;g.fillRect(14,14,w-28,h-28);g.fillStyle="#8d8f96";g.fillRect(14,64,w-28,30);g.fillStyle=homeHex;for(let i=0;i<11;i++)g.fillRect(22+i*20,70,10,18);g.strokeStyle="rgba(255,255,255,0.7)";g.lineWidth=2;g.beginPath();g.ellipse(w/2,132,34,12,0,0,Math.PI*2);g.moveTo(w/2,94);g.lineTo(w/2,h-14);g.stroke();});/* lo stadio, incorniciato */
       lam(1.06,0.78,cornice,-0.85,1.75,0.03);lam(0.96,0.68,new T.MeshStandardMaterial({map:foto,roughness:0.6}),-0.85,1.75,0.04);}
     /* ── la finestra sullo stadio (dietro il presidente, a destra) ── */
-    const vista=tela(lv===1?512:768,lv===1?288:498,(g,w,h)=>{if(lv!==1){g.scale(w/1024,h/664);_vista2416(g,1024,664,lv,homeHex,awayHex,sigla);return;}/* [giro 2416] */const s=g.createLinearGradient(0,0,0,h*0.32);s.addColorStop(0,"#6fa6de");s.addColorStop(1,"#cfe5f7");g.fillStyle=s;g.fillRect(0,0,w,h*0.32);
+    const vista=tela(lv===1?512:768,lv===1?288:498,(g,w,h)=>{if(lv!==1){g.scale(w/1024,h/664);_vista2416(g,1024,664,lv,homeHex,awayHex,sigla,club,'firma');return;}/* [giro 2416] */const s=g.createLinearGradient(0,0,0,h*0.32);s.addColorStop(0,"#6fa6de");s.addColorStop(1,"#cfe5f7");g.fillStyle=s;g.fillRect(0,0,w,h*0.32);finestra2508(g,club,0,0,w,h*0.2+2,46,1.5,"firma");/* [giro 2512] */
       g.fillStyle="#5d6470";g.fillRect(0,h*0.2,w,h*0.18);for(let x=0;x<w;x+=6){g.fillStyle=(x/6)%3?"rgba(255,255,255,0.10)":"rgba(0,0,0,0.12)";g.fillRect(x,h*0.21,3,h*0.16);}
       g.fillStyle=homeHex;g.fillRect(0,h*0.36,w,h*0.025);g.fillStyle=awayHex;g.fillRect(0,h*0.385,w,h*0.006);
       for(let i=0;i<10;i++){g.fillStyle=i%2?"#3f8a2c":"#4a9a33";g.fillRect(0,h*0.39+i*h*0.061,w,h*0.061);}
