@@ -9818,7 +9818,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         const sel=scF==='selfie',C=sel?{x:0,z:-0.35}:CERF;const cg=(compagni||[]).filter(c=>c&&c.name&&c.name!==heroName&&!(!F.marcEroe&&c.name===F.marcNome));
         if(F.marcEroe){S.eroe=fai({eroe:true,slot:P_EROE,nome:heroName||null,num:heroNum||10,x:C.x,z:C.z,ry:0});S.marc=S.eroe;}
         else S.marc=fai({slot:88,nome:F.marcNome||null,num:F.marcNum,x:C.x,z:C.z,ry:0});
-        if(S.marc)suona(S.marc,sel?'rohr-standing-selfie':'rohr-fist-up-cheering',{t:sel?0:R(550)*1.5,vel:sel?0.8:0.9,sfuma:0});
+        if(S.marc)suona(S.marc,sel?(_g2218()&&clipDi('idle')?'idle':'rohr-standing-selfie'):'rohr-fist-up-cheering',{t:sel?0:R(550)*1.5,vel:sel?0.8:0.9,sfuma:0});
         const membri=[];if(!F.marcEroe)membri.push({eroe:true});for(const c of cg){if(membri.length>=6)break;membri.push(c);}
         const n=membri.length;S.ballano=[];
         membri.forEach((c,i)=>{let x,z,ry;if(sel){const q=SELFIE882[i%SELFIE882.length];x=C.x+q[0];z=C.z+q[1];ry=Math.atan2(0-x,2.4-z);}
@@ -9911,6 +9911,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(Q.testaPrima==null&&s>=TT.acqua-0.1)Q.testaPrima=+hy.toFixed(3);
         if(Q.reazT==null&&(G.gav.sullaTesta>0||s>=TT.acqua+0.45)){Q.reazT=s;
           if(!F.marcEroe&&S.eroe&&clipDi('rohr-pointing-up-cheering')){suona(S.eroe,'rohr-pointing-up-cheering',{vel:1,sfuma:0.3});Q.eroeIndica=true;}}/* il compagno bagnato: tu indichi e fai festa */
+        /* [giro 2157 · PO-2384] QUANDO IL SECCHIO SI ALZA IL FESTEGGIATO HA GIA' ABBASSATO IL PUGNO. Il pugno al cielo e' il sinistro e chi porta il secchio sta dietro a sinistra:
+           secchio e braccia salivano dentro il braccio alzato. Un secondo prima abbassa le braccia (idle: 17 cm liberi fra le braccia dei due per tutta la salita; applaudendo il gomito restava a 5-6 cm) e non si accorge di nulla. Rosso __CPM_NO_G2157. */
+        if(!Q.giu2157&&Q.reazT==null&&s>=GAV887.su0-1.05&&clipDi('idle')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2157)){Q.giu2157=+s.toFixed(2);suona(m,'idle',{t:0.3,vel:1,sfuma:0.45});}
         if(Q.reazT!=null&&Q.reazClip==null&&s>=Q.reazT+0.5&&clipDi(GAV887.gira)){suona(m,GAV887.gira,{vel:1.1,sfuma:0.3,una:true});Q.reazClip=GAV887.gira;Q.giraT=+s.toFixed(2);}/* poi si gira a vedere chi e' stato */
         if(Q.reazT!=null){const t=s-Q.reazT,k=sm882(t/0.12)*(1-sm882((t-0.55)/0.35));
           /* [giro 902 · PO-1113] la reazione (incassa 0,32·k, brivido 0,08·k·sin) e' legge del tempo di reazione e la finestra dura ~0,45 s: un vuoto fra due fotogrammi non deve perderne il picco. Passo 0,01 s, solo se il vuoto supera 0,05 s; Q.reazGap902 = vuoto massimo (la causa) */
@@ -10131,7 +10134,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);b.parent.getWorldQuaternion(_qp882);_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
         if(Math.abs(ang)>W.ride)W.ride=+Math.abs(ang).toFixed(3);}};
     const _tl=new T.Vector3(),_tr=new T.Vector3(),_th=new T.Vector3();
-    const telVar=(s)=>{const u=S.marc;if(!u||!S.tel||typeof _ossa23!=='function')return;const B=_ossa23(u.av);if(!B.hand_l||!B.hand_r||!u.B.head)return;u.av.updateMatrixWorld(true);
+    const telVar=(s)=>{const u=S.marc;if(u&&S.tel&&_g2218()){u.tel=S.tel;_selfie2218(u,sm882((s-TT.gav+0.2)/0.8)*(1-sm882((s-TT.mister+0.2)/0.6)),G.var);return;}if(!u||!S.tel||typeof _ossa23!=='function')return;const B=_ossa23(u.av);if(!B.hand_l||!B.hand_r||!u.B.head)return;u.av.updateMatrixWorld(true);
       B.hand_l.getWorldPosition(_tl);B.hand_r.getWorldPosition(_tr);const h=_tl.y>_tr.y?_tl:_tr;u.B.head.getWorldPosition(_th);
       S.tel.position.copy(h).addScaledVector(_th.clone().sub(h).normalize(),0.06);S.tel.lookAt(_th);/* lo schermo (e l'obiettivo davanti) verso il viso */
       const W=G.var;if(W){const dd=h.distanceTo(_th);W.tel={y:+h.y.toFixed(2),dTesta:+dd.toFixed(2),sopra:+(h.y-_th.y).toFixed(2)};}};
@@ -10205,7 +10208,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=_g1718()?_passoClip1718(u.av,u.cur.getClip()):0;u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));if(G)G.v17=u.v17;}/* il passo segue la velocita' vera: niente piedi che scivolano */
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
-        for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
+        if(S.marc&&S.marc.sf2218)_disfa2218(S.marc);for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);u.mx.update(dt);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
         GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
@@ -13677,6 +13680,21 @@ function _telefono1877(u,W){try{const T=THREE,B=u.o1719||(u.o1719=(()=>{const B=
   _presa1019(u.av,'r',0.75);const v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3())),h=H.getWorldPosition(v[0]),a=M.getWorldPosition(v[1]),k=v[4].copy(a);a.sub(h).normalize();const c=I.getWorldPosition(v[2]).sub(P.getWorldPosition(v[3]));c.addScaledVector(a,-c.dot(a)).normalize();const e=v[3].crossVectors(a,c).negate();/* verso il palmo */
   const S=u.tel.parent;k.addScaledVector(a,-0.022).addScaledVector(e,0.028).addScaledVector(c,0.012);const m=W.m||(W.m=new T.Matrix4()),q=W.q1||(W.q1=new T.Quaternion()),pq=W.q2||(W.q2=new T.Quaternion());m.makeBasis(a,c,v[0].crossVectors(a,c));q.setFromRotationMatrix(m);
   S.worldToLocal(k);u.tel.position.copy(k);S.getWorldQuaternion(pq).normalize();u.tel.quaternion.copy(pq.invert().multiply(q));}catch(_e){W.err=String(_e&&_e.message||_e);}}
+/* [giro 2218 · PO-2445] IL SELFIE DELLA FESTA SI FA IN PIEDI DIRITTI. La clip rohr-standing-selfie piega il busto e il collo all'indietro, allarga le braccia e
+   tiene il telefono sopra il polso. Ora chi scatta sta diritto sulla clip da fermo, il braccio destro porta il telefono davanti e un poco sopra il viso,
+   il telefono sta nel palmo con le dita chiuse e lo schermo guarda gli occhi. k = quanto e' alzato il braccio. Rosso __CPM_NO_G2218. */
+const _g2218=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2218);
+function _disfa2218(u){const W=u.sf2218;if(!W)return;_molla1877(u);_togli1719(W);if(W.br)for(const [b,q] of W.br)b.quaternion.copy(q);}
+function _selfie2218(u,k,G){const W=u.sf2218||(u.sf2218={v:[0,1,2].map(()=>new THREE.Vector3()),q:new THREE.Quaternion(),t:{}});try{const T=THREE,av=u.av,B=W.B||(W.B=(()=>{const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});return B;})());
+  if(!av.userData.nb1019)av.userData.nb1019=B;W.br=['r','l'].flatMap(l=>['upperarm_','lowerarm_','hand_'].map(n=>B[n+l])).map(b=>[b,b.quaternion.clone()]);av.updateMatrixWorld(true);av.getWorldQuaternion(W.q).normalize();
+  _capo1719(B,W.q,-0.10*k,W,-0.16*k);const H=(u.alt||1.8)/1.8,p=W.v[0];
+  /* a riposo le braccia pendono accanto ai fianchi: nella clip da fermo le mani stavano davanti al bacino */
+  for(const [l,e] of [['r',-1],['l',1]]){B['upperarm_'+l].getWorldPosition(p);const L=p.distanceTo(B['lowerarm_'+l].getWorldPosition(W.v[1]))+W.v[1].distanceTo(B['hand_'+l].getWorldPosition(W.v[2]));
+    p.add(W.v[1].set(e*0.17*L,-0.95*L,0.15*L).applyQuaternion(W.q));_mano1019(av,l,p,[-e*0.05,-1,0.22],[-e*0.35,0,1],[e*0.5,0,-1],true);}
+  if(k>0.001){const giu=W.br.slice(0,3).map(([b])=>[b,b.quaternion.clone()]);B.upperarm_r.getWorldPosition(p);p.add(W.v[1].set(-0.10*H,0.17*H,0.45*H).applyQuaternion(W.q));_mano1019(av,'r',p,[0.42,0.30,0.86],[-0.12,1,-0.2],[-0.75,-0.65,0],true);B.hand_r.userData.perno1875=0;
+    for(const [b,q] of giu){const f=b.quaternion.clone();b.quaternion.copy(q).normalize().slerp(f,k);}av.updateMatrixWorld(true);}
+  _telefono1877(u,W.t);if(k>0.001){const w=u.tel.getWorldPosition(W.v[1]),h=B.head.getWorldPosition(W.v[2]);const q0=u.tel.quaternion.clone();h.y+=0.06;u.tel.lookAt(h);u.tel.quaternion.copy(q0.slerp(u.tel.quaternion.clone(),k));
+    if(G){const m=B.hand_r.getWorldPosition(W.v[0]);G.tel={y:+m.y.toFixed(2),dTesta:+m.distanceTo(h).toFixed(2),sopra:+(m.y-h.y+0.06).toFixed(2)};}}}catch(e){W.err=String(e&&e.message||e);if(G)G.err2218=W.err;}}
 /* nella foto: le braccia dietro la schiena dei due accanto, la mano sulla spalla lontana */
 function _spalla1719(av,vicini,W){try{const T=THREE,v=W.v||(W.v=[0,1,2,3,4].map(()=>new T.Vector3()));if(W.foglio)W.foglio.visible=false;
   av.updateMatrixWorld(true);{const B=W.B;if(B&&B.head)_capo1719(B,av.getWorldQuaternion(new T.Quaternion()).normalize(),0,W);}
