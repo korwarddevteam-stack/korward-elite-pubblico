@@ -76487,7 +76487,9 @@ function _pull1759({T,scene,R,tela,ora}){const W={scena:'pullman',abeti:0,lastre
 function _aereo1759({T,scene,aereo,R,tela}){const W={scena:'aereo',luci:0,sosta:0,pannelli:0,stelle:0,riflessi:0};
   /* le luci blu del raccordo: l'alone sta tutto sopra il cemento, la lampada ha il suo corpo di metallo */
   const pos=[];scene.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x-1.3)<0.01){o.scale.set(0.9,0.9,1);o.center.set(0.5,0.36);o.position.y=0.36;pos.push([o.position.x,o.position.z]);}
-    if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius===0.16&&Math.abs(Math.abs(o.position.z)-15.6)<0.01){o.scale.set(0.62,0.62,0.62);o.position.y=0.36;}});
+    if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius===0.16&&Math.abs(Math.abs(o.position.z)-15.6)<0.01){o.scale.set(0.62,0.62,0.62);o.position.y=0.36;}
+    if(o.isInstancedMesh&&o.geometry.type==='CylinderGeometry'&&o.geometry.parameters.radiusTop===0.028)W.luci2603=o.count;});/* [giro 2608] dal giro 2603 le luci hanno gia' stelo e base (le cupole sono gia' unite): si contano gli steli */
+  if(!pos.length&&W.luci2603)W.luci=W.luci2603;
   if(pos.length){const im=new T.InstancedMesh(new T.CylinderGeometry(0.075,0.15,0.3,10),new T.MeshStandardMaterial({color:0x9aa1ac,roughness:0.4,metalness:0.5}),pos.length),M=new T.Matrix4();pos.forEach((p,i)=>im.setMatrixAt(i,M.makeTranslation(p[0],0.15,p[1])));im.frustumCulled=false;scene.add(im);W.luci=pos.length;}
   /* la fusoliera: giunti dei pannelli, cornici ai finestrini, porte con la soglia e la maniglia, marche di immatricolazione; vernice che riflette il piazzale */
   const env=typeof riflessi1750==='function'?riflessi1750('stadio',true):null;
@@ -77132,7 +77134,7 @@ function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazz
 }
   /* 6. UNIONE dei pezzi fermi del piazzale (non l'aereo): Standard per finitura coi colori nei vertici, luci Basic in una, riflessi per materiale */
   {scene.updateMatrixWorld(true);const no=new Set([aereo]);const per=new Map(),luci=[],perMat=new Map();const ob0=T.Material.prototype.onBeforeCompile;
-    const fuori=m=>{let p=m;while(p){if(no.has(p))return true;p=p.parent;}return false;};
+    const fuori=m=>{let p=m;while(p){if(no.has(p)||(p.userData&&p.userData.mobile2608))return true;p=p.parent;}return false;};/* [giro 2608] la scaletta si muove: resta fuori dall'unione */
     scene.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||Array.isArray(m.material)||fuori(m))return;const mt=m.material;
       if(mt.onBeforeCompile&&mt.onBeforeCompile!==ob0)return;
       if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const sc=m.getWorldScale(new T.Vector3());if(m.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>5)return;
@@ -77154,6 +77156,10 @@ function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazz
    dello stadio (giro 1679: capsule e sfere, un'altezza da 1,75 m): pantaloni scuri, giubbotto ad alta visibilita' con due bande riflettenti, cuffie
    antirumore, scarpe. Tutto il corpo in UNA geometria a colori di vertice (una chiamata per persona); le braccia, se servono per un gesto, a parte
    (bracci 'giu' = fermo, 'segnali' = il marshaller con le due palette luminose, braccia mosse dal chiamante con .userData.braccia). */
+/* [giro 2608 · PO-2835] la scaletta dell'aereo: i gradini salgono verso la porta posteriore (prima salivano verso il piazzale, col pianerottolo
+   sospeso in basso accanto alla fusoliera), la porta e' disegnata a grandezza vera, e il mezzo arriva dopo che l'aereo si e' fermato: prima stava
+   gia' sul raccordo e l'ala gli passava attraverso negli ultimi metri della frenata. Rosso __CPM_NO_G2608 */
+const _g2608=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2608);
 function _addetto2606(T,o){o=o||{};const P=[],N=[],C=[];const col=new T.Color(),Y=new T.Vector3(0,1,0),a=new T.Vector3(),b=new T.Vector3(),d=new T.Vector3(),q=new T.Quaternion(),M=new T.Matrix4(),S=new T.Vector3(),v=new T.Vector3(),N3=new T.Matrix3();
   const put=(dest,g,m,hex)=>{N3.getNormalMatrix(m);col.setHex(hex);const gg=g.index?g.toNonIndexed():g,p=gg.attributes.position,n=gg.attributes.normal;
     for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);dest.P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(N3).normalize();dest.N.push(v.x,v.y,v.z);dest.C.push(col.r,col.g,col.b);}if(gg!==g)gg.dispose();};
@@ -77269,16 +77275,23 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const pt=add(new T.Mesh(new T.SphereGeometry(0.35,8,6),new T.MeshBasicMaterial({color:0xff3030})));pt.position.set(70,52.9,-95);}
     /* la scaletta che aspetta la porta anteriore sinistra e il pullman della squadra sul piazzale */
     {const mS=new T.MeshStandardMaterial({color:0xe9eaec,roughness:0.5,metalness:0.3}),mScuro=new T.MeshStandardMaterial({color:0x26292f,roughness:0.6});
-      const sc=new T.Group();sc.position.set(7.6,0,6.3);/* alla porta posteriore: davanti lascia vedere muso e nome */scene.add(sc);
+      const sc=new T.Group();sc.position.set(_g2608()?8.0:7.6,0,6.3);/* alla porta posteriore: davanti lascia vedere muso e nome */scene.add(sc);
       const telaio=add(new T.Mesh(new T.BoxGeometry(5.6,0.9,2.2),mS),sc);telaio.position.set(0.4,0.85,0);
       const cabina=add(new T.Mesh(new T.BoxGeometry(1.6,1.6,2.1),mS),sc);cabina.position.set(2.6,1.9,0);
       const vC=add(new T.Mesh(new T.PlaneGeometry(1.8,0.8),new T.MeshStandardMaterial({color:0x162230,roughness:0.1,metalness:0.6})),sc);vC.position.set(2.6,2.2,1.06);
-      const rampa=add(new T.Mesh(new T.BoxGeometry(6.2,0.22,1.6),mS),sc);rampa.position.set(-0.6,2.6,0);rampa.rotation.z=0.45;
-      for(let i=0;i<9;i++){const g=add(new T.Mesh(new T.BoxGeometry(0.5,0.06,1.5),mScuro),sc);g.position.set(-3.2+i*0.62,1.36+i*0.31+0.16,0);}
-      for(const z of [-0.8,0.8]){const cor=add(new T.Mesh(new T.BoxGeometry(6.4,0.55,0.06),new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5})),sc);cor.position.set(-0.6,3.0,z);cor.rotation.z=0.45;}/* le sponde della scaletta */
-      const pian=add(new T.Mesh(new T.BoxGeometry(1.4,0.2,1.8),mS),sc);pian.position.set(-3.9,3.95,-1.1);
+      const g08=_g2608(),inc=g08?-0.45:0.45,mGi=g08?new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5}):null;if(g08)sc.userData.mobile2608=1;/* [giro 2608] la rampa sale verso -x locale, cioe' verso la fusoliera, fino al pianerottolo */
+      const rampa=add(new T.Mesh(new T.BoxGeometry(6.2,0.22,1.6),mS),sc);rampa.position.set(-0.6,2.6,0);rampa.rotation.z=inc;
+      for(let i=0;i<9;i++){const g=add(new T.Mesh(new T.BoxGeometry(0.5,0.06,1.5),mScuro),sc);g.position.set(-3.2+i*0.62,g08?2.6+0.16-(-3.2+i*0.62+0.6)*Math.tan(0.45):1.36+i*0.31+0.16,0);}
+      for(const z of [-0.8,0.8]){const cor=add(new T.Mesh(new T.BoxGeometry(6.4,0.55,0.06),mGi||new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5})),sc);cor.position.set(-0.6,3.0,z);cor.rotation.z=inc;}/* le sponde della scaletta */
+      const pian=add(new T.Mesh(new T.BoxGeometry(1.4,0.2,g08?1.7:1.8),mS),sc);pian.position.set(-3.9,3.95,g08?0:-1.1);
+      if(g08){for(const z of [-0.82,0.82]){const pa=add(new T.Mesh(new T.BoxGeometry(1.3,0.06,0.06),mGi),sc);pa.position.set(-3.95,4.95,z);
+          for(const x of [-4.55,-3.35]){const m=add(new T.Mesh(new T.BoxGeometry(0.06,1.0,0.06),mS),sc);m.position.set(x,4.45,z);}}/* il parapetto del pianerottolo */
+        const gamba=add(new T.Mesh(new T.BoxGeometry(0.16,3.1,0.16),mS),sc);gamba.position.set(-3.5,2.25,0);/* il puntone sotto il pianerottolo */
+        G.scaletta2608=sc;}
+      G.sc2608=sc;G.salita2608=+(Math.sin(-inc)).toFixed(2);/* > 0: i gradini salgono verso la fusoliera */
       for(const x of [-1.6,2.2])for(const z of [-1.05,1.05]){const r=add(new T.Mesh(new T.CylinderGeometry(0.38,0.38,0.3,14),mScuro),sc);r.rotation.x=Math.PI/2;r.position.set(x,0.38,z);}
       sc.rotation.y=-Math.PI/2;/* la rampa sale verso la porta (z verso l'aereo) */
+      sc.userData.casa2608=sc.position.clone();if(g08)_cuci1910(T,sc);/* una mesh per materiale, nel sistema della scaletta */
       /* il pullman della squadra, nei colori del club, coi finestrini accesi */
       const bus=new T.Group();bus.position.set(6,0,-17);bus.rotation.y=0.25;scene.add(bus);
       const cass=add(new T.Mesh(new T.BoxGeometry(12,3.3,2.55),new T.MeshStandardMaterial({color:new T.Color(cA),roughness:0.4,metalness:0.3})),bus);cass.position.y=2.0;
@@ -77305,8 +77318,12 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
         const fascia=(y,h,c,x0,x1)=>{g.fillStyle=c;const a0=((x0%256)+256)%256,w=x1-x0;if(a0+w<=256)g.fillRect(a0,y,w,h);else{g.fillRect(a0,y,256-a0,h);g.fillRect(0,y,a0+w-256,h);}};
         for(let y=0;y<1150;y+=3){const e=Math.pow(1-y/1150,1.45),hw=Math.min(128,Math.round(28+100*e));fascia(y,3,cA,192-hw,192+hw);
           if(hw<128){fascia(y,3,cB,192-hw-4,192-hw);fascia(y,3,cB,192+hw,192+hw+4);}}
-        g.fillStyle="#1b2533";for(let y=220;y<1880;y+=46){g.fillRect(12,y,6,22);g.fillRect(110,y,6,22);}/* i finestrini */
-        for(const [y0,y1] of [[1700,1760],[300,350]]){g.strokeStyle="rgba(40,46,58,0.7)";g.lineWidth=2;g.strokeRect(8,y0,14,y1-y0);g.strokeRect(106,y0,14,y1-y0);}/* le porte */});
+        g.fillStyle="#1b2533";for(let y=220;y<1880;y+=46){if(_g2608()&&((y+22>229&&y<329)||(y+22>1652&&y<1752)))continue;/* [giro 2608] la porta interrompe la fila */g.fillRect(12,y,6,22);g.fillRect(110,y,6,22);}/* i finestrini */
+        if(_g2608()){/* [giro 2608] le porte a grandezza vera: 0,9 m x 1,85 m (84 righe x 37 colonne), soglia all'altezza del pianerottolo; spigoli arrotondati, giunto scuro, maniglia */
+          for(const [y0,cx] of [[1660,18],[1660,73],[237,18],[237,73]])/* la posteriore a x 8,0 (riga 279 al centro): la scaletta resta 30 cm dietro il bordo d'uscita dell'ala */{/* colonne 73-110: dal 26° al 78° sopra il fianco -z (quello verso la camera) */
+            g.strokeStyle="rgba(34,40,52,0.85)";g.lineWidth=2.5;g.beginPath();if(g.roundRect)g.roundRect(cx,y0+1,37,82,7);else g.rect(cx,y0+1,37,82);g.stroke();
+            g.fillStyle="rgba(34,40,52,0.8)";g.fillRect(cx+(cx===18?28:5),y0+38,4,10);g.fillStyle="#1b2533";g.fillRect(cx+13,y0+14,11,18);}}
+        else for(const [y0,y1] of [[1700,1760],[300,350]]){g.strokeStyle="rgba(40,46,58,0.7)";g.lineWidth=2;g.strokeRect(8,y0,14,y1-y0);g.strokeRect(106,y0,14,y1-y0);}/* le porte */});
       const lucido=(o)=>{try{return new T.MeshPhysicalMaterial(Object.assign({roughness:0.28,metalness:0.18,clearcoat:1,clearcoatRoughness:0.12},o));}catch(_e){return new T.MeshStandardMaterial(Object.assign({roughness:0.3,metalness:0.3},o));}};/* vernice lucida col trasparente */
       const mF=lucido({map:tF});
       const fus=add(new T.Mesh(new T.CylinderGeometry(RF,RF,22,32,1,false),mF),aereo);fus.rotation.z=Math.PI/2;fus.position.y=YF;
@@ -77376,12 +77393,20 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const s=ritmo();const sc=Math.max(0,s);
       const x=posA(sc);const vx=sc>0&&sc<TEMPI1348.arrivo?(posA(sc)-posA(sc+0.02))/0.02:0;
       aereo.position.x=x;aereo.rotation.z=sc>=TEMPI1348.arrivo&&sc<TEMPI1348.arrivo+0.6?-0.008*Math.sin((sc-TEMPI1348.arrivo)*Math.PI*3.3)*(1-(sc-TEMPI1348.arrivo)/0.6):0;/* il beccheggio della frenata sul carrello anteriore */
+      if(G.scaletta2608){/* [giro 2608] la scaletta parte oltre l'aletta dell'ala (24, 24: la pianta resta a z >= 19,4, l'aletta sta a 16,75) e arriva in diagonale dopo che l'aereo si e' fermato */
+        const k=Math.min(1,Math.max(0,(sc-TEMPI1348.arrivo-0.15)/1.45)),ke=1-Math.pow(1-k,2.4),C0=G.scaletta2608.userData.casa2608;
+        G.scaletta2608.position.set(C0.x+(24-C0.x)*(1-ke),0,C0.z+(24-C0.z)*(1-ke));G.scalK2608=+ke.toFixed(3);}
+      try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&G.sc2608){/* solo banco: fotogrammi in cui l'ala (corda fra bordo d'attacco e d'uscita, dall'aereo a x) copre la pianta della scaletta */
+        const B=(G._b2608||(G._b2608=new T.Box3())).setFromObject(G.sc2608);/* la pianta dai pezzi disegnati, non dalla posizione del gruppo */G.pezziScal2608=G.sc2608.children.length;
+        const z0=Math.max(0,B.min.z),z1=Math.min(15.5,B.max.z);G.alaFot2608=(G.alaFot2608||0)+1;
+        if(z1>z0&&B.min.y<3){const le=x-3.2+8.8*z0/15.5,te=x+3.6+4.6*z1/15.5;if(B.max.x>le&&B.min.x<te){G.alaDentro2608=(G.alaDentro2608||0)+1;G.alaPrimo2608=G.alaPrimo2608==null?+sc.toFixed(2):G.alaPrimo2608;}}}}catch(_e){}
       for(const u of addetti2606){const br=u.userData.braccia;if(u.userData.marsh){/* le palette: braccia alte che si piegano verso la testa finche' l'aereo avanza, ferme in croce quando si ferma */
           const mv=sc<TEMPI1348.arrivo?0.5+0.5*Math.sin(sc*5.2):0;br[0].rotation.z=-(2.35+0.55*mv);br[1].rotation.z=2.35+0.55*mv;}}
       const rosso=(sc%1.1)<0.12,bianco=(sc%1.4)<0.06||((sc%1.4)>0.18&&(sc%1.4)<0.24);
       for(const b of lampiRossi)b.material.color.setHex(rosso?0xff1a1a:0x440000);for(const b of lampiBianchi)b.material.color.setHex(bianco?0xffffff:0x445566);if(rosso||bianco)G.lampi++;
       const kp=Math.min(1,Math.max(0,(sc-2.2)/(TEMPI1348.arrivo-2.2))),kpe=kp*kp*(3-2*kp);camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
       mira.set(Math.min(30,Math.max(-4,x*0.7))*(1-kpe)-2*kpe,4.2+(_g1900()?0.3:0.7)*kpe,0);if(_g1900())mira.x-=2.2*kpe;cam.lookAt(mira);
+      try{const cl=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM2608;if(cl){cam.position.set(cl[0],cl[1],cl[2]);cam.lookAt(cl[3],cl[4],cl[5]);}}catch(_e){}/* solo banco: camera libera */
       _antiZ1241(scene,'aereo',renderer);renderer.render(scene,cam);fot++;
       if(!G.pronta){G.pronta=true;}
       if(s>=0&&(fot%3===0||!G.aereo.length)){cam.updateMatrixWorld(true);_v.set(x,YF,0).project(cam);_t.set(x+16,YF+RF+6,0).project(cam);_b.set(x,0,0).project(cam);

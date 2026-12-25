@@ -8,6 +8,8 @@
    C · fisioterapia (InfermeriaStage1018 tipo fisio, giro 2607 · PO-2834): il fisioterapista siede sullo sgabello accanto alla gamba e
        tiene la sacca del ghiaccio con le due mani (__CPM_INF1018.fis2607: polsi a <= 3 cm dal bersaglio, palmi verso la sacca >= 0,8,
        pelle delle mani fra 6 mm dentro e 2 cm sopra la faccia della sacca, ginocchia a >= 15 cm dallo stinco); rosso __CPM_NO_G2607.
+   D · scaletta dell'aereo (giro 2608 · PO-2835): i gradini salgono verso la fusoliera (G.salita2608 > 0) e l'ala non copre mai la pianta
+       della scaletta mentre l'aereo frena (G.alaDentro2608 = 0 su tutta la scena, misurata sul riquadro dei pezzi disegnati, che restano nel gruppo della scaletta: almeno 3; scaletta arrivata: scalK2608 = 1); rosso __CPM_NO_G2608.
    Uso: node scene-2603.mjs [--rosso]. Col --rosso arma __CPM_NO_G2603 e pretende di vedere il difetto (steli assenti, marchio senza
    testimone). Uscita 0 = verdetto atteso. */
 import fs from 'node:fs';
@@ -20,12 +22,13 @@ const CASI = [
   ['A', 'Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }, 3000, () => { const G = window.__CPM_G1348; return G ? { steli: G.steli2603 || 0, luci: G.luciBlu || 0, addetti: G.addetti2606 || 0 } : null; }],
   ['B', 'ImpegnoStage863', { tipo: 'spot', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 }, 8000, () => { const S = window.__CPM_IMP863; return S ? { logo: S.logo2603 || null, pronta: !!S.pronta } : null; }],
   ['C', 'InfermeriaStage1018', { tipo: 'fisio', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }, 4000, () => { const S = window.__CPM_INF1018; return S ? { pronta: !!S.pronta, clip: S.clip && S.clip.medico, fis: S.fis2607 || null } : null; }],
+  ['D', 'Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }, 7600, () => { const G = window.__CPM_G1348; return G ? { pronta: !!G.pronta, salita: G.salita2608, dentro: G.alaDentro2608 || 0, primo: G.alaPrimo2608, fot: G.alaFot2608 || 0, k: G.scalK2608, pezzi: G.pezziScal2608 } : null; }],
 ];
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const esiti = []; let ok = true;
 for (const [k, comp, props, att, leggi] of CASI) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2603 = 1; window.__CPM_NO_G2606 = 1; window.__CPM_NO_G2607 = 1; });
+  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2603 = 1; window.__CPM_NO_G2606 = 1; window.__CPM_NO_G2607 = 1; window.__CPM_NO_G2608 = 1; });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const mont = await page.evaluate(([comp, props]) => { try { const C = window[comp] || eval(comp); document.getElementById('root').style.display = 'none';
@@ -35,6 +38,7 @@ for (const [k, comp, props, att, leggi] of CASI) {
   let v;
   if (k === 'A') v = ROSSO ? !!m && m.luci > 0 && m.steli === 0 && m.addetti === 0 : !!m && m.steli >= 40 && m.steli === m.luci && m.addetti === 4;
   else if (k === 'B') v = ROSSO ? !!m && m.pronta && !m.logo : !!m && Array.isArray(m.logo) && m.logo[2] <= 0.95;
+  else if (k === 'D') v = ROSSO ? !!m && m.salita < 0 && m.dentro > 0 : !!m && m.salita > 0 && m.dentro === 0 && m.fot > 20 && m.k === 1 && m.pezzi >= 3;
   else { const f = m && m.fis, M = f && f.mani; v = ROSSO ? !!m && m.pronta && !f && m.clip === 'idle-fermo'
     : !!M && m.clip === 'seduto-sgabello' && f.sgabello > 0.2 && f.ginocchia >= 0.15 && M.l <= 0.03 && M.r <= 0.03 && M.lpalmo >= 0.8 && M.rpalmo >= 0.8 && !!M.gap && M.gap.min >= -0.006 && M.gap.min <= 0.02 && M.gap.dentro <= 10; }
   esiti.push({ k, mont, m, v }); if (!v) ok = false; await ctx.close();
