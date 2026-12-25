@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+/* [giro 2121 PO-2349 · Antonio 25/12 «concentriamoci sul realismo, la fluidita' dei movimenti»] GUARDIANO «finita l'esultanza si riprende fiato».
+   Banco gi64 az.0 riuscito (gol di testa, esultanza normale): finita l'esultanza (giro 2085: l'eroe resta dove ha festeggiato, davanti alla camera)
+   l'eroe stava fermo come una statua, braccia lungo i fianchi, fino a Continua (~3 s di scena in primo piano). Ora riprende fiato: mani sui fianchi
+   (fiato577) e il petto che respira a ciclo. Corpi accesi, teatro e costruzione accesi, pagina nuova per braccio. Misura sul corpo disegnato, in tempo
+   di scena, dopo l'ultimo fotogramma dell'esultanza: quota del gesto fiato577 e ampiezza del respiro (spine_03 rispetto al bacino, avanti-indietro).
+   Verde: dopo l'esultanza almeno 1,5 s giudicati, fiato577 >= 60% dei fotogrammi e respiro >= 1 cm. Rosso (__CPM_NO_G2121B): fiato577 < 10%. */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
+const SONDA = "(function(){window.__FI21=[];let sp=null,pel=null,av=null;const f=()=>{requestAnimationFrame(f);try{if(!window.THREE)return;const ph=window.__CPM_PHASE&&window.__CPM_PHASE();if(ph!=='hl_result')return;const AV=window.__CPM_AV1029&&window.__CPM_AV1029();if(!AV)return;if(!av||!AV.includes(av)){av=AV.find(a=>a&&a.proc&&a.proc._isHero);sp=null;pel=null;}if(!av)return;const r=av.visualRoot||av.root;if(!sp)r.traverseVisible(x=>{if(!sp&&x.isSkinnedMesh&&x.skeleton){sp=x.skeleton.bones.find(b=>b.name==='spine_03')||null;pel=x.skeleton.bones.find(b=>/pelvis$|Hips$/i.test(b.name))||null;}});if(!sp||!pel)return;const a=new THREE.Vector3(),b=new THREE.Vector3();sp.getWorldPosition(a);pel.getWorldPosition(b);const y=av.root.rotation.y;const fw=(a.x-b.x)*Math.sin(y)+(a.z-b.z)*Math.cos(y);if(window.__FI21.length<3000)window.__FI21.push([+window.__CPM_SCENET||0,av._gName||'',fw]);}catch(e){}};requestAnimationFrame(f);})();";
+const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
+async function braccio(flag) {
+  const page = await b.newPage({ viewport: { width: 384, height: 758 } }); await installCdnRoutes(page);
+  await page.addInitScript((f) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; if (f) window[f] = 1; }, flag);
+  await page.addInitScript({ content: SONDA });
+  await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
+  const scena = () => page.evaluate(() => window.__CPM_SCENET || 0).catch(() => 0);
+  await page.evaluate(() => window.__CPM_FORCE_SIT(64, true)).catch(() => {});
+  { const s0 = await scena(), t0 = Date.now(); while (Date.now() - t0 < 15000 && (await scena()) - s0 < 0.8) await sleep(80); }
+  await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__FI21 = []; }).catch(() => {});
+  await page.evaluate(() => window.__CPM_RESOLVE(0)).catch(() => {});
+  { const c0 = await scena(), t0 = Date.now(); while (Date.now() - t0 < 180000 && (await scena()) - c0 < 9) await sleep(200); }
+  const R = await page.evaluate(() => window.__FI21 || []).catch(() => []); await page.close().catch(() => {});
+  let iL = -1; for (let i = 0; i < R.length; i++) if (R[i][1] === 'lift' || /577$/.test(R[i][1]) && R[i][1] !== 'fiato577') iL = i;
+  const D = iL >= 0 ? R.slice(iL + 1) : [];
+  const fi = D.filter(x => x[1] === 'fiato577'), fw = fi.slice(Math.floor(fi.length / 3)).map(x => x[2]);
+  const r = { campioni: R.length, esultanza: iL >= 0, dopo_s: D.length ? +(D[D.length - 1][0] - D[0][0]).toFixed(2) : 0, fiato: D.length ? +(fi.length / D.length).toFixed(2) : 0, respiro_cm: fw.length ? +((Math.max(...fw) - Math.min(...fw)) * 100).toFixed(1) : 0 };
+  console.log(`  ${flag || 'verde'}: ${JSON.stringify(r)}`); return r;
+}
+const V = await braccio(''), Rr = await braccio('__CPM_NO_G2121B');
+await b.close(); srv.close();
+const okV = V.esultanza && V.dopo_s >= 1.5 && V.fiato >= 0.6 && V.respiro_cm >= 1, okR = Rr.esultanza && Rr.dopo_s >= 1.5 && Rr.fiato < 0.1;
+console.log(okV && okR ? 'FIATO-2121 VERDE' : `FIATO-2121 ROSSO (verde ${okV} · rosso separa ${okR})`);
+process.exit(okV && okR ? 0 : 1);
