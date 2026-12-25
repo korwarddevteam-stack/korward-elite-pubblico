@@ -23349,6 +23349,14 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      tocco-670 continua a misurare tackle-3 sul fallo dal banco. Testimone __CPM_G763 (in entrambi i bracci). */
   const _v763=v,_f763=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='fallo'&&a.proc._src598[1]===chiave;
   if(_f763&&!(typeof window!=='undefined'&&window.__CPM_NO_G763)){const p=v.filter(x=>_nm(x)!=='mx-soccer-tackle-3');if(p.length)v=p;}
+  /* [giro 2429 · PO-2656, rosso __CPM_NO_G2429] IL MURO NON FA LA CAPRIOLA. Visto in partita vera (seme 1 scena 1, __CPM_FORCE_KIND=blocked):
+     il difensore che mura il tiro (canale del muro, _src598 'muro' di questa scena) suonava mx-soccer-tackle, che dopo la scivolata cade
+     all'INDIETRO con una gamba e un braccio al cielo (e, con la traslazione tolta dal giro 1996, sul posto: una capriola), poi resta disteso
+     sulla schiena. Sul muro si pesca fra le scivolate che finiscono di fianco a terra (mx-soccer-tackle-2): l'uomo si butta sulla linea,
+     il pallone gli sbatte addosso, si rialza. Le altre scivolate (palla persa, fallo, cronaca) non cambiano. Testimone __CPM_G2429. */
+  const _f2429=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='muro'&&a.proc._src598[1]===chiave;
+  if(_f2429&&!(typeof window!=='undefined'&&window.__CPM_NO_G2429)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
+  if(_f2429&&typeof window!=='undefined'){try{const W=(window.__CPM_G2429=window.__CPM_G2429||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))]});}catch(_e){}}
   const _w763=act=>{if(_f763&&typeof window!=='undefined'){try{const W=(window.__CPM_G763=window.__CPM_G763||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))],scelta:_nm(act)});}catch(_e){}}return act;};
   if(v.length===1)return _w763(_t31(_segna(v[0],(a._gVar&&a._gVar[want])?null:(a._gVar?'unica':'senza-varianti'))));
   a._gN23=(a._gN23||0)+1;let act=v[hashStr(String(chiave||'')+'|'+ai+'|'+want+'|'+a._gN23)%v.length]||base;
