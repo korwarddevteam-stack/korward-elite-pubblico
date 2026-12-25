@@ -19,7 +19,7 @@ const statoSim = (page) => page.evaluate(() => { const x = document.querySelecto
 /* 1) settimana non vissuta */
 { const { ctx, page } = await apriBancoV2(b, srv.address().port, f, { rosso: ROSSO, errs, prep: 'p.weekLived=false;' });
   const s = await statoSim(page);
-  if (!s) ko.push('A: manca il tasto Simula'); else { if (!s.dis || !/vivi la settimana/.test(s.motivo)) ko.push('A: Simula non spento col motivo (' + s.motivo + ')'); if (s.h < 44 || s.w < 44) ko.push('A: tasto ' + Math.round(s.w) + 'x' + Math.round(s.h)); }
+  if (!s) ko.push('A: manca il tasto Simula'); else { if (!s.dis || !/vivi la settimana/.test(s.motivo)) ko.push('A: Simula non spento col motivo (' + s.motivo + ')'); /* [giro 2546 · PO-2773] finche' non si puo' usare Simula non si vede: un comando solo, largo */ if (s.h > 0 || s.w > 0) ko.push('A: Simula spento ancora in vista ' + Math.round(s.w) + 'x' + Math.round(s.h)); }
   console.log('  A settimana da vivere: ' + JSON.stringify(s)); await ctx.close(); }
 /* 2) settimana vissuta: Simula simula subito (giro 1006; prima apriva il prompt con la scelta fatta) */
 { const { ctx, page } = await apriBancoV2(b, srv.address().port, f, { rosso: ROSSO, errs, prep: 'p.weekLived=true;p.injured=false;p.isSuspended=false;' });

@@ -2692,7 +2692,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         weather,week:player.week||1,season:player.season||1,
         standPos:_standPos,standN:_standN,formStreak:_formStreak,raceBoost:_raceBoost,oppPrestige:_oppPres,midweek:_midweek,badHour:_badHour,fanbaseBonus:_evoHome89?_evoHome89.fanbase:0,
         capacity:_stCfg89?_stCfg89.capacity:null});// [5.87.0 STADI S1]
-      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:_stCfg89}:_cc89;
+      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:{..._stCfg89,club2526:(hClub&&hClub.id)||null}}:_cc89;
     }catch(e){return {tier:"league",fill:0.7,awayFill:0.35,intensity:0.55,capacity:20000,attendance:14000,seed:1};}
   });
   /* [giro 368 PO-417 «stadi con un nome solo»] la scheda della giornata (stadium: pick(STADIUMS) CASUALE per Primavera e provino,
@@ -13189,7 +13189,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {bus1020&&bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Aereo1348 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;window.__CPM_FINE1348=come;}catch(_e){}}}/>}{/* [giro 1117 · PO-1348] */}
       {bus1020&&!bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Pullman1020 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} neutro={!!bus1020.neutro} comp={bus1020.comp||null} tod={bus1020.tod||null} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;}catch(_e){}}}/>}{/* [giro 1020 · PO-1209] */}
       {phase==="formations"&&spog854&&<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo={spog854} memo2397={spogliatoio2397(player,spog854)}/* [giro 2397] */ club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>}{/* [giro 854 · PO-975] */}
-      {phase==="formations"&&<FormationView tinta1120={(isNatCtx&&!(typeof window!=="undefined"&&window.__CPM_NO_G1120))?((isMatchHome===false?awayTeamObj:homeTeamObj)||{}).c||null:null}/* [giro 1120] il tasto «Ingresso in campo» della Nazionale nel colore della squadra per cui si gioca. Rosso __CPM_NO_G1120 */ homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(!_leagueCtx&&context!=="euro_group"&&context!=="euro_ko")?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
+      {phase==="formations"&&<FormationView tinta1120={(isNatCtx&&!(typeof window!=="undefined"&&window.__CPM_NO_G1120))?((isMatchHome===false?awayTeamObj:homeTeamObj)||{}).c||null:null}/* [giro 1120] il tasto «Ingresso in campo» della Nazionale nel colore della squadra per cui si gioca. Rosso __CPM_NO_G1120 */ homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(context!=="euro_group"&&context!=="euro_ko"&&(!_leagueCtx||via2549(2558)/* [giro 2558] in campionato la lega e' quella del giocatore, come nel pre-partita: dopo una promozione la squadra di casa portava ancora il nome della vecchia lega */))?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
 
       {(show3D||phase==="walkout"||_pre714v)&&(
         <Card style={{padding:0,overflow:"hidden",display:"flex",flexDirection:"column",...isNarrow?{flex:1,minHeight:0}:(_g1452&&(window.innerHeight||900)<580)?{height:"calc(100vh - 36px)",minHeight:0}:{height:"calc(100vh - 80px)",minHeight:500},...(_pre714v?{position:"fixed",left:-30000,top:0,width:"100vw",height:"100vh",visibility:"hidden",pointerEvents:"none"}:{})/* [giro 714] in preparazione: fuori schermo e nascosta */}} shadow>
@@ -15195,7 +15195,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           })()}
           </div>
           <div data-scheda200="2" style={_v200(1)}>
-          <Sez210 id="post-numeri" titolo="Il tuo tabellino in numeri">
+          <Sez210 id="post-numeri" titolo={via2549(2647)?"Nel dettaglio":"Il tuo tabellino in numeri"/* [giro 2647 · PO-2874] due riquadri vicini con lo stesso titolo. Rosso __CPM_NO_G2647 */}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
             {/* [23/09 POC — collaudo PO «queste statistiche sono coerenti? vengono da brain?»] NO, venivano da contatori a parte
                 (mxStats) e non tornavano col tabellino della gara (misurato: tiri avversari 11 qui, 20 nel tabellino). Ora sono
@@ -15246,7 +15246,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               <div data-cpm="momenti202" style={_g224()?{display:"flex",flexDirection:"column",gap:4}:_g202()?{columnCount:matchEvents.length>2?2:1,columnGap:12}:{display:"flex",flexDirection:"column",gap:3}}>{/* [giro 202] su due colonne (da tre momenti in su), in ordine di minuto: prima la sinistra poi la destra, righe compatte */}
                 {matchEvents.map((ev,i)=><div key={i} style={{display:"flex",gap:6,alignItems:_g202()?"baseline":"center",..._g202()?{lineHeight:1.25,gap:4,breakInside:"avoid",marginBottom:3}:{},fontSize:FS.caption,color:semTesto945(ev.type==="player_goal"||ev.type==="player_assist"?TH.success:ev.type==="opp_goal"?TH.danger:ev.type==="red"?"#f59e0b":TH.muted,TH.surface3)/* [7.976.0 A19] TH.success (#16a34a) su bianco misurava 3,30:1: l'inchiostro scurito della stessa famiglia e' #166534, 7,13:1. L'ambra del rosso (#f59e0b, 2,15:1) non era nel campione misurato ma era rossa lo stesso */}}>
                   <span style={{fontSize:FS.caption,fontWeight:700,minWidth:22,color:TH.faint}}>{ev.min}'</span>
-                  <span>{ev.txt}</span>
+                  <span>{via2549(2556)?String(ev.txt||"").replace(new RegExp("\\s+al "+ev.min+"'$"),"")/* [giro 2556] il minuto e' gia' a sinistra della riga */:ev.txt}</span>
                 </div>)}
               </div>
             </div>}
@@ -15298,17 +15298,19 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{fontFamily:_serif,fontSize:FS.body,fontStyle:"italic",color:TH.text,lineHeight:1.5}}>«{_hero.replace(/\s*—\s*[^—]+$/,"").replace(/^["«]|["»]$/g,"")}»</div></div>
               </div>}
               {/* MIGLIORE IN CAMPO + LA CURVA (tifosi) */}
-              <div style={{marginTop:14,display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-                <div data-cpm="motm23" style={{background:TINTE.sup,borderRadius:RAD.md,padding:`${SP.sm}px ${SP.md}px`,display:"flex",gap:SP.sm,alignItems:"center",border:"1px solid "+TINTE.oro+"66"}}>
+              {/* [giro 2556 · PO-2783] il migliore in campo e' gia' nella testata del risultato (giro 2007, stessa pagella): nei giornali non si ripete e la curva prende la riga. Rosso __CPM_NO_G2556 */}
+              {(()=>{let gia=false;try{gia=via2549(2556)&&!window.__CPM_NO_G2007&&!!(motoreRef.current&&motoreRef.current.pagelle&&motoreRef.current.pagelle().some(x=>x&&typeof x.voto==='number'));}catch(_e){}
+              return <div style={{marginTop:14,display:"grid",gridTemplateColumns:gia?"1fr":"1fr 1fr",gap:8}}>
+                {!gia&&<div data-cpm="motm23" style={{background:TINTE.sup,borderRadius:RAD.md,padding:`${SP.sm}px ${SP.md}px`,display:"flex",gap:SP.sm,alignItems:"center",border:"1px solid "+TINTE.oro+"66"}}>
                   <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={_press.motm===player.name?(player.name||"eroe"):_press.motm} larg={36}/>;}catch(_e){return null;}})()}</div>
                   <div style={{minWidth:0}}><div style={{..._hd,marginBottom:2,color:TINTE.oro}}>Migliore in campo</div>
                   <div style={{fontSize:FS.small,fontWeight:800,color:TH.text}}>{_press.motm}</div></div>
-                </div>
+                </div>}
                 <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.sm}px ${SP.md}px`}}>
                   <div style={{..._hd,marginBottom:2}}>La curva</div>
                   <div style={{fontSize:FS.caption,color:TH.muted,fontStyle:"italic",lineHeight:1.35}}>«{(_press.fanReactions||[])[0]||""}»</div>
                 </div>
-              </div>
+              </div>;})()}
               {_press.paragone852&&<div data-cpm="paragone852" style={{marginTop:12,fontSize:FS.caption,color:TH.text,fontWeight:700,lineHeight:1.45}}>{_press.paragone852}</div>}{/* [giro 852] i numeri del padre alla stessa eta' */}
               {(_press.memoriaTag||_press.trending)&&<div style={{marginTop:12,display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
                 {_press.memoriaTag&&<span style={{fontSize:FS.caption,color:TH.accentText,fontWeight:700}}>{_press.memoriaTag}</span>}

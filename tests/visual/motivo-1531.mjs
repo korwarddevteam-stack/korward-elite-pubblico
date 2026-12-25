@@ -3,10 +3,11 @@
 // giri 1457/1458 («... questa settimana: gioca(la) qui sotto»). Ora il motivo e' un collegamento che porta in vista la card
 // «Prossima». Tre salvataggi veri della stessa carriera (412 px). Verde: il motivo e' un tasto e dopo il tocco il tasto principale
 // della card e' tutto dentro lo schermo. Rosso CPM_ROSSO=1 (__CPM_NO_G1531).
+/* [giro 2547] la card del salto sta sotto la partita: il motivo dice «Salto in pausa: prima gioca questa partita ↑». */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
-const CASI = [['save-1531-inizio-stagione.json', /avvia la stagione/, /avvia stagione/i], ['save-1457-sett5-chiave.json', /giocala qui sotto/, /gioca/i], ['save-1458-chiamata.json', /gioca la partita qui sotto/, /gioca/i]];
+const CASI = [['save-1531-inizio-stagione.json', /avvia la stagione/, /avvia stagione/i], ['save-1457-sett5-chiave.json', /giocala qui sotto|prima gioca questa partita/, /gioca/i], ['save-1458-chiamata.json', /gioca la partita qui sotto|prima gioca con la prima squadra/, /gioca/i]];
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const errori = []; let okTutti = true;
 for (const [FIX, MOT, TASTO] of CASI) {
