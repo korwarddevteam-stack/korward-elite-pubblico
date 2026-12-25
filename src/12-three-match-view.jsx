@@ -6498,6 +6498,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
      try{if(typeof window!=="undefined")window.__CPM_JUMBO458={x:+_bX458.toFixed(2),y:+_bY.toFixed(2),z:+_bZ458.toFixed(2),w:+_bW.toFixed(2),h:+_bH.toFixed(2),ry:+_rotY458.toFixed(3),lvl:_lvS455,angolo:!!_pil458,tasca:_pil458,curva:_cg458?{sideX:_cg458.sideX,sideW:_cg458.sideW,endZ:_cg458.endZ,depthEnd:_cg458.depthEnd,depthHome:_cg458.depthHome,hEnd:_cg458.hEnd}:null,tpl:(sr.current._stad455||{}).tpl||null};}catch(_e){}
      const _board=new THREE.Mesh(new THREE.PlaneGeometry(_bW,_bH),new THREE.MeshBasicMaterial({map:_sbTex,transparent:true,opacity:0.98,side:THREE.DoubleSide}));
      _board.position.set(_bX458,_bY,_bZ458);_board.rotation.y=_rotY458;scene.add(_board);
+     if(!(typeof window!=='undefined'&&window.__CPM_NO_G2295)){const q=scene.getObjectByName('schermo2295');if(q){q.material.dispose();q.material=_board.material;}}/* [giro 2295] lo schermo della curva opposta mostra lo stesso tabellino: stessa tela, nessun materiale in piu' */
      /* il telaio sta 0,3 DIETRO il pannello, lungo la sua normale */
      const _nX458=Math.sin(_rotY458),_nZ458=Math.cos(_rotY458);
      const _frame=new THREE.Mesh(new THREE.BoxGeometry(0.5,_bH*0.96,_bW*1.06),new THREE.MeshLambertMaterial({color:0x0a0f1c}));_frame.position.set(_bX458-_nX458*0.3,_bY,_bZ458-_nZ458*0.3);_frame.rotation.y=_rotY458+Math.PI/2;scene.add(_frame);
