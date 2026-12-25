@@ -845,6 +845,21 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2741 | 25/12 | giro 2514: chiusura delle finali di coppa col club | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
 | PO-2748 | 25/12 | giro 2521: bilancio di fine stagione non si blocca | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
 | PO-2749 | 25/12 | giro 2522: rete di sicurezza del tasto Inizia stagione | giro (treno 25/12) | FATTO — su main con la 7.999.712 (25/12) | — | — | — | — |
+| PO-2319 | 25/12 | giro 2092: cartellino detto una volta sola | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2562 | 25/12 | giro 2335: affondo: corsa verso il pallone e ripartenza | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2593 | 25/12 | giro 2366: chi sta fermo si volta verso il pallone | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2594 | 25/12 | giro 2367: barriera in tempo e punizioni a 10 metri | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2604 | 25/12 | giro 2377: abbraccio dei compagni di fianco | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2605 | 25/12 | giro 2378: nessun compagno davanti all'eroe nel gol decisivo | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2702 | 25/12 | giro 2475: tamburini con tifoso | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2708 | 25/12 | giro 2481: misura: 709 e 710 non rallentano | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2731 | 25/12 | giro 2504: fronte pulita | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2732 | 25/12 | giro 2505: pelle in sala stampa | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2733 | 25/12 | giro 2506: pelle in infermeria | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2739 | 25/12 | giro 2512: citta' vera: aereo, firma, presentazione | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2756 | 25/12 | giro 2529: controlli compagni riparati | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2761 | 25/12 | giro 2534: gente fitta dietro le transenne | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
+| PO-2766 | 25/12 | giro 2539: tiro al volo: pallone sul piede | giro (treno 25/12) | FATTO — su main con la 7.999.713 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
