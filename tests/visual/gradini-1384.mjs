@@ -16,7 +16,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   await entraInCarriera(page, errori);
-  for (const tab of ['club', 'dashboard']) {
+  for (const tab of ['dashboard'] /* [giro 2550] nel Club non sono piu' ripetute */) {
     await page.evaluate(t => { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab(t); }, tab); await sleep(1400);
     const r = await page.evaluate(() => { const g = [...document.querySelectorAll('[data-gradini235]')].filter(x => x.offsetParent); if (g.length < 2) return null;
       g[0].scrollIntoView({ block: 'center' });
