@@ -677,6 +677,13 @@ function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};c
 const _on1248=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1248);
 const _t1248=()=>_on1248()?{minHeight:44,padding:"10px 14px"}:{};
 const _u1248=()=>_on1248()?{minHeight:44,border:"1px solid "+TH.cardBorder,borderRadius:RAD.md,color:TH.muted,fontSize:FS.small,fontWeight:FW.semibold,fontFamily:"inherit"}:{};
+/* [giro 2751 · PO-2978] test critico 7.999.719, 360x640 col testo grande: il tasto principale della card «Prossima», accanto a «Simula»,
+   diceva «⚽ GIOCA / VS FC EMP…»: il nome della squadra tagliato coi tre puntini (contro la regola del giro 182). Ora la riga «vs …» scende
+   la scala dei nomi (candidatiSquadra182: intero → U19 → senza sigla → nome corto) finche' il nome ci sta; i puntini restano solo se non
+   ci sta neanche l'ultimo gradino. Rosso __CPM_NO_G2751 = com'era. Guardiano `npm run vs-2751`. */
+function vs2751(el,riga){try{if(!el||(typeof window!=="undefined"&&window.__CPM_NO_G2751))return;const m=/^(vs)\s+(.+)$/i.exec(String(riga||""));if(!m)return;
+  const c=(typeof candidatiSquadra182==="function")?candidatiSquadra182(null,m[2]):[m[2]];el.textContent=riga;if(el.scrollWidth<=el.clientWidth+1){el.dataset.g2751="0";return;}
+  for(let i=1;i<c.length;i++){el.textContent=m[1]+" "+c[i];if(el.scrollWidth<=el.clientWidth+1){el.dataset.g2751=String(i);return;}}el.dataset.g2751="x";}catch(_e){}}
 /* [giro 1939 · PO-2166, scelta di Antonio 24/12 14:14 «Barra Gioca fissa in basso»] con «Da decidere» aperto, a 360x640 col testo
    grande, il tasto principale della Home (Gioca / Vivi la settimana, data-cpm="avanza23") finiva sotto la piega. L'ordine della Home
    resta quello: quando nessun tasto principale e' a vista sopra la barra di navigazione, sopra le strisce compare una barra sottile con
@@ -11600,7 +11607,7 @@ const getThisWeekMatchday=()=>{
                     const _lb=String(cs.label||""),_iv=_lb.search(/\s(vs)\s/i);const _r1={display:"block",maxWidth:"100%",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
                     const _sub=_poi?String(cs.sub||"").replace(/\s*·\s*poi:.*$/i,""):cs.sub;
                     return(<>
-                      <span data-p263="titolo" style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05,maxWidth:"100%"}}>{_iv>0?(<><span data-tronca263="" title={_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")} style={_r1}>{_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")}</span><span data-tronca263="" title={_lb.slice(_iv+1)} style={_r1}>{_lb.slice(_iv+1)}</span></>):(<span data-tronca263="" title={_lb} style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",overflowWrap:"anywhere"}}>{_lb}</span>)}</span>
+                      <span data-p263="titolo" style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05,maxWidth:"100%"}}>{_iv>0?(<><span data-tronca263="" title={_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")} style={_r1}>{_lb.slice(0,_iv).replace(/\s*[—–-]\s*$/,"")}</span><span data-tronca263="" data-cpm="vs2751" title={_lb.slice(_iv+1)} ref={el=>vs2751(el,_lb.slice(_iv+1))} style={_r1}>{_lb.slice(_iv+1)}</span></>):(<span data-tronca263="" title={_lb} style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",overflowWrap:"anywhere"}}>{_lb}</span>)}</span>
                       {_sub&&<span data-p263="dettaglio" data-tronca263="" title={_sub} data-motivo221={cs.disabled?"":undefined} style={{fontSize:FS.caption,fontWeight:FW.semibold,color:cs.disabled?TH.faint:"rgba(13,15,20,0.75)",textAlign:"center",..._r1}}>{_sub}</span>}
                     </>);})():(<>
                   <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",textAlign:"center",lineHeight:1.05}}>{cs.label}</span>
