@@ -61,7 +61,7 @@ async function ufficio(rosso) {
   const fin = (a, b) => C.filter(c => c.t >= a && c.t <= b && c.pos);
   const esc = (L, k) => { let m = 0; for (const x of L) for (const y of L) { const d = d3(x.pos[k], y.pos[k]); if (d != null && d > m) m = d; } return L.length >= 2 ? +(100 * m).toFixed(2) : null; };
   const gest = fin(5.5, 7.4); R.testaGesto = esc(gest, 'head'); R.manoGesto = esc(gest, 'hand_r');
-  const dopo = fin(8.3, 11.2); R.testaDopo = esc(dopo, 'head'); R.maniDopo = Math.max(esc(dopo, 'hand_l') || 0, esc(dopo, 'hand_r') || 0);
+  /* [giro 2443] «dopo» parte dalla FINE VERA del gesto (peso 0), non solo da 8,3 s: a passi lunghi la coda del gesto cadeva nella finestra (mani 2,3 cm, una volta su tre); la posizione letta si rinnova ogni mezzo secondo, quindi si aspetta un rinnovo */ const fineG = Math.max(0, ...C.filter(c => c.g && c.g.w > 0).map(c => c.t)), dopo = fin(Math.max(8.3, Math.min(9.7, fineG + 0.6)), 11.2); R.testaDopo = esc(dopo, 'head'); R.maniDopo = Math.max(esc(dopo, 'hand_l') || 0, esc(dopo, 'hand_r') || 0);
   R.polsiDopo = dopo.length ? [Math.min(...dopo.map(c => Math.min(c.pos.hand_l[1], c.pos.hand_r[1]))), Math.max(...dopo.map(c => Math.max(c.pos.hand_l[1], c.pos.hand_r[1])))].map(v => +v.toFixed(3)) : null;
   const sgF = C.filter(c => c.t >= 6.3 && c.sg && c.sg.err != null).map(c => c.sg.err); R.sgMax = sgF.length ? Math.max(...sgF) : null; R.sgN = sgF.length;
   return R;
