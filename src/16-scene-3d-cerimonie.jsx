@@ -12681,6 +12681,11 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     /* ── regia: dal bordo della corsia, bassa, il pullman che arriva; poi si avvicina al muso fermo con l'insegna dello stadio sopra ── */
     const camA=new T.Vector3(-17,3.0,10.5),camB=_g1900()?new T.Vector3(-12,1.8,8)/* fra le due fioriere: muso, nome e insegna lunga stanno nel quadro */:new T.Vector3(-15.5,3.2,11.5),mira=new T.Vector3(),camP=new T.Vector3();
     const _v=new T.Vector3(),_t=new T.Vector3(),_b=new T.Vector3();
+    const posa26=(sc,x)=>{/* la regia e' funzione del solo tempo di scena */
+      const DA=C26?3.5:2.4,k=Math.min(1,Math.max(0,(sc-DA)/(TEMPI1020.fermo-DA)));const ke=k*k*(3-2*k);
+      const kp=Math.min(1,Math.max(0,(sc-DA)/((C26?5.8:TEMPI1020.arrivo)-DA))),kpe=kp*kp*(3-2*kp);/* [giro 1020 b] camera e panoramica verso l'insegna finiscono quando il pullman si ferma */camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
+      if(C26)/* la citta' resta nel quadro mentre il pullman le passa davanti, poi si va all'insegna */mira.x=Math.min(16,Math.max(8.5,x*0.6+1.5))*(1-kpe)-4.9*kpe;else mira.x=Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe;mira.set(mira.x,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);cam.lookAt(mira);};
+    if(_CPM_TEST&&G)try{for(let q=0;q<TEMPI1020.fermo;q+=0.05){posa26(q,posBus(q));cam.updateMatrixWorld(true);_v.set(186,34,-74).project(cam);if(_v.z<1&&Math.abs(_v.x)<0.92&&Math.abs(_v.y)<0.92)G.finoCitta2601=+q.toFixed(2);}}catch(_e){}/* [giro 2601] fino a quando il centro della citta' sta nel quadro: letto dalla regia a passi di 0,05 s, non dai fotogrammi (sul banco uno ogni due secondi) */
     let fot=0,tPrec=performance.now(),giro=0;
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(0.1,(now-tPrec)/1000);tPrec=now;
       const s=ritmo();const sc=Math.max(0,s);
@@ -12689,10 +12694,8 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       for(const r of ruote)r.rotation.z=-giro;if(bagnato1900){const L=bagnato1900.material.uniforms.l.value;L[6].x=L[7].x=x-6.4;}
       const acc=sc>=TEMPI1020.arrivo-0.2&&Math.floor(sc*2.2)%2===0;for(const f of frecce){if(f.position.x>0)f.material.color.setHex(acc?0xffa21f:0x553300);else f.material.color.setHex(acc?0xff3b2a:(vx>0.5?0x6a0a0a:0xff2a1a));}
       if(acc)G.frecce++;
-      const DA=C26?3.5:2.4,k=Math.min(1,Math.max(0,(sc-DA)/(TEMPI1020.fermo-DA)));const ke=k*k*(3-2*k);
-      const kp=Math.min(1,Math.max(0,(sc-DA)/((C26?5.8:TEMPI1020.arrivo)-DA))),kpe=kp*kp*(3-2*kp);/* [giro 1020 b] camera e panoramica verso l'insegna finiscono quando il pullman si ferma */camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
-      if(C26)/* la citta' resta nel quadro mentre il pullman le passa davanti, poi si va all'insegna */mira.x=Math.min(16,Math.max(8.5,x*0.6+1.5))*(1-kpe)-4.9*kpe;else mira.x=Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe;mira.set(mira.x,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);
-      for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}cam.lookAt(mira);
+      posa26(sc,x);
+      for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}
       for(const t of tifo1738)t.passo(sc,0.6);if(fumo1738){const a=Math.min(1,Math.max(0,(sc-0.3)/1.2));fumo1738.m.visible=a>0.01;fumo1738.U.uT.value=sc+9;fumo1738.U.uA.value.set(a,0);}
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sc;U.uEx.value=0.55+0.25*Math.sin(sc*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
       if(gente35&&gente35.passo)gente35.passo(sc,dt,x);
@@ -12702,8 +12705,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       if(s>=0&&(fot%3===0||!G.bus.length)){cam.updateMatrixWorld(true);_v.set(x,1.9,ZB).project(cam);_t.set(x,3.9,ZB).project(cam);_b.set(x,0,ZB).project(cam);
         G.bus.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3)]);
         if(G.bus.length>400){G.bus.shift();G.quadro.shift();}}
-      if(s>=0&&G._ins&&(fot%3===0)){/* [giro 1020 b] l'insegna nel quadro: angoli proiettati */let xm=9,xM=-9,ym=9,yM=-9;for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){_v.set(dx*G._insW/2,9.4+(G._insH-3)/2+dy*G._insH/2,-22.75).project(cam);xm=Math.min(xm,_v.x);xM=Math.max(xM,_v.x);ym=Math.min(ym,_v.y);yM=Math.max(yM,_v.y);}G.insQ=[+sc.toFixed(2),+xm.toFixed(3),+xM.toFixed(3),+ym.toFixed(3),+yM.toFixed(3)];if(sc>=(C26?5.8:TEMPI1020.arrivo))(G.insFermo||(G.insFermo=[])).push(G.insQ);
-        if(sc>0){cam.updateMatrixWorld(true);_v.set(186,34,-74).project(cam);if(_v.z<1&&Math.abs(_v.x)<0.92&&Math.abs(_v.y)<0.92)G.finoCitta2601=+sc.toFixed(2);}/* fino a quando il centro della citta' sta nel quadro */}
+      if(s>=0&&G._ins&&(_CPM_TEST||fot%3===0)){/* [giro 1020 b] l'insegna nel quadro: angoli proiettati */let xm=9,xM=-9,ym=9,yM=-9;for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){_v.set(dx*G._insW/2,9.4+(G._insH-3)/2+dy*G._insH/2,-22.75).project(cam);xm=Math.min(xm,_v.x);xM=Math.max(xM,_v.x);ym=Math.min(ym,_v.y);yM=Math.max(yM,_v.y);}G.insQ=[+sc.toFixed(2),+xm.toFixed(3),+xM.toFixed(3),+ym.toFixed(3),+yM.toFixed(3)];if(sc>=(C26?5.8:TEMPI1020.arrivo))(G.insFermo||(G.insFermo=[])).push(G.insQ);}
       G.fot=fot;};
     tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.fov=fovV();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};window.addEventListener('resize',onR);
@@ -16950,9 +16952,20 @@ function uomo2570(scene,pkg,K,o){const T=THREE,ce=o.avatarId!=null&&typeof corpo
     if(SORRISO2570[o.scena]&&!(ns++%12))try{u.sorriso+=sorride2570(av);}catch(_e){}};
   return u;}
 /* il figlio (dai 2 anni in su): il bambino del 1108 col suo pilota */
+/* [25/12] il figlio non e' un ragazzo rimpicciolito: da piccolo la testa e' piu' grande rispetto al corpo (a 4 anni circa un sesto dell'altezza, poi
+   rientra crescendo) e sorride: angoli della bocca (2,5 · 136,6 nel modello) in su e in fuori, guance appena alzate, labbra e sopracciglia col loro tono (il modello le ha del colore della pelle). Rosso __CPM_NO_G2575B */
+const SORR2575=new WeakMap();
+function piccolo2575(rig,h){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2575B)return;const kid=rig&&rig.kid;if(!kid)return;const k=1+Math.min(0.24,Math.max(0,(1.42-h)*0.55));
+  kid.traverse(o=>{if(o.isBone&&/^head$/i.test(o.name||''))o.scale.setScalar(k);if(!o.isMesh||!/Skin_Head/.test(((Array.isArray(o.material)?o.material[0]:o.material)||{}).name||''))return;let g=SORR2575.get(o.geometry);
+    if(!g){g=o.geometry.clone();const P=g.attributes.position=o.geometry.attributes.position.clone(),C=new Float32Array(P.count*3).fill(1),e=(a,b)=>Math.exp(-(a*a+b*b));for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);if(z<2)continue;const a=Math.abs(x),s=x<0?-1:1,m=e((a-2.5)/1.2,(y-136.55)/0.95),u=e((a-4.1)/1.6,(y-138.6)/1.5);P.setXYZ(i,x+s*(0.42*m+0.10*u),y+0.62*m+0.25*u,z-0.10*m+0.35*u);const L=Math.min(1,1.2*e(a/1.75,(y-136.35)/0.62))*(z>7.0?1:0);C[i*3]*=1-0.05*L;C[i*3+1]*=1-0.22*L;C[i*3+2]*=1-0.18*L;}g.setAttribute('color',new THREE.BufferAttribute(C,3));P.needsUpdate=true;SORR2575.set(o.geometry,g);}
+    /* le sopracciglia: due strisce curve appoggiate alla fronte, legate all'osso della testa */
+    try{const S=o.skeleton,ib=S?S.bones.findIndex(b=>/^head$/i.test(b.name||'')):-1;if(ib>=0){let cap=null;kid.traverse(q=>{const m=Array.isArray(q.material)?q.material[0]:q.material;if(!cap&&q.isMesh&&/Scalp/.test((m||{}).name||''))cap=m.color;});const V=[],I=[],R=[[1.05,145.12,8.52,.20],[1.75,145.42,8.47,.30],[2.5,145.58,8.32,.29],[3.25,145.56,8.03,.24],[3.95,145.32,7.68,.17],[4.55,144.98,7.27,.05]];
+      for(const s of [1,-1]){const b=V.length/3;for(const [x,y,z,h] of R)V.push(s*x,y+h,z+0.07,s*x,y-h,z+0.09);for(let i=0;i<R.length-1;i++){const p=b+i*2;I.push(p,p+1,p+2,p+1,p+3,p+2);}}
+      const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(V,3));G.setIndex(I);G.computeVertexNormals();const w=new THREE.Mesh(G,new THREE.MeshLambertMaterial({color:(cap||new THREE.Color('#2a1c14')).clone().multiplyScalar(0.8),side:THREE.DoubleSide,transparent:true,opacity:0.72,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));w.name='sopracciglia2575';w.matrixAutoUpdate=false;w.matrix.copy(S.boneInverses[ib]);S.bones[ib].add(w);}}catch(_e){}
+    o.geometry=g;if(!Array.isArray(o.material)&&!o.material.vertexColors){o.material=o.material.clone();o.material.vertexColors=true;}});}catch(_e){}}
 function bimbo2570(scene,pkg,pkgB,K,o){try{const ap=appearanceFromSeed(hashStr('figlio2570|'+o.seme));ap.bald=false;ap.viso2047=o.viso==null?hashStr(o.seme)%20:o.viso;if(o.pelle!=null)ap.skin=SKIN_TONES[Math.min(SKIN_TONES.length-1,o.pelle)];if(o.capelli)ap.hair=o.capelli;const kit={shirt:o.shirt||'#e9b949',shorts:o.shorts||'#3b6ea5',socks:'#f2efe8',shoes:'#f2efe8',pattern:'solid',lisce1095:true};const b=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,shoes:kit.shoes,altezza:o.h});if(!b)return null;b.position.set(o.x,0,o.z);b.rotation.y=o.ry||0;scene.add(b);
   const mx=new THREE.AnimationMixer(b),c=(o.clips||pkg.animations||[]).find(a=>a&&a.name===(o.clip||'idle'))||(pkg.animations||[]).find(a=>a.name==='idle');const a=mx.clipAction(c);a.play();a.timeScale=o.vel==null?0.8:o.vel;a.time=o.t||0;mx.update(0);
-  try{if(K)K._applyHyperKit(b,kit,null,undefined);}catch(_e){}b.traverse(m=>{if(!b.userData.sk1019&&m.isSkinnedMesh&&m.skeleton)b.userData.sk1019=m.skeleton;});/* le ossa per la mano: dopo, i corpi del pilota sono nascosti */const rig=pkgB?bimbo1108(scene,pkgB,b,kit,ap,o.h):null;b.userData.chi240={nome:null,ruolo:'bambino'};_bimbo1234(b,o.h);b.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});
+  try{if(K)K._applyHyperKit(b,kit,null,undefined);}catch(_e){}b.traverse(m=>{if(!b.userData.sk1019&&m.isSkinnedMesh&&m.skeleton)b.userData.sk1019=m.skeleton;});/* le ossa per la mano: dopo, i corpi del pilota sono nascosti */const rig=pkgB?bimbo1108(scene,pkgB,b,kit,ap,o.h):null;b.userData.chi240={nome:null,ruolo:'bambino'};_bimbo1234(b,o.h);if(rig)piccolo2575(rig,o.h);b.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});
   let sg=null;return {av:b,rig,mx,passo:(dt,t)=>{_gambeGiu1821(b);mx.update(dt);try{_gambeSu1821(b,0.26,1);}catch(_e){}_bimboTieni1234(b);try{_spalle146(_ossa23(b));}catch(_e){}if(o.fermo){const q=new THREE.Vector3();for(const l of ['l','r']){const s=l==='l'?1:-1;q.set(s*0.135*o.h,0.475*o.h,0.03).applyEuler(b.rotation).add(b.position);try{_mano1019(b,l,q,[0,-1,0.15],[0,0,1],[s*0.6,0,-1],true);}catch(_e){}}}try{if(o.guarda){if(!sg)sg=_sguardo891(b)||{no:1};if(!sg.no)sg(0.9,o.guarda);}}catch(_e){}if(rig)_tieni1108(rig);}};}catch(_e){return null;}}
 /* da 0 a 1 anno: la carrozzina, col piccolo sotto la cappotta (non si vede: nessun finto neonato) */
 function carrozzina2570(T,colore){const L=[],put=(...a)=>L.push(a),TO=(r,t)=>new T.TorusGeometry(r,t,8,22),CY=(a,b,h)=>new T.CylinderGeometry(a,b,h,10);for(const [x,z] of [[-0.2,-0.26],[0.2,-0.26],[-0.2,0.28],[0.2,0.28]]){put(TO(0.115,0.017),'#20242b',x,0.13,z,0,Math.PI/2,0);put(CY(0.03,0.03,0.03),'#c9ced6',x,0.13,z,0,0,Math.PI/2);put(CY(0.006,0.006,0.2),'#c9ced6',x,0.13,z);put(CY(0.006,0.006,0.2),'#c9ced6',x,0.13,z,Math.PI/2,0,0);}
@@ -17075,12 +17088,22 @@ function gente2570(S,player,fam,o){const {T,scene,tela,stato}=S,X=o.sx||0;
 function montaMare2570(S,{player}){const fam=famiglia2570(player),anima=ambienteMare2570(S);gente2570(S,player,fam,{scena:'mare2570'});
   return {camA:[0.5,3.1,8.2],camB:[0.22,1.72,4.75],guarda:[0.9,1.9,-6],guardaB:[fam.figlio?0.24:fam.compagna||fam.padre?0.02:0.05,1.20,0],passo:anima};}
 function CasaMareStage2570({player}){return <Palco2570 nome="mare2570" monta={S=>montaMare2570(S,{player})} durata={7000}/>;}
+/* [25/12, seguito dei giri 2569-2575] il figlio cresce anche negli eventi: quattro tappe agli anni 1, 4, 6 e 10. Una sola alla volta, la piu' recente
+   raggiunta e non ancora vissuta (life.cresc): un salvataggio vecchio col figlio gia' grande vede solo quella giusta per la sua eta'. */
+const CRESCITA2575=[
+  {a:1,k:'passi',e:"👣",t:"I primi passi",d:n=>`Dal divano al tappeto, tre passi e una caduta. ${n} ha fatto in tempo a riprenderlo col telefono: nel video si sente solo il tuo urlo, più forte di quello di un gol.`,b:"Rivedi il video →",h:"I primi passi di tuo figlio",c:"Tre passi e una caduta: l'urlo più forte dell'anno non l'hai fatto allo stadio."},
+  {a:4,k:'pallone',e:"⚽",t:"Il primo pallone",d:n=>`Gli hai regalato una macchinina, una costruzione e un pallone. Le prime due sono ancora nella scatola. ${n} dice che è colpa tua.`,b:"Due tiri insieme →",h:"Il primo pallone di tuo figlio",c:"Due tiri insieme: in porta ci sei stato tu, così segnava lui."},
+  {a:6,k:'scuola',e:"🎒",t:"Il primo giorno di scuola",d:n=>`Zaino più grande di lui e tu e ${n} fermi al cancello. La maestra gli chiede che lavoro fa il suo papà: «Corre», risponde.`,b:"Accompagnalo dentro →",h:"Il primo giorno di scuola",c:"«Che lavoro fa il tuo papà?» «Corre.»"},
+  {a:10,k:'partita',e:"🥅",t:"La sua prima partita",d:n=>`Campetto, sabato mattina, linee storte. Stavolta in tribuna ci sei tu, con ${n} e il cappello calato: nessun consiglio, l'hai promesso.`,b:"Resta a guardare →",h:"La prima partita di tuo figlio",c:"Stavolta in tribuna c'eri tu. Hai mantenuto la promessa: nessun consiglio."}];
+function cresce2575(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2575B)return null;const L=(p&&p.life)||{};if(L.stage!=='genitore'||!L.since)return null;const anni=(p.season||1)-(L.since.s||1);let q=null;for(const x of CRESCITA2575)if(anni>=x.a)q=x;return q&&(L.cresc||0)<q.a?{...q,anni}:null;}catch(_e){return null;}}
 function VitaScena2570({sc,player,onFine}){if(sc.k==='casamare'){const f=famiglia2570(player),n=f.compagna;
     return <Velo2569 titolo="La casa al mare" sopra="Le chiavi sono tue" durata={8500} onFine={onFine} riga={n?(f.figlio?"Tu, "+n+(f.figlio.anni>=2?" e il piccolo":" e la carrozzina")+": la prima sera qui si resta a guardare il mare.":"Tu e "+n+": la prima sera qui si resta a guardare il mare."):(f.padre?"La prima persona che ci hai portato è tuo padre.":"Le valigie possono aspettare: prima il mare.")}><CasaMareStage2570 player={player}/></Velo2569>;}
   if(sc.k==='matrimonio'){const n=famiglia2570(player).compagna||((player.life||{}).name)||"la tua compagna",l=luogoNozze2571(player);
     return <Velo2569 titolo={"Tu e "+n} sopra="Oggi sposi" durata={9000} onFine={onFine} riga={l==='mare'?"Il sì davanti al mare, sulla terrazza di casa vostra. In prima fila c'è lo spogliatoio.":l==='chiesa'?"Fuori dalla chiesetta piovono petali. In prima fila c'è lo spogliatoio.":"Il sindaco ha appena chiuso il registro. Fuori vi aspetta lo spogliatoio."}><NozzeStage2571 player={player}/></Velo2569>;}
   if(sc.k==='nascita'){const n=famiglia2570(player).compagna;
     return <Velo2569 titolo="Benvenuto al mondo" durata={9000} onFine={onFine} riga={n?"Tu e "+n+" siete in tre. Pesa meno di un pallone bagnato e non hai mai avuto così paura di far cadere qualcosa.":"Adesso siete in due. Non hai mai avuto così paura di far cadere qualcosa."}><NascitaStage2572 player={player}/></Velo2569>;}
+  if(sc.k==='pallone'){const B=player.beni24||[],v=B.indexOf('casa2')>=0;/* a casa loro: il giardino se c'e' la villa, altrimenti davanti al portone di casa */
+    return <Velo2569 titolo="Il primo pallone" durata={8500} onFine={onFine} riga={v?"In giardino, prima di cena. Ha deciso che in porta ci stai tu.":"Il marciapiede davanti a casa è diventato un campo. I vasi, per ora, resistono."}><AcquistoStage2573 player={player} k={v?'casa2':'casa'}/></Velo2569>;}
   if(TESTI2573[sc.k])return <AcquistoScena2573 sc={sc} player={player} onFine={onFine}/>;
   return null;}
 /* ══ [giro 2571 · PO-2798, Antonio 25/12 «se mi sposo, faccio vedere una scena del matrimonio, non per forza in chiesa, anche al comune»]
@@ -17223,6 +17246,7 @@ function montaNascita2572(S,{player}){const {T,scene,stato}=S,fam=famiglia2570(p
   return {camA:[-0.5,1.95,4.9],camB:[0.10,1.66,3.35],guarda:[0.2,1.30,-0.6],guardaB:[0.02,1.20,0],passo:anima};}
 function NascitaStage2572({player}){return <Palco2570 nome="nascita2572" monta={S=>montaNascita2572(S,{player})} durata={7500} sfondo="#e9e2d4"/>;}
 if(_g2572())registraScene2569('vita',VitaScena2570,{nascita:{sempre:true}});
+if(_g2572()&&_g2573())registraScene2569('vita',VitaScena2570,{pallone:{rimanda:true}});/* il figlio a quattro anni */
 /* ══ [giri 2573-2574 · PO-2800/2801, Antonio 25/12 «Spingi tanto su tutte queste cose secondarie … fanno dire wow»] GLI ALTRI ACQUISTI.
    Casa (in citta', villa, tenuta), auto (sportiva, supercar, collezione), barca (barca, yacht, megayacht), ristorante. Ogni livello ha il SUO bene in scena;
    le persone sono quelle della casa al mare (compagna, figlio, padre se esistono). La regia (decidi2569) sceglie quando: la prima volta, mai due di fila.

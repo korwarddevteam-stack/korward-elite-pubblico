@@ -3,7 +3,7 @@
 Richiesta: Antonio 25/12, «prendi spunto dalla vera città se puoi nelle scenografie fuori dallo stadio», «mi raccomando voglio anche Salerno». Dalla verifica sulla 713: all'arrivo del pullman si vedeva solo la facciata dello stadio.
 
 ## 2601 · Pullman
-La camera parte con il pullman, lo stadio e la città insieme, poi va all'insegna. Città nel quadro fino a 4,1 s (prima 2,0 s, misura sul banco). L'insegna resta leggibile.
+La camera parte con il pullman, lo stadio e la città insieme, poi va all'insegna. Città nel quadro fino a 4,5 s (prima 3,45 s), e più al centro. Il valore è calcolato dalla regia a passi di 0,05 s: letto dai fotogrammi del banco (uno ogni due secondi circa) ballava fra 2,2 e 4,3. L'insegna resta leggibile.
 Costo senza corpi: 113 chiamate prima e dopo, 54.874 triangoli contro 54.906, 45,5 ms contro 46,2.
 Rosso `__CPM_NO_G2601`.
 
