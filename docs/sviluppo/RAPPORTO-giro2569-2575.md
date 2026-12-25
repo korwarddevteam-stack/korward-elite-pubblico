@@ -38,3 +38,9 @@ Memoria: otto aperture e chiusure di fila, 19-22 MB stabili, nessuna tela rimast
 - **Misure** (`braccia-vita-2570`, 16 scene): polso di lei al massimo 44 gradi, mano di lui sulla spalla al massimo 46, gomiti fra 55 e 162 dove il braccio è alzato. Il guardiano ora pretende anche il sorriso e la testa girata (39-67 gradi misurati).
 - **Memoria** (`memoria-2570`, nuovo): 8 scene aperte e chiuse per tre giri di fila: 24 contesti grafici chiusi su 24, nessuna tela rimasta, 718 oggetti 3D in tutti e tre i giri, memoria 20,6 · 20,6 · 20,8 MB. Il braccio rosso (chiusura del contesto tolta) viene visto.
 - **Non provato:** telefono vero, gate completo 14/14, carriera intera. Il figlio non sorride ancora.
+
+## Terzo passaggio sulle braccia (secondo occhio, 25/12)
+- Difetto: a 6,5 s, nella casa al mare in coppia, il braccio destro di lei attraversava il busto. Riprodotto anche in villa e ristorante (gomito 12-13 cm dentro la linea della spalla).
+- Causa: finito lo sguardo il busto tornava verso la camera mentre la mano restava sul petto di lui: serviva un braccio quasi teso attraverso la pancia.
+- Correzione: in coppia lei resta di tre quarti verso di lui (testa verso la camera), gomito in basso e in fuori, mano sul lato vicino del petto.
+- Guardiano braccia-vita-2570: per tutta la durata, in quattro punti del braccio, un raggio dal davanti deve incontrare prima la manica del busto (max 8 cm); gomito non oltre 5 cm dentro la linea della spalla (misurato 4,4: una mano che arriva al petto di chi sta accanto porta per forza il gomito un po' avanti).
