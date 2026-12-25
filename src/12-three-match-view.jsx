@@ -2001,6 +2001,13 @@ function _torsione1875(B,R){if(!_g1875())return;R=R||_riposo1875(B);if(!R)return
   for(const k of ['l','r']){const b=R[k];
     if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);const a=z(_tors1875(q,b.aF),130)*0.8;b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
     if(b.UT){q.copy(b.uI).multiply(b.U.quaternion).normalize();const a=z(_tors1875(q,b.aU),90)*-0.6;b.UT.quaternion.setFromAxisAngle(b.aU,a/57.29578).multiply(b.ut);}}}
+/* [giro 2289 · PO-2516] IN PANCHINA OGNUNO SIEDE A MODO SUO. Le dodici riserve erano la stessa posa dodici volte, busto chino e viso dritto. Ora ognuna ha la sua inclinazione del busto (chi appoggiato allo
+   schienale, chi in avanti), due compagni vicini si guardano e gli altri seguono il gioco da una parte o dall'altra. Posa ferma, calcolata una volta: nessun costo per fotogramma. Rosso __CPM_NO_G2289.
+   Il corpo guarda +z, fuori dalla panchina. */
+const POSTO2289=[[16,-32],[-6,12],[20,24],[5,-22],[22,30],[-10,-36],[11,18],[18,-26],[-4,34],[14,-14],[-8,-30],[21,20]];
+function _posto2289(av,i){if(typeof window!=='undefined'&&window.__CPM_NO_G2289)return;const T=THREE,P=POSTO2289[i%12],B={};av.traverse(o=>{if(o.isBone&&/^(spine_01|spine_03|neck_01|head)$/.test(o.name))B[o.name]=o;});
+  const q=new T.Quaternion(),r=new T.Quaternion(),x=new T.Vector3(1,0,0),y=new T.Vector3(0,1,0),gira=(b,asse,gradi)=>{if(!b)return;b.parent.getWorldQuaternion(q).normalize();r.setFromAxisAngle(asse,gradi*Math.PI/180);b.quaternion.premultiply(r.premultiply(q.clone().invert()).multiply(q));b.updateMatrixWorld(true);};
+  av.updateMatrixWorld(true);gira(B.spine_01,x,-P[0]*0.6);gira(B.spine_03,x,-P[0]*0.4);gira(B.neck_01,x,P[0]*0.5);gira(B.head,x,P[0]*0.5);/* il viso resta all'altezza di prima */gira(B.spine_03,y,P[1]*0.15);gira(B.neck_01,y,P[1]*0.35);gira(B.head,y,P[1]*0.5);}
 function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -4456,7 +4463,7 @@ function ThreeMatchView(props){
        del ginocchio di un gigante. Il bacino finiva 12 cm DENTRO la panca, le cosce la attraversavano e le suole restavano 8-11 cm sopra il pavimento. Seduta a 0,40
        (45 cm veri), con un sostegno sotto (era una mensola a mezz'aria), e ognuno appoggia le suole a terra. Solo coi corpi CGTrader. Rosso __CPM_NO_G2148. */
     let _sed2148=0.77;const _sedi2148=[];
-    const _abbassa2148=()=>{if(_sed2148===0.77)return;for(const m of _sedi2148){if(m.userData.g2148)continue;m.userData.g2148=1;m.scale.y=0.5;m.position.y=_sed2148-0.045;const pie=new THREE.Mesh(new THREE.BoxGeometry(11.1,0.62,0.16),m.material);pie.position.set(0,-0.4,-0.08);m.add(pie);m.updateMatrixWorld(true);}};
+    const _abbassa2148=()=>{if(_sed2148===0.77)return;for(const m of _sedi2148){if(m.userData.g2148)continue;if(m.userData.sed2288){abbassaSedili2288(m,0.77-_sed2148);continue;}m.userData.g2148=1;m.scale.y=0.5;m.position.y=_sed2148-0.045;const pie=new THREE.Mesh(new THREE.BoxGeometry(11.1,0.62,0.16),m.material);pie.position.set(0,-0.4,-0.08);m.add(pie);m.updateMatrixWorld(true);}};
     let benchGlbAvatars=null; // [7.904.0] panchina CH38 alleggerita: {root,mx,idle,proc,isCoach,home,legL,legR,armL,armR} — array SEPARATO da glbAvatars (niente locomozione/gesti/gk: sono comparse ferme), popolato SOLO dopo che il corpo principale ha agganciato
     let assistantRefGlbAvatars=null; // corpi Hyper degli assistenti: restano figli dei loro marker, che continuano a seguire il gioco.
     // [7.904.0] rotazione DELTA in spazio MONDO composta DOPO il bind — usata sia per costruire la posa
@@ -5760,7 +5767,7 @@ function ThreeMatchView(props){
           if(seated){/* bacino sulla seduta (0,77) e piedi a terra non combaciano entrambi: il divario si ripartisce a meta' come nei 7.904 */dy=_sed2148===0.77?(-toeY+(0.77-hipY))/2:-toeY+0.037;/* [giro 2148] suole a terra: la seduta ha l'altezza dei corpi */}
           else{dy=-toeY+0.04;}/* in piedi: la punta del piede a 4 cm dal suolo (osso della punta, non la suola) */
           root.position.y=dy;root.updateMatrixWorld(true);
-          if(_g2015()){try{if(!seated)_staff2015({visualRoot:visual,mx},0);_spalle146(_ossa23(visual));if(seated){alzaTesta564(visual,root,4);alzaTesta564(visual,root,4);yield 1;_gambale2012(visual,1);const g=visual.userData.g2012;if(g)g.m.length=0;/* posa ferma: i conti del pantaloncino non servono piu' */yield 1;if(_sed2148!==0.77&&typeof _maniSu1884==='function'){visual.userData.rado2148=true;_maniSu1884(visual,1);const h=visual.userData.m1884;if(h)visual.userData.m1884=null;yield 1;}/* [giro 2148] mani appoggiate sulle cosce, come nello spogliatoio */}}catch(_e){}}if(fig._isCoach)alzaTesta564(visual,root,4);/* [giro 564] sguardo al campo anche prima del primo aggiornamento della clip */
+          if(_g2015()){try{if(!seated)_staff2015({visualRoot:visual,mx},0);_spalle146(_ossa23(visual));if(seated){alzaTesta564(visual,root,4);alzaTesta564(visual,root,4);_posto2289(visual,index);visual.userData.cavallo2287=1;yield 1;_gambale2012(visual,1);const g=visual.userData.g2012;if(g)g.m.length=0;/* posa ferma: i conti del pantaloncino non servono piu' */yield 1;if(_sed2148!==0.77&&typeof _maniSu1884==='function'){visual.userData.rado2148=true;_maniSu1884(visual,1);const h=visual.userData.m1884;if(h)visual.userData.m1884=null;yield 1;}/* [giro 2148] mani appoggiate sulle cosce, come nello spogliatoio */}}catch(_e){}}if(fig._isCoach)alzaTesta564(visual,root,4);/* [giro 564] sguardo al campo anche prima del primo aggiornamento della clip */
           fig.visible=false;fig._nasc293=false;
           made.push({root,visualRoot:visual,mx,idle:pose,run:null,proc:fig,_hyper:true,_hyperBench:true,_hyperBench293:true,_seated904:seated,_isCoach904:!!fig._isCoach,_home904:!!fig._home,_ph904:fig._ph||index,_seatY904:dy,_footBones904:{toeL,toeR,hips},_cgLod:pkg._cgLod||null,_dt293:0,_inQ293:true});
         }catch(_e){try{console.warn('[CPM-293] corpo panchina fail',_e&&_e.message);}catch(_ee){}}};
@@ -6828,7 +6835,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const benchFigs=[];
     const _mkBench=(bx,kitCol)=>{
       const dZ=-38.5;// tribuna (nord, z negativo)
-      if(_g2107())panchina2107(scene,bx,kitCol);else{/* [giro 2107] la struttura vera sta in src/11; sotto, le scatole di prima per il rosso */
+      if(_g2107()){_sedi2148.push(panchina2107(scene,bx,kitCol));_abbassa2148();}else{/* [giro 2107] la struttura vera sta in src/11; sotto, le scatole di prima per il rosso */
       // Pavimento dugout (leggermente sotto livello campo)
       const flM=new THREE.MeshLambertMaterial({color:0x1e1e28});
       const dFloor=new THREE.Mesh(new THREE.BoxGeometry(13,0.28,2.6),flM);dFloor.position.set(bx,-0.14,dZ);scene.add(dFloor);
