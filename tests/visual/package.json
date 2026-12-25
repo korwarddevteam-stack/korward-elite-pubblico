@@ -1804,6 +1804,8 @@
     "offerta-249": "node offerta-249.mjs",
     "mercato-635": "node mercato-635.mjs",
     "notte-867": "node notte-867.mjs",
+    "notte-2804": "node notte-2804.mjs",
+    "mercato-2805": "node mercato-2805.mjs",
     "cessione-870": "node cessione-870.mjs",
     "offerte-351": "node offerte-351.mjs",
     "offerte-448": "node offerte-448.mjs",
