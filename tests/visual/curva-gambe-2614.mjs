@@ -6,7 +6,7 @@
    (corsa e riposo si davano il cambio in un fotogramma). Verde <= 0,09 u; rosso (__CPM_NO_G2587) >= 0,13.
    Verde: salto <= 1,5 u/s e 0 pose ferme. Il braccio rosso (__CPM_NO_G2614) deve dare salto >= 4 e pose ferme >= 10. */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { fuoriScelta2587 } = await import('./curva-2583-partita.mjs');
 const PROBE = `window.__G2614=()=>{const A=(window.__CPM_AV1029&&window.__CPM_AV1029())||[];const o=[];A.forEach((a,i)=>{if(!a||!a.root||a._team!=='home')return;for(let q=a.root;q;q=q.parent)if(q.visible===false)return;
  if(!a._b14){a._b14={};a.root.traverse(b=>{if(b.isBone&&/^(foot_l|foot_r|hand_l|hand_r)$/.test(b.name)&&!a._b14[b.name])a._b14[b.name]=b;});}const L=a._b14.foot_l,R=a._b14.foot_r;if(!L||!R)return;
  const h=['hand_l','hand_r'].flatMap(k=>{const m=a._b14[k]&&a._b14[k].matrixWorld.elements;return m?[m[12]-a.root.position.x,m[13],m[14]-a.root.position.z]:[0,0,0];}),e=L.matrixWorld.elements,f=R.matrixWorld.elements,x=a.root.position.x,z=a.root.position.z;o.push([i,x,z,e[12]-x,e[13],e[14]-z,f[12]-x,f[13],f[14]-z,...h]);});return o;};`;
@@ -15,7 +15,7 @@ async function braccio(rosso, scatto) {
   await p.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; window.__CPM_TOD = 'night'; if (o.r) window.__CPM_NO_G2614 = 1; if (o.s) window.__CPM_NO_G2587 = 1;
     window.__CPM_CROWD_OVERRIDE = { tier: 'big', fill: 0.92, awayFill: 0.8, intensity: 0.9, capacity: 40000, attendance: 37000, seed: 7, meteo23: '' }; }, { r: rosso, s: scatto });
   await p.addInitScript({ content: PROBE });
-  await openMatch(p, srv.address().port, { name: 'Curva2614' }); await sleep(2500);
+  await openMatch(p, srv.address().port, { name: 'Curva2614' }); await sleep(2500); await fuoriScelta2587(p);
   const ris = {};
   for (const tipo of ['festa', 'scuse']) {
     /* la scena aspetta a tempo zero finche' l'orologio non e' nostro: su una macchina veloce la corsa delle scuse finiva prima della misura (35 passi in moto su 910) */

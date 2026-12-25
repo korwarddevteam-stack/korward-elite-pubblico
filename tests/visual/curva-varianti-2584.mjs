@@ -9,7 +9,7 @@
    ROSSO (__CPM_NO_G2584): nessuna variante, la scena torna sempre quella di prima.
    Uso: npm run curva-varianti-2584 (verde poi rosso) · CPM_SOLO=verde|rosso */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) E.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583 } = await import('./curva-2583-partita.mjs');
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583, fuoriScelta2587 } = await import('./curva-2583-partita.mjs');
 const TETTI = JSON.parse(fs.readFileSync(new URL('./tetti-1631.json', import.meta.url))), q0 = TETTI.base.notte.gi14, tt = { c: Math.round(q0.chiamate * TETTI.margine.chiamate), t: Math.round(q0.triangoli * TETTI.margine.triangoli) };
 const righe = []; const metti = (nome, ok, dett = '') => { righe.push({ nome, ok }); console.log(`  ${ok ? 'ok ' : 'NO '} ${nome}${dett ? ' · ' + dett : ''}`); };
 
@@ -17,7 +17,7 @@ async function apri(b, port, no) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }), p = await ctx.newPage(), err = []; p.on('pageerror', e => err.push(String(e.message).slice(0, 160))); await installCdnRoutes(p);
   await p.addInitScript(no => { for (const k of no) window[k] = 1; window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; window.__CPM_TOD = 'night'; if (no.includes('__FOLLA')) window.__CPM_CROWD_OVERRIDE = { tier: 'big', fill: 0.92, awayFill: 0.8, intensity: 0.9, capacity: 40000, attendance: 37000, seed: 7, meteo23: '' };/* il provino ha la curva vuota: li' la scena non c'e' mai. Solo per la maglia donata: i tetti di costo sono misurati sul provino */
     const iv = setInterval(() => { if (!window.THREE || !THREE.WebGLRenderer) return; clearInterval(iv); const O = THREE.WebGLRenderer, F = window.__F = { c: 0, t: 0, n: 0 }; const N = function (x) { const r = new O(x), R = r.render.bind(r); r.render = (s, c) => { const o = R(s, c); if (s && s.isScene) { F.c += r.info.render.calls; F.t += r.info.render.triangles; } return o; }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N; const giro = () => { F.n++; requestAnimationFrame(giro); }; requestAnimationFrame(giro); }, 5); }, no);
-  await openMatch(p, port, { name: 'Curva2584' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1000); return { ctx, p, err };
+  await openMatch(p, port, { name: 'Curva2584' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1000); await fuoriScelta2587(p); return { ctx, p, err };
 }
 async function scelta(p) {
   const r = await p.evaluate(() => { const C = window.__CPM_CURVA2583, V = window.__CPM_VAR2584, f = (a, o) => { const r = V.scegli(C(a), o); return r ? r : {}; }, N = V.nomi;

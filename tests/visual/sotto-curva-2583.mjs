@@ -10,7 +10,7 @@
    ROSSO (CPM_ROSSO=1 -> window.__CPM_NO_G2583): 0-4 in casa e la squadra se ne va: il guardiano deve accorgersene (A e C).
    Uso: npm run sotto-curva-2583 (verde poi rosso) · CPM_SOLO=verde|rosso */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) E.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583 } = await import('./curva-2583-partita.mjs');
+const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs'); const { partita2583, fuoriScelta2587 } = await import('./curva-2583-partita.mjs');
 const TETTI = JSON.parse(fs.readFileSync(new URL('./tetti-1631.json', import.meta.url)));
 const righe = []; let rosso = false;
 const metti = (nome, ok, dett = '') => { righe.push({ nome, ok }); console.log(`  ${ok ? 'ok ' : 'NO '} ${nome}${dett ? ' · ' + dett : ''}`); };
@@ -42,7 +42,7 @@ const conta = p => p.addInitScript(() => { const iv = setInterval(() => { if (!w
 async function scene(b, port) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }), p = await ctx.newPage(), err = []; p.on('pageerror', e => err.push(String(e.message).slice(0, 160))); await installCdnRoutes(p); await conta(p);
   await p.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; window.__CPM_TOD = 'night'; });
-  await openMatch(p, port, { name: 'Curva2583' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1000);
+  await openMatch(p, port, { name: 'Curva2583' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1000); await fuoriScelta2587(p);
   await regola(p);
   const T = { festa: [1.2, 3.3, 3.8, 4.2, 5.2, 5.9, 6.1, 6.3, 6.5, 8.9], scuse: [1.5, 3.8, 5, 6.4, 8.6] }; const q = TETTI.base.notte.gi14, tt = { chiamate: Math.round(q.chiamate * TETTI.margine.chiamate), triangoli: Math.round(q.triangoli * TETTI.margine.triangoli) };
   for (const tipo of ['festa', 'scuse']) {

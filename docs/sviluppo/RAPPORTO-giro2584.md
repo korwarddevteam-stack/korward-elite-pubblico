@@ -27,3 +27,8 @@ Richiesta di Antonio, 25/12: «I player non devono stufarsi mai di giocare, deve
 
 ## Collegamenti
 La regia delle scene (`memoria2593`, `puo2593`, `nota2593`) è facoltativa: senza quel giro la rotazione funziona lo stesso.
+
+## Dopo la prima consegna (giro 2587, stessa sera)
+- **Festa meno meccanica** (rilievo del thread sul realismo): ogni presa parte con un ritardo fra 0 e 0,28 s e arriva a un'altezza sua (fino al 16% in meno), l'inchino ha tempo e profondita' diversi. Mani unite sempre: scarto massimo 0,098 u (tetto 0,16). Rosso `__CPM_NO_G2587`.
+- **I rossi su GitHub erano della prova**: `openMatch` si ferma su una scelta aperta; il timer della scelta scadeva a scena in corso e riportava la partita in gioco (campo 2D, 3D fermo a 3,8 s). Riprodotto sul banco. Ora le sonde escono dalla scelta prima di forzare la scena (`fuoriScelta2587`). Nel gioco la scena parte dopo il fischio e il caso non esiste.
+- `budget-1631` su GitHub e' rosso anche su main (3 e 21 sfori; sul ramo 2, 21 e 8): e' la macchina.
