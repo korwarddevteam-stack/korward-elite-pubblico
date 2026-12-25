@@ -8912,6 +8912,7 @@ const getThisWeekMatchday=()=>{
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
   const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?"presentazione":/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData)?"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
   useEffect(()=>{try{AudioMgr.ceremony(_cer161);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
+  useTema2696((richiamo198||negoModal||cess870)&&screen==="dashboard"?"presidente":null);/* [giro 2696] richiami, trattativa e cessione */
   // Sprint 49: Season Awards screen (before SeasonEnd)
   if(screen==="seasonAwards"&&seasonAwardsData)return(
     <div style={{width:"100%"}}>

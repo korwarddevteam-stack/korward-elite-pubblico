@@ -13933,7 +13933,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
 function _g1578(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1578);}catch(_e){return true;}}
 function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,style=null,children}){
   const [salta,setSalta]=React.useState(false);
-  const on=!!tema&&!salta&&_scena862();
+  const on=!!tema&&!salta&&_scena862();useTema2696(on?"presidente":null);
   if(!on)return <Modal open dismissable={false} width={width} style={style||{}}>{children}</Modal>;
   return ReactDOM.createPortal(
     <div data-cpm="ufficio862" data-tema={tema} style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
@@ -15073,6 +15073,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 }
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine}){
+  useTema2696(imp?"vita":null);
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
@@ -15602,6 +15603,7 @@ function _fascia2441(T,scene,av,a1,a2,fuori,sacca){if(typeof window!=='undefined
   return {m,cavo:(i,fine)=>{const [p,n]=el[i],giu=Math.max(0.05,0.09+i*0.03),A=p.clone().addScaledVector(n,0.035);A.y-=0.012;const B=A.clone().addScaledVector(n,0.05);B.y=giu+(A.y-giu)*0.3;const M=B.clone().lerp(fine,0.4);M.y=giu;const F=fine.clone().lerp(B,0.12);F.y=giu+(fine.y-giu)*0.45;return new T.CatmullRomCurve3([p.clone(),A,B,M,F,fine],false,'centripetal');}};
 }catch(_e){try{console.warn('[CPM-2441]',_e&&_e.message);}catch(_ee){}return null;}}
 function InfermeriaScena1018({inf,player,onFine}){
+  useTema2696(inf?"vita":null);
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1018;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_INF1213={tApre:performance.now(),VL,velo0:_veloMs1029(),velo:_veloMs1029};}catch(_e1213){}/* [giro 1213] testimone solo banco: da quando il timer conta e quanto velo ha saltato */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!inf)return null;const club=inf.club||(player&&player.club)||null;
@@ -16327,6 +16329,7 @@ function _g2620(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G262
 function chiavePres2620(club){if(!_g2620())return "presidente-"+(club||"");const c=club||"";return "presidente-"+(typeof c==='object'?String(c.id||c.n||c.name||""):String(c)).replace(/[-_ ]?u18$/i,"");}
 const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si scrive la storia: firma pure.","Ti volevamo da tempo. Ora sei dei nostri."],rinnovo:["Contento che tu resti con noi.","Altri anni insieme: la città sarà felice.","Hai scelto di restare. Lo ricorderemo."]};
 function FirmaScena1019({firma,player,onFine}){
+  useTema2696(firma?"presidente":null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
@@ -17124,6 +17127,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
 /* il velo a tutto schermo: titolo, scena, stacco nero al cambio di tempo, lampo della foto, foto ricordo, «Salta» in alto a destra;
    si chiude da solo dopo DURATA883 (orologio della pagina) */
 function AutografiScena883({aut,player,onFine}){
+  useTema2696("vita");
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];

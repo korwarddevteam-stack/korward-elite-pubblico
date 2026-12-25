@@ -1870,6 +1870,7 @@
     "lufs-402": "node lufs-402.mjs",
     "boati-2694": "node boati-2694.mjs && ! CPM_ROSSO=1 node boati-2694.mjs",
     "campo-2695": "node campo-2695.mjs",
+    "temi-2696": "node temi-2696.mjs",
     "tamburi-2693": "node tamburi-2693.mjs && ! CPM_ROSSO=1 node tamburi-2693.mjs",
     "serata-492": "node serata-492.mjs",
     "torri-497": "node torri-497.mjs",
