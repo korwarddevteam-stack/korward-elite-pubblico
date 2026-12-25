@@ -10,6 +10,10 @@
 
 **Misure.** 5 persone, 56-68 chiamate di disegno (tetto 100), scheda grafica liberata. Sonda `scatti-2808`: il piede che saltava mentre il compagno si gira per andarsene (9,6 u/s) è corretto; restano i passi normali. Verdi: lite-2809 (384×758 e 412×915, rosso che separa), contesta-2808, impulsi-memoria-154, mappa-unica, design-system.
 
+**Seconda revisione (384×758, un fotogramma ogni 0,45 s, tutte le scelte).** I due che litigano alzavano il braccio al cielo (erano i gesti dell'arbitro): ora discutono con la mano aperta davanti al petto. Il compagno di cui prendi le parti si gira verso di te invece di fissare la porta. Lo striscione della contestazione è legato ai pilastri con quattro corde, nessuno lo tiene in mano. Piedi a terra, nessuno scatto.
+
+**Memoria.** Sonda `memoria-2808` (WeakRef + raccolta forzata): dopo la chiusura restano vive 0 scene e 0 renderer su 2 aperture, in tutte e due le scene; nessun oggetto 3D su `window` (il testimone di prova `__CPM_V2298` teneva l'ultima: ora la lascia). Chi salta mentre i volti si stanno ancora preparando libera la scena appena finiscono: comportamento già esistente della coda dei volti, non toccato.
+
 **Non girato qui.** Trenino, gate completo: a GitHub Actions col vagone. Non misurato quante volte esce in una carriera intera.
 
 Voce nuova: PO-3036 «La lite nello spogliatoio: ti metti in mezzo, prendi le parti di uno o lasci fare».

@@ -17662,7 +17662,7 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose&&m.dispose();});});}catch(_e){}
       try{stato.mem=[renderer.info.memory.geometries,renderer.info.memory.textures];}catch(_e){}
       try{renderer.dispose();chiudiContestoMF(renderer);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)setTimeout(()=>{try{stato.perso=renderer.getContext().isContextLost();}catch(_e){}},60);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
-      try{stato.chiusa=performance.now();}catch(_e){}};
+      try{stato.chiusa=performance.now();const w=window.__CPM_V2298&&window.__CPM_V2298.staff2576;if(w){w.s=null;w.l=null;}/* [giro 2809] il testimone del giro 2298 non tiene in vita la scena chiusa */}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:liv===3&&!AMB2576[tipo]?"#141c2b":"#cfd4d2"}}/>;
 }
@@ -18530,7 +18530,7 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
   /* dove sta ognuno: [x,z,verso]. A guarda a destra, B a sinistra; la spinta di A manda B indietro di un passo */
   const SP=1.7,PI2=Math.PI/2;
   const dove=(i,t)=>{const u=passo(t),b=0.34*r(t,SP+0.16,SP+0.62),W=R.s,st=W===0||W===2?r(u,0.35,1.15):0;
-    if(i===0)return [-0.36-(W===0?0.21:0.36)*st,Z,PI2-0.10-(W===0?0.35:0)*r(u,3.6,4.4)];
+    if(i===0)return [-0.36-(W===0?0.21:0.36)*st,Z,PI2-0.10-(W===0?0.35:0)*r(u,3.6,4.4)+(W===1?0.55:0)*r(u,3.4,4.3)];
     if(i===1){if(W===1){const k=r(u,1.9,2.7),d=1.35*Math.max(0,u-2.2)*r(u,2.2,2.7);return [0.38+b+0.62*d,Z+0.78*d,-PI2+0.10+k*(PI2-0.10+0.67),d-b];}/* il quarto numero e' la strada fatta: mentre si gira non si ricava dal verso */return [0.38+b+(W===0?0.18:0.36)*st,Z,-PI2+0.10+(W===0?0.35:0)*r(u,3.6,4.4)];}
     const k=r(t,SP+0.35,SP+1.35);if(i===2)return [-1.50+0.67*k-(W===0?0.21:W===2?0.36:0)*st,-1.10+0.42*k,PI2-0.15];
     {const via=W===1?r(u,1.5,2.0):0;return [1.95-0.74*k+(W===0?0.18:W===2?0.36:0)*st+0.30*via,-1.05+0.38*k-0.20*via,-PI2+0.15];}};
@@ -18539,32 +18539,37 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
   const cammina=(fn,vw,max)=>t=>{const p=fn(t),a=fn(t-0.04),b=fn(t+0.04),dx=(b[0]-a[0])/0.08,dz=(b[1]-a[1])/0.08,v=Math.hypot(dx,dz),o=fn(0),s=p[3]!=null?p[3]:(p[0]-o[0])*Math.sin(p[2])+(p[1]-o[1])*Math.cos(p[2]);return {walk:[Math.min(max?max():1,v/0.55),0.25+s/vw]};};
   const gesti=(i,t)=>{const u=passo(t);
     if(i>1)return {};const W=R.s;
-    if(u<0)return i===0?{'rohr-yellow-red-card':gesto2808(t,SP+2.3,4.4,7.4,1)}:t<SP?{'rohr-yellow-card':gesto2808(t,-0.6,2.1,0,1)}:{'missed-chance':gesto2808(t,SP+0.9,3.2,7.4,1),'rohr-yellow-card':gesto2808(t,SP+5.0,2.6,7.4,1)};
-    if(W===0)return i===0?{'missed-chance':gesto2808(u,1.5,3.0,0,1)}:{'rohr-yellow-card':gesto2808(u,1.1,2.4,0,1)};
+    if(u<0)return i===1&&t>=SP?{'missed-chance':gesto2808(t,SP+0.9,3.2,7.4,1)}:{};
+    if(W===0)return i===0?{'missed-chance':gesto2808(u,1.5,3.0,0,1)}:{};
     if(W===1)return i===1?{'missed-chance':gesto2808(u,0.5,1.7,0,1.5)}:{};
-    return i===0?{'rohr-yellow-red-card':gesto2808(u,1.0,4.6,0,1)}:{'missed-chance':gesto2808(u,1.4,3.2,0,1)};};
+    return i===1?{'missed-chance':gesto2808(u,1.4,3.2,0,1)}:{};};
   const somma=(w,g)=>{const k=1-(w.walk?w.walk[0]:0),o={...w};for(const n in g)o[n]=[g[n][0]*k,g[n][1]];return o;};
   const giocatore=(A,q,i,pos)=>{const K=A.K,kit=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:c.due,socks:casa,shoes:'#141418'};kit.stemma=club;try{_motivo2451(kit,club,c.due);}catch(_e){}const ap=appearanceFromSeed(hashStr(q.name||('lite'+i)));const alt=1.76+_r1770(hashStr(q.name||'')%997)*0.13;
     const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
     scene.add(av);const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}stato.corpi++;const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(t=>dove(i,t),vw,()=>i===1&&R.s===1&&passo(t0)>2?1:0.55);let t0=0;
-    return attore2808(T,A,av,['walk','rohr-yellow-red-card','rohr-yellow-card','missed-chance'],t=>{t0=t;return somma(cam(t),gesti(i,t));},{punto:V(),B:A.ossa(av)});};
+    return attore2808(T,A,av,['walk','missed-chance'],t=>{t0=t;return somma(cam(t),gesti(i,t));},{punto:V(),B:A.ossa(av)});};
   /* una mano nel mondo, mescolata alla posa di sotto con peso k; le ossa si rimettono a posto al fotogramma dopo */
   const mano=(g,l,w,a,cL,pole,k)=>{if(k<=0)return;const B=g.B,N=['upperarm_','lowerarm_','hand_'].map(n=>B[n+l]);if(N.some(o=>!o))return;const q0=N.map(o=>o.quaternion.clone());N.forEach((o,i)=>pre.push([o,q0[i]]));g.av.updateMatrixWorld(true);_mano1019(g.av,l,w,a,cL,pole,true);try{_ditaSF5(g.av.userData.nb1019,l);}catch(_e){}N.forEach((o,i)=>{const z=o.quaternion.clone();o.quaternion.copy(q0[i]).slerp(z,k);});g.av.updateMatrixWorld(true);};
   const petto=(g,avanti,lato,su)=>{const s=g.B.spine_03.getWorldPosition(V()),y=g.av.rotation.y;return V(s.x+Math.sin(y)*avanti+Math.cos(y)*lato,s.y+su,s.z+Math.cos(y)*avanti-Math.sin(y)*lato);},spalla=(g,l,d)=>g.B['upperarm_'+l].getWorldPosition(V()).add(d);
-  return {suoli:[pav],sfondo:0x9aa2ae,pacchi:['rohr'],bimbi:false,
+  /* discutono con la mano aperta davanti al petto, palmo in su, che batte le parole: niente braccia al cielo (i gesti dell'arbitro stonavano). k = [attacco, rilascio] */
+  const parla=(g,l,t,k)=>{if(!g||k<=0)return;const z=l==='l'?1:-1,y=g.av.rotation.y,q=(a,b,h)=>V(Math.sin(y)*a+Math.cos(y)*b,h,Math.cos(y)*a-Math.sin(y)*b),s=g.B['upperarm_'+l].getWorldPosition(V()),b=Math.sin(t*5.2)*0.5+Math.sin(t*2.3+1)*0.5;mano(g,l,s.add(q(0.325+0.020*b,z*0.02,-0.175+0.035*b)),q(0.93,-z*0.18,0.24+0.10*b).toArray(),q(0.22,-z*0.34,0.91).toArray(),q(-0.25,z*0.50,-0.83).toArray(),k);};
+  return {suoli:[pav],sfondo:0x9aa2ae,bimbi:false,
     eroe:(av,B,A)=>{eroe=av;const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(doveE,vw);
       ge=attore2808(T,A,av,['walk'],t=>cam(t),{eroe:1,punto:V(0,1.5,-0.5),B});},
     staff:(A)=>{[...due2,...altri].slice(0,4).forEach((q,i)=>{f[i]=giocatore(A,q,i);});},
     agg:(t)=>{for(const [b,q] of pre)b.quaternion.copy(q);pre=[];const u=passo(t),W=R.s;
       f.forEach((g,i)=>{if(!g)return;const p=dove(i,t);g.av.position.x=p[0];g.av.position.z=p[1];g.av.rotation.y=p[2];});if(eroe){const p=doveE(t);eroe.position.set(p[0],0,p[1]);eroe.rotation.y=p[2];}
       const ta=i=>f[i]?V(f[i].av.position.x,1.66,f[i].av.position.z):V(0,1.6,0);
-      if(f[0])f[0].punto=W===0&&u>1?(u>3.6?V(f[0].av.position.x+0.6,1.0,Z+0.7):V(eroe.position.x,1.68,eroe.position.z)):ta(1);
+      if(f[0])f[0].punto=W===0&&u>1?(u>3.6?V(f[0].av.position.x+0.6,1.0,Z+0.7):V(eroe.position.x,1.68,eroe.position.z)):W===1&&u>3.6&&eroe?V(eroe.position.x,1.68,eroe.position.z):ta(1);
       if(f[1])f[1].punto=W===0&&u>1?(u>3.6?V(f[1].av.position.x-0.6,1.0,Z+0.7):V(eroe.position.x,1.68,eroe.position.z)):W===1&&u>1.9?V(f[1].av.position.x+1.2,1.5,f[1].av.position.z+1.6):ta(0);
       if(f[2])f[2].punto=ta(1);if(f[3])f[3].punto=W===1?ta(1):ta(0);
       if(ge)ge.punto=W==null?(Math.sin(t*1.1)>0?ta(0):ta(1)):W===0?(Math.sin(u*1.5+0.6)>0?ta(1):ta(0)):W===1?ta(1):(u<1.6?ta(1):V(-0.5,0.9,0.6));},
     dopo:(t)=>{const u=passo(t),W=R.s,[a,b,d,e]=f;if(!a||!b)return;
       /* la spinta: due mani aperte sul petto, un attimo */
       const k=r(t,SP-0.22,SP+0.05)*(1-r(t,SP+0.30,SP+0.75));if(k>0&&u<0)for(const l of ['l','r']){const z=l==='l'?1:-1;mano(a,l,petto(b,0.16,-z*0.095,-0.07),[0,0.86,0.5],[-z,0,0],[z*0.55,-0.85,-0.2],k);}
+      {const c7=u<0?t-SP:-1,fin=(x,a,b)=>r(x,a,a+0.55)*(1-r(x,b,b+0.7));
+        parla(b,'r',t,u<0?(t<SP?1-r(t,SP-0.45,SP-0.05):0):W===0?fin(u,1.2,2.7):0);
+        if(u<0){const m=(c7-2.4)%7.4;if(m>0)parla(a,'l',t,fin(m,0,2.9));const n=(c7-4.9)%7.4;if(n>0)parla(b,'r',t,fin(n,0,2.0));}else if(W===2)parla(a,'l',t,fin(u,1.2,4.4));}
       /* i compagni li tengono: una mano sulla spalla */
       const h=r(t,SP+1.0,SP+1.6);if(d)mano(d,'r',spalla(a,'r',V(-0.055,0.075,0.0)),[0.05,-0.25,0.95],[1,0.1,0],[-0.5,-0.85,-0.2],h);if(e)mano(e,'l',spalla(b,'l',V(0.055,0.075,0.0)),[-0.05,-0.25,0.95],[-1,0.1,0],[0.5,-0.85,-0.2],h*(W===1?1-r(u,1.3,1.8):1));
       if(W===1&&ge)mano(ge,'r',spalla(a,'l',V(-0.02,0.080,-0.035)),[0.35,-0.30,0.88],[1,0.1,-0.2],[-0.5,-0.85,-0.2],r(u,0.95,1.5));/* dalla sua parte: la mano sulla spalla */
