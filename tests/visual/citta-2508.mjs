@@ -17,7 +17,12 @@ async function pagina(rosso) {
 /* inquadratura ferma, uguale nei due bracci: [camera, mira, fov] */
 const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], 'club'], pullman: ['Pullman1020', [[-17, 3, 10.5], [14.4, 2.4, -6.3], 74], 'opp'], autografi: ['AutografiStage883', null, 'club'],
   presentazione: ['PresentationStage3D', null, 'club', { youth: true, beat: 2, total: 6, seed: 7 }], aereo: ['Aereo1348', null, 'opp'], ufficio: ['UfficioStage862', null, 'club', { coachName: 'Rinaldi', tema: 'fiducia' }],/* [giro 2512] */
-  scuola: ['ImpegnoStage863', null, 'club', { tipo: 'scuola', nome: 'Marco Ferrante', stagione: 1 }] };/* [giro 2599] */
+  scuola: ['ImpegnoStage863', null, 'club', { tipo: 'scuola', nome: 'Marco Ferrante', stagione: 1 }],/* [giro 2599] */
+  /* [giro 2602 · PO-2829] le scene della vita (npm run citta-vita-2602): il club sta dentro player; la camera e' quella d'apertura sul telefono */
+  comune: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-2.4, 3.4, -8], 68], 'player', { nome: 'Giulia' }], chiesa: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-1, 3.4, -8], 68], 'player', { nome: 'Chiara' }],
+  casa: ['AcquistoStage2573', [[2.5, 3.2, 8.4], [-1.2, 3.3, -6], 68], 'player', { k: 'casa' }], villa: ['AcquistoStage2573', [[0.9, 3.3, 8.4], [1.2, 2.6, -9], 68], 'player', { k: 'casa2' }],
+  presidente: ['DiscorsoStage2588', null, 'club', { dati: { tipo: 'natale', testata: 'Sala', chi: 'Presidente', frase1: 'Buone feste.', frase2: 'A gennaio.', brindisi: 'Auguri' }, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: ['Marin', 'Costa', 'Sala'].map((n, i) => ({ name: 'A. ' + n, num: i + 1 })), trofei: [] }] };
+const VITA = ['comune', 'chiesa', 'casa', 'villa'];
 async function braccio(scena, rosso) {
   const page = await pagina(rosso), [comp, camera, chi, extra] = SCENE[scena];
   await page.evaluate(({ comp, chi, id, extra }) => {
@@ -25,7 +30,7 @@ async function braccio(scena, rosso) {
     const N = function (o) { const rr = new Orig(o), Or = rr.render.bind(rr); rr.render = function (s, c) { if (W.stop) return; const x = Or(s, c); if (s && s.isScene && c && c.isPerspectiveCamera && s.children.length > 8) { W.n++; W.sc = s; W.cam = c; W.rr = rr; W.or = Or; } return x; }; return rr; };
     N.prototype = Orig.prototype; THREE.WebGLRenderer = N; document.getElementById('root').style.display = 'none';
     const club = eval('CLUBS').find(c => c.id === id), altro = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
-    const props = chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false, ...(extra || {}) };
+    const props = chi === 'player' ? { k: extra.k, player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: extra.nome || 'Giulia', since: { s: 4, w: 1 } } } } : chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false, ...(extra || {}) };
     const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), props));
   }, { comp, chi, id: ID, extra });
   await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)), scena, { timeout: 90000 }); await sleep(scena === 'pullman' || scena === 'aereo' ? 2500 : scena === 'parata' || scena === 'autografi' ? 9000 : 6000);
@@ -37,7 +42,9 @@ async function braccio(scena, rosso) {
     let quadro = null; if (m) { const v = new THREE.Vector3(), P = m.geometry.attributes.position; quadro = 0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).project(c); if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) quadro++; } }
     /* triangoli e chiamate SENZA i corpi: il loro dettaglio (vicino/lontano) dipende dal momento e sposta da solo il conto del 3% fra due giri dello stesso braccio */
     const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); pelle.forEach(o => { o.visible = true; });
-    return { t: window.__CPM_CITTA2508 || null, quadro, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
+    /* quanto schermo occupa davvero la citta', tolto cio' che le sta davanti: una griglia di raggi */
+    let vista = null; if (m && m.name === 'citta2508' && camera) { const rc = new THREE.Raycaster(), L = []; s.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.visible) L.push(o); }); let n = 0, k = 0; for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) { rc.setFromCamera({ x: (i + .5) / 10 - 1, y: (j + .5) / 20 - 1 }, c); const q = rc.intersectObjects(L, false)[0]; n++; if (q && q.object === m) k++; } vista = +(k / n).toFixed(3); }
+    return { t: window.__CPM_CITTA2508 || null, quadro, vista, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
   }, camera);
   R.pe = page.pe; await page.context().close(); console.log(scena, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
@@ -68,9 +75,9 @@ try {
   for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio,scuola').split(',')) {
     const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms), mpx: Math.min(v1.mpx, v2.mpx), mf: Math.min(v1.mf, v2.mf), tri: Math.min(v1.tri, v2.tri) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms), mpx: Math.min(r1.mpx, r2.mpx), mf: Math.min(r1.mf, r2.mf), tri: Math.max(r1.tri, r2.tri) };
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
-    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (s !== 'ufficio' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
+    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (VITA.includes(s) && !(v1.vista >= .03)) no(`B ${s}: la citta' occupa solo ${v1.vista} dello schermo`); if (s !== 'ufficio' && s !== 'presidente' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
     if (r.t) no(`B ${s}: il rosso non spegne`);
-    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > r.mpx * .04) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
+    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
     console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · ${v.ms}/${r.ms} ms (verde/rosso)`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
