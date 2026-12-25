@@ -3197,8 +3197,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     try{const _sc=(scoreRef&&scoreRef.current)?scoreRef.current:score;
       /* [giro 537 PO-521, da giro 385] testimone inerte, solo banco: quale ramo del fischio ha deciso la scena (titolo · big win · festa · nessuna) e su quale tabellone */
       /* [giro 2583 · PO-2810] sotto la curva? Mai nella riserva 2D (senza corpi non c'e' scena) */
-      const _cv2583=(()=>{try{if(modo2D196Ref.current)return null;const _tr=context==="career"?traguardo2583(player,opponent&&opponent.id,_sc.home|0,_sc.away|0):{};const _pt=pattoInPartita872(player,opponent&&opponent.id,context);
-        return sottoCurva2583({gf:_sc.home|0,gs:_sc.away|0,casa:isMatchHome!==false,mw,derby:/^career|^cup/.test(String(context||"career"))&&!!drby,ctx:context||"career",gol:MATCH_GOL2238,finale:!!_isFinalKO||!!_isNeutralFinal,salvezza:!!_tr.salvezza,retro:!!_tr.retro,patto:_pt&&_pt.tipo});}catch(_e){return null;}})();
+      const _cv2583=(()=>{try{if(modo2D196Ref.current||heroRedRef.current)return null;/* espulso: sei gia' negli spogliatoi */const _tr=context==="career"?traguardo2583(player,opponent&&opponent.id,_sc.home|0,_sc.away|0):{};const _pt=pattoInPartita872(player,opponent&&opponent.id,context);
+        const _r=sottoCurva2583({gf:_sc.home|0,gs:_sc.away|0,casa:isMatchHome!==false,mw,derby:/^career|^cup/.test(String(context||"career"))&&!!drby,ctx:context||"career",gol:MATCH_GOL2238,finale:!!_isFinalKO||!!_isNeutralFinal,salvezza:!!_tr.salvezza,retro:!!_tr.retro,patto:_pt&&_pt.tipo});if(!_r||(_r.tipo==="scuse"&&maglia868Ref.current))return null;/* se dopo la sconfitta c'e' gia' lo scambio di maglia, le due scene non si sommano */
+        /* la regia delle scene (giro 2593), quando c'e': derby, salvezza e retrocessione sempre; le altre non prima di quattro settimane */
+        if(typeof puo2593==="function"){const _d=puo2593(player,"curva",{ogni:/^(derby|salvezza|retrocessione)$/.test(_r.perche)?0:4,dist:0});if(!_d.si)return null;}
+        return _r;}catch(_e){return null;}})();
+      if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_CUR2583=_cv2583?_cv2583.tipo+'|'+_cv2583.perche:null;/* [giro 2583] testimone, solo banco */
       const _w537=(r)=>{try{if(_CPM_TEST)window.__CPM_FESTA537={ramo:r,home:_sc.home|0,away:_sc.away|0,mw,late:!!(titleStakes&&titleStakes.late),ctx:context};}catch(_e){}};_w537("nessuna");
       if(titleStakes&&((_sc.home>_sc.away)||titleStakes.late)){_w537("titolo");setPhase("ceremony");return;}
       /* [7.42.0 Sprint 5 — chiude il follow-up 6.88 «coreografie 3D VERE post-partita»] BIG WIN senza titolo:
@@ -3267,14 +3271,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
              chiaro, facce da 31-41 px, stessi numeri che il tabellino ripete subito dopo): la partita entra nella cerimonia 3D
              LEGGERA che esisteva solo per finali e big match (burst, abbraccio dei compagni, festa sotto la curva, ~9,5 s,
              saltabile), con i numeri della gara in una fascia TV. Rosso __CPM_NO_FESTA3D47 = il riquadro di prima. */
-          if(_fest2583){_w537("festa");setCeremony({name:_fest2583.titolo,kind:"curva",light:true,festa:{..._fd47,titolo:_fest2583.titolo,riga:_fest2583.riga},curva:_fest2583});setPhase("ceremony");return;}
+          if(_fest2583){_w537("festa");if(typeof nota2593==="function")nota2593("curva",0);setCeremony({name:_fest2583.titolo,kind:"curva",light:true,festa:{..._fd47,titolo:_fest2583.titolo,riga:_fest2583.riga},curva:_fest2583});setPhase("ceremony");return;}
           _w537("festa");if(!(typeof window!=='undefined'&&window.__CPM_NO_FESTA3D47)){setCeremony({name:_fd47.titolo,kind:"bigwin",light:true,festa:_fd47});setPhase("ceremony");return;}
           setFesta942(_fd47);
           return;/* la card di fine gara arriva quando la festa si chiude */
         }
         /* [giro 2583 · PO-2810] la sconfitta fragorosa: la squadra va sotto la curva a scusarsi. Stessa durata e stesso «Salta» della festa */
         if(_cv2583&&_cv2583.tipo==="scuse"){
-          _w537("scuse");setCeremony({name:_cv2583.titolo,kind:"curva",light:true,curva:_cv2583,festa:{titolo:_cv2583.titolo,riga:_cv2583.riga,
+          _w537("scuse");if(typeof nota2593==="function")nota2593("curva",0);setCeremony({name:_cv2583.titolo,kind:"curva",light:true,curva:_cv2583,festa:{titolo:_cv2583.titolo,riga:_cv2583.riga,
             punteggio:(isMatchHome!==false?_sc.home:_sc.away)+" – "+(isMatchHome!==false?_sc.away:_sc.home),avversario:((_oppClubObj&&(_oppClubObj.n||_oppClubObj.a))||"l'avversario"),casa:isMatchHome!==false,voci:[]}});
           setPhase("ceremony");return;
         }

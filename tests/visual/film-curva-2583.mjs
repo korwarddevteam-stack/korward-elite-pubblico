@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 2583 PO-2810] SONDA, non giudica: la squadra sotto la curva vista dal giocatore, una foto per istante.
-   CPM_TIPO=festa|scuse · CPM_FISCHI=1 · CPM_CASA=0 in trasferta · CPM_TOD=day|dusk|night · CPM_T=1,3,4.2 istanti · CPM_OUT=cartella
+   CPM_TIPO=festa|scuse · CPM_FISCHI=1 · CPM_TOD=day|dusk|night · CPM_T=1,3,4.2 istanti · CPM_OUT=cartella
    CPM_CAM=x,y,z,lx,ly,lz camera libera (x e lx nel verso della curva, z dal centro della fila) · CPM_DSF · CPM_VP=384x758 · CPM_NO=interruttori */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -10,7 +10,6 @@ p.on('console', m => { if (m.type() === 'error' && /THREE|shader|WebGL/i.test(m.
 await p.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; window.__CPM_FOLLA129_ANIM = 1; window.__CPM_TOD = o.tod; for (const f of o.no) window[f] = 1; window.__CPM_STADIUM_TPL_FORCE = 'inglese'; window.__CPM_STADIUM_CAP_FORCE = 40000;
   window.__CPM_CROWD_OVERRIDE = { tier: 'big', fill: 0.92, awayFill: 0.8, intensity: 0.9, capacity: 40000, attendance: 37000, seed: 7, meteo23: '' }; }, { tod: E.CPM_TOD || 'night', no: (E.CPM_NO || '').split(',').filter(Boolean) });
 await openMatch(p, srv.address().port, { name: 'Curva2583' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1200);
-if (E.CPM_CASA === '0') await p.evaluate(() => { window.__CPM_CASA2583 = 0; });
 for (const tipo of (E.CPM_TIPO || 'festa,scuse').split(',')) {
   const T = (E.CPM_T || (tipo === 'festa' ? '1.2,2.3,3.3,4.2,4.8,5.9,6.4,8.7' : '1.5,3.2,4.8,5.8,8,9')).split(',').map(Number);
   await p.evaluate(([t, f]) => window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, festa: { titolo: t === 'festa' ? 'Il derby è vostro' : 'La squadra sotto la curva', riga: '…', punteggio: t === 'festa' ? '3-2' : '0-4', avversario: 'FC Prova', casa: true, voci: [] }, curva: { tipo: t, tifo: f ? 'fischi' : t === 'festa' ? 'festa' : 'applausi', perche: 'prova' } }), [tipo, E.CPM_FISCHI === '1']);
