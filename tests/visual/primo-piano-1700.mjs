@@ -3,6 +3,7 @@
 // Misura sulla camera DISEGNATA, da 1,4 s dopo l'inizio dell'esultanza: altezza apparente dell'eroe, scarto dal centro, quota camera, freccia.
 // Verde: mediana dell'altezza >= 0,30; eroe entro 0,6 del semiquadro nel 90% dei fotogrammi; camera sotto 1,9 u di mediana; freccia e targhette mai.
 // Rosso (__CPM_NO_G1700): altezza mediana sotto 0,25 in almeno 2 esultanze su 3.
+// [giro 2275] il giro 2253 distribuisce diversamente le scene dell'eroe: qui e' spento nei due bracci, cosi' il seme ritrova la stessa azione.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,7 +13,7 @@ const med = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[b
 const film = (c, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pp1700-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: c[2], CPM_HL: 1, CPM_ESITO: 'success',
-    CPM_TOD: 'night', CPM_OGNI: 100000, CPM_CEL: c[0], CPM_HEAT: c[1], CPM_ARRAY: '__CPM_G1700W', CPM_FLAGS: rosso ? '__CPM_NO_G1700' : '' } });
+    CPM_TOD: 'night', CPM_OGNI: 100000, CPM_CEL: c[0], CPM_HEAT: c[1], CPM_ARRAY: '__CPM_G1700W', CPM_FLAGS: '__CPM_NO_G2253' + (rosso ? ',__CPM_NO_G1700' : '') } });
   p.on('exit', () => { let W = []; try { W = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const f = W.filter(q => q.t >= 1.4 && q.z);
     ok({ c: c[0], n: f.length, h: med(f.map(q => q.h)), cen: f.length ? f.filter(q => Math.abs(q.x) <= 0.6).length / f.length : 0, cy: med(f.map(q => q.cy)), segni: f.filter(q => q.fr || q.tg).length }); });
