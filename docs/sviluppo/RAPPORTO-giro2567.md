@@ -42,7 +42,9 @@ presidente-club-2620, scalata-2564, carriera-2413, spogliatoio-2415, ufficio-241
 tripath-chokepoint, serata-261, volti-1029, griglia-mobile, design-system, test:logic, testi-1665, attesa-2055, mappa-unica.
 Rosso NON nostro: presentazione-225 (resa degli spalti 0,337 contro 0,195 della partita): su main 713 senza queste modifiche dà 0,336 contro 0,195.
 Prova da giocatore: una stagione intera dal salvataggio medio e una dal grande, gare simulate: zero errori, nessuna finestra sopra un'altra.
-Dopo l'unione di main 714: rifatti crescita-2567 (A, C), test:logic, mappa-unica, design-system.
+Dopo l'unione di main 714: rifatti crescita-2567 (A, B, C), presidente-2588, home-2544, test:logic, mappa-unica, design-system.
+presidente-2588 riparato: la prova F contava le tele dopo la pulizia della memoria, quando il discorso nello spogliatoio poteva essere già finito da solo; ora le conta appena la scena è pronta.
+Con altre due prove pesanti insieme può ancora scadere sul tocco del riquadro (visto una volta): va girato con al massimo un'altra prova accanto.
 Non girati: gate completo delle scene, partita-vera (motore di partita non toccato), treno grande.
 La festa rispetta le 5 settimane dall'ultima visita del presidente (campo `dopo` di stato2588, giro 2592).
 Nelle foto della firma i visi chiarissimi sono il lampo dei fotografi (0,25 s), non la luce della stanza.

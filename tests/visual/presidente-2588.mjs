@@ -133,11 +133,12 @@ async function memoria(page, ctx) {
     const r = await riq(page); if (!r || r.tipo !== tipo) { falli.push(nome + ': riquadro assente'); continue; }
     const spo = nome.includes('spogliatoio'), G = spo ? '__CPM_G854' : '__CPM_G2588'; await clicca(page, 'pres2588-vai');
     if (!await page.waitForFunction(k => window[k] && window[k].pronta, G, { timeout: 150000 }).then(() => 1).catch(() => 0)) { falli.push(nome + ': scena non pronta'); break; }
-    const a = await stato(), luogo = await page.evaluate(() => (window.__CPM_G2588 || {}).luogo || 'spogliatoio');
+    /* [giro 2568] le tele si contano appena la scena e' pronta: a macchina carica la pulizia della memoria dura piu' del discorso, che nel frattempo finisce da solo */
+    const viva = await page.evaluate(() => document.querySelectorAll('canvas').length), a = await stato(), luogo = await page.evaluate(() => (window.__CPM_G2588 || {}).luogo || 'spogliatoio');
     await page.getByText('Salta', { exact: false }).first().click({ timeout: 20000 }).catch(() => {}); if (!await page.waitForFunction(() => window.__CPM_FINE2588, null, { timeout: 60000 }).then(() => 1).catch(() => 0)) falli.push(nome + ': non si chiude');
     await page.evaluate(() => { delete window.__CPM_G854_DBG; });/* il testimone di prova dello spogliatoio 854 tiene la scena per i suoi guardiani: e' del banco, non del gioco */
     const c = await stato(); (T[nome] = T[nome] || []).push(c); console.log(`  F giro ${g} ${nome} (${luogo}) aperta ${JSON.stringify(a)} chiusa ${JSON.stringify(c)}`);
-    if (!(a.scene > 0 && a.gl > base.gl && a.tele > base.tele)) falli.push(nome + ': scena aperta non misurata');
+    if (!(a.scene > 0 && viva > base.tele && (a.tele <= base.tele || a.gl > base.gl))) falli.push(nome + ': scena aperta non misurata');
     if (c.tele !== base.tele || c.gl > base.gl || c.scene > 2/* al massimo l'ultima chiusa per ciascuno dei due componenti (React ne tiene la chiusura), mai una in piu' a ogni giro */) falli.push(`${nome}: a scena chiusa tele ${c.tele} contesti ${c.gl} scene ${c.scene}`);
     if (g === 2 && T.grazie && c.ogg > T.grazie[0].ogg * 1.02 + 5) falli.push(`${nome}: oggetti ${T.grazie[0].ogg} (fine del primo giro) → ${c.ogg}`);
   }
