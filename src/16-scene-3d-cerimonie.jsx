@@ -4627,7 +4627,7 @@ function resa240(scena,tod,fase){try{const t=(typeof _CPM_TEST!=='undefined'&&_C
    alto) e uscivano molto piu' chiare del viso (fino a +24 di luminosita'): fuori dal viso si applica un fattore per scena e ruolo, MISURATO col guardiano
    viso-braccia-1879 (rapporto viso/avambraccio in lineare, dalla camera vera). Rosso __CPM_NO_G1879. */
 const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},infermeria:{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]},'autografi-883':{eroe:[0.50,0.46,0.48]},
-  festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:[0.57,0.40,0.32]},'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
+  festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:(typeof window!=='undefined'&&window.__CPM_NO_G2344)?[0.57,0.40,0.32]:[0.75,0.60,0.54]}/* [giro 2344 · PO-2571] di giorno mani e avambracci uscivano arancioni accanto al viso (mano/viso 17 di mediana, avambraccio 9): rimisurati, 5 e 3 */,'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
 const _cr1879=new Map();
 function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
   const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
@@ -6777,7 +6777,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     const OUT=female?[0x2a1420,0x1a2236,0x141821][Math.floor(R(2)*3)]:[0x14161c,0x181d2c][Math.floor(R(2)*2)];/* tailleur bordeaux/navy/nero · smoking nero/blu notte */
     const pSkin=(typeof SKIN_TONES!=='undefined'&&SKIN_TONES[Math.floor(R(3)*SKIN_TONES.length)])||'#d9a77f';
     const pHair=female?['#171008','#3a2410','#6b4a1e','#8a6530'][Math.floor(R(4)*4)]:['#171008','#3a2410','#4d5157'][Math.floor(R(4)*3)];
-    const pH=female?1.66+R(5)*0.08:1.74+R(5)*0.08;
+    const pH=female?1.66+R(5)*0.08:1.74+R(5)*0.06;/* corpo e scarpe veri superano la misura chiesta del 7%: con 0,08 arrivava a 1,95 m */
     const warmTheme=R(6)<0.7;/* oro caldo vs platino freddo */
     const camVX=(R(7)-0.5)*0.5;
     const _cue=(c)=>{try{if(typeof cpmEmit==="function")cpmEmit("GalaCue",{cue:c});}catch(_e){}};/* predisposizione audio layer */
