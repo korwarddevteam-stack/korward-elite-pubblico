@@ -24815,7 +24815,7 @@ function ThreeMatchView(props){
      striscia estranea. Neve e notte invariate. */
   const _pr1671=_g1671()&&!(typeof window!=='undefined'&&window.__CPM_NO_ERBA70)?prato1671(club,(wfx||"")+" "+_wStr,isBigGame):null;
   const _lin1671=(c,k)=>new THREE.Color(c[0],c[1],c[2]).convertSRGBToLinear().multiplyScalar(k*(tod==="day"?1:1));
-  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?(_pr1671?_lin1671(_pr1671.sc,0.8).getHex():_gA.clone().multiplyScalar(0.86).getHex()):0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
+  const _grdTone99=(wfx==="snow")?0xdde3ea:(tod==="day"?(!(typeof window!=="undefined"&&window.__CPM_NO_G2294)?0x3f434a/* [giro 2294 PO-2521] cemento anche di giorno: era un verde quasi nero dietro panchine e tunnel */:_pr1671?_lin1671(_pr1671.sc,0.8).getHex():_gA.clone().multiplyScalar(0.86).getHex()):0x252831);/* [7.186.0 collaudo PO «c'è una striscia verde più chiara»] il piazzale diurno era VERDE-grigio (0x55604f) → accanto al prato leggeva come una seconda erba di tonalità diversa; ora è cemento scuro, coerente col bordo campo (e con la notte) */
     const _ground99=new THREE.Mesh(new THREE.PlaneGeometry(280,200),new THREE.MeshLambertMaterial({color:_grdTone99}));
     _ground99.rotation.x=-Math.PI/2;_ground99.position.y=-0.06;_ground99.receiveShadow=true;scene.add(_ground99);
     // [7.139.0 collaudo PO «il prato deve terminare ai cartelloni pubblicitari»] il prato era 68 di larghezza (z±34) mentre
