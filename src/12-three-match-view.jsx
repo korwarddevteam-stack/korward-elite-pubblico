@@ -17375,18 +17375,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              dove sono, girati verso di lui, e applaudono o alzano il braccio. La scelta dei quattro si fa UNA volta per esultanza
              (al primo fotogramma attivo, chiave del piano). MISURATO prima (giro 577): nessun compagno arrivava entro 3,4 u. */
           const _coro637=!!(_act&&_pl&&_pl.coro&&!(typeof window!=='undefined'&&window.__CPM_NO_G637));
-          if(_coro637&&(!sr.current._coro637||sr.current._coro637.k!==_pl.key)){const _L=[];
+          /* [giro 2373 · PO-2600, scelta di Antonio 25/12 08:51 «Sì, 1-3 compagni»] nei gol normali (niente coro) i 1-3 compagni piu' vicini
+             (piano n2373, entro 14 u: piu' lontano non arrivano nei 2,2-2,8 s) corrono ad abbracciarlo coi posti e le regole del coro; gli altri
+             restano come prima, la regia non cambia (nessuna dichiarazione 651) e la durata nemmeno. Rosso __CPM_NO_G2373. */
+          const _mini2373=!!(_act&&_pl&&!_pl.coro&&(_pl.n2373|0)>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2373));
+          if((_coro637||_mini2373)&&(!sr.current._coro637||sr.current._coro637.k!==_pl.key)){const _L=[];
             sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
-              const _d=Math.hypot(hero.position.x-pp.mesh.position.x,hero.position.z-pp.mesh.position.z);if(_d<=40)_L.push([_d,pp.mesh]);});
-            _L.sort((a,b)=>a[0]-b[0]);sr.current._coro637={k:_pl.key,run:_L.slice(0,4).map(x=>x[1])};sr.current._arr637={k:_pl.key,n:0};
+              const _d=Math.hypot(hero.position.x-pp.mesh.position.x,hero.position.z-pp.mesh.position.z);if(_d<=(_coro637?40:14))_L.push([_d,pp.mesh]);});
+            _L.sort((a,b)=>a[0]-b[0]);sr.current._coro637={k:_pl.key,run:_L.slice(0,_coro637?4:Math.min(3,_pl.n2373|0)).map(x=>x[1])};sr.current._arr637={k:_pl.key,n:0};
             if(_g2112a()){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_lib=_POSTI2112.map(x=>_a0+x);/* [hl-credibili] i posti dell'abbraccio, assegnati una volta: al piu' vicino quello piu' vicino alla sua direzione d'arrivo */
               sr.current._coro637.run.forEach(m=>{m._w2112=0;const _am=Math.atan2(m.position.x-hero.position.x,m.position.z-hero.position.z);let _bi=0,_bd=9;_lib.forEach((a,i)=>{if(a==null)return;const _dd=Math.abs(((a-_am+Math.PI*3)%(Math.PI*2))-Math.PI);if(_dd<_bd){_bd=_dd;_bi=i;}});m._slot2112=_lib[_bi];m._slotI2112=_bi;_lib[_bi]=null;});}}
-          if(_coro637&&sr.current._arr637)sr.current._arr637.n=0;
-          if(_act&&_pl&&_pl.heat>=1){
+          if((_coro637||_mini2373)&&sr.current._arr637)sr.current._arr637.n=0;
+          if(_act&&_pl&&(_pl.heat>=1||_mini2373)){
             sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];
               if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
               const _dx=hero.position.x-pp.mesh.position.x,_dz=hero.position.z-pp.mesh.position.z,_d=Math.hypot(_dx,_dz);
-              const _cr637=_coro637?(sr.current._coro637.run.indexOf(pp.mesh)>=0?1:2):0;/* 1 = corre ad abbracciarlo · 2 = applaude da dov'e' */
+              const _cr637=_coro637?(sr.current._coro637.run.indexOf(pp.mesh)>=0?1:2):((_mini2373&&sr.current._coro637&&sr.current._coro637.k===_pl.key&&sr.current._coro637.run.indexOf(pp.mesh)>=0)?1:0);
+              if(_mini2373&&!_cr637&&!(_pl.heat>=1))return;/* [giro 2373] gol a intensita' 0: si muove solo chi viene ad abbracciarlo *//* 1 = corre ad abbracciarlo · 2 = applaude da dov'e' */
               if(_d>(_cr637?40:26))return;/* troppo lontano: non arriverebbe mai — resta dov'e' */
               if(_cr637===1&&_d<3.4&&sr.current._arr637)sr.current._arr637.n++;
               /* [giro 577 PO-757] I COMPAGNI PARTECIPANO. MISURATO (sonda del giro, tre gol forzati): nessun compagno arrivava accanto al
@@ -17413,10 +17418,37 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                      Finche' sta dal lato della camera e a meno di 3,2 u dalla sua retta, corre verso un punto 3,4 u di lato (dal lato dove gia' sta)
                      e 3 u piu' vicino all'eroe (mai oltre un passo dietro di lui): entra di fianco, fuori dal quadro, e solo accanto all'eroe va al suo posto. Rosso __CPM_NO_G1506. */
                   else if(!(typeof window!=='undefined'&&window.__CPM_NO_G1506)){let A=pp.mesh._a15;if(!A||A.k!==_pl.key)A=pp.mesh._a15={k:_pl.key,vx:_vx,vz:_vz,sd:Math.abs(_lt)>0.3?Math.sign(_lt):_sl};/* asse e lato fissati al primo fotogramma: la camera dell'abbraccio scivola via da chi ha davanti, e un bersaglio che girasse con lei la inseguirebbe */
-                    const _aa=_rx*A.vx+_rz*A.vz,_la=_rx*A.vz-_rz*A.vx;if(_aa>0&&Math.abs(_la)<3.2&&_d>0.9){const _aw=Math.max(-0.25,_aa-3);/* la punta del giro sta un passo DIETRO il piano dell'eroe: da li' al posto non si attraversa la linea della camera */_tx=hero.position.x+A.vx*_aw+A.vz*A.sd*3.4;_tz=hero.position.z+A.vz*_aw-A.vx*A.sd*3.4;}}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */}
+                    const _aa=_rx*A.vx+_rz*A.vz,_la=_rx*A.vz-_rz*A.vx;if(_aa>0&&Math.abs(_la)<3.2&&_d>((typeof window!=='undefined'&&(window.__CPM_NO_G2125))?0.9:2.6)){/* [giro 2125] sotto 2,6 u il giro largo non vale: lo rimandava a 3,4 u di lato e il posto lo richiamava, avanti e indietro a 2 u dal marcatore */const _aw=Math.max(-0.25,_aa-3);/* la punta del giro sta un passo DIETRO il piano dell'eroe: da li' al posto non si attraversa la linea della camera */_tx=hero.position.x+A.vx*_aw+A.vz*A.sd*3.4;_tz=hero.position.z+A.vz*_aw-A.vx*A.sd*3.4;}}}/* chi arriva dal lato della camera gira attorno, non passa davanti all'eroe */
+                /* [giro 2125 · PO-2355, rosso __CPM_NO_G2125] L'ULTIMO METRO NON PASSA DAVANTI ALL'EROE. Misurato (seme 1 scena 1, gol all'intensita' 3,
+                   384x758): il compagno arriva a 0,5 u dall'eroe a -55 gradi dalla camera ma il suo posto (assegnato quando l'eroe correva ancora)
+                   sta a +100: da li' all'ultimo metro va dritto, la spinta a 0,44 u lo fa girare attorno all'eroe e gli passa DAVANTI (da -53 a +96
+                   gradi in 0,5 s, a schermo sopra il corpo dell'eroe). Ora sotto i 2,5 u, se il posto sta dall'altra parte della linea della camera,
+                   lo scambia col compagno del suo lato piu' lontano dall'eroe (non ancora arrivato); se non c'e', gira dietro l'eroe.
+                   Nella stessa misura (4 corse, rosso) il coro non abbracciava MAI dentro i 7 s: a 2 u dal marcatore il giro largo del 1506 lo rimandava a
+                   3,4 u di lato e il posto lo richiamava (avanti e indietro). Ora il giro largo vale oltre 2,6 u: due compagni abbracciano a 2,6 e 4,6 s.
+                   (Provato e tolto: l'ultimo tratto al passo da 3,2 u invece di 1,6 rompeva esultanze-637 sulla corsa sotto la curva.) */
+                if(_d<2.5&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2125))){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z);
+                  const _relOf=m=>((Math.atan2(m.position.x-hero.position.x,m.position.z-hero.position.z)-_a0+Math.PI*3)%(Math.PI*2))-Math.PI;
+                  const _rel=_relOf(pp.mesh);let _ps=_POSTI2112[pp.mesh._slotI2112|0];
+                  if(Math.sign(_rel)!==Math.sign(_ps)&&Math.abs(_rel)<2.62){/* prima scambia il posto con un compagno del suo lato che non e' ancora arrivato */
+                    const _R=sr.current._coro637.run;let _b=null,_bd=-1;_R.forEach(m=>{if(!m||m===pp.mesh||m._slotI2112==null)return;const _pm=_POSTI2112[m._slotI2112];if(Math.sign(_pm)!==Math.sign(_rel))return;
+                      const _dm=Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z);if(_dm>_d&&_dm>_bd){_bd=_dm;_b=m;}});
+                    if(_b&&pp.mesh._sw2125!==_pl.key&&_b._sw2125!==_pl.key){pp.mesh._sw2125=_pl.key;_b._sw2125=_pl.key;/* uno scambio solo a testa per esultanza */const _si=_b._slotI2112;_b._slotI2112=pp.mesh._slotI2112;_b._slot2112=_POSTI2112[_b._slotI2112];pp.mesh._slotI2112=_si;pp.mesh._slot2112=_POSTI2112[_si];_ps=_POSTI2112[_si];
+                      const _sa=_a0+_ps;_tx=hero.position.x+0.48*Math.sin(_sa);_tz=hero.position.z+0.48*Math.cos(_sa);
+                      if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2125=window.__CPM_G2125||{n:0,sc:0});W.sc++;}catch(_e){}}}
+                    else{const _sb=_a0+Math.sign(_rel||1)*3.05;_tx=hero.position.x+1.0*Math.sin(_sb);_tz=hero.position.z+1.0*Math.cos(_sb);/* nessuno da scambiare: gira dietro */
+                      if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2125=window.__CPM_G2125||{n:0,sc:0});W.n++;}catch(_e){}}}}}}
+              /* [giro 2373] nel gol normale l'esultanza dura 2,2-2,8 s e la regia stringe sull'eroe girandogli attorno (misurato seme 1 scena 1: camera da 23
+                 a 32 e poi a 4,5 u, asse che ruota di oltre 90 gradi): posti e giro largo del coro, fissati sulla camera, facevano girare i compagni
+                 attorno all'eroe o li lasciavano fermi davanti a lui. Qui il compagno va dritto accanto all'eroe dal SUO lato (lato fissato al primo
+                 fotogramma), mai a meno di 100 gradi dalla direzione in cui l'eroe guarda (il primo piano del gol normale lo riprende di fronte: misurato coi posti
+                 sulla camera della regia, un compagno arrivava davanti a lui a schermo), il secondo dello stesso lato 32 gradi piu' dietro, a 0,55 u. */
+              if(_h2112&&_mini2373){const _m=pp.mesh,_a0=(()=>{try{const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_r=_hA&&(_hA.visualRoot||_hA.root);if(_r&&!(window.__CPM_NO_G2374B)){const _V=sr.current._v2374||(sr.current._v2374=[new THREE.Vector3(),new THREE.Quaternion()]);const _q=_V[0].set(0,0,1).applyQuaternion(_r.getWorldQuaternion(_V[1]));if(Math.hypot(_q.x,_q.z)>0.2)return Math.atan2(_q.x,_q.z);}}catch(_e){}return hero.rotation.y||0;})(),/* [giro 2374] la direzione in cui il CORPO guarda (il corpo GLB non eredita la rotazione della mesh logica) */_am=Math.atan2(_m.position.x-hero.position.x,_m.position.z-hero.position.z);
+                let _rl=((_am-_a0+Math.PI*3)%(Math.PI*2))-Math.PI;if(!_m._sd2373||_m._sd2373.k!==_pl.key){const _R=sr.current._coro637.run,_s0=Math.sign(_rl)||1;let _o=0;_R.forEach(o=>{if(o&&o!==_m&&o._sd2373&&o._sd2373.k===_pl.key&&o._sd2373.s===_s0)_o++;});_m._sd2373={k:_pl.key,s:_s0,o:_o};}
+                const _S=_m._sd2373,_min=Math.min(2.6,1.75+0.55*_S.o);if(Math.sign(_rl)!==_S.s||Math.abs(_rl)<_min)_rl=_S.s*_min;const _sa=_a0+_rl;_tx=hero.position.x+0.55*Math.sin(_sa);_tz=hero.position.z+0.55*Math.cos(_sa);}
               const _q15=pp.mesh.position.x,_q15z=pp.mesh.position.z;
               pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_h2112?hero.position.x:_tx,_h2112?hero.position.z:_tz);
-              if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,2.4*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
+              if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,(_mini2373?3.6:2.4)*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
                 /* [esultanza su dispositivi lenti, testimone W15 solo collaudo] per ogni compagno del coro, a ogni fotogramma: tempo, posto, distanza
                    dall'eroe, posizione e bersaglio nel riferimento della camera (avanti/lato), spostamento di questo fotogramma e spostamento avvenuto
                    FUORI da qui dal fotogramma prima (un altro scrittore), velocita' del modello a inerzia */
