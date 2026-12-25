@@ -4455,8 +4455,8 @@ function ThreeMatchView(props){
     /* [giro 2148 · PO-2375, mandato «naturalezza dei corpi in tutte le scene»] LA PANCHINA E' ALTA COME I SEDUTI. La seduta stava a 0,77: per i corpi veri e' l'altezza
        del ginocchio di un gigante. Il bacino finiva 12 cm DENTRO la panca, le cosce la attraversavano e le suole restavano 8-11 cm sopra il pavimento. Seduta a 0,40
        (45 cm veri), con un sostegno sotto (era una mensola a mezz'aria), e ognuno appoggia le suole a terra. Solo coi corpi CGTrader. Rosso __CPM_NO_G2148. */
-    let _sed2148=0.77;const _sedi2148=[];
-    const _abbassa2148=()=>{if(_sed2148===0.77)return;for(const m of _sedi2148){if(m.userData.g2148)continue;m.userData.g2148=1;m.scale.y=0.5;m.position.y=_sed2148-0.045;const pie=new THREE.Mesh(new THREE.BoxGeometry(11.1,0.62,0.16),m.material);pie.position.set(0,-0.4,-0.08);m.add(pie);m.updateMatrixWorld(true);}};
+    let _sed2148=0.77;const _sedi2148=[],_pan2339=[];
+    const _abbassa2148=()=>{if(_sed2148===0.77)return;for(const q of _pan2339)if(q[3]!==_sed2148){q[3]=_sed2148;panchina2107(...q);}/* [giro 2339] i sedili nuovi seguono la quota dei seduti */for(const m of _sedi2148){if(m.userData.g2148)continue;m.userData.g2148=1;m.scale.y=0.5;m.position.y=_sed2148-0.045;const pie=new THREE.Mesh(new THREE.BoxGeometry(11.1,0.62,0.16),m.material);pie.position.set(0,-0.4,-0.08);m.add(pie);m.updateMatrixWorld(true);}};
     let benchGlbAvatars=null; // [7.904.0] panchina CH38 alleggerita: {root,mx,idle,proc,isCoach,home,legL,legR,armL,armR} — array SEPARATO da glbAvatars (niente locomozione/gesti/gk: sono comparse ferme), popolato SOLO dopo che il corpo principale ha agganciato
     let assistantRefGlbAvatars=null; // corpi Hyper degli assistenti: restano figli dei loro marker, che continuano a seguire il gioco.
     // [7.904.0] rotazione DELTA in spazio MONDO composta DOPO il bind — usata sia per costruire la posa
@@ -6832,7 +6832,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const benchFigs=[];
     const _mkBench=(bx,kitCol)=>{
       const dZ=-38.5;// tribuna (nord, z negativo)
-      if(_g2107())panchina2107(scene,bx,kitCol);else{/* [giro 2107] la struttura vera sta in src/11; sotto, le scatole di prima per il rosso */
+      if(_g2107()){const q=[scene,bx,kitCol,_sed2148];q.push(panchina2107(...q));_pan2339.push(q);}else{/* [giro 2107] la struttura vera sta in src/11; sotto, le scatole di prima per il rosso */
       // Pavimento dugout (leggermente sotto livello campo)
       const flM=new THREE.MeshLambertMaterial({color:0x1e1e28});
       const dFloor=new THREE.Mesh(new THREE.BoxGeometry(13,0.28,2.6),flM);dFloor.position.set(bx,-0.14,dZ);scene.add(dFloor);
