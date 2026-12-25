@@ -697,6 +697,46 @@ function propostePrestitoAg2383(p,max){
     .sort((a,b)=>b.ord-a.ord||a.club.n.localeCompare(b.club.n)).slice(0,40)
     .map(x=>({...x,v:valutaPrestitoAg2383(p,x.club.id)})).filter(x=>x.v.esito==="si").slice(0,max||3)
     .map(x=>({club:x.club,lg:x.lg,esito:"si",testo:x.v.testo,quota:x.v.quota}));}
+/* [giro 2384 · PO-2611] «VOGLIO RESTARE QUI A VITA». Il contratto simbolo esisteva solo come momento raro proposto dal presidente
+   (cm_bandiera_rinnovo_simbolo), e il rinnovo chiesto da te si apre solo nell'ultimo anno. Ora puoi chiederlo tu al procuratore, con la
+   regola approvata per PO-433: dai 28 anni o dalla quinta stagione nel club (e almeno due stagioni li': «a vita» non si dice appena
+   arrivati), durata 1-3 anni in piu' (durata438: 2 dai 32, 1 dai 34). La cifra e' quella del rinnovo di sempre (propostaRinnovo2384,
+   una formula sola, usata anche dalla trattativa), senza rilanci; il club dice di no con le stesse regole del rinnovo. Bonus di
+   popolarita' solo la prima volta in quel club; la fiducia del mister no, la decidono i risultati (giro 2099). `vita2384` {id,s}: campo opzionale. Rosso window.__CPM_NO_G2384: niente tasto. */
+function _no2384(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2384;}catch(_e){return false;}}
+function propostaRinnovo2384(p){
+  const role=(typeof calcSquadRole==="function")?calcSquadRole(p):null,trust=p.coachTrust||60;
+  const sog=sogliaRifiuto1008(p);/* [giro 1008] coi rapporti molto tesi col presidente il club non tratta gia' sotto 48 */
+  const tiepida=role==="riserva"&&trust<52;
+  if(trust<sog||tiepida)return{rifiuta:true,pres1008:trust>=40&&sog>40&&!tiepida,baseWage:(p.contract&&p.contract.wage)||0};
+  const g=golRinnovo159(p);/* [giro 159 D9] media stagione scorsa + in corso */
+  const raw=Math.round(((p.contract&&p.contract.wage)||577)*(g>12?1.18:g>6?1.08:0.97));
+  const stima=_ovrToWageWeekly133(p.ovr||65,(p.club&&p.club.p)||60),cap=stima*1.25;
+  const min1518=(typeof window!=='undefined'&&window.__CPM_NO_G1518R)?0:Math.round(stima*0.60);/* [giro 1518, scelta Antonio 23/12 «Almeno il 60% della stima»] chi resta nel club rinnova almeno al 60% della stima del procuratore (prima: +3/18% sull'ingaggio, a fine carriera l'8-13% della stima). Tetto (125% della stima) invariato. Rosso __CPM_NO_G1518R */
+  return{rifiuta:false,baseWage:Math.round(clamp(Math.max(raw,min1518),500,cap)*stipendio1008(p))};}/* [giro 1008] ±8% dal rapporto col presidente, dichiarato nel riquadro */
+function stagioniClub2384(p){const cid=p&&p.club&&(p.club.id||p.club.n);return(((p&&p.fanLegend)||[]).find(f=>f&&f.clubId===cid)||{}).seasons||0;}
+function vitaAperta2384(p){
+  if(_no2384()||_noCuore()||!p||!p.club||(p.proStatus||"u18")!=="pro"||!p.hasAgent||p.loan||p.retired||p.contractExpired)return false;
+  const n=stagioniClub2384(p);return n>=5||((+p.age||0)>=28&&n>=2);}
+function valutaVita2384(p){
+  const out={esito:"no",testo:""},S=(p&&p.season)||1,club=(p&&p.club)||{};if(!vitaAperta2384(p))return out;
+  if(p.retireAnnounced===S){out.testo="Hai già annunciato il ritiro: chiudi qui, da uno di loro. Non serve un'altra firma.";return out;}
+  try{if(typeof statoPausa913==="function"&&statoPausa913(p)==="ferma"){out.testo="Quest'anno hai scelto di fermarti: se ne riparla alla prossima stagione.";return out;}}catch(_e){}
+  if((p.renewalSeason||0)===S){out.testo="Il contratto l'hai firmato in questa stagione. Lasciamolo respirare, ne riparliamo l'anno prossimo.";return out;}
+  const d=(p.contract&&+p.contract.duration)||1;
+  if(d>2){out.testo=`Hai ancora ${d} stagioni di contratto: il club non ha fretta. Quando ne restano due, vado io dal presidente.`;return out;}
+  const r=propostaRinnovo2384(p);
+  if(r.rifiuta){out.testo=r.pres1008?"Il presidente oggi non vuole sentirne parlare: con lui i rapporti sono pessimi. Prima ricuci, poi firmi.":"Il club oggi non è convinto: la fiducia del mister è troppo bassa. Riconquista il posto e torno a bussare.";return out;}
+  out.esito="si";out.anni=durata438(p,3);out.wage=r.baseWage;out.netto=nettoFirma155(p,r.baseWage);out.totale=Math.max(1,d)+out.anni;out.prima=!(p.vita2384&&p.vita2384.id===club.id);
+  out.testo=`Era ora che me lo chiedessi. Il presidente ci sta: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo. Loro hanno la tua parola, tu hai la loro.`;
+  return out;}
+/* i campi oltre al contratto (quello lo scrive la firma del rinnovo di sempre) */
+function firmaVita2384(p){
+  const id=(p.club&&p.club.id)||null,n=(p.club&&p.club.n)||"il club",prima=!(p.vita2384&&p.vita2384.id===id),S=p.season||1,W=p.week||1;
+  const out={vita2384:{id,s:S},...((typeof window!=="undefined"&&window.__CPM_NO_G769)?{}:{dich769:{v:"restare",a:absW154(p),f:"vita"}})};
+  if(prima){out.popularity=clamp((p.popularity||20)+popGain(p,8),0,100);
+    out.worldMemory=[...(p.worldMemory||[]),{type:"career_moment",label:`Chiedesti tu di restare ${artClub1426(n,"in")} a vita.`,season:S,week:W}].slice(-WORLD_MEM_CAP);}
+  return out;}
 /* il contatto: l'offerta vera, dal generatore di sempre, sul club della pista (null se oggi non si puo') */
 function contattoClubAgente(p,clubId){
   if(_noCuore())return null;const _pr2383=!!(p&&p.pistaAgente&&p.pistaAgente.tipo==="prestito")&&!_no2383();
@@ -744,7 +784,8 @@ function cuoreRisposta2278(p,{r,cuore,pista}={}){
 if(typeof window!=='undefined'){window.cuoreAgente2278=cuoreAgente2278;window.cuoreRisposta2278=cuoreRisposta2278;window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
   window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
   window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;
-  window.valutaPrestitoAg2383=valutaPrestitoAg2383;window.propostePrestitoAg2383=propostePrestitoAg2383;window.quotaTitolare2383=quotaTitolare2383;}
+  window.valutaPrestitoAg2383=valutaPrestitoAg2383;window.propostePrestitoAg2383=propostePrestitoAg2383;window.quotaTitolare2383=quotaTitolare2383;
+  window.valutaVita2384=valutaVita2384;window.vitaAperta2384=vitaAperta2384;window.propostaRinnovo2384=propostaRinnovo2384;}
 
 /* [7.378.0 Procuratore R5 §6 «il procuratore NON deve aspettare che il giocatore lo interroghi» +
    §8 «ponte narrativo verso il mercato, con progressione»] L'INIZIATIVA.

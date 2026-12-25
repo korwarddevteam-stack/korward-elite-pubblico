@@ -8157,18 +8157,12 @@ const getThisWeekMatchday=()=>{
     // [5.82.0 BIL-8] il rinnovo NON è più un diritto: con fiducia bassa (o ruolo marginale + fiducia tiepida)
     //   il club RIFIUTA di trattare → lo svincolo è un rischio reale: il tasto GIOCA resta bloccato finché
     //   non firmi altrove (il flusso «trova squadra» / offerte esiste già). Prima il club non rifiutava MAI.
-    const _role82=(typeof calcSquadRole==="function")?calcSquadRole(player):null;
-    const _sog1008=sogliaRifiuto1008(player);/* [giro 1008] coi rapporti molto tesi col presidente il club non tratta gia' sotto 48 */
-    if((player.coachTrust||60)<_sog1008||(_role82==="riserva"&&(player.coachTrust||60)<52)){
-      setNegoModal({step:"refused",pres1008:(player.coachTrust||60)>=40&&_sog1008>40&&!(_role82==="riserva"&&(player.coachTrust||60)<52),baseWage:player.contract?.wage||0,baseDuration:0,playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
+    const _r2384=propostaRinnovo2384(player);/* [giro 2384] rifiuto e cifra del rinnovo: una formula sola (src/06), anche per «Voglio restare qui a vita» */
+    if(_r2384.rifiuta){
+      setNegoModal({step:"refused",pres1008:_r2384.pres1008,baseWage:_r2384.baseWage,baseDuration:0,playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
       return;
     }
-    const _gR159=golRinnovo159(player);/* [giro 159 D9] media stagione scorsa + in corso */
-    const growthMult=_gR159>12?1.18:_gR159>6?1.08:0.97;
-    const rawWage=Math.round((player.contract?.wage||577)*growthMult);
-    const ovrCap=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25; // Sprint 133
-    const _min1518=(typeof window!=='undefined'&&window.__CPM_NO_G1518R)?0:Math.round(_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*0.60);/* [giro 1518, scelta Antonio 23/12 «Almeno il 60% della stima»] chi resta nel club rinnova almeno al 60% della stima del procuratore (prima: +3/18% sull'ingaggio, a fine carriera l'8-13% della stima). Tetto (125% della stima) invariato. Rosso __CPM_NO_G1518R */
-    const baseWage=Math.round(clamp(Math.max(rawWage,_min1518),500,ovrCap)*stipendio1008(player));/* [giro 1008] ±8% dal rapporto col presidente, dichiarato nel riquadro */
+    const baseWage=_r2384.baseWage;
     const baseDur=durata438(player,1+(Math.abs(hashStr((player.name||"x")+"|nego|"+(player.season||1)))%3));/* [PO-438] */// [5.95.0 QW audit EC-2] durata deterministica per stagione: niente reroll annulla/riapri
     setNegoModal({baseWage,baseDuration:baseDur,step:"choose",playerAsk:null,clubFinalWage:null,clubFinalDuration:null});
   };
@@ -15254,6 +15248,18 @@ const getThisWeekMatchday=()=>{
                       {_sceltaCuore2278(_x.sel,function(v){setChiedi({..._x,sel:v});})}</>);
                     _piede=(<><Btn data-cpm="cuore-conferma" v="primary" size="lg" fw disabled={!_x.sel} onClick={function(){if(!_x.sel)return;setPlayer(function(p){return{...p,cuoreClub:_x.sel};});setChiedi({tipo:"cuore",passo:"esito",id:_x.sel});}}>È questa</Btn>
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Lascia stare</Btn></>);
+                  }else if(_x&&_x.tipo==="vita"){
+                    /* [giro 2384 · PO-2611] «Voglio restare qui a vita»: la cifra del rinnovo di sempre, senza rilanci */
+                    var _vV=valutaVita2384(player);
+                    _corpo=(<>{_riga(<span data-cpm="agente-esito" data-esito={_vV.esito}>«{_vV.testo}»</span>)}
+                      {_vV.esito==="si"&&<div data-cpm="vita-termini" style={{marginTop:SP.md,padding:SP.md+"px "+SP.lg+"px",borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,fontSize:FS.body,color:TH.text,lineHeight:1.7}}>
+                        <div style={{fontWeight:FW.bold}}>{(player.club&&player.club.n)||""}</div>
+                        <div>Contratto: <strong>{_vV.totale} stagioni</strong>, questa compresa</div>
+                        <div>Stipendio: <strong>{_fmtWageY133(_vV.netto)}</strong> all'anno <span style={{fontSize:FS.caption,color:TH.muted}}>(oggi {_fmtWageY133((player.contract&&player.contract.wage)||0)})</span></div>
+                        {_vV.prima&&<div style={{fontSize:FS.small,color:TH.muted}}>I tifosi non lo dimenticheranno.</div>}
+                      </div>}</>);
+                    _piede=(<>{_vV.esito==="si"&&<Btn data-cpm="vita-firma" v="primary" size="lg" fw onClick={function(){var q=valutaVita2384(player);if(q.esito!=="si"){setChiedi(null);return;}setChiedi(null);_acceptNegoWage(q.wage,q.anni);setPlayer(function(p){return{...p,...firmaVita2384(p)};});}}>🖊️ Firmo: resto qui</Btn>}
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>{_vV.esito==="si"?"Ci penso ancora":"Ho capito"}</Btn></>);
                   }else if(_x&&_x.tipo==="prestito"){
                     /* [giro 2383 · PO-2610] «Fammi giocare di piu'»: i club dove partiresti titolare, poi lo stesso contatto o la stessa pista */
                     var _prG=_x.passo==="esito"?[]:propostePrestitoAg2383(player,3);
@@ -15350,9 +15356,10 @@ const getThisWeekMatchday=()=>{
                         <Btn data-cpm="agente-chiedi-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi(_cuore?{tipo:"cuore",passo:"esito",id:_cuore.id}:{tipo:"cuore",passo:"scegli"});}}>❤️ Si può andare nella mia squadra del cuore?</Btn>
                         <Btn data-cpm="agente-chiedi-estero" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>✈️ Voglio fare un'esperienza all'estero</Btn>
                         {!(typeof window!=='undefined'&&window.__CPM_NO_G1007)&&<Btn data-cpm="agente-chiedi-europa" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>🏆 Voglio giocare le coppe europee</Btn>}
+                        {vitaAperta2384(player)&&<Btn data-cpm="agente-chiedi-vita" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"vita"});}}>🏅 Voglio restare qui a vita</Btn>}
                       </div>
                     </Card></Fisarmonica>
-                    {_x&&_corpo&&<Modal open dismissable={false} width={440} title={_x.tipo==="cuore"?"La squadra del cuore":_x.tipo==="europa"?"Le coppe europee":_x.tipo==="prestito"?"Giocare di più":"Un'esperienza all'estero"} pannelloCpm="agente-chiedi-modale"
+                    {_x&&_corpo&&<Modal open dismissable={false} width={440} title={_x.tipo==="cuore"?"La squadra del cuore":_x.tipo==="europa"?"Le coppe europee":_x.tipo==="vita"?"Restare a vita":_x.tipo==="prestito"?"Giocare di più":"Un'esperienza all'estero"} pannelloCpm="agente-chiedi-modale"
                       footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_piede}</div>}>
                       <div data-cpm="agente-chiedi-dialogo">{_testa}{_corpo}</div></Modal>}
                   </>);
