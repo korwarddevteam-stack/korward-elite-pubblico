@@ -61,3 +61,29 @@ Controlli: `funzioni-2467` (nuovo: verde 4/4 a 384x758 e 360x740 130%, rosso esc
 proc1387 nella sotto-scheda Procuratore) verde e rosso · test:logic · design-system · mappa-unica · save-compat · griglia-mobile ·
 career-critical · agente-198 · proc-1387 · ufficio-1258 · cuore-2278 · patrimonio-303 · acquisti-759: tutti verdi. Unito il ramo c7a30q
 fino a 49ee08d6 (giro 2386): conflitto solo nella riga MAPPA, risolto tenendo i tre guardiani. Non girati gate e partita-vera.
+
+## Giro 2470 · PO-2697 — «Ogni settimana» confrontato col conto vero, Primavera e svincolato
+
+Incarico del coordinatore (25/12 10:55): giocare settimane vere e confrontare il riquadro col conto; poi Agente e Ufficio in Primavera e da svincolato.
+
+**Misura (banco g0, stipendio 220 mila a settimana, sonda di scarto che avanza la settimana col tasto vero e legge il conto dal salvataggio):**
+- senza staff, 5 settimane (una con partita simulata): il conto cresce di **198.000** a settimana; il riquadro dice «+€198 mila».
+- con personal trainer livello 1 e accademia fondata: una spesa di una volta **−150.000** (fondazione dell'accademia), poi **186.400** a settimana; il riquadro dice «+€186 mila».
+- Il riquadro torna: la formula del gioco non è stata toccata.
+- Voci occasionali trovate nel codice (non nel riquadro): acquisti di accademia/beni/staff, chiusura dell'investimento a fine stagione, bonus alla firma, bonus degli sponsor, scelte della settimana con premio, accordo commerciale del procuratore, premio gol dello scarpino (per ogni gol). Con conto sotto zero lo staff si ferma e l'accademia va in pausa (weeklyEconomyFields).
+- Non misurata: una settimana con partita giocata dal vivo.
+
+**Riquadro:** nota «Non contati: premi, bonus alla firma, scelte della settimana e acquisti, che arrivano una volta sola» (con «premi gol» e la riga «Premio dello scarpino · per ogni gol» se uno sponsor lo paga); con netto negativo l'avviso «Se il conto non basta, lo staff si ferma e l'accademia va in pausa».
+
+**Primavera:** Agente (una scheda corta, senza sotto-schede) e Ufficio (pagina «Classifica Primavera» del giro 1134): nessuna voce vuota. Resta il doppio riquadro del procuratore in Primavera (le parole + «Il tuo procuratore»): l'unione 2468 vale solo con le sotto-schede, non l'ho estesa.
+
+**Svincolato (tre correzioni):**
+1. «Da fare ora» diceva «cerca una squadra qui sotto» anche a mercato chiuso, dove sotto non c'è niente: ora a mercato chiuso «Per cercare un'altra squadra il mercato riapre alla settimana 19 / a inizio stagione»; a mercato aperto «fai girare il nome qui sotto» (tasto presente) o «valuta le offerte delle squadre».
+2. Agente · Contratto diceva «Contratto in corso · scade a fine St. N» accanto a «scaduto»: ora «Nessun contratto in corso».
+3. Ufficio · Conto: il riquadro settimanale era nascosto senza spiegazione; il gioco da svincolato non muove il conto (weeklyEconomyFields esce subito), quindi ora «Ogni settimana · conto fermo: senza contratto non entrano stipendio e sponsor, e procuratore, staff e accademia non costano finché non firmi».
+
+Visto e lasciato (da chiedere, non è mio da togliere): da svincolato restano «Mettiti in lista trasferimenti (−8 fiducia del mister)» e il compito «Silenzio stampa (+6 fiducia del mister)», che senza club non hanno senso.
+
+Rosso `__CPM_NO_G2470`. Guardiano `funzioni-2467` con il braccio «svincolato» (verde/rosso a 384×758 e 360×740 al 130%).
+Unito il giro 2387 (c7a30q, 09a4f634): conflitto solo nella riga della MAPPA, tenuti tutti i guardiani.
+Controlli verdi: funzioni-2467 (verde+rosso), sotto-2466, agente-198, mercato-2387, vita-2384, panchina-2385, prestito-2383, cuore-2278, proc-1387, ufficio-1258, patrimonio-303, test:logic, design-system, mappa-unica, save-compat, griglia-mobile, career-critical. Non girati: gate completo, partita-vera (nessun tocco al motore).
