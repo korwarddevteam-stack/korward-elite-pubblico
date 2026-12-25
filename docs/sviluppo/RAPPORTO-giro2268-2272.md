@@ -18,3 +18,9 @@ Guardiano `npm run portiere-fluido-2268` (4 scene, verde + rosso, ~3 min).
 Tuffo tardivo (punto 9 del collaudo sui movimenti): sui gol da 11-19 u il portiere si muove 0,10-0,25 s dopo il calcio e al passaggio del pallone il bacino si è spostato di 0,8-1,2 u. Solo sui tiri da pochi passi (volo sotto 0,25 s) il tuffo comincia col pallone già accanto: lasciato com'è.
 
 Non toccato: scatti del braccio dentro il tuffo e la respinta (altro giro). Rinvio e ripartenza: in nessuna scena filmata si vedono in 3D.
+
+## Controlli
+`validate-situations` PASS. Verdi: portiere-fluido-2268, piedi-portiere-2029, loco-directional, volano-366, rialzo-portiere-1688, battuto-2027, portiere-nostro-2036, gomito-1592, festa-libera-1806, mani-parata-1680, presa-tenuta-1681, tiro-addosso-2031, portiere-265, portiere-1200, portiere-223, postura-1334, ferma-455, atterra-1857, test:logic, save-compat.
+- `rigore-verso-2035`: una punizione non partita sotto carico, rifatta da sola giusta.
+- `pallone-in-mano-2030` e `passi-portiere-1689`: rossi per il giro 2188 (la parata comoda parte già sul pallone, il portiere si sposta poco), non per questi giri. Ora girano col 2188 spento nei due bracci; soglie invariate. `passi-portiere-1689` giudica la media delle ripetizioni della stessa scena: la singola oscilla fra 0,16 e 0,36 a parità di codice.
+- Non girati: partita-vera, career-critical, design-system, replay.
