@@ -598,7 +598,7 @@ const AudioMgr=(function(){
   function _cerStart161(){if(!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
   // [giro 161] la cerimonia accende il suo brano all'ingresso e lo spegne in dissolvenza all'uscita (CareerApp, un solo effetto)
   function ceremony(k){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;
-    if(SILENT()||!_g161On()||!ready)return;
+    _scegli96();if(SILENT()||!_g161On()||!ready)return;
     if(v)_cerStart161();else if(musScene&&String(musScene).indexOf('cer:')===0)musicStop(true);}
   function scene(phase){
     _curPhase=phase;
@@ -621,7 +621,7 @@ const AudioMgr=(function(){
       const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(0.5,now(),0.25);
         const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;};
       if(_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+FES882+'.ogg',A149+FES882+'.mp3'],0,b=>{_fes882.buf=b;go(b);});}
-    else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}}catch(_e){}}
+    else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}_scegli96();}catch(_e){}}
   // [giro 1010 — PO-476] L'INNO A CENTROCAMPO ha la sua musica: «Aeitian National Anthem» (Spring, CC0, opengameart.org), tagliato ai primi 9 s
   //   con dissolvenza (tools: ffmpeg, riga in LICENZE.json «altri» e in docs/governo/CREDITI-fonti.md). Parte quando la scena 3D alza
   //   __CPM_INNO206ON (squadre schierate), si spegne in dissolvenza quando scende o la partita lascia l'ingresso. Come festa882: indipendente
@@ -633,7 +633,25 @@ const AudioMgr=(function(){
       const go=(buf)=>{if(!_inno1010.on||_inno1010.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(0.55,now(),0.2);
         const s=ctx.createBufferSource();s.buffer=buf;s.loop=false;s.connect(g);s.start();_inno1010.src=s;_inno1010.g=g;_inno1010.n++;};
       if(_inno1010.buf)go(_inno1010.buf);else _tryFetchDecode([A149+INNO1010+'.ogg',A149+INNO1010+'.mp3'],0,b=>{_inno1010.buf=b;go(b);});}
-    else{if(!_inno1010.on)return;_inno1010.on=false;const s=_inno1010.src,g=_inno1010.g;_inno1010.src=null;_inno1010.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}}catch(_e){}}
+    else{if(!_inno1010.on)return;_inno1010.on=false;const s=_inno1010.src,g=_inno1010.g;_inno1010.src=null;_inno1010.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}_scegli96();}catch(_e){}}
+  /* [giro 2696 — PO-2923, Antonio 25/12 «Audio, musica e suoni fighi»] CINQUE TEMI: vigilia (prepartita che conta), vittoria e sconfitta (fine
+     partita, una volta sola), vita (autografi, impegni, infermeria), presidente (firma, trattativa, ufficio). Brani CC0 da opengameart.org
+     (tools/audio-2696/prepara.py, LICENZE.json «altri»). Chi apre una scena chiama tema(nome,true) e alla chiusura tema(nome,false): suona
+     l'ultima aperta. Cerimonie, festa e inno hanno la precedenza. Bus 'music' (cursore, muto e telefonate valgono gia'); il file si scarica
+     alla prima apertura e la memoria si libera appena smette. Testimone __CPM_TEMA2696. Rosso window.__CPM_NO_G2696: nessun tema. */
+  const T96={vigilia:{g:0.42,loop:true},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true}};
+  const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
+  function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
+    try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
+  function _scegli96(){try{let k=_t96.pila.length?_t96.pila[_t96.pila.length-1]:null;
+    if(_fes882.on||_cer161||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
+    if(k===_t96.ora)return;_spegni96();if(!k||_t96.finito[k]||SILENT()||!ready||!ctx||!cfg.on.music)return;
+    const D=T96[k],gen=_t96.gen;_t96.ora=k;
+    _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+k+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
+      g.gain.setValueAtTime(0.0001,now());g.gain.setTargetAtTime(D.g,t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
+      _t96.log.push(k);if(_t96.log.length>40)_t96.log.shift();if(!D.loop)s.onended=()=>{if(_t96.src!==s)return;_t96.finito[k]=1;_spegni96();};});}catch(_e){}}
+  function tema(k,su){if(!T96[k])return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
+  if(typeof window!=='undefined')window.__CPM_TEMA2696=()=>({ora:_t96.ora,pila:_t96.pila.slice(),suona:!!_t96.src,s:_t96.src&&_t96.src.buffer?_t96.src.buffer.duration:0,n:{..._t96.n},log:_t96.log.slice()});
   /* [giro 2693 — PO-2920, Antonio 25/12 «tifosi con i tamburi. Audio, musica e suoni fighi»] LA CURVA SUONA E CANTA. Prima in partita c'erano
      solo il brusio e i boati: i cori erano scritte. Ora tamburi, battimani e cori (senza parole, generati da noi: tools/audio-2693/genera.py)
      stanno su UN orologio musicale (T93.bpm, frasi di 8 colpi) che la scena 3D legge con ritmoTifo2693(): mani e mazze si muovono sul colpo che
@@ -831,7 +849,7 @@ const AudioMgr=(function(){
     if(tf93.on)_carica93();if(inMatch&&!bed&&!_matchHushed)crowdStart(0.30);/* [7.104.0] non riavviare il letto-folla dopo il fischio finale (schermata giornale) */
   }
   // settings
-  function setOn(c,v){cfg.on[c]=!!v;applyBus();persist();}
+  function setOn(c,v){cfg.on[c]=!!v;applyBus();persist();if(c==='music')_scegli96();}
   function setVol(c,v){if(cfg.vol[c]!=null)cfg.vol[c]=Math.max(0,Math.min(1,v));applyBus();persist();}
   function setMaster(v){cfg.master=Math.max(0,Math.min(1,v));applyBus();persist();}
   function toggleMute(){cfg.mute=!cfg.mute;applyBus();persist();return cfg.mute;}
@@ -863,10 +881,12 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,festa882,inno,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,play,tocco,scene,ceremony,festa882,inno,tema,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
+/* [giro 2696] il tema di una scena: parte quando la scena si apre, si spegne quando si chiude */
+function useTema2696(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.tema(k,true);}catch(_e){}return()=>{try{AudioMgr.tema(k,false);}catch(_e){}};},[k]);}
 /* [giro 2693] quanti tamburi suonano (e si vedono) nelle due curve: provino, amichevole e giovanili nessuno, piccola piazza 1, media 3, grande 4,
    grande con derby o finale 6; ospiti 0-2. E ritmoTifo2693(): lo stato del ritmo per la scena 3D (vedi AudioMgr, giro 2693) */
 function tamburi2693(c){const z={casa:0,ospiti:0};if(!c||/^(trial|friendly|u18)$/.test(c.tier||''))return z;const a=c.attendance||0,caldo=!!(c.derby||c.isFinal);

@@ -3060,6 +3060,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   useEffect(()=>{if(phase==="ended"||phase==="ceremony"||phase==="shootout"){try{safeLS.set("cpm-match-resume","");}catch(_e){}}},[phase]);/* [7.150.0] partita conclusa → snapshot non più ripristinabile */
   useEffect(()=>{try{AudioMgr.tifoFase(phase);}catch(_a){}},[phase]);/* [giro 2693] la curva suona solo sul campo */
   useEffect(()=>{if(phase==="ended"){try{AudioMgr.hushMatch&&AudioMgr.hushMatch();}catch(_a){}}},[phase]);/* [7.102.0 collaudo PO] nella schermata GIORNALE (ended) il rumore folla/effetti partita si spengono */
+  const [tema96,setTema96]=useState(null);useTema2696(tema96);/* [giro 2696] vigilia solo se la partita conta (derby, finale, peso 8 o piu'); a fine partita vittoria o sconfitta, il pareggio resta in silenzio; mai al provino */
+  useEffect(()=>{let k=null;try{if(context!=="trial"){if(phase==="matchday"||phase==="formations")k=(drby||_isNeutralFinal||_isFinalKO||mw>=8)?"vigilia":null;
+    else if(phase==="ended"){const v=winning||(_drawShootout&&_shootoutWon);k=v?"vittoria":(losing||(_drawShootout&&!_shootoutWon))?"sconfitta":null;}}}catch(_e){}setTema96(k);},[phase]);// eslint-disable-line
   // 5.49.23 / [7.2.0]: CERIMONIA TROFEO 3D — quando la partita appena vinta assegna un titolo (titleStakes!=null),
   //   al fischio finale si entra nella FASE DEDICATA "ceremony" (il 3D resta montato: premiazione SUL CAMPO con
   //   giro di campo, sotto la curva e podio a centrocampo — vedi ThreeMatchView) e SOLO dopo si va a "ended" (card
