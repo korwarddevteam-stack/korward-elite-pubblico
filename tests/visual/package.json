@@ -192,6 +192,7 @@
     "fermi-guardano-2366": "node fermi-guardano-2366.mjs",
     "volee-cade-2539": "node volee-cade-2539.mjs",
     "recupero-lontano-2541": "node recupero-lontano-2541.mjs",
+    "tiro-diretto-2542": "node tiro-diretto-2542.mjs",
     "barriera-tempo-2367": "node barriera-tempo-2367.mjs",
     "barriera-viva-2365": "node barriera-viva-2365.mjs",
     "barriera-salta-1760": "node barriera-salta-1760.mjs",

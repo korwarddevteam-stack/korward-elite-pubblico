@@ -18,6 +18,8 @@ const ROSSO = !!process.env.CPM_ROSSO;
 const SCENE = [111, 121, 186, 38];
 const srv = await startServer(); const port = srv.address().port;
 const b = await launchBrowser();
+/* [25/12] dal giro 2132 la scelta 0 di gi121/gi186 (uno-due con premio gol) e' un tiro, non un passaggio: si gioca la 1 (dai e vai, assist) */
+const AZ = { 121: 1, 186: 1 };
 async function corsa() {
   const out = {};
   for (const gi of SCENE) {
@@ -27,7 +29,7 @@ async function corsa() {
     await openMatch(page, port); await sleep(600);
     await forceSituation(page, gi, { settle: 400, choose: true });
     await waitBallSettle(page, { maxMs: 6000, quietMs: 600, minMs: 0, pollMs: 110 });
-    await page.evaluate(() => { window.__CPM_PASS795 = []; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); });
+    await page.evaluate(a => { window.__CPM_PASS795 = []; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(a); }, AZ[gi] || 0);
     let p = null; for (let k = 0; k < 30 && !p; k++) { await sleep(100); p = await page.evaluate(() => (window.__CPM_PASS795 || [])[0] || null); }
     out[gi] = p; await page.close();
   }
@@ -46,7 +48,7 @@ async function scenaC(gi, sposta) {
   await openMatch(page, port); await sleep(600);
   await forceSituation(page, gi, { settle: 400, choose: true });
   await waitBallSettle(page, { maxMs: 6000, quietMs: 600, minMs: 0, pollMs: 110 });
-  await page.evaluate(s => { window.__CPM_PASS795 = []; window.__CPM_SPOSTATI798 = 0; window.__CPM_SPOSTA798 = s; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }, sposta);
+  await page.evaluate(([s, a]) => { window.__CPM_PASS795 = []; window.__CPM_SPOSTATI798 = 0; window.__CPM_SPOSTA798 = s; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(a); }, [sposta, AZ[gi] || 0]);
   let p = null; for (let k = 0; k < 30 && !p; k++) { await sleep(100); p = await page.evaluate(() => (window.__CPM_PASS795 || [])[0] || null); }
   if (p) p.spostati = await page.evaluate(() => window.__CPM_SPOSTATI798 | 0);
   await page.close(); return p;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 2541 PO-2768] GUARDIANO: IL PALLONE RECUPERATO DA LONTANO NON SCATTA VERSO L'EROE. Il ripiego del giro 31 rimetteva la durata del volo a
    0,4 s dopo il tetto di velocita' del giro 22: col pallone lontano andava a 54 u/s (fine-arco-711, gi31, una corsa su due sul banco lento).
-   La distanza nel gioco dipende dal momento, quindi qui si provoca: __CPM_LONT2541 mette il pallone a 15 u dall'eroe al recupero.
+   La distanza nel gioco dipende dal momento, quindi qui si provoca: __CPM_LONT2541 mette il pallone a 18 u dall'eroe quando il volo parte.
    Verde: velocita' di progetto (distanza / durata) <= 27 u/s in tutti i casi · rosso __CPM_NO_G2541: almeno un caso oltre 30 (il tetto di fine-arco-711).
    Uso: node recupero-lontano-2541.mjs · CPM_SOLO=verde|rosso */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';

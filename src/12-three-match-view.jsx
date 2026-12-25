@@ -9988,6 +9988,11 @@ const S94=sr.current;let q94=S94._t1894;
            momento del colpo l'arco parte DA LÌ invece di far ricomparire la palla sull'erba. Su palla a terra
            la quota è 0.65 e il termine si annulla → traiettoria bit-identica a prima. */
         if(_preT74<=0)ballArcY0=ball.position.y;
+        /* [giro 2541] il recupero parte 0,35 s dopo l'armo e intanto il pallone si sposta (gi31: armato a 3 u, partito da 20): il tetto si rifa' dal punto vero di partenza */
+        if(_preT74<=0&&sr.current._f2541!=null&&sr.current._f2541===P.hlSitKey&&ballArcTgtX!=null){
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LONT2541&&hero&&ballArcT+aDt>0){ball.position.x=hero.position.x-15;ball.position.z=hero.position.z-11;}/* solo banco: pallone a 18 u dall'eroe quando parte */
+          const _d41=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2541)&&_d41/26>ballArcDur)ballArcDur=Math.min(_d41/26,1.6);
+          if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2541=window.__CPM_G2541||[]);if(L.length<400)L.push({k:P.hlSitKey,d:+_d41.toFixed(1),dur:+ballArcDur.toFixed(2)});}}
         /* [7.999.76 taccuino PO SIT #171 «Stacco in corsa potente» (000): «la palla e' bassa e non e' sincronizzata con lo stacco
            aereo». Rosso __CPM_NO_TESTA76] Misurato: a u 0,08 della clip il pallone passa a 0,27u dalla testa (1,91 contro 1,87), ma il
            colpo aspetta il suo caricamento e parte a quota 0,75, col pallone alle ginocchia e l'eroe all'apice dello stacco (testa 2,28).
@@ -12749,7 +12754,6 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                qui puo' arrivare a 40u fra avanzamento, apertura laterale e compagno cercato. Un rinvio vero viaggia sui 25 m/s: la
                durata non scende sotto distanza / 26 u/s (tetto 1,6 s) e l'arco si alza coi lanci lunghi. Presa del portiere e gol
                subito hanno tempi propri e restano fuori. */
-            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LONT2541&&hero){ball.position.x=hero.position.x-12;ball.position.z=hero.position.z-9;}/* [giro 2541, solo banco] pallone a 15 u dall'eroe al momento del recupero */
             if(!_dt.gkClaim&&!_dt.toOwnGoal&&!(typeof window!=='undefined'&&window.__CPM_NO_RINVIO252)){const _dd252=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z),_need252=_dd252/26;
               if(_need252>ballArcDur){ballArcDur=Math.min(_need252,1.6);ballArcH=Math.max(ballArcH,Math.min(_dd252*0.07,3.6));}}
             /* [giro 50 PO-271] il testimone si scrive in ENTRAMBI i bracci (prima solo a correzione accesa: il rosso non aveva la sua misura) */
@@ -12793,7 +12797,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                (misurato: gi31 «Intercetta!», fine-arco-711). Stesso tetto di un rinvio, 26 u/s, sulla strada vera. */
             if(!_dt.gkClaim&&!_dt.toOwnGoal){const _d41=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);
               if(!(typeof window!=='undefined'&&window.__CPM_NO_G2541)&&_d41/26>ballArcDur)ballArcDur=Math.min(_d41/26,1.6);
-              if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2541=window.__CPM_G2541||[]);if(L.length<100)L.push({k:P.hlSitKey,d:+_d41.toFixed(1),dur:+ballArcDur.toFixed(2),ok:P.hlSuccess?1:0});}}
+              sr.current._f2541=P.hlSitKey;}
             if(typeof window!=='undefined'&&window.__CPM_REC1286&&P.hlSuccess===true){try{(window.__CPM_G1286=window.__CPM_G1286||[]).length<100&&window.__CPM_G1286.push({k:P.hlSitKey,kind:_dt.kind||null,px:+_px.toFixed(1),tx:+(ballArcTgtX+50).toFixed(1),bx:+(ball.position.x+50).toFixed(1),hx:hero?+(hero.position.x+50).toFixed(1):null,no:window.__CPM_NO_G1286?1:0});}catch(_e){}}/* [giro 1286] testimone, in entrambi i bracci */
             if(!(P.hlDefTraj&&P.hlDefTraj.inbound)&&!_dt.toOwnGoal)ballArcT=-0.35;}
           ballArcIsBG=ballArcActive; // 3DV-11: usa TGT esplicito anche per archi HL (come BG arc)
@@ -13260,6 +13264,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   let _c=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];const _c0=_c;_c+=(g.dur||0)/_durT;g.before={...g.before,[id]:[_sx+(_ex-_sx)*_c0,_sy+(_ey-_sy)*_c0]};g.after={...g.after,[id]:[_sx+(_ex-_sx)*_c,_sy+(_ey-_sy)*_c]};}});
                 sr.current._g364={k:P.hlSitKey,fin:_fin,due:_due,tw:_tw,t2:_t2,sg:_G.sg,fase:null,set:_set,cw:[G2X(_G.xC),G2Z(_G.yW)]};}
             }catch(_e364){}}
+            /* [giro 2542 PO-2769, rosso __CPM_NO_G2542, guardiano tiro-diretto-2542] CHI HA IL PALLONE E SCEGLIE IL TIRO, TIRA. La costruzione del tiro passa da un
+               compagno (appoggio e ritorno), ma l'uomo vero puo' essere a 20-30 u alle spalle, fuori quadro. MISURATO su «Ricevi fra le linee» → «Tiro da fuori»: il pallone
+               tornava indietro di 17-28 u verso nessuno e poi rientrava, prima di un tiro da x 37 invece che da dove si era scelto. Se l'uomo dello scambio e' oltre
+               12 u lo scambio non si gioca e l'eroe tira da dov'e'. L'uno-due scelto dal giocatore resta. */
+            try{const _it42=P.hlIntent&&typeof P.hlIntent==='object'?P.hlIntent.type:P.hlIntent;
+              if(!P.hlDef&&!P.hlSetPiece&&_tlKind==='shot'&&tlBuildN>0&&tlMap&&_it42!=='onetwo'&&hero&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<4){
+                let _dm=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];if(!g||(g.kind!=='pass'&&g.kind!=='give'))continue;[g.fromId,g.toId].forEach(id=>{const m=typeof id==='string'&&id[0]==='M'?tlMap[id]:null;if(m)_dm=Math.max(_dm,Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z));});}
+                const _no42=typeof window!=='undefined'&&!!window.__CPM_NO_G2542,_s42=_dm>12;
+                if(_s42&&!_no42){tlBuildN=0;tlOn=false;}
+                if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2542=window.__CPM_G2542||[]);if(L.length<300)L.push({k:P.hlSitKey,d:+_dm.toFixed(1),salta:_s42?1:0,it:_it42||null,pat:(_tlc.meta&&_tlc.meta.pattern)||null});}
+              }}catch(_e2542){}
             /* [giro 1566 PO-1793] IL VOLO DURA QUANTO SERVE PER ARRIVARE ALL'UOMO. Il beat di passaggio ha una durata del piano (0,32-0,45 s),
                ma il compagno che la mappa degli attori gli da' puo' stare a 25 u (gi24: appoggio al secondo compagno piu' vicino): col volo
                tappato a 48 u/s il pallone si fermava a meta' strada e la restituzione ripartiva dal vuoto. Ora un passaggio o una restituzione
