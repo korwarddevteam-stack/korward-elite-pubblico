@@ -210,6 +210,7 @@
     "disappunto-1590": "node disappunto-1590.mjs",
     "scatto-1591": "node scatto-1591.mjs",
     "rialzo-2121": "node rialzo-2121.mjs",
+    "fiato-2121": "node fiato-2121.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
