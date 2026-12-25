@@ -25269,7 +25269,7 @@ var _PIEDE31=null;var _PUGNO32=false;var _FESTA61=false;var _PREM132=false;/* [g
    mano o finito il volo del tiro. Solo la posa: posizione, tuffo ed esito non cambiano. Rosso __CPM_NO_G1683. */
 function _guardia83(a,P,S){if((typeof window!=='undefined'&&window.__CPM_NO_G1683)||!S||!S.ball||!a.proc||!a.proc.position)return false;
   const b=S.ball.position,p=a.proc.position,H=S._presa1022;if(H&&H.m===a.proc&&H.held)return false;
-  if(P.matchPhase==='hl_result'){const k=P.hlSitKey;if(S._arco83)a._v83=k;else if(a._v83===k)return false;}
+  if(P.matchPhase==='hl_result'){const k=P.hlSitKey;if(S._arco83||S._con2724)a._v83=k;else if(a._v83===k)return false;}
   return Math.hypot(b.x-p.x,b.z-p.z)<40;}
 function _attesa32(a,P,aDt,S){try{if(!a||!a._idleDif||!a.idle)return;
   const hl=P&&/^hl_/.test(String(P.matchPhase||''));const dif=hl&&!(a.proc&&a.proc._mur1760)&&(!a._isGk||_guardia83(a,P,S))&&!a._isRef&&!a._isHero&&a._team===(P.hlDef?'home':'away')&&!(typeof window!=='undefined'&&window.__CPM_NO_ATTESA32)||!!(a._isGk&&S&&S._g85===a.proc)/* [giro 1685] in guardia anche nella serie dei rigori, fino al calcio */;
@@ -45534,6 +45534,25 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           {const R=sr.current._rz2121;if(R&&R.on&&!R.fine&&R.k===P.hlSitKey&&isResult&&hero&&hero._glbDriven&&!(typeof window!=='undefined'&&window.__CPM_NO_G2121)){hero.position.x=R.x;hero.position.z=R.z;hero._hvx=0;hero._hvz=0;hero._px=hero.position.x;hero._pz=hero.position.z;}}/* [giro 2121] chi si rialza dalla scivolata non viene trascinato dalla sua guida */
           sr.current._hp654=hero?{k:P.hlSitKey,x:hero.position.x,z:hero.position.z}:null;}
         sr.current._arco83=!!ballArcActive;/* [giro 1683] per la guardia del portiere: il tiro e' in volo */
+        /* [giro 2724 PO-2951. Rosso __CPM_NO_G2724, guardiano guardia-compagno-2724] IN GUARDIA ANCHE SUL TIRO DEL COMPAGNO. MISURATO (partita vera, seme 75,
+           assist): finito il volo del passaggio il portiere usciva dalla guardia e si rialzava dritto, proprio mentre il compagno riceveva e calciava a
+           10 u da lui (peso della guardia 1 -> 0,07, tuffo 0,2 s dopo). Ora finche' il compagno deve ancora ricevere, incornare o tirare resta in guardia. */
+        sr.current._con2724=isResult&&(hlPostArcType==='assist_recv'||hlPostArcType==='cross_goal'||hlPostArcType==='assist_shot'||hlPostArcType==='onetwo_back')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2724);
+        /* [giro 2725 PO-2952. Rosso __CPM_NO_G2725, guardiano intorno-portiere-2725] CHI CORRE GIRA INTORNO AL PORTIERE A TERRA. MISURATO (12 azioni di partite vere):
+           in 4 un giocatore passava dentro il corpo del portiere a terra o che si rialza (seme 79: bacini a 0,16 u, 19 fotogrammi in piena inquadratura): la
+           separazione salta i portieri e il D5 allarga solo il disegno, a 0,62 u dal bacino. Nell'esito il passo di chi arriva si piega di lato, sempre di piu'
+           fra 2,4 e 1,0 u dal corpo (il tratto testa-piedi letto dalle ossa), a velocita' uguale: nessuno viene spinto o fermato. Fuori l'eroe (giro 1411),
+           chi e' nel gesto, chi ha il pallone (o ci sta andando: per lui vale il giro 2662; col pallone accanto al portiere non ci arrivava piu', respinta-1686). */
+        if(isResult&&!P.ceremony&&!P.shootout&&aDt>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2725))try{for(const g of glbAvatars){if(!g||!g._isGk||!g.root||!g.root.visible||!g.proc)continue;
+            const _r25=g.visualRoot||g.root;if(!g._oss25||g._oss25.r!==_r25)g._oss25={r:_r25,h:_findBone904(_r25,/^head$|Head$/i),l:_findBone904(_r25,/^foot_l$|LeftFoot$/i),q:_findBone904(_r25,/^foot_r$|RightFoot$/i),a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3()};
+            const O=g._oss25;if(!O.h||!O.l||!O.q)continue;O.a.setFromMatrixPosition(O.h.matrixWorld);O.b.setFromMatrixPosition(O.l.matrixWorld);O.c.setFromMatrixPosition(O.q.matrixWorld);O.b.add(O.c).multiplyScalar(0.5);
+            const ex=O.b.x-O.a.x,ez=O.b.z-O.a.z,eq=ex*ex+ez*ez;
+            for(const a of glbAvatars){if(!a||a===g||a._isGk||a._isRef||!a.proc||a.proc===hero||a._gName||a.lx==null||a.proc._carry526!=null||(sr.current._pkCol415&&sr.current._pkCol415.m===a.proc))continue;const m=a.proc.position,sx=m.x-a.lx,sz=m.z-a.lz,s=Math.hypot(sx,sz);
+              if(s<0.004||s>1||(ball&&Math.hypot(ball.position.x-m.x,ball.position.z-m.z)<1.3))continue;
+              const f=eq>1e-4?clamp(((a.lx-O.a.x)*ex+(a.lz-O.a.z)*ez)/eq,0,1):0;let nx=a.lx-(O.a.x+ex*f),nz=a.lz-(O.a.z+ez*f);const d=Math.hypot(nx,nz);if(d>2.4||d<1e-3)continue;nx/=d;nz/=d;
+              const en=-(sx*nx+sz*nz);if(en<=0)continue;/* si allontana: libero */
+              const w=clamp((2.4-d)/1.4,0,1);let tx=-nz,tz=nx,la=sx*tx+sz*tz;const M=a._gi25&&a._gi25.k===P.hlSitKey?a._gi25:(a._gi25={k:P.hlSitKey,v:la<0?-1:1});/* il lato si sceglie una volta sola */
+              if(Math.abs(la)>en*0.5)M.v=la<0?-1:1;const _en=en*(1-w),_t=Math.sqrt(Math.max(0,s*s-_en*_en));m.x=a.lx-nx*_en+tx*M.v*_t;m.z=a.lz-nz*_en+tz*M.v*_t;}}}catch(_e25){if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_E2725=String(_e25);}
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
           /* [7.999.7] TESTIMONE DEL PATTINAMENTO DEI PIEDI (sola lettura, acceso solo da __CPM_PIEDI_REC). Definizione da OmniControl
              (ICLR 2024): quota di fotogrammi in cui un piede a terra (sotto 5 cm) scivola oltre 2,5 cm. Tradotta in velocita' perche' qui
@@ -46310,8 +46329,13 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 /* [giro 2661 PO-2888. Rosso __CPM_NO_G2661, guardiano pallone-libero-2660] RESPINTO IN TUFFO COL PALLONE ANCORA VIVO: SI RIALZA IN FRETTA.
                    MISURATO (gi3, rigore gi58): il pallone si fermava a 4-5,5 u e lui restava disteso e si rialzava con calma, in piedi 2,1 s dopo il
                    contatto. Ora, toccata terra, il resto della clip va a 1,6 volte; poi vale la regola del 2660 (va a prendere il pallone se arriva primo). */
-                if(!oppMesh._b28&&oppMesh._cu2001==null&&oppMesh._sv61!==propsRef.current.hlSitKey&&(_a._gAct.time||0)>1.7&&!sr.current._presa1022&&propsRef.current.matchPhase==='hl_result'&&propsRef.current.hlOutcomeKind==='saved'&&!propsRef.current.hlDef&&oppMesh===awayGkMesh&&ball.position.y<0.6&&!(typeof window!=='undefined'&&window.__CPM_NO_G2661)){
-                  oppMesh._sv61=propsRef.current.hlSitKey;_a._gAct.setEffectiveTimeScale(1.6);oppMesh._diveDur=(+oppActT)+Math.max(0.2,(_ld9-_a._gAct.time)/1.6)-0.06;}
+                if(!oppMesh._b28&&oppMesh._cu2001==null&&oppMesh._sv61!==propsRef.current.hlSitKey&&(_a._gAct.time||0)>((typeof window!=='undefined'&&window.__CPM_NO_G2726)?1.7:1.45)&&!sr.current._presa1022&&propsRef.current.matchPhase==='hl_result'&&propsRef.current.hlOutcomeKind==='saved'&&!propsRef.current.hlDef&&oppMesh===awayGkMesh&&ball.position.y<0.6&&!(typeof window!=='undefined'&&window.__CPM_NO_G2661)){
+                  oppMesh._sv61=propsRef.current.hlSitKey;
+                  /* [giro 2726 PO-2953. Rosso __CPM_NO_G2726, guardiano rialzata-2726] SUL PALLONE VIVO NON RESTA DISTESO. MISURATO (gi58, volee respinta in tuffo): col bacino
+                     a terra 1,09 s a guardare il pallone. Ora, assorbita la caduta (1,45 s di clip), la parte da disteso va a 2,3 volte e la rialzata a 1,6 come prima. */
+                  const _v26=(typeof window!=='undefined'&&window.__CPM_NO_G2726)?1.6:2.3,_g26=Math.max(0,2.4-_a._gAct.time);
+                  oppMesh._v26=_v26>1.6?propsRef.current.hlSitKey:null;_a._gAct.setEffectiveTimeScale(_v26);oppMesh._diveDur=(+oppActT)+Math.max(0.2,_v26>1.6?_g26/_v26+(_ld9-_a._gAct.time-_g26)/1.6:(_ld9-_a._gAct.time)/1.6)-0.06;}
+                if(oppMesh._v26!=null&&(_a._gAct.time>=2.4||oppMesh._v26!==propsRef.current.hlSitKey)){oppMesh._v26=null;_a._gAct.setEffectiveTimeScale(1.6);}
                 if(oppMesh._b28&&oppMesh._cu2001==null)_a._gAct.setEffectiveTimeScale(_a._gAct.time>1.5&&_a._gAct.time<2.3?0.57:1);
                 if(_a._gAct.time>=_ld9-0.35){if(oppMesh._b28&&!oppMesh._fin855)sr.current._del28={k:propsRef.current&&propsRef.current.hlSitKey,m:oppMesh,t:0};oppMesh._fin855=true;}/* [v3] prima che il rilascio naturale (r.8252, dur-0,03) tolga il gesto: altrimenti il fotogramma dopo lo rimontava da 0 (misurato: clip 3,3 → 0,2) */
                 if(typeof window!=='undefined'&&window.__CPM_REC){try{const _H=(window.__CPM_HOLD855=window.__CPM_HOLD855||[]);if(_H.length<400)_H.push({t:Date.now(),at:+(+oppActT).toFixed(2),ct:+(+_a._gAct.time).toFixed(2),dd:+(+oppMesh._diveDur).toFixed(2)});}catch(_e){}}}}
@@ -47957,7 +47981,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const _Hp=(renderer.domElement&&renderer.domElement.clientHeight)||600,_Wp=(renderer.domElement&&renderer.domElement.clientWidth)||400;
             const _tpx=clamp(0.028*_Hp,20,28),_tV=Math.tan(camera.fov*Math.PI/360);
             const _fw=_R51._fw96||(_R51._fw96=new THREE.Vector3()),_pv=_R51._pv96||(_R51._pv96=new THREE.Vector3());camera.getWorldDirection(_fw);
-            const _vis=_R51._tag51.filter(g=>g.sp.visible).map(g=>{const av=_R51._av102&&_R51._av102.get(g.m);const r=(av&&av.root)?av.root.position:g.m.position;return{g,x:r.x,z:r.z,db:g.gold?-1:Math.hypot(r.x-bx,r.z-bz)};}).sort((a,b)=>a.db-b.db);
+            const _vis=_R51._tag51.filter(g=>g.sp.visible).map(g=>{const av=_R51._av102&&_R51._av102.get(g.m);let r=(av&&av.root)?av.root.position:g.m.position;
+              /* [giro 2727 PO-2954. Rosso __CPM_NO_G2727, guardiano rialzata-2726] IL NOME DEL PORTIERE STA SUL SUO CORPO. MISURATO (gi58): nel tuffo la radice della clip torna al centro della porta mentre il corpo e' vicino al palo, e il nome gli stava a 4 u. Si legge il bacino. */
+              if(av&&av._isGk&&av.root&&!(typeof window!=='undefined'&&window.__CPM_NO_G2727)){try{const _r27=av.visualRoot||av.root;if(!av._pn27||av._pn27.r!==_r27)av._pn27={r:_r27,b:_findBone904(_r27,/^pelvis$|Hips$/i),v:new THREE.Vector3()};if(av._pn27.b)r=av._pn27.b.getWorldPosition(av._pn27.v);}catch(_e27){}}
+              if(av&&av._isGk&&typeof window!=='undefined'&&_CPM_TEST&&g.m===awayGkMesh)window.__CPM_G2727=[+r.x.toFixed(2),+r.z.toFixed(2)];
+              return{g,x:r.x,z:r.z,db:g.gold?-1:Math.hypot(r.x-bx,r.z-bz)};}).sort((a,b)=>a.db-b.db);
             const _placed=[];
             /* [giro 1449 PO-1676, rosso __CPM_NO_G1449] LA TARGHETTA STA SOPRA LA TESTA ANCHE CON LA CAMERA VICINA E BASSA. MISURATO
                (partita vera seme 404, notte, punizione a giro, 412 px): la targhetta dell'eroe stava a quota fissa 2,35 u; con la camera
