@@ -8,8 +8,11 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1540-partita-chiave.json', import.meta.url)));
-const ROSSO = (process.env.FL || '').includes('__CPM_NO_G2408'); const TIPO = process.env.TIPO || 'derby';
-const ATTESO = { derby: 'DERBY', finale: 'FINALE', europea: 'NOTTE EUROPEA', big: 'BIG MATCH', normale: '—' }[TIPO];
+const ROSSO = /__CPM_NO_G24(08|12)/.test(process.env.FL || ''); const TIPO = process.env.TIPO || 'derby';
+/* [giro 2412] TIPO=mondiale-quarti|europeo-girone|mondiale-final...: fase finale di un torneo della Nazionale, forzata con __CPM_FASE2412 */
+const FZ = /^(mondiale|europeo)-/.test(TIPO) ? { tipo: TIPO[0].toUpperCase() + TIPO.slice(1, TIPO.indexOf('-')), fase: TIPO.slice(TIPO.indexOf('-') + 1) } : null;
+const FASI = { girone: 'GIRONE', r16: 'OTTAVI', quarti: 'QUARTI', semi: 'SEMIFINALE', final: 'FINALE' };
+const ATTESO = { derby: 'DERBY', finale: 'FINALE', europea: 'NOTTE EUROPEA', big: 'BIG MATCH', normale: '—' }[TIPO] || (FZ && FASI[FZ.fase]);
 const L = c => { const v = (c.match(/\d+(\.\d+)?/g) || [0, 0, 0]).slice(0, 3).map(x => +x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const rap = (a, b2) => { const x = L(a), y = L(b2); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
@@ -17,7 +20,7 @@ let esito = 1;
 try {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.r) window.__CPM_NO_G2408 = 1; window.__CPM_TIPO206 = o.t; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, r: ROSSO, t: TIPO });
+  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.r) { window.__CPM_NO_G2408 = 1; window.__CPM_NO_G2412 = 1; } if (o.z) window.__CPM_FASE2412 = o.z; else window.__CPM_TIPO206 = o.t; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, r: ROSSO, z: FZ, t: TIPO });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -50,7 +53,7 @@ try {
     await sleep(350); }
   if (!visto.fine) { fs.writeFileSync(`out/occasioni-2408-${TIPO}-${ROSSO ? 'rosso' : 'verde'}-senzafine.png`, await page.screenshot()); console.log('fase finale', await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()), 'fischio', chiuso, fine); }
   console.log(`[${ROSSO ? 'rosso' : 'verde'} ${TIPO}] ${JSON.stringify(visto)} · errori ${errs.length}`);
-  const conOcc = k => visto[k] && visto[k].t.includes(ATTESO);
+  const conOcc = k => visto[k] && visto[k].t.includes(FZ && FZ.fase === 'girone' && (k === 'apertura' || k === 'fine') ? 'FASE FINALE' : ATTESO) && (!FZ || k === 'apertura' || k === 'fine' || visto[k].t.includes(FZ.tipo.toUpperCase()));
   const leggibile = k => visto[k].fs >= 12 && visto[k].dentro && (k === 'barra' || rap(visto[k].ink, visto[k].bg) >= 4.5);
   if (TIPO === 'normale') { const v = !visto.apertura && !visto.barra && !visto.fine && visto.intervallo && !/·/.test(visto.intervallo.t) && errs.length === 0; console.log(v ? 'VERDE: partita normale senza etichetta, come prima' : 'ROSSO: etichetta su una partita normale'); esito = v ? 0 : 1; }
   else if (ROSSO) { const v = !visto.apertura && !visto.barra && !visto.fine && !(visto.intervallo && visto.intervallo.t.includes(ATTESO)); console.log(v ? 'rosso visto: nessuna grafica dice l\'occasione' : 'ROSSO NON VISTO'); esito = v ? 0 : 1; }

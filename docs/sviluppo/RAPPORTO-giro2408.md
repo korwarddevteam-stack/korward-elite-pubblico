@@ -19,3 +19,10 @@ Partita vera (save-1540), 384x758, tipo forzato dal banco (`__CPM_TIPO206`). Ver
 Nota: sulla carriera dello scudetto (save-190) dopo la premiazione «Salta premiazione» porta alla home senza dopo partita; per questo il guardiano usa save-1540.
 
 Verdi: occasioni-2408 (5 tipi + rosso), intervallo-1986, fine-2007, tabellone-1373, griglia-mobile, design-system, test:logic 81/81, save-compat, career-critical, mappa-unica. Non girati: gate completo, partita-vera.
+
+## Giro 2412 (seguito, 25/12): Europeo e Mondiale con la fase
+Richiesta del coordinatore dopo il messaggio di Antonio del 25/12 («Le convocazioni in nazionale in particolare per le fasi finali di un torneo devono essere molto coinvolgenti e scenografiche!»).
+- `_f2412` (src/15): nelle gare della fase finale (euroMondiale_group/ko) l'etichetta e' torneo + fase da `EM_KO_LABEL`: «Mondiale · Quarti», «Europeo · Finale», «Europeo · Girone». Colore: l'oro delle scene di convocazione del ramo klpw8p (`_C2461.oro` #fcd34d), uguale per Europeo e Mondiale come in quelle scene. Precede «Finale» del 206.
+- Accanto al nome del torneo (apertura, fischio finale) il chip dice solo la fase («QUARTI»), e nel girone «FASE FINALE» (la riga «Fase a gironi · Giornata n» resta). Nei turni KO l'apertura non ripete piu' la fase dopo il nome del torneo.
+- Rosso `__CPM_NO_G2412`; sul banco `__CPM_FASE2412={tipo,fase}`. Il guardiano forza la fase su una gara di club, quindi nelle foto accanto al chip si legge il nome della lega: in una gara vera c'e' «Mondiale»/«Europeo».
+- Verdi: occasioni-2408 con TIPO=mondiale-quarti, europeo-final, europeo-girone, derby, normale e rosso 2412; griglia-mobile, design-system, test:logic, save-compat, career-critical, mappa-unica.
