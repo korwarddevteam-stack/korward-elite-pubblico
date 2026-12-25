@@ -22,6 +22,8 @@ const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], '
   comune: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-2.4, 3.4, -8], 68], 'player', { nome: 'Giulia' }], chiesa: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-1, 3.4, -8], 68], 'player', { nome: 'Chiara' }],
   casa: ['AcquistoStage2573', [[2.5, 3.2, 8.4], [-1.2, 3.3, -6], 68], 'player', { k: 'casa' }], villa: ['AcquistoStage2573', [[0.9, 3.3, 8.4], [1.2, 2.6, -9], 68], 'player', { k: 'casa2' }],
   presidente: ['DiscorsoStage2588', null, 'club', { dati: { tipo: 'natale', testata: 'Sala', chi: 'Presidente', frase1: 'Buone feste.', frase2: 'A gennaio.', brindisi: 'Auguri' }, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: ['Marin', 'Costa', 'Sala'].map((n, i) => ({ name: 'A. ' + n, num: i + 1 })), trofei: [] }] };
+/* cio' che la citta' ha SOSTITUITO e che il braccio rosso non rimette: dal giro 2559 la serata di giorno non disegna piu' il paese dipinto (2048x256) */
+const PRIMA = { presentazione: 2048 * 256 / 1e6 };
 const VITA = ['comune', 'chiesa', 'casa', 'villa'];
 async function braccio(scena, rosso) {
   const page = await pagina(rosso), [comp, camera, chi, extra] = SCENE[scena];
@@ -34,10 +36,12 @@ async function braccio(scena, rosso) {
     const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), props));
   }, { comp, chi, id: ID, extra });
   await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)) && (q !== 'presidente' || (window.__CPM_G2588 && window.__CPM_G2588.pronta))/* le persone arrivano dopo: senza, un braccio si misurava vuoto */, scena, { timeout: 90000 }); await sleep(scena === 'presidente' ? 700 : scena === 'pullman' || scena === 'aereo' ? 2500 : scena === 'parata' || scena === 'autografi' ? 9000 : 6000);
+  /* il velo nero d'apertura (giri 1029, 2052, 2716) sospende i disegni finche' arrivano i volti: misurare li' sotto dava 0,5 ms e i conti di un disegno di prima */
+  await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 60000 }); await sleep(300);
   const R = await page.evaluate(async camera => {
-    const W = window.__W2508, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; let c = W.cam; W.rr.setRenderTarget(null); { const via = s.children.filter(q => q.isGroup).sort((x, y) => y.children.length - x.children.length)[0]; if (camera && via && via.children.length > 60) via.position.z = 0; }/* la via che scorre ferma allo stesso punto nei due bracci */
-    if (camera) { c = W.cam.clone(); c.fov = camera[2]; c.position.set(...camera[0]); c.lookAt(...camera[1]); c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
-    for (let j = 0; j < 9; j++) { const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); T.push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
+    const W = window.__W2508, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; let c = W.cam.clone()/* una camera sua: il velo non la ferma mai */; c.updateMatrixWorld(true); W.rr.setRenderTarget(null); { const via = s.children.filter(q => q.isGroup).sort((x, y) => y.children.length - x.children.length)[0]; if (camera && via && via.children.length > 60) via.position.z = 0; }/* la via che scorre ferma allo stesso punto nei due bracci */
+    if (camera) { c.fov = camera[2]; c.position.set(...camera[0]); c.lookAt(...camera[1]); c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
+    for (let j = 0; j < 9; j++) { if (!j) { W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }/* il primo compila */ const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); T.push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
     const m = (s.getObjectByName('citta2508') || s.getObjectByName('paese2054')), tele = new Set(); let mpx = 0, mf = 0; s.traverse(o => { for (const q of [].concat(o.material || [])) for (const k of ['map', 'emissiveMap']) { const t = q[k]; if (t && t.image && !tele.has(t.image)) { tele.add(t.image); const q1 = (t.image.width * t.image.height || 0) / 1e6; mpx += q1; if (!o.isSkinnedMesh) mf += q1; } } });
     let quadro = null; if (m) { const v = new THREE.Vector3(), P = m.geometry.attributes.position; quadro = 0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).project(c); if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) quadro++; } }
     /* triangoli e chiamate SENZA i corpi: il loro dettaglio (vicino/lontano) dipende dal momento e sposta da solo il conto del 3% fra due giri dello stesso braccio */
@@ -77,7 +81,7 @@ try {
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
     if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (VITA.includes(s) && !(v1.vista >= .03)) no(`B ${s}: la citta' occupa solo ${v1.vista} dello schermo`); if (s !== 'ufficio' && s !== 'presidente' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
     if (r.t) no(`B ${s}: il rosso non spegne`);
-    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
+    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0) + (PRIMA[s] || 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
     console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · ${v.ms}/${r.ms} ms (verde/rosso)`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
