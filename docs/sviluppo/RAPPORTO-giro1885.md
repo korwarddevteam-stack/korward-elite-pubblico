@@ -459,3 +459,53 @@ terra; poi si rialza. Palla persa, fallo e cronaca non cambiano. Testimone `__CP
 
 Guardiano `npm run muro-capriola-2429`: verde mx-soccer-tackle-2 e mai mx-soccer-tackle; rosso torna mx-soccer-tackle. Gate PASS 00001505,
 muro-1596 e scivolata-1996 verdi.
+
+## Giro 2430 / PO-2657 — l'intercetto parte al passaggio, non all'armo
+
+Uno-due intercettato al banco (misura-1887, esito fallito): gi27 «Triangolazione perfetta» azione 1 «Dai e vai» e gi121 «Triangolo veloce»
+azione 1 «Dai e vai subito». Il difensore dell'intercetto (canale opp_tackle, src/12) scivolava nel fotogramma in cui l'arco si arma, a 8-11 u
+dal pallone ancora fermo ai piedi dell'eroe (~1,8 s prima del passaggio), e restava a terra ad aspettarlo. Ora la scivolata va nella coda
+del giro 343 (`_dif343`) e parte al contatto; il volo era gia' dosato perche' lui ci arrivi (7.999.10). Il «murato» addosso al passatore
+resta all'armo. Rosso `__CPM_NO_G2430`.
+
+Guardiano `npm run intercetto-2430`: anticipo della scivolata sul pallone verde 2 campioni su entrambe, rosso 21. Gate PASS 00001505,
+intercetto-credibile verde (mediana 6,7 m/s, 3% sopra 10). filtrante-intercetto rosso anche sulla base senza la correzione (pallone che
+arretra 7,4 u), il braccio rosso di intercetto-credibile e' cieco (0 intercetti misurati): difetti dei guardiani, non di questo giro.
+
+## Giro 2431 / PO-2658 — l'allungo non si siede
+
+Collaudo 7.999.709 (partita vera seme 32, highlight 1, «Contrasto pulito senza fallo» perso): l'eroe suonava allungo582, che il giro 2321
+lascia all'intervento fallito, con la gamba d'appoggio piegata a 106-112 gradi e il busto proteso di 68: seduto sul tallone. Ora le due
+chiavi distese di allungo582 (src/12, `_alza2431` dopo `_ritocca1696`) tengono l'appoggio a 76-80 gradi e il busto a ~45, coi due piedi
+alla stessa quota perche' `_terra582` non lasci un piede per aria. Vale per ogni allungo582 (eroe e compagni). Rosso `__CPM_NO_G2431`.
+
+Guardiano `npm run allungo-2431`: bacino del corpo disegnato sopra la radice, punto piu' basso in allungo582 su quota in piedi. Verde 0,76
+(0,748 su 0,983), rosso 0,57 (0,558).
+difesa-582: soglie dell'allungo riscritte sul gesto nuovo (bacino giu' fra 15 e 32 cm, misurato 23,6/27,2), verde; allungo-629 e gesti-difesa-2321 verdi. Gate PASS 00001505.
+
+## Passetti laterali dopo un duello perso (punto 3 del mandato): non riprodotti
+
+Partite vere seme 5 h1 (duello perso, OKORO salta l'eroe) e seme 6 h3, corpi accesi, ogni 2 fotogrammi: gli spostamenti di lato dei corpi
+senza palla sono il 5-7% dei passi, a ~1 u/s (marcatura). Nel seme 6 la corsa laterale sta tutta nella barriera della punizione (thread
+dei piazzati). Dopo il giro 2428 nessuna correzione da fare qui.
+
+## Giro 2432 / PO-2659 — ogni compito ha il suo gesto
+
+Dopo il 2428 i vicini del pallone vanno al loro posto nell'esito, tutti con la stessa corsa: nessun gesto. Ora (src/12, accanto al blocco
+2428, canale per corpo `sr.current._g2432` letto per ultimo nella scelta delle clip) una volta per scena chi si offre di lato chiama palla
+(chiamata582, 1,4 s, a 4-8 u dal pallone) e chi chiude fa il pressing (pressing582, max 1,2 s, mentre arriva da 2,2-8 u). Visto in foto
+(seme 4 h3: il compagno al limite alza il braccio, il difensore chiude curvo verso il pallone). Rosso `__CPM_NO_G2432`.
+
+Guardiano `npm run compiti-2432` (semi 4/3 e 3/3): verde chiamata 21/15 e pressing 16/13 fotogrammi; rosso chiamata 0/0 (il pressing resta
+8 fotogrammi nel seme 3 da un altro canale, per questo il rosso giudica la chiamata).
+Gate PASS 00001505, vicini-seguono-2428 verde e rosso.
+
+## Giro 2529 / PO-2756 — due controlli riparati
+
+- `filtrante-intercetto` era rosso anche sulla base senza il giro 2430: l'«arretramento» di 7,4-7,6 u e' la conduzione del raccoglitore
+  del giro 1263 (voluta), come lo era la ripartenza del 7.999.92. Spegnendola in entrambi i bracci (`__CPM_NO_G1263`): verde 0-0,7 u,
+  rosso 2,1 u col taglio al 25% della linea.
+- Il braccio rosso di `intercetto-credibile` era cieco per colpa del mio giro 2430: il testimone leggeva `oppMesh._slideToX` all'armo
+  dell'arco, che ora e' in coda fino al contatto. Il bersaglio in coda resta in `sr.current._w2430` e il testimone lo legge da li'.
+  Rosso: 30 intercetti misurati, mediana 11,7 m/s, 63% sopra 10 (rosso come atteso).
+Gate PASS 00001505, intercetto-credibile verde (mediana 6,5 m/s).

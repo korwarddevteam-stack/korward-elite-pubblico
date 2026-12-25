@@ -583,12 +583,23 @@ function prossimaFinestraAg(p){const w=(p&&p.week)||1;if(mercatoApertoAg(p)&&!(p
 function cassaClubAg(c){const pp=Math.max(30,(c&&c.p)||60);return Math.round(Math.pow((pp-30)/10,2.6)*1.3*10)/10;}
 function _scadeAg(p){const c=(p&&p.contract)||{};if(p&&p.contractExpired)return true;
   if(c.expiresAtSeason!=null)return c.expiresAtSeason-((p.season)||1)<=0;return c.duration!=null?(+c.duration<=1):false;}
+/* [giro 2387 · PO-2614] UNA PAROLA SOLA. Misurato giocando estate e inverno con tutte le novita' insieme (prova-2387): firmavi «a vita» e la
+   settimana dopo il procuratore diceva «se non giochi, andiamo via», quella dopo «vuoi giocare nella squadra del cuore?»; la pista e la
+   ricerca di offerte aperte prima restavano aperte; dopo «Resto e mi gioco il posto» arrivava lo stesso la domanda sul cuore.
+   Ora: chi ha detto al procuratore o al mister di voler restare (volonta769) non riceve da lui proposte di andarsene; un no a un club
+   qualunque non e' un no alla squadra del cuore. Nella stagione della firma il procuratore non avvia contatti neanche se glieli chiedi
+   tu; dalla stagione dopo si'. Rosso window.__CPM_NO_G2387. */
+function _no2387(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2387;}catch(_e){return false;}}
+function vuoleRestare2387(p){if(_no2387())return false;const v=volonta769(p);
+  return!!v&&v.v==="restare"&&(v.f==="vita"||v.f==="agente"||v.f==="procuratore"||v.f==="wi_prestito_inverno"||/^mister/.test(v.f||""));}
+function firmaFresca2387(p){const v=p&&p.vita2384;return!_no2387()&&!!v&&!!p.club&&v.id===p.club.id&&v.s===(p.season||1);}
 function valutaClubAgente(p,clubId){
   const _p=p||{};const club=(typeof CLUBS!=="undefined")?CLUBS.find(c=>c.id===clubId):null;
   if(!club)return{esito:"no",testo:"Non conosco questo club."};
   const cur=_p.club||{};const curP=+cur.p||60;const ovr=+_p.ovr||60;const S=+_p.season||1;const M=+_p.totalMatches||0;
   const out={club,esito:"no",testo:"",ovrServe:null};
   if(cur.id===club.id){out.esito="gia";out.testo=`Ci giochi già, ${artClub1426(club.n,"in")}. Goditela: è una cosa che capita a pochi.`;return out;}
+  if(firmaFresca2387(_p)){out.testo=`Hai appena firmato per restare ${artClub1426(cur.n||"questo club","in")} a vita. Quest'anno non chiamo nessuno: la parola vale più di un'offerta.`;return out;}
   if((_p.proStatus||"u18")!=="pro"){out.testo="Prima devi diventare professionista. In Primavera il mercato lo decide il campo, non io.";return out;}
   if(_p.loan){out.testo="Sei in prestito: finché non rientri al club madre non posso trattare con nessuno.";return out;}
   if(_p.retireAnnounced===S){out.testo="Hai annunciato il ritiro: nessun club ingaggia chi a fine stagione appende gli scarpini.";return out;}
@@ -714,13 +725,15 @@ function panchinaAgente2385(p){
   if(!mercatoApertoAg(_p)||_p.windowOfferUsed||_p.offerta201)return null;
   if(_p.transferSaga&&!_p.transferSaga.delivered&&_p.transferSaga.season===S)return null;
   if(_p.panchina2385&&_p.panchina2385.s===S)return null;
+  if(domandaMinuti2501(_p,"agente"))return null;/* [giro 2501] gliel'hanno gia' chiesto da poco */
+  if(vuoleRestare2387(_p)||firmaFresca2387(_p))return null;
   const st=(s)=>(_p.history||[]).filter(h=>h&&+h.season===s);
   let tot=0;for(const s of [S-1,S-2]){const L=st(s);
     if(L.length!==1||L[0].clubId!==cid||/primavera/i.test(L[0].league||"")||(+L[0].matches||0)>PANCHINA2385)return null;tot+=+L[0].matches||0;}
   return{tot,prestiti:propostePrestitoAg2383(_p,3)};}
 function panchinaRisposta2385(p,r){
   const _p=p||{},S=_p.season||1,W=_p.week||1;
-  return{agentCheckin:{due:false,s:S,w:W},panchina2385:{s:S,r:r||"resto"},
+  return{agentCheckin:{due:false,s:S,w:W},panchina2385:{s:S,r:r||"resto",a:absW154(_p)},...((r||"resto")==="resto"&&!_no2387()?{dich769:{v:"restare",a:absW154(_p),f:"agente"}}:{}),
     ...(_p.agent?{agent:{..._p.agent,rapport:Math.max(0,Math.min(100,(+_p.agent.rapport||50)+3)),lastCheckin:{s:S,w:W}}}:{}),
     ...(r==="cessione"?{transferListed:true,agentTask:"cerca_offerte",windowOfferUsed:true}:{})};}
 if(typeof window!=='undefined'){window.panchinaAgente2385=panchinaAgente2385;window.panchinaRisposta2385=panchinaRisposta2385;}
@@ -760,7 +773,7 @@ function valutaVita2384(p){
 /* i campi oltre al contratto (quello lo scrive la firma del rinnovo di sempre) */
 function firmaVita2384(p){
   const id=(p.club&&p.club.id)||null,n=(p.club&&p.club.n)||"il club",prima=!(p.vita2384&&p.vita2384.id===id),S=p.season||1,W=p.week||1;
-  const out={vita2384:{id,s:S},...((typeof window!=="undefined"&&window.__CPM_NO_G769)?{}:{dich769:{v:"restare",a:absW154(p),f:"vita"}})};
+  const out={vita2384:_no2387()?{id,s:S}:{id,s:S,a:absW154(p)},...(_no2387()?{}:{pistaAgente:null,offerta201:null,...(p.agentTask==="cerca_offerte"?{agentTask:null}:{}),...(p.transferSaga&&!p.transferSaga.delivered?{transferSaga:null}:{})}),...((typeof window!=="undefined"&&window.__CPM_NO_G769)?{}:{dich769:{v:"restare",a:absW154(p),f:"vita"}})};
   if(prima){out.popularity=clamp((p.popularity||20)+popGain(p,8),0,100);
     out.worldMemory=[...(p.worldMemory||[]),{type:"career_moment",label:`Chiedesti tu di restare ${artClub1426(n,"in")} a vita.`,season:S,week:W}].slice(-WORLD_MEM_CAP);}
   return out;}
@@ -790,6 +803,7 @@ function cuoreAgente2278(p){
   if(_p.transferSaga&&!_p.transferSaga.delivered&&_p.transferSaga.season===S)return null;
   if(_p.pistaAgente&&_p.pistaAgente.tipo!=="cuore")return null;
   if(q&&(q.r==="no"||q.r==="fatto"||(+q.n||0)>=2))return null;
+  if(vuoleRestare2387(_p))return null;
   const club=_p.cuoreClub?CLUBS.find(c=>c.id===_p.cuoreClub):null;
   if(!club)return q?null:{tipo:"scegli",club:null,apertura:"Oggi niente contratti e niente numeri: voglio sapere una cosa di te.",
     lettura:"Quasi tutti, da bambini, hanno una squadra per cui fanno il tifo. Se la conosco, posso tenerla d'occhio per te.",
@@ -812,7 +826,7 @@ if(typeof window!=='undefined'){window.cuoreAgente2278=cuoreAgente2278;window.cu
   window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
   window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;
   window.valutaPrestitoAg2383=valutaPrestitoAg2383;window.propostePrestitoAg2383=propostePrestitoAg2383;window.quotaTitolare2383=quotaTitolare2383;
-  window.valutaVita2384=valutaVita2384;window.vitaAperta2384=vitaAperta2384;window.propostaRinnovo2384=propostaRinnovo2384;}
+  window.valutaVita2384=valutaVita2384;window.vuoleRestare2387=vuoleRestare2387;window.firmaVita2384=firmaVita2384;window.vitaAperta2384=vitaAperta2384;window.propostaRinnovo2384=propostaRinnovo2384;}
 
 /* [7.378.0 Procuratore R5 §6 «il procuratore NON deve aspettare che il giocatore lo interroghi» +
    §8 «ponte narrativo verso il mercato, con progressione»] L'INIZIATIVA.
