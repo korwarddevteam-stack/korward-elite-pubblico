@@ -4090,6 +4090,7 @@ function _buchi1745(scene){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
   try{(window.__CPM_BUCHI1745=window.__CPM_BUCHI1745||[]).push({tri:R,ms:Math.round(performance.now()-t0)});}catch(_eW){}return 1;}catch(_e){return 0;}}
 /* [giro 1747 / PO-1974] LE DITA DEI COMPAGNI. Sul corpo piu' leggero (lod2) una mano ha 66 triangoli: da vicino le dita erano schegge. Dal polso in giu' prende la mano del corpo medio (lod1), gia' in memoria: stessa
    posa, stesse ossa, stessa trama. I due pezzi si tagliano sullo stesso piano e quello nuovo entra 1 cm sotto il vecchio. Una volta al caricamento, circa 250 triangoli per mano. Rosso __CPM_NO_G1747 */
+const _BR2232=new WeakMap();
 function _mani1747(da,a){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G1747||window.__CPM_NO_G1746||window.__CPM_NO_G1745))return 0;const t0=performance.now(),TX=0.525,SOTTO=0.01;
   const br=sc=>{const r={};sc.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.geometry.index||!o.material||o.material.name!=='Material.001')return;const P=o.geometry.attributes.position;let m=0;for(let i=0;i<P.count;i++){const x=P.getX(i);if(Math.abs(x)>Math.abs(m))m=x;}r[m>0?'p':'n']=o;});return r;};
   const D=br(da),A=br(a),R=[];
@@ -4106,6 +4107,7 @@ function _mani1747(da,a){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G1
         q=met(v);sp.set(key,q);return q;};
       for(let t=0;t<I.count;t+=3){const T3=[I.getX(t),I.getX(t+1),I.getX(t+2)],S=T3.map(lato),dentro=S.filter(s=>s>=0).length;if(!dentro)continue;if(dentro===3){X.push(vert(T3[0]),vert(T3[1]),vert(T3[2]));continue;}
         const poli=[];for(let e=0;e<3;e++){const i=T3[e],j=T3[(e+1)%3],u=S[e],w=S[(e+1)%3];if(u>=0)poli.push(vert(i));if((u>=0)!==(w>=0))poli.push(mezzo(i,j));}for(let e=2;e<poli.length;e++)X.push(poli[0],poli[e-1],poli[e]);}};
+    try{const l=new THREE.BufferGeometry();for(const n of nomi)l.setAttribute(n,g.attributes[n]);l.setIndex(g.index);_BR2232.set(g,l);}catch(_eB){}/* [giro 2232] il braccio di prima, per i corpi piccoli nel quadro */
     const prima=g.index.count/3;pezzo(g,TX,false);const n0=nv;pezzo(od.geometry,TX-SOTTO,true);
     for(const n of nomi){const v=g.attributes[n],Cl=(v.isInterleavedBufferAttribute?v.data.array:v.array).constructor;g.setAttribute(n,new THREE.BufferAttribute(new Cl(B[n]),v.itemSize,v.normalized));}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(X):new Uint16Array(X),1));g.userData.mani1747={prima,dopo:X.length/3,mano:n0};R.push([prima,X.length/3]);}
