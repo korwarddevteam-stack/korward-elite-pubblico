@@ -1238,7 +1238,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     _pp912Ref.current={src:pl,out};return out;};
   const[lastSaved,setLastSaved]=useState(null);           // timestamp
   const[nationalCallupData,setNationalCallupData]=useState(null);
-  const[festa848,setFesta848]=useState(null);/* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
+  const[festa848,setFesta848]=useState(null);const vig2513Ref=React.useRef(null);/* [giro 2513] *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
   const[retirementData,setRetirementData]=useState(null);
   const[currentMatchDerby,setCurrentMatchDerby]=useState(null);
   const[interviewModal,setInterviewModal]=useState(null); // {q, paper, opponent, matchCtx}
@@ -2313,6 +2313,13 @@ const getThisWeekMatchday=()=>{
     setPlayer(p=>({...p,matchStatus:_cd116.status}));
     if(_cd116.status==="bench")notify("🪑 "+_cd116.reason,TH.warning);
     else if(_cd116.status==="not_called"){_playingMdRef.current=null;/* [P0 #3] non convocato: la gara non si apre, il riferimento si invalida */notify("⛔ Non sei convocato questa settimana.",TH.danger);setCoachDecision(null);return;}
+    /* [giro 2513 · PO-2740] la vigilia della finale di coppa col club (src/17 vigiliaClub2513): una volta per finale, mai sulla ripresa.
+       Alla chiusura si riparte da qui con le stesse scelte (modo, soli highlight); la chiave vista sta anche nel ref, perche' questa
+       chiusura di funzione legge ancora il giocatore di prima. */
+    {const _v2513=(typeof vigiliaClub2513==="function"&&vig2513Ref.current!==(player.season||1)+"|"+md.matchday)?vigiliaClub2513(player,md,opp):null;
+      try{if(typeof window!=='undefined')window.__CPM_ULT2513={md:md.matchday,tipo:md.type,scena:!!_v2513};}catch(_e){}
+      if(_v2513){vig2513Ref.current=(player.season||1)+"|"+md.matchday;const _m903=modo903Ref.current,_s166=soloHL166Ref.current;
+        setFesta848({dati:_v2513.dati,chiavi:["t:"+_v2513.chiave],poi:()=>{modoChiesto903Ref.current=_m903;soloChiesta166Ref.current=_s166;startMatch();}});setScreen("convocazione848");return;}}
     // Sprint 24A + 25C: pre-match speech based on match weight + captain status
     const mw=calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1);
     let _disc=null;
@@ -3130,7 +3137,7 @@ const getThisWeekMatchday=()=>{
       forceOffer:(cid1305)=>{try{let o=generateTransferOffer(player);/* [giro 1305] club scelto dalla sonda */if(o&&cid1305){const c=(CLUBS||[]).find(x=>x.id===cid1305);if(c)o={...o,club:c};}if(o)setTransferOffer(o);return !!o;}catch(e){return "error:"+(e&&e.message);}},/* [24/09 POC] la sonda dell'offerta (situazione del club offerente) */
       bordoCampo876:(forza)=>{try{const md=getThisWeekMatchday();if(!md)return "nessuna gara";if(!forza&&!bigMatch876(player,md))return false;const nc=compito876(player,md);if(!nc)return false;setPlayer(p=>({...p,compito876:nc}));return nc;}catch(e){return "error:"+(e&&e.message);}},/* [giro 876] solo collaudo: assegna il compito di questa settimana (forza = anche se non e' un big match) */
       compito876:()=>{try{return player.compito876||null;}catch(e){return null;}},
-      fine2464:(r)=>{try{onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:7,minutesPlayed:90,opponent:"Francia",context:"euroMondiale_ko",...(r||{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2464] solo collaudo: la fine VERA di una gara di Europeo/Mondiale col risultato chiesto */
+      fine2464:(r)=>{try{if(r&&r.mt)matchTypeRef.current=r.mt;/* [giro 2514] collaudo delle finali di club */onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:7,minutesPlayed:90,opponent:"Francia",context:"euroMondiale_ko",...(r||{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2464] solo collaudo: la fine VERA di una gara di Europeo/Mondiale col risultato chiesto */
       fine965:(r)=>{try{onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:6.5,minutesPlayed:90,opponent:(player.compito876&&player.compito876.opp)||null,...(r||{}),context:"career"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 965] solo collaudo: la fine VERA di una gara di campionato (onMatchEnd) col risultato chiesto, per giudicare la verifica del compito */
       stato965:()=>{try{const d=(player.diary||[]).filter(x=>x&&x.e==="🎯");return {fiducia:player.coachTrust,compito:player.compito876||null,diario:d.length,ultimaDiario:d.length?d[d.length-1].headline:null,log965:(player.log||[]).slice(0,6).filter(x=>/^🎯 Compito/.test(x))};}catch(e){return "error:"+(e&&e.message);}},
       misterUfficio862:(tema)=>{try{const d=(COACH_DIALOGUES||[]).find(x=>x&&x.proactive&&(tema?x.ufficio===tema:!x.ufficio));if(!d)return false;setCoachModal({dialogue:d,chosen:null,proactive:true});return d.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 862] solo collaudo: apre il colloquio di un tema (null = uno qualunque, fuori dall'ufficio) */
@@ -6115,6 +6122,10 @@ const getThisWeekMatchday=()=>{
       if(result.won&&result.context==="euro_ko")setTimeout(()=>notify(`🌍 PASSA il turno europeo! Prossimo avversario in programma.`,TH.success),300);
       if(result.context==="euro_ko"&&result.won){const _r=player.euro;if(_r?.competition)setTimeout(()=>{const _sg=euroSig(_r.competition);if(_r.phase==="r16")notify(`🏆 Ai Quarti di Finale ${_sg}!`,"#f59e0b",2500);else if(_r.phase==="quarti")notify(`🏆 In SEMIFINALE ${_sg}!`,"#f59e0b",2500);else if(_r.phase==="sf")notify(`🏆 In FINALE ${_sg}!`,"#f59e0b",2500);/* [5.97.0] _r.phase = turno appena VINTO */},800);}
       setScreen("dashboard");setTab("dashboard");/*[7.95.0] via la 2ª schermata post-partita redondante: il riepilogo ended (ora in stile giornale) e l unico post-partita*/
+      /* [giro 2514 · PO-2741] finale europea giocata: chiusura col cammino e i tuoi numeri (vinta: senza titolo, la premiazione c'e' gia' stata) */
+      if(result.context==="euro_ko"&&player.euro?.phase==="final"&&typeof chiusuraClub2514==="function"){const _wE=result.won||(result.drew&&koShootoutWin(player,"euroko|"+(player.season||1)+"|final"));
+        const _d2514=chiusuraClub2514(player,"euro",result,_wE);try{if(typeof window!=='undefined')window.__CPM_ULT2514={tipo:"euro",vinta:!!_wE,scena:!!_d2514};}catch(_e){}
+        if(_d2514){setFesta848({dati:_d2514,chiavi:[],iv:_iv243});setScreen("convocazione848");return;}}
       _iv243();
       return;
     }
@@ -6281,6 +6292,11 @@ const getThisWeekMatchday=()=>{
       if(isCupFinal)setTimeout(()=>notify("🏆🏆 HAI VINTO LA COPPA NAZIONALE! Straordinario!","#f59e0b"),2000);
     }
     _intervistaPost231();/* [giro 19 PO-243] l'intervista post partita vive in una funzione sola, chiamata anche dai rami Nazionale/Europeo/Mondiale */
+    /* [giro 2514 · PO-2741] finale di Coppa Nazionale giocata: chiusura col cammino e i tuoi numeri (vinta: senza il titolo, la premiazione
+       c'e' gia' stata). L'intervista resta in coda e si apre al ritorno alla Home. */
+    if(cupCalEntry&&(player.cup?.round||1)===4&&typeof chiusuraClub2514==="function"){const _d2514=chiusuraClub2514(player,"cup",result,isCupWon);
+      try{if(typeof window!=='undefined')window.__CPM_ULT2514={tipo:"cup",vinta:!!isCupWon,scena:!!_d2514};}catch(_e){}
+      if(_d2514){setFesta848({dati:_d2514,chiavi:[]});setScreen("convocazione848");}}
     // S11.4 / Sprint 28: derby morale swing + worldMemory
     if(currentMatchDerby){
       const drbyName=currentMatchDerby.name||"Derby";
@@ -8920,7 +8936,7 @@ const getThisWeekMatchday=()=>{
   }
 
   if(screen==="convocazione848"&&festa848)return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
-    <div style={{minHeight:"100vh",background:TH.bg}}><Convocazione848 dati={festa848.dati} onChiudi={()=>{const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;setFesta848(null);if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");}}/></div>);
+    <div style={{minHeight:"100vh",background:TH.bg}}><Convocazione848 dati={festa848.dati} onChiudi={()=>{const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");}}/></div>);
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
