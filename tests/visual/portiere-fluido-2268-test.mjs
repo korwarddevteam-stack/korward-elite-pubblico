@@ -8,12 +8,13 @@
    D rialzata: salto della velocita' del bacino fra due fotogrammi, u/s (massimo)               verde <= 4    rosso >= 8    (2269, 2271)
    E si volta verso il pallone: velocita' massima, rad/s (massimo)                              verde <= 4    rosso >= 7    (2270)
    [giro 2660] gi6 tiro fuori aggiunta: con le camere e le clip di adesso il difetto D vecchio (8,07 u/s) si vede solo li' (gi1 e gi70 rosse: 3,7 e 0,7).
-   Rosso = __CPM_NO_G2268, 2268B, 2269, 2270, 2271, 2271B, 2272, e 2323 (il suo raccordo delle braccia copre il difetto del 2271B: senza, C rosso dava 12) e 2314 (sfuma la stessa correzione del gomito: C rosso dava 4). Scena non giudicata = rosso (una ripetizione). CPM_BRACCIO=verde|rosso. */
+   Rosso = __CPM_NO_G2268, 2268B, 2269, 2270, 2271, 2271B, 2272, e 2323 (il suo raccordo delle braccia copre il difetto del 2271B: senza, C rosso dava 12) e 2314 (sfuma la stessa correzione del gomito: C rosso dava 4).
+   Dal 7.999.719 anche 2541 e 2542 (costruzione del tiro e passo del pallone cambiati: gi6 e gi70 arrivano al tuffo in un altro modo, C rosso dava 16 e D 4; con la geometria di prima 54 e 9,7). Scena non giudicata = rosso (una ripetizione). Il solo braccio rosso si ripete una volta se una misura non separa (B da 2 a 7,4 da una corsa all'altra, dipende da dove parte il portiere): vale il massimo. CPM_BRACCIO=verde|rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const CASI = [{ g: 6, o: 'fail', k: 'wide', n: 'If' }, { g: 1, o: 'fail', k: 'saved', n: 'Id' }, { g: 70, o: 'fail', k: 'wide', n: 'Ig' }, { g: 97, o: 'success', k: '', n: 'Ib' }, { g: 3, o: 'success', k: '', n: 'If' }];
-const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2314', '2323'].map(x => '__CPM_NO_G' + x);
+const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2314', '2323', '2541', '2542'].map(x => '__CPM_NO_G' + x);
 const srv = await startServer(), b = await launchBrowser();
 
 async function scena(c, rosso) {
@@ -65,7 +66,7 @@ const braccio = async rosso => { const o = [], q = CASI.slice(); await Promise.a
   if (o.some(x => x.err)) return null;
   return { A: med(o.map(x => x.A)), B: o.reduce((s, x) => s + x.B, 0) / o.length, C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 70).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
 const SV = { A: 11, B: 1.25, C: 18, D: 4, E: 4 }, SR = { A: 13, B: 2.5, C: 30, D: 8, E: 7 }, solo = process.env.CPM_BRACCIO || ''; const motivi = [];
-for (const r of [false, true]) { if (solo && solo !== (r ? 'rosso' : 'verde')) continue; const m = await braccio(r);
+for (const r of [false, true]) { if (solo && solo !== (r ? 'rosso' : 'verde')) continue; let m = await braccio(r); if (r && m && Object.keys(SR).some(k => m[k] < SR[k])) { console.log('  braccio rosso sotto soglia: una ripetizione, vale il massimo delle due corse'); const n = await braccio(r); if (n) for (const k in n) m[k] = Math.max(m[k], n[k]); }
   if (!m) { motivi.push(`braccio ${r ? 'rosso' : 'verde'} non giudicato`); continue; }
   for (const k in SV) if (r ? m[k] < SR[k] : m[k] > SV[k]) motivi.push(`${r ? 'rosso' : 'verde'} ${k} ${m[k].toFixed(2)} (soglia ${r ? '>= ' + SR[k] : '<= ' + SV[k]})`);
   console.log(`${r ? 'ROSSO' : 'VERDE'}: ${Object.entries(m).map(([k, x]) => k + ' ' + x.toFixed(2)).join(' · ')}`); }
