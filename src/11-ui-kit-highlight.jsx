@@ -109,6 +109,7 @@ const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="
     gold:{background:"linear-gradient(135deg,#f59e0b,#d97706)",color:"#fff",fontWeight:800},
     festa:{background:TH.festaGrad,color:TH.festaInk,fontWeight:FW.black,boxShadow:"0 8px 30px "+TH.festaGlow},/* [giro 23 PO-251 «Oro da festa»] SOLO momenti di trofeo (festa «CAMPIONI!», coppe): oro pieno, inchiostro scuro */
   };
+  if(typeof _F2794==="function"&&_F2794())vs.ghost={background:"transparent",color:TINTE.testo,border:"1px solid "+TINTE.sec};/* [giro 2794] nella prova al buio il tasto grigio su scuro sembrava spento */
   if(_g235())vs.primary={...stileTasto235(suClub,tinta235),fontSize:Math.round((_BTN_SIZE[size]||_BTN_SIZE.md).fontSize*1.15),borderRadius:RAD.md};/* [giro 235] la regola unica; il carattere TV e' stretto: corpo +15% per la stessa lettura */
   const sz=_BTN_SIZE[size]||_BTN_SIZE.md;
   const isOff=disabled||loading;
@@ -320,9 +321,10 @@ function FormaV2({lista,lato=18,vps=false}){
   const L=(lista||[]).slice(-5);if(!L.length)return null;
   /* [giro 1009 · PO-555] vps: V/P/S (vittoria · pareggio · sconfitta) come li legge il giocatore; di default restano V/N/P degli altri posti. Rosso __CPM_NO_G1009 = V/N/P anche nella «Prossima». */
   const es=vps&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009)?((m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"]):((m)=>m.won?["V","#4ade80"]:m.drew?["N","#e5e7eb"]:["P","#fca5a5"]);
+  const seg=typeof _F2794==="function"&&_F2794()?((l)=>({V:"✓",N:"=",P:vps?"=":"✕",S:"✕"})[l]):((l)=>l);/* [giro 2794] nel filo segni al posto delle lettere: «P» qui era pari, in classifica persa */
   return(<div data-cpm="forma-v2" role="img" aria-label={"Forma: "+L.map(m=>es(m)[0]).join(" ")} style={{display:"flex",gap:3}}>
     {L.map((m,i)=>{const e=es(m);const r=(m.homeScore!=null&&m.awayScore!=null)?(" "+m.homeScore+"-"+m.awayScore):"";
-      return <span key={i} title={(m.opponent||"")+r} style={{width:lato,height:lato,borderRadius:RAD.xs,background:e[1],color:TINTE.bg,display:"inline-flex",alignItems:"center",justifyContent:"center",...fsTV(FS.caption,FW.bold)}}>{e[0]}</span>;})}
+      return <span key={i} title={(m.opponent||"")+r} style={{width:lato,height:lato,borderRadius:RAD.xs,background:e[1],color:TINTE.bg,display:"inline-flex",alignItems:"center",justifyContent:"center",...fsTV(FS.caption,FW.bold)}}>{seg(e[0])}</span>;})}
   </div>);}
 /* il ritratto dell'eroe: lo stesso volto della testata (catalogo VOLTI23), ripiego sull'avatar disegnato */
 function RitrattoV2({nome,avatarId,w,h}){

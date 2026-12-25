@@ -3802,7 +3802,7 @@ function luogo2794(t){if(typeof t!=="string"||!_F2794())return t;
 const BENVENUTO2794={icon:"🌟",title:"Benvenuto, {name}!",text:"Il tasto bianco in basso è sempre la tua prossima mossa: se non sai cosa fare, premi quello. In cima vedi la stagione, settimana per settimana."};
 const PASSI2794=[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento. In «Adesso» vedi una cosa alla volta: prima quello che devi decidere, poi la prossima partita. Il tasto bianco in basso è sempre la tua prossima mossa."},
-  {icon:"🗓️",title:"La stagione in cima",text:"Ogni casella è una settimana: tocca quella che ti interessa per vedere partita e risultato. «Ci penso dopo» lascia una scelta in sospeso fino alla settimana successiva."},
+  {icon:"🗓️",title:"La stagione in cima",text:"Ogni casella è una settimana: tocca quella che ti interessa per vedere partita e risultato. «Tienila per dopo» lascia una scelta in sospeso fino alla settimana successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto diventa «Gioca»: seguila tutta o «Gioca solo i momenti salienti». Quando l'azione arriva a te la partita si ferma: a volte ti sposti con le frecce, poi scegli la giocata."},
   {icon:"⏩",title:"La freccia va avanti nel tempo",text:"La freccia dorata (dopo 2 partite) salta le settimane e si ferma solo su ciò che conta. Se è in pausa ti dice perché. «Simula», sotto la partita, fa giocare solo quella."},
   {icon:"🧭",title:"Tu, Squadra, Affari",text:"«Tu»: forma, numeri e storia. «Squadra»: classifica, calendario, coppe e rosa. «Affari»: contratto, offerte e soldi. Opzioni e guida: ingranaggio in «Tu». Buona carriera!"},
@@ -4862,7 +4862,8 @@ const _CSS2794=`.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([d
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
 .cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
 .f2794-corpo>div{border:0!important;border-radius:0!important;margin-bottom:0!important;box-shadow:none!important;background:transparent!important}
-.f2794-corpo[data-t="1"]>div>button[aria-expanded]{display:none!important}.f2794-corpo[data-t="1"]>div>div:first-of-type{display:none!important}.f2794-corpo [data-intro1253]{display:none!important}`;
+.f2794-corpo[data-t="1"]>div>button[aria-expanded]{display:none!important}.f2794-corpo[data-t="1"]>div>div:first-of-type{display:none!important}.f2794-corpo [data-intro1253]{display:none!important}
+.f2794-vista [data-cpm="riepilogo1243-perche"]:not(:has([data-cpm="apri2120"])){display:none!important}.f2794-vista [data-cpm="riepilogo1243-squadra"]{border-top:0!important;padding-top:0!important}`;
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario}){
   const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
@@ -4872,9 +4873,10 @@ function Filo2794({player,chiave,onCalendario}){
   const col=(r)=>r.won?"#4ade80":r.drew?"#e5e7eb":"#fca5a5";
   const sel=ap&&per[ap]||null;
   return(<section data-cpm="filo2794" aria-label="La stagione, settimana per settimana" style={{marginBottom:_sb(SP.md)}}>
+    <div data-cpm="dove2794" className="cpm-num" style={{display:"flex",justifyContent:"space-between",gap:SP.sm,fontSize:FS.small,lineHeight:1.3,color:TINTE.sec,padding:"0 2px 6px"}}><span style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{(player.club&&(player.club.n||player.club.name))||""}</span><span style={{flexShrink:0,fontWeight:FW.bold,color:TINTE.testo}}>{"Settimana "+w}</span></div>
     <div ref={rif} className="f2794-filo">
       {Array.from({length:38},(_,i)=>i+1).map(k=>{const L=per[k]||[],m=L[0],r=m&&m.played&&m.result,qui=k===w,oro=!r&&(k===chiave||(m&&m.type&&m.type!=="league"));
-        const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):"–";
+        const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):k<w?"–":"riposo";
         return(<button key={k} type="button" data-w={k} data-qui={qui?1:undefined} aria-current={qui?"date":undefined} aria-label={"Settimana "+k+(m?", "+(m.opponentName||"")+(r?" "+t:""):", riposo")+(qui?", adesso":"")} aria-expanded={ap===k} onClick={()=>setAp(ap===k?null:k)}
           className="cpm-press" style={{flex:"0 0 auto",minWidth:46,minHeight:46,padding:"4px 5px",borderRadius:RAD.sm,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,
             border:"1px solid "+(qui?TINTE.testo:oro?TINTE.oro:ap===k?TINTE.sec:TINTE.bordo),background:qui?TINTE.testo:TINTE.sup,color:qui?TINTE.bg:k<w?TINTE.sec:TINTE.testo}}>
@@ -4897,7 +4899,7 @@ function Momento2794({v,n,tot,corpo,onDopo}){
         <span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{v.t}</span></span>
     </div>
     {corpo}
-    <button type="button" data-cpm="momento2794-dopo" onClick={onDopo} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,background:"transparent",border:0,borderTop:"1px solid "+TINTE.bordo,color:TINTE.sec,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Ci penso dopo ›</button>
+    <button type="button" data-cpm="momento2794-dopo" onClick={onDopo} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,background:"transparent",border:0,borderTop:"1px solid "+TINTE.bordo,color:TINTE.sec,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Tienila per dopo ›</button>
   </section>);}
 /* la settimana senza partita: che cosa succede adesso e chi arriva dopo */
 function Settimana2794({cs,passi,poi,infortunio}){
@@ -4911,12 +4913,11 @@ function Settimana2794({cs,passi,poi,infortunio}){
 /* il fondo di ogni scheda: il passo da fare e la freccia del tempo, sulla stessa riga */
 function Barra2794({cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"4px 10px",minWidth:0};
-  const taglia={maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"};
   return(<div data-cpm="barra2794" style={{display:"flex",gap:8,padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
     {corsa?<button type="button" data-cpm="ferma2794" onClick={onFerma} className="cpm-press" style={{...b,flex:"1 1 0",border:"1px solid "+TINTE.testo,background:"transparent",color:TINTE.testo,...fsTV(FS.bodyLg,FW.bold),cursor:"pointer"}}>{ferma?"Mi fermo a fine settimana…":"Ferma il salto"}</button>:<>
     <button type="button" data-cpm="gioca2794" onClick={cs.disabled?undefined:onGo} disabled={!!cs.disabled} className={cs.disabled?"":"cpm-press"} style={{...b,flex:"1 1 0",border:0,background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer"}}>
       <span title={cs.label} style={{...fsTV(FS.bodyLg,FW.black),lineHeight:1.15,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{cs.label}</span>
-      {cs.sub&&<span data-tronca263="" title={cs.sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,...taglia}}>{cs.sub}</span>}
+      {cs.sub&&<span data-tronca263="" title={cs.sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{cs.sub}</span>}
     </button>
     {freccia&&<button type="button" data-cpm="freccia2794" data-ferma={freccia.off?1:0} onClick={onFreccia} aria-label={freccia.off?"Salto in pausa: "+freccia.t:"Vai al prossimo momento, "+freccia.t} className="cpm-press" style={{...b,flex:"0 0 auto",minWidth:78,maxWidth:"34%",border:"1px solid "+(freccia.off?TINTE.bordo:TINTE.oro),background:freccia.off?"transparent":TINTE.oro,color:freccia.off?TINTE.sec:TINTE.bg,cursor:"pointer"}}>
       <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{freccia.off?<path d="M8 4v12M16 4v12"/>:<path d="M4 3l7 7-7 7M13 3l7 7-7 7"/>}</svg>

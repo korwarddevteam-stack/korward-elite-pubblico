@@ -17172,6 +17172,7 @@ const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="
     gold:{background:"linear-gradient(135deg,#f59e0b,#d97706)",color:"#fff",fontWeight:800},
     festa:{background:TH.festaGrad,color:TH.festaInk,fontWeight:FW.black,boxShadow:"0 8px 30px "+TH.festaGlow},/* [giro 23 PO-251 «Oro da festa»] SOLO momenti di trofeo (festa «CAMPIONI!», coppe): oro pieno, inchiostro scuro */
   };
+  if(typeof _F2794==="function"&&_F2794())vs.ghost={background:"transparent",color:TINTE.testo,border:"1px solid "+TINTE.sec};/* [giro 2794] nella prova al buio il tasto grigio su scuro sembrava spento */
   if(_g235())vs.primary={...stileTasto235(suClub,tinta235),fontSize:Math.round((_BTN_SIZE[size]||_BTN_SIZE.md).fontSize*1.15),borderRadius:RAD.md};/* [giro 235] la regola unica; il carattere TV e' stretto: corpo +15% per la stessa lettura */
   const sz=_BTN_SIZE[size]||_BTN_SIZE.md;
   const isOff=disabled||loading;
@@ -17383,9 +17384,10 @@ function FormaV2({lista,lato=18,vps=false}){
   const L=(lista||[]).slice(-5);if(!L.length)return null;
   /* [giro 1009 · PO-555] vps: V/P/S (vittoria · pareggio · sconfitta) come li legge il giocatore; di default restano V/N/P degli altri posti. Rosso __CPM_NO_G1009 = V/N/P anche nella «Prossima». */
   const es=vps&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009)?((m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"]):((m)=>m.won?["V","#4ade80"]:m.drew?["N","#e5e7eb"]:["P","#fca5a5"]);
+  const seg=typeof _F2794==="function"&&_F2794()?((l)=>({V:"✓",N:"=",P:vps?"=":"✕",S:"✕"})[l]):((l)=>l);/* [giro 2794] nel filo segni al posto delle lettere: «P» qui era pari, in classifica persa */
   return(<div data-cpm="forma-v2" role="img" aria-label={"Forma: "+L.map(m=>es(m)[0]).join(" ")} style={{display:"flex",gap:3}}>
     {L.map((m,i)=>{const e=es(m);const r=(m.homeScore!=null&&m.awayScore!=null)?(" "+m.homeScore+"-"+m.awayScore):"";
-      return <span key={i} title={(m.opponent||"")+r} style={{width:lato,height:lato,borderRadius:RAD.xs,background:e[1],color:TINTE.bg,display:"inline-flex",alignItems:"center",justifyContent:"center",...fsTV(FS.caption,FW.bold)}}>{e[0]}</span>;})}
+      return <span key={i} title={(m.opponent||"")+r} style={{width:lato,height:lato,borderRadius:RAD.xs,background:e[1],color:TINTE.bg,display:"inline-flex",alignItems:"center",justifyContent:"center",...fsTV(FS.caption,FW.bold)}}>{seg(e[0])}</span>;})}
   </div>);}
 /* il ritratto dell'eroe: lo stesso volto della testata (catalogo VOLTI23), ripiego sull'avatar disegnato */
 function RitrattoV2({nome,avatarId,w,h}){
@@ -89979,7 +89981,7 @@ function luogo2794(t){if(typeof t!=="string"||!_F2794())return t;
 const BENVENUTO2794={icon:"🌟",title:"Benvenuto, {name}!",text:"Il tasto bianco in basso è sempre la tua prossima mossa: se non sai cosa fare, premi quello. In cima vedi la stagione, settimana per settimana."};
 const PASSI2794=[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento. In «Adesso» vedi una cosa alla volta: prima quello che devi decidere, poi la prossima partita. Il tasto bianco in basso è sempre la tua prossima mossa."},
-  {icon:"🗓️",title:"La stagione in cima",text:"Ogni casella è una settimana: tocca quella che ti interessa per vedere partita e risultato. «Ci penso dopo» lascia una scelta in sospeso fino alla settimana successiva."},
+  {icon:"🗓️",title:"La stagione in cima",text:"Ogni casella è una settimana: tocca quella che ti interessa per vedere partita e risultato. «Tienila per dopo» lascia una scelta in sospeso fino alla settimana successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto diventa «Gioca»: seguila tutta o «Gioca solo i momenti salienti». Quando l'azione arriva a te la partita si ferma: a volte ti sposti con le frecce, poi scegli la giocata."},
   {icon:"⏩",title:"La freccia va avanti nel tempo",text:"La freccia dorata (dopo 2 partite) salta le settimane e si ferma solo su ciò che conta. Se è in pausa ti dice perché. «Simula», sotto la partita, fa giocare solo quella."},
   {icon:"🧭",title:"Tu, Squadra, Affari",text:"«Tu»: forma, numeri e storia. «Squadra»: classifica, calendario, coppe e rosa. «Affari»: contratto, offerte e soldi. Opzioni e guida: ingranaggio in «Tu». Buona carriera!"},
@@ -91039,7 +91041,8 @@ const _CSS2794=`.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([d
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
 .cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
 .f2794-corpo>div{border:0!important;border-radius:0!important;margin-bottom:0!important;box-shadow:none!important;background:transparent!important}
-.f2794-corpo[data-t="1"]>div>button[aria-expanded]{display:none!important}.f2794-corpo[data-t="1"]>div>div:first-of-type{display:none!important}.f2794-corpo [data-intro1253]{display:none!important}`;
+.f2794-corpo[data-t="1"]>div>button[aria-expanded]{display:none!important}.f2794-corpo[data-t="1"]>div>div:first-of-type{display:none!important}.f2794-corpo [data-intro1253]{display:none!important}
+.f2794-vista [data-cpm="riepilogo1243-perche"]:not(:has([data-cpm="apri2120"])){display:none!important}.f2794-vista [data-cpm="riepilogo1243-squadra"]{border-top:0!important;padding-top:0!important}`;
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario}){
   const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
@@ -91049,9 +91052,10 @@ function Filo2794({player,chiave,onCalendario}){
   const col=(r)=>r.won?"#4ade80":r.drew?"#e5e7eb":"#fca5a5";
   const sel=ap&&per[ap]||null;
   return(<section data-cpm="filo2794" aria-label="La stagione, settimana per settimana" style={{marginBottom:_sb(SP.md)}}>
+    <div data-cpm="dove2794" className="cpm-num" style={{display:"flex",justifyContent:"space-between",gap:SP.sm,fontSize:FS.small,lineHeight:1.3,color:TINTE.sec,padding:"0 2px 6px"}}><span style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{(player.club&&(player.club.n||player.club.name))||""}</span><span style={{flexShrink:0,fontWeight:FW.bold,color:TINTE.testo}}>{"Settimana "+w}</span></div>
     <div ref={rif} className="f2794-filo">
       {Array.from({length:38},(_,i)=>i+1).map(k=>{const L=per[k]||[],m=L[0],r=m&&m.played&&m.result,qui=k===w,oro=!r&&(k===chiave||(m&&m.type&&m.type!=="league"));
-        const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):"–";
+        const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):k<w?"–":"riposo";
         return(<button key={k} type="button" data-w={k} data-qui={qui?1:undefined} aria-current={qui?"date":undefined} aria-label={"Settimana "+k+(m?", "+(m.opponentName||"")+(r?" "+t:""):", riposo")+(qui?", adesso":"")} aria-expanded={ap===k} onClick={()=>setAp(ap===k?null:k)}
           className="cpm-press" style={{flex:"0 0 auto",minWidth:46,minHeight:46,padding:"4px 5px",borderRadius:RAD.sm,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,
             border:"1px solid "+(qui?TINTE.testo:oro?TINTE.oro:ap===k?TINTE.sec:TINTE.bordo),background:qui?TINTE.testo:TINTE.sup,color:qui?TINTE.bg:k<w?TINTE.sec:TINTE.testo}}>
@@ -91074,7 +91078,7 @@ function Momento2794({v,n,tot,corpo,onDopo}){
         <span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{v.t}</span></span>
     </div>
     {corpo}
-    <button type="button" data-cpm="momento2794-dopo" onClick={onDopo} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,background:"transparent",border:0,borderTop:"1px solid "+TINTE.bordo,color:TINTE.sec,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Ci penso dopo ›</button>
+    <button type="button" data-cpm="momento2794-dopo" onClick={onDopo} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,background:"transparent",border:0,borderTop:"1px solid "+TINTE.bordo,color:TINTE.sec,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Tienila per dopo ›</button>
   </section>);}
 /* la settimana senza partita: che cosa succede adesso e chi arriva dopo */
 function Settimana2794({cs,passi,poi,infortunio}){
@@ -91088,12 +91092,11 @@ function Settimana2794({cs,passi,poi,infortunio}){
 /* il fondo di ogni scheda: il passo da fare e la freccia del tempo, sulla stessa riga */
 function Barra2794({cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"4px 10px",minWidth:0};
-  const taglia={maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"};
   return(<div data-cpm="barra2794" style={{display:"flex",gap:8,padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
     {corsa?<button type="button" data-cpm="ferma2794" onClick={onFerma} className="cpm-press" style={{...b,flex:"1 1 0",border:"1px solid "+TINTE.testo,background:"transparent",color:TINTE.testo,...fsTV(FS.bodyLg,FW.bold),cursor:"pointer"}}>{ferma?"Mi fermo a fine settimana…":"Ferma il salto"}</button>:<>
     <button type="button" data-cpm="gioca2794" onClick={cs.disabled?undefined:onGo} disabled={!!cs.disabled} className={cs.disabled?"":"cpm-press"} style={{...b,flex:"1 1 0",border:0,background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer"}}>
       <span title={cs.label} style={{...fsTV(FS.bodyLg,FW.black),lineHeight:1.15,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{cs.label}</span>
-      {cs.sub&&<span data-tronca263="" title={cs.sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,...taglia}}>{cs.sub}</span>}
+      {cs.sub&&<span data-tronca263="" title={cs.sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{cs.sub}</span>}
     </button>
     {freccia&&<button type="button" data-cpm="freccia2794" data-ferma={freccia.off?1:0} onClick={onFreccia} aria-label={freccia.off?"Salto in pausa: "+freccia.t:"Vai al prossimo momento, "+freccia.t} className="cpm-press" style={{...b,flex:"0 0 auto",minWidth:78,maxWidth:"34%",border:"1px solid "+(freccia.off?TINTE.bordo:TINTE.oro),background:freccia.off?"transparent":TINTE.oro,color:freccia.off?TINTE.sec:TINTE.bg,cursor:"pointer"}}>
       <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{freccia.off?<path d="M8 4v12M16 4v12"/>:<path d="M4 3l7 7-7 7M13 3l7 7-7 7"/>}</svg>
@@ -91737,7 +91740,7 @@ function RiepilogoCorsa1243({fn,titolo,clubCol,onApri}){const r=fn.rec1243||{};c
   const ord=(n)=>n+"º";
   let riga=null;if(sq&&sq.pos&&sq.rivale){const rv=sq.rivale,g=Math.abs(rv.gap);
     riga=(sq.pos===1?(rv.gap>0?("Primo, +"+rv.gap+" sul "+rv.n):("Primo, a pari punti col "+rv.n)):(ord(sq.pos)+", "+(g===0?"a pari punti col ":"a "+g+(g===1?" punto":" punti")+" dal ")+rv.n));}
-  let mossa=null;if(sq&&sq.rivale&&sq.rivale.dGap){const d=sq.rivale.dGap;mossa={t:(d>0?(sq.pos===1?"allungo di ":"recuperati ")+d:(sq.pos===1?"il vantaggio cala di ":"persi ")+(-d))+(Math.abs(d)===1?" punto":" punti"),c:d>0?TH.txGreen:TH.txRed};}
+  let mossa=null;if(sq&&sq.rivale&&sq.rivale.dGap&&!_F2794()){/* [giro 2794] «da 3º a 5º · recuperati 1 punto»: chi non conosce il gioco non lo capisce, il posto basta */const d=sq.rivale.dGap;mossa={t:(d>0?(sq.pos===1?"allungo di ":"recuperati ")+d:(sq.pos===1?"il vantaggio cala di ":"persi ")+(-d))+(Math.abs(d)===1?" punto":" punti"),c:d>0?TH.txGreen:TH.txRed};}
   return(<div data-cpm="riepilogo1243" style={{display:"flex",flexDirection:"column",gap:SP.md,marginTop:SP.sm,padding:SP.lg,borderRadius:RAD.lg,background:TH.card,border:"1px solid "+TH.cardBorder,borderLeft:"4px solid "+(_tinta1243(clubCol)||TH.brandText)}}>
     <div data-cpm="riepilogo1243-perche" style={{display:"flex",flexDirection:"column",gap:4}}>
       {eb("Perché mi sono fermato")}
@@ -91944,7 +91947,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[tab,setTab]=useState(_initTab);
   /* [giro 2794 · PO-3021] «Il filo» (src/17): _fil acceso o spento, _pz2794 i pezzi della Home che si disegnano altrove, _casa la scheda dove vive un dato */
   const _fil=_F2794(),_pz2794={};const _fermo2794=(k,n)=>{if(!_fil)return n;_pz2794[k]=n||null;return null;};const _casa=(t)=>tab===(_fil?t:"dashboard");
-  const[dopo2794,setDopo2794]=useState({w:"",k:[]});const[altre2794,setAltre2794]=useState(false);
+  const[dopo2794,setDopo2794]=useState({w:"",k:[]});const[altre2794,setAltre2794]=useState(false);const[vista2810,setVista2810]=useState("storia");/* quale pagina della scheda Tu: attributi o storia */const[racc2794,setRacc2794]=useState(null),visto2794=useRef(null);/* il racconto del salto: aperto a mano · fermata gia' gestita da una scelta */
   useEffect(()=>{try{window.__CPM_CTX1573={s:player&&player.season,w:player&&player.week,tab,pro:player&&player.proStatus};}catch(_e){}},[tab,player&&player.season,player&&player.week,player&&player.proStatus]);/* [giro 1573] il punto del gioco per «Segnala un problema» (src/07): solo stagione, settimana e scheda */
   const[agentIntro,setAgentIntro]=useState(null);
   const[_chiedi,setChiedi]=useState(null);/* [Voce nuova · squadra del cuore / estero] dialogo «Chiedi al procuratore» — effimero */
@@ -100883,9 +100886,15 @@ const getThisWeekMatchday=()=>{
     let mom=null;if(v0){const v=v0.node?v0:_tit1253(v0.k);const c=v0.node?v0.corpo:_sc199[v0.k];
       mom=<Momento2794 key={v0.k} v={{...v,k:v0.k}} n={voci.length-coda.length+1} tot={voci.length} onDopo={()=>{setDopo2794({w:sw,k:[...dopo,v0.k]});_scorri113(false);}} corpo={<div className="f2794-corpo" data-t={v0.node?0:1}>{c}</div>}/>;}
     const poi=!_pz2794.gara&&(player.calendar||[]).filter(m=>m&&!m.played&&m.week>(player.week||1)).sort((a,b)=>a.week-b.week)[0];
-    return(<>{mom||<>
+    if(mom&&salto)visto2794.current=saltaFine163;const fn=saltaFine163,rec=fn&&fn.rec1243||{},rs=rec.squadra,gia=!!fn&&visto2794.current===fn,ap=!mom&&!gia||racc2794===fn;
+    /* con una scelta aperta il racconto del salto e' una riga sotto: la scelta resta in testa e il racconto non invecchia */
+    const racconto=salto&&<>{(mom||gia)&&<button type="button" data-cpm="racconto2794" aria-expanded={ap} onClick={()=>setRacc2794(ap?null:fn)} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:52,padding:"8px 14px",marginBottom:_sb(SP.sm),flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
+      <span style={{minWidth:0}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold}}>{fn.sett>0?"Com'è andata in "+(fn.sett===1?"1 settimana":fn.sett+" settimane"):"Il salto si è fermato subito"}</span>
+      {rs&&<span className="cpm-num" style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.35}}>{[rs.v&&rs.v+(rs.v===1?" vinta":" vinte"),rs.n&&rs.n+" pari",rs.pe&&rs.pe+(rs.pe===1?" persa":" perse"),rs.pos&&"ora "+rs.pos+"º"].filter(Boolean).join(" · ")}</span>}</span><span aria-hidden="true" style={{color:TINTE.sec,transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span></button>}
+      {ap&&<div className={mom||gia?"f2794-vista":undefined}>{salto}</div>}</>;
+    return(<>{mom?<>{mom}{racconto}</>:<>
       {voci.length>0&&<button type="button" data-cpm="riprendi2794" onClick={()=>setDopo2794({w:sw,k:[]})} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm),borderColor:TINTE.oro}}><span style={{fontSize:FS.small,fontWeight:FW.bold}}>{voci.length===1?"Hai lasciato una scelta per dopo":"Hai lasciato "+voci.length+" scelte per dopo"}</span><span style={{color:TINTE.oro,fontSize:FS.small,fontWeight:FW.bold}}>Riprendi ›</span></button>}
-      {salto}
+      {racconto}
       {_pz2794.gara?<div className="f2794-gara">{_pz2794.gara}</div>:<Settimana2794 cs={cs} passi={_passi2545(cs)} poi={poi||null}/>}</>}{_g621()&&_mercVis621&&!_unMerc2392()&&<button type="button" data-cpm="mercato2794" onClick={()=>{setSub2466a("merc");goTab("agente");}} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>{[5,23].includes(player.week||1)?"Ultima settimana di mercato":"Mercato aperto fino alla settimana "+((player.week||1)<=5?5:23)}</span><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>}{_pz2794.nov1}{_pz2794.nov2}</>);};
   /* il fondo delle quattro schede: in Adesso il resto della settimana, raccolto; nelle altre le porte verso le schermate intere */
   /* una porta puo' aprire una sezione precisa di una schermata lunga: la trova aperta e in vista */
@@ -100894,7 +100903,7 @@ const getThisWeekMatchday=()=>{
     return(<>
       {tab==="dashboard"&&<><button type="button" data-cpm="altre2794" aria-expanded={altre2794} onClick={()=>setAltre2794(a=>!a)} className="cpm-press cpm-focus" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>Cosa succede intorno a te</span><span aria-hidden="true" style={{color:TINTE.sec,transform:altre2794?"rotate(-90deg)":"rotate(90deg)"}}>›</span></button>
         <div className="f2794-altre" data-ap={altre2794?1:0}>{_pz2794.a1}{_pz2794.a2}{_pz2794.a3}{_pz2794.a4}</div></>}
-      {tab==="tu"&&<Porte2794 voci={[{k:"attributi",t:"Attributi",s:"In cosa sei bravo",f:()=>_vaiSez2794("profile","profilo-attributi","contratto")},{k:"profilo",t:"Storia e trofei",s:"Record, premi, seguaci",f:()=>goTab("profile")},{k:"nazionale",t:"Nazionale",largo:1,s:na?(na===1?"1 presenza":na+" presenze"):"Ancora nessuna presenza",f:()=>goTab("nazionale")}]}/>}
+      {tab==="tu"&&<Porte2794 voci={[{k:"attributi",t:"Attributi",s:"In cosa sei bravo",f:()=>{setVista2810("attributi");_vaiSez2794("profile","profilo-attributi","contratto");}},{k:"profilo",t:"Storia e trofei",s:"Record, premi, seguaci",f:()=>{setVista2810("storia");goTab("profile");}},{k:"nazionale",t:"Nazionale",largo:1,s:na?(na===1?"1 presenza":na+" presenze"):"Ancora nessuna presenza",f:()=>goTab("nazionale")}]}/>}
       {tab==="squadra"&&<Porte2794 voci={[{k:"calendario",t:"Calendario",s:"Partite e risultati",f:()=>goTab("calendar")},{k:"coppe",t:"Coppe",s:"Nazionale ed europee",f:()=>goTab("coppe")},{k:"rosa",t:"Rosa",s:"I tuoi compagni",f:()=>_vaiSez2794("club","club-rosa")},{k:"club",t:"Club",s:"Mister, presidente, stadio",f:()=>goTab("club")}]}/>}</>);};
   const _cima335=(<>
       {/* [giro 198 · PO-432 c] DA SVINCOLATO LA HOME LO DICE PER PRIMA COSA: lo stesso riquadro del giro 94 (rinnova · cerca una
@@ -102741,7 +102750,7 @@ const getThisWeekMatchday=()=>{
             {pos>=0&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85)}}>{pos+1}ª in classifica</span>}
             {(()=>{/* [giro 1009 · PO-555] il record della stagione di campionato (V-P-S) dalla riga di classifica: quella che la classifica stessa mostra, quindi i due numeri non possono divergere. Rosso __CPM_NO_G1009 = senza. */
               const _r=(pos>=0&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009))?st[pos]:null;if(!_r||!((_r.played|0)>0))return null;
-              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:"nowrap"}}>{"Stagione "+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
+              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:"nowrap"}}>{_fil?(_r.wins|0)+(_r.wins===1?" vinta · ":" vinte · ")+(_r.draws|0)+" pari · "+(_r.losses|0)+(_r.losses===1?" persa":" perse"):"Stagione "+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
           </div>);
           /* [giro 200 · PO-448, rilievo del giro 198] da svincolato la partita del calendario e' del CLUB, non tua: la card lo dice in testa e
              con una riga. Le regole (Gioca/Simula e i loro motivi) restano quelle di sempre. Rosso __CPM_NO_G200 = la card di prima. */
@@ -102803,8 +102812,8 @@ const getThisWeekMatchday=()=>{
                 {/* [giro 2546 · PO-2773] «Simula» spento accanto al tasto giusto era il secondo comando da leggere e non faceva niente: finche' non si puo'
                     usare non si disegna (resta nel documento, spento, col motivo) e il tasto principale prende tutta la larghezza */}
                 <button data-cpm="simula-v2" onClick={_mot?undefined:_natSim?()=>_natSim():()=>handleContinua(true)} disabled={!!_mot} aria-disabled={!!_mot} className={_mot?"":"cpm-press"}
-                  style={{flex:_g263?"1 1 0":"0 1 auto",minWidth:_g263?0:96,minHeight:52,borderRadius:RAD.md,border:_mot?("1px dashed "+_v(0.5)):"none",background:_mot?"rgba(0,0,0,0.18)":TINTE.tasto,color:_mot?_ink:TINTE.testo,cursor:_mot?"not-allowed":"pointer",display:(_mot&&_g2544(2546))?"none":"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"6px 12px",fontFamily:"inherit"}}>
-                  <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",lineHeight:1.05}}>Simula</span>
+                  style={{flex:_g263?"1 1 0":"0 1 auto",minWidth:_g263?0:96,minHeight:_fil?46:52,borderRadius:RAD.md,border:_mot?("1px dashed "+_v(0.5)):_fil?"1px solid "+TINTE.sec:"none",background:_mot?"rgba(0,0,0,0.18)":_fil?"transparent":TINTE.tasto,color:_mot?_ink:TINTE.testo,cursor:_mot?"not-allowed":"pointer",display:(_mot&&_g2544(2546))?"none":"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"6px 12px",fontFamily:"inherit"}}>
+                  <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:"0.06em",textTransform:"uppercase",lineHeight:1.05}}>{_fil?"Simula questa partita":"Simula"}</span>
                   {_mot&&<span data-cpm="simula-motivo" data-motivo221="" style={{fontSize:FS.caption,fontWeight:FW.semibold,textAlign:"center",lineHeight:1.2}}>{_mot}</span>}
                 </button>
               </div>
@@ -107202,7 +107211,7 @@ const getThisWeekMatchday=()=>{
                     </div>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>STIMA MERCATO</div>
-                      <div style={{fontSize:FS.body,fontWeight:800,color:isUnderpaid?TH.txRed:TH.txGreen}}>{marketWage} l'anno</div>
+                      <div style={{fontSize:FS.body,fontWeight:800,color:isUnderpaid?TH.txRed:_fil?TH.text:TH.txGreen}}>{marketWage} l'anno</div>
                     </div>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>SCADENZA</div>
@@ -108953,7 +108962,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
         {_g234()&&<Lettura234/>}
         {_g1250m()&&<Misura1250/>}
         {strumenti&&(
-          <Card style={{padding:'12px 14px'}}>
+          <Card style={{padding:'12px 14px',...(_F2794()?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
             <div data-cpm="strumenti23" style={{display:'flex',flexDirection:'column',gap:8}}>{strumenti}</div>
           </Card>)}
