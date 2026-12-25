@@ -1605,6 +1605,7 @@
     "agente-cuore": "node agente-cuore.mjs",
     "cuore-2278": "node cuore-2278.mjs",
     "vita-2384": "node vita-2384.mjs",
+    "firma-2386": "node firma-2386.mjs",
     "panchina-2385": "node panchina-2385.mjs",
     "prestito-2383": "node prestito-2383.mjs",
     "agente-1007": "node agente-1007.mjs",
