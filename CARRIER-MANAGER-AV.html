@@ -67668,7 +67668,7 @@ function _g1758(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G175
    filo) sotto la fila e il punto in cui il chiamato avanza; nove cannoni con le fiamme a onda dietro la squadra; fasci di luce che si muovono sopra gli spalti,
    nuvole e luna; scintille tonde. Fiamme e fasci sono due soli disegni a istanze con uno shader. Rosso __CPM_NO_G1758, testimone __CPM_PRES1758,
    guardiano presentazione-1758. */
-function _pres1758(o){const {T,scene,homeHex,awayHex,club,larg}=o;const W={};
+function _pres1758(o){const {T,scene,homeHex,awayHex,club,larg,piccolo}=o;const W={};
   let q=1758;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;};
   const sig=String((club&&club.a)||'FC').toUpperCase().slice(0,3),nome=String((club&&club.n)||'').toUpperCase();
@@ -67683,18 +67683,18 @@ function _pres1758(o){const {T,scene,homeHex,awayHex,club,larg}=o;const W={};
     const P=[];const passo=0.8;for(let x=-L/2;x<=L/2+0.01;x+=passo){P.push([x,Z0],[x,Z1]);}for(let z=Z0+passo;z<Z1-0.1;z+=passo)P.push([-L/2,z],[L/2,z]);
     const b=new T.InstancedMesh(new T.SphereGeometry(0.038,8,6),new T.MeshBasicMaterial({color:new T.Color(0xfff0c8).multiplyScalar(2)}),P.length),M=new T.Matrix4();P.forEach(([x,z],i)=>{M.makeTranslation(x,0.05,z);b.setMatrixAt(i,M);});b.frustumCulled=false;scene.add(b);W.passerella=1;W.lampadine=P.length;}
   /* cannoni e fiamme: una piastra sempre verso la camera per cannone, fiammata a onda ogni 5 s */
-  {const N=9,ZF=-11.5,cas=new T.InstancedMesh(new T.CylinderGeometry(0.2,0.3,0.36,10),new T.MeshLambertMaterial({color:0x20242c}),N),M=new T.Matrix4();const g=new T.InstancedBufferGeometry();const b=new T.PlaneGeometry(1,1);g.setAttribute('position',b.attributes.position);g.setAttribute('uv',b.attributes.uv);g.setIndex(b.index);const of=[];
+  if(!piccolo){const N=9,ZF=-11.5,cas=new T.InstancedMesh(new T.CylinderGeometry(0.2,0.3,0.36,10),new T.MeshLambertMaterial({color:0x20242c}),N),M=new T.Matrix4();const g=new T.InstancedBufferGeometry();const b=new T.PlaneGeometry(1,1);g.setAttribute('position',b.attributes.position);g.setAttribute('uv',b.attributes.uv);g.setIndex(b.index);const of=[];
     for(let i=0;i<N;i++){const x=(i-(N-1)/2)*4;M.makeTranslation(x,0.18,ZF);cas.setMatrixAt(i,M);of.push(x,0.4,ZF,Math.abs(i-(N-1)/2));}cas.frustumCulled=false;scene.add(cas);g.setAttribute('of',new T.InstancedBufferAttribute(new Float32Array(of),4));g.instanceCount=N;
     const mat=new T.ShaderMaterial({uniforms:{t:{value:0}},transparent:true,depthWrite:false,vertexShader:'attribute vec4 of;uniform float t;varying vec2 u;varying float k,s;void main(){u=uv;s=of.w*3.7;float f=mod(t-of.w*.16,5.);k=smoothstep(0.,.12,f)*(1.-smoothstep(1.1,1.9,f));vec4 p=modelViewMatrix*vec4(of.xyz+vec3(0.,(uv.y)*(1.+5.2*k),0.),1.);p.x+=position.x*3.6;gl_Position=projectionMatrix*p;}',
       fragmentShader:_g2054()?/* [giro 2054] erano pani gialli pieni: ora lingue che si staccano, cuore chiaro stretto, bordo arancio che si spegne */'uniform float t;varying vec2 u;varying float k,s;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){if(k<.01)discard;float y=u.y,cx=(u.x-.5)*2.+(n(vec2(s,y*2.2-t*3.2))-.5)*.75*y;vec2 p=vec2(cx*3.2+s*2.,y*4.6-t*6.5);float r=n(p)*.6+n(p*2.7+3.)*.4;float w=.10+.62*sqrt(y)*(1.-y*.55);float d=1.-abs(cx)/w-y*.42+(r-.55)*(.5+2.6*y);d*=smoothstep(1.,.72,y);float a=smoothstep(.0,.34,d)*smoothstep(0.,.025,y);vec3 c=mix(vec3(.86,.13,.02),vec3(1.,.46,.06),smoothstep(.05,.42,d));c=mix(c,vec3(1.,.80,.30),smoothstep(.40,.80,d));c=mix(c,vec3(1.,.97,.82),smoothstep(.80,1.25,d+(1.-y)*.12));gl_FragColor=vec4(c,a*k*(.94-.3*y));}'
       :'uniform float t;varying vec2 u;varying float k,s;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){if(k<.01)discard;vec2 p=vec2(u.x*3.+s,u.y*3.4-t*5.);float r=n(p)*.65+n(p*2.3)*.35;float x=abs(u.x-.5)*2.;float w=mix(.16,.62,sqrt(u.y))*(1.-u.y*u.y*.75);float a=smoothstep(w,w*.25,x+(r-.5)*.75*u.y)*smoothstep(1.,.5,u.y+(r-.5)*.5)*smoothstep(0.,.03,u.y);vec3 c=mix(vec3(1.,.25,.03),vec3(1.,.93,.6),clamp(a*1.45-u.y*.8,0.,1.));gl_FragColor=vec4(c,a*k);}'});
     const m=new T.Mesh(g,mat);m.frustumCulled=false;m.name='fiamme1758';m.raycast=()=>{};m.onBeforeRender=()=>{mat.uniforms.t.value=(typeof window!=='undefined'&&window.__CPM_T1758!=null)?+window.__CPM_T1758:ora();};scene.add(m);W.cannoni=N;}
   /* fasci in cielo: un cono solo, dodici istanze che oscillano */
-  {const N=22,c0=new T.CylinderGeometry(7.5,0.7,150,18,1,true);c0.translate(0,75,0);const g=new T.InstancedBufferGeometry();for(const k of ['position','normal','uv'])g.setAttribute(k,c0.attributes[k]);g.setIndex(c0.index);const of=[],co=[],c=new T.Color(),bianco=new T.Color(0xcfe0ff);
+  if(!piccolo){const N=22,c0=new T.CylinderGeometry(7.5,0.7,150,18,1,true);c0.translate(0,75,0);const g=new T.InstancedBufferGeometry();for(const k of ['position','normal','uv'])g.setAttribute(k,c0.attributes[k]);g.setIndex(c0.index);const of=[],co=[],c=new T.Color(),bianco=new T.Color(0xcfe0ff);
     for(let i=0;i<N;i++){const a=i/N*Math.PI*2+0.26;of.push(Math.sin(a)*88,15,Math.cos(a)*70,i*1.7);c.set(i%2?homeHex:awayHex);const hs={};c.getHSL(hs);c.setHSL(hs.h,hs.s,Math.max(0.55,hs.l));c.lerp(bianco,0.22);co.push(c.r,c.g,c.b);}
     g.setAttribute('of',new T.InstancedBufferAttribute(new Float32Array(of),4));g.setAttribute('co',new T.InstancedBufferAttribute(new Float32Array(co),3));g.instanceCount=N;
     const mat=new T.ShaderMaterial({uniforms:{t:{value:0}},transparent:true,depthWrite:false,side:T.FrontSide,blending:T.AdditiveBlending,vertexShader:'attribute vec4 of;attribute vec3 co;uniform float t;varying vec3 vN,vV,vC;varying float vH;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0,-s,c,0,0,0,1);}void main(){mat3 R=rz(.42*sin(t*.33+of.w))*rx(.3*sin(t*.27+of.w*2.));vH=uv.y;vC=co;vec4 p=modelViewMatrix*vec4(R*position+of.xyz,1.);vN=normalMatrix*(R*normal);vV=-p.xyz;gl_Position=projectionMatrix*p;}',
-      fragmentShader:'varying vec3 vN,vV,vC;varying float vH;void main(){float f=abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(vC,.62*pow(f,1.8)*pow(1.-vH,1.5));}'});
+      fragmentShader:'varying vec3 vN,vV,vC;varying float vH;void main(){float f=abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(vC,'+(_g2054()?'smoothstep(35.,75.,length(vV))*'/* [giro 2054] il fascio che passa sulla camera velava mezzo schermo di rosa */:'')+'.62*pow(f,1.8)*pow(1.-vH,1.5));}'});
     const m=new T.Mesh(g,mat);m.frustumCulled=false;m.name='fasci1758';m.raycast=()=>{};/* luce a istanze: il raggio leggerebbe il cono di base nell'origine, non dove si vede */m.renderOrder=-1;m.onBeforeRender=()=>{mat.uniforms.t.value=(typeof window!=='undefined'&&window.__CPM_T1758!=null)?+window.__CPM_T1758:ora();};scene.add(m);W.fasci=N;}
   /* nuvole basse illuminate dallo stadio e la luna */
   {const t=tela(1024,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.globalCompositeOperation='lighter';for(let k=0;k<26;k++){const cx=rn()*w,cy=h*(0.45+rn()*0.42),l=50+rn()*110;for(let j=0;j<16;j++){const x=cx+(rn()-0.5)*l*1.6,y=cy+(rn()-0.5)*16,rr=10+rn()*20,al=0.035+rn()*0.05;for(const dx of [-w,0,w]){const b=g.createRadialGradient(x+dx,y,0,x+dx,y,rr);b.addColorStop(0,`rgba(150,170,215,${al})`);b.addColorStop(1,'rgba(120,140,190,0)');g.fillStyle=b;g.fillRect(x+dx-rr,y-rr,rr*2,rr*2);}}}
@@ -67703,6 +67703,20 @@ function _pres1758(o){const {T,scene,homeHex,awayHex,club,larg}=o;const W={};
     const lt=tela(128,128,(g)=>{const b=g.createRadialGradient(64,64,18,64,64,64);b.addColorStop(0,'rgba(200,215,255,0.5)');b.addColorStop(1,'rgba(120,150,230,0)');g.fillStyle=b;g.fillRect(0,0,128,128);g.fillStyle='#eef0e6';g.beginPath();g.arc(64,64,20,0,7);g.fill();g.fillStyle='rgba(150,155,160,0.45)';for(const [x,y,r2] of [[58,58,5],[70,66,6],[62,74,3.5],[74,54,3]]){g.beginPath();g.arc(x,y,r2,0,7);g.fill();}});
     const lu=new T.Mesh(new T.PlaneGeometry(46,46),new T.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false,fog:false}));lu.position.set(-38,92,-215);lu.lookAt(0,5,20);lu.renderOrder=-2;scene.add(lu);W.nuvole=26;W.luna=1;}
   try{window.__CPM_PRES1758=W;}catch(_e){}return W;}
+/* [giro 2054 · PO-2281] attorno al campo piccolo la tribuna bassa lascia vedere il vuoto nero: terra battuta fin sotto le gradinate e, dietro, le case
+   del paese di sera (colline, tetti, alberi, qualche finestra accesa). Due disegni soli, senza luci. */
+function _paese2054(T,scene){let q=2054;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
+  const te=new T.Mesh(new T.CircleGeometry(170,48),new T.MeshLambertMaterial({color:0x3d4634}));te.rotation.x=-Math.PI/2;te.position.y=-0.045;te.name='terra2054';scene.add(te);
+  const w=2048,h=256,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  const colle=(b,a,k,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=8)g.lineTo(x,b-a*(Math.sin(x/w*Math.PI*2*k)+0.5*Math.sin(x/w*Math.PI*2*(k*2+1)+1.3)));g.lineTo(w,h);g.fill();};
+  colle(92,26,3,'#1a2543');colle(132,16,5,'#141d33');
+  for(let i=0;i<90;i++){const x=rn()*(w-60),b=150+rn()*50,l=22+rn()*34,a=16+rn()*26,tono=26+rn()*16|0;g.fillStyle=`rgb(${tono+8},${tono+10},${tono+24})`;g.fillRect(x,b-a,l,h-b+a);
+    g.fillStyle=`rgb(${tono+18},${tono+4},${tono+10})`;g.beginPath();g.moveTo(x-3,b-a);g.lineTo(x+l/2,b-a-7-rn()*7);g.lineTo(x+l+3,b-a);g.fill();
+    for(let y=b-a+5;y<b+18;y+=10)for(let xx=x+4;xx<x+l-6;xx+=9)if(rn()<0.26){g.fillStyle=rn()<0.75?'#f3c777':'#cfe0f2';g.globalAlpha=0.55+rn()*0.4;g.fillRect(xx,y,3.4,4.6);g.globalAlpha=1;}}
+  for(let i=0;i<150;i++){const x=rn()*w,y=178+rn()*34,z=7+rn()*13;g.fillStyle=`rgb(${14+rn()*10|0},${26+rn()*14|0},${24+rn()*8|0})`;for(let k=0;k<5;k++){g.beginPath();g.arc(x+(rn()-0.5)*z*1.3,y+(rn()-0.5)*z,z*(0.45+rn()*0.3),0,7);g.fill();}g.fillRect(x-1,y,2,60);}
+  g.fillStyle='#141d1a';g.fillRect(0,222,w,34);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;t.repeat.x=2;
+  const m=new T.Mesh(new T.CylinderGeometry(168,168,46,48,1,true),new T.MeshBasicMaterial({map:t,transparent:true,side:T.BackSide,depthWrite:false,fog:false}));m.position.y=20;m.renderOrder=-1.5;m.name='paese2054';scene.add(m);}
 /* la scintilla tonda dei fuochi della serata */
 function _scintilla1758(T){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),b=g.createRadialGradient(16,16,0,16,16,16);b.addColorStop(0,'rgba(255,255,255,1)');b.addColorStop(0.3,'rgba(255,255,255,0.75)');b.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=b;g.fillRect(0,0,32,32);return new T.CanvasTexture(c);}
 function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,heroNum=0,gkIdx=[],senzaCorpi=false,nomi=null}){
@@ -67726,7 +67740,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     const _s=(seed>>>0)||7;const R=n=>(((Math.imul((_s+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     /* suolo oltre il campo: senza, sotto gli spalti si vede il cielo (lezione 5.99.0) */
-    const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,240),new THREE.MeshBasicMaterial({color:0x0a0f18}));
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,240),new THREE.MeshBasicMaterial({color:_g2054()?0x252c24:0x0a0f18/* [giro 2054] fra il prato e il muretto c'era una striscia nera */}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-0.06;scene.add(ground);
     /* [23/09 POC — collaudo PO «ma le strisce e le linee sull'erba dove sono?»] IL PRATO E' UN CAMPO DA CALCIO.
        Prima: tinta unita con la sola linea di meta' e il cerchio. Ora una texture disegnata una volta (1040x680,
@@ -67773,7 +67787,14 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     if(!_prato23){const lm=new THREE.MeshBasicMaterial({color:0xdfe8ee,side:THREE.DoubleSide,transparent:true,opacity:0.85});
       const mid=new THREE.Mesh(new THREE.PlaneGeometry(0.3,68),lm);mid.rotation.x=-Math.PI/2;mid.position.y=0.02;scene.add(mid);
       const circ=new THREE.Mesh(new THREE.RingGeometry(9.0,9.3,64),lm);circ.rotation.x=-Math.PI/2;circ.position.y=0.02;scene.add(circ);}
+    let picc54=false;/* [giro 2054] serata in un campo piccolo (Primavera, o meno di 5.000 posti) */
     try{let _cfg=(typeof stadiumConfigFor==="function")?stadiumConfigFor(club||{p:60,lg:"Lega A"},null):{prestige:(club&&club.p)||60,style:0};
+      /* [giro 2054 · PO-2281] «Campo di paese · 500 spettatori» sulla scheda partita e stadio pieno con le fiamme alla serata: buildStadium legge
+         l'impianto del club da `tpl` e la gente da `crowd`, e la serata non passava nessuno dei due (impianto generico, tutti i posti pieni).
+         Nei campi piccoli ora si danno tutti e due, gli stessi della partita; niente fiamme, fasci, fuochi e bandierone. */
+      if(_g2054()&&(youth||_cfg.capacity<=5000)){const _c54=(club&&youth&&!club.isU18&&!/Primavera|Provini/.test(club.lg||""))?{...club,isU18:true}:(club||{});const _t54=stadiumConfigFor(_c54,null);
+        if(_t54.capacity<=5000){picc54=true;const _f54=computeCrowdContext({context:"career",homeClub:{..._c54,isU18:true},capacity:_t54.capacity,week:1,season:1});
+          _cfg={..._t54,tpl:_t54,crowd:_f54};_paese2054(THREE,scene);ground.visible=false;}}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_SPONSOR23))_cfg={..._cfg,sponsor:sponsorDi947(club)};
       /* [giro 192 · PO-406 «mancano un po' di tifosi alla presentazione»] Foto del PO (telefono, stagione 15): sedute dipinte nelle tele
          degli spalti, NESSUNA persona. In headless la stessa scena ha 13.433 tifosi della folla a sagome (giro 129), che e' un secondo
@@ -67799,13 +67820,13 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       if(t225.folla&&_g1737()&&!senzaCorpi)try{const po=t225.folla.posti||{},A=[];for(const k of ['curvaSud','curvaNord','lati'])if(po[k])for(let i=0;i<po[k].length;i++)A.push(po[k][i]);
         /* la tribuna che sta dietro alla scena pesa il triplo: li' il tifo si vede */
         {const L=po.lati||[];for(let i=0;i<L.length;i+=4)if(L[i+2]<0)for(let q=0;q<2;q++)A.push(L[i],L[i+1],L[i+2],L[i+3]);}
-        const mob=W()<700,sd=hashStr('serata1737/'+((club&&club.id)||'x')),luce=1.1;t225.tifo=tifo1737(scene,A,{club:club||{},bandiere:mob?150:200,sciarpe:mob?480:640,seme:sd,luce});
+        const mob=W()<700,sd=hashStr('serata1737/'+((club&&club.id)||'x')),luce=1.1;t225.tifo=tifo1737(scene,A,{club:club||{},bandiere:picc54?6:mob?150:200,sciarpe:picc54?18:mob?480:640,seme:sd,luce});
         /* la tribuna lunga oltre il campo (z<0): l'anello basso si legge dai posti veri, fila per fila */
         const F={},L=po.lati||[];for(let i=0;i<L.length;i+=4)if(L[i+2]<0&&Math.abs(L[i]+15)<12){const y=L[i+1].toFixed(1);(F[y]=F[y]||[]).push(-L[i+2]);}
         const Y=Object.keys(F).map(Number).sort((a,b)=>a-b);let n=1;while(n<Y.length&&Y[n]-Y[n-1]<1.25)n++;const zz=y=>{const a=F[y.toFixed(1)];return a.reduce((p,c)=>p+c,0)/a.length;};
-        if(n>6){const a=Y[Math.floor((n-1)*0.88)],b=Y[Math.max(1,Math.floor((n-1)*0.22))],g=new THREE.Group();g.rotation.y=Math.PI/2;g.position.x=-15;/* fra i chiamati e il centro: si vede dall'alto e dietro a ognuno */scene.add(g);
+        if(n>6&&!picc54){const a=Y[Math.floor((n-1)*0.88)],b=Y[Math.max(1,Math.floor((n-1)*0.22))],g=new THREE.Group();g.rotation.y=Math.PI/2;g.position.x=-15;/* fra i chiamati e il centro: si vede dall'alto e dietro a ognuno */scene.add(g);
           const c=copri1736(g,{casa:true,semi:13,a:[zz(a),a+1.75],b:[zz(b),b+1.75],c1:homeHex,c2:awayHex,sigla:String((club&&club.a)||'').toUpperCase().slice(0,4),motto:MOTTI1736[sd%MOTTI1736.length]});c.U.uLu.value=0.85;t225.copri={c,a,b};}
-        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G1737={scena:'serata',bandiere:t225.tifo?t225.tifo.bandiere:0,sciarpe:t225.tifo?t225.tifo.sciarpe:0,mesh:t225.tifo?t225.tifo.mesh:0,copri:!!t225.copri,file:n,Y:Y.slice(0,30),posti:A.length/4};
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G1737={scena:'serata',piccolo:picc54,bandiere:t225.tifo?t225.tifo.bandiere:0,sciarpe:t225.tifo?t225.tifo.sciarpe:0,mesh:t225.tifo?t225.tifo.mesh:0,copri:!!t225.copri,file:n,Y:Y.slice(0,30),posti:A.length/4};
       }catch(e){try{window.__CPM_G1737ERR=String(e&&e.stack||e);}catch(_e){}}
       const _via225=scene.children.slice(_n0);/* SOLO cio' che ha aggiunto buildStadium: luci di riempimento, fila e fuochi arrivano dopo e restano */
       t225.rifai=()=>{try{const via=_via225.slice();if(t225.folla&&t225.folla.mesh&&via.indexOf(t225.folla.mesh)<0)via.push(t225.folla.mesh);via.forEach(o=>{scene.remove(o);try{o.traverse(x=>{if(x.geometry)x.geometry.dispose();const mm=x.material?(Array.isArray(x.material)?x.material:[x.material]):[];mm.forEach(y=>{if(y.map)y.map.dispose();y.dispose&&y.dispose();});});}catch(_e){}});
@@ -67843,7 +67864,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
        Ora un corpo per annuncio. Rosso __CPM_NO_G535 (la fila di prima). */
     const _g535=!(typeof window!=='undefined'&&window.__CPM_NO_G535);
     const N=Math.max(2,Math.min(9,(st.current.total|0)-(_g535?2:1))),SP=4.6,HERO=N-1,LZ=6,STEP=10.4;
-    if(_g1758()&&_prato23){try{_pres1758({T:THREE,scene,homeHex,awayHex,club,larg:(N-1)*SP});}catch(_e){try{console.warn('pres1758',_e);}catch(_e2){}}}
+    if(_g1758()&&_prato23){try{_pres1758({T:THREE,scene,homeHex,awayHex,club,larg:(N-1)*SP,piccolo:picc54});}catch(_e){try{console.warn('pres1758',_e);}catch(_e2){}}}
     const men=[];const mixers=[];
     const _pat=(typeof kitPatternFor==="function")?kitPatternFor(club||{}):"solid";
     const _num=heroNum|0;
@@ -67945,7 +67966,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     /* ⚠️ `size` e' in UNITA' MONDO con sizeAttenuation: 1.5 a ~35u di distanza sono ~50px a punto — i 90 punti
        ancora raccolti a inizio scoppio si fondevano in un DISCO azzurro pieno (visto a schermo). Scintille piccole,
        piu' numerose e additive: leggono come fuochi anche nel primo fotogramma del burst. */
-    let _sc1758=null;const fw=[];for(let k=0;k<3;k++){
+    let _sc1758=null;const fw=[];for(let k=0;k<(picc54?0:3);k++){
       const n=150,pos=new Float32Array(n*3),vel=[];
       for(let i=0;i<n;i++){const th=Math.random()*Math.PI*2,ph=Math.random()*Math.PI*0.62,sp=11+Math.random()*7;
         vel.push([Math.sin(ph)*Math.cos(th)*sp,Math.cos(ph)*sp,Math.sin(ph)*Math.sin(th)*sp]);pos[i*3]=0;pos[i*3+1]=0;pos[i*3+2]=0;}
