@@ -6552,6 +6552,38 @@ function _specchi2450(T,o){const {x,y,z,k}=o,L=[];for(const s of [-1,1]){const c
     const e=new T.ExtrudeGeometry(q,{depth:0.05,bevelEnabled:true,bevelThickness:0.045,bevelSize:0.03,bevelSegments:5,curveSegments:8});e.translate(0,0,-0.025);L.push([e,o.guscio||'#15181e',s*(x+0.19*k),y-0.10*k,z+0.17*k,0,s*0.12,0,k]);
     const v=new T.ShapeGeometry(q,8);v.rotateY(Math.PI);v.scale(0.92,0.94,1);L.push([v,'#9fb2c6',s*(x+0.19*k)-s*0.009*k,y-0.10*k,z+(0.17-0.073)*k,0,s*0.12,0,k]);}
   const m=_unisci1772(T,L,o.mat);m.name='specchi2450';return m;}
+/* [giro 2625 · PO-2852, Antonio 25/12 «Cura tutte le scene 3d»] IL PULLMAN SCOPERTO DELLA PARATA DA VICINO: le ruote erano dischi a 18 lati che uscivano
+   dalla fiancata senza passaruota, il pannello bianco della scritta copriva ruota e finestrini con un taglio dritto, il retro era un muro senza fanali e
+   sotto il pullman non c'era ombra (sembrava sospeso). Ora: passaruota scavati nella scocca con la vasca scura e il labbro, le stesse ruote del pullman
+   dell'arrivo, scritta su tutte e due le fiancate con le estremita' che seguono la ruota, retro con lunotto, fanali, griglia e targa, ombra sulla strada.
+   Rosso window.__CPM_NO_G2625. Testimone __CPM_BUS2625. Guardiano npm run parata-bus-2625. */
+function _g2625(){return !(typeof window!=='undefined'&&(window.__CPM_NO_G2625||window.__CPM_NO_G1029P2));}
+function _pannello2625(g){g.save();g.globalCompositeOperation='destination-out';g.fillRect(0,0,1024,26);
+  for(const s of [0,1]){g.save();if(s){g.translate(1024,0);g.scale(-1,1);}g.beginPath();g.moveTo(-2,0);g.lineTo(118,0);g.lineTo(118,26);g.quadraticCurveTo(70,30,64,84);g.lineTo(64,192);g.lineTo(-2,192);g.closePath();g.fill();g.beginPath();g.ellipse(70.9,210,96,146,0,0,7);g.fill();g.restore();}g.restore();}
+function _busFesta2625(o){const {T,scene,bus,wheels,awayHex,sigla}=o,B=(a,b,c)=>new T.BoxGeometry(a,b,c),D=[],Rr=[-5.6,5.6];
+  for(const z of Rr){const v=new T.CylinderGeometry(1.165,1.165,6.36,30,1,true,-Math.PI/2-0.3,Math.PI+0.6);v.rotateZ(Math.PI/2);v.rotateX(0);D.push([v,'#0b0c0f',0,1.05,z],[B(4.6,0.9,1.9),'#0b0c0f',0,1.6,z],[B(5.2,0.2,0.2),'#0b0c0f',0,1.05,z]);
+    for(const s of [1,-1]){const t=new T.TorusGeometry(1.19,0.045,6,34,Math.PI+0.6);t.rotateZ(-0.3);t.rotateY(Math.PI/2);D.push([t,'#0f1115',s*3.205,1.05,z]);}}
+  D.push([B(5.6,0.25,15),'#0b0c0f',0,0.62,0]);
+  for(const s of [1,-1])for(const z of [-3.4,-1.1,1.1,3.4])D.push([B(0.05,0.09,0.24),'#ff9d2e',s*3.215,0.98,z]);
+  const sotto=_unisci1772(T,D,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));sotto.name='sotto2625';bus.add(sotto);
+  const w0=_unisci1772(T,_pezziRuota2623(T),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));w0.material.color.setScalar(0.27);w0.geometry.scale(2.02,2.02,2.02);
+  const gA=w0.geometry.rotateZ(-Math.PI/2),gB=gA.clone().rotateY(Math.PI);
+  for(const w of wheels){const s=w.position.x>0?1:-1;w.geometry.dispose();w.geometry=s>0?gA:gB;w.material=w0.material;w.rotation.set(0,0,0);w.position.x=s*2.84;w.children.forEach(c=>{c.visible=false;});}
+  /* la vela trasparente non scrive piu' la profondita' (con lo scarto anti-sfarfallio, di sbieco, copriva il pannello della scritta) */
+  let pan=0;bus.children.forEach(m=>{const p=m.geometry&&m.geometry.parameters;if(!p||m.geometry.type!=='PlaneGeometry')return;if(p.width===16&&p.height===2)m.material.depthWrite=false;if(p.width===13&&p.height===1.6){m.renderOrder=2;pan++;}});
+  /* il retro */
+  bus.children.forEach(m=>{const p=m.geometry&&m.geometry.parameters;if(p&&m.geometry.type==='PlaneGeometry'&&p.width===5.6&&p.height===1.8&&m.position.z<-7)m.visible=false;});
+  const cv=document.createElement('canvas');cv.width=768;cv.height=512;{const g=cv.getContext('2d'),rr=(x,y,a,b,r,c)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+a,y,x+a,y+b,r);g.arcTo(x+a,y+b,x,y+b,r);g.arcTo(x,y+b,x,y,r);g.arcTo(x,y,x+a,y,r);g.closePath();if(c){g.fillStyle=c;g.fill();}};
+    const q=g.createLinearGradient(0,20,0,210);q.addColorStop(0,'#0c121c');q.addColorStop(1,'#2a3b50');rr(60,14,648,196,30,'#07090d');rr(70,24,628,176,24,q);g.save();rr(70,24,628,176,24);g.clip();g.fillStyle='rgba(255,255,255,0.08)';g.beginPath();g.moveTo(210,20);g.lineTo(330,20);g.lineTo(230,210);g.lineTo(110,210);g.fill();g.restore();
+    rr(214,262,340,116,14,'#0b0d12');g.strokeStyle='#343b47';g.lineWidth=4;for(let y=276;y<372;y+=13){g.beginPath();g.moveTo(228,y);g.lineTo(540,y);g.stroke();}
+    for(const x of [34,672]){rr(x,250,62,186,18,'#14171d');for(const [y,c,k] of [[260,'#ff2a24','#ffb0a4'],[318,'#ff9a26','#ffe0ac'],[376,'#ff2a24','#ffb0a4']]){const t=g.createRadialGradient(x+31,y+25,2,x+31,y+25,28);t.addColorStop(0,k);t.addColorStop(0.5,c);t.addColorStop(1,'#5a0f10');rr(x+8,y,46,50,10,t);}}
+    rr(284,404,200,46,6,'#f1f1ec');g.fillStyle='#1b3c8c';g.fillRect(286,406,20,42);g.fillRect(462,406,20,42);g.fillStyle='#16181d';g.font="800 36px 'Barlow Condensed',Arial,sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(sigla+' 1 26',383,429,150);
+    g.fillStyle=awayHex||'#ffffff';g.fillRect(120,232,528,10);}
+  const tx=new T.CanvasTexture(cv);if(T.sRGBEncoding)tx.encoding=T.sRGBEncoding;const re=new T.Mesh(new T.PlaneGeometry(6.0,3.75),new T.MeshBasicMaterial({map:tx,transparent:true}));re.position.set(0,2.95,-8.012);re.rotation.y=Math.PI;re.name='retro2625';bus.add(re);
+  /* l'ombra sulla strada */
+  const co=document.createElement('canvas');co.width=64;co.height=128;{const g=co.getContext('2d'),d=g.createImageData(64,128);for(let y=0;y<128;y++)for(let x=0;x<64;x++){const f=(v,n)=>{const k=Math.min(1,Math.min(v+0.5,n-v-0.5)/(n===64?13:13));return k*k*(3-2*k);};d.data[(y*64+x)*4+3]=205*f(x,64)*f(y,128);}g.putImageData(d,0,0);}
+  const om=new T.Mesh(new T.PlaneGeometry(8.6,18.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(co),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));om.rotation.x=-Math.PI/2;om.position.set(bus.position.x,0.075,bus.position.z);om.renderOrder=1;om.name='ombra2625';scene.add(om);
+  return {pannelli:pan,ruote:wheels.length,vasche:Rr.length,retro:re,ombra:om,sotto,gomma:w0.material};}
 function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachName=null,rosa=null}){
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
@@ -6852,9 +6884,10 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       cx.textAlign='center';cx.textBaseline='middle';
       cx.lineJoin='round';cx.lineWidth=Math.max(4,_fs453*0.09);cx.strokeStyle=_chiara?'#ffffff':(awayHex||'#ffffff');cx.strokeText(_txt453,512,100);
       cx.fillStyle=homeHex;cx.fillText(_txt453,512,100);
+      if(_g2625()&&_N23&&_g705)_pannello2625(cx);
       const tx=new THREE.CanvasTexture(cv);
-      const strip=new THREE.Mesh(new THREE.PlaneGeometry(13,1.6),new THREE.MeshBasicMaterial({map:tx}));
-      strip.position.set(3.24,2.0,0);strip.rotation.y=Math.PI/2;bus.add(strip);}catch(_e){}
+      const strip=new THREE.Mesh(new THREE.PlaneGeometry(13,1.6),new THREE.MeshBasicMaterial({map:tx,transparent:_g2625()}));
+      strip.position.set(3.24,2.0,0);strip.rotation.y=Math.PI/2;bus.add(strip);if(_g2625()){const s2=strip.clone();s2.position.x=-3.24;s2.rotation.y=-Math.PI/2;bus.add(s2);}}catch(_e){}
     const wheels=[];
     for(const [wx,wz] of [[-2.9,-5.6],[2.9,-5.6],[-2.9,5.6],[2.9,5.6]]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,0.8,18),new THREE.MeshLambertMaterial({color:0x0c0e14}));wh.rotation.z=Math.PI/2;wh.position.set(wx,1.05,wz);bus.add(wh);wheels.push(wh);
       const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.84,14),new THREE.MeshLambertMaterial({color:0x9aa2ae}));wh.add(hub);}/* [7.429.0] coprimozzo (gira col cerchione) */
@@ -6903,7 +6936,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
         else if(t==='PlaneGeometry'&&Math.abs(p.width-5.6)<0.01&&Math.abs(p.height-2.1)<0.01){o.visible=false;nasc.push('parabrezza');}
         else if(t==='PlaneGeometry'&&Math.abs(p.width-4.2)<0.01){o.position.z=_g2450()?7.87:8.03;o.position.y=_g2450()?5.0:4.3;o.rotation.x=-0.1;}});/* l'indicatore di linea sul muso nuovo */
       const sh=new T.Shape();/* profilo di fianco: x = lungo il pullman (muso a +8), y = quota */
-      sh.moveTo(-7.6,0.7);sh.lineTo(7.5,0.7);sh.quadraticCurveTo(7.9,0.7,7.9,1.1);sh.lineTo(7.9,2.3);if(_g2450()){sh.lineTo(7.9,2.52);sh.lineTo(5.75,2.52);sh.lineTo(5.75,4.72);sh.lineTo(7.68,4.72);sh.lineTo(7.62,4.95);}/* [giro 2450] la cabina dietro il vetro */else sh.quadraticCurveTo(7.88,4.2,7.62,4.95);sh.quadraticCurveTo(7.56,5.3,7.25,5.3);/* lo smusso aggiunge 0,1 tutto intorno: fuori resta 0,6-5,4 e ±8 */
+      sh.moveTo(-7.6,0.7);if(_g2625())for(const x of [-5.6,5.6]){sh.lineTo(x-1.231,0.7);sh.absarc(x,1.05,1.28,Math.PI+0.277,-0.277,true);}/* [giro 2625] i passaruota veri */sh.lineTo(7.5,0.7);sh.quadraticCurveTo(7.9,0.7,7.9,1.1);sh.lineTo(7.9,2.3);if(_g2450()){sh.lineTo(7.9,2.52);sh.lineTo(5.75,2.52);sh.lineTo(5.75,4.72);sh.lineTo(7.68,4.72);sh.lineTo(7.62,4.95);}/* [giro 2450] la cabina dietro il vetro */else sh.quadraticCurveTo(7.88,4.2,7.62,4.95);sh.quadraticCurveTo(7.56,5.3,7.25,5.3);/* lo smusso aggiunge 0,1 tutto intorno: fuori resta 0,6-5,4 e ±8 */
       sh.lineTo(-7.5,5.3);sh.quadraticCurveTo(-7.9,5.3,-7.9,4.9);sh.lineTo(-7.9,1.1);sh.quadraticCurveTo(-7.9,0.7,-7.6,0.7);
       const eg=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.1,bevelSegments:3,curveSegments:10});eg.translate(0,0,-D/2);eg.rotateY(-Math.PI/2);
       const mS=new T.MeshStandardMaterial({color:0xffffff,roughness:0.36,metalness:0});if(_g2450()&&_g1615())_maglia1615(mS.color.set(homeHex),_LSC2450,mS);else _liv192(mS);mS.userData.scocca2450=homeHex;/* sola lettura: guardiano */
@@ -6918,6 +6951,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       for(const lx of [-1,1]){const v=new T.Mesh(new T.PlaneGeometry(13.6,1.75),mV);v.position.set(lx*(W/2+0.004),3.45,-0.55);v.rotation.y=lx*Math.PI/2;bus.add(v);}
       /* livrea bassa: la vela nel secondo colore e i passaruota scuri (sopra la tinta del club della scocca) */
       const vela=(lato)=>tela(1024,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=awayHex||'#ffffff';g.beginPath();g.moveTo(0,112);g.bezierCurveTo(320,108,640,56,1024,22);g.lineTo(1024,44);g.bezierCurveTo(660,80,340,124,0,128);g.closePath();g.fill();
+        if(_g2625()){g.globalCompositeOperation='destination-out';for(const z of [-5.6,5.6]){g.beginPath();g.arc((z+8)/16*w,99,77,0,7);g.fill();}g.fillRect(0,64,154,64);return;}
         g.fillStyle='#0b0d12';for(const z of [-5.6,5.6]){const u=((lato>0?-z:z)+8)/16*w;g.beginPath();g.arc(u,h,1.22/16*w,Math.PI,0);g.fill();}});
       for(const lx of [-1,1]){const m=new T.Mesh(new T.PlaneGeometry(16,2.0),new T.MeshStandardMaterial({map:vela(lx),transparent:true,roughness:0.5,color:new T.Color(0.36,0.36,0.36)}));m.position.set(lx*(W/2+0.006),1.6,0);m.rotation.y=lx*Math.PI/2;bus.add(m);}
       /* il muso: parabrezza a tutta larghezza lungo l'inclinazione, fascia scura dei fari */
@@ -6926,6 +6960,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       try{eg.computeBoundingBox();const bb=eg.boundingBox;window.__CPM_BUS1029={sagoma:true,nascosti:nasc.length,dettaglio:nasc.join(','),ingombro:[bb.min.x,bb.max.x,bb.min.y,bb.max.y,bb.min.z,bb.max.z].map(v=>+v.toFixed(2))};}catch(_e){}
     }catch(_e1029p){try{window.__CPM_BUS1029={errore:String(_e1029p&&_e1029p.message||_e1029p).slice(0,120)};}catch(_e){}}}
     if(_g1755()&&_g705){try{_parata1755({T:THREE,club,scene,worldGrp,bus,homeHex,awayHex,PERIOD,R,road,sigla:String((club&&club.a)||(club&&club.n)||'FC').slice(0,3).toUpperCase()});}catch(_e1755){try{console.warn('parata1755',_e1755);window.__CPM_PAR1755={errore:String(_e1755&&_e1755.message||_e1755)};}catch(_e){}}}
+    if(_g2625()&&_N23&&_g705){try{window.__CPM_BUS2625=_busFesta2625({T:THREE,scene,bus,wheels,awayHex,sigla:String((club&&club.a)||(club&&club.n)||'FC').slice(0,3).toUpperCase()});}catch(_e2625){try{console.warn('bus2625',_e2625&&_e2625.message);}catch(_e){}}}
     scene.add(bus);
     /* [7.429.0 collaudo PO «sul pullman c'e' un trofeo che gira ma non e' lo scudetto vinto»] IL TROFEO
        A PRUA E' QUELLO DELLA COMPETIZIONE: prima girava sempre la coppetta generica. Scudetto = il
@@ -11939,6 +11974,10 @@ function _g2623(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G262
 const RUOTE2623=[3.95,-2.98,-4.42];
 function _sotto2623(sh,HL){for(const x of [...RUOTE2623].reverse()){sh.lineTo(x-0.661,0.38);sh.absarc(x,0.54,0.68,Math.PI+0.2375,-0.2375,true);}sh.lineTo(HL-0.3,0.38);}
 function _salon2623(sh,HL){sh.lineTo(HL-1.74,1.62);sh.lineTo(-HL+0.42,1.62);sh.lineTo(-HL+0.42,3.22);}
+function _pezziRuota2623(T){const V=(a)=>a.map(p=>new T.Vector2(p[0],p[1])),R=[[new T.LatheGeometry(V([[0.30,-0.15],[0.46,-0.155],[0.505,-0.13],[0.52,-0.08],[0.52,0.08],[0.505,0.13],[0.46,0.155],[0.45,0.135],[0.34,0.135],[0.325,0.16]]),30),'#17181c',0,0,0],
+    [new T.LatheGeometry(V([[0.325,0.155],[0.31,0.10],[0.27,0.03],[0.19,0.015],[0.13,0.05],[0.115,0.10],[0.07,0.125],[0.0001,0.13]]),24),'#c9ced6',0,0,0]];
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;R.push([new T.CylinderGeometry(0.036,0.036,0.02,10),'#17191d',0.232*Math.cos(a),0.03,0.232*Math.sin(a)]);}for(let k=0;k<10;k++){const a=k*Math.PI/5+0.2;R.push([new T.CylinderGeometry(0.014,0.014,0.03,6),'#7d8591',0.158*Math.cos(a),0.045,0.158*Math.sin(a)]);}
+  return R;}
 function _bus2623(o){const {T,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno,scocca,ruote}=o,B=(a,b,c)=>new T.BoxGeometry(a,b,c),L=[],D=[];
   /* il salone: profilo del sedile estruso, due file per lato, coprisedile del club, cappelliere e luci. Ombra scritta nei colori: niente luci in piu' */
   const q=new T.Shape();q.moveTo(0.40,0);q.quadraticCurveTo(0.46,0.24,0.34,0.27);q.lineTo(0.08,0.28);q.lineTo(-0.08,0.86);q.quadraticCurveTo(-0.13,1.06,-0.21,1.04);q.quadraticCurveTo(-0.27,1.02,-0.24,0.86);q.lineTo(-0.10,0);
@@ -11974,9 +12013,7 @@ function _bus2623(o){const {T,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno,scocca,
   const ms=new T.Mesh(gm,new T.MeshStandardMaterial({map:mk,roughness:0.18,metalness:0.4,emissive:0xffffff,emissiveMap:mk,emissiveIntensity:giorno?0.45:0.75}));ms.position.set(HL+0.09,1.02,0);ms.rotation.y=Math.PI/2;bus.add(ms);
   {/* il bordo fra mascherina e carrozzeria: chiuso sopra e sotto */const b=lastra(wm-0.01,0.10,0.085,0.1,0.60,0.03);const m=new T.Mesh(b,new T.MeshStandardMaterial({color:0x090b0f,roughness:0.35}));m.position.set(HL-0.012,1.02-0.30,0);bus.add(m);}
   /* le ruote: gomma, cerchio coi fori, mozzo e dadi, un pezzo solo */
-  const V=(a)=>a.map(p=>new T.Vector2(p[0],p[1])),R=[[new T.LatheGeometry(V([[0.30,-0.15],[0.46,-0.155],[0.505,-0.13],[0.52,-0.08],[0.52,0.08],[0.505,0.13],[0.46,0.155],[0.45,0.135],[0.34,0.135],[0.325,0.16]]),30),'#17181c',0,0,0],
-    [new T.LatheGeometry(V([[0.325,0.155],[0.31,0.10],[0.27,0.03],[0.19,0.015],[0.13,0.05],[0.115,0.10],[0.07,0.125],[0.0001,0.13]]),24),'#c9ced6',0,0,0]];
-  for(let k=0;k<8;k++){const a=k*Math.PI/4;R.push([new T.CylinderGeometry(0.036,0.036,0.02,10),'#17191d',0.232*Math.cos(a),0.03,0.232*Math.sin(a)]);}for(let k=0;k<10;k++){const a=k*Math.PI/5+0.2;R.push([new T.CylinderGeometry(0.014,0.014,0.03,6),'#7d8591',0.158*Math.cos(a),0.045,0.158*Math.sin(a)]);}
+  const R=_pezziRuota2623(T);
   const w0=_unisci1772(T,R,new T.MeshStandardMaterial({vertexColors:true,roughness:0.5,metalness:0.25,side:T.DoubleSide}));w0.geometry.computeVertexNormals();const gA=w0.geometry.rotateX(Math.PI/2),gB=gA.clone().rotateY(Math.PI);
   for(const x of RUOTE2623)for(const sg of [1,-1]){const m=new T.Mesh(sg>0?gA:gB,w0.material);m.position.set(x,0.54,sg*1.10);bus.add(m);ruote.push(m);}
   return {file,ruote:RUOTE2623.length*2,salone:sal,vetro:mv};}
