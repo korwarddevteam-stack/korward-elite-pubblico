@@ -3499,6 +3499,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      GOAL CONTEXT e CELEBRATION SELECTION non appartengono al flusso degli highlight, appartengono al
      gol. Le due strade restano distinte in tutto il resto (il piazzato ha overlay, cronaca e punteggio
      suoi): condividono solo il pezzo che decide COME si esulta. */
+  /* [giro 2374 · PO-2601, collaudo 25/12 sulla 7.999.708: rigore, punizione e colpo di testa forzati, «in 3 gol su 3 l'esultanza e' la
+     stessa»] Il seme di pickCelebration era minuto*31 + gol*7 + y dell'eroe: tre gol allo stesso minuto davano 46, 49, 50 e sui tre
+     cataloghi possibili (7, 8, 9 voci, secondo lo spazio) cadevano tutti sulla voce 1 («salto con le braccia al cielo»). Ora il seme
+     mescola minuto, punteggio, punto del gol (x e y) e tipo di palla ferma con un hash, poi una moltiplicazione che sparge i bit bassi:
+     resta deterministico (stessa partita, stessa esultanza). Rosso __CPM_NO_G2374: il seme di prima. */
+  const _seme2374=(_min,_sc,_hx,_hy,_oo)=>{const h=hashStr(`${_min}|${_sc.home||0}|${_sc.away||0}|${Math.round(_hx)}|${Math.round(_hy)}|${(_oo&&_oo.setPiece)||'-'}|${(_oo&&_oo.by)||'hero'}`);return (Math.imul(h^(h>>>15),2246822519)>>>8)||1;};
   const buildCelebPlan=useCallback((_o)=>{
     const _oo=_o||{};
     try{
@@ -3513,7 +3519,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       /* SPAZIO REALE: quanto campo c'e' davvero prima della linea di fondo e della bandierina. Serve a
          non scegliere una corsa che finirebbe dentro un palo o fuori dal campo (direttiva §11). */
       const _space={toCrowd:Math.max(0,92-_hx),toCorner:Math.max(0,92-_hx),toMates:(_dMate<1e9?_dMate:99),matesNear:_near};
-      const _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:(_min*31+(_sc.home||0)*7+Math.round(_hy))});
+      const _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:((typeof window!=="undefined"&&window.__CPM_NO_G2374)?(_min*31+(_sc.home||0)*7+Math.round(_hy)):_seme2374(_min,_sc,_hx,_hy,_oo))});
       const _rec=celebRecentRef.current;_rec.push(_pick.id);if(_rec.length>3)_rec.shift();
       /* DURATA: scala con l'intensita' ma resta un'esultanza, non una cinematica. §12: «NON creare una
          cinematica di 10-15 secondi per ogni gol». 2,2s normale → 4,2s sul gol che decide la partita. */

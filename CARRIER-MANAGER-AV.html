@@ -38310,7 +38310,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  attorno all'eroe o li lasciavano fermi davanti a lui. Qui il compagno va dritto accanto all'eroe dal SUO lato (lato fissato al primo
                  fotogramma), mai a meno di 100 gradi dalla direzione in cui l'eroe guarda (il primo piano del gol normale lo riprende di fronte: misurato coi posti
                  sulla camera della regia, un compagno arrivava davanti a lui a schermo), il secondo dello stesso lato 32 gradi piu' dietro, a 0,55 u. */
-              if(_h2112&&_mini2373){const _m=pp.mesh,_a0=(hero.rotation.y||0),_am=Math.atan2(_m.position.x-hero.position.x,_m.position.z-hero.position.z);
+              if(_h2112&&_mini2373){const _m=pp.mesh,_a0=(()=>{try{const _hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),_r=_hA&&(_hA.visualRoot||_hA.root);if(_r&&!(window.__CPM_NO_G2374B)){const _V=sr.current._v2374||(sr.current._v2374=[new THREE.Vector3(),new THREE.Quaternion()]);const _q=_V[0].set(0,0,1).applyQuaternion(_r.getWorldQuaternion(_V[1]));if(Math.hypot(_q.x,_q.z)>0.2)return Math.atan2(_q.x,_q.z);}}catch(_e){}return hero.rotation.y||0;})(),/* [giro 2374] la direzione in cui il CORPO guarda (il corpo GLB non eredita la rotazione della mesh logica) */_am=Math.atan2(_m.position.x-hero.position.x,_m.position.z-hero.position.z);
                 let _rl=((_am-_a0+Math.PI*3)%(Math.PI*2))-Math.PI;if(!_m._sd2373||_m._sd2373.k!==_pl.key){const _R=sr.current._coro637.run,_s0=Math.sign(_rl)||1;let _o=0;_R.forEach(o=>{if(o&&o!==_m&&o._sd2373&&o._sd2373.k===_pl.key&&o._sd2373.s===_s0)_o++;});_m._sd2373={k:_pl.key,s:_s0,o:_o};}
                 const _S=_m._sd2373,_min=Math.min(2.6,1.75+0.55*_S.o);if(Math.sign(_rl)!==_S.s||Math.abs(_rl)<_min)_rl=_S.s*_min;const _sa=_a0+_rl;_tx=hero.position.x+0.55*Math.sin(_sa);_tz=hero.position.z+0.55*Math.cos(_sa);}
               const _q15=pp.mesh.position.x,_q15z=pp.mesh.position.z;
@@ -51946,6 +51946,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      GOAL CONTEXT e CELEBRATION SELECTION non appartengono al flusso degli highlight, appartengono al
      gol. Le due strade restano distinte in tutto il resto (il piazzato ha overlay, cronaca e punteggio
      suoi): condividono solo il pezzo che decide COME si esulta. */
+  /* [giro 2374 · PO-2601, collaudo 25/12 sulla 7.999.708: rigore, punizione e colpo di testa forzati, «in 3 gol su 3 l'esultanza e' la
+     stessa»] Il seme di pickCelebration era minuto*31 + gol*7 + y dell'eroe: tre gol allo stesso minuto davano 46, 49, 50 e sui tre
+     cataloghi possibili (7, 8, 9 voci, secondo lo spazio) cadevano tutti sulla voce 1 («salto con le braccia al cielo»). Ora il seme
+     mescola minuto, punteggio, punto del gol (x e y) e tipo di palla ferma con un hash, poi una moltiplicazione che sparge i bit bassi:
+     resta deterministico (stessa partita, stessa esultanza). Rosso __CPM_NO_G2374: il seme di prima. */
+  const _seme2374=(_min,_sc,_hx,_hy,_oo)=>{const h=hashStr(`${_min}|${_sc.home||0}|${_sc.away||0}|${Math.round(_hx)}|${Math.round(_hy)}|${(_oo&&_oo.setPiece)||'-'}|${(_oo&&_oo.by)||'hero'}`);return (Math.imul(h^(h>>>15),2246822519)>>>8)||1;};
   const buildCelebPlan=useCallback((_o)=>{
     const _oo=_o||{};
     try{
@@ -51960,7 +51966,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       /* SPAZIO REALE: quanto campo c'e' davvero prima della linea di fondo e della bandierina. Serve a
          non scegliere una corsa che finirebbe dentro un palo o fuori dal campo (direttiva §11). */
       const _space={toCrowd:Math.max(0,92-_hx),toCorner:Math.max(0,92-_hx),toMates:(_dMate<1e9?_dMate:99),matesNear:_near};
-      const _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:(_min*31+(_sc.home||0)*7+Math.round(_hy))});
+      const _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:((typeof window!=="undefined"&&window.__CPM_NO_G2374)?(_min*31+(_sc.home||0)*7+Math.round(_hy)):_seme2374(_min,_sc,_hx,_hy,_oo))});
       const _rec=celebRecentRef.current;_rec.push(_pick.id);if(_rec.length>3)_rec.shift();
       /* DURATA: scala con l'intensita' ma resta un'esultanza, non una cinematica. §12: «NON creare una
          cinematica di 10-15 secondi per ogni gol». 2,2s normale → 4,2s sul gol che decide la partita. */
