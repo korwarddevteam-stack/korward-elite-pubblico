@@ -2340,13 +2340,17 @@ function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)re
   </Card>);}
 /* [giro 2434 · PO-2661] SFIDE DA CAMPIONE, la seconda ondata delle «Sfide da grande» (corsa intera sulla 7.999.707: un eroe nel grande club sta 1°-4° ogni anno
    e le quattro sfide del 390 per lui sono fuori portata — «coppa con un club piccolo» e «titolo all'estero» non si possono fare dal club in cui sta — o lontane,
-   cento presenze in Nazionale a 4 l'anno). Quattro tappe che crescono con la carriera vincente, dalle stesse liste (trofei, presenze), stesso passo, stesso premio
+   cento presenze in Nazionale a 4 l'anno). Otto tappe (presenze 200/300/400/500, titoli 3/5, coppe europee 2/3: nella corsa lunga cadono verso le stagioni 5, 6, 7, 9, 11 e 12) che crescono con la carriera vincente, dalle stesse liste (trofei, presenze), stesso passo, stesso premio
    e stessa voce nel diario; salvate in p.sfide2433={fatte:[{id,season}]}. Mostrate in coda alla card «Sfide da grande». Rosso __CPM_NO_G2434. */
 const SFIDE2434=[
-  {id:"titoli5",e:"🏆",t:"5 titoli di lega",d:"Cinque campionati vinti in carriera.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(5,(p.trophies||[]).filter(t=>t&&!t.type).length),m:5})},
-  {id:"euro3",e:"⭐",t:"3 coppe europee",d:"Tre coppe europee vinte in carriera.",premio:{pop:6,mor:6},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:3})},
-  {id:"pres500",e:"🛡️",t:"500 presenze in carriera",d:"Cinquecento partite giocate, col club e con la Nazionale.",premio:{pop:6,mor:6},prog:p=>({v:Math.min(500,p.totalMatches||0),m:500})},
-  {id:"titoli10",e:"👑",t:"10 titoli di lega",d:"Dieci campionati vinti: sei nella storia.",premio:{pop:8,mor:8},prog:p=>({v:Math.min(10,(p.trophies||[]).filter(t=>t&&!t.type).length),m:10})}
+  {id:"pres200",e:"🛡️",t:"200 presenze in carriera",d:"Duecento partite giocate, col club e con la Nazionale.",premio:{pop:4,mor:5},prog:p=>({v:Math.min(200,p.totalMatches||0),m:200})},
+  {id:"euro2",e:"⭐",t:"2 coppe europee",d:"Due coppe europee vinte in carriera.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(2,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:2})},
+  {id:"pres300",e:"🛡️",t:"300 presenze in carriera",d:"Trecento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(300,p.totalMatches||0),m:300})},
+  {id:"titoli3",e:"🏆",t:"3 titoli di lega",d:"Tre campionati vinti in carriera.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&!t.type).length),m:3})},
+  {id:"pres400",e:"🛡️",t:"400 presenze in carriera",d:"Quattrocento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(400,p.totalMatches||0),m:400})},
+  {id:"titoli5",e:"🏆",t:"5 titoli di lega",d:"Cinque campionati vinti in carriera.",premio:{pop:6,mor:6},prog:p=>({v:Math.min(5,(p.trophies||[]).filter(t=>t&&!t.type).length),m:5})},
+  {id:"euro3",e:"👑",t:"3 coppe europee",d:"Tre coppe europee vinte in carriera.",premio:{pop:7,mor:7},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:3})},
+  {id:"pres500",e:"🛡️",t:"500 presenze in carriera",d:"Cinquecento partite giocate: una carriera da leggenda.",premio:{pop:8,mor:8},prog:p=>({v:Math.min(500,p.totalMatches||0),m:500})}
 ];
 const sfide2434Attive=p=>{if(typeof window!=="undefined"&&(window.__CPM_NO_G2434||window.__CPM_NO_G390))return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
   const f=((p.sfide2433&&p.sfide2433.fatte)||[]);return SFIDE2434.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};

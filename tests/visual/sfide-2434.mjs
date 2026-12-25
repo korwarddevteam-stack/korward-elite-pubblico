@@ -1,5 +1,5 @@
 /* [giro 2434 · PO-2661] GUARDIANO «Sfide da campione» (seconda ondata delle sfide da grande). Verde: prima della stagione 5 nessuna; dalla 5 le quattro tappe
-   (5 titoli di lega · 3 coppe europee · 500 presenze · 10 titoli) compaiono nella card del Profilo (412 px) con la barra; un eroe che ha tutto le chiude
+   (presenze 200/300/400/500 · titoli 3/5 · coppe europee 2/3, otto in tutto) compaiono nella card del Profilo (412 px) con la barra; un eroe che ha tutto le chiude
    UNA volta (idempotente) con premio e voce nel diario; uno a metà ne chiude solo una parte. Rosso: CPM_NO_G2434=1 (nessuna tappa). */
 import { apri } from './misura-309-sonda.mjs';
 import { sleep } from './lib/harness.mjs';
@@ -13,7 +13,7 @@ const T = await page.evaluate((U) => {
   const o = {}; const L = (n) => Array.from({ length: n }, (_, i) => ({ season: i + 1, club: 'X', league: 'L' }));
   o.pre = sfide2434Attive({ ...U, season: 3 }).length; o.base = sfide2434Attive(U).filter(a => a.fatta).length + '/' + sfide2434Attive(U).length;
   const meta = { ...U, trophies: L(5) }; o.meta = sfide2434Attive(meta).filter(a => a.fatta).map(a => a.id).join(',');
-  const pieno = { ...U, totalMatches: 500, trophies: [...L(10), ...Array.from({ length: 3 }, (_, i) => ({ season: i + 1, club: 'X', league: 'UCL', type: 'euro' }))] };
+  const pieno = { ...U, totalMatches: 500, trophies: [...L(5), ...Array.from({ length: 3 }, (_, i) => ({ season: i + 1, club: 'X', league: 'UCL', type: 'euro' }))] };
   o.pieno = sfide2434Attive(pieno).filter(a => a.fatta).length;
   const r = passoSfide2434(pieno); o.msgs = r ? r.msgs.length : -1; o.dopo = r ? r.p.sfide2433.fatte.length : -1; o.popUp = r ? r.p.popularity - pieno.popularity : -1; o.diary = r ? (r.p.diary || []).length : -1;
   o.idem = r ? (passoSfide2434(r.p) === null ? 'null' : 'altro') : 'x'; return o; }, U);
@@ -24,11 +24,11 @@ await browser.close(); srv.close();
 const err = [];
 console.log(`braccio ${ROSSO ? 'ROSSO' : 'VERDE'} · ${JSON.stringify(T)} · card ${JSON.stringify(C)}`);
 if (T.pre !== 0) err.push('tappe aperte prima della stagione 5');
-if (T.base !== '0/4') err.push('base: attese 0 su 4, trovate ' + T.base);
-if (T.meta !== 'titoli5') err.push('con 5 titoli deve essere compiuta solo «5 titoli»: ' + T.meta);
-if (T.pieno !== 4 || T.msgs !== 4 || T.dopo !== 4 || T.popUp < 20 || T.diary < 4) err.push('il passo non chiude le 4 tappe con premio e diario');
+if (T.base !== '0/8') err.push('base: attese 0 su 8, trovate ' + T.base);
+if (T.meta !== 'titoli3,titoli5') err.push('con 5 titoli devono essere compiuti solo i titoli 3 e 5: ' + T.meta);
+if (T.pieno !== 8 || T.msgs !== 8 || T.dopo !== 8 || T.popUp < 40 || T.diary < 8) err.push('il passo non chiude le 8 tappe con premio e diario');
 if (T.idem !== 'null') err.push('il passo non e idempotente');
-if (!C.has || C.n !== 4) err.push('card del Profilo senza le 4 tappe');
+if (!C.has || C.n !== 8) err.push('card del Profilo senza le 8 tappe');
 if (C.over) err.push('scroll orizzontale a 412 px');
 if (errors.length) err.push('errori: ' + errors.join(' | '));
 console.log(err.length ? '❌ ROSSO — ' + err.join(' · ') : '✅ VERDE'); process.exit(err.length ? 1 : 0);
