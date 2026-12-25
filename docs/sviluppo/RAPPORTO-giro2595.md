@@ -20,3 +20,5 @@ Le differenze fra i due bracci sono dell'ordine del caso: non dimostrano un migl
 **Trappola della sonda.** Il primo contratto da professionista scade dopo due stagioni: da svincolato il calendario è vuoto e i numeri della terza e quarta stagione erano falsi. Ora la sonda allunga il contratto al passaggio.
 
 **Rosso** `__CPM_NO_G2595`. **Guardiano** `npm run prime-2595` (verde + rosso). Non provato su un telefono vero.
+
+**Dopo l'unione coi giri 2631-2632.** Verdi in sessione: prime-2595, storia-2631, rari-2594, regia-2593, mappa-unica, test:logic, eta-352, save-compat, momenti-2457, finale-2458, memoria-2393, design-system, salta-163, griglia-mobile, career-critical; prima dell'unione anche scelte-2569. Una prova in più (club piccolo, seme 3): 6 prime volte, 8 settimane con 4+ finestre, 31 senza niente, nessun errore. Non girati: gate completo, partita-vera, replay.
