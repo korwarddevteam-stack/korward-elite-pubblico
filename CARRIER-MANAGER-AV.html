@@ -98735,6 +98735,11 @@ const getThisWeekMatchday=()=>{
         const _sub=(()=>{const _w=typeof window!=='undefined'?window:{};if(_w.__CPM_NO_G2466||!_uff13)return null;if(_CPM_TEST&&!_w.__CPM_G2466)return null;
           if((player.proStatus||"u18")==="u18")return null;if(tab==="agente")return player.hasAgent?_sub2466a:null;return _sub2466u;})();
         const _in=function(k){return !_sub||_sub===k;};
+        /* [giro 2467 · PO-2694] il compito della settimana si assegna in UN punto («Da fare ora»): ogni tasto dice cosa fa (prima
+           l'effetto stava solo nel title, invisibile sul telefono), il compito suggerito dal procuratore porta «consigliato» e il
+           consiglio non ha piu' il suo tasto «Assegna». Rosso __CPM_NO_G2467 = tasti nudi e doppio tasto nel consiglio. */
+        const _g2467=!(typeof window!=='undefined'&&window.__CPM_NO_G2467);
+        const _g2468=!(typeof window!=='undefined'&&window.__CPM_NO_G2468);
         var AGENT_NAMES=["Marco Gestini","Luigi Pastore","Gianni Ferretti","Roberto Manconi","Fabio Lanzi","Sergio Donato","Andrea Turati","Claudio Venturi"];
         var aIdx=Math.abs(hashStr(player.name||"x"))%AGENT_NAMES.length;
         var agentName=(player.agent&&player.agent.name)||AGENT_NAMES[aIdx];/* [7.379.0 R6] col catalogo il procuratore ha un nome SCELTO: la derivazione dal nome del giocatore resta come rete per chi non ha ancora la relazione */
@@ -98771,10 +98776,10 @@ const getThisWeekMatchday=()=>{
         var _cap49=_ovrToWageWeekly133(player.ovr||65,player.club?.p||60)*1.25;var isOverpaid49=!isExpired49&&wage>_cap49;
         // Agent tasks
         var TASKS=[
-          {k:"cerca_offerte",e:"🔍",l:"Cerca offerte",d:"Più probabilità di ricevere un'offerta: vale solo a mercato aperto (settimane 1–5 e 19–23)"},
-          {k:"rinnovo",e:"📋",l:"Prepara rinnovo",d:"+10% sull'offerta del prossimo rinnovo (si somma fino a +30%)"},
-          {k:"immagine",e:"📣",l:"Costruisci immagine",d:"+4 popolarità questa settimana"},
-          {k:"silenzio",e:"🤐",l:"Silenzio stampa",d:"+6 fiducia del mister questa settimana"},
+          {k:"cerca_offerte",e:"🔍",l:"Cerca offerte",b:"più offerte dai club",d:"Più probabilità di ricevere un'offerta: vale solo a mercato aperto (settimane 1–5 e 19–23)"},
+          {k:"rinnovo",e:"📋",l:"Prepara rinnovo",b:"+10% al prossimo rinnovo",d:"+10% sull'offerta del prossimo rinnovo (si somma fino a +30%)"},
+          {k:"immagine",e:"📣",l:"Costruisci immagine",b:"+4 popolarità",d:"+4 popolarità questa settimana"},
+          {k:"silenzio",e:"🤐",l:"Silenzio stampa",b:"+6 fiducia del mister",d:"+6 fiducia del mister questa settimana"},
         ];
         var currentTask=player.agentTask;
         var taskDef=currentTask?TASKS.find(function(t){return t.k===currentTask;}):null;
@@ -98858,12 +98863,15 @@ const getThisWeekMatchday=()=>{
                 {_rinOk&&_riga("contratto",player.contractExpired?"⛔ Contratto scaduto: sei svincolato":"📋 Il contratto scade a fine stagione",
                   player.contractExpired?"Senza contratto non giochi: rinnova col club o cerca una squadra qui sotto.":("Il rinnovo si tratta fino alla settimana 35"+(player.hasAgent?" · il compito «Prepara rinnovo» vale +10% sull'offerta":"")+"."),
                   <Btn data-cpm="agente198-rinnovo" v="primary" fw onClick={openNegoModal}>📋 Negozia rinnovo</Btn>)}
-                {_tsk&&_riga("compito","🤵 Compito della settimana","Ancora da assegnare per questa settimana.",
+                {_tsk&&(()=>{var _cons2467=null;if(_g2467&&player.agent){try{var _a2467=agentAdvice(player,player.agent);_cons2467={sponsor:"immagine",spazio:"cerca_offerte",stipendio:"rinnovo",scadenza:isExpired49?null:"rinnovo"}[(_a2467.temi||[])[0]]||null;}catch(_e){}}
+                  return _riga("compito","🤵 Compito della settimana",_g2467?"Scegline uno: vale fino alla prossima settimana.":"Ancora da assegnare per questa settimana.",
                   <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6}}>
                     {TASKS.map(function(t){return(<button key={t.k} data-cpm={"agente198-compito-"+t.k} onClick={function(){_assegna198(t);}} className="cpm-press" title={t.d}
                       style={{minHeight:44,display:"flex",alignItems:"center",gap:6,padding:"6px 8px",borderRadius:RAD.sm,border:"1px solid "+(t.k==="rinnovo"&&_rinOk&&!player.contractExpired?TH.warning:TH.cardBorder),background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,lineHeight:1.2}}>
-                      <span aria-hidden="true" style={{fontSize:FS.bodyLg,flexShrink:0}}>{t.e}</span><span style={{minWidth:0}}>{t.l}</span></button>);})}
-                  </div>)}
+                      <span aria-hidden="true" style={{fontSize:FS.bodyLg,flexShrink:0}}>{t.e}</span><span style={{minWidth:0,display:"flex",flexDirection:"column",gap:1}}><span>{t.l}</span>
+                        {_g2467&&<span data-cpm="effetto2467" style={{fontSize:FS.caption,fontWeight:FW.regular,color:(t.k==="cerca_offerte"&&!txOpen)?TH.faint:TH.muted,lineHeight:1.25}}>{t.k==="cerca_offerte"&&!txOpen?"solo a mercato aperto":t.b}</span>}
+                        {_cons2467===t.k&&<span data-cpm="consigliato2467" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txGreen,lineHeight:1.25}}>★ consigliato da {agentName.split(" ")[0]}</span>}</span></button>);})}
+                  </div>);})()}
                 {_mkt&&_riga("mercato","🌊 Mercato aperto · fino alla settimana "+(week<=5?5:23),"Una ricerca per finestra: il procuratore fa girare il tuo nome.",
                   <Btn data-cpm="agente198-cerca" v="green" fw onClick={_cercaOfferta}>🔍 Fai girare il nome</Btn>)}
               </Card>);})()}
@@ -98877,6 +98885,23 @@ const getThisWeekMatchday=()=>{
                   <div style={{fontSize:FS.caption,color:TH.muted}}>{(!(typeof window!=="undefined"&&window.__CPM_NO_G1258))?"Sul conto":"Patrimonio:"}</div>
                   <div className="cpm-num" style={{fontSize:FS.display,fontWeight:FW.black,color:TH.text,lineHeight:1.05,...fsTV(FS.displayLg,FW.bold),...((!(typeof window!=="undefined"&&window.__CPM_NO_G1258))?{whiteSpace:"nowrap"}:{})}}>{_eur49(player.bankBalance||0,2)}</div>
                 </div>
+                {/* [giro 2469 · PO-2696] COSA ENTRA E COSA ESCE OGNI SETTIMANA: prima il conto era una cifra sola e chi assumeva staff
+                    o fondava l'accademia non vedeva quanto restava. Le voci sono le STESSE di weeklyEconomyFields (stipendio + sponsor −
+                    commissione − staff − accademia); il premio gol dello scarpino non si conta perche' dipende dai gol. Solo lettura,
+                    nessun numero del gioco cambia. Rosso __CPM_NO_G2469. */}
+                {!(typeof window!=='undefined'&&window.__CPM_NO_G2469)&&!player.contractExpired&&(()=>{const wg=player.contract?.wage||0;
+                  const sp=(player.sponsors||[]).reduce((a,x)=>a+(x&&x.weekly||0),0);
+                  const fee=player.hasAgent?Math.round(wg*(player.agentStyle==="boutique"?0.08:0.10)):0;
+                  const st=(typeof window!=='undefined'&&window.__CPM_NO_STAFF24)?0:staffCostTot24(player);
+                  const ac=(player.academy24&&!player.academy24.paused&&!(typeof window!=='undefined'&&window.__CPM_NO_ACCADEMIA24))?academyCost24(player).week:0;
+                  const inn=wg+sp,out=fee+st+ac,net=inn-out;
+                  const r=(l,v,c)=>(<div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:FS.caption,lineHeight:1.5}}><span style={{color:TH.muted}}>{l}</span><b className="cpm-num" style={{color:c||TH.text,whiteSpace:"nowrap"}}>{v}</b></div>);
+                  return(<div data-cpm="flusso2469" style={{margin:"8px 0 10px",padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider}}>
+                    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380,marginBottom:3}}>Ogni settimana</div>
+                    {r("Entrano · stipendio"+(sp>0?" e sponsor":""),"+"+_eur49(inn),TH.txGreen)}
+                    {out>0&&r("Escono · "+[fee?"procuratore":null,st?"staff":null,ac?"accademia":null].filter(Boolean).join(", "),"\u2212"+_eur49(out),TH.txRed)}
+                    <div style={{borderTop:"1px solid "+TH.divider,marginTop:4,paddingTop:4}}>{r("Restano sul conto",(net<0?"\u2212":"+")+_eur49(Math.abs(net)),net<0?TH.txRed:TH.text)}</div>
+                  </div>);})()}
                 {(()=>{/* [PO-303 · V2UfficioPC] IL PATRIMONIO NEL TEMPO: barre degli ultimi 12 mesi registrati (player.patrimonio303, un punto ogni
                    4 settimane), l'ultima in verde; sopra, la differenza con il mese prima. Solo dati veri: con meno di due mesi lo dice. Rosso __CPM_NO_PATR303 */
                   if(typeof window!=='undefined'&&window.__CPM_NO_PATR303)return null;
@@ -99066,10 +99091,10 @@ const getThisWeekMatchday=()=>{
                     </div>
                     <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«{speechLine}»</div>
                     {_adv379.temi.length>0&&(
-                      <div className="cpm-leggi289" style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«Guarda, {_TEMA[_tema49]||"c'è qualcosa di cui parlare"}.{_tkD49?" Assegnami «"+_tkD49.l+"» questa settimana.":""}»</div>)}
+                      <div className="cpm-leggi289" style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,marginBottom:7}}>«Guarda, {_TEMA[_tema49]||"c'è qualcosa di cui parlare"}.{_tkD49?" Assegnami «"+_tkD49.l+"» questa settimana.":""}»{_g2467&&_g198()&&_tkD49&&!currentTask&&<span style={{display:"block",fontSize:FS.caption,color:TH.muted,marginTop:2}}>↑ Lo scegli in «Da fare ora», in cima alla scheda.</span>}</div>)}
                     {_tkD49&&(currentTask===_tkD49.k
                       ?<div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700,marginBottom:7}}>✓ «{_tkD49.l}» è il compito di questa settimana</div>
-                      :!currentTask&&<Btn v="ghost" style={{padding:"8px 10px",fontSize:FS.caption,marginBottom:7}} onClick={()=>{setPlayer(p=>({...p,agentTask:_tkD49.k}));notify("🤵 Compito assegnato: "+_tkD49.l,TH.primary);}}>{_tkD49.e} Assegna «{_tkD49.l}»</Btn>)}
+                      :!currentTask&&!(_g2467&&_g198())&&<Btn v="ghost" style={{padding:"8px 10px",fontSize:FS.caption,marginBottom:7}} onClick={()=>{setPlayer(p=>({...p,agentTask:_tkD49.k}));notify("🤵 Compito assegnato: "+_tkD49.l,TH.primary);}}>{_tkD49.e} Assegna «{_tkD49.l}»</Btn>)}
                     {_adv379.verso&&<div style={{fontSize:FS.small,color:TH.text,lineHeight:1.6,fontWeight:700}}>«{_VERSO[_adv379.verso]}»</div>}
                     {_rot379&&<div style={{marginTop:9,padding:"9px 10px",borderRadius:RAD.sm,background:"rgba(239,68,68,0.10)",fontSize:FS.caption,color:TH.text,lineHeight:1.6}}>«{_rot379.txt}»</div>}
                     {/* [7.40.0 §9.7] IL PIANO DEL PROCURATORE — [7.999.49 parte A] la barra misura dal punto di partenza, non dallo zero */}
@@ -99081,8 +99106,19 @@ const getThisWeekMatchday=()=>{
                       </div>
                       {!ap.hold&&_span>0&&<div className="cpm-num" style={{fontSize:FS.caption,color:TH.muted,marginTop:3}}>{(_gain<0?"\u2212":"+")+_eur49(Math.abs(_gain)*1e6)} su +{_eur49(_span*1e6)}</div>}
                     </div>
-                    {_ag49&&<div style={{marginTop:_sb(11),display:"flex",gap:8,flexWrap:"wrap"}}>
+                    {_ag49&&!_sub&&<div style={{marginTop:_sb(11),display:"flex",gap:8,flexWrap:"wrap"}}>
                       <Btn v="ghost" style={{flex:"1 1 150px",padding:"10px",fontSize:FS.caption}} onClick={()=>setSw379("conferma")}>Cambia procuratore</Btn>
+                    </div>}
+                    {/* [giro 2468 · PO-2695] con le sotto-schede «Il tuo procuratore» (nome ripetuto, commissione, Licenzia) si fonde qui:
+                        un riquadro solo per il procuratore, coi due tasti e cosa succede toccandoli. Mercato e valore stanno in «Mercato».
+                        Rosso __CPM_NO_G2468 = il riquadro separato di prima. */}
+                    {_sub&&_g2468&&<div data-cpm="proc2468" style={{marginTop:_sb(11),paddingTop:9,borderTop:"1px solid "+TH.divider}}>
+                      <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>Procuratore{player.agent&&player.agent.since&&player.agent.since.s?" dalla stagione "+player.agent.since.s:""} · commissione {player.agentStyle==='boutique'?8:10}% del tuo stipendio</div>
+                      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+                        {_ag49&&<Btn v="ghost" style={{flex:"1 1 150px",padding:"10px",fontSize:FS.caption}} onClick={()=>setSw379("conferma")}>🔄 Cambia procuratore</Btn>}
+                        <Btn v="ghost" data-cpm="licenzia2468" style={{flex:"1 1 150px",padding:"10px",fontSize:FS.caption,color:TH.muted}} onClick={function(){setPlayer(function(p){return{...p,hasAgent:false,agentTask:null,agentRenewalBonus:0}/* [7.178.0 RC-12] la rescissione azzera il bonus rinnovo accumulato: sopravviveva e si applicava SENZA agente (exploit ingaggia→accumula→rescindi) */;});notify("✂️ Rapporto chiuso: stop alla commissione sullo stipendio (e ai bonus contrattuali).",TH.warning);}}>✂️ Licenzia</Btn>
+                      </div>
+                      <div style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.4,marginTop:6}}>Licenziandolo non paghi più la commissione, ma perdi compiti, consigli e bonus del rinnovo.</div>
                     </div>}
                   </Card></Fisarmonica>);})()}
                 {_sw379&&(()=>{
@@ -99274,7 +99310,7 @@ const getThisWeekMatchday=()=>{
                       <div data-cpm="agente-chiedi-dialogo">{_testa}{_corpo}</div></Modal>}
                   </>);
                 })(),_g2279()&&_in("proc")?_nodoChiedi2279:null)}
-                {_in("proc")&&<Fisarmonica id="staff-procuratore" titolo="Il tuo procuratore" aperta={true}>{/* [7.993.0 PO fisarmoniche ovunque] */}<Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
+                {_in("proc")&&!(_sub&&_g2468)&&<Fisarmonica id="staff-procuratore" titolo="Il tuo procuratore" aperta={true}>{/* [7.993.0 PO fisarmoniche ovunque] */}<Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                   {/* [giro 1387 · PO-1614] a 360 px col testo grande la colonna del procuratore restava stretta accanto al riquadro
                      «Mercato»: tre righe a capo e «Licenzia il procuratore» spezzato in due. Ora il riquadro scende sotto quando non c'e' posto
                      e il tasto sta su una riga. Rosso __CPM_NO_G1387. */}
