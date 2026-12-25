@@ -846,6 +846,7 @@
     "retro-2260": "node retro-2260.mjs",
     "piazzale-2294": "node piazzale-2294.mjs",
     "schermo-2295": "node schermo-2295.mjs",
+    "drappi-2339": "node drappi-2339.mjs",
     "insegna-piena-2338": "node insegna-piena-2338.mjs",
     "conca-2297": "node conca-2297.mjs",
     "tabellone-2296": "node tabellone-2296.mjs",
