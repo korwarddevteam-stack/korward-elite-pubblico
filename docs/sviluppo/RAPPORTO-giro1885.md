@@ -414,3 +414,18 @@ testimone `__CPM_G2321`.
 
 **Misura**: guardiano `npm run gesti-difesa-2321`. Verde: seme 1/2 contrasto582, seme 2/2 chiusura582. Rosso: allungo582 in tutte e due.
 contrasto-1690 verde. allungo-605 rosso sul «pallone basso» di gi31 e gi54 falliti: è già così sulla 706 senza questa modifica (13/15).
+
+## Giro 2322 / PO-2549 — dopo il dribbling perso l'eroe si gira e rincorre
+
+**Sintomo** (collaudo 7.999.706, partita vera seme 5 scena 1 «Finta e cambio di passo» fallita): finita la finta l'eroe restava fermo 2,4 s
+(disappunto, poi fiato con le mani sui fianchi) mentre Okoro gli portava via il pallone: distanza da 2,6 a 13,3 u.
+
+**Causa**: l'inseguimento del battuto (giro 1495) vale solo negli highlight difensivi (`_hold31`). Sul dribbling d'attacco fallito la guida
+dell'eroe lo teneva sul punto, e il disappunto e il fiato sono pose da fermo.
+
+**Correzione** (src/12, guida dell'eroe): su un dribbling fallito, quando un loro ha il pallone (entro 2,5 u) e l'eroe ha finito il gesto,
+l'eroe punta 2,2 u dietro il portatore, al più 9 u dal punto in cui si è fermato. Mentre insegue non monta né il disappunto né il fiato.
+Rosso `__CPM_NO_G2322`, testimone `__CPM_G2322`.
+
+**Misura**: guardiano `npm run insegue-2322`. Verde: strada 9,96 u nella seconda metà dell'esito, pallone a 4,1 u alla fine. Rosso: 0 u e
+14,4 u. fiato-2121 verde, braccio verde di disappunto-1590 verde.
