@@ -129,13 +129,17 @@ const AvvisoSalienti290=({style})=>{
    player.suggerimenti929 (salvataggio, migrazione additiva in migratePlayer). Mai sopra il wizard d'apertura o un'altra finestra.
    Sul banco (?cpmtest=1) sono spente: le accende solo window.__CPM_TIP929 (il guardiano). Rosso __CPM_NO_G929 = nessun suggerimento. */
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
+const CORTI2654={
+  saliente:{icona:"⚽",titolo:"Come si gioca",testo:"Ora guarda la partita: quando la palla arriva a te si ferma tutto e scegli tu la giocata. Il numero accanto a ogni giocata è la tua abilità: più è alto, più spesso riesce."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. «Vai al prossimo momento» salta le settimane tranquille e si ferma quando serve una tua scelta."},
+};
 const TESTI929={
   partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
   saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
-  const t=TESTI929[k];if(!t)return null;
+  const t=(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
   return <div data-cpm="sugg929" data-sugg929={k} data-pausa417ok="" role="dialog" aria-label={t.titolo} onClick={onChiudi}
     style={{position:dentro?"absolute":"fixed",inset:0,zIndex:dentro?31:9990,background:"rgba(5,8,20,0.62)",display:"flex",alignItems:sopra?"flex-start":"flex-end",justifyContent:"center",padding:sopra?"calc(16px + env(safe-area-inset-top,0px)) 16px 16px":"16px 16px calc(24px + env(safe-area-inset-bottom,0px))",cursor:"pointer"}}>
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
@@ -5991,6 +5995,17 @@ function intentLabelDedup(lbl,idx,arr){
    Rosso window.__CPM_NO_G389 = nessuna riga. Guardiano opzioni-389. */
 const _VANT389={goal:"punti al gol",assist:"servi un compagno",recovery:"recuperi palla",save:"chiudi il tiro",possession:"tieni palla"};
 const _ERR389={miss_easy:"occasione sprecata",miss:"tiro fuori",intercept:"palla persa",nothing:"niente di grave",foul:"fallo",through:"ti superano",goal_against:"gol subito",loose:"palla vagante"};
+/* [giro 2653 · PO-2880] I PRIMI DIECI MINUTI. Giocati da zero con tocchi veri a 384x758: dal titolo al fischio d'inizio i tre passi si
+   leggevano tre volte, ogni provino si apriva con due schermate di sfida di fila, l'esito di una giocata ripeteva la stessa frase nel titolo e
+   sotto. Regola: una cosa da fare, un tasto, ogni spiegazione una volta sola e quando serve. Rosso __CPM_NO_G2653. */
+function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2653);}catch(_e){return true;}}
+/* [giro 2654 · PO-2881] dalla scelta del club alla prima partita in Primavera: quattro schede di guida, tre nuvolette, e tre finestre per aprire
+   la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
+   calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
+   Rosso __CPM_NO_G2654. */
+function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
+/* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
+function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}
 function rischioVantaggio389(a,arr){
   if(!a||(typeof window!=='undefined'&&window.__CPM_NO_G389))return "";
   const bons=(arr||[]).map(x=>(x&&typeof x.bon==="number")?x.bon:0),b=(typeof a.bon==="number")?a.bon:0;
