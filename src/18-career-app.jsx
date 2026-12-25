@@ -2630,6 +2630,11 @@ const getThisWeekMatchday=()=>{
   const _salta163Ref=useRef({fermo:0,firma:"",passi:0});
   const _saltaVisti163=useRef("");/* l'ultimo stato persistente che ha gia' fermato la corsa (vedi sotto): non riferma nella stessa settimana */
   const _saltaOn163=()=>!(typeof window!=='undefined'&&window.__CPM_NO_SALTA153);
+  /* [giro 2254 · PO-2481, prima mezz'ora di un giocatore nuovo] alla 1a settimana la Home metteva sopra la card della partita il tasto
+     «Vai al prossimo momento importante · salta fino a fine stagione»: chi non ha mai giocato una partita poteva saltare la stagione
+     intera col primo tocco. Ora il tasto compare dopo le prime 2 partite di campionato giocate (o simulate) della prima stagione in
+     Primavera (al massimo fino alla 4a settimana); prima la Home ha una strada sola: Gioca. Le fermate della corsa non cambiano. Rosso __CPM_NO_G2254 = il tasto da subito. */
+  const _nuovo2254=(p)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G2254)return false;if(!p||p.proStatus==="pro"||(p.season|0)>1||(p.week|0)>4)return false;const _g=Math.max((p.calendar||[]).filter(m=>m&&m.played).length,(p.matchHistory||[]).length);return _g<2;}catch(_e){return false;}};
   /* [giro Ferma-salto · Antonio 15/12 «Non c'è modo di bloccare il vai al prossimo momento»] il «Ferma» della Home sta dentro la card e sotto
      una scena 3D o una finestra non si raggiunge: mentre la corsa e' viva un tasto FISSO («Ferma il salto», sopra ogni scena, z 10060) chiede
      lo stop. Lo stop si fa al primo passo pulito (nessuna finestra della settimana aperta, oppure scena 3D in pausa: fra due passi lo stato e'
@@ -10864,7 +10869,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
         /* [giro 165] da professionista la card porta solo il tasto «Vai al prossimo momento» (niente Indice Primavera) */
         const _isPro=(player.proStatus||"u18")!=="u18";
-        const _noIP=_isPro||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=!_saltaOn163();
+        const _noIP=_isPro||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=!_saltaOn163()||_nuovo2254(player);
         if(_noIP&&_noSa)return null;
         /* [giro 1644 · PO-1871, percorso del tester nuovo 24/12] il primo giorno di stagione questa card (tacche a zero e tasto spento «prima avvia
            la stagione ↓») stava in cima e spingeva «Avvia Stagione» sotto il bordo: a 384x758 la prima Home non mostrava il tasto che la guida,
