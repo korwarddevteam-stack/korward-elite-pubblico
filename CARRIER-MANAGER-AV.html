@@ -1470,16 +1470,17 @@ const CLUB_NOMI_453={
   vill:["FC Naranjal","NRJ"],rsoc:["FC Donostiarra","DNS"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
   bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
   sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
-  pau:["FC Béarnais","BEA"],mon:["FC Rocher","ROC"],
-  /* [giro francesi · Antonio 25/12 «Occhio al copyright delle squadre Francesi, alcuni nomi sono identici»] I club di Ligue Nationale 1 e 2
-     col nome IDENTICO a quello del club vero (o al suo esonimo italiano) prendono un nome di fantasia da fiume, regione o paesaggio.
-     Pau e Monaco tornano a FC Béarnais e FC Rocher (righe sopra): tolti da NOMI_VERI_464. Gli id non cambiano; la migrazione
-     (src/09 _DEF453) porta ogni nome di prima al nome nuovo. Rosso window.__CPM_NO_G453 (tabella intera). */
-  marse:["FC Calanques","CLQ"],lyon:["FC Confluence","CNF"],nice:["FC Azuréen","AZU"],str:["FC Rhénan","RHN"],mtp:["FC Garrigues","GRG"],
-  rei:["FC Champenois","CHM"],len:["FC Artois","ART"],bre2:["FC Iroise","IRO"],cle:["FC Arverne","ARV"],hac:["FC Cauchois","CCH"],
-  gre:["FC Dauphiné","DPH"],nic2:["FC Marais","MRS"],cae:["FC Bocage","BCG"],lav:["FC Bas-Maine","BMN"],ann:["FC Semnoz","SMZ"],
-  tro:["FC Aube","AUB"],ami:["FC Somme","SOM"],dun:["FC Opale","OPL"],gui:["FC Trégor","TRG"],rod:["FC Rouergue","RGU"],
-  aja2:["FC Gravona","GRV"],bas2:["FC Cap Corse","CPC"],aux:["FC Yonne","YNN"],con2:["FC Glénan","GLN"],val2:["FC Escaut","ESC"],
+  /* [giro francesi · Antonio 25/12 «Occhio al copyright delle squadre Francesi, alcuni nomi sono identici» · «Non devono essere super trasformati ma
+     facilmente riconoscibili»] I club di Ligue Nationale 1 e 2 col nome IDENTICO a quello del club vero (o al suo esonimo italiano) prendono
+     l'AGGETTIVO della citta' in italiano, come FC Lillese / Rennese / Nantese (gia' nel gioco): niente nome di club vero (Olympique, AS, Stade...).
+     Gli id non cambiano; la migrazione (src/09 _DEF453) porta ogni nome di prima al nome nuovo. Monaco e Pau tolti da NOMI_VERI_464.
+     Rosso window.__CPM_NO_G453 (tabella intera). */
+  mon:["FC Monegasca","MNG"],pau:["FC Pauese","PAU"],
+  marse:["FC Marsigliese","MRS"],lyon:["FC Lionese","LIO"],nice:["FC Nizzarda","NZD"],str:["FC Strasburghese","STR"],mtp:["FC Montpellierese","MPL"],
+  rei:["FC Remense","REM"],len:["FC Lensese","LEN"],bre2:["FC Brestese","BRT"],cle:["FC Clermontese","CLM"],hac:["FC Havrese","HVR"],
+  gre:["FC Grenoblese","GRN"],nic2:["FC Niortese","NRT"],cae:["FC Caenese","CAE"],lav:["FC Lavalese","LVL"],ann:["FC Annecese","ANC"],
+  tro:["FC Troyese","TRY"],ami:["FC Amienese","AMI"],dun:["FC Dunkerquese","DKQ"],gui:["FC Guingampese","GUI"],rod:["FC Rodezese","ROD"],
+  aja2:["FC Aiaccina","AIA"],bas2:["FC Bastiese","BAS"],aux:["FC Auxerrese","AUX"],con2:["FC Concarnese","CON"],val2:["FC Valenciennese","VCN"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -2076,7 +2077,7 @@ const CLUB_CORTI_296={
   lazio:"Celesti",sam:"Sampierd.",mun:"Rovers",wol:"Wolverh.",cel:"Ría Vigo",ray:"Madrid E.",mgb:"Niederrh.",ber:"Köpenick",psg:"Paris IdF",
   spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
-  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",lev:"Val. Nord",
+  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",str:"Strasburg.",mtp:"Montpell.",cle:"Clermont.",dun:"Dunkerque.",val2:"Valencien.",marse:"Marsigl.",gui:"Guingamp.",brn:"Braunschw.",lev:"Val. Nord",
 };
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
@@ -6935,8 +6936,8 @@ const CLUB_STADIUMS={
   "vill":"Estadio Amarillo","ath":"Estadio Vasco","rsoc":"Estadio Donostiarra","cel":_g248("Estadio de la Ría","Estadio Oriolan"),
   "bay":_g464("Alpenland Arena","München Arena"),"bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Leipzig Arena","b04":"Werkstadt Arena",
   "fra":"Frankfurt Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlin Arena",
-  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Confluence Stadium","lille":"Deûle Stadium",
-  "mon":"Stade de la Corniche","ren":"Vilaine Park","nice":"Riviera Stadium","len":"Artois Stadium",
+  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lionese Stadium","lille":"Lillese Stadium",
+  "mon":"Stade de la Corniche","ren":"Rennese Park","nice":"Riviera Stadium","len":"Lensese Stadium",
   "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdam Stadion","az":"Alkmaar Stadion",/* [6.74.0 QA-P0] */
   "ben":"Estádio Lisboa","por":"Estádio Azul","spo":_g248("Estádio Lisboa Norte","Estádio Rendalto"),
   "gal":"Istanbul Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",

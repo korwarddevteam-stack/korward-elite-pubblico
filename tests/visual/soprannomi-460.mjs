@@ -38,7 +38,7 @@ const T = {
   esp: ['FC Sarrià', 'SRR', 'FC Tibidabo', 'TBD', 'Sarrià', 'Liga Ibérica'],
   vld: ['FC Pucela', 'PUC', 'FC Vallisoletano', 'VLS', 'Pucela', 'Liga Ibérica 2'],
   bres: ['FC Leonessa', 'LNS', 'FC Cidneo', 'CDN', 'Leonessa', 'Lega B'],
-  /* [giro 464] classe A fuori dalla Championship. [giro francesi 25/12] mon e pau NON sono piu' qui: restano FC Rocher / FC Béarnais (Antonio: nomi francesi identici ai veri) */
+  /* [giro 464] classe A fuori dalla Championship. [giro francesi 25/12] mon e pau NON sono piu' qui: restano FC Monegasca / FC Pauese (Antonio: nomi francesi identici ai veri) */
   avl: ['FC Aston', 'AST', 'FC Heathmoor', 'HTM', 'Aston', 'Premier Division'],
   rsoc: ['FC Sociedad', 'SOC', 'FC Donostiarra', 'DNS', 'Sociedad', 'Liga Ibérica'],
   atm: ['AT Manzanares', 'ATM', 'FC Meseta Sur', 'MSU', 'Manzanares', 'Liga Ibérica'],
