@@ -33,6 +33,8 @@ async function scena(c, rosso) {
 let ok = true; const fin = [];
 for (const br of process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso']) {
   const L = await Promise.all(SCENE.map(c => scena(c, br === 'rosso')));
+  /* [25/12] una scena non giudicata (contatto non visto con tre pagine insieme) si rifa' UNA volta da sola, e lo si dice */
+  for (let i = 0; i < L.length; i++) if (L[i].err) { console.log(`  ${br} scena ${L[i].c}: ${L[i].err} · rifatta da sola`); L[i] = await scena(L[i].c, br === 'rosso'); }
   for (const o of L) console.log(`  ${br} scena ${o.c}: ` + (o.err ? 'NON GIUDICATA ' + o.err : `salto massimo dell'ottica ${o.salto.toFixed(1)} gradi a ${o.ck} s · fuori dal quadro ${o.fuori} su ${o.n}`));
   const giud = L.every(o => !o.err), buoni = L.filter(o => !o.err && o.salto < 2.5 && o.fuori <= 2).length, scatti = L.filter(o => !o.err && o.salto > 6).length;
   const v = giud && (br === 'verde' ? buoni === L.length : scatti >= 2); ok = ok && v;
