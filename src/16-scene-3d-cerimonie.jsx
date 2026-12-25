@@ -9610,7 +9610,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
 function _g854(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G854);}catch(_e){return true;}}
 /* quando: ritorna il tipo di partita o null. o = {context, ingresso (tipoIngresso206), player} */
 function contaSpogliatoio854(o){try{if(!_g854())return null;o=o||{};if(o.context==="trial")return null;
-  const ing=o.ingresso;if(ing==="finale"||ing==="nazionale"||ing==="derby")return ing;
+  const ing=o.ingresso;if(ing==="nazionale"&&!puo2593(o.player,"spogliatoio.nazionale",{ogni:8,dist:0}).si)return null;/* [giro 2593] la Nazionale: una volta per raduno o torneo, le finali sempre */if(ing==="finale"||ing==="nazionale"||ing==="derby")return ing;
   const p=o.player||{};if((p.totalMatches|0)===0&&!(p.matchHistory&&p.matchHistory.length))return "debutto";
   return null;}catch(_e){return null;}}
 const FRASI854={
@@ -11241,8 +11241,10 @@ function _extra1400(o){const {T,scene,G,st,FR,FH,FZ,R,tela,loro}=o;const E={stil
 function pullman1020(o){try{if(!_g1020())return false;o=o||{};const c=o.context||"career";
   if(c!=="career"&&c!=="cup"&&c!=="euro_group"&&c!=="euro_ko")return false;
   if(o.isHome!==false)return false;const p=o.player||{};if((p.proStatus||"u18")!=="pro")return false;
-  if(c==="euro_group"||c==="euro_ko")return true;
-  return (+o.peso||0)>=6;}catch(_e){return false;}}
+  const conta=c==="euro_group"||c==="euro_ko"||(+o.peso||0)>=6;
+  /* [giro 2593 · PO-2820] la regia: una finale sempre; altrimenti lo stesso stadio una volta a stagione e mai due arrivi in quattro settimane */
+  if(conta&&!o.finale&&!(puo2593(p,"arrivo",{ogni:4,dist:0}).si&&puo2593(p,"arrivo."+(o.opp||"x"),{ogni:38,dist:0}).si))return false;
+  return conta;}catch(_e){return false;}}
 /* [giro 1180 PO-1406] PULLMAN IN ARRIVO: piu' dettagli, credibili (Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli... credibili e
    realistici»). Il marciapiede in primo piano (mezzo quadro) era una griglia di quadrotti tutti uguali: ora masselli a corsi sfalsati con tinte,
    smussi, giunti e macchie, il bordo in granito; sulla strada le strisce pedonali, le caditoie lungo il cordolo, due tombini e qualche pozzanghera
@@ -15918,8 +15920,11 @@ function decidi2569(p,fam,k){try{
   if(!_g2569()||typeof THREE==='undefined'||!p)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SCENE2569))return null;
   const F=SCENE2569[fam],K=F&&F.chiavi[k];if(!K)return null;
   const m=p.scene2569||{},v=m.v||{},s=p.season||1,w=p.week||1,id=fam+'.'+k;
-  if(!K.sempre){if(v[id])return null;if(m.u&&m.u.s===s&&m.u.w===w)return null;}
-  const N=Math.max(1,K.varianti||1),nk=N>1?id:fam,pr=(m.n||{})[nk];let vr=N>1?Math.abs(hashStr(String(p.name||'x')+'|'+id+'|'+s+'|'+w))%N:0;if(N>1&&vr===pr)vr=(vr+1)%N;
+  /* [giro 2593 · PO-2820] la regia (src/03): `ogni:N` = si puo' rivedere dopo N settimane; `rimanda:true` = se le ultime settimane sono piene
+     aspetta in coda (al massimo 6 settimane, `dati` va nel salvataggio) invece di andare persa. */
+  const reg=_g2593();if(!K.sempre){if(v[id]&&!(reg&&K.ogni&&puo2593(p,id,{ogni:K.ogni,dist:3}).si))return null;
+    if((m.u&&m.u.s===s&&m.u.w===w)||(reg&&affollata2593(p)))return reg&&K.rimanda&&!v[id]?{rimanda:true}:null;}
+  const N=Math.max(1,K.varianti||1),nk=N>1?id:fam,pr=(m.n||{})[nk];let vr=N>1?Math.abs(hashStr(String(p.name||'x')+'|'+id+'|'+s+'|'+w))%N:0;if(N>1&&vr===pr)vr=(vr+1)%N;if(reg&&N>1)vr=variante2593(p,id,N,pr==null?null:[pr]);
   return {variante:vr,memoria:{v:{...v,[id]:(v[id]||0)+1},u:{s,w},n:{...(m.n||{}),[nk]:vr}}};
 }catch(_e){return null;}}
 /* una scena che si rompe non deve fermare la carriera: si chiude e basta */

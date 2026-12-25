@@ -3478,6 +3478,35 @@ function momento2457(p){try{if(_no2457())return null;const seen=p.impulseSeen||{
 function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(_no2457())return s.slice(0,n);
   let a="";for(const m of s.matchAll(/[.!?»]+(?=\s)/g)){const k=m.index+m[0].length;if(k<=n)a=s.slice(0,k);}
   if(a.length>=Math.min(14,n*0.4))return a;const x=s.slice(0,n-1),i=x.lastIndexOf(" ");return x.slice(0,i>0?i:n-1).replace(/[\s,;:.–—-]+$/,"")+"…";}
+/* ══ [giro 2593 · PO-2820, Antonio 25/12 «I player non devono stufarsi mai di giocare, deve essere una sorpresa continua»] LA REGIA ══
+   MISURATO (misura-2593.mjs, 10 stagioni, club piccolo e grande): i testi non si ripetono quasi mai, le SCENE 3D invece non le governa nessuno:
+   16-17 delle 20-23 scene cadono nelle prime cinque stagioni, dalla sesta resta solo il gala'; la stessa scena dell'infermeria torna 4 volte.
+   Un registro solo per scene ed eventi speciali. Memoria pigra p.regia2593 (un salvataggio vecchio non la ha e va bene):
+     v:{id:{n:volte, a:settimana assoluta, k:[varianti viste, l'ultima in fondo]}} · u: ultima scena · r: ultime scene non obbligate · q: scene rimandate.
+   USO: const d=puo2593(p,id,{ogni,dist,varianti}); if(d.si){ apri(d.variante); setPlayer(p=>({...p,regia2593:segna2593(p,id,d.variante)})); }
+     ogni = settimane prima di rivedere LO STESSO id (38 = una stagione; 0 = sempre) · dist = settimane dall'ultima scena QUALUNQUE (3 per il colore,
+     0 per cio' che conta o risponde a una scelta) · varianti = quante ne esistono: prima quelle mai viste, poi quella vista da piu' tempo.
+   Dentro LiveMatch non si scrive il giocatore: nota2593(id,variante), e la carriera la raccoglie all'uscita. Le scene dopo una scelta passano da
+   apriScena2569 (src/18), che chiede gia' qui. Nessun sorteggio, nessun effetto di gioco. Rosso window.__CPM_NO_G2593. Guardiano npm run regia-2593. */
+function _g2593(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2593);}catch(_e){return true;}}
+const NOTE2593=[];/* le scene viste dentro la partita, in attesa di essere salvate */
+function nota2593(id,vr){try{if(_g2593())NOTE2593.push([id,vr|0]);}catch(_e){}}
+function _scrivi2593(m,a,id,vr,obbligata){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};
+  const K=Object.keys(v);if(K.length>140)K.sort((x,y)=>(v[x].a||0)-(v[y].a||0)).slice(0,K.length-140).forEach(x=>{delete v[x];});
+  return {...m,v,u:a,r:obbligata?(m.r||[]):[...(m.r||[]),a].slice(-6)};}
+function memoria2593(p){let m=(p&&p.regia2593)||{};const a=absW154(p);for(const [id,vr] of NOTE2593)m=_scrivi2593(m,a,id,vr,false);return m;}
+function segna2593(p,id,vr,obbligata){return _g2593()?_scrivi2593((p&&p.regia2593)||{},absW154(p),id,vr,!!obbligata):((p&&p.regia2593)||null);}
+function variante2593(p,id,N,gia){if(!(N>1))return 0;const k=((memoria2593(p).v||{})[id]||{}).k||gia||[],nuove=[];for(let i=0;i<N;i++)if(k.indexOf(i)<0)nuove.push(i);
+  if(nuove.length)return nuove[Math.abs(hashStr(String((p&&p.name)||"x")+"|"+id+"|"+k.length))%nuove.length];
+  let b=0;for(let i=1;i<N;i++)if(k.lastIndexOf(i)<k.lastIndexOf(b))b=i;return b;}
+function puo2593(p,id,o){o=o||{};if(!_g2593())return {si:true,variante:0};try{
+  const m=memoria2593(p),a=absW154(p),x=(m.v||{})[id],vr=variante2593(p,id,o.varianti||1),ogni=o.ogni==null?38:o.ogni,dist=o.dist==null?3:o.dist;
+  if(x&&ogni>0&&a-(x.a||0)<ogni)return {si:false,variante:vr,perche:"vista"};
+  if(m.u!=null&&dist>0&&a-m.u<dist)return {si:false,variante:vr,perche:"vicina"};
+  return {si:true,variante:vr};}catch(_e){return {si:true,variante:0};}}
+/* due scene non obbligate nelle ultime quattro settimane bastano */
+function affollata2593(p){try{if(!_g2593())return false;const a=absW154(p);return (memoria2593(p).r||[]).filter(x=>a-x>=0&&a-x<4).length>=2;}catch(_e){return false;}}
+if(typeof window!=='undefined'){try{window.__CPM_P2593={puo:puo2593,segna:segna2593,nota:nota2593,memoria:memoria2593,variante:variante2593,affollata:affollata2593,NOTE:NOTE2593};}catch(_e){}}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
@@ -53922,21 +53951,21 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return false;if(_g294&&tattica294Ref.current)return false;
     if(_CPM_TEST&&!!window.__CPM_PUL1020_FORZA)return true;
     const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
-    return !!pullman1020({context,isHome:isMatchHome,peso,player});}catch(_e){return false;}}
+    return !!pullman1020({context,isHome:isMatchHome,peso,player,opp:opponent?.id||opponent?.n,finale:!!_isNeutralFinal});}catch(_e){return false;}}
   const _apri1020=()=>{try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return;
     if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return;
     const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
     const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
-    if(!forza&&!pullman1020({context,isHome:isMatchHome,peso,player}))return;
+    if(!forza&&!pullman1020({context,isHome:isMatchHome,peso,player,opp:opponent?.id||opponent?.n,finale:!!_isNeutralFinal}))return;
     const noi=isMatchHome===false?awayTeamObj:homeTeamObj,loro=isMatchHome===false?homeTeamObj:awayTeamObj;
     let st="";try{st=_stadio368(stadium)||"";}catch(_e){}
     const aereo=(typeof aereo1348==='function')&&(aereo1348({context,isHome:isMatchHome})||(forza&&!!window.__CPM_AEREO1348_FORZA&&_g1348()));/* [giro 1117 · PO-1348] le trasferte europee arrivano in aereo */
     let cp1361=null;try{cp1361=_isNeutralFinal&&typeof compIntervista1360==='function'?compIntervista1360(player,context):null;}catch(_e){}/* [giro 1361] finale in campo neutro */
-    setBus1020({club:noi||player.club||null,opp:loro||opponent||null,stadio:st,aereo,neutro:!!_isNeutralFinal,comp:cp1361,tod:timeOfDay});/* [giro 1362] l'ora della partita */try{window.__CPM_BUS1020={aperto:performance.now(),peso};}catch(_e){}}catch(_e){}};
+    setBus1020({club:noi||player.club||null,opp:loro||opponent||null,stadio:st,aereo,neutro:!!_isNeutralFinal,comp:cp1361,tod:timeOfDay});/* [giro 1362] l'ora della partita */nota2593('arrivo');nota2593('arrivo.'+(opponent?.id||opponent?.n||'x'));try{window.__CPM_BUS1020={aperto:performance.now(),peso};}catch(_e){}}catch(_e){}};
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const _avvia703=(dest)=>{if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
-    if(dest==="walkout"&&!visto854Ref.current&&_on854()){visto854Ref.current=true;let tp=null;try{tp=contaSpogliatoio854({context,ingresso:ing854Ref.current,player});}catch(_e){}if(tp){setSpog854(tp);return;}}
+    if(dest==="walkout"&&!visto854Ref.current&&_on854()){visto854Ref.current=true;let tp=null;try{tp=contaSpogliatoio854({context,ingresso:ing854Ref.current,player});}catch(_e){}if(tp){nota2593('spogliatoio.'+tp);setSpog854(tp);return;}}
     if(avv714Ref.current&&_on714())return;avv714Ref.current=true;/* [giro 714 PO-937] Invio arriva da due ascoltatori: un solo avvio */
     if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
     if(!_on703()){setPhase(dest);return;}let L=[];try{L=curiosita703(player,opponent,context,isMatchHome);}catch(_e){}let i0=0;try{i0=(+localStorage.getItem('cpm-curio703')|0);localStorage.setItem('cpm-curio703',String(i0+1));}catch(_e){}
@@ -74779,7 +74808,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
 function _g854(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G854);}catch(_e){return true;}}
 /* quando: ritorna il tipo di partita o null. o = {context, ingresso (tipoIngresso206), player} */
 function contaSpogliatoio854(o){try{if(!_g854())return null;o=o||{};if(o.context==="trial")return null;
-  const ing=o.ingresso;if(ing==="finale"||ing==="nazionale"||ing==="derby")return ing;
+  const ing=o.ingresso;if(ing==="nazionale"&&!puo2593(o.player,"spogliatoio.nazionale",{ogni:8,dist:0}).si)return null;/* [giro 2593] la Nazionale: una volta per raduno o torneo, le finali sempre */if(ing==="finale"||ing==="nazionale"||ing==="derby")return ing;
   const p=o.player||{};if((p.totalMatches|0)===0&&!(p.matchHistory&&p.matchHistory.length))return "debutto";
   return null;}catch(_e){return null;}}
 const FRASI854={
@@ -76410,8 +76439,10 @@ function _extra1400(o){const {T,scene,G,st,FR,FH,FZ,R,tela,loro}=o;const E={stil
 function pullman1020(o){try{if(!_g1020())return false;o=o||{};const c=o.context||"career";
   if(c!=="career"&&c!=="cup"&&c!=="euro_group"&&c!=="euro_ko")return false;
   if(o.isHome!==false)return false;const p=o.player||{};if((p.proStatus||"u18")!=="pro")return false;
-  if(c==="euro_group"||c==="euro_ko")return true;
-  return (+o.peso||0)>=6;}catch(_e){return false;}}
+  const conta=c==="euro_group"||c==="euro_ko"||(+o.peso||0)>=6;
+  /* [giro 2593 · PO-2820] la regia: una finale sempre; altrimenti lo stesso stadio una volta a stagione e mai due arrivi in quattro settimane */
+  if(conta&&!o.finale&&!(puo2593(p,"arrivo",{ogni:4,dist:0}).si&&puo2593(p,"arrivo."+(o.opp||"x"),{ogni:38,dist:0}).si))return false;
+  return conta;}catch(_e){return false;}}
 /* [giro 1180 PO-1406] PULLMAN IN ARRIVO: piu' dettagli, credibili (Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli... credibili e
    realistici»). Il marciapiede in primo piano (mezzo quadro) era una griglia di quadrotti tutti uguali: ora masselli a corsi sfalsati con tinte,
    smussi, giunti e macchie, il bordo in granito; sulla strada le strisce pedonali, le caditoie lungo il cordolo, due tombini e qualche pozzanghera
@@ -81087,8 +81118,11 @@ function decidi2569(p,fam,k){try{
   if(!_g2569()||typeof THREE==='undefined'||!p)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SCENE2569))return null;
   const F=SCENE2569[fam],K=F&&F.chiavi[k];if(!K)return null;
   const m=p.scene2569||{},v=m.v||{},s=p.season||1,w=p.week||1,id=fam+'.'+k;
-  if(!K.sempre){if(v[id])return null;if(m.u&&m.u.s===s&&m.u.w===w)return null;}
-  const N=Math.max(1,K.varianti||1),nk=N>1?id:fam,pr=(m.n||{})[nk];let vr=N>1?Math.abs(hashStr(String(p.name||'x')+'|'+id+'|'+s+'|'+w))%N:0;if(N>1&&vr===pr)vr=(vr+1)%N;
+  /* [giro 2593 · PO-2820] la regia (src/03): `ogni:N` = si puo' rivedere dopo N settimane; `rimanda:true` = se le ultime settimane sono piene
+     aspetta in coda (al massimo 6 settimane, `dati` va nel salvataggio) invece di andare persa. */
+  const reg=_g2593();if(!K.sempre){if(v[id]&&!(reg&&K.ogni&&puo2593(p,id,{ogni:K.ogni,dist:3}).si))return null;
+    if((m.u&&m.u.s===s&&m.u.w===w)||(reg&&affollata2593(p)))return reg&&K.rimanda&&!v[id]?{rimanda:true}:null;}
+  const N=Math.max(1,K.varianti||1),nk=N>1?id:fam,pr=(m.n||{})[nk];let vr=N>1?Math.abs(hashStr(String(p.name||'x')+'|'+id+'|'+s+'|'+w))%N:0;if(N>1&&vr===pr)vr=(vr+1)%N;if(reg&&N>1)vr=variante2593(p,id,N,pr==null?null:[pr]);
   return {variante:vr,memoria:{v:{...v,[id]:(v[id]||0)+1},u:{s,w},n:{...(m.n||{}),[nk]:vr}}};
 }catch(_e){return null;}}
 /* una scena che si rompe non deve fermare la carriera: si chiude e basta */
@@ -87431,11 +87465,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      Se e' aperta una finestra o un'altra scena aspetta che si chiuda (al massimo 40 s, poi rinuncia). */
   const[scelta2569,setScelta2569]=useState(null);const coda2569=useRef(null);useEffect(()=>()=>{clearInterval(coda2569.current);},[]);
   const apriScena2569=(fam,k,dati)=>{try{if(typeof decidi2569!=='function'||scelta2569||coda2569.current)return false;const d=decidi2569(player,fam,k);if(!d)return false;
+    if(d.rimanda){setPlayer(p=>{const m=p.regia2593||{},q=(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k));return {...p,regia2593:{...m,q:[...q,{fam,k,dati:dati||null,a:absW154(p)}].slice(-4)}};});return false;}/* [giro 2593] settimane piene: la scena aspetta */
     const sc={...(dati||{}),fam,k,variante:d.variante},t0=Date.now();scenaInArrivo1242.current=t0;
     const libero=()=>!modaleAperto256()&&!document.querySelector(SCENE1308);
     coda2569.current=setInterval(()=>{if(Date.now()-t0>40000){clearInterval(coda2569.current);coda2569.current=null;return;}if(Date.now()-t0<250||!libero())return;
-      clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>({...p,scene2569:d.memoria}));},120);
+      clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
     return true;}catch(_e){return false;}};
+  /* [giro 2593 · PO-2820] la regia: le scene viste in partita entrano nel salvataggio all'uscita; quelle rimandate escono alla prima settimana libera, oltre le 6 settimane si lasciano perdere */
+  useEffect(()=>{if(screen==="match"||!_g2593()||!NOTE2593.length)return;const L=NOTE2593.splice(0);setPlayer(p=>{let q=p;for(const [id,vr] of L)q={...q,regia2593:segna2593(q,id,vr)};return q;});},[screen]);// eslint-disable-line
+  useEffect(()=>{try{const q=(player.regia2593&&player.regia2593.q)||[];if(!q.length||!_g2593()||screen==="match"||screen==="seasonEnd")return;const a=absW154(player),vive=q.filter(x=>x&&a-x.a<=6&&a>=x.a);
+    if(vive.length!==q.length){setPlayer(p=>({...p,regia2593:{...(p.regia2593||{}),q:vive}}));return;}if(a>vive[0].a)apriScena2569(vive[0].fam,vive[0].k,vive[0].dati);}catch(_e){}},[player.week,player.season,screen,player.regia2593]);// eslint-disable-line
   const scenaDom1308=()=>{if(typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_G1308))return false;try{return !!document.querySelector(SCENE1308);}catch(_e){return false;}};
   const _drainNotif=()=>{if(notifBusyRef.current)return;
     if(ivAperta247Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247)){if(notifQRef.current.length)setNotifPending(true);return;}
@@ -87494,6 +87533,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      testa alla coda e lo rivedi a scena chiusa; mentre la scena e' aperta la coda aspetta. Prima «⚡ Apertura veloce: tutto a posto»
      restava sopra la scena degli autografi e ne copriva il titolo. Rosso __CPM_NO_G1307. */
   useEffect(()=>{const ap=!!(impScena863||scelta2569||infScena1018||autScena883);const era=scena1307Ref.current;scena1307Ref.current=ap;
+    if(ap&&!era&&!scelta2569&&_g2593()){const id=impScena863?"impegno863."+impScena863.tipo:infScena1018?"infermeria1018."+infScena1018.tipo:"autografi883";setPlayer(p=>({...p,regia2593:segna2593(p,id,0,!!(infScena1018&&infScena1018.tipo==="visita"))}));}/* [giro 2593] anche queste passano dal registro */
     if(typeof window!=='undefined'&&window.__CPM_NO_G1307)return;
     if(ap&&!era){if(notif){notifQRef.current.unshift({...notif,iv247:true,visto1667:true});setNotif(null);}}
     else if(!ap&&era){setTimeout(_drainNotif,350);}
@@ -89095,8 +89135,9 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
     if(d.init!=null){setPlayer(p=>(typeof p.autografi883==='number')?p:{...p,autografi883:d.init});return;}
     if(autScena883||weekLiveModal||showMatchPrompt||careerMomentModal||transferOffer||milestoneModal||negoModal||screen==="match"||screen==="seasonEnd"||screen==="clubPresentation")return;
+    if(_g2593()&&((player.week||1)>=37||!puo2593(player,"autografi883",{ogni:0,dist:3}).si))return;/* [giro 2593] aspetta la prima settimana libera, mai addosso al gala' */
     setPlayer(p=>({...p,autografi883:Math.max(d.scena,(typeof p.autografi883==='number')?p.autografi883:0)}));
-    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
+    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
 
   // [6.1.0 ARC-19/§11] HARNESS CARRIERA (test-only, MAI nella store build): espone il giro-settimana
   //   REALE per la suite di non-regressione — abilita il test «N stagioni» che l'audit QA v2 dichiarava
@@ -92493,7 +92534,7 @@ const getThisWeekMatchday=()=>{
       if(bb.fatigue&&bb.fatigue<0)bonusBits.push(`⚡${bb.fatigue}`);
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
-    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
+    try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863&&puo2593(player,'impegno863.'+_i863,{ogni:38,dist:0}).si){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
     if(weekLiveModal)conto2243({event:weekLiveModal.event,ricorda:weekLiveModal.ricorda||null,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
       eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
     setWeekLiveModal(null);
@@ -92520,7 +92561,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
-      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&puo2593(player,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     if(svincolato2100(player)&&!_f873on){/* [giro 2100] svincolato: una settimana da solo, senza mister ne' compagni (solo testo) */
