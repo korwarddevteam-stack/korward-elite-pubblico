@@ -47,6 +47,7 @@
     "testa-angolo-2698": "node testa-angolo-2698.mjs && CPM_ROSSO=1 node testa-angolo-2698.mjs",
     "testo-gol-2699": "node testo-gol-2699.mjs && CPM_ROSSO=1 node testo-gol-2699.mjs",
     "battitore-2700": "node battitore-2700.mjs && CPM_ROSSO=1 node battitore-2700.mjs",
+    "palla-che-balla-2701": "node palla-che-balla-2701.mjs && CPM_ROSSO=1 node palla-che-balla-2701.mjs",
     "compiti-2432": "node compiti-2432.mjs && CPM_ROSSO=1 node compiti-2432.mjs",
     "anticipo-2530": "node anticipo-2530.mjs && CPM_ROSSO=1 node anticipo-2530.mjs",
     "ricevente-2532": "node ricevente-2532.mjs && CPM_ROSSO=1 node ricevente-2532.mjs",
