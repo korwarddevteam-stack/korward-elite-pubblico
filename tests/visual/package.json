@@ -2004,6 +2004,7 @@
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
     "home-2544": "node home-2544.mjs && node home-2544.mjs --rosso",
+    "guida-2655": "node guida-2655.mjs && node guida-2655.mjs --rosso",
     "primi-minuti-2653": "node primi-minuti-2653.mjs && node primi-minuti-2653.mjs --rosso",
     "passo-2652": "node passo-2652.mjs && node passo-2652.mjs --rosso",
     "avanti-1648": "node avanti-1648.mjs && node avanti-1648.mjs --rosso",
