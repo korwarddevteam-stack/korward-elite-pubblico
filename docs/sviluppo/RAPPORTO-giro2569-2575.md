@@ -63,3 +63,6 @@ Tutti ci arrivano: frequenze e soglie non toccate. Limite: simulazione senza fin
 - Il bambino stava sull'attenti: gomiti un po' piegati, guarda il papa' mentre i genitori guardano lui, e nel «primo pallone» tiene la palla sotto il braccio.
 - La copia delle rotazioni dal corpo adulto gli lasciava il palmo sinistro girato in avanti: le mani si orientano sulle sue ossa (`mani2575`), e la palla si appoggia al palmo vero.
 - Guardiano braccia-vita-2570: palla fra 0 e 8 cm dal polso del bambino, letta per tutta la scena. Rosso `__CPM_NO_G2575B`.
+- Terzo passaggio: il corpo-guida ha le braccia piu' corte di quelle del bambino e arrivava sempre teso (gomiti 173-177, polso con la palla 57). Il gomito si risolve sulle ossa del bambino: 151-155 a braccia libere, 125 con la palla, polso 31 al massimo.
+- Mano del papa': col figlio di 9 anni spariva dietro il collo, ora sta sulla spalla; nel primo pallone il braccio non e' piu' teso (140-159).
+- Guardiano braccia-vita-2570: misura anche le braccia del bambino (ossa `L_/R_`), rosso se il gomito supera 172.
