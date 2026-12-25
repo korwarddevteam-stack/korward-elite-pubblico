@@ -527,3 +527,13 @@ faceva rosso `allungo-629`, piede fuori 0,48-0,53 u contro 0,55).
 Misure: bacino in allungo 0,83 della quota in piedi (solo 2431: 0,76; rosso: 0,57) · allungo-629 verde 5/5 (piede fuori 0,56-0,68 u,
 pallone mai toccato) · difesa-582 verde con soglie riscritte (avanti >= 40, bacino giù 8-32, busto >= 2) · gesti-difesa-2321 verde ·
 gate PASS 00001505. Guardiano `allungo-2431` con soglia verde alzata a 0,80.
+
+## Giro 2532 / PO-2759 — il filtrante va al compagno nominato
+
+Segnalato dal thread degli highlights su 7.999.713: «Filtrante per SPENCER» ma riceve e tira OLIVARES (seme 157 h2), «Filtrante per
+RUSSELL» ma riceve HOWARD (seme 154 h3). Misura col testimone B4 (`__CPM_B4REC`): il motore nomina il ricevente (9 e 6), il giro 99 lo
+porta al suo punto davanti all'eroe (x 37,8 col 157), poi `mapCineActors` lo prende come attore del copione del build-up (il più vicino
+all'eroe) e gli fa fare una corsa di sostegno dietro: al passaggio sta a x 26,9 con l'eroe a 32,8, il ramo del passaggio lo scarta
+(dietro la palla) e serve un altro. Correzione (src/12, `mapCineActors`): il ricevente nominato resta fuori dal copione e tiene il suo
+punto. Rosso `__CPM_NO_G2532`. Guardiano `ricevente-2532` (due partite vere): verde usato 1, scartato 0, al lancio 9 (motore 9) e 6
+(motore 6); rosso al lancio 8 e 7.

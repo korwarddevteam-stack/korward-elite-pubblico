@@ -29642,6 +29642,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const _it38=Pp.hlIntent&&typeof Pp.hlIntent==='object'?Pp.hlIntent.type:Pp.hlIntent;
       const _c38=!Pp.hlDef&&!Pp.hlSetPiece&&Pp.hlType!=="penalty"&&Pp.hlType!=="freekick"&&(Pp.ballX||50)<70&&(_it38==='progression'||_it38==='through')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2138);
       const _usati38=new Set();
+      /* [giro 2532 PO-2759 «Filtrante per SPENCER», ma riceve e tira OLIVARES. Rosso __CPM_NO_G2532] il compagno nominato dal motore come
+         ricevente (giro 99: portato al suo punto di ricezione davanti all'eroe) finiva fra gli attori del copione del build-up, che gli dava
+         una corsa di sostegno DIETRO l'eroe: misurato seme 157 h2, dal punto x 37,8 tornava a 23,5 (eroe a 32,8 al passaggio), il ramo del
+         passaggio lo scartava perche' dietro e serviva un altro. Ora resta fuori dal copione e tiene il suo punto. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2532)){const R=sr.current._r99;if(R&&R.k===Pp.hlSitKey&&R.i>=0&&pls[R.i]&&pls[R.i].mesh){_usati38.add(pls[R.i].mesh);if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G2532=(window.__CPM_G2532|0)+1;}}
       Object.keys(tl.actors||{}).forEach(id=>{if(id==='HERO'||id==='GK')return;
         if(id[0]==='M'&&_c38&&tl.actors[id]&&G2X(tl.actors[id][0])<hx-2){const sx=G2X(tl.actors[id][0]),sz=G2Z(tl.actors[id][1]);let bj=null,bd=1e9;
           for(const q of home){if(_usati38.has(q.m))continue;const d=Math.hypot(q.m.position.x-sx,q.m.position.z-sz);if(d<bd){bd=d;bj=q;}}
