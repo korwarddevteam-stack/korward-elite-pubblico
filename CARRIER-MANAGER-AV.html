@@ -80887,8 +80887,22 @@ const MONTHLY_COACH_REVIEWS=[
        andando), ma la battuta ora si sceglie dentro la fascia con la stessa regola delle risposte —
        ordine seedato dalla stagione+settimana invece che `pick` casuale — cosi' la sequenza e'
        riproducibile e la rotazione e' completa invece che casuale-con-ripescaggi. */
+/* [giro 2244 · PO-2471, Antonio 25/12 «Prendi spunto dal test critico e correggiamo / evolviamo il gioco»] LA PRIMAVERA HA LA SUA SETTIMANA.
+   Il mister parlava ogni settimana solo da professionista: in Primavera, la fase con cui il gioco comincia, la riga mancava 38 settimane
+   su 38. Stesse cinque fasce e stessa rotazione (nessuna frase torna prima delle altre della sua fascia), con le parole di chi allena un
+   ragazzo: la scuola, le basi, la prima squadra vista da sotto. Solo testo, nessun effetto. Rosso __CPM_NO_G2244. */
+function _g2244(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2244);}catch(_e){return true;}}
+const MISTER_PRIMAVERA_2244={
+  kaput:["Hai le gambe vuote. Questa settimana ti fermi, e non è un premio né una punizione.","Alla tua età ci si crede di gomma. Non lo sei: riposo, e ne riparliamo lunedì.","Ho parlato col preparatore: niente campo per te. Dormi, mangia bene, torna fresco.","Oggi guardi gli altri da bordo campo. Anche da lì si impara, se stai attento.","Il fisico di un ragazzo va aspettato. Io lo aspetto, tu non tirare la corda.","Niente partitelle, nemmeno al parco con gli amici. Mi hai capito benissimo.","Preferisco perderti una settimana che tre mesi. Scarico completo."],
+  stanco:["Ti vedo in ritardo di mezzo passo: è stanchezza, non voglia. Carico leggero.","Metà seduta con il gruppo, poi vai in piscina. Mi servi vivo sabato.","Tra scuola e campo le giornate sono lunghe. Questa settimana ti alleggerisco.","Riscaldamento, un po' di palla e via sotto la doccia. Le energie si contano.","Meno corsa e più testa: riguardati i movimenti e lascia respirare le gambe.","Non fare il giro in più per farti vedere. Ti vedo lo stesso.","Settimana calma. Chi impara a gestirsi adesso dura quindici anni."],
+  volo:["Stai facendo le cose per bene. Adesso falle anche quando nessuno guarda.","Di sopra mi hanno chiesto il tuo nome. Io ho risposto: «Lasciatemelo ancora un po'».","Bravo. Ma sabato ti conoscono già: dovrai trovare qualcosa di nuovo.","In questo momento ti riesce tutto. È la settimana giusta per provare il piede debole.","Ti do qualche pallone in più da giocare. Usali per far segnare anche gli altri.","Hai il passo giusto. Non correre a guardare la prima squadra: guarda la prossima palla.","Continua così e il problema sarà mio: trovarti avversari alla tua altezza."],
+  crisi:["Le ultime non sono andate. Succede a tutti quelli che poi ce la fanno.","Ripartiamo dal controllo e dal passaggio. Le cose semplici non tradiscono mai.","Hai la testa piena. Questa settimana ti chiedo una cosa sola: divertiti con la palla.","Dopo l'allenamento ti fermi con me dieci minuti. Guardiamo due azioni, senza processi.","Non ti giudico per tre partite. Ti giudico per come ti alleni dopo tre partite così.","Stai cercando la giocata difficile per farti perdonare. Fai quella giusta e basta.","Un ragazzo che sbaglia va bene. Uno che si nasconde no: voglio vederti chiedere palla."],
+  norma:["Settimana piena: tecnica martedì, partitella giovedì. Arriva dieci minuti prima.","I compiti prima, il campo dopo. Su questo con me non si tratta.","Lavoriamo su come ti smarchi: la palla arriva a chi si fa trovare.","Questa settimana ti voglio sentire in campo. Parlare è già giocare.","Cura i primi due tocchi. A questa età fanno tutta la differenza.","Chi sta attento alla lavagna corre la metà. Io la spiego una volta sola.","Niente di speciale in programma: allenarsi bene è già la cosa speciale.","Oggi si gioca a due tocchi. Chi pensa prima di ricevere si diverte, gli altri rincorrono.","I palloni li riporta dentro chi arriva ultimo. Vale anche per chi segna.","Ho messo un'ora di palle inattive. Noiosa, sì. Poi sabato mi ringraziate.","Prova una cosa nuova in allenamento, ogni giorno. In partita porti solo quelle che riescono.","Guarda come si muove chi gioca nel tuo ruolo, qui e di sopra. Poi fallo a modo tuo.","I genitori fuori dal cancello, le scuse fuori dallo spogliatoio. Dentro si lavora.","Chi gioca bene si nota. Chi corre per un compagno si ricorda."]};
 function pickCoachWeekMsg(p){
-  if((p.proStatus||"u18")!=="pro")return null;
+  if((p.proStatus||"u18")!=="pro"){if(!_g2244())return null;/* [giro 2244] */
+    const f=p.fatigue||0,r=(p.matchHistory||[]).filter(m=>m&&!m.injured).slice(-3),a=r.length?r.reduce((s,m)=>s+(m.rating||6.5),0)/r.length:6.5;
+    const k=f>85?"kaput":f>65?"stanco":a>=7.5?"volo":a<=5.5?"crisi":"norma",o=seededShuffle(MISTER_PRIMAVERA_2244[k],hashStr("cmu|"+(p.name||"")+"|"+(p.season||1)+"|"+k));
+    return o[(((p.season||1)-1)*38+(p.week||1))%o.length];}
       const _f=p.fatigue||0;const _r=(p.matchHistory||[]).slice(-3);
       const _a=_r.length?_r.reduce((s,m)=>s+(m.rating||6.5),0)/_r.length:6.5;
       // [6.85.0 collaudo PO «dialoghi mister ripetitivi»] 3 varianti per fascia, ruotate DETERMINISTICAMENTE
@@ -82659,6 +82673,17 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
    da nessuna parte. Ora il riquadro di una riga del giro 1265 resta anche dopo una scelta, una verifica del mister e un'intervista della
    settimana, con quello che e' cambiato davvero, e a inizio settimana dice in che cosa sei cresciuto. Nessuna finestra e nessuna fermata in
    piu', nessun effetto cambiato: si mostra soltanto. Rosso __CPM_NO_G2243. */
+/* [giro 2244 · PO-2471] gli allenamenti con la prima squadra visti da un ragazzo della Primavera: racconto, la scelta che costa fatica, quella
+   che resta col gruppo */
+const GRANDI2244=[
+  {t:"Manca un uomo ai grandi",d:"Giovedì la prima squadra è in ventuno per la partitella. Il vice si affaccia sul vostro campo e indica te.",a:"Corro a cambiarmi",b:"Resto: c'è la nostra partitella"},
+  {t:"Il torello dei grandi",d:"Ti hanno infilato nel torello della prima squadra. Il pallone va al doppio della velocità e chi sbaglia porta i conetti.",a:"Resto finché mi vogliono",b:"Un giro, poi torno dai miei"},
+  {t:"L'attaccante e il cronometro",d:"Il centravanti della prima squadra si ferma a tirare dopo la seduta e cerca qualcuno che gli serva i palloni.",a:"Venti cross, poi tiro anch'io",b:"Porto anche due compagni"},
+  {t:"Amichevole in famiglia",d:"Mercoledì Primavera contro prima squadra, due tempi da mezz'ora. Il mister dei grandi guarda dalla tribunetta col taccuino.",a:"Gioco per farmi notare",b:"Gioco per la squadra"},
+  {t:"Un armadietto in prestito",d:"Trovi un foglio col tuo nome attaccato a un armadietto dello spogliatoio grande. Vale per una settimana.",a:"Seduta doppia con loro",b:"Ringrazio e mi alleno coi miei"},
+  {t:"Il difensore di trentaquattro anni",d:"Il capitano della prima squadra ti vuole contro nell'uno contro uno: «Vediamo se corri anche quando ti spingono».",a:"Accetto, fino all'ultimo duello",b:"Tre duelli, poi doccia"},
+  {t:"La riunione video",d:"Ti fanno sedere in fondo alla sala video dei grandi. Nessuno ti presenta, tutti sanno chi sei.",a:"Resto e poi provo in campo",b:"Racconto tutto ai compagni"},
+  {t:"Rifinitura al completo",d:"Alla rifinitura del sabato servono undici sagome vere. Ti danno una pettorina e il ruolo dell'avversario di domani.",a:"La faccio come una partita",b:"Mi risparmio per la nostra gara"}];
 function _g2243(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G2243||window.__CPM_NO_G1265));}catch(_e){return true;}}
 const ATTR2243={"velocità":"Velocità",tecnica:"Tecnica",fisico:"Fisico","mentalità":"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};
 function crescita2243(prima,dopo){return Object.keys(ATTR2243).map(k=>({k,n:ATTR2243[k],d:Math.round((dopo&&dopo[k]||0)-(prima&&prima[k]||0)),v:Math.round(dopo&&dopo[k]||0)})).filter(x=>x.d&&(prima||{})[x.k]!=null).sort((a,b)=>b.d-a.d||b.v-a.v);}
@@ -87185,7 +87210,7 @@ const getThisWeekMatchday=()=>{
   //   eventi sono le ECCEZIONI derivate: il fisioterapista che ti ferma a fatica alta, il mister che ti
   //   trattiene sui piazzati dopo una buona gara. Max 1 ogni ≥4 settimane (p.trainEv lazy).
   const trainEvView=(p)=>{try{
-    if((p.proStatus||"u18")!=="pro"||p.injured)return null;
+    const _pv2244=(p.proStatus||"u18")!=="pro";if((_pv2244&&!_g2244())||p.injured)return null;/* [giro 2244] gli episodi dal campo anche in Primavera */
     const sn=p.season||1,wk=p.week||1;
     if(p.trainEv&&p.trainEv.s===sn&&(wk-(p.trainEv.w||0))<4)return null;
     if((p.fatigue||0)>78){
@@ -87204,6 +87229,13 @@ const getThisWeekMatchday=()=>{
       {l:"🧊 Ascolto: recupero",fx:(q)=>({fatigue:clamp((q.fatigue||0)-14,0,100)})},
       {l:"😤 Stringo i denti",fx:(q)=>({form:clamp((q.form||70)+2,30,95),morale:clamp((q.morale||70)+1,0,100)})}]};}
     const lgAll=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+    /* [giro 2244] in Primavera: un allenamento con i grandi, dopo due buone gare. Nessun attributo che cresce (15/12, crescita della Primavera
+       «Lascia uguale»): solo forma, fatica, morale e intesa, a somma piccola. Una volta ogni 5 settimane al massimo, otto momenti diversi. */
+    if(_pv2244){const l2=lgAll.slice(-2);if(wk<4||wk>37||l2.length<2||(sn*7+wk)%5!==0||l2.reduce((s,m)=>s+(m.rating||6),0)/2<6.6||chiamata912(p))return null;/* la convocazione vera in prima squadra vince: quella settimana l'episodio tace */
+      const v=seededShuffle(GRANDI2244,hashStr("gr|"+(p.name||"")+"|"+sn))[Math.floor(wk/5)%GRANDI2244.length];
+      return{k:"grandi",e:"🏟️",t:v.t,d:v.d,choices:[
+        {l:"🏃 "+v.a,fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)+1,0,100),fatigue:clamp((q.fatigue||0)+6,0,100)})},
+        {l:"🤝 "+v.b,fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+2,0,100),fatigue:clamp((q.fatigue||0)-2,0,100)})}]};}
     const last=lgAll[lgAll.length-1];
     if(last&&!last.simulated&&(last.rating||0)>=7&&((p.stats&&p.stats.tiro)||70)<82&&((sn*7+wk)%5===0)){
       const _t1=clamp(((p.stats&&p.stats.tiro)||70)+1,1,99);

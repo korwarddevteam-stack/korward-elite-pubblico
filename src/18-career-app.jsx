@@ -530,6 +530,17 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
    da nessuna parte. Ora il riquadro di una riga del giro 1265 resta anche dopo una scelta, una verifica del mister e un'intervista della
    settimana, con quello che e' cambiato davvero, e a inizio settimana dice in che cosa sei cresciuto. Nessuna finestra e nessuna fermata in
    piu', nessun effetto cambiato: si mostra soltanto. Rosso __CPM_NO_G2243. */
+/* [giro 2244 · PO-2471] gli allenamenti con la prima squadra visti da un ragazzo della Primavera: racconto, la scelta che costa fatica, quella
+   che resta col gruppo */
+const GRANDI2244=[
+  {t:"Manca un uomo ai grandi",d:"Giovedì la prima squadra è in ventuno per la partitella. Il vice si affaccia sul vostro campo e indica te.",a:"Corro a cambiarmi",b:"Resto: c'è la nostra partitella"},
+  {t:"Il torello dei grandi",d:"Ti hanno infilato nel torello della prima squadra. Il pallone va al doppio della velocità e chi sbaglia porta i conetti.",a:"Resto finché mi vogliono",b:"Un giro, poi torno dai miei"},
+  {t:"L'attaccante e il cronometro",d:"Il centravanti della prima squadra si ferma a tirare dopo la seduta e cerca qualcuno che gli serva i palloni.",a:"Venti cross, poi tiro anch'io",b:"Porto anche due compagni"},
+  {t:"Amichevole in famiglia",d:"Mercoledì Primavera contro prima squadra, due tempi da mezz'ora. Il mister dei grandi guarda dalla tribunetta col taccuino.",a:"Gioco per farmi notare",b:"Gioco per la squadra"},
+  {t:"Un armadietto in prestito",d:"Trovi un foglio col tuo nome attaccato a un armadietto dello spogliatoio grande. Vale per una settimana.",a:"Seduta doppia con loro",b:"Ringrazio e mi alleno coi miei"},
+  {t:"Il difensore di trentaquattro anni",d:"Il capitano della prima squadra ti vuole contro nell'uno contro uno: «Vediamo se corri anche quando ti spingono».",a:"Accetto, fino all'ultimo duello",b:"Tre duelli, poi doccia"},
+  {t:"La riunione video",d:"Ti fanno sedere in fondo alla sala video dei grandi. Nessuno ti presenta, tutti sanno chi sei.",a:"Resto e poi provo in campo",b:"Racconto tutto ai compagni"},
+  {t:"Rifinitura al completo",d:"Alla rifinitura del sabato servono undici sagome vere. Ti danno una pettorina e il ruolo dell'avversario di domani.",a:"La faccio come una partita",b:"Mi risparmio per la nostra gara"}];
 function _g2243(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G2243||window.__CPM_NO_G1265));}catch(_e){return true;}}
 const ATTR2243={"velocità":"Velocità",tecnica:"Tecnica",fisico:"Fisico","mentalità":"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};
 function crescita2243(prima,dopo){return Object.keys(ATTR2243).map(k=>({k,n:ATTR2243[k],d:Math.round((dopo&&dopo[k]||0)-(prima&&prima[k]||0)),v:Math.round(dopo&&dopo[k]||0)})).filter(x=>x.d&&(prima||{})[x.k]!=null).sort((a,b)=>b.d-a.d||b.v-a.v);}
@@ -5056,7 +5067,7 @@ const getThisWeekMatchday=()=>{
   //   eventi sono le ECCEZIONI derivate: il fisioterapista che ti ferma a fatica alta, il mister che ti
   //   trattiene sui piazzati dopo una buona gara. Max 1 ogni ≥4 settimane (p.trainEv lazy).
   const trainEvView=(p)=>{try{
-    if((p.proStatus||"u18")!=="pro"||p.injured)return null;
+    const _pv2244=(p.proStatus||"u18")!=="pro";if((_pv2244&&!_g2244())||p.injured)return null;/* [giro 2244] gli episodi dal campo anche in Primavera */
     const sn=p.season||1,wk=p.week||1;
     if(p.trainEv&&p.trainEv.s===sn&&(wk-(p.trainEv.w||0))<4)return null;
     if((p.fatigue||0)>78){
@@ -5075,6 +5086,13 @@ const getThisWeekMatchday=()=>{
       {l:"🧊 Ascolto: recupero",fx:(q)=>({fatigue:clamp((q.fatigue||0)-14,0,100)})},
       {l:"😤 Stringo i denti",fx:(q)=>({form:clamp((q.form||70)+2,30,95),morale:clamp((q.morale||70)+1,0,100)})}]};}
     const lgAll=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+    /* [giro 2244] in Primavera: un allenamento con i grandi, dopo due buone gare. Nessun attributo che cresce (15/12, crescita della Primavera
+       «Lascia uguale»): solo forma, fatica, morale e intesa, a somma piccola. Una volta ogni 5 settimane al massimo, otto momenti diversi. */
+    if(_pv2244){const l2=lgAll.slice(-2);if(wk<4||wk>37||l2.length<2||(sn*7+wk)%5!==0||l2.reduce((s,m)=>s+(m.rating||6),0)/2<6.6||chiamata912(p))return null;/* la convocazione vera in prima squadra vince: quella settimana l'episodio tace */
+      const v=seededShuffle(GRANDI2244,hashStr("gr|"+(p.name||"")+"|"+sn))[Math.floor(wk/5)%GRANDI2244.length];
+      return{k:"grandi",e:"🏟️",t:v.t,d:v.d,choices:[
+        {l:"🏃 "+v.a,fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)+1,0,100),fatigue:clamp((q.fatigue||0)+6,0,100)})},
+        {l:"🤝 "+v.b,fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+2,0,100),fatigue:clamp((q.fatigue||0)-2,0,100)})}]};}
     const last=lgAll[lgAll.length-1];
     if(last&&!last.simulated&&(last.rating||0)>=7&&((p.stats&&p.stats.tiro)||70)<82&&((sn*7+wk)%5===0)){
       const _t1=clamp(((p.stats&&p.stats.tiro)||70)+1,1,99);

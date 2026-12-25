@@ -1814,6 +1814,7 @@
     "offerta-1247": "node offerta-1247.mjs && node offerta-1247.mjs --rosso",
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
+    "primavera-2244": "node primavera-2244.mjs && node primavera-2244.mjs --rosso",
     "settimana-2243": "node settimana-2243.mjs && node settimana-2243.mjs --rosso",
     "settimana-1265": "node settimana-1265.mjs && node settimana-1265.mjs --rosso",
     "testa-1266": "node testa-1266.mjs && node testa-1266.mjs --rosso",
