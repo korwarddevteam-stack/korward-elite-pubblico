@@ -1185,6 +1185,7 @@
     "ritiro-2417": "node ritiro-2417.mjs",
     "presidente-club-2620": "node presidente-club-2620.mjs",
     "presidente-2588": "node presidente-2588.mjs",
+    "citta-vita-2602": "CPM_SOLO=comune,chiesa,casa,villa,presidente node citta-2508.mjs",
     "citta-2508": "node citta-2508.mjs",
     "presentazione-2559": "node presentazione-2559.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
