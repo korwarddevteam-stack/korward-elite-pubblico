@@ -2236,6 +2236,8 @@
     "scelte-2569": "node scelte-2569.mjs && CPM_ROSSO=1 node scelte-2569.mjs",
     "vita-2570": "node vita-2570.mjs && CPM_ROSSO=1 node vita-2570.mjs",
     "memoria-2570": "node memoria-2570.mjs && CPM_ROSSO=1 node memoria-2570.mjs",
+    "nozze-finestra-2575": "node nozze-finestra-2575.mjs && CPM_ROSSO=1 node nozze-finestra-2575.mjs",
+    "figlio-2575": "node figlio-2575.mjs && CPM_ROSSO=1 node figlio-2575.mjs",
     "braccia-vita-2570": "node braccia-vita-2570.mjs && CPM_ROSSO=1 node braccia-vita-2570.mjs",
     "sotto-2466": "node sotto-2466.mjs && CPM_ROSSO=1 node sotto-2466.mjs",
     "funzioni-2467": "node funzioni-2467.mjs && CPM_ROSSO=1 node funzioni-2467.mjs",
