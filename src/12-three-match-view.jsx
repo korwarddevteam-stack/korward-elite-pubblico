@@ -12205,6 +12205,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current._f1624={k:P.hlSitKey,g:clamp(8*ballArcH/(ballArcDur*ballArcDur),9,22)};
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G1624=window.__CPM_G1624||[]);if(W.length<60)W.push({k:P.hlSitKey,t,v:P.hlVariant||null,raso:P.hlRaso1624?1:0,alto:_alto24?1:0,L:+_L24.toFixed(1),dur:+ballArcDur.toFixed(2),H:+ballArcH.toFixed(2),ty:+ballArcTgtY.toFixed(2)});}catch(_e){}}
           }
+          /* [giro 2190 PO-2417, rosso __CPM_NO_G2190] LA PUNIZIONE «RASOTERRA» RESTA BASSA ANCHE IN GOL E SULLA PARATA. Il giro 1624 lo faceva solo sul tiro fuori: con la
+             parata o il gol il pallone scavalcava la barriera a quota testa e arrivava alto. Ora corre a terra; bersaglio di lato, esito e portiere non cambiano. */
+          if(ballArcActive&&t==="freekick"&&!P.hlDef&&P.hlRaso1624&&!/cross|short/.test(P.hlVariant||"")&&(P.hlSuccess===true||P.hlOutcomeKind==="saved")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2190)){
+            const l90=Math.hypot(ballArcTgtX-(_arcSrcX!=null?_arcSrcX:ball.position.x),ballArcTgtZ-(_arcSrcZ!=null?_arcSrcZ:ball.position.z));
+            ballArcDur=clamp(l90/24,Math.max(0.24,l90/30),Math.max(ballArcDur,l90/30));ballArcTgtY=0.22;ballArcProf=null;ballArcH=0.02;/* sotto i piedi della barriera che salta */}
+          /* [giro 2189 PO-2416, rosso __CPM_NO_G2189] UN TIRO NON SUPERA LA VELOCITA' DI UN TIRO VERO. Misurato: al volo da 28 u (gi49) il pallone arrivava a 44 u/s, circa
+             165 km/h, perche' la durata contava la distanza dal punto della scena e non dal pallone. Ora in media al piu' 29 u/s (testa 22). */
+          if(ballArcActive&&!P.hlDef&&(t==="shot"||t==="header")&&ball&&ball.position&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2189)){
+            const l89=Math.hypot(ballArcTgtX-(_arcSrcX!=null?_arcSrcX:ball.position.x),ballArcTgtZ-(_arcSrcZ!=null?_arcSrcZ:ball.position.z));
+            ballArcDur=Math.max(ballArcDur,l89/(t==="header"?22:29));}
           /* [giro 301, SOLO COLLAUDO ?cpmtest=1] provocazione del guardiano esito-rete-301: su un'azione fallita il bersaglio dell'arco viene
              messo DENTRO la porta (0,9 u oltre la linea, fra i pali, basso). Il gioco da solo non lo fa (misurato): serve a provare la barriera. */
           if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&window.__CPM_RETE301&&ballArcActive&&P.hlSuccess===false&&!P.hlDef){ballArcTgtX=GOAL_LINE_X+0.9;ballArcTgtZ=clamp(ballArcTgtZ,-2.6,2.6);ballArcTgtY=0.6;try{(window.__CPM_RETE301L=window.__CPM_RETE301L||[]).push({t,kind:P.hlOutcomeKind||null,tz:+ballArcTgtZ.toFixed(2)});}catch(_e){}}
@@ -12219,6 +12229,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             else{let _pre513=gwOf(t,"pre")||0;{const _k34=_tiro34Arma(P,t);if(_k34)_pre513=_k34.pre;}/* [7.999.34] il pallone parte al contatto della clip caricata */{const _p177=_g177Pre(P,t);if(_p177>0)_pre513=_p177;}/* [giro 177] rigore e punizione: il caricamento dura fino al contatto della clip che l'eroe suonera' */if(_pre513>0)ballArcT=-_pre513;}
             if(typeof window!=='undefined'&&window.__CPM_PRE513!==undefined){try{window.__CPM_PRE513.push({t:t,pre:+(-Math.min(0,ballArcT)).toFixed(2)});}catch(_e){}}
           }
+          /* [giro 2191 PO-2418, rosso __CPM_NO_G2191] IL TIRO NON ATTRAVERSA IL DIFENSORE. Visto in partita vera e misurato (12 tiri non respinti, corpi accesi: in almeno 4
+             il pallone passa a 0,05-0,26 u dalle ossa di un avversario): chi sta sulla linea del tiro fra il pallone e la porta non viene mai guardato. Ora, dal
+             caricamento del gesto, chi ha il corpo sulla traiettoria (sotto 1,9 u di quota) fa mezzo passo dal suo lato: il pallone gli passa accanto. Portiere, barriera,
+             chi devia per il motore, tiri respinti, bersaglio ed esito non cambiano. */
+          sr.current._g2191=(ballArcActive&&!P.hlDef&&(t==="shot"||t==="header"||t==="freekick")&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2191))?{k:P.hlSitKey,s:{}}:null;
           // 5.65.0 — TRAIETTORIA DIFENSIVA VARIA (post-guard universale): sostituisce il rinvio lungo automatico
           //   verso la porta avversaria (effetto "ping-pong"). Legge il descrittore deciso a monte (P.hlDefTraj,
           //   deterministico/seedato) e piazza la palla in modo realistico e coerente col contesto — MAI verso la
@@ -14506,6 +14521,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            else{pp.mesh._port850=false;const _r42=(pp.mesh._rea42&&pp.mesh._rea42.k===P.hlSitKey&&isResult&&!(typeof window!=='undefined'&&window.__CPM_NO_REAZ252))?pp.mesh._rea42:((_g804&&_g804.m===pp.mesh)?_g804:null);/* [giro 804] il difensore della deviazione del motore corre sulla linea del tiro *//* [PO-252/8 giro 42] reazione di movimento */
              if(_r42)_r42.hit=(_r42.hit|0)+1;
              animOne(pp.mesh,_r42?_r42.x:G2X(clamp(t.x+(t.rx||0),2,98)),_r42?_r42.z:G2Z(clamp(t.y+(t.ry||0),2,98)),aDt,ak,bx,bz);if(_r42&&typeof window!=='undefined'&&window.__CPM_REA42N!==undefined)_r42.dopo=[+pp.mesh.position.x.toFixed(1),+pp.mesh.position.z.toFixed(1),+(pp.mesh._ctx||0).toFixed(1),+(pp.mesh._vx||0).toFixed(1)];}}}
+        /* [giro 2191] chi ha il corpo sulla linea del tiro si scosta di mezzo passo, dal suo lato, finche' il pallone non l'ha passato */
+        {const G=sr.current._g2191;if(G&&G.k===P.hlSitKey&&isResult&&(ballArcActive||hlPostArcType==='in_net')&&ball){try{
+          const p0=ball.position,dx=ballArcTgtX-p0.x,dz=ballArcTgtZ-p0.z,l=Math.hypot(dx,dz);
+          if(l>0.8){G.ex=dx/l;G.ez=dz/l;}
+          if(G.ex!=null){const ex=G.ex,ez=G.ez,u0=clamp(ballArcT/ballArcDur,0,0.98),D=sr.current._dev628;
+            sr.current.players.forEach((pp,ii)=>{const m=pp&&pp.mesh,src=(P.allPlayers||[])[ii];if(!m||!src||src.team!=='away'||src.gk||m._mur1760||(D&&D.m===m))return;
+              /* oltre il punto d'arrivo il pallone entra in rete dritto: vale quella strada (gi6: difensore sulla linea) */
+              const rete=P.hlSuccess===true&&m.position.x>ballArcTgtX-0.6;if(rete&&ballArcActive&&l>8)return;const rx=m.position.x-p0.x,rz=m.position.z-(rete?ballArcTgtZ:p0.z),av=rete?rx:rx*ex+rz*ez;if(av<-0.3||av>14||(!rete&&av>l+2))return;
+              const la=rete?rz:rz*ex-rx*ez,w=l>0.8&&!rete?clamp(av/l,0,1):1,u=u0+(1-u0)*w,y=p0.y+(ballArcTgtY-p0.y)*w+ballArcH*4*(1-u)*(u-u0);if(Math.abs(la)>=0.95||y>2)return;
+              const q=G.s[ii]||(G.s[ii]={g:la<0?-1:1,la:+la.toFixed(2),av:+av.toFixed(1),y:+y.toFixed(1),m:0}),d=Math.min(0.95-q.g*la,4*aDt);if(d<=0)return;
+              if(!rete)m.position.x-=ez*q.g*d;m.position.z+=(rete?1:ex)*q.g*d;m._ctx=m.position.x;m._ctz=m.position.z;q.m+=d;});
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G2191=G;}}catch(_e){}}}
         {const D=sr.current._dev628;if(D&&isResult&&D.k===P.hlSitKey&&!D.tocco&&ballArcActive){try{/* [giro 628] il difensore porta il PIEDE sul punto della deviazione e arriva col pallone */
           const m=D.m,f=_piede628(D.av,D.dx,D.dz,0.25);if(f){const tx=D.dx-(f[0]-D.av.root.position.x),tz=D.dz-(f[2]-D.av.root.position.z),ddx=tx-m.position.x,ddz=tz-m.position.z,dl=Math.hypot(ddx,ddz);
             const rem=Math.max(0.06,D.uP*ballArcDur-Math.max(ballArcT,0)),st=Math.min(dl,Math.min(15,Math.max(6,dl/rem))*aDt);
@@ -15228,8 +15255,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                piano del beat percorre 10-11u in ~0,2 s con la sua rampa, 60-72 u/s di punta — un pallone che a schermo «sparisce e
                ricompare». Sui beat di VOLO (non conduzione: li' il pallone sta al piede del portatore, 7.613) il pallone insegue il
                punto del piano a non piu' di 48 u/s: il ritardo che ne nasce sta sotto l'unita' alla fine del beat. */
-            if(sg.kind!=='carry'&&sg.kind!=='dribble'&&!(typeof window!=='undefined'&&window.__CPM_NO_G96D11)){const _ddx=ball.position.x-_bx229,_ddz=ball.position.z-_bz229,_dd=Math.hypot(_ddx,_ddz),_mx=48*Math.max(aDt,1e-3);
-              if(_dd>_mx){ball.position.x=_bx229+_ddx/_dd*_mx;ball.position.z=_bz229+_ddz/_dd*_mx;}}
+            if(sg.kind!=='carry'&&sg.kind!=='dribble'&&!(typeof window!=='undefined'&&window.__CPM_NO_G96D11)){const _ddx=ball.position.x-_bx229,_ddz=ball.position.z-_bz229,_dd=Math.hypot(_ddx,_ddz),_no89=typeof window!=='undefined'&&window.__CPM_NO_G2189,_mx=(_no89?48:32)*Math.max(aDt,1e-3);
+              if(_dd>_mx){ball.position.x=_bx229+_ddx/_dd*_mx;ball.position.z=_bz229+_ddz/_dd*_mx;
+                if(!_no89&&(sg._f89||0)<0.4){const _f=aDt*(1-_mx/_dd);sg._f89=(sg._f89||0)+_f;tlT=Math.max(acc,tlT-_f);}/* [giro 2189 PO-2416] 48 u/s sono 180 km/h, una fucilata per un passaggio (gi72, gi28): ora al piu' 32, e il racconto aspetta il pallone (mai oltre 0,4 s) */}}
             /* [7.613.0 strumentazione, solo collaudo] IL VOLO DI COSTRUZIONE SI RACCONTA FRAME PER FRAME.
                COLLAUDO PO (SIT #10, dal DISPOSITIVO a 60 fps, quindi non un singhiozzo del laboratorio):
                «SALTO del pallone di 8,1 unita' in 32 ms, scrittore buildup-volo». Un lerp non salta da solo:
@@ -16641,8 +16669,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         {const _on1760=!(typeof window!=='undefined'&&window.__CPM_NO_G1760)&&(P.hlType==="freekick"||P.hlSetPiece==="freekick")&&!P.hlDef&&/^hl_/.test(P.matchPhase||''),_w1760=sr.current._w72;
           const _c1760=(ballArcActive&&ballArcT>=0&&P.matchPhase==="hl_result");
           if(_c1760){if(sr.current._jk1760!==P.hlSitKey){sr.current._jk1760=P.hlSitKey;sr.current._jt1760=0;}}else if(P.matchPhase!=="hl_result")sr.current._jk1760=null;
-          if(sr.current._jt1760!=null){sr.current._jt1760+=aDt;if(sr.current._jt1760>0.6)sr.current._jt1760=null;}
-          const _j1760=sr.current._jt1760,_h1760=_j1760!=null?Math.sin(clamp(_j1760/0.52,0,1)*Math.PI)*0.45:0;
+          if(sr.current._jt1760!=null){sr.current._jt1760+=aDt;if(sr.current._jt1760>0.75)sr.current._jt1760=null;}
+          const _j1760=sr.current._jt1760,_r2190=P.hlRaso1624&&!(typeof window!=='undefined'&&window.__CPM_NO_G2190)?0.15:0/* [giro 2190] sul rasoterra la barriera e' in aria quando passa il pallone */,_h1760=_j1760!=null?Math.sin(clamp((_j1760-_r2190)/0.52,0,1)*Math.PI)*0.45:0;
           sr.current.players.forEach((pp,i)=>{const m=pp&&pp.mesh;if(!m)return;const w=_w1760&&_w1760[i],si=!!(_on1760&&w&&w.k===P.hlSitKey);if(_CPM_TEST)m._squadra1861=((P.allPlayers||[])[i]||{}).team||'';if(_CPM_TEST)m._muro1760=!!(w&&w.k===P.hlSitKey&&/^hl_/.test(P.matchPhase||''));/* testimone solo-collaudo, nei due bracci */
             if(si){m._mur1760=true;m._wallJumpT=null;m.position.y=_h1760;}else if(m._mur1760){m._mur1760=false;m.position.y=0;}else if(_on1760&&m._wallJumpT!=null)m._wallJumpT=null;});
         }
