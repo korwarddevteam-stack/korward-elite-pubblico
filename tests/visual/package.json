@@ -214,6 +214,7 @@
     "gol-subito-2121": "node gol-subito-2121.mjs",
     "coppa-capitano-2122": "node coppa-capitano-2122.mjs",
     "frena-2123": "node frena-2123.mjs",
+    "protesta-2124": "node protesta-2124.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
