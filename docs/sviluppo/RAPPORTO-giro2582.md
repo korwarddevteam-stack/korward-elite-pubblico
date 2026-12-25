@@ -17,3 +17,5 @@ le altre scene coi bambini non cambiano.
 **Verdi:** gente-2580 (verde e rosso), memoria-2576, staff-2576, prova-2579, scelte-2569, regia-2593, mappa-unica, design-system, save-compat, career-critical, test:logic, check-src.
 **Non girati:** gate completo, partita-vera, telefono vero. **Difetto piccolo rimasto:** da vicinissimo, un puntino di pelle sulla manica del ragazzino che corre.
 **Rosso:** `window.__CPM_NO_G2582`. Nessun campo obbligatorio nel salvataggio.
+
+**Ritocco dopo il secondo occhio** (via libera delle braccia lungo tutta la scena, livelli 1-3, su a4a42aea): il ragazzo rallenta nell'ultimo mezzo secondo invece di fermarsi in un fotogramma, e il passo si accorcia insieme. Rigirato gente-2580 (verde) e check-src; gli altri controlli sono di prima del ritocco.
