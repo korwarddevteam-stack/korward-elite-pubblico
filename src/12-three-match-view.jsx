@@ -50,8 +50,13 @@ function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G133
 (function(){try{const P=(typeof THREE!=='undefined')&&THREE.Object3D&&THREE.Object3D.prototype;if(!P||P._ver1338)return;
   Object.defineProperty(P,'_ver1338',{value:1,enumerable:false});
   for(const k of ['add','remove','clear']){const f=P[k];if(typeof f!=='function')continue;P[k]=function(){_VER1338++;return f.apply(this,arguments);};}}catch(_e){}})();
-function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */if(C.l&&C.v===_VER1338&&(C.g++%8)!==0)return C.l;
-  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;return l;}
+/* [giro 2195 · PO-2422] L'ELENCO SI RIFA' SOLO QUANDO LA SCENA CAMBIA FORMA. Il rifacimento «per prudenza» ogni 8 giri (2 s) visitava di
+   nuovo i 13.600 nodi: misurato a CPU x4 18-25 ms in un colpo solo, un fotogramma perso ogni 2 s negli highlight. Misurato su una partita
+   intera coi corpi veri (90', 98 rifacimenti a versione invariata): 0 elenchi diversi da quello tenuto. Nel codice nessuno tocca
+   `children` o `parent` a mano (add/remove/clear di three contano la versione). Rosso __CPM_NO_G2195 (= prudenza di prima), guardiano
+   elenco-2195 (sotto il banco confronta l'elenco tenuto con una visita completa). */
+function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */const _p2195=(typeof window!=='undefined'&&window.__CPM_NO_G2195);if(C.l&&C.v===_VER1338&&(!_p2195||(C.g++%8)!==0))return C.l;
+  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_C2195=C;}catch(_e){}return l;}
 /* [giro 1407 PO-1634] esito «corner» su tiro, colpo di testa, punizione o rigore dell'eroe = deviazione del portiere (rosso __CPM_NO_G1407) */
 /* [giro 1408 PO-1635] per ogni clip di presa: [istante delle mani al pallone, istante in cui fermarsi col pallone stretto], misurati sulle clip
    a corpo fermo (quota delle mani ogni 0,1 s): gk-high-catch mani in alto 1,0-1,3 e poi cade all'indietro; catch-3 salta, mani in alto a 1,6,
@@ -109,11 +114,38 @@ function _aggiorna1950(scene){if(scene.matrixAutoUpdate)scene.updateMatrix();
   for(let i=0;i<ch.length;i++){const c=ch[i];if(c.visible){c.updateMatrixWorld(forza);continue;}
     if(c.matrixAutoUpdate)c.updateMatrix();c.matrixWorld.multiplyMatrices(scene.matrixWorld,c.matrix);c.matrixWorldNeedsUpdate=true;n++;}
   _W1950.fot++;_W1950.saltati=n;_W1950.figli=ch.length;}
+/* [giro 2197 · PO-2424] LA MAPPA DELLE OMBRE SI RIDISEGNA SOLO QUANDO CAMBIA QUALCOSA CHE FA OMBRA. Sul telefono (corpi senza ombra) le
+   ombre vengono solo da pali e bandierine, fermi come il sole: misurato a gi14, 10 oggetti fermi. Three pero' rifaceva la mappa a ogni
+   fotogramma: visita di tutto l'albero visibile (1.779 nodi, 1.050 ossa), cambio di bersaglio e pulizia sulla scheda grafica. Qui, nel solo
+   disegno principale e solo con le matrici gia' aggiornate (giro 1950), la mappa si rifa' se cambia la sua impronta: per ogni oggetto che
+   fa ombra ed e' visibile, matrice, geometria (versione, intervallo), materiali (lato, alphaTest, mappa), strati della camera; per ogni luce
+   che fa ombra, matrice, bersaglio e camera dell'ombra; tipo della mappa. Un oggetto scheletrato, a morfologie, a istanze o con materiale di
+   profondita' proprio la fa rifare sempre (sul PC i corpi fanno ombra: li' non cambia niente). Se qualcun altro ha disegnato le ombre nel
+   frattempo (prove, maschere) o il contesto grafico e' tornato, si rifa'. Fuori da qui three resta com'era. Rosso __CPM_NO_G2197,
+   guardiano ombre-2197 (stessi pixel della mappa rifatta, mappa rifatta di rado). */
+function _ombre2197(renderer,scene,camera,R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2197)return false;const SM=renderer.shadowMap;if(!SM||!SM.enabled||SM.autoUpdate!==true)return false;
+  let W=SM._w2197;if(!W){W={n:0};const f=SM.render;Object.defineProperty(SM,'_w2197',{value:W,enumerable:false});SM.render=function(L){if(this.enabled&&(this.autoUpdate||this.needsUpdate)&&L&&L.length)W.n++;return f.apply(this,arguments);};
+    try{renderer.domElement.addEventListener('webglcontextrestored',()=>{W.n++;});}catch(_e){}}
+  const C=R.o2197||(R.o2197={sg:null,n:-1,fot:0,rif:0});if(!C.l||C.v!==_VER1338){const l=[],lu=[];scene.traverse(o=>{if(o.material)l.push(o);else if(o.isLight)lu.push(o);});C.l=l;C.lu=lu;C.v=_VER1338;C.sg=null;}
+  const A=[];let din=false;const vis=o=>{for(let x=o;x;x=x.parent){if(!x.visible)return false;if(x===scene)return true;}return false;};const mat=e=>{for(let i=0;i<16;i++)A.push(e[i]);};
+  A.push(SM.type,camera.layers.mask);
+  for(let i=0;i<C.lu.length;i++){const L=C.lu[i];if(!L.castShadow||!L.shadow||!vis(L))continue;const S=L.shadow,c=S.camera;if(S.autoUpdate===false)return false;
+    A.push(L.id,S.mapSize.x,S.mapSize.y,S.bias,S.normalBias||0,S.radius,c.left||0,c.right||0,c.top||0,c.bottom||0,c.near,c.far,c.zoom||1,c.fov||0,L.angle||0,L.distance||0,L.penumbra||0);mat(L.matrixWorld.elements);if(L.target)mat(L.target.matrixWorld.elements);}
+  for(let i=0;i<C.l.length;i++){const o=C.l[i];if(!o.castShadow||!(o.isMesh||o.isLine||o.isPoints)||!vis(o))continue;
+    if(o.isSkinnedMesh||o.isInstancedMesh||(o.morphTargetInfluences&&o.morphTargetInfluences.length)||o.customDepthMaterial||o.customDistanceMaterial){din=true;break;}
+    const g=o.geometry,P=g&&g.attributes&&g.attributes.position;A.push(o.id,g?g.id:0,P?P.version:0,g&&g.index?g.index.version:-1,g?g.drawRange.start:0,g?g.drawRange.count:0,o.layers.mask,o.frustumCulled?1:0);
+    const ms=Array.isArray(o.material)?o.material:[o.material];for(let k=0;k<ms.length;k++){const m=ms[k];A.push(m.id,m.side,m.shadowSide==null?-1:m.shadowSide,m.alphaTest||0,m.map?m.map.id:0,m.alphaMap?m.alphaMap.id:0,m.visible?1:0,m.clippingPlanes?m.clippingPlanes.length:0);}
+    if(Array.isArray(o.material)&&g)for(let k=0;k<g.groups.length;k++)A.push(g.groups[k].start,g.groups[k].count,g.groups[k].materialIndex);
+    mat(o.matrixWorld.elements);}
+  let need=din||!C.sg||C.n!==W.n||C.sg.length!==A.length;if(!need)for(let i=0;i<A.length;i++)if(A[i]!==C.sg[i]){need=true;break;}
+  C.sg=A;C.fot++;if(need)C.rif++;SM.autoUpdate=false;SM.needsUpdate=need;C.att=true;
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_O2197={fot:C.fot,rifatte:C.rif,dinamici:din,voci:A.length};}catch(_e){}return true;}catch(_e){return false;}}
+function _ombre2197fine(renderer,R){try{const C=R&&R.o2197;if(!C||!C.att)return;C.att=false;const SM=renderer.shadowMap;SM.autoUpdate=true;SM.needsUpdate=false;if(SM._w2197)C.n=SM._w2197.n;}catch(_e){}}
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
-  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;}
+  _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}const _o2197=_m1950&&_ombre2197(renderer,scene,camera,R);try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;if(_o2197)_ombre2197fine(renderer,R);}
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _g1810(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1810);}catch(_e){return true;}}/* PO-2037 */
 function _g1811(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1811);}catch(_e){return true;}}/* PO-2038 */
@@ -14135,14 +14167,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(typeof window!=='undefined'&&window.__CPM_G293W&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_G293W.batt=(window.__CPM_G293W.batt|0)+1;}catch(_e293){}}/* testimone nei due bracci: il conflitto c'e' */
             return !(typeof window!=='undefined'&&window.__CPM_NO_G293);})();
           const _in364=!!(sr.current._g364&&sr.current._g364.k===P.hlSitKey&&isResult&&sr.current._g364.set&&sr.current._g364.set.indexOf(pp.mesh)>=0);/* [giro 364] attore della scena larga di cross: lo guida la costruzione, poi la sua corsa sul pallone */
-          if(_in364&&tlOn)continue;
+          if(_in364&&tlOn){if(!(typeof window!=='undefined'&&window.__CPM_NO_G2210)){const _L10=sr.current._sk2210||(sr.current._sk2210={f:-1,a:[]});if(_L10.f!==sr.current._n798){_L10.f=sr.current._n798;_L10.a.length=0;}_L10.a.push(pp.mesh);}continue;}/* [giro 2210] anche qui: se la costruzione finisce in questo fotogramma lo riprende il passaggio dopo l'esecutore */
           /* [giro 1722 PO-1949 — UNA GUIDA SOLA PER CHI RECITA NELLA COSTRUZIONE. Rosso __CPM_NO_G1722]
              MISURATO (sonda f2-off2, radici dei corpi disegnati, gi61 «Sponda e rimorchio», gi83, gi79): un compagno attore della costruzione
              correva a 15-16 u/s per 1,7 s (33 u: piu' veloce di qualunque scatto, i giocatori hanno 7-10 u/s). La trappola sul setter della
              posizione dice perche': nello stesso fotogramma animOne lo spingeva DUE volte, qui (il suo posto di reparto) e nell'esecutore della
              costruzione (tlMap), e due integrazioni della velocita' raddoppiano il passo. Il giro 364 lo aveva gia' tolto solo per gli attori
              della scena larga di cross. Ora chi l'esecutore ha guidato nel fotogramma prima non riceve anche la guida di reparto. */
-          if(tlOn&&pp.mesh._tl1722!=null&&pp.mesh._tl1722===sr.current._fr295&&!(typeof window!=='undefined'&&window.__CPM_NO_G1722))continue;/* durante la costruzione ha UNA guida sola (l'esecutore): prima il ciclo ordinario lo tirava anche verso il suo posto */
+          if(tlOn&&pp.mesh._tl1722!=null&&pp.mesh._tl1722===sr.current._fr295&&!(typeof window!=='undefined'&&window.__CPM_NO_G1722)){if(!(typeof window!=='undefined'&&window.__CPM_NO_G2210)){const _L10=sr.current._sk2210||(sr.current._sk2210={f:-1,a:[]});if(_L10.f!==sr.current._n798){_L10.f=sr.current._n798;_L10.a.length=0;}_L10.a.push(pp.mesh);}continue;}/* [giro 2210] chi salta qui lo riprende il passaggio dopo l'esecutore se l'esecutore non lo guida piu' *//* durante la costruzione ha UNA guida sola (l'esecutore): prima il ciclo ordinario lo tirava anche verso il suo posto */
           const _pt31=(_c31&&_c31.i===i)?_c31:((_r99&&_r99.i===i&&!_bt293&&!_in364&&!_on2138)?_r99:null);/* [giro 2138] nel contropiede anche il ricevente nominato attacca la sua corsia *//* [giro 99] il ricevente nominato sul suo punto di ricezione, stesso canale del portatore difensivo */
           // FIX passaggio: il compagno destinatario/ricevente NON si sposta — resta fermo ad accogliere la palla (ricezione leggibile)
           if(pp.mesh._cg1892===P.hlSitKey&&pp.mesh._cgRun&&!(typeof window!=='undefined'&&window.__CPM_NO_G1892))continue;if(pp.mesh._t1894===P.hlSitKey&&sr.current._t1894&&sr.current._t1894.m===pp.mesh&&sr.current._t1894.fr===(sr.current._fr295|0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1894))continue;/* [giro 1894] chi attacca l'area durante la consegna al ricevente ha una guida sola *//* [giro 1892] l'uomo che attacca la consegna d'emergenza ha una guida sola (la sua corsa): il reparto lo tirava indietro e lui avanzava a 0,7 u/s */
@@ -15296,6 +15328,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             }
           }
         }
+        /* [giro 2210 · PO-2437. Rosso __CPM_NO_G2210, guardiano frenata-2210] NESSUNO RESTA SENZA GUIDA A FINE COSTRUZIONE. Il ciclo dei corpi (sopra)
+           salta chi l'esecutore della costruzione ha guidato nel fotogramma PRIMA (giro 1722: il contatore _fr295 cresce dopo il ciclo e prima
+           dell'esecutore). Nel fotogramma in cui la costruzione finisce (o il corpo esce dal segmento) l'esecutore non lo guida piu' e il ciclo
+           lo ha gia' saltato: misurato (partite vere semi 1 e 6) il corpo si ferma di colpo per un fotogramma (3,8 -> 0 -> 1,2 u/s) e riparte.
+           Qui, dopo l'esecutore, chi e' stato saltato e in questo fotogramma nessuno ha guidato (animOne non l'ha visto: _n798) prosegue verso il suo ultimo bersaglio. Un passo di animOne in piu'
+           solo in quel fotogramma, per i pochi attori della costruzione. */
+        {const _L10=sr.current._sk2210;if(_L10&&_L10.f===sr.current._n798&&_L10.a.length){for(const _m10 of _L10.a){if(_m10&&!_m10._isHero&&_m10._n798!==sr.current._n798&&_m10._tx798!=null)animOne(_m10,_m10._tx798,_m10._tz798,aDt,ak,ball.position.x,ball.position.z);}_L10.a.length=0;}}
         /* [7.237.0 #52] PLANATA D'ARRIVO: il tratto finale della consegna aerea vive durante il wind-up del
            gesto — avvicinamento esponenziale al punto di contatto (a 0.5s resta ~1u, a 1s ~0.3u: sempre in
            moto percettibile, mai parcheggiata). L'arco della conclusione la consuma; lo stacco/fine esito la azzera. */
