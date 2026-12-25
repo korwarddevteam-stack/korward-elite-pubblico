@@ -329,3 +329,20 @@ rosso slide-tackle. Partita vera seme 5 scena 1 (la frase del test critico): nes
 rosso non separa gia' sul commit 9a2b6a25, prima di 2145/2146: duello 2,51 u). Gate PASS 00001505.
 
 **Guardiano:** `npm run duello-piedi-2146` (tre bracci: verde · testo · rosso).
+
+## Giro 2147 · PO-2374 — Nel duello perso dall'eroe il difensore interviene una volta, al contatto, e in piedi
+
+**Difetto (rifilmato sulla 7.999.702/703, seme 5 scena 1, seme 6 scena 3, seme 3 scena 4):** il difensore entra ancora in scivolata.
+
+**Causa misurata:** il motore della partita consegna l'evento `contrasto` (modo «scivolata» se il difensore e' nella sua trequarti) gia'
+in `hl_choose`, e `BRAIN_GESTI` montava mx-soccer-tackle 1,2 s prima del contatto; poi il canale della scena (giro 2146) suonava un
+secondo intervento. Registro `__CPM_SCENA23`: montati `tackle` (hl_choose) poi `contrasto` (hl_result) sullo stesso corpo.
+
+**Correzione (src/12):** `_salta2147` — l'evento di scena con l'eroe come vittima (`su.eroe`) negli `hl_*` non monta gesti dal motore: lo
+suona solo il canale della scena, al contatto, con la regola della frase. `_modo23` segue la frase; la scivolata di ripiego di
+`opp_tackle` non riparte per il difensore del 2146 neppure col modo «piedi». Rosso `__CPM_NO_G2147`.
+
+**Misure:** seme 5 scena 1: verde contrasto582 una volta; rosso mx-soccer-tackle poi contrasto582. Seme 3 scena 4: un solo contrasto582.
+duello-piedi-2146 verde. Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-motore-2147` (partita vera, verde + rosso).

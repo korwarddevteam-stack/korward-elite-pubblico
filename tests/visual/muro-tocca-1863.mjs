@@ -4,13 +4,13 @@
    nel vuoto, col difensore piu' vicino a 2,2-4,5 u. Tre cause: uomo scelto per vicinanza a un punto fisso; «tocco» misurato dal punto del muro e non dal
    pallone; rimbalzo sul punto, un metro oltre il corpo sfiorato.
    VERDE: su 6 scene alla svolta il pallone sta entro 0,65 u dalle ossa di un avversario in almeno 5, e mai oltre 1,5 u.
-   ROSSO (__CPM_NO_G1863): almeno 2 scene senza nessun avversario entro 1,2 u. «Non giudicata» = rosso.
+   ROSSO (__CPM_NO_G1863 + 2129 + 1855 + 1596): non passa la prova del verde (dal giro 2129 il tiro teso trova spesso un corpo per caso: il rimbalzo nel vuoto resta in 1-2 scene su 6, prima in 3-4). «Non giudicata» = rosso.
    Uso: CPM_CHROME=… node muro-tocca-1863.mjs · CPM_SOLO=verde|rosso · CPM_CASI=gi:az,… */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
 const srv = await startServer(), port = srv.address().port;
 const CASI = (process.env.CPM_CASI || '19:2,49:2,46:1,116:0,66:1,0:0').split(',');
 const TESTIMONE = rosso => {
-  if (rosso) window.__CPM_NO_G1863 = 1;
+  if (rosso) window.__CPM_NO_G1863 = window.__CPM_NO_G2129 = window.__CPM_NO_G1855 = window.__CPM_NO_G1596 = 1; /* dal giro 2129 il tiro teso trova un corpo anche senza il 1863 */
   window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; window.__M63 = [];
   const giro = () => { requestAnimationFrame(giro); try {
     if (!window.__CPM_CONT121.length || window.__CPM_PHASE() !== 'hl_result') return;
@@ -50,7 +50,7 @@ for (const br of ['verde', 'rosso']) {
   if (process.env.CPM_SOLO && process.env.CPM_SOLO !== br) continue;
   const Q = [...CASI], E = {}; const lav = async () => { while (Q.length) { const c = Q.shift(); E[c] = await prova(c, br === 'rosso'); } }; await Promise.all([lav(), lav(), lav()]);
   const V = CASI.map(c => E[c]), giud = V.every(Boolean), t = CASI.map(c => `${c} ${E[c] ? (E[c].d >= 9 ? 'nessuno entro 7 u' : E[c].d.toFixed(2) + ' u') : 'non giudicata'}`).join(' · ');
-  const bene = giud && (br === 'verde' ? V.filter(v => v.d <= 0.65).length >= CASI.length - 1 && V.every(v => v.d <= 1.5) : V.filter(v => v.d > 1.2).length >= 2);
+  const bene = giud && (br === 'verde' ? V.filter(v => v.d <= 0.65).length >= CASI.length - 1 && V.every(v => v.d <= 1.5) : !(V.filter(v => v.d <= 0.65).length >= CASI.length - 1 && V.every(v => v.d <= 1.5)));
   ok = ok && bene; fin.push(`${br.toUpperCase()} ${bene ? 'ok' : 'KO'}: distanza pallone-difensore al rimbalzo: ${t}`);
 }
 srv.close(); for (const f of fin) console.log(f);
