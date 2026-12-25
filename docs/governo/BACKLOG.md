@@ -1067,6 +1067,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2991 | 25/12 | giro 2764: capelli lisci a ciocche | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
 | PO-3006 | 25/12 | giro 2779: camera su chi ha segnato dopo lo uno-due | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
 | PO-3011 | 25/12 | giro 2784: eroe riparte dopo il contrasto vinto | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2992 | 25/12 | giro 2765: capelli legati senza frangia con le ciocche | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
