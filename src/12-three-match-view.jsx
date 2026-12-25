@@ -10053,7 +10053,15 @@ const S94=sr.current;let q94=S94._t1894;
         /* [giro 1894 · PO-2121] la corsa in area del terzo uomo (vedi la nota nel ramo assist_recv): parte gia' mentre vola il passaggio
            dell'eroe e continua durante la consegna al ricevente; q94.fr = fotogramma in cui l'ha guidata (driver di reparto e separazione lo saltano) */
         if(isResult&&!hlPostArcType&&!P.hlDef&&P.hlSuccess===true&&passTargetMesh&&(P.hlType==="pass"||P.hlOneTwo===true))_run1894();
-        if(isResult&&!P.hlDef&&(P.hlType==="pass"||P.hlOneTwo===true)&&P.hlSuccess===true&&passTargetMesh&&passTargetMesh._runToX!=null){const _rz205=(passTargetMesh._runToZ!=null?passTargetMesh._runToZ:passTargetMesh.position.z);animOne(passTargetMesh,passTargetMesh._runToX,_rz205,aDt,ak,passTargetMesh._runToX,_rz205);}/* [7.415.0 gi180] anche il MURO dell'uno-due ha questo driver: le situations uno-due sono `build`/`shot` (7.348), quindi il cancello `pass` lo escludeva e la corsa post-tocco non aveva chi la portasse */
+        if(isResult&&!P.hlDef&&(P.hlType==="pass"||P.hlOneTwo===true)&&P.hlSuccess===true&&passTargetMesh&&passTargetMesh._runToX!=null){const _rz205=(passTargetMesh._runToZ!=null?passTargetMesh._runToZ:passTargetMesh.position.z);
+          /* [giro 2320 · PO-2547, rosso __CPM_NO_G2320] IL COMPAGNO ARRIVA COL PALLONE, NON PRIMA. Misurato (seme 88 scena 3, passaggio
+             a scavalcare dell'eroe, volo ~1,9 s): il ricevente arrivava sul punto quando il pallone era a 9 u e restava fermo 1,2 s davanti al
+             portiere. Ora la corsa si dosa sul tempo di volo che resta: bersaglio di guida a v·0,6 s lungo la strada, v = strada/tempo. */
+          let _gx2320=passTargetMesh._runToX,_gz2320=_rz205;
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2320)&&ballArcDur>0){const _rem=Math.max((1-u)*ballArcDur,0.12);const _dx=_gx2320-passTargetMesh.position.x,_dz=_gz2320-passTargetMesh.position.z,_dd=Math.hypot(_dx,_dz);
+            if(_dd>0.4&&u<0.97){const _v=_dd/_rem,_L=Math.min(_dd,Math.max(_v*0.6,0.35));if(_L<_dd){_gx2320=passTargetMesh.position.x+_dx/_dd*_L;_gz2320=passTargetMesh.position.z+_dz/_dd*_L;}
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W=(window.__CPM_G2320=window.__CPM_G2320||{n:0,vmin:99});W.n++;if(_v<W.vmin)W.vmin=+_v.toFixed(2);}}}
+          animOne(passTargetMesh,_gx2320,_gz2320,aDt,ak,_gx2320,_gz2320);}/* [7.415.0 gi180] anche il MURO dell'uno-due ha questo driver: le situations uno-due sono `build`/`shot` (7.348), quindi il cancello `pass` lo escludeva e la corsa post-tocco non aveva chi la portasse */
         const _early74=(isResult&&!P.hlDef&&P.hlType==="cross"&&P.hlSuccess===true&&u>=0.85);// [6.74.0 3D-5] sul cross-GOL il 2° tocco parte con la palla ancora in QUOTA (~metà discesa), niente atterraggio sul prato + "incornata da sola"
         /* [giro 123 PO-323, rosso __CPM_NO_G123T — highlight-95 D3 «Tiro di potenza»: «Conclusione centrale» ma il pallone non arriva al
            portiere (minimo 5,2-7,4)] MISURATO (testimone per fotogramma, s12/7 «drib», GLB spento): il moto orizzontale dell'arco si scrive

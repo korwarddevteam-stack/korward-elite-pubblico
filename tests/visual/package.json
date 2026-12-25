@@ -31,6 +31,7 @@
     "duello-motore-2147": "node duello-motore-2147.mjs && CPM_ROSSO=1 node duello-motore-2147.mjs",
     "tiro-passato-2318": "node tiro-passato-2318.mjs && CPM_ROSSO=1 node tiro-passato-2318.mjs",
     "anticipo-2319": "node anticipo-2319.mjs && CPM_ROSSO=1 node anticipo-2319.mjs",
+    "arriva-col-pallone-2320": "node arriva-col-pallone-2320.mjs && CPM_ROSSO=1 node arriva-col-pallone-2320.mjs",
     "portatore-2145": "node portatore-2145.mjs && CPM_ROSSO=1 node portatore-2145.mjs",
     "compagno-sbaglia-2141": "node compagno-sbaglia-2141.mjs && CPM_ROSSO=1 node compagno-sbaglia-2141.mjs",
     "ingresso-1564": "node ingresso-1564.mjs",
