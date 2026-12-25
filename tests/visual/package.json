@@ -1046,6 +1046,7 @@
     "collo-1197": "node collo-1197.mjs",
     "prova-sito": "node prova-sito.mjs",
     "prova-sito:rosso": "CPM_PROVA_ROSSO=1 node prova-sito.mjs",
+    "velo-2353": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=intera CPM_NO_G2353=1 node prova-sito.mjs",
     "spazio-1204": "CPM_FORMATI=pc node spazio-296.mjs && ! CPM_FORMATI=pc CPM_ROSSI=__CPM_NO_G1204 node spazio-296.mjs",
     "scene-sito-1202b": "CPM_RETI=manca node scene-sito-1202.mjs ufficio,bordocampo && ! CPM_SITO_DIR=dist-web CPM_RETI=manca CPM_FLAGS='{\"__CPM_NO_G1202B\":1}' node scene-sito-1202.mjs ufficio,bordocampo",
     "scene-sito-1202": "CPM_RETI=lento node scene-sito-1202.mjs presentazione,parata,ritiro,spogliatoio && CPM_SITO_DIR=dist-web CPM_PROVA_ROSSO=1 node scene-sito-1202.mjs",
