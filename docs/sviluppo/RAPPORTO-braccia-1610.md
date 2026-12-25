@@ -733,3 +733,11 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - La sonda `fluidita-2224` ora legge anche le ossa dei bambini: scuola calcio, ospedale e autografi senza scatti ne' statue.
 - Misurate e a posto anche nozze, neonato, casa al mare, discorso del presidente, trainer, mental coach, preparatore, investimenti, accademia, vivaio.
 - Foto: volta-2628.jpg.
+
+## Giri 2629-2630 · PO-2856-2857 · braccia, mani, gambe e piedi in movimento
+Antonio 25/12 20:10: «Occhio sempre alla naturalezza della braccia, mani, gambe e piedi nelle scene 3d».
+Sonda nuova `corpo-2629.mjs` (orologio finto a 1/30 s): piede appoggiato che striscia, ginocchio rovescio o di lato, punta del piede, piedi incrociati, polso, gomito, dita, tremolio, scatti.
+- 2629 brindisi col presidente: chi e' seduto brinda col gomito a 92-94 gradi e 10 cm sotto la spalla (prima 115-118 e 4 cm); il bicchiere sta piu' vicino. Per un istante, mentre lo prendono, due compagni distendono ancora quasi tutto il braccio.
+- 2630 investimento: col pugno il protagonista scivolava indietro di circa 1,9 m per rimettersi dritto (ora il piede sinistro torna giu', 26 cm); a braccia a V restava in posa da pugile coi piedi che strisciavano per 57 cm (ora 0) e il braccio a mezz'aria (ora lungo il fianco); con la perdita i piedi scivolavano di 24-27 cm (ora 0).
+- Misurate senza difetti: nozze, neonato, mare, dieci acquisti, mental coach, accademia, sei serate del presidente.
+- Guardiano `naturale-2629` (verde + rossi `__CPM_NO_G2629`, `__CPM_NO_G2630`). Verdi anche staff-2576, presidente-2588, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
