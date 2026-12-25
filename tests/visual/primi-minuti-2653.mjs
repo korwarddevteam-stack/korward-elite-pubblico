@@ -62,7 +62,7 @@ try {
     const o = await testo(p); no('C', /Con 3 gol e media/.test(o) && !/3 provini ·/.test(o), 'offerte: gol e media una volta sola');
     await tocca(p, '^scegli'); await p.waitForSelector('[data-cpm="tutorial-avanti"]', { timeout: 60000 }); await sleep(500); await foto(p, '8-benvenuto');
     let schede = 0; while (await p.$('[data-cpm="tutorial-avanti"]') && schede < 9) { schede++; await tocca(p, 'avanti|inizia la carriera'); await sleep(500); } no('C', schede === 1, `schede di guida all'arrivo in Home: ${schede}`);
-    let tocchi = 0; await tocca(p, 'avvia stagione'); tocchi++; await sleep(900); await foto(p, '9-apertura');
+    await sleep(1200); /* un tasto comparso sotto il dito appena usato non prende il tocco per qualche decimo (giro 1935, voluto) */ let tocchi = 0; await tocca(p, 'avvia stagione'); tocchi++; await sleep(900); await foto(p, '9-apertura');
     const ap = await p.evaluate(() => { const e = document.querySelector('[data-voce425="presidente"]'); return e ? e.innerText.replace(/\s+/g, ' ') : null; }); no('C', !!ap && !/letti/.test(ap), `la finestra dice gli obiettivi veri (${ap || 'voce assente'})`);
     for (let i = 0; i < 5 && !(await p.evaluate(() => /Vivi la Settimana/i.test(document.querySelector('[data-cpm="prossima-v2"]')?.innerText || '') && !document.querySelector('[data-cpm^="apertura-425"]') && !/Tutto pronto!|SI PARTE/i.test(document.body.innerText))); i++) { if (await tocca(p, 'veloce|avvia la stagione|^si parte', 4000)) tocchi++; await sleep(900); }
     await foto(p, '10-home'); no('C', tocchi === 2, `tocchi da «Avvia Stagione» alla settimana: ${tocchi}`);
