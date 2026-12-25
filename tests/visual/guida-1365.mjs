@@ -9,7 +9,7 @@ const OUT = 'out/guida-1365'; if (process.env.CPM_FOTO) fs.mkdirSync(OUT, { recu
 const TECNICHE = /\b[23]D\b|attribut|dashboard/i;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const errori = []; const difetti = [];
-const { ctx, page } = await apriPagina(b, port, { k: 'tel', w: 360, h: 740, touch: true }, { trial: TRIALPROG, tema: 'scuro', rossi: ROSSO ? ['__CPM_NO_G1365'] : [] }, '', errori);
+const { ctx, page } = await apriPagina(b, port, { k: 'tel', w: 360, h: 740, touch: true }, { trial: TRIALPROG, tema: 'scuro', rossi: ROSSO ? ['__CPM_NO_G1365', '__CPM_NO_G2654'] : ['__CPM_NO_G2654'] /* [giro 2654] all'arrivo in Home c'e' una scheda sola: qui si leggono le quattro della guida intera */ }, '', errori);
 await page.addStyleTag({ content: 'html{-webkit-text-size-adjust:130%!important;text-size-adjust:130%!important}' });
 await sleep(2500);
 await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(y => /Scegli/i.test(y.innerText)); x && x.click(); });

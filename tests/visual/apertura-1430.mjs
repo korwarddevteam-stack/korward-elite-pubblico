@@ -18,7 +18,7 @@ for (const [w, h, pc] of [[360, 640, 130], [412, 915, 100]]) {
   await page.waitForFunction(() => !!document.getElementById('root')?.children.length, null, { timeout: 90000 }); await sleep(1500);
   await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(3000);
   await page.getByText(/avvia\s*stagione/i).last().click().catch(() => {}); await sleep(1200);
-  await page.locator('[data-cpm="apertura-425-veloce"]').first().click().catch(() => {}); await sleep(900);
+  await page.waitForSelector('[data-cpm="apertura-425-avvia"]', { timeout: 8000 }).catch(() => {}); await sleep(300); /* [giro 2654] si apre subito */
   const r = await page.evaluate(() => { const b = document.querySelector('[data-cpm="apertura-425-avvia"]'); if (!b) return null;
     const cs = getComputedStyle(b); const fs = parseFloat(cs.fontSize); const lh = parseFloat(cs.lineHeight) || fs * 1.25;
     const rr = b.getBoundingClientRect(); const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
