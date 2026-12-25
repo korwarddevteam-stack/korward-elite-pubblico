@@ -708,3 +708,10 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - Trovato guardando di sbieco: la vela trasparente scriveva la profondita' e copriva la scritta appena questa diventava trasparente. Ora non la scrive.
 - Guardiano `parata-bus-2625`: ruote dentro 3,14 (rosso 3,30), 20 punti su 20 aperti attorno alle gomme (rosso 0), scritta visibile di sbieco su due fiancate, ombra e fanali, disegni entro 10 dal braccio rosso.
 - Verdi: parata-bus-2625, pullman-1029, parata-1029, 1755, gente-2534, porta-2206, autista-2450, pullman-arrivo-2623, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2626 (PO-2853): gomiti dell'eroe seduto sul lettino
+- Segnalato dal thread degli ambienti: `seduto-1710` rosso anche sulla base (infermeria 4,3 cm, fisioterapia 4,2 cm, soglia 4).
+- Causa misurata: le mani sulle cosce (`_maniSu1884`) riscrivono i gomiti dopo la posa del giro 1710, con l'apertura delle altre scene sedute (0,55). Spento quel passo i gomiti stanno a 2,1 cm.
+- Correzione: solo sul lettino l'apertura e' 0,30. Gomiti a 3,6 e 3,5 cm; le altre scene sedute non cambiano. La soglia non e' stata toccata.
+- Guardiano: `seduto-1710`, con un braccio rosso nuovo (`__CPM_NO_G2626`: 4,3 cm). Verdi anche lettino-2156, mani-cosce-1884, infermeria-1183, mappa-unica, test:logic 81/0. Non girati: gate completo e partita-vera.
+- Foto: lettino-gomiti-2626.jpg (il «dopo» e' preso con 0,35, a occhio identico a 0,30).
