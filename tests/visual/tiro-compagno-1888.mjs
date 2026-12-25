@@ -20,7 +20,7 @@ for (const [gk, fr] of Object.entries(d)) {
   const i0 = fr.findIndex(f => (f.mate || []).some(m => m.gn === 'kick' && m.gw >= 0.3)); if (i0 < 0) { righe.push(`gi${gk}: nessun calcio`); continue; }
   const [x, z] = fr[i0].mate.find(m => m.gn === 'kick').w;
   const P = fr.slice(i0, i0 + 45).filter(f => f.ball).map(f => [f.ball.x - 50, (f.ball.y - 50) * 0.68]);
-  let e = P.findIndex(p => p[0] >= GX); if (e < 0) e = P.length - 1; const a = P[0], b = P[e], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  let e = P.findIndex(p => p[0] >= GX); if (e < 0) { e = P.findIndex((p, i) => i > 3 && P[i + 1] && P[i + 1][0] < p[0] - 0.1 && p[0] > P[0][0] + 1); if (e < 0) e = P.length - 1; } /* [giro 2543] tiro parato: la retta finisce sul portiere, il rimbalzo non e' il tiro */ const a = P[0], b = P[e], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   let dev = 0; for (const p of P.slice(0, e + 1)) dev = Math.max(dev, Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / L);
   const ang = Math.abs(Math.atan2(3.35 - z, GX - x) - Math.atan2(-3.35 - z, GX - x)) * 180 / Math.PI;
   const ko = (GX - x < 10 && ang < 14) || dev > 2.5; scene++; if (ko) male++;

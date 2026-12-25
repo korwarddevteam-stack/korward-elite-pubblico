@@ -26,6 +26,10 @@
 const S=(text,zones,mz,sz,actions,lock=false,mm=-1,intro="",type="off",ctx=null,tactic=null)=>{
   const z0=zones[0];
   const inferredMM=mm>=0?mm:z0==="area"?2:z0==="bordo"?2:3;
+  /* [giro 2711 PO-2938, rosso __CPM_NO_G2711, guardiano testa-area-2711] IL GOL DI TESTA SI FA IN AREA. Visto nel gioco (gi90, seme 90): l'eroe colpiva di testa dalla lunetta e segnava da
+     circa 20 metri, perche' tredici scene con un colpo di testa in porta potevano nascere con x da 76 (la linea dell'area e' a 84). Chi offre un colpo di testa a rete nasce fra 86 e 93. */
+  if(type!=="def"&&sz&&sz.x&&sz.x[0]<86&&sz.x[0]>=74&&zones.includes("area")&&!(typeof window!=="undefined"&&window.__CPM_NO_G2711)&&(actions||[]).some(a=>a&&a.rew==="goal"&&/colpo di testa|^\W*(di )?testa|stacco/i.test(a.label||""))){
+    sz={...sz,x:[86,Math.max(sz.x[1],92)]};if(mz&&mz.x)mz={...mz,x:[Math.max(mz.x[0],84),Math.max(mz.x[1],96)]};}
   const obj={text,zones,moveZone:mz,startZone:sz,actions,lockMovement:lock,maxMoves:lock?0:inferredMM,intro,type,ctx,tactic};
   obj.intent=(typeof deriveIntent==="function")?deriveIntent(obj,null):null; // ENGINE Step 1: ogni situation nasce con la sua INTENZIONE (sorgente unica)
   obj.ballState=(typeof deriveBallState==="function")?deriveBallState(obj):null; // CINE-DECOUPLE: congela lo stato palla (no parsing testo a runtime)
