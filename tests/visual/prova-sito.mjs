@@ -85,7 +85,13 @@ async function partita(tipo) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 816 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   /* tubo a banda condivisa (come tpose-196): i file pesanti finiscono quando il tubo ha smaltito i byte di chi era in coda prima */
   let libero = 0; const tubo = { file: 0, byte: 0 };
-  if (KBS > 0) await ctx.route(/\/assets\/.*\.(glb|png|jpg|jpeg|webp|ogg|mp3)(\?|$)/i, async r => {
+  /* [giro 2355 · PO-2582] IL TUBO PRENDE ANCHE I MODELLI COMPRESSI. Il sito scarica i .glb.gz (giro 1552): l'espressione di prima
+     finiva con (\?|$) dopo l'estensione e li lasciava passare a velocita' piena (34 MB su 54 senza tubo). Ogni richiesta pesante
+     sotto /assets/ e' contata (pesanti); fuori dal tubo = strumento rotto. Rosso CPM_NO_G2355=1 (espressione di prima). */
+  const RX2355 = process.env.CPM_NO_G2355 === '1' ? /\/assets\/.*\.(glb|png|jpg|jpeg|webp|ogg|mp3)(\?|$)/i : /\/assets\/.*\.(glb|png|jpg|jpeg|webp|ogg|mp3)(\.gz)?(\?|$)/i;
+  const pesanti = { n: 0, fuori: [] };
+  ctx.on('request', q => { const u = q.url(); if (/\/assets\/.*\.(glb|png|jpg|jpeg|webp|ogg|mp3)(\.gz)?(\?|$)/i.test(u)) { pesanti.n++; if (KBS > 0 && !RX2355.test(u)) pesanti.fuori.push(u.replace(/^.*\/assets\//, '')); } });
+  if (KBS > 0) await ctx.route(RX2355, async r => {
     const u = new URL(r.request().url()); let byte = 0; try { byte = fs.statSync(path.join(DIR, decodeURIComponent(u.pathname))).size; } catch (e) {}
     const ora = Date.now(); const fine = Math.max(ora + LAT, libero) + byte / KBS; libero = fine; tubo.file++; tubo.byte += byte;
     await sleep(fine - ora); try { await r.fallback(); } catch (e) {} });
@@ -147,7 +153,7 @@ async function partita(tipo) {
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   out.episodi = [...new Set(Object.values(epis))].map(e => ({ strati: e.strati, ph: e.ph, da: +e.da.toFixed(0), s: +(e.a - e.da).toFixed(1) }));
   out.sovrapposte = out.episodi.filter(e => e.s > SOVR).sort((a, b) => b.s - a.s)[0] || null;
-  out.mb = +(tubo.byte / 1e6).toFixed(1); out.errori = errori.slice(0, 3); out.esterne = esterne.slice(0, 3);
+  out.mb = +(tubo.byte / 1e6).toFixed(1); out.pesanti = pesanti.n; out.fuoriTubo = pesanti.fuori.length;/* [giro 2355] */ out.errori = errori.slice(0, 3); out.esterne = esterne.slice(0, 3);
   await ctx.close(); return out;
 }
 
@@ -162,6 +168,7 @@ for (const r of R) {
   if (r.tipo === 'intera' && !r.fasi.some(f => f[0] === 'walkout') && r.fine !== 'velo') ko.push('intera: l\'ingresso in campo non si e\' visto');
   if (r.sovrapposte) ko.push(`${r.tipo}: due schermate sovrapposte per ${r.sovrapposte.s} s (> ${SOVR}) da ${r.sovrapposte.da} s in ${r.sovrapposte.ph}: ${r.sovrapposte.strati.join(' | ')}`);
   if (r.veloVisto && !(r.veloMax > 0)) ko.push(`${r.tipo}: velo visto a schermo ma misurato 0 s (strumento cieco: il registro in pagina non c'e')`);
+  if (r.fuoriTubo > 0) ko.push(`${r.tipo}: ${r.fuoriTubo} file pesanti su ${r.pesanti} passati fuori dal tubo della rete (strumento: la rete del telefono non vale per loro)`);/* [giro 2355] */
   if (r.errori.length) ko.push(`${r.tipo}: errori di pagina ${r.errori.join(' | ')}`);
   if (r.esterne.length) ko.push(`${r.tipo}: richieste esterne ${r.esterne.join(' ')}`);
 }
