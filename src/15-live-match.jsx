@@ -14784,7 +14784,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               /* [PO-280 bis — rosso __CPM_NO_FIN280] «la prima finisce alla seconda»: finestra fino alla scelta successiva, l'ultima al fischio */
               const _fin=_fF?INT259.finestre(_L0,_fF,_mF):null;
               if(_fF)_L=_L0.map((r,_i)=>{if(!r.foto)return r;const _w=_fin[_i];const _rr={fatto:r.fatto,idx:r.idx,m0:r.m0,m1:_w.m1,prima:r.foto,dopo:_w.dopo,fino:_w.fino,occ:_w.occ,
-                eroe:(((player&&player.name)||"").trim().split(/\s+/).pop()||null),panca:!!r.panca,ingresso:r.ingresso};const _ef=INT259.finaleEsito(_rr);
+                eroe:(((player&&player.name)||"").trim().split(/\s+/).pop()||null),panca:!!r.panca,ingresso:r.ingresso};
+                /* [giro 2238 · PO-2465] i minuti veri dei gol nella finestra della scelta (dal suo minuto alla scelta dopo, l'ultima fino al fischio) */
+                try{const _G=(typeof MATCH_GOL2238!=='undefined'?MATCH_GOL2238:[]).filter(q=>q.min>=(r.m0|0)&&(_w.fino==null||q.min<(_w.m1|0)));_rr.golNoiMin=_G.filter(q=>q.side==='home').map(q=>q.min);_rr.golLoroMin=_G.filter(q=>q.side==='away').map(q=>q.min);}catch(_e2238){}
+                const _ef=INT259.finaleEsito(_rr);
                 if(typeof window!=='undefined'){try{const _W=(window.__CPM_ESITO280=window.__CPM_ESITO280||{});_W[r.m0+"|"+r.fatto]={r:_rr,es5:r.es5||null,finale:_ef};}catch(_e){}}
                 return Object.assign({},r,{breve:_ef.breve});});}catch(_e280){}}
             return(<div data-cpm="riep259" style={{margin:"0 0 "+((typeof window!=='undefined'&&window.__CPM_NO_G270)?14:_sb(14))+"px",/* [giro 270] spazio fra riquadri fratelli = SP.box (regola PO-296, spazio-296: 14 px misurati sul telefono, anche su 7.999.196). Rosso __CPM_NO_G270 = 14 px */padding:"10px 12px",borderRadius:RAD.md,background:TH.card,border:`1px solid ${TH.divider}`,textAlign:"left"}}>
