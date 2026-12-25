@@ -57,3 +57,9 @@ Tutti ci arrivano: frequenze e soglie non toccate. Limite: simulazione senza fin
 - Trovato: dopo la nascita la vita privata taceva per sempre; il figlio cresceva solo nelle scene. Ora quattro tappe (1, 4, 6, 10 anni), una volta ciascuna, morale +3, diario; a 4 anni scena 3D col pallone. Campo pigro life.cresc: un salvataggio vecchio vede solo la tappa della sua eta'. Rosso __CPM_NO_G2575B, guardiano figlio-2575.
 - Nelle scene il figlio era un ragazzo rimpicciolito e serio: testa in proporzione all'eta', sorriso, labbra e sopracciglia.
 - Lettera d'addio: «nostro figlio» (il figlio e' uno), prima «nostri figli».
+
+## Il bambino meno rigido (seconda rifinitura, richiesta dal secondo occhio)
+- La mano del papa' spariva dietro la testa del figlio: ora si vede, sulla testa se e' alto meno di 1,02 m, sulla spalla vicina se e' piu' alto.
+- Il bambino stava sull'attenti: gomiti un po' piegati, guarda il papa' mentre i genitori guardano lui, e nel «primo pallone» tiene la palla sotto il braccio.
+- La copia delle rotazioni dal corpo adulto gli lasciava il palmo sinistro girato in avanti: le mani si orientano sulle sue ossa (`mani2575`), e la palla si appoggia al palmo vero.
+- Guardiano braccia-vita-2570: palla fra 0 e 8 cm dal polso del bambino, letta per tutta la scena. Rosso `__CPM_NO_G2575B`.
