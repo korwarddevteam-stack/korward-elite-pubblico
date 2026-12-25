@@ -21726,6 +21726,14 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             if(_a._gIn1591==null)_a._gIn1591=1;else if(_a._gIn1591<1){_a._gT1591=(_a._gT1591||0)+dt;const _u1591=Math.min(1,_a._gT1591/0.28);_a._gIn1591=_u1591>=1?1:_u1591*_u1591*(3-2*_u1591);}/* [giro 1591] dissolvenza incrociata a tempo */
             /* [giro 1689] peso della presa mentre il portiere fa i passi verso il suo punto; la presa in corsa (catch-3) ha gia' i suoi passi */
             const _mv89=(_a._isGk&&_a.proc===oppMesh&&oppMesh&&oppActType==='gk_catch'&&_a._gName==='catch'&&_a._gAct&&_a._gAct.getClip().name!=='mx-goalkeeper-catch-3')?oppMesh._mv89:null;_a._w89=_mv89?_mv89.w:1;
+            /* [giro 2335 PO-2562, rosso __CPM_NO_G2335] L'EROE CHE VA ALL'AFFONDO CORRE, NON SCIVOLA. MISURATO (partite vere semi 41, 42, 45, «Chiusura
+               immediata» inquadrata da vicino): la clip allungo582 parte in piedi e fermo (l'affondo vero sta fra u 0,40 e 0,62) mentre la radice va
+               verso il pallone a 1,3-2,6 u/s per 0,5-0,8 s: piedi d'appoggio che strisciano a 2,7-4,4 u/s, il corpo scivola sul prato. Ora, prima
+               dell'affondo e solo se la radice si muove, il gesto cede le gambe alla corsa (stesso canale del peso della presa del portiere, _w89):
+               fra u 0,38 e 0,70 il gesto e' pieno, quindi l'affondo e il tocco del pallone restano quelli di prima (il giro 605 aspetta il piede sul pallone fino a u 0,66: cedere da 0,62 lo staccava, allungo-605 rosso); dopo, se la radice si muove ancora, le gambe tornano alla corsa (misurato: 26 fotogrammi su 39 in moto a gambe ferme dopo l'affondo). */
+            if(_ai===0&&_a._gAct&&!_mv89&&!(typeof window!=='undefined'&&window.__CPM_NO_G2335)){let _t35=1;const _c35=_a._gAct.getClip&&_a._gAct.getClip();
+              if(_c35&&/allungo582/.test(_c35.name||'')){const _u35=(+_a._gAct.time||0)/Math.max(1e-3,_c35.duration),_f35=_u35<0.24?1:(_u35<0.38?(0.38-_u35)/0.14:((_u35<0.70||(ballArcActive&&ballArcT<0.05))?0:Math.min(1,(_u35-0.70)/0.06))),_q35=Math.max(0,Math.min(1,((_a._spS||0)-0.6)/1.4));_t35=1-0.85*_f35*_q35*_q35*(3-2*_q35);}
+              _a._w2335=(_a._w2335==null)?_t35:_a._w2335+(_t35-_a._w2335)*Math.min(1,dt*10);if(_a._w2335>0.999&&_t35===1)_a._w2335=1;_a._w89=_a._w2335;}
             if(_a._gAct)_a._gAct.weight=_a._gw*_a._gIn1591*_a._w89;
             if(_ai===0&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G664)&&sr.current._cad8T>0&&window.__CPM_G664.length<400){try{/* [giro 664 PO-848] testimone (solo banco): a ogni fotogramma della caduta, gesto montato, clip e pesi delle azioni vive, bacino e testa sopra la radice */
               const _r=_a.visualRoot||_a.root;if(_a._pel664===undefined){_a._pel664=_findBone904(_r,/(^|[^a-z])pelvis$|Hips$/i)||null;_a._tes664=_findBone904(_r,/(^|[^a-z])head$/i)||null;}
