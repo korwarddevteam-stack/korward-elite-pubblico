@@ -2223,6 +2223,8 @@
     "testi-2238": "node testi-2235-2236.mjs 2238 && node testi-2235-2236.mjs 2238 --rosso",
     "scene-2253": "node scene-2253.mjs && node scene-2253.mjs --rosso",
     "staff-2576": "node staff-2576.mjs && CPM_ROSSO=1 node staff-2576.mjs",
+    "prova-2579": "node prova-2579.mjs && CPM_ROSSO=1 node prova-2579.mjs",
+    "memoria-2576": "node memoria-2576.mjs && CPM_ROSSO=1 node memoria-2576.mjs",
     "regia-2593": "node regia-2593.mjs && CPM_ROSSO=1 node regia-2593.mjs",
     "scelte-2569": "node scelte-2569.mjs && CPM_ROSSO=1 node scelte-2569.mjs",
     "sotto-2466": "node sotto-2466.mjs && CPM_ROSSO=1 node sotto-2466.mjs",

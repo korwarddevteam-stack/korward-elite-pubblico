@@ -1449,7 +1449,11 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
     return true;}catch(_e){return false;}};
   /* [giro 2576 · PO-2803] lo staff appena ingaggiato (o salito di livello) si vede al lavoro; a inizio stagione l'investimento chiuso molto bene o molto male. Rosso __CPM_NO_G2576 */
-  const scenaStaff2576=(k,liv)=>{const tipo=_g2576()&&STAFF2576[k];return !!tipo&&apriScena2569('staff',tipo+liv,{tipo,liv});};
+  const scenaStaff2576=(k,liv)=>{const tipo=_g2576()&&STAFF2576[k];if(tipo&&tipo!=='mental'&&player.injured&&_g2579())return false;/* chi e' infortunato non corre sul tappeto */return !!tipo&&apriScena2569('staff',tipo+liv,{tipo,liv});};
+  /* [giro 2579 · PO-2806] il secondo test: prima la foto dei valori all'ingaggio, poi (almeno 16 settimane dopo, una volta a stagione) il confronto nella stessa scena; appena si vede, oggi diventa il nuovo «prima» */
+  useEffect(()=>{if(!_g2579()||screen==="match"||screen==="seasonEnd")return;try{const n=registro2579(player);if(n){setPlayer(p=>({...p,prove2579:registro2579(p)||p.prove2579}));return;}
+    const k=pronta2579(player);if(k)apriScena2569('staff','prova-'+STAFF2576[k],{...dati2579(player,k),chi:k});}catch(_e){}},[player.season,player.week,screen,!!player.perkTrainer,!!player.perkNutrition]);// eslint-disable-line
+  useEffect(()=>{if(scelta2569&&scelta2569.prova&&scelta2569.chi)setPlayer(p=>({...p,prove2579:{...(p.prove2579||{}),[scelta2569.chi]:foto2579(p),u:absW154(p)}}));},[scelta2569]);// eslint-disable-line
   /* l'investimento: nelle prime quattro settimane, appena la carriera e' libera; se una finestra resta aperta a lungo ci riprova la settimana dopo */
   useEffect(()=>{if(!_g2576()||(player.week||1)>4||screen==="match"||screen==="seasonEnd")return;const inv=esitoInv2576(player);if(inv)apriScena2569('inv',inv.gain>0?'su':'giu',{tipo:'inv',liv:casa2576(player),inv});},[player.season,player.week,screen]);// eslint-disable-line
   /* [giro 2593 · PO-2820] la regia: le scene viste in partita entrano nel salvataggio all'uscita; quelle rimandate escono alla prima settimana libera, oltre le 6 settimane si lasciano perdere */
