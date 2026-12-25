@@ -44,7 +44,7 @@ const R = {};
   R.A.ok = !!(a0 && a0.dlg.length === 1 && a0.dlg[0].n === 1 && a1 && a1.dlg.length === 0 && a1.log[a1.log.length - 1] === 'handled');
   /* C1: conferma di «Vai al prossimo momento» (sta nel riquadro, non e' una finestra): Indietro la annulla come il suo «Annulla» */
   if (a1 && a1.dlg.length === 0) {
-    const t = await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => /prossimo momento/i.test(q.innerText || '') && q.offsetParent && !q.disabled); if (x) { x.click(); return true; } return false; });
+    const t = await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => /prossimo momento/i.test((q.innerText || '') + ' ' + (q.getAttribute('aria-label') || '')/* [giro 2760] nel sito e' una freccia: il nome sta nell'etichetta */) && q.offsetParent && !q.disabled); if (x) { x.click(); return true; } return false; });
     const vista = await page.waitForFunction(() => !!document.querySelector('[data-cpm="salta163-conferma"]'), null, { timeout: 8000 }).then(() => true).catch(() => false);
     const c1 = await indietro(page); const via = await page.evaluate(() => !document.querySelector('[data-cpm="salta163-conferma"]')).catch(() => false);
     R.C1 = { tasto: t, vista, annullata: via, log: c1 && c1.log };
