@@ -44,6 +44,7 @@ for (const nome of NOMI) {
     if (!f) break; fermate++;
     const k = f.motivo + (f.chi ? ' · ' + f.chi : '') + (f.storia ? ' · ' + f.storia : '') + (f.imp ? ' · ' + f.imp : '') + (f.perche ? ' · ' + f.perche : '');
     tot[k] = (tot[k] || 0) + 1; righe.push(`${nome} · w${f.w} · ${k} · dopo ${f.sett} sett/${f.partite} gare`);
+    if (process.env.CPM_PRES) { const m = await page.evaluate(() => { try { const P = window.__CPM_CAREER.snapshot(), m = momento2588(P); return (m ? m.tipo + (m.anno ? ' (inizio anno)' : '') : '-') + ' · settimana ' + P.week; } catch (e) { return 'err ' + e.message; } }); righe.push('      invito del presidente alla fermata: ' + m); if (!/^-/.test(m)) tot['INVITO ' + m.split(' · ')[0]] = (tot['INVITO ' + m.split(' · ')[0]] || 0) + 1; }/* [giro 2590] */
     if (process.env.CPM_BOT) { const bt = await page.evaluate(() => [...document.querySelectorAll('.cpm-velo150 button')].map(b => (b.disabled ? '(x)' : '') + String(b.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40)).join(' | ')); righe.push('      tasti: ' + bt); }
     if (f.motivo === 'partita chiave') { await page.evaluate(() => { try { window.__CPM_CAREER.step(); } catch (e) {} }); await sleep(1800); }
     await chiudi();
