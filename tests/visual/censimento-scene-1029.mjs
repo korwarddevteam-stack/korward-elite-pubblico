@@ -18,6 +18,9 @@ const SCENE = {
   gala: ['GalaStage3D', { beat: 2, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
   ritiro: ['RitiroStage481', { club: CLUB, avatarId: 3, idea: 'tiri', modo: 'vivo', stagione: 1, heroNum: 9 }],
   spogliatoio: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby', compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) }],
+  spogliatoiopiccolo: ['Spogliatoio854', { club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, trofei: [{ season: 1, club: 'FC Lariano', league: 'Coppa', type: 'cup' }], avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby', compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) }],
+  festapiccolo: ['Spogliatoio854', { club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, trofei: [{ season: 1, club: 'FC Lariano', league: 'Coppa', type: 'cup' }], avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'festa', festa: { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: true, marcNome: 'Marco Ferrante', marcInRosa: true, minuto: 78, misterNome: 'Carlo Bruni', risata: 'Fradici!', avv: 'AC Lombarda', seme: 1 }, mister: { name: 'Carlo Bruni', style: 'Offensivo' }, compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) }],
+  spogliatoiogrande: ['Spogliatoio854', { club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, trofei: [{ season: 5, club: 'FC Capitale', league: 'UCL', type: 'euro' }, { season: 4, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Coppa', type: 'cup' }], avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby', compagni: ['Marin','Bertelli','Costa','Ruggeri','Sala','Donadel','Pinto','Moretti','Villa','Greco'].map((n, i) => ({ name: 'A. ' + n, num: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11][i] })) }],
   pullman: ['Pullman1020', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],
   pullmangiorno: ['Pullman1020', { club: OPP, opp: CLUB, stadio: 'Stadio Montebruno', tod: 'day' }],
   pullmansera: ['Pullman1020', { club: CLUB, opp: { ...OPP, id: 'int', n: 'Sporting Lirea' }, stadio: 'Arena Lombarda', tod: 'dusk' }],
@@ -40,20 +43,31 @@ const SCENE = {
   galalargo: ['GalaStage3D', { beat: 0, heroWins: false, avatarId: 3, seed: 7, act: 0 }],
   galavince: ['GalaStage3D', { beat: 3, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
   sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [] }],/* [giro 1750] */
+  /* [giro 2413] la sala del club piccolo e del club grande, coi trofei vinti */
+  salapiccola: ['SalaStampa1187', { avatarId: 3, club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 2, club: 'FC Lariano', league: 'Coppa', type: 'cup' }] }],
+  salagrande: ['SalaStampa1187', { avatarId: 3, club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 5, club: 'FC Capitale', league: 'UCL', type: 'euro' }, { season: 4, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Coppa', type: 'cup' }, { season: 3, club: 'Altro', league: 'Lega A' }] }],
+  zonamista: ['ZonaMista2048', { avatarId: 3, club: CLUB, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 2, club: 'Atletico Valdora', league: 'Coppa', type: 'cup' }] }],
+  zonapiccola: ['ZonaMista2048', { avatarId: 3, club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [] }],
+  zonagrande: ['ZonaMista2048', { avatarId: 3, club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 5, club: 'FC Capitale', league: 'UCL', type: 'euro' }, { season: 4, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Coppa', type: 'cup' }] }],
   sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
 };
+/* [giro 2508 · PO-2735] la citta' vera del club: `<scena>@<id del club>`, es. parata@sal, pullman@sal, pullmangiorno@sal, autografi@sal. Nel pullman il club
+   e' quello di casa (in trasferta si vede la citta' di chi ospita); i dati del club sono quelli veri del gioco (CLUBS). */
+const CITTA2508 = { parata: 'club', pullman: 'opp', pullmangiorno: 'opp', pullmansera: 'opp', autografi: 'club', impegno: 'club', presentazione0: 'club', presentazione1: 'club', presentazione5: 'club', ritiro: 'club', aereo: 'opp', ufficio: 'club', firma: 'club' };
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE);
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const ris = fs.existsSync(new URL('censimento.json', OUT)) ? JSON.parse(fs.readFileSync(new URL('censimento.json', OUT))) : {};
 for (const nome of scelte) {
-  const [comp, props] = SCENE[nome];
+  const [base, idClub] = nome.split('@'), [comp, props0] = SCENE[base]; const props = { ...props0 };
   const ctx = await b.newContext({ viewport: { width: +(process.env.CPM_VP || '412x915').split('x')[0], height: +(process.env.CPM_VP || '412x915').split('x')[1] }/* [giro 1750] CPM_VP=384x758 = telefono di Antonio */, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (process.env.CPM_FLAGS) await page.addInitScript(f => Object.assign(window, f), JSON.parse(process.env.CPM_FLAGS));/* [giro 1029] bandiere del banco (bracci rossi) e foto a DSF 2 */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
+  if (idClub) { const vero = await page.evaluate(id => { const k = CLUBS.find(q => q.id === id); return k && { id: k.id, n: k.n, a: k.a, c: k.c, c2: k.c2, p: k.p, lg: k.lg, nat: k.nat, std: (typeof CLUB_STADIUMS !== 'undefined' && CLUB_STADIUMS[k.id]) || null }; }, idClub);
+    if (!vero) throw new Error('club ' + idClub + ' non trovato'); props[CITTA2508[base]] = vero; if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
   const heap0 = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0);
   const mont = await page.evaluate(([comp, props, alto]) => {
     try {

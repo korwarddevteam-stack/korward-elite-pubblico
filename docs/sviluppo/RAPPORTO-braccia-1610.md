@@ -607,3 +607,75 @@ Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste
 - **Verdi al primo giro qui:** coppa-in-mano-1711, mani-1876, mani-1747, pantaloni-1717, firma-1019, spogliatoio-854.
 - Resta rosso `festa-882` (prova SECCHIO), gia' rosso prima di questi giri.
 - Foto: `ritiro-colore-2344-prima-dopo.jpg` (a sinistra prima).
+
+## Giro 2345 · PO-2572 — il secchio d'acqua cade sulla testa di chi ha segnato
+- **Difetto vero** (rosso nel treno grande: `gavettone-887`, `festa-882` voce SECCHIO). A 30 fotogrammi al secondo di orologio finto arrivavano sulla testa 8-56 gocce su 170: il resto cadeva davanti al viso.
+- **Cause misurate**: (1) il centro della testa si calcolava dalla direzione collo-testa; dal giro 2157 chi aspetta l'acqua usa la clip da fermo, che ha il collo inclinato di 50 gradi e la testa dritta, e la mira finiva 8 cm davanti; (2) appena arriva la prima goccia il giocatore si scuote e la testa si sposta di 10 cm, con il getto ancora in volo (0,6 s); (3) con pochi fotogrammi al secondo l'acqua scendeva al rallentatore (passo massimo 0,05 s).
+- **Correzione** (src/16): `_cranio2345` legge il centro del cranio dai vertici della testa; le gocce ancora in alto correggono piano verso la testa; il volo si calcola a passi brevi. Ora 170 su 170. Rosso `__CPM_NO_G2345` (33%).
+- **Guardiano**: prova «acqua» dentro `gavettone-887` (verde almeno 90%, rosso al massimo 60%).
+- **Controlli riparati**: `polsini-1105` (la fila degli autografi dal giro 2051 finisce prima della misura), `piedi-a-terra-1716` (i giri 1744 e 2049 curano gli stessi difetti: il braccio rosso spegne anche loro).
+- `mister-578`: il verde passa; il rosso non riproduce piu' la frase doppia. E' una scheda della partita, non toccata qui.
+- Foto: `secchio-2345-prima-dopo.jpg` (tre momenti prima, tre dopo).
+- `capelli-1029` riparato: dal giro 1521 i corpi nascono uno alla volta e le mappe non si moltiplicano piu' da sole; il braccio rosso spegne anche quello (rosso 9 mappe, verde 3).
+- `vesti-1522` (ritiro): immagini identiche fra i bracci, ma il fermo piu' lungo ora e' il primo disegno della scena (programmi della scheda grafica, 2-3,7 s sul banco senza scheda), uguale nei due bracci. Provata e SCARTATA la nascita della squadra un corpo alla volta: il fermo di 1,1-1,3 s si spezza, ma la scena e' pronta 3 s dopo e il fermo maggiore resta. Voce per le prestazioni.
+- Corpi aggiornati (mani dei giri 2113 e 2182): riguardati da vicino autografi, ospedale, scuola, beneficenza, firma, ufficio, panchina: nessun difetto.
+
+## Giro 2346 · PO-2573 — Autografi: la mano non salta più fra una firma e l'altra
+Causa: il ciclo della firma dura 3,2 s e nel fotogramma in cui ricomincia la punta della penna tornava dalla fine all'inizio del foglio (7,8 cm in un fotogramma, camera ferma).
+Ora torna indietro a penna alzata fra 2,45 e 3,15 s. Polso al massimo: 2,35 m/s prima, 0,41 dopo. Guardiano `autografi-1719` (tetto del polso da 4 a 1 m/s, braccio rosso `__CPM_NO_G2346`).
+Foto: `autografi-2346-prima-dopo.jpg`.
+Sonda `fluidita-2224` corretta: scarta gli scatti coperti dal velo nero (filtro CSS, invisibile nelle foto della tela) o da uno stacco di camera.
+Sospetti chiusi senza modifiche: spogliatoio (mani a 0,13 s sotto il velo; arresto a fine scena, a dissolvenza in corso da 0,9 s), autografi a 6,3 s (stacco), firma (cambio di posto a schermo nero),
+scuola calcio (saltello registrato a 0,77 s dentro la clip: prima e ultima chiave sono uguali). Galà e parata: nessuno scatto.
+Non girati: gate completo, partita-vera.
+
+## Giro 2347 · PO-2574 — Autografi: la dedica, poi la firma
+Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora scrive la dedica, alza gli occhi verso il tifoso e comincia la firma sulla riga sotto.
+Nella scena (4,6 s) la seconda riga si vede solo cominciare. Guardiano `autografi-1719`: cartoncino cancellato 0 volte nel verde, 1 nel rosso `__CPM_NO_G2347`.
+
+## Giri 2348 e 2349 · PO-2575 e PO-2576 — Ritiro, riposo: le mani sulle cosce
+2349: regressione della 7.999.708. Il conto veloce della coscia (giro 2354) non sottraeva più `giu1884`, i 3,5 cm del telo rado dei corpi lontani: le mani galleggiavano sopra le cosce (14,3-16,4 cm dall'asse
+del femore, tetto 13). Rimessa la sottrazione, il conto veloce resta. Ora 10,8-12,9 cm.
+2348: ogni seduto prendeva la posa in un fotogramma suo e le mani saltavano (fino a 18 cm); fra una fase e l'altra del ritiro lo stacco non passa dal nero, quindi si vedeva. Ora si posano in mezzo secondo (massimo 2 cm a fotogramma).
+Guardiano `riposo-2287`, secondo braccio rosso `__CPM_NO_G2348` + `__CPM_NO_G2349`. `mani-2354` verde (solo braccio verde letto). Foto `riposo-2349-prima-dopo.jpg`.
+Infermeria, ospedale e beneficenza rimisurati: nessuno scatto. Non girati: gate completo, partita-vera.
+
+## Giro 2350 · PO-2577 — il cerchio nello spogliatoio (25/12)
+Le varianti dello spogliatoio (cerchio, capitano, sconfitta, fascia, festa in cerchio, selfie) non erano mai state misurate: la sonda apriva sempre la prima.
+Difetti nel cerchio prima della partita: 1) il protagonista saltava di 47 cm in un fotogramma e tornava dopo 0,3 s (l'ancora dei piedi dell'alzata, `ALZATA17`, valeva ancora dopo la camminata);
+2) uscendo passava a 9 cm dal centro di un compagno; 3) la camera della camminata stava alle spalle del mister, che copriva lo schermo per circa 4 s. Nella scena del capitano il capitano copriva l'eroe nel 29% dei fotogrammi.
+Correzione: `_g2350` (src/16), via larga `_via2350`, camera dal lato della panca, 0,3 s in piu' alla fine del cerchio. Rosso `__CPM_NO_G2350`.
+Guardiano `cerchio-2350`: salto 5,1 cm (rosso 47,2) · compagno piu' vicino 65 cm (9) · corpo davanti alla camera 214 cm (25) · eroe coperto 0% (100; capitano 0% contro 29). Foto cerchio-2350-prima-dopo.jpg.
+Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», «incrocio» e «potenza» del ritiro sono tipi di tiro, non fasi: il loro zero del censimento precedente non vale.
+
+## Giro 2351 (PO-2578): filmato d'avvio, l'esultanza e il portiere
+- Misurato con `fluidita-2224` (22 s): dopo il gol il protagonista restava immobile in affondo, mani davanti al viso, per 5,5 s; al tuffo le mani del portiere scattavano di 26-30 cm.
+- Causa 1: finita la corsa, la clip del tiro restava congelata sull'ultimo fotogramma. Ora si alternano pugno al cielo e braccia alzate verso la curva (clip gia' nel pacchetto dei corpi). Scartata la clip dell'applauso: portava le mani davanti alla bocca.
+- Causa 2: per il tuffo il portiere viene specchiato, e spalle e appoggio dei piedi erano calcolati sul corpo specchiato, dove i quaternioni di mondo non sono rotazioni. Ora `_dritto2351` raddrizza, calcola e rispecchia.
+- Dopo: protagonista fermo al massimo 0,6 s, scatti del portiere 0-5 cm. Guardiano `npm run intro-2351` (verde e rosso `__CPM_NO_G2351`).
+- Foto: `intro-2351-prima-dopo.jpg`. Non girati: gate completo, partita-vera.
+
+## Giro 2352 (PO-2579): ingresso in campo, la siepe dentro il tunnel
+- Trovato guardando l'ingresso da vicino: un blocco verde tagliava le gambe a chi era ancora nel tunnel. E' la recinzione della Tribuna Ovest (siepe, cancellata o vetro, lunga quanto la tribuna): il giro 411 aveva scavato il corridoio nel basamento ma non aveva aperto la recinzione, e i ventidue ci passavano attraverso.
+- Ora la recinzione si apre sulla bocca, larga quanto il corridoio (src/11, `recinto2352`). Rosso `__CPM_NO_G2352`.
+- Guardiano `npm run tunnel-siepe-2352`: 18 tipologie di stadio in una pagina, 99 raggi nel corridoio. Verde: 0 raggi sbarrati ovunque. Rosso: 7 stadi con l'ostacolo nei primi 8,5 u (borgo 1,3 · catino 1,8 · provincia 2,2 ...); negli stadi grandi stava piu' in fondo, a 10-14 u.
+- Corpi, mani dei bambini e passo dell'ingresso riguardati ingranditi: a posto.
+
+## Giri 2441-2443 (PO-2668-2670): fascia della fisioterapia, mani sulle cosce, testa del mister
+- 2441: sul polpaccio c'era una mattonella rigida staccata dalla pelle, coi cavi per aria. Ora una fascia morbida calcolata sulle sezioni vere della gamba (`_fascia2441`, src/16), due elettrodi tondi, cavi che cadono a terra. Guardiano `npm run fascia-2441`: 98 raggi, 0 punti bucati, distacco medio 7,5 mm e massimo 1,0 cm. Rosso `__CPM_NO_G2441`. Foto `fascia-2441-prima-dopo.jpg`.
+- 2442: due cause. Con le mani nuove il palmo di chi e' seduto restava alto: ora il punto piu' sporgente affonda fino a 9 mm. E la posa, calcolata una volta come angoli, seguiva il respiro del busto: la mano saliva fino a 11 mm e scendeva di 6. Ora il polso si ricorda il suo punto sulla coscia e gomito e spalla lo rincorrono (`_segueCoscia2442`). `mani-cosce-1884`: massimo 14 mm (limite 20, prima 22). Rosso `__CPM_NO_G2442`. `lettino-2156` misura ora il contatto della pelle (<= 15 mm) e non piu' l'osso della nocca, che dipendeva dalla mano montata.
+- 2443: segnalato rosso `gesto-1224` (= `gesti-sguardi-992` col solo ufficio). Causa: il respiro del giro 2224 spostava la testa del mister seduto di 0,93 cm (limite 0,5). Respiro ridotto (k 0,85 -> 0,42): 0,31 cm, limite invariato. Rosso `__CPM_NO_G2443`. Il controllo apriva la finestra «dopo il gesto» a tempo fisso e leggeva una posizione rinnovata ogni mezzo secondo: ora parte dalla fine vera del gesto piu' un rinnovo (mani 0,04 cm, due volte su due).
+- Verdi: infermeria-1018 (solo braccio verde), lettino-2156, mani-cosce-1884, riposo-2287, braccia-1875, panchina-2015, mani-2354 (braccio verde); `fluidita-2224` su infermeria, ufficio, sala, riposo e spogliatoio (ritiro ai tiri non giudicato: tempo finito). Non girati: gate completo, partita-vera, il resto di gesti-sguardi-992.
+
+## Giri 2444-2445 (PO-2671, PO-2672): autografi, la firma intera e da vicino
+- 2444: la fila dura 4,6 s, dedica e firma ne chiedevano 5,7: lo stacco della foto arrivava a meta' firma (52%). Tempo della penna x1,2: ora la firma e' finita (94-95%, il punto in cui la penna si stacca) e la penna e' alzata. Rosso `__CPM_NO_G2444`.
+- 2445: a 412x915 l'eroe era alto il 20% dello schermo. Ora la camera va dal capannello al primo piano di chi firma in 3,1 s: 41,7% allo stacco. Rosso `__CPM_NO_G2445`.
+- Guardiano `autografi-1719` esteso con le due misure (limiti 90% e 40%), verde e rosso. Verdi anche autografi-883 (da solo; con tre lavori insieme sbagliava i tempi), 1023, 1184, 1613, 1877. autografi-2040 non finito in 2 minuti. Foto `autografi-2445-prima-dopo.jpg`. Non girati: gate completo, partita-vera.
+
+## Giri 2446-2447 (PO-2673, PO-2674): alla firma si vede chi firma; scuola e ospedale arrivano prima al gruppo
+- 2446: a 412x915 le riprese larghe avevano al centro la libreria: dell'eroe restava il braccio, il presidente era tagliato; nel primo piano mezzo quadro era la cartella scura. Ora la camera sta dal lato del presidente (viso, mani, penna e contratto insieme), poi una ripresa e' per il presidente. Da li' si vedeva il vuoto: aggiunta la quarta parete (carta, boiserie, porta, foto dello stadio), a una faccia sola perche' la camera della foto finale le sta dietro. Rosso `__CPM_NO_G2446`.
+  Guardiano `firma-volto-2446`: viso e mano dell'eroe nel quadro 100% (rosso 0%), viso del presidente 100% (rosso 0%), la parete non copre mai la foto finale. `firma-1754` e `firma-1178` misurano riquadri fissi dell'arredo: girano con la camera di prima. `firma-2037` riconosce il primo piano entro 1,75 m (era 1,4).
+- 2447: a scuola e in ospedale l'avvicinamento durava tutta la scena: ora meta'. La distanza finale resta quella che tiene dentro tutti (giro 1095). Rosso `__CPM_NO_G2447`. Guardiano `arrivo-2447`: a 4 s grandezza 100% della finale (rosso 90%).
+  `scuola-1172` D confronta i fotogrammi con e senza arredi: con la camera nuova il braccio spoglio corre di piu' (18,1 di media contro 15,8) e il rapporto scende sotto 0,85, mentre il gioco vero resta uguale (14,3 contro 14,0, tre misure per parte). Il controllo gira quindi con la camera su cui e' tarato, in tutti e due i bracci.
+- Verdi: firma-volto-2446, arrivo-2447, firma-1019, 1029, 1178, 1617, 1754, 2037, mani-firma-1882, penna-firma-1819, dita-firma-1883, scuola-1770, ospedale-1170, ospedale-1772, bimbi-1095, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+- Unione con la 7.999.710: dal giro 2416 l'ufficio della firma cambia col club (piccolo, medio, grande). La parete alle spalle dell'eroe segue lo stesso livello: porta chiara e zoccolo senza specchi nel piccolo, filo di luce nel grande. Foto: `firma-2446-uffici.jpg`.
