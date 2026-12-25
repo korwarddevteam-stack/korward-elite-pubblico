@@ -23,7 +23,7 @@ ok('file, licenze, volumi e crediti', !guai.length, guai.join(', ') || `10 file,
 
 const T = p => p.evaluate(() => window.__CPM_TEMA2696 && __CPM_TEMA2696());
 const aspetta = async (p, k, ms = 15000) => { const t0 = Date.now(); let s; while (Date.now() - t0 < ms) { s = await T(p); if (s && (k ? s.ora === k && s.suona : !s.ora && !s.suona)) return true; await sleep(150); } return false; };
-const apri = (rosso, extra = {}, nome) => apriCarriera166({ init: { __CPM_AUDIO402: true, __CPM_AUTOGRAFI883: true, ...(rosso ? { __CPM_NO_G2696: true } : {}) }, vel: '2', nome, patch: { autografi883: 5, popularity: 20, ...extra } });
+const apri = (rosso, extra = {}, nome, init = {}) => apriCarriera166({ glb: !!init.__CPM_FIRMA1019, init: { __CPM_AUDIO402: true, __CPM_AUTOGRAFI883: true, ...(rosso ? { __CPM_NO_G2696: true } : {}), ...init }, vel: '2', nome, patch: { autografi883: 5, popularity: 20, ...extra } });
 const pronto = async p => { await p.mouse.click(4, 4); return p.waitForFunction(() => { const s = window.__CPM_AUDIO172 && __CPM_AUDIO172(); return s && s.ready; }, null, { timeout: 30000 }).then(() => true).catch(() => false); };
 
 async function scene(rosso) {
@@ -39,6 +39,21 @@ async function scene(rosso) {
   R.vitaFine = await p.waitForFunction(() => !__CPM_TEMA2696().pila.length, null, { timeout: 60000 }).then(() => true).catch(() => false);
   R.log = (await T(p)).log; R.errs = errs; await b.close(); srv.close(); return R;
 }
+/* le altre scene agganciate, aperte coi ganci di collaudo dei loro guardiani: ufficio del mister, impegno, firma e visite mediche */
+async function altre() {
+  const { page: p, b, srv, errs } = await apri(false, {}, undefined, { __CPM_UFFICIO862: 1, __CPM_IMPEGNI863: 1, __CPM_FIRMA1019: 1, __CPM_INFERMERIA1018: 1 }), R = { pronto: await pronto(p) };
+  const chiudi = q => p.evaluate(q => { const x = document.querySelector(q); if (x) x.click(); return !!x; }, q), scena = q => p.waitForSelector(q, { timeout: 30000, state: 'attached' }).then(() => true).catch(() => false);
+  await p.evaluate(() => __CPM_CAREER.misterUfficio862('fiducia')); R.ufficio = [await scena('[data-cpm="ufficio862"]'), await aspetta(p, 'presidente'), await chiudi('[data-cpm="ufficio862-salta"]'), await aspetta(p, null, 5000)];
+  await p.evaluate(() => { __CPM_CAREER.misterUfficio862(null); __CPM_CAREER.dismiss(); }); await sleep(500);
+  R.imp = await p.evaluate(i => __CPM_CAREER.apriImpulso(i), "wi_sponsor_pers"); await sleep(700);
+  await p.evaluate(() => { const c = [...document.querySelectorAll('button')].find(x => /Firmo|Ci vado con|Vado —|Lo pago io/.test(x.textContent || '')); if (c) c.click(); });
+  R.impegno = [await scena('[data-cpm="impegno863"]'), await aspetta(p, 'vita'), await chiudi('[data-cpm="salta863"]'), await aspetta(p, null, 5000)];
+  await p.evaluate(() => { __CPM_CAREER.dismiss(); const C = __CPM_CAREER, k = CLUBS.find(x => x.id !== C.snapshot().club.id && x.p >= 80), o = generateTransferOffer(C.snapshot()) || { wage: 30000, duration: 3 }; window.__O = { ...o, club: { id: k.id, n: k.n, a: k.a, p: k.p, c: k.c, c2: k.c2, nat: k.nat, lg: k.lg, isU18: false }, type: 'Trasferimento', isRenewal: false }; });
+  for (let t = 0; t < 4; t++) { await p.evaluate(() => __CPM_CAREER.setOffer(window.__O)); await sleep(700); await p.evaluate(() => __CPM_CAREER.acceptOffer()); await sleep(900); if (await p.evaluate(() => __CPM_CAREER.snapshot().club.id === window.__O.club.id)) break; }
+  R.firma = [await scena('[data-cpm="firma1019"]'), await aspetta(p, 'presidente'), await chiudi('[data-cpm="salta1019"]')];
+  R.visite = [await scena('[data-cpm="infermeria1018"]'), await aspetta(p, 'vita'), await chiudi('[data-cpm="salta1018"]'), await aspetta(p, null, 5000)];
+  R.errs = errs; await b.close(); srv.close(); return R;
+}
 const DEBOLE = { ovr: 30, stats: { 'velocità': 30, tecnica: 30, fisico: 30, 'mentalità': 30, tiro: 25, passaggio: 30, dribbling: 30, posizionamento: 30 }, club: { id: 'b04', n: 'FC Werkstadt', a: 'WRK', p: 35, c: '#dc2626', c2: '#111111', nat: '🇩🇪', lg: 'Deutsche Liga' } };/* stessa partita con una squadra debole: si perde */
 async function partita(derby, debole) {
   const { page: p, b, srv, errs } = await apri(false, debole ? DEBOLE : {}, 'Aldo Rossi'), R = { pronto: await pronto(p) };
@@ -51,11 +66,12 @@ async function partita(derby, debole) {
   const g = await gioca166(p, 'intera', { seme: 7300, tetto: 240000 }); R.finita = g.finita; R.score = g.score;
   R.fine = await p.evaluate(() => __CPM_TEMA2696()); await chiudi166(p); R.dopo = await aspetta(p, null, 8000); R.log = await p.evaluate(() => __T96); R.errs = errs; await b.close(); srv.close(); return R;
 }
-const [v, r, d, q, q2] = await Promise.all([scene(false), scene(true), partita(true), partita(false), partita(false, true)]), Q = [q, q2];
-ok('audio pronto, pagine pulite', v.pronto && r.pronto && d.pronto && Q.every(x => x.pronto) && ![v, r, d, q, q2].some(x => x.errs.length), [v, r, d, q, q2].flatMap(x => x.errs).join());
+const [v, r, d, q, q2, m] = await Promise.all([scene(false), scene(true), partita(true), partita(false), partita(false, true), altre()]), Q = [q, q2];
+ok('audio pronto, pagine pulite', v.pronto && r.pronto && d.pronto && m.pronto && Q.every(x => x.pronto) && ![v, r, d, q, q2, m].some(x => x.errs.length), [v, r, d, q, q2, m].flatMap(x => x.errs).join());
 ok('trattativa col presidente: il suo tema, poi silenzio', v.prima && v.pila === 'presidente' && v.presidente && v.chiuso, JSON.stringify([v.nego, v.pila, v.presidente, v.chiuso]));
 ok('musica spenta: nessun tema', v.muto, '');
 ok('autografi: il tema delle scene di vita, poi silenzio', v.autografi && v.vita && v.vitaFine, JSON.stringify([v.autografi, v.vita, v.vitaFine]));
+for (const [k, n] of [['ufficio', 'ufficio del mister'], ['impegno', 'impegno fuori dal campo'], ['firma', 'firma'], ['visite', 'visite mediche']]) ok(n + ': la sua musica, poi silenzio', m[k].every(Boolean), JSON.stringify(m[k]));
 ok('una cerimonia ha la precedenza', v.cer == null, String(v.cer));
 ok('derby: la vigilia ha la sua musica', d.vigilia, `${d.opp} · ${d.fase}`);
 const att = x => !x.score ? 'x' : x.score.h > x.score.a ? 'vittoria' : x.score.h < x.score.a ? 'sconfitta' : null;
