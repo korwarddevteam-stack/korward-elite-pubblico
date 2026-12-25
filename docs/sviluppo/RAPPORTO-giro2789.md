@@ -35,3 +35,4 @@ Ottavi, quarti, semifinale e finale di Europeo e Mondiale: sala dell'albergo, co
 - **Inquadratura.** Nel terzo momento chi parla era tagliato sul bordo: la camera arretra.
 - **Uscita.** Nessuna scena, trama o materiale resta raggiungibile da `window`; tolta anche la maschera del test da sforzo di livello 3, che teneva viva la sua scena (`stato.bocca`).
 Rosso `__CPM_NO_G2791`, bracci K e KR di `riunione-2789`. Verdi sul build finale: riunione-2789, memoria-2576, staff-2576, test:logic, design-system, check-src.
+- **Dopo il controllo braccia.** Il preparatore che sta dietro al vice indicava col braccio teso davanti al suo viso (3 mm fra mano e corpo): ora indica col gomito piegato, 96 mm (soglia 80, braccio K). Schede dei seduti più basse di 3,3 cm e più strette di 4; plafoniere più vicine al centro, prima ne spuntava solo l'angolo. Rifatti dopo il ritocco: riunione-2789, memoria-2576, staff-2576.
