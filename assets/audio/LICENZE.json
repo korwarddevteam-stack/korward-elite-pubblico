@@ -2463,6 +2463,294 @@
    "sha256_sorgente": "c2770c121de86b0a7729a394efab83003139821c63cd0082d6bb61ea2ca79d33",
    "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva",
    "byte": 108818
+  },
+  "sfx/tifo/tamburo-1.ogg": {
+   "evento": "tifo.tamburo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.889,
+   "canali": 2,
+   "byte": {
+    "ogg": 7332,
+    "mp3": 11540
+   }
+  },
+  "sfx/tifo/tamburo-1.mp3": {
+   "evento": "tifo.tamburo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.889,
+   "canali": 2,
+   "byte": {
+    "ogg": 7332,
+    "mp3": 11540
+   }
+  },
+  "sfx/tifo/tamburo-2.ogg": {
+   "evento": "tifo.tamburo-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.848,
+   "canali": 2,
+   "byte": {
+    "ogg": 6710,
+    "mp3": 10964
+   }
+  },
+  "sfx/tifo/tamburo-2.mp3": {
+   "evento": "tifo.tamburo-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.848,
+   "canali": 2,
+   "byte": {
+    "ogg": 6710,
+    "mp3": 10964
+   }
+  },
+  "sfx/tifo/tamburo-solo.ogg": {
+   "evento": "tifo.tamburo-solo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.85,
+   "canali": 1,
+   "byte": {
+    "ogg": 3765,
+    "mp3": 7316
+   }
+  },
+  "sfx/tifo/tamburo-solo.mp3": {
+   "evento": "tifo.tamburo-solo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.85,
+   "canali": 1,
+   "byte": {
+    "ogg": 3765,
+    "mp3": 7316
+   }
+  },
+  "sfx/tifo/rullo-1.ogg": {
+   "evento": "tifo.rullo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.52,
+   "canali": 1,
+   "byte": {
+    "ogg": 2576,
+    "mp3": 4628
+   }
+  },
+  "sfx/tifo/rullo-1.mp3": {
+   "evento": "tifo.rullo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.52,
+   "canali": 1,
+   "byte": {
+    "ogg": 2576,
+    "mp3": 4628
+   }
+  },
+  "sfx/tifo/mani-1.ogg": {
+   "evento": "tifo.mani-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.523,
+   "canali": 2,
+   "byte": {
+    "ogg": 4208,
+    "mp3": 6932
+   }
+  },
+  "sfx/tifo/mani-1.mp3": {
+   "evento": "tifo.mani-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.523,
+   "canali": 2,
+   "byte": {
+    "ogg": 4208,
+    "mp3": 6932
+   }
+  },
+  "sfx/tifo/mani-2.ogg": {
+   "evento": "tifo.mani-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.489,
+   "canali": 2,
+   "byte": {
+    "ogg": 3915,
+    "mp3": 6644
+   }
+  },
+  "sfx/tifo/mani-2.mp3": {
+   "evento": "tifo.mani-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.489,
+   "canali": 2,
+   "byte": {
+    "ogg": 3915,
+    "mp3": 6644
+   }
+  },
+  "sfx/tifo/mani-poche.ogg": {
+   "evento": "tifo.mani-poche",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.49,
+   "canali": 1,
+   "byte": {
+    "ogg": 2478,
+    "mp3": 4436
+   }
+  },
+  "sfx/tifo/mani-poche.mp3": {
+   "evento": "tifo.mani-poche",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.49,
+   "canali": 1,
+   "byte": {
+    "ogg": 2478,
+    "mp3": 4436
+   }
+  },
+  "sfx/tifo/coro-1.ogg": {
+   "evento": "tifo.coro-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.971,
+   "canali": 2,
+   "byte": {
+    "ogg": 38125,
+    "mp3": 60500
+   }
+  },
+  "sfx/tifo/coro-1.mp3": {
+   "evento": "tifo.coro-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.971,
+   "canali": 2,
+   "byte": {
+    "ogg": 38125,
+    "mp3": 60500
+   }
+  },
+  "sfx/tifo/coro-2.ogg": {
+   "evento": "tifo.coro-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.952,
+   "canali": 2,
+   "byte": {
+    "ogg": 38368,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-2.mp3": {
+   "evento": "tifo.coro-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.952,
+   "canali": 2,
+   "byte": {
+    "ogg": 38368,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-3.ogg": {
+   "evento": "tifo.coro-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.946,
+   "canali": 2,
+   "byte": {
+    "ogg": 38140,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-3.mp3": {
+   "evento": "tifo.coro-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.946,
+   "canali": 2,
+   "byte": {
+    "ogg": 38140,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-ospiti.ogg": {
+   "evento": "tifo.coro-ospiti",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.923,
+   "canali": 2,
+   "byte": {
+    "ogg": 38101,
+    "mp3": 59924
+   }
+  },
+  "sfx/tifo/coro-ospiti.mp3": {
+   "evento": "tifo.coro-ospiti",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.923,
+   "canali": 2,
+   "byte": {
+    "ogg": 38101,
+    "mp3": 59924
+   }
+  },
+  "sfx/tifo/grido-1.ogg": {
+   "evento": "tifo.grido-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 1.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 9376,
+    "mp3": 16436
+   }
+  },
+  "sfx/tifo/grido-1.mp3": {
+   "evento": "tifo.grido-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 1.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 9376,
+    "mp3": 16436
+   }
   }
  }
 }
