@@ -24488,6 +24488,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           if(!A.on&&(_no85||A.ok85)&&A.v33&&Math.hypot(ball.position.x-hero81.position.x,ball.position.z-hero81.position.z)>5){
             const lx=clamp(ballArcTgtX,-46,47),lz=clamp(ballArcTgtZ,-30,30);
             let dx=lx-hero81.position.x,dz=lz-hero81.position.z,dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;dx+=0.3;dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;if(dx<0.7&&!(typeof window!=='undefined'&&window.__CPM_NO_G2744)){dx=0.7;dz=(dz<0?-1:1)*Math.sqrt(1-dx*dx);}
+            /* [giro 2780 PO-3007, rosso __CPM_NO_G2780, guardiano secondo-palo-2780] CROSS OLTRE IL SECONDO PALO: SI GUARDA DA DIETRO CHI COLPISCE, VERSO LA PORTA. MISURATO (partita vera seme 252, secondo saliente, colpo
+               fuori): dalla parte dell'eroe lo sguardo passava davanti ai pali; sul colpo restavano il compagno e i cartelloni, la porta mai. Si cambia nello stesso stacco nero di sempre. */
+            if(Math.abs(lz)>5&&Math.abs(hero81.position.z)>8&&lz*hero81.position.z<0&&lx>34&&!(typeof window!=='undefined'&&window.__CPM_NO_G2780)){const ga=Math.atan2(48.6-lx,-lz)-Math.sign(lz)*0.15;dx=Math.sin(ga);dz=Math.cos(ga);A.p80=1;}
             const back=Math.max(16,(lx-ball.position.x)*dx+(lz-ball.position.z)*dz+9);
             A.on=1;A.lx=lx;A.lz=lz;A.dx=dx;A.dz=dz;A.p=new THREE.Vector3(clamp(lx-dx*back,-52,44),8.5,clamp(lz-dz*back,-38,38));
             /* [giro 1285] al taglio lo sguardo nasce gia' fra pallone (0,6) e punto di caduta (0,4), dove poi resta mentre il pallone vola:
@@ -24523,6 +24526,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             A.o21=0;if(m8&&!_no81&&!A.f74&&A.arr&&_P81.hlMate298==='saved'&&/^(assist_shot|deflect)$/.test(hlPostArcType||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2721)){
               const am=Math.atan2(m8.position.x-A.p.x,m8.position.z-A.p.z),e=Math.atan2(ball.position.x-A.p.x,ball.position.z-A.p.z)-am,d=Math.atan2(Math.sin(e),Math.cos(e)),H=Math.abs(d)/2+0.07;
               if(Math.tan(H)<=Math.tan(35*Math.PI/180)*camera.aspect){A.o21=1;A.h21=H;const r=Math.hypot(x8-A.p.x,z8-A.p.z);x8=A.p.x+Math.sin(am+d/2)*r;z8=A.p.z+Math.cos(am+d/2)*r;}else if(hlPostArcType==='deflect')A.f74=dt;}
+            /* [giro 2780] cross oltre il secondo palo, colpo che non entra: con la stessa apertura restano insieme chi ha colpito e la porta (il pallone finche' e' in campo) */
+            if(m8&&!_no81&&A.p80&&(A.f74||hlPostArcType==='assist_shot')&&_P81.hlOutcomeKind==='chance'&&_P81.hlMate298!=='saved'){
+              const T=!A.f74&&ball.position.x<47?ball.position:{x:48.6,z:0},am=Math.atan2(m8.position.x-A.p.x,m8.position.z-A.p.z),e=Math.atan2(T.x-A.p.x,T.z-A.p.z)-am,d=Math.atan2(Math.sin(e),Math.cos(e)),H=Math.min(Math.abs(d)/2+0.09,Math.atan(Math.tan(35*Math.PI/180)*camera.aspect)),q=Math.sign(d)*Math.min(Math.abs(d)/2,Math.max(0,H-0.07));
+              A.o21=1;A.h21=H;x8=A.p.x+Math.sin(am+q)*14;z8=A.p.z+Math.cos(am+q)*14;}
             A.v21=clamp((A.v21||0)+(A.o21?dt*5:-dt*1.2),0,1);
             A.L.x+=(x8-A.L.x)*k;A.L.y+=(ty+0.7*w8-A.L.y)*k;A.L.z+=(z8-A.L.z)*k;/* [giro 1808] un poco verso la porta, e piu' in alto: a camera bassa meta' schermo era prato */
             if(!_no81){camera.position.copy(A.p);camera.lookAt(A.L);if(A.v21>0){const b=camera.fov,f=clamp(Math.atan(Math.tan(A.h21)/camera.aspect)*360/Math.PI,b,70);A.a21=A.a21?A.a21+(f-A.a21)*(1-Math.exp(-Math.max(dt,0.001)*12)):b;
@@ -24537,7 +24544,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               const rm=crossRcvMesh||passTargetMesh||null,m9=crossRcvMesh||A.m8||rm,b=pr(ball.position.x,ball.position.y,ball.position.z);let r=null,h=null;
               if(rm){const f=pr(rm.position.x,0.05,rm.position.z),t=pr(rm.position.x,1.85,rm.position.z);r=[+((f[0]+t[0])/2).toFixed(3),+((f[1]+t[1])/2).toFixed(3),f[2]];h=+(Math.abs(t[1]-f[1])/2).toFixed(3);}
               let e=null;{const f=pr(hero81.position.x,0.05,hero81.position.z),t=pr(hero81.position.x,1.85,hero81.position.z);if(f[2]<1&&t[2]<1&&Math.abs(f[0])<=1.2&&f[1]>=-1.5&&t[1]<=1.5)e=+(Math.abs(t[1]-f[1])/2).toFixed(3);}
-              W.push({w9:m9?[m9.position.x,m9.position.z,ball.position.x,ball.position.z,A.p.x,A.p.z].map(q=>+q.toFixed(2)):0,m2:_P81.hlMate298,s9:A.o21?3:A.h75?1:A.f74?2:0,r8:m9?[pr(m9.position.x,0.05,m9.position.z),pr(m9.position.x,1.85,m9.position.z)]:null,pa:hlPostArcType||'',d:+dl81.toFixed(1),porta:[pr(48.6,1,-3.66),pr(48.6,1,3.66)],k:A.k,n:A.n,no:_no81?1:0,b,r,h,e});}}catch(_e81){}}}}
+              W.push({p80:A.p80|0,w9:m9?[m9.position.x,m9.position.z,ball.position.x,ball.position.z,A.p.x,A.p.z].map(q=>+q.toFixed(2)):0,m2:_P81.hlMate298,s9:A.o21?3:A.h75?1:A.f74?2:0,r8:m9?[pr(m9.position.x,0.05,m9.position.z),pr(m9.position.x,1.85,m9.position.z)]:null,pa:hlPostArcType||'',d:+dl81.toFixed(1),porta:[pr(48.6,1,-3.66),pr(48.6,1,3.66)],k:A.k,n:A.n,no:_no81?1:0,b,r,h,e});}}catch(_e81){}}}}
         if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1281))window.__CPM_X1281=(_on81&&S81._a1281&&S81._a1281.on&&!_no81)?1:0;/* testimone per le sonde dell'eroe nel quadro (scena3d-96): dopo lo stacco sull'area l'eroe resta fuori per scelta */}
       /* [giro 1807 PO-2034, rosso __CPM_NO_G1807, guardiano compagno-1807] «Migliora le conclusioni dei compagni, a volte sono sbilenche, non chiare» (Antonio, 24/12).
          MISURATO (gi25, 26, 47, 57): dopo il passaggio riuscito la camera restava dietro l'eroe e il compagno riceveva e tirava a 20-25 u, alto 30 px in cima allo schermo.
