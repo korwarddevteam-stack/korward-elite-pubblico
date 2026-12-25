@@ -38,5 +38,16 @@ Voce nuova: PO-2819 parole da fatti veri, senza ripetizioni, con effetti.
 - Memoria (parte F del guardiano): cinque serate aperte e chiuse due volte. A scena chiusa 0 tele e 0 contesti grafici; oggetti 3D 3531 dopo cinque scene e 3531 dopo dieci; memoria 38 MB e 38 MB. A pagina fresca (prima di ogni modello) si parte da 23 MB: la differenza sono i modelli in cache. React trattiene l'ultima scena chiusa di ciascun componente, vuota.
 - Viso (parte G): per tre club stesso ritratto alla firma, a tavola e nello spogliatoio.
 - Costo: 80-95 chiamate nel quadro più largo (95 solo nel club grande in trattoria).
-- Guardiano `presidente-2588`: verde 7/7, rosso cade. Verdi anche: presidente-club-2620, career-critical, test:logic, tripath-chokepoint, mappa-unica, design-system, save-compat, eta-352, mister-2263. Il controllo spalle-146 è stato interrotto dall'unione di main: era verde sul primo pezzo, non rifatto.
-- Non toccato: gomiti del presidente un po' larghi mentre parla (nota di «Correggere le braccia…»).
+- Guardiano `presidente-2588`: verde 7/7, rosso cade. Verdi anche: presidente-club-2620, career-critical, test:logic, tripath-chokepoint, mappa-unica, design-system, save-compat, eta-352, mister-2263. spalle-146 rifatto sul terzo pezzo: verde.
+- Gomiti: vedi terzo pezzo.
+
+## Terzo pezzo (giro 2592): prova in carriera
+Sonda `misura-carriere-2588.mjs`: settimana per settimana con gli handler veri del gioco (partite simulate, non giocate in 3D), due stagioni per carriera, club da 53 a 84.
+- Uscite: da 2 a 5 scene in due stagioni (Natale ogni anno, conforto solo nei momenti neri, grazie solo a obiettivo raggiunto e senza titolo).
+- Insieme ad altro: nessuna scena o finestra aperta sopra o insieme alla scena del presidente. Due volte l'invito nella Home era coperto dalla festa del titolo della stagione prima, che la sonda non aveva chiuso: chiusa quella, l'invito c'è.
+- Due carriere giocate anche con la regia comune delle scene (ramo rk7pxs, giro 2593) unita: stesso esito.
+- Posto, punti, vittorie e serie citati nelle frasi confrontati col ricalcolo da calendario e classifica: uguali.
+- Corretto: tono legato all'obiettivo di agosto (`n_sotto` sotto le attese, `n_sopra` sopra); la coppa di club vinta in stagione nominata nel grazie (`g_coppa`); conforto mai a meno di cinque settimane dal brindisi, né a chi è molto sopra l'obiettivo (usciva a una squadra seconda); «all'11°» invece di «al 11°»; tolta la promessa sul mister che resta; frasi diverse anche a parità di nome del giocatore; sopra la frase solo «Il presidente».
+- Brindisi: presidente e mister col gomito 13-14 cm sotto la spalla e 5 cm fuori (prima circa 5 cm sotto). Tetto nel guardiano, parte B: almeno 12 sotto, al massimo 12 fuori.
+- Non visto uscire da solo in carriera: il grazie con la coppa vinta (provato nel guardiano).
+- Verdi: presidente-2588, mappa-unica, test:logic, design-system, eta-352, presidente-club-2620, save-compat, career-critical, spalle-146. Non girati: gate completo, partita-vera.

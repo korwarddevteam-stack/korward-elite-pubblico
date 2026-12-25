@@ -90,6 +90,16 @@ async function regoleA(page) {
       return f; })); }
   await page.evaluate(o => window.__stato2588(o), { week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }); await sleep(250);
   ris.conf = await page.evaluate(() => { const A = window.__CPM_2588; let P = window.__CPM_CAREER.snapshot(); const o = []; for (let k = 0; k < 4; k++) { P = { ...P, season: 3 + k, week: 13 }; const m = A.momento(P), D = A.dati(P, m); o.push(D.luogo + (D.f2588 ? '+spogliatoio' : '') + (D.brindisi ? '+brindisi' : '')); P = A.applica(P, D, 'fine', null); } return o; });
+  /* [giro 2592] il tono segue quello che il club chiedeva ad agosto; la coppa vinta si nomina; due visite del presidente mai a meno di cinque settimane */
+  const cat = async o => { await page.evaluate(o => window.__stato2588(o), o); await sleep(250); return page.evaluate(() => { const A = window.__CPM_2588, P = { ...window.__CPM_CAREER.snapshot(), pres2588: undefined }, m = A.momento(P); return m ? A.dati(P, m).ids[0].replace(/\d+$/, '') : null; }); };
+  ris.toni = [await cat({ week: 18, es: ['V'], pos: 7, ob: 3 }), await cat({ week: 18, es: ['V'], pos: 5, ob: 3 }), await cat({ week: 18, es: ['V'], pos: 7, ob: 12 }), await cat({ week: 18, es: ['V'], pos: 3, ob: 3 }), await cat({ week: 38, es: ['V'], pos: 4, ob: 6, tutte: true })].join(',');
+  if (await page.evaluate(() => { const A = window.__CPM_2588, P = { ...window.__CPM_CAREER.snapshot(), pres2588: undefined }; return !/^Il (presidente|dirigente)$/.test(A.dati(P, A.momento(P)).chi); })) ris.falli.push('nome del club sopra la frase');
+  if (ris.toni !== 'n_sotto,n_meta,n_sopra,n_alto,g_ob') ris.falli.push('toni: ' + ris.toni);
+  ris.falli.push(...await page.evaluate(() => { const A = window.__CPM_2588, P = { ...window.__CPM_CAREER.snapshot(), pres2588: undefined }, f = [], T = t => ({ ...P, trophies: [t] }), S = P.season, m = q => A.dati(q, A.momento(q)).ids[0];
+    if (!/^g_coppa/.test(m(T({ season: S, club: P.club.n, type: 'cup' })))) f.push('coppa della stagione non nominata'); if (/^g_coppa/.test(m(T({ season: S - 1, club: P.club.n, type: 'cup' })))) f.push('coppa di un anno fa'); if (/^g_coppa/.test(m(T({ season: S, club: P.club.n, type: 'cup', isNational: true })))) f.push('coppa della Nazionale'); return f; }));
+  await page.evaluate(o => window.__stato2588(o), { week: 21, es: ['P', 'P', 'N', 'P'], pos: 12 }); await sleep(250);
+  ris.falli.push(...await page.evaluate(() => { const A = window.__CPM_2588, P = window.__CPM_CAREER.snapshot(), S = P.season, q = w => A.momento({ ...P, week: 23, pres2588: { v: [{ s: S, w, t: 'natale' }], u: [] } }); return [q(19) ? 'conforto quattro settimane dopo il brindisi' : null, q(18) ? null : 'conforto negato dopo cinque settimane', A.momento({ ...P, week: 15, pres2588: undefined }) ? 'conforto a ridosso del brindisi' : null].filter(Boolean); }));
+  await page.evaluate(o => window.__stato2588(o), { week: 12, es: ['P', 'P', 'N', 'P'], pos: 2, ob: 6 }); await sleep(250); if (await page.evaluate(() => window.__CPM_2588.momento({ ...window.__CPM_CAREER.snapshot(), pres2588: undefined }))) ris.falli.push('conforto a una squadra seconda');
   if (JSON.stringify(ris.conf) !== '["club+spogliatoio","trattoria+brindisi","club+spogliatoio","trattoria+brindisi"]') ris.falli.push('conforto: ' + ris.conf);
   return ris;
 }
@@ -98,8 +108,8 @@ async function scena(page, tipo) {
   o.pronta = await page.waitForFunction(g => window[g] && (window[g].pronta || window[g].errore), G, { timeout: 150000 }).then(() => true).catch(() => false);
   o.righe = []; let f = 0;
   while (Date.now() - t0 < 260000) {
-    const c = await page.evaluate(({ g, tipo }) => { const x = window[g] || {}, q = k => document.querySelector(`[data-cpm="${k}"]`); return { b: x.beat, fine: window.__CPM_FINE2588 || null, err: x.errore || null, beats: x.beats, bic: x.bicchieri || x.presi, corpi: x.corpi, scelta: !!q('scelta2588') || !!q('scelta2588-compagni'), t: (q(tipo === 'conforto' ? 'parole2588' : 'frase2588') || {}).textContent || '' }; }, { g: G, tipo });
-    Object.assign(o, { beats: c.beats, corpi: c.corpi, bic: c.bic, err: c.err }); if (c.t && !o.righe.includes(c.t)) o.righe.push(c.t);
+    const c = await page.evaluate(({ g, tipo }) => { const x = window[g] || {}, q = k => document.querySelector(`[data-cpm="${k}"]`); return { b: x.beat, fine: window.__CPM_FINE2588 || null, err: x.errore || null, beats: x.beats, bic: x.bicchieri || x.presi, corpi: x.corpi, gom: x.gomito, scelta: !!q('scelta2588') || !!q('scelta2588-compagni'), t: (q(tipo === 'conforto' ? 'parole2588' : 'frase2588') || {}).textContent || '' }; }, { g: G, tipo });
+    if (c.gom) o.gom = c.gom; Object.assign(o, { beats: c.beats, corpi: c.corpi, bic: c.bic, err: c.err }); if (c.t && !o.righe.includes(c.t)) o.righe.push(c.t);
     if (c.fine) { o.fine = c.fine; break; }
     if (tipo === 'natale' && c.scelta && !o.scelto) { await foto(page, 'natale-scelta'); const ok = await page.evaluate(() => { const b = document.querySelector('[data-cpm="scelta2588-compagni"]'); if (!b) return false; b.click(); return true; }); if (ok) o.scelto = 1; }
     if (FOTO && c.b !== f) { f = c.b; await sleep(700); await foto(page, `${tipo}-b${c.b}`); }
@@ -160,8 +170,8 @@ async function giro(rosso) {
     if (k === 'D' && !FOTO) { await page.waitForFunction(() => window.__CPM_G2588 && window.__CPM_G2588.pronta, null, { timeout: 150000 }).catch(() => {}); await page.getByText('Salta', { exact: false }).first().click({ timeout: 20000 }).catch(() => {}); await page.waitForFunction(() => window.__CPM_FINE2588, null, { timeout: 40000 }).catch(() => {}); o = { fine: await page.evaluate(() => window.__CPM_FINE2588), pronta: true, righe: ['-'] }; await sleep(900); }
     else o = await scena(page, tipo);
     const p1 = await snap(page), r1 = await riq(page);
-    add(b, nome, r.tipo === tipo && r.dentro && o.pronta && !o.err && !!o.fine && p1.mo - p0.mo === mo && (k !== 'B' || (p1.tc - p0.tc === 2 && o.scelto && o.fine.k === 'compagni')) && (k !== 'C' || o.righe.length > 0) && p1.pr && p1.pr.v.length === 1 && p1.pr.v[0].t === tipo && !!p1.di && !r1 && !err.length,
-      `riquadro «${r.t.slice(0, 120)}» dentro ${r.dentro} · scena ${JSON.stringify(o).slice(0, 420)} · morale +${p1.mo - p0.mo} · intesa +${p1.tc - p0.tc} · diario «${p1.di && p1.di.headline}: ${p1.di && p1.di.body}» · riquadro dopo ${!!r1} · errori ${JSON.stringify(err)}`); }
+    add(b, nome, r.tipo === tipo && r.dentro && o.pronta && !o.err && !!o.fine && p1.mo - p0.mo === mo && (k !== 'B' || (Object.values(o.gom || {}).length === 2 && Object.values(o.gom).every(g => g.giu >= 0.12 && g.lato <= 0.12) && p1.tc - p0.tc === 2 && o.scelto && o.fine.k === 'compagni')) && (k !== 'C' || o.righe.length > 0) && p1.pr && p1.pr.v.length === 1 && p1.pr.v[0].t === tipo && !!p1.di && !r1 && !err.length,
+      `riquadro «${r.t.slice(0, 120)}» dentro ${r.dentro} · scena ${JSON.stringify(o).slice(0, 420)} · morale +${p1.mo - p0.mo} · intesa +${p1.tc - p0.tc} · diario «${p1.di && p1.di.headline}: ${p1.di && p1.di.body}» · riquadro dopo ${!!r1} · gomiti ${JSON.stringify(o.gom || null)} · errori ${JSON.stringify(err)}`); }
   if (!rosso && fa('E')) { await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ pres2588: undefined }); window.__stato2588({ week: 18, es: ['V'], pos: 8 }); }); await home(page);
     const p0 = await snap(page), r0 = await riq(page); if (r0) await clicca(page, 'pres2588-no'); await sleep(700); const p1 = await snap(page), r1 = await riq(page);
     add(b, 'E NON ORA', !!r0 && !r1 && p1.mo === p0.mo && p1.tc === p0.tc && p1.pr && p1.pr.v.length === 1 && !err.length, `riquadro ${!!r0} → ${!!r1} · morale +${p1.mo - p0.mo} · ${JSON.stringify(p1.pr)} · errori ${JSON.stringify(err)}`); }
