@@ -281,3 +281,18 @@ Mandato del coordinatore (24/12 22:41): sistemare «Spazza via il pericolo» riu
   - `recupero-1494` verde, sia col verde che col rosso.
   - `conduzione-1498` verde, sia col verde che col rosso.
 - **Visto e non fatto:** il calcio parte circa 1 s dopo la presa, perché prima si chiude il gesto «allungo» della chiusura; a schermo l'eroe controlla e poi spazza. La camera finale (thread regia) resta sull'eroe e non segue il pallone.
+
+## Giro 2143 / PO-2370 — Il difensore che mura il tiro del compagno è davanti a lui quando calcia
+
+Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho guardato cinque partite con la sonda film-1700, semi 228-232, politica «assist», notte, tre highlight per partita.
+
+- **Visto:** due volte, seme 230 h2 e seme 231 h2 «Uno-due con HOWARD» con il tiro del compagno murato. Mentre il compagno controllava nessuno gli stava davanti. Al calcio il difensore del muro (giro 726: il più vicino, quasi sempre alle spalle) entrava in scivolata da fuori quadro, 4-9 u di lato o da dietro, quando il pallone era già partito.
+- **Correzione (src/12, prima del blocco `_post31`):** con un esito «occasione» e il tiro del compagno deciso murato (`hlMate298==="blocked"`), dal passaggio dell'eroe fino al tiro il difensore di movimento più vicino al punto di chiusura (2,2 u davanti al ricevente, verso il centro della porta, 0,5 u dal suo lato) ci va col canale `_carry526`. Al tiro è già lì, e il muro del giro 726 sceglie lui, a un passo. Esito invariato. Il rosso è `__CPM_NO_G2143`, che viene spento anche da `__CPM_NO_G726` e `__CPM_NO_ASSIST298`.
+- **Guardiano** `npm run muro-compagno-2143`: misura, nel fotogramma del calcio, la distanza del difensore più vicino dal punto davanti al tiratore.
+  - Verde: 0,39 e 1,48 u (soglia 2).
+  - Rosso: 8,71 e 5,62 u.
+- **Controlli:** gate verde (00001505); verdi anche tiri-726 (murato mostrato come deciso) e muro-735.
+- **Visto e non mio:**
+  - Il portiere resta a terra con il pallone libero a 2 u (seme 228 h3): thread parate.
+  - I tiri dell'eroe murati e parati (semi 229-230): thread tiri.
+  - La camera resta 3 s sul portiere dopo la parata (seme 231 h1): thread regia.
