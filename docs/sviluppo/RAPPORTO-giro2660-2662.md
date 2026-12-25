@@ -14,3 +14,8 @@ revisione della 7.999.714 (volée gi88, rigore gi58) e ritrovati al banco. Solo 
 Guardiano unico `npm run pallone-libero-2660` (~2 min e mezzo). La scena C mette il difensore dietro al portiere col gancio `__CPM_K62` (solo cpmtest).
 
 Non provato sul telefono. Sul rigore parato in tuffo la regola è la stessa ma non è stata filmata: al banco gi58 dà respinta col corpo o presa.
+
+## Ritocco prima della consegna
+- 2662: col pallone accanto al portiere (banco gi53) il punto «oltre il portiere» superava il pallone e il raccoglitore andava e veniva senza prenderlo (respinta-1686: mai). Ora il giro non parte se il pallone e' accanto al portiere, non supera il pallone e dura al massimo 1,3 s. Misurato: 1,78 · 1,82 · 1,47 s contro 2,87 · 2,93 · 2,67 del braccio rosso.
+- respinta-1686 gira nei due bracci con __CPM_NO_G2660 (giudica la partenza del difensore, non il portiere che raccoglie); rigori-parata-1685 con __CPM_NO_G2327 (braccia piu' morbide: 0,44 contro 0,42); portiere-fluido-2268 ha in piu' la scena gi6 (il difetto D vecchio ora si vede solo li': 8,07).
+- anticipo-1598 e' ballerino: verde 1,32 / 1,65 / 1,53 e rosso 1,64 / 1,36 / 1,01, anche coi giri 2660 e 2662 spenti. Non dipende da questi giri, non riparato.
