@@ -1026,6 +1026,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2945 | 25/12 | giro 2718: barra Vivi la settimana non copre Non ora | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2950 | 25/12 | giro 2723: camera sulla fascia senza retro dei cartelloni | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2965 | 25/12 | giro 2738: capelli a ciocche visti dall alto | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2709 | 25/12 | giro 2482: la partita finita non resta più in memoria (3ª partita 776-816 → 399-426 MB) | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
