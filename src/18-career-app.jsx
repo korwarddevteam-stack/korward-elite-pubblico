@@ -611,6 +611,33 @@ function _id2164(n){try{if(n&&n.props&&n.props.momento!=null)return String(n.pro
    Chi aggiunge un riquadro con una scelta in Home lo passa da _dec2758. Le finestre e il loro ordine non cambiano. Rosso __CPM_NO_G2758. */
 function _g2758(n){try{return !window["__CPM_NO_G"+(n||2758)];}catch(_e){return true;}}
 function Tardi2758({f}){return f();}
+/* [giro 2760 · PO-2987, Antonio 25/12 22:27 «Il vai al prossimo momento deve essere in testa sempre agli eventi, oppure con una freccettina a destra ... per far capire che
+   vai avanti nel tempo, in sovrapposizione»] LA FRECCIA DEL TEMPO: una colonna fissa a destra nella barra in basso, sempre nello stesso punto, accanto a «Gioca» quando la
+   barra c'e' e accanto alle strisce quando non c'e'. Non sta mai SOPRA la pagina: tasti e scelte non si coprono. Accesa dice dove arriva («Sett. 21»), in pausa dice che
+   cosa viene prima («Prima gioca»); il tocco apre la conferma in una finestra, o spiega la pausa e porta dove serve. Il tasto dentro la pagina non c'e' piu'.
+   Nel banco e' spenta salvo __CPM_G2760 (decine di sonde usano il tasto nella pagina). Rosso __CPM_NO_G2760. */
+function _g2760(){try{return !window.__CPM_NO_G2760&&(!_CPM_TEST||!!window.__CPM_G2760);}catch(_e){return false;}}
+const PAUSA2760=[[/rinnovo/,"Prima rinnova","Prima rispondi al club sul rinnovo."],[/squadra$/,"Prima firma","Prima trova una squadra: ti porto dall'agente."],[/avvia/,"Prima avvia","Prima avvia la stagione."],
+  [/Nazionale/,"Prima gioca","Prima gioca la partita della Nazionale."],[/convocato/,"Prima gioca","Sei convocato in prima squadra: prima gioca questa partita."],[/partita chiave/,"Prima gioca","Questa settimana c'è una partita che conta: prima gioca."],
+  [/finestra/,"Prima scegli","Prima rispondi alla finestra aperta."]];
+function pausa2760(m){const x=m&&PAUSA2760.find(q=>q[0].test(m));return m?{corto:x?x[1]:"In pausa",lungo:x?x[2]:(m.charAt(0).toUpperCase()+m.slice(1)+".")}:null;}
+const css2760=()=>`.cpm-blocco2760{position:relative;padding-right:74px;min-height:46px}
+  .cpm-v2nav:has(.cpm-blocco2760) .cpm-nav-tabs{border-top-right-radius:20px!important}
+  .cpm-freccia2760{position:absolute;right:0;bottom:4px;height:calc(100% - 1px);min-height:max-content;width:68px;border-radius:${RAD.lg}px;border:1px solid ${TINTE.oro};background:${TINTE.oro};color:${TINTE.bg};font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 3px;line-height:1.05;text-align:center}
+  .cpm-freccia2760[data-pausa]{background:${TH.surface3};border-color:${TINTE.bordo};border-radius:${RAD.sm}px;color:${TINTE.testo}}/* forma e colori come nel prototipo «Il filo» */
+  .cpm-freccia2760 svg{display:block;flex:none}
+  @keyframes avanti2760{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(4px)}}
+  .cpm-freccia2760:not([data-pausa]) svg{animation:avanti2760 3.2s ease-in-out infinite}
+  @media(max-width:380px){.cpm-freccia2760{right:4px;width:70px}.cpm-blocco2760{padding-right:80px}}
+  @media(prefers-reduced-motion:reduce){.cpm-freccia2760 svg{animation:none!important}}
+  @media${_R1451()}{.cpm-blocco2760{padding-right:0;min-height:0;display:flex;flex-direction:column;gap:8px}.cpm-freccia2760{position:static;width:100%;height:auto;min-height:44px;flex-direction:row;gap:8px}}`;
+function Freccia2760({st,onVai,onPausa}){const p=pausa2760(st.mot),dove=st.w?("Sett. "+st.w):"Fino a fine stagione";
+  return(<button type="button" data-cpm="salta163-tasto" data-g2760={p?"pausa":"vai"} data-pausa={p?"1":undefined} className="cpm-freccia2760 cpm-focus" onClick={p?()=>onPausa(p,st.mot):onVai}
+    aria-label={p?("Vai al prossimo momento, in pausa. "+p.lungo):("Vai al prossimo momento, "+(st.w?"fino alla settimana "+st.w:"fino a fine stagione"))} title="Vai al prossimo momento">
+    {p?<span aria-hidden="true" style={{display:"flex",gap:3,height:12,alignItems:"center"}}><i style={{width:3,height:11,borderRadius:RAD.xs,background:"currentColor"}}/><i style={{width:3,height:11,borderRadius:RAD.xs,background:"currentColor"}}/></span>
+    :<svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3l8 7-8 7M16 3l8 7-8 7"/></svg>}
+    <span data-cpm="freccia2760-testo" className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,lineHeight:1.05,maxWidth:"100%"}}>{p?p.corto:(st.w?dove:"Fine st.")}</span>
+  </button>);}
 function testo2758(n){const o=[];const w=(x)=>{if(x==null||x===false||x===true)return;if(typeof x==="string"||typeof x==="number"){o.push(String(x));return;}if(Array.isArray(x)){x.forEach(w);return;}if(x.type===Btn||x.type==="button")return;if(x.props){const bl=x.type!=="strong"&&x.type!=="b";if(bl)o.push(" ");w(x.props.children);if(bl)o.push(" ");}};w(n);return o.join("").replace(/\s+/g," ").trim();}
 function grassetto2758(n){let t="";const w=(x)=>{if(t||!x)return;if(Array.isArray(x)){x.forEach(w);return;}if(!x.props||x.type===Btn||x.type==="button")return;if(x.type==="div"&&x.props.style&&+x.props.style.fontWeight>=700&&x.props.style.color===TH.text){t=testo2758(x);return;}w(x.props.children);};w(n);return t;}/* il titoletto dentro il riquadro: e' la riga di contesto piu' chiara */
 function tasti2758(n){let k=0;const w=(x)=>{if(!x)return;if(Array.isArray(x)){x.forEach(w);return;}if(x.type===Btn||x.type==="button"){k++;return;}if(x.props)w(x.props.children);};w(n);return k;}
@@ -3105,7 +3132,7 @@ const getThisWeekMatchday=()=>{
   const _infNaz=()=>!!player.injured&&!(typeof window!=='undefined'&&window.__CPM_NO_GINFNAZ);
   /* [giro 2544 · PO-2771] la card «Vai al prossimo momento» sta SOTTO la prossima partita quando e' ferma; mentre corre o racconta com'e'
      andata sta sopra: li' e' lei la cosa da guardare. La conferma si apre dove hai toccato. */
-  let _corsa2544=null;const _sotto2544=()=>_g2544()&&!(salta163&&salta163.fase==="corsa")&&!saltaFine163&&!!getThisWeekMatchday();
+  let _avanti2760=null,_foglio2760=null;/* [giro 2760] stato della freccia e conferma, raccolti disegnando la card e messi nella barra in basso */let _corsa2544=null;const _sotto2544=()=>_g2544()&&!(salta163&&salta163.fase==="corsa")&&!saltaFine163&&!!getThisWeekMatchday();
   const _saltaMotivo163=()=>{/* perche' il tasto non si puo' usare adesso (null = si puo') */
     if((player.proStatus||"u18")!=="u18"&&!_pro165(player))return "solo in Primavera";
     if(_pro165(player)&&player.contractExpired&&statoPausa913(player)!=="ferma")return "prima trova una squadra";/* [giro 913] nell'anno fermo la stagione scorre */
@@ -6047,7 +6074,7 @@ const getThisWeekMatchday=()=>{
           const cs=getContinuaState();if(!cs||cs.disabled||!cs.label)return null;
           if(player.weekLived&&tab==="calendar"&&getThisWeekMatchday())return null;
           if((tab==="nazionale"||tab==="coppe")&&player.weekLived&&prossimaNazionale131())return null;
-          return <PassoDopo2652 testo={cs.label} dove="Home" onGo={()=>goTab("dashboard")}/>;}catch(_e){return null;}};
+          return <PassoDopo2652 testo={cs.label} dove="Home" onGo={()=>{goTab("dashboard");/* [giro 2760] con «Da decidere» lungo il tasto era sotto la piega: la riga porta proprio li' */if(!(typeof window!=='undefined'&&window.__CPM_NO_G2760))setTimeout(()=>{try{const e=document.querySelector('.cpm-scroll [data-cpm="avanza23"]');if(e){const r=e.getBoundingClientRect(),n=document.querySelector(".cpm-nav-bar"),f=n?n.getBoundingClientRect().top:innerHeight;if(r.top<0||r.bottom>f)e.scrollIntoView({block:"center"});}}catch(_e){}},350);}}/>;}catch(_e){return null;}};
   /* [giro 2545 · PO-2772] i passi della settimana per la guida della Home: stessi dati di getContinuaState, nessuna regola nuova. */
   const _passi2545=(cs)=>{try{
     const w=player.week||1;if(!_g2544(2545)||w>38)return null;
@@ -11365,7 +11392,10 @@ const getThisWeekMatchday=()=>{
       {/* [giro 163 · PO-356 F + idea 3] CORSA ALLA PRIMA SQUADRA: la barra dell'Indice Primavera (5 tacche, mai il numero; rosso
           __CPM_NO_IP153 = barra assente) e il tasto «Vai al prossimo momento importante» (rosso __CPM_NO_SALTA153 = tasto assente).
           Solo in Primavera. Il tasto prima chiede (pannello), poi corre sui percorsi veri, poi dice dove si e' fermato e perche'. */}
-      {(()=>{_corsa2544=null;const _nodo=tab==="dashboard"&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
+      {(()=>{_corsa2544=null;_avanti2760=null;_foglio2760=null;
+        /* [giro 2760] la freccia c'e' in ogni scheda: il tempo va avanti da dovunque sei; la conferma e il racconto della corsa stanno in Home */
+        if(_g2760()&&_saltaOn163()&&!_nuovo2254(player)&&((player.proStatus||"u18")==="u18"||_pro165(player))&&!(salta163&&salta163.fase==="corsa")&&(player.week||1)<=38){const m=_saltaMotivo163(),pv=m?null:_saltaPrev163(player);_avanti2760={mot:m,w:pv&&pv.chiave?pv.chiave.w:0};}
+        const _nodo=tab==="dashboard"&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
         /* [giro 165] da professionista la card porta solo il tasto «Vai al prossimo momento» (niente Indice Primavera) */
         const _isPro=(player.proStatus||"u18")!=="u18";
         const _noIP=_isPro||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=!_saltaOn163()||_nuovo2254(player);
@@ -11384,10 +11414,12 @@ const getThisWeekMatchday=()=>{
            quando il salto e' fermo per un motivo: torna la card col motivo e il collegamento alla partita. Rosso __CPM_NO_G1541. */
         const _no1541=typeof window!=="undefined"&&!!window.__CPM_NO_G1541;
         const _prev=(salta163&&salta163.fase==="conferma"&&(_no1541||(!_mot&&(salta163.w1541==null||(salta163.w1541===player.week&&salta163.s1541===player.season)))))?_saltaPrev163(player):null;
+        const _fr2760=_g2760()&&!_noSa;
+        if(_fr2760&&_noIP&&!_corsa&&!saltaFine163&&!_prev)return null;/* [giro 2760] da professionista la card serviva solo al tasto */
         const _lab=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:TH.muted}}>{t}</div>;
         const _MOT={"partita chiave":"⚽ Partita chiave","mercato":"📩 Mercato","chiamata":"🏳️ Chiamata","momento importante":"⭐ Momento importante","intervista":"🎙️ Intervista","infortunio":"🩹 Infortunio","fine stagione":"🏁 Fine stagione","scelta da fare":"⚡ Scelta da fare","hai cambiato schermata":"⏸️ Interrotto","nessun progresso":"⏸️ Fermo","apertura di stagione":"🏁 Apertura di stagione","fuori dalla Primavera":"🌱 Fuori dalla Primavera","errore":"⏸️ Fermo","spento":"⏸️ Fermo","fermato da te":"⏸️ Fermato da te","rinnovo":"📋 Rinnovo","cambio di stato":"⏸️ Fermo"};
         const fn=saltaFine163;
-        return(
+        const _card=(
         <Card data-cpm="corsa163" data-g165={_isPro?"pro":"primavera"} {...((_g335()&&_noIP)?{bg:"transparent",border:"transparent",shadow:false}:{})} style={(_g335()&&_noIP)?{marginBottom:_sb(9),padding:0,borderRadius:RAD.md,boxShadow:"none"}:{marginBottom:_sb(9),padding:16,borderRadius:RAD.md,boxShadow:TH.el2}}>{/* [giro 335 · PO-623] da professionista la cornice intorno al solo tasto secondario sparisce: il tasto non sembra un secondo blocco */}
           {!_noIP&&(<div data-cpm="ip163" data-ip163={ip&&ip.pronto?ip.tacca:"-"} style={{marginBottom:_noSa?0:SP.md}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm,marginBottom:SP.xs}}>
@@ -11401,7 +11433,7 @@ const getThisWeekMatchday=()=>{
           {(typeof window==='undefined'||!window.__CPM_NO_G916)&&(<div data-cpm="corsa916" className="cpm-num" style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:SP.xs}}>{/* [giro 916 · PO-1117] i numeri della Corsa vengono da p.ps153 (giro 912); rosso __CPM_NO_G916 = riga assente */}{(()=>{const _x=ps153Di912(player);return "Convocazioni "+_x.chiamate+" · Presenze "+_x.presenze+" · Gol "+_x.gol;})()}</div>)}
           </div>)}
           {!_noSa&&(<div data-cpm="salta163" data-salta163={_corsa?"corsa":(salta163&&salta163.fase)||"fermo"}>
-            {!_corsa&&!_prev&&(<>
+            {!_corsa&&!_prev&&!_fr2760&&(<>
               {(typeof window!=='undefined'&&window.__CPM_NO_G194C)?<Btn data-cpm="salta163-tasto" data-g173={_rinnAperto173(player)?"rinnovo":undefined} v="secondary" fw size="lg" disabled={!!_mot&&!_rinnAperto173(player)} aria-disabled={_mot?"true":undefined} style={_rinnAperto173(player)?{opacity:0.55}:undefined} onClick={_rinnAperto173(player)?openNegoModal/* [giro 173 punto 6] spento col motivo, ma il tocco apre la trattativa del rinnovo */:_mot?undefined:()=>{setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}>{_isPro?"⏩ Vai al prossimo momento":"⏩ Vai al prossimo momento importante"}</Btn>
               :(()=>{/* [giro 194 · PO-411, decisione PO] IL TASTO PIENO NEL COLORE DEL CLUB, come il riquadro «Prossima»: testo in grassetto e
                   sotto, in piccolo, dove si fermera' (la stessa proiezione del pannello di conferma). L'inchiostro e' quello del kit
@@ -11442,13 +11474,13 @@ const getThisWeekMatchday=()=>{
                 ?<button data-cpm="salta163-motivo" data-g1531="vai" onClick={()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_e){}}} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.xs,background:"transparent",border:"none",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,color:_sotto2544()?TINTE.sec:TH.brandText,textAlign:"center",cursor:"pointer",textDecoration:"underline",textUnderlineOffset:3}}>{_sotto2544()?("Salto in pausa: "+(/convocato/.test(_mot)?"prima gioca con la prima squadra":/partita chiave/.test(_mot)?"prima gioca questa partita":_mot)+" ↑"):(_mot+" ↓")}</button>
                 :<div data-cpm="salta163-motivo" style={{fontSize:FS.small,color:TH.muted,textAlign:"center",marginTop:SP.xs}}>{_g2544(2547)?("«Vai al prossimo momento» in pausa: "+_mot):_mot}</div>)}
             </>)}
-            {_prev&&(<div data-cpm="salta163-conferma" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+            {_prev&&(x=>{if(!_fr2760)return x;_foglio2760=x;return null;})(<div data-cpm="salta163-conferma" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
               {_isPro?<div style={{fontSize:FS.body,color:TH.text,lineHeight:1.5}}>Simulo le partite senza posta in gioco. <b>Mi fermo</b> sulla prossima partita che conta (derby, ex club, scontri diretti, traguardi, rientro, contratto, finali e coppe), su ogni scelta, offerta, rinnovo e momento della tua storia.</div>
               :<div style={{fontSize:FS.body,color:TH.text,lineHeight:1.5}}>Simulo le partite di routine e scelgo da solo negli impulsi della settimana. <b>Mi fermo</b> su partite chiave, chiamate, mercato e fine stagione.</div>}
               <div data-cpm="salta163-prossima" className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_prev.chiave?("Con la classifica di oggi: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+", poi "+_prev.chiave.perche+" contro "+_prev.chiave.opp+" (sett. "+_prev.chiave.w+")."):("Con la classifica di oggi nessuna partita chiave da qui alla fine: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+".")}</div>
               {/* [giro 1543 · PO-1770] col testo al 200% la spiegazione spingeva «Simula fino alla sett. N» sotto la striscia in basso: i tasti
                  della conferma restano attaccati al fondo visibile mentre la spiegazione scorre. Rosso __CPM_NO_G1543. */}
-              {_g1013()?(<div data-g1013="tasti" data-cpm="salta163-piede1543" style={{display:"flex",flexDirection:"column",gap:SP.xs,...((typeof window!=="undefined"&&window.__CPM_NO_G1543)?{}:{position:"sticky",bottom:0,zIndex:3,padding:"10px 0 8px",background:`linear-gradient(to top, ${TH.bg} 78%, transparent)`})}}>
+              {_g1013()?(<div data-g1013="tasti" data-cpm="salta163-piede1543" style={{display:"flex",flexDirection:"column",gap:SP.xs,...((typeof window!=="undefined"&&window.__CPM_NO_G1543)?{}:{position:"sticky",bottom:0,zIndex:3,padding:"10px 0 8px",background:_fr2760?TH.surface:`linear-gradient(to top, ${TH.bg} 78%, transparent)`})}}>
                 <Btn data-cpm="salta163-vai" v="primary" fw size="lg" disabled={!!_mot} onClick={_mot?undefined:_saltaAvvia163}>{_prev.chiave?("⏩ Simula fino alla sett. "+_prev.chiave.w):"⏩ Simula fino a fine stagione"}</Btn>
                 <Btn data-cpm="salta163-annulla" v="ghost" fw onClick={()=>setSalta163(null)}>Annulla</Btn>
               </div>):(<div style={{display:"flex",gap:SP.sm}}>
@@ -11520,7 +11552,7 @@ const getThisWeekMatchday=()=>{
               {(typeof window!=='undefined'&&window.__CPM_NO_G194B)&&<div style={{display:"flex",justifyContent:"flex-end",marginTop:SP.xs}}><Btn v="ghost" onClick={()=>setSaltaFine163(null)}>Ok</Btn></div>}{/* [giro 194 · PO-410] niente «Ok»: il riepilogo sparisce alla prossima azione. Rosso __CPM_NO_G194B */}
             </div>)}
           </div>)}
-        </Card>);})();
+        </Card>);return (_fr2760&&_noIP&&!_corsa&&!fn)?null:_card;})();
         if(_sotto2544()){_corsa2544=_nodo||null;return null;}return _nodo;})()}
       {tab==="dashboard"&&(()=>{
         let md=null;try{md=getThisWeekMatchday();}catch(_e){md=null;}
@@ -16977,11 +17009,17 @@ const getThisWeekMatchday=()=>{
       {/* 5.50.8: DONAZIONE su TUTTI i tab — striscia persistente sopra la barra di navigazione (link esterno, nessuna ricompensa in-app) */}
       {/* [giro 1232 · PO-1459] col carattere di SISTEMA al 130% (non la scelta «testo grande» del gioco) a 360 px «☕ Sostieni il prog…»: le due voci vanno a capo sempre; a 100% entrano su una riga e nulla cambia. Rosso __CPM_NO_G1232 */}
       {/* [7.999.49 parte A] le due strisce (sostegno + idee) coprivano ~75 px sopra la navigazione: ora una riga sola, due voci affiancate. Rosso __CPM_NO_STRISCE49 */}
+      {/* [giro 2760] il blocco tiene insieme «Gioca», le strisce e la freccia del tempo, che e' alta quanto quello che c'e' */}
+      <div className={_avanti2760?"cpm-blocco2760":undefined} data-cpm="blocco2760">
       {tab==="dashboard"&&!(_g2120()&&salta163&&salta163.fase==="corsa")/* [giro 2120] durante la corsa il tasto «Gioca» non si tocca: la corsa ha il suo «Ferma» */&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
       {!hideStrips&&!(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&(<div className="cpm-nav-strisce" style={{display:"flex",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2}}>
         {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":(_g2234()?"3px 6px":"6px 6px")):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:(_g2234()?30:40)/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
         <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":(_g2234()?"3px 6px":"6px 6px")):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:(_g2234()?30:40)/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>
       </div>)}
+      {_avanti2760&&<style>{css2760()}</style>}
+      {_avanti2760&&<Freccia2760 st={_avanti2760} onVai={()=>{if(tab!=="dashboard")goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}
+        onPausa={(p,m)=>{if(_rinnAperto173(player)){openNegoModal();return;}notify("⏸ "+p.lungo,TH.warning);if(/squadra$/.test(m)&&!/convocato/.test(m)){_vaiAgente198();return;}const altrove=tab!=="dashboard";if(altrove)goTab("dashboard");setTimeout(()=>{try{const el=document.querySelector('[data-cpm="prossima-v2"]');if(el&&/avvia|chiave|convocato|Nazionale/.test(m))el.scrollIntoView({behavior:"smooth",block:"center"});}catch(_e){}},altrove?500:0);}}/>}
+      </div>
       {!hideStrips&&(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" style={{width:"100%",padding:"4px 10px"/* [21/09 · PO «riduci in altezza il sostieni»] la striscia della donazione è un invito, non un comando: cede quota alla barra di navigazione, che invece si tocca */,border:"none",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,fontWeight:800,letterSpacing:.2,display:"flex",alignItems:"center",justifyContent:"center",gap:5}}>☕ Sostieni lo sviluppo di <Wordmark size={13} color={TH.brandText} inRiga/></button>}
       {/* #6: IDEE & FEEDBACK — apre il client mail verso l'indirizzo del proprietario (offuscato, non in chiaro) */}
       {!hideStrips&&(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&<button onClick={openFeedback} title="Invia idee e feedback allo sviluppatore" style={{width:"100%",padding:"4px 10px",border:"none",borderTop:"1px solid "+TH.cardBorder,background:TH.card,color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:700,letterSpacing:.2,display:"flex",alignItems:"center",justifyContent:"center",gap:5}}>💡 Idee & Feedback — scrivici la tua</button>}
@@ -17001,6 +17039,7 @@ const getThisWeekMatchday=()=>{
             il vecchio bottone lingua 🌐 è sostituito da ⚙️ Opzioni, sempre presente nella barra di navigazione. */}
       </div>
       </div>{/* end bottom nav wrapper */}
+      {_foglio2760&&(_nd=><Modal foglio pannelloCpm="foglio2760" title="Avanti nel tempo" onClose={()=>setSalta163(null)}>{_nd>0&&<div data-cpm="scelte2760" style={{fontSize:FS.body,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.4,marginBottom:SP.sm}}>{"⚡ Hai "+(_nd===1?"1 scelta":_nd+" scelte")+" da fare in «Da decidere»."}</div>}{_foglio2760}</Modal>)(_sc199N.length+_coda2758.length)}
     </div>
   );
 }

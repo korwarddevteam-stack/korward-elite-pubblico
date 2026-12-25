@@ -1024,6 +1024,7 @@
     "patto-880": "CPM_PROVA_ROSSO=1 node patto-880.mjs",
     "acquisti-759": "CPM_PROVA_ROSSO=1 node acquisti-759.mjs",
     "seguaci-853": "CPM_PROVA_ROSSO=1 node seguaci-853.mjs",
+    "freccia-2760": "node freccia-2760.mjs && CPM_ROSSO=1 CPM_CASO=libera,chiave node freccia-2760.mjs; test $? -eq 1",
     "decidere-2758": "node decidere-2758.mjs && CPM_ROSSO=1 node decidere-2758.mjs; test $? -eq 1",
     "post-home-1310": "CPM_PROVA_ROSSO=1 node post-home-1310.mjs",
     "seguaci-859": "CPM_PROVA_ROSSO=1 node seguaci-859.mjs",
