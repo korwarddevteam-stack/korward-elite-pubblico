@@ -2026,6 +2026,7 @@
     "selfie-2218": "node selfie-2218.mjs",
     "mani-secchio-2219": "node mani-secchio-2219.mjs",
     "palleggio-mani-2220": "node palleggio-mani-2220.mjs",
+    "ritiro-corpi-2221": "node ritiro-corpi-2221.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
