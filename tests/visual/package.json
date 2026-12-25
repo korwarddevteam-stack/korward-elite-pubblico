@@ -1118,6 +1118,8 @@
     "premiazione-1186": "node premiazione-1186.mjs",
     "coppe-1750": "node coppe-1750.mjs",
     "sala-1751": "node sala-1751.mjs",
+    "carriera-2413": "node carriera-2413.mjs",
+    "spogliatoio-2415": "node spogliatoio-2415.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
     "infermeria-1753": "node infermeria-1753.mjs",
     "firma-1754": "node firma-1754.mjs",
