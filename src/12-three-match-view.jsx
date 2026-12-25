@@ -12730,6 +12730,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                qui puo' arrivare a 40u fra avanzamento, apertura laterale e compagno cercato. Un rinvio vero viaggia sui 25 m/s: la
                durata non scende sotto distanza / 26 u/s (tetto 1,6 s) e l'arco si alza coi lanci lunghi. Presa del portiere e gol
                subito hanno tempi propri e restano fuori. */
+            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LONT2541&&hero){ball.position.x=hero.position.x-12;ball.position.z=hero.position.z-9;}/* [giro 2541, solo banco] pallone a 15 u dall'eroe al momento del recupero */
             if(!_dt.gkClaim&&!_dt.toOwnGoal&&!(typeof window!=='undefined'&&window.__CPM_NO_RINVIO252)){const _dd252=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z),_need252=_dd252/26;
               if(_need252>ballArcDur){ballArcDur=Math.min(_need252,1.6);ballArcH=Math.max(ballArcH,Math.min(_dd252*0.07,3.6));}}
             /* [giro 50 PO-271] il testimone si scrive in ENTRAMBI i bracci (prima solo a correzione accesa: il rosso non aveva la sua misura) */
@@ -12768,6 +12769,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   ballArcTgtX=Math.max(G2X(3),_hx-2.5);ballArcTgtZ=clamp(_hz+_sd*3.0,-30,30);/* ATTORNO all'eroe: 2,5 u oltre di lui e 3 u di lato (dal lato del portatore), ~3,9 u dall'eroe. Misurato dal guardiano: col tocco a -1,8 / -4 u dal portatore il pallone atterrava a ~2 u dall'eroe fermo, e a fine esito era «suo» (k32-s2, k21-s1, k25-s2) */ballArcH=Math.min(ballArcH,0.35);ballArcDur=Math.min(Math.max(ballArcDur,0.34),0.45);}
                 if(!_w31){let _bd=1e9;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||!pp.mesh||src.gk||src.team!=='away')return;const d=Math.hypot(pp.mesh.position.x-ballArcTgtX,pp.mesh.position.z-ballArcTgtZ);if(d<_bd){_bd=d;_w31=pp.mesh;}});}}
               {const _v=_ok31?(_w31===hero?_via31(hero):{x:1,z:0}):{x:-1,z:0};sr.current._post31=_w31?{k:P.hlSitKey,ok:_ok31,win:_w31,dir:_ok31?1:-1,vx:_v.x,vz:_v.z,sd291:_v.sd||0,kind:_dt.kind||null,t:0}:null;}}
+            /* [giro 2541 PO-2768, rosso __CPM_NO_G2541] IL PALLONE RECUPERATO DA LONTANO NON SCATTA. Il ripiego del giro 31 («il pallone resta all'eroe, un tocco avanti»,
+               e il gemello del portatore) rimetteva la durata a 0,4-0,45 s DOPO il tetto di velocita' del giro 22: col pallone ancora lontano dall'eroe viaggiava a 54 u/s
+               (misurato: gi31 «Intercetta!», fine-arco-711). Stesso tetto di un rinvio, 26 u/s, sulla strada vera. */
+            if(!_dt.gkClaim&&!_dt.toOwnGoal){const _d41=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G2541)&&_d41/26>ballArcDur)ballArcDur=Math.min(_d41/26,1.6);
+              if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2541=window.__CPM_G2541||[]);if(L.length<100)L.push({k:P.hlSitKey,d:+_d41.toFixed(1),dur:+ballArcDur.toFixed(2),ok:P.hlSuccess?1:0});}}
             if(typeof window!=='undefined'&&window.__CPM_REC1286&&P.hlSuccess===true){try{(window.__CPM_G1286=window.__CPM_G1286||[]).length<100&&window.__CPM_G1286.push({k:P.hlSitKey,kind:_dt.kind||null,px:+_px.toFixed(1),tx:+(ballArcTgtX+50).toFixed(1),bx:+(ball.position.x+50).toFixed(1),hx:hero?+(hero.position.x+50).toFixed(1):null,no:window.__CPM_NO_G1286?1:0});}catch(_e){}}/* [giro 1286] testimone, in entrambi i bracci */
             if(!(P.hlDefTraj&&P.hlDefTraj.inbound)&&!_dt.toOwnGoal)ballArcT=-0.35;}
           ballArcIsBG=ballArcActive; // 3DV-11: usa TGT esplicito anche per archi HL (come BG arc)

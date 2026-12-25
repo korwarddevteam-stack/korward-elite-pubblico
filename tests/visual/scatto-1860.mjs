@@ -14,7 +14,7 @@ const srv = await startServer(), port = srv.address().port;
 async function scena(c, rosso) {
   const [gi, az] = c.split(':').map(Number), gol = c.endsWith('goal'), b = await launchBrowser(), o = { c };
   try {
-    const { page } = await apriPartita780(b, port, { name: 'Porta1765' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 0.4 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_REC241 = 1; if (r) window.__CPM_NO_G1860 = 1; window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; }, rosso); } });
+    const { page } = await apriPartita780(b, port, { name: 'Porta1765' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 0.4 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_REC241 = 1; if (r) window.__CPM_NO_G1860 = window.__CPM_NO_G2370 = 1;/* dal giro 2370 il salto nato dal pallone preso dal pubblico e' tolto a monte: il rosso spegne entrambi */ window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; }, rosso); } });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 });
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi);
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(500);
