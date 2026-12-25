@@ -2692,7 +2692,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         weather,week:player.week||1,season:player.season||1,
         standPos:_standPos,standN:_standN,formStreak:_formStreak,raceBoost:_raceBoost,oppPrestige:_oppPres,midweek:_midweek,badHour:_badHour,fanbaseBonus:_evoHome89?_evoHome89.fanbase:0,
         capacity:_stCfg89?_stCfg89.capacity:null});// [5.87.0 STADI S1]
-      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:_stCfg89}:_cc89;
+      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:{..._stCfg89,club2526:(hClub&&hClub.id)||null}}:_cc89;
     }catch(e){return {tier:"league",fill:0.7,awayFill:0.35,intensity:0.55,capacity:20000,attendance:14000,seed:1};}
   });
   /* [giro 368 PO-417 «stadi con un nome solo»] la scheda della giornata (stadium: pick(STADIUMS) CASUALE per Primavera e provino,
@@ -11654,7 +11654,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(_isDefHL76){try{const _sit55=situationsRef.current[hlIdxRef.current];
       const _inb55=(_sit55&&(_sit55.ballState==="aerial"||(_sit55.tactic&&_sit55.tactic.bs==="aerial")))?"aerial":((_sit55&&_sit55.maxMoves===0)?"shot":null);
       if(_inb55&&_defTraj)_defTraj.inbound=_inb55;}catch(_e){}}
-    const _seedOvl=Math.abs(hashStr((action.label||"")+key+hlIdx+score.home+score.away));
+    const _seedOvl=(typeof window!=="undefined"&&_CPM_TEST&&window.__CPM_SEME_TX!=null)?(window.__CPM_SEME_TX|0):Math.abs(hashStr((action.label||"")+key+hlIdx+score.home+score.away));/* [giro 2407] __CPM_SEME_TX: solo banco, sceglie la frase dell'esito */
     const _cond70=!(typeof window!=='undefined'&&window.__CPM_NO_COND70)&&!_isDefHL76&&/conduc/i.test(String(action.label||""))&&(key==="recovery"||!ok)&&((typeof window!=="undefined"&&window.__CPM_NO_COND242)||ok||!/\btir[aoi]|conclu/i.test(String(action.label||"")));/* [giro 19 PO-242] la conduzione che finisce in TIRO, se fallisce, si racconta da tiro: la riga segue l'esito del motore come il riquadro (05, 7.999.160). Rosso __CPM_NO_COND242 *//* [7.999.70 collaudo Codex 003] conduzione raccontata come conduzione: niente «recupero» sul successo, niente «conclusione murata» sul fallimento (rosso __CPM_NO_COND70) */
     const _COND70=ok?["🌀 Salta l'uomo e conduce palla al piede!","⚡ Supera il diretto avversario e porta avanti il pallone!","🎯 Dribbling riuscito: si riparte in avanti!"]:["😖 Il difensore lo chiude: palla persa.","❌ Prova la conduzione ma viene fermato.","😬 Il dribbling non riesce: palla agli avversari."];
     const _nkTx=_cond70?null:(key==="miss"||(!ok&&!_isDefHL76&&(key==="intercept"||key==="through"||key==="miss_easy")))?_missKindNorm(_outKind):null;// [6.76.0 LMV-S1] cronaca coerente con l'esito del motore anche sui fail non-"miss" (HL difensivi esclusi: lì parla _defTraj)
