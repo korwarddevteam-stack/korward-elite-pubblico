@@ -8505,7 +8505,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       <section data-cpm="finestagione-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"6px 2px 0",marginBottom:_sb(SP.sm),marginTop:4}}>
         <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase",color:TH.goldText}}>Stagione {season} · bilancio</span>
         <h1 style={{margin:0,...fsTV(FS.display,FW.bold),textTransform:"uppercase",letterSpacing:"0.02em",color:TH.text,overflowWrap:"anywhere"}}>{playerPos+1}° in {club?.lg||"Pro"}</h1>
-        <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name} · <span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span> · {playerPos+1}/{numTeams}</span>
+        <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name}{" · "}{(!via2549(2555)||isChampion||!_isEuroZone132)&&/* [giro 2555 · PO-2782] in zona Europa lo dice gia' «IN EUROPA!» qui sotto; il posto e' nel titolo */<><span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span>{" · "}</>}{via2549(2555)?"fra "+numTeams+" squadre":(playerPos+1)+"/"+numTeams}</span>
         <div style={{fontSize:FS.body,fontWeight:FW.bold,fontStyle:"italic",color:TH.text,marginTop:4}}>{headline}</div>
         {isChampion&&<div style={{marginTop:8,fontSize:FS.body,fontWeight:800,color:TH.goldText,letterSpacing:0.5}}>🎊 Campioni! La lega è vostra! 🎊</div>}
         {/* [7.8.3 collaudo PO «la qualificazione in Europa va festeggiata, soprattutto per una piccola come la Salernitana!»] festeggiamento dedicato per la qualificazione europea (e la promozione), con enfasi per le piazze piccole (prestigio basso) */}
@@ -8561,7 +8561,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       {(()=>{
         const _sn=player.season||1;
         const _prio={cup_trophy:0,first_national:1,first_national_goal:1,story:1,milestone:2,pledge:3};/* [7.14.0] i capitoli della storia entrano nel film */
-        const _mo=(player.diary||[]).filter(d=>d&&d.season===_sn).sort((a,b)=>((_prio[a.type]!=null?_prio[a.type]:4)-(_prio[b.type]!=null?_prio[b.type]:4))).slice(0,6).sort((a,b)=>(a.week||0)-(b.week||0));
+        const _mo=(player.diary||[]).filter(d=>d&&d.season===_sn&&!(via2549(2555)&&/^Infortunio in squadra|torna disponibile$/.test(String(d.headline||"")))/* [giro 2555] il film e' tuo: gli stiramenti dei compagni restano nel diario */).sort((a,b)=>((_prio[a.type]!=null?_prio[a.type]:4)-(_prio[b.type]!=null?_prio[b.type]:4))).slice(0,6).sort((a,b)=>(a.week||0)-(b.week||0));
         const _best=(player.matchHistory||[]).filter(m=>m&&m.rating).sort((a,b)=>(b.rating||0)-(a.rating||0))[0];
         if(_mo.length===0&&!_best)return null;
         return(
@@ -8573,7 +8573,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
               <div style={{fontSize:FS.caption,fontWeight:800,color:d.color||TH.text}}>{d.headline}</div>
               {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(d.body).slice(0,90)}</div>}
             </div>
-            <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>W{d.week||"–"}</span>
+            <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>{via2549(2555)?"sett. ":"W"}{d.week||"–"}</span>
           </div>))}
         </Card></Fisarmonica>);})()}
 
@@ -8628,11 +8628,11 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
             <div style={{fontSize:FS.caption,color:TH.muted}}>{phase.desc}</div>
           </div>
         </div>
-        <div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,fontStyle:"italic",borderTop:"1px solid "+phase.border,paddingTop:8,marginTop:2}}><div className="cpm-leggi289">"{narrative}"</div></div>
+        {!via2549(2555)&&<div style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,fontStyle:"italic",borderTop:"1px solid "+phase.border,paddingTop:8,marginTop:2}}><div className="cpm-leggi289">"{narrative}"</div></div>}{/* [giro 2555] stessa frase del primo riquadro */}
       </Card>
 
       {/* Momento della stagione */}
-      {bestMatch&&(bestMatch.goals>0||bestMatch.assists>0||(bestMatch.rating||0)>=8)&&(
+      {bestMatch&&(!via2549(2555)||!(player.matchHistory||[]).some(m=>m&&m.rating))/* [giro 2555] la partita dell'anno e' gia' la prima riga del film */&&(bestMatch.goals>0||bestMatch.assists>0||(bestMatch.rating||0)>=8)&&(
         <Fisarmonica id="fine-momento-della-stagione" titolo="⚡ Momento della stagione" aperta={true}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:12,padding:"12px 14px"}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
             <div style={{fontSize:FS.h,lineHeight:1}}>{bestMatch.goals>=2?"🔥":bestMatch.goals>=1?"⚽":bestMatch.assists>=1?"🎯":"⭐"}</div>
@@ -8671,7 +8671,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           </div>}
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:10}}>
             <span style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text}}>{euroChamp?"Il cammino in coppa":_lab}</span>
-            <span className="cpm-num" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.bold,color:_ac,border:"1px solid "+_ac+"66",borderRadius:RAD.pill,padding:"2px 10px"}}>{euro.pts||0} pt nel girone</span>
+            {!(via2549(2555)&&euroElim&&!(euro.koResults||[]).length)/* [giro 2555] fuori ai gironi: i punti sono nella frase sotto */&&<span className="cpm-num" style={{flexShrink:0,fontSize:FS.caption,fontWeight:FW.bold,color:_ac,border:"1px solid "+_ac+"66",borderRadius:RAD.pill,padding:"2px 10px"}}>{euro.pts||0} pt nel girone</span>}
           </div>
           {(euro.groupResults||[]).length>0&&(
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:(euro.koResults||[]).length?8:0}}>
@@ -8722,7 +8722,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       )}
 
       {/* Champion banner */}
-      {champion&&!isChampion&&(
+      {champion&&!isChampion&&(!via2549(2555)||_isYouth99)/* [giro 2555] fra i professionisti il primo posto e' in testa al riquadro qui sotto */&&(
         <Card style={{marginBottom:12,padding:"10px 14px",textAlign:"center"}} bg={TH.bgAmber} border="#fde68a">
           <div style={{fontSize:FS.small,fontWeight:700,color:TH.txAmber}}>🏆 Campione: <strong>{champion.n||champion.name}</strong> · {champion.pts} pt</div>
         </Card>
@@ -8928,10 +8928,10 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
         <div style={{fontSize:FS.caption,color:col,fontWeight:700,padding:"3px 10px",background:`${col}22`,borderRadius:RAD.sm,display:"inline-block"}}>{contractType}</div>
       </div>
       {/* Headline */}
-      <Card bg={TH.bgGreen} border="#bbf7d0" style={{marginBottom:10,padding:"10px 14px"}}>
+      {!via2549(2646)/* [giro 2646 · PO-2873] nome del club e tipo di contratto sono nella fascia sopra. Rosso __CPM_NO_G2646 */&&<Card bg={TH.bgGreen} border="#bbf7d0" style={{marginBottom:10,padding:"10px 14px"}}>
         <div style={{fontSize:FS.caption,color:TH.success,textTransform:"uppercase",letterSpacing:1.5,marginBottom:4,fontWeight:_W1380}}>📰 Manchette</div>
         <div style={{fontSize:FS.body,fontWeight:700,color:TH.text,lineHeight:1.4}}>{headline}</div>
-      </Card>
+      </Card>}
       {/* Stadium + prestige */}
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:10}}>
         <Card style={{padding:"10px 12px"}}>
@@ -8960,7 +8960,7 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
          schermata non diceva come andare avanti: il tasto sta in un piede fisso come i premi (giro 1533). Rosso __CPM_NO_G1537. */}
       <div data-cpm="pres-piede1537" ref={(p)=>{try{if(!p||window.__CPM_NO_G1537)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1537)?undefined:{position:"sticky",bottom:0,zIndex:5,padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
       <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg}}>
-        🏟️ Inizia la tua storia a {club?.n||"questo club"} →
+        🏟️ Inizia la tua storia{via2549(2646)?"":" a "+(club?.n||"questo club")} →
       </Btn>
       </div>
     </div>
@@ -12237,7 +12237,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     <div data-cpm="testo1020" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
       <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
         <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{nomeStadio}</div>
-        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il pullman {prep1775("del",nomeClub)}{nomeClub} arriva allo stadio{opp&&(opp.n||opp.name)?<> · {ora1362==="day"?"oggi":"stasera"} contro <b>{opp.n||opp.name}</b></>:null}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>{via2549(2645)&&opp&&(opp.n||opp.name)?<>Si gioca {ora1362==="day"?"oggi":"stasera"} contro <b>{opp.n||opp.name}</b></>/* [giro 2645 · PO-2872] che il pullman arriva allo stadio si vede. Rosso __CPM_NO_G2645 */:<>Il pullman {prep1775("del",nomeClub)}{nomeClub} arriva allo stadio{opp&&(opp.n||opp.name)?<> · {ora1362==="day"?"oggi":"stasera"} contro <b>{opp.n||opp.name}</b></>:null}</>}</div>
       </div>
     </div>
     <div style={{position:"absolute",inset:0,background:"#000",opacity:nero?1:0,transition:"opacity .8s",pointerEvents:"none"}}/>
@@ -12579,7 +12579,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     <div data-cpm="testo1348" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
       <div style={{display:"inline-block",maxWidth:640,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
         <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{nomeStadio}</div>
-        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>Il volo {prep1775("del",nomeClub)}{nomeClub} è atterrato{opp&&(opp.n||opp.name)?<> · {(typeof window!=='undefined'&&window.__CPM_NO_G1362)?"stasera":"domani"} contro <b>{opp.n||opp.name}</b></>:null}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>{via2549(2645)&&opp&&(opp.n||opp.name)?<>Si gioca domani contro <b>{opp.n||opp.name}</b></>:<>Il volo {prep1775("del",nomeClub)}{nomeClub} è atterrato{opp&&(opp.n||opp.name)?<> · {(typeof window!=='undefined'&&window.__CPM_NO_G1362)?"stasera":"domani"} contro <b>{opp.n||opp.name}</b></>:null}</>}</div>
       </div>
     </div>
     <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(2,4,10,0.55) 100%)",pointerEvents:"none"}}/>{/* la vignettatura da ripresa */}
@@ -12798,7 +12798,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
   return <div data-cpm="sorteggio1021" style={{position:"fixed",inset:0,zIndex:1000,background:"#05070d",overflow:"hidden"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
     <div style={{position:"absolute",left:0,right:0,top:0,padding:"calc(env(safe-area-inset-top,0px) + 12px) 16px 0",display:"flex",alignItems:"center",justifyContent:"space-between",pointerEvents:"none"}}>
-      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)",...etich1775()}}>{coppia?"Il sorteggio":"La notte dei sorteggi"}</div>
+      <div style={{fontFamily:FONT_TV,fontSize:FS.small,fontWeight:800,letterSpacing:1,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.8)",...etich1775()}}>{via2549(2645)?"":coppia?"Il sorteggio":"La notte dei sorteggi"}</div>
       <button data-cpm="salta1021" onClick={()=>finisci('salta')} style={{pointerEvents:"auto",minHeight:44,minWidth:88,padding:"0 16px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(10,12,18,0.62)",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer"}}>Salta ⏭</button>
     </div>
     <div data-cpm="testo1021" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none"}}>
@@ -13206,7 +13206,7 @@ function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,s
     <div data-cpm="ufficio862" data-tema={tema} style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
       <div style={{position:"relative",...(_g1578()?{flex:"1 1 auto",minHeight:"max(180px, 40%)"}:{flex:"0 0 42%",minHeight:180}),overflow:"hidden"}}>
         <UfficioStage862 club={club} coachName={coachName} tema={tema}/>
-        <div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Ufficio del mister · {UFFICIO862_TEMI[tema]||""}</div>
+        {!via2549(2643)&&<div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Ufficio del mister · {UFFICIO862_TEMI[tema]||""}</div>}{/* [giro 2643 · PO-2870] l'ufficio si vede, il tema e' scritto subito sotto. Rosso __CPM_NO_G2643 */}
         <button data-cpm="ufficio862-salta" onClick={()=>setSalta(true)} style={{position:"absolute",right:10,top:8,minHeight:36,padding:"6px 14px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.5)",background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer",fontFamily:"inherit"}}>Salta ›</button>
       </div>
       <div data-cpm="pannello1578" style={{flex:_g1578()?"0 1 auto":"1 1 auto",minHeight:0,overflowY:"auto",padding:"14px 16px 18px",maxWidth:width+40,width:"100%",margin:"0 auto",boxSizing:"border-box",...(style||{})}}>{children}</div>
@@ -14327,7 +14327,7 @@ function ImpegnoScena863({imp,player,onFine}){
     <div data-cpm="impegno863" data-tipo={imp.tipo} style={{position:"fixed",inset:0,zIndex:(typeof window!=="undefined"&&window.__CPM_NO_GV863)?9998:10001/* [14/12, Antonio «con Vai al prossimo momento le pubblicità dell'eroe vanno in secondo piano»] il momento (9998, dopo nel DOM), il risultato (9999) e il consiglio del primo avanzamento veloce (10000) coprivano la scena: ora sta sopra finché dura o finché tocchi «Salta» */,background:"#0d1220"}}>
       <ImpegnoStage863 tipo={imp.tipo} club={player.club} avatarId={player.avatarId||0} nome={player.name||""} heroNum={player.jerseyNum||0} stagione={player.season||1}/>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Fuori dal campo</div>
+        {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Fuori dal campo</div>}
         <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI863[imp.tipo]||""}{imp.tipo==="spot"?(" · "+marchio863(player.name)):""}</div>
       </div>
       <button data-cpm="salta863" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
@@ -14801,9 +14801,9 @@ function InfermeriaScena1018({inf,player,onFine}){
         <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.4}}>{voce1018(inf,club)}</div>
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Infermeria</div>
+        {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Infermeria</div>}{/* [giro 2644 · PO-2871] titoli delle scene: via il luogo che si vede e le parole ripetute nella voce sotto. Rosso __CPM_NO_G2644 */}
         <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI1018[inf.tipo]||""}</div>
-        <div style={{fontSize:FS.caption,fontWeight:600,marginTop:2,opacity:0.85,paddingRight:88}}>{sotto}</div>
+        {!(via2549(2644)&&(inf.tipo==="visita"||inf.label))&&<div style={{fontSize:FS.caption,fontWeight:600,marginTop:2,opacity:0.85,paddingRight:88}}>{sotto}</div>}
       </div>
       <button data-cpm="salta1018" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);
@@ -15524,13 +15524,13 @@ function FirmaScena1019({firma,player,onFine}){
         <FirmaStage1019 club={club} tipo={tipo} nome={player.name||""} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} onNero={setNero} onFase={setFase} trofei={player.trophies||null}/>
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 14px",background:"linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Ufficio del presidente</div>
+        {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Ufficio del presidente</div>}
         <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{tipo==='rinnovo'?"Rinnovo":"Firma"} con {club.n||"il club"}{anni>0?` · ${anni} ann${anni===1?"o":"i"}`:""}</div>
       </div>
       <div data-cpm="frase1019" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none",opacity:(fase==='seduti'||fase==='firma'||fase==='sguardi'||fase==='foto')?1:0,transition:"opacity .5s"}}>
         <div style={{display:"inline-block",maxWidth:560,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
-          <div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{fase==='foto'?"📸 La foto ufficiale":"Il presidente"}</div>
-          <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>{fase==='foto'?`${player.name||"Il nuovo arrivato"} e ${club.n||"il club"}: è ufficiale.`:`«${frase}»`}</div>
+          {!(fase==='foto'&&via2549(2644))&&<div style={{fontSize:FS.small,fontWeight:800,color:TINTE.oro,marginBottom:4}}>{fase==='foto'?"📸 La foto ufficiale":"Il presidente"}</div>}
+          <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.3}}>{fase==='foto'?via2549(2644)?"📸 È ufficiale":`${player.name||"Il nuovo arrivato"} e ${club.n||"il club"}: è ufficiale.`:`«${frase}»`}</div>
         </div>
       </div>
       <button data-cpm="salta1019" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
@@ -15921,7 +15921,7 @@ function BordoCampo876({compito=null,club=null,coachName="mister",onOk=null}){
     <div data-cpm="bordocampo876" style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
       <div style={{position:"relative",...(_g1578()?{flex:"1 1 auto",minHeight:"max(190px, 40%)"}:{flex:"0 0 46%",minHeight:190}),overflow:"hidden"}}>
         <BordoCampoStage876 club={club} coachName={coachName}/>
-        <div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Centro sportivo · A bordo campo</div>
+        {!via2549(2643)&&<div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Centro sportivo · A bordo campo</div>}
         <button data-cpm="bordocampo876-salta" onClick={()=>setSalta(true)} style={{position:"absolute",right:10,top:8,minHeight:36,padding:"6px 14px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.5)",background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer",fontFamily:"inherit"}}>Salta ›</button>
       </div>
       <div data-cpm="pannello1578" style={{flex:_g1578()?"0 1 auto":"1 1 auto",minHeight:0,overflowY:"auto",padding:"14px 16px 18px",maxWidth:440,width:"100%",margin:"0 auto",boxSizing:"border-box"}}>{corpo}</div>
@@ -16296,13 +16296,13 @@ function AutografiScena883({aut,player,onFine}){
       <div style={{position:"absolute",inset:0,background:"#000",opacity:stacco?1:0,transition:stacco?"opacity 150ms ease-in":"opacity 220ms ease-out",pointerEvents:"none"}}/>
       <div data-cpm="lampo883" style={{position:"absolute",inset:0,background:"#fff",opacity:lampo?0.95:0,transition:lampo?"none":"opacity 520ms ease-out",pointerEvents:"none"}}/>
       <div data-cpm="titolo1434" style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:window.__CPM_NO_G1434?"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))":"linear-gradient(180deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.62) 70%,rgba(0,0,0,0) 100%)",textShadow:window.__CPM_NO_G1434?undefined:"0 1px 3px rgba(0,0,0,0.7)",paddingBottom:window.__CPM_NO_G1434?undefined:28,color:"#fff",pointerEvents:"none"}}>{/* [giro 1434 · PO-1661] a 360x640 col testo grande titolo e gradino vanno su piu' righe e scendono sopra la facciata chiara e l'insegna: col velo al 55% che sfuma subito il bianco si leggeva male e sembrava sovrapposto all'insegna. Velo pieno fino al 70% della fascia, ombra sotto le lettere. Rosso __CPM_NO_G1434 */}
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8,paddingRight:window.__CPM_NO_G1434?undefined:88/* [giro 1434] l'occhiello passava sotto «Salta» */}}>{_g1023()?"All'uscita del centro sportivo":"Al centro sportivo"}</div>
+        {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8,paddingRight:window.__CPM_NO_G1434?undefined:88/* [giro 1434] l'occhiello passava sotto «Salta» */}}>{_g1023()?"All'uscita del centro sportivo":"Al centro sportivo"}</div>}
         <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
-        {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+(_g1023()?"»: i tifosi ti aspettano all'uscita":"»: i piccoli tifosi ti aspettano all'uscita")}</div>}
+        {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+(via2549(2644)?"»":_g1023()?"»: i tifosi ti aspettano all'uscita":"»: i piccoli tifosi ti aspettano all'uscita")}</div>}
       </div>
       {foto&&<div data-cpm="foto883" style={{position:"absolute",left:"50%",bottom:"max(28px, env(safe-area-inset-bottom))",transform:"translateX(-50%) rotate(-3deg)",width:"min(50vw, 240px)",background:"#fbfaf6",padding:"8px 8px 10px",borderRadius:RAD.xs,boxShadow:"0 10px 30px rgba(0,0,0,0.45)",pointerEvents:"none"}}>
         <img src={foto} alt="Foto ricordo coi piccoli tifosi" style={{display:"block",width:"100%",aspectRatio:"3 / 4",objectFit:"cover",borderRadius:RAD.xs}}/>
-        <div style={{fontSize:FS.caption,fontWeight:700,color:"#2a2a2a",textAlign:"center",marginTop:6}}>{_g1023()?"Foto ricordo coi tifosi":"Foto ricordo al centro sportivo"}</div>
+        <div style={{fontSize:FS.caption,fontWeight:700,color:"#2a2a2a",textAlign:"center",marginTop:6}}>{via2549(2644)?"Foto ricordo":_g1023()?"Foto ricordo coi tifosi":"Foto ricordo al centro sportivo"}</div>
       </div>}
       <button data-cpm="salta883" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);

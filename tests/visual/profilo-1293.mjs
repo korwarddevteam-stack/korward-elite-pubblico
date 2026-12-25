@@ -36,7 +36,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
   });
   if (process.env.CPM_FOTO) { await page.evaluate(() => { const e = [...document.querySelectorAll('div')].find(d => d.dataset && d.dataset.cpm === 'stat1293'); if (e) e.scrollIntoView({ block: 'start' }); }); await sleep(300); await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); }
   const male = m ? m.cifre.filter(c => c.righe > 1 || c.fuori) : [];
-  const ok = !!m && m.cifre.length === 6 && !male.length && m.pr && m.pr.righeMax <= 2 && m.pr.colonne === 1 && m.oriz <= 0;
+  const ok = !!m && m.cifre.length === 3/* [giro 2551] solo la stagione in corso */ && !male.length && m.pr && m.pr.righeMax <= 2 && m.pr.colonne === 1 && m.oriz <= 0;
   if (!ok) tutteVerdi = false;
   righe.push(`${w}/${pc}%: caselle ${m ? m.cifre.length : '?'}, cifre a capo o fuori ${male.map(c => c.t).join(', ') || 'nessuna'} · proiezione ${m && m.pr ? m.pr.colonne + ' colonna/e di testo, al piu\' ' + m.pr.righeMax + ' righe' : 'non trovata'} · ${ok ? 'VERDE' : 'ROSSO'}`);
   await page.close();

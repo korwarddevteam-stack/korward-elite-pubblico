@@ -21,7 +21,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const esito = {};
 try {
   for (const braccio of ['verde', 'rosso']) {
-    const init = braccio === 'rosso' ? () => { window.__CPM_NO_GBUG1 = true; window.__CPM_NO_GBUG2 = true; } : null;
+    const init = braccio === 'rosso' ? () => { window.__CPM_NO_GBUG1 = true; window.__CPM_NO_GBUG2 = true; window.__CPM_NO_G2551 = true; } : null;
     const { ctx, page, errs } = await apri(b, 412, 915, { ls: LS, init });
     const r = {};
     try {
@@ -33,7 +33,7 @@ try {
       await page.evaluate(() => { const el = [...document.querySelectorAll('button,div')].find(e => /^Record di Carriera/i.test((e.innerText || '').trim()) && e.innerText.length < 40); if (el) el.click(); }); await sleep(600);
       const t2 = await page.evaluate(() => document.body.innerText);
       const ovr = await page.evaluate(() => window.__CPM_CAREER.snapshot().ovr);
-      const m = t2.match(/Miglior livello\s*\n\s*(\d+)/i);
+      const m = (t2.match(/Miglior livello\s*\n\s*(\d+)/i) || t2.match(/OVR massimo raggiunto\s*\n\s*(\d+)/i))/* [giro 2551] il doppione e' tolto: resta quello dei massimi di carriera */;
       r.A = m ? [+m[1] >= ovr, `miglior livello ${m[1]} · OVR ${ovr}`] : [false, 'non giudicato: «Miglior livello» non trovato'];
       r.C = [/nelle ultime 5/.test(t + t2), /nelle ultime 5/.test(t + t2) ? 'gradino: «nelle ultime 5»' : 'gradino senza «nelle ultime 5»'];
       const k = await page.evaluate(() => {
