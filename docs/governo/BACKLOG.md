@@ -1014,6 +1014,8 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2948 | 25/12 | giro 2721: tiro del compagno parato dopo il cross nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
 | PO-2956 | 25/12 | giro 2729: settimana corta | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
 | PO-2959 | 25/12 | giro 2732: LED dello stadio appoggiato al tetto | giro (treno 25/12) | FATTO — su main con la 7.999.719 (25/12) | — | — | — | — |
+| PO-2949 | 25/12 | giro 2722: la camera segue subito l'eroe saltato dall'avversario | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
+| PO-2964 | 25/12 | giro 2737: fronte liscia sotto la luce dall alto | giro (treno 25/12) | FATTO — su main con la 7.999.720 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
