@@ -1878,6 +1878,7 @@
     "mister-1248": "node mister-1248.mjs && node mister-1248.mjs --rosso",
     "avviso-1249": "node avviso-1249.mjs && node avviso-1249.mjs --rosso",
     "gala-2246": "node gala-2246.mjs && node gala-2246.mjs --rosso",
+    "memoria-2393": "node memoria-2393.mjs && node memoria-2393.mjs --rosso",
     "mister-2263": "node mister-2263.mjs && node mister-2263.mjs --rosso",
     "duello-2247": "node duello-2247.mjs && node duello-2247.mjs --rosso",
     "estate-ritiro-2245": "node estate-ritiro-2245.mjs && node estate-ritiro-2245.mjs --rosso",

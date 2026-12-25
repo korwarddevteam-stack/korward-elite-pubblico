@@ -1575,6 +1575,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
         value:Math.max(0.5,(p.value||0.8)+(ef.v||0)),
         teamChemistry:clamp((p.teamChemistry||60)+_tcDelta,0,100),
         ...((!auto194&&["diplomatico","diretto","umile"].indexOf(ans.tone)>=0)?{ivToni194:{...(p.ivToni194||{}),[ans.tone]:((p.ivToni194||{})[ans.tone]||0)+1}}:{}),/* [giro 194] lo storico del tono abituale */
+        ...((interviewModal&&interviewModal.matchCtx==="weekly"&&interviewModal.step!=="rilancio")?risposta2395(p,ans,interviewModal.q&&interviewModal.q.q,interviewModal.paper&&interviewModal.paper.name):{}),/* [giro 2395] */
         log:[`🎙️ [${ans.tone}] "${((typeof window!=="undefined"&&window.__CPM_NO_G1660)?ans.txt:(ans.txt||"").replace(/\{club\}/g,((interviewModal&&interviewModal.club)||p.club)?.n||((interviewModal&&interviewModal.club)||p.club)?.name||"il club").replace(/\{opp\}/g,(interviewModal&&interviewModal.opponent)||"l'avversario").replace(/\{nome\}/g,p.name||"")).substring(0,45)}…"`,...(p.log||[])].slice(0,60),/* [giro 1660] la riga delle notizie riempie {club}/{opp}/{nome} come il riquadro dell'intervista (prima: «Sono concentrato su {club}» nelle Ultime notizie). Rosso __CPM_NO_G1660 */
       };
     });
@@ -2723,6 +2724,7 @@ const getThisWeekMatchday=()=>{
                     form:clamp((p.form||70)+(ef.form||0),30,95),
                     fatigue:clamp((p.fatigue||0)+(ef.fatigue||0),0,100),
                     popularity:clamp((p.popularity||20)+popGain(p,ef.popularity||0),0,100),
+                    ...promessa2394(p,ch.txt),/* [giro 2394] una promessa al mister torna coi voti veri */
                     diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:"🧑‍💼",headline:`Verifica trimestrale: ${_m660.perf==="excellent"?"ottima forma":"media forma"}`,body:`W.${p.week||1} — risposta: "${ch.txt}"`,color:_m660.perf==="excellent"?TH.txGreen:_m660.perf==="bad"?"#dc2626":"#ca8a04"}]),
                   }));
                   setMonthlyReviewModal(null);
@@ -3185,7 +3187,7 @@ const getThisWeekMatchday=()=>{
          Non cambia il gioco: nessun pescaggio, nessun contatore. Zona G ferma per tutto il resto. Rosso __CPM_NO_APRIIMP157. */
       apriImpulso:(id)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_APRIIMP157)return "spento";const im=(WEEKLY_IMPULSES||[]).find(x=>x&&x.id===id);if(!im)return "sconosciuto";
         const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[im.cat]||"💡";
-        setWeekLiveModal({event:{txt:resolveEvText(im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id,coachMsg:pickCoachWeekMsg(player)});return true;}catch(e){return "error:"+(e&&e.message);}},
+        const _v2393=vesti2393(im,player);setWeekLiveModal({event:{txt:resolveEvText(_v2393.im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id,..._v2393.extra,coachMsg:pickCoachWeekMsg(player)});return true;}catch(e){return "error:"+(e&&e.message);}},
       avv166:()=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id));return av?{id:av.id,peso:calcMatchWeight(player,av.id,player.standings||[],player.week||1)}:null;}catch(e){return null;}},/* [giro 166] sola sonda: l'avversario che apriPartita mette nel prompt e il suo peso */
       apriPartita:(stato,tipo166)=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id))||{id:"x",n:"FC Avversario"};
         setCoachDecision({status:stato||"starter",reason:"Sei tra i migliori della rosa: il mister non può lasciarti fuori."});
@@ -3205,6 +3207,8 @@ const getThisWeekMatchday=()=>{
       weeklyEconomyFields:(p)=>{try{return weeklyEconomyFields(p);}catch(e){return "error:"+(e&&e.message);}},
       weeklyStaffRel:(p)=>{try{return weeklyStaffRel(p);}catch(e){return "error:"+(e&&e.message);}},/* [PO-281] sonda reazioni dei beni */
       chiudiInvestimenti:(r,p)=>{try{return chiudiInvestimenti281(r,p);}catch(e){return "error:"+(e&&e.message);}},/* [PO-281] sonda chiusura unica */
+      verifica2394:(i)=>{try{const m=monthlyReviewModal,c=m&&m.choices&&m.choices[((i|0)%m.choices.length+m.choices.length)%m.choices.length];if(!c)return null;_rispVerifica660(c,m);return c.txt;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2394] risponde alla verifica del mister, stesso gestore del tasto */
+      finestra2393:()=>{try{return weekLiveModal?JSON.parse(JSON.stringify({id:weekLiveModal.impId||weekLiveModal.smId||null,txt:weekLiveModal.event&&weekLiveModal.event.txt,ric:weekLiveModal.ricorda||null,chi:weekLiveModal.teammate&&weekLiveModal.teammate.name||null,n:(weekLiveModal.choices||[]).length})):null;}catch(e){return null;}},
       scegli:(i)=>{try{const c=weekLiveModal&&weekLiveModal.choices&&weekLiveModal.choices[i|0];if(!c)return "nessuna";handleImpulseChoice(c);return weekLiveModal.cat||"?";}catch(e){return "error:"+(e&&e.message);}},/* [PO-281] sceglie davvero (stesso gestore del bottone) */
       weeklyGrowthFields:(p,b)=>{try{return weeklyGrowthFields(p,b||{});}catch(e){return "error:"+(e&&e.message);}},simInjuryRoll:(p,seed,q)=>{try{return simInjuryRoll(p,seed,q);}catch(e){return "error:"+(e&&e.message);}},cartellini310:(p,sim,g)=>{try{return cartellini310(p,sim,g);}catch(e){return "error:"+(e&&e.message);}},/* [giro 310] sonda bilancio-310 *//* [7.989.0 F1] sonda staff24 */investRate24:(p,se,pr)=>{try{return investRate24(p,se,pr);}catch(e){return "error:"+(e&&e.message);}},/* [7.991.0 F3] */ // [6.35.0 STAB-7/8] espone il tick economia settimanale per la suite
       euroGroupKOPatch:(p)=>{try{return euroGroupKOPatch(p);}catch(e){return "error:"+(e&&e.message);}}, // [7.15.0] espone la transizione girone→KO per la probe euro-ko-zombie
@@ -6381,7 +6385,8 @@ const getThisWeekMatchday=()=>{
         ...(ef.jerseyNum!=null&&!no377()?{jerseyNum:ef.jerseyNum,jerseyNumSeason:p.season||1}:{}),/* [giro 377] «La prendo» (maglia 10) cambia davvero il numero, per questa stagione */
         ...(ef.transferListed===true?{transferListed:true}:{}),/* [7.430.0] «voglio muovermi ora» produce il FATTO: in lista, ed e' il flag che il mercato legge davvero */
         ...(ef.chem!=null?{teamChemistry:clamp((p.teamChemistry||60)+ef.chem,0,100)}:{}),
-        ...((weekLiveModal&&weekLiveModal.isImpulse&&weekLiveModal.impId&&!(typeof window!=="undefined"&&window.__CPM_NO154))?{impMem:{...(p.impMem||{}),[weekLiveModal.impId]:{c:Math.max(-1,(weekLiveModal.choices||[]).indexOf(choice)),s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}}:{}),/* [7.999.173 PO-154] la scelta si RICORDA: e' cio' che i seguiti leggono */
+        ...((weekLiveModal&&weekLiveModal.isImpulse&&weekLiveModal.impId&&!(typeof window!=="undefined"&&window.__CPM_NO154))?{impMem:{...(p.impMem||{}),[weekLiveModal.impId]:{c:Math.max(-1,(weekLiveModal.choices||[]).indexOf(choice)),s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p),...(weekLiveModal.teammate&&weekLiveModal.teammate.name?{n:weekLiveModal.teammate.name}:{})}}}:{}),
+        ...((weekLiveModal&&weekLiveModal.isSpogliatoio&&weekLiveModal.smId)?spogliatoio2395(p,weekLiveModal.smId,(weekLiveModal.choices||[]).indexOf(choice),weekLiveModal.teammate&&weekLiveModal.teammate.name):{}),/* [giro 2395] anche la risposta al compagno si ricorda *//* [7.999.173 PO-154] la scelta si RICORDA: e' cio' che i seguiti leggono */
       };
       if(choice.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] hai studiato l'avversario di questa settimana */
       if(choice.uff289)upd={...upd,...uffPatch289(upd,choice.uff289)};/* [PO-289] la scelta scrive lo stato vero dell'Ufficio (accademia, staff, bene, sponsor) */
@@ -6425,7 +6430,7 @@ const getThisWeekMatchday=()=>{
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
     try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
-    if(weekLiveModal)conto2243({event:weekLiveModal.event,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
+    if(weekLiveModal)conto2243({event:weekLiveModal.event,ricorda:weekLiveModal.ricorda||null,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
       eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
     setWeekLiveModal(null);
   };
@@ -6577,7 +6582,8 @@ const getThisWeekMatchday=()=>{
         _lastImpulseId=impulse.id;
         setPlayer(p=>({...p,weekLived:true,recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */
         const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[impulse.cat]||"💡";
-        setTimeout(()=>setWeekLiveModal({event:{txt:resolveEvText(impulse.txt,player),e:catIcon},changes:{},choices:impScelte289(impulse.choices,player),isImpulse:true,cat:impulse.cat,impId:impulse.id,coachMsg:_liveCoachMsg}),50);/* [7.8.5] resolveEvText → sostituisce {DERBY}/{RIVAL} anche negli impulsi */
+        const _v2393=vesti2393(impulse,player);/* [giri 2393-2396] il seguito porta le parole dette, il compagno e la scelta che torna */
+        setTimeout(()=>setWeekLiveModal({event:{txt:resolveEvText(_v2393.im.txt,player),e:catIcon},changes:{},choices:impScelte289(impulse.choices,player),isImpulse:true,cat:impulse.cat,impId:impulse.id,..._v2393.extra,coachMsg:_liveCoachMsg}),50);/* [7.8.5] resolveEvText → sostituisce {DERBY}/{RIVAL} anche negli impulsi */
         return;
       }
     }
@@ -9366,6 +9372,7 @@ const getThisWeekMatchday=()=>{
       {ap&&(vv.length>0||m.isRehab||m.coachMsg||rac||eff.length>0||cr)&&(
         <div data-cpm="settimana1265-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:`0 ${SP.md}px ${SP.md}px`}}>
           {m.isRehab&&<div style={{fontSize:FS.small,color:TH.txAmber}}>{m.injuryLabel} — ancora {m.injuryWeeks} settiman{m.injuryWeeks===1?"a":"e"} di stop</div>}
+          {m.ricorda&&<div data-cpm="ricorda2396-box" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>Avevi scelto, {m.ricorda.q}: {m.ricorda.s}</div>}
           {rac&&<div data-cpm="settimana2243-racconto" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{rac}</div>}
           {eff.length>0&&<div data-cpm="settimana2243-effetti" style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{eff.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:TH.bgRed,color:x.buono?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.t}</span>)}</div>}
           {vv.length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{vv.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:(x.k==="fatigue"?TH.bgAmber:TH.bgRed),color:x.buono?TH.txGreen:(x.k==="fatigue"?TH.txAmber:TH.txRed),...fsTV(FS.caption,FW.bold)}}>{x.tx||<>{x.lb} {x.v>0?"+":""}{x.v}</>}</span>)}</div>}
@@ -9615,7 +9622,7 @@ const getThisWeekMatchday=()=>{
             </div>
             </>)}
             {weekLiveModal.isRehab&&<div style={{fontSize:FS.small,color:TH.txAmber}}>{weekLiveModal.injuryLabel} — ancora {weekLiveModal.injuryWeeks} settiman{weekLiveModal.injuryWeeks===1?"a":"e"} di stop</div>}
-            <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,fontSize:FS.body,color:TH.text,lineHeight:1.55}}>{weekLiveModal.event.txt}{/* [7.999.49 parte A] niente «» attorno al racconto dello spogliatoio: le battute hanno gia' le loro */}</div>
+            <div style={{background:TH.surface2,borderRadius:RAD.md,padding:`${SP.md}px ${SP.lg}px`,fontSize:FS.body,color:TH.text,lineHeight:1.55}}>{weekLiveModal.ricorda&&<div data-cpm="ricorda2396" style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.xs}}>Avevi scelto, {weekLiveModal.ricorda.q}: {weekLiveModal.ricorda.s}</div>}{weekLiveModal.event.txt}{/* [7.999.49 parte A] niente «» attorno al racconto dello spogliatoio: le battute hanno gia' le loro */}</div>
             {weekLiveModal.choices&&weekLiveModal.choices.length>0?(
               <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
                 {weekLiveModal.choices.map((ch,i)=>{const _b265=bank265(ch,player.bankBalance),_s265=sotto265(ch,player.bankBalance);const _afford95=!_s265&&!(_b265!=null&&_b265<0&&((player.bankBalance||0)+_b265<0));/* [PO-265] */return(
@@ -9947,6 +9954,7 @@ const getThisWeekMatchday=()=>{
                     value:Math.max(0.5,(p.value||0.8)+(ef.value||0)),
                     stats:{...p.stats,...(ef.tiro?{tiro:clamp(p.stats.tiro+(ef.tiro||0),1,99)}:{}),...(ef.mentalità?{mentalità:clamp(p.stats.mentalità+(ef.mentalità||0),1,99)}:{})},
                     ...((!(typeof window!=="undefined"&&window.__CPM_NO_G769)&&/altre offerte di mercato/.test(coachModal.dialogue.q||"")&&opt.key!=="neu")?{dich769:{v:opt.key==="pos"?"restare":"esplora",a:absW154(p),f:"mister"}}:{})/* [giro 769] «Sono felice qui, mister» resta detto: gli impulsi non lo smentiscono */
+                    ,...promessa2394(p,opt.label)/* [giro 2394] */
                   }));
                   setCoachModal(m=>({...m,chosen:opt.key}));
                   setTimeout(()=>setCoachModal(null),1800);
