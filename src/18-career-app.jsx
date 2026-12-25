@@ -2763,8 +2763,15 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{const t=weekLiveModal&&weekLiveModal.coachMsg;if(t)setPlayer(p=>{const v=misterVista2263(p,t);return v?{...p,misterVisti2263:v}:p;});},[weekLiveModal]);/* [giro 2263] in un posto solo, anche durante la corsa */// eslint-disable-line
   const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
-    if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
+    if(!(salta163&&salta163.fase==="corsa")){const sg=weekLiveModal.quieta2459?segno2459(player):null;/* [giro 2459] la settimana senza scelta dice un fatto vero */setSett1265({...weekLiveModal,...(sg?{segno:sg}:{}),w:player.week||1,s:player.season||1});setAp1265(false);if(sg)setPlayer(p=>memSegno2459(p,sg.k));}
     setWeekLiveModal(null);},[weekLiveModal]);// eslint-disable-line
+  /* [giro 2459] la settimana vissuta che lascia la riga vuota (intervista, verifica del mister, niente): dopo le finestre la stessa riga dice un fatto vero. Una volta a settimana: se la chiudi non torna */
+  const una2459=useRef("");
+  useEffect(()=>{const ch=(player.season||1)+"."+(player.week||1),ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);
+    if(ora(sett1265)){una2459.current=ch;return;}
+    if(!player.weekLived||una2459.current===ch||ora(cresc2243)||weekLiveModal||interviewModal||monthlyReviewModal||salta163||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return;
+    const t=setTimeout(()=>{una2459.current=ch;const sg=segno2459(player);if(!sg)return;setSett1265({changes:{},event:{txt:""},segno:sg,w:player.week||1,s:player.season||1});setAp1265(false);setPlayer(p=>memSegno2459(p,sg.k));},450);
+    return()=>clearTimeout(t);});// eslint-disable-line
   /* [giro 2243] la crescita della settimana appena passata: differenza fra gli attributi di ieri e quelli di oggi nel momento in cui la settimana
      cambia, in un posto solo (i cinque percorsi che fanno passare la settimana non si toccano). Durante la corsa la racconta il riepilogo. */
   const statRef2243=useRef(null);const[cresc2243,setCresc2243]=useState(null);
@@ -6696,7 +6703,7 @@ const getThisWeekMatchday=()=>{
              const _wm=ev.mem?{worldMemory:[...(p.worldMemory||[]),{type:"vita",label:ev.mem,season:p.season||1,week:p.week||1}].slice(-WORLD_MEM_CAP)}:{};
              return{...p,weekLived:true,...extras,..._mk,..._wm};
            });
-           setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_tx416},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg}),50);
+           setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_tx416},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:(ev.r==="c"||((player.vitaSeen||{})[ev.id]||{}).n>0)&&!ev.mem&&!_vDue416&&ev.id!=="vita_compleanno"/* [giro 2459] la vita di tutti i giorni, o un racconto che hai gia' letto: gli eventi rari e nuovi restano la notizia */}),50);
            return;
          }
        }
@@ -6834,10 +6841,10 @@ const getThisWeekMatchday=()=>{
         if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
-        else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg}),50);
+        else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:!ev.pres873&&!ev.studio392}),50);
       }else{
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
-        else setTimeout(()=>setWeekLiveModal({event:{txt:"⚽ Settimana di allenamento regolare. Nessun evento particolare."},changes:{},coachMsg:_liveCoachMsg}),50);
+        else setTimeout(()=>setWeekLiveModal({event:{txt:"⚽ Settimana di allenamento regolare. Nessun evento particolare."},changes:{},coachMsg:_liveCoachMsg,quieta2459:1}),50);
       }
       return{...p,...upd};
     });
@@ -9538,15 +9545,15 @@ const getThisWeekMatchday=()=>{
      Aperto mostra il racconto intero, le variazioni e la riga del mister. Misurato col guardiano settimana-1265 (360 px testo 130%). */
   const _box1265=()=>{const _ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);const cr=(_g2243()&&_ora(cresc2243))?cresc2243:null;
     const m=_ora(sett1265)?sett1265:(cr?{cresc:1,s:cr.s,w:cr.w,changes:{},event:{e:cr.d[0].d>0?"📈":"📉",txt:(cr.d[0].d>0?"Allenamento: ":"Gli anni pesano: ")+cr.d.filter(x=>x.d*cr.d[0].d>0).map(x=>x.n+" "+(x.d>0?"+":"−")+Math.abs(x.d)).join(", ")}}:null);if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
-    const ap=ap1265,_t0=String(m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
-    const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
+    const ap=ap1265,sg=m.segno||null,_t0=String((sg&&(ap?sg.d:sg.b))||m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
+    const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=sg?sg.e:m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
     const vv=[["morale","Morale",1],["form","Forma",1],["fatigue","Fatica",-1]].map(([k,lb,sg])=>{const v=(m.changes||{})[k];if(!v)return null;return{k,lb,v,buono:v*sg>0};}).filter(Boolean);
     /* [giro 2237 · PO-2464] test critico: «tocco la notizia della mixed zone e non si apre niente, cambia solo SETTIMANA 3». Misurato: si apre,
        ma aperta aggiungeva solo l'etichetta e il resto della frase; l'effetto che la notizia racconta (popolarita', la clip che gira)
        non c'era, perche' le variazioni portano solo morale/forma/fatica. Ora la popolarita' dell'evento ha la sua pillola. Rosso __CPM_NO_G2237 */
     {const _pp=(m.event&&m.event.ef&&m.event.ef.popularity)||0;if(_pp&&!(typeof window!=='undefined'&&window.__CPM_NO_G2237))vv.push({k:"popularity",lb:"Popolarità",v:_pp,buono:_pp>0,tx:_pp>0?"Popolarità in salita":"Popolarità in calo"});}/* il numero vero lo decide popGain (freno, tetto): qui la direzione, mai un numero grezzo */
-    const eff=m.eff||[],primo=eff[0],rac=m.scelta?String((m.event&&m.event.txt)||"").trim():"";
-    return(<section data-cpm="settimana1265" data-aperta={ap?1:0} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
+    const eff=m.eff||[],primo=eff[0],rac=(m.scelta||(sg&&!/Nessun evento particolare/.test((m.event&&m.event.txt)||"")))?String((m.event&&m.event.txt)||"").trim():"";
+    return(<section data-cpm="settimana1265" data-aperta={ap?1:0} data-segno2459={sg?sg.k:undefined} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
       <div style={{display:"flex",alignItems:"center",minHeight:36}}>
         <button type="button" data-cpm="settimana1265-apri" aria-expanded={ap} onClick={()=>setAp1265(a=>!a)} className="cpm-press cpm-focus"
           style={{flex:"1 1 0",minWidth:0,minHeight:36,display:"flex",alignItems:ap?"flex-start":"center",gap:SP.sm,padding:ap?`${SP.sm}px 0 ${SP.xs}px ${SP.md}px`:`0 0 0 ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>

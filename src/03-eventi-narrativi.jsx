@@ -1315,6 +1315,61 @@ function settimana2456(p){try{if(!_g2456()||!p||(p.proStatus||"u18")!=="pro"||p.
   return L[0];}catch(_e){return null;}}
 function segna2456(p){try{const f=settimana2456(p);if(!f)return null;const s=p.season||1,w=p.week||1,m=p.sett2456;if(m&&m.s===s&&m.w===w&&m.k===f.k)return null;
   return {s,w,k:f.k,v:[...(m&&m.s===s?m.v||[]:[]),f.k].slice(-45)};}catch(_e){return null;}}
+/* [giro 2459 · PO-2686] UN SEGNO DI VITA NELLE SETTIMANE SENZA SCELTA. Circa una settimana su quattro passava con un racconto generico in Home
+   («Nessun evento particolare»). La riga e' la stessa del giro 1265 (stessa altezza, nessun riquadro in piu'): chiusa dice un fatto vero, aperta
+   lo racconta per intero col racconto di prima sotto. Ogni segno: k chiave, e icona, b riga breve (max 38 caratteri), d frase intera. Mai cio' che
+   si legge gia' in Home: forma, posto e bilancio delle due squadre (card «Prossima»), corsa al capocannoniere (la sua card), titolo della settimana.
+   Una chiave esce una volta a stagione, la stessa famiglia mai due volte di fila (memoria additiva p.segno2459). Rosso window.__CPM_NO_G2459. */
+const _no2459=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2459;}catch(_e){return false;}};
+const _vic2459=(n,passo,d)=>{const t=Math.ceil((n+1)/passo)*passo;return n>0&&t-n<=d?t:0;};
+function segni2459(p){const rari=[],comuni=[];try{const S=p.season||1,W=p.week||1,cid=p.club&&p.club.id,R=(...a)=>{if(a[2].length<=38)rari.push({k:a[0],e:a[1],b:a[2],d:a[3]});},C=(...a)=>{if(a[2].length<=38)comuni.push({k:a[0],e:a[1],b:a[2],d:a[3]});};
+  const cal=(p.calendar||[]).filter(Boolean),lega=cal.filter(m=>!m.type).sort((a,b)=>a.week-b.week),fatte=lega.filter(m=>m.played&&m.result&&m.week<=W),pros=lega.find(m=>!m.played&&m.week>=W),nx=pros&&pros.opponentId;
+  const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),io=st.find(r=>r.id===cid)||null,nm=(r)=>r.n||r.name||"",mh=(p.matchHistory||[]).filter(m=>m&&!m.injured&&!m.svincolato&&!m.squalificato&&typeof m.rating==="number"&&m.rating>0),qs=mh.filter(m=>m.season===S);
+  const mancano=(n,a,b)=>n===1?"Ne manca "+(a==="gol"||a==="assist"?"uno":"una"):"Ne mancano "+n;
+  /* traguardi a un passo */
+  {const g=p.totalGoals||0,t=_vic2459(g,g<50?10:25,2);if(t)R("gc"+t,"🎯",`A ${_gol2456(t-g)} dai ${t} in carriera`,`${g} gol da quando hai cominciato. ${mancano(t-g,"gol")} per arrivare a ${t}.`);}
+  {const a=p.totalAssists||0,t=_vic2459(a,a<50?10:25,1);if(t)R("ac"+t,"🅰️",`Al prossimo assist sono ${t}`,`${a} assist in carriera. Il prossimo compagno che segna ti fa cifra tonda.`);}
+  {const m=p.totalMatches||0,t=_vic2459(m,m<100?25:50,2);if(t)R("pc"+t,"👟",`${m} partite: ${t} è a un passo`,`${m} presenze in carriera. ${mancano(t-m,"pres")} per arrivare a ${t}.`);}
+  {const c=(typeof colClub1964==="function")?colClub1964(p,cid):null;if(c&&c.s>0){const t=_vic2459(c.m,50,2);if(t)R("pk"+t,"👕",`${c.m} volte con questa maglia`,`${c.m} partite con ${p.club.n||"questo club"}. ${mancano(t-c.m,"pres")} per arrivare a ${t}.`);const u=_vic2459(c.g,25,2);if(u)R("gk"+u,"👕",`${c.g} gol con questa maglia`,`${c.g} gol con ${p.club.n||"questo club"}. ${mancano(u-c.g,"gol")} per arrivare a ${u}.`);}}
+  {const n=p.nationalCaps||0,t=_vic2459(n,10,1);if(t)R("na"+t,"🌍",`${t}ª in Nazionale: ne manca una`,`${n} presenze con la Nazionale. Alla prossima chiamata sono ${t}.`);}
+  {const n=(p.social&&p.social.n)||0,t=[1e4,25e3,5e4,1e5,25e4,5e5,1e6,2e6,5e6,1e7,2e7,5e7].find(x=>x>n);if(n&&t&&n>=t*0.95)R("se"+t,"📱",`Quasi ${fmtSeguaci853(t)} seguaci`,`Sei a ${fmtSeguaci853(n)}. A ${fmtSeguaci853(t)} manca poco.`);}
+  {const v=+p.value||0,t=v<10?Math.ceil(v+0.001):Math.ceil((v+0.001)/10)*10;if(v>=2&&t-v<=t*0.03&&t>v)R("va"+t,"📈",`Vali quasi ${t} milioni`,`Il mercato ti dà ${v.toFixed(1).replace(".",",")} milioni: a quota ${t} manca poco.`);}
+  /* serie vive dell'eroe */
+  {let g=0;for(let i=qs.length-1;i>=0&&(qs[i].goals||0)>0;i--)g++;if(g>=3)R("sg"+g,"🔥",`In gol da ${g} partite di fila`,`Hai segnato in tutte le ultime ${g}. L'ultima contro ${qs[qs.length-1].opponent}.`);
+   let a=0;for(let i=qs.length-1;i>=0&&(qs[i].assists||0)>0;i--)a++;if(a>=3)R("sa"+a,"🎁",`Un assist da ${a} partite di fila`,`Ultime ${a} partite, almeno un assist in ognuna. Qualcuno ti deve una cena.`);
+   let v=0;for(let i=qs.length-1;i>=0&&qs[i].rating>=7;i--)v++;if(v>=4)R("sv"+v,"⭐",`Da ${v} partite almeno 7 in pagella`,`Ultime ${v} partite, mai sotto il 7. I giornalisti hanno finito gli aggettivi, quasi.`);}
+  {const pr=(p.history||[]).filter(h=>h&&!h.youthHalf323).map(h=>h.goals||0),mx=pr.length?Math.max(...pr):0,g=p.goals||0;if(mx>=3&&pr.length>1&&g===mx+1)R("rec"+g,"🏅",`${g} gol: mai così tanti`,`Il tuo record in una stagione era ${mx}. Adesso è ${g}, e può ancora crescere.`);}
+  /* la stessa settimana, anni fa */
+  {const a=mh.filter(m=>m.season<S&&m.week===W&&(m.goals||0)>0).pop();if(a){const n=S-a.season;R("anno"+W,"📖",n===1?`Un anno fa, ${_gol2456(a.goals)} proprio ora`:`${_cap2459(_n2631(n))} anni fa, ${_gol2456(a.goals)} proprio ora`,`Stessa settimana, ${n===1?"un anno":_n2631(n)+" anni"} fa: ${_gol2456(a.goals)} contro ${a.opponent}, voto ${String(a.rating).replace(".",",")}.`);}}
+  /* i compagni */
+  {const g=(p.statoRosa911&&p.statoRosa911.club===String(cid)&&p.statoRosa911.g)||{},K=Object.keys(g);
+   const rot=K.filter(n=>g[n].i&&g[n].i.sett>0),un=rot.find(n=>g[n].i.sett===1&&(g[n].i.tot||0)>=2);
+   if(un)R("ri_"+un,"💪",`${_cog2459(un)} è quasi pronto`,`${un} è fuori da un po': ancora una settimana e torna in gruppo.`);
+   if(rot.length>=4)C("infm"+(W>19),"🚑",`${rot.length} compagni in infermeria`,`Fuori ${rot.slice(0,3).join(", ")}${rot.length>3?" e "+(rot.length===4?"un altro":"altri "+(rot.length-3)):""}. In allenamento le squadre si fanno con chi c'è.`);
+   if(K.length&&!rot.length&&fatte.length>=4)C("sani"+(W>19),"✅","Infermeria vuota: ci siete tutti","Nessun compagno fermo questa settimana. Il fisioterapista ha riordinato i cassetti.");
+   const st2=K.filter(n=>!g[n].i&&g[n].c<=62).sort((a,b)=>g[a].c-g[b].c)[0];if(st2)C("st_"+st2,"🥵",`${_cog2459(st2)} ha le gambe pesanti`,`${st2} è il più stanco della squadra, e in allenamento si vede. Magari un passaggio sui piedi, stavolta.`);
+   const am=(p.teammates||[]).filter(m=>m&&m.name&&(m.bond||0)>=70).sort((a,b)=>b.bond-a.bond);am.slice(0,2).forEach(m=>C("am_"+m.name,"🤝",`Con ${_cog2459(m.name)} vi capite al volo`,`Il legame con ${m.name} è forte, e in allenamento si vede: vi trovate senza guardarvi.`));}
+  /* le altre squadre: mai la prossima avversaria, mai la tua */
+  if(typeof forma239==="function"&&io&&(io.played||0)>=6){const al=st.filter(r=>r.id!==cid&&r.id!==nx&&(r.played||0)>=5);
+   for(const r of al){const f=(forma239(r)||[]).join("");if(f==="WWWWW")C("w5"+r.id,"🚀",`${_corto2456(nm(r))}: cinque vinte di fila`,`${nm(r)} non si ferma più: cinque vittorie nelle ultime cinque, e adesso ha ${r.pts} punti.`);
+    if(f==="LLLLL")C("l5"+r.id,"🌧️",`${_corto2456(nm(r))}: cinque perse di fila`,`${nm(r)} non sa più vincere: cinque sconfitte nelle ultime cinque, ferma a ${r.pts} punti.`);}
+   const gf=[...st].sort((a,b)=>(b.gf||0)-(a.gf||0)),ga=[...st].sort((a,b)=>(a.ga||0)-(b.ga||0));
+   if(gf[0].id===cid&&(gf[0].gf||0)>(gf[1]&&gf[1].gf||0))C("att"+(W>19),"⚽","Nessuno segna quanto voi",`${io.gf} gol: è il miglior attacco del campionato. Dietro c'è ${nm(gf[1])} con ${gf[1].gf}.`);
+   if(ga[0].id===cid&&(ga[0].ga||0)<(ga[1]&&ga[1].ga||0))C("dif"+(W>19),"🧱","Nessuno subisce meno di voi",`${_gol2456(io.ga||0)} ${io.ga===1?"subito":"subiti"}: è la miglior difesa del campionato. Il portiere fa finta di niente.`);
+   const vi=st.filter(r=>r.id!==cid&&Math.abs((r.pts||0)-(io.pts||0))<=2).length;if(vi>=4)C("mucch"+(W>13)+(W>26),"🚦",`${vi+1} squadre in pochissimi punti`,`Altre ${vi} squadre sono a due punti da voi, o meno. Basta una domenica per ritrovarsi molto più su, o molto più giù.`);
+   const cp=st[0];if(cp&&cp.id!==cid&&cp.id!==nx&&st[1]&&(cp.pts||0)-(st[1].pts||0)>=5)C("fuga"+cp.id,"🏃",`${_corto2456(nm(cp))} è in fuga`,`${nm(cp)} ha ${cp.pts} punti, ${(cp.pts||0)-(st[1].pts||0)} più della seconda.`);}
+  {const L=leagueGoalsOf(p),q=io&&(io.gf||0)>=8?L/io.gf:0;if(q>=0.3&&L<=io.gf)C("quota"+(W>13)+(W>26),"🧮",q>=0.5?"Metà dei gol sono tuoi":"Un gol su tre è tuo",`La squadra ne ha fatti ${io.gf} in campionato, ${L} portano la tua firma.`);}
+  {const pc=(h)=>{const x=fatte.filter(m=>!!m.isHome===h);return x.length>=4&&x.every(m=>m.result.won||m.result.drew)?x.length:0;},c=pc(true),t=pc(false);if(c)C("casa"+(W>19),"🏟️","In casa non avete ancora perso",`${c} partite di campionato in casa, nessuna sconfitta.`);if(t)C("fuori"+(W>19),"🚌","Fuori casa non avete ancora perso",`${t} trasferte di campionato, nessuna sconfitta. L'autista vuole un premio.`);
+   let z=0;for(let i=fatte.length-1;i>=0&&!(fatte[i].result.awayScore>0);i--)z++;if(z>=3)R("zero"+z,"🧤",`Da ${z} partite zero gol subiti`,`Ultime ${z} di campionato senza prendere gol. L'ultima contro ${fatte[fatte.length-1].opponentName}.`);}
+  /* il rivale di sempre */
+  {const r=p.rival,a=(r&&r.totalGoals)||0,b=p.totalGoals||0;if(r&&r.name&&a>=5&&b>=5&&Math.abs(a-b)<=6)C("riv"+(a>b?"su":a<b?"giu":"pari")+(W>19),"🆚",a===b?`Tu e ${_cog2459(r.name)}, pari: ${a} gol`:a>b?`${_cog2459(r.name)} ha ${_gol2456(a-b)} più di te`:`${_gol2456(b-a).replace(/^u/,"U")} più di ${_cog2459(r.name)}`,`Gol in carriera: tu ${b}, ${r.name} ${a}. Nessuno dei due ammette di contarli.`);}
+  /* il tuo lavoro */
+  {const N={velocità:"Velocità",tecnica:"Tecnica",fisico:"Fisico",mentalità:"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};for(const k in N){const v=Math.round((p.stats||{})[k]||0);if(v>=69&&v%5===4)C("at_"+k+v,"🏋️",`${N[k]} ${v}: uno e fanno ${v+1}`,`${N[k]} è a ${v}. Un altro po' di lavoro in allenamento e arrivi a ${v+1}.`);}}
+}catch(_e){}const h=comuni.length?Math.abs(hashStr("segno2459|"+(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)))%comuni.length:0;return[...rari,...comuni.slice(h),...comuni.slice(0,h)];}
+const _cap2459=(t)=>String(t).charAt(0).toUpperCase()+String(t).slice(1),_cog2459=(n)=>{const a=String(n||"").trim().split(/\s+/);return a.length>1?a.slice(1).join(" "):a[0];},_fam2459=(k)=>String(k).replace(/_.*|\d.*|true|false/g,"");
+function segno2459(p){try{if(_no2459()||!p||(p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const m=p.segno2459,v=m&&m.s===(p.season||1)?m.v||[]:[],u=v.length?_fam2459(v[v.length-1]):"";if(m&&m.s===(p.season||1)&&m.w===(p.week||1)&&v.length){const x=segni2459(p).find(y=>y.k===v[v.length-1]);if(x)return x;}/* stessa settimana: stesso segno, anche dopo aver riaperto il gioco */
+  return segni2459(p).find(x=>v.indexOf(x.k)<0&&_fam2459(x.k)!==u)||null;}catch(_e){return null;}}
+function memSegno2459(p,k){const m=p.segno2459,s=p.season||1,v=m&&m.s===s?m.v||[]:[];return v.indexOf(k)>=0?p:{...p,segno2459:{s,w:p.week||1,v:[...v,k].slice(-40)}};}
 /* [giro 2457 · PO-2684] I MOMENTI DELLE SOSTE E DI FINE STAGIONE. Misurato su due carriere di tre stagioni: nelle soste (9, 19, 28, 35) e a
    campionato finito (39) usciva un impulso qualunque del mazzo, lo stesso che poteva capitare in una settimana di gara. Ora in quelle
    settimane la scelta (che c'era gia', una a settimana) e' di quella settimana e parla di fatti veri: classifica, gare, gol, voti, prossima
