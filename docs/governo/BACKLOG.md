@@ -650,6 +650,20 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2501 | 24/12 | giro 2274: camera sul compagno nel tiro fuori | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
 | PO-2525 | 24/12 | giro 2298: colori delle scene fuori partita più veloci | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
 | PO-2535 | 24/12 | giro 2308: volto scelto alla creazione nei provini | giro (treno 25/12) | FATTO — su main con la 7.999.704 (25/12) | — | — | — | — |
+| PO-2374 | 24/12 | giro 2147: il difensore interviene una volta sola nel duello perso | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2396 | 24/12 | giro 2169: censimento scatti negli highlights (rapporto) | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2416 | 24/12 | giri 2189-2191: tiri che non passano dentro ai difensori, punizione rasoterra | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2489 | 24/12 | giro 2262: insegna dello stadio appoggiata alla tribuna | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2502 | 24/12 | giro 2275: camera su compagno e portiere dopo la respinta lunga | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2510 | 24/12 | giro 2283: ingresso in campo senza salti | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2511 | 24/12 | giro 2284: braccia ferme col corpo fermo | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2512 | 24/12 | giro 2285: niente scatto a ogni falcata | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2513 | 24/12 | giro 2286: ritiro, il pallone lo passa il preparatore | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2514 | 24/12 | giro 2287: ritiro, riposo seduti sulla panca | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2520 | 24/12 | giro 2293: stadi | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2521 | 24/12 | giro 2294: piazzale di cemento di giorno | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2526 | 24/12 | giro 2299: censimento ingresso in campo (rapporto) | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2536 | 24/12 | giro 2309: teste rasate con il tono della figurina | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
