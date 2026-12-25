@@ -21884,9 +21884,18 @@ function _g874(){try{return _g868()&&!(typeof window!=='undefined'&&window.__CPM
 let _w874=null;
 /* le ossa si prendono dallo scheletro di una maglia DISEGNATA (un corpo puo' portare piu' scheletri: prendere l'ultimo osso col nome giusto
    mescolava la spalla di uno scheletro con la mano di un altro) */
+/* [giro 2168 · PO-2395] SCATTO ALL'INIZIO DEL GIOCO: le cache delle ossa della presa (b874) e dello scambio di maglia (b1025, a1025l,
+   a1025r, g1031l/r gambe, v1031 vita del corpo) erano proprieta' normali di userData, con dentro la maglia disegnata (vis) e le ossa. Object3D.copy (SkeletonUtils.clone in
+   _passoNaturale7/_profilo76) fa JSON.stringify(userData): la maglia si scriveva intera, trame comprese (toDataURL). Misurato nella partita
+   vera senza banco, corpi accesi, processore x2: 386 ms di JS in un solo fotogramma appena parte il gioco (copie di «Scene» con a1025).
+   Come il giro 1952: non enumerabili = non copiate; le funzioni restituiscono le stesse ossa, la copia di misura non le usa. Rosso
+   __CPM_NO_G2168 (proprieta' normali). Guardiano `npm run copie-2168`. */
+function _nc2168(u,k,v){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2168){u[k]=v;return;}}catch(_e){}
+  try{const d=Object.getOwnPropertyDescriptor(u,k);if(d&&!d.enumerable){u[k]=v;return;}if(d)delete u[k];}catch(_e){}
+  Object.defineProperty(u,k,{value:v,enumerable:false,writable:true,configurable:true});}
 function _ossa874(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b874&&u.b874.sk&&u.b874.vis&&u.b874.vis.visible)return u.b874;let R=null;
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={sk:o.skeleton,vis:o};for(const b of o.skeleton.bones){if(b.name==='upperarm_r')B.U=b;else if(b.name==='lowerarm_r')B.F=b;else if(b.name==='hand_r')B.H=b;else if(b.name==='middle_01_r')B.M=b;}
-    if(B.U&&B.F&&B.H&&B.M&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});u.b874=R;return R;}
+    if(B.U&&B.F&&B.H&&B.M&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});_nc2168(u,'b874',R);return R;}
 function _dis874(root){try{const B=root&&root.userData&&root.userData.b874;if(!B)return;for(const b of [B.U,B.F,B.H]){const u=b.userData;if(u.q874o){if(b.quaternion.equals(u.q874o))b.quaternion.copy(u.q874i);u.q874o=null;}}}catch(_e){}}
 /* centro del palmo destro (mondo) */
 function _palmo874(root,out){const B=_ossa874(root);if(!B)return null;B.U.parent.updateWorldMatrix(true,true);const T=THREE,a=new T.Vector3(),b=new T.Vector3();B.H.getWorldPosition(a);B.M.getWorldPosition(b);return out.copy(a).add(b).multiplyScalar(0.5);}
@@ -21926,14 +21935,14 @@ function _presa874(root,S,r,sx,w){try{const B=_ossa874(root);if(!B||typeof THREE
 /* [giro 1025 PO-1214] le ossa che contano nello scambio di maglia, dallo scheletro di una maglia DISEGNATA (come _ossa874) */
 function _ossa1025(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.b1025&&u.b1025.vis&&u.b1025.vis.visible)return u.b1025;let R=null;
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='hand_l')B.hl=b;else if(b.name==='hand_r')B.hr=b;else if(b.name==='head')B.te=b;else if(b.name==='spine_03')B.pe=b;else if(b.name==='pelvis')B.ba=b;}
-    if(B.hl&&B.hr&&B.te&&B.pe)R=B;});u.b1025=R;return R;}
+    if(B.hl&&B.hr&&B.te&&B.pe)R=B;});_nc2168(u,'b1025',R);return R;}
 /* [giro 1025] LE BRACCIA DELL'ABBRACCIO: IK a due ossa (stessa geometria della presa 874: coseno nel piano del gomito della posa) per le due
    braccia di ciascuno. Bersagli sulla SCHIENA dell'altro: la destra sopra la sua spalla sinistra (scapola), la sinistra sotto il suo braccio
    destro (fianco, dietro); due pacche della destra. Si disfa in testa al fotogramma (_dis1025, come _dis874). */
 let _w1025=null;
 function _braccio1025(root,lato){if(!root)return null;const u=root.userData||(root.userData={});const K='a1025'+lato;if(u[K]&&u[K].vis&&u[K].vis.visible)return u[K];let R=null;
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='upperarm_'+lato)B.U=b;else if(b.name==='clavicle_'+lato)B.C=b;else if(b.name==='lowerarm_'+lato)B.F=b;else if(b.name==='hand_'+lato)B.H=b;}
-    if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});u[K]=R;return R;}
+    if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});_nc2168(u,K,R);return R;}
 function _dis1025(root){try{if(!root||!root.userData)return;for(const K of ['a1025l','a1025r']){const B=root.userData[K];if(!B)continue;for(const b of [B.U,B.F,B.C]){if(!b)continue;const u=b.userData;if(u.q1025o){if(b.quaternion.equals(u.q1025o))b.quaternion.copy(u.q1025i);u.q1025o=null;}}}}catch(_e){}}
 function _ik1025(B,tgt,w,giu){try{if(!B||!(w>0))return false;const T=THREE;const W=_w1025||(_w1025={s:new T.Vector3(),el:new T.Vector3(),hn:new T.Vector3(),D:new T.Vector3(),e:new T.Vector3(),e2:new T.Vector3(),nr:new T.Vector3(),pp:new T.Vector3(),t:new T.Vector3(),q:new T.Quaternion(),pw:new T.Quaternion(),uw:new T.Quaternion(),lw:new T.Quaternion()});
   B.U.parent.updateWorldMatrix(true,true);for(const b of [B.U,B.F]){const u=b.userData;(u.q1025i||(u.q1025i=new T.Quaternion())).copy(b.quaternion);}
@@ -21987,7 +21996,7 @@ function _clav1031(B,tgt,w){try{if(!B||!B.C||!(w>0)||!B.C.parent)return false;co
    ossa sul punto della caviglia di prima, il piede tiene il suo orientamento nel mondo (la punta non si alza). Si disfa in _disG1031. */
 function _gamba1031(root,lato){if(!root)return null;const u=root.userData||(root.userData={});const K='g1031'+lato;if(u[K]&&u[K].vis&&u[K].vis.visible)return u[K];let R=null;
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='thigh_'+lato)B.U=b;else if(b.name==='calf_'+lato)B.F=b;else if(b.name==='foot_'+lato)B.H=b;else if(b.name==='pelvis')B.P=b;}
-    if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});u[K]=R;return R;}
+    if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});_nc2168(u,K,R);return R;}
 let _wg1031=null;
 function _gambe1031(root,dx,dz){try{if(!root)return 0;const T=THREE;const W=_wg1031||(_wg1031={t:new T.Vector3(),fq:new T.Quaternion(),pq:new T.Quaternion()});let k=0;const fermo=!(Math.abs(dx)+Math.abs(dz)>1e-4);
   {const B0=_gamba1031(root,'l');const P=B0&&B0.P;if(P&&P.parent&&!fermo){/* la gamba tesa non arriva: sporgendosi il bacino scende (4,5 cm a 14 cm di sporgenza), le ginocchia si piegano appena */const up=P.userData;(up.p1031i||(up.p1031i=new T.Vector3())).copy(P.position);P.parent.updateWorldMatrix(true,false);P.getWorldPosition(W.t);W.t.y-=0.045*Math.min(1,Math.hypot(dx,dz)/0.14);P.parent.worldToLocal(W.t);P.position.copy(W.t);P.updateMatrixWorld(true);(up.p1031o||(up.p1031o=new T.Vector3())).copy(P.position);}}/* da fermo si annota dove sta il piede; sporgendosi lo si tiene li' (la radice disegnata puo' seguire il corpo con un fotogramma di ritardo: misurato 2,9 mm col calcolo dallo spostamento) */
@@ -22285,7 +22294,7 @@ const _OSSA1031=[['spine_01',0.14],['clavicle_l',0.08],['clavicle_r',0.08],['spi
 let _w1031=null;
 function _vossa1031(root){if(!root)return null;const u=root.userData||(root.userData={});if(u.v1031&&u.v1031.vis&&u.v1031.vis.visible)return u.v1031;let R=null;
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const M={};for(const b of o.skeleton.bones)M[b.name]=b;const L=[];for(const [n,tau] of _OSSA1031){if(M[n])L.push({b:M[n],tau,n});}if(L.length===_OSSA1031.length)R={vis:o,L,M};});
-  if(R)R.L.forEach(x=>{const ud=x.b.userData;ud.f1031=x.b.quaternion.clone();ud.i1031=new THREE.Quaternion();ud.o1031=null;});u.v1031=R;return R;}
+  if(R)R.L.forEach(x=>{const ud=x.b.userData;ud.f1031=x.b.quaternion.clone();ud.i1031=new THREE.Quaternion();ud.o1031=null;});_nc2168(u,'v1031',R);return R;}
 function _dis1031(root){try{_disG1031(root);const R=root&&root.userData&&root.userData.v1031;if(!R)return;for(const x of R.L){const u=x.b.userData;if(u.o1031){if(x.b.quaternion.equals(u.o1031))x.b.quaternion.copy(u.i1031);u.o1031=null;}}}catch(_e){}}
 /* ruota un osso di ang (radianti) attorno a un asse del MONDO, lasciando fermi i figli rispetto a lui */
 function _ruota1031(b,ax,ang){const W=_w1031;b.parent.updateWorldMatrix(true,false);b.parent.getWorldQuaternion(W.pq);W.dq.setFromAxisAngle(ax,ang);W.bq.copy(W.pq).multiply(b.quaternion);W.bq.premultiply(W.dq);b.quaternion.copy(W.pq.invert().multiply(W.bq));}
