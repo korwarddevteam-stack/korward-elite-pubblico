@@ -24,6 +24,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   await page.addInitScript(() => { window.__CPM_NO_G1770 = 1; });/* il giro 1770 ha il suo guardiano */
+  await page.addInitScript(() => { window.__CPM_NO_G2447 = 1; });/* [giro 2447] il costo degli arredi si confronta dalla camera su cui e' tarato: da vicino il braccio spoglio corre di piu' e il rapporto cambia senza che il verde rallenti */
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1172 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });

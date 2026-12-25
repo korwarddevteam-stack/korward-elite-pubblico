@@ -73,16 +73,21 @@ const SCENE = {
   mare2: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 6, w: 1 } } } }],
   mare3: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 1, w: 1 } } } }],
 };
+/* [giro 2508 · PO-2735] la citta' vera del club: `<scena>@<id del club>`, es. parata@sal, pullman@sal, pullmangiorno@sal, autografi@sal. Nel pullman il club
+   e' quello di casa (in trasferta si vede la citta' di chi ospita); i dati del club sono quelli veri del gioco (CLUBS). */
+const CITTA2508 = { parata: 'club', primavera0: 'club', primavera1: 'club', primavera2: 'club', primavera5: 'club', pullman: 'opp', pullmangiorno: 'opp', pullmansera: 'opp', autografi: 'club', impegno: 'club', presentazione0: 'club', presentazione1: 'club', presentazione5: 'club', ritiro: 'club', aereo: 'opp', ufficio: 'club', firma: 'club' };
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE);
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const ris = fs.existsSync(new URL('censimento.json', OUT)) ? JSON.parse(fs.readFileSync(new URL('censimento.json', OUT))) : {};
 for (const nome of scelte) {
-  const [comp, props] = SCENE[nome];
+  const [base, idClub] = nome.split('@'), [comp, props0] = SCENE[base]; const props = { ...props0 };
   const ctx = await b.newContext({ viewport: { width: +(process.env.CPM_VP || '412x915').split('x')[0], height: +(process.env.CPM_VP || '412x915').split('x')[1] }/* [giro 1750] CPM_VP=384x758 = telefono di Antonio */, deviceScaleFactor: +(process.env.CPM_DSF || 1) }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (process.env.CPM_FLAGS) await page.addInitScript(f => Object.assign(window, f), JSON.parse(process.env.CPM_FLAGS));/* [giro 1029] bandiere del banco (bracci rossi) e foto a DSF 2 */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
+  if (idClub) { const vero = await page.evaluate(id => { const k = CLUBS.find(q => q.id === id); return k && { id: k.id, n: k.n, a: k.a, c: k.c, c2: k.c2, p: k.p, lg: k.lg, nat: k.nat, std: (typeof CLUB_STADIUMS !== 'undefined' && CLUB_STADIUMS[k.id]) || null }; }, idClub);
+    if (!vero) throw new Error('club ' + idClub + ' non trovato'); props[CITTA2508[base]] = vero; if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
   const heap0 = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0);
   const mont = await page.evaluate(([comp, props, alto]) => {
     try {
