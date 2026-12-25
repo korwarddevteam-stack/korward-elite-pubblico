@@ -16533,6 +16533,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          avanza verso la porta che attacca (noi x crescente, loro x decrescente) a passo di conduzione. Il corpo lo guida un canale solo:
          l'eroe dal suo driver ordinario (bersaglio _post31.tx/tz), un compagno/avversario dal canale _carry526 (fuori dal driver di
          formazione e dalla separazione per costruzione). Il pallone lo scrive solo qui, firmato «vincitore» nel testimone F2. */
+      /* [giro 2143 PO-2370, rosso __CPM_NO_G2143] IL DIFENSORE CHE MURA IL COMPAGNO ARRIVA PRIMA DEL TIRO. Visto in partite vere (film-1700,
+             politica «assist», notte: seme 230 h2 e seme 231 h2 «Uno-due con HOWARD», esito murato): mentre il compagno controllava nessuno gli
+             stava davanti, e al calcio il difensore (giro 726: il piu' vicino, quasi sempre alle spalle) entrava in scivolata da fuori quadro,
+             di lato o da dietro, quando il pallone era gia' partito. Ora, dal passaggio dell'eroe e per tutta la consegna di un tiro che il motore ha deciso murato, il difensore
+             piu' vicino al punto di chiusura gli va incontro e chiude la linea verso la porta (2,2 u davanti al ricevente): al tiro e' gia' li' e il muro del giro 726
+             sceglie lui, a un passo. Esito invariato. */
+          {const _rm=sr.current._arRcv||passTargetMesh;const _F43=sr.current._ch2143;if(_F43&&_F43.k===P.hlSitKey&&hlPostArcType==="assist_shot")_F43.fin=1;/* partito il tiro, il muro e' del giro 726 */
+      if(isResult&&!(_F43&&_F43.k===P.hlSitKey&&_F43.fin)&&hlPostArcType!=="assist_shot"&&_rm&&_rm.parent&&P.hlOutcomeKind==="chance"&&P.hlMate298==="blocked"&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2143||window.__CPM_NO_ASSIST298||window.__CPM_NO_G726))){try{
+            let C43=sr.current._ch2143;if(!C43||C43.k!==P.hlSitKey||C43.r!==_rm){C43=sr.current._ch2143={k:P.hlSitKey,r:_rm,m:null};let _bd=16;const _gx0=GOAL_LINE_X-_rm.position.x,_gz0=-_rm.position.z,_gl0=Math.hypot(_gx0,_gz0)||1,_q0x=_rm.position.x+_gx0/_gl0*2.2,_q0z=_rm.position.z+_gz0/_gl0*2.2;
+              sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];const _m=pp&&pp.mesh;if(!src||src.team!=='away'||src.gk||!_m||_m===awayGkMesh)return;const _d=Math.hypot(_m.position.x-_q0x,_m.position.z-_q0z);if(_d<_bd){_bd=_d;C43.m=_m;}});}
+            const _dm=C43.m;if(_dm){const _gx=GOAL_LINE_X-_rm.position.x,_gz=-_rm.position.z,_gl=Math.hypot(_gx,_gz)||1;const _sd=(_dm.position.z>=_rm.position.z?1:-1)*0.5;
+              const _qx=_rm.position.x+_gx/_gl*2.2-_gz/_gl*_sd,_qz=_rm.position.z+_gz/_gl*2.2+_gx/_gl*_sd;_dm._carry526={x:_qx,z:_qz,t:0.3};
+              if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2143=window.__CPM_G2143||{});W[String(P.hlSitKey)]={d:+Math.hypot(_dm.position.x-_qx,_dm.position.z-_qz).toFixed(2),dr:+Math.hypot(_dm.position.x-_rm.position.x,_dm.position.z-_rm.position.z).toFixed(2)};}catch(_e){}}}}catch(_e2143){}}}
       {const _q31=sr.current._post31;
        if(_q31&&(!isResult||_q31.k!==P.hlSitKey||!P.hlDef||(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)))sr.current._post31=null;
        else if(_q31&&ballArcActive&&_q31.win&&_q31.win!==hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;_q31.win._carry526={x:_q31.tx,z:_q31.tz,t:0.6};}/* in volo: il vincitore va incontro al punto d'arrivo */

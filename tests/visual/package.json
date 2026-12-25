@@ -23,6 +23,7 @@
     "rientro-2139": "node rientro-2139.mjs && CPM_ROSSO=1 node rientro-2139.mjs",
     "consegna-2140": "node consegna-2140.mjs && CPM_ROSSO=1 node consegna-2140.mjs",
     "spazza-2142": "node spazza-2142.mjs && CPM_ROSSO=1 node spazza-2142.mjs",
+    "muro-compagno-2143": "node muro-compagno-2143.mjs && CPM_ROSSO=1 node muro-compagno-2143.mjs",
     "compagno-sbaglia-2141": "node compagno-sbaglia-2141.mjs && CPM_ROSSO=1 node compagno-sbaglia-2141.mjs",
     "ingresso-1564": "node ingresso-1564.mjs",
     "origine-lenta-1565": "node origine-lenta-1565.mjs",
