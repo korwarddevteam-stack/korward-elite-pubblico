@@ -3957,7 +3957,11 @@ function _spog861(ruolo,pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TE
    pixel di PELLE al bordo della calotta (cov8 sfumato). Ora pesa solo sui pixel del ritratto cotto piu' vicini al colore dei capelli (R.ca)
    che a quello della pelle (R.pe), con una fascia di 0,04: la chioma resta come il giro 869 (anche le chiome chiare: un peso sulla sola
    luminanza le faceva arancioni), la pelle all'attaccatura prende il fattore della pelle. Solo ufficio (chiave di programma |h1311). */
-const UFF1311={D:[1.049,1.267,1.089],e:[-0.224,-0.073,-0.179]};
+const _g2507=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2507);
+/* [giro 2507 · PO-2734 «migliora tutti i dettagli 3D»] AL COLLOQUIO IL MISTER AVEVA IL VISO SBIANCATO (sei allenatori su sei). La regola 1311 era tarata col primo
+   piano del testimone, che inquadra la bocca: la parte del viso piu' in ombra sotto la luce dall'alto. A schermo fronte e guance andavano al bianco. Ritarata sul
+   FOTOGRAMMA vero accanto al ritratto; la chioma (C2230) con meno blu: i grigi uscivano celesti. Guardiano viso-ufficio-2507, rosso __CPM_NO_G2507. */
+const UFF1311={D:_g2507()?[0.64,0.62,0.50]:[1.049,1.267,1.089],e:[-0.224,-0.073,-0.179]};
 const _g1311=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1311);
 function _uff1311(pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_UFF1311)||null,S=t||UFF1311;if(!pg)return [1,1,1];
   return [0,1,2].map(k=>S.D[k]*Math.pow(Math.max(1e-3,_lin470(pg[k])),S.e[k]));}catch(_e){return [1,1,1];}}
@@ -4885,8 +4889,10 @@ function resa240(scena,tod,fase){try{const t=(typeof _CPM_TEST!=='undefined'&&_C
 /* [giro 1879 · PO-2106] BRACCIA E GAMBE DEL COLORE DEL VISO. La compensazione delle luci di ogni scena e' tarata sul VISO; le braccia prendono piu' luce (guardano in
    alto) e uscivano molto piu' chiare del viso (fino a +24 di luminosita'): fuori dal viso si applica un fattore per scena e ruolo, MISURATO col guardiano
    viso-braccia-1879 (rapporto viso/avambraccio in lineare, dalla camera vera). Rosso __CPM_NO_G1879. */
+if(_g2507()&&!(typeof window!=='undefined'&&window.__CPM_NO_G869))C2230.ufficio={mister:[0.50,0.66,0.76]};/* [giro 2507] */
 const CORPO1879={'impegno-spot':{eroe:[0.69,0.57,0.62]},'impegno-scuola':{eroe:[0.70,0.61,0.68]},sala1187:{eroe:(typeof window!=='undefined'&&window.__CPM_NO_G2505)?[1,1,1]:[0.94,1.09,1.08]}/* [giro 2505] mani sul tavolo */,infermeria:(typeof window!=='undefined'&&window.__CPM_NO_G2506)?{eroe:[0.46,0.32,0.27],medico:[0.84,0.57,0.45]}:{eroe:[0.44,0.38,0.33],medico:[0.80,0.68,0.55]},'autografi-883':{eroe:[0.50,0.46,0.48]},
   festa:{eroe:[1.29,1.30,1.84],compagno:[1.15,1.25,1.6]},spogliatoio:{eroe:[0.60,0.625,0.92],compagno:[0.66,0.62,0.78]},'ritiro-day':{tutti:(typeof window!=='undefined'&&window.__CPM_NO_G2344)?[0.57,0.40,0.32]:[0.75,0.60,0.54]}/* [giro 2344 · PO-2571] di giorno mani e avambracci uscivano arancioni accanto al viso (mano/viso 17 di mediana, avambraccio 9): rimisurati, 5 e 3 */,'ritiro-dusk':{tutti:[0.65,0.74,0.61]}};
+if(_g2507())CORPO1879.ufficio={mister:[0.67,0.64,0.59]};/* [giro 2507] mani e collo come il viso */
 const _cr1879=new Map();
 function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
   const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
