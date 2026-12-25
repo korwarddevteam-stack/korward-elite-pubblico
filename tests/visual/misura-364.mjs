@@ -102,7 +102,11 @@ export function metriche(run) {
   for (let i = 1; i < F.length; i++) { const a = F[i - 1], b = F[i]; if (a.cut || b.cut || a.sk !== b.sk) continue; const dt = b.ck - a.ck;
     const db = Math.hypot(b.b[0] - a.b[0], b.b[2] - a.b[2]); const passoArco = (b.arc && b.arc[3] > 0) ? Math.hypot(b.arc[0] - a.b[0], b.arc[1] - a.b[2]) : 0;
     /* un passo lungo dentro un arco e' velocita' x intervallo: salto solo se supera di 3 u il passo atteso a 60 u/s di scena */
-    if (db > sb.d && db > 60 * dt + 3) sb = { d: +db.toFixed(1), dt: +dt.toFixed(3), ws: b.ws, src: b.src, a: +(b.ck).toFixed(2), dopo: i >= n0 ? 1 : 0, arc: b.arc ? 1 : 0 };
+    /* [giro 2211 PO-2438] nell'introduzione uno scarto oltre 12 u si chiude d'un colpo per scelta (giro 1565, scrittore velo1565):
+       nella partita vera succede sotto il nero pieno dell'ingresso (misurato: seme 1, highlight 2, 35,4 u, fotogrammi neri), sul
+       banco la scena forzata non ha quel nero e il passo dal punto della scena prima sembrava un salto (2 cross su 14) */
+    const velo2211 = b.ph === 'hl_intro' && db > 12 && !process.env.CPM_NO_G2211;
+    if (!velo2211 && db > sb.d && db > 60 * dt + 3) sb = { d: +db.toFixed(1), dt: +dt.toFixed(3), ws: b.ws, src: b.src, a: +(b.ck).toFixed(2), dopo: i >= n0 ? 1 : 0, arc: b.arc ? 1 : 0 };
     const dc = Math.hypot(b.c[0] - a.c[0], b.c[1] - a.c[1], b.c[2] - a.c[2]); if (dc > scam.d && dc > 40 * dt + 2) scam = { d: +dc.toFixed(1), dt: +dt.toFixed(3), a: +b.ck.toFixed(2), dopo: i >= n0 ? 1 : 0 };
     const dhh = Math.hypot(b.h[0] - a.h[0], b.h[1] - a.h[1]); if (dhh > sh.d && dhh > 20 * dt + 1.5) sh = { d: +dhh.toFixed(1), dt: +dt.toFixed(3), a: +b.ck.toFixed(2), dopo: i >= n0 ? 1 : 0 }; }
   m.saltoPalla = sb.d ? sb : null; m.saltoCam = scam.d ? scam : null; m.saltoEroe = sh.d ? sh : null;

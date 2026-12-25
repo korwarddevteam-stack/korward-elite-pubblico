@@ -7,7 +7,7 @@
      deriva   = quanto il bacino si stacca di lato dal punto logico rispetto al primo fotogramma (u).
      verde: almeno 3 tuffi · avanzata <= 0,6 u e deriva <= 0,6 u in OGNI tuffo e in ogni fotogramma · nei fotogrammi con la parata stretta
             del giro 996 (peso >= 0,9) il bacino disegnato sta dentro il quadro (|ndc| <= 0,9);
-     rosso (__CPM_NO_G1200, il gioco di prima): avanzata mediana >= 1,5 u (misurato prima: 2,5-3,9 u in 5 tuffi su 7).
+     rosso (__CPM_NO_G1200, il gioco di prima): avanzata del tuffo peggiore >= 1,5 u e bacino fuori quadro in almeno 20 fotogrammi (giro 2032).
    Misurato: vedi docs/sviluppo/RAPPORTO-giro1001.md.   Uso: node portiere-1200.mjs [CPM_ARMI=verde,rosso] */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -41,7 +41,9 @@ for (const arm of ARMI) {
     }
   } else {
     if (AV.length < 3) g.push('rosso: solo ' + AV.length + ' tuffi visti: non giudicato');
-    else if (!(med(AV) >= 1.5)) g.push('rosso: il difetto non si vede (avanzata mediana ' + med(AV) + ', attesa >= 1,5)');
+    /* [giro 2032] stessa soglia (1,5 u) sul tuffo peggiore, piu' il quadro: dai giri 1682-1688 due tuffi su tre non vanno piu' verso il campo nemmeno
+       a correzione spenta (0,14-0,22 u) e la mediana non vedeva il terzo (3,3-3,5 u) ne' il bacino fuori quadro (81 fotogrammi su 95, verde 0) */
+    else if (!(Math.max(...AV) >= 1.5) || FQ.length < 20) g.push('rosso: il difetto non si vede (avanzata massima ' + Math.max(...AV) + ', attesa >= 1,5; fuori quadro ' + FQ.length + ', attesi >= 20)');
   }
 }
 if (g.length) { console.log('❌ portiere-1200'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }

@@ -15,7 +15,7 @@ const prepara = async p => { await p.addInitScript(f => { Object.assign(window, 
   window.requestAnimationFrame = cb => RAF(ts => { const F = window.__F1950; if (!F.on) return cb(ts); const a = performance.now(); try { cb(ts); } finally { F.js.push(performance.now() - a); F.t.push(ts); } }); }, FLAGS); };
 const { page } = await apriPartita780(b, port, { name: 'Pro1950' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-const cdp = await page.context().newCDPSession(page); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 400 });
+const cdp = await page.context().newCDPSession(page); await cdp.send('Profiler.enable'); if (process.env.CPM_RIGHE) await cdp.send('Debugger.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 400 });
 await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 120000 }).catch(() => {});
 const codaVuota = async () => { let ok = 0; for (let i = 0; i < 480 && ok < 6; i++) { const n = await page.evaluate(() => { try { return _MCQ496.length; } catch (e) { return 0; } }); ok = n === 0 ? ok + 1 : 0; await sleep(500); } };
 async function misura(nome, durata, finito) {
@@ -37,8 +37,12 @@ async function misura(nome, durata, finito) {
   console.log(`=== ${nome}: ${fr} fotogrammi in ${sec.toFixed(1)} s (CPU x${CPU}) · ciclo JS mediana ${q(0.5)} ms · 90° ${q(0.9)} ms · per fotogramma: JS ${pf(cat.js)} · disegno sw ${pf(cat.program)} · spazzino ${pf(cat.gc)} · riposo ${pf(cat.idle)} ms`);
   { const d = k => (m1[k] || 0) - (m0[k] || 0); console.log(`  pagina per fotogramma: calcoli del layout ${(d('LayoutCount') / Math.max(1, fr)).toFixed(2)} (${(d('LayoutDuration') * 1000 / Math.max(1, fr)).toFixed(2)} ms) · stili ${(d('RecalcStyleCount') / Math.max(1, fr)).toFixed(2)} (${(d('RecalcStyleDuration') * 1000 / Math.max(1, fr)).toFixed(2)} ms)`); }
   for (const [k, v] of Object.entries(self).sort((a, b) => b[1] - a[1]).slice(0, TOP)) console.log(`  ${pf(v).padStart(7)} ms/fot ${k}`);
+  if (process.env.CPM_RIGHE) { const re = new RegExp(process.env.CPM_RIGHE), per = (profile.endTime - profile.startTime) / Math.max(1, profile.samples.length) / 1000, R = {}; let src = null;
+    for (const n of profile.nodes) { if (!re.test(n.callFrame.functionName) || !n.positionTicks) continue; for (const pt of n.positionTicks) { R[pt.line] = (R[pt.line] || 0) + pt.ticks * per; } if (!src && n.callFrame.scriptId) src = n.callFrame.scriptId; }
+    let L = []; try { L = (await cdp.send('Debugger.getScriptSource', { scriptId: src })).scriptSource.split('\n'); } catch (e) {}
+    for (const [ln, v] of Object.entries(R).sort((a, b) => b[1] - a[1]).slice(0, +(process.env.CPM_RIGHE_N || 15))) console.log(`  ${pf(v).padStart(7)} ms/fot riga ${ln}: ${(L[ln - 1] || '').trim().slice(0, 150)}`); }
   if (process.env.CPM_CHI) { const par = new Map(); for (const n of profile.nodes) for (const c of (n.children || [])) par.set(c, n.id); const re = new RegExp(process.env.CPM_CHI); const chi = {};
-    profile.samples.forEach((id, i) => { const cf = byId.get(id).callFrame; if (!re.test(cf.functionName)) return; let x = par.get(id);
+    profile.samples.forEach((id, i) => { const cf = byId.get(id).callFrame; if (!re.test(cf.functionName)) return; let x = par.get(id); if (process.env.CPM_CATENA) { const c = [cf.functionName]; let y = x; while (y && c.length < 60) { const q = byId.get(y).callFrame; const nm = q.functionName || '(anon)'; if (c[c.length - 1] !== nm && c[c.length - 1] !== nm + '*') c.push(nm); else c[c.length - 1] = nm + '*'; if (!/three\.min/.test(q.url || '')) break; y = par.get(y); } const k = c.join('<'); chi[k] = (chi[k] || 0) + (dt[i + 1] || 0) / 1000; return; }
       while (x) { const q = byId.get(x).callFrame; if (!re.test(q.functionName) && !/three\.min/.test(q.url || '') && !(process.env.CPM_CHI_SALTA && new RegExp(process.env.CPM_CHI_SALTA).test(q.functionName))) { const k = `${q.functionName || '(anon)'}:${q.lineNumber + 1}`; chi[k] = (chi[k] || 0) + (dt[i + 1] || 0) / 1000; break; } x = par.get(x); } });
     for (const [k, v] of Object.entries(chi).sort((a, b) => b[1] - a[1]).slice(0, 10)) console.log(`  chi chiama ${process.env.CPM_CHI}: ${pf(v)} ms/fot da ${k}`); }
   if (process.env.CPM_PROF_OUT) fs.writeFileSync(`${process.env.CPM_PROF_OUT}-${nome}.cpuprofile`, JSON.stringify(profile));

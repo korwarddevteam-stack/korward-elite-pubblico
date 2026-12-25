@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+/* [giro 2286 · PO-2513] TIRI DEL RITIRO: IL PALLONE NON RICOMPARE SUL PUNTO. Orologio finto (1/30 s), posizione di ogni pallone visibile a ogni passo, per tre tiri interi (20 s).
+   Verde: nessun pallone fa piu' di 1,3 m in un passo (il tiro ne fa 0,8), due palloni nuovi arrivano rotolando sul punto (velocita' che cala, fermi all'arrivo) e quello calciato si ferma a terra da solo.
+   Rosso __CPM_NO_G2286: al tiro dopo il pallone salta dalla porta al dischetto (oltre 5 m in un passo). */
+import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs';
+const conta = `const P=window.__P1610,S=P.s;if(!S)return;const W=window.__W86=window.__W86||{};S.updateMatrixWorld(true);S.traverseVisible(o=>{const g=o.isMesh&&o.geometry&&o.geometry.parameters;if(!g||g.radius!==0.11||g.widthSegments!==24)return;const p=new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);(W[o.uuid]=W[o.uuid]||[]).push([P.t,p.x,p.y,p.z]);});`;
+async function giro(b, porta, flag) { let W; const r = await apri(b, porta, 'ritiro', { conta, props: { modo: 'tiri' }, flag, sec: 20, eti: 'g2286' + flag.length, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__W86); return k(); }; } });
+  const o = { palloni: Object.keys(W || {}).length, salto: 0, arrivi: 0, fermi: 0, err: r.pe.concat(r.err1610 || []) };
+  for (const L of Object.values(W || {})) { const v = L.map((q, i) => i ? Math.hypot(q[1] - L[i - 1][1], q[2] - L[i - 1][2], q[3] - L[i - 1][3]) : 0); o.salto = Math.max(o.salto, ...v.slice(1)); const spot = q => Math.abs(Math.hypot(q[1], q[3]) - 14) < 0.05;
+    const f = L[L.length - 1]; if (!spot(L[0]) && L.some(spot)) { const i = L.findIndex(spot), w = v.slice(Math.max(1, i - 60), i); if (w[0] > w[w.length - 1] * 3 && w[w.length - 1] < 0.05) o.arrivi++; }
+    if (spot(L[0]) && !spot(f) && v.slice(-20).every(x => x < 0.02) && f[2] < 0.15) o.fermi++; } o.salto = +o.salto.toFixed(2); return o; }
+const srv = await startServer(), b = await launchBrowser(), [v, x] = await Promise.all([giro(b, srv.address().port, []), giro(b, srv.address().port, ['__CPM_NO_G2286'])]); await b.close(); srv.close(); console.log('verde', JSON.stringify(v)); console.log('rosso', JSON.stringify(x));
+const ko = []; if (v.palloni !== 8 || x.palloni !== 4) ko.push('non giudicato: palloni ' + v.palloni + '/' + x.palloni); if (v.err.length) ko.push(v.err[0]); if (!(v.salto <= 1.3)) ko.push('un pallone salta di ' + v.salto + ' m'); if (!(v.arrivi >= 2)) ko.push('palloni passati al tiratore: ' + v.arrivi); if (!(v.fermi >= 2)) ko.push('palloni calciati fermi a terra: ' + v.fermi); if (!(x.salto > 5)) ko.push('il rosso non cade: ' + x.salto);
+console.log(ko.length ? '❌ pallone-ritiro-2286 ' + ko.join(' · ') : '✅ pallone-ritiro-2286: verde col verde, rosso col rosso'); process.exit(ko.length ? 1 : 0);

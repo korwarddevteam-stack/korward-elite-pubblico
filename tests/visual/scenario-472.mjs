@@ -21,7 +21,9 @@ export const AVV472 = { n: 'FC Altmuhl', a: 'ALT' };
    base 95df3216: «scenario cambiato»). Cerca-scenario-625 su 9 nomi: nessuno rifa' i nove gol; «FC Altmuhl» (3-1) e «FC Grauwiese» (4-0) danno
    lo stesso riquadro (vittoria + «Sostituito al 78'» + fuochi) con quattro gol, come il caso originale del giro 472 (3-1). Si tiene «FC Altmuhl»:
    il tabellino e' piu' corto di quello del 1040, ma il riquadro e' quello pieno; dichiarato qui, soglie invariate. */
-export const SCENARIO472 = { mio: 3, loro: 1, min: /Sostituito al 78'/, festa: /Fuochi d'artificio/ };
+/* [giro 2242 · PO-2469, 25/12] sulla 7.999.698 la stessa partita finisce 3-0 (base e ramo uguali): stesso riquadro pieno, vittoria + «Sostituito
+   al 78'» + fuochi, un gol in meno nel tabellino. Si aggiorna qui, dichiarato; soglie invariate. */
+export const SCENARIO472 = { mio: 3, loro: 0, min: /Sostituito al 78'/, festa: /Fuochi d'artificio/ };
 
 export async function fissaAvversario472(page, avv = AVV472) {/* [giro 625] avv: solo per la sonda cerca-scenario-625 */
   return page.evaluate((A) => {
