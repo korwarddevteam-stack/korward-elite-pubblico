@@ -13888,6 +13888,16 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     {_isHero&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.85)",marginTop:4,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ La serata di presentazione — la tua gente ti chiama</div>}
                   </div>
                 </div>);})()}
+              {phase==="walkout"&&!walkHold74&&!att196&&context!=="trial"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2561)&&(()=>{/* [giro 2561 · PO-2788] lo speaker di casa parla quando il tabellone se n'e' andato: stesso posto, mai insieme */
+                const _inC=isNatCtx||isMatchHome,_s=speaker2561({casa:homeTeamObj,ospite:awayTeamObj,stagione:player.season,turno:player.week,neutro:isNatCtx,eroeInCasa:_inC,titolare:!benchStart,num:player.jerseyNum||10,eroe:player.name,tod:timeOfDay});
+                const _om={textShadow:"0 1px 4px rgba(0,0,0,0.75)"};
+                return(<div data-cpm="speaker2561" data-lv={_s.lv} style={{position:"absolute",left:0,right:0,bottom:_g1439?"max(6%, 66px)":"6%",zIndex:14,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 10px",animation:"logoIn 0.5s ease-out 5.2s both, tvOut225 0.9s ease-in 12.6s forwards"}}>
+                  <div style={{width:"100%",maxWidth:440,padding:"10px 14px",borderRadius:RAD.md,textAlign:"center",color:TINTE.testo,background:"linear-gradient(180deg,rgba(24,35,56,0.62),rgba(24,35,56,0.5))",border:"1px solid rgba(255,255,255,0.14)",borderTop:`3px solid ${scoreHomeCol||"#3b82f6"}`}}>
+                    <div style={{fontSize:FS.caption,fontWeight:700,color:"rgba(255,255,255,0.8)",..._om}}>{_s.chi}</div>
+                    <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.35,marginTop:2,..._om}}>«{_s.t}»</div>
+                    {_s.e&&<div style={{fontSize:_s.lv===2?FS.title:FS.subhead,fontWeight:900,lineHeight:1.25,marginTop:5,color:_inC?TH.goldText:TINTE.testo,..._om,animation:"logoIn 0.5s ease-out 7.4s both"}}>{_s.e}</div>}
+                  </div>
+                </div>);})()}
               {phase==="walkout"&&inno206&&(
                 <div data-cpm="inno206" style={{position:"absolute",left:0,right:0,top:"11%",zIndex:14,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 10px",animation:"logoIn 0.6s ease-out"}}>
                   <div style={{padding:"6px 16px",borderRadius:RAD.pill,background:"linear-gradient(180deg,rgba(24,35,56,0.62),rgba(24,35,56,0.5))",border:`1px solid ${_compCol}66`,color:TINTE.testo,fontFamily:FONT_TV,fontWeight:800,fontSize:FS.bodyLg,letterSpacing:2,textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.6)"}}>🎵 {inno206==="nazionale"?"Inni nazionali":"Inno della competizione"}</div>

@@ -2375,7 +2375,7 @@
    }
   },
   "music/menu/429-c-stadio.ogg": {
-   "evento": "nessuno (candidato non scelto dal PO, giro 430)",
+   "evento": "serata di presentazione nei grandi club, ad anni alterni (giro 2562 PO-2789); per il menu il PO ha scelto un altro brano (giro 430)",
    "cc0": true,
    "candidato": "C",
    "titolo": "Fever Stadium (bpm165)",
@@ -2408,7 +2408,7 @@
    }
   },
   "music/menu/429-c-stadio.mp3": {
-   "evento": "nessuno (candidato non scelto dal PO, giro 430)",
+   "evento": "serata di presentazione nei grandi club, ad anni alterni (giro 2562 PO-2789); per il menu il PO ha scelto un altro brano (giro 430)",
    "cc0": true,
    "candidato": "C",
    "titolo": "Fever Stadium (bpm165)",

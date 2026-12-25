@@ -5233,6 +5233,43 @@ const VOCI2559=[
 /* a/b: le due battute (l'articolo segue il nome dello stadio) · nome: come si chiama l'evento, che non sempre e' una serata */
 function voce2559(club,stagione,youth,stadio){const t=tema2559(club,stagione,youth),V=VOCI2559[t.lv],i=t.seme%3;
   return{a:V.a[i]+" "+prep1775('al',stadio||'Stadio').trim(),b:V.b[(t.seme>>>2)%3],t,nome:t.lv===0?"Festa di presentazione":t.ora==='night'?"Serata di presentazione":"Presentazione al tramonto"};}
+/* [giro 2560 · PO-2787, Antonio 25/12 12:56 «si deve distinguere in generale se l'eroe gioca in una squadra piccola o un club più prestigioso»] L'ARRIVO
+   DELL'EROE nel club nuovo era la stessa pagina di riquadri per tutti. Ora e' la scena della festa (stesso stadio, stessa citta', stessi arredi) con lui solo:
+   il suo cognome sullo striscione e sullo schermo, il suo numero nel cielo dei droni. Nel club piccolo qualche centinaio di persone raccolte dietro al campo,
+   nel club grande decine di migliaia, di piu' se arriva un nome (ovr, popolarita'), di meno in prestito. La festa non e' mai quella della squadra dello stesso
+   anno ne' quella dell'arrivo di prima (player.arrivi2560), e i fuochi qui non ci sono. Rosso __CPM_NO_G2560 = i riquadri. Guardiano arrivo-2560. */
+function _g2560(){try{return _g2559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2560);}catch(_e){return true;}}
+function tema2560(club,o){const c=club||{},q=o||{},lv=livello2413(c),s=Math.max(1,q.stagione|0),h=Math.abs(hashStr(String(q.nome||'eroe')+'|arrivo|'+String(c.id||c.n||'x')));
+  const no=[tema2559(c,s).id,'fuochi'].concat((q.ultimi||[]).slice(-1)),L=TEMI2559[lv].filter(t=>no.indexOf(t.id)<0);
+  let t=L[(h+s)%L.length];try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TEMA2559)t=TEMI2559[lv].find(x=>x.id===window.__CPM_TEMA2559)||t;}catch(_e){}
+  let cap=20000;try{cap=stadiumConfigFor(c,null).capacity;}catch(_e){}
+  const fama=Math.max(0,Math.min(1,.42+((+q.ovr||60)-(+(c.p!=null?c.p:c.prestige)||60)+12)/45+((+q.pop||20)-40)/220))*(q.prestito?.6:1),j=(h%997)/997;
+  const sp=Math.round(lv===0?Math.min(cap*.5,140+520*fama+110*j):lv===1?Math.min(cap*.55,1500+6500*fama+900*j):cap*(.34+.6*fama));
+  /* poca gente sta insieme: solo i posti a meta' delle due tribune lunghe, entro raccolta metri dal centro */
+  const f=Math.min(1,sp/cap),racc=lv===0?17:lv===1?30:0,r=lv===2?f:Math.min(.96,f*(lv===0?22:2.6)),z=lv===2?f:0;
+  return{...t,lv,seme:h+s*97,lato:(h+s)%2?1:-1,spettatori:sp,riemp:{ovest:r,est:r,sud:z,nord:z},raccolta:racc,
+    arrivo:{cogn:cognome2560(q.nome),num:(q.num|0)||10}};}
+/* il cognome che ci sta su uno striscione */
+function cognome2560(n){const w=String(n||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return'';let k=w.length-1;while(k>1&&/^(de|di|da|del|della|van|von|der|den|dos|el|al|la|le|lo)$/i.test(w[k-1]))k--;return w.slice(k).join(' ').toUpperCase().slice(0,16);}
+const VOCI2560=[
+  {t:["Oggi da noi c'è una faccia nuova","Ve l'avevamo promesso","Finalmente è qui"],m:["Ecco la sua maglia","La maglia è pronta","Da oggi è uno di noi"],
+   g:["👥 I tifosi del paese sono venuti a stringergli la mano.","☕ Dopo la foto, un caffè con tutti al chiosco.","📸 Il fotografo del giornale locale ha già finito il rullino.","🧒 I ragazzini del vivaio aspettano un autografo a bordo campo."]},
+  {t:["Il nuovo acquisto","Benvenuto tra noi","La città lo aspettava"],m:["Questa maglia adesso è sua","Il suo nuovo numero","Guardatela bene"],
+   g:["📣 La curva gli ha già dedicato il primo coro.","📰 I giornalisti si contendono le prime domande.","🤝 Il presidente gli stringe la mano a bordo campo.","🧣 Dagli spalti piovono le prime sciarpe."]},
+  {t:["Il grande colpo del mercato","Il mondo ci guarda","È il momento che aspettavate"],m:["Una maglia che pesa","Il suo numero, la vostra storia","Guardate questa maglia"],
+   g:["🏟️ Lo stadio canta il suo nome.","📸 Fotografi da tutta Europa a bordo campo.","🛍️ La sua maglia è già in vetrina allo store del club.","📺 La presentazione va in diretta tv."]}];
+/* [giro 2561 · PO-2788, Antonio 25/12 12:56 «più il club è piccolo o grande, più la presentazione deve essere in pompa magna oppure più semplice»] LO SPEAKER
+   ALL'INGRESSO IN CAMPO: parla quello della squadra di casa, alla buona nel campo di paese, da grande evento nello stadio di un top club; cambia di partita in
+   partita e chiama l'eroe solo se parte titolare (in casa col suo numero, fuori fra gli ospiti). Rosso __CPM_NO_G2561. Guardiano speaker-2561. */
+const SPEAKER2561=[
+  ["Benvenuti {S}! Il bar resta aperto fino al fischio d'inizio.","Prova, prova… si sente? Ecco i nostri ragazzi!","C'è un furgone bianco davanti al cancello, spostatelo. Intanto, un applauso ai nostri!","Ci conosciamo tutti, ma oggi fatevi sentire lo stesso!","Grazie a chi ha segnato le righe stamattina. Entrano le squadre!"],
+  ["Benvenuti {S}! Entrano {H} e {A}.","Su le sciarpe, entra la vostra squadra!","Bentornati a casa vostra. Contro {A} serve la vostra voce!","Tutti in piedi: entra {H}!","Novanta minuti, una voce sola. Ecco i vostri ragazzi!"],
+  ["Signore e signori, benvenuti {S}!","Luci sul campo, occhi sul tunnel: entra {H}!","Il mondo è collegato con noi. In piedi per {H}!","Una sola voce, da una curva all'altra: ecco {H}!","Questa è una notte per grandi squadre. Ecco {H}!"]];
+function speaker2561(o){const h=o.casa||{},lv=livello2413(h),nome=c=>String((c&&(c.n||c.name))||'').replace(/\s+U18$/,''),L=SPEAKER2561[lv],giorno=o.tod&&o.tod!=='night';
+  const i=Math.abs(hashStr(String(h.id||h.n||'')+'|'+(o.stagione|0)))+(o.turno|0);
+  const st=o.neutro?'':getStadiumName(h),t=(giorno&&lv===2&&i%5===4?"Oggi si gioca per la storia. Ecco {H}!"/* «una notte» solo di sera */:L[i%5]).replace('{S}',st?prep1775('al',st)+st:'').replace('{H}',nome(h)).replace('{A}',nome(o.ospite)).replace(/ ([!.])/g,'$1');
+  const n=o.num|0,nm=String(o.eroe||'').trim();let e='';if(o.titolare&&nm)e=o.eroeInCasa?(lv===0?`Col ${n}, il nostro ${nm}!`:lv===1?`Numero ${n}: ${nm}!`:`Con il numero ${n}… ${nm.toUpperCase()}!`):(lv===0?`E fra gli ospiti, col ${n}, ${nm}.`:`Per gli ospiti, numero ${n}: ${nm}.`);
+  return{lv,t,e,chi:lv===0?"🎤 Al microfono":"🔊 Lo speaker"};}
 /* il cielo di giorno e al tramonto (di notte resta quello del giro 1179) */
 function _cielo2559(T,scene,ora){const R=280,sg=new T.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI*.54),p=sg.attributes.position,C=[],c=new T.Color(),S=ora==='day'?[[0,'#dcebf5'],[.12,'#b4d6f0'],[.45,'#6fa9dc'],[1,'#3f7fc4']]:[[0,'#ffcf94'],[.08,'#f7b083'],[.18,'#c99a9c'],[.32,'#8a90b8'],[1,'#34508c']];
   for(let i=0;i<p.count;i++){const f=Math.max(0,Math.asin(Math.max(-1,Math.min(1,p.getY(i)/R)))/(Math.PI/2));let k=0;while(k<S.length-2&&f>S[k+1][0])k++;c.set(S[k][1]).lerp(new T.Color(S[k+1][1]),Math.min(1,Math.max(0,(f-S[k][0])/(S[k+1][0]-S[k][0]))));C.push(c.r,c.g,c.b);}
@@ -5242,7 +5279,7 @@ function _cielo2559(T,scene,ora){const R=280,sg=new T.SphereGeometry(R,24,14,0,M
    o a punti per tipo, mosso dallo shader: nessuna allocazione per fotogramma. La fila sta a z 6, il chiamato avanza fino a z 10,4: l'arredo sta dietro (z < 1). */
 function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,stagione,dpr}=o,W={},id=tema.id,lv=tema.lv,notte=tema.ora==='night',xm=(N-1)/2*SP;
   let q=(tema.seme*2654435761)>>>0;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
-  const lin=c=>new T.Color(c).convertSRGBToLinear(),sig=String((club&&club.a)||'FC').toUpperCase().slice(0,3),nome=String((club&&club.n)||'').toUpperCase(),tempo=[],vivi=[],BO=[],CI=[],LA=[];let mDroni=null;
+  const AR=tema.arrivo||null,lin=c=>new T.Color(c).convertSRGBToLinear(),sig=String((club&&club.a)||'FC').toUpperCase().slice(0,3),nome=AR&&AR.cogn?'BENVENUTO '+AR.cogn:String((club&&club.n)||'').toUpperCase(),tempo=[],vivi=[],BO=[],CI=[],LA=[];let mDroni=null;
   const lum=c=>{const k=new T.Color(c);return .3*k.r+.6*k.g+.1*k.b;},c1=homeHex,c2=Math.abs(lum(awayHex)-lum(homeHex))<.18?(lum(homeHex)>.5?'#1b2130':'#f4f4f2'):awayHex,F="'Barlow Condensed',Arial,sans-serif";
   const box=(x,y,z,a,b,c,col,rx,ry,rz)=>BO.push([x,y,z,a,b,c,col,rx||0,ry||0,rz||0]),cil=(x,y,z,r,h,col,rx,rz)=>CI.push([x,y,z,r,h,r,col,rx||0,0,rz||0]);
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;};
@@ -5277,12 +5314,12 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
   const fontane=(X,z,al)=>{const O=[];X.forEach((x,i)=>{O.push(x,.3,z,i);cil(x,.15,z,.16,.3,'#20242c');});shader(inst(new T.PlaneGeometry(1,1),X.length,{of:O}),0,'attribute vec4 of;varying vec2 u;varying float s;void main(){u=uv;s=of.w;vec4 p=modelViewMatrix*vec4(of.xyz+vec3(0.,uv.y*'+al.toFixed(1)+'*(.25+.75*min(1.,k+.0)),0.),1.);p.x+=position.x*2.2;gl_Position=projectionMatrix*p;}',
       'varying vec2 u;varying float s;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){float x=(u.x-.5)*2.,y=u.y,o=0.;for(int i=0;i<3;i++){float f=float(i);float w=.10+.62*y*y+f*.05;float cx=x/w;vec2 g=vec2(floor(cx*7.+f*3.),floor((y*9.-t*(3.6+f*.7)-h(vec2(floor(cx*7.+f*3.),s))*9.)));float r=h(g+s*3.1+f);vec2 l=vec2(fract(cx*7.+f*3.)-.5,fract(y*9.-t*(3.6+f*.7)-h(vec2(floor(cx*7.+f*3.),s))*9.)-.5);o+=step(.45,r)*smoothstep(.45,.05,length(l*vec2(1.,.7)))*step(abs(cx),1.);}float c=smoothstep(.10,.0,abs(x)/(1.+y))*(1.-y);float a=min(1.,(o*.9+c*1.2))*smoothstep(1.,.45,y)*smoothstep(0.,.03,y);gl_FragColor=vec4(mix(vec3(1.,.72,.32),vec3(1.,.97,.86),1.-y),a);}','fontane2559',{somma:1,vivo:1});W.fontane=X.length;};
   /* lo schermo grande: righe del club che scorrono, la sigla che passa, i punti del LED */
-  const led=(a,b,y,z)=>{const t=tela(512,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';scrivi(g,sig,w/2,h/2+8,226,470);}),g=new T.PlaneGeometry(a,b),A=lin(c1),B=lin(c2);
+  const led=(a,b,y,z)=>{const t=tela(512,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';if(AR&&AR.cogn)scrivi(g,AR.cogn+' '+AR.num,w/2,h/2+8,AR.cogn.length>8?150:190,486);else scrivi(g,sig,w/2,h/2+8,226,470);}),g=new T.PlaneGeometry(a,b),A=lin(c1),B=lin(c2);
     const m=shader(g,0,'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}','varying vec2 u;uniform sampler2D m;uniform vec3 A,B;uniform vec2 d;void main(){vec2 p=u*d;float r=smoothstep(.46,.5,fract((p.x+p.y*.6)*.16-t*.10))*smoothstep(1.,.96,fract((p.x+p.y*.6)*.16-t*.10));vec3 c=A*mix(.42,.72,r);float x=p.x/(d.y*2.3)-t*.045;float s=texture2D(m,vec2(fract(x),clamp((p.y/d.y-.5)*1.12+.5,0.,1.))).r;c=mix(c,B,s);float o=smoothstep(.03,.0,abs(u.y-.5)-.47);c=mix(B*.8,c,o);c*=1.05+.25*k;vec2 q=abs(fract(p*9.)-.5);float g=smoothstep(.5,.36,max(q.x,q.y));float f=clamp(1.3-fwidth(p.x)*9.*1.4,0.,1.);c*=mix(.9,.55+.55*g,f);gl_FragColor=vec4(pow(c,vec3(.4545)),1.);}','led2559',{scrive:1,vivo:1,u:{m:{value:t},A:{value:new T.Vector3(A.r,A.g,A.b)},B:{value:new T.Vector3(B.r,B.g,B.b)},d:{value:new T.Vector2(a,b)}}});
     m.material.transparent=false;m.material.side=T.FrontSide;m.material.extensions={derivatives:true};m.position.set(0,y,z);W.led=1;tela2559.push(t);},tela2559=[];
   /* i droni: due disegni nel cielo (lo scudo con la sigla), ogni punto e' un drone */
   const droni=()=>{const n=460,D=(f)=>{const c=document.createElement('canvas');c.width=120;c.height=120;const g=c.getContext('2d');g.fillStyle=g.strokeStyle='#fff';f(g);const d=g.getImageData(0,0,120,120).data,L=[];for(let y=0;y<120;y+=2)for(let x=0;x<120;x+=2)if(d[(y*120+x)*4+3]>128)L.push([x/60-1,1-y/60]);for(let i=L.length-1;i>0;i--){const j=rn()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]];}return L;};
-    const scudo=g=>{g.lineWidth=3.2;g.beginPath();g.moveTo(18,12);g.lineTo(102,12);g.lineTo(102,62);g.quadraticCurveTo(102,96,60,114);g.quadraticCurveTo(18,96,18,62);g.closePath();g.stroke();},A=D(scudo),B=D(g=>scrivi(g,sig,60,56,sig.length>2?52:66,74)),P=[],Q=[],C=[];const nA=Math.min(A.length,Math.round(n*.45));
+    const scudo=g=>{g.lineWidth=3.2;g.beginPath();g.moveTo(18,12);g.lineTo(102,12);g.lineTo(102,62);g.quadraticCurveTo(102,96,60,114);g.quadraticCurveTo(18,96,18,62);g.closePath();g.stroke();},A=D(scudo),B=D(g=>AR?scrivi(g,String(AR.num),60,56,78,74):scrivi(g,sig,60,56,sig.length>2?52:66,74)),P=[],Q=[],C=[];const nA=Math.min(A.length,Math.round(n*.45));
     for(let i=0;i<n;i++){const s=i<nA,L=s?A:B,e=L[i%L.length];P.push(e[0]*6.4+(i>=nA&&i-nA>=L.length?(rn()-.5)*.16:0),e[1]*6.4,0);Q.push((i%23-11)*1.1,-11+((i/23)|0)*.4,rn()*6.28);const c=lin(s?(lum(c1)>.12?c1:'#ffffff'):(lum(c2)>.25?c2:'#ffffff'));const mx=Math.max(c.r,c.g,c.b,.01);C.push(c.r/mx,c.g/mx,c.b/mx);}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('ca',new T.Float32BufferAttribute(Q,3));g.setAttribute('co',new T.Float32BufferAttribute(C,3));
     const m=shader(g,0,'attribute vec3 ca,co;uniform float px;varying vec3 vC;void main(){float f=smoothstep(0.,1.,clamp((t0*.32-ca.z*.09),0.,1.));vec3 p=mix(vec3(ca.xy,0.),position,f);p.x+=sin(t*.7+ca.z)*.06;p.y+=sin(t*.9+ca.z*2.)*.06;float a=sin(t*.28)*.38;p.xz=vec2(p.x*cos(a),p.x*sin(a));vC=co*(.8+.2*sin(t*3.+ca.z*4.));vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=px*.36/-v.z;}'.replace('void main','uniform float t0;void main'),'varying vec3 vC;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(vC,vec3(1.),smoothstep(.4,.0,d)),smoothstep(1.,.1,d));}','droni2559',{punti:1,somma:1,u:{px:{value:900*dpr},t0:{value:0}}});m.position.set(-3.5,21.5,-20)/* sullo sguardo della camera quando si allarga sull'eroe */;W.droni=n;mDroni=m;};
@@ -5290,7 +5327,7 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
   const telefoni=()=>{const P=[];if(posti)for(const k of ['lati','curvaSud','curvaNord']){const L=posti[k];if(L)for(let i=0;i<L.length;i+=4)if(rn()<.16)P.push(L[i],L[i+1]+.55,L[i+2]);}if(!P.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));shader(g,0,'uniform float px;varying float a;void main(){float s=dot(position,vec3(3.1,7.7,1.9));a=.45+.55*smoothstep(-.3,.6,sin(t*(.6+fract(s)*.9)+s));vec4 p=modelViewMatrix*vec4(position+vec3(sin(t*1.6+s)*.10,0.,0.),1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(px*.95/-p.z,5.,24.);}','varying float a;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(.93,.96,1.),a*(smoothstep(1.,.2,d)*.5+smoothstep(.45,.2,d)));}','telefoni2559',{punti:1,somma:1,u:{px:{value:900*dpr}}});W.telefoni=P.length/3;};
   const striscione=(x,y,z,a,b,mano,ry)=>{const PX=Math.min(1024,Math.round(a*90)),t=tela(PX,Math.round(PX*b/a),(g,w,h)=>{g.fillStyle=mano?'#efe9dc':c1;g.fillRect(0,0,w,h);if(mano){for(let i=0;i<60;i++){g.fillStyle=`rgba(120,110,90,${rn()*.05})`;g.fillRect(rn()*w,0,2+rn()*8,h);}g.fillStyle=lum(c1)>.75?'#2a2f3a':c1;const s=mano;let X=w*.06;g.font=`900 ${h*.62|0}px ${F}`;const k=Math.min(1,w*.88/g.measureText(s).width);g.textBaseline='middle';for(const ch of s){g.save();g.translate(X,h/2+(rn()-.5)*h*.09);g.rotate((rn()-.5)*.10);g.scale(k*(.96+rn()*.08),1);g.fillText(ch,0,0);g.restore();X+=g.measureText(ch).width*k;}g.fillRect(w*.05,h*.88,w*.9,h*.035);}
       else{g.fillStyle=c2;g.fillRect(0,0,w,h*.07);g.fillRect(0,h*.93,w,h*.07);scrivi(g,nome||sig,w/2,h*.53,h*.66|0,w*.92);}});telo(x,y,z,a,b,t,0,ry);};
-  const MANO=['FORZA '+sig+'!','SIAMO TUTTI QUI','AVANTI RAGAZZI','LA NOSTRA SQUADRA'];
+  const MANO=AR&&AR.cogn?['CIAO '+AR.cogn+'!','BENVENUTO '+AR.cogn,AR.cogn+' UNO DI NOI','FORZA '+AR.cogn+'!']:['FORZA '+sig+'!','SIAMO TUTTI QUI','AVANTI RAGAZZI','LA NOSTRA SQUADRA'];
   /* ── le feste ── */
   if(id==='sagra'){const X=[-3,-2,-1,0,1,2,3].map(i=>(i+(N%2)/2)*SP);/* a passo della fila: nessun palo dietro la testa di chi e' chiamato */pali(X,-3.2,5,'#5b4a38');pali(X,-9.5,4.4,'#5b4a38');for(let i=0;i<X.length-1;i++){filo(X[i],4.9,-3.2,X[i+1],4.9,-3.2,.55,13,(x,y,z,k)=>LA.push([x,y,z,k%4===1?c1:k%4===3?'#ffd98a':'#ffe9bd']));filo(X[i],4.3,-9.5,X[i+1],4.9,-3.2,.5,10,(x,y,z)=>LA.push([x,y,z,'#ffe2a8']));}
     [-12,-6.6,-1.2,4.2,9.6].forEach((x,i)=>gazebo(x,-7,0,i%2?'#f1ede2':c1));striscione(0,3.55,-3.1,5.4,.95,MANO[tema.seme%4]);}
@@ -5325,7 +5362,7 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
   let kf=0;W.passo=(el,dt,fine,w,x,zc,chiama)=>{const t=T0();kf=fine?kf+dt:0;for(const u of tempo)u.t.value=t;for(const u of tempo)u.k.value=kf;for(const u of vivi)u.k.value=Math.max(w,Math.min(1,kf));if(mDroni)mDroni.material.uniforms.t0.value=el;if(cono){cono.visible=!!chiama;cono.position.set(x,0,zc);fascio.intensity=chiama?1.5:0;fascio.position.x=x;fascio.target.position.set(x,1,zc);}};
   W.chiudi=()=>{tela2559.forEach(t=>t.dispose());};
   return W;}
-function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,heroNum=0,gkIdx=[],senzaCorpi=false,nomi=null,stagione=1}){
+function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,heroNum=0,gkIdx=[],senzaCorpi=false,nomi=null,stagione=1,arrivo=null/* [giro 2560] il tema dell'arrivo: l'eroe da solo */}){
   /* [7.947 v3 — direttiva PO: «come scenografia puoi usare lo stadio cosi' com'e' nell'as is con
      sovrapposizione delle schermate 2D». Lo stadio non era il problema: lo erano i CH38. Con senzaCorpi
      la scena costruisce lo STADIO VERO e salta i corpi, e le facce arrivano dal 2D sopra. */
@@ -5384,7 +5421,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       }
       const t=new THREE.CanvasTexture(c);t.anisotropy=8;
       _pratoMat=new THREE.MeshStandardMaterial({color:0xffffff,map:t,roughness:0.98});}catch(_e){}}
-    const tema25=_g2559()&&_g2054()&&_g1758()&&_g1179()&&_g225()&&!senzaCorpi?tema2559(club,stagione,youth):null,giorno25=!!tema25&&tema25.ora!=='night';let W25=null;/* [giro 2559 · PO-2786] la festa di quest'anno */
+    const tema25=_g2559()&&_g2054()&&_g1758()&&_g1179()&&_g225()&&!senzaCorpi?(arrivo||tema2559(club,stagione,youth)):null,giorno25=!!tema25&&tema25.ora!=='night';let W25=null;/* [giro 2559 · PO-2786] la festa di quest'anno */
     const pitch=new THREE.Mesh(new THREE.PlaneGeometry(104,68),_pratoMat);const _omb1029=_ombre1029(scene,[pitch]);/* [giro 1029 PO-1219] ombre di contatto */
     pitch.rotation.x=-Math.PI/2;scene.add(pitch);
     /* diagnostica (test-only, spenta in store build): e' la sonda che ha smascherato il prato CIANO — i fari li
@@ -5404,7 +5441,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           _cfg={..._t54,tpl:_t54,crowd:_f54};if(!tema25)_paese2054(THREE,scene,club);ground.visible=!!tema25;}}
       /* [giro 2559] lo stadio vero del club (sagoma, anelli, tetto) e un riempimento diverso per tribuna */
       if(tema25){const _c25=picc54?null:stadiumConfigFor(club||{},null);if(_c25)_cfg={..._c25,tpl:_c25,crowd:computeCrowdContext({context:'career',homeClub:club||{},capacity:_c25.capacity,week:1,season:1})};
-        _cfg.crowd={..._cfg.crowd,fill:tema25.riemp.ovest,awayFill:tema25.riemp.nord};_cfg.riemp2559=tema25.riemp;_cfg.lontani2559=.75;}
+        _cfg.crowd={..._cfg.crowd,fill:tema25.riemp.ovest,awayFill:tema25.riemp.nord};_cfg.riemp2559=tema25.riemp;_cfg.lontani2559=.75;_cfg.raccolta2560=tema25.raccolta||0;}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_SPONSOR23))_cfg={..._cfg,sponsor:sponsorDi947(club)};
       /* [giro 192 · PO-406 «mancano un po' di tifosi alla presentazione»] Foto del PO (telefono, stagione 15): sedute dipinte nelle tele
          degli spalti, NESSUNA persona. In headless la stessa scena ha 13.433 tifosi della folla a sagome (giro 129), che e' un secondo
@@ -5475,9 +5512,9 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
        l'eroe sono total-2 persone): il posto N-2 non lo chiamava nessun beat e l'annuncio saltava da lui all'eroe (misurato 4 salvataggi su 4, «4→6»).
        Ora un corpo per annuncio. Rosso __CPM_NO_G535 (la fila di prima). */
     const _g535=!(typeof window!=='undefined'&&window.__CPM_NO_G535);
-    const N=Math.max(2,Math.min(9,(st.current.total|0)-(_g535?2:1))),SP=4.6,HERO=N-1,LZ=6,STEP=10.4;
-    if(_g1758()&&_prato23){try{_pres1758({T:THREE,scene,homeHex,awayHex,club,larg:(N-1)*SP,piccolo:picc54,tema:tema25});}catch(_e){try{console.warn('pres1758',_e);}catch(_e2){}}}
-    if(tema25){try{W25=allestisci2559({T:THREE,scene,tema:tema25,club,homeHex,awayHex,N,SP,posti:t225.folla&&t225.folla.posti,stagione,dpr:renderer.getPixelRatio()*H()/758});window.__CPM_PRES2559=W25;}catch(_e){W25=null;try{console.warn('pres2559',_e&&_e.stack||_e);}catch(_e2){}}}
+    const N=arrivo?1:Math.max(2,Math.min(9,(st.current.total|0)-(_g535?2:1))),SP=4.6,HERO=N-1,LZ=6,STEP=10.4;
+    if(_g1758()&&_prato23){try{_pres1758({T:THREE,scene,homeHex,awayHex,club,larg:(arrivo?2:N-1)*SP,piccolo:picc54,tema:tema25});}catch(_e){try{console.warn('pres1758',_e);}catch(_e2){}}}
+    if(tema25){try{W25=allestisci2559({T:THREE,scene,tema:tema25,club,homeHex,awayHex,N:arrivo?3:N/* l'arredo resta largo come per tre */,SP,posti:t225.folla&&t225.folla.posti,stagione,dpr:renderer.getPixelRatio()*H()/758});window.__CPM_PRES2559=W25;}catch(_e){W25=null;try{console.warn('pres2559',_e&&_e.stack||_e);}catch(_e2){}}}
     const men=[];const mixers=[];
     const _pat=(typeof kitPatternFor==="function")?kitPatternFor(club||{}):"solid";
     const _num=heroNum|0;
@@ -5803,15 +5840,17 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(_aB)_aB.rotation.set(_aB._base419.x,_aB._base419.y,_aB._base419.z);
           if(_fB)_fB.rotation.set(_fB._base419.x,_fB._base419.y,_fB._base419.z);}}
       let cx,cy,cz,ax,ay,az,fv25=42;const _l25=tema25?tema25.lato:1,_v25=tema25?tema25.lv:2;
-      if(b<=0){const a=-0.5+el*0.055,_R=_t225?72:92;cx=Math.sin(a)*_R;cz=Math.cos(a)*_R;cy=40;ax=0;ay=9;az=0;if(tema25){const g=[36,42,46][_v25],a=.42-.92*Math.exp(-el*.075);/* il giro rallenta e si ferma: chi resta a guardare non finisce dietro la scenografia */cx=Math.sin(a*_l25)*g;cz=Math.cos(a)*g*.92;cy=[9.5,15,20][_v25];ay=[4.5,8,11][_v25];az=-14;}}         /* la panoramica del catino · [giro 225] a raggio 92 il bordo basso del quadro cadeva sulla tribuna sotto la camera (tetto e travi viste dall'alto): a 72 cade sul prato */
+      if(b<=0){const a=-0.5+el*0.055,_R=_t225?72:92;cx=Math.sin(a)*_R;cz=Math.cos(a)*_R;cy=40;ax=0;ay=9;az=0;if(tema25){const g=[36,42,46][_v25],a=.42-.92*Math.exp(-el*.075);/* il giro rallenta e si ferma: chi resta a guardare non finisce dietro la scenografia */cx=Math.sin(a*_l25)*g;cz=Math.cos(a)*g*.92;cy=[9.5,15,20][_v25];ay=(arrivo?[3.2,4.6,5]:[4.5,8,11])[_v25]/* [giro 2560] l'eroe da solo sta sopra i tasti */;az=-14;}}         /* la panoramica del catino · [giro 225] a raggio 92 il bordo basso del quadro cadeva sulla tribuna sotto la camera (tetto e travi viste dall'alto): a 72 cade sul prato */
+      else if(b===1&&arrivo){/* [giro 2560] alle spalle dell'eroe: nome e numero, e davanti a lui i tifosi */const v=cam.aspect<0.62?3.7:4.6;cx=.75*_l25;cy=1.72;cz=LZ-v;ax=-.05*_l25;ay=1.22;az=LZ;}
       else if(b===1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2449)&&cam.aspect<0.62){/* [giro 2449 · PO-2676] la fila vista di taglio, l'eroe in testa: di fronte non ci stava e gli uomini erano puntini in fondo al prato */
         const L=(N-1)*SP,A=9,C=4.2-Math.max(0,Math.min(1.2,(L-13.8)*0.052))/* fila lunga: piu' di taglio, o il primo esce dal bordo */,m=(Math.atan2(C,A)+Math.atan2(C,A+L))/2;cx=L/2+A;cz=LZ+C;cy=1.75;ax=cx-10*Math.cos(m);az=cz-10*Math.sin(m);ay=1.05;}
       else if(b===1){cx=-22*_l25;cy=9.0;cz=40;ax=0;ay=2.0;az=LZ;if(tema25){const f=(N*SP+9)/32;cx*=f;cz=LZ+34*f;cy=_v25===0?4.6:6.4;ay=[2.6,3.2,5.6][_v25];}}                                             /* la squadra schierata */
       else{/* [giro 2449 · PO-2676] CHI VIENE CHIAMATO SI VEDE DA VICINO: a 412x915 era alto un quinto dello schermo, sotto mezzo quadro di tappeto. La camera va piu' vicino;
            nell'ultima ripresa un po' meno, per i fuochi. Rosso __CPM_NO_G2449. */
-        const _v49=!(typeof window!=='undefined'&&window.__CPM_NO_G2449)&&cam.aspect<0.62,d=_v49?((b>=tot-1)?6.2:4.9):(b>=tot-1)?11.4:9.6,_zc=(called?(_g144&&men[pi]?men[pi].position.z:STEP):LZ);cx=hx+d*0.38*(tema25&&b>=tot-1&&Math.abs(hx)>1?Math.sign(hx)*1.3/* [giro 2559] all'eroe si guarda verso il centro: dietro di lui c'e' la festa */:_l25);cy=_v49?1.4:1.62;cz=_zc+d;ax=hx;ay=_v49?0.92:1.15;az=_zc;
+        const _v49=!(typeof window!=='undefined'&&window.__CPM_NO_G2449)&&cam.aspect<0.62,d=_v49?((b>=tot-1)?6.2:4.9):arrivo?7:(b>=tot-1)?11.4:9.6,_zc=(called?(_g144&&men[pi]?men[pi].position.z:STEP):LZ);cx=hx+d*(arrivo?.17:0.38)/* [giro 2560] quasi di fronte: il suo nome sta dietro di lui */*(tema25&&b>=tot-1&&Math.abs(hx)>1?Math.sign(hx)*1.3/* [giro 2559] all'eroe si guarda verso il centro: dietro di lui c'e' la festa */:_l25);cy=_v49?1.4:1.62;cz=_zc+d;ax=hx;ay=_v49?0.92:1.15;az=_zc;
         if(tema25&&_v25&&b>=tot-1){/* [giro 2559] finito il saluto dell'eroe la camera si allarga e alza lo sguardo: la festa si vede tutta */const u=_sm((_t144-4.4)/3);cx+=u*1.1*Math.sign(hx||_l25);cz+=u*(_v25===2?2.2:1.8);ay+=u*(_v25===2?2.1:.8);fv25=42+u*(_v25===2?11:3);/* l'eroe resta almeno un quinto del quadro (serata-vicino-2449) */}}/* [giro 144] la camera segue il chiamato anche quando torna in fila */
-      const k=Math.min(1,dt*2.6);
+      const stacco60=arrivo&&st.current._b60!==b;if(arrivo)st.current._b60=b;/* [giro 2560] fra le tre riprese dell'arrivo si stacca: la carrellata passerebbe attraverso l'eroe */
+      const k=stacco60?1:Math.min(1,dt*2.6);
       cam.position.x+=(cx-cam.position.x)*k;cam.position.y+=(cy-cam.position.y)*k;cam.position.z+=(cz-cam.position.z)*k;
       aim.x+=(ax-aim.x)*k;aim.y+=(ay+Math.sin(el*0.5)*0.06-aim.y)*k;aim.z+=(az-aim.z)*k;
       if(Math.abs(cam.fov-fv25)>.02){cam.fov+=(fv25-cam.fov)*k;cam.updateProjectionMatrix();}
@@ -5892,7 +5931,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
     cam.position.set(Math.sin(-0.5)*80,34,Math.cos(-0.5)*80);tick();
     const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
     window.addEventListener('resize',onR);
-    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);if(W25&&W25.chiudi)W25.chiudi();
+    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);if(W25&&W25.chiudi)W25.chiudi();try{if(W25&&window.__CPM_PRES2559===W25)window.__CPM_PRES2559=null;/* [giro 2560] il testimone porta il passo della festa, cioe' la scena intera: senza questa riga l'ultima serata restava in memoria */}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();
         if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
       try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
@@ -9267,10 +9306,38 @@ if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||"
    CLUB PRESENTATION SCREEN  (Sprint 3 — S3-A)
    Shown after any new signing (transfer or first pro contract)
 ======================================== */
-function ClubPresentationScreen({club,contractType,playerName,onContinue}){
-  const col=club?.col||club?.c||TH.primary;
-  const stadiumName=getStadiumName(club);
-  const COACH_QUOTES=[
+/* [giro 2560 · PO-2787] le tre riprese dell'arrivo: lo stadio, la maglia vista da dietro, il saluto. Le parole che stavano nei riquadri (contratto, mister,
+   atmosfera) stanno qui, una per ripresa. `attesa`: firma e visite mediche passano prima, e due scene 3D insieme non si montano. */
+function ArrivoScena2560({club,contractType,player,attesa,onContinue}){
+  const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
+  useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),450);return()=>clearTimeout(t);},[attesa,su]);
+  const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
+  const V=VOCI2560[T.lv],i=T.seme,ult=b===2,stadio=getStadiumName(club),q=QUOTES2560[Math.abs(hashStr((club?.id||"x")+n))%QUOTES2560.length];
+  const fine=()=>onContinue&&onContinue(T.id),R=[
+    {t:"🎉 Ufficiale · "+(contractType||"Nuovo contratto"),n:club?.n||club?.name||"",s:`🏟️ ${stadio} · ${String(T.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} ${T.lv?"spettatori":"persone"}`},
+    {t:V.m[i%3],n:"Numero "+T.arrivo.num,s:`💬 Il mister: «${q}»`},
+    {t:V.t[(i>>>2)%3],n,s:V.g[(i>>>4)%V.g.length]}][b];
+  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"};
+  return(<div data-cpm="arrivo2560" data-tema={T.id} data-lv={T.lv} style={{position:"fixed",inset:0,zIndex:9000,background:"#050810"}}>
+    {su&&<PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={b} total={3} seed={Math.abs(i)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[n||"eroe"]}/>}
+    <div style={{position:"absolute",left:0,right:0,top:0,display:"flex",justifyContent:"center",padding:"calc(env(safe-area-inset-top, 0px) + 44px) 18px 64px",background:"linear-gradient(180deg,rgba(5,8,16,0.74) 0%,rgba(5,8,16,0.6) 68%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}>{/* il velo segue l'altezza delle parole: col testo ingrandito resta sotto tutte */}
+      <div key={b} data-cpm="arrivo2560-voce" style={{textAlign:"center",animation:"logoIn 0.45s ease-out",maxWidth:460,color:"#fff"}}>
+        {b===0&&<div style={{display:"flex",justifyContent:"center",marginBottom:8}}><TeamBadge team={club} size={64}/></div>}
+        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",color:"rgba(255,255,255,0.85)",...om}}>{R.t}</div>
+        <h1 style={{fontSize:FS.display,fontWeight:900,lineHeight:1.12,margin:"4px 0",color:ult?TH.goldText:"#fff",...om}}>{R.n}</h1>
+        <div style={{fontSize:FS.small,fontWeight:600,lineHeight:1.45,color:"rgba(255,255,255,0.92)",...om}}>{R.s}</div>
+      </div>
+    </div>
+    <div style={{position:"absolute",left:0,right:0,bottom:"calc(env(safe-area-inset-bottom, 0px) + 5%)",display:"flex",justifyContent:"center",padding:"0 18px"}}>
+      <div style={{display:"flex",gap:8,width:"100%",maxWidth:400}}>
+        <Btn v="primary" fw onClick={()=>ult?fine():setB(b+1)}>{ult?`Inizia la tua storia a ${club?.n||"questo club"} →`:"Avanti →"}</Btn>
+        {!ult&&<Btn v="ghost" onClick={fine} style={{flexShrink:0,color:"#fff",background:"rgba(13,15,20,0.72)",borderColor:"rgba(255,255,255,0.85)"}}>Salta</Btn>}
+      </div>
+    </div>
+  </div>);}
+function arrivo2560On(){try{if(!_g2560()||window.__CPM_GLB===false||window.__CPM_NO_PRES200)return false;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+  const g=document.createElement('canvas'),x=g.getContext('webgl');if(!x)return false;const e=x.getExtension('WEBGL_lose_context');if(e)e.loseContext();return true;}catch(_e){return false;}}
+const QUOTES2560=[
     "Sei esattamente il profilo che cercavamo. Benvenuto in famiglia.",
     "Ho visto le tue partite. So già che farai grandi cose con noi.",
     "Qui troverai il campo che meriti. Dai il massimo ogni giorno.",
@@ -9278,6 +9345,12 @@ function ClubPresentationScreen({club,contractType,playerName,onContinue}){
     "Punta a diventare il protagonista di questa stagione. Ci conto.",
     "Non deludermi. So che ne sei capace. Buona fortuna.",
   ];
+function ClubPresentationScreen(p){const [tre]=useState(arrivo2560On);return tre?<ArrivoScena2560 {...p}/>:<ClubPresentationRiquadri {...p}/>;}
+/* la pagina di prima: resta per chi riduce il movimento, senza grafica 3D, e come rosso */
+function ClubPresentationRiquadri({club,contractType,playerName,onContinue}){
+  const col=club?.col||club?.c||TH.primary;
+  const stadiumName=getStadiumName(club);
+  const COACH_QUOTES=QUOTES2560;
   const ATMOS=[
     "📸 I fotografi dei media ti attendono fuori dal centro sportivo.",
     "📣 La curva ha già lanciato un coro con il tuo nome.",
