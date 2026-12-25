@@ -741,3 +741,10 @@ Sonda nuova `corpo-2629.mjs` (orologio finto a 1/30 s): piede appoggiato che str
 - 2630 investimento: col pugno il protagonista scivolava indietro di circa 1,9 m per rimettersi dritto (ora il piede sinistro torna giu', 26 cm); a braccia a V restava in posa da pugile coi piedi che strisciavano per 57 cm (ora 0) e il braccio a mezz'aria (ora lungo il fianco); con la perdita i piedi scivolavano di 24-27 cm (ora 0).
 - Misurate senza difetti: nozze, neonato, mare, dieci acquisti, mental coach, accademia, sei serate del presidente.
 - Guardiano `naturale-2629` (verde + rossi `__CPM_NO_G2629`, `__CPM_NO_G2630`). Verdi anche staff-2576, presidente-2588, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2769 · PO-2996: il ginocchio non scatta (presentazione e spogliatoio)
+- Sintomo: nel ritorno in fila alla presentazione della squadra il ginocchio destro saltava di 11,6 cm in un fotogramma; nello spogliatoio, andando al tunnel, 8 scatti fino a 8 cm.
+- Causa misurata: `_appoggio1718` porta la caviglia sul punto d'appoggio. Con la gamba quasi dritta due centimetri di bersaglio valgono circa 25 gradi di ginocchio (176 → 155 in un fotogramma).
+- Correzione: la correzione del ginocchio rispetto alla clip cambia al massimo di 200 gradi al secondo; la gamba non resta mai piu' lunga del dovuto di oltre 2,4 cm.
+- Dopo: presentazione 3 scatti → 0, spogliatoio 8 → 2 (massimo 5,5 cm). Costo: allo spogliatoio, in un solo fotogramma d'appoggio, la punta scende 0,6 cm in piu' (-3,6 contro -3,0).
+- Guardiano `ginocchio-2769` (verde + rosso `__CPM_NO_G2769`); passi-1718 verde.
