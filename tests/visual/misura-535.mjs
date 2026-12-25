@@ -49,7 +49,7 @@ export async function misuraCaso(browser, srv, caso, rosso) {
       await page.evaluate(bb => window.__CPM_CAREER.apriPresentazione(bb), b);
       let pi = -9; const prima = b > 2 ? out.chiamati[b - 1].pi : -1;
       for (let k = 0; k < 60; k++) { await sleep(150); pi = await page.evaluate(() => window.__CPM_PRES142.pi144); if (b < 2 || (pi != null && pi >= 0 && pi !== prima)) break; }
-      const dom = await page.evaluate(() => { const st = [...document.querySelectorAll('div')].find(d => /SERATA DI PRESENTAZIONE/.test(d.innerText || '') && d.children.length === 3);
+      const dom = await page.evaluate(() => { const st = [...document.querySelectorAll('div')].find(d => /(SERATA|FESTA) DI PRESENTAZIONE|PRESENTAZIONE AL TRAMONTO|SPETTATORI · STAGIONE/.test(d.innerText || '') && d.children.length === 3);
         return { testo: st ? st.children[1].innerText : null }; });
       out.chiamati.push({ beat: b, pi, nome: dom.testo });
     }

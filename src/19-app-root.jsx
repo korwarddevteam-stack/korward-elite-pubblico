@@ -813,7 +813,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
         {onExitToMenu&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🚪 Sessione</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati.</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>{via2549(2649)?"Dal menu cambi salvataggio o inizi una nuova carriera. I progressi restano salvati."/* [giro 2649 · PO-2876] rosso __CPM_NO_G2649 */:"Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati."}</div>
             <Btn v="ghost" fw onClick={()=>{onClose&&onClose();onExitToMenu();}} style={{padding:'12px',fontSize:FS.body}}>🏠 Torna al menu principale</Btn>
           </Card>
         )}{/* [7.149.0] uscita al menu (azzera l'auto-ripresa); presente SOLO durante la carriera, non nelle schermate pre-carriera */}
@@ -823,7 +823,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
             {privacy134On()?<button data-cpm="privacy118" onClick={()=>setPrivacy134(true)} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,background:'transparent',cursor:'pointer',fontFamily:'inherit',color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,boxSizing:'border-box'}}>Informativa sulla privacy</button>/* [giro 134 PO-334] si apre dentro il gioco */
             :<a data-cpm="privacy118" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" onClick={e=>{e.preventDefault();openPrivacy();}} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,textDecoration:'none',boxSizing:'border-box'}}>Informativa sulla privacy</a>}
           </Card>)}
-        <div style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'2px 0 8px'}}>Le impostazioni si salvano automaticamente.</div>
+        {!via2549(2649)&&<div style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'2px 0 8px'}}>Le impostazioni si salvano automaticamente.</div>}
         {_g471()&&po471&&(
           <Card style={{padding:'10px 14px'}}>
             <div data-cpm="collaudo471-on" style={{display:'flex',alignItems:'center',gap:10}}>
@@ -863,7 +863,7 @@ function Lettura234(){
      per gradino con aria-checked; stessa riga e stesso posto dell'interruttore di prima. Rosso __CPM_NO_G235 = l'interruttore unico ×1,3. */
   const gradini235=()=>(
     <div style={{marginBottom:10}}>
-      <span style={{display:'flex',flexDirection:'column',minWidth:0,marginBottom:6}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔠 Testo grande</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Ingrandisce le scritte: due gradini, +15% o +30%</span></span>
+      <span style={{display:'flex',flexDirection:'column',minWidth:0,marginBottom:6}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔠 Testo grande</span>{!via2549(2649)&&<span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Ingrandisce le scritte: due gradini, +15% o +30%</span>}{/* i tre tasti sotto lo dicono */}</span>
       <div role="radiogroup" aria-label="Testo grande" data-cpm="gradini235" style={{display:'flex',gap:6}}>
         {[[0,"Normale"],[15,"+15%"],[30,"+30%"]].map(([v,t])=>(
           <button key={v} role="radio" aria-checked={lv===v} onClick={()=>scegli235(v)} className="cpm-press cpm-t40"
@@ -886,7 +886,7 @@ function Lettura234(){
       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
-      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata. Il ritmo normale resta quello di prima.",sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
+      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata."+(via2549(2649)?"":" Il ritmo normale resta quello di prima."),sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G909)&&<div data-cpm="scossa909">{riga("⚡ Riduci scossa e lampi","In partita: niente scossa dell'inquadratura e niente lampi a schermo. Gli stacchi neri restano.",rs,()=>{const v=!rs;impostaScossa909(v);setRs(v);})}</div>}
     </Card>);
 }

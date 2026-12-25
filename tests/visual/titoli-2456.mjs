@@ -3,7 +3,7 @@
    A. fatti veri su stati costruiti: andata coi gol dell'eroe, ex squadra, sosta, infortunio, partita gia' giocata (mai detta «sosta»), ultima giornata
    B. la frase non contraddice il calendario: risultato, avversaria, giornate che restano
    C. una stagione vera cogli handler del gioco: titoli diversi e memoria scritta nel salvataggio
-   D. in Home il titolo si legge sul tasto «Vivi la settimana» e sulla riga chiusa «La tua settimana» a 360 (testo 130 %), 384 e 412, senza uscire dallo schermo
+   D. in Home il titolo si legge sul tasto «Vivi la settimana» (dal giro 2548 non ripetuto sulla riga chiusa) a 360 (testo 130 %), 384 e 412, senza uscire dallo schermo
    E. nessun errore di pagina
    Uso: CPM_CHROME=... node titoli-2456.mjs [--rosso] (rosso = __CPM_NO_G2456) */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -14,8 +14,8 @@ const base = { name: 'Dino Prova', nation: 'Italia', avatarId: 0, proStatus: 'pr
   stats: Object.fromEntries(['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].map(k => [k, 74])), form: 65, morale: 62, fatigue: 10, coachTrust: 62, popularity: 25, matchHistory: [], log: [],
   contract: { duration: 5, wage: 9000, expiresAtSeason: S + 5 }, estateSeason955: S, campDone: true, presidentModalSeason: S, jerseyNumSeason: S, drawSeen: S, mercatoSeen: S, presentSeason: S };
 async function apri(w, zoom, pl) {
-  const page = await b.newPage({ viewport: { width: w, height: 758 }, deviceScaleFactor: 2 }); await installCdnRoutes(page); page.on('pageerror', e => err.push(e.message.slice(0, 140)));
-  if (zoom) { const c = await page.context().newCDPSession(page); await c.send('Page.enable'); await c.send('Page.setFontSizes', { fontSizes: { standard: Math.round(16 * zoom), fixed: Math.round(13 * zoom) } }).catch(() => {}); }
+  const page = await b.newPage({ viewport: { width: w, height: 758 }, deviceScaleFactor: 2, ...(zoom ? { isMobile: true, hasTouch: true } : {}) }); await installCdnRoutes(page); page.on('pageerror', e => err.push(e.message.slice(0, 140)));
+  if (zoom) await page.addInitScript(z => { const f = () => { const e = document.createElement('style'); e.id = 'testo130'; e.textContent = `html{-webkit-text-size-adjust:${z}% !important;text-size-adjust:${z}% !important}`; document.head.appendChild(e); }; document.head ? f() : addEventListener('DOMContentLoaded', f); }, Math.round(zoom * 100)); /* i testi del gioco sono in px: setFontSizes non li ingrandiva */
   await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_NO_G912 = 1; if (r) window.__CPM_NO_G2456 = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [{ phase: 'career', player: pl || base }, ROSSO]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
@@ -60,7 +60,7 @@ await page.close();
 for (const [w, z] of [[360, 1.3], [384, 0], [412, 0]]) { page = await apri(w, z);
   const at = await page.evaluate(() => { try { const x = settimana2456(window.__CPM_CAREER.snapshot()); return x && x.t; } catch (e) { return null; } });
   const r = await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (!t) return null; t.scrollIntoView({ block: 'center' }); const n = t.querySelector('.cpm-momn400'), q = (n || t).getBoundingClientRect(); return { n: n ? n.innerText : '', dx: q.right, w: innerWidth, sw: document.documentElement.scrollWidth, tasto: [...document.querySelectorAll('button')].filter(e => /vivi la settimana/i.test(e.innerText)).map(e => e.innerText).join('|') }; });
-  ok('D', r && at && r.n === at && r.tasto.toLowerCase().includes(at.toLowerCase()) && r.dx <= r.w && r.sw <= r.w + 1, `${w}${z ? ' testo 130 %' : ''}: riga chiusa «${r && r.n}» · tasto «${r && r.tasto.replace(/\s+/g, ' ')}»`);
+  ok('D', r && at && !r.n && /* [giro 2548 · PO-2775] prima di vivere la settimana il titolo si legge UNA volta, sul tasto: la riga chiusa non lo ripete */ r.tasto.toLowerCase().includes(at.toLowerCase()) && r.dx <= r.w && r.sw <= r.w + 1, `${w}${z ? ' testo 130 %' : ''}: riga chiusa «${r && r.n}» · tasto «${r && r.tasto.replace(/\s+/g, ' ')}»`);
   await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (t) { t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }); await sleep(400); await page.screenshot({ path: `${OUT}home-${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); await page.close(); }
 /* foto a meta' stagione, dal salvataggio della stagione giocata sopra */
 if (meta) { page = await apri(384, 0, { ...meta, weekLived: false }); const foto = async (re, n, apre) => { await page.evaluate(([q, a]) => { const t = [...document.querySelectorAll('button')].find(e => new RegExp(q, 'i').test(e.innerText)); if (t) { if (a) t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }, [re, apre]); await sleep(600); await page.screenshot({ path: `${OUT}${n}-${ROSSO ? 'rosso' : 'verde'}.png` }); };
