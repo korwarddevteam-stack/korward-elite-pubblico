@@ -474,3 +474,33 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 ## Giro 2154 / PO-2381: il pugno al cielo spinge davvero
 
 `parata-838` era rosso dal giro 2021: tre compagni sul pullman con le mani ferme (0,023 contro la soglia 0,05), perche' la spinta era di 7 cm. Ora 18 cm sulla stessa strada, salita piu' svelta della discesa (`_CORSA2154` in src/11): 0,068. Rosso `__CPM_NO_G2154`. Guardiani `parata-838` e `pugno-2021`.
+
+## Giro 2155 · PO-2382 — Parata: ognuno con la sua pelle e il suo volto
+- Visto: sul pullman scoperto tutti con la pelle quasi bianca (249,234,216) e la stessa testa.
+- Causa misurata: `ParataBus3D` era l'unica scena coi corpi a non aspettare l'elenco delle figurine. Aperta su una pagina appena ricaricata, `figurina240` non trovava nessuno: 0 corpi su 17 con figurina e tinta. Se le figurine sono gia' in memoria il difetto non c'e'.
+- Correzione: `voltiPronti225(4000)` nell'attesa dei corpi (src/16). Rosso `__CPM_NO_G2155`.
+- Misura: 17 su 17 con figurina e tinta, 17 volti diversi; differenza viso-avambracci da 8-15 a 1-4 (eroe 15 a 4).
+- Provato e scartato: tagliare il riflesso sulla pelle (differenza 7 invece di 3).
+- Guardiano `npm run parata-figurine-2155` (verde + rosso). `viso-braccia-1879` ora ha l'eroe con la figurina e l'opzione DSF.
+- Foto: `docs/sviluppo/parata-figurine-2155-prima-dopo.jpg`.
+
+## Giro 2156 · PO-2383 — Infermeria e fisioterapia: seduto sul lettino sul serio
+- Visto: dalla camera si guardava dentro i gambali, fra le gambe il pantaloncino pendeva come un sacco, le mani stavano sopra le cosce senza toccarle.
+- Causa misurata: la posa viene da chi si alza da una panca bassa, con le ginocchia 9 cm sopra le anche (pendenza 0,20-0,22); la correzione del pantaloncino da seduti (giro 2012) e le mani sulle cosce (1884) erano collegate solo a spogliatoio e panchina.
+- Correzione (src/16): `_cosceGiu2156` distende le cosce sul lettino tenendo il verso degli stinchi, poi `_gambale2012` e `_maniSu1884` sulla posa ferma. Rosso `__CPM_NO_G2156`.
+- Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
+- Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
+- Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.
+
+## Giro 2218 · PO-2445 — Festa col selfie: in piedi diritti, telefono in mano
+- Visto: chi scattava stava piegato all'indietro con le braccia larghe e il telefono appoggiato al polso.
+- Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
+- Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
+- Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
