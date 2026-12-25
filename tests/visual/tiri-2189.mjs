@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+/* [giri 2189-2191 · PO-2416-2418] GUARDIANO «i tiri che si vedevano finti». Corpi accesi, orologio a passo fisso (film-1700), deviazioni spente. Per fotogramma: pallone e
+   distanza dalle ossa disegnate degli avversari di movimento.
+   - gi6, gi116 (tiro in porta): in volo (oltre 14 u/s) il pallone non passa dentro a un avversario: distanza >= 0,35 u (rosso __CPM_NO_G2191: almeno una sotto).
+   - gi49 (tiro al volo da lontano), gi72 (passaggi prima del tiro): il pallone non supera 34 u/s (rosso __CPM_NO_G2189: oltre 40).
+   - la punizione «Tiro rasoterra» in gol resta sotto 0,6 u fino alla porta (rosso __CPM_NO_G2190: oltre 1 u). «Non giudicata» = rosso. */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const SONDA = `window.__ATT=[];(()=>{const g=()=>{requestAnimationFrame(g);try{if(!window.__CPM_PHASE||window.__CPM_PHASE()!=='hl_result')return;
+const B=window.__CPM_BALL(),x=B.x-50,z=(B.y-50)*.68,y=B.worldY;let m=9;
+for(const q of window.__CPM_AV1029()){if(!q||!q.root||!q.root.visible||!q.proc||q.proc._isGk||q.proc._isHero||q._team!=='away'||Math.hypot(x-q.root.position.x,z-q.root.position.z)>3)continue;
+const R=q.visualRoot||q.root;if(q._oA!==R){q._oA=R;q._bA=[];R.traverse(o=>{if(o.isBone&&o.parent&&o.parent.isBone&&/^(calf|foot|ball|neck|head|spine|thigh)/i.test(o.name)&&!/twist|ik_/i.test(o.name))q._bA.push(o);});}
+for(const o of q._bA){const e=o.matrixWorld.elements,p=o.parent.matrixWorld.elements,dx=p[12]-e[12],dy=p[13]-e[13],dz=p[14]-e[14],l=dx*dx+dy*dy+dz*dz;if(l>1.2)continue;
+const t=l?Math.max(0,Math.min(1,((x-e[12])*dx+(y-e[13])*dy+(z-e[14])*dz)/l)):0;m=Math.min(m,Math.hypot(x-e[12]-dx*t,y-e[13]-dy*t,z-e[14]-dz*t));}}
+window.__ATT.push([window.__CPM_CURSIT().gi,x,y,z,m,window.__CPM_SCENET]);}catch(e){}};requestAnimationFrame(g);})();`;
+const film = (nome, gi, az, rosso) => new Promise(ok => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tiri2189-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: dir, CPM_GI: gi, CPM_AZ: String(az), CPM_ESITO: 'success', CPM_SEC: '5', CPM_OGNI: '0', CPM_TOD: 'day', CPM_INIT: SONDA, CPM_ARRAY: '__ATT',
+    CPM_FLAGS: '__CPM_NO_G628' + (rosso ? ',__CPM_NO_G2189,__CPM_NO_G2190,__CPM_NO_G2191' : '') } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); ok(A); }); });
+const passi = (A, gi) => { const G = A.filter(r => r[0] === gi), P = []; for (let i = 1; i < G.length; i++) { const a = G[i - 1], b = G[i], dt = b[5] - a[5]; if (dt > 1e-3) P.push({ v: Math.hypot(b[1] - a[1], b[2] - a[2], b[3] - a[3]) / dt, x: b[1], y: b[2], m: b[4] }); } return P; };
+const RASO = +(process.env.CPM_GI_RASO || 13), AZ = +(process.env.CPM_AZ_RASO || 1);
+async function braccio(rosso) {
+  const [A, B] = await Promise.all([film('tiri', '6,116,49,72', 0, rosso), film('punizione', String(RASO), AZ, rosso)]);
+  const dist = gi => { const P = passi(A, gi).filter(p => p.v > 14 && p.v < 90); return P.length > 5 ? Math.min(...P.map(p => p.m)) : null; };
+  const vmax = gi => { const P = passi(A, gi).filter(p => p.v < 90); return P.length > 20 ? Math.max(...P.map(p => p.v)) : null; };
+  const F = passi(B, RASO), i0 = F.findIndex(p => p.v > 14), V = i0 < 0 ? [] : F.slice(i0).filter(p => p.v > 14 && p.x < 46);
+  return { d6: dist(6), d116: dist(116), v49: vmax(49), v72: vmax(72), y: V.length > 5 ? Math.max(...V.map(p => p.y)) : null };
+}
+const f = o => Object.entries(o).map(([k, v]) => `${k} ${v == null ? 'non giudicato' : v.toFixed(2)}`).join(' · ');
+const solo = process.env.CPM_SOLO; let ok = true; const fin = [];
+if (solo !== 'rosso') { const V = await braccio(false), b = Object.values(V).every(v => v != null) && V.d6 >= 0.35 && V.d116 >= 0.35 && V.v49 <= 34 && V.v72 <= 34 && V.y < 0.6; ok = ok && b; fin.push(`VERDE ${b ? 'ok' : 'KO'}: ${f(V)}`); }
+if (solo !== 'verde') { const R = await braccio(true), b = Object.values(R).every(v => v != null) && Math.min(R.d6, R.d116) < 0.35 && R.v49 > 40 && R.v72 > 40 && R.y > 1; ok = ok && b; fin.push(`ROSSO ${b ? 'ok' : 'KO'}: ${f(R)}`); }
+for (const l of fin) console.log(l); console.log(ok ? '✅ tiri-2189 VERDE' : '❌ tiri-2189 ROSSO'); process.exit(ok ? 0 : 1);

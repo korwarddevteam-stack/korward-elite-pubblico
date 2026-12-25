@@ -246,3 +246,16 @@ zfight-scene-1241; varianti con `CPM_FLAGS='{"__CPM_SCENA_festa":"selfie"}'`).
 - Ingresso coi bambini per mano (pa-2042, nazionale e partita normale, 384x758 e 915x412): nessuno coperto dalle panchine; la fila
   nella carrellata scorre oltre il bordo per regia (giro 255). Foto ingresso-bambini-384-orizzontale-2043.jpg.
 Nessuna correzione: nessun taglio nuovo nato coi cambi della 7.999.692-699.
+
+## Giro 2044 · PO-2271 — un secondo di cielo nella premiazione della coppa
+
+Segnalato dal thread delle braccia in partita (giro 2122). Riprodotto a 384×758 con `coppa-strip-1582` (ora accetta `CPM_VP`):
+due quadri tutti azzurri, prima del passaggio della coppa e prima dell'alzata dell'eroe. La camera non si muoveva: in quei
+fotogrammi il ciclo non disegna, chiama solo `renderer.clear()` (lo stacco di regia del giro 204, 0,3 s). La pulizia usava il
+colore di sfondo del disegnatore, che di giorno e' il cielo (0x6fa8dc): il «nero» dello stacco era azzurro (di notte era scuro e
+non si notava). Ora lo stacco pulisce col nero e rimette il colore di prima (src/12, rosso `__CPM_NO_G2044`).
+
+Guardiano `npm run cielo-2044` (sonda `cielo-2044.mjs --giudica` / `--rosso`): legge il colore di ogni pulizia senza disegno
+durante la premiazione. Verde: 31 stacchi tutti neri, nessun fotogramma con la camera al cielo senza corpi; rosso: 38 su 38
+azzurri. Altri formati verdi: 360×640, 412×915, 915×412, 820×1180 (il tablet sul banco arriva allo stacco dopo 30 s).
+Rigirati verdi: coppa-capitano-2122, cielo-1583, alza-1584, test:logic, mappa-unica. Foto `cielo-2044-prima-dopo-384.jpg`.

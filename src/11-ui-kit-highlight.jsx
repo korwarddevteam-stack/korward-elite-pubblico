@@ -1471,6 +1471,10 @@ function bordo1679(scene,seed){
    Due mesh per lato (corpo + vetri) al posto di quattro; tinte in una tavolozza come `bordo1679` e vetri col materiale della vecchia pensilina:
    nessun programma grafico in piu'. Le quote che contano per i corpi restano: seduta a y 0,77 e z -38. */
 function _g2107(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2107);}
+/* [giro 2288 · PO-2515] I SEDILI ALLA QUOTA DI CHI CI SIEDE. Il giro 2148 abbassa la panca a 0,40 per i corpi veri (0,77 e' la quota delle figure semplici); i sedili del 2107 non lo sapevano e le riserve ci stavano
+   dentro fino alla vita. Qui i soli vertici dei sedili (non il telaio) scendono della stessa misura; la gamba del sedile resta a terra e si accorcia. Rosso __CPM_NO_G2288. */
+function abbassaSedili2288(o,giu){const S=o.userData.sed2288;if(!S||o.userData.giu2288||(typeof window!=='undefined'&&window.__CPM_NO_G2288))return;o.userData.giu2288=giu;const p=o.geometry.attributes.position;
+  for(let i=S[0];i<S[1];i++){const y=p.getY(i);if(y+o.position.y>0.55)p.setY(i,y-giu);}p.needsUpdate=true;o.geometry.computeBoundingSphere();}
 function panchina2107(scene,bx,kit){
   const lato=bx<0?'casa':'ospiti',W=8.3,YO=0.68,ZO=-38;/* origine della mesh = centro della seduta, dove i guardiani la cercano */
   const K=new THREE.Color(kit),sc=K.clone().multiplyScalar(0.62),lum=0.3*K.r+0.59*K.g+0.11*K.b;
@@ -1495,12 +1499,14 @@ function panchina2107(scene,bx,kit){
   cassa(bx,0.02,-37.87,2*W,0.06,1.95,1);cassa(bx,0.045,-36.93,2*W,0.09,0.08,4);
   cassa(bx,0.42,-38.80,2*W,0.84,0.07,3);cassa(bx,0.87,-38.79,2*W,0.06,0.10,0);
   /* sedili: scocca con lo schienale reclinato, cuscino, poggiatesta col filo chiaro */
+  const sed0=A.P.length/3;
   for(let k=0;k<22;k++){const x=bx-7.5+k*0.7,a=x-0.29,b=x+0.29;
     tira([[-38.34,0.60],[-37.82,0.63],[-37.76,0.71],[-37.80,0.77],[-38.30,0.75]],a,b,2,3,[0,4]);
     tira([[-38.42,0.62],[-38.31,0.64],[-38.38,1.25],[-38.46,1.30],[-38.53,1.22]],a,b,2,3,[0]);
     tira([[-38.47,1.32],[-38.38,1.29],[-38.42,1.56],[-38.47,1.60],[-38.54,1.55]],a+0.07,b-0.07,2,3,[0]);
     cassa(x,1.275,-38.405,0.40,0.035,0.05,7,[0,2,3,'T']);if(k%2===0)cassa(x+0.35*(k<21),0.34,-38.16,0.07,0.54,0.24,0,[0,2,3]);}
   cassa(bx,0.60,-38.10,2*W-0.6,0.06,0.10,0);
+  const sed1=A.P.length/3;
   /* pensilina curva: costole, correnti, bordo anteriore nel colore della squadra */
   const C=[[-38.80,0.86],[-38.80,1.70],[-38.66,2.20],[-38.34,2.56],[-37.86,2.76],[-37.05,2.86]],NC=8;
   const cost=(x,w)=>{for(let i=0;i<C.length-1;i++){const [z0,y0]=C[i],[z1,y1]=C[i+1],l=Math.hypot(z1-z0,y1-y0),nz=-(y1-y0)/l*0.05,ny=(z1-z0)/l*0.05;
@@ -1526,9 +1532,10 @@ function panchina2107(scene,bx,kit){
     const o=new THREE.Mesh(g,mat);o.name=nome;o.position.set(bx,YO,ZO);o.userData.ost245=ost+':'+lato;scene.add(o);return o;};
   /* i vertici sono in x assoluta: si riportano all'origine della mesh */
   for(const B of [A,V])for(let i=0;i<B.P.length;i+=3)B.P[i]-=bx;
-  chiudi(A,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}),'panchina2107','panchina-seduta');/* niente ombra propria: la mappa delle ombre qui e' rada e la disegnava a scacchi */
+  const corpo=chiudi(A,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}),'panchina2107','panchina-seduta');corpo.userData.sed2288=[sed0,sed1];/* niente ombra propria: la mappa delle ombre qui e' rada e la disegnava a scacchi */
   chiudi(V,new THREE.MeshLambertMaterial({color:0x667788,transparent:true,opacity:0.30}),'panchina2107-vetri','panchina-pensilina');
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)(window.__CPM_X2107=window.__CPM_X2107||{})[lato]={tri:(A.I.length+V.I.length)/3,sedili:22,contorno:!window.__CPM_NO_G2108};}catch(_e){}
+  return corpo;
 }
 /* la rete: un filo per maglia con i livelli piccoli disegnati a mano, cosi' da lontano il filo resta un filo invece di sciogliersi in una velatura */
 function rete1679(){
@@ -2726,6 +2733,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const frontRows=[];
   const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
+  const _ins2262={};/* [giro 2262] dove si appoggia l'insegna col nome dello stadio, tribuna per tribuna: sul filo della copertura o sul bordo alto dei posti */
   const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
     const g=new THREE.Group();
@@ -2825,6 +2833,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       _bn.position.set(0,1.85,-(standD+3)/2-0.06);_bn.rotation.y=Math.PI;g.add(_bn);}}
     // Roof: PENSILINA arretrata sopra il fondo dell'anello alto — il vecchio sbalzo in avanti, visto
     // dalla camera broadcast alta, COPRIVA l'anello inferiore (banda opaca al posto dei tifosi)
+    if(cx===0){const _lv=opts.lvl!=null?opts.lvl:_lvl437,D=standD,H=standH,tre=_nt>=3,rt=tre?H*1.34+2.4:H+1.8,zb=D*(tre?0.52:_lv<=0?0.34:0.36),dp=_lv<=0?D*0.20:D*(_lv>=3?0.62:_lv>=2?0.52:0.40);
+      _ins2262[cz<0?'ovest':'est']=_roofOn?{tetto:true,z:Math.abs(cz)+(_lv<=0?zb-dp/2:zb-dp),y:_lv<=0?rt+0.4+dp*0.05:rt+0.65+Math.sin(_lv>=3?0.16:0.12)*dp,pend:_lv<=0?-0.10:_lv>=3?-0.16:-0.12,prof:dp}
+        :{tetto:false,z:Math.abs(cz)+D*(_nt===1?0.44:_nt===2?0.32:0.52)+0.5,y:_nt===1?H+0.8:_nt===2?H+1.4:H*1.34+2.2};}
     if(_roofOn){
       const _rTop=(_nt>=3)?standH*1.34+2.4:standH+1.8;
       const _lv=opts.lvl!=null?opts.lvl:_lvl437;
@@ -2841,13 +2852,16 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
         const _zBack=standD*((_nt>=3)?0.52:0.36);/* attacco posteriore */
         const _zFront=_zBack-_dp;/* filo campo della falda */
         const _slope=_lv>=3?0.16:0.12;
+        /* [giro 2293 / PO-2520] LA GRONDA STA SUL BORDO DEL TETTO: la falda sale verso il campo, ma gronda, vetro, striscia di luce, fari e frontone erano alla quota
+           del bordo dietro: pendevano staccati sotto il filo, fino a 2,9 u. Ora salgono col bordo. Rosso __CPM_NO_G2293. */
+        const _al2293=(typeof window!=='undefined'&&window.__CPM_NO_G2293)?0:Math.sin(_slope)*_dp;
         const roof=new THREE.Mesh(new THREE.BoxGeometry(standW+8,0.55,_dp),roofM);
-        roof.position.set(0,_rTop+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);roof.rotation.x=_slope;g.add(roof);
+        roof.position.set(0,_rTop+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);roof.rotation.x=_slope;roof.name='falda2293';roof.userData.gronda2293=_rTop+0.1+_al2293;g.add(roof);
         const under=new THREE.Mesh(new THREE.PlaneGeometry(standW+7.6,_dp*0.96),_roofDarkM);
         under.position.set(0,_rTop-0.34+Math.sin(_slope)*_dp*0.5,_zBack-_dp/2);under.rotation.x=Math.PI/2+_slope;g.add(under);
         /* fascia di gronda sul filo (bordo visibile dalla broadcast) */
-        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);_gronde1673.push({g,y:_rTop+0.65,z:_zFront,w:standW});
-        fascia.position.set(0,_rTop+0.1,_zFront);g.add(fascia);
+        const fascia=new THREE.Mesh(new THREE.BoxGeometry(standW+8,1.1,0.35),stM);_gronde1673.push({g,y:_rTop+0.65+_al2293,z:_zFront,w:standW});
+        fascia.position.set(0,_rTop+0.1+_al2293,_zFront);g.add(fascia);
         /* [7.439.0 collaudo PO «tralicci sulle coperture brutti e senza senso»] le aste diagonali
            spuntavano SOPRA la falda dalle inquadrature basse. Ora CENTINE sotto-falda: costole
            trasversali che seguono la pendenza, sempre SOTTO il piano del tetto — la struttura si
@@ -2870,17 +2884,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
           portal.position.set(0,_pyTop+0.4,_zBack+0.6);g.add(portal);}
         if(_lv>=2){/* fascia frontale semitrasparente sotto la gronda (vetro/policarbonato) */
           const px2=new THREE.Mesh(new THREE.PlaneGeometry(standW+7,2.0),_plexiM);
-          px2.position.set(0,_rTop-1.2,_zFront+0.02);g.add(px2);
+          px2.position.set(0,_rTop-1.2+_al2293,_zFront+0.02);g.add(px2);
           /* striscia luminosa sottocopertura */
           const led=new THREE.Mesh(new THREE.BoxGeometry(standW+6,0.16,0.16),_ledM437);
-          led.position.set(0,_rTop-0.55,_zFront+0.35);g.add(led);}
+          led.position.set(0,_rTop-0.55+_al2293,_zFront+0.35);g.add(led);}
         if(opts.gable){/* [giro 46] STORICO IN MATTONI: frontone sul colmo della tribuna principale, nel colore del club con cornice chiara */
           const _gw=Math.min(26,standW*0.24),_gh=_gw*0.26;
           const _tri=(w,h)=>{const sh=new THREE.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.lineTo(-w/2,0);return new THREE.ShapeGeometry(sh);};
           const gT=new THREE.Mesh(_tri(_gw+1.2,_gh+0.5),new THREE.MeshLambertMaterial({color:0xe9e2d0,side:THREE.DoubleSide}));
-          gT.position.set(0,_rTop+0.2,_zFront+0.05);g.add(gT);
+          gT.position.set(0,_rTop+0.2+_al2293,_zFront+0.05);g.add(gT);
           const gC=new THREE.Mesh(_tri(_gw,_gh),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex),side:THREE.DoubleSide}));
-          gC.position.set(0,_rTop+0.45,_zFront-0.02);g.add(gC);
+          gC.position.set(0,_rTop+0.45+_al2293,_zFront-0.02);g.add(gC);
           try{if(typeof window!=='undefined')(window.__CPM_STADI246=window.__CPM_STADI246||{}).gable=true;}catch(_e){}}
       }
     }
@@ -2959,10 +2973,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,crowd.awayFill,false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
   try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
-      const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_ay=_sudH+11;
+      const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
       const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
       const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
-      const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(q.y<_rT+2)continue;_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
+      const _pts=[],_rT=_sudH+1.2;for(let i=1;i<12;i++){const q=_cv.getPoint(i/12);if(_g2296||q.y<_rT+2)continue;/* [giro 2340] tolti anche i due cavi di lato: dal campo erano pezzetti di filo bianco appesi */_pts.push(q.x,q.y,q.z,sideX-sideD*0.3,_rT,q.z*0.9);}
       if(_pts.length){const _cg=new THREE.BufferGeometry();_cg.setAttribute('position',new THREE.Float32BufferAttribute(_pts,3));
         const _cb=new THREE.LineSegments(_cg,new THREE.LineBasicMaterial({color:0xc8ccd2}));_cb.userData.s1239="cavi";scene.add(_cb);}
       try{(window.__CPM_X1239=window.__CPM_X1239||{}).arco=+_ay.toFixed(1);}catch(_e){}}
@@ -3101,7 +3115,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
        con la copertura completa, ha il suo tetto. Le curve (storico, sudamericano, catino) e l'arena (corona) restano com'erano.
        Rosso __CPM_NO_G2112O. */
     const _chiuso2112=!!(T&&T.corner==="closed"&&K46!=="arena"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112O));
-    const cH=_chiuso2112?Math.min(endH,sideH)+(_tiers>=2?1.4:0.6):Math.round((endH+sideH)/2)*0.8;
+    const _g2297=K46==="catino"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2297);/* [giro 2297 PO-2524] catino: gli angoli salivano all'80% e la trave del coronamento li scavalcava sospesa nel vuoto; ora arrivano in cima e il coronamento ci poggia sopra */
+    const cH=_g2297?((x>0?_sudH:sideH)+endH)/2+0.6:_chiuso2112?Math.min(endH,sideH)+(_tiers>=2?1.4:0.6):Math.round((endH+sideH)/2)*0.8;
     // angoli vicino Curva Sud (+x, casa) → texture casa; vicino Curva Nord (-x) → texture ospiti
     if(!(typeof window!=='undefined'&&window.__CPM_NO_ANGOLI70)){/* [7.999.70 stadi fase 2 — galleria fase 1: «blocco a puntini dietro la curva». Rosso __CPM_NO_ANGOLI70]
        IL SETTORE D'ANGOLO ERA UN CUBO col pubblico dipinto su TUTTE e sei le facce: visto di sbieco, una torre rosa a puntini.
@@ -3154,13 +3169,17 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const P=[/* [x,z,y] in senso orario: Ovest (z-), angolo, Sud (x+), angolo, Est (z+), angolo, Nord (x-), angolo */
       [-endW/2,-(endZ+oV.z),oV.y],[endW/2,-(endZ+oV.z),oV.y],[sideX+sU.z,-sideW/2,sU.y],[sideX+sU.z,sideW/2,sU.y],
       [endW/2,endZ+eS.z,eS.y],[-endW/2,endZ+eS.z,eS.y],[-(sideX+nO.z),sideW/2,nO.y],[-(sideX+nO.z),-sideW/2,nO.y]];
+    if(K46==="catino"&&hasCorners&&!(typeof window!=='undefined'&&window.__CPM_NO_G2297)){/* [giro 2297] nell'angolo il coronamento segue il bordo alto della gradinata d'angolo (24 u a 45 gradi, muro di fondo a 12,4 u dal centro) */
+      const e=12*Math.SQRT1_2,f=12.4*Math.SQRT1_2,A=(sx,sz,prima)=>{const y=((sx>0?_sudH:sideH)+endH)/2+1.25,k=prima?1:-1;return [sx*(sideX+f)+sx*k*e,sz*(endZ+f)-sz*k*e,y];};
+      P.splice(8,0,A(-1,-1,true),A(-1,-1,false));P.splice(6,0,A(-1,1,false),A(-1,1,true));P.splice(4,0,A(1,1,true),A(1,1,false));P.splice(2,0,A(1,-1,false),A(1,-1,true));}
+    const _nP=P.length;
     const _segH=_isA?0.7:1.3,_segD=_isA?0.6:2.2;
     const _cMat=_isA?new THREE.MeshBasicMaterial({color:new THREE.Color(homeHex).lerp(new THREE.Color(0xffffff),0.25)}):cM;
-    const _im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),_cMat,8);_im.frustumCulled=false;
-    const _st=_isA?null:new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)}),8);
+    const _im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),_cMat,_nP);_im.frustumCulled=false;
+    const _st=_isA?null:new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:new THREE.Color(homeHex)}),_nP);
     if(_st)_st.frustumCulled=false;
-    const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_ax=new THREE.Vector3(0,1,0);
-    for(let i=0;i<8;i++){const a=P[i],b=P[(i+1)%8];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)+_segD*0.6,y=(a[2]+b[2])/2;
+    _im.name="coronamento46";const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_ax=new THREE.Vector3(0,1,0);
+    for(let i=0;i<_nP;i++){const a=P[i],b=P[(i+1)%_nP];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)+_segD*0.6,y=(a[2]+b[2])/2;
       _q.setFromAxisAngle(_ax,-Math.atan2(dz,dx));
       _m4.compose(new THREE.Vector3((a[0]+b[0])/2,y,(a[1]+b[1])/2),_q,new THREE.Vector3(L,_segH,_segD));_im.setMatrixAt(i,_m4);
       if(_st){_m4.compose(new THREE.Vector3((a[0]+b[0])/2,y+_segH*0.5+0.18,(a[1]+b[1])/2),_q,new THREE.Vector3(L,0.36,_segD*1.04));_st.setMatrixAt(i,_m4);}
@@ -3170,7 +3189,12 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
         const rf=new THREE.Mesh(new THREE.BoxGeometry(L,0.5,Ds),roofM);
         rf.position.set(cx+nx*(Ds/2-0.4),y-0.9,cz+nz*(Ds/2-0.4));rf.rotation.y=ang;scene.add(rf);}}
     _im.instanceMatrix.needsUpdate=true;scene.add(_im);if(_st){_st.instanceMatrix.needsUpdate=true;scene.add(_st);}
-    _crown46=8;
+    if(_nP===16){/* [giro 2297] sotto gli otto raccordi fra tribuna e angolo restava uno spicchio di cielo: muro pieno fino a terra, arretrato di mezza trave */
+      const mu=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),cM,8);mu.frustumCulled=false;mu.name="muri2297";let n=0;
+      for(let i=0;i<16;i++){if(i%4!==1&&i%4!==3)continue;const a=P[i],b=P[(i+1)%16],dx=b[0]-a[0],dz=b[1]-a[1],y=(a[2]+b[2])/2;
+        _q.setFromAxisAngle(_ax,-Math.atan2(dz,dx));_m4.compose(new THREE.Vector3((a[0]+b[0])/2,y/2,(a[1]+b[1])/2),_q,new THREE.Vector3(Math.hypot(dx,dz)+0.6,y,0.8));mu.setMatrixAt(n++,_m4);}
+      mu.instanceMatrix.needsUpdate=true;scene.add(mu);}
+    _crown46=_nP;
   }catch(_e46){}}
   // Floodlights — colour from league palette
   let lightColor=stadCfg.floodColor||0xf4f8ff;
@@ -3625,11 +3649,23 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }catch(_e){}
   }
   // [5.88.0 S2] 2° MAXISCHERMO decorativo (top club, screens≥2) sulla Curva Nord — il TABELLONE resta a Sud (charter)
-  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&stadCfg.isDesktop){
+  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
     const _scr2=new THREE.Mesh(new THREE.BoxGeometry(14,7,0.8),new THREE.MeshLambertMaterial({color:0x0a0e16}));
-    _scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;scene.add(_scr2);
     const _scrF=new THREE.Mesh(new THREE.PlaneGeometry(12.6,5.8),new THREE.MeshBasicMaterial({color:0x18324a}));
-    _scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;scene.add(_scrF);
+    if(!(typeof window!=="undefined"&&window.__CPM_NO_G2295)&&_nordStand&&_nordStand.g){
+      /* [giro 2295 PO-2522] lo schermo della Curva Nord stava a quota fissa: azzurro spento davanti ai tifosi o infilato nel tetto. Ora segue la regola del
+         tabellone di casa (giro 458): sul filo della copertura, oppure su due montanti sopra l'ultima fila. In partita src/12 gli da' il tabellino vero. */
+      const g=_nordStand.g,bb=new THREE.Box3(),R=[];let my=-1e9,fx=-1e9;g.updateMatrixWorld(true);
+      g.traverse(o=>{if(o.isMesh&&o.geometry&&!o.isInstancedMesh){bb.setFromObject(o);if(isFinite(bb.max.y)){R.push([bb.max.x,bb.max.y]);my=Math.max(my,bb.max.y);}}});
+      const tetto=!!_roofFor("nord");for(const q of R)if(q[1]>my-2.5&&q[0]>fx)fx=q[0];
+      const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
+      _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
+      /* telaio e montanti: un pezzo solo */
+      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));
+      _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
+      _scrF.userData.g2295={base,colmo:my,tetto};
+    }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
+    _scr2.name='telaio2295';_scrF.name='schermo2295';scene.add(_scr2);scene.add(_scrF);
   }
 
   /* [7.190.0 collaudo PO «c'è SEMPRE quella fascia grigia o verde chiaro all'altezza della rimessa laterale»]
@@ -3678,7 +3714,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const on=_roofFor("sud"),lv=_lvl437;let roofTop=null,roofFrontX=null;
     if(on){roofTop=(nt>=3)?_sudH*1.34+2.4:_sudH+1.8;const zb=D*((nt>=3)?0.52:(lv<=0?0.34:0.36)),dp=(lv<=0)?D*0.20:D*(lv>=3?0.62:lv>=2?0.52:0.40);roofFrontX=sideX+((lv<=0)?(zb-dp/2):(zb-dp));}
     return {h:+_sudH.toFixed(2),tiers:nt,baseX:+(sideX-(D+3)/2).toFixed(2),frontX:+(sideX-D/2+0.6).toFixed(2),top:+top.toFixed(2),topX:+topX.toFixed(2),roofTop:roofTop==null?null:+roofTop.toFixed(2),roofFrontX:roofFrontX==null?null:+roofFrontX.toFixed(2)};}catch(_e){return null;}})();
-  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
+  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo,insegna:_ins2262};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
@@ -3912,6 +3948,15 @@ function _pugno2021(g){if(typeof window!=='undefined'&&window.__CPM_NO_G2021)ret
     for(let i=0;i<=3*N8;i++){const f=(i%N8)/N8,e=f<0.4?0.5-0.5*Math.cos(Math.PI*f/0.4):0.5+0.5*Math.cos(Math.PI*(f-0.4)/0.6),t=lo+(hi-lo)*e;tm.push(c.duration*i/(3*N8));U.push(...q(P.u,t));F.push(...q(P.f,t));}}
   const fissa=q=>[[0,c.duration],q.concat(q)],a=-65*Math.PI/360,N={upperarm_l:[tm,U],lowerarm_l:[tm,F],hand_l:fissa([Math.sin(a),0,0,Math.cos(a)])};for(const k in P.d)N[k]=fissa(P.d[k]);
   c.tracks=c.tracks.map(t=>{const m=/([a-z0-9_]+)\.quaternion$/.exec(t.name),v=m&&N[m[1]];if(!v)return t;n++;return new THREE.QuaternionKeyframeTrack(t.name,v[0],v[1]);});c.g2021=n;return n;}
+/* [giro 2285 · PO-2512 — rosso __CPM_NO_G2285] IL PASSO SI CHIUDE SENZA SCATTO. Camminata, corsa, corsa all'indietro e passi laterali hanno l'ultima chiave mezzo fotogramma prima di tornare alla prima:
+   a ogni falcata tutto il corpo saltava quel mezzo fotogramma (misurato nella camminata: ginocchio 3,9 gradi, omero 2,5, il piede fa 27 cm in un passo contro 20). Si aggiunge la chiave di
+   chiusura uguale alla prima, distante quanto serve alla velocita' delle chiavi vicine: la velocita' del piede non cambia, il ciclo si allunga di circa mezzo fotogramma. */
+const _CICLI2285=['walk','running','jog-back','strafe-left','strafe-right'];
+function _giunta2285(g){if(typeof window!=='undefined'&&window.__CPM_NO_G2285)return 0;let fatti=0;for(const c of (g&&g.animations)||[]){if(!c||c._g2285||_CICLI2285.indexOf(c.name)<0)continue;c._g2285=1;const R=[],qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),ang=(v,i,j)=>qa.fromArray(v,i*4).normalize().angleTo(qb.fromArray(v,j*4).normalize());
+    const D=c.duration;let pas=0;for(const t of c.tracks){const n=t.times.length;if(n<6||t.getValueSize()!==4||!/quaternion$/.test(t.name)||Math.abs(t.times[n-1]-D)>1e-3)continue;const v=t.values,vic=(ang(v,0,1)+ang(v,n-2,n-1))/2;if(vic>0.02){R.push(ang(v,n-1,0)/vic);pas=(t.times[n-1]-t.times[0])/(n-1);}}
+    if(R.length<6||!(pas>0))continue;R.sort((a,b)=>a-b);const k=Math.min(1,R[R.length>>1]);if(k<0.05)continue;const fine=D+pas*k;
+    for(const t of c.tracks){const n=t.times.length,z=t.getValueSize();if(n<2)continue;const T=new Float32Array(n+1),V=new Float32Array((n+1)*z);T.set(t.times);V.set(t.values);T[n]=fine;for(let i=0;i<z;i++)V[n*z+i]=t.values[i];t.times=T;t.values=V;}
+    c.duration=fine;fatti++;}return fatti;}
 function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
   L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
@@ -4323,7 +4368,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _fine1942=()=>{try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);}if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _fine1942=()=>{try{_giunta2285(g);}catch(_e2285){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);}if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
