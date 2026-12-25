@@ -63950,7 +63950,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     /* ── il tempo: la regia parte quando il velo si alza (1029); lo sguardo va al giornalista che ha chiesto, poi a un altro, poi in camera ── */
     const gz=new T.Vector3(-0.55,1.2,2.4),gzT=new T.Vector3(),GZ=[[-0.55,1.2,2.4],[0.9,1.2,2.2],[-0.2,1.3,3.0],[-1.2,1.15,2.0]];
     const tLampi=[];{let t=1.6;while(t<60){tLampi.push(t);t+=1.1+rn()*2.6;}}
-    const clock=new T.Clock();let el=0,t0=null,fot=0,qPrec=null,lt0=false,iL=0,tL=-9;const VL={};
+    const clock=new T.Clock();let el=0,t0=null,fot=0,qPrec=null,lt0=false,iL=0,tL=-9;const VL=_vl2055();
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
       if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);
       const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;
@@ -64167,7 +64167,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
         stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
         stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}});
-    const clock=new T.Clock(),VL={};let el=0,t0=null,fot=0,qPrec=null,lt0=false;
+    const clock=new T.Clock(),VL=_vl2055();let el=0,t0=null,fot=0,qPrec=null,lt0=false;
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
       if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;if(t0!=null)el+=dt;stato.t=+el.toFixed(2);
       const [k,u]=stato.ferma||inq(el);metti(k,u);if(k!==qPrec){if(qPrec)stato.stacchi++;qPrec=k;stato.inq=k;}{const v=el>4.2&&el<10.4;if(v!==lt0){lt0=v;setLt(v);}}
@@ -68556,6 +68556,9 @@ function _veloMs1029(){return _VT1029.ms+(_VELATI1029>0?performance.now()-_VT102
    invece di ~190 (misurato in CI e riprodotto con la CPU rallentata ×20) e i testimoni per-fotogramma di gavettone-895 (getto, petto
    che si somma) non avevano campioni: il guardiano giudicava la macchina, non la scena. Fuori dal banco non esiste. */
 function _passo1040(){try{return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PASSO854>0)?Math.min(0.05,+window.__CPM_PASSO854):0;}catch(_e){return 0;}}
+/* [giro 2055 · PO-2282] il conto del velo parte dal MONTAGGIO: partiva alla prima lettura (dopo 100 ms o al primo fotogramma), e su un dispositivo lento il
+   velo passato prima di quella lettura veniva tolto alla scena, che si chiudeva prima (infermeria 5,9 s su 6,8). Rosso __CPM_NO_G2055, guardiano attesa-2055. */
+function _vl2055(){return (typeof window!=='undefined'&&window.__CPM_NO_G2055)?{}:{u:_veloMs1029()};}
 function _fermoVelo1029(o){const m=_veloMs1029();const d=o.u!=null?m-o.u:0;o.u=m;if(d>0)o.ms=(o.ms||0)+d;return d;}
 /* [giro 1073 PO-1303, provvisori — rosso __CPM_NO_G1073, guardiano volti-1073] I VOLTI IN ARRIVO SI CERCANO SOLO SE CE NE SONO.
    MISURATO (sonda costo-scene-1073, parata, 18 s dopo il montaggio): senza volti in cottura il velo non scatta mai, quindi il controllo
@@ -72849,7 +72852,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const host=ref.current;const G={tipo,dopo:!!D,festa:!!F,stile,frase,scena:F?V.fe:D?(D.f434?'fascia':'sconfitta'):V.pre,pronta:false,corpi:0,figurine:0,maglie:[],targhe:[],beat:0,t0:performance.now(),tScena:0,eroe:[],piedi:{max:0,n:0},spalle:0,ceduti:0,errore:null,fine:null,gambe1026:_g1026()?{}:null};/* [giro 1026] chi ha le gambe ferme e con quale clip */
     try{window.__CPM_G854=G;}catch(_e){}
     if(F){try{AudioMgr.festa882(true);G.musica=true;}catch(_e){G.musica=false;}}/* [giro 882] la musica della festa (si spegne a fine scena o all'uscita) */
-    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const VL1029={};const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?(D.f434?TEMPI434:TEMPI879):F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
+    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const VL1029=_vl2055();const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?(D.f434?TEMPI434:TEMPI879):F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
     const LASCIA=(F&&scF==='gavettone'&&_gVar())?TT.mister-0.1:GAV887.lascia;/* il secchio si posa a camera girata sul mister *//* [giro 858] *//* [giro 879] */
     const ritmo=()=>{/* la cronologia: avanza anche senza 3D (WebGL assente: si resta sul fondo con la frase) */
       const p854=_passo1040();let now;{const d=_fermoVelo1029(VL1029);if(p854){if(!(d>0))vNow1040+=p854*1000;now=vNow1040;}else{now=performance.now();tAvvio+=d;if(tPronta>=0)tPronta+=d;}G.velo1029=Math.round(VL1029.ms||0);}/* [giro 1029] ferma sotto il velo · [giro 1040] solo banco: a passo fisso il velo ferma l'orologio virtuale */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-((D||F)?0:_prima2051('spogliatoio'));let s=tPronta<0?-1:(now-tPronta)/1000;
@@ -76229,7 +76232,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     /* ── il ciclo: clip, regola delle spalle (giro 146), palleggio, carrellata della camera ── */
     let tPrev=performance.now(),fot=0;const vP=new T.Vector3(),SG1816={};
     const PUL1234=new Map(),_pul1234=_g1234P();/* [PO-1234] trame del viso da bambino di questa scena: muoiono con lei */
-    const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
+    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);/* [giro 1029] la carrellata parte quando il velo si alza */
       for(const u of uomini){if(u.v1881)u.v1881.disfa();if(u.vivo81)_gambeGiu1821(u.av);u.mx.update(dt);if(u.vivo81)try{_gambeSu1821(u.av,0.30,1);}catch(_e){}if(u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){_bimboTieni1234(u.av);_bimboCotto1095(u.av,stato);}if(_pul1234&&!u.av.userData.rig1108&&!u.av.userData.pul1234&&!u.av.userData.fig240&&u.av.userData.chi240&&u.av.userData.chi240.ruolo==='bambino'){const r=_visoPulito1234(u.av,PUL1234);if(r)stato.pulito1234=(stato.pulito1234||[]).concat([r]);}if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}if(u.av.userData.rig1108)_tieni1108(u.av.userData.rig1108);}
       if(eroe&&eroe.vivo81){try{if(eroe.v1881===undefined){const m=[];if(tipo==='ospedale')for(const u of uomini)if(u!==eroe){const v=new T.Vector3();let h=null;u.av.traverse(o=>{if(!h&&o.isBone&&o.name==='head')h=o;});(h||u.av).getWorldPosition(v);if(!h)v.y+=1.1;v.y=Math.max(v.y,1.70-0.24*Math.hypot(v.x-eroe.av.position.x,v.z-eroe.av.position.z));{const dv=v.clone().sub(eroe.av.position).setY(0).normalize(),av=new T.Vector3(0,0,1).applyQuaternion(eroe.av.quaternion);if(dv.dot(av)>0.25)m.push(v);}/* chi gli sta alle spalle non si guarda */}
         if(tipo!=='ospedale'){for(const x of [-2.2,0.3,2.4])m.push(new T.Vector3(x,1.75,6));}/* sui bambini bassi il capo scende al massimo di 13 gradi: tutto giu' il viso finiva in ombra e spariva sotto i capelli */if(!m.length)m.push(new T.Vector3(eroe.av.position.x-0.8,1.45,eroe.av.position.z+2),new T.Vector3(eroe.av.position.x+0.8,1.45,eroe.av.position.z+2));eroe.v1881=_vivo1881(eroe.av,tipo,m)||null;}
@@ -76265,7 +76268,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine}){
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
+  React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
   return(
     <div data-cpm="impegno863" data-tipo={imp.tipo} style={{position:"fixed",inset:0,zIndex:(typeof window!=="undefined"&&window.__CPM_NO_GV863)?9998:10001/* [14/12, Antonio «con Vai al prossimo momento le pubblicità dell'eroe vanno in secondo piano»] il momento (9998, dopo nel DOM), il risultato (9999) e il consiglio del primo avanzamento veloce (10000) coprivano la scena: ora sta sopra finché dura o finché tocchi «Salta» */,background:"#0d1220"}}>
@@ -76676,7 +76679,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       av.traverse(b=>{if(b.isBone&&OSSA.includes(b.name)&&!o[b.name+'_']){o[b.name+'_']=b;}});
       for(const nb of OSSA){const b=o[nb+'_'];if(!b)continue;const p=b.getWorldPosition(new T.Vector3());if(o[nb]){const d=p.distanceTo(o[nb]);if(/^hand/.test(nb))s.mani=+(s.mani+d).toFixed(4);else s.piedi=+(s.piedi+d).toFixed(4);}o[nb]=p;}s.n++;};
     /* ── il ciclo ── */
-    let tPrev=performance.now(),fot=0,fotP=0,passoEcg=0;const SG={e:null,m:null,off:false};const VL1029={};
+    let tPrev=performance.now(),fot=0,fotP=0,passoEcg=0;const SG={e:null,m:null,off:false};const VL1029=_vl2055();
     const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);stato.velo1029=Math.round(VL1029.ms||0);/* [giro 1029] la carrellata parte quando il velo si alza */
       if(eroe&&baseEroe){for(const e of baseEroe){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}
       if(medico&&baseMed){for(const e of baseMed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* tutta la posa riscritta in assoluto: fermo, nessuna deriva (invariante 261) */
@@ -76712,7 +76715,7 @@ function voce1018(inf,club){const n=club&&club.n;if(inf.tipo==="visita")return "
   const l=String(inf.label||"").toLowerCase();return "«"+(l?l.charAt(0).toUpperCase()+l.slice(1)+": ":"")+"ghiaccio, elettrostimolazione e pazienza. Seguiamo il protocollo, un passo alla volta, e torni in campo.»";}
 function InfermeriaScena1018({inf,player,onFine}){
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA1018;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_INF1213={tApre:performance.now(),VL};}catch(_e1213){}/* [giro 1213] testimone solo banco: da quando il timer conta e quanto velo ha saltato */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
+  React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1018;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_INF1213={tApre:performance.now(),VL,velo0:_veloMs1029(),velo:_veloMs1029};}catch(_e1213){}/* [giro 1213] testimone solo banco: da quando il timer conta e quanto velo ha saltato */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!inf)return null;const club=inf.club||(player&&player.club)||null;
   const sotto=inf.tipo==="visita"?(club&&club.n?"Il primo giorno "+artClub1426(club.n,"a"):"Il primo giorno al club nuovo"):(inf.label?inf.label+" · il primo giorno di cure":"Il primo giorno di cure");
   return(
@@ -77299,7 +77302,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     const RE_F=/^(pelvis|calf_[lr]|foot_[lr]|head)$/;const fermo=(u,k)=>{const F=stato.fermo;const m=u.fm||(u.fm={});let mx=F[k]||0;for(const n in u.B){if(!RE_F.test(n))continue;u.B[n].getWorldPosition(_w);if(!m[n]){m[n]=_w.clone();continue;}const d=_w.distanceTo(m[n]);if(n!=='head'&&d>mx)mx=d;}F[k]=+mx.toFixed(4);};
     const clock=new T.Clock();let t0=0,fot=0,fase=0,nero=false,inkPrec=null;const tip=new T.Vector3(),dirP=new T.Vector3(),_q=new T.Quaternion(),UP=new T.Vector3(0,1,0);
     const lampoT=[];let tLampo=-9;const k1019=()=>{const el=t0?(performance.now()-t0)/1000:0;return (el-TEMPI1019.firma[0])/(TEMPI1019.firma[1]-TEMPI1019.firma[0]);};
-    const VL1029={};const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);clock.getDelta();fot++;{const d=_fermoVelo1029(VL1029);if(t0)t0+=d;}/* [giro 1029] la regia parte quando il velo si alza */
+    const VL1029=_vl2055();const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);clock.getDelta();fot++;{const d=_fermoVelo1029(VL1029);if(t0)t0+=d;}/* [giro 1029] la regia parte quando il velo si alza */
       const el=t0?(performance.now()-t0)/1000:0;stato.t=+el.toFixed(2);
       /* la regia */
       const nuovaFase=!t0?0:el<TEMPI1019.primo?1:el<TEMPI1019.firma[1]+0.15?2:el<TEMPI1019.nero[0]?3:el<TEMPI1019.foto?4:5;
@@ -77345,7 +77348,7 @@ const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si
 function FirmaScena1019({firma,player,onFine}){
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{const VL={};let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
+  React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
   React.useEffect(()=>{if(fase!=='foto')return;const t=setTimeout(()=>chiudi('tempo'),DURATA1019-TEMPI1019.foto*1000);return ()=>clearTimeout(t);},[fase]);
   if(!firma)return null;
   const club=firma.club||player.club||{};const tipo=firma.tipo==='rinnovo'?'rinnovo':'trasferimento';
@@ -78074,7 +78077,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
     let tPrev=performance.now(),fot=0,faseOra='fila';
-    const VL1029={};const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
+    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
       const fase=el<FASE883?'fila':'foto';
       if(fase!==faseOra&&eroe){faseOra=fase;stato.fase=fase;stato.tFoto=now;/* stacco: tutti in posa per la foto */
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
@@ -78105,7 +78108,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
 function AutografiScena883({aut,player,onFine}){
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL={},t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
+  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
     const t=setInterval(()=>{off+=_fermoVelo1029(VL);const el=performance.now()-t0-off;ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
   if(!aut)return null;const parola=parolaPop883(aut.gradino);
   return(
