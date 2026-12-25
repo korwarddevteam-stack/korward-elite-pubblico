@@ -2302,7 +2302,11 @@
     "testo-2256": "CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256 node testo-grande-400.mjs && (CPM_ROSSO400=2256 CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256r node testo-grande-400.mjs; test $? -ne 0)",
     "viso-2536": "node viso-2536.mjs",
     "bandiere-2538": "node bandiere-2538.mjs",
-    "pullman-gente-2535": "node pullman-gente-2535.mjs"
+    "pullman-gente-2535": "node pullman-gente-2535.mjs",
+    "storia-2631": "node storia-2631.mjs && node storia-2631.mjs --rosso",
+    "regia-2596": "node regia-2596.mjs && CPM_ROSSO=1 node regia-2596.mjs",
+    "prime-2595": "node prime-2595.mjs && CPM_ROSSO=1 node prime-2595.mjs",
+    "rari-2594": "node rari-2594.mjs && CPM_ROSSO=1 node rari-2594.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
