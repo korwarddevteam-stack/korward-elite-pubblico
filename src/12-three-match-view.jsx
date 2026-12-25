@@ -9179,6 +9179,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           stava a 9-15 u (3 scene su 19). Firmato «portatore31» nel testimone F2. */
        if(_useTgt&&ballArcT<=0&&isResult&&P.hlDef&&hero&&!_cineTest&&!(typeof window!=='undefined'&&(window.__CPM_NO_ARRIVO31||window.__CPM_NO_POSTO31))&&sr.current._c31&&sr.current._c31.k===P.hlSitKey&&!(P.hlDefTraj&&(P.hlDefTraj.inbound||P.hlDefTraj.toOwnGoal))){
          const _cp=sr.current.players&&sr.current.players[sr.current._c31.i];const _cm=_cp&&_cp.mesh;
+         /* [giro 2145 · PO-2372, rosso __CPM_NO_G2145] CHI HA IL PALLONE PUNTA L'EROE. MISURATO (partite vere, semi 4 h1 «MITCHELL ti punta a
+            centrocampo» e 1 h2, corpi accesi): mentre l'esito aspetta il contatto il portatore restava fermo in piedi (0,75 s) e poi il pallone
+            partiva da solo verso l'eroe, col portatore fermo dietro. Ora finche' aspetta va incontro all'eroe col pallone al piede (che lo
+            segue qui sotto), fino a 1,8 u da lui: il contrasto avviene su un uomo che conduce. */
+         if(_cm&&!(typeof window!=='undefined'&&window.__CPM_NO_G2145)){const _e5x=hero.position.x-_cm.position.x,_e5z=hero.position.z-_cm.position.z,_e5=Math.hypot(_e5x,_e5z);
+           if(_e5>2.0){_cm._carry526={x:hero.position.x-_e5x/_e5*1.8,z:hero.position.z-_e5z/_e5*1.8,t:0.3};}
+           if(_CPM_TEST&&typeof window!=='undefined'){const W=(window.__CPM_G2145=window.__CPM_G2145||{});const k=String(P.hlSitKey||'');const w=W[k]||(W[k]={d0:+_e5.toFixed(2),px:_cm.position.x,pz:_cm.position.z,via:0});w.via=+(w.via+Math.hypot(_cm.position.x-w.px,_cm.position.z-w.pz)).toFixed(2);w.px=_cm.position.x;w.pz=_cm.position.z;w.d1=+_e5.toFixed(2);}}
          if(_cm){const _ex=hero.position.x-_cm.position.x,_ez=hero.position.z-_cm.position.z,_el=Math.hypot(_ex,_ez)||1;const _gx=_cm.position.x+_ex/_el*0.7,_gz=_cm.position.z+_ez/_el*0.7,_k=Math.min(1,aDt*10);
            ball.position.x+=(_gx-ball.position.x)*_k;ball.position.z+=(_gz-ball.position.z)*_k;if((sr.current._ws524=32)&&sr.current._bj0){sr.current._bj0.src='portatore31';sr.current._bj0.srcs.push('portatore31');}}}
        if(_useTgt&&ballArcT<=0){_arcSrcX=ball.position.x;_arcSrcZ=ball.position.z;if((_CPM_TEST||_SIT_TEST))sr.current._arcSrc382={x:+ball.position.x.toFixed(1),z:+ball.position.z.toFixed(1)};/* [7.382.0] il punto di PARTENZA dell'arco sopravvive alla fine del volo (test-only): `_arcSrcX` viene azzerato all'arrivo, e il dispatch — che si scrive proprio li' — non poteva piu' dire da dove il pallone fosse partito. Senza questo, «il lancio in profondita' e' orizzontale» si misura dall'eroe-MESH, che al momento del lancio puo' essere gia' altrove, e si finisce per giudicare la direzione sbagliata. */}// [6.74.0 3D-6] cattura la partenza al lancio dell'arco (durante il wind-up 3D-8 resta agganciata al piede)
@@ -16675,7 +16682,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2143=window.__CPM_G2143||{});W[String(P.hlSitKey)]={d:+Math.hypot(_dm.position.x-_qx,_dm.position.z-_qz).toFixed(2),dr:+Math.hypot(_dm.position.x-_rm.position.x,_dm.position.z-_rm.position.z).toFixed(2)};}catch(_e){}}}}catch(_e2143){}}}
       {const _q31=sr.current._post31;
        if(_q31&&(!isResult||_q31.k!==P.hlSitKey||!P.hlDef||(typeof window!=='undefined'&&window.__CPM_NO_TIENI31)))sr.current._post31=null;
-       else if(_q31&&ballArcActive&&_q31.win&&_q31.win!==hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;_q31.win._carry526={x:_q31.tx,z:_q31.tz,t:0.6};}/* in volo: il vincitore va incontro al punto d'arrivo */
+       else if(_q31&&ballArcActive&&_q31.win&&_q31.win!==hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;_q31.win._carry526={x:_q31.tx,z:_q31.tz,t:0.6};
+         /* [giro 2145 · PO-2372] sul contrasto perso il pallone che passa l'eroe e' una CONDUZIONE del portatore: lui lo spinge e gli corre
+            dietro (0,7 u, lungo il verso del tocco), non resta piantato mentre il pallone fa 4-5 u da solo (seme 4 h1: 1,4 u in 0,45 s). */
+         if(!_q31.ok&&_arcSrcX!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2145)){const _sx=ballArcTgtX-_arcSrcX,_sz=ballArcTgtZ-_arcSrcZ,_sl=Math.hypot(_sx,_sz);
+           if(_sl>0.5){_q31.win._tw2145={k:P.hlSitKey,x:ball.position.x-_sx/_sl*0.7,z:ball.position.z-_sz/_sl*0.7};_q31.win._carry526={x:_q31.win._tw2145.x,z:_q31.win._tw2145.z,t:0.6};}}}/* in volo: il vincitore va incontro al punto d'arrivo */
        else if(_q31&&ballArcActive&&_q31.win===hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;}
        else if(_q31&&!ballArcActive&&!hlPostArcType&&hero){_q31.t+=aDt;
          if(!_q31.win){let _bm=null,_bd=1e9;const _home=_q31.ok;
@@ -16787,6 +16798,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            if(typeof window!=='undefined'&&window.__CPM_TIENI31ON){try{window.__CPM_TIENI31={k:_q31.k,ok:_q31.ok,eroe:_wm===hero?1:0,pres:_q31.pres?1:0,d:+_dd.toFixed(2),t:+_q31.t.toFixed(2)};}catch(_e){}}}}}
       sr.current.players.forEach(pp=>{const _m=pp.mesh;if(_m&&_m._carry526){_m._carry526.t-=aDt;
         animOne(_m,_m._carry526.x,_m._carry526.z,aDt,ak,_m._carry526.x,_m._carry526.z);
+        {const T=_m._tw2145;if(T&&T.k===P.hlSitKey&&ballArcActive&&isResult){const gx=T.x-_m.position.x,gz=T.z-_m.position.z,g=Math.hypot(gx,gz);
+          if(g>0.6){const st=Math.min(g-0.6,11*aDt);_m.position.x+=gx/g*st;_m.position.z+=gz/g*st;}/* il portatore resta col pallone: al piu' 11 u/s di scena oltre la sua corsa */
+          if(_CPM_TEST&&typeof window!=='undefined'){const W=(window.__CPM_G2145V=window.__CPM_G2145V||{});const k=String(P.hlSitKey||'');const w=W[k]||(W[k]={n:0,max:0});w.n++;const d=Math.hypot(ball.position.x-_m.position.x,ball.position.z-_m.position.z);if(d>w.max)w.max=+d.toFixed(2);}}
+          else if(T&&(!ballArcActive||T.k!==P.hlSitKey))_m._tw2145=null;}
         if(_m._carry526&&_m._carry526.t<=0)_m._carry526=null;}});// 5.43.11: il compagno guarda la DIREZIONE DI CORSA (non la palla) → niente più "ballerino" che gira su se stesso
         // QW-C: esultanza post-gol eroe (braccia alzate + salto, 2.4s, sovrascrive actType)
         /* [7.371.0 direttiva PO «esultanze dopo i gol»] ESECUZIONE DELL'ESULTANZA.
