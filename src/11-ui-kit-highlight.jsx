@@ -3659,7 +3659,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }catch(_e){}
   }
   // [5.88.0 S2] 2° MAXISCHERMO decorativo (top club, screens≥2) sulla Curva Nord — il TABELLONE resta a Sud (charter)
-  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
+  const _g2341=!(typeof window!=='undefined'&&window.__CPM_NO_G2341);
+  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&!(_g2341&&_capB&&_capB<12000)/* [giro 2341] negli stadi piccoli niente schermi */&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
     const _scr2=new THREE.Mesh(new THREE.BoxGeometry(14,7,0.8),new THREE.MeshLambertMaterial({color:0x0a0e16}));
     const _scrF=new THREE.Mesh(new THREE.PlaneGeometry(12.6,5.8),new THREE.MeshBasicMaterial({color:0x18324a}));
     if(!(typeof window!=="undefined"&&window.__CPM_NO_G2295)&&_nordStand&&_nordStand.g){
@@ -3671,7 +3672,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
       _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
       /* telaio e montanti: un pezzo solo */
-      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));
+      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));if(!tetto&&_g2341)Q.push(new THREE.BoxGeometry(0.4,base+0.3-my+0.5,w*0.86).translate(-0.35,(base+0.3+my-0.5)/2,0));
       _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
       _scrF.userData.g2295={base,colmo:my,tetto};
     }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
