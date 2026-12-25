@@ -22,6 +22,7 @@ export async function partita2583(b, port, o) {
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1200);
   /* il salvataggio non ha derby: la coppia della giornata diventa un derby vero nella tabella del gioco */
   if (o.derby) await page.evaluate(([x, y]) => { DERBIES[x + '-' + y] = { name: 'Derby di prova', e: '⚡' }; }, [io, opp]);
+  if (o.v) await page.evaluate(v => { const f = variante2584; variante2584 = (r, a) => f(r, { ...a, ...v }); }, o.v);/* [giro 2584] solo per i film: fatti dell'eroe e scene gia' viste a richiesta */
   const via = await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} return window.__CPM_CAREER.playMatch(); }); if (via !== true) throw new Error('partita non aperta: ' + via);
   if (process.env.CPM_FOTO) { await sleep(900); await page.screenshot({ path: process.env.CPM_FOTO }); }
   await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 60000 });
@@ -34,4 +35,10 @@ export async function partita2583(b, port, o) {
   }
   const leggi = () => page.evaluate(() => { const q = document.querySelector('[data-cpm="curva2583"]'), bx = document.querySelector('[data-cpm="box-fischio"]'), s = document.querySelector('[data-cpm="salta"]'), w = window.__CPM_G2583; return { fase: window.__CPM_PHASE(), riga: q ? q.textContent : null, box: bx ? bx.innerText.replace(/\s+/g, ' ') : null, salta: s ? s.innerText : null, w: w ? { tipo: w.tipo, t: w.t, fila: w.fila, s: w.s, dmin: w.dmin, fischi: w.fischi, q: w.q } : null, sc: window.__CPM_SCORE && window.__CPM_SCORE(), e: window.__CPM_E2583 || null }; });
   return { ctx, page, errori, fase: ph, leggi, secondi: Math.round((Date.now() - t0) / 1000) };
+}
+
+/* [giro 2587] prima di FORZARE la scena si esce dall'highlight: openMatch si ferma su una scelta aperta e il suo timer, scaduto a scena in corso,
+   riportava la partita in gioco (campo 2D, 3D fermo a meta' festa). Nel gioco vero la scena parte dopo il fischio e il caso non esiste. */
+export async function fuoriScelta2587(p) {
+  await p.evaluate(() => window.__CPM_BG_INJECT('poss', 50, 50)); await p.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 20000 }); await sleep(600);
 }

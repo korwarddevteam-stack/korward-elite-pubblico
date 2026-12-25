@@ -799,30 +799,52 @@ try{if(typeof window!=='undefined')window.__CPM_TESTI527=testiFesta527;}catch(_e
    casa ne hai presi quattro in piu', se il derby e' perso di due o piu', o se la curva si sente tradita (patto 872); altrimenti applaudono.
    gol = [{min,side:"home"|"away"}] in ordine, "home" = la squadra dell'eroe (come il tabellone). */
 function _g2583(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2583);}
-function sottoCurva2583({gf=0,gs=0,casa=true,mw=1,derby=false,ctx="career",gol=[],finale=false,salvezza=false,retro=false,patto=null}={}){
-  if(!_g2583()||ctx==="trial"||finale||gf===gs)return null;
-  if(gf>gs){
+function sottoCurva2583({gf=0,gs=0,casa=true,mw=1,derby=false,ctx="career",gol=[],finale=false,salvezza=false,retro=false,patto=null,promozione=false,ultima=false,stagione=null}={}){
+  const V=_g2584();if(!V){promozione=false;stagione=null;}
+  if(!_g2583()||ctx==="trial"||finale||(gf===gs&&!(V&&(salvezza||promozione))))return null;/* [giro 2584] un pari che salva all'ultima giornata si festeggia */
+  if(gf>=gs){
     let a=0,b=0,giu=0,tardi=false;for(const g of (gol||[])){if(!g)continue;if(g.side==="home"){if(a<b&&(g.min|0)>=75)tardi=true;a++;}else b++;giu=Math.max(giu,b-a);}
     const rim=a===gf&&b===gs&&(giu>=2||tardi);/* solo se i gol registrati tornano col tabellone */
-    const perche=salvezza?"salvezza":derby?"derby":rim?"rimonta":mw>=7?"big":null;if(!perche)return null;
-    return {tipo:"festa",perche,tifo:"festa",titolo:{salvezza:"Salvezza conquistata",derby:"Derby vinto",rimonta:"Rimonta completata",big:"Notte da grandi"}[perche],riga:"Tutti sotto la curva, la festa è con i tifosi"};
+    const perche=promozione?"promozione":salvezza?"salvezza":derby?"derby":rim?"rimonta":mw>=7?"big":null;if(!perche)return null;
+    return {tipo:"festa",perche,tifo:"festa",titolo:{promozione:"Promossi",salvezza:V&&ultima?"Salvi all'ultima giornata":"Salvezza conquistata",derby:"Derby vinto",rimonta:"Rimonta completata",big:"Notte da grandi"}[perche],riga:"Tutti sotto la curva, la festa è con i tifosi"};
   }
   const sc=gs-gf,gol4=sc>=4||(casa&&sc>=3);
   const perche=retro?"retrocessione":derby?"derby":gol4?"goleada":(mw>=7&&sc>=2)?"big":null;if(!perche)return null;
-  const fischi=(casa&&sc>=4)||(derby&&sc>=2)||patto==="contro";
+  /* [giro 2586] la curva guarda la stagione: chi sta facendo molto meglio del previsto viene applaudito anche dopo una batosta (non con un
+     derby perso male, ne' se la promessa alla curva e' stata tradita); chi delude da settimane viene fischiato anche per meno */
+  const fischi=patto==="contro"||(derby&&sc>=2)||(stagione==="male"&&perche!=="retrocessione")||(casa&&sc>=4&&stagione!=="bene");
   return {tipo:"scuse",perche,tifo:fischi?"fischi":"applausi",titolo:{retrocessione:"Retrocessi",derby:"Derby perso",goleada:"Sconfitta pesante",big:"Occasione persa"}[perche],
-    riga:fischi?"La squadra chiede scusa, la curva fischia":"La squadra chiede scusa, la curva applaude lo stesso"};
+    riga:fischi?(stagione==="male"&&patto!=="contro"?"La squadra chiede scusa, la curva fischia: troppe delusioni quest'anno":"La squadra chiede scusa, la curva fischia"):stagione==="bene"?"La squadra chiede scusa, la curva applaude: la stagione resta grande":"La squadra chiede scusa, la curva applaude lo stesso"};
 }
+/* [giri 2584-2587 · PO-2811-2814 «I player non devono stufarsi mai di giocare, deve essere una sorpresa continua» — rosso __CPM_NO_G2584]
+   QUALE scena: i fatti dicono quali versioni sono credibili, la memoria sceglie quella non vista da piu' tempo. viste = indici in VAR2584 gia'
+   mostrati (il registro delle scene del giro 2593, se c'e'); senza registro gira con stagione e settimana. Nessun sorteggio. */
+function _g2584(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2584);}
+const VAR2584=["mani","onda","giu","trasferta","maglia","insieme","mano","solo"];/* in fondo le nuove: l'indice finisce nel salvataggio */
+const RIGHE2584={onda:"L'onda parte dalla squadra e la curva la segue",giu:"Tutti giù, poi si salta insieme alla curva",trasferta:"Sotto il settore ospiti: grazie a chi è venuto fin qui",maglia:"La tua maglia vola fra i tifosi"};
+function variante2584(r,{casa=true,golEroe=0,assist=0,scarto=0,viste=null,giro=0}={}){if(!r||!_g2584())return r;let c;
+  const traguardo=r.perche==="salvezza"||r.perche==="promozione";
+  if(r.tipo==="festa"){c=traguardo?["giu","onda"]:!casa?["trasferta","onda","mani"]:["mani","onda","giu"];if(golEroe>=2||golEroe+assist>=3||(golEroe>=1&&scarto===1&&!traguardo))c=["maglia",...c];}
+  else c=["insieme","mano","solo"];
+  const V=(viste||[]).map(i=>VAR2584[i]);let v=null,m=1e9;const n=c.length;for(let i=0;i<n;i++){const q=c[viste?i:(c[0]==="maglia"?i:(i+giro)%n)],k=V.lastIndexOf(q);if(k<m){m=k;v=q;}}
+  const riga=r.tipo==="festa"?(r.perche==="promozione"?"La promozione si festeggia qui, con chi c'è sempre stato":(RIGHE2584[v]||r.riga)):v==="solo"?(r.tifo==="fischi"?"Ti fai avanti da solo: la curva fischia":"Dai la tua maglia ai tifosi: la curva applaude"+(/resta grande/.test(r.riga)?", la stagione resta grande":"")):r.riga;
+  return {...r,variante:v,idx:VAR2584.indexOf(v),dona:v==="maglia"||(v==="solo"&&r.tifo!=="fischi"),riga};}
+/* come sta andando la stagione rispetto alle attese: posto in classifica contro posto per prestigio, e la serie nera in corso (questa esclusa) */
+function stagione2584(p){try{const st=(p&&p.standings)||[],cid=p.club&&p.club.id,mia=st.find(t=>t&&t.id===cid);if(!mia||st.length<8||(mia.played||0)<8)return null;
+  const pos=st.filter(t=>(t.pts||0)>(mia.pts||0)).length+1,att=st.filter(t=>(t.p||0)>(mia.p||0)).length+1;
+  let nere=0;const H=(p.matchHistory||[]).filter(m=>m&&m.season===(p.season||1));for(let i=H.length-1;i>=0&&!H[i].won&&!H[i].drew;i--)nere++;
+  return nere>=3||pos-att>=5?"male":(att-pos>=3||(pos<=2&&att>1))&&nere<2?"bene":null;}catch(_e){return null;}}
 /* i traguardi scritti da QUESTA partita di campionato (salvezza o retrocessione matematica): conto prudente, gli altri possono ancora
    giocare la giornata di oggi. Solo prime divisioni che retrocedono (lato alto di LEAGUE_PAIRS, piu' di sei squadre, ultime tre). */
-function traguardo2583(p,oppId,gf,gs){const no={salvezza:false,retro:false};try{
-  if(!p||(p.proStatus||"u18")!=="pro"||!p.club||!LEAGUE_PAIRS.some(([u])=>u===p.club.lg))return no;
-  const st=p.standings||[],n=st.length,wk=p.week||1,V=verdettoDeciso(p,st,wk);if(n<=6||V.R==null||V.salvezzaCerta||V.retroCerta)return no;
+function traguardo2583(p,oppId,gf,gs){const no={salvezza:false,retro:false};try{const _B=p&&p.club&&LEAGUE_PAIRS.some(([u,l])=>l===p.club.lg);/* [giro 2584] in seconda divisione conta la promozione, all'ultima giornata */
+  if(!p||(p.proStatus||"u18")!=="pro"||!p.club||!(_B&&_g2584()||LEAGUE_PAIRS.some(([u])=>u===p.club.lg)))return no;
+  const st=p.standings||[],n=st.length,wk=p.week||1,V=verdettoDeciso(p,st,wk);if(n<=6||V.R==null||(!_B&&(V.salvezzaCerta||V.retroCerta)))return no;
   const cid=p.club.id,cn=p.club.n||p.club.name,mia=st.find(t=>t&&(t.id===cid||(t.n||t.name)===cn));if(!mia)return no;
   const R=(p.calendar||[]).filter(m=>m&&(!m.type||m.type==="league")&&!m.played&&(m.week||0)>wk).length,my=(mia.pts||0)+(gf>gs?3:gf===gs?1:0);
   const alt=st.filter(t=>t&&t!==mia).map(t=>{const o=t.id===oppId;return {min:(t.pts||0)+(o?(gs>gf?3:gs===gf?1:0):0),max:(t.pts||0)+3*R+(o?(gs>gf?3:gs===gf?1:0):3)};});
-  return {salvezza:alt.filter(x=>x.max<my).length>=3,retro:alt.filter(x=>x.min>my+3*R).length>=n-3};}catch(_e){return no;}}
-try{if(typeof window!=='undefined'){window.__CPM_CURVA2583=sottoCurva2583;window.__CPM_TRAG2583=traguardo2583;}}catch(_e2583){}
+  if(_B)return {...no,ultima:R===0,promozione:R===0&&alt.filter(x=>x.max>=my).length<=2};
+  return {...(_g2584()?{ultima:R===0}:{}),salvezza:alt.filter(x=>x.max<my).length>=3,retro:alt.filter(x=>x.min>my+3*R).length>=n-3};}catch(_e){return no;}}
+try{if(typeof window!=='undefined'){window.__CPM_CURVA2583=sottoCurva2583;window.__CPM_TRAG2583=traguardo2583;window.__CPM_VAR2584={scegli:variante2584,stagione:stagione2584,nomi:VAR2584};}}catch(_e2583){}
 function Riserva2D205({fase,soState=null,soFx=null,ceremony=null,kitCasa="#8e1f33",kitOspiti="#e2e8f0",golCasa=0,golOsp=0,siglaCasa="",siglaOsp="",squadra="",stretto=false}){
   const [tirato,setTirato]=React.useState(false);
   const k=fase==="shootout"&&soFx?soFx:null,key=k?k.key:null;
@@ -3203,11 +3225,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       /* [giro 537 PO-521, da giro 385] testimone inerte, solo banco: quale ramo del fischio ha deciso la scena (titolo · big win · festa · nessuna) e su quale tabellone */
       /* [giro 2583 · PO-2810] sotto la curva? Mai nella riserva 2D (senza corpi non c'e' scena) */
       const _cv2583=(()=>{try{if(modo2D196Ref.current||heroRedRef.current)return null;/* espulso: sei gia' negli spogliatoi */const _tr=context==="career"?traguardo2583(player,opponent&&opponent.id,_sc.home|0,_sc.away|0):{};const _pt=pattoInPartita872(player,opponent&&opponent.id,context);
-        const _r=sottoCurva2583({gf:_sc.home|0,gs:_sc.away|0,casa:isMatchHome!==false,mw,derby:/^career|^cup/.test(String(context||"career"))&&!!drby,ctx:context||"career",gol:MATCH_GOL2238,finale:!!_isFinalKO||!!_isNeutralFinal,salvezza:!!_tr.salvezza,retro:!!_tr.retro,patto:_pt&&_pt.tipo});if(!_r||(_r.tipo==="scuse"&&maglia868Ref.current))return null;/* se dopo la sconfitta c'e' gia' lo scambio di maglia, le due scene non si sommano */
+        const _r=sottoCurva2583({gf:_sc.home|0,gs:_sc.away|0,casa:isMatchHome!==false,mw,derby:/^career|^cup/.test(String(context||"career"))&&!!drby,ctx:context||"career",gol:MATCH_GOL2238,finale:!!_isFinalKO||!!_isNeutralFinal,salvezza:!!_tr.salvezza,retro:!!_tr.retro,patto:_pt&&_pt.tipo,promozione:!!_tr.promozione,ultima:!!_tr.ultima,stagione:context==="career"?stagione2584(player):null});if(!_r||(_r.tipo==="scuse"&&maglia868Ref.current))return null;/* se dopo la sconfitta c'e' gia' lo scambio di maglia, le due scene non si sommano */
         /* la regia delle scene (giro 2593), quando c'e': derby, salvezza e retrocessione sempre; le altre non prima di quattro settimane */
-        if(typeof puo2593==="function"){const _d=puo2593(player,"curva",{ogni:/^(derby|salvezza|retrocessione)$/.test(_r.perche)?0:4,dist:0});if(!_d.si)return null;}
-        return _r;}catch(_e){return null;}})();
-      if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_CUR2583=_cv2583?_cv2583.tipo+'|'+_cv2583.perche:null;/* [giro 2583] testimone, solo banco */
+        if(typeof puo2593==="function"){const _d=puo2593(player,"curva",{ogni:/^(derby|salvezza|promozione|retrocessione)$/.test(_r.perche)?0:4,dist:0});if(!_d.si)return null;}
+        const _k84=typeof memoria2593==="function"?((((memoria2593(player)||{}).v||{}).curva||{}).k||[]):null,_ms84=mStatsSnapRef.current||{};
+        return variante2584(_r,{casa:isMatchHome!==false,golEroe:_ms84.goals|0,assist:_ms84.assists|0,scarto:Math.abs((_sc.home|0)-(_sc.away|0)),viste:_k84,giro:(player.season||1)*40+(player.week||1)});}catch(_e){return null;}})();
+      if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_CUR2583=_cv2583?_cv2583.tipo+'|'+_cv2583.perche+(_cv2583.variante?'|'+_cv2583.variante:''):null;/* [giro 2583] testimone, solo banco */
       const _w537=(r)=>{try{if(_CPM_TEST)window.__CPM_FESTA537={ramo:r,home:_sc.home|0,away:_sc.away|0,mw,late:!!(titleStakes&&titleStakes.late),ctx:context};}catch(_e){}};_w537("nessuna");
       if(titleStakes&&((_sc.home>_sc.away)||titleStakes.late)){_w537("titolo");setPhase("ceremony");return;}
       /* [7.42.0 Sprint 5 — chiude il follow-up 6.88 «coreografie 3D VERE post-partita»] BIG WIN senza titolo:
@@ -3276,14 +3299,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
              chiaro, facce da 31-41 px, stessi numeri che il tabellino ripete subito dopo): la partita entra nella cerimonia 3D
              LEGGERA che esisteva solo per finali e big match (burst, abbraccio dei compagni, festa sotto la curva, ~9,5 s,
              saltabile), con i numeri della gara in una fascia TV. Rosso __CPM_NO_FESTA3D47 = il riquadro di prima. */
-          if(_fest2583){_w537("festa");if(typeof nota2593==="function")nota2593("curva",0);setCeremony({name:_fest2583.titolo,kind:"curva",light:true,festa:{..._fd47,titolo:_fest2583.titolo,riga:_fest2583.riga},curva:_fest2583});setPhase("ceremony");return;}
+          if(_fest2583){_w537("festa");if(typeof nota2593==="function")nota2593("curva",_fest2583.idx|0);setCeremony({name:_fest2583.titolo,kind:"curva",light:true,festa:{..._fd47,titolo:_fest2583.titolo,riga:_fest2583.riga},curva:_fest2583});setPhase("ceremony");return;}
           _w537("festa");if(!(typeof window!=='undefined'&&window.__CPM_NO_FESTA3D47)){setCeremony({name:_fd47.titolo,kind:"bigwin",light:true,festa:_fd47});setPhase("ceremony");return;}
           setFesta942(_fd47);
           return;/* la card di fine gara arriva quando la festa si chiude */
         }
         /* [giro 2583 · PO-2810] la sconfitta fragorosa: la squadra va sotto la curva a scusarsi. Stessa durata e stesso «Salta» della festa */
         if(_cv2583&&_cv2583.tipo==="scuse"){
-          _w537("scuse");if(typeof nota2593==="function")nota2593("curva",0);setCeremony({name:_cv2583.titolo,kind:"curva",light:true,curva:_cv2583,festa:{titolo:_cv2583.titolo,riga:_cv2583.riga,
+          _w537("scuse");if(typeof nota2593==="function")nota2593("curva",_cv2583.idx|0);setCeremony({name:_cv2583.titolo,kind:"curva",light:true,curva:_cv2583,festa:{titolo:_cv2583.titolo,riga:_cv2583.riga,
             punteggio:(isMatchHome!==false?_sc.home:_sc.away)+" – "+(isMatchHome!==false?_sc.away:_sc.home),avversario:((_oppClubObj&&(_oppClubObj.n||_oppClubObj.a))||"l'avversario"),casa:isMatchHome!==false,voci:[]}});
           setPhase("ceremony");return;
         }
@@ -13785,9 +13808,9 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                         (1,6:1 sul fondo scuro). Nessun colore del club entra nel riquadro. Rosso __CPM_NO_G169 = il bianco di prima. */}
                     {(()=>{const _no169=(typeof window!=='undefined'&&!!window.__CPM_NO_G169);return(
                     <div data-cpm="box-fischio" style={{width:"100%",background:_no169?"rgba(255,255,255,0.94)":"rgba(26,30,39,0.96)",border:_no169?"none":("1px solid "+TINTE.bordo),borderRadius:RAD.sm,padding:"8px 12px",display:"flex",alignItems:"center",gap:12,boxShadow:"0 6px 20px rgba(0,0,0,0.35)"}}>
-                      <div style={{fontSize:28,fontWeight:FW.black,color:TH.text,fontVariantNumeric:"tabular-nums",letterSpacing:-.5,whiteSpace:"nowrap"}}>{(ceremony.festa&&ceremony.festa.punteggio)||""}</div>
+                      {/* [giro 2584] sotto la curva niente risultato ne' avversario: sono gia' nella testata, coi due nomi */}{!(ceremony.kind==="curva"&&_g2584())&&<div style={{fontSize:28,fontWeight:FW.black,color:TH.text,fontVariantNumeric:"tabular-nums",letterSpacing:-.5,whiteSpace:"nowrap"}}>{(ceremony.festa&&ceremony.festa.punteggio)||""}</div>}
                       <div style={{flex:1,minWidth:0}}>
-                        <div style={(typeof window!=="undefined"&&window.__CPM_NO_G1377B)?{fontSize:FS.small,color:TH.muted,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}:{fontSize:FS.small,color:TH.muted,overflowWrap:"anywhere"}}>{/* [giro 1377] col testo grande (130%) a 360 px «in casa contro Polisportiva Cent…» finiva coi puntini: ora va a capo (treno grande 22/12, testo-1232). Rosso __CPM_NO_G1377B */}{ceremony.kind==="curva"&&ceremony.festa&&ceremony.festa.riga?<span data-cpm="curva2583" style={{display:"block",color:TH.text,fontWeight:FW.bold}}>{ceremony.festa.riga}</span>:null}{ceremony.festa&&ceremony.festa.avversario?((ceremony.festa.casa?"in casa contro ":"in trasferta contro ")+ceremony.festa.avversario):ceremony.name}</div>
+                        <div style={(typeof window!=="undefined"&&window.__CPM_NO_G1377B)?{fontSize:FS.small,color:TH.muted,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}:{fontSize:FS.small,color:TH.muted,overflowWrap:"anywhere"}}>{/* [giro 1377] col testo grande (130%) a 360 px «in casa contro Polisportiva Cent…» finiva coi puntini: ora va a capo (treno grande 22/12, testo-1232). Rosso __CPM_NO_G1377B */}{ceremony.kind==="curva"&&ceremony.festa&&ceremony.festa.riga?<span data-cpm="curva2583" style={{display:"block",color:TH.text,fontWeight:FW.bold}}>{ceremony.festa.riga}</span>:null}{ceremony.kind==="curva"&&_g2584()?null:ceremony.festa&&ceremony.festa.avversario?((ceremony.festa.casa?"in casa contro ":"in trasferta contro ")+ceremony.festa.avversario):ceremony.name}</div>
                         <div style={{display:"flex",gap:10,marginTop:2}}>{((ceremony.festa&&ceremony.festa.voci)||[]).map((v,i)=>(
                           <span key={i} style={{fontSize:FS.body,fontWeight:FW.black,color:v.oro?(_no169?TH.primary:TH.gold):TH.text,fontVariantNumeric:"tabular-nums"}}>{v.n}<span style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,marginLeft:3}}>{v.et}</span></span>))}</div>
                       </div>
@@ -14840,7 +14863,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               <span style={{fontSize:FS.caption,fontWeight:900,color:"#60a5fa"}}>🎯 {mStats.assists}</span>
               <span data-g2655="energia" style={{fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
               <span data-cpm="voto-barra" style={{fontSize:FS.caption,fontWeight:900,color:_rc_cs}}>⭐ {_r_cs}</span>
-              <span style={{fontSize:FS.caption,color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>📍 {ZONES[zone]?.label||zone}</span>
+              <span style={{fontSize:FS.caption,color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>{phase==="ceremony"&&_g2584()?null/* [giro 2584] a partita finita la zona del campo non vuol dire niente */:<>📍 {ZONES[zone]?.label||zone}</>}</span>
             </div>
           );})()}
           {(()=>{/* [7.347.0] auto-chiusura col taccuino aperto. [7.529.0 collaudo PO «il box cronaca esterno
