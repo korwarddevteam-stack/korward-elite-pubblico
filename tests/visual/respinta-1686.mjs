@@ -5,6 +5,7 @@
    (testimone __CPM_R1263, il pallone passa al suo piede). Prima aspettava che il portiere si fosse rialzato: 2,2-3,2 s col pallone fermo a terra.
    Verde: ogni respinta <= 2,1. Rosso (__CPM_NO_G1686): la stessa scena aspetta almeno 0,8 s in piu'. Meno di 3 scene giudicate in entrambi i
    bracci = non giudicato = rosso.
+   I 330 fotogrammi si contano dal gesto del portiere: a banco carico il tiro parte anche 290 fotogrammi dopo e la scena finiva prima della respinta.
    CPM_CASI="gi:azione:nome,...". */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -35,13 +36,13 @@ async function scena(gi, az, nome, flag) {
         M.b0 = M.b0 || { ...B }; if (!M.mosso && Math.hypot(B.x - M.b0.x, B.y - M.b0.y) > 1) M.mosso = 1; if (!M.mosso) return;
         window.__CPM_DT60 = 1; M.n++;
         const av = window.__CPM_AV1029().filter(a => a && a._isGk && a.proc).sort((x, y) => y.root.position.x - x.root.position.x)[0]; if (!av) return;
-        if (/dive|block|catch/.test(av._gName || '')) M.gesto = M.gesto || av._gName; if (!M.gesto) return;
+        if (/dive|block|catch/.test(av._gName || '')) M.gesto = M.gesto || av._gName; if (!M.gesto) return; M.g0 = M.g0 || M.n;
         { if (B.x > (M.xMax || 0) && !M.preso) { M.xMax = B.x; M.respinta = M.n; window.__CPM_R1263 = null; }
           const q = window.__CPM_R1263; if (q && !M.preso) { M.preso = M.n; M.attesa = +((M.n - M.respinta) / 60).toFixed(2); } }
       } };
     });
     const t0 = Date.now(); let fine = 0;
-    while (Date.now() - t0 < 60000) { await sleep(500); const s = await page.evaluate(k => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__R = 1; if (f !== 'hl_result' && !window.__R) window.__CPM_RESOLVE(k); return { f, n: window.__M1686.n }; }, az); if (s.f === 'hl_result') fine = 1; if (fine && (s.f !== 'hl_result' || s.n > 330)) break; }
+    while (Date.now() - t0 < 60000) { await sleep(500); const s = await page.evaluate(k => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__R = 1; if (f !== 'hl_result' && !window.__R) window.__CPM_RESOLVE(k); return { f, n: window.__M1686.n, g: window.__M1686.g0 ? window.__M1686.n - window.__M1686.g0 : 0 }; }, az); if (s.f === 'hl_result') fine = 1; if (fine && (s.f !== 'hl_result' || s.g > 330 || s.n > 900)) break; }
     const m = await page.evaluate(() => { const M = window.__M1686; return { gesto: M.gesto || null, attesa: M.attesa == null ? null : M.attesa, fotogrammi: M.n, err: M.err }; });
     out = { gi, az, nome, ...m };
   } catch (e) { out.err = String(e).slice(0, 160); }
