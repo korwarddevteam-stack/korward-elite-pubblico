@@ -1610,9 +1610,25 @@ const CHIAVI582={
 (function _alza2431(){if(typeof window!=='undefined'&&window.__CPM_NO_G2431)return;const A=CHIAVI582.allungo;
   const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
   put(A[1],{spine_02:{R:-10},thigh_l:{R:12},calf_l:{R:-24},thigh_r:{R:12},calf_r:{R:-24}});
-  put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
-  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});
+  /* [giro 2531 PO-2758, rosso __CPM_NO_G2531 = chiavi del 2431] Collaudo 7.999.712 (seme 32 highlight 1): col 2431 (bacino 0,76) l'eroe
+     visto da dietro restava rannicchiato, busto arrotolato in avanti. Appoggio 28/-64 e 26/-60, gamba avanti 42/-6 e 40/-6 (il piede che si allunga
+     resta qualche cm sopra il prato: deve ancora arrivare lontano, allungo-629 vuole il piede fuori >= 0,55 u), busto -8/-12/-6. */
+  const _v31=(typeof window!=='undefined'&&window.__CPM_NO_G2531);
+  if(_v31){put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
+  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});}
+  else{put(A[2],{pelvis:{U:5},spine_01:{R:-8},spine_02:{R:-12},spine_03:{R:-6},neck_01:{R:6},thigh_r:{R:42,F:6},calf_r:{R:-6},foot_r:{R:12,U:-22},thigh_l:{R:28},calf_l:{R:-64},foot_l:{R:32}});
+  put(A[3],{pelvis:{U:4},spine_01:{R:-7},spine_02:{R:-11},spine_03:{R:-5},neck_01:{R:5},thigh_r:{R:40,F:6},calf_r:{R:-6},foot_r:{R:10,U:-20},thigh_l:{R:26},calf_l:{R:-60},foot_l:{R:30}});}
   try{window.__CPM_G2431=1;}catch(_e){}})();
+/* [giro 2530 PO-2757, rosso __CPM_NO_G2530] ANCHE L'ANTICIPO NON E' UN AFFONDO. Collaudo 7.999.711 (seme 31 highlight 2, «Anticipa sul primo
+   controllo» riuscito, foto 37): anticipo582 apriva un passo lungo ~1,3 gambe con la gamba dietro piegata a 52 gradi e la coscia tirata
+   indietro: bacino a 0,81 della quota in piedi, il corpo che scende in spaccata. Un anticipo vero e' un passo deciso davanti all'avversario,
+   non un affondo. Qui le due chiavi distese: avanti 36/-10 e 34/-10, dietro -16/-28 e -14/-26 (piedi alla stessa quota a meno di 1-2% della
+   gamba), passo ~1,0 gambe, busto -6/-12/-5. */
+(function _alza2530(){if(typeof window!=='undefined'&&window.__CPM_NO_G2530)return;const A=CHIAVI582.anticipo;
+  const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
+  put(A[2],{pelvis:{U:-6},spine_01:{R:-6},spine_02:{R:-12},spine_03:{R:-5},thigh_r:{R:36},calf_r:{R:-10},foot_r:{R:-10},thigh_l:{R:-16},calf_l:{R:-28},foot_l:{R:10}});
+  put(A[3],{pelvis:{U:-5},spine_01:{R:-5},spine_02:{R:-11},spine_03:{R:-4},thigh_r:{R:34},calf_r:{R:-10},foot_r:{R:-8},thigh_l:{R:-14},calf_l:{R:-26},foot_l:{R:9}});
+  try{window.__CPM_G2530=1;}catch(_e){}})();
 /* [giro 1697 PO-1924 — stessa richiesta di Antonio sulle braccia] MISURATO (corpo in campo, banco): nella chiamata ai compagni
    (chiamata582, base corsetta) il braccio alzato si portava dietro l'oscillazione della corsa: il gomito del braccio in alto passava da
    54 a 100-112 gradi e ritorno a ogni passo, cioe' l'avambraccio sventolava sopra la testa e a tratti finiva dietro la nuca. Le chiavi
@@ -8656,6 +8672,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const _it38=Pp.hlIntent&&typeof Pp.hlIntent==='object'?Pp.hlIntent.type:Pp.hlIntent;
       const _c38=!Pp.hlDef&&!Pp.hlSetPiece&&Pp.hlType!=="penalty"&&Pp.hlType!=="freekick"&&(Pp.ballX||50)<70&&(_it38==='progression'||_it38==='through')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2138);
       const _usati38=new Set();
+      /* [giro 2532 PO-2759 «Filtrante per SPENCER», ma riceve e tira OLIVARES. Rosso __CPM_NO_G2532] il compagno nominato dal motore come
+         ricevente (giro 99: portato al suo punto di ricezione davanti all'eroe) finiva fra gli attori del copione del build-up, che gli dava
+         una corsa di sostegno DIETRO l'eroe: misurato seme 157 h2, dal punto x 37,8 tornava a 23,5 (eroe a 32,8 al passaggio), il ramo del
+         passaggio lo scartava perche' dietro e serviva un altro. Ora resta fuori dal copione e tiene il suo punto. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2532)){const R=sr.current._r99;if(R&&R.k===Pp.hlSitKey&&R.i>=0&&pls[R.i]&&pls[R.i].mesh){_usati38.add(pls[R.i].mesh);if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G2532=(window.__CPM_G2532|0)+1;}}
       Object.keys(tl.actors||{}).forEach(id=>{if(id==='HERO'||id==='GK')return;
         if(id[0]==='M'&&_c38&&tl.actors[id]&&G2X(tl.actors[id][0])<hx-2){const sx=G2X(tl.actors[id][0]),sz=G2Z(tl.actors[id][1]);let bj=null,bd=1e9;
           for(const q of home){if(_usati38.has(q.m))continue;const d=Math.hypot(q.m.position.x-sx,q.m.position.z-sz);if(d<bd){bd=d;bj=q;}}
@@ -23205,7 +23226,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             if(hero){const _dh=Math.hypot(hero.position.x-ball.position.x,hero.position.z-ball.position.z);if(_dh<_bd){_bd=_dh;_bm=hero;}}/* nel dai e vai il pallone torna all'eroe: e' lui che riparte */
             if(!(_bm&&_bd<3.5)&&hero&&Math.hypot(hero.position.x-ball.position.x,hero.position.z-ball.position.z)<8){_bm=hero;_bd=0;}/* ritorno chiuso per tempo massimo con il pallone a 3-5u dall'eroe (gi179): e' comunque suo */
             if(_bm&&_bd<3.5)_c92=sr.current._ric92={m:_bm,x:_bm.position.x,z:_bm.position.z,bx:ball.position.x,bz:ball.position.z,t:0,go:0};}
-          if(_c92){_c92.t+=aDt;if(_c92.t>0.3){_c92.go=Math.min(10,_c92.go+5*aDt*((typeof window!=='undefined'&&window.__CPM_NO_G2214)?1:Math.min(1,(_c92.t-0.3)/0.2)));/* [giro 2214 PO-2441 — rosso __CPM_NO_G2214] chi riparte col pallone ci arriva in un quinto di secondo: partiva da fermo a 5 u/s in un fotogramma (seme 6 hl 1, corpo 8) */const _lim92=Math.max(0,(GOAL_LINE_X-4)-Math.max(_c92.x,_c92.bx));const _g92=Math.min(_c92.go,_lim92);/* corpo e pallone avanzano dello STESSO tratto: niente scatto se il corpo era davanti al pallone */
+          if(_c92){_c92.t+=aDt;/* [giro 2533 PO-2760 «balzo all'indietro dopo la finta». Rosso __CPM_NO_G2533] il punto di partenza si prendeva all'elezione e per 0,3 s il corpo lo muoveva ancora il suo driver: misurato seme 241 h2 «Finta e cambio di passo», eroe da 24,2 a 26,7, poi la prima scrittura lo riportava a 24,2 (2,4 u in un fotogramma). Finche' non scrive, il blocco segue corpo e pallone. */if(_c92.t<=0.3&&!(typeof window!=='undefined'&&window.__CPM_NO_G2533)){_c92.x=_c92.m.position.x;_c92.z=_c92.m.position.z;_c92.bx=ball.position.x;_c92.bz=ball.position.z;}if(_c92.t>0.3){_c92.go=Math.min(10,_c92.go+5*aDt*((typeof window!=='undefined'&&window.__CPM_NO_G2214)?1:Math.min(1,(_c92.t-0.3)/0.2)));/* [giro 2214 PO-2441 — rosso __CPM_NO_G2214] chi riparte col pallone ci arriva in un quinto di secondo: partiva da fermo a 5 u/s in un fotogramma (seme 6 hl 1, corpo 8) */const _lim92=Math.max(0,(GOAL_LINE_X-4)-Math.max(_c92.x,_c92.bx));const _g92=Math.min(_c92.go,_lim92);/* corpo e pallone avanzano dello STESSO tratto: niente scatto se il corpo era davanti al pallone */
             _c92.m.position.x=_c92.x+_g92;_c92.m.position.z=_c92.z;_c92.m.rotation.y=Math.PI/2;
             ball.position.x=_c92.bx+_g92;ball.position.z=_c92.bz;ball.position.y=0.22;
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_RIC92=(window.__CPM_RIC92|0)+1;}}
