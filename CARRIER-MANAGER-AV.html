@@ -86616,7 +86616,18 @@ const getThisWeekMatchday=()=>{
      contratto, rinnovo e mercato. Rosso __CPM_NO_G1100. */
   const _g1100=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1100);
   const _FERMA1100=/procurator|contratt|rinnov|trasferiment|offert[ae] di mercato|clausol/i;
-  const _pick660=(ch,chiave)=>{const ok=(ch||[]).filter(c=>{try{return !sotto265(c,player.bankBalance);}catch(_e){return true;}});if(!ok.length)return null;
+  /* [giro 2386 · PO-2613] LA CORSA NON FIRMA E NON TI METTE IN VENDITA. Misurato (rinnovo-238, 15 stagioni dalla sett. 15 col solo tasto,
+     contratto all'ultimo anno e rinnovo gia' rifiutato): in 4 stagioni la corsa rispondeva da sola «Firmo» al momento «L'Offerta della Notte»
+     (stipendio doppio, +2 anni) e il presidente smetteva di richiamare: contratto firmato senza che il giocatore lo sapesse. Stessa classe:
+     la scelta «mettimi in lista» di un impulso o di un momento. Contratti, rinnovi e cessioni li decide il giocatore (PO 22/11, 19/12):
+     - momento con una firma: la corsa si ferma con la finestra aperta; se in questa stagione il rinnovo e' gia' stato rifiutato («Richiamo
+       si', corsa no», PO 16/11) non si ferma e risponde senza firmare;
+     - scelte che mettono o tolgono dalla lista dei trasferimenti: mai estratte dalla corsa (restano le altre risposte).
+     Rosso window.__CPM_NO_G2386. */
+  const _no2386=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2386;
+  const _firma2386=(c)=>!!(c&&c.ef&&(c.ef.wageMult||c.ef.contractYears));
+  const _libere2386=(ch)=>{if(_no2386())return ch||[];const L=(ch||[]).filter(c=>!_firma2386(c)&&!(c&&c.ef&&(c.ef.transferListed===true||(c.ef.transferListed===false&&player.transferListed))));return L.length?L:(ch||[]);};
+  const _pick660=(ch,chiave)=>{const ok=_libere2386(ch).filter(c=>{try{return !sotto265(c,player.bankBalance);}catch(_e){return true;}});if(!ok.length)return null;
     const u=(Math.abs(hashStr("ps153|scelta|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+chiave))%1000)/1000;return ok[Math.min(ok.length-1,Math.floor(u*ok.length))];};
   const _fin1100=useRef({k:"",n:0});/* [giro 1100] una finestra che non si chiude al tocco dopo 3 tocchi ferma la corsa */
   const _rinnVisto165=useRef(0);/* la stagione in cui la card del rinnovo ha gia' fermato la corsa */
@@ -86821,6 +86832,7 @@ const getThisWeekMatchday=()=>{
           applyInterviewAnswer(_a194,true);return;}
         return _saltaStop163("intervista");}
       if(careerMomentModal&&!milestoneModal&&!presEvent&&!ritiroEvent&&_g660()){/* [giro 660 · PO 05/12 21:59 «Quasi tutto da solo»] anche il momento di carriera passa da solo */
+        if(!_no2386()&&(careerMomentModal.choices||[]).some(_firma2386)&&(player.rinnRif165b||0)!==(player.season||1))return _saltaStop163("momento importante",{chi:"momento con firma "+(careerMomentModal.id||"")});/* [giro 2386] */
         const _c=_pick660(careerMomentModal.choices,"momento660|"+(careerMomentModal.id||""));
         if(_c){setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:(careerMomentModal.name?careerMomentModal.name+": ":"")+String(_c.txt||"")}]}:s);
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G660=window.__CPM_G660||[]).push({tipo:"momento",id:careerMomentModal.id||null,w:player.week||1});}catch(_e){}}
@@ -86847,7 +86859,7 @@ const getThisWeekMatchday=()=>{
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G1060=window.__CPM_G1060||[]).push({tipo:"giocatore-mese",w:player.week||1});}catch(_e){}}
               setPlayer(q=>({...q,giocatoreMese1015:(q.giocatoreMese1015||[]).map(a=>a===_u||(a&&a.season===_u.season&&a.week===_u.week)?{...a,visto:true}:a)}));return;}}
           if(_g1100()&&/^(pop224|finestra(-corpo)?)\b/.test(_c)){try{const _tx=String(_v.innerText||"").replace(/\s+/g," ").trim();
-            const _bs=[..._v.querySelectorAll('button')].filter(b=>!b.disabled&&!/^\s*(annulla|chiudi|✕|×)\s*$/i.test(String(b.innerText||"")));
+            const _bs=[..._v.querySelectorAll('button')].filter(b=>!b.disabled&&!/^\s*(annulla|chiudi|✕|×)\s*$/i.test(String(b.innerText||""))&&(_no2386()||!/chiedi la cessione/i.test(String(b.innerText||""))));
             const _ti0=Array.from(_tx).slice(0,40).join(""),_fr=_fin1100.current;if(_fr.k===_ti0)_fr.n++;else{_fr.k=_ti0;_fr.n=1;}
             if(_bs.length&&_fr.n<=3&&!_FERMA1100.test(_tx)){const _ti=_ti0,_u=(Math.abs(hashStr("ps153|fin1100|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+_ti))%1000)/1000;
               const _b=/^finestra/.test(_c)?_bs[0]/* il colloquio col mister: il tono positivo, come le interviste */:_bs[Math.min(_bs.length-1,Math.floor(_u*_bs.length))],_bt=String(_b.innerText||"").replace(/\s+/g," ").replace(/→/g,"").trim();
@@ -86865,7 +86877,7 @@ const getThisWeekMatchday=()=>{
         if(!_rt1060&&["primopro","addio"].indexOf(weekLiveModal.cat)>=0)/* misurato (salta-163): gli impulsi «esordio» sono la famiglia di ROUTINE della prima stagione (bar, autografo, muretto…: 6 fermate in 23 settimane) e non si fermano */return _saltaStop163("momento importante",{chi:"impulso "+weekLiveModal.cat,imp:weekLiveModal.impId||null});
         if(!_rt1060&&(weekLiveModal.impId==="wi_procuratore_push"||weekLiveModal.impId==="wi_giornalista_mercato"||_mk.test(_txt)))return _saltaStop163("mercato",{chi:"impulso "+(weekLiveModal.impId||weekLiveModal.cat||"?")});/* [giro 165b] il testimone dice la sorgente: salta-163 confondeva questo impulso (estratto a caso) con la saga */
         if(_pro165(player)&&ch.length>=2&&!_rt1060){let _st165b=_g165b()?_storia165b(weekLiveModal):"scelta";if(_st165b&&_g660()){const _id=String(weekLiveModal.impId||"");if(_st165b==="seguito"||(_st165b==="offerta"&&(/^wi_sponsor/.test(_id)||OFFERTE182.indexOf(_id)>=0))){if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G660=window.__CPM_G660||[]).push({tipo:_st165b,id:_id,w:player.week||1});}catch(_e){}}_st165b=null;}}/* [giro 660] routine: sceglie l'estrazione qui sotto */if(_st165b)return _saltaStop163("scelta da fare",{imp:weekLiveModal.impId||null,storia:_st165b});}/* [giro 165b] solo le scelte di storia restano al giocatore; la routine va all'estrazione seedata qui sotto *//* [giro 165] da professionista la scelta resta al giocatore */
-        const ok=ch.map((c,i)=>({c,i})).filter(x=>{try{return !sotto265(x.c,player.bankBalance);}catch(_e){return true;}});
+        const _lb2386=_libere2386(ch);const ok=ch.map((c,i)=>({c,i})).filter(x=>_lb2386.indexOf(x.c)>=0).filter(x=>{try{return !sotto265(x.c,player.bankBalance);}catch(_e){return true;}});
         if(!ok.length)return _saltaStop163("scelta da fare");
         const u=(Math.abs(hashStr("ps153|scelta|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+(weekLiveModal.impId||weekLiveModal.cat||"sp")))%1000)/1000;
         const pk=ok[Math.min(ok.length-1,Math.floor(u*ok.length))];
