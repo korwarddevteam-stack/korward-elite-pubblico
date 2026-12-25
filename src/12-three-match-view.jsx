@@ -1416,6 +1416,18 @@ const CHIAVI582={
   put(C[2],{upperarm_l:{F:40,R:12},upperarm_r:{F:-38,R:12},lowerarm_l:{R:34},lowerarm_r:{R:34}});
   put(C[3],{upperarm_l:{F:36,R:10},upperarm_r:{F:-34,R:10},lowerarm_l:{R:30},lowerarm_r:{R:30}});
   put(C[4],{upperarm_l:{F:12},upperarm_r:{F:-10},lowerarm_l:{R:10},lowerarm_r:{R:10}});})();
+/* [giro 2431 PO-2658, rosso __CPM_NO_G2431] L'ALLUNGO NON SI SIEDE. Collaudo 7.999.709 (partita vera seme 32, highlight 1, «Contrasto pulito
+   senza fallo» perso, corpi accesi): l'allungo582 che resta all'intervento FALLITO (giro 2321) piegava la gamba d'appoggio a 106-112 gradi
+   col busto proteso di 68: bacino a ~0,55 della gamba, l'eroe seduto sul tallone a un palmo da terra. Un difensore che si allunga e non ci
+   arriva tiene l'appoggio a 75-80 gradi e il busto a ~45. Qui le due chiavi distese: appoggio 34/-80 e 32/-76, gamba tesa 44/-8 e 42/-8,
+   scelte perche' i due piedi arrivino alla stessa quota (cinematica a due segmenti uguali), cosi' _terra582 non lascia un piede per aria.
+   Bacino ~18 cm piu' alto, il piede arriva ~0,64 della gamba avanti invece di ~0,86. */
+(function _alza2431(){if(typeof window!=='undefined'&&window.__CPM_NO_G2431)return;const A=CHIAVI582.allungo;
+  const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
+  put(A[1],{spine_02:{R:-10},thigh_l:{R:12},calf_l:{R:-24},thigh_r:{R:12},calf_r:{R:-24}});
+  put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
+  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});
+  try{window.__CPM_G2431=1;}catch(_e){}})();
 /* [giro 1697 PO-1924 — stessa richiesta di Antonio sulle braccia] MISURATO (corpo in campo, banco): nella chiamata ai compagni
    (chiamata582, base corsetta) il braccio alzato si portava dietro l'oscillazione della corsa: il gomito del braccio in alto passava da
    54 a 100-112 gradi e ritorno a ogni passo, cioe' l'avambraccio sventolava sopra la testa e a tratti finiva dietro la nuca. Le chiavi

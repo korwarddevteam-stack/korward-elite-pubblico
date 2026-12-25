@@ -471,3 +471,13 @@ resta all'armo. Rosso `__CPM_NO_G2430`.
 Guardiano `npm run intercetto-2430`: anticipo della scivolata sul pallone verde 2 campioni su entrambe, rosso 21. Gate PASS 00001505,
 intercetto-credibile verde (mediana 6,7 m/s, 3% sopra 10). filtrante-intercetto rosso anche sulla base senza la correzione (pallone che
 arretra 7,4 u), il braccio rosso di intercetto-credibile e' cieco (0 intercetti misurati): difetti dei guardiani, non di questo giro.
+
+## Giro 2431 / PO-2658 — l'allungo non si siede
+
+Collaudo 7.999.709 (partita vera seme 32, highlight 1, «Contrasto pulito senza fallo» perso): l'eroe suonava allungo582, che il giro 2321
+lascia all'intervento fallito, con la gamba d'appoggio piegata a 106-112 gradi e il busto proteso di 68: seduto sul tallone. Ora le due
+chiavi distese di allungo582 (src/12, `_alza2431` dopo `_ritocca1696`) tengono l'appoggio a 76-80 gradi e il busto a ~45, coi due piedi
+alla stessa quota perche' `_terra582` non lasci un piede per aria. Vale per ogni allungo582 (eroe e compagni). Rosso `__CPM_NO_G2431`.
+
+Guardiano `npm run allungo-2431`: bacino del corpo disegnato sopra la radice, punto piu' basso in allungo582 su quota in piedi. Verde 0,76
+(0,748 su 0,983), rosso 0,57 (0,558).
