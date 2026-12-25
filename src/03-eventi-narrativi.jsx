@@ -476,6 +476,10 @@ function volonta769(p){try{if(!p)return null;const now=absW154(p);let b=null;
   note.forEach(n=>{if(n&&n.k==="decisione"&&n.s&&n.w)metti(n.v,((n.s-1)*38)+n.w,"procuratore");});
   const m=p.impMem||{};for(const id in IMP_VOL769){const o=m[id];if(o&&o.c!=null&&o.c>=0&&IMP_VOL769[id][o.c])metti(IMP_VOL769[id][o.c],o.a,id);}
   const d=p.dich769;if(d&&d.v&&d.a)metti(d.v,d.a,d.f||"dichiarazione");
+  /* [giro 2387 · PO-2614] la firma «a vita» non scade dopo dodici settimane come una frase detta in confidenza: vale finche' resti in quel
+     club e non dici il contrario (altra volonta' piu' recente, o lista trasferimenti). Rosso __CPM_NO_G2387 */
+  const vt=(typeof window!=="undefined"&&window.__CPM_NO_G2387)?null:p.vita2384;
+  if(vt&&vt.id&&p.club&&vt.id===p.club.id&&!p.transferListed){const va=vt.a||(((vt.s||1)-1)*38)+1;if(!b||b.a<=va||b.v==="restare")return{v:"restare",a:va,f:"vita"};}
   if(!b||now-b.a>FIN769)return null;return b;}catch(_e){return null;}}
 /* la ragione per cui un procuratore forza: il contratto scade, sei sottopagato, sei in lista, o gli hai chiesto tu di farti contare */
 function anni769(p){const c=(p&&p.contract)||{};if(c.expiresAtSeason!=null)return c.expiresAtSeason-((p.season)||1);return c.years!=null?+c.years:9;}
