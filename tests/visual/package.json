@@ -851,6 +851,7 @@
     "tifo-1730": "node tifo-1730.mjs",
     "cartoncini-1732": "node cartoncini-1732.mjs",
     "coriandoli-2474": "node coriandoli-2474.mjs",
+    "tamburini-2475": "node tamburini-2475.mjs",
     "festa-spalti-2473": "node festa-spalti-2473.mjs",
     "cartoncini-puliti-2472": "node cartoncini-puliti-2472.mjs && ! CPM_ROSSO=1 node cartoncini-puliti-2472.mjs",
     "ingresso-2471": "node ingresso-2471.mjs && ! CPM_ROSSO=1 node ingresso-2471.mjs",
