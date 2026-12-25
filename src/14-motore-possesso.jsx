@@ -212,7 +212,11 @@ const INT259={
      l'ultima fino al fischio. Prima (giro 57, prima stesura) tutte arrivavano al fischio e lo stesso gol veniva raccontato da due scelte.
      L = elenco delle scelte (con .m0 .foto .occ .occ0), fF/mF = fotogramma e minuto del fischio. Restituisce per ogni scelta {m1,dopo,occ,fino}. */
   attivoFin280(){return !(typeof window!=='undefined'&&window&&window.__CPM_NO_FIN280);},
-  fino(r){if(r.fino==null)return " fino al fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" fino all'":" fino al ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
+  fino(r){if(typeof window!=='undefined'&&window.__CPM_NO_G2235){if(r.fino==null)return " fino al fischio";const m0=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m0))?" fino all'":" fino al ")+m0+"'";}
+    /* [giro 2235 · PO-2462] test critico A6: «ci hanno puniti: gol subito fino al 74'» col gol al 54' si leggeva come un errore (il gol «fino al
+       74'»?). Il minuto e' la FINE della finestra di giudizio (la scelta dopo, o il fischio): si dice «prima del 74'», che e' vero e non suona
+       sbagliato. Rosso __CPM_NO_G2235 = «fino al». */
+    if(r.fino==null)return " prima del fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" prima dell'":" prima del ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
   finestre(L,fF,mF){const on=INT259.attivoFin280();return L.map((r,i)=>{const nx=on?L.slice(i+1).find(q=>q&&q.foto&&(q.m0|0)>=(r.m0|0)):null;
     const dopo=nx?nx.foto:fF,m1=nx?(nx.m0|0):mF;const ok=(o)=>o!=null&&o>=(r.m0|0)&&o!==r.occ0&&(!nx||o<m1);
     return{m1,dopo,fino:nx?m1:null,occ:ok(r.occ)?r.occ:(dopo&&ok(dopo.occ)?dopo.occ:null)};});},
@@ -1782,7 +1786,11 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.g
        pallone) e i passaggi contati evento per evento divergevano: banco 48 partite, scarto mediano 10 punti, massimo 21, 23 su 48 oltre 10.
        Il possesso che si legge nel tabellino e' quello delle statistiche vere (quota dei passaggi): una sola misura per due righe. */
     const _pp=(h.passaggi|0)+(a.passaggi|0);
-    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*(h.passaggi|0)/_pp);return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
+    /* [giro 2249 PO-2476, test critico 24/12] «3% · 97% al 5'» in una partita di campionato vera: le prime 40 passate bastano a far passare la quota dal tempo ai passaggi,
+       ma un campione cosi' piccolo e' sbilanciato (18/82 al 10', 33/67 al 25'). La quota si calcola con 20 passate di partenza per lato (50/50) che SVANISCONO linearmente
+       fino a 200 passate totali: oltre, il numero e' quello di prima, identico (il possesso finale non cambia). Rosso __CPM_NO_G2249. */
+    const _k2249=_W14.__CPM_NO_G2249?0:20*Math.max(0,1-_pp/200);
+    if(_pp>=40&&!(_W14.__CPM_NO_C3D4)){const ph=Math.round(100*((h.passaggi|0)+_k2249)/(_pp+2*_k2249));return{home:Object.assign({},h,{possesso:ph,possessoTempo:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:100-ph,possessoTempo:_p(a.possesso||0)})};}
     return{home:Object.assign({},h,{possesso:_p(h.possesso||0)}),away:Object.assign({},a,{possesso:_p(a.possesso||0)})};};
   /* [7.915.0 — IL TABELLINO VEDE ANCHE GLI HIGHLIGHT] Il PO ha fotografato una partita vinta 3-0 con il
      tabellino che dichiarava 4 tiri e 2 in porta per la sua squadra: i suoi tre gol non erano contati. Non era

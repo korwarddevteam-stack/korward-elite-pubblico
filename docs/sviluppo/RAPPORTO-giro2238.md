@@ -33,8 +33,10 @@ Scheda 1 a 360x640: 1,00 → 1,09 schermi (tetto 1,3). Nel caso lungo di rassegn
   e +30%. Verde; rosso cade su A, B, D ed E.
 - Verdi: mappa-unica, test:logic, design-system, save-compat, coerenza-235 (titoli attesi aggiornati al 2239), avanti-1648, passo2-2080,
   tabellino-2079, rassegna-200, 202, 224, 232, fine-2007, partita-v2, fine-1304, partita-336.
-- piede-1371: la misura passa, ma a 412 px col testo grande in 3 giri su 4 cade per un errore di pagina durante la partita («Cannot read
-  properties of undefined (reading 'position')»), a volte assente. Non provato sulla base: non posso confermare che ci fosse già. In studio.
+- piede-1371: sulla 7.999.698 col mio lavoro cadeva 3 volte su 4 a 412 px col testo grande per un errore di pagina in partita («Cannot read
+  properties of undefined (reading 'position')»); la striscia misurata era giusta. Dopo l'unione con la 7.999.701: verde 2 volte su 2. Causa
+  non trovata: non posso confermare che sia sparito del tutto.
+- Dopo l'unione con la 7.999.701 rifatti: breve-2238 verde, mappa-unica, test:logic, piede-1371 (braccio verde).
 - accessibilita-234: instabile. «☕ Sostieni il progetto» tagliato di 3-10 px col testo +30%, non sempre: sul ramo rosso 2 volte su 2, sulla base
   intatta verde 2 volte e rosso 1. Striscia della Home non toccata qui.
 - Non girati: career-critical, partita-vera, gate completo (li gira il treno).

@@ -874,7 +874,7 @@ function OffersScreen({player,trialStats,onChoose}){
               </div>
               {_g915()&&(()=>{const pr=prom915[i];if(!pr)return null;const riga=(l,v,n)=>(<div style={{display:"flex",gap:SP.sm,alignItems:"baseline"}}><span style={{fontSize:FS.caption,color:TH.muted,minWidth:76,flexShrink:0}}>{l}</span><span style={{fontSize:FS.caption,color:TH.text,lineHeight:1.4}}><strong>{v}</strong>{n?<span style={{color:TH.muted}}> · {n}</span>:null}</span></div>);
                 return(<div data-cpm="offerta915" style={{marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid "+TH.divider,display:"flex",flexDirection:"column",gap:3}}>
-                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",`tu ${pr.livello}, la rosa ${pr.livelloRosa}`)}
+                  {riga("Ruolo",pr.titolare?"Titolare dalla prima":"Parti dalla panchina",(typeof window!=="undefined"&&window.__CPM_NO_G2233)?`tu ${pr.livello}, la rosa ${pr.livelloRosa}`:null)/* [giro 2233 · PO-2460] test critico A2: «la rosa 23» era il prestigio del club (gia' scritto sopra, «Prestigio 23/100»), non la forza della squadra: il confronto col tuo 65 non aveva senso. Rosso __CPM_NO_G2233 */}
                   {pr.mister&&riga("Mister",String(pr.mister.name).replace(/^Mister /,""),pr.mister.style)}
                   {pr.stadio&&riga("Dove giochi",pr.stadio.name,`${(pr.stadio.cap||0).toLocaleString("it-IT")} posti${pr.stadio.tipo?" · "+pr.stadio.tipo:""}`)}
                   {riga("Crescita",`+${pr.crescita}% in allenamento`,`3 di base${pr.titolare?" + 2 da titolare":""}${pr.crescita-3-(pr.titolare?2:0)>0?" + 2 strutture":""}, per la stagione`)}
@@ -2397,6 +2397,14 @@ function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
+/* [giro 2247 · PO-2474] IL DUELLO C'E' FINCHE' SI PUO' VINCERE. La card «Duello capocannoniere» usciva a qualunque distacco (visto «a -13»), e
+   guardava solo chi sta un posto sopra, non il primo. Ora conta il distacco dal PRIMO contro le giornate di campionato che restano: al massimo
+   un gol da rosicchiare ogni tre giornate (chi segna per primo continua a segnare). A pari gol o davanti la card resta sempre.
+   Rosso __CPM_NO_G2247. */
+function giornateResta2247(p){const c=(p&&p.calendar)||[];const w=(p&&p.week)||1;const L=c.filter(m=>m&&(!m.type||m.type==="league")&&(m.matchday||0)<900);/* coppe e Nazionale hanno giornate da 900 in su */
+  return L.length?L.filter(m=>!m.played&&!m.result&&(m.week||0)>=w).length:Math.max(0,34-Math.max(0,((p&&p.week)||1)-1));}
+function duelloAperto2247(p,tb){if(typeof window!=='undefined'&&window.__CPM_NO_G2247)return true;const io=(tb||[]).find(x=>x&&x.isPlayer);if(!io||!tb[0])return true;
+  const d=(tb[0].goals||0)-(io.goals||0);return d<=0||d<=Math.ceil(giornateResta2247(p)/3);}
 function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,{week:wk,all:true})||[];
   if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
   const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
@@ -2937,8 +2945,22 @@ const MONTHLY_COACH_REVIEWS=[
        andando), ma la battuta ora si sceglie dentro la fascia con la stessa regola delle risposte —
        ordine seedato dalla stagione+settimana invece che `pick` casuale — cosi' la sequenza e'
        riproducibile e la rotazione e' completa invece che casuale-con-ripescaggi. */
+/* [giro 2244 · PO-2471, Antonio 25/12 «Prendi spunto dal test critico e correggiamo / evolviamo il gioco»] LA PRIMAVERA HA LA SUA SETTIMANA.
+   Il mister parlava ogni settimana solo da professionista: in Primavera, la fase con cui il gioco comincia, la riga mancava 38 settimane
+   su 38. Stesse cinque fasce e stessa rotazione (nessuna frase torna prima delle altre della sua fascia), con le parole di chi allena un
+   ragazzo: la scuola, le basi, la prima squadra vista da sotto. Solo testo, nessun effetto. Rosso __CPM_NO_G2244. */
+function _g2244(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2244);}catch(_e){return true;}}
+const MISTER_PRIMAVERA_2244={
+  kaput:["Hai le gambe vuote. Questa settimana ti fermi, e non è un premio né una punizione.","Alla tua età ci si crede di gomma. Non lo sei: riposo, e ne riparliamo lunedì.","Ho parlato col preparatore: niente campo per te. Dormi, mangia bene, torna fresco.","Oggi guardi gli altri da bordo campo. Anche da lì si impara, se stai attento.","Il fisico di un ragazzo va aspettato. Io lo aspetto, tu non tirare la corda.","Niente partitelle, nemmeno al parco con gli amici. Mi hai capito benissimo.","Preferisco perderti una settimana che tre mesi. Scarico completo."],
+  stanco:["Ti vedo in ritardo di mezzo passo: è stanchezza, non voglia. Carico leggero.","Metà seduta con il gruppo, poi vai in piscina. Mi servi vivo sabato.","Tra scuola e campo le giornate sono lunghe. Questa settimana ti alleggerisco.","Riscaldamento, un po' di palla e via sotto la doccia. Le energie si contano.","Meno corsa e più testa: riguardati i movimenti e lascia respirare le gambe.","Non fare il giro in più per farti vedere. Ti vedo lo stesso.","Settimana calma. Chi impara a gestirsi adesso dura quindici anni."],
+  volo:["Stai facendo le cose per bene. Adesso falle anche quando nessuno guarda.","Di sopra mi hanno chiesto il tuo nome. Io ho risposto: «Lasciatemelo ancora un po'».","Bravo. Ma sabato ti conoscono già: dovrai trovare qualcosa di nuovo.","In questo momento ti riesce tutto. È la settimana giusta per provare il piede debole.","Ti do qualche pallone in più da giocare. Usali per far segnare anche gli altri.","Hai il passo giusto. Non correre a guardare la prima squadra: guarda la prossima palla.","Continua così e il problema sarà mio: trovarti avversari alla tua altezza."],
+  crisi:["Le ultime non sono andate. Succede a tutti quelli che poi ce la fanno.","Ripartiamo dal controllo e dal passaggio. Le cose semplici non tradiscono mai.","Hai la testa piena. Questa settimana ti chiedo una cosa sola: divertiti con la palla.","Dopo l'allenamento ti fermi con me dieci minuti. Guardiamo due azioni, senza processi.","Non ti giudico per tre partite. Ti giudico per come ti alleni dopo tre partite così.","Stai cercando la giocata difficile per farti perdonare. Fai quella giusta e basta.","Un ragazzo che sbaglia va bene. Uno che si nasconde no: voglio vederti chiedere palla."],
+  norma:["Settimana piena: tecnica martedì, partitella giovedì. Arriva dieci minuti prima.","I compiti prima, il campo dopo. Su questo con me non si tratta.","Lavoriamo su come ti smarchi: la palla arriva a chi si fa trovare.","Questa settimana ti voglio sentire in campo. Parlare è già giocare.","Cura i primi due tocchi. A questa età fanno tutta la differenza.","Chi sta attento alla lavagna corre la metà. Io la spiego una volta sola.","Niente di speciale in programma: allenarsi bene è già la cosa speciale.","Oggi si gioca a due tocchi. Chi pensa prima di ricevere si diverte, gli altri rincorrono.","I palloni li riporta dentro chi arriva ultimo. Vale anche per chi segna.","Ho messo un'ora di palle inattive. Noiosa, sì. Poi sabato mi ringraziate.","Prova una cosa nuova in allenamento, ogni giorno. In partita porti solo quelle che riescono.","Guarda come si muove chi gioca nel tuo ruolo, qui e di sopra. Poi fallo a modo tuo.","I genitori fuori dal cancello, le scuse fuori dallo spogliatoio. Dentro si lavora.","Chi gioca bene si nota. Chi corre per un compagno si ricorda."]};
 function pickCoachWeekMsg(p){
-  if((p.proStatus||"u18")!=="pro")return null;
+  if((p.proStatus||"u18")!=="pro"){if(!_g2244())return null;/* [giro 2244] */
+    const f=p.fatigue||0,r=(p.matchHistory||[]).filter(m=>m&&!m.injured).slice(-3),a=r.length?r.reduce((s,m)=>s+(m.rating||6.5),0)/r.length:6.5;
+    const k=f>85?"kaput":f>65?"stanco":a>=7.5?"volo":a<=5.5?"crisi":"norma",o=seededShuffle(MISTER_PRIMAVERA_2244[k],hashStr("cmu|"+(p.name||"")+"|"+(p.season||1)+"|"+k));
+    return o[(((p.season||1)-1)*38+(p.week||1))%o.length];}
       const _f=p.fatigue||0;const _r=(p.matchHistory||[]).slice(-3);
       const _a=_r.length?_r.reduce((s,m)=>s+(m.rating||6.5),0)/_r.length:6.5;
       // [6.85.0 collaudo PO «dialoghi mister ripetitivi»] 3 varianti per fascia, ruotate DETERMINISTICAMENTE

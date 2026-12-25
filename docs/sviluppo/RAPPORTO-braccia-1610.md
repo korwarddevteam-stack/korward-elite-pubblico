@@ -491,3 +491,32 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
 - Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
 - Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.
+
+## Giro 2218 · PO-2445 — Festa col selfie: in piedi diritti, telefono in mano
+- Visto: chi scattava stava piegato all'indietro con le braccia larghe e il telefono appoggiato al polso.
+- Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
+- Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
+- Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
+
+## Giro 2219 · PO-2446 — Festa: le mani di chi rovescia il secchio stanno sul secchio
+- Segnalazione del thread ambienti (braccio corto, polso piegato agli autografi e in festa). Misurate le braccia in 14 scene: ossa sempre della stessa lunghezza, nessun polso visibile oltre 60 gradi. Il difetto vero era il compagno col secchio: mano sinistra storta davanti alla parete senza toccarla, dita della destra dentro il secchio quando si rovescia.
+- Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
+- Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
+- Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
+
+## Giro 2220 · PO-2447 · chi palleggia ha le mani sciolte e i piedi per terra (spot e scuola calcio)
+
+- Difetto (visto ingrandendo la camera vera): per tutta la scena l'eroe teneva le mani a tenaglia, polso piegato di 28-33 gradi e dita chiuse a C, uguali a ogni tocco. La cattura del palleggio non contiene le mani.
+- I piedi sembravano sospesi sul prato. Misurato sulle suole vere: il piede d'appoggio e' a terra e piatto (2-6 gradi). Mancava l'ombra di contatto: il cerchio sotto il corpo e' largo e pallido.
+- Correzione (`_palleggia2220`, src/16): la mano segue l'avambraccio col palmo verso la coscia, dita appena piegate e accostate; un'ombra stretta sotto ogni scarpa, che si spegne quando il piede sale. Le braccia restano quelle della cattura.
+- Misura: polso 3-4 gradi (prima 28-33), palmo verso il corpo 0,88-0,91, ombra a 4 cm dal piede d'appoggio.
+- Guardiano `npm run palleggio-mani-2220`, rosso `__CPM_NO_G2220`. Foto `palleggio-2220-prima-dopo.jpg`.
+- `palleggio-sf8` riparato: aspettava 12 s di orologio e qui misurava 68-102 fotogrammi (non giudicato, anche sulla 7.999.697); ora aspetta 100 fotogrammi e 10 tocchi, e il rosso deve cadere per il pallone nella gamba. Verdi anche saluto-1881, mani-secchio-2219, mappa-unica, test:logic.
+- Guardati senza difetti: ufficio, bordocampo, ospedale, beneficenza.

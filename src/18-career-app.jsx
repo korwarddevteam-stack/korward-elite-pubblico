@@ -489,7 +489,7 @@ function _g1243(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G124
 function _ord1243(st){try{return ordinaClassifica259(st||[],(a,b)=>(b.pts-a.pts)||((b.gd||0)-(a.gd||0))||((b.gf||0)-(a.gf||0)));}catch(_e){return (st||[]).slice();}}/* [giro 1375] niente secondo ordinamento di ripiego: la classifica si ordina solo con ordinaClassifica259 (invariante del giro 259, statico di classifica-259) */
 function fotoCorsa1243(p){try{const st=p.standings||[],me=(p.club&&p.club.id)||null,so=_ord1243(st),pts={};so.forEach(x=>{if(x&&x.id)pts[x.id]=x.pts||0;});
   return {s:p.season||1,w:p.week||1,club:me,pos:me?so.findIndex(x=>x.id===me):-1,pts,caps:p.nationalCaps||0,ng:p.nationalGoals||0,
-    form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured};}catch(_e){return null;}}
+    form:p.form||0,trust:p.coachTrust||0,ovr:p.ovr||0,troph:(p.trophies||[]).length,inj:!!p.injured,stats:{...(p.stats||{})}};}catch(_e){return null;}}
 function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boolean);const R={squadra:null,tu:null,fatti:[]};
   const lega=mh.filter(m=>!m.cup&&!m.euro&&!m.friendly);
   const v=mh.filter(m=>m.won).length,n=mh.filter(m=>m.drew).length,pe=mh.length-v-n;
@@ -506,6 +506,7 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   /* [giro 1376 · PO-1603] i cambi sono numeri interi: la fiducia del mister cresce a decimali e il riquadro scriveva «Fiducia del mister +15.299999999999997» (treno grande 22/12, foto di gioca-188). Rosso __CPM_NO_G1376 */const _r1376=x=>(typeof window!=="undefined"&&window.__CPM_NO_G1376)?x:Math.round(x);
   if(Math.abs(dO)>=1)tu.cambi.push({k:"Valore",d:_r1376(dO)});if(Math.abs(dT)>=5)tu.cambi.push({k:"Fiducia del mister",d:_r1376(dT)});if(Math.abs(dF)>=8)tu.cambi.push({k:"Forma",d:_r1376(dF)});
   if(mh.length||tu.cambi.length)R.tu=tu;
+  if(R.tu&&_g2243()&&f.stats&&(p.season||1)===f.s)crescita2243(f.stats,p.stats).slice(0,3).forEach(x=>tu.cambi.push({k:x.n,d:x.d}));/* [giro 2243] anche il salto dice in che cosa sei cresciuto: al massimo tre attributi */
   /* da ricordare: al massimo tre, in ordine d'importanza */
   const F=[];const tr=(p.trophies||[]).slice(f.troph);
   tr.forEach(t=>F.push({p:100,e:"🏆",t:"Hai vinto "+String((t&&typeof t==='object'?(t.league||t.name||t.title):t)||"un trofeo")+(t&&t.club&&!t.isNational?(" con "+t.club):"")}));
@@ -522,12 +523,49 @@ function riepilogoCorsa1243(f,p,mh){try{if(!f)return null;mh=(mh||[]).filter(Boo
   if(serie>=3)F.push({p:50,e:"🔥",t:serie+" vittorie di fila"});
   R.fatti=F.sort((x,y)=>y.p-x.p).slice(0,3);
   return R;}catch(_e){return null;}}
+/* [giro 2243 · PO-2470, Antonio 25/12 «Prendi spunto dal test critico e correggiamo / evolviamo il gioco» — test: «La settimana e' sottile …
+   la promessa "allenamento, eventi e crescita" si vede poco»] IL CONTO DELLA SETTIMANA. Misurato (misura-2243, una stagione di Primavera e una
+   da professionista): dopo 30 settimane su 38 in Home non restava niente (la scelta si chiudeva con un avviso di 3 secondi), la riga del mister
+   si calcolava e si buttava ogni volta che c'era una scelta, e la crescita dell'allenamento automatico (14 settimane su 38) non era scritta
+   da nessuna parte. Ora il riquadro di una riga del giro 1265 resta anche dopo una scelta, una verifica del mister e un'intervista della
+   settimana, con quello che e' cambiato davvero, e a inizio settimana dice in che cosa sei cresciuto. Nessuna finestra e nessuna fermata in
+   piu', nessun effetto cambiato: si mostra soltanto. Rosso __CPM_NO_G2243. */
+/* [giro 2244 · PO-2471] gli allenamenti con la prima squadra visti da un ragazzo della Primavera: racconto, la scelta che costa fatica, quella
+   che resta col gruppo */
+const GRANDI2244=[
+  {t:"Manca un uomo ai grandi",d:"Giovedì la prima squadra è in ventuno per la partitella. Il vice si affaccia sul vostro campo e indica te.",a:"Corro a cambiarmi",b:"Resto: c'è la nostra partitella"},
+  {t:"Il torello dei grandi",d:"Ti hanno infilato nel torello della prima squadra. Il pallone va al doppio della velocità e chi sbaglia porta i conetti.",a:"Resto finché mi vogliono",b:"Un giro, poi torno dai miei"},
+  {t:"L'attaccante e il cronometro",d:"Il centravanti della prima squadra si ferma a tirare dopo la seduta e cerca qualcuno che gli serva i palloni.",a:"Venti cross, poi tiro anch'io",b:"Porto anche due compagni"},
+  {t:"Amichevole in famiglia",d:"Mercoledì Primavera contro prima squadra, due tempi da mezz'ora. Il mister dei grandi guarda dalla tribunetta col taccuino.",a:"Gioco per farmi notare",b:"Gioco per la squadra"},
+  {t:"Un armadietto in prestito",d:"Trovi un foglio col tuo nome attaccato a un armadietto dello spogliatoio grande. Vale per una settimana.",a:"Seduta doppia con loro",b:"Ringrazio e mi alleno coi miei"},
+  {t:"Il difensore di trentaquattro anni",d:"Il capitano della prima squadra ti vuole contro nell'uno contro uno: «Vediamo se corri anche quando ti spingono».",a:"Accetto, fino all'ultimo duello",b:"Tre duelli, poi doccia"},
+  {t:"La riunione video",d:"Ti fanno sedere in fondo alla sala video dei grandi. Nessuno ti presenta, tutti sanno chi sei.",a:"Resto e poi provo in campo",b:"Racconto tutto ai compagni"},
+  {t:"Rifinitura al completo",d:"Alla rifinitura del sabato servono undici sagome vere. Ti danno una pettorina e il ruolo dell'avversario di domani.",a:"La faccio come una partita",b:"Mi risparmio per la nostra gara"}];
+function _g2243(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G2243||window.__CPM_NO_G1265));}catch(_e){return true;}}
+const ATTR2243={"velocità":"Velocità",tecnica:"Tecnica",fisico:"Fisico","mentalità":"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};
+function crescita2243(prima,dopo){return Object.keys(ATTR2243).map(k=>({k,n:ATTR2243[k],d:Math.round((dopo&&dopo[k]||0)-(prima&&prima[k]||0)),v:Math.round(dopo&&dopo[k]||0)})).filter(x=>x.d&&(prima||{})[x.k]!=null).sort((a,b)=>b.d-a.d||b.v-a.v);}
+/* gli effetti come sono arrivati davvero: col tetto raggiunto il +6 dichiarato puo' essere un +2 */
+function effetti2243(p,ef,x){const o=[],e=ef||{},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const una=(k,n,c,d,a,b,sg)=>{if(!e[k])return;const v=Math.round(cl(c+e[k],a,b)-c);if(v)o.push({k,n,t:(v>0?"+":"−")+Math.abs(v),buono:v*sg>0});};
+  una("morale","Morale",p.morale||70,0,0,100,1);una("form","Forma",p.form||70,0,30,95,1);una("fatigue","Fatica",p.fatigue||0,0,0,100,-1);
+  una("coachTrust","Fiducia del mister",p.coachTrust||60,0,0,100,1);
+  {const v=Math.round(e.popularity?popAvviso155(p,e.popularity):0);if(v)o.push({k:"popularity",n:"Popolarità",t:(v>0?"+":"−")+Math.abs(v),buono:v>0});}
+  una("chem","Intesa di squadra",p.teamChemistry||60,0,0,100,1);
+  {const c=Math.round(p.bankBalance||0),v=e.bank!=null?Math.max(0,Math.round(c+e.bank))-c:0;if(v)o.push({k:"bank",n:"Conto",t:(v>0?"+":"−")+fmtEuro23(Math.abs(v)),buono:v>0});}
+  if(x&&x.bond)o.push({k:"bond",n:"Legame con "+x.chi,t:(x.bond>0?"+":"−")+Math.abs(x.bond),buono:x.bond>0});return o;}
 function _g2119(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2119);}catch(_e){return true;}}
 /* [giro 2164 · PO-2391] AL MASSIMO UNA FINESTRA DA SOLA A SETTIMANA. Misurato (carriera 691, prima settimana da professionista,
    save-1531, 360x640 testo +30%): la Home apriva da sola tre finestre _pop224 in fila («La tua storia», «Cambio di clima» col mister,
    procuratore «boutique o global?») e andavano chiuse una a una prima di arrivare ad «Avvia Stagione». Ora la prima che si disegna
    nella settimana prende la finestra (PO-224 resta), le altre della stessa settimana restano riquadri della Home con le loro scelte:
    niente si perde, niente si sceglie da solo. La settimana dopo un riquadro rimasto puo' essere la sua finestra. Rosso __CPM_NO_G2164. */
+/* [giro 2233 · PO-2460] test critico A2: «Avversario 38/99 · più forte di voi» accanto al tuo valore 65 si leggeva come forza della squadra, ma e'
+   il PRESTIGIO del club (stessa scala di «Prestigio 23/100» delle offerte). Ora la carta dice la scala e i due numeri: «Prestigio: loro 38 · voi 30».
+   Rosso __CPM_NO_G2233 = la scritta di prima. */
+/* [giro 2234 · PO-2461] schermi bassi (<=700 px d'altezza): la striscia «Sostieni il progetto · Problemi e idee» resta dov'e' (decisione PO, G195-10 «Lasciala com'e'»)
+   ma scende da 46 a ~32 px: margine 3 e altezza minima 30. L'area di tocco resta 44 px grazie all'estensione ::after di .cpm-t40. Rosso __CPM_NO_G2234 */
+function _g2234(){try{return !window.__CPM_NO_G2234&&window.innerHeight<=700;}catch(_e){return false;}}
+function _g2233(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2233);}catch(_e){return true;}}
 function _g2164(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2164);}catch(_e){return true;}}
 let _win2164={k:'',id:''};
 function _id2164(n){try{if(n&&n.props&&n.props.momento!=null)return String(n.props.momento);let s='';const w=(x,d)=>{if(s.length>40||d>6||x==null||x===false)return;if(typeof x==='string'||typeof x==='number'){s+=String(x);return;}if(Array.isArray(x)){x.forEach(y=>w(y,d+1));return;}if(x.props)w(x.props.children,d+1);};w(n,0);return s.slice(0,40)||'?';}catch(_e){return '?';}}
@@ -1549,7 +1587,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     }
   };
   /* [7.994.0] chiusura dalla prima pagina: stesso seguito di prima (dopo la conferenza pre-partita parla il mister) */
-  const chiudiIntervista24=()=>{const wasPre=(interviewModal?.matchCtx==="prematch"||interviewModal?.matchCtx==="presentazione");setInterviewModal(null);
+  const chiudiIntervista24=()=>{if(interviewModal&&interviewModal.matchCtx==="weekly"&&interviewModal.tot){const _t=interviewModal.tot,_pn=(interviewModal.paper&&interviewModal.paper.name)||"",_e=[["Morale",_t.m],["Popolarità",_t.p],["Fiducia del mister",_t.t],["Forma",_t.f]].filter(x=>x[1]).map(([n,v])=>({k:n,n,t:(v>0?"+":"−")+Math.abs(v),buono:v>0}));
+    const _q0=String((interviewModal.q0&&interviewModal.q0.q)||"").replace(/^[«"]|[»"]$/g,"");conto2243({event:{e:"🎙️",txt:_q0?"«"+_q0+"»":"Hai risposto ai giornalisti."},chi:"Intervista"+(_pn?" · "+_pn:""),scelta:"Intervista della settimana",intervista:1,eff:_e});}/* [giro 2243] */
+    const wasPre=(interviewModal?.matchCtx==="prematch"||interviewModal?.matchCtx==="presentazione");setInterviewModal(null);
     if(wasPre){const _disc=pendingMisterDiscorsoRef.current;pendingMisterDiscorsoRef.current=null;if(_disc)setTimeout(()=>setMisterDiscorsoModal(_disc),350);else if(attesaConf194Ref.current)setScreen("match");attesaConf194Ref.current=false;}};
 
   // global keyboard shortcuts
@@ -2573,6 +2613,13 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
     if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
     setWeekLiveModal(null);},[weekLiveModal]);// eslint-disable-line
+  /* [giro 2243] la crescita della settimana appena passata: differenza fra gli attributi di ieri e quelli di oggi nel momento in cui la settimana
+     cambia, in un posto solo (i cinque percorsi che fanno passare la settimana non si toccano). Durante la corsa la racconta il riepilogo. */
+  const statRef2243=useRef(null);const[cresc2243,setCresc2243]=useState(null);
+  useEffect(()=>{const s=player.season||1,w=player.week||1,r=statRef2243.current;statRef2243.current={s,w,stats:{...(player.stats||{})}};
+    if(!r||(r.s===s&&r.w===w))return;const corsa=!!(salta163&&salta163.fase==="corsa");
+    const d=(_g2243()&&!corsa&&r.s===s)?crescita2243(r.stats,player.stats):[];setCresc2243(d.length?{s,w,d}:null);if(d.length)setAp1265(false);},[player.season,player.week,player.stats]);// eslint-disable-line
+  const conto2243=(o)=>{try{if(!_g2243()||(salta163&&salta163.fase==="corsa"))return;setSett1265({changes:{},...o,w:player.week||1,s:player.season||1});setAp1265(false);}catch(_e){}};
   /* [giro 1006 · PO-1160, scelta di Antonio sulla scheda 15/12 20:01 UTC «Toglila del tutto»] NIENTE FINESTRA PRE-PARTITA. Il prompt resta lo
      stato che porta la partita della settimana (decisione del mister, «Vai al prossimo momento», scorciatoie), ma non si disegna piu':
      appena la decisione del mister c'e', si fa da soli quello che faceva il tasto giusto della finestra.
@@ -2652,6 +2699,7 @@ const getThisWeekMatchday=()=>{
                     diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:"🧑‍💼",headline:`Verifica trimestrale: ${_m660.perf==="excellent"?"ottima forma":"media forma"}`,body:`W.${p.week||1} — risposta: "${ch.txt}"`,color:_m660.perf==="excellent"?TH.txGreen:_m660.perf==="bad"?"#dc2626":"#ca8a04"}]),
                   }));
                   setMonthlyReviewModal(null);
+                  conto2243({event:{e:"🧑‍💼",txt:"«"+String(_m660.line||"")+"»"},chi:"Verifica del mister",scelta:String(ch.txt||""),eff:effetti2243(player,ef)});/* [giro 2243] */
                   const cts=(ef.coachTrust||0);notify(`${ch.txt.slice(0,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
   };
   /* [giro 660 · PO-851] durante la corsa passano da sole le finestre di ROUTINE (opzione consigliata, scheda al PO 05/12):
@@ -3110,7 +3158,7 @@ const getThisWeekMatchday=()=>{
          Non cambia il gioco: nessun pescaggio, nessun contatore. Zona G ferma per tutto il resto. Rosso __CPM_NO_APRIIMP157. */
       apriImpulso:(id)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_APRIIMP157)return "spento";const im=(WEEKLY_IMPULSES||[]).find(x=>x&&x.id===id);if(!im)return "sconosciuto";
         const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[im.cat]||"💡";
-        setWeekLiveModal({event:{txt:resolveEvText(im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id});return true;}catch(e){return "error:"+(e&&e.message);}},
+        setWeekLiveModal({event:{txt:resolveEvText(im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id,coachMsg:pickCoachWeekMsg(player)});return true;}catch(e){return "error:"+(e&&e.message);}},
       avv166:()=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id));return av?{id:av.id,peso:calcMatchWeight(player,av.id,player.standings||[],player.week||1)}:null;}catch(e){return null;}},/* [giro 166] sola sonda: l'avversario che apriPartita mette nel prompt e il suo peso */
       apriPartita:(stato,tipo166)=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id))||{id:"x",n:"FC Avversario"};
         setCoachDecision({status:stato||"starter",reason:"Sei tra i migliori della rosa: il mister non può lasciarti fuori."});
@@ -5026,7 +5074,7 @@ const getThisWeekMatchday=()=>{
   //   eventi sono le ECCEZIONI derivate: il fisioterapista che ti ferma a fatica alta, il mister che ti
   //   trattiene sui piazzati dopo una buona gara. Max 1 ogni ≥4 settimane (p.trainEv lazy).
   const trainEvView=(p)=>{try{
-    if((p.proStatus||"u18")!=="pro"||p.injured)return null;
+    const _pv2244=(p.proStatus||"u18")!=="pro";if((_pv2244&&!_g2244())||p.injured)return null;/* [giro 2244] gli episodi dal campo anche in Primavera */
     const sn=p.season||1,wk=p.week||1;
     if(p.trainEv&&p.trainEv.s===sn&&(wk-(p.trainEv.w||0))<4)return null;
     if((p.fatigue||0)>78){
@@ -5045,6 +5093,13 @@ const getThisWeekMatchday=()=>{
       {l:"🧊 Ascolto: recupero",fx:(q)=>({fatigue:clamp((q.fatigue||0)-14,0,100)})},
       {l:"😤 Stringo i denti",fx:(q)=>({form:clamp((q.form||70)+2,30,95),morale:clamp((q.morale||70)+1,0,100)})}]};}
     const lgAll=(p.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.injured);
+    /* [giro 2244] in Primavera: un allenamento con i grandi, dopo due buone gare. Nessun attributo che cresce (15/12, crescita della Primavera
+       «Lascia uguale»): solo forma, fatica, morale e intesa, a somma piccola. Una volta ogni 5 settimane al massimo, otto momenti diversi. */
+    if(_pv2244){const l2=lgAll.slice(-2);if(wk<4||wk>37||l2.length<2||(sn*7+wk)%5!==0||l2.reduce((s,m)=>s+(m.rating||6),0)/2<6.6||chiamata912(p))return null;/* la convocazione vera in prima squadra vince: quella settimana l'episodio tace */
+      const v=seededShuffle(GRANDI2244,hashStr("gr|"+(p.name||"")+"|"+sn))[Math.floor(wk/5)%GRANDI2244.length];
+      return{k:"grandi",e:"🏟️",t:v.t,d:v.d,choices:[
+        {l:"🏃 "+v.a,fx:(q)=>({form:clamp((q.form||70)+3,30,95),morale:clamp((q.morale||70)+1,0,100),fatigue:clamp((q.fatigue||0)+6,0,100)})},
+        {l:"🤝 "+v.b,fx:(q)=>({teamChemistry:clamp((q.teamChemistry||60)+2,0,100),fatigue:clamp((q.fatigue||0)-2,0,100)})}]};}
     const last=lgAll[lgAll.length-1];
     if(last&&!last.simulated&&(last.rating||0)>=7&&((p.stats&&p.stats.tiro)||70)<82&&((sn*7+wk)%5===0)){
       const _t1=clamp(((p.stats&&p.stats.tiro)||70)+1,1,99);
@@ -6319,13 +6374,15 @@ const getThisWeekMatchday=()=>{
       }
       return upd;
     });
+    const _eff2243=effetti2243(player,ef,(choice.bond&&weekLiveModal&&weekLiveModal.teammate&&weekLiveModal.teammate.name)?{bond:choice.bond,chi:weekLiveModal.teammate.name}:null);
+    const efV={...ef};if(_g2243())["morale","form","fatigue","coachTrust"].forEach(k=>{if(!ef[k])return;const x=_eff2243.find(e=>e.k===k);efV[k]=x?+x.t.replace("−","-"):0;});/* [giro 2243] l'avviso e il riquadro dicono lo stesso numero, quello vero: col tetto raggiunto l'avviso scriveva +6 e il morale saliva di 3 */
     const bits=[];
-    if(ef.morale)bits.push(`${(ef.morale<0&&!_no190("A"))?"😟":"😄"}${ef.morale>0?"+":""}${ef.morale}`);/* [giro 190 G181-01] faccina triste sul morale che scende */
-    if(ef.form)bits.push(`💪${ef.form>0?"+":""}${ef.form}`);
-    if(ef.fatigue)bits.push(`⚡${ef.fatigue>0?"+":""}${ef.fatigue}`);
+    if(efV.morale)bits.push(`${(efV.morale<0&&!_no190("A"))?"😟":"😄"}${efV.morale>0?"+":""}${efV.morale}`);/* [giro 190 G181-01] faccina triste sul morale che scende */
+    if(efV.form)bits.push(`💪${efV.form>0?"+":""}${efV.form}`);
+    if(efV.fatigue)bits.push(`⚡${efV.fatigue>0?"+":""}${efV.fatigue}`);
     {const _dp155=popAvviso155(player,ef.popularity);/* [giro 155 B6, collaudo 177: «+3 dichiarato, +1 effettivo»] l'avviso dice cio' che si applica (popGain), non il valore grezzo. Rosso __CPM_NO_G155_B6 */
     if(_dp155)bits.push(`⭐${_dp155>0?"+":""}${_dp155}`);}
-    if(ef.coachTrust)bits.push(`🤝${ef.coachTrust>0?"+":""}${ef.coachTrust}`);
+    if(efV.coachTrust)bits.push(`🤝${efV.coachTrust>0?"+":""}${efV.coachTrust}`);
     if(bits.length)notify(bits.join(" "));
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
     // Sprint 69: notify bond milestone
@@ -6339,6 +6396,8 @@ const getThisWeekMatchday=()=>{
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
     try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
+    if(weekLiveModal)conto2243({event:weekLiveModal.event,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
+      eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
     setWeekLiveModal(null);
   };
 
@@ -9244,30 +9303,39 @@ const getThisWeekMatchday=()=>{
      __CPM_NO_G335 dove l'aveva messo il giro 198/199 (sotto il tasto). _cimaN335 = c'e' qualcosa sopra il tasto. */
   /* [giro 1265 · PO-1492] il riquadro della settimana: una riga (icona · racconto · freccia · ×), alta come un tasto, sopra «Da decidere».
      Aperto mostra il racconto intero, le variazioni e la riga del mister. Misurato col guardiano settimana-1265 (360 px testo 130%). */
-  const _box1265=()=>{const m=sett1265;if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
-    if(m.s!==(player.season||1)||m.w!==(player.week||1))return null;
-    const ap=ap1265,_t0=String((m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
+  const _box1265=()=>{const _ora=(x)=>!!x&&x.s===(player.season||1)&&x.w===(player.week||1);const cr=(_g2243()&&_ora(cresc2243))?cresc2243:null;
+    const m=_ora(sett1265)?sett1265:(cr?{cresc:1,s:cr.s,w:cr.w,changes:{},event:{e:cr.d[0].d>0?"📈":"📉",txt:(cr.d[0].d>0?"Allenamento: ":"Gli anni pesano: ")+cr.d.filter(x=>x.d*cr.d[0].d>0).map(x=>x.n+" "+(x.d>0?"+":"−")+Math.abs(x.d)).join(", ")}}:null);if(!m||tab!=="dashboard"||(typeof window!=='undefined'&&window.__CPM_NO_G1265))return null;
+    const ap=ap1265,_t0=String(m.scelta||(m.event&&m.event.txt)||"").trim(),_e0=(_t0.match(/^(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)\s*/u)||[])[1];/* il racconto che apre con un'icona: l'icona va nella sua casella, non due volte */
     const txt=_e0?_t0.slice(_e0.length).trim():_t0,ic=m.isRehab?"🏥":m.isRivalEvent?"🆚":(_e0||(m.event&&m.event.e)||"📋");
     const vv=[["morale","Morale",1],["form","Forma",1],["fatigue","Fatica",-1]].map(([k,lb,sg])=>{const v=(m.changes||{})[k];if(!v)return null;return{k,lb,v,buono:v*sg>0};}).filter(Boolean);
+    /* [giro 2237 · PO-2464] test critico: «tocco la notizia della mixed zone e non si apre niente, cambia solo SETTIMANA 3». Misurato: si apre,
+       ma aperta aggiungeva solo l'etichetta e il resto della frase; l'effetto che la notizia racconta (popolarita', la clip che gira)
+       non c'era, perche' le variazioni portano solo morale/forma/fatica. Ora la popolarita' dell'evento ha la sua pillola. Rosso __CPM_NO_G2237 */
+    {const _pp=(m.event&&m.event.ef&&m.event.ef.popularity)||0;if(_pp&&!(typeof window!=='undefined'&&window.__CPM_NO_G2237))vv.push({k:"popularity",lb:"Popolarità",v:_pp,buono:_pp>0,tx:_pp>0?"Popolarità in salita":"Popolarità in calo"});}/* il numero vero lo decide popGain (freno, tetto): qui la direzione, mai un numero grezzo */
+    const eff=m.eff||[],primo=eff[0],rac=m.scelta?String((m.event&&m.event.txt)||"").trim():"";
     return(<section data-cpm="settimana1265" data-aperta={ap?1:0} aria-label={m.isRehab?"Riabilitazione della settimana":"Questa settimana"} style={{marginBottom:SP.xs,borderRadius:RAD.lg,background:TH.surface,boxShadow:`inset 0 0 0 1px ${TH.cardBorder}`,overflow:"hidden"}}>{/* misurato: la Home scende di 45 px schermo (36 px di riga + 4 di margine, sotto lo zoom 1,12 della pagina): «Vivi la settimana» resta sopra la piega a 360 px col testo al 130% e quattro scelte in sospeso. Il bordo e' un'ombra interna: non aggiunge altezza */}
       <div style={{display:"flex",alignItems:"center",minHeight:36}}>
         <button type="button" data-cpm="settimana1265-apri" aria-expanded={ap} onClick={()=>setAp1265(a=>!a)} className="cpm-press cpm-focus"
           style={{flex:"1 1 0",minWidth:0,minHeight:36,display:"flex",alignItems:ap?"flex-start":"center",gap:SP.sm,padding:ap?`${SP.sm}px 0 ${SP.xs}px ${SP.md}px`:`0 0 0 ${SP.md}px`,background:"none",border:0,textAlign:"left",color:TH.text,fontFamily:"inherit",cursor:"pointer"}}>
           <span aria-hidden="true" style={{flexShrink:0,fontSize:FS.body,lineHeight:1.2}}>{ic}</span>
           <span style={{flex:"1 1 0",minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
-            <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted,display:ap?"block":"none"}}>{m.isRehab?"Riabilitazione":"Settimana "+m.w}</span>
-            <span style={{fontSize:FS.small,lineHeight:ap?1.45:1.25,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{txt}</span>
+            <span style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TH.muted,display:ap?"block":"none"}}>{m.isRehab?"Riabilitazione":m.cresc?"La settimana scorsa":"Settimana "+m.w+(m.chi?" · "+m.chi:"")}</span>
+            <span style={{fontSize:FS.small,lineHeight:ap?1.45:1.25,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:ap?"normal":"nowrap"}}>{ap&&m.scelta&&!m.intervista?"Hai scelto: ":""}{txt}</span>
           </span>
+          {!ap&&primo&&<span data-cpm="settimana2243-effetto" className="cpm-num" style={{flexShrink:0,...fsTV(FS.caption,FW.bold),color:primo.buono?TH.txGreen:TH.txRed}}>{primo.n==="Fiducia del mister"?"Fiducia":primo.n.indexOf("Legame")===0?"Legame":primo.n} {primo.t}</span>}
           <span aria-hidden="true" style={{flexShrink:0,alignSelf:"center",display:"inline-block",color:TH.muted,fontSize:FS.small,transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span>
         </button>
-        <button type="button" data-cpm="settimana1265-chiudi" aria-label="Chiudi" onClick={()=>{setSett1265(null);setAp1265(false);}} className="cpm-press cpm-focus"
+        <button type="button" data-cpm="settimana1265-chiudi" aria-label="Chiudi" onClick={()=>{setSett1265(null);setCresc2243(null);setAp1265(false);}} className="cpm-press cpm-focus"
           style={{flexShrink:0,alignSelf:ap?"flex-start":"center",width:44,height:36,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:0,color:TH.muted,fontSize:FS.bodyLg,cursor:"pointer",fontFamily:"inherit"}}>×</button>
       </div>
-      {ap&&(vv.length>0||m.isRehab||m.coachMsg)&&(
+      {ap&&(vv.length>0||m.isRehab||m.coachMsg||rac||eff.length>0||cr)&&(
         <div data-cpm="settimana1265-corpo" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:`0 ${SP.md}px ${SP.md}px`}}>
           {m.isRehab&&<div style={{fontSize:FS.small,color:TH.txAmber}}>{m.injuryLabel} — ancora {m.injuryWeeks} settiman{m.injuryWeeks===1?"a":"e"} di stop</div>}
-          {vv.length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{vv.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:(x.k==="fatigue"?TH.bgAmber:TH.bgRed),color:x.buono?TH.txGreen:(x.k==="fatigue"?TH.txAmber:TH.txRed),...fsTV(FS.caption,FW.bold)}}>{x.lb} {x.v>0?"+":""}{x.v}</span>)}</div>}
+          {rac&&<div data-cpm="settimana2243-racconto" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{rac}</div>}
+          {eff.length>0&&<div data-cpm="settimana2243-effetti" style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{eff.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:TH.bgRed,color:x.buono?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.t}</span>)}</div>}
+          {vv.length>0&&<div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{vv.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.buono?TH.bgGreen:(x.k==="fatigue"?TH.bgAmber:TH.bgRed),color:x.buono?TH.txGreen:(x.k==="fatigue"?TH.txAmber:TH.txRed),...fsTV(FS.caption,FW.bold)}}>{x.tx||<>{x.lb} {x.v>0?"+":""}{x.v}</>}</span>)}</div>}
           {m.coachMsg&&!m.isRehab&&<div style={{borderLeft:`3px solid ${TH.cardBorder}`,paddingLeft:SP.sm}}><div style={{...fsTV(FS.caption,FW.bold),color:TH.muted,textTransform:"uppercase",letterSpacing:"0.08em"}}>Il mister</div><div style={{fontSize:FS.small,color:TH.text,fontStyle:"italic"}}>«{m.coachMsg}»</div></div>}
+          {cr&&<div data-cpm="settimana2243-crescita" style={{display:"flex",flexDirection:"column",gap:SP.xs}}><div style={{...fsTV(FS.caption,FW.bold),color:TH.muted,textTransform:"uppercase",letterSpacing:"0.08em"}}>{cr.d[0].d>0?"Allenamento":"Condizione fisica"}</div><div style={{display:"flex",gap:SP.xs,flexWrap:"wrap"}}>{cr.d.map(x=><span key={x.k} className="cpm-num" style={{padding:"2px 10px",borderRadius:RAD.pill,background:x.d>0?TH.bgGreen:TH.bgRed,color:x.d>0?TH.txGreen:TH.txRed,...fsTV(FS.caption,FW.bold)}}>{x.n} {x.v-x.d} → {x.v}</span>)}</div></div>}
         </div>)}
     </section>);};
   const _cima335=(<>
@@ -10392,7 +10460,11 @@ const getThisWeekMatchday=()=>{
               <Btn v="primary" fw data-cpm="apertura-425-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})}>⚡ Veloce — tutto in una schermata</Btn>
               <Btn v="ghost" fw data-cpm="apertura-425-completa" onClick={()=>setOpModo425({s:_snW,m:"completa"})}>🎬 Completa — un passo alla volta</Btn>
             </div></Modal>);
-        if(_on425&&_modo425==="veloce"&&_auto425.length>0)return(
+        /* [giro 2245 · PO-2472] prima l'estate, poi il ritiro: «Veloce» chiudeva subito il ritiro e la domanda «Come passi l'estate?» («il ritiro è
+           ancora lontano») arrivava dopo «Ritiro concluso». Ora l'estate, se c'è, si chiede prima della schermata unica, come in «Completa».
+           Rosso __CPM_NO_G2245. */
+        const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
+        if(_on425&&_modo425==="veloce"&&_auto425.length>0&&!_primaEstate2245)return(
           <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce" footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw onClick={()=>setOpModo425({s:_snW,m:"completa"})}>Completa</Btn></div>}>
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
@@ -11052,7 +11124,7 @@ const getThisWeekMatchday=()=>{
             if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
           const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
-          const _inf=[];if(_fo!=null)_inf.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_inf.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
+          const _inf=[];if(_fo!=null)_inf.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:(_g2233()&&_fm!=null)?`Prestigio: loro ${_fo} · voi ${_fm}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_inf.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
           const _io=(t)=>t===me;
           /* [giro 834 · PO-727] la forma dell'avversario: le ultime (fino a 5) di campionato VERE salvate nella sua riga di classifica (f239, src/09); null se il salvataggio non le copre */
           const _g834=!(typeof window!=="undefined"&&window.__CPM_NO_G834);
@@ -11186,7 +11258,7 @@ const getThisWeekMatchday=()=>{
                 if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
               const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
-              const _p=[];if(_fo!=null)_p.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_p.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
+              const _p=[];if(_fo!=null)_p.push(window.__CPM_NO_G1299?`Forza ${_fo}/99${_giu?" · "+_giu:""}`:(_g2233()&&_fm!=null)?`Prestigio: loro ${_fo} · voi ${_fm}`:`Avversario ${_fo}/99${_giu?" · "+(_giu==="alla pari"?"alla pari":_giu+" di voi"):""}`);/* [giro 1299 · PO-1526] «Forza 55/99 · più debole» non diceva di CHI: accanto a «Pronostico: favoriti» sembrava la tua squadra. Rosso __CPM_NO_G1299 */if(_h2h.length)_p.push(`Precedenti ${_h2h.filter(m=>m.won).length}V ${_h2h.filter(m=>m.drew).length}N ${_h2h.filter(m=>!m.won&&!m.drew).length}P`);
               if(!_p.length&&!_imp)return null;
               return(<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"4px 10px",fontSize:FS.small,fontWeight:FW.semibold,color:TH.muted}}>
                 {_p.map((t,i)=><span key={i} className="cpm-num">{t}</span>)}
@@ -11972,7 +12044,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&(player.proStatus||"u18")==="pro"&&(player.week||1)>=4&&(()=>{
         let _tb=[];try{_tb=generateLeagueScorers(player,{all:true})||[];}catch(_e){}
         const _hi=_tb.findIndex(s=>s.isPlayer);if(_hi<0)return null;
-        const _hg=_tb[_hi].goals||0;if(_hg<5&&_hi>5)return null;
+        const _hg=_tb[_hi].goals||0;if(_hg<5&&_hi>5)return null;if(!duelloAperto2247(player,_tb))return null;/* [giro 2247] solo se il primo si puo' ancora prendere */
         const _rv=_hi===0?_tb[1]:_tb[_hi-1];if(!_rv)return null;
         const _delta=(_rv.goals||0)-_hg;
         let _sorp=false;try{
@@ -16250,8 +16322,8 @@ const getThisWeekMatchday=()=>{
       {/* [7.999.49 parte A] le due strisce (sostegno + idee) coprivano ~75 px sopra la navigazione: ora una riga sola, due voci affiancate. Rosso __CPM_NO_STRISCE49 */}
       {tab==="dashboard"&&!(_g2120()&&salta163&&salta163.fase==="corsa")/* [giro 2120] durante la corsa il tasto «Gioca» non si tocca: la corsa ha il suo «Ferma» */&&<BarraGioca1939 cs={getContinuaState()} onGo={()=>handleContinua()}/>}{/* [giro 1939 · PO-2166] tasto principale a vista anche con «Da decidere» lungo */}
       {!hideStrips&&!(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&(<div className="cpm-nav-strisce" style={{display:"flex",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2}}>
-        {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
-        <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":"6px 6px"):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:40/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>
+        {donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":(_g2234()?"3px 6px":"6px 6px")):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:(_g2234()?30:40)/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",background:"transparent",color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>☕ Sostieni il progetto</span></button>}{/* [giro 97 PO-299 D16] il taglio «…» passa allo span: sul bottone tagliava anche l'area di tocco allargata */}
+        <button data-cpm="segnala1573" onClick={apriSegnala1573} title={_g1573()?"Segnala un problema o proponi un'idea":"Invia idee e feedback allo sviluppatore"} className="cpm-t40" style={{flex:"1 1 0",minWidth:0,padding:(_tocco292()||!window.__CPM_NO_G1160P)?(window.__CPM_NO_G1433?"13px 6px":(_g2234()?"3px 6px":"6px 6px")):"5px 6px",minHeight:window.__CPM_NO_G1433?undefined:(_g2234()?30:40)/* [giro 1433 · PO-1660] col testo grande «Sostieni il progetto» va su due righe e coi 13 px sopra e sotto la striscia saliva a 72 px (barre + schede 155 px su 640): ora margine 6 e altezza minima 40 (a schermo i 45 px di prima, a testo normale), la striscia resta dov'e' e col testo grande scende a ~55. Rosso __CPM_NO_G1433 */,border:"none",borderLeft:donazioneVisibile260()?"1px solid "+TH.cardBorder:"none"/* [giro 260] da solo nella riga (app), niente filo a sinistra · [giro 370] di nuovo in coppia anche nell'app: il filo torna; senza filo solo col rosso __CPM_NO_G370 */,background:"transparent",color:TH.text,cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,whiteSpace:((_g234()&&testoGrande234())||_g1232s())?"normal":"nowrap",lineHeight:((_g234()&&testoGrande234())||_g1232s())?1.2:undefined}}><span ref={(el)=>adatta1575(el,12)} style={{display:"block",overflow:"hidden",textOverflow:"ellipsis"}}>{_g1573()?"🛠️ Problemi e idee":"💡 Idee e feedback"}</span></button>
       </div>)}
       {!hideStrips&&(typeof window!=="undefined"&&window.__CPM_NO_STRISCE49)&&donazioneVisibile260()&&<button onClick={openDonation} title="Sostieni lo sviluppo di Korward Elite" style={{width:"100%",padding:"4px 10px"/* [21/09 · PO «riduci in altezza il sostieni»] la striscia della donazione è un invito, non un comando: cede quota alla barra di navigazione, che invece si tocca */,border:"none",borderTop:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.brandText,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,fontWeight:800,letterSpacing:.2,display:"flex",alignItems:"center",justifyContent:"center",gap:5}}>☕ Sostieni lo sviluppo di <Wordmark size={13} color={TH.brandText} inRiga/></button>}
       {/* #6: IDEE & FEEDBACK — apre il client mail verso l'indirizzo del proprietario (offuscato, non in chiaro) */}
