@@ -24,11 +24,11 @@ const q = X => X && X.tot && X.tot.hl_choose ? { mis: +X.tot.hl_choose.toFixed(1
 const RA = leggi('partita-arb.json');
 const qv = q(V), qr = q(R), qa = q(RA);
 const arb = X => X && X.tot && X.tot.hl_choose ? +((((X.flagArb && X.flagArb.hl_choose) || 0) / X.tot.hl_choose).toFixed(3)) : null;
-const av = arb(V), aa = arb(RA);
+const av = arb(V), aa = arb(RA); const esc = X => X && X.arbY && X.arbY.n >= 20 ? +(X.arbY.max - X.arbY.min).toFixed(3) : null, ev = esc(V), ea = esc(RA);/* [25/12] escursione della quota dell'arbitro in scelta, letta alla fonte: il corpo spesso non e' disegnato */
 const ok = { misurato: qv.mis >= 60, quota: qv.quota != null && qv.quota <= 0.05, errori: !!V && V.pageerror.length === 0, calmata: !!(V && V.idle1029 && V.idle1029.some(n => n > 0)) };
 const rossoOk = qr.mis >= 60 && qr.quota >= 0.12;
-ok.arbitro = av != null && av <= 0.005; const arbOk = qa.mis >= 60 && aa != null && aa >= 0.03;
-console.log(`arbitro sul posto in scelta: verde ${av} · rosso arbitro ${aa} (${arbOk ? 'rosso come atteso' : 'NON ROSSO'})`);
+ok.arbitro = av != null && av <= 0.005 && ev != null && ev <= 0.01; const arbOk = ea != null && ea >= 0.05;
+console.log(`arbitro sul posto in scelta: verde ${av}, escursione ${ev} · rosso arbitro ${aa}, escursione ${ea} (${arbOk ? 'rosso come atteso' : 'NON ROSSO'})`);
 console.log(JSON.stringify({ verde: { ...qv, idle1029: V && V.idle1029, esito: V && V.flag, pageerror: V && V.pageerror }, rosso: { ...qr, esito: R && R.flag }, uscite: [v.c, r.c] }));
 for (const [n, X] of [['verde', v], ['rosso', r], ['arbitro', ra]]) { const l = (X.o.match(/cadenza in scelta[^\n]*/) || [])[0]; console.log(`${n} ${l || 'cadenza non stampata'}`); }
 if (v.c || r.c || ra.c) console.log(v.o.slice(-600), r.o.slice(-600), ra.o.slice(-600));
