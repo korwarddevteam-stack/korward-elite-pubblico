@@ -8,7 +8,7 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
 const ROSSO = process.env.CPM_ROSSO === '1', srv = await startServer(), b = await launchBrowser(), guai = [], errs = [];
-for (const [nome, tpl, cap, tier, attesi] of [['media', 'inglese', 30000, 'league', 3], ['piccola', 'provincia', 12000, 'league', 1], ['derby', 'moderno_it', 50000, 'derby', 6]]) {
+for (const [nome, tpl, cap, tier, attesi] of [['media', 'inglese', 30000, 'league', 3], ['piccola', 'provincia', 9000, 'league', 1], ['derby', 'moderno_it', 50000, 'derby', 6]]) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); await installCdnRoutes(p);
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error' && /THREE|shader|WebGL/i.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await p.addInitScript(([r, tpl, cap, tier]) => { window.__CPM_GLB = false; const iv = setInterval(() => { if (!window.THREE || !THREE.WebGLRenderer) return; clearInterval(iv); const O = THREE.WebGLRenderer; const N = function (x) { const r = new O(x), g = r.render.bind(r); r.render = (sc, c) => { if (sc && sc.isScene && sc.children.length > 20 && !r.__in) { window.__SC = sc; window.__RR = r; } return g(sc, c); }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N; }, 1);
