@@ -1403,7 +1403,7 @@ function CardAddio441({player,onScelta}){
 function CardAlbo441({player}){
   if(_no441()||!player)return null;const a=albo441(player.nation);const io=player.name||"Tu";
   const fatti=player.trag441||[];
-  const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}].sort((x,y)=>y.n-x.n);
+  const riga=(lista,mio,lbl)=>{const r=[...lista.map(x=>({...x,io:false})),...(!mio&&!player.addioNaz441&&via2549(2552)?[]/* [giro 2552] chi non ha ancora presenze o gol non sta nell'albo di sempre con «0» */:[{nome:io,n:mio,anni:player.addioNaz441?`fino alla stagione ${player.addioNaz441.s}`:"in attività",io:true}])].sort((x,y)=>y.n-x.n);
     return <div style={{marginTop:6}}><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:.5,marginBottom:2,fontWeight:_W1380}}>{lbl}</div>
       {r.map((x,i)=><div key={i} data-albo441={x.io?"io":"altro"} style={{display:"flex",justifyContent:"space-between",fontSize:FS.small,color:x.io?TH.text:TH.muted,fontWeight:x.io?FW.bold:400,padding:"1px 0"}}><span>{i+1}. {x.nome} <span style={{fontSize:FS.caption,color:TH.muted,fontWeight:400}}>{x.anni}</span></span><span className="cpm-num">{x.n}</span></div>)}</div>;};
   return <Card data-cpm="albo-441" style={{padding:"12px 14px"}}>
