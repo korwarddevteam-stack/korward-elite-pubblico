@@ -39737,9 +39737,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];
               if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
               const _dx=hero.position.x-pp.mesh.position.x,_dz=hero.position.z-pp.mesh.position.z,_d=Math.hypot(_dx,_dz);
+              /* [giro 2616 PO-2843] chi qui non viene guidato (troppo lontano, non ancora partito, gia' arrivato) restava senza nessuno che lo muovesse: correndo a 5-7,5 u/s si inchiodava in un fotogramma e ripartiva di colpo alla sua partenza (semi 61 e 68). Ora frena col suo modello a inerzia, girato verso il marcatore. Rosso __CPM_NO_G2616. */
+              const _fr2616=()=>{const _m=pp.mesh;if(!(typeof window!=='undefined'&&window.__CPM_NO_G2616)&&Math.hypot(_m._vx||0,_m._vz||0)>0.3)animOne(_m,_m.position.x,_m.position.z,aDt,ak,hero.position.x,hero.position.z);};
               const _cr637=_coro637?(sr.current._coro637.run.indexOf(pp.mesh)>=0?1:2):((_mini2373&&sr.current._coro637&&sr.current._coro637.k===_pl.key&&sr.current._coro637.run.indexOf(pp.mesh)>=0)?1:0);
-              if(_mini2373&&!_cr637&&!(_pl.heat>=1))return;/* [giro 2373] gol a intensita' 0: si muove solo chi viene ad abbracciarlo *//* 1 = corre ad abbracciarlo · 2 = applaude da dov'e' */
-              if(_d>(_cr637?40:26))return;/* troppo lontano: non arriverebbe mai — resta dov'e' */
+              if(_mini2373&&!_cr637&&!(_pl.heat>=1)){_fr2616();return;}/* [giro 2373] gol a intensita' 0: si muove solo chi viene ad abbracciarlo *//* 1 = corre ad abbracciarlo · 2 = applaude da dov'e' */
+              if(_d>(_cr637?40:26)){_fr2616();return;}/* troppo lontano: non arriverebbe mai — resta dov'e' */
               if(_cr637===1&&_d<3.4&&sr.current._arr637)sr.current._arr637.n++;
               /* [giro 577 PO-757] I COMPAGNI PARTECIPANO. MISURATO (sonda del giro, tre gol forzati): nessun compagno arrivava accanto al
                  marcatore prima della fine dell'esultanza (piu' vicino 12,6 u). Quindi: chi arriva entro 3,4 u fa abbraccio o batti cinque;
@@ -39752,9 +39754,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(typeof window!=='undefined'&&window.__CPM_G577D){const D=window.__CPM_G577D;D.n=(D.n|0)+1;D.min=Math.min(D.min==null?1e9:D.min,_d);if(_fermati577){D.f=(D.f|0)+1;D.vmin=Math.min(D.vmin==null?1e9:D.vmin,_m._v577);}if(_m._cel577)D.g=(D.g|0)+1;}}
               if(_fermati577){const _m=pp.mesh;if(!_m._stop577)_m._stop577=[_m.position.x+(hero.position.x-_m.position.x)*0.12,_m.position.z+(hero.position.z-_m.position.z)*0.12];_m._celT371=1;animOne(_m,_m._stop577[0],_m._stop577[1],aDt,ak,hero.position.x,hero.position.z);return;}/* rallenta sul posto, guardando il marcatore */
               const _h2112=_g2112a()&&_cr637===1&&pp.mesh._slot2112!=null;/* [hl-credibili] chi abbraccia arriva fino al suo posto */
-              if(_d<3&&!_h2112)return;
+              if(_d<3&&!_h2112){_fr2616();return;}
               const _start=_cr637===1?(_cdel+0.12+_d*0.012):(_cdel+0.12+_d*0.035);/* scaglionamento per distanza · [giro 637] i quattro del coro partono quasi subito */
-              if(celebT<_start||_cu>=0.95)return;
+              if(celebT<_start||_cu>=0.95){_fr2616();return;}
               const _k=Math.max(0,(_d-2.6))/Math.max(0.1,_d);/* si fermano ATTORNO, non dentro il marcatore */
               let _tx=pp.mesh.position.x+_dx*_k,_tz=pp.mesh.position.z+_dz*_k;
               if(_h2112){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_sa=_a0+_POSTI2112[pp.mesh._slotI2112|0];/* il posto segue la camera di oggi: la regia si muove con l'esultanza e nessuno deve finirle davanti */_tx=hero.position.x+0.48*Math.sin(_sa);_tz=hero.position.z+0.48*Math.cos(_sa);
@@ -39795,7 +39797,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _S=_m._sd2373,_min=Math.min(2.6,1.75+0.55*_S.o);if(Math.sign(_rl)!==_S.s||Math.abs(_rl)<_min)_rl=_S.s*_min;const _sa=_a0+_rl;_tx=hero.position.x+0.55*Math.sin(_sa);_tz=hero.position.z+0.55*Math.cos(_sa);}
               const _q15=pp.mesh.position.x,_q15z=pp.mesh.position.z;
               pp.mesh._celT371=1;animOne(pp.mesh,_tx,_tz,aDt,ak,_h2112?hero.position.x:_tx,_h2112?hero.position.z:_tz);
-              if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,(_mini2373?3.6:2.4)*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
+              if(_h2112){const _m=pp.mesh;{const _ex=_tx-_m.position.x,_ez=_tz-_m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _cap=(_mini2373?3.6:2.4),_sp=Math.hypot(_m._vx||0,_m._vz||0);if(_sp>_cap+0.3&&_el>_sp*aDt*2&&!(typeof window!=='undefined'&&window.__CPM_NO_G2616)){const _ns=Math.max(_cap,_sp-22*aDt)/_sp;_m._vx*=_ns;_m._vz*=_ns;}/* [giro 2616] chi arriva all'abbraccio frena a 22 u/s² fino al passo: prima la velocita' si azzerava a 1,6 u dal posto (6,5 -> 0,5 u/s in un fotogramma, seme 61) */else{const _st=Math.min(_el,_cap*aDt);if(_el>1e-4){_m.position.x+=_ex/_el*_st;_m.position.z+=_ez/_el*_st;}_m._vx=0;_m._vz=0;}}}/* ultimo metro e mezzo: al passo, dritto al posto (il modello a inerzia lo mancava di 0,3 u o lo superava) */
                 /* [esultanza su dispositivi lenti, testimone W15 solo collaudo] per ogni compagno del coro, a ogni fotogramma: tempo, posto, distanza
                    dall'eroe, posizione e bersaglio nel riferimento della camera (avanti/lato), spostamento di questo fotogramma e spostamento avvenuto
                    FUORI da qui dal fotogramma prima (un altro scrittore), velocita' del modello a inerzia */
