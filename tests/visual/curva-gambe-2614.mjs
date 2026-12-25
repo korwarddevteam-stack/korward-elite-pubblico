@@ -22,14 +22,16 @@ async function braccio(rosso, scatto) {
     await p.evaluate(t => { window.__CPM_T2583 = 0; window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, curva: { tipo: t } }); }, tipo);
     await p.waitForFunction(t => window.__CPM_G2583 && window.__CPM_G2583.tipo === t && window.__CPM_G2583.t === 0 && window.__CPM_G2583.n === 11, tipo, { timeout: 90000 });
     await p.evaluate(() => { const Q = window.__Q14 = []; window.__raf14 = window.requestAnimationFrame; let id = 1e6; window.requestAnimationFrame = f => { Q.push([++id, f]); return id; };
-      let v = performance.now(); performance.now = () => v; window.__passo14 = ms => { v += ms; const L = Q.splice(0); for (const q of L) q[1](v); return window.__G2614(); }; window.__CPM_CERT_SET = 0.0001; window.__CPM_T2583 = null; });
+      window.__now14 = window.__now14 || performance.now.bind(performance); let v = performance.now(); performance.now = () => v; window.__passo14 = ms => { v += ms; const L = Q.splice(0); for (const q of L) q[1](v); return window.__G2614(); }; window.__CPM_CERT_SET = 0.0001; });
+    /* il fotogramma gia' prenotato passa ancora dal browser: finche' non e' in coda da noi i passi girano a vuoto (0 corpi in moto su GitHub) */
+    await p.waitForFunction(() => window.__Q14.length > 0, null, { timeout: 60000, polling: 50 }); await sleep(300); await p.evaluate(() => { window.__CPM_T2583 = null; });
     const T = []; let prev = null, salto = 0, ferme = 0, moto = 0; const vp = {};
     for (let i = 0; i < 115; i++) { const A = await p.evaluate(() => window.__passo14(40)); const M = {}; for (const r of A) M[r[0]] = r; T.push(M);
       if (prev) for (const k in M) { const r = M[k], q = prev[k]; if (!q) continue; const v = Math.hypot(r[1] - q[1], r[2] - q[2]) / 0.04;
         if (i < 25 && vp[k] != null) salto = Math.max(salto, Math.abs(v - vp[k])); vp[k] = v;
         if (v > 0.5) { moto++; let d = 0; for (let j = 3; j < 9; j++) d = Math.max(d, Math.abs(r[j] - q[j])); if (d < 0.002) ferme++; } }
       prev = M; }
-    await p.evaluate(() => { const L = window.__Q14.splice(0); window.requestAnimationFrame = window.__raf14; for (const q of L) window.requestAnimationFrame(q[1]); window.__CPM_G2583 = null; });
+    await p.evaluate(() => { const L = window.__Q14.splice(0); window.requestAnimationFrame = window.__raf14; const fine = performance.now(), da = window.__now14(); performance.now = () => fine + window.__now14() - da;/* l'orologio riparte da dove l'abbiamo lasciato */ for (const q of L) window.requestAnimationFrame(q[1]); window.__CPM_G2583 = null; });
     let scatto = 0; const st = (a, b, j) => a && b ? Math.hypot(a[j] - b[j], a[j + 1] - b[j + 1], a[j + 2] - b[j + 2]) : 0;
     for (let i = 57; i < T.length - 2; i++) for (const k in T[i]) for (const j of [3, 6, 9, 12]) { const q = u => st(T[u][k], T[u - 1][k], j), e = q(i) - Math.max(q(i - 1), q(i - 2), q(i + 1), q(i + 2)); if (e > scatto) scatto = e; }
     ris[tipo] = { scatto: +scatto.toFixed(3), salto: +salto.toFixed(2), ferme, moto }; await sleep(800);

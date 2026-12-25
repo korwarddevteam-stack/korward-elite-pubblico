@@ -34,6 +34,8 @@ const save = { phase: 'career', player: {
   form: 70, morale: 70, fatigue: 20, coachTrust: 60, teamChemistry: 60, popularity: 10, bankBalance: 1000,
   goals: 0, assists: 0, matches: 0, totalMatches: 0, totalGoals: 0, matchHistory: [],
   contract: { duration: 3, wage: 1000, expiresAtSeason: 4 } } };
+/* [giro 1618, scritto qui dal 2559] l'applauso si fa davanti al petto, non sul volto: le mani stanno poco sotto le spalle (culmine misurato -0,15/-0,17 m; a riposo sotto -0,25) */
+const PETTO = -0.24;
 const srv = await startServer(); const browser = await launchBrowser(); const esito = {};
 for (const rosso of [false, true]) {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } }); await installCdnRoutes(page);
@@ -64,7 +66,7 @@ for (const rosso of [false, true]) {
          SOGLIA_SALUTO s di scena e le mani che si incontrano (distanza <= SOGLIA_BATTITO); poi, come prima, braccio giu' e ritorno in fila entro la scena.
          Senza clip (rossi del giro 144, rosso __CPM_NO_G240) restano i criteri del giro 144, invariati. */
       const clip = S.some(x => x.clip); let alte = 0, mdMin = 9;
-      for (let k = 1; k < S.length; k++) { const dtS = (S[k].t || 0) - (S[k - 1].t || 0); if (S[k].mr >= 0 && S[k].ml >= 0 && dtS > 0) { alte += dtS; if (S[k].md != null && S[k].md < mdMin) mdMin = S[k].md; } }
+      for (let k = 1; k < S.length; k++) { const dtS = (S[k].t || 0) - (S[k - 1].t || 0); if (S[k].mr >= PETTO && S[k].ml >= PETTO && dtS > 0) { alte += dtS; if (S[k].md != null && S[k].md < mdMin) mdMin = S[k].md; } }
       const r = { beat: b, eroe, clip, avanti: S.map(x => x.avanti).filter((v, i, a) => a.indexOf(v) === i), sopra: +sopra.toFixed(2), picco: +picco.toFixed(3), palmo, alte: +alte.toFixed(2), mani: mdMin < 9 ? +mdMin.toFixed(3) : null, tFin: +tFin.toFixed(2), giu, fila, campioni: S.length };
       sal.push(r);
       const nome = eroe ? 'eroe' : 'compagno';
@@ -86,9 +88,9 @@ for (const rosso of [false, true]) {
   } catch (e) { g.push('non giudicato: sala stampa — ' + (e && e.message || e).toString().slice(0, 160)); }
   if (m) {
     const men = m.men || [];
-    if (men.length < 5) g.push('non giudicato: corpi in fila ' + men.length);
+    if (men.length < 4)/* [giro 2559] un club medio chiama quattro uomini */ g.push('non giudicato: corpi in fila ' + men.length);
     const comb = new Set(men.map(x => (x.capelli || '?') + '|' + (Math.round(x.corp / 0.02) * 0.02).toFixed(2)));
-    if (comb.size < SOGLIA_ASPETTI) g.push(`aspetti distinti ${comb.size} < ${SOGLIA_ASPETTI}`);
+    if (comb.size < Math.min(SOGLIA_ASPETTI, men.length)) g.push(`aspetti distinti ${comb.size} < ${SOGLIA_ASPETTI}`);
     const tMax = Math.max(...men.map(x => x.testaRiposo)); if (!(tMax <= SOGLIA_TESTA)) g.push(`testa fuori asse ${tMax} gradi > ${SOGLIA_TESTA}`);
     const pd = men.filter(x => !(x.piedeMin >= -0.02 && x.piedeMin <= 0.03 && x.piedeMax <= 0.05 && Math.max(...x.puntaGradi.map(Math.abs)) <= 5));
     if (pd.length) g.push('piedi non a terra: ' + pd.map(x => `#${x.i} min ${x.piedeMin} max ${x.piedeMax} punta ${x.puntaGradi}`).join(' · '));

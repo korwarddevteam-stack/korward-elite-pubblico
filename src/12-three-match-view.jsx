@@ -1650,9 +1650,25 @@ const CHIAVI582={
 (function _alza2431(){if(typeof window!=='undefined'&&window.__CPM_NO_G2431)return;const A=CHIAVI582.allungo;
   const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
   put(A[1],{spine_02:{R:-10},thigh_l:{R:12},calf_l:{R:-24},thigh_r:{R:12},calf_r:{R:-24}});
-  put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
-  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});
+  /* [giro 2531 PO-2758, rosso __CPM_NO_G2531 = chiavi del 2431] Collaudo 7.999.712 (seme 32 highlight 1): col 2431 (bacino 0,76) l'eroe
+     visto da dietro restava rannicchiato, busto arrotolato in avanti. Appoggio 28/-64 e 26/-60, gamba avanti 42/-6 e 40/-6 (il piede che si allunga
+     resta qualche cm sopra il prato: deve ancora arrivare lontano, allungo-629 vuole il piede fuori >= 0,55 u), busto -8/-12/-6. */
+  const _v31=(typeof window!=='undefined'&&window.__CPM_NO_G2531);
+  if(_v31){put(A[2],{pelvis:{U:6},spine_01:{R:-16},spine_02:{R:-20},spine_03:{R:-10},neck_01:{R:8},thigh_r:{R:44,F:6},calf_r:{R:-8},foot_r:{R:14,U:-24},thigh_l:{R:34},calf_l:{R:-80},foot_l:{R:38}});
+  put(A[3],{pelvis:{U:5},spine_01:{R:-14},spine_02:{R:-18},spine_03:{R:-9},neck_01:{R:7},thigh_r:{R:42,F:6},calf_r:{R:-8},foot_r:{R:12,U:-22},thigh_l:{R:32},calf_l:{R:-76},foot_l:{R:36}});}
+  else{put(A[2],{pelvis:{U:5},spine_01:{R:-8},spine_02:{R:-12},spine_03:{R:-6},neck_01:{R:6},thigh_r:{R:42,F:6},calf_r:{R:-6},foot_r:{R:12,U:-22},thigh_l:{R:28},calf_l:{R:-64},foot_l:{R:32}});
+  put(A[3],{pelvis:{U:4},spine_01:{R:-7},spine_02:{R:-11},spine_03:{R:-5},neck_01:{R:5},thigh_r:{R:40,F:6},calf_r:{R:-6},foot_r:{R:10,U:-20},thigh_l:{R:26},calf_l:{R:-60},foot_l:{R:30}});}
   try{window.__CPM_G2431=1;}catch(_e){}})();
+/* [giro 2530 PO-2757, rosso __CPM_NO_G2530] ANCHE L'ANTICIPO NON E' UN AFFONDO. Collaudo 7.999.711 (seme 31 highlight 2, «Anticipa sul primo
+   controllo» riuscito, foto 37): anticipo582 apriva un passo lungo ~1,3 gambe con la gamba dietro piegata a 52 gradi e la coscia tirata
+   indietro: bacino a 0,81 della quota in piedi, il corpo che scende in spaccata. Un anticipo vero e' un passo deciso davanti all'avversario,
+   non un affondo. Qui le due chiavi distese: avanti 36/-10 e 34/-10, dietro -16/-28 e -14/-26 (piedi alla stessa quota a meno di 1-2% della
+   gamba), passo ~1,0 gambe, busto -6/-12/-5. */
+(function _alza2530(){if(typeof window!=='undefined'&&window.__CPM_NO_G2530)return;const A=CHIAVI582.anticipo;
+  const put=(k,o)=>{for(const b in o)k.o[b]=Object.assign({},o[b]);};
+  put(A[2],{pelvis:{U:-6},spine_01:{R:-6},spine_02:{R:-12},spine_03:{R:-5},thigh_r:{R:36},calf_r:{R:-10},foot_r:{R:-10},thigh_l:{R:-16},calf_l:{R:-28},foot_l:{R:10}});
+  put(A[3],{pelvis:{U:-5},spine_01:{R:-5},spine_02:{R:-11},spine_03:{R:-4},thigh_r:{R:34},calf_r:{R:-10},foot_r:{R:-8},thigh_l:{R:-14},calf_l:{R:-26},foot_l:{R:9}});
+  try{window.__CPM_G2530=1;}catch(_e){}})();
 /* [giro 1697 PO-1924 — stessa richiesta di Antonio sulle braccia] MISURATO (corpo in campo, banco): nella chiamata ai compagni
    (chiamata582, base corsetta) il braccio alzato si portava dietro l'oscillazione della corsa: il gomito del braccio in alto passava da
    54 a 100-112 gradi e ritorno a ogni passo, cioe' l'avambraccio sventolava sopra la testa e a tratti finiva dietro la nuca. Le chiavi
@@ -3594,6 +3610,8 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
     q(solo(-1,ret(0.86,0.665,0.14,0.006)),mul(G,cam?0.68:0.5),1);
     if(cam){q(solo(-1,ret(0.80,0.70,0.014,0.045)),[37,82,170],1);q(croce(0.86,0.68),[205,32,44],1);}else q(solo(-1,(f,a)=>Math.max(Math.abs(a-0.86)-0.10,0.67-f,f-0.67-0.035*(1-Math.abs(a-0.86)/0.10)-0.010)),W,1);
     q((f,a)=>0.955-f,cam?mul(G,0.86):sc,2);}
+  else if(C.stile==='camicia'){/* [giro 2570 · PO-2797] camicia di lino col collo aperto: abbottonatura, colletto, taschino */const mz=mul(G,0.80);q((f,a)=>Math.max(a-0.05-1.1*Math.max(0,f-0.86),0.86-f),mul(G,0.62),1);q((f,a)=>f>0.86?1:Math.abs(a-0.075)-0.006,mz,1);for(const fb of [0.10,0.25,0.40,0.55,0.70,0.82])q((f,a)=>Math.hypot(a,(f-fb)*1.7)-0.017,mul(G,0.66),1);
+    q((f,a)=>{const x=a-0.06;return Math.max(0.78+Math.max(0,x)*0.34-f,-x,x-0.30);},mul(G,1.03),1);q((f,a)=>{const x=a-0.06;return x<0||x>0.30||f>0.94?1:Math.abs(f-0.78-x*0.34)-0.007;},mz,1);q(solo(-1,bordo(ret(0.80,0.66,0.13,0.05),0.007)),mz,1);q(f=>Math.abs(f-0.03)-0.005,mz);}
   else if(C.stile==='polo'){q((f,a)=>0.93-f,P);q((f,a)=>Math.max(a-0.055,0.74-f),mul(G,0.90),1);q((f,a)=>Math.max(Math.abs(a-0.055)-0.007,0.74-f),mul(G,0.62),1);for(const fb of [0.79,0.86])q((f,a)=>Math.hypot(a,(f-fb)*1.7)-0.018,mul(G,0.55),1);q(croce(0.80,0.70),[205,32,44],1);q((f,a)=>Math.abs(a-Math.PI/2)-0.07,P);}
   else if(C.stile==='felpa'){q(f=>f-0.045,sc);q(f=>0.93-f,mul(G,0.74));const tas=(f,a)=>Math.max(a-0.62+Math.max(0,f-0.16)*1.5,(0.075-f)*2,(f-0.33)*2);q(tas,mul(G,0.93),1);q(bordo(tas,0.013),sc,1);
     q((f,a)=>Math.max(Math.abs(a-0.13)-0.017,0.70-f,f-0.93),W,1);q((f,a)=>Math.hypot(a/0.80,(1-f)/0.30)-1,mul(G,0.80),2);q((f,a)=>Math.abs(Math.hypot(a/0.80,(1-f)/0.30)-1)-0.035,mul(G,0.55),2);if(C.banda)q(f=>Math.abs(f-0.57)-0.055,P);}
@@ -4300,7 +4318,7 @@ function ThreeMatchView(props){
          senza questo il template forzato sul provino del banco restava sempre un impianto grande, e gli stadi piccoli non si misuravano */
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&(+window.__CPM_STADIUM_CAP_FORCE>0))_c={..._c,capacity:+window.__CPM_STADIUM_CAP_FORCE};
       try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null,nome:_c.name||"",club2526:_c.club2526||null};}catch(_e){}
-      return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._reti1701=_sc.reti1701||[];sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
+      return _c;})()});if(_sc){sr.current.crowdMats=_sc;if(_sc.folla129&&_sc.folla129.U&&_sc.folla129.U.uLu36)_sc.folla129.U.uLu36.value=tod==='day'?1:tod==='dusk'?0.5:0;/* [giro 2536] di giorno maglie e pelle non si slavano */sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._reti1701=_sc.reti1701||[];sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
     catch(e){/* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL CATCH
        CHE NASCONDEVA LO STADIO ROTTO] Questo catch era VUOTO: se `buildStadium` si interrompe a metà, la
        scena resta con le parti già aggiunte (gradinate e folla: ecco perché lo stadio sembra abitato) ma
@@ -7937,6 +7955,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const nm=(id,n)=>{const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
+      const I38=(typeof _g2538==='function'&&_g2538()&&((sr.current.crowdMats||{}).folla129||{}).impugna2538)||null;
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
       /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
       const jb=sr.current._jb458,PB=jb&&jb.board?new THREE.Vector3():null;if(PB){jb.board.updateWorldMatrix(true,false);jb.board.getWorldPosition(PB);}
@@ -7945,7 +7964,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const metti=(tg,x,y,z,yaw,casa,gruppo)=>{if(gruppo==='sud'||gruppo==='nord'){const t=libero(tg,x,y,z);if(t)tg=t;else z=(z>=PB.z?1:-1)*(jb.w/2+7.2+Math.abs(z-PB.z)*0.9)+PB.z;}
         const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
         const d=tg==='g'?[3,7,1,2,3,6][(R()*6)|0]%C.length:(R()*C.length)|0;
-        L.push({x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg});};
+        const b={x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg};L.push(b);
+        /* [giro 2538] l'asta esce dal pugno di un tifoso vero (il piu' vicino); la cima resta alla quota di prima (maxischermo, giro 1738) */
+        const pu=I38&&!/^ovest/.test(gruppo)?I38(x,y-0.6,z,gruppo==='est'?3.2:2.4,L.length%2?1:-1):null;if(pu){const q={p:0.14,m:0.32,g:0.50}[tg],cima=b.y+b.asta;b.x=pu[0];b.y=pu[1]-q;b.z=pu[2];b.asta=Math.max(b.h+q+0.22,cima-b.y);b.pugno=1;}};
       const curva=(casa)=>{const fill=_crowdCtx?(casa?_crowdCtx.fill:_crowdCtx.awayFill):0.8,q=Math.max(0.35,Math.min(1,fill+0.1)),Z=29,yaw=casa?-Math.PI/2:Math.PI/2,gr=casa?'sud':'nord';
         const N={p:[30,44,60][_ctier-1],m:[12,18,24][_ctier-1],g:[3,5,8][_ctier-1]};
         for(let i=0;i<Math.max(1,Math.round(N.g*q));i++){const n=Math.max(1,Math.round(N.g*q)),z=-Z*0.86+(i+0.5)/n*Z*1.72+(R()-0.5)*4,t=0.30+((i%2)*0.28)+R()*0.10;metti('g',_cxAt(t,casa),_cyAt(t,casa)+0.6,z,yaw,casa,gr);}
@@ -7956,7 +7977,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const xo=ox+(R()-0.5)*2;if(_fuori485(xo,tg==='m'?4.6:2.6))metti(tg,xo,_Y485,-(_fw485+1.2),0,true,xo<0?'ovest-a':'ovest-b');});
       const S=stoffe1730(sr.current.stadiumRoot||scene,AT.tex,L,_geoBandiera1730,'bandiere1730');S.mesh.forEach(m=>{m.userData.tifo485='bandiera';});
       const st={S,L,AT,R};
-      try{if(typeof window!=='undefined')window.__CPM_B1730={n:L.length,mesh:S.mesh.length,tri:S.tri,taglie:{p:L.filter(b=>b.tg==='p').length,m:L.filter(b=>b.tg==='m').length,g:L.filter(b=>b.tg==='g').length},disegni:new Set(L.map(b=>b.cella.join())).size,U:S.U};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_B1730={n:L.length,pugni:L.filter(b=>b.pugno).length,piedi:L.map(b=>[+b.x.toFixed(2),+b.y.toFixed(2),+b.z.toFixed(2),b.pugno?1:0,b.tg,b.gruppo]),mesh:S.mesh.length,tri:S.tri,taglie:{p:L.filter(b=>b.tg==='p').length,m:L.filter(b=>b.tg==='m').length,g:L.filter(b=>b.tg==='g').length},disegni:new Set(L.map(b=>b.cella.join())).size,U:S.U};}catch(_e){}
       return st;}catch(e){try{if(typeof window!=='undefined')window.__CPM_B1730={err:String(e&&e.message||e)};}catch(_e){}return null;}})():null;
     // striscioni grandi attraverso le curve (rivolti verso il campo)
     /* [7.188.0 collaudo PO «lo striscione della curva non c'è più; gli striscioni dei gruppi ultras andrebbero messi
@@ -8691,6 +8712,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const _it38=Pp.hlIntent&&typeof Pp.hlIntent==='object'?Pp.hlIntent.type:Pp.hlIntent;
       const _c38=!Pp.hlDef&&!Pp.hlSetPiece&&Pp.hlType!=="penalty"&&Pp.hlType!=="freekick"&&(Pp.ballX||50)<70&&(_it38==='progression'||_it38==='through')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2138);
       const _usati38=new Set();
+      /* [giro 2532 PO-2759 «Filtrante per SPENCER», ma riceve e tira OLIVARES. Rosso __CPM_NO_G2532] il compagno nominato dal motore come
+         ricevente (giro 99: portato al suo punto di ricezione davanti all'eroe) finiva fra gli attori del copione del build-up, che gli dava
+         una corsa di sostegno DIETRO l'eroe: misurato seme 157 h2, dal punto x 37,8 tornava a 23,5 (eroe a 32,8 al passaggio), il ramo del
+         passaggio lo scartava perche' dietro e serviva un altro. Ora resta fuori dal copione e tiene il suo punto. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2532)){const R=sr.current._r99;if(R&&R.k===Pp.hlSitKey&&R.i>=0&&pls[R.i]&&pls[R.i].mesh){_usati38.add(pls[R.i].mesh);if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G2532=(window.__CPM_G2532|0)+1;}}
       Object.keys(tl.actors||{}).forEach(id=>{if(id==='HERO'||id==='GK')return;
         if(id[0]==='M'&&_c38&&tl.actors[id]&&G2X(tl.actors[id][0])<hx-2){const sx=G2X(tl.actors[id][0]),sz=G2Z(tl.actors[id][1]);let bj=null,bd=1e9;
           for(const q of home){if(_usati38.has(q.m))continue;const d=Math.hypot(q.m.position.x-sx,q.m.position.z-sz);if(d<bd){bd=d;bj=q;}}
@@ -23248,7 +23274,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             if(hero){const _dh=Math.hypot(hero.position.x-ball.position.x,hero.position.z-ball.position.z);if(_dh<_bd){_bd=_dh;_bm=hero;}}/* nel dai e vai il pallone torna all'eroe: e' lui che riparte */
             if(!(_bm&&_bd<3.5)&&hero&&Math.hypot(hero.position.x-ball.position.x,hero.position.z-ball.position.z)<8){_bm=hero;_bd=0;}/* ritorno chiuso per tempo massimo con il pallone a 3-5u dall'eroe (gi179): e' comunque suo */
             if(_bm&&_bd<3.5)_c92=sr.current._ric92={m:_bm,x:_bm.position.x,z:_bm.position.z,bx:ball.position.x,bz:ball.position.z,t:0,go:0};}
-          if(_c92){_c92.t+=aDt;if(_c92.t>0.3){_c92.go=Math.min(10,_c92.go+5*aDt*((typeof window!=='undefined'&&window.__CPM_NO_G2214)?1:Math.min(1,(_c92.t-0.3)/0.2)));/* [giro 2214 PO-2441 — rosso __CPM_NO_G2214] chi riparte col pallone ci arriva in un quinto di secondo: partiva da fermo a 5 u/s in un fotogramma (seme 6 hl 1, corpo 8) */const _lim92=Math.max(0,(GOAL_LINE_X-4)-Math.max(_c92.x,_c92.bx));const _g92=Math.min(_c92.go,_lim92);/* corpo e pallone avanzano dello STESSO tratto: niente scatto se il corpo era davanti al pallone */
+          if(_c92){_c92.t+=aDt;/* [giro 2533 PO-2760 «balzo all'indietro dopo la finta». Rosso __CPM_NO_G2533] il punto di partenza si prendeva all'elezione e per 0,3 s il corpo lo muoveva ancora il suo driver: misurato seme 241 h2 «Finta e cambio di passo», eroe da 24,2 a 26,7, poi la prima scrittura lo riportava a 24,2 (2,4 u in un fotogramma). Finche' non scrive, il blocco segue corpo e pallone. */if(_c92.t<=0.3&&!(typeof window!=='undefined'&&window.__CPM_NO_G2533)){_c92.x=_c92.m.position.x;_c92.z=_c92.m.position.z;_c92.bx=ball.position.x;_c92.bz=ball.position.z;}if(_c92.t>0.3){_c92.go=Math.min(10,_c92.go+5*aDt*((typeof window!=='undefined'&&window.__CPM_NO_G2214)?1:Math.min(1,(_c92.t-0.3)/0.2)));/* [giro 2214 PO-2441 — rosso __CPM_NO_G2214] chi riparte col pallone ci arriva in un quinto di secondo: partiva da fermo a 5 u/s in un fotogramma (seme 6 hl 1, corpo 8) */const _lim92=Math.max(0,(GOAL_LINE_X-4)-Math.max(_c92.x,_c92.bx));const _g92=Math.min(_c92.go,_lim92);/* corpo e pallone avanzano dello STESSO tratto: niente scatto se il corpo era davanti al pallone */
             _c92.m.position.x=_c92.x+_g92;_c92.m.position.z=_c92.z;_c92.m.rotation.y=Math.PI/2;
             ball.position.x=_c92.bx+_g92;ball.position.z=_c92.bz;ball.position.y=0.22;
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_RIC92=(window.__CPM_RIC92|0)+1;}}
@@ -24052,11 +24078,17 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const _hd49=_R51._hd49||(_R51._hd49=new THREE.Vector3());const _no49=typeof window!=='undefined'&&window.__CPM_NO_G1449;
             for(const t of _vis){const px=_tpx*(t.g.gold?1.12:1);let y=2.35;let _hy49=null;
               {try{const av=_R51._av102&&_R51._av102.get(t.g.m);if(av&&av.root){if(av._hb1449===undefined)av._hb1449=_findBone904(av.visualRoot||av.root,/head$/i)||null;
-                if(av._hb1449){av._hb1449.getWorldPosition(_hd49);_hy49=_hd49.y+0.14;}}}catch(_e49){}if(_hy49==null||!(_hy49>0.8&&_hy49<2.6))_hy49=1.95;}
+                if(av._hb1449){av._hb1449.getWorldPosition(_hd49);_hy49=_hd49.y+0.14;t.hr2605=_hy49;
+                  /* [giro 2605 · PO-2832, Antonio 25/12 «Cura tutte le scene 3d»] A TERRA LA TARGHETTA SCENDE COL CORPO. Misurato a 384x758
+                     (gi168 «Tackle duro», esito): con l'eroe e l'avversario caduti la testa sta a 0,3-0,5 u, sotto il pavimento di 0,8 della
+                     regola 1449, e la targhetta tornava alla quota fissa 1,95: «10 VALIDATOR» e «23 STANCO» galleggiavano ~100 px sopra
+                     due corpi distesi, sul prato vuoto. Ora fino a 0,2 u vale la testa vera, e la targhetta sta sopra la TESTA anche in
+                     pianta (a terra la testa e' lontana dal bacino). Rosso __CPM_NO_G2605. */
+                  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2605)&&_hy49>0.2&&_hy49<=0.8){t.x=_hd49.x;t.z=_hd49.z;t.terra2605=1;_hy49=Math.max(_hy49,0.45);}}}}catch(_e49){}if(_hy49==null||!((t.terra2605?_hy49>0.2:_hy49>0.8)&&_hy49<2.6))_hy49=1.95;}
               _pv.set(t.x,y,t.z);const d=_pv.clone().sub(camera.position).dot(_fw);if(d<0.3){t.g.sp.visible=false;continue;}
               const hW=px/_Hp*2*d*_tV;t.g.sp.scale.set(hW*2.1/0.39,hW,1);if(_hy49!=null&&!_no49)y=_hy49+hW*0.62;
               if(t.g.gold&&(_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_REC))){try{const _hh=_hy49!=null?_hy49:1.95;_pv.set(t.x,_hh,t.z).project(camera);const _a=_pv.y;_pv.set(t.x,y-hW/2,t.z).project(camera);
-                window.__CPM_G1449={y:+y.toFixed(2),hy:+_hh.toFixed(2),d:+d.toFixed(1),gap:+((_pv.y-_a)*_Hp/2).toFixed(1),px:+px.toFixed(1),ph:_ph51};}catch(_e){}}
+                window.__CPM_G1449={y:+y.toFixed(2),hy:+_hh.toFixed(2),d:+d.toFixed(1),gap:+((_pv.y-_a)*_Hp/2).toFixed(1),px:+px.toFixed(1),ph:_ph51,terra:t.terra2605?1:0,hr:t.hr2605!=null?+t.hr2605.toFixed(2):null};}catch(_e){}}
               const hN=2*px/_Hp,wN=2*px*(2.1/0.39)*(t.g.sp._w96||1)/_Wp;
               const box=(yy)=>{_pv.set(t.x,yy,t.z).project(camera);return[_pv.x-wN/2,_pv.y-hN/2,_pv.x+wN/2,_pv.y+hN/2,_pv.z];};
               const hit=(b)=>_placed.some(q=>{const ox=Math.max(0,Math.min(b[2],q[2])-Math.max(b[0],q[0])),oy=Math.max(0,Math.min(b[3],q[3])-Math.max(b[1],q[1]));return ox*oy>0.12*(b[2]-b[0])*(b[3]-b[1]);});

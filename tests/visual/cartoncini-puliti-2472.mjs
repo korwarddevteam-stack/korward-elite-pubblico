@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { launchBrowser } = await import('./lib/harness.mjs');
 const R = process.env.CPM_ROSSO === '1', OUT = process.env.CPM_USCITA || fs.mkdtempSync(path.join(os.tmpdir(), 'g2472-')), guai = [];
-const r = spawnSync(process.execPath, ['film-ingresso-2471.mjs'], { cwd: import.meta.dirname, encoding: 'utf8', timeout: 400000, env: { ...process.env, CPM_OUT: OUT, CPM_GLB: '0', CPM_PNG: '1', CPM_DA: '12.6', CPM_PASSO: '0.6', CPM_TOD: 'day', CPM_TIPO: 'big', CPM_COREO: 'pali', CPM_CASA: '1', CPM_NO: R ? '__CPM_NO_G2472' : '' } });
+const r = spawnSync(process.execPath, ['film-ingresso-2471.mjs'], { cwd: import.meta.dirname, encoding: 'utf8', timeout: 400000, env: { ...process.env, CPM_OUT: OUT, CPM_GLB: '0', CPM_PNG: '1', CPM_DA: '12.6', CPM_PASSO: '0.6', CPM_TOD: 'day', CPM_TIPO: 'big', CPM_COREO: 'pali', CPM_CASA: '1', CPM_NO: R ? '__CPM_NO_G2472,__CPM_NO_G2536' : '' } });
 console.log((r.stdout || '').trim().slice(-600)); if (/errore|THREE|shader/i.test(r.stdout || '')) guai.push('errori di pagina o di shader');
 const F = fs.readdirSync(OUT).filter(f => /\.png$/.test(f) && +f.split('-')[1].slice(0, -4) < 14.3).sort(), V = [];
 if (F.length < 2) guai.push('non giudicato: ' + F.length + ' foto'); else { const b = await launchBrowser(), p = await b.newPage();
