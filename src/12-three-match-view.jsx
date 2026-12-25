@@ -13598,7 +13598,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                    OPPOSTA (gi1, gi3, gi53) col pallone che passava a 1,2-1,8 u da loro, cioe' ben visibile di lato. Spiazzato resta solo chi si vede
                    passare il pallone addosso (meno di 1 u). Gli altri caricano verso il lato giusto e staccano quando il pallone li ha gia'
                    superati (_tar27, letto dal driver del tuffo): il corpo non tocca mai la traiettoria. */
-                if((_md7(_ge7)<_C7||Math.abs(_ge7-_gz7)<0.6)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2027)&&oppMesh._glbDriven&&_md7(_gz7)>=0.45&&Math.abs(((_ze7!=null)?_ze7:_zq252)-_gz7)>=1){/* anche se gli attraversa davanti (0,45 u o piu') e finisce dall'altra parte */_es7="tardi";const _s27=(((_ze7!=null)?_ze7:_zq252)>=_gz7)?1:-1;_ge7=_gz7+_s27*1.1;oppMesh._tar27={k:sr.current._actSitKey403,x0:_sx7,g:0,t:null};}
+                if((_md7(_ge7)<_C7||Math.abs(_ge7-_gz7)<0.6)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2027)&&oppMesh._glbDriven&&_md7(_gz7)>=0.45&&Math.abs(((_ze7!=null)?_ze7:_zq252)-_gz7)>=1){/* anche se gli attraversa davanti (0,45 u o piu') e finisce dall'altra parte */_es7="tardi";const _s27=(((_ze7!=null)?_ze7:_zq252)>=_gz7)?1:-1;_ge7=_gz7+_s27*1.1;oppMesh._tar27={k:sr.current._actSitKey403,x0:_sx7,g:0,t:null,an:(typeof window!=='undefined'&&window.__CPM_NO_G2785)?0:0.6*clamp((Math.abs(((_ze7!=null)?_ze7:_zq252)-_gz7)-1.6)/0.9,0,1)};/* [giro 2785] se il pallone passa largo stacca in tempo */}
                 else if(_md7(_ge7)<_C7||Math.abs(_ge7-_gz7)<0.6){_es7="spiazzato";const _s7=(((_ze7!=null)?_ze7:_zq252)>=_gz7)?-1:1;_ge7=_gz7+_s7*0.6;
                   for(let _k=0;_k<20&&_md7(_ge7)<_C7+0.3;_k++)_ge7+=_s7*0.2;_ge7=clamp(_ge7,_gz7-4.5,_gz7+4.5);
                   /* [giro 2027] tiro quasi parallelo alla porta (gi11, eroe a z -14, portiere a -4): per togliersi di mezzo il portiere volava 4,5 u
@@ -16689,10 +16689,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _gx=_h36.position.x,_gz=_h36.position.z,_bx=ball.position.x,_bz=ball.position.z,_den=_bx-ballArcTgtX;
             const _zq=z=>(_bx>_gx+0.3&&_den>0.5)?_bz+(z-_bz)*(_bx-_gx)/_den:_bz;/* dove il pallone passa il suo piano */
             if(Math.abs(_zq(ballArcTgtZ)-_gz)<1.5){let _m=ballArcTgtZ;for(const z of [-2.9,2.9])if(Math.abs(_zq(z)-_gz)>Math.abs(_zq(_m)-_gz)+0.05)_m=z;ballArcTgtZ=_m;}
+            /* [giro 2785 PO-3012, Antonio 23/12 23:31 «le parate dei portieri» irreali. Rosso __CPM_NO_G2785, guardiano anticipo-tuffo-2785] SUL GOL SUBITO
+               IL PORTIERE STACCA IN TEMPO E IL PALLONE GLI PASSA OLTRE LE MANI. MISURATO (gi33, gi45, passo fisso): il pallone gli passava a 2 u, a portata
+               di braccia, quindi per non toccarlo il tuffo partiva a pallone gia' passato: in volo 0,5 s dopo, col pallone in rete da un pezzo. Ora il tiro
+               va all'angolo (2,95 u dal centro) e lui stacca fino a 0,6 s prima, tanto quanto lo spazio permette (_ant2785). */
+            const _on85=!(typeof window!=='undefined'&&window.__CPM_NO_G2785);
+            if(_on85){let _m=(_zq(ballArcTgtZ)>=_gz?1:-1)*2.95;if(Math.abs(_zq(_m)-_gz)<2.2&&Math.abs(_zq(-_m)-_gz)>Math.abs(_zq(_m)-_gz)+0.05)_m=-_m;if(Math.abs(_zq(_m)-_gz)>Math.abs(_zq(ballArcTgtZ)-_gz))ballArcTgtZ=_m;}
             const _s=_zq(ballArcTgtZ)>=_gz?1:-1;
             oppActType="gk_dive";oppActT=0;oppMesh=_h36;oppDiveDir=_s;_h36._divePz=_gz;_h36._diveYaw=_h36.rotation.y;_h36._diveToZ=_gz+_s*1.1;_h36._diveBallY=0.6;_h36._m1680=null;_h36._u223=null;_h36._blk223=null;_h36._ext465=0;_h36._arr855=null;_h36._fin855=null;_h36._diveDur=Math.max(0.9,(ballArcDur||0)-ballArcT+0.6);
-            _h36._tar27={k:sr.current._actSitKey403,x0:_bx,g:0,t:null,v:-1};
-            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G2036=window.__CPM_G2036||[]).push({gz:+_gz.toFixed(2),zq:+_zq(ballArcTgtZ).toFixed(2),bx:+_bx.toFixed(1)});}catch(_e){}}
+            _h36._tar27={k:sr.current._actSitKey403,x0:_bx,g:0,t:null,v:-1,an:_on85?0.6*clamp((Math.abs(_zq(ballArcTgtZ)-_gz)-1.6)/0.9,0,1):0};
+            if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G2036=window.__CPM_G2036||[]).push({gz:+_gz.toFixed(2),zq:+_zq(ballArcTgtZ).toFixed(2),bx:+_bx.toFixed(1),bz:+_bz.toFixed(1),tx:+ballArcTgtX.toFixed(1),tz:+ballArcTgtZ.toFixed(2),an:+_h36._tar27.an.toFixed(2),T:+(+ballArcT).toFixed(2),D:+(+ballArcDur).toFixed(2)});}catch(_e){}}
           }}
         {const _c7=sr.current._pc702;sr.current._pb702=_c7;sr.current._pc702={x:ball.position.x,z:ball.position.z};}/* [giro 702] pallone del fotogramma prima, per la guardia del gol (driver del tuffo) */
         /* [7.999.162 PO-229 misura] TESTIMONE DEL PORTIERE SUI TIRI, fotogramma per fotogramma e in TEMPO DI SCENA (ck = somma dei dt
@@ -16881,7 +16887,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  reale e il corpo si sposta di lato dallo stacco in poi (0,3-0,75 s dopo il passaggio). */
               const _T27=oppMesh._tar27;if(_T27){if(oppActT<=aDt*1.5&&_T27.k!==sr.current._actSitKey403)oppMesh._tar27=null;else{
                 const _v27=_T27.v||1,_p27=clamp(_v27*(ball.position.x-_T27.x0)/Math.max(0.5,_v27*(oppMesh.position.x-_T27.x0)-0.1),0,1);_T27.g=Math.max(_T27.g,_p27*0.99);_T27.f=(!ballArcActive&&ballArcT>=0)?(_T27.f||0)+aDt:0;
-                if(_T27.t==null&&(_p27>=1||_T27.f>0.35))_T27.t=0;else if(_T27.t!=null)_T27.t+=aDt;
+                /* [giro 2785] tempo che manca al passaggio: il pallone accelera lungo l'arco, quindi l'avanzamento si legge come k*u+(1-k)*u*u e si risolve sul piano del portiere */
+                let _man85=9;if(_T27.an>0&&ballArcActive&&ballArcDur>0){const _u5=clamp(ballArcT/ballArcDur,0,1),_L5=ballArcTgtX-_T27.x0,_uq=_u5-_u5*_u5;
+                  if(_u5>0.08&&_uq>0.01&&Math.abs(_L5)>0.5){const _k5=clamp(((ball.position.x-_T27.x0)/_L5-_u5*_u5)/_uq,0.05,1.9),_q5=clamp((oppMesh.position.x-_T27.x0)/_L5,0,1),_c5=1-_k5;
+                    const _s5=Math.abs(_c5)<0.01?_q5:(-_k5+Math.sqrt(Math.max(0,_k5*_k5+4*_c5*_q5)))/(2*_c5);_man85=Math.max(0,(_s5-_u5)*ballArcDur);}}
+                if(_T27.t==null&&(_p27>=1||_T27.f>0.35||(_T27.an>0&&ballArcActive&&_man85<=_T27.an))){_T27.t=0;_T27.m5=_T27.an>0&&_man85<9&&_p27<1?_man85:null;}else if(_T27.t!=null)_T27.t+=aDt;
                 oppMesh._ext465=_T27.t!=null?1:_T27.g;_e=_T27.t==null?0:clamp((_T27.t-0.3)/0.45,0,1);_ext=_e*(2-_e);}}}/* smoothstep: l'estensione ACCOMPAGNA il volo della palla (prima era completa al 42% del tuffo, cioè molto prima dell'arrivo: il portiere restava disteso a terra ad aspettare, e il contatto non si vedeva) */
             /* [7.215.0 revisione PO «il portiere non effettua bene la parata, gesti innaturali»] IL TUFFO HA
                UN'ALTEZZA. Era un salto fisso (1.15) qualunque fosse la conclusione: sul tiro raso il portiere
@@ -22955,7 +22965,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                      maggiorata (al massimo 4 volte) e poi riparte in tempo reale come prima; la vita del gesto si allunga di quei 0,25 s. */
                   const _gap01=_landT855-(_a._gAct.time||0),_cu01=!(typeof window!=='undefined'&&window.__CPM_NO_G2001)&&_gap01>0.08;oppMesh._cu2001=_cu01?_landT855:null;
                   oppMesh._diveDur=Math.max(oppMesh._diveDur||0,(+oppActT)+(_ld9-_landT855)-0.10+(_cu01?0.25:0)+(oppMesh._b28?0.6:0));_a._gAct.paused=false;
-                  if(_cu01)_a._gAct.setEffectiveTimeScale(Math.min(4,_gap01/0.25));else{_a._gAct.setEffectiveTimeScale(1);_a._gAct.time=Math.max(_a._gAct.time||0,_landT855);}}
+                  const _m5=oppMesh._tar27&&oppMesh._tar27.m5;
+                  if(_m5>0.05){oppMesh._cu2001=1;_a._gAct.setEffectiveTimeScale(clamp((1-(_a._gAct.time||0))/_m5,1,2));}/* [giro 2785] lo stacco in tempo: il corpo e' in volo (1 s di clip) quando il pallone gli passa accanto */
+                  else if(_cu01)_a._gAct.setEffectiveTimeScale(Math.min(4,_gap01/0.25));else{_a._gAct.setEffectiveTimeScale(1);_a._gAct.time=Math.max(_a._gAct.time||0,_landT855);}}
                 else if(oppMesh._cu2001!=null&&(_a._gAct.time||0)>=oppMesh._cu2001){oppMesh._cu2001=null;_a._gAct.setEffectiveTimeScale(1);}
                 /* [giro 2661 PO-2888. Rosso __CPM_NO_G2661, guardiano pallone-libero-2660] RESPINTO IN TUFFO COL PALLONE ANCORA VIVO: SI RIALZA IN FRETTA.
                    MISURATO (gi3, rigore gi58): il pallone si fermava a 4-5,5 u e lui restava disteso e si rialzava con calma, in piedi 2,1 s dopo il
