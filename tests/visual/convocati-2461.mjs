@@ -27,6 +27,8 @@ const CASI = [
   /* [giro 2462 · PO-2689] la vigilia di semifinale e finale */
   { k: 'D', nome: 'vigilia della semifinale', porta: 'lobby', patch: KO('semi', ['Mondiale|2']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'semi', vig: true, rossoG: '__CPM_NO_G2462' },
   { k: 'E', nome: 'vigilia della finale', porta: 'lobby', patch: KO('final', ['Mondiale|2', 'Mondiale|2|semi']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'finale', vig: true },
+  /* [giro 2463 · PO-2690] la prima del girone e' stata simulata: la scena arriva alla prima gara giocata, col «La prossima» */
+  { k: 'M', nome: 'Mondiale · prima del girone simulata', porta: 'lobby', patch: { ...EM, euroMondiale: { ...EM.euroMondiale, groupMatchIdx: 1, groupPts: 3, groupMatches: [{ opp: 'Belgio', won: true, homeScore: 1, awayScore: 0 }] } }, beats: ['annuncio', 'lista', 'maglia', 'girone'], rossoG: '__CPM_NO_G2463' },
   { k: 'F', nome: 'finale gia\' vista', porta: 'lobby', patch: KO('final', ['Mondiale|2', 'Mondiale|2|final']), nessuna: true },
 ];
 const SOLO = process.env.CPM_SOLO ? process.env.CPM_SOLO.split(',') : null; if (SOLO) CASI.splice(0, CASI.length, ...CASI.filter(c => SOLO.includes(c.k)));

@@ -459,3 +459,15 @@ terra; poi si rialza. Palla persa, fallo e cronaca non cambiano. Testimone `__CP
 
 Guardiano `npm run muro-capriola-2429`: verde mx-soccer-tackle-2 e mai mx-soccer-tackle; rosso torna mx-soccer-tackle. Gate PASS 00001505,
 muro-1596 e scivolata-1996 verdi.
+
+## Giro 2430 / PO-2657 — l'intercetto parte al passaggio, non all'armo
+
+Uno-due intercettato al banco (misura-1887, esito fallito): gi27 «Triangolazione perfetta» azione 1 «Dai e vai» e gi121 «Triangolo veloce»
+azione 1 «Dai e vai subito». Il difensore dell'intercetto (canale opp_tackle, src/12) scivolava nel fotogramma in cui l'arco si arma, a 8-11 u
+dal pallone ancora fermo ai piedi dell'eroe (~1,8 s prima del passaggio), e restava a terra ad aspettarlo. Ora la scivolata va nella coda
+del giro 343 (`_dif343`) e parte al contatto; il volo era gia' dosato perche' lui ci arrivi (7.999.10). Il «murato» addosso al passatore
+resta all'armo. Rosso `__CPM_NO_G2430`.
+
+Guardiano `npm run intercetto-2430`: anticipo della scivolata sul pallone verde 2 campioni su entrambe, rosso 21. Gate PASS 00001505,
+intercetto-credibile verde (mediana 6,7 m/s, 3% sopra 10). filtrante-intercetto rosso anche sulla base senza la correzione (pallone che
+arretra 7,4 u), il braccio rosso di intercetto-credibile e' cieco (0 intercetti misurati): difetti dei guardiani, non di questo giro.
