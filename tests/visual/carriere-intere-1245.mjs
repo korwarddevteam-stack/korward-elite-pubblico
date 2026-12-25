@@ -217,7 +217,7 @@ async function giocaCarriera(nome, prof) {
       if (v && v.sx > 2) dif('scroll-orizzontale', `${where} (${scr}): la pagina esce di ${v.sx}px a destra`);
     }
     /* eventi della carriera: ogni tanto un infortunio e un'offerta di trasferimento, come capita a un giocatore */
-    if (C.passi % 47 === 0 && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
+    if (C.passi % 47 === 0 && !process.env.CPM_SENZA_INFORTUNI && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
     if (C.passi % 61 === 0 && !prof.u18 && stagFatte >= 1) {
       const o = await page.evaluate(() => { try { return window.__CPM_CAREER.forceOffer(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
       if (typeof o === 'string' && o.startsWith('error:')) dif('offerta', `${where}: forceOffer ${o.slice(0, 100)}`);
