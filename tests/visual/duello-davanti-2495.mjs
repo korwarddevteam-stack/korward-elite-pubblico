@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const braccio = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'dd2495-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: '150', CPM_NOME: '150', CPM_HL: '4', CPM_ESITO: 'fail', CPM_POLITICA: 'last', CPM_OGNI: '900', CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_G2495', CPM_FLAGS: '__CPM_NO_G2745' /* il giro 2745 da' un altro finale (eroe e avversario insieme): qui si prova quello sull'eroe, che resta quando l'avversario e' lontano */ + (rosso ? ',__CPM_NO_G2495' : '') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: '150', CPM_NOME: '150', CPM_HL: '4', CPM_ESITO: 'fail', CPM_POLITICA: 'last', CPM_OGNI: '900', CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_G2495', CPM_FLAGS: '__CPM_NO_G2761' /* il giro 2761 da' un altro finale (eroe e avversario insieme): qui si prova quello sull'eroe, che resta quando l'avversario e' lontano */ + (rosso ? ',__CPM_NO_G2495' : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const k = A.length ? A[A.length - 1][0] : null, F = A.filter(q => q[0] === k && q[2] >= 0); ok({ scena: k, n: F.length, coperto: F.filter(q => q[2] > 0).length }); }); });
 const V0 = braccio(0); let R = await braccio(1), corse = 1; const V = await V0;

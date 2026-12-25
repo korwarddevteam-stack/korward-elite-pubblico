@@ -9,7 +9,7 @@ const SCENE = (process.env.CPM_SCENE || '31,137,129,135').split(',');
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'dp1975-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE.join(','), CPM_AZ: 0, CPM_W: 384, CPM_H: 758,
-    CPM_ESITO: 'fail', CPM_OGNI: 0, CPM_SEC: 6, CPM_FLAGS: '__CPM_NO_G2745' /* il giro 2745 da' un altro finale (eroe e avversario insieme): qui si prova quello sull'eroe, che resta quando l'avversario e' lontano */ + (rosso ? ',__CPM_NO_G1975' : '') } });
+    CPM_ESITO: 'fail', CPM_OGNI: 0, CPM_SEC: 6, CPM_FLAGS: '__CPM_NO_G2761' /* il giro 2761 da' un altro finale (eroe e avversario insieme): qui si prova quello sull'eroe, che resta quando l'avversario e' lontano */ + (rosso ? ',__CPM_NO_G1975' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
