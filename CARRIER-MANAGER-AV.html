@@ -37341,7 +37341,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!(typeof window!=='undefined'&&window.__CPM_NO_G1495)&&P.hlSuccess!==true&&_q95&&_q95.k===P.hlSitKey&&_q95.win&&_q95.win!==hero&&!_q95.ok){
               const _wx=_q95.win.position.x,_wz=_q95.win.position.z,_dx=_wx-hero.position.x,_dz=_wz-hero.position.z,_dl=Math.hypot(_dx,_dz)||1;
               let _px=_wx-_dx/_dl*2.5,_pz=_wz-_dz/_dl*2.5;const _ax=_px-_hold31.x,_az=_pz-_hold31.z,_al=Math.hypot(_ax,_az);if(_al>7){_px=_hold31.x+_ax/_al*7;_pz=_hold31.z+_az/_al*7;}
-              _hx95=_px;_hz95=_pz;_ch95=1;}
+              _hx95=_px;_hz95=_pz;_ch95=1;
+              /* [giro 2638 PO-2865, rosso __CPM_NO_G2638, guardiano rincorsa-2638] FINITA LA RINCORSA CI SI FERMA, NON SI TORNA INDIETRO. Misurato (partite vere semi 146, 149, 160, 171 hl 1): in corsa superava di slancio
+                 il limite dei 7 u, allora si girava di spalle e tornava al limite camminando: mezzo giro su se stesso per meno di un metro, e il finale lo riprendeva di schiena. Passato il punto, ci si ferma dove si e'. */
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G2638)){const _r38=sr.current._r2638&&sr.current._r2638.k===P.hlSitKey?sr.current._r2638:(sr.current._r2638={k:P.hlSitKey,x:hero.position.x,z:hero.position.z,f:0});
+                const _hx=hero.position.x,_hz=hero.position.z,_mx=_hx-_r38.x,_mz=_hz-_r38.z,_mv=Math.hypot(_mx,_mz)/Math.max(aDt,1e-3);
+                if(!_r38.f&&Math.hypot(_hx-_hold31.x,_hz-_hold31.z)>2&&((_px-_hx)*_dx+(_pz-_hz)*_dz<=0))_r38.f=1;
+                _r38.x=_hx;_r38.z=_hz;if(_r38.f===1){if(_mv<0.6&&_r38.v)_r38.f=2;_r38.v=1;_r38.px=_hx;_r38.pz=_hz;}if(_r38.f){_hx95=_r38.px;_hz95=_r38.pz;}}}
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1495)){try{const _W95=(window.__CPM_G1495=window.__CPM_G1495||{});const _e=(_W95[String(P.hlSitKey)]=_W95[String(P.hlSitKey)]||{corsa:0,dW0:null,dW:null,vince:null});
               _e.corsa=Math.max(_e.corsa,+Math.hypot(hero.position.x-_hold31.x,hero.position.z-_hold31.z).toFixed(2));_e.vince=_q95&&_q95.k===P.hlSitKey&&_q95.win?(_q95.win===hero?'eroe':'altro'):null;
               if(_q95&&_q95.k===P.hlSitKey&&_q95.win&&_q95.win!==hero){const _d=+Math.hypot(hero.position.x-_q95.win.position.x,hero.position.z-_q95.win.position.z).toFixed(2);if(_e.dW0==null)_e.dW0=_d;_e.dW=_d;}}catch(_e1495){}}}
