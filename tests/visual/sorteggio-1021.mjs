@@ -60,7 +60,7 @@ function giudica(o) {
   const q = (G.quadro || []).filter(x => x[0] >= 2); v.GIRONE_QUADRO = q.length >= 5 && q.filter(x => x[1] >= -1.0 && x[2] <= 1.0 && x[3] >= -1 && x[4] <= 1).length / q.length >= 0.95;
   v.GIRONE_NOMI = (G.nomi || []).length === 3 && (G.nomi || []).every(n => (G.testo || '').includes(n));
   v.GIRONE_SALTA = g.campioni > 5 && g.saltaVis === g.campioni;
-  v.GIRONE_DURATA = !!(G.fine && G.fine.come === 'fine' && G.fine.t >= 9 && G.fine.t <= 11);
+  v.GIRONE_DURATA = !!(G.fine && G.fine.come === 'fine' && G.fine.t >= 7.4/* [giro 2051] 8,1 s, erano 9,8 */ && G.fine.t <= 11);
   v.COPPIA = !!(c.aperta && C.stemmi === 2 && (C.rivelate || []).length === 1 && (C.testo || '').includes((C.nomi || [])[0] || '§') && (C.testo || '').includes(' contro ') && C.fine && C.fine.come === 'fine' && C.fine.t >= 6.5 && C.fine.t <= 8.5);
   v.SALTO = o.salto === 'salta';
   v.ERRORI = (o.errori || []).length === 0;

@@ -31,8 +31,8 @@ const gioca = async rosso => {
     window.__FILM = { on() { V = now(); film = true; }, off() { off = V - rNow(); film = false; window.__SALTA = false; },
       async passo(ms, salta) { window.__SALTA = !!salta; V += ms; for (const a of document.getAnimations()) { try { if (!a.__f) { a.__f = 1; a.pause(); } a.currentTime = (+a.currentTime || 0) + ms; } catch (e) {} } timer(); raf(); await new Promise(r => rST(r, 0)); } }; };
   await page.addInitScript(OROLOGIO);
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'night'; if (r) window.__CPM_NO_G1979 = 1;
-    localStorage.setItem('cpm-match-speed', '1'); if (!sessionStorage.getItem('__p')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p', '1'); } }, [save, rosso]);
+  await page.addInitScript(([s, r, fl]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'night'; window.__CPM_CONTA2178 = 1; /* [giro 2178] primi piani accesi in ogni highlight: qui si giudica il loro ritmo */ if (r) window.__CPM_NO_G1979 = 1; for (const f of fl) { const [k, v] = f.split('='); window[k] = v === '' ? undefined : +(v == null ? 1 : v); }
+    localStorage.setItem('cpm-match-speed', '1'); if (!sessionStorage.getItem('__p')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p', '1'); } }, [save, rosso, (E.CPM_FLAGS || '').split(',').filter(Boolean)]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   const att = async (f, ms = 90000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await page.evaluate(f)) return true; } catch (e) {} await sleep(100); } return false; };
   await att(() => !!document.getElementById('root').children.length); await sleep(1200);
@@ -48,7 +48,7 @@ const gioca = async rosso => {
   const t0 = Date.now(), R = []; let hl = 0, prev = '';
   while (Date.now() - t0 < 540000) { const inH = prev.startsWith('hl_');
     const q = await page.evaluate(async d => { window.__Q = null; await window.__FILM.passo(d, true); const g = window.__CPM_G96 ? window.__CPM_G96() : null, el = document.querySelector('[data-cut758]');
-      return { ph: window.__CPM_PHASE(), c: window.__Q, n: el && el.getAnimations().length ? +getComputedStyle(el).opacity : 0, hf: g && g.hf, hh: g && g.hh, ws: g && g.ws }; }, inH ? 33 : 50).catch(() => null);
+      return { ph: window.__CPM_PHASE(), es: !![...document.querySelectorAll('button')].find(b => /^continua$/i.test(b.textContent.trim())), c: window.__Q, n: el && el.getAnimations().length ? +getComputedStyle(el).opacity : 0, hf: g && g.hf, hh: g && g.hh, ws: g && g.ws }; }, inH ? 33 : 50).catch(() => null);
     if (!q) break; if (q.ph.startsWith('hl_') && !inH) hl++; prev = q.ph; q.hl = hl; R.push(q); if (q.ph === 'ended') break; }
   await b.close(); srv.close(); if (E.CPM_JSON) fs.writeFileSync(E.CPM_JSON + (rosso ? '-rosso' : '-verde'), JSON.stringify(R));
   let neroMin = 1, uscita = 0, giro = 0, fuori = 0, nIntro = 0, p = null, fila = 0;

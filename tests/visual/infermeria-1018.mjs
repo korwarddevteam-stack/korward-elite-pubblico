@@ -105,7 +105,7 @@ for (const [tipo, come] of prove) {
         if (no || !A) return { durata: Math.round(s.tFine - s.t0), fine: s.fine };
         return { durata: Math.round(s.tFine - A.tApre - ((A.VL && A.VL.ms) || 0)), daT0: Math.round(s.tFine - s.t0), velo: Math.round((A.VL && A.VL.ms) || 0), fine: s.fine }; }, !!process.env.CPM_NO1213);
       console.log(`   chiusura a tempo: ${JSON.stringify(d)}`);
-      E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 7000 || d.durata > 9500) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
+      E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 6000/* [giro 2051] 6,8 s, erano 8 */ || d.durata > 8300) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
     } else {
       /* [giro 1213 · PO-1439] il tempo dal tocco parte dal pointerdown VERO sul tasto (ascoltatore in cattura, orologio della pagina), non
          da prima di page.click: col processore lento (runner) Playwright aspetta che il tasto sia fermo per piu' fotogrammi 3D e quell'attesa

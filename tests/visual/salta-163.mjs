@@ -199,7 +199,7 @@ try {
     const L1 = F1.map(f => f.m + (f.chi ? ' (' + f.chi + ')' : ''));
     ok(F1.length === 1 && !(F1[0].m === 'mercato' && !/^impulso/.test(F1[0].chi)), `saga gia' consegnata (senza card): nessuna fermata «mercato» per la saga (${JSON.stringify(L1)})`);
     await W.page.close();
-    const W2 = await apri({ width: 412, height: 915 }, savePlayer({ week: 6, ...ap, transferSaga: { offer: null, week: 6, season: 1, club: 'FC Prova', tone: null } }));
+    const W2 = await apri({ width: 412, height: 915 }, savePlayer({ week: 6, ...ap, transferSaga: { offer: null, week: 5, season: 1, club: 'FC Prova', tone: null } })); /* [giro 2120] puntata 2 (d=1, tono da scegliere): la prima, l'indiscrezione, non ha niente da aprire e non ferma piu' */
     await W2.page.evaluate(() => { window.__CPM_SALTA153 = []; });
     await clicca(W2.page, '[data-cpm="salta163-tasto"]'); await sleep(500); await clicca(W2.page, '[data-cpm="salta163-vai"]');
     await aspettaFine(W2.page, 60000); await sleep(400);

@@ -20,11 +20,11 @@ const tm=R.toneMapping;R.toneMapping=T.NoToneMapping;K.forEach((_,k)=>{for(const
 R.toneMapping=tm;R.outputEncoding=oe;for(const [o,m] of old)o.material=m;for(const o of vis)o.visible=true;S.background=bg;S.fog=fg;R.setClearColor(cc,ca);}catch(e){G.err=String(e&&e.stack||e).slice(0,300);}R.setRenderTarget(null);P.salta=sal;P.r=R;P.s=S;P.c=CM;`;
 const srv = await startServer(), b = await launchBrowser(), porta = srv.address().port, er = [];
 const uno = async (s, rosso) => {
-  const et = (rosso ? 'rosso ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.c && G.c.length); i++) { const r = await apri(b, porta, s, { dsf: 2, sec: 6.9, eti: '-g80', flag: rosso ? ['__CPM_NO_G1880'] : [], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
+  const et = (rosso ? 'rosso ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.c && G.c.length); i++) { const r = await apri(b, porta, s, { dsf: 2, sec: 6.9, eti: '-g80', flag: rosso ? ['__CPM_NO_G1880', '__CPM_NO_G1904'] : [], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
   const M = {}; for (const [k, br, vi, ga] of G.c || []) { const q = M[k] = M[k] || {}; if (br && ga) q.d = Math.max(q.d || 0, dE(br, ga)); if (vi) { q.v = vi; q.br = br; q.ga = ga || q.ga; } }
   const L = Object.values(M); console.log(et, JSON.stringify(L), G.err || '');
   const lum = q => q.v[0] + q.v[1] + q.v[2], ch = L.filter(q => q.v).sort((x, y) => lum(y) - lum(x))[0]; if (!ch) { er.push(et + ' non giudicata'); return; }
-  const w = +(ch.v[2] / ch.v[0]).toFixed(2); if (rosso ? w <= 0.76 : w > 0.76) er.push(`${et} B pelle chiara blu/rosso ${w}`);
+  const w = +(ch.v[2] / ch.v[0]).toFixed(2); /* [giro 2048] il rosso B si pretende solo in ospedale: a scuola, da quando la pelle dei bimbi ha la sua resa (1904/2047), il viso resta caldo anche a giro 1880 spento e il difetto si vede solo sulle gambe (rosso A) */if (rosso ? (s === 'ospedale' && w <= 0.76) : w > 0.76) er.push(`${et} B pelle chiara blu/rosso ${w}`);
   if (s === 'scuola') { const D = L.filter(q => q.d != null).map(q => q.d); if (D.length < 4) er.push(et + ' A bambini misurati ' + D.length); else if (rosso ? D.filter(x => x > 16).length < 2 : Math.max(...D) > 12) er.push(`${et} A gamba/braccio ${D}`); }
 };
 await Promise.all([(async () => { await uno('scuola', false); await uno('ospedale', true); })(), (async () => { await uno('scuola', true); await uno('ospedale', false); })()]);
