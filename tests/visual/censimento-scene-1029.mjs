@@ -52,6 +52,10 @@ const SCENE = {
   sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
+  mare0: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, } }],
+  mare1: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'coppia', name: 'Giulia', since: { s: 4, w: 3 } } } }],
+  mare2: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  mare3: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 1, w: 1 } } } }],
 };
 const scelte = process.argv[2] ? process.argv[2].split(',') : Object.keys(SCENE);
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
