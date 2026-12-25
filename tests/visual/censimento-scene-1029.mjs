@@ -30,6 +30,10 @@ const SCENE = {
   fisio: ['InfermeriaStage1018', { tipo: 'fisio', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }],
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 }],
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }],
+  primavera0: ['PresentationStage3D', { club: { id: 'lariano', n: 'FC Lariano Primavera', a: 'LAR', c: '#1d4ed8', c2: '#ffffff', p: 42, lg: 'Primavera A', isU18: true, nat: '🇮🇹' }, youth: true, beat: 0, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  primavera1: ['PresentationStage3D', { club: { id: 'lariano', n: 'FC Lariano Primavera', a: 'LAR', c: '#1d4ed8', c2: '#ffffff', p: 42, lg: 'Primavera A', isU18: true, nat: '🇮🇹' }, youth: true, beat: 1, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  primavera2: ['PresentationStage3D', { club: { id: 'lariano', n: 'FC Lariano Primavera', a: 'LAR', c: '#1d4ed8', c2: '#ffffff', p: 42, lg: 'Primavera A', isU18: true, nat: '🇮🇹' }, youth: true, beat: 2, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
+  primavera5: ['PresentationStage3D', { club: { id: 'lariano', n: 'FC Lariano Primavera', a: 'LAR', c: '#1d4ed8', c2: '#ffffff', p: 42, lg: 'Primavera A', isU18: true, nat: '🇮🇹' }, youth: true, beat: 5, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
   presentazione0: ['PresentationStage3D', { club: CLUB, beat: 0, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
   presentazione1: ['PresentationStage3D', { club: CLUB, beat: 1, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
   presentazione5: ['PresentationStage3D', { club: CLUB, beat: 5, total: 6, seed: 7, avatarId: 3, heroNum: 9 }],
@@ -56,7 +60,7 @@ for (const nome of scelte) {
       const C = window[comp] || (typeof eval(comp) === 'function' ? eval(comp) : null); if (!C) return 'manca ' + comp;
       const W = window.__R1029 = { r: [], n: 0, sc: null };
       const Orig = THREE.WebGLRenderer;
-      const Nuovo = function (o) { const rr = new Orig(o); W.r.push(rr); const Or = rr.render.bind(rr); rr.render = function (s, c) { W.n++; if (s && s.isScene) { W.sc = s; W.ul = rr; } return Or(s, c); }; return rr; };
+      const Nuovo = function (o) { const rr = new Orig(o); W.r.push(rr); const Or = rr.render.bind(rr); rr.render = function (s, c) { if (s && s.isScene && s.userData.sagome1895) return Or(s, c); /* [giro 1895] la tela delle sagome non e' un fotogramma */ W.n++; if (s && s.isScene) { W.sc = s; W.ul = rr; } return Or(s, c); }; return rr; };
       Nuovo.prototype = Orig.prototype; try { THREE.WebGLRenderer = Nuovo; } catch (e) { return 'THREE bloccato'; } if (THREE.WebGLRenderer !== Nuovo) return 'THREE non scrivibile';
       document.getElementById('root').style.display = 'none';
       const el = document.createElement('div'); el.id = 'banco1029'; el.style.cssText = 'position:fixed;inset:0;background:#000;overflow:hidden' + (alto ? ';bottom:auto;height:' + alto + 'px' : '');/* CPM_ALTO: altezza del riquadro vero della scena (es. bordocampo 46%) */

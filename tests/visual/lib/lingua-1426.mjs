@@ -20,8 +20,9 @@ export const REGOLE1426 = [
   ['il davanti a «al» o «8°»', /\b(al|il|del|dal|nel) (8|11)°/],
   ['articolo doppio', /\b(il|lo|del|al|dal|nel|sul|col) (la|il|lo|l'|i|gli|le) /],
   ['la davanti a vocale', /\b(la|della|alla|dalla|nella|sulla|con la|contro la) (Italia|Inghilterra|Argentina|Olanda|Irlanda|Austria|Ucraina|Islanda|Albania|Algeria|Ungheria|Australia|Estonia)\b/],/* [giro 1783] «La prima maglia della Italia» */
-  ['nazione senza articolo', new RegExp('\\b(contro|da|sconfitti da|eliminati da|battuti da) (' + NAZ + ')\\b')],
+  ['nazione senza articolo', new RegExp('\\b(contro|da|con|amichevole con|sconfitti da|eliminati da|battuti da) (' + NAZ + ')\\b')],
   ['singolare + verbo plurale', /\b(il|la|lo) [a-zà-ù]+ (restano|rimangono|vanno|tornano)\b/],
+  ['a davanti a A', /(^|[\s«"'(])a A[a-zà-ù]/],/* [giro 2005] «va a Aurora» → «va ad Aurora» (la preposizione a davanti a parola che comincia per a) */
   ['parola ripetuta', /\b(?!(?:ancora|molto|sempre|piano|forza|bravo|dai|via|alè|olè|goal|gol)\b)([a-zà-ù]{4,}) \1\b/i],
 ];
 export function errori1426(t) { const o = []; const s = String(t); for (const [k, re] of REGOLE1426) { const m = s.match(re); if (m) o.push([k, m[0]]); } return o; }

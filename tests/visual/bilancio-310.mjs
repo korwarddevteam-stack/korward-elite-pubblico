@@ -32,7 +32,7 @@ const flag = (k, on) => page.evaluate(([k, on]) => { window[k] = on ? 1 : undefi
 /* A — stampo: 12 arrivi a stagione in corso (settimana 20) */
 if (SOLO.includes('A')) for (const rosso of [false, true]) { await flag('__CPM_NO_G310A', rosso);
   const m = await page.evaluate(() => { legaDopoTrasferimento212._m310 = new Map(); const clubs = CLUBS.filter(c => !c.isU18); const sc = {}; let st = [], rov = 0, vit = 0, ugu = 0, inc = 0, n = 0;
-    for (let k = 0; k < 12; k++) { const c = clubs[(k * 11) % clubs.length], s = 1 + (k % 6); const pp = { season: s, week: 20, clubPrestigeShifts: {} };
+    for (let k = 0; k < 12; k++) { const c = clubs[(k * 11) % clubs.length], s = 1 + (k % 6); const da = clubs.find(x => x.lg === c.lg && x.id !== c.id); const pp = { season: s, week: 20, clubPrestigeShifts: {}, club: da };/* [giro 1980 · PO-2207] trasferimento NELLA STESSA LEGA: con un club di partenza assente la lega «cambiava» e le giornate passate le dava il mondo (giri 633/927), lo stesso nei due bracci, cosi' il rosso non poteva cadere */
       const L = legaDopoTrasferimento212(pp, c, {}), L2 = legaDopoTrasferimento212(pp, c, {}); if (JSON.stringify([L.newCalendar, L.newStandings]) === JSON.stringify([L2.newCalendar, L2.newStandings])) ugu++;
       const pas = L.newCalendar.filter(e => !e.type && e.played).sort((a, b) => a.matchday - b.matchday); if (!pas.length) continue; n++;
       let best = 1, cur = 1; pas.forEach((e, i) => { const r = e.result; sc[r.homeScore + '-' + r.awayScore] = 1; if (r.won) { vit++; if (r.homeScore < r.awayScore) rov++; }

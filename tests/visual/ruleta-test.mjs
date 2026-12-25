@@ -31,7 +31,7 @@ ok(iR >= 0 && (iK0 < 0 || iR < iK0), `#92/0 «Roulette di classe»: la ruleta pr
 ok(!!(o0.var && o0.var.ruleta && o0.var.ruleta['mx-ruleta']), '#92/0: la clip montata e\' mx-ruleta');
 ok(o0.ruleta && o0.ruleta.ctMax >= 1.0, `#92/0: la ruleta suona quasi intera (tempo di clip ${o0.ruleta && o0.ruleta.ctMax} s su 1,27)`);
 ok(o0.ruleta && o0.ruleta.n > 0 && o0.ruleta.dMax <= 1.6, `#92/0: pallone al piede durante la ruleta (distanza massima ${o0.ruleta && o0.ruleta.dMax} u)`);
-const iK1 = (o1.ordine || []).indexOf('kick'), iF = (o1.ordine || []).indexOf('feint');
+const iK1 = (o1.ordine || []).indexOf('kick'), iF = (o1.ordine || []).findIndex(g => g === 'feint' || g === 'sombrero'); /* [giro 1723] dal giro 586 (PO-759) l'azione #92/1 e' «Sombrero sul difensore e tiro»: la finta prima del tiro e' il sombrero */
 ok(iF >= 0 && (iK1 < 0 || iF < iK1), `#92/1 «Finta e scatto»: la finta prima del tiro (${(o1.ordine || []).join(' → ')})`);
 if (err.length) { console.log('\nRULETA: FALLITO (' + err.length + ')' + (ROSSO ? ' — atteso col rosso' : '')); process.exit(1); }
 console.log('\nRULETA: PASS'); process.exit(0);

@@ -96,7 +96,7 @@ for (const [tipo, come] of prove) {
       E.fine = s1; const D = [s0 && s0.dentro, s1 && s1.dentro];
       for (const d of D) { if (!d || !d.eroe || !d.medico) { E.guasti.push('D: compenetrazione non misurata'); break; } if (d.eroe.n || d.medico.n) { E.guasti.push('D: corpi dentro gli oggetti ' + JSON.stringify({ eroe: d.eroe.per, medico: d.medico.per })); break; } }
       const S = s1 && s1.strada; if (!S || !S.eroe || !S.medico || S.eroe.n < 4 || S.medico.n < 4) E.guasti.push('E: strada non misurata ' + JSON.stringify(S));
-      else for (const k of ['eroe', 'medico']) for (const q of ['mani', 'piedi']) if (S[k][q] > STRADA) E.guasti.push(`E: ${k} si muove (${q} ${S[k][q]} m)`);
+      else for (const k of ['eroe', 'medico']) for (const q of ['mani', 'piedi']) if (S[k][q] > (q === 'mani' ? 0.03 : STRADA)/* [giro 2224] chi sta fermo respira (Antonio 25/12: fluidita' dei movimenti): la strada SOMMATA delle mani puo' arrivare a 3 cm in tutta la scena (l'IK le tiene sul posto, fluidita-2224 misura quanto si spostano davvero: 12 mm al massimo), i piedi restano a 5 mm */) E.guasti.push(`E: ${k} si muove (${q} ${S[k][q]} m)`);
       await page.waitForFunction(() => !document.querySelector('[data-cpm=infermeria1018]'), null, { timeout: 20000 }).catch(() => {});
       /* [giro 1213 · PO-1439] la durata si misura come la conta il gioco: dall'apertura del velo (testimone __CPM_INF1213.tApre, lo stesso istante
          del timer) meno il tempo sotto il velo dei volti. Prima partiva da __CPM_INF1018.t0, cioe' da quando la scena 3D e' pronta, piu' tardi:
@@ -105,7 +105,7 @@ for (const [tipo, come] of prove) {
         if (no || !A) return { durata: Math.round(s.tFine - s.t0), fine: s.fine };
         return { durata: Math.round(s.tFine - A.tApre - ((A.VL && A.VL.ms) || 0)), daT0: Math.round(s.tFine - s.t0), velo: Math.round((A.VL && A.VL.ms) || 0), fine: s.fine }; }, !!process.env.CPM_NO1213);
       console.log(`   chiusura a tempo: ${JSON.stringify(d)}`);
-      E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 7000 || d.durata > 9500) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
+      E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 6000/* [giro 2051] 6,8 s, erano 8 */ || d.durata > 8300) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
     } else {
       /* [giro 1213 · PO-1439] il tempo dal tocco parte dal pointerdown VERO sul tasto (ascoltatore in cattura, orologio della pagina), non
          da prima di page.click: col processore lento (runner) Playwright aspetta che il tasto sia fermo per piu' fotogrammi 3D e quell'attesa

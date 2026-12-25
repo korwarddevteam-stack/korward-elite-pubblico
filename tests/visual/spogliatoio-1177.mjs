@@ -25,7 +25,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 }
 async function braccio(rosso, doppio = false) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(() => { window.__CPM_NO_G1752 = 1; });/* il giro 1752 ha il suo guardiano (spogliatoio-1752): qui si giudica solo il 1177 */
+  await page.addInitScript(() => { window.__CPM_NO_G1752 = 1; window.__CPM_NO_G1895 = 1; window.__CPM_NO_G1896 = 1; });/* il giro 1752 ha il suo guardiano (spogliatoio-1752): qui si giudica solo il 1177 */
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1177 = 1; });
   if (doppio) await page.addInitScript(() => { window.__DOPPIO1422 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
@@ -38,10 +38,12 @@ async function braccio(rosso, doppio = false) {
     const el = document.createElement('div'); el.id = 'banco1177'; el.style.cssText = 'position:fixed;left:0;top:0;width:412px;height:915px;background:#000;overflow:hidden';
     document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(Spogliatoio854, { club, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'derby' })); return true;
   }, CLUB);
-  await page.waitForFunction(() => window.__R1177.n > 3 && (window.__T1177 = window.__T1177 || performance.now()) && performance.now() - window.__T1177 > 10000, null, { timeout: 120000 }).catch(() => {});
+  await page.waitForFunction(() => window.__R1177.n > 3, null, { timeout: 120000 }).catch(() => {});
   const f = new URL(rosso ? 'rosso.png' : 'verde.png', OUT).pathname;
-  await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 412, height: 915 } });
-  const png = PNG.sync.read(fs.readFileSync(f));
+  /* [giro 2218] la foto si fa quando il velo d'apertura si e' alzato, non dopo 10 s di orologio: sul banco lento era tutta nera (parete 0) nei due bracci */
+  const scatta = async () => { await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 412, height: 915 } }); return PNG.sync.read(fs.readFileSync(f)); };
+  await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return v && v.rivelate > 0; }, null, { timeout: 60000 }).catch(() => {}); await sleep(1500);
+  const png = await scatta();
   const R = { rosso, mont: m, parete: gradiente(png, 0.38, 0.56), pavimento: gradiente(png, 0.60, 0.85) };
   Object.assign(R, await page.evaluate(async () => { const S = { pronta: true, corpi: 0 }; const fin = [];
     /* [giro 1422 · PO-1649] COSTO DEL DISEGNO: 3 s di assestamento, poi 12 s in cui ogni disegno e' seguito dalla lettura di un pixel (aspetta che la scheda grafica abbia
@@ -58,6 +60,7 @@ try {
   if (V.pe.length || Rr.pe.length) no('errori di pagina: ' + (V.pe[0] || Rr.pe[0]));
   if (!(V.arredi && V.arredi.borse === 11 && V.arredi.scarpini >= 18 && V.arredi.unite >= 60)) no(`A verde: ${JSON.stringify(V.arredi)} (attese 11 sacche, >= 18 scarpini, >= 60 pezzi uniti)`);
   if (Rr.arredi) no(`A rosso: ${JSON.stringify(Rr.arredi)} (atteso assente)`);
+  for (const x of [V, Rr]) if (x.parete < 1) no(`B non giudicato: foto nera nel braccio ${x.rosso ? 'rosso' : 'verde'}`);
   for (const k of ['parete', 'pavimento']) if (!(V[k] >= SOGLIA_B[k] * Rr[k])) no(`B ${k}: verde ${V[k]} < ${SOGLIA_B[k]} x rosso ${Rr[k]}`); else console.log(`B ${k}: verde ${V[k]} rosso ${Rr[k]} (x${(V[k] / Math.max(0.01, Rr[k])).toFixed(1)})`);
   if (!(V.calls <= Rr.calls + 6)) no(`D chiamate di disegno: verde ${V.calls} > rosso ${Rr.calls} + 6`);
   /* coordinatore 21/12 16:44: costo di ogni scena sotto il 15%. Dal giro 1422 si giudica sul costo del disegno (verde <= rosso / 0,85, stesso tetto),

@@ -10,7 +10,7 @@
      5) NOMI     l'insegna 3D porta il nome dello stadio; la didascalia nomina stadio, club e avversario
      6) FRECCE   a pullman fermo le quattro frecce lampeggiano (accese in qualche fotogramma)
      7) SALTA    «Salta» dentro lo schermo, alto >= 44 px, in OGNI campione
-     8) DURATA   la scena finisce da sola fra 8,5 e 10 s di scena
+     8) DURATA   la scena finisce da sola fra 7,4 e 8,9 s di cronologia (giro 2051)
      9) SALTO    seconda apertura, clic vero su «Salta» a 3 s -> fine «salta» entro 1,5 s
     10) ERRORI   nessun errore di pagina
    PARTITA VERA (salvataggio save-190, __CPM_PUL1020_ON + __CPM_PUL1020_FORZA): pre-partita -> Gioca -> il pullman compare, le formazioni
@@ -81,7 +81,7 @@ async function vera(NO) {
     v.fase = await fase();
     if (v.pullman) {
       await page.waitForFunction(() => window.__CPM_G1020 && window.__CPM_G1020.pronta, null, { timeout: 60000 }).catch(() => {});
-      await sleep(2500);
+      await sleep(1000);/* [giro 2051] la scena dura 6,9 s: a 2,5 s, sul banco carico, si chiudeva prima del tocco */
       v.sotto714 = await page.evaluate(() => !!window.__CPM_PRE714V);/* la scena della partita non si e' preparata sotto il pullman */
       await page.click('[data-cpm="salta1020"]', { timeout: 5000 }).catch(() => {});
       await sleep(1500);
@@ -98,14 +98,14 @@ function giudica(o, v) {
   add('PRONTA', G.pronta && !G.errore && G.tifosi >= 150, `pronta ${G.pronta} tifosi ${G.tifosi} ${G.errore || o.motivo || ''}`);
   const B = G.bus || [], xs = B.map(b => b[1]); let mono = true; for (let i = 1; i < xs.length; i++) if (xs[i] > xs[i - 1] + 1e-6) mono = false;
   const dopo = B.filter(b => b[0] >= 5.3);
-  add('ARRIVO', xs.length >= 10 && xs[0] >= 40 && mono && dopo.length >= 3 && dopo.every(b => Math.abs(b[1]) < 0.3), `primo x ${xs[0]} · ultimo ${xs[xs.length - 1]} · mai indietro ${mono} · fermi dopo 5,3 s ${dopo.length}`);
+  add('ARRIVO', xs.length >= 10 && xs[0] >= 30/* [giro 2051] la scena comincia col pullman gia' in vista: 38,8 invece di 62 */ && mono && dopo.length >= 3 && dopo.every(b => Math.abs(b[1]) < 0.3), `primo x ${xs[0]} · ultimo ${xs[xs.length - 1]} · mai indietro ${mono} · fermi dopo 5,3 s ${dopo.length}`);
   const Q = (G.quadro || []).filter(x => x[0] >= 1.5), qin = Q.length ? Q.filter(x => x[1]).length / Q.length : 0, fermi = Q.filter(x => x[0] >= 5.3), hmin = fermi.length ? Math.min(...fermi.map(x => x[2])) : 0;
   add('QUADRO', Q.length >= 10 && qin >= 0.95 && hmin >= 0.10, `nel quadro ${(qin * 100).toFixed(0)}% di ${Q.length} · altezza da fermo min ${hmin}`);
   add('NOMI', G.insegna === PROPS.stadio && G.testo.includes(PROPS.stadio) && G.testo.includes(PROPS.club.n) && G.testo.includes(PROPS.opp.n), `insegna «${G.insegna}» · didascalia «${G.testo}»`);
   { const I = G.insFermo || [], ok = I.length >= 3 && I.every(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1); add('INSEGNA', ok, `fuori ${JSON.stringify(I.filter(q => !(q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1)).slice(0,4))} · insegna nel quadro a pullman fermo in ${I.filter(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1).length}/${I.length} campioni · ultimo ${JSON.stringify(I[I.length - 1])}`); }
   add('FRECCE', G.frecce > 0, `fotogrammi con le frecce accese ${G.frecce}`);
   add('SALTA', o.campioni >= 10 && o.saltaVisibile === o.campioni, `${o.saltaVisibile}/${o.campioni}`);
-  add('DURATA', G.fine && G.fine.come === 'fine' && G.fineS >= 8.5 && G.fineS <= 10, `fine ${JSON.stringify(G.fine)} · secondi di scena ${G.fineS}`);
+  add('DURATA', G.fine && G.fine.come === 'fine' && G.fineS >= 7.4/* [giro 2051] cronologia 1,0 -> 7,9 (era 0 -> 9) */ && G.fineS <= 8.9, `fine ${JSON.stringify(G.fine)} · secondi di scena ${G.fineS}`);
   add('SALTO', o.salto && o.salto.come === 'salta' && o.salto.ms != null && o.salto.ms <= 1500, JSON.stringify(o.salto));
   add('ERRORI', !(o.errori || []).length && !(v && v.errori || []).length, [...(o.errori || []), ...((v && v.errori) || [])].join(' | '));
   if (v) add('VERA', v.pullman && !v.sotto714 && v.chiuso && v.faseDopo === 'formations' && v.fine === 'salta', JSON.stringify({ ...v, errori: undefined }));

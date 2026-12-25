@@ -251,6 +251,35 @@ braccio rosso spegne anche il 1719 (l'eroe che applaudiva contava fra i gemelli)
 - **Correzione.** `_gambe1820` (src/16) stringe le gambe della clip da fermo senza spostare la quota delle caviglie; il braccio libero usa la regola gia' esistente `braccia_SF3`. Rosso `__CPM_NO_G1820`.
 - **Misura.** Caviglie a 29 cm, mano a 20 cm dal bacino, caviglie alla stessa altezza. Guardiano `foto-firma-1820`, foto `foto-firma-1820-prima-dopo.jpg`.
 
+## Giro 1821 / PO-2048: chi sta in piedi fermo non sta a gambe larghe
+Medico in infermeria, mister a bordo campo e nello spogliatoio, compagni in piedi: caviglie a 42-49 cm. La regola del giro 1820 (`_gambe1820`) ora vale
+anche per loro (`_gambeSu1821`, tolta prima del mixer e rimessa a ogni fotogramma, su tutte le clip da fermo: solo su `idle` i piedi si aprivano e
+chiudevano a ogni gesto). Caviglie a circa 31 cm, il corpo non sale. Guardiano `gambe-1821`, rosso `__CPM_NO_G1821`. Foto `gambe-1821-prima-dopo.jpg`.
+
+## Giro 1822 / PO-2049: il mister applaude davanti al petto
+Spogliatoio e ritiro: la clip portava le mani 22 cm sopra la base del collo. Ora clip di applauso normale con la correzione al petto (`_petto1613`): mani 32 cm sotto.
+Guardiano `forza-mister-1822`, rosso `__CPM_NO_G1822`. Foto `mister-1822-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+## Giro 1823 / PO-2050: spogliatoio, braccia e gambe del colore del viso
+La compensazione delle luci dell'eroe, tarata sul viso in ombra, valeva anche per il corpo: braccia quasi bianche, calzettoni rossi fucsia (la maschera della
+pelle prende il rosso). Ora il corpo ha la sua (`RESA240.spogliatoio.*.corpo`), uguale per eroe e compagni. Ginocchia di tutti dalla pelle della figurina: 112 → 47;
+calzettone dell'eroe dai compagni: 70 → 5. Le altre nove scene con pelle scoperta, misurate, erano gia' coerenti. Guardiano `corpo-eroe-1823`, rosso `__CPM_NO_G1823`.
+Foto `corpo-eroe-1823-prima-dopo.jpg` (sinistra prima, destra dopo).
+
+## Giro 1824 / PO-2051: nella corsa del ritiro il gruppo resta in quadro
+La camera inseguiva con tre ritardi in fila e dopo circa dieci secondi inquadrava un prato vuoto. Ora un solo ritardo di 0,4 s. In 24 s: momenti con meno di 4 corridori
+in quadro 9 → 0 (minimo 2 → 8), giro massimo dello sguardo 63 → 3 gradi al secondo. Guardiano `corsa-ritiro-1824`, rosso `__CPM_NO_G1824`.
+Foto `corsa-ritiro-1824-prima-dopo.jpg` (sopra prima, sotto dopo, a 4, 10, 16 e 22 s). Tolto da package.json lo script `seduto-1623`, che puntava a un file rinominato (`seduto-1710`).
+
+### Controlli dei giri 1821-1824
+Verdi: mappa-unica, test:logic, i quattro guardiani nuovi (verde e rosso), foto-firma-1820, spogliatoio-854/871/879/1026/1177, bordocampo-876/1029/1173,
+infermeria-1018/1029, seduto-1710, braccia-sf3, piedi-a-terra-1716, festa-882/1185/1616, spalle-146, ritiro-489/701/971.
+- `spogliatoio-1026`: il braccio rosso non si vedeva piu' perche' il mister applaude con un'altra clip; ora il braccio rosso toglie anche il giro 1822 (rosso 14,2 cm, verde).
+- `festa-1616`: secchio a 6,9 cm una volta sotto carico, 2,3 cm rifatto (soglia 3): vicino alla soglia, va tenuto d'occhio.
+- `pelle-240`: rosso per «rosso630 non giudicato» (nella prova in partita nessun viso supera la soglia del braccio rosso): riguarda i visi in partita, non toccati qui; le misure di pelle sono verdi. Non confrontato con la base.
+Non girati: catena completa, partita-vera, validate-situations.
+
+
 ### Controlli dei giri 1816-1820
 Verdi: mappa-unica, guarda-palla-1816, colletto-1817, penna-firma-1819, foto-firma-1820, orlo-1586, collo-1197, teste-470, teste-488, chioma-bordocampo-1029, spalle-146, palleggio-sf8, impegni-863, firma-1019, firma-1029, firma-1178, firma-1617, scambio-1025, scambio-1031, maglia-868, piedi-a-terra-1716, test:logic. palleggio-sf8, impegni-863 e firma-1617 sono caduti una volta sotto carico (poche letture o tempi) e sono verdi rifatti da soli. Non girati: catena completa, partita-vera, validate-situations.
 
@@ -259,3 +288,265 @@ Verdi: braccia-1610, volto-1612 (verde e rossi), spalle-146, braccia-sf3, teste-
 passi-riserva-1345: verde; il braccio rosso e' caduto due volte su tre (0 con tre prove in parallelo, 33 e 36 rifatto).
 passi-1029: bracci verdi buoni (1,9%), i bracci rossi non cadono abbastanza sul banco; gia' segnalato debole sulla base prima di questi giri.
 Non girati: catena completa, presentazione-225, serata-261, partita-vera (li gioca il trenino).
+
+## Giro 1875 · PO-2102 · Le braccia non si attorcigliano piu' (causa comune)
+
+Richiesta (Antonio, 24/12 08:40): «mi raccomando alla naturalezza dei gesti, in particolare delle braccia...sembrano sempre un pò storte».
+
+- **Causa misurata**: in tutte le scene fuori partita gli ossi di torsione dell'avambraccio e dell'omero erano sempre a 0 gradi, mentre la mano ruotava fino a
+  105 gradi: tutta la torsione finiva sul polso, che si strozzava. In piu' molti polsi restavano piegati 60-117 gradi.
+- **Correzione** (src/12, dentro `_spalle146`, disfatta in testa al fotogramma come il resto): `_torsione1875` porta l'80% della rotazione della mano
+  sull'avambraccio e scarica l'omero; `_gomito1875` gira il gomito attorno alla linea spalla-mano (mano ferma); `_polso1875` oltre 45 gradi riallinea la mano
+  all'avambraccio attorno alle nocche, o al punto `hand.userData.perno1875` scelto dalla scena (0 = non toccare). Le scene che sistemano le mani dopo
+  (`penna`, autografi) rifanno la torsione appena prima del disegno (`_ultima1875`, chiamata da `_antiZ1241`).
+- **Firma del contratto**: mentre l'immagine sfumava la mano tornava a posto di scatto e la penna restava per aria (12 cm); ora restano sul foglio.
+- **Numeri** (firma, autografi, festa): quota di torsione portata dall'avambraccio 0 -> 0,80; polso piu' piegato 117 -> 65 gradi; nessuno scatto (max 6 gradi
+  per passo). Costo: 0,07 ms a corpo per fotogramma sul banco.
+- **Guardiano** `npm run braccia-1875`, rosso `__CPM_NO_G1875` (solo gomito e polso: `__CPM_NO_G1875G`). Foto `braccia-1875-prima-dopo.jpg` (sinistra prima).
+- `mani-bimbi-1581`: il braccio rosso ora spegne anche il 1875 (la correzione dei polsi da sola toglieva quasi tutti gli incroci).
+- **Verdi**: spalle-146 (tre bracci separati), braccia-sf3, applauso-1582, mani-bimbi-1581, coppa-in-mano-1711, presa-coppa-1714, braccia-premio-1713,
+  foto-firma-1820, penna-firma-1819, firma-1617/1019/1178/1029, festa-1616, autografi-1613/1719, palleggio-sf8, serata-261, dita-sf5, teste-norma-1505,
+  gesti-sguardi-992, infermeria-1018, braccia-1580, scambio-1025, alza-1584, cielo-1583, fluidita-1331, volano-366, test:logic, mappa-unica.
+- **Rossi non di questo giro**: coppa-mani-191 (il suo braccio rosso non cade piu' nemmeno sulla base di prima del 1718, i verdi sono a posto);
+  difesa-343 (verde a posto, nel braccio rosso 1 intervento non giudicato).
+- **Non girati**: presentazione-225 (oltre il tempo massimo di 9 minuti, due volte), catena completa, partita-vera, validate-situations.
+
+## Giro 1876 / PO-2103: le mani hanno il colore degli avambracci
+- Sintomo: da vicino (festa, spogliatoio, autografi) le mani sembravano guanti piu' scuri.
+- Causa misurata: la trama del pacchetto dei corpi dipinge le mani a 181,117,96 e l'avambraccio a circa 212,152,122.
+- Correzione: in `_pelle225` (src/16) la trama delle braccia si riporta verso il suo colore di base prima della tinta (rapporto fra 0,6 e 1,7). Vale in ogni scena, partita compresa.
+- Guardiano `npm run mani-1876`: un corpo alla volta con la sola luce d'ambiente. Scarto mediano mano/avambraccio 8 (peggiore 19) contro 20 (peggiore 46-48) col rosso `__CPM_NO_G1876`.
+
+## Giro 1877 / PO-2104: autografi, telefono nella mano e foto naturale
+- Sintomi: telefono per aria sopra il polso; nella foto le braccia dell'eroe tese a T; mani dei tifosi davanti ai visi.
+- Correzione (src/16): `_telefono1877` mette il telefono nel palmo a ogni fotogramma con le dita chiuse; i due tifosi accanto a 0,49 m e la mano dell'eroe piu' in basso dietro la spalla; clip della foto scelte misurando ogni posto; i due agli estremi a 0,98 m restano nel quadro.
+- Guardiano `npm run autografi-1877`: telefono a 0,01 m dal centro della presa (rosso 0,155), braccia in discesa di almeno 23 gradi (rosso 3-4), mani davanti ai visi 1 ogni 100 fotogrammi (rosso 218). Rosso `__CPM_NO_G1877`.
+- Foto: `autografi-1877-prima-dopo.jpg`.
+
+Rosso gia' presente sulla base 1850602e: `pelle-1043` (viso dell'eroe nello spot 15 e alla scuola calcio 11, soglia 6): e' un difetto a parte.
+
+## Giro 1878 / PO-2105 — il polso del portiere nel tuffo
+Segnalato dal thread degli highlight. Nel tuffo la piega fra avambraccio e mano arrivava a 116 gradi (misurato qui; 125-141 da loro): la regola delle spalle spostava l'avambraccio e la mano restava ferma, il filtro del giro 1875 (0,12 s) non ci arrivava. Tetto rigido a 75 gradi nello stesso fotogramma. Guardiano `polso-1878`: verde 75,2, rosso `__CPM_NO_G1878` 116.
+
+## Giro 1879 / PO-2106 — braccia del colore del viso
+Misura dalla camera vera, viso contro avambraccio dello stesso corpo (CIE76, prima → dopo): infermeria 35 → 5, spot 27 → 2, scuola calcio 25 → 2, autografi 24 → 4, ritiro di giorno 17 → 6; spogliatoio e festa tarati (eroe 15 → 1 e 13 → 1). Causa: la testa ha una correzione di luce per scena (D532) che il corpo non aveva. Ora `CORPO1879` per scena e ruolo.
+Nello spot e alla scuola calcio il viso dell'eroe era sceso a 12-17 dalla figurina: ritarato, `pelle-1043` torna verde.
+Guardiano `viso-braccia-1879`, rosso `__CPM_NO_G1879`. Foto `viso-braccia-1879-prima-dopo.jpg`.
+Limite: ritiro al tramonto ancora 17 su due compagni col viso in ombra; in festa l'acqua sul viso falsa la misura a fine scena.
+Verdi: viso-braccia-1879, pelle-1043, corpo-eroe-1823, mani-1876, spogliatoio-854, infermeria-1018, autografi-883, festa-1616, braccia-1875, autografi-1877, firma-1617, mappa-unica, test:logic. impegni-863: braccio verde verde, un braccio rosso (barba) chiuso a tempo. Oltre il tempo: pelle-1046, pelle-scura-433, portiere-265 (non giudicati). Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1880 / PO-2107 — bambini con la pelle di un colore solo
+Sintomo: alla scuola calcio i bambini di pelle scura avevano le gambe pallide, quello di pelle chiara era bianco carta; in ospedale lo stesso bianco sul bambino seduto e calzamaglia piu' chiara dei calzoncini del pigiama.
+Causa: la gamba e' una trama dipinta prima che la scena converta i colori dei materiali; braccia e viso sono colori convertiti, le gambe no. I toni chiari erano troppo alti per la luce 1,6 di queste scene.
+Correzione: `_gambe1880` (src/16) ridipinge la gamba dal colore vero del braccio, scurisce e scalda i soli toni chiari, e nel pigiama la gamba prende il colore dei calzoncini.
+Guardiano `bimbi-pelle-1880`: scarto gamba/braccio 1-9 (rosso `__CPM_NO_G1880` 12-30), blu/rosso del viso piu' chiaro 0,66 e 0,71 (rosso 0,81 e 0,87). Foto `bimbi-pelle-1880-prima-dopo.jpg`.
+Verdi: bimbi-pelle-1880, bimbo-1108, mani-bimbi-1581, mappa-unica, test:logic, pelle-scura-433 (rifatto in sottofondo, in parte sul codice del 1880). bimbo-1109: braccio verde verde, i due bracci rossi oltre il tempo. Non giudicati: pelle-1046, portiere-265. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1881 / PO-2108 — in ospedale e alla beneficenza l'eroe ha le braccia sciolte e saluta
+Sintomo: per tutta la scena mani congiunte sulla pancia, spalle alte e squadrate (clip di applauso Rohr sul corpo in tuta).
+Correzione (`_vivo1881`, src/16): clip di attesa, braccia lungo i fianchi, gambe alla larghezza naturale, due saluti con la destra (gomito basso, palmo avanti, avambraccio che ondeggia), sguardo che passa sui bambini davanti o sulla platea. La mira della mano si corregge a passi: con le ossa a scala non uniforme un passo solo sbagliava di 1-2 cm e la mano scattava.
+Guardiano `saluto-1881`: polsi distanti 1,28 larghezze di spalle (rosso `__CPM_NO_G1881` 0,33), saluto oltre 3 s sopra la spalla, polso piegato al massimo 29 gradi, scatti 1-2,7 cm per passo (soglia 3,5). Foto `saluto-1881-prima-dopo.jpg`.
+
+## Giro 1882 / PO-2109 — alla firma le mani posano sulla scrivania
+Sintomo: le due mani del presidente e la sinistra dell'eroe tese a mezz'aria sopra il piano.
+Causa misurata sulla pelle: punto piu' basso 6-15 mm sopra il sottomano, dita fino a 50 mm; il pollice della posa distesa pende 6 cm e teneva su la mano.
+Correzione (`_posaMano1882`): mano in piano, dita appena piegate, pollice accanto all'indice, polso che scende finche' la pelle tocca, ombra di contatto. 86 ms una volta sola all'apertura.
+Guardiano `mani-firma-1882`: pelle a 1,4-1,6 mm, dita entro 12 mm (rosso `__CPM_NO_G1882` 14-50). Foto `mani-firma-1882-prima-dopo.jpg`.
+Verdi per i due giri: saluto-1881, mani-firma-1882, ospedale-1170, ospedale-1772, impegni-863 (braccio verde), pelle-1043, bimbi-pelle-1880, braccia-1875, polso-1878, viso-braccia-1879, firma-1019 (da solo), firma-1029, firma-1178 (attesa aggiornata: una applique dal giro 1775), firma-1617, firma-1754, penna-firma-1819, foto-firma-1820, test:logic, mappa-unica. Pelle-1046 verde sul 1880.
+Rossi gia' presenti sulla base 1f1bb2a4 (rifatti li'): bimbi-1095 B (teste cotte 0/4 e 0/3), piedi-a-terra-1716 (il braccio rosso non cade piu'). Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1883 · PO-2110 · le dita della mano che firma
+Nel primo piano della firma l'anulare usciva a pezzi fra medio e mignolo. Causa: `_presa1019` somma la chiusura alla piega che la mano ha gia' (dita a 108° dal palmo), e tutte attorno allo stesso asse. Ora le dita si accostano (`_ditaSF5`), ognuna si piega attorno al suo asse e la chiusura e' quella di chi scrive (78°). Vale anche per gli autografi. Rosso `__CPM_NO_G1883`.
+Guardiano `dita-firma-1883` (soglia 90°). Foto `dita-firma-1883-prima-dopo.jpg`.
+Verdi: dita-firma-1883, penna-firma-1819, mani-firma-1882, foto-firma-1820, firma-1019, firma-1029, firma-1178, firma-1617, autografi-1613, autografi-1719, autografi-1877, test:logic, mappa-unica. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 1884 · PO-2111 · da seduti le mani stanno sulle cosce
+Nello spogliatoio i giocatori seduti tenevano mani e avambracci a mezz'aria sopra le ginocchia. Ora il palmo scende sulla coscia vera del corpo (altezza letta dalla pelle e dal pantaloncino), dita appena piegate, gomito largo quanto basta (`_maniSu1884`, disfatta in testa al fotogramma). Chi tiene la testa bassa fra le ginocchia resta com'e'. Rosso `__CPM_NO_G1884`.
+
+## Giro 2012 · PO-2239 · il pantaloncino da seduto non e' un tubo
+Da seduti l'orlo del pantaloncino stava largo attorno al ginocchio, come un tubo vuoto. `_gambale2012` lo accosta alla coscia nella posa seduta (tessuto esterno a 8 mm dalla pelle, fodera a 1 mm), con rampa quando ci si alza. Rosso `__CPM_NO_G2012`. Il conto (50 ms sul banco) si fa un corpo a fotogramma, sotto il velo.
+Guardiano unico `mani-cosce-1884`: mani a 5-6 mm (rosso 24), orlo 84 mm (rosso 102). Foto `mani-cosce-1884-prima-dopo.jpg`.
+Verdi: mani-cosce-1884, mani-firma-1882, spogliatoio-854, spogliatoio-879, spogliatoio-1026 (da solo), spogliatoio-1177 (da solo, dopo aver distribuito il conto), spogliatoio-1752 (da solo), fascia-434, gesti-884, braccia-1875, polso-1878, test:logic, mappa-unica.
+Rossi: passi-1718 anche sulla base fd983302 (presentazione: un piede si riaggancia male nella camminata di ritorno, scia 1,54 m in alcune corse e 0,13 in altre; la suola «sotto il pavimento» e' misurata dal velo dell'ombra 1895): giro 2013. viso-braccia-1879: bracci verdi tutti verdi, due bracci ROSSI (autografi 13, ritiro 12) sotto la soglia 14, scene non toccate qui, non rifatto sulla base. Non girati: catena completa, partita-vera, validate-situations.
+
+## Giro 2013 · PO-2240 · nella presentazione il piede non scatta e non striscia
+Sintomo: camminando avanti e indietro davanti ai tifosi il piede saltava di 45 cm in 1/15 s, e a volte strisciava (scia fino a 1,54 m).
+Causa: la strada del passo si leggeva dalla punta piu' bassa; all'atterraggio di tallone la piu' bassa e' quella del piede che sta passando, quindi la strada restava ferma per sei campioni su 48 e la clip li saltava in un fotogramma. In piu' il piede d'appoggio atterrava 5 cm sopra il prato (gamba gia' dritta) e quello che passava strisciava.
+Correzione (`_cammino225` e `_appoggio1718`, src/16): l'appoggio e' il piede che arretra; il bacino scende di quanto manca alla gamba (al massimo 5 cm); il piede che passa sta 2 cm sopra il prato; niente passetto di assestamento mentre l'altro piede parte. Il passo vero e' 35 cm piu' lungo: il chiamato arriva 35 cm piu' avanti. Rosso `__CPM_NO_G2013`.
+Guardiano `passo-2013` (piede piu' veloce 5,2 m/s, rosso 7,2). passi-1718 torna verde: scia 0,03 m. piedi-1716 non misura piu' dal velo dell'ombra 1895. Foto `passo-presentazione-2013-prima-dopo.jpg`.
+Verdi: passo-2013, passi-1718, presentazione-1179, 200, 214, 522, 550, 1313, 1758, serata-261 (da solo; con tre lavori insieme 4,2° su 4), serata-314, teste-norma-1505, collo-1197, spogliatoio-1026, braccia-1875, polso-1878, test:logic, mappa-unica.
+Rosso gia' noto sulla base: presentazione-142 (non rifatto sulla base in questo giro). Non girati: presentazione-225 (28 minuti), catena completa, partita-vera, validate-situations.
+
+## Giro 2014 · PO-2241 · tuta e giacca con le maniche lunghe
+Sintomo: mister, vice, medico e presidente portavano una maglia a maniche corte sopra un braccio tinto dello stesso colore: orlo largo a campana al gomito, avambraccio sottile e lucido, riga del club interrotta. Le braccia sembravano staccate dalle maniche.
+Causa: la tuta e' la maglia da gioco ridipinta; l'avambraccio era pelle colorata, con un altro materiale.
+Correzione (`_maniche2014`, src/12): alla copia della maglia si aggiunge un tubo di stoffa per braccio, da sotto l'orlo corto al polso, con riga del club (tuta), filetto e polsino; pesi delle ossa misti maglia/avambraccio; l'orlo corto rientra sotto il tubo; luce della maglia sulla sovrapposizione. Una geometria per maglia e colore, tenuta in cache: 147 ms sul banco, una volta. Vale in spogliatoio, ufficio, bordo campo, infermeria, firma, beneficenza e per mister e vice in panchina. Rosso `__CPM_NO_G2014`.
+Guardiano `maniche-2014`: la stoffa arriva a 1,05-1,10 dell'avambraccio (rosso 0,08-0,27), 0 punti del braccio fuori dalla stoffa. infermiera-1049 adattato: la manica ora e' un pezzo della maglia (si dipinge come braccio) e l'orologio si ferma prima delle foto, perche' la scena si chiudeva da sola fra una e l'altra. Foto `maniche-2014-prima-dopo.jpg`.
+Verdi sul codice finale: maniche-2014, infermiera-1049, mister-1248, mister-578, panchina-2112, panchina-glb, figurina-mister-896, firma-1178, bordocampo-876, vesti-1252, spogliatoio-854, spogliatoio-1177, test:logic, mappa-unica. Verdi prima degli ultimi ritocchi (orlo, luce, riga) e non rifatti: polsini-1105, pantaloni-1717, tuta-1106, spogliatoio-1026, braccia-1875, polso-1878, mani-cosce-1884, ufficio-1169, bordocampo-1029, dita-sf5.
+Rossi gia' sulla base 71250546: bordocampo-1173 (prato 7,09 contro 2 x 3,62), panchina-127 (0 fotogrammi raccolti, non conclude in 9 minuti). panchina-1372: solo il braccio verde (4/4). Non girati: memoria-938, presentazione-225, catena completa, partita-vera, validate-situations.
+
+## Giro 2015 · PO-2242 · la panchina sta come le persone
+Sintomo: in partita mister e vice stavano a gambe divaricate (caviglie a 58 cm) e braccia larghe (omero a 42 gradi dalla verticale); le riserve sedute guardavano per terra (21 gradi).
+Causa: erano gli unici corpi in piedi fuori dalle regole delle altre scene (gambe 1821, braccia SF3); i seduti sono un fotogramma fermo mai passato dalla regola delle spalle ne' dallo sguardo.
+Correzione (`_staff2015`, src/12): caviglie a 32 cm, braccia che pendono, i quattro in momenti diversi della clip; per i seduti spalle, polsi, sguardo e pantaloncino si sistemano una volta, alla nascita, un pezzo a fotogramma. Rosso `__CPM_NO_G2015`.
+Guardiano `panchina-2015`: caviglie 0,319 m (rosso 0,582), omero 20,9 gradi (rosso 42,4), sguardo dei seduti 4,8 gradi (rosso 21,5). La soglia dell'omero (26) e' fissata dopo la prima misura. Foto `panchina-2015-prima-dopo.jpg` (camera del banco, non della regia).
+Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553, sguardo-564, test:logic, mappa-unica. Rosso gia' sulla base con lo stesso valore: panchina-293 (piedi dal suolo 0,151 contro 0,15). Non girati: memoria-938, catena completa, partita-vera, validate-situations.
+
+## Giro 2016 · PO-2243 · le riserve in panchina hanno la pelle
+Sintomo: visi bianchi come il gesso accanto al mister. Causa: senza figurina nessuno tingeva la pelle dei seduti (la trama chiara del pacchetto). Correzione (`_riserva2016`, src/12): pelle e capelli da una figurina, senza la testa cotta (memoria). Rosso `__CPM_NO_G2016`.
+Guardiano `panchina-2015` (stessa pagina): rosso meno blu del viso 70-94, col rosso 25-26. Verdi: panchina-2015, panchina-glb, panchina-2112, mister-553. memoria-938 non conclusa in 9 minuti (prima partita: 312 e 297 MB): non giudicata.
+
+## Giro 2017 · PO-2244 · «Braccio storto nella scena 3d in ospedale con i bimbi» (Antonio 24/12)
+Era una regressione del giro 1881 (uscita nella 7.999.688), anche sul palco della beneficenza. Causa misurata: x andava dalla spalla sinistra alla destra, quindi x per y punta dietro la schiena. Nel saluto la mano stava 0,39 larghezze di spalle DIETRO la spalla, il palmo guardava all'indietro (coseno -1,00) e il gomito era quasi all'altezza della spalla (0,125 sotto); a riposo il polso stava 0,15 dietro il gomito, cioe' il gomito era piegato al contrario.
+Correzione (`_vivo1881`, src/16): «avanti» vero; saluto costruito dal gomito (basso, vicino al busto), avambraccio che sale passando davanti, palmo verso chi guarda, dita aperte (`_dita2017`, posa di riposo del modello), mani a riposo allineate all'avambraccio. Rosso `__CPM_NO_G2017`.
+Guardiano `saluto-1881`, prova D nuova con «avanti» preso dai piedi (il guardiano di prima misurava quote e distanze, non il verso: per questo era verde): verde polso davanti 0,20 · mano davanti 0,33 · palmo 0,92 · gomito 0,34 sotto; rosso -0,15 · -0,39 · -1,00 · 0,125.
+Verdi: saluto-1881, mani-bimbi-1581 (al secondo giro, il primo «pochi fotogrammi» con piu' lavori insieme), bimbi-pelle-1880, ospedale-1170, ospedale-1772, test:logic, mappa-unica. impegni-863: braccio verde pulito, il braccio rosso __CPM_NO_G1234 non e' riconosciuto, identico sulla 7.999.688. Foto `ospedale-2017-prima-dopo.jpg`.
+
+## Giro 2018 · PO-2245 — il braccio del portiere non gira all'atterraggio
+Segnalato dal giro 2000. In tuffo la retta delle anche diventa verticale e il «su» della regola delle spalle (`_spalle146`) degenerava: omero e avambraccio sinistri giravano di 156-178 gradi in un
+fotogramma. Ora a corpo steso «su» e' la direzione del busto. Guardiano `atterra-braccio-2018` (verde 0 scatti, rosso `__CPM_NO_G2018` 7). `polso-1878`: il suo braccio rosso spegne anche il 2018, che ha tolto la causa a monte.
+
+## Giro 2019 · PO-2246 — spalle come negli highlights in tutte le scene 3D
+Antonio 24/12: «Occhio alle spalle, devono essere larghe il giusto come negli highlights in tutte le scene 3D».
+- Misura (17 scene, stessa funzione degli highlights): larghezza fra le articolazioni gia' uguale (2,34 volte le anche; highlights 2,34-2,40). Diversa la QUOTA: spalle 0,68-0,97 anche sotto il collo contro
+  0,44-0,52, linea visibile a 31-44 gradi contro 15-20. Scene: ospedale, beneficenza, firma, sala stampa, ufficio, infermeria/fisioterapia, bordo campo, spogliatoio, ritiro.
+- Correzione in `_spalle146` (src/12): quota minima `pav` −0,52 delle anche; la mano resta dov'e' e sale solo se non ci arriva. In partita (`_corrPostura23`) non cambia niente. Rosso `__CPM_NO_G2019`.
+- Dopo: quota −0,52, linea 20-27 gradi (presentatore del gala' 32, giacca).
+- Guardiano unico `spalle-scene-2019` (17 scene, 189 s, rosso che cade in 9 scene su 9); highlights, premiazione, intro e panchina restano in `spalle-146`.
+- `spalle-146` era rosso gia' sulla 7.999.688: portiere in guardia a gambe piegate (rapporti con la statura) ed eroe dell'intro che corre inclinato. Ora quei due non si giudicano su quelle grandezze; soglie invariate.
+- `seduto-1710` e `saluto-1881`: i bracci rossi spengono anche il 2019. Tolta da package.json la voce `seduto-1623` (file inesistente, e' `seduto-1710`).
+- Verdi: spalle-146 (verde), mani-cosce-1884, dita-sf5, braccia-sf3, braccia-1875, panchina-2015, sala-1187, saluto-1881, seduto-1710, firma-1617, firma-2037, mani-firma-1882, mani-1876, mani-1747, maniche-2014, colletto-1817,
+  coppa-in-mano-1711, polso-1878, bordocampo-1029, ospedale-1772, braccia-passi-1610, autografi-1613, gala-1029, gomito-1592, spogliatoio-1026, test:logic, mappa-unica.
+- Aperto: `saluto-1881` con altri lavori pesanti insieme puo' uscire rosso (scatto del polso), anche col 2019 spento: da solo e' verde.
+Foto: `spalle-2019-prima-dopo.jpg`.
+
+## Giro 2020 · PO-2247 — in ritiro chi corre guarda avanti
+- Sintomo: nel giro di campo tutti correvano con la testa bassa (sguardo 28-30 gradi sotto l'orizzonte, punte di 33) e passavano sopra due palloni e un conetto fermi.
+- Causa: la clip di corsa inclina il busto e la testa lo segue; gli oggetti stavano sul tracciato. Correzione (`_guarda2020`, src/16): collo e testa risalgono di 22 gradi dopo clip e spalle, con rampa di 0,3 s, e si tolgono
+  prima del mixer; palloni e conetto fuori dal tracciato. Rosso `__CPM_NO_G2020`.
+- Guardiano `corsa-sguardo-2020`: sguardo 6,6-7,1 gradi sotto, oggetti calpestati 0; rosso 28,6-29,1 e 3. Foto `corsa-sguardo-2020-prima-dopo.jpg`.
+
+## Giro 2021 · PO-2248 — il pugno al cielo si alza davvero
+- Sintomo: nella festa dello spogliatoio l'eroe teneva per 3 secondi la mano ad artiglio davanti alla tempia; la stessa clip (`rohr-fist-up-cheering`) e' usata in autografi, parata, tifosi e premi.
+- Correzione alla radice (`_pugno2021`, src/11, una volta al caricamento): omero, avambraccio, mano e dita sinistre della clip prendono una posa calcolata sul corpo CGTrader, pugno chiuso sopra e di lato alla testa,
+  palmo avanti, tre spinte in 3,7 s. Il resto del corpo e' la clip. Rosso `__CPM_NO_G2021`.
+- Guardiano `pugno-2021`: mano 16 cm sopra il centro della testa e 33 di lato (rosso 2 e 21), palmo avanti, dita chiuse. Foto `pugno-2021-prima-dopo.jpg`.
+
+## Giro 2148 · PO-2375 — le riserve siedono sulla panca, non dentro
+- Sintomo: seduta a 0,77, bacino 12-15 cm sotto il piano, cosce che attraversavano la panca, suole 8-11 cm sopra il pavimento; la panca era una mensola sospesa.
+- Causa: seduta fatta per le vecchie figure; il divario si divideva a meta' fra bacino e piedi (7.904). Correzione (src/12, `_sed2148`): seduta a 0,40 con un sostegno, suole a terra. Solo coi corpi CGTrader. Rosso `__CPM_NO_G2148`.
+- Mani: stavano a mezz'aria sopra le ginocchia; ora poggiano sulle cosce con la regola dello spogliatoio (`_maniSu1884`), che sul modello lontano campiona anche i triangoli (i vertici distano piu' di 5 cm).
+- Guardiano `panchina-2015` (stessa pagina): punte 3,7 cm (osso, suola a 0), bacino 10,5-16,8 cm sopra la seduta; rosso 15,1 cm e -15..-12. Mediana della pelle della mano entro 4,2 cm dalla coscia (rosso 10,4). Foto `panca-2148-prima-dopo.jpg` (camera del banco).
+- `mani-1876`: soglia del peggiore del rosso 32 → 26, perche' dal giro 1879 le braccia seguono il viso (rosso misurato 28 due volte, verde 11 con tetto 22). `panchina-2015`: omero del rosso oltre 30 (misure 33-42, verde sotto 26).
+- Verdi (2020, 2021, 2148): corsa-sguardo-2020, pugno-2021, panchina-2015, panchina-glb, panchina-2112, mani-1876, polso-1878, braccia-1875, braccia-1610, spalle-scene-2019, autografi-1613, gesti-1346, parata-1193, festa-387, festa-1185,
+  corsa-ritiro-1824, ritiro-1905, ritiro-1911, ritiro-701, ritiro-518, test:logic, mappa-unica. Molti rossi del primo giro erano della macchina carica: rifatti da soli, verdi.
+- Rosso anche sulla base: `festa-882`, prova SECCHIO (pozza d'acqua 0 in un campione su due, stesso esito senza questi giri).
+- `panchina-293`: piedi 0,039 (prima 0,151, rosso sulla base) e bacino 0,078 in regola; fallisce solo il pavimento dei fotogrammi (2,54 contro 3), uguale nel braccio di prima: e' la macchina software.
+- Verdi anche ritiro-489 e mani-cosce-1884.
+- Non girati qui: tunnel-245 (oltre 15 minuti), catena completa, partita-vera, validate-situations.
+
+## Giro 2149 / PO-2376: i bambini dell'ingresso in campo
+
+Ingresso vero, corpi accesi. Prima: collo del bambino in avanti di 45-57 gradi, caviglie a 32-54 cm, pelle e capelli bianchi e grigi (il colore del materiale, gia' sRGB, veniva schiarito dal disegno). Ora: collo a 14 gradi, caviglie a 14 cm, colori convertiti una volta (`_bimboGiu2149`, `_bimboSu2149`, `_bimboColore2149` in src/12). Rosso `__CPM_NO_G2149`.
+
+## Giro 2150 / PO-2377: mano nella mano, davvero
+
+Il codice diceva «mano nella mano», ma le mani stavano a 48 cm in cammino e 54 in fila. Ora le due braccia si cercano prima del disegno (2-3 cm fra le dita, in cammino e in fila) e le ossa del calciatore si rimettono subito dopo (`_filaSu2150`, `_mano2150`): cosi' le regole del passo ritrovano il corpo come l'avevano lasciato (rimetterle piu' tardi accumulava la rotazione delle cosce: gambe a calcio). Arrivati in fila i calciatori si voltano verso la camera come i bambini (prima restavano di profilo, 83 gradi di scarto), caviglie da 48 a 27 cm, collo da 31 a 16 gradi. Rosso `__CPM_NO_G2150`.
+
+Guardiano unico `ingresso-2149` (meno di due minuti, verde e rosso). Foto `ingresso-2149-prima-dopo.jpg`.
+
+Controlli dei giri 2149-2150: verdi ingresso-2149, bimbo-1109 (braccio verde; la mano destra e' fuori dallo scarto di posa perche' tiene quella del calciatore), bambini-294, ingresso-camminata-245, fila-206, fila-227, walkout-fermi-197, ingresso-1439, mappa-unica, test:logic. Oltre 9 minuti sul banco, quindi non giudicati qui: ingresso-206, ingresso-285, bambini-124. Non girati: catena intera, partita-vera, validate-situations.
+
+## Giro 2151 / PO-2378: l'indice al cielo non passa piu' sulla fronte
+
+Clip `rohr-pointing-up-cheering` (parata, gavettone, festa, autografi): due volte in 3,7 s l'avambraccio copriva la fronte (mano a 14 cm di lato dal centro della testa). Il braccio resta ora nella parte buona della stessa clip (mano sempre a 29 cm o piu' di lato, scatto massimo 5 cm in 1/12 s, anche alla ripartenza) e medio, anulare e mignolo sono chiusi. `_indice2151` in src/11, rosso `__CPM_NO_G2151`, guardiano `indice-2151` (mezzo minuto). Foto `indice-2151-prima-dopo.jpg`.
+
+## Giro 2152 / PO-2379: i vestiti dei tifosi
+
+Agli autografi: (F) la fascia di maglione e felpa si strappava a punta sulla cucitura in mezzo al petto, perche' la mappa del busto era mediata su 5 texel a cavallo dei due teli: ora si usa la mappa esatta; (M) maglioni, felpe e giubbotti avevano sulle maniche la riga della tuta: tolta; (C) fra le cosce la stoffa prendeva la luce piena del davanti (17 contro 10 delle cosce accanto) e si leggeva una toppa chiara dal bordo strappato: ora e' in ombra (5-13 contro 9-10), per chiunque abbia tuta o pantaloni lunghi. Rosso `__CPM_NO_G2152`, guardiano `vesti-2152` (un minuto). `orlo-2049` giudica le pieghe con l'ombra nuova spenta. Foto `vesti-2152-prima-dopo.jpg`.
+
+## Giro 2153 / PO-2380: puntini chiari sulle maniche della tuta
+
+`tuta-2091` era diventato rosso con le maniche lunghe del giro 2014: l'orlo della manica corta, sotto il tubo, e' una scheggia vista di taglio; la sfumatura dei bordi del motivo cresceva con l'inclinazione e le dava mezza riga bianca (puntini 175,166,167 su 68,4,18). Ora la sfumatura ha un tetto di otto volte il lato corto dell'impronta del punto, solo nel motivo della tuta. Rosso `__CPM_NO_G2153` dentro `tuta-2091` (salto dei bordi 0 mm, senza 0,277).
+
+Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' stati corretti dal giro 2050 (PO-2277, altro thread). Resta la sua correzione; del 2152 resta solo il guardiano `vesti-2152`, col rosso `__CPM_NO_G2050`.
+
+## Giro 2154 / PO-2381: il pugno al cielo spinge davvero
+
+`parata-838` era rosso dal giro 2021: tre compagni sul pullman con le mani ferme (0,023 contro la soglia 0,05), perche' la spinta era di 7 cm. Ora 18 cm sulla stessa strada, salita piu' svelta della discesa (`_CORSA2154` in src/11): 0,068. Rosso `__CPM_NO_G2154`. Guardiani `parata-838` e `pugno-2021`.
+
+## Giro 2155 · PO-2382 — Parata: ognuno con la sua pelle e il suo volto
+- Visto: sul pullman scoperto tutti con la pelle quasi bianca (249,234,216) e la stessa testa.
+- Causa misurata: `ParataBus3D` era l'unica scena coi corpi a non aspettare l'elenco delle figurine. Aperta su una pagina appena ricaricata, `figurina240` non trovava nessuno: 0 corpi su 17 con figurina e tinta. Se le figurine sono gia' in memoria il difetto non c'e'.
+- Correzione: `voltiPronti225(4000)` nell'attesa dei corpi (src/16). Rosso `__CPM_NO_G2155`.
+- Misura: 17 su 17 con figurina e tinta, 17 volti diversi; differenza viso-avambracci da 8-15 a 1-4 (eroe 15 a 4).
+- Provato e scartato: tagliare il riflesso sulla pelle (differenza 7 invece di 3).
+- Guardiano `npm run parata-figurine-2155` (verde + rosso). `viso-braccia-1879` ora ha l'eroe con la figurina e l'opzione DSF.
+- Foto: `docs/sviluppo/parata-figurine-2155-prima-dopo.jpg`.
+
+## Giro 2156 · PO-2383 — Infermeria e fisioterapia: seduto sul lettino sul serio
+- Visto: dalla camera si guardava dentro i gambali, fra le gambe il pantaloncino pendeva come un sacco, le mani stavano sopra le cosce senza toccarle.
+- Causa misurata: la posa viene da chi si alza da una panca bassa, con le ginocchia 9 cm sopra le anche (pendenza 0,20-0,22); la correzione del pantaloncino da seduti (giro 2012) e le mani sulle cosce (1884) erano collegate solo a spogliatoio e panchina.
+- Correzione (src/16): `_cosceGiu2156` distende le cosce sul lettino tenendo il verso degli stinchi, poi `_gambale2012` e `_maniSu1884` sulla posa ferma. Rosso `__CPM_NO_G2156`.
+- Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
+- Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
+- Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
+
+## Giro 2157 · PO-2384 — Festa col secchio: il pugno scende prima
+- Visto: mentre il compagno alza il secchio, il braccio sinistro alzato dell'eroe gli finiva fra le braccia.
+- Misura: spazio minimo fra le braccia dei due 7 cm e mano a 29 cm dal centro del secchio (cioe' sul bordo); ora 17 cm e 53 cm.
+- Correzione (src/16, `gav887Prima`): un secondo prima che il secchio salga l'eroe abbassa le braccia. Provate altre tre pose (applausi, braccia che ondeggiano): 1-6 cm. Rosso `__CPM_NO_G2157`.
+- Guardiano `npm run secchio-pugno-2157`. Verdi: pugno-2021, gavettone-895, 930, 931, festa-composta.
+
+## Giro 2218 · PO-2445 — Festa col selfie: in piedi diritti, telefono in mano
+- Visto: chi scattava stava piegato all'indietro con le braccia larghe e il telefono appoggiato al polso.
+- Misura prima → ora: busto indietro 9 → 0 gradi; braccio libero 61 → 22 cm oltre l'anca; telefono 14 → 4 cm dalla nocca, 8 → 40 cm davanti al viso.
+- Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
+- Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
+- `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
+
+## Giro 2219 · PO-2446 — Festa: le mani di chi rovescia il secchio stanno sul secchio
+- Segnalazione del thread ambienti (braccio corto, polso piegato agli autografi e in festa). Misurate le braccia in 14 scene: ossa sempre della stessa lunghezza, nessun polso visibile oltre 60 gradi. Il difetto vero era il compagno col secchio: mano sinistra storta davanti alla parete senza toccarla, dita della destra dentro il secchio quando si rovescia.
+- Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
+- Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
+- Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
+
+## Giro 2220 · PO-2447 · chi palleggia ha le mani sciolte e i piedi per terra (spot e scuola calcio)
+
+- Difetto (visto ingrandendo la camera vera): per tutta la scena l'eroe teneva le mani a tenaglia, polso piegato di 28-33 gradi e dita chiuse a C, uguali a ogni tocco. La cattura del palleggio non contiene le mani.
+- I piedi sembravano sospesi sul prato. Misurato sulle suole vere: il piede d'appoggio e' a terra e piatto (2-6 gradi). Mancava l'ombra di contatto: il cerchio sotto il corpo e' largo e pallido.
+- Correzione (`_palleggia2220`, src/16): la mano segue l'avambraccio col palmo verso la coscia, dita appena piegate e accostate; un'ombra stretta sotto ogni scarpa, che si spegne quando il piede sale. Le braccia restano quelle della cattura.
+- Misura: polso 3-4 gradi (prima 28-33), palmo verso il corpo 0,88-0,91, ombra a 4 cm dal piede d'appoggio.
+- Guardiano `npm run palleggio-mani-2220`, rosso `__CPM_NO_G2220`. Foto `palleggio-2220-prima-dopo.jpg`.
+- `palleggio-sf8` riparato: aspettava 12 s di orologio e qui misurava 68-102 fotogrammi (non giudicato, anche sulla 7.999.697); ora aspetta 100 fotogrammi e 10 tocchi, e il rosso deve cadere per il pallone nella gamba. Verdi anche saluto-1881, mani-secchio-2219, mappa-unica, test:logic.
+- Guardati senza difetti: ufficio, bordocampo, ospedale, beneficenza.
+
+## Giro 2221 · PO-2448 · nel ritiro nessuno attraversa nessuno
+- Difetto (misurato sulle dieci scene del ritiro, distanza fra ogni coppia di corpi a orologio finto): nella corsa di gruppo il mister stava sulla corsia esterna e quattro giocatori, eroe compreso, gli passavano dentro (5-21 cm fra i bacini). Nella partitella i compagni si attraversavano (12-20 cm) e stavano fermi il 60% del tempo. Negli scatti i dieci correvano con passi identici e arrivavano nello stesso istante; anche corsa e slalom avevano passi quasi uguali (somiglianza 0,98).
+- Causa: i sorteggi `R(n)` di indici vicini danno valori vicini; la meta dopo cadeva quasi dov'era quella di prima.
+- Correzione (src/16): mister fuori dalla pista (`_g2221`); nella partitella chi ha un altro davanti gli gira attorno e nessuno sceglie una meta occupata; mete sparse davvero (`caso2221`); passi sfasati (`passo2221`); arrivi degli scatti distanziati fino a 0,3 s.
+- Misura: nessuna coppia sotto 45 cm in tutte e dieci le scene; somiglianza dei passi sotto 0,3; partitella ferma il 28% del tempo invece del 60%, strada percorsa in 34 s 87-103 m a testa.
+- Guardiano `npm run ritiro-corpi-2221`, rosso `__CPM_NO_G2221`. Foto `ritiro-2221-prima-dopo.jpg`.
+
+## Giro 2222 · PO-2449 · nel tuffo il gomito del portiere non cambia lato
+- Difetto (segnalato dal controllo tuffo-braccio-2000 sulla 7.999.699): sulla presa, a 1,16 s della clip, l'omero destro girava di 104 gradi in un fotogramma.
+- Causa misurata: non la regola delle spalle ma la presa del pallone (`_ik1025`). Il pallone e' a mezzo braccio dalla spalla e la mano della clip gli sta quasi davanti: il lato del gomito, ricavato dalla clip, si ribaltava due volte in 0,15 s. Il giro 2018 spostava la spalla di pochi centimetri, quanto bastava per cadere nella zona incerta.
+- Correzione (src/12 `_polo2222`): nel tuffo e nelle parate dei rigori il lato del gomito parte da quello del fotogramma prima e gira al massimo di 420 gradi al secondo.
+- Misura: rotazione massima del braccio 55 gradi per fotogramma invece di 104. Guardiano `npm run tuffo-braccio-2000` con un terzo braccio, rosso `__CPM_NO_G2222`.
+
+## Giro 2223 · PO-2450 · serata di presentazione: il primo fotogramma del saluto si misura da solo
+- Segnalazione: serata-261 parte C rossa («gradino al primo fotogramma del saluto: omero destro 4,3°, avambraccio destro 4,2° > 4»).
+- Misura: il saluto non fa nessuno scatto. Confrontando il braccio prima e dopo il saluto nello stesso fotogramma il gradino e' 0,03 e 0,09 gradi. Il controllo confrontava due fotogrammi vicini, e fra i due c'e' anche la fine del passo, che non e' rallentata: 1,5-2,1 gradi qui, 4,3 su una macchina piu' lenta.
+- Correzione, solo nel controllo: testimone di banco `g2223` in src/16 e soglia 1 grado invece di 4 (piu' stretta). Il rosso `__CPM_NO_G261` da' 1,3 e 3,2 gradi e cade.
+
+## Giri 2224-2226 (PO-2451, PO-2452, PO-2453) · fluidità fuori dalla partita
+Richiesta di Antonio, 25/12: «ora concentriamoci sul realismo, la fluidità dei movimenti (braccia, gambe, ecc)».
+Censimento nuovo `tests/visual/fluidita-2224.mjs <scene>`: per ogni corpo visibile, tratti senza alcun movimento e scatti fra due passi dell'orologio finto.
+- **2224** · In infermeria, fisioterapia, ufficio, firma, sala stampa, bordocampo, ritiro (riposo) e spogliatoio i corpi fermi restavano immobili come statue. `_respira2224` (src/16): petto, collo e peso si muovono piano; le mani appoggiate restano al loro posto (IK a due ossa). Non rimette mai la posa del fotogramma prima: lo fa chi riscrive la posa. Rosso `__CPM_NO_G2224`.
+- **2225** · Spogliatoio: il piede in spinta scattava quando `_piedi1716` lo prendeva quasi verticale (ora sfuma fra 59 e 72 gradi) e le braccia del mister saltavano dopo l'applauso (ora in 0,6 s). Rosso `__CPM_NO_G2225`.
+- **2226** · Ritiro, tiri: il portiere restava disteso e ricompariva in piedi al centro. Ora si rialza, torna in porta camminando e riprende la guardia. Il corpo specchiato passa dalla regola delle spalle raddrizzato e poi rispecchiato (i quaternioni di mondo di un corpo specchiato non sono rotazioni). Rosso `__CPM_NO_G2226`. Foto `portiere-ritiro-2226-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+Guardiano `npm run fluidita-2224` (verde + tre rossi, circa 2 minuti e mezzo).
+Controlli adattati: `infermeria-1018` (mani ammesse 3 cm di strada, piedi sempre 5 mm), `ufficio-862` (lo spostamento della testa pesa un quarto, mani sempre entro 0,5 cm), `lettino-2156` (il rosso deve far cadere A e B: l'orlo non distingue più i due bracci, già così sulla 7.999.700).
+Trovato e corretto dai controlli: nella foto della firma le braccia tornavano davanti alla sciarpa.
+Rosso già sulla base: `piedi-a-terra-1716`. Oltre 9 minuti qui, non giudicato: `ritiro-518`.

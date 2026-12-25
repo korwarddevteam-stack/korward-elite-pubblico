@@ -236,6 +236,8 @@ function fondoClub106(col){
 /* [giro 108 · collaudo grafico 180] UN INTERRUTTORE ROSSO PER OGNI CORREZIONE: _no108("02") e' vero sotto window.__CPM_NO_G108_02
    e rimette la grafica della 7.999.179 su quel solo difetto (prova del rosso del guardiano collaudo-108). */
 function _no108(k){try{return typeof window!=='undefined'&&!!window['__CPM_NO_G108_'+k];}catch(_e){return false;}}
+/* [giro 1976 PO-2203] apertura degli highlights da vicino: rosso __CPM_NO_G1976 (camera in src/12, testo in src/15) */
+function _no1976(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1976;}catch(_e){return false;}}
 /* il velo dell'inchiostro per il testo secondario: sullo stesso fondo, mai un grigio inventato */
 function inkVelo945(ink,q){return ink==='#ffffff'?('rgba(255,255,255,'+q+')'):((_g110(23)?'rgba(13,15,20,':'rgba(15,23,42,')+q+')');}
 /* [giro 168 · PO-363] IL VELO DEL COLORE DEL CLUB. La riga tua della classifica chiamava inkVelo945(club.c) — ma inkVelo945 vuole un
@@ -332,6 +334,10 @@ let _rs909c=null;
 function riduciScossa909(){if(typeof window!=='undefined'&&window.__CPM_NO_G909)return false;if(_rs909c!==null)return _rs909c;let v=null;try{v=localStorage.getItem('cpm-riduci-scossa');}catch(_e){}
   if(v==='1')_rs909c=true;else if(v==='0')_rs909c=false;else{let s=false;try{s=!!(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_e){}_rs909c=s;}
   return _rs909c;}
+/* [giro 2248 PO-2475] «SENZA FRETTA»: preferenza del DISPOSITIVO (localStorage cpm-senza-fretta, niente SAVE bump). Spenta di default: il ritmo
+   resta quello di sempre (9/12/16 s). Accesa, il tempo per scegliere la giocata negli highlights e' x4 (36/48/64 s): chi legge piano
+   o gioca per la prima volta non perde l'azione. Chi cambia la durata della scelta passa da durataEsitazione221. Rosso window.__CPM_NO_G2248. */
+function senzaFretta2248(){if(typeof window!=='undefined'&&window.__CPM_NO_G2248)return false;try{return localStorage.getItem('cpm-senza-fretta')==='1';}catch(_e){return false;}}
 function impostaScossa909(on){try{localStorage.setItem('cpm-riduci-scossa',on?'1':'0');}catch(_e){}_rs909c=!!on;}
 function dimenticaScossa909(){_rs909c=null;}
 function applicaTesto234(on){const k=on===true?1.3:(on===15?1.15:on===30?1.3:1);for(const n in FS_BASE234)FS[n]=Math.round(FS_BASE234[n]*k);}

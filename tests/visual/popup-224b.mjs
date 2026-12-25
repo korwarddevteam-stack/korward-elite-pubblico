@@ -5,7 +5,9 @@
    stanno in un riquadro della home (fuori dalla finestra [data-cpm=pop224]) e quale titolo ha la finestra; poi si risponde col
    primo pulsante della finestra, come farebbe il giocatore, fino a 6 finestre per settimana.
    VERDE (__CPM_POP224): 0 letture in home dei quattro titoli, almeno una finestra con uno dei quattro.
-   ROSSO (__CPM_NO_POP224B): i quattro tornano riquadri → almeno una lettura in home. Uso: node popup-224b.mjs */
+   ROSSO (__CPM_NO_POP224B): i quattro tornano riquadri → almeno una lettura in home. Uso: node popup-224b.mjs
+   [giro 2164] qui si prova la coda delle finestre da sola: la regola «una finestra da sola a settimana» (__CPM_NO_G2164 la spegne)
+   ha il suo guardiano, finestre-2164. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
@@ -14,7 +16,7 @@ const srv = await startServer(); const b = await launchBrowser(); const esito = 
 for (const rosso of [false, true]) {
   const ctx = await b.newContext({ viewport: { width: 375, height: 812 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(s => { window.__CPM_GLB = false; window.__CPM_POP224 = 1; if (s.r) window.__CPM_NO_POP224B = 1; try { localStorage.setItem('cpm-v3', JSON.stringify(s.save)); } catch (e) {} }, { r: rosso, save });
+  await page.addInitScript(s => { window.__CPM_GLB = false; window.__CPM_POP224 = 1; window.__CPM_NO_G2164 = 1; if (s.r) window.__CPM_NO_POP224B = 1; try { localStorage.setItem('cpm-v3', JSON.stringify(s.save)); } catch (e) {} }, { r: rosso, save });
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
