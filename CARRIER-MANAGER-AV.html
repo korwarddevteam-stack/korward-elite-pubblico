@@ -81099,6 +81099,34 @@ if(typeof window!=='undefined'){window.__CPM_VIGILIA2513=vigiliaClub2513;window.
 function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
 const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
 function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
+/* [giro 2524 · PO-2751] titolo grande delle scene: col testo grande «CAMPIONI» si spezzava a meta' («CAMPI / ONI»). Qui la parola piu'
+   lunga deve stare intera: se esce, il corpo scende finche' ci sta (mai sotto 18 px). Rosso __CPM_NO_G2524 */
+/* [giro 2524] la lista dei 23 in due colonne: se col testo grande un nome o un reparto non ci sta («CENTROCAN…», «M. Collau…»), una colonna sola che scorre */
+function _colonne2524(el){
+  if(!el||(typeof window!=="undefined"&&window.__CPM_NO_G2524))return;
+  try{el.style.gridTemplateColumns="minmax(0,1fr) minmax(0,1fr)";
+    const stretto=[...el.querySelectorAll("span,div")].some(x=>x.children.length===0&&(x.textContent||"").trim()&&(x.scrollWidth>x.clientWidth+1||x.getBoundingClientRect().height>parseFloat(getComputedStyle(x).fontSize)*1.9));
+    if(stretto)el.style.gridTemplateColumns="minmax(0,1fr)";}catch(e){}
+}
+function _scorre2524(el){
+  if(!el)return;
+  const fit=()=>{try{if(!el.isConnected)return;const k=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");if(!k.length)return;
+    let t=1e9,b=-1e9;for(const c of k){const r=c.getBoundingClientRect();if(r.height<=0)continue;t=Math.min(t,r.top);b=Math.max(b,r.bottom);}
+    const serve=(b-t)>el.clientHeight+1+(el.scrollTop>0?0:0);
+    if(serve&&el.style.overflowY!=="auto"){el.style.overflowY="auto";el.style.overflowX="hidden";}
+    else if(!serve&&el.style.overflowY==="auto"&&el.scrollHeight<=el.clientHeight+1){el.style.overflowY="";el.style.overflowX="";}}catch(e){}};
+  fit();requestAnimationFrame(fit);
+  if(!el._ro2524s&&typeof ResizeObserver!=="undefined"){el._ro2524s=new ResizeObserver(fit);el._ro2524s.observe(el);[...el.children].forEach(c=>el._ro2524s.observe(c));}
+}
+function _parolaIntera2524(el,base){
+  base=base||FS.display;
+  if(!el||(typeof window!=="undefined"&&window.__CPM_NO_G2524))return;
+  const fit=()=>{try{if(!el.isConnected)return;el.style.overflowWrap="normal";el.style.fontSize=base+"px";
+    let px=parseFloat(getComputedStyle(el).fontSize)||32,k=1;
+    for(let i=0;i<14&&el.scrollWidth>el.clientWidth+1&&px*k>18;i++){k*=0.9;el.style.fontSize=(base*k)+"px";}
+    if(el.scrollWidth>el.clientWidth+1)el.style.overflowWrap="anywhere";}catch(e){}};
+  fit();if(!el._ro2524&&typeof ResizeObserver!=="undefined"){el._ro2524=new ResizeObserver(()=>fit());el._ro2524.observe(el.parentNode||el);}
+}
 function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const club=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[nation])||{id:"xx-nt",nat:nd.flag};
@@ -81154,7 +81182,7 @@ function Convocati2461({dati,onChiudi}){
   if(k==="annuncio")corpo=(<div key="an" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
       {flash(9,1)}
       <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>Sala stampa della Federazione · {S.nation}</div>
-      <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both",textTransform:"uppercase"}}>{S.torneo}</div>
+      <div ref={el=>_parolaIntera2524(el,FS.displayLg)} style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both",textTransform:"uppercase",maxWidth:"100%"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .7s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.1s both"}}>{S.ct} sta per annunciare i {S.n} convocati.</div>
     </div>);
@@ -81169,21 +81197,21 @@ function Convocati2461({dati,onChiudi}){
     </div>);
   else if(k==="lista"){const perGruppo=S.gruppi.filter(g=>torneo||g.r===S.rep);let pos=0;
     corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative"}}>
-      {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:-40,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
+      {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:(typeof window!=="undefined"&&window.__CPM_NO_G2524)?-40:0,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
       <div style={{...occh,color:_C2461.fioco,textAlign:"center",marginBottom:SP.sm}}>{torneo?"La lista dei "+S.n+" convocati":"I convocati · "+perGruppo[0].t}</div>
-      <div style={{display:"grid",gridTemplateColumns:torneo?"minmax(0,1fr) minmax(0,1fr)":"minmax(0,1fr)",gap:SP.sm+"px "+SP.md+"px",alignContent:"center",flex:1,minHeight:0}}>
+      <div ref={torneo?_colonne2524:undefined} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)"+(torneo?" minmax(0,1fr)":""),gap:SP.sm+"px "+SP.md+"px",alignContent:"safe center",flex:1,minHeight:0,...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{overflowY:"auto",overflowX:"hidden"})}}>{/* [giro 2524] col testo grande le due colonne dei 23 tagliavano i nomi («M. Collau…»): se non ci stanno diventano una, che scorre */}
         {(torneo?[[perGruppo[0],perGruppo[1]],[perGruppo[2],perGruppo[3]]]:[[perGruppo[0]]]).map((col,ci)=>(
           <div key={"c"+ci} style={{display:"flex",flexDirection:"column",gap:SP.sm,minWidth:0}}>
             {col.filter(Boolean).map(g=>{const da=pos;pos+=g.l.length;return(
               <div key={g.r} style={{minWidth:0}}>
                 <div style={{...occh,color:S.col2==="#fff"||S.col2==="#ffffff"?_C2461.oro:S.col2,borderBottom:"1px solid "+_C2461.riga,paddingBottom:2,marginBottom:2}}>{g.t}</div>
                 {g.l.map((x,j)=>{const i=da+j,on=i<visti;const io=!!x.eroe;return(
-                  <div key={g.r+j} data-cpm={io?"eroe2461":undefined} style={{display:"flex",alignItems:"center",gap:SP.xs,minWidth:0,
+                  <div key={g.r+j} data-cpm={io?"eroe2461":undefined} ref={io&&on&&!(typeof window!=="undefined"&&window.__CPM_NO_G2524)?(el=>{if(el&&!el._sv2524){el._sv2524=1;try{el.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}}):undefined}/* [giro 2524] se la lista scorre, il tuo nome viene a vista */ style={{display:"flex",alignItems:"center",gap:SP.xs,minWidth:0,...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{flexWrap:"wrap",columnGap:SP.xs}),
                     padding:io?"3px "+SP.xs+"px":(torneo?"2px 0":"4px 0"),borderRadius:RAD.xs,opacity:on?1:0,transform:on?"none":"translateX(-10px)",transition:"opacity .18s,transform .18s",
                     background:io&&on?_C2461.oro:"transparent",animation:io&&on?"cpm2461Eroe .6s ease-out both":"none",transformOrigin:"left center"}}>
                     <span style={{fontSize:torneo?FS.body:FS.subhead,fontWeight:io?FW.black:FW.semibold,color:io?_C2461.oroScuro:_C2461.testo,
-                      overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",minWidth:0}}>{torneo?_nomeCorto2461(x.n):x.n}</span>
-                    {!torneo&&x.c&&<span style={{fontSize:FS.caption,color:io?_C2461.oroScuro:_C2461.fioco,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",marginLeft:"auto"}}>{x.c}</span>}
+                      overflow:"hidden",textOverflow:"ellipsis",whiteSpace:(typeof window!=="undefined"&&window.__CPM_NO_G2524)?"nowrap":"normal",overflowWrap:"break-word",minWidth:0}}>{torneo?_nomeCorto2461(x.n):x.n}</span>
+                    {!torneo&&x.c&&<span style={{fontSize:FS.caption,color:io?_C2461.oroScuro:_C2461.fioco,whiteSpace:(typeof window!=="undefined"&&window.__CPM_NO_G2524)?"nowrap":"normal",overflow:"hidden",textOverflow:"ellipsis",marginLeft:"auto",textAlign:"right"}}>{x.c}</span>}
                   </div>);})}
               </div>);})}
           </div>))}
@@ -81214,8 +81242,8 @@ function Convocati2461({dati,onChiudi}){
   else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
       {Array.from({length:28},(_, i)=><span key={"st"+i} style={{position:"absolute",left:((i*37+i*i*7)%96+2)+"%",top:((i*17+i*i*3)%48+2)+"%",width:i%5?2:3,height:i%5?2:3,borderRadius:RAD.pill,background:"#ffffff",opacity:.25+((i*13)%6)/10,pointerEvents:"none"}}/>)}
       <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>{S.torneo}{S.host?" · "+S.host:""} · la notte prima</div>
-      <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,textTransform:"uppercase",animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both"}}>{S.fase==="final"?"Finale":"Semifinale"}</div>
-      <div style={{display:"flex",alignItems:"center",gap:SP.md,fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo,animation:"cpm2461In .5s ease-out .8s both"}}>
+      <div ref={el=>_parolaIntera2524(el,FS.displayLg)} style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,textTransform:"uppercase",maxWidth:"100%",animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both"}}>{S.fase==="final"?"Finale":"Semifinale"}</div>
+      <div style={{display:"flex",alignItems:"center",gap:SP.md,fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo,animation:"cpm2461In .5s ease-out .8s both",...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{flexWrap:"wrap",justifyContent:"center",rowGap:2,maxWidth:"100%"})}}>
         <span>{S.flag}</span><span style={{fontSize:FS.bodyLg}}>{S.nation}</span><span style={{fontSize:FS.small,color:_C2461.oro}}>contro</span><span style={{fontSize:FS.bodyLg}}>{S.opp}</span><span>{S.oppFlag}</span></div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.oro,fontWeight:FW.bold,animation:"cpm2461In .5s ease-out 1.3s both"}}>{S.fase==="final"?"Domani si gioca per il titolo":"Domani c'è in palio la finale"}</div>
     </div>);
@@ -81225,8 +81253,8 @@ function Convocati2461({dati,onChiudi}){
         background:["#fcd34d","#f8fafc",S.col,S.col2,"#16a34a","#38bdf8"][i%6],animation:"cpmFesta942 "+(2.2+((i*13)%16)/10).toFixed(2)+"s linear infinite",animationDelay:(-((i*29)%40)/10).toFixed(2)+"s",pointerEvents:"none"}}/>)}
       {oro&&flash(8,5)}
       <div style={{fontSize:FS.hero,lineHeight:1,animation:"cpm2461Zoom .8s cubic-bezier(.2,0,0,1) both"}}>{oro?"🏆":arg?"🥈":S.flag}</div>
-      <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · "+S.host:""}</div>
-      <div style={{fontSize:FS.display,fontWeight:FW.black,lineHeight:1.1,maxWidth:"80%",margin:"0 auto",overflowWrap:"anywhere",textTransform:"uppercase",color:oro?_C2461.oro:arg?"#d7dde6":_C2461.testo,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .3s both"}}>{S.titoloGrande}</div>
+      {(typeof window!=="undefined"&&window.__CPM_NO_G2525)&&<div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · "+S.host:""}</div>}{/* [giro 2525 · PO-2752] tolta la riga «Mondiale · Germania» sopra «Finale persa»: torneo e paese li dice gia' il titolo in alto («Fine del Mondiale · … in Germania») e la striscia «Ultim'ora» (richiesta di Antonio 25/12: niente informazioni ripetute). Rosso __CPM_NO_G2525 */}
+      <div lang="it" ref={_parolaIntera2524} style={{fontSize:FS.display,fontWeight:FW.black,lineHeight:1.1,maxWidth:"80%",margin:"0 auto",overflowWrap:"anywhere",textTransform:"uppercase",color:oro?_C2461.oro:arg?"#d7dde6":_C2461.testo,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .3s both"}}>{S.titoloGrande}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .5s ease-out 1s both"}}>{S.flag} {S.nation}{S.opp?(oro?" batte ":" contro ")+S.opp+" "+S.oppFlag:""}</div>
     </div>);}
   else if(k==="numeri")corpo=(<div key="nu" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.lg,textAlign:"center"}}>
@@ -81242,18 +81270,18 @@ function Convocati2461({dati,onChiudi}){
     </div>);
   else if(k==="cammino")corpo=(<div key="ca" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.sm,maxWidth:320,width:"100%",margin:"0 auto"}}>
       <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>Il cammino fin qui</div>
-      {(S.cammino||[]).map((x,i)=>(<div key={"cm"+i} style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+      {(S.cammino||[]).map((x,i)=>(<div key={"cm"+i} style={{display:"flex",alignItems:"center",gap:SP.md,...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{flexWrap:"wrap",rowGap:2})/* [giro 2524] se il nome non ci sta accanto alla fase va sulla riga sotto, intero */,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
         background:"rgba(255,255,255,0.06)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.3+i*0.45).toFixed(2)+"s both"}}>
         <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase",minWidth:78}}>{x.et}</span>
         {x.f&&<span style={{fontSize:FS.subhead,lineHeight:1}}>{x.f}</span>}
-        <span style={{fontSize:FS.bodyLg,fontWeight:FW.semibold,color:_C2461.testo,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.o||""}</span>
-        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:chi&&!x.ok?"#fca5a5":_C2461.testo,fontVariantNumeric:"tabular-nums"}}>{x.d}</span></div>))}
-      {vig&&<div style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,background:_C2461.oro,
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.semibold,color:_C2461.testo,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{whiteSpace:"normal",flex:"1 1 7em",lineHeight:1.2})/* [giro 2524] col testo grande l'avversario diventava «Sv…» / «A…»: va a capo */}}>{x.o||""}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:chi&&!x.ok?"#fca5a5":_C2461.testo,fontVariantNumeric:"tabular-nums",...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{marginLeft:"auto"})}}>{x.d}</span></div>))}
+      {vig&&<div style={{display:"flex",alignItems:"center",gap:SP.md,...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{flexWrap:"wrap",rowGap:2}),padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,background:_C2461.oro,
         animation:"cpm2461In .4s ease-out "+(0.3+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>
         <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oroScuro,textTransform:"uppercase",minWidth:78}}>{S.fase==="final"?"Finale":"Semifinale"}</span>
         <span style={{fontSize:FS.subhead,lineHeight:1}}>{S.oppFlag}</span>
-        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{S.opp}</span>
-        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro}}>domani</span></div>}
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:(typeof window!=="undefined"&&window.__CPM_NO_G2524)?"nowrap":"normal",...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{flex:"1 1 6em"})}}>{S.opp}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro,...((typeof window!=="undefined"&&window.__CPM_NO_G2524)?{}:{marginLeft:"auto"})}}>domani</span></div>}
       {vig&&S.golT!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2463)&&<div data-cpm="gol2463" style={{textAlign:"center",fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.testo,marginTop:SP.xs,
         animation:"cpm2461In .4s ease-out "+(0.6+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>{S.golT>0?"I tuoi gol nel torneo: "+S.golT:"Il tuo primo gol nel torneo può arrivare domani"}{S.capitano?" · con la fascia al braccio":""}</div>}
     </div>);
@@ -81285,6 +81313,8 @@ function Convocati2461({dati,onChiudi}){
       </div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out 1.4s both"}}>{S.idx>0?"La prossima è contro "+S.opp+".":"Si comincia contro "+S.opp+"."}</div>
     </div>);
+  /* [giro 2524 · PO-2751] col testo grande (360 px, 200%) il corpo di un momento era piu' alto dello spazio e, centrato, usciva sopra e sotto: copriva il titolo e spingeva «Torna al club» fuori dallo schermo. Ora il corpo non supera lo spazio, si centra solo se ci sta (safe center) e scorre dentro SOLO quando il contenuto non ci sta (i coriandoli che cadono non contano: con lo scorrimento sempre acceso allungavano il corpo). Rosso __CPM_NO_G2524 */
+  if(corpo&&corpo.props&&!(typeof window!=="undefined"&&window.__CPM_NO_G2524)){const _st2524=corpo.props.style||{};corpo=React.cloneElement(corpo,{ref:_scorre2524,style:{..._st2524,minHeight:0,...(_st2524.justifyContent==="center"?{justifyContent:"safe center"}:{})}});}
   const ultimo=b>=beats.length-1;
   return(
     <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,display:"flex",flexDirection:"column",

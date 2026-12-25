@@ -43,7 +43,23 @@ async function settimana(page, W, X) {
   for (let i = 0; i < 25; i++) { const ok = await page.evaluate((w) => { const C = window.__CPM_CAREER; return !!C.thisWeekMd() && C.snapshot().week === w; }, W).catch(() => false); if (ok) break; await sleep(200); }
 }
 async function caso(C, init) {
-  const A = await apriCarriera166({ init, nome: 'Marco Collaudini', reseed: 2461, vp: { width: 384, height: 758 }, dsf: FOTO ? 2 : 1 });
+  /* [giro 2524 · PO-2751] CPM_GRANDE=1: telefono stretto (360x758) col testo al 200%; CPM_NO2524=1 arma il rosso __CPM_NO_G2524 (lanciati da testo-2524.mjs) */
+  const A = await apriCarriera166({ init: { ...init, ...(process.env.CPM_NO2524 ? { __CPM_NO_G2524: true } : {}), ...(process.env.CPM_NO2525 ? { __CPM_NO_G2525: true } : {}) }, nome: 'Marco Collaudini', reseed: 2461, ...(process.env.CPM_GRANDE ? { vp: { width: 360, height: 758 }, mobile: true, dsf: 1 } : { vp: { width: 384, height: 758 }, dsf: FOTO ? 2 : 1 }) });
+  if (process.env.CPM_GRANDE) await A.page.addStyleTag({ content: 'html{-webkit-text-size-adjust:200%!important;text-size-adjust:200%!important}' });
+    if (process.env.CPM_GRANDE) await A.page.evaluate(() => { window.__G2524M = 1; const G = window.__G2524 = { visti: 0, vai: 0, sovra: 0, taglio: 0, chi: '' };
+      setInterval(() => { const el = document.querySelector('[data-cpm="festa2461"]'); if (!el) return;
+        const anim = document.getAnimations().some(a => a.playState === 'running' && /^cpm2461(Zoom|In)/.test(a.animationName || '')); if (!anim) G.visti++;
+        const H = innerHeight, testa = el.children[1], corpo = [...el.children].find(c => c.style && c.style.flex && String(c.style.flex).startsWith('1'));
+        const vai = document.querySelector('[data-cpm="vai2461"]'); if (vai) { const r = vai.getBoundingClientRect(); const f = Math.round(r.bottom - H - (vai.getAnimations().some(a => a.playState === 'running') ? 16 : 0)); if (f > G.vai) { G.vai = f; G.chi = 'Torna/Verso fuori di ' + f + ' px'; } }
+        if (testa && corpo && getComputedStyle(corpo).overflowY === 'visible') { const cr = corpo.getBoundingClientRect(); let mn = 1e9, mx = -1e9; for (const c of corpo.children) { if (getComputedStyle(c).position === 'absolute') continue; const r = c.getBoundingClientRect(); if (r.height > 0) { mn = Math.min(mn, r.top); mx = Math.max(mx, r.bottom); } }
+          const s = Math.round(Math.max(cr.top - mn, mx - cr.bottom)); if (s > 16 && s > G.sovra) { G.sovra = s; G.chi = 'il corpo esce dal suo spazio di ' + s + ' px'; } }
+        { let mx = -1e9; for (const c of el.children) { if (c.tagName === 'STYLE' || getComputedStyle(c).position === 'absolute') continue; const r = c.getBoundingClientRect(); if (r.height > 0) mx = Math.max(mx, r.bottom); }
+          const f = Math.round(mx - H - (anim ? 16 : 0)); if (f > G.vai) { G.vai = f; G.chi = 'la scena esce dallo schermo di ' + f + ' px'; } }
+        if (testa && testa.scrollHeight > testa.clientHeight + 2) { const s = testa.scrollHeight - testa.clientHeight; if (s > G.sovra) { G.sovra = s; G.chi = 'titolo schiacciato di ' + s + ' px'; } }
+        if (anim) return;
+        const sc = window.__CPM_SCENA2461; if (sc && sc.beat === 'fine' && testa && corpo) { const m = /FINE DELL?A? (.+?)( ·|$)/i.exec((testa.innerText || '').replace(/\s+/g, ' ')); if (m && (corpo.innerText || '').toUpperCase().includes(m[1].toUpperCase())) { G.ripete = (G.ripete || 0) + 1; G.chi = '«' + m[1] + '» ripetuto sotto il titolo'; } }
+        el.querySelectorAll('span,div').forEach(x => { const st = getComputedStyle(x); if (st.textOverflow === 'ellipsis' && x.scrollWidth > x.clientWidth + 1 && x.children.length === 0) { G.taglio++; G.chi = 'tagliato «' + x.innerText.slice(0, 20) + '»'; } });
+      }, 120); });
   const O = { k: C.k, nome: C.nome };
   try {
     if (!A.W) throw new Error('nessuna settimana con giornata di lega');
@@ -56,7 +72,7 @@ async function caso(C, init) {
           const e = el.querySelector('[data-cpm="eroe2461"]'); if (e && getComputedStyle(e).opacity > 0.9) { V.eroe = true; V.nome = e.innerText; }
           if (/C'È IL TUO NOME/i.test(el.innerText)) V.sosta = true;
           const cm = el.innerText.match(/Il cammino fin qui/i) ? (el.innerText.match(/Girone|Ottavi|Quarti|Semifinale|Finale/gi) || []).length : 0; V.cammino = Math.max(V.cammino | 0, cm);
-          el.querySelectorAll('*').forEach(x => { if (x.tagName === 'SPAN' && x.style.position === 'absolute') return; if (x.closest('[clip-path]')) return; if (x.closest('[style*="overflow: hidden"]') && x.style.position === 'absolute') return; const r = x.getBoundingClientRect(); if (r.width > 0 && r.right > V.larga) { V.larga = Math.round(r.right); V.chi = (x.tagName + ' ' + (x.innerText || '').slice(0, 30)); } }); }
+          if (!(window.__G2524M && document.getAnimations().some(a => a.playState === 'running' && /^cpm2461(Zoom|In)/.test(a.animationName || '')))) el.querySelectorAll('*').forEach(x => { if (x.tagName === 'SPAN' && x.style.position === 'absolute') return; if (x.closest('[clip-path]')) return; if (x.closest('[style*="overflow: hidden"]') && x.style.position === 'absolute') return; const r = x.getBoundingClientRect(); if (r.width > 0 && r.right > V.larga) { V.larga = Math.round(r.right); V.chi = (x.tagName + ' ' + (x.innerText || '').slice(0, 30)); } }); }
         if (!el && V.vista != null && V.chiusa == null) V.chiusa = t; }, 60); });
     if (C.porta === 'prompt') await A.page.evaluate(() => window.__CPM_CAREER.apriPartita('starter', 'national'));
     else if (C.porta === 'coppa') { await A.page.evaluate(t => window.__CPM_CAREER.apriPartita('starter', t), C.md.type);
@@ -77,11 +93,13 @@ async function caso(C, init) {
     const r = await A.page.evaluate(() => ({ V: window.__V2461 }));
     O.V = r.V; O.tocco = tocco;
   } catch (e) { O.err = String(e.message).slice(0, 160); }
+  if (process.env.CPM_GRANDE) O.G = await A.page.evaluate(() => window.__G2524 || null).catch(() => null);
   O.errs = A.errs ? A.errs.slice(0, 3) : [];
   await A.b.close().catch(() => {}); A.srv.close();
   return O;
 }
-const giudica = (C, O) => { const V = O.V || {}; const base = !!O.arrivo && !O.err && !(O.errs || []).length && V.vista != null && V.chiusa != null && V.larga <= V.vw;
+const _g2524 = (O) => { const G = O.G; const ok = !!G && G.visti > 3 && G.vai <= 0 && G.sovra <= 1 && G.taglio === 0 && !G.ripete; if (process.env.CPM_GRANDE) console.log(`    testo 200% a 360 px: G2524 ${ok ? 'ok' : 'NO'} · fotogrammi fermi ${G ? G.visti : 0} · fuori schermo ${G ? G.vai : '?'} px · titolo schiacciato o corpo fuori ${G ? G.sovra : '?'} px · tagli ${G ? G.taglio : '?'} · ripetuto ${G ? (G.ripete || 0) : '?'}${G && G.chi ? ' · ' + G.chi : ''}`); return ok; };
+const giudica = (C, O) => { if (process.env.CPM_GRANDE && !_g2524(O)) return false; const V = O.V || {}; const base = !!O.arrivo && !O.err && !(O.errs || []).length && V.vista != null && V.chiusa != null && V.larga <= V.vw;
   if (C.nessuna) return !!O.arrivo && !O.err && !(O.errs || []).length && V.vista == null;
   if (!base) return false;
   if (C.vig) return JSON.stringify(V.beats) === JSON.stringify(C.beats) && V.cammino >= 3;
