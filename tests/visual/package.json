@@ -2306,6 +2306,7 @@
     "volta-2628": "node volta-2628.mjs",
     "naturale-2629": "node naturale-2629.mjs",
     "ginocchio-2769": "node ginocchio-2769.mjs",
+    "maschera-2773": "node maschera-2773.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

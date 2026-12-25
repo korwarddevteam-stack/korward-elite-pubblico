@@ -748,3 +748,12 @@ Sonda nuova `corpo-2629.mjs` (orologio finto a 1/30 s): piede appoggiato che str
 - Correzione: la correzione del ginocchio rispetto alla clip cambia al massimo di 200 gradi al secondo; la gamba non resta mai piu' lunga del dovuto di oltre 2,4 cm.
 - Dopo: presentazione 3 scatti → 0, spogliatoio 8 → 2 (massimo 5,5 cm). Costo: allo spogliatoio, in un solo fotogramma d'appoggio, la punta scende 0,6 cm in piu' (-3,6 contro -3,0).
 - Guardiano `ginocchio-2769` (verde + rosso `__CPM_NO_G2769`); passi-1718 verde.
+
+## Giro 2773 · PO-3000: la maschera dell'ossigeno aderisce al viso
+Antonio 25/12: «La maschera dell'ossigeno. Quando urlo non è disegnata molto bene, non è attaccata al viso. Mi raccomando, tutti i dettagli delle scene 3D.»
+- Dove: test da sforzo del centro (preparatore, livello 3), unica scena del gioco con la maschera; l'eroe corre per tutta la scena, non c'e' un momento da fermo.
+- Causa: la maschera era una palla appesa davanti al naso (bordo fino a 58 mm dalla pelle, bocca scoperta), con una fascia sola all'altezza sbagliata e nessun tubo.
+- Correzione (src/16 `_viso2773`, `_maschera2773`, `_tubo2773`): il guscio e' costruito sulla forma del viso di quell'eroe, dalla radice del naso al mento, con bordo morbido, due valvole e raccordo; due elastici (sopra l'orecchio e sotto il lobo) che girano sulla testa; tubo corrugato fino all'analizzatore sul tappeto, che segue la corsa. Bordo ed elastici si muovono con la pelle; quando arriva il volto vero la maschera si rifa' su quello.
+- Misure in corsa, tre volti: bordo a 1,7 mm dalla pelle, viso mai fuori dal guscio, elastici entro 7,6 mm, mano mai a meno di 9 cm dal tubo.
+- Guardiano `maschera-2773`, rosso `__CPM_NO_G2773`. Verdi: staff-2576, memoria-2576, prova-2579, mappa-unica, test:logic 81/0. Guardati a occhio sette volti (barba, ricci, chiari, scuri). Non girati: gate completo, partita-vera.
+- Foto: maschera-2773.jpg.
