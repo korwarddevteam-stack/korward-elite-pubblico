@@ -22,7 +22,7 @@ const PROPS = { ritiro: { nomi: { eroe: 'Marco Ferrante', mister: 'Carlo Bruni',
 /* per scena: { ruolo: { n, dE, dL, f:[rapporto viso/avambraccio in lineare] } } */
 export async function misura(b, porta, s0, { passi = [60, 120, 200], flag = [], corpo = null, foto = [], eti = '-v79' } = {}) {
   const [s, tod] = s0.split('@');/* ritiro@day, ritiro@dusk */
-  const r = await apri(b, porta, s, { props: PROPS[s] || {}, dsf: 2, sec: Math.max(...passi) / 30 + 0.2, foto, eti, flag, conta: CONTA(passi), pagina: p => p.addInitScript(([v, t]) => { if (v) window.__CPM_CORPO1879 = v; if (t) window.__CPM_TOD = t; }, [corpo, tod]) });
+  const r = await apri(b, porta, s, { props: PROPS[s] || {}, dsf: +(process.env.DSF || 2), sec: Math.max(...passi) / 30 + 0.2, foto, eti, flag, conta: CONTA(passi), pagina: p => p.addInitScript(([v, t]) => { if (v) window.__CPM_CORPO1879 = v; if (t) window.__CPM_TOD = t; window.__CPM_EROE23 = { nome: 'Prova Eroe', volto: null, avatarId: 3, ruolo: 'Attaccante' }; }, [corpo, tod]) });
   const G = r.g1878 || { c: [] }, o = {}; for (const [n, c, mano, avb, viso, gamba] of G.c) { if (process.env.DETT && viso && (avb || mano)) console.log(s, n, c, 'viso', String(viso), 'avb', String(avb), dE(avb, viso), 'mano', String(mano), dE(mano, viso));
     if (!viso || !avb) continue; const k = c.split(' ')[0], q = o[k] = o[k] || { dE: [], dL: [], r: [[], [], []] }; q.dE.push(dE(avb, viso)); q.dL.push(dL(avb, viso)); for (const j of [0, 1, 2]) q.r[j].push(lin(viso[j]) / lin(avb[j])); }
   const out = {}; for (const k in o) out[k] = { n: o[k].dE.length, dE: mediana(o[k].dE), dL: mediana(o[k].dL), f: o[k].r.map(x => +mediana(x).toFixed(3)) }; if (G.err || r.err1610) out.err = G.err || r.err1610; return out;

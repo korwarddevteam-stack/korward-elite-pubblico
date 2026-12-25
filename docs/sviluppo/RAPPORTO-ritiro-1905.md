@@ -203,3 +203,32 @@ Sonda `inquadra-1914.mjs` estesa: per i protagonisti (alti almeno metà del più
 - Correzione (src/16 `AutografiStage883`, `_fov`): con lo schermo più alto che largo il campo orizzontale non scende sotto tan 0,277 (`_FILA2040`), tetto 68; orizzontale invariato. 3→0 a ogni misura verticale, 1→0 su tablet. Costo: la fila è più piccola (altezza 0,31→0,255 a 384). Foto `autografi-fila-prima-dopo.jpg`.
 - Guardiano `npm run autografi-2040` (riga src/16), rosso `__CPM_NO_G2040`. Verdi: autografi-1877, autografi-1023, autografi-883, orizzontale-1914, test:logic, mappa-unica.
 - Panchine 2107-2108 non ancora su main: da provare quando arrivano. Zona mista dell'intervista: in rifacimento, da provare alla riconsegna.
+
+## Giro 2041 (PO-2268): zona mista col telefono in orizzontale
+
+Misurato con `zm-2041.mjs` sul ramo della zona mista (d217bce3), corpi accesi, 5 istanti per misura:
+- in verticale (360, 384, 412, anche col testo +30%) e sul tablet la zona mista e' a posto; le risposte si raggiungono sempre;
+- a 915x412 la scena era una striscia di 50 px sotto il foglio della domanda (teste coperte 10 su 10, mani 40, spalle 40);
+- a 740x360 scena 155 px e mani sotto il foglio.
+
+Correzione (src/16, `pc416`/`_oriz2041`): da 640 px di larghezza, schermo largo almeno 1,25 volte l'altezza e basso meno di 600 px,
+l'impaginazione del PC (giro 416): scena a sinistra, foglio a destra largo meta' schermo (300-520 px). Dopo: 915x412 scena 279 px,
+740x360 220 px, zero parti coperte. Guardiano `npm run zona-mista-2041` (verde e rosso `__CPM_NO_G2041`). Verdi: zona-mista-2048
+(verde e rosso), intervista-pc-416, test:logic, mappa-unica. Foto: zona-mista-orizzontale-prima-dopo-2041.jpg. Commit d1f990ad.
+
+## Giro 2042 (PO-2269): le panchine nuove (2107-2108) non coprono nessuno — solo misura
+
+Sonda `pa-2042.mjs` (tunnel-245 + testimone dei corpi coperti da panchina/pensilina), corpi accesi, ingresso in campo e sostituzione,
+panchine di prima (main 7.999.691) contro panchine nuove (c8eyn1 815c69b6):
+
+| Misura | Ingresso: coperte prima / dopo | Sostituzione, scelta: mani+teste coperte prima / dopo |
+|---|---|---|
+| 412x915 | 0 / 0 | 89 / 58 |
+| 360x640 | 0 / 0 | 232 / 169 |
+| 915x412 | 0 / 0 | 23 / 0 |
+| 820x1180 | 0 / 0 | 20 / 22 |
+
+All'ingresso nessuno e' coperto, con le panchine vecchie e con le nuove; nessun tratto fuori quadro nuovo. Il residuo della
+sostituzione c'era gia': la camera segue il sostituto da dietro la panchina e chi sta sotto la pensilina (x -6,5, z -36,2) o
+appena oltre si vede attraverso la panchina. Non e' un difetto delle panchine nuove: nessuna correzione. Foto
+panchine-ingresso-prima-dopo-2042.jpg (360, 412, 915x412, tablet; prima a sinistra, dopo a destra).

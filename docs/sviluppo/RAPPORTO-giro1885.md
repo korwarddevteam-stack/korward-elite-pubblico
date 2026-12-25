@@ -181,3 +181,103 @@ Su main 2e358214, con il giro 1855 dell'altro thread, il pallone arriva sul dife
 **Misura.** Distanza dalla porta della conclusione: gi28 8,6 u (incornata vicina, era tiro da 29,2) · gi29 19,5 u (era 29,7). Col rosso 29,2 / 29,7.
 
 **Guardiano.** `npm run area-1894` (verde + rosso `__CPM_NO_G1894`). Verdi: gate 14/14 (00001505), consegna-1892, tiro-compagno-1888, ricevente-1284, compagno-1807. Avvisato prima il thread della camera degli highlights.
+
+## Giro 2138 · PO-2365 — nel contropiede i compagni corrono avanti
+
+**Difetto (misurato).** Esito riuscito, 5 s, posizioni logiche dei 22 per fotogramma (misura-1887 + registratore). Scene misurate: gi22 k0 «Sprint e tiro», gi22 k1, gi47 k0, gi125 k0, gi125 k1 «Avanza col pallone di corsa» e gi29 k0 «Lancia il contropiede».
+- I compagni avanzavano in media da 0,5 a 6,7 u, e in gi125 k1 5 su 9 restavano fermi.
+- Davanti all'eroe c'erano 1-2 compagni.
+- In gi22 k0 la punta tornava indietro di 13 u.
+
+Le cause sono due.
+1. Nell'esito i bersagli di reparto leggono il pallone logico della scena (`P.ballX`), che resta fermo al punto di partenza mentre l'azione corre avanti. In più il possesso vale «pallone oltre metà campo», quindi gi29 (che parte a 42) risultava una squadra in difesa.
+2. `mapCineActors` sceglieva come compagno del copione che serve l'eroe da dietro (MATE1 a sx-8) il compagno più vicino all'eroe, cioè la punta, che doveva tornare indietro.
+
+**Correzione (src/12).** Vale nell'esito di un'azione d'attacco con intento progression o through, pallone logico sotto x 70 e niente piazzati. Il riferimento diventa il fronte vero: l'eroe, oppure il pallone se non è in volo, con tetto a 84.
+- Le punte attaccano su tre corsie (26/50/74; quella dell'eroe resta a lui) fino al penultimo avversario, e chi è già avanti e in gioco aspetta.
+- Gli esterni salgono larghi, il mediano accompagna dalla parte libera e la difesa sale in linea, larga.
+- Chi finisce a meno di 8 u da eroe o ricevente si sposta di lato.
+- Anche il ricevente nominato (`_r99`) attacca la corsia.
+- In `mapCineActors` il compagno del copione che parte dietro l'eroe è il più vicino al suo punto.
+
+**Misura (verde → rosso).**
+
+| Scena | Avanzata media | Compagni davanti all'eroe |
+|---|---|---|
+| 22:0 | 22 u (rosso 0,1) | 3 |
+| 47:0 | 20,7 u (rosso 7,4) | 5 |
+| 125:1 | 16,6 u (rosso 7) | 2 |
+| 29:0 | 16,1 u (rosso 3,8) | 5 |
+
+In nessuna scena qualcuno torna indietro. La distanza minima fra compagni a fine esito sale da 1,7-6,2 m a 5-13 m, tranne gi125 k0: 3,3 m fra ricevente e punta all'arrivo del lancio.
+
+**Guardiano.** `npm run contropiede-2138` (verde + rosso `__CPM_NO_G2138`).
+
+**Rimane.** Gli avversari restano ammassati attorno al pallone e non rincorrono verso la propria porta (fatto nel giro 2139).
+
+## Giro 2139 · PO-2366 — nel contropiede gli avversari rientrano
+
+**Difetto (misurato).** Stessa sonda e stesse quattro scene del giro 2138. Gli avversari di movimento si spostavano verso la loro porta di 1,1-2,8 u in media mentre l'eroe ne correva 25. Solo 2-4 su 10 rientravano di oltre 3 u, e in gi125 k1, a fine esito, nessuno stava fra l'eroe e la porta. Restavano coppie di avversari a 2-2,5 m.
+
+**Correzione (src/12, dentro il blocco del 2138).** Chi non è il primo pressatore né l'eletto alla contesa corre verso la sua porta restando fra pallone e porta (non torna mai verso il pallone):
+- i difensori in linea 6-9 u davanti al fronte, su quattro corsie strette verso il centro;
+- i centrocampisti all'altezza del fronte su tre corsie;
+- gli attaccanti che rincorrono fino a 12 u dietro.
+
+In più, due passate allontanano a 5 m chi è troppo vicino. Gli esiti non cambiano: si muove solo chi non recita la scena.
+
+**Misura.**
+
+| Scena | Verso la loro porta (verde) | Rientrati (verde) | Verso la loro porta (rosso) | Rientrati (rosso) |
+|---|---|---|---|---|
+| 22:0 | 8,6 u | 10/10 | 1,1 u | 3/10 |
+| 47:0 | 11,3 u | 9/10 | 1,6 u | 2/10 |
+| 125:1 | 7,4 u | 7/10 | 2,3 u | 4/10 |
+| 29:0 | 13,6 u | 9/10 | 1,9 u | 4/10 |
+
+Fra l'eroe e la porta, a fine esito, restano 5-10 avversari. Distanza minima fra avversari a fine esito: 6,2-7,2 m in 47:0 e 29:0, 2,9 m e 1,7 m in 22:0 e 125:1 (coppie con chi recita: pressatore e difensore del copione).
+
+**Guardiano.** `npm run rientro-2139` (verde + rosso `__CPM_NO_G2139`; `__CPM_NO_G2138` spegne anche questo).
+
+## Giro 2140 / PO-2367 — nell'assist di testa il pallone non si ferma davanti al portiere
+
+Segnalato dal thread della camera (gi108, gi126, assist di testa riuscito). Misurato con misura-1887 (esito riuscito, 9 s): l'eroe serve di
+testa il compagno, che serve il terzo uomo (consegna cross_goal). Il pallone avanzava con un avvicinamento esponenziale, poi restava quasi
+fermo per 43-44 fotogrammi aspettando l'uomo, e scendeva fino a -0,57 sotto il prato. Cause: l'uomo partiva con la velocita' della corsa di
+prima (giro 1894) puntata all'indietro, col bersaglio commesso ancora sul punto vecchio (correva 2 s nel verso sbagliato), e la corsa 1894
+continuava a guidarlo insieme a quella del giro 1892.
+Ora (src/12, rosso `__CPM_NO_G2140`): partita la seconda consegna l'uomo ha una sola guida, parte verso il punto d'incontro (bersaglio
+commesso sul punto, componente all'indietro della velocita' tolta), il pallone avanza col suo avanzamento verso il punto (passo massimo per
+fotogramma) e negli ultimi 5 u va all'uomo; la parabola segue lo stesso avanzamento e non scende sotto 0,22. Esiti invariati (gol in tutte
+e due le scene).
+Guardiano `npm run consegna-2140`: fermata piu' lunga 0 e 4 fotogrammi (rosso 43 e 44), quota minima 0,22 (rosso -0,57).
+Verdi: consegna-1892, area-1894, tiro-compagno-1888, testa-fronte-1890 (verde e rosso), gate.
+
+## Giro 2141 / PO-2368 — il compagno che sbaglia la conclusione non resta impalato
+
+Guardate 14 azioni in 5 partite vere (film-1700, politica «assist», notte, semi 220-224). Il difetto piu' visibile sui compagni: dopo un tiro
+parato (seme 223 highlight 2 «Filtrante») o fuori (seme 221 highlight 1 «Uno-due») il compagno restava fermo nella posa di riposo per 2-3 s
+mentre il pallone rotolava via. Ora (src/12, rosso `__CPM_NO_G2141`) sull'occasione sprecata, 0,3 s dopo la fine del suo gesto di
+conclusione, il compagno fa il disappunto (mani alla testa), lo stesso gesto dell'eroe (_gDisapp, scelto anche per i compagni in
+_scegliGesto23). Esiti invariati.
+Guardiano `npm run compagno-sbaglia-2141`: disappunto in 9 fotogrammi su 65 e 9 su 41 (rosso 0 e 0). Verdi doppio-calcio-1885, frozen-mate, gate.
+Visti, non toccati: nell'«Uno-due» deciso dal motore il compagno tira invece di restituire (e' l'esito del motore); il difensore resta
+accucciato in guardia 2 s dopo il tiro; il portiere non si muove sul tiro fuori.
+
+## Giro 2142 / PO-2369 — «Spazza via il pericolo» è una spazzata, e solo dove c'è un pericolo
+
+Mandato del coordinatore (24/12 22:41): sistemare «Spazza via il pericolo» riuscito (seme 227, highlight 3), con l'eroe che calcia davvero e il pallone che si allontana dalla porta; controllare gli altri interventi riusciti dell'eroe che parlano di rinvio; esiti invariati.
+
+- **Misurato** (film-1700, seme 227 notte, politica «first», h3 «Chiusura immediata» riuscita): il titolo è l'ultima voce di `HL_OVERLAY_POOLS.tackle` (src/05), scelta dal seme. Il pallone stava a **84 su 100**, sulla trequarti avversaria: non era davanti alla nostra porta. L'eroe teneva palla (conduzione del giro 1494/1498) e l'avversario gli tornava addosso.
+- **Altri interventi che parlano di rinvio:** nessuno. Nelle etichette delle azioni e negli altri titoli d'esito le parole spazza/rinvio/allontana non compaiono (solo righe di cronaca BG_MATCH, non toccate).
+- **Correzione 1 (src/15):** con il pallone oltre la metà campo il titolo prende un'altra voce dello stesso gruppo (seme invariato). L'esito non cambia.
+- **Correzione 2 (src/12, blocco `_post31`):** se il titolo parla di spazzata (vicino alla nostra porta) l'eroe vincitore si ferma sul pallone, monta il calcio (`_g2142` nella scelta dei gesti dell'eroe) e il pallone parte al contatto (fase della clip ≥ 0,45, letta dal mixer). Vola 24 u in avanti e 9 verso la fascia, con un campanile di 6,5, poi rimbalza e rotola per 3 u. L'eroe accompagna di un passo e si ferma, senza inseguire il pallone. Il 3D ora riceve il titolo (`hlOvl`).
+- **Guardiano** `npm run spazza-2142`:
+  - A, banco gi138:1 e gi31:0 riusciti col titolo forzato `__CPM_OVL2142`. Verde: pallone via di 25,5 u, eroe 1,4 u, partenza alla fase 0,58. Rosso: 0 u, nessun calcio.
+  - B, partita vera seme 227 h3. Verde: titolo «Spazza via» in 0 fotogrammi su 19. Rosso: 9 su 19.
+  - Il rosso è `__CPM_NO_G2142`.
+- **Controlli:**
+  - Gate verde, 00001505.
+  - `recupero-1494` verde, sia col verde che col rosso.
+  - `conduzione-1498` verde, sia col verde che col rosso.
+- **Visto e non fatto:** il calcio parte circa 1 s dopo la presa, perché prima si chiude il gesto «allungo» della chiusura; a schermo l'eroe controlla e poi spazza. La camera finale (thread regia) resta sull'eroe e non segue il pallone.

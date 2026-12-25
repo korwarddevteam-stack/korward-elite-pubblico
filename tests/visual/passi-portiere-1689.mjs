@@ -5,6 +5,8 @@
    gambe ferme (nessun piede si muove rispetto al bacino piu' del 35% della sua velocita'). Prima: meta' o piu'.
    Verde: <= 0,3 in ogni scena. Rosso (__CPM_NO_G1689): >= 0,4. Una scena in cui il portiere non deve spostarsi (meno di 15 fotogrammi) non si
    giudica; meno di 3 scene giudicate in entrambi i bracci = rosso.
+   [giro 2031] In entrambi i bracci il portiere parte dalla posizione avanzata di prima (__CPM_NO_G2031): con quella nuova su gi97 si sposta quasi
+   niente (6-15 fotogrammi invece di 45-63) e i passi non si potevano giudicare. Le soglie non cambiano.
    CPM_CASI="gi:azione:nome,...". */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -14,7 +16,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 
 async function scena(gi, az, nome, flag) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  if (f) window[f] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day';  window.__CPM_NO_G2031 = 1; if (f) window[f] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M1689; if (M && !r.getRenderTarget() && S.isScene) { try { M.tick(S); } catch (e) { M.err = String(e); } } return M ? undefined : orig(S, C); }; return r; };

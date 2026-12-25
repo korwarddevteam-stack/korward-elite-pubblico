@@ -2,7 +2,9 @@
 /* [giro 2022 · PO-2249] GUARDIANO: la fascia sul polsino del portiere ha i bordi dritti. Partita, corpi accesi, tre scene ferme. Il guanto di ogni mano si disegna da solo, di lato
    all'avambraccio, da otto lati e senza prospettiva; due disegni col colore della fascia cambiato danno i suoi punti. Colonna per colonna si legge dove comincia e dove finisce la
    fascia: dentatura = quanto il bordo si scosta dalla curva liscia piu' vicina (mm, media). Verde: dentatura <= 0,5 x il rosso __CPM_NO_G2022, e la fascia si vede in
-   almeno 7 lati su 8. Meno di 3 mani misurate = non giudicato. */
+   almeno 7 lati su 8. [giro 2113] il corpo medio ha ora il polso fitto come l'eroe e i denti li' non si formano piu' nemmeno col rosso: il rosso si
+   provoca col polso rado del corpo leggero al posto del medio, e il verde ha anche un tetto suo, 0,14 mm (meta' del rosso di prima). Meno di 3 mani misurate = non giudicato. */
+import fs from 'node:fs';
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const srv = await startServer(), b = await launchBrowser(); let ok = true; const no = t => { ok = false; console.log('  ✗ ' + t); };
 function misura() {
@@ -24,7 +26,7 @@ function misura() {
   rt.dispose(); return out;
 }
 async function braccio(rosso) {
-  const prepara = p => p.addInitScript(r => { if (r) window.__CPM_NO_G2022 = 1; window.__CPM_GLB = true; window.__CPM_TOD = 'day'; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); }, rosso);
+  const prepara = async p => { if (rosso) await p.route(/lod1-kit-adapter\.glb/, r => r.fulfill({ body: fs.readFileSync(new URL('../../assets/cgtrader-review-lod2-kit-adapter.glb', import.meta.url)), contentType: 'model/gltf-binary' })); await p.addInitScript(r => { if (r) window.__CPM_NO_G2022 = 1; window.__CPM_GLB = true; window.__CPM_TOD = 'day'; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); }, rosso); };
   const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Guanti Prova' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }, prepara });
   await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 1, policy: 'seeded', tickMs: 300 })); await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 120000 }); await page.evaluate(() => window.__CPM_AUTOPLAY(false));
   const R = []; for (const g of [13, 0, 50]) { await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), g); let q = []; for (let k = 0; k < 8 && q.length < 2; k++) { await sleep(2000); q = await page.evaluate(misura); } R.push(...q); } await page.context().close(); return R;
@@ -32,5 +34,5 @@ async function braccio(rosso) {
 const [v, r] = await Promise.all([braccio(false), braccio(true)]); await b.close(); srv.close();
 const M = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length, E = {};
 for (const [n, a] of [['verde', v], ['rosso', r]]) { if (a.length < 3) { no(`${n}: non giudicato, ${a.length} mani`); continue; } E[n] = M(a, x => x.d); console.log(`${n}: ${a.length} mani · dentatura ${E[n].toFixed(2)} mm   [${a.map(x => x.d.toFixed(2) + '/' + x.lati).join(' ')}]`); }
-if (ok) { if (!(E.verde <= 0.5 * E.rosso)) no('la fascia ha ancora i denti'); if (Math.min(...v.map(x => x.lati)) < 7) no('la fascia non gira attorno al polso'); }
+if (ok) { if (!(E.verde <= 0.5 * E.rosso && E.verde <= 0.14)) no('la fascia ha ancora i denti'); if (Math.min(...v.map(x => x.lati)) < 7) no('la fascia non gira attorno al polso'); }
 console.log(`polsino-2022: ${ok ? 'PASS' : 'ROSSO'}`); process.exit(ok ? 0 : 1);
