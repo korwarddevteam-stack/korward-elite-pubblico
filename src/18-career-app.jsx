@@ -2731,7 +2731,7 @@ const getThisWeekMatchday=()=>{
                   }));
                   setMonthlyReviewModal(null);
                   conto2243({event:{e:"🧑‍💼",txt:"«"+String(_m660.line||"")+"»"},chi:"Verifica del mister",scelta:String(ch.txt||""),eff:effetti2243(player,ef)});/* [giro 2243] */
-                  const cts=(ef.coachTrust||0);notify(`${ch.txt.slice(0,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
+                  const cts=(ef.coachTrust||0);notify(`${corto2457(ch.txt,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
   };
   /* [giro 660 · PO-851] durante la corsa passano da sole le finestre di ROUTINE (opzione consigliata, scheda al PO 05/12):
      la verifica del mister (torna ogni ~8 settimane: 9 fermate su 3 stagioni misurate), gli sponsor e le offerte economiche
@@ -6581,7 +6581,8 @@ const getThisWeekMatchday=()=>{
       /* [7.999.173 PO-154] i SEGUITI pronti passano davanti a tutto: escono solo se la scelta d'origine e' stata
          fatta (segOk154) e una volta sola per scelta; a parita' vince l'origine piu' vecchia, che scade prima. */
       const _seg154=WEEKLY_IMPULSES.filter(im=>im.seg&&_impCond(im)).sort((a,b)=>(((player.impMem||{})[a.seg.da]||{}).a||0)-(((player.impMem||{})[b.seg.da]||{}).a||0));
-      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):(_pickPool.length?pick(_pickPool):null);
+      const _cal2457=momento2457(player);/* [giro 2457] nelle soste e a campionato finito la scelta e' di quella settimana */
+      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||(_pickPool.length?pick(_pickPool):null);
       if(impulse){
         _lastImpulseId=impulse.id;
         setPlayer(p=>({...p,weekLived:true,recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */
@@ -9280,7 +9281,7 @@ const getThisWeekMatchday=()=>{
                 return{...p,...c.fx(p),
                   serial:_fin?null:{k:sv.k,ep:sv.ep+1,s:p.season||1,w:p.week||1,ch:_ch,club:(p.club&&p.club.id)||""},
                   ...(_fin?{serialDone:{...(p.serialDone||{}),[sv.k]:p.season||1},serialSeenSeason:p.season||1}:{}),
-                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:sv.d.slice(0,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
+                  diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:sv.e,headline:sv.t,body:corto2457(sv.d,180),color:_n30("#a78bfa",semTesto945("#a78bfa"))}]),
                   log:[`${sv.e} ${sv.lab} — ${sv.t}`,...(p.log||[])].slice(0,60)};
               })}>{c.l}</Btn>
             ))}
@@ -9301,7 +9302,7 @@ const getThisWeekMatchday=()=>{
           </div>
           <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,...pa.fx(p),
             phaseSeen:{...(p.phaseSeen||{}),[pa.k]:p.season||1},phaseSeenSeason:p.season||1,
-            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:pa.d.slice(0,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
+            diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:pa.e,headline:pa.t,body:corto2457(pa.d,180),color:_n30("#fbbf24",semTesto945("#fbbf24"))}]),
             log:[`${pa.e} ${pa.t}`,...(p.log||[])].slice(0,60)}))}>Continua →</Btn>
         </Card>);})();
   const _sc199ok={saga:(()=>{const sg=player.transferSaga;if(!sg||sg.delivered||sg.season!==(player.season||1))return false;const d=(player.week||1)-(sg.week||1);return (d===1&&!sg.tone)||d>=2;})(),
@@ -9963,7 +9964,7 @@ const getThisWeekMatchday=()=>{
                   setCoachModal(m=>({...m,chosen:opt.key}));
                   setTimeout(()=>setCoachModal(null),1800);
                   const bits=[];if(ef.coachTrust)bits.push(`🤝${ef.coachTrust>0?"+":""}${ef.coachTrust}`);if(ef.morale)bits.push(`${(ef.morale<0&&!_no190("A"))?"😟":"😄"}${ef.morale>0?"+":""}${ef.morale}`);/* [giro 190 G181-01] faccina triste sul morale che scende */if(ef.fatigue)bits.push(`⚡${ef.fatigue>0?"+":""}${ef.fatigue}`);
-                  notify(`🎙️ ${opt.label.substring(0,30)}… ${bits.join(" ")}`,opt.color);
+                  notify(`🎙️ ${_no2457()?opt.label.substring(0,30)+"…":corto2457(opt.label,32)} ${bits.join(" ")}`,opt.color);
                 }} style={{textAlign:"left",background:"transparent",border:`1.5px solid ${opt.color}22`,borderRadius:RAD.sm,padding:"7px 11px",cursor:"pointer",display:"block",width:"100%",..._t1248()}}
                   onMouseEnter={e=>{e.currentTarget.style.background=`${opt.color}12`;e.currentTarget.style.borderColor=opt.color;}}
                   onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor=`${opt.color}22`;}}>
@@ -11509,7 +11510,7 @@ const getThisWeekMatchday=()=>{
               <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5}}>{_ch.body}</div>
             </div>
           </div>
-          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:_ch.body.slice(0,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
+          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:corto2457(_ch.body,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
         </Card>);})()}
       {/* [7.27.0 ONDA 2 — §S4] IL PATTO COL MISTER: offerta → progresso → verdetto, tutto derivato dai fatti */}
       {tab==="dashboard"&&(()=>{
@@ -11920,7 +11921,7 @@ const getThisWeekMatchday=()=>{
           </div>
           <div style={{display:"flex",gap:8}}>
             {ov.choices.map((c,i)=>(
-              <Btn key={i} v={i===0?"outline":"ghost"} fw onClick={()=>setPlayer(p=>({...p,...c.fx(p),onceSeen:{...(p.onceSeen||{}),[ov.k]:true},onceSeenSeason:p.season||1,diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ov.e,headline:ov.t,body:(ov.d||"").slice(0,110),color:_n30("#d4a017",semTesto945("#d4a017"))}]),log:[`${ov.e} ${ov.t} — ${c.l.replace(/^[^\s]+\s/,"")}`,...(p.log||[])].slice(0,60)}))}>{c.l}</Btn>
+              <Btn key={i} v={i===0?"outline":"ghost"} fw onClick={()=>setPlayer(p=>({...p,...c.fx(p),onceSeen:{...(p.onceSeen||{}),[ov.k]:true},onceSeenSeason:p.season||1,diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:ov.e,headline:ov.t,body:corto2457(ov.d,110),color:_n30("#d4a017",semTesto945("#d4a017"))}]),log:[`${ov.e} ${ov.t} — ${c.l.replace(/^[^\s]+\s/,"")}`,...(p.log||[])].slice(0,60)}))}>{c.l}</Btn>
             ))}
           </div>
         </Card>);})()}

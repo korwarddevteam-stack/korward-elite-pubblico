@@ -1888,6 +1888,7 @@
     "gala-2246": "node gala-2246.mjs && node gala-2246.mjs --rosso",
     "gara-2397": "node gara-2397.mjs && node gara-2397.mjs --rosso",
     "titoli-2456": "node titoli-2456.mjs && node titoli-2456.mjs --rosso",
+    "momenti-2457": "node momenti-2457.mjs && node momenti-2457.mjs --rosso",
     "memoria-2393": "node memoria-2393.mjs && node memoria-2393.mjs --rosso",
     "mister-2263": "node mister-2263.mjs && node mister-2263.mjs --rosso",
     "duello-2247": "node duello-2247.mjs && node duello-2247.mjs --rosso",
