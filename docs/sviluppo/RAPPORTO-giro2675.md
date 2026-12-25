@@ -25,7 +25,12 @@ finale → coppa; derby → corona e palazzi; ultima giornata di campionato → 
 ## Controlli
 Verdi prima dell'unione con main: tamburi-2675, coreo-occasione-2703 (braccio verde), viso-2536, cartoncini-1732, coreo-piena-2402,
 ingresso-2471, coreografie-252, folla-499, tamburini-2475, folla-1670, derby-1736, curva-pose-2672, bandiere-2538, test:logic, mappa-unica.
-CONTROLLI_DOPO
+Dopo l'unione con la 7.999.716: verdi tifosi-giusti-2704, coreo-occasione-2703 (anche il rosso cade), folla-499, derby-1736, coreo-piena-2402, tamburi-2675,
+reazioni-1734 (riparata: ballava anche su main), viso-2536, serata-314, tifosi-171, reazioni-2398, mappa-unica, test:logic.
+Dopo l'unione con la 7.999.718: verdi tamburi-2675, braccia-vicino-2705, tifosi-giusti-2704, mappa-unica, test:logic.
+Rossi uguali su main 7.999.716, misurati: folla-1670 (contrasto 1,149 contro 1,15) e budget-1631 (memoria: main 209-216 MB, 4 sfori; qui 210-211, 3 sfori).
+maxischermo-458: rosso solo su «provincia 3.000 notte», pannello mai inquadrato, difetto gia' noto prima di questi giri.
+Non girati: mappa intera e sentinelle (li gira il treno), coreografie-244 intera, telefono vero.
 
 # Giro 2704 · PO-2931 — ogni tifoso coi colori del suo club
 
@@ -43,3 +48,10 @@ Antonio 25/12 16:49: «… ed occhio che i tifosi siano quelli giusti».
 - Nessun triangolo ne' disegno in piu' (stessa vista: 140.852 triangoli, 64 disegni con e senza).
 - Guardiano `tifosi-giusti-2704`, rosso `__CPM_NO_G2704` visto (CPM_ROSSO=1). `foto-1670` accetta CPM_TIFI=casa,casa2,ospiti,ospiti2.
 - Limite: le sagome piatte (telefoni lenti) hanno il bianco dipinto nell'atlante e tengono quello.
+
+# Giro 2705 · PO-2932 — si abbraccia chi c'e'
+
+Antonio, 25/12: «Occhio sempre alle braccia». Al gol un tifoso su cinque sta a braccetto coi vicini: chi stava accanto alla scala o a un posto vuoto
+stendeva il braccio dritto nel nulla. Ora ogni tifoso sa se ha un vicino a destra e a sinistra (due segni in `iC.z`, nessun triangolo in piu'):
+col vicino il braccio passa dietro la schiena, senza vicino va su. Misura in partita vera: 10.028 tifosi, 17.354 lati col vicino, 0 abbracci a
+nessuno. Guardiano `braccia-vicino-2705`, rosso `__CPM_NO_G2705` (cade). Limite: le sagome piatte dei telefoni lenti non cambiano.
