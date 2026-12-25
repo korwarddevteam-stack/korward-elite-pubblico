@@ -567,6 +567,15 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2421 | 24/12 | giro 2194: la pelle delle riserve passa dalla controluce, 7 programmi grafici doppi in meno | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
 | PO-2430 | 24/12 | giro 2203: gol del compagno sul cross, prima l'esultanza se il marcatore e' fuori dal quadro | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
 | PO-2435 | 24/12 | giro 2208: gambe all'impazzata negli highlights, compagni e avversari allo scatto vero con tetto di cadenza | giro (treno 25/12) | FATTO — su main con la 7.999.698 (25/12) | — | — | — | — |
+| PO-2259 | 24/12 | giro 2032: sul palo il portiere si tuffa anche se il pallone gli entra a portata in volo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2260 | 24/12 | giro 2033: controprove del portiere piu' nette | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2261 | 24/12 | giro 2034: sul gol da cross senza ricevente il disegno non si ferma piu' col pallone in rete | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2280 | 24/12 | giro 2053: pubblico con corpi veri in sala stampa e beneficenza, calzoncini da seduti, camice e pigiami | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2369 | 24/12 | giro 2142: «Spazza via il pericolo» e' una spazzata vera, solo vicino alla nostra porta | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2384 | 24/12 | giro 2157: nella festa col secchio il pugno scende prima che salga il secchio | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2431 | 24/12 | giro 2204: entrando nell'esultanza la camera scavalca dall'alto chi e' fermo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2436 | 24/12 | giro 2209: le gambe di compagni e avversari partono insieme al corpo | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
+| PO-2445 | 24/12 | giro 2218: nel selfie della festa l'eroe sta diritto col telefono in mano | giro (treno 25/12) | FATTO — su main con la 7.999.699 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
