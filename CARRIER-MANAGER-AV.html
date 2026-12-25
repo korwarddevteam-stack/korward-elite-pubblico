@@ -70420,9 +70420,12 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
         const _kit204=(av)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G204)return;try{av.traverse(m=>{if(!m.isMesh||!m.material)return;const L=Array.isArray(m.material)?m.material:[m.material];
           const _re208=(typeof window!=='undefined'&&window.__CPM_NO_G208)?/^Hyper(Shirt|Shorts|Socks)$/:/^HyperShirt$/;/* [giro 208 PO-469 — rosso __CPM_NO_G208] decisione PO 15/11: la correzione del colore vale SOLO per la maglia; pantaloncini e calzettoni tornano come prima del giro 204 (misurato pullman-204: pantaloncini bianchi luminosita' 0,890 col 204 contro 0,984 prima) */
           for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
+        const K2451=(_g2451()&&_g1615()&&!(typeof window!=='undefined'&&(window.__CPM_NO_G204||window.__CPM_NO_G208))&&typeof kitCG489==='function'&&typeof buildKit==='function')?kitCG489(new Map()):null,kit2451=K2451?kitParata2451(club,homeHex,awayHex,_LUCE1615):null;
+        const _veste2451=(av,i)=>{let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;K2451._applyHyperKit(av,kit2451,null,n);
+          av.traverse(m=>{if(!m.isMesh||!m.material)return;for(const c of (Array.isArray(m.material)?m.material:[m.material])){if(!c||c._k204||!/^HyperShirt$/.test(c.name||''))continue;c._k204=1;_opaca1615(c);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
         const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
-          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;_kit204(av);try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt')_stemma1838(b,club,0.5);});}catch(_e1838){}
+          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;if(kit2451)_veste2451(av,i);else _kit204(av);try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt'&&!b._st2451&&(b._st2451=1))_stemma1838(b,club,0.5);});}catch(_e1838){}
           /* [giro 240 PO-500] pelle e capelli dalla figurina: l'eroe la sua; i compagni sul tetto hanno le chiavi della parata disegnata (ParataScena2D: «parata-<club>-<i>») */
           figurina240(av,i===0?'eroe-'+(avatarId|0):'parata-'+((club&&club.id)||'x')+'-'+(i-1),'parata',i===0?'eroe':((_P63?_P63[0]:slots[i].x)<0?'tetto-sx':'tetto-dx'));
           const eroe=i===0;const sx=eroe?0:(_P63?_P63[0]:slots[i].x),sz=eroe?5.0:(_P63?_P63[1]:slots[i].z-0.6);
@@ -77413,7 +77416,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const seme=_semeVario1912(Math.abs(hashStr(String((club&&club.id)||"x")+"|i863|"+tipo+"|"+stagione)));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
     const testo=(txt,w,h,bg,fg,font)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
       g.fillStyle=fg;g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
@@ -77789,7 +77792,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,60);
     const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
     const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);return new T.CanvasTexture(c);};
     const solidi=[];/* gli oggetti che un corpo non deve attraversare: li misura il testimone */
     const box=(w,h,d,col,x,y,z,opz,solido)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.7},opz||{})));m.position.set(x,y,z);scene.add(m);if(solido)solidi.push(m);return m;};
@@ -79269,13 +79272,22 @@ function _aut1184(o){const {T,scene,piazzale,muro,vetro,porta,homeHex,escludi}=o
 /* [giro 1615 · PO-1842] LE MAGLIE SCURE SUL PULLMAN SCOPERTO NON DIVENTANO MARRONI. Il fattore 0,5 del giro 204 e' tarato su un rosso acceso: la curva
    dei toni (ACES) schiaccia i colori scuri e li sporca di grigio, e il granata usciva marrone. Qui la curva si inverte: dal colore che si vuole vedere
    si ricava quello da dare al tessuto sotto la luce `luce`. Vale per ogni club. Rosso window.__CPM_NO_G1615. */
+/* [giro 2451 · PO-2678] LA MAGLIA DELLA PARTITA IN OGNI SCENA. Il motivo del club (righe, fascia, maniche...) lo chiedevano solo partita, ritiro, spogliatoio e serata:
+   autografi, infermeria e impegni vestivano una maglia a tinta unita; sul pullman la divisa non si metteva affatto (calzettoni bianchi, calzoncini del secondo colore,
+   niente motivo, numero e sponsor). Rosso window.__CPM_NO_G2451. */
+function _g2451(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2451);}
+function _motivo2451(kit,club,c2){if(!_g2451()||!club||typeof kitPatternFor!=='function')return kit;const p=kitPatternFor(club);if(p){kit.pattern=p;kit.c2=club.c2||c2;}return kit;}
+/* la stessa divisa sotto la luce forte della parata: ogni tinta passa dalla correzione del giro 1615 prima di essere dipinta (il bianco no: decisione PO del giro 208) */
+function kitParata2451(club,home,away,luce){const tinta=(h,l)=>{const c=new THREE.Color(h);if(Math.min(c.r,c.g,c.b)>0.8)return h;_maglia1615(c,l||luce,null);return '#'+c.convertLinearToSRGB().getHexString();},
+  k=_motivo2451(buildKit(home),club,away);k.shirt=tinta(k.shirt);k.socks=tinta(k.socks,luce*0.4);/* sulle gambe la luce della parata arriva meno */k.shorts=tinta(k.shorts);k.c2=tinta(k.c2||away);try{k.sponsor=sponsorMaglia1090(club)||'';}catch(_e){}return k;}
 function _g1615(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1615);}
 function _maglia1615(c,luce,mat){const M=new THREE.Matrix3().set(0.59719,0.35458,0.04823,0.076,0.90834,0.01566,0.0284,0.13383,0.83777),O=new THREE.Matrix3().set(1.60475,-0.53108,-0.07367,-0.10208,1.10813,-0.00605,-0.00327,-0.07276,1.07602);
   c.convertSRGBToLinear();const v=new THREE.Vector3(Math.min(c.r,0.9),Math.min(c.g,0.9),Math.min(c.b,0.9)).applyMatrix3(O.invert());
   const f=y=>{y=Math.max(0,Math.min(0.98,y));/* v(v+p)-q = y(v(s v+t)+u) */const A=1-y*0.983729,B=0.0245786-y*0.432951,C=-0.000090537-y*0.238081;return (-B+Math.sqrt(Math.max(0,B*B-4*A*C)))/(2*A);};
   v.set(f(v.x),f(v.y),f(v.z)).applyMatrix3(M.invert()).divideScalar(luce);const k=x=>Math.max(0,Math.min(1,x));c.setRGB(k(v.x),k(v.y),k(v.z));
   /* il velo grigio sul petto e' il riflesso della luce frontale, x4 nella parata: il cotone ne rimanda poco */
-  if(mat){const p0=mat.onBeforeCompile,k0=mat.customProgramCacheKey?mat.customProgramCacheKey():'';mat.onBeforeCompile=function(sh,r){if(p0)p0.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n material.specularColor*=0.1;');};mat.customProgramCacheKey=()=>k0+'|m1615';}}
+  if(mat)_opaca1615(mat);}
+function _opaca1615(mat){const p0=mat.onBeforeCompile,k0=mat.customProgramCacheKey?mat.customProgramCacheKey():'';mat.onBeforeCompile=function(sh,r){if(p0)p0.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n material.specularColor*=0.1;');};mat.customProgramCacheKey=()=>k0+'|m1615';}
 /* [giro 1613 · PO-1840, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»] AUTOGRAFI DA VICINO.
    (a) LA SCIARPA. Era un anello con due assi rigide agganciate al collo con gli assi dell'osso, che non sono quelli del corpo: i capi stavano
        di traverso davanti alla faccia come due tavole. Ora e' una striscia sola che gira dietro il collo e scende sul petto, coi colori del club a
@@ -79345,7 +79357,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
-    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
+    const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
     const testo=(txt,w,h,bg,fg)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
       g.fillStyle=fg;g.font="900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
