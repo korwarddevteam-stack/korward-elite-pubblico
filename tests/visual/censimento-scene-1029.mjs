@@ -40,6 +40,12 @@ const SCENE = {
   galalargo: ['GalaStage3D', { beat: 0, heroWins: false, avatarId: 3, seed: 7, act: 0 }],
   galavince: ['GalaStage3D', { beat: 3, heroWins: true, avatarId: 3, seed: 7, act: 0 }],
   sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [] }],/* [giro 1750] */
+  /* [giro 2413] la sala del club piccolo e del club grande, coi trofei vinti */
+  salapiccola: ['SalaStampa1187', { avatarId: 3, club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 2, club: 'FC Lariano', league: 'Coppa', type: 'cup' }] }],
+  salagrande: ['SalaStampa1187', { avatarId: 3, club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, ctx: 'win', jName: 'Laura Benni', opp: OPP, eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 5, club: 'FC Capitale', league: 'UCL', type: 'euro' }, { season: 4, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Coppa', type: 'cup' }, { season: 3, club: 'Altro', league: 'Lega A' }] }],
+  zonamista: ['ZonaMista2048', { avatarId: 3, club: CLUB, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 2, club: 'Atletico Valdora', league: 'Coppa', type: 'cup' }] }],
+  zonapiccola: ['ZonaMista2048', { avatarId: 3, club: { ...CLUB, id: 'pic2413', n: 'FC Lariano', a: 'LAR', c: '#1d6b3f', c2: '#ffffff', p: 44 }, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [] }],
+  zonagrande: ['ZonaMista2048', { avatarId: 3, club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, jName: 'Paolo Benni', eroe: 'Marco Ferrante', testate: [], trofei: [{ season: 5, club: 'FC Capitale', league: 'UCL', type: 'euro' }, { season: 4, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Lega A' }, { season: 5, club: 'FC Capitale', league: 'Coppa', type: 'cup' }] }],
   sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
