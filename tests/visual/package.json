@@ -253,6 +253,7 @@
     "neutro-2196": "node neutro-2196.mjs && CPM_ROSSO2196=1 node neutro-2196.mjs",
     "ombre-2197": "node ombre-2197.mjs && CPM_ROSSO2197=1 node ombre-2197.mjs",
     "campo2d-2198": "node campo2d-2198.mjs",
+    "ridisegni-2199": "node ridisegni-2199.mjs",
     "riflessi-1636": "node riflessi-1636.mjs",
     "compila-1637": "node compila-1637.mjs",
     "corpo-1942": "node corpo-1942.mjs",

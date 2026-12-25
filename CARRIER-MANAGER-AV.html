@@ -50140,6 +50140,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const modCasa112Ref=useRef(null),modOsp112Ref=useRef(null);
   if(modCasa112Ref.current==null){try{modCasa112Ref.current=moduloClub(_heroSideClub);modOsp112Ref.current=moduloClub(opponent);}catch(_e){modCasa112Ref.current="4-3-3";modOsp112Ref.current="4-3-3";}}
   // 22 players + referee — generated once per match
+  /* [giro 2199 · PO-2426] NEL GIOCO FLUIDO LE POSIZIONI NON RIDISEGNANO L'INTERFACCIA. Misurato nel gioco vero (CPU x4): LiveMatch si
+     ridisegnava ~16 volte al secondo perche' ogni sotto-passo del motore (_specchi898, 13 al secondo) chiama setMatchPlayers e setPPos,
+     ma nel gioco fluido i giocatori li disegna il campo 2D dal motore e la vista 3D e' sospesa sotto di lui: React rifaceva l'albero
+     intero (pannelli, nomi, vista 3D) per niente, ~10% del filo. Ora, solo con la fase «playing» CONFERMATA da un disegno e il campo 2D
+     sopra il 3D (__CPM_SOSP917), ogni scrittura dei ventidue e dell'eroe si applica SUBITO, nell'ordine, ai loro riferimenti
+     (matchPlayersRef/pPosRef: chi li legge li trova freschi, gli aggiornamenti a funzione ricevono l'ultimo valore come farebbe React) e
+     lo stato di React riceve il valore a ogni minuto di gioco e PRIMA di ogni cambio di fase o della visione del rigore (setPhase e
+     setVis204 passano di qui), nello stesso disegno. Se la condizione cade, il valore in sospeso si consegna prima di ogni altra
+     scrittura. Rosso __CPM_NO_G2199 = tutto come prima. Testimone (banco) __CPM_R2199 {tenute, consegne}. Guardiano ridisegni-2199. */
+  const _d2199=useRef({ok:false,pmp:false,ppp:false,flush:null}).current;
+  const _on2199=()=>{const on=_d2199.ok&&!(typeof window!=='undefined'&&window.__CPM_NO_G2199);if(!on&&(_d2199.pmp||_d2199.ppp)&&_d2199.flush)_d2199.flush();return on;};
   const matchPlayersRef=useRef(null);/* [BL-07] specchio live per l'hook diagnostico __CPM_MP (pattern ref standard) */
   /* [7.186.0 collaudo PO «punizione senza barriera e giocatori mal posizionati»] predicato UNICO di set-piece:
      lo schieramento (muro/area) e la sospensione del pressing erano legati a `lockMovement`, che copre solo una
@@ -50206,7 +50217,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      scrittori usano tutti `prev.map`, quindi non e' un elenco ricostruito: e' una SCRITTURA. Qui il
      setter si annota da QUALE RIGA parte ogni aggiornamento e quanto sposta l'indice sorvegliato: la
      riga colpevole si legge, non si indovina. Nessun costo a bandiera spenta. */
-  const setMatchPlayers=React.useMemo(()=>{
+  const _setMP588=React.useMemo(()=>{
     if(typeof window==='undefined'||(!window.__CPM_W588&&!window.__CPM_WHO959))return _setMPraw;
     return (u)=>{const st=(new Error()).stack||"";return _setMPraw(prev=>{
       const nx=(typeof u==='function')?u(prev):u;
@@ -50235,6 +50246,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       return nx;
     });};
   },[_setMPraw]);
+  const setMatchPlayers=React.useCallback((u)=>{if(matchPlayersRef.current&&_on2199()){const nx=(typeof u==='function')?u(matchPlayersRef.current):u;matchPlayersRef.current=nx;_d2199.pmp=true;
+      try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.tenute++;}}catch(_e){}return;}return _setMP588(u);},[_setMP588]);/* [giro 2199] */
   const _mpC699=useRef(null);
   /* [giro 756 PO-928] i ventuno del MOTORE nella forma di matchPlayers (stesso ordine: gioc[0..20] <-> matchPlayers[0..20], l'eroe resta fuori come nello specchio); null senza motore o col rosso __CPM_NO_G756 (forza=true lo ignora: misura per le sonde). Sola lettura: stato() copia. */
   /* [giro 813 PO-1001 — I LETTORI DEL TICK LEGGONO I VENTUNO DEL MOTORE. Rosso window.__CPM_NO_G813 = lo specchio matchPlayersRef]
@@ -50342,7 +50355,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     const t=setTimeout(()=>{setOnBench(false);setBenchPhase("watching");},4600);// durata cinematica (era 2000)
     return()=>clearTimeout(t);
   },[benchPhase,onBench]);
-  const [phase,setPhase]=useState(resumeState?"playing":(context==="trial"?((_g246&&prePartita246&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_PREP246)))?"matchday"/* [giro 246] il provino passa dalla pre-partita */:"playing"):"matchday"));/* [7.150.0] ripresa: dritto in campo, salta matchday/formations/walkout */
+  const [phase,_setPhase2199]=useState(resumeState?"playing":(context==="trial"?((_g246&&prePartita246&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_PREP246)))?"matchday"/* [giro 246] il provino passa dalla pre-partita */:"playing"):"matchday"));/* [7.150.0] ripresa: dritto in campo, salta matchday/formations/walkout */
+  const setPhase=React.useCallback((v)=>{_d2199.ok=false;if(_d2199.flush)_d2199.flush();return _setPhase2199(v);},[]);/* [giro 2199] prima di un cambio di fase le posizioni in sospeso entrano nello stesso disegno */
   /* [7.179.0] zoom tipografico: OFF solo quando il canvas 3D è vivo (walkout→rigori/cerimonia) — matchday,
      formazioni e giornale (ended) sono DOM puro e restano ingranditi come il resto del gioco. */
   const _zoomDom184=!["walkout","playing","hl_intro","hl_move","hl_choose","hl_result","shootout","ceremony"].includes(phase);/* fasi DOM (matchday/formazioni/giornale) vs fasi col canvas 3D vivo */
@@ -50644,7 +50658,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      vedeva. Ora si vede: per ~4 s il cronometro si ferma, il 3D rifa' QUEL calcio con la resa gia' collaudata della lotteria (un solo
      rigore: battitore, portiere sulla linea, tuffo, pallone) con la direzione e l'esito del motore, e sopra c'e' solo il racconto — nessuna
      scelta, nessun gol in piu' (il gol, se c'e', il motore l'ha gia' contato). vis204 = {key,side,dir,high,scored,wide,post,nome,esito,min}. */
-  const [vis204,setVis204]=useState(null);const vis204Ref=useRef(null);useEffect(()=>{vis204Ref.current=vis204;},[vis204]);
+  const [vis204,_setVis2199]=useState(null);const setVis204=React.useCallback((v)=>{_d2199.ok=false;if(_d2199.flush)_d2199.flush();return _setVis2199(v);},[]);/* [giro 2199] */const vis204Ref=useRef(null);useEffect(()=>{vis204Ref.current=vis204;},[vis204]);
   const vis204N=useRef(0);
   const VIS204_MS=4200,VIS204_ESITO_MS=2300;/* l'esito si legge dopo che il pallone e' arrivato (rincorsa 0,6+0,85 s, volo 0,5 s nel 3D) */
   const [vis204Rev,setVis204Rev]=useState(false);
@@ -50777,7 +50791,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _rvwChainOkRef=useRef(true),_rvwChainArmRef=useRef(false);/* [7.227.0 #44] esito da propagare al secondo tempo + armamento one-shot per ciclo di revisione */
   // position resets to situation startZone on each new highlight
   const eroe0_175Ref=useRef(null);/* [giro 175] l'eroe del calcio d'inizio, come nasce: il motore parte da qui (vedi creaMotorePossesso) */
-  const [pPos,setPPos]=useState(()=>{const _p0=getStartPos(situations[0],_rnd175("eroe0")||undefined)||{x:58,y:50};eroe0_175Ref.current={x:_p0.x,y:_p0.y};return _p0;});/* [giro 175] l'eroe consegnato al motore al calcio d'inizio (misurato: 58,38 contro 45,48 fra due giri uguali) */
+  const [pPos,_setPPos2199]=useState(()=>{const _p0=getStartPos(situations[0],_rnd175("eroe0")||undefined)||{x:58,y:50};eroe0_175Ref.current={x:_p0.x,y:_p0.y};return _p0;});/* [giro 175] l'eroe consegnato al motore al calcio d'inizio (misurato: 58,38 contro 45,48 fra due giri uguali) */
   const pPosRef=useRef({x:58,y:50});
   const _contKeyRef=useRef(null);/* [7.399.0 codice 002] chiave «continuita' gia' applicata» per scena (hlIdx+forceSeq) */
   const _stagedSpotRef=useRef(null);/* [7.402.0 codice 001] il punto-palla che lo staging ha usato per piazzare il battitore: il piazzamento della palla lo RIUSA — una sorgente sola, niente doppio calcolo di hlBallSpot con esiti diversi */
@@ -50786,6 +50800,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _batRef=useRef({arm:null,done:null});/* [7.538.0] il piazzato battuto: `arm` = scena in cui il timer e' partito, `done` = scena in cui la palla ha gia' lasciato la bandierina (da li' in poi il ramo NON la rimette piu' li') */
   const meshDefRef=useRef(null);/* [7.322.0] ponte verso le posizioni VERE dei difensori nella scena 3D (lettura a richiesta, nessun costo per frame) — il marcatore dev'essere quello che l'utente vede */
   useEffect(()=>{pPosRef.current=pPos;},[pPos]);
+  const setPPos=React.useCallback((u)=>{if(_on2199()){const nx=(typeof u==='function')?u(pPosRef.current):u;pPosRef.current=nx;_d2199.ppp=true;return;}return _setPPos2199(u);},[]);/* [giro 2199] */
+  _d2199.flush=()=>{const a=_d2199.pmp,b=_d2199.ppp;_d2199.pmp=false;_d2199.ppp=false;if(a)_setMP588(matchPlayersRef.current);if(b)_setPPos2199(pPosRef.current);
+    if(a||b){try{if(_CPM_TEST||window.__CPM_REC){const W=(window.__CPM_R2199=window.__CPM_R2199||{tenute:0,consegne:0});W.consegne++;}}catch(_e){}}};
+  useEffect(()=>{_d2199.ok=phase==="playing"&&typeof window!=='undefined'&&window.__CPM_SOSP917===true;});/* [giro 2199] dopo i due specchi qui sopra: la condizione la conferma un disegno */
   const [mStats,setMStats]=useState((resumeState&&resumeState.ms&&typeof resumeState.ms.goals==="number")?{goals:resumeState.ms.goals||0,assists:resumeState.ms.assists||0,rb:resumeState.ms.rb||0,xg:resumeState.ms.xg||0}:{goals:0,assists:0,rb:0,xg:0});
   const [festa942,setFesta942]=useState(null);/* [7.942] la festa cartoon di fine partita: null = niente da festeggiare */
   const voto29Ref=useRef({k:null,v:null});/* [7.999.29] voto del riquadro di fine scena, uno per esito */
@@ -54027,6 +54045,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       }
       if(_CPM_TEST)batt187Ref.current=(clockRef.current|0)+1;/* [giro 187] testimone: il minuto che questo battito apre, scritto PRIMA di setClock */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G712))fuori712Ref.current={min:(clockRef.current|0)+1,salt:0,k:"minuto"};/* [giro 712] il battito del minuto e' chiesto: finche' React non lo applica, nessun altro battito */
+      if(_d2199.flush)_d2199.flush();/* [giro 2199] a ogni minuto le posizioni entrano nello stato */
       setClock(c=>{
         if(fuori712Ref.current&&fuori712Ref.current.k==="minuto")fuori712Ref.current=null;/* [giro 712] il battito del minuto e' applicato */
         const nx=c+1;
