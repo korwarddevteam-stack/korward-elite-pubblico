@@ -6537,7 +6537,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
-      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&puo2593(player,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
+      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&!(_g2593()&&(player.week||0)>=39)/* [giro 2593] nell'ultima settimana c'e' il galà: mai l'infermeria sotto */&&puo2593(player,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>setInf1018({tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     if(svincolato2100(player)&&!_f873on){/* [giro 2100] svincolato: una settimana da solo, senza mister ne' compagni (solo testo) */
