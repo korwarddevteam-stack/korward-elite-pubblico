@@ -4433,11 +4433,14 @@ function ThreeMatchView(props){
          LA CITTA' VERA DIETRO GLI SPALTI: se il club di casa ha una citta' descritta (`citta2508`, src/16, la stessa di parata e pullman) il fondale la
          disegna al posto di quello generico; se no resta il fondale di prima. Il centro della vista sta dietro la porta che si attacca; la tela gira
          intorno due volte a SPECCHIO, cosi' monti, mare e case non si tagliano mai a filo. Ingrandita (`z`) perche' si legga sopra le tribune. */
-      let _ct2526=null,_ms2526=0;try{if(_c76&&typeof citta2508==='function'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2526||window.__CPM_FONDO1239)))_ct2526=citta2508({id:(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_CITTA2526)||String(_st70.club2526||"").replace(/_?u18$/i,"")});}catch(_e){_ct2526=null;}
+      let _ct2526=null,_ms2526=0,_vs2528=null;try{if(_c76&&typeof citta2508==='function'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2526||window.__CPM_FONDO1239)))_ct2526=citta2508({id:(typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_CITTA2526)||String(_st70.club2526||"").replace(/_?u18$/i,"")});}catch(_e){_ct2526=null;}
       if(_ct2526)try{const t0=performance.now(),su=Math.round(_cp70<12000?26:Math.min(150,60+Math.max(0,_cp70-24000)/290)),cima=2.4+Math.max(4,...(_ct2526.monti||[]).map(q=>q.cat?q.cat[2]:Math.max(...q.p.map(u=>u[1]))),...(_ct2526.segni||[]).map(q=>q[2])),z=Math.max(1,Math.min(_cp70<12000?1.5:_cp70<30000?1.6:1.8,(305-su)/(cima*2048/180)))/* la cima (a Salerno il castello) resta dentro il quadro */,k=2048*z/180,y0=_hz70-su/* piu' alte le tribune, piu' la citta' sale: deve spuntare sopra i tetti */,c=document.createElement("canvas");c.width=2048;c.height=_hz70+8;
+        const _v2528=!window.__CPM_NO_G2528&&typeof cittaStadio2528==='function'?cittaStadio2528(_ct2526,_cp70<12000?1.5:1.6):null;_vs2528=_v2528;/* [giro 2528] il simbolo della citta' dove la telecamera guarda davvero */
+        if(_v2528)panorama2508(c.getContext("2d"),2048,c.height,_v2528.C,tod==="day"||tod==="dusk"?tod:"night",{az0:_v2528.az0,az1:_v2528.az1,el0:-(c.height-_v2528.y0)/_v2528.k,seme:7});else{
         if(_ct2526.case&&!window.__CPM_NO_G2527)_ct2526={..._ct2526,case:{..._ct2526.case,giu:3.6}};/* [giro 2527] i palazzi in primo piano hanno le finestre fino a terra: prima sotto restava un muro cieco, ben visibile all'ingresso in campo */
         panorama2508(c.getContext("2d"),2048,c.height,_ct2526,tod==="day"||tod==="dusk"?tod:"night",{az0:-90/z,az1:90/z,el0:-(c.height-y0)/k,seme:7});
         if(_ct2526.case)for(let q=1,y=y0+58;y<_hz70-8;y+=58,q++)panorama2508(c.getContext("2d"),2048,c.height,{case:{..._ct2526.case,su:[[-90,1.1],[90,1.1]]}},tod==="day"||tod==="dusk"?tod:"night",{az0:-90/z,az1:90/z,el0:-(c.height-y)/k,seme:7+q*31});/* sotto la citta' alzata altre file di case fino al terreno, o restano muri senza finestre */
+        }
         _x70.drawImage(c,0,0);c.width=c.height=1;_ms2526=Math.round(performance.now()-t0);}catch(_e){_ct2526=null;}
       if(_ct2526){}
       else{
@@ -4504,7 +4507,7 @@ function ThreeMatchView(props){
       const _R70=175,_H70=150;/* ben oltre la tribuna piu' profonda (xl: sideX 78 + gradinate ~30) */
       const _cyl70=new THREE.Mesh(new THREE.CylinderGeometry(_R70,_R70,_H70,48,1,true),new THREE.MeshBasicMaterial({map:_tx70,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
       _cyl70.position.set(0,_H70/2-18,0);_cyl70.renderOrder=-1;scene.add(_cyl70);if(_ct2526)_cyl70.rotation.y=0;
-      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,citta:_ct2526?_ct2526.nome:null,ms2526:_ms2526,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_FONDALE70={tipo:_paese70?"paese":"citta",fondo1239:_f1239,citta:_ct2526?_ct2526.nome:null,ms2526:_ms2526,simbolo2528:_vs2528?{segno:_vs2528.simbolo,x:_vs2528.x,cima:_vs2528.cima,base:_vs2528.base,y0:_vs2528.y0}:null,tpl:_tp70||null,cap:_cp70,R:_R70,tod};}catch(_e){}
     }}catch(_e70){}
     /* [giro 1676 PO-1903] la luce dell'ora: prima dei giocatori, cosi' veste solo stadio, prato e righe */
     let _lu1676=null;try{if(_g1676()&&sr.current.stadiumRoot){_lu1676=luce1676(renderer,sr.current.stadiumRoot,tod,wfx);_lu1676.applica(scene);
