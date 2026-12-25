@@ -1900,7 +1900,7 @@ function righeTabellino23(A,B){const pc=(q)=>q.passaggi>0?Math.round(100*(q.pass
    con la marcatura della scena); senza motore o col rosso __CPM_NO_BRAIN82, la formula di prima. */
 function _rateUI82(M,a,sit,pPos,stats,defPts,oldFn){try{if(!(typeof window!=='undefined'&&window.__CPM_NO_BRAIN82)&&M&&M.probEroe){const r=M.probEroe(_brainIn82(a,sit,pPos,stats,{mods:-(defPts||0)/100}));if(r&&isFinite(r.p))return Math.round(r.p*100);}}catch(_e){}return oldFn();}
 const _BRAIN82_UI=()=>!(typeof window!=='undefined'&&window.__CPM_NO_BRAIN82);
-function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};const rew=(action&&action.rew)||"";const st=(action&&action.stat)||"tecnica";
+function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};if(sit&&sit._s2762&&pPos)pPos={...pPos,x:Math.min(98,(pPos.x||60)+sit._s2762.dx),y:(pPos.y||50)+sit._s2762.dy};/* [giro 2762] la scena si gioca piu' indietro, l'esito legge il punto del motore */const rew=(action&&action.rew)||"";const st=(action&&action.stat)||"tecnica";
   let intent=null;try{if(sit&&typeof isPenaltySit==="function"&&isPenaltySit(sit))intent="penalty";else if(sit&&typeof isSetPieceSit==="function"&&isSetPieceSit(sit)&&sit.ballAt!=="corner")intent="freekick";}catch(_e){}
   if(!intent&&/testa|colpo di testa|incorn/i.test(String((action&&action.label)||"")))intent="header";
   /* [giro 95 D1, collaudo carriera 177 n.1] il FALLO CERCATO («Resisti alla carica e cerca il fallo») ha premio assist per la catena, ma non
@@ -1909,6 +1909,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};const rew=(action&&actio
   if(action&&action.falloCercato&&rew==="assist"&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D1))return{fam:"dribbling",stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
+if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
 function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
   const [dati,setDati]=React.useState(null);
