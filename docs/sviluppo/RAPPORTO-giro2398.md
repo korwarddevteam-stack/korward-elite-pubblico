@@ -27,4 +27,4 @@ Non girate le sentinelle ne' la mappa intera: le gira il treno. Mai provato su u
 Il canto dopo il gol si vede quando la camera inquadra la curva; nel gol subito la camera resta in basso e la delusione si vede poco.
 
 ## Dopo l'unione della 7.999.708
-Rigirati reazioni-2398 (verde e rosso), reazioni-1734 e budget-1631 pioggia: ESITO708
+Rigirati reazioni-2398 (verde e rosso), reazioni-1734 e budget-1631 pioggia: tutti verdi.

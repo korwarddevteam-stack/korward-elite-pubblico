@@ -22,6 +22,8 @@ await page.evaluate(() => {
   const N = function (o) { const r = new O(o); const R = r.render.bind(r); r.render = (s, c) => { const x = R(s, c); try {
     const ph = window.__CPM_PHASE ? window.__CPM_PHASE() : '?'; if (!s || !s.isScene || ph === 'playing') return x; const t = performance.now() / 1000; if (window.__CAD1029 && window.__CAD1029 > 0) { if (t - (P.ultCad || 0) < window.__CAD1029) return x; P.ultCad = t; }/* [giro 1238] CPM_CAD1029: cadenza minima simulata (s) fra due campioni, per riprodurre sul banco il runner lento (mediana 0,245 s) */
     P.tot[ph] = (P.tot[ph] || 0); const vis0 = new Set();
+    /* [25/12] il sobbalzo dell'arbitro alla fonte: con le camere di oggi in scelta l'arbitro non e' quasi mai disegnato e la misura sui corpi a schermo leggeva 0 anche col rosso. Quota del suo corpo guida: escursione nella fase. */
+    try { if (ph === 'hl_choose') { const ar = (window.__CPM_AV1029 ? window.__CPM_AV1029() || [] : []).find(g => g && g._isRef && g.proc); if (ar) { const y = ar.proc.position.y, A = P.arbY = P.arbY || { n: 0, min: y, max: y, guida: false, disegnato: 0 }; A.n++; A.min = Math.min(A.min, y); A.max = Math.max(A.max, y); A.guida = !!ar.proc._glbDriven; if (ar.root && ar.root.visible) A.disegnato++; } } } catch (_e) {}
     /* intervallo fra due fotogrammi in scelta (diagnosi sul runner: la misura dei passi dipende dalla cadenza) */ if (ph === 'hl_choose') { if (P.uf != null) { const d = t - P.uf; if (d < 5) (P.fi = P.fi || []).length < 4000 && P.fi.push(d); } P.uf = t; } else P.uf = null;
     s.traverse(m => { if (!m.isSkinnedMesh || !m.skeleton) return; const B = m.skeleton.bones, k = B[0] && B[0].uuid; if (!k || vis0.has(k)) return; vis0.add(k);
       for (let p = m; p; p = p.parent) if (p.visible === false) return;
@@ -56,7 +58,7 @@ while (Date.now() - t0 < (MISMIN ? 2 * TMAX : TMAX)) {
   if (ph === 'hl_choose' && !fotoFatta) { fotoFatta = true; await sleep(3500); await page.screenshot({ path: new URL(`scelta-${process.env.CPM_ROSSO_ARB ? 'arb' : process.env.CPM_ROSSO1029 ? 'rosso' : 'verde'}.jpg`, OUT).pathname, type: 'jpeg', quality: 82 }); }
   if (ph === 'ended') break; await sleep(1000);
 }
-const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, flagArb: P.flagArb || {}, casi: P.casi }; });
+const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, flagArb: P.flagArb || {}, arbY: P.arbY || null, casi: P.casi }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
 R.fasi = fasi; R.pageerror = pe; R.rosso = !!process.env.CPM_ROSSO1029; R.idle1029 = await page.evaluate(() => window.__CPM_IDLE1029 || null).catch(() => null); fs.writeFileSync(new URL(process.env.CPM_ROSSO_ARB ? 'partita-arb.json' : process.env.CPM_ROSSO1029 ? 'partita-rosso.json' : 'partita.json', OUT), JSON.stringify(R, null, 1));
 const per = {}; for (const c of R.casi) { const k = c.ph + ' · ' + (c.sit || '') ; per[k] = (per[k] || 0) + 1; }
