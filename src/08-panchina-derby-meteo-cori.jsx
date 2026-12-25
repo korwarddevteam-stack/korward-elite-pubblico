@@ -357,7 +357,7 @@ function uffAvviso289(spec){const t=String(spec).split(":")[0];
 function impScelte289(ch,p){if(no289()||!ch||!ch.some(function(c){return c&&c.v289;}))return ch;
   return ch.map(function(c){const v=c&&c.v289;if(!v)return c;const out={...c,...v};delete out.v289;
     if(v.uff289){const co=uffCosto289(p,v.uff289),sw=uffSett289(p,v.uff289);out.ef={...(v.ef||{})};if(co>0)out.ef.bank=-co;
-      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");}
+      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");out.txt=luogo2794(out.txt);}
     return out;});}
 /* [giro 981 · PO-1068, scelta PO 15/12 «Conta a metà come i beni»] L'ACCADEMIA ENTRA NEL PATRIMONIO NETTO A META' DEL SUO COSTO, come i beni:
    somma dei prezzi dei livelli posseduti (1 Accademia 150 mila · 2 Centro tecnico 1,2 mln · 3 Convitto 3 mln) × 0,5. Nessun campo nuovo (legge

@@ -2087,6 +2087,7 @@
     "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
+    "filo-2794": "node filo-2794.mjs && node filo-2794.mjs --rosso",
     "home-2544": "node home-2544.mjs && node home-2544.mjs --rosso",
     "settimana-2729": "node settimana-2729.mjs && node settimana-2729.mjs --rosso",
     "guida-2655": "node guida-2655.mjs && node guida-2655.mjs --rosso",
