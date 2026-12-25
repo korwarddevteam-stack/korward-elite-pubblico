@@ -131,12 +131,12 @@ const AvvisoSalienti290=({style})=>{
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const CORTI2654={
   saliente:{icona:"⚽",titolo:"Come si gioca",testo:"Ora guarda la partita: quando la palla arriva a te si ferma tutto e scegli tu la giocata. Il numero accanto a ogni giocata è la tua abilità: più è alto, più spesso riesce."},
-  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. «Vai al prossimo momento» salta le settimane tranquille e si ferma quando serve una tua scelta."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. La freccia in basso a destra, «Vai al prossimo momento», salta le settimane tranquille e si ferma quando serve una tua scelta."},
 };
 const TESTI929={
   partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
   saliente:{icona:"🎯",titolo:"I tuoi momenti salienti",testo:"Quando l'azione arriva a te la partita si ferma e la scena si avvicina: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei."},
-  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In Home c'è anche «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In basso a destra c'è la freccia «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
   const t=(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
@@ -5982,6 +5982,18 @@ function buildHLTimeline(hl,o){
     const _i148=beats.findIndex(b=>b&&b.ball&&b.ball.from==='HERO');
     if(_i148>=0)beats.splice(_i148,0,{tag:'feint',dur:hl.pre==='roulette'?0.9:0.5,ball:{from:'HERO',to:'HERO',kind:'dribble'},moves:[]});
   }
+  /* [giro 2762 PO-2989 · Antonio 25/12 «Molto spesso i tiri sono ravvicinati al portiere e le conclusioni sono veramente poco naturali… rivedere un po' le
+     distanze». Rosso __CPM_NO_G2762] SI TIRA DAL LIMITE, NON ADDOSSO AL PORTIERE. Misurato (caccia larga, semi 811-818): la costruzione spingeva chi tira di
+     +16/+24 u qualunque fosse la partenza, fino al tetto di x 94: «Conduci palla al piede e tira» calciava a 9,4-10,8 u dalla porta e a 5,4-6,9 dal portiere.
+     Ora chi conclude di piede si ferma fra 15 e 18 u dalla porta (varia con la scena, in modo ripetibile); tutta la costruzione davanti alla partenza si
+     accorcia nella stessa proporzione, cosi' passaggi, difensori saltati e ordine dei fatti restano gli stessi. Chi parte gia' vicino avanza di soli 1,5 u.
+     Teste, cross rifiniti sotto porta, rigori e palle ferme restano com'erano. Esiti e probabilita' non leggono questi punti: non cambiano. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2762)&&beats.length&&!/CROSS|CUTBACK|PENALTY|SET_PIECE/.test(String(pat))){
+    const _lb=beats[beats.length-1].ball,_id=_lb&&_lb.kind==='shot'&&typeof _lb.from==='string'?_lb.from:null;
+    if(_id&&A[_id]){const x0=A.HERO[0];let e=A[_id];beats.forEach(b=>b.moves.forEach(m=>{if(m.who===_id)e=m.to;}));
+      const _h=Math.abs(Math.sin(sx*12.9898+sy*78.233)*43758.5453)%1,_dz=(e[1]-50)*0.68,_R=15+3*_h,_xM=Math.max(98.6-Math.sqrt(Math.max(36,_R*_R-_dz*_dz)),x0+1.5);
+      if(e[0]>_xM+0.5){const k=(_xM-x0)/(e[0]-x0),f=(q,w)=>{if(w!=='GK'&&q[0]>x0)q[0]=x0+(q[0]-x0)*k;};
+        Object.keys(A).forEach(w=>f(A[w],w));beats.forEach(b=>{b.moves.forEach(m=>f(m.to,m.who));const g=beats.indexOf(b)<beats.length-1;[b.ball.from,b.ball.to].forEach(r=>{if(g&&r&&r.pt){r.pt=r.pt.slice();f(r.pt);}});});}}}
   return{actors:A,beats,meta:{pattern:pat,type,variant,pre:hl.pre||null,...(_m364?{g364:_m364}:{})}};
 }
 // Validatore delle INVARIANTI calcistiche (le "regole obbligatorie" come check logici).

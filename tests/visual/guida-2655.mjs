@@ -32,7 +32,7 @@ async function apri() {
 const attendi = async (f, ms = 20000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await f().catch(() => null); if (v) return v; await sleep(120); } return null; };
 /* centro di un tasto in vista, abilitato e davvero in cima (selettore css, oppure testo) */
 const centro = (p, { sel, re }) => p.evaluate(({ sel, re }) => { const R = re && new RegExp(re, 'i');
-  for (const e of document.querySelectorAll(sel || 'button')) { if (e.disabled || (R && !R.test((e.innerText || '').trim()))) continue; const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) continue;
+  for (const e of document.querySelectorAll(sel || 'button')) { if (e.disabled || (R && (!R.test((e.innerText || '').trim()) || e.closest('[data-cpm="guida2655"]')/* [giro 2760] «^salta» prendeva anche «Salta la guida» se la nuvoletta usciva fra la lettura e il tocco: guida spenta, «voto» e «avanti» mai viste */))) continue; const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) continue;
     const x = r.x + r.width / 2, y = r.y + r.height / 2, h = document.elementFromPoint(x, y); if (h && (h === e || e.contains(h))) return { x, y }; } return null; }, { sel, re });
 const tocca = async (p, q) => { const c = await centro(p, q).catch(() => null); if (c) await p.touchscreen.tap(c.x, c.y); return !!c; };
 /* fuori dal banco __CPM_PHASE non c'e': la fase si legge da cio' che e' a schermo */
@@ -64,7 +64,8 @@ const vedeFine = p => p.evaluate(() => !!document.querySelector('[data-cpm="prov
 const VOLUTE = ['inizio', 'mossa', 'scegli', 'numero', 'rischio', 'scelta', 'esito', 'energia', 'tempo', 'voto', 'avanti'];
 try {
   console.log('1) il primo provino seguendo la guida'); let p = await apri();
-  await segui(p, async () => (await vedeFine(p)) && !(await p.evaluate(() => document.querySelector('[data-cpm="provino-post"]').dataset.guida2655)), ROSSO ? 200000 : 700000);
+  await segui(p, async () => viste.includes('avanti') || ((await vedeFine(p)) && !(await p.evaluate(() => document.querySelector('[data-cpm="provino-post"]')?.dataset.guida2655))), ROSSO ? 200000 : 1200000/* [giro 2760] su macchine lente 700 s finivano a partita in corso */);
+  if (FOTO) await p.screenshot({ path: `${FOTO}/80-fine-primo.jpg`, type: 'jpeg', quality: 86 }); console.log(`  fine del primo provino: fase ${await fase(p)}, guida ${await p.evaluate(() => localStorage.getItem('cpm-guida2655'))}`);
   const primo = [...viste]; no('D', ['inizio', 'numero', 'rischio', 'scelta', 'esito', 'voto', 'avanti'].every(x => primo.includes(x)), `primo provino: ${primo.join(' · ') || 'nessuna lezione'}`);
   if (!ROSSO && primo.length < VOLUTE.length) { console.log('2) le lezioni rimaste nel secondo provino'); await segui(p, async () => VOLUTE.every(x => viste.includes(x)), 260000); }
   no('D', VOLUTE.every(x => viste.includes(x)) && new Set(viste).size === viste.length, `tutte una volta sola: ${viste.length} di ${VOLUTE.length}${VOLUTE.filter(x => !viste.includes(x)).length ? ', mancano ' + VOLUTE.filter(x => !viste.includes(x)) : ''}`);
