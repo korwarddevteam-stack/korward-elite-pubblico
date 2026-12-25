@@ -12033,7 +12033,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&(player.proStatus||"u18")==="pro"&&(player.week||1)>=4&&(()=>{
         let _tb=[];try{_tb=generateLeagueScorers(player,{all:true})||[];}catch(_e){}
         const _hi=_tb.findIndex(s=>s.isPlayer);if(_hi<0)return null;
-        const _hg=_tb[_hi].goals||0;if(_hg<5&&_hi>5)return null;
+        const _hg=_tb[_hi].goals||0;if(_hg<5&&_hi>5)return null;if(!duelloAperto2247(player,_tb))return null;/* [giro 2247] solo se il primo si puo' ancora prendere */
         const _rv=_hi===0?_tb[1]:_tb[_hi-1];if(!_rv)return null;
         const _delta=(_rv.goals||0)-_hg;
         let _sorp=false;try{

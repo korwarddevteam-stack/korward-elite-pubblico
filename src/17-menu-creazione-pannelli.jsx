@@ -2397,6 +2397,14 @@ function CardDieciAnni447({player,onApri}){const v=(player.dieciAnni447||[]);if(
     <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{u.gol} gol · {u.ast} assist · {u.pr} presenze · {u.trofei.length} trofei</div>
     <Btn v="outline" fw onClick={()=>onApri&&onApri(u)}>Rivedi il riassunto</Btn></Card>);}
 /* Sprint 59 — Classifica Marcatori Live (Sprint 81: fix week guard + name dedup) */
+/* [giro 2247 · PO-2474] IL DUELLO C'E' FINCHE' SI PUO' VINCERE. La card «Duello capocannoniere» usciva a qualunque distacco (visto «a -13»), e
+   guardava solo chi sta un posto sopra, non il primo. Ora conta il distacco dal PRIMO contro le giornate di campionato che restano: al massimo
+   un gol da rosicchiare ogni tre giornate (chi segna per primo continua a segnare). A pari gol o davanti la card resta sempre.
+   Rosso __CPM_NO_G2247. */
+function giornateResta2247(p){const c=(p&&p.calendar)||[];const w=(p&&p.week)||1;const L=c.filter(m=>m&&(!m.type||m.type==="league")&&(m.matchday||0)<900);/* coppe e Nazionale hanno giornate da 900 in su */
+  return L.length?L.filter(m=>!m.played&&!m.result&&(m.week||0)>=w).length:Math.max(0,34-Math.max(0,((p&&p.week)||1)-1));}
+function duelloAperto2247(p,tb){if(typeof window!=='undefined'&&window.__CPM_NO_G2247)return true;const io=(tb||[]).find(x=>x&&x.isPlayer);if(!io||!tb[0])return true;
+  const d=(tb[0].goals||0)-(io.goals||0);return d<=0||d<=Math.ceil(giornateResta2247(p)/3);}
 function rivale1483(p){try{const wk=p.week||1;const now=generateLeagueScorers(p,{week:wk,all:true})||[];
   if(typeof window!=='undefined'&&window.__CPM_NO_G1483){const o=now.filter(x=>!x.isPlayer)[0];return o?{n:o.name,g:o.goals||0}:{n:"il capocannoniere",g:0};}
   const fin=(generateLeagueScorers(p,{week:38,all:true})||[]).filter(x=>!x.isPlayer)[0];if(!fin)return{n:"il capocannoniere",g:0};
