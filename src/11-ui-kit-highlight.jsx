@@ -1661,7 +1661,13 @@ function buildFolla129(scene,planes,o){
   const _R2471=_R2398&&!(typeof window!=='undefined'&&window.__CPM_NO_G2471);
   const R71s=_R2471?"float in71=0.0,t71=0.0;if(uG.z>=0.0&&vip<0.5&&hot<0.5){float x71=abs(instanceMatrix[3].x),q71=fract(ph*4.37+iA.x*0.23);t71=uG.z<100.0?uG.z-0.2-0.035*x71-1.2*q71:1.0;in71=(uG.z<100.0?smoothstep(0.0,0.45,t71):1.0-smoothstep(0.0,0.6,uG.z-100.0-2.2*q71))*step(x71,54.0)*step(x71*0.55,abs(instanceMatrix[3].z))*step(fract(ph*6.91+iA.x*0.19),mix(0.72,0.90,isH));standUp=max(standUp,step(0.5,iB.y)*in71);}":"";
   const R71b=_R2471?"if(in71>0.5&&ola<=0.5){dy=0.0;pose=rr<0.22?9.0:(rr<0.34?(t71<3.0?1.0:9.0):(rr<0.44?6.0:(rr<0.90?8.0:0.0)));if(rr>0.22&&rr<0.44&&t71<4.0)dy=0.16*uRH*abs(sin(uT*7.0+ph));}":"";
-  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)}};
+  /* [giro 2583 PO-2810 — rosso __CPM_NO_G2583] LA SQUADRA CHIEDE SCUSA SOTTO LA CURVA. uQ = (tifoseria: 1 casa, -1 ospiti, per l'intensita' 0..1 · 0
+     applausi, 1 fischi). A zero la folla e' quella di prima. Applausi: in piedi, chi batte le mani al petto, chi sopra la testa, qualcuno fermo.
+     Fischi: braccia aperte di protesta, pugni che battono, mani in testa, qualcuno resta fermo a braccia basse. Lo scrive src/12. */
+  const _R2583=_R2471&&!(typeof window!=='undefined'&&window.__CPM_NO_G2583);
+  const R83s=_R2583?"float q83=(1.0-vip)*(1.0-hot)*(uQ.x>0.0?isH:1.0-isH)*step(rr*0.8+0.1,abs(uQ.x));standUp=max(standUp,step(0.5,iB.y)*q83*step(rr,0.86));":"";
+  const R83b=_R2583?"if(q83>0.5&&ola<=0.5){dy=0.0;if(uQ.y<0.5)pose=rr<0.24?9.0:(rr<0.80?8.0:(rr<0.88?5.0:0.0));else{float b83=step(0.0,sin(uT*(4.0+2.0*rr)+ph*3.0));pose=rr<0.34?(b83>0.5?7.0:0.0):(rr<0.56?6.0:(rr<0.70?3.0:(rr<0.80?(b83>0.5?1.0:7.0):0.0)));}}":"";
+  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uQ:{value:new THREE.Vector2(0,0)},uG:{value:new THREE.Vector3(-1,0,-1)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)},uTe:{value:new THREE.Vector4(1,0,1,0)},uTs:{value:new THREE.Vector3(0,0,1)}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
   const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
   /* [giro 2472 PO-2699 — rosso __CPM_NO_G2472] COI CARTONCINI ALZATI NIENTE SPUNTA DAVANTI. Bandierine e braccia dei tifosi bucavano il disegno: la scritta
@@ -1709,8 +1715,8 @@ function buildFolla129(scene,planes,o){
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
   const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
-    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
+    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
+    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "vec3 transformed=vec3(position);",
       "float ex=uEx,gs=uGs,ph=iA.y,vip=step(29.5,iA.x);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
       "float isH=step(0.5,iB.x);",
@@ -1722,14 +1728,14 @@ function buildFolla129(scene,planes,o){
       "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
       "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
       "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-      R34a,R98s,R71s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+      R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
       "float dy=0.0,pose=0.0;",
       "if(vip<0.5){",
       " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
       " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
       " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
       "}",
-      R34b,R98b,R71b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),_R2471?"if(pose>7.5)pose=pose>8.5?1.0:(sin(uT*10.0+ph*3.0)>0.0?2.0:0.0);":"","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
+      R34b,R98b,R71b,R83b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),_R2471?"if(pose>7.5)pose=pose>8.5?1.0:(sin(uT*10.0+ph*3.0)>0.0?2.0:0.0);":"","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
       "transformed.y+=dy;",
       "float u=uv.x*0.94+0.03;if(iB.w>0.5)u=1.0-u;",
       "vAtl=vec2((iA.x+u)/32.0,(3.0-pose+uv.y*0.985+0.005)/4.0);",
@@ -1754,8 +1760,8 @@ function buildFolla129(scene,planes,o){
   const mk3d=()=>{const base=_folla499Geo(false),baseA=_folla499Geo(true);
     const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});
     mat.onBeforeCompile=sh=>{
-      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;
-      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
+      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;
+      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
         "vec3 rA499(vec3 v,float sd,float a,float f){float c=cos(-f),s=sin(-f);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);float t=sd*a;c=cos(t);s=sin(t);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}\n"+
         sh.vertexShader.replace("#include <beginnormal_vertex>",[
         "float ex=uEx,gs=uGs,ph=iA.y,va=iA.x,vip=step(29.5,va);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
@@ -1768,14 +1774,14 @@ function buildFolla129(scene,planes,o){
         "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
         "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
         "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-        R34a,R98s,R71s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+        R34a,R98s,R71s,R83s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
         "float dy=0.0,pose=0.0;",
         "if(vip<0.5){",
         " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
         " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
         " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
         "}",
-        R34b,R98b,R71b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),
+        R34b,R98b,R71b,R83b,R36,R72,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),
         "float isFlag=step(21.5,va)*step(va,23.5),isUmb=step(23.5,va)*step(va,26.5),isScarf=step(17.5,va)*step(va,21.5),isCap=step(13.5,va)*step(va,17.5),isChild=step(26.5,va)*step(va,29.5);",
         "float kd=aArm.z;float keep=kd<0.5?1.0:(kd<1.5?isScarf:(kd<2.5?isFlag:isUmb));",
         "vec3 p499=vec3(position);vec3 nn499=vec3(normal);",
