@@ -25,13 +25,15 @@ const CASI = [
   /* [giro 2610] la citta' oltre il centro sportivo degli autografi: Salerno (collina alta) piu' lontana e con la foschia, Torino (pianura) com'era */
   ['E', 'AutografiStage883', { club: '@sal', avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }, 500, () => { const W = window.__CPM_CITTA2508; return W && W.scena === 'autografi' ? { pronta: true, citta: W.citta, zoom: +W.zoom.toFixed(3), foschia: W.foschia } : null; }],
   ['F', 'AutografiStage883', { club: '@juve', avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }, 500, () => { const W = window.__CPM_CITTA2508; return W && W.scena === 'autografi' ? { pronta: true, citta: W.citta, zoom: +W.zoom.toFixed(3), foschia: W.foschia } : null; }],
+  /* [giro 2611] il piano scoperto del pullman della parata ha il suo pavimento */
+  ['G', 'ParataBus3D', { club: '@napoli', euroWin: false, avatarId: 3, heroNum: 9 }, 500, () => { const P = window.__CPM_BUS1029; return P ? { pronta: true, ponte: window.__CPM_PONTE2611 || 0 } : null; }],
   ['D', 'Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }, 7600, () => { const G = window.__CPM_G1348; return G ? { pronta: !!G.pronta, salita: G.salita2608, dentro: G.alaDentro2608 || 0, primo: G.alaPrimo2608, fot: G.alaFot2608 || 0, k: G.scalK2608, pezzi: G.pezziScal2608 } : null; }],
 ];
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
 const esiti = []; let ok = true;
 for (const [k, comp, props, att, leggi] of CASI) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2603 = 1; window.__CPM_NO_G2606 = 1; window.__CPM_NO_G2607 = 1; window.__CPM_NO_G2608 = 1; window.__CPM_NO_G2610 = 1; });
+  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2603 = 1; window.__CPM_NO_G2606 = 1; window.__CPM_NO_G2607 = 1; window.__CPM_NO_G2608 = 1; window.__CPM_NO_G2610 = 1; window.__CPM_NO_G2611 = 1; });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const mont = await page.evaluate(([comp, props]) => { try { const C = window[comp] || eval(comp); for (const q of Object.keys(props)) if (typeof props[q] === 'string' && props[q][0] === '@') props[q] = CLUBS.find(c => c.id === props[q].slice(1)); document.getElementById('root').style.display = 'none';
@@ -43,6 +45,7 @@ for (const [k, comp, props, att, leggi] of CASI) {
   else if (k === 'B') v = ROSSO ? !!m && m.pronta && !m.logo : !!m && Array.isArray(m.logo) && m.logo[2] <= 0.95;
   else if (k === 'E') v = ROSSO ? !!m && m.citta === 'Salerno' && m.zoom === 1.35 && !m.foschia : !!m && m.citta === 'Salerno' && m.zoom <= 0.95 && m.foschia >= 0.25;
   else if (k === 'F') v = ROSSO ? !!m && m.zoom === 1.35 && !m.foschia : !!m && m.zoom === 1.35 && m.foschia >= 0.25;
+  else if (k === 'G') v = ROSSO ? !!m && !m.ponte : !!m && m.ponte === 1;
   else if (k === 'D') v = ROSSO ? !!m && m.salita < 0 && m.dentro > 0 : !!m && m.salita > 0 && m.dentro === 0 && m.fot > 20 && m.k === 1 && m.pezzi >= 3;
   else { const f = m && m.fis, M = f && f.mani; v = ROSSO ? !!m && m.pronta && !f && m.clip === 'idle-fermo'
     : !!M && m.clip === 'seduto-sgabello' && f.sgabello > 0.2 && f.ginocchia >= 0.15 && M.l <= 0.03 && M.r <= 0.03 && M.lpalmo >= 0.8 && M.rpalmo >= 0.8 && !!M.gap && M.gap.min >= -0.006 && M.gap.min <= 0.02 && M.gap.dentro <= 10; }
