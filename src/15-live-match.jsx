@@ -12326,7 +12326,38 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const c=rassegnaComp232(player,context,{mg:score.home|0,og:score.away|0,vinta:winning||(_drawShootout&&_shootoutWon),rig:_drawShootout,fase:mdEuroPhase,avv:(opponent&&(opponent.n||opponent.name))||""});
     return !!(c&&c.tipo==="tabellone");}catch(_e){return false;}};
   const _g1648=!(typeof window!=="undefined"&&window.__CPM_NO_G1648);/* [giro 1648 · PO-1875] a 360x640 col testo grande il titolo della scheda («2/4 · VOTO E GIOCATE», su una riga e senza restringersi) schiacciava «Avanti ›» che andava a capo («AVANTI» sopra, «›» sotto). Ora «Avanti» non va mai a capo e il titolo della scheda, se non ci sta, va su due righe. Rosso __CPM_NO_G1648 */
-  const _nav200=()=>{const _t239=_tab239();const _T=_t239?[..._T200.slice(0,3),"Tabellone e prossima partita"]:_T200,_C=_t239?[..._C200.slice(0,3),"Tabellone"]:_C200;return(<div style={{flex:_g1648?"0 1 auto":"0 0 auto",minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
+  /* [giro 2238 · PO-2465, test critico 24/12 «il dopo partita chiede 4 tocchi a ogni gara»] la via da un tocco c'era gia' («Salta», PO-461) ma non
+     si capiva che chiude TUTTA la rassegna, e la prima scheda non diceva voto, posto in classifica e prossima partita: per saperli si
+     sfogliavano tutte e quattro. Ora la scheda 1 ha una fascia «In breve» con quei dati e il tasto dice «Salta tutto». Le quattro schede,
+     Avanti e i puntini restano (decisioni PO-385/461/488/490). Stesse fonti delle schede 2 e 4 (_voto2238, _dopo2238), nessun dato nuovo
+     e nulla si salva. Rosso __CPM_NO_G2238 = scheda 1 e «Salta» di prima. */
+  const _g2240=!(typeof window!=="undefined"&&window.__CPM_NO_G2240);/* [giro 2240 · PO-2467] rosso delle due rifiniture del piede e del tabellino */
+  const _g2238=()=>_g224()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2238);
+  const _voto2238=()=>{const rbC=Math.min(mStats.rb,30);let v=Math.round(clamp(5.8+rbC*0.13+(winning?0.35:losing?-0.30:0),4.0,10.0)*10)/10;
+    /* [23/09 POC] la PAGELLA e' il voto del brain (lo stesso della pagella a destra nel giornale), non una formula a parte */
+    try{if(!(typeof window!=='undefined'&&window.__CPM_NO_NUMERI23)){const _q=(motoreRef.current&&motoreRef.current.pagelle?motoreRef.current.pagelle():[]).find(x=>x&&x.eroe);if(_q&&typeof _q.voto==='number')v=_q.voto;}}catch(_e){}return v;};
+  const _dopo2238=()=>{/* [giro 336] la classifica DOPO la giornata (stessa chiamata di onMatchEnd in src/18); {tab,md} */
+    let tab=null,md=null;try{const _cl=player.club||{},_cid=_cl.id||_cl.n,_wk0=player.week||1,_sc0=(scoreRef&&scoreRef.current)?scoreRef.current:score;
+      md=(player.calendar||[]).find(m=>m&&(m.week|0)===_wk0&&!m.played&&!m.type)||null;const _h0=_sc0.home|0,_a0=_sc0.away|0;
+      tab=updateStandings(player.standings||initStandings(getLeagueClubs(player)),_cid,{homeScore:_h0,awayScore:_a0,won:_h0>_a0,drew:_h0===_a0},player.clubPrestigeShifts||{},{opponentId:(md&&md.opponentId)||(opponent&&(opponent.id||opponent.n||opponent.name))||null,seed:standingsSeed(_cid,player.season,_wk0)});
+      if(!Array.isArray(tab)||!tab.length)tab=null;}catch(_e){tab=null;}
+    return{tab,md};};
+  const _breve2238=()=>{if(!_g2238())return null;
+    let c=null;try{c=rassegnaComp232(player,context,{mg:score.home|0,og:score.away|0,vinta:winning||(_drawShootout&&_shootoutWon),rig:_drawShootout,fase:mdEuroPhase,avv:(opponent&&(opponent.n||opponent.name))||""});}catch(_e){c=null;}
+    let pos=null,posL="In classifica";
+    try{if(c&&c.tipo==="girone"&&c.io>=0){pos=c.io+1;posL="Nel girone";}
+      else if(context==="career"&&_g336()){const t=ordinaClassifica259(_dopo2238().tab||[],(a,b)=>(b.pts|0)-(a.pts|0)||((b.gd!=null?b.gd:(b.gf|0)-(b.ga|0))-(a.gd!=null?a.gd:(a.gf|0)-(a.ga|0)))||(b.gf|0)-(a.gf|0));
+        const i=t.findIndex(r=>r.id===(player.club||{}).id||r.clubId===(player.club||{}).id);if(i>=0)pos=i+1;}}catch(_e){pos=null;}
+    const _mai=_g253&&benchStart&&onBench&&!subbedOff;/* mai entrato: niente voto ne' gol da raccontare */
+    const v=_voto2238();const celle=[...(_mai?[]:[[v,"Il tuo voto",semTesto945(v>=8?TH.success:v>=6.5?TH.warning:TH.danger,TH.surface2)],[mStats.goals|0,"Gol"],[mStats.assists|0,"Assist"]]),...(pos!=null?[[pos+"°",posL]]:[])];
+    const pr=c&&c.prossima?c.prossima:null,mot=c&&!pr?c.motivo:null;
+    if(!celle.length&&!pr&&!mot)return null;
+    return(<div data-cpm="breve2238" role="group" aria-label="La tua partita in breve" style={{marginBottom:_sb(SP.sm),padding:"8px 10px",borderRadius:RAD.md,background:TH.surface2,border:"1px solid "+TH.divider}}>
+      {celle.length>0&&<div style={{display:"grid",gridTemplateColumns:"repeat("+celle.length+",1fr)",gap:4}}>{celle.map(([x,l,col])=>(<div key={l} data-cpm="breve2238-voce" style={{textAlign:"center",minWidth:0}}>
+        <div className="cpm-num" style={{fontSize:FS.h,fontWeight:FW.black,color:col||TH.text,lineHeight:1.1}}>{String(x).replace(".",",")}</div><div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.2}}>{l}</div></div>))}</div>}
+      {(pr||mot)&&<div data-cpm="breve2238-prossima" style={{marginTop:celle.length?6:0,paddingTop:celle.length?6:0,borderTop:celle.length?"1px solid "+TH.divider:"none",fontSize:FS.small,lineHeight:1.35,color:TH.text,textAlign:"center"}}>{pr?(<><span style={{color:TH.muted}}>Prossima: </span><b>{pr.riga}</b></>):mot}</div>}
+    </div>);};
+  const _nav200=()=>{const _t239=_tab239();const _T=_t239?[..._T200.slice(0,3),"Tabellone e prossima partita"]:_T200,_C=_t239?[..._C200.slice(0,3),"Tabellone"]:_C200;return(<div style={{flex:_g1648?"0 1 auto":"0 0 auto",minWidth:_g2240?96:0/* [giro 2240] i 4 puntini (24 px l'uno) finivano sotto «Torna alla Home» a 360 px */,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
     <div style={{display:"flex",alignItems:"center"}}>{_T.map((t,i)=>(<button key={i} type="button" data-cpm="puntino200" aria-label={"Scheda "+(i+1)+" di 4: "+t} aria-current={sk200===i?"step":undefined} onClick={()=>setSk200(i)}
       style={{width:24,height:28,border:"none",background:"transparent",padding:0,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{width:sk200===i?16:8,height:8,borderRadius:RAD.pill,background:sk200===i?TINTE.oro:TH.track,transition:"width .2s"}}/></button>))}</div>
     <div data-cpm="titolo200" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,letterSpacing:.4,textTransform:"uppercase",whiteSpace:_g1648?"normal":"nowrap",textAlign:"center",lineHeight:1.25}}>{(sk200+1)+"/4 · "+_C[sk200]}</div></div>);};
@@ -14826,12 +14857,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                a quelli che la Home mostrera'. Solo lettura: nulla si salva qui, quindi nessun doppio conteggio. Rosso __CPM_NO_G336. */
             let _dopo336=null,_res336=null,_md0336=null;
             if(_g336()&&context==="career"&&!_isEG&&!_isNatCtx&&!_k232&&typeof updateStandings==="function"&&typeof standingsSeed==="function"){try{
-              const _cid=_cl.id||_cl.n;const _wk0=player.week||1;const _sc0=(scoreRef&&scoreRef.current)?scoreRef.current:score;
-              const _md0=(player.calendar||[]).find(m=>m&&(m.week|0)===_wk0&&!m.played&&!m.type)||null;_md0336=_md0;
-              const _h0=_sc0.home|0,_a0=_sc0.away|0;
-              _dopo336=updateStandings(player.standings||initStandings(getLeagueClubs(player)),_cid,{homeScore:_h0,awayScore:_a0,won:_h0>_a0,drew:_h0===_a0},player.clubPrestigeShifts||{},{opponentId:(_md0&&_md0.opponentId)||(opponent&&(opponent.id||opponent.n||opponent.name))||null,seed:standingsSeed(_cid,player.season,_wk0)});
-              if(!Array.isArray(_dopo336)||!_dopo336.length)_dopo336=null;}catch(_e){_dopo336=null;}
+              const _r2238=_dopo2238();_dopo336=_r2238.tab;_md0336=_r2238.md;}catch(_e){_dopo336=null;}
               try{_res336=_buildEndResult();}catch(_e){_res336=null;}}
+            /* [giro 2241 · PO-2468] anche in Coppa Nazionale e nelle coppe europee gol, assist e presenze di stagione salgono (onMatchEnd, src/18):
+               la scheda li mostrava ancora «Prima di questa partita», lo stesso difetto del PO-609 rimasto fuori dal campionato. In Nazionale
+               quei numeri non cambiano e la nota lo dice. Rosso __CPM_NO_G2241. */
+            const _g2241=!(typeof window!=="undefined"&&window.__CPM_NO_G2241);
+            if(_g2241&&!_res336&&_g336()&&(context==="cup"||context==="euro_group"||context==="euro_ko"||(context==="career"&&_k232))){try{_res336=_buildEndResult();}catch(_e){_res336=null;}}
             try{if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_DOPO336=_dopo336?_dopo336.map(r=>({id:r.id,n:r.n,pts:r.pts|0,played:r.played|0,gf:r.gf|0,ga:r.ga|0})):null;}catch(_e){}
             if(_isEG){try{_st=euroGroupTable(player.euro,_cl)||[];}catch(_e){_st=[];}_io=_st.findIndex(r=>r&&r.isPlayer);}
             else if(!_isNatCtx){_st=ordinaClassifica259(_dopo336||player.standings||[],(a,b)=>(b.pts|0)-(a.pts|0)||_gd(b)-_gd(a)||(b.gf|0)-(a.gf|0));
@@ -14904,7 +14936,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               </Sez210>}
               {context!=="trial"&&_num.length>0&&<Sez210 id="post-stagione224" titolo="I tuoi numeri di stagione">
                 <div data-cpm="stagione224">
-                  <div data-cpm="stagione336-nota" style={{fontSize:FS.caption,color:TH.muted,marginBottom:6}}>{(_g336n?"Con questa partita":"Prima di questa partita")+(_oggi.length?(" · oggi: "+_oggi.join(" e ")):"")}</div>
+                  <div data-cpm="stagione336-nota" style={{fontSize:FS.caption,color:TH.muted,marginBottom:6}}>{(_g336n?"Con questa partita":(_g2241&&_isNatCtx)?"Gol e presenze col club":"Prima di questa partita")+(_oggi.length?((_g2241&&_isNatCtx?" · oggi in Nazionale: ":" · oggi: ")+_oggi.join(" e ")):"")}</div>
                   <div style={{display:"grid",gridTemplateColumns:"repeat("+_num.length+",1fr)",gap:6}}>{_num.map(([l,v])=>(<div key={l} style={{textAlign:"center",padding:"4px 2px",background:TH.surface2,borderRadius:RAD.sm}}>
                     <div className="cpm-num" style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text,lineHeight:1.1}}>{v}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{l}</div></div>))}</div>
                   {_obj.map((o,k)=>(<div key={k} data-cpm="obiettivo224" data-obj374={o.k} style={{display:"flex",alignItems:"baseline",gap:8,marginTop:k?2:6,fontSize:FS.small,color:TH.text}}>
@@ -14949,6 +14981,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               passano tutti gli eventi — non dalla cronaca e non dalle tue azioni, che erano due sorgenti
               diverse. Si mostrano solo le voci che il motore produce davvero: una riga vuota e' peggio di una
               riga assente. */}
+          {_g2238()&&<div data-scheda200="1" style={_v200(0)}>{_breve2238()}</div>}
           <div data-scheda200={_g202()?"1":"4"} data-cpm="tabellino202" style={_v200(_g202()?0:3)}>
           {(()=>{ let _T=null; try{ _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null; }catch(_e){}
             if(!_T||!_T.home||!_T.away)return null;
@@ -15005,7 +15038,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   return(<div data-cpm="tab224" style={{display:"flex",flexDirection:"column",gap:2}}>{/* [giro 224] una voce per riga, a tutta larghezza */}
                     {_vis.map(_voce)}
                     {_alt.length>0&&<details data-cpm="tab2079-altre" style={{marginTop:SP.xs}}>
-                      <summary data-cpm="tab2079-apri" style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"center",minHeight:40,fontSize:FS.small,fontWeight:FW.bold,color:TH.primary}}>{"Tutte le statistiche ("+_alt.length+") ›"}</summary>
+                      <summary data-cpm="tab2079-apri" style={{cursor:"pointer",listStyle:"none",display:"flex",alignItems:"center",justifyContent:"center",minHeight:40,fontSize:FS.small,fontWeight:FW.bold,color:_g2240?TH.brandText:TH.primary/* [giro 2240 · PO-2467] amaranto pieno su fondo scuro: non si leggeva */}}>{"Tutte le statistiche ("+_alt.length+") ›"}</summary>
                       <div style={{display:"flex",flexDirection:"column",gap:2,marginTop:SP.xs}}>{_alt.map(_voce)}</div>
                     </details>}
                   </div>);})()}
@@ -15056,13 +15089,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           </Sez210>
           </div>
           <div data-scheda200={_g224()?"2":"1"} style={_v200(_g224()?1:0)}>{/* [giro 224] pagella, mister e momenti chiave passano alla scheda 2 */}
-          {(()=>{const rbC=Math.min(mStats.rb,30);const raw=clamp(5.8+rbC*0.13+(winning?0.35:losing?-0.30:0),4.0,10.0);let rating=Math.round(raw*10)/10;
-            /* [23/09 POC] la PAGELLA e' il voto del brain (lo stesso della pagella a destra nel giornale), non una formula a parte */
-            try{if(!(typeof window!=='undefined'&&window.__CPM_NO_NUMERI23)){const _q=(motoreRef.current&&motoreRef.current.pagelle?motoreRef.current.pagelle():[]).find(x=>x&&x.eroe);if(_q&&typeof _q.voto==='number')rating=_q.voto;}}catch(_e){}const rc=rating>=8?TH.success:rating>=6.5?TH.warning:TH.danger;const rcInk=semTesto945(rc,TH.surface2);/* [7.976.0 A19] misurato dalla griglia sul tabellino: TH.warning (#d97706) su TH.surface2 (#f1eee8) = 2,75:1 sia sul voto da 46 px sia sull'etichetta. Il TONO PIENO resta alla barra (e' un riempimento, non un inchiostro); il TESTO prende l'inchiostro scurito della stessa famiglia — #92400e, gia' in INK945, 6,12:1 */return(<div style={{marginBottom:_g202()?4:14}}>
+          {(()=>{const rating=_voto2238();const rc=rating>=8?TH.success:rating>=6.5?TH.warning:TH.danger;const rcInk=semTesto945(rc,TH.surface2);/* [7.976.0 A19] misurato dalla griglia sul tabellino: TH.warning (#d97706) su TH.surface2 (#f1eee8) = 2,75:1 sia sul voto da 46 px sia sull'etichetta. Il TONO PIENO resta alla barra (e' un riempimento, non un inchiostro); il TESTO prende l'inchiostro scurito della stessa famiglia — #92400e, gia' in INK945, 6,12:1 */return(<div style={{marginBottom:_g202()?4:14}}>
             {/* [7.86.0 collaudo PO «standardizza UX/UI»] PAGELLA: voto + meter (voto/10) in un pannello del kit */}
             {!_g202()&&<div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>PAGELLA</div>}
             <div style={{display:"flex",alignItems:"center",gap:14,padding:_g202()?"8px 12px":"12px 14px",background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,textAlign:"left"}}>{/* [giro 202] pagella piu' bassa */}
-              <div className="cpm-num" style={{fontSize:_g202()?36:46,fontWeight:900,color:rcInk,lineHeight:1,flexShrink:0}}>{rating}</div>
+              <div className="cpm-num" data-cpm="pagella2238" style={{fontSize:_g202()?36:46,fontWeight:900,color:rcInk,lineHeight:1,flexShrink:0}}>{_g2238()?String(rating).replace(".",","):rating}</div>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:FS.small,fontWeight:700,color:rcInk,marginBottom:_g202()?4:6,..._g202()?{display:"flex",alignItems:"baseline",gap:8}:{}}}>{_g202()&&<span style={{color:TH.muted,letterSpacing:1}}>PAGELLA</span>}{/* [giro 202] l'etichetta entra nel riquadro */}<span>{rating>=9?"Prestazione storica!":rating>=8?"Eccellente!":rating>=7?"Buona partita":rating>=6?"Sufficiente":"Da migliorare"}</span></div>
                 <div style={{height:6,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.round(rating*10)}%`,background:rc,borderRadius:RAD.pill,transition:"width .5s"}}/></div>
@@ -15163,7 +15194,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             appiccicato al fondo dello scorrimento. Rosso __CPM_NO_G1304. */}
         <div data-cpm="piede202" style={{flexShrink:0,...(!(typeof window!=='undefined'&&window.__CPM_NO_G1304)?{position:"sticky",bottom:0,zIndex:5}:{})/* [giro 1371 · PO-1598] lo scorritore ha 28 px di imbottitura sotto: il piede fermo si ferma SOPRA e in quella striscia passavano tabellino e statistiche (misurato a 412 col testo grande). L'ombra piena del colore di fondo copre la striscia; la tela la taglia al bordo. Rosso __CPM_NO_G1371 */,padding:isNarrow?"10px 12px":"12px 0 4px",...(_g202()?{paddingBottom:isNarrow?"calc(10px + env(safe-area-inset-bottom,0px))":"calc(4px + env(safe-area-inset-bottom,0px))"}:{}),background:TH.bg,borderTop:isNarrow?`1px solid ${TH.border}`:"none",boxShadow:[isNarrow?"0 -4px 16px rgba(0,0,0,0.07)":null,(!(typeof window!=='undefined'&&(window.__CPM_NO_G1304||window.__CPM_NO_G1371)))?"0 48px 0 0 "+TH.bg:null].filter(Boolean).join(",")||"none"}}>
           {(_g200()&&sk200<3)?(<div data-cpm="nav200" style={{display:"flex",gap:SP.sm,alignItems:"center"}}>
-            <Btn onClick={handleEnd} v="ghost" data-cpm="salta200" style={{flex:"0 0 auto",minHeight:54,padding:"14px 14px",fontSize:FS.body,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Salta</Btn>
+            <Btn onClick={handleEnd} v="ghost" data-cpm="salta200" style={{flex:"0 0 auto",minHeight:54,padding:"14px 14px",fontSize:FS.body,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em",...(_g2238()?{color:TH.text,lineHeight:1.15,paddingLeft:8,paddingRight:8}:{})}}>{_g2238()?"Salta tutto":"Salta"}</Btn>
             {_nav200()}
             <Btn onClick={()=>setSk200(k=>Math.min(3,k+1))} v="primary" data-cpm="avanti200" style={{flex:_g1648?"1 0 auto":"1 1 0",minWidth:0,whiteSpace:_g1648?"nowrap":undefined,padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Avanti ›</Btn>
           </div>):(<div style={_g200()?{display:"flex",gap:SP.sm,alignItems:"center"}:undefined}>{_g200()&&_nav200()}
