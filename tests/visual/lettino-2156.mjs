@@ -1,7 +1,7 @@
 /* [giro 2156 · PO-2383] SUL LETTINO DELL'INFERMERIA E DELLA FISIOTERAPIA SI STA SEDUTI SUL SERIO.
    L'eroe aveva le ginocchia 9 cm sopra le anche (posa di chi siede su una panca bassa), le mani a mezz'aria e il pantaloncino largo come da in piedi:
    dalla camera si vedeva dentro i gambali e fra le gambe pendeva un sacco. Misure sui corpi disegnati, non sul testimone della correzione:
-   A pendenza anca-ginocchio (seno) <= 0,05 · B distanza della nocca del medio dall'asse della coscia <= 13 cm · C raggio medio dell'orlo del pantaloncino <= 8,6 cm (misurato 7,8 contro 9,4).
+   A pendenza anca-ginocchio (seno) <= 0,05 · B distanza della nocca del medio dall'asse della coscia <= 13 cm · C raggio medio dell'orlo del pantaloncino <= 8,6 cm (alla nascita 7,8 contro 9,4; coi pantaloncini rifatti dopo la 7.999.697 anche il rosso sta a 7,4, quindi C vale solo come tetto del verde e il rosso deve far cadere A e B).
    Uso: npm run lettino-2156 (infermeria e fisio, verde + rosso __CPM_NO_G2156) */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
@@ -18,6 +18,6 @@ await Promise.all([['verde', []], ['rosso', ['__CPM_NO_G2156']]].map(async ([n, 
   R[n][s] = m; console.log(n, s, JSON.stringify(m)); } }));
 await b.close(); srv.close();
 const prove = m => !m || m.errore ? null : { A: m.sen.every(x => x <= 0.05 && x > -0.3), B: m.mano.every(x => x <= 0.13), C: m.orlo.every(x => x <= 0.086) };
-let ok = true; for (const s of ['infermeria', 'fisio']) { const v = prove(R.verde[s]), r = prove(R.rosso[s]); const a = !!v && v.A && v.B && v.C, c = !!r && !r.A && !r.C; ok = ok && a && c;
-  console.log((a ? '✅' : '❌') + ' verde ' + s + ' ' + JSON.stringify(v)); console.log((c ? '✅' : '❌') + ' rosso ' + s + ' deve fallire A e C ' + JSON.stringify(r)); }
+let ok = true; for (const s of ['infermeria', 'fisio']) { const v = prove(R.verde[s]), r = prove(R.rosso[s]); const a = !!v && v.A && v.B && v.C, c = !!r && !r.A && !r.B; ok = ok && a && c;
+  console.log((a ? '✅' : '❌') + ' verde ' + s + ' ' + JSON.stringify(v)); console.log((c ? '✅' : '❌') + ' rosso ' + s + ' deve fallire A e B ' + JSON.stringify(r)); }
 process.exit(ok ? 0 : 1);
