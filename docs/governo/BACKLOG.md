@@ -1027,6 +1027,22 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2950 | 25/12 | giro 2723: camera sulla fascia senza retro dei cartelloni | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2965 | 25/12 | giro 2738: capelli a ciocche visti dall alto | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
 | PO-2709 | 25/12 | giro 2482: la partita finita non resta più in memoria (3ª partita 776-816 → 399-426 MB) | giro (treno 25/12) | FATTO — su main con la 7.999.721 (25/12) | — | — | — | — |
+| PO-2906 | 25/12 | giro 2679: coro dopo l urlo coi pugni | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2907 | 25/12 | giro 2680: di spalle verso la curva si festeggia con gesti visibili | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2908 | 25/12 | giro 2681: aeroplano da fermo senza T | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2909 | 25/12 | giro 2682: arbitro non davanti all abbraccio | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2910 | 25/12 | giro 2683: esultanza da solo senza pause a braccia giu | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2933 | 25/12 | giro 2706: tifosi coi colori del club sui telefoni lenti | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2951 | 25/12 | giro 2724: portiere in guardia sul tiro del compagno | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2952 | 25/12 | giro 2725: chi corre gira intorno al portiere a terra | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2953 | 25/12 | giro 2726: dopo la parata si rialza prima | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2954 | 25/12 | giro 2727: nome del portiere sul corpo nel tuffo | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2966 | 25/12 | giro 2739: ciuffo e codino dello stesso colore dei capelli | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2967 | 25/12 | giro 2740: ricci e afro sono capelli | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2969 | 25/12 | giro 2742: scambio col compagno alle spalle | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2970 | 25/12 | giro 2743: duello perso senza coprire l eroe | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2977 | 25/12 | giro 2750: linguetta dei cartellini dopo la scelta | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2978 | 25/12 | giro 2751: nome intero dell avversario sul tasto Gioca | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
