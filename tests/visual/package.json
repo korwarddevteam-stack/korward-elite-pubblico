@@ -2061,6 +2061,7 @@
     "mercato-2120": "node mercato-2120.mjs && node mercato-2120.mjs --rosso",
     "ripresa-2067": "node ripresa-2067.mjs && node ripresa-2067.mjs --rosso",
     "barra-1939": "node barra-1939.mjs && node barra-1939.mjs --rosso",
+    "copre-2718": "node copre-2718.mjs && node copre-2718.mjs --rosso",
     "sparito-1938": "node sparito-1938.mjs && node sparito-1938.mjs --rosso",
     "avviso-1937": "node avviso-1937.mjs && node avviso-1937.mjs --rosso",
     "prossima-1936": "node prossima-1936.mjs && node prossima-1936.mjs --rosso",
