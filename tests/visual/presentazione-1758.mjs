@@ -17,7 +17,7 @@ const lum = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1758 = 1; });
-  await page.addInitScript(() => { window.__CPM_T1758 = 0.95; });
+  await page.addInitScript(() => { window.__CPM_T1758 = 0.95; window.__CPM_NO_G2449 = 1; });/* le finestre dell'immagine sono tarate sulla camera di prima del giro 2449: in tutti e due i bracci */
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
