@@ -1328,7 +1328,7 @@ function segni2459(p){const rari=[],comuni=[];try{const S=p.season||1,W=p.week||
   const mancano=(n,a,b)=>n===1?"Ne manca "+(a==="gol"||a==="assist"?"uno":"una"):"Ne mancano "+n;
   /* traguardi a un passo */
   {const g=p.totalGoals||0,t=_vic2459(g,g<50?10:25,2);if(t)R("gc"+t,"🎯",`A ${_gol2456(t-g)} dai ${t} in carriera`,`${g} gol da quando hai cominciato. ${mancano(t-g,"gol")} per arrivare a ${t}.`);}
-  {const a=p.totalAssists||0,t=_vic2459(a,a<50?10:25,1);if(t)R("ac"+t,"🅰️",`Al prossimo assist sono ${t}`,`${a} assist in carriera. Il prossimo compagno che segna ti fa cifra tonda.`);}
+  {const a=p.totalAssists||0,t=_vic2459(a,a<50?10:25,1);if(t)R("ac"+t,"🅰️",`Al prossimo assist sono ${t}`,`${a} assist in carriera. Manda in gol un altro compagno e fai cifra tonda.`);}
   {const m=p.totalMatches||0,t=_vic2459(m,m<100?25:50,2);if(t)R("pc"+t,"👟",`${m} partite: ${t} è a un passo`,`${m} presenze in carriera. ${mancano(t-m,"pres")} per arrivare a ${t}.`);}
   {const c=(typeof colClub1964==="function")?colClub1964(p,cid):null;if(c&&c.s>0){const t=_vic2459(c.m,50,2);if(t)R("pk"+t,"👕",`${c.m} volte con questa maglia`,`${c.m} partite con ${p.club.n||"questo club"}. ${mancano(t-c.m,"pres")} per arrivare a ${t}.`);const u=_vic2459(c.g,25,2);if(u)R("gk"+u,"👕",`${c.g} gol con questa maglia`,`${c.g} gol con ${p.club.n||"questo club"}. ${mancano(u-c.g,"gol")} per arrivare a ${u}.`);}}
   {const n=p.nationalCaps||0,t=_vic2459(n,10,1);if(t)R("na"+t,"🌍",`${t}ª in Nazionale: ne manca una`,`${n} presenze con la Nazionale. Alla prossima chiamata sono ${t}.`);}
