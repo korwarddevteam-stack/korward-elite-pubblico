@@ -61,6 +61,26 @@ const SCENE = {
   grazie2: ['DiscorsoStage2588', { club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }, dati: D2588('grazie'), avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: C2588, trofei: [{ season: 2, club: { ...CLUB, id: 'gra2413', n: 'FC Capitale', a: 'CAP', c: '#b91c1c', c2: '#f59e0b', p: 90 }.n, league: 'Coppa', type: 'cup' }] }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
+  nascita0: ['NascitaStage2572', { player: { name: 'Marco Ferrante', season: 7, week: 3, avatarId: 3, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 7, w: 3 } } } }],
+  nascita1: ['NascitaStage2572', { player: { name: 'Omar Kone', season: 7, week: 3, avatarId: 5, club: CLUB, life: { stage: 'genitore', name: 'Lucía', since: { s: 7, w: 3 } } } }],
+  nozze0: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  nozze1: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Elena', since: { s: 6, w: 1 } } } }],
+  nozze2: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], beni24: ['casamare'], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  nozze3: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 5, club: CLUB, famiglia: { padre: { nome: 'Sergio Ferrante' } }, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Chiara', since: { s: 6, w: 1 } } } }],
+  casa1: ['AcquistoStage2573', { k: 'casa', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB } }],
+  casa2: ['AcquistoStage2573', { k: 'casa2', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  casa3: ['AcquistoStage2573', { k: 'casa3', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  auto1: ['AcquistoStage2573', { k: 'auto', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB } }],
+  auto2: ['AcquistoStage2573', { k: 'auto2', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB } }],
+  auto3: ['AcquistoStage2573', { k: 'auto3', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  barca1: ['AcquistoStage2573', { k: 'barca', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB } }],
+  barca2: ['AcquistoStage2573', { k: 'barca2', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  barca3: ['AcquistoStage2573', { k: 'barca3', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  rist: ['AcquistoStage2573', { k: 'ristorante', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
+  mare0: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, } }],
+  mare1: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'coppia', name: 'Giulia', since: { s: 4, w: 3 } } } }],
+  mare2: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 6, w: 1 } } } }],
+  mare3: ['CasaMareStage2570', { player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 1, w: 1 } } } }],
 };
 /* [giro 2508 · PO-2735] la citta' vera del club: `<scena>@<id del club>`, es. parata@sal, pullman@sal, pullmangiorno@sal, autografi@sal. Nel pullman il club
    e' quello di casa (in trasferta si vede la citta' di chi ospita); i dati del club sono quelli veri del gioco (CLUBS). */
