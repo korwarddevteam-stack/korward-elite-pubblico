@@ -33,3 +33,12 @@ La regia delle scene (`memoria2593`, `puo2593`, `nota2593`) è facoltativa: senz
 - **I rossi su GitHub erano della prova**: `openMatch` si ferma su una scelta aperta; il timer della scelta scadeva a scena in corso e riportava la partita in gioco (campo 2D, 3D fermo a 3,8 s). Riprodotto sul banco. Ora le sonde escono dalla scelta prima di forzare la scena (`fuoriScelta2587`). Nel gioco la scena parte dopo il fischio e il caso non esiste.
 - `budget-1631` su GitHub e' rosso anche su main (3 e 21 sfori; sul ramo 2, 21 e 8): e' la macchina.
 - **Applauso alto in trasferta**: mani sopra i capelli e dita nel verso dell'avambraccio (rimedio proposto dal thread sulle braccia). Polso piu' piegato, undici corpi: 28 gradi, prima 87 (tetto 50, in `curva-varianti-2584`).
+
+## Correzione del 25/12 sera (Antonio: «Occhio sempre alle braccia, migliora il lancio della maglia ed occhio che i tifosi siano quelli giusti»)
+- **Lancio della maglia.** Prima l'eroe la teneva storta davanti al viso e lo stacco di ripresa cadeva sul lancio. Ora: la mostra dritta con le
+  due mani alla stessa altezza, poi una ripresa sola dalle sue spalle con carica (busto indietro e girato, mano dietro la testa), lancio, volo e presa.
+  Il tifoso che la riceve alza le braccia e la tiene per le spalle. Vale anche per le scuse da solo. Durata invariata, 9,5 s.
+- **Applauso delle scuse.** Polso piu' piegato da 78 a 35 gradi (mani piu' avanti, dita in avanti); solo sotto la curva, le altre scene non cambiano.
+- **Fiato nel freddo.** Spento in questa scena: a due metri dalla camera era un disco bianco sulla maglia.
+- **Colori della folla.** Corretti dal lavoro sui tifosi (ramo claude/project-thread-knij7d), non qui.
+- **Guardiano.** curva-varianti-2584, ora 49 prove: mani alla stessa altezza, polsi entro 50 gradi, distacco, maglia sempre in quadro, presa a due mani.
