@@ -34,7 +34,10 @@ function giudicaPose(M) {
   const e = [];
   const nostre = Object.keys(M).filter(n => /577$/.test(n));
   if (nostre.length < 7) e.push(`clip nostre costruite ${nostre.length}/7`);
-  for (const n of nostre) { const x = M[n]; if (x.piedi_su_cm > 1) e.push(`${n}: piedi su ${x.piedi_su_cm} cm`); if (x.sotto_suolo_cm > 2) e.push(`${n}: sotto il prato ${x.sotto_suolo_cm} cm`); }
+  /* [giro 2381] ginocchia577 (giro 1406, la scivolata sulle ginocchia) piega le gambe sotto il corpo: col bacino inchiodato della posa ferma i
+     piedi salgono per costruzione (58,4 cm, uguale su main prima del 2381) e in partita la radice la mette a terra la correzione del giro 1406.
+     Il controllo dei piedi non vale per lei (resta quello del prato). */
+  for (const n of nostre) { const x = M[n]; if (x.piedi_su_cm > 1 && n !== 'ginocchia577') e.push(`${n}: piedi su ${x.piedi_su_cm} cm`); if (x.sotto_suolo_cm > 2) e.push(`${n}: sotto il prato ${x.sotto_suolo_cm} cm`); }
   const eroe = ['aereo577', 'orecchie577', 'petto577', 'applauso577', 'pugni577'].filter(n => M[n]);
   const conf = eroe.concat(['mx-victory-jump', 'mx-victory', 'mx-fist-pump'].filter(n => M[n]));
   let dmin = 1e9, cop = '';

@@ -17,7 +17,7 @@ for (const [nome, props, bmin, smin] of [['trasferta', {}, 28, 35], ['neutro', {
   await p.evaluate(x => { window.__CPM_G1020 = null; window.__CPM_G1738 = null; window.__CPM_FERMA1020 = 3; window.__CPM_APRI1020(x); }, { club: CLUB, opp: OPP, stadio: 'Stadio Prova', ...props });
   await p.waitForFunction(() => window.__CPM_G1020 && window.__CPM_G1020.tScena >= 2.99, null, { timeout: 90000 }).catch(() => guai.push(nome + ': la scena non arriva a 3 s')); await sleep(1500);
   const r = await p.evaluate(() => { const o = { W: window.__CPM_G1738, err: window.__CPM_G1738ERR || null, z: (window.__CPM_Z1241 || {}).pullman || null, mesh: 0, rotti: 0, spenti: 0, fumo: null };
-    window.__S1738.traverse(m => { if (/^(bandiere1737|sciarpe1737)/.test(m.name || '')) { o.mesh++; if (!/stoffe1730/.test(String(m.material.customProgramCacheKey && m.material.customProgramCacheKey()))) o.rotti++; if (!m.visible) o.spenti++; } if (m.name === 'fumo1733') o.fumo = [m.visible, m.material.uniforms.uA.value.x]; }); return o; });
+    window.__S1738.traverse(m => { if (/^(bandiere1737|sciarpe1737)/.test(m.name || '')) { o.mesh++; if (!/stoffe(1730|2538)/.test(String(m.material.customProgramCacheKey && m.material.customProgramCacheKey()))) o.rotti++; if (!m.visible) o.spenti++; } if (m.name === 'fumo1733') o.fumo = [m.visible, m.material.uniforms.uA.value.x]; }); return o; });
   console.log(nome, JSON.stringify(r)); if (r.err) guai.push(nome + ': ' + r.err);
   if (!r.W || !r.mesh) { guai.push(nome + ': nessuna stoffa'); continue; }
   if (r.W.bandiere < bmin || r.W.sciarpe < smin) guai.push(`${nome}: poche stoffe (${r.W.bandiere} bandiere, ${r.W.sciarpe} sciarpe)`);

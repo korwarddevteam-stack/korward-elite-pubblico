@@ -26,7 +26,7 @@ const attendi = async (page, f, ms) => { const t = Date.now(); let s; do { s = a
 
 async function avanza(ferma) { /* A e B */
   const page = await apri({ week: 26, weekLived: true });
-  if (ferma) await page.evaluate(() => { /* [giro 2729] la testata non dice piu' «settimana 27 di»: la settimana si legge dal salvataggio */ const W = () => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.week; } catch (e) { return 0; } }; const o = setInterval(() => { if (W() === 27) { clearInterval(o); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); window.__fermo = 1; } }, 20); });
+  if (ferma) await page.evaluate(() => { /* [giro 2729] la testata non dice piu' «settimana 27 di» e il salvataggio arriva in ritardo: la settimana nuova si riconosce dal tasto «Vivi la settimana» */ const W = () => [...document.querySelectorAll('button')].some(x => x.offsetParent && /vivi la settimana/i.test(x.innerText || '')); const o = setInterval(() => { if (W()) { clearInterval(o); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); window.__fermo = 1; } }, 20); });
   const c = await tasto(page, 'avanza settimana'); await attendi(page, s => s.w === 27 && s.viva, ferma ? 5000 : 12000); await sleep(ferma ? 1500 : 300);
   const s = await stato(page), n = await lista(page), f = await page.evaluate(() => window.__fermo || 0); await page.close(); return { c, ...s, n, f };
 }
