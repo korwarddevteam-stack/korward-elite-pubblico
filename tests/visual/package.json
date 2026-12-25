@@ -1011,6 +1011,7 @@
     "patto-880": "CPM_PROVA_ROSSO=1 node patto-880.mjs",
     "acquisti-759": "CPM_PROVA_ROSSO=1 node acquisti-759.mjs",
     "seguaci-853": "CPM_PROVA_ROSSO=1 node seguaci-853.mjs",
+    "decidere-2758": "node decidere-2758.mjs && CPM_ROSSO=1 node decidere-2758.mjs; test $? -eq 1",
     "post-home-1310": "CPM_PROVA_ROSSO=1 node post-home-1310.mjs",
     "seguaci-859": "CPM_PROVA_ROSSO=1 node seguaci-859.mjs",
     "addio-1059": "CPM_PROVA_ROSSO=1 node addio-1059.mjs",
