@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 2583 PO-2810] SONDA, non giudica: la squadra sotto la curva vista dal giocatore, una foto per istante.
-   CPM_TIPO=festa|scuse · CPM_FISCHI=1 · CPM_TOD=day|dusk|night · CPM_T=1,3,4.2 istanti · CPM_OUT=cartella
+   CPM_TIPO=festa|scuse · CPM_FISCHI=1 · CPM_VAR=onda|giu|trasferta|maglia|mano|solo (giro 2584) · CPM_TOD=day|dusk|night · CPM_T=1,3,4.2 istanti · CPM_OUT=cartella
    CPM_CAM=x,y,z,lx,ly,lz camera libera (x e lx nel verso della curva, z dal centro della fila) · CPM_DSF · CPM_VP=384x758 · CPM_NO=interruttori */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -12,7 +12,7 @@ await p.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; 
 await openMatch(p, srv.address().port, { name: 'Curva2583' }); await sleep(2500); await p.evaluate(() => { window.__CPM_TEMPO420 = 2; }); await sleep(1200);
 for (const tipo of (E.CPM_TIPO || 'festa,scuse').split(',')) {
   const T = (E.CPM_T || (tipo === 'festa' ? '1.2,2.3,3.3,4.2,4.8,5.9,6.4,8.7' : '1.5,3.2,4.8,5.8,8,9')).split(',').map(Number);
-  await p.evaluate(([t, f]) => window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, festa: { titolo: t === 'festa' ? 'Il derby è vostro' : 'La squadra sotto la curva', riga: '…', punteggio: t === 'festa' ? '3-2' : '0-4', avversario: 'FC Prova', casa: true, voci: [] }, curva: { tipo: t, tifo: f ? 'fischi' : t === 'festa' ? 'festa' : 'applausi', perche: 'prova' } }), [tipo, E.CPM_FISCHI === '1']);
+  await p.evaluate(([t, f, v]) => window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, festa: { titolo: t === 'festa' ? 'Il derby è vostro' : 'La squadra sotto la curva', riga: '…', punteggio: t === 'festa' ? '3-2' : '0-4', avversario: 'FC Prova', casa: true, voci: [] }, curva: { tipo: t, tifo: f ? 'fischi' : t === 'festa' ? 'festa' : 'applausi', perche: 'prova', variante: v, dona: v === 'maglia' || (v === 'solo' && !f) } }), [tipo, E.CPM_FISCHI === '1', E.CPM_VAR || '']);
   if (E.CPM_VIDEO) { /* film: l'orologio della pagina va a passi di 1/CPM_VIDEO di secondo, una foto per passo */
     const fps = +E.CPM_VIDEO, D = `${OUT}/${tipo}-film`; fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true }); await p.waitForFunction(() => window.__CPM_G2583 && window.__CPM_G2583.n > 0, null, { timeout: 60000 });
     await p.evaluate(() => { const Q = window.__Q83 = []; window.__raf83 = window.requestAnimationFrame; let id = 1e6; window.requestAnimationFrame = f => { Q.push([++id, f]); return id; }; window.cancelAnimationFrame = i => { const k = Q.findIndex(q => q[0] === i); if (k >= 0) Q.splice(k, 1); };

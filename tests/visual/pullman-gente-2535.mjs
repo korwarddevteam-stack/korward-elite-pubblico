@@ -27,6 +27,7 @@ async function apri(no, lento) {
 async function giro(no) {
   const { p, err } = await apri(no); await p.evaluate(q => { window.__CPM_FERMA1020 = 0; window.__CPM_APRI1020(q); }, PROPS);
   if (!no) await p.waitForFunction(() => window.__CPM_G1020 && window.__CPM_G1020.gente2535 && window.__CPM_G1020.gente2535.pronti, null, { timeout: 90000 });
+  await p.waitForFunction(() => !!window.__CPM_AUT2450, null, { timeout: 60000 }).catch(() => {}); await sleep(600);/* [giro 2601] l'autista (giro 2450, ~16.000 triangoli) in tutti e due i bracci: il rosso misurava il primo istante prima che arrivasse */
   const out = [];
   for (const t of ISTANTI) { await p.evaluate(x => { window.__CPM_FERMA1020 = x; }, t); await p.waitForFunction(x => window.__CPM_G1020.tScena >= x - 0.01, t, { timeout: 60000 }); await sleep(1200);
     out.push(await p.evaluate(() => { const V = window.__V2535, P = window.__CPM_G1020.gente2535, T = THREE, F = P ? P.F : [], q = { tri: V.tri, dis: V.dis, visti: 0, tagliati: 0, sciarpe: 0, srgb: 0, copre: [], cam: V.c.position.toArray(), pos: F.map(f => f.av.position.toArray()) };

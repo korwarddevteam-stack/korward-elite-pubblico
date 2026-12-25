@@ -16,10 +16,12 @@ for (const arm of ARMI) {
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   const riga = (r.stdout || '').split('\n').find(l => l.startsWith('RIEPILOGO '));
   if (!riga) { g.push(arm + ': sonda senza riepilogo (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }
-  const R = JSON.parse(riga.slice(10)); const m = med(R.dzContatto);
-  console.log(arm + ': parate ' + R.parate + ' (provocate ' + R.forzate + ') · col contatto ' + R.conContatto + ' · tuffo prima del contatto ' + R.tuffoPrima + ' · spostamento al contatto ' + JSON.stringify(R.dzContatto) + ' mediana ' + m);
+  const R = JSON.parse(riga.slice(10)); /* [giro 2659] dal giro 1448 sul tiro da meno di 4 u il portiere respinge col corpo dov'e' (gk_block, 0,5 u di lato, per scelta): lo spostamento si giudica sui soli tuffi */
+  const tuffi = R.dzContatto.filter((_, i) => R.gesto[i] === 'gk_dive'), m = med(arm === 'verde' ? tuffi : R.dzContatto);
+  console.log(arm + ': parate ' + R.parate + ' (provocate ' + R.forzate + ') · col contatto ' + R.conContatto + ' · tuffo prima del contatto ' + R.tuffoPrima + ' · spostamento al contatto ' + JSON.stringify(R.dzContatto) + ' gesti ' + JSON.stringify(R.gesto) + ' mediana ' + (arm === 'verde' ? 'dei tuffi ' : '') + m);
   if (arm === 'verde') {
     if (R.conContatto < 3) g.push('verde: solo ' + R.conContatto + ' parate col contatto visto (pavimento 3): non giudicato');
+    if (tuffi.length < 3) g.push('verde: solo ' + tuffi.length + ' tuffi (pavimento 3): non giudicato');
     if (R.tuffoPrima < R.conContatto) g.push('verde: tuffo armato prima del contatto ' + R.tuffoPrima + ' su ' + R.conContatto);
     if (!(m >= 1.5)) g.push('verde: spostamento del portiere al contatto, mediana ' + m + ' u (pavimento 1,5)');
   } else {

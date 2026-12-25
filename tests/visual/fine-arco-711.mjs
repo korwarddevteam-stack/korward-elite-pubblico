@@ -17,6 +17,10 @@ const r = spawnSync(process.execPath, ['misura-711.mjs'], { env, encoding: 'utf8
 const log = (r.stdout || '') + (r.stderr || '');
 console.log(log.split('\n').filter(l => /^gi|RIEPILOGO|ERRORE/.test(l)).join('\n'));
 let righe = []; try { righe = JSON.parse(fs.readFileSync(out, 'utf8')); } catch (e) {}
+/* Tiro alto finito in tribuna (giro 1624): dopo il secondo rimbalzo sui gradoni il pallone lo prende il pubblico e va a riposo
+   dietro il cartellone. Non e' un salto in campo: il gioco lo dichiara (trib) e qui si conta a parte. */
+const pubblico = righe.filter(x => x.trib); righe = righe.filter(x => !x.trib);
+if (pubblico.length) console.log(`presi dal pubblico (fuori dal conto): ${pubblico.length}`);
 const v = x => x.d / Math.max(x.dt || 0.05, 0.001);
 const vin = righe.filter(x => /vincitore/.test(x.src + ' ' + (x.tutti || ''))), dfl = righe.filter(x => /esito:deflect/.test(x.src + ' ' + (x.tutti || '')));
 const top = righe.slice().sort((a, b) => v(b) - v(a)).slice(0, 5);

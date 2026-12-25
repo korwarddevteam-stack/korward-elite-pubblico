@@ -34,6 +34,7 @@ export async function misura458(browser, port, caso) {
   const ctx = await browser.newContext({ viewport: TEL, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(o => { window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_GLB = true; window.__CPM_TOD = o.tod || 'night';
+    if (o.tipo === 'finale') window.__CPM_FORZA244 = 'stemma';/* [giro 2703] la maschera conta i cartoncini sui posti: il telone di stoffa vive nello shader e qui non si vedrebbe */
     if (o.tpl) window.__CPM_STADIUM_TPL_FORCE = o.tpl; if (o.cap) window.__CPM_STADIUM_CAP_FORCE = o.cap; if (o.tipo) window.__CPM_TIPO206 = o.tipo;
     if (o.wfx) window.__CPM_WFX458 = o.wfx; if (o.rosso) window.__CPM_NO_G458 = window.__CPM_NO_G2341 = true;/* [giro 2341] sotto i 12.000 posti il tabellone non c'e' piu': il rosso lo rimette */ if (o.rossoB) window.__CPM_NO_G458B = true; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); },
   { ...caso, s: salvataggio(caso) });

@@ -31,7 +31,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 async function braccio(NO) {
   const ctx = await browser.newContext({ viewport: { width: 932, height: 462 }, deviceScaleFactor: FOTO ? 2 : 1 }), page = await ctx.newPage();
   await installCdnRoutes(page);
-  await page.addInitScript(([o, no]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; for (const k of no) window[k] = 1; window.__CPM_NO_G2054 = 1;/* [giro 2054] il salvataggio e' in Primavera: qui si giudica lo stadio pieno, non il campo piccolo */
+  await page.addInitScript(([o, no]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; for (const k of no) window[k] = 1; window.__CPM_NO_G2704 = 1;/* [giro 2704] chi e' di casa ora veste anche il secondo colore del club: qui il secondo colore e' il segno degli OSPITI, quindi spento nei due bracci */ window.__CPM_NO_G2054 = 1;/* [giro 2054] il salvataggio e' in Primavera: qui si giudica lo stadio pieno, non il campo piccolo */
     localStorage.setItem('cpm-v3', JSON.stringify(o)); localStorage.setItem('cpm-intro-seen', '1'); }, [SAVE, NO]);
   let out;
   try {

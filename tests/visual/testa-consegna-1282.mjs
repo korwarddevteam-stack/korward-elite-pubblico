@@ -23,16 +23,17 @@ const gioca = async (s) => {
   await openMatch(page, port); await sleep(800);
   await page.evaluate(g => { window.__CPM_WS38_REC = 1; window.__CPM_WS38 = []; window.__CPM_G1282 = []; window.__CPM_FORCE_SIT(g, true); }, gi).catch(() => {});
   const t0 = Date.now(); let resolved = false, tRes = 0;
-  while (Date.now() - t0 < 40000) {
+  while (Date.now() - t0 < (resolved ? 90000 : 40000)) {
     const p = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => '?');
     if (p === 'hl_intro') await page.mouse.click(206, 560).catch(() => {});
     if (p === 'hl_choose' && !resolved && Date.now() - t0 > 2500) { await page.waitForFunction(() => (window.__CPM_WS38 || []).some(e => e[1] === 1), null, { timeout: 12000 }).catch(() => {}); /* [giro 2371] il pallone va al suo posto sotto il nero pieno (758/1289): a macchina lenta la scelta arrivava prima, e lo spostamento di scena contava come un secondo cross */ await sleep(1000); resolved = true; tRes = Date.now(); await page.evaluate(a => { window.__CPM_WS38 = []; window.__CPM_RESOLVE(a); }, ai).catch(() => {}); }
-    if (resolved && Date.now() - tRes > 8000) break;
+    /* [25/12] si aspetta il colpo (scrittore 2), non un tempo fisso: a macchina lenta 8 s finivano prima e il controllo diceva «senza arco». Tetto 40 s dalla scelta. */
+    if (resolved && Date.now() - tRes > 8000 && (Date.now() - tRes > 40000 || await page.evaluate(() => (window.__CPM_WS38 || []).some(e => e[1] === 2)).catch(() => true))) break;
     await sleep(200);
   }
   const r = await page.evaluate(() => ({ w: window.__CPM_WS38 || [], g: window.__CPM_G1282 || [] })).catch(() => ({ w: [], g: [] }));
   await page.close();
-  const w = r.w; const ia = w.findIndex(e => e[1] === 2);
+  let w = r.w; const im = w.map(e => e[1]).lastIndexOf(1), i2 = w.findIndex(e => e[1] === 2); if (im >= 0 && (i2 < 0 || im < i2)) w = w.slice(im);/* [25/12] la messa in scena (scrittore 1) arrivata tardi non e' un secondo cross: si misura dal pallone al suo posto */ const ia = w.findIndex(e => e[1] === 2);
   const pre = ia >= 0 ? w.slice(0, ia) : w;
   const x0 = w.length ? w[0][2] : 0, z0 = w.length ? w[0][3] : 0;
   const andata = pre.reduce((m, e) => Math.max(m, Math.hypot(e[2] - x0, e[3] - z0)), 0);
