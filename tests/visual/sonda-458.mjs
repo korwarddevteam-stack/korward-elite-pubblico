@@ -35,7 +35,7 @@ export async function misura458(browser, port, caso) {
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(o => { window.__CPM_PRESENT = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_GLB = true; window.__CPM_TOD = o.tod || 'night';
     if (o.tpl) window.__CPM_STADIUM_TPL_FORCE = o.tpl; if (o.cap) window.__CPM_STADIUM_CAP_FORCE = o.cap; if (o.tipo) window.__CPM_TIPO206 = o.tipo;
-    if (o.wfx) window.__CPM_WFX458 = o.wfx; if (o.rosso) window.__CPM_NO_G458 = true; if (o.rossoB) window.__CPM_NO_G458B = true; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); },
+    if (o.wfx) window.__CPM_WFX458 = o.wfx; if (o.rosso) window.__CPM_NO_G458 = window.__CPM_NO_G2341 = true;/* [giro 2341] sotto i 12.000 posti il tabellone non c'e' piu': il rosso lo rimette */ if (o.rossoB) window.__CPM_NO_G458B = true; localStorage.setItem('cpm-v3', JSON.stringify(o.s)); },
   { ...caso, s: salvataggio(caso) });
   const out = { caso: `${caso.tpl || 'club'}${caso.cap ? ':' + caso.cap : ''} ${caso.tod || 'night'} ${caso.tipo || 'normale'}${caso.rosso ? ' ROSSO' : ''}`, ingresso: [], inno: [], gioco: [], hl: [], foto: [] };
   const ph = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
