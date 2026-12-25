@@ -1506,6 +1506,8 @@
     "assist-fuori-2179": "node assist-fuori-2179.mjs",
     "murata-2118": "node murata-2118.mjs",
     "parata-porta-2206": "node parata-porta-2206.mjs",
+    "alta-2276": "node alta-2276.mjs",
+    "giro-cross-2277": "node giro-cross-2277.mjs",
     "respinta-lunga-2275": "node respinta-lunga-2275.mjs",
     "testa-fuori-2274": "node testa-fuori-2274.mjs",
     "palo-compagno-2273": "node palo-compagno-2273.mjs",
