@@ -37,7 +37,7 @@ function BARRA() {
   const nb = document.querySelector('.cpm-nav-bar'), sc = document.querySelector('.cpm-scroll');
   const cont = sc && sc.firstElementChild;
   const tronco = e => [e, ...e.querySelectorAll('*')].some(k => k.scrollWidth > k.clientWidth + 1 && getComputedStyle(k).overflow !== 'visible');
-  const strisce = [...document.querySelectorAll('.cpm-nav-bar button')].filter(x => /Sostieni|Idee/.test(x.textContent || '')).map(x => ({ t: (x.textContent || '').trim().slice(0, 24), r: r(x), tronco: tronco(x) }));
+  const strisce = [...document.querySelectorAll('.cpm-nav-bar button')].filter(x => /Sostieni|[Ii]dee/.test(x.textContent || '')).map(x => ({ t: (x.textContent || '').trim().slice(0, 24), t0: (x.textContent || ''), r: r(x), tronco: tronco(x) }));
   return { W: innerWidth, H: innerHeight, nav: r(nb), cont: r(cont), strisce };
 }
 function TOCCO() {
@@ -67,6 +67,8 @@ async function apri(f, init, query) {
   const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(`${f.k} · ${String(e.message).slice(0, 120)}`));
   await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSI, ...init });
+  /* [giro 1325, sul modello del 2165] INIT del banco spegne i modelli 3D (__CPM_GLB=false: misura della presentazione 2D); questa sonda giudica la scena 3D della partita e la vuole col gioco vero, a corpi accesi */
+  await page.addInitScript(() => { try { delete window.__CPM_GLB; } catch (e) { window.__CPM_GLB = undefined; } });
   await page.addInitScript(() => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s)); });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
@@ -106,6 +108,7 @@ for (const f of SCELTI) {
         visti.D17++;
         const tr = m.strisce.filter(s => s.tronco), strette = sidebar ? m.strisce.filter(s => s.r.w < 0.9 * m.nav.w) : [];
         console.log(`  ${f.k.padEnd(4)} D17 strisce ${m.strisce.map(s => `${s.t} ${Math.round(s.r.w)}x${Math.round(s.r.h)}@${Math.round(s.r.l)},${Math.round(s.r.t)}${s.tronco ? ' TRONCA' : ''}`).join(' · ')}`);
+        /* [giro 1325] le strisce sono ancora due («Sostieni il progetto» e «Problemi e idee»): la sonda cercava «Idee» con la I maiuscola e dalla rinomina ne trovava una sola (strumento, non gioco) */
         if (m.strisce.length < 2) fail.D17.push(`${f.k}: strisce trovate ${m.strisce.length}`);
         if (tr.length) fail.D17.push(`${f.k}: testo troncato (${tr.map(s => s.t).join(', ')})`);
         if (strette.length) fail.D17.push(`${f.k}: strisce strette nella sidebar (${strette.map(s => Math.round(s.r.w)).join(', ')} px su ${Math.round(m.nav.w)})`);
