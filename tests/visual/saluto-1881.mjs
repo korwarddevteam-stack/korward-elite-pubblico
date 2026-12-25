@@ -14,7 +14,7 @@ const CONTA = `const m=window.__CPM_IMP863&&window.__CPM_IMP863.mis1881;if(m)(wi
 const srv = await startServer(), b = await launchBrowser(), porta = srv.address().port, er = [];
 const med = q => q.slice().sort((x, y) => x - y)[Math.floor(q.length / 2)];
 const uno = async (s, rosso, r17) => {
-  const et = (rosso ? 'rosso ' : r17 ? 'rosso2017 ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.m && G.m.length >= 200); i++) { const r = await apri(b, porta, s, { dsf: 1, sec: 10, eti: '-g81' + (r17 ? 'r' : ''), flag: rosso ? ['__CPM_NO_G1881'] : r17 ? ['__CPM_NO_G2017', '__CPM_NO_G2019'/* spalle cadenti di allora: con le spalle alla quota giusta il saluto rovesciato non sale piu' abbastanza per essere visto */] : [], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
+  const et = (rosso ? 'rosso ' : r17 ? 'rosso2017 ' : 'verde ') + s; let G = {}; for (let i = 0; i < 2 && !(G.m && G.m.length >= 200); i++) { const r = await apri(b, porta, s, { dsf: 1, sec: 10, eti: '-g81' + (r17 ? 'r' : ''), flag: rosso ? ['__CPM_NO_G1881'] : r17 ? ['__CPM_NO_G2017', '__CPM_NO_G2019'/* spalle cadenti di allora: con le spalle alla quota giusta il saluto rovesciato non sale piu' abbastanza per essere visto */] : ['__CPM_NO_G2624'/* dal giro 2624 sul palco la sinistra tiene il microfono: la posa coi due polsi bassi si misura senza (il microfono lo giudica palco-microfono-2624) */], conta: CONTA }); G = r.g1878 || { err: r.err1610 }; }
   const L = G.m || []; if (L.length < 200) { er.push(et + ' non giudicata ' + (G.err || L.length)); return; }
   const rip = L.filter(q => q.t > 0.5 && !(q.w > 0)), su = L.filter(q => q.giuR < 0), sal = L.filter(q => q.w >= 0.98), v = [], a = [];
   for (let i = 1; i < L.length; i++) if (L[i].t > 0.4) v.push(L[i].q.map((x, j) => x - L[i - 1].q[j])); for (let i = 1; i < v.length; i++) a.push(Math.hypot(...v[i].map((x, j) => x - v[i - 1][j])));
@@ -28,6 +28,6 @@ const uno = async (s, rosso, r17) => {
   if (R.su < 30 || !sal.length || R.gomito[0] < 50 || R.gomito[1] > 140 || R.polso > 45) er.push(`${et} B ${R.su} ${R.gomito} ${R.polso}`);
   if (R.v > 0.13 || R.a > 0.035) er.push(`${et} C ${R.v.toFixed(3)} ${R.a.toFixed(3)}`);
 };
-await Promise.all([(async () => { await uno('ospedale', false); await uno('beneficenza', true); })(), (async () => { await uno('beneficenza', false); await uno('ospedale', true); })(), uno('ospedale', false, true)]);
+await Promise.all([(async () => { await uno('ospedale', false); await uno('beneficenza', true); await uno('ospedale', false, true); })(), (async () => { await uno('beneficenza', false); await uno('ospedale', true); })()]);/* due pagine alla volta: con tre il volto arrivava dopo il tetto del velo e l'orologio di scena saltava il saluto */
 await b.close(); srv.close();
 console.log(er.length ? '❌ saluto-1881: ' + er.join(' · ') : '✅ saluto-1881: braccia sciolte lungo i fianchi e saluto con la destra (rosso confermato)'); process.exitCode = er.length ? 1 : 0;
