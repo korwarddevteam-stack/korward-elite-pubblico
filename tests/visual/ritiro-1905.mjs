@@ -19,7 +19,7 @@ const tagliati = page => page.evaluate(() => { const D = window.__CPM_R481_DBG, 
     if (h > 0.22 && (fx > 0.12 || fy > 0.12)) out.push({ slot: u.o && u.o.slot, h: +h.toFixed(2), fx: +fx.toFixed(2), fy: +fy.toFixed(2) }); }
   return out; });
 async function braccio(rosso) {
-  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1905: 1, __CPM_NO_G1906: 1, __CPM_NO_G1907: 1, __CPM_NO_G1908: 1 } : {}) }, { viewport: { width: 384, height: 758 } });
+  const { ctx, page, err, ok } = await apriRitiro(b, srv.address().port, { __CPM_GLB: true, __CPM_TOD: 'day', ...(rosso ? { __CPM_NO_G1905: 1, __CPM_NO_G1906: 1, __CPM_NO_G1907: 1, __CPM_NO_G1908: 1, __CPM_NO_G2227: 1, __CPM_NO_G2290: 1, __CPM_NO_G2292: 1, __CPM_NO_G2343: 1 /* le camere nuove curano gli stessi tagli */ } : {}) }, { viewport: { width: 384, height: 758 } });
   const s = await attendiPronta(page); const R = { rosso, ok, pronta: !!(s && s.pronta), scene: [], tagli: [], foto: null, pe: err };
   await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return !v || v.rivelate >= v.velate; }, null, { timeout: 30000 }).catch(() => {});
   for (let k = 0; k < 14; k++) {

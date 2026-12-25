@@ -379,3 +379,18 @@ dal fotogramma 81. gesti-scena-p1b verde 10/12 (0,83), rosso 0,58. Gate PASS 000
 
 **Russell murato, il resto della segnalazione:** sul ramo il tiro si vede e la camera resta su Russell fino al riquadro; sulla 7.999.704
 seme 5 scena 2 e' un'altra azione: non riprodotto, chiesti seme e scena nuovi.
+
+## Giro 2320 / PO-2547 — il compagno arriva sul passaggio col pallone, non prima
+
+**Sintomo** (partita vera, seme 88, nome 88, scena 3): l'eroe serve il compagno con un passaggio a scavalcare (volo ~1,9 s). Il compagno
+arrivava sul suo punto, a 1,7 u dal portiere, col pallone ancora a 9 u, e restava fermo in attesa (0,7-0,8 s col pallone in volo).
+
+**Causa**: il driver del ricevente (src/12, `_runToX/_runToZ` dopo il passaggio riuscito) lo portava al punto a piena corsa, senza
+guardare quanto volo restava.
+
+**Correzione**: il bersaglio di guida sta a v·0,6 s lungo la strada, con v = strada / tempo di volo che resta (`(1-u)·ballArcDur`). Il
+compagno corre per tutto il volo e arriva col pallone. Rosso `__CPM_NO_G2320`, testimone `__CPM_G2320`.
+
+**Misura**: la striscia più lunga da fermo col pallone a più di 1 u, dal primo fotogramma dell'esito alla ricezione: verde 0 s, rosso
+0,69-0,79 s. Guardiano `npm run arriva-col-pallone-2320` (verde ≤ 0,3 s, rosso ≥ 0,6 s). Verdi area-1894, stop-1891, finalizzatore-415.
+Il braccio rosso di finalizzatore-415 non separa (7/12 senza questa modifica, 6/12 con): è un difetto del guardiano, già presente prima.
