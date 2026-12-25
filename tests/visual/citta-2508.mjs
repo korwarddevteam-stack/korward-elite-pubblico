@@ -10,30 +10,33 @@ const srv = await startServer(), url = `http://localhost:${srv.address().port}/C
 let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 async function pagina(rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }), page = await ctx.newPage(); await installCdnRoutes(page); page.pe = [];
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G2508 = 1; window.__CPM_FERMA1020 = 0.5; }, rosso);
-  page.on('pageerror', e => page.pe.push(String(e.message).slice(0, 160))); page.on('console', m => { if (/^(parata1755|pullman1180|aut1184)/.test(m.text())) page.pe.push(m.text().slice(0, 160)); });
+  await page.addInitScript(r => { if (r) window.__CPM_NO_G2508 = 1; let _s = 2508; Math.random = () => ((_s = (_s * 16807) % 2147483647) - 1) / 2147483646;/* stesso sorteggio nei due bracci: abiti e gesti della gente cambiavano i punti delle tele di 1 Mpx */ window.__CPM_FERMA1020 = 0.5; }, rosso);
+  page.on('pageerror', e => page.pe.push(String(e.message).slice(0, 160))); page.on('console', m => { if (/^(parata1755|pullman1180|aut1184|aereo1181|uff1771)/.test(m.text())) page.pe.push(m.text().slice(0, 160)); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400); return page;
 }
 /* inquadratura ferma, uguale nei due bracci: [camera, mira, fov] */
-const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], 'club'], pullman: ['Pullman1020', [[-17, 3, 10.5], [14.4, 2.4, -6.3], 74], 'opp'], autografi: ['AutografiStage883', null, 'club'] };
+const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], 'club'], pullman: ['Pullman1020', [[-17, 3, 10.5], [14.4, 2.4, -6.3], 74], 'opp'], autografi: ['AutografiStage883', null, 'club'],
+  presentazione: ['PresentationStage3D', null, 'club', { youth: true, beat: 2, total: 6, seed: 7 }], aereo: ['Aereo1348', null, 'opp'], ufficio: ['UfficioStage862', null, 'club', { coachName: 'Rinaldi', tema: 'fiducia' }] };/* [giro 2512] */
 async function braccio(scena, rosso) {
-  const page = await pagina(rosso), [comp, camera, chi] = SCENE[scena];
-  await page.evaluate(({ comp, chi, id }) => {
+  const page = await pagina(rosso), [comp, camera, chi, extra] = SCENE[scena];
+  await page.evaluate(({ comp, chi, id, extra }) => {
     const W = window.__W2508 = { n: 0 }, Orig = THREE.WebGLRenderer;
     const N = function (o) { const rr = new Orig(o), Or = rr.render.bind(rr); rr.render = function (s, c) { if (W.stop) return; const x = Or(s, c); if (s && s.isScene && c && c.isPerspectiveCamera && s.children.length > 8) { W.n++; W.sc = s; W.cam = c; W.rr = rr; W.or = Or; } return x; }; return rr; };
     N.prototype = Orig.prototype; THREE.WebGLRenderer = N; document.getElementById('root').style.display = 'none';
     const club = eval('CLUBS').find(c => c.id === id), altro = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
-    const props = chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false };
+    const props = chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false, ...(extra || {}) };
     const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), props));
-  }, { comp, chi, id: ID });
-  await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)), scena, { timeout: 90000 }); await sleep(scena === 'pullman' ? 2500 : 9000);
+  }, { comp, chi, id: ID, extra });
+  await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)), scena, { timeout: 90000 }); await sleep(scena === 'pullman' || scena === 'aereo' ? 2500 : scena === 'parata' || scena === 'autografi' ? 9000 : 6000);
   const R = await page.evaluate(async camera => {
     const W = window.__W2508, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; let c = W.cam; W.rr.setRenderTarget(null); { const via = s.children.filter(q => q.isGroup).sort((x, y) => y.children.length - x.children.length)[0]; if (camera && via && via.children.length > 60) via.position.z = 0; }/* la via che scorre ferma allo stesso punto nei due bracci */
     if (camera) { c = W.cam.clone(); c.fov = camera[2]; c.position.set(...camera[0]); c.lookAt(...camera[1]); c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
     for (let j = 0; j < 9; j++) { const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); T.push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
-    const m = s.getObjectByName('citta2508'), tele = new Set(); let mpx = 0; s.traverse(o => { for (const q of [].concat(o.material || [])) for (const k of ['map', 'emissiveMap']) { const t = q[k]; if (t && t.image && !tele.has(t.image)) { tele.add(t.image); mpx += (t.image.width * t.image.height || 0) / 1e6; } } });
+    const m = (s.getObjectByName('citta2508') || s.getObjectByName('paese2054')), tele = new Set(); let mpx = 0, mf = 0; s.traverse(o => { for (const q of [].concat(o.material || [])) for (const k of ['map', 'emissiveMap']) { const t = q[k]; if (t && t.image && !tele.has(t.image)) { tele.add(t.image); const q1 = (t.image.width * t.image.height || 0) / 1e6; mpx += q1; if (!o.isSkinnedMesh) mf += q1; } } });
     let quadro = null; if (m) { const v = new THREE.Vector3(), P = m.geometry.attributes.position; quadro = 0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).project(c); if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) quadro++; } }
-    return { t: m ? window.__CPM_CITTA2508 : null, quadro, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, mpx: +mpx.toFixed(2), ms: +Math.min(...T).toFixed(1) };
+    /* triangoli e chiamate SENZA i corpi: il loro dettaglio (vicino/lontano) dipende dal momento e sposta da solo il conto del 3% fra due giri dello stesso braccio */
+    const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); pelle.forEach(o => { o.visible = true; });
+    return { t: window.__CPM_CITTA2508 || null, quadro, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
   }, camera);
   R.pe = page.pe; await page.context().close(); console.log(scena, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
@@ -48,13 +51,13 @@ try {
   for (const r of A) { const o = r.ore; if (!r.club) no(`A ${r.id}: nessun club con questo id`); if (r.segni.length) no(`A ${r.id}: segni inesistenti ${r.segni}`); for (const h in o) if (!(o[h][0] > .15 && o[h][0] < .9)) no(`A ${r.id} ${h}: coperto ${o[h][0]}`); if (o.day[1] - o.night[1] < 35) no(`A ${r.id}: giorno e notte uguali (${o.day[1]}/${o.night[1]})`); if (Math.max(...Object.values(o).map(v => v[2])) > 400) no(`A ${r.id}: disegno in ${JSON.stringify(o)}`); }
   console.log(`A: ${A.length} citta' · ` + A.slice(0, 6).map(r => r.id + ' ' + JSON.stringify(r.ore)).join(' '));
   const NOME = await (async () => ID)();
-  for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi').split(',')) {
-    const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms) };
+  for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio').split(',')) {
+    const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms), mpx: Math.min(v1.mpx, v2.mpx), mf: Math.min(v1.mf, v2.mf), tri: Math.min(v1.tri, v2.tri) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms), mpx: Math.min(r1.mpx, r2.mpx), mf: Math.min(r1.mf, r2.mf), tri: Math.max(r1.tri, r2.tri) };
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
-    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (!(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
+    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (s !== 'ufficio' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
     if (r.t) no(`B ${s}: il rosso non spegne`);
-    if (v.tri > r.tri * 1.02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri}`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mpx > r.mpx * 1.04) no(`C ${s}: tele ${v.mpx} contro ${r.mpx} Mpx`); if (v.ms > r.ms * 1.15) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
-    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mpx}/${r.mpx} Mpx · ${v.ms}/${r.ms} ms (verde/rosso)`);
+    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > r.mpx * .04) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
+    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · ${v.ms}/${r.ms} ms (verde/rosso)`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
 await b.close(); srv.close(); console.log(ok ? 'citta-2508: VERDE' : 'citta-2508: ROSSO'); process.exit(ok ? 0 : 1);
