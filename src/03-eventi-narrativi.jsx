@@ -1382,8 +1382,8 @@ function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(
   let a="";for(const m of s.matchAll(/[.!?»]+(?=\s)/g)){const k=m.index+m[0].length;if(k<=n)a=s.slice(0,k);}
   if(a.length>=Math.min(14,n*0.4))return a;const x=s.slice(0,n-1),i=x.lastIndexOf(" ");return x.slice(0,i>0?i:n-1).replace(/[\s,;:.–—-]+$/,"")+"…";}
 /* ══ [giro 2593 · PO-2820, Antonio 25/12 «I player non devono stufarsi mai di giocare, deve essere una sorpresa continua»] LA REGIA ══
-   MISURATO (misura-2593.mjs, 10 stagioni, club piccolo e grande): i testi non si ripetono quasi mai, le SCENE 3D invece non le governa nessuno:
-   16-17 delle 20-23 scene cadono nelle prime cinque stagioni, dalla sesta resta solo il gala'; la stessa scena dell'infermeria torna 4 volte.
+   MISURATO (misura-2593.mjs, 10 stagioni, club piccolo e grande): i testi si ripetono poco (al massimo 3 volte), le SCENE 3D invece non le governa nessuno:
+   col club piccolo l'infermeria e' 17 scene su 35, cinque coppie cadono nella stessa settimana, e gli autografi si aprivano SOPRA la visita in ospedale.
    Un registro solo per scene ed eventi speciali. Memoria pigra p.regia2593 (un salvataggio vecchio non la ha e va bene):
      v:{id:{n:volte, a:settimana assoluta, k:[varianti viste, l'ultima in fondo]}} · u: ultima scena · r: ultime scene non obbligate · q: scene rimandate.
    USO: const d=puo2593(p,id,{ogni,dist,varianti}); if(d.si){ apri(d.variante); setPlayer(p=>({...p,regia2593:segna2593(p,id,d.variante)})); }
@@ -1394,11 +1394,12 @@ function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(
 function _g2593(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2593);}catch(_e){return true;}}
 const NOTE2593=[];/* le scene viste dentro la partita, in attesa di essere salvate */
 function nota2593(id,vr){try{if(_g2593())NOTE2593.push([id,vr|0]);}catch(_e){}}
-function _scrivi2593(m,a,id,vr,obbligata){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};
+function _scrivi2593(m,a,id,vr,obbligata,parole){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};
   const K=Object.keys(v);if(K.length>140)K.sort((x,y)=>(v[x].a||0)-(v[y].a||0)).slice(0,K.length-140).forEach(x=>{delete v[x];});
+  if(parole)return {...m,v};/* un evento di solo testo non allontana le scene */
   return {...m,v,u:a,r:obbligata?(m.r||[]):[...(m.r||[]),a].slice(-6)};}
 function memoria2593(p){let m=(p&&p.regia2593)||{};const a=absW154(p);for(const [id,vr] of NOTE2593)m=_scrivi2593(m,a,id,vr,false);return m;}
-function segna2593(p,id,vr,obbligata){return _g2593()?_scrivi2593((p&&p.regia2593)||{},absW154(p),id,vr,!!obbligata):((p&&p.regia2593)||null);}
+function segna2593(p,id,vr,obbligata,parole){return _g2593()?_scrivi2593((p&&p.regia2593)||{},absW154(p),id,vr,!!obbligata,!!parole):((p&&p.regia2593)||null);}
 function variante2593(p,id,N,gia){if(!(N>1))return 0;const k=((memoria2593(p).v||{})[id]||{}).k||gia||[],nuove=[];for(let i=0;i<N;i++)if(k.indexOf(i)<0)nuove.push(i);
   if(nuove.length)return nuove[Math.abs(hashStr(String((p&&p.name)||"x")+"|"+id+"|"+k.length))%nuove.length];
   let b=0;for(let i=1;i<N;i++)if(k.lastIndexOf(i)<k.lastIndexOf(b))b=i;return b;}
@@ -1410,6 +1411,100 @@ function puo2593(p,id,o){o=o||{};if(!_g2593())return {si:true,variante:0};try{
 /* due scene non obbligate nelle ultime quattro settimane bastano */
 function affollata2593(p){try{if(!_g2593())return false;const a=absW154(p);return (memoria2593(p).r||[]).filter(x=>a-x>=0&&a-x<4).length>=2;}catch(_e){return false;}}
 if(typeof window!=='undefined'){try{window.__CPM_P2593={puo:puo2593,segna:segna2593,nota:nota2593,memoria:memoria2593,variante:variante2593,affollata:affollata2593,NOTE:NOTE2593};}catch(_e){}}
+/* ══ [giri 2594-2597 · PO-2821-2824, Antonio 25/12 «deve essere una sorpresa continua»] GLI EVENTI RARI ══
+   Una volta sola in carriera, dalla terza stagione, al massimo uno ogni 16 settimane, 8 se nasce dalla partita (24 mentre si va veloci con «Vai al prossimo momento»).
+   Ognuno nasce da un FATTO VERO del salvataggio (gare giocate, stagioni nel club, legami, scelte di anni prima): senza il fatto non esce.
+   Riga: [chiave, testo di scheda, (dati)=>testo|false, scelte]. `scena` riapre una scena 3D che c'e' gia'. Non stanno in WEEKLY_IMPULSES: il
+   mazzo comune non li pesca mai. Precedenza: seguiti, pietre miliari e soste vengono prima. Rosso window.__CPM_NO_G2594. Guardiano rari-2594. */
+const _no2594=()=>{try{return !_g2593()||(typeof window!=="undefined"&&!!window.__CPM_NO_G2594);}catch(_e){return false;}};
+function dati2594(p){try{
+  if((p.proStatus||"u18")!=="pro"||(p.season||1)<3||p.injured||p.contractExpired)return null;
+  const S=p.season||1,W=p.week||1,ora=absW154(p),cid=p.club&&p.club.id,H=p.history||[];
+  const mh=(p.matchHistory||[]).filter(m=>m&&m.rating!=null&&!m.injured&&!m.national&&m.opponent);
+  const g=(p.calendar||[]).find(m=>m&&m.week===W&&!m.played&&m.type!=="national"&&m.opponentName)||null,contro=g?mh.filter(m=>m.opponent===g.opponentName):[];
+  const ris=m=>m.homeScore+"-"+m.awayScore,ult=mh[mh.length-1]||null,fresca=!!ult&&((ult.season-1)*38+ult.week)>=ora-2;
+  let anni=0;for(let i=H.length-1;i>=0;i--){if(H[i]&&H[i].clubId===cid)anni++;else break;}
+  const golClub=H.reduce((a,h)=>a+(h&&h.clubId===cid?(h.goals||0):0),0)+(p.goals||0);
+  let secco=0;if(ult&&(ult.goals||0)>0)for(let i=mh.length-2;i>=0&&!(mh[i].goals>0);i--)secco++;
+  const da=(id,c)=>{const o=(p.impMem||{})[id];return o&&(c==null?o.c>=0:c.indexOf(o.c)>=0)?ora-(o.a||0):-1;};/* settimane da una scelta fatta davvero */
+  const amico=(p.teammates||[]).filter(t=>t&&t.name&&(t.bond||0)>=80).sort((a,b)=>(b.bond||0)-(a.bond||0))[0]||null;
+  return{p,S,W,ora,eta:p.age||18,H,mh,g,o:g&&g.opponentName,casa:!!(g&&g.isHome),contro,ris,ult,fresca,anni,golClub,secco,da,amico,num:p.jerseyNum||0,trof:(p.trophies||[]).filter(t=>t&&!t.isNational),
+    perse:contro.filter(m=>!m.won&&!m.drew),vinte:contro.filter(m=>m.won),pari:contro.filter(m=>m.drew),golO:contro.reduce((a,m)=>a+(m.goals||0),0)};}catch(_e){return null;}}
+const _anni2594=(n)=>n===1?"un anno":(["","","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"][n]||n)+" anni";
+const _stag2594=(n)=>n===1?"una stagione":(["","","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"][n]||n)+" stagioni";
+const RARI_2594=[
+  ["anniversario","Un gol di qualche anno fa torna sugli schermi.",d=>{const m=d.mh.find(x=>x.season<d.S&&x.week===d.W&&(x.goals||0)>=2);return !!m&&`Stessa settimana, ${_anni2594(d.S-m.season)} fa: ${_gol2456(m.goals)} tuoi contro ${m.opponent}, finì ${d.ris(m)}. Al centro sportivo qualcuno ha rimesso il video sullo schermo della palestra, e nessuno lo spegne.`;},[
+    {txt:"😄 Lo guardo fino in fondo con loro",ef:{morale:5,chem:2}},{txt:"🎯 «Quello di domenica sarà più bello»",ef:{form:3,popularity:1}}]],
+  ["bestia","Contro questa squadra non hai mai vinto.",d=>!!d.g&&d.contro.length>=4&&!d.vinte.length&&`${d.o}: ${d.contro.length} partite contro di loro, ${_pl2456(d.pari.length,"pareggio","pareggi")} e mai una vittoria. Il magazziniere ha buttato via la maglia da riscaldamento che portavate ogni volta: «Era lei».`,[
+    {txt:"😂 «Allora stavolta tocca a noi»",ef:{morale:4,chem:3}},{txt:"📽️ Mi riguardo tutte le partite",ef:{form:3,fatigue:2}}]],
+  ["bestia_vinta","Una vittoria che aspettavi da anni.",d=>{const u=d.ult;if(!u||!d.fresca||!u.won)return false;const v=d.mh.filter(m=>m!==u&&m.opponent===u.opponent);return v.length>=4&&!v.some(m=>m.won)&&`Dopo ${v.length} tentativi, ${u.opponent} l'avete battuta: ${d.ris(u)}. Il custode ha incorniciato la distinta e l'ha appesa accanto alla macchina del caffè. Manca una firma, la tua.`;},[
+    {txt:"✍️ Firmo, e faccio firmare tutti",ef:{chem:4,morale:4}},{txt:"🖼️ «Lasciamo il posto per la prossima»",ef:{form:2,coachTrust:2}}]],
+  ["vittima","Un avversario che ti conosce troppo bene.",d=>!!d.g&&d.golO>=5&&`Contro ${d.o} hai già segnato ${_gol2456(d.golO)}. Sul loro sito c'è un sondaggio: «Come lo fermiamo?». La risposta più votata è «nascondiamo il pallone».`,[
+    {txt:"😏 Voto anch'io",ef:{popularity:4,morale:3}},{txt:"🤫 Rispondo in campo",ef:{form:3}}]],
+  ["sempre_pari","Con questi finisce sempre pari.",d=>!!d.g&&d.contro.length>=3&&d.contro.slice(-3).every(m=>m.drew)&&`Ultime tre partite contro ${d.o}: tre pareggi. In spogliatoio nessuno vuole più dire il pronostico ad alta voce, e chi dice «pari» paga la colazione.`,[
+    {txt:"☕ Pago io, purché si vinca",ef:{chem:4,morale:2}},{txt:"🎯 Provo mezz'ora di tiri in più",ef:{form:3,fatigue:3}}]],
+  ["conto","Un conto vecchio da chiudere.",d=>{const m=d.g&&d.perse.find(x=>Math.abs((x.homeScore||0)-(x.awayScore||0))>=4);return !!m&&!d.contro.some(x=>x.won&&(x.season*50+x.week)>(m.season*50+m.week))&&`Quel ${d.ris(m)} contro ${d.o} non l'ha dimenticato nessuno. Stamattina il risultato era scritto a pennarello sullo specchio dello spogliatoio. Il mister giura che non è stato lui.`;},[
+    {txt:"🧽 Lo cancello io, davanti a tutti",ef:{chem:3,coachTrust:2}},{txt:"🔥 «Lasciamolo lì fino a domenica»",ef:{form:4,fatigue:1}}]],
+  ["ritorno","Si torna dove tutto è cominciato.",d=>{const h=d.H[0];return !!(h&&d.g&&!d.casa&&h.clubId&&h.clubId===d.g.opponentId&&d.p.club&&h.clubId!==d.p.club.id)&&`${_stag2594(d.S-(h.season||1)).replace(/^./,c=>c.toUpperCase())} dopo, si gioca da ${d.o}: il tuo primo club. Il giardiniere è sempre lo stesso, e ha tenuto la targhetta col tuo nome del vecchio armadietto.`;},[
+    {txt:"🤝 La porto a casa",ef:{morale:6}},{txt:"🚪 «Rimettila al suo posto»",ef:{popularity:4,morale:3}}]],
+  ["digiuno","Il gol che non arrivava più.",d=>d.fresca&&d.secco>=8&&`${d.secco} partite senza segnare, poi il gol contro ${d.ult.opponent}. Oggi nel tuo armadietto c'è una torta con sopra una candelina per ogni partita a secco. I compagni pretendono che le spegni tutte in un fiato.`,[
+    {txt:"🎂 Le spengo e taglio la torta",ef:{morale:6,chem:3}},{txt:"💪 «Non ne accenderemo altre»",ef:{form:4}}]],
+  ["voto","Un voto che resta.",d=>d.fresca&&(+d.ult.rating||0)>=9.5&&`Il ${String(d.ult.rating).replace(".",",")} contro ${d.ult.opponent} ha fatto rumore. Un'edicola ha finito i giornali alle otto, e il giornalaio te ne ha tenuta da parte una copia, con lo scontrino: «Questa la paghi, però».`,[
+    {txt:"📰 La pago e gliela firmo",ef:{popularity:3,morale:4}},{txt:"👨‍👩‍👦 La mando a casa dei miei",ef:{morale:6}}]],
+  ["maglie","Un tifoso ha tutte le tue maglie.",d=>d.anni>=4&&`Fuori dal centro sportivo un signore ha steso sul cofano le tue maglie, una per stagione: sono ${d.anni+1}. Ti chiede una firma sola, ma vuole che scegli tu su quale.`,[
+    {txt:"✍️ «Sulla prima»",ef:{popularity:3,morale:4},scena:"autografi"},{txt:"😄 Le firmo tutte",ef:{popularity:5,fatigue:1},scena:"autografi"}]],
+  ["museo","Il club vuole qualcosa di tuo.",d=>d.anni>=3&&d.golClub>=50&&`${_gol2456(d.golClub)} con questa maglia. Il club ha svuotato una teca nella sala dei trofei e ti chiede un oggetto, uno solo, da metterci dentro.`,[
+    {txt:"👟 Gli scarpini del primo gol",ef:{popularity:4,morale:4}},{txt:"📓 Il quaderno dei primi allenamenti",ef:{coachTrust:3,morale:5}}]],
+  ["numero","Qualcuno ha portato il tuo numero prima di te.",d=>d.num>0&&d.anni>=3&&`Arriva una busta senza mittente. Dentro c'è una vecchia foto in bianco e nero: un giocatore di spalle con il tuo ${d.num}. Dietro, a penna: «Adesso è tuo davvero».`,[
+    {txt:"🔎 Chiedo in sede chi è",ef:{morale:4,coachTrust:2}},{txt:"🖼️ La tengo nell'armadietto",ef:{form:2,morale:3}}]],
+  ["testimone","Una domanda che non ti aspettavi.",d=>!!d.amico&&d.anni>=1&&`${d.amico.name} ti ferma nel parcheggio e gira intorno al discorso per dieci minuti. Poi lo dice: si sposa in estate e ti vuole come testimone.`,[
+    {txt:"🥹 «Ci sono»",ef:{morale:6,chem:5}},{txt:"😂 «Solo se scelgo io la musica»",ef:{chem:5,morale:4}}]],
+  ["ospedale","Una visita di anni fa torna a trovarti.",d=>d.da("wi_ospedale",[0])>=76&&`Ti ricordi il reparto dei bambini? Sono passati ${_anni2594(Math.floor(d.da("wi_ospedale",[0])/38))}. Uno di loro è guarito e gioca nella squadra del suo quartiere. Oggi vuole tornare lassù, con te, a portare i palloni agli altri.`,[
+    {txt:"❤️ Ci andiamo insieme",ef:{morale:7,popularity:3},scena:"ospedale"},{txt:"⚽ Prima lo vado a vedere giocare",ef:{morale:6}}]],
+  ["scuola","Un bambino della scuola calcio è cresciuto.",d=>d.da("wi_giovani_accademia",[0])>=114&&`Alla scuola calcio, ${_anni2594(Math.floor(d.da("wi_giovani_accademia",[0])/38))} fa, un bambino ti aveva chiesto come si tira. Ieri ha firmato per il settore giovanile, e sul modulo alla voce «chi ti ha insegnato» ha scritto il tuo nome.`,[
+    {txt:"🏫 Torno su quel campo",ef:{morale:6,popularity:3},scena:"scuola"},{txt:"📞 Lo chiamo",ef:{morale:6}}]],
+  ["fondazione","Che fine hanno fatto quei soldi.",d=>d.da("wi_beneficenza",[0,1])>=76&&`La serata di beneficenza di ${_anni2594(Math.floor(d.da("wi_beneficenza",[0,1])/38))} fa è diventata un campetto vero: porte, rete, luci. Lo inaugurano questa settimana e hanno lasciato il nastro da tagliare.`,[
+    {txt:"✂️ Vado a tagliarlo",ef:{popularity:5,morale:4},scena:"beneficenza"},{txt:"🧒 «Lo tagli chi ci giocherà»",ef:{morale:6,popularity:2}}]],
+  ["asta","La tua maglia è tornata.",d=>d.da("wi_asta_maglia")>=76&&`La maglia che avevi messo all'asta ${_anni2594(Math.floor(d.da("wi_asta_maglia")/38))} fa è tornata al centro sportivo in un pacco. Chi l'aveva vinta scrive: «L'ho tenuta abbastanza. Adesso serve a qualcun altro».`,[
+    {txt:"🔁 La rimetto all'asta",ef:{popularity:5,morale:3}},{txt:"🎁 La regalo al magazziniere",ef:{chem:4,morale:4}}]],
+  ["trofeo","La coppa ha bisogno di compagnia.",d=>{const t=d.trof.find(x=>d.S-(x.season||0)>=3);return !!t&&d.W<=12&&`${_anni2594(d.S-t.season).replace(/^./,c=>c.toUpperCase())} fa alzavi quella coppa. Oggi l'hanno portata a lucidare e l'artigiano ha trovato, inciso sotto la base, un nome graffiato con una chiave. È la tua scrittura.`;},[
+    {txt:"🙈 «Non so di cosa parli»",ef:{chem:4,morale:3}},{txt:"😎 Chiedo di lasciarlo",ef:{popularity:4,morale:3}}]],
+  ["trenta","Trenta candeline.",d=>d.eta===30&&"Trent'anni. Nello spogliatoio trovi una poltrona al posto della panca, una coperta e un cartello: «Riservato». Il capitano ride più di tutti.",[
+    {txt:"🛋️ Mi siedo e non mi alzo più",ef:{chem:5,morale:4}},{txt:"🏃 Li sfido tutti sullo scatto",ef:{form:4,fatigue:3}}]],
+  ["mille","Un pallone consumato.",d=>(d.p.totalMatches||0)>=200&&`Il magazziniere tiene i conti da sempre: ${d.p.totalMatches} partite. Ti porta il pallone della prima, sgonfio, con una data che non si legge quasi più. «Uno così non lo fanno più», e non si capisce se parla del pallone.`,[
+    {txt:"🤗 Lo abbraccio",ef:{morale:6,chem:2}},{txt:"⚽ Lo rigonfio e ci gioco",ef:{form:3,morale:3}}]],
+  ["rivale","Un biglietto dal tuo rivale.",d=>!!(d.p.rival&&d.p.rival.name&&(d.p.rival.seasons||0)>=4)&&`${d.p.rival.name}. Dopo ${_stag2594(d.p.rival.seasons||4)} a rincorrervi, ti arriva un pacchetto: la sua maglia e un biglietto, «Senza di te mi sarei annoiato».`,[
+    {txt:"👕 Gli mando la mia",ef:{popularity:5,morale:3}},{txt:"✍️ «Non è ancora finita»",ef:{form:4,popularity:2}}]],
+  ["scarpe","Una fotografia dal passato.",d=>d.S>=8&&`Riordinando casa, i tuoi hanno trovato una foto: tu bambino, scarpe di due numeri più grandi, pallone sotto il braccio. Sul retro tua madre aveva scritto cosa volevi fare da grande. Avevi ragione tu.`,[
+    {txt:"📲 La pubblico",ef:{popularity:5,morale:3}},{txt:"💛 La tengo per me",ef:{morale:7}}]],
+  ["scuola_tema","Un tema in classe.",d=>d.S>=5&&(d.p.popularity||0)>=75&&"Una maestra ti gira un tema: «La persona che vorrei conoscere». Tre pagine su di te, un errore di grammatica a riga e una domanda alla fine: «Ma tu hai mai paura prima di tirare?».",[
+    {txt:"✉️ Rispondo: «Sempre»",ef:{popularity:4,morale:5}},{txt:"🎒 Li invito all'allenamento",ef:{popularity:5,fatigue:1},scena:"autografi"}]],
+  ["tris","Tre partite di fila, tre gol allo stesso avversario.",d=>!!d.g&&d.contro.length>=3&&d.contro.slice(-3).every(m=>(m.goals||0)>0)&&`Hai segnato nelle ultime tre partite contro ${d.o}. Il loro portiere ha scherzato in tv: «Domenica gli chiedo di avvisarmi prima».`,[
+    {txt:"😄 Gli mando un messaggio: «Angolo basso»",ef:{popularity:5,morale:2}},{txt:"🤐 Nessun indizio",ef:{form:3}}]],
+  /* le stagioni alte: fatti che arrivano solo con una carriera lunga */
+  ["caffe","Ormai vi conoscete tutti.",d=>!!d.g&&d.contro.length>=8&&`Contro ${d.o} hai già giocato ${d.contro.length} volte. Il loro magazziniere non saluta più nessuno, ma a te da un po' porta il caffè. «Senza zucchero, giusto?».`,[
+    {txt:"☕ Lo bevo con lui",ef:{morale:5}},{txt:"🕵️ «Non è che volete addormentarmi?»",ef:{popularity:3,morale:3}}]],
+  ["coro","La curva ha scritto una strofa nuova.",d=>d.golClub>=100&&`Con ${_gol2456(d.golClub)} in questa maglia il vecchio coro non bastava più: la curva ha aggiunto una strofa. Ti hanno mandato l'audio della prova generale, stonatissimo.`,[
+    {txt:"🎤 Rispondo cantandola",ef:{popularity:5,morale:4}},{txt:"🎧 La faccio sentire a tutti in pullman",ef:{chem:5,morale:3}}]],
+  ["bacheca","La bacheca non si chiude più.",d=>d.trof.length>=5&&`Hai vinto ${d.trof.length} trofei e a casa l'anta della bacheca non si chiude. Il falegname viene a prendere le misure e chiede, serissimo: «La faccio più grande, o si ferma qui?».`,[
+    {txt:"📐 «Il doppio»",ef:{form:4,morale:3}},{txt:"🎁 Ne porto uno alla mia prima squadra",ef:{popularity:4,morale:4}}]],
+  ["valigia","La valigia della Nazionale.",d=>(d.p.nationalCaps||0)>=30&&`${d.p.nationalCaps} presenze in Nazionale. La maniglia della valigia si è staccata in aeroporto, e l'addetto l'ha riparata con un laccio da scarpini. «Con questo arriva fino alla prossima finale».`,[
+    {txt:"🧳 La tengo così",ef:{morale:6}},{txt:"👕 Gli lascio la maglia che ho dentro",ef:{popularity:4,morale:4}}]],
+  ["sciarpa","Una sciarpa cucita a mano.",d=>new Set(d.H.map(h=>h&&h.clubId).concat(d.p.club&&d.p.club.id).filter(Boolean)).size>=3&&"Una signora ti aspetta con una sciarpa fatta a mano: ha un pezzo per ogni squadra in cui hai giocato, cuciti in ordine. In fondo ha lasciato un lembo bianco.",[
+    {txt:"🧣 La metto subito",ef:{popularity:4,morale:4}},{txt:"✍️ Firmo il lembo bianco",ef:{morale:6}}]],
+  ["contratto","La prima firma.",d=>d.S>=9&&"In sede svuotano un archivio e salta fuori la copia del tuo primo contratto. La firma è storta, c'è una macchia di sugo sull'angolo e, a matita, una nota di chi ti prese: «Non perderlo di vista».",[
+    {txt:"🖼️ Lo incornicio",ef:{morale:6}},{txt:"🔎 Cerco chi ha scritto quella nota",ef:{morale:4,coachTrust:3}}]],
+  ["scatto","Una scommessa persa da altri.",d=>d.eta>=32&&(d.p.stats&&d.p.stats["velocità"]||0)>=70&&"I preparatori avevano scommesso su chi avrebbe vinto il test di velocità di stamattina. Nessuno aveva puntato su di te. Hai vinto tu, e la cassa intera è sul tuo asciugamano.",[
+    {txt:"🍕 Pizza per tutti",ef:{chem:5,morale:3}},{txt:"😎 «Rivincita domani»",ef:{form:4,fatigue:2}}]],
+  ["radio","Alla radio parlano di te.",d=>d.S>=10&&(d.p.totalGoals||0)>=120&&`In macchina, alla radio, un ascoltatore racconta di aver chiamato il cane come te perché «non sta mai fermo in area». Il conduttore chiede quanti gol hai fatto. «${d.p.totalGoals}», risponde lui. Esatto.`,[
+    {txt:"📞 Chiamo in diretta",ef:{popularity:6,morale:3}},{txt:"🐕 Mando una maglia al cane",ef:{popularity:5,morale:4}}]]
+].map(([k,txt,f,choices])=>({id:"wi_raro_"+k,raro2594:true,once:true,cat:"raro",txt,choices,cond:p=>{if(_no2594()||(p.impulseSeen||{})["wi_raro_"+k])return false;const d=dati2594(p);return !!(d&&f(d));},f2457:p=>{const d=dati2594(p);return (d&&f(d))||txt;}}));
+/* il raro di questa settimana, o niente: prima quelli che esistono solo adesso (l'avversario, l'anniversario, la gara appena giocata) */
+/* chi nasce da un avversario o da una gara vive 8 settimane dopo l'ultimo raro; gli altri possono aspettare e ne lasciano passare 16: cosi' bastano per tutta la carriera */
+const ORA_2594=["anniversario","bestia","bestia_vinta","vittima","sempre_pari","conto","ritorno","digiuno","voto","trenta","tris","caffe"].map(k=>"wi_raro_"+k);
+function raro2594(p,veloce){try{if(_no2594()||!puo2593(p,"raro",{ogni:veloce?16:8,dist:0}).si)return null;const c=RARI_2594.filter(im=>im.cond(p));if(!c.length)return null;
+  const o=c.filter(im=>ORA_2594.indexOf(im.id)>=0),q=o.length?o:puo2593(p,"raro",{ogni:veloce?24:16,dist:0}).si?c:[];return !q.length?null:q[Math.abs(hashStr(String(p.name||"x")+"|raro|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
+if(typeof window!=='undefined'){try{window.__CPM_P2594={RARI:RARI_2594,raro:raro2594,dati:dati2594};}catch(_e){}}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo

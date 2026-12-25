@@ -2875,6 +2875,7 @@ const getThisWeekMatchday=()=>{
   const _rinnAperto173=(p)=>_g173()&&_pro165(p)&&_g165b()&&_rinnovo165(p)&&(p.rinnRif165b||0)!==(p.season||1);/* [giro 173 punto 6] il rinnovo aspetta una risposta */
   const _storia165b=(wl)=>{try{/* null = scelta di routine; altrimenti il tipo di storia */
     const id=String((wl&&wl.impId)||""),tx=String((wl&&wl.event&&wl.event.txt)||"");
+    if(/^wi_raro_/.test(id))return "momento raro";/* [giro 2594] */
     const im=id?WEEKLY_IMPULSES.find(x=>x.id===id):null;
     if(im&&im.seg&&MISTER173.indexOf(id)<0)return "seguito";/* [giro 775] «il vice-capitano rientra» e' un seguito ma resta una scelta «mister» (giro 173 punto 5) */
     if(im&&im.mile&&wl.cat!=="esordio")return "momento di carriera";
@@ -3109,9 +3110,9 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
     if(d.init!=null){setPlayer(p=>(typeof p.autografi883==='number')?p:{...p,autografi883:d.init});return;}
     if(autScena883||weekLiveModal||showMatchPrompt||careerMomentModal||transferOffer||milestoneModal||negoModal||screen==="match"||screen==="seasonEnd"||screen==="clubPresentation")return;
-    if(_g2593()&&((player.week||1)>=37||!puo2593(player,"autografi883",{ogni:0,dist:3}).si))return;/* [giro 2593] aspetta la prima settimana libera, mai addosso al gala' */
+    if(_g2593()&&(impScena863||infScena1018||scelta2569||coda2569.current||Date.now()-scenaInArrivo1242.current<1500||(player.week||1)>=37||(player.week||1)<=2||!puo2593(player,"autografi883",{ogni:0,dist:3}).si))return;/* [giro 2593] aspetta la prima settimana libera, mai addosso al gala'. MISURATO: la visita in ospedale alza la popolarita' e gli autografi si aprivano SOPRA, due scene 3D insieme */
     setPlayer(p=>({...p,autografi883:Math.max(d.scena,(typeof p.autografi883==='number')?p.autografi883:0)}));
-    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
+    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,impScena863,infScena1018,scelta2569,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
 
   // [6.1.0 ARC-19/§11] HARNESS CARRIERA (test-only, MAI nella store build): espone il giro-settimana
   //   REALE per la suite di non-regressione — abilita il test «N stagioni» che l'audit QA v2 dichiarava
@@ -3255,8 +3256,8 @@ const getThisWeekMatchday=()=>{
       /* [7.999.157 PO-154, decisione PO 10/10] VARCO DI SOLO COLLAUDO: apre il pop-up di un impulso PRECISO del catalogo, con le sue
          scelte vere (stessa struttura del percorso settimanale, src/18 ~4050), per misurare l'effetto di ognuna delle 221 scelte.
          Non cambia il gioco: nessun pescaggio, nessun contatore. Zona G ferma per tutto il resto. Rosso __CPM_NO_APRIIMP157. */
-      apriImpulso:(id)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_APRIIMP157)return "spento";const im=(WEEKLY_IMPULSES||[]).find(x=>x&&x.id===id);if(!im)return "sconosciuto";
-        const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[im.cat]||"💡";
+      apriImpulso:(id)=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_APRIIMP157)return "spento";const im=(WEEKLY_IMPULSES||[]).concat(RARI_2594).find(x=>x&&x.id===id);if(!im)return "sconosciuto";
+        const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",raro:"✨",seguito:"🧵"}[im.cat]||"💡";
         const _v2393=vesti2393(im,player);setWeekLiveModal({event:{txt:resolveEvText(_v2393.im.txt,player),e:catIcon},changes:{},choices:impScelte289(im.choices,player),isImpulse:true,cat:im.cat,impId:im.id,..._v2393.extra,coachMsg:pickCoachWeekMsg(player)});return true;}catch(e){return "error:"+(e&&e.message);}},
       avv166:()=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id));return av?{id:av.id,peso:calcMatchWeight(player,av.id,player.standings||[],player.week||1)}:null;}catch(e){return null;}},/* [giro 166] sola sonda: l'avversario che apriPartita mette nel prompt e il suo peso */
       apriPartita:(stato,tipo166)=>{try{const av=(CLUBS||[]).find(c=>c.lg===(player.club&&player.club.lg)&&c.id!==(player.club&&player.club.id))||{id:"x",n:"FC Avversario"};
@@ -6508,6 +6509,7 @@ const getThisWeekMatchday=()=>{
       if(bb.fatigue&&bb.fatigue<0)bonusBits.push(`⚡${bb.fatigue}`);
       setTimeout(()=>notify(`${bondMilestone.tIcon} Legame ${bondMilestone.milestone}%! ${bonusBits.join(" ")||"Bonus attivato"}`,TH.success),350);
     }
+    if(choice.scena&&weekLiveModal&&weekLiveModal.isImpulse&&_g2593()&&(!_CPM_TEST||window.__CPM_IMPEGNI863)){const _sc=choice.scena;scenaInArrivo1242.current=Date.now();setTimeout(()=>_sc==="autografi"?setAut883({gradino:gradinoPop883(player.popularity)}):setImpegno863({tipo:_sc}),250);}/* [giro 2594] l'evento raro riporta in una scena che c'e' gia' */
     try{const _i863=(weekLiveModal&&weekLiveModal.isImpulse&&typeof impegno863==='function')?impegno863(weekLiveModal.impId,(weekLiveModal.choices||[]).indexOf(choice)):null;if(_i863&&puo2593(player,'impegno863.'+_i863,{ogni:38,dist:0}).si){scenaInArrivo1242.current=Date.now();setTimeout(()=>setImpegno863({tipo:_i863}),250);}}catch(_e){}/* [giro 863 · PO-977] accettato un impegno fuori dal campo: la sua scena 3D, dopo gli effetti (che non cambiano) */
     if(weekLiveModal)conto2243({event:weekLiveModal.event,ricorda:weekLiveModal.ricorda||null,scelta:String(choice.txt||""),coachMsg:weekLiveModal.coachMsg,chi:weekLiveModal.isSpogliatoio&&weekLiveModal.teammate?weekLiveModal.teammate.name:null,
       eff:_eff2243});/* [giro 2243] quello che hai scelto resta in Home */
@@ -6657,11 +6659,11 @@ const getThisWeekMatchday=()=>{
          fatta (segOk154) e una volta sola per scelta; a parita' vince l'origine piu' vecchia, che scade prima. */
       const _seg154=WEEKLY_IMPULSES.filter(im=>im.seg&&_impCond(im)).sort((a,b)=>(((player.impMem||{})[a.seg.da]||{}).a||0)-(((player.impMem||{})[b.seg.da]||{}).a||0));
       const _cal2457=momento2457(player);/* [giro 2457] nelle soste e a campionato finito la scelta e' di quella settimana */
-      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||(_pickPool.length?pick(_pickPool):null);
+      const impulse=_seg154.length?_seg154[0]:(_fw433.length&&Math.random()<0.6)?pick(_fw433):_cal2457||raro2594(player,!!salta163)/* [giro 2594] un evento raro nato da un fatto vero */||(_pickPool.length?pick(_pickPool):null);
       if(impulse){
         _lastImpulseId=impulse.id;
-        setPlayer(p=>({...p,weekLived:true,recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */
-        const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",seguito:"🧵"}[impulse.cat]||"💡";
+        setPlayer(p=>({...p,weekLived:true,...(impulse.raro2594?{regia2593:segna2593(p,"raro",0,true,true)}:{}),recentImpulses:[...(p.recentImpulses||[]),impulse.id].slice(-40),impulseSeen:{...(p.impulseSeen||{}),[impulse.id]:((p.impulseSeen||{})[impulse.id]||0)+1},...((typeof window!=="undefined"&&window.__CPM_NO154)?{}:{impMem:{...(p.impMem||{}),[impulse.id]:{c:-1,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p)}}})}));/* [PO-154] la memoria nasce quando l'impulso esce (c:-1 = senza risposta) e si completa con la scelta *//* [7.106.0] memoria ravvicinata 40 · [7.159.0 C] +contatore a vita per l'anti-ripetizione di lungo periodo */
+        const catIcon={opportunità:"🌟",scelta:"⚡",tensione:"🔥",conseguenza:"🎲",addio:"🏁",esordio:"🐣",primopro:"🌱",raro:"✨",seguito:"🧵"}[impulse.cat]||"💡";
         const _v2393=vesti2393(impulse,player);/* [giri 2393-2396] il seguito porta le parole dette, il compagno e la scelta che torna */
         setTimeout(()=>setWeekLiveModal({event:{txt:resolveEvText(_v2393.im.txt,player),e:catIcon},changes:{},choices:impScelte289(impulse.choices,player),isImpulse:true,cat:impulse.cat,impId:impulse.id,..._v2393.extra,coachMsg:_liveCoachMsg}),50);/* [7.8.5] resolveEvText → sostituisce {DERBY}/{RIVAL} anche negli impulsi */
         return;
@@ -9694,7 +9696,7 @@ const getThisWeekMatchday=()=>{
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
               return <TestaFinestra1266 vis={vis} occhiello={`${L.weekHeader} ${player.week}`}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
                 titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
-                sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||m.cat):null}
+                sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",seguito:"Il seguito"})[m.cat]||m.cat):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
             <div style={{display:"flex",alignItems:"center",gap:SP.md}}>
@@ -9704,7 +9706,7 @@ const getThisWeekMatchday=()=>{
               <div style={{minWidth:0}}>
                 <div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>{weekLiveModal.isSpogliatoio?(weekLiveModal.teammate?.name||"Un compagno"):weekLiveModal.isImpulse?"Impulso della settimana":weekLiveModal.isRehab?"Riabilitazione":"Questa settimana"}</div>
                 {weekLiveModal.isSpogliatoio&&<div style={{fontSize:FS.small,color:TH.muted}}>Lo spogliatoio · {archDi1514(weekLiveModal.teammate?.archetype,player,weekLiveModal.teammate?.name)?.name||"compagno"}</div>}
-                {weekLiveModal.isImpulse&&<div style={{fontSize:FS.small,fontWeight:FW.bold,color:{opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[weekLiveModal.cat]||TH.brandText}}>{({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>}
+                {weekLiveModal.isImpulse&&<div style={{fontSize:FS.small,fontWeight:FW.bold,color:{opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,raro:TH.brandText,seguito:TH.txAmber}[weekLiveModal.cat]||TH.brandText}}>{({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>}
               </div>
             </div>
             </>)}
@@ -9760,7 +9762,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.h}}>{weekLiveModal.event?.e||"💡"}</div>
                 <div>
                   <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Impulso settimana</div>
-                  <div style={{fontSize:FS.caption,color:{opportunità:TH.txGreen,scelta:"#2563eb",tensione:"#dc2626",conseguenza:"#7c3aed",addio:"#b45309",esordio:"#16a34a",primopro:"#0891b2"}[weekLiveModal.cat]||TH.primary,fontWeight:700,textTransform:"capitalize"}}>{({addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>{/* [7.436.0 consolidamento] le categorie nuove hanno un NOME, non la chiave grezza («Primopro») */}
+                  <div style={{fontSize:FS.caption,color:{opportunità:TH.txGreen,scelta:"#2563eb",tensione:"#dc2626",conseguenza:"#7c3aed",addio:"#b45309",esordio:"#16a34a",primopro:"#0891b2"}[weekLiveModal.cat]||TH.primary,fontWeight:700,textTransform:"capitalize"}}>{({addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>{/* [7.436.0 consolidamento] le categorie nuove hanno un NOME, non la chiave grezza («Primopro») */}
                 </div>
               </div>
             ):(

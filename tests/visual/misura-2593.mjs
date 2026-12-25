@@ -12,7 +12,7 @@ const srv = await startServer(), b = await launchBrowser(), page = await b.newPa
 const err = []; page.on('pageerror', e => err.push(e.message.slice(0, 140)));
 const save = { phase: 'career', player: { name: PR.nome, nation: 'Italia', avatarId: 0, proStatus: 'pro', season: s0, week: 1, weekLived: false, age: PR.eta, ovr: v, tutorialDone: true, position: 'ATT', club: { id: PR.id, n: PR.n, a: PR.n.slice(3, 6).toUpperCase(), p: PR.p, c: '#7a1f1f', c2: '#fff', nat: '🇮🇹', lg: PR.lg },
   stats: Object.fromEntries(['velocità', 'tecnica', 'fisico', 'mentalità', 'tiro', 'passaggio', 'dribbling', 'posizionamento'].map(k => [k, v])), form: 65, morale: 62, fatigue: 10, coachTrust: 62, popularity: PI ? 45 : 22, matchHistory: [], log: [],
-  contract: { duration: 5, wage: 9000, expiresAtSeason: s0 + 5 }, estateSeason955: s0, campDone: true, presidentModalSeason: s0, jerseyNumSeason: s0, drawSeen: s0, mercatoSeen: s0, presentSeason: s0 } };
+  contract: { duration: 20, wage: 9000, expiresAtSeason: s0 + 20 }, estateSeason955: s0, campDone: true, presidentModalSeason: s0, jerseyNumSeason: s0, drawSeen: s0, mercatoSeen: s0, presentSeason: s0 } };
 await page.addInitScript(([d, r, seme]) => { window.__CPM_SIM_NAT = 1; for (const k of ['__CPM_IMPEGNI863', '__CPM_AUTOGRAFI883', '__CPM_INFERMERIA1018', '__CPM_SCENE2569']) window[k] = 1; if (r) window.__CPM_NO_G2593 = 1;
   let x = seme * 7919 + 1; Math.random = () => { x = (x * 48271) % 2147483647; return x / 2147483647; }; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(d));
   window.__R = []; const visti = new WeakSet(), SC = /^(impegno863|autografi883|infermeria1018|firma1019|scelta2569|spogliatoio854|bordocampo876|pullman1020|aereo1348|gala51|sorteggio1021)$/;
@@ -38,6 +38,8 @@ for (let i = 0; i < NS * 160; i++) {
   if (r === 'lived') { const f = await page.evaluate(() => window.__CPM_CAREER.finestra2393());
     if (f) { T.push({ s: p0.season, w: p0.week, t: 'evento', id: f.id, n: f.n, x: String(f.txt || '').slice(0, 160) }); if (f.n) { await page.evaluate((k) => window.__CPM_CAREER.scegli(k), caso(f.n)); await sleep(650); } }
     await prendi(p0); await page.evaluate(() => window.__CPM_CAREER.chiudi163()); }
+  /* un momento o il confronto col procuratore si chiudono rispondendo: la prima scelta, poi «Chiudi» */
+  for (let k = 0; k < 4; k++) { const c = await page.evaluate(() => { const o = [...document.querySelectorAll('div')].filter(e => e.style && e.style.position === 'fixed' && +e.style.zIndex >= 200 && e.offsetHeight > 500 && /Il confronto|UN MOMENTO|TRIONFO|CAMPIONI!/.test(e.innerText || '')).pop(); if (!o) return 0; const q = [...o.querySelectorAll('button')].filter(e => !e.disabled && e.offsetHeight > 20); const x = q.find(e => /^chiudi|continua|avanti/i.test(e.innerText.trim())) || q[0]; if (x) x.click(); return 1; }); if (!c) break; await sleep(220); }
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(40); await prendi(p0);
 }
 await b.close(); srv.close(); if (process.env.CPM_JSON) fs.writeFileSync(process.env.CPM_JSON, JSON.stringify(T));
