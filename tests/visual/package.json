@@ -216,6 +216,7 @@
     "fiato-2121": "node fiato-2121.mjs",
     "gol-subito-2121": "node gol-subito-2121.mjs",
     "coppa-capitano-2122": "node coppa-capitano-2122.mjs",
+    "cielo-2044": "node cielo-2044.mjs --giudica && CPM_FLAG=__CPM_NO_G2044 node cielo-2044.mjs --rosso",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
