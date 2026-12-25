@@ -39088,7 +39088,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                sposta il peso: «come se si facessero pipi' sotto») ne' il saltello del ruolo (la quota del modello procedurale alzava e
                abbassava il corpo 3D di 0,08): stanno fermi in piedi mentre la coppa viene consegnata e passata, e quando l'eroe la alza
                due su tre alzano le braccia al cielo, uno su tre applaude; partenze sfalsate, mai cloni sincronizzati. */
-            if(_team23&&_festaComposta()){m.position.y=0;const _al=(_bk==="lift"||_bk==="fest");
+            /* [giro 2122 · PO-2352, rosso __CPM_NO_G2122, guardiano coppa-capitano-2122] QUANDO IL CAPITANO ALZA LA COPPA LA SQUADRA ESULTA. MISURATO
+               (coppa-strip-1582, Coppa Nazionale, 384x758): il capitano teneva la coppa sopra la testa per ~6 s mentre i compagni dietro stavano
+               composti, braccia lungo i fianchi, e si muovevano solo quando la alzava l'eroe. Ora partono gia' quando la alza il capitano
+               (partenze sfalsate dal 20% del suo momento) e continuano col gesto che hanno durante il passaggio e il sollevamento dell'eroe. */
+            if(_team23&&_festaComposta()){m.position.y=0;const _no2122=typeof window!=='undefined'&&window.__CPM_NO_G2122;const _al=(_bk==="lift"||_bk==="fest")||(!_no2122&&((_bk==="captain"&&_bp>=0.2+(ci%5)*0.06)||(_bk==="pass"&&m._al1713===_SC)));
               m._cel577=(_al&&((_g1713()&&m._al1713===_SC)||_bp>=(ci%5)*0.05))?((ci%3===1)?'applauso577':'cielo577'):'composto577';if(m._cel577!=='composto577')m._al1713=_SC;/* [giro 1713] chi ha cominciato non ricomincia al beat dopo */}});
           /* [giro 132 · PO-332 «braccia a T anziche' alzate e compagni rivolti dal lato opposto»] TESTIMONE (solo sotto test): per
              l'eroe la quota delle MANI vere rispetto alla TESTA e ai piedi; per ogni compagno l'angolo fra il DAVANTI del corpo 3D
