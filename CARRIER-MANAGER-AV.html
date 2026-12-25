@@ -23228,7 +23228,10 @@ function _prese2583(a,la,b,lb,th,w){const ra=a.visualRoot||a.root,rb=b.visualRoo
 /* il copione: tempi di scena in secondi, uno per versione. Tutto e' funzione del tempo: la sonda puo' andare a un istante qualunque */
 const TEMPI2583={festa:{fermi:2.75,prese:[2.75,3.2],su1:[3.5,4.0],giu:[4.35,4.75],su2:[5.0,5.4],salti:[5.35,7.75],molla:[7.8,8.3],fine:9.5},scuse:{fermi:3.4,gesto:[3.7,6.3],applauso:7.0,fine:9.5}};
 /* cammino di un posto: distanza ancora da fare al tempo t (passo costante, frenata finale nel tratto b) */
-function _resto2583(D,v,b,t){if(t<=0)return D;const t1=(D-b)/v;if(t<=t1)return D-v*t;const a=v*v/(2*b),x=t-t1,T1=v/a;return x>=T1?0:b-v*x+a*x*x/2;}
+function _resto2583(D,v,b,t){if(t<=0)return D;
+  /* [giro 2614 PO-2841] partenza in rampa: prima 0 -> 5,3 u/s (festa) e 0 -> 1,35 (scuse) in un fotogramma, con le gambe ancora ferme per 0,2-0,3 s.
+     Ora accelera a 14 u/s² di corsa e 6 di cammino; finita la rampa il cammino e' quello di prima spostato di meta' rampa (stessa velocita', arrivo 0,1-0,2 s dopo). */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2614)){const A=v>3?14:6,T0=v/A;if(t<T0&&A*T0*T0/2<D-b)return D-A*t*t/2;if(A*T0*T0/2<D-b)t-=T0/2;}const t1=(D-b)/v;if(t<=t1)return D-v*t;const a=v*v/(2*b),x=t-t1,T1=v/a;return x>=T1?0:b-v*x+a*x*x/2;}
 function _salto2583(t,t0,t1,ph,H){const r={y:0,p:0,v:0};if(t<t0||t>t1+0.35)return r;const V=Math.sqrt(8*H/9.81),C=V+0.24,x=t-t0-ph;if(x<0){return r;}const n=Math.floor(x/C),q=x-n*C;if(t0+ph+n*C>t1-0.2){r.p=n>0?0.7*Math.max(0,1-(x-n*C)/0.22)*_s2583((x-n*C)/0.05):0;return r;}
   if(q<0.12)r.p=0.35+0.65*Math.sin(Math.PI*q/0.12)*0.6;else if(q<0.12+V){const k=(q-0.12)/V;r.y=H*4*k*(1-k);r.v=Math.sin(Math.PI*k);}else r.p=0.8*Math.sin(Math.PI*Math.min(1,(q-0.12-V)/0.12)*0.5);if(n===0&&q<0.12)r.p*=_s2583(q/0.08);return r;}
 /* le pose di tutta la fila al tempo S.t */
@@ -26754,6 +26757,7 @@ function ThreeMatchView(props){
     const _updateAvatarMixerLod=(av,delta,index,technical)=>{if(!av||!av.mx)return false;
       const enabled=!(typeof window!=='undefined'&&window.__CPM_ANIM_LOD===false);
       let cadence=1,protectedPose=!!technical||index===0||!!av._isHero||!!av._carta9||!!av._gName||!!av._gPrev||((av._gw||0)>0.02);
+      if(!protectedPose&&sr.current&&sr.current._c2583&&av._team==='home'&&!(typeof window!=='undefined'&&window.__CPM_NO_G2614))protectedPose=true;/* [giro 2614] sotto la curva la squadra e' il soggetto: la posa a ogni fotogramma (11 corpi; a 26-46 u la posa saltava un fotogramma su due e i piedi scivolavano) */
       if(enabled&&!protectedPose&&av.root&&camera){
         av.root.getWorldPosition(_animLodWorld);if(_vpOk469&&!(typeof window!=='undefined'&&window.__CPM_NO_G469))_animLodProbe.copy(_animLodWorld).applyMatrix4(_vp469);else _animLodProbe.copy(_animLodWorld).project(camera);
         const inView=Math.abs(_animLodProbe.x)<=1.10&&Math.abs(_animLodProbe.y)<=1.10&&_animLodProbe.z>=-1&&_animLodProbe.z<=1;
