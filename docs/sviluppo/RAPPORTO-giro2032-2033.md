@@ -1,4 +1,4 @@
-# Giri 2032-2033 · PO-2259, PO-2260 — I rossi del portiere rimasti
+# Giri 2032-2034 · PO-2259, PO-2260, PO-2261 — I rossi del portiere rimasti
 
 Richiesta: togliere i rossi di `portiere-265`, `portiere-1200`, `portiere-252` e `portiere-223` correggendo il portiere, non i limiti. Soglie di distanza,
 velocità e tempo invariate in tutti e quattro.
@@ -23,7 +23,17 @@ Rosso `__CPM_NO_G2033`, guardiano `npm run palo-volo-2033`. Solo aspetto: esiti 
   prova accetta la partenza fino a 0,45 s dopo il passaggio, solo se il gioco dichiara quel tuffo e la scena è un gol. Gli altri restano a 0,05 s.
 - `portiere-252`, braccio rosso: spento anche il giro 1680, che copriva il difetto vecchio su gi13@60,86.
 
+## 2034 · PO-2261 — sul gol da cross il disegno si fermava (difetto già pubblicato, 7.999.696 e 697)
+Rosso `__CPM_NO_G2034`. Trovato dal gate dopo l'unione con la 696, riprodotto anche sulla 696 da sola.
+- **Causa:** il giro 2134 allunga lo stacco sull'area quando il pallone è in rete (soglia da 7 a 10 u). Se nella scena non c'è un ricevente registrato (`_a1281.m8`
+  assente), il ramo legge la posizione di un corpo che non esiste: errore a ogni fotogramma e immagine ferma finché dura.
+- **Correzione** (`src/12-three-match-view.jsx`): quel ramo vale solo se il ricevente c'è. Con il ricevente non cambia niente.
+- **Misura** (gate intero, 7.999.697): senza correzione 39 errori, tutti su gi96 «Cross al centro da fondo» riuscito, e `visual` rosso; con la correzione 0 e 14/14.
+- **Limite:** la scena da sola, ripetuta 10 volte, non lo provoca: dipende da ciò che c'è prima. Nessun guardiano dedicato, lo vede il gate.
+
 ## Prove (24/12 sera, banco)
 Verdi: gate 191/191 (impronta 00001505), test:logic, save-compat, replay, mappa-unica, portiere-265, portiere-1200 (due bracci), portiere-252,
 portiere-223 (verde e rosso), palo-volo-2033 (4 tuffi su 4, rosso 0 su 4), portiere-calcio-1623, portiere-295, battuto-2027, tiro-addosso-2031.
+Rifatte sul codice finale, dopo l'unione con la 697: gate 14/14, test:logic, save-compat, replay, mappa-unica, palo-volo-2033. Gli altri guardiani del
+portiere sono stati giocati prima dell'unione con la 696 e non ripetuti.
 Non giocate: partita-vera, career-critical, design-system (nessun file toccato in quell'area). Non provato sul telefono.
