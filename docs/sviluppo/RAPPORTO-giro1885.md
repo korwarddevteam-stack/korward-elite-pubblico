@@ -303,3 +303,29 @@ Terza passata sulle partite intere (mandato del coordinatore 24/12 21:42): ho gu
 - **Correzione:** col pallone entro 2,4 u il ricevente non arretra (x tenuta), calcia dove sta. Esito invariato. Rosso `__CPM_NO_G2144`.
 - **Guardiano:** `npm run cross-basso-2144` (testimone `__CPM_G2144`): verde arretramento 0 u su 5 fotogrammi, rosso 0,71 u.
 - **Controlli:** gate verde (00001505); fasce-364 rosso una volta su un cross diverso a ogni corsa anche col 2144 spento (instabile), verde rifatto.
+
+## Giro 2145 / PO-2372 — sul contrasto perso il portatore corre col pallone
+
+- **Visto** (test critico 7.999.700): partite vere, seme 4 h1 «MITCHELL ti punta a centrocampo: fermalo!» e seme 1 h2 «LANE esce palla al piede». Sul contrasto perso il pallone d'esito partiva da solo, 4-5 u oltre l'eroe in 0,4 s, col portatore piantato dietro che partiva da fermo (1,4 u nello stesso tempo).
+- **Correzione** (src/12): (1) mentre l'esito aspetta il contatto il portatore va incontro all'eroe col pallone al piede, fino a 1,8 u da lui; (2) durante l'arco del contrasto perso il vincitore (il portatore) corre 0,7 u dietro il pallone lungo il verso del tocco, con un passo in più di al più 11 u/s di scena sopra la sua corsa (`_tw2145`, dopo il canale `_carry526`). Esito invariato. Rosso `__CPM_NO_G2145`.
+- **Guardiano:** `npm run portatore-2145` (seme 4 h1): distanza massima pallone-portatore in corsa verde 1,89 u, rosso 4,37 u.
+- **duello-perso-1593:** col 2145 anche il rosso del 1593 prende il pallone (fermo 0,15 s, non separava piu'); il suo rosso ora spegne anche `__CPM_NO_G2145` (vincitore fermo 2,8 s che non prende mai il pallone: il difetto al massimo).
+- **Controlli:** gate verde (00001505), perde-palla-1594, duello-perso-1593, allungo-605 verdi.
+
+## Giro 2146 · PO-2373 — Sul duello perso in attacco il difensore scivola solo se il testo lo dice
+
+**Difetto (test critico 25/12, partite vere su 7.999.700):** quattro duelli persi su quattro col difensore in scivolata e poi disteso,
+anche con «La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone» o «entra pulito… niente fallo».
+
+**Causa misurata:** nel ramo del dribbling perso (src/12, `fireConclusion`) e nella corsa a chiudere del giro 665 il difensore riceveva
+sempre `_mateFx` «tackle» (clip slide-tackle); finita quella, `opp_tackle` rimontava da solo la scivolata di ripiego.
+
+**Correzione:** `_gestoPersa2146` sceglie il contrasto in piedi (`contrasto582`) se la frase d'esito non nomina scivolata/tackle/falciata;
+il difensore porta `_g2146` e la scivolata di ripiego di `opp_tackle` non riparte per lui. Rosso `__CPM_NO_G2146`; `__CPM_TX2146`
+forza la frase sul banco.
+
+**Misure:** banco gi30 k0 fail: verde contrasto582 una volta sola (prima: slide-tackle); con la frase «entra in scivolata» slide-tackle;
+rosso slide-tackle. Partita vera seme 5 scena 1 (la frase del test critico): nessun difensore a terra. chiusura-665 verde 5/5 (il suo braccio
+rosso non separa gia' sul commit 9a2b6a25, prima di 2145/2146: duello 2,51 u). Gate PASS 00001505.
+
+**Guardiano:** `npm run duello-piedi-2146` (tre bracci: verde · testo · rosso).

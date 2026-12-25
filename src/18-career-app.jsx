@@ -737,6 +737,20 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   useEffect(()=>{try{window.__CPM_CTX1573={s:player&&player.season,w:player&&player.week,tab,pro:player&&player.proStatus};}catch(_e){}},[tab,player&&player.season,player&&player.week,player&&player.proStatus]);/* [giro 1573] il punto del gioco per «Segnala un problema» (src/07): solo stagione, settimana e scheda */
   const[agentIntro,setAgentIntro]=useState(null);
   const[_chiedi,setChiedi]=useState(null);/* [Voce nuova · squadra del cuore / estero] dialogo «Chiedi al procuratore» — effimero */
+  const[_cuore2278,setCuore2278]=useState(null);/* [giro 2278] passo della domanda dell'agente sulla squadra del cuore — effimero */
+  const _g2279=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2279);let _nodoChiedi2279=null;
+  const _contattaAg2278=(id,tipo,patch)=>{
+    const o=contattoClubAgente({...player,pistaAgente:{tipo:tipo}},id);
+    if(!o){notify("🤵 Oggi il contatto non si può fare.",TH.muted);return false;}
+    setPlayer(p=>({...p,windowOfferUsed:true,...(tipo==="cuore"?{cuoreChiesto:{r:"fatto",s:p.season||1,w:p.week||1,n:1}}:{}),...(patch?patch(p):{}),pistaAgente:null}));
+    setChiedi(null);setTransferOffer(o);
+    notify("📞 "+o.club.n+" ha ascoltato il tuo procuratore: c'è un'offerta.",TH.success);return true;};
+  const _sceltaCuore2278=(sel,cambia)=>{const by={};CLUBS.forEach(c=>{if(!c||c.isU18||!c.lg)return;(by[c.lg]=by[c.lg]||[]).push(c);});
+    return(<select data-cpm="cuore-scelta" aria-label="La tua squadra del cuore" value={sel||""} onChange={e=>cambia(e.target.value)}
+      style={{marginTop:SP.md,width:"100%",minHeight:44,padding:"0 "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.card,color:TH.text,fontSize:FS.body,fontFamily:"inherit"}}>
+      <option value="">Scegli la tua squadra del cuore…</option>
+      {Object.keys(by).map(lg=>(<optgroup key={lg} label={lg}>{by[lg].slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>(<option key={c.id} value={c.id}>{c.n}</option>))}</optgroup>))}
+    </select>);};
   const[_ci377Sel,setCi377Sel]=useState(null);/* [7.377.0 R4] risposta scelta nel confronto — effimera */
   const[_sw379,setSw379]=useState(null);/* [7.379.0 R6] flusso del cambio procuratore: null | "conferma" | "scegli" — effimero *//* [7.377.0 R4] risposta scelta nel confronto — effimera *//* [7.376.0 R3] la scena del primo incontro: {fee, amb} — effimera, non salvata */
   const[screen,setScreen]=useState(_initTab);
@@ -3448,7 +3462,7 @@ const getThisWeekMatchday=()=>{
     const _iv=(!(p.agentCheckin&&p.agentCheckin.due))?agentInitiative(p):null;
     const _ivF=(_iv&&!(p.agentInit&&p.agentInit.open))?{agentInit:{k:_iv.k,why:_iv.why,tab:_iv.tab,open:true,s:p.season||1,w:p.week||1}}:{};
     const _ci=agentCheckinDue(p);
-    const _ciF=(_ci.due&&!(p.agentCheckin&&p.agentCheckin.due))?{agentCheckin:{due:true,s:p.season||1,w:p.week||1}}:{};
+    const _ciF=(_ci.due&&!(p.agentCheckin&&p.agentCheckin.due))?{agentCheckin:{due:true,s:p.season||1,w:p.week||1,...(cuoreAgente2278(p)?{tema:"cuore"}:{})/* [giro 2278] il confronto parla della squadra del cuore */}}:{};
     const _ah=agentHintCheck({...p,bankBalance:Math.round(bb)});
     const _ahF=_ah.due?{agentHint:{...(p.agentHint||{}),due:_ah.due,fee:_ah.fee,n:((p.agentHint&&+p.agentHint.n)||0)+1,s:p.season||1,w:p.week||1,
       spSeen:(p.agentHint&&p.agentHint.spSeen)||(_ah.due==="sponsor")}}:{};
@@ -10770,7 +10784,7 @@ const getThisWeekMatchday=()=>{
                 settimana» sotto la barra a 375x667 (misurato: il tasto da 460-548 a 524-612 px, barra a 556; tocco-213 rosso). Per i lettori
                 di schermo il titolo c'e' gia' (h1 del giro 234): qui e' solo visivo. Rosso __CPM_NO_G235: solo l'ora del salvataggio. */}
               <span style={{display:"flex",alignItems:"baseline",flexWrap:"wrap",columnGap:8,minWidth:0}}>{/* col testo grande a 360 px l'ora va a capo: tagliarla la nascondeva (accessibilita-234) */}
-                <span data-cpm="titolo235" data-a1575-fs="1" aria-hidden="true" style={{...fsTV(FS.bodyLg,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.testo,whiteSpace:"nowrap",lineHeight:1.1}}>{({dashboard:"Home",standings:"Classifica",calendar:"Calendario",coppe:"Coppe",club:"Club",profile:"Profilo",nazionale:"Nazionale",agente:"Agente",ufficio:"Ufficio"})[tab]||"Carriera"}</span>
+                <span data-cpm="titolo235" data-a1575-fs="1" aria-hidden="true" style={{...fsTV(FS.bodyLg,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",color:TINTE.testo,whiteSpace:"nowrap",lineHeight:1.1}}>{((typeof window!=="undefined"&&window.__CPM_NO_G2239)?{dashboard:"Home",standings:"Classifica",calendar:"Calendario",coppe:"Coppe",club:"Club",profile:"Profilo",nazionale:"Nazionale",agente:"Agente",ufficio:"Ufficio"}:{dashboard:"Home",standings:"Stagione",calendar:"Stagione",coppe:"Stagione",club:"Club",agente:"Agente",ufficio:"Ufficio"}/* [giro 2239 · PO-2466, test critico 24/12] la testata porta il nome della voce toccata nella barra in basso («Stagione», «Carriera»); quale sotto-scheda e' aperta lo dicono gia' le linguette appena sotto. Rosso __CPM_NO_G2239 */)[tab]||"Carriera"}</span>
                 <span className="cpm-num" style={{fontSize:FS.caption,color:TINTE.sec,lineHeight:1.3,whiteSpace:"nowrap"}}>{_ora?"salvato\u00a0"+_ora:""}</span>
               </span>
               <VersioneTestata269 col={TINTE.sec}/></>):(<>
@@ -11639,6 +11653,34 @@ const getThisWeekMatchday=()=>{
           d'ingaggio: colonna singola, a tutta pagina, leggibile sul telefono. */}
       {player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent&&!_filaProc984&&(()=>{
         const _nm377=(player.agent&&player.agent.name)||agentNameFor(player);
+        /* [giro 2278 · PO-2505] il confronto sulla squadra del cuore: domanda dell'agente → (scelta) → valutazione di sempre → contatto o pista */
+        const _q2278=player.agentCheckin.tema==="cuore"?cuoreAgente2278(player):null;
+        if(_q2278){
+          const _st=_cuore2278||{passo:"domanda"},_idC=_st.id||(_q2278.club&&_q2278.club.id)||null,_v=_st.passo==="esito"?valutaClubAgente(player,_idC):null;
+          const _fine=(o)=>{setPlayer(p=>({...p,...cuoreRisposta2278(p,{cuore:_idC,...o}),log:[`🤵 Il procuratore ti ha chiesto della squadra del cuore.`,...(p.log||[])].slice(0,60)}));setCuore2278(null);};
+          const _dice=(o)=>(<div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>{o}</div>);
+          const _risp=(k,txt,fn)=>(<Btn data-cpm={"cuore2278-"+k} v="secondary" size="lg" fw style={{textAlign:"left",justifyContent:"flex-start",color:TH.text,fontWeight:FW.semibold,...risposta531()}} onClick={fn}>{txt}</Btn>);
+          let _c=null,_f=null;
+          if(_st.passo==="no"){_c=_dice(<>«Chiaro, non te lo chiederò più. Se un giorno cambi idea, sai dove trovarmi.»<div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>Puoi sempre chiederglielo tu: scheda Agente, «Chiedi al procuratore».</div></>);
+            _f=<Btn data-cpm="cuore2278-chiudi" v="primary" size="lg" fw onClick={()=>_fine({r:"no"})}>Chiudi</Btn>;}
+          else if(_st.passo==="scegli"){_c=<>{_dice("«Dimmi la verità: per quale squadra facevi il tifo da bambino?»")}{_sceltaCuore2278(_st.sel,v=>setCuore2278({..._st,sel:v}))}</>;
+            _f=<><Btn data-cpm="cuore2278-conferma" v="primary" size="lg" fw disabled={!_st.sel} onClick={()=>{if(_st.sel)setCuore2278({passo:"esito",id:_st.sel,scelta:true});}}>È questa</Btn>
+              <Btn v="ghost" size="lg" fw onClick={()=>setCuore2278({passo:"no"})}>Lascia stare</Btn></>;}
+          else if(_v){_c=_dice(<span data-cpm="cuore2278-esito" data-esito={_v.esito}>«{_v.testo}»</span>);
+            _f=<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="cuore2278-contatta" v="primary" size="lg" fw onClick={()=>{const _id=_idC;if(_contattaAg2278(_id,"cuore",p=>cuoreRisposta2278(p,{r:"fatto",cuore:_id})))setCuore2278(null);else _fine({r:"attesa",pista:true});}}>📞 Chiamali adesso</Btn>}
+              {(_v.esito==="si"||_v.esito==="nonora")&&<Btn data-cpm="cuore2278-pista" v={_v.esito==="si"&&_v.ora?"secondary":"primary"} size="lg" fw onClick={()=>_fine({r:"attesa",pista:true})}>{_v.esito==="nonora"?"Tienila d'occhio":_v.ora?"Non subito, tieni aperta la pista":"Va bene, aspettiamo il mercato"}</Btn>}
+              {(_v.esito==="gia"||_v.esito==="no")&&<Btn v="primary" size="lg" fw onClick={()=>_fine({r:"attesa"})}>Chiudi</Btn>}
+              {_st.scelta&&<Btn v="ghost" size="lg" fw onClick={()=>setCuore2278({passo:"scegli",sel:_idC})}>Ho sbagliato squadra</Btn>}</>;}
+          else{_c=_dice(<><div style={{marginBottom:battuta531()}}>«{_q2278.apertura}»</div><div style={{marginBottom:battuta531()}}>«{_q2278.lettura}»</div><div style={{fontWeight:FW.bold}}>«{_q2278.domanda}»</div></>);
+            _f=<>{_risp("si",_q2278.si,()=>setCuore2278(_q2278.tipo==="scegli"?{passo:"scegli"}:{passo:"esito",id:_idC}))}{_risp("no",_q2278.no,()=>setCuore2278({passo:"no"}))}</>;}
+          return(<Modal open dismissable={false} width={440} title="La squadra del cuore" pannelloCpm="cuore2278"
+            footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_f}</div>}>
+            <div data-cpm="cuore2278-dialogo" data-passo={_st.passo} data-tipo={_q2278.tipo}>
+              <div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:testata531(SP.md)}}>
+                <Figurina tipo="procuratore" chiave={_nm377} larg={52} col={TH.primary}/>
+                <div><div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{_nm377}</div>
+                  <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div></div>
+              {_c}</div></Modal>);}
         const _ask377=agentCheckinAsk(player,player.agent);
         const _chiudi377=()=>{
                 setPlayer(p=>({...p,...agentCheckinApply(p,_ci377Sel),agentCheckin:{due:false,s:p.season||1,w:p.week||1},
@@ -15186,6 +15228,115 @@ const getThisWeekMatchday=()=>{
                       </>)}
                     </div>
                   </Modal>);})()}
+                {/* [giro 2279 · PO-2506] MISURATO: «Chiedi al procuratore» era chiuso e a 1.741 px dall'inizio della scheda (due schermate sotto,
+                    dopo contratto e mercato): la domanda dell'eroe c'era dalla 7.999.313 ma non si trovava. Ora sta aperto subito sotto
+                    le parole del procuratore. Rosso __CPM_NO_G2279 = chiuso e in fondo. */}
+                {/* [Voce nuova · richieste PO 14/12 «squadra del cuore» e 11/12 «esperienza all'estero»] CHIEDI AL PROCURATORE: due domande
+                    che parti tu; la valutazione e il contatto sono le funzioni pure di src/06 (valutaClubAgente / proposteEsteroAg /
+                    contattoClubAgente). Rosso __CPM_NO_GCUORE = riquadro assente. */}
+                {(_nodoChiedi2279=!(typeof window!=='undefined'&&window.__CPM_NO_GCUORE)&&(player.proStatus||"u18")==="pro"&&(()=>{
+                  var _nmC=(player.agent&&player.agent.name)||((typeof agentNameFor==="function")?agentNameFor(player):"Il tuo procuratore");
+                  var _cuore=player.cuoreClub?CLUBS.find(function(c){return c.id===player.cuoreClub;}):null;
+                  var _pista=player.pistaAgente||null;
+                  var _pistaC=_pista&&_pista.id?CLUBS.find(function(c){return c.id===_pista.id;}):null;
+                  var _vP=_pistaC?valutaClubAgente(player,_pistaC.id):null;
+                  var _contatta=_contattaAg2278;/* [giro 2278] lo stesso contatto serve anche alla domanda dell'agente */
+                  var _segnaPista=function(id,tipo,lg){setPlayer(function(p){var mem=(p.agent&&typeof agentRemember==="function")?agentRemember(p.agent.memory,{k:"decisione",v:"esplora",s:p.season||1,w:p.week||1}):null;
+                    return{...p,pistaAgente:{tipo:tipo,id:id,lg:lg||null,s:p.season||1,w:p.week||1},...(mem?{agent:{...p.agent,memory:mem}}:{})};});};
+                  var _riga=function(o){return(<div style={{background:TH.surface2,borderRadius:RAD.md,padding:SP.md+"px "+SP.lg+"px",fontSize:FS.body,color:TH.text,lineHeight:1.6}}>{o}</div>);};
+                  var _testa=(<div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:SP.md}}>
+                    <Figurina tipo="procuratore" chiave={_nmC} larg={52} col={TH.primary}/>
+                    <div><div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{_nmC}</div>
+                      <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore</div></div></div>);
+                  var _x=_chiedi;var _corpo=null,_piede=null;
+                  if(_x&&_x.tipo==="cuore"&&(_x.passo==="scegli"||!_cuore)){
+                    _corpo=(<>{_riga("«Dimmi la verità: per quale squadra facevi il tifo da bambino?»")}
+                      {_sceltaCuore2278(_x.sel,function(v){setChiedi({..._x,sel:v});})}</>);
+                    _piede=(<><Btn data-cpm="cuore-conferma" v="primary" size="lg" fw disabled={!_x.sel} onClick={function(){if(!_x.sel)return;setPlayer(function(p){return{...p,cuoreClub:_x.sel};});setChiedi({tipo:"cuore",passo:"esito",id:_x.sel});}}>È questa</Btn>
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Lascia stare</Btn></>);
+                  }else if(_x&&_x.tipo==="europa"&&_x.passo==="esito"){
+                    /* [giro 1007 · PO-1165] esito di un club proposto per le coppe: la stessa valutazione e lo stesso contatto */
+                    var _idE=_x.id;var _vE=valutaClubAgente(player,_idE);
+                    _corpo=(<>{_riga(<span data-cpm="agente-esito" data-esito={_vE.esito}>«{_vE.testo}»</span>)}</>);
+                    _piede=(<>{_vE.esito==="si"&&_vE.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_idE,"europa");}}>📞 Chiamali adesso</Btn>}
+                      {_vE.esito==="si"&&!_vE.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_vE.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
+                      {_vE.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_vE.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>Vediamo gli altri</Btn>
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
+                  }else if(_x&&_x.tipo==="europa"){
+                    var _prE=proposteEuropaAg(player,3);var _okE=_prE.filter(function(r){return r.esito==="si";}).length;
+                    var _gia=!!(player.euro&&player.euro.competition);
+                    var _CN=t1665(EURO_NOME1665,EURO_VECCHIO1665);
+                    _corpo=(<>{_gia&&_riga("«Col "+((player.club&&player.club.n)||"tuo club")+" le coppe quest'anno le giochi già. Ma se vuoi un club che ci va ogni anno, ecco chi ho sentito.»")}
+                      {_gia&&<div style={{height:SP.sm}}/>}
+                      {_riga(_okE?"«Questi club stanno in zona Europa e sono alla tua portata. Su chi puntiamo?»":"«I club da coppa oggi sono fuori portata. Questi sono i più vicini: posso tenerli d'occhio.»")}
+                      <div style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>
+                        {_prE.map(function(r){return(<button key={r.club.id} data-cpm="europa-club" data-esito={r.esito} onClick={function(){setChiedi({tipo:"europa",passo:"esito",id:r.club.id});}}
+                          className="cpm-press" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+                          <span style={{flex:1,minWidth:0,fontSize:FS.body,fontWeight:FW.bold}}>{r.club.nat} {r.club.n}<span style={{display:"block",fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted}}>{r.club.lg} · {r.vera?r.pos+"° in classifica":"di solito da "+r.pos+"° posto"} · {_CN[r.coppa]||"coppe"}</span></span>
+                          <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:r.esito==="si"?TH.txGreen:TH.txAmber,flexShrink:0}}>{r.esito==="si"?"Fattibile":"Non ora"}</span></button>);})}
+                      </div></>);
+                    _piede=(<Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Ci penso ancora</Btn>);
+                  }else if(_x&&(_x.tipo==="cuore"||(_x.passo==="esito"&&_x.tipo!=="europa"))){/* [giro 1007] l'esito «europa» ha il suo ramo */
+                    var _id=_x.id||(_cuore&&_cuore.id);var _v=valutaClubAgente(player,_id);
+                    _corpo=(<>{_x.tipo==="cuore"&&_riga("«La tua squadra del cuore, il "+((_v.club&&_v.club.n)||"club")+". Ci ho pensato.»")}
+                      <div style={{height:SP.sm}}/>{_riga(<span data-cpm="agente-esito" data-esito={_v.esito}>«{_v.testo}»</span>)}</>);
+                    _piede=(<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_id,_x.tipo);}}>📞 Chiamali adesso</Btn>}
+                      {_v.esito==="si"&&!_v.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_v.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
+                      {_v.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_v.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
+                      {_x.tipo==="cuore"&&_v.esito!=="gia"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_id});}}>Ho sbagliato squadra</Btn>}
+                      {_x.tipo==="estero"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:_x.lg});}}>Vediamo gli altri</Btn>}
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
+                  }else if(_x&&_x.tipo==="estero"&&_x.passo==="proposte"){
+                    var _pr=proposteEsteroAg(player,_x.lg,3);var _okN=_pr.filter(function(r){return r.esito==="si";}).length;
+                    _corpo=(<>{_riga(_okN?"«In "+_x.lg+" ho sentito questi club. Su chi puntiamo?»":"«In "+_x.lg+" oggi nessuno è alla tua portata. Questi sono i più vicini: posso tenerli d'occhio.»")}
+                      <div style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>
+                        {_pr.map(function(r){return(<button key={r.club.id} data-cpm="estero-club" data-esito={r.esito} onClick={function(){setChiedi({tipo:"estero",passo:"esito",id:r.club.id,lg:_x.lg});}}
+                          className="cpm-press" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+                          <span style={{flex:1,minWidth:0,fontSize:FS.body,fontWeight:FW.bold}}>{r.club.nat} {r.club.n}<span style={{display:"block",fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted}}>{r.club.lg} · prestigio {r.club.p}</span></span>
+                          <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:r.esito==="si"?TH.txGreen:TH.txAmber,flexShrink:0}}>{r.esito==="si"?"Fattibile":"Non ora"}</span></button>);})}
+                      </div></>);
+                    _piede=(<><Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>Un altro campionato</Btn>
+                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
+                  }else if(_x&&_x.tipo==="estero"){
+                    var _lg=legheEsteroAg(player);
+                    _corpo=(<>{_riga("«Un'esperienza all'estero ti fa crescere, dentro e fuori dal campo. Dove ti piacerebbe andare?»")}
+                      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:SP.sm,marginTop:SP.md}}>
+                        {_lg.map(function(l){return(<button key={l.lg} data-cpm="estero-lega" onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:l.lg});}} className="cpm-press"
+                          style={{minHeight:44,display:"flex",alignItems:"center",gap:SP.sm,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,lineHeight:1.2}}>
+                          <span aria-hidden="true" style={{fontSize:FS.bodyLg,flexShrink:0}}>{l.nat}</span><span style={{minWidth:0}}>{l.lg}</span></button>);})}
+                      </div></>);
+                    _piede=(<Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Ci penso ancora</Btn>);
+                  }
+                  return(<>
+                    <Fisarmonica id="agente-chiedi" titolo="Chiedi al procuratore" quante={null} aperta={!!_pista||_g2279()}><Card data-cpm="agente-chiedi" style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
+                      {_pistaC&&<div data-cpm="agente-pista-attiva" style={{padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.cardBorder,marginBottom:8}}>
+                        <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>{_pista.tipo==="cuore"?"❤️":_pista.tipo==="europa"?"🏆":"✈️"} Pista aperta: {_pistaC.n}</div>
+                        <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{_vP.esito==="si"?(_vP.ora?"Il mercato è aperto: puoi avviare il contatto.":"Il contatto si fa "+prossimaFinestraAg(player)+"."):_vP.testo}</div>
+                        <div style={{display:"flex",gap:6,marginTop:6}}>
+                          {_vP.esito==="si"&&_vP.ora&&<Btn data-cpm="agente-pista-contatta" v="primary" style={{flex:1}} onClick={function(){_contatta(_pistaC.id,_pista.tipo);}}>📞 Avvia il contatto</Btn>}
+                          <Btn v="ghost" style={{flex:_vP.esito==="si"&&_vP.ora?0:1}} onClick={function(){setPlayer(function(p){return{...p,pistaAgente:null,...(_pista.tipo==="cuore"?{cuoreChiesto:{r:"no",s:p.season||1,w:p.week||1,n:1}}:{})/* [giro 2278] un no vale anche per l'agente */};});}}>Lascia perdere</Btn>
+                        </div></div>}
+                      {(function(){/* [giro 1007 · PO-1165] «Torno a casa» dai 30 anni, e la riga di nostalgia quando giochi gia' nel club del cuore */
+                        if(typeof window!=='undefined'&&window.__CPM_NO_G1007)return null;
+                        if(_cuore&&player.club&&player.club.id===_cuore.id)return(<div data-cpm="agente-cuore-qui" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginBottom:8}}>❤️ Indossi la maglia della tua squadra del cuore. «Goditela: è una cosa che capita a pochi.»</div>);
+                        var _rt=ritornoAg(player);if(!_rt||(_pistaC&&_rt.club&&_pistaC.id===_rt.club.id))return null;
+                        return(<div data-cpm="agente-ritorno" data-tipo={_rt.tipo} style={{padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.cardBorder,marginBottom:8}}>
+                          <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>🏠 Tornare a casa</div>
+                          <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>«{_rt.testo}»</div>
+                          <Btn data-cpm="agente-ritorno-apri" v="secondary" fw style={{marginTop:6}} onClick={function(){setChiedi(_rt.club?{tipo:"cuore",passo:"esito",id:_rt.club.id}:{tipo:"cuore",passo:"scegli"});}}>{_rt.club?"Parliamone":"Te lo dico"}</Btn>
+                        </div>);})()}
+                      <div style={{display:"flex",flexDirection:"column",gap:6}}>
+                        <Btn data-cpm="agente-chiedi-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi(_cuore?{tipo:"cuore",passo:"esito",id:_cuore.id}:{tipo:"cuore",passo:"scegli"});}}>❤️ Si può andare nella mia squadra del cuore?</Btn>
+                        <Btn data-cpm="agente-chiedi-estero" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>✈️ Voglio fare un'esperienza all'estero</Btn>
+                        {!(typeof window!=='undefined'&&window.__CPM_NO_G1007)&&<Btn data-cpm="agente-chiedi-europa" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>🏆 Voglio giocare le coppe europee</Btn>}
+                      </div>
+                    </Card></Fisarmonica>
+                    {_x&&_corpo&&<Modal open dismissable={false} width={440} title={_x.tipo==="cuore"?"La squadra del cuore":_x.tipo==="europa"?"Le coppe europee":"Un'esperienza all'estero"} pannelloCpm="agente-chiedi-modale"
+                      footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_piede}</div>}>
+                      <div data-cpm="agente-chiedi-dialogo">{_testa}{_corpo}</div></Modal>}
+                  </>);
+                })(),_g2279()?_nodoChiedi2279:null)}
                 <Fisarmonica id="staff-procuratore" titolo="Il tuo procuratore" aperta={true}>{/* [7.993.0 PO fisarmoniche ovunque] */}<Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                   {/* [giro 1387 · PO-1614] a 360 px col testo grande la colonna del procuratore restava stretta accanto al riquadro
                      «Mercato»: tre righe a capo e «Licenzia il procuratore» spezzato in due. Ora il riquadro scende sotto quando non c'e' posto
@@ -15331,123 +15482,7 @@ const getThisWeekMatchday=()=>{
                     </div>
                   )}
                 </Card></Fisarmonica>
-                {/* [Voce nuova · richieste PO 14/12 «squadra del cuore» e 11/12 «esperienza all'estero»] CHIEDI AL PROCURATORE: due domande
-                    che parti tu; la valutazione e il contatto sono le funzioni pure di src/06 (valutaClubAgente / proposteEsteroAg /
-                    contattoClubAgente). Rosso __CPM_NO_GCUORE = riquadro assente. */}
-                {!(typeof window!=='undefined'&&window.__CPM_NO_GCUORE)&&(player.proStatus||"u18")==="pro"&&(()=>{
-                  var _nmC=(player.agent&&player.agent.name)||((typeof agentNameFor==="function")?agentNameFor(player):"Il tuo procuratore");
-                  var _cuore=player.cuoreClub?CLUBS.find(function(c){return c.id===player.cuoreClub;}):null;
-                  var _pista=player.pistaAgente||null;
-                  var _pistaC=_pista&&_pista.id?CLUBS.find(function(c){return c.id===_pista.id;}):null;
-                  var _vP=_pistaC?valutaClubAgente(player,_pistaC.id):null;
-                  var _contatta=function(id,tipo){
-                    var o=contattoClubAgente({...player,pistaAgente:{tipo:tipo}},id);
-                    if(!o){notify("🤵 Oggi il contatto non si può fare.",TH.muted);return;}
-                    setPlayer(function(p){return{...p,windowOfferUsed:true,pistaAgente:null};});
-                    setChiedi(null);setTransferOffer(o);
-                    notify("📞 "+o.club.n+" ha ascoltato il tuo procuratore: c'è un'offerta.",TH.success);
-                  };
-                  var _segnaPista=function(id,tipo,lg){setPlayer(function(p){var mem=(p.agent&&typeof agentRemember==="function")?agentRemember(p.agent.memory,{k:"decisione",v:"esplora",s:p.season||1,w:p.week||1}):null;
-                    return{...p,pistaAgente:{tipo:tipo,id:id,lg:lg||null,s:p.season||1,w:p.week||1},...(mem?{agent:{...p.agent,memory:mem}}:{})};});};
-                  var _gruppi=(function(){var by={};CLUBS.forEach(function(c){if(!c||c.isU18||!c.lg)return;(by[c.lg]=by[c.lg]||[]).push(c);});return Object.keys(by).map(function(lg){return{lg:lg,cl:by[lg].slice().sort(function(a,b){return a.n.localeCompare(b.n);})};});})();
-                  var _riga=function(o){return(<div style={{background:TH.surface2,borderRadius:RAD.md,padding:SP.md+"px "+SP.lg+"px",fontSize:FS.body,color:TH.text,lineHeight:1.6}}>{o}</div>);};
-                  var _testa=(<div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:SP.md}}>
-                    <Figurina tipo="procuratore" chiave={_nmC} larg={52} col={TH.primary}/>
-                    <div><div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{_nmC}</div>
-                      <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore</div></div></div>);
-                  var _x=_chiedi;var _corpo=null,_piede=null;
-                  if(_x&&_x.tipo==="cuore"&&(_x.passo==="scegli"||!_cuore)){
-                    _corpo=(<>{_riga("«Dimmi la verità: per quale squadra facevi il tifo da bambino?»")}
-                      <select data-cpm="cuore-scelta" value={_x.sel||""} onChange={function(e){setChiedi({..._x,sel:e.target.value});}}
-                        style={{marginTop:SP.md,width:"100%",minHeight:44,padding:"0 "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.card,color:TH.text,fontSize:FS.body,fontFamily:"inherit"}}>
-                        <option value="">Scegli la tua squadra del cuore…</option>
-                        {_gruppi.map(function(g){return(<optgroup key={g.lg} label={g.lg}>{g.cl.map(function(c){return(<option key={c.id} value={c.id}>{c.n}</option>);})}</optgroup>);})}
-                      </select></>);
-                    _piede=(<><Btn data-cpm="cuore-conferma" v="primary" size="lg" fw disabled={!_x.sel} onClick={function(){if(!_x.sel)return;setPlayer(function(p){return{...p,cuoreClub:_x.sel};});setChiedi({tipo:"cuore",passo:"esito",id:_x.sel});}}>È questa</Btn>
-                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Lascia stare</Btn></>);
-                  }else if(_x&&_x.tipo==="europa"&&_x.passo==="esito"){
-                    /* [giro 1007 · PO-1165] esito di un club proposto per le coppe: la stessa valutazione e lo stesso contatto */
-                    var _idE=_x.id;var _vE=valutaClubAgente(player,_idE);
-                    _corpo=(<>{_riga(<span data-cpm="agente-esito" data-esito={_vE.esito}>«{_vE.testo}»</span>)}</>);
-                    _piede=(<>{_vE.esito==="si"&&_vE.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_idE,"europa");}}>📞 Chiamali adesso</Btn>}
-                      {_vE.esito==="si"&&!_vE.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_vE.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
-                      {_vE.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_idE,"europa",_vE.club&&_vE.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_vE.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
-                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>Vediamo gli altri</Btn>
-                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
-                  }else if(_x&&_x.tipo==="europa"){
-                    var _prE=proposteEuropaAg(player,3);var _okE=_prE.filter(function(r){return r.esito==="si";}).length;
-                    var _gia=!!(player.euro&&player.euro.competition);
-                    var _CN=t1665(EURO_NOME1665,EURO_VECCHIO1665);
-                    _corpo=(<>{_gia&&_riga("«Col "+((player.club&&player.club.n)||"tuo club")+" le coppe quest'anno le giochi già. Ma se vuoi un club che ci va ogni anno, ecco chi ho sentito.»")}
-                      {_gia&&<div style={{height:SP.sm}}/>}
-                      {_riga(_okE?"«Questi club stanno in zona Europa e sono alla tua portata. Su chi puntiamo?»":"«I club da coppa oggi sono fuori portata. Questi sono i più vicini: posso tenerli d'occhio.»")}
-                      <div style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>
-                        {_prE.map(function(r){return(<button key={r.club.id} data-cpm="europa-club" data-esito={r.esito} onClick={function(){setChiedi({tipo:"europa",passo:"esito",id:r.club.id});}}
-                          className="cpm-press" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
-                          <span style={{flex:1,minWidth:0,fontSize:FS.body,fontWeight:FW.bold}}>{r.club.nat} {r.club.n}<span style={{display:"block",fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted}}>{r.club.lg} · {r.vera?r.pos+"° in classifica":"di solito da "+r.pos+"° posto"} · {_CN[r.coppa]||"coppe"}</span></span>
-                          <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:r.esito==="si"?TH.txGreen:TH.txAmber,flexShrink:0}}>{r.esito==="si"?"Fattibile":"Non ora"}</span></button>);})}
-                      </div></>);
-                    _piede=(<Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Ci penso ancora</Btn>);
-                  }else if(_x&&(_x.tipo==="cuore"||(_x.passo==="esito"&&_x.tipo!=="europa"))){/* [giro 1007] l'esito «europa» ha il suo ramo */
-                    var _id=_x.id||(_cuore&&_cuore.id);var _v=valutaClubAgente(player,_id);
-                    _corpo=(<>{_x.tipo==="cuore"&&_riga("«La tua squadra del cuore, il "+((_v.club&&_v.club.n)||"club")+". Ci ho pensato.»")}
-                      <div style={{height:SP.sm}}/>{_riga(<span data-cpm="agente-esito" data-esito={_v.esito}>«{_v.testo}»</span>)}</>);
-                    _piede=(<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_id,_x.tipo);}}>📞 Chiamali adesso</Btn>}
-                      {_v.esito==="si"&&!_v.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_v.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
-                      {_v.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_v.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
-                      {_x.tipo==="cuore"&&_v.esito!=="gia"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_id});}}>Ho sbagliato squadra</Btn>}
-                      {_x.tipo==="estero"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:_x.lg});}}>Vediamo gli altri</Btn>}
-                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
-                  }else if(_x&&_x.tipo==="estero"&&_x.passo==="proposte"){
-                    var _pr=proposteEsteroAg(player,_x.lg,3);var _okN=_pr.filter(function(r){return r.esito==="si";}).length;
-                    _corpo=(<>{_riga(_okN?"«In "+_x.lg+" ho sentito questi club. Su chi puntiamo?»":"«In "+_x.lg+" oggi nessuno è alla tua portata. Questi sono i più vicini: posso tenerli d'occhio.»")}
-                      <div style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>
-                        {_pr.map(function(r){return(<button key={r.club.id} data-cpm="estero-club" data-esito={r.esito} onClick={function(){setChiedi({tipo:"estero",passo:"esito",id:r.club.id,lg:_x.lg});}}
-                          className="cpm-press" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
-                          <span style={{flex:1,minWidth:0,fontSize:FS.body,fontWeight:FW.bold}}>{r.club.nat} {r.club.n}<span style={{display:"block",fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted}}>{r.club.lg} · prestigio {r.club.p}</span></span>
-                          <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:r.esito==="si"?TH.txGreen:TH.txAmber,flexShrink:0}}>{r.esito==="si"?"Fattibile":"Non ora"}</span></button>);})}
-                      </div></>);
-                    _piede=(<><Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>Un altro campionato</Btn>
-                      <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
-                  }else if(_x&&_x.tipo==="estero"){
-                    var _lg=legheEsteroAg(player);
-                    _corpo=(<>{_riga("«Un'esperienza all'estero ti fa crescere, dentro e fuori dal campo. Dove ti piacerebbe andare?»")}
-                      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:SP.sm,marginTop:SP.md}}>
-                        {_lg.map(function(l){return(<button key={l.lg} data-cpm="estero-lega" onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:l.lg});}} className="cpm-press"
-                          style={{minHeight:44,display:"flex",alignItems:"center",gap:SP.sm,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,lineHeight:1.2}}>
-                          <span aria-hidden="true" style={{fontSize:FS.bodyLg,flexShrink:0}}>{l.nat}</span><span style={{minWidth:0}}>{l.lg}</span></button>);})}
-                      </div></>);
-                    _piede=(<Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Ci penso ancora</Btn>);
-                  }
-                  return(<>
-                    <Fisarmonica id="agente-chiedi" titolo="Chiedi al procuratore" quante={null} aperta={!!_pista}><Card data-cpm="agente-chiedi" style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
-                      {_pistaC&&<div data-cpm="agente-pista-attiva" style={{padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.cardBorder,marginBottom:8}}>
-                        <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>{_pista.tipo==="cuore"?"❤️":_pista.tipo==="europa"?"🏆":"✈️"} Pista aperta: {_pistaC.n}</div>
-                        <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{_vP.esito==="si"?(_vP.ora?"Il mercato è aperto: puoi avviare il contatto.":"Il contatto si fa "+prossimaFinestraAg(player)+"."):_vP.testo}</div>
-                        <div style={{display:"flex",gap:6,marginTop:6}}>
-                          {_vP.esito==="si"&&_vP.ora&&<Btn data-cpm="agente-pista-contatta" v="primary" style={{flex:1}} onClick={function(){_contatta(_pistaC.id,_pista.tipo);}}>📞 Avvia il contatto</Btn>}
-                          <Btn v="ghost" style={{flex:_vP.esito==="si"&&_vP.ora?0:1}} onClick={function(){setPlayer(function(p){return{...p,pistaAgente:null};});}}>Lascia perdere</Btn>
-                        </div></div>}
-                      {(function(){/* [giro 1007 · PO-1165] «Torno a casa» dai 30 anni, e la riga di nostalgia quando giochi gia' nel club del cuore */
-                        if(typeof window!=='undefined'&&window.__CPM_NO_G1007)return null;
-                        if(_cuore&&player.club&&player.club.id===_cuore.id)return(<div data-cpm="agente-cuore-qui" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginBottom:8}}>❤️ Indossi la maglia della tua squadra del cuore. «Goditela: è una cosa che capita a pochi.»</div>);
-                        var _rt=ritornoAg(player);if(!_rt||(_pistaC&&_rt.club&&_pistaC.id===_rt.club.id))return null;
-                        return(<div data-cpm="agente-ritorno" data-tipo={_rt.tipo} style={{padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.cardBorder,marginBottom:8}}>
-                          <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>🏠 Tornare a casa</div>
-                          <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>«{_rt.testo}»</div>
-                          <Btn data-cpm="agente-ritorno-apri" v="secondary" fw style={{marginTop:6}} onClick={function(){setChiedi(_rt.club?{tipo:"cuore",passo:"esito",id:_rt.club.id}:{tipo:"cuore",passo:"scegli"});}}>{_rt.club?"Parliamone":"Te lo dico"}</Btn>
-                        </div>);})()}
-                      <div style={{display:"flex",flexDirection:"column",gap:6}}>
-                        <Btn data-cpm="agente-chiedi-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi(_cuore?{tipo:"cuore",passo:"esito",id:_cuore.id}:{tipo:"cuore",passo:"scegli"});}}>❤️ Si può andare nella mia squadra del cuore?</Btn>
-                        <Btn data-cpm="agente-chiedi-estero" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>✈️ Voglio fare un'esperienza all'estero</Btn>
-                        {!(typeof window!=='undefined'&&window.__CPM_NO_G1007)&&<Btn data-cpm="agente-chiedi-europa" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>🏆 Voglio giocare le coppe europee</Btn>}
-                      </div>
-                    </Card></Fisarmonica>
-                    {_x&&_corpo&&<Modal open dismissable={false} width={440} title={_x.tipo==="cuore"?"La squadra del cuore":_x.tipo==="europa"?"Le coppe europee":"Un'esperienza all'estero"} pannelloCpm="agente-chiedi-modale"
-                      footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_piede}</div>}>
-                      <div data-cpm="agente-chiedi-dialogo">{_testa}{_corpo}</div></Modal>}
-                  </>);
-                })()}
+                {_g2279()?null:_nodoChiedi2279}
                 {/* Sprint 125 — Richiedi Cessione */}
                 {(()=>{
                   if(_g200x()&&player.contractExpired)return null;/* [giro 200 · PO-448 p.4] da svincolato non c'e' un club a cui chiedere la cessione */

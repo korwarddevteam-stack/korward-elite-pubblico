@@ -1,5 +1,7 @@
 # Giro 2258 (PO-2485): meno triangoli allo stadio, stessa immagine
 
+> **Corretto dal giro 2259:** i triangoli qui sotto sono coi corpi 3D vecchi. Coi corpi del 24/12: da 56.259 a 48.711. La causa dell'aumento sono i corpi.
+
 **Richiesta:** `budget-1631` rosso su main 7.999.700 di giorno su gi50 (56.258 triangoli contro 54.503). Alleggerire folla, bordo campo o pallone senza alzare il tetto.
 
 **Da dove viene l'aumento.** Fuori dai corpi: folla ~10.400, fotografi e steward (`bordo1679`, giro 1679) 5.132, pallone 2.160 (giro 1743: da 32x24 a 40x28 facce, +688).

@@ -2732,7 +2732,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     // struttura posteriore in cemento (chiude la sagoma dello stadio dietro l'anello alto)
     const _bank46=!!opts.bank&&!!_grassM46;/* [giro 46] borgo: terrapieno d'erba al posto della gradinata in cemento */
     const back=new THREE.Mesh(new THREE.BoxGeometry(standW,standH,standD*0.26),_bank46?_grassM46:cM);
-    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;g.add(back);
+    back.position.set(0,standH/2,standD*0.36);back.receiveShadow=true;back.name='retro2260';g.add(back);
+    /* [giro 2260 · PO-2487 — rosso __CPM_NO_G2260] IL MURO DIETRO NON BUCA PIU' LA GRADINATA. Lo spigolo alto davanti di questo blocco stava sopra il piano dei
+       posti e usciva fra le file come una striscia bianca a denti di sega, lunga quanto la tribuna. Lo spigolo arretra fin dove il piano dei posti e' gia' piu' alto del
+       blocco: stessa sagoma da dietro e di lato, nessun triangolo in piu'. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G2260)){const [a0,b0,a1,b1]=_nt===1?[-standD/2+0.6,3.0,standD*0.40,standH+0.6]:[-standD*0.02,standH*0.68,standD*0.32,standH+1.4];
+      const zf=Math.min(standD*0.47,a0+(a1-a0)*(standH+0.15-b0)/(b1-b0)+0.35)-standD*0.36,P=back.geometry.attributes.position;
+      if(zf>-standD*0.13){for(let i=0;i<P.count;i++)if(P.getY(i)>0&&P.getZ(i)<0)P.setZ(i,zf);back.geometry.computeVertexNormals();}}
     if(_bank46){/* il fianco esterno del terrapieno scende verso la campagna */
       const _bz=standD*0.49,_run=standH*1.7,_L=Math.hypot(_run,standH+0.8);
       const sl=new THREE.Mesh(new THREE.PlaneGeometry(standW,_L),_grassM46);sl.position.set(0,(standH+0.8)/2,_bz+_run/2);
@@ -3486,7 +3492,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      colore del club); nell'arena e nel catino i pannelli restano quelli del club (LED dove l'impianto e' moderno). */
   const _BORGO46=[new THREE.Color(0xd8ccb0),_hC,new THREE.Color(0x2f5a36),new THREE.Color(0x9a4a2a)];
   const _str1086=[];const _scuro74=new THREE.Color(0x15181f);/* [giro 1674] in partita questa fila sta DIETRO quella dei marchi: negli angoli ne spuntavano pezzi granata e rosa senza scritta. Ora e' il retro scuro */
+  /* [giro 2261 / PO-2488] LA FILA VECCHIA IN PARTITA NON SI COSTRUISCE. Dal giro 1674 era il «retro scuro» dei cartelloni dei marchi, ma dietro
+     le porte sta 3 u piu' indietro: dall'alto erano lastre nere staccate, coi buchi in mezzo, e sui lati lunghi ne sporgeva un pezzo oltre l'ultimo
+     cartellone. Il retro vero lo fa src/12 (`_retro2261`), attaccato ai cartelloni. Resta dove i marchi non ci sono (serata, cerimonie).
+     Rosso __CPM_NO_G2261. */
+  const _via2261=_g1674()&&stadCfg.tod1673&&!stadCfg.sponsor&&!(typeof window!=='undefined'&&window.__CPM_NO_G2261);
   const addAd=(ax,az,aw,ah,rotY,idx)=>{
+    if(_via2261)return;
     const col=(_g1674()&&stadCfg.tod1673&&!stadCfg.sponsor)?_scuro74:K46==="borgo"?_BORGO46[idx%4]:idx%3===0?_hC:idx%3===1?hLight:hDark;
     const m=new THREE.Mesh(new THREE.BoxGeometry(aw,ah,0.22),stadCfg&&stadCfg.sponsor?_spMat(col,(idx>>1)%2?"k":"s"):(_led?new THREE.MeshBasicMaterial({color:col}):new THREE.MeshLambertMaterial({color:col})));
     m.position.set(ax,ah/2,az);m.rotation.y=rotY;m.userData.ost245='cartellone-stadio';/* [giro 245] etichetta inerte per il testimone tunnel-245 */scene.add(m);
@@ -3809,10 +3821,10 @@ function sviluppoColore178(renderer,scene,opts){try{
   let luce=(opts&&opts.luce)||1;
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_G178_LUCE&&opts&&window.__CPM_G178_LUCE[opts.nome])luce=+window.__CPM_G178_LUCE[opts.nome];}catch(_e){}/* solo banco di prova: taratura del guadagno */
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=SVIL178.expo;
-  const pB=scene.onBeforeRender,pA=scene.onAfterRender,L=[];
+  const pB=scene.onBeforeRender,pA=scene.onAfterRender,L=[],C2298={v:-1,l:null,s:null,giri:0,rifatti:0,diversi:0};
   scene.onBeforeRender=function(r,s,c,t){try{L.length=0;
       if(s.fog&&s.fog.color&&!s.fog._f178){s.fog.color.convertSRGBToLinear();s.fog._f178=1;}
-      s.traverse(o=>{if(o.isLight){if(luce!==1){L.push(o,o.intensity);o.intensity*=luce;}return;}const m=o.material;if(!m)return;
+      const visita=o=>{if(o.isLight){if(luce!==1){L.push(o,o.intensity);o.intensity*=luce;}return;}const m=o.material;if(!m)return;
         if(m.vertexColors&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.color&&!(o.geometry.userData&&o.geometry.userData._v178)){/* colori per vertice (coriandoli): anch'essi sRGB, una volta */
           const A=o.geometry.attributes.color,a=A.array,f=v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);
           /* [giro 516 · PO-737 «i presentatori sono spariti»] dal giro 403 (WebP, glTF-Transform) i GLB degli attori Rocketbox hanno i
@@ -3822,7 +3834,21 @@ function sviluppoColore178(renderer,scene,opts){try{
           if(A.isInterleavedBufferAttribute&&!(typeof window!=='undefined'&&window.__CPM_NO_G516)){if(a instanceof Float32Array){const G=['getX','getY','getZ','getW'],S=['setX','setY','setZ','setW'],k4=Math.min(4,A.itemSize);for(let i=0;i<A.count;i++)for(let k=0;k<k4;k++)A[S[k]](i,f(A[G[k]](i)));A.data.needsUpdate=true;}
             try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const w=(window.__CPM_G516=window.__CPM_G516||{interfogliati:0});w.interfogliati++;}}catch(_e){}}
           else if(a&&!(a instanceof Uint8Array)){for(let i=0;i<a.length;i++)a[i]=f(a[i]);A.needsUpdate=true;}(o.geometry.userData||(o.geometry.userData={}))._v178=1;}
-        if(Array.isArray(m)){for(let i=0;i<m.length;i++)_linMat178(m[i]);}else _linMat178(m);});}catch(_e){}
+        if(Array.isArray(m)){for(let i=0;i<m.length;i++)_linMat178(m[i]);}else _linMat178(m);};
+      /* [giro 2298 · PO-2525, Antonio 25/12 01:44 «la fluidita' dei movimenti»] LA VISITA DEI COLORI NON RIPERCORRE PIU' TUTTA LA SCENA.
+         Questa funzione girava s.traverse a ogni fotogramma su tutti i nodi (2.005 nella parata, quasi tutti ossa senza materiale):
+         misurato a CPU x4 9 ms a fotogramma su 55 di JavaScript, il pezzo piu' caro dopo il disegno. Ora si tiene l'elenco dei soli
+         oggetti con materiale o luce, nell'ordine della visita, e lo si rifa' quando la scena cambia forma (la versione _VER1338 di
+         src/12 conta add/remove/clear di three: il gioco non tocca mai `children` a mano, giri 1338 e 2195). Colori, trame e luci si
+         leggono dal vivo dagli oggetti dell'elenco: stessa conversione, stesso guadagno. Testimone window.__CPM_V2298[nome] {giri,
+         rifatti, diversi: elenchi diversi da una visita completa, contati solo con __CPM_VERIFICA2298}. Rosso __CPM_NO_G2298 (= visita
+         completa a ogni fotogramma). Guardiano npm run colori-2298. */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2298)&&typeof _VER1338!=='undefined'){
+        if(!C2298.l||C2298.v!==_VER1338||C2298.s!==s){const l=[];s.traverse(o=>{if(o.isLight||o.material)l.push(o);});C2298.l=l;C2298.v=_VER1338;C2298.s=s;C2298.rifatti++;}
+        const l=C2298.l;for(let i=0;i<l.length;i++)visita(l[i]);C2298.giri++;
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=(window.__CPM_V2298=window.__CPM_V2298||{});W[(opts&&opts.nome)||'?']=C2298;
+          if(window.__CPM_VERIFICA2298){const q=[];s.traverse(o=>{if(o.isLight||o.material)q.push(o);});if(q.length!==l.length||q.some((o,i)=>o!==l[i]))C2298.diversi++;}}}
+      else s.traverse(visita);}catch(_e){}
     if(pB)pB.call(this,r,s,c,t);};
   scene.onAfterRender=function(r,s,c){for(let i=0;i<L.length;i+=2)L[i].intensity=L[i+1];L.length=0;if(pA)pA.call(this,r,s,c);};
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const w=(window.__CPM_G178=window.__CPM_G178||{});(w.scene=w.scene||[]).push({nome:(opts&&opts.nome)||'?',luce,expo:SVIL178.expo});}}catch(_e){}
@@ -5608,8 +5634,11 @@ if(typeof window!=='undefined'){window.__CPM_TIMELINE=function(){try{return MATC
    PROVA DEL ROSSO: `__CPM_NOEV` spegne la registrazione → il guardiano deve diventare CIECO, che e' il
    modo in cui una sonda di misura dimostra di leggere davvero cio' che dice di leggere. */
 const MATCH_EV=[]; const MATCH_EV_MAX=400;
-function cpmEv(type,payload){if(typeof window!=='undefined'&&window.__CPM_NOEV)return;try{const e={ev:type,ts:Date.now()};/* [7.717 strumentazione] il TIMESTAMP su ogni voce del registro: il banco dell'accordo copione<->ombra allineava per minuto (5-8 righe confrontabili a partita) — per timestamp il campione decuplica */if(payload)for(const k in payload)e[k]=payload[k];MATCH_EV.push(e);if(MATCH_EV.length>MATCH_EV_MAX)MATCH_EV.shift();}catch(_e){}}
-function cpmEvReset(){try{MATCH_EV.length=0;}catch(_e){}}
+/* [giro 2238 · PO-2465] i minuti dei gol della partita (lato home = noi, away = loro), fuori dall'anello da 400 voci che li perde nelle partite
+   lunghe: li legge il riepilogo delle scelte per dire «gol subito al 54'» invece di «prima del 74'». Si azzera con cpmEvReset. */
+const MATCH_GOL2238=[];
+function cpmEv(type,payload){if(type==='goal'&&payload)try{MATCH_GOL2238.push({min:payload.min|0,side:payload.side});}catch(_e){}if(typeof window!=='undefined'&&window.__CPM_NOEV)return;try{const e={ev:type,ts:Date.now()};/* [7.717 strumentazione] il TIMESTAMP su ogni voce del registro: il banco dell'accordo copione<->ombra allineava per minuto (5-8 righe confrontabili a partita) — per timestamp il campione decuplica */if(payload)for(const k in payload)e[k]=payload[k];MATCH_EV.push(e);if(MATCH_EV.length>MATCH_EV_MAX)MATCH_EV.shift();}catch(_e){}}
+function cpmEvReset(){try{MATCH_EV.length=0;MATCH_GOL2238.length=0;}catch(_e){}}
 if(typeof window!=='undefined'){window.__CPM_EV=function(){try{return MATCH_EV.slice();}catch(_e){return[];}};window.__CPM_EV_RESET=cpmEvReset;}
 /* [7.471.0 codice 007] TIMBRO CONDIVISO DELLO STACCO NERO. `setCutFx` e' uno stato di LiveMatch e il
    renderer non lo vede; ma per sapere se un teletrasporto di camera e' MASCHERATO bisogna sapere se un
