@@ -763,6 +763,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   useEffect(()=>{const _t=avviso985(player);if(_t){setTimeout(()=>notify(_t,"#fb923c"),500);try{cpmEv&&cpmEv("avviso985",{w:player.week});}catch(_e){}}},[player.week,player.season]);
   const[festa387,setFesta387]=useState(null);/* [PO-387] la festa del titolo nello spogliatoio: {festa,rosa,mister,applica} finche' la scena e' aperta */
   const[fascia434,setFascia434]=useState(null);/* [PO-434] la consegna della fascia nello spogliatoio: {fascia,rosa,mister} finche' la scena e' aperta */
+  const[pres2588,setPres2588]=useState(null);/* [giro 2588] il presidente parla alla squadra: {dati,rosa} finche' la scena e' aperta */
   /* [PO-434] la fascia per merito si controlla a ogni settimana (i tre percorsi della settimana cambiano `week`): quando il merito
      dell'eroe supera quello del capitano, la fascia passa a lui (isCaptain, captainSince) e il vecchio capitano diventa l'ex capitano;
      fascia434 {s,w,ex,exNum,vista:false} fa comparire in Home il riquadro «Il mister ti aspetta nello spogliatoio». */
@@ -813,6 +814,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
+    if(_g2654()&&_nuovo2254(player))return;/* [giro 2654] il consiglio arriva insieme al tasto del salto (giro 2254: dopo due partite), non prima della partita d'esordio */
     if(simulaPronto929Ref.current&&guardia929Ref.current){setSimula929(true);if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",aperto:1});}catch(_e){}}}});// eslint-disable-line
   const[guida922,setGuida922]=useState(false);/* [giro 922 · PO-714] guida del primo giorno riaperta dall'ingranaggio */
   /* [6.2.1 UX-BANNER, collaudo PO] le strisce Sostieni/Idee si NASCONDONO quando lo scroll arriva a fine
@@ -1486,7 +1488,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const scena1307Ref=useRef(false);/* [giro 1307] scena a tutto schermo aperta (vedi l'effetto sotto notify) */
   /* [giro 1308 · PO-1535] le altre scene e cerimonie a tutto schermo della carriera (spogliatoio della festa e della fascia, bordocampo,
      galà, pullman, aereo, firma) non hanno uno stato qui: si riconoscono dal loro velo nel DOM. Rosso __CPM_NO_G1308. */
-  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"]';
+  const SCENE1308='[data-cpm="spogliatoio854"],[data-cpm="bordocampo876"],[data-cpm="gala51"],[data-cpm="pullman1020"],[data-cpm="aereo1348"],[data-cpm="firma1019"],[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="discorso2588"]';
   /* [giro 2569 · PO-2796] la scena 3D dopo una scelta (pezzo comune in fondo a src/16): si chiama DOPO gli effetti, non ne cambia nessuno.
      Se e' aperta una finestra o un'altra scena aspetta che si chiuda (al massimo 40 s, poi rinuncia). */
   const[scelta2569,setScelta2569]=useState(null);const coda2569=useRef(null);useEffect(()=>()=>{clearInterval(coda2569.current);},[]);
@@ -1497,6 +1499,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     coda2569.current=setInterval(()=>{if(Date.now()-t0>40000){clearInterval(coda2569.current);coda2569.current=null;return;}if(Date.now()-t0<250||!libero())return;
       clearInterval(coda2569.current);coda2569.current=null;setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
     return true;}catch(_e){return false;}};
+  /* [giro 2576 · PO-2803] lo staff appena ingaggiato (o salito di livello) si vede al lavoro; a inizio stagione l'investimento chiuso molto bene o molto male. Rosso __CPM_NO_G2576 */
+  /* [giri 2580-2581 · PO-2807-2808] le scelte con la gente: il murale inaugurato, l'accademia che apre o cresce. Rosso __CPM_NO_G2580 */
+  const scenaGente2580=(k,dati)=>typeof _g2580==='function'&&_g2580()&&apriScena2569('gente',k,dati);
+  const scenaStaff2576=(k,liv)=>{const tipo=_g2576()&&STAFF2576[k];if(tipo&&tipo!=='mental'&&player.injured&&_g2579())return false;/* chi e' infortunato non corre sul tappeto */return !!tipo&&apriScena2569('staff',tipo+liv,{tipo,liv});};
+  /* [giro 2579 · PO-2806] il secondo test: prima la foto dei valori all'ingaggio, poi (almeno 16 settimane dopo, una volta a stagione) il confronto nella stessa scena; appena si vede, oggi diventa il nuovo «prima» */
+  useEffect(()=>{if(!_g2579()||screen==="match"||screen==="seasonEnd")return;try{const n=registro2579(player);if(n){setPlayer(p=>({...p,prove2579:registro2579(p)||p.prove2579}));return;}
+    const k=pronta2579(player);if(k)apriScena2569('staff','prova-'+STAFF2576[k],{...dati2579(player,k),chi:k});}catch(_e){}},[player.season,player.week,screen,!!player.perkTrainer,!!player.perkNutrition]);// eslint-disable-line
+  useEffect(()=>{if(scelta2569&&scelta2569.prova&&scelta2569.chi)setPlayer(p=>({...p,prove2579:{...(p.prove2579||{}),[scelta2569.chi]:foto2579(p),u:absW154(p)}}));},[scelta2569]);// eslint-disable-line
+  /* l'investimento: nelle prime quattro settimane, appena la carriera e' libera; se una finestra resta aperta a lungo ci riprova la settimana dopo */
+  useEffect(()=>{if(!_g2576()||(player.week||1)>4||screen==="match"||screen==="seasonEnd")return;const inv=esitoInv2576(player);if(inv)apriScena2569('inv',inv.gain>0?'su':'giu',{tipo:'inv',liv:casa2576(player),inv});},[player.season,player.week,screen]);// eslint-disable-line
   /* [giro 2593 · PO-2820] la regia: le scene viste in partita entrano nel salvataggio all'uscita; quelle rimandate escono alla prima settimana libera, oltre le 6 settimane si lasciano perdere */
   useEffect(()=>{if(screen==="match"||!_g2593()||!NOTE2593.length)return;const L=NOTE2593.splice(0);setPlayer(p=>{let q=p;for(const [id,vr] of L)q={...q,regia2593:segna2593(q,id,vr)};return q;});},[screen]);// eslint-disable-line
   useEffect(()=>{try{const q=(player.regia2593&&player.regia2593.q)||[];if(!q.length||!_g2593()||screen==="match"||screen==="seasonEnd")return;const a=absW154(player),vive=q.filter(x=>x&&a-x.a<=6&&a>=x.a);
@@ -2227,11 +2239,13 @@ const getThisWeekMatchday=()=>{
       return q;});
     notify(`${o.e} ${o.l}: ${o.d}`,TH.primary);};
   const VEL425=["ritiro","presidente","mercato","stampa","maglia","presentazione"];/* [giro 1138 · PO-425] i passi che «Veloce» chiude da solo */
-  const VEL425_TXT=(x,p)=>x==="ritiro"?"Parti per il ritiro senza il racconto: preparazione e amichevoli si giocano lo stesso.":x==="presidente"?"Obiettivi del Presidente letti: li ritrovi in Carriera.":x==="mercato"?"Mercato segnato come visto.":x==="stampa"?"Conferenza stampa: tono equilibrato.":x==="maglia"?("Tieni la maglia #"+(p.jerseyNum||10)+"."):"Serata di presentazione: saltata.";
+  const VEL425_TXT=(x,p)=>x==="ritiro"?"Parti per il ritiro senza il racconto: preparazione e amichevoli si giocano lo stesso.":x==="presidente"?(_g2654()&&(p.seasonObjectives||[]).length?(p.seasonObjectives||[]).map(o=>o.label).join(" · ")+".":"Obiettivi del Presidente letti: li ritrovi in Carriera."):x==="mercato"?"Mercato segnato come visto.":x==="stampa"?"Conferenza stampa: tono equilibrato.":x==="maglia"?("Tieni la maglia #"+(p.jerseyNum||10)+"."):"Serata di presentazione: saltata.";
   const doVeloce425=()=>{const pend=openingPending();
     if(pend.includes("ritiro"))doRitiro2(null);/* prima: costruisce il giocatore dallo stato corrente, i flag si sommano DOPO */
     if(pend.includes("stampa"))doOpeningPledge("equilibrato");
     setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
+    /* [giro 2654] chiuse tutte le voci non serve un'altra finestra che dica «Tutto pronto»: si torna alla Home, dove il tasto dice la prossima mossa */
+    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
     notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
@@ -2252,36 +2266,39 @@ const getThisWeekMatchday=()=>{
      — lo stesso diff rosa-di-quest'anno contro rosa-dell'anno-scorso del passo mercato (7.147.0) — e le facce
      note dello spogliatoio (`p.teammates`: capitano, mentore, amico, rivale — nomi REALI della rosa), completate
      dai ruoli offensivi se restano posti. L'eroe chiude sempre. */
+  /* [giro 2559 · PO-2786] la festa segue il club e l'anno: quanti compagni si chiamano, cosa dice lo speaker, come si chiama l'evento. Rosso __CPM_NO_G2559 */
+  const voce2559p=(p)=>{try{return _g2559()?voce2559(p.club||{},p.season||1,(p.proStatus||"u18")!=="pro",getStadiumName(p.club||{})):null;}catch(_e){return null;}};
   const presBeats=()=>{try{
     const p=player,cl=p.club||{},sn=p.season||1;
     let ros=[],prev=[];
     try{ros=generateTeamRoster(cl,sn)||[];}catch(_e){}
     try{prev=(sn>1)?(generateTeamRoster(cl,sn-1)||[]):[];}catch(_e){}
     const _yt=(p.proStatus||"u18")!=="pro";
+    const _v2559=voce2559p(p),_max2559=_v2559?CHIAMATI2559[_v2559.t.lv]:5;
     const seen=new Set(),out=[];
     /* [7.302.0 collaudo PO «il calciatore e' un portiere ma e' vestito come gli altri»] il beat porta il
        flag PORTIERE (dal ruolo VERO in rosa o dall'etichetta): la scena 3D veste di conseguenza. */
-    const add=(r,tag)=>{if(!r||!r.name||seen.has(r.name)||out.length>=5)return;if(typeof ferito918==="function"&&ferito918(p,r.name))return;/* [giro 918 PO-1118] un compagno infortunato non viene chiamato in serata */seen.add(r.name);
+    const add=(r,tag)=>{if(!r||!r.name||seen.has(r.name)||out.length>=_max2559)return;if(typeof ferito918==="function"&&ferito918(p,r.name))return;/* [giro 918 PO-1118] un compagno infortunato non viene chiamato in serata */seen.add(r.name);
       const _gk=/portiere/i.test(String((r&&r.role)||""))||/portiere/i.test(String(tag||""));
       out.push({t:tag||r.role,n:r.name,gk:_gk});};
     /* 1. i nuovi acquisti (max 3): chi occupa uno slot che l'anno scorso era di un altro */
-    ros.forEach((r,i)=>{if(out.length<3&&prev[i]&&prev[i].name&&prev[i].name!==r.name)add(r,`Nuovo acquisto · ${r.role}`);});
+    ros.forEach((r,i)=>{if(out.length<Math.min(3,_max2559-(_v2559?1:0))&&prev[i]&&prev[i].name&&prev[i].name!==r.name)add(r,`Nuovo acquisto · ${r.role}`);});
     /* 2. le facce note dello spogliatoio, col loro ruolo vero in rosa */
     (p.teammates||[]).forEach(t=>{if(!t||!t.name)return;const r=ros.find(x=>x&&x.name===t.name);
       const lbl=((archDi1514(t.archetype,p,t.name)||{}).name||"")||null;
       add(r||{name:t.name,role:"La squadra"},lbl?`${lbl} · ${(r&&r.role)||"La squadra"}`:undefined);});
     /* 3. se restano posti, i ruoli che il pubblico aspetta */
     [10,7,8,5].forEach(i=>add(ros[i]));
-    return[{t:"Buonasera e benvenuti allo",n:(getStadiumName?getStadiumName(cl):null)||"nostro stadio"},
-      {t:"Signore e signori… ecco a voi",n:`${_yt?"LA ":"IL VOSTRO "}${(cl.n||"SQUADRA").toUpperCase()}!`},
+    return[{t:_v2559?_v2559.a:"Buonasera e benvenuti allo",n:(getStadiumName?getStadiumName(cl):null)||"nostro stadio"},
+      {t:_v2559?_v2559.b:"Signore e signori… ecco a voi",n:`${_yt?"LA ":"IL VOSTRO "}${(cl.n||"SQUADRA").toUpperCase()}!`},
       ...out,
       {t:`…e il vostro numero ${p.jerseyNum||10}`,n:(p.name||"").toUpperCase()+"!"}];
   }catch(_e){return[{t:"Presentazione",n:"LA SQUADRA!"}];}};
   const doSerataPres=()=>{setPresEvent(null);setPlayer(p=>({...p,presentSeason:p.season||1,
     morale:clamp((p.morale||70)+3,0,100),teamChemistry:clamp((p.teamChemistry||50)+3,0,100),
-    diary:capDiary([...(p.diary||[]),{season:p.season||1,week:1,type:"story",e:"🏟️",headline:"La serata di presentazione",
-      body:`${(p.club&&p.club.n)||"Il club"} si presenta ai tifosi allo stadio: la stagione può cominciare.`,color:TH.goldText}]),
-    log:[`🏟️ Serata di presentazione: ${(p.club&&p.club.n)||"la squadra"} davanti ai propri tifosi.`,...(p.log||[])].slice(0,60)}));};
+    diary:capDiary([...(p.diary||[]),{season:p.season||1,week:1,type:"story",e:"🏟️",headline:(v=>v&&v.nome!=="Serata di presentazione"?(v.t.lv===0?"La festa di presentazione":"La presentazione al tramonto"):"La serata di presentazione")(voce2559p(p)),
+      body:`${(p.club&&p.club.n)||"Il club"} si presenta ai tifosi allo stadio${(v=>v?`, ${String(v.t.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} sugli spalti`:'')(voce2559p(p))}: la stagione può cominciare.`,color:TH.goldText}]),
+    log:[`🏟️ ${(voce2559p(p)||{nome:"Serata di presentazione"}).nome}: ${(p.club&&p.club.n)||"la squadra"} davanti ai propri tifosi.`,...(p.log||[])].slice(0,60)}));};
   /* [7.337.0 direttiva PO — RITIRO 2.0] «L'eroe deve VIVERE il ritiro, non organizzarlo»: via la
      scelta manuale della preparazione (decideva l'eroe = irreale). Il racconto (località/hotel/staff/
      gerarchie/amichevoli) è derivato dai motori puri ritiroPlan/ritiroHierarchyVerdict/ritiroFriendlies;
@@ -3000,6 +3017,7 @@ const getThisWeekMatchday=()=>{
       setSaltaFine163({motivo,sett,partite:mh.length,v,n,pe,g,a,scelte:(st.scelte||[]).slice(-6),...(extra||{}),...(_g1243()?{rec1243:riepilogoCorsa1243(st.foto1243,player,mh)}:{})});
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_SALTA153=window.__CPM_SALTA153||[]).push({motivo,s:player.season||1,w:player.week||1,sett,partite:mh.length,passi:_salta163Ref.current.passi,auto:(st.scelte||[]).length,...(extra||{})});}catch(_e){}}
     }catch(_e){setSaltaFine163({motivo,sett:0,partite:0,v:0,n:0,pe:0,g:0,a:0,scelte:[]});}
+    if(typeof recupera2588==="function"&&recupera2588(player,st.s0,st.w0)!==player)setPlayer(p=>recupera2588(p,st.s0,st.w0));/* [giro 2590] la corsa ha saltato il brindisi del presidente: lo si ritrova a questa stessa fermata, nessuna fermata in piu' */
     setSalta163(null);};
   /* [giro 194 · PO-410] il riepilogo della corsa resta finche' il giocatore non fa la prossima azione (gioca, simula, vive la
      settimana, nuova corsa) e poi sparisce da solo: si fotografa lo stato quando compare, si chiude quando cambia o si entra in campo. */
@@ -6608,6 +6626,8 @@ const getThisWeekMatchday=()=>{
     if(efV.coachTrust)bits.push(`🤝${efV.coachTrust>0?"+":""}${efV.coachTrust}`);
     if(bits.length)notify(bits.join(" "));
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
+    {const u=String(choice.uff289||'').split(':');if(u[0]==='staff'&&!staffLv24(player,u[1])){const d=STAFF24.find(x=>x.k===u[1]);if(d)scenaStaff2576(u[1],typeof player[d.lv]==='number'&&player[d.lv]>=1?Math.min(3,player[d.lv]|0):1);}else if(choice.uff289==='accademia'&&!player.academy24)scenaGente2580('accademia1',{tipo:'accademia',liv:1});}/* [giro 2576] ingaggiato in una scelta della settimana */
+    if(weekLiveModal&&weekLiveModal.impId==='wi_murale'&&(weekLiveModal.choices||[]).indexOf(choice)===0)scenaGente2580('murale',{tipo:'murale'});
     // Sprint 69: notify bond milestone
     if(bondMilestone){
       const bb=bondMilestone.arcData?.bond_bonus||{};
@@ -8856,12 +8876,13 @@ const getThisWeekMatchday=()=>{
       <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
       {!(typeof window!=='undefined'&&(window.__CPM_NO_G299||window.__CPM_NO_G172))&&<button data-cpm="audio-serata299" onClick={()=>setAudio299(true)} aria-label="Audio" title="Audio" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 6px)",right:8,zIndex:2,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{(()=>{let m=false;try{m=!!AudioMgr.getCfg().mute;}catch(_e){}return m?"🔇":"🔊";})()}</button>}{/* [giro 299 PO-567] stesso altoparlante della barra di partita (giro 172), stessa icona e stesso inchiostro */}
       {audio299&&<PannelloAudio172 onClose={()=>setAudio299(false)} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
+      {voce2559p(player)&&<div style={{position:"absolute",left:0,right:0,top:0,height:_i===0?"40%":"26%",background:"linear-gradient(180deg,rgba(5,8,16,0.72) 0%,rgba(5,8,16,0.58) 62%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}/>}{/* [giro 2559] di giorno e con gli spalti pieni la voce dello speaker non si leggeva */}
       <div style={{position:"absolute",left:0,right:0,top:"9%",display:"flex",justifyContent:"center",padding:"0 14px",pointerEvents:"none"}}>
         <div key={_i} style={{textAlign:"center",animation:"logoIn 0.45s ease-out"}}>
           {(_i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G_STAD))&&<div data-cpm="stemma-stadio" style={{display:"flex",justifyContent:"center",marginBottom:8}}><TeamBadge team={_cl} size={72}/></div>}{/* [PO 13/12 «lo stadio di presentazione non e' quello del club? Sembra sempre lo stesso»] nella prima battuta lo stemma del club e il nome dello stadio grandi: si capisce subito dove si e'. Rosso __CPM_NO_G_STAD */}
           <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,textTransform:"uppercase",color:_last?"#fde68a":"rgba(255,255,255,0.75)",textShadow:"0 2px 10px rgba(0,0,0,0.85)"}}>{_b.t}</div>
           <div style={{fontSize:_last?26:((_i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G_STAD))?32:19),fontWeight:900,letterSpacing:1.4,color:_last?TH.goldText:"#fff",textShadow:"0 3px 16px rgba(0,0,0,0.9)",marginTop:2}}>{_b.n}</div>
-          <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.8)",marginTop:6,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ SERATA DI PRESENTAZIONE · STAGIONE {player.season||1}</div>
+          <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.8)",marginTop:6,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ {(v=>v?(_i===0?`${String(v.t.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} SPETTATORI`:v.nome.toUpperCase()):"SERATA DI PRESENTAZIONE")(voce2559p(player))}{_i===0||!voce2559p(player)?` · STAGIONE ${player.season||1}`:""}</div>
         </div>
       </div>
       <div style={{position:"absolute",left:0,right:0,bottom:"7%",display:"flex",flexDirection:"column",alignItems:"center",gap:8,padding:"0 18px"}}>
@@ -9740,7 +9761,7 @@ const getThisWeekMatchday=()=>{
           step={tutStep}
           rivista={guida922&&player.tutorialDone===true}
           onNext={()=>{
-            if(tutStep<TUTORIAL_STEPS.length-1){setTutStep(t=>t+1);}
+            if(tutStep<TUTORIAL_STEPS.length-1&&!(_g2654()&&_g922()&&!(guida922&&player.tutorialDone===true))){setTutStep(t=>t+1);}
             else{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}
           }}
           onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}}
@@ -10695,7 +10716,10 @@ const getThisWeekMatchday=()=>{
         const _on425=!(typeof window!=='undefined'&&(window.__CPM_NO_G425||(_CPM_TEST&&!window.__CPM_V425)));
         const _auto425=pend.filter(x=>VEL425.includes(x));const _snW=player.season||1;
         const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
-        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2)return(
+        /* [giro 2654] la scelta fra le due velocita' e la schermata unica erano due finestre di fila: ora si vede subito cosa succede, con
+           «Avvia la stagione» come tasto principale e «Un passo alla volta» sotto. Rosso __CPM_NO_G2654 = prima la scelta. */
+        const _unica2654=_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654())return(
           <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
             <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -10706,9 +10730,9 @@ const getThisWeekMatchday=()=>{
            ancora lontano») arrivava dopo «Ritiro concluso». Ora l'estate, se c'è, si chiede prima della schermata unica, come in «Completa».
            Rosso __CPM_NO_G2245. */
         const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
-        if(_on425&&_modo425==="veloce"&&_auto425.length>0&&!_primaEstate2245)return(
-          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce" footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw onClick={()=>setOpModo425({s:_snW,m:"completa"})}>Completa</Btn></div>}>
-            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
+        if(_on425&&(_modo425==="veloce"||_unica2654)&&_auto425.length>0&&!_primaEstate2245)return(
+          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
               {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
@@ -10818,7 +10842,7 @@ const getThisWeekMatchday=()=>{
               </div>
             </div>)}
             {k==="presentazione"&&(<div>
-              <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{via2549(2557)?"Lo stadio si riempie:":<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>serata di presentazione</strong>:</>} luci accese, speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{(v=>v&&v.t.lv===0?<>🏟️ Al campo c'è la <strong style={{color:TH.text}}>festa di presentazione</strong>: la gente del posto, uno speaker e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>:v&&v.t.ora!=="night"?<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>presentazione al tramonto</strong>: speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>:<>🏟️ Lo stadio si riempie per la <strong style={{color:TH.text}}>serata di presentazione</strong>: luci accese, speaker al centrocampo e la squadra schierata davanti ai tifosi. Il campionato comincia dopo.</>)(voce2559p(player))}</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
                 <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setPresEvent({beat:0});}}>🏟️ Vai allo stadio</Btn>
                 <Btn v="ghost" onClick={doSerataPres} style={{flexShrink:0}}>Salta</Btn>
@@ -11150,6 +11174,8 @@ const getThisWeekMatchday=()=>{
           <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,marginBottom:10}}>Anni nel club, presenze, voti e rapporto coi compagni: nessuno lo merita più di te. <strong>{fa.ex||"Il capitano"}</strong> ti aspetta nello spogliatoio per consegnarti la fascia.</div>
           <Btn v="outline" fw onClick={_vai} style={{border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>🚪 Vai nello spogliatoio</Btn>
         </Card>);})()}
+      {pres2588&&(()=>{const f=pres2588,fine=(come,k)=>{setPres2588(null);try{window.__CPM_FINE2588={come,k:k||null};}catch(_e){}setPlayer(p=>applica2588(p,f.dati,come,k));},io={club:player.club||null,avatarId:player.avatarId|0,heroNum:player.jerseyNum||10,heroName:player.name||"",compagni:f.rosa,mister:player.coach||null,trofei:player.trophies||null};
+        return f.dati.f2588?<Spogliatoio854 {...io} tipo="sconfitta" dopo={f.dati} onFine={come=>fine(come,null)}/>:<DiscorsoStage2588 {...io} dati={f.dati} onFine={fine}/>;})()}
       {tab==="dashboard"&&(()=>{/* [PO-394] SALVI ALL'ULTIMA GIORNATA: riquadro in cima alla Home e festa nello spogliatoio (stessa strada del titolo, PO-387) */
         if(typeof lottaSalvezza394!=="function"||!_g394())return null;
         const sv=player.salv394;if(!sv||sv.s!==(player.season||1)||sv.festa)return null;
@@ -11526,6 +11552,23 @@ const getThisWeekMatchday=()=>{
       })()}
       {_corsa2544}{/* [giro 2544 · PO-2771] prima la partita col tasto principale, poi il salto; durante la corsa e col suo riepilogo la card resta sopra (_sotto2544) */}
       {/* [giro 1080 · PO-1310] il post da scrivere dopo la partita importante sta anche qui, subito sotto la Prossima partita (rosso __CPM_NO_G1310) */}
+      {tab==="dashboard"&&!pres2588&&(()=>{/* [giro 2588 · PO-2815] IL PRESIDENTE PARLA ALLA SQUADRA: il brindisi di Natale, il conforto nel momento nero, il grazie a fine stagione (src/03 momento2588).
+        [giro 2590] riga compatta SOTTO la prossima partita e «Vai al prossimo momento», mai sopra: si nota e non copre la partita. Col testo grande i due tasti vanno a capo. */
+        const m=momento2588(player);if(!m)return null;const T=m.tipo,F=m.F,nat=T==="natale",Il=F.chi,_tr=(dati2588(player,m)||{}).luogo==="trattoria";
+        const _t=m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
+          :T==="conforto"?(_tr?["🤝",`${Il} vi porta a cena`,F.senza===1?"Un momento difficile: una tavolata per guardarsi in faccia.":`${F.senza} partite senza vincere: una tavolata per guardarsi in faccia.`,"🍝 Vai alla cena"]
+            :["🤝",`${Il} vuole parlarvi`,F.senza===1?"Un momento difficile: scende nello spogliatoio per starvi vicino.":`${F.senza} partite senza vincere: scende nello spogliatoio per starvi vicino.`,"🚪 Vai nello spogliatoio"])
+          :["🥂","Un grazie alla squadra",`Campionato finito ${F.pos<=10?"da "+F.posT:F.posT}: ${Il.toLowerCase()} vuole ringraziarvi tutti insieme.`,"🥂 Vai alla cena"];
+        const _vai=()=>{const dati=dati2588(player,m);if(!dati)return;let ok=false;try{ok=typeof THREE!=="undefined"&&(!_CPM_TEST||!!window.__CPM_G2588_ON);}catch(_e){}
+          if(ok){try{setPres2588({dati,rosa:rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}))});return;}catch(_e){}}setPlayer(p=>applica2588(p,dati,"fine",null));};
+        return(<Card data-cpm="pres2588-card" data-tipo={T} data-anno={m.anno?1:m.cena?2:0} style={{marginBottom:_sb(9),padding:"12px 14px",background:TH.card,border:"1px solid "+TH.goldText}}>
+          <div style={{display:"flex",gap:SP.sm,alignItems:"flex-start"}}><div aria-hidden="true" style={{fontSize:FS.title,lineHeight:1.15}}>{_t[0]}</div>
+            <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text,lineHeight:1.25}}>{_t[1]}</div>
+              <div style={{fontSize:FS.body,color:TH.muted,lineHeight:1.4,marginTop:2}}>{_t[2]}</div></div></div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:SP.sm,marginTop:SP.sm}}>
+            <Btn v="outline" data-cpm="pres2588-vai" onClick={_vai} style={{flex:"3 1 auto",minWidth:0,maxWidth:"100%",border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>{_t[3]}</Btn>
+            <Btn v="outline" data-cpm="pres2588-no" onClick={()=>{const d=dati2588(player,m);if(d)setPlayer(p=>applica2588(p,d,"no",null));}} style={{flex:"1 1 auto",minWidth:0,maxWidth:"100%",color:TH.muted}}>Non ora</Btn></div>
+        </Card>);})()}
       {tab==="dashboard"&&_g853()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1310)&&postAperto853(player)&&(
         <div style={{marginBottom:_sb(9)}}><SocialProfilo853 player={player} setPlayer={setPlayer} soloPost/></div>)}
       {/* [7.999.49 parte A] i numeri della stagione e Fiducia/Popolarita' salgono subito sotto la Prossima partita:
@@ -13831,13 +13874,14 @@ const getThisWeekMatchday=()=>{
                     </div>
                   </div>
                   {!(_g200x()&&player.contractExpired)&&(<>{/* [giro 200] da svincolato niente fiducia del mister */}
+{via2549(2671)?<GradiniV235 k="fiducia" l="Fiducia del mister" v={_ct}/>/* [giro 2671 · PO-2898] la stessa forma della Home, a cinque tacche: qui era rimasta la barra sottile. Rosso __CPM_NO_G2671 */:<>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:3}}>
                     <div style={{fontSize:FS.caption,color:TH.muted}}>Fiducia del mister</div>{/* [7.999.49 parte A] una riga sola: numero e giudizio insieme */}
                     <div className="cpm-num" style={{fontSize:FS.caption,fontWeight:700,color:legCol944(_ctColor)}}>{via2549(2550)?Math.round(_ct):_ct}/100 ({_ctLabel.charAt(0)+_ctLabel.slice(1).toLowerCase()})</div>
                   </div>
                   <div style={{height:4,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
                     <div style={{height:"100%",width:`${_ct}%`,background:_ctColor,borderRadius:RAD.pill,transition:"width .4s"}}/>
-                  </div></>)}
+                  </div></>}</>)}
                 </Card>
               </Fisarmonica>
               );
@@ -15329,7 +15373,7 @@ const getThisWeekMatchday=()=>{
                   var setLv=function(nl){nl=Math.max(0,Math.min(3,nl));var ing=staffIngaggio356(player,d.k,nl);if(ing>(player.bankBalance||0))return;
                     setPlayer(function(p){var f=staffIngaggio356(p,d.k,nl);if(f>(p.bankBalance||0))return p;var o={...p,[d.k]:nl>0};if(nl>0)o[d.lv]=nl;
                       if(f>0){o.bankBalance=Math.round((p.bankBalance||0)-f);o.staffIng356={...(p.staffIng356||{}),[d.k]:nl};o.log=[d.e+" "+d.l+": ingaggio del livello "+nl+" — "+_eur49(f),...(p.log||[])].slice(0,60);}return o;});
-                    notify(nl>0?("✅ "+d.l+" · livello "+nl+" — "+d.fx[nl-1]+", "+(ing>0?"ingaggio "+_eur49(ing)+" + ":"")+_eur49(staffCost24({...player,staffIng356:ing>0?{...(player.staffIng356||{}),[d.k]:nl}:player.staffIng356},d.k,nl))+" a settimana"):("⏸️ "+d.l+" congedato — non paghi più il costo settimanale"),nl>0?TH.success:TH.muted);};
+                    notify(nl>0?("✅ "+d.l+" · livello "+nl+" — "+d.fx[nl-1]+", "+(ing>0?"ingaggio "+_eur49(ing)+" + ":"")+_eur49(staffCost24({...player,staffIng356:ing>0?{...(player.staffIng356||{}),[d.k]:nl}:player.staffIng356},d.k,nl))+" a settimana"):("⏸️ "+d.l+" congedato — non paghi più il costo settimanale"),nl>0?TH.success:TH.muted);if(nl>lv)scenaStaff2576(d.k,nl);};
                   var btn=function(txt,en,fn,lab){return <button aria-label={lab} disabled={!en} onClick={fn} className="cpm-t40" style={{width:_gst?44:30,height:_gst?44:30,borderRadius:RAD.sm,border:"1px solid "+(en?(_no108("22")?TH.primary:TINTE.oro):TH.cardBorder),background:"transparent",color:en?TH.brandText:TH.muted,fontSize:FS.body,fontWeight:800,cursor:en?"pointer":"default",fontFamily:"inherit",opacity:en?1:0.45}}>{txt}</button>;};
                   return(
                     <div key={d.k} data-cpm={"staff24-"+d.k} data-lv={lv} style={{...(_gst?{display:"grid",gridTemplateColumns:"auto minmax(0,1fr) auto",alignItems:"center",columnGap:SP.sm,rowGap:6}:{display:"flex",alignItems:"center",gap:8}),padding:"8px 8px 8px 10px",marginTop:8,background:TH.surface2,border:"1px solid "+(lv?TINTE.oro:TH.cardBorder),borderRadius:RAD.md}}>{/* [giro 1030 PO-1220] ogni membro dello staff e' un riquadro: icona in tessera, bordo oro se attivo (era una riga con filetto) */}
@@ -15340,7 +15384,7 @@ const getThisWeekMatchday=()=>{
                         <div style={{fontSize:FS.caption,color:TH.muted,...(_gst?{gridColumn:"1 / -1"}:{})}}>{lv?(((d.k==="perkTrainer"&&trainerFx281(player,lv))||d.fx[lv-1])+" · "+_eur49(c)+" a settimana"):("Non attivo. Livello "+shown+": "+((d.k==="perkTrainer"&&trainerFx281(player,shown))||d.fx[shown-1])+" · "+_eur49(c)+" a settimana")}{lv<3&&ingNx>0&&<span data-cpm="staff356-ingaggio" style={{display:"block",color:okNx?TH.muted:TH.warning}}>{"Livello "+nx+": ingaggio "+_eur49(ingNx)+" una tantum · "+_eur49(staffCost24(player,d.k,nx))+" a settimana"+(okNx?"":" — servono "+_eur49(ingNx-(player.bankBalance||0))+" in più sul conto")}</span>}</div>
                         {d.k==="perkTrainer"&&!(typeof window!=='undefined'&&window.__CPM_NO_TRAINER281)&&<div data-cpm="trainer281-piano" style={_gst?{gridColumn:"1 / -1",display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(118px,1fr))",gap:6,marginTop:2}:{display:"flex",flexWrap:"wrap",gap:4,marginTop:4}}>{/* [PO-281] il piano del trainer: l'attributo lo sceglie il giocatore */}
                           {(function(){var A=trainerAiuto288(player,lv||shown);return A&&<div data-cpm="trainer288-legenda" style={{flexBasis:"100%",gridColumn:"1 / -1",fontSize:FS.caption,color:TH.muted}}>{/* [PO-288] valore attuale · settimane per +1 · consigliato */}Valore attuale · settimane medie per +1 col piano{lv?" (livello "+lv+")":" — attiva il trainer per far lavorare il piano"}{_g341()?" · ★ consigliato = i tuoi punti deboli: gli attributi più bassi fra quelli che contano nel giudizio":" · ★ pesa di più nel giudizio ed è ancora basso"}</div>;})()}
-                          {[null].concat(TRAINER_ATTR281).map(function(a){var on=(player.perkTrainerFocus||null)===a;var A=trainerAiuto288(player,lv||shown);var R=A&&a?A.righe.find(function(r){return r.a===a;}):null;return <button key={a||"gen"} className="cpm-t40" data-cpm={"trainer281-"+(a||"generale")} onClick={function(){setPlayer(function(p){return{...p,perkTrainerFocus:a};});notify(a?("🏋️ Piano del trainer: "+a+" — la crescita va lì"):"🏋️ Piano generale: +"+[10,15,20][Math.max(0,(lv||shown)-1)]+"% su tutti gli allenamenti",TH.success);}}
+                          {[null].concat(TRAINER_ATTR281).map(function(a){var on=(player.perkTrainerFocus||null)===a;var A=trainerAiuto288(player,lv||shown);var R=A&&a?A.righe.find(function(r){return r.a===a;}):null;return <button key={a||"gen"} className="cpm-t40" data-cpm={"trainer281-"+(a||"generale")} onClick={function(){setPlayer(function(p){return{...p,perkTrainerFocus:a};});if(a&&!on&&lv>0&&_g2576())apriScena2569('staff','piano-'+(MODO2576[a]||'scatti'),{tipo:'trainer',liv:lv});notify(a?("🏋️ Piano del trainer: "+a+" — la crescita va lì"):"🏋️ Piano generale: +"+[10,15,20][Math.max(0,(lv||shown)-1)]+"% su tutti gli allenamenti",TH.success);}}
                             style={{padding:_gst?"6px 8px":"3px 8px",borderRadius:_gst?RAD.md:RAD.pill,border:"1px solid "+(on?(_no108("22")?TH.primary:TINTE.oro):TH.cardBorder),background:on?(_no108("22")?TH.primary:TINTE.oro):"transparent",color:on?(_no108("22")?"#fff":TINTE.bg):TH.text,fontSize:FS.caption,fontWeight:FW.semibold,cursor:"pointer",fontFamily:"inherit"}}>{A?(<span style={{display:"flex",flexDirection:"column",alignItems:"center",lineHeight:1.25}}>
                               <span data-cpm={"trainer288-val-"+(a||"generale")}>{(a||"generale")+" "}<b>{a?R.v:A.ovr}</b></span>
                               <span data-cpm={"trainer288-resa-"+(a||"generale")} style={{fontSize:FS.caption,opacity:0.8,fontWeight:FW.regular}}>{(!lv&&(!(typeof window!=="undefined"&&window.__CPM_NO_G2525A)))?null/* [giro 2525] «non attivo» su ognuna delle 9 righe: lo dice gia' una volta la riga del preparatore */:(!lv&&!(typeof window!=="undefined"&&window.__CPM_NO_C3D5))?"non attivo"/* [giro 94 D5] a livello 0 il trainer non lavora: la resa del livello 1 mostrata qui faceva sembrare inutile l'attivazione */:a?(R.sett?("+1 ogni ~"+R.sett+" sett."):"al massimo"):("+"+A.pct+"% allenamenti")}</span>
@@ -15367,7 +15411,7 @@ const getThisWeekMatchday=()=>{
                       </div>
                       <button className="cpm-t40" data-cpm="accademia24-fonda" disabled={!okF} aria-disabled={!okF} onClick={function(){if((player.bankBalance||0)<co.found){notify("💸 Fondi insufficienti: fondare l'accademia costa "+k(co.found),TH.danger);return;}
                         setPlayer(function(p){var c=academyCost24(p);if((p.bankBalance||0)<c.found)return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-c.found),academy24:{name:academyName24(p),founded:p.season||1,grads:[],tot:0,paused:false},log:["🏫 Hai fondato la "+academyName24(p)+" (stagione "+(p.season||1)+")",...(p.log||[])].slice(0,60)};});
-                        notify("🏫 "+academyName24(player)+" fondata! Il primo ragazzo esce a fine stagione.",TH.success);}} style={okF?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>FONDA →</button>
+                        notify("🏫 "+academyName24(player)+" fondata! Il primo ragazzo esce a fine stagione.",TH.success);scenaGente2580("accademia1",{tipo:"accademia",liv:1});}} style={okF?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>FONDA →</button>
                     </div>);
                   var last=(ac.grads||[]).slice().reverse();/* [7.999.54 censimento riquadri] tutti i ragazzi conservati (prima 3 senza dirlo) */
                   return(
@@ -15388,7 +15432,7 @@ const getThisWeekMatchday=()=>{
                           </div>
                           <button className="cpm-t40" data-cpm="accademia816-potenzia" disabled={!okU} aria-disabled={!okU} onClick={function(){if((player.bankBalance||0)<nx.c){notify("💸 Fondi insufficienti: il "+nx.l.toLowerCase()+" costa "+k(nx.c),TH.danger);return;}
                             setPlayer(function(p){var n2=academyNext816(p);if(!n2||n2.lv!==nx.lv||(p.bankBalance||0)<n2.c)return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-n2.c),academy24:{...p.academy24,lv:n2.lv},log:["🏫 "+(p.academy24.name||academyName24(p))+": apre il "+n2.l.toLowerCase()+" (livello "+n2.lv+"/3)",...(p.log||[])].slice(0,60)};});
-                            notify("🏫 "+nx.l+" aperto: livello "+nx.lv+"/3",TH.success);}} style={okU?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>COMPRA</button>
+                            notify("🏫 "+nx.l+" aperto: livello "+nx.lv+"/3",TH.success);scenaGente2580("accademia"+nx.lv,{tipo:"accademia",liv:nx.lv});}} style={okU?bs:{...bs,border:"1px solid "+TH.cardBorder,color:TH.muted,cursor:"default",opacity:0.45}}>COMPRA</button>
                         </div>);})()}
                       {last.length>0&&(ac.tot|0)>last.length&&<div style={{fontSize:FS.caption,color:TH.faint,marginTop:6,paddingLeft:30}}>Gli ultimi {last.length} di {ac.tot|0}</div>}{last.length>0&&<div style={{display:"flex",flexDirection:"column",gap:2,marginTop:6,paddingLeft:30,maxHeight:150,overflowY:"auto"}}>{last.map(function(g,i){return <div key={i} style={{display:"flex",gap:8,fontSize:FS.caption,color:TH.text}}><span className="cpm-num" style={{color:TH.muted,minWidth:34}}>S.{g.s}</span><span style={{flex:1}}>{g.n}</span><span style={{color:TH.muted}}>{g.pos}</span><b className="cpm-num" style={{color:g.r>=70?TH.success:TH.text,minWidth:22,textAlign:"right"}}>{g.r}</b></div>;})}</div>}
                     </div>);

@@ -3,7 +3,7 @@
    Collaudo 7.999.709, partita vera seme 32 highlight 1 («Contrasto pulito senza fallo», perso): l'eroe suonava allungo582 seduto sul
    tallone della gamba d'appoggio, busto a un palmo da terra. Misura (film-1700, corpi accesi): quota del bacino del corpo DISEGNATO
    (scheletro della SkinnedMesh visibile) sopra la radice, durante allungo582, rispetto alla quota del bacino nello stesso highlight
-   quando l'eroe non ha gesto. Verde: il punto piu' basso sta ad almeno 0,70 della quota in piedi. Rosso CPM_ROSSO=1 (__CPM_NO_G2431):
+   quando l'eroe non ha gesto. Verde: il punto piu' basso sta ad almeno 0,80 della quota in piedi (giro 2531; era 0,70 col 2431). Rosso CPM_ROSSO=1 (__CPM_NO_G2431):
    sotto 0,62. ~3 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,5 +20,5 @@ if (piedi.length < 5 || giu.length < 3) { console.log(`❌ NON GIUDICATO: ${pied
 const ref = piedi[Math.floor(piedi.length / 2)], min = Math.min(...giu), q = min / ref;
 console.log(`${ROSSO ? '[rosso]' : '[verde]'} bacino in piedi ${ref.toFixed(3)} · minimo in allungo582 ${min.toFixed(3)} (${giu.length} fotogrammi) · rapporto ${q.toFixed(2)}`);
 if (ROSSO) { if (q < 0.62) { console.log('✅ prova del rosso riuscita: senza la correzione l\'eroe si siede'); process.exit(0); } console.log('❌ PROVA DEL ROSSO FALLITA'); process.exit(2); }
-if (q < 0.70) { console.log('❌ l\'allungo e\' ancora seduto'); process.exit(2); }
+if (q < 0.80) {/* [giro 2531] alzato da 0,70: col 2531 misurato 0,83, col solo 2431 0,76 */ console.log('❌ l\'allungo e\' ancora seduto'); process.exit(2); }
 console.log('✅ l\'allungo tiene il bacino alto');
