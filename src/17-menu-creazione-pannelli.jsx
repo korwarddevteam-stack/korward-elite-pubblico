@@ -1494,17 +1494,21 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
   try{if(!p||!k)return null;const fatte=p.convocazioni848||{};const nation=p.nation||"Italia";const nd=NAT_DATA[nation]||{flag:"🏳️"};
     const caps=p.nationalCaps||0,opp=k.opp||"Avversario",chiavi=[];let comp="Amichevole",torneo=null,inizio=true;
     if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{};const t=em.type||"Torneo";
-      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if(inizio&&(t==="Europeo"||t==="Mondiale"))torneo=t+"|"+(em.season||p.season||1);}
+      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if((inizio||_g2463())&&(t==="Europeo"||t==="Mondiale"))torneo=t+"|"+(em.season||p.season||1);}/* [giro 2463] se la prima del girone e' stata simulata la scena arriva alla prima gara giocata (una volta per edizione) */
       else if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;inizio=(em.qualMatchIdx||0)===0;}
       else{comp=t+" · eliminazione diretta";inizio=false;}}
     else if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};comp="Coppa delle Nazioni";inizio=(q.matchIdx||0)===0;}
     else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);comp=compNaz1351(md,comp);}/* [giro 1351] */
     if(caps===0&&!fatte.prima)chiavi.push("prima");
     if(torneo&&!(fatte.tornei||[]).includes(torneo))chiavi.push("t:"+torneo);
+    if(!chiavi.length&&k.tipo==="euroMondiale"&&_g2462()){const em=p.euroMondiale||{},t=em.type||"";/* [giro 2462] vigilia di semifinale e finale */
+      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&(t==="Europeo"||t==="Mondiale")){
+        const vig=t+"|"+(em.season||p.season||1)+"|"+em.koPhase;if(!(fatte.tornei||[]).includes(vig)){const d=vigilia2462(p,k,vig);if(d)return{grande:true,chiavi:["t:"+vig],dati:d};}}}
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
       const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per il "+tt;
       return{grande:true,chiavi,dati:{titolo,punteggio:nd.flag+" "+nation,avversario:"Si comincia contro "+opp+" · "+comp,
-        facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1}};}
+        facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
+        scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0})}};}/* [giro 2461] la scena */
     if(!inizio)return null;
     return{avviso:"📞 Convocato dal CT: "+nation+" contro "+opp+" · "+comp};
   }catch(_e){return null;}}
@@ -1516,8 +1520,304 @@ function Convocazione848({dati,onChiudi}){
   if(!dati)return null;
   return(<div data-cpm="convocazione848">
     <style>{"@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}"}</style>
-    <FestaFine942 dati={dati} onChiudi={chiudi}/></div>);}
+    {dati.scena2461&&_g2461()?<Convocati2461 dati={dati} onChiudi={chiudi}/>:<FestaFine942 dati={dati} onChiudi={chiudi}/>}</div>);}
 if(typeof window!=='undefined'){window.__CPM_CONV848={convocazione848,segnaConvocazione848};}
+/* [giro 2461 · PO-2688, Antonio 25/12 «Le convocazioni in nazionale in particolare per le fasi finali di un torneo devono essere
+   molto coinvolgenti e scenografiche!»] LA LISTA DEI CONVOCATI IN DIRETTA. Misurato su main: la fase finale di un Europeo/Mondiale e
+   la prima chiamata avevano la stessa scheda di 3,4 s della festa di fine partita (coriandoli, bandiera, due numeri). Ora sono una
+   scena a tempi, come una diretta TV, sempre saltabile (tasto «Salta», un tocco passa al momento dopo):
+     · FASE FINALE (Europeo/Mondiale, prima gara del girone, una volta per edizione): ultim'ora dalla sala stampa con i flash dei
+       fotografi · il CT legge la lista per reparto, nome dopo nome, e sul TUO nome la lista si ferma · la tua maglia con nome e
+       numero · il tuo girone nel paese ospitante, poi in campo;
+     · PRIMA CHIAMATA: il telefono del CT che squilla · la lista del tuo reparto col tuo nome · la maglia.
+   La lista e' quella vera della Nazionale (generateTeamRoster sulla nazionale: i giocatori dei club con quella bandiera, giro 947),
+   il CT e' quello della nazione (ctDiNazione), nessun campo nuovo nel salvataggio: la scena si ricorda con le chiavi del giro 848.
+   Le convocazioni normali restano un avviso in alto (decisione PO-916). Rosso __CPM_NO_G2461 = la festa breve di prima. */
+/* [giro 2462 · PO-2689, seguito di PO-2688 «in particolare per le fasi finali di un torneo»] LA VIGILIA DI SEMIFINALE E FINALE.
+   Misurato su main: dopo il girone le gare a eliminazione diretta di Europeo/Mondiale partivano senza una riga (convocazione848
+   restituiva null). Ora la semifinale e la finale hanno la loro vigilia, una volta per edizione e per turno (chiave nel giro 848):
+   la notte prima («Domani: Italia – Francia») · il cammino fin qui (girone e turni passati coi risultati veri) · il CT che parla
+   alla squadra · i messaggi dei tifosi · «Entra in campo». Stessa scena del giro 2461, saltabile. Rosso __CPM_NO_G2462. */
+function _g2463(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2463);}
+function _g2462(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2462);}
+const _FASI2462={r16:"Ottavi",quarti:"Quarti",semi:"Semifinale",final:"Finale"};
+function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Torneo",fase=em.koPhase==="final"?"final":"semi";
+  const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
+  const flagDi=o=>(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️";
+  const opp=k.opp||em.koOpponent||"Avversario";
+  const cammino=[{et:"Girone",d:(em.groupPts!=null?em.groupPts:(em.pts||0))+" punti",ok:true}];
+  (em.koResults||[]).forEach(r=>{if(!r)return;const hs=r.homeScore|0,as=r.awayScore|0;cammino.push({et:_FASI2462[r.phase]||"Turno",f:flagDi(r.opp||r.opponent),o:r.opp||r.opponent||"",d:hs+"-"+as+(r.penalties?" (rig.)":""),ok:!!r.won});});
+  const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
+  const h=(typeof _mix32==="function"?_mix32(hashStr(chiave+"|"+(p.name||""))):hashStr(chiave))>>>0;
+  const FR=fase==="final"?["Novanta minuti ci separano dalla storia. Domani giocate per chi vi ha portato fin qui.","Le finali non si giocano, si vincono. Testa, cuore e nessuna paura.","Domani nessuno ricorderà come ci siamo arrivati. Ricorderanno chi l'ha alzata."]
+    :["Un passo dalla finale. Non pensate a domenica: pensate al primo pallone.","Siamo tra le quattro migliori. Adesso voglio vedere chi ha fame davvero.","Domani si decide se torniamo a casa o se restiamo a scrivere la storia."];
+  /* [giro 2463 · PO-2690] i messaggi seguono i fatti della carriera: il padre solo se c'e' (giro 850), i gol del torneo veri
+     (gironi + turni giocati), la fascia con la regola del traguardo «Capitano della Nazionale» (giro 441), il primo allenatore
+     solo dopo la terza stagione (come l'evento wi_primo_mister). Rosso __CPM_NO_G2463 = messaggi fissi di prima. */
+  const golT=[...(em.groupMatches||[]),...(em.koResults||[])].reduce((a,r)=>a+((r&&r.goals)|0),0);
+  const padre=p.famiglia&&p.famiglia.padre&&p.famiglia.padre.nome?String(p.famiglia.padre.nome):null;
+  const capitano=(p.nationalCaps|0)>=55&&(p.age|0)>=27;
+  let tifosi;
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2463){const TF=[["La curva","Siamo tutti con voi, fino alla fine!"],["Tua madre","Sono fiera di te. Dormi tranquillo stanotte."],["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."],["@ultras_"+String(nation).toLowerCase().replace(/[^a-z]/g,""),"Un paese intero in piazza domani sera!"],["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"],["Tuo fratello","Già pronto il divano. Fai un gol per me."]];
+    tifosi=[0,1,2].map(i=>TF[(h+i*5)%TF.length]).filter((x,i,a)=>a.indexOf(x)===i);}
+  else{tifosi=[padre?["Tuo padre · "+padre,"Domani ti guardo io dal divano, come facevi tu con me. Goditela."]:["La tua famiglia","Tutti davanti alla TV domani sera. Siamo fieri di te, comunque vada."],
+      golT>0?["La curva",golT+" gol in questo "+t+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
+      capitano?["Lo spogliatoio","Capitano, domani ti seguiamo. Guidaci tu."]:(p.season|0)>=3?["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."]:["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"]];}
+  const titolo=(fase==="final"?"Vigilia della finale · ":"Vigilia della semifinale · ")+t;
+  return{titolo,punteggio:nd.flag+" "+nation,avversario:"Domani contro "+opp,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,
+    scena2461:{tipo:"vigilia",fase,torneo:t,host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+      ct:(ct&&ct.name)||"Il CT",frase:FR[h%FR.length],tifosi,cammino,golT,capitano,eroe:p.name||"Tu",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
+/* [giro 2464 · PO-2691, seguito di PO-2688] COME FINISCE IL TORNEO. Misurato su main: dopo l'ultima gara di un Europeo/Mondiale
+   (vinto, finale persa o eliminazione) il gioco tornava alla Home con un avviso di una riga; la premiazione in campo c'e' solo per
+   la finale vinta. Ora, dopo l'ultima gara giocata, una chiusura all'altezza con la stessa scena del giro 2461:
+     · campioni: «CAMPIONI DEL MONDO» con i coriandoli · il cammino intero coi risultati · i tuoi numeri del torneo · i messaggi;
+     · finale persa: la medaglia d'argento · il cammino · i numeri · il CT «a testa alta»;
+     · eliminazione: «Fuori ai quarti» (o ai gironi) · il cammino · i numeri · il CT.
+   I numeri sono quelli veri (gare, gol e voti di questa edizione, natHistory + la gara appena finita). Rosso __CPM_NO_G2464. */
+function _g2464(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2464);}
+function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)return null;const t=em.type||"Torneo";if(t!=="Europeo"&&t!=="Mondiale")return null;
+  const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
+  const flagDi=o=>(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️";
+  const r0=result||{},gm=(em.groupMatches||[]).slice(),ko=(em.koResults||[]).slice(),isGrp=fuoriFase==="group";
+  if(isGrp)gm.push({opp:r0.opponent,won:r0.won,drew:r0.drew,homeScore:r0.homeScore,awayScore:r0.awayScore,goals:r0.goals||0});
+  else ko.push({phase:em.koPhase||"r16",opp:r0.opponent,won:esito==="campione",homeScore:r0.homeScore,awayScore:r0.awayScore,goals:r0.goals||0,penalties:!!r0.drew});
+  const pts=gm.reduce((a,r)=>a+(r.won?3:r.drew?1:0),0);
+  const cammino=isGrp?gm.map(r=>({et:"Girone",f:flagDi(r.opp),o:r.opp||"",d:(r.homeScore|0)+"-"+(r.awayScore|0),ok:!!(r.won||r.drew)})):[{et:"Girone",d:pts+" punti",ok:true}];
+  ko.forEach(r=>{if(!r)return;cammino.push({et:_FASI2462[r.phase]||"Turno",f:flagDi(r.opp||r.opponent),o:r.opp||r.opponent||"",d:(r.homeScore|0)+"-"+(r.awayScore|0)+(r.penalties?" (rig.)":""),ok:!!r.won});});
+  const gare=gm.length+ko.length,gol=[...gm,...ko].reduce((a,r)=>a+((r&&r.goals)|0),0);
+  const ss=p.season||1,voti=(p.natHistory||[]).filter(x=>x&&x.season===ss&&typeof x.comp==="string"&&x.comp.indexOf(t)===0&&!/Qualif/.test(x.comp)&&x.rating!=null).map(x=>+x.rating);
+  if(r0.rating!=null&&!r0.simulated)voti.push(+r0.rating);
+  const voto=voti.length?(voti.reduce((a,b)=>a+b,0)/voti.length):null;
+  const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,ss))||null;
+  const fase=isGrp?"ai gironi":({r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"})[em.koPhase]||"";
+  const titoloGrande=esito==="campione"?(t==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):esito==="finale"?"Finale persa":"Fuori "+fase;
+  const frase=esito==="campione"?"Ve lo ricorderete per tutta la vita. E io con voi. Grazie.":esito==="finale"?"Fa male, e deve far male. Ma a testa alta: siamo arrivati dove quasi nessuno arriva.":
+    isGrp?"Non era il nostro torneo. Si riparte domani, dal primo allenamento.":"Siamo usciti lottando. Da qui si costruisce il prossimo "+t+".";
+  const padre=p.famiglia&&p.famiglia.padre&&p.famiglia.padre.nome?String(p.famiglia.padre.nome):null;
+  const msg=esito==="campione"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Non riusciamo a smettere di piangere. Sei nella storia."],["La curva",gol>0?gol+" gol e una coppa. Eroe nazionale!":"Campioni! Questa notte non dorme nessuno!"]]:
+    esito==="finale"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Siamo fieri di te. Sempre."],["La curva","Grazie ragazzi. Ci avete fatto sognare."]]:
+    [[padre?"Tuo padre · "+padre:"La tua famiglia","Torna a casa, ti aspettiamo. Siamo con te."],["La curva",gol>1?"I tuoi "+gol+" gol non bastavano. Alla prossima.":gol===1?"Il tuo gol non è bastato. Alla prossima.":"Testa alta, ci rifaremo."]];
+  const titolo=(esito==="campione"?"Fine del "+t+" · trionfo":esito==="finale"?"Fine del "+t+" · argento":"Fine del "+t)+(em.host?" in "+em.host:"");
+  return{titolo,punteggio:nd.flag+" "+nation,avversario:titoloGrande,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,dopo:"dashboard",
+    scena2461:{tipo:"chiusura",esito,torneo:t,host:em.host||null,titoloGrande,nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+      ct:(ct&&ct.name)||"Il CT",frase,tifosi:msg,cammino,gare,gol,voto:voto!=null?voto.toFixed(1):null,eroe:p.name||"Tu",
+      opp:r0.opponent||"",oppFlag:flagDi(r0.opponent),n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
+if(typeof window!=='undefined'){window.__CPM_CHIUSURA2464=chiusura2464;}
+function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
+const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
+function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
+function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
+  const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
+  const club=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[nation])||{id:"xx-nt",nat:nd.flag};
+  let ros=[];try{ros=generateTeamRoster(club,p.season||1,true)||[];}catch(_e){ros=[];}
+  const rep0=_rep947(p.position||"Attaccante"),rep=rep0==="J"?"C":rep0;
+  const G={P:[],D:[],C:[],A:[]};
+  ros.forEach(q=>{if(!q||!q.name||q.name===p.name)return;const r=_rep947(q.role);G[r==="J"?"C":r].push({n:q.name,c:q.club||""});});
+  if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */
+  const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
+  const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
+  const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
+  return{tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+    nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
+    gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
+    rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
+    girone:nomiOpp.map(o=>({n:o,f:(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️"}))};}catch(_e){return null;}}
+const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
+  "@keyframes cpm2461Flash{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}"+
+  "@keyframes cpm2461Ticker{from{transform:translateX(100%)}to{transform:translateX(-100%)}}"+
+  "@keyframes cpm2461Zoom{0%{opacity:0;transform:scale(1.18);letter-spacing:5px}100%{opacity:1;transform:none;letter-spacing:2px}}"+
+  "@keyframes cpm2461Eroe{0%{box-shadow:0 0 0 0 rgba(252,211,77,0.9)}60%{box-shadow:0 0 0 10px rgba(252,211,77,0)}100%{box-shadow:0 0 22px 2px rgba(252,211,77,0.45)}}"+"@keyframes cpm2461Lampo{0%{opacity:.85}100%{opacity:0}}"+
+  "@keyframes cpm2461Flip{0%{transform:perspective(700px) rotateY(88deg);opacity:0}60%{opacity:1}100%{transform:perspective(700px) rotateY(0deg)}}"+
+  "@keyframes cpm2461Luce{from{transform:translateX(0px)}to{transform:translateX(150px)}}"+
+  "@keyframes cpm2461Squillo{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}"+
+  "@keyframes cpm2461Onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}";
+const _PASSO2461=95,_SOSTA2461=1500;
+function Convocati2461({dati,onChiudi}){
+  const S=dati&&dati.scena2461;const torneo=!!S&&S.tipo==="torneo",vig=!!S&&S.tipo==="vigilia",chi=!!S&&S.tipo==="chiusura";
+  /* le righe della lista nell'ordine di lettura; nella prima chiamata solo il tuo reparto */
+  const righe=React.useMemo(()=>{const o=[];if(!S)return o;S.gruppi.forEach(g=>{if(!torneo&&g.r!==S.rep)return;g.l.forEach(x=>o.push({...x,r:g.r}));});return o;},[S,torneo]);
+  const iE=righe.findIndex(x=>x.eroe);
+  const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
+  const beats=chi?[["fine",3200],["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],["tifosi",4600]]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
+  const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
+  const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
+  React.useEffect(()=>{let t0=performance.now(),id=setInterval(()=>{const dt=performance.now()-t0;setT(dt);
+      if(dt>=beats[b][1]){clearInterval(id);if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
+    try{if(typeof window!=='undefined')window.__CPM_SCENA2461={tipo:S&&S.tipo,beat:beats[b][0],nBeat:beats.length,righe:righe.length,iEroe:iE};}catch(_e){}
+    return()=>clearInterval(id);},[b]);// eslint-disable-line
+  if(!S)return null;
+  const k=beats[b][0];
+  /* lista: un nome ogni _PASSO2461 ms, sul tuo nome la lista si ferma _SOSTA2461 ms */
+  let visti=righe.length,sosta=false;
+  if(k==="lista"){const tE=(iE+1)*_PASSO2461;if(t<tE)visti=Math.floor(t/_PASSO2461)+1;else if(t<tE+_SOSTA2461){visti=iE+1;sosta=true;}else visti=Math.min(righe.length,iE+1+Math.floor((t-tE-_SOSTA2461)/_PASSO2461));}
+  const flash=(n,seme)=>Array.from({length:n},(_, i)=>{const x=((i*53+seme*17)%86)+6,y=((i*31+seme*29)%60)+8,d=((i*7+seme)%10)/10;
+    return <span key={"fl"+seme+i} style={{position:"absolute",left:x+"%",top:y+"%",width:34,height:34,borderRadius:RAD.pill,pointerEvents:"none",
+      background:"radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 32%,rgba(255,255,255,0) 70%)",opacity:0,
+      animation:"cpm2461Flash .55s ease-out "+(d*1.6).toFixed(2)+"s 2"}}/>;});
+  const occh={fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase"};
+  const fondo="radial-gradient(120% 60% at 50% 0%,"+S.col+"b0 0%,"+_C2461.fondo+" 64%),radial-gradient(90% 40% at 50% 100%,"+S.col+"55 0%,"+_C2461.fondo+" 70%)";
+  let corpo=null;
+  if(k==="annuncio")corpo=(<div key="an" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+      {flash(9,1)}
+      <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>Sala stampa della Federazione · {S.nation}</div>
+      <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both",textTransform:"uppercase"}}>{S.torneo}</div>
+      {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .7s both"}}>Fase finale · {S.host}</div>}
+      <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.1s both"}}>{S.ct} sta per annunciare i {S.n} convocati.</div>
+    </div>);
+  else if(k==="telefono")corpo=(<div key="te" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.lg}}>
+      <div style={{position:"relative",width:120,height:120,display:"flex",alignItems:"center",justifyContent:"center"}}>
+        {[0,1].map(i=><span key={"o"+i} style={{position:"absolute",inset:0,borderRadius:RAD.pill,border:"2px solid "+_C2461.oro,animation:"cpm2461Onda 1.2s ease-out "+(i*0.6)+"s infinite"}}/>)}
+        <div style={{width:84,height:84,borderRadius:RAD.pill,background:S.col,border:"3px solid "+S.col2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.display,animation:"cpm2461Squillo .7s ease-in-out infinite"}}>📞</div>
+      </div>
+      <div style={{...occh,color:_C2461.fioco}}>Chiamata in arrivo</div>
+      <div style={{fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.testo,opacity:t>1300?1:0,transition:"opacity .4s",maxWidth:320,lineHeight:1.35}}>«Ti voglio con noi. Sei nella lista della Nazionale.»</div>
+    </div>);
+  else if(k==="lista"){const perGruppo=S.gruppi.filter(g=>torneo||g.r===S.rep);let pos=0;
+    corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative"}}>
+      {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:-40,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
+      <div style={{...occh,color:_C2461.fioco,textAlign:"center",marginBottom:SP.sm}}>{torneo?"La lista dei "+S.n+" convocati":"I convocati · "+perGruppo[0].t}</div>
+      <div style={{display:"grid",gridTemplateColumns:torneo?"minmax(0,1fr) minmax(0,1fr)":"minmax(0,1fr)",gap:SP.sm+"px "+SP.md+"px",alignContent:"center",flex:1,minHeight:0}}>
+        {(torneo?[[perGruppo[0],perGruppo[1]],[perGruppo[2],perGruppo[3]]]:[[perGruppo[0]]]).map((col,ci)=>(
+          <div key={"c"+ci} style={{display:"flex",flexDirection:"column",gap:SP.sm,minWidth:0}}>
+            {col.filter(Boolean).map(g=>{const da=pos;pos+=g.l.length;return(
+              <div key={g.r} style={{minWidth:0}}>
+                <div style={{...occh,color:S.col2==="#fff"||S.col2==="#ffffff"?_C2461.oro:S.col2,borderBottom:"1px solid "+_C2461.riga,paddingBottom:2,marginBottom:2}}>{g.t}</div>
+                {g.l.map((x,j)=>{const i=da+j,on=i<visti;const io=!!x.eroe;return(
+                  <div key={g.r+j} data-cpm={io?"eroe2461":undefined} style={{display:"flex",alignItems:"center",gap:SP.xs,minWidth:0,
+                    padding:io?"3px "+SP.xs+"px":(torneo?"2px 0":"4px 0"),borderRadius:RAD.xs,opacity:on?1:0,transform:on?"none":"translateX(-10px)",transition:"opacity .18s,transform .18s",
+                    background:io&&on?_C2461.oro:"transparent",animation:io&&on?"cpm2461Eroe .6s ease-out both":"none",transformOrigin:"left center"}}>
+                    <span style={{fontSize:torneo?FS.body:FS.subhead,fontWeight:io?FW.black:FW.semibold,color:io?_C2461.oroScuro:_C2461.testo,
+                      overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",minWidth:0}}>{torneo?_nomeCorto2461(x.n):x.n}</span>
+                    {!torneo&&x.c&&<span style={{fontSize:FS.caption,color:io?_C2461.oroScuro:_C2461.fioco,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",marginLeft:"auto"}}>{x.c}</span>}
+                  </div>);})}
+              </div>);})}
+          </div>))}
+      </div>
+      <div style={{minHeight:64,display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center"}}>
+        {(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
+          <div style={{...occh,color:_C2461.oro}}>C'è il tuo nome</div>
+          <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.eroe}</div>
+        </div>}
+      </div>
+    </div>);}
+  else if(k==="maglia"){const cog=String(S.eroe).trim().split(/\s+/).slice(-1)[0].toUpperCase().slice(0,12);
+    corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md}}>
+      <div style={{position:"relative",animation:"cpm2461Flip .9s cubic-bezier(.2,0,0,1) both",filter:"drop-shadow(0 18px 30px rgba(0,0,0,0.55))"}}>
+        <svg width="210" height="236" viewBox="0 0 92 104" aria-hidden>
+          <defs><clipPath id="sag2461"><path d="M23 13 Q11 16 7 26 L2 47 L21 49 L21 92 L71 92 L71 49 L90 47 L85 26 Q81 16 69 13 Q59 7 46 6 Q33 7 23 13Z"/></clipPath>
+            <linearGradient id="luce2461" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset=".5" stopColor="#fff" stopOpacity=".42"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient></defs>
+          <path d="M23 13 Q11 16 7 26 L2 47 L21 49 L21 92 L71 92 L71 49 L90 47 L85 26 Q81 16 69 13 Q59 7 46 6 Q33 7 23 13Z" fill={S.col} stroke={S.col2} strokeWidth="1.4"/>
+          <path d="M33 10 Q46 15 59 10" fill="none" stroke={S.col2} strokeWidth="1.6"/>
+          <text x="46" y="34" textAnchor="middle" fill={S.col2} fontSize={cog.length>8?7:9} fontWeight="900" fontFamily="inherit" letterSpacing=".6">{cog}</text>
+          <text x="46" y="72" textAnchor="middle" fill={S.col2} fontSize="34" fontWeight="900" fontFamily="inherit">{S.num}</text>
+          <g clipPath="url(#sag2461)"><rect x="-30" y="0" width="26" height="104" fill="url(#luce2461)" style={{animation:"cpm2461Luce 1.2s ease-in-out .8s both"}}/></g>
+        </svg>
+      </div>
+      <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out .9s both"}}>{S.flag} {S.nation} · numero {S.num} · presenza n. {S.caps+1}</div>
+    </div>);}
+  else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+      {Array.from({length:28},(_, i)=><span key={"st"+i} style={{position:"absolute",left:((i*37+i*i*7)%96+2)+"%",top:((i*17+i*i*3)%48+2)+"%",width:i%5?2:3,height:i%5?2:3,borderRadius:RAD.pill,background:"#ffffff",opacity:.25+((i*13)%6)/10,pointerEvents:"none"}}/>)}
+      <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>{S.torneo}{S.host?" · "+S.host:""} · la notte prima</div>
+      <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,textTransform:"uppercase",animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both"}}>{S.fase==="final"?"Finale":"Semifinale"}</div>
+      <div style={{display:"flex",alignItems:"center",gap:SP.md,fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo,animation:"cpm2461In .5s ease-out .8s both"}}>
+        <span>{S.flag}</span><span style={{fontSize:FS.bodyLg}}>{S.nation}</span><span style={{fontSize:FS.small,color:_C2461.oro}}>contro</span><span style={{fontSize:FS.bodyLg}}>{S.opp}</span><span>{S.oppFlag}</span></div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.oro,fontWeight:FW.bold,animation:"cpm2461In .5s ease-out 1.3s both"}}>{S.fase==="final"?"Domani si gioca per il titolo":"Domani c'è in palio la finale"}</div>
+    </div>);
+  else if(k==="fine"){const oro=S.esito==="campione",arg=S.esito==="finale";
+    corpo=(<div key="fi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+      {oro&&Array.from({length:26},(_, i)=><span key={"cf"+i} style={{position:"absolute",left:((i*37)%100)+"%",top:"-6%",width:5+(i*7)%4,height:(5+(i*7)%4)*1.6,borderRadius:RAD.xs,
+        background:["#fcd34d","#f8fafc",S.col,S.col2,"#16a34a","#38bdf8"][i%6],animation:"cpmFesta942 "+(2.2+((i*13)%16)/10).toFixed(2)+"s linear infinite",animationDelay:(-((i*29)%40)/10).toFixed(2)+"s",pointerEvents:"none"}}/>)}
+      {oro&&flash(8,5)}
+      <div style={{fontSize:FS.hero,lineHeight:1,animation:"cpm2461Zoom .8s cubic-bezier(.2,0,0,1) both"}}>{oro?"🏆":arg?"🥈":S.flag}</div>
+      <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · "+S.host:""}</div>
+      <div style={{fontSize:FS.display,fontWeight:FW.black,lineHeight:1.1,maxWidth:"80%",margin:"0 auto",overflowWrap:"anywhere",textTransform:"uppercase",color:oro?_C2461.oro:arg?"#d7dde6":_C2461.testo,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .3s both"}}>{S.titoloGrande}</div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .5s ease-out 1s both"}}>{S.flag} {S.nation}{S.opp?(oro?" batte ":" contro ")+S.opp+" "+S.oppFlag:""}</div>
+    </div>);}
+  else if(k==="numeri")corpo=(<div key="nu" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.lg,textAlign:"center"}}>
+      <div style={{...occh,color:_C2461.fioco}}>Il tuo {S.torneo}</div>
+      <div style={{display:"flex",justifyContent:"center",gap:SP.md}}>
+        {[[S.gare,"gare"],[S.gol,"gol"],[S.voto||"–","voto medio"]].map((v,i)=>(<div key={"nm"+i} style={{flex:1,maxWidth:104,padding:SP.md+"px "+SP.xs+"px",borderRadius:RAD.md,
+          background:"rgba(255,255,255,0.07)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.2+i*0.3).toFixed(2)+"s both"}}>
+          <div style={{fontSize:FS.display,fontWeight:FW.black,color:i===1&&S.gol>0?_C2461.oro:_C2461.testo,fontVariantNumeric:"tabular-nums"}}>{v[0]}</div>
+          <div style={{fontSize:FS.caption,color:_C2461.fioco,textTransform:"uppercase",letterSpacing:.6}}>{v[1]}</div></div>))}
+      </div>
+      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
+      <div style={{fontSize:FS.subhead,lineHeight:1.4,color:_C2461.testo,maxWidth:330,margin:"0 auto",fontStyle:"italic",animation:"cpm2461In .6s ease-out 1s both"}}>«{S.frase}»</div>
+    </div>);
+  else if(k==="cammino")corpo=(<div key="ca" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.sm,maxWidth:320,width:"100%",margin:"0 auto"}}>
+      <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>Il cammino fin qui</div>
+      {(S.cammino||[]).map((x,i)=>(<div key={"cm"+i} style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+        background:"rgba(255,255,255,0.06)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.3+i*0.45).toFixed(2)+"s both"}}>
+        <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase",minWidth:78}}>{x.et}</span>
+        {x.f&&<span style={{fontSize:FS.subhead,lineHeight:1}}>{x.f}</span>}
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.semibold,color:_C2461.testo,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.o||""}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:chi&&!x.ok?"#fca5a5":_C2461.testo,fontVariantNumeric:"tabular-nums"}}>{x.d}</span></div>))}
+      {vig&&<div style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,background:_C2461.oro,
+        animation:"cpm2461In .4s ease-out "+(0.3+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>
+        <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oroScuro,textTransform:"uppercase",minWidth:78}}>{S.fase==="final"?"Finale":"Semifinale"}</span>
+        <span style={{fontSize:FS.subhead,lineHeight:1}}>{S.oppFlag}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{S.opp}</span>
+        <span style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:_C2461.oroScuro}}>domani</span></div>}
+      {vig&&S.golT!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2463)&&<div data-cpm="gol2463" style={{textAlign:"center",fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.testo,marginTop:SP.xs,
+        animation:"cpm2461In .4s ease-out "+(0.6+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>{S.golT>0?"I tuoi gol nel torneo: "+S.golT:"Il tuo primo gol nel torneo può arrivare domani"}{S.capitano?" · con la fascia al braccio":""}</div>}
+    </div>);
+  else if(k==="ct")corpo=(<div key="ct" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.lg}}>
+      <div style={{...occh,color:_C2461.fioco}}>Riunione tecnica · albergo della squadra</div>
+      <div style={{width:72,height:72,borderRadius:RAD.pill,background:S.col,border:"3px solid "+S.col2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.display}}>📋</div>
+      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
+      <div style={{fontSize:FS.subhead,lineHeight:1.4,color:_C2461.testo,maxWidth:330,fontStyle:"italic",animation:"cpm2461In .6s ease-out .5s both"}}>«{S.frase}»</div>
+    </div>);
+  else if(k==="tifosi")corpo=(<div key="tf" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,maxWidth:330,width:"100%",margin:"0 auto"}}>
+      <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>{chi?"Sul tuo telefono, dopo il fischio":"Sul tuo telefono, a mezzanotte"}</div>
+      {(S.tifosi||[]).map((x,i)=>(<div key={"tf"+i} style={{alignSelf:i%2?"flex-end":"flex-start",maxWidth:"86%",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.lg,
+        background:i%2?S.col:"rgba(255,255,255,0.10)",border:"1px solid "+(i%2?S.col2:_C2461.riga),animation:"cpm2461In .45s ease-out "+(0.3+i*0.9).toFixed(2)+"s both"}}>
+        <div style={{fontSize:FS.caption,fontWeight:FW.black,color:i%2?(S.col2==="#fff"?"#ffffff":S.col2):_C2461.oro}}>{x[0]}</div>
+        <div style={{fontSize:FS.bodyLg,color:_C2461.testo,lineHeight:1.35}}>{x[1]}</div></div>))}
+      <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.oro,textAlign:"center",animation:"cpm2461In .4s ease-out "+(chi?"2.2s":"3s")+" both"}}>{chi?(S.esito==="campione"?"Una notte da ricordare per sempre.":"Si torna al club. La maglia resta tua."):"Spegni il telefono. Domani tocca a te."}</div>
+    </div>);
+  else if(k==="girone")corpo=(<div key="gi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,textAlign:"center"}}>
+      <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · in "+S.host:""}</div>
+      <div style={{fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo}}>Il tuo girone</div>
+      <div style={{display:"flex",flexDirection:"column",gap:SP.sm,maxWidth:300,width:"100%",margin:"0 auto"}}>
+        {[{n:S.nation,f:S.flag,io:true},...S.girone].map((x,i)=>(
+          <div key={"g"+i} style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
+            background:x.io?S.col:"rgba(255,255,255,0.06)",border:"1px solid "+(x.io?S.col2:_C2461.riga),animation:"cpm2461In .4s ease-out "+(0.15+i*0.25).toFixed(2)+"s both"}}>
+            <span style={{fontSize:FS.h,lineHeight:1}}>{x.f}</span>
+            <span style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:x.io?(S.col2==="#fff"?"#ffffff":S.col2):_C2461.testo}}>{x.n}</span>
+            {x.n===S.opp&&<span style={{marginLeft:"auto",fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase"}}>{S.idx>0?"Prossima":"Prima partita"}</span>}
+          </div>))}
+      </div>
+      <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out 1.4s both"}}>{S.idx>0?"La prossima è contro "+S.opp+".":"Si comincia contro "+S.opp+"."}</div>
+    </div>);
+  const ultimo=b>=beats.length-1;
+  return(
+    <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,display:"flex",flexDirection:"column",
+      padding:"calc(env(safe-area-inset-top,0px) + "+SP.md+"px) "+SP.lg+"px calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",boxSizing:"border-box",overflow:"hidden",cursor:"pointer",userSelect:"none"}}>
+      <style>{_CSS2461}</style>
+      <div style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44}}>
+        <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{dati.titolo}</div>
+        <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
+          border:"1px solid rgba(255,255,255,0.28)",background:"rgba(0,0,0,0.35)",color:_C2461.testo,fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>
+      </div>
+      {(torneo||vig||chi)&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
+        <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
+        <div style={{flex:1,background:"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
+          <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" al "+S.torneo+(S.host?" in "+S.host:"")+" · "+S.gol+" gol per "+S.eroe):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" del "+S.torneo+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per il {S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
+        </div>
+      </div>}
+      {corpo}
+      <div style={{display:"flex",justifyContent:"center",gap:SP.xs,marginTop:SP.sm}}>
+        {beats.map((x,i)=><span key={"p"+i} style={{width:i===b?22:8,height:6,borderRadius:RAD.pill,background:i<=b?_C2461.oro:"rgba(255,255,255,0.25)",transition:"width .25s"}}/>)}
+      </div>
+      {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
+        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{chi?"Torna al club":vig?(S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?(S.idx>0?"Verso la partita":"Verso la prima partita"):"Verso la partita"}</button>}
+    </div>);
+}
+if(typeof window!=='undefined'){window.__CPM_SCENA2461F=scena2461;}
 function _NationalCallupScreenOld235({data,onPlay}){
   const{nation,isFirst,newCaps,opp:dataOpp}=data;
   const nd=NAT_DATA[nation]||{flag:"🏳",col:"#1e40af",col2:"#fff",opp:"Avversario"};
@@ -2332,7 +2632,35 @@ function CardSfide390({player}){const at=sfide390Attive(player);if(!at.length)re
       <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d}{a.m>1&&!a.fatta?" · "+a.v+"/"+a.m:""}{a.fatta&&a.season?" · compiuta nella stagione "+a.season:""}</div>
       {a.m>1&&!a.fatta&&<div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>}
     </div>))}
+    {(()=>{const x=sfide2434Attive(player),fa=x.filter(a=>a.fatta),ap=x.filter(a=>!a.fatta).slice(0,3);/* [giro 2434] niente muro di righe: le raggiunte in UNA riga, solo le prossime tre ancora aperte */return(<React.Fragment>
+      {fa.length>0&&<div data-cpm="sfide2433-fatte" style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder,fontSize:FS.caption,color:TH.txGreen,fontWeight:FW.bold}}>✓ Da campione: {fa.length} su {x.length} · {fa.map(a=>a.t).join(" · ")}</div>}
+      {ap.map(a=>(<div key={a.id} data-sfida2433={a.id} style={{padding:"8px 0",borderTop:"1px solid "+TH.cardBorder}}>
+        <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{a.e} {a.t}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{a.d} · {a.v}/{a.m}</div>
+        <div style={{height:4,borderRadius:RAD.pill,background:TH.cardBorder,marginTop:6}}><div style={{width:Math.round(100*a.v/a.m)+"%",height:4,borderRadius:RAD.pill,background:TH.accentText}}/></div>
+      </div>))}
+    </React.Fragment>);})()}
   </Card>);}
+/* [giro 2434 · PO-2661] SFIDE DA CAMPIONE, la seconda ondata delle «Sfide da grande» (corsa intera sulla 7.999.707: un eroe nel grande club sta 1°-4° ogni anno
+   e le quattro sfide del 390 per lui sono fuori portata — «coppa con un club piccolo» e «titolo all'estero» non si possono fare dal club in cui sta — o lontane,
+   cento presenze in Nazionale a 4 l'anno). Otto tappe (presenze 200/300/400/500, titoli 3/5, coppe europee 2/3: nella corsa lunga cadono verso le stagioni 5, 6, 7, 9, 11 e 12) che crescono con la carriera vincente, dalle stesse liste (trofei, presenze), stesso passo, stesso premio
+   e stessa voce nel diario; salvate in p.sfide2433={fatte:[{id,season}]}. Mostrate in coda alla card «Sfide da grande». Rosso __CPM_NO_G2434. */
+const SFIDE2434=[
+  {id:"pres200",e:"🛡️",t:"200 presenze in carriera",d:"Duecento partite giocate, col club e con la Nazionale.",premio:{pop:4,mor:5},prog:p=>({v:Math.min(200,p.totalMatches||0),m:200})},
+  {id:"euro2",e:"⭐",t:"2 coppe europee",d:"Due coppe europee vinte in carriera.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(2,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:2})},
+  {id:"pres300",e:"🛡️",t:"300 presenze in carriera",d:"Trecento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:5},prog:p=>({v:Math.min(300,p.totalMatches||0),m:300})},
+  {id:"titoli3",e:"🏆",t:"3 titoli di lega",d:"Tre campionati vinti in carriera.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&!t.type).length),m:3})},
+  {id:"pres400",e:"🛡️",t:"400 presenze in carriera",d:"Quattrocento partite giocate, col club e con la Nazionale.",premio:{pop:5,mor:6},prog:p=>({v:Math.min(400,p.totalMatches||0),m:400})},
+  {id:"titoli5",e:"🏆",t:"5 titoli di lega",d:"Cinque campionati vinti in carriera.",premio:{pop:6,mor:6},prog:p=>({v:Math.min(5,(p.trophies||[]).filter(t=>t&&!t.type).length),m:5})},
+  {id:"euro3",e:"👑",t:"3 coppe europee",d:"Tre coppe europee vinte in carriera.",premio:{pop:7,mor:7},prog:p=>({v:Math.min(3,(p.trophies||[]).filter(t=>t&&t.type==="euro").length),m:3})},
+  {id:"pres500",e:"🛡️",t:"500 presenze in carriera",d:"Cinquecento partite giocate: una carriera da leggenda.",premio:{pop:8,mor:8},prog:p=>({v:Math.min(500,p.totalMatches||0),m:500})}
+];
+const sfide2434Attive=p=>{if(typeof window!=="undefined"&&(window.__CPM_NO_G2434||window.__CPM_NO_G390))return[];if((p.proStatus||"u18")!=="pro"||(p.season||1)<5)return[];
+  const f=((p.sfide2433&&p.sfide2433.fatte)||[]);return SFIDE2434.map(d=>{const g=f.find(x=>x.id===d.id),r=d.prog(p);return{...d,fatta:!!g||r.v>=r.m,season:g&&g.season,v:r.v,m:r.m};});};
+const passoSfide2434=p=>{const at=sfide2434Attive(p);if(!at.length)return null;let fatte=(p.sfide2433&&p.sfide2433.fatte)||[];const msgs=[];let q=p;
+  at.forEach(a=>{if(a.fatta&&!fatte.some(x=>x.id===a.id)){fatte=[...fatte,{id:a.id,season:p.season||1}];msgs.push(a.e+" Sfida compiuta: "+a.t+"!");
+    q={...q,popularity:clamp((q.popularity||20)+a.premio.pop,0,100),morale:clamp((q.morale||70)+a.premio.mor,0,100),diary:capDiary([...(q.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:a.e,headline:"Sfida compiuta: "+a.t,body:"S."+(p.season||1)+" · "+a.d,color:TH.goldText}])};}});
+  if(!msgs.length)return null;return{p:{...q,sfide2433:{fatte}},msgs};};
 /* [giro 1137 · PO-435] TRAGUARDI DI GOL FINO A 500 (decisione di Antonio 21/12, «Si, falla»). A 150/200/300/400/500 gol di carriera:
    messaggio (modale del traguardo), MAGLIA CELEBRATIVA nei colori del club del momento, VOCE NELL'ALBO (card del Profilo + diario) e FESTA DEI TIFOSI
    (popolarita' e morale). Salvato p.golTappe435=[{gol,season,week,club,c,c2,msg}] (facoltativo; idempotente per gol). Rosso: __CPM_NO_G435. */
@@ -2759,13 +3087,17 @@ const generateLeagueNews=(player)=>{
   const items=[];
   const lead=sd[0],sec=sd[1];
   const gap=Math.max(0,(lead.pts||0)-(sec.pts||0));
+  /* [giro 2489] in 3 carriere da due stagioni «Miglior attacco» uscì 108 volte, «La difesa più solida» 101, «Momento nero» 92, sempre
+     con la stessa frase: ora tre forme ciascuna dal seme della settimana, e una notizia su di te (marcatori, digiuno) quando c'e' il
+     fatto. Rosso window.__CPM_NO_G2489: le frasi di prima. */
+  const _no2489=typeof window!=="undefined"&&!!window.__CPM_NO_G2489;const _f2489=(k,arr)=>_no2489?arr[0]:arr[Math.abs(hashStr(`${player.season||1}_${wk}_${k}_n2489`))%arr.length];
   items.push({e:"🏆",txt:gap<=2?`Lotta al titolo apertissima: ${nm(sec)} ${gap===0?"a pari punti con":`a ${gap===1?"un punto":gap+" punti"} da`} ${nm(lead)}.`:`${nm(lead)} capolista a quota ${lead.pts||0} punti: +${gap} su ${nm(sec)}.`});
   const bestAtk=[...sd].sort((a,b)=>(b.gf||0)-(a.gf||0))[0];
-  if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`});
+  if(bestAtk&&(bestAtk.gf||0)>0)items.push({e:"⚽",txt:_f2489("atk",[`Miglior attacco della lega: ${nm(bestAtk)} con ${bestAtk.gf} gol fatti.`,`Nessuno segna come ${artClub1426(nm(bestAtk),"")}: ${bestAtk.gf} gol in ${quanti1426(bestAtk.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(bestAtk),""))} ha l'attacco più prolifico: ${bestAtk.gf} reti finora.`])});
   const bestDef=[...sd].sort((a,b)=>(a.ga||0)-(b.ga||0))[0];
-  if(bestDef)items.push({e:"🧤",txt:`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${bestDef.ga||0} gol subiti in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`});
+  if(bestDef){const _ga=bestDef.ga||0,_gs=_no2489?`${_ga} gol subiti`:quanti1426(_ga,"gol subito","gol subiti");items.push({e:"🧤",txt:_f2489("def",[`La difesa più solida è ${artClub1426(nm(bestDef),"di")}: ${_gs} in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`,`Muro ${artClub1426(nm(bestDef),"di")}: solo ${_gs} in ${quanti1426(bestDef.played||0,"giornata","giornate")}.`,`Contro ${artClub1426(nm(bestDef),"")} si segna poco: ${_gs}, la miglior difesa della lega.`])});}
   const last=sd[sd.length-1];
-  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`});
+  if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:_f2489("ult",[`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(last),""))} è in fondo alla classifica: ${quanti1426(last.pts||0,"punto","punti")} in ${quanti1426(last.played||0,"giornata","giornate")}.`,`Ultimo posto per ${nm(last)}, fermo a ${quanti1426(last.pts||0,"punto","punti")}.`])});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
     if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
@@ -2774,6 +3106,13 @@ const generateLeagueNews=(player)=>{
   if(!items.length)return[];
   const s0=Math.abs(hashStr(`${player.season||1}_${wk}_ln731`));
   const out=[];for(let i=0;i<Math.min(3,items.length);i++)out.push(items[(s0+i*2)%items.length]);
+  /* [giro 2489] la notizia su di te va per prima quando c'e' il fatto: posto fra i marcatori (2°-5°) o digiuno di almeno 3 gare giocate di campionato */
+  if(!_no2489)try{const S=String(player.name||"").split(" ").slice(-1)[0];const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;let me=null;
+    const ix=sc?sc.findIndex(x=>x&&(x.isPlayer||x.name===player.name)):-1;
+    if(ix>=1&&ix<=4&&(sc[ix].goals||0)>0){const d=(sc[0].goals||0)-(sc[ix].goals||0);me=`${S} è ${["","secondo","terzo","quarto","quinto"][ix]} fra i marcatori con ${quanti1426(sc[ix].goals,"rete","reti")}${d>0?", a "+quanti1426(d,"rete","reti")+" da "+sc[0].name:", a pari con "+sc[0].name}.`;}
+    if(!me){const MH=(player.matchHistory||[]).filter(m=>m&&!m.cup&&!m.euro&&!m.national&&!m.injured&&(typeof giocata2488!=="function"||giocata2488(m)));let z=0;for(let i=MH.length-1;i>=0&&!((MH[i].goals)|0);i--)z++;
+      if(z>=3&&z<MH.length)me=_f2489("dig",[`${S} non segna in campionato da ${z} partite.`,`Digiuno per ${S}: ${z} partite di campionato senza gol.`,`${z} gare a secco in campionato per ${S}: la piazza aspetta il suo gol.`]);}
+    if(me&&S){out.unshift({e:"🗞️",txt:me,k:"eroe2489"});out.length=Math.min(out.length,3);}}catch(_e){}
   /* [PO-394] con la lotta salvezza aperta la prima notizia e' della piazza: tifosi in ansia o in contestazione, con i punti veri */
   try{const L=typeof lottaSalvezza394==="function"?lottaSalvezza394(player,wk):null;
     if(L&&L.attiva){const club=player.club?.n||"la squadra",d=L.distanza,pt=x=>x===1?"un punto":x+" punti";
@@ -2979,7 +3318,7 @@ const MISTER_PRIMAVERA_2244={
   volo:["Stai facendo le cose per bene. Adesso falle anche quando nessuno guarda.","Di sopra mi hanno chiesto il tuo nome. Io ho risposto: «Lasciatemelo ancora un po'».","Bravo. Ma sabato ti conoscono già: dovrai trovare qualcosa di nuovo.","In questo momento ti riesce tutto. È la settimana giusta per provare il piede debole.","Ti do qualche pallone in più da giocare. Usali per far segnare anche gli altri.","Hai il passo giusto. Non correre a guardare la prima squadra: guarda la prossima palla.","Continua così e il problema sarà mio: trovarti avversari alla tua altezza."],
   crisi:["Le ultime non sono andate. Succede a tutti quelli che poi ce la fanno.","Ripartiamo dal controllo e dal passaggio. Le cose semplici non tradiscono mai.","Hai la testa piena. Questa settimana ti chiedo una cosa sola: divertiti con la palla.","Dopo l'allenamento ti fermi con me dieci minuti. Guardiamo due azioni, senza processi.","Non ti giudico per tre partite. Ti giudico per come ti alleni dopo tre partite così.","Stai cercando la giocata difficile per farti perdonare. Fai quella giusta e basta.","Un ragazzo che sbaglia va bene. Uno che si nasconde no: voglio vederti chiedere palla."],
   norma:["Settimana piena: tecnica martedì, partitella giovedì. Arriva dieci minuti prima.","I compiti prima, il campo dopo. Su questo con me non si tratta.","Lavoriamo su come ti smarchi: la palla arriva a chi si fa trovare.","Questa settimana ti voglio sentire in campo. Parlare è già giocare.","Cura i primi due tocchi. A questa età fanno tutta la differenza.","Chi sta attento alla lavagna corre la metà. Io la spiego una volta sola.","Niente di speciale in programma: allenarsi bene è già la cosa speciale.","Oggi si gioca a due tocchi. Chi pensa prima di ricevere si diverte, gli altri rincorrono.","I palloni li riporta dentro chi arriva ultimo. Vale anche per chi segna.","Ho messo un'ora di palle inattive. Noiosa, sì. Poi sabato mi ringraziate.","Prova una cosa nuova in allenamento, ogni giorno. In partita porti solo quelle che riescono.","Guarda come si muove chi gioca nel tuo ruolo, qui e di sopra. Poi fallo a modo tuo.","I genitori fuori dal cancello, le scuse fuori dallo spogliatoio. Dentro si lavora.","Chi gioca bene si nota. Chi corre per un compagno si ricorda."]};
-const MISTER_PRO_472={kaput:["Sei a pezzi. Riposo assoluto — non si allena in queste condizioni.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],
+const MISTER_PRO_472={kaput:["Sei a pezzi. Riposo assoluto: in queste condizioni non ci si allena.","Ho visto i dati del GPS: sei in riserva. Questa settimana scarico totale.","Niente eroismi: le gambe vanno ricaricate. Ci penso io col preparatore.","Fermati. Un giocatore spremuto così si fa male: recupero e basta.","Ti guardo camminare e mi basta: questa settimana non tocchi il campo.","Il fisioterapista ti prende in cura. Voglio indietro il giocatore fresco, non l'eroe stanco.","Zero partitelle. Massaggi, sonno e alimentazione: il resto lo rimandiamo."],
   stanco:["Stai spingendo troppo. Lavoro leggero e poi recupero.","Gestiamo il carico: metà campo e piscina, la brillantezza va protetta.","Regime ridotto in settimana: mi servi fresco alla prossima.","Un po' di stanchezza si vede. Alleggeriamo, senza esagerare.","Meglio prevenire: settimana calibrata, niente strappi inutili.","Ti tengo a scartamento ridotto. Alla domenica devi arrivare pimpante.","Occhio ai carichi: la condizione è un tesoro, non la buttiamo via ora."],
   volo:["Stai volando — intensifico il lavoro tecnico per sfruttare il momento.","Il momento è d'oro: aggiungo rifinitura e palle inattive, cavalchiamolo.","Chi è in fiducia deve toccare più palloni: settimana ad alta intensità tecnica.","Sei in fiducia e si vede: lavoriamo sulle giocate che ti stanno riuscendo.","Non cambio nulla di quello che funziona, ci metto solo un po' di brillantezza in più.","Quando uno è così, va assecondato: più libertà negli esercizi offensivi.","Continua a fare quello che fai. Io aggiungo solo qualche schema per te."],
   crisi:["Dobbiamo migliorare. Doppio lavoro tecnico e fisico.","Ripartiamo dalle basi: possesso, movimenti, letture. Testa bassa.","Settimana di lavoro sporco: video, campo e ancora video. Ti rimetto in carreggiata.","Analisi degli errori e poi campo: voglio vederti reagire con i fatti.","Ti serve fiducia: lavoriamo su cose semplici che ti riescano bene.","Rivediamo insieme le ultime gare. Poi si suda per correggere.","Niente panico: torniamo all'essenziale e da lì risaliamo, passo dopo passo."],
@@ -3273,6 +3612,7 @@ function _g1640(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G164
 /* [giro 1642 · PO-1869] prima di ogni provino «Inizia il provino» stava sotto il bordo (a 384x758 si vedeva a meta', a 360x640 col testo +30%
    per niente) e l'altoparlante in alto a destra copriva il passo 3 «Scegli il club». Ora il tasto e' nel piede fermo e i passi lasciano
    ai lati lo spazio dell'altoparlante. Rosso window.__CPM_NO_G1642. */
+function _g2255(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2255);}catch(_e){return true;}}
 function _g1642(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1642);}catch(_e){return true;}}
 function _g1641(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G1641);}catch(_e){return true;}}
 const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
@@ -3284,6 +3624,15 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? Accanto al tasto in cima c'è «Simula»: dopo aver vissuto la settimana, fa giocare la partita da sola e ti dà subito il risultato («Simula e avanza la settimana»). In Home «Vai al prossimo momento» simula da solo le partite di routine e si ferma su quelle che contano, sulle scelte e sulle offerte: lo puoi fermare quando vuoi."},
   {icon:"💪",title:"Allenamento e fatica",text:"Ogni settimana il mister prepara il piano di allenamento: vivendo le settimane i tuoi attributi crescono. Tieni d'occhio la barra FATICA: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto arrivano offerte di trasferimento: valuta minutaggio, crescita e prestigio del club prima di decidere, puoi sempre rifiutare. Questa guida la rivedi quando vuoi dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
+]:(_g2255()&&_g1640()/* il rosso del 1640 torna alle frasi del 1365 */?[
+  /* [giro 2255 · PO-2482, prima mezz'ora di un giocatore nuovo] dopo le offerte la guida chiedeva 8 «Avanti» prima della Home: ora 4
+     schede con le stesse cose che servono il primo giorno (tasto in cima, settimana, partita e salienti, Simula e salto). Va via la scheda del
+     mercato: l'offerta si spiega da sola quando arriva. Ogni scheda sotto i 240 caratteri (guida-1365), stessi nomi dei tasti (guida-922/1640).
+     Rosso __CPM_NO_G2255 = le 8 schede del giro 1365. */
+  {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento. Il tasto grande in cima è sempre la tua prossima mossa: se non sai cosa fare, premi quello. La barra in basso ti porta a Stagione, Club, Carriera, Agente e Ufficio."},
+  {icon:"🏁",title:"La tua settimana",text:"Il primo giorno premi «Avvia Stagione»: tutto in una schermata sola o un passo alla volta. Poi ogni settimana: «Vivi la Settimana», la partita se c'è, e «Avanza Settimana». Oltre 80 di fatica rischi un infortunio."},
+  {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto diventa «Gioca»: seguila tutta o «Gioca solo i momenti salienti». Quando l'azione arriva a te la partita si ferma: a volte ti sposti con le frecce, poi scegli la giocata."},
+  {icon:"⏩",title:"Poco tempo?",text:"«Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» (dopo 2 partite) si ferma solo su ciò che conta. Guida di nuovo: ingranaggio ⚙️. Buona carriera!"},
 ]:[
   /* [giro 1365 · PO-1592] la guida del primo giorno detta a chi non sa nulla: frasi piu' corte, niente «2D»/«3D» ne' «attributi»,
      stessi otto passi e stessi nomi dei tasti (guardiano guida-922). Rosso __CPM_NO_G1365 = i testi di prima. */
@@ -3292,10 +3641,10 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🏁",title:"La tua settimana",text:_g1640()?"Il primo giorno premi «Avvia Stagione»: presentazione, maglia e il resto in una schermata sola o un passo alla volta. Poi ogni settimana: «Vivi la Settimana», la partita se c'è, e «Avanza Settimana».":"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Puoi seguirla tutta, con la cronaca, oppure scegliere «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce."},
   {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la partita si ferma e decidi tu: a volte prima ti sposti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta a te e al punto del campo in cui sei."},
-  {icon:"⏩",title:"Avanzamento veloce",text:_g1640()?"Hai poco tempo? «Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti.":"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
+  {icon:"⏩",title:"Avanzamento veloce",text:_g1640()?"Hai poco tempo? «Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti"+(typeof window!=="undefined"&&window.__CPM_NO_G2254?".":" (compare dopo 2 partite)."):"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
   {icon:"💪",title:"Allenamento e fatica",text:"Vivendo le settimane cresci. Tieni d'occhio la fatica: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto altri club ti cercano: guarda quanto giocheresti, quanto cresceresti e il prestigio del club. Puoi sempre rifiutare. Rivedi questa guida dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
-]):[
+])):[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento con il sogno di diventare campione. Ogni settimana conta — allenati, gioca le partite e scrivi la tua storia."},
   {icon:"📋",title:_no190("A")?"La Dashboard":"La Home",text:_no190("A")?"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Opzioni.":"Qui trovi statistiche, obiettivi e la tua settimana. La barra in basso ti porta su Stagione (classifica, calendario e coppe), Club, Carriera, Agente e Ufficio."},/* [7.331.0 collaudo PO «il wizard va aggiornato»] via i nomi inglesi di tab che non esistono più */
   {icon:"⚽",title:"Gioca le Partite",text:"Quando in settimana c'è una partita, il tasto GIOCA ti porta in campo: vivi i momenti decisivi in 3D e decidi tu il risultato. Ogni gol, assist e trofeo resta nel tuo diario di carriera."},/* [7.331.0 collaudo PO «le partite non si possono saltare, non è corretta la scritta»] */
@@ -4210,6 +4559,22 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2488] «tre partite a secco» contava anche le gare non giocate: squalificato (misurato: «Terza partita di fila a secco» con
+   l'ultima saltata per squalifica), fuori in tribuna, svincolato. Giocata = come per i post (importante853): voto presente, senza
+   squalifica ne' svincolo. Rosso window.__CPM_NO_G2488: conta tutte come prima. */
+function giocata2488(m){if(typeof window!=="undefined"&&window.__CPM_NO_G2488)return true;return !!(m&&m.rating!=null&&!m.squalificato&&!m.svincolato);}
+if(typeof window!=="undefined")window.giocata2488=giocata2488;
+/* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
+   stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
+   dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */
+function sostegno2427(lg,nome,sn,wk){const vec=`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`;
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G2427)return vec;
+    let z=0;for(let i=(lg||[]).length-1;i>=0&&!((lg[i]&&lg[i].goals)||0);i--)z++;if(z<3)return vec;
+    const F=[`Da ${z} partite non segni e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`,
+      `${nome} ti aspetta all'uscita dagli spogliatoi: «Sei a secco da ${z} partite, e allora? Non cancellano niente. Continua ad attaccare la porta, il resto viene da sé.»`,
+      `Dopo l'allenamento ${nome} resta a tirare con te: «Lo so, sono ${z} partite. Smetti di contarle e torna a divertirti.»`];
+    return F[Math.abs(((sn||1)*31+(wk||1))|0)%F.length];}catch(e){return vec;}}
+if(typeof window!=="undefined")window.sostegno2427=sostegno2427;
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_gNaz1783(n);/* [giro 1783] anche qui l'Italia vuole l'apostrofo */if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;

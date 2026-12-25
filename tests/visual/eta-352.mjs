@@ -23,7 +23,7 @@ const REGOLE = [
   { k: 'nuovo', re: /ti porta in giro per la città|Trovi casa vicino al centro sportivo|Inizi a studiare la lingua locale|l'unico senza «l'orologio della squadra»|non c'erano ancora le tue/ },
   { k: 'primi', re: /per la prima volta nello stadio grande|al primo anno parla il campo/ },
   { k: 'primaNaz', re: /per la prima volta in una lista ufficiale della nazionale/ },
-  { k: 'veterano', re: /la tradizione l'hai portata tu|ti chiede i segreti del mestiere|trattieni il ragazzo|Un ragazzo della Primavera si ferma dopo l'allenamento/ /* [giro 1363] vita_30_giovane (cond. eta' >= 30): il veterano che spiega il suo rito a un ragazzo */ },
+  { k: 'veterano', re: /la tradizione l'hai portata tu|ti chiede i segreti del mestiere|In ritiro con la Nazionale (?:un compagno più giovane|il più giovane)|trattieni il ragazzo|Un ragazzo della Primavera si ferma dopo l'allenamento/ /* [giro 1363] vita_30_giovane (cond. eta' >= 30): il veterano che spiega il suo rito a un ragazzo */ },
 ];
 const GIUDICE = {
   giovane: (s) => s.age <= 27,
@@ -37,6 +37,9 @@ const NEUTRI = [
   [/ragazzo della Primavera ti chiede|giocatore della primavera ti chiede/i, "l'eroe e' il piu' grande: condizione «pro»"],
   [/vecchio video da ragazzino/, 'ricordo, vale a ogni eta\''],
   [/ragazzi della scuola calcio|ai suoi ragazzi|Due ragazzi del tuo primo|ispirare i giovani|i ragazzi ripetono/, "i ragazzi sono altri, l'eroe e' il modello"],
+  [/ragazzo della Primavera (?:con cui|a cui)/, "seguito di un aiuto dato dall'eroe, gia' «pro» (giro 2393)"],
+  [/veterano che ti allena in privato/, "seguito entro 14 settimane di un evento gia' limitato per eta' (giro 2393)"],
+  [/campetto dove hai cominciato/, "i ragazzini sono altri, l'eroe torna a trovarli (giro 2457)"],
   [/karaoke d'iniziazione per i nuovi/, "l'eroe guarda, non e' il nuovo"],
   [/vecchio idolo|vecchio massaggiatore|vecchi tempi/, "il vecchio e' un altro"],
   [/Rimarrai qui con noi per anni|il ritiro|appendo gli scarpini|ultima stagione|L'ultima/i, 'addio: condizione sulla stagione annunciata'],

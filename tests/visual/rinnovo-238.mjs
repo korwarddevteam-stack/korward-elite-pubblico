@@ -47,9 +47,17 @@ const chiudiRiepilogo = (page) => page.evaluate(() => { const b = [...document.q
 async function richiamo(page, visti) { for (let i = 0; i < 6; i++) { const n = await page.evaluate(() => { const c = document.querySelector('[data-cpm="richiamo198-corpo"]'); return c ? c.getAttribute('data-n') : null; });
   if (n) { const st = await stato(page); visti.push(`n${n}@W${st.w}`); await clicca(page, '[data-cpm="richiamo198-dopo"]'); await sleep(500); return true; } await sleep(150); } return false; }
 
+/* la partita chiave della settimana, simulata come il giocatore (Home o finestra prepartita) */
+async function simulaChiave(page) { 
+  /* [giro 2386] a settimana non vissuta la Home dice «prima vivi la settimana»: si vive, si risponde alle finestre che apre, poi si simula */
+  for (let k = 0; k < 6 && await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled && /vivi la settimana/i.test(b.innerText)); }); k++) {
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => !x.disabled && /vivi la\s+settimana/i.test(x.innerText)); if (b) b.click(); }); await sleep(1500);
+    await page.evaluate(() => { try { window.__CPM_CAREER.scegli(0); } catch (e) {} window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); }); await sleep(1500); }
+  if (!(await page.$('[data-cpm="simula-conferma"]'))) { await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }).catch(() => {}); await sleep(500); }/* [giro 1006] il riepilogo copre la Home */ if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(1500); }
+
 async function stagione(rosso) {
   const t0 = Date.now(); const { page, errors } = await apri(rosso);
-  const fermate = {}, rinnovo = [], visti = []; let corse = 0;
+  const fermate = {}, rinnovo = [], visti = []; let corse = 0, chiaviHome = 0;
   await richiamo(page, visti);
   while (corse < 90) {
     let st = await stato(page);
@@ -62,6 +70,13 @@ async function stagione(rosso) {
         await page.evaluate(() => { const v = document.querySelector('.cpm-velo150'); const b = v && [...v.querySelectorAll('button')].find(x => !x.disabled); if (b) b.click(); }); await sleep(500); }
       st = await stato(page);
     }
+    /* [giro 2386 · PO-2613] dal giro 1457, quando la partita di QUESTA settimana e' una partita chiave il tasto e' spento di proposito e dice
+       «la partita chiave è questa settimana: giocala qui sotto»: due partite chiave in settimane di fila sono la norma. Il guardiano si
+       arrendeva li' (stagione ferma alla 27 o alla 37): ora fa quello che dice il gioco, simula la partita dalla Home e riprende. Se la
+       settimana non avanza dopo tre tentativi il blocco e' vero e si dichiara. */
+    if (st.motivo && /partita chiave è questa settimana/.test(st.motivo)) {
+      let avanti = false; for (let k = 0; k < 3 && !avanti; k++) { await simulaChiave(page); const s2 = await stato(page); avanti = s2.w > st.w || s2.s > st.s; }
+      chiaviHome++; if (avanti) continue; fermate['partita chiave non simulabile'] = 1; break; }
     let preso = false; for (let k = 0; k < 6 && !preso; k++) { preso = await clicca(page, '[data-cpm="salta163-tasto"]'); if (!preso) { await chiudiRiepilogo(page); await sleep(400); if (k >= 1) { /* una finestra col velo (es. «Il mister ti cerca») copre il tasto: si risponde come il giocatore, con la prima scelta */ if (await richiamo(page, visti)) continue; await page.evaluate(() => { const v = document.querySelector('.cpm-velo150'); const b = v && [...v.querySelectorAll('button')].find(x => !x.disabled); if (b) b.click(); }); } await sleep(600); } }
     if (!preso) { const dg = await page.evaluate(() => [...document.querySelectorAll('[data-cpm]')].filter(e => /modal|richiamo|velo|nego|offerta/i.test(e.getAttribute('data-cpm'))).map(e => e.getAttribute('data-cpm')).slice(0, 8).join(',') + ' | ' + (document.querySelector('[role=dialog]') ? document.querySelector('[role=dialog]').innerText.slice(0, 160) : '')); await page.screenshot({ path: 'out/rinnovo-238-blocco.png', fullPage: false }); fermate['testo'] = await page.evaluate(() => document.body.innerText.slice(0, 400)); fermate['diagnosi'] = dg + ' err=' + ultimoErr + ' tasto=' + st.tasto + ' spento=' + st.spento;
       fermate['tasto spento: ' + st.motivo] = (fermate['tasto spento: ' + st.motivo] || 0) + 1; break; }
@@ -72,7 +87,7 @@ async function stagione(rosso) {
     const motivo = f ? f.motivo : '?'; fermate[motivo] = (fermate[motivo] || 0) + 1;
     if (motivo === 'rinnovo') rinnovo.push(`W${f.w}`);
     await richiamo(page, visti);
-    if (motivo === 'partita chiave') { if (!(await page.$('[data-cpm="simula-conferma"]'))) { await page.evaluate(() => { const b = [...document.querySelectorAll('[data-cpm="salta163-riepilogo"] button')].pop(); if (b) b.click(); }).catch(() => {}); await sleep(500); }/* [giro 1006] il riepilogo copre la Home */ if (!(await clicca(page, '[data-cpm="simula-conferma"]')) && !(await clicca(page, '[data-cpm="simula-v2"]')))/* [giro 1006] senza finestra si simula dalla Home */ await page.getByText('Simula partita', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(1500); }
+    if (motivo === 'partita chiave') await simulaChiave(page);
     else if (motivo === 'fine stagione') break;
     else { await page.evaluate(() => { try { window.__CPM_CAREER.scegli(0); } catch (e) {} window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); });
       if (motivo === 'mercato') await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); if (p.transferSaga && !p.transferSaga.delivered) window.__CPM_CAREER.patch({ transferSaga: null }); });
@@ -82,7 +97,7 @@ async function stagione(rosso) {
   const fin = await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return { s: p.season, w: p.week, n: (p.richiamo198 && p.richiamo198.s === 3) ? p.richiamo198.n : 0, righe: (p.log || []).filter(l => /Il presidente ti richiama/.test(l)).length, rif: p.rinnRif165b }; });
   try { const el = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('cpm-errlog') || '[]'); } catch (e) { return []; } }); for (const x of el) errors.push(`registro: ${x.kind} · ${x.msg} · ${String(x.stack || '').slice(0, 300)} · ${String(x.extra || '').slice(0, 300)}`); } catch (e) {}
   await page.close();
-  return { corse, fermate, rinnovo, visti, fin, errors, sec: Math.round((Date.now() - t0) / 1000) };
+  return { corse, chiaviHome, fermate, rinnovo, visti, fin, errors, sec: Math.round((Date.now() - t0) / 1000) };
 }
 
 let ok = true; const esiti = [];

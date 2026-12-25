@@ -50,7 +50,7 @@ async function gala(H) { /* il gala di fine stagione si attraversa col tasto, co
 }
 /* ───────── casi di carriera ───────── */
 async function prestito() {
-  const c = 'prestito'; const H = await nuova(c, { age: 21, ovr: 62, stats: STATS(62), contract: { duration: 3, wage: 5000, expiresAtSeason: 3 } });
+  const c = 'prestito'; const H = await nuova(c, { age: 20, ovr: 55, squadRole: 'riserva', stats: STATS(55), contract: { duration: 3, wage: 5000, expiresAtSeason: 3 } });
   let visto = false, accettato = false;
   for (let k = 0; k < 6 && !H.err.length; k++) await H.step();
   for (let i = 0; i < 60 && !accettato; i++) {
