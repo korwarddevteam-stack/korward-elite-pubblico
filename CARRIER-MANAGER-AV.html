@@ -67341,6 +67341,40 @@ const stato1902={gala:null};if(typeof window!=='undefined')window.__CPM_G1902W=s
 function kitPres1902(casa,due){const b={shirt:'#262b36',shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'};if(!_g1902())return b;const l=h=>{const c=_rgb573(h);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
   return Object.assign(b,{stile:'giacca',pantaloni:'#1f2430',camicia:'#f3f4f6',cravatta:l(casa)<150?casa:(l(due)<150?due:'#1f3a5f'),scarpe:'#0d0d0f'});}
 /* i tifosi: sei abiti di tutti i giorni; il club sta in una felpa, in un maglione a fascia e nelle sciarpe */
+/* [giro 2535 · PO-2762 — rosso __CPM_NO_G2535, guardiano pullman-gente-2535] CHI ASPETTA IL PULLMAN. Misurato: per tutta la scena meta' dello schermo
+   e' piazza vuota, le persone sono solo le figure leggere dall'altra parte della strada. Qui dodici tifosi veri (corpi leggeri, abiti e clip da tifoso,
+   sciarpa del club) di spalle fra le panchine e i paletti: seguono il pullman col corpo mentre passa. Stanno ai lati di
+   cio' che va letto: muso, nome sulla fiancata e insegna restano liberi a pullman fermo. Si preparano uno per volta senza velare la scena; la cronologia
+   li aspetta al massimo 1,4 s, e chi arriva dopo entra solo dove la camera non guarda. passo(sc,dt,xBus) li muove. */
+const GENTE2535=[/* x, z, abito, clip, sciarpa */[-12.05,4.95,2,'rohr-clapping-hands-up',1],[-12.3,2.0,0,'rohr-hands-up-swaying',0],[-11.35,2.3,4,'rohr-standing-clapping',1],[-10.35,1.75,1,'rohr-fist-up-cheering',1],
+  [-4.6,2.15,0,'rohr-standing-clapping',1],[-3.75,2.8,3,'rohr-pointing-up-cheering',0],[-1.6,1.9,2,'rohr-swaying-arms',1],[-0.7,2.6,0,'rohr-clap-twice-hand-up',0],[1.7,2.05,4,'rohr-hands-up-looking-up',1],[4.3,2.5,1,'rohr-standing-clapping',1],[-9.0,8.8,0,'rohr-pointing-up-cheering',1],[-9.7,7.75,4,'rohr-clapping-and-agree',0]];
+function _g2535(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2535);}
+function gente2535(o){const {T,scene,cam,noi,noi2,seme,vivo,ZB}=o,F=[],P={F,pronti:false,errore:null,n:0,visti:0};const Y=0.17;
+  const fr=new T.Frustum(),m4=new T.Matrix4(),sf=new T.Sphere(new T.Vector3(),1.45),R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
+  if(typeof loadGLB!=='function'||typeof urlLod233!=='function'||typeof corpoCG23!=='function'||window.__CPM_GLB===false){P.pronti=true;return P;}
+  Promise.all([loadGLB(urlLod233('lod2')).catch(()=>null),loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null)]).then(([pk,rohr])=>{if(!vivo())return;if(!pk||!rohr){P.pronti=true;P.errore='modelli';return;}
+    let K=null;try{K=(typeof kitCG489==='function')?kitCG489(new Map()):null;}catch(_e){}
+    const cols=[noi,noi,noi2,'#2b3445','#e9e2d4','#5a2a2a'],pant=['#1f2937','#334155','#1e3a8a','#3f3f46'],gS=geoSciarpa2534(),mS=new T.MeshLambertMaterial({map:telaSciarpa2534(noi,noi2),side:T.DoubleSide,color:0xb4b4b4});
+    const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(0,0,0,0.7)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
+    const om=new T.InstancedMesh(new T.PlaneGeometry(1.15,0.85),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}),GENTE2535.length),d=new T.Object3D();om.name='ombre2535';om.frustumCulled=false;om.count=0;scene.add(om);P.ombre=om;
+    /* questa scena esce in lineare (outputEncoding di base), i corpi hanno trame sRGB: pelle color mattone e abiti quasi neri. Copie proprie della scena con la trama letta com'e' */
+    const mMat=new Map(),mTx=new Map(),chiaro=m=>{if(!m)return m;let q=mMat.get(m);if(q)return q;q=m.clone();q.onBeforeCompile=m.onBeforeCompile;q.customProgramCacheKey=m.customProgramCacheKey;if(m.map&&m.map.encoding===T.sRGBEncoding){let t=mTx.get(m.map);if(!t){t=m.map.clone();t.encoding=T.LinearEncoding;t.needsUpdate=true;mTx.set(m.map,t);}q.map=t;}else if(!m.map&&q.color)q.color.convertLinearToSRGB();mMat.set(m,q);return q;};
+    const gen=function*(){for(let i=0;i<GENTE2535.length;i++){const [x,z,si,nm,sc]=GENTE2535[i];try{const alt=1.64+R(i*7+1)*0.22,sh=cols[si],pa=pant[si%pant.length],av=corpoCG23(pk,{shirt:sh,shorts:pa,socks:pa,altezza:alt});if(!av)continue;
+        if(K){K._applyHyperKit(av,{shirt:sh,shorts:pa,socks:pa,shoes:'#24262b',pattern:'solid'},null);const ab=_g1902()?abitoTifoso1902(si,noi,noi2):{shirt:sh,c2:pa};if(K._vesti573g)yield* K._vesti573g(av,'tuta',ab);else if(K._vesti573)K._vesti573(av,'tuta',ab);}
+        try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('tifoso2535/'+seme+'/'+i)):null;if(ap){if(typeof cgCorporatura==='function')cgCorporatura(av,ap);if(typeof cgCapelli142==='function')cgCapelli142(av,ap);}}catch(_e){}
+        av.position.set(x,Y,z);av.rotation.y=Math.PI;const B=_ossa23(av);
+        if(sc&&B&&B.spine_03){av.updateMatrixWorld(true);const e=alt/1.8,q=new T.Mesh(gS,mS);q.applyMatrix4(new T.Matrix4().copy(B.spine_03.matrixWorld).invert().multiply(new T.Matrix4().compose(av.position,av.quaternion,new T.Vector3(e,e,e))));q.name='sciarpa2535';q.frustumCulled=false;B.spine_03.add(q);}
+        const mx=new T.AnimationMixer(av),cl=(rohr.animations||[]).find(a=>a&&a.name===nm);if(cl){const a=mx.clipAction(cl);a.play();a.time=R(i*29+3)*cl.duration;a.timeScale=0.82+R(i*31)*0.2;mx.update(0);}
+        av.traverse(q=>{if(!q.isMesh)return;q.frustumCulled=false;if(q.isSkinnedMesh)q.material=Array.isArray(q.material)?q.material.map(chiaro):chiaro(q.material);});/* decide il corpo intero, vedi giro 2534 */av.userData.tifoso2535=i;av.visible=false;_spento1074(av);
+        F.push({av,mx,B,acc:0,entra:false,off:(R(i*13)-0.5)*0.5});}catch(e){P.errore=String(e&&e.message||e).slice(0,90);}yield 1;}};
+    const G=gen(),giro=()=>{if(!vivo())return;const t0=performance.now();let q;do{q=G.next();}while(!q.done&&performance.now()-t0<40);if(!q.done){setTimeout(giro,0);return;}
+      for(const f of F){d.position.set(f.av.position.x,Y+0.025,f.av.position.z);d.rotation.set(-Math.PI/2,0,0);d.updateMatrix();om.setMatrixAt(F.indexOf(f),d.matrix);scene.add(f.av);}om.instanceMatrix.needsUpdate=true;P.n=F.length;P.pronti=true;};setTimeout(giro,0);}).catch(e=>{P.pronti=true;P.errore=String(e&&e.message||e).slice(0,90);});
+  let par=0;P.passo=(sc,dt,xb)=>{if(!F.length||!P.pronti)return;par^=1;cam.updateMatrixWorld(true);fr.setFromProjectionMatrix(m4.multiplyMatrices(cam.projectionMatrix,m4.copy(cam.matrixWorld).invert()));let vis=0,tutti=true;
+    for(let i=0;i<F.length;i++){const f=F[i],p=f.av.position;f.acc+=dt;sf.center.set(p.x,p.y+0.95,p.z);const dentro=fr.intersectsSphere(sf);if(!f.entra&&(sc<=0.15||!dentro))f.entra=true;f.av.visible=f.entra&&dentro;if(!f.entra)tutti=false;if(!f.av.visible)continue;vis++;
+      let a=Math.atan2(xb-p.x,ZB-p.z)+f.off;if(a<0)a+=Math.PI*2;a=Math.max(Math.PI-0.95,Math.min(Math.PI+0.95,a));f.av.rotation.y+=(a-f.av.rotation.y)*Math.min(1,dt*(sc<=0.15?60:2.4));
+      if((i&1)===par){f.mx.update(f.acc);f.acc=0;try{_spalle146(f.B);}catch(_e){}}}
+    if(P.ombre)P.ombre.count=tutti?F.length:0;P.visti=vis;};
+  return P;}
 /* [giro 2534 · PO-2761 — rosso __CPM_NO_G2534, guardiano parata-gente-2534] LA GENTE DELLA PARATA DA VICINO. Misurato: per i primi dieci secondi la
    camera sta sul marciapiede sinistro e ha davanti 5-7 persone sparse, una ogni due metri, senza un colore del club addosso, in mezzo alla strada.
    Gli stessi 48 corpi di sinistra ora stanno in quattro file nei 48 u davanti alla camera (prima in due file lungo 96 u, meta' in fondo dove c'e' gia' la
@@ -77015,6 +77049,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     if(_g1180()){try{_pullman1180({T,scene,bus,tela,R,noi,noi2,loro,mv:scene.userData._mv1180,escludi:[bus,...bandiere],ora:ora1362,fondo:G.facciata1315&&G.facciata1315.fondo,ora:ora1362});}catch(_e){console.warn('pullman1180',_e);}}
     if(_g1759()){try{_pull1759({T,scene,R,tela,ora:ora1362});}catch(_e){console.warn('viaggi1759',_e);}}
     let bagnato1900=null;if(_g1900())window.__CPM_V1900={scena:'pullman',opachi:_opachi1900(T,scene)};if(_g1900()&&ora1362!=='day'){const q=ora1362==='dusk'?0.55:1;bagnato1900=_bagnato1900(T,scene,[[-46,34,-9.7,0.9,0.03]],[[0,3.4,-22.5,6.6,'#ffc27a',1.0*q],[-20,6.7,-10,0.2,'#ffe2b0',0.8*q],[4,6.7,0,0.2,'#ffe2b0',0.6*q],[-42,41,-47,3,'#ffffff',0.6*q],[42,41,-47,3,'#ffffff',0.6*q],[0,19,-24,24,loro,0.25*q],[0,0.95,-5.4,0.3,'#fff2d0',0.9*q],[0,0.95,-7.2,0.3,'#fff2d0',0.9*q]]);}
+    const gente35=_g2535()?gente2535({T,scene,cam,noi,noi2,seme,vivo:()=>alive,ZB:-6.3}):null;G.gente2535=gente35;
     bus.rotation.y=Math.PI;/* il muso guarda verso -x: arriva da destra e si ferma davanti all'ingresso */
     const X0=62,XF=0,ZB=-6.3;const posBus=s=>{if(s<=0)return X0;if(s>=TEMPI1020.arrivo)return XF;const u=s/TEMPI1020.arrivo;return XF+(X0-XF)*Math.pow(1-u,2.2);};
     bus.position.set(X0,0,ZB);
@@ -77035,8 +77070,9 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       for(let i=0;i<bandiere.length;i++){const tb=bandiere[i]._tela,pa=tb.geometry.attributes.position;for(let j=0;j<pa.count;j++){const xx=pa.getX(j);pa.setZ(j,0.12*Math.sin(xx*2.2-sc*5+i)*(xx+1.2)/2.4);}pa.needsUpdate=true;}cam.lookAt(mira);
       for(const t of tifo1738)t.passo(sc,0.6);if(fumo1738){const a=Math.min(1,Math.max(0,(sc-0.3)/1.2));fumo1738.m.visible=a>0.01;fumo1738.U.uT.value=sc+9;fumo1738.U.uA.value.set(a,0);}
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sc;U.uEx.value=0.55+0.25*Math.sin(sc*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
+      if(gente35&&gente35.passo)gente35.passo(sc,dt,x);
       _antiZ1241(scene,'pullman',renderer);renderer.render(scene,cam);fot++;
-      if(!G.pronta){G.pronta=true;}
+      if(!G.pronta&&(!gente35||gente35.pronti||now-(G.tPrimo||(G.tPrimo=performance.now()))>1400)){G.pronta=true;G.attesa2535=Math.round(now-(G.tPrimo||now));}/* [giro 2535] la gente in primo piano, se fa in tempo: al massimo 1,4 s dalla fine del primo fotogramma, quello che compila */
       if(s>=0&&(fot%3===0||!G.bus.length)){cam.updateMatrixWorld(true);_v.set(x,1.9,ZB).project(cam);_t.set(x,3.9,ZB).project(cam);_b.set(x,0,ZB).project(cam);
         G.bus.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3)]);
         if(G.bus.length>400){G.bus.shift();G.quadro.shift();}}
