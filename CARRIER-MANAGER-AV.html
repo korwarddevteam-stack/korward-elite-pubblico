@@ -17078,6 +17078,94 @@ const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuv
       :<button type="button" data-cpm="sugg929-chiudi" className="cpm-focus" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.sm,padding:0,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center",letterSpacing:"0.04em"}}>Tocca per continuare</button>}
     </div></div>;
 };
+/* [giro 2655 · PO-2882, richiesta PO 25/12 «Il wizard alla prima partita deve essere super utile e comprensibile»] LA GUIDA ALLA PRIMA PARTITA.
+   S'impara facendo: una cosa alla volta, nel momento in cui serve, con l'elemento vero illuminato e il resto dello schermo in ombra. Nelle
+   lezioni «fai» il foro lascia passare il tocco sul tasto vero e la lezione si chiude da sola quando la cosa e' fatta; nelle lezioni «leggi»
+   basta «Ho capito». Mentre si legge il tempo e' fermo (LiveMatch: pausa in gioco fluido, `fermo2655` negli highlight).
+   Una lezione esce solo se il suo elemento e' a schermo e niente lo copre (elementFromPoint): mai sopra un'altra finestra. Una lezione che in
+   quella scena non serve (scena senza frecce, calcio piazzato senza numeri) aspetta la scena dopo, anche nel provino o nella partita dopo.
+   Memoria in localStorage `cpm-guida2655` {attiva,saltata,visti}: parte da sola al primo provino, si salta, si rivede dalla pausa e
+   dall'ingranaggio. Sul banco (?cpmtest=1) e' spenta: la accende window.__CPM_GUIDA2655. Rosso __CPM_NO_G2655 = la nuvoletta di prima. */
+const _g2655=()=>typeof window!=='undefined'&&!window.__CPM_NO_G2655&&(!_CPM_TEST||!!window.__CPM_GUIDA2655);
+const LEZIONI2655=[
+  {id:"inizio",attende:true,sel:'[data-cpm="solo-166-velo"],[data-cpm="campo2d"]',testo:()=>document.querySelector('[data-cpm="solo-166-velo"]')?"La partita corre veloce. Quando la palla arriva a te si ferma, e scegli tu cosa fare.":"Questo puntino sei tu. Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare."},
+  {id:"mossa",fai:true,sel:'[data-cpm="dpad"],[data-g2655="pad-pc"]',testo:()=>"Tocca una freccia per spostare il tuo giocatore."},
+  {id:"scegli",fai:true,sel:'[data-cpm="scegli"]',testo:()=>"Ora tocca «Scegli» per vedere cosa puoi fare."},
+  {id:"numero",sel:'[data-g2655="numero"]',ctx:'[data-cpm="scelta-v2"]',testo:()=>"Il numero è la tua bravura in quella giocata, da 1 a 99. Più è alto, più spesso riesce."},
+  {id:"rischio",sel:'[data-cpm="rv389"]',ctx:'[data-cpm="scelta-v2"],[data-g2655="scelte-pc"] button',testo:()=>"Qui leggi il rischio e cosa ci guadagni. «Più sicura» riesce più spesso di «Più rischiosa»."},
+  {id:"tempo",sel:'[data-cpm="tempo-hl-v2"],[data-cpm="pressione"]',ctx:'[data-cpm="scelte"],[data-cpm="mossa"]',testo:()=>"Questa barra è il tempo per scegliere. Se si svuota, l'avversario arriva prima di te."},
+  {id:"scelta",fai:true,sel:'[data-cpm="scelte-righe"],[data-g2655="scelte-pc"]',testo:()=>"Tocca la giocata che preferisci. Il tempo è fermo: fai con calma."},
+  {id:"esito",sel:'[data-cpm="voto-hl-v2"]',ctx:'[data-cpm="esito"]',rit:1800,testo:d=>(d.ok?"Bravo! ":"Capita a tutti, si riprova. ")+"Questo è il tuo voto, da 4 a 10: lo alzano giocate riuscite, gol e assist."},
+  {id:"energia",attende:true,sel:'[data-g2655="energia"]',rit:700,testo:()=>"Questa è la tua energia: ogni giocata ne toglie un po'. Quando è bassa, la palla ti arriva meno spesso."},
+  {id:"voto",porta:true,attende:true,sel:'[data-g2655="voto-finale"]',rit:700,testo:()=>"Il tuo voto finale. Se è alto, i club ti notano e giochi di più."},
+  {id:"avanti",fai:true,porta:true,attende:true,sel:'[data-g2655="avanti"]',testo:()=>"Dopo ogni partita vedi com'è andata. Poi tocca qui per andare avanti."},
+  {id:"fiducia",porta:true,attende:true,sel:'[data-cpm="gradini235-home"] > *:first-child',rit:700,testo:()=>"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
+];
+const CHIAVE2655="cpm-guida2655";
+const leggi2655=()=>{try{const s=JSON.parse(localStorage.getItem(CHIAVE2655)||"null");return s&&typeof s==="object"?{...s,visti:s.visti||{}}:null;}catch(_e){return null;}};
+const scrivi2655=s=>{try{localStorage.setItem(CHIAVE2655,JSON.stringify(s));}catch(_e){}try{window.dispatchEvent(new Event("cpm2655"));}catch(_e){}};
+const avvia2655=()=>{if(_g2655()&&!leggi2655())scrivi2655({attiva:true,visti:{}});};/* primo provino di chi non l'ha mai vista */
+const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera?{voto:true,avanti:true}:{},tot:carriera?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
+/* pronte: le lezioni che adesso hanno senso, decise da chi chiama; scena: chiave della scena in corso */
+function useGuida2655(pronte,scena,dati){
+  const [st,setSt]=React.useState(leggi2655);const [salta,setSalta]=React.useState({});const [bene,setBene]=React.useState(null);const [su,setSu]=React.useState(null);
+  React.useEffect(()=>{const f=()=>setSt(leggi2655());window.addEventListener("cpm2655",f);return()=>window.removeEventListener("cpm2655",f);},[]);
+  React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1500);return()=>clearTimeout(t);},[bene]);
+  const viva=_g2655()&&!!st&&!!st.attiva&&!st.saltata;const visti=(st&&st.visti)||{};
+  const l=viva?LEZIONI2655.find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
+  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!LEZIONI2655.every(x=>v[x.id])});if(parola)setBene(parola);
+    try{if(window.__CPM_G2655)window.__CPM_G2655.push({fatta:id,t:Date.now()});}catch(_e){}};
+  const chiudi=()=>{scrivi2655({...(leggi2655()||{visti:{}}),attiva:false,saltata:true});setBene("Guida saltata. La ritrovi quando metti in pausa.");};
+  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||LEZIONI2655.length;
+  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
+    {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
+      <div style={{background:TH.success,color:"#06210f",fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
+  return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
+}
+const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
+  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),torna=React.useRef(null);
+  const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
+  React.useEffect(()=>{let vivo=true;
+    const giro=()=>{if(!vivo)return;const R=radice.current;if(!R)return;
+      /* il puntino dell'eroe sul campo 2D: la tela dice dov'e' (src/15) */
+      const punto=e=>{const q=e.__eroe2655;if(!q||performance.now()-q.t>1500&&!mostrata.current)return null;const r=e.getBoundingClientRect(),s=r.width/(e.clientWidth||r.width);return new DOMRect(r.left+(q.x-q.r)*s,r.top+(q.y-q.r)*s,q.r*2*s,q.r*2*s);};
+      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):e.getBoundingClientRect();
+      const vis=e=>{if(!rett(e))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>1&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden";};
+      const e=[...document.querySelectorAll(l.sel)].find(vis);const eta=Date.now()-t0.current;
+      if(!e&&l.porta&&!portata.current){const f=document.querySelector(l.sel);const sc=f&&f.closest(".cpm-scroll"),h=document.elementFromPoint(innerWidth/2,innerHeight*0.6);/* mai spostare la pagina sotto una finestra aperta */
+        if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
+      if(!mostrata.current){
+        let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
+          const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
+        if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
+        mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
+      }
+      if(!e){if(!l.fai)return;setB(null);return;}
+      const o=R.getBoundingClientRect(),z=(o.width/R.offsetWidth)||1,r=!(l.ctx&&e.closest(l.ctx))?rett(e):e.closest(l.ctx).getBoundingClientRect(),a=rett(e),m=l.fai&&r.height>300?0:6;/* foro: la riga o la scheda intera (il fumetto non la copre mai); anello: la cosa di cui si parla */
+      const W=R.offsetWidth,H=R.offsetHeight,x1=Math.max(0,(r.left-o.left)/z-m),y1=Math.max(0,(r.top-o.top)/z-m),x2=Math.min(W,(r.right-o.left)/z+m),y2=Math.min(H,(r.bottom-o.top)/z+m);
+      const h=nuvola.current?nuvola.current.offsetHeight:170;
+      const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
+      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-y)<2?q:{x1,y1,x2,y2,y,ax,ay,aw,ah});
+    };
+    giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
+    return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
+  /* tastiera: mentre si legge i tasti non devono arrivare alla scena sotto */
+  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)onAvanti();}};
+    window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[!!b]);// eslint-disable-line
+  const ombra=st=><div data-g2655="ombra" onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",background:"rgba(4,7,16,0.72)",pointerEvents:"auto",...st}}/>;
+  return <div ref={radice} data-cpm="guida2655" data-lezione={l.id} data-pausa417ok="" style={{position:"fixed",inset:0,zIndex:99990,pointerEvents:"none"}}>{b&&<>
+    <style>{"@keyframes cpmAnello2655{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.55)}50%{box-shadow:0 0 0 7px rgba(245,196,81,.12)}}@keyframes cpmScossa2655{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){[data-g2655=anello],[data-g2655=nuvola]{animation:none!important}}"}</style>
+    {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
+    {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
+    <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      <div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>
+      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>Ho capito</button>}
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
+        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
+    </div></>}</div>;
+};
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel
    primo incontro, stesso impianto) le risposte erano tasti «lg» (13 px sopra e sotto, 71 px su due righe) e le parole avevano interlinea
    1,6: al telefono del PO (testo ~10% piu' grande del banco) l'ultima risposta toccava il bordo e la finestra scorreva. Stesso testo e
@@ -52777,6 +52865,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         if(_fuori953&&_dis953)_t953.violazioni++;
         _t953.attivo=st.eroe?(st.eroe.attivo!==false):null;}}catch(_e){}
       if(M.e&&_eroeInCampo953){
+        try{if(cRef.current)cRef.current.__eroe2655={x:CX(M.e),y:CY(M.e),r:r*1.22+9,t:performance.now()};}catch(_e){}/* [giro 2655] la guida illumina il tuo puntino */
         const casaE=eroeLato!=='away';
         if(padrone===21||(st.poss&&st.poss.eroe)){g.beginPath();g.arc(CX(M.e),CY(M.e),r*1.22+4.2,0,Math.PI*2);
           if(typeof window!=="undefined"&&window.__CPM_NO_ANELLO12){g.strokeStyle="rgba(253,224,71,"+(0.45+0.45*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();}else{g.save();g.setLineDash([3,2.5]);g.strokeStyle="rgba(255,255,255,"+(0.55+0.4*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();g.restore();}/* [7.999.12 collaudo PO «i portatori di palla in giallo sembrano ammoniti»] anello BIANCO TRATTEGGIATO: il giallo e' il colore del cartellino */}
@@ -55230,7 +55319,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      del velo PAUSA; un tocco chiude e riprende. Mai in hl_*. Le chiavi viste si consegnano alla carriera allo smontaggio (niente setPlayer a partita in corso). */
   /* [giro 2654] «Come si gioca» arriva al calcio d'inizio del PRIMO provino, quando serve; in carriera le due strade e la giocata si conoscono
      gia' da tre provini (ripasso: guida nell'ingranaggio). Rosso __CPM_NO_G2654 = nuvolette «partita» e «saliente» alla prima gara di carriera. */
-  const _on929=_g2654()?(context==="trial"&&primoProvino&&_g929()):(!!onTip929&&context!=="trial"&&!primoProvino&&_g929());
+  const _on929=_g2654()?(context==="trial"&&primoProvino&&_g929()&&!_g2655()/* [giro 2655] la guida a passi prende il posto della nuvoletta */):(!!onTip929&&context!=="trial"&&!primoProvino&&_g929());
   const [visti929,setVisti929]=useState(()=>({...((player&&player.suggerimenti929)||{})}));
   const [tip929,setTip929]=useState(null);
   const nuovi929Ref=useRef({});const onTip929Ref=useRef(onTip929);onTip929Ref.current=onTip929;
@@ -55283,6 +55372,26 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _no210=typeof window!=='undefined'&&!!window.__CPM_NO_G210;
   const [pad210,setPad210]=useState(false);
   const _padVis210=!_no210&&isNarrow&&phase==="hl_choose"&&pad210&&movesLeft>0;
+  /* [giro 2655 · PO-2882] LA GUIDA ALLA PRIMA PARTITA (componente e testi in src/11). Qui si dice quali lezioni hanno senso adesso; `pausaT`
+     ferma i tempi degli highlight (movimento, scelta, esito) mentre si legge, senza la pausa vera che spegnerebbe i tasti da toccare. */
+  const _sit2655=situations&&situations[hlIdx];const _pad2655=!!_sit2655&&!_sit2655.lockMovement&&movesLeft>0;
+  const _vis2655=(leggi2655()||{visti:{}}).visti;
+  const _pronte2655=phase==="playing"?["inizio",...(_vis2655.esito?["energia"]:[])]
+    :phase==="hl_move"?(_pad2655?["mossa",...(_vis2655.mossa?["scegli"]:[])]:[])
+    :phase==="hl_choose"&&_sit2655?(_padVis210?(_vis2655.mossa?["scegli"]:[]):[...(isAimSit(_sit2655)?[]:[...(isNarrow?["numero"]:[]),"rischio"]),...(!_vis2655.scelta?["scelta"]:(isNarrow&&!_sit2655.lockMovement)?["tempo"]:[])])
+    :phase==="hl_result"&&outcome&&resultReveal&&_vis2655.scelta&&isNarrow?["esito"]:[];
+  const guida2655=useGuida2655(onBench?[]:_pronte2655,phase+"|"+hlIdx,{ok:!!(outcome&&outcome.ok)});
+  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655;
+  const mosse2655=useRef(null),ultima2655=useRef(null),pausa2655=useRef(null);
+  useEffect(()=>{const k=guida2655.k;
+    if(k==="mossa"){if(mosse2655.current==null)mosse2655.current=movesLeft;else if(movesLeft<mosse2655.current)guida2655.fatta("mossa","✓ Bene!");}else mosse2655.current=null;
+    if(phase==="hl_choose"&&!_padVis210&&_vis2655.mossa&&!_vis2655.scegli)guida2655.fatta("scegli");/* tasto premuto, o mosse finite */
+    if(phase==="hl_result"&&ultima2655.current==="scelta")guida2655.fatta("scelta","✓ Hai scelto!");ultima2655.current=k;
+  },[guida2655.k,phase,movesLeft,_padVis210]);// eslint-disable-line
+  useEffect(()=>{const k=phase==="playing"?(guida2655.k==="inizio"&&document.querySelector('[data-cpm="solo-166-velo"]')?"inizio"/* calcio d'inizio: fermo subito, coi soli momenti salienti la prima scena arriva in un secondo */:guida2655.mostrata):null;
+    if(k){if(!paused){if(pausa2655.current===k)guida2655.fatta(k);/* ripresa da tastiera: vale come letta */else{pausa2655.current=k;setPaused(true);}}}
+    else if(pausa2655.current){pausa2655.current=null;setPaused(false);}
+  },[guida2655.mostrata,guida2655.k,phase,paused]);// eslint-disable-line
   /* la barra del tempo della scheda: parte dall'ingresso in `hl_choose` (o dalla ripresa dopo la pausa), cosi' se la scheda delle giocate
      compare dopo il pad la barra mostra il tempo che RESTA, non un conto nuovo */
   const t0Scelta210Ref=useRef(0);const chiave210Ref=useRef("");const ritardo210Ref=useRef({k:"",v:0});
@@ -55296,9 +55405,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      «gia' avanti» (dubbio 2 del giro 221) e, col timer che riprende dal rimasto, timer accorciato. Entra nella chiave e nelle chiavi delle barre. */
   const ist229Ref=useRef({a:null,n:0});if(ist229Ref.current.a!==situations){ist229Ref.current.a=situations;ist229Ref.current.n++;}
   const _ist229=_no229?"":"|"+ist229Ref.current.n;
-  {const _k210=phase+"|"+hlIdx+"|"+(paused?1:0)+_ist229;if(chiave210Ref.current!==_k210){const _prev229=chiave210Ref.current;chiave210Ref.current=_k210;
-    if(phase==="hl_choose"&&!paused){if(!_no229&&_prev229===("hl_choose|"+hlIdx+"|1"+_ist229)&&trascorso229Ref.current.i===hlIdx)t0Scelta210Ref.current=Date.now()-trascorso229Ref.current.el;else t0Scelta210Ref.current=Date.now();trascorso229Ref.current={i:-1,el:0};}
-    else if(phase==="hl_choose"&&paused&&!_no229&&_prev229===("hl_choose|"+hlIdx+"|0"+_ist229))trascorso229Ref.current={i:hlIdx,el:Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()))};
+  {const _k210=phase+"|"+hlIdx+"|"+(pausaT?1:0)+_ist229;if(chiave210Ref.current!==_k210){const _prev229=chiave210Ref.current;chiave210Ref.current=_k210;
+    if(phase==="hl_choose"&&!pausaT){if(!_no229&&_prev229===("hl_choose|"+hlIdx+"|1"+_ist229)&&trascorso229Ref.current.i===hlIdx)t0Scelta210Ref.current=Date.now()-trascorso229Ref.current.el;else t0Scelta210Ref.current=Date.now();trascorso229Ref.current={i:-1,el:0};}
+    else if(phase==="hl_choose"&&pausaT&&!_no229&&_prev229===("hl_choose|"+hlIdx+"|0"+_ist229))trascorso229Ref.current={i:hlIdx,el:Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()))};
     if(_CPM_TEST&&typeof window!=='undefined'){try{const W=(window.__CPM_P229=window.__CPM_P229||[]);W.push({k:_k210,prev:_prev229,t:Date.now(),t0:t0Scelta210Ref.current,el:trascorso229Ref.current.el});if(W.length>60)W.shift();}catch(_e){}}/* [giro 229] testimone di collaudo: ogni cambio di chiave con l'inizio della scelta */}}
   /* [giro 221 PO-480] UNA SOLA FORMULA per il tempo dell'esitazione: il timer dell'auto-anticipo (16/12/9 s, 7.916) e le due barre
      «Pressione» (scheda delle giocate 7.905, scheda del movimento in hl_choose del giro 210) leggono questo valore, fissato all'ingresso
@@ -55306,7 +55415,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      piu' la durata della barra mentre il timer resta quello armato. Rosso window.__CPM_NO_G221 = barre col vecchio 9/6/4 s. */
   const _no221=typeof window!=='undefined'&&!!window.__CPM_NO_G221;
   const durEsit221Ref=useRef({k:"",v:9000});
-  const _durEsit221=()=>{const m=durEsit221Ref.current;const k=phase+"|"+hlIdx+"|"+(paused?1:0)+_ist229/* [giro 229] scena riaperta = durata ricalcolata */;if(m.k!==k){m.k=k;m.v=durataEsitazione221(defDistRef.current);}return m.v;};
+  const _durEsit221=()=>{const m=durEsit221Ref.current;const k=phase+"|"+hlIdx+"|"+(pausaT?1:0)+_ist229/* [giro 229] scena riaperta = durata ricalcolata */;if(m.k!==k){m.k=k;m.v=durataEsitazione221(defDistRef.current);}return m.v;};
   const _rit210=(k)=>{if(_no210)return 0;const m=ritardo210Ref.current;if(m.k!==k){m.k=k;m.v=Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()));}return m.v;};
   useEffect(()=>{setPad210(false);},[hlIdx]);
   useEffect(()=>{if(phase!=="hl_move"&&phase!=="hl_choose")setPad210(false);},[phase]);
@@ -57245,7 +57354,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
 
   // Pressure timer during hl_move — depletes over ~8s, auto-advances on expiry
   useEffect(()=>{
-    if(phase!=="hl_move"||paused)return;
+    if(phase!=="hl_move"||pausaT)return;
     const sit=situations[hlIdx];
     if(sit?.lockMovement||sit?.maxMoves===0)return; // no pressure on penalty/free kick
     const TOTAL=8000,STEP=100;
@@ -57268,7 +57377,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       else if(typeof window!=='undefined'&&window.__CPM_AUTOPLAY_ON&&window.__CPM_AP175&&(++apPassi175Ref.current)>=(window.__CPM_AP175.k|0)){clearInterval(iv);setPhase("hl_choose");}
     },STEP);
     return()=>clearInterval(iv);
-  },[phase,hlIdx,situations,paused]);// eslint-disable-line
+  },[phase,hlIdx,situations,pausaT]);// eslint-disable-line
   /* [7.227.0 #44 collaudo PO «non si vede poi la conclusione del compagno / in porta» — gi18/gi19 ×6]
      IN REVISIONE LA CATENA SI GIOCA. Il successo su dribbling/cross/assist converte in CHANCE e la
      conclusione vive nel SECONDO TEMPO (catena) che il wizard non giocava mai: il force-mode blocca
@@ -64075,8 +64184,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   // Post-highlight: durata DINAMICA in base ad azione/esito (4.85.0) — sostituisce il fisso 1s che
   // tagliava palla in volo e slow-mo. Sempre ≥ durata arco/slow-mo + tempo di lettura dell'esito.
   useEffect(()=>{
-    if(phase!=="hl_result"||paused)return;
-    resultShownRef.current=Date.now()+((outcome&&outcome.revealMs)||0);// [5.84.0 UX-3 · 5.92.0] la guardia anti-tap parte dal REVEAL
+    if(phase!=="hl_result"||pausaT)return;
+    if(!(_g2655()&&guida2655.visti.esito&&revealAt95.current))/* [giro 2655] ripresa dopo la lezione: l'esito e' gia' stato letto */resultShownRef.current=Date.now()+((outcome&&outcome.revealMs)||0);// [5.84.0 UX-3 · 5.92.0] la guardia anti-tap parte dal REVEAL
     const dur=postHighlightDuration(outcome,chosenAct)+Math.min((((outcome&&outcome.revealMs)||0)*0.5)|0,950);
     const _ckE103=(()=>{try{const _c=cineBusyRef.current;return(_c&&typeof _c.ck==='number')?_c.ck:null;}catch(_e){return null;}})();/* [giro 103] orologio di scena all'ingresso in hl_result: il tetto della chiusura vale anche contato da qui (dur + 6 s di scena) */// [5.92.1] la suspense vive DENTRO la finestra del result: compensa solo metà reveal, cap 950ms — durata totale sempre <4000 (guardia UX del check post-highlight)
     if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test(window.location.search||""))window.__CPM_RESULT_DUR=dur;// VISUAL-TEST
@@ -64172,11 +64281,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       _avanza461();
     },dur);
     return()=>{clearTimeout(t);if(t2)clearTimeout(t2);};
-  },[phase,hlIdx,paused]);// eslint-disable-line
+  },[phase,hlIdx,pausaT]);// eslint-disable-line
 
   // Auto-tackle: if player takes too long in hl_choose, defender steals
   useEffect(()=>{
-    if(phase!=="hl_choose"||paused)return;
+    if(phase!=="hl_choose"||pausaT)return;
     const sit=situations[hlIdx];
     if(!sit)return;
     if(sit.lockMovement)return; // no auto-tackle for set pieces (penalty/free kick)
@@ -64221,7 +64330,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       setPhase("hl_result");
     },baseDelay);
     return()=>clearTimeout(t);
-  },[phase,hlIdx,situations,clock,paused]);// eslint-disable-line
+  },[phase,hlIdx,situations,clock,pausaT]);// eslint-disable-line
 
   const curSit=situations[hlIdx];
   const winning=score.home>score.away,losing=score.home<score.away;
@@ -65700,12 +65809,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 </div>)}
               {/* Pause overlay */}
               {_g172&&audio172&&<div data-pausa417ok="" style={{display:"contents"}}><PannelloAudio172 onClose={_chiudiAudio172}/></div>}
+              {guida2655.nodo}
               {tip929==="saliente"&&paused&&phase==="playing"&&<Suggerimento929 k="saliente" dentro onChiudi={()=>_chiudi929("saliente")}/>/* [giro 929] la nuvoletta prende il posto del velo PAUSA */}
-              {paused&&!tip929&&!bugNote&&!(_g172&&audio172)&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&(
+              {paused&&!tip929&&!(phase==="playing"&&guida2655.k)&&!bugNote&&!(_g172&&audio172)&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&(
                 <div style={{position:"absolute",inset:0,background:"rgba(5,8,20,0.78)",backdropFilter:"blur(4px)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:30,cursor:"pointer"}} data-pausa417ok="" onClick={()=>setPaused(false)}>
                   <div style={{fontSize:38,marginBottom:6,filter:"drop-shadow(0 0 16px rgba(245,158,11,0.8))"}}>⏸</div>
                   <div style={{fontSize:FS.subhead,fontWeight:900,color:"#f59e0b",letterSpacing:3,textTransform:"uppercase",marginBottom:8}}>PAUSA</div>
                   <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.45)",letterSpacing:1}}>{(_g234()&&!_tastiera234())?"Tocca per riprendere":(_g300()?"Clicca per riprendere":"Premi P o tocca per riprendere")}{/* [giro 300 PO-553] via il nome del tasto; P funziona ancora */}</div>{/* [giro 234 PO-459 · G195-15] sul telefono il tasto P non c'e' */}
+                  {_g2655()&&<button type="button" data-cpm="rivedi2655" className="cpm-focus" onClick={e=>{e.stopPropagation();rivedi2655(context!=="trial");setPaused(false);}} style={{marginTop:22,minHeight:46,padding:"0 20px",borderRadius:RAD.sm,border:"1px solid rgba(255,255,255,0.28)",background:"rgba(255,255,255,0.08)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>📘 Rivedi la guida</button>}{/* [giro 2655] */}
                 </div>
               )}
               {/* HL intro stays on field as cinematic overlay */}
@@ -65835,7 +65946,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
                     {ZONES[zone]?.label&&<span style={{flexShrink:0,alignSelf:_g197?"flex-start":undefined,padding:"2px 8px",borderRadius:RAD.pill,background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",fontSize:FS.caption,fontWeight:800,color:"#cbd5e1",whiteSpace:"nowrap"}}>📍 {ZONES[zone]?.label}</span>}
                   </div>
-                  {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(paused?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:paused?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
+                  {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(pausaT?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:pausaT?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
                    :<div data-cpm="pressione" aria-label="Pressione" style={{height:4,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{height:"100%",width:(pressureBar*100)+"%",background:pressureBar>0.4?"#f59e0b":pressureBar>0.2?"#f97316":"#ef4444",borderRadius:RAD.pill,transition:"width 0.1s"}}/></div>)}
                   <div style={{display:"flex",alignItems:"center",gap:14,flexShrink:0}}>
                     {showDPad(curSit)&&<div data-cpm="dpad" style={{flexShrink:0}}><DPad onMove={handleDPad} dark size={44} v94 mosse={movesLeft}/></div>}
@@ -65959,12 +66070,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       </div>
                     </div>
                     {!curSit.lockMovement&&!_g197&&<div data-cpm="aiuto" style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec,flexShrink:0}}>Scegli prima che il marcatore arrivi</div>}
-                    {!curSit.lockMovement&&<div data-cpm="pressione" key={"press905-"+hlIdx+"-"+(paused?1:0)+_ist229} style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
+                    {!curSit.lockMovement&&<div data-cpm="pressione" key={"press905-"+hlIdx+"-"+(pausaT?1:0)+_ist229} style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
                       {/* il @keyframes cpmPress905 sta nello <style> della barra superiore (sempre montata qui): uno <style> DENTRO la scheda finiva nel textContent e la sonda leggeva un «%» che il giocatore non vede */}
                       {_g197?<div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:TINTE.sec,lineHeight:1.3}}>Pressione<span data-cpm="aiuto" style={{fontWeight:600}}>{_b1437?" · scegli in tempo":" · scegli prima che il marcatore arrivi"}</span></div>/* [giro 197] la riga di aiuto sale nella riga della barra: 22 px in piu' alle scelte, il tempo limite resta com'e' */
                        :<div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:TINTE.sec}}>Pressione</div>}
                       <div data-cpm="tempo-hl-v2" style={{position:"relative",height:4,borderRadius:RAD.pill,overflow:"hidden",background:TINTE.oro}}>
-                        <div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl905}ms linear forwards`,animationDelay:"-"+Math.min(_dl905,_rit210("press905-"+hlIdx+"-"+(paused?1:0)+_ist229))+"ms",animationPlayState:paused?"paused":"running"}}/>
+                        <div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl905}ms linear forwards`,animationDelay:"-"+Math.min(_dl905,_rit210("press905-"+hlIdx+"-"+(pausaT?1:0)+_ist229))+"ms",animationPlayState:pausaT?"paused":"running"}}/>
                       </div>
                     </div>}
                     {/* [7.902.0] LA LISTA SCORRE, LE RIGHE NO: `flex:"1 1 auto"` + `minHeight:0` sono quello che permette
@@ -65981,7 +66092,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                           <div style={{width:30,height:30,borderRadius:RAD.sm,background:TINTE.inc,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.bodyLg,flexShrink:0}}>{r.icon}</div>
                           <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:1}}>
                             <div style={_g197?{fontSize:FS.bodyLg,fontWeight:700,color:TINTE.testo,lineHeight:1.2,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.bodyLg,fontWeight:700,color:TINTE.testo,lineHeight:1.2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.txt}</div>{/* [giro 197] riga alta almeno 56 px che cresce col testo: c'e' posto per le scelte piu' lunghe di PO-389 senza puntini */}
-                            <div data-cpm={r.studio392?"studio392-tag":(r.piano381?"piano381-tag":undefined)} data-piano381={r.piano381&&r.studio392?"1":undefined} style={r.desc1303?{fontSize:FS.caption,fontWeight:500,color:TINTE.sec,lineHeight:1.3,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.caption,fontWeight:700,color:r.studio392?TINTE.blu:(r.piano381?TINTE.oro:TINTE.sec),letterSpacing:".06em",fontFamily:FONT_TV,textTransform:"uppercase",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.attr}</div>
+                            <div data-cpm={r.studio392?"studio392-tag":(r.piano381?"piano381-tag":undefined)} data-piano381={r.piano381&&r.studio392?"1":undefined} data-g2655={r.desc1303?undefined:"numero"} style={r.desc1303?{fontSize:FS.caption,fontWeight:500,color:TINTE.sec,lineHeight:1.3,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.caption,fontWeight:700,color:r.studio392?TINTE.blu:(r.piano381?TINTE.oro:TINTE.sec),letterSpacing:".06em",fontFamily:FONT_TV,textTransform:"uppercase",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.attr}</div>
                             {r.hint&&<div data-cpm="rv389" style={{fontSize:FS.caption,fontWeight:400,color:TINTE.sec,lineHeight:1.25,whiteSpace:"normal",overflowWrap:"anywhere"}}>{r.hint}</div>}{/* [giro 1138 PO-389] rischio · vantaggio · cosa succede se sbagli */}
                           </div>
                         </button>
@@ -66078,7 +66189,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{padding:"8px 10px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                   <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
-                    {showDPad(curSit)&&<DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/>}
+                    {showDPad(curSit)&&<div data-g2655="pad-pc"><DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/></div>}
                     <div style={{flex:1}}>
                       <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>📍 {ZONES[zone]?.label}{(!isNarrow&&!_dito292&&!_g300())?" · WASD":""}</div>
                       {!_no210&&!_g300()&&!isNarrow&&!_dito292&&showDPad(curSit)&&<div data-cpm="aiuto-diagonali" style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>Diagonali: due frecce insieme</div>}{/* [giro 210 PO-401 E] le diagonali da tastiera esistevano gia' ma nessun testo lo diceva */}
@@ -66110,7 +66221,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
 
               {/* hl_choose — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_choose"&&curSit&&(
-                <div style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
+                <div data-g2655="scelte-pc" style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                   <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   {/* DPad still visible in hl_choose when moves remain */}
                   {showDPad(curSit)&&(
@@ -66218,7 +66329,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <div style={{fontSize:FS.subhead,fontWeight:900,color:"#60a5fa",lineHeight:1}}>{mStats.assists}</div>
                     <div style={{fontSize:FS.caption,color:TINTE.sec}}>🎯 ASSIST</div>
                   </div>
-                  <div style={{textAlign:"center"}}>
+                  <div data-g2655="energia" style={{textAlign:"center"}}>
                     <div style={{fontSize:FS.body,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171",lineHeight:1}}>{energy}%</div>
                     <div style={{fontSize:FS.caption,color:TINTE.sec}}>⚡ ENERG.</div>
                   </div>
@@ -66270,7 +66381,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:5,paddingBottom:4,borderBottom:"1px solid rgba(255,255,255,0.07)"}}>
               <span style={{fontSize:FS.caption,fontWeight:900,color:"#4ade80"}}>⚽ {mStats.goals}</span>
               <span style={{fontSize:FS.caption,fontWeight:900,color:"#60a5fa"}}>🎯 {mStats.assists}</span>
-              <span style={{fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
+              <span data-g2655="energia" style={{fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
               <span data-cpm="voto-barra" style={{fontSize:FS.caption,fontWeight:900,color:_rc_cs}}>⭐ {_r_cs}</span>
               <span style={{fontSize:FS.caption,color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>📍 {ZONES[zone]?.label||zone}</span>
             </div>
@@ -86078,6 +86189,9 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
     else{el.style.padding="";el.style.overflowY="";if(!_no115("02"))el.style.paddingBottom="calc(14px + env(safe-area-inset-bottom,0px))";}/* [giro 115 G184-02] nei provini non c'e' barra di navigazione: i suoi 80 px di riserva non servono, l'azione scende in fondo */
     return()=>{el.style.padding="";el.style.overflowY="";};
   },[phase]);
+  /* [giro 2655 · PO-2882] la guida alla prima partita: parte al primo provino e finisce qui, sul voto e sul tasto per proseguire */
+  const _g55=useGuida2655(phase==="post"&&results.length===1?["voto","avanti"]:[],"post|"+results.length);
+  useEffect(()=>{if(trialNum===0&&results.length===0)avvia2655();},[]);// eslint-disable-line
   // 5.70.0 — contenitore match a ALTEZZA PIENA (come la carriera: height:100% + flex:1 attorno a LiveMatch),
   //   così il campo 3D riceve un'altezza reale invece di collassare.
   if(phase==="match")return<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}><div style={{textAlign:"center",padding:"6px 0",flexShrink:0}}><div style={{display:"inline-block",padding:"4px 16px",borderRadius:RAD.xl,background:TH.bgBlue,border:"1px solid "+(_no115("24")?"#bfdbfe":TH.bdBlue),fontSize:FS.caption,color:TH.brandText,fontWeight:700}} data-cpm="provino-cartellino">🎯 PROVINO {trialNum+1}/3</div></div><div className={(typeof window!=="undefined"&&window.__CPM_NO_G253)?undefined:"cpm-match-wrap"}/* [giro 253] LiveMatch apre la finestra nelle fasi DOM (pre-partita, formazioni) come in carriera */ style={{flex:1,minHeight:0,overflow:"hidden",display:"flex",flexDirection:"column"}}><MatchErrorBoundary><LiveMatch player={player} opponent={opp} context="trial" primoProvino={trialNum===0} prePartita246={true}/* [giro 246] il provino passa dalla schermata pre-partita */ onMatchEnd={onMatchEnd}/></MatchErrorBoundary></div></div>;
@@ -86092,7 +86206,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
       :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
     const _react=(_on915&&_m915.k>=3)?["Non la tua giornata migliore. I club però decidono sul totale dei tre provini.","Una prova onesta. I club ora pesano il totale dei tre provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]/* [giro 915] dopo il terzo non ci sono «prossimi provini» */:_on915?["Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.","Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]:_r>=7.5?"Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato.":_r>=6.5?"Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.":_r>=5.5?"Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.":"Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.";
     const _pieno02=!_no115("02"),_rie20=done&&!_no115("20")&&results.length>=3;
-    return <div key={_g2653()?"post2653":undefined}/* [giro 2653] riquadro nuovo, non quello della partita riusato: li' LiveMatch, uscendo, toglie `flex` dallo stile e il tasto restava a meta' schermo */ data-cpm="provino-post" style={_pieno02?{width:"100%",maxWidth:560,margin:"0 auto",minHeight:"100%",display:"flex",flexDirection:"column"}:{width:"100%",maxWidth:560,margin:"0 auto"}}>{_g427()&&<Altoparlante427/>}{/* [giro 427 PO-690] l'altoparlante fra un provino e l'altro (nella partita c'e' quello della barra) */}
+    return <div key={_g2653()?"post2653":undefined}/* [giro 2653] riquadro nuovo, non quello della partita riusato: li' LiveMatch, uscendo, toglie `flex` dallo stile e il tasto restava a meta' schermo */ data-cpm="provino-post" data-guida2655={_g55.k||undefined} style={_pieno02?{width:"100%",maxWidth:560,margin:"0 auto",minHeight:"100%",display:"flex",flexDirection:"column"}:{width:"100%",maxWidth:560,margin:"0 auto"}}>{_g55.nodo}{_g427()&&<Altoparlante427/>}{/* [giro 427 PO-690] l'altoparlante fra un provino e l'altro (nella partita c'e' quello della barra) */}
       <div style={_pieno02?{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:4}:undefined}>{/* [giro 115 G184-02] «schermata piena»: il blocco centrale prende l'altezza che avanza, il tasto sta in fondo */}
       <div style={{textAlign:"center",marginBottom:10}}>
         <div style={{fontSize:46,marginBottom:4,animation:"pulse87 1.4s ease-in-out infinite"}}>{_emoji}</div>
@@ -86104,7 +86218,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
       {/* stat tiles */}
       {!(_rie20&&_g1641())&&<div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,marginBottom:9}}>
         {[{e:"⚽",l:"Gol",v:_g},{e:"🎯",l:"Assist",v:_a},{e:"⭐",l:"Voto",v:last.rating}/* [23/09 POC — «uniforma grafica»] stesso colore di gol e assist */].map(s=>(
-          <Card key={s.l} style={{padding:"14px 8px",textAlign:"center"}}>
+          <Card key={s.l} data-g2655={s.l==="Voto"?"voto-finale":undefined} style={{padding:"14px 8px",textAlign:"center"}}>
             <div style={{fontSize:FS.title}}>{s.e}</div>
             <div style={{fontSize:FS.h,fontWeight:900,color:s.c||TH.text,marginTop:2}}>{s.v}</div>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:0.5,marginTop:2,fontWeight:_W1380}}>{s.l}</div>
@@ -86129,7 +86243,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
       </div>
       <div data-cpm="provino-piede1641"/* nei provini lo scorritore tiene solo 14 px in fondo (giro 115 G184-02): il piede si ferma li' */ style={_g1641()?{position:"sticky",bottom:0,zIndex:5,padding:"10px 0 calc(10px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 72%, transparent)`}:undefined}>
             {_rie20?<Btn data-cpm="provini-offerte" onClick={()=>onComplete(results.slice(0,3))} fw style={{padding:"14px",fontSize:FS.bodyLg}}>Vedi le offerte dei club →</Btn>
-      :<Btn onClick={done?()=>{}:_avanti2653} v={done?"success":"primary"} fw style={{padding:"14px",fontSize:FS.bodyLg}}>{done?"⏳ Calcolo delle offerte…":`Vai al Provino ${trialNum+2} →`}</Btn>}
+      :<Btn data-g2655="avanti" onClick={done?()=>{}:()=>{_g55.fatta("avanti");_avanti2653();}} v={done?"success":"primary"} fw style={{padding:"14px",fontSize:FS.bodyLg}}>{done?"⏳ Calcolo delle offerte…":`Vai al Provino ${trialNum+2} →`}</Btn>}
       </div>
     </div>;}
   const _pieno02p=!_no115("02");
@@ -90727,6 +90841,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 929 · PO-714 pezzo 2] suggerimento del primo avanzamento veloce: la prima volta che in Home «Simula» e' acceso (il blocco del tasto
      scrive simulaPronto929Ref nel disegno, la guardia delle finestre la scrive guardia929Ref), dopo il disegno compare la nuvoletta. Mai sopra
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
+  /* [giro 2655 · PO-2882] ultima lezione della guida: la fiducia del mister, in Home dopo la prima partita ufficiale, a finestre chiuse */
+  const _g55c=useGuida2655(screen==="dashboard"&&tab==="dashboard"&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
+  const _sett2655=React.useRef(null);if(_g55c.k)_sett2655.current=player.season+"|"+player.week;/* un avviso per volta: «Hai poco tempo?» aspetta la settimana dopo la lezione */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
     if(_g2654()&&_nuovo2254(player))return;/* [giro 2654] il consiglio arriva insieme al tasto del salto (giro 2254: dopo due partite), non prima della partita d'esordio */
@@ -93137,6 +93254,8 @@ const getThisWeekMatchday=()=>{
       doAdvanceWeek();
     }catch(_e){_saltaStop163("errore");}
   },[saltaTick163]);// eslint-disable-line
+  /* [giro 2655] la conferma del salto si apriva sotto la barra in basso (tasto coperto a 375x667): si porta in vista. */
+  useEffect(()=>{if(!(salta163&&salta163.fase==="conferma")||!_g2544(2655))return;const t=requestAnimationFrame(()=>{try{const e=document.querySelector('[data-cpm="salta163-conferma"]');if(e)e.scrollIntoView({block:"end"});}catch(_e){}});return()=>cancelAnimationFrame(t);},[salta163&&salta163.fase]);// eslint-disable-line
   useEffect(()=>{if(salta163&&salta163.fase==="corsa"&&(player.proStatus||"u18")!==(salta163.ps0||"u18"))setSalta163(null);},[player.proStatus]);// eslint-disable-line
   /* [giro 2715 · PO-2942] le teste degli autografi si preparano prima: a pochi punti dal gradino sul disco, a gradino raggiunto per la scena; mai in partita */
   const aut2715=(typeof prossimoAut2715==='function')?prossimoAut2715(player):null,chi2715=aut2715?aut2715.n+'|'+aut2715.ora:'';
@@ -99705,6 +99824,7 @@ const getThisWeekMatchday=()=>{
           {/* [6.84.0 collaudo PO «l'esporta salvataggio in fondo a tutto»] Export save — ULTIMA voce del sottotab Profilo */}
           <Card style={{padding:"7px 12px"}} shadow={false}>
             {_g922()&&<button data-cpm="guida922-rivedi" onClick={()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");}} style={{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>📘 Rivedi la guida del primo giorno</button>}{/* [giro 922 · PO-714] */}
+            {_g2655()&&<button data-cpm="guida2655-rivedi" onClick={()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);}} style={{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>⚽ Rivedi la guida della partita</button>}{/* [giro 2655 · PO-2882] */}
             <button onClick={()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}} style={{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.faint,marginBottom:6}}>🎬 Rivedi l'intro</button>{/* [7.32.0 collaudo PO «rivedibile»] */}
             <button onClick={exportSave} style={{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.faint}}>📁 {L.export||"Esporta salvataggio JSON"}</button>
           </Card>
@@ -99742,7 +99862,8 @@ const getThisWeekMatchday=()=>{
           onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}}
         />
       )}
-      {simula929&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
+      {_g55c.nodo}{/* [giro 2655] */}
+      {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
       {/* Week event toast */}
       {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
       {/* Sprint 74: Jersey number picker modal */}

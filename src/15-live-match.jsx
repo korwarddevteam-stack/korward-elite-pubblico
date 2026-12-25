@@ -1313,6 +1313,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         if(_fuori953&&_dis953)_t953.violazioni++;
         _t953.attivo=st.eroe?(st.eroe.attivo!==false):null;}}catch(_e){}
       if(M.e&&_eroeInCampo953){
+        try{if(cRef.current)cRef.current.__eroe2655={x:CX(M.e),y:CY(M.e),r:r*1.22+9,t:performance.now()};}catch(_e){}/* [giro 2655] la guida illumina il tuo puntino */
         const casaE=eroeLato!=='away';
         if(padrone===21||(st.poss&&st.poss.eroe)){g.beginPath();g.arc(CX(M.e),CY(M.e),r*1.22+4.2,0,Math.PI*2);
           if(typeof window!=="undefined"&&window.__CPM_NO_ANELLO12){g.strokeStyle="rgba(253,224,71,"+(0.45+0.45*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();}else{g.save();g.setLineDash([3,2.5]);g.strokeStyle="rgba(255,255,255,"+(0.55+0.4*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();g.restore();}/* [7.999.12 collaudo PO «i portatori di palla in giallo sembrano ammoniti»] anello BIANCO TRATTEGGIATO: il giallo e' il colore del cartellino */}
@@ -3766,7 +3767,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      del velo PAUSA; un tocco chiude e riprende. Mai in hl_*. Le chiavi viste si consegnano alla carriera allo smontaggio (niente setPlayer a partita in corso). */
   /* [giro 2654] «Come si gioca» arriva al calcio d'inizio del PRIMO provino, quando serve; in carriera le due strade e la giocata si conoscono
      gia' da tre provini (ripasso: guida nell'ingranaggio). Rosso __CPM_NO_G2654 = nuvolette «partita» e «saliente» alla prima gara di carriera. */
-  const _on929=_g2654()?(context==="trial"&&primoProvino&&_g929()):(!!onTip929&&context!=="trial"&&!primoProvino&&_g929());
+  const _on929=_g2654()?(context==="trial"&&primoProvino&&_g929()&&!_g2655()/* [giro 2655] la guida a passi prende il posto della nuvoletta */):(!!onTip929&&context!=="trial"&&!primoProvino&&_g929());
   const [visti929,setVisti929]=useState(()=>({...((player&&player.suggerimenti929)||{})}));
   const [tip929,setTip929]=useState(null);
   const nuovi929Ref=useRef({});const onTip929Ref=useRef(onTip929);onTip929Ref.current=onTip929;
@@ -3819,6 +3820,26 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _no210=typeof window!=='undefined'&&!!window.__CPM_NO_G210;
   const [pad210,setPad210]=useState(false);
   const _padVis210=!_no210&&isNarrow&&phase==="hl_choose"&&pad210&&movesLeft>0;
+  /* [giro 2655 · PO-2882] LA GUIDA ALLA PRIMA PARTITA (componente e testi in src/11). Qui si dice quali lezioni hanno senso adesso; `pausaT`
+     ferma i tempi degli highlight (movimento, scelta, esito) mentre si legge, senza la pausa vera che spegnerebbe i tasti da toccare. */
+  const _sit2655=situations&&situations[hlIdx];const _pad2655=!!_sit2655&&!_sit2655.lockMovement&&movesLeft>0;
+  const _vis2655=(leggi2655()||{visti:{}}).visti;
+  const _pronte2655=phase==="playing"?["inizio",...(_vis2655.esito?["energia"]:[])]
+    :phase==="hl_move"?(_pad2655?["mossa",...(_vis2655.mossa?["scegli"]:[])]:[])
+    :phase==="hl_choose"&&_sit2655?(_padVis210?(_vis2655.mossa?["scegli"]:[]):[...(isAimSit(_sit2655)?[]:[...(isNarrow?["numero"]:[]),"rischio"]),...(!_vis2655.scelta?["scelta"]:(isNarrow&&!_sit2655.lockMovement)?["tempo"]:[])])
+    :phase==="hl_result"&&outcome&&resultReveal&&_vis2655.scelta&&isNarrow?["esito"]:[];
+  const guida2655=useGuida2655(onBench?[]:_pronte2655,phase+"|"+hlIdx,{ok:!!(outcome&&outcome.ok)});
+  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655;
+  const mosse2655=useRef(null),ultima2655=useRef(null),pausa2655=useRef(null);
+  useEffect(()=>{const k=guida2655.k;
+    if(k==="mossa"){if(mosse2655.current==null)mosse2655.current=movesLeft;else if(movesLeft<mosse2655.current)guida2655.fatta("mossa","✓ Bene!");}else mosse2655.current=null;
+    if(phase==="hl_choose"&&!_padVis210&&_vis2655.mossa&&!_vis2655.scegli)guida2655.fatta("scegli");/* tasto premuto, o mosse finite */
+    if(phase==="hl_result"&&ultima2655.current==="scelta")guida2655.fatta("scelta","✓ Hai scelto!");ultima2655.current=k;
+  },[guida2655.k,phase,movesLeft,_padVis210]);// eslint-disable-line
+  useEffect(()=>{const k=phase==="playing"?(guida2655.k==="inizio"&&document.querySelector('[data-cpm="solo-166-velo"]')?"inizio"/* calcio d'inizio: fermo subito, coi soli momenti salienti la prima scena arriva in un secondo */:guida2655.mostrata):null;
+    if(k){if(!paused){if(pausa2655.current===k)guida2655.fatta(k);/* ripresa da tastiera: vale come letta */else{pausa2655.current=k;setPaused(true);}}}
+    else if(pausa2655.current){pausa2655.current=null;setPaused(false);}
+  },[guida2655.mostrata,guida2655.k,phase,paused]);// eslint-disable-line
   /* la barra del tempo della scheda: parte dall'ingresso in `hl_choose` (o dalla ripresa dopo la pausa), cosi' se la scheda delle giocate
      compare dopo il pad la barra mostra il tempo che RESTA, non un conto nuovo */
   const t0Scelta210Ref=useRef(0);const chiave210Ref=useRef("");const ritardo210Ref=useRef({k:"",v:0});
@@ -3832,9 +3853,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      «gia' avanti» (dubbio 2 del giro 221) e, col timer che riprende dal rimasto, timer accorciato. Entra nella chiave e nelle chiavi delle barre. */
   const ist229Ref=useRef({a:null,n:0});if(ist229Ref.current.a!==situations){ist229Ref.current.a=situations;ist229Ref.current.n++;}
   const _ist229=_no229?"":"|"+ist229Ref.current.n;
-  {const _k210=phase+"|"+hlIdx+"|"+(paused?1:0)+_ist229;if(chiave210Ref.current!==_k210){const _prev229=chiave210Ref.current;chiave210Ref.current=_k210;
-    if(phase==="hl_choose"&&!paused){if(!_no229&&_prev229===("hl_choose|"+hlIdx+"|1"+_ist229)&&trascorso229Ref.current.i===hlIdx)t0Scelta210Ref.current=Date.now()-trascorso229Ref.current.el;else t0Scelta210Ref.current=Date.now();trascorso229Ref.current={i:-1,el:0};}
-    else if(phase==="hl_choose"&&paused&&!_no229&&_prev229===("hl_choose|"+hlIdx+"|0"+_ist229))trascorso229Ref.current={i:hlIdx,el:Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()))};
+  {const _k210=phase+"|"+hlIdx+"|"+(pausaT?1:0)+_ist229;if(chiave210Ref.current!==_k210){const _prev229=chiave210Ref.current;chiave210Ref.current=_k210;
+    if(phase==="hl_choose"&&!pausaT){if(!_no229&&_prev229===("hl_choose|"+hlIdx+"|1"+_ist229)&&trascorso229Ref.current.i===hlIdx)t0Scelta210Ref.current=Date.now()-trascorso229Ref.current.el;else t0Scelta210Ref.current=Date.now();trascorso229Ref.current={i:-1,el:0};}
+    else if(phase==="hl_choose"&&pausaT&&!_no229&&_prev229===("hl_choose|"+hlIdx+"|0"+_ist229))trascorso229Ref.current={i:hlIdx,el:Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()))};
     if(_CPM_TEST&&typeof window!=='undefined'){try{const W=(window.__CPM_P229=window.__CPM_P229||[]);W.push({k:_k210,prev:_prev229,t:Date.now(),t0:t0Scelta210Ref.current,el:trascorso229Ref.current.el});if(W.length>60)W.shift();}catch(_e){}}/* [giro 229] testimone di collaudo: ogni cambio di chiave con l'inizio della scelta */}}
   /* [giro 221 PO-480] UNA SOLA FORMULA per il tempo dell'esitazione: il timer dell'auto-anticipo (16/12/9 s, 7.916) e le due barre
      «Pressione» (scheda delle giocate 7.905, scheda del movimento in hl_choose del giro 210) leggono questo valore, fissato all'ingresso
@@ -3842,7 +3863,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
      piu' la durata della barra mentre il timer resta quello armato. Rosso window.__CPM_NO_G221 = barre col vecchio 9/6/4 s. */
   const _no221=typeof window!=='undefined'&&!!window.__CPM_NO_G221;
   const durEsit221Ref=useRef({k:"",v:9000});
-  const _durEsit221=()=>{const m=durEsit221Ref.current;const k=phase+"|"+hlIdx+"|"+(paused?1:0)+_ist229/* [giro 229] scena riaperta = durata ricalcolata */;if(m.k!==k){m.k=k;m.v=durataEsitazione221(defDistRef.current);}return m.v;};
+  const _durEsit221=()=>{const m=durEsit221Ref.current;const k=phase+"|"+hlIdx+"|"+(pausaT?1:0)+_ist229/* [giro 229] scena riaperta = durata ricalcolata */;if(m.k!==k){m.k=k;m.v=durataEsitazione221(defDistRef.current);}return m.v;};
   const _rit210=(k)=>{if(_no210)return 0;const m=ritardo210Ref.current;if(m.k!==k){m.k=k;m.v=Math.max(0,Date.now()-(t0Scelta210Ref.current||Date.now()));}return m.v;};
   useEffect(()=>{setPad210(false);},[hlIdx]);
   useEffect(()=>{if(phase!=="hl_move"&&phase!=="hl_choose")setPad210(false);},[phase]);
@@ -5781,7 +5802,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
 
   // Pressure timer during hl_move — depletes over ~8s, auto-advances on expiry
   useEffect(()=>{
-    if(phase!=="hl_move"||paused)return;
+    if(phase!=="hl_move"||pausaT)return;
     const sit=situations[hlIdx];
     if(sit?.lockMovement||sit?.maxMoves===0)return; // no pressure on penalty/free kick
     const TOTAL=8000,STEP=100;
@@ -5804,7 +5825,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       else if(typeof window!=='undefined'&&window.__CPM_AUTOPLAY_ON&&window.__CPM_AP175&&(++apPassi175Ref.current)>=(window.__CPM_AP175.k|0)){clearInterval(iv);setPhase("hl_choose");}
     },STEP);
     return()=>clearInterval(iv);
-  },[phase,hlIdx,situations,paused]);// eslint-disable-line
+  },[phase,hlIdx,situations,pausaT]);// eslint-disable-line
   /* [7.227.0 #44 collaudo PO «non si vede poi la conclusione del compagno / in porta» — gi18/gi19 ×6]
      IN REVISIONE LA CATENA SI GIOCA. Il successo su dribbling/cross/assist converte in CHANCE e la
      conclusione vive nel SECONDO TEMPO (catena) che il wizard non giocava mai: il force-mode blocca
@@ -12611,8 +12632,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   // Post-highlight: durata DINAMICA in base ad azione/esito (4.85.0) — sostituisce il fisso 1s che
   // tagliava palla in volo e slow-mo. Sempre ≥ durata arco/slow-mo + tempo di lettura dell'esito.
   useEffect(()=>{
-    if(phase!=="hl_result"||paused)return;
-    resultShownRef.current=Date.now()+((outcome&&outcome.revealMs)||0);// [5.84.0 UX-3 · 5.92.0] la guardia anti-tap parte dal REVEAL
+    if(phase!=="hl_result"||pausaT)return;
+    if(!(_g2655()&&guida2655.visti.esito&&revealAt95.current))/* [giro 2655] ripresa dopo la lezione: l'esito e' gia' stato letto */resultShownRef.current=Date.now()+((outcome&&outcome.revealMs)||0);// [5.84.0 UX-3 · 5.92.0] la guardia anti-tap parte dal REVEAL
     const dur=postHighlightDuration(outcome,chosenAct)+Math.min((((outcome&&outcome.revealMs)||0)*0.5)|0,950);
     const _ckE103=(()=>{try{const _c=cineBusyRef.current;return(_c&&typeof _c.ck==='number')?_c.ck:null;}catch(_e){return null;}})();/* [giro 103] orologio di scena all'ingresso in hl_result: il tetto della chiusura vale anche contato da qui (dur + 6 s di scena) */// [5.92.1] la suspense vive DENTRO la finestra del result: compensa solo metà reveal, cap 950ms — durata totale sempre <4000 (guardia UX del check post-highlight)
     if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test(window.location.search||""))window.__CPM_RESULT_DUR=dur;// VISUAL-TEST
@@ -12708,11 +12729,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       _avanza461();
     },dur);
     return()=>{clearTimeout(t);if(t2)clearTimeout(t2);};
-  },[phase,hlIdx,paused]);// eslint-disable-line
+  },[phase,hlIdx,pausaT]);// eslint-disable-line
 
   // Auto-tackle: if player takes too long in hl_choose, defender steals
   useEffect(()=>{
-    if(phase!=="hl_choose"||paused)return;
+    if(phase!=="hl_choose"||pausaT)return;
     const sit=situations[hlIdx];
     if(!sit)return;
     if(sit.lockMovement)return; // no auto-tackle for set pieces (penalty/free kick)
@@ -12757,7 +12778,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       setPhase("hl_result");
     },baseDelay);
     return()=>clearTimeout(t);
-  },[phase,hlIdx,situations,clock,paused]);// eslint-disable-line
+  },[phase,hlIdx,situations,clock,pausaT]);// eslint-disable-line
 
   const curSit=situations[hlIdx];
   const winning=score.home>score.away,losing=score.home<score.away;
@@ -14236,12 +14257,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 </div>)}
               {/* Pause overlay */}
               {_g172&&audio172&&<div data-pausa417ok="" style={{display:"contents"}}><PannelloAudio172 onClose={_chiudiAudio172}/></div>}
+              {guida2655.nodo}
               {tip929==="saliente"&&paused&&phase==="playing"&&<Suggerimento929 k="saliente" dentro onChiudi={()=>_chiudi929("saliente")}/>/* [giro 929] la nuvoletta prende il posto del velo PAUSA */}
-              {paused&&!tip929&&!bugNote&&!(_g172&&audio172)&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&(
+              {paused&&!tip929&&!(phase==="playing"&&guida2655.k)&&!bugNote&&!(_g172&&audio172)&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&(
                 <div style={{position:"absolute",inset:0,background:"rgba(5,8,20,0.78)",backdropFilter:"blur(4px)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:30,cursor:"pointer"}} data-pausa417ok="" onClick={()=>setPaused(false)}>
                   <div style={{fontSize:38,marginBottom:6,filter:"drop-shadow(0 0 16px rgba(245,158,11,0.8))"}}>⏸</div>
                   <div style={{fontSize:FS.subhead,fontWeight:900,color:"#f59e0b",letterSpacing:3,textTransform:"uppercase",marginBottom:8}}>PAUSA</div>
                   <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.45)",letterSpacing:1}}>{(_g234()&&!_tastiera234())?"Tocca per riprendere":(_g300()?"Clicca per riprendere":"Premi P o tocca per riprendere")}{/* [giro 300 PO-553] via il nome del tasto; P funziona ancora */}</div>{/* [giro 234 PO-459 · G195-15] sul telefono il tasto P non c'e' */}
+                  {_g2655()&&<button type="button" data-cpm="rivedi2655" className="cpm-focus" onClick={e=>{e.stopPropagation();rivedi2655(context!=="trial");setPaused(false);}} style={{marginTop:22,minHeight:46,padding:"0 20px",borderRadius:RAD.sm,border:"1px solid rgba(255,255,255,0.28)",background:"rgba(255,255,255,0.08)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>📘 Rivedi la guida</button>}{/* [giro 2655] */}
                 </div>
               )}
               {/* HL intro stays on field as cinematic overlay */}
@@ -14371,7 +14394,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
                     {ZONES[zone]?.label&&<span style={{flexShrink:0,alignSelf:_g197?"flex-start":undefined,padding:"2px 8px",borderRadius:RAD.pill,background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",fontSize:FS.caption,fontWeight:800,color:"#cbd5e1",whiteSpace:"nowrap"}}>📍 {ZONES[zone]?.label}</span>}
                   </div>
-                  {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(paused?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:paused?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
+                  {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(pausaT?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:pausaT?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
                    :<div data-cpm="pressione" aria-label="Pressione" style={{height:4,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{height:"100%",width:(pressureBar*100)+"%",background:pressureBar>0.4?"#f59e0b":pressureBar>0.2?"#f97316":"#ef4444",borderRadius:RAD.pill,transition:"width 0.1s"}}/></div>)}
                   <div style={{display:"flex",alignItems:"center",gap:14,flexShrink:0}}>
                     {showDPad(curSit)&&<div data-cpm="dpad" style={{flexShrink:0}}><DPad onMove={handleDPad} dark size={44} v94 mosse={movesLeft}/></div>}
@@ -14495,12 +14518,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       </div>
                     </div>
                     {!curSit.lockMovement&&!_g197&&<div data-cpm="aiuto" style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec,flexShrink:0}}>Scegli prima che il marcatore arrivi</div>}
-                    {!curSit.lockMovement&&<div data-cpm="pressione" key={"press905-"+hlIdx+"-"+(paused?1:0)+_ist229} style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
+                    {!curSit.lockMovement&&<div data-cpm="pressione" key={"press905-"+hlIdx+"-"+(pausaT?1:0)+_ist229} style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
                       {/* il @keyframes cpmPress905 sta nello <style> della barra superiore (sempre montata qui): uno <style> DENTRO la scheda finiva nel textContent e la sonda leggeva un «%» che il giocatore non vede */}
                       {_g197?<div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:TINTE.sec,lineHeight:1.3}}>Pressione<span data-cpm="aiuto" style={{fontWeight:600}}>{_b1437?" · scegli in tempo":" · scegli prima che il marcatore arrivi"}</span></div>/* [giro 197] la riga di aiuto sale nella riga della barra: 22 px in piu' alle scelte, il tempo limite resta com'e' */
                        :<div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:TINTE.sec}}>Pressione</div>}
                       <div data-cpm="tempo-hl-v2" style={{position:"relative",height:4,borderRadius:RAD.pill,overflow:"hidden",background:TINTE.oro}}>
-                        <div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl905}ms linear forwards`,animationDelay:"-"+Math.min(_dl905,_rit210("press905-"+hlIdx+"-"+(paused?1:0)+_ist229))+"ms",animationPlayState:paused?"paused":"running"}}/>
+                        <div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl905}ms linear forwards`,animationDelay:"-"+Math.min(_dl905,_rit210("press905-"+hlIdx+"-"+(pausaT?1:0)+_ist229))+"ms",animationPlayState:pausaT?"paused":"running"}}/>
                       </div>
                     </div>}
                     {/* [7.902.0] LA LISTA SCORRE, LE RIGHE NO: `flex:"1 1 auto"` + `minHeight:0` sono quello che permette
@@ -14517,7 +14540,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                           <div style={{width:30,height:30,borderRadius:RAD.sm,background:TINTE.inc,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.bodyLg,flexShrink:0}}>{r.icon}</div>
                           <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:1}}>
                             <div style={_g197?{fontSize:FS.bodyLg,fontWeight:700,color:TINTE.testo,lineHeight:1.2,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.bodyLg,fontWeight:700,color:TINTE.testo,lineHeight:1.2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.txt}</div>{/* [giro 197] riga alta almeno 56 px che cresce col testo: c'e' posto per le scelte piu' lunghe di PO-389 senza puntini */}
-                            <div data-cpm={r.studio392?"studio392-tag":(r.piano381?"piano381-tag":undefined)} data-piano381={r.piano381&&r.studio392?"1":undefined} style={r.desc1303?{fontSize:FS.caption,fontWeight:500,color:TINTE.sec,lineHeight:1.3,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.caption,fontWeight:700,color:r.studio392?TINTE.blu:(r.piano381?TINTE.oro:TINTE.sec),letterSpacing:".06em",fontFamily:FONT_TV,textTransform:"uppercase",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.attr}</div>
+                            <div data-cpm={r.studio392?"studio392-tag":(r.piano381?"piano381-tag":undefined)} data-piano381={r.piano381&&r.studio392?"1":undefined} data-g2655={r.desc1303?undefined:"numero"} style={r.desc1303?{fontSize:FS.caption,fontWeight:500,color:TINTE.sec,lineHeight:1.3,whiteSpace:"normal",overflowWrap:"anywhere"}:{fontSize:FS.caption,fontWeight:700,color:r.studio392?TINTE.blu:(r.piano381?TINTE.oro:TINTE.sec),letterSpacing:".06em",fontFamily:FONT_TV,textTransform:"uppercase",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.attr}</div>
                             {r.hint&&<div data-cpm="rv389" style={{fontSize:FS.caption,fontWeight:400,color:TINTE.sec,lineHeight:1.25,whiteSpace:"normal",overflowWrap:"anywhere"}}>{r.hint}</div>}{/* [giro 1138 PO-389] rischio · vantaggio · cosa succede se sbagli */}
                           </div>
                         </button>
@@ -14614,7 +14637,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{padding:"8px 10px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                   <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
-                    {showDPad(curSit)&&<DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/>}
+                    {showDPad(curSit)&&<div data-g2655="pad-pc"><DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/></div>}
                     <div style={{flex:1}}>
                       <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>📍 {ZONES[zone]?.label}{(!isNarrow&&!_dito292&&!_g300())?" · WASD":""}</div>
                       {!_no210&&!_g300()&&!isNarrow&&!_dito292&&showDPad(curSit)&&<div data-cpm="aiuto-diagonali" style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>Diagonali: due frecce insieme</div>}{/* [giro 210 PO-401 E] le diagonali da tastiera esistevano gia' ma nessun testo lo diceva */}
@@ -14646,7 +14669,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
 
               {/* hl_choose — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_choose"&&curSit&&(
-                <div style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
+                <div data-g2655="scelte-pc" style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                   <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
                   {/* DPad still visible in hl_choose when moves remain */}
                   {showDPad(curSit)&&(
@@ -14754,7 +14777,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <div style={{fontSize:FS.subhead,fontWeight:900,color:"#60a5fa",lineHeight:1}}>{mStats.assists}</div>
                     <div style={{fontSize:FS.caption,color:TINTE.sec}}>🎯 ASSIST</div>
                   </div>
-                  <div style={{textAlign:"center"}}>
+                  <div data-g2655="energia" style={{textAlign:"center"}}>
                     <div style={{fontSize:FS.body,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171",lineHeight:1}}>{energy}%</div>
                     <div style={{fontSize:FS.caption,color:TINTE.sec}}>⚡ ENERG.</div>
                   </div>
@@ -14806,7 +14829,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:5,paddingBottom:4,borderBottom:"1px solid rgba(255,255,255,0.07)"}}>
               <span style={{fontSize:FS.caption,fontWeight:900,color:"#4ade80"}}>⚽ {mStats.goals}</span>
               <span style={{fontSize:FS.caption,fontWeight:900,color:"#60a5fa"}}>🎯 {mStats.assists}</span>
-              <span style={{fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
+              <span data-g2655="energia" style={{fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
               <span data-cpm="voto-barra" style={{fontSize:FS.caption,fontWeight:900,color:_rc_cs}}>⭐ {_r_cs}</span>
               <span style={{fontSize:FS.caption,color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>📍 {ZONES[zone]?.label||zone}</span>
             </div>
