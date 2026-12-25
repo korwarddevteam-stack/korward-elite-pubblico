@@ -17,6 +17,9 @@ Con il pallone davanti (entro 65 gradi dal busto), prima stesura: errore mediano
 ## Guardiano
 `npm run sguardo-pallone-2325`: verde 1,9 gradi, rosso 20,3 (soglie 10 e 15); testa al massimo a 67 gradi dal busto e 6,6 in un fotogramma.
 
+Una corsa ha trovato una testa che girava di 68 gradi in un fotogramma: al cambio di scena lo sguardo si riallineava di colpo anche se il corpo non si
+era mosso. Ora riparte già girato solo un corpo che cambia posto: 5 corse verdi su 5, massimo 6,1 gradi.
+
 ## Costo
 0,04-0,05 ms a fotogramma al banco, tutti i corpi. Non misurato su un telefono.
 
