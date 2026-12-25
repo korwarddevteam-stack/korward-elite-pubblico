@@ -21186,6 +21186,15 @@ function intentLabel(lbl){
   if(/potenza|potente|botta|collo pieno|bomba|stoccat/.test(l))return "💥 Conclusione potente";
   if(/a giro|a rientrare|curv|incrociat/.test(l)&&/tiro|destro|sinistro|conclus|punizione|piazzat/.test(l))return "🎯 Cerca l'angolo";
   if(/rasoterra|piazzat|angolat|preciso|basso/.test(l)&&/tiro|destro|sinistro|deviaz|conclus|piazzat|angolat/.test(l))return "🎯 Conclusione precisa";
+  /* [giro 2419 PO-2646, censimento sulle 191 scene] «⚡ Conclusione di prima» copriva 37 azioni diverse (6,5% di tutte le etichette) e fra queste c'erano
+     azioni che NON sono tiri: «Appoggio di prima per il compagno libero», «Appoggio di prima e inserimento», «Uno-due e conclusione al volo» (un passaggio o una
+     combinazione mostrata come tiro). Ora l'appoggio/uno-due/compagno resta col suo testo, e le conclusioni si dividono in tre: al volo/volée/controbalzo,
+     deviazione, di prima. Rosso __CPM_NO_G2419 = come prima. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2419)&&/di prima|prima intenzione|al volo|vol[eé]e|deviazione|istintiv|controbalzo|rimbalzo/.test(l)){
+    if(/appoggi|compagn|uno-due|inserimento|sponda/.test(l))return lbl;
+    if(!/lanci|rilanci|cambio|scarico|scarica|passaggi|filtrant|imbucat|assist|servizio|verticale|cross|traversone|possesso|triangol|controlla|conserva|smist/.test(l)){
+      if(/deviazion/.test(l)&&!/di prima/.test(l))return "⚡ Deviazione sotto porta";
+      if(/vol[eé]e|al volo|controbalzo|rimbalzo/.test(l))return "⚡ Conclusione al volo";}}
   if((/di prima|prima intenzione|al volo|vol[eé]e|deviazione|istintiv/.test(l))&&!/lanci|rilanci|cambio|scarico|scarica|passaggi|filtrant|imbucat|assist|sponda|servizio|verticale|cross|traversone|possesso|triangol|controlla|conserva|smist/.test(l))return "⚡ Conclusione di prima";// 5.43.17: "di prima" diventa CONCLUSIONE solo per i TIRI — un "Lancio/Cambio/Scarico ... di prima" è un PASSAGGIO, non un tiro. 6.50.0: verbi lancia/rilancia/scarica + controlla/conserva/smista (un "Controlla al volo e lancia" in propria metà NON è un tiro → posizione/azione coerenti)
   return lbl; // passaggi/dribbling/sponde/cross/difensivo restano invariati
 }
