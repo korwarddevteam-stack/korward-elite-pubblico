@@ -60,7 +60,7 @@ async function scene(p, dono2) {
   if (dono2) return doni(p);
   let o = await scena(p, 'festa', 'onda', false, [3.6, 4.1, 5.9]); const cima = x => x.quote.indexOf(mx(x.quote)); metti('B. l\'onda corre lungo la fila e finisce con tutti su', mx(o[0].quote) - mn(o[0].quote) > 0.6 && cima(o[1]) - cima(o[0]) >= 3 && mn(o[2].quote) > 1.6 && o[2].presa <= 0.16, `onda dal posto ${cima(o[0])} al ${cima(o[1])}, dislivello ${(mx(o[0].quote) - mn(o[0].quote)).toFixed(2)} u, prese ${(+o[2].presa).toFixed(3)}`);
   o = await scena(p, 'festa', 'giu', false, [3.2, 4.6, 5.9]); metti('B. tutti giu\', poi in piedi', o[0].bacino.every((x, i) => o[1].bacino[i] < x * 0.72) && o[2].bacino.every((x, i) => x > o[1].bacino[i] * 1.3), `bacino ${mx(o[0].bacino)} -> ${mx(o[1].bacino)} -> ${mn(o[2].bacino)}`);
-  o = await scena(p, 'festa', 'trasferta', false, [4, 5.9]); metti('B. applauso alto a chi e\' venuto, poi le mani unite', o[0].gesti === 11 && mn(o[0].quote) > 1.55 && o[1].mani === 10 && o[1].presa <= 0.16, `mani a ${mn(o[0].quote)}-${mx(o[0].quote)} u, coppie ${o[1].mani}`);
+  o = await scena(p, 'festa', 'trasferta', false, [4, 5.9]); metti('B. applauso alto a chi e\' venuto, poi le mani unite', o[0].gesti === 11 && /* alto per la sua statura: in metri il piu' basso (1,55-1,56) stava sul filo */ o[0].quote.every((q, i) => q / o[0].bacino[i] > 1.65) && o[1].mani === 10 && o[1].presa <= 0.16, `mani a ${mn(o[0].quote)}-${mx(o[0].quote)} u, coppie ${o[1].mani}`);
   o = await scena(p, 'scuse', 'mano', false, [4.3, 5.3]); metti('B. scuse mano nella mano', o[1].mani === 10 && o[1].presa <= 0.16 && o[1].quote.every((y, i) => y < o[1].bacino[i] + 0.35), `coppie ${o[1].mani}, scarto ${(+o[1].presa).toFixed(3)} u`);
 }
 async function vera(b, port, no) {

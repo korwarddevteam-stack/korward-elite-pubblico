@@ -18,10 +18,11 @@ async function braccio(rosso, scatto) {
   await openMatch(p, srv.address().port, { name: 'Curva2614' }); await sleep(2500);
   const ris = {};
   for (const tipo of ['festa', 'scuse']) {
-    await p.evaluate(t => window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, curva: { tipo: t } }), tipo);
-    await p.waitForFunction(() => window.__CPM_G2583 && window.__CPM_G2583.t != null, null, { timeout: 90000 });
+    /* la scena aspetta a tempo zero finche' l'orologio non e' nostro: su una macchina veloce la corsa delle scuse finiva prima della misura (35 passi in moto su 910) */
+    await p.evaluate(t => { window.__CPM_T2583 = 0; window.__CPM_FORCE_CEREMONY({ name: 'VITTORIA', kind: 'curva', light: true, curva: { tipo: t } }); }, tipo);
+    await p.waitForFunction(t => window.__CPM_G2583 && window.__CPM_G2583.tipo === t && window.__CPM_G2583.t === 0 && window.__CPM_G2583.n === 11, tipo, { timeout: 90000 });
     await p.evaluate(() => { const Q = window.__Q14 = []; window.__raf14 = window.requestAnimationFrame; let id = 1e6; window.requestAnimationFrame = f => { Q.push([++id, f]); return id; };
-      let v = performance.now(); performance.now = () => v; window.__passo14 = ms => { v += ms; const L = Q.splice(0); for (const q of L) q[1](v); return window.__G2614(); }; window.__CPM_CERT_SET = 0.0001; });
+      let v = performance.now(); performance.now = () => v; window.__passo14 = ms => { v += ms; const L = Q.splice(0); for (const q of L) q[1](v); return window.__G2614(); }; window.__CPM_CERT_SET = 0.0001; window.__CPM_T2583 = null; });
     const T = []; let prev = null, salto = 0, ferme = 0, moto = 0; const vp = {};
     for (let i = 0; i < 115; i++) { const A = await p.evaluate(() => window.__passo14(40)); const M = {}; for (const r of A) M[r[0]] = r; T.push(M);
       if (prev) for (const k in M) { const r = M[k], q = prev[k]; if (!q) continue; const v = Math.hypot(r[1] - q[1], r[2] - q[2]) / 0.04;
