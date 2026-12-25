@@ -1,0 +1,23 @@
+/* [giro 2155 · PO-2382] SUL PULLMAN DELLA PARATA OGNUNO HA LA SUA FIGURINA, ANCHE A CACHE FREDDA.
+   La parata era l'unica scena coi corpi a non aspettare l'elenco dei volti: aperta per prima (pagina appena ricaricata) l'elenco non c'era ancora
+   e tutti restavano con la pelle quasi bianca e la stessa testa. Qui la scena si apre su una pagina nuova e si contano, a scena in corso, i corpi con
+   un nome (eroe, compagni, mister), quelli con la figurina e quelli con la tinta della pelle; e quanti volti diversi ci sono.
+   Uso: npm run parata-figurine-2155 (verde + rosso __CPM_NO_G2155) */
+import { startServer, launchBrowser } from './lib/harness.mjs';
+import { apri } from './braccia-passi-1610.mjs';
+const srv = await startServer(), b = await launchBrowser(), R = {};
+for (const [n, flags] of [['verde', []], ['rosso', ['__CPM_NO_G2155']]]) {
+  let m = null;
+  await apri(b, srv.address().port, 'parata', { sec: 8, dsf: 1, pagina: async p => {
+    await p.addInitScript(f => { for (const k of f) window[k] = 1; window.__CPM_EROE23 = { nome: 'Prova Eroe', volto: null, avatarId: 3, ruolo: 'Attaccante' }; }, flags);
+    const c = p.context(), chiudi = c.close.bind(c);
+    c.close = async () => { m = await p.evaluate(() => { const o = { corpi: 0, figurina: 0, tinta: 0, eroe: 0 }, volti = new Set(); window.__P1610.s.traverse(k => { const u = k.userData; if (!u || !u.chi240) return; o.corpi++; if (u.fig240) { o.figurina++; volti.add(u.fig240.n); if (u.chi240.ruolo === 'eroe') o.eroe++; } let t = false; k.traverse(q => { if (q.isMesh) for (const x of [].concat(q.material)) if (x && x.userData && x.userData.u225) t = true; }); if (t) o.tinta++; }); o.volti = volti.size; return o; }).catch(e => ({ errore: String(e).slice(0, 200) })); return chiudi(); };
+  } });
+  R[n] = m || {}; console.log(n, JSON.stringify(R[n]));
+}
+await b.close(); srv.close();
+const buono = o => o.corpi >= 10 && o.figurina === o.corpi && o.tinta === o.corpi && o.eroe === 1 && o.volti >= Math.min(8, o.corpi - 2);
+const v = buono(R.verde), r = R.rosso.corpi >= 10 && !buono(R.rosso);
+console.log((v ? '✅' : '❌') + ' verde: ogni corpo ha figurina e tinta della pelle, volti diversi');
+console.log((r ? '✅' : '❌') + ' rosso: senza attesa la prova deve fallire');
+process.exit(v && r ? 0 : 1);

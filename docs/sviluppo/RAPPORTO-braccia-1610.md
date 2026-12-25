@@ -474,3 +474,20 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 ## Giro 2154 / PO-2381: il pugno al cielo spinge davvero
 
 `parata-838` era rosso dal giro 2021: tre compagni sul pullman con le mani ferme (0,023 contro la soglia 0,05), perche' la spinta era di 7 cm. Ora 18 cm sulla stessa strada, salita piu' svelta della discesa (`_CORSA2154` in src/11): 0,068. Rosso `__CPM_NO_G2154`. Guardiani `parata-838` e `pugno-2021`.
+
+## Giro 2155 · PO-2382 — Parata: ognuno con la sua pelle e il suo volto
+- Visto: sul pullman scoperto tutti con la pelle quasi bianca (249,234,216) e la stessa testa.
+- Causa misurata: `ParataBus3D` era l'unica scena coi corpi a non aspettare l'elenco delle figurine. Aperta su una pagina appena ricaricata, `figurina240` non trovava nessuno: 0 corpi su 17 con figurina e tinta. Se le figurine sono gia' in memoria il difetto non c'e'.
+- Correzione: `voltiPronti225(4000)` nell'attesa dei corpi (src/16). Rosso `__CPM_NO_G2155`.
+- Misura: 17 su 17 con figurina e tinta, 17 volti diversi; differenza viso-avambracci da 8-15 a 1-4 (eroe 15 a 4).
+- Provato e scartato: tagliare il riflesso sulla pelle (differenza 7 invece di 3).
+- Guardiano `npm run parata-figurine-2155` (verde + rosso). `viso-braccia-1879` ora ha l'eroe con la figurina e l'opzione DSF.
+- Foto: `docs/sviluppo/parata-figurine-2155-prima-dopo.jpg`.
+
+## Giro 2156 · PO-2383 — Infermeria e fisioterapia: seduto sul lettino sul serio
+- Visto: dalla camera si guardava dentro i gambali, fra le gambe il pantaloncino pendeva come un sacco, le mani stavano sopra le cosce senza toccarle.
+- Causa misurata: la posa viene da chi si alza da una panca bassa, con le ginocchia 9 cm sopra le anche (pendenza 0,20-0,22); la correzione del pantaloncino da seduti (giro 2012) e le mani sulle cosce (1884) erano collegate solo a spogliatoio e panchina.
+- Correzione (src/16): `_cosceGiu2156` distende le cosce sul lettino tenendo il verso degli stinchi, poi `_gambale2012` e `_maniSu1884` sulla posa ferma. Rosso `__CPM_NO_G2156`.
+- Misura: pendenza da 0,20-0,22 a -0,02; orlo medio dall'asse della coscia da 9,4 a 7,8 cm; mani a 2 mm dal pantaloncino.
+- Guardiano `npm run lettino-2156` (verde + rosso, infermeria e fisio). Verdi: infermeria-1018, 1029, 1183, 1753, seduto-1710, infermiera-1049.
+- Foto: `docs/sviluppo/lettino-2156-prima-dopo.jpg`.
