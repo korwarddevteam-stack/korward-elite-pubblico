@@ -6103,6 +6103,15 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
    DA 13-17 u, NON DALL'AREA PICCOLA. L'occasione «in area» del motore va da x 84 a 98: la scena nasceva fino a 1-6 u dalla linea, col portiere addosso e senza
    spazio per rincorsa e gesto. La scena si gioca qualche passo piu' indietro (x 81,5-85, mai troppo di lato); l'esito e la percentuale continuano a leggere il
    punto del motore (s2762 = quanto e' stata spostata, letto da _brainIn82): le probabilita' non cambiano. Nessun sorteggio in piu'. */
+/* [giro 2763 PO-2990 · seguito del 2762, rosso __CPM_NO_G2763] ANCHE LE SCENE SCRITTE A MANO PARTONO DA PIU' LONTANO. Otto scene in cui l'eroe tira di piede col pallone
+   gia' suo nascevano a 8-12 u dalla porta (il portiere sta 3-5 u piu' avanti della linea). La zona di partenza arretra come le occasioni del motore (15-18 u); la zona
+   di prima resta in `_s2762` e la leggono la scelta della scena e la probabilita' della giocata, che quindi non cambiano. Restano sotto porta tap-in, deviazioni,
+   ribattute, errori del portiere, corner e cross: li' da vicino si tocca davvero. */
+(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G2763)return;
+  const T=[/^. Solo davanti al portiere!/u,/Con palla in area — un difensore/,/Sponda e rimorchio in area/,/Spalle alla porta in area — come ti giri/,/Tunnel in area! Passa in mezzo/,/^. Dribbling in spazio ristretto/u,/Slalom in area! Tre difensori/,/Ultima linea difensiva da superare/];
+  SITUATIONS.forEach(s=>{if(!s||s._s2762||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,x=(z.x[0]+z.x[1])/2;if(!(x>83.5))return;
+    const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
+    if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
 function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora){
   let h=(seed>>>0)||1;const rnd=()=>{h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return (h>>>8)/16777216;};
@@ -54298,7 +54307,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};if(sit&&sit._s2762&&pPos
   if(action&&action.falloCercato&&rew==="assist"&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D1))return{fam:"dribbling",stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
-if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
+if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL,palla:hlBallState};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
 function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
   const [dati,setDati]=React.useState(null);
@@ -59525,7 +59534,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                    situazione la cui `startZone` CONTIENE gia' il punto dove il motore ha messo l'eroe:
                    cosi' non c'e' nessun clamp e lui resta dov'e'. La zona resta il ripiego. */
                 const _hx=occEroe879Ref.current.x,_hy=occEroe879Ref.current.y;
-                const _dentro=(s2)=>{try{const z=s2&&s2.startZone;return !!(z&&_hx>=z.x[0]&&_hx<=z.x[1]&&_hy>=z.y[0]&&_hy<=z.y[1]);}catch(_e){return false;}};
+                const _dentro=(s2)=>{try{const z=s2&&((s2._s2762&&s2._s2762.z)||s2.startZone);return !!(z&&_hx>=z.x[0]&&_hx<=z.x[1]&&_hy>=z.y[0]&&_hy<=z.y[1]);}catch(_e){return false;}};
                 /* [7.958] TENTATIVO REVOCATO, e il perche' vale piu' del tentativo: avevo sostituito i tre
                    `find` (il primo che passa vince, sempre) con un sorteggio seedato fra le candidate.
                    La misura non si e' mossa — 8 scene, 3 schede, le stesse due dominanti — perche' a valle

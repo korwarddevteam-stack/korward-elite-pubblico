@@ -1909,7 +1909,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};if(sit&&sit._s2762&&pPos
   if(action&&action.falloCercato&&rew==="assist"&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D1))return{fam:"dribbling",stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
-if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
+if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL,palla:hlBallState};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
 function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
   const [dati,setDati]=React.useState(null);
@@ -7136,7 +7136,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
                    situazione la cui `startZone` CONTIENE gia' il punto dove il motore ha messo l'eroe:
                    cosi' non c'e' nessun clamp e lui resta dov'e'. La zona resta il ripiego. */
                 const _hx=occEroe879Ref.current.x,_hy=occEroe879Ref.current.y;
-                const _dentro=(s2)=>{try{const z=s2&&s2.startZone;return !!(z&&_hx>=z.x[0]&&_hx<=z.x[1]&&_hy>=z.y[0]&&_hy<=z.y[1]);}catch(_e){return false;}};
+                const _dentro=(s2)=>{try{const z=s2&&((s2._s2762&&s2._s2762.z)||s2.startZone);return !!(z&&_hx>=z.x[0]&&_hx<=z.x[1]&&_hy>=z.y[0]&&_hy<=z.y[1]);}catch(_e){return false;}};
                 /* [7.958] TENTATIVO REVOCATO, e il perche' vale piu' del tentativo: avevo sostituito i tre
                    `find` (il primo che passa vince, sempre) con un sorteggio seedato fra le candidate.
                    La misura non si e' mossa — 8 scene, 3 schede, le stesse due dominanti — perche' a valle
