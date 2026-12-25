@@ -1984,6 +1984,8 @@
     "tempia-2158": "node tempia-2158.mjs",
     "scarpe-2229": "node scarpe-2229.mjs",
     "capelli-2230": "node capelli-2230.mjs",
+    "volto-provino-2308": "node volto-provino-2308.mjs",
+    "leggeri-2232": "node leggeri-2232.mjs",
     "barba-2231": "CPM_BARBA2231=1 node capelli-2230.mjs",
     "volti-ritiro-2228": "node volti-ritiro-2228.mjs",
     "tondo-2186": "node tondo-2186.mjs",

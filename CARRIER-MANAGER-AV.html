@@ -885,6 +885,10 @@ function candidatiEroe23(avatarId){
   let c=giov.filter(r=>r.k===k&&r.h===h);if(c.length<4)c=c.concat(giov.filter(r=>r.k===k&&r.h!==h));
   return c.slice(0,24).map(r=>r.n);
 }
+/* [giro 2308 · PO-2535] CHI E' L'EROE SI DICHIARA IN UN PUNTO SOLO. Lo faceva soltanto CareerApp: nei provini, che vengono prima della carriera, il corpo dell'eroe prendeva un volto
+   sorteggiato dal nome e non quello scelto alla creazione (misurato dal menu: scelto 1, in campo 63, lo stesso di un avversario), ne' altezza e peso scelti; e chi cominciava una carriera
+   nuova dopo averne aperta un'altra aveva ancora i dati di quella. Lo chiamano CareerApp, TrialFlow (club granata) e OffersScreen. */
+function pubblicaEroe23(player){if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}}
 function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)||null;}catch(_e){return null;}}
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */
@@ -19780,6 +19784,7 @@ function _buchi1745(scene){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
   try{(window.__CPM_BUCHI1745=window.__CPM_BUCHI1745||[]).push({tri:R,ms:Math.round(performance.now()-t0)});}catch(_eW){}return 1;}catch(_e){return 0;}}
 /* [giro 1747 / PO-1974] LE DITA DEI COMPAGNI. Sul corpo piu' leggero (lod2) una mano ha 66 triangoli: da vicino le dita erano schegge. Dal polso in giu' prende la mano del corpo medio (lod1), gia' in memoria: stessa
    posa, stesse ossa, stessa trama. I due pezzi si tagliano sullo stesso piano e quello nuovo entra 1 cm sotto il vecchio. Una volta al caricamento, circa 250 triangoli per mano. Rosso __CPM_NO_G1747 */
+const _BR2232=new WeakMap();
 function _mani1747(da,a){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G1747||window.__CPM_NO_G1746||window.__CPM_NO_G1745))return 0;const t0=performance.now(),TX=0.525,SOTTO=0.01;
   const br=sc=>{const r={};sc.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.geometry.index||!o.material||o.material.name!=='Material.001')return;const P=o.geometry.attributes.position;let m=0;for(let i=0;i<P.count;i++){const x=P.getX(i);if(Math.abs(x)>Math.abs(m))m=x;}r[m>0?'p':'n']=o;});return r;};
   const D=br(da),A=br(a),R=[];
@@ -19796,6 +19801,7 @@ function _mani1747(da,a){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G1
         q=met(v);sp.set(key,q);return q;};
       for(let t=0;t<I.count;t+=3){const T3=[I.getX(t),I.getX(t+1),I.getX(t+2)],S=T3.map(lato),dentro=S.filter(s=>s>=0).length;if(!dentro)continue;if(dentro===3){X.push(vert(T3[0]),vert(T3[1]),vert(T3[2]));continue;}
         const poli=[];for(let e=0;e<3;e++){const i=T3[e],j=T3[(e+1)%3],u=S[e],w=S[(e+1)%3];if(u>=0)poli.push(vert(i));if((u>=0)!==(w>=0))poli.push(mezzo(i,j));}for(let e=2;e<poli.length;e++)X.push(poli[0],poli[e-1],poli[e]);}};
+    try{const l=new THREE.BufferGeometry();for(const n of nomi)l.setAttribute(n,g.attributes[n]);l.setIndex(g.index);_BR2232.set(g,l);}catch(_eB){}/* [giro 2232] il braccio di prima, per i corpi piccoli nel quadro */
     const prima=g.index.count/3;pezzo(g,TX,false);const n0=nv;pezzo(od.geometry,TX-SOTTO,true);
     for(const n of nomi){const v=g.attributes[n],Cl=(v.isInterleavedBufferAttribute?v.data.array:v.array).constructor;g.setAttribute(n,new THREE.BufferAttribute(new Cl(B[n]),v.itemSize,v.normalized));}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(X):new Uint16Array(X),1));g.userData.mani1747={prima,dopo:X.length/3,mano:n0};R.push([prima,X.length/3]);}
@@ -21388,6 +21394,20 @@ function _ombre2197(renderer,scene,camera,R){try{if(typeof window!=='undefined'&
   C.sg=A;C.fot++;if(need)C.rif++;SM.autoUpdate=false;SM.needsUpdate=need;C.att=true;
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_O2197={fot:C.fot,rifatte:C.rif,dinamici:din,voci:A.length};}catch(_e){}return true;}catch(_e){return false;}}
 function _ombre2197fine(renderer,R){try{const C=R&&R.o2197;if(!C||!C.att)return;C.att=false;const SM=renderer.shadowMap;SM.autoUpdate=true;SM.needsUpdate=false;if(SM._w2197)C.n=SM._w2197.n;}catch(_e){}}
+/* [giro 2232 · PO-2459] CHI E' PICCOLO NEL QUADRO SI DISEGNA CON LA FORMA LEGGERA. Misurato (telefono 384x758, gi14/161/64/0): i corpi «medi» pesano 11.642 triangoli l'uno e nella lettura quasi tutti sono
+   alti meno di 120 punti; il livello si sceglie una volta sola, al montaggio, secondo la distanza dall'eroe in quel momento. Qui, solo per il disegno principale, le maglie di un corpo alto meno di _PX2232[0]
+   punti della tela prendono la geometria della loro variante leggera (gia' in memoria, stesse ossa nello stesso ordine) e la ridanno subito dopo: materiali, ossa, clip e ogni misura del gioco vedono sempre il
+   corpo di prima. Il braccio leggero e' quello senza la mano fitta del giro 1747. Rosso __CPM_NO_G2232, testimone __CPM_W2232, guardiano leggeri-2232. */
+const _PX2232=[150,180,90,105],_W2232={corpi:0,leggeri:0};
+function _leggeri2232(avs,camera,H,eroe){const F=[];try{_W2232.corpi=_W2232.leggeri=0;if(!avs||!H||(typeof window!=='undefined'&&window.__CPM_NO_G2232))return F;
+  let P=_PX2232;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PX2232)P=window.__CPM_PX2232;const e=camera.matrixWorld.elements,k=H/(2*Math.tan(camera.fov*Math.PI/360));
+  for(const av of avs){if(!av||!av.root||!av.root.visible||!av.visualRoot||!av.visualRoot.visible||!av._cgLodVariants||!av._cgLodVariants.lod2)continue;_W2232.corpi++;
+    const p=av.root.matrixWorld.elements,z=-((p[12]-e[12])*e[8]+(p[13]+1-e[13])*e[9]+(p[14]-e[14])*e[10]),px=z>0.5?2.1*k/z:1e9;av._p2232=px<(av._p2232?P[1]:P[0]);av._m2232=av.proc!==eroe&&px<(av._m2232?P[3]:P[2]);if(!av._p2232)continue;
+    const vr=av.visualRoot,lr=av._cgLodVariants.lod2.visualRoot;let C=av._c2232;if(!C||C.vr!==vr){C={vr,L:[]};const M={};lr.traverse(o=>{if(o.isSkinnedMesh)M[o.name]=o;});vr.traverse(o=>{if(o.isSkinnedMesh&&M[o.name]&&M[o.name].skeleton.bones.length===o.skeleton.bones.length)C.L.push([o,M[o.name]]);});av._c2232=C;}
+    _W2232.leggeri++;for(let i=0;i<C.L.length;i++){const o=C.L[i][0];if(!av._m2232&&o.material&&o.material.name==='HyperShirt')continue;/* la maglia leggera ha qualche puntino di bordo in piu': solo quando e' minuscola, mai sull'eroe */const g0=o.geometry,l=C.L[i][1].geometry,g=_BR2232.get(l)||l;if(g===g0||Array.isArray(o.material)&&g.groups.length!==g0.groups.length)continue;F.push(o,g0);o.geometry=g;}}
+  }catch(_e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_E2232=String(_e&&_e.stack||_e);}
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W2232=_W2232;}catch(_e){}return F;}
+function _ridai2232(F){for(let i=0;i<F.length;i+=2)F[i].geometry=F[i+1];}
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
@@ -44328,7 +44348,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       }catch(_e548){}}
       sr.current._sc548r=null;
       if(sr.current._cut204!=null&&now-sr.current._cut204<300)renderer.clear();/* [giro 204] lo stacco della premiazione: 0,3 s di nero (il colore di sfondo e' quasi nero) */
-      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}try{_near1341();}catch(_e1341){}try{_mano2150(dt);}catch(_e2150){if(_CPM_TEST)window.__CPM_E2150=String(_e2150&&_e2150.stack||_e2150);}_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));if(sr.current._w2150)_manoGiu2150();try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_DIS1525=()=>_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));}catch(_e){}_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
+      else if(!(typeof window!=='undefined'&&window.__CPM_ATT196===true&&!window.__CPM_NO_G196)&&!_sotto1237()){if(sr.current._noDis219)sr.current._noDis219=0;else if(!_pend219()){try{_segni866();}catch(_e866){}try{_near1341();}catch(_e1341){}try{_mano2150(dt);}catch(_e2150){if(_CPM_TEST)window.__CPM_E2150=String(_e2150&&_e2150.stack||_e2150);}{const _F2232=_leggeri2232(glbAvatars,camera,renderer.domElement.height,hero);try{_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));}finally{_ridai2232(_F2232);}}if(sr.current._w2150)_manoGiu2150();try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_DIS1525=()=>{const _F2232=_leggeri2232(glbAvatars,camera,renderer.domElement.height,hero);try{_disegna1525(renderer,scene,camera,sr.current._r1525||(sr.current._r1525={}));}finally{_ridai2232(_F2232);}};}catch(_e){}_vp469.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_vpOk469=true;/* [giro 469] la camera DISEGNATA, per il ritmo del mixer */}/* [giro 219] un tocco in coda passa prima del disegno */}/* [giro 196 PO-449] durante l'attesa dei corpi non si disegna: nessun fotogramma con corpi di riserva o in T-pose, nemmeno prima che la schermata opaca arrivi a schermo */
       if(_ap1976){camera.position.copy(_ap1976.p);if(_ap548){camera.position.x+=_ap548[0];camera.position.z+=_ap548[1];}camera.quaternion.copy(_ap1976.q);camera.fov=_ap1976.f;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);heroMark.visible=_ap1976.m;if(_ap1976.b)_ap1976.b.forEach(o=>{o.visible=true;});}/* [giro 1976] torna la camera della regia */
       /* [giro 710 PO-922, solo sonde: window.__CPM_REC710] TESTIMONE DELLA PARATA SUL TIRO DEL COMPAGNO. Sul fotogramma DISEGNATO (dopo
          il render, prima di togliere la scossa) annota, dall'istante in cui parte il tiro del compagno (post-arco assist_shot) fino a 8 s di parete (il banco gira a pochi fotogrammi al secondo)
@@ -79651,6 +79671,7 @@ function promesseOfferta915(club,player,usati){try{/* usati: mister gia' promess
 }catch(_e){return null;}}
 if(typeof window!=="undefined"){window.__CPM_PROM915=promesseOfferta915;window.__CPM_PROMS915=promesseOfferte915;window.__CPM_MIS915=misuraProvini915;}/* [giro 915] solo collaudo */
 function OffersScreen({player,trialStats,onChoose}){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308] */
   const _dk=window.innerWidth>=640;
   /* [giro 289 · PO-548, decisione PO 19/11 «Riquadro compatto»] DA PC (>= 1024 px) i due «Scegli» avevano due stili: MISURATO, non era un
      difetto del riquadro ma la selezione da tastiera (selIdx parte da 0, il tasto selezionato e' «primary», gli altri «secondary»), che col
@@ -79758,6 +79779,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
   const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
      erano (prop resume dal boot: provino corrente, risultati, stessi avversari) e ogni avanzamento viene
      PERSISTITO su cpm-trial-prog → chiudere l'app a metà non azzera più la creazione. */
@@ -83880,7 +83902,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
   /* [23/09 POC — FIGURINE] l'eroe pubblica chi e' e quale volto ha: tutte le schermate che lo chiamano per nome, «eroe-N» o
      «avatar-N» portano allo stesso volto, che nessun altro attore puo' ricevere. */
-  if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}
+  pubblicaEroe23(player);/* [giro 2308] la stessa funzione dei provini (src/01) */
   /* [7.149.0 collaudo PO «riprendere dallo stesso punto dopo background»] tab iniziale = ultimo tab attivo (cpm-active-tab),
      così dopo un reload della WebView si torna sulla stessa sezione. Solo valori noti; default dashboard; mai sotto test. */
   const _initTab=(()=>{try{if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||""))return "dashboard";
