@@ -885,6 +885,10 @@ function candidatiEroe23(avatarId){
   let c=giov.filter(r=>r.k===k&&r.h===h);if(c.length<4)c=c.concat(giov.filter(r=>r.k===k&&r.h!==h));
   return c.slice(0,24).map(r=>r.n);
 }
+/* [giro 2308 · PO-2535] CHI E' L'EROE SI DICHIARA IN UN PUNTO SOLO. Lo faceva soltanto CareerApp: nei provini, che vengono prima della carriera, il corpo dell'eroe prendeva un volto
+   sorteggiato dal nome e non quello scelto alla creazione (misurato dal menu: scelto 1, in campo 63, lo stesso di un avversario), ne' altezza e peso scelti; e chi cominciava una carriera
+   nuova dopo averne aperta un'altra aveva ancora i dati di quella. Lo chiamano CareerApp, TrialFlow (club granata) e OffersScreen. */
+function pubblicaEroe23(player){if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}}
 function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)||null;}catch(_e){return null;}}
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */
@@ -79395,6 +79399,7 @@ function promesseOfferta915(club,player,usati){try{/* usati: mister gia' promess
 }catch(_e){return null;}}
 if(typeof window!=="undefined"){window.__CPM_PROM915=promesseOfferta915;window.__CPM_PROMS915=promesseOfferte915;window.__CPM_MIS915=misuraProvini915;}/* [giro 915] solo collaudo */
 function OffersScreen({player,trialStats,onChoose}){
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308] */
   const _dk=window.innerWidth>=640;
   /* [giro 289 · PO-548, decisione PO 19/11 «Riquadro compatto»] DA PC (>= 1024 px) i due «Scegli» avevano due stili: MISURATO, non era un
      difetto del riquadro ma la selezione da tastiera (selIdx parte da 0, il tasto selezionato e' «primary», gli altri «secondary»), che col
@@ -79502,6 +79507,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
   const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
      erano (prop resume dal boot: provino corrente, risultati, stessi avversari) e ogni avanzamento viene
      PERSISTITO su cpm-trial-prog → chiudere l'app a metà non azzera più la creazione. */
@@ -83624,7 +83630,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[figAperta23,setFigAperta23]=useState(false);/* [23/09 POC] la figurina completa dell'eroe, aperta toccando la miniatura in testata */
   /* [23/09 POC — FIGURINE] l'eroe pubblica chi e' e quale volto ha: tutte le schermate che lo chiamano per nome, «eroe-N» o
      «avatar-N» portano allo stesso volto, che nessun altro attore puo' ricevere. */
-  if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}
+  pubblicaEroe23(player);/* [giro 2308] la stessa funzione dei provini (src/01) */
   /* [7.149.0 collaudo PO «riprendere dallo stesso punto dopo background»] tab iniziale = ultimo tab attivo (cpm-active-tab),
      così dopo un reload della WebView si torna sulla stessa sezione. Solo valori noti; default dashboard; mai sotto test. */
   const _initTab=(()=>{try{if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||""))return "dashboard";
