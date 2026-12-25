@@ -2186,6 +2186,16 @@ const getThisWeekMatchday=()=>{
      gerarchie/amichevoli) è derivato dai motori puri ritiroPlan/ritiroHierarchyVerdict/ritiroFriendlies;
      l'unica scelta dell'eroe è COMPORTAMENTALE (impegno/gruppo/concentrazione), mai organizzativa. */
   const[ritiroEvent,setRitiroEvent]=useState(null);/* {beat} */
+  /* [giro 2228 · PO-2455, Antonio 24/12 «migliora tutti i dettagli 3D»] I COMPAGNI DEL RITIRO CON LO STESSO VISO. Misurato (384x758, banco): il
+     campo del ritiro chiede 12 volti insieme, la cottura ne fa uno alla volta (circa 0,5 s l'uno piu' la lettura) e il velo del giro 1029 si alza
+     comunque dopo 10 s: 5 compagni su 12 si vedevano con la testa del pacchetto, uguale per tutti. Ora i volti si mettono in fila appena si apre
+     il percorso d'apertura della stagione, mentre si legge la scheda (preparaTeste502, le stesse fette piccole del prepartita). Nessun volto
+     cambia: solo quando e' pronto. Rosso window.__CPM_NO_G2228. */
+  const nomiRitiro2228=()=>{try{let ros=[];try{ros=generateTeamRoster(player.club,player.season||1)||[];}catch(_e){}try{if(typeof disponibili919==="function")ros=disponibili919(ros,player)||ros;}catch(_e){}/* [PO-1119] la foto di squadra del ritiro non mette un compagno infortunato (stessa lista dei rigori e della serata, giro 918); rosso __CPM_NO_G919 */const io=String(player.name||"");
+      return {eroe:io||"eroe",mister:(player.coach&&player.coach.name)||"mister",compagni:ros.slice(0,12).map(x=>x&&x.name).filter(n=>n&&n!==io).slice(0,10)};}catch(_e){return null;}};
+  const _serve2228=!!(openingWiz&&!ritiroEvent)&&openingPending().includes("ritiro");
+  useEffect(()=>{if(!_serve2228||(typeof window!=='undefined'&&window.__CPM_NO_G2228)||typeof preparaTeste502!=='function'||typeof voltiPronti225!=='function')return;
+    let vivo=true;voltiPronti225(8000,false).then(()=>{if(!vivo)return;const N=nomiRitiro2228();if(!N)return;preparaTeste502([N.eroe].concat(N.compagni,[aspettoFigurina225(N.mister,'mister')]));}).catch(()=>{});return()=>{vivo=false;};},[_serve2228]);
   const[r481,setR481]=useState(null);/* [giro 481 PO-708] stato delle BOZZE 3D del ritiro: resta null finche' window.__CPM_RITIRO481 non e' acceso */
   const[refuseEvent,setRefuseEvent]=useState(null);/* [7.338.0] la scena delle reazioni al rifiuto di un'offerta */
   const RITIRO_BEHAVIORS=[
@@ -8637,7 +8647,7 @@ const getThisWeekMatchday=()=>{
     const _cl=player.club||{};
     return(
     <div style={{position:"fixed",inset:0,zIndex:9997,background:"#050810"}}>
-      <PresentationStage3D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_n-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
+      <PresentationStage3D club={_cl} stagione={player.season||1} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_n-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
       <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
       {!(typeof window!=='undefined'&&(window.__CPM_NO_G299||window.__CPM_NO_G172))&&<button data-cpm="audio-serata299" onClick={()=>setAudio299(true)} aria-label="Audio" title="Audio" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 6px)",right:8,zIndex:2,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{(()=>{let m=false;try{m=!!AudioMgr.getCfg().mute;}catch(_e){}return m?"🔇":"🔊";})()}</button>}{/* [giro 299 PO-567] stesso altoparlante della barra di partita (giro 172), stessa icona e stesso inchiostro */}
       {audio299&&<PannelloAudio172 onClose={()=>setAudio299(false)} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}
@@ -8686,8 +8696,7 @@ const getThisWeekMatchday=()=>{
     const _solo481=(_on481&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_R481_SOLO&&(ritiroEvent.beat|0)===0)?_bs.findIndex(x=>x.scena===window.__CPM_R481_SOLO):-1;
     const _n=_bs.length,_i=_solo481>=0?_solo481:Math.min(ritiroEvent.beat|0,_n-1),_b=_bs[_i],_last=_i>=_n-1;
     const _t481=r481&&r481.tiro,_f481=r481&&r481.foto;
-    const _nomi489=(()=>{try{let ros=[];try{ros=generateTeamRoster(player.club,player.season||1)||[];}catch(_e){}try{if(typeof disponibili919==="function")ros=disponibili919(ros,player)||ros;}catch(_e){}/* [PO-1119] la foto di squadra del ritiro non mette un compagno infortunato (stessa lista dei rigori e della serata, giro 918); rosso __CPM_NO_G919 */const io=String(player.name||"");
-      return {eroe:io||"eroe",mister:(player.coach&&player.coach.name)||"mister",compagni:ros.slice(0,12).map(x=>x&&x.name).filter(n=>n&&n!==io).slice(0,10)};}catch(_e){return null;}})();/* i nomi della rosa, come in partita: chiave della figurina */
+    const _nomi489=nomiRitiro2228();/* i nomi della rosa, come in partita: chiave della figurina */
     const _modo489=_b.scena==="foto"?"foto":"vivo",_vivo489=_campo489&&_b.scena!=="tiri";
     /* [giro 518 PO-739] una scena per pagina (sceneRitiro518, src/16: pura, dal seme club+stagione) e il racconto in UNA schermata: la tela 3D
        cede altezza (fino a 96 px) invece di far scorrere la scheda, che non ha piu' un tetto. Rosso __CPM_NO_G518 = giro 489. */
