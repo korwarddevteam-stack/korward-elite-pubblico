@@ -12486,7 +12486,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  ballArcDur=clamp(Math.max(_run/13,_fly/26),0.6,1.5);
                  passTargetMesh=_wm;_wm._runToX=_tX;_wm._runToZ=_tZ;ballArcTgtX=_tX;ballArcTgtZ=_tZ;}
                else{passTargetMesh=null;ballArcTgtX=_phx+4;ballArcTgtZ=_sd*22;}}
-             else if(_fwd&&passTargetMesh){const _hi=AWAY_GOAL_X-3,_lo=Math.min(_phx+5,_hi);
+             else if(_fwd&&passTargetMesh){const _hi=(typeof window!=='undefined'&&window.__CPM_NO_G2762)?AWAY_GOAL_X-3:Math.max(AWAY_GOAL_X-12,Math.min(_phx+8,AWAY_GOAL_X-5)),/* [giro 2762] il compagno lanciato riceve e tira a 14-15 u dalla porta (prima fino a 5,6, addosso al portiere); piu' vicino solo se chi passa e' gia' li' */_lo=Math.min(_phx+5,_hi);
                /* [7.335.0 collaudo PO «verticalizzazione: la palla passa da un compagno a un altro senza dinamica
                   chiara e conclude in rete» + «chip millimetrico a zig-zag»] il punto di corsa era +12u oltre il
                   ricevente: misurato su gi174, il compagno copriva la distanza in 6.7s (palla PARCHEGGIATA), poi
@@ -15366,6 +15366,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           // FIX passaggio: il compagno destinatario/ricevente NON si sposta — resta fermo ad accogliere la palla (ricezione leggibile)
           if(pp.mesh._cg1892===P.hlSitKey&&pp.mesh._cgRun&&!(typeof window!=='undefined'&&window.__CPM_NO_G1892))continue;if(pp.mesh._t1894===P.hlSitKey&&sr.current._t1894&&sr.current._t1894.m===pp.mesh&&sr.current._t1894.fr===(sr.current._fr295|0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1894))continue;/* [giro 1894] chi attacca l'area durante la consegna al ricevente ha una guida sola *//* [giro 1892] l'uomo che attacca la consegna d'emergenza ha una guida sola (la sua corsa): il reparto lo tirava indietro e lui avanzava a 0,7 u/s */
           if(pp.mesh===passTargetMesh||(pp.mesh._rcvT!=null&&pp.mesh._rcvT>=0)||(pp.mesh._failRunT!=null&&pp.mesh._failRunT>=0)||pp.mesh._celT371===1||pp.mesh._carry526!=null||(sr.current._pkCol415&&pp.mesh===sr.current._pkCol415.m))continue;/* [7.618.0] anche il RACCOGLITORE e' fuori dal driver di formazione: senza questo, il driver lo tirava allo slot ogni frame e il pallone vagante restava solo (misurato: driver del raccoglitore vivo 28 frame, avversario piu' vicino fermo a 7-8u) — decima istanza di «piu' autorita' sulla stessa grandezza» *//* [7.523.0 PORTATORE] chi conduce/riceve e' fuori dal driver di formazione *//* [7.371.0] chi sta correndo a festeggiare non viene riportato in posizione dall'AI off-ball: due driver sullo stesso mesh = il difetto del 5.43.13 */
+          if(pp.mesh._fr2749!=null&&pp.mesh._fr2749===(sr.current._n798|0)-1&&celebT>=0)continue;/* [giro 2749] sta frenando per la festa: lo guida solo l'esultanza */
           if(sr.current._adv773&&sr.current._adv773.mesh===pp.mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_REPARTO90))continue;/* [7.999.89+ PO-132 #134 codice 006/011] MISURATO (sonda _reparto90, tempo reale): l'attaccante che porta palla prima del gol subito (7.773) era guidato ANCHE da questo driver di formazione, che lo riportava al suo posto a ogni fotogramma — con la palla ai piedi restava fermo a x 21,8, oppure non raggiungeva mai il pallone a 9,6u. Pallone fermo 1,5 s, reparto fermo con lui, poi tiro da lontano. Mentre avanza, il corpo e' solo dell'avanzata. Rosso __CPM_NO_REPARTO90. */
           if(oppActType&&pp.mesh===oppMesh)continue;// 5.43.13: durante un'azione reattiva (tuffo portiere / scivolata) il mesh è controllato SOLO da quell'animazione → niente conflitto col run-cycle off-ball ("parata scoordinata")
           if(t.gk)continue;// 5.43.14b: i PORTIERI gestiti a parte (sotto), SENZA repulsione → niente jitter/"corsa sul posto"
@@ -18111,6 +18112,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* (b) CORSA verso la curva / i compagni / la bandierina. Il bersaglio resta DENTRO il campo e
                  lontano dai pali: una corsa non deve mai finire dentro la porta (§11). */
           let _tgt152=null;
+          /* [giro 2749] testimone (solo collaudo): velocita' vera, da un fotogramma all'altro, di chi frena per la festa e dell'eroe (-1) che corre a festeggiare */
+          const _w2749=(_m,i)=>{if(!_CPM_TEST||typeof window==='undefined')return;const f=sr.current._n798,o=_m._o2749;if(o&&o[2]===f-1&&aDt>0){const L=window.__CPM_W2749=window.__CPM_W2749||[];if(L.length<4000)L.push([f,i,+(Math.hypot(_m.position.x-o[0],_m.position.z-o[1])/aDt).toFixed(2)]);}_m._o2749=[_m.position.x,_m.position.z,f];};
           if(_act&&_pl&&(_pl.run>0||_scorer373)){
             let _ctx371=null,_ctz371=null;
             if(_scorer373){/* [7.373.0] verso il marcatore, fermandosi ACCANTO a lui e non dentro */
@@ -18147,6 +18150,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  misurato un bersaglio a 2,9 u (corsa di 0,25 u prima di cadere). Il bersaglio si allunga fino a 8 u dal punto di partenza, nella stessa direzione, dentro il campo */
                 let _ex6=_ctx371-_s6.x0,_ez6=_ctz371-_s6.z0;const _l6=Math.hypot(_ex6,_ez6);if(_l6<8){if(_l6<0.5){_ex6=(GOAL_LINE_X-8-_s6.x0)>0?-1:-1;_ez6=(_s6.z0>=0?1:-1)*0.6;}const _m6=Math.hypot(_ex6,_ez6)||1;
                   _ctx371=clamp(_s6.x0+_ex6/_m6*8,-GOAL_LINE_X+6,GOAL_LINE_X-6);_ctz371=clamp(_s6.z0+_ez6/_m6*8,-27,27);}}}
+              _w2749(hero,-1);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2749))hero._cap2748={f:sr.current._n798,v:9.2};/* [giro 2749] la corsa della festa e' una corsa umana: 9,2 u/s (33 km/h), prima fino a 13 (47 km/h) */
               if(!(sr.current._ks1406&&sr.current._ks1406.k===_pl.key&&sr.current._ks1406.t>=0))animOne(hero,_ctx371,_ctz371,aDt,ak,_ctx371,_ctz371);/* [giro 1406] in scivolata la corsa e' finita: il corpo scivola da se' (sotto) */_tgt152=[_ctx371,_ctz371];}}
           /* [giro 420] testimone (solo collaudo): per ogni esultanza il punto di partenza, il bersaglio della corsa, dove stanno i tifosi
              dell'eroe e, fotogramma per fotogramma, quale settore sta davanti alla camera (curva propria · curva avversaria · tribuna) */
@@ -18216,7 +18220,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
               const _dx=hero.position.x-pp.mesh.position.x,_dz=hero.position.z-pp.mesh.position.z,_d=Math.hypot(_dx,_dz);
               /* [giro 2616 PO-2843] chi qui non viene guidato (troppo lontano, non ancora partito, gia' arrivato) restava senza nessuno che lo muovesse: correndo a 5-7,5 u/s si inchiodava in un fotogramma e ripartiva di colpo alla sua partenza (semi 61 e 68). Ora frena col suo modello a inerzia, girato verso il marcatore. Rosso __CPM_NO_G2616. */
-              const _fr2616=()=>{const _m=pp.mesh;if(!(typeof window!=='undefined'&&window.__CPM_NO_G2616)&&Math.hypot(_m._vx||0,_m._vz||0)>0.3)animOne(_m,_m.position.x,_m.position.z,aDt,ak,hero.position.x,hero.position.z);};
+              const _fr2616=()=>{const _m=pp.mesh;_w2749(_m,ii);
+                /* [giro 2749 PO-2976] CHI FRENA HA UNA GUIDA SOLA. Misurato (semi 816 h3 e 811 h5, chi muove ogni corpo fotogramma per fotogramma): il driver di formazione portava il compagno al suo posto (la linea di fondo) e questa frenata lo muoveva una SECONDA volta nello stesso fotogramma: velocita' doppia, 18 u/s (65 km/h), attraverso la porta. Ora chi frena qui esce dal driver di formazione dal fotogramma dopo; se il driver lo ha gia' mosso, qui non si muove. Rosso __CPM_NO_G2749. */
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G2749)){_m._fr2749=sr.current._n798;if(_m._n798===sr.current._n798)return;}
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G2616)&&Math.hypot(_m._vx||0,_m._vz||0)>0.3)animOne(_m,_m.position.x,_m.position.z,aDt,ak,hero.position.x,hero.position.z);};
               const _cr637=_coro637?(sr.current._coro637.run.indexOf(pp.mesh)>=0?1:2):((_mini2373&&sr.current._coro637&&sr.current._coro637.k===_pl.key&&sr.current._coro637.run.indexOf(pp.mesh)>=0)?1:0);
               if(_mini2373&&!_cr637&&!(_pl.heat>=1)){_fr2616();return;}/* [giro 2373] gol a intensita' 0: si muove solo chi viene ad abbracciarlo *//* 1 = corre ad abbracciarlo · 2 = applaude da dov'e' */
               if(_d>(_cr637?40:26)){_fr2616();return;}/* troppo lontano: non arriverebbe mai — resta dov'e' */
@@ -18342,7 +18349,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             G.run.forEach((m,i)=>{const _sa=i===0?(_no2677()?G.a0:G.a0-0.17*Math.sign(((G.ac+Math.PI-G.a0+Math.PI*3)%(Math.PI*2))-Math.PI)):(i===1?G.a0+Math.PI:G.ac+Math.PI);/* gli altri: lato opposto e dietro l'eroe, mai fra lui e la camera */const _r=_no2677()?(i===0?0.5:0.52):(i===2?0.64:(i===1?0.74:0.70));/* [giro 2677] di fianco 0,57: a 0,5 i piedi aperti dell'eroe entravano nelle scarpe del compagno */const _tx=_hx+_r*Math.sin(_sa),_tz=_hz+_r*Math.cos(_sa);
               const _rel=G.end!=null&&G.t>G.end-0.5;/* congedo: si staccano e tornano */
               m._celT371=1;
-              if(!_rel){animOne(m,_tx,_tz,aDt,ak,_hx,_hz);const _ex=_tx-m.position.x,_ez=_tz-m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,3.6*aDt);if(_el>1e-4){m.position.x+=_ex/_el*_st;m.position.z+=_ez/_el*_st;}m._vx=0;m._vz=0;}}
+              if(!_rel&&!(m._fr2749===sr.current._n798&&m._n798===sr.current._n798)){/* [giro 2749] non due volte nello stesso fotogramma */animOne(m,_tx,_tz,aDt,ak,_hx,_hz);const _ex=_tx-m.position.x,_ez=_tz-m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,3.6*aDt);if(_el>1e-4){m.position.x+=_ex/_el*_st;m.position.z+=_ez/_el*_st;}m._vx=0;m._vz=0;}}
               const _d=Math.hypot(m.position.x-_hx,m.position.z-_hz);
               if(_d<1.4){const _th=Math.atan2(_hx-m.position.x,_hz-m.position.z),_dc=((_th-G.ac+Math.PI*3)%(Math.PI*2))-Math.PI;const _ry=_d<0.9?G.ac+Math.max(-0.6,Math.min(0.6,_dc)):_th;/* da vicino guarda la camera, girato verso l'eroe: abbraccio di fianco */const _da=((_ry-m.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;m.rotation.y+=_da*Math.min(1,aDt*7);try{const _av=(glbAvatars||[]).find(a=>a&&a.proc===m);if(_av&&_av.root)_av.root.rotation.y=m.rotation.y;}catch(_e){}}
               if(_d<0.44&&_d>1e-4){m.position.x=_hx+(m.position.x-_hx)/_d*0.44;m.position.z=_hz+(m.position.z-_hz)/_d*0.44;}

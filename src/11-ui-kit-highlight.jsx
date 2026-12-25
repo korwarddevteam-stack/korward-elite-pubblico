@@ -5951,6 +5951,18 @@ function buildHLTimeline(hl,o){
     const _i148=beats.findIndex(b=>b&&b.ball&&b.ball.from==='HERO');
     if(_i148>=0)beats.splice(_i148,0,{tag:'feint',dur:hl.pre==='roulette'?0.9:0.5,ball:{from:'HERO',to:'HERO',kind:'dribble'},moves:[]});
   }
+  /* [giro 2762 PO-2989 · Antonio 25/12 «Molto spesso i tiri sono ravvicinati al portiere e le conclusioni sono veramente poco naturali… rivedere un po' le
+     distanze». Rosso __CPM_NO_G2762] SI TIRA DAL LIMITE, NON ADDOSSO AL PORTIERE. Misurato (caccia larga, semi 811-818): la costruzione spingeva chi tira di
+     +16/+24 u qualunque fosse la partenza, fino al tetto di x 94: «Conduci palla al piede e tira» calciava a 9,4-10,8 u dalla porta e a 5,4-6,9 dal portiere.
+     Ora chi conclude di piede si ferma fra 15 e 18 u dalla porta (varia con la scena, in modo ripetibile); tutta la costruzione davanti alla partenza si
+     accorcia nella stessa proporzione, cosi' passaggi, difensori saltati e ordine dei fatti restano gli stessi. Chi parte gia' vicino avanza di soli 1,5 u.
+     Teste, cross rifiniti sotto porta, rigori e palle ferme restano com'erano. Esiti e probabilita' non leggono questi punti: non cambiano. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2762)&&beats.length&&!/CROSS|CUTBACK|PENALTY|SET_PIECE/.test(String(pat))){
+    const _lb=beats[beats.length-1].ball,_id=_lb&&_lb.kind==='shot'&&typeof _lb.from==='string'?_lb.from:null;
+    if(_id&&A[_id]){const x0=A.HERO[0];let e=A[_id];beats.forEach(b=>b.moves.forEach(m=>{if(m.who===_id)e=m.to;}));
+      const _h=Math.abs(Math.sin(sx*12.9898+sy*78.233)*43758.5453)%1,_dz=(e[1]-50)*0.68,_R=15+3*_h,_xM=Math.max(98.6-Math.sqrt(Math.max(36,_R*_R-_dz*_dz)),x0+1.5);
+      if(e[0]>_xM+0.5){const k=(_xM-x0)/(e[0]-x0),f=(q,w)=>{if(w!=='GK'&&q[0]>x0)q[0]=x0+(q[0]-x0)*k;};
+        Object.keys(A).forEach(w=>f(A[w],w));beats.forEach(b=>{b.moves.forEach(m=>f(m.to,m.who));const g=beats.indexOf(b)<beats.length-1;[b.ball.from,b.ball.to].forEach(r=>{if(g&&r&&r.pt){r.pt=r.pt.slice();f(r.pt);}});});}}}
   return{actors:A,beats,meta:{pattern:pat,type,variant,pre:hl.pre||null,...(_m364?{g364:_m364}:{})}};
 }
 // Validatore delle INVARIANTI calcistiche (le "regole obbligatorie" come check logici).
