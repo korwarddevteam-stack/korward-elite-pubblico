@@ -702,6 +702,18 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2570 | 24/12 | giro 2343: partenze e frenate naturali nel ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
 | PO-2580 | 24/12 | giro 2353: la prova del sito misura il velo | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
 | PO-2585 | 24/12 | giro 2358: tempie curve senza tacca | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2271 | 24/12 | giro 2044: stacco nero in premiazione | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2353 | 24/12 | giro 2123: il disappunto parte solo a corpo fermo | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2354 | 24/12 | giro 2124: protesta sul fallo fischiato | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2552 | 24/12 | giro 2325: i giocatori seguono il pallone con lo sguardo | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2566 | 24/12 | giro 2339: scritte dei tifosi dietro le panchine | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2567 | 24/12 | giro 2340: stadio ad arco senza fili | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2571 | 24/12 | giro 2344: colori del viso e delle mani nel ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2581 | 24/12 | giro 2354: mani dei seduti senza rallentare l'ingresso | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2586 | 24/12 | giro 2359: basetta accanto all'orecchio | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2595 | 24/12 | giro 2368: apertura da vicino libera | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2596 | 24/12 | giro 2369: camera sull'eroe dopo azione murata | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
+| PO-2597 | 24/12 | giro 2370: inquadratura ferma sul tiro alto | giro (treno 25/12) | FATTO — su main con la 7.999.708 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
