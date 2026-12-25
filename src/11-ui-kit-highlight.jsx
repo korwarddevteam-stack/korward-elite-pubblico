@@ -1621,7 +1621,16 @@ function buildFolla129(scene,planes,o){
   const _R1734=!(typeof window!=='undefined'&&window.__CPM_NO_G1734);
   const R34a=_R1734?"float rr=fract(ph*3.71+iA.x*0.137),ooh=(1.0-hot)*(1.0-vip)*mix(uR.y,uR.x,isH),att=(1.0-hot)*(1.0-vip)*uR.z;standUp=max(standUp,(1.0-vip)*step(0.5,iB.y)*max(step(rr*0.8+0.1,ooh),max(step(rr*0.9+0.05,att),step(rr*1.15+0.05,uR.w))));if(desp>0.5&&rr>0.55&&rr<0.8)standUp=0.0;":"";
   const R34b=_R1734?"if(vip<0.5){if(cheer>0.5&&pose>0.5){pose=rr<0.20?4.0:(rr<0.42?6.0:1.0);}else if(desp>0.5){pose=rr<0.42?3.0:(rr<0.55?7.0:(rr<0.8?0.0:5.0));}else if(ooh>0.12+0.25*rr){pose=rr<0.62?3.0:(rr<0.8?7.0:5.0);dy=-0.05*ooh;}else if(att>0.1+0.4*rr){dy=0.0;pose=rr<0.34?5.0:(rr<0.46?3.0:(rr<0.80?4.0:0.0));}else if(uR.w>0.3&&ola<=0.5&&rr<0.45){float bt=step(0.0,sin(uT*7.0));pose=bt>0.5?2.0:0.0;}}":"";
-  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
+  /* [giri 2398-2400 PO-2625/2627 — rosso __CPM_NO_G2398] LA CURVA VIVE IL GOL FINO IN FONDO. Prima tutto finiva 1,8 s dopo il gol: nel primo piano
+     dell'esultanza dietro all'eroe la gente era gia' tornata a sedere. uG = (secondi dal gol o -1 · chi tira il rigore: 1 casa, -1 ospiti).
+     Chi ha segnato: il boato sale dalle prime file (ognuno col suo ritardo), 4 s di salti sparsi, poi si salta tutti insieme a tempo; si
+     smette uno alla volta fra 8 e 10,6 s. Chi ha subito: mani in testa, poi le braccia cadono e meta' di chi e' in piedi si siede.
+     Occasione sbagliata: esulta e applaude la tifoseria di chi si e' salvato. Rigore: chi sta contro il tiratore agita le braccia. */
+  const _R2398=_R1734&&!(typeof window!=='undefined'&&window.__CPM_NO_G2398);
+  const R98a=_R2398?"float gT=-1.0;if(uG.x>=0.0&&abs(gs)>0.5){gT=uG.x-0.05-0.45*fract(ph*2.71+iA.x*0.31)-0.022*max(0.0,instanceMatrix[3].y-2.0);float fi=step(0.0,gT)*step(gT,8.0+2.6*fract(ph*5.13+iA.x*0.17));hot=fi;ex=fi>0.5?1.0:0.0;}":"";
+  const R98b=_R2398?"if(vip<0.5){float bt98=sin(uT*5.4+ph*0.10);if(cheer>0.5&&gT>4.0+0.8*rr){dy=(0.10+0.90*abs(bt98))*0.27*uRH;pose=rr<0.24?4.0:(rr<0.34?6.0:(rr<0.72?(cos(uT*5.4+ph*0.10)>0.0?1.0:2.0):1.0));}else if(desp>0.5&&gT>1.8+1.6*rr){pose=rr<0.24?3.0:(rr<0.42?5.0:0.0);dy=-0.06-(rr>0.46?0.46*smoothstep(1.8+1.6*rr,2.5+1.6*rr,gT)*(1.0-step(0.5,iB.y)):0.0);}else if(hot<0.5){float sal=mix(uR.x,uR.y,isH);if(sal>0.1+0.4*rr){pose=rr<0.30?1.0:(rr<0.50?6.0:(rr<0.86?(sin(uT*11.0+ph*3.0)>-0.1?2.0:0.0):0.0));if(rr<0.50)dy=0.24*uRH*sal*abs(sin(uT*7.5+ph));}else if(att>0.1+0.4*rr&&abs(uG.y)>0.5&&(uG.y>0.0?isH<0.5:isH>0.5)){float on98=step(0.0,sin(uT*6.5+ph*2.0));pose=rr<0.62?(on98>0.5?1.0:7.0):(rr<0.8?6.0:0.0);dy=rr<0.62?0.10*uRH*on98:0.0;}}}":"";
+  const R98s=_R2398?"standUp=max(standUp,(1.0-vip)*step(0.5,iB.y)*(1.0-hot)*step(rr*1.6+0.1,mix(uR.x,uR.y,isH)));":"";
+  const U={uT:{value:0},uEx:{value:0},uGs:{value:0},uG:{value:new THREE.Vector2(-1,0)},uRH:{value:0.9},uR:{value:new THREE.Vector4(0,0,0,0)},uCo:{value:new THREE.Vector4(999,999,0,0)}};
   /* [giro 1736] sotto il bandierone copre-settore il tifoso sta basso: niente teste, sciarpe o bandierine che bucano la tela */
   const R36="{vec3 c36=vec3(instanceMatrix[3]);vec2 k36=uCo.z<0.0?c36.zx:c36.xz;float yF=k36.x>0.0?(uCo.z<0.0?999.0:uCo.x):uCo.y;dy-=1.1*step(abs(k36.y-(uCo.z<0.0?uCo.x:0.0)),abs(uCo.z))*step(c36.y,uCo.w)*smoothstep(yF,yF+0.6,c36.y);}";/* uCo.z negativo = bandierone sulla tribuna lunga z<0: assi scambiati, uCo.x = il suo centro */
   const SKF=[[245,197,163],[232,168,112],[217,160,106],[200,149,106],[160,106,66],[139,80,48],[124,74,30],[95,56,24]];
@@ -1664,12 +1673,12 @@ function buildFolla129(scene,planes,o){
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
   const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uCo=U.uCo;sh.uniforms.uMask={value:tm};
-    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec4 uCo;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
+    sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;sh.uniforms.uMask={value:tm};
+    sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec2 uG;uniform vec4 uCo;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "vec3 transformed=vec3(position);",
       "float ex=uEx,gs=uGs,ph=iA.y,vip=step(29.5,iA.x);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
       "float isH=step(0.5,iB.x);",
-      "float hot=step(0.001,ex)*step(0.5,abs(gs));",
+      "float hot=step(0.001,ex)*step(0.5,abs(gs));",R98a,
       "float mine=(gs>0.0)?isH:(1.0-isH);",
       "float cheer=hot*mine,desp=hot*(1.0-mine);",
       "float wf=mod(uT*5.0,iC.y+10.0)-5.0;",
@@ -1677,14 +1686,14 @@ function buildFolla129(scene,planes,o){
       "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
       "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
       "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-      R34a,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+      R34a,R98s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
       "float dy=0.0,pose=0.0;",
       "if(vip<0.5){",
       " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
       " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
       " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
       "}",
-      R34b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}","if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
+      R34b,R98b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),"if(pose>3.5)pose=pose<4.5?1.0:(pose<5.5?3.0:(pose<6.5?1.0:0.0));",
       "transformed.y+=dy;",
       "float u=uv.x*0.94+0.03;if(iB.w>0.5)u=1.0-u;",
       "vAtl=vec2((iA.x+u)/32.0,(3.0-pose+uv.y*0.985+0.005)/4.0);",
@@ -1709,13 +1718,13 @@ function buildFolla129(scene,planes,o){
   const mk3d=()=>{const base=_folla499Geo(false),baseA=_folla499Geo(true);
     const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});
     mat.onBeforeCompile=sh=>{
-      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uCo=U.uCo;
-      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec4 uCo;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
+      sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uCo=U.uCo;
+      sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec2 uG;uniform vec4 uCo;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+
         "vec3 rA499(vec3 v,float sd,float a,float f){float c=cos(-f),s=sin(-f);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);float t=sd*a;c=cos(t);s=sin(t);return vec3(v.x*c-v.y*s,v.x*s+v.y*c,v.z);}\n"+
         sh.vertexShader.replace("#include <beginnormal_vertex>",[
         "float ex=uEx,gs=uGs,ph=iA.y,va=iA.x,vip=step(29.5,va);float sc31=step(1.5,iC.w),inT=iC.w-2.0*sc31;",
         "float isH=step(0.5,iB.x);",
-        "float hot=step(0.001,ex)*step(0.5,abs(gs));",
+        "float hot=step(0.001,ex)*step(0.5,abs(gs));",R98a,
         "float mine=(gs>0.0)?isH:(1.0-isH);",
         "float cheer=hot*mine,desp=hot*(1.0-mine);",
         "float wf=mod(uT*5.0,iC.y+10.0)-5.0;",
@@ -1723,14 +1732,14 @@ function buildFolla129(scene,planes,o){
         "float clap=(1.0-vip)*step(0.5,iC.z)*step(0.06,ex)*step(ex,0.75)*(1.0-step(0.5,abs(gs)))*step(iA.w,0.55)*step(0.15,sin(uT*9.0+ph));",
         "float idleUp=step(0.3,inT)*step(0.965,sin(uT*0.09*iA.z+ph*3.1));",
         "float standUp=(1.0-vip)*step(0.5,iB.y)*max(cheer,max(step(0.4,ola),idleUp));",
-        R34a,"float sit=step(0.5,iB.y)*(1.0-standUp);",
+        R34a,R98s,"float sit=step(0.5,iB.y)*(1.0-standUp);",
         "float dy=0.0,pose=0.0;",
         "if(vip<0.5){",
         " if(cheer>0.5){dy=(0.5+0.5*abs(sin(uT*8.0+ph)))*0.42*uRH*ex;pose=step(0.2,ex);}",
         " else if(desp>0.5){dy=-0.10*uRH*ex;pose=3.0;}",
         " else{dy=sin(uT*iA.z+ph)*uRH*0.04+ola*uRH*0.55;pose=(clap>0.5&&ola<=0.5)?2.0:step(0.5,ola);}",
         "}",
-        R34b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}",
+        R34b,R98b,R36,"dy-=sit*0.52;if(sc31>0.5&&(pose<2.5||(desp<0.5&&pose>2.5))){pose=1.0;}"+(_R2398?"if(sc31>0.5&&desp>0.5)pose=3.0;":""),
         "float isFlag=step(21.5,va)*step(va,23.5),isUmb=step(23.5,va)*step(va,26.5),isScarf=step(17.5,va)*step(va,21.5),isCap=step(13.5,va)*step(va,17.5),isChild=step(26.5,va)*step(va,29.5);",
         "float kd=aArm.z;float keep=kd<0.5?1.0:(kd<1.5?isScarf:(kd<2.5?isFlag:isUmb));",
         "vec3 p499=vec3(position);vec3 nn499=vec3(normal);",
@@ -1739,6 +1748,7 @@ function buildFolla129(scene,planes,o){
         _R1734?" if(pose>2.5&&pose<3.5)ang=vec4(2.32,0.04,1.74,0.18);if(pose>3.5)ang=pose<4.5?vec4(1.42,0.12,0.18,0.15):(pose<5.5?vec4(-0.02,0.72,-0.52,1.62):(pose<6.5?(sd>0.0?vec4(2.55+0.35*sin(uT*8.0+ph),0.45,0.0,0.35):vec4(0.25,0.30,0.0,0.9)):vec4(0.62,0.55,0.35,0.55)));":"",/* [giro 1734] braccetto · mani giunte · pugno · braccia aperte */
         G16?" float hp=fract(ph*5.37+va*0.291);if(pose<0.5){if(hp<0.24)ang=vec4(0.10,0.32,-1.05,1.30);else if(hp<0.40)ang=vec4(0.30,-0.12,-0.42,0.30);else if(hp<0.40+0.13*inT&&sd>0.0&&sit<0.5)ang=vec4(2.60+0.25*sin(uT*2.2+ph),0.35,0.25,0.0);else ang=vec4(0.07+0.16*hp,0.05+0.25*hp,0.0,0.25+0.5*hp);}":"",/* [giro 1670] a riposo: conserte · in tasca · pugno alzato (piu' spesso dove si canta) · lungo i fianchi */
         _g1730()?" if(isFlag>0.5&&sd>0.0)ang=vec4(2.45+0.42*sin(uT*3.4+ph*9.0),0.20,-0.35+0.25*sin(uT*3.4+ph*9.0-0.7),0.0);":" if(isFlag>0.5&&sd>0.0)ang=vec4(2.45,0.20,-0.35,0.0);",/* [giro 1730] ognuno sventola la sua, non tutte alla stessa inclinazione */
+        _R2398?" if(isFlag>0.5&&sd>0.0&&desp>0.5)ang=vec4(1.05,0.25,0.10,0.10);":"",/* [giro 2398] gol subito: la bandierina si abbassa */
         " if(isUmb>0.5&&sd>0.0)ang=vec4(0.25,0.85,0.20,1.10);",
         " vec3 S=vec3(sd*0.205,1.38,0.0);",
         " if(aArm.y<1.5){p499=S+rA499(p499-S,sd,ang.x,ang.y);nn499=rA499(nn499,sd,ang.x,ang.y);}",
@@ -3649,7 +3659,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }catch(_e){}
   }
   // [5.88.0 S2] 2° MAXISCHERMO decorativo (top club, screens≥2) sulla Curva Nord — il TABELLONE resta a Sud (charter)
-  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
+  const _g2341=!(typeof window!=='undefined'&&window.__CPM_NO_G2341);
+  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&!(_g2341&&_capB&&_capB<12000)/* [giro 2341] negli stadi piccoli niente schermi */&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
     const _scr2=new THREE.Mesh(new THREE.BoxGeometry(14,7,0.8),new THREE.MeshLambertMaterial({color:0x0a0e16}));
     const _scrF=new THREE.Mesh(new THREE.PlaneGeometry(12.6,5.8),new THREE.MeshBasicMaterial({color:0x18324a}));
     if(!(typeof window!=="undefined"&&window.__CPM_NO_G2295)&&_nordStand&&_nordStand.g){
@@ -3661,7 +3672,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
       _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
       /* telaio e montanti: un pezzo solo */
-      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));
+      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));if(!tetto&&_g2341)Q.push(new THREE.BoxGeometry(0.4,base+0.3-my+0.5,w*0.86).translate(-0.35,(base+0.3+my-0.5)/2,0));
       _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
       _scrF.userData.g2295={base,colmo:my,tetto};
     }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
@@ -5572,6 +5583,48 @@ function intentTitle(text,intent,scoreDiff){
   // 2) titoli che ASSUMONO uno STATO PARTITA incoerente col punteggio reale → intento (niente bugie sul risultato)
   if(scoreDiff!=null&&stateIncoherent(t,scoreDiff))return intentT;
   return text; // titoli di scena coerenti restano
+}
+/* [giro 2418 PO-2645, idea del coordinatore 25/12] IL TITOLO CONOSCE IL MOMENTO. Il titolo generico («Tentativo di tiro»: 76 scene su 191, 40%) era uguale
+   in ogni partita. Ora, SOLO quando il titolo e' stato riscritto dall'intento (le scene col titolo proprio restano com'erano), si aggiunge un contesto vero:
+   punteggio e minuto (dal 60': «sotto di un gol», «avanti di 2 gol», dal 75' anche «all'85'» e «in parita'»), poi «11 contro 10», poi derby / finale / partita
+   pesante. Al massimo due pezzi. E' solo testo: probabilita', opzioni e gol non cambiano. cx = {opp10,derby,final,mw}. Rosso __CPM_NO_G2418. */
+function contestoMomento2418(scoreDiff,min,cx){
+  const m=Math.max(0,min|0),d=scoreDiff==null?null:scoreDiff,c=cx||{},P=[];
+  const gol=(n)=>n===1?"di un gol":"di "+n+" gol";
+  const al=(m)=>(m>=80&&m<90?"all'":"al ")+m+"'";/* «all'85'» ma «al 78'» e «al 92'» */
+  if(d!=null&&m>=60){
+    if(d<0)P.push("sotto "+gol(-d)+(m>=75?" "+al(m):""));
+    else if(d>0)P.push("avanti "+gol(d)+(m>=75?" "+al(m):""));
+    else if(m>=75)P.push("in parità "+al(m));
+  }
+  if(c.opp10)P.push("11 contro 10");
+  if(c.derby)P.push("derby");else if(c.final)P.push("finale");else if((c.mw|0)>=8)P.push("partita pesante");
+  return P.slice(0,2).join(" · ");
+}
+/* [giro 2418 pezzo 2, richiesta coordinatore 25/12 «il 40% resta Tentativo di X»] titoli da telecronaca PER INTENTO, quattro varianti ciascuno, scelte dal seme
+   testo+minuto (stessa scena = stesso titolo). Dicono solo cio' che l'intento garantisce (mai piede, lato, fuorigioco, esito): il titolo non promette nulla che
+   il 3D non mostri. Rosso __CPM_NO_G2418B = «Tentativo di X» di prima. */
+const TITOLI_TV2418={penalty:["🎯 Rigore: tocca a te dal dischetto","🎯 Sul dischetto: la porta è lì davanti","🎯 Rigore! Calma e mira","🎯 Dagli undici metri: scegli l'angolo"],
+  freekick:["🎯 Punizione: palla sul punto","🎯 Palla ferma: punizione a favore","🎯 Si va alla battuta: punizione","🎯 Punizione per i tuoi: tocca a te"],
+  recover:["🛡️ Pressione sul portatore: rubi palla?","🛡️ Occasione per riprendersi il pallone","🛡️ Ti stringi sul portatore di palla","🛡️ Duello per il possesso"],
+  anticipate:["🛡️ Leggi la linea: anticipi?","🛡️ Occhio al passaggio: si può anticipare","🛡️ Scatto per anticipare l'avversario","🛡️ L'avversario sta per ricevere: anticipo?"],
+  intercept:["🛡️ Passaggio in arrivo: puoi intercettarlo","🛡️ La traiettoria passa vicino: intercetto?","🛡️ Linea di passaggio da chiudere","🛡️ Si può tagliare la strada al pallone"],
+  cross:["↗️ Spazio per il cross in area","↗️ Cerchi il compagno in area: cross","↗️ Si può crossare: occhio ai compagni","↗️ Traversone in area: la palla è tua"],
+  through:["🎯 Spazio tra le linee: il filtrante c'è","🎯 Si apre un corridoio: passaggio filtrante","🎯 Cerchi la profondità: filtrante","🎯 Un varco per il passaggio in verticale"],
+  dribble:["🌀 Uno contro uno: palla al piede","🌀 Il difensore ti aspetta: puoi saltarlo","🌀 Duello sull'uomo: provi la finta","🌀 Spazio per puntare l'avversario"],
+  onetwo:["🤝 Compagno vicino: scambio veloce","🤝 Si può triangolare: uno-due","🤝 Dai e vai col compagno","🤝 Triangolazione stretta"],
+  insertion:["✈️ Ti inserisci in area","✈️ Smarcamento tra i difensori","✈️ Corsa verso l'area: palla in arrivo","✈️ Alle spalle della difesa: inserimento"],
+  shot:["⚡ Spazio per la conclusione","⚡ Palla buona per il tiro","⚡ Si apre la porta: tiro?","⚡ Conclusione a portata"],
+  progression:["🏃 Palla al piede: provi a salire","🏃 Avanzi con il pallone","🏃 Si può avanzare palla al piede","🏃 Progressione palla al piede"],
+  switch:["🔀 Gioco chiuso: cambio di fronte?","🔀 Cambio gioco sul lato opposto","🔀 Ribalti il fronte di gioco","🔀 Pallone lungo dall'altra parte"],
+  _:["⚡ Palla buona per la conclusione","⚡ Spazio per concludere","⚡ Conclusione a portata","⚡ Si apre la porta: tiro?"]};
+function titoloMomento2418(text,intent,scoreDiff,min,cx){
+  let base=intentTitle(text,intent,scoreDiff);
+  if(typeof window!=='undefined'&&window.__CPM_NO_G2418)return base;
+  if(base===text)return base;/* titolo di scena proprio: resta com'e' */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2418B)){const L=TITOLI_TV2418[(intent&&TITOLI_TV2418[intent])?intent:"_"];let h=0;const k=String(text||"")+"|"+(min|0);for(let i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;base=L[h%L.length];}
+  const c=contestoMomento2418(scoreDiff,min,cx);
+  return c?base+" · "+c:base;
 }
 // true se il testo assume uno stato (sotto/rimonta o in vantaggio) che CONTRADDICE il punteggio reale
 function stateIncoherent(t,scoreDiff){

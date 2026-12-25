@@ -12,6 +12,7 @@ const FX = JSON.parse(fs.readFileSync(new URL('./fixtures/gala-1354.json', impor
 const srv = await startServer(); const b = await launchBrowser(); const err = [];
 async function serata(w, h, pc, fuori) {
   const page = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: process.env.CPM_FOTO ? 2 : 1, isMobile: true, hasTouch: true }); await installCdnRoutes(page); page.on('pageerror', e => err.push(e.message.slice(0, 160)));
+  await page.addInitScript(() => { window.__CPM_NO_G2388 = 1; });/* [giro 2388] il foglio unico dei vincitori ha il suo guardiano (fine-2388): qui la schermata del 2246 */
   if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G2246 = 1; });
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(600);

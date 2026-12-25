@@ -607,3 +607,50 @@ Rifatti uno per uno sul banco i rossi della corsa 51672791801 che toccano queste
 - **Verdi al primo giro qui:** coppa-in-mano-1711, mani-1876, mani-1747, pantaloni-1717, firma-1019, spogliatoio-854.
 - Resta rosso `festa-882` (prova SECCHIO), gia' rosso prima di questi giri.
 - Foto: `ritiro-colore-2344-prima-dopo.jpg` (a sinistra prima).
+
+## Giro 2345 · PO-2572 — il secchio d'acqua cade sulla testa di chi ha segnato
+- **Difetto vero** (rosso nel treno grande: `gavettone-887`, `festa-882` voce SECCHIO). A 30 fotogrammi al secondo di orologio finto arrivavano sulla testa 8-56 gocce su 170: il resto cadeva davanti al viso.
+- **Cause misurate**: (1) il centro della testa si calcolava dalla direzione collo-testa; dal giro 2157 chi aspetta l'acqua usa la clip da fermo, che ha il collo inclinato di 50 gradi e la testa dritta, e la mira finiva 8 cm davanti; (2) appena arriva la prima goccia il giocatore si scuote e la testa si sposta di 10 cm, con il getto ancora in volo (0,6 s); (3) con pochi fotogrammi al secondo l'acqua scendeva al rallentatore (passo massimo 0,05 s).
+- **Correzione** (src/16): `_cranio2345` legge il centro del cranio dai vertici della testa; le gocce ancora in alto correggono piano verso la testa; il volo si calcola a passi brevi. Ora 170 su 170. Rosso `__CPM_NO_G2345` (33%).
+- **Guardiano**: prova «acqua» dentro `gavettone-887` (verde almeno 90%, rosso al massimo 60%).
+- **Controlli riparati**: `polsini-1105` (la fila degli autografi dal giro 2051 finisce prima della misura), `piedi-a-terra-1716` (i giri 1744 e 2049 curano gli stessi difetti: il braccio rosso spegne anche loro).
+- `mister-578`: il verde passa; il rosso non riproduce piu' la frase doppia. E' una scheda della partita, non toccata qui.
+- Foto: `secchio-2345-prima-dopo.jpg` (tre momenti prima, tre dopo).
+- `capelli-1029` riparato: dal giro 1521 i corpi nascono uno alla volta e le mappe non si moltiplicano piu' da sole; il braccio rosso spegne anche quello (rosso 9 mappe, verde 3).
+- `vesti-1522` (ritiro): immagini identiche fra i bracci, ma il fermo piu' lungo ora e' il primo disegno della scena (programmi della scheda grafica, 2-3,7 s sul banco senza scheda), uguale nei due bracci. Provata e SCARTATA la nascita della squadra un corpo alla volta: il fermo di 1,1-1,3 s si spezza, ma la scena e' pronta 3 s dopo e il fermo maggiore resta. Voce per le prestazioni.
+- Corpi aggiornati (mani dei giri 2113 e 2182): riguardati da vicino autografi, ospedale, scuola, beneficenza, firma, ufficio, panchina: nessun difetto.
+
+## Giro 2346 · PO-2573 — Autografi: la mano non salta più fra una firma e l'altra
+Causa: il ciclo della firma dura 3,2 s e nel fotogramma in cui ricomincia la punta della penna tornava dalla fine all'inizio del foglio (7,8 cm in un fotogramma, camera ferma).
+Ora torna indietro a penna alzata fra 2,45 e 3,15 s. Polso al massimo: 2,35 m/s prima, 0,41 dopo. Guardiano `autografi-1719` (tetto del polso da 4 a 1 m/s, braccio rosso `__CPM_NO_G2346`).
+Foto: `autografi-2346-prima-dopo.jpg`.
+Sonda `fluidita-2224` corretta: scarta gli scatti coperti dal velo nero (filtro CSS, invisibile nelle foto della tela) o da uno stacco di camera.
+Sospetti chiusi senza modifiche: spogliatoio (mani a 0,13 s sotto il velo; arresto a fine scena, a dissolvenza in corso da 0,9 s), autografi a 6,3 s (stacco), firma (cambio di posto a schermo nero),
+scuola calcio (saltello registrato a 0,77 s dentro la clip: prima e ultima chiave sono uguali). Galà e parata: nessuno scatto.
+Non girati: gate completo, partita-vera.
+
+## Giro 2347 · PO-2574 — Autografi: la dedica, poi la firma
+Alla ripresa del ciclo il cartoncino tornava bianco in un fotogramma, in mano all'eroe. Ora scrive la dedica, alza gli occhi verso il tifoso e comincia la firma sulla riga sotto.
+Nella scena (4,6 s) la seconda riga si vede solo cominciare. Guardiano `autografi-1719`: cartoncino cancellato 0 volte nel verde, 1 nel rosso `__CPM_NO_G2347`.
+
+## Giri 2348 e 2349 · PO-2575 e PO-2576 — Ritiro, riposo: le mani sulle cosce
+2349: regressione della 7.999.708. Il conto veloce della coscia (giro 2354) non sottraeva più `giu1884`, i 3,5 cm del telo rado dei corpi lontani: le mani galleggiavano sopra le cosce (14,3-16,4 cm dall'asse
+del femore, tetto 13). Rimessa la sottrazione, il conto veloce resta. Ora 10,8-12,9 cm.
+2348: ogni seduto prendeva la posa in un fotogramma suo e le mani saltavano (fino a 18 cm); fra una fase e l'altra del ritiro lo stacco non passa dal nero, quindi si vedeva. Ora si posano in mezzo secondo (massimo 2 cm a fotogramma).
+Guardiano `riposo-2287`, secondo braccio rosso `__CPM_NO_G2348` + `__CPM_NO_G2349`. `mani-2354` verde (solo braccio verde letto). Foto `riposo-2349-prima-dopo.jpg`.
+Infermeria, ospedale e beneficenza rimisurati: nessuno scatto. Non girati: gate completo, partita-vera.
+
+## Giro 2350 · PO-2577 — il cerchio nello spogliatoio (25/12)
+Le varianti dello spogliatoio (cerchio, capitano, sconfitta, fascia, festa in cerchio, selfie) non erano mai state misurate: la sonda apriva sempre la prima.
+Difetti nel cerchio prima della partita: 1) il protagonista saltava di 47 cm in un fotogramma e tornava dopo 0,3 s (l'ancora dei piedi dell'alzata, `ALZATA17`, valeva ancora dopo la camminata);
+2) uscendo passava a 9 cm dal centro di un compagno; 3) la camera della camminata stava alle spalle del mister, che copriva lo schermo per circa 4 s. Nella scena del capitano il capitano copriva l'eroe nel 29% dei fotogrammi.
+Correzione: `_g2350` (src/16), via larga `_via2350`, camera dal lato della panca, 0,3 s in piu' alla fine del cerchio. Rosso `__CPM_NO_G2350`.
+Guardiano `cerchio-2350`: salto 5,1 cm (rosso 47,2) · compagno piu' vicino 65 cm (9) · corpo davanti alla camera 214 cm (25) · eroe coperto 0% (100; capitano 0% contro 29). Foto cerchio-2350-prima-dopo.jpg.
+Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», «incrocio» e «potenza» del ritiro sono tipi di tiro, non fasi: il loro zero del censimento precedente non vale.
+
+## Giro 2351 (PO-2578): filmato d'avvio, l'esultanza e il portiere
+- Misurato con `fluidita-2224` (22 s): dopo il gol il protagonista restava immobile in affondo, mani davanti al viso, per 5,5 s; al tuffo le mani del portiere scattavano di 26-30 cm.
+- Causa 1: finita la corsa, la clip del tiro restava congelata sull'ultimo fotogramma. Ora si alternano pugno al cielo e braccia alzate verso la curva (clip gia' nel pacchetto dei corpi). Scartata la clip dell'applauso: portava le mani davanti alla bocca.
+- Causa 2: per il tuffo il portiere viene specchiato, e spalle e appoggio dei piedi erano calcolati sul corpo specchiato, dove i quaternioni di mondo non sono rotazioni. Ora `_dritto2351` raddrizza, calcola e rispecchia.
+- Dopo: protagonista fermo al massimo 0,6 s, scatti del portiere 0-5 cm. Guardiano `npm run intro-2351` (verde e rosso `__CPM_NO_G2351`).
+- Foto: `intro-2351-prima-dopo.jpg`. Non girati: gate completo, partita-vera.

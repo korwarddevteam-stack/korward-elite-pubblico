@@ -1068,6 +1068,177 @@ const WEEKLY_IMPULSES=[
     {txt:"🏷️ Basta il taglio del nastro",ef:{popularity:3,morale:3}},
   ]},
 ];
+/* [giri 2393-2396 · PO-2620-2623, Antonio 25/12 «c'è solo oggi e domani per evolvere»] LE SCELTE DELLA SETTIMANA TORNANO.
+   Letto nel codice: la memoria del PO-154 (`impMem`) ricorda la scelta di ogni impulso, ma il seguito l'avevano solo 22 impulsi; le risposte
+   allo spogliatoio, alla verifica del mister e alle interviste settimanali non erano ricordate da nessuna parte (restavano diario e fiducia).
+   Qui NON nasce un sistema nuovo: gli stessi seguiti (segOk154, davanti nell'estrazione, al posto dell'impulso della settimana: nessuna
+   finestra o fermata in piu'), con altre origini nella stessa `impMem` (voci nuove, nessun campo obbligatorio, nessun bump SAVE):
+   - 2393 impulsi: compagno/ragazzo aiutato o no, lite, stampa, veterano, video, professore, vice infortunato…; anche la scelta «no» torna;
+   - 2394 «pr_2394»: una risposta alla verifica o al colloquio che e' una PROMESSA. Torna 4-10 settimane dopo coi voti VERI presi da allora;
+   - 2395 «sm_*» (con il nome del compagno `n`) e «iv_2395» (risposta e testata): tornano col nome e con le parole dette;
+   - 2396 la finestra e il riquadro in Home dicono quale scelta torna e quando l'hai fatta (anche per i seguiti di prima).
+   Freno: un seguito di questi esce solo se nelle 3 settimane prima non ne e' uscito un altro; mai due volte in 30 settimane, e per lo
+   spogliatoio una volta sola per compagno. Rossi __CPM_NO_G2393 … __CPM_NO_G2396. Guardiano memoria-2393. */
+const _no2393=(k)=>_off154("__CPM_NO_G"+k);
+const PROMESSA_2394=/da domani|non si ripeter|non succeder|continuare così|lo vedrà|non la deluder|le dimostro|rispondo presente|prossima verifica|gradino in più|lavoro anche su|la musica cambia|resto dopo gli allenamenti|finché non le farò/i;
+const _pulita2393=(t)=>String(t||"").replace(/^[^A-Za-zÀ-ú«"(]+/,"").replace(/^«|»$/g,"").trim();
+/* la risposta al mister, se e' una promessa, entra in memoria (campi da unire allo stato, {} se non lo e') */
+function promessa2394(p,testo){try{if(_no2393(2394)||_off154("__CPM_NO154"))return{};const r=_pulita2393(testo);if(!PROMESSA_2394.test(r))return{};
+  return{impMem:{...((p&&p.impMem)||{}),pr_2394:{c:0,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p),r,m:(p.coach&&p.coach.name)||null}}};}catch(_e){return{};}}
+/* l'intervista della settimana: si ricorda la risposta che ha mosso di piu' la fiducia del mister (in basso o in alto), non tutte */
+function risposta2395(p,ans,domanda,testata){try{if(_no2393(2395)||_off154("__CPM_NO154")||!ans)return{};const t=(ans.ef&&ans.ef.t)||0,c=t<0?1:t>=5?0:-1;if(c<0)return{};
+  const me=((p&&p.impMem)||{}).iv_2395,d=me?absW154(p)-(me.a||0):99;if(me&&me.c===1&&c===0&&d<=10&&!["wi_s93_titolo"].some(i=>(((p.impMem||{})[i]||{}).a||0)>=me.a))return{};/* una frase scomoda ancora in attesa non la copre una risposta garbata */
+  const r=String(ans.txt||"").replace(/\{club\}/g,(p.club&&(p.club.n||p.club.name))||"il club").replace(/\{nome\}/g,p.name||"");if(/\{/.test(r))return{};
+  return{impMem:{...((p&&p.impMem)||{}),iv_2395:{c,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p),r:_pulita2393(r),t:testata||null}}};}catch(_e){return{};}}
+/* la risposta a un compagno nello spogliatoio */
+function spogliatoio2395(p,smId,c,nome){if(_no2393(2395)||_off154("__CPM_NO154")||!smId||!nome||!SEGUITI_2393.some(x=>x.seg.da===smId))return{};
+  return{impMem:{...((p&&p.impMem)||{}),[smId]:{c,s:p.season||1,w:p.week||1,a:absW154(p),k:_clubK154(p),n:nome}}};}
+/* le gare giocate dall'eroe dopo il momento `a` (settimane assolute), col voto */
+const _dopo2393=(p,a)=>((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&typeof m.rating==="number"&&isFinite(m.rating)&&(((m.season||1)-1)*38+(m.week||1))>=a);
+const _voto2394=(p)=>{const o=impMem154(p,"pr_2394");if(!o)return null;const r=_dopo2393(p,o.a);return r.length>=3?r.reduce((s,m)=>s+m.rating,0)/r.length:null;};
+const _mister2394=(p)=>{const o=impMem154(p,"pr_2394");return !!o&&(!o.m||!p.coach||p.coach.name===o.m);};/* la promessa era a QUEL mister */
+const _punti2395=(p)=>{const o=impMem154(p,"sm_bad_result");if(!o)return null;const g=((p&&p.matchHistory)||[]).filter(m=>m&&!m.national&&(((m.season||1)-1)*38+(m.week||1))>=o.a);return g.length>=3?g.filter(m=>m.won).length/g.length:null;};
+/* il freno comune + il contesto proprio del seguito */
+const _ctx2393=(giro,id,da,ctx)=>(p)=>{if(_no2393(giro))return false;const m=(p&&p.impMem)||{},now=absW154(p),o=m[da],me=m[id];
+  for(const im of WEEKLY_IMPULSES)if(im.seg&&m[im.id]&&now-(m[im.id].a||0)<3)return false;
+  if(o&&SEGUITI_2393.some(x=>x.seg.da===da&&m[x.id]&&(m[x.id].a||0)>=(o.a||0)))return false;/* un'origine, un seguito solo */
+  if(me&&now-(me.a||0)<30)return false;
+  if(/^sm_/.test(da)&&(!o||!o.n||!(p.teammates||[]).some(t=>t&&t.name===o.n)||(me&&me.n===o.n)))return false;/* il compagno e' ancora in squadra */
+  return !ctx||!!ctx(p);};
+const _s93=(giro,id,da,c,min,max,spo,txt,choices,ctx)=>({id,seg:{da,c,min,max,...(spo?{spo:1}:{}),ctx:_ctx2393(giro,id,da,ctx)},cond:_sg154(id),cat:"seguito",txt,choices});
+const SEGUITI_2393=[
+  _s93(2393,"wi_s93_ragazzo","wi_giovane_aiuto",0,4,14,1,"Il ragazzo della Primavera con cui ti eri fermato dopo l'allenamento ha segnato proprio con quel movimento. Prima dei suoi compagni ha cercato te.",[
+    {txt:"🎓 Gliene insegno un altro",ef:{chem:4,coachTrust:2,fatigue:3}},
+    {txt:"👏 «Il gol è tutto tuo»",ef:{morale:4,chem:2}}]),
+  _s93(2393,"wi_s93_ragazzo_no","wi_giovane_aiuto",1,4,14,1,"Il ragazzo della Primavera a cui avevi risposto «non oggi» non te l'ha più chiesto. Adesso, dopo l'allenamento, si ferma con un altro.",[
+    {txt:"🙋 Lo chiamo io: «Oggi tocca a noi»",ef:{chem:4,fatigue:4}},
+    {txt:"😶 Meglio così",ef:{chem:-2}}]),
+  _s93(2393,"wi_s93_primavera","wi_giovane",0,5,16,1,"Il giocatore della Primavera che avevi preso con te in allenamento gioca con un altro passo. Il suo allenatore viene a stringerti la mano.",[
+    {txt:"🤝 «Continuiamo insieme»",ef:{coachTrust:3,fatigue:3}},
+    {txt:"🙂 «Ha fatto tutto lui»",ef:{morale:4,popularity:1}}]),
+  _s93(2393,"wi_s93_paciere","wi_tensione_spo",0,3,12,1,"I due compagni che avevi fatto parlare dopo quella brutta settimana ora si cercano anche in partitella. Uno ti confida che stava per chiedere di andarsene.",[
+    {txt:"🤐 Resta fra noi due",ef:{chem:5}},
+    {txt:"😊 «Qui c'è posto per tutti»",ef:{morale:3,chem:3}}]),
+  _s93(2393,"wi_s93_assente","wi_tensione_spo",1,3,12,1,"La lite in cui non ti eri messo in mezzo si è chiusa da sola, ma uno dei due te lo rinfaccia: «Tu c'eri, e hai guardato altrove».",[
+    {txt:"🙏 «Hai ragione»",ef:{chem:3,morale:-1}},
+    {txt:"🤷 «Non era affar mio»",ef:{chem:-3}}]),
+  _s93(2393,"wi_s93_segnalata","wi_tensione_spo",2,3,12,1,"In spogliatoio si è saputo che della lite avevi parlato tu al mister. Nessuno ti dice niente, ed è peggio.",[
+    {txt:"🗣️ Spiego perché l'ho fatto",ef:{chem:4,morale:-2}},
+    {txt:"😶 Aspetto che passi",ef:{chem:-4}}]),
+  _s93(2393,"wi_s93_primapagina","wi_intervista_scomoda",0,2,8,1,"Quella frase sul mister che «ti usa male» gira ancora. Prima della seduta lui ti ferma davanti a tutti: «Le cose si dicono qui, non ai giornali».",[
+    {txt:"🤝 Chiedo scusa lì, davanti a tutti",ef:{coachTrust:6,morale:-2}},
+    {txt:"😤 «Ho detto quello che penso»",ef:{coachTrust:-4,popularity:3}}]),
+  _s93(2393,"wi_s93_diplomatico","wi_intervista_scomoda",1,2,10,1,"Il mister ha saputo della domanda velenosa che avevi schivato: «Potevi farti bello coi giornali. Non l'hai fatto».",[
+    {txt:"🎯 «Mi interessa giocare»",ef:{coachTrust:4,form:1}},
+    {txt:"🗣️ Ne approfitto e gli dico cosa non va",ef:{coachTrust:1,morale:4}}]),
+  _s93(2393,"wi_s93_veterano","wi_veterano_allenamento",0,4,14,1,"Il veterano che ti allena in privato oggi non corregge più: guarda e annuisce. «Un giorno lo farai tu, con uno più giovane».",[
+    {txt:"🤝 «Promesso»",ef:{chem:4,morale:3}},
+    {txt:"💪 «Prima voglio batterti»",ef:{form:3,fatigue:3}}]),
+  _s93(2393,"wi_s93_fedele","wi_giornalista_mercato",0,3,10,1,"In conferenza avevi detto che pensavi solo alla squadra. Un compagno te lo riconosce: «Con tutte quelle voci, ci hai tenuti tranquilli».",[
+    {txt:"🤝 «Eravamo tutti sulla stessa barca»",ef:{chem:4}},
+    {txt:"🎯 «Adesso parliamo di campo»",ef:{form:2,coachTrust:1}}],p=>!p.transferListed),
+  _s93(2393,"wi_s93_cartello","wi_giornalista_mercato",1,3,10,1,"Da quando hai ammesso in conferenza che pensavi a un'altra squadra, fuori dal campo d'allenamento c'è un cartello col tuo nome e un punto interrogativo.",[
+    {txt:"👋 Esco e ci parlo",ef:{popularity:4,morale:-1,fatigue:1}},
+    {txt:"🙉 Penso a giocare",ef:{form:2,popularity:-3}}]),
+  _s93(2393,"wi_s93_video","wi_analisi_video",0,3,10,1,"I movimenti corretti in quelle due ore di video adesso ti vengono da soli. Il preparatore ti mostra il prima e il dopo.",[
+    {txt:"📽️ Un'altra ora, sul prossimo difetto",ef:{form:3,fatigue:3}},
+    {txt:"📲 Mando il confronto a casa",ef:{morale:5}}]),
+  _s93(2393,"wi_s93_prof","wi_es_prof",0,6,20,0,"Il tuo vecchio professore ha segnato il tuo nome per l'esame: «Avevi promesso di studiare nei ritiri. A che punto sei?»",[
+    {txt:"📚 «Due capitoli a trasferta»",ef:{morale:4,fatigue:2}},
+    {txt:"😅 «Al primo, da un mese»",ef:{morale:-2,form:1}}]),
+  _s93(2393,"wi_s93_massaggiatore","wi_massaggiatore_addio",0,5,18,1,"Il vecchio massaggiatore, quello della festa che avevi organizzato tu, passa a trovarvi. Nel tuo armadietto lascia le sue forbici per i cerotti.",[
+    {txt:"🥹 Restano lì",ef:{morale:6}},
+    {txt:"☕ Lo porto a salutare tutti",ef:{chem:4,morale:3}}]),
+  _s93(2393,"wi_s93_passoindietro","wi_vice_infortunato",1,4,14,1,"Quando il vice-capitano si era fatto male avevi scelto di fare solo il tuo. Oggi il mister cerca qualcuno che parli al gruppo e non guarda verso di te.",[
+    {txt:"✋ Stavolta mi faccio avanti",ef:{coachTrust:4,chem:2,fatigue:2}},
+    {txt:"😶 Va bene così",ef:{coachTrust:-2,morale:-1}}]),
+  _s93(2393,"wi_s93_bimbo","wi_bimbo_sogno",0,4,16,0,"Il papà del bimbo malato che avevi invitato all'allenamento ti scrive: «Da quel giorno chiede ogni sera a che ora giochi».",[
+    {txt:"📞 Lo chiamo in settimana",ef:{morale:6}},
+    {txt:"🎟️ Gli tengo due posti in tribuna",ef:{morale:4,popularity:2,bank:-500}}]),
+  /* 2394: la promessa al mister, giudicata sui voti presi da allora */
+  _s93(2394,"wi_s93_mantenuta","pr_2394",0,4,10,1,"«{risposta}» {Quando} l'avevi detto al mister, e lui se l'era segnato. Apre il quaderno sui tuoi voti da allora, media {voto}: «Parola mantenuta».",[
+    {txt:"🙏 «Grazie della fiducia, mister»",ef:{coachTrust:4,morale:3}},
+    {txt:"🔥 «Posso dare ancora di più»",ef:{coachTrust:2,form:2,fatigue:2}}],p=>_mister2394(p)&&_voto2394(p)!=null&&_voto2394(p)>=6.6),
+  _s93(2394,"wi_s93_mancata","pr_2394",0,4,10,1,"«{risposta}» {Quando} l'avevi detto al mister, e lui se l'era segnato. Apre il quaderno sui tuoi voti da allora, media {voto}: «Il campo per ora dice altro».",[
+    {txt:"😔 «Ha ragione, non mi nascondo»",ef:{coachTrust:3,morale:-2}},
+    {txt:"😤 «Mi serve più tempo»",ef:{coachTrust:-2,morale:1}}],p=>_mister2394(p)&&_voto2394(p)!=null&&_voto2394(p)<6.3),
+  /* 2395: l'intervista della settimana */
+  _s93(2395,"wi_s93_titolo","iv_2395",1,3,10,1,"Sulla porta dello spogliatoio qualcuno ha appeso una frase della tua intervista di {quando} {testata}: «{risposta}» Sotto, a penna, una fila di commenti: non tutti gentili.",[
+    {txt:"🤝 Lo stacco e ne parlo col gruppo",ef:{chem:4,coachTrust:1}},
+    {txt:"🗣️ Lo lascio lì: la penso ancora così",ef:{popularity:3,chem:-3}}],p=>!!(impMem154(p,"iv_2395")||{}).r),
+  _s93(2395,"wi_s93_parole","iv_2395",0,3,10,1,"Il mister ha messo da parte l'intervista che avevi dato {quando} {testata}: «{risposta}» Te la mostra prima dell'allenamento: «Sono cose che un allenatore nota».",[
+    {txt:"💪 «E adesso, in campo»",ef:{coachTrust:3,form:1,fatigue:2}},
+    {txt:"🙂 «Lo pensavo davvero»",ef:{coachTrust:1,morale:3}}],p=>!!(impMem154(p,"iv_2395")||{}).r),
+  /* 2395: lo spogliatoio, col nome del compagno */
+  _s93(2395,"wi_s93_amico","sm_amico_problema",0,3,10,1,"{compagno} ha ripreso a sorridere in allenamento. Ti aspetta al parcheggio: «Quando ti ho chiesto aiuto, mi hai rimesso in piedi».",[
+    {txt:"🤝 «Avresti fatto lo stesso»",ef:{morale:4,chem:3},bond:5},
+    {txt:"😄 «Allora stasera offri tu»",ef:{morale:5},bond:4}]),
+  _s93(2395,"wi_s93_amico_no","sm_amico_problema",1,3,10,1,"{compagno} era venuto da te quando non gli riusciva più niente, e gli avevi detto che non eri il tipo adatto. Adesso a pranzo si siede da un'altra parte.",[
+    {txt:"🪑 Mi siedo con lui",ef:{chem:3},bond:6},
+    {txt:"😶 Gli lascio i suoi spazi",ef:{morale:-1},bond:-2}]),
+  _s93(2395,"wi_s93_rivale","sm_rival_tension",0,3,10,1,"Da quando ti eri fermato anche tu, {compagno} non fa più il lavoro extra da solo: ti aspetta. Oggi vi siete sfidati finché non hanno spento le luci.",[
+    {txt:"🔥 «Domani rivincita»",ef:{form:3,fatigue:4},bond:4},
+    {txt:"🤝 «Così miglioriamo in due»",ef:{chem:4},bond:6}]),
+  _s93(2395,"wi_s93_rivale_no","sm_rival_tension",1,3,10,1,"{compagno} si fermava a lavorare e tu eri andato via con un sorriso. Oggi il mister ha lodato lui, davanti a tutti.",[
+    {txt:"🏋️ Da domani resto anch'io",ef:{form:3,fatigue:5},bond:2},
+    {txt:"👏 Applaudo: se l'è meritato",ef:{chem:3,morale:-1},bond:3}]),
+  _s93(2395,"wi_s93_cambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora i risultati sono arrivati, e oggi è lui a ricordartelo.",[
+    {txt:"💪 «E non è finita»",ef:{form:2,chem:2},bond:4},
+    {txt:"🤝 «L'abbiamo cambiata tutti»",ef:{chem:4},bond:4}],p=>_punti2395(p)!=null&&_punti2395(p)>=0.5),
+  _s93(2395,"wi_s93_noncambiata","sm_bad_result",0,4,10,1,"«Da lunedì si cambia», avevi detto a {compagno} dopo quella sconfitta. Da allora avete vinto poco. Lui, piano: «Lunedì è passato da un pezzo».",[
+    {txt:"😔 «È vero. Ripartiamo da me»",ef:{coachTrust:2,morale:-2},bond:3},
+    {txt:"😤 «Non dipende solo da me»",ef:{chem:-3},bond:-3}],p=>_punti2395(p)!=null&&_punti2395(p)<=0.34),
+  _s93(2395,"wi_s93_sistema","sm_bad_result",1,2,8,1,"Dopo la sconfitta avevi dato la colpa al sistema di gioco. La frase è arrivata al mister, e {compagno} giura di non averla detta a nessuno.",[
+    {txt:"🤝 Vado dal mister e mi spiego",ef:{coachTrust:4,morale:-1},bond:2},
+    {txt:"😠 «Allora chi è stato?»",ef:{chem:-3},bond:-5}]),
+  _s93(2395,"wi_s93_riunione","sm_crisis",1,2,8,1,"L'ultima volta che il mister era furioso avevi preso parola, anche se {compagno} ti aveva detto di no. Oggi in riunione si ferma e ti guarda: «Vuoi aggiungere qualcosa?»",[
+    {txt:"🤐 «No, mister. Ascolto»",ef:{coachTrust:4},bond:2},
+    {txt:"🗣️ «Una cosa sola, per la squadra»",ef:{morale:3,chem:2,coachTrust:-1}}]),
+  _s93(2395,"wi_s93_lezione","sm_mentor_advice",0,3,10,1,"«Ci lavoro», avevi risposto al consiglio di {compagno}. Oggi ti mette davanti un altro video e lo ferma a metà: «E adesso cosa fa il difensore?»",[
+    {txt:"🎯 Indovino il movimento",ef:{form:3},bond:5},
+    {txt:"😅 «Domani, sono cotto»",ef:{fatigue:-3},bond:-1}]),
+];
+SEGUITI_2393.forEach(x=>WEEKLY_IMPULSES.push(x));
+/* le parole: quante settimane fa, la frase detta, il giornale, il compagno, la media dei voti */
+const _quando2393=(d)=>d<=1?"la settimana scorsa":(["","","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici"][d]||String(d))+" settimane fa";
+function _riempi2393(t,im,p){const o=impMem154(p,im.seg.da)||{},q=_quando2393(absW154(p)-(o.a||0)),r=String(o.r||"");
+  const v=im.seg.da==="pr_2394"?_voto2394(p):null;
+  return String(t).replace(/\{risposta\}/g,/[.!?…]$/.test(r)?r:r+".").replace(/\{quando\}/g,q).replace(/\{Quando\}/g,q.charAt(0).toUpperCase()+q.slice(1)).replace(/\{testata\}/g,o.t?(/^[AEIOUaeiou]/.test(o.t)?"ad ":"a ")+o.t:"a un giornale")
+    .replace(/\{compagno\}/g,o.n||"un compagno").replace(/\{voto\}/g,v==null?"":v.toFixed(1).replace(".",","));}
+/* quello che la finestra e il riquadro mostrano di un seguito: testo riempito, compagno, e la riga «Avevi scelto» (2396) */
+/* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
+   spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
+   Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
+   avevi aiutato (si legge dalle gare vere, niente da salvare); mai due richiami nella stessa schermata. Rosso window.__CPM_NO_G2397. */
+const _cogn2397=(n)=>{const x=String(n||"").trim().split(/\s+/);return x.length>1?x.slice(1).join(" "):(x[0]||"");};
+const _chiusa2397=(p,da)=>{const m=(p&&p.impMem)||{},o=m[da];return !!o&&SEGUITI_2393.some(x=>x.seg.da===da&&m[x.id]&&(m[x.id].a||0)>=(o.a||0));};
+const _viva2397=(p,da,max)=>{if(_no2393(2397))return null;const o=impMem154(p,da);if(!o||(o.k&&o.k!==_clubK154(p)))return null;const d=absW154(p)-(o.a||0);return d>=1&&d<=max?{...o,d}:null;};
+const _giocate2397=(p,a,ok)=>((p&&p.matchHistory)||[]).some(m=>m&&!m.simulated&&!m.national&&(((m.season||1)-1)*38+(m.week||1))>=a&&ok(m));
+/* la promessa nel discorso prima della partita: {testo, segna} — `segna` si scrive in impMem, cosi' la stessa promessa si cita una volta */
+function discorso2397(p){try{const o=_viva2397(p,"pr_2394",12);if(!o||!o.r||!_mister2394(p)||_chiusa2397(p,"pr_2394"))return null;
+  if((((p.impMem||{}).gd_2397)||{}).a===o.a)return null;
+  return{testo:_cogn2397(p.name)+", "+_quando2393(o.d)+" mi hai detto: “"+o.r+"” Oggi è la partita giusta per farmelo vedere.",segna:{gd_2397:{a:o.a}}};}catch(_e){return null;}}
+/* lo spogliatoio 3D prima di derby e finali: il mister ha letto l'intervista; il capitano, se e' lui il compagno che avevi rimesso in piedi */
+function spogliatoio2397(p,tipo){try{if(tipo!=="derby"&&tipo!=="finale")return null;const iv=_viva2397(p,"iv_2395",5),am=_viva2397(p,"sm_amico_problema",20),r={};
+  if(iv&&!_chiusa2397(p,"iv_2395"))r.mister=iv.c===1?"Qualcuno di voi ha detto la sua ai giornali. Bene: adesso deve dirlo il campo.":"Sui giornali ho letto le parole giuste. Oggi voglio vederle in campo.";
+  if(am&&am.c===0&&am.n)r.cap={n:am.n,frase:"Quando non mi riusciva niente, "+_cogn2397(p.name)+" mi ha rimesso in piedi. Oggi facciamolo tutti, uno per l'altro."};
+  return r.mister||r.cap?r:null;}catch(_e){return null;}}
+const COMPAGNO_2397={sm_amico_problema:{0:["Quando non mi riusciva niente mi hai aiutato tu. Oggi, quando hai segnato, ho esultato più che per un gol mio.","Quando ero giù mi hai rimesso in piedi. Vederti segnare oggi, per me, vale doppio."]},
+  sm_rival_tension:{0:["Tutte quelle ore a tirare insieme, e poi segni tu. Domani ricominciamo: tocca a me.","L'hai calciata come nelle nostre sfide dopo l'allenamento. Lì, però, vincevo io."]},
+  sm_mentor_advice:{0:["Te l'avevo detto come si muovevano, e tu ci hai lavorato davvero. Il gol è tuo, un pezzetto è mio."]}};
+/* il fischio finale: {tipo:'compagno',nome,frase} oppure {tipo:'mister',frase} */
+function dopoGara2397(p,g){try{if(!g||!g.club)return null;
+  if((g.gol|0)>0&&!g.persa){const c=Object.keys(COMPAGNO_2397).map(da=>({da,o:_viva2397(p,da,20)})).filter(x=>x.o&&x.o.n&&COMPAGNO_2397[x.da][x.o.c]&&(p.teammates||[]).some(t=>t&&t.name===x.o.n)&&!_giocate2397(p,x.o.a,m=>(m.goals|0)>0&&!(!m.won&&!m.drew))).sort((a,b)=>b.o.a-a.o.a)[0];
+    if(c){const L=COMPAGNO_2397[c.da][c.o.c];return{tipo:"compagno",nome:c.o.n,frase:L[Math.abs(hashStr(c.o.n+"|"+c.o.a))%L.length]};}}
+  const o=_viva2397(p,"pr_2394",12);
+  if(o&&o.r&&_mister2394(p)&&!_chiusa2397(p,"pr_2394")&&!g.persa&&+g.voto>=7&&!_giocate2397(p,o.a,m=>+m.rating>=7&&!(!m.won&&!m.drew)))
+    return{tipo:"mister",frase:"“"+o.r+"”: me l'avevi detto "+_quando2393(o.d)+", e oggi l'ho visto."};
+  return null;}catch(_e){return null;}}
+function vesti2393(im,p){try{if(!im||!im.seg)return{im,extra:{}};const o=impMem154(p,im.seg.da)||{},mio=SEGUITI_2393.indexOf(im)>=0;
+  const extra={};if(o.n){const tm=(p.teammates||[]).find(t=>t&&t.name===o.n);if(tm)extra.teammate={name:tm.name,icon:tm.icon,archetype:tm.archetype};}
+  if(!_no2393(2396)&&!o.r&&o.c>=0){const og=WEEKLY_IMPULSES.find(x=>x.id===im.seg.da)||SPOGLIATOIO_MOMENTS.find(x=>x.id===im.seg.da);const c=og&&impScelte289(og.choices,p)[o.c];
+    if(c&&c.txt)extra.ricorda={s:String(c.txt),q:_quando2393(absW154(p)-(o.a||0))};}
+  return{im:mio?{...im,txt:_riempi2393(im.txt,im,p)}:im,extra};}catch(_e){return{im,extra:{}};}}
 /* [PO-289 · giro 84] il «preparatore atletico»/«nutrizionista» che propone una seduta e' personale DEL CLUB (gratis, una tantum), non lo staff
    privato dell'Ufficio: il testo lo dice (col rosso __CPM_NO_IMP289 resta quello di prima). */
 [["wi_ciclo_forza","Il preparatore atletico propone","Il preparatore atletico del club propone"],
