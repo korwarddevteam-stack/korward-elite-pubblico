@@ -200,6 +200,7 @@
     "braccia-portiere-2323": "node braccia-portiere-2323-test.mjs",
     "reazione-portiere-2326": "node reazione-portiere-2326-test.mjs",
     "punizione-tuffo-2403": "node punizione-tuffo-2403-test.mjs",
+    "ritmo-2327": "node ritmo-2327-test.mjs",
     "terra-2407": "node terra-2407-test.mjs",
     "tuffo-2405": "node tuffo-2405-test.mjs",
     "pugni-2404": "node pugni-2404-test.mjs",
