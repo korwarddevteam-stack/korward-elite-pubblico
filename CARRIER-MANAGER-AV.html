@@ -27273,6 +27273,20 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
       const dt=performance.now()-t0;try{const W=window.__CPM_W720;if(W&&W.pz&&W.pz.length<800)W.pz.push([sl.length,Math.round(tf),Math.round(tg),(renderer.info.programs||[]).length]);}catch(_e){}
       k=Math.max(1,Math.min(256,Math.round(k*Math.min(2,dt>1?_FET720/dt:2))));if(tf>_BUD720*2)k=Math.max(1,Math.min(k,Math.round(k*_BUD720*2/tf)));/* anche la parte sul filo resta corta */yield 1;}
     try{_rt.dispose();}catch(_e){}renderer.shadowMap.needsUpdate=true;if(typeof window!=='undefined')(window.__CPM_PROVA16=window.__CPM_PROVA16||[]).push(+(performance.now()-_tp).toFixed(0));})(),vivo,'prova',presto);}
+/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] LA PARTITA FINITA RESTAVA IN MEMORIA (memoria-938: +220 MB a partita, tre scene vive alla terza).
+   Ogni oggetto che il renderer disegna (geometria, materiale, trama) riceve un suo ascoltatore 'dispose', e renderer.dispose() non lo toglie: un
+   oggetto che resta in memoria fra le partite (cache di modelli, teste, corpi, trame del rilievo, livelli di dettaglio) teneva cosi' il renderer
+   finito, il suo contesto, la tela e, dall'ascoltatore della tela, la vista intera. Le istantanee della memoria ne hanno trovati quattro di fila,
+   ognuno in una cache diversa: invece di rincorrerli uno per uno, qui si annota (con riferimenti deboli) chi riceve un ascoltatore 'dispose' e
+   allo smontaggio si staccano solo quelli del renderer finito. Le sue funzioni si riconoscono perche' stanno su quasi tutto cio' che ha disegnato. */
+const _REG2482=[],_VISTI2482=new WeakSet();
+(function(){try{if(typeof THREE==='undefined'||typeof WeakRef==='undefined')return;for(const P of [THREE.BufferGeometry.prototype,THREE.Material.prototype,THREE.Texture.prototype]){const a0=P.addEventListener;if(!a0||a0._p2482)continue;
+  const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}return a0.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
+function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(),g=(o,k)=>{if(!o||V.has(o))return;V.add(o);const L=o._listeners&&o._listeners.dispose;if(L)for(const f of L)C[k].set(f,(C[k].get(f)||0)+1);};
+  try{scene.traverse(o=>{g(o.geometry,0);const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m)continue;g(m,1);for(const k in m){const v=m[k];if(v&&v.isTexture)g(v,2);}}});}catch(_e){}
+  const F=[];for(const M of C){let b=null,n=0;for(const [f,c] of M)if(c>n){n=c;b=f;}if(b&&n>=5)F.push(b);}return F;}
+function _stacca2482(F){if(!F||!F.length)return 0;let n=0;const R=[];for(const w of _REG2482){const o=w.deref();if(!o)continue;R.push(w);const L=o._listeners&&o._listeners.dispose;if(!L)continue;for(const f of F)if(L.indexOf(f)>=0){o.removeEventListener('dispose',f);n++;}}
+  _REG2482.length=0;for(const w of R)_REG2482.push(w);try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_T2482={staccati:n,funzioni:F.length,annotati:R.length};}catch(_e){}return n;}
 function ThreeMatchView(props){
   const {heroFoot=null,playerX,playerY,homeCol,oppCol,allPlayers,brain=null,castBrain=null,homeClub,heroClub=null,oppClub=null,heroKitCol,avatarId=0,heroNum=10,subEntry=0,
     scoreHome=0,scoreAway=0,homeAbbr="HOM",awayAbbr="AWA",competitionLabel,
@@ -27298,7 +27312,7 @@ function ThreeMatchView(props){
 
   useEffect(()=>{
     const mount=mountRef.current;if(!mount)return;_t714('montaggio');
-    const _prima1840=new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function')_prima1840.set(k,window[k]);}catch(_e){}/* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
+    const _deb2482=!(typeof window!=='undefined'&&window.__CPM_NO_G2482);const _prima1840=_deb2482?new WeakSet():new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'){if(_deb2482)_prima1840.add(window[k]);else _prima1840.set(k,window[k]);}}catch(_e){}/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] la mappa nome→funzione teneva vive le funzioni della partita prima (e con loro la sua scena): ogni vista tratteneva la precedente. Un insieme debole riconosce la funzione senza trattenerla *//* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
     // game coords (0-100) → mondo 3D: lunghezza su x (-50..50), larghezza su z (-34..34)
     const G2X=gx=>(gx-50)*1.0, G2Z=gy=>(gy-50)*0.68;
     // ORIENTAMENTO CAMPO — sorgente unica di verità: home attacca verso +x (porta avversaria a destra)
@@ -48056,7 +48070,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          dettaglio e le funzioni di misura messe su window da questa vista. Il gestore si toglie sempre; le funzioni solo nel gioco vero (sul banco le sonde le leggono anche dopo il fischio);
          quelle di LiveMatch (src/15), che resta aperto per il fine gara, no */
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G1840))try{window.__CPM_CGTRADER_LOD_RUNTIME=null;
-        if(!_CPM_TEST)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'&&_prima1840.get(k)!==window[k]&&!/^__CPM_(BUGCTX|ENDRESULT20|FPS907|FORCE_SAL691|MOTORE|MOTORE_OBJ|AVVIA1075|TIMELINE|EV)$/.test(k))window[k]=null;}catch(_e){}
+        if(!_CPM_TEST)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'&&!(_deb2482?_prima1840.has(window[k]):_prima1840.get(k)===window[k])&&!/^__CPM_(BUGCTX|ENDRESULT20|FPS907|FORCE_SAL691|MOTORE|MOTORE_OBJ|AVVIA1075|TIMELINE|EV)$/.test(k))window[k]=null;}catch(_e){}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_GLOFF)){try{if(_off535)_off535();}catch(_e){}}/* [giro rallentamenti] prima della perdita forzata del contesto: niente ripristino chiesto da una vista smontata */
       cancelAnimationFrame(sr.current.raf);
       /* [giro 219 · PO-484] LO SMONTAGGIO NON STA PIU' DENTRO IL TOCCO. MISURATO (profilo del salto, telefono emulato CPU x4): il
@@ -48065,6 +48079,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
          clic si fermano ciclo e caricatore e si stacca la tela; i tre lavori pesanti (rilascio della scena · rilascio dei modelli in
          cache · perdita del contesto) partono dopo, uno per volta, e cedono il passo a un tocco in corso. Se una partita nuova si
          monta prima, li chiude lei per prima cosa (__CPM_SMONTA219). Rosso __CPM_NO_G219: tutto subito come prima. */
+      const _F2482=(typeof window!=='undefined'&&window.__CPM_NO_G2482)?null:_funzioni2482(scene);/* [giro 2482] prima del rilascio: la scena c'e' ancora */
       const _p1_219=()=>{
       // [5.75.0 BUG-4] dispose PROFONDO a fine partita: texture canvas (folla 2048×512/tabellone/bandiere),
       //   materiali e geometrie procedurali venivano ricreati ad ogni match senza rilasciare i precedenti.
@@ -48100,6 +48115,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{if(typeof _rilascia276==='function')_rilascia276();}catch(_e276){}try{if(typeof rilascia470==='function')rilascia470();}catch(_e508){}/* [giro 508] quarto trattenitore: le cache delle teste (src/16). Rosso __CPM_NO_G508 *//* [giro 276] terzo trattenitore della stessa classe: la maschera del viso del giro 240 (uniform, non proprieta' del materiale). Rosso __CPM_NO_G276 */
 
       };const _p3_219=()=>{
+      try{_stacca2482(_F2482);}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
       if(typeof window!=='undefined'&&window.__CPM_NO_G219){_p1_219();_p2_219();_p3_219();}
