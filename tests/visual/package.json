@@ -309,6 +309,7 @@
     "avvio-1467": "node avvio-1467.mjs",
     "ingresso-1550": "node ingresso-1550.mjs",
     "gesti-2167": "node gesti-2167.mjs",
+    "copie-2168": "node copie-2168.mjs",
     "maschera-1551": "node maschera-1551.mjs",
     "gz-1552": "node gz-1552.mjs && ! CPM_ROSSO1552=1 CPM_GZ_NOBUILD=1 node gz-1552.mjs",
     "simula-1520": "node simula-1520.mjs",
