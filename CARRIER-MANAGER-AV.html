@@ -77150,6 +77150,35 @@ function _aereo1181(o){const {T,scene,aereo,tela,R,cA,cB,suolo}=o;const W={piazz
     perMat.forEach((Li,mt)=>{if(Li.length<2)return;const m=new T.Mesh(fondi(Li,false),mt);m.renderOrder=Li[0].renderOrder;m.userData.s1181u=1;scene.add(m);W.chiamateUnite++;});}
   try{window.__CPM_AEREO1181=W;}catch(_e){}
   return W;}
+/* [giro 2606 · PO-2833, Antonio 25/12 «Cura tutte le scene 3d»] IL PIAZZALE HA LA SUA GENTE. Un addetto di terra in piedi, fatto come gli steward
+   dello stadio (giro 1679: capsule e sfere, un'altezza da 1,75 m): pantaloni scuri, giubbotto ad alta visibilita' con due bande riflettenti, cuffie
+   antirumore, scarpe. Tutto il corpo in UNA geometria a colori di vertice (una chiamata per persona); le braccia, se servono per un gesto, a parte
+   (bracci 'giu' = fermo, 'segnali' = il marshaller con le due palette luminose, braccia mosse dal chiamante con .userData.braccia). */
+function _addetto2606(T,o){o=o||{};const P=[],N=[],C=[];const col=new T.Color(),Y=new T.Vector3(0,1,0),a=new T.Vector3(),b=new T.Vector3(),d=new T.Vector3(),q=new T.Quaternion(),M=new T.Matrix4(),S=new T.Vector3(),v=new T.Vector3(),N3=new T.Matrix3();
+  const put=(dest,g,m,hex)=>{N3.getNormalMatrix(m);col.setHex(hex);const gg=g.index?g.toNonIndexed():g,p=gg.attributes.position,n=gg.attributes.normal;
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);dest.P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(N3).normalize();dest.N.push(v.x,v.y,v.z);dest.C.push(col.r,col.g,col.b);}if(gg!==g)gg.dispose();};
+  const SF=new T.SphereGeometry(1,8,6);
+  const palla=(dst,x,y,z,rx,ry,rz,hex)=>put(dst,SF,M.compose(a.set(x,y,z),q.identity(),S.set(rx,ry,rz)),hex);
+  const osso=(dst,p0,p1,r0,r1,hex,sz)=>{a.fromArray(p0);b.fromArray(p1);d.subVectors(b,a);const l=d.length();q.setFromUnitVectors(Y,d.normalize());const g=new T.CylinderGeometry(r1,r0,l,8,1,true);put(dst,g,M.compose(a.add(b).multiplyScalar(0.5),q,S.set(1,1,sz||1)),hex);g.dispose();};
+  const gil=o.gilet||0xf2c41c,ban=0xd9dde2,pan=0x1d2128,sca=0x15171b,pe=o.pelle||0xd6a57c,cap=o.capelli||0x2a1d14,cuf=0x2b2f36;
+  const corpo={P,N,C};
+  for(const s2 of [-1,1]){osso(corpo,[s2*0.09,0.90,0],[s2*0.11,0.48,0.01],0.088,0.066,pan);osso(corpo,[s2*0.11,0.49,0.01],[s2*0.12,0.08,-0.01],0.064,0.050,pan);palla(corpo,s2*0.12,0.05,0.05,0.052,0.048,0.13,sca);}
+  palla(corpo,0,0.93,0,0.165,0.11,0.12,pan);osso(corpo,[0,0.90,0],[0,1.40,0],0.168,0.212,gil,0.66);palla(corpo,0,1.40,0,0.222,0.085,0.13,gil);
+  osso(corpo,[0,1.05,0],[0,1.10,0],0.182,0.186,ban,0.68);osso(corpo,[0,1.20,0],[0,1.25,0],0.196,0.200,ban,0.68);/* le due bande riflettenti */
+  osso(corpo,[0,1.44,0.0],[0,1.53,0.01],0.05,0.048,pe);palla(corpo,0,1.63,0.02,0.083,0.110,0.097,pe);palla(corpo,0,1.67,-0.01,0.088,0.088,0.090,cap);
+  palla(corpo,0,1.62,0.105,0.018,0.024,0.02,pe);/* il naso */
+  for(const s2 of [-1,1]){palla(corpo,s2*0.092,1.62,0.01,0.03,0.045,0.04,cuf);}osso(corpo,[-0.09,1.66,0.0],[0,1.76,0.0],0.012,0.012,cuf);osso(corpo,[0,1.76,0.0],[0.09,1.66,0.0],0.012,0.012,cuf);/* cuffie antirumore */
+  const mk=(L)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(L.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(L.N,3));g.setAttribute('color',new T.Float32BufferAttribute(L.C,3));g.computeBoundingSphere();return g;};
+  const mat=o.mat||new T.MeshLambertMaterial({vertexColors:true});
+  const G=new T.Group();G.add(new T.Mesh(mk(corpo),mat));G.userData.braccia=[];
+  for(const s2 of [-1,1]){const br={P:[],N:[],C:[]};const segn=o.braccia==='segnali';
+    /* braccio costruito dalla spalla (origine del gruppo) verso il basso: il chiamante lo ruota attorno alla spalla */
+    palla(br,0,0,0,0.074,0.074,0.074,gil);osso(br,[0,0,0],[s2*0.03,-0.28,0.02],0.066,0.052,gil);palla(br,s2*0.03,-0.28,0.02,0.052,0.052,0.052,gil);
+    osso(br,[s2*0.03,-0.28,0.02],[s2*0.04,-0.52,0.07],0.049,0.037,gil);palla(br,s2*0.04,-0.55,0.08,0.042,0.05,0.042,pe);
+    if(segn){osso(br,[s2*0.04,-0.55,0.08],[s2*0.05,-0.60,0.16],0.022,0.022,0x111111);osso(br,[s2*0.05,-0.60,0.16],[s2*0.07,-0.70,0.52],0.032,0.026,0xff5a14);}
+    const m=new T.Mesh(mk(br),segn?new T.MeshLambertMaterial({vertexColors:true,emissive:0x220800}):mat);const ag=new T.Group();ag.position.set(s2*0.23,1.39,0);ag.add(m);G.add(ag);
+    ag.rotation.z=s2*0.10;G.userData.braccia.push(ag);}
+  SF.dispose();return G;}
 function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
@@ -77259,6 +77288,12 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       for(const x of [-3.8,3.6])for(const z of [-1.2,1.2]){const r=add(new T.Mesh(new T.CylinderGeometry(0.52,0.52,0.3,16),mScuro),bus);r.rotation.x=Math.PI/2;r.position.set(x,0.52,z);}
       const fb=add(new T.Mesh(new T.PlaneGeometry(0.5,0.22),new T.MeshBasicMaterial({color:0xfff6dc})),bus);fb.position.set(6.01,1.0,0.8);fb.rotation.y=Math.PI/2;
       const fb2=fb.clone();fb2.position.z=-0.8;bus.add(fb2);}
+    /* [giro 2606 · PO-2833] le persone di terra: il marshaller davanti al muso con le palette, due addetti alla scaletta, uno al pullman. Rosso __CPM_NO_G2606 */
+    const addetti2606=[];if(!(typeof window!=='undefined'&&window.__CPM_NO_G2606)){const mA=new T.MeshLambertMaterial({vertexColors:true});
+      const mett=(x,z,yaw,op)=>{const u=_addetto2606(T,Object.assign({mat:mA},op||{}));u.position.set(x,0,z);u.rotation.y=yaw;add(u);addetti2606.push(u);return u;};
+      mett(-18.2,3.4,Math.PI/2+0.25,{braccia:'segnali'}).userData.marsh=1;/* davanti al muso, guarda l'aereo che arriva da +x */
+      mett(-11.2,5.6,2.2,{gilet:0xff7a1a,pelle:0x8d5a3b,capelli:0x111111});/* l'addetto ai cunei del carrello anteriore */
+      mett(-7.4,7.2,-2.5,{pelle:0xe3b590,capelli:0x6b4a2a});mett(-5.9,6.4,1.1,{gilet:0xff7a1a,pelle:0xc48a5e});/* due che aspettano col carrello dei bagagli */G.addetti2606=addetti2606.length;}
     /* ── l'aereo: muso verso +x nel suo gruppo, poi girato verso -x (arriva da destra) ── */
     const aereo=new T.Group();const RF=1.95,YF=3.15;const lampiRossi=[],lampiBianchi=[];
     {const sigla=String((club&&club.a)||nomeClub.slice(0,3)).toUpperCase();
@@ -77341,6 +77376,8 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const s=ritmo();const sc=Math.max(0,s);
       const x=posA(sc);const vx=sc>0&&sc<TEMPI1348.arrivo?(posA(sc)-posA(sc+0.02))/0.02:0;
       aereo.position.x=x;aereo.rotation.z=sc>=TEMPI1348.arrivo&&sc<TEMPI1348.arrivo+0.6?-0.008*Math.sin((sc-TEMPI1348.arrivo)*Math.PI*3.3)*(1-(sc-TEMPI1348.arrivo)/0.6):0;/* il beccheggio della frenata sul carrello anteriore */
+      for(const u of addetti2606){const br=u.userData.braccia;if(u.userData.marsh){/* le palette: braccia alte che si piegano verso la testa finche' l'aereo avanza, ferme in croce quando si ferma */
+          const mv=sc<TEMPI1348.arrivo?0.5+0.5*Math.sin(sc*5.2):0;br[0].rotation.z=-(2.35+0.55*mv);br[1].rotation.z=2.35+0.55*mv;}}
       const rosso=(sc%1.1)<0.12,bianco=(sc%1.4)<0.06||((sc%1.4)>0.18&&(sc%1.4)<0.24);
       for(const b of lampiRossi)b.material.color.setHex(rosso?0xff1a1a:0x440000);for(const b of lampiBianchi)b.material.color.setHex(bianco?0xffffff:0x445566);if(rosso||bianco)G.lampi++;
       const kp=Math.min(1,Math.max(0,(sc-2.2)/(TEMPI1348.arrivo-2.2))),kpe=kp*kp*(3-2*kp);camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
