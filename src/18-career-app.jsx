@@ -3689,12 +3689,12 @@ const getThisWeekMatchday=()=>{
       });
     }
     stats=trainerPiano281(p,stats);/* [PO-281] piano del personal trainer: +1 deterministico sull'attributo scelto */
-    {const _f=fisico439(p);if(_f.piu&&Math.random()<_f.piu){const _k=Math.random()<0.5?'tecnica':'passaggio';stats[_k]=clamp((stats[_k]||60)+1,1,99);}if(_f.fat)fatigueDelta+=_f.fat;}/* [PO-439] lavoro sulla tecnica / gestione dei minuti */
+    {const _f=fisico439(p);if(_f.piu&&Math.random()<_f.piu){const _pk=_f.piuK||['tecnica','passaggio'];/* [giro 2438] il piano arretrato cresce su posizione/passaggio */const _k=Math.random()<0.5?_pk[0]:_pk[1];stats[_k]=clamp((stats[_k]||60)+1,1,99);}if(_f.fat)fatigueDelta+=_f.fat;}/* [PO-439] lavoro sulla tecnica / gestione dei minuti */
     if((p.age||18)>=31){
-      const _dp=(typeof window!=='undefined'&&window.__CPM_NO_156)?((p.age||18)>=35?0.20:(p.age||18)>=33?0.14:0.08):((p.age||18)>=35?0.35:(p.age||18)>=33?0.30:0.22);/* [giro 69 PO-156 «A — Curva netta»] declino fisico vero: misurato, a 31+ l'OVR restava quello dell'elite (81,0 contro 81,8, banco L6-bis) — probabilita' settimanale di perdere un punto 0,08/0,14/0,20 → 0,22/0,30/0,35 (rosso __CPM_NO_156) */
+      const _dp=(typeof window!=='undefined'&&window.__CPM_NO_156)?((p.age||18)>=35?0.20:(p.age||18)>=33?0.14:0.08):(caloEta2438(p.age)!=null?caloEta2438(p.age):(p.age||18)>=35?0.35:(p.age||18)>=33?0.30:0.22);/* [giro 2438 PO-2665] dai 33 anni calo piu' sentito (caloEta2438, src/06) *//* [giro 69 PO-156 «A — Curva netta»] declino fisico vero: misurato, a 31+ l'OVR restava quello dell'elite (81,0 contro 81,8, banco L6-bis) — probabilita' settimanale di perdere un punto 0,08/0,14/0,20 → 0,22/0,30/0,35 (rosso __CPM_NO_156) */
       const _f439=fisico439(p);/* [PO-439] la stagione fisica scelta: probabilita' del calo e attributi toccati */
       if(Math.random()<_dp*_f439.decl){
-        const _dk=(_f439.soloFisico||Math.random()<0.7)?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
+        const _dk=_f439.colpisce?pick(_f439.colpisce)/* [giro 2438] piano arretrato */:(_f439.soloFisico||Math.random()<0.7)?pick(['velocità','fisico']):pick(['tiro','tecnica','dribbling','posizionamento']);
         stats[_dk]=clamp((stats[_dk]||60)-1,1,99);
       }
     }

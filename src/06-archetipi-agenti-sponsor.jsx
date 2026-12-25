@@ -1182,7 +1182,17 @@ function _no439(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G439
 const PIANI439=[
   {id:"intensa",e:"🏋️",t:"Preparazione intensa",d:"Il corpo regge meglio: calo fisico quasi dimezzato. Più carichi, più rischio d'infortunio (+35%).",decl:0.55,inf:1.35,fat:0},
   {id:"minuti",e:"⏱️",t:"Gestione dei minuti",d:"Riposo e turnover: infortuni −35%, recuperi più veloci. Il calo fisico rallenta poco.",decl:0.85,inf:0.65,fat:-4},
-  {id:"tecnica",e:"🎯",t:"Lavoro sulla tecnica",d:"Le gambe calano come sempre, ma tecnica e tiro restano: ogni tanto +1 su tecnica o passaggio.",decl:1,inf:1,fat:0,soloFisico:true,piu:0.08}];
+  {id:"tecnica",e:"🎯",t:"Lavoro sulla tecnica",d:"Le gambe calano come sempre, ma tecnica e tiro restano: ogni tanto +1 su tecnica o passaggio.",decl:1,inf:1,fat:0,soloFisico:true,piu:0.08},
+  /* [giro 2438 · PO-2665, scelta di Antonio 25/12 09:29 «Sì, leggero, dai 33 anni»: «ogni estate scegli come gestirlo, per esempio meno minuti
+     o un ruolo più arretrato»] Il ruolo arretrato e' SOLO una scelta del giocatore e non cambia la posizione scritta (resti attaccante in
+     partita: scene e highlight non cambiano): calo un quarto piu' lento, ma tocca le armi dell'attaccante (tiro, dribbling, velocita') e
+     risparmia fisico, visione e posizione; ogni tanto +1 su posizionamento o passaggio. */
+  {id:"arretrato",e:"🧭",t:"Qualche metro più indietro",d:"Giochi più lontano dalla porta: calo più lento (−25%), ma a calare sono tiro, dribbling e corsa. Ogni tanto +1 su posizione o passaggio.",decl:0.75,inf:0.9,fat:-2,colpisce:["tiro","dribbling","velocità"],piu:0.08,piuK:["posizionamento","passaggio"]}];
+/* [giro 2438 · PO-2665] IL CALO DAI 33 ANNI. Prima: probabilita' settimanale di perdere un punto 0,30 a 33-34 anni e 0,35 dai 35 (giro 69,
+   PO-156) → misurato (eta-2438, 40 carriere) l'OVR scendeva di ~1,5 a stagione: 93 a 31, 80 a 39, «quasi non invecchia». Ora 0,48 · 0,58 ·
+   0,68 (37+): ~2,5-3 punti a stagione, leggero ma visibile. Sotto i 33 anni nulla cambia. E' una probabilita' per settimana: una carriera
+   gia' iniziata non ha nessun salto al caricamento, cala solo un po' piu' in fretta da li' in poi. Rosso window.__CPM_NO_G2438 (curva di prima). */
+function caloEta2438(age){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2438)return null;}catch(_e){}const a=age||18;return a>=37?0.68:a>=35?0.58:a>=33?0.48:null;}
 function fisico439(p){const N={decl:1,inf:1,fat:0,soloFisico:false,piu:0,id:null};try{if(_no439()||!p||(p.age||18)<30)return N;const f=p.fisico439;if(!f||f.s!==(p.season||1))return N;
   const P=PIANI439.find(x=>x.id===f.piano);return P?{...N,...P}:N;}catch(_e){return N;}}
 function fisico439Aperto(p){return !_no439()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age||18)>=30&&(p.week||1)<=4&&!p.retired&&!(p.fisico439&&p.fisico439.s===(p.season||1));}
@@ -1190,7 +1200,7 @@ function CardFisico439({player,onScegli}){
   if(!fisico439Aperto(player))return null;
   return(<Card data-cpm="fisico-439" style={{padding:"12px 14px",marginBottom:8}}>
     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>La tua stagione fisica</div>
-    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
+    <div style={{fontSize:FS.small,color:TH.muted,marginBottom:8,lineHeight:1.4}}>{player.age} anni. {caloEta2438(player.age)!=null?"Il corpo comincia a chiedere il conto: senza un piano il calo è più veloce. ":""}Lo staff ti chiede come preparare la stagione: la scelta vale fino all'estate.</div>
     {PIANI439.map(x=>(<button key={x.id} data-piano439={x.id} onClick={()=>onScegli(x.id)} className="cpm-press"
       style={{display:"block",width:"100%",textAlign:"left",padding:"10px 12px",marginTop:6,borderRadius:RAD.md,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer"}}>
       <div style={{fontSize:FS.small,fontWeight:FW.bold}}>{x.e} {x.t}</div>
