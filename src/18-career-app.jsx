@@ -877,7 +877,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 2794 · PO-3021] «Il filo» (src/17): _fil acceso o spento, _pz2794 i pezzi della Home che si disegnano altrove, _casa la scheda dove vive un dato */
   const _fil=_F2794(),_pz2794={};const _fermo2794=(k,n)=>{if(!_fil)return n;_pz2794[k]=n||null;return null;};const _casa=(t)=>tab===(_fil?t:"dashboard");
   const[dopo2794,setDopo2794]=useState({w:"",k:[]});const[racc2794,setRacc2794]=useState(null),visto2794=useRef(null);/* il racconto del salto: aperto a mano · fermata gia' gestita da una scelta */const[altre2794,setAltre2794]=useState(false);const[vista2810,setVista2810]=useState(null);/* [giro 2810 · PO-3037] dentro il Profilo del filo: null = «Storia e trofei», "attributi", o una delle pagine di VISTE2810 (src/17) */
-  useEffect(()=>{if(tab!=="profile")setVista2810(null);},[tab]);
+  useEffect(()=>{if(tab!=="profile")setVista2810(null);if(tab!=="club")setVista2795(null);},[tab]);
+  const[vista2795,setVista2795]=useState(null);/* [giro 2795 · PO-3022] dentro la scheda Club del filo: null = «Club», "rosa", o una delle pagine di VISTE2795 (src/17) */
+  const _vai2795=v=>{setVista2795(v);if(tab!=="club")goTab("club");else _scorri113(false);};
   const _vai2810=v=>{setVista2810(v);if(tab!=="profile")goTab("profile");else _scorri113(false);};
   useEffect(()=>{try{window.__CPM_CTX1573={s:player&&player.season,w:player&&player.week,tab,pro:player&&player.proStatus};}catch(_e){}},[tab,player&&player.season,player&&player.week,player&&player.proStatus]);/* [giro 1573] il punto del gioco per «Segnala un problema» (src/07): solo stagione, settimana e scheda */
   const[agentIntro,setAgentIntro]=useState(null);
@@ -2010,6 +2012,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(!window.__CPM_NO_G1570&&salta163&&salta163.fase==="conferma"){setSalta163(null);return "handled";}/* [giro 1570] la conferma di «Vai al prossimo momento» (nel riquadro, non e' una finestra) si annulla come col suo «Annulla» */
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
+      if(_fil&&screen==="club"){const da=vista2795d(vista2795).da;if(da){_vai2795(da);return "handled";}}/* [giro 2795] indietro di un passo */
       if(_fil){const c=_tabToContainer(screen);if(["tu","squadra","affari"].includes(c)){goTab(c===screen?"dashboard":c);return "handled";}}
       if(_fil&&screen==="profile"){const da=vista2810d(vista2810).da;if(da)_vai2810(da);else goTab("tu");return "handled";}/* [giro 2810] indietro di un passo, non fino in cima */
       if(["stagione","standings","calendar","coppe","club","carriera","profile","nazionale","agente","ufficio"].includes(screen)){goTab("dashboard");return "handled";}
@@ -9799,7 +9802,7 @@ const getThisWeekMatchday=()=>{
       {tab==="squadra"&&<Testa2794 t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<TeamBadge team={c} size={44}/>}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
       {tab==="affari"&&_affari2794()}
-      {_t&&(tab==="profile"?<Testa2794 t={vista2810d(vista2810).t} dietro={vista2810d(vista2810).da?{t:VISTE2810[vista2810d(vista2810).da].b,f:()=>_vai2810(vista2810d(vista2810).da)}:{t:nomi[su],f:()=>goTab(su)}}/>:<Testa2794 t={_t} dietro={{t:nomi[su],f:()=>goTab(su)}}/>)}</>);};
+      {_t&&(tab==="profile"?<Testa2794 t={vista2810d(vista2810).t} dietro={vista2810d(vista2810).da?{t:VISTE2810[vista2810d(vista2810).da].b,f:()=>_vai2810(vista2810d(vista2810).da)}:{t:nomi[su],f:()=>goTab(su)}}/>:tab==="club"&&player.club?(d=><Testa2794 t={d.t} dietro={d.da?{t:VISTE2795[d.da].b,f:()=>_vai2795(d.da)}:{t:nomi[su],f:()=>goTab(su)}}/>)(vista2795d(vista2795)):<Testa2794 t={_t} dietro={{t:nomi[su],f:()=>goTab(su)}}/>)}</>);};
   const _affari2794=()=>{const k=player.contract||{},w=player.week||1,merc=(w>=1&&w<=5)||(w>=19&&w<=23),pro=(player.proStatus||"u18")==="pro",an=(k.expiresAtSeason||0)-(player.season||1),va=x=>{setSub2466a(x);goTab("agente");};
     return(<><Testa2794 t="Affari"/>
       <button type="button" data-porta="ufficio" onClick={()=>{setSub2466u("conto");goTab("ufficio");}} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.md)}}><span style={{fontSize:FS.small,color:TINTE.sec}}>Sul conto ›</span>
@@ -9836,7 +9839,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&<><button type="button" data-cpm="altre2794" aria-expanded={altre2794} onClick={()=>setAltre2794(a=>!a)} className="cpm-press cpm-focus" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>Cosa succede intorno a te</span><span aria-hidden="true" style={{color:TINTE.sec,transform:altre2794?"rotate(-90deg)":"rotate(90deg)"}}>›</span></button>
         <div className="f2794-altre" data-ap={altre2794?1:0}>{_pz2794.a1}{_pz2794.a2}{_pz2794.a3}{_pz2794.a4}</div></>}
       {tab==="tu"&&<Porte2794 voci={[{k:"attributi",t:"Attributi",s:"In cosa sei bravo",f:()=>_vai2810("attributi")},{k:"profilo",t:"Storia e trofei",s:"Record, premi, seguaci",f:()=>_vai2810("storia")},{k:"nazionale",t:"Nazionale",largo:1,s:na?(na===1?"1 presenza":na+" presenze"):"Ancora nessuna presenza",f:()=>goTab("nazionale")}]}/>}
-      {tab==="squadra"&&<Porte2794 voci={[{k:"calendario",t:"Calendario",s:"Partite e risultati",f:()=>goTab("calendar")},{k:"coppe",t:"Coppe",s:"Nazionale ed europee",f:()=>goTab("coppe")},{k:"rosa",t:"Rosa",s:"I tuoi compagni",f:()=>_vaiSez2794("club","club-rosa")},{k:"club",t:"Club",s:"Mister, presidente, stadio",f:()=>goTab("club")}]}/>}</>);};
+      {tab==="squadra"&&<Porte2794 voci={[{k:"calendario",t:"Calendario",s:"Partite e risultati",f:()=>goTab("calendar")},{k:"coppe",t:"Coppe",s:"Nazionale ed europee",f:()=>goTab("coppe")},{k:"rosa",t:"Rosa",s:"Chi gioca con te",f:()=>_vai2795("rosa")},{k:"club",t:"Club",s:"Mister, presidente, stadio",f:()=>goTab("club")}]}/>}</>);};
   const _cima335=(<>
       {/* [giro 198 · PO-432 c] DA SVINCOLATO LA HOME LO DICE PER PRIMA COSA: lo stesso riquadro del giro 94 (rinnova · cerca una
           squadra), portato sopra il tasto del momento e la prossima partita del club, con la frase che spiega perche' non giochi. */}
@@ -13189,7 +13192,8 @@ const getThisWeekMatchday=()=>{
       </>)}
       {_fil&&_sotto2794()}
       {/* CALENDAR  (BUG 4 — shows real scheduled matches) */}
-      {tab==="calendar"&&(
+      {_fil&&tab==="calendar"&&<Calendario2795 player={player} morta={m=>{try{return _isStaleMd(player,m);}catch(_e){return false;}}}/>}{/* [giro 2795 · PO-3023] */}
+      {!_fil&&tab==="calendar"&&(
         <div style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
           {/* Upcoming matches from calendar */}
           {(player.calendar||[]).length>0&&(()=>{
@@ -13915,7 +13919,7 @@ const getThisWeekMatchday=()=>{
           return pi>=0?{pos:pi+1,total:ss.length,pts:(ss[pi]?.pts||0)}:null;
         })();
         const roleIcons={Portiere:"🧤",Difensore:"🛡️",Terzino:"🏃",Mediano:"🔄",Centrocampista:"⚙️",Trequartista:"🎨",Mezzala:"🎯",Ala:"⚡",Centravanti:"🎯",Attaccante:"⚡","Under-21":"🌟",Jolly:"🔁"};
-        return(
+        const _tutto2795=(
           <div style={{display:"flex",flexDirection:"column",gap:_sb(8)}}>
             {(()=>{/* [PO-302 tappa 2 · V2Club] LA FASCIA DEL CLUB: colore del club con le righe diagonali, stemma su piastrella chiara,
                 prestigio in carattere TV; sotto, gli anelli di fiducia del mister e popolarita' (il gioco non ha un «amore dei tifosi»
@@ -14378,6 +14382,8 @@ const getThisWeekMatchday=()=>{
           )}
           </div>
         );
+        /* [giro 2795 · PO-3022] col filo acceso la stessa scheda in pagine brevi: i pezzi li sfoglia Club2795 (src/17) */
+        return _fil?<Club2795 vista={vista2795} albero={_tutto2795} player={player} vai={_vai2795} dati={{pj:clubProject(player),cv:curvaView(player),sf:(player.proStatus||"u18")==="pro"?staffNames(club):null,prestige,posti:capP,trofei:clubTrophies.length,scala:crescita2566(player)}}/>:_tutto2795;
       })()}
 
       {/* [7.999.127] vista «Allenamento» eliminata (decisione PO 03/10, questionario): nessun bottone la apriva, la crescita resta automatica a fine settimana. */}
