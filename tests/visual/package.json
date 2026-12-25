@@ -2396,6 +2396,7 @@
     "contesta-2808": "node contesta-2808.mjs && CPM_ROSSO=1 node contesta-2808.mjs",
     "lite-2809": "node lite-2809.mjs && CPM_ROSSO=1 node lite-2809.mjs",
     "gente-2580": "node gente-2580.mjs && CPM_ROSSO=1 node gente-2580.mjs",
+    "riunione-2789": "node riunione-2789.mjs",
     "staff-2576": "node staff-2576.mjs && CPM_ROSSO=1 node staff-2576.mjs",
     "prova-2579": "node prova-2579.mjs && CPM_ROSSO=1 node prova-2579.mjs",
     "memoria-2576": "node memoria-2576.mjs && CPM_ROSSO=1 node memoria-2576.mjs",
