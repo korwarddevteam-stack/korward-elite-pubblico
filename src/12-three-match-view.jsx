@@ -286,7 +286,17 @@ const CHIAVI570=[
   {u:0.56,o:{pelvis:{U:-26},spine_02:{F:12,R:-10},thigh_r:{F:-10,R:24},calf_r:{R:-40},thigh_l:{R:-16},calf_l:{R:-26},upperarm_l:{F:30},upperarm_r:{F:-14}}},
   {u:0.76,o:{pelvis:{U:-14},spine_02:{F:6,R:-5},thigh_r:{R:10},calf_r:{R:-15},upperarm_l:{F:14},upperarm_r:{F:-6}}},
   {u:1.00}];
-function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
+/* [giro 2317 PO-2544, rosso __CPM_NO_G2317] LE GAMBE DELLA FINTA VANNO A PASSO D'UOMO. Finta, rientro, sterzata, doppio passo, elastico, tunnel,
+   sombrero, hocus pocus e velo nascono sopra la clip di conduzione (1,375 s) e si giocano in 0,55 s: la corsa sotto la finta girava a 2,5
+   volte la sua velocita' (polpacci a 40-50 gradi per fotogramma). La durata del gesto non cambia: qui la base viene ricampionata piu' lenta
+   (0,42), cosi' nel tempo del gesto le gambe fanno i passi che farebbero davvero, e sopra restano le stesse pose della finta. */
+function _lenta2317(base,K){if(!base||(typeof window!=='undefined'&&window.__CPM_NO_G2317))return base;
+  if([CHIAVI570,CHIAVI572,CHIAVI575R,CHIAVI575F,CHIAVI578V,CHIAVI584,CHIAVI585,CHIAVI586,CHIAVI588].indexOf(K)<0)return base;
+  if(base._lenta2317)return base._lenta2317;
+  const D=base.duration,NF=Math.max(2,Math.round(D*30)+1),T=[];for(let i=0;i<NF;i++)T.push(Math.min(D,i/30));
+  const tr=base.tracks.map(t=>{const f=t.createInterpolant(),v=[];T.forEach(x=>{const r=f.evaluate(x*0.42);for(let j=0;j<r.length;j++)v.push(r[j]);});return new t.constructor(t.name,T.slice(),v);});
+  return base._lenta2317=new THREE.AnimationClip(base.name,D,tr);}
+function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(base,K);/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
   if(!base||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
   /* [giro 1347 PO-1574] il corpo di riserva («regular») chiama la testa «Head»: senza questo nessun gesto costruito qui nasceva su di lui
      (scambio di maglia, esultanze: stava fermo nella sua idle). La riga «head» delle tabelle vale per «Head». Rosso __CPM_NO_G1347B. */
