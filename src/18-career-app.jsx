@@ -10449,7 +10449,11 @@ const getThisWeekMatchday=()=>{
               <Btn v="primary" fw data-cpm="apertura-425-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})}>⚡ Veloce — tutto in una schermata</Btn>
               <Btn v="ghost" fw data-cpm="apertura-425-completa" onClick={()=>setOpModo425({s:_snW,m:"completa"})}>🎬 Completa — un passo alla volta</Btn>
             </div></Modal>);
-        if(_on425&&_modo425==="veloce"&&_auto425.length>0)return(
+        /* [giro 2245 · PO-2472] prima l'estate, poi il ritiro: «Veloce» chiudeva subito il ritiro e la domanda «Come passi l'estate?» («il ritiro è
+           ancora lontano») arrivava dopo «Ritiro concluso». Ora l'estate, se c'è, si chiede prima della schermata unica, come in «Completa».
+           Rosso __CPM_NO_G2245. */
+        const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
+        if(_on425&&_modo425==="veloce"&&_auto425.length>0&&!_primaEstate2245)return(
           <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title="⚡ Apertura veloce" footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw onClick={()=>setOpModo425({s:_snW,m:"completa"})}>Completa</Btn></div>}>
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa».</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
