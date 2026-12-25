@@ -52,6 +52,8 @@ const SCENE = {
   sconfitta: ['Spogliatoio854', { club: CLUB, avatarId: 3, heroNum: 9, heroName: 'Marco Ferrante', tipo: 'sconfitta' }],
   aereo: ['Aereo1348', { club: CLUB, opp: OPP, stadio: 'Stadio Valdora' }],/* [giro scene fuori partita] */
   autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }],
+  nascita0: ['NascitaStage2572', { player: { name: 'Marco Ferrante', season: 7, week: 3, avatarId: 3, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 7, w: 3 } } } }],
+  nascita1: ['NascitaStage2572', { player: { name: 'Omar Kone', season: 7, week: 3, avatarId: 5, club: CLUB, life: { stage: 'genitore', name: 'Lucía', since: { s: 7, w: 3 } } } }],
   nozze0: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
   nozze1: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Elena', since: { s: 6, w: 1 } } } }],
   nozze2: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], beni24: ['casamare'], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
