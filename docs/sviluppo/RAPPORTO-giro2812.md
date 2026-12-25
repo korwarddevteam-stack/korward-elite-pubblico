@@ -7,6 +7,8 @@ Richiesta di Antonio (25/12, scheda «Tutte e sette»): due scene della vita del
 - **L'ultima in casa (2813)**: ultima di campionato in casa della stagione d'addio. Esci dal tunnel col figlio per mano (dai 2 anni; statura secondo l'eta', pelle fra i due genitori, capelli del papa'), striscione «GRAZIE COGNOME», saluto. Senza figli c'e' un bambino del vivaio. 13,5 secondi.
 - Si aprono da «Ingresso in campo», al posto dello spogliatoio (mai tutte e due). Nessun effetto su equilibrio o risultato. Giro 2814 / PO-3041: si vedono in OGNI modo di giocare, anche con «Gioca solo i momenti salienti», «Salta l'ingresso» e «Salta formazioni e ingresso»; finita o saltata la scena si va dove il giocatore aveva scelto (dest2812Ref in src/15). Rosso `__CPM_NO_G2814`. Non si vedono se la partita e' simulata.
 
+- Revisione braccia (giro 2814): il gesto del mister e il saluto partono dalla mano com'e' e salgono in rampa (`riposo2814`). Passo massimo del polso a 1/30 s: 11 cm il mister (prima 49), 13 cm l'eroe. A 384 px le dita restano dentro il quadro (0,77 su 1).
+
 ## Dove
 - src/16 in fondo: stadio2812, montaRitorno2812, montaAddio2813, regole rientro2812/addio2813. Tabelle della pelle `stadio2812-night|dusk|day` (eroe, addio, compagno, mister).
 - src/15: rit2812 in `_avvia703`.
