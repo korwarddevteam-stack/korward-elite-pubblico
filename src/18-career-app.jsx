@@ -10874,7 +10874,7 @@ const getThisWeekMatchday=()=>{
           e player.standings/goals/assists/matchHistory come gia' fanno le card sotto; il bottone chiama handleContinua(),
           la stessa strada del CTA. Nessuna logica nuova. Se non c'e' una partita servita, la card non compare. */}
       {/* [7.288.0] LA FESTA DEL TITOLO — 2D, sulla dashboard, su OGNI percorso (live/simula/avanza) · [7.999.110 collaudo PO 02/10 «deve comparire sopra e deve essere più leggibile»] in CIMA alla home, subito sotto il pulsante principale; sul fondo chiaro della grafica uniforme i testi crema (#fef3c7) erano illeggibili: ora oro scuro / testo pieno */}
-      {festa387&&<Spogliatoio854 tipo="festa" festa={festa387.festa} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={festa387.rosa} mister={festa387.mister}
+      {festa387&&<Spogliatoio854 trofei={player.trophies||null} tipo="festa" festa={festa387.festa} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={festa387.rosa} mister={festa387.mister}
         onFine={(come,_k,foto)=>{const f=festa387;setFesta387(null);try{window.__CPM_FINE387={come,foto:!!foto};}catch(_e){}try{f.applica(foto||null);}catch(_e){}}}/>}{/* [PO-387] la festa del titolo nello spogliatoio */}
       {tab==="dashboard"&&(()=>{
         const tc=titleClinchedNow(player);if(!tc)return null;
@@ -10915,7 +10915,7 @@ const getThisWeekMatchday=()=>{
             <Btn v="outline" fw onClick={_festeggia} style={{background:_n30("rgba(0,0,0,0.32)","transparent"),border:`1px solid ${_n30(_oro[2],_oro[1])}`,color:_n30("#fff",TH.text),fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
           </Card>
         </>);})()}
-      {fascia434&&<Spogliatoio854 tipo="fascia" fascia={fascia434.fascia} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={fascia434.rosa} mister={fascia434.mister}
+      {fascia434&&<Spogliatoio854 trofei={player.trophies||null} tipo="fascia" fascia={fascia434.fascia} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={fascia434.rosa} mister={fascia434.mister}
         onFine={(come)=>{const f=fascia434;setFascia434(null);try{window.__CPM_FINE434={come};}catch(_e){}try{f.applica();}catch(_e){}}}/>}{/* [PO-434] la consegna della fascia nello spogliatoio */}
       {tab==="dashboard"&&(()=>{/* [PO-434] IL MISTER TI ASPETTA NELLO SPOGLIATOIO: la fascia appena guadagnata, con la consegna in 3D */
         if(typeof _g434!=="function"||!_g434())return null;const fa=player.fascia434;
