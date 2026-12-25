@@ -4262,7 +4262,7 @@ function ThreeMatchView(props){
          senza questo il template forzato sul provino del banco restava sempre un impianto grande, e gli stadi piccoli non si misuravano */
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&(+window.__CPM_STADIUM_CAP_FORCE>0))_c={..._c,capacity:+window.__CPM_STADIUM_CAP_FORCE};
       try{if(_c)sr.current._stad455={tpl:_c.template||null,cap:_c.capacity||null,kind:(!(typeof window!=='undefined'&&window.__CPM_NO_STADI246)&&_c.kind)||null,nome:_c.name||"",club2526:_c.club2526||null};}catch(_e){}
-      return _c;})()});if(_sc){sr.current.crowdMats=_sc;sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._reti1701=_sc.reti1701||[];sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
+      return _c;})()});if(_sc){sr.current.crowdMats=_sc;if(_sc.folla129&&_sc.folla129.U&&_sc.folla129.U.uLu36)_sc.folla129.U.uLu36.value=tod==='day'?1:tod==='dusk'?0.5:0;/* [giro 2536] di giorno maglie e pelle non si slavano */sr.current._tun46=_sc.tunnel||null;/* [giro 46] bocca del tunnel per la camera dell'ingresso */sr.current._vip860=_sc.vip860||null;/* [giro 860] il palco VIP per il padre */sr.current.goalNet=_sc.goalNet;sr.current._reti1701=_sc.reti1701||[];sr.current._stands127=_sc.stands127||null;/* [giro 127 PO-329] volumi delle tribune per il testimone __CPM_G127 */sr.current._curveGeo=_sc.curve||null;/* [7.185.0] geometria REALE delle curve per la scenografia tifo */}}
     catch(e){/* [7.535.0 collaudo PO «cartelloni, striscioni, bandiere, sciarpe non ci sono più» — IL CATCH
        CHE NASCONDEVA LO STADIO ROTTO] Questo catch era VUOTO: se `buildStadium` si interrompe a metà, la
        scena resta con le parti già aggiunte (gradinate e folla: ecco perché lo stadio sembra abitato) ma
@@ -7899,6 +7899,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const nm=(id,n)=>{const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
+      const I38=(typeof _g2538==='function'&&_g2538()&&((sr.current.crowdMats||{}).folla129||{}).impugna2538)||null;
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
       /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
       const jb=sr.current._jb458,PB=jb&&jb.board?new THREE.Vector3():null;if(PB){jb.board.updateWorldMatrix(true,false);jb.board.getWorldPosition(PB);}
@@ -7907,7 +7908,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const metti=(tg,x,y,z,yaw,casa,gruppo)=>{if(gruppo==='sud'||gruppo==='nord'){const t=libero(tg,x,y,z);if(t)tg=t;else z=(z>=PB.z?1:-1)*(jb.w/2+7.2+Math.abs(z-PB.z)*0.9)+PB.z;}
         const T=TG[tg],k=0.86+R()*0.28,C=casa?AT.celle.casa:AT.celle.ospiti;
         const d=tg==='g'?[3,7,1,2,3,6][(R()*6)|0]%C.length:(R()*C.length)|0;
-        L.push({x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg});};
+        const b={x,y,z,yaw:yaw+(R()-0.5)*0.5,w:T[0]*k,h:T[1]*k,asta:T[2]*k,amp:T[3]*(0.8+R()*0.4),vel:T[4]*(0.85+R()*0.3)*1000,fase:R()*6.283,casa,cella:C[d],tono:0.92+R()*0.12,gruppo,tg};L.push(b);
+        /* [giro 2538] l'asta esce dal pugno di un tifoso vero (il piu' vicino); la cima resta alla quota di prima (maxischermo, giro 1738) */
+        const pu=I38&&!/^ovest/.test(gruppo)?I38(x,y-0.6,z,gruppo==='est'?3.2:2.4,L.length%2?1:-1):null;if(pu){const q={p:0.14,m:0.32,g:0.50}[tg],cima=b.y+b.asta;b.x=pu[0];b.y=pu[1]-q;b.z=pu[2];b.asta=Math.max(b.h+q+0.22,cima-b.y);b.pugno=1;}};
       const curva=(casa)=>{const fill=_crowdCtx?(casa?_crowdCtx.fill:_crowdCtx.awayFill):0.8,q=Math.max(0.35,Math.min(1,fill+0.1)),Z=29,yaw=casa?-Math.PI/2:Math.PI/2,gr=casa?'sud':'nord';
         const N={p:[30,44,60][_ctier-1],m:[12,18,24][_ctier-1],g:[3,5,8][_ctier-1]};
         for(let i=0;i<Math.max(1,Math.round(N.g*q));i++){const n=Math.max(1,Math.round(N.g*q)),z=-Z*0.86+(i+0.5)/n*Z*1.72+(R()-0.5)*4,t=0.30+((i%2)*0.28)+R()*0.10;metti('g',_cxAt(t,casa),_cyAt(t,casa)+0.6,z,yaw,casa,gr);}
@@ -7918,7 +7921,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const xo=ox+(R()-0.5)*2;if(_fuori485(xo,tg==='m'?4.6:2.6))metti(tg,xo,_Y485,-(_fw485+1.2),0,true,xo<0?'ovest-a':'ovest-b');});
       const S=stoffe1730(sr.current.stadiumRoot||scene,AT.tex,L,_geoBandiera1730,'bandiere1730');S.mesh.forEach(m=>{m.userData.tifo485='bandiera';});
       const st={S,L,AT,R};
-      try{if(typeof window!=='undefined')window.__CPM_B1730={n:L.length,mesh:S.mesh.length,tri:S.tri,taglie:{p:L.filter(b=>b.tg==='p').length,m:L.filter(b=>b.tg==='m').length,g:L.filter(b=>b.tg==='g').length},disegni:new Set(L.map(b=>b.cella.join())).size,U:S.U};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_B1730={n:L.length,pugni:L.filter(b=>b.pugno).length,piedi:L.map(b=>[+b.x.toFixed(2),+b.y.toFixed(2),+b.z.toFixed(2),b.pugno?1:0,b.tg,b.gruppo]),mesh:S.mesh.length,tri:S.tri,taglie:{p:L.filter(b=>b.tg==='p').length,m:L.filter(b=>b.tg==='m').length,g:L.filter(b=>b.tg==='g').length},disegni:new Set(L.map(b=>b.cella.join())).size,U:S.U};}catch(_e){}
       return st;}catch(e){try{if(typeof window!=='undefined')window.__CPM_B1730={err:String(e&&e.message||e)};}catch(_e){}return null;}})():null;
     // striscioni grandi attraverso le curve (rivolti verso il campo)
     /* [7.188.0 collaudo PO «lo striscione della curva non c'è più; gli striscioni dei gruppi ultras andrebbero messi
