@@ -1092,6 +1092,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3041 | 25/12 | giro 2814: le due scene si vedono in ogni modo di giocare | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
 | PO-3031 | 25/12 | giro 2804: la notte prima della finale | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
 | PO-3032 | 25/12 | giro 2805: l'ultimo giorno di mercato | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3004 | 25/12 | giro 2777: sciarpa stretta fra le dita nella firma | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3005 | 25/12 | giro 2778: mano del presidente sulla spalla | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3016 | 25/12 | giro 2789: riunione tecnica in 3D | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3017 | 25/12 | giro 2790: riunione tecnica per la Nazionale | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3018 | 25/12 | giro 2791: riunione tecnica: bocca, volti, piedi dei seduti | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3043 | 25/12 | giro 2816: il campetto dove l eroe ha cominciato | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3045 | 25/12 | giro 2818: tiro al volo da cross con la camera dietro l eroe | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
