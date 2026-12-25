@@ -20,7 +20,9 @@ Una schermata coi colori del club (blu della sera fuori dalla carriera): due fas
 ## Controlli
 - Nuovo `npm run nero-2756`: autografi, firma, parata, spogliatoio e ingresso nel primo highlight; verde 0 s, rosso (`__CPM_NO_G2756`) 12,6 · 10,3 · 15,4 · 12,0 · 1,5 s. In MAPPA su `src/15` e `src/16`.
 - `attesa-1175a` aggiornato: «opaco» non cerca più il vecchio blu notte ma un colore di fondo senza trasparenza.
-- Verdi: mappa-unica, tema-unico, design-system, attesa-1175a, revisione-1775, attesa-2055, velo-2668, ritocchi-302, volti-1029, ingresso-277, ritmo-1979, riduci-909, apertura-1343, test:logic, save-compat. `carico-2052` rosso una volta con altri controlli in corsa (corpi della folla 702 contro 630), verde da solo.
+- Verdi: mappa-unica, tema-unico, design-system, attesa-1175a, revisione-1775, attesa-2055, velo-2668, ritocchi-302, volti-1029, ingresso-277, ritmo-1979, apertura-1343. `carico-2052` rosso una volta con altri controlli in corsa (corpi della folla 702 contro 630), verde da solo.
+- Sentinelle sul ramo unito alla 722: 16 su 17 verdi (mappa-unica, test:logic, save-compat, replay, migrazione-194, design-system, tema-unico, griglia-mobile, career-critical, partita-vera, render-3d-023, tunnel-285, gk-dive-sync, home-298, schermate-97, web-237). `battito-264` rosso, uguale sulla 722 pulita (3 coppie divergenti su 3): non dipende da questo giro.
+- `riduci-909` non giudicato («nessun lampo chiesto») sia qui sia sulla 722 pulita: la partita di prova non chiede più il lampo, non dipende da questo giro.
 - `camera-cut-mask`: braccio verde PASS; il braccio rosso non ha finito nel tempo dato (560 s): non giudicato.
 
 Foto: `giro2756/prima-adesso.jpg`, `giro2756/ingresso-highlight.jpg`, `giro2756/verso-il-fischio.jpg`.
