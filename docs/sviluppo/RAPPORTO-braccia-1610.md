@@ -510,3 +510,13 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
 - Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
 - Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
+
+## Giro 2220 · PO-2447 · chi palleggia ha le mani sciolte e i piedi per terra (spot e scuola calcio)
+
+- Difetto (visto ingrandendo la camera vera): per tutta la scena l'eroe teneva le mani a tenaglia, polso piegato di 28-33 gradi e dita chiuse a C, uguali a ogni tocco. La cattura del palleggio non contiene le mani.
+- I piedi sembravano sospesi sul prato. Misurato sulle suole vere: il piede d'appoggio e' a terra e piatto (2-6 gradi). Mancava l'ombra di contatto: il cerchio sotto il corpo e' largo e pallido.
+- Correzione (`_palleggia2220`, src/16): la mano segue l'avambraccio col palmo verso la coscia, dita appena piegate e accostate; un'ombra stretta sotto ogni scarpa, che si spegne quando il piede sale. Le braccia restano quelle della cattura.
+- Misura: polso 3-4 gradi (prima 28-33), palmo verso il corpo 0,88-0,91, ombra a 4 cm dal piede d'appoggio.
+- Guardiano `npm run palleggio-mani-2220`, rosso `__CPM_NO_G2220`. Foto `palleggio-2220-prima-dopo.jpg`.
+- `palleggio-sf8` riparato: aspettava 12 s di orologio e qui misurava 68-102 fotogrammi (non giudicato, anche sulla 7.999.697); ora aspetta 100 fotogrammi e 10 tocchi, e il rosso deve cadere per il pallone nella gamba. Verdi anche saluto-1881, mani-secchio-2219, mappa-unica, test:logic.
+- Guardati senza difetti: ufficio, bordocampo, ospedale, beneficenza.
