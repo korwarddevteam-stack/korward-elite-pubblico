@@ -63797,6 +63797,16 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     {_isHero&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,0.85)",marginTop:4,textShadow:"0 2px 8px rgba(0,0,0,0.8)"}}>🏟️ La serata di presentazione — la tua gente ti chiama</div>}
                   </div>
                 </div>);})()}
+              {phase==="walkout"&&!walkHold74&&!att196&&context!=="trial"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2561)&&(()=>{/* [giro 2561 · PO-2788] lo speaker di casa parla quando il tabellone se n'e' andato: stesso posto, mai insieme */
+                const _inC=isNatCtx||isMatchHome,_s=speaker2561({casa:homeTeamObj,ospite:awayTeamObj,stagione:player.season,turno:player.week,neutro:isNatCtx,eroeInCasa:_inC,titolare:!benchStart,num:player.jerseyNum||10,eroe:player.name,tod:timeOfDay});
+                const _om={textShadow:"0 1px 4px rgba(0,0,0,0.75)"};
+                return(<div data-cpm="speaker2561" data-lv={_s.lv} style={{position:"absolute",left:0,right:0,bottom:_g1439?"max(6%, 66px)":"6%",zIndex:14,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 10px",animation:"logoIn 0.5s ease-out 5.2s both, tvOut225 0.9s ease-in 12.6s forwards"}}>
+                  <div style={{width:"100%",maxWidth:440,padding:"10px 14px",borderRadius:RAD.md,textAlign:"center",color:TINTE.testo,background:"linear-gradient(180deg,rgba(24,35,56,0.62),rgba(24,35,56,0.5))",border:"1px solid rgba(255,255,255,0.14)",borderTop:`3px solid ${scoreHomeCol||"#3b82f6"}`}}>
+                    <div style={{fontSize:FS.caption,fontWeight:700,color:"rgba(255,255,255,0.8)",..._om}}>{_s.chi}</div>
+                    <div style={{fontSize:FS.bodyLg,fontWeight:700,lineHeight:1.35,marginTop:2,..._om}}>«{_s.t}»</div>
+                    {_s.e&&<div style={{fontSize:_s.lv===2?FS.title:FS.subhead,fontWeight:900,lineHeight:1.25,marginTop:5,color:_inC?TH.goldText:TINTE.testo,..._om,animation:"logoIn 0.5s ease-out 7.4s both"}}>{_s.e}</div>}
+                  </div>
+                </div>);})()}
               {phase==="walkout"&&inno206&&(
                 <div data-cpm="inno206" style={{position:"absolute",left:0,right:0,top:"11%",zIndex:14,pointerEvents:"none",display:"flex",justifyContent:"center",padding:"0 10px",animation:"logoIn 0.6s ease-out"}}>
                   <div style={{padding:"6px 16px",borderRadius:RAD.pill,background:"linear-gradient(180deg,rgba(24,35,56,0.62),rgba(24,35,56,0.5))",border:`1px solid ${_compCol}66`,color:TINTE.testo,fontFamily:FONT_TV,fontWeight:800,fontSize:FS.bodyLg,letterSpacing:2,textTransform:"uppercase",textShadow:"0 1px 3px rgba(0,0,0,0.6)"}}>🎵 {inno206==="nazionale"?"Inni nazionali":"Inno della competizione"}</div>
@@ -70501,6 +70511,18 @@ const VOCI2560=[
    g:["📣 La curva gli ha già dedicato il primo coro.","📰 I giornalisti si contendono le prime domande.","🤝 Il presidente gli stringe la mano a bordo campo.","🧣 Dagli spalti piovono le prime sciarpe."]},
   {t:["Il grande colpo del mercato","Il mondo ci guarda","È il momento che aspettavate"],m:["Una maglia che pesa","Il suo numero, la vostra storia","Guardate questa maglia"],
    g:["🏟️ Lo stadio canta il suo nome.","📸 Fotografi da tutta Europa a bordo campo.","🛍️ La sua maglia è già in vetrina allo store del club.","📺 La presentazione va in diretta tv."]}];
+/* [giro 2561 · PO-2788, Antonio 25/12 12:56 «più il club è piccolo o grande, più la presentazione deve essere in pompa magna oppure più semplice»] LO SPEAKER
+   ALL'INGRESSO IN CAMPO: parla quello della squadra di casa, alla buona nel campo di paese, da grande evento nello stadio di un top club; cambia di partita in
+   partita e chiama l'eroe solo se parte titolare (in casa col suo numero, fuori fra gli ospiti). Rosso __CPM_NO_G2561. Guardiano speaker-2561. */
+const SPEAKER2561=[
+  ["Benvenuti {S}! Il bar resta aperto fino al fischio d'inizio.","Prova, prova… si sente? Ecco i nostri ragazzi!","C'è un furgone bianco davanti al cancello, spostatelo. Intanto, un applauso ai nostri!","Ci conosciamo tutti, ma oggi fatevi sentire lo stesso!","Grazie a chi ha segnato le righe stamattina. Entrano le squadre!"],
+  ["Benvenuti {S}! Entrano {H} e {A}.","Su le sciarpe, entra la vostra squadra!","Bentornati a casa vostra. Contro {A} serve la vostra voce!","Tutti in piedi: entra {H}!","Novanta minuti, una voce sola. Ecco i vostri ragazzi!"],
+  ["Signore e signori, benvenuti {S}!","Luci sul campo, occhi sul tunnel: entra {H}!","Il mondo è collegato con noi. In piedi per {H}!","Una sola voce, da una curva all'altra: ecco {H}!","Questa è una notte per grandi squadre. Ecco {H}!"]];
+function speaker2561(o){const h=o.casa||{},lv=livello2413(h),nome=c=>String((c&&(c.n||c.name))||'').replace(/\s+U18$/,''),L=SPEAKER2561[lv],giorno=o.tod&&o.tod!=='night';
+  const i=Math.abs(hashStr(String(h.id||h.n||'')+'|'+(o.stagione|0)))+(o.turno|0);
+  const st=o.neutro?'':getStadiumName(h),t=(giorno&&lv===2&&i%5===4?"Oggi si gioca per la storia. Ecco {H}!"/* «una notte» solo di sera */:L[i%5]).replace('{S}',st?prep1775('al',st)+st:'').replace('{H}',nome(h)).replace('{A}',nome(o.ospite)).replace(/ ([!.])/g,'$1');
+  const n=o.num|0,nm=String(o.eroe||'').trim();let e='';if(o.titolare&&nm)e=o.eroeInCasa?(lv===0?`Col ${n}, il nostro ${nm}!`:lv===1?`Numero ${n}: ${nm}!`:`Con il numero ${n}… ${nm.toUpperCase()}!`):(lv===0?`E fra gli ospiti, col ${n}, ${nm}.`:`Per gli ospiti, numero ${n}: ${nm}.`);
+  return{lv,t,e,chi:lv===0?"🎤 Al microfono":"🔊 Lo speaker"};}
 /* il cielo di giorno e al tramonto (di notte resta quello del giro 1179) */
 function _cielo2559(T,scene,ora){const R=280,sg=new T.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI*.54),p=sg.attributes.position,C=[],c=new T.Color(),S=ora==='day'?[[0,'#dcebf5'],[.12,'#b4d6f0'],[.45,'#6fa9dc'],[1,'#3f7fc4']]:[[0,'#ffcf94'],[.08,'#f7b083'],[.18,'#c99a9c'],[.32,'#8a90b8'],[1,'#34508c']];
   for(let i=0;i<p.count;i++){const f=Math.max(0,Math.asin(Math.max(-1,Math.min(1,p.getY(i)/R)))/(Math.PI/2));let k=0;while(k<S.length-2&&f>S[k+1][0])k++;c.set(S[k][1]).lerp(new T.Color(S[k+1][1]),Math.min(1,Math.max(0,(f-S[k][0])/(S[k+1][0]-S[k][0]))));C.push(c.r,c.g,c.b);}

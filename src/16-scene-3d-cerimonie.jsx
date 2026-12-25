@@ -5150,6 +5150,18 @@ const VOCI2560=[
    g:["📣 La curva gli ha già dedicato il primo coro.","📰 I giornalisti si contendono le prime domande.","🤝 Il presidente gli stringe la mano a bordo campo.","🧣 Dagli spalti piovono le prime sciarpe."]},
   {t:["Il grande colpo del mercato","Il mondo ci guarda","È il momento che aspettavate"],m:["Una maglia che pesa","Il suo numero, la vostra storia","Guardate questa maglia"],
    g:["🏟️ Lo stadio canta il suo nome.","📸 Fotografi da tutta Europa a bordo campo.","🛍️ La sua maglia è già in vetrina allo store del club.","📺 La presentazione va in diretta tv."]}];
+/* [giro 2561 · PO-2788, Antonio 25/12 12:56 «più il club è piccolo o grande, più la presentazione deve essere in pompa magna oppure più semplice»] LO SPEAKER
+   ALL'INGRESSO IN CAMPO: parla quello della squadra di casa, alla buona nel campo di paese, da grande evento nello stadio di un top club; cambia di partita in
+   partita e chiama l'eroe solo se parte titolare (in casa col suo numero, fuori fra gli ospiti). Rosso __CPM_NO_G2561. Guardiano speaker-2561. */
+const SPEAKER2561=[
+  ["Benvenuti {S}! Il bar resta aperto fino al fischio d'inizio.","Prova, prova… si sente? Ecco i nostri ragazzi!","C'è un furgone bianco davanti al cancello, spostatelo. Intanto, un applauso ai nostri!","Ci conosciamo tutti, ma oggi fatevi sentire lo stesso!","Grazie a chi ha segnato le righe stamattina. Entrano le squadre!"],
+  ["Benvenuti {S}! Entrano {H} e {A}.","Su le sciarpe, entra la vostra squadra!","Bentornati a casa vostra. Contro {A} serve la vostra voce!","Tutti in piedi: entra {H}!","Novanta minuti, una voce sola. Ecco i vostri ragazzi!"],
+  ["Signore e signori, benvenuti {S}!","Luci sul campo, occhi sul tunnel: entra {H}!","Il mondo è collegato con noi. In piedi per {H}!","Una sola voce, da una curva all'altra: ecco {H}!","Questa è una notte per grandi squadre. Ecco {H}!"]];
+function speaker2561(o){const h=o.casa||{},lv=livello2413(h),nome=c=>String((c&&(c.n||c.name))||'').replace(/\s+U18$/,''),L=SPEAKER2561[lv],giorno=o.tod&&o.tod!=='night';
+  const i=Math.abs(hashStr(String(h.id||h.n||'')+'|'+(o.stagione|0)))+(o.turno|0);
+  const st=o.neutro?'':getStadiumName(h),t=(giorno&&lv===2&&i%5===4?"Oggi si gioca per la storia. Ecco {H}!"/* «una notte» solo di sera */:L[i%5]).replace('{S}',st?prep1775('al',st)+st:'').replace('{H}',nome(h)).replace('{A}',nome(o.ospite)).replace(/ ([!.])/g,'$1');
+  const n=o.num|0,nm=String(o.eroe||'').trim();let e='';if(o.titolare&&nm)e=o.eroeInCasa?(lv===0?`Col ${n}, il nostro ${nm}!`:lv===1?`Numero ${n}: ${nm}!`:`Con il numero ${n}… ${nm.toUpperCase()}!`):(lv===0?`E fra gli ospiti, col ${n}, ${nm}.`:`Per gli ospiti, numero ${n}: ${nm}.`);
+  return{lv,t,e,chi:lv===0?"🎤 Al microfono":"🔊 Lo speaker"};}
 /* il cielo di giorno e al tramonto (di notte resta quello del giro 1179) */
 function _cielo2559(T,scene,ora){const R=280,sg=new T.SphereGeometry(R,24,14,0,Math.PI*2,0,Math.PI*.54),p=sg.attributes.position,C=[],c=new T.Color(),S=ora==='day'?[[0,'#dcebf5'],[.12,'#b4d6f0'],[.45,'#6fa9dc'],[1,'#3f7fc4']]:[[0,'#ffcf94'],[.08,'#f7b083'],[.18,'#c99a9c'],[.32,'#8a90b8'],[1,'#34508c']];
   for(let i=0;i<p.count;i++){const f=Math.max(0,Math.asin(Math.max(-1,Math.min(1,p.getY(i)/R)))/(Math.PI/2));let k=0;while(k<S.length-2&&f>S[k+1][0])k++;c.set(S[k][1]).lerp(new T.Color(S[k+1][1]),Math.min(1,Math.max(0,(f-S[k][0])/(S[k+1][0]-S[k][0]))));C.push(c.r,c.g,c.b);}

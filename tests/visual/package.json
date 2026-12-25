@@ -1154,6 +1154,7 @@
     "citta-2508": "node citta-2508.mjs",
     "presentazione-2559": "node presentazione-2559.mjs",
     "arrivo-2560": "node arrivo-2560.mjs",
+    "speaker-2561": "node speaker-2561.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
     "infermeria-1753": "node infermeria-1753.mjs",
     "firma-1754": "node firma-1754.mjs",
