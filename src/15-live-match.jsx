@@ -3525,9 +3525,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
       const _hh=Math.max(0,Math.min(3,_ctx.heat));
       const _dur=(_no637?[2.2,2.8,3.5,4.2]:[2.2,2.8,5.0,7.0])[_hh];
       const _coro637=!_no637&&_hh>=2;
+      /* [giro 2373 · PO-2600, scelta di Antonio 25/12 08:51 «Sì, 1-3 compagni» (supera il giro 637: coro solo dall'intensita' 2)] nei gol
+         normali 1-3 compagni vicini raggiungono l'eroe, con la durata di oggi: 3 se il gol porta avanti o pareggia, 2 negli altri, 1 sulla goleada
+         (3 o piu' gol di scarto). Autorete e coro grande esclusi. Rosso __CPM_NO_G2373. */
+      const _sc1=(_oo.by==="own")?0:((_sc.home||0)+1-(_sc.away||0));
+      const _n2373=(_coro637||_oo.by==="own"||(typeof window!=="undefined"&&window.__CPM_NO_G2373))?0:(_sc1>=3?1:((_hh>=1||_sc1===0||_sc1===1)?3:2));
       const _gst637=_pick.gesto||((_coro637&&_pick.run>0&&_pick.toward!=="mates"&&!_pick.slide)?["petto577","pugni577","orecchie577"][Math.abs(_min*7+(_sc.home||0)*3)%3]:null);/* la corsa finisce col gesto */
       setCelebPlan({id:_pick.id,clip:_pick.clip||null,gesto:_gst637||null,coro:_coro637?1:0,/* [giro 577] la clip fatta da noi, se la voce ne ha una · [giro 637] anche in fondo alla corsa, e l'esultanza corale */run:_pick.run||0,toward:_pick.toward||null,jump:_pick.jump||0,slide:_pick.slide||0,quiet:_pick.quiet||0,
-        dur:_dur,heat:_ctx.heat,tier:_ctx.tier,by:_ctx.by,key:_oo.key||Date.now(),sk824:(_oo.sk!=null?_oo.sk:null),/* [giro 824] scena del gol */
+        dur:_dur,heat:_ctx.heat,n2373:_n2373,tier:_ctx.tier,by:_ctx.by,key:_oo.key||Date.now(),sk824:(_oo.sk!=null?_oo.sk:null),/* [giro 824] scena del gol */
         /* §9: l'esultanza NON parte mentre l'eroe sta ancora calciando — si lascia finire il
            follow-through del tiro prima di muovere qualsiasi cosa. */
         delay:0.38});
