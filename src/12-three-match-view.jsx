@@ -10478,6 +10478,7 @@ const S94=sr.current;let q94=S94._t1894;
           {const q=S343._tardi28;if(q){if(q.k!==P.hlSitKey||!isResult||!ballArcActive)S343._tardi28=null;else if(ballArcT>=ballArcDur-0.45){S343._tardi28=null;q.f();}}}
           if(_preT74<=0&&ballArcT>0&&isResult&&typeof window!=='undefined'&&window.__CPM_DIF343!==undefined){try{const _k343=String(P.hlSitKey);for(const _w343 of window.__CPM_DIF343){if(_w343.k===_k343&&_w343.cont==null)_w343.cont=+S343._clk343.toFixed(3);}}catch(_e343){}}}
         _sulCorpo1863(P,aDt);/* [giro 1863] */
+        if(_preT74<=0&&ballArcT>0&&isResult&&actType)AudioMgr.campo('contatto');/* [giro 2695] il suono del calcio nel fotogramma del contatto */
         if(_preT74<0&&ballArcT>=0)contactFlashT=0;if(_g1701&&_preT74<0&&ballArcT>=0&&isResult&&ball.position.y<0.6&&P.hlType!=='header'){const _tx=ballArcTgtX-ball.position.x,_tz=ballArcTgtZ-ball.position.z;_fx1701.spara(ball.position.x,ball.position.z,_tx,_tz,P.hlType==='pass'||P.hlType==='cross'?14:26,P.hlType==='pass'?0.75:1);}if(_preT74<0&&ballArcT>=0&&P.hlType==='header'&&typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_Y063=window.__CPM_Y063||[]).push(+(+ballArcY0).toFixed(2));}catch(_e){}}/* [7.999.64] testimone: quota del pallone all'impatto di testa */// [6.74.0 3D-8] flash all'IMPATTO reale (fine wind-up), non al frame 0
         const u=Math.min(Math.max(ballArcT,0)/ballArcDur,1);
         /* [7.534.0 MP-1] LA PANCIA HA UN PROFILO: «tesa» = sin^0.7 (spalle larghe, il tiro sale presto e
@@ -10884,7 +10885,7 @@ const S94=sr.current;let q94=S94._t1894;
               }
             }
           }}}
-      else if(hlPostArcT>=0&&!tlOn){hlPostArcT+=aDt;
+      else if(hlPostArcT>=0&&!tlOn){const _pa95=hlPostArcType+'|'+P.hlSitKey;if(sr.current._pa2695!==_pa95){sr.current._pa2695=_pa95;if(hlPostArcType==='assist_shot')AudioMgr.campo('compagno');}/* [giro 2695] il tiro del compagno si sente */hlPostArcT+=aDt;
         /* [7.557.0 P0b — ANCHE LA FASE D'ESITO DICE CHI MUOVE IL PALLONE]
            Il censimento per fase del 7.555 ha diviso il verdetto in due meta' opposte: nella CRONACA
            l'anagrafe e' completa (2891 fotogrammi col pallone in moto, DUE senza nome: 0,07%), nella fase
