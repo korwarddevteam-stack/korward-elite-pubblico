@@ -2788,6 +2788,9 @@ const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due
 /* [giro 2713 / PO-2940 «migliora tutti i dettagli 3D»] LA FASCIA DIAGONALE PIEGATA. Era uno spicchio d'angolo attorno al busto che gira con la quota: in alto lo spicchio cade vicino all'asse del collo, quindi
    la fascia partiva dalla scollatura, scendeva quasi dritta e faceva un gomito a meta' petto, coi bordi ondulati. Ora e' una striscia dritta larga 10,5 cm dalla spalla destra al fianco sinistro, tagliata dal
    giro manica; dietro passa per gli stessi punti, quindi sulla spalla e sul fianco davanti e dietro si incontrano. Rosso __CPM_NO_G2713 */
+/* [giro 2714 / PO-2941] LA BANDA VERTICALE A COLLO DI BOTTIGLIA. Stesso difetto della fascia: uno spicchio d'angolo, che verso il collo (dove il busto e' piu' sottile) si stringeva da 12 a 7 cm e sulla schiena era
+   piu' stretto che davanti. Ora e' larga 11,2 cm dal colletto all'orlo, davanti e dietro. Rosso __CPM_NO_G2714 */
+const _g2714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2714);
 const _g2713=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2713);
 const _FASCIA2713=()=>`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
 /* [giro 2153 · PO-2380] PUNTINI CHIARI SULLE MANICHE DELLA TUTA. La sfumatura dei bordi (px) cresce con l'inclinazione del triangolo: una scheggia vista
@@ -2803,7 +2806,7 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  #define COP(F) clamp(0.5+(F)/px,0.0,1.0)
  ${_g2091()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2153)?_SCHEGGE2153:''}${_g2109()?_RIGHE2109():''}if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?${_CERCHI2026()}/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
  else if(pat1742==4)k=mix(A,B,COP(X));
- else if(pat1742==5)k=br?B:mix(B,A,COP((0.42-ab)*R));
+ else if(pat1742==5)k=br?B:mix(B,A,COP(${_g2714()?'0.056-ax':'(0.42-ab)*R'}));
  else if(pat1742==6)k=mix(A,B,COP(${_GIRO1843()}));
  else if(pat1742==7){${_g2713()?_FASCIA2713():'if(!br){float t=at>PI*0.5?sign(th)*PI-th:th;k=mix(A,B,COP((0.36-abs(t-PI*0.5*(-0.4615+1.0769*fr)))*R*0.8));}'}}
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
