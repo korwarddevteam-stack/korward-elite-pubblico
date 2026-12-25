@@ -23,12 +23,14 @@ Quindici tiri filmati a passo fisso (33 ms per fotogramma, corpi accesi), rotazi
   fuori dai gesti: il momento del calcio resta quello della clip. Rosso `__CPM_NO_G2316`.
 
 ## Controlli
-Guardiano nuovo `npm run corpo-tiro-2314` (circa 65 s, due bracci insieme). Le soglie sono state fissate dopo la prima misura
-(verde 1 scatto di braccia e 3 di gambe, rosso 6 e 14).
+Guardiano nuovo `npm run corpo-tiro-2314` (circa 65 s, due bracci insieme). Le corse variano un poco: soglie a metà fra i bracci su 5 corse
+(braccia: verde 0-2, rosso 6-10; gambe: verde 2-5, rosso 10-14). Controllo completo delle azioni PASS, impronta 00001505, prima dell'unione con la 7.999.705.
 Verdi: atterra-1857, volano-366, ferma-455, piedi-1022, gambe-2208, squad-react, difesa-343, gomito-1592, scatto-1591, mappa-unica.
 Dopo questi, tolta solo una rampa in src/16 (faceva uscire il gomito dal suo piano): rifatti gomito-1592, scatto-1591 e volano-366.
 - `scatto-1591`: il braccio rosso ora spegne anche 2314 e 2316, che da soli tolgono lo stesso scatto.
 - `volano-366`: nella prima corsa rosso per 0,062 contro 0,06; verde alla seconda, sul build finale.
+- `difesa-343`: verde prima dell'unione con la 7.999.705; dopo l'unione 1 verde e 2 «non giudicato» sulla prima scena (gi65 murato): la richiesta esce
+  dalla coda 343 prima del contatto, cioè prima di arrivare al codice di questi giri. Gli altri nove interventi sono giusti (scarto 0,00 s).
 - `scatti-2212`: rosso, con gli stessi quattro scatti anche sul commit precedente (5557103e). Non dipende da questi giri.
 
 Resta: il doppio passo (finta) ha ancora gambe molto veloci, perché la clip corre a circa 2,5 volte.

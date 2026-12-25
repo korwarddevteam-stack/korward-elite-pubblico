@@ -4,6 +4,7 @@
    Quattro tiri sbagliati filmati a passo fisso (film-1700, 33 ms per fotogramma, corpi accesi). Per ogni osso dell'eroe si legge la rotazione locale a
    ogni fotogramma: uno SCATTO e' un fotogramma in cui l'osso gira di almeno 20 gradi e piu' di 2,2 volte i fotogrammi vicini. Si contano braccia (omero,
    avambraccio) e, fuori dai gesti, gambe (coscia, polpaccio). Il testimone __CPM_G2313 dice chi si butta: fra pallone e porta, 1,5-8 u avanti.
+   Soglie da 5 corse per braccio: braccia verde 0-2, rosso 6-10; gambe verde 2-5, rosso 10-14 (tetto a meta).
    Bracci: verde (tutto acceso) · rosso (__CPM_NO_G2313..2316). I due bracci girano insieme. CPM_GI per altre scene. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,6 +30,6 @@ const [v, r] = (await Promise.all([gira('verde', ''), gira('rosso', ROSSO)])).ma
 for (const [n, x] of [['verde', v], ['rosso', r]]) console.log(n, x ? `scene ${x.scene} · scatti delle braccia ${x.braccia} (massimo ${x.max} gradi) · delle gambe ${x.gambe} · difensori che si buttano a pallone passato ${x.tardi} su ${x.chi.length}` : 'nessuna misura');
 const n = GI.split(',').length, giud = v && r && v.scene >= n && r.scene >= n && v.chi.length > 0;
 const errori = []; if (!giud) errori.push('NON GIUDICATO: mancano scene'); else {
-  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 4) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 4)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
+  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 7) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 7)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
   if (r.braccia < 4 || r.gambe < 8) errori.push(`rosso: solo ${r.braccia} scatti delle braccia e ${r.gambe} delle gambe, il controllo non separa`); if (!r.tardi) errori.push('rosso: nessun difensore in ritardo, il controllo non separa'); }
 console.log(errori.length ? 'ROSSO · ' + errori.join(' · ') : 'VERDE · corpo-tiro-2314'); process.exit(errori.length ? 1 : 0);

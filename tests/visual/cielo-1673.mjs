@@ -18,7 +18,10 @@ async function braccio(no, tod) {
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }).catch(() => {});
   await page.addStyleTag({ content: 'body *{visibility:hidden!important} canvas{visibility:visible!important}' });
   await page.evaluate(() => { window.__FC = [-10, 4, -15, -15, 22, 60]; }); await sleep(2500);
+  /* la foto e' del solo cielo: tetto e insegna dell'impianto entravano nella fascia misurata e il salto era il loro (rosso anche prima del giro 2262) */
+  await page.evaluate(() => { const R = window.__S73 && window.__S73.getObjectByName('stadiumRoot732'); if (R) R.visible = false; }); await sleep(600);
   const png = (await page.screenshot({ type: 'png' })).toString('base64');
+  await page.evaluate(() => { const R = window.__S73 && window.__S73.getObjectByName('stadiumRoot732'); if (R) R.visible = true; });
   const r = await page.evaluate(async src => { const im = new Image(); im.src = 'data:image/png;base64,' + src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
     /* gradino nel cielo: per ogni colonna il salto piu' forte fra righe vicine sopra lo stadio (il canvas comincia a y 100); mediana delle colonne (una stella non conta) */
     const top = 114, H = 150, D = x.getImageData(0, top, im.width, H).data, m = []; for (let q = 10; q < im.width - 10; q += 4) { let k = 0; for (let y = 2; y < H; y++) { const i = 4 * (y * im.width + q), j = i - 8 * im.width; k = Math.max(k, Math.abs(D[i] - D[j]) + Math.abs(D[i + 1] - D[j + 1]) + Math.abs(D[i + 2] - D[j + 2])); } m.push(k / 3); } m.sort((a, b) => a - b);
