@@ -896,6 +896,57 @@ function Toast({children,tone="info",icon,onClose,style={}}){
    Ritorna {texLow,texUp,texFull,redraw}: texLow/texUp campionano le rispettive bande via offset/repeat
    (stessa canvas → un solo redraw anima entrambi gli anelli). I posti vuoti mostrano il SEDILE di
    plastica nei colori del club di casa → l'affluenza si LEGGE dagli spalti (§6). */
+/* [giro 2478 · PO-2705 — rosso __CPM_NO_G2478] I TERRAPIENI DEI CAMPI PICCOLI. Erano una lastra d'erba liscia col muretto davanti verde menta: ora la
+   scarpata e' a gradoni (traversa di legno, erba, terra calpestata) con le scale di cemento, muretto di cemento e ringhiera davanti; e i pochi spettatori
+   stanno vicino al campo, non in cima. Gradoni e colori sono dipinti nella tela che c'era gia': nessun disegno in piu' oltre alle ringhiere. */
+const _g2478=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2478);
+function gradoni2478(ctx,W,H,seats,seme){
+  let h=(seme>>>0)||1;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
+  const file=[],viste=new Set();for(const s of seats)if(!viste.has(s.by)){viste.add(s.by);file.push([s.by,s.rH]);}
+  const ERBA=["#4f7034","#587a3a","#476730","#5f7a3c"],TERRA=["#7a6647","#6b5a3e","#84704f"];
+  ctx.fillStyle="#4b6a32";ctx.fillRect(0,0,W,H);
+  for(const [y,rH] of file){
+    for(let x=0;x<W;){const w=14+R()*46;ctx.fillStyle=ERBA[(R()*ERBA.length)|0];ctx.fillRect(x,y,w+1,rH*0.74);x+=w;}
+    for(let k=0,n=Math.round(W/70);k<n;k++){ctx.fillStyle=TERRA[(R()*TERRA.length)|0];ctx.globalAlpha=0.30+R()*0.45;ctx.fillRect(R()*W,y+rH*(0.34+R()*0.12),8+R()*34,rH*(0.16+R()*0.20));}
+    ctx.globalAlpha=0.5;for(let k=0,n=Math.round(W/9);k<n;k++){ctx.fillStyle=R()<0.5?"#6f8f48":"#38552a";ctx.fillRect(R()*W,y+R()*rH*0.62,1.2,Math.max(1,rH*0.14));}
+    ctx.globalAlpha=1;for(let x=-R()*40;x<W;){const w=34+R()*12;ctx.fillStyle="#a58d68";ctx.fillRect(x,y+rH*0.74,w-1,rH*0.07);ctx.fillStyle=R()<0.5?"#6a5238":"#5d4830";ctx.fillRect(x,y+rH*0.81,w-1,rH*0.19);ctx.fillStyle="#2c2318";ctx.fillRect(x+w-1,y+rH*0.74,1,rH*0.26);x+=w;}
+  }
+  for(const s of seats)if(s.aisle){const n=s.rH/2;for(let k=0;k<2;k++){ctx.fillStyle="#8d8a82";ctx.fillRect(s.bx-0.5,s.by+k*n,s.cW+1,n*0.55);ctx.fillStyle="#54514b";ctx.fillRect(s.bx-0.5,s.by+k*n+n*0.55,s.cW+1,n*0.45);}}
+}
+/* [giro 2479 · PO-2706 — rosso __CPM_NO_G2479] LA COLLINA DIETRO LA TRIBUNA. Era un piano verde menta col bordo dritto e settanta coni color pastello.
+   Ora il crinale e' ondulato, il prato ha macchie, siepi e un sentiero, e il bosco mescola abeti a tre palchi e latifoglie, nei loro verdi veri
+   (i colori erano scritti come sRGB e letti come lineari). Quattro disegni, contro i tre di prima. */
+function collina2479({scene,hz,hw,hd,y0,hh,seme}){
+  const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+  let r=hashStr(seme+"|collina")>>>0;const R=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296);
+  const p1=R()*6.28,p2=R()*6.28,cresta=x=>0.80+0.17*Math.sin(x*0.052+p1)+0.09*Math.sin(x*0.121+p2);
+  const quota=(x,f)=>y0+(hh-y0)*cresta(x)*Math.pow(f,0.85);
+  const NX=30,NZ=5,pos=[],uv=[],idx=[];
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const f=j/NZ,x=(i/NX-0.5)*hw;pos.push(x,quota(x,f),hz+f*hd);uv.push(i/NX,f);
+    if(i<NX&&j<NZ){const a=j*(NX+1)+i,b=a+NX+1;idx.push(a,b,a+1,a+1,b,b+1);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const c=document.createElement('canvas');c.width=512;c.height=128;const k=c.getContext('2d');k.fillStyle='#5b7f3b';k.fillRect(0,0,512,128);
+  const V=['#6b8f45','#4f7234','#7c9a4e','#577a3a','#8a9c55'];
+  for(let i=0;i<46;i++){k.globalAlpha=0.35+R()*0.35;k.fillStyle=V[(R()*V.length)|0];k.beginPath();k.ellipse(R()*512,R()*128,18+R()*52,5+R()*13,(R()-0.5)*0.3,0,6.3);k.fill();}
+  k.globalAlpha=1;for(let i=0;i<5;i++){let x=R()*512,y=20+R()*95;const dx=4+R()*3,dy=(R()-0.5)*1.2;k.fillStyle='#36552a';for(let n=0;n<14+R()*12;n++){k.beginPath();k.arc(x,y,1.6+R()*1.3,0,6.3);k.fill();x+=dx;y+=dy;}}
+  k.strokeStyle='#b09a72';k.lineWidth=2.4;k.beginPath();const sx=130+R()*250;k.moveTo(sx,128);k.bezierCurveTo(sx+80,96,sx-70,62,sx+36,0);k.stroke();
+  k.globalAlpha=0.5;for(let i=0;i<900;i++){k.fillStyle=R()<0.5?'#83a457':'#46692f';k.fillRect(R()*512,R()*128,1.5,1);}k.globalAlpha=1;
+  const t=new THREE.CanvasTexture(c);if(THREE.sRGBEncoding!=null)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.flipY=false;
+  const hl=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xffffff,map:t,side:THREE.DoubleSide}));hl.name='collina2479';hl.userData.s1239='collina';scene.add(hl);
+  /* abete: tre palchi aperti sotto; latifoglia: chioma a palla schiacciata e irregolare */
+  const unisci=L=>{const P=[],N=[];for(const q0 of L){const q=q0.index?q0.toNonIndexed():q0;const p=q.attributes.position.array,n=q.attributes.normal.array;for(let i=0;i<p.length;i+=9){/* il cono di three ha meta' triangoli schiacciati sulla punta: via */if(Math.hypot(p[i]-p[i+3],p[i+1]-p[i+4],p[i+2]-p[i+5])<1e-6||Math.hypot(p[i]-p[i+6],p[i+1]-p[i+7],p[i+2]-p[i+8])<1e-6||Math.hypot(p[i+3]-p[i+6],p[i+4]-p[i+7],p[i+5]-p[i+8])<1e-6)continue;for(let h=0;h<9;h++){P.push(p[i+h]);N.push(n[i+h]);}}}const u=new THREE.BufferGeometry();u.setAttribute('position',new THREE.Float32BufferAttribute(P,3));u.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return u;};
+  const abete=unisci([[2.5,3.6,2.6],[1.95,3.3,4.7],[1.25,3.0,6.7]].map(([a,h,y])=>new THREE.ConeGeometry(a,h,8,1,true).translate(0,y,0)));
+  const palla=new THREE.IcosahedronGeometry(2.7,1);{const q=palla.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),m=1+0.13*Math.sin(x*2.1+z*1.3)+0.10*Math.sin(y*2.7+x);q.setXYZ(i,x*m,y*m*0.86+4.1,z*m);}palla.computeVertexNormals();}
+  const NA=54,NL=30,tot=NA+NL,ab=new THREE.InstancedMesh(abete,new THREE.MeshLambertMaterial({color:lin(0x2f5630)}),NA),la=new THREE.InstancedMesh(palla,new THREE.MeshLambertMaterial({color:lin(0x55793a)}),NL),
+    tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24,0.36,2.4,5,1,true),new THREE.MeshLambertMaterial({color:lin(0x5a4330)}),tot);
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),sc=new THREE.Vector3();
+  const boschi=[0,1,2,3,4].map(()=>[(R()-0.5)*hw*0.9,0.55+R()*0.4]);
+  for(let i=0;i<tot;i++){const b=boschi[(R()*boschi.length)|0],solo=R()<0.28,f=Math.max(0.18,Math.min(0.99,solo?0.2+R()*0.75:b[1]+(R()-0.5)*0.34)),x=Math.max(-hw*0.48,Math.min(hw*0.48,solo?(R()-0.5)*hw*0.95:b[0]+(R()+R()-1)*17));
+    const s=i<NA?0.62+R()*0.5:0.60+R()*0.42;q.setFromAxisAngle(Y,R()*6.28);v.set(x,quota(x,f)-0.15,hz+f*hd);m.compose(v,q,sc.set(s,s*(0.9+R()*0.35),s));
+    if(i<NA)ab.setMatrixAt(i,m);else la.setMatrixAt(i-NA,m);
+    v.y+=1.2*s;m.compose(v,q,sc.set(s,s,s));tr.setMatrixAt(i,m);}
+  ab.userData.s1239=la.userData.s1239='alberi';ab.name='abeti2479';la.name='latifoglie2479';scene.add(ab);scene.add(la);scene.add(tr);return tot;
+}
 function makeCrowdTex(spec){
   const q=CROWD_CFG.quality,S=spec.sector||{};
   const W=spec.isMobile?q.texWMobile:q.texW,H=q.texH;
@@ -907,7 +958,7 @@ function makeCrowdTex(spec){
   const c=document.createElement("canvas");c.width=W;c.height=H;
   const ctx=c.getContext("2d");
   const homeHex=spec.homeHex||"#2563eb",awayHex=spec.awayHex||"#dc2626";
-  const fill=Math.max(0,Math.min(1,spec.fill==null?0.9:spec.fill));
+  const fill=Math.max(spec.grass&&F129&&_g2478()?0.15:0,Math.min(1,spec.fill==null?0.9:spec.fill));/* [giro 2478] sul terrapieno del paese qualcuno c'e' sempre: il 15% e' quanto si vedeva gia' per errore al provino (riempimento chiesto 1,6%) */
   const inten=Math.max(0,Math.min(1,spec.intensity==null?0.6:spec.intensity));
   const SKINS=["#f5c5a3","#e8a870","#d9a06a","#c8956a","#a06a42","#8B5030","#7c4a1e","#5f3818"];
   const HAIRS=["#1a0800","#3d2000","#0f0f12","#c0c0c0","#d4a820","#8B4513","#5a3820","#986a38"];
@@ -953,6 +1004,8 @@ function makeCrowdTex(spec){
   const _clBW=6+((_s>>>5)%4);// larghezza del blocco (6-9 colonne), seedata per settore
   const _clN=Math.ceil(Math.max(colsUp,colsLow)/_clBW)+2;
   const _clA=new Array(_clN);for(let i=0;i<_clN;i++)_clA[i]=rnd();
+  /* [giro 2478] sul terrapieno mezzo vuoto la gente scende verso il campo: rampa piu' ripida (a media nulla, stessa affluenza) e meno blocchi */
+  const _basso2478=_grass46&&fill<0.6&&!!F129&&_g2478(),_rampa=_basso2478?1.2:0.85,_dove2478=b=>_basso2478?Math.min(1,b*2):1;/* i gruppi si formano solo dove c'e' gia' gente: prima il rumore riempiva le file alte a riempimento zero */
   const _clAmp=1.10*Math.max(0,Math.min(1,(1-fill)))*Math.max(0,Math.min(1,(0.98-fill)/0.18));
   /* il rumore va indicizzato sulla POSIZIONE RELATIVA (u=cl/colonne), non sulla colonna grezza: i due anelli hanno
      un numero di colonne diverso (colsUp=1.3*colsLow) e con l'indice grezzo i blocchi risultavano SFALSATI tra
@@ -977,15 +1030,16 @@ function makeCrowdTex(spec){
      posti per tratto), e la rampa di profondita' saturava a 1 sulle prime file buttando via massa. Solo a sagome: la catena
      parte dal suo stato stazionario e la rampa si sposta di un offset tarato (bisezione deterministica, nessun dado) perche'
      la media attesa sui posti veri (non corridoio, non VIP) sia il riempimento del settore. La folla di prima resta com'era. */
+  const _inW73=(cl,rc)=>!!S.wedge&&(S.wedgeDx?cl>=rc-Math.round(rc*S.wedge):cl<Math.round(rc*S.wedge));/* [giro 2473] da quale capo del settore stanno gli ospiti */
   const _calib129=(target,wedgeSide)=>{if(!F129)return 0;let lo=-1,hi=1;
     const _ev=(c)=>{let sum=0,cnt=0;
       const rowsDef=[];for(let r=0;r<rowsUp;r++)rowsDef.push(["up",r,colsUp]);for(let r=0;r<rowsLow;r++)rowsDef.push(["low",r,colsLow]);
       for(const [band,r,rc] of rowsDef){const depth=band==="up"?(r/Math.max(1,rowsUp-1))*0.45:0.5+(r/Math.max(1,rowsLow-1))*0.5;
         for(let cl=0;cl<rc;cl++){const _u=cl/Math.max(1,rc);if(_isAisle(_u))continue;
           if(band==="low"&&r===0&&cl>=vipC0&&cl<vipC1)continue;
-          const inW=!!S.wedge&&cl<Math.round(rc*S.wedge);if(inW!==wedgeSide)continue;
-          const b=Math.max(0,Math.min(1,target+(depth-_dMean)*0.85+c));
-          sum+=Math.max(0,Math.min(1,b+(_clAt(_u)-0.5)*_clAmp));cnt++;}}
+          const inW=_inW73(cl,rc);if(inW!==wedgeSide)continue;
+          const b=Math.max(0,Math.min(1,target+(depth-_dMean)*_rampa+c));
+          sum+=Math.max(0,Math.min(1,b+(_clAt(_u)-0.5)*_clAmp*_dove2478(b)));cnt++;}}
       return cnt?sum/cnt:target;};
     if(target<=0)return -1;if(target>=1)return 1;
     for(let i=0;i<22;i++){const mid=(lo+hi)/2;if(_ev(mid)<target)lo=mid;else hi=mid;}return (lo+hi)/2;};
@@ -998,18 +1052,18 @@ function makeCrowdTex(spec){
     // riempimento per fila: l'anello BASSO si riempie per primo (le file davanti prima) → a bassa
     // affluenza restano gruppetti sparsi in basso e anello alto vuoto, come negli stadi veri (§6)
     const depth=band==="up"?(r/(rowsUp-1))*0.45:0.5+(r/(rowsLow-1))*0.5;
-    const rowFill=Math.max(0,Math.min(1,fill+(depth-_dMean)*0.85+_c129));/* [7.187.0 P1] rampa centrata sul fill medio · [giro 129] +offset tarato (0 nella folla di prima) */
+    const rowFill=Math.max(0,Math.min(1,fill+(depth-_dMean)*_rampa+_c129));/* [7.187.0 P1] rampa centrata sul fill medio · [giro 129] +offset tarato (0 nella folla di prima) */
     let _fresh129=!!F129;
     const dk=0.55+0.50*depth;// profondità: fondo più scuro, fronte in piena luce
     for(let cl=0;cl<rowCols;cl++){
       const bx=cl*cW;
       const vip=band==="low"&&r===0&&cl>=vipC0&&cl<vipC1;
       // spicchio ospiti in Tribuna Est (§5): colonne adiacenti alla Curva Nord
-      const inWedge=!!S.wedge&&cl<Math.round(rowCols*S.wedge);
+      const inWedge=_inW73(cl,rowCols);
       const _u=cl/Math.max(1,rowCols);
       const _wf=(spec.wedgeFill!=null?spec.wedgeFill:fill);
-      const _base=inWedge?Math.max(0,Math.min(1,_wf+(depth-_dMean)*0.85+_c129w)):rowFill;
-      let _p=Math.max(0,Math.min(1,(_base+(_clAt(_u)-0.5)*_clAmp)*(F129?1:_aisleComp)));/* blocchi pieni/vuoti + compensazione corridoi · [giro 129] a sagome i corridoi non sono posti: niente compensazione */
+      const _base=inWedge?Math.max(0,Math.min(1,_wf+(depth-_dMean)*_rampa+_c129w)):rowFill;
+      let _p=Math.max(0,Math.min(1,(_base+(_clAt(_u)-0.5)*_clAmp*_dove2478(_base))*(F129?1:_aisleComp)));/* blocchi pieni/vuoti + compensazione corridoi · [giro 129] a sagome i corridoi non sono posti: niente compensazione */
       if(_fresh129&&!vip&&!_isAisle(_u)){_prevOcc=rnd()<_p;_fresh129=false;}/* [giro 129] la catena parte dal suo stato stazionario */
       /* [7.187.0 P3] GRUPPI CONTIGUI: il dado indipendente per posto dava «sale e pepe» anche dentro i blocchi.
          Catena a 2 stati lungo la fila (si compra/abbona in gruppo, i vicini sono sempre gli stessi): la
@@ -1051,6 +1105,7 @@ function makeCrowdTex(spec){
        si scelgono con le UV del piano (mkTier), non con offset/repeat. Disegno UNA volta: sedili, ballatoio, box VIP, striscioni. */
     const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,_grass46?"#2a4423":"#0c0c18");gr.addColorStop(1,_grass46?"#3a5e2f":"#191926");
     if(_g77&&!_grass46){ctx.fillStyle="#4a4845";ctx.fillRect(0,0,W,H);}else{ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);}
+    if(_grass46&&_g2478())gradoni2478(ctx,W,H,seats,_s);
     if(!_grass46){ctx.fillStyle="rgba(120,125,150,0.35)";ctx.fillRect(0,splitY-2,W,3);
       const _c72=_g1672();/* [giro 1672] i corridoi erano file di seggiolini vuoti: sono scale di cemento, due gradini per fila col bordo chiaro */
       for(const s of seats){const{cW,rH}=s;if(_c72&&s.aisle){const y=s.by,h=rH/2;for(let k=0;k<2;k++){ctx.fillStyle="#4c4a45";ctx.fillRect(s.bx-0.5,y+k*h,cW+1,h+0.5);ctx.fillStyle="#302e2c";ctx.fillRect(s.bx-0.5,y+k*h+h*0.55,cW+1,h*0.45);ctx.fillStyle="#7a7468";ctx.fillRect(s.bx-0.5,y+k*h+h*0.40,cW+1,Math.max(0.8,h*0.16));}continue;}
@@ -2090,21 +2145,35 @@ function copri1736(parent,o){
   m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.name='copri1736';m.userData.ost245=false;parent.add(m);return{m,U};}
 /* i tamburi in prima fila: fusto nei colori della squadra, due pelli chiare, la mazza che batte a tempo. Una mesh a istanze per tutto lo stadio. */
 function tamburi1736(parent,lista){
-  const P=[],K=[],A=[],I=[],N=12,R=0.46,L=0.30;/* K: 0 fusto, 1 cerchio, 2 pelle, 3 mazza · A: 1 = si muove */
+  const P=[],K=[],A=[],I=[],B=[],N=12,R=0.46,L=0.30,uomo=!(typeof window!=='undefined'&&window.__CPM_NO_G2475);/* K: 0 fusto, 1 cerchio, 2 pelle, 3 mazza · A: 1 = si muove */
   const anello=(x0,x1,r0,r1,k)=>{const b=P.length/3;for(let i=0;i<=N;i++){const t=i/N*Math.PI*2,c=Math.cos(t),s=Math.sin(t);P.push(x0,c*r0,s*r0,x1,c*r1,s*r1);K.push(k,k);A.push(0,0);}for(let i=0;i<N;i++){const a=b+i*2;I.push(a,a+1,a+2,a+1,a+3,a+2);}};
   anello(-L,L,R,R,0);for(const s of [-1,1]){anello(s*L,s*(L-0.07),R*1.12,R*1.12,1);anello(s*L,s*L,R*1.12,R*0.92,1);anello(s*L,s*L,R*0.92,0,2);}
   const asta=(r,x0,y0,x1,y1)=>{const b=P.length/3;for(const [x,y] of [[x0,y0],[x1,y1]])for(let i=0;i<4;i++){const t=i*Math.PI/2;P.push(x+Math.cos(t)*r,y,Math.sin(t)*r);K.push(3);A.push(1);}for(let i=0;i<4;i++){const j=(i+1)%4;I.push(b+i,b+4+i,b+j,b+j,b+4+i,b+4+j);}};
-  asta(0.035,-L-0.10,0.95,-L-0.10,0.12);asta(0.11,-L-0.10,0.24,-L-0.10,0.02);
+  if(!uomo){asta(0.035,-L-0.10,0.95,-L-0.10,0.12);asta(0.11,-L-0.10,0.24,-L-0.10,0.02);for(let i=0;i<K.length;i++)B.push(1);}
+  else{/* [giro 2475 — rosso __CPM_NO_G2475] IL TAMBURO HA CHI LO SUONA. Erano due dischi chiari sospesi sulla ringhiera, con una mazza che batteva da sola.
+       Il fusto si mette di sbieco e dietro c'e' un tifoso (busto, testa col berretto, sciarpa, due braccia con la mazza) che batte una pelle per mano.
+       Il campo e' verso -x. K: 4 maglia, 5 pelle, 6 berretto e sciarpa · A: quanto il punto segue la mano, col segno del lato · B: ombra cotta. */
+    const cu=-0.5,su=0.866;for(let i=0;i<K.length;i++){const x=P[i*3],z=P[i*3+2];B.push(K[i]===0?0.72+0.28*Math.max(0,(P[i*3+1]*0.8-z*0)/R+0.2):1);P[i*3]=(x*cu-z*su)*0.86;P[i*3+1]*=0.86;P[i*3+2]=(x*su+z*cu)*0.86;}
+    const giro=(C,n,k)=>{/* anelli [x,y,z,rx,rz] uno sull'altro */const b=P.length/3;for(const [x,y,z,rx,rz] of C)for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,c=Math.cos(t),w=Math.sin(t);P.push(x+c*rx,y,z+w*rz);K.push(k);A.push(0);B.push(0.78-0.24*c);}
+      for(let j=0;j<C.length-1;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i;I.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1);}};
+    const X=0.50;giro([[X,-1.42,0,0.12,0.16],[X,-0.30,0,0.16,0.20]],8,7);giro([[X,-0.32,0,0.17,0.22],[X,0.38,0,0.16,0.26],[X,0.55,0,0.12,0.23],[X,0.61,0,0.05,0.07]],8,4);giro([[X-0.02,0.54,0,0.13,0.14],[X-0.02,0.65,0,0.10,0.11]],8,6);
+    giro([[X,0.63,0,0.05,0.06],[X,0.70,0,0.10,0.09],[X,0.81,0,0.12,0.10],[X,0.86,0,0.12,0.10]],8,5);giro([[X-0.02,0.85,0,0.15,0.12],[X,0.92,0,0.12,0.11],[X,0.97,0,0.02,0.02]],8,6);
+    const tubo=(p,q,r0,r1,w0,w1,k)=>{const b=P.length/3,d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(d[0],d[1],d[2])||1,h=Math.hypot(d[0],d[2])||1e-4,a=[d[2]/h,0,-d[0]/h],e=[-d[1]*a[2]/l,(d[0]*-a[2]+d[2]*a[0])/l,d[1]*a[0]/l];
+      for(const [o,r,w] of [[p,r0,w0],[q,r1,w1]])for(let i=0;i<5;i++){const t=i/5*Math.PI*2,c=Math.cos(t)*r,v=Math.sin(t)*r;P.push(o[0]+a[0]*c+e[0]*v,o[1]+a[1]*c+e[1]*v,o[2]+a[2]*c+e[2]*v);K.push(k);A.push(w);B.push(0.80+0.18*Math.sin(t));}
+      for(let i=0;i<5;i++){const j=(i+1)%5;I.push(b+i,b+j,b+5+i,b+j,b+5+j,b+5+i);}};
+    for(const [g,S,E,H,T] of [[1,[X,0.51,0.24],[0.44,0.22,0.46],[0.14,0.08,0.54],[-0.17,0,0.30]],[-1,[X,0.51,-0.24],[0.56,0.22,-0.48],[0.42,0.08,-0.55],[0.17,0,-0.30]]]){
+      tubo(S,E,0.075,0.06,0,0.5*g,4);tubo(E,H,0.055,0.04,0.5*g,g,5);const m=[H[0]+(T[0]-H[0])*0.7,H[1],H[2]+(T[2]-H[2])*0.7];tubo(H,m,0.022,0.022,g,1.2*g,3);tubo(m,T,0.09,0.09,1.2*g,1.3*g,2);tubo(T,[T[0]*0.97,T[1],T[2]*0.97],0.09,0.005,1.3*g,1.3*g,2);}
+  }
   const g=new THREE.InstancedBufferGeometry(),n=lista.length,iP=new Float32Array(n*4),iK=new Float32Array(n*3),iC=new Float32Array(n*3),z=new THREE.Color();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aK',new THREE.Float32BufferAttribute(K,1));g.setAttribute('aM',new THREE.Float32BufferAttribute(A,1));g.setIndex(I);
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aK',new THREE.Float32BufferAttribute(K,1));g.setAttribute('aM',new THREE.Float32BufferAttribute(A,1));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,1));g.setIndex(I);
   lista.forEach((e,i)=>{iP.set([e.x,e.y,e.z,e.casa?0:Math.PI],i*4);z.set(e.c1);iK.set([z.r,z.g,z.b],i*3);z.set(e.c2);iC.set([z.r,z.g,z.b],i*3);});
   g.setAttribute('iP',new THREE.InstancedBufferAttribute(iP,4));g.setAttribute('iK',new THREE.InstancedBufferAttribute(iK,3));g.setAttribute('iC',new THREE.InstancedBufferAttribute(iC,3));g.instanceCount=n;
   const U={uT:{value:0},uLu:{value:1}};
   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,
-    vertexShader:"attribute float aK;attribute float aM;attribute vec4 iP;attribute vec3 iK;attribute vec3 iC;uniform float uT;varying vec3 vC;\n"+
-      "void main(){float b=pow(abs(sin(uT*3.4+iP.w)),3.0);vec3 p=position;if(aM>0.5){float d=p.y-0.95,a=-0.75*b;p.x=-0.40+(p.x+0.40)*cos(a)+d*sin(a);p.y=0.95+d*cos(a);}\n"+
+    vertexShader:"attribute float aK;attribute float aM;attribute float aB;attribute vec4 iP;attribute vec3 iK;attribute vec3 iC;uniform float uT;varying vec3 vC;\n"+
+      "void main(){float b=pow(abs(sin(uT*3.4+iP.w)),3.0);vec3 p=position;"+(uomo?"float bb=pow(abs(aM>0.0?sin(uT*3.4+iP.z):cos(uT*3.4+iP.z)),3.0);p+=abs(aM)*(1.0-bb)*vec3(sign(aM)*-0.12,0.26,sign(aM)*0.21);if(aK>3.5)p.y+=0.03*b;":"if(aM>0.5){float d=p.y-0.95,a=-0.75*b;p.x=-0.40+(p.x+0.40)*cos(a)+d*sin(a);p.y=0.95+d*cos(a);}")+"\n"+
       "float c=cos(iP.w),s=sin(iP.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iP.xyz;p.y+=0.02*(1.0-b);\n"+
-      "float rr=length(position.yz);vC=(aK<0.5?iK*(0.80+0.25*position.y/0.46):aK<1.5?iC*0.9:aK<2.5?mix(vec3(0.93,0.90,0.82),vec3(0.70,0.66,0.58),step(0.4,rr)):vec3(0.36,0.22,0.12));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}",
+      "float rr=length(position.yz);vC=(aK<0.5?iK*(0.80+0.25*position.y/0.46):aK<1.5?iC*0.9:aK<2.5?mix(vec3(0.93,0.90,0.82),vec3(0.70,0.66,0.58),step(0.4,rr)):aK<3.5?vec3(0.36,0.22,0.12):aK<4.5?iK*0.85+0.03:aK<5.5?mix(vec3(0.86,0.64,0.50),vec3(0.42,0.27,0.19),step(0.5,fract(iP.z*0.37))):aK<6.5?iC*0.9:vec3(0.20,0.26,0.40))*aB;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}",
     fragmentShader:"uniform float uLu;varying vec3 vC;\nvoid main(){gl_FragColor=vec4(pow(max(vC,0.0),vec3(2.2))*uLu,1.0);\n#include <encodings_fragment>\n}"}));
   m.frustumCulled=false;m.raycast=()=>{};m.name='tamburi1736';parent.add(m);return{m,U,n};}
 /* [giro 2472] il cartoncino copre tutto il posto: a 0,62 restavano fessure scure fra vicini */
@@ -2712,7 +2781,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _rC1239=[null,0xe4e8ec,0x6e675d,new THREE.Color(homeHex).multiplyScalar(0.8).getHex(),0x1c2026][_t1239];
   try{if(typeof window!=='undefined')window.__CPM_TINTA_X1239=_t1239;}catch(_e){}
   const cM=_cM1239!=null?new THREE.MeshLambertMaterial({color:_cM1239}):new THREE.MeshLambertMaterial({color:K46==="mattoni"?(((stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x7a3f2c:0x6a3527)):(stadCfg.tpl&&stadCfg.tpl.wallTone===1)?0x3d3833:0x32323e});// [5.92.0] cemento caldo/freddo per club · [giro 46] mattoni rossi
-  const _grassM46=(K46==="borgo"||K46==="ferro"||K46==="collina")?new THREE.MeshLambertMaterial({color:0x3f6334}):null;/* [giro 46] terrapieno */
+  const _grassM46=(K46==="borgo"||K46==="ferro"||K46==="collina")?new THREE.MeshLambertMaterial({color:_g2478()?0x223a15:0x3f6334}):null;/* [giro 46] terrapieno */
   const stM=new THREE.MeshLambertMaterial({color:0x808088});
   const roofColor92=(stadCfg.tpl&&stadCfg.tpl.roofTone!=null)?[roofColor,0x3a3a46,0x6a6a75][stadCfg.tpl.roofTone]||roofColor:roofColor;// [5.92.0] tono tetto per club
   const roofM=new THREE.MeshLambertMaterial({color:_rC1239!=null?_rC1239:roofColor92,transparent:true,opacity:roofOpacity});
@@ -2781,7 +2850,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // [6.78.0 direttiva PO] FINALE in campo neutro = TIFO 50/50: Est e Ovest divise a metà tra le due
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
-  const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5}:SEC.tribunaOvest;
+  const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5,wedgeDx:!(typeof window!=='undefined'&&window.__CPM_NO_G2473)/* [giro 2473] le colonne delle due tribune corrono in versi opposti: qui la meta' ospite finiva accanto alla curva di casa */}:SEC.tribunaOvest;
   const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fillCurva,_sudRM));/* [7.187.0] curva compatta */
   const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fillCurvaAw,_nrdRM));
   const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fillTrib,_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
@@ -2930,14 +2999,16 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
           const vm=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.15,0.6),_vomM437);
           vm.position.set(vx,standH*0.645+0.85,-standD*0.06);g.add(vm);}}
     }
+    if(_bank46&&_railM1672&&_g2478()){const q=new THREE.Mesh(new THREE.PlaneGeometry(standW,1),_railM1672);q.position.set(0,3.51,-standD/2+0.55);q.name='ringhiera2478';g.add(q);}
+    const _bm2478=_bank46&&!_g2478()?_grassM46:cM;/* [giro 2478] il muretto davanti e' di cemento come quello delle tribune */
     // Concrete base strip
     const _v411=opts.varco411||null;/* [giro 411 PO-677] il basamento della Tribuna Ovest ha il corridoio del tunnel: tre blocchi invece di uno */
-    if(!_v411){const base=new THREE.Mesh(new THREE.BoxGeometry(standW+2,3,standD+3),_bank46?_grassM46:cM);
+    if(!_v411){const base=new THREE.Mesh(new THREE.BoxGeometry(standW+2,3,standD+3),_bm2478);
     base.position.set(0,1.5,0);g.add(base);}
     else{/* [giro 411 PO-677 «sembrano appiccicati al tunnel» — rosso __CPM_NO_G411: il blocco pieno col piano nero davanti]
         in locale il campo sta a -z: il corridoio (largo _v411.w, profondo _v411.d dalla faccia campo) e' scavato al centro del
         basamento; ai lati due blocchi a tutta profondita', dietro il corridoio il resto del blocco; sopra il corridoio il soffitto. */
-      const _BW=standW+2,_BD=standD+3,_cw=_v411.w,_cd=Math.min(_v411.d,_BD-0.4),_sw=(_BW-_cw)/2,_bm=_bank46?_grassM46:cM;
+      const _BW=standW+2,_BD=standD+3,_cw=_v411.w,_cd=Math.min(_v411.d,_BD-0.4),_sw=(_BW-_cw)/2,_bm=_bm2478;
       [-1,1].forEach(sd=>{const b=new THREE.Mesh(new THREE.BoxGeometry(_sw,3,_BD),_bm);b.position.set(sd*(_cw/2+_sw/2),1.5,0);g.add(b);});
       const bk=new THREE.Mesh(new THREE.BoxGeometry(_cw,3,_BD-_cd),_bm);bk.position.set(0,1.5,-_BD/2+_cd+(_BD-_cd)/2);g.add(bk);
       const cl=new THREE.Mesh(new THREE.BoxGeometry(_cw,0.25,_cd),_bm);cl.position.set(0,2.875,-_BD/2+_cd/2);g.add(cl);}
@@ -3115,14 +3186,15 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       try{(window.__CPM_X1239=window.__CPM_X1239||{}).arco=+_ay.toFixed(1);}catch(_e){}}
     if(K46==="collina"){/* [giro 1239 parte 2] la collina dietro la tribuna Est: un pendio largo e alberi a istanze (2 chiamate) */
       const _hz=endZ+endD*0.49+_estH*1.7,_hw=endW+sideD*2.6,_hd=40,_hh=_estH+16;
-      const _hg=new THREE.PlaneGeometry(_hw,Math.hypot(_hd,_hh),1,1),_hl=new THREE.Mesh(_hg,new THREE.MeshLambertMaterial({color:0x46703a,side:THREE.DoubleSide}));
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2479)){const n=collina2479({scene,hz:_hz,hw:_hw,hd:_hd,y0:_estH+0.6,hh:_hh,seme:String(homeHex)});try{(window.__CPM_X1239=window.__CPM_X1239||{}).collina=n;}catch(_e){}}
+      else{const _hg=new THREE.PlaneGeometry(_hw,Math.hypot(_hd,_hh),1,1),_hl=new THREE.Mesh(_hg,new THREE.MeshLambertMaterial({color:0x46703a,side:THREE.DoubleSide}));
       _hl.position.set(0,(_estH+0.8+_hh)/2,_hz+_hd/2);_hl.rotation.x=Math.atan2(_hd,_hh-_estH-0.8);_hl.userData.s1239="collina";scene.add(_hl);
       const NA=70,_ct=new THREE.InstancedMesh(new THREE.ConeGeometry(2.6,8,7),new THREE.MeshLambertMaterial({color:0x2f5a2c}),NA),_tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35,0.45,2.2,6),new THREE.MeshLambertMaterial({color:0x5a4330}),NA);
       const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_v=new THREE.Vector3();let _r=hashStr(String(homeHex)+"|collina")>>>0;const R=()=>((_r=(_r*1664525+1013904223)>>>0)/4294967296);
       for(let i=0;i<NA;i++){const f=0.15+R()*0.8,x=(R()-0.5)*_hw*0.95,z=_hz+f*_hd,y=_estH+0.8+f*(_hh-_estH-0.8),k=0.8+R()*0.6;
         _m.compose(_v.set(x,y+1.1*k,z),_q,new THREE.Vector3(k,k,k));_tr.setMatrixAt(i,_m);_m.compose(_v.set(x,y+(2.2+3.5)*k,z),_q,new THREE.Vector3(k,k*(0.9+R()*0.4),k));_ct.setMatrixAt(i,_m);}
       _ct.userData.s1239="alberi";scene.add(_ct);scene.add(_tr);
-      try{(window.__CPM_X1239=window.__CPM_X1239||{}).collina=NA;}catch(_e){}}
+      try{(window.__CPM_X1239=window.__CPM_X1239||{}).collina=NA;}catch(_e){}}}
     if(K46==="ferro"){const _px=sideX+sideD*0.62,_bw=Math.min(26,sideW*0.42),_by=_sudH+9;
       const _pM=new THREE.MeshLambertMaterial({color:0x5c6068});
       const _b=new THREE.Mesh(new THREE.BoxGeometry(1.2,7.5,_bw),new THREE.MeshLambertMaterial({color:0x14161a,emissive:new THREE.Color(homeHex).multiplyScalar(0.18)}));
