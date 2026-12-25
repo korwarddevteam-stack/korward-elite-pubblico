@@ -23,7 +23,7 @@ Costo: 750 triangoli in piu' per ogni corpo medio (6 % del corpo). La testa lont
 
 **Guardiano** `npm run tondo-2186` (circa 10 s), rosso `__CPM_NO_G2186`.
 
-**Prove verdi:** tondo-2186, teste-470 (tutti i bracci), teste-488 (due bracci), teste-502, teste-568, visi-493 (braccio verde), barba-589, basetta-620, pizzetto-667, nuca-2087, tempia-2089, ricci-2090, fili-2111, rasati-2112, tempia-2158, guance-2159, mandibola-2160, barba-bordo-2161, lod-testa-1749, collo-1795, mappa-unica. volto-478: braccio verde passato, il resto fermato dal tempo.
-**teste-502, prova C:** misura la grana dei riccioli VECCHI (gia' col 2090 spento); spegne anche il 2186, soglie intatte. Coi riccioli veri la figurina 575 da' 2,27 (2,37 dopo il 2090).
-**Rosso gia' prima:** attaccatura-414 di notte (rigirato sul commit precedente: rosso anche li').
+**Prove verdi:** tondo-2186, teste-470 (tutti i bracci), teste-488 (due bracci), teste-502, teste-568, visi-493 (due bracci), barba-589, basetta-620, pizzetto-667, nuca-2087, tempia-2089, ricci-2090, fili-2111, rasati-2112, tempia-2158, guance-2159, mandibola-2160, barba-bordo-2161, lod-testa-1749, collo-1795, maglia-1749, mappa-unica. volto-478 (due bracci).
+**teste-502, prova C:** misura la grana dei riccioli VECCHI (gia' col 2090 spento); spegne anche il 2186, soglie intatte. Coi riccioli veri, di giorno, la grana della figurina 575 (resa/figurina) e' 2,27; senza questo giro, misurata oggi, 2,49.
+**Rosso gia' prima:** attaccatura-414 di notte (rigirato sul commit precedente: rosso anche li', 6,8 punti su mister/new 0).
 **Non girati:** gate, partita-vera, sentinelle, budget-1631.
