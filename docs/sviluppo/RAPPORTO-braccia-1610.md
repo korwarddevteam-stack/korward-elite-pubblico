@@ -504,3 +504,9 @@ Nota sull'unione con la 7.999.696: i difetti F, M e C del giro 2152 erano gia' s
 - Correzione (src/16, `_selfie2218`): clip da fermo, braccia lungo i fianchi, la destra alza il telefono in 0,8 s e poi lo riabbassa, dita chiuse attorno al telefono, schermo verso gli occhi. Rosso `__CPM_NO_G2218`.
 - Guardiano `npm run selfie-2218`. Verdi: scene-spogliatoio, festa-composta, festa-1616, secchio-pugno-2157, mappa-unica, test:logic. Foto `selfie-2218-prima-dopo.jpg`.
 - `spogliatoio-1177` riparato: fotografava dopo 10 s di orologio, col velo d'apertura ancora chiuso (foto nera nei due bracci, a volte verde per 0 a 0, anche sulla 7.999.697). Ora aspetta che il velo si alzi, e una foto nera e' rossa «non giudicata». Verde: parete 7,7 contro 4,2, pavimento 6,5 contro 2,6. Nel gioco il velo si alza regolarmente.
+
+## Giro 2219 · PO-2446 — Festa: le mani di chi rovescia il secchio stanno sul secchio
+- Segnalazione del thread ambienti (braccio corto, polso piegato agli autografi e in festa). Misurate le braccia in 14 scene: ossa sempre della stessa lunghezza, nessun polso visibile oltre 60 gradi. Il difetto vero era il compagno col secchio: mano sinistra storta davanti alla parete senza toccarla, dita della destra dentro il secchio quando si rovescia.
+- Misura prima → ora: dita dentro la parete 9,3 → 0,2 cm; palmo dalla parete fino a 9,6 → 3,4 cm.
+- Correzione (src/16, `_mani2219`): ogni palmo appoggiato alla sua parete, dita distese lungo la parete, segue il secchio mentre ruota. Rosso `__CPM_NO_G2219`.
+- Guardiano `npm run mani-secchio-2219`. Verdi: secchio-pugno-2157, gavettone-895 (terzo braccio ora senza le mani nuove), 930, 931, festa-composta, pugno-2021. festa-882 rosso SECCHIO come sulla base. Foto `mani-secchio-2219-prima-dopo.jpg`.
