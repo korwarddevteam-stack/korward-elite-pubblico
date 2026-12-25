@@ -8,6 +8,9 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const E = process.env, SC = 'gi30', FLAG = (E.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1743'), [VW, VH] = [384, 758], DET = +(E.DET || 2.2);
+/* [giro 2259 · PO-2486] dal giro 1701 i pallini della vecchia scia non si accendono piu': il braccio rosso li rimette (senza, la nuvola non puo' nascere e il
+   rosso era cieco); il verde pretende che a pallone fermo sia spenta anche la scia nuova. FL=__CPM_NO_G1701 = verde coi pallini accesi: e' li' che si prova la regola del 1743. */
+const VECCHIA = ROSSO || FLAG.includes('__CPM_NO_G1701'); if (ROSSO && !FLAG.includes('__CPM_NO_G1701')) FLAG.push('__CPM_NO_G1701');
 const srv = await startServer(), b = await launchBrowser();
 const prepara = p => p.addInitScript(([f, tod, kit]) => { if (kit) window.__CPM_KITPAT061 = { home: kit[0], away: kit[1] }; window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = tod; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, [FLAG, 'day', E.KIT ? E.KIT.split(',') : null]);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Vicino Prova' }, { pagina: { viewport: { width: VW, height: VH }, deviceScaleFactor: 2 }, prepara });
@@ -31,10 +34,10 @@ const r = await page.evaluate(() => { const T = THREE, rr = window.__RR, s = win
   const mt = bl.material; bl.material = new T.MeshBasicMaterial({ color: 0xff00ff, toneMapped: false }); const M = foto().d; bl.material = mt; bl.visible = false; const N = foto().d; bl.visible = true;
   const dentro = i => Math.abs(M[i] - N[i]) + Math.abs(M[i + 1] - N[i + 1]) + Math.abs(M[i + 2] - N[i + 2]) > 60; let n = 0, g = 0; const L = i => .3 * C.d[i] + .59 * C.d[i + 1] + .11 * C.d[i + 2];
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 3; x++) { const i = 4 * (y * W + x); if (!dentro(i) || !dentro(i + 8) || !dentro(i - 4)) continue; n++; g += Math.abs(L(i + 4) - L(i)); }
-  nas.forEach(o => o.visible = true); return { nuvola: diff(A.d, B.d), quadrato: diff(B.d, C.d), pallone: n, det: +(g / Math.max(n, 1)).toFixed(2), foto: A.u }; });
+  nas.forEach(o => o.visible = true); return { accesi: vis.filter(Boolean).length, nastro: window.__CPM_FX1701 ? window.__CPM_FX1701.scia : -1, nuvola: diff(A.d, B.d), quadrato: diff(B.d, C.d), pallone: n, det: +(g / Math.max(n, 1)).toFixed(2), foto: A.u }; });
 await b.close(); srv.close();
 if (r.male || r.pallone < 3000) { console.log('❌ NON GIUDICATO', r.male || 'pallone troppo piccolo ' + r.pallone); process.exit(1); }
 if (E.FOTO) fs.writeFileSync(E.FOTO, Buffer.from(r.foto.split(',')[1], 'base64'));
-console.log(`nuvola ${r.nuvola} px · quadrato ${r.quadrato} px · dettaglio ${r.det} (pallone ${r.pallone} px)`);
-const ok = ROSSO ? r.nuvola > 500 && r.quadrato > 200 && r.det < DET : r.nuvola === 0 && r.quadrato === 0 && r.det >= DET;
+console.log(`pallini accesi ${r.accesi} · scia nuova ${r.nastro} · nuvola ${r.nuvola} px · quadrato ${r.quadrato} px · dettaglio ${r.det} (pallone ${r.pallone} px)`);
+const ok = ROSSO ? r.nuvola > 500 && r.quadrato > 200 && r.det < DET : r.nuvola === 0 && r.quadrato === 0 && r.det >= DET && (VECCHIA || r.nastro === 0);
 console.log(ROSSO ? (ok ? '✅ ROSSO come atteso: nuvola sul pallone, quadrato nero sul prato, superficie piatta' : '❌ il rosso non riproduce') : (ok ? '✅ PASS pallone-1743' : '❌ FAIL pallone-1743')); process.exit(ok ? 0 : 1);
