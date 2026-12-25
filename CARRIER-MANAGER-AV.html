@@ -22943,6 +22943,7 @@ const _no2381=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2381;
 const _no2676=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2676;
 const _no2681=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2681;
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
+const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
 const _no2680=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2680;
 const _no2679=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2679;/* [giro 2679] nel coro un pugno alto, mai la resa */
 const _no2678=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2678||window.__CPM_NO_G2121B);/* [giro 2678] la festa non finisce mani sui fianchi */
@@ -39714,6 +39715,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             window.__CPM_CELY=Math.max(window.__CPM_CELY||0,Math.abs(hero.position.y||0));
             window.__CPM_CELN=(window.__CPM_CELN||0)+1;}catch(_e){}}
           const _pl=(P.celebPlan||((typeof window!=='undefined'&&window.__CPM_NO392)?null:sr.current._celPlan393))||null,_cdur=(_pl&&_pl.dur)||2.4,_cdel=(_pl&&_pl.delay)||0;/* [7.393.0] prima il prop (fresco), poi la copia; l'interruttore di prova esclude la copia per dimostrare il rosso */
+          {const S=sr.current._ks1406;if(S&&_pl&&S.k===_pl.key&&S.t>=0&&S.t<1.9&&celebT>_cdur*0.95&&!_no2684())celebT=_cdur*0.95;}/* [giro 2684 · PO-2911, rosso __CPM_NO_G2684] LA SCIVOLATA SI VEDE. Misurato (seme 63, gi6, knee_slide, calore 2): la corsa durava 3,3 s e la scivolata partiva a fine esultanza, 0,4 s di ginocchia e poi il fiato in piedi. Ora il tempo dell'esultanza aspetta che la scivolata abbia avuto 1,9 s (frenata di 1 s + in ginocchio a braccia larghe) */
           const _cu=Math.min(celebT/_cdur,1);
           /* [giro 342 PO-629] l'esultanza non taglia il colpo di testa: MISURATO (testa-342) su 7 gol di testa su 16 la clip di gioia partiva
              0,09-0,19 s di scena dopo il contatto, a pallone ancora in volo, e il corpo cadeva di colpo dall'apice (35-50 u/s). Il piano arriva
