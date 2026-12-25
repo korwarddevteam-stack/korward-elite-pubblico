@@ -11,7 +11,7 @@ const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(flag) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript((f) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; if (f) window[f] = 1; }, flag);
+  await page.addInitScript((f) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; if (f) for (const x of f.split(',')) window[x] = 1; }, flag);
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   const scena = () => page.evaluate(() => window.__CPM_SCENET || 0).catch(() => 0);
   await page.evaluate(() => window.__CPM_FORCE_SIT(137, true)).catch(() => {});
@@ -34,8 +34,8 @@ async function braccio(flag) {
   const r = { atterra: land == null ? null : +land.toFixed(2), presa: take == null ? null : +take.toFixed(2), nessuno: land != null && take != null ? +(take - land).toFixed(2) : null, fermo: +fermo.toFixed(2), campioni: R.length };
   console.log(`  ${flag || 'verde'}: ${JSON.stringify(r)}`); return r;
 }
-const V = await braccio(''), Rr = await braccio('__CPM_NO_G1593');
+const V = await braccio(''), Rr = await braccio('__CPM_NO_G1593,__CPM_NO_G2145');/* [giro 2145] il portatore che corre col pallone sul contrasto perso accorcia anche la presa: il rosso spegne entrambi */
 await b.close(); srv.close();
-const okV = V.nessuno != null && V.nessuno <= 0.8 && V.fermo <= 0.2, okR = Rr.nessuno != null && Rr.fermo >= 0.4;
+const okV = V.nessuno != null && V.nessuno <= 0.8 && V.fermo <= 0.2, okR = Rr.atterra != null && Rr.fermo >= 0.4;/* [giro 2145] col rosso doppio il vincitore resta fermo e non prende mai il pallone (presa null): e' il difetto al massimo */
 console.log(okV && okR ? 'DUELLO-PERSO-1593 VERDE' : `DUELLO-PERSO-1593 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);
