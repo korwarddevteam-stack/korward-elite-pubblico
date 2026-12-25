@@ -4,6 +4,8 @@
    finiva a -1,22 del semiquadro e restava fuori 32-36 fotogrammi, mentre ricadeva; la regia da sola lo teneva a -0,6.
    Qui la stessa scena (GLB acceso, orologio finto a passi di 33 ms), dal calcio a 2,6 s dopo, fuori e in gol.
    VERDE: su ogni scena l'eroe e' fuori dal quadro in non piu' di 2 fotogrammi. ROSSO (__CPM_NO_G1859): sul tiro fuori in almeno 10.
+   [giro 2371] La scena di allora oggi tiene l'eroe in quadro anche senza la correzione (misurato: 0 fotogrammi fuori, anche spegnendo i giri dal
+   1300 al 2400): nei due bracci la prova gira la camera di 1,2 semiquadri durante il tiro (__CPM_OST1859) e la correzione deve riportarlo dentro.
    «Non giudicato» (contatto non visto, passi mancanti, meno di 60 campioni, errore) = rosso.
    Uso: CPM_CHROME=… node quadro-1859.mjs · CPM_SOLO=verde|rosso · CPM_SCENE=gi:azione:wide|goal,… */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
@@ -13,7 +15,7 @@ const srv = await startServer(), port = srv.address().port;
 async function scena(c, rosso) {
   const [gi, az] = c.split(':').map(Number), gol = c.endsWith('goal'), b = await launchBrowser(), o = { c };
   try {
-    const { page } = await apriPartita780(b, port, { name: 'Porta1765' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_REC241 = 1; if (r) window.__CPM_NO_G1859 = 1; window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; }, rosso); } });
+    const { page } = await apriPartita780(b, port, { name: 'Porta1765' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_REC241 = 1; window.__CPM_OST1859 = 1.2; if (r) window.__CPM_NO_G1859 = 1; window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; }, rosso); } });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 });
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi);
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(500);
