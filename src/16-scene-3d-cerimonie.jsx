@@ -16423,7 +16423,7 @@ inv:(c)=>{const {T,V,scene,L,X,bx,cl,F,tela,pannello,piano,FONT,stato,variante}=
   return {suoli:[pav],sfondo:0xd8cfbd,pacchi:['po'],kit:{shirt:'#e7e3da',shorts:'#2a3342',socks:'#2a3342',pattern:'solid'},abito:{stile:'felpa',shirt:L===3?'#7f8a80':L===2?'#3f5a6e':'#8d3b34',c2:L===3?'#66716a':L===2?'#2f4555':'#6f2d28',camicia:'#f3f1ea',pantaloni:'#2a3342',scarpe:'#e9ecef'},
     eroe:(av,B,A)=>{if(siede){const cs=A.clip('sit-to-stand');if(cs)A.posaDi(av,cs,0.02);A.siedi(av,SX,0.55,SZ+0.0);g0={av,base:A.salva(av),seduto:1,mira:'punto',punto:giu,peso:0.95};A.G.push(g0);return;}
       const ci=A.clip(ok?(variante===1?'mx-fist-pump':'mx-victory'):'mx-disappunto')||A.clip('idle');av.position.set(-0.12,0,-0.55);av.rotation.y=ok?0.1:1.25;if(!ci)return;const mx=new T.AnimationMixer(av),a=mx.clipAction(ci);a.play();let ym=9;const p=V();for(let i=0;i<16;i++){a.time=ci.duration*i/16;mx.update(0);av.updateMatrixWorld(true);for(const n of ['ball_l','ball_r'])ym=Math.min(ym,B[n].getWorldPosition(p).y);}stato.clip=[ci.name,+ci.duration.toFixed(2),+ym.toFixed(3)];a.time=0;/* il gesto: le mani alla testa si tengono (la clip poi si butta in avanti), il pugno parte dal suo colpo e si ripete */const pp=(t,a,b,d)=>{const u=(t/d)%2,q=u<1?u:2-u;return a+(b-a)*q*q*(3-2*q);};const TP=window.__CPM_S2576_G;A.G.push({av,eroe:1,mx,fermo:!ok,tempo:TP?t=>t:!ok?t=>t<1.2?0.2+0.32*(1-Math.pow(1-t/1.2,2)):0.52+pp(t-1.2,0,0.055,1.4):variante===1?t=>t<1.5?1.75+t:2.35+pp(t-1.5+0.9,0,0.9,0.9):t=>t<1.3?0.15+0.85*t/1.3:pp(t-1.3,1.0,0.62,0.42)});},
-    staff:()=>{},agg:(t)=>{giu.set(0.2+0.12*Math.sin(t*0.9),0.3,0.9);},camera:(t,e)=>[0.12-0.1*e,1.5,4.55-0.6*e,0.03,siede?1.42:1.4,-0.6]};}
+    staff:()=>{},agg:(t)=>{giu.set(0.2+0.12*Math.sin(t*0.9),0.3,0.9);},camera:(t,e)=>[0.12-0.1*e,1.5,(ok&&variante===1?5.0:4.55)-0.6*e,0.03,siede?1.42:1.4,-0.6]};}
 };
 /* il pallone di gara con la pelle vera del gioco */
 function pallaDi2576(T){let t=null;try{t=_pallaTex1797(T);}catch(_e){}if(!t){t=new T.CanvasTexture(document.createElement('canvas'));_tela1770(t);}return new T.Mesh(new T.SphereGeometry(0.11,28,20),new T.MeshStandardMaterial({map:t,roughness:0.55}));}
@@ -16595,9 +16595,10 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     loop();
     const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();_fov();}catch(_e){}};window.addEventListener('resize',onRs);
     return ()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);try{if(corsa)corsa.mx.stopAllAction();}catch(_e){}
-      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map)m.map.dispose();m.dispose&&m.dispose();});});}catch(_e){}
-      try{renderer.dispose();chiudiContestoMF(renderer);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
-      try{stato.mem=[renderer.info.memory.geometries,renderer.info.memory.textures];stato.chiusa=performance.now();}catch(_e){}};
+      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose&&m.dispose();});});}catch(_e){}
+      try{stato.mem=[renderer.info.memory.geometries,renderer.info.memory.textures];}catch(_e){}
+      try{renderer.dispose();chiudiContestoMF(renderer);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)setTimeout(()=>{try{stato.perso=renderer.getContext().isContextLost();}catch(_e){}},60);if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{stato.chiusa=performance.now();}catch(_e){}};
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",background:liv===3&&!AMB2576[tipo]?"#141c2b":"#cfd4d2"}}/>;
 }
