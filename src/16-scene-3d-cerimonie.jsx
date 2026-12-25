@@ -14139,6 +14139,58 @@ function _inf1183(o){const {T,scene,pav,sof,lettino,carrello,solidi,tipo,homeHex
     per.forEach(Li=>{if(Li.length<2)return;const s=Li[0].material;const m=new T.Mesh(fondi(Li),new T.MeshStandardMaterial({vertexColors:true,roughness:s.roughness,metalness:s.metalness,emissive:s.emissive.clone(),side:s.side}));m.userData.s1183u=1;scene.add(m);W.chiamateUnite++;});
     if(luci.length>1){const m=new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true}));m.userData.s1183u=1;scene.add(m);W.chiamateUnite++;}}
   try{window.__CPM_INF1183=W;}catch(_e){}return W;}
+/* [giro 2607 · PO-2834] IL FISIOTERAPISTA LAVORA SUL POLPACCIO. Stava in piedi a un metro e un quarto dall'eroe, braccia lungo i fianchi, e guardava la sua testa:
+   la sacca del ghiaccio sul polpaccio sinistro restava li' senza nessuno. Ora si china accanto alla gamba (seduto su uno sgabello a rotelle, busto in avanti, suole sul pavimento
+   misurate sui vertici delle scarpe), con le due mani tiene premuta la sacca sul polpaccio, e guarda la gamba. Rosso __CPM_NO_G2607. */
+const _g2607=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2607);
+const F2607=()=>Object.assign({t:0.02,dx:0.4,dz:0.26,busto:0.7,polso:0.075,palmo:0.058,passo:0.055,mira:0.3,sx:-1,ang:0.42,anello:[2,6]},(typeof window!=='undefined'&&window.__CPM_F2607)||{});
+/* una volta, a posa della clip applicata: busto in avanti verso la gamba, poi giu' finche' la suola tocca il pavimento */
+function _posaFisio2607(av,F){const T=THREE;av.updateMatrixWorld(true);const B={};av.traverse(o=>{if(o.isBone&&/^(spine_01|spine_02)$/.test(o.name))B[o.name]=o;});
+  const qa=av.getWorldQuaternion(new T.Quaternion()).normalize(),f=new T.Vector3(0,0,1).applyQuaternion(qa),L=new T.Vector3().crossVectors(new T.Vector3(0,1,0),f).normalize();
+  for(const [n,k] of [['spine_01',0.6],['spine_02',0.4]]){const b=B[n];if(!b)continue;const bw=b.getWorldQuaternion(new T.Quaternion()).normalize(),pw=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();
+    b.quaternion.copy(pw.invert().multiply(new T.Quaternion().setFromAxisAngle(L,F.busto*k)).multiply(bw)).normalize();b.updateMatrixWorld(true);}
+  let ym=9;const v=new T.Vector3();av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;o.updateMatrixWorld(true);for(let i=0;i<pa.count;i+=2){v.fromBufferAttribute(pa,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);if(v.y<ym)ym=v.y;}});
+  if(ym<9){av.position.y-=ym;av.updateMatrixWorld(true);}return +ym.toFixed(3);}
+/* lo sgabello a rotelle sotto il fisioterapista: il piano sta sotto il punto piu' basso dei glutei (vertici sopra 0,2 m entro 17 cm dal bacino, in pianta) */
+function _sgabello2607(T,scene,av){av.updateMatrixWorld(true);let pv=null;av.traverse(o=>{if(!pv&&o.isBone&&o.name==='pelvis')pv=o.getWorldPosition(new T.Vector3());});if(!pv)return null;
+  let ym=9;const v=new T.Vector3();av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i+=2){v.fromBufferAttribute(pa,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);if(v.y>0.2&&Math.hypot(v.x-pv.x,v.z-pv.z)<0.17&&v.y<ym)ym=v.y;}});
+  if(!(ym<9))return null;const top=ym-0.002,g=new T.Group(),scuro=new T.MeshStandardMaterial({color:0x1f2937,roughness:0.55}),acc=new T.MeshStandardMaterial({color:0xa3aab4,roughness:0.3,metalness:0.7}),nero=new T.MeshStandardMaterial({color:0x111111,roughness:0.7});
+  const sed=new T.Mesh(new T.CylinderGeometry(0.19,0.18,0.07,28),scuro);sed.position.y=top-0.035;g.add(sed);
+  const hp=Math.max(0.05,top-0.07-0.07),post=new T.Mesh(new T.CylinderGeometry(0.022,0.026,hp,12),acc);post.position.y=0.07+hp/2;g.add(post);
+  const raggio=new T.BoxGeometry(0.25,0.024,0.036),ruota=new T.SphereGeometry(0.024,10,8);for(let k=0;k<5;k++){const a=k*Math.PI*2/5,r=new T.Mesh(raggio,acc);r.position.set(Math.cos(a)*0.125,0.06,Math.sin(a)*0.125);r.rotation.y=-a;g.add(r);
+    const w=new T.Mesh(ruota,nero);w.position.set(Math.cos(a)*0.24,0.024,Math.sin(a)*0.24);g.add(w);}
+  g.position.set(pv.x,0,pv.z);g.userData.n2607='sgabello';scene.add(g);return +top.toFixed(3);}
+/* a ogni fotogramma, dopo la regola delle spalle: le due mani sulla gamba (polso messo indietro dal punto di contatto di mezzo palmo, palmo verso la pelle) */
+function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),loc=w=>{const x=w.clone().applyQuaternion(qi);return [x.x,x.y,x.z];},out={};
+  /* i due punti di contatto, una volta: sulla FASCIA vera (giro 2441), sul davanti del polpaccio fra gli elettrodi e la camera, uno vicino al ginocchio e uno sotto */
+  if(!fis.punti){const P=[];const ax=p=>fis.a1.clone().addScaledVector(fis.dir,p.clone().sub(fis.a1).dot(fis.dir));
+    if(fis.fascia){const g=fis.fascia.geometry.attributes.position,NA=28,X=fis.fuori.clone().addScaledVector(fis.dir,-fis.fuori.dot(fis.dir)).normalize(),Y=new T.Vector3().crossVectors(fis.dir,X);if(Y.z<0)Y.negate();
+      const th=F.ang*Math.PI,D=X.clone().multiplyScalar(Math.cos(th)).addScaledVector(Y,Math.sin(th)),tan=X.clone().multiplyScalar(-Math.sin(th)).addScaledVector(Y,Math.cos(th));
+      for(const j of [F.anello[0],F.anello[1]]){let best=null,bd=-2;const v=new T.Vector3();for(let k=0;k<NA;k++){v.fromBufferAttribute(g,j*(NA+1)+k);const r=v.clone().sub(ax(v)).normalize(),d=r.dot(D);if(d>bd){bd=d;best=v.clone();}}
+        const nrm=best.clone().sub(ax(best)).normalize();P.push({p:best,nrm,tan:tan.clone().addScaledVector(nrm,-tan.dot(nrm)).normalize()});}}
+    else{const n=new T.Vector3(fis.up.x,0,fis.up.z).normalize(),giro=new T.Vector3().crossVectors(fis.dir,n).normalize();if(giro.z<0)giro.negate();const top=fis.c.clone().addScaledVector(fis.up,0.0175);
+      for(const d of [-F.passo,F.passo])P.push({p:top.clone().addScaledVector(fis.dir,d),nrm:fis.up.clone(),tan:giro.clone().negate()});}
+    fis.punti=P;}
+  /* la mano piu' vicina al ginocchio prende il punto alto, scelta una volta: le mani non si scambiano fra un fotogramma e l'altro */
+  const ks=fis.a1,man={};for(const l of ['l','r']){const b=av.userData.nb1019&&av.userData.nb1019['hand_'+l];man[l]=b?b.getWorldPosition(new T.Vector3()).distanceTo(ks):(l==='l'?0:1);}
+  const su=av.userData.su2607||(av.userData.su2607=man.l<man.r?'l':'r'),giu=su==='l'?'r':'l';
+  const pole=l=>{const s=l==='l'?1:-1;return [s*0.8,-0.5,-0.3];};
+  for(const [l,P] of [[su,fis.punti[0]],[giu,fis.punti[1]]]){const a=P.tan,nrm=P.nrm,t=P.p.clone().addScaledVector(nrm,F.palmo).addScaledVector(a,-F.polso);/* il polso mezzo palmo prima del punto, le dita che girano attorno alla gamba */
+    const c=new T.Vector3().crossVectors(nrm,a).normalize().multiplyScalar((l==='l'?1:-1)*F.sx);
+    const r=_mano1019(av,l,t,loc(a),loc(c),pole(l),true);try{_ditaSF5(av.userData.nb1019,l);}catch(_e){}out[l]=r&&r.scarto;
+    try{/* verso del palmo, dalle dita piegate: il lato dove vanno le punte; 1 = palmo sulla gamba */const N=av.userData.nb1019,h=N['hand_'+l].getWorldPosition(new T.Vector3()),m1=N['middle_01_'+l].getWorldPosition(new T.Vector3()),m3=(N['middle_03_'+l]||N['middle_02_'+l]).getWorldPosition(new T.Vector3()),v=m1.clone().sub(h).normalize(),w=m3.clone().sub(m1);w.addScaledVector(v,-w.dot(v));if(w.lengthSq()>1e-8)out[l+'palmo']=+(-w.normalize().dot(nrm)).toFixed(2);}catch(_e){}}
+  if(!av.userData.gap2607){/* una volta: quanto la pelle delle mani sta FUORI dalla fascia (negativo = dentro), misurato dall'asse della gamba contro il raggio del vertice della fascia piu' vicino */
+    av.updateMatrixWorld(true);const v=new T.Vector3(),a=new T.Vector3(),W4=new T.Vector4(),J4=new T.Vector4(),re=/^(hand|index|middle|ring|pinky|thumb)(_0[1-3])?_[lr]$/;let mn=9,dentro=0,tot=0;
+    const fv=[];if(fis.fascia){const g=fis.fascia.geometry.attributes.position;for(let i=0;i<g.count;i++)fv.push(new T.Vector3().fromBufferAttribute(g,i));}
+    const rad=p=>{a.copy(p).sub(fis.a1);return a.addScaledVector(fis.dir,-a.dot(fis.dir)).length();};
+    av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;if(!si||!sw)return;const ok=o.skeleton.bones.map(b=>re.test(b.name));if(!ok.some(Boolean))return;
+      for(let i=0;i<ps.count;i++){J4.fromBufferAttribute(si,i);W4.fromBufferAttribute(sw,i);const q=[W4.x,W4.y,W4.z,W4.w],h=[J4.x,J4.y,J4.z,J4.w],t=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/t;if(w<0.6)continue;
+        v.fromBufferAttribute(ps,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);let d;
+        if(fv.length){let bw=null,bd=9;for(const f of fv){const e=f.distanceToSquared(v);if(e<bd){bd=e;bw=f;}}if(bd>0.0016)continue;d=rad(v)-rad(bw);}
+        else{a.copy(v).sub(fis.c);if(Math.abs(a.dot(fis.dir))>0.11||a.dot(fis.up)>0.12)continue;d=a.dot(fis.up)-0.0175;}
+        tot++;if(d<mn)mn=d;if(d<-0.004)dentro++;}});
+    av.userData.gap2607={min:+mn.toFixed(3),dentro,tot,su:fis.fascia?'fascia':'sacca'};}
+  out.gap=av.userData.gap2607;out.su=su;return out;}
 function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum=0}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -14307,7 +14359,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     let camA=[1.0,1.5,3.9],camB=[0.7,1.35,2.75],guarda=[0.05,1.0,-0.1];
     cam.position.set(camA[0],camA[1],camA[2]);cam.lookAt(guarda[0],guarda[1],guarda[2]);
     /* ── i corpi ── */
-    let eroe=null,baseEroe=null,medico=null,mxM=null,baseMed=null;const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+    let eroe=null,baseEroe=null,medico=null,mxM=null,baseMed=null,fis2607=null;const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
       const clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||null;
@@ -14345,7 +14397,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
               s.updateMatrixWorld(true);const inv=s.matrixWorld.clone().invert(),vv=new T.Vector3();let lmax=-9;
               av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;o.updateMatrixWorld(true);for(let i=0;i<pa.count;i++){vv.fromBufferAttribute(pa,i);o.boneTransform(i,vv);vv.applyMatrix4(o.matrixWorld).applyMatrix4(inv);if(Math.abs(vv.x)<0.075&&Math.abs(vv.z)<0.11&&vv.y<0.25&&vv.y>lmax)lmax=vv.y;}});
               const up=new T.Vector3(0,1,0).applyQuaternion(s.quaternion);s.position.addScaledVector(up,lmax+0.0175+0.003);s.updateMatrixWorld(true);const f2441=_fascia2441(T,scene,av,a1,a2,fuori,s);const ym=s.position.y;/* APPOGGIATA: il fondo sta sopra il punto piu' alto della pelle sotto la sua impronta (misurato nel suo riferimento) */
-              stato.sacca={y:+(ym).toFixed(3),alzata:+lmax.toFixed(3)};
+              stato.sacca={y:+(ym).toFixed(3),alzata:+lmax.toFixed(3)};fis2607={c:s.position.clone(),up:up.clone(),dir:dir.clone(),a1:a1.clone(),a2:a2.clone(),fuori:fuori.clone(),fascia:f2441?(scene.children.find(o=>o.userData&&o.userData.n2441==='fascia')||null):null};
               /* i due cavi dell'elettrostimolatore: escono dalla sacca verso fuori e scendono al carrello */
               carrello.updateMatrixWorld(true);[0.1,0.17].forEach((dx,i)=>{const fine=new T.Vector3(dx,0.93,0.15).applyMatrix4(carrello.matrixWorld);const ini=s.position.clone().addScaledVector(up,0.02).addScaledVector(dir,i?0.05:-0.05);/* dagli elettrodi sulla sacca */
                 const cur=f2441?f2441.cavo(i,fine):new T.CatmullRomCurve3([ini,ini.clone().addScaledVector(up,0.2),new T.Vector3((ini.x+fine.x)/2+0.2,Math.min(ini.y,fine.y)-0.12,(ini.z+fine.z)/2),fine]);
@@ -14362,12 +14414,14 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
           try{if(ap)cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,ch,'infermeria','medico','giocatore'):null;if(!fg){try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
           const ex=eroe?eroe.position.x:-0.3,ez=eroe?eroe.position.z:0;
-          const mxp=tipo==="fisio"?ex+1.25:ex+1.05,mzp=tipo==="fisio"?ez+0.15:ez+0.35;
-          av.position.set(mxp,0,mzp);av.rotation.y=Math.atan2(ex-mxp,ez-mzp);scene.add(av);
-          mxM=new T.AnimationMixer(av);const c=clipDi('idle');if(c){const a=mxM.clipAction(c);a.play();stato.clip.medico='idle';
+          const F26=(tipo==="fisio"&&fis2607&&_g2607())?F2607():null;
+          let mxp=tipo==="fisio"?ex+1.25:ex+1.05,mzp=tipo==="fisio"?ez+0.15:ez+0.35;
+          if(F26){/* di lato alla gamba, dalla parte dello strumento: la gamba resta in vista dalla camera */const sx=Math.sign(fis2607.up.x)||1;mxp=fis2607.c.x+sx*F26.dx;mzp=fis2607.c.z+F26.dz;}
+          av.position.set(mxp,0,mzp);av.rotation.y=F26?(()=>{/* guarda un punto FUORI dalla gamba: le ginocchia le passano accanto, non attraverso */const n=new T.Vector3(fis2607.up.x,0,fis2607.up.z).normalize(),m=fis2607.c.clone().addScaledVector(n,F26.mira);return Math.atan2(m.x-mxp,m.z-mzp);})():Math.atan2(ex-mxp,ez-mzp);scene.add(av);
+          mxM=new T.AnimationMixer(av);const c=clipDi(F26?'sit-to-stand':'idle')||clipDi('idle');if(c){const a=mxM.clipAction(c);a.play();stato.clip.medico='idle';
             if(typeof window!=='undefined'&&window.__CPM_NO_G1018F){a.timeScale=0.6;}/* rosso: la posa d'attesa che gira (dondola, piedi che si spostano) */
             else{/* FERMO (Antonio: chi parla sta fermo, niente gambe che camminano sul posto): un fotogramma di idle, letto una volta e riscritto in assoluto a ogni fotogramma (invariante 261) */
-              a.time=0.4;a.paused=true;mxM.update(0);baseMed=[];av.traverse(o=>{if(o.isBone)baseMed.push([o,o.quaternion.clone(),o.position.clone()]);});try{mxM.stopAllAction();}catch(_e){}mxM=null;stato.clip.medico='idle-fermo';}}
+              a.time=F26?F26.t:0.4;a.paused=true;mxM.update(0);if(F26){stato.fis2607={suola:_posaFisio2607(av,F26)};stato.fis2607.sgabello=_sgabello2607(T,scene,av);stato.fis2607.sacca=fis2607.c.toArray().map(v=>+v.toFixed(3));try{/* le ginocchia del fisioterapista accanto allo stinco dell'eroe, non dentro: distanza dal segmento ginocchio-caviglia */const P=new T.Vector3(),seg=(p,a,b)=>{const ab=b.clone().sub(a),t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/ab.lengthSq()));return p.distanceTo(a.clone().addScaledVector(ab,t));};let g=9;av.updateMatrixWorld(true);av.traverse(o=>{if(o.isBone&&/^calf_[lr]$/.test(o.name)){o.getWorldPosition(P);g=Math.min(g,seg(P,fis2607.a1,fis2607.a2));}});stato.fis2607.ginocchia=+g.toFixed(3);}catch(_e){}stato.fis2607.up=fis2607.up.toArray().map(v=>+v.toFixed(2));stato.clip.medico='seduto-sgabello';}baseMed=[];av.traverse(o=>{if(o.isBone)baseMed.push([o,o.quaternion.clone(),o.position.clone()]);});try{mxM.stopAllAction();}catch(_e){}mxM=null;if(!F26)stato.clip.medico='idle-fermo';}}if(F26)av.userData.f2607=F26;
           if(_g2053()&&tipo!=='fisio'&&_g1902())stato.camice2053=_falda2053(av);medico=av;stato.corpi++;}
       }catch(_e){try{console.warn('[CPM-1018] medico',_e&&_e.message);}catch(_ee){}}
       [eroe,medico].forEach(a=>{if(a)a.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});});
@@ -14381,7 +14435,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
     const _inv=[],_lp=new T.Vector3();/* il punto si porta nel riferimento dell'oggetto (anche ruotato o scalato): nessuna scatola allineata agli assi che gonfia l'impronta */
     const dentro=(av,passo)=>{let n=0,tot=0;const per={};while(_bx.length<solidi.length){_bx.push(new T.Box3());_inv.push(new T.Matrix4());}for(let k=0;k<solidi.length;k++){const m=solidi[k];m.updateMatrixWorld(true);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();_bx[k].copy(m.geometry.boundingBox);_inv[k].copy(m.matrixWorld).invert();}
       av.updateMatrixWorld(true);av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const pa=o.geometry.attributes.position;const nm=(Array.isArray(o.material)?o.material[0]:o.material);const nome=(nm&&nm.name)||o.name||'?';
-        for(let i=0;i<pa.count;i+=passo){_vv.fromBufferAttribute(pa,i);o.boneTransform(i,_vv);_vv.applyMatrix4(o.matrixWorld);tot++;for(let k=0;k<solidi.length;k++){_lp.copy(_vv).applyMatrix4(_inv[k]);const q=_bx[k],sc=solidi[k].getWorldScale(_lp.clone()),tx=0.006/Math.abs(sc.x||1),ty=0.006/Math.abs(sc.y||1),tz=0.006/Math.abs(sc.z||1);/* 6 mm di tolleranza, in unita' dell'oggetto */
+        for(let i=0;i<pa.count;i+=passo){_vv.fromBufferAttribute(pa,i);o.boneTransform(i,_vv);_vv.applyMatrix4(o.matrixWorld);tot++;for(let k=0;k<solidi.length;k++){if(!solidi[k].visible)continue;/* [giro 2607] la sacca nascosta dalla fascia (giro 2441) non e' un oggetto: le mani del fisioterapista ci passano */_lp.copy(_vv).applyMatrix4(_inv[k]);const q=_bx[k],sc=solidi[k].getWorldScale(_lp.clone()),tx=0.006/Math.abs(sc.x||1),ty=0.006/Math.abs(sc.y||1),tz=0.006/Math.abs(sc.z||1);/* 6 mm di tolleranza, in unita' dell'oggetto */
           if(_lp.x>q.min.x+tx&&_lp.x<q.max.x-tx&&_lp.y>q.min.y+ty&&_lp.y<q.max.y-ty&&_lp.z>q.min.z+tz&&_lp.z<q.max.z-tz){n++;per[nome+'@'+(solidi[k].userData.n1018||k)]=(per[nome+'@'+(solidi[k].userData.n1018||k)]|0)+1;break;}}}});
       return {n,tot,per};};
     const OSSA=['hand_l','hand_r','foot_l','foot_r'],orme={};
@@ -14394,16 +14448,19 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       if(eroe&&baseEroe){for(const e of baseEroe){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}
       if(medico&&baseMed){for(const e of baseMed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* tutta la posa riscritta in assoluto: fermo, nessuna deriva (invariante 261) */
       if(mxM){_gambeGiu1821(medico);mxM.update(dt);}
-      if(medico){try{const g=_gambeSu1821(medico,0.3,1);if(g)stato.gambe1821=g;}catch(_e){}}/* [giro 1821] */
-      if(medico){try{const r=braccia_SF3(medico,12);if(r)stato.bracciaSF3=r;}catch(_e){}}/* [SF3] braccia a riposo del medico in piedi (posa riscritta in assoluto qui sopra), prima della regola delle spalle */
-      try{if(eroe&&baseEroe)_respira2224(eroe,{mani:true});if(medico&&baseMed)_respira2224(medico,{mani:true});}catch(_e){}/* [giro 2224] */
-      for(const a of [eroe,medico]){if(a&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(a));}catch(_e){}}if(a){try{_piedi1716(a,0);}catch(_e){}}/* [giro 1716] */}
+      const F26=medico&&medico.userData.f2607;/* [giro 2607] chino sulla gamba: niente gambe dritte, braccia a riposo, respiro delle mani */
+      if(medico&&!F26){try{const g=_gambeSu1821(medico,0.3,1);if(g)stato.gambe1821=g;}catch(_e){}}/* [giro 1821] */
+      if(medico&&!F26){try{const r=braccia_SF3(medico,12);if(r)stato.bracciaSF3=r;}catch(_e){}}/* [SF3] braccia a riposo del medico in piedi (posa riscritta in assoluto qui sopra), prima della regola delle spalle */
+      try{if(eroe&&baseEroe)_respira2224(eroe,{mani:true});if(medico&&baseMed&&!F26)_respira2224(medico,{mani:true});}catch(_e){}/* [giro 2224] */
+      for(const a of [eroe,medico]){if(a&&typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(a));}catch(_e){}}if(a&&!(F26&&a===medico)){try{_piedi1716(a,0);}catch(_e){}}/* [giro 1716] */}
+      if(F26&&fis2607){try{const r=_maniFisio2607(medico,fis2607,F26);if(stato.fis2607&&((fot%30)===1||!stato.fis2607.mani))stato.fis2607.mani=r;}catch(_e){stato.errF2607=String(_e&&_e.message||_e).slice(0,80);}}
       if(eroe&&medico&&typeof _sguardo891==='function'&&!SG.off){try{/* si guardano: l'eroe alza gli occhi sul medico, il medico guarda l'eroe (giro 891: collo e testa riscritti in assoluto, al massimo 46°) */
         if(!SG.e){SG.e=_sguardo891(eroe);SG.m=_sguardo891(medico);if(!SG.e||!SG.m)SG.off=true;}
-        if(SG.e&&SG.m){const he=SG.e.head.getWorldPosition(new T.Vector3()),hm=SG.m.head.getWorldPosition(new T.Vector3());const re=SG.e(tipo==="fisio"?0.55:0.8,hm),rm=SG.m(1,he);/* l'eroe gira gli occhi verso il medico ma non tutta la testa: a lato (fisioterapia) il giro pieno torceva il collo */if((fot%30)===1)stato.sguardo={eroe:re&&re.err,medico:rm&&rm.err};}}catch(_e){SG.off=true;}}
+        if(SG.e&&SG.m){const he=SG.e.head.getWorldPosition(new T.Vector3()),hm=SG.m.head.getWorldPosition(new T.Vector3());const re=SG.e(tipo==="fisio"?0.55:0.8,hm),rm=SG.m(1,F26&&fis2607?fis2607.c:he);/* l'eroe gira gli occhi verso il medico ma non tutta la testa: a lato (fisioterapia) il giro pieno torceva il collo */if((fot%30)===1)stato.sguardo={eroe:re&&re.err,medico:rm&&rm.err};}}catch(_e){SG.off=true;}}
       passoEcg+=dt*90;while(passoEcg>=1){pulsa(fot/60);passoEcg-=1;}
       const k=Math.min(1,(now-stato.t0)/DURATA1018),e=k*k*(3-2*k);
       cam.position.set(camA[0]+(camB[0]-camA[0])*e,camA[1]+(camB[1]-camA[1])*e,camA[2]+(camB[2]-camA[2])*e);cam.lookAt(guarda[0],guarda[1],guarda[2]);
+      try{const C=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM2607;if(C){cam.position.set(C[0],C[1],C[2]);cam.lookAt(C[3],C[4],C[5]);}}catch(_e){}/* [giro 2607] solo banco: camera libera per guardare le mani da piu' lati */
       if(_omb1029)try{_omb1029.agg();}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
       _antiZ1241(scene,'infermeria',renderer);renderer.render(scene,cam);stato.fotogrammi=fot;
       if(stato.pronta){fotP++;try{if(fotP===3||fotP%5===0){if(eroe)strada(eroe,'eroe');if(medico)strada(medico,'medico');}

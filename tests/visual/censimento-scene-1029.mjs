@@ -85,6 +85,7 @@ for (const nome of scelte) {
       const f = new URL(`${nome}-${t}s.jpg`, OUT).pathname; await page.screenshot({ path: f, type: 'jpeg', quality: 80 }); R.foto.push(f.split('/').pop());
     }
     R.velo = await page.evaluate(() => window.__CPM_VELO1029 || null);
+    if (process.env.CPM_TEST) R.test = await page.evaluate(n => { try { return JSON.parse(JSON.stringify(n.split('.').reduce((o, k) => o && o[k], window) ?? null)); } catch (e) { return String(e); } }, process.env.CPM_TEST);/* [giro 2607] CPM_TEST=__CPM_INF1018.fis2607: un testimone della scena nell'esito */
     R.costo = await page.evaluate(async () => {
       const W = window.__R1029, rr = W.ul || W.r[0]; if (!rr) return null;
       const n0 = W.n; await new Promise(r => setTimeout(r, 3000)); const fps = (W.n - n0) / 3;
@@ -96,7 +97,7 @@ for (const nome of scelte) {
     });
     R.costo && (R.costo.heapScenaMB = +((R.costo.heapMB * 1048576 - heap0) / 1048576).toFixed(0));
   }
-  R.pageerror = pe; ris[nome] = R; console.log(nome, JSON.stringify(R.costo || R.mont), pe.length ? 'ERR ' + pe[0] : '');
+  R.pageerror = pe; ris[nome] = R; console.log(nome, JSON.stringify(R.costo || R.mont), R.test ? JSON.stringify(R.test) : '', pe.length ? 'ERR ' + pe[0] : '');
   fs.writeFileSync(new URL('censimento.json', OUT), JSON.stringify(ris, null, 1));
   await ctx.close();
 }
