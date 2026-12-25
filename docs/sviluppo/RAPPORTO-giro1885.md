@@ -509,3 +509,11 @@ Gate PASS 00001505, vicini-seguono-2428 verde e rosso.
   dell'arco, che ora e' in coda fino al contatto. Il bersaglio in coda resta in `sr.current._w2430` e il testimone lo legge da li'.
   Rosso: 30 intercetti misurati, mediana 11,7 m/s, 63% sopra 10 (rosso come atteso).
 Gate PASS 00001505, intercetto-credibile verde (mediana 6,5 m/s).
+
+## Giro 2530 / PO-2757 — anche l'anticipo non e' un affondo
+
+Collaudo 7.999.711 (seme 31 highlight 2, «Anticipa sul primo controllo» riuscito, foto 37): anticipo582 (giro 2321) apriva una spaccata
+di ~1,3 gambe con la gamba dietro piegata e la coscia tirata indietro, bacino a 0,80 della quota in piedi. Ora (src/12, `_alza2530` dopo
+`_alza2431`) e' un passo di ~1,0 gambe coi piedi alla stessa quota e il busto meno proteso: visto in foto, il passo deciso davanti
+all'avversario. Rosso `__CPM_NO_G2530`. Guardiano `npm run anticipo-2530` (stesso strumento di allungo-2431): verde 0,95, rosso 0,80.
+Gate PASS 00001505, difesa-582 e gesti-difesa-2321 verdi.
