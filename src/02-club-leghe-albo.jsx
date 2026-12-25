@@ -432,10 +432,25 @@ function consolida2564(p,n,tot){try{
     voce={season:p.season||1,week:38,type:"story",k2564:liv,e:T.e,headline:`${club.n}: ${T.t.charAt(0).toLowerCase()+T.t.slice(1)}`,body:`${T.d} Prestigio ${st.ora}${st.ora>st.da?`: quando sei arrivato era ${st.da}`:""}.`,color:"#f59e0b"};}
   else if(resta&&st.tappa>0&&eff<TAPPE_2564[st.tappa-1].p-4){st.tappa=liv;delete st.sTappa;
     voce={season:p.season||1,week:38,type:"story",k2564:-1,e:"📉",headline:`${club.n} fa un passo indietro`,body:`Il prestigio scende a ${st.ora}: quello che si era costruito non è per sempre, e adesso va riconquistato.`,color:"#94a3b8"};}
-  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,
+  const casa=resta?casa2567(p,n,club):null;/* [giri 2567-2568] stadio e livello del club */
+  const voci=[voce,casa&&casa.stadio].filter(Boolean);
+  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,...(casa&&casa.memo?{casa2567:casa.memo}:{}),
     standings:(n.standings||[]).map(r=>{const id=r&&(r.id||r.n);return r&&!r.isU18&&_ALBO2564[id]!=null&&r.p!==pDi(id,r.p)?{...r,p:pDi(id,r.p)}:r;}),
-    ...(voce?{diary:capDiary([...(n.diary||[]),voce]),log:[`${voce.e} ${voce.headline}`,...(n.log||[])].slice(0,60)}:{})};
+    ...(voci.length?{diary:capDiary([...(n.diary||[]),...voci]),log:[...voci.map(v=>`${v.e} ${v.headline}`),...(n.log||[])].slice(0,60)}:{})};
 }catch(_e){if(typeof console!=="undefined")console.warn("[CPM] consolida2564",_e);return n;}}
+/* [giri 2567-2568 · PO-2794/2795] al cambio di stagione, se l'eroe resta: 1) lo stadio che cresce, coi posti veri di prima e di dopo; 2) il passaggio
+   di livello del club (livello2413: piccolo fino a 57, medio, grande da 78), quello che cambia sala stampa, spogliatoio, ufficio e presentazione.
+   Il passaggio si segna UNA volta per livello e per club in casa2567 {v:{club:[livelli]},a:{id,l,s}}: `a` è la festa da fare in questa stagione
+   (momento2588, src/03). Campo pigro, nessun bump. Nasce solo qui, mai al caricamento: un salvataggio vecchio aperto non festeggia niente. */
+function casa2567(p,n,club){try{const id=club.id||club.n,o={},c0=p.casa2567||null;
+  if(!no2567()){const t=x=>((x&&x.clubEvo&&x.clubEvo.clubId===id&&x.clubEvo.stadiumTier)||0),a=stadiumConfigFor(p.club,{stadiumTier:t(p)}),b=stadiumConfigFor(club,{stadiumTier:t(n)}),nuovo=b.template!==a.template&&b.capacity>=a.capacity;
+    if(b.capacity>=a.capacity*1.12||nuovo&&b.capacity>=a.capacity*1.04){const m=v=>Number(v).toLocaleString("it-IT");
+      o.stadio={season:p.season||1,week:38,type:"story",e:"🏟️",headline:nuovo?`${club.n} ha un nuovo stadio`:`${club.n} amplia lo stadio`,body:`Da ${m(a.capacity)} a ${m(b.capacity)} posti: anni di crescita che adesso si vedono anche da fuori.`,color:"#38bdf8"};}}
+  if(!no2568()){const l0=livello2413(p.club),l1=livello2413(club),v=(c0&&c0.v&&c0.v[id])||[];
+    if(l1>l0&&!v.includes(l1))o.memo={v:{...((c0&&c0.v)||{}),[id]:[...v,...[1,2].filter(x=>x<=l1&&!v.includes(x))]},a:{id,l:l1,s:n.season}};
+    else if(c0&&c0.a)o.memo={v:c0.v||{}};}
+  return o;}catch(_e){return null;}}
+function no2568(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2568;}catch(_e){return false;}}
 /* [giro 2566 · PO-2793] quanto è salito il club da quando ci giochi, per chi lo racconta (scheda Club, procuratore, biografia). null = niente da dire */
 function crescita2566(p){const st=p&&p.scalata2564,c=p&&p.club;
   if(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n))return null;

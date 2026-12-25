@@ -698,7 +698,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[player,setPlayer]=useState(init);
   /* [giro 2564 · PO-2791] il prestigio dei club di QUESTA carriera, prima di ogni lettura (caricamento, cambio di stagione); uscendo si torna all'albo */
   React.useMemo(()=>applicaForza2564(player&&player.forza2564),[player&&player.forza2564]);
-  useEffect(()=>()=>{applicaForza2564(null);},[]);
+  React.useMemo(()=>ricordaEvo2567(player),[player&&player.clubEvo,player&&player.club,player&&player.proStatus]);/* [giro 2567 · PO-2794] lo stadio ampliato del suo club */
+  useEffect(()=>()=>{applicaForza2564(null);ricordaEvo2567(null);},[]);
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
@@ -7861,7 +7862,7 @@ const getThisWeekMatchday=()=>{
       const _spBonusLog=_spBonus>0?`💰 Lo sponsor ${_spOld.name} premia la stagione: bonus di €${virgola1559((_spBonus/1000000).toFixed(1))}M nelle casse del club.`:null;
       const _expCost=[9000000,22000000][_stadTier]||1e12;// costo ampliamento 0→1, 1→2
       if(_stadTier<2&&(_seasTop>=3||_serieCr2565>=4)&&_fanbase>=(_stadTier===0?10:18)&&_budget>=_expCost){_budget-=_expCost;_stadTier++;}// AMPLIAMENTO: solo successo sostenuto + fanbase + budget
-      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0))?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
+      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0)&&(!_g2564||no2567()))/* [giro 2567] col numero vero dei posti, in consolida2564 */?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
       const newClubEvo=(_nextEvoClubId===_evoClubId)
         ?{fanbase:+_fanbase.toFixed(1),stadiumTier:_stadTier,budget:Math.round(_budget),seasonsTop:_seasTop,seasonsLow:_seasLow,clubId:_evoClubId,...(_g2564?{cresce2565:_serieCr2565}:{})}
         :{fanbase:0,stadiumTier:0,budget:0,seasonsTop:0,seasonsLow:0,clubId:_nextEvoClubId};// club cambiato → evoluzione fresca
@@ -8057,7 +8058,7 @@ const getThisWeekMatchday=()=>{
         return null;}catch(_e){return null;}})();
       const relegLog=playerClubRelegated?`⬇️ ${p.club?.n||"Club"} RETROCESSA in ${_playerNextLgPre}!`:playerClubPromoted?`🆙 ${p.club?.n||"Club"} PROMOSSA in ${_playerNextLgPre}!`:null; // Sprint 84
       // [5.89.0 STADI S3] EVOLUZIONE VISIBILE: la promozione amplia lo stadio (config derivato) → il diario lo racconta
-      const stadiumEvoLog=(playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
+      const stadiumEvoLog=((_no2564()||no2567())/* [giro 2567] prometteva posti che lo stadio poi non aveva: ora lo dice consolida2564, e solo se cambia */&&playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
       const gbLog=isGB?`🏆 Miglior Giovane d'Europa Stagione ${p.season||1}! Riconoscimento continentale.`:null;
       const newTeammates=portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
       const _p437=(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
@@ -11450,7 +11451,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&!pres2588&&(()=>{/* [giro 2588 · PO-2815] IL PRESIDENTE PARLA ALLA SQUADRA: il brindisi di Natale, il conforto nel momento nero, il grazie a fine stagione (src/03 momento2588).
         [giro 2590] riga compatta SOTTO la prossima partita e «Vai al prossimo momento», mai sopra: si nota e non copre la partita. Col testo grande i due tasti vanno a capo. */
         const m=momento2588(player);if(!m)return null;const T=m.tipo,F=m.F,nat=T==="natale",Il=F.chi,_tr=(dati2588(player,m)||{}).luogo==="trattoria";
-        const _t=m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
+        const _t=T==="scalata"?["🏛️",F.scal.l===2?"Ora siete fra i grandi":"Il club cambia casa",`${Il} vi aspetta nella sala nuova: ${F.cl} è cresciuto, e vuole festeggiarlo con voi.`,"🥂 Vai alla festa"]/* [giro 2568] */:m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
           :T==="conforto"?(_tr?["🤝",`${Il} vi porta a cena`,F.senza===1?"Un momento difficile: una tavolata per guardarsi in faccia.":`${F.senza} partite senza vincere: una tavolata per guardarsi in faccia.`,"🍝 Vai alla cena"]
             :["🤝",`${Il} vuole parlarvi`,F.senza===1?"Un momento difficile: scende nello spogliatoio per starvi vicino.":`${F.senza} partite senza vincere: scende nello spogliatoio per starvi vicino.`,"🚪 Vai nello spogliatoio"])
           :["🥂","Un grazie alla squadra",`Campionato finito ${F.pos<=10?"da "+F.posT:F.posT}: ${Il.toLowerCase()} vuole ringraziarvi tutti insieme.`,"🥂 Vai alla cena"];

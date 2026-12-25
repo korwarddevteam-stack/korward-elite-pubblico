@@ -1831,10 +1831,25 @@ function consolida2564(p,n,tot){try{
     voce={season:p.season||1,week:38,type:"story",k2564:liv,e:T.e,headline:`${club.n}: ${T.t.charAt(0).toLowerCase()+T.t.slice(1)}`,body:`${T.d} Prestigio ${st.ora}${st.ora>st.da?`: quando sei arrivato era ${st.da}`:""}.`,color:"#f59e0b"};}
   else if(resta&&st.tappa>0&&eff<TAPPE_2564[st.tappa-1].p-4){st.tappa=liv;delete st.sTappa;
     voce={season:p.season||1,week:38,type:"story",k2564:-1,e:"📉",headline:`${club.n} fa un passo indietro`,body:`Il prestigio scende a ${st.ora}: quello che si era costruito non è per sempre, e adesso va riconquistato.`,color:"#94a3b8"};}
-  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,
+  const casa=resta?casa2567(p,n,club):null;/* [giri 2567-2568] stadio e livello del club */
+  const voci=[voce,casa&&casa.stadio].filter(Boolean);
+  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,...(casa&&casa.memo?{casa2567:casa.memo}:{}),
     standings:(n.standings||[]).map(r=>{const id=r&&(r.id||r.n);return r&&!r.isU18&&_ALBO2564[id]!=null&&r.p!==pDi(id,r.p)?{...r,p:pDi(id,r.p)}:r;}),
-    ...(voce?{diary:capDiary([...(n.diary||[]),voce]),log:[`${voce.e} ${voce.headline}`,...(n.log||[])].slice(0,60)}:{})};
+    ...(voci.length?{diary:capDiary([...(n.diary||[]),...voci]),log:[...voci.map(v=>`${v.e} ${v.headline}`),...(n.log||[])].slice(0,60)}:{})};
 }catch(_e){if(typeof console!=="undefined")console.warn("[CPM] consolida2564",_e);return n;}}
+/* [giri 2567-2568 · PO-2794/2795] al cambio di stagione, se l'eroe resta: 1) lo stadio che cresce, coi posti veri di prima e di dopo; 2) il passaggio
+   di livello del club (livello2413: piccolo fino a 57, medio, grande da 78), quello che cambia sala stampa, spogliatoio, ufficio e presentazione.
+   Il passaggio si segna UNA volta per livello e per club in casa2567 {v:{club:[livelli]},a:{id,l,s}}: `a` è la festa da fare in questa stagione
+   (momento2588, src/03). Campo pigro, nessun bump. Nasce solo qui, mai al caricamento: un salvataggio vecchio aperto non festeggia niente. */
+function casa2567(p,n,club){try{const id=club.id||club.n,o={},c0=p.casa2567||null;
+  if(!no2567()){const t=x=>((x&&x.clubEvo&&x.clubEvo.clubId===id&&x.clubEvo.stadiumTier)||0),a=stadiumConfigFor(p.club,{stadiumTier:t(p)}),b=stadiumConfigFor(club,{stadiumTier:t(n)}),nuovo=b.template!==a.template&&b.capacity>=a.capacity;
+    if(b.capacity>=a.capacity*1.12||nuovo&&b.capacity>=a.capacity*1.04){const m=v=>Number(v).toLocaleString("it-IT");
+      o.stadio={season:p.season||1,week:38,type:"story",e:"🏟️",headline:nuovo?`${club.n} ha un nuovo stadio`:`${club.n} amplia lo stadio`,body:`Da ${m(a.capacity)} a ${m(b.capacity)} posti: anni di crescita che adesso si vedono anche da fuori.`,color:"#38bdf8"};}}
+  if(!no2568()){const l0=livello2413(p.club),l1=livello2413(club),v=(c0&&c0.v&&c0.v[id])||[];
+    if(l1>l0&&!v.includes(l1))o.memo={v:{...((c0&&c0.v)||{}),[id]:[...v,...[1,2].filter(x=>x<=l1&&!v.includes(x))]},a:{id,l:l1,s:n.season}};
+    else if(c0&&c0.a)o.memo={v:c0.v||{}};}
+  return o;}catch(_e){return null;}}
+function no2568(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2568;}catch(_e){return false;}}
 /* [giro 2566 · PO-2793] quanto è salito il club da quando ci giochi, per chi lo racconta (scheda Club, procuratore, biografia). null = niente da dire */
 function crescita2566(p){const st=p&&p.scalata2564,c=p&&p.club;
   if(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n))return null;
@@ -4328,8 +4343,14 @@ function stato2588(p){try{const S=p.season||1,W=p.week||1,st=ordinaClassifica259
   return {S,W,st,io,pos,n:st.length,posT:pos>0&&pos<=10?POSTI2588[pos]:"al "+pos+"° posto",pts:io?io.pts||0:0,v:io?io.wins||0:0,gioc:io?io.played||0:0,fatte,resta,senza,perse,fila,prima,L,zona:!!(L&&L.inZona),dist:L?L.distanza:0,
     ult:(fatte[fatte.length-1]||{}).opponentName||"",pros:(resta[0]||{}).opponentName||"",casa:!!(resta[0]||{}).isHome,ob:ob?ob.target:null,gol:p.goals||0,ass:p.assists||0,pres:p.matches||0,cog:String(p.name||"").trim().split(/\s+/).pop()||"",cl:(p.club&&(p.club.n||p.club.name))||"il club",rap:typeof rapporto1008==="function"?rapporto1008(p):0,u18,
     chi:lv===0||u18?"Il dirigente":"Il presidente",art:lv===0||u18?"dirigente":"presidente"};}catch(_e){return null;}}
+/* [giro 2568 · PO-2795] IL CLUB E' SALITO DI LIVELLO: la prima cena nella sala nuova. Una volta sola per livello (casa2567, src/02), fra la 2ª e la 16ª
+   settimana della stagione che comincia; passa dalla regia comune come scena obbligata e aspetta una settimana libera, ma dalla 12ª non aspetta piu'. Chi con la corsa
+   ha saltato quei mesi e il Natale la trova dopo le feste (23ª-30ª): alla cena di Natale la sala l'avrebbe gia' vista. */
+function scalata2568(p,F){const a=!no2568()&&p.casa2567&&p.casa2567.a,c=p.club;if(!a||!F||a.id!==(c.id||c.n)||a.s!==F.S||F.W<2||F.W>30||F.W>16&&(F.W<23||((p.pres2588&&p.pres2588.v)||[]).some(x=>x&&x.s===F.S&&x.t==="natale"))||F.u18||livello2413(c)<a.l)return null;
+  if(F.W<12&&typeof puo2593==="function"&&!puo2593(p,"presidente.scalata",{ogni:0,dist:2}).si)return null;
+  const st=p.scalata2564||{};return{tipo:"scalata",F:{...F,scal:{l:a.l,da:st.id===a.id?st.da:null,anni:typeof stagioniClub2384==="function"?stagioniClub2384(p):0}}};}
 /* quale momento e' aperto adesso (o null) */
-function momento2588(p){try{if(no2588()||!p||!p.club)return null;const F=stato2588(p);if(!F||!F.io||F.gioc<3)return null;const m=p.pres2588||{},visto=t=>(m.v||[]).some(x=>x&&x.s===F.S&&x.t===t);
+function momento2588(p){try{if(no2588()||!p||!p.club)return null;const F=stato2588(p);{const sc=scalata2568(p,F);if(sc)return sc;}if(!F||!F.io||F.gioc<3)return null;const m=p.pres2588||{},visto=t=>(m.v||[]).some(x=>x&&x.s===F.S&&x.t===t);
   if((F.W===18||F.W===19)&&!visto("natale"))return{tipo:"natale",F};
   if(F.W>=20&&F.W<=22&&!visto("natale"))return{tipo:"natale",anno:true,F};
   /* [giro 2590] chi con la corsa e' passato da prima di Natale a dopo le feste trova alla fermata dove si e' gia' fermato una cena di squadra (segno m.rec, scritto da _saltaStop163) */
@@ -4356,6 +4377,8 @@ const FATTI2588={
   c_senza:[F=>`${F.senza} partite senza vincere. Alzate la testa, per favore.`,F=>`Non vinciamo da ${F.senza} giornate. Succede a tutti, si esce solo insieme.`,F=>`Mi chiedono se cambio qualcosa. Rispondo che ho fiducia in chi è in questa stanza.`],
   c_zona:[F=>F.dist>0?`Siamo a ${_pt2588(F.dist)} dalla salvezza. Non sono una montagna.`:`Siamo lì, a un passo dalla salvezza. È tutto nelle nostre mani.`,F=>`Siamo in zona retrocessione, e non ho paura a dirlo. Ho paura solo di chi si arrende.`,F=>`Questa città si salva con voi, non con le mie parole. Ma ve le dico lo stesso.`,F=>`Mancano ${F.resta.length} giornate. Bastano e avanzano, se ci crediamo tutti.`],
   g_ob:[F=>`Volevamo arrivare nei primi ${F.ob}. Siamo ${F.posT}. Grazie.`,F=>`Siamo ${F.posT}, con ${_pt2588(F.pts)}. Avete fatto quello che avevate promesso.`,F=>`${F.v} vittorie e un traguardo centrato. Stasera offro io.`,F=>`Ad agosto vi ho chiesto i primi ${F.ob} posti. Non l'ho dovuto chiedere due volte.`,F=>`Stagione finita, obiettivo raggiunto. Ho una squadra di cui vantarmi.`,F=>`${_pt2588(F.pts)}: me li ricordo quasi tutti, uno per uno.`],
+  s_1:[F=>`Fino a ieri si cenava in mensa. Da stasera questa sala è vostra.`,F=>`Questa sala prima non c'era. L'avete costruita voi, una partita alla volta.`,F=>`${F.cl} non è più un piccolo club. Guardatevi intorno: è merito vostro.`],
+  s_2:[F=>`Una volta le grandi le guardavamo da lontano. Adesso siamo una di loro.`,F=>`Questa sala l'abbiamo aperta per voi: ${F.cl} adesso è un grande club.`,F=>`Chi ci ha visti anni fa non ci crederebbe. Io sì, perché vi ho visti lavorare.`],
   g_su:[F=>`L'anno scorso ${F.pp}° posto, quest'anno siamo ${F.posT}. Avete fatto un passo avanti.`,F=>`Dal ${F.pp}° posto a ${F.pos<=10?F.posT:"qui"}: una crescita così non si compra.`,F=>`Siamo cresciuti, lo dice la classifica: ${F.posT}. Grazie a tutti voi.`]};
 /* seconda frase: l'augurio, la carezza o il grazie */
 const SECONDA2588={
@@ -4363,12 +4386,14 @@ const SECONDA2588={
   anno:["Vi chiedo una cosa sola per il nuovo anno: divertitevi quando giocate.","Che l'anno nuovo vi porti salute, e a noi qualche gol in più.","Grazie anche a chi lavora qui dentro e non va mai sul giornale.","Il primo brindisi dell'anno lo faccio con voi. Non è un caso.","Da domani si corre. Stasera si sta insieme.","Fra qualche mese voglio rivedervi a questa tavola, più contenti ancora.","Chi ha giocato poco finora tenga duro: la stagione è lunga.","Un anno si giudica alla fine. Il nostro è appena cominciato."],
   cena:["Mangiate con calma, stasera nessuno guarda l'orologio.","Una squadra si vede in campo, ma nasce a tavola.","Grazie anche a chi lavora qui dentro e non va mai sul giornale.","Chi ha giocato poco finora tenga duro: c'è bisogno di tutti.","Da domani si corre. Stasera si sta insieme.","Tenetevi stretti: il finale di stagione si gioca così."],
   conforto:["Io domenica sono in tribuna, come sempre. E so che uscirete a testa alta.","Fate una cosa sola: correte uno per l'altro. Al resto penso io.","Il mister resta, voi restate, io resto. Da qui se ne esce insieme.","Nessuno verrà lasciato solo. Né chi segna, né chi sbaglia.","Dimenticate i giornali. Ricordatevi perché avete cominciato a giocare.","Una vittoria cambia tutto. Andiamo a prenderci la prossima.","Ho visto stagioni peggiori finire con un abbraccio. Può succedere ancora.","Non vi chiedo miracoli: vi chiedo novanta minuti di cuore.","Se avete qualcosa da dirmi, il mio ufficio è aperto. Anche stasera.","Chi porta questa maglia cade e si rialza. Adesso è il momento."],
+  scalata:["Da domani ci chiederanno di più. È il bello di crescere.","Non dimentichiamo da dove siamo partiti: è la nostra forza.","Restiamo quelli di prima, con un tetto più alto."],
   grazie:["Grazie a ognuno di voi, anche a chi ha giocato meno.","Dietro ogni punto c'è una mattina di allenamento. Io le ho viste tutte.","Andate in vacanza fieri. Da luglio si ricomincia, e si alza l'asticella.","Un grazie al mister e a chi lavora qui dall'alba. Senza di loro niente.","Le maglie si scoloriscono, stagioni così restano.","La gente vi ferma per strada e sorride. È il risultato più bello.","Non so cosa succederà nel mercato. So cosa avete fatto voi quest'anno.","Riposatevi. Poi tornate con la stessa fame."]};
 /* parole per te: solo se i fatti ci sono */
 const PERTE2588={
   buono:[F=>F.gol>=5&&`E ${F.cog}, ${F.gol} gol: continua così, che qui ti vogliamo bene.`,F=>`${F.cog}, di te mi fido. Trascinali.`,F=>F.ass>=4&&`${F.cog}, ${F.ass} assist: gli altri segnano anche grazie a te.`],
   teso:[F=>`Con qualcuno di voi ho discusso. Stasera no: stasera siamo una squadra.`,F=>`${F.cog}, ne parleremo. Ma non oggi: oggi si sta insieme.`]};
-const BRINDISI2588={cena:["Alla squadra!","A noi!","Al finale di stagione!"],conforto:["Su la testa!","A domenica!","Insieme!","A chi non molla!"],anno:["Buon anno a tutti!","All'anno nuovo!","Alla squadra!","A noi, e a quello che verrà!"],natale:["Buon Natale a tutti!","Alla squadra!","A noi, e a chi ci aspetta a casa!","Buone feste!","All'anno che viene!","Alla salute di tutti voi!"],grazie:["A voi!","Alla squadra!","Alla prossima stagione!","A tutti noi!"]};
+const BRINDISI2588={cena:["Alla squadra!","A noi!","Al finale di stagione!"],conforto:["Su la testa!","A domenica!","Insieme!","A chi non molla!"],anno:["Buon anno a tutti!","All'anno nuovo!","Alla squadra!","A noi, e a quello che verrà!"],natale:["Buon Natale a tutti!","Alla squadra!","A noi, e a chi ci aspetta a casa!","Buone feste!","All'anno che viene!","Alla salute di tutti voi!"],grazie:["A voi!","Alla squadra!","Alla prossima stagione!","A tutti noi!"],scalata:["Alla casa nuova!","A chi c'era dall'inizio!","A noi, e a dove arriveremo!"]};
+const BRINDA2568=["A chi c'era quando eravamo in pochi!","A noi: ce lo siamo preso sul campo!","A chi ci ha creduto per primo!"],GRAZIE2568=["Grazie di averci creduto prima degli altri.","Grazie. E adesso non ci fermiamo."];
 const BRINDA2588=["A chi mi passa il pallone!","A questo gruppo: non lo cambierei.","A noi, sempre uno per l'altro!","A chi corre quando io non ce la faccio più!","Alla squadra, prima di tutto!","A chi stasera sparecchia!","Ai compagni: fuori dal campo siete anche meglio.","All'anno nuovo, insieme!"];
 const GRAZIE2588=["Grazie per averci creduto.","Grazie, a nome di tutti. Ripagheremo sul campo.","Grazie di esserci sempre, anche quando si perde.","Un grazie a chi ci fa sentire a casa.","Grazie. Il prossimo brindisi speriamo di farlo con una coppa.","Grazie della fiducia: la sento, e pesa il giusto."];
 /* sceglie senza ripetere: fra i non usati col seme della stagione; se sono finiti, il piu' vecchio */
@@ -4376,25 +4401,26 @@ function pesca2588(L,pre,usati,h){const c=L.map((x,i)=>({x,id:pre+i})).filter(a=
   return liberi.length?liberi[h%liberi.length]:c.slice().sort((a,b)=>usati.lastIndexOf(a.id)-usati.lastIndexOf(b.id))[0];}
 function dati2588(p,m){try{const F={...m.F,pp:m.pp},t=m.tipo,us=(p.pres2588&&p.pres2588.u)||[],seme=k=>_mix32(hashStr((p.name||"")+"|2588|"+t+"|"+F.S+"|"+k))>>>0,id=[];
   const t2=m.anno?"anno":m.cena?"cena":t,vr=F.S-1,cena=t==="conforto"&&((p.pres2588&&p.pres2588.v)||[]).filter(x=>x&&x.t==="conforto"&&x.s<F.S).length%2===1,/* il secondo conforto della carriera, il quarto…: a cena invece che nello spogliatoio */
-    luogo=cena||(t==="natale"&&(m.cena||vr%3===1))||(t==="grazie"&&vr>0&&vr%3!==1)?"trattoria":"club",q=F.n?F.pos/F.n:0.5,cat=m.cena?(F.zona||q>0.5?"t_giu":"t_su"):m.anno?(F.zona||q>0.5?"a_giu":"a_su"):t==="natale"?(F.pos===1?"n_primo":F.zona?"n_zona":q<=0.35?"n_alto":q<=0.7?"n_meta":"n_basso"):t==="conforto"?(F.zona?"c_zona":F.fila>=3?"c_fila":"c_senza"):m.meglio?"g_su":"g_ob";
+    luogo=cena||(t==="natale"&&(m.cena||vr%3===1))||(t==="grazie"&&vr>0&&vr%3!==1)?"trattoria":"club",q=F.n?F.pos/F.n:0.5,cat=t==="scalata"?"s_"+F.scal.l:m.cena?(F.zona||q>0.5?"t_giu":"t_su"):m.anno?(F.zona||q>0.5?"a_giu":"a_su"):t==="natale"?(F.pos===1?"n_primo":F.zona?"n_zona":q<=0.35?"n_alto":q<=0.7?"n_meta":"n_basso"):t==="conforto"?(F.zona?"c_zona":F.fila>=3?"c_fila":"c_senza"):m.meglio?"g_su":"g_ob";
   const pe=(L,pre,k)=>{const r=pesca2588(L,pre,us,seme(k));if(r)id.push(r.id);return r?r.x:"";};
   const f1=pe(FATTI2588[cat].map(f=>f(F)),cat,"a");let f2="";
-  if(!F.u18&&Math.abs(F.rap)>=30&&seme("r")%100<60){const k=F.rap>0?"buono":"teso",r=pesca2588(PERTE2588[k].map(f=>f(F)||null),k+t,us,seme("p"));if(r&&!us.includes(r.id)){f2=r.x;id.push(r.id);}}
+  if(t==="scalata"&&F.scal.anni>=2&&F.scal.da!=null&&F.scal.da<58)f2=`${F.cog}, sei arrivato che eravamo piccoli. Grazie di essere rimasto.`;
+  else if(!F.u18&&Math.abs(F.rap)>=30&&seme("r")%100<60){const k=F.rap>0?"buono":"teso",r=pesca2588(PERTE2588[k].map(f=>f(F)||null),k+t,us,seme("p"));if(r&&!us.includes(r.id)){f2=r.x;id.push(r.id);}}
   if(!f2)f2=pe(SECONDA2588[t2].map(x=>F.u18&&/figli|preparatore|non ha giocato/.test(x)?null:x),"s_"+t2,"b");
-  const nat=t==="natale",chi=F.chi+" · "+F.cl;
-  return{tipo:t,vr,luogo,anno:!!m.anno,cena:!!m.cena,f2588:t==="conforto"&&!cena,chi,ids:id,frase1:f1,frase2:f2,capNome:chiavePres2620(p&&p.club),capRuolo:chi,frase:f1,parole:f2,testata:m.cena?"A cena col club":m.anno?"Brindisi d'inizio anno":nat?"Brindisi di Natale":t==="grazie"?"Il grazie del club":"Il club vi è vicino",
+  const nat=t==="natale",sca=t==="scalata",chi=F.chi+" · "+F.cl;
+  return{tipo:t,vr,luogo,anno:!!m.anno,cena:!!m.cena,f2588:t==="conforto"&&!cena,chi,ids:id,frase1:f1,frase2:f2,capNome:chiavePres2620(p&&p.club),capRuolo:chi,frase:f1,parole:f2,testata:sca?(F.scal.l===2?"Fra i grandi":"La casa nuova"):m.cena?"A cena col club":m.anno?"Brindisi d'inizio anno":nat?"Brindisi di Natale":t==="grazie"?"Il grazie del club":"Il club vi è vicino",
     brindisi:t==="conforto"&&!cena?"":pe(BRINDISI2588[t2],"b_"+t2,"c"),domanda:"Ti passano la parola. Cosa dici?",
-    scelte:nat?[{k:"compagni",t:"Brinda ai compagni",dici:pe(m.cena?BRINDA2588.map(x=>/anno/.test(x)?null:x):BRINDA2588,"m","d"),eff:"Intesa di squadra +2 · Morale +2"},{k:"presidente",t:"Ringrazia il "+F.art,dici:pe(GRAZIE2588,"g","e"),eff:F.u18?"Morale +4":"Rapporto col presidente +3 · Morale +2"}]:null};}catch(_e){return null;}}
+    scelte:sca?[{k:"compagni",t:"Brinda ai compagni",dici:pe(BRINDA2568,"sm","d"),eff:"Intesa di squadra +2 · Morale +3"},{k:"presidente",t:"Ringrazia il "+F.art,dici:pe(GRAZIE2568,"sg","e"),eff:"Rapporto col presidente +3 · Morale +3"}]:nat?[{k:"compagni",t:"Brinda ai compagni",dici:pe(m.cena?BRINDA2588.map(x=>/anno/.test(x)?null:x):BRINDA2588,"m","d"),eff:"Intesa di squadra +2 · Morale +2"},{k:"presidente",t:"Ringrazia il "+F.art,dici:pe(GRAZIE2588,"g","e"),eff:F.u18?"Morale +4":"Rapporto col presidente +3 · Morale +2"}]:null};}catch(_e){return null;}}
 try{if(typeof window!=="undefined"&&/[?&]cpmtest=1/.test(location.search))window.__CPM_2588={momento:momento2588,dati:dati2588,applica:applica2588,frasi:{FATTI2588,SECONDA2588,PERTE2588,BRINDISI2588,BRINDA2588,GRAZIE2588}};}catch(_e){}
 /* gli effetti: uno solo, alla fine della scena (o al «Salta»); senza scelta resta il morale */
 function applica2588(p,D,come,k){if(!p||!D)return p;const m=p.pres2588||{},S=p.season||1,W=p.week||1;if((m.v||[]).some(x=>x.s===S&&x.t===D.tipo))return p;
-  const q={...p,pres2588:{...m,v:[...(m.v||[]),{s:S,w:W,t:D.tipo,k:k||null}].slice(-60),u:[...(m.u||[]).filter(x=>!D.ids.includes(x)),...(come==="no"?[]:D.ids)].slice(-90)}};if(come==="no")return q;
-  if(typeof segna2593==="function"){const g=segna2593(p,"presidente."+D.tipo,D.vr|0);if(g)q.regia2593=g;}/* la regia comune delle scene (giro 2593), se c'e' */
+  const q={...p,pres2588:{...m,v:[...(m.v||[]),{s:S,w:W,t:D.tipo,k:k||null}].slice(-60),u:[...(m.u||[]).filter(x=>!D.ids.includes(x)),...(come==="no"?[]:D.ids)].slice(-90)}};if(D.tipo==="scalata")q.casa2567={v:(p.casa2567||{}).v||{}};/* [giro 2568] festa fatta (o rifiutata): non torna piu' */if(come==="no")return q;
+  if(typeof segna2593==="function"){const g=segna2593(p,"presidente."+D.tipo,D.vr|0,D.tipo==="scalata");if(g)q.regia2593=g;}/* la regia comune delle scene (giro 2593), se c'e' */
   const u18=(p.proStatus||"u18")!=="pro";let mo=D.tipo==="natale"?2:D.tipo==="conforto"?4:3;
-  if(D.tipo==="natale"&&k==="compagni")q.teamChemistry=clamp((p.teamChemistry!=null?p.teamChemistry:60)+2,0,100);
-  if(D.tipo==="natale"&&k==="presidente"){if(u18)mo+=2;else{const r=typeof tocca1008==="function"?tocca1008(p,3):null;if(r)q.pres870=r;}}
+  const sce=D.tipo==="natale"||D.tipo==="scalata";if(sce&&k==="compagni")q.teamChemistry=clamp((p.teamChemistry!=null?p.teamChemistry:60)+2,0,100);
+  if(sce&&k==="presidente"){if(u18)mo+=2;else{const r=typeof tocca1008==="function"?tocca1008(p,3):null;if(r)q.pres870=r;}}
   q.morale=clamp((p.morale!=null?p.morale:70)+mo,0,100);const sc=D.scelte&&D.scelte.find(x=>x.k===k),tav=D.luogo==="trattoria";
-  q.diary=capDiary([...(p.diary||[]),{season:S,week:W,type:"story",e:D.cena?"🍝":D.anno?"🥂":D.tipo==="natale"?"🎄":D.tipo==="conforto"?"🤝":"🥂",headline:D.cena?"A cena col club":D.anno?"Il brindisi d'inizio anno":D.tipo==="natale"?"Il brindisi di Natale":D.tipo==="conforto"?(tav?"A cena col club":"Il club nello spogliatoio"):"Il grazie di fine stagione",body:`${D.chi.split(" · ")[0]} alla squadra: «${D.frase1}»${sc?` Tu: «${sc.dici}»`:""}`,color:TH.goldText}]);
+  q.diary=capDiary([...(p.diary||[]),{season:S,week:W,type:"story",e:D.tipo==="scalata"?"🏛️":D.cena?"🍝":D.anno?"🥂":D.tipo==="natale"?"🎄":D.tipo==="conforto"?"🤝":"🥂",headline:D.tipo==="scalata"?D.testata:D.cena?"A cena col club":D.anno?"Il brindisi d'inizio anno":D.tipo==="natale"?"Il brindisi di Natale":D.tipo==="conforto"?(tav?"A cena col club":"Il club nello spogliatoio"):"Il grazie di fine stagione",body:`${D.chi.split(" · ")[0]} alla squadra: «${D.frase1}»${sc?` Tu: «${sc.dici}»`:""}`,color:TH.goldText}]);
   return q;}
 /* fine 2588 */
 /* rinnovo: moltiplicatore dell'offerta di partenza (±8%) e soglia di fiducia sotto cui il club non tratta */
@@ -15624,8 +15650,17 @@ const STADIUM_LG_TPL={
 // Resolver PURO e SEEDATO (hash del club → sempre lo stesso stadio, run-to-run e save-to-save).
 // evo={prestigeShift,promoted,relegated,trophiesRecent} → EVOLUZIONE AUTOMATICA derivata (decisione PO #4).
 // Override DATA-DRIVEN: un campo opzionale stadium:{...} sull'entry CLUBS personalizza senza toccare codice.
+/* [giro 2567 · PO-2794, seguito della richiesta di Antonio 25/12 «un club piccolo che diventa più prestigioso»] LO STADIO AMPLIATO SI VEDE OVUNQUE.
+   Misurato: gli ampliamenti del club (clubEvo.stadiumTier, +22% e +44%) li passava solo la partita e la scheda Club. La serata di presentazione, la
+   tipologia nella scheda Club e la facciata dell'arrivo chiedevano lo stadio senza: FC Salernum a 85 giocava in un'arena da 65.500 posti e si presentava
+   nel vecchio impianto da 45.500. Ora l'ampliamento del club dell'eroe lo ricorda la carriera aperta (come il prestigio, applicaForza2564) e chi non
+   dice niente lo trova gia' dentro. Rosso window.__CPM_NO_G2567. */
+let EVO2567=null;
+function no2567(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2567;}catch(_e){return false;}}
+function ricordaEvo2567(p){const e=p&&p.clubEvo,c=p&&p.club;EVO2567=(e&&c&&!c.isU18&&(p.proStatus||"u18")==="pro"&&e.stadiumTier>0&&e.clubId===(c.id||c.n)&&!no2567())?{id:e.clubId,t:e.stadiumTier}:null;return EVO2567;}
 function stadiumConfigFor(club,evo){
   evo=evo||{};
+  if(EVO2567&&evo.stadiumTier==null&&club&&!club.isU18&&!/Primavera|Provini/.test(club.lg||"")&&(club.id||club.n)===EVO2567.id)evo={...evo,stadiumTier:EVO2567.t};/* [giro 2567] */
   const isU18=!!(club&&club.isU18)||!!(club&&club.lg&&/Primavera|Provini/.test(club.lg));
   const h=Math.abs(hashStr(String((club&&(club.id||club.n))||"club")+"|stadio"));
   const p=clamp(((club&&(club.p||club.prestige))||60)+(evo.prestigeShift||0),30,99);
@@ -71485,6 +71520,11 @@ function _sbuffo1029(){if(_sbuffo1029T)return _sbuffo1029T;const c=document.crea
 function _g1029v(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029V);}catch(_e){return true;}}
 let _VELATI1029=0;
 function _veloAttivo1029(){return _VELATI1029>0;}
+/* [giro 2668 · PO-2895] UNA SCENA CHIUSA SOTTO IL VELO SE LO PORTA VIA. Il conto dei veli scendeva solo quando la tela si rivelava: chi chiudeva una scena
+   mentre era ancora nera (conferenza stampa della Nazionale, risposta data prima dei volti) lasciava il conto a 1 per tutta la sessione, e ogni scena dopo si
+   vedeva ma restava ferma al primo istante, con «Salta» come sola uscita (misurato: festa del club a tScena 0 per 260 s con 145 fotogrammi disegnati). Ora il velo
+   si toglie anche quando la tela esce dalla pagina o la scheda grafica viene liberata. Rosso window.__CPM_NO_G2668, guardiano velo-2668. */
+function _g2668(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2668);}catch(_e){return true;}}
 /* [giro 1050 PO-1253, solo banco] tetto del velo: 10 s in gioco; sotto ?cpmtest=1 la sonda lo puo' allungare (window.__CPM_TETTO1050, ms)
    per giudicare la cottura dei volti senza giudicare la velocita' della macchina (sul runner il verde arrivava al tetto con 3 volti su 8) */
 function _tetto1050(){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')?+window.__CPM_TETTO1050:0;return t>0?t:10000;}catch(_e){return 10000;}}
@@ -71570,11 +71610,12 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
   const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition='filter .25s ease-out';c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
   r.render=function(s,c){try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
       if(!V.velato&&!V.v1343){V.v1343=true;if(_g1343()&&_VP1343.t>0&&performance.now()-_VP1343.t<5000&&typeof window!=='undefined'&&window.__CPM_GLB!==false){_VP1343.t=0;V.a1343=true;}}/* [giro 1343] scena coi corpi: velo dal primo fotogramma */
-      if(!V.velato){if(V.a1343||_voltiInArrivo1029(s)){V.cam=c;V.velato=true;V.t0=performance.now();if(_VELATI1029===0)_VT1029.da=V.t0;_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);}}
+      if(!V.velato){if(V.a1343||_voltiInArrivo1029(s)){V.cam=c;V.velato=true;V.t0=performance.now();if(_VELATI1029===0)_VT1029.da=V.t0;_VELATI1029++;r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.attesa=_attesa1029(r.domElement);if(_g2668()){const iv=setInterval(()=>{if(V.velato&&!r.domElement.isConnected)mostra(false);if(!V.velato)clearInterval(iv);},250);}/* [giro 2668] */}}
       else if(V.velato){if(V.a1343&&!V.c1343&&V.k%4===0&&_corpiVisti1343(s)){V.c1343=true;V.tc1343=performance.now();}
         if(V.ok)mostra(V.ok===2);else if(performance.now()-(V.c1343?V.tc1343:V.t0)>_tetto1050())V.ok=2;else if(V.k++%4===0){if(!_voltiInArrivo1029(s)&&(!V.a1343||V.c1343))V.ok=1;else if(c===V.cam&&_TIENI1521>0){if(V.n2052&&_g2052())return;V.n2052=true;W().neri2052=(W().neri2052|0)+1;}}else if(_g1029w()&&c===V.cam)return;}}/* solo la camera della scena: i primi piani dei testimoni (pelle-240) si disegnano sempre */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
     const _f1914=_oriz1914(s,c);if(_f1914===null)return R(s,c);try{return R(s,c);}finally{c.fov=_f1914;c.updateProjectionMatrix();}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
+  const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);return D2668.apply(r,arguments);};/* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
   const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
@@ -77193,7 +77234,7 @@ function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="
     else if(lv===1)for(const z of [-0.2]){O.push([new T.CylinderGeometry(0.008,0.008,0.3,6),'#b8935a',0,HS-0.15,z]);F.push([new T.CylinderGeometry(0.1,0.24,0.2,24,1,true),scuro(c1,0.1),0,HS-0.36,z]);LU.push([new T.SphereGeometry(0.085,16,12),'#fff0cf',0,HS-0.42,z]);}
     else{O.push([new T.CylinderGeometry(0.012,0.012,0.6,6),'#d6b46e',0,HS-0.3,-0.4],[new T.TorusGeometry(0.42,0.014,6,28),'#d6b46e',0,HS-0.62,-0.4,Math.PI/2],[new T.TorusGeometry(0.24,0.012,6,22),'#d6b46e',0,HS-0.47,-0.4,Math.PI/2]);for(let i=0;i<14;i++){const e=i<9,a=i/(e?9:5)*Math.PI*2,r=e?0.42:0.24;LU.push([new T.SphereGeometry(0.03,8,6),'#fff1cc',Math.cos(a)*r,HS-(e?0.58:0.43),-0.4+Math.sin(a)*r]);}}
     /* il muro di fondo: scritta, stemma, finestra con la neve */
-    const scritta=con?['LA LANTERNA','IL FOCOLARE','IL VECCHIO FORNO'][vr%3]:D.anno?['BUON ANNO A TUTTI','BUON ANNO','AUGURI RAGAZZI'][vr%3]:nat?[['BUON NATALE A TUTTI','AUGURI A TUTTI','BUONE FESTE RAGAZZI'],['BUONE FESTE','BUON NATALE','AUGURI RAGAZZI']][lv?1:0][vr%3]:['GRAZIE RAGAZZI','GRAZIE A TUTTI','FIERI DI VOI'][vr%3];
+    const scritta=D.tipo==='scalata'?[['LA CASA NUOVA','SI CRESCE'],['FRA I GRANDI','SIAMO GRANDI']][lv===2?1:0][vr%2]/* [giro 2568] */:con?['LA LANTERNA','IL FOCOLARE','IL VECCHIO FORNO'][vr%3]:D.anno?['BUON ANNO A TUTTI','BUON ANNO','AUGURI RAGAZZI'][vr%3]:nat?[['BUON NATALE A TUTTI','AUGURI A TUTTI','BUONE FESTE RAGAZZI'],['BUONE FESTE','BUON NATALE','AUGURI RAGAZZI']][lv?1:0][vr%3]:['GRAZIE RAGAZZI','GRAZIE A TUTTI','FIERI DI VOI'][vr%3];
     {const w=lv?1.9:2.1,ban=new T.Mesh(new T.PlaneGeometry(w,w*0.17),new T.MeshStandardMaterial({roughness:0.9,transparent:!lv,map:tela(768,130,(g,W0,h)=>{const N=scritta.length;if(!lv){/* lettere di cartoncino appese a un filo */g.clearRect(0,0,W0,h);g.strokeStyle='#6b6458';g.lineWidth=2;g.beginPath();g.moveTo(0,14);g.quadraticCurveTo(W0/2,40,W0,14);g.stroke();g.textAlign='center';g.textBaseline='middle';for(let i=0;i<N;i++){if(scritta[i]===' ')continue;const x=(i+0.5)*W0/N,y=66+Math.sin((i+0.5)/N*Math.PI)*12;g.save();g.translate(x,y);g.rotate((R(i+40)-0.5)*0.16);g.fillStyle=[c1,'#c9202b','#2c6b3a'][i%3];g.fillRect(-W0/N*0.46,-44,W0/N*0.92,84);g.fillStyle='#fff8ea';g.font='900 64px '+FONT;g.fillText(scritta[i],0,2);g.restore();}}
         else{g.fillStyle=lv===2?'#1b1d23':scuro(c1,0.1);g.fillRect(0,0,W0,h);g.strokeStyle='#d6b46e';g.lineWidth=4;g.strokeRect(8,8,W0-16,h-16);g.fillStyle='#f0d9a0';g.textAlign='center';g.textBaseline='middle';g.font='800 76px '+FONT;g.fillText(scritta.split('').join(' '),W0/2,h/2+4,W0-70);}})}));ban.position.set(lv?0:-0.22*Q,HS-0.52,ZB+0.03);scene.add(ban);}
     {const q=new T.Mesh(new T.PlaneGeometry(0.56,0.56),new T.MeshStandardMaterial({roughness:0.7,map:tela(256,256,(g,w,h)=>{g.fillStyle='#f3ede1';g.fillRect(0,0,w,h);if(club)try{g.save();g.translate(24,24);g.scale(2.08,2.08);_disegna1838(g,club);g.restore();}catch(_e){g.restore();}})}));const y=HS-1.14;q.position.set(-0.02,y,ZB+0.035);scene.add(q);const oc=lv?'#b8935a':'#3a3f46';for(const s of [-1,1]){box(0.64,0.045,0.05,oc,-0.02,y+s*0.3,ZB+0.03);box(0.045,0.64,0.05,oc,-0.02+s*0.3,y,ZB+0.03);}}
@@ -87512,7 +87553,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[player,setPlayer]=useState(init);
   /* [giro 2564 · PO-2791] il prestigio dei club di QUESTA carriera, prima di ogni lettura (caricamento, cambio di stagione); uscendo si torna all'albo */
   React.useMemo(()=>applicaForza2564(player&&player.forza2564),[player&&player.forza2564]);
-  useEffect(()=>()=>{applicaForza2564(null);},[]);
+  React.useMemo(()=>ricordaEvo2567(player),[player&&player.clubEvo,player&&player.club,player&&player.proStatus]);/* [giro 2567 · PO-2794] lo stadio ampliato del suo club */
+  useEffect(()=>()=>{applicaForza2564(null);ricordaEvo2567(null);},[]);
   _TP235.c=_g235()?((player&&player.club&&player.club.c)||null):null;/* [giro 235 · PO-458] il colore del tasto principale: quello del club del giocatore (src/11, tasto235) */
   /* [giro 853 · PO-956] i seguaci si allineano allo stato a ogni cambio di partite, popolarita' o club: un solo punto, i tre
      percorsi della settimana (giocata, simulata, avanzata) passano tutti da qui. allinea853 e' idempotente. */
@@ -94675,7 +94717,7 @@ const getThisWeekMatchday=()=>{
       const _spBonusLog=_spBonus>0?`💰 Lo sponsor ${_spOld.name} premia la stagione: bonus di €${virgola1559((_spBonus/1000000).toFixed(1))}M nelle casse del club.`:null;
       const _expCost=[9000000,22000000][_stadTier]||1e12;// costo ampliamento 0→1, 1→2
       if(_stadTier<2&&(_seasTop>=3||_serieCr2565>=4)&&_fanbase>=(_stadTier===0?10:18)&&_budget>=_expCost){_budget-=_expCost;_stadTier++;}// AMPLIAMENTO: solo successo sostenuto + fanbase + budget
-      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0))?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
+      const _stadEvoLog=(_stadTier>(_prevEvo.stadiumTier||0)&&(!_g2564||no2567()))/* [giro 2567] col numero vero dei posti, in consolida2564 */?`🏟️ ${p.club?.n||"Il club"} amplia lo stadio! Anni di crescita ripagati — nuova capienza.`:null;
       const newClubEvo=(_nextEvoClubId===_evoClubId)
         ?{fanbase:+_fanbase.toFixed(1),stadiumTier:_stadTier,budget:Math.round(_budget),seasonsTop:_seasTop,seasonsLow:_seasLow,clubId:_evoClubId,...(_g2564?{cresce2565:_serieCr2565}:{})}
         :{fanbase:0,stadiumTier:0,budget:0,seasonsTop:0,seasonsLow:0,clubId:_nextEvoClubId};// club cambiato → evoluzione fresca
@@ -94871,7 +94913,7 @@ const getThisWeekMatchday=()=>{
         return null;}catch(_e){return null;}})();
       const relegLog=playerClubRelegated?`⬇️ ${p.club?.n||"Club"} RETROCESSA in ${_playerNextLgPre}!`:playerClubPromoted?`🆙 ${p.club?.n||"Club"} PROMOSSA in ${_playerNextLgPre}!`:null; // Sprint 84
       // [5.89.0 STADI S3] EVOLUZIONE VISIBILE: la promozione amplia lo stadio (config derivato) → il diario lo racconta
-      const stadiumEvoLog=(playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
+      const stadiumEvoLog=((_no2564()||no2567())/* [giro 2567] prometteva posti che lo stadio poi non aveva: ora lo dice consolida2564, e solo se cambia */&&playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
       const gbLog=isGB?`🏆 Miglior Giovane d'Europa Stagione ${p.season||1}! Riconoscimento continentale.`:null;
       const newTeammates=portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
       const _p437=(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
@@ -98264,7 +98306,7 @@ const getThisWeekMatchday=()=>{
       {tab==="dashboard"&&!pres2588&&(()=>{/* [giro 2588 · PO-2815] IL PRESIDENTE PARLA ALLA SQUADRA: il brindisi di Natale, il conforto nel momento nero, il grazie a fine stagione (src/03 momento2588).
         [giro 2590] riga compatta SOTTO la prossima partita e «Vai al prossimo momento», mai sopra: si nota e non copre la partita. Col testo grande i due tasti vanno a capo. */
         const m=momento2588(player);if(!m)return null;const T=m.tipo,F=m.F,nat=T==="natale",Il=F.chi,_tr=(dati2588(player,m)||{}).luogo==="trattoria";
-        const _t=m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
+        const _t=T==="scalata"?["🏛️",F.scal.l===2?"Ora siete fra i grandi":"Il club cambia casa",`${Il} vi aspetta nella sala nuova: ${F.cl} è cresciuto, e vuole festeggiarlo con voi.`,"🥂 Vai alla festa"]/* [giro 2568] */:m.cena?["🍝","A cena col club",`${Il} vi aspetta in trattoria: una tavolata tutti insieme prima del finale di stagione.`,"🍝 Vai alla cena"]:nat?[m.anno?"🥂":"🎄",m.anno?"Il brindisi d'inizio anno":"Il brindisi di Natale",`${Il} vi aspetta ${_tr?"in trattoria":player.club&&livello2413(player.club)?"nella sala del club":"in mensa"}: due parole e un brindisi ${m.anno?"per cominciare l'anno":"prima della sosta"}.`,"🥂 Vai al brindisi"]
           :T==="conforto"?(_tr?["🤝",`${Il} vi porta a cena`,F.senza===1?"Un momento difficile: una tavolata per guardarsi in faccia.":`${F.senza} partite senza vincere: una tavolata per guardarsi in faccia.`,"🍝 Vai alla cena"]
             :["🤝",`${Il} vuole parlarvi`,F.senza===1?"Un momento difficile: scende nello spogliatoio per starvi vicino.":`${F.senza} partite senza vincere: scende nello spogliatoio per starvi vicino.`,"🚪 Vai nello spogliatoio"])
           :["🥂","Un grazie alla squadra",`Campionato finito ${F.pos<=10?"da "+F.posT:F.posT}: ${Il.toLowerCase()} vuole ringraziarvi tutti insieme.`,"🥂 Vai alla cena"];
