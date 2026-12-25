@@ -37,7 +37,7 @@ function radice(righe) {
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0;
 for (const braccio of ['verde', 'rosso']) {
   if (SOLO && SOLO !== braccio) continue;
-  const R = await scene598(b, port, { flags: braccio === 'rosso' ? '__CPM_NO_G638' : '', scene: SCENE, esiti: ['fail'], nome: 'Scatto638', ...TS });
+  const R = await scene598(b, port, { flags: '__CPM_NO_G2728' + (braccio === 'rosso' ? ',__CPM_NO_G638' : '')/* [giro 2728] nei due bracci: ora quando il raccoglitore conduce la ripartenza di questo guardiano non scrive piu' */, scene: SCENE, esiti: ['fail'], nome: 'Scatto638', ...TS });
   const W = (R.r638 || []).filter(x => x.no === (braccio === 'rosso' ? 1 : 0)), smax = W.length ? Math.max(...W.map(x => x.s)) : null, rd = radice(R.righe);
   /* [giro 655] prima scrittura di ogni scena (la sequenza ripete scene: la chiave hlSitKey cambia a ogni giro) */
   const prime = new Map(); for (const x of W) if (!prime.has(x.k)) prime.set(x.k, x);
