@@ -3231,6 +3231,10 @@ const getThisWeekMatchday=()=>{
     }catch(_e){_saltaStop163("errore");}
   },[saltaTick163]);// eslint-disable-line
   useEffect(()=>{if(salta163&&salta163.fase==="corsa"&&(player.proStatus||"u18")!==(salta163.ps0||"u18"))setSalta163(null);},[player.proStatus]);// eslint-disable-line
+  /* [giro 2715 · PO-2942] le teste degli autografi si preparano prima: a pochi punti dal gradino sul disco, a gradino raggiunto per la scena; mai in partita */
+  const aut2715=(typeof prossimoAut2715==='function')?prossimoAut2715(player):null,chi2715=aut2715?aut2715.n+'|'+aut2715.ora:'';
+  useEffect(()=>{if(!chi2715||screen==="match"||autScena883)return;if(aut2715.ora){scaldaAutografi2715(player,aut2715);return;}
+    if(screen!=="dashboard")return;const t=setTimeout(()=>{try{scaldaAutografi2715(player,aut2715);}catch(_e){}},(+window.__CPM_MS2356)||4000);return()=>clearTimeout(t);},[chi2715,screen,player.season,player.club&&player.club.id]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;

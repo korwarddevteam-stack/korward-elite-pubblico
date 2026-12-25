@@ -16924,6 +16924,21 @@ function _sciarpa1613(av,c1,c2){try{const T=THREE;let ch=null,nk=null;av.travers
   me.matrixAutoUpdate=false;me.matrix.copy(ch.matrixWorld).invert().multiply(mv);ch.add(me);return true;}catch(_e){return false;}}
 /* [giro 2040] mezzo campo orizzontale minimo della foto degli autografi in verticale (tan); sul banco __CPM_FILA2040 per tararlo */
 const _FILA2040=0.277;
+/* [giro 2715 · PO-2942 «migliora tutti i dettagli 3D»] AUTOGRAFI: OGNI TIFOSO CON LA SUA FACCIA FIN DALL'INIZIO. Le nove teste (eroe e otto tifosi)
+   si cuocevano solo a scena montata: se il velo arrivava al suo tetto, i tifosi comparivano tutti con la testa del pacchetto e la cambiavano in
+   vista, anche nella foto ricordo. Chi firma e chi guarda si conoscono prima (seme = club, gradino, stagione, nome): quando la popolarita' arriva a
+   VICINO2715 punti dal gradino la carriera fa cuocere le teste e le lascia sul disco (stessa via della Home, giro 2356: niente in memoria);
+   a gradino raggiunto le chiede per la scena. Il velo non dura di piu'. Rosso __CPM_NO_G2715. */
+const VICINO2715=6;
+function semeAut2715(club,gradino,stagione,nome){return Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));}
+function sceltaTifosi2715(seme,nome){const presi=new Set();try{const f=aspettoFigurina225(nome||'eroe');if(f&&f.file)presi.add(f.file);}catch(_e){}
+  return i=>{const k0='tifoso1023|'+seme+'|'+i;let k=k0;for(let n=1;n<12;n++){let f=null;try{f=aspettoFigurina225(k);}catch(_e){}if(!f||!f.file)return k;if(!presi.has(f.file)){presi.add(f.file);return k;}k=k0+'|'+n;}return k;};}
+/* il gradino della prossima scena: raggiunto {n,ora:true}, a pochi punti {n,ora:false}, lontano o gia' festeggiato null */
+function prossimoAut2715(p){try{if(!_g883()||!p||typeof p.autografi883!=='number')return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_AUTOGRAFI883))return null;const v=p.autografi883,n=gradinoPop883(p.popularity);if(n>v&&n>=2)return {n,ora:true};
+  const m=gradinoPop883((+p.popularity||0)+VICINO2715);return (m>v&&m>=2)?{n:m,ora:false}:null;}catch(_e){return null;}}
+function scaldaAutografi2715(p,q){try{if(!q||typeof window==='undefined'||window.__CPM_NO_G2715||!_g2621()||!_g1023()||typeof voltiPronti225!=='function')return null;const nome=p.name||'';
+  return voltiPronti225(8000,false).then(()=>{const ch=sceltaTifosi2715(semeAut2715(p.club,q.n,p.season||1,nome),nome),L=[nome||'eroe'];for(let i=0;i<8;i++)L.push(ch(i));
+    try{window.__CPM_AUT2715={n:q.n,ora:q.ora,nomi:L};}catch(_e){}preparaTeste502(L,q.ora?undefined:{casa:true});return L;});}catch(_e){return null;}}
 function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gradino=2,onFoto}){
   const ref=React.useRef(null);const fotoCb=React.useRef(onFoto);fotoCb.current=onFoto;
   React.useEffect(()=>{
@@ -16944,7 +16959,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
          Con lo schermo piu' alto che largo il campo orizzontale non scende sotto il mezzo angolo FILA2040 (tetto 68); in orizzontale nulla cambia. Rosso __CPM_NO_G2040. */
       if(a<1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2040))cam.fov=Math.max(cam.fov,Math.min(68,2*Math.atan(((typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FILA2040)||_FILA2040)/a)*180/Math.PI));
       cam.updateProjectionMatrix();};_fov();
-    const seme=Math.abs(hashStr(String((club&&club.id)||"x")+"|a883|"+gradino+"|"+stagione+"|"+nome));
+    const seme=semeAut2715(club,gradino,stagione,nome);
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
@@ -17026,8 +17041,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
     /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
        Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
-    const presi2621=new Set();try{const f=aspettoFigurina225(nome||'eroe');if(f&&f.file)presi2621.add(f.file);}catch(_e){}
-    const chi2621=i=>{const k0='tifoso1023|'+seme+'|'+i;let k=k0;for(let n=1;n<12;n++){let f=null;try{f=aspettoFigurina225(k);}catch(_e){}if(!f||!f.file)return k;if(!presi2621.has(f.file)){presi2621.add(f.file);return k;}k=k0+'|'+n;}return k;};
+    const chi2621=sceltaTifosi2715(seme,nome);
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
