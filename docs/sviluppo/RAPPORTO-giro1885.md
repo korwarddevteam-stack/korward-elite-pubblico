@@ -606,3 +606,22 @@ Verifiche: gate PASS 00001505 · testa-angolo-2698 verde.
 **Verifiche:**
 - cross-finale-1802 verde, con lo stacco di gi17 spostato da 148 a 197.
 - Gate 14/14 PASS, fingerprint 00001505.
+
+## Giro 2702 / PO-2929: nella mischia in area il pallone non resta davanti a chi l'ha mancato
+
+**Difetto** (segnalato dal test sulla 7.999.721, foto 73). Scena gi14 «Cross basso teso», esito «mischia in area». Dopo il tocco mancato l'attaccante (16 Russell) restava accanto al pallone che rotolava piano finché non arrivava il difensore (30).
+
+**Causa.** Il raccoglitore del 7.618 si arma solo 0,5 s dopo l'inizio del deflect, poi impiega altri 0,8 s ad arrivare.
+
+**Correzione** (src/12): sulla consegna mancata del cross (`_ch2701`) il raccoglitore parte al tocco, dopo 0,08 s. Se poi il pallone lo prende il portiere (giro 2701), il raccoglitore viene spento come prima.
+
+**Misura** (film-1700, seme 42, 384×758): fotogrammi col pallone libero entro 2,5 u da chi l'ha mancato.
+- Prima: 15-18.
+- Dopo: 1-4.
+
+**Guardiano:** `npm run mischia-2702`, rosso `__CPM_NO_G2702`.
+
+**Verifiche:**
+- palla-che-balla-2701 e cross-finale-1802 verdi.
+- pallone-libero-2660 esce «non giudicato» anche senza questa modifica (preesistente).
+- Gate 14/14 PASS, fingerprint 00001505.
