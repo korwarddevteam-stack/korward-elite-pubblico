@@ -2692,7 +2692,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
         weather,week:player.week||1,season:player.season||1,
         standPos:_standPos,standN:_standN,formStreak:_formStreak,raceBoost:_raceBoost,oppPrestige:_oppPres,midweek:_midweek,badHour:_badHour,fanbaseBonus:_evoHome89?_evoHome89.fanbase:0,
         capacity:_stCfg89?_stCfg89.capacity:null});// [5.87.0 STADI S1]
-      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:_stCfg89}:_cc89;
+      return _stCfg89?{..._cc89,intensity:clamp(_cc89.intensity*(_stCfg89.atmo||1),0,1),stadiumTpl:{..._stCfg89,club2526:(hClub&&hClub.id)||null}}:_cc89;
     }catch(e){return {tier:"league",fill:0.7,awayFill:0.35,intensity:0.55,capacity:20000,attendance:14000,seed:1};}
   });
   /* [giro 368 PO-417 «stadi con un nome solo»] la scheda della giornata (stadium: pick(STADIUMS) CASUALE per Primavera e provino,
