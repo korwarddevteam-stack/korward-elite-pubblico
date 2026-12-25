@@ -2214,6 +2214,11 @@ const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731)
    stoffa: qui le stesse bandiere e le stesse sciarpe (stoffe1730) sui posti veri di quella folla, nei colori del club.
    P = posti [x,y,z,yaw]; o = {club, bandiere, sciarpe, seme, luce, periodo (via che si ripete), vicino:[a,b] (chi e' attaccato all'obiettivo sparisce)} */
 function _g1737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1737);}
+/* [giro 2757 · PO-2984 — rosso __CPM_NO_G2757] o.vivi = la scena sviluppa il colore (ACES + uscita sRGB) ma le stoffe restavano fuori dalla conversione: la tela, gia'
+   in sRGB, veniva schiarita un'altra volta e il bianco finiva grigio, il celeste quasi bianco. Qui i colori escono come sono dipinti. */
+function _g2757(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2757);}
+function _vivi2757(m,luce){const o=m.onBeforeCompile,k=m.customProgramCacheKey;m.toneMapped=false;m.onBeforeCompile=(sh,r)=>{o(sh,r);sh.fragmentShader=sh.fragmentShader.replace("#include <color_fragment>","diffuseColor.rgb=pow(clamp(diffuseColor.rgb*"+luce.toFixed(3)+",0.0,1.0),vec3(2.2));\n#include <color_fragment>");};
+  m.customProgramCacheKey=()=>k()+"-2757";m.needsUpdate=true;}
 function tifo1737(parent,P,o){
   const N=(P&&P.length||0)>>2;if(N<12)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
   const q={c1:cl.c||'#6c1f2e',c2:cl.c2||'#f5f5f5',sigla:String(cl.a||'').toUpperCase(),nome:nm.length<=12?nm:String(cl.a||'').toUpperCase()},AT=atlante1730(q,q);
@@ -2241,6 +2246,7 @@ function tifo1737(parent,P,o){
   /* [giro 2674] lungo la via la gente non si ripete uguale ogni 96 u: le copie senza un tifoso sotto si perdono, si recuperano sui posti veri */
   if(I74)for(let t=0;t<o.sciarpe*6&&LS.length<o.sciarpe*(per?1.4:1);t++){const i=(R()*N)|0,z=P[i*4+2],C=AT.celle.sciarpeCasa,m=mano({x:P[i*4],y:P[i*4+1]-0.04,z,yaw:P[i*4+3],w:1.42,h:0.25,asta:2.02,amp:0.5,vel:2.1,fase:R()*3,casa:true,cella:C[(R()*C.length)|0],tono:(0.9+R()*0.14)*(o.luce||1),raggio:0.9,prof:0.4,sotto:1.2,gruppo:'t'+Math.round(P[i*4+3]*2)+(per?'|'+Math.floor(z/64):'')});if(m)LS.push(m);}
   const S=[];if(LB.length)S.push(stoffe1730(parent,AT.tex,LB,_geoBandiera1730,'bandiere1737'));if(LS.length)S.push(stoffe1730(parent,AT.tex,LS,_geoSciarpa1730,'sciarpe1737'));
+  if(o.vivi&&_g2757())for(const s of S)_vivi2757(s.mat,o.vivi);
   for(const s of S)if(o.vicino)s.U.uVi.value.set(o.vicino[0],o.vicino[1]);let ora=null;
   return{S,pugni,liste:[LB,LS],bandiere:LB.length,sciarpe:LS.length,mesh:S.reduce((a,s)=>a+s.mesh.length,0),passo:(t,ex)=>{const d=ora==null?0:Math.max(0,Math.min(0.1,t-ora));ora=t;for(const s of S){s.U.uE.value.x=ex;s.U.uF.value.x+=d*(1+1.1*ex);}}};
 }

@@ -13470,6 +13470,22 @@ const AudioMgr=(function(){
   function ceremony(k,brano){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;_br2562=v?(brano||null):null;
     _scegli96();if(SILENT()||!_g161On()||!ready)return;
     if(v)_cerStart161();else if(musScene&&String(musScene).indexOf('cer:')===0)musicStop(true);}
+  /* [giro 2757 · PO-2984] LA PARATA HA LA VOCE DELLA GENTE: sotto la musica di fine stagione il brusio vero dello stadio, e a turno i cori della curva, applausi ed
+     esultanze (file gia' nel gioco, CC0). Bus 'crowd': valgono cursore Pubblico, muto e pausa. I file si caricano all'ingresso e si liberano all'uscita.
+     L'ordine dipende dal club, nessun Math.random. Testimone __CPM_CORTEO2757. Rosso window.__CPM_NO_G2757. */
+  const cor57={on:false,gen:0,g:null,vivi:[],t:null,log:[]},FILE57={letto:['sfx/crowd/letto-1',0.14],coro0:['sfx/tifo/coro-1',0.20],coro1:['sfx/tifo/coro-2',0.20],coro2:['sfx/tifo/coro-3',0.20],mani:['sfx/crowd/applausi-1',0.17],urlo:['sfx/crowd/esulta-1',0.17]};
+  function corteo2757(on,id){if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
+      if(g)try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.25);setTimeout(()=>{V.forEach(s=>{try{s.stop();s.disconnect();}catch(_e){}});try{g.disconnect();}catch(_e){}},1300);}catch(_e){}return;}
+    if(cor57.on||(typeof window!=='undefined'&&window.__CPM_NO_G2757)||SILENT())return;const G=++cor57.gen,B={};let prox=0,n=0;Object.assign(cor57,{on:true,log:[],vivi:[]});const seme=hashStr('corteo2757|'+id)>>>0;
+    const parti=(k,t,ciclo)=>{const b=B[k];if(!b||!cor57.g)return 0;const s=ctx.createBufferSource(),a=ctx.createGain();s.buffer=b;s.loop=!!ciclo;a.gain.value=FILE57[k][1];s.connect(a);a.connect(cor57.g);s.start(t);cor57.vivi.push(s);cor57.log.push([k,+t.toFixed(2)]);
+      s.onended=()=>{try{s.disconnect();a.disconnect();}catch(_e){}const i=cor57.vivi.indexOf(s);if(i>=0)cor57.vivi.splice(i,1);};return b.duration;};
+    const giro=()=>{if(cor57.gen!==G||!ready)return;try{
+        if(!cor57.g){cor57.g=ctx.createGain();cor57.g.gain.value=0.0001;cor57.g.connect(dest('crowd'));cor57.g.gain.setTargetAtTime(1,now(),0.7);prox=ctx.currentTime+1.5;
+          for(const k in FILE57)_tryFetchDecode([A149+FILE57[k][0]+'.ogg',A149+FILE57[k][0]+'.mp3'],0,b=>{if(cor57.gen!==G)return;B[k]=b;if(k==='letto')parti('letto',ctx.currentTime,true);});}
+        if(ctx.currentTime<prox-0.5)return;const t=Math.max(ctx.currentTime+0.05,prox),i=n%3;/* un coro due volte, poi le mani, poi un urlo; un respiro fra uno e l'altro */
+        if(i===0){const k='coro'+((seme+(n/3|0))%3),d=parti(k,t);if(!d)return;parti(k,t+d);prox=t+d*2+0.6;}else{const d=parti(i===1?'mani':'urlo',t);if(!d)return;prox=t+d*0.8+(i===2?1.2:0);}n++;}catch(_e){}};
+    giro();cor57.t=setInterval(giro,300);}
+  if(typeof window!=='undefined')window.__CPM_CORTEO2757=()=>({on:cor57.on,vivi:cor57.vivi.length,log:cor57.log.slice(),g:!!cor57.g});
   function scene(phase){
     _curPhase=phase;
     if(SILENT())return;
@@ -13751,7 +13767,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,brano2562,festa882,inno,tema,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
@@ -19243,6 +19259,11 @@ const _g1731=()=>_g1730()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1731)
    stoffa: qui le stesse bandiere e le stesse sciarpe (stoffe1730) sui posti veri di quella folla, nei colori del club.
    P = posti [x,y,z,yaw]; o = {club, bandiere, sciarpe, seme, luce, periodo (via che si ripete), vicino:[a,b] (chi e' attaccato all'obiettivo sparisce)} */
 function _g1737(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1737);}
+/* [giro 2757 · PO-2984 — rosso __CPM_NO_G2757] o.vivi = la scena sviluppa il colore (ACES + uscita sRGB) ma le stoffe restavano fuori dalla conversione: la tela, gia'
+   in sRGB, veniva schiarita un'altra volta e il bianco finiva grigio, il celeste quasi bianco. Qui i colori escono come sono dipinti. */
+function _g2757(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2757);}
+function _vivi2757(m,luce){const o=m.onBeforeCompile,k=m.customProgramCacheKey;m.toneMapped=false;m.onBeforeCompile=(sh,r)=>{o(sh,r);sh.fragmentShader=sh.fragmentShader.replace("#include <color_fragment>","diffuseColor.rgb=pow(clamp(diffuseColor.rgb*"+luce.toFixed(3)+",0.0,1.0),vec3(2.2));\n#include <color_fragment>");};
+  m.customProgramCacheKey=()=>k()+"-2757";m.needsUpdate=true;}
 function tifo1737(parent,P,o){
   const N=(P&&P.length||0)>>2;if(N<12)return null;const cl=o.club||{},nm=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(cl.n||'')}))||String(cl.n||'');
   const q={c1:cl.c||'#6c1f2e',c2:cl.c2||'#f5f5f5',sigla:String(cl.a||'').toUpperCase(),nome:nm.length<=12?nm:String(cl.a||'').toUpperCase()},AT=atlante1730(q,q);
@@ -19270,6 +19291,7 @@ function tifo1737(parent,P,o){
   /* [giro 2674] lungo la via la gente non si ripete uguale ogni 96 u: le copie senza un tifoso sotto si perdono, si recuperano sui posti veri */
   if(I74)for(let t=0;t<o.sciarpe*6&&LS.length<o.sciarpe*(per?1.4:1);t++){const i=(R()*N)|0,z=P[i*4+2],C=AT.celle.sciarpeCasa,m=mano({x:P[i*4],y:P[i*4+1]-0.04,z,yaw:P[i*4+3],w:1.42,h:0.25,asta:2.02,amp:0.5,vel:2.1,fase:R()*3,casa:true,cella:C[(R()*C.length)|0],tono:(0.9+R()*0.14)*(o.luce||1),raggio:0.9,prof:0.4,sotto:1.2,gruppo:'t'+Math.round(P[i*4+3]*2)+(per?'|'+Math.floor(z/64):'')});if(m)LS.push(m);}
   const S=[];if(LB.length)S.push(stoffe1730(parent,AT.tex,LB,_geoBandiera1730,'bandiere1737'));if(LS.length)S.push(stoffe1730(parent,AT.tex,LS,_geoSciarpa1730,'sciarpe1737'));
+  if(o.vivi&&_g2757())for(const s of S)_vivi2757(s.mat,o.vivi);
   for(const s of S)if(o.vicino)s.U.uVi.value.set(o.vicino[0],o.vicino[1]);let ora=null;
   return{S,pugni,liste:[LB,LS],bandiere:LB.length,sciarpe:LS.length,mesh:S.reduce((a,s)=>a+s.mesh.length,0),passo:(t,ex)=>{const d=ora==null?0:Math.max(0,Math.min(0.1,t-ora));ora=t;for(const s of S){s.U.uE.value.x=ex;s.U.uF.value.x+=d*(1+1.1*ex);}}};
 }
@@ -73674,8 +73696,18 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
    sono i corpi CGTrader degli highlight e della premiazione (l'eroe davanti alza la coppa) e le figurine non ci sono piu', come
    gia' nel galà. Un solo componente, cosi' il guardiano parata-198 monta esattamente cio' che vede il PO.
    Rosso __CPM_NO_PARATA198 (comportamento 7.999.122). */
+/* [giro 2757 · PO-2984 — rosso __CPM_NO_G2757, guardiano parata-pulita-2757] LA PARATA SENZA NIENTE DAVANTI ALL'OBIETTIVO. Nel filmato della festa a Roma un lampione
+   largo un sesto dello schermo attraversava il quadro dal marciapiede e un pennacchio di fumo, passando sulla camera, lo sbiancava tutto. Lampioni: sotto le 17 u
+   dalla camera si assottigliano fino a sparire a 12. Fumo: gli sbuffi si diradano sotto le 26 u e spariscono a 11. Tutto negli shader, nessun disegno in piu'. */
+function _lontani2757(T,g,m,C,globo){const p=g.attributes.position,A=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){let b=C[0],d=1e9;for(const c of C){const q=Math.abs(c[0]-p.getX(i))+Math.abs(c[1]-p.getZ(i));if(q<d){d=q;b=c;}}A[i*2]=b[0];A[i*2+1]=b[1];}
+  g.setAttribute('aL57',new T.BufferAttribute(A,2));const f=sh=>{sh.vertexShader='attribute vec2 aL57;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{vec4 c57=modelMatrix*vec4(aL57.x,0.0,aL57.y,1.0);float k57=smoothstep(12.0,17.0,distance(c57.xz,(-transpose(mat3(viewMatrix))*viewMatrix[3].xyz).xz));transformed=mix(vec3(aL57.x,'+(globo?'6.4':'transformed.y')+',aL57.y),transformed,k57);}');};
+  f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'lampioni2757'+(globo?1:0);m.needsUpdate=true;}
+function _fumo2757(m){const f=sh=>{sh.vertexShader='varying float vK57;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvK57=smoothstep(11.0,26.0,-mvPosition.z);if(vK57<0.01)gl_Position=vec4(0.0,0.0,2.0,1.0);');
+    sh.fragmentShader='varying float vK57;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vK57;');};
+  f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'fumo2757';}
 function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null}){
   const rosso=!!(typeof window!=='undefined'&&window.__CPM_NO_PARATA198);
+  React.useEffect(()=>{try{AudioMgr.corteo2757(true,(club&&club.id)||'');}catch(_e){}return()=>{try{AudioMgr.corteo2757(false);}catch(_e){}};},[]);/* [giro 2757] la voce della gente lungo la via */
   return(<>
     <ParataBus3D club={club} euroWin={euroWin} avatarId={avatarId} heroNum={heroNum} coachName={coachName} rosa={rosa} nome={nome} senzaCorpi={rosso&&!(typeof window!=='undefined'&&window.__CPM_NO949)}/>
     {rosso&&<ParataScena2D club={club} avatarId={avatarId} heroNum={heroNum}/>}
@@ -74439,7 +74471,7 @@ function _parata1755(o){const {T,scene,worldGrp,bus,homeHex,awayHex,PERIOD,R,roa
   /* [giro 2508] i quaranta lampioni della via erano ottanta disegni: due (pali e luci). Vale per ogni club e ripaga il panorama */
   if(_g2508()){const pa=[],lu=[],via3=[];let mP=null,mL=null;worldGrp.children.forEach(q=>{if(!q.isGroup||q.children.length!==2)return;const [a,b]=q.children,pa1=a.geometry&&a.geometry.parameters,pb1=b.geometry&&b.geometry.parameters;if(!pa1||!pb1||pa1.height!==6.4||pb1.radius!==0.3)return;
       const x=q.position,ga=new T.CylinderGeometry(.09,.12,6.4,7,1,true),gb=new T.SphereGeometry(.3,9,6);ga.translate(x.x,x.y+3.2,x.z);gb.translate(x.x,x.y+6.4,x.z);pa.push(ga);lu.push(gb);if(!mP){mP=a.material;mL=b.material;}else{a.material.dispose();b.material.dispose();}a.geometry.dispose();b.geometry.dispose();via3.push(q);});
-    if(via3.length>1){via3.forEach(q=>worldGrp.remove(q));worldGrp.add(new T.Mesh(_fondi1750(pa),mP),new T.Mesh(_fondi1750(lu),mL));W.lampioni=via3.length;}}
+    if(via3.length>1){via3.forEach(q=>worldGrp.remove(q));const _pa=_fondi1750(pa),_lu=_fondi1750(lu);if(_g2757()){const C=via3.map(q=>[q.position.x,q.position.z]);_lontani2757(T,_pa,mP,C,false);_lontani2757(T,_lu,mL,C,true);}const _m1=new T.Mesh(_pa,mP),_m2=new T.Mesh(_lu,mL);_m1.name=_m2.name='lampioni2508';worldGrp.add(_m1,_m2);W.lampioni=via3.length;}}
   if(CT){cilindro2508(T,scene,CT,{scena:'parata',ora:'night',dir:[CT.riva>0?.26:-.26,-1],raggio:260,y:7,largo:120,w:1536,h:320,el0:-3.5,srgb:1,luce:1.7,ordine:-9});W.disegni++;if(CT.riva)_lungomare2508(T,scene,worldGrp,PERIOD,W,CT.riva);}
   /* ── il muso del pullman ── */
   {const via2=[];bus.children.forEach(m=>{const q=m.geometry&&m.geometry.parameters;if(!q)return;if(q.width===0.9&&q.height===0.38)via2.push(m);if(m.geometry.type==='PlaneGeometry'&&Math.abs(q.width-5.9)<0.01&&q.height===2.35&&m.position.z>7)W.vetro=m;});via2.forEach(m=>{m.visible=false;});
@@ -74786,7 +74818,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const ck=m.customProgramCacheKey;m.customProgramCacheKey=()=>(ck?ck():'')+'-833';m.needsUpdate=true;}}catch(_e){}
         folla833.push(fr);pannelli705.forEach(p=>{p.visible=false;});}
       if(_g1737()&&fr&&fr.posti)try{const p=fr.posti.lati||[];/* [giro 1737 PO-1964] bandiere e sciarpe lungo il viale, col passo della via (96 u) */
-        tifo1737p=tifo1737(worldGrp,p,{club:{...(club||{}),c:homeHex,c2:awayHex},bandiere:W()<700?46:64,sciarpe:W()<700?170:240,seme:hashStr('parata1737/'+((club&&club.id)||'x')),luce:1.1,impugna:fr.impugna2538,periodo:96,vicino:[8,12],pali:flags.map(f=>[f.position.x,f.position.z,f.position.x>0?-0.5:0.5,4.7])});
+        tifo1737p=tifo1737(worldGrp,p,{club:{...(club||{}),c:homeHex,c2:awayHex},bandiere:W()<700?46:64,sciarpe:W()<700?170:240,seme:hashStr('parata1737/'+((club&&club.id)||'x')),luce:1.1,vivi:0.86,impugna:fr.impugna2538,periodo:96,vicino:[8,12],pali:flags.map(f=>[f.position.x,f.position.z,f.position.x>0?-0.5:0.5,4.7])});
         if(tifo1737p)for(const f of flags)f.visible=false;/* i cartelli rettangolari sui pali: ora e' stoffa, in un disegno solo */
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G1737={scena:'parata',bandiere:tifo1737p?tifo1737p.bandiere:0,sciarpe:tifo1737p?tifo1737p.sciarpe:0,mesh:tifo1737p?tifo1737p.mesh:0,posti:p.length/4,chiavi:Object.keys(fr.posti)};
       }catch(e){try{window.__CPM_G1737ERR=String(e&&e.stack||e);}catch(_e){}}
@@ -74842,7 +74874,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       for(let i=0;i<n;i++){sp[i*3]=sx+(Math.random()-0.5)*1.2;sp[i*3+1]=Math.random()*7;sp[i*3+2]=sz+(Math.random()-0.5)*1.2;sv.push(0.8+Math.random()*1.4);}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(sp,3));
       const m=new THREE.PointsMaterial({color:new THREE.Color(si%2===0?homeHex:awayHex).lerp(new THREE.Color(0xffffff),0.35),size:1.5,transparent:true,opacity:0.5,depthWrite:false});if(_g1029n()){m.map=_sbuffo1029();m.size=3.2;m.opacity=0.6;try{window.__CPM_FUMO1029=(window.__CPM_FUMO1029||0)+1;}catch(_e){}}/* [giro 1029] sbuffi rotondi */
-      const pts=new THREE.Points(g,m);worldGrp.add(pts);smokes.push({g,sp,sv,n,sx,sz});}
+      if(_g2757())_fumo2757(m);const pts=new THREE.Points(g,m);pts.name='fumo1029';worldGrp.add(pts);smokes.push({g,sp,sv,n,sx,sz});}
     /* IL PULLMAN SCOPERTO (fermo in scena: il mondo gli scorre incontro) */
     const bus=new THREE.Group();
     /* [giro 192 · PO-407 «colore sbiadito del pullman»] MISURATO (cerimonie-192 D, pixel della fiancata, FC Merseyside #dc2626): saturazione
@@ -74931,7 +74963,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
         g.textAlign='center';g.textBaseline='middle';if(lum){g.shadowColor=col;g.shadowBlur=h*0.12;}g.fillStyle=col;g.fillText(txt,w/2,h/2+2);const t=new THREE.CanvasTexture(cv);return t;};
       const _txt705=euroWin?'CAMPIONI D\'EUROPA':'CAMPIONI';
       const ban=tela705('★ '+_txt705+' ★','#ffffff',homeHex==='#ffffff'||_lum705(homeHex)>0.6?acc705:homeHex,1024,128,false);
-      for(const [px,pz,ry,len] of [[0,8.02,0,5.6],[3.21,0,Math.PI/2,11],[0,-8.02,Math.PI,5.6]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(len,0.62),new THREE.MeshBasicMaterial({map:ban}));p.position.set(px,5.4+PH*0.52,pz);p.rotation.y=ry;bus.add(p);}
+      for(const [px,pz,ry,len] of [[0,8.02,0,5.6],[3.21,0,Math.PI/2,11],[0,-8.02,Math.PI,5.6]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(len,0.62),new THREE.MeshBasicMaterial(_g2757()?{map:ban,toneMapped:false,color:0xf2f2f2}:{map:ban}));p.position.set(px,5.4+PH*0.52,pz);p.rotation.y=ry;bus.add(p);}
       const ind=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.55),new THREE.MeshBasicMaterial({map:tela705(_txt705,'#0b0d12','#ffb020',512,64,true)}));ind.position.set(0,4.62,8.045);bus.add(ind);
       try{if(typeof window!=='undefined')window.__CPM_BUS705={parapetto:true,indicatore:true,acc:acc705};}catch(_e){}
     }catch(_e705b){}}
@@ -76427,6 +76459,8 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   if(parata423)return(
     <div style={{position:"fixed",inset:0,zIndex:400}}>
       <ParataCompleta198 club={club} euroWin={!!euro?.champion} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa2452} nome={player?.name||null}/>
+      {/* [giro 2757] sui palazzi accesi la riga del club non si leggeva: una sfumatura scura dietro al titolo, che si perde prima della scena */}
+      {_g2757()&&<div data-velo2757="1" style={{position:"absolute",top:0,left:0,right:0,height:132,pointerEvents:"none",background:"linear-gradient(180deg,rgba(26,36,74,0.72) 0%,rgba(26,36,74,0.70) 62%,rgba(26,36,74,0) 100%)"}}/>}
       <div style={{position:"absolute",top:26,left:0,right:0,textAlign:"center",pointerEvents:"none"}}>
         <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,color:"#ffd34d",textShadow:"0 2px 10px rgba(0,0,0,0.8)"}}>🚌 LA PARATA</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,0.85)",marginTop:4}}>{euro?.champion?"CAMPIONI D'EUROPA!":"CAMPIONI!"}</div>

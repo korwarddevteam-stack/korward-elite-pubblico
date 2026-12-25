@@ -1719,6 +1719,8 @@
     "agente-cuore": "node agente-cuore.mjs",
     "cuore-2278": "node cuore-2278.mjs",
     "velo-2668": "node velo-2668.mjs",
+    "parata-pulita-2757": "node parata-pulita-2757.mjs",
+    "parata-pulita-2757:rosso": "node parata-pulita-2757.mjs --rosso",
     "nero-2756": "node nero-2756.mjs",
     "nero-2756:rosso": "node nero-2756.mjs --rosso",
     "crescita-2567": "node crescita-2567.mjs",
