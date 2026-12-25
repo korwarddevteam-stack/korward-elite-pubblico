@@ -20,7 +20,7 @@ for (const [nome, col] of [['intro', '#c8102e'], ['presentazione', '#1d4ed8'], [
     await new Promise(r => setTimeout(r, 900));
     const at = host.querySelector('[data-cpm="attesa233"],[data-cpm="attesa196"]'); if (!at) return { nome, manca: true };
     const q = at.getBoundingClientRect(), cs = getComputedStyle(at); const tagliati = [...at.querySelectorAll('div')].filter(d => d.scrollWidth > d.clientWidth + 1 && getComputedStyle(d).overflow !== 'hidden').length;
-    return { nome, testo: at.innerText.replace(/\n+/g, ' | ').slice(0, 160), w: Math.round(q.width), h: Math.round(q.height), opaca: ROSSO_ ? !/transparent/.test(cs.backgroundColor) && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' : /rgb\(5, 8, 20\)/.test(cs.backgroundImage) , fondo: cs.backgroundImage.slice(0, 60), barra: !!at.querySelector('[data-b]'), tagliati, alone: /gradient/.test(cs.backgroundImage) };
+    return { nome, testo: at.innerText.replace(/\n+/g, ' | ').slice(0, 160), w: Math.round(q.width), h: Math.round(q.height), opaca: /^rgb\(/.test(cs.backgroundColor)/* [giro 2756] il fondo non e' piu' il blu notte (5,8,20): opaco = colore di fondo senza trasparenza */, fondo: cs.backgroundImage.slice(0, 60), barra: !!at.querySelector('[data-b]'), tagliati, alone: /gradient/.test(cs.backgroundImage) };
   }, [nome, col, ROSSO]);
   await pg.screenshot({ path: path.join(OUT, `${ROSSO ? 'prima' : 'dopo'}-${nome}.png`) }); out.push(r); console.log(JSON.stringify(r));
 }
