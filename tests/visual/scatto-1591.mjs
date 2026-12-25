@@ -14,7 +14,7 @@
    al banco un fotogramma dura 0,05 s, sul telefono 0,017). Dopo il ritocco chiesto dal coordinatore la dissolvenza dura 0,28 s con
    partenza e arrivo morbidi: misurato verde 916 gradi/s (41-46 gradi ogni 0,05 s), rosso 2281 (114 in un fotogramma), corsa
    normale vicina ~450-500.
-   VERDE: almeno un cambio giudicato, picco massimo <= 2,5 e velocita' <= 1300. ROSSO (__CPM_NO_G1591): picco >= 4 e velocita' >= 1800. Senza cambi = non giudicato
+   VERDE: almeno un cambio giudicato, picco massimo <= 2,5 e velocita' <= 1300. ROSSO (__CPM_NO_G1591): picco oltre il limite del verde (prima >= 4: dal 25/12 il calcio che precede e' piu' veloce e il rapporto fa 3,0-3,6, lo scatto resta di 106-118 gradi) e velocita' >= 1800. Senza cambi = non giudicato
    = rosso. Esce 0 solo con verde verde E rosso rosso.
    USO: CPM_CHROME=/opt/pw-browsers/chromium node scatto-1591.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1)
    [giro 1694 · PO-1921] RIPARATO: il seme 123 non da' piu' il tiro seguito dal disappunto nei primi highlight e il braccio rosso finiva
@@ -34,7 +34,7 @@ async function gioca(sd, rosso) {
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd; pl.position = 'Attaccante';
   await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'dusk';
-    if (r) window.__CPM_NO_G1591 = window.__CPM_NO_G2314 = window.__CPM_NO_G2316 = window.__CPM_NO_G2271B = 1; /* il giro 2316 toglie da solo lo stesso scatto: nel rosso si spegne */
+    if (r) window.__CPM_NO_G1591 = window.__CPM_NO_G2314 = window.__CPM_NO_G2316 = window.__CPM_NO_G2271B = window.__CPM_NO_G2272 = 1; /* i giri 2316 e 2271 tolgono da soli una parte dello stesso scatto: nel rosso si spengono */
     const W = window.__CPM_G1591 = { n: 0, cambi: [] }; let prev = null, act = null, gn = null, pend = null, lastJ = 0;
     const giro = () => { requestAnimationFrame(giro); try { const AV = window.__CPM_AV1029 && window.__CPM_AV1029(); if (!AV) return;
       const a = AV.find(x => x && x.proc && x.proc._isHero); if (!a || !a.root) return; const r = a.root;
@@ -67,7 +67,7 @@ function braccio(rosso) { return (async () => { const cambi = []; let hl = 0, er
   const nome = rosso ? 'ROSSO' : 'VERDE', mx = cambi.reduce((m, c) => Math.max(m, c.picco), 0);
   console.log(`${nome}: highlight ${hl} · errori ${err} · cambi di gesto ${cambi.length} ${JSON.stringify(cambi)}`);
   const vel = cambi.reduce((m, c) => Math.max(m, c.vel || 0), 0); console.log(`${nome}: velocita' massima delle braccia nei 0,45 s dopo il cambio ${vel} gradi/s di scena`);
-  const ok = rosso ? (mx >= 4 && vel >= 1800) : (cambi.length >= 1 && mx <= 2.5 && vel <= 1300);
+  const ok = rosso ? (mx > 2.5 && vel >= 1800) : (cambi.length >= 1 && mx <= 2.5 && vel <= 1300);
   console.log(`${nome}: picco massimo ${mx} → ${ok ? 'come atteso' : (!cambi.length ? 'NON GIUDICATO: nessun cambio di gesto' : (rosso ? 'il rosso non si vede' : 'scatto fra due gesti'))}`);
   return ok; })(); }
 let ok = true;
