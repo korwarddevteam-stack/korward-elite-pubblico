@@ -212,7 +212,11 @@ const INT259={
      l'ultima fino al fischio. Prima (giro 57, prima stesura) tutte arrivavano al fischio e lo stesso gol veniva raccontato da due scelte.
      L = elenco delle scelte (con .m0 .foto .occ .occ0), fF/mF = fotogramma e minuto del fischio. Restituisce per ogni scelta {m1,dopo,occ,fino}. */
   attivoFin280(){return !(typeof window!=='undefined'&&window&&window.__CPM_NO_FIN280);},
-  fino(r){if(r.fino==null)return " fino al fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" fino all'":" fino al ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
+  fino(r){if(typeof window!=='undefined'&&window.__CPM_NO_G2235){if(r.fino==null)return " fino al fischio";const m0=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m0))?" fino all'":" fino al ")+m0+"'";}
+    /* [giro 2235 · PO-2462] test critico A6: «ci hanno puniti: gol subito fino al 74'» col gol al 54' si leggeva come un errore (il gol «fino al
+       74'»?). Il minuto e' la FINE della finestra di giudizio (la scelta dopo, o il fischio): si dice «prima del 74'», che e' vero e non suona
+       sbagliato. Rosso __CPM_NO_G2235 = «fino al». */
+    if(r.fino==null)return " prima del fischio";const m=r.fino|0;return (/^(1|8|11|8\d)$/.test(String(m))?" prima dell'":" prima del ")+m+"'";},/* [giro 94 D16] «all'81'», «all'8'», «all'11'» */
   finestre(L,fF,mF){const on=INT259.attivoFin280();return L.map((r,i)=>{const nx=on?L.slice(i+1).find(q=>q&&q.foto&&(q.m0|0)>=(r.m0|0)):null;
     const dopo=nx?nx.foto:fF,m1=nx?(nx.m0|0):mF;const ok=(o)=>o!=null&&o>=(r.m0|0)&&o!==r.occ0&&(!nx||o<m1);
     return{m1,dopo,fino:nx?m1:null,occ:ok(r.occ)?r.occ:(dopo&&ok(dopo.occ)?dopo.occ:null)};});},

@@ -1795,7 +1795,7 @@ function PresentazioneScena2D({club,beat=0,total=6,seed=7,youth=false,avatarId=0
      Rosso __CPM_NO_PRES200 (lo schieramento di figurine della 7.947). */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)){
     if(b<2||!_ann23)return(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none"}}><StrisciaScena948 club={club} tono={null}/></div>);
-    const _nm=_eroe23?(_ann23.n||""):(_ann23.n||""),_nr=_eroe23?(heroNum||""):(_ann23.num||"");
+    const _nm=String(_eroe23?(_ann23.n||""):(_ann23.n||"")).replace((typeof window!=="undefined"&&window.__CPM_NO_G2236)?/$^/:/\s*!+$/,"")/* [giro 2236 · PO-2463] test critico A7: «90 MARCO BELLINI!» col punto esclamativo dentro il nome. Il «!» e' del grido dello speaker, non della targhetta. Rosso __CPM_NO_G2236 */,_nr=_eroe23?(heroNum||""):(_ann23.num||"");
     return(
     <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none",background:"transparent"}}>
       <div data-cpm="pres200-tv" style={{position:"absolute",left:12,bottom:"calc(19% + env(safe-area-inset-bottom, 0px))",display:"flex",alignItems:"center",gap:8,
