@@ -27,3 +27,8 @@
 ## Controlli
 Verdi sul codice finale: prova-2579 e staff-2576 (verde e rosso). Verdi subito prima dell'ultima riga (niente test nelle settimane 1-4): memoria-2576, scelte-2569, regia-2593, funzioni-2467, career-critical, design-system, mappa-unica. Verdi prima dei ritocchi a titolo e tasto: test:logic, save-compat, tripath-chokepoint.
 **Non fatti:** gate completo, partita-vera, telefono vero.
+
+## Seconda passata sulle esultanze (dopo la rimisura del thread braccia)
+- V: corpo in piedi (non più accovacciato), nocche 29 cm sopra l'osso della testa, gomiti 130-155°; le mani salgono e scendono davanti al corpo, mai aperte di lato. Le ginocchia cedono poco nelle due scosse.
+- Pugni: dopo due colpi torna dritto entro 2,65 s, braccia giù, respira. Lo sguardo è verso di noi.
+- Il guardiano staff-2576 misura tutti e due (mani sopra la testa, braccia giù alla fine).

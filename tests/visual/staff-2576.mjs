@@ -42,6 +42,13 @@ for (const [gain, k, nome] of [[52000, 'su', 'guadagno forte'], [-36000, 'giu', 
   await libera(); await page.evaluate(g => { const S = window.__CPM_CAREER.get().season; window.__CPM_CAREER.patch({ season: S + 1, week: 1, investHist24: [{ s: S, prof: 'rischioso', amt: 200000, gain: g, fonte: 'ufficio' }] }); }, gain); await sleep(600); await libera();
   s = await scena(ROSSO || !k ? 6000 : 30000); if (!k) { ok(!s, nome + ': nessuna scena'); continue; }
   ok(!!s && s.tipo === 'inv' && String(s.modo).startsWith(k), nome + ': si vede il salotto ' + (s ? s.testo.slice(0, 120) : '(niente)')); if (s) { ok(s.testo.includes(Math.abs(gain).toLocaleString('it-IT')), nome + ': l\'importo e\' quello vero'); sana(s, 1, nome); await foto('3-' + k); await chiusa(nome); } }
+/* [giro 2579] le due esultanze: in cima le mani stanno sopra la testa coi piedi larghi quanto in piedi; dopo i pugni si torna dritti con le braccia giu' */
+if (!ROSSO) { for (const [vr, t, nome] of [[0, 1.35, 'esultanza a V'], [1, 4, 'dopo i pugni']]) {
+  const r = await page.evaluate(([vr, t]) => new Promise(fine => { window.__CPM_S2576_B = 1; window.__CPM_S2576_T = t; window.__CPM_S2576 = null; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:20000'; document.body.appendChild(el); const R = ReactDOM.createRoot(el);
+    R.render(React.createElement(StaffStage2576, { tipo: 'inv', liv: 2, club: CLUBS[0], avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, variante: vr, val: { vel: 74, fis: 71, forma: 68, fatica: 22, bpm: 170, riposo: 55, inv: { amt: 1e5, gain: 3e4 } } }));
+    const T0 = Date.now(), k = () => { const s = window.__CPM_S2576; if (s && s.braccia && s.braccia.length && s.fotogrammi > 12) { const b = s.braccia[0]; const o = { testa: s.testa[1], mani: b.s.map(q => q[3][1]), spalle: b.s.map(q => q[0][1]) }; R.unmount(); el.remove(); fine(o); } else if (Date.now() - T0 > 60000) { R.unmount(); el.remove(); fine(null); } else setTimeout(k, 60); }; k(); }), [vr, t]);
+  if (!r) { ok(false, nome + ': non giudicata'); continue; } const d = r.mani.map(y => Math.round((y - r.testa) * 100));
+  ok(vr ? d.every(x => x < -45) : d.every(x => x >= 25), `${nome}: nocche a ${d.join(' e ')} cm dall'osso della testa (${vr ? 'attese giu\', sotto -45' : 'attesi almeno +25, cioe\' le mani sopra i capelli'})`); } }
 ok(!pe.length, 'nessun errore in pagina ' + (pe[0] || ''));
 await b.close(); srv.close(); if (ROSSO) { console.log(guai.length ? `VERDE braccio rosso staff-2576: ${guai.length} guai trovati` : 'ROSSO braccio rosso staff-2576: non separa'); process.exit(guai.length ? 0 : 1); }
 console.log(guai.length ? `ROSSO staff-2576 (${guai.length}): ${guai[0]}` : 'VERDE staff-2576'); process.exit(guai.length ? 1 : 0);
