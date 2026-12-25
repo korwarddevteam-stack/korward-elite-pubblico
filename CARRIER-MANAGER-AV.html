@@ -19280,7 +19280,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     }catch(_e){}
   }
   // [5.88.0 S2] 2° MAXISCHERMO decorativo (top club, screens≥2) sulla Curva Nord — il TABELLONE resta a Sud (charter)
-  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
+  const _g2341=!(typeof window!=='undefined'&&window.__CPM_NO_G2341);
+  if(T&&stadCfg.tpl&&(stadCfg.tpl.screens||1)>=2&&!(_g2341&&_capB&&_capB<12000)/* [giro 2341] negli stadi piccoli niente schermi */&&(stadCfg.isDesktop||!(typeof window!=='undefined'&&window.__CPM_NO_G2295))){/* [giro 2295] anche sul telefono: due soli disegni in piu' */
     const _scr2=new THREE.Mesh(new THREE.BoxGeometry(14,7,0.8),new THREE.MeshLambertMaterial({color:0x0a0e16}));
     const _scrF=new THREE.Mesh(new THREE.PlaneGeometry(12.6,5.8),new THREE.MeshBasicMaterial({color:0x18324a}));
     if(!(typeof window!=="undefined"&&window.__CPM_NO_G2295)&&_nordStand&&_nordStand.g){
@@ -19292,7 +19293,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       const w=14,h=14*7.7/17,x=tetto?fx-0.4:-sideX-sideD*0.42,base=my+(tetto?0.5:1.4),y=base+h/2;
       _scrF.geometry.dispose();_scrF.geometry=new THREE.PlaneGeometry(w,h);_scrF.position.set(x,y,0);_scrF.rotation.y=Math.PI/2;
       /* telaio e montanti: un pezzo solo */
-      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));
+      const giu=tetto?my-1.2:my-4,lm=base+0.4-giu,Q=[new THREE.BoxGeometry(0.5,h*1.04,w*1.06).translate(-0.3,y,0)];[-1,1].forEach(q=>Q.push(new THREE.BoxGeometry(0.4,lm,0.4).translate(-0.35,giu+lm/2,q*w*0.32)));if(!tetto&&_g2341)Q.push(new THREE.BoxGeometry(0.4,base+0.3-my+0.5,w*0.86).translate(-0.35,(base+0.3+my-0.5)/2,0));
       _scr2.geometry.dispose();_scr2.geometry=_fondi1750(Q);Q.forEach(q=>q.dispose());_scr2.position.set(x,0,0);
       _scrF.userData.g2295={base,colmo:my,tetto};
     }else{_scr2.position.set(-sideX-2,sideH+7,0);_scr2.rotation.y=Math.PI/2;_scrF.position.set(-sideX-1.55,sideH+7,0);_scrF.rotation.y=Math.PI/2;}
@@ -27881,6 +27882,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        impianti piccoli, grande dove c'e' una curva che lo regge. E dove dietro non c'e' niente da cui
        sembrare sospeso — livello provincia — torna un TRALICCIO, che li' e' esattamente quello che si
        vede negli stadi veri: non il palo a vista che il PO aveva fatto togliere da una curva alta. */
+    const _picc2341=()=>{const c=+((sr.current._stad455||{}).cap)||0;return c>0&&c<12000&&!(typeof window!=='undefined'&&window.__CPM_NO_G2341);};
     {const _sc455=(sr.current&&sr.current.crowdMats)||null;/* buildStadium ritorna dentro un try: l'oggetto sopravvive qui */
      const _endH455=(_sc455&&_sc455.endH)||10, _lvS455=(_sc455&&_sc455.lvl!=null)?_sc455.lvl:1;
      const _bScale=Math.max(0.62,Math.min(1,_endH455/20));
@@ -27945,6 +27947,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
      try{if(typeof window!=="undefined"&&_pil458&&window.__CPM_JUMBO455){const J=window.__CPM_JUMBO455;J.prima458={y:J.y,h:J.h,w:J.w,x:J.x};J.y=+_bY.toFixed(2);J.h=+_bH.toFixed(2);J.w=+_bW.toFixed(2);J.x=+_bX458.toFixed(2);
        J.sostegno458={tetto:_pil458.tetto,colmo:_pil458.maxY,base:_pil458.base,montantiDa:_pil458.tetto?Math.max(0,_pil458.base-0.8):0,montantiA:+(_bY-_bH/2).toFixed(2)};}}catch(_e){}/* [giro 458] il testimone del 455/C7 dice dove sta DAVVERO il pannello (prima del 458 restava ai numeri di prima) */
      try{if(typeof window!=="undefined")window.__CPM_JUMBO458={x:+_bX458.toFixed(2),y:+_bY.toFixed(2),z:+_bZ458.toFixed(2),w:+_bW.toFixed(2),h:+_bH.toFixed(2),ry:+_rotY458.toFixed(3),lvl:_lvS455,angolo:!!_pil458,tasca:_pil458,curva:_cg458?{sideX:_cg458.sideX,sideW:_cg458.sideW,endZ:_cg458.endZ,depthEnd:_cg458.depthEnd,depthHome:_cg458.depthHome,hEnd:_cg458.hEnd}:null,tpl:(sr.current._stad455||{}).tpl||null};}catch(_e){}
+     const _n2341=scene.children.length;
      const _board=new THREE.Mesh(new THREE.PlaneGeometry(_bW,_bH),new THREE.MeshBasicMaterial({map:_sbTex,transparent:true,opacity:0.98,side:THREE.DoubleSide}));
      _board.position.set(_bX458,_bY,_bZ458);_board.rotation.y=_rotY458;scene.add(_board);
      if(!(typeof window!=='undefined'&&window.__CPM_NO_G2295)){const q=scene.getObjectByName('schermo2295');if(q){q.material.dispose();q.material=_board.material;}}/* [giro 2295] lo schermo della curva opposta mostra lo stesso tabellino: stessa tela, nessun materiale in piu' */
@@ -27957,11 +27960,15 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
        const _y0=_pil458.tetto?Math.max(0,_pil458.base-0.8):0,_lh=Math.max(0.3,_bY-_y0);/* col tetto i montanti partono dalla falda: da terra passerebbero davanti ai tifosi */
        for(const _o of [-_bW*0.34,_bW*0.34]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.45,_lh,0.45),_tm);_leg.position.set(_bX458+0.75,_y0+_lh/2,_o);scene.add(_leg);}
-       const _cr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cr.position.set(_bX458+0.75,_bY-_bH/2-0.15,0);scene.add(_cr);}
+       const _cr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cr.position.set(_bX458+0.75,_bY-_bH/2-0.15,0);scene.add(_cr);
+       if(!_pil458.tetto&&!(typeof window!=='undefined'&&window.__CPM_NO_G2341)){/* [giro 2341] senza copertura i due montanti sottili sparivano dietro i tifosi e il pannello sembrava appeso al cielo: base piena dalla cima della curva al telaio */const _a=_pil458.top-0.5,_b=_bY-_bH/2+0.3,_bs=new THREE.Mesh(new THREE.BoxGeometry(0.5,_b-_a,_bW*0.86),_frame.material);_bs.name='base2341';_bs.position.set(_bX458+0.75,(_a+_b)/2,0);scene.add(_bs);}}
      else if(_lvS455<=0&&!_pan2296){/* traliccio: due montanti e una traversa, dal terreno al telaio */
        const _tm=new THREE.MeshLambertMaterial({color:0x353b46});
        for(const _tz of [-_bW*0.36,_bW*0.36]){const _leg=new THREE.Mesh(new THREE.BoxGeometry(0.42,_bY,0.42),_tm);_leg.position.set(55.35,_bY/2,_tz);scene.add(_leg);}
-       const _cross=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cross.position.set(55.35,_bY*0.52,0);scene.add(_cross);}}
+       const _cross=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,_bW*0.72),_tm);_cross.position.set(55.35,_bY*0.52,0);scene.add(_cross);}
+     /* [giro 2341 · PO-2568, Antonio 25/12 «Il tabellone led negli stadi piccoli vola, valuta di toglierlo solo nei piccoli» — rosso __CPM_NO_G2341] sotto i 12.000 posti
+        niente tabellone luminoso (ne' insegna col nome, piu' sotto): la tribuna e' alta 6-7 u e qualunque pannello leggibile le sta sopra, contro il cielo. */
+     if(_picc2341()){sr.current._jb458=null;try{for(const J of [window.__CPM_JUMBO455,window.__CPM_JUMBO458])if(J)J.spento2341=true;}catch(_e){}scene.children.slice(_n2341).forEach(o=>{scene.remove(o);o.geometry.dispose();if(o!==_board)o.material.dispose();});}}
     // 3DV-7: banner competizione LED — testo scorrevole sulla striscia esterna (canvas 1024×24)
     const _compLbl=(props.competitionLabel||homeClub?.lg||"CAMPIONATO").toUpperCase();
     const _mkCompBanner=(z)=>{
@@ -28485,7 +28492,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        nome dello stadio, es. Stadio Meneghino dei Rossoneri». Il nome VERO arriva dalla prop
        stadiumVenue (getStadiumName); il pannello usa la modalita' LED di _mkStriscione (14x1.6,
        testo ambra a scorrimento) su ENTRAMBE le facciate laterali, centrato, sopra i board. */
-    if(stadiumVenue){try{const _vn658=String(stadiumVenue).toUpperCase();
+    if(stadiumVenue&&!_picc2341()){try{const _vn658=String(stadiumVenue).toUpperCase();
       /* [7.668.0 collaudo PO «deve essere piu' in alto, alla fine della copertura delle tribune»]
          LA QUOTA NON SI SCEGLIE PIU' A OCCHIO. Lo stadio esporta gia' la geometria vera della
          pensilina (curve.roofEnd.top, 7.437/7.565): il pannello si appende LI', appena sotto il filo
@@ -28518,6 +28525,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           for(let i=0;i<6;i++){const x=(i-2.5)*W2/6;
             if(q.tetto){/* puntello obliquo dalla cima della cassa alla falda, dietro */const d=Math.min(2.6,q.prof*0.5)/k,y0=H*0.5,y1=(q.y-0.5+q.pend*d*k-y)/k,l=Math.hypot(d,y0-y1),m=new THREE.Matrix4().makeRotationX(Math.atan2(d,y0-y1));m.setPosition(x,(y0+y1)/2,-0.4-d/2);L.push({geo:new THREE.BoxGeometry(0.16,l,0.16),m4:m});}
             else L.push({geo:new THREE.BoxGeometry(0.24,5,0.24),m4:_m4_1086(x,-H*0.675-2,-0.4,0)});}
+          if(!(typeof window!=='undefined'&&window.__CPM_NO_G2341)){const h=(q.tetto?0.1:alza+0.5)/k+H*0.225;L.push({geo:new THREE.BoxGeometry(W2*0.96,h,0.3),m4:_m4_1086(0,-H*0.45-h/2,-0.4,0)});mC.color.setHex(0x0c1018);}/* [giro 2341] base piena da dietro la scritta fin sotto l'ultima fila (col tetto: fino alla falda): fra scritta e cassa si vedeva il cielo */
           const c=new THREE.Mesh(_unisci1086(L),mC);c.name='insegna2262';L.forEach(p=>p.geo.dispose());G.add(c);G.name='nome2262';G.userData.lato2262=lato;
           G.position.set(0,y,sg*(q.z-(q.tetto?0.05:-0.3)));G.rotation.y=sg<0?0:Math.PI;G.scale.set(k,k,k);R.add(G);});
       }else{

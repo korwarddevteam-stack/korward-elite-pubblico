@@ -8,6 +8,7 @@
      - giudicata: ingresso arrivato e almeno 5 campioni con la coreografia di casa in quadro (>= 400 px); nessun errore di pagina;
      - COPERTURA: in ogni campione il pannello copre al massimo il 5% della coreografia;
      - OSTACOLI: in ogni campione col pannello in quadro (>= 200 px) al massimo il 2% dei suoi pixel e' coperto da gradinate/tifosi;
+     - PICCOLI (giro 2341): sotto i 12.000 posti il pannello non c'e' (zero pixel);
      - TAGLIA: il pannello occupa al massimo il 3,5% dello schermo (misurato 1,60-2,52%; il pannello di prima del 458 arrivava a 4,31%
        nell'arena) e la larghezza in scena cresce col livello dell'impianto (provincia/borgo/comunale 12 ... arene 15, mai oltre 15).
    ROSSO __CPM_NO_G458 (il maxischermo torna incastonato al centro della curva, comportamento di prima del 458) su provincia e arena:
@@ -26,14 +27,14 @@ async function caso(tpl, cap, rosso) {
   const C = [...o.ingresso, ...o.inno].filter(m => m && !m.errore), conCoreo = C.filter(m => m.pxCoreo >= 400), conBoard = C.filter(m => m.pxBoard >= 200 && !m.dietro);
   const J = o.jumbo || {};
   return { tpl, cap, walk: !!o.walk, errori: o.errori || [], errore: o.errore || null, n: conCoreo.length, copre: mx(conCoreo, 'copre'), coperti: mx(conBoard, 'coperti'),
-    schermo: mx(C, 'pxBoard') / SCHERMO, w: J.w, lvl: J.lvl };
+    schermo: mx(C, 'pxBoard') / SCHERMO, w: J.w, lvl: J.lvl, spento: !!J.spento2341 };
 }
 const righe = []; let ok = true;
 const larg = { 0: 12, 1: 13, 2: 14, 3: 15 };
 for (const t of TIPI) {
   const [tpl, cap] = t.split(':'); const r = await caso(tpl, +cap, false);
   const giud = r.walk && !r.errore && r.errori.length === 0 && r.n >= 5;
-  const v = giud && r.copre <= 0.05 && r.coperti <= 0.02 && r.schermo <= 0.035 && r.w != null && r.w <= 15 && (larg[r.lvl] == null || Math.abs(r.w - larg[r.lvl]) < 0.01);
+  const v = giud && r.spento === (+cap < 12000)/* [giro 2341] negli stadi piccoli nessun tabellone */ && (!r.spento || r.schermo === 0) && r.copre <= 0.05 && r.coperti <= 0.02 && r.schermo <= 0.035 && r.w != null && r.w <= 15 && (larg[r.lvl] == null || Math.abs(r.w - larg[r.lvl]) < 0.01);
   if (!v) ok = false;
   righe.push(`${v ? 'OK   ' : 'ROSSO'} verde ${tpl}:${cap} · ${giud ? '' : 'NON GIUDICATO · '}campioni con coreografia ${r.n} · copertura max ${(r.copre * 100).toFixed(2)}% · ostacoli max ${(r.coperti * 100).toFixed(2)}% · pannello ${(r.schermo * 100).toFixed(2)}% dello schermo · larghezza ${r.w} (livello ${r.lvl})${r.errore ? ' · errore ' + r.errore : ''}${r.errori.length ? ' · pagina: ' + r.errori.join(' | ') : ''}`);
 }
