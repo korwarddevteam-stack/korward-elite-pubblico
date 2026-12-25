@@ -66505,15 +66505,27 @@ function _cotto496(M,pelleHex,poi){if(!_v496()||_x496('F')){let c=null;try{c=_cu
   /* budget della fetta ADATTIVO: il 30 % del tempo passato dalla fetta precedente (disegno e il resto del gioco), fra 8 e 40 ms. Telefono a
      60 fps: ~8 ms per fotogramma. Fotogrammi lenti (banco, disegno software ~150 ms): fino a 40 ms, altrimenti le 22 teste arrivavano dopo
      minuti (misurato: 12 su 66 corpi dopo 120 s con 8 ms fissi; visi-491 B ne vuole 16 entro 90 s) */
-  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}const bud=Math.max(_fetta534(),_veloAttivo1029()?(_g1029w()?120:60):0,(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
+  const passo=()=>{const t0=(typeof performance!=='undefined'?performance.now():Date.now());if(C.fine)C.gap=(C.gap||0)+(t0-C.fine);const m=_VM496;_VM496={};let fz='';try{fz=String(window.__CPM_FASE496||'');}catch(_e){}if(_ferma2170(fz,t0)){setTimeout(()=>_dopo496(passo),100);_VM496=m;return;}const bud=Math.max(_fetta534(),_veloAttivo1029()?(_g1029w()?120:60):0,(C.fine&&fz.indexOf('hl_')!==0&&!_lento508())?Math.min(40,Math.max(8,0.3*(t0-C.fine))):8);/* negli highlight (gesti, esiti a tempo) solo la fetta minima: misurato con corpi-073, fotogrammi d'esito 161-178 senza teste, 128-135 (e una scena a 0) col budget adattivo */
     try{while(C.q.length){const J=C.q[0];if(!J.g)J.g=_cuoci470g(J.M,J.pelleHex);let r;const tq=_ora502();try{r=J.g.next();}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}r={done:true,value:null};}
         {const d=_ora502()-tq,et=(r&&typeof r.value==='string')?r.value:('dopo '+(J.et||'inizio'));if(r&&typeof r.value==='string')J.et=r.value;const T=_CODA496.tratti||(_CODA496.tratti={});if(!(T[et]>=d))T[et]=+d.toFixed(1);}/* [giro 502] durata massima per tratto (fra due cessioni) */
-        if(r.done){C.q.shift();if(_v502()){const v=r.value,f=J.poi;_dopo496(()=>{try{f(v);}catch(_e){}});}else{_VM496=m;try{J.poi(r.value);}catch(_e){}_VM496={};}}/* [giro 502] la consegna (texture, _veste470, salvataggio) in un compito suo: dentro la fetta arrivava a 200 ms col telefono simulato */
+        if(r.done){C.q.shift();_fatta2170(fz);if(_v502()){const v=r.value,f=J.poi;_dopo496(()=>{try{f(v);}catch(_e){}});}else{_VM496=m;try{J.poi(r.value);}catch(_e){}_VM496={};}}/* [giro 502] la consegna (texture, _veste470, salvataggio) in un compito suo: dentro la fetta arrivava a 200 ms col telefono simulato */
         if((typeof performance!=="undefined"?performance.now():Date.now())-t0>bud)break;}}finally{_VM496=m;}
     const d=(typeof performance!=='undefined'?performance.now():Date.now())-t0;C.fette++;C.ms+=d;if(d>C.msMax)C.msMax=d;
     try{if(typeof window!=='undefined')window.__CPM_COTTURA496={fette:C.fette,ms:Math.round(C.ms),msMax:+C.msMax.toFixed(1),inCoda:C.q.length,tratti:C.tratti||null,gap:Math.round(C.gap||0)};}catch(_e){}
     C.fine=(typeof performance!=='undefined'?performance.now():Date.now());if(C.q.length)_dopo496(passo);else{C.vivo=false;C.fine=0;}};
   _dopo496(passo);}
+/* [giro 2170 · PO-2397] I VOLTI NON SI CUOCIONO MENTRE L'AZIONE SI MUOVE. Misurato nella partita vera (corpi accesi, processore x2,
+   involucro su MessageChannel e requestAnimationFrame): negli highlight la fetta minima del giro 508 passava prima di OGNI fotogramma (57
+   su 57), 9 ms di cottura in mediana fra due fotogrammi, 22 al 95° percentile, fino a 39; a quel ritmo (40 ms al secondo) una testa vuole
+   ~50 s, quindi durante l'azione non se ne finisce quasi nessuna. Ora in hl_intro, hl_move e hl_result la coda aspetta (si riprova ogni
+   100 ms): riprende nella scelta (hl_choose, scena ferma), nel gioco 2D, nei menu e fra un highlight e l'altro. Tetto: 8 s per fase, poi
+   torna la fetta minima (una scena forzata dal banco o un esito lungo non fermano la cottura per sempre). La trama non cambia, cambia solo
+   quando si cuoce. Testimone window.__CPM_C2170 {attese, ms, fatte per fase}. Rosso __CPM_NO_G2170 (la fetta minima anche in movimento). */
+const _W2170={f:'',t:0,attese:0,ms:0,fatte:{}};
+function _ferma2170(fz,a){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2170)return false;const W=_W2170;if(fz!==W.f){W.f=fz;W.t=a;}
+  if(fz!=='hl_intro'&&fz!=='hl_move'&&fz!=='hl_result')return false;if(a-W.t>=8000)return false;W.attese++;W.ms=Math.round(a-W.t);
+  try{window.__CPM_C2170={attese:W.attese,ms:W.ms,fatte:W.fatte};}catch(_e){}return true;}catch(_e){return false;}}
+function _fatta2170(fz){try{const W=_W2170;W.fatte[fz||'-']=(W.fatte[fz||'-']|0)+1;window.__CPM_C2170={attese:W.attese,ms:W.ms,fatte:W.fatte};}catch(_e){}}
 /* prossimo compito senza la pinza di 4 ms di setTimeout annidati (MessageChannel); il disegno resta fra un compito e l'altro */
 let _MC496=null;const _MCQ496=[];
 function _dopo496(f){try{if(!_MC496&&typeof MessageChannel!=='undefined'){_MC496=new MessageChannel();_MC496.port1.onmessage=_msg534;}if(_MC496){_MCQ496.push(f);_MC496.port2.postMessage(0);return;}}catch(_e){}setTimeout(f,0);}
