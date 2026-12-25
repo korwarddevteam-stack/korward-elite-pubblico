@@ -2491,21 +2491,39 @@ function _hyperQ23(){try{const q=(typeof location!=='undefined'&&new URLSearchPa
    browser spento) resta la pesca col seme della partita. */
 const COREO244=[{id:"croce"},{id:"pali"},{id:"scacchi"},{id:"diagonali"},{id:"raggi"},{id:"sigla"},{id:"stemma"},{id:"scritta"},
   {id:"gira",anim:1},{id:"scorre",anim:1},{id:"bandieroni",anim:1},{id:"srotola",anim:1}];
-function coreo244Scegli(chiave,chi){
-  const ids=COREO244.map(c=>c.id),h=(t)=>(Math.abs(hashStr(String(t)))>>>0);
-  try{if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORZA244&&ids.includes(window.__CPM_FORZA244))return{id:window.__CPM_FORZA244,osp:window.__CPM_FORZA244==="croce"?"pali":"croce",mem:false,forzata:true};}catch(_e){}
+/* [giro 2703 · PO-2930 «Migliora coreografie» — rosso __CPM_NO_G2703] OGNI PARTITA HA LA SUA COREOGRAFIA. Il catalogo si pescava alla cieca: una finale poteva
+   avere gli scacchi e una partita qualunque lo stemma. Nove disegni nuovi e una rosa per occasione: coppa nelle finali, corona e palazzi della citta' nei derby,
+   cuore all'ultima giornata, maglie e anno di fondazione nelle notti europee. Dentro la rosa resta la regola di prima: mai una delle ultime quattro.
+   figura = il disegno al centro di «svela» e del telone in quell'occasione. Solo forme e testi inventati, nessun simbolo di gruppi veri. */
+const _g2703=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2703);
+const COREO2703=[{id:"coppa"},{id:"cuore"},{id:"corona"},{id:"palazzi"},{id:"maglie"},{id:"anno"},{id:"svela",anim:1},{id:"sciarpata",anim:1}];
+if(_g2703())COREO244.push(...COREO2703);
+const ROSE2703={
+  finale:   {figura:"coppa", ids:["coppa","svela","srotola","stemma","maglie","bandieroni","sciarpata"]},
+  derby:    {figura:"corona",ids:["corona","palazzi","svela","srotola","scritta","sciarpata","gira","anno"]},
+  ultima:   {figura:"cuore", ids:["cuore","svela","sciarpata","srotola","anno","maglie","bandieroni"]},
+  europea:  {figura:"stemma",ids:["stemma","maglie","sciarpata","svela","raggi","anno","gira","srotola"]},
+  nazionale:{figura:"cuore", ids:["bandieroni","pali","sciarpata","cuore","svela","maglie","scorre"]},
+  big:      {figura:"cuore", ids:["sigla","stemma","scritta","cuore","palazzi","maglie","anno","svela","sciarpata","gira","srotola","bandieroni"]},
+  normale:  {figura:"cuore", ids:["pali","scacchi","diagonali","croce","sigla","sciarpata","raggi","scorre","anno"]}};
+/* l'ultima giornata: gara di campionato e nessun'altra da giocare dopo questa settimana */
+function ultima2703(p,context){try{if(context!=="career"||!Array.isArray(p.calendar))return false;const w=p.week|0,L=p.calendar.filter(m=>m&&(!m.type||m.type==="league"));
+  return L.length>5&&L.some(m=>(m.week|0)===w)&&!L.some(m=>(m.week|0)>w&&!m.played);}catch(_e){return false;}}
+function coreo244Scegli(chiave,chi,tipo){
+  const rosa=_g2703()&&tipo&&ROSE2703[tipo],ids=(rosa?rosa.ids:COREO244.map(c=>c.id)),h=(t)=>(Math.abs(hashStr(String(t)))>>>0);
+  try{if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORZA244&&COREO244.some(c=>c.id===window.__CPM_FORZA244))return{id:window.__CPM_FORZA244,osp:window.__CPM_FORZA244==="croce"?"pali":"croce",mem:false,forzata:true};}catch(_e){}
   let M=null,mem=false;try{M=JSON.parse(localStorage.getItem("cpm-coreo244")||"null");mem=true;}catch(_e){M=null;}
   if(!M||typeof M!=="object"||Array.isArray(M))M={};
   const k=String(chi||"?").slice(0,40),V=M[k];
-  if(V&&V.k===chiave&&ids.includes(V.id))return{id:V.id,osp:ids.includes(V.o)?V.o:"croce",mem,riaperta:true};
-  const rec=(V&&Array.isArray(V.r))?V.r.filter(x=>ids.includes(x)).slice(-4):[];
+  if(V&&V.k===chiave&&ids.includes(V.id))return{id:V.id,osp:COREO244.some(c=>c.id===V.o)?V.o:"croce",mem,riaperta:true};
+  const rec=(V&&Array.isArray(V.r))?V.r.filter(x=>COREO244.some(c=>c.id===x)).slice(-4):[];
   const cand=ids.filter(x=>!rec.includes(x));const id=cand[h(chiave+"|c244")%cand.length];
-  const fer=COREO244.filter(c=>!c.anim&&c.id!==id).map(c=>c.id);const osp=fer[h(chiave+"|o244")%fer.length];/* curva ospite (finali): una ferma, diversa da quella di casa */
+  let fer=COREO244.filter(c=>!c.anim&&c.id!==id&&(!rosa||rosa.ids.includes(c.id))).map(c=>c.id);if(!fer.length)fer=[id==="croce"?"pali":"croce"];const osp=fer[h(chiave+"|o244")%fer.length];/* curva ospite (finali): una ferma, diversa da quella di casa */
   try{let n=0;for(const q in M)n=Math.max(n,(M[q]&&M[q].n)|0);M[k]={k:chiave,id,o:osp,r:rec.concat([id]).slice(-4),n:n+1};
     const ks=Object.keys(M);if(ks.length>6){ks.sort((a,b)=>((M[a].n|0)-(M[b].n|0)));delete M[ks[0]];}
     localStorage.setItem("cpm-coreo244",JSON.stringify(M));}catch(_e){mem=false;}
   return{id,osp,mem};}
-try{if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_CATALOGO244=COREO244;window.__CPM_SCEGLI244=coreo244Scegli;}}catch(_e244){}
+try{if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_CATALOGO244=COREO244;window.__CPM_SCEGLI244=coreo244Scegli;window.__CPM_ULTIMA2703=ultima2703;}}catch(_e244){}
 /* [giro 1741 · PO-1968 «migliora tutti i dettagli 3D»] LA STOFFA HA PIEGHE E CUCITURE. Da vicino maglia, tuta e pantaloncini erano superfici
    lisce, come verniciate. Il modello non porta mappe di rilievo: qui una sola tela 512x256 (condivisa da TUTTI i corpi, cotta una volta) tiene le
    pieghe viste da davanti e da dietro sul corpo in posa di riposo: R,G = pendenza lungo x e y, B = ombra della piega. Lo shader la legge dalla
@@ -4159,7 +4177,7 @@ function ThreeMatchView(props){
        allo stadio: una sola fonte, cosi' il muretto non puo' dire una competizione diversa dal resto. */
     const _cmpLbl301=String(props.competitionLabel||club?.lg||"CAMPIONATO").toUpperCase();
     const _cmpCol301=props.competitionColor||(/coppa|cup|champions|europa|conference|continental/i.test(_cmpLbl301)?"#f5c542":/mondiale|europeo|nazional/i.test(_cmpLbl301)?"#34d399":"#d27f8c");
-    try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=buildStadium(_root732,sHome,sAway,{padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */tod1673:tod,notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
+    try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=buildStadium(_root732,sHome,sAway,{casa2_2704:(homeClub&&homeClub.c2)||null,osp2_2704:stadiumAwayCol2||null,/* [giro 2704] i secondi colori veri dei due club */padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */tod1673:tod,notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
       // [5.88.0 S2] hook di COLLAUDO template (test-only, spento nella build store): window.__CPM_STADIUM_TPL_FORCE
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&window.__CPM_STADIUM_TPL_FORCE&&STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE]){
         const _ft=STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE];
@@ -7513,8 +7531,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 244 PO-509 — rosso __CPM_NO_G244] una coreografia del catalogo COREO244 al posto del disegno unico. TAGLIA: 3 = finali, derby e
          gare di livello massimo (tier 3) · 2 = coppe europee, Nazionale, tier 2 (la misura di ieri) · 1 = le altre gare di cartello. */
       const _no244=(typeof window!=='undefined'&&window.__CPM_NO_G244);
-      const _mk244=(home,id,tg,c1,c2,sig,nome)=>{
-        const TG=[[0.20,0.80,19],[0.14,0.86,25],[0.08,0.92,28]][tg-1],T0=TG[0],T1=TG[1],ZW=TG[2],fl=!home;
+      const _mk244=(home,id,tg,c1,c2,sig,nome,anno03,figura)=>{
+        const TG=[[0.20,0.80,19],[0.14,0.86,25],[0.08,0.92,28]][id==='sciarpata'?2:tg-1],T0=TG[0],T1=TG[1],ZW=TG[2],fl=!home;
         const _tela=(W,H)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;return cv;};
         const _fin=(cv,cella)=>{const x=cv.getContext('2d'),W=cv.width,H=cv.height,cs=cella||8;/* grana e griglia dei cartoncini, come nel giro 206 */
           for(let i=0;i<(W*H/126)|0;i++){x.fillStyle=(_r()<0.5?'rgba(255,255,255,':'rgba(0,0,0,')+(0.04+_r()*0.10).toFixed(2)+')';x.fillRect(((_r()*(W/cs))|0)*cs,((_r()*(H/cs))|0)*cs,cs,cs);}
@@ -7537,6 +7555,28 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,0,20,128);x.fillRect(ox+236,0,20,128);sc(0);x.fillStyle=a;sc(13);_txt(x,sig,ox+128,58,124,72,b);},/* [giro 2402] scudo col bordo e la sigla: prima una croce spezzata dalle scale */
           scritta:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,32,256,64);_txt(x,nome||sig,ox+128,66,236,58,a);},
           rombo:(x,ox,a,b)=>{x.fillStyle=b;x.fillRect(ox,0,256,128);x.fillStyle=a;x.beginPath();x.moveTo(ox+128,4);x.lineTo(ox+236,64);x.lineTo(ox+128,124);x.lineTo(ox+20,64);x.closePath();x.fill();_txt(x,sig,ox+128,66,120,56,b);}};
+        /* [giro 2703] le figure. La curva e' larga e bassa: `sx` toglie lo stiramento della tela. fig(chi,cx,h,colore,fondo) disegna centrato in altezza */
+        const due03=_cg185&&_cg185.tiers>1,sx03=(H=>0.76/Math.max(1,Math.min(4,ZW/H)))(Math.max(3,_cyAt(due03?0.548:T1,home)-_cyAt(due03?0.03:T0,home)+0.8)),ORO="#f2c230";
+        const fig=(x,chi,cx,cy,h,col,fondo,sx)=>{x.save();x.translate(cx,cy);x.scale(h*(sx||sx03),h);const E=(X,Y,a,b)=>{x.beginPath();x.ellipse(X,Y,a,b,0,0,6.2832);x.fill();},R=(X,Y,w,q)=>x.fillRect(X-w/2,Y-q/2,w,q);x.fillStyle=col;
+          if(chi==="cuore"){x.beginPath();x.moveTo(0,0.48);x.bezierCurveTo(-0.25,0.24,-0.56,0.06,-0.54,-0.20);x.bezierCurveTo(-0.52,-0.50,-0.14,-0.56,0,-0.26);x.bezierCurveTo(0.14,-0.56,0.52,-0.50,0.54,-0.20);x.bezierCurveTo(0.56,0.06,0.25,0.24,0,0.48);x.fill();}
+          else if(chi==="corona"){x.beginPath();x.moveTo(-0.46,0.26);x.lineTo(-0.58,-0.26);x.lineTo(-0.28,0.0);x.lineTo(0,-0.42);x.lineTo(0.28,0.0);x.lineTo(0.58,-0.26);x.lineTo(0.46,0.26);x.closePath();x.fill();R(0,0.38,0.94,0.13);E(-0.58,-0.31,0.075,0.075);E(0,-0.44,0.075,0.06);E(0.58,-0.31,0.075,0.075);x.fillStyle=fondo;E(0,0.14,0.09,0.09);E(-0.28,0.16,0.06,0.06);E(0.28,0.16,0.06,0.06);}
+          else if(chi==="coppa"){x.lineWidth=0.085;x.strokeStyle=col;for(const q of [-1,1]){x.beginPath();x.ellipse(q*0.30,-0.22,0.19,0.17,0,0,6.2832);x.stroke();}
+            x.beginPath();x.moveTo(-0.33,-0.46);x.lineTo(0.33,-0.46);x.bezierCurveTo(0.33,-0.02,0.18,0.10,0.07,0.16);x.lineTo(0.07,0.28);x.lineTo(-0.07,0.28);x.lineTo(-0.07,0.16);x.bezierCurveTo(-0.18,0.10,-0.33,-0.02,-0.33,-0.46);x.fill();R(0,0.33,0.36,0.10);R(0,0.43,0.52,0.11);x.fillStyle=fondo;R(0,-0.36,0.50,0.035);}
+          else if(chi==="maglia"){x.beginPath();x.moveTo(-0.16,-0.46);x.quadraticCurveTo(0,-0.34,0.16,-0.46);x.lineTo(0.30,-0.42);x.lineTo(0.54,-0.12);x.lineTo(0.38,0.02);x.lineTo(0.28,-0.08);x.lineTo(0.28,0.46);x.lineTo(-0.28,0.46);x.lineTo(-0.28,-0.08);x.lineTo(-0.38,0.02);x.lineTo(-0.54,-0.12);x.lineTo(-0.30,-0.42);x.closePath();x.fill();}
+          else if(chi==="stemma"){const sc=(k,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(-0.44*k,-0.46*k);x.quadraticCurveTo(0,-0.54*k,0.44*k,-0.46*k);x.lineTo(0.44*k,0.04*k);x.quadraticCurveTo(0.40*k,0.34*k,0,0.50*k);x.quadraticCurveTo(-0.40*k,0.34*k,-0.44*k,0.04*k);x.closePath();x.fill();};sc(1,col);sc(0.82,fondo);}
+          x.restore();if(chi==="stemma")_txt(x,sig,cx,cy-h*0.03,h*(sx||sx03)*0.62,h*0.4,col);};
+        /* i secondi passati da quando la telecamera ha la curva in quadro: il quadro si svela e il telone scende davanti a chi guarda, non mentre si vede il tunnel */
+        const inCampo03=casa=>{const p=new THREE.Vector3();let da=-1;return t=>{if(da<0){p.set(_cxAt(0.4,casa),_cyAt(0.4,casa),0);_rootG.localToWorld(p);p.project(camera);if(p.z<1&&Math.abs(p.x)<0.95&&Math.abs(p.y)<1)da=t;}return da<0?0:t-da;};};
+        /* il quadro completo di un'occasione: figura grande al centro, ai lati meta' dell'anno di fondazione o figure piccole */
+        const quadro=(x,ox,a,b,chi,W,H,sx)=>{const w=W||256,q=H||128,k=q/128,col=(chi==="coppa"||chi==="corona")?ORO:b;x.fillStyle=a;x.fillRect(ox,0,w,q);x.fillStyle=b;x.fillRect(ox,0,w,9*k);x.fillRect(ox,q-9*k,w,9*k);
+          if(anno03){_txt(x,anno03.slice(0,2),ox+w*0.19,q*0.52,w*0.24,q*0.62,b);_txt(x,anno03.slice(2),ox+w*0.81,q*0.52,w*0.24,q*0.62,b);}else for(const u of [0.12,0.27,0.73,0.88])fig(x,chi==="coppa"||chi==="corona"?"stemma":chi,ox+w*u,q/2,q*0.44,b,a,sx);
+          fig(x,chi,ox+w/2,q/2,q*0.80,col,a,sx);};
+        Object.assign(D,{
+          coppa:(x,ox,a,b)=>quadro(x,ox,a,b,"coppa"),corona:(x,ox,a,b)=>quadro(x,ox,a,b,"corona"),
+          cuore:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);[[0.5,108],[0.29,70],[0.71,70],[0.12,44],[0.88,44]].forEach(c=>fig(x,"cuore",ox+256*c[0],64,c[1],b,a));},
+          maglie:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,0,256,8);x.fillRect(ox,120,256,8);const h=92,n=Math.max(3,Math.min(11,Math.floor(256/(h*sx03*1.16)))|1);for(let i=0;i<n;i++){const cx=ox+256*(i+0.5)/n;fig(x,"maglia",cx,64,h,b,a);_txt(x,String(10-(n>>1)+i),cx,66,h*sx03*0.42,34,a);}},
+          palazzi:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=ORO;x.beginPath();x.ellipse(ox+182,50,34*sx03,34,0,0,6.2832);x.fill();x.fillStyle=b;let p=ox,i=0;while(p<ox+256){const w=9+((_r()*3)|0)*4,h=30+((_r()*6)|0)*11;x.fillRect(p,128-h,w+0.6,h);if(i%4===1){x.beginPath();x.moveTo(p,128-h);x.lineTo(p+w/2,128-h-18);x.lineTo(p+w,128-h);x.fill();}else if(i%5===3)x.fillRect(p+w/2-1,128-h-16,2,16);if(w>9){x.fillStyle=a;for(let y=128-h+8;y<118;y+=14)for(let z=p+3;z<p+w-3;z+=5)x.fillRect(z,y,2.4,6);x.fillStyle=b;}p+=w;i++;}},
+          anno:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,0,256,14);x.fillRect(ox,114,256,14);if(!anno03){_txt(x,sig,ox+128,66,200,84,b);return;}_txt(x,anno03,ox+128,67,150,88,b);fig(x,"stemma",ox+26,64,78,b,a);fig(x,"stemma",ox+230,64,78,b,a);}});
         const _sup=(NT,NZ)=>{const pos=[],uv=[],idx=[];
           for(let it=0;it<=NT;it++){const t=T0+(T1-T0)*it/NT;const cx=_cxAt(t,home)+(home?-0.6:0.6),cy=_cyAt(t,home)+1.3;
             for(let iz=0;iz<=NZ;iz++){pos.push(cx,cy,-ZW+2*ZW*iz/NZ);uv.push(fl?1-iz/NZ:iz/NZ,it/NT);}}
@@ -7549,12 +7589,25 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}
           const memo=new Map(),tDi=(x,y)=>{const k=Math.round(x*10)+"|"+Math.round(y*10);let t=memo.get(k);if(t==null){let b=1e9;for(let i=0;i<=NS;i++){const d=(sx[i]-x)*(sx[i]-x)+(sy[i]-y)*(sy[i]-y);if(d<b){b=d;t=i/NS;}}memo.set(k,t);}return t;};
           /* il disegno si misura in ALTEZZA (quello che si vede dal campo), non lungo la pendenza; le scritte stanno tutte in un anello solo: la balconata le spezzerebbe */
-          const due=_cg185&&_cg185.tiers>1,A0=(modo==='netta'&&due)?0.03:T0,A1=(modo==='netta'&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
+          const due=_cg185&&_cg185.tiers>1,A0=((modo==='netta'||modo==='svela')&&due)?0.03:T0,A1=((modo==='netta'||modo==='svela')&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
           const m=tessere1732(Q,tx,modo,(x,y,z)=>{const t=tDi(x,y),v=(t<A0||t>A1)?-1:(y+0.4-yA)/(yB-yA+0.8),u=(z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},[(home?1:-1)*largo2472()/(2*ZW)*(fl?-1:1),(largo2472()>0.7?1.15:0.92)/(yB-yA+0.8)]);
-          if(!m)return null;if(F.U&&F.U.uTe){const a=m.instanceMatrix.array;let y0=1e9,y1=-1e9,zM=0,sx2=0;for(let i=0;i<m.count;i++){const y=a[i*16+13]-1.08;y0=Math.min(y0,y);y1=Math.max(y1,y);zM=Math.max(zM,Math.abs(a[i*16+14]));sx2+=a[i*16+12];}const e=F.U.uTe.value;if(sx2>0){e.x=y0-0.1;e.y=y1+0.1;}else{e.z=y0-0.1;e.w=y1+0.1;}F.U.uTs.value.z=Math.max(F.U.uTs.value.z,zM+0.1);(G.t2472=G.t2472||[]).push([F.U.uTs.value,sx2>0?'x':'y']);}/* [giro 2472] dove stanno i cartoncini: la folla la' dietro si abbassa */if(_CPM_TEST){const F0={},a=m.instanceMatrix.array;for(let i=0;i<m.count;i++){const k=Math.round(a[i*16+13]*5);(F0[k]=F0[k]||[]).push(a[i*16+14]);}let bk=0,nb=0;for(const k in F0){const z=F0[k].sort((p,q)=>p-q);for(let i=1;i<z.length;i++){const d=z[i]-z[i-1];if(d>2.2)nb++;bk=Math.max(bk,d);}}G.buco2402=[+bk.toFixed(2),nb,a.some(v=>v!==v)?1:0];}/* [giro 2402] testimone: il vuoto piu' largo in una fila, quanti vuoti oltre la scala, posizioni rotte */tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
+          if(!m)return null;if(F.U&&F.U.uTe&&modo!=='sciarpe'){const a=m.instanceMatrix.array;let y0=1e9,y1=-1e9,zM=0,sx2=0;for(let i=0;i<m.count;i++){const y=a[i*16+13]-1.08;y0=Math.min(y0,y);y1=Math.max(y1,y);zM=Math.max(zM,Math.abs(a[i*16+14]));sx2+=a[i*16+12];}const e=F.U.uTe.value;if(sx2>0){e.x=y0-0.1;e.y=y1+0.1;}else{e.z=y0-0.1;e.w=y1+0.1;}F.U.uTs.value.z=Math.max(F.U.uTs.value.z,zM+0.1);(G.t2472=G.t2472||[]).push([F.U.uTs.value,sx2>0?'x':'y']);}/* [giro 2472] dove stanno i cartoncini: la folla la' dietro si abbassa */if(_CPM_TEST){const F0={},a=m.instanceMatrix.array;for(let i=0;i<m.count;i++){const k=Math.round(a[i*16+13]*5);(F0[k]=F0[k]||[]).push(a[i*16+14]);}let bk=0,nb=0;for(const k in F0){const z=F0[k].sort((p,q)=>p-q);for(let i=1;i<z.length;i++){const d=z[i]-z[i-1];if(d>2.2)nb++;bk=Math.max(bk,d);}}G.buco2402=[+bk.toFixed(2),nb,a.some(v=>v!==v)?1:0];}/* [giro 2402] testimone: il vuoto piu' largo in una fila, quanti vuoti oltre la scala, posizioni rotte */tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
+        if(id==="svela"){/* [giro 2703] prima le strisce, poi i cartoncini si voltano dal centro e viene fuori il quadro */
+          const cv=_tela(2048,256),x=cv.getContext('2d');x.scale(4,2);_soloCol=true;D.pali(x,0,c1,c2);(D[figura]||D.cuore)(x,256,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;
+          if(_tess(tx,'svela')){const vis=inCampo03(home);G.an244.push((t)=>{tx.offset.x=Math.min(0.9999,Math.max(0,(vis(t)-0.45)/1.5));});return;}id="cuore";}
+        if(id==="sciarpata"){/* [giro 2703] tutta la curva tende la sciarpa sopra la testa e la fa ondeggiare insieme */
+          const cv=_tela(256,96),x=cv.getContext('2d');for(let r=0;r<3;r++){const y=r*32,[a,b]=r===1?[c1,c2]:[c2,c1];x.fillStyle=a;x.fillRect(0,y,256,32);x.fillStyle=b;if(r===2)for(let i=1;i<9;i+=2)x.fillRect(i*256/9,y,256/9,32);else{x.fillRect(22,y,20,32);x.fillRect(214,y,20,32);x.fillRect(0,y+13,256,6);}}
+          const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;tx.wrapS=THREE.RepeatWrapping;
+          if(_tess(tx,'sciarpe')){G.an244.push((t)=>{tx.offset.x=(t*0.30)%1;});return;}id="pali";}
+        if(id==="srotola"&&_g2703())try{/* [giro 2703] il telone e' stoffa vera (copri1736): scende dall'alto, si gonfia e prende luce nelle pieghe */
+          const vis=inCampo03(home),ta=due03?0.50:0.80,tb=0.06,semi=[15,18,21][tg-1],o=copri1736(_rootG,{casa:home,semi,a:[_cxAt(ta,home),_cyAt(ta,home)+2.5],b:[_cxAt(tb,home),_cyAt(tb,home)+2.5],c1,c2,sigla:sig,motto:'',tela:()=>{
+            const cv=_tela(1024,512),x=cv.getContext('2d'),k=1/Math.max(1,Math.min(4,semi*2/Math.max(3,_cyAt(ta,home)-_cyAt(tb,home))/2));quadro(x,0,c1,c2,figura||"cuore",1024,512,k);const t=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}});
+          o.U.uLu.value=tod==='night'?0.80:tod==='dusk'?0.90:1;const m=o.m,tx=o.U.uM.value;m.material.map=tx;m.material.opacity=0;m.renderOrder=6;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;G.coreo.push(m);
+          (G.lati1732=G.lati1732||{})[home?'x':'y']=1;/* le bandiere sotto il telone stanno giu' */G.an244.push((t)=>{const q=Math.max(0,Math.min(1,(vis(t)-0.15)/1.9)),a=q*q*(3-2*q)*Math.min(1,m.material.opacity/0.94);o.U.uA.value=a;o.U.uT.value=t;tx.offset.x=a;});return;
+        }catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}}
         if(id==="gira"){const cv=_tela(512,128),x=cv.getContext('2d');D.pali(x,0,c1,c2);D.fasce(x,256,c2,c1);const tx=_fin(cv);if(_tess(tx,'gira')){G.an244.push((t)=>{tx.offset.x=t/2.4;});return;}}
         else if(id==="scorre"){const cv=_tela(256,128);D.frecce(cv.getContext('2d'),0,c1,c2);const tx=_fin(cv);tx.wrapS=THREE.RepeatWrapping;if(_tess(tx,'scorre')){G.an244.push((t)=>{tx.offset.x=(t*0.07)%1;});return;}}
-        else if(id!=="srotola"&&id!=="bandieroni"){const testo=id==='sigla'||id==='scritta'||id==='stemma',cv=testo?_tela(512,256):_tela(256,128),x=cv.getContext('2d');if(testo)x.scale(2,2);_soloCol=true;(D[id]||D.croce)(x,0,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);
+        else if(id!=="srotola"&&id!=="bandieroni"){const testo=["sigla","scritta","stemma","coppa","cuore","corona","palazzi","maglie","anno"].includes(id),cv=testo?_tela(512,256):_tela(256,128),x=cv.getContext('2d');if(testo)x.scale(2,2);_soloCol=true;(D[id]||D.croce)(x,0,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);
           const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;if(_tess(tx,testo?'netta':'piatta'))return;}
         if(id==="gira"){/* CARTONCINI CHE GIRANO: due disegni affiancati nella stessa tela; ogni colonna di cartoncini mostra l'uno o l'altro e un fronte
             li volta da un capo all'altro della curva, avanti e indietro. Si riscrivono solo le uv delle colonne che cambiano. */
@@ -7597,13 +7650,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(_cfg.coreo>=2&&_tifoAway)_mkCoreo(false,_css(_tACol),_css(_ac2));
       try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:"oggi",anim:false,taglia:0,ospiti:null};}catch(_e){}
       }else if(_co252>=1&&(_tifoHome||(_co252>=2&&_tifoAway))){
-        const _sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName);
+        const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i)?'':String(clubFoundedYear(i)||''),_sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03);
         const _tg=(_k==="normale")?1:(_k==="finale"||_k==="derby"||_ctier>=3)?3:((_k==="europea"||_k==="nazionale"||_ctier>=2)?2:1);
         const _corto=(n)=>{const t=String(n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,"").trim();return t.length<=13?t:"";};
-        if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(_stadHN));
-        if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(_stadAN));
+        if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(_stadHN),_an03(_stadHId),_fg03);
+        if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(_stadAN),_an03(_stadAId),_fg03);
         G.id244=_sc.id;
-        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0,buco:G.buco2402||null};}catch(_e){}
+        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={occasione:_oc03,id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0,buco:G.buco2402||null};}catch(_e){}
       }
       if(_cfg.fumo&&_g1733())G.n1733=1;else if(_cfg.fumo){if(_tifoHome)_mkFumo(true,_tHCol,_hc2);if(_cfg.coreo>=2&&_tifoAway)_mkFumo(false,_tACol,_ac2);}
       if(_cfg.coriandoli){const n=isDesktop?180:80;const p=new Float32Array(n*3),c=new Float32Array(n*3);const cols=[new THREE.Color(_css(_tHCol)),new THREE.Color(_css(_hc2)),new THREE.Color(0xffffff)];
@@ -7877,6 +7930,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const o={F:L.length?fumo1733(R,L,(isDesktop&&ca)?12:(ca?9:5)):null,T:(tod==='night'&&F&&F.posti)?torce1733(R,[F.posti.curvaSud,F.posti.curvaNord,F.posti.lati]):null,ing:0,ingO:false,nc:L.filter(f=>f.casa).length,big,g:null,ora:0};
       if(o.F)o.F.U.uLu.value=tod==='night'?0.72:tod==='dusk'?0.86:1;try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_F1733={fonti:o.F?o.F.n:0,torce:o.T?o.T.n:0,big,fumoMax:0,torceMax:0};}catch(_e){}return o;}
       catch(e){try{window.__CPM_F1733ERR=String(e&&e.message||e);}catch(_e){}return null;}})():null;
+    /* [giro 2675 PO-2902] tamburi, mazze e trespolo addosso ai tifosi scelti da buildFolla129 */
+    const _d2675=(()=>{try{const F=(sr.current.crowdMats||{}).folla129,Q=(F&&F.tamburini)||[];if(!Q.length)return null;const css=h=>typeof h==='number'?('#'+(h>>>0).toString(16).padStart(6,'0').slice(-6)):String(h||'#888888');
+      const D=tamburini2675(F.mesh.parent||scene,Q.map(e=>Object.assign({},e,e.casa?{c1:css(_tHCol),c2:css(_hc2)}:{c1:css(_tACol),c2:css(_ac2)})));D.U.uLu.value=tod==='night'?0.80:tod==='dusk'?0.95:1.3;D.U.uB75=F.U.uB75;D.U.uK75=F.U.uK75;for(const m of D.m){m.material.uniforms.uB75=F.U.uB75;m.material.uniforms.uK75=F.U.uK75;}
+      D.t=0;D.a=[0,0];D.F=F;return D;}catch(e){try{window.__CPM_G2675ERR=String(e&&e.message||e);}catch(_e){}return null;}})();
     const _s1731=_G1731?(()=>{try{const F=(sr.current.crowdMats||{}).folla129,Q=(F&&F.sciarpate)||[],AT=_b1730.AT,L=[];if(!Q.length)return null;
       Q.forEach((e,i)=>{if(e.casa?!_tifoHome:!_tifoAway)return;const C=e.casa?AT.celle.sciarpeCasa:AT.celle.sciarpeOspiti,h=(Math.imul(i+1,2654435761)>>>0)/4294967296;
         L.push({x:e.x,y:e.y-0.04,z:e.z,yaw:e.yaw,w:1.42*e.sc,h:0.25,asta:2.0*e.sc,amp:e.via?0.4:0.5,vel:2.1,fase:e.g*1.7+h*0.9,casa:e.casa,cella:C[(e.g+((h*2.2)|0))%C.length],tono:0.9+h*0.14,raggio:0.9,prof:0.4,sotto:1.2,gruppo:e.casa?'sud':'nord'});});
@@ -7898,7 +7955,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         o.U.uLu.value=lu;o.casa=casa;o.a=0;o.g=-1;S.push(o);for(const z of [-15,-12.2,12.2,15])T.push({x:_cxAt(0,casa)+(casa?-0.5:0.5),y:_cyAt(0,casa)+1.5,z,casa,c1,c2});};
       const css=h=>typeof h==='number'?('#'+(h>>>0).toString(16).padStart(6,'0').slice(-6)):String(h||'#888888');
       if(_tifoHome)lato(true,css(_tHCol),css(_hc2),stadiumHomeAbbr||(homeClub&&homeClub.a));if(_tifoAway)lato(false,css(_tACol),css(_ac2),stadiumAwayAbbr);if(!S.length)return null;
-      const D=tamburi1736(R,T);D.U.uLu.value=lu;try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_F1736={curve:S.length,tamburi:D.n,max:[0,0],ora:[0,0]};}catch(_e){}return{S,D,t:0,alto:[_cyAt(ta,true)+0.6,_cyAt(ta,false)+0.6],basso:[_cyAt(tb,true)+0.6,_cyAt(tb,false)+0.6]};}
+      const D=(((sr.current.crowdMats||{}).folla129||{}).tamburini||[]).length?null:tamburi1736(R,T);if(D)D.U.uLu.value=lu;/* [giro 2675] coi tamburini veri le figure vecchie non servono */try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_F1736={curve:S.length,tamburi:D?D.n:sr.current.crowdMats.folla129.tamburini.length,max:[0,0],ora:[0,0]};}catch(_e){}return{S,D,t:0,alto:[_cyAt(ta,true)+0.6,_cyAt(ta,false)+0.6],basso:[_cyAt(tb,true)+0.6,_cyAt(tb,false)+0.6]};}
       catch(e){try{window.__CPM_F1736ERR=String(e&&e.message||e);}catch(_e){}return null;}})():null;
     const _mkTeloTex=(c1Hex,c2Hex,label)=>_memoTex535("tl|"+c1Hex+"|"+c2Hex+"|"+String(label||""),()=>_mkTeloTexRaw(c1Hex,c2Hex,label));/* [7.535.0] i teli ripetono poche combinazioni colore+parola */
     const _mkTeloTexRaw=(c1Hex,c2Hex,label)=>{const tc=document.createElement("canvas");tc.width=512;tc.height=160;const tx=tc.getContext("2d");
@@ -22483,7 +22540,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         if(o.F){const a=H?H[0]:Math.max(o.ing,o.g&&o.g.casa?e:0),b=H?H[1]:Math.max(o.ingO?o.ing:0,o.g&&!o.g.casa?e:0),U=o.F.U;o.F.m.visible=a>0.01||b>0.01;if(o.F.m.visible){U.uA.value.set(a,b);U.uT.value=o.ora;}}
         if(o.T){const a=H?H[2]:(isWalk?0:clamp((_clkA-79)/5,0,1));o.T.m.visible=a>0.01;if(o.T.m.visible){o.T.U.uA.value=a;o.T.U.uT.value=o.ora;o.T.U.uH.value=renderer.domElement.height;}}
         if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1733){const W=window.__CPM_F1733;if(o.F&&o.F.m.visible)W.fumoMax=Math.max(W.fumoMax,o.F.U.uA.value.x,o.F.U.uA.value.y);if(o.T&&o.T.m.visible)W.torceMax=Math.max(W.torceMax,o.T.U.uA.value);}}
-      if(_f1736){const o=_f1736,d=Math.min(0.1,dt);o.t+=d;o.D.U.uT.value=o.t;/* [giro 1736] il bandierone si stende nel primo quarto d'ora e dopo un gol di chi lo regge; durante l'ingresso no: ci sono i cartoncini */
+      if(_d2675){/* [giro 2675] il ritmo del suono muove mani, capo coro e gente attorno */const D=_d2675,H=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_R2675F)||null,an=!_CPM_TEST||(typeof window!=='undefined'&&!!window.__CPM_FOLLA129_ANIM);D.t+=Math.min(0.1,dt);
+        const B=D.F.U.uB75.value,K=D.F.U.uK75.value;if(H){B.set(H[0],H[1],H[2],H[3]);K.set(H[4],H[5],H[6],H[7]);}else if(an){const r=ritmo2675(D.t),k=1-Math.exp(-Math.min(0.1,dt)*3.5);D.a[0]+=((r.casa&&r.casa.on?1:0)-D.a[0])*k;D.a[1]+=((r.ospiti&&r.ospiti.on?1:0)-D.a[1])*k;B.set(D.a[0],D.a[1],r.barra||0,r.acc||0);K.set(r.sx,r.dx,r.mani,r.salto);}
+        if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G2675={n:D.n,tri:D.tri,on:[B.x,B.y],k:[K.x,K.y,K.z,K.w]};}
+      if(_f1736){const o=_f1736,d=Math.min(0.1,dt);o.t+=d;if(o.D)o.D.U.uT.value=o.t;/* [giro 1736] il bandierone si stende nel primo quarto d'ora e dopo un gol di chi lo regge; durante l'ingresso no: ci sono i cartoncini */
         const cq=[999,999];for(const s of o.S){if(goalBurstT>=0&&goalBurstT<0.4&&!!goalBurstStadHome===s.casa&&(s.g<0||s.g>1))s.g=0;if(sr.current._via2473&&(sr.current._via2473>0)===!!s.casa)s.g=0;if(s.g>=0){s.g+=d;if(s.g>11)s.g=-1;}
           const F=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736F)||null,f=F?F[s.casa?0:1]:-2,v=isWalk?0:f>=0?f:(s.g>0.5||(f<-1.5&&_clkA<=15))?1:0;s.a=v>s.a?Math.min(v,s.a+d/2.4):Math.max(v,s.a-d/1.7);
           s.m.visible=s.a>0.01;if(s.m.visible){s.U.uA.value=s.a;s.U.uT.value=o.t;}if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_F1736){const W=window.__CPM_F1736,i=s.casa?0:1;W.ora[i]=+s.a.toFixed(2);W.max[i]=Math.max(W.max[i],W.ora[i]);}if(s.a>0.01){const i=s.casa?0:1;cq[i]=o.alto[i]+(o.basso[i]-o.alto[i])*s.a;}}const F1=(sr.current.crowdMats||{}).folla129,al=Math.max(o.alto[0],o.alto[1]);for(const u of [_b1730&&_b1730.S.U,_s1731&&_s1731.S.U,F1&&F1.U])if(u&&u.uCo)u.uCo.value.set(cq[0],cq[1],16.6,al);}
