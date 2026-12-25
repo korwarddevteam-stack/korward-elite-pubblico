@@ -701,3 +701,10 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - Verdi: pullman-arrivo-2623, palco-microfono-2624, autista-2450, pullman-1180, 1315, 1361, viaggi-1900, dettagli-2053, impegni-863, mappa-unica, test:logic 81/0.
 - Rossi non di questi giri: pullman-1401 (aspetta i fondali di prima dei giri 2508-2511), ritmo-2051 sullo spogliatoio (9,75 s contro 10, uguale sulla base). Non girati: gate completo, partita-vera.
 - Trovato da `ritmo-2051`: dal giro 2450 la scena aspettava l'autista fino a 3 s e l'arrivo durava 9,3 s. Ora l'attesa e' al massimo 0,4 s: 7,15 s. Verdi anche ritmo-2051 (pullman), saluto-1881, capelli-2230.
+
+## Giro 2625 (PO-2852): il pullman scoperto della parata da vicino
+- Antonio 25/12: «Cura tutte le scene 3d». Le ruote erano dischi a 18 lati che uscivano dalla fiancata (x 3,30 contro 3,20) senza passaruota, il pannello bianco della scritta tagliava ruota e finestrini, il retro era un muro senza fanali e sotto il pullman mancava l'ombra.
+  Ora: passaruota scavati con la vasca scura, le stesse ruote del pullman dell'arrivo (`_pezziRuota2623`, usata da tutti e due), scritta su due fiancate che segue la ruota, retro con lunotto, fanali, griglia e targa, ombra sulla strada. Rosso `__CPM_NO_G2625`. Foto `parata-bus-2625-prima-dopo.jpg` (sopra prima, sotto dopo).
+- Trovato guardando di sbieco: la vela trasparente scriveva la profondita' e copriva la scritta appena questa diventava trasparente. Ora non la scrive.
+- Guardiano `parata-bus-2625`: ruote dentro 3,14 (rosso 3,30), 20 punti su 20 aperti attorno alle gomme (rosso 0), scritta visibile di sbieco su due fiancate, ombra e fanali, disegni entro 10 dal braccio rosso.
+- Verdi: parata-bus-2625, pullman-1029, parata-1029, 1755, gente-2534, porta-2206, autista-2450, pullman-arrivo-2623, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
