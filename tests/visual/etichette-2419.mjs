@@ -1,0 +1,20 @@
+// Giro 2419: etichette delle conclusioni «di prima». Puro: passaggi/combinazioni non sono tiri; tre famiglie; rosso = come prima.
+import fs from 'fs';
+const a = fs.readFileSync('../../src/11-ui-kit-highlight.jsx', 'utf8');
+const i = a.indexOf('function intentLabel(lbl)'), j = a.indexOf('const INTENT_TITLE=');
+const mk = (w) => new Function('window', a.slice(i, j) + '\nreturn intentLabel;')(w);
+const V = mk({}), R = mk({ __CPM_NO_G2419: 1 });
+let ko = 0; const t = (n, x, y) => { if (x !== y) { ko++; console.log('ROSSO', n, JSON.stringify(x), '!=', JSON.stringify(y)); } };
+t('appoggio compagno', V('🤸 Appoggio di prima per il compagno libero'), '🤸 Appoggio di prima per il compagno libero');
+t('appoggio inserimento', V('👟 Appoggio di prima e inserimento'), '👟 Appoggio di prima e inserimento');
+t('uno-due', V('⚡ Uno-due e conclusione al volo'), '⚡ Uno-due e conclusione al volo');
+t('volee', V('💥 Volée immediata'), '⚡ Conclusione al volo');
+t('controbalzo', V('🦵 Controbalzo secco al volo'), '⚡ Conclusione al volo');
+t('deviazione', V('🦵 Deviazione istintiva'), '⚡ Deviazione sotto porta');
+t('tiro di prima', V('🦵 Tiro di prima'), '⚡ Conclusione di prima');
+t('prima intenzione', V('🦵 Prima intenzione'), '⚡ Conclusione di prima');
+t('deviazione di prima resta', V('🦶 Deviazione di prima'), '⚡ Conclusione di prima');
+t('lancio di prima resta passaggio', V('Lancio di prima'), 'Lancio di prima');
+t('rosso = come prima', R('🤸 Appoggio di prima per il compagno libero'), '⚡ Conclusione di prima');
+t('rosso volee', R('💥 Volée immediata'), '⚡ Conclusione di prima');
+console.log(ko ? 'ROSSO' : 'VERDE etichette-2419'); process.exit(ko ? 1 : 0);

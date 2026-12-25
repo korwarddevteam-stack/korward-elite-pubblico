@@ -1630,7 +1630,7 @@ function buildFolla129(scene,planes,o){
   const COLW=0.56,ROWL=0.80;/* passo minimo: un piano stretto (angoli, fascia sommitale) prende un posto ogni k */
   const hx=h=>{const n=parseInt(String(h||"#808080").slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
   const un=(rgb,dk)=>rgb.map(t=>Math.max(0,Math.min(255,Math.round(t/Math.max(0.4,dk||1)*0.94))));
-  const per={};const L=[];const corr1735=[];
+  const per={};const L=[];const vuoti2402={};const corr1735=[];
   const _up=new THREE.Vector3(),_v=new THREE.Vector3();
   const _E860=(o&&o.escludi860&&o.escludi860.g)?o.escludi860:null,_e860=new THREE.Vector3();let _n860=0;if(_E860)_E860.g.updateMatrixWorld(true);/* [giro 860 · PO-1087] posti liberi attorno al padre del figlio d'arte (palco VIP) */
   for(const P of planes){
@@ -1645,7 +1645,7 @@ function buildFolla129(scene,planes,o){
       if(st.ri<r0||st.ri>=r0+rowsIn||((st.ri-r0)%kR)||(st.col%kC))continue;
       if(st.aisle&&ob.key==='curvaNord'&&!oggi){const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt>=0&&tt<=1){_v.set(((st.bx+st.cW/2)/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);corr1735.push({x:_v.x,y:_v.y,z:_v.z,yaw,ri:st.ri,col:st.col});}}/* [giro 1735] le scale della curva ospite: ci stanno gli steward */
       if(st.aisle)continue;/* i corridoi non sono posti: non entrano nel conteggio */
-      sec.slots++;if(st.empty)continue;
+      sec.slots++;if(st.empty){if(_g1732()&&o.sciarpate&&/^curva/.test(ob.key||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2402)){const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt>=0&&tt<=1){_v.set(((st.bx+st.cW/2)/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);(vuoti2402[ob.key]=vuoti2402[ob.key]||[]).push(_v.x,_v.y,_v.z,yaw);}}continue;}/* [giro 2402] i posti liberi delle curve: il cartoncino c'e' anche li' */
       const cy=st.by+st.rH*0.80,tt=((1-cy/ob.H)-v0)/(v1-v0);if(tt<0||tt>1)continue;
       sec.occ++;
       _v.set((st.x/ob.W-0.5)*P.W,(tt-0.5)*P.L,0).applyMatrix4(wm);
@@ -1904,7 +1904,7 @@ function buildFolla129(scene,planes,o){
     const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));m.name='rete1735';m.raycast=()=>{};scene.add(m);}
   info.ospiti1735={steward:nSt1735,vuoti:nVuoti1735,scale:nScale1735,reti:rete1735.length};
   /* [giro 1732] i posti occupati delle curve [x,y,z,yaw]: li usano i cartoncini della coreografia */
-  const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}
+  const posti={};if((_g1732()||_g1733())&&o.sciarpate)for(const k of ['curvaSud','curvaNord','lati']){const A=L.filter(e=>(k==='lati'?!/^curva/.test(e.ob.key):e.ob.key===k)&&!e.st.vip);const F=new Float32Array(A.length*4);A.forEach((e,i)=>F.set([e.x,e.y,e.z,e.yaw],i*4));posti[k]=F;}for(const k in vuoti2402)posti[k+'V']=new Float32Array(vuoti2402[k]);
   const res={mesh:im,U,info,sciarpate,posti,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
@@ -3075,8 +3075,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     if(_fenceT!=="none"){// inglese: niente recinzione, tribune a filo campo
       const _fH=_fenceT==="high"?2.6:_fenceT==="plexi"?1.1:0.9;// sudamericano alta · moderna plexi · legacy/metal
       const _fM=_fenceT==="plexi"?new THREE.MeshLambertMaterial({color:0xbfd8e8,transparent:true,opacity:0.35}):new THREE.MeshLambertMaterial({color:_fenceT==="high"?0x3a3f46:0x2a6038});
-      const fence=new THREE.Mesh(new THREE.BoxGeometry(standW,_fH,0.3),_fM);
-      fence.position.set(0,_fH/2,-(standD/2+0.15));g.add(fence);
+      /* [giro 2352 PO-2579] la recinzione della Tribuna Ovest attraversava il corridoio del tunnel: nell'ingresso in campo i ventidue ci passavano attraverso, con le gambe tagliate. Si apre sulla bocca, come il basamento (giro 411). Rosso __CPM_NO_G2352. */
+      const _a2352=opts.varco411&&!(typeof window!=='undefined'&&window.__CPM_NO_G2352)?opts.varco411.w/2:0;
+      (_a2352?[-1,1].map(sd=>[standW/2-_a2352,sd*(standW/2+_a2352)/2]):[[standW,0]]).forEach(([w,xc])=>{const fence=new THREE.Mesh(new THREE.BoxGeometry(w,_fH,0.3),_fM);
+        fence.position.set(xc,_fH/2,-(standD/2+0.15));fence.userData.recinto2352=1;g.add(fence);});
     }
     // LOD1 — prime file 3D: busti instanziati appena dietro la balaustra (seedati, deterministici)
     let front=null;
@@ -4131,6 +4133,26 @@ function _giunta2285(g){if(typeof window!=='undefined'&&window.__CPM_NO_G2285)re
     if(R.length<6||!(pas>0))continue;R.sort((a,b)=>a-b);const k=Math.min(1,R[R.length>>1]);if(k<0.05)continue;const fine=D+pas*k;
     for(const t of c.tracks){const n=t.times.length,z=t.getValueSize();if(n<2)continue;const T=new Float32Array(n+1),V=new Float32Array((n+1)*z);T.set(t.times);V.set(t.values);T[n]=fine;for(let i=0;i<z;i++)V[n*z+i]=t.values[i];t.times=T;t.values=V;}
     c.duration=fine;fatti++;}return fatti;}
+/* [giro 2375 · PO-2602, Antonio 25/12 «ora concentriamoci sul realismo, la fluidita' dei movimenti (braccia, gambe, ecc)»] IL POLSO NON FRULLA.
+   MISURATO (partita vera seme 601 scena 1, corpi accesi, mano destra rispetto al bacino per fotogramma): il compagno che corre vicino alla camera
+   tiene la mano ferma 3-4 fotogrammi e poi la gira di 40-50 gradi in uno; chi aspetta fermo gira il polso di 19 gradi a fotogramma. Le regole
+   dopo l'animazione (146, 1875, 1592, 2316) spente non lo cambiano: viene dalle chiavi delle clip. Velocita' massima della mano rispetto
+   all'avambraccio nelle chiavi: corsa 673 gradi/s (mano destra), riposo 1235, rincorsa 461; corsetta, camminata, passi di lato 120-290.
+   Qui, una volta al caricamento (nessun costo per fotogramma), nelle clip di riposo e di corsa le chiavi della mano si ammorbidiscono
+   (media coi vicini 1/4·1/2·1/4, chiavi di capo ferme: il giro si chiude uguale) finche' la mano non supera 300 gradi/s, come nella corsetta.
+   Avambraccio, gomito, busto e gambe restano quelli della clip. Testimone window.__CPM_G2375 {clip/mano:[prima,dopo,passate]} (solo cpmtest).
+   Rosso window.__CPM_NO_G2375. Guardiano polsi-2375. */
+const _CLIP2375=['idle','running','recovery-run'],_CAP2375=300;
+function _polsi2375(g){if(typeof window!=='undefined'&&window.__CPM_NO_G2375)return 0;let fatti=0;
+  const W=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')?(window.__CPM_G2375=window.__CPM_G2375||{}):null;
+  for(const c of (g&&g.animations)||[]){if(!c||c._g2375||_CLIP2375.indexOf(c.name)<0)continue;c._g2375=1;
+    for(const t of c.tracks){if(!/(^|[.:/])hand_[lr]\.quaternion$/.test(t.name)||t.getValueSize()!==4)continue;const K=t.times.length;if(K<5)continue;const T=t.times;let v=Float32Array.from(t.values);
+      const dt=(a,i,j)=>a[i*4]*a[j*4]+a[i*4+1]*a[j*4+1]+a[i*4+2]*a[j*4+2]+a[i*4+3]*a[j*4+3];
+      const vel=a=>{let m=0;for(let i=1;i<K;i++){const d=T[i]-T[i-1];if(d>1e-5)m=Math.max(m,2*Math.acos(Math.min(1,Math.abs(dt(a,i,i-1))))*57.29578/d);}return m;};
+      const v0=vel(v);let p=0;
+      while(vel(v)>_CAP2375&&p<40){const w=Float32Array.from(v);for(let i=1;i<K-1;i++){let x=0,y=0,z=0,q=0;for(const [j,k] of [[i-1,0.25],[i,0.5],[i+1,0.25]]){const sg=dt(v,j,i)<0?-k:k;x+=sg*v[j*4];y+=sg*v[j*4+1];z+=sg*v[j*4+2];q+=sg*v[j*4+3];}const l=Math.hypot(x,y,z,q)||1;w[i*4]=x/l;w[i*4+1]=y/l;w[i*4+2]=z/l;w[i*4+3]=q/l;}v=w;p++;}
+      if(p){t.values=v;fatti++;}if(W)W[c.name+'/'+t.name.replace(/^.*[.:/](hand_[lr])\.quaternion$/,'$1')]=[+v0.toFixed(0),+vel(v).toFixed(0),p];}}
+  return fatti;}
 function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G1029P)return 0;const L=(g&&g.animations)||[];let n=0;
   const _e1029=!(typeof window!=='undefined'&&window.__CPM_NO_G1029E);/* [giro 1029, Antonio 16/12 23:19 «Perche' l'eroe muove sempre all'impazzata piedi e gambe?» «Anche dopo un cross o dopo un gol»] anche il DISAPPUNTO dell'eroe (mx-disappunto, «Golf Bad Shot») ha le gambe ferme: misurato (sonda-eroe-gambe-1029, partita vera) piedi a 0,3-0,5 di strada col bacino fermo, 6 s su 26 dell'esito. Mani alla testa e busto restano. Rosso __CPM_NO_G1029E */
   L.forEach(c=>{if(!c||!(c.name==='idle'||(!reg&&_e1029&&c.name==='mx-disappunto'))||c.userData1029)return;
@@ -4542,7 +4564,7 @@ function loadGLB(url){
   if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
-      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _fine1942=()=>{try{_giunta2285(g);}catch(_e2285){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);}if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
+      (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _fine1942=()=>{try{_giunta2285(g);}catch(_e2285){}try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}try{_polsi2375(g);}catch(_e2375){}try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);}if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
   }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
   return _glbCache[url];
 }
@@ -5729,6 +5751,15 @@ function intentLabel(lbl){
   if(/potenza|potente|botta|collo pieno|bomba|stoccat/.test(l))return "💥 Conclusione potente";
   if(/a giro|a rientrare|curv|incrociat/.test(l)&&/tiro|destro|sinistro|conclus|punizione|piazzat/.test(l))return "🎯 Cerca l'angolo";
   if(/rasoterra|piazzat|angolat|preciso|basso/.test(l)&&/tiro|destro|sinistro|deviaz|conclus|piazzat|angolat/.test(l))return "🎯 Conclusione precisa";
+  /* [giro 2419 PO-2646, censimento sulle 191 scene] «⚡ Conclusione di prima» copriva 37 azioni diverse (6,5% di tutte le etichette) e fra queste c'erano
+     azioni che NON sono tiri: «Appoggio di prima per il compagno libero», «Appoggio di prima e inserimento», «Uno-due e conclusione al volo» (un passaggio o una
+     combinazione mostrata come tiro). Ora l'appoggio/uno-due/compagno resta col suo testo, e le conclusioni si dividono in tre: al volo/volée/controbalzo,
+     deviazione, di prima. Rosso __CPM_NO_G2419 = come prima. */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G2419)&&/di prima|prima intenzione|al volo|vol[eé]e|deviazione|istintiv|controbalzo|rimbalzo/.test(l)){
+    if(/appoggi|compagn|uno-due|inserimento|sponda/.test(l))return lbl;
+    if(!/lanci|rilanci|cambio|scarico|scarica|passaggi|filtrant|imbucat|assist|servizio|verticale|cross|traversone|possesso|triangol|controlla|conserva|smist/.test(l)){
+      if(/deviazion/.test(l)&&!/di prima/.test(l))return "⚡ Deviazione sotto porta";
+      if(/vol[eé]e|al volo|controbalzo|rimbalzo/.test(l))return "⚡ Conclusione al volo";}}
   if((/di prima|prima intenzione|al volo|vol[eé]e|deviazione|istintiv/.test(l))&&!/lanci|rilanci|cambio|scarico|scarica|passaggi|filtrant|imbucat|assist|sponda|servizio|verticale|cross|traversone|possesso|triangol|controlla|conserva|smist/.test(l))return "⚡ Conclusione di prima";// 5.43.17: "di prima" diventa CONCLUSIONE solo per i TIRI — un "Lancio/Cambio/Scarico ... di prima" è un PASSAGGIO, non un tiro. 6.50.0: verbi lancia/rilancia/scarica + controlla/conserva/smista (un "Controlla al volo e lancia" in propria metà NON è un tiro → posizione/azione coerenti)
   return lbl; // passaggi/dribbling/sponde/cross/difensivo restano invariati
 }
