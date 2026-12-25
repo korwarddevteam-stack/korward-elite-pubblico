@@ -3462,7 +3462,8 @@ const getThisWeekMatchday=()=>{
     const _iv=(!(p.agentCheckin&&p.agentCheckin.due))?agentInitiative(p):null;
     const _ivF=(_iv&&!(p.agentInit&&p.agentInit.open))?{agentInit:{k:_iv.k,why:_iv.why,tab:_iv.tab,open:true,s:p.season||1,w:p.week||1}}:{};
     const _ci=agentCheckinDue(p);
-    const _ciF=(_ci.due&&!(p.agentCheckin&&p.agentCheckin.due))?{agentCheckin:{due:true,s:p.season||1,w:p.week||1,...(cuoreAgente2278(p)?{tema:"cuore"}:{})/* [giro 2278] il confronto parla della squadra del cuore */}}:{};
+    const _pan2385=panchinaAgente2385(p);/* [giro 2385] due stagioni senza giocare: il procuratore non aspetta la cadenza */
+    const _ciF=((_ci.due||_pan2385)&&!(p.agentCheckin&&p.agentCheckin.due))?{agentCheckin:{due:true,s:p.season||1,w:p.week||1,...(_pan2385?{tema:"panchina"}:cuoreAgente2278(p)?{tema:"cuore"}:{})/* [giro 2278] il confronto parla della squadra del cuore */}}:{};
     const _ah=agentHintCheck({...p,bankBalance:Math.round(bb)});
     const _ahF=_ah.due?{agentHint:{...(p.agentHint||{}),due:_ah.due,fee:_ah.fee,n:((p.agentHint&&+p.agentHint.n)||0)+1,s:p.season||1,w:p.week||1,
       spSeen:(p.agentHint&&p.agentHint.spSeen)||(_ah.due==="sponsor")}}:{};
@@ -11670,6 +11671,38 @@ const getThisWeekMatchday=()=>{
           return(<Modal open dismissable={false} width={440} title="La squadra del cuore" pannelloCpm="cuore2278"
             footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_f}</div>}>
             <div data-cpm="cuore2278-dialogo" data-passo={_st.passo} data-tipo={_q2278.tipo}>
+              <div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:testata531(SP.md)}}>
+                <Figurina tipo="procuratore" chiave={_nm377} larg={52} col={TH.primary}/>
+                <div><div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{_nm377}</div>
+                  <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore · rapporto {agentRapportTier(player.agent.rapport)}</div></div></div>
+              {_c}</div></Modal>);}
+        /* [giro 2385 · PO-2612] due stagioni senza giocare: prestito, cessione o resto. Stessi club, contatto e lista di sempre */
+        const _q2385=player.agentCheckin.tema==="panchina"?panchinaAgente2385(player):null;
+        if(_q2385){
+          const _st=_cuore2278||{passo:"domanda"},_pr=_q2385.prestiti;
+          const _dice=(o)=>(<div style={{background:TH.surface2,borderRadius:RAD.md,padding:riquadro531(),fontSize:FS.body,color:TH.text,lineHeight:parole531()}}>{o}</div>);
+          const _risp=(k,txt,fn)=>(<Btn key={k} data-cpm={"panchina2385-"+k} v="secondary" size="lg" fw style={{textAlign:"left",justifyContent:"flex-start",color:TH.text,fontWeight:FW.semibold,...risposta531()}} onClick={fn}>{txt}</Btn>);
+          const _fine=(r)=>{setPlayer(p=>({...p,...panchinaRisposta2385(p,r),log:[r==="cessione"?"🤵 Hai chiesto al procuratore di portarti via: sei in lista trasferimenti.":"🤵 Il procuratore ti ha proposto di andare a giocare altrove: hai scelto di restare.",...(p.log||[])].slice(0,60)}));setCuore2278(null);};
+          const _cedi=()=>{/* chi chiede la cessione non riceve un prestito: solo offerte definitive, prima quella dove giochi di piu' */
+            let o=null;for(let i=0;i<12;i++){const t=generateTransferOffer({...player,transferListed:true},{cessione2385:true});if(t&&t.club&&!t.isRenewal&&!/prestito/i.test(t.type||"")&&(!o||(+t.minutaggio||0)>(+o.minutaggio||0)))o=t;}_fine("cessione");
+            if(o)setTransferOffer(o);notify(o?"📨 "+o.club.n+" si è fatto avanti: c'è un'offerta.":"🤵 Sei in lista: il procuratore cerca una squadra.",o?TH.success:TH.primary);};
+          const _tot=_q2385.tot,_pres=_tot===0?"nessuna presenza":_tot===1?"una presenza":_tot+" presenze";
+          let _c,_f;
+          if(_st.passo==="prestito"){_c=_dice("«Un prestito fino a fine stagione, in un club dove parti titolare. Su chi puntiamo?»");
+            _f=<>{_pr.map(r=>(<button key={r.club.id} data-cpm="panchina2385-club" data-id={r.club.id} onClick={()=>{if(_contattaAg2278(r.club.id,"prestito",p=>panchinaRisposta2385(p,"prestito")))setCuore2278(null);}}
+                className="cpm-press" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.sm,border:"1px solid "+TH.cardBorder,background:TH.surface2,color:TH.text,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+                <span style={{flex:1,minWidth:0,fontSize:FS.body,fontWeight:FW.bold}}>{r.club.nat} {r.club.n}<span style={{display:"block",fontSize:FS.caption,fontWeight:FW.regular,color:TH.muted}}>{r.lg} · prestigio {r.club.p}</span></span>
+                <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.txGreen,flexShrink:0}}>Titolare</span></button>))}
+              <Btn v="ghost" size="lg" fw onClick={()=>setCuore2278(null)}>Torna indietro</Btn></>;}
+          else{_c=_dice(<><div style={{marginBottom:battuta531()}}>«Ti chiamo io, perché così non va.»</div>
+              <div style={{marginBottom:battuta531()}}>«Due stagioni qui, {_pres} in tutto. Hai {player.age} anni: se non giochi, ti fermi.»</div>
+              <div style={{fontWeight:FW.bold}}>«Il mercato è aperto. Cosa vuoi fare?»</div></>);
+            _f=<>{_pr.length>0&&_risp("prestito","Trovami un prestito dove gioco.",()=>setCuore2278({passo:"prestito"}))}
+              {_risp("cessione","Portami via: voglio la cessione.",_cedi)}
+              {_risp("resto","Resto e mi gioco il posto.",()=>_fine("resto"))}</>;}
+          return(<Modal open dismissable={false} width={440} title="Così non va" pannelloCpm="panchina2385"
+            footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_f}</div>}>
+            <div data-cpm="panchina2385-dialogo">
               <div style={{display:"flex",alignItems:"center",gap:SP.md,marginBottom:testata531(SP.md)}}>
                 <Figurina tipo="procuratore" chiave={_nm377} larg={52} col={TH.primary}/>
                 <div><div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{_nm377}</div>

@@ -697,6 +697,33 @@ function propostePrestitoAg2383(p,max){
     .sort((a,b)=>b.ord-a.ord||a.club.n.localeCompare(b.club.n)).slice(0,40)
     .map(x=>({...x,v:valutaPrestitoAg2383(p,x.club.id)})).filter(x=>x.v.esito==="si").slice(0,max||3)
     .map(x=>({club:x.club,lg:x.lg,esito:"si",testo:x.v.testo,quota:x.v.quota}));}
+/* [giro 2385 · PO-2612] DUE STAGIONI SENZA GIOCARE. Misurato con gli handler veri (misura-2385): un professionista di 19 anni in un
+   grande club con fiducia 30 fa 7 e 6 presenze in due stagioni di fila (12 e 9 in un'altra corsa) e nessuno gli propone un'uscita.
+   Ora si fa avanti il procuratore: a mercato aperto, dopo due stagioni chiuse nello stesso club con al massimo 12 presenze l'una (una gara su tre), se sei
+   ancora riserva o fuori rosa. Propone il prestito (gli stessi club del giro 2383) o la cessione (la lista e il giro di telefonate di
+   sempre). E' il confronto col procuratore con un altro tema (`agentCheckin.tema`="panchina"), una volta per stagione. Le stagioni in
+   Primavera non contano. `panchina2385` {s,r}: campo opzionale, nessun SAVE bump. Rosso window.__CPM_NO_G2385. */
+const PANCHINA2385=12;
+function panchinaAgente2385(p){
+  if(_no2383()||(typeof window!=="undefined"&&window.__CPM_NO_G2385))return null;
+  const _p=p||{},S=+_p.season||1,cid=_p.club&&_p.club.id;
+  if((_p.proStatus||"u18")!=="pro"||!_p.hasAgent||!_p.agent||!cid||S<3||ruoloGioca2383(_p)!=="riserva")return null;
+  if(_p.loan||_p.contractExpired||_p.injured||(_p.injury&&(_p.injury.weeksRemaining|0)>0)||_p.retireAnnounced===S||_p.transferListed)return null;
+  try{if(typeof statoPausa913==="function"&&statoPausa913(_p)==="ferma")return null;}catch(_e){}
+  try{if(typeof addio1514==="function"&&addio1514(_p))return null;}catch(_e){}
+  if(!mercatoApertoAg(_p)||_p.windowOfferUsed||_p.offerta201)return null;
+  if(_p.transferSaga&&!_p.transferSaga.delivered&&_p.transferSaga.season===S)return null;
+  if(_p.panchina2385&&_p.panchina2385.s===S)return null;
+  const st=(s)=>(_p.history||[]).filter(h=>h&&+h.season===s);
+  let tot=0;for(const s of [S-1,S-2]){const L=st(s);
+    if(L.length!==1||L[0].clubId!==cid||/primavera/i.test(L[0].league||"")||(+L[0].matches||0)>PANCHINA2385)return null;tot+=+L[0].matches||0;}
+  return{tot,prestiti:propostePrestitoAg2383(_p,3)};}
+function panchinaRisposta2385(p,r){
+  const _p=p||{},S=_p.season||1,W=_p.week||1;
+  return{agentCheckin:{due:false,s:S,w:W},panchina2385:{s:S,r:r||"resto"},
+    ...(_p.agent?{agent:{..._p.agent,rapport:Math.max(0,Math.min(100,(+_p.agent.rapport||50)+3)),lastCheckin:{s:S,w:W}}}:{}),
+    ...(r==="cessione"?{transferListed:true,agentTask:"cerca_offerte",windowOfferUsed:true}:{})};}
+if(typeof window!=='undefined'){window.panchinaAgente2385=panchinaAgente2385;window.panchinaRisposta2385=panchinaRisposta2385;}
 /* [giro 2384 · PO-2611] «VOGLIO RESTARE QUI A VITA». Il contratto simbolo esisteva solo come momento raro proposto dal presidente
    (cm_bandiera_rinnovo_simbolo), e il rinnovo chiesto da te si apre solo nell'ultimo anno. Ora puoi chiederlo tu al procuratore, con la
    regola approvata per PO-433: dai 28 anni o dalla quinta stagione nel club (e almeno due stagioni li': «a vita» non si dice appena
@@ -1246,6 +1273,7 @@ function generateTransferOffer(player,pref){
   const _dp351=club.p-currentP,_verso351=_dp351>=5?"su":_dp351<=-5?"giu":"pari";
   if(_g351&&_verso351==="giu"&&_rNow351>=2)type="trasferimento definitivo";
   const _pr2383=!!(pref&&pref.prestito2383)&&!_no2383()&&!_noLoan28&&_rNow351<2;if(_pr2383)type="prestito";/* [giro 2383] il prestito per giocare chiesto al procuratore: secco, da titolare */
+  if(pref&&pref.cessione2385)type="trasferimento definitivo";/* [giro 2385] ha chiesto la cessione: sotto 70 il mercato proponeva solo prestiti */
   const isPrestito=type.includes("prest");
   const isLoanOpt=type==="prestito con opzione";
   const isLoanObl=type==="prestito con obbligo";
