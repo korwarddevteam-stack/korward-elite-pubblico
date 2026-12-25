@@ -2081,6 +2081,7 @@
     "strisce-1433": "node strisce-1433.mjs && CPM_ROSSO=1 node strisce-1433.mjs",
     "mvp-1432": "node mvp-1432.mjs && CPM_ROSSO=1 node mvp-1432.mjs",
     "guida-1640": "node guida-1640.mjs && CPM_ROSSO=1 node guida-1640.mjs",
+    "prossima-2753": "node prossima-2753.mjs && node prossima-2753.mjs --rosso",
     "tasto-1579": "node tasto-1579.mjs && CPM_ROSSO=1 node tasto-1579.mjs",
     "pannelli-1578": "node pannelli-1578.mjs && CPM_ROSSO=1 node pannelli-1578.mjs",
     "conferenza-1577": "node conferenza-1577.mjs && CPM_ROSSO=1 node conferenza-1577.mjs",
