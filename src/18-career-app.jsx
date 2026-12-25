@@ -9252,8 +9252,12 @@ const getThisWeekMatchday=()=>{
     return <div style={{width:"100%"}}><PostMatchPress match={lastMatch} report={lastPressReport} player={player} L={L} onClose={()=>setScreen("dashboard")}/></div>;
   }
 
-  if(screen==="convocazione848"&&festa848)return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
-    <div style={{minHeight:"100vh",background:TH.bg}}><Convocazione848 dati={festa848.dati} onChiudi={()=>{const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");}}/></div>);
+  if(screen==="convocazione848"&&festa848){
+    /* [giro 2804 · PO-3031] la notte prima della finale: si decide una volta sola, quando la vigilia si apre; se si vede prende il posto dell'ultima scheda e gli effetti arrivano prima della partita */
+    if(festa848.notte2804===undefined)festa848.notte2804=notte2804(player,festa848.dati);
+    const chiudi848=(k)=>{const n=festa848.notte2804;if(n)setPlayer(p=>effetti2804(p,n,k));const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");};
+    return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
+    <div style={{minHeight:"100vh",background:TH.bg}}>{festa848.notte2804&&festa848.inNotte2804?<Rete2569 onFine={()=>chiudi848(null)}><Notte2804 n={festa848.notte2804} player={player} onFine={k=>chiudi848(k)}/></Rete2569>:<Convocazione848 dati={festa848.notte2804?{...festa848.dati,scena2461:{...festa848.dati.scena2461,notte2804:1}}:festa848.dati} onChiudi={()=>{if(festa848.notte2804){setFesta848(f=>f?{...f,inNotte2804:true}:f);return;}chiudi848();}}/>}</div>);}
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
@@ -9493,7 +9497,8 @@ const getThisWeekMatchday=()=>{
         for(let i=0;i<4;i++){const t=generateTransferOffer(player,player.transferRequest?.pref);if(t&&t.club&&!t.isRenewal&&visti.indexOf(t.club.id)<0){o=t;break;}}
         if(o)ch.push({h,o,scad:Math.min(24,h+1+(r%2)),stato:"aperta"});}}
     try{if(typeof window!=='undefined'&&(window.__CPM_REC||window.__CPM_TEST867))window.__CPM_NOTTE867={ora:h,chiamate:ch.map(c=>({h:c.h,club:c.o.club.n,scad:c.scad,stato:c.stato}))};}catch(_e){}
-    setNotte867({...n,ora:h,chiamate:ch});};
+    const sc2805=h===23?mercato2805(player,ch):null;/* [giro 2805 · PO-3032] alle 23 con un'offerta aperta, di rado: il salotto, l'agente al telefono, la valigia */
+    setNotte867({...n,ora:h,chiamate:ch,sc2805});};
   const _ascolta867=(c)=>{const o=c.o;_fine867(`ascoltata l'offerta di ${(o.club&&o.club.n)||"un club"} alle ${_hh867(notte867?notte867.ora:c.h)}`,true);setTimeout(()=>setTransferOffer(o),250);};
   const _no867=(c)=>{setNotte867(n=>n?{...n,chiamate:n.chiamate.map(x=>x===c?{...x,stato:"rifiutata"}:x)}:n);};
   /* [giro 870 · PO-1003 «La notte del mercato», pezzo 2] SE RIFIUTI TUTTO, IL CLUB PUO' VENDERTI. Chiusa la notte (mezzanotte o telefono
@@ -9554,6 +9559,8 @@ const getThisWeekMatchday=()=>{
       {_mercVis621&&_unMerc2392()&&<div style={{marginTop:6}}><Btn data-cpm="notte867-procuratore" v="outline" fw onClick={()=>goTab("agente")}>💼 Vai dal procuratore</Btn></div>}{/* [giro 2392] */}
     </Card>);};
   const _modale867=()=>{const n=notte867;if(!n||!_g867())return null;
+    if(n.sc2805){const chiudi=k=>{const c=n.chiamate.find(x=>x.h===n.sc2805.h);setPlayer(p=>effettiMercato2805(p,n.sc2805,k));if(k==="parto"&&c){_ascolta867(c);return;}setNotte867(q=>q?{...q,sc2805:null,chiamate:k==="resto"?q.chiamate.map(x=>x===c?{...x,stato:"rifiutata"}:x):q.chiamate}:q);};
+      return <Rete2569 onFine={()=>chiudi(null)}><Mercato2805 n={n.sc2805} player={player} onFine={chiudi}/></Rete2569>;}
     const fine=n.ora>=24;const resta=24-n.ora;const pct=Math.round((n.ora-18)/6*100);
     const aperte=n.chiamate.filter(c=>c.stato==="aperta").length;
     return(
