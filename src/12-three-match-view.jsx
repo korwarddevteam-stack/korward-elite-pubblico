@@ -2448,9 +2448,15 @@ const _ZIP2091=`if(pat1742==9){if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0
    Ora sul busto sono verticali, a distanza fissa dal centro (una riga in mezzo al petto, simmetriche; sul fianco girano attorno al corpo), e sulla manica corrono lungo il braccio dalla cucitura all'orlo, larghe
    come sul petto. Rosso __CPM_NO_G2109 */
 const _g2109=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2109);
-const _RIGHE2109=`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
+/* [giro 2454 / PO-2681 «migliora tutti i dettagli 3D»] LE RIGHE SUL FIANCO. A distanza fissa dal centro (2109) una riga sul fianco segue ogni gobba della stoffa: di lato erano larghe,
+   ondulate e seghettate. Il petto e la schiena (fino a 10 cm dal centro) restano com'erano; oltre, la riga gira attorno a un perno dentro il fianco (FIANCO2454: 10 cm dal centro, a meta' dello spessore),
+   e alla cucitura laterale cade a un numero intero di righe: davanti e dietro si incontrano. Sopra l'ascella torna la distanza dal centro, fino alla spalla. Rosso __CPM_NO_G2454 */
+const _g2454=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2454);
+const _FIANCO2454=`if(ax>0.10){float q4=due?5.0:3.0;v=mix(0.10+(q4*P-0.10)*atan(ax-0.10,max(abs(c.z+0.02),0.001))/1.5708,ax,smoothstep(1.29,1.39,c.y))/P;}
+  else v=ax/P;`;
+const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
   if(${_GIRO1843()}>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;m=length(q)*2.0*PI/n;}
-  else v=(ax+smoothstep(0.10,0.16,ax)*max(0.0,0.045-abs(c.z+0.02))*(1.0-smoothstep(1.27,1.34,c.y)))/P;
+  else ${_g2454()?_FIANCO2454:'v=(ax+smoothstep(0.10,0.16,ax)*max(0.0,0.045-abs(c.z+0.02))*(1.0-smoothstep(1.27,1.34,c.y)))/P;'}
   float d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*m));}else `;
 /* [giro 2153 · PO-2380] PUNTINI CHIARI SULLE MANICHE DELLA TUTA. La sfumatura dei bordi (px) cresce con l'inclinazione del triangolo: una scheggia vista
    di taglio (l'orlo della manica corta sotto quella lunga del giro 2014) aveva px di decimetri e prendeva mezza riga bianca dovunque fosse. Il tetto e' otto
@@ -2463,7 +2469,7 @@ float seg1835(vec3 p,vec3 a,vec3 b){vec3 d=b-a,q=p-a;return length(q-d*clamp(dot
 vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X=c.x-g1742.x,ax=abs(X),R=g1742.z,H=h1742.x;bool br=ax>h1742.z;
  float th=br?atan(c.z-g1742.y,c.y-h1742.y):atan(X,c.z-g1742.y),hy=br?ax-h1742.z+H*0.8:c.y-g1742.w,at=abs(th),ab=min(at,PI-at),fr=1.0-hy/H;vec3 A=k1742[0],B=k1742[1],k=A;
  #define COP(F) clamp(0.5+(F)/px,0.0,1.0)
- ${_g2091()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2153)?_SCHEGGE2153:''}${_g2109()?_RIGHE2109:''}if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?${_CERCHI2026()}/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
+ ${_g2091()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2153)?_SCHEGGE2153:''}${_g2109()?_RIGHE2109():''}if(pat1742>0&&pat1742<4){float P=pat1742==2?PI/8.0:PI/5.0,v=pat1742==3?${_CERCHI2026()}/(0.62*R):th/P,hw=pat1742==2?0.1:0.25,ce=pat1742==1?0.75:(pat1742==3?0.25:0.0),d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*(pat1742==3?0.62*R:P*R)));}
  else if(pat1742==4)k=mix(A,B,COP(X));
  else if(pat1742==5)k=br?B:mix(B,A,COP((0.42-ab)*R));
  else if(pat1742==6)k=mix(A,B,COP(${_GIRO1843()}));
