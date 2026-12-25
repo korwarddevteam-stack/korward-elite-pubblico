@@ -109,7 +109,7 @@ const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="
     gold:{background:"linear-gradient(135deg,#f59e0b,#d97706)",color:"#fff",fontWeight:800},
     festa:{background:TH.festaGrad,color:TH.festaInk,fontWeight:FW.black,boxShadow:"0 8px 30px "+TH.festaGlow},/* [giro 23 PO-251 «Oro da festa»] SOLO momenti di trofeo (festa «CAMPIONI!», coppe): oro pieno, inchiostro scuro */
   };
-  if(typeof _F2794==="function"&&_F2794())vs.ghost={background:"transparent",color:TINTE.testo,border:"1px solid "+TINTE.sec};/* [giro 2794] nella prova al buio il tasto grigio su scuro sembrava spento */
+  if(typeof _F2794==="function"&&_F2794()){vs.ghost={background:"transparent",color:TINTE.testo,border:"1px solid "+TINTE.sec};vs.outline={background:TINTE.oro+"2b",color:TINTE.oro,border:"1px solid "+TINTE.oro,fontWeight:700};}/* [giro 2794] nella prova al buio il tasto grigio su scuro sembrava spento */
   if(_g235())vs.primary={...stileTasto235(suClub,tinta235),fontSize:Math.round((_BTN_SIZE[size]||_BTN_SIZE.md).fontSize*1.15),borderRadius:RAD.md};/* [giro 235] la regola unica; il carattere TV e' stretto: corpo +15% per la stessa lettura */
   const sz=_BTN_SIZE[size]||_BTN_SIZE.md;
   const isOff=disabled||loading;
@@ -293,8 +293,8 @@ const Notif=({msg,color,alto})=>{if(typeof window!=='undefined'&&window.__CPM_NO
 function PostoToast1937({alto,basso,calc,chiave,children}){
   const ref=React.useRef(null);const[su,setSu]=React.useState(false);
   React.useLayoutEffect(()=>{if(alto||(typeof window!=='undefined'&&(window.__CPM_NO_G1937||window.__CPM_NO_G1200D||window.__CPM_NO_TOAST247||window.__CPM_NO_G1249||window.__CPM_NO_TOAST256)))return;/* i rossi dei guardiani degli avvisi di prima misurano il posto di prima */let raf=0;
-    const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height;
-      const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar')));
+    const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height,_f2794=typeof _F2794==='function'&&_F2794()&&!!document.querySelector('[data-cpm="dove2794"]');
+      const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar'))&&(!_f2794||!!b.closest('[data-cpm="momento2794"],.f2794-gara,[data-cpm="salta163-conferma"]'))/* col filo conta solo quello che stai decidendo: in alto coprirebbe club, settimana e stagione */);
       const conta=(t,bt,piccoli)=>bs.filter(b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(!piccoli&&r.width<60)return false;return r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;}).length;
       const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const _pr2759=(t,bt)=>window.__CPM_NO_G2759?false:bs.some(b=>{if(!/\b(Gioca|Simula|Vivi la settimana|Avanza)/i.test(b.textContent||''))return false;const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;});/* [giro 2759 · PO-2986] il tasto principale vale piu' di tutto: se sta sotto l'avviso in basso e non in alto, l'avviso sale (prima, a parita' di tasti coperti, restava su Gioca) */
       const _bp=_pr2759(H-basso-h,H-basso),_tp=_pr2759(14,14+h);const v=(_bp!==_tp)?_bp:(nB>0&&nT<nB);setSu(x=>x===v?x:v);

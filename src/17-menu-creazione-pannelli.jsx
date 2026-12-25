@@ -4890,12 +4890,12 @@ function Filo2794({player,chiave,onCalendario}){
     </div>}
   </section>);}
 /* un momento della settimana: una scelta, grande, col suo contenuto gia' aperto */
-function Momento2794({v,n,tot,corpo,onDopo}){
-  return(<section data-cpm="momento2794" data-k={v.k} aria-label={"Da decidere: "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
+function Momento2794({v,n,tot,corpo,onDopo}){const che=v.k==="fase"?"La tua storia":"Da decidere";/* una tappa della storia non e' una scelta */
+  return(<section data-cpm="momento2794" data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
     <div style={{padding:"14px 16px 4px",display:"flex",gap:SP.md,alignItems:"flex-start"}}>
       <span aria-hidden="true" style={{width:48,height:48,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.lg,background:TINTE.tasto,fontSize:FS.h}}>{v.e}</span>
       <span style={{flex:"1 1 0",minWidth:0}}>
-        <span className="cpm-num" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",color:TINTE.oro}}>{"Da decidere"+(tot>1?" · "+n+" di "+tot:"")}</span>
+        <span className="cpm-num" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",color:TINTE.oro}}>{che+(tot>1?" · "+n+" di "+tot:"")}</span>
         <span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{v.t}</span></span>
     </div>
     {corpo}
@@ -4929,7 +4929,7 @@ function Porte2794({voci}){return(<div data-cpm="porte2794" style={{display:"gri
   {voci.filter(Boolean).map(v=><button key={v.t} type="button" data-porta={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{..._tess2794,...(v.largo?{gridColumn:"1 / -1"}:{}),...(v.oro?{borderColor:TINTE.oro}:{})}}>
     <span style={{...fsTV(FS.bodyLg,FW.bold),lineHeight:1.2,overflowWrap:"anywhere"}}>{v.t} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
     {v.s&&<span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.35,overflowWrap:"anywhere"}}>{v.s}</span>}</button>)}</div>);}
-function Testa2794({t,s,destra,dietro}){return(<header data-cpm="testa2794" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:48,marginBottom:_sb(SP.sm)}}>
+function Testa2794({t,s,destra,dietro}){return(<header data-cpm="testa2794" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:48,marginBottom:_sb(SP.sm),...(dietro?{position:"sticky",top:0,zIndex:20,background:TINTE.bg,boxShadow:"0 -24px 0 "+TINTE.bg}:{})}}>
   {dietro&&<button type="button" data-cpm="dietro2794" onClick={dietro.f} aria-label={"Torna a "+dietro.t} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 14px 0 10px",borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>‹ {dietro.t}</button>}
   <span style={{flex:"1 1 0",minWidth:0}}><span aria-hidden="true" style={{display:"block",...fsTV(FS.h,FW.bold),lineHeight:1.1,color:TINTE.testo,overflowWrap:"anywhere"}}>{t}</span>
     {s&&<span className="cpm-num" style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.35}}>{s}</span>}</span>{destra}</header>);}

@@ -9781,7 +9781,7 @@ const getThisWeekMatchday=()=>{
   const _MESS2794=[[/rinnovo/,"Rinnovo"],[/squadra$/,"Senza squadra"],[/avvia la stagione/,"Prima avvia"],[/stagione finita/,"Fine stagione"],[/Nazionale/,"Nazionale"],[/convocato/,"Prima squadra"],[/chiave/,"Partita chiave"]];
   const _barra2794=()=>{const corsa=!!(salta163&&salta163.fase==="corsa");let fr=null;
     if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"fine stagione"};}}
-    return <Barra2794 cs={getContinuaState()} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
+    const _cs2794=getContinuaState();if(player.injured&&/riabilitazione/i.test(_cs2794.label||""))_cs2794.sub="una settimana di cure";return <Barra2794 cs={_cs2794} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
       onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
   const _ingr2794=()=><button type="button" onClick={()=>setShowSettings(true)} aria-label="Opzioni" className="cpm-press cpm-focus" style={{width:48,height:48,flexShrink:0,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontSize:FS.title,cursor:"pointer",padding:0}}>⚙</button>;
@@ -9801,7 +9801,7 @@ const getThisWeekMatchday=()=>{
     return(<><Testa2794 t="Affari"/>
       <button type="button" data-porta="ufficio" onClick={()=>{setSub2466u("conto");goTab("ufficio");}} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.md)}}><span style={{fontSize:FS.small,color:TINTE.sec}}>Sul conto ›</span>
         <span className="cpm-num" style={{...fsTV(FS.display,FW.black),lineHeight:1.05}}>{fmtEuro23(player.bankBalance||0)}</span>
-        {k.wage>0&&!player.contractExpired&&<span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec}}>{"Entrano "+fmtEuro23(k.wage)+" di stipendio a settimana"}</span>}</button>
+        {k.wage>0&&!player.contractExpired&&<span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec}}>{"Entrano "+Math.round(k.wage).toString().replace(/\B(?=(\d{3})+$)/g,".")+" € di stipendio a settimana"}</span>}</button>
       <Porte2794 voci={[
         {k:"contratto",t:"Contratto",oro:!!player.contractExpired||(k.wage>0&&an<=0),s:player.contractExpired?"Scaduto: sei svincolato":k.wage?(an>0?"Ancora "+an+(an===1?" stagione":" stagioni"):"Scade a fine stagione"):"Nessun contratto da professionista",f:()=>va("contr")},
         {k:"offerte",t:"Offerte",oro:!!(player.offerta201||(merc&&pro&&player.hasAgent&&!player.windowOfferUsed)),s:player.offerta201?"Un club aspetta la tua risposta":!pro?"Arrivano da professionista":merc?"Mercato aperto":"Mercato chiuso: riapre alla settimana "+(w<19?19:1),f:()=>va("merc")},
@@ -9824,10 +9824,10 @@ const getThisWeekMatchday=()=>{
     return(<>{mom?<>{mom}{racconto}</>:<>
       {voci.length>0&&<button type="button" data-cpm="riprendi2794" onClick={()=>setDopo2794({w:sw,k:[]})} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm),borderColor:TINTE.oro}}><span style={{fontSize:FS.small,fontWeight:FW.bold}}>{voci.length===1?"Hai lasciato una scelta per dopo":"Hai lasciato "+voci.length+" scelte per dopo"}</span><span style={{color:TINTE.oro,fontSize:FS.small,fontWeight:FW.bold}}>Riprendi ›</span></button>}
       {racconto}
-      {_pz2794.gara?<div className="f2794-gara">{_pz2794.gara}</div>:<Settimana2794 cs={cs} passi={_passi2545(cs)} poi={poi||null}/>}</>}{_g621()&&_mercVis621&&!_unMerc2392()&&<button type="button" data-cpm="mercato2794" onClick={()=>{setSub2466a("merc");goTab("agente");}} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>{[5,23].includes(player.week||1)?"Ultima settimana di mercato":"Mercato aperto fino alla settimana "+((player.week||1)<=5?5:23)}</span><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>}{_pz2794.nov1}{_pz2794.nov2}</>);};
+      {_pz2794.gara?<div className="f2794-gara">{_pz2794.gara}</div>:player.injured?null/* fermo per infortunio: la carta dell'infortunio, qui sotto, e' la settimana */:<Settimana2794 cs={cs} passi={_passi2545(cs)} poi={poi||null}/>}</>}{_g621()&&_mercVis621&&!_unMerc2392()&&<button type="button" data-cpm="mercato2794" onClick={()=>{setSub2466a("merc");goTab("agente");}} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>{[5,23].includes(player.week||1)?"Ultima settimana di mercato":"Mercato aperto fino alla settimana "+((player.week||1)<=5?5:23)}</span><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>}{_pz2794.nov1}{_pz2794.nov2}</>);};
   /* il fondo delle quattro schede: in Adesso il resto della settimana, raccolto; nelle altre le porte verso le schermate intere */
   /* una porta puo' aprire una sezione precisa di una schermata lunga: la trova aperta e in vista */
-  const _vaiSez2794=(t,id,gr)=>{try{if(gr)safeLS.set("cpm-gr235-"+gr,"1");safeLS.set("cpm-fis-"+id,"1");safeLS.set("cpm-sez341-"+id,"1");}catch(_e){}goTab(t);setTimeout(()=>{try{const e=document.querySelector('[data-fis="'+id+'"]');if(e)e.scrollIntoView({block:"start",behavior:"instant"});}catch(_e){}},140);};
+  const _vaiSez2794=(t,id,gr)=>{try{if(gr)safeLS.set("cpm-gr235-"+gr,"1");safeLS.set("cpm-fis-"+id,"1");safeLS.set("cpm-sez341-"+id,"1");}catch(_e){}goTab(t);setTimeout(()=>{try{const e=document.querySelector('[data-fis="'+id+'"]');if(e){e.style.scrollMarginTop="60px";/* sotto la testata, che resta a vista */e.scrollIntoView({block:"start",behavior:"instant"});}}catch(_e){}},140);};
   const _sotto2794=()=>{const na=(player.nationalCaps|0),st=player.stadium;
     return(<>
       {tab==="dashboard"&&<><button type="button" data-cpm="altre2794" aria-expanded={altre2794} onClick={()=>setAltre2794(a=>!a)} className="cpm-press cpm-focus" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>Cosa succede intorno a te</span><span aria-hidden="true" style={{color:TINTE.sec,transform:altre2794?"rotate(-90deg)":"rotate(90deg)"}}>›</span></button>
@@ -9887,7 +9887,7 @@ const getThisWeekMatchday=()=>{
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
   return(
     <div className="cpm-career">
-      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current))?null:notif?.msg} color={notif?.color} alto={!!interviewModal||!!(notif&&notif.alto)}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
+      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
       {showSettings&&<SettingsScreen strumenti={<>
@@ -11684,7 +11684,7 @@ const getThisWeekMatchday=()=>{
             {pos>=0&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85)}}>{pos+1}ª in classifica</span>}
             {(()=>{/* [giro 1009 · PO-555] il record della stagione di campionato (V-P-S) dalla riga di classifica: quella che la classifica stessa mostra, quindi i due numeri non possono divergere. Rosso __CPM_NO_G1009 = senza. */
               const _r=(pos>=0&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009))?st[pos]:null;if(!_r||!((_r.played|0)>0))return null;
-              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:"nowrap"}}>{_fil?(_r.wins|0)+(_r.wins===1?" vinta · ":" vinte · ")+(_r.draws|0)+" pari · "+(_r.losses|0)+(_r.losses===1?" persa":" perse"):"Stagione "+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
+              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:_fil?"normal":"nowrap",textAlign:_fil?"center":undefined}}>{_fil?(_r.wins|0)+(_r.wins===1?" vinta · ":" vinte · ")+(_r.draws|0)+" pari · "+(_r.losses|0)+(_r.losses===1?" persa":" perse"):"Stagione "+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
           </div>);
           /* [giro 200 · PO-448, rilievo del giro 198] da svincolato la partita del calendario e' del CLUB, non tua: la card lo dice in testa e
              con una riga. Le regole (Gioca/Simula e i loro motivi) restano quelle di sempre. Rosso __CPM_NO_G200 = la card di prima. */
@@ -11919,7 +11919,7 @@ const getThisWeekMatchday=()=>{
               {figlioDi857(player)&&<span data-cpm="figlio857-home" style={{fontSize:FS.small,color:TINTE.oro,fontWeight:FW.bold,overflowWrap:"anywhere"}}>👨‍👦 Figlio di {figlioDi857(player)}</span>}{/* [giro 857 PO-1084] */}
             </div>
           </div>
-          <div style={{display:"flex",gap:12,flexShrink:0,marginLeft:"auto"}}>
+          <div style={{display:"flex",gap:12,flexShrink:0,marginLeft:"auto",...(_fil?{flex:"1 1 100%",justifyContent:"space-around",marginLeft:0}:{})}}>
             <AnelloV2 v={player.form||70} col={TINTE.verde} label="Forma"/>
             <AnelloV2 v={player.morale||70} col={TINTE.blu} label="Morale"/>
             <AnelloV2 v={_fat} col={_fc} label="Fatica"/>
@@ -12777,14 +12777,17 @@ const getThisWeekMatchday=()=>{
         const sevLabel=sev==="grave"?"🔴 Grave":sev==="medio"?"🟠 Medio":"🟡 Lieve";
         const orig=player.originalInjuryWeeks||Math.max(player.injuryWeeks||1,1);
         const recPct=Math.round(((orig-(player.injuryWeeks||0))/orig)*100);
+        const _poi2794=_fil&&(player.calendar||[]).filter(m=>m&&!m.played&&m.week>=(player.week||1)+Math.max(1,player.injuryWeeks||0)).sort((a,b)=>a.week-b.week)[0],_nw2794=player.injuryWeeks||0;
         return(
-          <Card bg={_h66(TH.bgRed,undefined)} border={_h66(TH.bdRed,undefined)} style={{marginBottom:8,padding:"9px 12px"}}>
+          <Card data-cpm={_fil&&!_pz2794.gara?"settimana2794":undefined} bg={_h66(TH.bgRed,undefined)} border={_h66(TH.bdRed,undefined)} style={{marginBottom:8,padding:_fil?"16px 18px":"9px 12px"}}>
+            {_fil&&<div style={{...fsTV(FS.display,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{"Fermo per "+_nw2794+(_nw2794===1?" settimana":" settimane")}</div>}
+            {_fil&&_poi2794&&<div className="cpm-num" style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.4,margin:"6px 0 10px"}}>{"Rientro previsto: "+(_poi2794.opponentName||"")+(_poi2794.isHome!==false?" in casa":" fuori casa")+", settimana "+_poi2794.week}</div>}
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
               <div style={{fontSize:FS.caption,fontWeight:700,color:TH.txRed}}>{iT.icon} {iT.label}</div>
               <div style={{fontSize:FS.caption,fontWeight:700,color:sevColor,background:`${sevColor}18`,padding:"2px 8px",borderRadius:_h66(RAD.xl,RAD.pill)/* [PO-066] la pastiglia del kit (Badge) */}}>{sevLabel}</div>
             </div>
             <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:_h66(TH.txRed,TH.text),marginBottom:6}}>
-              <span>⏳ {player.injuryWeeks||0} settiman{(player.injuryWeeks||0)===1?"a":"e"} rimanenti</span>
+              <span>{_fil?"":<>⏳ {player.injuryWeeks||0} settiman{(player.injuryWeeks||0)===1?"a":"e"} rimanenti</>}</span>
               <span style={{fontWeight:700,color:recPct>=50?TH.txGreen:TH.txRed}}>Recupero {recPct}%</span>
             </div>
             <div style={{height:6,background:`${TH.txRed}22`,borderRadius:RAD.pill,overflow:"hidden"}}>
@@ -16141,20 +16144,20 @@ const getThisWeekMatchday=()=>{
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:8}}>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>{(_g200x()&&player.contractExpired)?"ULTIMO STIPENDIO":"STIPENDIO ATTUALE"}</div>{/* [giro 200 · PO-448 p.4] da svincolato non c'e' uno stipendio «attuale» */}
-                      <div style={{fontSize:FS.body,fontWeight:800,color:TH.text}}>{wageYear} l'anno</div>
+                      <div style={{fontSize:FS.body,fontWeight:800,color:TH.text}}>{wageYear} l'anno</div>{_fil&&!player.contractExpired&&(player.contract?.wage||0)>0&&<div className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{Math.round(player.contract.wage).toString().replace(/\B(?=(\d{3})+$)/g,".")+" € a settimana"}</div>}
                     </div>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
-                      <div style={{fontSize:FS.caption,color:TH.muted}}>STIMA MERCATO</div>
+                      <div style={{fontSize:FS.caption,color:TH.muted}}>{_fil?"QUANTO VALI SUL MERCATO":"STIMA MERCATO"}</div>
                       <div style={{fontSize:FS.body,fontWeight:800,color:isUnderpaid?TH.txRed:_fil?TH.text:TH.txGreen}}>{marketWage} l'anno</div>
                     </div>
-                    <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
+                    {!_fil/* [giro 2794] scadenza e stagioni rimaste sono gia' nella barra qui sopra */&&<><div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>SCADENZA</div>
                       <div style={{fontSize:FS.body,fontWeight:800,color:isExpired49||isExpiringSoon?TH.txRed:TH.text}}>Fine stagione {expiresS}{isExpiringSoon?" ⚠️":""}</div>
                     </div>
                     <div style={{background:TH.surface2,borderRadius:RAD.xs,padding:"7px 9px"}}>
                       <div style={{fontSize:FS.caption,color:TH.muted}}>STAGIONI RIMASTE</div>
                       <div style={{fontSize:FS.body,fontWeight:800,color:isExpired49||seasonLeft<=1?TH.txRed:TH.text}}>{isExpired49?"Contratto scaduto":seasonLeft===0?"Ultima stagione":seasonLeft+" stagion"+(seasonLeft===1?"e":"i")}</div>
-                    </div>
+                    </div></>}
                   </div>
                   {_ln1967&&<div data-cpm="prestito1967" style={{padding:"6px 10px",borderRadius:RAD.xs,background:TH.bgPurple,border:"1px solid "+TH.bdPurple,fontSize:FS.caption,color:TH.txPurple,fontWeight:600}}>
                     {(()=>{const _pc=artClub1426(_ln1967.parentClub?.n||"club madre","a"),_t=_ln1967.type||"prestito";const _ex=_ln1967.parentContract&&_ln1967.parentContract.expiresAtSeason;
