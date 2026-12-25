@@ -3620,6 +3620,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     let c=cfg&&cfg.col;try{if(c){const _m=c.match(/rgba?\(([^)]+)\)/);if(_m){const _p=_m[1].split(",").map(s=>s.trim());if(_p.length>=4){const _a=Math.min(parseFloat(_p[3])||0,0.42);c=`rgba(${_p[0]},${_p[1]},${_p[2]},${_a})`;}}}}catch(_e){}
     setScreenFlash({...cfg,col:c});};
   const [cutFx,setCutFx]=useState(null);// stacco nero di transizione sull'esito positivo
+  const stacco2756=useRef({key:null,intro:false,visto:false});/* [giro 2756] lo stacco ricorda la fase in cui e' nato; «visto» = in questa entrata lo stacco c'e' gia' stato */
+  const _intro2756=k=>{const r=stacco2756.current;if(r.key!==k){r.key=k;r.intro=phase==="hl_intro";}return r.intro;};
+  const _prima2756=()=>{const r=stacco2756.current;if(phase!=="hl_intro"){r.visto=false;return false;}if(cutFx)r.visto=true;return _g2756()&&!r.visto;};
   const cutMont811Ref=useRef(null);/* [giro 811] lo stacco gia' montato (effetto corso): solo uno stacco NON ancora montato si fonde */
   /* [giro 811 PO-1056 «due stacchi nello stesso fotogramma: vince il piu' lungo»] MISURATO (giro 807, gi6, CPU 4x): alla prima scena il
      ri-taglio del giro 758 chiede 1200 ms (fotogrammi lenti) e 8 ms dopo l'apertura del giro 261 ne chiede 340: le due richieste cadono
@@ -13289,7 +13292,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             <div style={{fontSize:FS.caption,fontWeight:FW.black,color:"#f59e0b",letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Lo sapevi?</div>
             <div style={{fontSize:FS.body,color:"#fff",lineHeight:1.45}}>{txt}</div></div>}
           <div style={{marginTop:18,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-            <div style={{height:"100%",width:"40%",background:"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/></div>
+            <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/></div>
         </div>);})()}
       {phase==="matchday"&&!showScout&&(()=>{
         const mw=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
@@ -13647,6 +13650,9 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <Campo2D padre852={(_vis852&&_vis852.tribuna)?_vis852.nome:null} folla={crowdCtx} tifoCasa={_tifo171.c} tifoCasa2={_tifo171.c2} tifoOsp={_tifo171.o} tifoOsp2={_tifo171.o2}/* [giro 171] colori del club, non la maglia del giorno */ golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} tempo={_tempo143} pressione={(typeof window!=="undefined"&&window.__CPM_NO_G752)?null:momentum>=88?{col:_phCol752(scoreHomeCol||homeKitCol),dur:2.8}:momentum<=12?{col:"rgba(239,68,68,0.16)",dur:2.6}:null}/* [giro 752] il bordo di pressione disegnato nella tela *//* [giro 92 PO-297] gli spalti: colori e gol della squadra di casa dello STADIO e di quella ospite */ clubPrato={homeTeamObj} meteo={weather} bigGame={mw>=7} motore={motoreRef.current} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} eroeLato="home" nomeEroe={(player&&player.name)?(_surnBG(player.name)||String(player.name).split(" ").pop()).slice(0,10):null} numeroEroe={player&&player.jerseyNum?player.jerseyNum:((typeof window!=='undefined'&&window.__CPM_NO_G639)?null:10)} siglaCasa={((_heroClubObj&&(_heroClubObj.a||_heroClubObj.n))||"NOI").slice(0,3).toUpperCase()} siglaOspiti={((_oppClubObj&&(_oppClubObj.a||_oppClubObj.n))||"OSP").slice(0,3).toUpperCase()} rosaCasa={isMatchHome?homeRoster:awayRoster} rosaOsp={isMatchHome?awayRoster:homeRoster} />
                   {!(typeof window!=='undefined'&&window.__CPM_NO918)&&!_panCol292&&!(ht1986&&!_no1986()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1986B))/* [giro 1986b] con la grafica dell'intervallo il pannello delle statistiche si toglie di mezzo: niente dati doppi */&&_pan918el()}
                 </div>);})()}
+              {/* [giro 2756] il primo ingresso nel 3D: il campo dall'alto se n'e' andato e la tela non ha ancora disegnato niente (misurato: 1,4 s di nero
+                  al banco). Sotto i testi, finche' non arriva lo stacco; se lo stacco non arriva si toglie da se'. */}
+              {_prima2756()&&<div data-cpm="prima2756" aria-hidden="true" style={{position:"absolute",inset:0,zIndex:1,pointerEvents:"none",background:_fondo2756(_col2756()),animation:"via2756 .3s linear 1.4s forwards"}}/>}
               <ThreeMatchView key={"tmv"+glbTry} su1800={isNarrow&&phase==="hl_result"&&!!outcome&&resultReveal}/* [giro 1800] riquadro dell'esito aperto: la tela e' salita di 18vh */ es1801={phase==="hl_result"&&!!outcome&&resultReveal} padre860={(_vis852&&_vis852.tribuna&&typeof padre852==="function")?padre852(player):null}/* [giro 860] il padre nel palco VIP del 3D, nelle stesse partite del 2D */ heroFoot={player.foot||"R"} settimana866={player.week||1}/* [giro 866] la settimana: d'inverno di sera si vede il fiato *//* [7.264.0] «Riprova» rimonta la scena 3D → il caricatore del CH38 riparte da zero senza perdere la partita */ playerX={pPos.x} playerY={pPos.y} zone={zone}
                 homeCol={homeKitCol} oppCol={awayKitCol}
                 opponents={opponents.current} matchPhase={_pre714v?"walkout":matchPhase3D} pre714={_pre714v}/* [giro 714] */ matchClock={clock} avatarId={player.avatarId||0}
@@ -13797,7 +13803,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                  </div>
                )}
               {screenFlash&&<div style={{position:"absolute",inset:0,background:screenFlash.col,zIndex:20,pointerEvents:"none",animation:`fadeFlash ${screenFlash.dur}ms ease-out forwards`}}/>}
-              {cutFx&&<div key={cutFx.key} data-cut758="1" style={{position:"absolute",inset:0,background:"#000",zIndex:30,pointerEvents:"none",animation:`${phase==='hl_intro'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1979)?'blackCutPieno':'blackCut'/* [giro 1979] si entra dal campo 2D: a stacco non ancora nero si vedeva per un fotogramma la scena vecchia */} ${cutFx.dur}ms ease-in-out forwards`}}/>}
+              {/* [giro 2756 · PO-2983] entrando in un highlight sotto lo stacco si prepara la scena 3D: colori del club, non nero. Colore e
+                  movimento si decidono quando lo stacco NASCE: se intanto la fase cambiava, il movimento ripartiva e il nero tornava una
+                  seconda volta (misurato: 0,5 s in piu' al primo highlight). */}
+              {cutFx&&(()=>{const _in=_g2756()?_intro2756(cutFx.key):phase==="hl_intro";return <div key={cutFx.key} data-cut758="1" style={{position:"absolute",inset:0,background:_in?sf2756("#000"):"#000",zIndex:30,pointerEvents:"none",animation:`${_in&&!(typeof window!=='undefined'&&window.__CPM_NO_G1979)?'blackCutPieno':'blackCut'/* [giro 1979] si entra dal campo 2D: a stacco non ancora nero si vedeva per un fotogramma la scena vecchia */} ${cutFx.dur}ms ease-in-out forwards`}}/>;})()}
               {/* [7.919 — C12] LA SCELTA E' UNA SCENA. Velo a schermo intero (quindi anche sopra il D-pad:
                   e' la seconda difesa contro il tocco involontario segnalato dal PO), faccia di chi parla,
                   frase, tempo visibile, opzioni larghe. La partita era gia' ferma dal 7.682. */}
@@ -14221,12 +14230,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   </div>
                 </div>);})()}
               {phase==="walkout"&&walkHold74&&(
-                <div data-cpm="walkhold74" style={{position:"absolute",inset:0,background:"rgba(5,8,20,0.92)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:40}}>{/* [7.999.59] velo sull'attesa del 3D: la compilazione non si vede piu' come scatti dell'ingresso */}
+                <div data-cpm="walkhold74" style={{position:"absolute",inset:0,background:sf2756("rgba(5,8,20,0.92)"),display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:40}}>{/* [7.999.59] velo sull'attesa del 3D: la compilazione non si vede piu' come scatti dell'ingresso */}
                   <div style={{fontSize:34,marginBottom:8,filter:"drop-shadow(0 0 14px rgba(245,158,11,0.7))"}}>🏟️</div>
-                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:10}}>Si accendono i riflettori</div>
+                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:_g2756()?"#fff":"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:10}}>Si accendono i riflettori</div>
                   <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",letterSpacing:0.5,textAlign:"center",padding:"0 20px"}}>Le squadre sono nel tunnel…</div>
                   <div style={{marginTop:14,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-                    <div style={{height:"100%",width:"40%",background:"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/>
+                    <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/>
                   </div>
                 </div>)}
               {phase==="walkout"&&!(typeof window!=='undefined'&&window.__CPM_NO_ING277)&&(/* [giro 54 PO-277 «l'ingresso deve essere saltabile» — rosso __CPM_NO_ING277] stesso stile di «Salta premiazione»; sopra il velo d'attesa (zIndex 41): saltando, il caricamento dei corpi prosegue e l'eventuale residuo lo copre l'attesa del fischio */
@@ -14234,12 +14243,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {kickoffHold&&!paused&&phase==="playing"&&!glbFail&&(()=>{
                 const _kh=["🟢 Le squadre completano il riscaldamento…","📋 Ultime indicazioni dei mister…","🤝 L'arbitro chiama i capitani per il sorteggio…","📸 Foto di rito e strette di mano…","🏟️ Il pubblico si prepara: ci siamo quasi…"];
                 return(
-                <div style={{position:"absolute",inset:0,background:"rgba(5,8,20,0.88)",backdropFilter:"blur(5px)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:40}}>
+                <div style={{position:"absolute",inset:0,background:sf2756("rgba(5,8,20,0.88)"),backdropFilter:_g2756()?undefined:"blur(5px)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:40}}>
                   <div style={{fontSize:34,marginBottom:8,filter:"drop-shadow(0 0 14px rgba(245,158,11,0.7))"}}>⚽</div>
-                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:10}}>Verso il fischio d'inizio</div>
+                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:_g2756()?"#fff":"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:10}}>Verso il fischio d'inizio</div>
                   <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",letterSpacing:0.5,minHeight:18,textAlign:"center",padding:"0 20px"}}>{_kh[holdTick%_kh.length]}</div>
                   <div style={{marginTop:14,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-                    <div style={{height:"100%",width:"40%",background:"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/>
+                    <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/>
                   </div>
                 </div>);})()}
               {corpiHold232&&!att196&&!kickoffHold&&!paused&&phase==="playing"&&!vis204&&(attesa241On()?(()=>{/* [giro 20 PO-241] schede vere al posto della scritta tecnica */
