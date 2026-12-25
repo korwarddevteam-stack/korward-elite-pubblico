@@ -947,6 +947,28 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2852 | 25/12 | giro 2625: pullman scoperto della parata: passaruota, ruote, retro | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
 | PO-2891 | 25/12 | giro 2664: sul pullman della festa l'eroe ha il suo viso | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
 | PO-2898 | 25/12 | giro 2671: fiducia del mister con le cinque tacche anche nel Club | giro (treno 25/12) | FATTO — su main con la 7.999.715 (25/12) | — | — | — | — |
+| PO-2606 | 25/12 | giro 2379: contrasti: la gamba dal lato del pallone | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2607 | 25/12 | giro 2380: allungo: soglia riparata | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2608 | 25/12 | giro 2381: aeroplano: ali che si inclinano in virata, gomiti morbidi | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2760 | 25/12 | giro 2533: dopo una finta riuscita l'eroe non torna indietro | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2807 | 25/12 | giro 2580: murale della squadra | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2808 | 25/12 | giro 2581: accademia a tre livelli | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2809 | 25/12 | giro 2582: il ragazzo dell'accademia si allena con la prima squadra | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2822 | 25/12 | giro 2595: prime volte | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2823 | 25/12 | giro 2596: autografi e infermeria non si aprono insieme | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2844 | 25/12 | giro 2617: pressing e chiamata in corsa alla velocita' giusta | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2858 | 25/12 | giro 2631: storia delle scelte | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2859 | 25/12 | giro 2632: colloqui che si ricordano | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2860 | 25/12 | giro 2633: colloqui del mister | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2861 | 25/12 | giro 2634: ritorni della settimana | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2862 | 25/12 | giro 2635: scelte che tornano partono dalla risposta di allora | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2866 | 25/12 | giro 2639: camera piu' vicina sul colpo di testa | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2892 | 25/12 | giro 2665: zona mista: colori della figurina | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2893 | 25/12 | giro 2666: niente puntini scuri sulle mani con la tuta | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2899 | 25/12 | giro 2672: ogni tifoso cambia gesto dopo il gol | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2900 | 25/12 | giro 2673: nessuna testa nel tetto | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2901 | 25/12 | giro 2674: aste e sciarpe in mano a qualcuno | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
+| PO-2914 | 25/12 | giro 2687: pressing e chiamata oltre 5 u/s con la clip dello scatto | giro (treno 25/12) | FATTO — su main con la 7.999.716 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
