@@ -15901,3 +15901,47 @@ function AutografiScena883({aut,player,onFine}){
       <button data-cpm="salta883" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);
 }
+/* ══ [giri 2569-2582 · PO-2796, Antonio 25/12 13:01 Roma: «Le scelte nell'ufficio o con la gente devono anche mostrare ogni tanto, oppure per
+   determinate cose, delle scene 3D che fanno vedere la conseguenza»] LA SCENA DOPO UNA SCELTA: il pezzo comune ══
+   Tre parti, tutte qui; in CareerApp (src/18) c'e' solo `apriScena2569(famiglia,chiave,dati)`:
+   - SCENE2569: famiglia → {comp, chiavi:{chiave:{sempre,varianti}}}. Una famiglia nuova = una riga (registraScene2569). `comp` riceve
+     {sc,player,onFine}, copre lo schermo, porta data-cpm="scelta2569" sul velo e chiama onFine da solo a fine tempo o con «Salta»;
+   - decidi2569: SE mostrarla. Una chiave si vede la prima volta; mai due scene nella stessa settimana («mai due di fila»), salvo le chiavi
+     `sempre` (matrimonio, nascita, casa al mare: succedono una volta sola). La variante gira: mai la stessa due volte di fila in una famiglia;
+   - la memoria e' player.scene2569 {v:{«fam.chiave»:volte}, u:{s,w}, n:{fam:ultima variante}}: pigra, un salvataggio vecchio non la ha e va bene.
+   Nessun effetto di gioco: soldi, morale e fiducia li da' la scelta, prima e senza la scena.
+   Sul banco (?cpmtest=1) spenta salvo window.__CPM_SCENE2569. Rosso window.__CPM_NO_G2569 = nessuna scena (com'era). Testimone __CPM_G2569W. */
+function _g2569(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2569);}catch(_e){return true;}}
+const SCENE2569={};
+function registraScene2569(fam,comp,chiavi){SCENE2569[fam]={comp,chiavi:chiavi||{}};}
+function decidi2569(p,fam,k){try{
+  if(!_g2569()||typeof THREE==='undefined'||!p)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SCENE2569))return null;
+  const F=SCENE2569[fam],K=F&&F.chiavi[k];if(!K)return null;
+  const m=p.scene2569||{},v=m.v||{},s=p.season||1,w=p.week||1,id=fam+'.'+k;
+  if(!K.sempre){if(v[id])return null;if(m.u&&m.u.s===s&&m.u.w===w)return null;}
+  const N=Math.max(1,K.varianti||1),nk=N>1?id:fam,pr=(m.n||{})[nk];let vr=N>1?Math.abs(hashStr(String(p.name||'x')+'|'+id+'|'+s+'|'+w))%N:0;if(N>1&&vr===pr)vr=(vr+1)%N;
+  return {variante:vr,memoria:{v:{...v,[id]:(v[id]||0)+1},u:{s,w},n:{...(m.n||{}),[nk]:vr}}};
+}catch(_e){return null;}}
+/* una scena che si rompe non deve fermare la carriera: si chiude e basta */
+class Rete2569 extends React.Component{constructor(p){super(p);this.state={ko:false};}static getDerivedStateFromError(){return {ko:true};}
+  componentDidCatch(e){try{if(typeof window!=='undefined')(window.__CPM_G2569W=window.__CPM_G2569W||{}).errore=String(e&&e.message||e).slice(0,160);}catch(_e){}setTimeout(()=>{try{this.props.onFine&&this.props.onFine();}catch(_e){}},0);}
+  render(){return this.state.ko?null:this.props.children;}}
+function SceltaScena2569({sc,player,onFine}){const F=sc&&SCENE2569[sc.fam];if(!F||!F.comp)return null;const C=F.comp;
+  return <Rete2569 onFine={onFine}><C sc={sc} player={player} onFine={onFine}/></Rete2569>;}
+/* il velo comune: titolo, scena (children), «Salta» 64x44, chiusura da sola a fine tempo (il tempo sotto il velo di caricamento non conta) */
+function Velo2569({titolo,sopra="Fuori dal campo",riga=null,durata=7000,onFine,children,fondo="#0d1220"}){
+  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=come;W.tFine=performance.now();}catch(_e){}onFine&&onFine();};
+  React.useEffect(()=>{const VL=_vl2055();const t0=performance.now();let lim=t0+durata;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=null;W.t0=t0;W.titolo=titolo;}catch(_e){}
+    const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);
+  return(
+    <div data-cpm="scelta2569" style={{position:"fixed",inset:0,zIndex:10001,background:fondo,overflow:"hidden"}}>
+      {children}
+      <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 22px",background:"linear-gradient(180deg,rgba(0,0,0,0.62),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
+        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.85}}>{sopra}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{titolo}</div>
+      </div>
+      {riga&&<div data-cpm="riga2569" style={{position:"absolute",left:0,right:0,bottom:0,padding:"40px 18px max(20px, env(safe-area-inset-bottom))",background:"linear-gradient(0deg,rgba(0,0,0,0.72),rgba(0,0,0,0))",color:"#fff",fontSize:FS.body,lineHeight:1.45,pointerEvents:"none"}}>{riga}</div>}
+      <button data-cpm="salta2569" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
+    </div>);
+}
+if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P2569={decidi:decidi2569,SCENE:SCENE2569,Scelta:SceltaScena2569};}catch(_e){}}
