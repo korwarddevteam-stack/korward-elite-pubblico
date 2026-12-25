@@ -27,3 +27,14 @@
 Prima dell'unione col 713: matrimonio-708, acquisti-528, acquisti-759, impegni-863, ufficio-1258, save-compat, design-system, career-critical, griglia-mobile verdi.
 Dopo l'unione, rifatti: scelte-2569, regia-2593, vita-2570, braccia-vita-2570, mappa-unica.
 Memoria: otto aperture e chiusure di fila, 19-22 MB stabili, nessuna tela rimasta. Non provato su un telefono vero.
+
+## Terza revisione (25/12, pomeriggio): lei è viva
+
+- **Prima:** nelle scene con la compagna lei stava rigida, braccia lungo i fianchi, sguardo in camera, nessuna espressione.
+- **Sorriso** (`sorrideDonna2570`): gli angoli della bocca del suo modello salgono di 5,6 mm e si allargano, le guance si alzano. Si copia la geometria del viso di quella scena, che si libera alla chiusura.
+- **Braccia** (`tiene2570`): in coppia tiene una mano sul petto di lui e un braccio dietro la sua vita; col figlio o la carrozzina una mano è lungo il fianco. I due punti sono presi sul busto di lui e lo seguono quando si gira.
+- **Sguardi** (`sguardi2570`): per circa tre secondi si guardano negli occhi, poi tornano verso la camera. Col figlio guardano lui, con le chiavi in mano guardano le chiavi. Alla nascita lei alza gli occhi quando lui la guarda.
+- **Testi:** tolte tre ripetizioni («Fuori dal campo» di serie, «È nato», «siete sposati»).
+- **Misure** (`braccia-vita-2570`, 16 scene): polso di lei al massimo 44 gradi, mano di lui sulla spalla al massimo 46, gomiti fra 55 e 162 dove il braccio è alzato. Il guardiano ora pretende anche il sorriso e la testa girata (39-67 gradi misurati).
+- **Memoria** (`memoria-2570`, nuovo): 8 scene aperte e chiuse per tre giri di fila: 24 contesti grafici chiusi su 24, nessuna tela rimasta, 718 oggetti 3D in tutti e tre i giri, memoria 20,6 · 20,6 · 20,8 MB. Il braccio rosso (chiusura del contesto tolta) viene visto.
+- **Non provato:** telefono vero, gate completo 14/14, carriera intera. Il figlio non sorride ancora.
