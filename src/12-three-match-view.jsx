@@ -818,14 +818,18 @@ function _braccio1025(root,lato){if(!root)return null;const u=root.userData||(ro
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='upperarm_'+lato)B.U=b;else if(b.name==='clavicle_'+lato)B.C=b;else if(b.name==='lowerarm_'+lato)B.F=b;else if(b.name==='hand_'+lato)B.H=b;}
     if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});u[K]=R;return R;}
 function _dis1025(root){try{if(!root||!root.userData)return;for(const K of ['a1025l','a1025r']){const B=root.userData[K];if(!B)continue;for(const b of [B.U,B.F,B.C]){if(!b)continue;const u=b.userData;if(u.q1025o){if(b.quaternion.equals(u.q1025o))b.quaternion.copy(u.q1025i);u.q1025o=null;}}}}catch(_e){}}
-function _ik1025(B,tgt,w,giu){try{if(!B||!(w>0))return false;const T=THREE;const W=_w1025||(_w1025={s:new T.Vector3(),el:new T.Vector3(),hn:new T.Vector3(),D:new T.Vector3(),e:new T.Vector3(),e2:new T.Vector3(),nr:new T.Vector3(),pp:new T.Vector3(),t:new T.Vector3(),q:new T.Quaternion(),pw:new T.Quaternion(),uw:new T.Quaternion(),lw:new T.Quaternion()});
+/* [giro 2222 / PO-2449, rosso __CPM_NO_G2222, guardiano tuffo-braccio-2000] NEL TUFFO IL GOMITO NON CAMBIA LATO. Sulla presa il pallone e' a mezzo braccio dalla spalla e la mano della clip gli sta quasi davanti:
+   il lato del gomito preso dalla clip si ribaltava da un fotogramma all'altro (omero destro 104 gradi a 1,16 s). Ora il lato del gomito gira al massimo di 420 gradi al secondo di scena, dal lato del fotogramma prima. */
+function _polo2222(B,P,pp,D){if(!P||(typeof window!=='undefined'&&window.__CPM_NO_G2222))return;const u=B.U.userData,T=THREE;let q=u.p2222;if(!q||q.k!==P.k){u.p2222={k:P.k,v:pp.clone()};return;}
+  const a=q.v.clone().addScaledVector(D,-q.v.dot(D));if(a.lengthSq()>1e-3){a.normalize();const an=Math.atan2(D.dot(new T.Vector3().crossVectors(a,pp)),a.dot(pp)),m=7.33*Math.max(P.dt||0,0.001);if(Math.abs(an)>m)pp.copy(a.applyAxisAngle(D,Math.sign(an)*m));}q.v.copy(pp);}
+function _ik1025(B,tgt,w,giu,P2222){try{if(!B||!(w>0))return false;const T=THREE;const W=_w1025||(_w1025={s:new T.Vector3(),el:new T.Vector3(),hn:new T.Vector3(),D:new T.Vector3(),e:new T.Vector3(),e2:new T.Vector3(),nr:new T.Vector3(),pp:new T.Vector3(),t:new T.Vector3(),q:new T.Quaternion(),pw:new T.Quaternion(),uw:new T.Quaternion(),lw:new T.Quaternion()});
   B.U.parent.updateWorldMatrix(true,true);for(const b of [B.U,B.F]){const u=b.userData;(u.q1025i||(u.q1025i=new T.Quaternion())).copy(b.quaternion);}
   B.U.getWorldPosition(W.s);B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.t.lerpVectors(W.hn,tgt,w);
   const a1=W.el.distanceTo(W.s),b1=W.hn.distanceTo(W.el);if(a1<1e-5||b1<1e-5)return false;
   W.D.subVectors(W.t,W.s);let dl=W.D.length();if(dl<1e-5)return false;W.D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-3,dl));
   W.e2.subVectors(W.el,W.s);W.nr.crossVectors(W.e2,W.e.subVectors(W.hn,W.s));if(W.nr.lengthSq()<1e-10)W.nr.set(0,1,0).cross(W.D);
   if(giu&&giu.isVector3){/* [giro 1580] polo dato: il gomito va da quella parte (sopra la spalla dell'altro, o sotto il suo braccio) */W.pp.copy(giu).addScaledVector(W.D,-giu.dot(W.D));}else if(giu){/* [giro 1031] gomito verso il basso: col braccio quasi teso il piano preso dalla clip si ribaltava da un fotogramma all'altro (mano che saltava di 7 cm, misurato) */W.pp.set(0,-1,0).addScaledVector(W.D,W.D.y);if(W.pp.lengthSq()<1e-8)W.pp.copy(W.e2).addScaledVector(W.D,-W.e2.dot(W.D));}else{
-  W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();}if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();
+  W.pp.crossVectors(W.nr,W.D);if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();if(W.pp.dot(W.e2)<0)W.pp.negate();_polo2222(B,P2222,W.pp,W.D);}if(W.pp.lengthSq()<1e-12)return false;W.pp.normalize();
   const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
   W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);
   W.q.setFromUnitVectors(W.e2.normalize(),W.nr.copy(W.e).normalize());B.U.getWorldQuaternion(W.uw);B.U.parent.getWorldQuaternion(W.pw);
@@ -854,7 +858,7 @@ function _ikMix2000(B,tgt,w,giu,tuffo){if(typeof window!=='undefined'&&window.__
   if(!B||!(w>0))return false;
   if(tuffo)try{const T=THREE,s0=B.U.getWorldPosition(new T.Vector3()),e0=B.F.getWorldPosition(new T.Vector3()),h0=B.H.getWorldPosition(new T.Vector3());const L=s0.distanceTo(e0)+e0.distanceTo(h0);
     if(L>1e-5){const q=clamp((s0.distanceTo(tgt)/L-0.25)/0.20,0,1);w*=q*q*(3-2*q);}}catch(_e){}
-  if(!(w>0.01))return false;if(!_ik1025(B,tgt,1,giu))return false;if(w>=0.999)return true;
+  if(!(w>0.01))return false;if(!_ik1025(B,tgt,1,giu,tuffo))return false;if(w>=0.999)return true;
   try{for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;const q=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(q,w);(u.q1025o||(u.q1025o=new THREE.Quaternion())).copy(b.quaternion);}B.U.updateMatrixWorld(true);}catch(_e){}return true;}
 /* [giro 1031] a piedi fermi l'abbraccio si prende allungando la spalla: la clavicola ruota verso il bersaglio (al massimo 22 gradi, col
    peso dell'abbraccio) prima dell'IK del braccio. Si disfa con _dis1025 (B.C). */
@@ -22564,7 +22568,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{const _S85=sr.current._so85;if(_S85){const _a=(glbAvatars||[]).find(a=>a&&a.proc===_S85.gk),_r=_a&&(_a.visualRoot||_a.root);if(_r&&(_a._gName==='dive'||_a._gName==='block'||(_S85.presa&&_a._gName==='catch'))){_a.root.updateMatrixWorld(true);
         const _t=_S85.gk._t85||(_S85.gk._t85=new THREE.Vector3());_t.set(_S85.x,_S85.y,_S85.z);const _q=_S85.f<1?clamp((_S85.f-0.68)/0.28,0,1):clamp(1-(_S85.t-0.05)/0.35,0,1),_w=_q*_q*(3-2*_q);
         if(_a._hips73){const _h=_a._hips73.getWorldPosition(new THREE.Vector3());if(_S85.f>=1&&_S85.gk._h85&&_S85.gk._h85.k===_S85.k)_t.add(_h).sub(_S85.gk._h85.p);else _S85.gk._h85={k:_S85.k,p:_h};}
-        if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize(),_g85=_t.clone().addScaledVector(_s,0.2);_g85.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g85,_w);if(_ikMix2000(B,_g85,_w,undefined,_a._gName==='dive'))n++;}_a._ik1680=n;}}}}catch(_e1685){}
+        if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize(),_g85=_t.clone().addScaledVector(_s,0.2);_g85.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g85,_w);if(_ikMix2000(B,_g85,_w,undefined,_a._gName==='dive'&&{k:_S85.k,dt:aDt}))n++;}_a._ik1680=n;}}}}catch(_e1685){}
       try{const _g=awayGkMesh,_M=_g&&_g._m1680;if(_M&&!sr.current._so85&&_M.k===sr.current._actSitKey403&&P.matchPhase==='hl_result'&&oppMesh===_g&&(oppActType==='gk_dive'||(oppActType==='gk_block'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1682)))){
         /* [giro 1682 PO-1909, rosso __CPM_NO_G1682, guardiano mani-riflesso-1682] anche nel riflesso in piedi (gk_block) il pallone si prende con le mani */
         const _rif82=oppActType==='gk_block';const _a=(glbAvatars||[]).find(a=>a&&a.proc===_g),_r=_a&&(_a.visualRoot||_a.root);if(_r&&_a._gName===(_rif82?'block':'dive')){_a.root.updateMatrixWorld(true);
@@ -22577,7 +22581,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
              col peso pieno, e l'omero girava di 145 gradi in un fotogramma. Ora lo insegue in 0,08 s. */
           if(!(typeof window!=='undefined'&&window.__CPM_NO_G2000)){if(!_M.tq)_M.tq=_t.clone();else _M.tq.lerp(_t,1-Math.exp(-aDt/0.08));_t.copy(_M.tq);}
           if(_w>0.01){let n=0;for(const l of ['l','r']){const B=_braccio1025(_r,l);if(!B)continue;const _s=B.U.getWorldPosition(new THREE.Vector3()).sub(_t).normalize();
-              const _g80=_t.clone().addScaledVector(_s,0.2);_g80.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g80,_w);if(_ikMix2000(B,_g80,_w,undefined,!_rif82))n++;}
+              const _g80=_t.clone().addScaledVector(_s,0.2);_g80.y+=(l==='l')===(oppDiveDir<0)?0.09:-0.09;_clav1031(B,_g80,_w);if(_ikMix2000(B,_g80,_w,undefined,!_rif82&&{k:_M,dt:aDt}))n++;}
             _a._ik1680=n;}}}}catch(_e1680){}
       /* [giro 1281 PO-1508 — STACCO SULL'AREA DOPO IL TUO CROSS, rosso __CPM_NO_G1281] Dopo un cross riuscito dell'eroe la regia restava
          dietro di lui e la conclusione del compagno (testa, parata) si vedeva minuscola in cima allo schermo. Decisione di regia (22/12):
