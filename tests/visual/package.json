@@ -381,6 +381,7 @@
     "outcome-not-goal": "node outcome-not-goal-test.mjs",
     "ball-jump-census": "node ball-jump-census.mjs",
     "salti-691": "CPM_SCENES=4 CPM_DT691=1 CPM_SALTO691=1 CPM_CPU691=3 node ball-jump-census.mjs",
+    "tiro-lontano-2492": "node tiro-lontano-2492.mjs",
     "saltato-prato-2491": "node saltato-prato-2491.mjs",
     "velo-nero-2372": "node velo-nero-2372.mjs",
     "aperture-748": "CPM_SCENES=3 CPM_G748=1 node ball-jump-census.mjs",
