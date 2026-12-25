@@ -1043,6 +1043,12 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2970 | 25/12 | giro 2743: duello perso senza coprire l eroe | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
 | PO-2977 | 25/12 | giro 2750: linguetta dei cartellini dopo la scelta | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
 | PO-2978 | 25/12 | giro 2751: nome intero dell avversario sul tasto Gioca | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2527 | 25/12 | giro 2300: pallone rinviato coerente nel lotto degli highlight | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2911 | 25/12 | giro 2684: scivolata sulle ginocchia visibile | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2968 | 25/12 | giro 2741: niente riga chiara sulla cima dei ricci | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2971 | 25/12 | giro 2744: cross dal fondo con porta e portiere nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2979 | 25/12 | giro 2752: titolo dopo il provino sull interesse dei club | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2988 | 25/12 | giro 2761: contrasto perso con avversario e pallone nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
