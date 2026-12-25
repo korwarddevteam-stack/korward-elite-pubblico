@@ -295,7 +295,8 @@ function PostoToast1937({alto,basso,calc,chiave,children}){
     const misura=()=>{try{const box=ref.current&&ref.current.firstChild;if(!box)return;const q=box.getBoundingClientRect();if(!(q.height>0))return;const H=window.innerHeight||0,h=q.height;
       const bs=[...document.querySelectorAll('button,[role=button]')].filter(b=>!box.contains(b)&&!(b.closest&&b.closest('.cpm-nav-bar')));
       const conta=(t,bt,piccoli)=>bs.filter(b=>{const r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;if(!piccoli&&r.width<60)return false;return r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;}).length;
-      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const v=nB>0&&nT<nB;setSu(x=>x===v?x:v);
+      const nB=conta(H-basso-h,H-basso,true),nT=conta(14,14+h,false);const _pr2759=(t,bt)=>window.__CPM_NO_G2759?false:bs.some(b=>{if(!/\b(Gioca|Simula|Vivi la settimana|Avanza)/i.test(b.textContent||''))return false;const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&r.left<q.right&&r.right>q.left&&r.top<bt&&r.bottom>t;});/* [giro 2759 · PO-2986] il tasto principale vale piu' di tutto: se sta sotto l'avviso in basso e non in alto, l'avviso sale (prima, a parita' di tasti coperti, restava su Gioca) */
+      const _bp=_pr2759(H-basso-h,H-basso),_tp=_pr2759(14,14+h);const v=(_bp!==_tp)?_bp:(nB>0&&nT<nB);setSu(x=>x===v?x:v);
       try{window.__CPM_T1937={su:v,nB,nT,msg:chiave.slice(0,40)};}catch(_e){}}catch(_e){}};
     misura();const sc=document.querySelector('.cpm-scroll');const on=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(misura);};
     if(sc)sc.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);const iv=setInterval(misura,500);

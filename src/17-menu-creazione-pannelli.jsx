@@ -4771,7 +4771,7 @@ function stanceShift(p){try{
 if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_ONDA7={deriveStances,stanceShift,DRIVER_MORALE};}
 /* [giro 853 · PO-956] «I tuoi seguaci» nel profilo: il contatore, il post da scrivere dopo la partita importante (tre toni)
    e gli ultimi post coi tre commenti dei tifosi. Gli effetti si vedono solo dopo aver pubblicato (direttiva 6.5.4). */
-function SocialProfilo853({player,setPlayer,soloPost}){
+function SocialProfilo853({player,setPlayer,soloPost,nudo}){
   const s=player.social||{},n=seguaci853(player),q=postAperto853(player),ult=(s.ult||[]).slice(0,3),post=(s.post||[])[0]||null;
   const tit={fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.12em",textTransform:"uppercase",color:TINTE.sec};
   const riq={background:TINTE.inc,border:"1px solid "+TINTE.bordo,borderRadius:RAD.md,padding:10,display:"flex",flexDirection:"column",gap:6};
@@ -4791,6 +4791,7 @@ function SocialProfilo853({player,setPlayer,soloPost}){
   /* [giro 1080 · PO-1310] «Si verifica, non credo ci sia» (Antonio 19/12): il post da scrivere stava solo in fondo a Carriera › Profilo.
      Con soloPost la Home mostra il solo riquadro del post aperto (stessi tasti, stesso pubblica853): una sola implementazione. */
   if(soloPost){if(!q)return null;
+    if(nudo)return(<section data-cpm="post-home1310" aria-label="Scrivi un post per i tuoi seguaci" style={{background:TH.card}}>{React.cloneElement(bloccoPost,{style:{...riq,border:"none",borderRadius:0,background:"transparent"}})}</section>);/* [giro 2758] dentro «Da decidere»: la riga dice gia' di cosa si tratta */
     return(<section data-cpm="post-home1310" aria-label="Scrivi un post per i tuoi seguaci" style={{background:TINTE.sup,border:"1px solid "+TINTE.bordo,borderRadius:RAD.lg,padding:14,display:"flex",flexDirection:"column",gap:10}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
         <span style={tit}>📱 I tuoi seguaci</span>
