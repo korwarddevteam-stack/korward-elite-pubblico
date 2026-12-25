@@ -88353,7 +88353,7 @@ const COLLOQUI_2633=[
   ["fondo","mb",0,(d)=>d.giocate>=8&&d.mia>=0&&d.n>=12&&d.mia>=d.n-5&&`Siamo ${_al2456(d.mia+1)} su ${d.n}. Da qui si esce in undici, però qualcuno deve tirare il gruppo. Me lo dai tu questo qualcuno?`,[
     {txt:"✋ Sì. Cominciando da oggi.",ef:{coachTrust:9,fatigue:5,morale:3}},{txt:"👥 In due o tre, non da solo.",ef:{coachTrust:6,morale:5}},{txt:"😬 Prima devo rimettere in piedi me.",ef:{form:6,coachTrust:-1}}]],
   ["assist","em",0,(d)=>d.pa>=4&&d.pa>=d.pg+2&&`${d.pa} assist e ${_gol2456(d.pg)}. Fai felici gli altri, ed è una bella cosa. Però ogni tanto potresti fare felice anche me.`,[
-    {txt:"😂 La prossima la tiro, promesso.",ef:{morale:6,form:4,coachTrust:3}},{txt:"🅰️ Un assist vale quanto un gol.",ef:{coachTrust:3,morale:6}},{txt:"🧭 Mi dica lei quando.",ef:{coachTrust:9,morale:2}}]],
+    {txt:"😂 Alla prossima occasione tiro io, promesso.",ef:{morale:6,form:4,coachTrust:3}},{txt:"🅰️ Un assist vale quanto un gol.",ef:{coachTrust:3,morale:6}},{txt:"🧭 Mi dica lei quando.",ef:{coachTrust:9,morale:2}}]],
   ["precedente","emb",0,(d)=>d.pr&&d.nx&&`Il prossimo è ${artClub1426(d.nx.opponentName,"")}. L'ultima volta contro di loro: ${_vo2633(d.pr.rating)} in pagella${d.pr.goals>0?" e "+_gol2456(d.pr.goals):""}, partita ${d.pr.won?"vinta":d.pr.drew?"pareggiata":"persa"}. Che cosa ti ricordi di quella partita?`,[
     {txt:"🔍 Il lato dove lasciano spazio.",ef:{form:6,coachTrust:5}},{txt:"😤 Chi mi marcava. Benissimo.",ef:{morale:7,form:3}},{txt:"🤷 Niente. Ogni partita è nuova.",ef:{morale:4,coachTrust:3}}]],
   ["piccolo","em",0,(d)=>d.u&&d.u.eta!=null&&d.u.eta<=21&&d.eta>=d.u.eta+4&&`Guarda ${d.u.n} quando si allena: ${d.u.eta} anni, e copia tutto quello che fai. Anche le cose sbagliate. Soprattutto quelle.`,[
