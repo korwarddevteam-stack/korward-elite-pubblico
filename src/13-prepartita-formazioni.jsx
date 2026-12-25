@@ -583,7 +583,7 @@ function _testi917(dallaPanchina){
   return{gioca:"Parti dalla panchina: vedi le formazioni, guardi la gara e giochi dal momento in cui il mister ti chiama in campo.",solo:"Parti dalla panchina: la gara scorre veloce fino al tuo ingresso, poi giochi solo le tue azioni. Il risultato lo decide la stessa partita."};}
   if(!dallaPanchina)return{gioca:"Formazioni, ingresso in campo e tutti i 90 minuti.",solo:"Solo le tue azioni, il resto scorre veloce: stesso risultato."};
   return{gioca:"Dalla panchina: entri quando il mister ti chiama.",solo:"Gara veloce fino al tuo ingresso, poi solo le tue azioni."};}
-function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
+function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,trial2653=false,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
   /* [6.3.3 BUG-WX] meteo/orario REALI (seedati) della partita, passati da LiveMatch → niente più valori
      casuali che cambiavano entrando in campo e a ogni reload. Fallback ai vecchi pick() se assenti. */
   /* [giro 1256 · Antonio 22/12 «bisogna evitarlo assolutamente» lo scorrimento] LA PRE-PARTITA SI ADATTA ALL'ALTEZZA. Dopo ogni disegno,
@@ -672,7 +672,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       <div style={{display:"flex",justifyContent:"center"}}><TeamBadge team={t} size={_cz509?48:56}/></div>
       <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.xs,lineHeight:1.25}}>{t?.name||t?.n}</div>
       <div style={{fontSize:FS.caption,color:mySide===lato?TH.brandText:TH.muted,fontWeight:mySide===lato?FW.bold:FW.regular}}>{(mySide===lato?"La tua squadra · ":"")+(lato==="home"?"Casa":"Ospite")}</div>
-      {exClub&&exClub.side===lato&&<div style={{marginTop:4}}><Badge tone="warn" size="sm">Ex squadra</Badge></div>}
+      {exClub&&exClub.side===lato&&(!via2549(2554)||_via(13))/* [giro 2554 · PO-2781] il bollino solo quando la riga «Il ritorno da ex» non ci sta: dicevano la stessa cosa */&&<div style={{marginTop:4}}><Badge tone="warn" size="sm">Ex squadra</Badge></div>}
       {!_b1240&&(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"":"Gioca: "}{p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
     </div>);
     return(
@@ -715,7 +715,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
             {!_via(3)&&<div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>}
           </div>}
           {scoutReport&&scoutReport.exploits&&<>
-          {scoutReport.exploits.filter((e,i)=>!_via(i>=1?6:11)).map((e,i)=>(
+          {scoutReport.exploits.filter((e,i)=>!_via(i>=1?6:11)&&!(via2549(2554)&&_p381&&e.key&&e.key==={uomo:"dribble",profondita:"through",fasce:"cross"}[_p381.key])/* [giro 2554 · PO-2781] il punto debole su cui e' costruito il piano del mister e' gia' detto dal piano, subito sopra */).map((e,i)=>(
             <div key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:_n1233?"2px 0":_cz509?"3px 0":"5px 0"}}>
               <span style={{width:6,height:6,borderRadius:"50%",background:TH.success,marginTop:_cz509?6:7,flexShrink:0}}/>
               <div style={{fontSize:FS.small,color:TH.text,lineHeight:_cz509?1.4:1.5}}><b>{e.fam}</b> — {e.tip}</div>
@@ -737,7 +737,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       {onSolo243&&_g287()&&<Btn data-cpm="solo-243" data-pesante213="" data-g300={_c300?_c300:undefined} onClick={onSolo243} v="secondary" fw style={{...(_g114()?{minHeight:44}:{}),...(_c300?(_st510||_st509):{})}} data-g509={_k509?"":undefined} data-g510={_k510?"":undefined}>{_lampo510}{_c300?<span data-cpm="solo-300-titolo" style={{display:"block",color:_k510?_tx510:_tit509,fontWeight:FW.black,fontSize:FS.bodyLg,...(_k510?{position:"relative"}:{})}}><span data-cpm="solo-300-icona" data-icona300="⚡" aria-hidden="true" style={_ic510||_ic509}/>Gioca solo i momenti salienti</span>:"Gioca solo i momenti salienti"}{_nota510("solo-243-nota",_T917.solo)}</Btn>}
       <div data-cpm="secondarie-336" style={{display:"flex",gap:SP.sm,alignItems:"stretch"}}>
         {(scoutReport||scoutLoading)&&<Btn data-cpm="analisi-392" onClick={onShowScout} v={_b1240?"secondary":"ghost"} fw style={_b1240?_sec1240:(_g114()?{minHeight:44}:undefined)}>{scoutLoading?"Analisi in corso…":"Analisi dell'avversario"}{_n1233&&_s392&&(!_b1240||!((scoutReport&&scoutReport.exploits)||_p381))&&<span data-cpm="studio392-nota" style={{display:"block",fontSize:FS.caption,color:TH.muted,lineHeight:1.3,fontWeight:FW.regular}}>{_s392.fatto?"✓ Avversario studiato":"🔎 Suggerimento in partita"}</span>}</Btn>}
-        <Btn data-cpm="salta-336" onClick={onSkip} v={_b1240?"secondary":"ghost"} fw style={_b1240?_sec1240:(_g114()?{minHeight:44}:undefined)}>Salta formazioni e ingresso</Btn>
+        {!(trial2653&&_g2653())/* [giro 2653] nei provini due strade bastano: chi ha fretta ha «solo i momenti salienti» e «Salta l'ingresso» nelle formazioni */&&<Btn data-cpm="salta-336" onClick={onSkip} v={_b1240?"secondary":"ghost"} fw style={_b1240?_sec1240:(_g114()?{minHeight:44}:undefined)}>Salta formazioni e ingresso</Btn>}
       </div>{(scoutReport||scoutLoading)&&!_n1233&&_n392}</>):(<>
       <Btn onClick={onContinue} v="primary" size="lg" fw>Vedi le formazioni</Btn>
       <div style={{display:"flex",gap:SP.sm}}>
@@ -1183,11 +1183,12 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
           <span style={{flex:"1 1 auto",minWidth:0,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>Formazioni · {_lbl}</span>
           {euroRound&&<span style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{euroRound}</span>}
         </div>)}
-        <div style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm,marginTop:SP.md}}>
+        {/* [giro 2558 · PO-2785] stemmi e nomi delle due squadre stanno gia' nella fascia di ogni formazione, subito sotto: la riga «A VS B» in testata li ripeteva. Lo spazio va ai campetti (gap204). Rosso __CPM_NO_G2558 */}
+        {!via2549(2558)&&<div data-cpm="vs2558" style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm,marginTop:SP.md}}>
           <div style={{display:"flex",alignItems:"center",gap:SP.sm,minWidth:0}}><TeamBadge team={homeTeam} size={36}/><NomeSquadra182 as="span" team={homeTeam} style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}/></div>
           <span style={{fontSize:FS.body,fontWeight:FW.black,color:TH.faint}}>VS</span>
           <div style={{display:"flex",alignItems:"center",gap:SP.sm,minWidth:0,justifyContent:"flex-end"}}><NomeSquadra182 as="span" team={awayTeam} style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text,textAlign:"right"}}/><TeamBadge team={awayTeam} size={36}/></div>
-        </div>
+        </div>}
       </Card>
       {/* [23/09 POC — collaudo PO «i cognomi vengono tagliati? hai molto spazio, sfruttalo!»] le due formazioni una sotto
           l'altra a tutta larghezza: ogni maglia ha ~85 px di etichetta invece di 38, i cognomi entrano interi */}

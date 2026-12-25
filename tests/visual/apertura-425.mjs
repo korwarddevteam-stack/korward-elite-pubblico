@@ -13,10 +13,9 @@ async function parti(modo) {
   await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(3000);
   const pend0 = await page.evaluate(() => window.__CPM_CAREER.openingPending());
   await page.getByText(/avvia\s*stagione/i).last().click().catch(() => {}); await sleep(1200);
-  const S = await page.evaluate(() => ({ scelta: !!document.querySelector('[data-cpm="apertura-425"]'), passo: /Passo 1 di/.test(document.body.innerText) }));
+  const S = await page.evaluate(() => ({ scelta: !!document.querySelector('[data-cpm="apertura-425-avvia"]') && !!document.querySelector('[data-cpm="apertura-425-completa"]'), passo: /Passo 1 di/.test(document.body.innerText) }));
   let V = {};
-  if (S.scelta && modo === 'veloce') {
-    await page.locator('[data-cpm="apertura-425-veloce"]').first().click(); await sleep(600);
+  if (S.scelta && modo === 'veloce') { /* [giro 2654] la schermata unica si apre subito, senza la finestra della scelta */
     V = await page.evaluate(() => ({ modale: !!document.querySelector('[data-cpm="apertura-425-veloce"]'), voci: [...document.querySelectorAll('[data-voce425]')].map(e => e.dataset.voce425), over: document.documentElement.scrollWidth > 412 }));
     if (!ROSSO) await page.screenshot({ path: process.env.CPM_SHOT || '/tmp/apertura-425.png' });
     await page.locator('[data-cpm="apertura-425-avvia"]').first().click(); await attendiSalvataggio543(page, { motivo: 'apertura-425 r.21' });

@@ -16,7 +16,8 @@ async function pagina(rosso) {
 }
 /* inquadratura ferma, uguale nei due bracci: [camera, mira, fov] */
 const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], 'club'], pullman: ['Pullman1020', [[-17, 3, 10.5], [14.4, 2.4, -6.3], 74], 'opp'], autografi: ['AutografiStage883', null, 'club'],
-  presentazione: ['PresentationStage3D', null, 'club', { youth: true, beat: 2, total: 6, seed: 7 }], aereo: ['Aereo1348', null, 'opp'], ufficio: ['UfficioStage862', null, 'club', { coachName: 'Rinaldi', tema: 'fiducia' }] };/* [giro 2512] */
+  presentazione: ['PresentationStage3D', null, 'club', { youth: true, beat: 2, total: 6, seed: 7 }], aereo: ['Aereo1348', null, 'opp'], ufficio: ['UfficioStage862', null, 'club', { coachName: 'Rinaldi', tema: 'fiducia' }],/* [giro 2512] */
+  scuola: ['ImpegnoStage863', null, 'club', { tipo: 'scuola', nome: 'Marco Ferrante', stagione: 1 }] };/* [giro 2599] */
 async function braccio(scena, rosso) {
   const page = await pagina(rosso), [comp, camera, chi, extra] = SCENE[scena];
   await page.evaluate(({ comp, chi, id, extra }) => {
@@ -50,8 +51,16 @@ try {
   if (A0.manca.length) no(`A club senza citta': ${A0.manca}`); const A = A0.out;
   for (const r of A) { const o = r.ore; if (!r.club) no(`A ${r.id}: nessun club con questo id`); if (r.segni.length) no(`A ${r.id}: segni inesistenti ${r.segni}`); for (const h in o) if (!(o[h][0] > .15 && o[h][0] < .9)) no(`A ${r.id} ${h}: coperto ${o[h][0]}`); if (o.day[1] - o.night[1] < 35) no(`A ${r.id}: giorno e notte uguali (${o.day[1]}/${o.night[1]})`); if (Math.max(...Object.values(o).map(v => v[2])) > 400) no(`A ${r.id}: disegno in ${JSON.stringify(o)}`); }
   console.log(`A: ${A.length} citta' · ` + A.slice(0, 6).map(r => r.id + ' ' + JSON.stringify(r.ore)).join(' '));
+  /* (F) [giro 2598 · PO-2825] CIO' CHE E' STATO VERIFICATO SULLE FONTI NON SI PERDE (docs/sviluppo/RAPPORTO-giro2598.md): da che parte sta il mare (-1 sinistra, +1 destra) e
+     l'ordine dei monumenti da sinistra a destra. Il rosso e' la stessa tabella letta allo specchio: deve bocciare ogni riga. */
+  { const FATTI = { napoli: [1], pal: [1, 'cupoleRosse'], marse: [1], sal: [-1], gen: [-1, 'faro', 'castello'], cag: [-1], bar: [-1, 'castello', 'sagrada'], bol: [0, 'dueTorri', 'campanile', 'sanLuca'], cre: [0, 'campanile', 'battistero'], par: [0, 'battistero', 'campanile', 'cupola'],
+      ver: [0, 'campanile', 'castello'], udi: [0, 'campanile', 'palazzo'], bvb: [0, 'torreU', 'gotica', 'torreTv'], che: [0, 'cupola', 'grattacieli', 'ruota', 'bigBen'], bsc: [0, 'torreTv', 'cupola'], liv: [0, 'liver', 'cupola', 'gotica'], hbu: [0, 'gru', 'campanile', 'gotica'], por: [0, 'clerigos', 'ponteArco'], gal: [0, 'minareti', 'galata', 'ponteSospeso'] };
+    const q = await pagina(false), F = await q.evaluate(FATTI => { const C = eval('CITTA2508'), out = []; for (const sp of [1, -1]) for (const id in FATTI) { const c = C[id], [mare, ...ord] = FATTI[id], m = c.mare, riva = !m || m[0] <= -90 && m[1] >= 90 ? 0 : m[0] <= -90 ? -1 : 1, az = {}; for (const s of [...(c.segni || []), ...(c.davanti || [])]) if (!(s[0] in az)) az[s[0]] = s[1] * sp;
+      out.push({ sp, id, ok: riva * sp === mare && ord.every((k, i) => k in az && (!i || az[ord[i - 1]] < az[k])) }); } return out; }, FATTI); await q.context().close();
+    for (const r of F) if (r.sp === 1 && !r.ok) no(`F ${r.id}: mare o monumenti non stanno piu' dove dicono le fonti`); else if (r.sp === -1 && r.ok && !(FATTI[r.id][0] === 0 && FATTI[r.id].length < 3)) no(`F ${r.id}: allo specchio passa lo stesso, il controllo e' cieco`);
+    console.log(`F: ${F.filter(r => r.sp === 1 && r.ok).length}/${Object.keys(FATTI).length} citta' come le fonti · allo specchio ${F.filter(r => r.sp === -1 && r.ok).length}`); }
   const NOME = await (async () => ID)();
-  for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio').split(',')) {
+  for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio,scuola').split(',')) {
     const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms), mpx: Math.min(v1.mpx, v2.mpx), mf: Math.min(v1.mf, v2.mf), tri: Math.min(v1.tri, v2.tri) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms), mpx: Math.min(r1.mpx, r2.mpx), mf: Math.min(r1.mf, r2.mf), tri: Math.max(r1.tri, r2.tri) };
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
     if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (s !== 'ufficio' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
