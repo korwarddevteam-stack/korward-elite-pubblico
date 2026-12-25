@@ -1710,6 +1710,14 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      tocco-670 continua a misurare tackle-3 sul fallo dal banco. Testimone __CPM_G763 (in entrambi i bracci). */
   const _v763=v,_f763=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='fallo'&&a.proc._src598[1]===chiave;
   if(_f763&&!(typeof window!=='undefined'&&window.__CPM_NO_G763)){const p=v.filter(x=>_nm(x)!=='mx-soccer-tackle-3');if(p.length)v=p;}
+  /* [giro 2429 · PO-2656, rosso __CPM_NO_G2429] IL MURO NON FA LA CAPRIOLA. Visto in partita vera (seme 1 scena 1, __CPM_FORCE_KIND=blocked):
+     il difensore che mura il tiro (canale del muro, _src598 'muro' di questa scena) suonava mx-soccer-tackle, che dopo la scivolata cade
+     all'INDIETRO con una gamba e un braccio al cielo (e, con la traslazione tolta dal giro 1996, sul posto: una capriola), poi resta disteso
+     sulla schiena. Sul muro si pesca fra le scivolate che finiscono di fianco a terra (mx-soccer-tackle-2): l'uomo si butta sulla linea,
+     il pallone gli sbatte addosso, si rialza. Le altre scivolate (palla persa, fallo, cronaca) non cambiano. Testimone __CPM_G2429. */
+  const _f2429=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='muro'&&a.proc._src598[1]===chiave;
+  if(_f2429&&!(typeof window!=='undefined'&&window.__CPM_NO_G2429)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
+  if(_f2429&&typeof window!=='undefined'){try{const W=(window.__CPM_G2429=window.__CPM_G2429||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))]});}catch(_e){}}
   const _w763=act=>{if(_f763&&typeof window!=='undefined'){try{const W=(window.__CPM_G763=window.__CPM_G763||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))],scelta:_nm(act)});}catch(_e){}}return act;};
   if(v.length===1)return _w763(_t31(_segna(v[0],(a._gVar&&a._gVar[want])?null:(a._gVar?'unica':'senza-varianti'))));
   a._gN23=(a._gN23||0)+1;let act=v[hashStr(String(chiave||'')+'|'+ai+'|'+want+'|'+a._gN23)%v.length]||base;
@@ -4184,14 +4192,21 @@ function ThreeMatchView(props){
       for(let x=0;x<=2048;x+=32){const y=_hz70-22-28*Math.sin(x/2048*Math.PI*4+_sd70%7)-14*Math.sin(x/2048*Math.PI*11+1.3);_x70.lineTo(x,y);}
       _x70.lineTo(2048,512);_x70.closePath();_x70.fill();
       _x70.fillStyle=_sil70;
-      if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
+      /* [giro 2476] monumenti con volume e dettagli; con la foschia si dipinge a parte, o le parti si vedrebbero una attraverso l'altra */
+      const _f2476=tipo=>{if(!(_c76&&_g2476()))return false;let c=_x70,d=null;if(_nebbia70){d=document.createElement("canvas");d.width=2048;d.height=512;c=d.getContext("2d");}
+        c.save();let o=null;try{o=fondale2476(c,tipo,_hz70,tod,_r76);}finally{c.restore();}if(d){_x70.drawImage(d,0,0);d.width=d.height=1;}
+        try{if(typeof window!=='undefined')window.__CPM_FONDALE2476={tipo,...o};}catch(_e){}return true;};
+      if(typeof window!=='undefined')window.__CPM_FONDALE2476=null;
+      if(_f1239==="mare"&&_f2476("mare")){}
+      else if(_f1239==="mare"){/* il mare davanti alle colline, gru del porto e un faro; la citta' e' bassa */
         _x70.fillStyle=tod==="day"?"#5d84a6":tod==="dusk"?"#3a2440":"#050a16";_x70.fillRect(0,_hz70-34,2048,34);
         if(tod!=="day"){_x70.fillStyle="rgba(255,210,150,0.35)";for(let i=0;i<60;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,6+_r70()*14,1);}
         else{_x70.fillStyle="rgba(255,255,255,0.35)";for(let i=0;i<50;i++)_x70.fillRect(_r70()*2048,_hz70-30+_r70()*28,8+_r70()*16,1);}
         _x70.fillStyle=_sil70;for(let i=0;i<5;i++){const cx=200+i*380+_r70()*120,h=70+_r70()*30;_x70.fillRect(cx,_hz70-34-h,4,h);_x70.fillRect(cx-30,_hz70-34-h,70,4);_x70.fillRect(cx+34,_hz70-34-h,2,h*0.5);}
         const fx=1700+_r70()*200;_x70.fillRect(fx,_hz70-34-62,9,62);if(tod!=="day"){_x70.fillStyle="rgba(255,240,180,0.95)";_x70.fillRect(fx-2,_hz70-34-68,13,6);_x70.fillStyle=_sil70;}
         let x=0;while(x<2048){const w=22+_r70()*40,h=14+_r70()*30;_x70.fillRect(x,_hz70-h,w,h+72);x+=w+_r70()*30;}
-      }else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
+      }else if(_paese70&&_f2476("paese")){}
+      else if(_paese70){/* provincia: alberi e case basse, qualche finestra accesa, un campanile */
         let x=0;while(x<2048){const w=18+_r70()*30;
           if(_r70()<0.62){const h=16+_r70()*26;_x70.beginPath();_x70.ellipse(x+w/2,_hz70-h*0.55,w*0.55,h*0.6,0,0,Math.PI*2);_x70.fill();_x70.fillRect(x+w/2-2,_hz70-h*0.2,4,h*0.2+72);}
           else{const h=14+_r70()*16;_x70.fillRect(x,_hz70-h,w,h+72);_x70.beginPath();_x70.moveTo(x-3,_hz70-h);_x70.lineTo(x+w/2,_hz70-h-9);_x70.lineTo(x+w+3,_hz70-h);_x70.fill();
@@ -4206,10 +4221,10 @@ function ThreeMatchView(props){
           if(_r70()<0.2)_x70.fillRect(x+w*0.5,_hz70-h-14,2,14);
           if(_nt70){for(let wy=_hz70-h+6;wy<_hz70-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(_r70()<0.18){_x70.fillStyle=_r70()<0.8?"rgba(255,214,140,0.8)":"rgba(170,210,255,0.75)";_x70.fillRect(wx,wy,2,3);}_x70.fillStyle=_tc1239;}
           x+=w+(_r70()<0.3?_r70()*16:0);}
-        if(_f1239==="duomo"){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
+        if(_f1239==="duomo"&&!_f2476("duomo")){/* la cupola e due campanili in mezzo ai palazzi */const cx=700+_r70()*600;if(tod==="day")_x70.fillStyle="#a07a62";
           _x70.fillRect(cx-60,_hz70-150,120,150);_x70.beginPath();_x70.ellipse(cx,_hz70-150,62,70,0,Math.PI,0);_x70.fill();_x70.fillRect(cx-6,_hz70-232,12,16);
           [-150,150].forEach(d=>{_x70.fillRect(cx+d-11,_hz70-210,22,210);_x70.beginPath();_x70.moveTo(cx+d-13,_hz70-210);_x70.lineTo(cx+d,_hz70-245);_x70.lineTo(cx+d+13,_hz70-210);_x70.fill();});}
-        if(_f1239==="grattacieli"){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
+        if(_f1239==="grattacieli"&&!_f2476("grattacieli")){/* il centro direzionale: torri alte e strette, con le finestre */if(tod==="day")_x70.fillStyle="#46617e";
           for(let i=0;i<9;i++){const cx=500+i*120+_r70()*60,w=34+_r70()*30,h=180+_r70()*170;_x70.fillRect(cx,_hz70-h,w,h);if(_r70()<0.5)_x70.fillRect(cx+w/2-1,_hz70-h-26,2,26);
             _x70.fillStyle=_nt70?"rgba(170,210,255,0.55)":"rgba(210,225,240,0.35)";for(let wy=_hz70-h+6;wy<_hz70-6;wy+=9)if(_r70()<0.7)_x70.fillRect(cx+3,wy,w-6,2);_x70.fillStyle=tod==="day"?"#46617e":_sil70;}}
       }
@@ -7471,9 +7486,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           frecce:(x,ox,a,b)=>{for(let i=0;i<32;i++)for(let j=0;j<16;j++){x.fillStyle=(((i+Math.abs(j-7.5)+0.5)>>2)%2)?b:a;x.fillRect(ox+i*8,j*8,8,8);}},
           raggi:(x,ox,a,b)=>{for(let i=0;i<32;i++)for(let j=0;j<16;j++){const dx=(i+0.5)*8-128,dy=132-(j+0.5)*8;const s=Math.floor((Math.atan2(dy,dx)/Math.PI)*12);x.fillStyle=(Math.hypot(dx,dy)<34)?b:((s%2)?b:a);x.fillRect(ox+i*8,j*8,8,8);}},
           sigla:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,0,256,16);x.fillRect(ox,112,256,16);x.fillRect(ox,0,16,128);x.fillRect(ox+240,0,16,128);_txt(x,sig,ox+128,66,200,92,b);},
-          stemma:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,56,256,16);
-            x.beginPath();x.moveTo(ox+84,8);x.lineTo(ox+172,8);x.lineTo(ox+172,72);x.quadraticCurveTo(ox+172,104,ox+128,122);x.quadraticCurveTo(ox+84,104,ox+84,72);x.closePath();x.fill();
-            x.fillStyle=a;x.fillRect(ox+116,8,24,112);x.fillRect(ox+84,40,88,16);},
+          stemma:(x,ox,a,b)=>{const sc=(m)=>{const l=ox+44+m,r=ox+212-m,t=6+m;x.beginPath();x.moveTo(l,t);x.lineTo(r,t);x.lineTo(r,70);x.quadraticCurveTo(r,104-m*0.6,ox+128,124-m);x.quadraticCurveTo(l,104-m*0.6,l,70);x.closePath();x.fill();};
+            x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,0,20,128);x.fillRect(ox+236,0,20,128);sc(0);x.fillStyle=a;sc(13);_txt(x,sig,ox+128,58,124,72,b);},/* [giro 2402] scudo col bordo e la sigla: prima una croce spezzata dalle scale */
           scritta:(x,ox,a,b)=>{x.fillStyle=a;x.fillRect(ox,0,256,128);x.fillStyle=b;x.fillRect(ox,32,256,64);_txt(x,nome||sig,ox+128,66,236,58,a);},
           rombo:(x,ox,a,b)=>{x.fillStyle=b;x.fillRect(ox,0,256,128);x.fillStyle=a;x.beginPath();x.moveTo(ox+128,4);x.lineTo(ox+236,64);x.lineTo(ox+128,124);x.lineTo(ox+20,64);x.closePath();x.fill();_txt(x,sig,ox+128,66,120,56,b);}};
         const _sup=(NT,NZ)=>{const pos=[],uv=[],idx=[];
@@ -7484,13 +7498,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const _mesh=(g,tx)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
           m.visible=false;m.frustumCulled=false;m.renderOrder=6;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);return m;};
         /* [giro 1732 PO-1959] i cartoncini sui posti veri: stesso disegno, stessa zona della curva (t e z di _sup), un quadrato per tifoso */
-        const _tess=(tx,modo)=>{if(!_g1732())return null;try{const F=(sr.current.crowdMats||{}).folla129,Q=F&&F.posti&&F.posti[home?'curvaSud':'curvaNord'];if(!Q||!Q.length)return null;
+        const _tess=(tx,modo)=>{if(!_g1732())return null;try{const F=(sr.current.crowdMats||{}).folla129,_k02=home?'curvaSud':'curvaNord',Q0=F&&F.posti&&F.posti[_k02],V0=Q0&&F.posti[_k02+'V'];let Q=Q0;if(!Q||!Q.length)return null;if(V0&&V0.length){Q=new Float32Array(Q0.length+V0.length);Q.set(Q0);Q.set(V0,Q0.length);}/* [giro 2402 PO-2629 — rosso __CPM_NO_G2402] un cartoncino su ogni posto della coreografia: coi soli posti occupati l'anello di sopra era bucato */
           const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}
           const memo=new Map(),tDi=(x,y)=>{const k=Math.round(x*10)+"|"+Math.round(y*10);let t=memo.get(k);if(t==null){let b=1e9;for(let i=0;i<=NS;i++){const d=(sx[i]-x)*(sx[i]-x)+(sy[i]-y)*(sy[i]-y);if(d<b){b=d;t=i/NS;}}memo.set(k,t);}return t;};
           /* il disegno si misura in ALTEZZA (quello che si vede dal campo), non lungo la pendenza; le scritte stanno tutte in un anello solo: la balconata le spezzerebbe */
           const due=_cg185&&_cg185.tiers>1,A0=(modo==='netta'&&due)?0.03:T0,A1=(modo==='netta'&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
           const m=tessere1732(Q,tx,modo,(x,y,z)=>{const t=tDi(x,y),v=(t<A0||t>A1)?-1:(y+0.4-yA)/(yB-yA+0.8),u=(z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},[(home?1:-1)*0.62/(2*ZW)*(fl?-1:1),0.92/(yB-yA+0.8)]);
-          if(!m)return null;tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
+          if(!m)return null;if(_CPM_TEST){const F0={},a=m.instanceMatrix.array;for(let i=0;i<m.count;i++){const k=Math.round(a[i*16+13]*5);(F0[k]=F0[k]||[]).push(a[i*16+14]);}let bk=0,nb=0;for(const k in F0){const z=F0[k].sort((p,q)=>p-q);for(let i=1;i<z.length;i++){const d=z[i]-z[i-1];if(d>2.2)nb++;bk=Math.max(bk,d);}}G.buco2402=[+bk.toFixed(2),nb,a.some(v=>v!==v)?1:0];}/* [giro 2402] testimone: il vuoto piu' largo in una fila, quanti vuoti oltre la scala, posizioni rotte */tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
         if(id==="gira"){const cv=_tela(512,128),x=cv.getContext('2d');D.pali(x,0,c1,c2);D.fasce(x,256,c2,c1);const tx=_fin(cv);if(_tess(tx,'gira')){G.an244.push((t)=>{tx.offset.x=t/2.4;});return;}}
         else if(id==="scorre"){const cv=_tela(256,128);D.frecce(cv.getContext('2d'),0,c1,c2);const tx=_fin(cv);tx.wrapS=THREE.RepeatWrapping;if(_tess(tx,'scorre')){G.an244.push((t)=>{tx.offset.x=(t*0.07)%1;});return;}}
         else if(id!=="srotola"&&id!=="bandieroni"){const testo=id==='sigla'||id==='scritta'||id==='stemma',cv=testo?_tela(512,256):_tela(256,128),x=cv.getContext('2d');if(testo)x.scale(2,2);_soloCol=true;(D[id]||D.croce)(x,0,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);
@@ -7542,7 +7556,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(_stadHN));
         if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(_stadAN));
         G.id244=_sc.id;
-        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0};}catch(_e){}
+        try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0,buco:G.buco2402||null};}catch(_e){}
       }
       if(_cfg.fumo&&_g1733())G.n1733=1;else if(_cfg.fumo){if(_tifoHome)_mkFumo(true,_tHCol,_hc2);if(_cfg.coreo>=2&&_tifoAway)_mkFumo(false,_tACol,_ac2);}
       if(_cfg.coriandoli){const n=isDesktop?180:80;const p=new Float32Array(n*3),c=new Float32Array(n*3);const cols=[new THREE.Color(_css(_tHCol)),new THREE.Color(_css(_hc2)),new THREE.Color(0xffffff)];
@@ -9653,11 +9667,25 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              fotogrammi (runner, telefono lento) l'inseguitore tappato (1,7 u a fotogramma) o la colla a un corpo lo tenevano dove l'aveva
              lasciato la scena prima: misurato col browser del runner su cross-origine, in scelta a 52-76 u dal crossatore. Solo in
              attacco, solo nell'introduzione (velo scuro con la domanda), solo oltre 12 u. Testimone __CPM_G1565. */
+          /* [giro 2372] solo collaudo, nei due bracci di velo-nero-2372: a stacco finito il pallone viene portato a 25 u dal suo punto, una volta per scena */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST2372&&P.matchPhase==='hl_intro'&&!P.hlDef&&!ballArcActive){let H=sr.current._pr2372;const n=performance.now();if(!H||H.k!==P.hlSitKey)H=sr.current._pr2372={k:P.hlSitKey,t:n,f:0};
+            if(!H.f&&n-H.t>1500&&n-_CUT471.at>(_CUT471.dur||0)+150){H.f=1;ball.position.x=_btX+(_btX>0?-25:25);ball.position.z=_btZ;window.__CPM_PR2372=(window.__CPM_PR2372|0)+1;}}
+          let _fer72=false;
           {const _q1565=Math.hypot(_btX-ball.position.x,_btZ-ball.position.z);
-           if(_q1565>12&&P.matchPhase==='hl_intro'&&!P.hlDef&&!ballArcActive&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565)){
+           const _H72=sr.current._h2372,_ult72=!!_H72&&_H72.k===P.hlSitKey&&!_H72.d&&P.matchPhase!=='hl_intro';if(_ult72)_H72.d=1;/* la domanda finisce prima del nero (telefono molto lento): si va subito, nel primo fotogramma della scelta il pallone e' gia' al suo posto */
+           if(_q1565>12&&(P.matchPhase==='hl_intro'||(_ult72&&/^hl_(move|choose)$/.test(P.matchPhase||'')))&&!P.hlDef&&!ballArcActive&&(!_CPM_TEST||(typeof window!=='undefined'&&window.__CPM_PRESENT===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_G1565)){
+             /* [giro 2372 PO-2599, rosso __CPM_NO_G2372, guardiano velo-nero-2372] MA SOLO A NERO PIENO. MISURATO (aperture-748, terza scena): il colpo cadeva
+                un fotogramma dopo la fine dello stacco, 25,5 u in vista sotto il velo, che e' solo scuro. Se il nero e' passato se ne chiede uno (due al
+                massimo, il primo puo' essere rifiutato) e si salta li' dentro, come lo scatto di scena del giro 1289; tetto 2,2 s, poi si va comunque; sotto i 6 fotogrammi al
+                secondo (misurati su due) non si aspetta: la domanda finirebbe prima del nero (origine-lenta-1565 rosso 7 su 7); il pallone non resta mai lontano. */
+             let _va72=true;if(!_ult72&&!(typeof window!=='undefined'&&window.__CPM_NO_G2372)){try{const n=performance.now(),fd=Math.min(900,Math.max(16,_raw708*1000)),el=document.querySelector('[data-cut758]'),an=el&&el.getAnimations?el.getAnimations()[0]:null;
+               const dd=an?(+(an.effect&&an.effect.getTiming().duration)||(_CUT471.dur||0)):0,ag=an&&an.currentTime!=null?+an.currentTime:-1;
+               if(!(an&&dd>0&&ag>=0.18*dd&&ag+1.5*fd<=0.52*dd)){let H=sr.current._h2372;if(!H||H.k!==P.hlSitKey)H=sr.current._h2372={k:P.hlSitKey,t0:n,r:0};
+                 H.n=(H.n|0)+1;H.m=Math.min(H.m||1e9,fd);if(n-H.t0<2200&&!(H.n>=2&&H.m>=160)){_va72=false;_fer72=true;if(H.n>=2&&H.r<2&&!(n-H.rq<Math.max(500,5*fd))&&(!an||ag+1.5*fd>0.52*dd)){H.r++;H.rq=n;if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(400,12*fd))));}}}}catch(_e){}}
+             if(_va72){if(_H72)_H72.d=1;
              ball.position.x=_btX;ball.position.z=_btZ;if(sr.current._bj0){sr.current._bj0.src='velo1565';sr.current._bj0.srcs.push('velo1565');}
-             if(typeof window!=='undefined'){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;if(_q1565>W.dmax)W.dmax=+_q1565.toFixed(1);}catch(_e){}}}}
-          const _dx=_btX-ball.position.x,_dz=_btZ-ball.position.z,_dd=Math.hypot(_dx,_dz);sr.current._d1567=_dd;
+             if(typeof window!=='undefined'){try{const W=window.__CPM_G1565||(window.__CPM_G1565={n:0,dmax:0});W.n++;{const el=document.querySelector('[data-cut758]'),an=el&&el.getAnimations?el.getAnimations()[0]:null,dd=an&&an.effect?+an.effect.getTiming().duration:0,u=an&&dd?(+an.currentTime||0)/dd:-1;(W.u||(W.u=[])).push(+u.toFixed(2));}if(_q1565>W.dmax)W.dmax=+_q1565.toFixed(1);}catch(_e){}}}}}
+          const _kx72=_fer72?0:1,_dx=(_btX-ball.position.x)*_kx72,_dz=(_btZ-ball.position.z)*_kx72,_dd=Math.hypot(_dx,_dz);sr.current._d1567=_dd;/* [giro 2372] mentre aspetta il nero sta fermo, non rotola via sotto il velo */
           /* [7.515.0 R2/4 — ARBITRO LEGGERO INSEGUITORE/COLLA: audit «62 scrittori, vince l'ultimo»] La firma
              F2 ha scoperchiato 605 fotogrammi/3 partite in cui l'inseguitore muoveva la palla e la COLLA della
              conduzione (7.323, r.~12868) la ricollocava DALLO STESSO fotogramma: lavoro buttato e doppio
@@ -23204,6 +23232,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            del semiquadro e questa chiusura lo portava a -1,22, fuori per 0,4 s proprio mentre ricadeva. Tiro da fuori e largo: eroe, pallone e
            porta insieme chiedono un'ottica oltre il tetto (1,4 volte), e la parte che non ci sta si divideva fra i due bordi. Ora chi supera 0,85
            viene riportato li' girando la camera attorno alla verticale: se tutto non ci sta, resta fuori un pezzo di porta, non l'eroe. */
+        /* [giro 2371] solo collaudo, nei due bracci di quadro-1859: la scena di allora oggi tiene l'eroe in quadro da sola, la prova lo porta fuori di lato (semiquadri) */
+        if(_CPM_TEST&&window.__CPM_OST1859&&Z7&&S7._w1703>0.5&&!S7._on1700&&!_og7){camera.quaternion.premultiply(Z7.q.setFromAxisAngle(Z7.c.set(0,1,0),Math.atan(window.__CPM_OST1859*Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75))));camera.updateMatrixWorld(true);}
         if(Z7&&S7._w1703>0.002&&!S7._on1700&&!_og7&&!(typeof window!=='undefined'&&window.__CPM_NO_G1859)){const tH9=Math.tan(camera.fov*Math.PI/360)*(camera.aspect||0.75),A9=Math.atan((0.93-0.08*Math.min(1,S7._w1703*2))*tH9);/* a peso pieno 0,85: sdraiato il corpo occupa piu' di un punto */
           for(let g=0;g<4;g++){camera.updateMatrixWorld(true);let l9=-9,h9=9,ok9=true;
             for(const y9 of [0.05,1.85]){const v=Z7.v.set(hero.position.x,y9,hero.position.z).applyMatrix4(camera.matrixWorldInverse);if(v.z>-0.3){ok9=false;break;}const a=Math.atan2(v.x,-v.z);l9=Math.max(l9,a-A9);h9=Math.min(h9,a+A9);}
