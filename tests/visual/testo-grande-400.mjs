@@ -33,7 +33,7 @@
                          (`white-space:nowrap; overflow:hidden; text-overflow:ellipsis`) -> deve uscire 1.
      Mai rimettendo un tema (invariante «un tema solo»): nessuna delle due tocca i token.
 
-   Uso:  npm run testo-grande-400        [CPM_SCHERMATE=home,carriera] [CPM_LARG=412] [CPM_FOTO=0] [CPM_ROSSO400=fix|banco]
+   Uso:  npm run testo-grande-400        [CPM_SCHERMATE=home,carriera] [CPM_LARG=412] [CPM_FOTO=0] [CPM_ROSSO400=fix|banco|2256]
          CPM_SCRIVI_NOTI=1 riscrive l'elenco dei noti con cio' che misura (solo a mano, dichiarato nel rapporto).
 */
 import fs from 'node:fs';
@@ -63,6 +63,10 @@ const _fl = (process.env.CPM_LARG || '').split(',').map(x => +x).filter(Boolean)
 const TAGLIE = _fl.length ? TAGLIE_TUTTE.filter(t => _fl.includes(t.w)) : TAGLIE_TUTTE;
 const SCHERMATE = [
   { id: 'home', nome: 'Home' }, { id: 'impostazioni', nome: 'Impostazioni' }, { id: 'carriera', nome: 'Carriera (dashboard)' },
+  /* [giro 2523 · PO-2750] le sotto-schede di Agente e Ufficio (giro 2466, 7.999.710), una schermata per sotto-scheda */
+  { id: 'agente-proc', nome: 'Agente · Procuratore', tab: 'agente', sub: 'Procuratore' }, { id: 'agente-contr', nome: 'Agente · Contratto', tab: 'agente', sub: 'Contratto' },
+  { id: 'agente-merc', nome: 'Agente · Mercato', tab: 'agente', sub: 'Mercato' }, { id: 'ufficio-conto', nome: 'Ufficio · Conto', tab: 'ufficio', sub: 'Conto' },
+  { id: 'ufficio-staff', nome: 'Ufficio · Staff', tab: 'ufficio', sub: 'Staff' }, { id: 'ufficio-prop', nome: 'Ufficio · Proprietà', tab: 'ufficio', sub: 'Proprietà' },
   { id: 'prepartita', nome: 'Pre-partita' }, { id: 'partita', nome: 'Partita (HUD)' }, { id: 'fine-partita', nome: 'Fine partita' },
 ];
 const _fs = (process.env.CPM_SCHERMATE || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -226,7 +230,7 @@ async function apri(browser, port, initArg, query) {
   page.on('pageerror', e => errori.push(String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, initArg);
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true;/* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true; if (r === '2256') { window.__CPM_NO_G2256 = true; window.__CPM_NO_G2257 = true; }/* [giro 2256-2257] barra Gioca, strisce in basso e tabellino col testo grande *//* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   return page;
@@ -249,7 +253,7 @@ if (vuole('home') || vuole('impostazioni')) {
   if (vuole('impostazioni')) { if (await premi(page, 'Opzioni')) await misuraTutte(page, SC('impostazioni')); else nonGiudicate.push('impostazioni: tasto Opzioni non trovato'); }
   await page.close();
 }
-if (vuole('carriera') || vuole('prepartita')) {
+if (vuole('carriera') || vuole('prepartita') || SCHERMATE.some(x => x.sub && vuole(x.id))) {
   const page = await apri(browser, port, { seme: SEME, tema: 'chiaro', rossi: [], save: SAVE }, '?cpmtest=1');
   await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }); } catch (_e) {}
@@ -258,6 +262,12 @@ if (vuole('carriera') || vuole('prepartita')) {
   else {
     await sleep(900); try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (_e) {} await sleep(400);
     if (vuole('carriera')) { await page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(300); await misuraTutte(page, SC('carriera')); }
+    for (const x of SCHERMATE.filter(y => y.sub && vuole(y.id))) {/* [giro 2523] sotto-schede accese sul banco con __CPM_G2466 */
+      await page.evaluate(t => { window.__CPM_G2466 = 1; window.__CPM_CAREER.goTab(t); }, x.tab); await sleep(500);
+      const ok = await page.evaluate(l => { const b = [...document.querySelectorAll('[role=tab],button')].find(e => (e.textContent || '').replace(/\s+/g, ' ').trim().endsWith(l) && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; }, x.sub);
+      await sleep(500); try { await page.evaluate(() => { const s = document.querySelector('.cpm-scroll'); if (s) s.scrollTop = 0; }); } catch (_e) {}
+      if (ok) await misuraTutte(page, x); else nonGiudicate.push(`${x.id}: sotto-scheda «${x.sub}» non trovata`);
+    }
     if (vuole('prepartita')) {
       /* stessa via di griglia-mobile (giro 138/145): il salvataggio di prova non ha una gara di lega alla settimana corrente,
          se ne inietta una contro un club della classifica e si apre la pre-partita con la via del giocatore */
@@ -280,7 +290,7 @@ if (vuole('partita') || vuole('fine-partita')) {
   page.on('pageerror', e => errori.push('partita · ' + String(e.message).slice(0, 120)));
   await installCdnRoutes(page);
   await page.addInitScript(INIT, { seme: SEME, tema: 'chiaro', rossi: [] });
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true;/* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
+  await page.addInitScript(r => { try { localStorage.setItem('cpm-match-speed', '2'); } catch (_e) {} if (r === 'fix') window.__CPM_NO_G400 = true; if (r === '1219') window.__CPM_NO_G1219 = true; if (r === '1232') window.__CPM_NO_G1232 = true; if (r === '2256') { window.__CPM_NO_G2256 = true; window.__CPM_NO_G2257 = true; }/* [giro 2256-2257] barra Gioca, strisce in basso e tabellino col testo grande *//* [giro 1232] tabellino e strisce col testo di sistema grande, come prima *//* [giro 1219] tre colonne fisse nella pre-partita */ }, ROSSO);
   let ok = false;
   try { await openMatch(page, port, { skipLoadAll: true, name: 'Grafica Probe' }); ok = true; } catch (e) { nonGiudicate.push('partita: apertura fallita — ' + String(e.message).slice(0, 80)); }
   if (ok) {

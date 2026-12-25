@@ -2375,7 +2375,7 @@
    }
   },
   "music/menu/429-c-stadio.ogg": {
-   "evento": "nessuno (candidato non scelto dal PO, giro 430)",
+   "evento": "serata di presentazione nei grandi club, ad anni alterni (giro 2562 PO-2789); per il menu il PO ha scelto un altro brano (giro 430)",
    "cc0": true,
    "candidato": "C",
    "titolo": "Fever Stadium (bpm165)",
@@ -2408,7 +2408,7 @@
    }
   },
   "music/menu/429-c-stadio.mp3": {
-   "evento": "nessuno (candidato non scelto dal PO, giro 430)",
+   "evento": "serata di presentazione nei grandi club, ad anni alterni (giro 2562 PO-2789); per il menu il PO ha scelto un altro brano (giro 430)",
    "cc0": true,
    "candidato": "C",
    "titolo": "Fever Stadium (bpm165)",
@@ -2463,6 +2463,814 @@
    "sha256_sorgente": "c2770c121de86b0a7729a394efab83003139821c63cd0082d6bb61ea2ca79d33",
    "nota": "primi 9 s del brano (49,5 s), loudnorm -18 LUFS, dissolvenza finale 1,8 s, ogg 96k + mp3 di riserva",
    "byte": 108818
+  },
+  "sfx/tifo/tamburo-1.ogg": {
+   "evento": "tifo.tamburo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.889,
+   "canali": 2,
+   "byte": {
+    "ogg": 7332,
+    "mp3": 11540
+   }
+  },
+  "sfx/tifo/tamburo-1.mp3": {
+   "evento": "tifo.tamburo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.889,
+   "canali": 2,
+   "byte": {
+    "ogg": 7332,
+    "mp3": 11540
+   }
+  },
+  "sfx/tifo/tamburo-2.ogg": {
+   "evento": "tifo.tamburo-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.848,
+   "canali": 2,
+   "byte": {
+    "ogg": 6710,
+    "mp3": 10964
+   }
+  },
+  "sfx/tifo/tamburo-2.mp3": {
+   "evento": "tifo.tamburo-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.848,
+   "canali": 2,
+   "byte": {
+    "ogg": 6710,
+    "mp3": 10964
+   }
+  },
+  "sfx/tifo/tamburo-solo.ogg": {
+   "evento": "tifo.tamburo-solo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.85,
+   "canali": 1,
+   "byte": {
+    "ogg": 3765,
+    "mp3": 7316
+   }
+  },
+  "sfx/tifo/tamburo-solo.mp3": {
+   "evento": "tifo.tamburo-solo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.85,
+   "canali": 1,
+   "byte": {
+    "ogg": 3765,
+    "mp3": 7316
+   }
+  },
+  "sfx/tifo/rullo-1.ogg": {
+   "evento": "tifo.rullo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.52,
+   "canali": 1,
+   "byte": {
+    "ogg": 2576,
+    "mp3": 4628
+   }
+  },
+  "sfx/tifo/rullo-1.mp3": {
+   "evento": "tifo.rullo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.52,
+   "canali": 1,
+   "byte": {
+    "ogg": 2576,
+    "mp3": 4628
+   }
+  },
+  "sfx/tifo/mani-1.ogg": {
+   "evento": "tifo.mani-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.523,
+   "canali": 2,
+   "byte": {
+    "ogg": 4208,
+    "mp3": 6932
+   }
+  },
+  "sfx/tifo/mani-1.mp3": {
+   "evento": "tifo.mani-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.523,
+   "canali": 2,
+   "byte": {
+    "ogg": 4208,
+    "mp3": 6932
+   }
+  },
+  "sfx/tifo/mani-2.ogg": {
+   "evento": "tifo.mani-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.489,
+   "canali": 2,
+   "byte": {
+    "ogg": 3915,
+    "mp3": 6644
+   }
+  },
+  "sfx/tifo/mani-2.mp3": {
+   "evento": "tifo.mani-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.489,
+   "canali": 2,
+   "byte": {
+    "ogg": 3915,
+    "mp3": 6644
+   }
+  },
+  "sfx/tifo/mani-poche.ogg": {
+   "evento": "tifo.mani-poche",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.49,
+   "canali": 1,
+   "byte": {
+    "ogg": 2478,
+    "mp3": 4436
+   }
+  },
+  "sfx/tifo/mani-poche.mp3": {
+   "evento": "tifo.mani-poche",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 0.49,
+   "canali": 1,
+   "byte": {
+    "ogg": 2478,
+    "mp3": 4436
+   }
+  },
+  "sfx/tifo/coro-1.ogg": {
+   "evento": "tifo.coro-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.971,
+   "canali": 2,
+   "byte": {
+    "ogg": 38125,
+    "mp3": 60500
+   }
+  },
+  "sfx/tifo/coro-1.mp3": {
+   "evento": "tifo.coro-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.971,
+   "canali": 2,
+   "byte": {
+    "ogg": 38125,
+    "mp3": 60500
+   }
+  },
+  "sfx/tifo/coro-2.ogg": {
+   "evento": "tifo.coro-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.952,
+   "canali": 2,
+   "byte": {
+    "ogg": 38368,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-2.mp3": {
+   "evento": "tifo.coro-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.952,
+   "canali": 2,
+   "byte": {
+    "ogg": 38368,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-3.ogg": {
+   "evento": "tifo.coro-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.946,
+   "canali": 2,
+   "byte": {
+    "ogg": 38140,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-3.mp3": {
+   "evento": "tifo.coro-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.946,
+   "canali": 2,
+   "byte": {
+    "ogg": 38140,
+    "mp3": 60212
+   }
+  },
+  "sfx/tifo/coro-ospiti.ogg": {
+   "evento": "tifo.coro-ospiti",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.923,
+   "canali": 2,
+   "byte": {
+    "ogg": 38101,
+    "mp3": 59924
+   }
+  },
+  "sfx/tifo/coro-ospiti.mp3": {
+   "evento": "tifo.coro-ospiti",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 4.923,
+   "canali": 2,
+   "byte": {
+    "ogg": 38101,
+    "mp3": 59924
+   }
+  },
+  "sfx/tifo/grido-1.ogg": {
+   "evento": "tifo.grido-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 1.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 9376,
+    "mp3": 16436
+   }
+  },
+  "sfx/tifo/grido-1.mp3": {
+   "evento": "tifo.grido-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera.py, giro 2693, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera.py",
+   "durata_s": 1.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 9376,
+    "mp3": 16436
+   }
+  },
+  "sfx/campo/cuoio-1.ogg": {
+   "evento": "campo.cuoio-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.405,
+   "canali": 1,
+   "byte": {
+    "ogg": 2094,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-1.mp3": {
+   "evento": "campo.cuoio-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.405,
+   "canali": 1,
+   "byte": {
+    "ogg": 2094,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-2.ogg": {
+   "evento": "campo.cuoio-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.402,
+   "canali": 1,
+   "byte": {
+    "ogg": 2056,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-2.mp3": {
+   "evento": "campo.cuoio-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.402,
+   "canali": 1,
+   "byte": {
+    "ogg": 2056,
+    "mp3": 3668
+   }
+  },
+  "sfx/campo/cuoio-3.ogg": {
+   "evento": "campo.cuoio-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.378,
+   "canali": 1,
+   "byte": {
+    "ogg": 1961,
+    "mp3": 3476
+   }
+  },
+  "sfx/campo/cuoio-3.mp3": {
+   "evento": "campo.cuoio-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.378,
+   "canali": 1,
+   "byte": {
+    "ogg": 1961,
+    "mp3": 3476
+   }
+  },
+  "sfx/campo/rete-2.ogg": {
+   "evento": "campo.rete-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.097,
+   "canali": 1,
+   "byte": {
+    "ogg": 5333,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-2.mp3": {
+   "evento": "campo.rete-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.097,
+   "canali": 1,
+   "byte": {
+    "ogg": 5333,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-3.ogg": {
+   "evento": "campo.rete-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.095,
+   "canali": 1,
+   "byte": {
+    "ogg": 5330,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/rete-3.mp3": {
+   "evento": "campo.rete-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 1.095,
+   "canali": 1,
+   "byte": {
+    "ogg": 5330,
+    "mp3": 9236
+   }
+  },
+  "sfx/campo/guanto-1.ogg": {
+   "evento": "campo.guanto-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-1.mp3": {
+   "evento": "campo.guanto-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-2.ogg": {
+   "evento": "campo.guanto-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/guanto-2.mp3": {
+   "evento": "campo.guanto-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.446,
+   "canali": 1,
+   "byte": {
+    "ogg": 2272,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/tonfo-1.ogg": {
+   "evento": "campo.tonfo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.439,
+   "canali": 1,
+   "byte": {
+    "ogg": 2238,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/tonfo-1.mp3": {
+   "evento": "campo.tonfo-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.439,
+   "canali": 1,
+   "byte": {
+    "ogg": 2238,
+    "mp3": 4052
+   }
+  },
+  "sfx/campo/scivolata-1.ogg": {
+   "evento": "campo.scivolata-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.573,
+   "canali": 1,
+   "byte": {
+    "ogg": 2886,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-1.mp3": {
+   "evento": "campo.scivolata-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.573,
+   "canali": 1,
+   "byte": {
+    "ogg": 2886,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-2.ogg": {
+   "evento": "campo.scivolata-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.563,
+   "canali": 1,
+   "byte": {
+    "ogg": 2883,
+    "mp3": 5012
+   }
+  },
+  "sfx/campo/scivolata-2.mp3": {
+   "evento": "campo.scivolata-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-2693/genera_campo.py, giro 2695, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-2693/genera_campo.py",
+   "durata_s": 0.563,
+   "canali": 1,
+   "byte": {
+    "ogg": 2883,
+    "mp3": 5012
+   }
+  },
+  "music/temi/2696-vigilia.ogg": {
+   "evento": "tema.vigilia: prepartita di derby, finali e partite pesanti",
+   "cc0": true,
+   "titolo": "The Ancient Legend",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 78.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -6.1,
+   "loop": true,
+   "byte": {
+    "ogg": 692168,
+    "mp3": 936596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/the-ancient-legend",
+    "file": "https://opengameart.org/sites/default/files/the_ancient_legend_2.mp3",
+    "autore": "vitalezzz",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). Notice: «Vitalezzz - The Ancient Legend»",
+    "letta": "2026-12-25",
+    "sha256": "b4c3e932f43483b09f2a14accc46a2bdeb5b7d2f4beafc0ad1644fcf092e7298",
+    "taglio": "tratto [30, 108) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vigilia.mp3": {
+   "evento": "tema.vigilia: prepartita di derby, finali e partite pesanti",
+   "cc0": true,
+   "titolo": "The Ancient Legend",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 78.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -6.1,
+   "loop": true,
+   "byte": {
+    "ogg": 692168,
+    "mp3": 936596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/the-ancient-legend",
+    "file": "https://opengameart.org/sites/default/files/the_ancient_legend_2.mp3",
+    "autore": "vitalezzz",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). Notice: «Vitalezzz - The Ancient Legend»",
+    "letta": "2026-12-25",
+    "sha256": "b4c3e932f43483b09f2a14accc46a2bdeb5b7d2f4beafc0ad1644fcf092e7298",
+    "taglio": "tratto [30, 108) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vittoria.ogg": {
+   "evento": "tema.vittoria: schermata di fine partita dopo una vittoria",
+   "cc0": true,
+   "titolo": "A Legend Will Rise",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 48.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -9.9,
+   "loop": false,
+   "byte": {
+    "ogg": 376847,
+    "mp3": 576596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/a-legend-will-rise-orchestral",
+    "file": "https://opengameart.org/sites/default/files/A%20Legend%20Will%20Rise.mp3",
+    "autore": "CodeManu",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «No attribution required but always appreciated»",
+    "letta": "2026-12-25",
+    "sha256": "6c38472a541777c3ac2826e8623f1424a1d2ccc3757e16cafb270b004e64a65b",
+    "taglio": "tratto [0, 48) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vittoria.mp3": {
+   "evento": "tema.vittoria: schermata di fine partita dopo una vittoria",
+   "cc0": true,
+   "titolo": "A Legend Will Rise",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 48.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -9.9,
+   "loop": false,
+   "byte": {
+    "ogg": 376847,
+    "mp3": 576596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/a-legend-will-rise-orchestral",
+    "file": "https://opengameart.org/sites/default/files/A%20Legend%20Will%20Rise.mp3",
+    "autore": "CodeManu",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «No attribution required but always appreciated»",
+    "letta": "2026-12-25",
+    "sha256": "6c38472a541777c3ac2826e8623f1424a1d2ccc3757e16cafb270b004e64a65b",
+    "taglio": "tratto [0, 48) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-sconfitta.ogg": {
+   "evento": "tema.sconfitta: schermata di fine partita dopo una sconfitta",
+   "cc0": true,
+   "titolo": "Sad Orchestral Theme",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 44.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.3,
+   "loop": false,
+   "byte": {
+    "ogg": 395561,
+    "mp3": 528788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/sad-orchestral-theme",
+    "file": "https://opengameart.org/sites/default/files/mess.wav",
+    "autore": "Gichco (profilo «obscure music»)",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «Released under Public Domain»",
+    "letta": "2026-12-25",
+    "sha256": "ad0b17f5af2b71714731f0cbe6de58c254b1aa354c7998b38245fa146cbebcfe",
+    "taglio": "tratto [30, 74) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-sconfitta.mp3": {
+   "evento": "tema.sconfitta: schermata di fine partita dopo una sconfitta",
+   "cc0": true,
+   "titolo": "Sad Orchestral Theme",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 44.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.3,
+   "loop": false,
+   "byte": {
+    "ogg": 395561,
+    "mp3": 528788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/sad-orchestral-theme",
+    "file": "https://opengameart.org/sites/default/files/mess.wav",
+    "autore": "Gichco (profilo «obscure music»)",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «Released under Public Domain»",
+    "letta": "2026-12-25",
+    "sha256": "ad0b17f5af2b71714731f0cbe6de58c254b1aa354c7998b38245fa146cbebcfe",
+    "taglio": "tratto [30, 74) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vita.ogg": {
+   "evento": "tema.vita: autografi, impegni fuori dal campo, infermeria",
+   "cc0": true,
+   "titolo": "At Home - Orchestral",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 74.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -5.2,
+   "loop": true,
+   "byte": {
+    "ogg": 778449,
+    "mp3": 888788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/at-home-orchestral",
+    "file": "https://opengameart.org/sites/default/files/cinematic-calm.wav",
+    "autore": "Wolfgang_",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-25",
+    "sha256": "2977b4e410edc2d21269406b0d464f3602c4678fbd81d81d6b8b36e30963360f",
+    "taglio": "tratto [0, 74) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vita.mp3": {
+   "evento": "tema.vita: autografi, impegni fuori dal campo, infermeria",
+   "cc0": true,
+   "titolo": "At Home - Orchestral",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 74.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -5.2,
+   "loop": true,
+   "byte": {
+    "ogg": 778449,
+    "mp3": 888788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/at-home-orchestral",
+    "file": "https://opengameart.org/sites/default/files/cinematic-calm.wav",
+    "autore": "Wolfgang_",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-25",
+    "sha256": "2977b4e410edc2d21269406b0d464f3602c4678fbd81d81d6b8b36e30963360f",
+    "taglio": "tratto [0, 74) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-presidente.ogg": {
+   "evento": "tema.presidente: firma, trattativa e richiami del presidente",
+   "cc0": true,
+   "titolo": "Prologue Theme",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 75.38,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -5.9,
+   "loop": true,
+   "byte": {
+    "ogg": 614950,
+    "mp3": 905204
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/prologue-theme",
+    "file": "https://opengameart.org/sites/default/files/Prologue%20Theme.zip",
+    "autore": "CleytonKauffman",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). Notice: «Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman/»",
+    "letta": "2026-12-25",
+    "sha256": "2d8d2cb25f61cccb174f887e1b7db97de235d3513c3affc19510764766d411fe",
+    "taglio": "tratto [3.6, 79) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-presidente.mp3": {
+   "evento": "tema.presidente: firma, trattativa e richiami del presidente",
+   "cc0": true,
+   "titolo": "Prologue Theme",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 75.38,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -5.9,
+   "loop": true,
+   "byte": {
+    "ogg": 614950,
+    "mp3": 905204
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/prologue-theme",
+    "file": "https://opengameart.org/sites/default/files/Prologue%20Theme.zip",
+    "autore": "CleytonKauffman",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). Notice: «Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman/»",
+    "letta": "2026-12-25",
+    "sha256": "2d8d2cb25f61cccb174f887e1b7db97de235d3513c3affc19510764766d411fe",
+    "taglio": "tratto [3.6, 79) s, sfumato in testa e in coda"
+   }
   }
  }
 }

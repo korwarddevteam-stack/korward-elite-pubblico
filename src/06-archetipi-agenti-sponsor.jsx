@@ -591,7 +591,7 @@ function _scadeAg(p){const c=(p&&p.contract)||{};if(p&&p.contractExpired)return 
    tu; dalla stagione dopo si'. Rosso window.__CPM_NO_G2387. */
 function _no2387(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2387;}catch(_e){return false;}}
 function vuoleRestare2387(p){if(_no2387())return false;const v=volonta769(p);
-  return!!v&&v.v==="restare"&&(v.f==="vita"||v.f==="agente"||v.f==="procuratore"||/^mister/.test(v.f||""));}
+  return!!v&&v.v==="restare"&&(v.f==="vita"||v.f==="agente"||v.f==="procuratore"||v.f==="wi_prestito_inverno"||/^mister/.test(v.f||""));}
 function firmaFresca2387(p){const v=p&&p.vita2384;return!_no2387()&&!!v&&!!p.club&&v.id===p.club.id&&v.s===(p.season||1);}
 function valutaClubAgente(p,clubId){
   const _p=p||{};const club=(typeof CLUBS!=="undefined")?CLUBS.find(c=>c.id===clubId):null;
@@ -725,6 +725,7 @@ function panchinaAgente2385(p){
   if(!mercatoApertoAg(_p)||_p.windowOfferUsed||_p.offerta201)return null;
   if(_p.transferSaga&&!_p.transferSaga.delivered&&_p.transferSaga.season===S)return null;
   if(_p.panchina2385&&_p.panchina2385.s===S)return null;
+  if(domandaMinuti2501(_p,"agente"))return null;/* [giro 2501] gliel'hanno gia' chiesto da poco */
   if(vuoleRestare2387(_p)||firmaFresca2387(_p))return null;
   const st=(s)=>(_p.history||[]).filter(h=>h&&+h.season===s);
   let tot=0;for(const s of [S-1,S-2]){const L=st(s);
@@ -732,7 +733,7 @@ function panchinaAgente2385(p){
   return{tot,prestiti:propostePrestitoAg2383(_p,3)};}
 function panchinaRisposta2385(p,r){
   const _p=p||{},S=_p.season||1,W=_p.week||1;
-  return{agentCheckin:{due:false,s:S,w:W},panchina2385:{s:S,r:r||"resto"},...((r||"resto")==="resto"&&!_no2387()?{dich769:{v:"restare",a:absW154(_p),f:"agente"}}:{}),
+  return{agentCheckin:{due:false,s:S,w:W},panchina2385:{s:S,r:r||"resto",a:absW154(_p)},...((r||"resto")==="resto"&&!_no2387()?{dich769:{v:"restare",a:absW154(_p),f:"agente"}}:{}),
     ...(_p.agent?{agent:{..._p.agent,rapport:Math.max(0,Math.min(100,(+_p.agent.rapport||50)+3)),lastCheckin:{s:S,w:W}}}:{}),
     ...(r==="cessione"?{transferListed:true,agentTask:"cerca_offerte",windowOfferUsed:true}:{})};}
 if(typeof window!=='undefined'){window.panchinaAgente2385=panchinaAgente2385;window.panchinaRisposta2385=panchinaRisposta2385;}
@@ -767,7 +768,8 @@ function valutaVita2384(p){
   const r=propostaRinnovo2384(p);
   if(r.rifiuta){out.testo=r.pres1008?"Il presidente oggi non vuole sentirne parlare: con lui i rapporti sono pessimi. Prima ricuci, poi firmi.":"Il club oggi non è convinto: la fiducia del mister è troppo bassa. Riconquista il posto e torno a bussare.";return out;}
   out.esito="si";out.anni=durata438(p,3);out.wage=r.baseWage;out.netto=nettoFirma155(p,r.baseWage);out.totale=Math.max(1,d)+out.anni;out.prima=!(p.vita2384&&p.vita2384.id===club.id);
-  out.testo=`Era ora che me lo chiedessi. Il presidente ci sta: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo. Loro hanno la tua parola, tu hai la loro.`;
+  const _g2566=crescita2566(p);/* [giro 2566] chi ha fatto crescere il club ha una ragione vera per restare */
+  out.testo=_g2566?`Quando sei arrivato questo club valeva ${_g2566.da} di prestigio, oggi ${_g2566.ora}. Se resti si sale ancora, se vai si ferma. Il presidente lo sa: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo.`:`Era ora che me lo chiedessi. Il presidente ci sta: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo. Loro hanno la tua parola, tu hai la loro.`;
   return out;}
 /* i campi oltre al contratto (quello lo scrive la firma del rinnovo di sempre) */
 function firmaVita2384(p){

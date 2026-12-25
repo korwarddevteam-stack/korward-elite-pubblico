@@ -17,7 +17,9 @@ function braccio(flag) {
       if (d < 1.2) { let rel = Math.atan2(r[k + 1] - hx, r[k + 2] - hz) - a0; rel = ((rel + Math.PI * 3) % (Math.PI * 2)) - Math.PI; if (Math.abs(rel) < Math.PI / 3) davanti++; } } }
   const res = { campioni: R.length, esultanza_s: +tmax.toFixed(2), arrivati: arr.size, davanti }; console.log(`  ${flag || 'verde'}: ${JSON.stringify(res)}`); return res;
 }
-const V = braccio(''), Rr = braccio('__CPM_NO_G2125');
-const okV = V.campioni > 40 && V.esultanza_s >= 6.5 && V.arrivati >= 2 && V.davanti === 0, okR = Rr.campioni > 40 && Rr.arrivati <= 1;
-console.log(okV && okR ? 'CORO-2125 VERDE' : `CORO-2125 ROSSO (verde ${okV} · rosso separa ${okR})`);
-process.exit(okV && okR ? 0 : 1);
+/* [giro 2378 PO-2605] il rosso del 2125 spegne anche il 2378 (l'asse del giro largo che si rifissa quando la camera gira: da solo fa gia' arrivare il
+   coro); il terzo braccio spegne solo il 2378: col vecchio asse un compagno arrivava a fine festa a 0,9 u davanti all'eroe (davanti 13-15). */
+const V = braccio(''), Rr = braccio('__CPM_NO_G2125,__CPM_NO_G2378'), R8 = braccio('__CPM_NO_G2378');
+const okV = V.campioni > 40 && V.esultanza_s >= 6.5 && V.arrivati >= 2 && V.davanti === 0, okR = Rr.campioni > 40 && Rr.arrivati <= 1, ok8 = R8.campioni > 40 && R8.davanti >= 5;
+console.log(okV && okR && ok8 ? 'CORO-2125 VERDE' : `CORO-2125 ROSSO (verde ${okV} · rosso 2125 separa ${okR} · rosso 2378 separa ${ok8})`);
+process.exit(okV && okR && ok8 ? 0 : 1);

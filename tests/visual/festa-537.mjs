@@ -19,6 +19,7 @@
    ⚠️ Il risultato di una partita giocata NON e' riproducibile su questo banco (tabellino-228: il sotto-tick del motore segue l'orologio
    da polso). I semi (CPM_SEMI) sono quelli della ricerca del giro 385 (rapporto), ma l'esito di ciascuno puo' cambiare: per questo il
    guardiano gioca la lista finche' ha la copertura, e la lista e' lunga.
+   [giro 2583 PO-2810] la sconfitta pesante ora ha la sua scena (scuse sotto la curva): «persa → nessuna cerimonia» vale per tutte le altre.
    Uso: node festa-537.mjs                  (verde poi rosso)
         CPM_SOLO=verde|rosso node festa-537.mjs
         CPM_CERCA=1 CPM_SEMI=p:1,p:2,c:3 node festa-537.mjs   (solo misura: esito per partita, nessun giudizio)
@@ -84,7 +85,7 @@ async function gioca(b, port, seme, rosso) {
       await sleep(vistaCer ? 250 : 400);
     }
     rec.fine = ph; rec.vistoFischio = fineVista || vistaCer; rec.festa = vistaCer; rec.schermo = festa;
-    Object.assign(rec, await page.evaluate(() => ({ score: window.__CPM_SCORE && window.__CPM_SCORE(), d: window.__CPM_FESTA942 || null, f537: window.__CPM_FESTA537 || null,
+    Object.assign(rec, await page.evaluate(() => ({ score: window.__CPM_SCORE && window.__CPM_SCORE(), d: window.__CPM_FESTA942 || null, curva: window.__CPM_CUR2583 || null, f537: window.__CPM_FESTA537 || null,
       fischio: ((window.__CPM_EV && window.__CPM_EV()) || []).filter(e => e.ev === 'fine').map(e => e.causa || null) })).catch(() => ({})));
   } catch (e) { rec.err = String(e.message).slice(0, 200); }
   rec.s = Math.round((Date.now() - t0) / 1000);
@@ -109,14 +110,18 @@ function giudica(r) {
     if (!r.festa) return { ...out, esito: 'rosso', perche: `ramo «${ramo}» deciso ma nessuna cerimonia a schermo` };
     return { ...out, merito: true, attesa: true, esito: 'verde' };
   }
+  /* [giro 2583 PO-2810] sconfitta fragorosa: la squadra va sotto la curva a scusarsi (quando lo giudica sotto-curva-2583). Qui: solo su una persa, a schermo */
+  if (ramo === 'scuse') return risultato === 'persa' && r.festa ? { ...out, attesa: true, scuse: true, esito: 'verde' } : { ...out, esito: 'rosso', perche: risultato !== 'persa' ? `scuse alla curva su una partita ${risultato}` : 'ramo «scuse» deciso ma nessuna cerimonia a schermo' };
   if (!r.d) return { ...out, esito: 'non giudicata', perche: 'testimone __CPM_FESTA942 assente' };
-  const merito = (r.d.mw >= 7) || !!r.d.importante || (r.d.voto >= 8) || ((r.d.gol | 0) >= 2) || (((r.d.gol | 0) + (r.d.assist | 0)) >= 3);
+  const merito = !!r.curva /* [giro 2583] derby, rimonta o salvezza: la festa sotto la curva */ || (r.d.mw >= 7) || !!r.d.importante || (r.d.voto >= 8) || ((r.d.gol | 0) >= 2) || (((r.d.gol | 0) + (r.d.assist | 0)) >= 3);
   const attesa = vinta && merito; Object.assign(out, { merito, attesa });
   if (r.d.vinta !== vinta) return { ...out, esito: 'rosso', perche: `il gioco ha deciso la festa su vinta=${r.d.vinta}, il tabellone dice ${r.score.home}-${r.score.away}` };
   if (attesa !== r.festa) return { ...out, esito: 'rosso', perche: attesa ? 'vinta con merito ma NESSUNA festa' : `FESTA su una partita ${risultato}${vinta ? ' senza merito' : ''}` };
   if (r.festa) {
     if (!r.schermo) return { ...out, esito: 'rosso', perche: 'festa senza la fascia del punteggio a schermo' };
     const casa = r.d.casa; const atteso = (casa ? r.score.home : r.score.away) + ' – ' + (casa ? r.score.away : r.score.home);
+    /* [giro 2584] sotto la curva il risultato sta solo in testata (niente doppioni): nel riquadro ci dev'essere la frase, e nessun punteggio */
+    if (r.curva) return !/[a-zà-ù]{4}/i.test(r.schermo.punteggio) || /\d+ [–-] \d+/.test(r.schermo.punteggio) ? { ...out, esito: 'rosso', perche: `riquadro sotto la curva «${r.schermo.punteggio}»: serve la frase, senza risultato` } : { ...out, esito: 'verde' };
     if (r.schermo.punteggio !== atteso) return { ...out, esito: 'rosso', perche: `punteggio a schermo «${r.schermo.punteggio}», tabellone ${atteso}` };
   }
   return { ...out, esito: 'verde' };

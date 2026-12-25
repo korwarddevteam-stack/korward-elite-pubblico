@@ -33,7 +33,7 @@ const misura = () => {
 };
 
 const braccio = async (rosso) => { const R = {};
-  const { ctx, page } = await apriPagina(b, port, TEL, { save: SAVE, rossi: rosso ? ['__CPM_NO_G517'] : [] }, '?cpmtest=1', errs);
+  const { ctx, page } = await apriPagina(b, port, TEL, { save: SAVE, rossi: rosso ? ['__CPM_NO_G517', '__CPM_NO_G2555'] : ['__CPM_NO_G2555'] /* [giro 2555] il bilancio non ripete piu' la citazione della fase: qui si misura il riquadro con tutti i suoi testi */ }, '?cpmtest=1', errs);
   if (!(await entraInCarriera(page, errs))) { await ctx.close(); return null; }
   for (const eta of ETA) {
     await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('dashboard'); } catch (e) {} }); await sleep(300);

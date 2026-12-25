@@ -7,7 +7,10 @@
          col risultato (lo stesso della matchHistory) e il conto «Finora».
      C · alla fermata il riepilogo e' corto (una riga sotto il titolo, al massimo 90 caratteri visibili, niente sigle «0V 0N 0P») e le scelte
          fatte da solo stanno chiuse a un tocco.
-   Rosso: CPM_ROSSO=1 arma __CPM_NO_G1013 (com'era): A, B e C devono cadere tutti e tre. */
+         [giro 2686] dal giro 1243 (Antonio 22/12: serve una sintesi) il riepilogo e' un riquadro a sezioni con numeri grandi, non due righe: si giudica la
+         stessa richiesta («troppo condensato, riducilo») sulla forma nuova: perche' in testa, nessun testo oltre 90 caratteri, niente sigle, al massimo
+         quattro sezioni, tutto in uno schermo (coi numeri giusti lo giudica riepilogo-1243). Senza quel riquadro vale la regola di prima.
+   Rosso: CPM_ROSSO=1 arma __CPM_NO_G1013 e __CPM_NO_G1243 (com'era): A, B e C devono cadere tutti e tre. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
 const save = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Italia', avatarId: 5, proStatus: 'pro', season: 6, week: 3, weekLived: false, age: 24, ovr: 78, tutorialDone: true,
@@ -20,7 +23,7 @@ const save = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Itali
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
 const page = await ctx.newPage(); const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 200)));
-await page.addInitScript(o => { if (!sessionStorage.getItem('gsp')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('gsp', '1'); } localStorage.setItem('cpm-intro-seen', '1'); window.__CPM_GLB = false; window.__CPM_AUTOGRAFI883 = 1; if (o.r) window.__CPM_NO_G1013 = 1; }, { s: save, r: ROSSO });
+await page.addInitScript(o => { if (!sessionStorage.getItem('gsp')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('gsp', '1'); } localStorage.setItem('cpm-intro-seen', '1'); window.__CPM_GLB = false; window.__CPM_AUTOGRAFI883 = 1; if (o.r) { window.__CPM_NO_G1013 = 1; window.__CPM_NO_G1243 = 1; } }, { s: save, r: ROSSO });
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
 try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 4000 }); } catch (e) {}
@@ -57,11 +60,21 @@ else {
 await sleep(500);
 const r = await page.evaluate(() => { const rp = document.querySelector('[data-cpm="salta163-riepilogo"]'); if (!rp) return null;
   const righe = rp.innerText.split('\n').map(x => x.trim()).filter(Boolean).filter(x => !/^▸/.test(x));
-  const d = rp.querySelector('details'); return { righe, sotto: righe.slice(1).join(' '), details: !!d, aperto: d ? d.open : null, scelte: (window.__CPM_SALTA153 || []).slice(-1)[0]?.auto || 0, testo: rp.textContent }; });
+  const d = rp.querySelector('details'); const n = rp.querySelector('[data-cpm="riepilogo1243"]'); let nuovo = null;
+  if (n) { const testi = []; const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) { const e = x.parentElement; if (e.closest('details') && !e.closest('summary')) continue; const t = e.innerText || ''; if (t.trim()) testi.push(t.trim()); }
+    const pq = n.querySelector('[data-cpm="riepilogo1243-perche"]'); nuovo = { lungo: testi.sort((a, b) => b.length - a.length)[0] || '', perche: !!pq && n.firstElementChild === pq, sezioni: n.querySelectorAll('[data-cpm^="riepilogo1243-"]').length, alto: Math.round(n.getBoundingClientRect().height), H: innerHeight }; }
+  return { nuovo, righe, sotto: righe.slice(1).join(' '), details: !!d, aperto: d ? d.open : null, scelte: (window.__CPM_SALTA153 || []).slice(-1)[0]?.auto || 0, testo: rp.textContent }; });
 if (!r) G.C.push('riepilogo assente');
 else {
+  if (r.nuovo) { const n = r.nuovo;
+    if (!n.perche) G.C.push('il perche\' della fermata non sta in testa');
+    if (n.lungo.length > 90) G.C.push(`un testo di ${n.lungo.length} caratteri: «${n.lungo.slice(0, 100)}»`);
+    if (n.sezioni > 4) G.C.push(`${n.sezioni} sezioni`);
+    if (n.alto > n.H) G.C.push(`riquadro alto ${n.alto} px su uno schermo di ${n.H}`);
+  } else {
   if (r.righe.length > 2) G.C.push(`riepilogo di ${r.righe.length} righe visibili: ${JSON.stringify(r.righe)}`);
   if (r.sotto.length > 90) G.C.push(`riga sotto il titolo di ${r.sotto.length} caratteri`);
+  }
   if (/\d+V \d+N \d+P/.test(r.testo)) G.C.push('sigle V/N/P nel riepilogo');
   if (r.scelte > 0 && !(r.details && r.aperto === false)) G.C.push('le scelte fatte da solo non stanno chiuse a un tocco');
 }

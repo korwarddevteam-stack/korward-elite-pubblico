@@ -64,7 +64,7 @@ const COSTRUISCI = `(function(cfg){const P=window.__CPM_CAREER.snapshot();const 
 const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
 const sblocca1542uno = async (page) => {
   const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
-    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+    return !!(t && t.disabled && mo && /questa settimana: gioca|prima gioca questa partita/i.test(mo.innerText || '')); });
   if (!(await ferma())) return false;
   /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
   if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {

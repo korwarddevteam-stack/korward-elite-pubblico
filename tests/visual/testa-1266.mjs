@@ -41,12 +41,13 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) for (const fin of O
   });
   if (process.env.CPM_FOTO) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${fin}-${w}.png` });
   const buona = aperta && m.testa && m.primo && m.vis && m.vis[0] === 44 && m.vis[1] === 44 && m.sx === 'left' && !m.taglio && m.oriz <= 0 && !err.length;
-  esiti.push(buona); errTot += err.length; if (m.testa) (misure[w] = misure[w] || []).push(m.occh + '/' + m.tit);
+  esiti.push(buona); errTot += err.length; if (m.testa) (misure[w] = misure[w] || []).push([m.occh, m.tit]);
   console.log(`${fin} ${w}/${pc}%: ${aperta ? 'aperta' : 'NON aperta'} · testa comune ${m.testa ? 'si' : 'no'}${m.testa ? ` (prima ${m.primo ? 'si' : 'no'}, volto ${m.vis}, ${m.sx}, occhiello ${m.occh}, titolo ${m.tit}${m.taglio ? ', TAGLIATO' : ''}) «${m.testo}»` : ''}${err.length ? ' · errori ' + err.join(' | ') : ''} ${buona ? '✓' : '✗'}`);
   await ctx.close();
 }
 await b.close(); srv.close();
-const uguali = Object.values(misure).every(a => a.length === 3 && new Set(a).size === 1);
+/* [giro 2642] l'impulso non ha piu' l'occhiello: si confrontano gli occhielli che ci sono (almeno due) e i tre titoli */
+const uguali = Object.values(misure).every(a => { const oc = a.map(x => x[0]).filter(Boolean); return a.length === 3 && oc.length >= 2 && new Set(oc).size === 1 && new Set(a.map(x => x[1])).size === 1; });
 const n = esiti.filter(Boolean).length;
 console.log(`teste a posto ${n}/${esiti.length} · misure uguali fra le tre finestre: ${uguali ? 'si' : 'no'} ${JSON.stringify(misure)}`);
 if (ROSSO) { const cade = n === 0; console.log(cade ? 'ROSSO: CADE (come deve)' : 'ROSSO: PASSA — il guardiano non vede la differenza'); process.exit(cade ? 0 : 1); }

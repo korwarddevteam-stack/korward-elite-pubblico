@@ -7,7 +7,7 @@
    si legge: tempo della clip (u), angolo fra radice→piede che si allunga e radice→pallone, quanto e' fuori il piede; e su tutta la
    clip la distanza minima piede-pallone in 3D.
    Una scena e' BUONA se al passaggio u e' fra 0,30 e 0,72 (gamba distesa, la parte distesa di allungo582 sta fra 0,40 e 0,62),
-   angolo <= 40°, piede fuori >= 0,55 u dalla radice; e il pallone NON e' toccato (minimo 3D >= 0,30 u, decisione 7.248).
+   angolo <= 40°, piede fuori >= 0,41 u dalla radice (0,55 fino al giro 2380: vedi passaggi629); e il pallone NON e' toccato (minimo 3D >= 0,30 u, decisione 7.248).
      VERDE: almeno 5 scene giudicate, almeno l'80% buone, nessuna toccata.
      ROSSO: al massimo un terzo buone (prima del giro: il tiro passa a u 0,03-0,13, in carica).
      Meno scene del minimo: NON GIUDICATO = rosso.
@@ -21,11 +21,11 @@ export function passaggi629(righe) {
   const per = new Map();
   for (const r of righe) { if (r.w < 0.5 || r.pp == null || r.bx == null) continue; let p = per.get(r.g); if (!p) per.set(r.g, p = { g: r.g, n: 0, og: false, dk: null, pas: null, dp: 1e9, min: 1e9 });
     p.n++; p.og = p.og || !!r.og; if (r.dk) p.dk = r.dk; p.min = Math.min(p.min, r.pp);
-    const d = Math.hypot(r.bx - r.rx, r.bz - r.rz); if (d < p.dp) { p.dp = d; p.pas = r; } }
+    const d = Math.hypot(r.bx - r.rx, r.bz - r.rz); if (d <= p.dp + 0.005) { p.dp = Math.min(p.dp, d); p.pas = r; } }/* [giro 2380] a pari distanza vale l'ULTIMO fotogramma: col pallone fermo prima del tiro (gi133: fermo a 1,50 u fino a u 0,54, poi parte) il passaggio e' quando se ne va, non il primo fotogramma della clip */
   return [...per.values()].map(p => { const a = p.pas; const ex = a.epx != null ? a.epx : a.fpx, ez = a.epz != null ? a.epz : a.fpz; const v1x = ex - a.rx, v1z = ez - a.rz, v2x = a.bx - a.rx, v2z = a.bz - a.rz;
     const l1 = Math.hypot(v1x, v1z), l2 = Math.hypot(v2x, v2z);
     const ang = (l1 > 0.15 && l2 > 0.15) ? Math.acos(Math.max(-1, Math.min(1, (v1x * v2x + v1z * v2z) / (l1 * l2)))) * 180 / Math.PI : null;
-    const buona = a.t >= 0.30 && a.t <= 0.72 && ang != null && ang <= 40 && l1 >= 0.55;
+    const buona = a.t >= 0.30 && a.t <= 0.72 && ang != null && ang <= 40 && l1 >= 0.41;/* [giro 2380] soglia ritarata e dichiarata: 0,55 u era il piede dell'allungo SEDUTO (~0,86 della gamba); dal giro 2431 (decisione «l'allungo non si siede») il piede arriva a ~0,64 della gamba: 0,55 x 0,64/0,86 = 0,41 */
     return { g: p.g, n: p.n, og: p.og, dk: p.dk, u: a.t, ang: ang == null ? null : Math.round(ang), fuori: +l1.toFixed(2), radice: +p.dp.toFixed(2), min: +p.min.toFixed(2), pp: a.pp, py: a.py, buona, toccata: p.min < 0.30 }; });
 }
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -11,13 +11,16 @@
    [giro 1051, PO-1254] «avanza di almeno 6 u» non era la regola guardata: il taglio sta fra il 45% e l'85% della linea
    passatore-ricevente, e la linea e' lunga 11 u o piu' (sul runner lento 12 u: 45% = 5,4 u, rosso falso). Ora si giudica la
    FRAZIONE della linea dal testimone __CPM_INT1051 (verde >= 45%, il rosso deve scendere sotto), che non dipende dalla macchina.
-   Il pallone deve comunque partire (almeno 2 u avanti). */
+   Il pallone deve comunque partire (almeno 2 u avanti).
+   [giro 2529, PO-2756] Dal giro 1263 il raccoglitore dopo l'intercetto CONDUCE il pallone verso la nostra porta (voluto, guardiano del
+   1263): misurato 7,4-7,6 u di «arretramento» anche sulla base senza il giro 2430, e 0-0,7 u spegnendo la sola conduzione. Come per la
+   ripartenza del 7.999.92, entrambi i bracci la spengono (__CPM_NO_G1263). */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const E = []; page.on('pageerror', e => E.push(e.message));
-await page.addInitScript(r => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_FILTR23 = null; if (r) window.__CPM_NO_FILTR23 = 1; window.__CPM_NO_DAIEVAI92 = 1; window.__CPM_INT1051 = []; }, ROSSO);
+await page.addInitScript(r => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_FILTR23 = null; if (r) window.__CPM_NO_FILTR23 = 1; window.__CPM_NO_DAIEVAI92 = 1; window.__CPM_NO_G1263 = 1; window.__CPM_INT1051 = []; }, ROSSO);
 await openMatch(page, port, { skipLoadAll: true, name: 'Filtr23' }); await sleep(3000);
 const runs = [];
 for (const kind of ['intercepted', 'intercepted', 'offside', 'offside']) {

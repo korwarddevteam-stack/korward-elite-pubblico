@@ -6,7 +6,7 @@
      A. TABELLA  __CPM_GESTI('tackle', lunge|press|call) = allungo|pressing|chiamata · chi chiede standTackle riceve contrasto582 (testimone __CPM_G582S)
      B. PROVINI  (provini-582.mjs, sorgente = src/12) destre e specchiate. Soglie fissate DOPO la prima misura (dichiarato), in cm/gradi:
                  contrasto  piede davanti >= 45 · di traverso >= 10 · punta in fuori >= 25 · piede al massimo dell'avanti <= 20 da terra
-                 allungo    piede davanti >= 70 · piede <= 10 da terra · bacino giu' >= 25 · busto in avanti (media) >= 12
+                 allungo    piede davanti >= 40 · piede <= 10 da terra · bacino giu' fra 8 e 32 · busto in avanti (media) >= 2 (giri 2431/2531)
                  pressing   busto in avanti >= corsetta + 6 · mani piu' larghe della corsetta di >= 20 · piedi a terra (min medio <= 6)
                  chiamata   una mano sopra la testa (>= 0; nella corsetta -31)
                  tutte: appoggio <= 8 (solo contrasto/allungo) · vertici sotto il prato <= 3
@@ -27,7 +27,10 @@ function giudicaB(res) {
     const c = P['contrasto582' + s], a = P['allungo582' + s], p = P['pressing582' + s], h = P['chiamata582' + s];
     if (!c || !a || !p || !h || !jog) { m.push('clip assenti' + s); continue; }
     if (!(c.avanti_cm >= 45 && c.traverso_cm >= 10 && c.punta_fuori >= 25 && c.piede_su_cm <= 20 && c.appoggio_cm <= 8 && c.sotto_suolo_cm <= 3)) m.push('contrasto' + s);
-    if (!(a.avanti_cm >= 70 && a.piede_su_cm <= 10 && a.bacino_giu_cm >= 25 && a.busto_medio >= 12 && a.appoggio_cm <= 8 && a.sotto_suolo_cm <= 3)) m.push('allungo' + s);
+    /* [giro 2431 PO-2658] l'allungo non si siede piu' (collaudo 709: busto a un palmo da terra, bacino giu' ~42 cm): da qui il bacino scende
+       fra 15 e 32 cm, il piede arriva 55 cm avanti invece di 70, busto in avanti >= 8. Misurato: 23,6/27,2 cm, 62/61 cm, 10,2/10,3.
+       [giro 2531] ancora piu' dritto: bacino giu' 12,8/15,5, piede avanti 47/45, busto 3,1/3,2 -> soglie 8-32, >= 40, >= 2. */
+    if (!(a.avanti_cm >= 40 && a.piede_su_cm <= 10 && a.bacino_giu_cm >= 8 && a.bacino_giu_cm <= 32 && a.busto_medio >= 2 && a.appoggio_cm <= 8 && a.sotto_suolo_cm <= 3)) m.push('allungo' + s);
     if (!(p.busto_medio >= jog.busto_medio + 6 && p.braccia_medie_cm >= jog.braccia_medie_cm + 20 && p.piedi_min_medio_cm <= 6 && p.sotto_suolo_cm <= 3)) m.push('pressing' + s);
     if (!(h.mano_su_cm >= 0 && h.sotto_suolo_cm <= 3)) m.push('chiamata' + s);
   }

@@ -20,6 +20,7 @@ function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
 function ottone(png) { const { width: w, height: h, data: d } = png; let n = 0; for (let y = Math.floor(h * 0.7); y < Math.floor(h * 0.78); y++) for (let x = Math.floor(w * 0.55); x < Math.floor(w * 0.8); x++) { const i = (y * w + x) * 4; if (d[i] > 120 && d[i + 1] > 90 && d[i + 2] < d[i] * 0.65) n++; } return n; }
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  await page.addInitScript(() => { window.__CPM_NO_G2446 = 1; });/* [giro 2446] i riquadri di cassetto e tappeto valgono dalla camera di prima */
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1754 = 1; });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });

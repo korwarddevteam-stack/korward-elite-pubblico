@@ -33,7 +33,7 @@ async function apri(player, flag) {
   await sleep(900);
   await page.evaluate(() => { try { window.__CPM_CAREER.resolveOpening(); } catch (e) {} });
   await sleep(600);
-  await page.evaluate((r) => { const C = window.__CPM_CAREER; try { C.dismiss(); } catch (e) {} C.patch(r); C.goTab('agente'); }, { squadRole: player.squadRole, windowOfferUsed: false, week: player.week });
+  await page.evaluate((r) => { const C = window.__CPM_CAREER; try { C.dismiss(); } catch (e) {} C.patch({ ...r, momentsFired: CAREER_MOMENTS.map(m => m.id) });/* [giro 2564] i momenti di carriera sorteggiati (Math.random) coprivano il tasto in 5 giri su 13: qui risultano gia' visti */ C.goTab('agente'); }, { squadRole: player.squadRole, windowOfferUsed: false, week: player.week });
   await sleep(1200);
   return { page, errors };
 }
@@ -77,7 +77,7 @@ async function chiuso() {
   const { page, errors } = await apri(salva({ week: 12 }), null); const R = {};
   await clic(page, '[data-cpm="agente-chiedi-prestito"]'); await clic(page, '[data-cpm="prestito-club"]');
   R.contatta = !!(await page.$('[data-cpm="agente-contatta"]')); await clic(page, '[data-cpm="agente-pista"]'); R.s = await snap(page);
-  await foto(page, 'pista'); await page.evaluate(() => window.__CPM_CAREER.patch({ week: 20, windowOfferUsed: false })); await sleep(700);
+  await foto(page, 'pista'); await page.evaluate(() => window.__CPM_CAREER.patch({ week: 20, windowOfferUsed: false, momentsFired: CAREER_MOMENTS.map(m => m.id) })); await sleep(700);
   R.riapre = await clic(page, '[data-cpm="agente-pista-contatta"]'); await sleep(500); R.off = await page.evaluate(() => /Offerta: prestito/.test(document.body.innerText));
   R.errori = errors; await page.close();
   const r2 = await apri(salva({ squadRole: 'rotazione' }), null); await clic(r2.page, '[data-cpm="agente-chiedi-prestito"]');
