@@ -2942,3 +2942,13 @@ function deriveIntent(sit, act){
   if(has("dribbling"))return "dribble";
   return "shot";
 }
+/* ══ [giro 2808 · PO-3035] LA CONTESTAZIONE AI CANCELLI: quando. Da professionista, fra la 6ª e la 34ª settimana, dopo almeno cinque gare di campionato senza vincere
+   (tre perse) o quattro sconfitte di fila, e solo se la squadra sta sotto quello che le si chiedeva. Mai da infortunato, mai a ridosso di una visita del presidente. Quante volte lo
+   decide la regia (una ogni due stagioni al massimo, vedi registraScene2569). Nessun sorteggio. La scelta sposta poco: vedi EFFETTI2808. */
+function contesta2808(p){try{if(!p||!p.club||(p.proStatus||"u18")!=="pro"||p.injured||p.contractExpired)return null;const F=stato2588(p);if(!F||!F.io||F.W<6||F.W>34||F.resta.length<2||F.dopo<3)return null;
+  if(!((F.senza>=5&&F.perse>=3)||F.fila>=4)||!(F.zona||!F.ob||F.pos>F.ob-1))return null;const u=F.fatte[F.fatte.length-1];if(!u||F.W-(u.week||0)>2)return null;
+  const R=(p.matchHistory||[]).filter(m=>m&&m.rating!=null&&!m.national).slice(-F.senza),voto=R.length?R.reduce((a,m)=>a+m.rating,0)/R.length:6;return {senza:F.senza,perse:F.perse,voto:Math.round(voto*10)/10};}catch(_e){return null;}}
+/* scendere piace alla gente e toglie un peso; tirare dritto tiene la testa sulla prossima gara, ma non piace alla gente (la fiducia del mister no: in una serie nera il suo tetto, giro 2099, se la rimangia) */
+const EFFETTI2808={contesta:[{popularity:3,morale:1},{popularity:-3,form:2}]};
+function applica2808(p,k,i,diario){const e=(EFFETTI2808[k]||[])[i];if(!e)return p;const q={...p};for(const n in e)q[n]=clamp((q[n]==null?50:q[n])+e[n],0,100);
+  if(diario)q.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:diario[0],headline:diario[1],body:diario[2],color:"#b45309"}]);return q;}
