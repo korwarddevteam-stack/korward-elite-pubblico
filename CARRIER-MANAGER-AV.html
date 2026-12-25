@@ -100626,6 +100626,10 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
         if(heroActs.jog)heroActs.jog.play();else if(heroActs.idle)heroActs.idle.play();if(gkActs.idle)gkActs.idle.play();
         if(heroActs.kick){heroActs.kick.setLoop(THREE.LoopOnce);heroActs.kick.clampWhenFinished=true;}
         if(heroActs.lift){heroActs.lift.setLoop(THREE.LoopOnce);heroActs.lift.clampWhenFinished=true;}
+        /* [giro 2351 · PO-2578] L'ESULTANZA ERA UNA STATUA. MISURATO (fluidita-2224 intro): la rimessa laterale congelata a meta' lasciava l'eroe fermo in
+           affondo, con le mani davanti al viso, dal gol alla fine del filmato (oltre 5 s). Ora esulta con le clip vere della festa, una dopo l'altra; se il
+           file delle clip non arriva in tempo resta la posa di prima. Rosso __CPM_NO_G2351. */
+        if(!window.__CPM_NO_G2351)loadGLB('./assets/cgtrader-clip-rohr.glb').then(rr=>{if(disposed||!rr||!heroAv)return;const mx=mixers[0],f=['rohr-fist-up-cheering','rohr-hands-up-swaying'].map(n=>(rr.animations||[]).find(c=>c&&c.name===n)).filter(Boolean);if(mx&&f.length)heroActs.festa=f.map(c=>mx.clipAction(c));}).catch(()=>{});
         if(gkActs.dive){gkActs.dive.setLoop(THREE.LoopOnce);gkActs.dive.clampWhenFinished=true;}
         try{heroAv.traverse(o=>{if(!o.isBone)return;const n=o.name||"";if(!stG.fL&&/^(ball|foot)_l$/i.test(n))stG.fL=o;if(!stG.fR&&/^(ball|foot)_r$/i.test(n))stG.fR=o;if(!stG.hd&&/^head$/i.test(n))stG.hd=o;});}catch(_e){}
         hero.visible=false;gk.visible=false;glbOk=true;if(_att233){stRef.current.t0=Date.now();try{(window.__CPM_G233=window.__CPM_G233||{}).introPartita=Date.now();}catch(_e){}}if(_att233&&!riascolto){try{prepara233('partita');}catch(_e){}}/* dopo il video viene il provino: i suoi modelli si chiedono mentre il video scorre */
@@ -100729,22 +100733,25 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
       // CH38: gli avatar seguono i procedurali (invisibili) — traslazione proc, arti dalle clip
       if(glbOk&&heroAv&&gkAv){
         heroAv.position.copy(hero.position);heroAv.rotation.y=hero.rotation.y;
-        if(el>=8.8&&!stG.gkMir){stG.gkMir=true;gkAv.scale.x=-gkAv.scale.x;}/* [7.52.1 collaudo PO «si tuffa al contrario»] SPECCHIA il CH38 al tuffo: la clip gk-dive ha un lato fisso e dominava la lettura contro la traslazione (che era già verso la palla) */
+        if((el>=8.8||(_cg428&&!window.__CPM_NO_G2351)/* [giro 2351] specchiato dall'attesa: a tuffo iniziato le mani saltavano di 30 cm in un fotogramma */)&&!stG.gkMir){stG.gkMir=true;gkAv.scale.x=-gkAv.scale.x;}/* [7.52.1 collaudo PO «si tuffa al contrario»] SPECCHIA il CH38 al tuffo: la clip gk-dive ha un lato fisso e dominava la lettura contro la traslazione (che era già verso la palla) */
         gkAv.position.copy(gk.position);gkAv.rotation.y=gk.rotation.y;/* niente rotation.z: il tuffo lo fanno gli arti della clip */
         if(el>=8.5&&!stG.kicked){stG.kicked=true;if(heroActs.kick){if(heroActs.jog)heroActs.jog.fadeOut(0.24);heroActs.kick.reset().fadeIn(0.2).play();}}/* [7.42.0 collaudo PO «movimenti robotici»] crossfade morbidi */
         if(el>=10.2&&stG.kicked&&!stG.kickBack){stG.kickBack=true;if(heroActs.kick&&heroActs.jog){heroActs.kick.fadeOut(0.32);heroActs.jog.reset().fadeIn(0.32).play();}}
-        if(el>=11.75&&!stG.lifted&&heroActs.lift){stG.lifted=true;if(heroActs.jog)heroActs.jog.fadeOut(0.4);heroActs.lift.reset().fadeIn(0.38).play();}/* alzata braccia MORBIDA *//* [7.32.6] arrivo sotto la curva → braccia alzate */
+        if(heroActs.festa&&!stG.lifted&&el>=11.6){const k=Math.floor((el-11.6)/2.9)%heroActs.festa.length;if(stG.fst!==k){const v=stG.fst==null?heroActs.jog:heroActs.festa[stG.fst],n=heroActs.festa[k];if(v)v.fadeOut(0.45);n.reset().fadeIn(0.45).play();stG.fst=k;}}/* [giro 2351] */
+        if(el>=11.75&&!stG.lifted&&stG.fst==null&&heroActs.lift){stG.lifted=true;if(heroActs.jog)heroActs.jog.fadeOut(0.4);heroActs.lift.reset().fadeIn(0.38).play();}/* alzata braccia MORBIDA *//* [7.32.6] arrivo sotto la curva → braccia alzate */
         if(el>=8.75&&!stG.dived&&gkActs.dive){stG.dived=true;if(gkActs.idle)gkActs.idle.fadeOut(0.1);gkActs.dive.reset().fadeIn(0.06).play();}
         /* [giro 1718 · PO-1945] PIEDI. MISURATO (piedi-1716 intro): il portiere traslava di lato a gambe ferme fino a 0,9 m/s con la suola 5 cm sotto il prato;
            l'eroe correva a una cadenza stimata a occhio (piede a terra a 1-3 m/s) e affondava di 10 cm. La cadenza ora e' velocita' vera diviso strada
            del piede nella clip; poi l'appoggio del giro 1718 (src/16). Rosso __CPM_NO_G1718. */
         const _g17=typeof _g1718==='function'&&_g1718();if(_g17&&!stG.ap17){stG.ap17=1;stG.v17=heroActs.jog?_passoClip1718(heroAv,heroActs.jog.getClip()):0;stG.apE=_appoggio1718(heroAv,{terra:0.005,corsa:1});stG.apG=_appoggio1718(gkAv,{terra:0.005,soglia:0.11});if(_test115)window.__CPM_G1718I={v:stG.v17,e:!!stG.apE,g:!!stG.apG};}
+        /* [giro 2351] il portiere e' specchiato: spalle e appoggio dei piedi si calcolano nel mondo visto allo specchio (corpo dritto, x e giro col segno opposto) */
+        const _dritto2351=(f)=>{const g=gkAv;if(!(g.scale.x<0)||window.__CPM_NO_G2351)return f();const gira=()=>{g.scale.x*=-1;g.position.x*=-1;g.rotation.y*=-1;g.updateMatrixWorld(true);};gira();try{f();}finally{gira();}};
         if(stG.apE)stG.apE.disfa();if(stG.apG)stG.apG.disfa();
         if(heroActs.jog)heroActs.jog.timeScale=_g17&&stG.v17>0.5?clamp((stG.vNow||0)/stG.v17,0.3,2.2):clamp(0.55+(stG.vNow||1)*0.55,0.6,1.7);/* [7.37.1 collaudo PO «movimenti da migliorare in fluidità»] cadenza del passo dalla VELOCITÀ REALE del path (anti foot-slide) */
         if(heroAv)heroAv.rotation.x=-0.05*Math.min(stG.vNow||0,2.4)*Math.min(1,run*1.4);/* [7.42.0] lean CONTINUO (il gate on/off a run>0.3 scattava = robotico) */
         const _mdt=Math.min(0.12,(Date.now()-(stG.lastT||Date.now()))/1000);stG.lastT=Date.now();/* [7.32.7] cap 0.05→0.12: a fps bassi le clip restavano in SLOW-MO rispetto al corpo (gliding) */
         mixers.forEach(m=>m.update(stRef.current.ferma427?0:_mdt*_rate115(_raw115)));/* [giro 427] col pannello audio aperto anche le clip stanno ferme *//* [giro 115 G184-10] le clip rallentano col corpo (niente piedi che scivolano) */
-        try{if(typeof _corrPostura23==='function'&&(_cg428||window.__CPM_INTRO_CG23)){_corrPostura23(_ossa23(heroAv));_corrPostura23(_ossa23(gkAv));}}catch(_e){}/* [23/09 POC] stessa postura del gioco */
+        try{if(typeof _corrPostura23==='function'&&(_cg428||window.__CPM_INTRO_CG23)){_corrPostura23(_ossa23(heroAv));_dritto2351(()=>_corrPostura23(_ossa23(gkAv)));/* [giro 2351] la regola delle spalle si calcola a corpo dritto: su un corpo specchiato i quaternioni di mondo non sono rotazioni e le mani scattavano */}}catch(_e){}/* [23/09 POC] stessa postura del gioco */
         /* [giro 118 PO-325 «il portiere sembra che voli»] CAUSA MISURATA (intro-118): la clip gk-ready tiene i piedi del portiere
            sollevati di ~9 cm dal prato (osso ball_l/ball_r a +0,086..0,096 per tutta l'attesa, mentre l'attaccante in appoggio sta a
            -0,04..0) e, dopo il tuffo, y restava all'ULTIMO valore dell'arco sin(...) (0,22 a 8 fps, fino a 0,62) perche' dopo el=9,5 nessuno
@@ -100755,7 +100762,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
             if(stG.gB.length){gkAv.updateMatrixWorld(true);const _v=new THREE.Vector3();let _lo=1e9;stG.gB.forEach(o=>{o.getWorldPosition(_v);if(_v.y<_lo)_lo=_v.y;});
               if(_lo>0&&_lo<1e8)gkAv.position.y-=Math.min(0.3,_lo);}}}}catch(_e){}
         try{if(stG.apE){const q=stG.apE.quota();if(q<0||!(stG.vNow>0.6))heroAv.position.y-=q;stG.apE.posa(_dtI);}
-          if(stG.apG){const q=stG.apG.quota();if(q<0||el<8.75)gkAv.position.y-=q;if(el<8.75)stG.apG.posa(_dtI);}}catch(_e){}/* [giro 1718] */
+          if(stG.apG)_dritto2351(()=>{const q=stG.apG.quota();if(q<0||el<8.75)gkAv.position.y-=q;if(el<8.75)stG.apG.posa(_dtI);});}catch(_e){}/* [giro 1718] */
         try{if(_test115){/* [giro 118 PO-325] testimone: piedi/scala/posizione del portiere e dell'attaccante, solo sotto ?cpmtest=1 */
           const _m=(av)=>{av.updateMatrixWorld(true);let lo=1e9,ft=1e9,hi=-1e9;const v=new THREE.Vector3();av.traverse(o=>{if(!o.isBone)return;o.getWorldPosition(v);if(v.y<lo)lo=v.y;if(v.y>hi)hi=v.y;if(/^ball_[lr]$/i.test(o.name||"")&&v.y<ft)ft=v.y;});return {lo:Math.round(lo*1000)/1000,ft:Math.round(ft*1000)/1000,hi:Math.round(hi*1000)/1000,x:Math.round(av.position.x*100)/100,y:Math.round(av.position.y*1000)/1000,z:Math.round(av.position.z*100)/100,sx:Math.round(av.scale.x*1000)/1000,sy:Math.round(av.scale.y*1000)/1000};};
           const w=window.__CPM_INTRO118||(window.__CPM_INTRO118={});w.av={gk:gkAv,hero:heroAv};const L=(w.s=w.s||[]);if(L.length<4000)L.push({el:Math.round(el*100)/100,su:stG.apG?Math.round(stG.apG.quota()*1000)/1000:null,gk:_m(gkAv),hero:_m(heroAv),gkIdle:gkActs.idle?{w:Math.round(gkActs.idle.getEffectiveWeight()*100)/100,t:Math.round(gkActs.idle.time*100)/100}:null});}}catch(_e){}

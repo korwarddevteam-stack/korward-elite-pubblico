@@ -647,3 +647,10 @@ Difetti nel cerchio prima della partita: 1) il protagonista saltava di 47 cm in 
 Correzione: `_g2350` (src/16), via larga `_via2350`, camera dal lato della panca, 0,3 s in piu' alla fine del cerchio. Rosso `__CPM_NO_G2350`.
 Guardiano `cerchio-2350`: salto 5,1 cm (rosso 47,2) · compagno piu' vicino 65 cm (9) · corpo davanti alla camera 214 cm (25) · eroe coperto 0% (100; capitano 0% contro 29). Foto cerchio-2350-prima-dopo.jpg.
 Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», «incrocio» e «potenza» del ritiro sono tipi di tiro, non fasi: il loro zero del censimento precedente non vale.
+
+## Giro 2351 (PO-2578): filmato d'avvio, l'esultanza e il portiere
+- Misurato con `fluidita-2224` (22 s): dopo il gol il protagonista restava immobile in affondo, mani davanti al viso, per 5,5 s; al tuffo le mani del portiere scattavano di 26-30 cm.
+- Causa 1: finita la corsa, la clip del tiro restava congelata sull'ultimo fotogramma. Ora si alternano pugno al cielo e braccia alzate verso la curva (clip gia' nel pacchetto dei corpi). Scartata la clip dell'applauso: portava le mani davanti alla bocca.
+- Causa 2: per il tuffo il portiere viene specchiato, e spalle e appoggio dei piedi erano calcolati sul corpo specchiato, dove i quaternioni di mondo non sono rotazioni. Ora `_dritto2351` raddrizza, calcola e rispecchia.
+- Dopo: protagonista fermo al massimo 0,6 s, scatti del portiere 0-5 cm. Guardiano `npm run intro-2351` (verde e rosso `__CPM_NO_G2351`).
+- Foto: `intro-2351-prima-dopo.jpg`. Non girati: gate completo, partita-vera.
