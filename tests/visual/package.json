@@ -1244,6 +1244,8 @@
     "presidente-2588": "node presidente-2588.mjs",
     "citta-vita-2602": "CPM_SOLO=comune,chiesa,casa,villa,presidente node citta-2508.mjs",
     "citta-2508": "node citta-2508.mjs",
+    "monumenti-2817": "node monumenti-2817.mjs",
+    "monumenti-2817:rosso": "CPM_NO_G2817=1 node monumenti-2817.mjs",
     "presentazione-2559": "node presentazione-2559.mjs",
     "arrivo-2560": "node arrivo-2560.mjs",
     "speaker-2561": "node speaker-2561.mjs",
