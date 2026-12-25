@@ -2191,7 +2191,7 @@ function allinea853(p){try{
   mh.slice(visti).forEach(m=>{const d=deltaPartita853(n,m,pop);n+=d;
     if(d)ult.push({sn,wk:m.week||p.week||1,d,t:(m.won?"Vittoria":m.drew?"Pareggio":"Sconfitta")+" con "+(m.opponent||"l'avversario")+((m.goals|0)>0?` · ${m.goals} gol`:"")});
     if(importante853(m))pend={sn,wk:m.week||p.week||1,opp:m.opponent||"",hs:m.homeScore,as:m.awayScore,g:m.goals|0,a:m.assists|0,r:+m.rating||6,won:!!m.won,drew:!!m.drew,cup:!!m.cup,euro:!!m.euro};});
-  if(s.pop!=null&&pop!==s.pop){const d=Math.round(n*(pop-s.pop)*0.004*(pop>s.pop?_sat853(n,pop):1));n+=d;if(d)ult.push({sn,wk:p.week||1,d,t:pop>s.pop?"Se ne parla: la tua popolarita' sale":"Periodo opaco: la popolarita' cala"});}
+  if(s.pop!=null&&pop!==s.pop){const d=Math.round(n*(pop-s.pop)*0.004*(pop>s.pop?_sat853(n,pop):1));n+=d;if(d)ult.push({sn,wk:p.week||1,d,t:pop>s.pop?((typeof window!=="undefined"&&window.__CPM_NO_G2486)?"Se ne parla: la tua popolarita' sale":"Se ne parla: la tua popolarità sale"):((typeof window!=="undefined"&&window.__CPM_NO_G2486)?"Periodo opaco: la popolarita' cala":"Periodo opaco: la popolarità cala")});}/* [giro 2486] accento vero (era l'apostrofo, a schermo nel riquadro Seguaci) */
   if(s.club&&cid&&s.club!==cid){const d=Math.round(n*(0.04+Math.max(0,cP-(+s.clubP||0))/250)*_sat853(n,pop));n+=d;ult.push({sn,wk:p.week||1,d,t:"Trasferimento a "+((p.club&&(p.club.n||p.club.name))||"un club nuovo")});}
   /* [giro 1059 · PO-1252] il saluto ai tifosi: quando il club cambia, davanti c'e' l'istantanea del club di prima (s.up) e il post di addio nasce da li' */
   const _g=_g1059()&&s.club&&cid&&s.club!==cid&&s.up&&s.up.cid===s.club;
@@ -2286,9 +2286,30 @@ function scriviPost853(p,q,tono){
   const tt=TESTI853[tono]||TESTI853.umile,tutte=tt[bene?"bene":"male"];
   const lista=no?tutte:(tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}).length?tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}):tutte);
   const txt=lista[hashStr(seed)%lista.length];
-  const pool=COMMENTI853[tono]||COMMENTI853.umile,comm=[],usati={};
+  const no2487=typeof window!=="undefined"&&!!window.__CPM_NO_G2487;
+  const pool=no2487?(COMMENTI853[tono]||COMMENTI853.umile):((bene?COMMENTI853:COMMENTI_MALE2487)[tono]||COMMENTI853.umile),comm=[],usati={};
+  const f2487=no2487?null:fattoTifosi2487(p,q,bene);if(f2487)comm.push({u:UTENTI853[hashStr(seed+"|uf")%UTENTI853.length],t:f2487});
   for(let i=0;comm.length<3&&i<20;i++){const k=hashStr(seed+"|c"+i)%pool.length;if(usati[k])continue;usati[k]=1;comm.push({u:UTENTI853[hashStr(seed+"|u"+i)%UTENTI853.length],t:pool[k]});}
   return{txt,comm,bene};}
+/* [giro 2487] i commenti dei tifosi guardavano solo il tono: dopo una sconfitta 2-4 col post «Carico» uscivano «SEI UN FENOMENO 🔥🔥» e
+   «Mi hai fatto saltare dal divano». Ora dopo una partita andata male si pesca da COMMENTI_MALE2487, e il primo commento puo' dire un
+   fatto vero (doppietta, digiuno finito, primo posto, eta', Nazionale). Rosso window.__CPM_NO_G2487 = commenti di prima. */
+const COMMENTI_MALE2487={
+  umile:["Testa alta, si riparte 👏","Così si risponde dopo una brutta serata","La curva è con te, sempre","Bravo a metterci la faccia","Domenica si rimedia, tutti insieme"],
+  carico:["Questa grinta mi piace, ma servono i punti 😅","Calma, prima rialziamoci","Ok la carica, ora fatti vedere in campo","Parole giuste, adesso i fatti 💪","Ci contiamo, la prossima va vinta"],
+  polemico:["Ma che toni sono? Rispetta i compagni","Il mister non sarà contento di leggere questo...","Hai ragione tu, fuori i nomi!","Un po' di umiltà non guasterebbe","Popcorn pronti 🍿 domani si legge tutto sui giornali","Si perde e si vince in undici, ricordatelo"]};
+function fattoTifosi2487(p,q,bene){try{
+  const L=[];const g=q.g|0;
+  if(g>=3)L.push("Tripletta! Serata da raccontare ai nipoti 🔥");else if(g===2)L.push("Doppietta, che serata 🔥");
+  if(g>0){const MH=(p.matchHistory||[]).filter(m=>m&&!m.injured&&!m.national);let i=MH.length-1;
+    while(i>=0&&!(MH[i].week===q.wk&&(!q.opp||MH[i].opponent===q.opp)))i--;let z=0;for(let j=i-1;j>=0&&!((MH[j].goals)|0);j--)z++;
+    if(i>=0&&z>=3)L.push("Finalmente! Dopo "+z+" partite a secco 🙌");}
+  if(bene&&q.won&&!q.cup&&!q.euro){const st=(p.standings||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0));const cid=p.club&&(p.club.id||p.club.n);
+    if(st.length&&(st[0].pts||0)>0&&(st[0].id===cid||st[0].n===(p.club&&p.club.n)))L.push("Primi in classifica, sognare non costa niente 😍");}
+  if(bene&&(p.age||99)<=20)L.push("Ha "+p.age+" anni e gioca così: il futuro è suo");
+  if(bene&&g>0&&(p.nationalCaps|0)>0)L.push("Con questi gol il ct non può fare a meno di te");
+  if(!L.length)return null;return L[hashStr((p.name||"")+"|"+q.sn+"|"+q.wk+"|f2487")%L.length];}catch(e){return null;}}
+if(typeof window!=="undefined"){window.scriviPost853=scriviPost853;window.fattoTifosi2487=fattoTifosi2487;}
 /* gli effetti si applicano alla pubblicazione e si mostrano solo dopo la scelta (direttiva 6.5.4) */
 function pubblica853(p,tono){try{
   if(!_g853()||!p)return p;const q=postAperto853(p);const T=TONI853[tono];if(!q||!T)return p;

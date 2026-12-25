@@ -4210,6 +4210,17 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
+   stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
+   dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */
+function sostegno2427(lg,nome,sn,wk){const vec=`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`;
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G2427)return vec;
+    let z=0;for(let i=(lg||[]).length-1;i>=0&&!((lg[i]&&lg[i].goals)||0);i--)z++;if(z<3)return vec;
+    const F=[`Da ${z} partite non segni e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`,
+      `${nome} ti aspetta all'uscita dagli spogliatoi: «Sei a secco da ${z} partite, e allora? Non cancellano niente. Continua ad attaccare la porta, il resto viene da sé.»`,
+      `Dopo l'allenamento ${nome} resta a tirare con te: «Lo so, sono ${z} partite. Smetti di contarle e torna a divertirti.»`];
+    return F[Math.abs(((sn||1)*31+(wk||1))|0)%F.length];}catch(e){return vec;}}
+if(typeof window!=="undefined")window.sostegno2427=sostegno2427;
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_gNaz1783(n);/* [giro 1783] anche qui l'Italia vuole l'apostrofo */if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;

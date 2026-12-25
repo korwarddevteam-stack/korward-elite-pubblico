@@ -9577,7 +9577,7 @@ function allinea853(p){try{
   mh.slice(visti).forEach(m=>{const d=deltaPartita853(n,m,pop);n+=d;
     if(d)ult.push({sn,wk:m.week||p.week||1,d,t:(m.won?"Vittoria":m.drew?"Pareggio":"Sconfitta")+" con "+(m.opponent||"l'avversario")+((m.goals|0)>0?` · ${m.goals} gol`:"")});
     if(importante853(m))pend={sn,wk:m.week||p.week||1,opp:m.opponent||"",hs:m.homeScore,as:m.awayScore,g:m.goals|0,a:m.assists|0,r:+m.rating||6,won:!!m.won,drew:!!m.drew,cup:!!m.cup,euro:!!m.euro};});
-  if(s.pop!=null&&pop!==s.pop){const d=Math.round(n*(pop-s.pop)*0.004*(pop>s.pop?_sat853(n,pop):1));n+=d;if(d)ult.push({sn,wk:p.week||1,d,t:pop>s.pop?"Se ne parla: la tua popolarita' sale":"Periodo opaco: la popolarita' cala"});}
+  if(s.pop!=null&&pop!==s.pop){const d=Math.round(n*(pop-s.pop)*0.004*(pop>s.pop?_sat853(n,pop):1));n+=d;if(d)ult.push({sn,wk:p.week||1,d,t:pop>s.pop?((typeof window!=="undefined"&&window.__CPM_NO_G2486)?"Se ne parla: la tua popolarita' sale":"Se ne parla: la tua popolarità sale"):((typeof window!=="undefined"&&window.__CPM_NO_G2486)?"Periodo opaco: la popolarita' cala":"Periodo opaco: la popolarità cala")});}/* [giro 2486] accento vero (era l'apostrofo, a schermo nel riquadro Seguaci) */
   if(s.club&&cid&&s.club!==cid){const d=Math.round(n*(0.04+Math.max(0,cP-(+s.clubP||0))/250)*_sat853(n,pop));n+=d;ult.push({sn,wk:p.week||1,d,t:"Trasferimento a "+((p.club&&(p.club.n||p.club.name))||"un club nuovo")});}
   /* [giro 1059 · PO-1252] il saluto ai tifosi: quando il club cambia, davanti c'e' l'istantanea del club di prima (s.up) e il post di addio nasce da li' */
   const _g=_g1059()&&s.club&&cid&&s.club!==cid&&s.up&&s.up.cid===s.club;
@@ -9672,9 +9672,30 @@ function scriviPost853(p,q,tono){
   const tt=TESTI853[tono]||TESTI853.umile,tutte=tt[bene?"bene":"male"];
   const lista=no?tutte:(tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}).length?tutte.filter(t=>{const r=VERO1604[t];return !r||r(q);}):tutte);
   const txt=lista[hashStr(seed)%lista.length];
-  const pool=COMMENTI853[tono]||COMMENTI853.umile,comm=[],usati={};
+  const no2487=typeof window!=="undefined"&&!!window.__CPM_NO_G2487;
+  const pool=no2487?(COMMENTI853[tono]||COMMENTI853.umile):((bene?COMMENTI853:COMMENTI_MALE2487)[tono]||COMMENTI853.umile),comm=[],usati={};
+  const f2487=no2487?null:fattoTifosi2487(p,q,bene);if(f2487)comm.push({u:UTENTI853[hashStr(seed+"|uf")%UTENTI853.length],t:f2487});
   for(let i=0;comm.length<3&&i<20;i++){const k=hashStr(seed+"|c"+i)%pool.length;if(usati[k])continue;usati[k]=1;comm.push({u:UTENTI853[hashStr(seed+"|u"+i)%UTENTI853.length],t:pool[k]});}
   return{txt,comm,bene};}
+/* [giro 2487] i commenti dei tifosi guardavano solo il tono: dopo una sconfitta 2-4 col post «Carico» uscivano «SEI UN FENOMENO 🔥🔥» e
+   «Mi hai fatto saltare dal divano». Ora dopo una partita andata male si pesca da COMMENTI_MALE2487, e il primo commento puo' dire un
+   fatto vero (doppietta, digiuno finito, primo posto, eta', Nazionale). Rosso window.__CPM_NO_G2487 = commenti di prima. */
+const COMMENTI_MALE2487={
+  umile:["Testa alta, si riparte 👏","Così si risponde dopo una brutta serata","La curva è con te, sempre","Bravo a metterci la faccia","Domenica si rimedia, tutti insieme"],
+  carico:["Questa grinta mi piace, ma servono i punti 😅","Calma, prima rialziamoci","Ok la carica, ora fatti vedere in campo","Parole giuste, adesso i fatti 💪","Ci contiamo, la prossima va vinta"],
+  polemico:["Ma che toni sono? Rispetta i compagni","Il mister non sarà contento di leggere questo...","Hai ragione tu, fuori i nomi!","Un po' di umiltà non guasterebbe","Popcorn pronti 🍿 domani si legge tutto sui giornali","Si perde e si vince in undici, ricordatelo"]};
+function fattoTifosi2487(p,q,bene){try{
+  const L=[];const g=q.g|0;
+  if(g>=3)L.push("Tripletta! Serata da raccontare ai nipoti 🔥");else if(g===2)L.push("Doppietta, che serata 🔥");
+  if(g>0){const MH=(p.matchHistory||[]).filter(m=>m&&!m.injured&&!m.national);let i=MH.length-1;
+    while(i>=0&&!(MH[i].week===q.wk&&(!q.opp||MH[i].opponent===q.opp)))i--;let z=0;for(let j=i-1;j>=0&&!((MH[j].goals)|0);j--)z++;
+    if(i>=0&&z>=3)L.push("Finalmente! Dopo "+z+" partite a secco 🙌");}
+  if(bene&&q.won&&!q.cup&&!q.euro){const st=(p.standings||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0));const cid=p.club&&(p.club.id||p.club.n);
+    if(st.length&&(st[0].pts||0)>0&&(st[0].id===cid||st[0].n===(p.club&&p.club.n)))L.push("Primi in classifica, sognare non costa niente 😍");}
+  if(bene&&(p.age||99)<=20)L.push("Ha "+p.age+" anni e gioca così: il futuro è suo");
+  if(bene&&g>0&&(p.nationalCaps|0)>0)L.push("Con questi gol il ct non può fare a meno di te");
+  if(!L.length)return null;return L[hashStr((p.name||"")+"|"+q.sn+"|"+q.wk+"|f2487")%L.length];}catch(e){return null;}}
+if(typeof window!=="undefined"){window.scriviPost853=scriviPost853;window.fattoTifosi2487=fattoTifosi2487;}
 /* gli effetti si applicano alla pubblicazione e si mostrano solo dopo la scelta (direttiva 6.5.4) */
 function pubblica853(p,tono){try{
   if(!_g853()||!p)return p;const q=postAperto853(p);const T=TONI853[tono];if(!q||!T)return p;
@@ -83715,6 +83736,17 @@ function corpoCammino1480(x,nuovo,euroSig){const _w=typeof window!=='undefined'?
   const col=artClub1426(nuovo,"con");const Col=col.charAt(0).toUpperCase()+col.slice(1);
   if(g>0)return comp+": "+quanti1426(g,"gara","gare")+" "+artClub1426(x.club,"con")+(x.eliminated?", eliminati":"")+". "+(g===1?"Fa":"Fanno")+" parte della tua stagione, ma il cammino è del club: "+col+" segui il suo.";
   return "In "+comp+" non avevi ancora giocato "+artClub1426(x.club,"con")+(x.eliminated?", ed erano già fuori":"")+": il cammino è del club. "+Col+" segui il suo.";}
+/* [giro 2427] il compagno che ti sostiene nel digiuno: era la stessa frase in tutte le carriere (22 volte in 3 carriere da due
+   stagioni) e non diceva il fatto. Ora conta le partite di fila senza gol (lg = partite giocate, senza infortuni) e ha tre forme
+   dal seme della settimana. Rosso window.__CPM_NO_G2427: la frase di prima. */
+function sostegno2427(lg,nome,sn,wk){const vec=`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`;
+  try{if(typeof window!=="undefined"&&window.__CPM_NO_G2427)return vec;
+    let z=0;for(let i=(lg||[]).length-1;i>=0&&!((lg[i]&&lg[i].goals)||0);i--)z++;if(z<3)return vec;
+    const F=[`Da ${z} partite non segni e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${nome} negli spogliatoi.`,
+      `${nome} ti aspetta all'uscita dagli spogliatoi: «Sei a secco da ${z} partite, e allora? Non cancellano niente. Continua ad attaccare la porta, il resto viene da sé.»`,
+      `Dopo l'allenamento ${nome} resta a tirare con te: «Lo so, sono ${z} partite. Smetti di contarle e torna a divertirti.»`];
+    return F[Math.abs(((sn||1)*31+(wk||1))|0)%F.length];}catch(e){return vec;}}
+if(typeof window!=="undefined")window.sostegno2427=sostegno2427;
 function artClub1426(nome,prep){const pr=prep||"",n=String(nome==null?"":nome).trim(),P=_PRE1426[pr]||_PRE1426[""];
   if(_no1426())return ({"":"il ","di":"del ","a":"al ","da":"dal ","in":"nel ","con":"col ","su":"sul ","contro":"contro il "}[pr]||"il ")+n;
   const g=_gNaz1783(n);/* [giro 1783] anche qui l'Italia vuole l'apostrofo */if(g)return P[g==="m"?0:g==="p"?3:(g==="fv"||g==="mv")?2:1]+n;
@@ -87760,7 +87792,7 @@ const getThisWeekMatchday=()=>{
     const ix=tms.indexOf(_tmAny),tm=_tmAny;if(!tm)return null;
     const ixA=tms.indexOf(_tmAtt||tm),tmA=_tmAtt||tm;
     if(a3>=2&&_ks.indexOf("cena")<0)return{k:"cena",ix:ixA,tm:tmA,e:"🎁",t:`${tmA.name} ti deve una cena`,d:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===1?`${a3} assist tuoi nelle ultime gare. «Stasera offro io: con te alle spalle segno di più», ti dice ridendo nello spogliatoio.`:((typeof window!=="undefined"&&window.__CPM_NO_G2059)?0:(sn+wk))%3===2?`${a3} assist tuoi nelle ultime gare. «Continua a guardarmi così e la cena te la pago tutte le settimane», scherza a fine allenamento.`:`${a3} assist tuoi nelle ultime gare: in area lo cerchi sempre, e lui lo sa. «Con te alle spalle è un altro calcio», ti dice a fine allenamento.`,/* [giro 2059 · PO-2286] tre forme dello stesso momento (3 volte identico in 3 stagioni), dalla settimana; rosso __CPM_NO_G2059 */db:4,chem:2,mor:2};
-    if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:`Il momento è secco e negli occhi dei compagni lo leggi. «Ci sono passato anch'io — resta nel gioco, il gol arriva», ti dice ${tm.name} negli spogliatoi.`,db:3,chem:1,mor:3};
+    if(l3.length>=3&&g3===0&&(p.matches||0)>=5&&_ks.indexOf("sostegno")<0)return{k:"sostegno",ix,tm,e:"🤝",t:`${tm.name} ti prende da parte`,d:sostegno2427(lg,tm.name,sn,wk),db:3,chem:1,mor:3};
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0&&_g659()&&(tmA.bond||40)<50)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'intesa con ${tmA.name}`,d:`La squadra vola e con ${tmA.name} cominciate a cercarvi: in campo l'intesa sta nascendo, partita dopo partita.`,db:3,chem:2,mor:1};/* [giro 659 · PO-816] «a memoria» solo da Alleato (legame 50+), come lo dice il Club */
     if(w3>=2&&g3>=2&&_ks.indexOf("asse")<0)return{k:"asse",ix:ixA,tm:tmA,e:"🔥",t:`L'asse con ${tmA.name}`,d:`La squadra vola e in campo vi trovate a memoria: con ${tmA.name} è nato un asse che gli avversari hanno iniziato a temere.`,db:3,chem:2,mor:1};
     return null;
