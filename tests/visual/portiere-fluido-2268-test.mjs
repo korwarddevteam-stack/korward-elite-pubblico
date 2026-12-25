@@ -3,7 +3,7 @@
    GUARDIANO «il portiere fuori dal tuffo non scatta». Corpi accesi, scene vere, passo fisso di 1/60 s: si leggono le ossa del portiere avversario a ogni
    fotogramma e si misura quanto ruotano in UN fotogramma (gradi) e quanto corre il bacino. Cinque misure, sulle quattro scene:
    A attesa: rotazione massima di coscia/stinco prima del tiro (mediana delle scene)            verde <= 11   rosso >= 13   (2268, passetti)
-   B dopo la parata: scatti isolati di gamba e piede oltre 25 gradi (media per scena)           verde <= 2    rosso >= 4    (2268, 2272)
+   B dopo la parata: scatti isolati di gamba e piede oltre 25 gradi (media per scena)           verde <= 1,25 rosso >= 2,5  (2268, 2272; soglie erano 2 e 4: rifissate dopo l unione con la 703 su 4 corse, verde 0,00-0,25, rosso 3,25 4,25 5,00 5,25)
    C fine del gesto: rotazione massima delle braccia nei 20 fotogrammi (gi1 e gi70, dove finisce un tuffo o una respinta: le mani alla testa non avevano il difetto)         verde <= 18   rosso >= 30   (2271B)
    D rialzata: salto della velocita' del bacino fra due fotogrammi, u/s (massimo)               verde <= 4    rosso >= 8    (2269, 2271)
    E si volta verso il pallone: velocita' massima, rad/s (massimo)                              verde <= 4    rosso >= 7    (2270)
@@ -63,7 +63,7 @@ const braccio = async rosso => { const o = [], q = CASI.slice(); await Promise.a
   x.g = c.g; o.push(x); console.log(`  ${rosso ? 'rosso' : 'verde'} gi${c.g} ${c.o}: ${x.err ? 'NON GIUDICATA ' + x.err : 'A ' + x.A.toFixed(1) + ' · B ' + x.B + ' · C ' + x.C.toFixed(1) + ' · D ' + x.D.toFixed(2) + ' · E ' + x.E.toFixed(1)}`); } }));
   if (o.some(x => x.err)) return null;
   return { A: med(o.map(x => x.A)), B: o.reduce((s, x) => s + x.B, 0) / o.length, C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 70).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
-const SV = { A: 11, B: 2, C: 18, D: 4, E: 4 }, SR = { A: 13, B: 4, C: 30, D: 8, E: 7 }, solo = process.env.CPM_BRACCIO || ''; const motivi = [];
+const SV = { A: 11, B: 1.25, C: 18, D: 4, E: 4 }, SR = { A: 13, B: 2.5, C: 30, D: 8, E: 7 }, solo = process.env.CPM_BRACCIO || ''; const motivi = [];
 for (const r of [false, true]) { if (solo && solo !== (r ? 'rosso' : 'verde')) continue; const m = await braccio(r);
   if (!m) { motivi.push(`braccio ${r ? 'rosso' : 'verde'} non giudicato`); continue; }
   for (const k in SV) if (r ? m[k] < SR[k] : m[k] > SV[k]) motivi.push(`${r ? 'rosso' : 'verde'} ${k} ${m[k].toFixed(2)} (soglia ${r ? '>= ' + SR[k] : '<= ' + SV[k]})`);

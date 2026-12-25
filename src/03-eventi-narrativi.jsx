@@ -304,7 +304,7 @@ const TEAMMATE_ARCHETYPES=[
   {id:"ex_capitano",name:"L'Ex Capitano",icon:"🎖️",desc:"Ti ha ceduto la fascia dopo anni da leader. La sua esperienza resta preziosa.",bond_bonus:{coachTrust:3,morale:4}},// [7.5.0] ruolo assunto dal vecchio capitano quando l'eroe eredita la fascia (niente due capitani)
 ];
 const SPOGLIATOIO_MOMENTS=[
-  {id:"sm_derby",cond:p=>{const md=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played);return !!(md&&(md.type||(typeof isDerby==="function"&&isDerby(p.club?.id,md.opponentId))));},/* [6.90.0] «non è una partita normale» ⇒ coppa/europa/nazionale o derby in settimana */txt:'{nome} ti mette la mano sulla spalla: «Oggi non è una partita normale.»',archetype:"capitano",choices:[
+  {id:"sm_derby",cond:p=>{const md=(p.calendar||[]).find(m=>m.week===(p.week||1)&&!m.played);return !!(md&&(md.type||(typeof isDerby==="function"&&isDerby(p.club?.id,md.opponentId))));},/* [6.90.0] «non è una partita normale» ⇒ coppa/europa/nazionale o derby in settimana */txt:'{nome} ti mette la mano sulla spalla: «Oggi non è una partita normale.»',alt:['{nome} ti aspetta sulla porta dello spogliatoio: «Questa la giochiamo per tutti quelli fuori.»','{nome} gira per lo spogliatoio e si ferma da te: «Stavolta si parla solo sul campo.»']/* [giro 2264] */,archetype:"capitano",choices:[
     {txt:'«Lo so. Sono pronto.»',ef:{morale:7,coachTrust:3},bond:6},
     {txt:'«Ci penserò durante il riscaldamento.»',ef:{morale:2},bond:2},
   ]},
@@ -316,31 +316,31 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'«Perfetto, ci conto sul serio.»',ef:{morale:9,fatigue:-4},bond:8},
     {txt:'«Dormi. Ci vediamo domani.»',ef:{morale:3},bond:3},
   ]},
-  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
+  {id:"sm_rival_tension",txt:'{nome} si allena un\'ora in più dopo la sessione. Ti fissa prima di andarsene.',alt:['{nome} resta in campo a tirare in porta quando gli altri sono già sotto la doccia. Ogni tanto si gira a guardarti.','A fine allenamento {nome} chiede al preparatore altri scatti. Lo dice ad alta voce, guardando verso di te.','{nome} arriva al campo mezz\'ora prima di tutti. Quando entri sta già calciando e non saluta.','In partitella {nome} ti entra duro due volte. A fine seduta resta sul campo, da solo, a lavorare.','{nome} chiede al mister di rifare l\'esercizio che ti è riuscito meglio. Poi resta a provarlo ancora.'],/* [giro 1983] varianti dello stesso momento: si alternano, le scelte e gli effetti restano */archetype:"conflittuale",choices:[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
-  {id:"sm_bad_result",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',archetype:null,choices:[
+  {id:"sm_bad_result",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',alt:['{nome} chiude la porta dello spogliatoio: «L\'ultima non era sfortuna. Diciamocelo.»','Si parla ancora della sconfitta. {nome} guarda tutti, poi te: «Così non andiamo da nessuna parte.»','{nome} spegne la musica: «Chi ha voglia di ridere dopo l\'ultima partita, esca.» Poi ti chiede cosa ne pensi.','{nome} si siede accanto a te mentre ti cambi: «Abbiamo perso in troppi modi diversi. Qualcosa non va.»']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Hai ragione. Da lunedì si cambia.»',ef:{coachTrust:5,morale:4},bond:4},
     {txt:'«È colpa del sistema di gioco.»',ef:{coachTrust:-3,morale:-2},bond:-2},
   ]},
-  {id:"sm_celebration",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',archetype:null,choices:[
+  {id:"sm_celebration",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',alt:['{nome} ha appeso al tuo armadietto la foto del tuo ultimo gol: «Così te la ricordi quando piove.»','{nome} rifà il tuo ultimo gol con una bottiglietta, in mezzo allo spogliatoio. Ridono tutti: «Uguale, no?»','{nome} ti passa accanto e ti dà una pacca: «Quel pallone l\'ho visto entrare prima che calciassi.»','{nome} racconta il tuo ultimo gol a chi quel giorno guardava altrove: ogni volta il tiro parte da più lontano.']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Facciamolo ancora insieme.»',ef:{morale:10,popularity:6},bond:8},
     {txt:'Sorridi senza dire nulla.',ef:{morale:5},bond:3},
   ]},
-  {id:"sm_crisis",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',archetype:"capitano",choices:[
+  {id:"sm_crisis",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',alt:['Il mister ferma il video della sconfitta e chiede chi doveva coprire. {nome} ti tocca il braccio: «Lascialo finire.»','Il mister sbatte la lavagna sul tavolo. {nome}, senza girarsi, ti dice piano: «Adesso si ascolta.»']/* [giro 2264] */,archetype:"capitano",choices:[
     {txt:'Annuisci e ascolti.',ef:{coachTrust:6,morale:2},bond:5},
     {txt:'Prendi parola comunque.',ef:{coachTrust:-5,morale:5},bond:-3},
   ]},
-  {id:"sm_mentor_storia",txt:'{nome} ti racconta quella volta che perse la finale: «Quella notte ho capito tutto.»',archetype:"mentore",choices:[
+  {id:"sm_mentor_storia",txt:'{nome} ti racconta quella volta che perse la finale: «Quella notte ho capito tutto.»',alt:['{nome} ti mostra una cicatrice sul ginocchio: «Otto mesi fermo. È lì che ho imparato a leggere le partite.»','{nome} ti racconta del suo esordio: «Sbagliai i primi tre palloni. Al quarto smisi di pensarci.»','{nome} tira fuori dal borsone una vecchia maglia: «Con questa siamo retrocessi. La tengo per ricordarmi come si evita.»']/* [giro 2264] */,archetype:"mentore",choices:[
     {txt:'«Grazie per avermi detto questo.»',ef:{morale:8,form:3},bond:9},
     {txt:'Annuisci educatamente e vai a cambiarti.',ef:{morale:2},bond:1},
   ]},
-  {id:"sm_amico_problema",txt:'{nome} non si allena bene da due settimane. Ti chiede un consiglio.',archetype:"amico",choices:[
+  {id:"sm_amico_problema",txt:'{nome} non si allena bene da due settimane. Ti chiede un consiglio.',alt:['{nome} resta seduto quando gli altri sono già usciti: «Non mi riesce più niente. A te è mai successo?»','{nome} ti chiama la sera: ha letto i commenti dopo la partita e non riesce a dormire.']/* [giro 2264] */,archetype:"amico",choices:[
     {txt:'«Parliamo stasera. Ti sei fatto condizionare.»',ef:{morale:6,coachTrust:4},bond:9},
     {txt:'«Non sono il tipo adatto a questi discorsi.»',ef:{morale:1},bond:-2},
   ]},
-  {id:"sm_rientro",txt:'{nome} ti aspetta fuori dalla sala medica: «Bentornato. Ci mancavi.»',archetype:null,requiresRecovery:true,choices:[
+  {id:"sm_rientro",txt:'{nome} ti aspetta fuori dalla sala medica: «Bentornato. Ci mancavi.»',alt:['{nome} ti fa trovare lo scarpino lucidato davanti all\'armadietto: «Era ora che tornassi.»','Entri in campo col gruppo e {nome} fa partire l\'applauso: «Il posto te l\'abbiamo tenuto in caldo.»']/* [giro 2264] */,archetype:null,requiresRecovery:true,choices:[
     {txt:'«Avete retto bene senza di me.»',ef:{morale:10,fatigue:-6},bond:6},
     {txt:'«Sono solo contento di essere qui.»',ef:{morale:7,fatigue:-3},bond:4},
   ]},

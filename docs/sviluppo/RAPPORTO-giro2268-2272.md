@@ -24,3 +24,11 @@ Non toccato: scatti del braccio dentro il tuffo e la respinta (altro giro). Rinv
 - `rigore-verso-2035`: una punizione non partita sotto carico, rifatta da sola giusta.
 - `pallone-in-mano-2030` e `passi-portiere-1689`: rossi per il giro 2188 (la parata comoda parte già sul pallone, il portiere si sposta poco), non per questi giri. Ora girano col 2188 spento nei due bracci; soglie invariate. `passi-portiere-1689` giudica la media delle ripetizioni della stessa scena: la singola oscilla fra 0,16 e 0,36 a parità di codice.
 - Non girati: partita-vera, career-critical, design-system, replay.
+
+Verdi anche gambe-2208, partenze-2209, frenata-2210, gambe-1821, piedi-1022 (la 2268 e la 2272 valgono per tutti i giocatori).
+
+### Unione con la 7.999.703
+- Conflitto in src/12 fra il giro 2215 (spinta laterale graduale nel corridoio della camera) e il 2271 (portiere): tenuti entrambi; al portiere si applica anche il tetto di 5,5 u/s.
+- Rifatti dopo l'unione: portiere-fluido-2268, quick-gate, validate-situations. Gli altri guardiani elencati sopra sono stati girati PRIMA dell'unione.
+- Misura B di portiere-fluido-2268, soglie cambiate: erano verde <= 2 e rosso >= 4. Dopo l'unione una corsa ha dato rosso 3,25 (la prova del rosso non passava, il verde si'). Quattro corse: verde 0,25 0,25 0,25 0,00; rosso 3,25 4,25 5,00 5,25. Ora verde <= 1,25 (piu' severa) e rosso >= 2,5 (piu' larga).
+- Non girati: partita-vera, career-critical, design-system, replay.
