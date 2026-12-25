@@ -5,7 +5,7 @@
    Uso: node fluidita-2224.mjs scena[,scena] · CPM_SEC=16 · CPM_FLAG=__X · CPM_PROPS='{...}' */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
-const conta = `const P=window.__P1610,S=P.s,C=P.c;if(!S)return;const W=window.__W24=window.__W24||{k:0,L:{}};S.updateMatrixWorld(true);
+export const conta = `const P=window.__P1610,S=P.s,C=P.c;if(!S)return;const W=window.__W24=window.__W24||{k:0,L:{}};S.updateMatrixWorld(true);
  const v=o=>new THREE.Vector3().setFromMatrixPosition(o.matrixWorld),seen=new Set();if(C){C.updateMatrixWorld(true);W.fr=W.fr||new THREE.Frustum();W.m=(W.m||new THREE.Matrix4()).multiplyMatrices(C.projectionMatrix,C.matrixWorldInverse);W.fr.setFromProjectionMatrix(W.m);}
  S.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;const r=o.skeleton.bones.find(q=>/pelvis|Hips/i.test(q.name));if(!r||seen.has(r))return;seen.add(r);
   if(!r.userData.b24){const B={};r.traverse(q=>{const n=q.name.replace(/^mixamorig:?/,'');const K={pelvis:'P',Hips:'P',hand_l:'ml',LeftHand:'ml',hand_r:'mr',RightHand:'mr',head:'h',Head:'h',spine_03:'s',Spine2:'s',foot_l:'pl',LeftFoot:'pl',foot_r:'pr',RightFoot:'pr',Bip01_Pelvis:'P',Bip01_L_Hand:'ml',Bip01_R_Hand:'mr',Bip01_Head:'h',Bip01_Spine2:'s',Bip01_L_Foot:'pl',Bip01_R_Foot:'pr'}[n];if(K&&!B[K])B[K]=q;});let a=o;while(a.parent&&a.parent!==S&&!(a.userData.chi240))a=a.parent;const c=a.userData.chi240||{};r.userData.b24=B;r.userData.n24=(c.nome||c.ruolo||c.tipo||o.name||'corpo').slice(0,14)+'#'+(W.k++);}

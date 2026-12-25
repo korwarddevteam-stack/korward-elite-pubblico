@@ -585,3 +585,17 @@ Foto: `panchina-2289-prima-dopo.jpg` (sopra prima, sotto dopo).
 ## Giro 2291 / PO-2518: le mani di chi porta il secchio (25/12)
 - **2291** (src/16 `_mani2219`, rosso `__CPM_NO_G2291`). Nella festa chi porta il secchio aveva il polso destro piegato di 79 gradi per tutta la scena, e alzandolo il gomito scattava di 35 gradi in un fotogramma (polso fino a 107). Ora tiene i gomiti bassi e indietro (polso 64) e, alzando il secchio, verso delle dita e del gomito cambiano in 0,1 s: polso al massimo 88, scatto 14. `braccia-1875` torna verde (era rosso gia' sulla base per questo polso).
 - `mani-cosce-1884`: il gioco era giusto, il controllo misurava a 3,4 s due compagni che stanno ancora portando le mani giu'. Ora misura a 4,4 s: 15-18 mm, soglia 20 invariata, rosso 31.
+
+## Giri 2292 / PO-2519 e 2227 / PO-2454: ritiro, partitella, scatti e discorso del mister (25/12)
+- **2292** (src/16 `partita2292`, rosso `__CPM_NO_G2292`). Nella partitella gli otto andavano ognuno a una meta a caso e il pallone volava da un piede all'altro, anche a un avversario, senza che nessuno calciasse; al telefono era fuori dal quadro il 42% del tempo. Ora sono due squadre: chi ha il pallone si gira verso il compagno e lo calcia, il pallone rotola, il compagno gli va incontro; gli altri si smarcano, gli avversari marcano e uno va in pressione, ogni tanto un passaggio e' intercettato. La camera segue il pallone.
+- Guardiano `npm run partitella-2292` (verde e rosso): pallone nel quadro 100%, mai quattro addosso al pallone, 7 passaggi in 20 s, nessun pallone che parte da solo. `ritiro-corpi-2221`: nel braccio rosso si spegne anche il 2292 (le mete a caso non ci sono piu').
+- **2227** (src/16, rosso `__CPM_NO_G2227`). Scatti: camera di lato che corre con la batteria, stacco alla partenza dopo, tabellone in fondo alle corsie, ultima batteria da due nelle corsie centrali. Discorso: il mister era tagliato a meta' dal bordo, ora e' intero col gruppo davanti e il preparatore accanto.
+- Guardiano `npm run ritiro-quadro-2227` (verde e rosso): almeno due corridori nel quadro nel 94% delle letture (prima 34%), mister intero 100% (prima 15%).
+- Foto: `partitella-2292-prima-dopo.jpg`, `ritiro-quadro-2227-prima-dopo.jpg` (sopra prima, sotto dopo).
+
+## Giro 2343 / PO-2570: ritiro, il passo nasce dalla velocita' (25/12)
+- **2343** (src/16 `loco2343`, `_fase2343`, rosso `__CPM_NO_G2343`). Negli scatti si passava da 0 a 6 m/s e da 6 a 0 in un fotogramma (52 partenze o fermate secche in 14 s) e a ogni cambio di passo la clip ripartiva da capo: piedi e mani saltavano fino a 38 cm. Ora le clip di passo, corsetta e corsa girano insieme con le gambe in fase e pesano secondo la velocita' del corpo; il passaggio entra ed esce sopra. Lo scatto ha spinta, traguardo, frenata, fiato e ritorno di corsetta; ognuno parte e corre con tempi suoi; il tabellone segna 2,92-3,22.
+- Guardiano `npm run passo-ritiro-2343` (verde e rosso): salto massimo 7-8 cm (rosso 38 e 22), cambi secchi 0 e 1 (rosso 52 negli scatti). `ritiro-corpi-2221`: il braccio rosso spegne anche il 2343.
+- `ritiro-1905`: il braccio rosso spegne anche le camere nuove (2227, 2290, 2292, 2343), che curavano da sole gli stessi tagli.
+- Guardate anche: gala' (presentatori interi e vivi), scuola (il palleggio non ha giunte), autografi (lo strappo misurato e' lo stacco sulla foto): niente da correggere.
+- Foto: `scatti-2343.jpg` (partenza, corsa, frenata).
