@@ -1471,9 +1471,11 @@ function bordo1679(scene,seed){
    Due mesh per lato (corpo + vetri) al posto di quattro; tinte in una tavolozza come `bordo1679` e vetri col materiale della vecchia pensilina:
    nessun programma grafico in piu'. Le quote che contano per i corpi restano: seduta a y 0,77 e z -38. */
 function _g2107(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2107);}
-function panchina2107(scene,bx,kit,sed,riusa){/* riusa = le due mesh gia' in scena: cambia solo la loro forma (l'altezza dei seduti si conosce dopo la costruzione) */
-  /* [giro 2339 PO-2566, rosso __CPM_NO_G2339] dal giro 2148 le riserve siedono a 0,40 (altezza dei corpi) ma i sedili erano rimasti a 0,77: affondavano di 20-26 cm. I sedili scendono con loro */
-  const J=(sed>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2339))?0.77-sed:0,giu=p=>p.map(q=>[q[0],q[1]-J]);
+/* [giro 2288 · PO-2515] I SEDILI ALLA QUOTA DI CHI CI SIEDE. Il giro 2148 abbassa la panca a 0,40 per i corpi veri (0,77 e' la quota delle figure semplici); i sedili del 2107 non lo sapevano e le riserve ci stavano
+   dentro fino alla vita. Qui i soli vertici dei sedili (non il telaio) scendono della stessa misura; la gamba del sedile resta a terra e si accorcia. Rosso __CPM_NO_G2288. */
+function abbassaSedili2288(o,giu){const S=o.userData.sed2288;if(!S||o.userData.giu2288||(typeof window!=='undefined'&&window.__CPM_NO_G2288))return;o.userData.giu2288=giu;const p=o.geometry.attributes.position;
+  for(let i=S[0];i<S[1];i++){const y=p.getY(i);if(y+o.position.y>0.55)p.setY(i,y-giu);}p.needsUpdate=true;o.geometry.computeBoundingSphere();}
+function panchina2107(scene,bx,kit){
   const lato=bx<0?'casa':'ospiti',W=8.3,YO=0.68,ZO=-38;/* origine della mesh = centro della seduta, dove i guardiani la cercano */
   const K=new THREE.Color(kit),sc=K.clone().multiplyScalar(0.62),lum=0.3*K.r+0.59*K.g+0.11*K.b;
   const TAV=[0x23272f,0x3a3f49,K.getHex(),sc.getHex(),0xf2f3f4,0xf0762b,0x2f7fd0,lum>0.6?0x20242c:0xf2f3f4];
@@ -1497,12 +1499,14 @@ function panchina2107(scene,bx,kit,sed,riusa){/* riusa = le due mesh gia' in sce
   cassa(bx,0.02,-37.87,2*W,0.06,1.95,1);cassa(bx,0.045,-36.93,2*W,0.09,0.08,4);
   cassa(bx,0.42,-38.80,2*W,0.84,0.07,3);cassa(bx,0.87,-38.79,2*W,0.06,0.10,0);
   /* sedili: scocca con lo schienale reclinato, cuscino, poggiatesta col filo chiaro */
+  const sed0=A.P.length/3;
   for(let k=0;k<22;k++){const x=bx-7.5+k*0.7,a=x-0.29,b=x+0.29;
-    tira(giu([[-38.34,0.60],[-37.82,0.63],[-37.76,0.71],[-37.80,0.77],[-38.30,0.75]]),a,b,2,3,[0,4]);
-    tira(giu([[-38.42,0.62],[-38.31,0.64],[-38.38,1.25],[-38.46,1.30],[-38.53,1.22]]),a,b,2,3,[0]);
-    tira(giu([[-38.47,1.32],[-38.38,1.29],[-38.42,1.56],[-38.47,1.60],[-38.54,1.55]]),a+0.07,b-0.07,2,3,[0]);
-    cassa(x,1.275-J,-38.405,0.40,0.035,0.05,7,[0,2,3,'T']);if(k%2===0)cassa(x+0.35*(k<21),0.34-J/2,-38.16,0.07,0.54-J,0.24,0,[0,2,3]);}
-  cassa(bx,0.60-J,-38.10,2*W-0.6,0.06,0.10,0);
+    tira([[-38.34,0.60],[-37.82,0.63],[-37.76,0.71],[-37.80,0.77],[-38.30,0.75]],a,b,2,3,[0,4]);
+    tira([[-38.42,0.62],[-38.31,0.64],[-38.38,1.25],[-38.46,1.30],[-38.53,1.22]],a,b,2,3,[0]);
+    tira([[-38.47,1.32],[-38.38,1.29],[-38.42,1.56],[-38.47,1.60],[-38.54,1.55]],a+0.07,b-0.07,2,3,[0]);
+    cassa(x,1.275,-38.405,0.40,0.035,0.05,7,[0,2,3,'T']);if(k%2===0)cassa(x+0.35*(k<21),0.34,-38.16,0.07,0.54,0.24,0,[0,2,3]);}
+  cassa(bx,0.60,-38.10,2*W-0.6,0.06,0.10,0);
+  const sed1=A.P.length/3;
   /* pensilina curva: costole, correnti, bordo anteriore nel colore della squadra */
   const C=[[-38.80,0.86],[-38.80,1.70],[-38.66,2.20],[-38.34,2.56],[-37.86,2.76],[-37.05,2.86]],NC=8;
   const cost=(x,w)=>{for(let i=0;i<C.length-1;i++){const [z0,y0]=C[i],[z1,y1]=C[i+1],l=Math.hypot(z1-z0,y1-y0),nz=-(y1-y0)/l*0.05,ny=(z1-z0)/l*0.05;
@@ -1525,14 +1529,13 @@ function panchina2107(scene,bx,kit,sed,riusa){/* riusa = le due mesh gia' in sce
     for(const o of [-3.2,4.9]){const x=bx+o;tira([[-37.38,0.05],[-37.02,0.05],[-36.99,0.22],[-37.10,0.36],[-37.30,0.36],[-37.41,0.22]],x-0.36,x+0.36,3,0);cassa(x,0.375,-37.20,0.24,0.03,0.05,4);cassa(x-0.18,0.21,-36.99,0.04,0.30,0.03,4);cassa(x+0.18,0.21,-36.99,0.04,0.30,0.03,4);}
   }
   const chiudi=(B,mat,nome,ost)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.U,2));g.setIndex(B.I);g.computeBoundingSphere();
-    if(riusa){const o=riusa.find(q=>q.name===nome);o.geometry.dispose();o.geometry=g;mat.dispose();return o;}
     const o=new THREE.Mesh(g,mat);o.name=nome;o.position.set(bx,YO,ZO);o.userData.ost245=ost+':'+lato;scene.add(o);return o;};
   /* i vertici sono in x assoluta: si riportano all'origine della mesh */
   for(const B of [A,V])for(let i=0;i<B.P.length;i+=3)B.P[i]-=bx;
-  const fatte=[chiudi(A,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}),'panchina2107','panchina-seduta')];/* niente ombra propria: la mappa delle ombre qui e' rada e la disegnava a scacchi */
-  fatte.push(chiudi(V,new THREE.MeshLambertMaterial({color:0x667788,transparent:true,opacity:0.30}),'panchina2107-vetri','panchina-pensilina'));
+  const corpo=chiudi(A,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}),'panchina2107','panchina-seduta');corpo.userData.sed2288=[sed0,sed1];/* niente ombra propria: la mappa delle ombre qui e' rada e la disegnava a scacchi */
+  chiudi(V,new THREE.MeshLambertMaterial({color:0x667788,transparent:true,opacity:0.30}),'panchina2107-vetri','panchina-pensilina');
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)(window.__CPM_X2107=window.__CPM_X2107||{})[lato]={tri:(A.I.length+V.I.length)/3,sedili:22,contorno:!window.__CPM_NO_G2108};}catch(_e){}
-  return fatte;
+  return corpo;
 }
 /* la rete: un filo per maglia con i livelli piccoli disegnati a mano, cosi' da lontano il filo resta un filo invece di sciogliersi in una velatura */
 function rete1679(){

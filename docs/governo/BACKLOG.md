@@ -664,6 +664,44 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2521 | 24/12 | giro 2294: piazzale di cemento di giorno | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
 | PO-2526 | 24/12 | giro 2299: censimento ingresso in campo (rapporto) | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
 | PO-2536 | 24/12 | giro 2309: teste rasate con il tono della figurina | giro (treno 25/12) | FATTO — su main con la 7.999.705 (25/12) | — | — | — | — |
+| PO-2351 | 24/12 | giro 2121 ter: dopo un gol subito il marcatore alza le braccia | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2397 | 24/12 | giro 2170: volti preparati nelle pause | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2443 | 24/12 | giro 2216: spinta laterale del corridoio che frena | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2444 | 24/12 | giro 2217: chi esce dal cono smaltisce lo scatto | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2495 | 24/12 | giro 2268: portiere fluido | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2496 | 24/12 | giro 2269: portiere fluido | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2497 | 24/12 | giro 2270: portiere fluido | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2498 | 24/12 | giro 2271: portiere in primo piano non schizza via | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2499 | 24/12 | giro 2272: portiere fluido | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2518 | 24/12 | giro 2291: secchio con polsi e gomiti naturali | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2515 | 24/12 | giro 2288: riserve sedute sui sedili | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2516 | 24/12 | giro 2289: ogni riserva con la sua posa | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2517 | 24/12 | giro 2290: camera dietro a chi calcia nel ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2522 | 24/12 | giro 2295: secondo tabellone sopra la curva ospiti | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2523 | 24/12 | giro 2296: tabellone dello stadio a posto | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2524 | 24/12 | giro 2297: stadio catino chiuso negli angoli | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2537 | 24/12 | giro 2310: ombra di ricrescita sui volti rasati | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2538 | 24/12 | giro 2311: attaccatura dei volti rasati | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2546 | 24/12 | giro 2319: i gesti d'azione non partono prima della scena | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2550 | 24/12 | giro 2323: portieri | giro (treno 25/12) | FATTO — su main con la 7.999.706 (25/12) | — | — | — | — |
+| PO-2352 | 24/12 | giro 2122: i compagni festeggiano gia' mentre il capitano alza la coppa | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2454 | 24/12 | giro 2227: camera che corre con i corridori negli scatti del ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2503 | 24/12 | giro 2276: camera piu' bassa nell'esultanza | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2504 | 24/12 | giro 2277: camera meno scattosa sull'angolo | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2519 | 24/12 | giro 2292: partitella del ritiro con il pallone nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2539 | 24/12 | giro 2312: rasati senza righine grigie | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2540 | 24/12 | giro 2313: tiri, fluidita' del tiratore | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2541 | 24/12 | giro 2314: corpo di chi tira | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2542 | 24/12 | giro 2315: tiri | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2543 | 24/12 | giro 2316: tiri | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2547 | 24/12 | giro 2320: il compagno dosa la corsa sul volo del pallone | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2551 | 24/12 | giro 2324: braccio dell'arbitro sulla punizione | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2555 | 24/12 | giro 2328: l'eroe non resta fermo mentre gli altri corrono | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2556 | 24/12 | giro 2329: dopo il gol non si blocca a meta' passo | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2565 | 24/12 | giro 2338: insegna luminosa piena | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2570 | 24/12 | giro 2343: partenze e frenate naturali nel ritiro | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2580 | 24/12 | giro 2353: la prova del sito misura il velo | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
+| PO-2585 | 24/12 | giro 2358: tempie curve senza tacca | giro (treno 25/12) | FATTO — su main con la 7.999.707 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
