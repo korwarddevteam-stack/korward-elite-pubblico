@@ -54,11 +54,17 @@ for (const [w, h, pc] of [[384, 758, 100], [360, 740, 130]]) {
   await vai('agente', 'Contratto');
   const sv = await page.evaluate(() => { const ora = document.querySelector('[data-cpm="agente198-contratto"]'); const c = document.querySelector('[data-cpm="contratto-v2"]');
     return { ora: ora ? ora.innerText.replace(/\n/g, ' ') : '', contr: c ? c.innerText.replace(/\n/g, ' ') : '' }; });
+  const silenzio = await page.evaluate(() => [...document.querySelectorAll('[data-cpm="agente198-compito-silenzio"]')].some(e => e.offsetParent));
+  await page.evaluate(() => window.__CPM_CAREER.patch({ week: 2 })); await sleep(1000);
+  try { await page.getByText('Ho capito').first().click({ timeout: 2000 }); await sleep(400); } catch (e) {}
+  await vai('agente', 'Mercato');
+  const lista = await page.evaluate(() => { const sc = document.querySelector('.cpm-scroll'); return { lista: /Mettiti in lista trasf/.test(sc ? sc.innerText : ''), fin: !!document.querySelector('[data-cpm="agente198-cerca"]') }; });
+  await page.evaluate(() => window.__CPM_CAREER.patch({ week: 11 })); await sleep(800);
   await vai('ufficio', 'Conto');
   const fermo = await page.evaluate(() => { const f = document.querySelector('[data-cpm="flusso2470-fermo"]'); return !!(f && f.offsetParent); });
-  const okS = sv.ora && !/qui sotto/.test(sv.ora) && /riapre/.test(sv.ora) && sv.contr && !/in corso · scade/.test(sv.contr) && fermo;
+  const okS = sv.ora && !/qui sotto/.test(sv.ora) && /riapre/.test(sv.ora) && sv.contr && !/in corso · scade/.test(sv.contr) && fermo && !silenzio && !lista.lista && lista.fin;
   if (!okS) tutteVerdi = false;
-  righe.push(`${w}/${pc}% Svincolato: «${sv.ora.slice(0, 120)}» · contratto «${sv.contr.slice(0, 40)}» · conto fermo ${fermo ? 'si' : 'NO'} · ${okS ? 'VERDE' : 'ROSSO'}`);
+  righe.push(`${w}/${pc}% Svincolato: «${sv.ora.slice(0, 120)}» · contratto «${sv.contr.slice(0, 40)}» · conto fermo ${fermo ? 'si' : 'NO'} · «Silenzio stampa» ${silenzio ? 'PRESENTE' : 'tolto'} · lista trasferimenti a mercato aperto ${lista.lista ? 'PRESENTE' : 'tolta'} (mercato aperto ${lista.fin ? 'si' : 'NO'}) · ${okS ? 'VERDE' : 'ROSSO'}`);
   await page.close();
 }
 await b.close(); srv.close();

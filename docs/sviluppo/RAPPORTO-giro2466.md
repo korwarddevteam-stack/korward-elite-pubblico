@@ -82,7 +82,7 @@ Incarico del coordinatore (25/12 10:55): giocare settimane vere e confrontare il
 2. Agente · Contratto diceva «Contratto in corso · scade a fine St. N» accanto a «scaduto»: ora «Nessun contratto in corso».
 3. Ufficio · Conto: il riquadro settimanale era nascosto senza spiegazione; il gioco da svincolato non muove il conto (weeklyEconomyFields esce subito), quindi ora «Ogni settimana · conto fermo: senza contratto non entrano stipendio e sponsor, e procuratore, staff e accademia non costano finché non firmi».
 
-Visto e lasciato (da chiedere, non è mio da togliere): da svincolato restano «Mettiti in lista trasferimenti (−8 fiducia del mister)» e il compito «Silenzio stampa (+6 fiducia del mister)», che senza club non hanno senso.
+4. Da svincolato «Mettiti in lista trasferimenti (−8 fiducia del mister)» e il compito «Silenzio stampa (+6 fiducia del mister)» sono nascosti (indicazione del coordinatore 25/12 11:16, che lo riferisce ad Antonio); tornano appena firmi: la condizione è solo `contractExpired`. Guardiano: braccio svincolato a settimana 11 e 2 (mercato aperto). Verdi dopo questa aggiunta: funzioni-2467 verde+rosso, agente-198, sotto-2466, design-system, test:logic, career-critical, mercato-2387, save-compat.
 
 Rosso `__CPM_NO_G2470`. Guardiano `funzioni-2467` con il braccio «svincolato» (verde/rosso a 384×758 e 360×740 al 130%).
 Unito il giro 2387 (c7a30q, 09a4f634): conflitto solo nella riga della MAPPA, tenuti tutti i guardiani.
