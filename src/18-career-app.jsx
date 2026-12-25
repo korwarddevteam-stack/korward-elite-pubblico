@@ -6734,6 +6734,7 @@ const getThisWeekMatchday=()=>{
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
     {const u=String(choice.uff289||'').split(':');if(u[0]==='staff'&&!staffLv24(player,u[1])){const d=STAFF24.find(x=>x.k===u[1]);if(d)scenaStaff2576(u[1],typeof player[d.lv]==='number'&&player[d.lv]>=1?Math.min(3,player[d.lv]|0):1);}else if(choice.uff289==='accademia'&&!player.academy24)scenaGente2580('accademia1',{tipo:'accademia',liv:1});}/* [giro 2576] ingaggiato in una scelta della settimana */
     if(weekLiveModal&&weekLiveModal.impId==='wi_murale'&&(weekLiveModal.choices||[]).indexOf(choice)===0)scenaGente2580('murale',{tipo:'murale'});
+    /* [giro 2816 · PO-3043] torni al campetto degli inizi e giochi coi ragazzini. Rosso __CPM_NO_G2816 */if(weekLiveModal&&weekLiveModal.impId==='wi_cal57_campetto'&&(weekLiveModal.choices||[]).indexOf(choice)===0&&typeof _g2816==='function'&&_g2816())scenaGente2580('campetto',{tipo:'campetto'});
     // Sprint 69: notify bond milestone
     if(bondMilestone){
       const bb=bondMilestone.arcData?.bond_bonus||{};
