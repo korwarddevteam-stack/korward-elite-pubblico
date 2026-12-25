@@ -1563,6 +1563,54 @@ const ORA_2594=["anniversario","bestia","bestia_vinta","vittima","sempre_pari","
 function raro2594(p,veloce){try{if(_no2594()||!puo2593(p,"raro",{ogni:veloce?16:8,dist:0}).si)return null;const c=RARI_2594.filter(im=>im.cond(p));if(!c.length)return null;
   const o=c.filter(im=>ORA_2594.indexOf(im.id)>=0),q=o.length?o:puo2593(p,"raro",{ogni:veloce?24:16,dist:0}).si?c:[];return !q.length?null:q[Math.abs(hashStr(String(p.name||"x")+"|raro|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
 if(typeof window!=='undefined'){try{window.__CPM_P2594={RARI:RARI_2594,raro:raro2594,dati:dati2594};}catch(_e){}}
+/* ══ [giro 2595 · PO-2822] LE PRIME VOLTE ══ gli eventi rari arrivano dalla terza stagione; chi comincia ha le sue «prime»: prime quattro
+   stagioni, Primavera compresa, una volta sola, al massimo una ogni 5 settimane (la busta paga anche dopo 3; 14 con «Vai al prossimo momento»). Prendono il posto della
+   scelta della settimana, non aggiungono finestre. Il fatto e' la PRIMA gara che lo mostra, e vale cinque settimane: in un salvataggio vecchio non
+   esce niente che sia gia' passato, e due prime volte vicine escono tutte e due. In ordine d'importanza. Rosso window.__CPM_NO_G2595. Guardiano prime-2595. */
+const _no2595=()=>{try{return !_g2593()||(typeof window!=="undefined"&&!!window.__CPM_NO_G2595);}catch(_e){return false;}};
+function dati2595(p){try{
+  if((p.season||1)>4||p.injured||p.contractExpired)return null;
+  const S=p.season||1,W=p.week||1,cid=p.club&&p.club.id,pro=(p.proStatus||"u18")==="pro",pos=m=>((m.season||1)-1)*38+(m.week||1),ora=(S-1)*38+W;
+  const mh=(p.matchHistory||[]).filter(m=>m&&m.rating!=null&&!m.injured&&!m.national&&m.opponent),fresca=m=>!!m&&ora-pos(m)<=5&&ora>=pos(m),scarto=m=>Math.abs((m.homeScore||0)-(m.awayScore||0));
+  const x=(typeof ps153Di912==="function")?ps153Di912(p):{presenze:0,gol:0,ultimaW:0,partite:[]},pu=(x.partite||[]).slice(-1)[0]||null,grandi=!pro&&!!pu&&W-(pu.w||0)<=5&&W>=(pu.w||0);
+  const sal=p.primaveraSaluta1135,annoPro=pro&&typeof p.proSeason==="number"&&!(sal&&sal.season===p.proSeason);/* chi sale a stagione in corso ha le due categorie nello stesso elenco: li' non si racconta un debutto che non si sa provare */
+  const proM=annoPro&&S===p.proSeason?mh.filter(m=>(m.season||1)===S):[];/* l'elenco delle gare si svuota a ogni stagione: il debutto si legge solo nel primo anno da professionista */
+  const D=(p.calendar||[]).filter(m=>m&&m.opponentName&&typeof isDerby==="function"&&isDerby(cid,m.opponentId)).map(m=>m.opponentName);
+  const H=p.history||[],intero=(p.totalMatches||0)<=mh.length+(x.presenze||0);/* l'elenco copre tutta la carriera */
+  const primo=(f,L)=>{if(!(L?L.length:intero))return null;const m=(L||mh).find(f);return fresca(m)?m:null;};
+  return{p,S,W,pro,mh,x,pu:grandi?pu:null,proM,giovane:proM.length>0&&(p.totalMatches||0)>proM.length,/* prima ha giocato in Primavera */D,H,primo,scarto,ris:m=>m.homeScore+"-"+m.awayScore,casaMia:!!(H.length&&H[H.length-1]&&H[H.length-1].clubId===cid)};}catch(_e){return null;}}
+const PRIME_2595=[
+  ["gol_grandi","Il primo gol fra i grandi.",d=>!!d.pu&&(d.pu.gol||0)>0&&d.x.gol===d.pu.gol&&`Hai segnato con la prima squadra contro ${d.pu.opp}. In Primavera qualcuno ha scritto il tuo nome sulla lavagna, sotto la voce «Traditori». Poi ha aggiunto un cuore.`,[
+    {txt:"😂 Firmo la lavagna",ef:{chem:4,morale:3}},{txt:"🥐 Domani la colazione la porto io",ef:{chem:5,morale:1}}]],
+  ["gol","Il primo gol della carriera.",d=>{const u=!(d.x.gol>0)&&d.primo(m=>(m.goals||0)>0);return !!u&&`Il primo gol non si scorda: ${d.ris(u)} contro ${u.opponent}. Il magazziniere ha nascosto quel pallone nell'armadio delle scope, con sopra un foglio: «Non gonfiare, non lavare, non toccare».`;},[
+    {txt:"🏠 Lo porto a casa stasera",ef:{morale:6}},{txt:"✍️ Lo faccio firmare a tutta la squadra",ef:{chem:5,morale:2}}]],
+  ["grandi","La prima volta in campo con i grandi.",d=>!!d.pu&&d.x.presenze===1&&`Entrato al ${d.pu.entrata}' contro ${d.pu.opp}. Il fisioterapista della prima squadra ti ha chiamato col nome giusto. A quello prima di te sono serviti due mesi.`,[
+    {txt:"🧦 Tengo i calzettoni di quella sera",ef:{morale:5}},{txt:"🙏 Ringrazio il mister della Primavera",ef:{coachTrust:4,morale:2}}]],
+  ["debutto_pro","La prima partita da professionista.",d=>{const u=d.giovane&&d.primo(()=>true,d.proM);return !!u&&`Prima partita da professionista: ${d.ris(u)} contro ${u.opponent}. Nel borsone hai trovato la distinta della gara, piegata in quattro. Il tuo nome è sottolineato due volte.`;},[
+    {txt:"🖼️ La appendo in camera",ef:{morale:5}},{txt:"👟 La infilo nella scarpa, porta fortuna",ef:{form:3,morale:1}}]],
+  ["gol_pro","Il primo gol da professionista.",d=>{const u=d.giovane&&d.primo(m=>(m.goals||0)>0,d.proM);return !!u&&`Gol contro ${u.opponent}, il primo da professionista. Lo speaker ha sbagliato l'accento del tuo cognome e adesso chiede scusa: vuole sapere come si dice, per la prossima.`;},[
+    {txt:"🎙️ Glielo registro io, sillaba per sillaba",ef:{popularity:4,morale:3}},{txt:"😄 «Sbagliato porta bene, lascialo così»",ef:{form:2,popularity:3}}]],
+  ["derby","Il primo derby.",d=>{const v=m=>d.D.indexOf(m.opponent)>=0,u=d.primo(v)||(d.giovane&&d.primo(v,d.proM)),k=u&&d.giovane?" da professionista":"";return !!u&&(u.won?`Primo derby${k}, prima vittoria: ${d.ris(u)} contro ${u.opponent}. Il panettiere sotto casa ha messo in vetrina un cartello: «Oggi i loro tifosi pagano doppio».`:u.drew?`Il primo derby${k} è finito ${d.ris(u)}. Al bar metà dei clienti dice che lo avete vinto, l'altra metà che lo avete perso. Vogliono la tua versione.`:`Il primo derby${k} è andato male: ${d.ris(u)} contro ${u.opponent}. Il vicino di casa, che tifa per loro, ti ha lasciato una fetta di torta sullo zerbino.`);},[
+    {txt:"😏 Ci passo davanti a testa alta",ef:{popularity:3,morale:3}},{txt:"📅 Segno in rosso il prossimo",ef:{form:4}}]],
+  ["doppietta","La prima doppietta.",d=>{const u=d.primo(m=>(m.goals||0)>=2);return !!u&&d.mh.find(m=>(m.goals||0)>0)!==u&&`${u.goals===2?"Due":u.goals===3?"Tre":u.goals} gol nella stessa partita, contro ${u.opponent}: non ti era mai successo. Il portiere titolare ti aspetta in mezzo alla porta coi guanti già allacciati: «Con me non ci riesci».`;},[
+    {txt:"🥅 Accetto la sfida",ef:{form:4,fatigue:3}},{txt:"🍕 Chi perde paga la pizza a tutti",ef:{chem:5,morale:1}}]],
+  ["decisivo","Il primo gol che vale la vittoria.",d=>{const u=d.primo(m=>m.won&&(m.goals||0)>0&&d.scarto(m)===1);return !!u&&d.mh.find(m=>(m.goals||0)>0)!==u&&`${d.ris(u)} contro ${u.opponent}: senza il tuo gol non si vinceva. L'autista del pullman, che non parla mai, ti ha indicato il posto davanti: «Oggi stai qui».`;},[
+    {txt:"🚌 Mi siedo davanti",ef:{morale:5}},{txt:"👥 «Ci stiamo tutti», e resto in fondo",ef:{chem:5}}]],
+  ["assist","Il primo assist.",d=>{const u=!(d.x.assist>0)&&d.primo(m=>(m.assists||0)>0);return !!u&&`Primo assist della carriera, contro ${u.opponent}. Il compagno che ha segnato ti ha mandato il video sette volte. In tutti e sette ha tagliato via te.`;},[
+    {txt:"😂 Gli rimando la versione intera",ef:{chem:4,morale:2}},{txt:"🎯 «La prossima la metti tu a me»",ef:{chem:2,form:3}}]],
+  ["striscia","Tre partite di fila in gol.",d=>d.mh.length>3&&d.primo(m=>m===d.mh[d.mh.length-1],d.mh)&&d.mh.slice(-3).every(m=>(m.goals||0)>0&&(m.season||1)===d.S)&&!(d.mh[d.mh.length-4].goals>0)&&`Tre partite di fila in gol. Da tre settimane il massaggiatore ti versa il caffè con la mano sinistra: dice che è per quello, e che guai a chi gliela tocca.`,[
+    {txt:"☕ Lo bevo tutto, anche freddo",ef:{form:4}},{txt:"🤝 «Allora da oggi sinistra per tutti»",ef:{chem:4,morale:2}}]],
+  ["batosta","La prima batosta.",d=>{const u=d.primo(m=>!m.won&&!m.drew&&d.scarto(m)>=3);return !!u&&`${d.ris(u)} contro ${u.opponent}: la prima batosta vera. Negli spogliatoi non parlava nessuno. Il custode ha lasciato accese le luci del campo: «Se qualcuno vuole restare, io ho tempo».`;},[
+    {txt:"💡 Resto fino a quando le spegne lui",ef:{form:4,fatigue:4}},{txt:"🏠 Porto via tutti: domani è un altro giorno",ef:{chem:4,morale:3}}]],
+  ["voto","Il primo votone.",d=>{const u=d.mh.length>=4&&d.primo(m=>(+m.rating||0)>=8);return !!u&&`${String(u.rating).replace(".",",")} in pagella contro ${u.opponent}: così alto mai. A casa hanno ritagliato il giornale e l'hanno messo sul frigo, sopra la tua ultima pagella di scuola. Quella non era così bella.`;},[
+    {txt:"📸 Una foto alle due pagelle insieme",ef:{popularity:4,morale:3}},{txt:"🧲 Faccio posto per la prossima",ef:{form:3,morale:2}}]],
+  ["anno","Un anno dopo.",d=>d.S===2&&d.W>=8&&d.W<=20&&d.casaMia&&`Un anno fa chiedevi dov'era la mensa. Stamattina un nuovo arrivato, col vassoio in mano, l'ha chiesto a te. E voleva sapere anche quale sedia non si tocca.`,[
+    {txt:"🪑 Gli dico la verità",ef:{chem:4,morale:2}},{txt:"😈 Gli indico quella del capitano",ef:{morale:5,chem:1}}]],
+].map(([k,txt,f,choices])=>({id:"wi_prima_"+k,prima2595:true,once:true,cat:"prima",txt,choices,cond:p=>{if(_no2595()||(p.impulseSeen||{})["wi_prima_"+k])return false;const d=dati2595(p);return !!(d&&f(d));},f2457:p=>{const d=dati2595(p);return (d&&f(d))||txt;}}));
+function prima2595(p,veloce){try{if(_no2595()||(p.season||1)>4||!puo2593(p,"prima",{ogni:veloce?14:3,dist:0}).si)return null;
+  const b=(p.week||1)>=4&&!(p.impulseSeen||{}).wi_es_busta&&WEEKLY_IMPULSES.find(im=>im.id==="wi_es_busta"&&im.cond(p));/* la prima busta paga c'era gia', ma usciva solo se la pescava il caso entro la sesta settimana */
+  return b||(!puo2593(p,"prima",{ogni:veloce?14:5,dist:0}).si?null:PRIME_2595.find(im=>im.cond(p)))||null;}catch(_e){return null;}}
+if(typeof window!=='undefined'){try{window.__CPM_P2595={PRIME:PRIME_2595,prima:prima2595,dati:dati2595};}catch(_e){}}
 /* [giro 2397 · PO-2624] LE STESSE SCELTE NEL GIORNO DELLA PARTITA. Solo parole, dentro momenti che c'erano gia' (discorso del mister,
    spogliatoio prima di derby e finali, commento al fischio finale): nessuna finestra, nessun effetto, nessuna probabilita'.
    Il mister cita la promessa finche' il seguito della settimana non l'ha chiusa; il compagno ti cita al PRIMO tuo gol giocato dopo che lo
