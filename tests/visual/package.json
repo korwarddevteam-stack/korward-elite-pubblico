@@ -828,6 +828,7 @@
     "tifo-1730": "node tifo-1730.mjs",
     "cartoncini-1732": "node cartoncini-1732.mjs",
     "reazioni-1734": "node reazioni-1734.mjs",
+    "reazioni-2398": "node reazioni-2398.mjs && ! CPM_ROSSO=1 node reazioni-2398.mjs",
     "fumo-1733": "node fumo-1733.mjs",
     "ospiti-1735": "node ospiti-1735.mjs",
     "derby-1736": "node derby-1736.mjs",
