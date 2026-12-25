@@ -263,3 +263,21 @@ _scegliGesto23). Esiti invariati.
 Guardiano `npm run compagno-sbaglia-2141`: disappunto in 9 fotogrammi su 65 e 9 su 41 (rosso 0 e 0). Verdi doppio-calcio-1885, frozen-mate, gate.
 Visti, non toccati: nell'«Uno-due» deciso dal motore il compagno tira invece di restituire (e' l'esito del motore); il difensore resta
 accucciato in guardia 2 s dopo il tiro; il portiere non si muove sul tiro fuori.
+
+## Giro 2142 / PO-2369 — «Spazza via il pericolo» è una spazzata, e solo dove c'è un pericolo
+
+Mandato del coordinatore (24/12 22:41): sistemare «Spazza via il pericolo» riuscito (seme 227, highlight 3), con l'eroe che calcia davvero e il pallone che si allontana dalla porta; controllare gli altri interventi riusciti dell'eroe che parlano di rinvio; esiti invariati.
+
+- **Misurato** (film-1700, seme 227 notte, politica «first», h3 «Chiusura immediata» riuscita): il titolo è l'ultima voce di `HL_OVERLAY_POOLS.tackle` (src/05), scelta dal seme. Il pallone stava a **84 su 100**, sulla trequarti avversaria: non era davanti alla nostra porta. L'eroe teneva palla (conduzione del giro 1494/1498) e l'avversario gli tornava addosso.
+- **Altri interventi che parlano di rinvio:** nessuno. Nelle etichette delle azioni e negli altri titoli d'esito le parole spazza/rinvio/allontana non compaiono (solo righe di cronaca BG_MATCH, non toccate).
+- **Correzione 1 (src/15):** con il pallone oltre la metà campo il titolo prende un'altra voce dello stesso gruppo (seme invariato). L'esito non cambia.
+- **Correzione 2 (src/12, blocco `_post31`):** se il titolo parla di spazzata (vicino alla nostra porta) l'eroe vincitore si ferma sul pallone, monta il calcio (`_g2142` nella scelta dei gesti dell'eroe) e il pallone parte al contatto (fase della clip ≥ 0,45, letta dal mixer). Vola 24 u in avanti e 9 verso la fascia, con un campanile di 6,5, poi rimbalza e rotola per 3 u. L'eroe accompagna di un passo e si ferma, senza inseguire il pallone. Il 3D ora riceve il titolo (`hlOvl`).
+- **Guardiano** `npm run spazza-2142`:
+  - A, banco gi138:1 e gi31:0 riusciti col titolo forzato `__CPM_OVL2142`. Verde: pallone via di 25,5 u, eroe 1,4 u, partenza alla fase 0,58. Rosso: 0 u, nessun calcio.
+  - B, partita vera seme 227 h3. Verde: titolo «Spazza via» in 0 fotogrammi su 19. Rosso: 9 su 19.
+  - Il rosso è `__CPM_NO_G2142`.
+- **Controlli:**
+  - Gate verde, 00001505.
+  - `recupero-1494` verde, sia col verde che col rosso.
+  - `conduzione-1498` verde, sia col verde che col rosso.
+- **Visto e non fatto:** il calcio parte circa 1 s dopo la presa, perché prima si chiude il gesto «allungo» della chiusura; a schermo l'eroe controlla e poi spazza. La camera finale (thread regia) resta sull'eroe e non segue il pallone.
