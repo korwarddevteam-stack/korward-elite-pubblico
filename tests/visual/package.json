@@ -2306,7 +2306,10 @@
     "storia-2631": "node storia-2631.mjs && node storia-2631.mjs --rosso",
     "regia-2596": "node regia-2596.mjs && CPM_ROSSO=1 node regia-2596.mjs",
     "prime-2595": "node prime-2595.mjs && CPM_ROSSO=1 node prime-2595.mjs",
-    "rari-2594": "node rari-2594.mjs && CPM_ROSSO=1 node rari-2594.mjs"
+    "rari-2594": "node rari-2594.mjs && CPM_ROSSO=1 node rari-2594.mjs",
+    "curva-pose-2672": "node curva-pose-2672.mjs",
+    "tetto-teste-2673": "node tetto-teste-2673.mjs",
+    "pugni-2674": "node pugni-2674.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

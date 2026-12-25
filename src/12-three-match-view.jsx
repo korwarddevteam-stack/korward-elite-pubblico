@@ -8086,7 +8086,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       catch(e){try{window.__CPM_F1733ERR=String(e&&e.message||e);}catch(_e){}return null;}})():null;
     const _s1731=_G1731?(()=>{try{const F=(sr.current.crowdMats||{}).folla129,Q=(F&&F.sciarpate)||[],AT=_b1730.AT,L=[];if(!Q.length)return null;
       Q.forEach((e,i)=>{if(e.casa?!_tifoHome:!_tifoAway)return;const C=e.casa?AT.celle.sciarpeCasa:AT.celle.sciarpeOspiti,h=(Math.imul(i+1,2654435761)>>>0)/4294967296;
-        L.push({x:e.x,y:e.y-0.04,z:e.z,yaw:e.yaw,w:1.42*e.sc,h:0.25,asta:2.0*e.sc,amp:0.5,vel:2.1,fase:e.g*1.7+h*0.9,casa:e.casa,cella:C[(e.g+((h*2.2)|0))%C.length],tono:0.9+h*0.14,raggio:0.9,prof:0.4,sotto:1.2,gruppo:e.casa?'sud':'nord'});});
+        L.push({x:e.x,y:e.y-0.04,z:e.z,yaw:e.yaw,w:1.42*e.sc,h:0.25,asta:2.0*e.sc,amp:e.via?0.4:0.5,vel:2.1,fase:e.g*1.7+h*0.9,casa:e.casa,cella:C[(e.g+((h*2.2)|0))%C.length],tono:0.9+h*0.14,raggio:0.9,prof:0.4,sotto:1.2,gruppo:e.casa?'sud':'nord'});});
       const S=stoffe1730(sr.current.stadiumRoot||scene,AT.tex,L,_geoSciarpa1730,'sciarpe1731');S.mesh.forEach(m=>{m.userData.tifo485='sciarpa';});for(const k in S.U)if(k!=='uSu')S.U[k].value=_b1730.S.U[k].value;
       try{if(typeof window!=='undefined')window.__CPM_S1731={n:L.length,mesh:S.mesh.length,tri:S.tri};}catch(_e){}
       return{S,L};}catch(e){try{if(typeof window!=='undefined')window.__CPM_S1731={err:String(e&&e.message||e)};}catch(_e){}return null;}})():null;
@@ -13877,6 +13877,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* pericolo sventato da noi: le mani nei capelli vanno a chi attaccava, l'applauso ai nostri */
           if(Pq.hlDef&&Pq.hlSuccess===true&&_curPh==="hl_result"){let d=sr.current._d2398;if(!d||d.k!==Pq.hlSitKey)d=sr.current._d2398={k:Pq.hlSitKey,v:false,f:false};if(ballArcActive&&ballArcT>0)d.v=true;else if(d.v&&!d.f&&!ballArcActive){d.f=true;sr.current._oh1734={t:0,casa:!eC};}}
           if(_CPM_TEST&&typeof window!=='undefined'){const F=window.__CPM_G2398F;if(F){_U.uG.value.x=F[0];_U.uG.value.y=F[2]||0;_U.uGs.value=F[1];if(F[3]!=null)_U.uT.value=F[3];}const T=window.__CPM_G2398=window.__CPM_G2398||{max:0,n:0};T.t=_U.uG.value.x;T.s=_U.uGs.value;T.y=_U.uG.value.y;T.max=Math.max(T.max,T.t);if(g2)T.n++;}
+          if(_s1731&&_s1731.S.U.uF72&&_g2672()){_s1731.S.U.uF72.value.set(_U.uG.value.x,_U.uGs.value);if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_S1731)window.__CPM_S1731.f72=[_U.uG.value.x,_U.uGs.value,_s1731.L.filter(b=>b.amp<0.45).length];}/* [giro 2672] le sciarpe seguono il gol */
           /* [giro 2471 — rosso __CPM_NO_G2471] l'ingresso: la tribuna si alza e applaude; finito l'ingresso ci si risiede in 3 s */
           {const zP=_U.uG.value.z;let z=-1;if(_an&&isWalk)z=Math.min(90,walkT);else if(_an&&cE==="present")z=zP>=0&&zP<100?Math.min(90,zP+dt):0;else if(_an&&zP>=0&&!/^hl_/.test(_curPh||"")){z=zP<100?100:zP+dt;if(z>103)z=-1;}
             if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G2471F!=null)z=+window.__CPM_G2471F;_U.uG.value.z=z;if(_CPM_TEST&&typeof window!=='undefined'){const T=window.__CPM_G2471=window.__CPM_G2471||{max:-1};T.z=z;T.max=Math.max(T.max,z<100?z:-1);if(z>=100)T.fine=1;}}
