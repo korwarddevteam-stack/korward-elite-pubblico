@@ -129,7 +129,7 @@ async function memoria(page, ctx) {
   const S = [['natale al club', 'natale', 3, nat], ['natale in trattoria', 'natale', 5, nat], ['conforto nello spogliatoio', 'conforto', 3, nero], ['conforto a cena', 'conforto', 3, nero, [{ s: 1, w: 9, t: 'conforto' }]], ['grazie', 'grazie', 3, { week: 38, es: ['V', 'V'], pos: 4, ob: 6, tutte: true }]];
   const base = await stato(), T = {}, falli = []; console.log('  F prima', JSON.stringify(base));
   for (let g = 1; g <= 2; g++) for (const [nome, tipo, season, st, v] of S) {
-    await page.evaluate(({ st, v, season }) => { window.__CPM_FINE2588 = window.__CPM_G2588 = window.__CPM_G854 = null; window.__CPM_CAREER.patch({ season, pres2588: v ? { v, u: [] } : undefined }); window.__stato2588(st); }, { st, v, season }); await home(page);
+    await page.evaluate(({ st, v, season }) => { window.__CPM_FINE2588 = window.__CPM_G2588 = window.__CPM_G854 = null; window.__CPM_CAREER.patch({ season, pres2588: v ? { v, u: [] } : undefined, regia2593: undefined });/* [giro 2602] la prova torna indietro nelle settimane: la regia delle scene (giro 2593) vedeva una scena «vicina» e teneva fermo il conforto */ window.__stato2588(st); }, { st, v, season }); await home(page);
     const r = await riq(page); if (!r || r.tipo !== tipo) { falli.push(nome + ': riquadro assente'); continue; }
     const spo = nome.includes('spogliatoio'), G = spo ? '__CPM_G854' : '__CPM_G2588'; await clicca(page, 'pres2588-vai');
     if (!await page.waitForFunction(k => window[k] && window[k].pronta, G, { timeout: 150000 }).then(() => 1).catch(() => 0)) { falli.push(nome + ': scena non pronta'); break; }
@@ -163,7 +163,7 @@ async function giro(rosso) {
       `momenti ${JSON.stringify(M)} · aperture diverse su 12 Natali ${['alto', 'meta', 'zona'].map(k => r[k].apU)} · saluti ${['alto', 'meta', 'zona'].map(k => r[k].saU)} · effetti ${r.alto.eff} · falli ${JSON.stringify(r.falli.slice(0, 5))}`); }
   const casi = { B: ['natale', { week: 18, es: ['V', 'N', 'V'], pos: 5 }, 2], C: ['conforto', { week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }, 4], D: ['grazie', { week: 38, es: ['V', 'V'], pos: 4, ob: 6, tutte: true }, 3] };
   for (const k of ['B', 'C', 'D']) if (fa(k)) { const [tipo, st, mo] = casi[k], nome = k + ' ' + tipo.toUpperCase();
-    await page.evaluate(o => { window.__CPM_FINE2588 = null; window.__CPM_CAREER.patch({ pres2588: undefined }); window.__stato2588(o); }, st); await home(page); const r = await riq(page);
+    await page.evaluate(o => { window.__CPM_FINE2588 = null; window.__CPM_CAREER.patch({ pres2588: undefined, regia2593: undefined }); window.__stato2588(o); }, st); await home(page); const r = await riq(page);
     if (!r) { add(b, nome, false, 'riquadro assente'); continue; }
     if (FOTO && !rosso) { await page.locator('[data-cpm="pres2588-card"]').scrollIntoViewIfNeeded(); await sleep(300); await foto(page, 'home-' + tipo); }
     const p0 = await snap(page); await clicca(page, 'pres2588-vai'); let o;
@@ -172,11 +172,11 @@ async function giro(rosso) {
     const p1 = await snap(page), r1 = await riq(page);
     add(b, nome, r.tipo === tipo && r.dentro && o.pronta && !o.err && !!o.fine && p1.mo - p0.mo === mo && (k !== 'B' || (Object.values(o.gom || {}).length === 2 && Object.values(o.gom).every(g => g.giu >= 0.12 && g.lato <= 0.12) && p1.tc - p0.tc === 2 && o.scelto && o.fine.k === 'compagni')) && (k !== 'C' || o.righe.length > 0) && p1.pr && p1.pr.v.length === 1 && p1.pr.v[0].t === tipo && !!p1.di && !r1 && !err.length,
       `riquadro «${r.t.slice(0, 120)}» dentro ${r.dentro} · scena ${JSON.stringify(o).slice(0, 420)} · morale +${p1.mo - p0.mo} · intesa +${p1.tc - p0.tc} · diario «${p1.di && p1.di.headline}: ${p1.di && p1.di.body}» · riquadro dopo ${!!r1} · gomiti ${JSON.stringify(o.gom || null)} · errori ${JSON.stringify(err)}`); }
-  if (!rosso && fa('E')) { await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ pres2588: undefined }); window.__stato2588({ week: 18, es: ['V'], pos: 8 }); }); await home(page);
+  if (!rosso && fa('E')) { await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ pres2588: undefined, regia2593: undefined }); window.__stato2588({ week: 18, es: ['V'], pos: 8 }); }); await home(page);
     const p0 = await snap(page), r0 = await riq(page); if (r0) await clicca(page, 'pres2588-no'); await sleep(700); const p1 = await snap(page), r1 = await riq(page);
     add(b, 'E NON ORA', !!r0 && !r1 && p1.mo === p0.mo && p1.tc === p0.tc && p1.pr && p1.pr.v.length === 1 && !err.length, `riquadro ${!!r0} → ${!!r1} · morale +${p1.mo - p0.mo} · ${JSON.stringify(p1.pr)} · errori ${JSON.stringify(err)}`); }
   if (!rosso && fa('F')) { const m = await memoria(page, ctx); add(b, 'F MEMORIA', !m.falli.length && !err.length, `prima ${JSON.stringify(m.base)} · dopo 5 scene ${JSON.stringify(m.fine[0])} · dopo 10 ${JSON.stringify(m.fine[1])} · falli ${JSON.stringify(m.falli)} · errori ${JSON.stringify(err)}`); }
-  if (!rosso && fa('G')) { await page.evaluate(() => { window.__CPM_CAREER.patch({ pres2588: undefined }); window.__stato2588({ week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }); }); await sleep(400);
+  if (!rosso && fa('G')) { await page.evaluate(() => { window.__CPM_CAREER.patch({ pres2588: undefined, regia2593: undefined }); window.__stato2588({ week: 13, es: ['P', 'P', 'N', 'P'], pos: 12 }); }); await sleep(400);
     await page.evaluate(() => { const m = window.__CPM_2588.momento(window.__CPM_CAREER.snapshot()); window.__F2588 = m && m.F; }); const v = await visoG(page);
     add(b, 'G STESSO VISO', v.length === 3 && v.every(x => x.firma && x.firma === x.tavola && x.firma === x.spogliatoio) && new Set(v.map(x => x.firma)).size >= 2 && !err.length, `${JSON.stringify(v)} · errori ${JSON.stringify(err)}`); }
   await ctx.close();
