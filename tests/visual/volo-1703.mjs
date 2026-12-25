@@ -3,6 +3,7 @@
 // Verde: nella seconda meta' del volo eroe, pallone e pali dentro il quadro in ogni fotogramma, porta larga almeno 1,2 volte il rosso, freccia spenta.
 // «tiro da vicino»: li' la porta riempie gia' il quadro ma la regia taglia un palo: il verde deve averli tutti dentro, il rosso no.
 // Rosso (__CPM_NO_G1703): la regia di prima (nessuna chiusura, freccia accesa).
+// [giro 2493] il 2253 (scene distribuite nella partita) spento nei DUE bracci: col 2253 acceso il quinto highlight del seme 2 e' un'altra scena, dove il rosso non taglia nessun palo. Soglie invariate.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,7 +12,7 @@ const CASI = [['gol', 2, 1, 'success'], ['tiro da vicino', 2, 5, 'success'], ['t
 const film = (c, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'volo1703-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: c[1], CPM_HL: c[2], CPM_ESITO: c[3],
-    CPM_TOD: 'night', CPM_OGNI: 50, CPM_ARRAY: '__CPM_G1703W', CPM_FLAGS: rosso ? '__CPM_NO_G1703' : '' } });
+    CPM_TOD: 'night', CPM_OGNI: 50, CPM_ARRAY: '__CPM_G1703W', CPM_FLAGS: '__CPM_NO_G2253' + (rosso ? ',__CPM_NO_G1703' : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(d + '/array.json')); if (!Array.isArray(A)) A = A.__CPM_G1703W || []; } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const u = A[A.length - 1], R = A.filter(q => u && q.k === u.k && q.t >= u.d / 2), med = k => { const s = R.map(q => +q[k]).sort((a, b) => a - b); return s[s.length >> 1]; };
     ok({ c: c[0], n: R.length, porta: med('porta'), eroe: med('eroe'), fuori: R.filter(q => !(q.pd && q.ed && q.bd)).length, freccia: R.filter(q => q.fr).length, w: med('w') }); });
