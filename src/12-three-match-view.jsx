@@ -11890,7 +11890,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                     piedi dell'eroe ancora ~1,8 s, poi restava a terra ad aspettarlo; lo stesso su gi27. Come il muro e la reazione di reparto (giro
                     343), la scivolata dell'intercetto si mette in coda e parte nel fotogramma del contatto: il volo e' gia' dosato perche' lui ci
                     arrivi (7.999.10). Il «murato» addosso al passatore (_blk331) resta all'armo: e' a un passo. */
-                 if(!_blk331&&!(typeof window!=='undefined'&&window.__CPM_NO_G2430))_dif343(P,"intercetto",t,_go2430);else _go2430();}
+                 if(!_blk331&&!(typeof window!=='undefined'&&window.__CPM_NO_G2430)){_dif343(P,"intercetto",t,_go2430);sr.current._w2430={m:_i2430,x:_x2430,z:_z2430,k:P.hlSitKey};/* [giro 2529] il testimone del rosso di intercetto-credibile legge qui il bersaglio ancora in coda */}else _go2430();}
                passTargetMesh=null;}
              /* [7.341.0 setaccio delle azioni · gi111 «Assist rasoterra in area piccola» FALLITO: l'esito diceva
                 «intercettato» e la palla finiva IN RETE] UN PASSAGGIO NON ENTRA IN PORTA. Dentro l'area piccola il
@@ -12032,7 +12032,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(ballArcDur<_need)ballArcDur=Math.min(1.6,_need);
               if(_i10.m)_i10.m._slideSpd10={v:Math.max(2.5,_i10.d/Math.max(0.2,ballArcDur-0.05)),sk:P.hlSitKey};
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){try{window.__CPM_INTM80=()=>{try{const m=sr.current._int10&&sr.current._int10.m;return m?[+m.position.x.toFixed(2),+m.position.z.toFixed(2)]:null;}catch(_e){return null;}};const W=(window.__CPM_INT10=window.__CPM_INT10||[]);if(W.length<200)W.push({d:+_i10.d.toFixed(2),dur:+ballArcDur.toFixed(2),v:+(_i10.d/ballArcDur).toFixed(1)});}catch(_eW){}}}
-            else if(t==="pass"&&P.hlSuccess!==true&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&oppMesh&&oppMesh._slideToX!=null&&!/^(blocked|wall_blocked|dispossessed|beaten)$/.test(P.hlOutcomeKind||"")){try{const W=(window.__CPM_INT10=window.__CPM_INT10||[]);const d=Math.hypot(oppMesh.position.x-oppMesh._slideToX,oppMesh.position.z-oppMesh._slideToZ);if(W.length<200)W.push({d:+d.toFixed(2),dur:+ballArcDur.toFixed(2),v:+(d/ballArcDur).toFixed(1),rosso:1});}catch(_eW){}}/* nel rosso lo stesso testimone misura il vecchio intercetto */
+            else if(t==="pass"&&P.hlSuccess!==true&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)&&((oppMesh&&oppMesh._slideToX!=null)||(sr.current._w2430&&sr.current._w2430.k===P.hlSitKey))&&!/^(blocked|wall_blocked|dispossessed|beaten)$/.test(P.hlOutcomeKind||"")){try{const W=(window.__CPM_INT10=window.__CPM_INT10||[]);const _w30=(oppMesh&&oppMesh._slideToX!=null)?{m:oppMesh,x:oppMesh._slideToX,z:oppMesh._slideToZ}:sr.current._w2430;const d=Math.hypot(_w30.m.position.x-_w30.x,_w30.m.position.z-_w30.z);/* [giro 2529] dal 2430 la scivolata e' in coda al contatto: il bersaglio si legge da _w2430 */if(W.length<200)W.push({d:+d.toFixed(2),dur:+ballArcDur.toFixed(2),v:+(d/ballArcDur).toFixed(1),rosso:1});}catch(_eW){}}/* nel rosso lo stesso testimone misura il vecchio intercetto */
           }
           /* [7.519.0 R3/4 — LE REAZIONI DI REPARTO: audit «nelle scene di tiro/testa/cross gli avversari
              sono comparse»] Le reazioni scriptate esistevano per 4 casi (GK, un difensore su tackle/dribble,
