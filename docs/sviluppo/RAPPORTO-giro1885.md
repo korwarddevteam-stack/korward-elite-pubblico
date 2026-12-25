@@ -429,3 +429,21 @@ Rosso `__CPM_NO_G2322`, testimone `__CPM_G2322`.
 
 **Misura**: guardiano `npm run insegue-2322`. Verde: strada 9,96 u nella seconda metà dell'esito, pallone a 4,1 u alla fine. Rosso: 0 u e
 14,4 u. fiato-2121 verde, braccio verde di disappunto-1590 verde.
+
+## Giro 2428 / PO-2655 — dopo la conclusione i vicini seguono il pallone
+
+Mandato del 25/12 (realismo e fluidita' dei movimenti, corpi senza palla nel quadro). Censimento su 8 scene di partite vere (film-1700):
+nell'esito, seme 4 scena 3 (punizione parata) aveva 15-21 corpi su 22 immobili per tutto l'esito, seme 3 scena 3 (palo) 7-17, le altre
+1-2 corpi fermi per 1-4 s. Causa misurata: i bersagli di reparto (`_tg`, src/12) leggono il pallone LOGICO (`P.ballX`, fisso per la
+scena), non quello disegnato; col pallone parato o respinto altrove il reparto resta dove la scena lo aveva messo.
+
+Correzione (src/12, blocco 2428 prima del ciclo dei giocatori, ramo generico di `animOne`): nell'esito, a volo finito, se il pallone
+disegnato sta a oltre 6 u dal logico, chi e' entro 18 u ha un compito. Dei due piu' vicini per squadra chi attacca va sul pallone (fermo
+a 2,4 u, 5 se e' nell'area del portiere) o si offre di lato a 6 u; chi difende si mette fra pallone e porta (1,8 e 5 u). Gli altri
+accorciano (attacco) o rientrano verso la loro porta (difesa) di un terzo, max 4 u, col piccolo giro d'attesa del 334. Rampa 0,6 s, spento
+col pallone in rete. Chi ha un canale suo (ricevente, raccoglitore, portatore, reazione 252, portieri, barriera ferma fuori dai 18 u) non
+cambia. Testimone `__CPM_G2428`, rosso `__CPM_NO_G2428`.
+
+Guardiano `npm run vicini-seguono-2428`: quota mediana dei corpi di movimento entro 14 u dal pallone fermi e senza gesto, per fotogramma
+d'esito. Verde 0,17 (seme 4) e 0,13 (seme 3), soglia 0,33; rosso 0,56 e 0,67, soglia 0,45. Gate PASS 00001505; contropiede-2138 e
+rientro-2139 verdi (verde e rosso).
