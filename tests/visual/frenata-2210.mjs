@@ -5,7 +5,7 @@
    per la scena larga 364) non li guidava nessuno: corpo fermo per un fotogramma fra due fotogrammi di corsa (7,4 -> 0 -> 2,9 u/s).
    Misura: film-1700 (partita vera a passo fisso 30 fps, corpi accesi), semi 1 e 6, primo highlight. Conta i corpi di movimento (ne' eroe
    ne' portieri) che correvano sopra 1,5 u/s, restano fermi un fotogramma (sotto 0,05 u/s) e ripartono sopra 0,5 u/s.
-   Due bracci sulle stesse partite: verde (gioco) e rosso (window.__CPM_NO_G2210).
+   Due bracci sulle stesse partite: verde (gioco) e rosso (window.__CPM_NO_G2210; dal giro 2331 anche __CPM_NO_G2331-2333, che smaltiscono le spinte dei difensori e nascondevano gli arresti nel braccio rosso).
    GIUDICA: verde 0 arresti · rosso almeno 3 (il guardiano vede il difetto). Meno di 2000 corpi-fotogrammi in un braccio = 2.
    USO: node frenata-2210.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
@@ -41,13 +41,15 @@ function misura(A) {
   return { n, tot, ex };
 }
 console.log('[frenata-2210] a fine costruzione nessuno si ferma di colpo, partita vera');
-const bracci = await Promise.all(SEMI.flatMap(s => [film(s, ''), film(s, '__CPM_NO_G2210')]));
+const bracci = await Promise.all(SEMI.flatMap(s => [film(s, ''), film(s, '__CPM_NO_G2210,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333')]));
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
-let nV = 0, nR = 0, tV = 0, tR = 0;
-SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); nV += v.n; nR += r.n; tV += v.tot; tR += r.tot;
+let nV = 0, nR = 0, tV = 0, tR = 0, sR = 0;
+SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); nV += v.n; nR += r.n; if (r.n > 0) sR++; tV += v.tot; tR += r.tot;
   console.log(`  seme ${s}: verde ${v.n} arresti ${v.ex.join(' ')} · rosso ${r.n} arresti ${r.ex.join(' ')}`); });
 console.log(`  corpi-fotogrammi verde ${tV} · rosso ${tR}`);
 if (tV < 2000 || tR < 2000) { console.log('NON GIUDICATO: troppo pochi corpi-fotogrammi'); process.exit(2); }
-const okV = nV === 0, okR = nR >= 3;
-console.log(`  rosso vede il difetto (>= 3): ${okR ? 'si' : 'NO'} · verde (0): ${okV ? 'si' : 'NO'}`);
+/* [giro 2331] il rosso deve vedere l'arresto in OGNI seme (prima: almeno 3 in tutto). Dalla 7.999.705 le partite dei semi 1 e 6
+   ne hanno uno ciascuno anche sulla main pulita (misurato bf76ed31: 2 contro la soglia 3, rosso del guardiano e non del gioco) */
+const okV = nV === 0, okR = sR === SEMI.length && nR >= 2;
+console.log(`  rosso vede il difetto (in ogni seme): ${okR ? 'si' : 'NO'} · verde (0): ${okV ? 'si' : 'NO'}`);
 console.log(okV && okR ? 'VERDE' : 'ROSSO'); process.exit(okV && okR ? 0 : 1);
