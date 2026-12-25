@@ -21,7 +21,9 @@ P.s.updateMatrixWorld(true);const visti=new Set();let n=0;P.s.traverseVisible(o=
   const polso=c.angleTo(d)*57.3,gom=180-a.angleTo(c)*57.3,giu=h.clone().sub(u).normalize().angleTo(new THREE.Vector3(0,-1,0))*57.3;let av=0;if(fo&&to){const w=g(to).sub(g(fo));w.y=0;w.normalize();av=c.clone().sub(a).dot(w);}
   const R=O.m[nome+l]||(O.m[nome+l]={polso:0,gmin:999,gmax:0,teso:0,su:-9,av:9});if(polso>R.polso){R.polso=polso;R.tp=t;}if(gom<R.gmin){R.gmin=gom;R.tg=t;}if(gom>R.gmax){R.gmax=gom;R.tm=t;}if(gom>165&&giu>32)R.teso=Math.max(R.teso,giu);if(f.y-u.y>R.su){R.su=f.y-u.y;R.ts=t;}if(gom<165&&av<R.av){R.av=av;R.ta=t;}}});
 if(P.ma2570&&P.sp2570)O.abb=Math.max(O.abb||0,g(P.ma2570).distanceTo(g(P.sp2570)));
-window.__B80.occ={m:O.m,n:O.n,abb:O.abb};`;
+if(!P.tst2570)P.s.traverse(o=>{if(o.isBone&&/head$/i.test(o.name)){const a=/bip|_head/i.test(o.name)&&!/^head$/i.test(o.name);if(a&&!P.tst2570)P.tst2570=o;}if(o.isSkinnedMesh&&o.geometry.userData.sorriso2570&&/f011_head/.test((o.material||{}).name||''))O.sorriso=1;});
+if(P.tst2570){const q=P.tst2570.getWorldQuaternion(new THREE.Quaternion()).normalize();if(!O.q0)O.q0=q.clone();O.gira=Math.max(O.gira||0,O.q0.angleTo(q)*57.3);}
+window.__B80.occ={m:O.m,n:O.n,abb:O.abb,sorriso:O.sorriso,gira:O.gira};`;
 const guai = [], srv = await startServer(), b = await launchBrowser();
 async function caso(n) {
   SCENE[n] = [CASI[n][0], CASI[n][1], 758]; const r = await apri(b, srv.address().port, n, { sec: 7, foto: [], conta, flag: ROSSO ? ['__CPM_NO_BRACCIA2570'] : [] }), O = r.occ || { m: {}, n: 0 }, righe = Object.entries(O.m), qui = [];
@@ -29,6 +31,9 @@ async function caso(n) {
   /* la mano di lui posata sulla spalla di lei: polso a non piu' di 12 cm dall'articolazione */
   if (process.env.CPM_TUTTO && O.abb) console.log(`    ${n} mano-spalla ${(O.abb * 100).toFixed(1)} cm`);
   if (!n.startsWith('neonat') && O.abb > 0.12) qui.push(`u0r: la mano non sta sulla spalla di lei (${(O.abb * 100).toFixed(0)} cm)`);
+  /* lei e' viva: il sorriso c'e' e la testa si gira verso di lui (o verso il figlio) di almeno 20 gradi durante la scena */
+  const lei = !['maresolo', 'marepadre', 'auto'].includes(n); if (process.env.CPM_TUTTO) console.log(`    ${n} lei: sorriso ${O.sorriso ? 'si' : 'no'}, testa girata di ${(O.gira || 0).toFixed(0)} gradi`);
+  if (lei && !O.sorriso) qui.push('lei non sorride'); if (lei && !(O.gira >= (n.startsWith('neonat') ? 12 : 20))) qui.push(`lei non si gira mai (${(O.gira || 0).toFixed(0)} gradi)`);
   for (const [k, m] of righe) { const e = []; if (m.polso > 50) e.push(`polso ${m.polso.toFixed(0)}@${m.tp.toFixed(1)}`); if (m.gmin < 50) e.push(`gomito chiuso ${m.gmin.toFixed(0)}@${m.tg.toFixed(1)}`); if (m.av < -0.15) e.push(`gomito rovesciato ${m.av.toFixed(2)}`); if (m.su > -0.10) e.push(`gomito a ${(m.su * 100).toFixed(0)} cm dalla spalla @${m.ts.toFixed(1)}`); if (m.teso) e.push(`teso e alzato di ${m.teso.toFixed(0)}`);
     if (process.env.CPM_TUTTO) console.log(`    ${n} ${k} polso ${m.polso.toFixed(0)} gomito ${m.gmin.toFixed(0)}-${m.gmax.toFixed(0)}@${m.tm.toFixed(1)} spalla ${(m.su * 100).toFixed(0)} avanti ${m.av.toFixed(2)}`); if (e.length) qui.push(k + ': ' + e.join(', ')); }
   console.log(`${qui.length ? '  ROSSO' : '  ok   '} ${n}: ${righe.length} braccia, ${O.n} letture ${qui.join(' · ')}`); guai.push(...qui.map(x => n + ' ' + x));
