@@ -60,7 +60,7 @@ async function braccio(rosso, r869, rSed) {
     await page.waitForFunction(() => { const u = window.__CPM_UFF862; return u && (!u.gesto992 || u.t >= 8.4); }, null, { timeout: 60000 }).catch(() => {});
     const p0 = await page.evaluate(() => window.__CPM_UFF862 && window.__CPM_UFF862.pos); await sleep(3000);
     const p1 = await page.evaluate(() => window.__CPM_UFF862 && window.__CPM_UFF862.pos);
-    R.fermo = (p0 && p1) ? Math.max(...['head', 'hand_l', 'hand_r'].map(k => (p0[k] && p1[k]) ? Math.hypot(p0[k][0] - p1[k][0], p0[k][1] - p1[k][1], p0[k][2] - p1[k][2]) : 9)) : null; }
+    R.fermo = (p0 && p1) ? Math.max(...['head', 'hand_l', 'hand_r'].map(k => (p0[k] && p1[k]) ? Math.hypot(p0[k][0] - p1[k][0], p0[k][1] - p1[k][1], p0[k][2] - p1[k][2]) * (k === 'head' ? 0.25 : 1)/* [giro 2224] il mister respira: la testa puo' spostarsi di 2 cm, le mani sulla scrivania restano entro 0,5 */ : 9)) : null; }
   if (!rosso) { const M = await misura(page, 'ufficio', 0, 30000); const c = (M.corpi || []).find(x => x.tipo === 'mister' || x.ruolo === 'mister');
     if (c) { const F = (c.cotta532 && c.rif532 && c.reso532) ? { rif: c.rif532, reso: c.reso532, tipo: 'ritratto' } : { rif: c.viso, reso: c.reso, tipo: 'figurina' }; R.pelle = { dEfig: (c.viso && c.reso) ? +dE(c.viso, c.reso).toFixed(1) : null, nome: c.nome, tipo: F.tipo, rif: F.rif, reso: F.reso, px: c.px, dE: (F.rif && F.reso) ? +dE(F.rif, F.reso).toFixed(1) : null, capelli: c.capelli }; } else R.pelle = { errore: M.errore || 'mister non trovato' }; }
   if (!rosso) { /* [giro 869] sguardo e calotta: si aspetta la chioma cotta misurabile (evento), poi lo sguardo dopo qualche secondo di clip */
@@ -106,7 +106,7 @@ s(!V.B.ufficio && V.B.dialog && V.B.dialog.domanda && V.B.dialog.risposte === 3,
 { const u = V.A.uff || {}, z = u.seduto || {}, m = u.mani || {};/* [mister seduto al colloquio, PO 09/12] */
   s(z.bacino != null && z.sedile != null && z.bacino - z.sedile >= 0.03 && z.bacino - z.sedile <= 0.12, `G verde: mister SEDUTO · bacino ${z.bacino} sul sedile ${z.sedile} (8-12 cm sopra) · ${JSON.stringify(z)}`);
   s(['l', 'r'].every(k => m[k] && m[k].y >= 0.79 && m[k].y <= 0.87 && m[k].scarto <= 0.03 && m[k].z > -0.375 && m[k].z < 0.47), `G verde: mani sul piano della scrivania (0,785) ${JSON.stringify(m)}`);
-  s(V.fermo != null && V.fermo <= 0.005, `G verde: fermo mentre parla · testa e mani si spostano di ${V.fermo == null ? '?' : (V.fermo * 100).toFixed(2)} cm in 3 s (tetto 0,5)`); }
+  s(V.fermo != null && V.fermo <= 0.005, `G verde: fermo mentre parla · mani (e testa/4: respira) si spostano di ${V.fermo == null ? '?' : (V.fermo * 100).toFixed(2)} cm in 3 s (tetto 0,5)`); }
 { const u = Rs.A.uff || {};
   s(Rs.A.ufficio && u.clip === 'idle' && !u.seduto && Rs.pageerror.length === 0, `rosso __CPM_NO_SEDUTO_UFF: mister in piedi (posa ${u.clip}, seduto ${!!u.seduto}) → il guardiano lo vede`); }
 s(!!V.qC && !V.C.ufficio, `C verde: colloquio senza tema fuori dall'ufficio (ufficio ${V.C.ufficio})`);

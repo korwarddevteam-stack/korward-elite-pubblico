@@ -42,6 +42,10 @@ async function giocaFino(modo, init, vel) {
 /* [giro 386 · PO-516] CPM_NO_G386=1: braccio A con __CPM_NO_G386 (connessioni impilate, come fino alla 7.999.215): la scheda 2
    torna oltre il tetto e il guardiano DEVE uscire rosso (prova che il rimedio e' quello che lo fa passare). */
 const NO386 = process.env.CPM_NO_G386 === '1';
+/* [giro 2242 · PO-2469] dal giro 2079 le statistiche minori stanno in «Tutte le statistiche», chiuso: sono a un tocco, quindi per confrontare
+   i contenuti si legge col riquadro aperto (le altezze si misurano prima, col riquadro chiuso come lo vede il giocatore). */
+const testoAperto = async (p) => { await p.evaluate(() => document.querySelectorAll('[data-scheda200] details:not([open])').forEach(d => { d.open = true; d.dataset.ap2242 = '1'; })); const t = await testoSchede(p);
+  await p.evaluate(() => document.querySelectorAll('[data-ap2242]').forEach(d => { d.open = false; delete d.dataset.ap2242; })); return t; };
 console.log('A) verde — soli highlight' + (NO386 ? ' · ROSSO DEL GIRO 386 (__CPM_NO_G386)' : ''));
 {
   const { A, g } = await giocaFino('solo', NO386 ? { __CPM_NO_G386: 1 } : {});
@@ -55,7 +59,7 @@ console.log('A) verde — soli highlight' + (NO386 ? ' · ROSSO DEL GIRO 386 (__
     for (let k = 1; k <= 4; k++) {
       const m = await misuraFine(p); const tit = m && m.scheda;
       await p.screenshot({ path: path.join(FOTO, `dopo-rassegna-375-scheda${k}.png`) });
-      righe(await testoSchede(p)).forEach(x => unione.add(x));
+      righe(await testoAperto(p)).forEach(x => unione.add(x));
       misure.push(`${k}:${m ? m.schermi : '?'}`);
       const fin = await p.evaluate(() => ({ avanti: !!document.querySelector('[data-cpm="avanti200"]'), torna: !!document.querySelector('[data-cpm="post-continua-v2"]'), puntini: document.querySelectorAll('[data-cpm="puntino200"]').length }));
       ok(verde, m && new RegExp('^' + k + '/4').test(tit || '') && m.schermi <= TETTO && (k < 4 ? fin.avanti : (!fin.avanti && fin.torna)) && fin.puntini === 4,
@@ -66,7 +70,7 @@ console.log('A) verde — soli highlight' + (NO386 ? ' · ROSSO DEL GIRO 386 (__
     ok(verde, /Classifica/i.test(s4) && /contro|Nessuna partita/i.test(s4) && !!(await p.$('[data-cpm="classifica200-io"]')), `scheda 4: classifica (con la tua riga) e prossima partita «${s4.replace(/\s+/g, ' ').slice(0, 120)}»`);
     /* la pagina unica di prima, sulla stessa partita */
     await p.evaluate(() => { window.__CPM_NO_G200 = 1; }); await clic(p, '[data-cpm="puntino200"]'); await sleep(700);
-    const unica = righe(await testoSchede(p)); const mR = await misuraFine(p);
+    const unica = righe(await testoAperto(p)); const mR = await misuraFine(p);
     await p.screenshot({ path: path.join(FOTO, 'prima-rassegna-375.png') });
     const mancano = unica.filter(x => !unione.has(x));
     ok(verde, unica.length > 20 && mancano.length === 0, `contenuto di prima presente: ${unica.length - mancano.length}/${unica.length} righe della pagina unica (${mR ? mR.schermi : '?'} schermi) nelle 4 schede${mancano.length ? ' · mancano: ' + mancano.slice(0, 4).join(' | ') : ''}`);

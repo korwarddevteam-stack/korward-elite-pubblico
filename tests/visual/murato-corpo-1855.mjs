@@ -14,7 +14,7 @@ const srv = await startServer(), port = srv.address().port;
 const FOTO = () => {
   const A = window.__CPM_AV1029(), h = A.find(q => q && q.proc && q.proc._isHero), B = window.__CPM_BALL(); if (!h || !B) return null;
   const b = [B.x - 50, B.worldY, (B.y - 50) * 0.68]; let m = 9;
-  h.root.traverse(o => {
+  (h.visualRoot || h.root).traverse(o => {
     if (!o.isBone || !o.parent || !o.parent.isBone || /^ik_|finger|thumb|index|middle|ring|pinky|hair/i.test(o.name)) return;
     const e = o.matrixWorld.elements, f = o.parent.matrixWorld.elements, d = [f[12] - e[12], f[13] - e[13], f[14] - e[14]], l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2; if (l > 1.2) return;
     const w = [b[0] - e[12], b[1] - e[13], b[2] - e[14]], t = l ? Math.max(0, Math.min(1, (w[0] * d[0] + w[1] * d[1] + w[2] * d[2]) / l)) : 0;
@@ -22,7 +22,7 @@ const FOTO = () => {
   });
   /* [giro 1863] il difensore ferma il pallone con piede, gamba o busto: distanza dal corpo intero di un avversario, non dal solo piede */
   let dif = 9; for (const q of A) { if (!q || !q.root || !q.proc || q.proc._isGk || q.proc._isHero || q.proc._squadra1861 !== 'away' || Math.hypot(b[0] - q.root.position.x, b[2] - q.root.position.z) > 7) continue;
-    q.root.traverse(o => { if (!o.isBone || !o.parent || !o.parent.isBone || /^ik_|finger|thumb|index|middle|ring|pinky|hair|root|twist/i.test(o.name)) return;
+    (q.visualRoot || q.root).traverse(o => { if (!o.isBone || !o.parent || !o.parent.isBone || /^ik_|finger|thumb|index|middle|ring|pinky|hair|root|twist/i.test(o.name)) return;
       const e = o.matrixWorld.elements, f = o.parent.matrixWorld.elements, d = [f[12] - e[12], f[13] - e[13], f[14] - e[14]], l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2; if (l > 1.2) return;
       const w = [b[0] - e[12], b[1] - e[13], b[2] - e[14]], t = l ? Math.max(0, Math.min(1, (w[0] * d[0] + w[1] * d[1] + w[2] * d[2]) / l)) : 0; dif = Math.min(dif, Math.hypot(w[0] - d[0] * t, w[1] - d[1] * t, w[2] - d[2] * t)); }); }
   const P = window.__CPM_P598 || [], voli = P.filter(p => p.act);

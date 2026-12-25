@@ -42,7 +42,7 @@ async function leggi(page) {
     const mk = [...document.querySelectorAll('[data-scheda200] div')].find(d => d.textContent === 'MOMENTI CHIAVE');
     const momenti = mk && mk.nextElementSibling ? mk.nextElementSibling.children.length : 0;
     sc.scrollTop = sc.scrollHeight; await new Promise(r => setTimeout(r, 150));
-    const visibili = [...sc.querySelectorAll('*')].filter(e => e.offsetParent && e.children.length === 0 && (e.textContent || '').trim());
+    const visibili = [...sc.querySelectorAll('*')].filter(e => e.offsetParent && e.children.length === 0 && (e.textContent || '').trim() && !(e.closest('details:not([open])') && !e.closest('summary')));/* [giro 2242 · PO-2469] «Tutte le statistiche» (giro 2079) e' chiuso: le sue righe hanno un riquadro ma non si disegnano */
     const ultimo = visibili.length ? Math.max(...visibili.map(e => e.getBoundingClientRect().bottom)) : 0;
     const pr = piede.getBoundingClientRect(), sr = sc.getBoundingClientRect();
     const out = { H, contenuto: sc.scrollHeight, piedeH: Math.round(pr.height), schermi: +((sc.scrollHeight + pr.height) / H).toFixed(2),
@@ -91,13 +91,17 @@ const scen = (A) => `scenario fisso ${A.fx && A.fx.ok ? A.fx.prima + '→' + A.f
 const scenOk = (A) => !!(A.fx && A.fx.ok && scenarioOk472(A.sc));
 
 /* ---------- A. verde: mobile ---------- */
+/* [giro 2242 · PO-2469] dal giro 2079 le statistiche minori sono chiuse e la scheda 1 e' piu' corta: senza le correzioni 472/527 resta sotto il
+   tetto (1,27 contro 1,3), quindi il braccio R2 non cade piu' sul tetto ma sul confronto: deve essere piu' alta del verde di almeno 0,04
+   schermi (misurato 1,27 contro 1,21). Il tetto del verde resta 1,3. */
+let alta360 = null;
 console.log('A) verde — mobile 360x640 · 375x667 · 390x844');
 {
   const { A, g } = await preparaPartita(false, {});
   try {
     ok(verde, g.finita && A.n0 >= 3, `partita finita (${JSON.stringify(g.score)}) · momenti chiave ${A.n0} (attesi almeno 3: la partita vera con piu' eventi)`);
     ok(verde, scenOk(A), scen(A));
-    for (const [w, h] of MOBILI) { const r = await giudica(A.page, w, h, 'verde', 'dopo'); ok(verde, r.passa, r.msg); }
+    for (const [w, h] of MOBILI) { const r = await giudica(A.page, w, h, 'verde', 'dopo'); if (w === 360 && r.S) alta360 = r.S[0].schermi; ok(verde, r.passa, r.msg); }
     ok(verde, A.errs.length === 0, `zero errori di pagina ${A.errs.length ? JSON.stringify(A.errs.slice(0, 2)) : ''}`);
     /* informativo, non giudicato: il tetto della lista (12 momenti) provocato sulla stessa pagina */
     await A.page.setViewportSize({ width: 375, height: 667 }); await sleep(300);
@@ -160,7 +164,7 @@ console.log('R2) rosso __CPM_NO_G472 + __CPM_NO_G527');
   try {
     const r = await giudica(A.page, 360, 640, 'rosso472', 'prima472'); console.log('    ' + r.msg); console.log('    ' + scen(A));
     const giudicato = g.finita && A.n0 >= 3 && !!r.S && scenOk(A);
-    ok(rosso, giudicato && !r.passa && r.S[0].schermi > TETTO, `rosso 472 bocciato a 360x640: scheda 1 ${r.S ? r.S[0].schermi : '?'} schermi oltre il tetto ${TETTO} (giudicato ${giudicato})`);
+    ok(rosso, giudicato && alta360 != null && r.S[0].schermi >= alta360 + 0.04, `rosso 472 bocciato a 360x640: scheda 1 ${r.S ? r.S[0].schermi : '?'} schermi contro ${alta360} del verde (almeno +0,04; giudicato ${giudicato})`);
   } catch (e) { ok(rosso, false, 'non giudicato: ' + String(e.message).slice(0, 160)); }
   await A.b.close(); A.srv.close();
 }

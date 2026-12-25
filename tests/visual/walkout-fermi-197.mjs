@@ -24,7 +24,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-194-primavera-w
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALK197 = {}; window.__CPM_WALK245 = []; window.__CPM_WALKTEST74 = 1; if (!window.__CPM_NO_DTALT1123) window.__CPM_DTALT503 = true; if (r) window.__CPM_NO_FERMI197 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALK197 = {}; window.__CPM_WALK245 = []; window.__CPM_WALKTEST74 = 1; if (!window.__CPM_NO_DTALT1123) window.__CPM_DTALT503 = true; if (r) { window.__CPM_NO_FERMI197 = 1; window.__CPM_NO_G2283 = 1; }/* [giro 2283] la frenata degli ultimi passi toglie il difetto anche senza la fermata del 7.999.115: il rosso le spegne tutte e due */ localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
