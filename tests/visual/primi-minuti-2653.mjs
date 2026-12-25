@@ -2,7 +2,7 @@
 /* [giri 2653-2654 · PO-2880/2881] GUARDIANO primi-minuti-2653 — chi apre il gioco per la prima volta.
    Percorso vero (senza ?cpmtest=1), telefono 384x758, dito vero:
    A  da «Nuova carriera» al calcio d'inizio del primo provino: i tre passi scritti senza spiegazioni doppie, pre-partita del provino senza
-      il terzo tasto, e al calcio d'inizio «Come si gioca» (una volta, a partita ferma, prima della prima scena), che un tocco chiude;
+      il terzo tasto, e al calcio d'inizio la guida passo per passo (giro 2655), a partita ferma, che si salta con un tocco;
    B  giocato il primo provino coi soli momenti salienti, UN tocco porta alla pre-partita del secondo;
    C  dalle offerte alla Home: gol e media scritti una volta; in Home UNA scheda di guida; «Avvia Stagione» apre UNA finestra con gli
       obiettivi veri e «Avvia la stagione»; dopo quel tocco si e' in Home, senza altre finestre e senza «Hai poco tempo?».
@@ -39,20 +39,21 @@ try {
     no('A', /Gioca tre provini/.test(t0) && !/Gioca tre provini —/.test(t0), 'titolo: i tre passi senza spiegazioni');
     await tocca(p, '^⚽? ?nuova carriera'); await attendi(() => p.$('input'), 20000); await sleep(500);
     const inp = await p.$('input:not([type=file]):not([type=range])'); await inp.fill('Leo Prova'); await foto(p, '2-creazione');
-    await tocca(p, '^inizia i provini'); for (let i = 0; i < 20 && !/PROVINO 1 DI 3/.test(await testo(p)); i++) { await tocca(p, '^salta', 600); }
+    await tocca(p, '^inizia i provini'); for (let i = 0; i < 20 && !/PROVINO 1 DI 3/.test(await testo(p)); i++) { await tocca(p, '^salta(?! la guida)', 600); }
     await attendi(async () => /PROVINO 1 DI 3/.test(await testo(p)), 20000); await sleep(500); await foto(p, '3-provino');
     const t1 = await testo(p); console.log(`  scheda del provino 1: ${t1.split(' ').length} parole`); no('A', !/Come si gioca/i.test(t1), 'scheda del provino senza lezione');
     await tocca(p, 'inizia il provino'); await attendi(() => p.$('[data-cpm="gioca-336"]'), 30000); await sleep(400); await foto(p, '4-prepartita');
     no('A', !(await p.$('[data-cpm="salta-336"]')) && !!(await p.$('[data-cpm="solo-243"]')), 'pre-partita del provino: due strade, niente terzo tasto');
-    for (let i = 0; i < 6 && await p.$('[data-cpm="solo-243"]'); i++) { await tocca(p, 'gioca solo i momenti', 4000); await sleep(1200); } for (let i = 0; i < 40; i++) { if (await p.$('[data-cpm="sugg929"]') || (await p.evaluate(() => /^(playing|hl_)/.test(window.__CPM_PHASE ? String(window.__CPM_PHASE()) : '')))) break; await tocca(p, '^salta', 500); }
-    const tip = await attendi(() => p.evaluate(() => { const e = document.querySelector('[data-cpm="sugg929-nuvola"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { t: e.innerText.replace(/\s+/g, ' '), ok: r.top >= 0 && r.bottom <= innerHeight }; }), 12000);
-    await foto(p, '5-come-si-gioca'); no('A', !!tip && /Come si gioca/.test(tip.t) && tip.ok && tip.t.split(' ').length <= 50, `al calcio d'inizio «Come si gioca» (${tip ? tip.t.split(' ').length + ' parole' : 'assente'})`);
+    for (let i = 0; i < 6 && await p.$('[data-cpm="solo-243"]'); i++) { await tocca(p, 'gioca solo i momenti', 4000); await sleep(1200); } for (let i = 0; i < 40; i++) { if (await p.$('[data-cpm="guida2655"]') || (await p.evaluate(() => /^(playing|hl_)/.test(window.__CPM_PHASE ? String(window.__CPM_PHASE()) : '')))) break; await tocca(p, '^salta(?! la guida)', 500); }
+    /* [giro 2655] al posto della nuvoletta «Come si gioca» c'e' la guida passo per passo (guardiano suo: guida-2655). Qui: esce, sta nello schermo, e' corta, ferma il minuto, si salta. */
+    const tip = await attendi(() => p.evaluate(() => { const e = document.querySelector('[data-cpm="guida2655"] [data-g2655="nuvola"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { t: e.innerText.replace(/\s+/g, ' '), ok: r.top >= 0 && r.bottom <= innerHeight }; }), 15000);
+    await foto(p, '5-come-si-gioca'); no('A', !!tip && /Quando la palla arriva a te/.test(tip.t) && tip.ok && tip.t.split(' ').length <= 32, `al calcio d'inizio il primo passo della guida (${tip ? tip.t.split(' ').length + ' parole' : 'assente'})`);
     const min = () => p.evaluate(() => (document.querySelector('[data-cpm="barra"]') || document.body).innerText.match(/(\d+)'/)?.[1] || null); const m0 = await min(); await sleep(3000); const m1 = await min();
-    if (tip) { no('A', m0 === m1, `a nuvoletta aperta il minuto e' fermo (${m0} → ${m1})`); await tocca(p, 'tocca per continuare'); await sleep(500); no('A', !(await p.$('[data-cpm="sugg929"]')), 'un tocco la chiude'); }
+    if (tip) { no('A', m0 === m1, `a guida aperta il minuto e' fermo (${m0} → ${m1})`); await tocca(p, 'salta la guida'); await sleep(500); no('A', !(await p.$('[data-cpm="guida2655"]')), '«Salta la guida» la chiude'); }
     console.log('B) dal primo provino giocato alla pre-partita del secondo');
     const PROSSIMO = '^vai al provino 2'; const vede = () => p.evaluate(s => [...document.querySelectorAll('button')].some(x => new RegExp(s, 'i').test((x.innerText || '').trim())), PROSSIMO);
     for (const t = Date.now(); Date.now() - t < 300000 && !(await vede());) { const q = await p.evaluate(() => { const e = document.querySelector('[data-cpm="scelte-righe"] button:not([disabled]), [data-cpm="scelta-v2"] button:not([disabled])'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
-      if (q) await p.touchscreen.tap(q.x, q.y); else await tocca(p, 'risultati provino|^tocca per|^1 |^continua|^scegli$|^avanti|^salta', 500); await sleep(700); }
+      if (q) await p.touchscreen.tap(q.x, q.y); else await tocca(p, 'risultati provino|^tocca per|^1 |^continua|^scegli$|^avanti|^salta(?! la guida)', 500); await sleep(700); }
     const arrivato = await vede(); no('B', arrivato, 'provino 1 giocato fino alla fine'); await sleep(500); await foto(p, '6-fra-i-provini');
     if (arrivato) { const y = await p.evaluate(s => { const e = [...document.querySelectorAll('button')].find(x => new RegExp(s, 'i').test(x.innerText.trim())); return innerHeight - e.getBoundingClientRect().bottom; }, PROSSIMO); no('B', y < innerH(0.12), `riepilogo: tasto a ${Math.round(y)} px dal fondo`); }
     if (arrivato) { await tocca(p, PROSSIMO); await sleep(2500); no('B', !!(await p.$('[data-cpm="gioca-336"]')), 'un tocco e si e\' alla pre-partita del secondo'); }

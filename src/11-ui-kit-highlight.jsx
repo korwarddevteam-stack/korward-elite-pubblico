@@ -152,6 +152,94 @@ const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuv
       :<button type="button" data-cpm="sugg929-chiudi" className="cpm-focus" style={{display:"block",width:"100%",minHeight:44,marginTop:SP.sm,padding:0,background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center",letterSpacing:"0.04em"}}>Tocca per continuare</button>}
     </div></div>;
 };
+/* [giro 2655 · PO-2882, richiesta PO 25/12 «Il wizard alla prima partita deve essere super utile e comprensibile»] LA GUIDA ALLA PRIMA PARTITA.
+   S'impara facendo: una cosa alla volta, nel momento in cui serve, con l'elemento vero illuminato e il resto dello schermo in ombra. Nelle
+   lezioni «fai» il foro lascia passare il tocco sul tasto vero e la lezione si chiude da sola quando la cosa e' fatta; nelle lezioni «leggi»
+   basta «Ho capito». Mentre si legge il tempo e' fermo (LiveMatch: pausa in gioco fluido, `fermo2655` negli highlight).
+   Una lezione esce solo se il suo elemento e' a schermo e niente lo copre (elementFromPoint): mai sopra un'altra finestra. Una lezione che in
+   quella scena non serve (scena senza frecce, calcio piazzato senza numeri) aspetta la scena dopo, anche nel provino o nella partita dopo.
+   Memoria in localStorage `cpm-guida2655` {attiva,saltata,visti}: parte da sola al primo provino, si salta, si rivede dalla pausa e
+   dall'ingranaggio. Sul banco (?cpmtest=1) e' spenta: la accende window.__CPM_GUIDA2655. Rosso __CPM_NO_G2655 = la nuvoletta di prima. */
+const _g2655=()=>typeof window!=='undefined'&&!window.__CPM_NO_G2655&&(!_CPM_TEST||!!window.__CPM_GUIDA2655);
+const LEZIONI2655=[
+  {id:"inizio",attende:true,sel:'[data-cpm="solo-166-velo"],[data-cpm="campo2d"]',testo:()=>document.querySelector('[data-cpm="solo-166-velo"]')?"La partita corre veloce. Quando la palla arriva a te si ferma, e scegli tu cosa fare.":"Questo puntino sei tu. Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare."},
+  {id:"mossa",fai:true,sel:'[data-cpm="dpad"],[data-g2655="pad-pc"]',testo:()=>"Tocca una freccia per spostare il tuo giocatore."},
+  {id:"scegli",fai:true,sel:'[data-cpm="scegli"]',testo:()=>"Ora tocca «Scegli» per vedere cosa puoi fare."},
+  {id:"numero",sel:'[data-g2655="numero"]',ctx:'[data-cpm="scelta-v2"]',testo:()=>"Il numero è la tua bravura in quella giocata, da 1 a 99. Più è alto, più spesso riesce."},
+  {id:"rischio",sel:'[data-cpm="rv389"]',ctx:'[data-cpm="scelta-v2"],[data-g2655="scelte-pc"] button',testo:()=>"Qui leggi il rischio e cosa ci guadagni. «Più sicura» riesce più spesso di «Più rischiosa»."},
+  {id:"tempo",sel:'[data-cpm="tempo-hl-v2"],[data-cpm="pressione"]',ctx:'[data-cpm="scelte"],[data-cpm="mossa"]',testo:()=>"Questa barra è il tempo per scegliere. Se si svuota, l'avversario arriva prima di te."},
+  {id:"scelta",fai:true,sel:'[data-cpm="scelte-righe"],[data-g2655="scelte-pc"]',testo:()=>"Tocca la giocata che preferisci. Il tempo è fermo: fai con calma."},
+  {id:"esito",sel:'[data-cpm="voto-hl-v2"]',ctx:'[data-cpm="esito"]',rit:1800,testo:d=>(d.ok?"Bravo! ":"Capita a tutti, si riprova. ")+"Questo è il tuo voto, da 4 a 10: lo alzano giocate riuscite, gol e assist."},
+  {id:"energia",attende:true,sel:'[data-g2655="energia"]',rit:700,testo:()=>"Questa è la tua energia: ogni giocata ne toglie un po'. Quando è bassa, la palla ti arriva meno spesso."},
+  {id:"voto",porta:true,attende:true,sel:'[data-g2655="voto-finale"]',rit:700,testo:()=>"Il tuo voto finale. Se è alto, i club ti notano e giochi di più."},
+  {id:"avanti",fai:true,porta:true,attende:true,sel:'[data-g2655="avanti"]',testo:()=>"Dopo ogni partita vedi com'è andata. Poi tocca qui per andare avanti."},
+  {id:"fiducia",porta:true,attende:true,sel:'[data-cpm="gradini235-home"] > *:first-child',rit:700,testo:()=>"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
+];
+const CHIAVE2655="cpm-guida2655";
+const leggi2655=()=>{try{const s=JSON.parse(localStorage.getItem(CHIAVE2655)||"null");return s&&typeof s==="object"?{...s,visti:s.visti||{}}:null;}catch(_e){return null;}};
+const scrivi2655=s=>{try{localStorage.setItem(CHIAVE2655,JSON.stringify(s));}catch(_e){}try{window.dispatchEvent(new Event("cpm2655"));}catch(_e){}};
+const avvia2655=()=>{if(_g2655()&&!leggi2655())scrivi2655({attiva:true,visti:{}});};/* primo provino di chi non l'ha mai vista */
+const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera?{voto:true,avanti:true}:{},tot:carriera?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
+/* pronte: le lezioni che adesso hanno senso, decise da chi chiama; scena: chiave della scena in corso */
+function useGuida2655(pronte,scena,dati){
+  const [st,setSt]=React.useState(leggi2655);const [salta,setSalta]=React.useState({});const [bene,setBene]=React.useState(null);const [su,setSu]=React.useState(null);
+  React.useEffect(()=>{const f=()=>setSt(leggi2655());window.addEventListener("cpm2655",f);return()=>window.removeEventListener("cpm2655",f);},[]);
+  React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1500);return()=>clearTimeout(t);},[bene]);
+  const viva=_g2655()&&!!st&&!!st.attiva&&!st.saltata;const visti=(st&&st.visti)||{};
+  const l=viva?LEZIONI2655.find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
+  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!LEZIONI2655.every(x=>v[x.id])});if(parola)setBene(parola);
+    try{if(window.__CPM_G2655)window.__CPM_G2655.push({fatta:id,t:Date.now()});}catch(_e){}};
+  const chiudi=()=>{scrivi2655({...(leggi2655()||{visti:{}}),attiva:false,saltata:true});setBene("Guida saltata. La ritrovi quando metti in pausa.");};
+  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||LEZIONI2655.length;
+  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
+    {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
+      <div style={{background:TH.success,color:"#06210f",fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
+  return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
+}
+const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
+  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),torna=React.useRef(null);
+  const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
+  React.useEffect(()=>{let vivo=true;
+    const giro=()=>{if(!vivo)return;const R=radice.current;if(!R)return;
+      /* il puntino dell'eroe sul campo 2D: la tela dice dov'e' (src/15) */
+      const punto=e=>{const q=e.__eroe2655;if(!q||performance.now()-q.t>1500&&!mostrata.current)return null;const r=e.getBoundingClientRect(),s=r.width/(e.clientWidth||r.width);return new DOMRect(r.left+(q.x-q.r)*s,r.top+(q.y-q.r)*s,q.r*2*s,q.r*2*s);};
+      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):e.getBoundingClientRect();
+      const vis=e=>{if(!rett(e))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>1&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden";};
+      const e=[...document.querySelectorAll(l.sel)].find(vis);const eta=Date.now()-t0.current;
+      if(!e&&l.porta&&!portata.current){const f=document.querySelector(l.sel);const sc=f&&f.closest(".cpm-scroll"),h=document.elementFromPoint(innerWidth/2,innerHeight*0.6);/* mai spostare la pagina sotto una finestra aperta */
+        if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
+      if(!mostrata.current){
+        let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
+          const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
+        if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
+        mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
+      }
+      if(!e){if(!l.fai)return;setB(null);return;}
+      const o=R.getBoundingClientRect(),z=(o.width/R.offsetWidth)||1,r=!(l.ctx&&e.closest(l.ctx))?rett(e):e.closest(l.ctx).getBoundingClientRect(),a=rett(e),m=l.fai&&r.height>300?0:6;/* foro: la riga o la scheda intera (il fumetto non la copre mai); anello: la cosa di cui si parla */
+      const W=R.offsetWidth,H=R.offsetHeight,x1=Math.max(0,(r.left-o.left)/z-m),y1=Math.max(0,(r.top-o.top)/z-m),x2=Math.min(W,(r.right-o.left)/z+m),y2=Math.min(H,(r.bottom-o.top)/z+m);
+      const h=nuvola.current?nuvola.current.offsetHeight:170;
+      const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
+      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-y)<2?q:{x1,y1,x2,y2,y,ax,ay,aw,ah});
+    };
+    giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
+    return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
+  /* tastiera: mentre si legge i tasti non devono arrivare alla scena sotto */
+  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)onAvanti();}};
+    window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[!!b]);// eslint-disable-line
+  const ombra=st=><div data-g2655="ombra" onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",background:"rgba(4,7,16,0.72)",pointerEvents:"auto",...st}}/>;
+  return <div ref={radice} data-cpm="guida2655" data-lezione={l.id} data-pausa417ok="" style={{position:"fixed",inset:0,zIndex:99990,pointerEvents:"none"}}>{b&&<>
+    <style>{"@keyframes cpmAnello2655{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.55)}50%{box-shadow:0 0 0 7px rgba(245,196,81,.12)}}@keyframes cpmScossa2655{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){[data-g2655=anello],[data-g2655=nuvola]{animation:none!important}}"}</style>
+    {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
+    {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
+    <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      <div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>
+      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>Ho capito</button>}
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
+        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
+    </div></>}</div>;
+};
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel
    primo incontro, stesso impianto) le risposte erano tasti «lg» (13 px sopra e sotto, 71 px su due righe) e le parole avevano interlinea
    1,6: al telefono del PO (testo ~10% piu' grande del banco) l'ultima risposta toccava il bordo e la finestra scorreva. Stesso testo e
@@ -5412,6 +5500,12 @@ function hlBallState(sit){
    sui piazzati (palla ferma per definizione) e in ogni situazione che il motore non classifica `aerial`.
    Le quote sono quelle del GESTO, non un valore unico: si incorna alla fronte, si va di volée/rovesciata sul
    collo del piede alto, un cross al volo si prende a mezza altezza. */
+/* [giro 2698 PO-2925] COLPO DI TESTA SUL CALCIO D'ANGOLO VERO. Sull'angolo che nasce dal motore (_ORIG26.at 'corner') la variante
+   «in corsa» (header_diving) faceva arrivare il pallone a 1,31 (quota del tuffo) e l'eroe staccava di 0,08: ma il corpo CGTrader non ha una
+   clip di tuffo, colpisce in piedi con la clip 'header', e il pallone gli passava sotto il mento (MISURATO seme 301 h4: pallone 1,48, osso
+   della testa 1,68, corpo a 0,08 dal prato). Sull'angolo il colpo in corsa e' uno stacco: quota del colpo di testa e salto balistico vero.
+   Rosso __CPM_NO_G2698. */
+function _angolo2698(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2698)return false;}catch(_e){}return !!(_ORIG26&&_ORIG26.active&&_ORIG26.at==='corner');}
 function aerialContactY(P,isHL,isResult,preStrike){const _y=_aerialContactY0(P,isHL,isResult,preStrike);if(_y==null)return _y;try{if(typeof window!=='undefined'&&window.__CPM_CGTRADER_HIGHLIGHT_OPTIMIZED&&!window.__CPM_NO_SCALA21)return _y*0.9;}catch(_e){}return _y;}/* [7.999.21] con i corpi CGTrader ridotti del 10% il contatto aereo scende nella stessa misura */
 function _aerialContactY0(P,isHL,isResult,preStrike){
   /* [7.220.0 revisione PO «la rovesciata non parte con il pallone a mezz'aria ma va PRIMA a terra»] la quota
@@ -5421,7 +5515,7 @@ function _aerialContactY0(P,isHL,isResult,preStrike){
      chiude appena il pallone è stato colpito, così dopo l'azione la palla torna a terra come deve. */
   if(!isHL||!P||P.hlBall!=="aerial"||P.hlSetPiece)return null;
   if(isResult&&!preStrike)return null;
-  if(P.hlType==="header")return P.hlVariant==="header_diving"?1.45:2.15;// tuffo di testa = più basso, in caduta
+  if(P.hlType==="header")return P.hlVariant==="header_diving"&&!_angolo2698()?1.45:2.15;// tuffo di testa = più basso, in caduta (sull'angolo vero no: giro 2698)
   if(P.hlVariant==="shot_volley")return 1.35;                            // volée · mezza volée · rovesciata
   if(P.hlType==="cross")return 1.85;                                     // traversone di prima su palla che scende
   return 1.75;

@@ -67,6 +67,8 @@ const SCENE = {
   nozze1: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Elena', since: { s: 6, w: 1 } } } }],
   nozze2: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 3, club: CLUB, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], beni24: ['casamare'], life: { stage: 'sposato', name: 'Giulia', since: { s: 6, w: 1 } } } }],
   nozze3: ['NozzeStage2571', { player: { name: 'Marco Ferrante', season: 6, week: 1, avatarId: 5, club: CLUB, famiglia: { padre: { nome: 'Sergio Ferrante' } }, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: 'Chiara', since: { s: 6, w: 1 } } } }],
+  pallone0: ['AcquistoStage2573', { k: 'casa', player: { name: 'Marco Ferrante', season: 7, week: 4, avatarId: 3, club: CLUB, beni24: ['casa'], life: { stage: 'genitore', name: 'Giulia', since: { s: 3, w: 1 } } } }],
+  pallone1: ['AcquistoStage2573', { k: 'casa2', player: { name: 'Marco Ferrante', season: 7, week: 4, avatarId: 3, club: CLUB, beni24: ['casa2'], life: { stage: 'genitore', name: 'Giulia', since: { s: 3, w: 1 } } } }],
   casa1: ['AcquistoStage2573', { k: 'casa', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB } }],
   casa2: ['AcquistoStage2573', { k: 'casa2', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
   casa3: ['AcquistoStage2573', { k: 'casa3', player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club: CLUB, life: { stage: 'sposato', name: 'Giulia', since: { s: 4, w: 1 } } } }],
@@ -96,7 +98,7 @@ for (const nome of scelte) {
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   if (idClub) { const vero = await page.evaluate(id => { const k = CLUBS.find(q => q.id === id); return k && { id: k.id, n: k.n, a: k.a, c: k.c, c2: k.c2, p: k.p, lg: k.lg, nat: k.nat, std: (typeof CLUB_STADIUMS !== 'undefined' && CLUB_STADIUMS[k.id]) || null }; }, idClub);
-    if (!vero) throw new Error('club ' + idClub + ' non trovato'); props[CITTA2508[base]] = vero; if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
+    if (!vero) throw new Error('club ' + idClub + ' non trovato'); if (props0.player) props.player = { ...props0.player, club: vero }; else props[CITTA2508[base] || 'club'] = vero;/* [giro 2602] le scene della vita hanno il club dentro player */ if (props.stadio) props.stadio = (typeof vero.std === 'string' && vero.std) || 'Stadio ' + vero.n; }
   const heap0 = await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0);
   const mont = await page.evaluate(([comp, props, alto]) => {
     try {

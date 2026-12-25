@@ -10,14 +10,19 @@ const srv = await startServer(), url = `http://localhost:${srv.address().port}/C
 let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 async function pagina(rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }), page = await ctx.newPage(); await installCdnRoutes(page); page.pe = [];
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G2508 = 1; let _s = 2508; Math.random = () => ((_s = (_s * 16807) % 2147483647) - 1) / 2147483646;/* stesso sorteggio nei due bracci: abiti e gesti della gente cambiavano i punti delle tele di 1 Mpx */ window.__CPM_FERMA1020 = 0.5; }, rosso);
+  await page.addInitScript(r => { if (r === true) window.__CPM_NO_G2508 = 1; let _s = 2508; Math.random = () => ((_s = (_s * 16807) % 2147483647) - 1) / 2147483646;/* stesso sorteggio nei due bracci: abiti e gesti della gente cambiavano i punti delle tele di 1 Mpx */ if (r === true || !r) window.__CPM_FERMA1020 = 0.5; if (r === 3) window.__CPM_NO_G2601 = 1; }, rosso);
   page.on('pageerror', e => page.pe.push(String(e.message).slice(0, 160))); page.on('console', m => { if (/^(parata1755|pullman1180|aut1184|aereo1181|uff1771)/.test(m.text())) page.pe.push(m.text().slice(0, 160)); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400); return page;
 }
 /* inquadratura ferma, uguale nei due bracci: [camera, mira, fov] */
 const SCENE = { parata: ['ParataBus3D', [[12.5, 8.8, 25], [0, 4.9, -2.5], 52], 'club'], pullman: ['Pullman1020', [[-17, 3, 10.5], [14.4, 2.4, -6.3], 74], 'opp'], autografi: ['AutografiStage883', null, 'club'],
   presentazione: ['PresentationStage3D', null, 'club', { youth: true, beat: 2, total: 6, seed: 7 }], aereo: ['Aereo1348', null, 'opp'], ufficio: ['UfficioStage862', null, 'club', { coachName: 'Rinaldi', tema: 'fiducia' }],/* [giro 2512] */
-  scuola: ['ImpegnoStage863', null, 'club', { tipo: 'scuola', nome: 'Marco Ferrante', stagione: 1 }] };/* [giro 2599] */
+  scuola: ['ImpegnoStage863', null, 'club', { tipo: 'scuola', nome: 'Marco Ferrante', stagione: 1 }],/* [giro 2599] */
+  /* [giro 2602 · PO-2829] le scene della vita (npm run citta-vita-2602): il club sta dentro player; la camera e' quella d'apertura sul telefono */
+  comune: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-2.4, 3.4, -8], 68], 'player', { nome: 'Giulia' }], chiesa: ['NozzeStage2571', [[1.7, 2.6, 9.4], [-1, 3.4, -8], 68], 'player', { nome: 'Chiara' }],
+  casa: ['AcquistoStage2573', [[2.5, 3.2, 8.4], [-1.2, 3.3, -6], 68], 'player', { k: 'casa' }], villa: ['AcquistoStage2573', [[0.9, 3.3, 8.4], [1.2, 2.6, -9], 68], 'player', { k: 'casa2' }],
+  presidente: ['DiscorsoStage2588', null, 'club', { dati: { tipo: 'natale', testata: 'Sala', chi: 'Presidente', frase1: 'Buone feste.', frase2: 'A gennaio.', brindisi: 'Auguri' }, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: ['Marin', 'Costa', 'Sala'].map((n, i) => ({ name: 'A. ' + n, num: i + 1 })), trofei: [] }] };
+const VITA = ['comune', 'chiesa', 'casa', 'villa'];
 async function braccio(scena, rosso) {
   const page = await pagina(rosso), [comp, camera, chi, extra] = SCENE[scena];
   await page.evaluate(({ comp, chi, id, extra }) => {
@@ -25,10 +30,10 @@ async function braccio(scena, rosso) {
     const N = function (o) { const rr = new Orig(o), Or = rr.render.bind(rr); rr.render = function (s, c) { if (W.stop) return; const x = Or(s, c); if (s && s.isScene && c && c.isPerspectiveCamera && s.children.length > 8) { W.n++; W.sc = s; W.cam = c; W.rr = rr; W.or = Or; } return x; }; return rr; };
     N.prototype = Orig.prototype; THREE.WebGLRenderer = N; document.getElementById('root').style.display = 'none';
     const club = eval('CLUBS').find(c => c.id === id), altro = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
-    const props = chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false, ...(extra || {}) };
+    const props = chi === 'player' ? { k: extra.k, player: { name: 'Marco Ferrante', season: 6, week: 4, avatarId: 3, club, teammates: [{ name: 'Luca Bassani' }, { name: 'Tiago Moreira' }, { name: 'Jonas Keller' }], life: { stage: 'sposato', name: extra.nome || 'Giulia', since: { s: 4, w: 1 } } } } : chi === 'opp' ? { club: altro, opp: club, stadio: 'Stadio' } : { club, avatarId: 3, heroNum: 9, euroWin: false, ...(extra || {}) };
     const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), props));
   }, { comp, chi, id: ID, extra });
-  await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)), scena, { timeout: 90000 }); await sleep(scena === 'pullman' || scena === 'aereo' ? 2500 : scena === 'parata' || scena === 'autografi' ? 9000 : 6000);
+  await page.waitForFunction(q => window.__W2508.n > 6 && (q !== 'parata' || (window.__CPM_PARATA && window.__CPM_PAR1755)) && (q !== 'presidente' || (window.__CPM_G2588 && window.__CPM_G2588.pronta))/* le persone arrivano dopo: senza, un braccio si misurava vuoto */, scena, { timeout: 90000 }); await sleep(scena === 'presidente' ? 700 : scena === 'pullman' || scena === 'aereo' ? 2500 : scena === 'parata' || scena === 'autografi' ? 9000 : 6000);
   const R = await page.evaluate(async camera => {
     const W = window.__W2508, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; let c = W.cam; W.rr.setRenderTarget(null); { const via = s.children.filter(q => q.isGroup).sort((x, y) => y.children.length - x.children.length)[0]; if (camera && via && via.children.length > 60) via.position.z = 0; }/* la via che scorre ferma allo stesso punto nei due bracci */
     if (camera) { c = W.cam.clone(); c.fov = camera[2]; c.position.set(...camera[0]); c.lookAt(...camera[1]); c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
@@ -37,7 +42,9 @@ async function braccio(scena, rosso) {
     let quadro = null; if (m) { const v = new THREE.Vector3(), P = m.geometry.attributes.position; quadro = 0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).project(c); if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) quadro++; } }
     /* triangoli e chiamate SENZA i corpi: il loro dettaglio (vicino/lontano) dipende dal momento e sposta da solo il conto del 3% fra due giri dello stesso braccio */
     const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); pelle.forEach(o => { o.visible = true; });
-    return { t: window.__CPM_CITTA2508 || null, quadro, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
+    /* quanto schermo occupa davvero la citta', tolto cio' che le sta davanti: una griglia di raggi */
+    let vista = null; if (m && m.name === 'citta2508' && camera) { const rc = new THREE.Raycaster(), L = []; s.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.visible) L.push(o); }); let n = 0, k = 0; for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) { rc.setFromCamera({ x: (i + .5) / 10 - 1, y: (j + .5) / 20 - 1 }, c); const q = rc.intersectObjects(L, false)[0]; n++; if (q && q.object === m) k++; } vista = +(k / n).toFixed(3); }
+    return { t: window.__CPM_CITTA2508 || null, quadro, vista, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
   }, camera);
   R.pe = page.pe; await page.context().close(); console.log(scena, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
@@ -60,12 +67,17 @@ try {
     for (const r of F) if (r.sp === 1 && !r.ok) no(`F ${r.id}: mare o monumenti non stanno piu' dove dicono le fonti`); else if (r.sp === -1 && r.ok && !(FATTI[r.id][0] === 0 && FATTI[r.id].length < 3)) no(`F ${r.id}: allo specchio passa lo stesso, il controllo e' cieco`);
     console.log(`F: ${F.filter(r => r.sp === 1 && r.ok).length}/${Object.keys(FATTI).length} citta' come le fonti · allo specchio ${F.filter(r => r.sp === -1 && r.ok).length}`); }
   const NOME = await (async () => ID)();
+  /* (P) [giro 2601 · PO-2828] la ripresa del pullman per intero: il centro della citta' resta nel quadro oltre meta' dell'arrivo (rosso __CPM_NO_G2601) */
+  if ((process.env.CPM_SOLO || 'pullman').includes('pullman')) { const fino = {}; for (const m of [2, 3]) { const p = await pagina(m); await p.evaluate(id => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
+      ReactDOM.createRoot(el).render(React.createElement(eval('Pullman1020'), { club: { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, opp: eval('CLUBS').find(c => c.id === id), stadio: 'Stadio' })); }, ID);
+      const q = await p.waitForFunction(() => { const G = window.__CPM_G1020; return G && (G.nero || G.fineS) ? { fino: G.finoCitta2601 || 0, ins: (G.insFermo || []).length } : null; }, null, { timeout: 90000, polling: 50 }).then(h => h.jsonValue()); fino[m] = q; if (p.pe.length) no('P errore di pagina ' + p.pe[0]); await p.context().close(); }
+    if (!(fino[2].fino >= 4)) no(`P la citta' esce dal quadro a ${fino[2].fino} s`); if (!(fino[2].ins >= 3)) no(`P insegna vista in ${fino[2].ins} campioni`); if (!(fino[3].fino < 3.7)) no(`P il rosso la tiene fino a ${fino[3].fino} s`); console.log(`P: citta' nel quadro fino a ${fino[2].fino} s (rosso ${fino[3].fino}) · insegna in ${fino[2].ins} campioni`); }
   for (const s of (process.env.CPM_SOLO || 'parata,pullman,autografi,presentazione,aereo,ufficio,scuola').split(',')) {
     const r1 = await braccio(s, true), v1 = await braccio(s, false), v2 = await braccio(s, false), r2 = await braccio(s, true), v = { ...v1, ms: Math.min(v1.ms, v2.ms), mpx: Math.min(v1.mpx, v2.mpx), mf: Math.min(v1.mf, v2.mf), tri: Math.min(v1.tri, v2.tri) }, r = { ...r1, ms: Math.min(r1.ms, r2.ms), mpx: Math.min(r1.mpx, r2.mpx), mf: Math.min(r1.mf, r2.mf), tri: Math.max(r1.tri, r2.tri) };
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
-    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (s !== 'ufficio' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
+    if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (VITA.includes(s) && !(v1.vista >= .03)) no(`B ${s}: la citta' occupa solo ${v1.vista} dello schermo`); if (s !== 'ufficio' && s !== 'presidente' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
     if (r.t) no(`B ${s}: il rosso non spegne`);
-    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > r.mpx * .04) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
+    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
     console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · ${v.ms}/${r.ms} ms (verde/rosso)`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
