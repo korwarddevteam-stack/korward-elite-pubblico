@@ -45,10 +45,10 @@ async function braccio(scena, rosso) {
     const m = (s.getObjectByName('citta2508') || s.getObjectByName('paese2054')), tele = new Set(); let mpx = 0, mf = 0; s.traverse(o => { for (const q of [].concat(o.material || [])) for (const k of ['map', 'emissiveMap']) { const t = q[k]; if (t && t.image && !tele.has(t.image)) { tele.add(t.image); const q1 = (t.image.width * t.image.height || 0) / 1e6; mpx += q1; if (!o.isSkinnedMesh) mf += q1; } } });
     let quadro = null; if (m) { const v = new THREE.Vector3(), P = m.geometry.attributes.position; quadro = 0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).project(c); if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) quadro++; } }
     /* triangoli e chiamate SENZA i corpi: il loro dettaglio (vicino/lontano) dipende dal momento e sposta da solo il conto del 3% fra due giri dello stesso braccio */
-    const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); pelle.forEach(o => { o.visible = true; });
+    const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); const I = W.rr.info.render, con = [I.triangles, I.calls]; let solo = null; if (m) { m.visible = false; W.or(s, c); solo = [con[0] - I.triangles, con[1] - I.calls]; m.visible = true; }/* il peso della sola citta', accesa e spenta nello stesso istante */ pelle.forEach(o => { o.visible = true; });
     /* quanto schermo occupa davvero la citta', tolto cio' che le sta davanti: una griglia di raggi */
     let vista = null; if (m && m.name === 'citta2508' && camera) { const rc = new THREE.Raycaster(), L = []; s.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.visible) L.push(o); }); let n = 0, k = 0; for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) { rc.setFromCamera({ x: (i + .5) / 10 - 1, y: (j + .5) / 20 - 1 }, c); const q = rc.intersectObjects(L, false)[0]; n++; if (q && q.object === m) k++; } vista = +(k / n).toFixed(3); }
-    return { t: window.__CPM_CITTA2508 || null, quadro, vista, calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
+    return { t: window.__CPM_CITTA2508 || null, quadro, vista, solo, calls: con[1], tri: con[0], tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
   }, camera);
   R.pe = page.pe; await page.context().close(); console.log(scena, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
@@ -81,8 +81,10 @@ try {
     for (const x of [r1, v1]) if (x.pe.length) no(`${s}: errore di pagina ${x.pe[0]}`);
     if (!v.t) no(`B ${s}: il panorama di ${NOME} non c'e'`); else { if (v.t.scena !== s) no(`B ${s}: testimone di ${v.t.scena}`); if (VITA.includes(s) && !(v1.vista >= .03)) no(`B ${s}: la citta' occupa solo ${v1.vista} dello schermo`); if (s !== 'ufficio' && s !== 'presidente' && !(v.quadro > 1)) no(`B ${s}: panorama fuori dal quadro`); if (ID === 'sal' && (v.t.citta !== 'Salerno' || !v.t.segni.includes('arechi'))) no(`B ${s}: non e' Salerno (${JSON.stringify(v.t)})`); }
     if (r.t) no(`B ${s}: il rosso non spegne`);
-    if (v.tri - r.tri > r.tot * .02) no(`C ${s}: triangoli ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (v.calls > r.calls + 4) no(`C ${s}: chiamate ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0) + (PRIMA[s] || 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
-    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · ${v.ms}/${r.ms} ms (verde/rosso)`);
+    /* in parata folla e accessori cambiano dettaglio da soli (fino a 6.500 triangoli fra due corse uguali, margine 6.000): li' si giudica la sola citta' */
+    const dT = s === 'parata' && v.solo ? v.solo[0] : v.tri - r.tri, dC = s === 'parata' && v.solo ? v.solo[1] : v.calls - r.calls;
+    if (dT > r.tot * .02) no(`C ${s}: triangoli +${dT}, ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (dC > 4) no(`C ${s}: chiamate +${dC}, ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0) + (PRIMA[s] || 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
+    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · sola citta' ${v.solo} · ${v.ms}/${r.ms} ms (verde/rosso)`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
 await b.close(); srv.close(); console.log(ok ? 'citta-2508: VERDE' : 'citta-2508: ROSSO'); process.exit(ok ? 0 : 1);
