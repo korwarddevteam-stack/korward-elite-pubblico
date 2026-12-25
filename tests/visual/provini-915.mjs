@@ -27,7 +27,7 @@ const CASI = [
   { id: 'alti-pochi-gol', res: [{ goals: 0, assists: 1, rating: 7.8 }, { goals: 1, assists: 0, rating: 7.7 }, { goals: 0, assists: 1, rating: 7.9 }], attese: 2 },
   { id: 'sopra', res: [{ goals: 3, assists: 1, rating: 8.6 }, { goals: 3, assists: 0, rating: 8.4 }, { goals: 2, assists: 2, rating: 8.5 }], attese: 3 },
 ];
-const PRED = 'Prestazione da predestinato!';
+const PRED = ['Prestazione da predestinato!', 'I club più forti ti vogliono']; /* [giro 2752] titolo nuovo nel verde, vecchio nel rosso 915 */
 const srv = await startServer(); const port = srv.address().port;
 const browser = await launchBrowser();
 try {
@@ -46,7 +46,7 @@ try {
       const post = await page.evaluate(() => { const r = document.querySelector('[data-cpm="provino-post"]');
         const m = document.querySelector('[data-cpm="provino-misura915"]');
         return { testo: r.innerText, misura: m ? m.innerText.replace(/\s+/g, ' ') : null }; });
-      const pred = post.testo.includes(PRED);
+      const pred = PRED.some(t => post.testo.includes(t));
       await page.screenshot({ path: path.join(FOTO, `${braccio === 'verde' ? 'dopo' : 'prima'}-titolo-${c.id}-412.png`) });
       await page.click('[data-cpm="provini-offerte"]');
       await page.waitForFunction(() => !!document.querySelector('.cpm-offers'), null, { timeout: 60000 }); await sleep(600);
@@ -76,7 +76,7 @@ try {
         car = await page.evaluate(() => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/^cpm-v3/.test(k)) continue;
           try { const v = JSON.parse(localStorage.getItem(k)); const p = v && (v.player || (v.data && v.data.player)); if (p && p.club) return { coach: p.coach || null, gb: p.growthBoost || null }; } catch (_e) {} } return null; }); }
       const firmaOk = !!(a0 && car && car.coach && a0.mister && car.coach.name === a0.mister.name && car.gb && car.gb.pct === a0.crescita);
-      console.log(`    ${braccio} ${c.id}: titolo «${post.testo.split('\n').find(l => /predestinato|Bella prova|sufficiente|salita/.test(l))}» · offerte ${off.length} · misura «${post.misura}»`);
+      console.log(`    ${braccio} ${c.id}: titolo «${post.testo.split('\n').find(l => /predestinato|Bella prova|sufficiente|salita|I club|Gli scout/.test(l))}» · offerte ${off.length} · misura «${post.misura}»`);
       console.log(`       scelta ${primo}: mister salvato ${car && car.coach && car.coach.name} (promesso ${a0 && a0.mister && a0.mister.name}) · crescita ${car && car.gb && car.gb.pct} (promessa ${a0 && a0.crescita}) · errori ${errors.length}${errors.length ? ' ' + errors[0] : ''}`);
       const titoloOk = pred === (off.length === 3) && !!post.misura;
       esiti.push({ id: c.id, titoloOk, promOk, firmaOk, err: errors.length });
