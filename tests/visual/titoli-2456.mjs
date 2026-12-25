@@ -3,7 +3,7 @@
    A. fatti veri su stati costruiti: andata coi gol dell'eroe, ex squadra, sosta, infortunio, partita gia' giocata (mai detta «sosta»), ultima giornata
    B. la frase non contraddice il calendario: risultato, avversaria, giornate che restano
    C. una stagione vera cogli handler del gioco: titoli diversi e memoria scritta nel salvataggio
-   D. in Home il titolo si legge sul tasto «Vivi la settimana» e sulla riga chiusa «La tua settimana» a 360 (testo 130 %), 384 e 412, senza uscire dallo schermo
+   D. in Home il titolo si legge sul tasto «Vivi la settimana» (dal giro 2548 non ripetuto sulla riga chiusa) a 360 (testo 130 %), 384 e 412, senza uscire dallo schermo
    E. nessun errore di pagina
    Uso: CPM_CHROME=... node titoli-2456.mjs [--rosso] (rosso = __CPM_NO_G2456) */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -60,7 +60,7 @@ await page.close();
 for (const [w, z] of [[360, 1.3], [384, 0], [412, 0]]) { page = await apri(w, z);
   const at = await page.evaluate(() => { try { const x = settimana2456(window.__CPM_CAREER.snapshot()); return x && x.t; } catch (e) { return null; } });
   const r = await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (!t) return null; t.scrollIntoView({ block: 'center' }); const n = t.querySelector('.cpm-momn400'), q = (n || t).getBoundingClientRect(); return { n: n ? n.innerText : '', dx: q.right, w: innerWidth, sw: document.documentElement.scrollWidth, tasto: [...document.querySelectorAll('button')].filter(e => /vivi la settimana/i.test(e.innerText)).map(e => e.innerText).join('|') }; });
-  ok('D', r && at && r.n === at && r.tasto.toLowerCase().includes(at.toLowerCase()) && r.dx <= r.w && r.sw <= r.w + 1, `${w}${z ? ' testo 130 %' : ''}: riga chiusa «${r && r.n}» · tasto «${r && r.tasto.replace(/\s+/g, ' ')}»`);
+  ok('D', r && at && !r.n && /* [giro 2548 · PO-2775] prima di vivere la settimana il titolo si legge UNA volta, sul tasto: la riga chiusa non lo ripete */ r.tasto.toLowerCase().includes(at.toLowerCase()) && r.dx <= r.w && r.sw <= r.w + 1, `${w}${z ? ' testo 130 %' : ''}: riga chiusa «${r && r.n}» · tasto «${r && r.tasto.replace(/\s+/g, ' ')}»`);
   await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (t) { t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }); await sleep(400); await page.screenshot({ path: `${OUT}home-${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); await page.close(); }
 /* foto a meta' stagione, dal salvataggio della stagione giocata sopra */
 if (meta) { page = await apri(384, 0, { ...meta, weekLived: false }); const foto = async (re, n, apre) => { await page.evaluate(([q, a]) => { const t = [...document.querySelectorAll('button')].find(e => new RegExp(q, 'i').test(e.innerText)); if (t) { if (a) t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }, [re, apre]); await sleep(600); await page.screenshot({ path: `${OUT}${n}-${ROSSO ? 'rosso' : 'verde'}.png` }); };

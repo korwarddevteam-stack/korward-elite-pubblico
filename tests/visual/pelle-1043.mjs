@@ -7,7 +7,10 @@
    (D532 uguale al rosso); (F) nessun errore di pagina.
    [giro 1054 · PO-1257] STABILE SOTTO CARICO: la sonda aspetta la cottura di ogni testa con un nome (il velo ha un tetto di 10 s) e tiene fermo il tempo di scena degli autografi
    a mezza fila (S.pin): prima la misura cadeva in «fila» o in «foto» secondo il carico (verde da solo 7/7, con sei pagine in parallelo rosso 6/6; ora verde 6/6 e rosso separa 6/6). Teste non cotte entro 150 s = rosso.
-   ROSSO window.__CPM_NO_G1043 (fattore 1): deve cadere B o C. */
+   ROSSO window.__CPM_NO_G1043 (fattore 1): deve cadere B o C.
+   [giro 2663 · PO-2890] Questa sonda inquadra la BOCCA, che col capo chino e' in ombra: tarando li' il viso usciva pallido sullo schermo del giocatore. I giri 2621 (tifosi degli
+   autografi) e 2663 (spot, scuola) tarano sul fotogramma vero e hanno i loro guardiani (autografi-gemelli-2621, viso-impegni-2663): qui restano spenti nei due bracci, e si giudica
+   il solo fattore del giro 1043. Soglie non toccate. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { SCENE, misuraScena } from './misura-1043.mjs';
 const K = ['impegno-spot', 'impegno-scuola', 'autografi-883'];
@@ -15,7 +18,7 @@ const md = a => { const b = a.filter(x => x != null).sort((x, y) => x - y); retu
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const out = {};
-  for (const k of K) out[k] = await misuraScena(b, port, SCENE.find(s => s.k === k), { rosso });
+  for (const k of K) out[k] = await misuraScena(b, port, SCENE.find(s => s.k === k), { rosso, flag: { __CPM_NO_G2663: 1, __CPM_NO_G2621: 1 } });
   return out;
 }
 function giudica(M) {
