@@ -2609,6 +2609,7 @@ const getThisWeekMatchday=()=>{
      chiude con la ×; vive quanto la sua settimana. Le settimane CON scelte restano finestre. Quali eventi fermano «Vai al prossimo
      momento» non cambia: durante la corsa la settimana senza scelte si chiudeva gia' da sola, e qui non passa nel riquadro.
      Rosso __CPM_NO_G1265 = la finestra di prima. */
+  useEffect(()=>{const t=weekLiveModal&&weekLiveModal.coachMsg;if(t)setPlayer(p=>{const v=misterVista2263(p,t);return v?{...p,misterVisti2263:v}:p;});},[weekLiveModal]);/* [giro 2263] in un posto solo, anche durante la corsa */// eslint-disable-line
   const[sett1265,setSett1265]=useState(null);const[ap1265,setAp1265]=useState(false);
   useEffect(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1265)return;if(!weekLiveModal||(weekLiveModal.choices||[]).length)return;
     if(!(salta163&&salta163.fase==="corsa")){setSett1265({...weekLiveModal,w:player.week||1,s:player.season||1});setAp1265(false);}
@@ -3052,7 +3053,7 @@ const getThisWeekMatchday=()=>{
       addioPool:()=>{try{return WEEKLY_IMPULSES.filter(im=>im.addio&&(!im.cond||im.cond(player))&&!((player.impulseSeen||{})[im.id])).length;}catch(e){return "error:"+(e&&e.message);}},/* [7.433.0] la sonda della stagione d'addio */
       milePool:()=>{try{return WEEKLY_IMPULSES.filter(im=>im.mile&&(!im.cond||im.cond(player))&&!((player.impulseSeen||{})[im.id])).length;}catch(e){return "error:"+(e&&e.message);}},/* [7.435.0] la sonda delle pietre miliari (esordio/primo pro) */
       coachWeekSeq:(n)=>{try{/* [7.472.0] la voce del mister nel riquadro settimanale, N settimane consecutive sugli stessi passaggi del gioco (pickCoachWeekMsg): e' cio' che il giocatore legge una volta a settimana, cioe' la battuta piu' esposta alla ripetizione di tutto il gioco */
-        const out=[];for(let i=0;i<(n||20);i++){const w=((player.week||1)+i-1)%38+1,sn=(player.season||1)+Math.floor(((player.week||1)+i-1)/38);out.push({s:sn,w,m:pickCoachWeekMsg({...player,season:sn,week:w})});}return out;}catch(e){return "error:"+(e&&e.message);}},
+        const out=[];let vm=player.misterVisti2263;for(let i=0;i<(n||20);i++){const w=((player.week||1)+i-1)%38+1,sn=(player.season||1)+Math.floor(((player.week||1)+i-1)/38);const q={...player,season:sn,week:w,misterVisti2263:vm},m=pickCoachWeekMsg(q);vm=misterVista2263(q,m)||vm;/* [giro 2263] la memoria si intreccia come nel gioco */out.push({s:sn,w,m});}return out;}catch(e){return "error:"+(e&&e.message);}},
       coachReviewSeq:(n)=>{try{/* [7.472.0] simula N verifiche trimestrali di fila SUGLI STESSI passaggi del gioco (pickCoachReview), intrecciando la memoria come fa l'handler: restituisce la sequenza di battute e risposte, cioe' cio' che il giocatore legge davvero nel tempo */
         let q={...player},out=[];const W=[8,16,24,32];
         for(let i=0;i<(n||16);i++){const w=W[i%4];q={...q,week:w,season:(player.season||1)+Math.floor(i/4)};
@@ -6508,7 +6509,7 @@ const getThisWeekMatchday=()=>{
       /* [giro 1983 · PO-2210, coordinatore 24/12 «ripetizioni»] un compagno «Rivale Interno» ha un solo momento nello spogliatoio: la stessa
          frase tornava a ogni uscita (3 carriere x 3 stagioni). Ora i momenti con varianti (`alt`) le alternano, una diversa dalla volta
          prima (smVar1983, additivo). Scelte, effetti e probabilita' invariati. Rosso __CPM_NO_G1983. */
-      const _var1983=[moment.txt,...(Array.isArray(moment.alt)?moment.alt:[])];const _last1983=(player.smVar1983||{})[moment.id];
+      const _var1983=[moment.txt,...(Array.isArray(moment.alt)?((typeof window!=="undefined"&&window.__CPM_NO_G2264)?moment.alt.slice(0,["sm_mentor_advice","sm_friend_joke","sm_rival_tension"].includes(moment.id)?2:0):moment.alt):[])];/* [giro 2264 · PO-2491] varianti per tutti i momenti (la stessa frase tornava 3 volte in 3 stagioni). Rosso __CPM_NO_G2264 */const _last1983=(player.smVar1983||{})[moment.id];
       const _i1983=(typeof window!=="undefined"&&window.__CPM_NO_G1983)?0:(_last1983==null?0:((_last1983|0)+1)%_var1983.length);
       const txt=_var1983[_i1983].replace(/\{nome\}/g,mate.name);
       setPlayer(p=>({...p,weekLived:true,smLast:moment.id,smSeen:{...(p.smSeen||{}),[moment.id]:(((p.season||1)-1)*38+(p.week||1))},smVar1983:{...(p.smVar1983||{}),[moment.id]:_i1983}}));/* [7.468.0] la memoria si scrive DOVE la scelta e' stata fatta, in settimane vere (stesso asse del 7.463) */

@@ -27,7 +27,7 @@ for (const [w, h, pc] of T) {
   /* A */
   await page.evaluate(() => window.__CPM_CAREER.patch({ week: 1 })); await sleep(250);/* 38 settimane della stessa stagione */
   const seq = (await page.evaluate(() => window.__CPM_CAREER.coachWeekSeq(38))).map(x => x.m); const mute = seq.filter(x => !x).length, dop = seq.filter((x, i) => i && x && x === seq[i - 1]).length, div = new Set(seq.filter(Boolean)).size;
-  await page.evaluate(() => window.__CPM_CAREER.patch({ proStatus: 'pro' })); await sleep(300); const pro = (await page.evaluate(() => window.__CPM_CAREER.coachWeekSeq(38))).map(x => x.m); await page.evaluate(() => window.__CPM_CAREER.patch({ proStatus: 'u18' })); await sleep(300);
+  const pro = await page.evaluate(() => [MISTER_PRO_472, MISTER_BASE_2263].flatMap(o => Object.values(o).flat()));/* [giro 2263] i fatti della gara sono comuni a tutti: qui non devono uscire le righe generiche da professionista */
   const A = !mute && !dop && div >= 14 && !pro.some(x => seq.includes(x));
   await page.evaluate(() => window.__CPM_CAREER.patch({ week: 8 })); await sleep(250);
   /* C, D */
