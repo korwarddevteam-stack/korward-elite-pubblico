@@ -6,12 +6,12 @@ Ora (solo il controllo, il gioco non cambia): il rosso rimette i pallini (`__CPM
 Misurato: verde 0 / 0 / dettaglio 3,01 · verde coi pallini 0 / 0 / 3,02 · rosso 38.231 / 59.714 / 0,85. PASS i tre bracci. Soglie non toccate.
 
 ## 2. I corpi (sonda `tests/visual/corpi-2259.mjs`, telefono 412x915, processore rallentato 4 volte)
-**Da dove veniva il rosso di budget-1631.** Dai corpi, non dallo stadio: i modelli del 24/12 (repo degli asset, giri 1749, 2113 e 2182) pesano di piu'. Il mio banco aveva ancora i modelli del 22/12.
+**Da dove veniva il rosso di budget-1631.** Dai corpi, non dallo stadio: i modelli del 24/12 (repo degli asset, giri 1749, 2113 e 2182) pesano di piu'. Il mio banco aveva ancora i modelli del 21/12.
 Un corpo disegnato, testa e capelli compresi: vicino 10.586 -> 11.167, medio 10.401 -> 11.642, lontano 4.709 -> 5.734 (+600, +1.240, +1.025).
 
 | gi50, lettura, giorno | triangoli | di cui corpi (4) |
 |---|---|---|
-| corpi del 22/12, col giro 2258 | 44.364 | 30.405 |
+| corpi del 21/12, col giro 2258 | 44.364 | 30.405 |
 | corpi del 24/12, senza il giro 2258 | 56.259 | 34.752 |
 | corpi del 24/12, col giro 2258 | 48.711 | 34.752 |
 
