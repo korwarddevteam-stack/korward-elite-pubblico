@@ -28,11 +28,17 @@ Ora lo spazio del corpo parte dal piede (`_su2129`), la mira resta entro 17 grad
 Al tocco il punto segue il passo del difensore che corre (gi9: da 0,58-0,71 a 0,46-0,57 u).
 **Controllo riparato**: `murato-corpo-1855`, `muro-tocca-1863`, `cross-tocca-2128` e il gioco (`_sulCorpo1863`) leggevano anche gli scheletri nascosti degli altri livelli di dettaglio, fermi in un punto vecchio del campo. Era questa la «instabilita'» di gi9: ora 0,47-0,56 u in ogni prova. Le soglie non sono cambiate. Chi misura le ossa usa `visualRoot`, non `root`.
 
+## Chi fa il muro
+Letto il corpo vero, il difensore scelto poteva stare a 9-18 u e scivolava 6-11 u (muro-1596 rosso). Ora la scelta (`_muro1863`) conta la strada dell'uomo e, sul cross, il tempo vero del volo; chi sta gia' sul punto e' sfavorito, perche' il piede nella scivolata va 1-3 u avanti. Sul cross lo spostamento finale vale al massimo 1,2 u e quasi mai indietro.
+Misurato: gi50 4,1-4,8 u (limite 5,5), gi0 1-2 u. **Aperto**: in 2 prove su circa 20 di gi0 il solo avversario vicino partiva lontano e scivolava 6,5-8,3 u.
+
 ## Controlli
 - Guardiano nuovo `tiro-vero-2129`: verde piede 0,09-0,18 u, altezza massima 1,22 u, salita del pallonetto 6,2 u/s, uno-due che arriva alla porta; rosso (`__CPM_NO_G2129`, `2130`, `2131`, `2132`) 0,23-0,84 u, 2,04-2,17 u, 49-59 u/s, uno-due senza tiro.
-- Gate completo `validate-situations`: PASS, impronta 00001505, 0 bocciature.
-- Verdi sulla versione consegnata: murato-corpo-1855, tiro-vero-2129, cross-tocca-2128, presa-2112, test:logic, mappa-unica, muro-tocca-1863.
-- NON finiti sulla versione consegnata (macchina carica): portiere-295, portiere-410, presa-testa-1409, cross-murato-1287, ricaduta-1858, muro-1596, tiri-367. Li gioca il trenino.
+- Gate completo `validate-situations`: PASS (00001505) prima dell'ultima correzione al muro. Rifatto dopo, con altri guardiani in parallelo: un solo rosso, initial-state su gi24 (pallone a 23 u dall'eroe all'apertura, prima di ogni tiro). La scena rifatta 3 volte a macchina libera, in sequenza con le vicine, e' verde.
+- Verdi sulla versione consegnata: muro-1596, muro-tocca-1863, cross-tocca-2128, tiro-vero-2129 (verde e rosso). Verdi sulla versione appena prima dell'ultima correzione al muro: presa-2112, test:logic, mappa-unica, tiri-367, cross-murato-1287 (braccio verde).
+- murato-corpo-1855 e' al limite su gi9: un rosso (0,61 u contro 0,60), poi tre prove verdi (0,41 · 0,51 · 0,54).
+- NON finiti (macchina carica): portiere-295, portiere-410, ricaduta-1858.
+- presa-testa-1409: braccio verde ok; il braccio rosso non cade piu' (pallone a 1,78 u, ne servono 3), identico prima di questi giri.
 - Primo giro (prima delle correzioni al tiro murato e dei giri 2187-2188): verdi tiri-367, volo-fuori-1624, muro-tocca-1863, testa-tempismo, portiere-1232, portiere-295, contatto-103, legno-rete-1761, rigore-reazione-1628, gesto-vocabolario, esiti-241, parata-vicino-1448.
 - fasce-364 nel primo giro: 1 cross bocciato su 14 (salto del pallone di 28,5 u). Il salto e' a 0,1 s dall'apertura, prima della scelta, sotto il velo dell'introduzione (giro 1565), e c'e' identico senza questi giri (34,8 u): il controllo non conosce quella regola.
 - shot-apex: rosso anche senza questi giri (non trova piu' il blocco d'arco nel sorgente).
