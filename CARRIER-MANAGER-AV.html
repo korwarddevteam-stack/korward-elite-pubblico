@@ -3670,6 +3670,7 @@ function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(
    Dentro LiveMatch non si scrive il giocatore: nota2593(id,variante), e la carriera la raccoglie all'uscita. Le scene dopo una scelta passano da
    apriScena2569 (src/18), che chiede gia' qui. Nessun sorteggio, nessun effetto di gioco. Rosso window.__CPM_NO_G2593. Guardiano npm run regia-2593. */
 function _g2593(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2593);}catch(_e){return true;}}
+function _g2596(){try{return _g2593()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2596);}catch(_e){return true;}}
 const NOTE2593=[];/* le scene viste dentro la partita, in attesa di essere salvate */
 function nota2593(id,vr){try{if(_g2593())NOTE2593.push([id,vr|0]);}catch(_e){}}
 function _scrivi2593(m,a,id,vr,obbligata,parole){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};
@@ -89015,6 +89016,13 @@ const getThisWeekMatchday=()=>{
      gerarchie/amichevoli) è derivato dai motori puri ritiroPlan/ritiroHierarchyVerdict/ritiroFriendlies;
      l'unica scelta dell'eroe è COMPORTAMENTALE (impegno/gruppo/concentrazione), mai organizzativa. */
   const[ritiroEvent,setRitiroEvent]=useState(null);/* {beat} */
+  /* [giro 2596 · PO-2823] anche le scene obbligate nate prima della regia si scrivono nel registro: non aspettano mai, ma una scena di colore non arriva
+     piu' nelle due settimane dopo. Il gala' sta alla 39 e dalla 37 le scene di colore tacciono gia'. Rosso window.__CPM_NO_G2596. */
+  const obbl2596=!_g2596()?"":firma1019?"firma1019."+(firma1019.tipo||""):presEvent?"presentazione":ritiroEvent?"ritiro":"";
+  useEffect(()=>{if(obbl2596)setPlayer(p=>({...p,regia2593:segna2593(p,obbl2596,0,true)}));},[obbl2596]);// eslint-disable-line
+  /* [giro 2596] MISURATO (5 stagioni, sett. 6.4): nei 400 ms fra la richiesta degli autografi e la scena partiva l'infermeria, e le due scene 3D si
+     aprivano una sull'altra. Vince l'infermeria; gli autografi restano da vedere e tornano la prima settimana libera. */
+  useEffect(()=>{if(!_g2596()||!autScena883||!infScena1018)return;const g=autScena883.gradino;setAut883(null);setPlayer(p=>({...p,autografi883:Math.max(0,(g||1)-1)}));},[autScena883,infScena1018]);// eslint-disable-line
   useEffect(()=>{if(!riprendi2389Ref.current||ritiroEvent||presEvent||jerseyPickModal)return;riprendi2389Ref.current=false;
     if(typeof window!=='undefined'&&window.__CPM_NO_G2389)return;if((player.week||1)===1&&screen==="dashboard")openingGate();},[ritiroEvent,presEvent,jerseyPickModal]);
   /* [giro 2228 · PO-2455, Antonio 24/12 «migliora tutti i dettagli 3D»] I COMPAGNI DEL RITIRO CON LO STESSO VISO. Misurato (384x758, banco): il
@@ -96507,7 +96515,7 @@ const getThisWeekMatchday=()=>{
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
               return <TestaFinestra1266 vis={vis} occhiello={`${L.weekHeader} ${player.week}`}/* il club e' gia' in testa alla Home: a 360 px col testo grande l'occhiello andava su due righe */
                 titolo={m.isSpogliatoio?(m.teammate?.name||"Un compagno"):m.isImpulse?"Impulso della settimana":m.isRehab?"Riabilitazione":((settimana2456(player)||{}).t||"Questa settimana")}
-                sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",prima:"Una prima volta",ricordo:"Un ricordo che torna",seguito:"Il seguito"})[m.cat]||m.cat):null}
+                sotto={m.isSpogliatoio?"Lo spogliatoio · "+(archDi1514(m.teammate?.archetype,player,m.teammate?.name)?.name||"compagno"):m.isImpulse?(({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[m.cat]||(/^(raro|prima|ricordo)$/.test(m.cat||"")?null/* [giro 2596] l'icona e il testo lo dicono gia' */:m.cat)):null}
                 sottoColore={m.isSpogliatoio?TH.muted:({opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,seguito:TH.txAmber}[m.cat]||TH.brandText)}/>;})():(<>
             <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textTransform:"uppercase",letterSpacing:.8}}>{L.weekHeader} {player.week} · {player.club?.name||player.club?.n}</div>
             <div style={{display:"flex",alignItems:"center",gap:SP.md}}>
@@ -96517,7 +96525,7 @@ const getThisWeekMatchday=()=>{
               <div style={{minWidth:0}}>
                 <div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text,lineHeight:1.2}}>{weekLiveModal.isSpogliatoio?(weekLiveModal.teammate?.name||"Un compagno"):weekLiveModal.isImpulse?"Impulso della settimana":weekLiveModal.isRehab?"Riabilitazione":"Questa settimana"}</div>
                 {weekLiveModal.isSpogliatoio&&<div style={{fontSize:FS.small,color:TH.muted}}>Lo spogliatoio · {archDi1514(weekLiveModal.teammate?.archetype,player,weekLiveModal.teammate?.name)?.name||"compagno"}</div>}
-                {weekLiveModal.isImpulse&&<div style={{fontSize:FS.small,fontWeight:FW.bold,color:{opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,raro:TH.brandText,prima:TH.txGreen,ricordo:TH.txAmber,seguito:TH.txAmber}[weekLiveModal.cat]||TH.brandText}}>{({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",prima:"Una prima volta",ricordo:"Un ricordo che torna",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>}
+                {weekLiveModal.isImpulse&&<div style={{fontSize:FS.small,fontWeight:FW.bold,color:{opportunità:TH.txGreen,scelta:TH.brandText,tensione:TH.txRed,conseguenza:TH.muted,addio:TH.txAmber,esordio:TH.txGreen,primopro:TH.brandText,raro:TH.brandText,prima:TH.txGreen,ricordo:TH.txAmber,seguito:TH.txAmber}[weekLiveModal.cat]||TH.brandText}}>{({opportunità:"Opportunità",scelta:"Scelta",tensione:"Tensione",conseguenza:"Conseguenza",addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[weekLiveModal.cat]||(/^(raro|prima|ricordo)$/.test(weekLiveModal.cat||"")?null:weekLiveModal.cat)}</div>}
               </div>
             </div>
             </>)}
@@ -96573,7 +96581,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.h}}>{weekLiveModal.event?.e||"💡"}</div>
                 <div>
                   <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Impulso settimana</div>
-                  <div style={{fontSize:FS.caption,color:{opportunità:TH.txGreen,scelta:"#2563eb",tensione:"#dc2626",conseguenza:"#7c3aed",addio:"#b45309",esordio:"#16a34a",primopro:"#0891b2"}[weekLiveModal.cat]||TH.primary,fontWeight:700,textTransform:"capitalize"}}>{({addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",raro:"Un momento raro",prima:"Una prima volta",ricordo:"Un ricordo che torna",seguito:"Il seguito"})[weekLiveModal.cat]||weekLiveModal.cat}</div>{/* [7.436.0 consolidamento] le categorie nuove hanno un NOME, non la chiave grezza («Primopro») */}
+                  <div style={{fontSize:FS.caption,color:{opportunità:TH.txGreen,scelta:"#2563eb",tensione:"#dc2626",conseguenza:"#7c3aed",addio:"#b45309",esordio:"#16a34a",primopro:"#0891b2"}[weekLiveModal.cat]||TH.primary,fontWeight:700,textTransform:"capitalize"}}>{({addio:"L'addio",esordio:"Esordio",primopro:"Primo anno da pro",seguito:"Il seguito"})[weekLiveModal.cat]||(/^(raro|prima|ricordo)$/.test(weekLiveModal.cat||"")?null:weekLiveModal.cat)}</div>{/* [7.436.0 consolidamento] le categorie nuove hanno un NOME, non la chiave grezza («Primopro») */}
                 </div>
               </div>
             ):(

@@ -1572,6 +1572,7 @@ function corto2457(t,n){const s=String(t||"").trim();if(s.length<=n)return s;if(
    Dentro LiveMatch non si scrive il giocatore: nota2593(id,variante), e la carriera la raccoglie all'uscita. Le scene dopo una scelta passano da
    apriScena2569 (src/18), che chiede gia' qui. Nessun sorteggio, nessun effetto di gioco. Rosso window.__CPM_NO_G2593. Guardiano npm run regia-2593. */
 function _g2593(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2593);}catch(_e){return true;}}
+function _g2596(){try{return _g2593()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2596);}catch(_e){return true;}}
 const NOTE2593=[];/* le scene viste dentro la partita, in attesa di essere salvate */
 function nota2593(id,vr){try{if(_g2593())NOTE2593.push([id,vr|0]);}catch(_e){}}
 function _scrivi2593(m,a,id,vr,obbligata,parole){const v={...(m.v||{})},o=v[id]||{};v[id]={n:(o.n||0)+1,a,k:[...(o.k||[]),vr|0].slice(-12)};

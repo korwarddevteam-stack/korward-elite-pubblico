@@ -32,7 +32,7 @@ ok(!r.presto && r.ora, 'dalla terza stagione'); ok(!r.a15 && r.a16, 'mai due in 
 await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(600);
 await page.evaluate(() => { window.__CPM_CAREER.resolveOpening(); window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.goTab('dashboard'); }); await sleep(300); await page.evaluate(() => window.__CPM_CAREER.step()); await sleep(900);
 const f = await page.evaluate(() => { const x = window.__CPM_CAREER.finestra2393() || {}, p = window.__CPM_CAREER.snapshot(); return { id: x.id, n: x.n, t: document.body.innerText, seen: (p.impulseSeen || {}).wi_raro_ospedale, reg: !!((p.regia2593 || {}).v || {}).raro }; });
-ok(f.id === 'wi_raro_ospedale' && /Un momento raro/i.test(f.t), 'la settimana apre l\'evento raro: ' + f.id); ok(f.seen === 1 && f.reg, 'resta nel salvataggio');
+ok(f.id === 'wi_raro_ospedale' && !/Un momento raro/i.test(f.t), 'la settimana apre l\'evento raro: ' + f.id); ok(f.seen === 1 && f.reg, 'resta nel salvataggio');
 if (process.env.CPM_FOTO) await page.screenshot({ path: process.env.CPM_FOTO });
 await page.evaluate(() => window.__CPM_CAREER.scegli(0)); const sc = await page.waitForSelector('[data-cpm="impegno863"]', { timeout: 20000 }).then(() => true, () => false); ok(sc, 'la scelta riporta in reparto, nella scena 3D'); await sleep(1200);
 ok(await page.evaluate(() => document.querySelectorAll('[data-cpm="impegno863"],[data-cpm="autografi883"]').length === 1), 'una scena sola a schermo, anche se la popolarita\' sale di gradino');

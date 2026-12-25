@@ -2233,6 +2233,7 @@
     "zona-2237": "node zona-2237.mjs",
     "testi-2238": "node testi-2235-2236.mjs 2238 && node testi-2235-2236.mjs 2238 --rosso",
     "scene-2253": "node scene-2253.mjs && node scene-2253.mjs --rosso",
+    "regia-2596": "node regia-2596.mjs && CPM_ROSSO=1 node regia-2596.mjs",
     "regia-2593": "node regia-2593.mjs && CPM_ROSSO=1 node regia-2593.mjs",
     "prime-2595": "node prime-2595.mjs && CPM_ROSSO=1 node prime-2595.mjs",
     "rari-2594": "node rari-2594.mjs && CPM_ROSSO=1 node rari-2594.mjs",
