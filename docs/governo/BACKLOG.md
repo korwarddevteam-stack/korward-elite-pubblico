@@ -1250,6 +1250,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3194 | 26/12 | giro 2967: il tiro fuori passa la linea di fondo senza bloccarsi | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
 | PO-3195 | 26/12 | giro 2968: il tuffo non si chiama più «Conclusione centrale» | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
 | PO-3235 | 26/12 | giro 3008: abbraccio di gruppo senza braccia tese a croce verso un compagno lontano | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3216 | 26/12 | giro 2989: nei momenti salienti il campo 2D resta visibile e in movimento, «Torna al campo» in una fascia sotto | giro (treno 26/12) | FATTO — su main con la 7.999.747 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
