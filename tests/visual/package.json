@@ -243,6 +243,7 @@
     "spazio-tiro-2845": "node spazio-tiro-2845.mjs",
     "giro-vicino-2846": "node giro-vicino-2846.mjs",
     "tiro-parte-forte-2847": "node tiro-parte-forte-2847.mjs",
+    "tiro-specchio-2930": "node tiro-specchio-2930.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
     "testa-libera-2866": "node testa-libera-2866.mjs",
     "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
