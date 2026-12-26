@@ -143,7 +143,7 @@ const CREDITI238=[
 /* [PO-254, richiesta PO 15/10 «Crediti, pulsante/link troppo minimale ed il contenuto non e' stato aggiornato (tutte le fonti
    sono state individuate)»] Il contenuto riprende SOLO docs/governo/CREDITI-fonti.md (fonte verificata, una voce per riga della
    tabella; React/Three.js/Babel sono una riga sola nel documento). Il nome del prodotto CGTrader e' quello della foto dell'ordine
-   (docs/governo/foto/po238-ordine-cgtrader.jpg). `nc` = campo che il documento non puo' confermare: si scrive «Non posso
+   (ricevuta nel repository privato korward-elite-asset, ricevute/po238-ordine-cgtrader.jpg). `nc` = campo che il documento non puo' confermare: si scrive «Non posso
    confermarlo» in grigio. Dove il documento non indica una licenza («—»), la voce non ha la riga Licenza (decisione PO 15/10
    «Senza riga licenza», giro 25b). Le voci tolte nel giro 25 sono tornate con la loro fonte (decisione PO 15/10 «Rimettile con
    la loro fonte»); i file d'origine non confermata restano nel rapporto docs/sviluppo/RAPPORTO-giro25.md, non qui. Rosso __CPM_NO_CREDITI254 (torna
@@ -607,6 +607,7 @@ function Famiglia857({player,id}){
 }
 function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
   React.useEffect(()=>{try{if(typeof prepara233!=='function')return;const visto=(()=>{try{return localStorage.getItem('cpm-intro-seen')==='1';}catch(_e){return true;}})();if(!visto&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)){if(typeof _g2995==='function'&&_g2995()){if(typeof dopoVolti3003==='function')dopoVolti3003(filmato2995);else filmato2995();}/* [giro 2995] l'apertura e' un filmato: si chiede qui, e i suoi vecchi corpi 3D non si caricano piu' */else prepara233('intro');}prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] chi crea un calciatore sta per vedere il video iniziale e il provino: i loro corpi si chiedono qui, con la pillola d'avanzamento, mentre sceglie nome e aspetto */
+  React.useEffect(()=>creazione3017(),[]);/* [giro 3017 PO-3244] mentre si sceglie il nome si preparano i volti del primo provino */
   const _pad850=(!_no850()&&legacyBonus&&legacyBonus.famiglia&&legacyBonus.famiglia.padre)||null;const _cog850=_pad850?_pad850.cognome:"";
   const _max850=_pad850?Math.max(3,NOME_MAX115-_cog850.length-1):NOME_MAX115;
   const[name,setName]=useState(""),[nation,setNation]=useState(_pad850?_pad850.nation:"Italia"),[avatarId,setAvatarId]=useState(_pad850?(_pad850.avatarId|0):0),[page,setPage]=useState(0),[voltoVar,setVoltoVar]=useState(0);
@@ -835,6 +836,7 @@ function OffersScreen({player,trialStats,onChoose}){
     return _v?[_v,..._l.filter(c=>c.id!==_v.id)]:_l;});
   const _vid850=(!_no850()&&player&&player.famiglia&&player.famiglia.padre&&player.famiglia.padre.vivaioId)||null;
   const[prom915]=useState(()=>_g915()?promesseOfferte915(offers,player):[]);/* [giro 915] promesse calcolate una volta, passate alla scelta */
+  useEffect(()=>{const t=setTimeout(()=>scaldaOfferte3017(player,offers,prom915),800);return()=>clearTimeout(t);},[]);// eslint-disable-line — [giro 3017 PO-3244] i volti dei club che ti cercano
   const _pt201=Math.round(perf*10)/10,_manca201=Math.max(0,Math.floor(50-perf)+1);
   const _lg201=[...new Set(offers.map(o=>o.lg).filter(Boolean))].join(" e ");
   /* [giro PO-1178] UNA FRASE BREVE, senza formule: «Con 1 gol e media 6,4 ti cercano due club di Primavera 2. Per i club più forti serviva un provino migliore.» Stessa forma nei due casi. */
@@ -917,10 +919,11 @@ const TRIAL_OPPONENTS=[
 ];
 /* [giro 85 bassa] «Manca ancora 2 provini»: concordanza col numero. Rosso __CPM_NO_PICCOLI85 = la frase di prima. */
 function provinoMancano85(n){const r=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85);return (r||n===1?"Manca":"Mancano")+" ancora "+n+" "+(n===1?"provino":"provini");}
+const GRANATA3017={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};/* [giro 3017] fuori dalla schermata: la usa anche chi prepara i volti */
 function TrialFlow({player:initPlayer,onComplete,resume}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] la schermata del provino chiede i modelli della partita che sta per aprirsi, se non sono gia' in volo (pillola d'avanzamento) */
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
-  const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
+  const _granata=GRANATA3017;
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
@@ -932,7 +935,8 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
      e l'append ha la guardia. */
   const _res0=(resume&&Array.isArray(resume.res))?resume.res.slice(0,3):[];
   const[trialNum,setTrialNum]=useState(()=>Math.min(_res0.length,2)),[results,setResults]=useState(()=>_res0),[phase,setPhase]=useState(()=>(_res0.length>=3&&!_no115("20"))?"post":_g3000(3001)?"match":"pre");/* [giro 115 G184-20] tre risultati salvati = si riapre sul riepilogo (che ora resta a schermo), non sul provino 3 */
-  const[oppList]=useState(()=>{try{if(resume&&Array.isArray(resume.opps)&&resume.opps.length===3){const l=resume.opps.map(id=>TRIAL_OPPONENTS.find(o=>o.id===id)).filter(Boolean);if(l.length===3)return l;}}catch(_e){}return shuffle(TRIAL_OPPONENTS).slice(0,3);});
+  const[oppList]=useState(()=>{try{if(resume&&Array.isArray(resume.opps)&&resume.opps.length===3){const l=resume.opps.map(id=>TRIAL_OPPONENTS.find(o=>o.id===id)).filter(Boolean);if(l.length===3)return l;}}catch(_e){}return avversari3017(true)||shuffle(TRIAL_OPPONENTS).slice(0,3);});
+  useEffect(()=>{if(phase!=="post"||trialNum>=2)return;const t=setTimeout(()=>scaldaProvino3017(player,oppList[trialNum+1]),1200);return()=>clearTimeout(t);},[phase,trialNum]);// eslint-disable-line — [giro 3017 PO-3244] sul riepilogo si preparano i volti del provino dopo
   useEffect(()=>{try{let _sl=null;try{const _pv=JSON.parse(safeLS.get("cpm-trial-prog")||"null");if(_pv&&Number.isInteger(_pv.slot))_sl=_pv.slot;}catch(_e2){}safeLS.set("cpm-trial-prog",JSON.stringify({ph:"trial",p:initPlayer,tn:trialNum,res:results,opps:oppList.map(o=>o.id),slot:_sl}));}catch(_e){}},[trialNum,results]);// eslint-disable-line — [7.330.0] persistenza avanzamento provini · [7.332.0] lo SLOT dell'envelope precedente si PRESERVA (TrialFlow non conosce currentSlot; perderlo = firma su slot 0 = carriera sovrascritta)
   const opp=oppList[trialNum]||oppList[0];
   const _kbHint=(typeof window!=="undefined"&&window.matchMedia&&!window.matchMedia('(hover: none)').matches);/* [7.331.0 collaudo PO «elimina da cellulare la scritta Enter!»] l'hint tastiera esiste solo dove esiste una tastiera */
@@ -4918,6 +4922,14 @@ const ICO2797={
   immagine:"M4 10v4h3l8 4.500v-13L7 10zM18 9.500c1.300 1.500 1.300 3.500 0 5",silenzio:"M4 10v4h3l7 4v-12L7 10zM17.500 9.800l4 4.400M21.500 9.800l-4 4.400",guida:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 11v5.500M12 7.500v.3",voci:"M4 5h16v11h-8.500L7 20v-4H4z",accademia:"M3 9.500L12 5l9 4.500-9 4.500zM7 12v4.500c2.500 2 7.500 2 10 0V12M21 9.500V15",auto:"M3.500 16.500v-3.500l2-1 2-4.500h7.500l3 4.500 2.500 1v3.500zM7.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M16.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M6 12h11.500",barca:"M3.500 16h17l-2.500 4H6zM11.500 13V3.500L5 13zM14 13h5l-5-7z",mano:"M12 19.500c-5-3.500-8-6.300-8-10A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2c0 3.700-3 6.500-8 10z",
   tavola:"M7 3.500V9a2 2 0 0 0 4 0V3.500M9 11v9.500M16.500 20.500v-7.500h-2.500c0-5 .5-8 2.500-9.500z",mare:"M12 4.500a8 8 0 0 1 8 7.500H4a8 8 0 0 1 8-7.500M12 12v8.500M6 20.500h12M12 3.500v1",arte:"M4 5h16v14H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 4.500M15.500 8.500h.5",hotel:"M6 20.500V4h12v16.500M4 20.500h16M9.500 8h1M13.500 8h1M9.500 12h1M13.500 12h1M10.500 20.500V16h3v4.500",chiuso:"M6 11h12v9.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",compra:"M5 8.500h14l-1 11.500H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"};
 Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
+/* [giro 3026 · PO-3253] «SEMBRA UNA TORTA» (Antonio 26/12 18:15, attesa «Si entra in campo»): il segno «club» era un cilindro visto di
+   lato con un'asticella in cima, cioe' una torta con la candelina, e lo usano tutte le emoji di stadi ed edifici (🏟 🏛 🏢 🛡 …).
+   Le emoji di edifici che non sono stadi (🏛 🏢 🏦 🏗, in _ALTRI2940 di src/11) passano al segno «hotel» (un palazzo), come chiesto dal
+   coordinatore il 26/12 18:23: il campo solo dove il segno vuol dire stadio o partita.
+   Ora e' un campo visto dall'alto: linee laterali, linea di meta', cerchio di centrocampo e le due aree, che si legge «calcio» anche a 16 px.
+   Rosso: window.__CPM_NO_G3026 rende il disegno di prima. Guardiano npm run icona-3026. */
+const _TORTA3026=ICO2797.club,_STADIO3026="M4.500 5.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17V7a1.500 1.500 0 0 1 1.500-1.500zM12 5.500v13M14.300 12a2.300 2.300 0 1 1-4.600 0 2.300 2.300 0 1 1 4.600 0M3 9.300h3v5.400H3M21 9.300h-3v5.400h3";
+try{Object.defineProperty(ICO2797,"club",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3026)?_TORTA3026:_STADIO3026;}});}catch(_e){ICO2797.club=_STADIO3026;}
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
