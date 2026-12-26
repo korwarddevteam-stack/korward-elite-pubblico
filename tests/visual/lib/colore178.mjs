@@ -34,7 +34,7 @@ export const INIT178 = () => {
   const vicino = (a, b) => { if (!a || !b) return false; const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return Math.max(...A.map((x, i) => Math.abs(x - B[i]))) <= 3; };
 
   window.__G178_MIS = (clubs, kind) => { const T = window.THREE; const now = performance.now();
-    const live = window.__R178.filter(x => x.sc && now - x.tl < 3000).sort((a, b) => b.tl - a.tl)[0]; if (!live) return { errore: 'nessun renderer vivo' };
+    const live = window.__R178.filter(x => x.sc && now - x.tl < 3000).sort((a, b) => b.tl - a.tl)[0]; if (!live) return { errore: 'nessun renderer vivo', visti: window.__R178.map(x => [x.n, Math.round(now - x.tl)]) };
     const { r, sc, cam, rr } = live; const gl = r.getContext(); const cv = r.domElement; const W = cv.width, H = cv.height;
     const read = () => { const a = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; };
     rr(sc, cam); const F = read();
@@ -72,10 +72,10 @@ export const INIT178 = () => {
         else m = lit ? new T.MeshStandardMaterial({ color: new T.Color(hex), roughness: 1, metalness: 0, fog: false }) : new T.MeshBasicMaterial({ color: new T.Color(hex), fog: false });
         m.depthTest = false; m.depthWrite = false; m.transparent = true; m.opacity = 1; /* nel passaggio TRASPARENTE e per ultimo: coni di luce additivi e lampi (galà) si disegnano dopo gli opachi e lo coprivano */ const p = new T.Mesh(new T.PlaneGeometry(s, s), m); p.renderOrder = 9999; p.frustumCulled = false; p.quaternion.copy(q);
         const ox = (lit ? 0.22 : -0.22) * hh * cam.aspect; p.position.copy(cp).addScaledVector(fwd, d).add(new T.Vector3(ox, 0, 0).applyQuaternion(q)); return p; };
-      const pB = mk(false), pL = mk(true); sc.add(pB); sc.add(pL); rr(sc, cam); const S = read(); sc.remove(pB); sc.remove(pL);
+      const pB = mk(false), pL = mk(true); sc.add(pB); sc.add(pL); pB.updateMatrixWorld(true); pL.updateMatrixWorld(true); rr(sc, cam); const S = read(); const dove = (p) => { const v = p.getWorldPosition(new T.Vector3()).project(cam); return [Math.round(W * (v.x + 1) / 2), Math.round(H * (v.y + 1) / 2)]; }; const dB = dove(pB), dL = dove(pL); sc.remove(pB); sc.remove(pL);
       [pB, pL].forEach(p => { try { if (p.material.map) p.material.map.dispose(); p.material.dispose(); p.geometry.dispose(); } catch (e) {} });
-      const px = (fx) => { const cx = Math.round(W * (0.5 + fx)), cy = Math.round(H * 0.5); const L = []; for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) { const i = 4 * (y * W + x); L.push([S[i], S[i + 1], S[i + 2]]); } return med(L.concat(L, L, L)).rgb; };
-      R.campione = px(-0.22); R.campioneLuce = px(0.22); out.club[hex] = R; }
+      /* [giro 3064 PO-3291] il pixel si cerca dove il campione e' DAVVERO (proiezione della camera), non a meta' schermo: la regia della partita sposta e allarga l'ottica */ const px = ([cx, cy]) => { if (!(cx > 2 && cy > 2 && cx < W - 3 && cy < H - 3)) throw new Error('campione fuori dallo schermo: ' + JSON.stringify([cx, cy, W, H, cam.aspect, cam.matrixWorldInverse.elements.slice(12, 15), cam.matrixWorld.elements.slice(12, 15), cam.view])); const L = []; for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) { const i = 4 * (y * W + x); L.push([S[i], S[i + 1], S[i + 2]]); } return med(L.concat(L, L, L)).rgb; };
+      R.campione = px(dB); R.campioneLuce = px(dL); R.dove = [dB, dL, W, H]; out.club[hex] = R; }
     rr(sc, cam); return out; };
 };
 

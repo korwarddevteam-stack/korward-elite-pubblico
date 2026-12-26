@@ -60,9 +60,11 @@ async function pagina(fmt, save, extra) { const ctx = await b.newContext({ viewp
 async function carriera(fmt, save) { const page = await pagina(fmt, save); try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {}
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1200); try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {} return page; }
 const foto = async (page, nome) => { if (!FOTO) return; await page.screenshot({ path: path.join(OUT, `${FASE}-${nome}.png`) }).catch(() => {}); console.log('  📷', `${FASE}-${nome}.png`); };
-const mis = (page, hexes, kind) => page.evaluate(([h, k]) => window.__G178_MIS(h, k), [hexes, kind]).catch(e => ({ errore: String(e.message || e).slice(0, 200) }));
+/* [giro 3064] «nessun renderer vivo» sul banco lento vuol dire che un fotogramma dura piu' di 3 s mentre la scena si carica (parata: 3 fotogrammi in 9 s):
+   si riprova ogni 2 s fino a 60 s invece di condannare. Se la scena non disegna mai resta «non giudicato» = rosso, col motivo. */
+const mis = async (page, hexes, kind) => { let m = null; const t = Date.now(); do { m = await page.evaluate(([h, k]) => window.__G178_MIS(h, k), [hexes, kind]).catch(e => ({ errore: String(e.message || e).slice(0, 600) })); if (!m.errore) return m; console.log('  ⚠ ' + JSON.stringify(m).slice(0, 600)); await sleep(2000); } while (Date.now() - t < 60000); return m; };
 const prova = async (nome, fn) => { if (!SCENE.includes(nome)) return; console.log('\n== ' + nome); const t = Date.now(); try { await fn(); } catch (e) { console.log('  ❌ ' + nome + ': ' + String(e.message || e).slice(0, 240)); (ris.scene[nome] = ris.scene[nome] || {}).errore = String(e.message || e).slice(0, 240); } console.log('  (' + ((Date.now() - t) / 1000 | 0) + ' s)'); };
-const breve = (m) => { if (!m || m.errore) return m; const o = { r: m.renderer, lum: m.lum }; for (const [h, R] of Object.entries(m.club)) o[h] = { c: R.campione, cl: R.campioneLuce, m: R.maglia && R.maglia.rgb, mn: R.maglia && R.maglia.n, b: R.bandiere && R.bandiere.rgb, bn: R.bandiere && R.bandiere.n }; return o; };
+const breve = (m) => { if (!m || m.errore) return m; const o = { r: m.renderer, lum: m.lum }; for (const [h, R] of Object.entries(m.club)) o[h] = { d: R.dove, c: R.campione, cl: R.campioneLuce, m: R.maglia && R.maglia.rgb, mn: R.maglia && R.maglia.n, b: R.bandiere && R.bandiere.rgb, bn: R.bandiere && R.bandiere.n }; return o; };
 
 /* ---------------- partita (riferimento) ---------------- */
 await prova('partita', async () => { const S = ris.scene.partita = { club: {} };

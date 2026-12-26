@@ -82,6 +82,18 @@ async function partita(port, rosso) {
       await sleep(500);
       st = await page.evaluate(() => ({ l: (window.__CPM_LAMPI909 || []).length, n: (window.__CPM_SCOSSA548 || []).length }));
       if (st.l > 0 && st.n > 60) break;
+      if (st.n > 60 && Date.now() - t0 > 30000) break;
+    }
+    /* [giro 3068] dal giro 1702 il gol non ha piu' il velo bianco: il lampo si chiede con un errore a porta vuota (esito miss_easy), che lo ha ancora */
+    if (!st.l) {
+      const sc = await page.evaluate(() => { const L = []; SITUATIONS.forEach((s, i) => { const k = (s.actions || []).findIndex(a => Object.values(a).includes('miss_easy')); if (k >= 0) L.push([i, k]); }); return L.slice(0, 6); });
+      for (const [i, k] of sc) {
+        if (!(await page.evaluate(i => window.__CPM_FORCE_SIT(i, true), i).catch(() => false))) continue;
+        await page.waitForFunction(i => { try { const a = window.__CPM_ACTS() || []; return a.length === SITUATIONS[i].actions.length; } catch (e) { return false; } }, i, { timeout: 8000 }).catch(() => {});
+        await sleep(300); await page.evaluate(k => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_RESOLVE(k); }, k);
+        const visto = await page.waitForFunction(() => (window.__CPM_LAMPI909 || []).length > 0, null, { timeout: 45000 }).then(() => true).catch(() => false);
+        if (visto) break;
+      }
     }
     const r = await page.evaluate(() => { const W = window.__CPM_SCOSSA548 || [], L = window.__CPM_LAMPI909 || [];
       return { fot: W.length, scossa: W.filter(w => w.p > 0.01).length, pmax: Math.max(0, ...W.map(w => w.p || 0)), lampi: L.length, passati: L.filter(x => !x.no).length }; });

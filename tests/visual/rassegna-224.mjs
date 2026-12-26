@@ -50,7 +50,7 @@ async function riempi(page) {
     const s = JSON.parse(localStorage.getItem('cpm-v3') || '{}'); const p = s.player || {}; const st = (p.standings || []).map(r => ({ ...r }));
     st.forEach((r, i) => { const w = Math.max(0, 6 - Math.floor(i / 3)), l = Math.min(8, Math.floor(i / 2)), d = 2; r.wins = w; r.draws = d; r.losses = l; r.played = w + d + l; r.gf = 10 + w * 2 - i % 3; r.ga = 6 + l * 2; r.gd = r.gf - r.ga; r.pts = w * 3 + d; });
     const mh = [6.4, 7.1, 6.8, 7.5, 6.2].map((v, i) => ({ season: p.season || 2, week: 1, opponent: 'Banco ' + i, homeScore: 1, awayScore: 1, goals: i === 3 ? 1 : 0, assists: 0, rating: v, won: false, drew: true, friendly: true }));
-    window.__CPM_CAREER.patch({ standings: st, matchHistory: mh, goals: 3, assists: 2, matches: 8 }); return st.length;
+    window.__PATCH224({ standings: st, matchHistory: mh, goals: 3, assists: 2, matches: 8 }); return st.length;
   });
 }
 
@@ -121,10 +121,24 @@ async function giudica(page, w, h, braccio, foto) {
     `sovrapposti per scheda ${S.map(x => x.sovrScheda.n + (x.sovrScheda.es.length ? '(' + x.sovrScheda.es.join(',') + ')' : '')).join('/')} · testo min ${S.map(x => x.fsMin).join('/')} px · nav ${nav} · titoli ${S.map(x => x.titolo).join(' | ')}`;
   return { passa, msg, S };
 }
+/* [giro 3067 PO-3294] (1) alla rassegna __CPM_CAREER e' svuotato: la funzione patch si tiene da prima della partita;
+   (2) come rassegna-202: si provano i semi in ordine e si tiene la prima partita col caso preteso (vittoria, sostituzione, fuochi). */
+let SEMI = [SEME, 7302, 7301, 7303, 7304, 7305, 7306, 7307, 7308, 7309, 7310, 7311];
 async function prepara(pc, init) {
+  let P = null;
+  for (const seme of SEMI) {
+    if (P) { await P.A.b.close(); P.A.srv.close(); }
+    P = await unaPartita(pc, init, seme); const ok = P.g.finita && scenOk(P.A);
+    console.log(`  seme ${seme}: ${P.A.sc ? P.A.sc.mio + '-' + P.A.sc.loro : 'non finita ' + JSON.stringify([P.g.note, P.g.minMax, P.g.finita])}${ok ? ' → tenuta' : ''}`);
+    if (ok) { SEMI = [seme, ...SEMI.filter(x => x !== seme)]; break; }
+  }
+  return P;
+}
+async function unaPartita(pc, init, seme) {
   const A = await apriCarriera166({ vp: pc ? { width: PC[0], height: PC[1] } : { width: 375, height: 667 }, mobile: !pc, init, nome: 'Collaudo Salienti' });
   A.fx = await fissaAvversario472(A.page);/* [giro 472] avversario con nome fisso: una rinomina non cambia piu' la partita */
-  await apriPrompt166(A.page); const g = await gioca166(A.page, 'solo', { seme: SEME }); await attendiSalvataggio543(A.page, { motivo: 'partita chiusa e salvata' });
+  await A.page.evaluate(() => { window.__PATCH224 = window.__CPM_CAREER.patch; });
+  await apriPrompt166(A.page); const g = await gioca166(A.page, 'solo', { seme }); await sleep(1200);
   let n = 0; if (g.finita) { n = await riempi(A.page); await sleep(600); await festa(A.page); A.sc = await leggiScenario472(A.page); }
   return { A, g, n };
 }

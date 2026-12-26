@@ -49,7 +49,7 @@ export async function misura214(browser, port, { rosso216 = false, rosso = false
     const blEl = [...document.querySelectorAll('[data-cpm="barra"] [data-cpm="scudo-casa"],[data-cpm="barra"] [data-cpm="scudo-ospiti"]')];
     const scorre = blEl.some(e => e.getAnimations().some(a => a.playState === 'running'));/* lo scorrimento di 0,6 s degli stemmi (cpmSwapCasa905) quando la barra si specchia */
     const sx = bl.length >= 2 ? bl[0].t : null, dx = bl.length >= 2 ? bl[bl.length - 1].t : null;
-    const tabSig = tab ? [...tab.parentElement.querySelectorAll('span')].map(x => x.textContent.trim()).filter(t => /^[A-Z]{2,3}$/.test(t)) : [];
+    const tabSig = tab ? [...tab.parentElement.querySelectorAll('span')].map(x => (x.getAttribute('data-cpm') === 'rigori2008-sigla' ? (x.lastChild || {}).textContent || '' : x.textContent).trim())/* [giro 3068] dal giro 2008 accanto alla sigla c'e' lo stemma, che contiene lettere: si legge solo la sigla */.filter(t => /^[A-Z]{2,3}$/.test(t)) : [];
     const tabNum = tab ? [...tab.parentElement.querySelectorAll('.cpm-num')].map(x => x.textContent.replace(/\s+/g, ''))[0] || null : null;
     return { scorre, sx, dx, tabSx: tabSig[0] || null, tabNum, ph, so: so ? { hs: so.hs, as: so.as, done: so.done } : null, ris: r ? r.textContent.replace(/\s+/g, '') : null, min: m ? m.textContent.trim() : null,
       stacco: !!document.querySelector('[data-cpm="stacco191"]'), box: b ? { x: Math.round(b.left), y: Math.round(b.top), width: Math.round(b.width), height: Math.round(b.height) } : null };

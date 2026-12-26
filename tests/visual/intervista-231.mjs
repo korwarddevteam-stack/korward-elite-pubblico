@@ -7,6 +7,13 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
+/* [giro 3065 PO-3292] il salvataggio e' alla settimana 38, l'ultima di campionato: al fischio si passa alla 39 e si apre subito il gala' di fine
+   stagione, che prende il posto dell'intervista. Qui si giudica una partita NORMALE: si torna alla 37, con le gare dalla 37 in poi da giocare. */
+{ const p = save.player; p.week = 37; p.weekLived = false; p.calendar = p.calendar.map(c => (c.week >= 37 && c.matchday < 900) ? { ...c, played: false, result: null } : c); p.matchHistory = (p.matchHistory || []).filter(m => !(m.week >= 37));
+  /* e i tre registri che dicono «gia' giocata» (playedMd, gare in classifica): senza, la bonifica 7.418 ritira la voce e la partita non si apre */
+  const via = p.calendar.filter(c => c.week >= 37 && c.matchday < 900).map(c => c.matchday); const min = Math.min(...via);
+  if (p.playedMd && Array.isArray(p.playedMd.md)) p.playedMd = { ...p.playedMd, md: p.playedMd.md.filter(n => n < min) };
+  p.standings = (p.standings || []).map(r => ({ ...r, played: Math.min(r.played, min - 1) })); }
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso, naz) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage(); await installCdnRoutes(page);

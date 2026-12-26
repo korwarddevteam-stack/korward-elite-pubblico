@@ -70,8 +70,22 @@ async function giudica(page, w, h, braccio, fotoNome) {
   const msg = `${w}x${h} [${braccio}]: tabellino scheda ${s1.tabScheda} visibile ${s1.tabVisibile} (${s1.voci} voci in fila, ${s1.tabH} px) · scheda 1 ${s1.schermi} schermi (tetto ${TETTO}; momenti ${s1.momenti}, festa ${s1.festa}) · piede fermo in fondo ${fermi.map(x => x ? '✓' : '✗').join('')} (fondo piede ${S.map(x => x.piedeFondo).join('/')} su ${s1.H}; ultimo testo ${S.map(x => x.ultimo).join('/')} sopra cima piede ${S.map(x => x.piedeCima).join('/')}; safe-area ${S.every(x => x.safe)}) · nav ${navOk}`;
   return { passa, msg, S };
 }
-const SEME = 7304;
+/* [giro 3063 PO-3290] SESTA volta (0-0 col seme 7304): il seme fisso porta una partita diversa a ogni ritocco del motore e il guardiano cade
+   senza che la rassegna abbia niente. Ora si provano i semi in ordine e si tiene il PRIMO che da' il caso duro preteso da sempre (vittoria,
+   «Sostituito al NN'», fuochi, almeno 3 momenti); gli altri bracci ripartono da quello. Nessuno su 14 = rosso. Le soglie non cambiano. */
+let SEMI = [7304, 7301, 7302, 7303, 7305, 7306, 7307, 7308, 7309, 7310, 7311, 7312, 7313, 7314];
+const duro = (P) => P.g.finita && P.A.n0 >= 3 && !!(P.A.fx && P.A.fx.ok) && scenarioOk472(P.A.sc);
 async function preparaPartita(pc, init, provoca = 0) {
+  let P = null;
+  for (const seme of SEMI) {
+    if (P) { await P.A.b.close(); P.A.srv.close(); }
+    P = await unaPartita(pc, init, provoca, seme);
+    console.log(`  seme ${seme}: ${P.A.sc ? P.A.sc.mio + '-' + P.A.sc.loro : 'non finita'} · momenti ${P.A.n0}${duro(P) ? ' → tenuta' : ''}`);
+    if (duro(P)) { SEMI = [seme, ...SEMI.filter(x => x !== seme)]; break; }
+  }
+  return P;
+}
+async function unaPartita(pc, init, provoca, SEME) {
   const A = await apriCarriera166({ vp: pc ? { width: PC[0], height: PC[1] } : { width: 375, height: 667 }, mobile: !pc, init, nome: 'Collaudo Salienti' });
   A.fx = await fissaAvversario472(A.page);/* [giro 472] avversario con nome fisso: una rinomina non cambia piu' la partita */
   await apriPrompt166(A.page); const g = await gioca166(A.page, 'solo', { seme: SEME }); await sleep(1200);
