@@ -73864,7 +73864,7 @@ function _lascia2356(k,R,ok){try{const P=_PRE502,S=TESTE470;if(!P.casa2356[k]){_
   delete P.stato[k];P.chiesti--;P.pronti--;P.cotti--;_W2356.lasciate++;_t2356();}catch(_e){}}
 function _su2356(n,riga,pelle,poi){/* la testa e' gia' sul disco? solo la chiave, senza leggerla */try{if(!_disco502ok()){poi(false);return;}const ch=_chiave502(n,riga,pelle);
   _apri502(db=>{if(!db){poi(false);return;}try{const rq=db.transaction('teste','readonly').objectStore('teste').getKey(ch);rq.onsuccess=()=>poi(rq.result!==undefined);rq.onerror=()=>poi(false);}catch(_e){poi(false);}});}catch(_e){poi(false);}}
-function fermaTeste2356(){try{const P=_PRE502;P.gen2356++;_W2356.fermate++;_t2356();}catch(_e){}}
+function fermaTeste2356(){try{const P=_PRE502;P.gen2356++;if(_g3016())for(const k in P.casa2356)if(P.casa2356[k]&&_CARI3013.has(k))P.casa2356[k]=P.gen2356;/* [giro 3016] chi simula butta i volti della partita, non quelli delle persone della carriera: le scene arrivano lo stesso */_W2356.fermate++;_t2356();}catch(_e){}}
 const _PRE502={casa2356:{},gen2356:1,attese:{},stato:{},chiesti:0,pronti:0,disco:0,memoria:0,cotti:0,t0:0,tFine:0};
 function _corpiCg502(){try{if(window.__CPM_GLB===false)return false;try{if(localStorage.getItem('cpm-glb')==='0'||/[?&]glb=0\b/.test((window.location&&window.location.search)||''))return false;}catch(_e){}
   return typeof _hyperQ23==='function'&&_hyperQ23()==='cgtrader-highlight-optimized';}catch(_e){return false;}}
@@ -73915,12 +73915,17 @@ function preparaTeste502(nomi,opz2356){try{const casa=!!(opz2356&&opz2356.casa)&
    turno libero, sul disco, niente in memoria; gia' cotte = niente da rifare. Sul disco queste restano: quando si fa posto escono prima le altre.
    Rosso window.__CPM_NO_G3013. Testimone __CPM_G3013 {primi,poi}. */
 function _g3013(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3013);}catch(_e){return true;}}
+/* [giro 3016 · PO-3243] anche le scene che si aprono all'improvviso: murale e riunione tecnica. Chi simula una settimana dopo l'altra non arrivava mai
+   ai nove secondi di Home e «Simula» svuotava la fila: ora staff e tifosi partono prima (src/18) e la loro fila resta. Rosso window.__CPM_NO_G3016 */
+function _g3016(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3016);}catch(_e){return true;}}
 const _CARI3013=new Set();/* numeri di figurina che il disco tiene per ultimi */
 function persone3013(p){try{if(!p||!p.club)return null;const cid=String(p.club.id||p.club.n||'club'),lv=k=>{try{return typeof staffLv24==='function'?staffLv24(p,k):0;}catch(_e){return 0;}};
   const F=(n,t)=>{const f=aspettoFigurina225(n,t);return f&&f.file?f:null;},primi=[p.name||'eroe',F((p.coach&&p.coach.name)||'Il mister','mister'),F(chiavePres2620(p.club),'dirigente'),'staff-medico/'+cid+'/visita','staff-medico/'+cid+'/fisio',F(typeof chiAutista2450==='function'?chiAutista2450(p.club):'autista-'+[6,12,13,17,18,26,23,24][Math.abs(hashStr(String(p.club.id||'x')+'|autista'))%8],'staff')/* l'autista del pullman: lo stesso conto di _autista2450 */].filter(Boolean),poi=[];
   const a=lv('perkNutrition'),b=lv('perkTrainer'),c=lv('perkMental');if(a)poi.push('staff-prep/'+cid+'/'+a);if(b)poi.push('staff-trainer/'+cid+'/'+b);if(b>1)poi.push('staff-assistente/'+cid);if(c)poi.push('staff-mental/'+cid+'/m'+c,'staff-mental/'+cid+'/t'+c);const dopo=[];/* chi arriverebbe al prossimo acquisto: la sua scena si apre subito */if(a<3)dopo.push('staff-prep/'+cid+'/'+(a+1));if(b<3)dopo.push('staff-trainer/'+cid+'/'+(b+1));if(c<3)dopo.push('staff-mental/'+cid+'/m'+(c+1));
   try{let R=generateTeamRoster(p.club,p.season||1)||[];if(typeof rosaInCampo914==='function')R=rosaInCampo914(R,p)||R;R.slice(0,11).forEach(x=>{const n=x&&x.name;if(n&&n!==p.name)poi.push(String(n).trim());});}catch(_e){}
-  const q=(p.regia2593&&p.regia2593.q)||[];if(q.some(x=>x&&x.k==='murale'))for(let i=0;i<5;i++)poi.push('tifoso-murale/'+cid+'/'+i);
+  const q=(p.regia2593&&p.regia2593.q)||[];if(q.some(x=>x&&x.k==='murale')||(_g3016()&&(p.popularity||20)>=50&&!(p.impulseSeen||{}).wi_murale))/* [giro 3016] il murale nasce da un impulso della settimana e la scena si apre subito: i volti dei tifosi servono prima dell'invito, non dopo */for(let i=0;i<5;i++)poi.push('tifoso-murale/'+cid+'/'+i);
+  if(_g3016())try{/* [giro 3016] la riunione tecnica della prossima partita importante: chi parla e' gia' deciso dai dati della riunione, si prepara il suo volto */const W=p.week||1,md=(p.calendar||[]).filter(m=>m&&!m.played&&!m.result&&(m.week||0)>=W&&(m.week||0)<=W+1).sort((x,y)=>(x.week||0)-(y.week||0)||(x.matchday||0)-(y.matchday||0)).find(m=>motivo2789(p,m)||(p.compito876&&p.compito876.w===m.week&&p.compito876.s===(p.season||1))),opp=md&&CLUBS.find(c=>c.id===md.opponentId);
+    if(opp)(dati2789(p,md,opp,motivo2789(p,md)||{tipo:'big'},null).chiavi||[]).forEach(x=>{const f=F(x.chiave,x.fig);if(f)poi.unshift(f);});}catch(_e){}
   try{const S=typeof stato2588==='function'&&(p.proStatus||'u18')==='pro'?stato2588(p):null;if(S&&S.senza>=3&&S.perse>=2)for(let v=0;v<2;v++)for(let i=0;i<6;i++)poi.push('tifoso-contesta/'+cid+'/'+v+'/'+i);}catch(_e){}
   poi.push(...dopo);return {primi,poi};}catch(_e){return null;}}
 function scaldaPersone3013(p,tutte){try{if(typeof window==='undefined'||!_g3013()||!_g2356()||!_disco502ok()||typeof voltiPronti225!=='function')return null;
@@ -98038,7 +98043,7 @@ const getThisWeekMatchday=()=>{
   React.useEffect(()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G2356||typeof preparaTeste502!=='function'||typeof nomiPartita2356!=='function')return;
     if(screen!=="dashboard"||tab!=="dashboard")return;if(player.injured||player.isSuspended||player.contractExpired)return;
     const md=getThisWeekMatchday();if(!md||md.played||(md.type&&md.type!=="league"&&md.type!=="cup"))return;if(chiamata912(player))return;
-    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));if(!gioc.length||gioc[gioc.length-1].simulated===true)return;
+    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));if(!gioc.length||(gioc[gioc.length-1].simulated===true&&!(typeof _g3016==='function'&&_g3016()&&motivo2789(player,md))))return;/* [giro 3016] chi simula di solito gioca le partite importanti: quelle si preparano lo stesso */
     const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
       if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},(+window.__CPM_MS2356)||3000);
     return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
@@ -98931,7 +98936,7 @@ const getThisWeekMatchday=()=>{
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
      3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
-  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:9000);
+  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),_L=(player.calendar||[]).filter(x=>x&&x.played),_sim=_L.length&&_L[_L.length-1].simulated===true&&typeof _g3016==='function'&&_g3016(),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:_sim?3500:9000);
     return()=>{clearTimeout(a);clearTimeout(b);};},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,player.proStatus]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
