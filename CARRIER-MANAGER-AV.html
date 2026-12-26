@@ -57078,6 +57078,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const [ballPos,_setBP2200]=useState({x:50,y:50});
   const preSp41Ref=useRef(null);/* [7.999.41b] punto del piazzato del brain, scelto all'apertura della scena */
   const ballPosRef=useRef({x:50,y:50});
+  const primo3053Ref=useRef(false);/* [giro 3053] il primo battito senza motore e' gia' passato */
   const ripresaSemeRef=useRef(null),minBattito161Ref=useRef(null);/* [7.999.161 SEME-a] punto di ripresa LOGICO consegnato al motore in `riprendi`: {x,y,eroe}. Rosso __CPM_NO_SEME */
   useEffect(()=>{if(!_d2199.pbp)ballPosRef.current=ballPos;},[ballPos]);/* [giro 2200] */
   /* [giro 2200 · PO-2427] ANCHE IL PALLONE, COME LE POSIZIONI DEL GIRO 2199. Dopo il 2199 la prima sorgente di disegni di LiveMatch
@@ -64175,6 +64176,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          pallone oltre una x, senza guardare i pali (e con la x sbagliata per giunta). */
       setBallPos(b=>{
         if(MOTORE870&&motoreRef.current&&phaseRef.current==='playing'){try{const _s=motoreRef.current.stato();if(!_s.scena)return{x:clamp(_s.palla.x,0,100),y:clamp(_s.palla.y,0,100)};}catch(_e870){}}/* [7.870] un solo scrittore */
+        /* [giro 3053 · PO-3280 — AL FISCHIO D'INIZIO IL PALLONE STA AL CENTRO, QUALUNQUE SIA L'ORDINE DEI LAVORI. Rosso __CPM_NO_G3053]
+           Il motore nasce dentro l'aggiornamento del cronometro (setClock, sopra). React lo esegue subito se il componente e' libero, dopo
+           il battito se ha gia' altro da disegnare. Nel secondo caso il pallone passava prima di qui, col motore ancora assente: la vecchia
+           deriva lo portava da 50,50 a 35,49 e la prima riga del 1' diventava un contrasto invece di un passaggio. MISURATO (15 avvii):
+           35,49 in 9 su 9 nei soli salienti e in 4 su 6 nella partita intera, a parita' di seme. Nel primo battito senza motore il pallone resta dov'e'. */
+        if(MOTORE870&&!motoreRef.current&&!primo3053Ref.current&&phaseRef.current==='playing'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3053)){primo3053Ref.current=true;return b;}
         /* [7.525.0] CALCIO D'INIZIO ambientale: allo scadere del conto il pallone RIPARTE dal centro
            (riposizionamento voluto, come lo snap di scena) e la trama rinasce col possesso nuovo. */
         /* [7.573.0 — LA RIPARTENZA DAL CENTRO ASPETTA CHE IL GOL SI SIA VISTO]
