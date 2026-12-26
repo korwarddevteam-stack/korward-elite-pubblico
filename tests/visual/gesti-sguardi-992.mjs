@@ -45,7 +45,7 @@ async function carriera(page) {
 }
 /* ── UFFICIO ── */
 async function ufficio(rosso) {
-  const { ctx, page, errs } = await pagina(([s, r, r1224]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; window.__CPM_NO_G1026 = 1; if (r1224) window.__CPM_NO_G1224 = 1;/* [giro 1224] braccio rosso: l'alzata dell'avambraccio di prima (0,45 rad), che con la statura vera del 1096 porta la mano a 0,070 *//* [giro 1026] il gesto del mister seduto e' spento per scelta di Antonio (15/12, «solo le mani dalla scrivania»): vive solo col rosso del 1026, e qui si controlla che quel codice resti sano; le mani ferme le giudica spogliatoio-1026 */ if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso, R1224]);
+  const { ctx, page, errs } = await pagina(([s, r, r1224]) => { window.__CPM_GLB = true; window.__CPM_UFFICIO862 = 1; window.__CPM_NO_G1026 = 1; if (r1224) window.__CPM_NO_G1224 = window.__CPM_NO_G2977 = 1;/* [giro 1224] braccio rosso: l'alzata dell'avambraccio di prima (0,45 rad), che con la statura vera del 1096 porta la mano a 0,070 *//* [giro 1026] il gesto del mister seduto e' spento per scelta di Antonio (15/12, «solo le mani dalla scrivania»): vive solo col rosso del 1026, e qui si controlla che quel codice resti sano; le mani ferme le giudica spogliatoio-1026 */ if (r) window.__CPM_NO_G992 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso, R1224]);
   await carriera(page); await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(600);
   await page.evaluate(() => window.__CPM_CAREER.misterUfficio862('panchina'));
   await page.waitForFunction(() => window.__CPM_UFF862 && window.__CPM_UFF862.pronta, null, { timeout: 90000 }).catch(() => {});

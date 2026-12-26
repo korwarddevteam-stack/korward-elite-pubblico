@@ -734,7 +734,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
           </div>}
           {/* Club dei Sogni — tutti i club del gioco. [7.999.49 parte A] in fisarmonica chiusa: il bottone per iniziare non sta più dopo l'elenco dei club */}
           <details style={{marginBottom:0}}>
-            <summary style={{fontSize:FS.caption,color:TH.muted,cursor:"pointer",userSelect:"none",padding:"4px 0"}}>⭐ Club dei sogni (facoltativo){dreamClub?<span style={{color:TH.txGreen,fontWeight:FW.bold}}> · {dreamClub.n}</span>:null}</summary>
+            <summary style={{fontSize:FS.caption,color:TH.muted,cursor:"pointer",userSelect:"none",padding:"4px 0"}}>❤️ Squadra del cuore (facoltativa){dreamClub?<span style={{color:TH.txGreen,fontWeight:FW.bold}}> · {dreamClub.n}</span>:null}</summary>
             <div style={{marginTop:8}}>
             <input
               value={dreamSearch}
@@ -755,7 +755,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
                 );
               })}
             </div>
-            {dreamClub&&<div style={{fontSize:FS.caption,color:TH.txGreen,background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px",border:"1px solid "+TH.bdGreen,display:"flex",alignItems:"center",gap:8}}><TeamBadge team={dreamClub} size={20}/> Il tuo sogno: <strong>{dreamClub.n}</strong> ({dreamClub.lg}). Ce la farai?</div>}
+            {dreamClub&&<div style={{fontSize:FS.caption,color:TH.txGreen,background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px",border:"1px solid "+TH.bdGreen,display:"flex",alignItems:"center",gap:8}}><TeamBadge team={dreamClub} size={20}/><span><strong>{dreamClub.n}</strong> ({dreamClub.lg}). Il tuo procuratore lo saprà.</span></div>}
             </div>
           </details>
           {_pad850&&<div data-cpm="figlio850-testa" style={{padding:"7px 11px",borderRadius:RAD.sm,background:TH.bgGreen,border:"1px solid "+TH.bdGreen,marginBottom:6,fontSize:FS.caption,color:TH.txGreen,lineHeight:1.5}}><strong>👨‍👦 Figlio di {_pad850.nome}</strong>: {_pad850.gol} gol in {_pad850.presenze} presenze e {_pad850.stagioni} stagioni. Stesso cognome, stessa nazionalità ({_pad850.nation}), la sua carnagione.{legacyBonus.statBoost?` Talento di famiglia: +${legacyBonus.statBoost} a tutti gli attributi.`:""}</div>}
@@ -1535,7 +1535,7 @@ function Convocazione848({dati,onChiudi}){
   return(<div data-cpm="convocazione848">
     <style>{"@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}"}</style>
     {dati.scena2461&&_g2461()?<Convocati2461 dati={dati} onChiudi={chiudi}/>:<FestaFine942 dati={dati} onChiudi={chiudi}/>}</div>);}
-if(typeof window!=='undefined'){window.__CPM_CONV848={convocazione848,segnaConvocazione848};}
+if(typeof window!=='undefined'){window.__CPM_CONV848={convocazione848,Scena:Convocazione848,segnaConvocazione848};}
 /* [giro 2461 · PO-2688, Antonio 25/12 «Le convocazioni in nazionale in particolare per le fasi finali di un torneo devono essere
    molto coinvolgenti e scenografiche!»] LA LISTA DEI CONVOCATI IN DIRETTA. Misurato su main: la fase finale di un Europeo/Mondiale e
    la prima chiamata avevano la stessa scheda di 3,4 s della festa di fine partita (coriandoli, bandiera, due numeri). Ora sono una
@@ -1691,7 +1691,7 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
     girone:nomiOpp.map(o=>({n:o,f:(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️"}))};}catch(_e){return null;}}
 const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
   "@keyframes cpm2461Flash{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}"+
-  "@keyframes cpm2461Ticker{from{transform:translateX(100%)}to{transform:translateX(-100%)}}"+
+  "@keyframes cpm2461Ticker{from{transform:translateX(8px)}to{transform:translateX(-100%)}}"+
   "@keyframes cpm2461Zoom{0%{opacity:0;transform:scale(1.18);letter-spacing:5px}100%{opacity:1;transform:none;letter-spacing:2px}}"+
   "@keyframes cpm2461Eroe{0%{box-shadow:0 0 0 0 rgba(252,211,77,0.9)}60%{box-shadow:0 0 0 10px rgba(252,211,77,0)}100%{box-shadow:0 0 22px 2px rgba(252,211,77,0.45)}}"+"@keyframes cpm2461Lampo{0%{opacity:.85}100%{opacity:0}}"+
   "@keyframes cpm2461Flip{0%{transform:perspective(700px) rotateY(88deg);opacity:0}60%{opacity:1}100%{transform:perspective(700px) rotateY(0deg)}}"+
@@ -1723,16 +1723,17 @@ function Convocati2461({dati,onChiudi}){
       background:"radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 32%,rgba(255,255,255,0) 70%)",opacity:0,
       animation:"cpm2461Flash .55s ease-out "+(d*1.6).toFixed(2)+"s 2"}}/>;});
   const occh={fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase"};
-  const fondo="radial-gradient(120% 60% at 50% 0%,"+S.col+"b0 0%,"+_C2461.fondo+" 64%),radial-gradient(90% 40% at 50% 100%,"+S.col+"55 0%,"+_C2461.fondo+" 70%)";
+  const _giu=_quadri2797()?"flex-end":"center";/* [giro 2797] il disegno sopra, le parole sotto */
+  const fondo=_quadri2797()?sfondo2797("stadio",{c:S.col,c2:S.col2},_C2461.fondo):"radial-gradient(120% 60% at 50% 0%,"+S.col+"b0 0%,"+_C2461.fondo+" 64%),radial-gradient(90% 40% at 50% 100%,"+S.col+"55 0%,"+_C2461.fondo+" 70%)";
   let corpo=null;
-  if(k==="annuncio")corpo=(<div key="an" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+  if(k==="annuncio")corpo=(<div key="an" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
       {flash(9,1)}
       <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>Sala stampa della Federazione · {S.nation}</div>
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both",textTransform:"uppercase"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .7s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.1s both"}}>{S.ct} sta per annunciare i {S.n} convocati.</div>
     </div>);
-  else if(k==="telefono")corpo=(<div key="te" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.lg}}>
+  else if(k==="telefono")corpo=(<div key="te" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.lg}}>
       <div style={{position:"relative",width:120,height:120,display:"flex",alignItems:"center",justifyContent:"center"}}>
         {[0,1].map(i=><span key={"o"+i} style={{position:"absolute",inset:0,borderRadius:RAD.pill,border:"2px solid "+_C2461.oro,animation:"cpm2461Onda 1.2s ease-out "+(i*0.6)+"s infinite"}}/>)}
         <div style={{width:84,height:84,borderRadius:RAD.pill,background:S.col,border:"3px solid "+S.col2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.display,animation:"cpm2461Squillo .7s ease-in-out infinite"}}>📞</div>
@@ -1770,7 +1771,7 @@ function Convocati2461({dati,onChiudi}){
       </div>
     </div>);}
   else if(k==="maglia"){const cog=String(S.eroe).trim().split(/\s+/).slice(-1)[0].toUpperCase().slice(0,12);
-    corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md}}>
+    corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md}}>
       <div style={{position:"relative",animation:"cpm2461Flip .9s cubic-bezier(.2,0,0,1) both",filter:"drop-shadow(0 18px 30px rgba(0,0,0,0.55))"}}>
         <svg width="210" height="236" viewBox="0 0 92 104" aria-hidden>
           <defs><clipPath id="sag2461"><path d="M23 13 Q11 16 7 26 L2 47 L21 49 L21 92 L71 92 L71 49 L90 47 L85 26 Q81 16 69 13 Q59 7 46 6 Q33 7 23 13Z"/></clipPath>
@@ -1785,7 +1786,7 @@ function Convocati2461({dati,onChiudi}){
       <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out .9s both"}}>{S.flag} {S.nation} · numero {S.num} · presenza n. {S.caps+1}</div>
     </div>);}
-  else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+  else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
       {Array.from({length:28},(_, i)=><span key={"st"+i} style={{position:"absolute",left:((i*37+i*i*7)%96+2)+"%",top:((i*17+i*i*3)%48+2)+"%",width:i%5?2:3,height:i%5?2:3,borderRadius:RAD.pill,background:"#ffffff",opacity:.25+((i*13)%6)/10,pointerEvents:"none"}}/>)}
       <div style={{...occh,color:_C2461.fioco,animation:"cpm2461In .4s ease-out"}}>{S.torneo}{S.host?" · "+S.host:""} · la notte prima</div>
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,textTransform:"uppercase",animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .2s both"}}>{S.fase==="final"?"Finale":"Semifinale"}</div>
@@ -1794,16 +1795,16 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.bodyLg,color:_C2461.oro,fontWeight:FW.bold,animation:"cpm2461In .5s ease-out 1.3s both"}}>{S.fase==="final"?"Domani si gioca per il titolo":"Domani c'è in palio la finale"}</div>
     </div>);
   else if(k==="fine"){const oro=S.esito==="campione",arg=S.esito==="finale";
-    corpo=(<div key="fi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
+    corpo=(<div key="fi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
       {oro&&Array.from({length:26},(_, i)=><span key={"cf"+i} style={{position:"absolute",left:((i*37)%100)+"%",top:"-6%",width:5+(i*7)%4,height:(5+(i*7)%4)*1.6,borderRadius:RAD.xs,
         background:["#fcd34d","#f8fafc",S.col,S.col2,"#16a34a","#38bdf8"][i%6],animation:"cpmFesta942 "+(2.2+((i*13)%16)/10).toFixed(2)+"s linear infinite",animationDelay:(-((i*29)%40)/10).toFixed(2)+"s",pointerEvents:"none"}}/>)}
       {oro&&flash(8,5)}
-      <div style={{fontSize:FS.hero,lineHeight:1,animation:"cpm2461Zoom .8s cubic-bezier(.2,0,0,1) both"}}>{oro?"🏆":arg?"🥈":S.flag}</div>
+      <div style={{fontSize:FS.hero,lineHeight:1,color:oro?_C2461.oro:"#d7dde6",animation:"cpm2461Zoom .8s cubic-bezier(.2,0,0,1) both"}}>{oro?"🏆":arg?(_quadri2797()?"🏅":"🥈"):S.flag}</div>
       <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · "+S.host:""}</div>
       <div style={{fontSize:FS.display,fontWeight:FW.black,lineHeight:1.1,maxWidth:"80%",margin:"0 auto",overflowWrap:"anywhere",textTransform:"uppercase",color:oro?_C2461.oro:arg?"#d7dde6":_C2461.testo,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .3s both"}}>{S.titoloGrande}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .5s ease-out 1s both"}}>{S.flag} {S.nation}{S.opp?(oro?" batte ":" contro ")+S.opp+" "+S.oppFlag:""}</div>
     </div>);}
-  else if(k==="numeri")corpo=(<div key="nu" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.lg,textAlign:"center"}}>
+  else if(k==="numeri")corpo=(<div key="nu" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,gap:SP.lg,textAlign:"center"}}>
       <div style={{...occh,color:_C2461.fioco}}>{S.tuo||("Il tuo "+S.torneo)}</div>
       <div style={{display:"flex",justifyContent:"center",gap:SP.md}}>
         {[[S.gare,S.gare===1?"gara":"gare"],[S.gol,"gol"],[S.voto||"–","voto medio"]].map((v,i)=>(<div key={"nm"+i} style={{flex:1,maxWidth:104,padding:SP.md+"px "+SP.xs+"px",borderRadius:RAD.md,
@@ -1814,7 +1815,7 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
       <div style={{fontSize:FS.subhead,lineHeight:1.4,color:_C2461.testo,maxWidth:330,margin:"0 auto",fontStyle:"italic",animation:"cpm2461In .6s ease-out 1s both"}}>«{S.frase}»</div>
     </div>);
-  else if(k==="cammino")corpo=(<div key="ca" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.sm,maxWidth:320,width:"100%",margin:"0 auto"}}>
+  else if(k==="cammino")corpo=(<div key="ca" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,gap:SP.sm,maxWidth:320,width:"100%",margin:"0 auto"}}>
       <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>Il cammino fin qui</div>
       {(S.cammino||[]).map((x,i)=>(<div key={"cm"+i} style={{display:"flex",alignItems:"center",gap:SP.md,padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.md,
         background:"rgba(255,255,255,0.06)",border:"1px solid "+_C2461.riga,animation:"cpm2461In .4s ease-out "+(0.3+i*0.45).toFixed(2)+"s both"}}>
@@ -1831,13 +1832,13 @@ function Convocati2461({dati,onChiudi}){
       {vig&&S.golT!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2463)&&<div data-cpm="gol2463" style={{textAlign:"center",fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.testo,marginTop:SP.xs,
         animation:"cpm2461In .4s ease-out "+(0.6+(S.cammino||[]).length*0.45).toFixed(2)+"s both"}}>{S.golT>0?"I tuoi gol nel torneo: "+S.golT:"Il tuo primo gol nel torneo può arrivare domani"}{S.capitano?" · con la fascia al braccio":""}</div>}
     </div>);
-  else if(k==="ct")corpo=(<div key="ct" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.lg}}>
+  else if(k==="ct")corpo=(<div key="ct" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.lg}}>
       <div style={{...occh,color:_C2461.fioco}}>Riunione tecnica · albergo della squadra</div>
       <div style={{width:72,height:72,borderRadius:RAD.pill,background:S.col,border:"3px solid "+S.col2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.display}}>📋</div>
       <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.ct}</div>
       <div style={{fontSize:FS.subhead,lineHeight:1.4,color:_C2461.testo,maxWidth:330,fontStyle:"italic",animation:"cpm2461In .6s ease-out .5s both"}}>«{S.frase}»</div>
     </div>);
-  else if(k==="tifosi")corpo=(<div key="tf" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,maxWidth:330,width:"100%",margin:"0 auto"}}>
+  else if(k==="tifosi")corpo=(<div key="tf" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,gap:SP.md,maxWidth:330,width:"100%",margin:"0 auto"}}>
       <div style={{...occh,color:_C2461.fioco,textAlign:"center"}}>{chi?"Sul tuo telefono, dopo il fischio":"Sul tuo telefono, a mezzanotte"}</div>
       {(S.tifosi||[]).map((x,i)=>(<div key={"tf"+i} style={{alignSelf:i%2?"flex-end":"flex-start",maxWidth:"86%",padding:SP.sm+"px "+SP.md+"px",borderRadius:RAD.lg,
         background:i%2?S.col:"rgba(255,255,255,0.10)",border:"1px solid "+(i%2?S.col2:_C2461.riga),animation:"cpm2461In .45s ease-out "+(0.3+i*0.9).toFixed(2)+"s both"}}>
@@ -1845,7 +1846,7 @@ function Convocati2461({dati,onChiudi}){
         <div style={{fontSize:FS.bodyLg,color:_C2461.testo,lineHeight:1.35}}>{x[1]}</div></div>))}
       <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:_C2461.oro,textAlign:"center",animation:"cpm2461In .4s ease-out "+(chi?"2.2s":"3s")+" both"}}>{chi?(S.esito==="campione"?"Una notte da ricordare per sempre.":"Si torna al club. La maglia resta tua."):"Spegni il telefono. Domani tocca a te."}</div>
     </div>);
-  else if(k==="girone")corpo=(<div key="gi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:SP.md,textAlign:"center"}}>
+  else if(k==="girone")corpo=(<div key="gi" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,gap:SP.md,textAlign:"center"}}>
       <div style={{...occh,color:_C2461.fioco}}>{S.torneo}{S.host?" · in "+S.host:""}</div>
       <div style={{fontSize:FS.h,fontWeight:FW.black,color:_C2461.testo}}>Il tuo girone</div>
       <div style={{display:"flex",flexDirection:"column",gap:SP.sm,maxWidth:300,width:"100%",margin:"0 auto"}}>
@@ -1861,7 +1862,7 @@ function Convocati2461({dati,onChiudi}){
     </div>);
   const ultimo=b>=beats.length-1;
   return(
-    <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,display:"flex",flexDirection:"column",
+    <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,color:_C2461.testo,display:"flex",flexDirection:"column",
       padding:"calc(env(safe-area-inset-top,0px) + "+SP.md+"px) "+SP.lg+"px calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",boxSizing:"border-box",overflow:"hidden",cursor:"pointer",userSelect:"none"}}>
       <style>{_CSS2461}</style>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44}}>
@@ -1871,7 +1872,7 @@ function Convocati2461({dati,onChiudi}){
       </div>
       {(torneo||vig||chi)&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
-        <div style={{flex:1,background:"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
+        <div style={{flex:1,background:_quadri2797()?"rgba(8,12,24,0.88)":"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
             {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
         </div>
@@ -4910,7 +4911,7 @@ const ICO2797={
   tutti:"M8.500 6h11.500M8.500 12h11.500M8.500 18h11.500M4 6h.5M4 12h.5M4 18h.5",cessione:"M10 4H5v16h5M14 8l4.500 4-4.500 4M18.500 12H9",investi:"M4 18l5-6 4 3 7-9M15 6h5v5",cerca:"M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l5 5",
   immagine:"M4 10v4h3l8 4.500v-13L7 10zM18 9.500c1.300 1.500 1.300 3.500 0 5",silenzio:"M4 10v4h3l7 4v-12L7 10zM17.500 9.800l4 4.400M21.500 9.800l-4 4.400",guida:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 11v5.500M12 7.500v.3",voci:"M4 5h16v11h-8.500L7 20v-4H4z",accademia:"M3 9.500L12 5l9 4.500-9 4.500zM7 12v4.500c2.500 2 7.500 2 10 0V12M21 9.500V15",auto:"M3.500 16.500v-3.500l2-1 2-4.500h7.500l3 4.500 2.500 1v3.500zM7.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M16.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M6 12h11.500",barca:"M3.500 16h17l-2.500 4H6zM11.500 13V3.500L5 13zM14 13h5l-5-7z",mano:"M12 19.500c-5-3.500-8-6.300-8-10A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2c0 3.700-3 6.500-8 10z",
   tavola:"M7 3.500V9a2 2 0 0 0 4 0V3.500M9 11v9.500M16.500 20.500v-7.500h-2.500c0-5 .5-8 2.500-9.500z",mare:"M12 4.500a8 8 0 0 1 8 7.500H4a8 8 0 0 1 8-7.500M12 12v8.500M6 20.500h12M12 3.500v1",arte:"M4 5h16v14H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 4.500M15.500 8.500h.5",hotel:"M6 20.500V4h12v16.500M4 20.500h16M9.500 8h1M13.500 8h1M9.500 12h1M13.500 12h1M10.500 20.500V16h3v4.500",chiuso:"M6 11h12v9.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",compra:"M5 8.500h14l-1 11.500H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"};
-ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
+Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
@@ -5089,7 +5090,9 @@ function dove2797(t){t=String(t||"").toLowerCase();
   if(/allena|mister|preparator|partitella|seduta|palestra|campo sint|fisioterap|infermeria|recuper/.test(t))return"campo";if(/casa|famiglia|madre|padre|mamma|papà|figli|cena|amic|città|quartiere|notte|social|telefon|post |ristorante|ragazz|compagna|vacanz|auto/.test(t))return"citta";return"stadio";}
 /* chi si vede: il mister, il procuratore o il presidente se nel testo parlano loro, altrimenti tu */
 function parla2797(t,p){t=String(t||"").slice(0,90).toLowerCase();return/mister|allenatore/.test(t)?chi2797("esame",p):/procuratore|agente/.test(t)?chi2797("procuratore",p):/presidente/.test(t)?chi2797("presidente",p):chi2797("",p);}
-const DI2797={player:null};
+const DI2797={player:null},_quadri2797=()=>_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);
+/* lo stesso luogo come fondo di una schermata intera (vigilia, fine della Coppa, attesa della partita): in alto si vede, sotto le scritte e' scuro */
+const sfondo2797=(che,c,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"80 0,"+buio+"40 14%,"+buio+"26 38%,"+buio+"73 58%,"+buio+" 80%),"+luogo2797(che,c)+(typeof window!=="undefined"&&window.innerWidth>=700?" center top/auto 100% repeat-x,":" center top/auto 74% no-repeat,")+buio;
 function Quadro2797({q,testa2797}){const rif=useRef(null),[h,setH]=useState(null),p=DI2797.player,club=(p&&p.club)||club2940(),v=q||{},chi=v.chi===undefined?(testa2797&&testa2797.chiave?{tipo:testa2797.tipo||"giocatore",chiave:testa2797.chiave,tinta:testa2797.tinta||((testa2797.tipo||"giocatore")==="giocatore"?club.c:"#27303f")}:p?chi2797("",p):null):v.chi;
   React.useLayoutEffect(()=>{const io=rif.current,velo=io&&io.parentElement,pan=velo&&velo.querySelector(".cpm-pan150");if(!pan)return;
     const m=()=>{const z=velo.getBoundingClientRect(),r=pan.offsetTop;const k=velo.offsetHeight&&z.height?r:0;setH(x=>x!==null&&Math.abs(x-k)<2?x:k);};m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(pan);ro.observe(velo);}window.addEventListener("resize",m);return()=>{if(ro)ro.disconnect();window.removeEventListener("resize",m);};},[]);
@@ -5152,6 +5155,23 @@ function Settimana2794({cs,passi,gara,club}){const _av=gara&&CLUBS.find(x=>x.id=
     {av?<span style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.4}}>Nessuna partita: quando vuoi, vai avanti.</span>:<Passi2545 passi={passi} style={{justifyContent:"flex-start",marginTop:4}}/>}
   </section>);}
 /* il fondo di ogni scheda: il passo da fare e la freccia del tempo, sulla stessa riga */
+/* [giro 3005 · PO-3232 · Antonio 26/12 13:34 «Il sostieni il progetto ed il problema/idee è molto nascosto. Migliora anche il menù opzioni»] nel filo i due
+   servizi stavano solo dentro Opzioni: ora sono una riga in Adesso, sotto la testata delle settimane, e i primi due riquadri di Opzioni. «Sostieni»
+   compare con la regola di sempre (`donazioneVisibile260`). Rosso __CPM_NO_G3005 = com'era. */
+const _g3005=()=>_F2794()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3005);
+const servizi3005=()=>[donazioneVisibile260()&&{k:"sostieni",ico:"cuore",t:"Sostieni il progetto",s:"Aiuti il gioco a crescere",f:openDonation,col:TINTE.oro},{k:"segnala",ico:"idea",t:"Problemi e idee",s:"Scrivi a chi fa il gioco",f:apriSegnala1573}].filter(Boolean);
+function Servizi3005(){return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",gap:SP.sm,marginBottom:_sb(SP.sm)}}>
+  {servizi3005().map(v=><button key={v.k} type="button" data-servizio={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"4px 8px",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"left",gap:7,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,lineHeight:1.2,cursor:"pointer"}}><Ico2797 k={v.ico} d={18} col={v.col||TINTE.sec}/><span style={{minWidth:0}}>{v.t}</span></button>)}</nav>);}
+/* Una riga di Opzioni: disegno, nome, a cosa serve. Tutte uguali, alte almeno 52. */
+function Riga3005({v,prima}){return(<button type="button" data-cpm={v.cpm} data-riga3005={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:52,padding:"7px 14px",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
+  <Ico2797 k={v.ico} d={22} col={TINTE.sec}/>
+  <span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.25}}>{v.t}</span>{v.s&&<span className="cpm-num" style={{display:"block",fontSize:FS.caption,color:TINTE.sec,lineHeight:1.35}}>{v.s}</span>}</span>
+  <span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.bodyLg,lineHeight:1}}>›</span></button>);}
+function Gruppo3005({t,righe,ordine,children}){const R=(righe||[]).filter(Boolean);return R.length||children?<section data-gruppo3005={t} style={{order:ordine,flexShrink:0}}>
+  <h2 style={{margin:"0 2px 6px",...fsTV(FS.bodyLg,FW.bold),lineHeight:1.2,color:TINTE.testo}}>{t}</h2>
+  {children||<div style={{borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>{R.map((v,i)=><Riga3005 key={v.k} v={v} prima={!i}/>)}</div>}</section>:null;}
+function Cima3005(){return(<div data-cpm="cima3005" style={{order:-3,flexShrink:0,display:"flex",gap:SP.sm}}>{servizi3005().map(v=><button key={v.k} type="button" data-cpm={v.k==="segnala"?"segnala1573-opzioni":"sostieni3005"} onClick={v.f} className="cpm-press cpm-focus" style={{flex:(v.k==="sostieni"?"1.18":"1")+" 1 0",minWidth:0,minHeight:60,padding:"10px 11px",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:3,borderRadius:RAD.lg,border:"1px solid "+(v.col||TINTE.bordo),background:"var(--f2797,"+TINTE.sup+")",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
+  <span style={{display:"flex",alignItems:"center",gap:6,...fsTV(FS.bodyLg,FW.bold),lineHeight:1.15}}><Ico2797 k={v.ico} d={20} col={v.col||TINTE.testo}/>{v.t}</span><span style={{fontSize:FS.small,lineHeight:1.3}}>{v.s}</span></button>)}</div>);}
 function Barra2794({bassa,cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:bassa?44:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"3px 10px",minWidth:0};
   const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?(cs.riposo?"niente partita":"poi la partita"):cs.sub;
@@ -5210,7 +5230,8 @@ const VISTE2810={
   trofei:{t:"Trofei e premi",da:"storia",p:["profilo-trofei","s24-record-premi-personali","profilo-corsa-premi","profilo-mvp-mese","profilo-maglie868"]},
   stagioni:{t:"Stagioni",da:"storia",p:["profilo-timeline","s24-statistiche-carriera","profilo-biografia"]},
   record:{t:"Record",da:"storia",p:["profilo-record","s24-record-di-carriera","CardGolTappe435"]},
-  imprese:{t:"Imprese",da:"storia",p:["CardSfide390","profilo-milestone","profilo-achievement","s24-modalita-sfida","CardDieciAnni447","profilo-club-sogni"]},
+  imprese:{t:"Imprese",da:"storia",p:["CardSfide390","profilo-milestone","profilo-achievement","s24-modalita-sfida","CardDieciAnni447"]},
+  cuore:{t:"La squadra del cuore",b:"Squadra del cuore",da:"storia",p:["profilo-club-sogni"]},
   ricordi:{t:"Diario e ricordi",da:"storia",p:["profilo-diario","profilo-memoria","profilo-match-cuore","CardCartoline383","s24-la-citta-ti-ricorda","primavera-saluta-1135","primavera-2551"],resto:1},
   persone:{t:"Persone",da:"storia",p:["profilo-rivale","profilo-allenatori","profilo-stampa","Famiglia857"]},
   tifosi:{t:"Tifosi",da:"storia"},
@@ -5273,7 +5294,7 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
   const di=k=>{const d=VISTE2810[k];return (d.p||[]).flatMap(id=>P.filter(x=>x.k===id)).concat(d.resto?P.filter(x=>!note.has(x.k)):[]);};
   if(typeof window!=="undefined"&&window.__CPM_V2810)window.__CPM_V2810={vista:v,pezzi:P.map(x=>x.k),resto:P.filter(x=>!note.has(x.k)).map(x=>x.k)};
   if(v==="attributi")return <Attributi2810 player={player} vai={vai} onStaff={onStaff} ruolo={di("ruolo").length>0}/>;
-  if(v==="storia"){const H=player.history||[],club=new Set(H.map(h=>h&&h.club).filter(Boolean)).size,gol=Math.max(0,(player.records||{}).topSeasonGoals||0,...H.map(h=>(h&&h.goals)||0)),D=(player.diary||[]).length,r=player.rival,c=k=>di(k).length>0,porta=(k,t,s,x)=>c(k)&&{k,t,s,f:()=>vai(k),...x},pari=["stagioni","record","imprese","ricordi","persone"].filter(c).length%2===1;
+  if(v==="storia"){const H=player.history||[],club=new Set(H.map(h=>h&&h.club).filter(Boolean)).size,gol=Math.max(0,(player.records||{}).topSeasonGoals||0,...H.map(h=>(h&&h.goals)||0)),D=(player.diary||[]).length,r=player.rival,c=k=>di(k).length>0,porta=(k,t,s,x)=>c(k)&&{k,t,s,f:()=>vai(k),...x},pari=["stagioni","record","imprese","ricordi","persone","cuore"].filter(c).length%2===1;
     return(<div data-cpm="storia2810"><Bacheca2810 player={player} onApri={c("trofei")?()=>vai("trofei"):null}/>
       <Porte2794 voci={[
         porta("stagioni","Stagioni",H.length?(H.length===1?"1 conclusa":H.length+" concluse")+(club>1?", "+club+" club":""):"La prima è in corso"),
@@ -5281,8 +5302,9 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
         porta("imprese","Imprese",(player.achievements||[]).length+" su "+ACHIEVEMENTS.length),
         porta("ricordi","Diario",D?(D===1?"1 pagina":D+" pagine")+" e i ricordi":"Quello che ti è successo"),
         porta("persone","Persone",r&&r.name?"Il tuo rivale è "+r.name:"Allenatori e giornalisti"),
-        _g853()&&{k:"tifosi",largo:pari?0:1,t:"Tifosi",s:fmtSeguaci853(seguaci853(player))+" seguaci",f:()=>vai("tifosi")},
-        porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:1})]}/></div>);}
+        porta("cuore","Squadra del cuore",(cuore2280(player)||{club:{}}).club.n),
+        _g853()&&{k:"tifosi",largo:pari||c("ritiro")?0:1,t:"Tifosi",s:fmtSeguaci853(seguaci853(player))+" seguaci",f:()=>vai("tifosi")},
+        porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:pari?1:0})]}/></div>);}
   const L=di(v);
   return(<div data-cpm="vista2810" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
     {v==="tifosi"?<SocialProfilo853 player={player} setPlayer={setPlayer}/>

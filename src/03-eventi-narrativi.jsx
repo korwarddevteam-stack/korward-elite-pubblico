@@ -2231,7 +2231,7 @@ const CAREER_MOMENTS=[
   {id:"cm_sogno_sfumato",name:"Il Sogno Sfumato",
    trigger:(p)=>!!(p.dreamClub&&(p.season||1)>=4&&(p.week||1)<=6&&!(p.history||[]).some(h=>h.clubId===p.dreamClub?.id)&&p.club?.id!==p.dreamClub?.id)/* [7.161.0 BASSA] «il colpo dell'estate» solo a inizio stagione */,
    prob:0.05,
-   txt:"🌟 Il tuo Club dei Sogni annuncia il colpo dell'estate. Non sei tu. Guardi il comunicato in silenzio.",
+   txt:"❤️ La tua squadra del cuore annuncia il colpo dell'estate. Non sei tu. Guardi il comunicato in silenzio.",
    choices:[
      {txt:"💪 «Ci arriverò. A modo mio.»",ef:{morale:7,form:8},mem:"Quando il sogno sembrò sfumare, trasformasti la delusione in carburante."},
      {txt:"😔 «Forse non era destino.»",ef:{morale:-8},mem:"Quella notizia ti tolse il fiato."},

@@ -1226,8 +1226,18 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3186 | 26/12 | giro 2959: il rallentatore dell'esito entra a poco a poco | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3192 | 26/12 | giro 2965: il tiro del compagno parato arriva sui guanti del portiere | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3197 | 26/12 | giro 2970: passaggio intercettato: la camera resta dietro l'eroe verso la porta | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3212 | 26/12 | giro 2985: un doppio tocco su «Gioca» non copre più il campo 2D tra un'azione e l'altra | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3198 | 26/12 | giro 2971: nell'esultanza il compagno non copre più lo schermo | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3113 | 26/12 | giro 2886: il tasto Partita in tribuna dice quale gara si salta | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3232 | 26/12 | giro 3005: Adesso: Sostieni il progetto e Problemi e idee sempre in vista | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3233 | 26/12 | giro 3006: Opzioni rifatte per gruppi | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3234 | 26/12 | giro 3007: Opzioni: gruppi e voci più chiari | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-2507 | 26/12 | giro 2280: il procuratore conosce già la squadra del cuore | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3187 | 26/12 | giro 2960: via la lineetta scura sul collo sotto l'orecchio | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3188 | 26/12 | giro 2961: stempiati: capelli davanti all'orecchio uniti alla basetta | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3193 | 26/12 | giro 2966: il compagno servito lontano calcia col pallone sul piede, niente testa da 40 metri | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3202 | 26/12 | giro 2975: alla prima parata il volto dell'autista è già pronto, giacche disegnate una volta | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3203 | 26/12 | giro 2976: vestire i corpi 3D costa circa il 28% di processore in meno | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

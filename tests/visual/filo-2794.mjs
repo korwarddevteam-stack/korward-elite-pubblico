@@ -40,7 +40,9 @@ const op = async () => { while (i < lavori.length) { const [[W, H, T], [nome, sa
     if (m.lato > 1) cade('F', `${qui}: scorre di lato ${m.lato}`); if (!ROSSO && m.bassi.length) cade('F', `${qui}: bassi ${m.bassi.join(', ')}`); if (!ROSSO && m.nomi.length) cade('F', `${qui}: nomi vecchi ${JSON.stringify(m.nomi)}`); return m; };
   let m = await giudica('adesso'); if (ROSSO && m.pezzi) cade('spento', `${id}: ${m.pezzi} pezzi del filo a interruttore spento`);
   if (!(m.filo && m.filo[1] < 40 && m.ora && m.ora[0] >= 0 && m.ora[2] <= W)) cade('D', `${id}: filo ${JSON.stringify(m.filo)} adesso ${JSON.stringify(m.ora)}`);
-  let n = 0; while (m.dopo && n < 12) { if (m.momenti !== 1 || !(m.mom && m.mom[1] < H * 0.3)) cade('C', `${id}: ${m.momenti} momenti, in testa a ${m.mom && m.mom[1]}`); n++; await page.evaluate(() => document.querySelector('[data-cpm="momento2794-dopo"]').click()); await sleep(250); m = await guarda(page); }
+  /* [giro 3005] sopra la scelta stanno solo la testata e la riga «Sostieni · Problemi e idee», chiesta da Antonio il 26/12: la riga si toglie dal conto, il limite della testata resta 30% */
+  const riga3005 = await page.evaluate(() => { const e = document.querySelector('[data-cpm="servizi3005"]'); return e ? Math.min(66, Math.round(e.getBoundingClientRect().height) + 10) : 0; });
+  let n = 0; while (m.dopo && n < 12) { if (m.momenti !== 1 || !(m.mom && m.mom[1] - riga3005 < H * 0.3)) cade('C', `${id}: ${m.momenti} momenti, in testa a ${m.mom && m.mom[1]}`); n++; await page.evaluate(() => document.querySelector('[data-cpm="momento2794-dopo"]').click()); await sleep(250); m = await guarda(page); }
   scelte += n; if (n && !m.riprendi) cade('C', `${id}: ${n} scelte lasciate e nessun «Riprendi»`); if (ROSSO && !m.momenti) cade('C', id + ': nessun momento');
   if (!ROSSO) for (const k of [1, 2, 3]) { await scheda(page, k); await sleep(350); const s = await giudica(SCHEDE[k]);
     if (!s.porte.length) cade('E', `${id}: ${SCHEDE[k]} senza porte`);
