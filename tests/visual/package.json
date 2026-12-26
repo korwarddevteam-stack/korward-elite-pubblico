@@ -2353,6 +2353,7 @@
     "vivaio-piedi-2837": "node vivaio-piedi-2837.mjs",
     "viso-autista-2839": "node viso-autista-2839.mjs",
     "chiavi-solo-2868": "node chiavi-solo-2868.mjs",
+    "grembo-2869": "node grembo-2869.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
