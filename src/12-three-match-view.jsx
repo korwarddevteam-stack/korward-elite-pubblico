@@ -2572,7 +2572,12 @@ const _CERCHI2026=()=>typeof window!=='undefined'&&window.__CPM_NO_G2026?'hy':`(
    sulla posizione a riposo: profilo lungo la spalla, cerniera coi dentini e il cursore (via il profilo sul fianco: di faccia erano due schegge chiare sotto le ascelle), colletto largo uguale; e prende pieghe e cuciture della stoffa. k1742: giacca, profilo, colletto, cerniera.
    Rosso __CPM_NO_G2091 (la trama di prima) */
 const _g2091=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G2091||window.__CPM_NO_G1741||window.__CPM_NO_G1742));
-const _TUTA2091=`else if(pat1742==9){float su=c.y-1.37+0.30*(ax-0.2);if(su>0.0)k=mix(k,B,COP(0.0095-abs(c.z+0.047)));}`;
+const _TUTA2091=(typeof window!=='undefined'&&window.__CPM_NO_G2861)?`else if(pat1742==9){float su=c.y-1.37+0.30*(ax-0.2);if(su>0.0)k=mix(k,B,COP(0.0095-abs(c.z+0.047)));}`:
+/* [giro 2861 · PO-3088] LA RIGA DELLA TUTA ARRIVA AL POLSO. La riga stava su un piano fisso (z -0,047) ma l'avambraccio a riposo va in avanti: sotto il gomito la riga scivolava dietro e finiva
+   tagliata di netto; il filetto del polsino, dipinto nella trama di prima del 2091, era sparito. Ora dal gomito in giu' la riga segue l'asse gomito-polso (posa di riposo, uguale nei tre livelli
+   di dettaglio) sul lato esterno, e il polsino ha il suo filetto. s = 0 al gomito, 1 al polso. Rosso __CPM_NO_G2861 */
+`else if(pat1742==9){vec3 w=vec3(0.7538,-0.3441,0.5595),q=vec3(ax,c.yz)-vec3(0.3805,1.3322,-0.0592);float s=dot(q,w)/0.2406,t=0.5*(s+sqrt(s*s+0.03)),su=s>0.0?dot(q,vec3(0.4152,0.9097,0.0)):c.y-1.37+0.30*(ax-0.2),co=mix(1.0,0.829,smoothstep(-0.1,0.3,s));
+ if(su>0.0&&s<0.92)k=mix(k,B,COP(0.0095-co*abs(c.z-mix(-0.047,0.0753,t))));if(ax>0.45)k=mix(k,B,COP(0.0024-abs(s-0.922)*0.2406));}`;
 const _ZIP2091=`if(pat1742==9){if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+0.040))-vec2(0.0036,0.0095);k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
 /* [giro 2109 / PO-2336 «migliora tutti i dettagli 3D»] LE RIGHE DELLA MAGLIA SPEZZATE. Ogni riga era uno spicchio d'angolo attorno al busto: dove il petto sporge o rientra lo spicchio si sposta, e da vicino
    la riga faceva una piega a ogni triangolo. E la manica cominciava a 21,3 cm dal centro, non alla cucitura: le righe si interrompevano con uno scalino accanto alla spalla, poi piu' strette di quelle del petto.
