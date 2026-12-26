@@ -38,12 +38,15 @@ const T = {
   esp: ['FC Sarrià', 'SRR', 'FC Tibidabo', 'TBD', 'Sarrià', 'Liga Ibérica'],
   vld: ['FC Pucela', 'PUC', 'FC Vallisoletano', 'VLS', 'Pucela', 'Liga Ibérica 2'],
   bres: ['FC Leonessa', 'LNS', 'FC Cidneo', 'CDN', 'Leonessa', 'Lega B'],
-  /* [giro 464] classe A fuori dalla Championship. [giro francesi 25/12] mon e pau NON sono piu' qui: restano FC Monegasca / FC Pauese (Antonio: nomi francesi identici ai veri) */
+  /* [giro 464] classe A fuori dalla Championship */
+  avl: ['FC Aston', 'AST', 'FC Heathmoor', 'HTM', 'Aston', 'Premier Division'],
   atm: ['AT Manzanares', 'ATM', 'FC Meseta Sur', 'MSU', 'Manzanares', 'Liga Ibérica'],
+  bay: ['FC Munchen', 'MUC', 'FC Alpenland', 'APL', 'Munchen', 'Deutsche Liga'],
+  s04: ['FC Emscher 04', 'EMS', 'FC Emschertal', 'EMT', 'Emscher 04', 'Deutsche Liga 2'],
   sal: ['FC Salernum 1919', 'SLR', 'FC Costiera', 'CST', '1919', 'Lega B'],
 };
 /* [giro 464] stadi: main 7.999.220 / giro 453 */
-const STADI = { sal: ['Stadio Salernum', 'Stadio della Costiera'] };
+const STADI = { avl: ['Aston Park', 'Heathmoor Park'], sal: ['Stadio Salernum', 'Stadio della Costiera'], bay: ['München Arena', 'Alpenland Arena'] };
 const RESTANO = { lut: 'FC Dunmere', wba: 'FC Tipworth', sto: 'FC Kilnford', nor: 'FC Broadmere', ips: 'FC Orwick', car: 'FC Llanmere' };
 const PREF = process.env.CPM_FOTO_PREF || '460';
 const ids = Object.keys(T);
@@ -133,7 +136,8 @@ try {
     await ctx.close();
   }
   /* D · classifiche a schermo, telefono 390x844 dsf 2 */
-  for (const [lega, eroe, tag] of [['Premier Division', 'che', 'premier'], ['Championship', 'lut', 'championship'], ['Liga Ibérica', 'vill', 'liga-iberica'], ['Lega B', 'sal', 'lega-b']]) {
+  for (const [lega, eroe, tag] of [['Premier Division', 'avl', 'premier'], ['Championship', 'lut', 'championship'], ['Liga Ibérica', 'vill', 'liga-iberica'], ['Lega B', 'sal', 'lega-b'],
+    ['Deutsche Liga', 'bay', 'deutsche-liga']]) {
     const { page, ctx, errs } = await apri(b, port, { flags, dsf: 2 });
     await page.evaluate(([lega, eroe]) => { const la = CLUBS.filter(c => c.lg === lega); const st = initStandings(la).map(r => { const g = 19, w = Math.round(g * r.p / 140), dr = Math.min(g - w, 5); return { ...r, played: g, wins: w, draws: dr, losses: g - w - dr, gf: w * 2 + dr, ga: (g - w) * 1, gd: w * 2 + dr - (g - w), pts: w * 3 + dr }; });
       const me = la.find(c => c.id === eroe); window.__CPM_CAREER.patch({ club: { ...me, isU18: false }, standings: st }); }, [lega, eroe]);
