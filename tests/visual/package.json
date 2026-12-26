@@ -2350,6 +2350,7 @@
     "passo-ritiro-2834": "node passo-ritiro-2834.mjs",
     "viso-serata-2835": "node viso-serata-2835.mjs",
     "fisio-schiena-2836": "node fisio-schiena-2836.mjs",
+    "vivaio-piedi-2837": "node vivaio-piedi-2837.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
