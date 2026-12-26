@@ -607,6 +607,7 @@ function Famiglia857({player,id}){
 }
 function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
   React.useEffect(()=>{try{if(typeof prepara233!=='function')return;const visto=(()=>{try{return localStorage.getItem('cpm-intro-seen')==='1';}catch(_e){return true;}})();if(!visto&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)){if(typeof _g2995==='function'&&_g2995()){if(typeof dopoVolti3003==='function')dopoVolti3003(filmato2995);else filmato2995();}/* [giro 2995] l'apertura e' un filmato: si chiede qui, e i suoi vecchi corpi 3D non si caricano piu' */else prepara233('intro');}prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] chi crea un calciatore sta per vedere il video iniziale e il provino: i loro corpi si chiedono qui, con la pillola d'avanzamento, mentre sceglie nome e aspetto */
+  React.useEffect(()=>creazione3017(),[]);/* [giro 3017 PO-3244] mentre si sceglie il nome si preparano i volti del primo provino */
   const _pad850=(!_no850()&&legacyBonus&&legacyBonus.famiglia&&legacyBonus.famiglia.padre)||null;const _cog850=_pad850?_pad850.cognome:"";
   const _max850=_pad850?Math.max(3,NOME_MAX115-_cog850.length-1):NOME_MAX115;
   const[name,setName]=useState(""),[nation,setNation]=useState(_pad850?_pad850.nation:"Italia"),[avatarId,setAvatarId]=useState(_pad850?(_pad850.avatarId|0):0),[page,setPage]=useState(0),[voltoVar,setVoltoVar]=useState(0);
@@ -835,6 +836,7 @@ function OffersScreen({player,trialStats,onChoose}){
     return _v?[_v,..._l.filter(c=>c.id!==_v.id)]:_l;});
   const _vid850=(!_no850()&&player&&player.famiglia&&player.famiglia.padre&&player.famiglia.padre.vivaioId)||null;
   const[prom915]=useState(()=>_g915()?promesseOfferte915(offers,player):[]);/* [giro 915] promesse calcolate una volta, passate alla scelta */
+  useEffect(()=>{const t=setTimeout(()=>scaldaOfferte3017(player,offers,prom915),800);return()=>clearTimeout(t);},[]);// eslint-disable-line — [giro 3017 PO-3244] i volti dei club che ti cercano
   const _pt201=Math.round(perf*10)/10,_manca201=Math.max(0,Math.floor(50-perf)+1);
   const _lg201=[...new Set(offers.map(o=>o.lg).filter(Boolean))].join(" e ");
   /* [giro PO-1178] UNA FRASE BREVE, senza formule: «Con 1 gol e media 6,4 ti cercano due club di Primavera 2. Per i club più forti serviva un provino migliore.» Stessa forma nei due casi. */
@@ -917,10 +919,11 @@ const TRIAL_OPPONENTS=[
 ];
 /* [giro 85 bassa] «Manca ancora 2 provini»: concordanza col numero. Rosso __CPM_NO_PICCOLI85 = la frase di prima. */
 function provinoMancano85(n){const r=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85);return (r||n===1?"Manca":"Mancano")+" ancora "+n+" "+(n===1?"provino":"provini");}
+const GRANATA3017={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};/* [giro 3017] fuori dalla schermata: la usa anche chi prepara i volti */
 function TrialFlow({player:initPlayer,onComplete,resume}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] la schermata del provino chiede i modelli della partita che sta per aprirsi, se non sono gia' in volo (pillola d'avanzamento) */
   // Sprint PROV — la squadra dell'eroe ai provini è in GRANATA
-  const _granata={id:"trial-hero",n:"Selezione Granata",name:"Selezione Granata",a:"GRA",abbr:"GRA",p:50,c:"#7a1f2b",col:"#7a1f2b",c2:"#e8c98f",nat:"🇮🇹",lg:"Provini"};
+  const _granata=GRANATA3017;
   const[player,setPlayer]=useState(()=>({...initPlayer,club:_granata}));
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G2308))pubblicaEroe23(player);/* [giro 2308 PO-2535] volto, altezza e peso scelti alla creazione gia' dal primo provino */
   /* [7.330.0 collaudo PO «se non termino i provini non viene salvata la carriera»] i provini RIPRENDONO da dove
@@ -932,7 +935,8 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
      e l'append ha la guardia. */
   const _res0=(resume&&Array.isArray(resume.res))?resume.res.slice(0,3):[];
   const[trialNum,setTrialNum]=useState(()=>Math.min(_res0.length,2)),[results,setResults]=useState(()=>_res0),[phase,setPhase]=useState(()=>(_res0.length>=3&&!_no115("20"))?"post":_g3000(3001)?"match":"pre");/* [giro 115 G184-20] tre risultati salvati = si riapre sul riepilogo (che ora resta a schermo), non sul provino 3 */
-  const[oppList]=useState(()=>{try{if(resume&&Array.isArray(resume.opps)&&resume.opps.length===3){const l=resume.opps.map(id=>TRIAL_OPPONENTS.find(o=>o.id===id)).filter(Boolean);if(l.length===3)return l;}}catch(_e){}return shuffle(TRIAL_OPPONENTS).slice(0,3);});
+  const[oppList]=useState(()=>{try{if(resume&&Array.isArray(resume.opps)&&resume.opps.length===3){const l=resume.opps.map(id=>TRIAL_OPPONENTS.find(o=>o.id===id)).filter(Boolean);if(l.length===3)return l;}}catch(_e){}return avversari3017(true)||shuffle(TRIAL_OPPONENTS).slice(0,3);});
+  useEffect(()=>{if(phase!=="post"||trialNum>=2)return;const t=setTimeout(()=>scaldaProvino3017(player,oppList[trialNum+1]),1200);return()=>clearTimeout(t);},[phase,trialNum]);// eslint-disable-line — [giro 3017 PO-3244] sul riepilogo si preparano i volti del provino dopo
   useEffect(()=>{try{let _sl=null;try{const _pv=JSON.parse(safeLS.get("cpm-trial-prog")||"null");if(_pv&&Number.isInteger(_pv.slot))_sl=_pv.slot;}catch(_e2){}safeLS.set("cpm-trial-prog",JSON.stringify({ph:"trial",p:initPlayer,tn:trialNum,res:results,opps:oppList.map(o=>o.id),slot:_sl}));}catch(_e){}},[trialNum,results]);// eslint-disable-line — [7.330.0] persistenza avanzamento provini · [7.332.0] lo SLOT dell'envelope precedente si PRESERVA (TrialFlow non conosce currentSlot; perderlo = firma su slot 0 = carriera sovrascritta)
   const opp=oppList[trialNum]||oppList[0];
   const _kbHint=(typeof window!=="undefined"&&window.matchMedia&&!window.matchMedia('(hover: none)').matches);/* [7.331.0 collaudo PO «elimina da cellulare la scritta Enter!»] l'hint tastiera esiste solo dove esiste una tastiera */

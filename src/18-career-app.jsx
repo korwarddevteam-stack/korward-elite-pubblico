@@ -2510,9 +2510,9 @@ const getThisWeekMatchday=()=>{
   React.useEffect(()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G2356||typeof preparaTeste502!=='function'||typeof nomiPartita2356!=='function')return;
     if(screen!=="dashboard"||tab!=="dashboard")return;if(player.injured||player.isSuspended||player.contractExpired)return;
     const md=getThisWeekMatchday();if(!md||md.played||(md.type&&md.type!=="league"&&md.type!=="cup"))return;if(chiamata912(player))return;
-    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));if(!gioc.length||(gioc[gioc.length-1].simulated===true&&!(typeof _g3016==='function'&&_g3016()&&motivo2789(player,md))))return;/* [giro 3016] chi simula di solito gioca le partite importanti: quelle si preparano lo stesso */
+    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));const _n3017=typeof _g3017==='function'&&_g3017(),_sim3017=!!gioc.length&&gioc[gioc.length-1].simulated===true&&!(typeof _g3016==='function'&&_g3016()&&motivo2789(player,md));if(!_n3017&&(!gioc.length||_sim3017))return;/* [giro 3016] chi simula di solito gioca le partite importanti: quelle si preparano lo stesso. [giro 3017] anche la prima partita della stagione (prima non partiva mai) e, piu' tardi, quella di chi simula: se resta fermo sulla Home sta decidendo, e «Simula» butta la fila */
     const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
-      if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},(+window.__CPM_MS2356)||3000);
+      if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},_sim3017?((+window.__CPM_MS2356)*2||8000):(+window.__CPM_MS2356)||3000);
     return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
   const startMatch=(resumeSnap=null)=>{
     if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
