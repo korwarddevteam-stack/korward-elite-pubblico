@@ -35,3 +35,4 @@ Con le scene nuove due guardiani a seme fisso erano rossi:
 - `difesa-220`: «l'eroe non arriva mai entro 4 u dal portatore». Il guardiano campiona a orologio (150 ms). Misurato a passo fisso su 23 scene difensive, l'eroe parte a 1,8-3 u e arriva a
   0,6-1,7 u sia col 2822 (11 scene) sia senza (12): nessun difetto. Il guardiano gira col 2822 spento nei due bracci, soglia invariata.
 Non girati: gate completo, `partita-vera`.
+Dopo l'unione con la 7.999.740 rifatti e verdi: mappa-unica, test:logic, titolo-momento-2418, ripetizioni-2821, match-sequence, scene-2253 (verde e rosso). Gli altri sono verdi sulla 7.999.738.
