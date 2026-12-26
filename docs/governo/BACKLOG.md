@@ -1182,6 +1182,9 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3129 | 26/12 | giro 2902: via la macchia nera sulla coscia di chi sta seduto | giro (treno 26/12) | FATTO — su main con la 7.999.735 (26/12) | — | — | — | — |
 | PO-3152 | 26/12 | giro 2925: scarpini con fascia del secondo colore, cuciture e linguetta pulita | giro (treno 26/12) | FATTO — su main con la 7.999.735 (26/12) | — | — | — | — |
 | PO-2712 | 26/12 | giro 2485: rapporto sul velo d'ingresso in partita | giro (treno 26/12) | FATTO — su main con la 7.999.735 (26/12) | — | — | — | — |
+| PO-3094 | 26/12 | giro 2867: quando ti prepari a tirare il portiere si mette dal tuo lato | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
+| PO-3153 | 26/12 | giro 2926: camice, giacca e polo disegnati anche di spalle | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
+| PO-3154 | 26/12 | giro 2927: i calzoncini di chi è seduto hanno cavallo, cuciture e ombra fra le gambe | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
