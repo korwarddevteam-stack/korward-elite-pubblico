@@ -1220,6 +1220,14 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3136 | 26/12 | giro 2909: la croce rossa è solo sulla polo bianca di chi cura | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
 | PO-3048 | 26/12 | giro 2821: il titolo dell'highlight non si ripete più (91 titoli) | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
 | PO-3049 | 26/12 | giro 2822: giocate offerte più varie: un'opzione già vista pesa un quarto, scena difensiva in minuti diversi | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
+| PO-3183 | 26/12 | giro 2956: il tiro deviato parte dritto dal piede | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3184 | 26/12 | giro 2957: il gol del compagno entra in rete con la sua velocità | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3185 | 26/12 | giro 2958: il pallone rubato dall'eroe rotola e lui lo raggiunge | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3186 | 26/12 | giro 2959: il rallentatore dell'esito entra a poco a poco | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3192 | 26/12 | giro 2965: il tiro del compagno parato arriva sui guanti del portiere | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3197 | 26/12 | giro 2970: passaggio intercettato: la camera resta dietro l'eroe verso la porta | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3198 | 26/12 | giro 2971: nell'esultanza il compagno non copre più lo schermo | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3113 | 26/12 | giro 2886: il tasto Partita in tribuna dice quale gara si salta | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
