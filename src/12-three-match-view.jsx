@@ -63,6 +63,10 @@ function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */const _p2195
    atterra col pallone al petto a 2,4; catch-4 mani in alto a 0,9, a terra col pallone al petto a 1,8. */
 /* [giro 1687 PO-1914] raccolta da terra: clip mx-goalkeeper-scoop fino a 1,55 s (mani al prato a 0,8 s, quota 0,30; pallone al petto a 1,2), bacino fermo in pianta.
    _PZ1687 = strada del bacino nella clip ogni 0,2 s (cinematica diretta), in frazione di quella fatta quando le mani toccano. */
+/* [giro 2846 PO-3073. Rosso __CPM_NO_G2846, guardiano giro-vicino-2846] LA PANCIA DEL TIRO A GIRO DIPENDE DALLA DISTANZA. Sorgente unica per volo disegnato, tuffo e punto di
+   passaggio (erano tre copie di min(2,6; corda x 0,14)). MISURATO (seme 642, tiro a giro parato, corda 12,5 u): 1,8 u di pancia in mezzo secondo, il pallone rientrava di 5 u
+   sul portiere fermo come telecomandato. Sotto i 18 u di corda la pancia cala fino a un quarto; da fuori area resta quella del 7.231. */
+const _pancia2846=c=>Math.min(2.6,c*0.14)*((typeof window!=='undefined'&&window.__CPM_NO_G2846)?1:Math.max(0.25,Math.min(1,(c-6)/12)));
 const _PZ1687=[0,0.10,0.34,0.62,1,1.28,1.50,1.60,1.62],_pz1687=t=>{const q=Math.max(0,Math.min(7.999,t/0.2)),i=Math.floor(q);return _PZ1687[i]+(_PZ1687[i+1]-_PZ1687[i])*(q-i);};
 const _scoop1687=L=>{const c=(L||[]).find(x=>x&&x.name==='mx-goalkeeper-scoop');if(!c)return null;if(c._f1687)return c._f1687;const d=c.clone();d.name='mx-goalkeeper-scoop-1687';
   const t=d.tracks.find(t=>/(^|\.|\/)pelvis\.position$/.test(t.name));if(t){const v=t.values=t.values.slice();for(let i=3;i<v.length;i+=3){v[i]=v[0];v[i+2]=v[2];}}return c._f1687=d;};
@@ -10112,8 +10116,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            const _cdx=_btX-_arcSrcX,_cdz=_btZ-_arcSrcZ,_cl41=Math.hypot(_cdx,_cdz)||1;
            const _px41=-_cdz/_cl41,_pz41=_cdx/_cl41;/* perpendicolare orizzontale alla corda */
            const _mid41=(_arcSrcZ+_btZ)*0.5;const _sgn41=(_mid41*_pz41>=0)?1:-1;/* pancia verso l'ESTERNO (via dal centro porta) */
-           const _amp41=Math.min(2.6,_cl41*0.14)*_sgn41*Math.sin(_au*Math.PI);
+           const _amp41=_pancia2846(_cl41)*_sgn41*Math.sin(_au*Math.PI);
            ball.position.x+=_px41*_amp41;ball.position.z+=_pz41*_amp41;
+           if(_CPM_TEST&&typeof window!=='undefined'){const W=window.__CPM_G2846=window.__CPM_G2846||[];if(W.length<3000)W.push([P.hlSitKey,+_cl41.toFixed(1),+Math.abs(_amp41).toFixed(2)]);}
          }
          /* [giro 644 PO-828 — IL GOL SUBITO NON PASSA DENTRO L'EROE. Rosso __CPM_NO_G644; guardiano tiro-eroe-644, sonda misura-605]
             MISURATO (misura-605, corpi accesi, esito forzato fail, sul ramo del giro 629): su gi33 («Muro in area! Blocca il tiro») il tiro
@@ -12971,7 +12976,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 223] z del pallone quando la sua x vale xq, sulla STESSA curva che disegna il renderer (IL GIRO GIRA, 7.231): corda
              sorgente→bersaglio + pancia perpendicolare min(2,6;corda·0,14)·sin(u·π) verso l'esterno della porta. Su un tiro obliquo la pancia
              e' quasi tutta lungo x: contarla solo di lato sbagliava il punto di passaggio di 4-5 u (misurato, tiro a giro da z 16). */
-          const _curva223=(sx,sz,tx,tz,curl,f)=>{const cdx=tx-sx,cdz=tz-sz,cl=Math.hypot(cdx,cdz)||1,px=-cdz/cl,pz=cdx/cl,sg=(((sz+tz)*0.5)*pz>=0)?1:-1,A=curl?Math.min(2.6,cl*0.14)*sg:0;
+          const _curva223=(sx,sz,tx,tz,curl,f)=>{const cdx=tx-sx,cdz=tz-sz,cl=Math.hypot(cdx,cdz)||1,px=-cdz/cl,pz=cdx/cl,sg=(((sz+tz)*0.5)*pz>=0)?1:-1,A=curl?_pancia2846(cl)*sg:0;
             const y0=(t==="header")?ball.position.y-0.2:Math.min(ball.position.y,1.0),ty=(ballArcTgtY!=null?ballArcTgtY:0.22),H=(ballArcH||0)*0.65;/* quota come la disegna il renderer (r. «LA PANCIA HA UN PROFILO»: 0,22 + pancia·H + corda contatto→arrivo); la quota di CONTATTO si cattura solo al calcio: qui sul tiro al piu' 1 u (misurato gi77: 1,82 all'armo, 0,65-0,93 al contatto), sul colpo di testa quella attuale meno 0,2 u. MISURATO sui fotogrammi del censimento (86 tiri, tutte le varianti): la pancia reale vale 0,55-0,77 x ballArcH, mediana 0,65 — la usa la stima */
             for(let i=0;i<=48;i++){const u=i/48,a=A*Math.sin(u*Math.PI),y=0.22+Math.sin(u*Math.PI)*H+(y0-0.22)*(1-u)+(ty-0.22)*u;if(f(sx+cdx*u+px*a,sz+cdz*u+pz*a,i,y))return;}};
           const _curvaZ223=(sx,sz,tx,tz,curl,xq)=>{let x0=null,z0=null,r=null;_curva223(sx,sz,tx,tz,curl,(x1,z1)=>{if(x0!=null&&(x0-xq)*(x1-xq)<=0&&x1!==x0){r=z0+(z1-z0)*(xq-x0)/(x1-x0);return true;}x0=x1;z0=z1;return false;});return r;};
@@ -13502,7 +13507,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  z vera e' un'altra. MISURATO (portiere-252 gi67 gol a giro senza deviazione, portiere avanzato, passo fisso): stima 0,08 u dal portiere,
                  pallone vero sul suo piano a 1,1 u; tuffo «battuto» al 55% di 0,08 = portiere fermo. _curva223 e' la stessa curva dei giri 223 e 702. */
               const _zc1278=(typeof window!=='undefined'&&window.__CPM_NO_G1278B)?null:_curvaZ223(ball.position.x,ball.position.z,ballArcTgtX,ballArcTgtZ,true,awayGkMesh.position.x);
-              if(_zc1278!=null)_zq252=_zc1278;else _zq252+=_pz*Math.min(2.6,_cl*0.14)*_sg*Math.sin(_ug*Math.PI);}
+              if(_zc1278!=null)_zq252=_zc1278;else _zq252+=_pz*_pancia2846(_cl)*_sg*Math.sin(_ug*Math.PI);}
             const _dz203=Math.abs(_zq252-awayGkMesh.position.z);
             const _closeShot203=(P.playerX||50)>=87;
             /* [giro 148 PO-350 — A BRUCIAPELO IL RIFLESSO SOLO SE IL PALLONE ARRIVA ADDOSSO. Rosso __CPM_NO_G148, guardiano portiere-252
@@ -24471,6 +24476,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         const _calm1569=!(typeof window!=='undefined'&&window.__CPM_NO_G1569)&&P.matchPhase==='hl_result'&&!ballArcActive&&!tlOn&&!!hero&&!!ball;
         /* [giro 2376] chi viene ad abbracciare il marcatore (coro e compagni del gol normale), fino a fine scena: vedi la distanza minima qui sotto (seme 605 scena 3) */
         const _ab2376=(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2376)return null;const S=sr.current;if(celebT>=0&&S._coro637&&S._coro637.run)S._ab2376={k:P.hlSitKey,run:S._coro637.run};return(S._ab2376&&S._ab2376.k===P.hlSitKey)?S._ab2376.run:null;})();/* resta fino a fine scena: a festa finita la distanza di 1,0 u li spingeva via in un fotogramma */
+        const _sp2845=(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2845)return null;const S=sr.current;let T=S._sp2845;if(!T||T.k!==P.hlSitKey)T=S._sp2845={k:P.hlSitKey,w:0,v:new Set()};
+          const on=P.matchPhase==='hl_result'&&P.hlType==='shot'&&!P.hlDef&&!P.hlSetPiece&&!T.f&&celebT<0;if(ballArcActive&&ballArcT>0.25&&actType==='shot')T.f=1;/* calcio partito: da qui in poi i corpi tornano come prima */T.w=clamp(T.w+(on?1.8:-1.8)*aDt,0,1);if(!T.w)return null;
+          if(!T.v.size)(S.players||[]).forEach((pp,ii)=>{const q=(P.allPlayers||[])[ii];if(pp&&pp.mesh&&q&&q.team==='away'&&!q.gk)T.v.add(pp.mesh);});return T;})();
         for(let it=0;it<3;it++){let mv=0;
           for(let i=0;i<_L96.length;i++)for(let j=i+1;j<_L96.length;j++){const A=_L96[i],B=_L96[j];let dx=B._sx96-A._sx96,dz=B._sz96-A._sz96,d=Math.hypot(dx,dz);
             /* [giro 1411 PO-1638, rosso __CPM_NO_G1411] EROE E PORTIERE NON FINISCONO UNO DENTRO L'ALTRO. MISURATO (gi0 1 contro 1,
@@ -24479,6 +24487,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const _gk11=_on1411&&((A.proc===hero&&B.proc===awayGkMesh)||(B.proc===hero&&A.proc===awayGkMesh));
             const _c69=!_gk11&&_calm1569&&(A.proc===hero?!B._gName:(B.proc===hero&&!A._gName))&&Math.hypot(ball.position.x-A._sx96,ball.position.z-A._sz96)>1.2&&Math.hypot(ball.position.x-B._sx96,ball.position.z-B._sz96)>1.2;
             let _M11=_gk11?1.15:(_c69?1.0:_MIN96);
+            /* [giro 2845 PO-3072. Rosso __CPM_NO_G2845, guardiano spazio-tiro-2845] CHI CALCIA HA LO SPAZIO PER CALCIARE. MISURATO (sei partite intere): sul tiro
+               dell'eroe il marcatore gli restava a 0,62 u per tutta la rincorsa e il calcio (seme 822 h3): gambe che si attraversano e pallone coperto. Dalla
+               costruzione al pallone partito la distanza minima fra l'eroe che tira e un avversario senza gesto sale a 1,3 u, a 1,2 u/s; poi torna giu' uguale. */
+            if(_sp2845&&!_gk11&&(A.proc===hero||B.proc===hero)){const o=A.proc===hero?B:A;if(_sp2845.v.has(o.proc)&&!o._gName)_M11=Math.max(_M11,_MIN96+(1.3-_MIN96)*_sp2845.w);}
             /* [giro 2376] per chi abbraccia il marcatore la distanza minima dall'eroe cambia a 1,2 u/s invece che in un fotogramma: fra 1,0 (senza gesto) e 0,62 (col gesto) il corpo saltava di 0,38 u all'inizio e alla fine dell'abbraccio */
             if(_ab2376&&!_gk11&&(A.proc===hero||B.proc===hero)){const o=A.proc===hero?B:A;if(_ab2376.indexOf(o.proc)>=0){if(o._mk2376!==P.hlSitKey||o._mm2376==null){o._mk2376=P.hlSitKey;o._mm2376=_M11;}else if(it===0)o._mm2376+=clamp(_M11-o._mm2376,-aDt*1.2,aDt*1.2);_M11=o._mm2376;}}
             if(_c69&&d<1.0&&typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const W=(window.__CPM_G1569=window.__CPM_G1569||{n:0,dmin:9});W.n++;if(d<W.dmin)W.dmin=+d.toFixed(2);}catch(_e){}}
@@ -24487,6 +24499,13 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const eA=A.proc===hero,eB=B.proc===hero;const _pA=!_no2270()&&A._isGk&&!eB&&!B._isGk,_pB=!_no2270()&&B._isGk&&!eA&&!A._isGk;/* [giro 2270] un compagno che gli passava accanto lo spostava di 0,15 u e lo rimetteva a posto in un fotogramma: cede chi passa */const gA=(A._y96||_pA)&&!eB?1:0,gB=(B._y96||_pB)&&!eA?1:0;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:gA!==gB?gB:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:gA!==gB?gA:0.5));
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
           if(!mv)break;}
+        /* [giro 2845, seconda parte] e non sta sul pallone: seme 833 h2, il marcatore a 0,3 u dal pallone, davanti ai piedi di chi calciava. Un avversario senza gesto resta ad
+           almeno 1,1 u dalla linea fra l'eroe e il pallone (che gli sta ai piedi, entro 2 u) */
+        if(_sp2845&&ball&&hero){const e=_L96.find(a=>a.proc===hero);if(e){const bx2=ball.position.x-e._sx96,bz2=ball.position.z-e._sz96,l2=bx2*bx2+bz2*bz2;if(l2>0.01&&l2<4)for(const a of _L96){if(!_sp2845.v.has(a.proc)||a._gName)continue;
+          const rx=a._sx96-e._sx96,rz=a._sz96-e._sz96,u=clamp((rx*bx2+rz*bz2)/l2,0,1);let px=rx-u*bx2,pz=rz-u*bz2,d=Math.hypot(px,pz);const m=1.1*_sp2845.w;if(d>=m)continue;if(d<0.02){px=-bz2;pz=bx2;d=Math.hypot(px,pz);a._sx96+=px/d*m;a._sz96+=pz/d*m;continue;}
+          a._sx96+=px/d*(m-d);a._sz96+=pz/d*(m-d);}}}
+        if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&P.matchPhase==='hl_result'&&P.hlType==='shot'&&!P.hlDef){const e=_L96.find(a=>a.proc===hero);if(e){let d=99,pd=99;(sr.current.players||[]).forEach((pp,ii)=>{const q=(P.allPlayers||[])[ii];if(!pp||!q||q.team!=='away'||q.gk)return;const a=_L96.find(x=>x.proc===pp.mesh);if(a&&!a._gName){d=Math.min(d,Math.hypot(a._sx96-e._sx96,a._sz96-e._sz96));pd=Math.min(pd,Math.hypot(a._sx96-ball.position.x,a._sz96-ball.position.z));}});
+          const W=(window.__CPM_G2845=window.__CPM_G2845||[]);if(W.length<4000)W.push([P.hlSitKey,actType||'',ballArcActive?+ballArcT.toFixed(2):null,+d.toFixed(2),+pd.toFixed(2)]);}}
         for(const a of _L96){a.root.position.x=a._sx96-(a._y96?a._y96[0]:0);a.root.position.z=a._sz96-(a._y96?a._y96[1]:0);}
       }}catch(_e96s){}
       /* [giro 2406 PO-2633 «parate irreali». Rosso __CPM_NO_G2406, guardiano tuffo-basso-2406] SUL PALLONE RASO IL TUFFO E' RASO. MISURATO: al contatto il
