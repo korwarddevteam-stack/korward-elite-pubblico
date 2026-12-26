@@ -268,6 +268,7 @@ function _no239iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G239;}
 function coerenteRil222(r,es){if(!es)return true;
   if(!es.lega&&_LEGA211.test(String(r.q||"")+" "+(r.a||[]).map(x=>x&&x.txt).join(" ")))return false;
   if(es.chiusa&&_CLCH8.test(String(r.q||"")))return false;/* [giro classifica-chiusa] */
+  if(temaChiuso2850(r,es))return false;/* [giro 2850] */
   if(r.fuori222&&(es.turno==="eliminato"||es.turno==="finale_persa"))return false;
   return true;}
 /* [giro 239 · PO-497] il rilancio dopo una sconfitta che qualifica: il giornalista incalza sul passaggio arrivato perdendo, non su un
@@ -1509,6 +1510,7 @@ function pickInterviewByCtx(p,matchResult=null,escludi183=null){/* [giro 183] es
      che si aspetta di piu'» a chiunque. Le domande marcate tutti2063 chiedono TUTTI i loro contesti. Rosso __CPM_NO_G2063. */
   const _tutti2063=!(typeof window!=="undefined"&&window.__CPM_NO_G2063);
   const pool=INTERVIEW_QS.filter(q=>((_tutti2063&&q.tutti2063)?q.ctx.every(c=>ctx.has(c)):q.ctx.some(c=>ctx.has(c)))&&(!_u18Q455||q.y===1)&&(!q.cond||(function(){try{return q.cond(p,_venueInfo);}catch(e){return false;}})()));/* [6.97.0 collaudo PO «eviterei di parlare di Nazionale a un OVR basso in B — tutto deve avere una logica»] le domande possono dichiarare una cond di pertinenza */
+  if(!_noG2850()){const P2850=pool.filter(q=>!temaChiusoSett2850(q,p));if(P2850.length&&P2850.length<pool.length){pool.length=0;P2850.forEach(x=>pool.push(x));}}/* [giro 2850] niente storie chiuse dal verdetto di oggi */
   const fresh=pool.filter(q=>!_recentInterviewQs.includes(q.q));
   if(!matchResult&&campionatoNonIniziato1024(p)){const P0=pool.filter(senzaPassato1024);if(P0.length){pool.length=0;P0.forEach(x=>pool.push(x));fresh.length=0;pool.filter(q=>!_recentInterviewQs.includes(q.q)).forEach(x=>fresh.push(x));}}/* [giro 1024] */
   if(escludi183){const f2=pool.filter(q=>!escludi183.has(hIv183(q)));if(!f2.length)return null;const f3=f2.filter(q=>!_recentInterviewQs.includes(q.q));const ch=(f3.length?f3:f2)[Math.floor(Math.random()*(f3.length||f2.length))];_recentInterviewQs.push(ch.q);if(_recentInterviewQs.length>10)_recentInterviewQs.shift();return{q:ch,paper:NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)]};}
@@ -1589,6 +1591,31 @@ const IV_FATTI183=[
   {tone:"diplomatico",txt:"Si dorme, sì. Siamo concentrati e il gruppo è sereno: è la nostra forza.",ef:{m:5,p:4,t:6}},
   {tone:"diretto",txt:"Poco, ma va bene così. Questa è la parte della stagione che sogno da agosto.",ef:{m:8,p:7,t:-2}},
   {tone:"umile",txt:"Penso solo alla prossima partita. Guardare troppo avanti non serve a nessuno.",ef:{m:3,p:3,t:8}},
+]},
+{ctx:["f_titolo_vinto"],t2850:1,y:1,q:"Siete campioni. Cosa si prova in questo momento?",a:[
+  {tone:"diplomatico",txt:"Una gioia enorme, di tutti: del gruppo, dello staff, dei tifosi. Questo titolo è di chi ci ha creduto dal primo giorno.",ef:{m:9,p:7,t:6}},
+  {tone:"diretto",txt:"È il motivo per cui giochiamo a calcio. Lo abbiamo voluto, e adesso ce lo godiamo tutto.",ef:{m:10,p:9,t:-2}},
+  {tone:"umile",txt:"Faccio fatica a crederci. Ringrazio i compagni: senza di loro non sarei qui.",ef:{m:7,p:5,t:9}},
+]},
+{ctx:["f_titolo_vinto"],t2850:1,y:1,q:"Il titolo è matematico. A chi dedichi questa stagione?",a:[
+  {tone:"diplomatico",txt:"Alla società e allo spogliatoio: abbiamo costruito tutto insieme, mattone dopo mattone.",ef:{m:8,p:6,t:6}},
+  {tone:"diretto",txt:"A me stesso e a chi diceva che non ce l'avremmo fatta. Oggi risponde il campo.",ef:{m:10,p:9,t:-3}},
+  {tone:"umile",txt:"Alla mia famiglia e ai tifosi, che non ci hanno mai lasciati soli.",ef:{m:7,p:5,t:9}},
+]},
+{ctx:["f_titolo_vinto"],t2850:1,y:1,q:"Stanotte la città è in piazza. Come si festeggia un campionato così?",a:[
+  {tone:"diplomatico",txt:"Con calma e con tutti: la festa è dei tifosi quanto nostra. Poi si torna a lavorare.",ef:{m:8,p:6,t:6}},
+  {tone:"diretto",txt:"Alla grande! Ce lo siamo meritato: stasera nessuno ci ferma.",ef:{m:10,p:9,t:-3}},
+  {tone:"umile",txt:"Insieme a loro, in mezzo alla gente. È il momento più bello e voglio viverlo senza fretta.",ef:{m:7,p:5,t:8}},
+]},
+{ctx:["f_salvo"],t2850:1,y:1,q:"La salvezza è matematica. Quanto pesa questo traguardo?",a:[
+  {tone:"diplomatico",txt:"Pesa molto: ci toglie un peso enorme e ci permette di chiudere la stagione con serenità.",ef:{m:7,p:5,t:6}},
+  {tone:"diretto",txt:"Pesa tantissimo. Abbiamo sofferto, ma questa squadra ha dimostrato di meritare la categoria.",ef:{m:8,p:7,t:-1}},
+  {tone:"umile",txt:"È il minimo da cui ripartire. Ringrazio tutti: ora costruiamo qualcosa di migliore.",ef:{m:6,p:4,t:8}},
+]},
+{ctx:["f_retro"],t2850:1,y:1,q:"La retrocessione è matematica. Cosa dici ai tifosi?",a:[
+  {tone:"diplomatico",txt:"Che chiediamo scusa e che da qui si riparte uniti. Se resta un solo tifoso con noi, andiamo avanti.",ef:{m:-4,p:2,t:5}},
+  {tone:"diretto",txt:"Che è colpa di tutti noi, io compreso. Non cerchiamo scuse: serve un riscatto vero.",ef:{m:-6,p:3,t:-3}},
+  {tone:"umile",txt:"Solo scusa. Meritavano di più e non siamo stati all'altezza.",ef:{m:-5,p:1,t:7}},
 ]},
 {ctx:["f_salvezza"],r:["win"],y:1,q:"Tre punti pesantissimi nella lotta per non retrocedere. Liberazione?",a:[
   {tone:"diplomatico",txt:"Respiriamo un po', ma non è finita. Restiamo uniti fino all'ultima giornata.",ef:{m:6,p:4,t:6}},
@@ -1860,7 +1887,7 @@ function fatti183(p,r,posta){
   if(/Nazionale/.test(L))f.add("f_nazionale");
   return f;
 }
-const _POSTA183=["f_derby","f_ex","f_rivale","f_vertice","f_titolo","f_salvezza","f_scontro","f_finale","f_presenze","f_traguardo_gol","f_rientro","f_contratto","f_coppa","f_europa","f_nazionale"];
+const _POSTA183=["f_titolo_vinto","f_salvo","f_retro","f_derby","f_ex","f_rivale","f_vertice","f_titolo","f_salvezza","f_scontro","f_finale","f_presenze","f_traguardo_gol","f_rientro","f_contratto","f_coppa","f_europa","f_nazionale"];
 /* memoria della stagione nel salvataggio: hash delle domande gia' fatte */
 /* [giro 378 · PO-656, stessa regola della «Tua storia» (giro 362, decisione PO «Sempre il numero»)] «il tuo rivale di sempre»
    usciva anche alla prima stagione. Le stagioni vere della rivalita' sono le stesse di storyChapter (src/18, _anni355): il minore fra
@@ -1894,6 +1921,54 @@ function _pickSeed183(pool,seed){return pool.length?pool[hashStr(seed)%pool.leng
    Rosso __CPM_NO_G211 = la scelta di prima (niente esito, niente domande nuove). Guardiano tests/visual/interviste-211.mjs. */
 function _no211iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G211;}
 function _no1866iv(){return typeof window!=='undefined'&&!!window.__CPM_NO_G1866;}
+function _noG2850(){return typeof window!=='undefined'&&!!window.__CPM_NO_G2850;}
+/* [giro 2850 · PO-3077, Antonio 26/12 dalla foto: conferenza dopo Valenciano-Atletico 1-2, titolo vinto proprio in quella gara, e il giornalista chiede
+   «Siamo alla volata per il titolo. Si dorme la notte in queste settimane?»] LE DOMANDE SEGUONO I FATTI DOPO LA PARTITA, NON PRIMA.
+   Misurato: la domanda dei fatti «f_titolo» nasce dall'etichetta di posta («Corsa al titolo», src/08) e il verdetto (verdettoDeciso, src/08) si
+   leggeva sulla classifica di PRIMA della gara: il titolo che si vince in quella stessa gara risultava ancora aperto, quindi la volata c'era
+   ancora. Il giro «classifica-chiusa» (14/12) aveva chiuso solo la lettura di prima della gara, e il suo filtro guardava le parole classifica/
+   punti/prossima partita, mai titolo, volata, salvezza. Ora: (1) il verdetto si calcola DOPO la gara (la classifica con questo risultato, stessa
+   updateStandings seedata che userà il gioco) e porta con se' cio' che questa gara ha deciso («appena»); (2) un titolo vinto o perso toglie i
+   fatti e le domande di corsa al titolo, una salvezza o retrocessione certa quelli di lotta salvezza, anche nel rilancio e nelle domande della
+   settimana e della vigilia; (3) a titolo appena vinto / salvezza appena certa / retrocessione appena certa escono le domande dedicate (t2850).
+   Rosso window.__CPM_NO_G2850 = le regole di prima. Guardiano npm run domande-2850. */
+const _TIT2850=/titolo|scudetto|volata|campioni d|testa della classifica|vincere il campionato/i;
+const _SALV2850=/retroced|salvezza|salvarsi|zona calda|non retrocedere/i;
+const _EUR2850=/zona europea|posto europeo|qualificazione europea|in Europa|coppe europee/i;
+const _STAG2850=/cambiare la stagione|obiettivi stagionali/i;
+/* [giro 2850] la zona europea di campionato: «certa» (nessuno puo' piu' superarti fuori dai primi E posti) o «persa» (E squadre hanno gia' piu' dei tuoi punti massimi) */
+function europa2850(p,st,wk){try{
+  const lg=(p.club&&p.club.lg)||"",E=typeof postiEuropa530==="function"?postiEuropa530(lg):0,n=st.length;
+  if(!(E>0&&E<n))return{certa:false,persa:false};
+  const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name),mine=st.find(t=>t&&(t.id===cid||(cn&&(t.n||t.name)===cn)));if(!mine)return{certa:false,persa:false};
+  const v=verdettoDeciso(p,st,wk),R=v.R==null?0:v.R,my=mine.pts||0,oth=st.filter(t=>t!==mine);
+  return{certa:oth.filter(o=>(o.pts||0)+3*R>=my).length<E,persa:oth.filter(o=>(o.pts||0)>my+3*R).length>=E};}catch(_e){return{certa:false,persa:false};}}
+function verdettoPost2850(p,r){try{
+  if(!p||!r||_noG2850())return null;
+  const st0=p.standings||[];if(st0.length<2)return null;
+  const wk=p.week||1,sn=p.season||1;
+  const contata=(p.matchHistory||[]).some(m=>m&&!m.national&&(m.season||1)===sn&&(m.week||1)===wk&&m.opponent===r.opponent);
+  const pre=verdettoDeciso(p,st0,wk);
+  if(contata){const po=verdettoDeciso(p,st0,wk+1);po.eu=europa2850(p,st0,wk+1);return{pre,post:po,appena:{}};}
+  const md=(p.calendar||[]).find(m=>m&&(!m.type||m.type==="league")&&(m.week||0)===wk&&!m.played);
+  const cid=p.club&&(p.club.id||p.club.n);
+  const st1=updateStandings(st0,cid,r,p.clubPrestigeShifts||{},{opponentId:(md&&md.opponentId)||r.opponentId||r.opponent,seed:standingsSeed(cid,sn,wk)});
+  const post=verdettoDeciso(p,st1,wk+1);post.eu=europa2850(p,st1,wk+1);pre.eu=europa2850(p,st0,wk);
+  return{pre,post,appena:{titolo:!pre.titoloVinto&&post.titoloVinto,salvezza:!pre.salvezzaCerta&&post.salvezzaCerta&&!post.titoloVinto,retro:!pre.retroCerta&&post.retroCerta}};
+}catch(_e){return null;}}
+/* la domanda (o il rilancio) parla di una storia che il verdetto ha gia' chiuso? Le domande dedicate al verdetto (t2850) sono esenti. */
+function temaChiuso2850(q,es){try{
+  if(!q||!es||!es.verd||q.t2850||_noG2850())return false;
+  const v=es.verd.post,t=String(q.q||"");
+  if((v.titoloVinto||v.titoloPerso)&&_TIT2850.test(t))return true;
+  if((v.salvezzaCerta||v.retroCerta)&&_SALV2850.test(t))return true;
+  if((v.titoloVinto||v.retroCerta)&&_STAG2850.test(t))return true;
+  if(v.eu&&(v.eu.certa||v.eu.persa)&&_EUR2850.test(t))return true;/* Europa gia' certa o gia' persa */
+  return false;}catch(_e){return false;}}
+/* il verdetto di OGGI (settimana, vigilia): nessuna gara da aggiungere */
+function temaChiusoSett2850(q,p){try{
+  if(_noG2850()||!p||(p.proStatus||"u18")!=="pro"||!(p.standings||[]).length)return false;
+  return temaChiuso2850(q,{verd:{post:verdettoDeciso(p,p.standings,p.week||1)}});}catch(_e){return false;}}
 function esitoTurno211(p,r){try{
   if(!p||!r)return null;const c=String(r.context||""),sn=(p.season||1);let seme=null,fin=false;
   if(c==="euro_ko"){const md=(p.calendar||[]).find(m=>m&&m.week===(p.week||1)&&m.type==="euro"&&!m.played);const ph=(md&&md.euroPhase)||(p.euro&&p.euro.phase)||"r16";seme="euroko|"+sn+"|"+ph;fin=ph==="final";}
@@ -1935,7 +2010,8 @@ function esitoTurno211(p,r){try{
           const h=r.isHome!==false;let cn=tr?registra440(c4,tr.r,h?r.homeScore:r.awayScore,h?r.awayScore:r.homeScore,true):c4;cn=riempi440(cn);
           if(cn&&cn.esito&&!cn.esito.q)return{ko:false,girone:true,turno:"eliminato",qual1866:true,lega:false,rigori:false};}}}
   }
-  if(!seme)return{ko:false,turno:"nessuno",lega,rigori:false,chiusa:lega&&classificaChiusa8(p)};
+  if(!seme){const verd=lega?verdettoPost2850(p,r):null;/* [giro 2850] il verdetto dopo la gara */
+    return{ko:false,turno:"nessuno",lega,rigori:false,chiusa:lega&&(classificaChiusa8(p)||!!(verd&&(verd.post.titoloVinto||verd.post.retroCerta))),verd};}
   const passa=!!r.won||(!!r.drew&&typeof koShootoutWin==="function"&&!!koShootoutWin(p,seme));
   return{ko:true,turno:passa?(fin?"campione":"passa"):(fin?"finale_persa":"eliminato"),lega:false,rigori:!!r.drew};
 }catch(e){return null;}}
@@ -1951,7 +2027,7 @@ function classificaChiusa8(p){try{if(_noGclc()||!p)return false;
   if(lg.length&&!lg.some(m=>!m.played&&(m.week||0)>wk))return true;
   const v=typeof verdettoDeciso==="function"?verdettoDeciso(p,p.standings,wk):null;
   return !!(v&&(v.titoloVinto||v.retroCerta));}catch(e){return false;}}
-const _CLCH8=/(?:classifica|prossima partita|zona europea|zona calda|retroced|punti)/i;
+const _CLCH8=/(?:classifica|prossima partita|zona europea|zona calda|retroced|punti|titolo|volata|scudetto|obiettiv)/i;/* [giro 2850] titolo, volata, scudetto, obiettivi: a campionato chiuso non si chiedono */
 const _LEGA211=/(?:tre punti|un punto|i punti|punti pesant|classifica|retroced|zona calda|zona europea|in campionato)/i;
 function coerente211(q,res,es){
   const rr=q.r211||q.r;if(rr&&rr.indexOf(res)<0)return false;
@@ -1962,7 +2038,8 @@ function coerente211(q,res,es){
   if(q.e211)return q.e211.indexOf(es.turno)>=0;
   if(q.festa211&&(es.turno==="eliminato"||es.turno==="finale_persa"))return false;/* risposte di festa: mai dopo un'eliminazione */
   if(!es.lega&&_LEGA211.test(String(q.q||"")+" "+(q.a||[]).map(x=>x&&x.txt).join(" ")))return false;
-  if(es.chiusa&&_CLCH8.test(String(q.q||"")))return false;/* [giro classifica-chiusa] */
+  if(es.chiusa&&_CLCH8.test(String(q.q||""))&&!q.t2850)return false;/* [giro classifica-chiusa] */
+  if(temaChiuso2850(q,es))return false;/* [giro 2850] */
   if(es.ko&&res==="draw"&&((q.ctx||[]).indexOf("draw")>=0||(q.r&&q.r.indexOf("draw")>=0)))return false;
   return true;
 }
@@ -1971,6 +2048,11 @@ function poolPost183(p,r,posta){
   const mem=memSetIv183(p),F=fatti183(p,r,posta),res=r.won?"win":r.drew?"draw":"loss";
   const v={isHome:typeof r.isHome==="boolean"?r.isHome:null,matchResult:r};
   const g211=!_no211iv();const es=g211?esitoTurno211(p,r):null;
+  const a2850=(es&&es.verd&&es.verd.appena)||{};
+  if(es&&es.verd){const v=es.verd.post;/* [giro 2850] i fatti di una storia chiusa si tolgono; quelli del verdetto appena scritto si aggiungono */
+    if(v.titoloVinto||v.titoloPerso)F.delete("f_titolo");
+    if(v.salvezzaCerta||v.retroCerta)F.delete("f_salvezza");
+    if(a2850.titolo)F.add("f_titolo_vinto");if(a2850.salvezza)F.add("f_salvo");if(a2850.retro)F.add("f_retro");}
   const okF=q=>q.ctx.some(c=>F.has(c))&&(g211/* il risultato lo giudica coerente211 (r211 prima di r) */||!q.r||q.r.indexOf(res)>=0)&&(!q.c||F.has(q.c))&&!mem.has(hIv183(q))&&_okIv183(q,p,v)&&(g211?coerente211(q,res,es):!q.g211);
   const tierA=IV_FATTI183.filter(q=>okF(q)&&q.ctx.some(c=>_POSTA183.indexOf(c)>=0));
   const tierB=IV_FATTI183.filter(q=>okF(q)&&!q.ctx.some(c=>_POSTA183.indexOf(c)>=0));
@@ -1979,7 +2061,8 @@ function poolPost183(p,r,posta){
   const tierC1=tierC.filter(q=>q.cond&&/matchResult|isHome/.test(String(q.cond)));
   /* [giro 211] a eliminazione diretta, fra i fatti della posta prima quelli che parlano dell'esito del turno */
   const tierA0=(es&&(es.ko||(es.girone&&!_no222iv())))?tierA.filter(q=>!!q.e211&&q.e211.indexOf("nessuno")<0):[];
-  const pool=tierA0.length?tierA0:tierA.length?tierA:tierB.length?tierB:tierC1.length?tierC1:tierC;
+  const tA2850=(a2850.titolo||a2850.salvezza||a2850.retro)?tierA.filter(q=>!!q.t2850):[];/* [giro 2850] il verdetto appena scritto e' la notizia */
+  const pool=tierA0.length?tierA0:tA2850.length?tA2850:tierA.length?tierA:tierB.length?tierB:tierC1.length?tierC1:tierC;
   return{pool,tierA,tierB,tierC,esito:es,res};
 }
 function scegliPost183(p,r,posta){
@@ -2001,6 +2084,8 @@ function intervista183(p,md,r){try{
      accendeva e spegneva la sorpresa sulla stessa partita); fuori campionato (nessuna voce di calendario) resta il nome. Rosso
      __CPM_NO_G259 = il nome, come prima. */
   const _avv259=(!_no259()&&md&&md.opponentId)?md.opponentId:(r.opponent||"");
+  if(!posta&&!_noG2850()){const _e2850=esitoTurno211(p,r),_a2850=_e2850&&_e2850.verd&&_e2850.verd.appena;/* [giro 2850] la gara che decide il verdetto e' sempre una gara con posta */
+    if(_a2850&&_a2850.titolo)posta="🏆 Titolo vinto";else if(_a2850&&_a2850.retro)posta="📉 Retrocessione matematica";else if(_a2850&&_a2850.salvezza)posta="✅ Salvezza matematica";}
   const sorpresa=!posta&&(hashStr((p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|"+_avv259+"|sorpresa183")%8===0);
   if(!posta&&!sorpresa)return{si:false,motivo:"nessuna posta"};
   const q=testoRivale378(p,scegliPost183(p,r,posta));/* [giro 378] */

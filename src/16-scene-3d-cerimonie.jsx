@@ -688,6 +688,10 @@ function _stanza2413(T,k){const {liv,add,tela,cC,c1,c2,PY,PZ,S,box,FONT,nome,sig
     for(const s of [-1,1])quadro(1.15,0.66,s*3.55,2.25,zb+0.05,0,sch,'#0a0b0e');
     quadro(0.7,0.9,X-0.04,1.9,1.0,-Math.PI/2,(g,w,h)=>{g.fillStyle='#e9e4d8';g.fillRect(0,0,w,h);g.fillStyle=c1;g.beginPath();[[78,70],[105,58],[151,58],[178,70],[222,112],[196,142],[180,128],[180,262],[76,262],[76,128],[60,142],[34,112]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.fillStyle=c2;g.textAlign='center';g.font='900 92px '+FONT;g.fillText('10',w/2,205);},'#15171c');}
   stato.g2413={...(stato.g2413||{}),stanza:liv,largo:X*2,alto:H};}
+/* [giro 2850 · PO-3079, Antonio 26/12 «la sigla VLN del punteggio e' bianca su bianco»] l'inchiostro della sigla segue il fondo: bianco sui colori scuri,
+   quasi nero (#0b1020) sui chiari (FC Valenciano #f5f5f5, giallo, bianco). Sceglie il migliore dei due per rapporto di contrasto (_rap944, src/01).
+   Rosso window.__CPM_NO_G2850 = bianco sempre, come prima. */
+function inchiostro2850(bg){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2850)return "#fff";return _rap944(bg,"#ffffff")>=_rap944(bg,"#0b1020")?"#fff":"#0b1020";}catch(_e){return "#fff";}}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -995,10 +999,10 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
         <span style={{width:6,height:6,borderRadius:"50%",background:"#fff"}}/>LIVE</span>
       <span style={{padding:"2px 8px",borderRadius:4,background:"rgba(6,8,13,0.72)",color:"#e8edf6",fontFamily:FONT_TV,fontWeight:700,fontSize:12,letterSpacing:1,textTransform:"uppercase"}}>{ctx==="presentazione"?"Presentazione":"Conferenza stampa"}</span></div>
     {ris&&<div style={{position:"absolute",right:10,top:9,display:"flex",alignItems:"stretch",borderRadius:4,overflow:"hidden",fontFamily:FONT_TV,fontWeight:700,fontSize:13,pointerEvents:"none",boxShadow:"0 2px 8px rgba(0,0,0,0.5)"}}>
-      {fuori1360?<span data-cpm="tv1360-casa" style={{padding:"2px 7px",background:casa.c||"#1f2937",color:"#fff"}}>{sOpp||"CASA"}</span>
-        :<span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>}
+      {fuori1360?<span data-cpm="tv1360-casa" style={{padding:"2px 7px",background:casa.c||"#1f2937",color:inchiostro2850(casa.c||"#1f2937")}}>{sOpp||"CASA"}</span>
+        :<span data-cpm="tv2850-sigla" style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:inchiostro2850((club&&club.c)||"#334155")}}>{sigla}</span>}
       <span style={{padding:"2px 8px",background:"#f4f6fb",color:"#0b1020",fontVariantNumeric:"tabular-nums"}}>{ris}</span>
-      {fuori1360?<span style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:"#fff"}}>{sigla}</span>
+      {fuori1360?<span data-cpm="tv2850-sigla" style={{padding:"2px 7px",background:(club&&club.c)||"#334155",color:inchiostro2850((club&&club.c)||"#334155")}}>{sigla}</span>
         :<span style={{padding:"2px 7px",background:"#1f2937",color:"#fff"}}>{sOpp||"AVV"}</span>}</div>}
     <div style={{position:"absolute",left:10,bottom:(scala416||(typeof window!=="undefined"&&window.__CPM_NO_G1577))?10:28/* [giro 1577] la sala scende 18 px sotto gli angoli del foglio: il sottopancia sale di altrettanto */,display:"flex",alignItems:"stretch",pointerEvents:"none",transform:lt?"translateX(0)":"translateX(-115%)",opacity:lt?1:0,transition:"transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s"}}>
       <span style={{width:5,background:(club&&club.c2)||"#f0b33a"}}/>
