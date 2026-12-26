@@ -2431,6 +2431,8 @@
     "piedi-notte-2877": "node piedi-notte-2877.mjs",
     "orme-2900": "node orme-2900.mjs",
     "seduti-2902": "node seduti-2902.mjs",
+    "aereo-vicino-2903": "node aereo-vicino-2903.mjs",
+    "sorteggio-vicino-2904": "node sorteggio-vicino-2904.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
