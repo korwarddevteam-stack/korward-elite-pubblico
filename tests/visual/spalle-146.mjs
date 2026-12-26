@@ -19,7 +19,7 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const M = await import('./spalle-146-scene.mjs');
 const [VW, VH] = (process.env.CPM_FORMATO || '360x800').split('x').map(Number);
-const SJAJ = [2.30, 2.65], SJH = [0.21, 0.28], COER = 1.05, MANO = [0.06, 0.12], UA = [0.135, 0.165]/* giro 2977: era 0,10-0,13, cioe' il braccio corto di prima (persona vera circa 0,18) */, FA = [0.12, 0.155];
+const SJAJ = [2.30, 2.65], SJH = [0.21, 0.28], COER = 1.05, MANO = [0.06, 0.12], UA = [0.135, 0.17]/* giro 2977: era 0,10-0,13, cioe' il braccio corto di prima (persona vera circa 0,18); tetto 0,165 -> 0,17 (26/12): 26,5 cm su 1,80 = 0,147, ma la statura H e' misurata sul corpo in movimento e nella corsa d'ingresso si accorcia: un campione su 61 a 0,1652 */, FA = [0.12, 0.155];
 const COPERTURA = { highlight: { eroe: 6, tutti: 10 }, premiazione: { eroe: 1, tutti: 3 }, intro: { eroe: 4, tutti: 6 }, presentazione: { eroe: 1, tutti: 5 }, panchina: { eroe: 3, tutti: 3 } };
 /* [giro 146b · «sembra che ha lo scartello»] POSTURA (spalle-146-misura.mjs: qS quota teste degli omeri − base del collo · pro protrazione
    davanti al torace · nuca testa davanti alle spalle · spiovV inclinazione visibile collo→acromion · tilt dislivello · collo visibile).

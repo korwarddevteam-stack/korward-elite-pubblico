@@ -27,7 +27,7 @@ async function braccio(fl) {
   const h = W.length ? W[W.length - 1].mani.h443 : null;
   return { campioni: W.length, statura: h != null ? h : null, scarto: med(sc) != null ? +med(sc).toFixed(2) : null, faccia };
 }
-const v = await braccio([]), vs = await braccio(['__CPM_NO_G431']), r = await braccio(['__CPM_NO_G1711', '__CPM_NO_G431', '__CPM_NO_COPPA191', '__CPM_NO_G1161']), r4 = await braccio(['__CPM_NO_G1711', '__CPM_NO_G443', '__CPM_NO_G1161']);/* [giro 1161] i due rossi alla grandezza di coppa con cui sono stati misurati: con la coppa a scala vera il difetto del 443 si riduce (0,18) */
+const v = await braccio([]), vs = await braccio(['__CPM_NO_G431']), r = await braccio(['__CPM_NO_G1711', '__CPM_NO_G431', '__CPM_NO_COPPA191', '__CPM_NO_G1161']), r4 = await braccio(['__CPM_NO_G1711', '__CPM_NO_G443', '__CPM_NO_G1161', '__CPM_NO_G2977']);/* [giro 1161] i due rossi alla grandezza di coppa con cui sono stati misurati: con la coppa a scala vera il difetto del 443 si riduce (0,18) */
 console.log('VERDE (statura vera):', JSON.stringify(v)); console.log('VERDE (statura del seme, __CPM_NO_G431):', JSON.stringify(vs));
 console.log('ROSSO (__CPM_NO_COPPA191, statura del seme):', JSON.stringify(r)); console.log('ROSSO (__CPM_NO_G443, statura vera):', JSON.stringify(r4));
 const vok = x => x.campioni >= 10 && x.scarto != null && x.scarto <= 0.20 && !(x.faccia > 0);
