@@ -734,7 +734,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
           </div>}
           {/* Club dei Sogni — tutti i club del gioco. [7.999.49 parte A] in fisarmonica chiusa: il bottone per iniziare non sta più dopo l'elenco dei club */}
           <details style={{marginBottom:0}}>
-            <summary style={{fontSize:FS.caption,color:TH.muted,cursor:"pointer",userSelect:"none",padding:"4px 0"}}>⭐ Club dei sogni (facoltativo){dreamClub?<span style={{color:TH.txGreen,fontWeight:FW.bold}}> · {dreamClub.n}</span>:null}</summary>
+            <summary style={{fontSize:FS.caption,color:TH.muted,cursor:"pointer",userSelect:"none",padding:"4px 0"}}>❤️ Squadra del cuore (facoltativa){dreamClub?<span style={{color:TH.txGreen,fontWeight:FW.bold}}> · {dreamClub.n}</span>:null}</summary>
             <div style={{marginTop:8}}>
             <input
               value={dreamSearch}
@@ -755,7 +755,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
                 );
               })}
             </div>
-            {dreamClub&&<div style={{fontSize:FS.caption,color:TH.txGreen,background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px",border:"1px solid "+TH.bdGreen,display:"flex",alignItems:"center",gap:8}}><TeamBadge team={dreamClub} size={20}/> Il tuo sogno: <strong>{dreamClub.n}</strong> ({dreamClub.lg}). Ce la farai?</div>}
+            {dreamClub&&<div style={{fontSize:FS.caption,color:TH.txGreen,background:TH.bgGreen,borderRadius:RAD.sm,padding:"6px 10px",border:"1px solid "+TH.bdGreen,display:"flex",alignItems:"center",gap:8}}><TeamBadge team={dreamClub} size={20}/><span><strong>{dreamClub.n}</strong> ({dreamClub.lg}). Il tuo procuratore lo saprà.</span></div>}
             </div>
           </details>
           {_pad850&&<div data-cpm="figlio850-testa" style={{padding:"7px 11px",borderRadius:RAD.sm,background:TH.bgGreen,border:"1px solid "+TH.bdGreen,marginBottom:6,fontSize:FS.caption,color:TH.txGreen,lineHeight:1.5}}><strong>👨‍👦 Figlio di {_pad850.nome}</strong>: {_pad850.gol} gol in {_pad850.presenze} presenze e {_pad850.stagioni} stagioni. Stesso cognome, stessa nazionalità ({_pad850.nation}), la sua carnagione.{legacyBonus.statBoost?` Talento di famiglia: +${legacyBonus.statBoost} a tutti gli attributi.`:""}</div>}
@@ -5154,7 +5154,8 @@ const VISTE2810={
   trofei:{t:"Trofei e premi",da:"storia",p:["profilo-trofei","s24-record-premi-personali","profilo-corsa-premi","profilo-mvp-mese","profilo-maglie868"]},
   stagioni:{t:"Stagioni",da:"storia",p:["profilo-timeline","s24-statistiche-carriera","profilo-biografia"]},
   record:{t:"Record",da:"storia",p:["profilo-record","s24-record-di-carriera","CardGolTappe435"]},
-  imprese:{t:"Imprese",da:"storia",p:["CardSfide390","profilo-milestone","profilo-achievement","s24-modalita-sfida","CardDieciAnni447","profilo-club-sogni"]},
+  imprese:{t:"Imprese",da:"storia",p:["CardSfide390","profilo-milestone","profilo-achievement","s24-modalita-sfida","CardDieciAnni447"]},
+  cuore:{t:"La squadra del cuore",b:"Squadra del cuore",da:"storia",p:["profilo-club-sogni"]},
   ricordi:{t:"Diario e ricordi",da:"storia",p:["profilo-diario","profilo-memoria","profilo-match-cuore","CardCartoline383","s24-la-citta-ti-ricorda","primavera-saluta-1135","primavera-2551"],resto:1},
   persone:{t:"Persone",da:"storia",p:["profilo-rivale","profilo-allenatori","profilo-stampa","Famiglia857"]},
   tifosi:{t:"Tifosi",da:"storia"},
@@ -5217,7 +5218,7 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
   const di=k=>{const d=VISTE2810[k];return (d.p||[]).flatMap(id=>P.filter(x=>x.k===id)).concat(d.resto?P.filter(x=>!note.has(x.k)):[]);};
   if(typeof window!=="undefined"&&window.__CPM_V2810)window.__CPM_V2810={vista:v,pezzi:P.map(x=>x.k),resto:P.filter(x=>!note.has(x.k)).map(x=>x.k)};
   if(v==="attributi")return <Attributi2810 player={player} vai={vai} onStaff={onStaff} ruolo={di("ruolo").length>0}/>;
-  if(v==="storia"){const H=player.history||[],club=new Set(H.map(h=>h&&h.club).filter(Boolean)).size,gol=Math.max(0,(player.records||{}).topSeasonGoals||0,...H.map(h=>(h&&h.goals)||0)),D=(player.diary||[]).length,r=player.rival,c=k=>di(k).length>0,porta=(k,t,s,x)=>c(k)&&{k,t,s,f:()=>vai(k),...x},pari=["stagioni","record","imprese","ricordi","persone"].filter(c).length%2===1;
+  if(v==="storia"){const H=player.history||[],club=new Set(H.map(h=>h&&h.club).filter(Boolean)).size,gol=Math.max(0,(player.records||{}).topSeasonGoals||0,...H.map(h=>(h&&h.goals)||0)),D=(player.diary||[]).length,r=player.rival,c=k=>di(k).length>0,porta=(k,t,s,x)=>c(k)&&{k,t,s,f:()=>vai(k),...x},pari=["stagioni","record","imprese","ricordi","persone","cuore"].filter(c).length%2===1;
     return(<div data-cpm="storia2810"><Bacheca2810 player={player} onApri={c("trofei")?()=>vai("trofei"):null}/>
       <Porte2794 voci={[
         porta("stagioni","Stagioni",H.length?(H.length===1?"1 conclusa":H.length+" concluse")+(club>1?", "+club+" club":""):"La prima è in corso"),
@@ -5225,8 +5226,9 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
         porta("imprese","Imprese",(player.achievements||[]).length+" su "+ACHIEVEMENTS.length),
         porta("ricordi","Diario",D?(D===1?"1 pagina":D+" pagine")+" e i ricordi":"Quello che ti è successo"),
         porta("persone","Persone",r&&r.name?"Il tuo rivale è "+r.name:"Allenatori e giornalisti"),
-        _g853()&&{k:"tifosi",largo:pari?0:1,t:"Tifosi",s:fmtSeguaci853(seguaci853(player))+" seguaci",f:()=>vai("tifosi")},
-        porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:1})]}/></div>);}
+        porta("cuore","Squadra del cuore",(cuore2280(player)||{club:{}}).club.n),
+        _g853()&&{k:"tifosi",largo:pari||c("ritiro")?0:1,t:"Tifosi",s:fmtSeguaci853(seguaci853(player))+" seguaci",f:()=>vai("tifosi")},
+        porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:pari?1:0})]}/></div>);}
   const L=di(v);
   return(<div data-cpm="vista2810" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
     {v==="tifosi"?<SocialProfilo853 player={player} setPlayer={setPlayer}/>
