@@ -4246,6 +4246,13 @@ function _chiave720(o,lu){const g=o.geometry,m=o.material,ms=Array.isArray(m)?m:
    fila (`coda`): mai due insieme sulla scheda grafica. */
 function _provaA720(renderer,scene,camera,vivo,fatte,coda,presto){if(typeof window!=='undefined'&&window.__CPM_NO_TEX16)return Promise.resolve();
   const vai=()=>_provaA720b(renderer,scene,camera,vivo,fatte||new WeakSet(),presto);if(!coda)return vai();const p=(coda.p||Promise.resolve()).then(vai,vai);coda.p=p;return p;}
+/* [giro 3058 · PO-3285 «spingi sulle ottimizzazioni»] LA PROVA SOTTO L'ATTESA DISEGNA SULLO SCHERMO, NON SU UN BERSAGLIO A PARTE. Misurato col robot a
+   tocchi veri: i primi due fotogrammi della prima azione 3D duravano 1,9 s e 1,0 s senza programmi ne' trame nuove. La scheda grafica prepara i
+   disegni per il FORMATO su cui si disegna: provati su un bersaglio 4x4, per lo schermo li rifaceva al primo disegno vero. Qui lo stesso lavoro
+   va in un angolo 4x4 dello schermo, finche' lo copre l'attesa (o la partita non e' ancora aperta); la passata rimandata del 2920, a partita
+   in corso, resta sul bersaglio (disegnare un angolo svuota il resto della tela). Rosso __CPM_NO_G3058, testimone __CPM_W3058. */
+const _w3058={schermo:0,fuori:0};try{if(typeof window!=='undefined')window.__CPM_W3058=_w3058;}catch(_e){}
+function _schermo3058(fatte,presto){try{if(typeof window==='undefined'||window.__CPM_NO_G3058||(fatte&&fatte.tutti2920))return false;return _sotto1237()||!!(presto&&!presto());}catch(_e){return false;}}
 function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performance.now();
   /* MISURATO (banco): la stessa prova spezzata in fette costa alla grafica software il doppio del colpo unico (la folla 3D da sola sono 36
      mesh pesanti da disegnare). Allora: si disegna per intero UN rappresentante per combinazione di materiale, geometria, ossa, istanze e
@@ -4274,7 +4281,8 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
         for(let j=0;j<sl.length;j++){const o=sl[j];if(!(o.layers.mask&(1<<LAY))){o.layers.enable(LAY);lay.push(o);}for(let q=o;q;q=q.parent)if(!q.visible){q.visible=true;tocc.push(q);}}
         for(let j=0;j<LUCI.length;j++){const o=LUCI[j];if(!(o.layers.mask&(1<<LAY))){o.layers.enable(LAY);lay.push(o);}}camera.layers.set(LAY);
         const _vuoto=i>=NR&&!(typeof window!=='undefined'&&window.__CPM_PIENO720);if(_vuoto)for(let j=0;j<sl.length;j++){const g=sl[j].geometry;if(g&&g.drawRange&&!dr.has(g)){dr.set(g,g.drawRange.count);g.drawRange.count=0;}}
-        renderer.setRenderTarget(_rt);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);renderer.setRenderTarget(_prev);}
+        if(_schermo3058(fatte,presto)){_w3058.schermo++;const vp=renderer.getViewport(new THREE.Vector4()),sc=renderer.getScissor(new THREE.Vector4()),st=renderer.getScissorTest();try{renderer.setRenderTarget(null);renderer.setViewport(0,0,4,4);renderer.setScissor(0,0,4,4);renderer.setScissorTest(true);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);}finally{renderer.setScissorTest(st);renderer.setScissor(sc);renderer.setViewport(vp);renderer.setRenderTarget(_prev);}}
+        else{_w3058.fuori++;renderer.setRenderTarget(_rt);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);renderer.setRenderTarget(_prev);}}
       catch(_e4){try{renderer.setRenderTarget(_prev);}catch(_e6){}}finally{dr.forEach((c,g)=>{g.drawRange.count=c;});dr.clear();camera.layers.mask=_cm;scene.autoUpdate=_au;for(let j=0;j<lay.length;j++)lay[j].layers.disable(LAY);for(let j=0;j<tocc.length;j++)tocc[j].visible=false;}
       i+=sl.length;try{const _A=window.__CPM_AV3024;if(_A&&_A.n)_A.pf=(_A.pf|0)+sl.length;}catch(_e){}/* [giro 3025] oggetti provati, per la percentuale dell'attesa (src/15) */const tf=performance.now()-t0;let tg=0;
       if(FEN&&!fast){let f=null;try{f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_e){}const tq=performance.now();
@@ -5769,6 +5777,26 @@ function ThreeMatchView(props){
         try{mx.stopAllAction();mx.uncacheRoot(c);}catch(_e){}}
       _PROF76.set(clip.uuid,out);return out;}catch(_e){return null;}};
     /* [giro 3056] un pezzo ogni 80 ms di campo 2D; a giro finito si ricontrolla ogni secondo (i corpi possono cambiare modello) */
+    /* [giro 3081] un pezzo ogni 80 ms sotto il campo 2D: prima il cambio dei corpi con le sagome, poi le due trame sulla scheda grafica, poi un
+       primo disegno delle sole sagome in un angolo 4x4 della tela (coperta dal 2D), che compila il programma: lasciato al controllo dei materiali (giro
+       1637) si compilava all'azione dopo. Torna vero finche' ha lavoro. Testimone __CPM_W3081. */
+    /* il programma si fa partire senza aspettarlo (solo quello: la scena intera costa 168 ms): la scheda grafica lavora per conto suo e il
+       primo disegno arriva 0,8 s dopo */
+    const _avvia3081=o=>{const S=Object.create(scene);S.traverse=f=>f(o);S.traverseVisible=f=>scene.traverseVisible(f);renderer.compile(S,camera);};
+    const _primo3081=o=>{const LAY=31,A=[o],cm=camera.layers.mask,vp=renderer.getViewport(new THREE.Vector4()),sc=renderer.getScissor(new THREE.Vector4()),st=renderer.getScissorTest(),prev=renderer.getRenderTarget();
+      scene.traverse(q=>{if(q.isLight)A.push(q);});const B=A.filter(q=>!(q.layers.mask&(1<<LAY)));B.forEach(q=>q.layers.enable(LAY));
+      try{camera.layers.set(LAY);renderer.setRenderTarget(null);renderer.setViewport(0,0,4,4);renderer.setScissor(0,0,4,4);renderer.setScissorTest(true);renderer.render(scene,camera);}
+      finally{renderer.setScissorTest(st);renderer.setScissor(sc);renderer.setViewport(vp);renderer.setRenderTarget(prev);camera.layers.mask=cm;B.forEach(q=>q.layers.disable(LAY));}};
+    /* le sagome nate a partita iniziata prendono la luce dello stadio (giro 1676) come quelle nate all'inizio: senza, restavano senza l'ombra della tribuna,
+       oppure la ricevevano all'azione dopo e il programma si ricompilava li' (0,5 s in piu' all'apertura) */
+    const _cambia3081=()=>{const F=sr.current.crowdMats.folla129;if(!F.aSagome())return false;if(sr.current._lu1676)sr.current._lu1676.veste(F.mat);return true;};
+    let _tr3081=null,_n3081=0;const _segna3081=dove=>{try{(window.__CPM_W3081=window.__CPM_W3081||[]).push(dove);}catch(_e){}};
+    /* un telefono molto lento non aspetta la terza finestra: se al campo 2D la finestra in corso (almeno 2 s, dopo la prima buttata) sta sotto il 60%
+       della soglia (13 fps su 22), si decide subito e la prima azione parte gia' leggera */
+    const _sagome3081=()=>{const d=sr.current._d499;if(d&&d.on&&d.fin>=1&&d.t>=2&&d.fr/d.t<0.6*d.soglia&&!(typeof window!=='undefined'&&window.__CPM_NO_G3081)){d.on=false;d.att3081=0.001;try{if(!_CPM_TEST)localStorage.setItem('cpm-folla-decl','1');}catch(_e){}}
+      if(!(d&&d.att3081)&&!_tr3081)return false;if(performance.now()<_n3081)return true;_n3081=performance.now()+80;
+      try{if(_tr3081){const t=_tr3081.shift();if(t&&t.isTexture)renderer.initTexture(t);else if(typeof t==='function'){t();_n3081+=700;}else if(t)_primo3081(t);if(!_tr3081.length)_tr3081=null;return true;}
+        d.att3081=0;const F=sr.current.crowdMats.folla129;if(_cambia3081()){_segna3081('2d');_tr3081=(F.mat.trame3081||[]).concat(()=>_avvia3081(F.mesh),F.mesh);}}catch(_e){_tr3081=null;}return true;};
     let _g3056=null,_n3056=0;const _passo3056=()=>{if((typeof window!=='undefined'&&window.__CPM_NO_G3056)||!glbAvatars)return;if(performance.now()<_n3056)return;
       try{if(!_g3056)_g3056=_prep3056(glbAvatars.slice(),(a,c)=>{if(_PASSO7.has(c.uuid))return false;_passoNaturale7(a,c);return true;});
         if(_g3056.next().done){_g3056=null;const W=window.__CPM_W3056=window.__CPM_W3056||{};W.giri=(W.giri|0)+1;}else{const W=window.__CPM_W3056=window.__CPM_W3056||{};W.pezzi=(W.pezzi|0)+1;}}catch(_e){_g3056=null;}_n3056=performance.now()+(_g3056?80:1000);};
@@ -10019,7 +10047,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 1944 · PO-2171] partita in pausa: dopo due fotogrammi col velo PAUSA il giro si ferma (niente logica, niente disegno) e il tempo
          di scena non corre: `last` segue l'orologio, alla ripresa il primo passo e' di un fotogramma. Rosso __CPM_NO_G1944 (lo spegne LiveMatch). */
       try{if(typeof window!=='undefined'&&window.__CPM_PAUSA1944===true){if((sr.current._p1944|0)>=2){last=performance.now();const W=(window.__CPM_W1944=window.__CPM_W1944||{s3:0,s2:0});W.s3++;return;}sr.current._p1944=(sr.current._p1944|0)+1;}else sr.current._p1944=0;}catch(_e1944){}
-      try{if(typeof window!=='undefined'&&window.__CPM_SOSP917===true){sr.current._sosp261=1;_passo3056();return;}}catch(_e917){}
+      try{if(typeof window!=='undefined'&&window.__CPM_SOSP917===true){sr.current._sosp261=1;if(!_sagome3081())_passo3056();return;}}catch(_e917){}
       /* [giro 40 PO-261 «Prima apertura vuota», rosso __CPM_NO_APERTURA261] la sospensione si ANNOTA: il fotogramma che la camera ha in
          memoria non e' mai stato a schermo (sopra c'era il campo 2D), quindi all'apertura della scena lo stacco non ha niente da
          nascondere — vedi il blocco dello snap (cerca _sosp261). */
@@ -14712,10 +14740,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         let _d=sr.current._d499;if(!_d){const _fm=(typeof formaFolla499==='function')?formaFolla499():{auto:false};let _on=!!_fm.auto&&!_CPM_TEST,_so=FPS_DECL499;
           try{if(_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_FOLLA499_SOGLIA>0){_on=!!_fm.auto;_so=+window.__CPM_FOLLA499_SOGLIA;}if(typeof window!=='undefined'&&window.__CPM_NO_G499B)_on=false;}catch(_e){}
           _d=sr.current._d499={on:_on,soglia:_so,last:0,fr:0,t:0,fin:0,bassi:0,fps:0};}
+        /* [giro 3081 · PO-3308] LA FOLLA CAMBIA FORMA MENTRE SI VEDE IL CAMPO 2D. Il cambio cadeva dentro un'azione (di solito la prima, dopo le
+           due finestre lente): atlante disegnato, due trame 2048x512 e un programma nuovi in un fotogramma solo, 0,55-0,8 s di fermo, e tutto
+           il pubblico cambiava aspetto davanti agli occhi. Ora qui si decide e si ricorda soltanto; il cambio lo fa _sagome3081 al prossimo
+           campo 2D. Se il 2D non torna (tetto di 45 s di scena 3D: rigori, premiazione) si fa qui come prima. Rosso __CPM_NO_G3081. */
+        if(_d.att3081){const _g=_d.l3081?(now-_d.l3081)/1000:0;_d.l3081=now;if(_g>0&&_g<0.6)_d.att3081+=_g;
+          if(_d.att3081>(_CPM_TEST&&+window.__CPM_TETTO3081||45)){_d.att3081=0;try{_cambia3081();_segna3081('tetto');}catch(_e){}}}
         if(_d.on){const _g=_d.last?(now-_d.last)/1000:0;_d.last=now;if(_g>0&&_g<0.6){_d.fr++;_d.t+=_g;}
           if(_d.t>=5){const _fps=_d.fr/_d.t;_d.fr=0;_d.t=0;_d.fin++;_d.fps=_fps;
             if(_d.fin>1){_d.bassi=_fps<_d.soglia?_d.bassi+1:0;
-              if(_d.bassi>=2){_d.on=false;let _ok=false;try{_ok=sr.current.crowdMats.folla129.aSagome();}catch(_e){}
+              if(_d.bassi>=2){_d.on=false;let _ok=false;if(typeof window!=='undefined'&&!window.__CPM_NO_G3081)_d.att3081=0.001;else try{_ok=sr.current.crowdMats.folla129.aSagome();_segna3081('scena');}catch(_e){}
                 try{if(!_CPM_TEST)localStorage.setItem('cpm-folla-decl','1');}catch(_e){}}}
             try{if(typeof window!=='undefined')window.__CPM_FOLLA499_D={fps:+_fps.toFixed(1),fin:_d.fin,bassi:_d.bassi,soglia:_d.soglia,on:_d.on};}catch(_e){}}}}
       if(sr.current.crowdMats&&sr.current.crowdMats.folla129){const _U=sr.current.crowdMats.folla129.U;
