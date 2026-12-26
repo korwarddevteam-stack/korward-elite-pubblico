@@ -4459,6 +4459,11 @@ function _ricci478(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
    prendono luce. Ogni ciocca ha la tinta della chioma cotta sotto di lei (trama ridotta a 128 punti), quindi il ciuffo della figurina resta del suo colore. Stesso materiale e stesso programma
    dei ricci. Non sul corpo lontano (lod2). Rosso window.__CPM_NO_G2764. */
 function _g2764(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2764);}
+/* [giro 2935 · PO-3162 «Cura tutte le scene 3d»] I CORTI MOSSI E CRESPI (classe K) non avevano ne' riccioli (giro 493: troppi e troppo grossi) ne' ciocche (giro 2764: solo i lisci): restavano una
+   calotta liscia, nera e senza un capello. Ora ciuffetti corti e larghi in tutte le direzioni, stesso materiale e stesso programma delle ciocche. Rosso window.__CPM_NO_G2935. */
+function _g2935(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2935);}
+/* piu' la chioma della figurina e' bassa ai lati (tLati), piu' i ciuffetti sono piccoli, bassi e disordinati: un afro rasato resta una grana fitta */
+function _crespi2935(M){const t=_ss470(0.0030,0.0062,M.tLati!=null?M.tLati:0.0062),q=(a,b)=>a+(b-a)*t;return{L:q(0.0125,0.023),w:q(0.36,0.25),a:[q(0.3,0.7),q(1.3,3.0)],n:1500,sv:q(2.4,0.95)};}
 const LEGATI2765={L:0.046,w:0.13,a:[0.0,0.5],n:1100,sv:0.05};
 const TAGLI2764={S:{L:0.034,w:0.17,a:[0.3,2.0],n:1200,sv:0.16},D:{L:0.048,w:0.165,a:[0.6,3.2],n:1000,sv:0.20},W:{L:0.050,w:0.18,a:[1.0,4.6],n:1000,sv:0.36},L:{L:0.052,w:0.15,a:[0.3,1.8],n:1000,sv:0.10},F:{L:0.052,w:0.16,a:[0.6,3.0],n:1000,sv:0.14}};
 function _atl2764(){const S=TESTE470;if(S.atl2764)return S.atl2764;const T=THREE,N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.clearRect(0,0,N,N);g.lineCap='round';
@@ -4469,7 +4474,7 @@ function _atl2764(){const S=TESTE470;if(S.atl2764)return S.atl2764;const T=THREE
 /* [giro 2765 · PO-2992 «Cura tutte le scene 3d»] I CAPELLI RACCOLTI VANNO VERSO IL NODO. Le ciocche del 2764 partivano tutte dal vortice: sulle teste col nodo (classe L) scendevano sulla
    fronte come una frangia, coi capelli legati dietro. Ora ogni ciocca punta al nodo, sta piu' stesa e si ferma li'. Rosso window.__CPM_NO_G2765 (il verso del 2764). */
 function _g2765(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2765);}
-function _ciocche2764(av,sm,U,lod){const t0=performance.now();try{const S=TESTE470,T=THREE,M=U.mod;if(!_g2764()||!_v488x()||!M||lod==='lod2')return;const lega=M.cls==='L'&&_g2765(),K=lega?LEGATI2765:TAGLI2764[M.cls];if(!K||!U.rit||!U.rit.cotta||!U.rit.cotta.cov8||!U.rit.tex||!U.rit.tex.image||!sm.isSkinnedMesh||!sm.skeleton)return;
+function _ciocche2764(av,sm,U,lod){const t0=performance.now();try{const S=TESTE470,T=THREE,M=U.mod;if(!_g2764()||!_v488x()||!M||lod==='lod2')return;const lega=M.cls==='L'&&_g2765(),K=lega?LEGATI2765:M.cls==='K'&&_g2935()?_crespi2935(M):TAGLI2764[M.cls];if(!K||!U.rit||!U.rit.cotta||!U.rit.cotta.cov8||!U.rit.tex||!U.rit.tex.image||!sm.isSkinnedMesh||!sm.skeleton)return;
     const io=sm.skeleton.bones.findIndex(b=>/^head$/i.test(b.name));if(io<0)return;const osso=sm.skeleton.bones[io],R=U.rit,mt0=Array.isArray(sm.material)?sm.material.find(b=>b&&S.fatti.get(b)&&S.fatti.get(b).sotto):sm.material,in3=!!(mt0&&mt0.userData&&mt0.userData.auto240);if(in3&&lod!=='lod0')return;/* in partita solo sui corpi vicini: misurato su budget-1631, su tutti costava il 16 % di chiamate e il 14 % di triangoli in piu' */const lu29=!in3&&_g2929(),mat=_matRicci478(mt0,_atl2764(),lu29);if(!mat)return;mat.roughness=1;
     if(!R.lo2764){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(R.tex.image,0,0,128,128);R.lo2764=q.getImageData(0,0,128,128).data;}
     const lo=R.lo2764,geo=sm.geometry,P=geo.attributes.position.array,Nr=geo.attributes.normal.array,UV=geo.attributes.uv.array,I=geo.index.array,C8=R.cotta.cov8,NN=S.S;

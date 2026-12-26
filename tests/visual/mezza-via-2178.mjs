@@ -9,7 +9,7 @@ import path from 'node:path';
 const d = fs.mkdtempSync(path.join(os.tmpdir(), 'mv2178-'));
 const gioca = (nome, flags) => new Promise(ok => { const f = path.join(d, nome), p = spawn(process.execPath, ['ritmo-1979.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_SOLO: 'verde', CPM_BRACCIO: '', CPM_JSON: f, CPM_FLAGS: flags } });
   p.on('exit', () => { try { ok(JSON.parse(fs.readFileSync(f + '-verde'))); } catch (e) { ok(null); } }); });
-const alt = q => !q.hf || !q.hh || q.hf[2] >= 1 || q.hh[2] >= 1 || Math.abs((q.hf[0] + q.hh[0]) / 2) > 1.1 ? 0 : Math.abs(q.hh[1] - q.hf[1]) / 2;
+const alt = q => !q.hf || !q.hh || q.hf[2] >= 1 || q.hh[2] >= 1 || Math.abs((q.hf[0] + q.hh[0]) / 2) > 1.1 || Math.abs((q.hf[1] + q.hh[1]) / 2) > 1.1 /* [giro 2819] nel tiro del compagno l'eroe sta sotto il bordo basso, nell'angolo: non e' un suo primo piano (contava 3 s) */ ? 0 : Math.abs(q.hh[1] - q.hf[1]) / 2;
 const conta = R => { const H = {}; for (const q of R) { if (!q.ph.startsWith('hl_') || !q.c) continue; const h = H[q.hl] = H[q.hl] || { ap: 0, vicino: 0, tot: 0 }; h.tot += 0.033;
     const a = q.ph === 'hl_intro' ? q.c[1] < 3 : false; if (a) h.ap += 0.033; if (a || (q.ph !== 'hl_intro' && alt(q) >= 0.2)) h.vicino += 0.033; } return Object.values(H); };
 let ko = 0; const dice = (ok, t) => { console.log((ok ? '✅ ' : '❌ ') + t); if (!ok) ko++; };
