@@ -2369,6 +2369,7 @@
     "sponsor-1925": "node sponsor-1925.mjs",
     "sponsor-declina-2883": "node sponsor-declina-2883.mjs",
     "offerte-cambio-2884": "node offerte-cambio-2884.mjs",
+    "ingresso-panchina-2885": "node ingresso-panchina-2885.mjs",
     "guardalinee-1839": "node guardalinee-1839.mjs",
     "memoria-vera-1840": "CPM_N=2 CPM_SEC=20 CPM_GIUDICA=1 node vera-1839.mjs",
     "riccioli-1841": "node riccioli-1841.mjs",

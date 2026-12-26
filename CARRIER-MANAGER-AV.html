@@ -11830,6 +11830,13 @@ function calcCoachDecision(player,matchWeight=1,rng){
       ?"Le ultime prestazioni ti hanno guadagnato la maglia da titolare."
       :"Sei in formazione. Dai il massimo.";
   }
+  /* [giro 2885 · PO-3112, scelta di Antonio 26/12 «Ingresso dalla panchina»] UN CAMPIONE NON RESTA IN TRIBUNA PER SEMPRE. Se l'eroe e' forte quanto la squadra
+     (al piu' 12 punti sotto il livello della rosa) e il mister lo ha lasciato fuori le ULTIME DUE gare di fila (non convocato), la terza lo porta in panchina e lo
+     fa entrare nel finale (74'-84'): giocando e votato puo' riconquistare la fiducia (votiFid2437). Il posto da titolare non e' garantito; la stanchezza forte e
+     il resto non cambiano. Spento con window.__CPM_NO_G2885. */
+  try{if(status==="not_called"&&(player.proStatus||'u18')==='pro'&&_ovrEdge>=-12&&fatigue<=80&&!(typeof window!=='undefined'&&window.__CPM_NO_G2885)){
+    const _H=Array.isArray(player.matchHistory)?player.matchHistory:[];let _fuori=0;for(let i=_H.length-1;i>=0;i--){if(_H[i]&&_H[i].nonConvocato)_fuori++;else break;}
+    if(_fuori>=2){status="bench";entryMinute=74+Math.floor((((rng||Math.random)()))*11);reason="Due gare fuori: il mister ti ha riportato in panchina. Sei forte quanto la squadra, tieniti pronto: ti farà entrare nel finale.";}}}catch(_e2885){}
   /* [giro 190 · PO-380b · G181-02 «la frase del mister e' identica 6 volte su 6»] LA CONVOCAZIONE RACCONTA LA SETTIMANA VERA.
      La scelta del mister (status, minuto d'ingresso) resta quella di sopra, intatta; cambia solo la FRASE, scelta fra i fatti
      della settimana: l'avversario in calendario, l'ultimo voto e contro chi, la serie di gol, la stanchezza, la forma. Nessun
