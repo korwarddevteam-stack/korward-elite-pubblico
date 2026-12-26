@@ -27,7 +27,7 @@ const PUNTI = ['02', '10', '11', '12', '13', '15', '16', '17', '20', '21', '22',
 const FOTO = process.env.CPM_FOTO || null; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 const BR = ROSSO ? 'rosso' : 'verde';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
-const INIT = ({ rosso, punti }) => { window.__CPM_GLB = false; try { localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-dark', '0'); } catch (_e) {}
+const INIT = ({ rosso, punti }) => { window.__CPM_GLB = false; window.__CPM_NO_G2995 = 1;/* [giro 2995] il video 3D di prima resta la strada di ritirata: qui lo si apre apposta (la nuova apertura la giudica apertura-2995) */ try { localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-dark', '0'); } catch (_e) {}
   if (rosso) for (const k of punti) window['__CPM_NO_G115_' + k] = true;
   /* [giro 178] il mondo della 183 comprende la regia e il colore dell'intro di allora: col nuovo inquadramento verticale dietro le didascalie
      c'e' scena scura e il velo (G184-11) non serve piu' a reggere il contrasto, quindi senza questi due rossi il braccio rosso diventava cieco su 11 */
