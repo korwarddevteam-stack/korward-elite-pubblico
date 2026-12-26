@@ -14,7 +14,7 @@ Voci nuove, base 7.999.734.
 
 ## Prove rifatte: con le nuove distanze di tiro le scene di prima sono cambiate
 Nessuna soglia verde abbassata.
-- `saltato-subito-2722`: seme 298. `parata-porta-2206`: gi41, 61, 76.
+- `saltato-subito-2722`: seme 293, secondo highlight, finestra di 0,5 s (prima 0,6). `parata-porta-2206`: gi41, 61, 76.
 - `palo-compagno-2273`: ora al banco (gi28, 29, 108, palo provocato); si giudicano 14 fotogrammi, tutti.
 - `area-piazzato-2180`: ora al banco (gi14, 15), con la camera del cross spenta nei due bracci: quasi sempre se ne occupa lei. Il rosso ammette 5 fotogrammi buoni su 20 (prima 0; misurato 1).
 - `alta-2276`: gol al banco, compagno in corsa provocato (`__CPM_OST2276`, solo collaudo).
