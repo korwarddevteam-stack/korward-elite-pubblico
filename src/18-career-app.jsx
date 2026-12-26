@@ -9165,8 +9165,8 @@ const getThisWeekMatchday=()=>{
     try{if(_sc518&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&Array.isArray(window.__CPM_R518_FORZA))window.__CPM_R518_FORZA.forEach((x,k)=>{if(x&&_sc518[k]!=="foto"&&k<_sc518.length)_sc518[k]=x;});}catch(_e){}/* solo banco: scene forzate per pagina (il guardiano le prova tutte e dieci) */
     const _modoSt=_b.scena==="foto"?"foto":((_sc518&&_sc518[_i])||"vivo");
     return(
-    <div style={{position:"fixed",inset:0,zIndex:9997,background:"linear-gradient(180deg,#07131f 0%,#0c2233 55%,#123047 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:_on518?"max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom))":18}}>
-      <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:_on518?2:3,textTransform:"uppercase",color:"rgba(255,255,255,0.55)",marginBottom:_on518?6:8,textAlign:"center"}}>Ritiro pre-campionato · Stagione {player.season||1}</div>
+    <div style={{position:"fixed",inset:0,zIndex:9997,background:_F2794()?fondo2797(player.club):"linear-gradient(180deg,#07131f 0%,#0c2233 55%,#123047 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:_on518?"max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom))":18}}>
+      <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:_on518?2:3,textTransform:"uppercase",color:_F2794()?TINTE.oro:"rgba(255,255,255,0.55)",marginBottom:_on518?6:8,textAlign:"center"}}>Ritiro pre-campionato · Stagione {player.season||1}</div>
       {_campo489&&(<div key="campo489" data-cpm="ritiro489" data-modo={_modo489} data-scena518={_on518?_modoSt:undefined} style={{position:"relative",width:"100%",maxWidth:440,height:_b.scena==="foto"?"31vh":"27vh",borderRadius:RAD.sm,overflow:"hidden",marginBottom:_on518?8:10,flexShrink:_on518?1:0,minHeight:_on518?96:undefined,border:"1px solid rgba(255,255,255,0.14)",display:_vivo489?"block":"none"}}>
         <RitiroStage481 key="campo489" club={player.club} avatarId={player.avatarId} plan={plan} idea="campo" modo={_on518?_modoSt:_modo489} pausa={!_vivo489} nomi={_nomi489} heroNum={player.jerseyNum||0} stagione={player.season||1} comando={(_b.scena==="foto"&&r481&&r481.scatto)?{tipo:"scatto",n:r481.scatto}:null} onFoto={(u)=>setR481(s=>({...(s||{}),foto:u}))}/>
         {_b.scena==="foto"&&r481&&r481.scatto&&!_f481&&(<div style={{position:"absolute",inset:0,background:"#fff"}}/>)}
@@ -9211,7 +9211,7 @@ const getThisWeekMatchday=()=>{
             </button>))}
         </div>)}
       </Card>
-      <div style={{display:"flex",gap:5,margin:_on518?"10px 0 8px":"12px 0 8px",flexShrink:0}}>{_bs.map((_,i)=>(<span key={i} style={{width:i===_i?20:7,height:7,borderRadius:RAD.xs,background:i<=_i?"#f59e0b":"rgba(255,255,255,0.28)",transition:"all .25s"}}/>))}</div>
+      <div style={{display:"flex",gap:5,margin:_on518?"10px 0 8px":"12px 0 8px",flexShrink:0}}>{_bs.map((_,i)=>(<span key={i} style={{width:i===_i?20:7,height:7,borderRadius:RAD.xs,background:i<=_i?_F2794()?TINTE.oro:"#f59e0b":"rgba(255,255,255,0.28)",transition:"all .25s"}}/>))}</div>
       {!_last&&(<div style={{display:"flex",gap:8,width:"100%",maxWidth:440}}>
         <Btn v="primary" fw onClick={()=>setRitiroEvent({beat:_i+1})}>Avanti →</Btn>
         <Btn v="ghost" onClick={()=>setRitiroEvent({beat:_n-1})} style={{flexShrink:0}}>Vai al finale</Btn>
