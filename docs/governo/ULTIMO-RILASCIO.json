@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.730",
-  "precedente": "7.999.729",
-  "quando": "2026-12-26T02:20:30Z",
+  "versione": "7.999.731",
+  "precedente": "7.999.730",
+  "quando": "2026-12-26T03:05:23Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2829, 2835, 2854-2856: i monumenti della città si vedono anche in aereo, pullman, autografi, ufficio, presentazione e scuola calcio (a Roma Colosseo, San Pietro e Vittoriano insieme), nella serata di presentazione i visi hanno il colore giusto in ogni festa, il giubbotto non ha più la cucitura a denti di sega, le pieghe fra le dita sono ombre e non macchie rosse, niente trattini scuri sulle cuciture degli abiti",
+  "nota": "giri 2794-2799, 2810: la nuova interfaccia «Il filo» entra nel gioco con l'interruttore SPENTO (chi gioca non vede differenze; si prova aggiungendo ?filo=1 all'indirizzo); valgono per tutti tre correzioni (il risultato della partita non è più tagliato col testo grande, i tasti crescono subito quando si accende il testo grande, le cifre di quattro numeri restano com'erano) e l'avviso dopo una scelta dice la fiducia del mister vera, non un +8 che resta fermo sotto il tetto",
   "data": "2026-12-21T12:10:00Z"
 }

@@ -1126,6 +1126,14 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3081 | 26/12 | giro 2854: cucitura del giubbotto dritta e sfumata | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
 | PO-3082 | 26/12 | giro 2855: pieghe fra le dita in ombra, non macchie rosse sulle mani | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
 | PO-3083 | 26/12 | giro 2856: niente trattini scuri lungo le cuciture degli abiti | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
+| PO-3021 | 26/12 | giro 2794: Il filo: nuova interfaccia con quattro schede, dietro interruttore spento (?filo=1) | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3022 | 26/12 | giro 2795: Il filo: Rosa, Club e Calendario in pagine brevi | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3023 | 26/12 | giro 2796: Il filo: Affari e Coppe in pagine brevi | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3024 | 26/12 | giro 2797: Il filo: il vestito del filo, testata coi colori del club, risposta visibile a ogni scelta, salto con quanto prima di tutto | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3025 | 26/12 | giro 2798: Il filo: Rosa, Classifica, Contratto, Coppe e Procuratore piu chiari | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3026 | 26/12 | giro 2799: la fiducia annunciata dopo una scelta e quella che resta | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3037 | 26/12 | giro 2810: Il filo: Attributi e Storia e trofei in pagine brevi | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3038 | 26/12 | giro 2811: Il filo: seconda pagina di Attributi e Storia e trofei | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
