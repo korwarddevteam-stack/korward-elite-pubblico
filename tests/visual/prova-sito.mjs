@@ -40,6 +40,7 @@ const ROSSO = process.env.CPM_PROVA_ROSSO === '1';
 const KBS = +(process.env.CPM_KBS || 2000), LAT = +(process.env.CPM_LAT || 80);/* rete del telefono: 2000 KB/s = 16 Mbit/s, un 4G discreto */
 const VELO = +(process.env.CPM_VELO || 45), SOVR = +(process.env.CPM_SOVR || 3), TMAX = +(process.env.CPM_TMAX || 240), CPU = +(process.env.CPM_CPU || 2);
 const PARTITE = (process.env.CPM_PARTITE || 'intera,salienti').split(',');
+const G2920 = process.env.CPM_G2920 === '1';/* [giro 2920 · PO-3147] giudica anche la prova rimandata degli oggetti nascosti (vuole __CPM_COMEVERO703 e __CPM_W720 in CPM_FLAGS) */
 const DIR = path.resolve(ROOT, process.env.CPM_SITO_DIR || 'dist-web');
 if (!process.env.CPM_SITO_DIR) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });
 if (!fs.existsSync(path.join(DIR, 'index.html'))) { console.log(`❌ prova-sito NON GIUDICATA: manca ${DIR}/index.html`); process.exit(2); }
@@ -121,7 +122,7 @@ async function partita(tipo) {
     while ((Date.now() - t0) / 1000 < TMAX) {
       const s = await page.evaluate(STATO).catch(() => null); if (!s) { await sleep(500); continue; }
       const t = (Date.now() - t0) / 1000;
-      if (s.ph !== ultimaFase) { out.fasi.push([s.ph, +t.toFixed(0)]); ultimaFase = s.ph; }
+      if (s.ph !== ultimaFase) { out.fasi.push([s.ph, +t.toFixed(0)]); ultimaFase = s.ph; if (G2920 && s.ph === 'hl_intro' && out.hl2920 == null) out.hl2920 = await page.evaluate(() => Math.round(performance.now())).catch(() => null); }
       if (s.veli.length && process.env.CPM_FOTO_VELO && !out.fotoVelo) { out.fotoVelo = s.veli.join(','); await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo-primo.jpg`) }).catch(() => {}); }/* foto del primo velo, per i rapporti */
       if (s.veli.length) { if (veloDa == null) veloDa = t; const d = t - veloDa; if (d > out.veloMax) { out.veloMax = +d.toFixed(1); out.velo = s.veli.join(','); }
         if (d > VELO) { out.veloDiag = await page.evaluate(() => { const e = document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'); const c = e && getComputedStyle(e), r = e && e.getBoundingClientRect(); return { el: e ? [c.opacity, c.zIndex, c.background.slice(0, 60), Math.round(r.width), Math.round(r.height)] : null, centro: document.elementsFromPoint(innerWidth / 2, innerHeight / 2).slice(0, 4).map(x => x.tagName + ':' + (x.getAttribute('data-cpm') || '')) }; }).catch(() => null); await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-velo.jpg`) }).catch(() => {}); out.fine = 'velo'; break; } }
@@ -149,6 +150,7 @@ async function partita(tipo) {
       await sleep(400);
     }
     out.sec = +((Date.now() - t0) / 1000).toFixed(0);
+    if (G2920) out.g2920 = await page.evaluate(() => ({ prove: (window.__CPM_W720 || {}).prove || null, t: window.__CPM_T2920 || null })).catch(() => null);/* [giro 2920] */
     if (!out.fine) { out.fine = 'tempo'; await page.screenshot({ path: path.join(FOTO, `${ROSSO ? 'rosso' : 'verde'}-${tipo}-tempo.jpg`) }).catch(() => {}); }
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   out.episodi = [...new Set(Object.values(epis))].map(e => ({ strati: e.strati, ph: e.ph, da: +e.da.toFixed(0), s: +(e.a - e.da).toFixed(1) }));
@@ -169,6 +171,11 @@ for (const r of R) {
   if (r.sovrapposte) ko.push(`${r.tipo}: due schermate sovrapposte per ${r.sovrapposte.s} s (> ${SOVR}) da ${r.sovrapposte.da} s in ${r.sovrapposte.ph}: ${r.sovrapposte.strati.join(' | ')}`);
   if (r.veloVisto && !(r.veloMax > 0)) ko.push(`${r.tipo}: velo visto a schermo ma misurato 0 s (strumento cieco: il registro in pagina non c'e')`);
   if (r.fuoriTubo > 0) ko.push(`${r.tipo}: ${r.fuoriTubo} file pesanti su ${r.pesanti} passati fuori dal tubo della rete (strumento: la rete del telefono non vale per loro)`);/* [giro 2355] */
+  if (G2920 && r.tipo === 'intera') { const g = r.g2920 || {}, T = g.t;/* [giro 2920] (5) la prova del primo fotogramma lascia fuori gli oggetti nascosti senza programma, e li prova dopo, nel gioco in 2D, prima del primo highlight */
+    if (!g.prove || !g.prove.length) ko.push('intera: prova 2920 non giudicata (manca il registro __CPM_W720: servono __CPM_COMEVERO703 e __CPM_W720 in CPM_FLAGS)');
+    else if (!T || !(T.resto > 0)) ko.push(`intera: gli oggetti nascosti senza programma sono finiti nella prova sotto il velo (rappresentanti ${g.prove[0][0]}, nessuna prova rimandata)`);
+    else if (!(T.fine > 0)) ko.push(`intera: la prova rimandata dei ${T.resto} oggetti nascosti non e' finita`);
+    else if (r.hl2920 != null && T.fine > r.hl2920) ko.push(`intera: la prova rimandata finisce dopo l'inizio del primo highlight (${T.fine} > ${r.hl2920} ms)`); }
   if (r.errori.length) ko.push(`${r.tipo}: errori di pagina ${r.errori.join(' | ')}`);
   if (r.esterne.length) ko.push(`${r.tipo}: richieste esterne ${r.esterne.join(' ')}`);
 }
