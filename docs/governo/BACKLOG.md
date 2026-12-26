@@ -1198,6 +1198,14 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3131 | 26/12 | giro 2904: lo studio del sorteggio: parete accesa, riflessi e luci vere | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
 | PO-3160 | 26/12 | giro 2933: il colpo di testa murato parte deciso e non accelera in volo | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
 | PO-3163 | 26/12 | giro 2936: i capelli chiari non hanno più chiazze color pelle | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
+| PO-3112 | 26/12 | giro 2885: ingresso dalla panchina: dopo due gare fuori la terza ti porta in panchina con ingresso nel finale | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3132 | 26/12 | giro 2905: il ritiro ha un bosco vero dietro il campo, alberi e nuvole sparsi | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3161 | 26/12 | giro 2934: il compagno che riceve spalle alla porta si gira col pallone al piede e poi tira | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3164 | 26/12 | giro 2937: capelli biondi e rossi col colore della figurina nelle scene fuori partita | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3165 | 26/12 | giro 2938: i pantaloni della tuta cadono dritti, la riga del club senza spigolo | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3177 | 26/12 | giro 2950: l'estate si vede in 3D: vacanza e preparazione | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3178 | 26/12 | giro 2951: estati sempre diverse: tre luoghi nuovi e scelta con memoria | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3179 | 26/12 | giro 2952: estati: scuola calcio e compagnia che segue la tua vita | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
