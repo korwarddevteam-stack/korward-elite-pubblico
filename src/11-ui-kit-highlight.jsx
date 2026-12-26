@@ -2113,7 +2113,7 @@ function buildFolla129(scene,planes,o){
   const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
-  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
+  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
     sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
