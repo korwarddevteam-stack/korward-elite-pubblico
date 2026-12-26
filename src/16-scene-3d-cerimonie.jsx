@@ -41,7 +41,8 @@ function ProTransitionScreen({player,onChoose}){
   },[offers,selIdx,onChoose]);// eslint-disable-line
   return(
     <div className={piena114()/* [giro 114 G184-08] passaggio ai professionisti a schermata piena */} style={{width:"100%"}}>
-      <div style={{textAlign:"center",marginBottom:14,paddingTop:6}}>
+      {_filo2940()&&<div style={{marginBottom:SP.md}}><Testa2940 occhiello={"Stagione "+(player.season||(u18S+1))+" completata"} titolo={"Fine stagione "+(player.club?.lg||"Primavera 1")} club={player.club} vis={<TeamBadge team={player.club||{}} size={48}/>} piena={false}/></div>}
+      <div style={{textAlign:"center",marginBottom:14,paddingTop:6,display:_filo2940()?"none":undefined}}>
         {(()=>{const _lg=player.club?.lg||"Primavera 1";const _isP2=_lg==="Primavera 2";return(<><div style={{fontSize:44,marginBottom:6}}>{_isP2?"🥈":"🎓"}</div><h1 style={{fontSize:FS.title,fontWeight:900,margin:"0 0 4px",color:TH.text}}>Fine stagione {_lg}</h1><p style={{color:TH.muted,fontSize:FS.small,margin:0}}>Stagione {player.season||(u18S+1)} completata</p></>);})()}
       </div>
       {/* Primavera awards */}
