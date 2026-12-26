@@ -7328,6 +7328,7 @@ const getThisWeekMatchday=()=>{
       // Sprint 87: compute awards before setSeasonEndData so we can pass them · [7.24.4] _awards ora calcolato UNA volta sopra (snapshot-first)
       setSeasonEndData({season:player.season,club:player.club,finalStandings,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion,playerPos:Math.max(0,playerPos),isChampion,awards:_awards,seasonObjectives:player.seasonObjectives||[],rival:player.rival?{...player.rival,goals:rivalSeasonGoals(player,{full:true})}:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
       // Sprint 49: show awards ceremony before season end screen
+      if(typeof _g2992==='function'&&_g2992()&&!podio2992(_awards)){setScreen("seasonEnd");return;}/* [giro 2992] fuori da tutti i podi si va alla sintesi: la notte dei premi e' li', a richiesta */
       setSeasonAwardsData(_awards);
       setScreen("seasonAwards");
       return;
