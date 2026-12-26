@@ -2066,7 +2066,7 @@ function LeggendeCorpo382({lista}){const[sel,setSel]=useState([]);const ord=[...
       <Figurina tipo="giocatore" chiave={x.nome} larg={40}/>
       <div style={{flex:1,minWidth:0}}>
         <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.nome}</div>
-        <div style={{fontSize:FS.caption,color:TH.muted}}>{x.club} · {x.stagioni} stagioni · {x.gol} gol · {x.trofei} trofei</div>
+        <div style={{fontSize:FS.caption,color:TH.muted}}>{_renameClub6(x.club)} · {x.stagioni} stagioni · {x.gol} gol · {x.trofei} trofei</div>
         <div style={{fontSize:FS.caption,color:TH.goldText}}>{x.gradoE} {x.grado}</div>
       </div></div>))}
     {A&&B&&<div data-cpm="leggende-382-confronto" style={{marginTop:SP.md,borderTop:"1px solid "+TH.cardBorder,paddingTop:SP.sm}}>
@@ -2105,7 +2105,7 @@ function CardCartoline383({player}){const v=(player.cartoline383||[]);if(!v.leng
     {v.slice().reverse().slice(0,6).map(c=>(<div key={c.s} data-cartolina={c.s} style={{padding:"9px 0",borderTop:"1px solid "+TH.cardBorder}}>
       <div style={{display:"flex",gap:SP.md,alignItems:"center"}}>
         <TeamBadge team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(x=>x.id===c.clubId||x.n===c.club)||{n:c.club,a:"",c:"#475569",c2:"#fff"}} size={30}/>
-        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {c.club}</div>
+        <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Stagione {c.s} · {_renameClub6(c.club)}</div>
           <div style={{fontSize:FS.caption,color:TH.muted}}>{c.gol} gol · {c.ast} assist · {c.pres} presenze · OVR {c.ovr}</div></div></div>
       {c.trofei.length>0&&<div style={{fontSize:FS.caption,color:TH.goldText,marginTop:3}}>🏆 {c.trofei.join(" · ")}</div>}
       {c.momento&&<div style={{fontSize:FS.caption,color:TH.text,marginTop:3}}>⭐ {c.momento}</div>}
@@ -2431,7 +2431,7 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
           {trophies.map((t,i)=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<trophies.length-1?"1px solid "+TH.cardBorder:"none"}}>
               <span style={{fontSize:FS.bodyLg}}>🏆</span>
-              <div><div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>S.{t.season} · {t.club}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{compLbl(t.league)}</div></div>
+              <div><div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>S.{t.season} · {_renameClub6(t.club)}</div><div style={{fontSize:FS.caption,color:TH.muted}}>{compLbl(t.league)}</div></div>
             </div>
           ))}
         </Card></Fisarmonica>
@@ -2840,16 +2840,16 @@ function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating
   return Math.max(55,Math.min(100,Math.round(55+(avg-6.3)*30+g*5)));}
 /* [giro 2437 · PO-2664] I VOTI MUOVONO LA FIDUCIA, PIANO (scelta di Antonio 25/12 20:08 «Voti e posto minimo»). Misurato sulla 7.999.719:
    in 19 settimane di partite con voti 7,1-7,3 la fiducia del mister restava ferma (64,4) e un ovr 91 in un club da 99 e' finito «primavera»
-   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: >=7,5 +1,0 · >=7,0 +0,6 · >=6,5 +0,2 ·
+   a fiducia 5: la fiducia saliva solo con le risposte. Ora ogni partita NUOVA col voto sposta la fiducia: [ritarato] >=7,5 +0,6 · >=7,0 +0,25 · 6,0-7,0 nulla ·
    <=6,0 -0,3 · <=5,5 -0,8 · <=5,0 -1,2 (tetto dei risultati del giro 2099 invariato: frenoFid2099 lo applica a ogni rialzo). Si legge da
    matchHistory, quindi vale per partita dal vivo, simulata e della Nazionale, senza toccare i punti in cui la partita si chiude. Al primo
    passaggio (salvataggi vecchi) si contano solo le partite gia' presenti come viste: niente arretrati. Rosso __CPM_NO_G2437 = come prima. */
-function votiFid2437(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return p;}catch(_e){}
+function votiFid2437(p){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437V))return p;}catch(_e){}
   if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
   if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
   if(f.n===n)return p;if(n<f.n)return {...p,fidN2437:{s,n}};
   let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;const r=+m.rating||0;
-    d+=r>=7.5?1:r>=7?0.6:r>=6.5?0.2:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;}
+    d+=r>=7.5?0.6:r>=7?0.25:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;/* [ritaratura 25/12: il voto neutro del guardiano difficolta-156 e' ~6,75 e non deve spostare nulla] */}
   const cur=+p.coachTrust||0;const v=Math.max(0,Math.min(100,Math.round((cur+d)*10)/10));
   return {...p,coachTrust:v,fidN2437:{s,n}};}
 function frenoFid2099(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2099)return p;}catch(_e){}
@@ -3762,7 +3762,7 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🏁",title:"La tua settimana",text:"Il primo giorno il tasto dice «Avvia Stagione»: le cose d'inizio stagione, come la presentazione e il numero di maglia, arrivano una alla volta. Poi ogni settimana ha lo stesso giro: «Vivi la Settimana» (allenamento, eventi e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Prima del calcio d'inizio scegli: «Gioca la partita» (campo 2D con la cronaca, che si ferma sulle tue azioni) oppure «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce. Il risultato lo decide la stessa partita."},
   {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la scena passa in 3D e decidi tu: a volte puoi prima spostarti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta ai tuoi attributi e al punto del campo in cui sei. In partita un tasto sul campo ti fa passare dal 2D ai soli momenti salienti e viceversa."},
-  {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? Accanto al tasto in cima c'è «Simula»: dopo aver vissuto la settimana, fa giocare la partita da sola e ti dà subito il risultato («Simula e avanza la settimana»). In Home «Vai al prossimo momento» simula da solo le partite di routine e si ferma su quelle che contano, sulle scelte e sulle offerte: lo puoi fermare quando vuoi."},
+  {icon:"⏩",title:"Avanzamento veloce",text:"Hai poco tempo? Accanto al tasto in cima c'è «Simula»: dopo aver vissuto la settimana, fa giocare la partita da sola e ti dà subito il risultato («Simula e avanza la settimana»). La freccia in basso a destra, «Vai al prossimo momento», simula da solo le partite di routine e si ferma su quelle che contano, sulle scelte e sulle offerte: lo puoi fermare quando vuoi."},
   {icon:"💪",title:"Allenamento e fatica",text:"Ogni settimana il mister prepara il piano di allenamento: vivendo le settimane i tuoi attributi crescono. Tieni d'occhio la barra FATICA: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto arrivano offerte di trasferimento: valuta minutaggio, crescita e prestigio del club prima di decidere, puoi sempre rifiutare. Questa guida la rivedi quando vuoi dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
 ]:(_g2255()&&_g1640()/* il rosso del 1640 torna alle frasi del 1365 */?[
@@ -3773,7 +3773,7 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento. Il tasto grande in cima è sempre la tua prossima mossa: se non sai cosa fare, premi quello. La barra in basso ti porta a Stagione, Club, Carriera, Agente e Ufficio."},
   {icon:"🏁",title:"La tua settimana",text:"Il primo giorno premi «Avvia Stagione»: tutto in una schermata sola o un passo alla volta. Poi ogni settimana: «Vivi la Settimana», la partita se c'è, e «Avanza Settimana». Oltre 80 di fatica rischi un infortunio."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto diventa «Gioca»: seguila tutta o «Gioca solo i momenti salienti». Quando l'azione arriva a te la partita si ferma: a volte ti sposti con le frecce, poi scegli la giocata."},
-  {icon:"⏩",title:"Poco tempo?",text:"«Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» (dopo 2 partite) si ferma solo su ciò che conta. Guida di nuovo: ingranaggio ⚙️. Buona carriera!"},
+  {icon:"⏩",title:"Poco tempo?",text:"«Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). La freccia in basso a destra (dopo 2 partite), «Vai al prossimo momento», si ferma solo su ciò che conta. Guida di nuovo: ingranaggio ⚙️. Buona carriera!"},
 ]:[
   /* [giro 1365 · PO-1592] la guida del primo giorno detta a chi non sa nulla: frasi piu' corte, niente «2D»/«3D» ne' «attributi»,
      stessi otto passi e stessi nomi dei tasti (guardiano guida-922). Rosso __CPM_NO_G1365 = i testi di prima. */
@@ -3782,7 +3782,7 @@ const TUTORIAL_STEPS=_g922()?(window.__CPM_NO_G1365?[
   {icon:"🏁",title:"La tua settimana",text:_g1640()?"Il primo giorno premi «Avvia Stagione»: presentazione, maglia e il resto in una schermata sola o un passo alla volta. Poi ogni settimana: «Vivi la Settimana», la partita se c'è, e «Avanza Settimana».":"Il primo giorno premi «Avvia Stagione»: presentazione e numero di maglia arrivano uno alla volta. Poi ogni settimana: «Vivi la Settimana» (allenamento e scelte), la partita se c'è, e «Avanza Settimana» per passare alla successiva."},
   {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto in cima diventa «Gioca». Puoi seguirla tutta, con la cronaca, oppure scegliere «Gioca solo i momenti salienti»: giochi solo le tue azioni e il resto scorre veloce."},
   {icon:"🎯",title:"I momenti salienti",text:"Quando l'azione arriva a te la partita si ferma e decidi tu: a volte prima ti sposti con le frecce, poi scegli la giocata coi tasti in basso. Riesce più spesso se è adatta a te e al punto del campo in cui sei."},
-  {icon:"⏩",title:"Avanzamento veloce",text:_g1640()?"Hai poco tempo? «Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti"+(typeof window!=="undefined"&&window.__CPM_NO_G2254?".":" (compare dopo 2 partite)."):"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
+  {icon:"⏩",title:"Avanzamento veloce",text:_g1640()?"Hai poco tempo? «Simula», accanto a «Gioca», fa giocare la partita da sola («Simula e avanza la settimana»). La freccia in basso a destra, «Vai al prossimo momento», va avanti da solo e si ferma solo su partite, scelte e offerte importanti"+(typeof window!=="undefined"&&window.__CPM_NO_G2254?".":" (compare dopo 2 partite)."):"Hai poco tempo? «Simula e avanza la settimana», accanto al tasto in cima, fa giocare la partita da sola. «Vai al prossimo momento» va avanti da solo e si ferma solo su partite, scelte e offerte importanti."},
   {icon:"💪",title:"Allenamento e fatica",text:"Vivendo le settimane cresci. Tieni d'occhio la fatica: oltre 80 rischi un infortunio e salti le partite."},
   {icon:"💰",title:"Mercato e offerte",text:"Ogni tanto altri club ti cercano: guarda quanto giocheresti, quanto cresceresti e il prestigio del club. Puoi sempre rifiutare. Rivedi questa guida dall'ingranaggio ⚙️ in alto a destra. Buona carriera!"},
 ])):[

@@ -3,6 +3,7 @@
    inchiodava a 2,9 u/s. Partite vere (semi 814 hl 2, 816 hl 1) col testimone __CPM_W2748 (posizione dell'eroe a ogni fotogramma): velocita' massima in conduzione
    e velocita' all'inizio del tiro (il passo del calcio e' 3-4 u/s: piu' si arriva forte, piu' la frenata e' secca).
    Verde: mai oltre 9,8 u/s in conduzione, tiro cominciato fra 3,5 e 7,5 u/s, conduzione di almeno 9 u. Rosso (__CPM_NO_G2748): oltre 11 u/s e tiro sopra 9.
+   Dal giro 2762 le due partite si giocano coi punti di tiro di prima (__CPM_NO_G2762), per avere una conduzione lunga da misurare.
    Tempo finto di film-1700: non dipende dal carico del banco. Uso: node conduzione-2748.mjs · CPM_SOLO=verde|rosso */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ const misura = A => { const L = A.filter(a => a[0] === (A[A.length - 1] || [])[0
     if (p[6]) { max = Math.max(max, v); if (da == null) da = p[1]; a = q[1]; } else if (tiro == null && q[4]) tiro = v; }
   return tiro == null || da == null ? null : { max: +max.toFixed(1), tiro: +tiro.toFixed(1), strada: +(a - da).toFixed(1) }; };
 const una = async br => {
-  const fl = br === 'rosso' ? '__CPM_NO_G2748' : '', L = (await Promise.all([[814, 2], [816, 1]].map(([s, h]) => film(br + s, s, h, fl)))).map(misura).filter(Boolean);
+  const fl = '__CPM_NO_G2762' + (br === 'rosso' ? ',__CPM_NO_G2748' : '') /* dal giro 2762 in queste due partite la conduzione e' di 5-6 u (si tira da piu' lontano): qui serve quella lunga */, L = (await Promise.all([[814, 2], [816, 1]].map(([s, h]) => film(br + s, s, h, fl)))).map(misura).filter(Boolean);
   const ok = L.length === 2 && L.every(x => br === 'verde' ? x.max <= 9.8 && x.tiro >= 3.5 && x.tiro <= 7.5 && x.strada >= 9 : x.max >= 11 && x.tiro > 9);
   console.log(`${br.toUpperCase()} ${ok ? 'ok' : 'KO'}: ${L.length} conduzioni · ${L.map(x => `massima ${x.max} u/s, inizio del tiro ${x.tiro} u/s, strada ${x.strada} u`).join(' · ')}${L.length < 2 ? ' · NON GIUDICATO' : ''}`);
   return ok;

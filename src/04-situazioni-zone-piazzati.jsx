@@ -952,6 +952,11 @@ function _pesoStile67(player,t){try{const m=(typeof stileMotore==='function')?st
    saltato, palla al piede), famiglia del motore «dribbling» con la sua probabilita', tipo 3D «dribble», errore = palla persa nel
    duello; riuscita, apre la conclusione da giocare (catena dopo_dribbling). Rosso __CPM_NO_G95D2. */
 function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D2))?'chance':(t&&t.rew);}
+/* [giro 2762 PO-2989 · Antonio 25/12 «Molto spesso i tiri sono ravvicinati al portiere… rivedere un po' le distanze». Rosso __CPM_NO_G2762] IN AREA SI CALCIA
+   DA 13-17 u, NON DALL'AREA PICCOLA. L'occasione «in area» del motore va da x 84 a 98: la scena nasceva fino a 1-6 u dalla linea, col portiere addosso e senza
+   spazio per rincorsa e gesto. La scena si gioca qualche passo piu' indietro (x 81,5-85, mai troppo di lato); l'esito e la percentuale continuano a leggere il
+   punto del motore (s2762 = quanto e' stata spostata, letto da _brainIn82): le probabilita' non cambiano. Nessun sorteggio in piu'. */
+function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
 function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora){
   let h=(seed>>>0)||1;const rnd=()=>{h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return (h>>>8)/16777216;};
   const stat=(k)=>{try{return +((player&&player.stats&&player.stats[k])||60);}catch(_e){return 60;}};
@@ -971,7 +976,7 @@ function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora)
   const text=titoli[Math.floor(rnd()*titoli.length)%titoli.length];
   /* [giro 126 PO-328] l'ancora la puo' spostare solo lo strato, DOPO la scelta delle opzioni (nessun sorteggio in piu' o in meno):
      serve a sapere se la scena offre davvero una conclusione. Senza «ancora» il costruttore e' identico a prima. */
-  if(typeof ancora==='function'){const _a126=ancora(scelte,occ);if(_a126)occ={...occ,x:_a126.x,y:_a126.y,_g126:{x:+occ.x,y:+occ.y}};}
+  if(typeof ancora==='function'){const _a126=ancora(scelte,occ);if(_a126&&_a126!==occ)occ={...occ,x:_a126.x,y:_a126.y,_g126:{x:+occ.x,y:+occ.y},...(_a126._s2762?{_s2762:_a126._s2762}:{})};}
   /* [giro 343 PO-611 — rosso __CPM_NO_G343] LA SCENA DI PUNIZIONE NASCE SUL PUNTO DEL FALLO, FUORI AREA. La zona di partenza era il
      punto del fallo ±2 in profondita' e ±3 di lato, e il punto veniva sorteggiato li' dentro: un fallo a 83,5 apriva la scena col
      pallone fino a 85,5 (3,4 unita' dentro l'area disegnata: e' la foto del PO). Ora, per la sola punizione, il punto esce dall'area
@@ -979,7 +984,7 @@ function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora)
   if(tipo==='punizione'&&typeof fuoriArea343==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G343)){const _f343=fuoriArea343(+occ.x,+occ.y);if(_f343.sp>0)occ={...occ,x:_f343.adv,y:_f343.y};}
   const x=+occ.x,y=+occ.y;
   const sz=(tipo==='punizione'&&!(typeof window!=='undefined'&&window.__CPM_NO_G343))?{x:[x,x],y:[y,y]}:{x:[clamp(x-2,2,96),clamp(x+2,4,98)],y:[clamp(y-3,3,95),clamp(y+3,5,97)]};
-  let mz={x:[clamp(x-8,2,90),clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
+  let mz={x:[clamp(x-8,2,90),occ._s2762?Math.min(x+3,86):clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
   /* [giro 364 PO-650 «al contatto l'eroe sta a z -0,4, cioe' al CENTRO, in una scena sulla fascia», rosso __CPM_NO_G364A] NELLA SCENA
      DI FASCIA L'EROE RESTA SULLA FASCIA. La zona di movimento era il punto dell'occasione ±12 di lato: da 22 dal centro (la soglia
      con cui il motore dichiara «fascia») si poteva portare l'eroe a 10 dal centro, e da li' la costruzione lo accentrava di altri 12.
@@ -988,7 +993,7 @@ function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora)
   const _man=_p6Manovra(occ);/* [7.999.150 strato 5] la manovra vera apre l'introduzione */
   const _pz=(tipo==='punizione'||tipo==='rigore');/* [7.999.153 strato 8a] il piazzato si batte da fermo */
   const s=S(text,zones,_pz?sz:mz,sz,actions,_pz,_pz?0:-1,_man?(_man.txt+' '+intro).trim():intro,tipo==='difesa'?'def':'off',null,ctx);/* [7.999.152] la scena difensiva nasce type def */
-  s._p6=tipo;s._p6seed=seed>>>0;s._p6man=_man?_man.k:null;if(occ._g126)s._g126=occ._g126;
+  s._p6=tipo;s._p6seed=seed>>>0;s._p6man=_man?_man.k:null;if(occ._g126)s._g126=occ._g126;if(occ._s2762)s._s2762=occ._s2762;
   s._p6dist=(occ.pressDist!=null)?+occ.pressDist:null;s._p6dif=(occ.cast&&occ.cast.difensore&&occ.cast.difensore.i!=null)?occ.cast.difensore.i:null;/* [giro 17 PO-123] il marcatore e la sua distanza, come li ha misurati il motore */
   return s;
 }
@@ -1039,7 +1044,7 @@ function scenaDalMotoreSpalle(occ,player,seed){
      Ora, SOLO se fra le opzioni scelte c'e' una conclusione, l'ancora del limite e' la stessa della conclusione (x 81,5-83,5 in
      proporzione, y 39-61): 16-19 m dal centro della porta. Le scene di sola rifinitura (scarico, sponda, fallo cercato) e quelle gia'
      in area restano dove le ha messe il motore. Nessun sorteggio in piu'. Rosso __CPM_NO_G162. */
-  const _anc162=(!limite||(typeof window!=='undefined'&&window.__CPM_NO_G162))?null:(sc,o)=>{
+  const _anc162=!limite?((sc,o)=>sc.some(t=>_rew95(t)==='goal')?indietro2762(o):null):(typeof window!=='undefined'&&window.__CPM_NO_G162)?null:(sc,o)=>{
     if(!sc.some(t=>_rew95(t)==='goal'))return null;const x0=+o.x,y0=+o.y;
     const nx=clamp(81.5+(x0-70)/7,81.5,83.5),ny=clamp(y0,39,61);return (nx!==x0||ny!==y0)?{x:nx,y:ny}:null;};
   return _p6Costruisci(occ,player,seed,P6_SPALLE,c,titoli,intro,limite?['bordo','area']:['area'],ctx,'spalle',_anc162);
@@ -1289,6 +1294,7 @@ function scenaDalMotoreConclusione(occ,player,seed){
      Rosso __CPM_NO_G126 / __CPM_NO_G126C. */
   if(occ.zona==='limite'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G126||window.__CPM_NO_G126C))){const _x0=+occ.x,_y0=+occ.y;
     const _nx=clamp(81.5+(_x0-70)/7,81.5,83.5),_ny=clamp(_y0,39,61);if(_nx!==_x0||_ny!==_y0)occ={...occ,x:_nx,y:_ny,_g126:{x:_x0,y:_y0}};}
+  if(occ.zona!=='limite')occ=indietro2762(occ);
   const x=+occ.x,y=+occ.y,press=+occ.press||0,limite=occ.zona==='limite';
   const cast=occ.cast||{};const nm=(p)=>(p&&p.nome)?String(p.nome).split(' ').slice(-1)[0]:null;
   const ric=((occ.liberi|0)>0)?nm(cast.ricevente):null,dif=nm(cast.difensore),gk=nm(cast.portiere);
@@ -1311,10 +1317,10 @@ function scenaDalMotoreConclusione(occ,player,seed){
   const text=TIT[Math.floor(rnd()*TIT.length)%TIT.length];
   const intro=ric?(ric+' è libero sul secondo palo.'):(dif?(dif+' prova a chiudere.'):'');
   const sz={x:[clamp(x-2,2,96),clamp(x+2,4,98)],y:[clamp(y-3,3,95),clamp(y+3,5,97)]};
-  const mz={x:[clamp(x-8,2,90),clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
+  const mz={x:[clamp(x-8,2,90),occ._s2762?Math.min(x+3,86):clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
   const ctx={pressure:press>=1.5?'high':press>=0.5?'medium':'low',support:Math.min(occ.liberi|0,3),nearby_def:press>=1.5?2:press>=0.5?1:0,lanes:['central_run'],cn:uno?{oneOnOne:true}:undefined};
   const s=S(text,limite?['bordo','area']:['area'],mz,sz,actions,false,-1,intro,'off',null,ctx);
-  s._p6='conclusione';s._p6seed=seed>>>0;if(occ._g126)s._g126=occ._g126;
+  s._p6='conclusione';s._p6seed=seed>>>0;if(occ._g126)s._g126=occ._g126;if(occ._s2762)s._s2762=occ._s2762;
   s._p6dist=(occ.pressDist!=null)?+occ.pressDist:null;s._p6dif=(occ.cast&&occ.cast.difensore&&occ.cast.difensore.i!=null)?occ.cast.difensore.i:null;/* [giro 17 PO-123] come in _p6Costruisci */
   return s;
 }
