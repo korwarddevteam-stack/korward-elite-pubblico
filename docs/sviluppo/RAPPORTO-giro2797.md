@@ -57,3 +57,10 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Non girati: gate completo, treno grande.
 - Il trainer aperto dagli Attributi tiene accesa la scheda «Tu» (prima passava ad «Affari»). profilo-2810 e affari-2796 verdi dopo la modifica.
 - Su GitHub, commit 80402cd1: career-critical verde; guida-2655 verde alla seconda corsa.
+
+## Unione con la 7.999.729 e nona prova al buio
+
+- Dopo l'unione: filo-2794, profilo-2810, squadra-2795, affari-2796, design-system e mappa-unica verdi qui; griglia-mobile, decidere-2758, save-compat, primi-minuti-2653 e partita-vera verdi su GitHub.
+- Nona prova (modelli 3D accesi, giudice diverso): intuitività 7, bellezza 7; soli menu 7,5 e 8; scene 3D 7 e 5,5. Lo scorrimento non funzionava per un mio errore nelle istruzioni: attributi e posto da titolare risultano «a metà» per questo.
+- Dalla prova: «Attributi ›» nella testa di «Tu»; la riga verde non sparisce più da sola (spostava i tasti); col testo grande la riga verde non è più tagliata a due righe; «Medi tra i due».
+- Giro 2799 (PO-3028), difetto anche del gioco di oggi: l'avviso prometteva «Fiducia del mister +8» e il valore restava fermo sotto il tetto dei risultati (giro 2099). Ora annuncia quello che resta davvero, e se è fermo dice che servono buone partite. Guardiano fiducia-2799, rosso `__CPM_NO_G2799`.

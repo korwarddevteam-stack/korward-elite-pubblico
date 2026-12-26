@@ -716,7 +716,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🌴 Mi riposo davvero",ef:{fatigue:-18,morale:10}},
   ]},
   {id:"wi_tensione_spo",cat:"tensione",cond:p=>{const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&!l.won;},txt:"C'è tensione nello spogliatoio dopo una brutta settimana. Due compagni hanno litigato. Cosa fai?",choices:[
-    {txt:"🤝 Mediate tra i due",ef:{coachTrust:8,morale:5,popularity:5}},
+    {txt:"🤝 Medi tra i due",ef:{coachTrust:8,morale:5,popularity:5}},
     {txt:"😶 Non ti impicci",ef:{morale:-3}},
     {txt:"🗣️ Segnali la cosa al mister",ef:{coachTrust:6,morale:-4}},
   ]},

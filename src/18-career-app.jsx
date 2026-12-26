@@ -558,10 +558,14 @@ function _g2243(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G22
 const ATTR2243={"velocità":"Velocità",tecnica:"Tecnica",fisico:"Fisico","mentalità":"Mentalità",tiro:"Tiro",passaggio:"Passaggio",dribbling:"Dribbling",posizionamento:"Posizionamento"};
 function crescita2243(prima,dopo){return Object.keys(ATTR2243).map(k=>({k,n:ATTR2243[k],d:Math.round((dopo&&dopo[k]||0)-(prima&&prima[k]||0)),v:Math.round(dopo&&dopo[k]||0)})).filter(x=>x.d&&(prima||{})[x.k]!=null).sort((a,b)=>b.d-a.d||b.v-a.v);}
 /* gli effetti come sono arrivati davvero: col tetto raggiunto il +6 dichiarato puo' essere un +2 */
+const _g2799=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G2799);
 function effetti2243(p,ef,x){const o=[],e=ef||{},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
   const una=(k,n,c,d,a,b,sg)=>{if(!e[k])return;const v=Math.round(cl(c+e[k],a,b)-c);if(v)o.push({k,n,t:(v>0?"+":"−")+Math.abs(v),buono:v*sg>0});};
   una("morale","Morale",p.morale||70,0,0,100,1);una("form","Forma",p.form||70,0,30,95,1);una("fatigue","Fatica",p.fatigue||0,0,0,100,-1);
-  una("coachTrust","Fiducia del mister",p.coachTrust||60,0,0,100,1);
+  /* [giro 2799 · PO-3028] l'avviso prometteva «Fiducia del mister +4» e il valore restava fermo: frenoFid2099 (src/17) la tiene sotto il tetto dei risultati.
+     MISURATO: sett. 10, fiducia 58, risposta +4 → 58. Qui si annuncia quello che resta davvero. Rosso __CPM_NO_G2799 */
+  if(e.coachTrust>0&&_g2799()){const c=p.coachTrust||60,v=Math.round(frenoFid2099({...p,coachTrust:cl(c+e.coachTrust,0,100),fidRif2099:c,fidCalo2099:(p.season||1)*100+(p.week||1)}).coachTrust-c);if(v>0)o.push({k:"coachTrust",n:"Fiducia del mister",t:"+"+v,buono:true});}
+  else una("coachTrust","Fiducia del mister",p.coachTrust||60,0,0,100,1);
   {const v=Math.round(e.popularity?popAvviso155(p,e.popularity):0);if(v)o.push({k:"popularity",n:"Popolarità",t:(v>0?"+":"−")+Math.abs(v),buono:v>0});}
   una("chem","Intesa di squadra",p.teamChemistry||60,0,0,100,1);
   {const c=Math.round(p.bankBalance||0),v=e.bank!=null?Math.max(0,Math.round(c+e.bank))-c:0;if(v)o.push({k:"bank",n:"Conto",t:(v>0?"+":"−")+fmtEuro23(Math.abs(v)),buono:v>0});}
@@ -6813,7 +6817,7 @@ const getThisWeekMatchday=()=>{
     {const _dp155=popAvviso155(player,ef.popularity);/* [giro 155 B6, collaudo 177: «+3 dichiarato, +1 effettivo»] l'avviso dice cio' che si applica (popGain), non il valore grezzo. Rosso __CPM_NO_G155_B6 */
     if(_dp155)bits.push(`⭐${_dp155>0?"+":""}${_dp155}`);}
     if(efV.coachTrust)bits.push(`🤝${efV.coachTrust>0?"+":""}${efV.coachTrust}`);
-    if(bits.length){const _w2759=_g2758(2759)?parole2759({...efV,popularity:popAvviso155(player,ef.popularity)}):"";notify(_w2759?bits[0].match(/^[^+\-−\d]+/)[0]+" La tua scelta: "+_w2759:bits.join(" "));}
+    if(bits.length){const _w2759=_g2758(2759)?parole2759({...efV,popularity:popAvviso155(player,ef.popularity)})+(_g2799()&&ef.coachTrust>0&&!efV.coachTrust&&(player.coachTrust||60)<100?". Per la fiducia del mister ora servono buone partite":""):"";notify(_w2759?bits[0].match(/^[^+\-−\d]+/)[0]+" La tua scelta: "+_w2759:bits.join(" "));}
     if(choice.uff289&&!(typeof window!=="undefined"&&window.__CPM_NO_IMP289))setTimeout(()=>notify(uffAvviso289(choice.uff289),TH.success),250);/* [PO-289] dove la trovi */
     {const u=String(choice.uff289||'').split(':');if(u[0]==='staff'&&!staffLv24(player,u[1])){const d=STAFF24.find(x=>x.k===u[1]);if(d)scenaStaff2576(u[1],typeof player[d.lv]==='number'&&player[d.lv]>=1?Math.min(3,player[d.lv]|0):1);}else if(choice.uff289==='accademia'&&!player.academy24)scenaGente2580('accademia1',{tipo:'accademia',liv:1});}/* [giro 2576] ingaggiato in una scelta della settimana */
     if(weekLiveModal&&weekLiveModal.impId==='wi_murale'&&(weekLiveModal.choices||[]).indexOf(choice)===0)scenaGente2580('murale',{tipo:'murale'});
@@ -9827,7 +9831,7 @@ const getThisWeekMatchday=()=>{
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
     return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
       {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
-      {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}
+      {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
       {tab==="affari"&&_affari2794()}
