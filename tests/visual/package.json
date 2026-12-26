@@ -2196,6 +2196,7 @@
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
     "figurina-1649": "node figurina-1649.mjs && node figurina-1649.mjs --rosso",
     "filo-2794": "node filo-2794.mjs && node filo-2794.mjs --rosso",
+    "tocco-doppio-2985": "node tocco-doppio-2985.mjs && node tocco-doppio-2985.mjs --rosso",
     "coerenza-2943": "node coerenza-2943.mjs && node coerenza-2943.mjs --rosso",
     "profilo-2810": "node profilo-2810.mjs && node profilo-2810.mjs --rosso",
     "squadra-2795": "node squadra-2795.mjs && node squadra-2795.mjs --rosso",

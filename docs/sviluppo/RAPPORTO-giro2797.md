@@ -103,3 +103,8 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Emoji: tolte da sipari, tabellone LED, cartelli, logo della Home, avviso «Grafica 3D». Nessuna in partita e dopo partita. `coerenza-2943` legge anche le scritte fatte a mano nel codice.
 - Scene 3D nel filo, guardate coi modelli accesi: ufficio del mister, conferenza e zona mista arrivano come prima; la finestra senza scena e' quella che resta dopo «Salta» (la sonda lo aveva premuto).
 - Non girati: gate completo, partita-vera.
+
+## Seguito: scene della coppa e attese (nota del giocatore di prova, 7.999.742)
+Vigilia della finale, fine della coppa (vinta e persa) e stesse scene della Nazionale: il luogo disegnato (`sfondo2797`, src/17) fa da fondo, le parole stanno sotto, la striscia
+ULTIM'ORA parte gia' scritta. Attese delle scene 3D e «Si entra in campo»: stesso fondo (`_attesa2797`, src/11; `data-luo2797` sul Velo dice il luogo), scritte in basso.
+Guardiano `quadro-2797` esteso: 32 schermate, vuoto massimo sotto il 22%; rosso 29 su 32. Non girati: gate completo, partita-vera, career-critical.
