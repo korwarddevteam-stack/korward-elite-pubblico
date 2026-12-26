@@ -923,7 +923,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
             </div>
           </Card>)}
         {_g1573()&&!_o&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
-        {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}
+        {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}{!(typeof window!=='undefined'&&window.__CPM_NO_G3075)&&<Ingresso3075/>}{/* [giro 3075] i tempi dell'ultimo ingresso in campo, da fotografare */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
       {chiedi471&&<Modal open onClose={()=>setChiedi471(false)} width={360} z={10000}>
@@ -1888,6 +1888,13 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
   if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);timers.push(setInterval(monta,3000));
   }
 }catch(_e){}})();
+/* [giro 3075 · PO-3302, rosso __CPM_NO_G3075] UNA RIGA DA FOTOGRAFARE. Sotto la versione, in Opzioni: i secondi dell'ultima attesa «Si entra in
+   campo» per fase (corpi, prova del disegno, panchina...; «resto» = cio' che i pezzi non contano, volti compresi) e la scheda grafica. Il dato lo
+   scrive src/12 (_ingresso3075) solo in localStorage: niente rete, niente interruttore da accendere. Senza una partita giocata la riga non c'e'. */
+function testoIngresso3075(o){try{if(!o||!(o.s>=0))return null;const n=x=>String(x).replace('.',',');const F=Object.entries(o.f||{}).filter(([k,v])=>v>=0.1).sort((x,y)=>y[1]-x[1]).map(([k,v])=>k+' '+n(v)).join(' · ');
+  return 'Ultimo ingresso in campo: '+n(o.s)+' s'+(F?' ('+F+')':'')+(o.gpu?' · scheda grafica '+o.gpu:'')+(o.v?' · v '+o.v:'');}catch(_e){return null;}}
+function Ingresso3075(){let o=null;try{o=JSON.parse(localStorage.getItem('cpm-ingresso3075')||'null');}catch(_e){}const t=testoIngresso3075(o);if(!t)return null;
+  return <div data-cpm="ingresso3075" className="cpm-num" style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 12px 12px',lineHeight:1.4,userSelect:'text',WebkitUserSelect:'text',overflowWrap:'anywhere'}}>{t}</div>;}
 function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
   const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
   return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>

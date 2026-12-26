@@ -1292,6 +1292,7 @@
     "tubo-2355": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_PARTITE=intera CPM_NO_G2355=1 node prova-sito.mjs",
     "nozze-2922": "node nozze-2922.mjs",
     "attesa-3024": "node attesa-3024.mjs",
+    "ingresso-3075": "node ingresso-3075.mjs && CPM_PROVA_ROSSO=1 node ingresso-3075.mjs",
     "icona-3026": "node icona-3026.mjs",
     "attesa-3025": "node attesa-3025.mjs",
     "nozze-2922:rosso": "! CPM_ROSSO=1 node nozze-2922.mjs",
