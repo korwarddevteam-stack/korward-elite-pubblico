@@ -33081,8 +33081,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       _dritto1855(P,bx,bz,g.rz,g.mira);const n=S._g1855;if(!n)return;n.fatto=1;n.m=m;
       if(m&&!(typeof window!=='undefined'&&window.__CPM_NO_G1863)){const dx=ballArcTgtX-bx,dz=ballArcTgtZ-bz,dl=Math.hypot(dx,dz)||1,q=_muro1863(P,bx,bz,dx/dl,dz/dl,n.mira);
         if(q){n.m=q.m;n.g1863=1;ballArcTgtX=bx+q.ux*q.l;ballArcTgtZ=clamp(bz+q.uz*q.l,-30,30);n.ux=q.ux;n.uz=q.uz;n.bx63=bx;n.bz63=bz;if(hero){n.hx63=hero.position.x;n.hz63=hero.position.z;}_lato1863(n,q.ux,q.uz);
-          const tq=Math.min(q.l/8,Math.max(q.tf,Math.hypot(q.m.position.x-ballArcTgtX,q.m.position.z-ballArcTgtZ)/9+0.18));
-          if(P.hlType==='header')ballArcDur=Math.max(tq,clamp(q.l/13,0.22,0.6));else{ballArcDur=Math.max(tq,clamp(q.l/16,0.2,0.6));ballArcH=0.12+q.l*0.05;ballArcTgtY=0.6;}
+          const _v33=!(typeof window!=='undefined'&&window.__CPM_NO_G2933);/* [giro 2933] di testa mai sotto i 14 u/s nel tempo dell'azione */const tq=Math.min(q.l/(P.hlType==='header'&&_v33?14:8),Math.max(q.tf,Math.hypot(q.m.position.x-ballArcTgtX,q.m.position.z-ballArcTgtZ)/9+0.18));
+          if(P.hlType==='header')ballArcDur=Math.max(tq,clamp(q.l/(_v33?16:13),_v33?0.18:0.22,0.6));else{ballArcDur=Math.max(tq,clamp(q.l/16,0.2,0.6));ballArcH=0.12+q.l*0.05;ballArcTgtY=0.6;}
           if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G1863)try{window.__CPM_G1863.push({k:P.hlSitKey,t:+(S._clk343||0).toFixed(2),st:m===q.m?1:0,d:+Math.hypot(q.m.position.x-ballArcTgtX,q.m.position.z-ballArcTgtZ).toFixed(1),l:+q.l.toFixed(1),v:+q.v.toFixed(1),dur:+ballArcDur.toFixed(2)});}catch(_e){}
           return;}}
       let ux=ballArcTgtX-bx,uz=ballArcTgtZ-bz,l=Math.hypot(ux,uz)||1;ux/=l;uz/=l;
@@ -34010,7 +34010,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             costante nel tempo dell'azione, ma il rallentatore dell'esito risale mentre lui vola, quindi sullo schermo ACCELERAVA (di piede da 19 a 23 u/s, di testa da 8 a 12):
             sembrava spinto da qualcuno in volo. Ora la strada e' anticipata quanto basta perche' la velocita' vista cali di circa un quinto dal calcio all'arrivo, come fa
             l'aria. Durata, bersaglio, quota ed esito non cambiano: portiere, porta e contatti si trovano dove e quando si trovavano. */
-         if(isResult&&!P.hlDef&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="penalty"||(P.hlType==="freekick"&&!/cross|short/.test(P.hlVariant||"")))&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2847)){
+         if(isResult&&!P.hlDef&&(P.hlType==="shot"||P.hlType==="header"||P.hlType==="penalty"||(P.hlType==="freekick"&&!/cross|short/.test(P.hlVariant||"")))&&(!/blocked|intercepted/.test(P.hlOutcomeKind||"")/* [giro 2933 PO-3160, rosso __CPM_NO_G2933, guardiano testa-murata-2933] anche il tiro e il colpo di testa MURATI: misurato in partita, il pallone lasciava la testa a 3 u/s visti e arrivava sul difensore a 8 */||!(typeof window!=='undefined'&&window.__CPM_NO_G2933))&&!(typeof window!=='undefined'&&window.__CPM_NO_G2847)){
            const _S47=sr.current;let _g47=_S47._g2847;
            if(ballArcT<=0||!_g47||_g47.k!==P.hlSitKey){
              let _s1=slow;for(let i=0;i<3;i++)_s1=tlOn?slow:Math.min(1,slow+0.45*Math.max(0,ballArcDur-Math.max(ballArcT,0))/Math.max(0.3,(slow+_s1)/2));
