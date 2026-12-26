@@ -668,6 +668,7 @@ function EmoText({children}){
   if(typeof children!=="string")return children;
   let has=false;try{has=/\p{Extended_Pictographic}/u.test(children);}catch(e){}
   if(!has)return children;
+  if(typeof _F2794==='function'&&_F2794()&&typeof _pulita2940==='function'){const n=_pulita2940(children).replace(/^\s*[\u2190-\u21FF\u23E9-\u23FA]\uFE0F?\s*/,'').replace(/(\d')\s+(?=\S)/,'$1 ');if(n.trim())return n;}/* [giro 2797] nel filo la cronaca e i titoli della partita sono parole: il segno in testa diventava un tondino */
   const parts=children.split(_EMO_RUN);
   return parts.map((p,i)=>(i%2===1)?<span key={i} style={{textShadow:"none",filter:"drop-shadow(0 1px 2px rgba(0,0,0,0.55))"}}>{p}</span>:p);
 }
