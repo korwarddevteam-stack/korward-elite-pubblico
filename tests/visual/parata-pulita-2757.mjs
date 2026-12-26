@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+/* [giro 2757 · PO-2984] GUARDIANO: LA PARATA SENZA NIENTE DAVANTI ALL'OBIETTIVO E COI COLORI DEL CLUB. Orologio a passi (braccia-passi-1610), club bianco e celeste,
+   384x758. Ogni 0,37 s per 20 s si ridisegna lo stesso istante senza lampioni, senza fumo e senza bandiere: cio' che cambia e' roba loro.
+   Lampioni e fumo si provocano anche: tre volte la camera va a 5 u da un palo e a 4-7 u da un pennacchio (nel giro normale dipende da dove si trova la via).
+   VERDE: nessun palo di lampione e' largo piu' del 3,5% del quadro; il fumo cambia in media meno di 14 livelli su 255; il bianco delle bandiere (95esimo percentile)
+   sta sopra 225 e i pixel celesti (azzurro oltre il rosso di 45) sono almeno il 12% della stoffa.
+   Suono (audio vero, senza scena): entro 14 s partono brusio e un coro due volte; alla chiusura non resta nessuna sorgente. Il titolo ha la sfumatura dietro.
+   Senza argomenti gioca verde e rosso (__CPM_NO_G2757) e pretende che ogni prova del rosso fallisca; --verde / --rosso giocano un braccio solo. */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'); const { apri } = await import('./braccia-passi-1610.mjs');
+const A = process.argv.slice(2), BR = A.includes('--rosso') ? [1] : A.includes('--verde') ? [0] : [0, 1], srv = await startServer(), porta = srv.address().port;
+const CLUB = { id: 'lazio', n: 'FC Biancocelesti', a: 'BNC', c: '#93c5fd', c2: '#ffffff', nat: '🇮🇹', lg: 'Serie A', p: 80 };
+const CONTA = `const P=window.__P1610,O=window.__B80,X=O.x57=O.x57||{n:0,q:0,lamp:[],fumo:[],lp:[],fp:[],b:[],cel:0,tot:0};X.n++;if(!P.s||!P.c||X.n%11)return;try{
+ const G=P.r,g=G.getContext(),W=g.drawingBufferWidth,H=g.drawingBufferHeight,on=O.on;O.on=false;P.salta=false;const px=c=>{G.render(P.s,c||P.c);const a=new Uint8Array(W*H*4);g.readPixels(0,0,W,H,g.RGBA,g.UNSIGNED_BYTE,a);return a;};
+ const L=[],F=[],B=[];P.s.traverse(o=>{if(!o.visible)return;if(o.name==='lampioni2508')L.push(o);else if(o.name==='fumo1029')F.push(o);else if(/^bandiere1737/.test(o.name))B.push(o);});X.nL=L.length;X.nF=F.length;X.nB=B.length;
+ const senza=(S,c)=>{S.forEach(o=>o.visible=false);const a=px(c);S.forEach(o=>o.visible=true);return a;},D=(T,a,i)=>Math.abs(T[i]-a[i])+Math.abs(T[i+1]-a[i+1])+Math.abs(T[i+2]-a[i+2]);
+ const palo=(T,a)=>{let m=0,run=0;for(let i=0;i<T.length;i+=4){if(i%(W*4)===0)run=0;if(D(T,a,i)>24){if(++run>m)m=run;}else run=0;}return +(m/W).toFixed(4);},velo=(T,a)=>{let s=0;for(let i=0;i<T.length;i+=4)s+=D(T,a,i)/3;return +(s/(W*H)).toFixed(1);};
+ const pali=L.slice(0,1),T=px(),b=senza(B);X.q++;X.lamp.push(palo(T,senza(pali)));X.fumo.push(velo(T,senza(F)));
+ for(let i=0;i<T.length;i+=4)if(D(T,b,i)>60){X.tot++;if(T[i+2]-T[i]>45)X.cel++;const m=Math.min(T[i],T[i+1],T[i+2]);X.b[m]=(X.b[m]||0)+1;}
+ if(X.lp.length<3){const c=P.c.clone(),v=new THREE.Vector3(),p=L[0].geometry.attributes.position,k=X.lp.length*Math.floor(p.count/7);v.fromBufferAttribute(p,k);L[0].localToWorld(v);c.position.set(v.x+(v.x<0?-4:4),3.3,v.z+3);c.lookAt(v.x,3.2,v.z);c.updateMatrixWorld(true);X.lp.push(palo(px(c),senza(pali,c)));
+  const q=F[X.fp.length].geometry.attributes.position;v.set(0,0,0);for(let i=0;i<q.count;i++){v.x+=q.getX(i)/q.count;v.z+=q.getZ(i)/q.count;}v.y=3;F[X.fp.length].localToWorld(v);c.position.set(v.x*0.5,3,v.z+4);c.lookAt(v);c.updateMatrixWorld(true);X.fp.push(velo(px(c),senza(F,c)));}
+ P.salta=true;O.on=on;}catch(e){O.e57=String(e&&e.stack||e);}`;
+async function scena(b, r) { const R = await apri(b, porta, 'parata', { sec: 20, props: { club: CLUB }, eti: '-g2757' + (r ? 'r' : ''), flag: r ? ['__CPM_NO_G2757'] : [], conta: CONTA, pagina: p => p.setViewportSize({ width: 384, height: 758 }) }), X = R.x57 || {}; let k = (X.tot || 0) * 0.05, bianco = 0; for (let i = 255; i >= 0; i--) { k -= (X.b || [])[i] || 0; if (k <= 0) { bianco = i; break; } }
+  return { q: X.q | 0, nL: X.nL, nF: X.nF, nB: X.nB, lamp: Math.max(0, ...(X.lamp || [])), fumo: Math.max(0, ...(X.fumo || [])), provaPalo: X.lp || [], provaFumo: X.fp || [], bianco, celeste: +((X.cel || 0) / (X.tot || 1)).toFixed(3), stoffa: X.tot | 0, err: R.pe[0] || R.e57 || R.err1610 || null }; }
+async function suono(b, r) { const ctx = await b.newContext(), p = await ctx.newPage(); await installCdnRoutes(p); await p.addInitScript(r => { window.__CPM_AUDIO430 = 1; if (r) window.__CPM_NO_G2757 = 1; }, r);
+  await p.goto(`http://localhost:${porta}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await p.mouse.click(190, 30); await sleep(500);
+  const R = await p.evaluate(async () => { const z = t => new Promise(k => setTimeout(k, t)), W = () => window.__CPM_CORTEO2757(); AudioMgr.corteo2757(true, 'lazio'); for (let i = 0; i < 56 && W().log.filter(x => /^coro/.test(x[0])).length < 2; i++) await z(250); const log = W().log, vivi = W().vivi; AudioMgr.corteo2757(false); await z(1800); return { log, vivi, dopo: W().vivi, on: W().on }; }).catch(e => ({ log: [], err: String(e).slice(0, 200) })); await ctx.close(); return R; }
+const b = await launchBrowser(), ES = await Promise.all(BR.map(async r => { const S = await scena(b, r), U = await suono(b, r), g = {};
+  g.giudicato = S.q >= 48 && S.provaPalo.length === 3 && S.provaFumo.length === 3 && S.nL === 2 && S.nF === 4 && S.nB > 0 && S.stoffa > 2000 && !S.err && !U.err; g.lampioni = S.lamp <= 0.035 && Math.max(...S.provaPalo) <= 0.035; g.fumo = S.fumo < 14 && Math.max(...S.provaFumo) < 14; g.bianco = S.bianco > 225; g.celeste = S.celeste >= 0.12;
+  g.suono = U.log.some(x => x[0] === 'letto') && U.log.filter(x => /^coro/.test(x[0])).length >= 2 && U.dopo === 0 && !U.on; return { r, S, U, g }; }));
+await b.close(); srv.close(); const src = fs.readFileSync(new URL('../../src/16-scene-3d-cerimonie.jsx', import.meta.url), 'utf8'), guai = []; if (!/_g2757\(\)&&<div data-velo2757/.test(src)) guai.push('manca la sfumatura dietro al titolo');
+for (const { r, S, U, g } of ES) { console.log((r ? 'ROSSO ' : 'VERDE ') + JSON.stringify(S) + ' suono ' + JSON.stringify(U)); if (!g.giudicato) guai.push((r ? 'rosso' : 'verde') + ' non giudicato ' + (S.err || U.err || '')); for (const k of ['lampioni', 'fumo', 'bianco', 'celeste', 'suono']) if (r ? BR.length > 1 && g[k] : !g[k]) guai.push(r ? `col rosso la prova «${k}» passa lo stesso` : `${k} fuori soglia`); if (r && BR.length === 1 && Object.values(g).includes(false)) guai.push('braccio rosso: ' + Object.keys(g).filter(k => !g[k]).join(', ')); }
+console.log(`\nparata-pulita-2757: ${guai.length ? 'ROSSO\n - ' + guai.join('\n - ') : 'VERDE'}`); process.exit(guai.length ? 1 : 0);

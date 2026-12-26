@@ -4,7 +4,10 @@
    1) CONCLUSIONI: 400 occasioni in area del motore (x 84-98) → la scena nasce ad almeno 14,5 u dalla linea di porta;
    2) COSTRUZIONE: per ogni scena e ogni azione di tiro di piede, l'ultimo punto dell'eroe prima di calciare sta ad almeno 13 u dalla linea di porta;
    3) PROBABILITA': il punto che legge il modello dell'esito e' lo stesso di prima (differenza massima 0,01): la scena si sposta, la percentuale di gol no.
+   4) SCENE A MANO [giro 2763]: nessuna scena col pallone gia' dell'eroe parte a meno di 14,5 u; rosso __CPM_NO_G2763 sotto 11;
+   5) SCAMBIO E TIRO [giro 2763]: partita vera (seme 822, terzo highlight): dopo lo scambio col compagno l'eroe finisce la costruzione ad almeno 14 u; rosso sotto 13.
    Verde: 1, 2 e 3. Rosso (__CPM_NO_G2762): 1 e 2 cadono. Uso: node distanza-tiro-2762.mjs */
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { launchBrowser, installCdnRoutes, startServer } from './lib/harness.mjs';
 const srv = await startServer(), port = srv.address().port; const b = await launchBrowser(); const page = await b.newPage(); await installCdnRoutes(page);
 await page.goto(`http://127.0.0.1:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded' });
@@ -27,10 +30,24 @@ const una = rosso => page.evaluate(rosso => {
   } return q;
 }, rosso);
 const v = await una(false), r = await una(true);
+/* [giro 2763] scene scritte a mano: ogni azione di tiro di piede col pallone gia' dell'eroe (niente tap-in, deviazioni, ribattute, errori del portiere, corner) */
+const mano = pg => pg.evaluate(() => { const med = r => (r[0] + r[1]) / 2, F = window.__CPM_F2762, L = [];
+  SITUATIONS.forEach((s, i) => { if (!s.startZone || s.type === 'def' || F.palla(s) !== 'feet' || /Tap-in|Deviazione|sfuggire|fuori posizione|uscito|linea di fondo|Assist rasoterra/.test(s.text)) return; const x = med(s.startZone.x), y = med(s.startZone.y);
+    if (x < 70 || !s.actions.some(a => a.rew === 'goal')) return; const p = F.brain(s.actions[0], s, { x, y }, {}, {}); L.push([i, +Math.hypot(98.6 - x, (y - 50) * .68).toFixed(1), +p.x.toFixed(2)]); }); return L; });
+const m1 = await mano(page), p2 = await b.newPage(); await installCdnRoutes(p2); await p2.addInitScript(() => { window.__CPM_NO_G2763 = 1; });
+await p2.goto(`http://127.0.0.1:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'domcontentloaded' }); await p2.waitForFunction(() => !!window.__CPM_F2762, null, { timeout: 90000 });
+const m0 = await mano(p2);
 await b.close(); srv.close();
 const d = L => { const o = L.slice().sort((a, z) => a - z); return { n: o.length, min: +(o[0] || 0).toFixed(1), med: +(o[o.length >> 1] || 0).toFixed(1) }; };
 const riga = (n, q) => { const c = d(q.concl), t = d(q.tl); console.log(`${n}: scena a ${c.min} u dalla porta come minimo, mediana ${c.med} (${c.n}) · calcio a ${t.min} u come minimo, mediana ${t.med} (${t.n}) · punto letto dall'esito spostato al massimo di ${q.b.toFixed(3)} (${q.nb} azioni)`); return { c, t }; };
 const V = riga('VERDE', v), R = riga('ROSSO', r), giud = V.c.n >= 200 && V.t.n >= 100 && v.nb >= 300;
 const okV = V.c.min >= 14.5 && V.t.min >= 13 && v.b <= 0.01, okR = R.c.min < 8 && R.t.min < 8;
 if (!giud) console.log('NON GIUDICATO: troppe poche scene');
-const ok = giud && okV && okR; console.log(ok ? '✅ distanza-tiro-2762: si tira da una distanza vera e la percentuale di gol non cambia' : `❌ distanza-tiro-2762 ROSSO (verde ${okV} · braccio rosso ${okR})`); process.exit(ok ? 0 : 1);
+const mv = Math.min(...m1.map(z => z[1])), mr = Math.min(...m0.map(z => z[1])), sp = Math.max(...m1.map((z, i) => Math.abs(z[2] - m0[i][2]))), okM = m1.length === m0.length && m1.length >= 20 && mv >= 14.5 && sp <= 0.01 && mr < 11;
+console.log(`SCENE A MANO ${okM ? 'ok' : 'KO'}: la piu' vicina parte a ${mv} u (rosso ${mr}) su ${m1.length} · punto letto dall'esito spostato al massimo di ${sp.toFixed(3)}`);
+const film = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ts2763-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '822', CPM_HL: '3', CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_TS2763', CPM_FLAGS: rosso ? '__CPM_NO_G2763' : '' } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A.length ? A[A.length - 1][1] : 0); }); });
+const [sv, sr2] = await Promise.all([film(0), film(1)]), okS = sv >= 14 && sr2 > 0 && sr2 < 13;
+console.log(`SCAMBIO E TIRO ${okS ? 'ok' : 'KO'}: l'eroe finisce la costruzione a ${sv} u dalla porta (rosso ${sr2}, 0 = non giudicato)`);
+const ok = giud && okV && okR && okM && okS; console.log(ok ? '✅ distanza-tiro-2762: si tira da una distanza vera e la percentuale di gol non cambia' : `❌ distanza-tiro-2762 ROSSO (verde ${okV} · braccio rosso ${okR})`); process.exit(ok ? 0 : 1);

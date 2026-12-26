@@ -54,7 +54,7 @@ const CLUBS = [
       for (const euro of [true, false]) {
         const m = await page.evaluate(({ hex, euroWin, codice }) => {
           const awayHex = '#f5f5f4', homeHex = hex;
-          const f = new Function('homeHex', 'awayHex', 'euroWin', codice + '\nreturn cv;');
+          const f = new Function('homeHex', 'awayHex', 'euroWin', 'const _g2625=()=>false;' + codice + '\nreturn cv;');
           const cv = f(homeHex, awayHex, euroWin);
           const cx = cv.getContext('2d');
           /* si guardano i PIXEL veri: quanto inchiostro c'e', se tocca i bordi (tagliata) e che

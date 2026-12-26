@@ -777,3 +777,43 @@ Richiesta: Antonio 25/12 21:29 «mi raccomando, tutti i dettagli delle scene 3D�
 
 Guardiano `oggetti-2774` (verde + rosso, `__CPM_NO_G2774` · `__CPM_NO_G2775` · `__CPM_NO_G2776`). Verdi anche staff-2576, presidente-2588, autografi-1719, firma-volto-2446, maschera-2773, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `oggetti-2774-prima-dopo.jpg`.
 Aperto: sciarpa della firma non stretta fra dita e pollice.
+
+## Giri 2777-2778 (PO-3004/3005): la foto della firma
+
+| Voce | Prima | Dopo |
+|---|---|---|
+| 2777 sciarpa: dita davanti al tessuto e sotto il bordo | 0 dita su 4 (dietro, sospese), polsi a 87° | almeno 3 su 4 per mano, pollice dietro, polsi 36-44° |
+| 2778 mano del presidente sulla spalla | dentro la spalla (6-15 cm), polso 68° | posata sopra la tuta, braccio dietro il collo, polso 43-45° |
+
+Guardiano `sciarpa-2777` (due volti, verde + rosso, `__CPM_NO_G2777` · `__CPM_NO_G2778`). `firma-1617` ora giudica il solo pollice, perché le dita passano davanti di proposito. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `firma-2777-prima-dopo.jpg`.
+
+## Giri 2830-2831 (PO-3057/3058) — i tifosi della parata visti da vicino
+Trovato con la sonda dei primi piani (macro-2774): sul marciapiede davanti alla camera i 48 tifosi avevano tutti lo stesso volto, e uno ogni nove
+faceva la mossa del selfie senza telefono in mano (un braccio piegato sopra la testa, l'altro aperto, ginocchia piegate): spesso era il piu' vicino.
+- 2830: al posto del selfie un applauso (`rohr-clapping-and-agree`). Rosso `__CPM_NO_G2830`.
+- 2831: sei volti da figurina a turno (`tifoso2831/0-5`), condivisi; due vicini non hanno mai lo stesso. Sono cotti dalla Home insieme alla squadra
+  (giro 2716): senza, il velo della parata li aspettava (volti-parata-2716 rosso, 62 corpi su 66 senza testa; ora 0 su 66). Rosso `__CPM_NO_G2831`.
+- Guardiano `tifosi-parata-2830`: verde 0 selfie, 48 volti pronti su 48, 0 coppie uguali; rosso 8 selfie, 0 volti.
+- `parata-1029` riparato: era rosso anche su main, guardava una finestra fissa in cui l'inquadratura e' tutta sul tetto; ora aspetta il marciapiede (93% saltati).
+- Verdi: volti-parata-2716, parata-705, 969, 1029, 1074, parata-gente-2534, viso-parata-2664, capelli-parata-1029, bimbi-pelle-1880, mappa-unica, test:logic 81/0.
+- Rosso uguale su main: parata-1755 (trame +2,1 Mpx contro il limite di 1,5: main 36,28 contro 34,19, qui 34,70 contro 32,62).
+- Rosso uguale su main: pelle-240 sulla parata (capelli dell’autista).
+Foto: parata-tifosi-2830-prima-dopo.jpg.
+
+## Giro 2832 (PO-3059) — nella premiazione nessuno sta a gambe larghe
+Le clip da fermo tengono le caviglie a 48-57 cm: eroe e capitano accanto alla coppa, e tutta la squadra dietro, stavano come portieri. Ora chi e' fermo
+(attesa, applauso, coppa alzata) ha le caviglie a 30-33 cm, con la stessa regola delle altre scene (giri 1820-1821), dopo la clip e prima delle mani.
+Chi cammina non si tocca; rampa 0,5 s; escluso lo scambio di maglia. Fuori dalla cerimonia il codice non fa niente. Rosso `__CPM_NO_G2832`.
+- Guardiano `gambe-premio-2832`: verde massimo 0,333 m su 10 corpi; rosso eroe 0,513 e 0,477.
+- Verdi: coppa-in-mano-1711, coppa-capitano-2122, coppa-mani-191, passaggio-coppa-137, premiazione-132, 1186, 1561, sotto-curva-2583, mappa-unica, test:logic 81/0.
+- Non giudicato: premiazione-434 (supera i 10 minuti qui). Non girati: gate completo e partita-vera.
+Foto: premiazione-gambe-2832-prima-dopo.jpg.
+
+## Giro 2833 / PO-3060 · Presentazione: la fila non sta a gambe larghe
+La posa ferma teneva le caviglie a 45 cm; ora 32 cm (`_gambeSu1821`, prima dell'appoggio dei piedi, svanisce col peso del passo). Foto `presentazione-gambe-2833-prima-dopo.jpg`. Guardiano `gambe-serata-2833` (rosso `__CPM_NO_G2833`: 0,454 m).
+
+## Giro 2834 / PO-3061 · Ritiro: il passo tiene il terreno
+Corsa di gruppo, slalom e arrivo giravano la clip a ritmo fisso mentre la velocità del corpo cambiava. Ora ritmo = velocità vera / velocità del piede nella clip (`ritmo2834`), e le svolte dello slalom sono curve. Scivolata del piede appoggiato, peggiore: corsa 9 → 5 cm (fino a 16 sul giro lungo), slalom 21 → 11, arrivo 18 → 11 (mediana 15 → 6). Guardiano `passo-ritiro-2834` (rosso `__CPM_NO_G2834`).
+
+## Giro 2835 / PO-3062 · Presentazione: i visi hanno il colore della figurina in ogni festa
+Il giro 2559 ha dato alla presentazione tredici feste con luci diverse, ma la compensazione della pelle era una sola. Misurato sul fotogramma del giocatore (`viso-serata-2835`, distanza CIE76 mediana dal ritratto): stadio spento 22 → 6, droni 17 → 2, merenda 8,7 → 4, furgone 8,8 → 6,5, tifo 6,3 → 2,3. Le altre feste stavano già sotto 6,5; `fuochi` 4. A stadio spento e coi droni braccia e gambe hanno un fattore loro. `presentazione-225` (braccio verde), rosso su main 727, torna verde. Foto `presentazione-visi-2835-prima-dopo.jpg`. Rosso `__CPM_NO_G2835`.
