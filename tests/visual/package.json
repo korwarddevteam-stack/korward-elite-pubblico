@@ -277,6 +277,7 @@
     "testa-lontana-2966": "node testa-lontana-2966.mjs",
     "linea-continua-2967": "node linea-continua-2967.mjs",
     "cross-lungo-3028": "node cross-lungo-3028.mjs",
+    "cross-presa-3029": "node cross-presa-3029.mjs",
     "riquadro-tuffo-2968": "node riquadro-tuffo-2968.mjs",
     "incornata-al-volo-2969": "node incornata-al-volo-2969.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
