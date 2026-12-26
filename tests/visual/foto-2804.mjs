@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+/* [giri 2804-2805] SONDA (non guardiano): foto delle scene della notte (camera d'albergo, ultimo giorno di mercato), intere o da vicino.
+   Uso: node foto-2804.mjs <caso>[,caso] con caso = scelta@tempo (attesa · compagno@3 · telefono@4 · dormi@6; con CPM_SCENA=mercato: attesa · parto@3 · resto@4). CPM_VP=384x758 · CPM_DSF=2 · CPM_VARIANTE=0..2 ·
+   CPM_VICINO=1 = braccia e mani di ognuno ingrandite da quattro lati piu' gli angoli di gomito e polso · CPM_CAMERE='[[x,y,z,mx,my,mz],…]'. */
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const OUT = new URL('./out/foto-2804/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
+const [vw, vh] = (process.env.CPM_VP || '384x758').split('x').map(Number), CAM = process.env.CPM_CAMERE ? JSON.parse(process.env.CPM_CAMERE) : [], VIC = process.env.CPM_VICINO === '1', M = process.env.CPM_SCENA === 'mercato', PAN = M ? 'mercato2805' : 'notte2804';
+const sub = (a, c) => a.map((v, i) => v - c[i]), n = a => Math.hypot(...a), ang = (a, c) => Math.acos(Math.max(-1, Math.min(1, a.reduce((s, v, i) => s + v * c[i], 0) / n(a) / n(c)))) * 57.3;
+const srv = await startServer(), b = await launchBrowser(), page = await (await b.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: +(process.env.CPM_DSF || 1) })).newPage(); await installCdnRoutes(page); const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 200)));
+await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_TIENI1095 = 1; window.__CPM_TETTO1050 = 90000; window.__CPM_S2576_B = 1; });
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
+await page.evaluate(([v, q0, MM]) => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:9999'; document.body.appendChild(el); const C = { ...CLUBS[+q0] };
+  window.__R = ReactDOM.createRoot(el); window.__R.render(React.createElement(MM ? Mercato2805 : Notte2804, { n: MM ? { h: 23, club: 'Real Marina', variante: v } : { variante: v, compagno: 'Luca Marchetti', torneo: 'Coppa Nazionale', opp: 'Real Marina', club: true, col: C.c, col2: C.c2, tifosi: [['La tua famiglia', 'Tutti davanti alla TV domani sera. Siamo fieri di te, comunque vada.'], ['La curva', '3 gol in questa coppa. Domani ne vogliamo un altro!'], ['Il tuo primo allenatore', 'Ricordati da dove sei partito. Divertiti.']] }, player: { name: 'Marco Ferrante', avatarId: 3, jerseyNum: 9, club: C, stats: {}, season: 3 }, onFine: () => { window.__FINE = 1; } })); }, [+(process.env.CPM_VARIANTE || 0), +(process.env.CPM_CLUB || 0), M]);
+await page.waitForFunction(() => { const v = window.__CPM_VELO1029, s = window.__CPM_S2576; return s && (s.err || s.braccia) && v && v.velate > 0 && v.rivelate >= v.velate; }, null, { timeout: 110000 }).catch(() => console.log('velo non aperto')); await sleep(1500);
+if (process.env.CPM_JS) console.log(JSON.stringify(await page.evaluate(process.env.CPM_JS)));
+const scatta = async f => { await page.screenshot({ path: OUT + f + '.jpg', type: 'jpeg', quality: 90 }); return OUT + f + '.jpg'; };
+let fatta = null; for (const caso of (process.argv[2] || 'attesa').split(',')) { const [q, t] = caso.split('@');
+  await page.evaluate(([q, t, nuova]) => { window.__CPM_S2576_C = null; window.__CPM_S2576_T = q === 'attesa' ? +(t || 7) : 7; window.__CPM_N2804_U = q === 'attesa' ? null : +(t || 4); if (q !== 'attesa' && nuova) window.__CPM_N2804.vai(q); }, [q, t, q !== fatta]);
+  if (fatta && fatta !== 'attesa' && fatta !== q) console.log('un solo tipo di scelta per corsa'); fatta = q; await sleep(4200); await scatta(caso.replace('@', '-'));
+  for (let i = 0; i < CAM.length; i++) { await page.evaluate(c => { window.__CPM_S2576_C = c; }, CAM[i]); await sleep(900); await scatta(caso.replace('@', '-') + '-c' + i); }
+  if (VIC) { const N = await page.evaluate(p => { document.querySelector('[data-cpm=' + p + ']').style.display = 'none'; return window.__CPM_S2576.braccia.length; }, PAN);
+    for (let i = 0; i < N; i++) { const V = await page.evaluate(i => window.__CPM_S2576.braccia[i], i), F = [], mid = V.s[0][0].map((v, k) => (v + V.s[1][0][k]) / 2);
+      V.s.forEach((s, l) => { const u = sub(s[1], s[0]), f = sub(s[2], s[1]), h = sub(s[3], s[2]); console.log(`${caso} persona ${i}${V.eroe ? ' (eroe)' : ''} ${l ? 'destra ' : 'sinistra'} gomito ${ang(u, f).toFixed(0)}° polso ${ang(f, h).toFixed(0)}°`); });
+      const C = [0, 1.2, -1.2].map(a => [mid[0] + Math.sin(V.ry + a) * 1.5, mid[1] + 0.2, mid[2] + Math.cos(V.ry + a) * 1.5, mid[0], mid[1] - 0.22, mid[2]]); for (const s of V.s) for (const a of [0.4, -1]) { const h = s[3], y = V.ry + (s === V.s[0] ? a : -a); C.push([h[0] + Math.sin(y) * 0.45, h[1] + 0.2, h[2] + Math.cos(y) * 0.45, h[0], h[1], h[2]]); }
+      for (let c = 0; c < C.length; c++) { await page.evaluate(c => { window.__CPM_S2576_C = c; }, C[c]); await sleep(700); F.push(await scatta(`v${i}-${c}`)); }
+      execFileSync('montage', [...F, '-crop', `${vw}x${vw}+0+${(vh - vw) / 2 | 0}`, '+repage', '-tile', '7x', '-geometry', '300x300+2+2', `${OUT}vicino-${caso.replace('@', '-')}-${i}.jpg`]); F.forEach(f => fs.unlinkSync(f)); }
+    await page.evaluate(p => { document.querySelector('[data-cpm=' + p + ']').style.display = 'flex'; }, PAN); } }
+console.log(JSON.stringify(await page.evaluate(() => { const s = { ...window.__CPM_S2576 }; delete s.braccia; delete s.val; return s; })), pe.join(' | ')); await b.close(); srv.close();
