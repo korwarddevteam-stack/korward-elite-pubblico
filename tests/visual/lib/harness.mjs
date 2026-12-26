@@ -99,6 +99,11 @@ export async function waitBallSettle(page, { maxMs = 9000, quietMs = 2600, minMs
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png' };
 
+/* [giro 2797] «Il filo» acceso per tutti (ACCESO2794 in src/17): i guardiani scritti per le sei schede restano su quelle. Il segno sta nella pagina
+   servita, prima del gioco, cosi' vale anche per chi ha le sue rotte. Chi prova il filo scrive __CPM_G2794 = 1 o apre con ?filo=1; CPM_FILO=1 lascia
+   decidere il gioco. */
+const _SEGNO2797 = Buffer.from('<script>if(window.__CPM_G2794==null&&!/[?&]filo=1/.test(location.search))window.__CPM_G2794=0;</script>');
+function _filo2797(d) { if (process.env.CPM_FILO === '1') return d; const b = Buffer.isBuffer(d) ? d : Buffer.from(d); const i = b.indexOf('<head>'); return i < 0 ? b : Buffer.concat([b.subarray(0, i + 6), _SEGNO2797, b.subarray(i + 6)]); }
 export function startServer(root = ROOT) {
   return new Promise(resolve => {
     const srv = http.createServer((req, res) => {
@@ -111,7 +116,8 @@ export function startServer(root = ROOT) {
       if (path.basename(fp) === 'CARRIER-MANAGER-AV.html') {
         const _bb = babelNelBrowser(); annotaPagina(_bb ? 'babel-browser' : 'tradotta');
         if (!_bb) { let d; try { d = paginaTradotta(fp); } catch (e) { console.error('[precompila-237] ' + e.message); res.writeHead(500); return res.end(String(e.message)); }
-          res.writeHead(200, { 'content-type': MIME['.html'] }); return res.end(d); }
+          res.writeHead(200, { 'content-type': MIME['.html'] }); return res.end(_filo2797(d)); }
+        try { const d0 = fs.readFileSync(fp); res.writeHead(200, { 'content-type': MIME['.html'] }); return res.end(_filo2797(d0)); } catch (e) {}
       }
       fs.readFile(fp, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' }); res.end(d); });
     });
