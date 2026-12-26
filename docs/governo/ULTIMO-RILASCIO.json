@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.750",
-  "precedente": "7.999.749",
-  "quando": "2026-12-26T18:36:19Z",
+  "versione": "7.999.751",
+  "precedente": "7.999.750",
+  "quando": "2026-12-26T19:08:05Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2972, 3017, 3046-3047, 3053: nei momenti che contano, con il contrasto vinto e il pallone lontano o il passaggio intercettato, la camera resta dietro l'eroe verso la porta senza girare sulla tribuna; volti pronti nei primi provini, alla prima partita e nella parata sui telefoni lenti; sui telefoni lenti i volti della partita si preparano a mezza definizione e lo scheletro non si cerca più nel corpo a ogni fotogramma; al fischio d'inizio il pallone resta al centro",
+  "nota": "giri 2973, 3026: la partita è un po' più leggera quando la scena cambia (una visita sola invece di tre); l'icona dello stadio è un campo visto dall'alto, non più una torta, e gli edifici che non sono stadi hanno il palazzo; la ricevuta d'acquisto di un modello 3D esce dal repository pubblico",
   "data": "2026-12-21T12:10:00Z"
 }

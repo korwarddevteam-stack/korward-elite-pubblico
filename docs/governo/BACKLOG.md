@@ -1284,6 +1284,8 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3273 | 26/12 | giro 3046: sui telefoni lenti i volti della partita si preparano a mezza definizione | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
 | PO-3274 | 26/12 | giro 3047: lo scheletro non si cerca più nel corpo a ogni fotogramma (62 → 0,2 ms) | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
 | PO-3280 | 26/12 | giro 3053: al fischio d'inizio il pallone resta al centro | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
+| PO-3200 | 26/12 | giro 2973: la partita è un po più leggera quando la scena cambia (visite 24 → 9) | giro (treno 26/12) | FATTO — su main con la 7.999.751 (26/12) | — | — | — | — |
+| PO-3253 | 26/12 | giro 3026: l'icona dello stadio è un campo visto dall'alto, gli edifici hanno il palazzo | giro (treno 26/12) | FATTO — su main con la 7.999.751 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
