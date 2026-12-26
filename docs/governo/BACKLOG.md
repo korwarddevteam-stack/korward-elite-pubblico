@@ -1110,6 +1110,17 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3078 | 26/12 | giro 2851: a titolo, salvezza o retrocessione decisi niente domande di corsa | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-3079 | 26/12 | giro 2852: la sigla della squadra sul punteggio della sala stampa si legge su ogni colore | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-3052 | 26/12 | giro 2825: niente puntini scuri della maglia su colletto, polsini e braccia | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
+| PO-2984 | 26/12 | giro 2757: la parata senza lampioni e fumo davanti alla camera, bandiere nei colori del club | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3044 | 26/12 | giro 2817: monumenti veri delle 24 citta estere nella parata | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3055 | 26/12 | giro 2828: 50 monumenti in 3D per le altre citta italiane della parata | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3060 | 26/12 | giro 2833: gambe naturali nella presentazione | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3061 | 26/12 | giro 2834: ritiro: il passo segue la velocita vera | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3072 | 26/12 | giro 2845: quando calci il difensore non ti sta piu addosso | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3073 | 26/12 | giro 2846: il tiro a giro da vicino gira un terzo in meno | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-2912 | 26/12 | giro 2685: dopo l assist i compagni abbracciano subito | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3053 | 26/12 | giro 2826: niente scalette sulla maglia alla manica | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3054 | 26/12 | giro 2827: la fascia della maglia arriva dritta in cima alla spalla | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3080 | 26/12 | giro 2853: capelli castani per medico e fisioterapista | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
