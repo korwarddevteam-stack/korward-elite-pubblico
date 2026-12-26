@@ -45726,6 +45726,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               const en=-(sx*nx+sz*nz);if(en<=0)continue;/* si allontana: libero */
               const w=clamp((2.4-d)/1.4,0,1);let tx=-nz,tz=nx,la=sx*tx+sz*tz;const M=a._gi25&&a._gi25.k===P.hlSitKey?a._gi25:(a._gi25={k:P.hlSitKey,v:la<0?-1:1});/* il lato si sceglie una volta sola */
               if(Math.abs(la)>en*0.5)M.v=la<0?-1:1;const _en=en*(1-w),_t=Math.sqrt(Math.max(0,s*s-_en*_en));m.x=a.lx-nx*_en+tx*M.v*_t;m.z=a.lz-nz*_en+tz*M.v*_t;}}}catch(_e25){if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_E2725=String(_e25);}
+        for(const _a of glbAvatars)if(_a&&_a._k2832>0){const _r=_a.visualRoot||_a.root;if(_r&&_r.userData.giu1821)_gambeGiu1821(_r);}/* [giro 2832] prima della clip si tolgono le gambe del fotogramma scorso */
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
           /* [7.999.7] TESTIMONE DEL PATTINAMENTO DEI PIEDI (sola lettura, acceso solo da __CPM_PIEDI_REC). Definizione da OmniControl
              (ICLR 2024): quota di fotogrammi in cui un piede a terra (sotto 5 cm) scivola oltre 2,5 cm. Tradotta in velocita' perche' qui
@@ -46742,6 +46743,13 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         /* [giro 1711] prima di tutto si toglie la presa del fotogramma prima */
         const _k1711=(a)=>{const P=propsRef.current||{},S=sr.current._s1711;if(!S||!_g1711()||ceremonyT<0||!P.ceremony||!a.proc)return 0;return a.proc===hero?S.th:(sr.current._cap1711===a.proc?S.tc:0);};
         if(glbAvatars)for(const _a of glbAvatars)if(_a&&_a._ik1711){const _r=_a.visualRoot||_a.root;if(_r){_dis1583(_r);_dis1025(_r);}_a._ik1711=0;}
+        /* [giro 2832 · PO-3059] NELLA PREMIAZIONE CHI ASPETTA, APPLAUDE O ALZA LA COPPA NON STA A GAMBE LARGHE. Tutte le clip da fermo del pacchetto tengono
+           le caviglie a mezzo metro: eroe e capitano accanto alla coppa sembravano due portieri. Stessa regola delle altre scene (giri 1820-1821), dopo la
+           clip e prima delle mani; chi cammina non si tocca, la rampa dura 0,5 s. Non vale per lo scambio di maglia. Rosso __CPM_NO_G2832. */
+        if(glbAvatars&&typeof _gambeSu1821==='function'){try{const _C32=(propsRef.current||{}).ceremony,_no32=typeof window!=='undefined'&&!!window.__CPM_NO_G2832,_on32=!!_C32&&ceremonyT>=0&&_C32.kind!=='maglia'&&(!_no32||_CPM_TEST);/* col rosso, sul banco, si misura soltanto */const _W32=(typeof window!=='undefined'&&_CPM_TEST&&_on32)?(window.__CPM_G2832=[]):null;
+          for(const _a of glbAvatars){if(!_a||(!_on32&&!_a._k2832))continue;const _r=_a.visualRoot||_a.root;if(!_r||!_a.proc||_a._isRef)continue;
+            const _fermo=_on32&&(_a._locB||0)<0.12&&_r.visible!==false&&_a.root.visible!==false;_a._k2832=clamp((_a._k2832||0)+(_fermo?1:-1)*dt/0.5,0,1);if(!(_a._k2832>0)||_a.root.visible===false)continue;
+            if(!_a._h2832)_a._h2832=_altezza7(_a)||1.8;const _k=_a._k2832,_e=_gambeSu1821(_r,_no32?99:0.32*_a._h2832/1.8,_k*_k*(3-2*_k));if(_W32&&_e)_W32.push({n:_a.proc===hero?'eroe':String(_a.proc._num||''),k:+_k.toFixed(2),da:+(_e[0]*1.8/_a._h2832).toFixed(3),a:+(_e[1]*1.8/_a._h2832).toFixed(3)});}}catch(_e2832){if(typeof window!=='undefined')window.__CPM_E2832=String(_e2832&&_e2832.stack||_e2832);}}
         /* [giro 1582] l'applauso batte davvero (vedi _applauso1582): dopo clip e postura, su ogni corpo che suona applauso577 */
         if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1582)){try{const _t82=performance.now()/1000;let _n82=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
           if(_a._ik1582){_dis1583(_r);_dis1025(_r);_a._ik1582=0;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false||(_a._k1711||0)>0.02||_k1711(_a)>0)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
