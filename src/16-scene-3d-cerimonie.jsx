@@ -4208,7 +4208,10 @@ const D532={'ritiro-day':_g556d()?[0.732,0.767,0.656]:[0.77,0.731,0.739],/* [gir
    mediana di 4 mister: 9,1 -> 5,1). Ora il viso del mister ha il suo peso (SPOG861.r), e con lui mani, capelli e barba; nella festa le sole mani,
    piu' chiare del viso. Rosso __CPM_NO_G2619, guardiano viso-spogliatoio-2619. */
 const _g2619=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2619);
-const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446],r:_g2619()?{mister:[0.74,0.65,0.59]}:null};
+/* [giro 2939 · PO-3166 «Cura tutte le scene 3d»] E ANCHE COMPAGNI ED EROE. Avevano ancora la taratura sulla bocca in ombra: dalla camera vera il viso usciva slavato (distanza dal ritratto 12 di
+   mediana, fino a 19) accanto a braccia e mani giuste. Misurati 15 visi dal chiaro al molto scuro: il peso che serve e' lo stesso per tutti. Rosso __CPM_NO_G2939. */
+const _g2939=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2939);
+const SPOG861={e:[-0.20,-0.12,-0.16],D:[0.686,0.442,0.446],r:_g2619()?Object.assign({mister:[0.74,0.65,0.59]},_g2939()?{compagno:[0.97,0.78,0.70],eroe:[1,0.90,0.85]}:{}):null};
 const _g861=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G861||window.__CPM_NO_G858));
 function _spog861(ruolo,pg){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SPOG861)||null,S=t||SPOG861;if(!pg)return [1,1,1];
   const rc=resa240('spogliatoio',null,'compagno'),rr=resa240('spogliatoio',null,ruolo||'compagno');
