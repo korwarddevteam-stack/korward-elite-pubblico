@@ -48,7 +48,7 @@ Tutte sul codice unito a main 7.999.739, ciascuna con il suo braccio rosso dove 
 - `estate-2951` (nuovo): sette storie da 16 estati con la scelta e la memoria del gioco, mai due uguali di fila, compagna e figlio nei testi solo se ci sono; poi 38 prove, ogni scena con ogni compagnia (persone giuste, al massimo 100 chiamate, scarpa sul pallone, scheda grafica liberata).
 - `braccia-vita-2570`: sette casi d'estate (tre base, malga, gelato, falò in coppia e col figlio). Partitelle e corse non sono fra questi: quelle regole valgono per le pose abbracciate; le loro braccia sono state guardate a occhio.
 - `memoria-2570`: 45 aperture, 45 contesti grafici chiusi, con malga, lungomare e falò.
-- Verdi: estate-851, apertura-425, home-opening, scelte-2569, campetto-2816, regia-2593, estate-2692, orme-2900, infermeria-pelle-2506, capelli-luce-2929, design-system, mappa-unica, filo-2794, salto-2797, indietro-2797, asset-pubblici, check-src@@CODA@@.
+- Verdi: estate-851, apertura-425, home-opening, scelte-2569, campetto-2816, regia-2593, estate-2692, orme-2900, infermeria-pelle-2506, capelli-luce-2929, design-system, mappa-unica, filo-2794, salto-2797, indietro-2797, asset-pubblici, career-critical, memoria-2483 (con due partite vere), check-src.
 - Verdi solo sulla scena base, prima dell'unione: vita-2570, estate-ritiro-2245.
 - Mentre girava la coda è stata spostata una mucca sullo sfondo della malga: le prove finite prima di quel ritocco (estate-2950, braccia-vita-2570) non sono state rifatte per quello.
 
