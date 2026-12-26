@@ -108,8 +108,8 @@ async function percorso(w, h, rosso, avvio) {
     if (avvio !== 'dopo') {
       await scr(page, 'intro');
       await page.waitForSelector('[data-cpm="intro-salta"]', { timeout: 30000 });
-      const partito = await page.waitForFunction(() => !!(window.__CPM_G233 && window.__CPM_G233.introPartita), null, { timeout: 120000 }).then(() => true).catch(() => false);
-      righe.push(`video: ${partito ? 'partito (corpo arrivato)' : 'NON partito entro 120 s'}`);
+      const partito = await page.waitForFunction(() => !!((window.__CPM_G233 && window.__CPM_G233.introPartita) || (window.__CPM_G2995 && window.__CPM_G2995.t > 0.2))/* [giro 2995] l'apertura e' il filmato */, null, { timeout: 120000 }).then(() => true).catch(() => false);
+      righe.push(`video: ${partito ? 'partito' : 'NON partito entro 120 s'}`);
       if (!partito) ko.push(`${tag} video: non partito, non giudicato`);
       await sleep(2500); await foto('3-intro');
       await giudicaTasto('video', { muto: avvio === 'muto' });
@@ -118,9 +118,9 @@ async function percorso(w, h, rosso, avvio) {
         const pan = await page.evaluate(() => { const p = document.querySelector('[data-cpm="audio-pannello"] > div'); if (!p) return null; const r = p.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { sopra: !!(t && p.contains(t)) }; });
         if (!pan || !pan.sopra) ko.push(`${tag} video: il pannello audio non si apre sopra il video (${JSON.stringify(pan)})`);
         await foto('3b-pannello');
-        const c1 = await page.evaluate(() => (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
+        const c1 = await page.evaluate(() => window.__CPM_G2995 ? 'secondo ' + window.__CPM_G2995.t : (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
         await sleep(6000);
-        const c2 = await page.evaluate(() => (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
+        const c2 = await page.evaluate(() => window.__CPM_G2995 ? 'secondo ' + window.__CPM_G2995.t : (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
         const vivo = !!(await page.$('[data-cpm="intro-salta"]'));
         righe.push(`video col pannello aperto 6 s: didascalia «${c1.slice(0, 30)}» → «${c2.slice(0, 30)}» · video ${vivo ? 'aperto' : 'CHIUSO'}`);
         if (!vivo || c1 !== c2) ko.push(`${tag} video: col pannello aperto il video non si ferma`);
@@ -130,7 +130,7 @@ async function percorso(w, h, rosso, avvio) {
         if (sm.mute !== true || !/"mute":true/.test(sm.ls || '')) ko.push(`${tag} video: il muto non e' salvato`);
         if (sm.master === null || sm.master > 0.02) ko.push(`${tag} video: col muto il bus generale resta a ${sm.master}`);
         await page.click('[data-cpm="audio-chiudi"]'); await sleep(2500);
-        const c3 = await page.evaluate(() => (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
+        const c3 = await page.evaluate(() => window.__CPM_G2995 ? 'secondo ' + window.__CPM_G2995.t : (document.querySelector('[data-cpm="intro-sub"]') || {}).textContent || '');
         righe.push(`video dopo la chiusura: «${c3.slice(0, 30)}»`);
         await giudicaTasto('video dopo il muto', { muto: true });
         const nMuto = (await page.evaluate(() => window.__A427.src.length));
@@ -174,7 +174,7 @@ async function muto(w, h) {
     await page.click('[data-p427="home"]'); await scr(page, 'crea');
     await page.waitForSelector('[data-cpm="crea-avanti-v2"]', { timeout: 30000 }); await sleep(2000);
     await page.fill('input[name="cpm-hero-name"]', 'Luca Sereni'); await page.click('[data-cpm="crea-avanti-v2"]'); await scr(page, 'intro');
-    await page.waitForFunction(() => !!(window.__CPM_G233 && window.__CPM_G233.introPartita), null, { timeout: 120000 }).catch(() => {});
+    await page.waitForFunction(() => !!((window.__CPM_G233 && window.__CPM_G233.introPartita) || (window.__CPM_G2995 && window.__CPM_G2995.t > 0.2))/* [giro 2995] l'apertura e' il filmato */, null, { timeout: 120000 }).catch(() => {});
     await sleep(12000);
     const A = await page.evaluate(() => window.__A427);
     const aperti = A.src.filter(x => x.m === null || x.m > 0.001);
