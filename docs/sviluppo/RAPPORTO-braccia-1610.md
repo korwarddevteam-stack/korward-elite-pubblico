@@ -908,3 +908,7 @@ Antonio, 26/12: «mi raccomando all'uniformità, fruibilità di tutte le scherma
 - 2908 autografi (src/12): la forma della manica e la maschera di mani e scarpe nella trama dipendono dal corpo, non dal colore, e si rifacevano per ogni tifoso. Ora si calcolano una volta: 7 maniche e 15 maschere riusate a ogni apertura. Guadagno piccolo (seconda apertura 11,6 → 11,3 s, quasi rumore): il grosso che resta e' il tessuto delle giacche (`_giaccaTex573`, giro 2921 di un altro ramo) e la compilazione dei programmi. Rosso `__CPM_NO_G2908`.
 - Bosco (2905) e finestra grande (2906) non rallentano: ritiro 7,7 e 8,1 s con loro, 8,7 e 8,8 s senza.
 Guardiano `npm run apri-2907`: vestiti identici punto per punto fra i due bracci (54 su 54), i 18 volti pronti dalla Home, velo che si alza senza arrivare al limite. Verdi anche volti-ritiro-2228, casa-2356, volti-autografi-2715, mappa-unica, test:logic 81/0.
+Insieme agli abiti riusati (giro 2921, ramo 065a35f2, unione di prova): autografi 11,5 s alla prima apertura e 6,7-7,8 s alla seconda; ritiro 8,1 e 9,6 s. Vestiti identici anche li'.
+
+## Giro 2909 · PO-3136: la croce rossa solo su chi cura
+polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del giro 2891 aveva rimesso la croce rossa sulla polo di tattico e allenatori. Ora la porta solo la polo bianca. Il guardiano non conta piu' il giallo al collo: dal 2891 e' un colletto vero. Verde e rosso come atteso.
