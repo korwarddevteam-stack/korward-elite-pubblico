@@ -659,7 +659,7 @@ function parole2759(ef){const N={morale:"Morale",form:"Forma",fatigue:"Fatica",p
 function _g2163(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2163);}catch(_e){return true;}}
 function _g2120(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2120);}catch(_e){return true;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
-const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
+const AZIONE1243={get "partita chiave"(){return _F2794()?"È una partita che conta: la trovi qui sotto.":"Questa la giochi tu: la trovi qui sotto.";},"mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
   "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: la riabilitazione parte dal tasto qui sotto.",
   "fine stagione":"La stagione è finita: chiudila per vedere premi e verdetti.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","settimana scelta":"Sei arrivato alla settimana che avevi scelto.","rinnovo":"Il contratto aspetta una risposta."};
@@ -2014,7 +2014,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app (solo modalita' app, vedi src/00-head.html): chiude il riquadro aperto,
      da una scheda torna alla Home della carriera, in partita e nei passaggi obbligati NON fa niente (mai abbandonare una partita:
      principio 6.55.0), dalla Home lascia uscire. Registrato a ogni render → closure fresca. Rosso __CPM_NO_G120. */
-  useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
+  /* [giro 2797] LA STRADA FATTA: ogni pagina delle quattro schede lascia la sua traccia e Indietro la ripercorre; arrivare in Adesso la azzera
+     (da li' si esce), tornare col tasto scritto toglie l'ultima. Le finestre sopra le chiude src/19. */
+  const _strada2797=useRef({q:null,p:[]});
+  const _qui2797=(()=>{const t=tab,v=t==="profile"?vista2810:t==="club"?vista2795:["agente","ufficio","coppe"].includes(t)?vista2796:null;return JSON.stringify([t,screen,v||null,t==="agente"?_sub2466a:t==="ufficio"?_sub2466u:null]);})();
+  useEffect(()=>{const S=_strada2797.current;if(!_fil||["match","postmatch","press"].includes(screen)||S.q===_qui2797)return;const da=S.q;S.q=_qui2797;
+    if(screen==="dashboard"){S.p=[];return;}if(S.p[S.p.length-1]===_qui2797)S.p.pop();else if(da)S.p=[...S.p,da].slice(-20);},[_qui2797]);// eslint-disable-line
+  const _indietro2797=()=>{const S=_strada2797.current,k=S.p.pop();if(!k)return false;const [t,sc,v,su]=JSON.parse(k);S.q=k;
+    if(t==="agente"&&su)setSub2466a(su);if(t==="ufficio"&&su)setSub2466u(su);if(t==="profile")setVista2810(v);if(t==="club")setVista2795(v);if(["agente","ufficio","coppe"].includes(t))setVista2796(v);
+    if(t!==tab||sc!==screen)goTab(sc);else _scorri113(false);return true;};
+  useEffect(()=>{if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_fil))return;
     window.__CPM_BACK_CAREER=()=>{
       if(screen==="match")return "stay";
       if(weekLiveModal){setWeekLiveModal(null);return "handled";}
@@ -2024,6 +2033,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(!window.__CPM_NO_G1570&&salta163&&salta163.fase==="conferma"){setSalta163(null);return "handled";}/* [giro 1570] la conferma di «Vai al prossimo momento» (nel riquadro, non e' una finestra) si annulla come col suo «Annulla» */
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
+      if(_fil&&_indietro2797())return "handled";
       if(_fil&&screen==="club"){const da=vista2795d(vista2795).da;if(da){_vai2795(da);return "handled";}}/* [giro 2795] indietro di un passo */
       if(_fil&&["agente","ufficio","coppe"].includes(screen)){const da=VISTE2796[_qui2796()].da;if(da){_vai2796(da);return "handled";}if(_da2797.current){_da2797.current();return "handled";}goTab(_tabToContainer(screen));return "handled";}/* [giro 2796] indietro di un passo */
       if(_fil){const c=_tabToContainer(screen);if(["tu","squadra","affari"].includes(c)){goTab(c===screen?"dashboard":c);return "handled";}}
@@ -3354,7 +3364,7 @@ const getThisWeekMatchday=()=>{
         if(!ok.length)return _saltaStop163("scelta da fare");
         const u=(Math.abs(hashStr("ps153|scelta|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+(weekLiveModal.impId||weekLiveModal.cat||"sp")))%1000)/1000;
         const pk=ok[Math.min(ok.length-1,Math.floor(u*ok.length))];
-        setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?riga2797(_txt,pk.c.txt):String(pk.c.txt||"")}]}:s);
+        setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?riga2797(_txt,pk.c.txt)+(x=>x.length?" "+x.slice(0,2).map(e=>e.n+" "+e.t).join(", ")+".":"")(effetti2243(player,pk.c.ef)):String(pk.c.txt||"")}]}:s);
         handleImpulseChoice(pk.c);return;}
       if(showMatchPrompt){
         {const _c=chiamata912(player);if(_c&&!_c.giocata)return _saltaStop163("chiamata",{chi:"prima squadra"});}/* [giro 912] la chiamata in prima squadra ferma la corsa (D5) */
@@ -9829,7 +9839,7 @@ const getThisWeekMatchday=()=>{
   /* ═══ [giro 2794 · PO-3021] «IL FILO»: il montaggio delle quattro schede. I pezzi sono in src/17. */
   const _MESS2794=[[/rinnovo/,"Rinnovo"],[/squadra$/,"Senza squadra"],[/avvia la stagione/,"Prima avvia"],[/stagione finita/,"Fine stagione"],[/Nazionale/,"Nazionale"],[/convocato/,"Prima squadra"],[/chiave/,"Partita chiave"]];
   const _barra2794=()=>{const corsa=!!(salta163&&salta163.fase==="corsa");let fr=null;
-    if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"settimane"};}}
+    if(!corsa&&_saltaOn163()){/* nel filo la freccia c'e' dalla prima settimana: Antonio 25/12 «deve essere in testa sempre»; prima compariva dopo due partite */const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"settimane"};}}
     const _cs2794=getContinuaState();if(player.injured&&/riabilitazione/i.test(_cs2794.label||""))_cs2794.sub="una settimana di cure";else if(/^nessuna partita: si passa/.test(_cs2794.sub||""))_cs2794.sub="alla settimana "+((player.week||1)+1);if(!(player.calendar||[]).some(m=>m&&!m.played&&m.week===(player.week||1)))_cs2794.riposo=1;return <Barra2794 bassa={tab!=="dashboard"} cs={_cs2794} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
       onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
@@ -10114,7 +10124,7 @@ const getThisWeekMatchday=()=>{
       })()}
 
       {/* == WeekLife modal == */}
-      {weekLiveModal&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&(
+      {weekLiveModal&&!(_fil&&salta163&&salta163.fase==="corsa")/* la domanda a cui risponde la corsa non lampeggia: quelle tue fermano la corsa e si vedono */&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&(
         /* [23/09 POC — collaudo PO «impulsi non standard, uniforma con la grafica»] il pop-up della settimana usa il
            Modal del kit (scrim, pannello, raggio e ombra di tutte le altre finestre), non un velo e una Card fatti a
            mano; il compagno che parla e' la sua FIGURINA; le scelte sono Btn del kit, larghe come il pollice.
@@ -11039,7 +11049,7 @@ const getThisWeekMatchday=()=>{
         const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
         if(_on425&&(_modo425==="veloce"||_unica2654)&&_auto425.length>0&&!_primaEstate2245)return(
           <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
-            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?_fil?"Ho preparato tutto io: puoi partire subito, oppure scegliere tu un passo alla volta.":"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
               {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
@@ -11517,7 +11527,7 @@ const getThisWeekMatchday=()=>{
         const _nodo=(tab==="dashboard"||(_fil&&tab==="tu"&&(player.proStatus||"u18")==="u18"))&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
         /* [giro 165] da professionista la card porta solo il tasto «Vai al prossimo momento» (niente Indice Primavera) */
         const _isPro=(player.proStatus||"u18")!=="u18";
-        const _noIP=_isPro||(_fil&&tab==="dashboard")/* [giro 2794] la corsa alla prima squadra sta in Tu */||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||_nuovo2254(player);
+        const _noIP=_isPro||(_fil&&tab==="dashboard")/* [giro 2794] la corsa alla prima squadra sta in Tu */||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||(!_fil&&_nuovo2254(player));
         if(_noIP&&_noSa)return null;
         if(_g2544(2547)&&_noIP&&!saltaFine163&&!salta163&&(player.week||1)>38)return null;/* [giro 2547] a campionato finito il salto non c'e': l'unica cosa da fare e' «Chiudi la stagione», subito sopra */
         /* [giro 1644 · PO-1871, percorso del tester nuovo 24/12] il primo giorno di stagione questa card (tacche a zero e tasto spento «prima avvia
