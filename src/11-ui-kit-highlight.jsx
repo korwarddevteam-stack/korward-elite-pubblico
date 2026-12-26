@@ -87,12 +87,15 @@ const Card=({children,style={},border,bg,shadow=true,elevation,tone,interactive=
    _TP235.c lo scrive CareerApp a ogni disegno (il club del giocatore), App lo azzera fuori dalla carriera.
    Rosso __CPM_NO_G235: i quattro stili di prima (crema · bordeaux · verde · contorno oro). */
 const _TP235={c:null};
+/* [giro 2940 · PO-3167 · Antonio 26/12 «Occhio solo a rendere graficamente tutto omogeneo a volte ci sono vecchie schermate»] col filo acceso il
+   tasto principale e' uno solo, crema e scritto normale, in ogni finestra e scena. A filo spento non cambia niente. */
+const _filo2940=()=>typeof _F2794==="function"&&_F2794();
 function tasto235(suClub,tinta){
-  const c=tinta||_TP235.c;/* [giro 1120 · PO-1350] tinta: il colore della squadra per cui si gioca (la Nazionale), al posto del club del giocatore */
+  const c=_filo2940()?null:tinta||_TP235.c;/* [giro 1120 · PO-1350] tinta: il colore della squadra per cui si gioca (la Nazionale), al posto del club del giocatore */
   if(!c||suClub||typeof c!=="string"||c[0]!=="#")return{bg:TINTE.testo,ink:TINTE.bg,bordo:"none"};
   const filo=_rap944(c,TINTE.bg)<3;
   return{bg:c,ink:inkSu945(c),bordo:filo?"1px solid "+TINTE.sec:"none"};}
-const stileTasto235=(suClub,tinta)=>{const t=tasto235(suClub,tinta);return{background:t.bg,color:t.ink,border:t.bordo,fontFamily:FONT_TV,fontWeight:FW.black,textTransform:"uppercase",letterSpacing:"0.04em"};};
+const stileTasto235=(suClub,tinta)=>{const t=tasto235(suClub,tinta);if(_filo2940())return{background:t.bg,color:t.ink,border:t.bordo,fontFamily:FONT_TV,fontWeight:FW.bold,textTransform:"none",letterSpacing:0};return{background:t.bg,color:t.ink,border:t.bordo,fontFamily:FONT_TV,fontWeight:FW.black,textTransform:"uppercase",letterSpacing:"0.04em"};};
 /* Btn — refactor Ondata 1: default 'md' == output attuale (pad "10px 18px" · minHeight 40 · fs 13).
    Nuovi prop opt-in: size(sm|md|lg) · icon · loading. .cpm-press → hover/active (nessun cambio a frame statico). */
 const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.small;}},md:{padding:"10px 18px",minHeight:40,get fontSize(){return FS.body;}},lg:{padding:"13px 22px",minHeight:48,get fontSize(){return FS.bodyLg;}}};/* [giro 2797] letti a ogni disegno: accendendo il testo grande a gioco aperto i tasti restavano piccoli */
@@ -194,7 +197,7 @@ function useGuida2655(pronte,scena,dati){
   const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||LEZIONI2655.length;
   const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
     {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
-      <div style={{background:TH.success,color:"#06210f",fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
+      <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
 }
 const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
@@ -841,7 +844,7 @@ function Skeleton({w="100%",h=14,r=RAD.sm,style={}}){
 /* [7.999.161 PO-230 «tutte le finestre che compaiono in primo piano devono avere una grafica standard»] LA CORNICE DELLA
    FINESTRA E' UNA SOLA: quella del Modal. Le finestre che non passano dal Modal (impulsi PO-224, momento di carriera, tutorial,
    scelta in partita) prendono da qui fondo, bordo, raggio e ombra. Rosso __CPM_NO_FIN230 (ognuna torna alla sua grafica). */
-const finestraStd=(T)=>{const t=T||TH;return{background:t.surface3,borderRadius:RAD.xl,boxShadow:t.el3||TH.el3,border:`1px solid ${t.divider}`};};/* [7.999.162 PO-230] T = tema (la scelta in partita usa TH_DARK): i valori vengono da QUI, non ripetuti a mano */
+const finestraStd=(T)=>{const t=T||TH;if(_filo2940())return{background:TINTE.sup,borderRadius:RAD.xl,boxShadow:"none",border:"1px solid "+TINTE.bordo};return{background:t.surface3,borderRadius:RAD.xl,boxShadow:t.el3||TH.el3,border:`1px solid ${t.divider}`};};/* [7.999.162 PO-230] T = tema (la scelta in partita usa TH_DARK): i valori vengono da QUI, non ripetuti a mano */
 const finestraOn230=()=>!(typeof window!=='undefined'&&window.__CPM_NO_FIN230);
 /* [7.999.162 PO-230, decisione PO 13/10 «la finestra standard e' il Modal del gioco»] IL PANNELLO DEL MODAL E' UN COMPONENTE: fondo chiaro,
    angoli arrotondati, UN SOLO titolo in testa (riga con filo sotto), contenuto, pulsanti d'azione in fondo (riga con filo sopra). Lo usano
@@ -853,8 +856,69 @@ const finestraOn230=()=>!(typeof window!=='undefined'&&window.__CPM_NO_FIN230);
 const _modali256={n:0,ascolta:new Set()};
 const modaleAperto256=()=>_modali256.n>0&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST256);
 const _avvisaModali256=()=>{_modali256.ascolta.forEach(f=>{try{f(_modali256.n);}catch(_e){}});};
-function ModalPannello({children,title,footer,onClose,dismissable=true,width=440,style={},cpm}){
+/* [giro 2940 · PO-3167] LA TESTA DELLE FINESTRE NEL FILO: la fascia del club coi riflettori, l'occhiello in oro, il titolo grande, il volto o il
+   disegno a destra. Le finestre scritte prima avevano tutte la loro testa (emoji grande, occhiello maiuscolo, titolo al centro): `smonta2940` la
+   riconosce nei primi figli e la ridisegna qui, cosi' la forma e' una sola senza riscrivere cinquanta finestre. */
+const Dentro2940=React.createContext(false);
+const club2940=()=>({c:_TP235.c||"#8e1f33"});
+function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,id,piena=true,club,cpm}){
+  const v=vis||(ico&&ICO2797[ico]?<Ico2797 k={ico} d={34}/>:null);
+  return(<div data-cpm={cpm||"testa2940"} style={{position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:SP.md,minHeight:76,padding:"12px 14px 12px 16px",color:TINTE.testo,background:scena2797(club||club2940()),textAlign:"left",flexShrink:0,...(piena?{borderBottom:"1px solid "+TINTE.bordo}:{borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo})}}>
+    <span style={{flex:"1 1 0",minWidth:0,display:"block"}}>
+      {occhiello&&<span data-cpm="testa2940-occhiello" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TINTE.oro,lineHeight:1.3}}>{occhiello}</span>}
+      <span data-cpm="finestra-titolo" id={id} role="heading" aria-level={2} style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{titolo}</span>
+      {sotto&&<span data-cpm="testa2940-sotto" style={{display:"block",marginTop:2,fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,overflowWrap:"anywhere"}}>{sotto}</span>}
+    </span>
+    {v&&<span style={{flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{v}</span>}
+    {onClose&&<button type="button" onClick={onClose} aria-label="Chiudi" className="cpm-press cpm-focus" style={{flexShrink:0,minWidth:44,minHeight:44,padding:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,lineHeight:1,cursor:"pointer"}}>×</button>}
+  </div>);}
+const _soloTesto2940=x=>{const k=_figli2940(x);return k.length>0&&k.every(c=>typeof c==="string"||typeof c==="number")?k.join(""):null;};
+const _figli2940=x=>{const o=[];React.Children.toArray(x).forEach(c=>{if(React.isValidElement(c)&&c.type===React.Fragment)o.push(..._figli2940(c.props.children));else if(React.isValidElement(c)&&c.type===Emo2940)o.push(c.props.t);else o.push(c);});return o;};
+const _segno2940=t=>{EMO2798.lastIndex=0;return EMO2798.test(t)&&t.replace(EMO2798,"").trim()==="";};
+/* un'emoji in testa a una scritta: la scritta pulita e il suo disegno (se c'e') */
+function pulisci2940(t){const x=String(t),m=x.match(_EMOF2797),e=m?m[0].replace(/[\uFE0F\s]/g,""):"";return{t:m&&x.length>m[0].length?x.slice(m[0].length):x,ico:SEGNI2798[e]||_ALTRI2940[e]||null};}
+const _ALTRI2940={"📞":"agente","🌙":"dashboard","🔔":"dashboard","📰":"post","📱":"post","🎩":"agente","🛡":"club","✋":"chiuso","⛔":"chiuso","🏥":"staff","🩺":"staff","👕":"spogliatoio","💡":"fulmine","🌟":"fulmine","⚡":"fulmine","🎤":"microfono","🎙":"microfono","📸":"foto","🧑‍💼":"agente","💶":"affari","💼":"affari","✈":"offerte","🎂":"calendario","🗓":"calendario","📅":"calendario","❤":"mano","🧠":"attributi","💪":"attributi","👔":"agente","🏅":"coppe","📝":"contratto","✍":"contratto","🗣":"voci","🔥":"fulmine","⭐":"fulmine","🏳":"nazionale","🔄":"offerte","🚪":"cessione","👨‍⚕":"staff","⏭":"calendario","👑":"coppe","🎖":"coppe","👟":"marcatori","📉":"investi","🌱":"attributi","🩹":"infortunio","🏛":"club","📩":"offerte","📨":"offerte","✉":"offerte","🎉":"coppe","🎬":"foto","🚀":"fulmine","💎":"fulmine","💥":"tiro","🌀":"finta","🔁":"triangolo","🔀":"triangolo","🌧":"pioggia","☔":"pioggia","⛈":"pioggia","🌦":"pioggia","☁":"nuvola","⛅":"nuvola","🌥":"nuvola","🌫":"nuvola","❄":"neve","🌨":"neve","🚑":"infortunio","🥶":"neve","🧱":"club","🏃":"fulmine","🏋":"attributi","📊":"investi","💸":"affari","📢":"immagine","📡":"cerca","🔭":"cerca","🔎":"cerca","🗞":"post","🧤":"mano","🎪":"club","📍":"piano","🎱":"europa","🔊":"immagine","🔇":"silenzio","🗑":"cessione","💾":"contratto","⚙":"opzioni","📘":"guida","ℹ":"guida","👤":"profilo","🧑":"profilo","⚔":"piano","📐":"piano","🚩":"nazionale","🏁":"nazionale","🔗":"offerte","🧊":"silenzio","🥅":"marcatori","🦶":"marcatori","🪑":"rosa","🚌":"auto","🏴":"nazionale","🎁":"offerte","🛒":"compra","🔑":"chiuso","🧣":"curva","👏":"mano","🙌":"mano","🤜":"mano","🤫":"silenzio","☀":"sole","🏕":"mare","👶":"mano","👨‍👩‍👧":"mano","👨":"profilo","🔮":"cerca","🎵":"microfono","📚":"storia","📖":"storia","🗺":"nazionale","🌐":"nazionale","🔐":"chiuso","📤":"offerte","📥":"offerte","🆚":"piano","✊":"mano","👊":"mano","💔":"mano","💙":"mano","💛":"mano","💚":"mano","💜":"mano","💖":"mano","🖤":"mano","🫂":"mano","🙏":"mano","👍":"mano","👎":"mano","👋":"mano","💍":"mano","👨‍👦":"mano","👨‍👩‍👦":"mano","🧒":"mano","👦":"mano","🌹":"mano","🥀":"mano","🌷":"mano","🕊":"mano","💌":"mano","🫡":"mano","🖐":"mano","🙋":"mano","😄":"sorriso","😊":"sorriso","😌":"sorriso","🥹":"sorriso","😍":"sorriso","🙂":"sorriso","😎":"sorriso","😂":"sorriso","😏":"sorriso","🤩":"sorriso","🥳":"sorriso","😉":"sorriso","🤗":"sorriso","🙃":"sorriso","😅":"sorriso","😤":"broncio","😡":"broncio","😱":"broncio","😔":"broncio","😬":"broncio","😐":"broncio","😶":"broncio","😨":"broncio","😰":"broncio","😠":"broncio","😩":"broncio","🤬":"broncio","😑":"broncio","😓":"broncio","😖":"broncio","🤔":"broncio","😟":"broncio","😞":"broncio","😕":"broncio","😮":"broncio","😳":"broncio","😲":"broncio","😪":"broncio","🤷":"broncio","🤦":"broncio","💢":"broncio","😮‍💨":"broncio","😴":"broncio","💨":"vento","🌬":"vento","🌪":"vento","✨":"fulmine","💫":"fulmine","🦁":"fulmine","🎆":"fulmine","🚶":"fulmine","🏹":"fulmine","🔋":"fulmine","💣":"fulmine","🌋":"fulmine","🐺":"fulmine","💯":"fulmine","🦵":"marcatori","🎯":"marcatori","🛑":"club","🏢":"club","🏗":"club","🏦":"club","🧯":"club","🤼":"tutti","👯":"tutti","🤸":"finta","🧘":"silenzio","⚖":"piano","🧭":"piano","📌":"piano","📏":"piano","🎮":"partite","🕹":"partite","🎧":"microfono","🎺":"microfono","🎶":"microfono","📻":"microfono","☕":"tavola","🍕":"tavola","🥗":"tavola","🍽":"tavola","🥂":"tavola","🥤":"tavola","🥐":"tavola","🍿":"tavola","🍻":"tavola","🥦":"tavola","🍖":"tavola","🍳":"tavola","🍲":"tavola","🍷":"tavola","🎽":"spogliatoio","🧦":"spogliatoio","🧢":"spogliatoio","🖼":"arte","🎭":"arte","🎲":"arte","🖌":"arte","🧵":"arte","🪄":"arte","🎊":"coppe","🔝":"coppe","🔱":"coppe","🧳":"offerte","📦":"offerte","🎟":"offerte","👁":"cerca","👀":"cerca","🙈":"cerca","🕵":"cerca","🔬":"cerca","👓":"cerca","🌊":"mare","🏝":"mare","🌴":"mare","🏔":"neve","⛰":"neve","⛄":"neve","🛠":"opzioni","🔩":"opzioni","🔧":"opzioni","🧰":"opzioni","📺":"foto","📽":"foto","🎥":"foto","🎞":"foto","📹":"foto","📷":"foto","📄":"contratto","🧾":"contratto","📓":"contratto","📁":"contratto","📒":"contratto","🗳":"contratto","🖊":"contratto","🚨":"chiuso","🚫":"chiuso","🚧":"chiuso","🤕":"infortunio","🤒":"infortunio","💊":"infortunio","🩻":"infortunio","🌡":"infortunio","🥵":"infortunio","🧑‍⚕":"infortunio","🧑‍🏫":"agente","🧍":"profilo","🤖":"profilo","🤳":"profilo","🎒":"accademia","🕰":"dashboard","🕐":"dashboard","📲":"post","📵":"post","💭":"post","📮":"post","💦":"pioggia","💧":"pioggia","🚿":"pioggia","🌩":"pioggia","🌅":"sole","🌄":"sole","🌆":"sole","🌈":"sole","🏷":"compra","🛍":"compra"};
+const _volto2940=c=>{if(!React.isValidElement(c))return false;if([Figurina,NpcFaceCoach,TeamBadge].includes(c.type))return true;const k=c.type==="div"||c.type==="span"?_figli2940(c.props.children):[];return k.length===1&&_volto2940(k[0]);};
+/* la riga «volto o stemma + nome + ruolo» che molte finestre hanno in cima */
+function _riga2940(c){if(!React.isValidElement(c)||c.type!=="div"||((c.props.style||{}).display!=="flex"))return null;const k=_figli2940(c.props.children);if(k.length!==2||!React.isValidElement(k[1])||k[1].type!=="div")return null;
+  const v=_volto2940(k[0])?k[0]:null,e=!v&&React.isValidElement(k[0])?_soloTesto2940(k[0].props.children):null;if(!v&&!(e&&_segno2940(e)))return null;
+  const D=_figli2940(k[1].props.children),t=_leggi2940(D);return t&&t.n===D.length?{...t,vis:v,ico:v?null:pulisci2940(e+" x").ico}:null;}
+function _leggi2940(L){/* L = figli in fila: segno, occhiello, titolo, righe sotto. Torna la testa e quanti figli ha usato */
+  const r={sotto:[]};let n=0;for(const c of L){if(!React.isValidElement(c)){if(typeof c==="string"&&!c.trim()){n++;continue;}break;}
+    const st=(c.props&&c.props.style)||{},t=(c.type==="div"||c.type==="span"||c.type==="b"||c.type==="h2")?_soloTesto2940(c.props.children):null;
+    if(t==null){if(r.titolo||r.vis||c.type===Btn||c.type==="button")break;if(_volto2940(c)){r.vis=c;n++;continue;}
+      const g=_riga2940(c);if(g){n++;return{...g,occhiello:r.occhiello||g.occhiello,salta:r.salta,n};}
+      if(r.occhiello&&!r.salta){r.salta=c;n++;continue;}break;}
+    if(_segno2940(t)){if(r.titolo)break;r.ico=pulisci2940(t+" x").ico||r.ico;n++;continue;}
+    const forte=+st.fontWeight>=700,su=st.textTransform==="uppercase";
+    if(su&&!r.titolo){if(r.occhiello)break;r.occhiello=t;n++;continue;}
+    if(forte&&!r.titolo){const q=pulisci2940(t);r.titolo=q.t;r.ico=r.ico||q.ico;n++;continue;}
+    if(!r.titolo||r.sotto.length>=2||t.length>90||st.background||st.border)break;r.sotto.push(t);n++;}
+  return r.titolo?{...r,n}:null;}
+function smonta2940(children,liv=0){const L=_figli2940(children);if(!L.length)return null;if(React.isValidElement(L[0])&&L[0].type==="style"){const g=smonta2940(L.slice(1),liv);return g&&{testa:g.testa,corpo:[L[0],...g.corpo]};}const a=L[0];if(!React.isValidElement(a))return null;
+  if(a.type==="div"){const K=_figli2940(a.props.children),t=_leggi2940(K);
+    if(t&&(t.n===K.length||((a.props.style||{}).textAlign==="center"&&K.length-t.n<=3))){const resto=K.slice(t.n);return{testa:t,corpo:[...(t.salta?[t.salta]:[]),...(resto.length?[React.cloneElement(a,{key:"r2940"},...resto)]:[]),...L.slice(1)]};}
+    if(L.length===1&&liv<3&&_soloTesto2940(a.props.children)==null){const g=smonta2940(a.props.children,liv+1);if(g)return{testa:g.testa,corpo:[React.cloneElement(a,{key:"g2940"},...g.corpo)]};}}
+  const t=_leggi2940(L);return t?{testa:t,corpo:[...(t.salta?[t.salta]:[]),...L.slice(t.n)]}:null;}
+/* finestra col suo titolo e, nel corpo, chi ti parla: il titolo diventa l'occhiello, la persona sale nella testa */
+function persona2940(children,liv=0){const L=_figli2940(children),g=L.length?_riga2940(L[0]):null;if(g)return{testa:g,corpo:L.slice(1)};
+  if(L.length===1&&liv<2&&React.isValidElement(L[0])&&L[0].type==="div"){const q=persona2940(L[0].props.children,liv+1);if(q)return{testa:q.testa,corpo:[React.cloneElement(L[0],{key:"p2940"},...q.corpo)]};}return null;}
+function Pannello2940({children,testa:_te,title,footer,onClose,dismissable,width,style,cpm,foglia}){
+  const rif=useRef(null),idT=React.useMemo(()=>"fin2940-"+Math.random().toString(36).slice(2,8),[]);
+  let testa=null,corpo=children;if(_te)testa={sotto:[],..._te};
+  else if(title!=null){const q=typeof title==="string"?pulisci2940(title):{t:title};testa={titolo:q.t,ico:q.ico,sotto:[]};let g=null;try{g=typeof q.t==="string"&&persona2940(children);}catch(_e){}if(g){testa={...g.testa,occhiello:q.t};corpo=g.corpo;}}
+  else{let g=null;try{g=smonta2940(children);}catch(_e){}if(g){testa=g.testa;corpo=g.corpo;}}
+  const chiudi=dismissable&&onClose?onClose:null;
+  React.useLayoutEffect(()=>{spoglia2797(rif.current,null,_EMOF2797);});
+  const{border:_b,borderRadius:_r,background:_g,boxShadow:_o,...st}=style||{};
+  return(<div ref={rif} data-cpm={cpm} data-pan2940="1" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" {...(testa?{"aria-labelledby":idT}:{"aria-label":"Finestra"})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...st,...(foglia||{})}}>
+    {testa&&<Testa2940 cpm="finestra-testa" id={idT} occhiello={testa.occhiello} titolo={testa.titolo} sotto={testa.sotto.join(" · ")} vis={testa.vis} ico={testa.ico} club={testa.club} onClose={chiudi}/>}
+    <Dentro2940.Provider value={true}><div data-cpm="finestra-corpo" style={{padding:`${SP.lg}px ${SP.lg}px`,position:"relative"}}>{!testa&&chiudi&&<button type="button" onClick={chiudi} aria-label="Chiudi" className="cpm-press cpm-focus" style={{float:"right",minWidth:44,minHeight:44,padding:0,background:"transparent",border:0,color:TINTE.sec,fontSize:FS.title,lineHeight:1,cursor:"pointer"}}>×</button>}{corpo}</div></Dentro2940.Provider>
+    {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.lg}px`,borderTop:"1px solid "+TINTE.bordo,display:"flex",gap:SP.sm,justifyContent:"flex-end",position:"sticky",bottom:0,zIndex:2,background:TINTE.sup,borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}}>{footer}</div>}
+  </div>);}
+function ModalPannello({children,testa,title,footer,onClose,dismissable=true,width=440,style={},cpm}){
   useEffect(()=>{_modali256.n++;_avvisaModali256();return()=>{_modali256.n=Math.max(0,_modali256.n-1);_avvisaModali256();};},[]);
+  if(_filo2940())return <Pannello2940 {...{testa,title,footer,onClose,dismissable,width,style,cpm}}>{children}</Pannello2940>;
   const g=_g234(),idT=React.useMemo(()=>"fin234-"+Math.random().toString(36).slice(2,8),[]);/* [giro 234 PO-459 · G195-06] ogni finestra del kit e' un dialog modale col suo titolo come nome (prima: 0 segnali di finestra aperta). Solo attributi. Rosso __CPM_NO_G234 */
   return(<div data-cpm={cpm} onClick={e=>e.stopPropagation()} {...(g?{role:"dialog","aria-modal":"true",...(title!=null?{"aria-labelledby":idT}:{"aria-label":"Finestra"})}:{})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...style}}>
       {title!=null&&<div data-cpm="finestra-testa" style={{padding:`${SP.lg}px ${SP.xl}px`,borderBottom:`1px solid ${TH.divider}`,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -871,6 +935,9 @@ function ModalPannello({children,title,footer,onClose,dismissable=true,width=440
    volto o l'icona (44), a destra occhiello maiuscolo piccolo, titolo, riga di dettaglio colorata. Rosso __CPM_NO_G1266 (in chi la usa). */
 const _g1266=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1266);
 function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
+  const _in=React.useContext(Dentro2940);
+  if(_filo2940()){const q=typeof titolo==="string"?pulisci2940(titolo):{t:titolo},e=typeof vis==="string"?pulisci2940(vis+" x").ico:null;
+    return <div data-cpm="testa1266" style={_in?{margin:`-${SP.lg}px -${SP.lg}px 0`}:undefined}><Testa2940 piena={_in} occhiello={occhiello} titolo={q.t} sotto={sotto} id={id} vis={typeof vis==="string"?null:vis} ico={typeof vis==="string"?(e||"fulmine"):null}/></div>;}
   return(<div data-cpm="testa1266" style={{display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}>
     <div data-cpm="testa1266-vis" style={{width:44,height:44,flexShrink:0,borderRadius:RAD.md,overflow:"hidden",background:TH.surface2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.title}}>{vis}</div>
     <div style={{minWidth:0,flex:"1 1 0",display:"flex",flexDirection:"column",gap:2}}>
@@ -881,10 +948,10 @@ function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
   </div>);
 }
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
-function Modal({open=true,onClose,children,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false}){
+function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false}){
   if(!open)return null;
   return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+(foglio&&_g114()?" cpm-foglio114":"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg}}>
-    <ModalPannello title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello>
+    <ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello>
   </div>);
 }
 /* [7.999.162 PO-230, foto PO sulla 7.999.160: «La tua storia» in finestra mostrava il titolo con la freccia della fisarmonica e poi
@@ -933,6 +1000,8 @@ function AnteprimaSezione({icona,titolo,sotto,voci=[],nota}){
 /* BottomSheet — foglio mobile (scrim + pannello dal basso). */
 function BottomSheet({open=true,onClose,children,title,style={}}){
   if(!open)return null;
+  if(_filo2940())return(<div onClick={onClose} className="cpm-fade cpm-velo150 cpm-foglio114" style={{position:"fixed",inset:0,background:TINTE.bg,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+    <Pannello2940 title={title} onClose={onClose} dismissable={true} width={640} style={{maxHeight:"88vh",...style}}>{children}</Pannello2940></div>);
   return(<div onClick={onClose} className="cpm-fade" style={{position:"fixed",inset:0,background:TH.scrim,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
     <div onClick={e=>e.stopPropagation()} style={{background:TH.surface3,borderRadius:`${RAD.xl}px ${RAD.xl}px 0 0`,boxShadow:TH.el3,width:"100%",maxWidth:640,maxHeight:"88vh",overflow:"auto",animation:`cpmSheetUp ${MO.slow}ms ${MO.easeOut} both`,...style}}>
       <div style={{display:"flex",justifyContent:"center",padding:"8px 0 2px"}}><div style={{width:36,height:4,borderRadius:RAD.pill,background:TH.divider}}/></div>
