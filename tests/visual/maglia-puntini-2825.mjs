@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+/* [giro 2825 · PO-3052 «migliora tutti i dettagli 3D»] GUARDIANO: NIENTE PUNTINI DELLA MAGLIA SU COLLETTO, POLSINI E BRACCIA.
+   Autografi e infermeria veri (corpi accesi), 8 istanti per scena. Ogni istante si ridisegna a tinte piatte (maglia, calzoncini, pelle; il rovescio piu' scuro) con la
+   profondita' vera dei materiali, senza sfumatura dei bordi. PUNTINI = pixel di gruppetti (al massimo 14 pixel) di rovescio circondati dalla maglia o di maglia circondati da pelle e resto.
+   BUCHI = gruppetti di pelle circondati dalla maglia: togliendo troppo scarto il corpo buca la stoffa.
+   Verde: puntini per istante <= PV e buchi <= BV in tutte e due le scene. Rosso (__CPM_NO_G2825): puntini >= PR. Meno di 6 istanti o errori di pagina = non giudicato = rosso.
+   Soglie dopo tre misure: autografi verde 2-3, rosso 38; infermeria verde 22-23, rosso 99-100. Chi porta la manica lunga non si conta: ha gia' il solo scarto fisso (giro 2666). */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
+const N = 8, PV = { autografi: 10, infermeria: 40 }, PR = { autografi: 25, infermeria: 75 }, BV = 12;
+const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
+const SCENE = { autografi: ['AutografiStage883', { club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1, gradino: 2 }], infermeria: ['InfermeriaStage1018', { tipo: 'visita', club: CLUB, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9 }] };
+const srv = await startServer(), b = await launchBrowser();
+function conta() { const { re, s, c } = window.__S2825, T = THREE, D = [], TINTA = [[1, 0, 0], [1, 1, 1], [0, 1, 0]];
+  s.traverse(x => { if (!x.isMesh) return; if (!x.isSkinnedMesh || Array.isArray(x.material)) { D.push([x, x.material, null]); return; } const m = x.material, k = /^HyperShirt/.test(m.name) && !x.geometry.userData.maniche2014/* le maniche lunghe hanno gia' il solo scarto fisso (giro 2666) */ ? 0 : /^HyperShirt/.test(m.name) ? 1 : /^Hyper/.test(m.name) ? 1 : 2, cc = 'vec3(' + TINTA[k].map(v => v.toFixed(1)).join() + ')', d = new T.MeshBasicMaterial({ skinning: true, side: m.side });
+    d.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace(/}\s*$/, 'gl_FragColor=vec4(' + cc + '*(gl_FrontFacing?1.:.4),1.);}'); }; d.customProgramCacheKey = () => 'p2825' + k; d.polygonOffset = m.polygonOffset; d.polygonOffsetFactor = m.polygonOffsetFactor; d.polygonOffsetUnits = m.polygonOffsetUnits; D.push([x, m, d]); });
+  const vis = D.map(a => a[0].visible), bg = s.background, W = 768, H = 1516, rt = new T.WebGLRenderTarget(W, H), B = new Uint8Array(W * H * 4), v0 = re.getRenderTarget(); s.background = new T.Color(0, 0, 1); D.forEach(a => { if (a[2]) a[0].material = a[2]; else a[0].visible = false; });
+  re.setRenderTarget(rt); re.clear(); re.render(s, c); re.readRenderTargetPixels(rt, 0, 0, W, H, B); re.setRenderTarget(v0); rt.dispose(); D.forEach((a, i) => { a[0].material = a[1]; a[0].visible = vis[i]; if (a[2]) a[2].dispose(); }); s.background = bg;
+  /* 0 sfondo · 1 maglia · 2 rovescio della maglia · 3 pelle · 4 calzoncini e calze */
+  const K = new Uint8Array(W * H), S = new Uint8Array(W * H); let maglia = 0; for (let i = 0; i < W * H; i++) { const r = B[4 * i], g = B[4 * i + 1], l = B[4 * i + 2]; K[i] = r > 50 && l > 50 ? 4 : r > 50 ? (r > 200 ? 1 : 2) : g > 50 ? 3 : 0; if (K[i] === 1) maglia++; }
+  let puntini = 0, buchi = 0; for (let q = 0; q < W * H; q++) { if (!K[q] || S[q]) continue; const k = K[q], st = [q], viz = [0, 0, 0, 0, 0]; let n = 0; S[q] = 1; while (st.length) { const j = st.pop(), x = j % W, y = j / W | 0; n++; for (let u = -1; u < 2; u++) for (let w = -1; w < 2; w++) { const X = x + u, Y = y + w; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const e = Y * W + X; if (K[e] !== k) viz[K[e]]++; else if (!S[e]) { S[e] = 1; st.push(e); } } }
+    if (n > 14) continue; const tot = viz.reduce((a, v) => a + v, 0) || 1; if (k === 2 && viz[1] / tot > .7) puntini += n; else if (k < 3 && (viz[3] + viz[4]) / tot > .7) puntini += n; else if (k === 3 && (viz[1] + viz[2]) / tot > .7) buchi += n; }
+  return { puntini, buchi, maglia }; }
+async function giro(nome, rosso) { const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, serviceWorkers: 'block' }), p = await ctx.newPage(), err = []; try { await installCdnRoutes(p); p.on('pageerror', e => err.push(e.message));
+  await p.addInitScript(r => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G2825 = 1; }, rosso); await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
+  await p.waitForFunction(() => { try { return _caricaVolti23(), !!window.__CPM_FIG240('Kone', 'mister'); } catch (e) { return false; } }, null, { timeout: 90000 });
+  await p.evaluate(([comp, props]) => { document.getElementById('root').style.display = 'none'; window.__CPM_G240W = { chiedi: false, scena: 'x', esiti: [], foto: [], fotoMax: 0 }; const M = window.misuraPelle240; window.misuraPelle240 = function (sc, re, s, c) { window.__S2825 = { re, s, c }; return M.apply(this, arguments); };
+    const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement((0, eval)(comp), props)); }, SCENE[nome]);
+  await p.waitForFunction(() => window.__S2825 && window.__CPM_VELO1029 && __CPM_VELO1029.rivelate > 0, null, { timeout: 90000 }); await sleep(9000); const R = []; for (let k = 0; k < N; k++) { const r = await p.evaluate(conta); if (r.maglia > 3000) R.push(r); await sleep(600); }
+  const m = k => R.reduce((a, r) => a + r[k], 0) / (R.length || 1); return { n: R.length, puntini: m('puntini'), buchi: m('buchi'), err }; } catch (e) { return { n: 0, puntini: 0, buchi: 0, err: [String(e.message).slice(0, 200)] }; } finally { await ctx.close(); } }
+let ok = true, cieco = ''; for (const nome of Object.keys(SCENE)) { const [v, r] = await Promise.all([giro(nome, false), giro(nome, true)]); if (v.n < 6 || r.n < 6 || v.err.length || r.err.length) cieco = `${nome} ${v.n}/${r.n} istanti ${v.err[0] || r.err[0] || ''}`; const q = v.puntini <= PV[nome] && v.buchi <= BV && r.puntini >= PR[nome]; ok = ok && q;
+  console.log(`${nome}: puntini per istante verde ${v.puntini.toFixed(0)} (<= ${PV[nome]}) · rosso ${r.puntini.toFixed(0)} (>= ${PR[nome]}) · pelle che buca la maglia ${v.buchi.toFixed(1)} (<= ${BV}) ${q ? 'ok' : 'NO'}`); }
+await b.close(); srv.close(); console.log(cieco ? 'NON GIUDICATO = rosso ' + cieco : ok ? 'VERDE maglia-puntini-2825 · rosso come atteso' : 'ROSSO maglia-puntini-2825'); process.exit(ok && !cieco ? 0 : 1);
