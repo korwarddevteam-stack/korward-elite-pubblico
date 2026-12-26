@@ -24491,6 +24491,16 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const eA=A.proc===hero,eB=B.proc===hero;const _pA=!_no2270()&&A._isGk&&!eB&&!B._isGk,_pB=!_no2270()&&B._isGk&&!eA&&!A._isGk;/* [giro 2270] un compagno che gli passava accanto lo spostava di 0,15 u e lo rimetteva a posto in un fotogramma: cede chi passa */const gA=(A._y96||_pA)&&!eB?1:0,gB=(B._y96||_pB)&&!eA?1:0;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:gA!==gB?gB:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:gA!==gB?gA:0.5));
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
           if(!mv)break;}
+        /* [giro 2848 PO-3075, rosso __CPM_NO_G2848, guardiano calcio-scoperto-2848] E NESSUNO GLI PASSA DAVANTI ALLA CAMERA. VISTO (seme 816 h1): il marcatore superato lo inseguiva
+           esattamente sulla linea fra la camera e l'eroe e ne copriva il corpo per tutta la rincorsa e il calcio. Fino al pallone partito un corpo senza gesto che sta fra
+           camera ed eroe (fino a 8 u da lui) corre ad almeno 1 u di lato da quella linea, dalla parte dove si trova gia'; il lato scelto non cambia fino a fine tiro. */
+        if(_sp2845&&hero&&camera&&(!(typeof window!=='undefined'&&window.__CPM_NO_G2848)||_CPM_TEST)){const e=_L96.find(a=>a.proc===hero),T=_sp2845,no=typeof window!=='undefined'&&window.__CPM_NO_G2848;
+          if(e){const vx=camera.position.x-e._sx96,vz=camera.position.z-e._sz96,L=Math.hypot(vx,vz);let lib=99;if(L>4){const ux=vx/L,uz=vz/L;
+            for(const a of _L96){if(a===e||a._isGk||a._gName)continue;const rx=a._sx96-e._sx96,rz=a._sz96-e._sz96,al=rx*ux+rz*uz;let la=-rx*uz+rz*ux;if(al<0.2||al>10||al>L-2)continue;
+              if(!T.s)T.s=new Map();let sg=T.s.get(a.proc);if(!sg){if(Math.abs(la)>1.6)continue;sg=la>=0?1:-1;T.s.set(a.proc,sg);}
+              const m=clamp((al-0.2)/1,0,1)*clamp((10-al)/2,0,1)*T.w,v=la*sg;if(!no&&v<m){const g=(m-v)*T.w;a._sx96+=-uz*sg*g;a._sz96+=ux*sg*g;la+=sg*g;}
+              if(al>=1.2&&al<=8)lib=Math.min(lib,Math.abs(la));}}
+            if(_CPM_TEST&&P.matchPhase==='hl_result'){const W=window.__CPM_G2848=window.__CPM_G2848||[];if(W.length<4000)W.push([P.hlSitKey,actType||'',ballArcActive?+ballArcT.toFixed(2):null,+lib.toFixed(2),+T.w.toFixed(2)]);}}}
         /* [giro 2845, seconda parte] e non sta sul pallone: seme 833 h2, il marcatore a 0,3 u dal pallone, davanti ai piedi di chi calciava. Un avversario senza gesto resta ad
            almeno 1,1 u dalla linea fra l'eroe e il pallone (che gli sta ai piedi, entro 2 u) */
         if(_sp2845&&ball&&hero){const e=_L96.find(a=>a.proc===hero);if(e){const bx2=ball.position.x-e._sx96,bz2=ball.position.z-e._sz96,l2=bx2*bx2+bz2*bz2;if(l2>0.01&&l2<4)for(const a of _L96){if(!_sp2845.v.has(a.proc)||a._gName)continue;
