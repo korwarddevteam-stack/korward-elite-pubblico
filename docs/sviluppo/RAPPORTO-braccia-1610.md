@@ -870,3 +870,9 @@ La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 c
 - Correzione (src/16, `_piediGiu2877`): il bacino resta sul materasso, si gira la coscia attorno all'anca di quanto manca alla suola; le mani tornano ad appoggiarsi. `_ombrePiedi2877`: ombra di contatto sotto ogni scarpa. Rosso `__CPM_NO_G2877`.
 - Misura: suole a 0,3-0,4 cm dal pavimento e a 0-0,1 cm dal tappeto; rosso fino a 5,1 cm. `npm run piedi-notte-2877`; notte-2804 e mercato-2805 verdi.
 - Foto: docs/sviluppo/piedi-notte-2877-prima-dopo.jpg
+
+## Giro 2900 / PO-3127: l'ombra di ogni scarpa, in tutte le scene fuori partita
+- Censimento delle suole in 22 scene: scarti di 0-3 cm, ma chi e' seduto o a gambe larghe non aveva ombra sotto le scarpe (la macchia sta sotto il bacino) e sembrava sospeso.
+- Correzione (src/16, `_orme2900`, chiamata da `_antiZ1241`, il punto che precede ogni disegno): due macchie strette per persona seguono caviglia e punta e spariscono quando il piede si alza. Una InstancedMesh per scena. Le ombre fisse del giro 2877 sono sostituite da queste. Rosso `__CPM_NO_G2900`. Escluso il filmato d'avvio.
+- Misura: 18 scene con piedi a terra nel quadro, nessuna scarpa senza ombra e nessuna ombra coperta dal pavimento; rosso 20 su 20 senza. Costo 0,04-0,12 ms per fotogramma sul banco (solo processore), una chiamata di disegno in piu'.
+- `npm run orme-2900` (`--censimento` per tutte). Foto: docs/sviluppo/orme-2900-prima-dopo.jpg
