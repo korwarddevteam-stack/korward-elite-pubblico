@@ -432,6 +432,8 @@
     "trame-1338": "node trame-1338.mjs && ! CPM_ROSSO1338=1 node trame-1338.mjs",
     "qualita-1632": "node qualita-1632.mjs",
     "qualita-1955": "node qualita-1955.mjs",
+    "qualita-3043": "node qualita-3043.mjs",
+    "ossa-3044": "node ossa-3044.mjs && CPM_ROSSO3044=1 node ossa-3044.mjs",
     "disegno-1957": "node disegno-1957.mjs && CPM_ROSSO1957=1 node disegno-1957.mjs",
     "gelo-1958": "node gelo-1958.mjs && CPM_ROSSO1958=1 node gelo-1958.mjs",
     "texture-2193": "node texture-2193.mjs && CPM_ROSSO2193=1 node texture-2193.mjs",
