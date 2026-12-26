@@ -2621,7 +2621,7 @@ function _contesto3033(attr){const cv=document.createElementNS('http://www.w3.or
   const P=Object.getPrototypeOf(gl),C={cv,gl,fermo:false,morto:false,prog:new Map(),n:0,ora:0,vivi:{},asc:[]};
   for(const k of ['Texture','Buffer','Framebuffer','Renderbuffer','VertexArray','Sampler','Query']){const S=C.vivi[k]=new Set();gl['create'+k]=function(){const o=P['create'+k].call(gl);if(o)S.add(o);return o;};gl['delete'+k]=function(o){if(o)S.delete(o);return P['delete'+k].call(gl,o);};}
   const via=e=>{try{P.deleteProgram.call(gl,e.p);}catch(_e){}const L=C.prog.get(e.k),i=L?L.indexOf(e):-1;if(i>=0){L.splice(i,1);C.n--;if(!L.length)C.prog.delete(e.k);}};
-  C.sfoltisci=()=>{if(C.n<=TETTO3033)return;const F=[];C.prog.forEach(L=>L.forEach(e=>{if(!e.preso)F.push(e);}));F.sort((a,b)=>a.uso-b.uso);while(C.n>TETTO3033&&F.length)via(F.shift());};
+  C.sfoltisci=(T=TETTO3033)=>{if(C.n<=T)return;const F=[];C.prog.forEach(L=>L.forEach(e=>{if(!e.preso)F.push(e);}));F.sort((a,b)=>a.uso-b.uso);while(C.n>T&&F.length)via(F.shift());};
   gl.createShader=t=>({t,s:''});gl.shaderSource=(h,s)=>{h.s=s;};gl.compileShader=()=>{};gl.deleteShader=()=>{};gl.getShaderInfoLog=()=>'';gl.getShaderParameter=()=>true;
   gl.createProgram=()=>({sh:[],a0:[],e:null});gl.attachShader=(p,h)=>{p.sh.push(h);};gl.bindAttribLocation=(p,i,n)=>{p.a0.push(i+n);p.b=p.b||[];p.b.push([i,n]);};
   gl.linkProgram=p=>{let h=7;const k=p.sh.map(x=>x.t+_impronta3033(x.s,h++)).join('|')+'|'+p.a0.join();let L=C.prog.get(k);if(!L)C.prog.set(k,L=[]);let e=L.find(x=>!x.preso);
@@ -2669,17 +2669,27 @@ function _lancia3037(r,s,c){const C=r.__c3037;if(!C||C.morto||C.fermo||!_g3037()
   for(const m of M){const q=r.properties.get(m);if(q.currentProgram&&q.currentProgram.program.nuovo){q.currentProgram=undefined;q.__version=-1;}}
   for(const p of r.info.programs)if(p.program&&p.program.nuovo)p.program.nuovo=false;
   const n=R3033.link-n0;C.gl.flush();_W3037.lanci++;_W3037.chiesti+=n;_W3037.ms+=performance.now()-t0;return n;}
+/* [giro 3076 · PO-3303, Antonio 26/12 «occhio ai tempi di caricamento delle scene 3D, a volte ci mettono davvero tanto»] «A VOLTE» = SUBITO DOPO UNA PARTITA. La partita
+   buttava il contesto parcheggiato e la prima scena dopo ripartiva da zero: firma e spogliatoio da circa 2 a 5-6 s (banco). Ripreparare i programmi a riposo nella Home
+   NON serve: provato, 30 su 30 ritrovati e stesso tempo; il costo e' il lavoro della scheda grafica al primo disegno vero, legato allo stato di quel disegno. Ora la
+   partita ne tiene uno solo, il piu' usato di recente, coi PIENI3076 programmi piu' recenti: niente trame, geometrie o tele, 14-24 MB misurati (la parata intera, 59
+   programmi, ne terrebbe 40-60). Solo dove il telefono dichiara almeno 6 GB; gli altri, e chi non lo dichiara, lo buttano come prima. Se la partita perde il suo contesto
+   si butta subito. Sfondo: come prima, si butta. Rosso __CPM_NO_G3076. Testimone R3033.tenuti. */
+const PIENI3076=36;
+function _g3076(){try{return !window.__CPM_NO_G3076&&(+window.__CPM_RAM3076||navigator.deviceMemory||0)>=6;}catch(_e){return false;}}
+function _partita3076(){try{const L=Object.values(R3033.posti);if(!L.length)return;if(!_g3076()||!_g3033()){butta3033();return;}
+  L.sort((a,b)=>(b.quando||0)-(a.quando||0));for(const C of L.slice(1))C.butta();L[0].sfoltisci(PIENI3076);R3033.tenuti=(R3033.tenuti|0)+1;}catch(_e){butta3033();}}
 function butta3033(){try{for(const k of Object.keys(R3033.posti))R3033.posti[k].butta();}catch(_e){}}
-try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)butta3033();});}catch(_e){}
+try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)butta3033();});if(typeof document!=='undefined')document.addEventListener('webglcontextlost',e=>{/* [giro 3076] memoria agli sgoccioli: non arriva dai parcheggiati, che non stanno nella pagina */if(e.target&&e.target.isConnected&&!document.querySelector('[data-cpm-scena] canvas'))butta3033();},true);}catch(_e){}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__r3033)return;const O=THREE.WebGLRenderer;
   const N=function(o){const q=o||{},extra=Object.keys(q).some(k=>k!=='antialias'&&k!=='alpha');
-    if(extra||!_g3033()||typeof WebGL2RenderingContext==='undefined'||typeof document==='undefined'){butta3033();return new O(o);}/* la partita (powerPreference) e chi porta la sua tela hanno il loro contesto */
+    if(extra||!_g3033()||typeof WebGL2RenderingContext==='undefined'||typeof document==='undefined'){_partita3076();return new O(o);}/* la partita (powerPreference) e chi porta la sua tela hanno il loro contesto */
     const ch=(q.alpha?1:0)+'.'+(q.antialias?1:0);let C=R3033.posti[ch]||null;delete R3033.posti[ch];if(C&&(C.morto||C.cv.isConnected)){C.butta();C=null;}
     if(C){C.fermo=false;R3033.riusi++;C.cv.width=300;C.cv.height=150;C.gl.viewport(0,0,300,150);C.gl.scissor(0,0,300,150);}
     else{try{C=_contesto3033({alpha:!!q.alpha,depth:true,stencil:true,antialias:!!q.antialias,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'default',failIfMajorPerformanceCaveat:false});}catch(_e){C=null;}if(!C)return new O(o);C.ch=ch;R3033.nuovi++;}
     const r=new O({antialias:!!q.antialias,alpha:!!q.alpha,canvas:C.cv,context:C.gl});r.debug.checkShaderErrors=false;let mio=true;
     r.__c3037=C;r.__posa3033=()=>{if(!mio)return;mio=false;for(const k of ['render','compile','setRenderTarget','initTexture','clear','setSize','setPixelRatio','setViewport','setScissor','readRenderTargetPixels'])if(typeof r[k]==='function')r[k]=()=>{};
-      if(C.morto||!_g3033()||C.gl.isContextLost()){C.butta();return;}try{C.pulisci();C.fermo=true;const p=R3033.posti[C.ch];R3033.posti[C.ch]=C;if(p&&p!==C)p.butta();}catch(_e){C.butta();}};
+      if(C.morto||!_g3033()||C.gl.isContextLost()){C.butta();return;}try{C.pulisci();C.fermo=true;C.quando=performance.now();const p=R3033.posti[C.ch];R3033.posti[C.ch]=C;if(p&&p!==C)p.butta();}catch(_e){C.butta();}};
     r.forceContextLoss=()=>r.__posa3033();return r;};
   N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__r3033=true;THREE.WebGLRenderer=N;}catch(_e){}})();
 function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;if(r.__posa3033){r.__posa3033();return true;}/* [giro 3033] subito: la scena che si apre adesso lo trova gia' libero */setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}

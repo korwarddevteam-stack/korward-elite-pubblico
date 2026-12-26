@@ -17,7 +17,8 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const { launchBrowser, sleep } = await import('./lib/harness.mjs');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const KBS = +(process.env.CPM_KBS || 2000), LAT = 80, CPU = +(process.env.CPM_CPU || 2), PAR = +(process.env.CPM_PAR || 2), PROF = process.env.CPM_PROF === '1', TETTO = +(process.env.CPM_TETTO || 60);
-const FASI = (process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
+const DOPO = process.argv[2] === '--dopo';/* [giro 3076 · PO-3303] npm run dopo-partita-3076: la scena aperta subito dopo una partita, rosso CPM_ROSSO3076=1 */
+const FASI = (DOPO ? 'prima,seconda,dopo' : process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
 const DIR = path.resolve(ROOT, process.env.CPM_SITO_DIR || 'dist-web');
 if (!process.env.CPM_SITO_DIR) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });
 const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
@@ -44,8 +45,8 @@ const VITA = ['staff.prep1', 'staff.trainer2', 'staff.mental1', 'staff.piano-pal
    CPM_ROSSO3033=1 spegne le tre correzioni: la prova deve bocciare il tempo e i contatori. */
 const GUARDIA = process.argv[2] === '--guardia', TUTTE = process.argv[2] === '--tutte', ROSSO = process.env.CPM_ROSSO3033 === '1';
 const IND0 = 87;/* ms del conto fisso sul banco del 26/12 */ const LIM = { prima: 40, seconda: 8, riapre: 30 }, LIM_S = { parata: { prima: 55, seconda: 24, riapre: 50 }, ritiro: { seconda: 15 }, autografi: { seconda: 10 }, 'gente.murale': { seconda: 10 }, 'tensione.contesta': { seconda: 11 }, 'vita.matrimonio': { seconda: 14 }, aereo: { seconda: 6 }, sorteggio: { prima: 8, seconda: 3, riapre: 8 } };
-const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}) };
-const scelte = GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
+const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}), ...(process.env.CPM_ROSSO3076 === '1' ? { __CPM_NO_G3076: 1 } : {}) };
+const scelte = DOPO ? ['firma', 'spogliatoio'] : GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gz': 'application/gzip' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent((q.url || '/').split('?')[0]); if (p === '/') p = '/index.html'; const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { r.writeHead(403); return r.end(); } fs.readFile(fp, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' }); r.end(d); }); });
@@ -98,10 +99,25 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
     if (fase !== 'riapre') { const q0 = Date.now(); await page.evaluate(() => { window.__R3033.ferma = 1; });/* il disegno simulato lascia posto alla preparazione dei volti (un fotogramma su otto): sul banco una testa ci metteva 15-20 s, e la seconda apertura misurava la loro cottura invece del caricamento */ const manca = () => page.evaluate(() => { let n = 0; const s = window.__R3033.sc; if (s) s.traverse(x => { const U = x.userData && (x.userData.testa470 || x.userData.testa467); if (U && !U.pronta) n++; }); return n; }); while (Date.now() - q0 < 60000 && await manca()) await sleep(700); r.restano = await manca(); r.arrivo = Math.round((Date.now() - q0) / 1000); r.stato = await page.evaluate(() => JSON.stringify({ w: window.__CPM_T502, d: window.__CPM_DISCO502S, e: window.__CPM_ERR470, l: window.__CPM_G3015 }).slice(0, 700)); await sleep(3500); }
     await page.evaluate(() => window.__chiudi3033()); return r; };
   try { let [page, cdp] = await pagina(); if (FASI.includes('prima') || FASI.includes('seconda')) { out.prima = await misura(page, cdp, 'prima'); await sleep(2500); if (FASI.includes('seconda')) { out.seconda = await misura(page, cdp, 'seconda'); await sleep(2500); } }
+    if (DOPO) { const conta = () => page.evaluate(() => Object.values(window.__CPM_R3033.posti).map(c => c.n));
+      /* la partita: un disegnatore con le sue richieste (powerPreference), come quello di ThreeMatchView */
+      const partita = () => page.evaluate(() => { const g = new THREE.WebGLRenderer({ powerPreference: 'high-performance' }); g.forceContextLoss(); g.dispose(); });
+      await partita(); out.tenuti = await conta(); out.dopo = await misura(page, cdp, 'dopo'); await sleep(2500);
+      await page.evaluate(() => { const C = Object.values(window.__CPM_R3033.posti)[0]; if (!C) return; const g = C.gl; for (let i = 0; i < 50; i++) { const p = g.createProgram(); for (const [t, x] of [[g.VERTEX_SHADER, `void main(){gl_Position=vec4(${i}.);}`], [g.FRAGMENT_SHADER, 'void main(){}']]) { const h = g.createShader(t); g.shaderSource(h, x); g.compileShader(h); g.attachShader(p, h); } g.linkProgram(p); g.deleteProgram(p); } });
+      const pieno = await conta(); await partita(); out.tetto = [pieno[0] | 0, (await conta())[0] | 0];
+      await page.evaluate(() => { window.__CPM_RAM3076 = 4; }); await partita(); out.piccolo = await conta(); }
     if (FASI.includes('riapre')) { await page.close(); rete = false; [page, cdp] = await pagina(); out.riapre = await misura(page, cdp, 'riapre'); } } catch (e) { out.errore = String(e.message).slice(0, 200); }
   await ctx.close(); return out; }
 const R = [], coda = [...scelte]; const riga = r => r ? `${String(r.vis).padStart(5)} s (corpi ${r.corpi} · fermo ${r.fermo}/${r.fermoMax} · rete ${r.rete} ${r.mb} MB · dopo ${r.buco} · programmi ${r.prog.join('/')} · abiti ${r.abiti.join('/')} · volti mancanti all'apertura ${r.manca})` : '-';
 await Promise.all(Array.from({ length: Math.min(PAR, coda.length) }, async () => { while (coda.length) { const r = await prova(coda.shift()); R.push(r); if (PROF) for (const f of FASI) if (r[f] && r[f].prof) console.log('   ' + r.scena + '/' + f + ' ' + r[f].prof.tot + ' ms: ' + r[f].prof.cat); if (process.env.CPM_VOLTI) for (const f of FASI) if (r[f]) console.log('   ' + r.scena + '/' + f + ' ' + r[f].volti + ' restano ' + r[f].restano + ' dopo ' + r[f].arrivo + ' s · ' + r[f].stato);console.log(`${r.scena.padEnd(22)} prima ${riga(r.prima)} | seconda ${riga(r.seconda)} | riapre ${riga(r.riapre)}${r.errore ? ' ERRORE ' + r.errore : ''}${r.errori.length ? ' PAGINA ' + r.errori[0] : ''}`); } }));
+if (DOPO) { let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
+  for (const x of R) { if (x.errore || x.errori.length) { ok(false, `${x.scena}: ${x.errore || x.errori[0]}`); continue; }
+    const [n, p] = x.dopo.prog; ok(p > 0 && p >= 4 * n, `${x.scena} dopo la partita: programmi compilati ${n}, trovati pronti ${p}`);
+    ok(x.dopo.vis != null && x.dopo.vis <= x.seconda.vis * 1.6 + 0.4, `${x.scena}: visibile dopo ${x.dopo.vis} s, senza partita in mezzo ${x.seconda.vis} s`);
+    ok(x.tenuti.length === 1 && x.tenuti[0] <= 36, `${x.scena}: durante la partita resta un solo contesto, programmi ${x.tenuti.join()}`);
+    ok(x.tetto[0] > 36 && x.tetto[1] === 36, `${x.scena}: pieno (${x.tetto[0]}) la partita lo riduce a ${x.tetto[1]}`);
+    ok(x.piccolo.length === 0, `${x.scena}: telefono con 4 GB, contesti tenuti ${x.piccolo.length}`); }
+  console.log(rossi ? `ROSSO: ${rossi} controlli non passati` : 'VERDE: dopo una partita la scena si apre come prima'); process.exitCode = rossi ? 1 : 0; }
 if (GUARDIA || TUTTE) {
   const conto = () => { const g = () => { const t = performance.now(); let a = 1; for (let i = 0; i < 6e7; i++) a = Math.imul(a ^ i, 2654435761); return [performance.now() - t, a]; }; g(); return Math.min(g()[0], g()[0], g()[0]); };
   const IND = Math.max(1, conto() / IND0); let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
