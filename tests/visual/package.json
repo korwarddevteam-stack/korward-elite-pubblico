@@ -2477,6 +2477,8 @@
     "omero-2977": "node omero-2977.mjs",
     "omero-2977:rosso": "CPM_ROSSO=1 node omero-2977.mjs",
     "manica-2978": "node manica-2978.mjs",
+    "capitano-2979": "node capitano-2979.mjs",
+    "polsi-festa-2980": "node polsi-festa-2980.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
