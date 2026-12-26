@@ -1191,6 +1191,7 @@
     "intervista-pc-416": "node intervista-pc-416.mjs",
     "interviste-183": "node interviste-183.mjs",
     "nessun-passato-1024": "node nessun-passato-1024.mjs && (CPM_ROSSO_G1024=1 node nessun-passato-1024.mjs; test $? -eq 1)",
+    "domande-2888": "node domande-2888.mjs && (CPM_ROSSO_2888=1 node domande-2888.mjs; test $? -eq 1)",
     "domande-2850": "node domande-2850.mjs && (CPM_ROSSO_2850=1 node domande-2850.mjs; test $? -eq 1)",
     "classifica-chiusa": "node classifica-chiusa.mjs && (CPM_ROSSO_CLC=1 node classifica-chiusa.mjs; test $? -eq 1)",
     "fila-227": "node fila-227.mjs",
