@@ -12,7 +12,7 @@ const SALVA = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.jso
 const SEMI = (process.env.CPM_SEMI || '7,2021,31').split(',').map(Number), TETTO = +(process.env.CPM_TETTO || 540) * 1000, PAR = +(process.env.CPM_PAR || 3);
 const srv = await startServer(); const b = await launchBrowser();
 async function gioca(sd, flag) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, ...(process.env.CPM_DSF ? { deviceScaleFactor: +process.env.CPM_DSF } : {}) }); const page = await ctx.newPage(); await installCdnRoutes(page);
   let ls; if (SALVA['cpm-v3']) { ls = { ...SALVA }; const sv = JSON.parse(ls['cpm-v3']); (sv.player || sv).name += ' ' + sd; ls['cpm-v3'] = JSON.stringify(sv); delete ls['cpm-v3-riserva']; delete ls['cpm-match-resume']; }
   else { const sv = JSON.parse(JSON.stringify(SALVA)); (sv.player || sv).name += ' ' + sd; ls = { 'cpm-v3': JSON.stringify(sv) }; }
   ls['cpm-match-speed'] = '2';
@@ -46,7 +46,9 @@ async function gioca(sd, flag) {
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   await page.evaluate(() => window.__CPM_CAREER.playMatch());
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
-  await page.evaluate(s => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, tickMs: 150 }), sd);
+  await page.evaluate(([s, tp, pol]) => { if (tp) window.__CPM_TIPO_OCC = tp; return window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, tickMs: 150, ...(pol ? { policy: pol } : {}) }); }, [sd, process.env.CPM_TIPO || '', process.env.CPM_POLITICA || '']); /* [giro 3031] CPM_TIPO=conclusione chiede al motore solo occasioni da tiro, CPM_POLITICA=first la prima azione */
+  /* [giro 3031] CPM_ESITO=fail: ogni conclusione dell'eroe riceve l'esito chiesto (l'esito forzato vale una volta sola: si riarma), cosi' il portiere para piu' spesso */
+  if (process.env.CPM_ESITO) await page.evaluate(e => { setInterval(() => { window.__CPM_FORCE_OUTCOME = e; }, 100); }, process.env.CPM_ESITO);
   const t0 = Date.now(); let ph = '', mi = 0, tp = Date.now(); const fasi = {};/* [giro 754] dove va la parete: secondi per fase e minuto di gioco raggiunto */
   while (Date.now() - t0 < TETTO) { [ph, mi] = await page.evaluate(() => [window.__CPM_PHASE && window.__CPM_PHASE(), window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0]).catch(() => ['x', mi]); const n = Date.now(); fasi[ph] = (fasi[ph] || 0) + (n - tp) / 1000; tp = n; if (ph === 'ended' || ph === 'ceremony' || ph === 'x') break; await sleep(1000); }
   const [L, A, T, g525, Q] = await page.evaluate(() => [window.__V410 || [], window.__V410A || [], window.__V410T || [], window.__CPM_G525 | 0, window.__V754 || []]).catch(() => [[], [], [], 0, []]);
@@ -61,6 +63,10 @@ function analizza(L, A, T) {
   for (const s of seg) { const F = s.fr, t0 = F[0].t; const a = A.filter(q => q.t <= F[0].t + 50 && q.hk === F[0].hk).pop() || null;
     const iA = F.findIndex(f => f.arcT > 0.01); if (iA < 0) continue;
     let iC = -1; for (let i = iA; i < F.length; i++) if (F[i].bx >= F[i].gx - 0.25) { iC = i; break; }
+    /* [giro 3031] dal 2965 il pallone parato si ferma sui guanti, 0,3-0,5 u DAVANTI al punto del portiere, e torna indietro: la riga di sopra non lo
+       vedeva mai (4 parate su 4 «contatto non trovato», misurato). Su una parata il contatto e' allora il fotogramma in cui il pallone e' piu' avanti,
+       purche' sia arrivato a meno di 1,5 u dal portiere e poi sia tornato indietro. */
+    if (iC < 0 && F[0].ok === 'saved') { let m = iA; for (let i = iA; i < F.length; i++) if (F[i].bx > F[m].bx) m = i; if (m > iA && m < F.length - 1 && F[m].bx >= F[m].gx - 1.5 && F[m + 1].bx < F[m].bx) iC = m; }
     const hk = F[0].hk; const tg = T.filter(q => q.t <= t0 + 50 && q.hk === hk).pop() || null; const o = { act: F[0].opp, deciso: a && a.act, sito: tg && tg.tag, fase: a && a.ph, kind: F[0].ok, hk: F[0].hk, ht: F[0].ht, lat: a && a.lat, tt: a && a.tt, tp: a && a.tp, n: F.length };
     if (iC < 0 || F[iA].bx >= F[iA].gx - 0.25) { o.nc = 1; out.push(o); continue; }
     o.fr = F; o.pre = s.pre; o.preTuffo = s.pre.filter(f => f.hk === F[0].hk && (f.cur === 'dive' || f.cur === 'block' || f.cur === 'catch')).length; /* [giro 525] clip di parata montata nella scena PRIMA della reazione al tiro */ o.iC = iC; const C = F[iC]; o.latG = +Math.abs(C.bz - F[0].pz).toFixed(2); o.cur = C.cur; o.ct = C.ct; o.terra = C.cur === 'dive' && C.ct >= 1.25; o.vis = C.vz != null ? +Math.abs(C.bz - C.vz).toFixed(2) : null; o.vy = C.vy; o.by = C.by;
@@ -82,5 +88,5 @@ const G702 = tutte.filter(o => !o.nc && o.kind == null && o.ht && o.vis != null 
 console.log(`RIEPILOGO702 gol con reazione e contatto: ${G702.length} · pallone entro 0,9 u dal bacino visibile ${G702.filter(o => o.vis != null && o.vis < 0.9).length}`);
 console.log('JSON702 ' + JSON.stringify({ gol: G702.map(o => ({ sd: o.sd, hk: o.hk, ht: o.ht, act: o.act, cur: o.cur, ct: o.ct, vis: o.vis, vy: o.vy, by: o.by, lato: (o.lat != null ? o.lat : o.latG) })), tutte: tutte.filter(o => !o.nc).map(o => ({ sd: o.sd, hk: o.hk, ht: o.ht, k: o.kind, act: o.act, vis: o.vis, lato: (o.lat != null ? o.lat : o.latG), ct: o.ct })), partite: SEMI.length }));
 if (process.env.CPM_DUMP) fs.writeFileSync(process.env.CPM_DUMP, JSON.stringify(P)); /* [giro 525] fotogrammi delle parate */
-console.log('JSON525 ' + JSON.stringify({ parate: P.map(o => ({ sd: o.sd, hk: o.hk, ht: o.ht, act: o.act, cur: o.cur, ct: o.ct, terra: !!o.terra, vis: o.vis, vy: o.vy, by: o.by, lato: (o.lat != null ? o.lat : o.latG), pre: o.preTuffo || 0 })), partite: SEMI.length, g525: g525tot, partite690 })); /* [giro 525] riga per il guardiano portiere-525 */
+console.log('JSON525 ' + JSON.stringify({ parate: P.map(o => ({ sd: o.sd, hk: o.hk, ht: o.ht, act: o.act, cur: o.cur, ct: o.ct, terra: !!o.terra, vis: o.vis, vy: o.vy, by: o.by, lato: (o.lat != null ? o.lat : o.latG), pre: o.preTuffo || 0 })), prima: tutte.filter(o => !o.nc && o.preTuffo > 0).length /* [giro 3031] su ogni reazione, anche tiro fuori o gol */, partite: SEMI.length, g525: g525tot, partite690 })); /* [giro 525] riga per il guardiano portiere-525 */
 await b.close(); srv.close(); process.exit(0);

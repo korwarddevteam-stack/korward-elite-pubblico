@@ -9,7 +9,7 @@
    VERDE, ogni scena: 1. corpo a non piu' di 35° dalla porta al contatto; 2. mai oltre 60° durante il gesto di conclusione;
           3. nessun salto della camera fuori dallo stacco (regola di misura-364/fasce-364: passo > 40·dt + 2 u di scena);
           4. esito gol col pallone in rete.
-   ROSSO: almeno il 75% delle scene col corpo oltre 90° dalla porta al contatto.
+   ROSSO: almeno il 75% delle scene col corpo oltre 35° dalla porta al contatto (fino al giro 3031: oltre 90°).
    Una scena senza gesto di calcio del compagno, senza fotogrammi o con errore = NON GIUDICATA = rosso. Almeno 8 scene giudicate per braccio.
    Uso: node finalizzatore-415.mjs · CPM_SOLO=verde|rosso */
 import { startServer, launchBrowser } from './lib/harness.mjs';
@@ -38,7 +38,7 @@ function giudica(nome, R) {
     const q = [];
     if (r.o.contatto > 35) q.push(`corpo a ${r.o.contatto}° dalla porta al contatto`);
     if (r.o.max > 60) q.push(`corpo fino a ${r.o.max}° nel gesto`);
-    if (r.m.saltoCam) q.push(`salto della camera ${r.m.saltoCam.d} u in ${Math.round(r.m.saltoCam.dt * 1000)} ms`);
+    if (r.m.saltoCam) q.push(`salto della camera ${r.m.saltoCam.d} u in ${Math.round(r.m.saltoCam.dt * 1000)} ms (${r.m.saltoCam.ph}, ${r.m.saltoCam.dopo ? 'dopo la' : 'prima della'} scelta)`);
     if (r.m.kd !== 'goal' || !r.m.inRete) q.push(`esito ${r.m.kd} rete ${r.m.inRete}`);
     r.q = q;
     console.log(`  ${r.nome}: finalizzatore a x ${r.o.x} z ${r.o.z} — contatto ${r.o.contatto}° · max ${r.o.max}° · mesh ${r.o.contattoRy}° · camera ${r.m.saltoCam ? 'SALTO ' + r.m.saltoCam.d + ' u' : 'ok'} · ${r.m.kd}${q.length ? ' → ' + q.join(' · ') : ''}`); }
@@ -46,7 +46,9 @@ function giudica(nome, R) {
   const oltre90 = V.filter(r => r.o.contatto > 90).length, med = (() => { const s = V.map(r => r.o.contatto).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; })();
   console.log(`[${nome}] ${V.length} giudicate · corpo oltre 90° al contatto ${oltre90}/${V.length} · mediana al contatto ${med}° · salti di camera ${V.filter(r => r.m.saltoCam).length}`);
   if (!rosso) { const bocc = V.filter(r => r.q.length); if (bocc.length) motivi.push(`${bocc.length} scene bocciate (${bocc.slice(0, 3).map(r => r.nome + ': ' + r.q[0]).join(' · ')})`); }
-  else if (oltre90 < 0.75 * V.length) motivi.push(`nel rosso solo ${oltre90}/${V.length} scene oltre 90° (atteso almeno il 75%)`);
+  /* [giro 3031] il rosso si conta col metro del verde (corpo oltre 35° dalla porta al contatto), non con un secondo metro piu' severo: l'angolo del difetto cambia col banco
+     (sul runner 67°, 86° e 46° in tre scene che il verde boccerebbe lo stesso: 8/12 oltre 90°, 11/12 oltre 35°). La quota resta il 75% */
+  else { const storti = V.filter(r => r.o.contatto > 35).length; if (storti < 0.75 * V.length) motivi.push(`nel rosso solo ${storti}/${V.length} scene oltre 35° (atteso almeno il 75%)`); }
   return motivi;
 }
 

@@ -46,6 +46,11 @@ async function braccio(rosso) {
   const pg = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(pg);
   const errs = []; pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await pg.addInitScript(([r, r1147, r1440]) => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G926 = 1; if (r1147) window.__CPM_NO_G1147 = 1; if (r1440) window.__CPM_NO_G1440 = 1; }, [rosso, !!process.env.CPM_NO_G1147, !!process.env.CPM_NO_G1440]);/* [giro 1440] prova del rosso dei momenti scavalcati da un fotogramma lungo (con CPM_CPU_LENTO) *//* [giro 1147] prova del rosso del battitore lasciato indietro da un fotogramma lungo (con CPM_CPU_LENTO) */
+  /* [giro 3031] CPM_PASSO_FOTOGRAMMA=<ms>: la pagina disegna al massimo un fotogramma ogni tanti ms, come un telefono lento. La sola CPU rallentata
+     (CPM_CPU_LENTO) oggi non basta piu': il banco fa circa 30 campioni per scena e i fotogrammi non sono abbastanza lunghi da scavalcare i momenti. */
+  const passo = +process.env.CPM_PASSO_FOTOGRAMMA || 0;
+  if (passo) await pg.addInitScript(ms => { const raf = window.requestAnimationFrame.bind(window); let ult = -1e9;
+    window.requestAnimationFrame = cb => raf(function giro(t) { if (t === ult || t - ult >= ms) { ult = t; cb(t); } else raf(giro); }); }, passo);
   await openMatch(pg, port, { name: 'Pun926' });
   const t0 = Date.now(); while (Date.now() - t0 < 60000 && (await matchPhase(pg)) !== 'playing') await sleep(400);
   const glb = await pg.evaluate(() => !!window.__CPM_GLB && (window.__CPM_MXCLIP | 0) > 0);
@@ -106,6 +111,9 @@ function giudica(r, rosso) {
     { const S = W.filter(w => w.u >= 1.1 - 0.3 && w.u <= 1.1 + w.fd + 0.05).map(w => [Math.hypot(w.ball[0] - sp[0], w.ball[2] - sp[1]), w.ball[1]]);
       for (let k = 1; k < S.length; k++) if (S[k - 1][0] <= dMuro && S[k][0] >= dMuro && S[k][0] > S[k - 1][0]) { const t = (dMuro - S[k - 1][0]) / (S[k][0] - S[k - 1][0]); hMuro = S[k - 1][1] + (S[k][1] - S[k - 1][1]) * t; break; } }
     const arr = W.find(w => w.u >= 1.1 + w.fd) || fin; const az = Math.abs(arr.ball[2]);
+    /* [giro 3031] i momenti del giro 1440 (calcio, sopra la barriera, arrivo) disegnati per davvero: un campione a meno di 0,03 dal momento. Li legge punizione-lenta-1440 */
+    const TD = (W[0].fd - 0.55) / 0.012, tempi = c.e === 'blocked' ? [1.1, 1.1 + W[0].fd] : [1.1, 1.1 + W[0].fd * Math.min(0.95, 8.7 / Math.max(TD, 8.8)), 1.1 + W[0].fd];
+    const momenti = `${tempi.filter(t => W.some(w => w.u >= t - 0.012 && w.u <= t + 0.03)).length}/${tempi.length}`;
     if (c.e === 'goal' && !(bx > 48.6 && bz <= 3.3)) mot.push(`gol non in rete ${JSON.stringify(fin.ball)}`);
     /* [giro 1628] la fascia dei pali si giudica all'arrivo sulle mani: poi la respinta esce di lato (prima il pallone cadeva da fermo) */
     if (c.e === 'saved' && !(bx < 48.4 && arr.ball[0] < 48.4 && az <= 3.3)) mot.push(`parata non davanti alla linea ${JSON.stringify(arr.ball)} ${JSON.stringify(fin.ball)}`);
@@ -118,7 +126,7 @@ function giudica(r, rosso) {
     if (!racconto) mot.push('nessun racconto «CALCIO DI PUNIZIONE»');
     if (!esitoDom || esitoDom[0] !== ESITO_TXT[c.e]) mot.push(`esito scritto «${esitoDom ? esitoDom[0] : '—'}»`);
     const pass = mot.length === 0; ok = ok && pass;
-    righe.push(`${pass ? '✅' : '❌'} ${nome}: punto ${JSON.stringify(sp)} · barriera ${dm.map(v => v.toFixed(1)).join('/')} u (${muro.filter(q => q.glb).length} GLB) · battitore al calcio ${kc == null ? 'n.d.' : kc.toFixed(2)} u · pallone sopra la barriera ${hMuro == null ? '—' : hMuro.toFixed(2)} · arrivo ${JSON.stringify(arr.ball)} · fine ${JSON.stringify(fin.ball)} · «${esitoDom ? esitoDom[0] : '—'}» · campioni ${W.length}${mot.length ? ' · ' + mot.join('; ') : ''}`);
+    righe.push(`${pass ? '✅' : '❌'} ${nome}: punto ${JSON.stringify(sp)} · barriera ${dm.map(v => v.toFixed(1)).join('/')} u (${muro.filter(q => q.glb).length} GLB) · battitore al calcio ${kc == null ? 'n.d.' : kc.toFixed(2)} u · pallone sopra la barriera ${hMuro == null ? '—' : hMuro.toFixed(2)} · arrivo ${JSON.stringify(arr.ball)} · fine ${JSON.stringify(fin.ball)} · «${esitoDom ? esitoDom[0] : '—'}» · campioni ${W.length} · momenti ${momenti}${mot.length ? ' · ' + mot.join('; ') : ''}`);
   }
   return { ok, righe };
 }

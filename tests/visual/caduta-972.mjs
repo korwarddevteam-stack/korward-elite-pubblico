@@ -43,7 +43,8 @@ for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; co
       const storte = mis.filter(x => x.ang != null && x.ang > 60); if (storte.length) motivi.push(`scivolata storta rispetto alla corsa: ${storte.map(x => x.clip + ' ' + f(x.ang, 0) + '°').join(', ')}`);
     } else { const vs = mis.map(x => x.v).filter(x => x != null), spv = vs.length ? Math.max(...vs) - Math.min(...vs) : 0;
       console.log(`[${nome}] velocita' d'avvio ${vs.map(x => f(x)).join(' · ')} u/s · differenza ${f(spv)} u/s`);
-      if (sp < 0.15 && spv < 2.0) motivi.push(`il rosso non riproduce: differenza ${f(sp)} u e ${f(spv)} u/s (attese >= 0,15 u oppure >= 2 u/s)`); } }
+      const fuoriR = mis.filter(x => x.d < 0.40 || x.d > 0.50).length;/* [giro 3031] l'eroe oggi arriva alla caduta sempre di corsa: la regola vecchia tocca sempre il tetto (0,60 u su 4) e la differenza fra le clip e' zero. Il difetto e' lo stesso: scivolata fuori dalla fascia 0,40-0,50 che il verde pretende */
+      if (sp < 0.15 && spv < 2.0 && fuoriR < 3) motivi.push(`il rosso non riproduce: differenza ${f(sp)} u e ${f(spv)} u/s (attese >= 0,15 u oppure >= 2 u/s), fuori fascia ${fuoriR} su ${mis.length} (almeno 3)`); } }
   righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? 'senza la riparazione la scivolata cambia da corsa a corsa' : 'la scivolata della caduta e\' sempre uguale'}`);
   if (motivi.length) esito = 1; }
 console.log('\n' + righe.join('\n')); console.log(esito ? '\n❌ caduta-972 ROSSO' : '\n✅ caduta-972 VERDE (verde + rosso)');

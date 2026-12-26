@@ -6,7 +6,7 @@
    portiere mezzo secondo prima del calcio (la guardia). Prima: testa vicina quanto le mani (scarto testa-mano -0,21..0,01), bacino 1,03.
    Ora: mano 0,26-0,31, scarto 0,20-0,47, bacino 0,82.
    Verde: 3 scene su 3 con mano <= 0,42, scarto >= 0,12, bacino <= 0,92. Rosso (__CPM_NO_G1685): 3 su 3 con scarto <= 0,08 e bacino >= 0,97.
-   Scena non giudicata = rosso. CPM_CASI="lato:alto,...". */
+   Scena non giudicata = rosso. [giro 3031] tetto 300 s per scena (era 90): sul banco carico 135 fotogrammi non ci stavano e «calcio non visto» non diceva niente del gioco. CPM_CASI="lato:alto,...". */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
@@ -42,7 +42,7 @@ async function scena(lato, alto, flag, n) {
         const sI = window.setInterval, sT = window.setTimeout; window.setInterval = (f, ms, ...x) => sI(f, (ms || 0) * 60, ...x); window.setTimeout = (f, ms, ...x) => sT(f, (ms || 0) > 30 ? ms * 60 : ms, ...x);
         window.__CPM_VIS204_FORCE('saved', d, h); window.__VT = performance.now(); performance.now = () => window.__VT; window.__M1685 = M; }, 30);
     }, [lato, alto]);
-    const t0 = Date.now(); while (Date.now() - t0 < 90000) { await sleep(500); if (await page.evaluate(() => !!window.__M1685 && window.__M1685.fr.length > 135)) break; }
+    const t0 = Date.now(); while (Date.now() - t0 < 300000) { await sleep(500); if (await page.evaluate(() => !!window.__M1685 && window.__M1685.fr.length > 135)) break; }
     out = await page.evaluate(() => { const M = window.__M1685; if (!M) return { err: 'mai in gioco' }; const R = M.fr, c = R.findIndex((f, i) => i > 5 && f.x > 39); if (c < 35) return { err: M.err || 'calcio non visto', n: R.length };
       let k = c; for (let i = c; i < Math.min(R.length, c + 45); i++) if (R[i].x > R[k].x) k = i;
       const f = R[k], z = v => +v.toFixed(2); return { gesto: f.g, quota: z(f.y), mano: z(f.mano), testa: z(f.testa), scarto: z(f.testa - f.mano), bacino: z(R[c - 33].bacino) }; });

@@ -21,7 +21,11 @@ export function misura(F) {
   let i0 = ia; while (i0 > 0 && F[i0 - 1].d <= 0.6) i0--;
   let j = ia - 1; while (j > 0 && F[ia - 1].t - F[j].t < 0.1) j--;
   const dt = F[ia - 1].t - F[j].t;
-  return { tArco: F[ia].t, dArco: F[ia - 1].d, sosta: +(F[ia].t - F[i0].t).toFixed(3), v: dt > 0 ? +((F[j].d - F[ia - 1].d) / dt).toFixed(1) : null };
+  const v = dt > 0 ? (F[j].d - F[ia - 1].d) / dt : null;
+  /* [giro 3031] il contatto cade FRA i due fotogrammi: a 20 fotogrammi al secondo un pallone a 13-20 u/s ne percorre 0,65-1 u, e la distanza letta nel fotogramma prima dell'arco
+     (0,614 su gi90) misurava il passo del banco. Si porta la distanza al momento dell'arco con la velocita' misurata; un pallone fermo lontano dalla testa (v ~ 0) resta bocciato. */
+  const dArco = +Math.max(0, F[ia - 1].d - Math.max(0, v || 0) * (F[ia].t - F[ia - 1].t)).toFixed(3);
+  return { tArco: F[ia].t, dArco, dPrima: F[ia - 1].d, sosta: +(F[ia].t - F[i0].t).toFixed(3), v: v == null ? null : +v.toFixed(1) };
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
