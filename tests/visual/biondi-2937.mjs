@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+/* GUARDIANO [giro 2937 · PO-3164 «Cura tutte le scene 3d»] BIONDI E ROSSI HANNO I CAPELLI DELLA FIGURINA. Cinque teste (biondi 497 e 200, castano 42, nero 858, rosso 824) vestite nella scena
+   dello spot, foto dall'alto della cima: colore mediano contro il colore dei capelli letto nella figurina. Verde: rosso/blu fra 0,82 e 1,22 volte la figurina su tutte; le due bionde fra
+   1,15 e 1,45 volte la luce media, con rosso/verde fra 1,22 e 1,40 (i ciuffi illuminati delle due figurine: 1,18-1,27 volte, 1,29-1,31), le scure (42, 858) entro il 10 % del braccio rosso. Rosso __CPM_NO_G2937: almeno tre teste sotto 0,82.
+   Uso: npm run biondi-2937 · CPM_FOTO=cartella. Uscita 0 = verde. */
+import fs from 'node:fs';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const NOMI = ['#497', '#200', '#42', '#858', '#824'], FOTO = process.env.CPM_FOTO || ''; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
+const FLAG = { verde: {}, rosso: { __CPM_NO_G2937: 1 } }, err = [], R = {};
+async function testa(p, nome, k) {
+  await p.evaluate(nome => { window.__V = { p: [] }; window.__CPM_G240W = { chiedi: false, scena: 'x', esiti: [], foto: [], fotoMax: 0 }; const el = document.createElement('div'); el.id = 'bv'; el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999'; document.body.appendChild(el); window.__rv = ReactDOM.createRoot(el); window.__rv.render(React.createElement(ImpegnoStage863, { tipo: 'spot', club: CLUBS.find(c => c.id === 'alm'), avatarId: 3, heroNum: 9, stagione: 1, nome })); }, nome);
+  await p.waitForFunction(() => { const V = window.__V, x = V.p[0]; if (!x || !V.c || !_nessunoInArrivo1073()) return false; return x.userData.testa470 && x.userData.testa470.pronta; }, null, { timeout: 60000 }); await sleep(1200);
+  const r = await p.evaluate(async () => { const V = window.__V, T = THREE, x = V.p[0], U = x.userData.testa470, re = V.re; let h = null; x.traverse(o => { if (o.isBone && o.name === 'head') h = h || o; });
+    const L = 400, a = h.getWorldPosition(new T.Vector3()); a.y += .09; const cv = document.createElement('canvas'); cv.width = L * 2; cv.height = L; const c = cv.getContext('2d'), sz = re.getSize(new T.Vector2()), pr = re.getPixelRatio(); re.setPixelRatio(1); re.setSize(L, L, false); const fw = V.c.getWorldPosition(new T.Vector3()).sub(a).setY(0).normalize();
+    [.1, .9].forEach((u, i) => { const k = new T.PerspectiveCamera(10, 1, .05, 50); k.position.copy(a).addScaledVector(fw.clone().setY(u).normalize(), 1.9); k.lookAt(a); re.render(V.s, k); c.drawImage(re.domElement, i * L, 0); }); re.setPixelRatio(pr); re.setSize(sz.x, sz.y, false);
+    const e = c.getImageData(L + 160, 190, 90, 90).data, m = [0, 1, 2].map(k => { const o = []; for (let i = k; i < e.length; i += 4) o.push(e[i]); return o.sort((u, v) => u - v)[o.length >> 1]; }), q = U.rit.ca, y = v => v[0] * .3 + v[1] * .59 + v[2] * .11;
+    return { cls: U.mod.cls, fig: q.map(Math.round), gioco: m, tinta: +(m[0] / Math.max(1, m[2]) / (q[0] / Math.max(1, q[2]))).toFixed(2), luce: +(y(m) / y(q)).toFixed(2), rg: +(m[0] / Math.max(1, m[1])).toFixed(2), foto: cv.toDataURL('image/png') }; });
+  if (FOTO) fs.writeFileSync(`${FOTO}/${nome.slice(1)}-${k}.jpg`, Buffer.from(r.foto.split(',')[1], 'base64')); delete r.foto; await p.evaluate(() => { window.__rv.unmount(); document.getElementById('bv').remove(); }); return r;
+}
+const srv = await startServer(), b = await launchBrowser(), url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`;
+await Promise.all(Object.keys(FLAG).map(async k => { const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p); p.on('pageerror', e => err.push(k + ': ' + String(e).slice(0, 160))); await p.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, ...FLAG[k] });
+  await p.goto(url, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => { try { _caricaVolti23(); return !!window.__CPM_FIG240('Kone', 'mister') && document.getElementById('root').children.length > 0; } catch (e) { return false; } }, null, { timeout: 90000 });
+  await p.evaluate(n => { document.getElementById('root').style.display = 'none'; const A225=window.aspettoFigurina225;window.aspettoFigurina225=function(n,t,z){const m=/^#(\d+)$/.exec(n||'');if(!m)return A225.apply(this,arguments);const f=A225('Kofi Silva',t,z);return Object.assign({},f,{n:+m[1],file:f.file.replace(/lotto-\d+\/volto-\d+/,'lotto-'+String(Math.ceil(+m[1]/100)).padStart(2,'0')+'/volto-'+m[1].padStart(4,'0'))});}; const F = window.figurina240, M = window.misuraPelle240; window.figurina240 = function (av) { window.__V && window.__V.p.push(av); return F.apply(this, arguments); }; window.misuraPelle240 = function (sc, re, s, c) { if (window.__V) Object.assign(window.__V, { s, c, re }); return M.apply(this, arguments); }; preparaTeste502(n); }, NOMI);
+  await p.waitForFunction(() => { const z = window.__CPM_PRE502; return z && z.chiesti > 0 && z.pronti >= z.chiesti; }, null, { timeout: 90000 }); R[k] = {}; for (const n of NOMI) R[k][n] = await testa(p, n, k); await ctx.close(); }).map(q => q.catch(e => err.push(String(e).slice(0, 300))))); await b.close(); srv.close();
+for (const e of err) console.log('errore', e); let ok = !err.length; const no = t => { ok = false; return '  <- NO: ' + t; };
+let giu = 0;
+for (const n of NOMI) { const v = (R.verde || {})[n], r = (R.rosso || {})[n]; if (!v || !r) { console.log(`  ${n}: NON GIUDICATO`); ok = false; continue; } if (r.tinta < .82) giu++;
+  const bio = n === '#497' || n === '#200', scu = n === '#42' || n === '#858';
+  console.log(`  ${n} (${v.cls}): figurina ${v.fig} · gioco ${v.gioco} · tinta x${v.tinta} · luce x${v.luce} · rosso/verde ${v.rg} | rosso: ${r.gioco}, tinta x${r.tinta}, luce x${r.luce}${v.tinta >= .82 && v.tinta <= 1.22 ? '' : no('tinta')}${!bio || v.luce >= 1.15 && v.luce <= 1.45 && v.luce > r.luce * 1.05 && v.rg >= 1.22 && v.rg <= 1.40 ? '' : no('biondo spento o ramato')}${!scu || Math.abs(v.luce / r.luce - 1) <= .1 ? '' : no('i capelli scuri hanno cambiato luce')}`); }
+if (giu < 3) console.log(no(`il rosso non separa (${giu} teste)`));
+console.log(ok ? '✅ VERDE biondi-2937' : '❌ ROSSO biondi-2937'); process.exit(ok ? 0 : 1);
