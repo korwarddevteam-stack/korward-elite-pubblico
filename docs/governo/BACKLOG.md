@@ -1206,6 +1206,15 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3177 | 26/12 | giro 2950: l'estate si vede in 3D: vacanza e preparazione | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
 | PO-3178 | 26/12 | giro 2951: estati sempre diverse: tre luoghi nuovi e scelta con memoria | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
 | PO-3179 | 26/12 | giro 2952: estati: scuola calcio e compagnia che segue la tua vita | giro (treno 26/12) | FATTO — su main con la 7.999.741 (26/12) | — | — | — | — |
+| PO-3167 | 26/12 | giro 2940: nel filo una grafica sola: testate, tasti, disegni al posto delle emoji | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3168 | 26/12 | giro 2941: nel filo una grafica sola nelle schermate di carriera | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3169 | 26/12 | giro 2942: nel filo una grafica sola nel dopo partita | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3170 | 26/12 | giro 2943: nel filo una tavolozza sola, titoli uguali sopra le scene 3D | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3133 | 26/12 | giro 2906: il ritiro si vede in grande, finestra 3D oltre metà schermo | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3172 | 26/12 | giro 2945: tifosi: scritte e cori nella lingua del loro Paese | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3173 | 26/12 | giro 2946: la curva dice la città | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3174 | 26/12 | giro 2947: scritte dei bandieroni leggibili | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
+| PO-3182 | 26/12 | giro 2955: la punizione respinta sbatte sugli uomini della barriera | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
