@@ -2202,6 +2202,7 @@
     "squadra-2795": "node squadra-2795.mjs && node squadra-2795.mjs --rosso",
     "affari-2796": "node affari-2796.mjs && node affari-2796.mjs --rosso",
     "salto-2797": "node salto-2797.mjs && node salto-2797.mjs --rosso",
+    "opzioni-3005": "node opzioni-3005.mjs && CPM_ROSSO=1 node opzioni-3005.mjs",
     "quadro-2797": "node quadro-2797.mjs && CPM_ROSSO=1 node quadro-2797.mjs",
     "indietro-2797": "node indietro-2797.mjs && CPM_ROSSO=1 node indietro-2797.mjs",
     "home-2544": "node home-2544.mjs && node home-2544.mjs --rosso",

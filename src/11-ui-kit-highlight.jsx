@@ -881,7 +881,7 @@ function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,id,piena=true,club,cp
       {sotto&&<span data-cpm="testa2940-sotto" style={{display:"block",marginTop:2,fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,overflowWrap:"anywhere"}}>{sotto}</span>}
     </span>
     {v&&<span style={{flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}} data-doppio2797={_vc?"1":undefined}>{v}</span>}
-    {onClose&&<button type="button" onClick={onClose} aria-label="Chiudi" className="cpm-press cpm-focus" style={{flexShrink:0,minWidth:44,minHeight:44,padding:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,lineHeight:1,cursor:"pointer"}}>×</button>}
+    {onClose&&<button type="button" onClick={onClose} aria-label="Chiudi" className="cpm-press cpm-focus" style={{flexShrink:0,minWidth:44,minHeight:44,padding:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.h,lineHeight:1,cursor:"pointer"}}>×</button>}
   </div>);}
 const _soloTesto2940=x=>{const k=_figli2940(x);return k.length>0&&k.every(c=>typeof c==="string"||typeof c==="number")?k.join(""):null;};
 const _figli2940=x=>{const o=[];React.Children.toArray(x).forEach(c=>{if(React.isValidElement(c)&&c.type===React.Fragment)o.push(..._figli2940(c.props.children));else if(React.isValidElement(c)&&c.type===Emo2940)o.push(c.props.t);else o.push(c);});return o;};

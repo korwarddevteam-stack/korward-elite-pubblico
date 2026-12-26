@@ -53,7 +53,7 @@ for (const braccio of BRACCI) {
     if (!bt) motivo.push('non giudicato (tasto Opzioni non trovato)'); else {
       await bt.click(); await sleep(700);
       const v = await page.evaluate(() => { const a = document.querySelector('[data-cpm="privacy118"]'); if (!a) return null; const r = a.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
-      const inOpzioni = () => page.evaluate(() => [...document.querySelectorAll('div')].some(d => (d.textContent || '').trim() === '⚙️ Opzioni' && d.getBoundingClientRect().width > 0));
+      const inOpzioni = () => page.evaluate(() => !!document.getElementById('opzioni234') || /* [giro 3005] nella testata nuova il titolo non ha piu' l'ingranaggio */ [...document.querySelectorAll('div')].some(d => (d.textContent || '').trim() === '⚙️ Opzioni' && d.getBoundingClientRect().width > 0));
       if (!v) motivo.push('non giudicato (voce «Informativa sulla privacy» assente in Opzioni)'); else {
         if (v.w < 44 || v.h < 44) motivo.push(`tocco ${v.w}x${v.h} < 44`);
         for (const modo of (f.t ? ['chiudi'] : ['chiudi', 'esc'])) {
