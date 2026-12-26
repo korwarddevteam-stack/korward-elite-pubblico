@@ -17,10 +17,10 @@ const C = [
   ['Scadenza del contratto', [nav('agente'), tx('contratto$')], tx('^Fine stagione \\d'), [nav('affari')], css('[data-porta="contratto"]')],
   ['Offerte e mercato', [nav('agente'), tx('mercato$')], tx('Valore di mercato'), [nav('affari')], css('[data-porta="offerte"]')],
   ['Quanti soldi ho', [nav('ufficio')], tx('^€\\d'), [nav('affari')], css('[data-porta="ufficio"]')],
-  ['Forma, morale e fatica', [], tx('^fatica$'), [nav('tu')], tx('^fatica$')],
+  ['Forma, morale e fatica', [], tx('^fatica$'), [nav('tu')], tx('^fatica')],
   ['Fiducia del mister', [], css('[data-cpm="gradini235-home"]'), [nav('tu')], css('[data-cpm="gradini235-home"]')],
-  ['I miei attributi', [nav('carriera'), css('[data-gruppo235="Contratto e attributi"] > button')], css('[data-fis="profilo-attributi"]'), [nav('tu'), css('[data-porta="attributi"]')], css('[data-fis="profilo-attributi"]')],
-  ['La rosa del club', [nav('club')], css('[data-fis="club-rosa"]'), [nav('squadra'), css('[data-porta="rosa"]')], css('[data-fis="club-rosa"]')],
+  ['I miei attributi', [nav('carriera'), css('[data-gruppo235="Contratto e attributi"] > button')], css('[data-fis="profilo-attributi"]'), [nav('tu'), css('[data-cpm="eroe-attributi"]')], css('[data-cpm="attributi2810"]')],
+  ['La rosa del club', [nav('club')], css('[data-fis="club-rosa"]'), [nav('squadra'), css('[data-porta="rosa"]')], css('[data-cpm="rosa2795"]')],
 ];
 async function apri(filo) { const c = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); const p = await c.newPage(); await installCdnRoutes(p);
   await p.addInitScript(([s, f]) => { window.__CPM_GLB = false; if (!sessionStorage.m) { sessionStorage.m = 1; localStorage.setItem('cpm-v3', s); if (f) localStorage.setItem('cpm-filo', '1'); } }, [SAVE, filo]);
