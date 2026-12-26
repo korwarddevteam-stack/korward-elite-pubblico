@@ -424,7 +424,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
-                  <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{_renameClub6(s.club)} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro francesi] il nome passa da _renameClub6: un salvataggio vecchio mostra il nome nuovo gia' nella lista, senza riscrivere il salvataggio */}{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===_renameClub6(s.club))||{n:_renameClub6(s.club)}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
+                  <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{_renameClub6(s.club)} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro francesi] il nome passa da _renameClub6: un salvataggio vecchio mostra il nome nuovo gia' nella lista, senza riscrivere il salvataggio */}{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===_renameClub6(s.club))||{n:_renameClub6(s.club)}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{_F2794()?"\u00a0· stagione "+s.season+", sett. "+s.week:" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
                   <div style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>
                 </div>
                 <OvrRing value={s.ovr} size={40}/>
@@ -3839,11 +3839,11 @@ function TutorialOverlay({name,step,onNext,onSkip,rivista}){
 }
 /* Sprint 217 — MilestoneCelebrationModal: overlay per milestone big (g50,g100,m100,ovr90) */
 function MilestoneCelebrationModal({milestone,onDismiss}){
-  React.useEffect(()=>{const t=setTimeout(onDismiss,4500);return()=>clearTimeout(t);},[]);
+  const _f97=_F2794();React.useEffect(()=>{if(_f97)return;/* [giro 2797] si chiude da te: sparendo da sola, il dito finiva su «Tienila per dopo» della carta sotto */const t=setTimeout(onDismiss,4500);return()=>clearTimeout(t);},[]);
   const icon=milestone.txt.split(" ")[0];
   const title=milestone.txt.split(" ").slice(1).join(" ");
   return(
-    <div onClick={onDismiss} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
+    <div onClick={onDismiss} style={{position:"fixed",inset:0,background:_f97?`radial-gradient(90% 60% at 50% 34%, ${milestone.color}40, ${TINTE.bg} 72%), ${TINTE.bg}`:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
       <div style={{textAlign:"center",maxWidth:320,width:"100%"}} onClick={e=>e.stopPropagation()}>
         <div style={{fontSize:68,marginBottom:8,filter:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:`0 2px 20px ${milestone.color}`}}>{title}</div>
@@ -3852,8 +3852,8 @@ function MilestoneCelebrationModal({milestone,onDismiss}){
           {milestone.maglia&&<div style={{flex:"0 0 56px"}}><Maglia435 c={milestone.maglia.c} c2={milestone.maglia.c2} gol={milestone.gol} size={56}/></div>}
           <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",lineHeight:1.45}}>🎆 {milestone.festa}</div></div>}
         <div style={{width:72,height:3,background:milestone.color,borderRadius:RAD.pill,margin:"0 auto 20px",boxShadow:`0 0 14px ${milestone.color}`}}/>
-        <button onClick={onDismiss} style={{background:milestone.color,color:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>🎉 Fantastico!</button>
-        <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.35)",marginTop:10}}>Tocca per chiudere</div>
+        <button onClick={onDismiss} style={{background:milestone.color,color:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>{_f97?"Continua":"🎉 Fantastico!"}</button>
+        {!_f97&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.35)",marginTop:10}}>Tocca per chiudere</div>}
       </div>
     </div>
   );
@@ -4859,8 +4859,11 @@ const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")ret
   if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
 const _CSS2794=`.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
+@media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
+.f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
+.cpm-velo150{background:rgba(8,9,13,.8)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
-.cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
+.cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
 .f2794-corpo div[style*="line-height: 1.5"]:not([data-cpm]),.f2794-corpo div[style*="line-height: 1.6"]:not([data-cpm]){color:${TINTE.testo}!important;font-size:${FS.body}px!important}
 .f2794-corpo>div{border:0!important;border-radius:0!important;margin-bottom:0!important;box-shadow:none!important;background:transparent!important}
 .f2794-corpo[data-t="1"]>div>button[aria-expanded]{display:none!important}.f2794-corpo[data-t="1"]>div>div:first-of-type{display:none!important}.f2794-corpo [data-intro1253]{display:none!important}
@@ -4877,11 +4880,23 @@ const ICO2797={
   contratto:"M6 3.500h8.500L18.500 7.500v13H6zM9 10h6M9 13.500h6M9 17h3",offerte:"M4 8.500h14M14.500 5l3.500 3.500L14.500 12M20 15.500H6M9.500 12L6 15.500 9.500 19",
   agente:"M5 4.500h4l1.700 4.300-2.300 1.700a12 12 0 0 0 5.100 5.100l1.700-2.300 4.300 1.700v4A1.500 1.500 0 0 1 18 20.500 14.500 14.500 0 0 1 3.500 6 1.500 1.500 0 0 1 5 4.500",
   staff:"M8.500 4.500H6v16h12v-16h-2.500M8.500 3h7v3.500h-7zM12 10.500v6M9 13.500h6",proprieta:"M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6",
+  curva:"M4 10v4h3l7 4.500V5.500L7 10zM17 9.500c1.200 1.400 1.200 3.600 0 5M19.500 7c2.500 2.800 2.500 7.200 0 10",storia:"M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5c-3.500-.5-6.500 0-8.500 1.500zM12 6.500V20",
+  post:"M4 5h16v11.500h-8.500L7 20v-3.500H4zM8 9h8M8 12.500h5",microfono:"M12 3.500a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.500a3 3 0 0 0-3-3M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7",foto:"M4 7.500h3.500L9 5h6l1.500 2.500H20V19H4zM12 9.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7",
+  fulmine:"M13 3L5.500 13.500H11L10 21l8-11h-5.500z",
   opzioni:"M10.2 5.2L10.5 2.7L13.5 2.7L13.8 5.2L15.5 5.9L17.5 4.4L19.6 6.5L18.1 8.5L18.8 10.2L21.3 10.5L21.3 13.5L18.8 13.8L18.1 15.5L19.6 17.5L17.5 19.6L15.5 18.1L13.8 18.8L13.5 21.3L10.5 21.3L10.2 18.8L8.5 18.1L6.5 19.6L4.4 17.5L5.9 15.5L5.2 13.8L2.7 13.5L2.7 10.5L5.2 10.2L5.9 8.5L4.4 6.5L6.5 4.4L8.5 5.9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"};
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 function tinta2797(h){let v=String(h||"").replace("#","");if(v.length===3)v=v.replace(/./g,"$&$&");if(!/^[0-9a-f]{6}/i.test(v))return TINTE.tasto;let r=[0,2,4].map(i=>parseInt(v.substr(i,2),16));const hx=()=>"#"+r.map(x=>("0"+Math.round(x).toString(16)).slice(-2)).join("");
   for(let i=0;i<24&&_lum944(hx())>0.10;i++)r=r.map(x=>x*0.9);return hx();}
+/* il fondo delle quattro schede: la luce del club dall'alto e, appena accennate, le linee del campo in basso */
+const fondo2797=(c)=>"radial-gradient(120% 420px at 50% 0,"+tinta2797(c&&c.c)+"73,transparent 100%),url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"><path d="M-10 60H410M200 60m-85 0a85 85 0 0 0 170 0M60 300V205H340V300M145 205a62 62 0 0 1 110 0"/></svg>')+"\") center bottom 90px/100% auto no-repeat,"+TINTE.bg;
 const fascia2797=(c)=>"linear-gradient(115deg,"+tinta2797(c&&c.c)+" 0%,"+tinta2797(c&&c.c)+"99 38%,"+TINTE.sup+" 88%)";
+/* l'icona di un momento: dal tipo, con lo stesso tratto delle schede (mai l'emoji del sistema) */
+const _ICO_MOM2797=[[/^patto/,"curva"],[/^sponsor/,"contratto"],[/^(fase|serie|storia)/,"storia"],[/^post/,"post"],[/^procuratore/,"agente"],[/^saga/,"offerte"],[/^rinnovo/,"contratto"],[/^(presidente|promessa)/,"club"],[/^(fisico)/,"staff"],[/^(esame|riconquista|allenamento)/,"attributi"],[/^shooting/,"foto"],[/^addio/,"squadra"],[/^dopo/,"microfono"],[/^ultimo/,"dashboard"]];
+const icoMom2797=(k)=>(_ICO_MOM2797.find(x=>x[0].test(String(k||"")))||[0,"fulmine"])[1];
+/* via l'emoji in testa alle scritte di un pezzo di schermo: si tocca il solo testo, dopo il disegno */
+const _EMO2797=/^[\s]*(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\p{Extended_Pictographic}]*\s*)+/u;
+function spoglia2797(el,sel){try{if(!el)return;const L=sel?el.querySelectorAll(sel):[el];for(const r of L){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue||"";if(v.trim().length>2&&_EMO2797.test(v)&&!/^[\s©®™\d]/.test(v)){const q=v.replace(_EMO2797,"");if(q.trim())n.nodeValue=q;}}}}catch(_e){}}
+function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-velo150 button");spoglia2797(document,'[data-cpm="conferma2794"]');});return null;}
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario,destra}){
   const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
@@ -4899,10 +4914,10 @@ function Filo2794({player,chiave,onCalendario,destra}){
       {Array.from({length:38},(_,i)=>i+1).map(k=>{const L=per[k]||[],m=L[0],r=m&&m.played&&m.result,qui=k===w,oro=!r&&(k===chiave||(m&&m.type&&m.type!=="league"));
         const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):"riposo";
         return(<button key={k} type="button" data-w={k} data-qui={qui?1:undefined} aria-current={qui?"date":undefined} aria-label={"Settimana "+k+(m?", "+(m.opponentName||"")+(r?" "+t:""):", riposo")+(qui?", adesso":"")} aria-expanded={ap===k} onClick={()=>setAp(ap===k?null:k)}
-          className="cpm-press" style={{flex:"0 0 auto",minWidth:46,minHeight:46,padding:"4px 5px",borderRadius:RAD.sm,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,
+          className="cpm-press" style={{flex:"0 0 calc((100% - 24px)/7)",minWidth:0,minHeight:46,padding:"4px 0"/* sette settimane intere, mai mezza casella ai bordi */,borderRadius:RAD.sm,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,
             border:"1px solid "+(qui?TINTE.testo:oro?TINTE.oro:ap===k?TINTE.sec:TINTE.bordo),background:qui?TINTE.testo:TINTE.sup,color:qui?TINTE.bg:k<w?TINTE.sec:TINTE.testo}}>
           <span className="cpm-num" style={{fontSize:FS.caption,lineHeight:1.1,opacity:qui?1:0.85}}>{k}</span>
-          <span className="cpm-num" style={{...fsTV(FS.small,FW.bold),lineHeight:1.1,whiteSpace:"nowrap",color:qui?TINTE.bg:r?col(r):undefined}}>{t}</span>
+          <span className="cpm-num" style={{...fsTV(m?FS.small:FS.caption,m?FW.bold:FW.semibold),lineHeight:1.1,whiteSpace:"nowrap",color:qui?TINTE.bg:r?col(r):undefined}}>{t}</span>
         </button>);})}
     </div>
     {ap&&<div data-cpm="filo2794-sett" style={{marginTop:6,padding:"8px 12px",borderRadius:RAD.md,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
@@ -4911,37 +4926,40 @@ function Filo2794({player,chiave,onCalendario,destra}){
     </div>}
   </section>);}
 /* un momento della settimana: una scelta, grande, col suo contenuto gia' aperto */
-function Momento2794({v,n,tot,corpo,onDopo}){const rif=useRef(null),[solo,setSolo]=useState(false);const che=v.k==="fase"||solo?"La tua storia":"Da decidere";/* una tappa della storia non e' una scelta */
+function Momento2794({v,n,tot,corpo,onDopo}){const rif=useRef(null),[solo,setSolo]=useState(false),[tit,setTit]=useState("");const che=v.k==="fase"||solo?"La tua storia":"Da decidere";/* una tappa della storia non e' una scelta */
+  React.useLayoutEffect(()=>{/* «La tua storia» due volte: il titolo vero e' la prima riga in grassetto del racconto */if(!rif.current)return;spoglia2797(rif.current,".f2794-corpo");
+    if(/^la tua storia$/i.test(String(v.t||"").trim()))for(const x of rif.current.querySelectorAll(".f2794-corpo div,.f2794-corpo span,.f2794-corpo b")){if(x.childElementCount||x.closest("button")||x.style.display==="none")continue;const q=(x.textContent||"").trim();if(+getComputedStyle(x).fontWeight>=700&&q.length>3&&q.length<48&&!/^la tua storia$/i.test(q)){x.style.display="none";setTit(q);break;}}});
   useEffect(()=>{/* la testa del momento dice gia' icona e titolo: nel corpo non si ripetono */if(rif.current)for(const x of rif.current.querySelectorAll(".f2794-corpo span,.f2794-corpo div")){if(x.childElementCount||x.closest("button"))continue;const q=(x.textContent||"").trim();if(q&&(q===String(v.e).trim()||q===String(v.t).trim()))x.style.display="none";}
     const L=rif.current?[...rif.current.querySelectorAll(".f2794-corpo button")]:[];setSolo(L.length===1&&!/negozia|firma|rispondi|scegli|apri|vai|parla|chiama/i.test(L[0].textContent||""));},[v.k,v.t]);
   return(<section ref={rif} data-cpm="momento2794" data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
     <div style={{padding:"14px 16px 4px",display:"flex",gap:SP.md,alignItems:"flex-start"}}>
-      <span aria-hidden="true" style={{width:48,height:48,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.lg,background:TINTE.tasto,fontSize:FS.h}}>{v.e}</span>
+      <span aria-hidden="true" style={{width:48,height:48,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.lg,background:"var(--t2797,"+TINTE.tasto+")",color:TINTE.testo}}><Ico2797 k={icoMom2797(v.k)} d={26}/></span>
       <span style={{flex:"1 1 0",minWidth:0}}>
         <span className="cpm-num" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",color:TINTE.oro}}>{che+(tot>1?" · "+n+" di "+tot:"")}</span>
-        <span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{v.t}</span></span>
+        <span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{tit||v.t}</span></span>
     </div>
     {corpo}
     <button type="button" data-cpm="momento2794-dopo" onClick={onDopo} className="cpm-press" style={{display:"block",width:"100%",minHeight:44,background:"transparent",border:0,borderTop:"1px solid "+TINTE.bordo,color:TINTE.sec,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Tienila per dopo ›</button>
   </section>);}
 /* la settimana senza partita: che cosa succede adesso e chi arriva dopo */
-function Settimana2794({cs,passi}){
+function Settimana2794({cs,passi,gara}){
   const l0=String(cs.label||"").replace(/^[^\p{L}\d]+/u,""),av=/^avanza/i.test(l0),vi=/^vivi la settimana/i.test(l0)&&!!cs.sub,su=String(cs.sub||"");
   /* il tasto in basso dice gia' che cosa fare: qui il titolo dice che settimana e' */
-  const l=av?"Settimana di riposo":vi?su.charAt(0).toUpperCase()+su.slice(1):l0;
+  const l=av?"Settimana di riposo":vi?(gara?(gara.isHome!==false?"Arriva "+gara.opponentName:"Si va da "+gara.opponentName):su.charAt(0).toUpperCase()+su.slice(1)):l0;
   return(<section data-cpm="settimana2794" style={{marginBottom:_sb(SP.md),padding:"18px 18px 16px",borderRadius:RAD.xl,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",flexDirection:"column",gap:SP.sm}}>
     <span style={{...fsTV(FS.display,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{l}</span>
-    {su&&!av&&!vi&&<span style={{fontSize:FS.body,color:TINTE.sec,lineHeight:1.4}}>{su}</span>}
+    {su&&!av&&(!vi||gara)&&<span style={{fontSize:FS.body,color:TINTE.sec,lineHeight:1.4}}>{su}</span>}
     {av?<span style={{fontSize:FS.body,color:TINTE.sec,lineHeight:1.4}}>Nessuna partita: quando vuoi, vai avanti.</span>:<Passi2545 passi={passi} style={{justifyContent:"flex-start",marginTop:4}}/>}
   </section>);}
 /* il fondo di ogni scheda: il passo da fare e la freccia del tempo, sulla stessa riga */
 function Barra2794({bassa,cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:bassa?44:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"3px 10px",minWidth:0};
+  const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?"poi la partita":cs.sub;
   return(<div data-cpm="barra2794" style={{display:"flex",gap:8,padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
     {corsa?<button type="button" data-cpm="ferma2794" onClick={onFerma} className="cpm-press" style={{...b,flex:"1 1 0",border:"1px solid "+TINTE.testo,background:"transparent",color:TINTE.testo,...fsTV(FS.bodyLg,FW.bold),cursor:"pointer"}}>{ferma?"Mi fermo a fine settimana…":"Ferma il salto"}</button>:<>
     <button type="button" data-cpm="gioca2794" onClick={cs.disabled?undefined:onGo} disabled={!!cs.disabled} className={cs.disabled?"":"cpm-press"} style={{...b,flex:"1 1 0",border:0,background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer"}}>
       <span title={cs.label} style={{...fsTV(FS.bodyLg,FW.black),lineHeight:1.15,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{String(cs.label||"").replace(/^[^\p{L}\d]+/u,"")}</span>
-      {cs.sub&&!bassa&&<span data-tronca263="" title={cs.sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{cs.sub}</span>}
+      {sub&&!bassa&&<span data-tronca263="" title={sub} style={{fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,opacity:0.8,maxWidth:"100%",textAlign:"center",overflow:"hidden",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"}}>{String(sub).replace(_EMO2797,"")}</span>}
     </button>
     {/* a stagione chiusa o da aprire non c'e' niente da saltare */freccia&&!(freccia.off&&/^\W*(chiudi la|avvia) stagione/i.test(String(cs.label||"")))&&<button type="button" data-cpm="freccia2794" data-ferma={freccia.off?1:0} onClick={onFreccia} aria-label={freccia.off?"Salto in pausa: "+freccia.t:"Vai al prossimo momento, "+freccia.t} className="cpm-press" style={{...b,flex:"0 0 auto",minWidth:bassa?52:78,maxWidth:"34%",border:"1px solid "+(freccia.off?TINTE.bordo:TINTE.oro),background:freccia.off||bassa?"transparent":TINTE.oro,color:freccia.off?TINTE.sec:bassa?TINTE.oro:TINTE.bg,cursor:"pointer"}}>
       <svg width="19" height="15" viewBox="0 0 24 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{freccia.off?<path d="M8 4v12M16 4v12"/>:<path d="M4 3l7 7-7 7M13 3l7 7-7 7"/>}</svg>
