@@ -44,5 +44,5 @@ async function braccio(rosso) {
 let v = [], r = []; try { [v, r] = await Promise.all([braccio(false), braccio(true)]); } catch (e) { console.log('errore', String(e && e.message || e).slice(0, 300)); } await b.close(); srv.close();
 const ok = E => E.length === 5 && E.every(x => x.d != null), D = E => E.map(x => x.d);
 if (!ok(v) || !ok(r)) { console.log('❌ infermeria-pelle-2506: NON GIUDICATO (visi non misurati)'); process.exit(1); }
-const mv = med(D(v)), mr = med(D(r)), vV = Math.abs(mv) <= LIM, vR = mr <= mv - MIN;
-console.log(`${vV && vR ? '✅' : '❌'} infermeria-pelle-2506: scarto di tinta nel verde ${mv.toFixed(1)} gradi (entro ${LIM}) · nel rosso ${mr.toFixed(1)} (almeno ${MIN} piu' rosso)`); process.exit(vV && vR ? 0 : 1);
+const mv = med(D(v)), mr = med(D(r)), vV = Math.abs(mv) <= LIM, stacco = med(v.map((x, i) => x.d - r[i].d))/* [giro 2876] lo stesso viso nei due bracci: la differenza si fa viso per viso, non fra due mediane di visi diversi */, vR = stacco >= MIN;
+console.log(`${vV && vR ? '✅' : '❌'} infermeria-pelle-2506: scarto di tinta nel verde ${mv.toFixed(1)} gradi (entro ${LIM}) · nel rosso ${mr.toFixed(1)}, stesso viso piu' rosso di ${stacco.toFixed(1)} (almeno ${MIN})`); process.exit(vV && vR ? 0 : 1);

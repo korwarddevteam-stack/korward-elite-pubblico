@@ -16,3 +16,11 @@ Delle 38 scene scritte a mano in cui l'eroe calcia col pallone già suo, otto pa
 ## Guardiano
 `npm run distanza-tiro-2762`, quarta parte «SCENE A MANO» (rosso `__CPM_NO_G2763`).
 Video: `giri/giro2763/prima-dopo.mp4`.
+
+## Seguito: scambio e tiro, scivolata dopo il gol
+**Nota di versione:** dopo lo scambio col compagno si tira dal limite dell'area e non più addosso al portiere.
+
+- Misura su sei partite intere (semi 821-826): un tiro dell'eroe restava a 10,7 u dalla porta e 6,7 dal portiere (seme 822, terzo highlight). Causa: il blocco «il dai ha il suo vai» (`__CPM_NO_BU229`, src/12) aggiunge fino a 5 u di corsa dopo il tetto del giro 2762. Ora, quando l'eroe poi tira, il «vai» si ferma a 15 u dalla porta: calcio a 14,6 u. Esito identico.
+- La festa a velocità umana (giro 2749) accorciava la scivolata sulle ginocchia (96 → 57 fotogrammi in ginocchio, `aereo-2381` rosso): la scivolata parte ora anche a corsa più lenta, dopo 7 u (153 fotogrammi, controllo verde).
+- Guardiano: quinta parte di `distanza-tiro-2762`, «SCAMBIO E TIRO» (16,2 u contro 12,8 col rosso `__CPM_NO_G2763`).
+- Video: `giri/giro2763/scambio-prima-dopo.mp4`.

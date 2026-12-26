@@ -22,6 +22,8 @@ async function braccio(rosso) {
     await page.waitForFunction(() => window.__CPM_PARATA && window.__CPM_PARATA.g705 && window.__CPM_PARATA.g705.pronta, null, { timeout: 120000 }).catch(() => {});
     await sleep(2000); await page.evaluate(() => { window.__CPM_PAR1029 = { agg: 0, salt: 0, fot: 0 }; window.__R1029.n0 = window.__R1029.n; });
     await sleep(6000);
+    /* [giro 2831] la prima inquadratura e' tutta sul tetto del pullman: dal marciapiede in poi si vedono i tifosi. Si aspetta quella, non un tempo fisso */
+    await page.waitForFunction(() => window.__CPM_PAR1029.agg > 200, null, { timeout: 45000 }).catch(() => {});
     try { const fs = await import('node:fs'); fs.mkdirSync('out/parata-1029', { recursive: true }); await page.screenshot({ path: `out/parata-1029/${rosso ? 'prima' : 'dopo'}.jpg`, type: 'jpeg', quality: 80 }); } catch (_e) {}
     R.m = await page.evaluate(() => ({ par: window.__CPM_PAR1029, fps: +((window.__R1029.n - window.__R1029.n0) / 6).toFixed(1), tifosi: window.__CPM_PARATA && window.__CPM_PARATA.g705 && window.__CPM_PARATA.g705.tifosi }));
   }

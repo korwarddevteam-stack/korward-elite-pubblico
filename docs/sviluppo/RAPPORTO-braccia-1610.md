@@ -786,3 +786,87 @@ Aperto: sciarpa della firma non stretta fra dita e pollice.
 | 2778 mano del presidente sulla spalla | dentro la spalla (6-15 cm), polso 68° | posata sopra la tuta, braccio dietro il collo, polso 43-45° |
 
 Guardiano `sciarpa-2777` (due volti, verde + rosso, `__CPM_NO_G2777` · `__CPM_NO_G2778`). `firma-1617` ora giudica il solo pollice, perché le dita passano davanti di proposito. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `firma-2777-prima-dopo.jpg`.
+
+## Giri 2830-2831 (PO-3057/3058) — i tifosi della parata visti da vicino
+Trovato con la sonda dei primi piani (macro-2774): sul marciapiede davanti alla camera i 48 tifosi avevano tutti lo stesso volto, e uno ogni nove
+faceva la mossa del selfie senza telefono in mano (un braccio piegato sopra la testa, l'altro aperto, ginocchia piegate): spesso era il piu' vicino.
+- 2830: al posto del selfie un applauso (`rohr-clapping-and-agree`). Rosso `__CPM_NO_G2830`.
+- 2831: sei volti da figurina a turno (`tifoso2831/0-5`), condivisi; due vicini non hanno mai lo stesso. Sono cotti dalla Home insieme alla squadra
+  (giro 2716): senza, il velo della parata li aspettava (volti-parata-2716 rosso, 62 corpi su 66 senza testa; ora 0 su 66). Rosso `__CPM_NO_G2831`.
+- Guardiano `tifosi-parata-2830`: verde 0 selfie, 48 volti pronti su 48, 0 coppie uguali; rosso 8 selfie, 0 volti.
+- `parata-1029` riparato: era rosso anche su main, guardava una finestra fissa in cui l'inquadratura e' tutta sul tetto; ora aspetta il marciapiede (93% saltati).
+- Verdi: volti-parata-2716, parata-705, 969, 1029, 1074, parata-gente-2534, viso-parata-2664, capelli-parata-1029, bimbi-pelle-1880, mappa-unica, test:logic 81/0.
+- Rosso uguale su main: parata-1755 (trame +2,1 Mpx contro il limite di 1,5: main 36,28 contro 34,19, qui 34,70 contro 32,62).
+- Rosso uguale su main: pelle-240 sulla parata (capelli dell’autista).
+Foto: parata-tifosi-2830-prima-dopo.jpg.
+
+## Giro 2832 (PO-3059) — nella premiazione nessuno sta a gambe larghe
+Le clip da fermo tengono le caviglie a 48-57 cm: eroe e capitano accanto alla coppa, e tutta la squadra dietro, stavano come portieri. Ora chi e' fermo
+(attesa, applauso, coppa alzata) ha le caviglie a 30-33 cm, con la stessa regola delle altre scene (giri 1820-1821), dopo la clip e prima delle mani.
+Chi cammina non si tocca; rampa 0,5 s; escluso lo scambio di maglia. Fuori dalla cerimonia il codice non fa niente. Rosso `__CPM_NO_G2832`.
+- Guardiano `gambe-premio-2832`: verde massimo 0,333 m su 10 corpi; rosso eroe 0,513 e 0,477.
+- Verdi: coppa-in-mano-1711, coppa-capitano-2122, coppa-mani-191, passaggio-coppa-137, premiazione-132, 1186, 1561, sotto-curva-2583, mappa-unica, test:logic 81/0.
+- Non giudicato: premiazione-434 (supera i 10 minuti qui). Non girati: gate completo e partita-vera.
+Foto: premiazione-gambe-2832-prima-dopo.jpg.
+
+## Giro 2833 / PO-3060 · Presentazione: la fila non sta a gambe larghe
+La posa ferma teneva le caviglie a 45 cm; ora 32 cm (`_gambeSu1821`, prima dell'appoggio dei piedi, svanisce col peso del passo). Foto `presentazione-gambe-2833-prima-dopo.jpg`. Guardiano `gambe-serata-2833` (rosso `__CPM_NO_G2833`: 0,454 m).
+
+## Giro 2834 / PO-3061 · Ritiro: il passo tiene il terreno
+Corsa di gruppo, slalom e arrivo giravano la clip a ritmo fisso mentre la velocità del corpo cambiava. Ora ritmo = velocità vera / velocità del piede nella clip (`ritmo2834`), e le svolte dello slalom sono curve. Scivolata del piede appoggiato, peggiore: corsa 9 → 5 cm (fino a 16 sul giro lungo), slalom 21 → 11, arrivo 18 → 11 (mediana 15 → 6). Guardiano `passo-ritiro-2834` (rosso `__CPM_NO_G2834`).
+
+## Giro 2835 / PO-3062 · Presentazione: i visi hanno il colore della figurina in ogni festa
+Il giro 2559 ha dato alla presentazione tredici feste con luci diverse, ma la compensazione della pelle era una sola. Misurato sul fotogramma del giocatore (`viso-serata-2835`, distanza CIE76 mediana dal ritratto): stadio spento 22 → 6, droni 17 → 2, merenda 8,7 → 4, furgone 8,8 → 6,5, tifo 6,3 → 2,3. Le altre feste stavano già sotto 6,5; `fuochi` 4. A stadio spento e coi droni braccia e gambe hanno un fattore loro. `presentazione-225` (braccio verde), rosso su main 727, torna verde. Foto `presentazione-visi-2835-prima-dopo.jpg`. Rosso `__CPM_NO_G2835`.
+
+## Giro 2836 / PO-3063 · Fisioterapia: chi massaggia ha la schiena quasi dritta
+Visto da vicino: il fisioterapista era piegato di 40 gradi in piu' della posa seduta, con la fronte davanti alla mano e al ginocchio del giocatore. Ora il busto si piega di 21 gradi, lo sgabello sta 7 cm piu' vicino e la mano alta segue l'avambraccio. Testa-ginocchio da 31 a 35 cm, polso 50 (com'era), gomito 146, scarto delle mani dalla fascia sotto 1 cm. Guardiano `fisio-schiena-2836` (rosso `__CPM_NO_G2836`); verdi anche fisio-mani-2627, fascia-2441, infermeria-1018, seduto-1710. `infermeria-pelle-2506` e' rosso anche senza questa modifica: il verde e' dentro il limite, il braccio rosso si distingue di 3,7 gradi invece di 4. Foto `fisio-schiena-2836-prima-dopo.jpg`.
+
+## Giri 2837-2838 / PO-3064-3065 · Vivaio: il ragazzo si ferma coi piedi a terra; ombre piccole e morbide
+**2837.** Nella scena del ragazzo dell'accademia che ce l'ha fatta, quando lui si fermava i piedi strisciavano (37 cm di strada, 17 netti): la falcata si spegneva a meta' passo e il pugno al cielo cambiava anche le gambe. Ora l'ultimo passo finisce col piede in volo che scende accanto all'altro, il corpo si sposta di qualche centimetro sopra i piedi invece dei piedi sotto il corpo, e il pugno muove solo dal busto in su. Striscio 5-8 cm su tre ragazzi diversi. Rosso `__CPM_NO_G2837`.
+**2838.** L'ombra di contatto condivisa (`_ombre1029`, quasi tutte le scene fuori partita) era un disco di un metro scuro fino al bordo, uguale anche sotto un ragazzino di 1,20. Ora si spegne presto (opacita' a sette decimi del raggio da 68 a 22 su 255) e sotto i ragazzini e' il 72%. Rosso `__CPM_NO_G2838`.
+Guardiano `vivaio-piedi-2837` per tutti e due; verdi anche ombre-1029 e gala-1029. Foto `vivaio-2837-2838-prima-dopo.jpg`.
+
+## Giro 2839 / PO-3066 · Pullman: il viso dell'autista non e' piu' bianco
+La compensazione era tarata col testimone che inquadra la bocca, in ombra dietro il parabrezza: sul fotogramma del giocatore, di profilo, il viso usciva 200,186,167 contro 209,143,113 della figurina (quasi bianco) a tutte e tre le ore. Rimisurato a schermo: notte 173,126,105, giorno 183,136,110, tramonto 182,126,105. Guardiano `viso-autista-2839` (rosso `__CPM_NO_G2839`); verde anche pullman-1362. Foto `autista-viso-2839-prima-dopo.jpg` (la prima e' la vecchia, poi notte, giorno, tramonto).
+
+## Giro 2868 / PO-3095 · Da solo con la casa o l'auto nuova: viso alto, gomiti morbidi
+Chi non ha compagna ne' padre in scena stava sull'attenti: viso 25° verso il basso, braccia tese (176-178°), caviglie a 27 cm. Ora guarda le chiavi e a 2,4 s alza il viso (10°), gomiti 152-160° (quota del polso calcolata sulla lunghezza del braccio), caviglie a 19 cm; con la famiglia il viso e' piu' alto (forza 0,72). Guardiano `chiavi-solo-2868` (rosso `__CPM_NO_G2868`); verde braccia-vita-2570. Foto `chiavi-solo-2868-prima-dopo.jpg`.
+Fuori ambito, trovato: autista-2450 rosso sulla PARATA (0 punti di scocca letti nel braccio verde): questo giro e il 2839 non toccano la parata.
+
+## Giri 2869-2870 / PO-3096-3097 · Il colloquio in felpa, e i pantaloni interi di chi sta seduto
+2869: dal mental coach il protagonista stava in completo da partita coi calzettoni; ora felpa del club e pantaloni lunghi. 2870: da seduti il cavallo dei calzoncini del modello restava un lembo strappato fra le cosce e sotto si vedeva la sedia, in tutte le scene di StaffStage2576 con persone sedute (mental coach, notte prima della finale, mercato, salotto). `_grembo2870` attacca al bacino un ovale di stoffa dello stesso colore e toglie il lembo. Guardiano `grembo-2869` (stesso fotogramma con e senza stoffa: 53-177 punti che erano sedia o maglia ora sono pantaloni; rossi `__CPM_NO_G2869`, `__CPM_NO_G2870`). Verde staff-2576. In due prove durante la messa a punto, prima dei valori finali, la stoffa era uscita nera: con quelli finali mai, in piu' di 15 caricamenti (causa non trovata; il guardiano la prenderebbe). La riunione tecnica non l'ho guardata da vicino (vuole dati suoi). Foto `grembo-2869-2870-prima-dopo.jpg`.
+
+## Giri 2871-2872 / PO-3098-3099 · Il pullman della parata nel colore del club anche sul muso, la polo dello staff
+2871: `autista-2450` era rosso sulla parata con zero punti letti: il muso nuovo e' una tela sola e la scocca nuda in quadro e' poca. Griglia di raggi due volte piu' fitta, stesso minimo (200) e stesse soglie. Riaperto l'occhio, il granata era slavato (distanza 9,5, massimo 8): le luci della strada si spargevano sulla vernice opaca. Vernice piu' lucida (0,36 -> 0,26) e luce ritarata: 4,1 il granata, 5,6 il blu. Rosso `__CPM_NO_G2871`.
+2872: il secondo colore della polo copriva le spalle a brandelli e il tattico portava la croce rossa del medico. Ora il colore sta sul giro del collo, il profilo si ferma sotto l'ascella e la croce resta sulle sole polo bianche. Guardiano `polo-2872` (giallo nel riquadro delle spalle 0,8 per mille contro 39,7 col rosso; croce 0 contro 65 punti), rosso `__CPM_NO_G2872`. Foto `polo-2872-prima-dopo.jpg`.
+Pelle quasi bianca del protagonista sul pullman: solo sul banco senza nome (testa generica); col nome del giocatore, come nel gioco, prende la figurina. Niente da correggere.
+
+## Giro 2873 / PO-3100 · Le mani del mental coach
+Nello studio la luce cade sulle mani di chi siede a destra: con la taratura del medico erano quasi arancioni sotto un viso scuro (distanza di colore mani-viso mediana 30,5). Ora hanno una taratura loro (`mentale` in CORPO1879 e C2230): 8,5 al livello 2, 4,6 al livello 1, 9,8 al livello 3. Sala atletica e campo: non toccati. Guardiano `mani-staff-2873`, rosso `__CPM_NO_G2873`. Foto `mani-staff-2873-prima-dopo.jpg`.
+La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 cade quando la scena sta ancora caricando sotto il velo.
+
+## Giro 2874 / PO-3101: i piedi dei tifosi davanti al murale
+- Difetto: quando cade il telo i cinque tifosi passano dalla posa da fermi alla clip dell'applauso, che ha le sue gambe: i due piedi strisciavano fino a 16 cm senza un passo.
+- Correzione (src/16, `_busto2874`): dalla clip si tolgono bacino e gambe, restano quelle della posa da fermo. L'eroe tiene le mani lungo i fianchi col gomito un po' piegato (era del tutto dritto). Rosso `__CPM_NO_G2874`.
+- Misura: verde 6 corpi, 0 strisce; rosso 5 corpi su 6, massimo 16 cm. `npm run murale-piedi-2874`; volta-2628 verde.
+- Foto: docs/sviluppo/murale-piedi-2874-prima-dopo.jpg
+
+## Giro 2875 / PO-3102: vivaio, due inquadrature diverse
+- Difetto: il ragazzino che corre e lui cresciuto erano ripresi quasi dallo stesso punto (21 cm di differenza): allo stacco l'eroe, prima tagliato a meta' sul bordo, compariva di colpo dall'altra parte.
+- Correzione (src/16, scena vivaio): la prima ripresa e' bassa, ad altezza di bambino, dal lato opposto all'eroe, e accompagna la corsa. Il ragazzo arriva gia' girato: da fermo i piedi non ruotano piu'. Rosso `__CPM_NO_G2875`.
+- Misura: verde ai tre livelli, camera 3,28 m, eroe fuori quadro prima dello stacco, piedi 0 cm; rosso 0,21 m ed eroe nel quadro. `npm run vivaio-stacco-2875`; vivaio-piedi-2837 verde.
+- L'accademia e' stata guardata: li' lo stacco e' coperto dai ragazzi che passano davanti alla camera, non si tocca.
+- Foto: docs/sviluppo/vivaio-stacco-2875-prima-dopo.jpg
+
+## Giro 2876 / PO-3103: le sedie della riunione tecnica
+- Difetto: lo schienale era fatto di cinque assicelle dritte affiancate; da dietro, l'inquadratura di tutta la riunione, il bordo faceva gradini di quasi 2 cm.
+- Correzione (src/16): guscio curvo in un pezzo con gli angoli tondi, fascia del club sulla stessa curva, seduta con gli angoli tondi. Rosso `__CPM_NO_G2876`.
+- Misura: gradino massimo 0,1 mm (rosso 18,5). `npm run sedie-2876`.
+- Infermeria: cinque visi guardati, pelle a posto. Il controllo infermeria-pelle-2506 era rosso perche' confrontava due mediane di visi diversi: ora confronta lo stesso viso nei due bracci, soglie invariate.
+- Foto: docs/sviluppo/sedie-2876-prima-dopo.jpg
+
+## Giro 2877 / PO-3104: seduti di notte coi piedi per terra
+- Difetto: nella notte prima della partita i due seduti sul letto tenevano le suole sospese (2-5 cm); nella notte del mercato le scarpe entravano 2-3 cm nel tappeto. Nessuna ombra sotto le scarpe.
+- Correzione (src/16, `_piediGiu2877`): il bacino resta sul materasso, si gira la coscia attorno all'anca di quanto manca alla suola; le mani tornano ad appoggiarsi. `_ombrePiedi2877`: ombra di contatto sotto ogni scarpa. Rosso `__CPM_NO_G2877`.
+- Misura: suole a 0,3-0,4 cm dal pavimento e a 0-0,1 cm dal tappeto; rosso fino a 5,1 cm. `npm run piedi-notte-2877`; notte-2804 e mercato-2805 verdi.
+- Foto: docs/sviluppo/piedi-notte-2877-prima-dopo.jpg
