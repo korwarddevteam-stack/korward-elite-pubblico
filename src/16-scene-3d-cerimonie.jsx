@@ -2158,6 +2158,29 @@ function _g2621(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G262
 function abito2621(i,casa){return i%2?{stile:'giubbotto',shirt:'#6b4a35',camicia:'#e8e2d2',pantaloni:'#24303f',scarpe:'#d9d6cf'}:{stile:'maglione',shirt:'#2f4560',c2:'#e9e4d6',pantaloni:'#4a4238',scarpe:'#2a2622'};}
 function abitoTifoso1902(i,casa,due){const A=[{stile:'felpa',shirt:casa,camicia:due,pantaloni:'#2c3a55',scarpe:'#e4e4e2'},{stile:'giubbotto',shirt:'#23304a',camicia:'#e6e3da',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'maglione',shirt:'#e2dccd',c2:casa,pantaloni:'#33415c',scarpe:'#5a4030'},
     {stile:'giubbotto',shirt:'#5b4632',camicia:casa,pantaloni:'#2b3140',scarpe:'#26221e'},{stile:'felpa',shirt:'#6b7280',c2:casa,banda:true,camicia:'#f2f2f2',pantaloni:'#1f2937',scarpe:'#dcdcda'},{stile:'giubbotto',shirt:'#39503f',camicia:'#d9d9d6',pantaloni:'#46423c',scarpe:'#3a2d22'}];return A[((i%6)+6)%6];}
+/* [giro 2896 · PO-3123] LA PRESENTATRICE HA GAMBE E SCARPE DA SERA. Con l'abito a lustrini portava gli stivali del modello dipinti di nero: sembravano calzettoni, col
+   collo del piede grigio e il tacco verde. Il gambale rientra (il bordo si salda alla gamba, la caviglia si stringe) e diventa pelle, presa dalla gamba vera sopra; sul
+   piede si dipinge una decollete' nera: ogni punto della trama sa dov'e' sul piede, quindi la scollatura e' una curva e non un taglio della trama. Rosso __CPM_NO_G2896. */
+const _g2896=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2896);
+function _piedi2896(o){try{const g=o.geometry,A=g.attributes.position,U=g.attributes.uv,B=g.attributes.normal,ix=g.index;if(!A||!U||!B||!ix)return null;const n=A.count,P=new Float32Array(n*3),N=new Float32Array(n*3),pa=new Int32Array(n);
+  for(let i=0;i<n;i++){P[3*i]=A.getX(i);P[3*i+1]=A.getY(i);P[3*i+2]=A.getZ(i);N[3*i]=B.getX(i);N[3*i+1]=B.getY(i);N[3*i+2]=B.getZ(i);pa[i]=i;}
+  const R=i=>{while(pa[i]!==i){pa[i]=pa[pa[i]];i=pa[i];}return i;};for(let k=0;k<ix.count;k+=3){const a=R(ix.getX(k));pa[R(ix.getX(k+1))]=a;pa[R(ix.getX(k+2))]=a;}
+  const Z=new Map();for(let i=0;i<n;i++){const r=R(i),z=P[3*i+2],q=Z.get(r)||[9,-9];Z.set(r,[Math.min(q[0],z),Math.max(q[1],z)]);}
+  const tipo=i=>{const q=Z.get(R(i));return q[1]<0.13?'piede':(q[0]>0.09&&q[1]<0.42?'gambale':(q[0]>0.33&&q[1]<0.95&&q[1]>0.7?'gamba':null));},T=Array.from({length:n},(_,i)=>tipo(i));if(!T.includes('gambale')||!T.includes('gamba')||!T.includes('piede'))return null;
+  const Q=P.slice(),st=[[0.055,1],[0.115,0.90],[0.148,0.83],[0.216,0.88],[0.292,0.97],[0.35,0.98],[9,1]],cy=[[0,0.07],[0.148,0.071],[0.292,0.064],[0.5,0.05]],li=(L,z)=>{if(z<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(z<=L[i][0]){const a=L[i-1],b=L[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0]);}return L[L.length-1][1];};
+  let saldati=0;for(let i=0;i<n;i++){if(!T[i]||T[i]==='gamba')continue;const z=P[3*i+2],sg=P[3*i]<0?-1:1;
+    if(T[i]==='gambale'&&z>0.34){let d=9,j=-1;for(let k=0;k<n;k++)if(T[k]==='gamba'&&P[3*k+2]<0.405&&P[3*k]*sg>0){const e=Math.hypot(P[3*k]-P[3*i],P[3*k+1]-P[3*i+1]);if(e<d){d=e;j=k;}}if(j>=0){for(let c=0;c<3;c++){Q[3*i+c]=P[3*j+c];N[3*i+c]=N[3*j+c];}saldati++;}continue;}
+    if(z<0.055)continue;const f=li(st,z),y=P[3*i+1],yc=li(cy,z);if(y<-0.03)continue;/* il collo del piede resta dov'e' */Q[3*i]=sg*(0.111+(Math.abs(P[3*i])-0.111)*f);Q[3*i+1]=yc+(y-yc)*f;}
+  const G=new THREE.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);G.setAttribute('position',new THREE.BufferAttribute(Q,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setIndex(ix);for(const x of g.groups)G.addGroup(x.start,x.count,x.materialIndex);G.boundingSphere=g.boundingSphere;G.boundingBox=g.boundingBox;o.geometry=G;
+  /* la trama: per ogni punto del piede la posizione (rispetto all'asse del piede) */
+  const mappa=(W,H)=>{const M=new Float32Array(W*H*3).fill(9),v=new Uint8Array(W*H);for(let k=0;k<ix.count;k+=3){const t=[ix.getX(k),ix.getX(k+1),ix.getX(k+2)];if(T[t[0]]!=='piede'&&T[t[0]]!=='gambale')continue;const x=t.map(i=>U.getX(i)*W-0.5),y=t.map(i=>U.getY(i)*H-0.5),D=(x[1]-x[0])*(y[2]-y[0])-(x[2]-x[0])*(y[1]-y[0]);if(Math.abs(D)<1e-6)continue;const m=2.5;
+      for(let b=Math.max(0,Math.floor(Math.min(...y)-m));b<=Math.min(H-1,Math.ceil(Math.max(...y)+m));b++)for(let a=Math.max(0,Math.floor(Math.min(...x)-m));a<=Math.min(W-1,Math.ceil(Math.max(...x)+m));a++){let w1=((a-x[0])*(y[2]-y[0])-(x[2]-x[0])*(b-y[0]))/D,w2=((x[1]-x[0])*(b-y[0])-(a-x[0])*(y[1]-y[0]))/D,w0=1-w1-w2;const dentro=w0>=-0.001&&w1>=-0.001&&w2>=-0.001,q=b*W+a;if(v[q]===2||(!dentro&&v[q]))continue;
+        if(!dentro){w0=Math.max(0,w0);w1=Math.max(0,w1);w2=Math.max(0,w2);const s=w0+w1+w2;w0/=s;w1/=s;w2/=s;const ex=w0*x[0]+w1*x[1]+w2*x[2]-a,ey=w0*y[0]+w1*y[1]+w2*y[2]-b;if(ex*ex+ey*ey>m*m*2)continue;}
+        v[q]=dentro?2:1;for(let c=0;c<3;c++)M[3*q+c]=w0*P[3*t[0]+c]+w1*P[3*t[1]+c]+w2*P[3*t[2]+c];M[3*q]=Math.abs(M[3*q]);}}
+    return {M,v};};
+  return {saldati,G,mappa};}catch(_e){return null;}}
+/* distanza (metri) dal bordo della scarpa: positiva = scarpa. Punta coperta con scollo tondo, fianchi bassi, contrafforte alto dietro */
+function _decollete2896(x,y,z){const ax=y>0.02?0.138-Math.min(0.03,(y-0.02)*0.35):0.138-y*0.13+0.0026,dx=x-ax,punta=Math.min(-0.055+0.034*(1-Math.exp(-dx*dx/0.0011))-y,0.10-z),t=Math.max(0,Math.min(1,(y-0.055)/0.075)),fianco=(0.040+0.052*t*t*(3-2*t)-Math.max(0,-y)*0.16)-z;const k=0.022,h=Math.max(0,Math.min(1,0.5+0.5*(punta-fianco)/k));return fianco+(punta-fianco)*h+k*h*(1-h);}
 /* i presentatori del gala': lui in maglione chiaro e scarpe marroni, lei in abito di lana e stivali di cuoio. Si ridipinge la loro trama:
    smoking (raso sui revers, camicia, papillon) e abito verde a lustrini con scarpe nere. La maschera della stoffa si prende dalla trama
    d'origine, prima della tinta della pelle (giro 948); si dipinge dopo. */
@@ -2167,15 +2190,19 @@ function vestiGala1902(av,chi,lista){try{const M=[],Y=(r,g,b)=>0.299*r+0.587*g+0
       if(t==='testa'){S[q]=(v>0.70&&u>0.30&&u<0.90&&y<70)?Math.max(1,y):0;continue;}
       const mani=chi==='m'&&v>0.835&&(u<0.25||u>0.75);S[q]=(pelle&&(chi==='f'||mani))||(mani&&y>95)?0:Math.max(1,y);}
     M.push({o,i,arr:Array.isArray(o.material),t,W,H,S});});});
+  const pie=chi==='f'&&_g2896()?M.filter(e=>e.t==='corpo').map(e=>{const r=_piedi2896(e.o);if(r)Object.assign(e,{pie:r.mappa(e.W,e.H)});return r;}).find(Boolean):null;if(pie&&lista)lista.push(pie.G);
   return()=>{let n=0;for(const e of M){const m=e.arr?e.o.material[e.i]:e.o.material,{W,H,S}=e;if(!m||!m.map)continue;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(m.map.image,0,0,W,H);const D=x.getImageData(0,0,W,H),d=D.data;
-      for(let q=0;q<W*H;q++){const y=S[q];if(!y)continue;const u=(q%W)/W,v=Math.floor(q/W)/H;let C,k;
+      const pel=e.pie?(()=>{/* la pelle della gamba sotto il ginocchio, una tinta per colonna */const L=[];for(let c=0;c<W;c++){const u=c/W,f=u<0.5?u:1-u,g=Math.max(0.112,Math.min(0.215,f)),cc=Math.round((u<0.5?g:1-g)*W),r=[0,0,0];let k=0;for(let b=Math.round(0.795*H);b<0.835*H;b+=2)for(let a=-10;a<=10;a+=2){const q=4*(b*W+cc+a);for(let j=0;j<3;j++)r[j]+=d[q+j];k++;}L.push(r.map(v=>v/k));}const C=[0,1,2].map(j=>{let t=0,k=0;for(let c=0;c<W;c++){const u=c/W,f=u<0.5?u:1-u;if(f>0.12&&f<0.21){t+=L[c][j];k++;}}return t/k;});return {C};})():null;
+      for(let q=0;q<W*H;q++){if(pel&&e.pie.v[q]){const M=e.pie.M,px=M[3*q],py=M[3*q+1],pz=M[3*q+2],s=_decollete2896(px,py,pz),a=Math.max(0,Math.min(1,0.5+s/0.0022)),K=pel.C,y=Math.min(120,S[q]||30),orlo=Math.exp(-Math.pow((s-0.0022)/0.0014,2)),om=1-0.30*Math.exp(-Math.max(0,-s)/0.0035)*(1-a),lu=0.80+y/150;for(let j=0;j<3;j++)d[4*q+j]=Math.min(255,K[j]*om*(1-a)+a*([15,14,18][j]*lu+orlo*26));n++;continue;}
+        if(pel){const v=Math.floor(q/W)/H,u=(q%W)/W;if(v>0.80&&v<0.875&&(u<0.27||u>0.73)&&(S[q]||v>0.80)){const t=Math.min(1,(v-0.80)/0.036),f=S[q]?1:t*t*(3-2*t),K=pel.C;for(let j=0;j<3;j++)d[4*q+j]+=(K[j]-d[4*q+j])*f;continue;}}
+        const y=S[q];if(!y)continue;const u=(q%W)/W,v=Math.floor(q/W)/H;let C,k;
         if(chi==='m'){k=0.75+0.35*Math.min(1.3,y/(v>0.40&&(u<0.32||u>0.68)||(u>0.32&&u<0.68)?165:45));C=[13,13,18];if(v>0.70&&(u<0.32||u>0.68)){C=[10,9,11];k=0.6+y/110;}
           if(u>0.32&&u<0.68&&v>0.44){const a=Math.abs(u-0.5),f=(v-0.44)/0.24,w=0.085*(1-f);if(f<1&&a<w){C=[236,236,232];if(a<0.0035)C=[190,190,188];}else if(f<1.02&&a<w+0.034)C=[33,34,43];if(Math.abs(v-0.525)<0.011+a*0.22&&a<0.040){C=a<0.008?[8,8,11]:[14,14,19];}
             if(v>0.70&&Math.hypot(a,v-0.715)<0.007)C=[6,6,8];}}
         else{const stiv=e.t==='corpo'&&((v>0.10&&v<0.26&&(u<0.32||u>0.68))||(v>0.845&&(u<0.27||u>0.73)));if(stiv){C=[11,10,13];k=0.6+y/70;}else{const h=(Math.imul((q%W>>1)*7919^((q/W|0)>>1)*104729,2654435761)>>>0)%1000;C=h>955?[120,186,160]:h>880?[16,86,66]:[5,50,38];k=0.72+0.5*Math.min(1.5,y/38);}}
         for(let j=0;j<3;j++)d[4*q+j]=Math.min(255,C[j]*k);n++;}
       x.putImageData(D,0,0);const t=new THREE.CanvasTexture(c),s=m.map;t.flipY=s.flipY;t.encoding=s.encoding;t.wrapS=s.wrapS;t.wrapT=s.wrapT;t.anisotropy=s.anisotropy||1;const m2=m.clone();m2.map=t;m2.needsUpdate=true;if(e.arr)e.o.material[e.i]=m2;else e.o.material=m2;if(lista)lista.push(t,m2);}
-    return {chi,texel:n};};}catch(_e){return null;}}
+    return {chi,texel:n,saldati2896:pie?pie.saldati:0};};}catch(_e){return null;}}
 /* [giro 1903 · PO-2130] LA PLATEA E' FATTA DI PERSONE DIVERSE E VIVE. Le forme della gente seduta di spalle (giro 1751, sala stampa) escono da li' e
    servono anche alla serata di beneficenza, dove l'eroe parlava a una sala vuota. _vivi1903: ognuno si muove per conto suo (testa che gira e si
    abbassa sugli appunti, busto che si sposta appena), tempi e fasi diversi; sono matrici di istanze: nessun disegno in piu'. Rosso __CPM_NO_G1903. */
