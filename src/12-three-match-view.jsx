@@ -3300,9 +3300,34 @@ function _calza1745(geom,S){if(!geom||!geom.attributes.position||!geom.attribute
   const F=new Int32Array(S*S),giro=(M,f)=>{let fi=0;for(let o=0;o<S*S;o++)if(M[o])F[fi++]=o;for(let c=0;c<fi;c++){const o=F[c],u=o%S;for(const m of [u>0?o-1:-1,u<S-1?o+1:-1,o-S,o+S])if(m>=0&&m<S*S&&!M[m]){M[m]=M[o];f(m,o);F[fi++]=m;}}},da=new Int32Array(S*S);
   giro(g,(m,o)=>{h[m]=h[o];k[m]=k[o];});for(let o=0;o<S*S;o++)da[o]=o;giro(pieno,(m,o)=>{da[m]=da[o];});
   return {h,k,g,da};}
+/* [giro 2921 · PO-3148, rosso __CPM_NO_G2921] GLI ABITI GIA' DISEGNATI SI RIUSANO FRA UNA SCENA E L'ALTRA. Misurato (banco, CPU x2, sonda
+   tocco -> prima immagine senza velo): la parata si apre in 27,8 s e alla seconda apertura ancora in 24,2; il pezzo piu' grosso sotto il velo e'
+   il disegno pixel per pixel di tute, giacche, felpe e giubbotti (_giaccaTex573: 5,2 s su 21,5 di JavaScript), rifatto a ogni scena perche'
+   la cache stava dentro il kit della scena e la chiave portava l'uuid della geometria, che cambia a ogni montaggio. Le sette trame della
+   parata sono identiche fra le due aperture (stesso abito, stessi colori, stessa geometria per contenuto). Qui la tela finita resta in una
+   cache della pagina, con chiave sul CONTENUTO (abito, colori, interruttori del disegno, impronta di posizioni, uv e indici della geometria):
+   a ogni scena una CanvasTexture nuova sulla stessa tela, stessi parametri, stessi pixel. Tetto 48 MB di tele (le piu' vecchie escono). */
+const _TELE2921=new Map();let _TELE2921B=0;const _IMP2921=new WeakMap();
+function _g2921(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2921);}catch(_e){return true;}}
+function _impronta2921(geom){if(!geom||!geom.attributes)return '';let v=_IMP2921.get(geom);if(v)return v;let h=2166136261,h2=5381,n=0;/* i bit esatti dei numeri (non arrotondati): due corpi con la stessa impronta danno la stessa mappa al bit; due hash da 32 bit */
+  const mix=a=>{if(!a)return;const A0=a.array,A=(A0 instanceof Float32Array)?new Uint32Array(A0.buffer,A0.byteOffset,A0.length):A0;n+=A.length;for(let i=0;i<A.length;i++){const u=A[i]|0;h=Math.imul(h^u,16777619);h2=(Math.imul(h2,33)+u)|0;}h=Math.imul(h^A.length,16777619);};
+  mix(geom.attributes.position);mix(geom.attributes.uv);mix(geom.index);v=n+':'+(h>>>0)+':'+(h2>>>0)+':'+(geom.attributes.position?geom.attributes.position.array.constructor.name:'');_IMP2921.set(geom,v);return v;}
+/* [giro 2921] forma degli strati degli abiti dei ruoli, per corpo + stile + interruttori (tetto 32 MB, la piu' vecchia esce per prima) */
+const _FORMA2921=new Map();let _FORMA2921B=0;
+function _kForma2921(geom,S,C,abito,g2890){if(!_g2921()||!geom)return null;try{const W=window;return [_impronta2921(geom),S,abito,C.stile,C.banda?1:0,g2890?1:0,_g2890()?1:0,_g2891()?1:0,_g2892()?1:0,_g2050()?1:0,_g2926()?1:0,W.__CPM_NO_G1106?1:0,W.__CPM_NO_G2856?1:0,W.__CPM_NO_G2854?1:0,W.__CPM_NO_G2857?1:0,W.__CPM_NO_G2872?1:0].join('|');}catch(_e){return null;}}
+function _prendiForma2921(k){const e=_FORMA2921.get(k);if(!e)return null;_FORMA2921.delete(k);_FORMA2921.set(k,e);try{const W=window.__CPM_T2921||(window.__CPM_T2921={presi:0,fatti:0,mb:0});W.forme=(W.forme||0)+1;}catch(_e){}return e;}
+function _mettiForma2921(k,e){const b=e.o.length*14;if(b>32e6)return;_FORMA2921.set(k,e);_FORMA2921B+=b;while(_FORMA2921B>32e6&&_FORMA2921.size>1){const [k0,e0]=_FORMA2921.entries().next().value;_FORMA2921.delete(k0);_FORMA2921B-=e0.o.length*14;}
+  try{const W=window.__CPM_T2921||(window.__CPM_T2921={presi:0,fatti:0,mb:0});W.formeFatte=(W.formeFatte||0)+1;W.formeMb=Math.round(_FORMA2921B/1e5)/10;}catch(_e){}}
+/* testimone solo collaudo (__CPM_H2921): impronta della tela usata, disegnata o presa dalla cache, per il confronto fra i due bracci */
+function _h2921(abito,C,cf){try{if(typeof window==='undefined'||!window.__CPM_H2921)return;const a=cf.getContext('2d').getImageData(0,0,cf.width,cf.height).data;let h=2166136261;for(let i=0;i<a.length;i++)h=Math.imul(h^a[i],16777619);(window.__CPM_H2921L=window.__CPM_H2921L||[]).push([abito,JSON.stringify(C),cf.width,h>>>0]);}catch(_e){}}
+function _prendi2921(k){const e=_TELE2921.get(k);if(!e)return null;_TELE2921.delete(k);_TELE2921.set(k,e);try{if(typeof window!=='undefined'){const W=window.__CPM_T2921||(window.__CPM_T2921={presi:0,fatti:0,mb:0});W.presi++;}}catch(_e){}return e;}
+/* la tela disegnata viene ritoccata dopo (stemma, sponsor, maniche): si tiene una COPIA fatta subito, e ogni scena ne riceve una copia sua */
+function _copia2921(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c;}
+function _metti2921(k,cf,ud){const b=(cf.width*cf.height*4)||0;cf=_copia2921(cf);_TELE2921.set(k,{cf,ud});_TELE2921B+=b;while(_TELE2921B>48e6&&_TELE2921.size>1){const [k0,e0]=_TELE2921.entries().next().value;_TELE2921.delete(k0);_TELE2921B-=(e0.cf.width*e0.cf.height*4)||0;}
+  try{if(typeof window!=='undefined'){const W=window.__CPM_T2921||(window.__CPM_T2921={presi:0,fatti:0,mb:0});W.fatti++;W.mb=Math.round(_TELE2921B/1e5)/10;}}catch(_e){}}
 function kitCG489(_hyperKitMaterialCache){
       const _shirtGeoMapCache=new Map();
-      const _shirtGeoMap=(geom,S)=>{const k=geom.uuid+'|'+S;if(_shirtGeoMapCache.has(k))return _shirtGeoMapCache.get(k);let out=null;try{if(S>512&&typeof window!=='undefined')window.__CPM_MAPPE1024=(window.__CPM_MAPPE1024|0)+1;}catch(_eT){}/* [mister in tuta] testimone: quante mappe del busto a 1024 (solo la giacca del 581) sono state calcolate */const _t0=performance.now();
+      const _shirtGeoMap=(geom,S)=>{const k=(_g2921()?_impronta2921(geom)||geom.uuid:geom.uuid)+'|'+S;/* [giro 2921] corpi uguali (stessi vertici al bit) = stessa mappa: per impronta, non per copia */if(_shirtGeoMapCache.has(k))return _shirtGeoMapCache.get(k);let out=null;try{if(S>512&&typeof window!=='undefined')window.__CPM_MAPPE1024=(window.__CPM_MAPPE1024|0)+1;}catch(_eT){}/* [mister in tuta] testimone: quante mappe del busto a 1024 (solo la giacca del 581) sono state calcolate */const _t0=performance.now();
         try{const pa=geom.attributes.position,ua=geom.attributes.uv,ix=geom.index;if(!pa||!ua)return null;const n=pa.count;
           let cx=0,cz=0,cn=0,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;for(let i=0;i<n;i++){const X=pa.getX(i);if(X<mnx)mnx=X;if(X>mxx)mxx=X;const Y=pa.getY(i);if(Y<mny)mny=Y;if(Y>mxy)mxy=Y;}
           const W=mxx-mnx,H=mxy-mny,mid=(mxx+mnx)/2;for(let i=0;i<n;i++){if(Math.abs(pa.getX(i)-mid)<W*0.2){cx+=pa.getX(i);cz+=pa.getZ(i);cn++;}}if(!cn)return null;cx/=cn;cz/=cn;
@@ -3561,7 +3586,7 @@ function kitCG489(_hyperKitMaterialCache){
         for(let pass=0;pass<2;pass++)for(const orizz of [true,false])for(const A of [cs,sn,hh,xx,w])scorri(A,orizz);
         const th=new Float32Array(g.th),hy=new Float32Array(g.hy),ax=new Float32Array(g.ax);for(let o=0;o<N;o++){if(g.cov[o]!==1||!(w[o]>0))continue;if(bordo){const p=Math.max(0,Math.min(1,(w[o]/Math.pow(2*R+1,4)-0.55)/0.4,(0.05-Math.abs(hh[o]/w[o]-g.hy[o]))/0.035)),k=p*p*(3-2*p),j=(1-k)*w[o];th[o]=Math.atan2(sn[o]*k+Math.sin(g.th[o])*j,cs[o]*k+Math.cos(g.th[o])*j);hy[o]=hh[o]/w[o]*k+g.hy[o]*(1-k);ax[o]=xx[o]/w[o]*k+g.ax[o]*(1-k);continue;}th[o]=Math.atan2(sn[o],cs[o]);hy[o]=hh[o]/w[o];ax[o]=xx[o]/w[o];}
         const out=Object.assign({},g,{th,hy,ax,liscia581:R});_lisce581.set(g,out);return out;};
-      const _giaccaTex573=(C,abito,geom)=>{const key=[abito,C.stile?C.stile+C.camicia:'',C.giacca,C.cravatta,C.profilo,geom?geom.uuid:''].join('|');if(_abitoTex573.has(key))return _abitoTex573.get(key);
+      const _giaccaTex573=(C,abito,geom)=>{const key=[abito,C.stile?C.stile+C.camicia:'',C.giacca,C.cravatta,C.profilo,geom?geom.uuid:''].join('|');if(_abitoTex573.has(key))return _abitoTex573.get(key);let k2921=null;if(_g2921()){try{const W=typeof window!=='undefined'?window:{};k2921=[abito,JSON.stringify(C),_g2890()?1:0,_g2891()?1:0,_g2892()?1:0,_g2050()?1:0,W.__CPM_NO_G581?1:0,W.__CPM_NO_G1106?1:0,W.__CPM_NO_G2856?1:0,_impronta2921(geom)].join('|');const e=_prendi2921(k2921);if(e){const cc=_copia2921(e.cf);_h2921(abito,C,cc);const t=new THREE.CanvasTexture(cc);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData=Object.assign({},e.ud);_abitoTex573.set(key,t);return t;}}catch(_e){k2921=null;}}
         /* [giro 581 PO-766 «migliora il mister e relativo vestito»] il disegno si fa a 1024 e si riduce a 512 (4 campioni per texel): i bordi
            del V, dei revers e della cravatta non sono piu' a scalini. Rosso __CPM_NO_G581 (disegno diretto a 512, quello del 573). */
         const SS581=(abito!=='giacca'||(typeof window!=='undefined'&&window.__CPM_NO_G581))?1:2;/* solo la giacca: la tuta del 573 ha righe dritte e resta com'era (giro 1106: i suoi bordi si sfumano sotto, senza mappe a 1024) */
@@ -3590,9 +3615,17 @@ function kitCG489(_hyperKitMaterialCache){
           /* [giro 1902 · PO-2129] gli abiti dei ruoli: si disegnano a strati, ognuno una distanza dal suo bordo (sfumata dal giro 1106) */
           if(C.stile){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W2=window.__CPM_STILI1902||(window.__CPM_STILI1902={});W2[C.stile]=(W2[C.stile]||0)+1;}const L=strati1902(C,{G,P,W,K}),Q=[0,0,0];const gp=g2890?g0:g/* [giro 2890] sul piano del petto altezza e distanza dal centro sono esatte cosi' come sono: lisciarle le storce */;const fF=q=>(gp.hy[q]-hT0)/Math.max(1e-4,hT-hT0);
             const fd=L.map(l=>q=>{const t=gp.th[q],v=Math.abs(t)<Math.PI/2;if(cov[q]!==1||(l.d===1&&!v)||(l.d===2&&v))return 1;return l.f(fF(q),Math.min(Math.abs(t),Math.PI-Math.abs(t)),t,gp.ax[q]/Math.max(1e-4,hT-hT0));});
-            for(let o=0;o<N;o++){if(!cov[o])continue;const nz=1+0.03*(((Math.imul(o^(o>>>7),2654435761)>>>0)%1000)/1000-0.5)*2;for(let c=0;c<3;c++)Q[c]=Math.min(255,G[c]*nz);
-              if(cov[o]===1)for(let i=0;i<L.length;i++){const d=fd[i](o);if(d>0.06)continue;const k=d<-0.06?1:cop1106(o,fd[i]);if(k>0){const c=L[i].c;for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;}}
+            /* [giro 2921 · PO-3148] la FORMA degli strati (quale strato copre quale texel e quanto) dipende dal corpo e dallo stile, non dai colori: si calcola
+               una volta e si riusa per gli altri colori (matrimonio: quattro abiti, 3,6 s l'uno a CPU x2). Stessi numeri in doppia precisione, stessi pixel. */
+            const kf=_kForma2921(geom,S,C,abito,g2890);let F=kf?_prendiForma2921(kf):null;
+            if(F){const EO=F.o,EI=F.i,EK=F.k,NE=EO.length;let e=0;for(let o=0;o<N;o++){if(!cov[o])continue;const nz=1+0.03*(((Math.imul(o^(o>>>7),2654435761)>>>0)%1000)/1000-0.5)*2;for(let c=0;c<3;c++)Q[c]=Math.min(255,G[c]*nz);
+              while(e<NE&&EO[e]===o){const c=L[EI[e]].c,k=EK[e];for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;e++;}
               put(o,Q);}}
+            else{const RO=kf?[]:null,RI=kf?[]:null,RK=kf?[]:null;
+            for(let o=0;o<N;o++){if(!cov[o])continue;const nz=1+0.03*(((Math.imul(o^(o>>>7),2654435761)>>>0)%1000)/1000-0.5)*2;for(let c=0;c<3;c++)Q[c]=Math.min(255,G[c]*nz);
+              if(cov[o]===1)for(let i=0;i<L.length;i++){const d=fd[i](o);if(d>0.06)continue;const k=d<-0.06?1:cop1106(o,fd[i]);if(k>0){const c=L[i].c;for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;if(RO){RO.push(o);RI.push(i);RK.push(k);}}}
+              put(o,Q);}
+            if(RO)_mettiForma2921(kf,{o:Uint32Array.from(RO),i:Uint16Array.from(RI),k:Float64Array.from(RK)});}}
           else for(let o=0;o<N;o++){if(!cov[o])continue;
             if(cov[o]===2){/* manica corta della maglia: tutta giacca; nella tuta un profilo sopra la spalla */if(abito==='tuta'){const k=cop1106(o,dMan1106);put(o,k>0?mix1106(G,P,k):G);if(k>=0.5)disegnati++;}else put(o,G);continue;}
             const t=th[o],a=Math.min(Math.abs(t),Math.PI-Math.abs(t)),dav=Math.abs(t)<Math.PI/2,f=(hy[o]-hT0)/Math.max(1e-4,hT-hT0);
@@ -3637,7 +3670,7 @@ function kitCG489(_hyperKitMaterialCache){
           x.putImageData(img,0,0);}
         let cf=c;if(SS581>1){cf=document.createElement('canvas');cf.width=cf.height=512;const xf=cf.getContext('2d');xf.imageSmoothingEnabled=true;try{xf.imageSmoothingQuality='high';}catch(_e){}xf.drawImage(c,0,0,512,512);disegnati=Math.round(disegnati/(SS581*SS581));}
         if(g1024&&g0&&geom){_shirtGeoMapCache.delete(geom.uuid+'|'+S);_lisce581.delete(g0);}/* [giro 2890] la mappa a 1024 serve una volta sola: non resta in memoria */
-        const t=new THREE.CanvasTexture(cf);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData={disegnati573:disegnati,mappa573:!!g,campioni581:SS581*SS581,dettagli581:D581};_abitoTex573.set(key,t);return t;};
+        const t=new THREE.CanvasTexture(cf);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData={disegnati573:disegnati,mappa573:!!g,campioni581:SS581*SS581,dettagli581:D581};_abitoTex573.set(key,t);if(k2921)_metti2921(k2921,cf,t.userData);_h2921(abito,C,cf);return t;};
       /* copia ricolorata delle trame del corpo (tramaTuta457 del giro 457/465) + la MASCHERA di cio' che e' stato vestito, per la pelle */
       const _trama573=(base,colore,tipo,scarpa,mesh)=>{try{const im=base&&base.image;if(!im||!(im.width>0))return null;const _mm=((tipo==='braccia'&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_GMANI))||(tipo==='gambe'&&scarpa&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G1049)))?mesh:null;/* [giro 1049] anche le gambe: la scarpa si prende dalle ossa del piede (vedi sotto) */const _mms=Array.isArray(_mm)?_mm:(_mm?[_mm]:[]);/* [giro 1087 · PO-1318 provv.] gambe sinistra e destra insieme: una trama sola per le due (le scarpe di entrambe dalle ossa dei piedi), non una a testa. Rosso __CPM_NO_G1087 */const key=[base.uuid,colore,tipo,scarpa||'',_mms.map(q=>{const g=q&&((q.userData&&q.userData.geo581)||q.geometry);return g?g.uuid:'';}).sort().join('+')].join('|');if(_abitoTex573.has(key))return _abitoTex573.get(key);
         const S=Math.min(512,im.width),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.drawImage(im,0,0,S,S);
