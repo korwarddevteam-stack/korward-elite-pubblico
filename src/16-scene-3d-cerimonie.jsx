@@ -4119,7 +4119,13 @@ function _pos502x(geo,M){const S=TESTE470,T=THREE,P0=geo.attributes.position,Cc=
 /* [giro 502] le posizioni della chioma prima della corporatura dipendono solo da figurina e livello: si calcolano una volta (anche dalla
    pre-cottura, senza corpo) e si ricordano col resto della testa, su disco compreso */
 function _pos502(geo,M){const G=TESTE470.geo;let lod=null;for(const l of ['lod0','lod1','lod2'])if(G[l]===geo)lod=l;/* per identita': la geometria derivata non ha il numero di vertici del corpo (S.LOD) */if(!_v502()||!lod)return _pos502x(geo,M);const C=M.pos502||(M.pos502={});if(!C[lod])C[lod]=_pos502x(geo,M);return C[lod];}
+/* [giro 3070 · PO-3297] il collo della testa scende nel colletto; prima si fissa la testa neutra coi punti interi, cosi' un volto e' lo stesso preparato prima o dopo la maglia (il banco teste-470
+   carica solo questo blocco: senza maglia non c'e' colletto) */
+function _collo3070(geo){if(typeof _collo1740!=='function')return;if(!(typeof window!=='undefined'&&window.__CPM_NO_G3070)&&geo.userData&&!geo.userData.sotto1740&&_COL1740.sc)try{_neutro474(geo);}catch(_e){}_collo1740(geo);}
 function _chioma470(geo,M,kf){const S=TESTE470,T=THREE,n=geo.attributes.position.count,P502=_pos502(geo,M),pos=new Float32Array(P502.pos);let mosso=P502.mosso;
+  /* [giro 3070 · PO-3297] testa calcolata prima del taglio sotto il colletto (src/11, _collo1740): il collo scende adesso. Chi e' gia' sceso (piu' vicino al punto nuovo che al vecchio) non si tocca */
+  const s70=geo.userData&&geo.userData.sceso3070;if(s70&&!(typeof window!=='undefined'&&window.__CPM_NO_G3070)){const I=s70.i,P=s70.p;let n70=0;for(let k=0;k<I.length;k++){const i=I[k]*3,o=k*6;let a=0,b=0;for(let c=0;c<3;c++){a+=(pos[i+c]-P[o+c])**2;b+=(pos[i+c]-P[o+3+c])**2;}
+      if(a<b){for(let c=0;c<3;c++)pos[i+c]+=P[o+3+c]-P[o+c];n70++;}}geo.userData.scesi3070=n70;}
   /* [giro 491] il fattore inverso della corporatura (_corp491): pieno dal mento in su, nullo alla base del collo (la cucitura col corpo resta dov'e') */
   if(kf){const fx=1/kf.kx,fz=1/kf.kz;for(let i=0;i<n;i++){const t=_ss470(1.43,1.52,pos[i*3+1]);if(t<=0)continue;pos[i*3]=S.CX+(pos[i*3]-S.CX)*(1+(fx-1)*t);pos[i*3+2]=S.CZ+(pos[i*3+2]-S.CZ)*(1+(fz-1)*t);}}
   /* [giro 520 · PO-736] ATTRIBUTI PROPRI PER OGNI CHIOMA (rosso __CPM_NO_G520 = condivisi come prima). Prima la chioma metteva nella sua
@@ -4410,7 +4416,7 @@ function _veste470(av){try{const U=av&&av.userData&&av.userData.testa470;if(!U||
       const _met1612=()=>{m.material=Array.isArray(m.material)?nx:nx[0];},_lod1612=_lod470(m.userData.geo0_470||m.geometry),
         _ora1612=!_lod1612||!!(S.geo[_lod1612]&&S.geo[_lod1612].isBufferGeometry)||(typeof window!=='undefined'&&!!window.__CPM_NO_G1612);if(_ora1612)_met1612();
       if(!m.userData.geo0_470)_nasc508(m.userData,'geo0_470',m.geometry);const lod=_lod470(m.userData.geo0_470);if(!lod||m.userData.chioma470===U.n)return;m.userData.chioma470=U.n;
-      _geo470(lod,geo=>{const U2=av.userData.testa470;if(!U2||U2.n!==U.n)return;try{if(typeof _collo1740==='function')_collo1740(geo);/* il banco teste-470 carica solo questo blocco */const kf491=_corp491(m);if(typeof _colletto1817==='function')_colletto1817(av,geo,m);/* [giro 1817] */m.geometry=_chioma470(geo,U2.mod,kf491);if(!_ora1612)_met1612();U2.g491=kf491||U2.g491||null;U2.geo=(U2.geo||0)+1;if(lod!=='lod2')_nodo470(av,m,U2);_ricci478(av,m,U2,lod);_ciocche2764(av,m,U2,lod);_tenda624(av,m,U2,lod);}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}});});
+      _geo470(lod,geo=>{const U2=av.userData.testa470;if(!U2||U2.n!==U.n)return;try{_collo3070(geo);const kf491=_corp491(m);if(typeof _colletto1817==='function')_colletto1817(av,geo,m);/* [giro 1817] */m.geometry=_chioma470(geo,U2.mod,kf491);if(!_ora1612)_met1612();U2.g491=kf491||U2.g491||null;U2.geo=(U2.geo||0)+1;if(lod!=='lod2')_nodo470(av,m,U2);_ricci478(av,m,U2,lod);_ciocche2764(av,m,U2,lod);_tenda624(av,m,U2,lod);}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}});});
     return fatti;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_ERR470=String(_e&&_e.stack||_e);}catch(_e2){}return 0;}}
 /* «lunghi raccolti»: il NODO dietro la testa. Geometria nostra (icosfera con rilievo di ciocche, 320 triangoli), figlia dell'osso della testa. */
 function _g2739(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2739);}
