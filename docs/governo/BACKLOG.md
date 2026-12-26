@@ -1165,6 +1165,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3117 | 26/12 | giro 2890: la giacca del presidente ha risvolti con la tacca | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
 | PO-3118 | 26/12 | giro 2891: camice del medico e polo del fisioterapista dritti | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
 | PO-2710 | 26/12 | giro 2483: guardiano memoria: nessuna scena finita resta viva | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3091 | 26/12 | giro 2864: quando tiri i compagni lasciano libera la linea fino alla porta | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-3092 | 26/12 | giro 2865: il compagno che servi vicino alla porta tira da più lontano, con la linea libera | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-3119 | 26/12 | giro 2892: giubbotto con colletto e cerniera, felpa col cappuccio, maglione a coste | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-3120 | 26/12 | giro 2893: la tuta del club ha tasche con la cerniera e colletto alto | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-3121 | 26/12 | giro 2894: i calzoncini hanno la banda del club lungo il fianco | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-3122 | 26/12 | giro 2895: chi è in tuta o in abito ha scarpe vere con suola e lacci | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
+| PO-2711 | 26/12 | giro 2484: colori-2298 misura il costo colore con chiamate dirette | giro (treno 26/12) | FATTO — su main con la 7.999.734 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
