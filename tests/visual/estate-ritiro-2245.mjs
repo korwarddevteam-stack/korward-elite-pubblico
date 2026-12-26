@@ -5,7 +5,7 @@
    B  nel diario l'estate stia prima del ritiro
    C  alla fine non resti nessun passo in sospeso
    D  «Veloce» e «Completa» lascino lo stesso giocatore dopo estate e ritiro (morale, forma, fatica, fiducia, intesa, attributi)
-   Verde: tutto a posto. Rosso (--rosso, __CPM_NO_G2245): «Veloce» deve cadere. --misura: le quattro estati, effetti stampati. CPM_FOTO=1 = foto. */
+   Verde: tutto a posto. Rosso (--rosso, __CPM_NO_G2245 e __CPM_NO_G3086: dal giro 3086 si parte dai passi, il difetto vive solo nella schermata unica): «Veloce» deve cadere. --misura: le quattro estati, effetti stampati. CPM_FOTO=1 = foto. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'fs';
 const ROSSO = process.argv.includes('--rosso'), MIS = process.argv.includes('--misura'), OUT = 'out/estate-ritiro-2245'; if (process.env.CPM_FOTO) fs.mkdirSync(OUT, { recursive: true });
@@ -16,7 +16,7 @@ const save = { phase: 'career', player: { name: 'Prova Estate', nation: 'Italia'
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const err = [];
 async function apri(modo, estate) {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, deviceScaleFactor: process.env.CPM_FOTO ? 2 : 1, isMobile: true, hasTouch: true }); await installCdnRoutes(page); page.on('pageerror', e => err.push(e.message.slice(0, 160)));
-  await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_V425 = 1; if (r) window.__CPM_NO_G2245 = 1; localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [save, ROSSO]);
+  await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_V425 = 1; if (r) { window.__CPM_NO_G2245 = 1; window.__CPM_NO_G3086 = 1; } localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [save, ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
   await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 });
