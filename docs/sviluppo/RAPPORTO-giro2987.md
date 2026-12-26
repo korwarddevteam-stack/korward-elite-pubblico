@@ -9,4 +9,6 @@ campo 2D sparisce fra le azioni sono i «soli momenti salienti» (seguito del gi
 - La scelta non resta per la partita dopo (provato: voce C del guardiano).
 - Provati anche, campo in vista: ingresso dalla panchina (forzato col gancio di collaudo) e ripresa dopo la ricarica della pagina a meta' partita, con
   un salvataggio della 7.999.729 (non della 740).
+- Verdi: salienti-2987, salienti-243, tocco-doppio-2985, tasti-498, design-system, tema-unico, mappa-unica. NON girati: gate completo, partita-vera.
+- `passaggio-476` e' ROSSO qui sul banco, ma cade negli stessi punti e con gli stessi modi (2d,2d,-,2d) anche sulla 1b0703e6 e sulla 743 (b79cbb22): non viene da questo giro. Resta da capire: legge il modo del tasto 150 ms dopo il tocco.
 - Rosso `__CPM_NO_G2987`. Guardiano `npm run salienti-2987` (verde + rosso, 384x758, 384x853, 360x640 testo grande). Foto in project-files giri/2987.
