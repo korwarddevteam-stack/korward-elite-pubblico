@@ -92,7 +92,7 @@ async function braccio(rosso) {
   const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   const monta = await apri(p); const s1 = monta ? await misura(p) : null;
   const car = s1 ? Object.values(s1.eventi).reduce((a, e) => a + e.file.filter(f => f.caricato).length, 0) : 0;
-  const lv = s1 ? Object.entries(s1.eventi).flatMap(([k, e]) => e.file.filter(f => f.caricato && !(f.picco_db <= -1 && f.picco_db >= -40)).map(f => `${f.n} ${f.picco_db}`)) : [];
+  const lv = s1 ? Object.entries(s1.eventi).flatMap(([k, e]) => e.file.filter(f => f.caricato && !f.compresso /* [giro 2974] musiche decodificate solo quando suonano: il livello lo giudica il registro (controllo statico) */ && !(f.picco_db <= -1 && f.picco_db >= -40)).map(f => `${f.n} ${f.picco_db}`)) : [];
   /* ogni evento del catalogo, suonato: deve partire da FILE (contatore della sonda) */
   let daFile = [], nonDaFile = [];
   if (s1) {
