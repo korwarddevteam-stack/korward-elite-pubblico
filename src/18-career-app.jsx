@@ -3037,8 +3037,9 @@ const getThisWeekMatchday=()=>{
                     diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"milestone",e:"🧑‍💼",headline:`Verifica trimestrale: ${_m660.perf==="excellent"?"ottima forma":"media forma"}`,body:`W.${p.week||1} — risposta: "${ch.txt}"`,color:_m660.perf==="excellent"?TH.txGreen:_m660.perf==="bad"?"#dc2626":"#ca8a04"}]),
                   }));
                   setMonthlyReviewModal(null);
+                  const _tua2797=_F2794()&&salta163&&salta163.fase==="corsa";if(_tua2797)setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,tua:1,txt:"Verifica del mister: "+String(ch.txt||"")}]}:s);
                   conto2243({event:{e:"🧑‍💼",txt:"«"+String(_m660.line||"")+"»"},chi:"Verifica del mister",scelta:String(ch.txt||""),eff:effetti2243(player,ef)});/* [giro 2243] */
-                  const cts=(ef.coachTrust||0);notify(`${corto2457(ch.txt,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
+                  const cts=(ef.coachTrust||0);if(!_tua2797)/* nella corsa la risposta e' gia' nell'elenco: l'avviso copriva una riga */notify(`${corto2457(ch.txt,30)} ${cts>0?"→ +"+cts+" fiducia":cts<0?"→ "+cts+" fiducia":""}`,cts>0?TH.success:cts<0?TH.danger:TH.muted);
   };
   /* [giro 660 · PO-851] durante la corsa passano da sole le finestre di ROUTINE (opzione consigliata, scheda al PO 05/12):
      la verifica del mister (torna ogni ~8 settimane: 9 fermate su 3 stagioni misurate), gli sponsor e le offerte economiche
@@ -3178,7 +3179,10 @@ const getThisWeekMatchday=()=>{
     try{const mh=_g1013()?_mhCorsa1013(st):(player.matchHistory||[]).slice(st.mh0||0).filter(m=>m&&!m.national);
       const v=mh.filter(m=>m.won).length,n=mh.filter(m=>m.drew).length,pe=mh.length-v-n,g=mh.reduce((s,m)=>s+(m.goals||0),0),a=mh.reduce((s,m)=>s+(m.assists||0),0);
       const sett=((player.season||1)-(st.s0||player.season||1))*38+(player.week||1)-(st.w0||player.week||1);
-      setSaltaFine163({motivo,sett,partite:mh.length,v,n,pe,g,a,scelte:(st.scelte||[]).slice(-6),...(extra||{}),...(_g1243()?{rec1243:riepilogoCorsa1243(st.foto1243,player,mh)}:{})});
+      /* [giro 2797] una settimana sola: il risultato si legge subito in cima, senza un altro riquadro */
+      const _una2797=_F2794()&&motivo==="settimana scelta"&&sett===1&&mh.length===1?mh[0]:null;
+      if(_una2797){const m=_una2797;NOTA2797.sw=(player.season||1)+"|"+(player.week||1);NOTA2797.q=Date.now();NOTA2797.k=m.won?"v":m.drew?"n":"p";NOTA2797.txt=(m.won?"Vinta ":m.drew?"Pari ":"Persa ")+m.homeScore+"-"+m.awayScore+(m.isHome===false?" sul campo di ":m.isHome?" in casa con ":" con ")+(m.opponent||"l'avversario")+(m.goals?(m.goals===1?", un gol tuo":", "+m.goals+" gol tuoi"):"")+(m.assists?(m.assists===1?", un assist tuo":", "+m.assists+" assist tuoi"):"");}
+      if(!_una2797||(st.scelte||[]).some(c=>!c.tua))setSaltaFine163({motivo,sett,partite:mh.length,v,n,pe,g,a,scelte:(st.scelte||[]).filter(c=>!c.tua).slice(-6),...(extra||{}),...(_g1243()?{rec1243:riepilogoCorsa1243(st.foto1243,player,mh)}:{})});
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_SALTA153=window.__CPM_SALTA153||[]).push({motivo,s:player.season||1,w:player.week||1,sett,partite:mh.length,passi:_salta163Ref.current.passi,auto:(st.scelte||[]).length,...(extra||{})});}catch(_e){}}
     }catch(_e){setSaltaFine163({motivo,sett:0,partite:0,v:0,n:0,pe:0,g:0,a:0,scelte:[]});}
     if(typeof recupera2588==="function"&&recupera2588(player,st.s0,st.w0)!==player)setPlayer(p=>recupera2588(p,st.s0,st.w0));/* [giro 2590] la corsa ha saltato il brindisi del presidente: lo si ritrova a questa stessa fermata, nessuna fermata in piu' */
@@ -3229,7 +3233,7 @@ const getThisWeekMatchday=()=>{
   }catch(_e){return true;}return false;};
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
-      const R=_salta163Ref.current;const _p3d=_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
+      const R=_salta163Ref.current;const _chiede2797=_F2794()&&!!(monthlyReviewModal||careerMomentModal);/* [giro 2797] nel filo la verifica del mister e i momenti della tua storia li decidi tu anche durante il salto: la corsa aspetta la risposta e riparte */const _p3d=_chiede2797||_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
       /* [giro 2120] il «Ferma» fisso compare solo se quello della card e' coperto da qualcosa (una finestra, una scena): prima bastava
          una finestra APERTA nello stato, anche quella che la corsa sceglie da sola senza mostrarla, e i «Ferma» a schermo erano due */
       if(_g2120()){try{const fb=document.querySelector('[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
@@ -10306,7 +10310,7 @@ const getThisWeekMatchday=()=>{
           </Modal>
       )}
 
-      {_gFerma()&&!(_fil&&scelta2569)/* [giro 2797] con una scena che ti chiede una scelta un solo comando: la scelta */&&salta163&&salta163.fase==="corsa"&&(!_g2120()||coperta2120)&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
+      {_gFerma()&&!(_fil&&(scelta2569||monthlyReviewModal||careerMomentModal))/* [giro 2797] con una scena che ti chiede una scelta un solo comando: la scelta */&&salta163&&salta163.fase==="corsa"&&(!_g2120()||coperta2120)&&((scena163&&scena163!=="nascosta")||weekLiveModal||showMatchPrompt||coachDecision||interviewModal||careerMomentModal||milestoneModal)&&(<div data-cpm="salta163-ferma-fisso" style={{position:"fixed",left:SP.lg,right:SP.lg,bottom:"calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",zIndex:10060,display:"flex",justifyContent:"center",pointerEvents:"none"}}>
         {/* [Antonio 15/12 «sembra accavallarsi in maniera non armonica»] niente fondo nero col filo bianco e niente doppione con la card: il tasto fisso c'e' solo dove la card non si vede (scena 3D, finestre) ed e' una pillola del tema (fondo card, filo card, testo del brand, ombra morbida) */}
         {(scena163&&scena163!=="nascosta"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1242))?(/* [giro 1242 · PO-1469, 22/12] sopra una scena 3D la corsa e' IN PAUSA e lo dice: stato a sinistra, «Ferma» piccolo a destra (prima la pillola «Ferma il salto» faceva credere che le settimane scorressero sotto la scena) */
           <div data-cpm="salta1242-pausa" role="status" style={{pointerEvents:"auto",width:"100%",maxWidth:380,minHeight:52,boxSizing:"border-box",display:"flex",alignItems:"center",gap:SP.md,padding:"6px 6px 6px "+SP.lg+"px",borderRadius:RAD.lg,border:"1px solid "+TH.cardBorder,background:TH.card,boxShadow:"0 4px 16px rgba(0,0,0,0.35)"}}>
@@ -11585,13 +11589,13 @@ const getThisWeekMatchday=()=>{
                 :<div data-cpm="salta163-motivo" style={{fontSize:FS.small,color:TH.muted,textAlign:"center",marginTop:SP.xs}}>{_g2544(2547)?("«Vai al prossimo momento» in pausa: "+_mot):_mot}</div>)}
             </>)}
             {_prev&&(x=>{if(!_fr2760)return x;_foglio2760=x;return null;})(<div data-cpm="salta163-conferma" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
-              {_fil?<div style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.5}}><b style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.2,marginBottom:4}}>Quanto vuoi andare avanti?</b>Le partite si giocano da sole e alle cose piccole rispondo io: poi ti dico quali. Mi fermo se arriva un'offerta, una scelta che conta o una partita importante.</div>:_isPro?<div style={{fontSize:FS.body,color:TH.text,lineHeight:1.5}}>Simulo le partite senza posta in gioco. <b>Mi fermo</b> sulla prossima partita che conta (derby, ex club, scontri diretti, traguardi, rientro, contratto, finali e coppe), su ogni scelta, offerta, rinnovo e momento della tua storia.</div>
+              {_fil?<div style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.5}}><b style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.2,marginBottom:4}}>Quante settimane vuoi saltare?</b>Le partite si giocano da sole. Alle domande di ogni giorno rispondo io, e contano: alla fine trovi l'elenco. Ti aspetto se parla il mister, se arriva un'offerta o un momento della tua storia, e prima delle partite importanti.</div>:_isPro?<div style={{fontSize:FS.body,color:TH.text,lineHeight:1.5}}>Simulo le partite senza posta in gioco. <b>Mi fermo</b> sulla prossima partita che conta (derby, ex club, scontri diretti, traguardi, rientro, contratto, finali e coppe), su ogni scelta, offerta, rinnovo e momento della tua storia.</div>
               :<div style={{fontSize:FS.body,color:TH.text,lineHeight:1.5}}>Simulo le partite di routine e scelgo da solo negli impulsi della settimana. <b>Mi fermo</b> su partite chiave, chiamate, mercato e fine stagione.</div>}
               {!(_fil&&!_prev.chiave)&&<div data-cpm="salta163-prossima" className="cpm-num" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_prev.chiave?("Con la classifica di oggi: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+", poi "+_prev.chiave.perche+" contro "+_prev.chiave.opp+" (sett. "+_prev.chiave.w+")."):("Con la classifica di oggi nessuna partita chiave da qui alla fine: "+_prev.routine+" partit"+(_prev.routine===1?"a":"e")+" simulat"+(_prev.routine===1?"a":"e")+".")}</div>}
               {/* [giro 1543 · PO-1770] col testo al 200% la spiegazione spingeva «Simula fino alla sett. N» sotto la striscia in basso: i tasti
                  della conferma restano attaccati al fondo visibile mentre la spiegazione scorre. Rosso __CPM_NO_G1543. */}
               {_g1013()?(<div data-g1013="tasti" data-cpm="salta163-piede1543" style={{display:"flex",flexDirection:"column",gap:SP.xs,...((typeof window!=="undefined"&&window.__CPM_NO_G1543)?{}:{position:"sticky",bottom:0,zIndex:3,padding:"10px 0 8px",background:_fil?TINTE.sup:_fr2760?TH.surface:`linear-gradient(to top, ${TH.bg} 78%, transparent)`})}}>
-                {_fil&&!_mot&&(q=>q.length?<div data-cpm="quante2797" style={{display:"flex",gap:SP.xs}}>{q.map(n=><Btn key={n} v="secondary" style={{flex:"1 1 0",minWidth:0,minHeight:52,padding:"6px 4px",fontSize:FS.body,fontWeight:FW.bold,color:TINTE.oro,border:"1px solid "+TINTE.oro}} onClick={()=>_saltaAvvia163((player.week||1)+n)}>{n+" settimane"}</Btn>)}</div>:null)([2,4,8].filter(n=>(player.week||1)+n<(_prev.chiave?_prev.chiave.w:38)))}
+                {_fil&&!_mot&&(q=>q.length?<div data-cpm="quante2797" style={{display:"flex",gap:SP.xs}}>{q.map(n=><Btn key={n} v="secondary" style={{flex:"1 1 0",minWidth:0,minHeight:52,padding:"6px 4px",...fsTV(FS.title,FW.black),color:TINTE.oro,border:"1px solid "+TINTE.oro}} aria-label={n===1?"Una settimana":n+" settimane"} onClick={()=>_saltaAvvia163((player.week||1)+n)}>{n}</Btn>)}</div>:null)([1,2,4,8].filter(n=>(player.week||1)+n<=(n===1?37:(_prev.chiave?_prev.chiave.w:38)-1)))}
                 <Btn data-cpm="salta163-vai" v={_fil?"secondary":"primary"} fw size="lg" disabled={!!_mot} onClick={_mot?undefined:_saltaAvvia163}>{_fil?(_prev.chiave?"Fino alla partita che conta, sett. "+_prev.chiave.w:"Fino a fine stagione"):_prev.chiave?("⏩ Simula fino alla sett. "+_prev.chiave.w):"⏩ Simula fino a fine stagione"}</Btn>
                 <Btn data-cpm="salta163-annulla" v="ghost" fw onClick={()=>setSalta163(null)}>Annulla</Btn>
               </div>):(<div style={{display:"flex",gap:SP.sm}}>
@@ -11634,7 +11638,7 @@ const getThisWeekMatchday=()=>{
                       <span aria-hidden="true" style={{width:24,height:24,flex:"none",borderRadius:RAD.xs,border:"1px solid "+TINTE.sec,color:TINTE.sec,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption}}>✍️</span>
                       <span style={{display:"flex",flexDirection:"column",flex:1,minWidth:0}}>
                         <span style={{fontSize:FS.small,color:TINTE.testo,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(x.c.txt||"")}</span>
-                        <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{"Sett. "+(x.c.w||"?")+" · scelto da solo"}</span>
+                        <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{"Sett. "+(x.c.w||"?")+(x.c.tua?" · hai scelto tu":_fil?" · ho risposto io":" · scelto da solo")}</span>
                       </span>
                     </div>))}
                 </div>

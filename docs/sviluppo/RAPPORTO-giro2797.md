@@ -64,3 +64,9 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Nona prova (modelli 3D accesi, giudice diverso): intuitività 7, bellezza 7; soli menu 7,5 e 8; scene 3D 7 e 5,5. Lo scorrimento non funzionava per un mio errore nelle istruzioni: attributi e posto da titolare risultano «a metà» per questo.
 - Dalla prova: «Attributi ›» nella testa di «Tu»; la riga verde non sparisce più da sola (spostava i tasti); col testo grande la riga verde non è più tagliata a due righe; «Medi tra i due».
 - Giro 2799 (PO-3028), difetto anche del gioco di oggi: l'avviso prometteva «Fiducia del mister +8» e il valore restava fermo sotto il tetto dei risultati (giro 2099). Ora annuncia quello che resta davvero, e se è fermo dice che servono buone partite. Guardiano fiducia-2799, rosso `__CPM_NO_G2799`.
+
+## 26/12 mattina: correzioni dalla prova da giocatore sulla 7.999.734 (solo a interruttore acceso)
+- Settimana con partita simulata: 2 tocchi (freccia, «1»), misurato su stagione 2 settimana 23; prima 4-5, interfaccia di oggi 3-4. Il risultato si legge in cima.
+- Durante il salto la verifica del mister e i momenti della storia aspettano la risposta del giocatore; la finestra lo dice prima, l'elenco distingue «hai scelto tu» e «ho risposto io». Il comando «Salto in pausa» non sta piu' sopra le risposte.
+- La freccia ha la scritta in tutte le schede. La conferma dell'ultima scelta non resta la settimana dopo.
+- Guardiano `salto-2797` (verde e rosso).
