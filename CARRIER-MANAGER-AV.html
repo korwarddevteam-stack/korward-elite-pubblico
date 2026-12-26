@@ -82416,6 +82416,62 @@ function _addetto2606(T,o){o=o||{};const P=[],N=[],C=[];const col=new T.Color(),
     const m=new T.Mesh(mk(br),segn?new T.MeshLambertMaterial({vertexColors:true,emissive:0x220800}):mat);const ag=new T.Group();ag.position.set(s2*0.23,1.39,0);ag.add(m);G.add(ag);
     ag.rotation.z=s2*0.10;G.userData.braccia.push(ag);}
   SF.dispose();return G;}
+/* [giro 2903 · PO-3130, Antonio 26/12 «Spingi spingi» + «tutti i dettagli delle scene 3D»] L'AEREO DA VICINO. Difetti visti ingranditi alla camera del gioco:
+   le porte disegnate due volte una sull'altra e arrampicate sul tetto, sopra i finestrini; i finestrini accesi gialli su bianco (non si vedevano); la fascia del club a
+   scalini; le ali erano tavole spesse 32 cm che scendevano verso la punta (segno della rotazione) con le alette staccate di un metro; la nuvola era una striscia rosa
+   continua a mezzo cielo. Ora: tela della fusoliera ridisegnata a larghezza doppia, porte con la soglia al livello del pavimento (e la scaletta che ci arriva), ali e
+   piani di coda col profilo vero che salgono e finiscono curvi nell'aletta, raccordo fra ala e pancia, piloni che reggono i motori, nuvole separate.
+   Rosso __CPM_NO_G2903. Guardiano npm run aereo-vicino-2903. */
+function _g2903(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2903);}catch(_e){return true;}}
+/* un solido a sezioni di profilo alare: ogni sezione = [x del bordo d'attacco, y, z, corda, spessore, inclinazione]. sg = -1 specchia sul lato -z */
+function _profilo2903(T,sez,sg){const K=[[0,0],[0.02,0.32],[0.1,0.72],[0.3,1],[0.6,0.72],[1,0.04],[1,-0.04],[0.6,-0.5],[0.3,-0.72],[0.1,-0.55],[0.02,-0.26]],n=K.length,P=[],I=[];
+  for(const [x,y,z,c,h,a] of sez)for(const [t,u] of K){const v=u*h/2;P.push(x-t*c,y+v*Math.cos(a),sg*(z-v*Math.sin(a)));}
+  const tri=(a,b,c)=>sg>0?I.push(a,b,c):I.push(a,c,b);
+  for(let i=0;i<sez.length-1;i++)for(let k=0;k<n;k++){const a=i*n+k,b=i*n+(k+1)%n,c=a+n,d=b+n;tri(a,c,b);tri(b,c,d);}
+  const u=(sez.length-1)*n;for(let k=1;k<n-1;k++)tri(u,u+k+1,u+k);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();g.computeBoundingSphere();return g;}
+function _aereo2903({T,scene,aereo,tela,R,cA,cB,RF,YF}){const W={porte:0,finestrini:0,ali:0,alette:0,piloni:0,nuvole:0,puntaAla:0,distAletta:0};
+  const yA=z=>YF-1.0+z*0.07,laX=z=>3.2-8.8*z/15.5,co=z=>6.8-4.2*z/15.5;
+  const aliS=[0.9,1.8,4,8,12,15.5].map(z=>[laX(z),yA(z),z,co(z),co(z)*(0.135-0.045*z/15.5),0]);
+  const ym=yA(15.5),alS=[[0,0,2.6,0.22,0],[0.35,0.10,2.45,0.20,0.45],[0.68,0.36,2.2,0.18,0.9],[0.88,0.80,1.9,0.15,1.2],[1.08,1.5,1.45,0.12,1.3],[1.25,2.15,1.0,0.08,1.3]].map(([dz,dy,c,h,a])=>[-5.6-dy*0.95-dz*0.35,ym+dy,15.5+dz,c,h,a]);
+  const cdS=[0.3,2,4.5,6.4].map(z=>[-14.2-4.6*z/6.4,YF+0.7+z*0.07,z,4-2.4*z/6.4,(4-2.4*z/6.4)*0.1,0]);
+  const via=[];
+  aereo.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.parameters||{},t=o.geometry.type,sg=o.position.z<0?-1:1;
+    if(t==='ExtrudeGeometry'){const d=p.options&&p.options.depth;let zz=0;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++)if(Math.abs(a.getZ(i))>Math.abs(zz))zz=a.getZ(i);const s2=zz<0?-1:1;
+      if(d===0.32||d===0.2){o.geometry.dispose();o.geometry=_profilo2903(T,d===0.32?aliS:cdS,s2);o.position.set(0,0,0);o.rotation.set(0,0,0);o.name=d===0.32?'ala2903':'pianoCoda2903';o.material.emissive.setHex(0x23272e);/* il cemento chiaro rimanda luce sotto l'ala */W.ali++;}}
+    else if(t==='BoxGeometry'&&p.width===1.6&&p.height===1.9){o.geometry.dispose();o.geometry=_profilo2903(T,alS,sg);o.position.set(0,0,0);o.rotation.set(0,0,0);o.name='aletta2903';W.alette++;}
+    else if(t==='BoxGeometry'&&p.width===2.6&&p.height===0.9){const h=new T.Shape();h.moveTo(3.0,-1.12);h.quadraticCurveTo(1.6,-0.72,-0.1,-0.52);h.lineTo(-3.4,-0.62);h.quadraticCurveTo(-1.6,-1.25,0.2,-1.35);h.lineTo(3.0,-1.25);
+      const g=new T.ExtrudeGeometry(h,{depth:0.26,bevelEnabled:false});g.translate(0,0,-0.13);o.geometry.dispose();o.geometry=g;o.position.set(0,YF,sg*6);W.piloni++;}
+    else if(t==='SphereGeometry'&&p.radius===0.16&&Math.abs(o.position.z)>16)o.position.set(-5.65,ym,sg*15.55);
+    else if(t==='SphereGeometry'&&p.radius===0.13&&Math.abs(o.position.z)>16)o.position.set(-8.2,ym,sg*15.5);
+    else if(t==='SphereGeometry'&&p.radius===0.2){o.scale.set(1,0.7,0.7);o.position.y+=o.position.y>YF?-0.1:0.1;}
+    if(o.material&&o.material.isMeshPhysicalMaterial&&(o.material.map||Math.min(o.material.color.r,o.material.color.g,o.material.color.b)>0.6))o.material.color.multiplyScalar(0.84);/* di notte il bianco non deve bruciare: si perdevano pannelli e finestrini */
+    const im=o.material&&o.material.map&&o.material.map.image;
+    if(t==='CylinderGeometry'&&im&&im.width===256&&im.height===2048){const old=o.material.map;o.material.map=tela(512,2048,g=>{
+      g.fillStyle='#f6f7f9';g.fillRect(0,0,512,2048);const ve=g.createLinearGradient(312,0,456,0);ve.addColorStop(0,'rgba(196,202,211,0)');ve.addColorStop(0.2,'#c4cad3');ve.addColorStop(0.8,'#c4cad3');ve.addColorStop(1,'rgba(196,202,211,0)');g.fillStyle=ve;g.fillRect(312,0,144,2048);
+      /* la fascia del club: due sagome piene, bordo liscio */
+      const hw=y=>Math.min(256,56+200*Math.pow(Math.max(0,1-y/1150),1.45));
+      for(const [c,e] of [[cB,9],[cA,0]]){g.fillStyle=c;for(const dx of [-512,0,512]){g.beginPath();for(let y=0;y<=1150;y+=10)g.lineTo(384+dx-hw(y)-e,y);g.lineTo(384+dx,1190+e*2);for(let y=1150;y>=0;y-=10)g.lineTo(384+dx+hw(y)+e,y);g.closePath();g.fill();}}
+      g.fillStyle='rgba(70,80,96,0.26)';for(let y=70;y<2048;y+=138)g.fillRect(0,y,512,2);for(const x of [96,164,304,464])g.fillRect(x,0,2,2048);
+      const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);};
+      const porte=[1850,237];
+      for(let y=220;y<1990;y+=46){if(porte.some(p=>y+24>p-8&&y<p+92))continue;
+        for(const x of [23,473-240]){/* vetro scuro in cornice, dentro la cabina accesa o la tendina */g.fillStyle='#8d96a4';rr(x-3,y-3,19,26,8);g.fill();g.fillStyle='#141b27';rr(x-1,y-1,15,22,6);g.fill();
+          const k=R((((y/46)|0)*7919+x*31)%9973+22000);if(k<0.6){const q=g.createLinearGradient(x,0,x+13,0);q.addColorStop(0,'#c98a3c');q.addColorStop(1,'#ffd58a');g.fillStyle=q;rr(x+1,y+2,k<0.2?6:11,16,4);g.fill();}W.finestrini++;}}
+      /* le porte: 0,9 x 1,85 m, soglia al livello del pavimento; vetro, maniglia, soglia di metallo */
+      for(const y0 of porte)for(const lato of [0,1]){const x=u=>lato?256-u:u,bx=(u0,y,du,h,r)=>rr(lato?256-u0-du:u0,y,du,h,r);
+        g.fillStyle='rgba(246,247,249,0.92)';bx(0,y0,76,84,12);g.fill();g.strokeStyle='#4a5260';g.lineWidth=3;g.stroke();g.fillStyle='#8d96a4';bx(40,y0+31,20,22,7);g.fill();g.fillStyle='#141b27';bx(42,y0+33,16,18,6);g.fill();
+        g.fillStyle='#4a5260';bx(24,y0+58,5,16,2);g.fill();g.fillStyle='#c53030';bx(8,y0+34,8,16,1);g.fill();g.fillStyle='#aab1bc';g.fillRect(x(lato?3:0),y0-4,3,92);W.porte++;}});
+      o.material.map.anisotropy=8;o.material.needsUpdate=true;try{old.dispose();}catch(_e){}}});
+  /* il raccordo fra ali e pancia */
+  {const g=new T.SphereGeometry(1,24,14);g.scale(5.2,0.95,1.9);const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0xc4cad3,roughness:0.4,metalness:0.2}));m.position.set(-0.3,YF-1.12,0);m.name='raccordo2903';aereo.add(m);}
+  /* le nuvole: banchi lunghi e separati, piu' chiari sotto (la citta'), niente striscia */
+  scene.traverse(o=>{if(!o.isMesh||o.geometry.type!=='CylinderGeometry'||(o.geometry.parameters||{}).radiusTop!==330||!o.material.map)return;const old=o.material.map;
+    const t=tela(1024,256,g=>{g.clearRect(0,0,1024,256);for(let b=0;b<34;b++){const bx=((b*0.618034)%1)*1024,by=60+R(b*13+21100)*165,L=9+R(b*17+21200)*26,A=0.07+R(b*19+21300)*0.09,n=9+(R(b+21400)*7|0);
+        for(let k=0;k<n;k++){const u=(k+0.5)/n*2-1,x=bx+u*L,y=by+(R(b*37+k*5+21500)-0.5)*7,rx=(6+R(b*41+k*7+21600)*9)*(1-0.4*u*u),ry=(4+R(b*43+k*11+21700)*7)*(1-0.55*u*u);
+          for(const [dy,c] of [[-1.5,'92,98,132'],[2,'168,128,112']])for(const dx of [-1024,0,1024]){g.save();g.translate(x+dx,y+dy);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(${c},${A})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.restore();}}W.nuvole++;}});
+    t.wrapS=T.RepeatWrapping;o.material.map=t;o.material.needsUpdate=true;try{old.dispose();}catch(_e){}});
+  try{window.__CPM_V2903=W;}catch(_e){}return W;}
 function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
@@ -82510,14 +82566,14 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const telaio=add(new T.Mesh(new T.BoxGeometry(5.6,0.9,2.2),mS),sc);telaio.position.set(0.4,0.85,0);
       const cabina=add(new T.Mesh(new T.BoxGeometry(1.6,1.6,2.1),mS),sc);cabina.position.set(2.6,1.9,0);
       const vC=add(new T.Mesh(new T.PlaneGeometry(1.8,0.8),new T.MeshStandardMaterial({color:0x162230,roughness:0.1,metalness:0.6})),sc);vC.position.set(2.6,2.2,1.06);
-      const g08=_g2608(),inc=g08?-0.45:0.45,mGi=g08?new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5}):null;if(g08)sc.userData.mobile2608=1;/* [giro 2608] la rampa sale verso -x locale, cioe' verso la fusoliera, fino al pianerottolo */
-      const rampa=add(new T.Mesh(new T.BoxGeometry(6.2,0.22,1.6),mS),sc);rampa.position.set(-0.6,2.6,0);rampa.rotation.z=inc;
-      for(let i=0;i<9;i++){const g=add(new T.Mesh(new T.BoxGeometry(0.5,0.06,1.5),mScuro),sc);g.position.set(-3.2+i*0.62,g08?2.6+0.16-(-3.2+i*0.62+0.6)*Math.tan(0.45):1.36+i*0.31+0.16,0);}
-      for(const z of [-0.8,0.8]){const cor=add(new T.Mesh(new T.BoxGeometry(6.4,0.55,0.06),mGi||new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5})),sc);cor.position.set(-0.6,3.0,z);cor.rotation.z=inc;}/* le sponde della scaletta */
-      const pian=add(new T.Mesh(new T.BoxGeometry(1.4,0.2,g08?1.7:1.8),mS),sc);pian.position.set(-3.9,3.95,g08?0:-1.1);
-      if(g08){for(const z of [-0.82,0.82]){const pa=add(new T.Mesh(new T.BoxGeometry(1.3,0.06,0.06),mGi),sc);pa.position.set(-3.95,4.95,z);
-          for(const x of [-4.55,-3.35]){const m=add(new T.Mesh(new T.BoxGeometry(0.06,1.0,0.06),mS),sc);m.position.set(x,4.45,z);}}/* il parapetto del pianerottolo */
-        const gamba=add(new T.Mesh(new T.BoxGeometry(0.16,3.1,0.16),mS),sc);gamba.position.set(-3.5,2.25,0);/* il puntone sotto il pianerottolo */
+      const g08=_g2608(),g03=g08&&_g2903(),k03=g03?0.33:0.45,y03=g03?2.08:2.6,h03=g03?0.94:0;if(g03)sc.position.z+=0.25;/* [giro 2903] la soglia della porta e' al livello del pavimento: pianerottolo 94 cm piu' basso, rampa meno ripida */const inc=g08?-k03:0.45,mGi=g08?new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5}):null;if(g08)sc.userData.mobile2608=1;/* [giro 2608] la rampa sale verso -x locale, cioe' verso la fusoliera, fino al pianerottolo */
+      const rampa=add(new T.Mesh(new T.BoxGeometry(6.2,0.22,1.6),mS),sc);rampa.position.set(-0.6,y03,0);rampa.rotation.z=inc;
+      for(let i=0;i<9;i++){const g=add(new T.Mesh(new T.BoxGeometry(0.5,0.06,1.5),mScuro),sc);g.position.set(-3.2+i*0.62,g08?y03+0.16-(-3.2+i*0.62+0.6)*Math.tan(k03):1.36+i*0.31+0.16,0);}
+      for(const z of [-0.8,0.8]){const cor=add(new T.Mesh(new T.BoxGeometry(6.4,0.55,0.06),mGi||new T.MeshStandardMaterial({color:0xf2c230,roughness:0.5})),sc);cor.position.set(-0.6,y03+0.4,z);cor.rotation.z=inc;}/* le sponde della scaletta */
+      const pian=add(new T.Mesh(new T.BoxGeometry(1.4,0.2,g08?1.7:1.8),mS),sc);pian.position.set(-3.9,3.95-h03,g08?0:-1.1);
+      if(g08){for(const z of [-0.82,0.82]){const pa=add(new T.Mesh(new T.BoxGeometry(1.3,0.06,0.06),mGi),sc);pa.position.set(-3.95,4.95-h03,z);
+          for(const x of [-4.55,-3.35]){const m=add(new T.Mesh(new T.BoxGeometry(0.06,1.0,0.06),mS),sc);m.position.set(x,4.45-h03,z);}}/* il parapetto del pianerottolo */
+        const gamba=add(new T.Mesh(new T.BoxGeometry(0.16,3.1,0.16),mS),sc);if(g03)gamba.scale.y=0.7;gamba.position.set(-3.5,g03?1.78:2.25,0);/* il puntone sotto il pianerottolo */
         G.scaletta2608=sc;}
       G.sc2608=sc;G.salita2608=+(Math.sin(-inc)).toFixed(2);/* > 0: i gradini salgono verso la fusoliera */
       for(const x of [-1.6,2.2])for(const z of [-1.05,1.05]){const r=add(new T.Mesh(new T.CylinderGeometry(0.38,0.38,0.3,14),mScuro),sc);r.rotation.x=Math.PI/2;r.position.set(x,0.38,z);}
@@ -82609,6 +82665,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     if(_g1181()){try{_aereo1181({T,scene,aereo,tela,R,cA,cB,suolo:scene.userData._suolo1181,ospite:opp});}catch(_e){console.warn('aereo1181',_e);}}
     if(_g1759()){try{_aereo1759({T,scene,aereo,R,tela});}catch(_e){console.warn('viaggi1759',_e);}}
     if(_g2054()){try{_aereo2054({T,scene,aereo,tela,nomeClub,cA,RF,YF});}catch(_e){console.warn('aereo2054',_e);}}
+    if(_g2903()){try{_aereo2903({T,scene,aereo,tela,R,cA,cB,RF,YF});}catch(_e){console.warn('aereo2903',_e);}}
     if(_g1900()){const pz=scene.getObjectByName('pozze1759');if(pz){scene.remove(pz);pz.geometry.dispose();}/* da vicino erano tre macchie nere */
       {const fs=new Map();aereo.traverse(o=>{const m=o.isMesh&&o.material;if(!m||!m.isMeshPhysicalMaterial)return;let q=fs.get(m);if(!q){q=new T.MeshStandardMaterial();T.MeshStandardMaterial.prototype.copy.call(q,m);q.roughness=Math.max(0.16,m.roughness*0.7);fs.set(m,q);}o.material=q;});fs.forEach((q,m)=>m.dispose());}/* la vernice: un riflesso solo, piu' lucido, al posto dei due strati */
       window.__CPM_V1900={scena:'aereo',opachi:_opachi1900(T,scene,scene.userData._suolo1181)};
@@ -82631,7 +82688,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
         const B=(G._b2608||(G._b2608=new T.Box3())).setFromObject(G.sc2608);/* la pianta dai pezzi disegnati, non dalla posizione del gruppo */G.pezziScal2608=G.sc2608.children.length;
         const z0=Math.max(0,B.min.z),z1=Math.min(15.5,B.max.z);G.alaFot2608=(G.alaFot2608||0)+1;
         if(z1>z0&&B.min.y<3){const le=x-3.2+8.8*z0/15.5,te=x+3.6+4.6*z1/15.5;if(B.max.x>le&&B.min.x<te){G.alaDentro2608=(G.alaDentro2608||0)+1;G.alaPrimo2608=G.alaPrimo2608==null?+sc.toFixed(2):G.alaPrimo2608;}}}}catch(_e){}
-      for(const u of addetti2606){const br=u.userData.braccia;if(u.userData.marsh){/* le palette: braccia alte che si piegano verso la testa finche' l'aereo avanza, ferme in croce quando si ferma */
+      for(const u of addetti2606){const br=u.userData.braccia;if(!u.userData.marsh&&_g2903()){/* [giro 2903] chi aspetta respira e sposta il peso, non e' una statua */const f=u.position.x*1.7;u.rotation.z=0.014*Math.sin(sc*0.9+f);br[0].rotation.x=0.07*Math.sin(sc*1.1+f)-0.05;br[1].rotation.x=0.07*Math.sin(sc*1.1+f+1.1)-0.05;}if(u.userData.marsh){/* le palette: braccia alte che si piegano verso la testa finche' l'aereo avanza, ferme in croce quando si ferma */
           const mv=sc<TEMPI1348.arrivo?0.5+0.5*Math.sin(sc*5.2):0;br[0].rotation.z=-(2.35+0.55*mv);br[1].rotation.z=2.35+0.55*mv;}}
       const rosso=(sc%1.1)<0.12,bianco=(sc%1.4)<0.06||((sc%1.4)>0.18&&(sc%1.4)<0.24);
       for(const b of lampiRossi)b.material.color.setHex(rosso?0xff1a1a:0x440000);for(const b of lampiBianchi)b.material.color.setHex(bianco?0xffffff:0x445566);if(rosso||bianco)G.lampi++;
