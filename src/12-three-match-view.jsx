@@ -4108,7 +4108,7 @@ const _BUD720=40;const _FET720=(typeof window!=='undefined'&&+window.__CPM_FET72
 let _mc720=null;const _mcq720=[];
 function _dopo720(fn){try{if(!_mc720){_mc720=new MessageChannel();_mc720.port1.onmessage=()=>{const f=_mcq720.shift();if(f)f();};}_mcq720.push(fn);_mc720.port2.postMessage(0);}catch(_e){setTimeout(fn,0);}}
 function _passo720(){return new Promise(r=>_cedi714(()=>_dopo720(r)));}
-function _w720(k,ms){try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
+function _w720(k,ms){try{if(typeof window!=='undefined'){const A=window.__CPM_AV3024;if(A&&A.n){const c=String(k||'').split(':')[0];A.n[c]=(A.n[c]|0)+1;}}}catch(_e){}/* [giro 3024] conto dei pezzi per l'attesa «Si entra in campo» (src/15) */try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
 /* [giro 720b · PO-950] IL TOCCO SI VEDE PRIMA DEL PEZZO. Antonio sulla 7.999.268: «quando premi ingresso in campo non riesco a capire se ho
    premuto davvero». Misurato (sonda col tocco a 1,2 s dalle formazioni, ramo 720): clic gestito in 0,14-0,25 s, ma subito dopo partiva il
    primo pezzo della preparazione (il primo corpo della formazione, 0,6-0,8 s che non si spezzano) PRIMA che l'attesa «Si entra in campo»

@@ -4299,6 +4299,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{const v=window.__CPM_ATT703V;if(v)v.disegnata=performance.now();}catch(_e){}setPhase(dest);},0)));};
+  /* [giro 3024 · PO-3251, rosso __CPM_NO_G3024] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO. Chi ha provato la partita al buio (7.999.746, primo provino,
+     processore x4: 6,6 s di attesa) vedeva solo una barretta che pulsa e il «Lo sapevi?», e pensava che il gioco fosse bloccato. Sotto l'attesa il lavoro
+     e' in fila e si conta a pezzi (src/12 _w720): i modelli, i ventidue in campo, la panchina, la prova del primo fotogramma. Qui il passo vero e una
+     percentuale che non torna mai indietro; dentro ogni passo cresce coi pezzi fatti e si ferma al 97% finche' l'attesa non si toglie. */
+  const av3024Ref=useRef({max:0});
+  useEffect(()=>{try{window.__CPM_AV3024={n:{}};}catch(_e){}},[]);/* il conto parte con la partita: la scena nascosta del pre-partita (giro 1251) conta gia' */
+  const _av3024=(tick)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3024)return null;const n=((window.__CPM_AV3024||{}).n)||{};
+    const st=(n.prova|0)+(n.compila|0)+(n.texture|0)>0?3:(n.panchina|0)>0?2:(n.formazione|0)>0?1:0;const f=(x,m)=>1-Math.exp(-x/m);
+    const B=[4,22,58,74],S=[18,36,16,23],q=st===0?f(tick|0,16):st===1?f(n.formazione|0,12):st===2?f(n.panchina|0,5):f((n.prova|0)+(n.compila|0)+(n.texture|0),8);
+    const pct=Math.max(av3024Ref.current.max,Math.min(97,Math.round(B[st]+S[st]*q)));av3024Ref.current.max=pct;
+    const T=["Arrivano i giocatori","Le squadre si preparano","La panchina prende posto","Si accendono le luci dello stadio"];return {passo:st+1,pct,testo:T[st]+"…"};}catch(_e){return null;}};
   const avvia714Ref=useRef(null);avvia714Ref.current=_avvia703;const apri2814Ref=useRef(false);apri2814Ref.current=!!rit2812;/* [giro 2814] Invio con la scena aperta sulla pre-partita la salta, non apre le formazioni sotto */
   useEffect(()=>{if(!att703)return;const iv=setInterval(()=>{try{const ph=phaseRef.current;if(ph!=="walkout"&&ph!=="playing"&&ph!=="matchday"&&ph!=="formations"){setAtt703(null);return;}
       const glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
@@ -13432,12 +13443,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             paddingTop:"calc(16px + env(safe-area-inset-top,0px))",paddingBottom:"calc("+(typeof _quadri2797==="function"&&_quadri2797()?"8%":"16px")+" + env(safe-area-inset-bottom,0px))",paddingLeft:20,paddingRight:20}}>
           <div aria-hidden="true" style={{color:"#f59e0b",fontSize:34,marginBottom:8,filter:"drop-shadow(0 0 14px rgba(245,158,11,0.7))"}}>🏟️</div>
           <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:8}}>{att703.dest==="walkout"?"Si entra in campo":"Si comincia"}</div>
-          <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>
+          {(()=>{const a=_av3024(att703T);if(!a)return <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>;
+            return <div data-cpm="avanz3024" style={{marginBottom:18}}><div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)"}}>{a.testo}</div><div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.6)",marginTop:4}}>Passo {a.passo} di 4 · {a.pct}%</div></div>;})()}
           {txt&&<div data-cpm="curiosita703" style={{maxWidth:340,width:"100%",boxSizing:"border-box",padding:"14px 16px",borderRadius:RAD.md,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(245,158,11,0.35)"}}>
             <div style={{fontSize:FS.caption,fontWeight:FW.black,color:"#f59e0b",letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Lo sapevi?</div>
             <div style={{fontSize:FS.body,color:"#fff",lineHeight:1.45}}>{txt}</div></div>}
-          <div style={{marginTop:18,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-            <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/></div>
+          {(()=>{const a=_av3024(att703T);return <div style={{marginTop:18,width:a?200:120,height:a?6:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
+            <div data-cpm={a?"barra3024":undefined} style={{height:"100%",width:a?a.pct+"%":"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,transition:a?"width .4s ease-out":undefined,animation:a?undefined:"pulse 1.1s ease-in-out infinite alternate"}}/></div>;})()}
         </div>);})()}
       {phase==="matchday"&&!showScout&&(()=>{
         const mw=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);

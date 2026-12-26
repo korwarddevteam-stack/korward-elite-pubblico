@@ -28066,7 +28066,7 @@ const _BUD720=40;const _FET720=(typeof window!=='undefined'&&+window.__CPM_FET72
 let _mc720=null;const _mcq720=[];
 function _dopo720(fn){try{if(!_mc720){_mc720=new MessageChannel();_mc720.port1.onmessage=()=>{const f=_mcq720.shift();if(f)f();};}_mcq720.push(fn);_mc720.port2.postMessage(0);}catch(_e){setTimeout(fn,0);}}
 function _passo720(){return new Promise(r=>_cedi714(()=>_dopo720(r)));}
-function _w720(k,ms){try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
+function _w720(k,ms){try{if(typeof window!=='undefined'){const A=window.__CPM_AV3024;if(A&&A.n){const c=String(k||'').split(':')[0];A.n[c]=(A.n[c]|0)+1;}}}catch(_e){}/* [giro 3024] conto dei pezzi per l'attesa «Si entra in campo» (src/15) */try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
 /* [giro 720b · PO-950] IL TOCCO SI VEDE PRIMA DEL PEZZO. Antonio sulla 7.999.268: «quando premi ingresso in campo non riesco a capire se ho
    premuto davvero». Misurato (sonda col tocco a 1,2 s dalle formazioni, ramo 720): clic gestito in 0,14-0,25 s, ma subito dopo partiva il
    primo pezzo della preparazione (il primo corpo della formazione, 0,6-0,8 s che non si spezzano) PRIMA che l'attesa «Si entra in campo»
@@ -57733,6 +57733,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{const v=window.__CPM_ATT703V;if(v)v.disegnata=performance.now();}catch(_e){}setPhase(dest);},0)));};
+  /* [giro 3024 · PO-3251, rosso __CPM_NO_G3024] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO. Chi ha provato la partita al buio (7.999.746, primo provino,
+     processore x4: 6,6 s di attesa) vedeva solo una barretta che pulsa e il «Lo sapevi?», e pensava che il gioco fosse bloccato. Sotto l'attesa il lavoro
+     e' in fila e si conta a pezzi (src/12 _w720): i modelli, i ventidue in campo, la panchina, la prova del primo fotogramma. Qui il passo vero e una
+     percentuale che non torna mai indietro; dentro ogni passo cresce coi pezzi fatti e si ferma al 97% finche' l'attesa non si toglie. */
+  const av3024Ref=useRef({max:0});
+  useEffect(()=>{try{window.__CPM_AV3024={n:{}};}catch(_e){}},[]);/* il conto parte con la partita: la scena nascosta del pre-partita (giro 1251) conta gia' */
+  const _av3024=(tick)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3024)return null;const n=((window.__CPM_AV3024||{}).n)||{};
+    const st=(n.prova|0)+(n.compila|0)+(n.texture|0)>0?3:(n.panchina|0)>0?2:(n.formazione|0)>0?1:0;const f=(x,m)=>1-Math.exp(-x/m);
+    const B=[4,22,58,74],S=[18,36,16,23],q=st===0?f(tick|0,16):st===1?f(n.formazione|0,12):st===2?f(n.panchina|0,5):f((n.prova|0)+(n.compila|0)+(n.texture|0),8);
+    const pct=Math.max(av3024Ref.current.max,Math.min(97,Math.round(B[st]+S[st]*q)));av3024Ref.current.max=pct;
+    const T=["Arrivano i giocatori","Le squadre si preparano","La panchina prende posto","Si accendono le luci dello stadio"];return {passo:st+1,pct,testo:T[st]+"…"};}catch(_e){return null;}};
   const avvia714Ref=useRef(null);avvia714Ref.current=_avvia703;const apri2814Ref=useRef(false);apri2814Ref.current=!!rit2812;/* [giro 2814] Invio con la scena aperta sulla pre-partita la salta, non apre le formazioni sotto */
   useEffect(()=>{if(!att703)return;const iv=setInterval(()=>{try{const ph=phaseRef.current;if(ph!=="walkout"&&ph!=="playing"&&ph!=="matchday"&&ph!=="formations"){setAtt703(null);return;}
       const glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
@@ -66866,12 +66877,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             paddingTop:"calc(16px + env(safe-area-inset-top,0px))",paddingBottom:"calc("+(typeof _quadri2797==="function"&&_quadri2797()?"8%":"16px")+" + env(safe-area-inset-bottom,0px))",paddingLeft:20,paddingRight:20}}>
           <div aria-hidden="true" style={{color:"#f59e0b",fontSize:34,marginBottom:8,filter:"drop-shadow(0 0 14px rgba(245,158,11,0.7))"}}>🏟️</div>
           <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:8}}>{att703.dest==="walkout"?"Si entra in campo":"Si comincia"}</div>
-          <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>
+          {(()=>{const a=_av3024(att703T);if(!a)return <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>;
+            return <div data-cpm="avanz3024" style={{marginBottom:18}}><div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)"}}>{a.testo}</div><div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.6)",marginTop:4}}>Passo {a.passo} di 4 · {a.pct}%</div></div>;})()}
           {txt&&<div data-cpm="curiosita703" style={{maxWidth:340,width:"100%",boxSizing:"border-box",padding:"14px 16px",borderRadius:RAD.md,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(245,158,11,0.35)"}}>
             <div style={{fontSize:FS.caption,fontWeight:FW.black,color:"#f59e0b",letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Lo sapevi?</div>
             <div style={{fontSize:FS.body,color:"#fff",lineHeight:1.45}}>{txt}</div></div>}
-          <div style={{marginTop:18,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-            <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/></div>
+          {(()=>{const a=_av3024(att703T);return <div style={{marginTop:18,width:a?200:120,height:a?6:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
+            <div data-cpm={a?"barra3024":undefined} style={{height:"100%",width:a?a.pct+"%":"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,transition:a?"width .4s ease-out":undefined,animation:a?undefined:"pulse 1.1s ease-in-out infinite alternate"}}/></div>;})()}
         </div>);})()}
       {phase==="matchday"&&!showScout&&(()=>{
         const mw=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
@@ -88232,9 +88244,16 @@ const SORRISO2570={mare2570:1,nozze2571:1,nascita2572:1,acquisto2573:1};
 function sorride2570(av){let n=0;av.traverse(m=>{if(!m.isSkinnedMesh||!m.userData.chioma470||!m.geometry||m.geometry.userData.sorriso2570)return;const g=m.geometry.clone(),p=g.attributes.position,N=TESTE470,ex=(a,s)=>Math.exp(-a*a/(s*s));
     for(let i=0;i<p.count;i++){const x=p.getX(i)-N.CX,y=p.getY(i)-N.MY,z=p.getZ(i);if(z<0.03||Math.abs(y)>0.06||Math.abs(x)>0.065)continue;const s=x<0?-1:1,a=Math.abs(x),k=ex(a-0.027,0.012)*ex(y,0.014),gu=ex(a-0.037,0.014)*ex(y-0.030,0.016);p.setXYZ(i,p.getX(i)+s*0.0030*k,p.getY(i)+0.0050*k+0.0022*gu,z+0.0030*gu-0.0010*k);}
     p.needsUpdate=true;g.userData=Object.assign({},g.userData,{sorriso2570:true});m.geometry=g;n++;});return n;}
-function uomo2570(scene,pkg,K,o){const T=THREE,ce=o.avatarId!=null&&typeof corpoEroe431==='function'?corpoEroe431(o.avatarId):{height:o.h||1.80,girth:1},k=o.abito;
+/* [giro 2922 · PO-3149] UN INVITATO ALLA VOLTA. Misurato (matrimonio, 412x816, processore x2): la scena si costruiva in UN compito da 12-16 s
+   (quattro abiti col vestito disegnato pixel per pixel, la sposa, l'amica), pagina ferma e velo immobile. uomo2570g e' lo stesso corpo col
+   vestito a pezzi (yield* _vesti573g, giro 1252) e cede dopo ogni passo pesante; montaNozze2571 fa gli invitati con _pezzi1521 (giro 1521),
+   che tiene su il velo finche' non hanno finito: stessi corpi, stesso ordine, stessa scena. uomo2570 resta per le altre scene (_drena720).
+   Rosso __CPM_NO_G2922 = tutti in un colpo, com'era. */
+function _g2922(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2922);}catch(_e){return true;}}
+function uomo2570(scene,pkg,K,o){return _drena720(uomo2570g(scene,pkg,K,o));}
+function* uomo2570g(scene,pkg,K,o){const T=THREE,ce=o.avatarId!=null&&typeof corpoEroe431==='function'?corpoEroe431(o.avatarId):{height:o.h||1.80,girth:1},k=o.abito;
   const av=corpoCG23(pkg,{shirt:k.shirt,shorts:k.pantaloni||k.shorts,socks:k.socks||k.pantaloni,shoes:k.scarpe,altezza:Math.min(1.95,ce.height||1.8)});if(!av)return null;const kk=Object.assign({shorts:k.pantaloni,socks:k.pantaloni,shoes:k.scarpe,pattern:'solid'},k);
-  try{if(K)K._applyHyperKit(av,kk,null,o.num);}catch(_e){}try{if(K&&K._vesti573&&(k.stile||o.vesti))K._vesti573(av,o.lungo||'tuta',kk);}catch(_e){}if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+  try{if(K)K._applyHyperKit(av,kk,null,o.num);}catch(_e){}yield 1;try{if(K&&K._vesti573g&&(k.stile||o.vesti))yield* K._vesti573g(av,o.lungo||'tuta',kk);}catch(_e){}yield 1;if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
   const fg=o.nome?figurina240(av,o.nome,o.scena,o.ruolo||'eroe',o.tipo):null;if(!fg&&o.avatarId!=null){try{const a2=AVATARS[((o.avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
   av.position.set(o.x,o.y||0,o.z);av.rotation.y=o.ry||0;scene.add(av);av.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});const c=(pkg.animations||[]).find(a=>a&&a.name===(o.clip||'idle')),mx=new T.AnimationMixer(av);if(c){const a=mx.clipAction(c);a.play();a.timeScale=o.vel==null?0.35:o.vel;a.time=o.t||0;}
   const u={av,mx,fig:!!fg,mani:[],sorriso:0};let sg=null,ns=0;
@@ -88467,14 +88486,16 @@ function montaNozze2571(S,{player}){const {T,scene,tela,stato}=S,fam=famiglia257
   else anima=ambientePiazza2571(S,luogo,[cl.c||'#b3262e',cl.c2||'#ffffff',cl.nat],cl);
   const pet=petali2571(S,170),com=(player.teammates||[]).filter(x=>x&&x.name).slice(0,3).map(x=>x.name);stato.invitati=com.slice();stato.padre=!!fam.padre;
   carica2570({donna:true,donna2:true,clip:true}).then(q=>{if(!S.vivo()||!q.pkg)return;const K=kitCG489(new Map()),P2=Object.assign({},q.pkg,{animations:q.clips}),abito=(c,cr)=>({stile:'giacca',shirt:c,c2:c,pantaloni:c,camicia:'#fbfbf8',cravatta:cr,scarpe:'#14110f'});
-    const e=uomo2570(scene,q.pkg,K,{x:0.21,z:0,ry:-0.14,avatarId:player.avatarId||0,nome:player.name||'eroe',scena:'nozze2571',ruolo:'eroe',abito:abito('#1c2a4a','#e9e4da')});if(e)S.gente.push(e);
-    let d=null;if(q.f1){d=donna2570(scene,q.f1,{scena:'nozze2571',x:-0.175,z:0.11,ry:0.26,h:1.70,nome:fam.compagna||((player.life||{}).name)||'sposa',lista:S.lista,vestito:{colore:'#fbf7ef',gonna:'#fbf7ef',largo:0.43,strascico:0.75}});if(d){velo2571(T,d);const bq=[0.02,1.02,0.235];bouquet2571(T,d,bq);d.braccio('l',[0.055,0.985,0.165],[0.8,-0.5,-0.5]);d.braccio('r',[-0.055,0.955,0.165],[-0.8,-0.5,-0.5]);d.fissa();d.sguardo=[-0.12,0];d.passo=(dt,t)=>d.posa(t);S.gente.push(d);}}/* gli sposi si guardano dopo la prima manciata di petali */
+    const gen=function*(){/* [giro 2922] la costruzione degli invitati, a pezzi */
+    const e=yield* uomo2570g(scene,q.pkg,K,{x:0.21,z:0,ry:-0.14,avatarId:player.avatarId||0,nome:player.name||'eroe',scena:'nozze2571',ruolo:'eroe',abito:abito('#1c2a4a','#e9e4da')});if(e)S.gente.push(e);
+    yield 1;let d=null;if(q.f1){d=donna2570(scene,q.f1,{scena:'nozze2571',x:-0.175,z:0.11,ry:0.26,h:1.70,nome:fam.compagna||((player.life||{}).name)||'sposa',lista:S.lista,vestito:{colore:'#fbf7ef',gonna:'#fbf7ef',largo:0.43,strascico:0.75}});if(d){velo2571(T,d);const bq=[0.02,1.02,0.235];bouquet2571(T,d,bq);d.braccio('l',[0.055,0.985,0.165],[0.8,-0.5,-0.5]);d.braccio('r',[-0.055,0.955,0.165],[-0.8,-0.5,-0.5]);d.fissa();d.sguardo=[-0.12,0];d.passo=(dt,t)=>d.posa(t);S.gente.push(d);}}/* gli sposi si guardano dopo la prima manciata di petali */
     if(e){if(d)abbraccia2570(e,d);/* l'altra mano saluta gli invitati */const m={l:'l',w:new T.Vector3(),a:[0.1,1,0.1],c:[-1,0.1,0.1],p:[0.25,-1,-0.35]};e.mani.push(m);const p0=e.passo,sy=spalla2570(e.av);e.passo=(dt,t)=>{const s=Math.min(1,Math.max(0,(t-0.8)/1.1)),k=s*s*(3-2*s),o=Math.sin(t*4.2)*0.06*k;const ar=Math.sin(Math.PI*k);m.w.set(0.49+0.19*k+0.05*ar+o,0.86+(sy-0.765)*k,0.05+0.15*k+0.16*ar);m.a=[0.12*k+o*2.5,-1+2*k,0.12+0.5*Math.sin(Math.PI*k)];m.c=[-k,0.1*k,1-k+0.05];p0(dt,t);};e.guarda=new T.Vector3(-0.05,2.35,3.6);e.forza=0.7;if(d)sguardi2570(d,e,{da:3.0,a:6.2,f:0.6});}
     /* gli invitati: due ali che applaudono, ognuno coi suoi colori e il suo passo */
-    const cv=['#5b6472','#7a5a44','#3f5b4c'],cc=['#c2525c','#d9b25a','#8fb0cf'],pos=[[1.16,-0.85,-0.75],[-1.22,-1.0,0.75],[1.52,-1.75,-0.65]];com.forEach((n,i)=>{const [x,z,ry]=pos[i],u=uomo2570(scene,P2,K,{x,z,ry,h:1.78+r(i)*0.1,nome:n,tipo:'giocatore',scena:'nozze2571',ruolo:'invitato',abito:abito(cv[i],cc[i]),clip:'rohr-standing-clapping',muove:true,vel:0.85+r(i+4)*0.3,t:r(i+8)*2});if(u)S.gente.push(u);});
-    if(fam.padre){const u=uomo2570(scene,P2,K,{x:0.82,z:-1.55,ry:-0.4,h:1.77,nome:fam.padre.nome,tipo:'mister',scena:'nozze2571',ruolo:'padre',abito:abito('#4a4f5a','#b98b3a'),clip:'rohr-standing-clapping',muove:true,vel:0.8,t:0.7});if(u)S.gente.push(u);}
-    if(q.f2){const u=donna2570(scene,q.f2,{scena:'nozze2571',x:-0.92,z:-1.75,ry:0.5,h:1.67,nome:(fam.compagna||'x')+' amica',lista:S.lista,vestito:{colore:'#7fa7a0',gonna:'#7fa7a0',largo:0.26}});if(u){u.sguardo=[0.1,-0.03];u.passo=(dt,t)=>{const w=0.055+0.05*Math.abs(Math.sin(t*5.4));u.braccio('l',[w,1.10,0.27],[0.7,-0.6,-0.3]);u.braccio('r',[-w,1.10,0.27],[-0.7,-0.6,-0.3]);u.mano('l',[1,0,0],0);u.posa(t+2);};S.gente.push(u);}}
-    stato.corpi=S.gente.length;stato.pronta=true;}).catch(er=>{stato.errore=String(er&&er.message||er).slice(0,160);});
+    const cv=['#5b6472','#7a5a44','#3f5b4c'],cc=['#c2525c','#d9b25a','#8fb0cf'],pos=[[1.16,-0.85,-0.75],[-1.22,-1.0,0.75],[1.52,-1.75,-0.65]];for(let i=0;i<com.length;i++){const n=com[i],[x,z,ry]=pos[i],u=yield* uomo2570g(scene,P2,K,{x,z,ry,h:1.78+r(i)*0.1,nome:n,tipo:'giocatore',scena:'nozze2571',ruolo:'invitato',abito:abito(cv[i],cc[i]),clip:'rohr-standing-clapping',muove:true,vel:0.85+r(i+4)*0.3,t:r(i+8)*2});if(u)S.gente.push(u);}
+    if(fam.padre){const u=yield* uomo2570g(scene,P2,K,{x:0.82,z:-1.55,ry:-0.4,h:1.77,nome:fam.padre.nome,tipo:'mister',scena:'nozze2571',ruolo:'padre',abito:abito('#4a4f5a','#b98b3a'),clip:'rohr-standing-clapping',muove:true,vel:0.8,t:0.7});if(u)S.gente.push(u);}
+    yield 1;if(q.f2){const u=donna2570(scene,q.f2,{scena:'nozze2571',x:-0.92,z:-1.75,ry:0.5,h:1.67,nome:(fam.compagna||'x')+' amica',lista:S.lista,vestito:{colore:'#7fa7a0',gonna:'#7fa7a0',largo:0.26}});if(u){u.sguardo=[0.1,-0.03];u.passo=(dt,t)=>{const w=0.055+0.05*Math.abs(Math.sin(t*5.4));u.braccio('l',[w,1.10,0.27],[0.7,-0.6,-0.3]);u.braccio('r',[-w,1.10,0.27],[-0.7,-0.6,-0.3]);u.mano('l',[1,0,0],0);u.posa(t+2);};S.gente.push(u);}}
+    stato.corpi=S.gente.length;stato.pronta=true;};
+    if(_g2922())_pezzi1521(gen(),S.vivo,'nozze2571');else _drena720(gen());}).catch(er=>{stato.errore=String(er&&er.message||er).slice(0,160);});
   const m=luogo==='mare';const c26=!!stato.citta2602;return {camA:m?[0.5,3.0,8.0]:c26?[1.7,2.6,9.4]:[0.7,2.6,9.4],camB:[0.10,1.68,4.9],guarda:m?[0.7,1.9,-6]:c26?[luogo==='chiesa'?-1.0:-2.4,3.4,-8]:[0,3.4,-8],guardaB:[0,1.24,0],passo:(dt,t)=>{anima&&anima(dt,t);pet(t);}};}
 function NozzeStage2571({player}){return <Palco2570 nome="nozze2571" monta={S=>montaNozze2571(S,{player})} durata={7000}/>;}
 registraScene2569('beni',VitaScena2570,{casamare:{sempre:true}});
