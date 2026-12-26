@@ -6901,7 +6901,7 @@ function _coloreGk2452(home){let k='#facc15',b=-1;try{['#facc15','#16a34a','#db2
    parata e l'arrivo allo stadio. Gli specchietti erano mattoni appoggiati alla fiancata: ora bracci curvi e gusci arrotondati col vetro. Il rosso della parata
    passa dalla correzione del giro 1615: il granata resta granata. Rosso window.__CPM_NO_G2450. Testimone window.__CPM_AUT2450. Guardiano npm run autista-2450. */
 const _g2450=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2450);}catch(_e){return true;}};
-const _LSC2450=(typeof window!=='undefined'&&window.__CPM_LSC2450)||9;/* luce sulla scocca della parata (misurata su sei colori) */
+const _G2871=!(typeof window!=='undefined'&&window.__CPM_NO_G2871),_LSC2450=(typeof window!=='undefined'&&window.__CPM_LSC2450)||(_G2871?7.6:9);/* luce sulla scocca della parata (misurata su sei colori) */
 const VOL2450={p:[0,0.83,0.47],r:0.225,t:0.0165,inc:0.72};/* centro del volante (dal pavimento della cabina, bacino a z 0), raggio, spessore, inclinazione dell'asse dalla verticale */
 /* l'arrivo allo stadio disegna senza conversione di gamma: la tinta della pelle si calcola nello spazio dello schermo, con la compensazione dell'ora */
 function _figCruda2450(av,chi,scena){try{av.userData.chi240={nome:chi,ruolo:'autista',tipo:'staff'};if(!_g240())return null;const fg=aspettoFigurina225(chi,'staff');if(!fg)return null;av.userData.fig240=null;if(fg.hair)cgCapelli142(av,{hair:fg.hair});
@@ -7354,7 +7354,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       sh.moveTo(-7.6,0.7);if(_g2625())for(const x of [-5.6,5.6]){sh.lineTo(x-1.231,0.7);sh.absarc(x,1.05,1.28,Math.PI+0.277,-0.277,true);}/* [giro 2625] i passaruota veri */sh.lineTo(7.5,0.7);sh.quadraticCurveTo(7.9,0.7,7.9,1.1);sh.lineTo(7.9,2.3);if(_g2450()){sh.lineTo(7.9,2.52);sh.lineTo(5.75,2.52);sh.lineTo(5.75,4.72);sh.lineTo(7.68,4.72);sh.lineTo(7.62,4.95);}/* [giro 2450] la cabina dietro il vetro */else sh.quadraticCurveTo(7.88,4.2,7.62,4.95);sh.quadraticCurveTo(7.56,5.3,7.25,5.3);/* lo smusso aggiunge 0,1 tutto intorno: fuori resta 0,6-5,4 e ±8 */
       sh.lineTo(-7.5,5.3);sh.quadraticCurveTo(-7.9,5.3,-7.9,4.9);sh.lineTo(-7.9,1.1);sh.quadraticCurveTo(-7.9,0.7,-7.6,0.7);
       const eg=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.1,bevelSegments:3,curveSegments:10});eg.translate(0,0,-D/2);eg.rotateY(-Math.PI/2);
-      const mS=new T.MeshStandardMaterial({color:0xffffff,roughness:0.36,metalness:0});if(_g2450()&&_g1615())_maglia1615(mS.color.set(homeHex),_LSC2450,mS);else _liv192(mS);mS.userData.scocca2450=homeHex;/* sola lettura: guardiano */
+      const mS=new T.MeshStandardMaterial({color:0xffffff,roughness:_G2871&&_g2450()?0.26:0.36,metalness:0});/* [giro 2871 · PO-3098] visto da vicino il muso era slavato: le luci della strada si spargevano sulla vernice opaca. Piu' lucida, il riflesso si stringe e il colore resta quello del club. Rosso __CPM_NO_G2871 */if(_g2450()&&_g1615())_maglia1615(mS.color.set(homeHex),_LSC2450,mS);else _liv192(mS);mS.userData.scocca2450=homeHex;/* sola lettura: guardiano */
       const sc=new T.Mesh(eg,mS);bus.add(sc);
       if(_g2611()){/* [giro 2611] il pavimento del piano scoperto: gomma antiscivolo grigio scuro, doghe lungo il pullman, giunti ogni 1,6 m, bordo giallo */
         const c=document.createElement('canvas');c.width=128;c.height=512;const g=c.getContext('2d');g.fillStyle='#3b4048';g.fillRect(0,0,128,512);
