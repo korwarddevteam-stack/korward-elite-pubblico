@@ -4117,6 +4117,9 @@ function _c2230(chiave,ruolo,ca){try{if(typeof window!=='undefined'&&window.__CP
 function _k2230(gia){const K=(gia&&gia.K)||new THREE.Vector3(1,1,1),c=gia&&gia.c2230;return c?K.clone().multiply(new THREE.Vector3(c[0],c[1],c[2])):K;}/* i riccioli e le ciocche di geometria come la chioma cotta */
 function _c869(chiave){try{if(typeof window!=='undefined'&&window.__CPM_NO_G869)return [1,1,1];const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_C869)||null;const r=(t&&chiave==='ufficio')?t:C869[chiave];return Array.isArray(r)?r:[1,1,1];}catch(_e){return [1,1,1];}}
 function _d532(chiave,tod){try{const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_D532)||null;if(!_g532())return [1,1,1];const r=(t&&t[chiave])||D532[chiave];if(Array.isArray(r))return r;if(r&&typeof r==='object')return r[tod]||r.night||[1,1,1];return [1,1,1];}catch(_e){return [1,1,1];}}
+/* [giro 2853 · PO-3080] CAPELLI VERDASTRI DI MEDICO E FISIOTERAPISTA: la luce della chioma tarata col 2739 aveva il blu a tre volte il rosso; il castano scuro usciva verde petrolio e lucido.
+   Ora il rapporto e' quello misurato sulla sola chioma, da tre lati, sui due mestieri. Rosso __CPM_NO_G2853 */
+if(!(typeof window!=='undefined'&&(window.__CPM_NO_G2853||window.__CPM_NO_G2739)))C2230.infermeria.medico=[0.46,0.62,0.84];
 /* [giro 1046 · PO-1248] INGRESSO IN CAMPO: nella fila del walkout le teste cotte uscivano piu' chiare del ritratto (misura-532 sulla fila,
    26 corpi: dL +4,5 di notte e +4,6 di giorno, contro +1,2/+1,7 negli highlight con lo stesso fattore): le luci dell'ingresso prendono i visi
    di fronte. Durante il walkout il fattore della partita si moltiplica per W1046 (sulla sola pelle della testa cotta, come D532); fuori dal
