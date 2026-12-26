@@ -4864,8 +4864,10 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    usabile […] tutto molto logico» e, sulla scheda, «Il filo, tutto subito». Adesso (un momento alla volta, col filo della stagione in cima) · Tu ·
    Squadra · Affari; «Gioca» e la freccia del tempo sempre in basso. Dietro un interruttore SPENTO: __CPM_G2794, ?filo=1 o cpm-filo=1.
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
+const ACCESO2794=false;/* L'INTERRUTTORE PER TUTTI: con true il filo e' l'interfaccia di chiunque; ?filo=0 o cpm-filo=0 torna a quella di prima. Sotto ?cpmtest=1 resta quella
+   di prima (i guardiani vecchi la misurano), salvo __CPM_G2794 */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
-  if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
+  if(v==null){const q=((window.location.search||"").match(/[?&]filo=([01])\b/)||[])[1]||safeLS.get("cpm-filo");v=q==="1"||(q!=="0"&&ACCESO2794&&!/[?&]cpmtest=1/.test(window.location.search||""));}return v;}catch(_e){return false;}};})();
 /* [giro 2940] una scelta dentro una finestra: la stessa forma ovunque */
 const scelta2940=()=>({display:"block",width:"100%",minHeight:52,padding:"12px 14px",borderRadius:RAD.md,border:"1px solid "+TINTE.tasto,background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"});
 const _css2794=()=>`[data-pan2940] button[style*="text-align: left"][style*="background: transparent"],[data-pan2940] button[style*="text-align:left"][style*="background:transparent"],[data-pan2940] button[style*="text-align: left"][style*="background: rgb(13, 15, 20)"],[data-cpm="intervista231"] [data-cpm="risposta24"]{background:${TINTE.tasto}!important;border:1px solid ${TINTE.tasto}!important;border-radius:${RAD.md}px!important;min-height:48px}
@@ -4977,7 +4979,7 @@ function Filo2794({player,chiave,onCalendario,destra}){
   return(<section data-cpm="filo2794" aria-label="La stagione, settimana per settimana" style={{marginBottom:_sb(SP.md),padding:"10px 10px 10px",borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:scena2797(player.club)}}>
     <div data-cpm="dove2794" style={{display:"flex",alignItems:"center",gap:10,padding:"0 0 9px 2px"}}><TeamBadge team={player.club||{}} size={40}/>
       <span style={{flex:"1 1 0",minWidth:0}}><span className="cpm-num" style={{display:"block",...fsTV(FS.h,FW.black),lineHeight:1.05,color:TINTE.testo}}>{"Settimana "+w}</span>
-        <span className="cpm-num" style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,opacity:0.92}}>{pr?(pr.week===w?"Ora ":"Poi ")+(pr.opponentName||"")+(pr.isHome!==false?" in casa":" fuori casa"):((player.club&&(player.club.n||player.club.name))||"")}</span></span>{destra}</div>
+        <span className="cpm-num" style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,opacity:0.92}}>{pr?(pr.week===w?"Ora: ":"Poi: ")+(pr.opponentName||"")+(pr.isHome!==false?", in casa":", fuori casa"):((player.club&&(player.club.n||player.club.name))||"")}</span></span>{destra}</div>
     <div ref={rif} className="f2794-filo">
       {Array.from({length:38},(_,i)=>i+1).map(k=>{const L=per[k]||[],m=L[0],r=m&&m.played&&m.result,qui=k===w,oro=!r&&(k===chiave||(m&&m.type&&m.type!=="league"));
         const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):"riposo";
@@ -5029,7 +5031,7 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
 /* la risposta a quello che hai appena scelto, dove stavi guardando: l'avviso in basso da solo non si notava (settima prova al buio) */
 /* una risposta data dal salto si capisce solo con la sua domanda: la prima frase del fatto, poi la risposta */
-function riga2797(fatto,risposta){const p=t=>String(t||"").replace(_EMO2797,"").trim();let f=(p(fatto).match(/^.*?[.!?…»](?=\s|$)/)||[p(fatto)])[0];if(f.length>90)f=f.slice(0,90).replace(/\s+\S*$/,"")+"…";const r=p(risposta).replace(/^«|»\.?$/g,"");return f?f+" Risposta: «"+r+"»":r;}
+function riga2797(fatto,risposta){const p=t=>String(t||"").replace(_EMO2797,"").trim();let f=(p(fatto).match(/^.*?[.!?…»](?=\s|$)/)||[p(fatto)])[0];if(f.length>150)f=f.slice(0,150).replace(/\s+\S*$/,"")+"…";const r=p(risposta).replace(/^«|»\.?$/g,"");return f?f+" Risposta: «"+r+"»":r;}
 const NOTA2797={t:0,q:0,k:"",msg:"",sw:"",txt:""};/* q = quando hai risposto: t cambia a ogni avviso, e la conferma restava anche la settimana dopo */
 function Risposta2797({sw,log,chiavi}){const[txt,setTxt]=useState(NOTA2797.sw===sw?NOTA2797.txt:""),vivo=useRef({});vivo.current={log,chiavi,sw};
   useEffect(()=>{const su=e=>{const b=e.target&&e.target.closest&&e.target.closest(".f2794-corpo button"),m=b&&b.closest('[data-cpm="momento2794"]');if(!m)return;const k=m.dataset.k,l0=vivo.current.log,t0=Date.now(),lab=(b.textContent||"").replace(_EMO2797,"").trim();
@@ -5170,10 +5172,10 @@ function Attributi2810({player,vai,onStaff,ruolo}){
           {c&&<span aria-label="in crescita" style={{marginLeft:"auto",fontSize:FS.small,color:TINTE.oro}}>↑</span>}<span className="cpm-num" style={{...fsTV(FS.subhead,FW.black),lineHeight:1.1,color:TINTE.testo}}>{v}</span></span>
         <span aria-hidden="true" style={{display:"block",height:6,marginTop:4,borderRadius:RAD.pill,background:TINTE.tasto,overflow:"hidden"}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,v))+"%",borderRadius:RAD.pill,background:c?TINTE.oro:TINTE.sec}}/></span></div>);})}
     </div>
-    <button type="button" data-porta="piano2810" onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
+    <button type="button" data-porta="piano2810" disabled={player.proStatus!=="pro"}/* in Primavera lo staff privato non c'e' ancora: portava a due pagine vuote */ onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
       <span style={{...fsTV(FS.body,FW.bold),color:TINTE.oro}}>Dove cresci</span>
       <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4}}>{su.length?"Allenandoti cresci soprattutto in "+su[0]+" e "+su[1]+"."+(anni>=31?" Dai 31 anni il fisico cala.":""):"Ti alleni su dove sei più indietro."}</span>
-      <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
+      <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":player.proStatus!=="pro"?"Col primo contratto da professionista un personal trainer ti fa scegliere cosa migliorare.":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
       <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
