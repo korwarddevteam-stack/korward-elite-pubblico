@@ -255,7 +255,7 @@ function _g1016(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1016);}
 const SCARPINO_FORMULE1016=[
   {k:"soldi",e:"💰",l:"Soldi subito",d:"un assegno alla firma, poi un fisso più basso"},
   {k:"gol",e:"⚽",l:"Bonus gol",d:"fisso più basso, ma ogni gol in stagione vale un premio"},
-  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: meno soldi, più popolarità"}];
+  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: in tutto meno soldi, ma più popolarità"}];
 function scarpinoOfferte1016(p){try{
   if(!_g1016())return null;const sp=sponsorView(p);if(!sp||sp.tier!=="tecnico")return null;
   const t=_SPON_TIERS.find(function(x){return x.k==="tecnico";});const W=sp.weekly;

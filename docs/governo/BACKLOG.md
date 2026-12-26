@@ -1185,6 +1185,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3094 | 26/12 | giro 2867: quando ti prepari a tirare il portiere si mette dal tuo lato | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
 | PO-3153 | 26/12 | giro 2926: camice, giacca e polo disegnati anche di spalle | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
 | PO-3154 | 26/12 | giro 2927: i calzoncini di chi è seduto hanno cavallo, cuciture e ombra fra le gambe | giro (treno 26/12) | FATTO — su main con la 7.999.736 (26/12) | — | — | — | — |
+| PO-3155 | 26/12 | giro 2928: tuta e giubbotto disegnati anche di spalle, con colletto, sprone, cuciture e filetto del club | giro (treno 26/12) | FATTO — su main con la 7.999.737 (26/12) | — | — | — | — |
+| PO-3157 | 26/12 | giro 2930: tiri da posizione defilata: il pallone va dritto verso la porta ed entra senza cambiare strada | giro (treno 26/12) | FATTO — su main con la 7.999.738 (26/12) | — | — | — | — |
+| PO-3156 | 26/12 | giro 2929: i capelli scuri hanno la fascia di luce, non sono più un casco | giro (treno 26/12) | FATTO — su main con la 7.999.738 (26/12) | — | — | — | — |
+| PO-3147 | 26/12 | giro 2920: velo d'ingresso più corto: gli oggetti nascosti si preparano dopo | giro (treno 26/12) | FATTO — su main con la 7.999.738 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

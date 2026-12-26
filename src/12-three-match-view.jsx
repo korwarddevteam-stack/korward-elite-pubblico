@@ -2902,8 +2902,15 @@ const _TUTA2091=(typeof window!=='undefined'&&window.__CPM_NO_G2861)?`else if(pa
 /* [giro 2893 · PO-3120] LA TUTA SEMBRAVA UNA MAGLIA CON UNA RIGA IN MEZZO (mister ed eroe, in quasi tutte le scene). Ora ha il colletto alto con un filetto del colore del profilo, le due tasche oblique con la
    cerniera, l'orlo elastico a coste e un cursore che si vede. Tutto nello stesso motivo 9, sulla posizione a riposo: nessun programma in piu'. h = altezza dall'orlo. Rosso __CPM_NO_G2893 (pagina a parte). */
 const _g2893=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2893);
+const _g2928=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2928);
+/* dietro (z<0), h9 = altezza dall'orlo: sprone y(ax), filetto chiaro sopra una cucitura scura; pannelli e fianchi: ombra larga + filo */
+const _DIETRO2928=()=>_g2928()?`else{float e9=COP(-${_GIRO1843()}),y9=c.y-(1.338+0.9*ax*ax),v9=ax-(0.088+0.55*max(0.0,c.y-1.12)*max(0.0,c.y-1.12));
+   k=mix(k,A*0.80,e9*COP(0.0045-abs(y9+0.0065)));k*=1.0-0.16*e9*COP(y9)*(1.0-smoothstep(-0.075,-0.025,c.z));k=mix(k,B,e9*COP(0.0026-abs(y9)));
+   float b9=COP(min(-y9-0.004,h9-0.038));k=mix(k,A*0.84,b9*COP(0.0052-abs(v9)));k=mix(k,A*0.50,b9*COP(0.0013-abs(v9)));}
+  `:'';
 const _DETT2893=()=>_g2893()?`if(!br){float h9=c.y-g1742.w,co9=abs(fract(th*28.0)-0.5)-0.2;k=mix(k,A*0.80,COP(0.036-h9));k=mix(k,A*0.60,COP(0.036-h9)*(1.0-smoothstep(0.3,0.9,px/0.0035))*clamp(0.5-co9*6.0,0.0,1.0));k=mix(k,A*0.42,COP(0.0013-abs(h9-0.036)));
-  if(c.z>0.0){vec2 u9=vec2(-0.2747,0.9615),q9=vec2(ax-0.122,h9-0.085);float l=dot(q9,u9),d=abs(dot(q9,vec2(u9.y,-u9.x))),f9=max(-l,l-0.140);k=mix(k,A*0.42,COP(-max(d-0.0062,f9-0.003)));k=mix(k,B,COP(-max(abs(d-0.0072)-0.0014,f9-0.003)));k=mix(k,k1742[3]*0.85,COP(-max(d-0.0019,f9)));k=mix(k,k1742[3]*1.1,COP(-max(d-0.0034,abs(l-0.130)-0.007)));}}
+  if(c.z>0.0){vec2 u9=vec2(-0.2747,0.9615),q9=vec2(ax-0.122,h9-0.085);float l=dot(q9,u9),d=abs(dot(q9,vec2(u9.y,-u9.x))),f9=max(-l,l-0.140);k=mix(k,A*0.42,COP(-max(d-0.0062,f9-0.003)));k=mix(k,B,COP(-max(abs(d-0.0072)-0.0014,f9-0.003)));k=mix(k,k1742[3]*0.85,COP(-max(d-0.0019,f9)));k=mix(k,k1742[3]*1.1,COP(-max(d-0.0034,abs(l-0.130)-0.007)));}
+  ${_DIETRO2928()}}
  `:'';
 const _ZIP2091=`if(pat1742==9){${_DETT2893()}if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+${_g2893()?'0.058':'0.040'}))-vec2(${_g2893()?'0.0046,0.0130':'0.0036,0.0095'});k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
 /* [giro 2109 / PO-2336 «migliora tutti i dettagli 3D»] LE RIGHE DELLA MAGLIA SPEZZATE. Ogni riga era uno spicchio d'angolo attorno al busto: dove il petto sporge o rientra lo spicchio si sposta, e da vicino
@@ -3924,18 +3931,22 @@ const _g1902=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1902);
 const _g2890=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2890);
 const _g2891=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2891);
 const _g2892=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2892);
+/* [giro 2928 · PO-3155] TUTA E GIUBBOTTO DI SPALLE. In zona mista il giornalista da' la schiena alla camera e nello spogliatoio lo fa il mister: dietro il giubbotto aveva un rettangolo per colletto e una riga dritta,
+   la tuta niente. Giubbotto: colletto rivoltato, sprone curvo, fianchi, due cuciture lunghe. Tuta: sprone col filetto del club, cuciture dei
+   pannelli e dei fianchi, nel motivo 9 di sempre (nessun programma in piu'). Rosso __CPM_NO_G2928 (per la tuta in una pagina a parte). */
 /* [giro 2926 · PO-3153] GLI ABITI HANNO ANCHE LA SCHIENA. In infermeria e dal fisioterapista chi cura si vede sempre di lato e di spalle, e li' camice, polo e giacca erano una maglia liscia: tutto il disegno
    stava davanti. Ora: colletto rivoltato con la sua ombra, sprone, cuciture dei fianchi; il camice ha la martingala con due bottoni e la piega sotto, la giacca la cucitura di mezzo, due riprese e
    lo spacco. Stesse trame di prima. d 2 = solo dietro. Rosso __CPM_NO_G2926 */
 const _g2926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2926);
-function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x,f),c,2),dl=st==='giacca'?0.50:0.66,dm=st==='giacca'?0.74:0.84,CO=st==='polo'?P:mul(G,st==='giacca'?1.10:0.99);
+function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x,f),c,2),dl=st==='giacca'?0.50:0.66,dm=st==='giacca'?0.74:0.84,CO=st==='polo'?P:mul(G,st==='giacca'?1.10:st==='giubbotto'?1.14:0.99);
   const riga=g=>{dt((x,f)=>Math.abs(g(x,f))-0.0085,mul(G,dm+0.08));dt((x,f)=>Math.abs(g(x,f))-0.0030,mul(G,dl));};
   /* cucitura del fianco, dall'orlo all'ascella */q((f,a)=>Math.max(Math.abs(a-1.50)-0.030,f-0.74),mul(G,dm+0.06),2);q((f,a)=>Math.max(Math.abs(a-1.50)-0.012,f-0.74),mul(G,dl+0.08),2);
-  if(st!=='giacca'){const sp=(x,f)=>f-(0.775+0.55*x*x);dt((x,f)=>Math.max(Math.abs(sp(x,f)+0.004)-0.0090,x-0.33),mul(G,dm+0.06));dt((x,f)=>Math.max(Math.abs(sp(x,f))-0.0032,x-0.33),mul(G,dl+0.04));}
+  if(st!=='giacca'){const sp=(x,f)=>f-(0.775+0.55*x*x);/* sul giubbotto lo sprone si assottiglia verso la spalla: la' il disegno del busto finisce */const sm=x=>st==='giubbotto'?Math.max(0,x-0.215)*0.10:0;dt((x,f)=>Math.max(Math.abs(sp(x,f)+0.004)-0.0090+sm(x),x-0.33),mul(G,dm+0.06));dt((x,f)=>Math.max(Math.abs(sp(x,f))-0.0032+sm(x)*0.4,x-0.33),mul(G,dl+0.04));}
   if(st==='camice'){const pz=(x,f)=>Math.max(x-0.0030-0.012*Math.max(0,(0.36-f)/0.36),f-0.36);dt((x,f)=>pz(x,f)-0.012,mul(G,0.88));dt(pz,mul(G,0.62));
     const mt=(x,f)=>Math.max(Math.abs(f-0.385)-0.031,x-0.135);dt((x,f)=>mt(x,f+0.012),mul(G,0.74));dt(mt,G);dt((x,f)=>Math.abs(mt(x,f))-0.0028,mul(G,0.60));dt((x,f)=>Math.abs(mt(x,f)+0.0105)-0.0014,mul(G,0.80));
     dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0130,mul(G,0.58));dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0095,[226,230,235]);}
   if(st==='giacca'){for(const [w,k] of [[0.0095,dm+0.08],[0.0038,dl]])dt((x,f)=>Math.max(x-w,f-0.90),mul(G,k));riga((x,f)=>f>0.80?1:x-(0.098+0.055*Math.pow(Math.abs(f-0.42)/0.42,2)));dt((x,f)=>Math.max(x-0.0055,f-0.20),mul(G,0.40));}
+  if(st==='giubbotto'){riga((x,f)=>Math.max(Math.abs(x-(0.118+0.035*Math.pow(Math.abs(f-0.42)/0.42,2))),f-0.765));}
   const co=(x,f)=>Math.max(x-0.150,(0.905+0.9*x*x)-f);dt((x,f)=>co(x,f)-0.014,mul(G,dm));dt((x,f)=>co(x,f)-0.0040,mul(st==='polo'?P:G,dl-0.04));dt(co,CO);dt((x,f)=>Math.abs(co(x,f)+0.0110)-0.0015,mul(CO,st==='polo'?0.72:0.84));}
 function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(255,v*k))),L=[],q=(f,c,d)=>L.push({f,c,d}),sc=mul(G,0.62),ch=G.map(v=>Math.min(255,v*1.2+9));
   const V=(vb,am)=>f=>f>vb?am*Math.pow((f-vb)/(1-vb),0.85):-(vb-f)*2,ret=(a0,f0,la,lf)=>(f,a)=>Math.max(Math.abs(a-a0)-la,(Math.abs(f-f0)-lf)*2),solo=(s,g)=>(f,a,t)=>t*s>0?g(f,a):1;
@@ -3971,9 +3982,9 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
       const c1=hp(0.080,0.930,0.099,0.762),c2=hp(0.099,0.762,0.172,0.866),col=(x,f)=>Math.max(c1(x,f),c2(x,f),x-0.150);
       d((x,f)=>col(x,f)-0.011,mul(G,0.62));d(col,mul(G,1.14));d((x,f)=>Math.abs(col(x,f)+0.0100)-0.0016,mul(G,0.80));d((x,f)=>Math.abs(col(x,f)-0.001)-0.0024,mul(G,0.45));/* colletto a due punte */
       const ts=hp(0.130,0.345,0.172,0.185),fin=(x,f)=>Math.abs(f-0.265)-0.082;d((x,f)=>Math.max(Math.abs(ts(x,f))-0.011,fin(x,f)),mul(G,0.80));d((x,f)=>Math.max(Math.abs(ts(x,f))-0.0036,Math.abs(f-0.265)-0.076),mul(G,0.36));/* tasche oblique */
-      q((f,a,t,x)=>Math.max(x-0.150,0.915-f),mul(G,1.10),2);q((f,a,t,x)=>Math.max(x-0.150,Math.abs(f-0.915)-0.0035),mul(G,0.55),2);
+      const g28=_g2928();if(g28)_schiena2926(C,{G,P},q,mul);else{q((f,a,t,x)=>Math.max(x-0.150,0.915-f),mul(G,1.10),2);q((f,a,t,x)=>Math.max(x-0.150,Math.abs(f-0.915)-0.0035),mul(G,0.55),2);}
       q((f,a,t,x)=>Math.max(f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.70));q((f,a,t,x)=>Math.max(onda(a,0.085)-0.014,f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.54));
-      q((f,a,t,x)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?0.13-x:-1),mul(G,0.78));return L;}
+      q((f,a,t,x)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?0.13-x:g28?1:-1),mul(G,0.78));return L;}
     if(C.stile==='felpa'){coste(0.052,0.80);if(C.banda)q(f=>Math.abs(f-0.57)-0.055,P);
       const tas=(x,f)=>Math.max(x-0.135,(x-0.135+(f-0.215)*0.62)*0.85,0.085-f,f-0.325);d((x,f)=>tas(x,f)-0.006,mul(G,0.84));d(tas,mul(G,0.96));d((x,f)=>Math.abs(tas(x,f))-0.0026,mul(G,0.58));d((x,f)=>Math.max(Math.abs(tas(x,f)+0.011)-0.0014,f-0.30),mul(G,0.76));/* tasca a marsupio con l'impuntura */
       const h1=hp(0.002,0.758,0.150,0.880),cap=(x,f)=>Math.max(h1(x,f),x-0.150);
@@ -9243,11 +9254,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        I conti si fanno in coordinate dell'attacco (bx = L * x). Rosso __CPM_NO_G1709. */
     const _g1709=_g1701&&!(typeof window!=='undefined'&&window.__CPM_NO_G1709);
     const _inRete1701=(h,alto,L=1)=>{const S=_s1701,b=ball.position,v=sr.current._vp1701||{x:0,y:0};
-      if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=L>0?clamp(v.x,15,24):clamp(Math.max(-v.x,0.85*Math.hypot(v.x,v.z||0)),8,24);/* nella nostra porta certi palloni arrivano quasi di traverso: conta la velocita' in pianta */S.l=L;S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;}
-      let bx=b.x*L;const _z43=(L>0&&sr.current._z1888&&sr.current._z1888.k===sr.current._actSitKey403&&!(typeof window!=='undefined'&&window.__CPM_NO_G2543))?sr.current._z1888.z:ballArcTgtZ;/* [giro 2543] il gol del compagno entra dove andava il suo tiro: prima, sulla linea, il pallone scartava di lato (37 u/s) verso il bersaglio del passaggio */const zt=clamp(_z43,-3.3,3.3),n=Math.max(1,Math.ceil(h/0.006)),q=h/n;
+      if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=L>0?clamp(v.x,15,24):clamp(Math.max(-v.x,0.85*Math.hypot(v.x,v.z||0)),8,24);/* nella nostra porta certi palloni arrivano quasi di traverso: conta la velocita' in pianta */S.l=L;S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;
+        /* [giro 2930] in rete il pallone prosegue sulla SUA strada: prima, finito l'arco 2-5 u davanti alla porta, piegava di colpo verso il bersaglio (mediana 28 gradi) */
+        S.k2930=L>0&&v.x>4&&!(typeof window!=='undefined'&&window.__CPM_NO_G2930)?clamp((v.z||0)/v.x,-1.6,1.6):null;S.z2930=S.k2930!=null?clamp(b.z+(GOAL_LINE_X-b.x)*S.k2930,-3.3,3.3):null;S.vz=S.k2930!=null?S.k2930*S.vx:0;}
+      let bx=b.x*L;const _z43=(L>0&&sr.current._z1888&&sr.current._z1888.k===sr.current._actSitKey403&&!(typeof window!=='undefined'&&window.__CPM_NO_G2543))?sr.current._z1888.z:ballArcTgtZ;/* [giro 2543] il gol del compagno entra dove andava il suo tiro: prima, sulla linea, il pallone scartava di lato (37 u/s) verso il bersaglio del passaggio */const zt=S.z2930!=null&&L>0?S.z2930:clamp(_z43,-3.3,3.3),n=Math.max(1,Math.ceil(h/0.006)),q=h/n;
       for(let i=0;i<n;i++){const dentro=bx-_RX1701;
         if(bx<GOAL_LINE_X){const m=Math.max(q,(GOAL_LINE_X-bx)/S.vx);b.z+=(zt-b.z)*Math.min(1,q/m);const yt=alto?clamp(b.y,1.7,2.1):Math.min(b.y,2.05);b.y+=(yt-b.y)*Math.min(1,q/m);}
-        else{S.vy-=13*q;if(dentro>0){S.vx+=(-700*dentro-13*S.vx)*q;S.vy*=1-2.5*q;}else if(S.vx<0)S.vx*=1-6*q;b.y+=S.vy*q;if(b.y<0.22){b.y=0.22;S.vy=S.vy<-1?-S.vy*0.38:0;S.vx*=1-4*q;}}
+        else{if(S.z2930!=null&&L>0&&S.vz){b.z=clamp(b.z+S.vz*q,-3.4,3.4);S.vz*=1-(dentro>0?14:3)*q;}S.vy-=13*q;if(dentro>0){S.vx+=(-700*dentro-13*S.vx)*q;S.vy*=1-2.5*q;}else if(S.vx<0)S.vx*=1-6*q;b.y+=S.vy*q;if(b.y<0.22){b.y=0.22;S.vy=S.vy<-1?-S.vy*0.38:0;S.vx*=1-4*q;}}
         bx+=S.vx*q;if(bx<GOAL_LINE_X+0.3&&S.vx<0){bx=Math.max(bx,GOAL_LINE_X+0.28);S.vx=0;}}
       b.x=bx*L;
       if(bx>_RX1701&&S.t<0){_scegliRete1701(S);S.t=0;S.y=b.y;S.z=b.z;}};
@@ -9396,6 +9409,21 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       g.d63=d;}catch(_e63){}};
     /* al calcio: pallone e corpo sono dove sono DAVVERO (all'armo l'eroe sta ancora caricando, misurato gi9: 0,6 u di differenza e lato scambiato). Il punto resta
        quello del difensore gia' scelto per il muro; volo teso (prima 8 u/s con mezzo metro di pancia su 2 u di strada). */
+    /* [giro 2930 · PO-3157, rosso __CPM_NO_G2930, guardiano tiro-specchio-2930] fra i pali ci deve stare il punto in cui la retta del tiro taglia la LINEA
+       di porta, non il bersaglio dell'arco (che sta 2-4 u prima). Stessa x, nessun sorteggio; i tiri gia' diretti in porta non cambiano. */
+    const _mira2930=(P,sx,sz,calcio)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2930)return;const dx=ballArcTgtX-sx,dl=GOAL_LINE_X-sx;if(dx<1||dl<1)return;
+      const zl=sz+(ballArcTgtZ-sz)*dl/dx;const G=awayGkMesh,dentro=Math.abs(zl)<=3.3;if(dentro&&!calcio)return;let zp=dentro?zl:clamp(zl,-3.1,3.1),cambia=false;
+      /* sul gol il pallone non deve passare addosso al portiere: se dal palo scelto gli passa a meno di 1,5 u e dall'altro ha piu' spazio, va sull'altro */
+      if(P.hlSuccess===true&&G&&G.position.x>sx+1){const gp=(z)=>Math.abs(sz+(z-sz)*Math.min(1,(G.position.x-sx)/dl)-G.position.z);const o=zp>0?-3.1:3.1;if(gp(zp)<1.5){const k=[o,-o].sort((a,b)=>gp(b)-gp(a))[0];if(gp(k)>gp(zp)+0.3){zp=k;cambia=true;}}}
+      if(dentro&&!cambia)return;
+      const z0=ballArcTgtZ;ballArcTgtZ=sz+(zp-sz)*dx/dl;
+      if(_CPM_TEST&&typeof window!=='undefined'){const W=(window.__CPM_G2930=window.__CPM_G2930||[]);if(W.length<200)W.push({k:P.hlSitKey,t:P.hlType||null,zl:+zl.toFixed(1),da:+z0.toFixed(1),a:+ballArcTgtZ.toFixed(1),sx:+sx.toFixed(1),sz:+sz.toFixed(1),x:+ballArcTgtX.toFixed(1)});}return true;};
+    /* al calcio il pallone e' dove e' DAVVERO (all'armo l'eroe sta ancora correndo, anche 6 u piu' indietro): sul gol la mira si rifa' da li', e il tuffo
+       gia' partito si rimira sul punto in cui la nuova traiettoria passa il portiere, con le regole del gol (giro 1278: battuto, a una mano dal pallone) */
+    const _calcio2930=(P)=>{if(P.hlSuccess!==true||P.hlDef||P.hlOutcomeKind==="chance"||!/^(shot|header|freekick|penalty)$/.test(P.hlType||"")||P.hlReward!=="goal"||ballArcTgtX<GOAL_LINE_X-7.5)return;
+      const sx=_arcSrcX!=null?_arcSrcX:ball.position.x,sz=_arcSrcZ!=null?_arcSrcZ:ball.position.z;if(!_mira2930(P,sx,sz,true))return;const G=oppMesh;
+      if(oppActType==="gk_dive"&&G&&G===awayGkMesh&&G.position.x>sx+0.3&&ballArcTgtX>sx+0.3){const zq=sz+(ballArcTgtZ-sz)*(G.position.x-sx)/(ballArcTgtX-sx),gz=G._divePz!=null?G._divePz:G.position.z,sd=Math.sign(zq-gz)||1;
+        let ge=gz+(zq-gz)*0.55;if(Math.abs(zq-ge)<1.3)ge=zq-sd*1.3;if(Math.sign(ge-gz)!==sd||Math.abs(ge-gz)<0.3)ge=clamp(zq-sd*1.9,gz-4.5,gz+4.5);G._diveToZ=ge;oppDiveDir=ge>=gz?1:-1;}};
     const _calcio1855=(P)=>{const S=sr.current,g=S._g1855;if(!g||g.k!==P.hlSitKey||g.fatto||P.hlSuccess===true)return;const m=g.m,bx=_arcSrcX!=null?_arcSrcX:ball.position.x,bz=_arcSrcZ!=null?_arcSrcZ:ball.position.z;
       _dritto1855(P,bx,bz,g.rz,g.mira);const n=S._g1855;if(!n)return;n.fatto=1;n.m=m;
       if(m&&!(typeof window!=='undefined'&&window.__CPM_NO_G1863)){const dx=ballArcTgtX-bx,dz=ballArcTgtZ-bz,dl=Math.hypot(dx,dz)||1,q=_muro1863(P,bx,bz,dx/dl,dz/dl,n.mira);
@@ -10894,6 +10922,7 @@ const S94=sr.current;let q94=S94._t1894;
             const _ox=(_arcSrcX!=null)?_arcSrcX:ball.position.x,_oz=(_arcSrcZ!=null)?_arcSrcZ:ball.position.z;
             const L=(window.__CPM_CONT121=window.__CPM_CONT121||[]);L.push({sk:_P121.hlSitKey!=null?+_P121.hlSitKey:-1,i:S._n121,tipo:_P121.hlType||null,act:actType||null,a:Math.round(_d*180/Math.PI),x:+hero.position.x.toFixed(1),z:+hero.position.z.toFixed(1),glb:!!_a121,
               db:+Math.hypot(_ox-hero.position.x,(_oz-hero.position.z)/0.68).toFixed(2),dbm:+Math.hypot(ball.position.x-hero.position.x,(ball.position.z-hero.position.z)/0.68).toFixed(2),by:+ball.position.y.toFixed(2),gx:+(48.6-hero.position.x).toFixed(1),bg:ballArcIsBG?1:0,tx:+(+ballArcTgtX).toFixed(1),tz:+(+ballArcTgtZ).toFixed(1),at:(function(){let d=Math.abs(_ry-Math.atan2(ballArcTgtX-hero.position.x,ballArcTgtZ-hero.position.z))%(2*Math.PI);if(d>Math.PI)d=2*Math.PI-d;return Math.round(d*180/Math.PI);})(),pre:+(+_preT74).toFixed(3),dt:+(+aDt).toFixed(3)});if(L.length>40)L.shift();}}catch(_e121){}}
+        if(_preT74<=0&&ballArcT>0&&isResult&&ballArcActive&&ball&&hero)_calcio2930(P);/* [giro 2930] */
         {const S343=sr.current;S343._clk343=(S343._clk343||0)+aDt;if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_CLKA=S343._clk343;/* [giro 2129] solo banco: l'orologio dell'azione (col rallentatore) */const _q343=S343._pend343;/* [giro 343 PO-587] la coda degli interventi difensivi si esegue al contatto */
           if(_q343){if(_q343.k!==P.hlSitKey)S343._pend343=null;else if(ballArcT>0&&isResult){if(ballArcActive)_calcio1855(P);/* [giro 1855] */if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_G1855)try{window.__CPM_G1855.push({k:P.hlSitKey,sx:+ball.position.x.toFixed(2),sz:+ball.position.z.toFixed(2)});}catch(_e){}S343._pend343=null;for(let _i343=0;_i343<_q343.q.length;_i343++)_q343.q[_i343]();}}
           /* [giro 1886, PO-2113 Antonio 24/12 «le conclusioni dei compagni a volte sono sbilenche, non chiare». Rosso __CPM_NO_G1886]
@@ -13128,9 +13157,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 43 PO-143] il colpo di testa che va a un COMPAGNO (smistamento 7.786, recupero) non e' un tiro: i due clamp nello specchio qui
              sotto lo riportavano in porta (misurato su #126: bersaglio 65-70 -> arco a 90-92). Rosso __CPM_NO_TESTA43B. */
           const _amico43=t==="header"&&(P.hlVariant==="header_flick"||P.hlReward==="recovery"||P.hlReward==="possession")&&!(typeof window!=="undefined"&&window.__CPM_NO_TESTA43B);
+          /* [giro 2930 · PO-3157, rosso __CPM_NO_G2930, guardiano tiro-specchio-2930] IL TIRO DA POSIZIONE DEFILATA VA VERSO LA PORTA.
+             MISURATO (gi86, testa dal secondo palo, z 13,7): il bersaglio dell'arco sta 2-4 u DAVANTI alla linea ed era stretto fra i pali li';
+             da quell'angolo la stessa retta arrivava sulla linea a z -11, 7 m fuori: il pallone tagliava davanti alla porta e il portiere lo
+             «parava» tuffandosi oltre il palo (sul gol il pallone piegava di colpo verso la rete). Fra i pali ci deve stare il punto in cui la
+             retta taglia la LINEA. Stesso lato, stessa x, nessun sorteggio; i tiri gia' diretti in porta non cambiano. */
+          const _specchio2930=()=>{const lon=Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>4;_mira2930(P,lon?hero.position.x:ball.position.x,lon?hero.position.z:ball.position.z);};
           if(ballArcActive&&P.hlSuccess===true&&!P.hlDef&&(t==="shot"||t==="penalty"||t==="freekick"||t==="header")&&!_amico43){
             ballArcTgtZ=clamp(ballArcTgtZ,-3.3,3.3);
             ballArcTgtX=Math.max(ballArcTgtX,AWAY_GOAL_X-4);// niente atterraggi troppo corti su un gol
+            _specchio2930();
           }
           /* [7.231.0 #39 collaudo PO «tiro e portiere fuori dalla porta» (gi24/26/27)] UNA PARATA ESISTE SOLO
              NELLO SPECCHIO. Sui FALLITI con esito «parata» i bersagli di variante restavano larghi (il 1v1
@@ -13141,6 +13177,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             ballArcTgtZ=clamp(ballArcTgtZ,-3.3,3.3);
             if(_c1407(P)&&awayGkMesh){const _g07=awayGkMesh.position.z,_s07=(ballArcTgtZ>=_g07?1:-1);ballArcTgtZ=clamp(_g07+_s07*2.0,-3.3,3.3);}/* [giro 1407] la deviazione in angolo: il pallone passa dove arriva la mano del tuffo (2 u dal portiere, misurato: verso il palo la mano restava a 1,1 u), poi esce oltre il palo */
             ballArcTgtX=Math.max(ballArcTgtX,AWAY_GOAL_X-4);
+            if(!_c1407(P))_specchio2930();
             if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SVZ410!=null&&awayGkMesh)ballArcTgtZ=clamp(awayGkMesh.position.z+(+window.__CPM_SVZ410),-3.3,3.3);/* [giro 410 PO-676, SOLO SONDE ?cpmtest=1] bersaglio della parata a <dz> di lato dal portiere: separa i tiri centrali dai laterali */
             if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PARX295!=null&&awayGkMesh&&ball.position.x<awayGkMesh.position.x-(+window.__CPM_PARX295)-1.5)ballArcTgtX=awayGkMesh.position.x-(+window.__CPM_PARX295);/* [giro 295 PO-530, SOLO SONDE ?cpmtest=1] bersaglio dell'arco della parata messo a <u> davanti al portiere (solo se il pallone parte almeno 1,5 u prima di quel punto): nel gioco il bersaglio e' sorteggiato a ogni corsa (misurato col portiere a x 47: da 40 a 46,9), e il caso «davanti al portiere arretrato» (giro 271: 3-5 u) va provocato per essere ripetibile */
             /* [giro 40 PO-258 «Bordata potente» parata, codice 111 portiere fuori tempo — taccuino PO 7.999.169 S.13 W.21 43'. Rosso
