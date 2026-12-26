@@ -97,7 +97,9 @@ if (PARTE.includes('B')) {
       const sm = await page.evaluate(() => ({ ancora: typeof window.__CPM_SMONTA219 === 'function', fatti: window.__CPM_SMONTATO219 | 0 }));
       console.log(`  smontaggio rimandato: ${sm.ancora ? 'ANCORA IN CORSO dopo 30 s' : 'finito'} (attesa ${((Date.now() - tS) / 1000).toFixed(1)} s, smontaggi ${sm.fatti})`);
       ok(!sm.ancora, `smontaggio della ${partite}ª partita finito entro 30 s nella Home`);
-      const m = await mis(); misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · «${sig.slice(0, 70)}»`);
+      /* [giro 3033] una scena MONTATA in questo momento (la zona mista dell'intervista si apre da sola nella Home) e' viva per forza e non e' un residuo: si conta a parte.
+         Misurato con l'istantanea: la scena rimasta era quella di __CPM_ZM2048, che lo smontaggio azzera, quindi ancora a schermo */
+      const m = await mis(); m.aperte = await page.evaluate(() => [...document.querySelectorAll('[data-cpm-scena]')].filter(e => e.isConnected && e.querySelector('canvas')).map(e => e.dataset.cpmScena)); misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · scene a schermo ${m.aperte.join(',') || 'nessuna'} · «${sig.slice(0, 70)}»`);
       if (process.env.SNAPB2483 && m.sc > 0 && !global.__snb) { global.__snb = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAPB2483);
         c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } }
     /* [giro 2921] il foglio «Avanti nel tempo» (Simula fino a fine stagione) lo apre il robot stesso quando tocca «Fine st.» senza tasti in priorita':
@@ -114,7 +116,7 @@ if (PARTE.includes('B')) {
     await sleep(1400);
   }
   ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
-  misure.forEach((m, j) => { ok(m.sc === 0, `Home dopo la ${j + 1}ª partita: scene vive ${m.sc}`); ok(m.mb <= MB, `Home dopo la ${j + 1}ª partita: ${m.mb} MB (tetto ${MB})`); });
+  misure.forEach((m, j) => { ok(m.sc <= m.aperte.length, `Home dopo la ${j + 1}ª partita: scene vive ${m.sc}, a schermo ${m.aperte.length}`); ok(m.mb <= MB, `Home dopo la ${j + 1}ª partita: ${m.mb} MB (tetto ${MB})`); });
   await ctx.close();
 }
 await b.close(); srv.close();

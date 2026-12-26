@@ -60,4 +60,7 @@ volta dopo la scena li aspetta di nuovo (12-15 s). Li anticipa il lavoro sui vol
 - `volti-parata-2716` verde: 0 corpi su 66 senza la loro testa quando il velo si alza.
 - `contesti-mf`: 2 contesti su 36 aperture (prima 36), tele vive 0. Il conteggio delle tele guarda ora solo quelle grandi come lo schermo: quello di prima contava le
   teste tenute apposta ed era rosso anche sulla base.
-- `memoria-2483`: vedi in fondo.
+- `memoria-2483`: scene fuori campo verdi; partita vera verde 3 volte su 3 (0 scene, 141-147 MB, tetto 260). In 2 corse precedenti su 6 diceva «1 scena viva»:
+  l'istantanea della memoria ha mostrato che era la zona mista dell'intervista, aperta da sola nella Home in quel momento. Provato di proposito: aperta 1 scena,
+  chiusa 0, due volte su due. Il controllo ora conta a parte le scene a schermo.
+- `volti-nuova-3017`, `volti-casa-3013`, `gz-1552`, `avviso-923`, `twa-120`, `licenze-184` verdi.
