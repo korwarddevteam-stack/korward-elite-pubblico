@@ -99,6 +99,7 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Causa: nel filo il velo delle finestre e' pieno (prima lasciava intravedere la Home): sopra un foglio corto restava mezza schermata vuota (misurato: fino al 44-50% dell'altezza).
 - `Quadro2797` (src/17), montato da `Modal` e `BottomSheet`: un luogo disegnato nei colori del club (spogliatoio, stadio, campo, citta', ufficio, scelto dal testo) e chi ti parla in grande (compagno, mister, procuratore, presidente o tu). Il disegno e' nel codice: c'e' dal primo fotogramma, niente file da caricare. Sul telefono tutte le finestre del filo sono fogli in basso. Il volto piccolo in testata sparisce quando c'e' quello grande.
 - Ritratti scontornati: tolta l'ombra grigia del fondo, spalle senza morsi, contorno morbido (guardati 40 volti).
-- Guardiano `quadro-2797` (misura la foto: striscia vuota piu' alta sotto il 22%, subito e a finestra ferma): verde 19 finestre su 19 (massimo 6%), rosso `__CPM_NO_G2797Q` 16 finestre su 19 vuote.
+- Guardiano `quadro-2797` (misura la foto: striscia vuota piu' alta sotto il 22%, subito e a finestra ferma): verde 20 finestre su 20 (massimo 6%), rosso `__CPM_NO_G2797Q` 16 finestre su 19 vuote.
 - Emoji: tolte da sipari, tabellone LED, cartelli, logo della Home, avviso «Grafica 3D». Nessuna in partita e dopo partita. `coerenza-2943` legge anche le scritte fatte a mano nel codice.
+- Scene 3D nel filo, guardate coi modelli accesi: ufficio del mister, conferenza e zona mista arrivano come prima; la finestra senza scena e' quella che resta dopo «Salta» (la sonda lo aveva premuto).
 - Non girati: gate completo, partita-vera.
