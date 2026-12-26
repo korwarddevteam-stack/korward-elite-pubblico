@@ -2524,6 +2524,8 @@
     "ritorni-2635": "node ritorni-2635.mjs && node ritorni-2635.mjs --rosso",
     "colloqui-2633": "node colloqui-2633.mjs && node colloqui-2633.mjs --rosso",
     "segno-2459": "node segno-2459.mjs && node segno-2459.mjs --rosso",
+    "estate-2950": "node estate-2950.mjs && CPM_ROSSO=1 node estate-2950.mjs",
+    "estate-2951": "node estate-2951.mjs && CPM_ROSSO=1 node estate-2951.mjs",
     "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs"
   },
   "dependencies": {
