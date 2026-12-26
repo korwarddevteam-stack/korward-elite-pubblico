@@ -266,6 +266,7 @@
     "raso-palo-2932": "node raso-palo-2932.mjs",
     "testa-murata-2933": "node testa-murata-2933.mjs",
     "gira-pallone-2934": "node gira-pallone-2934.mjs",
+    "barriera-respinge-2955": "node barriera-respinge-2955.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
     "testa-libera-2866": "node testa-libera-2866.mjs",
     "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
