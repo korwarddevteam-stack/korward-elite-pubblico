@@ -93657,7 +93657,7 @@ function Emo2940({t,solo}){
   if(ico&&/^[\d\s.,%+\u2212\-€×]+$/.test(nudo))return <><I/>{" "+nudo}</>;
   return _pulita2940(t);}
 /* i tasti scritti a mano col fondo sfumato o tutti maiuscoli prendono la forma del filo: crema il principale, scritta normale, niente ombra */
-function _tasto2940(p){const s=p.style,g=/linear-gradient/.test(s.background||""),m=s.textTransform==="uppercase",sx=s.textAlign==="left"&&!g&&s.color&&s.color!==TINTE.testo&&(s.color===TINTE.oro||s.color===TH.txAmber)&&p["aria-pressed"]==null;if(!g&&!m&&!sx)return null;if(/2794|nav/.test((p["data-cpm"]||"")+(p.className||"")))return null;
+function _tasto2940(p){const s=p.style,_v2943=/linear-gradient\([^#]*rgba\(255,\s*255,\s*255/.test(s.background||""),g=!_v2943&&/linear-gradient/.test(s.background||""),m=s.textTransform==="uppercase",sx=s.textAlign==="left"&&!g&&s.color&&s.color!==TINTE.testo&&(s.color===TINTE.oro||s.color===TH.txAmber)&&p["aria-pressed"]==null;if(_v2943){const o={...s,background:TINTE.tasto,border:s.border?"1px solid #3a4150":s.border};if(m){o.textTransform="none";o.letterSpacing=0;}return o;}/* una scelta col fondo trasparente (il mister a partita in corso) ha dentro testi chiari: riquadro neutro, mai crema */if(!g&&!m&&!sx)return null;if(/2794|nav/.test((p["data-cpm"]||"")+(p.className||"")))return null;
   const o={...s};if(sx){o.color=TINTE.testo;o.background=TINTE.tasto;o.border="1px solid #3a4150";}/* una scelta con titolo e spiegazione: riquadro neutro, non testo tutto in oro */if(m){o.textTransform="none";o.letterSpacing=0;}if(g){o.background=TINTE.testo;o.color=TINTE.bg;o.boxShadow="none";o.textShadow="none";o.borderColor="transparent";if(o.border)o.border="1px solid transparent";delete o.borderColor;}return o;}
 /* [giro 2943 · PO-3170] UNA TAVOLOZZA SOLA nel filo: i colori scritti a mano nelle schermate vecchie (indaco, viola, azzurri, gialli di quattro
    tipi, fondi a sfumatura) diventano quelli di TINTE nel punto in cui l'elemento nasce. I colori dei club non passano di qui: sono blu e
@@ -110377,7 +110377,7 @@ const getThisWeekMatchday=()=>{
                         <div key="voci2796" style={{marginTop:10,paddingTop:10,borderTop:"1px solid #a7f3d0"}}>
                           <div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700,textTransform:"uppercase",letterSpacing:1.2,marginBottom:6}}>Voci di Mercato</div>
                           {_rumors.map(function(r,i){return(
-                            <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<_rumors.length-1?"1px solid #d1fae5":"none"}}>
+                            <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<_rumors.length-1?"1px solid "+(_F2794()?"rgba(255,255,255,0.10)":"#d1fae5"):"none"}}>
                               <div style={{width:20,height:20,flexShrink:0}}><TeamBadge team={r.club} size={20}/></div>
                               <NomeSquadra182 as="span" team={r.club} style={{flex:1,fontSize:FS.caption,color:TH.txGreen,fontWeight:600}}/>
                               <TaccheV2 n={/Trattativa|Forte/.test(r.int)?3:/moderato/.test(r.int)?2:1} col={/Trattativa|Forte/.test(r.int)?TINTE.verde:/moderato/.test(r.int)?TINTE.giallo:TINTE.sec} label={"Interesse: "+r.int.replace(/^\S+\s/,"")}/>{/* [PO-302 tappa 2 · V2Agente] indicatore d'interesse a 3 tacche, la parola resta */}

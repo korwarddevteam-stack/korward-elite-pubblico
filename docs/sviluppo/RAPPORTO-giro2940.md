@@ -18,3 +18,13 @@ Vale solo a filo acceso (`?filo=1`); a filo spento non cambia niente.
 Verdi: coerenza-2943, filo-2794, squadra-2795, profilo-2810, affari-2796, indietro-2797, salto-2797, finestra-230, procuratore-253,
 testa-1266, design-system, mappa-unica. Filo spento: 30 pagine su 30 identiche alla 7.999.737 (tre salvataggi, impronta dell'HTML).
 Non girati: gate completo, carriera, treno grande.
+
+## Seconda passata a occhio (26/12, sopra 17a463ca)
+Metodo: partita col dopo partita, finestre, interviste, offerte, premi, fine stagione S12 e apertura S13, stagione 6 dalla settimana 1 alla 34
+(trasferimento, Coppa, rigori, notte del mercato), infortunato, scene di vita; 384x758, testo normale e +30%. Zero errori di pagina.
+In piu' una misura del contrasto di ogni scritta contro il suo fondo (sotto 2,6): restano solo due tasti spenti.
+- Finestra del mister in partita: le scelte erano diventate crema con premio e rischio chiari, illeggibili (difetto nostro del 2943). Ora riquadro neutro (`_v2943` in `_tasto2940`).
+- Pannello delle mosse neutro (era blu); feste delle tappe in oro; ritiro sul fondo del club; un solo titolo (`_tit2943`) sopra le scene 3D.
+- Recupero e coro non finiscono piu' sopra la premiazione e la fascia di fine primo tempo.
+- Offerte di fine Primavera col tasto a tutta larghezza (testo grande); righe delle voci di mercato non piu' bianche.
+Lasciata com'e': l'attesa delle scene 3D col cielo del club e il prato (giro 2756, chiesta da Antonio il 25/12 contro lo schermo nero).
