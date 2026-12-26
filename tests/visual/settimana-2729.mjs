@@ -9,6 +9,7 @@
    Rosso (--rosso: __CPM_NO_G2729/2730/2731): A, B e D cadono; C ed E valgono in entrambi. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.argv.includes('--rosso'), S = fs.readFileSync(new URL('./fixtures/save-1541-sett35.json', import.meta.url), 'utf8');
 const srv = await startServer(), b = await launchBrowser(), err = [], FOTO = process.env.CPM_FOTO;
 async function apri(patch, w = 384, h = 758, t = '') {
@@ -25,7 +26,7 @@ const attendi = async (page, f, ms) => { const t = Date.now(); let s; do { s = a
 const pulisci = page => page.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss && C.dismiss(); });
 
 async function notizia(w, h, t) { /* A */
-  const page = await apri(p => ({ week: 26, weekLived: true, clubProjSeen: { k: 'x', cid: p.club.id || p.club.n, season: p.season - 1, w: 1 }, stanceSeen: null, worldSeen: { s: p.season, w: 26, k: [] }, arcSeen: p.arcSeen }), w, h, t); await sleep(1500);
+  const page = await apri(p => ({ week: 26, weekLived: true, clubProjSeen: { k: 'x', cid: p.club.id || p.club.n, season: p.season - 1, w: 1 }, stanceSeen: null, worldSeen: { s: p.season, w: 26, k: [] }, arcSeen: p.arcSeen }), w, h, t); await sleep(1500); await attendiSalvataggio543(page, { motivo: 'notizia registrata' });
   const r = await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('cpm-v3')).player, e = document.querySelector('[data-cpm="notizia2729"]'), q = e && e.getBoundingClientRect();
     const fin = [...document.querySelectorAll('[data-cpm="pop224"],[data-cpm="finestra230"]')].map(x => x.innerText.slice(0, 60)); const n = p.nov2729;
     return { riga: !!e, alta: q ? Math.round(q.y) : null, h: q ? Math.round(q.height) : null, dentro: !!q && q.top >= 0 && q.bottom <= innerHeight && q.right <= innerWidth + 1, fin: fin.filter(x => /progetto del club|cambio di clima|mondo fuori/i.test(x)), progetto: (p.clubProjSeen || {}).k !== 'x', reg: n ? (p.log || []).slice(0, 3).filter(x => String(x).includes(n.t)).length : 0, dia: n ? (p.diary || []).filter(x => x.headline === n.t && x.season === p.season).length : 0 }; });
@@ -37,20 +38,20 @@ async function intervista(page, fine) { let n = 0; const t = Date.now(); while (
 async function dopo(tipo, ferma) { /* B C D */
   const naz = tipo === 'naz';
   const page = naz ? await apri(() => { const q = JSON.parse(fs.readFileSync(new URL('./fixtures/save-2729-nazionale.json', import.meta.url), 'utf8')); const P = q.player || q; return { ...P, weekLived: true, hasAgent: false, agentCheckin: null, agentHint: { n: 9, s: 2, w: 9, due: null } }; }) : await apri({ week: 36, weekLived: true });
-  await pulisci(page); await sleep(400); const w0 = (await stato(page)).w;
+  await pulisci(page); await sleep(400); await attendiSalvataggio543(page, { motivo: 'settimana di partenza' }); const w0 = (await stato(page)).w;
   const in1 = await page.evaluate(n => n ? window.__CPM_CAREER.apriNaz55() : null, naz);
   if (!naz) { await tasto(page, '^(⚽|🏆|🌍)? ?gioca vs', 8000); await sleep(1500); }
   await page.waitForFunction(() => !document.querySelector('.cpm-nav-bar'), null, { timeout: 15000 }).catch(() => {}); await sleep(1200); const dentro = await page.evaluate(() => !document.querySelector('.cpm-nav-bar'));
   if (!dentro && FOTO) await page.screenshot({ path: `${FOTO}/non-entrata-${tipo}.png` });
   if (ferma) await page.evaluate(() => { const o = setInterval(() => { if (document.querySelector('.cpm-nav-bar')) { clearInterval(o); setTimeout(() => { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); window.__fermo = 1; }, 600); } }, 20); });
   const f = await page.evaluate(n => window.__CPM_CAREER[n ? 'fine2464' : 'fine965'](n ? { context: 'euroMondiale_qualif', opponent: 'Svizzera', assente1482: 0 } : {}), naz);
-  const fin = s => s.w === w0 + 1 && s.viva; const iv = ferma ? 0 : await intervista(page, fin); if (ferma) await sleep(5000);
+  const fin = s => s.w === w0 + 1 && s.viva; const iv = ferma ? 0 : await intervista(page, fin); if (ferma) await sleep(5000); await attendiSalvataggio543(page, { motivo: 'settimana dopo la partita' });
   const s = await stato(page), fm = await page.evaluate(() => window.__fermo || 0); if (FOTO) await page.screenshot({ path: `${FOTO}/${tipo}-${ferma ? 'fermo' : 'solo'}-${ROSSO ? 'rosso' : 'verde'}.png` }); const tr = await page.evaluate(() => JSON.stringify([window.__CPM_G2730W, window.__CPM_G2391])); await page.close(); return { dentro, tr, in1, f, w0, ...s, iv, fm };
 }
 async function simulata() { /* E */
-  const page = await apri({ week: 36, weekLived: true }); await pulisci(page); await sleep(300); const w0 = (await stato(page)).w;
-  await tasto(page, '^(⏩|🎲|⚡)? ?simula\\b'); await sleep(1200); let s = await stato(page); if (s.w === w0) { await tasto(page, 'simula', 3000); await attendi(page, x => x.w > w0, 8000); }
-  await sleep(4000); s = await stato(page); await page.close(); return { w0, ...s };
+  const page = await apri({ week: 36, weekLived: true }); await pulisci(page); await sleep(300); await attendiSalvataggio543(page, { motivo: 'settimana da simulare' }); const w0 = (await stato(page)).w;
+  await tasto(page, '^(⏩|🎲|⚡)? ?simula\\b'); await sleep(1200); await attendiSalvataggio543(page, { motivo: 'dopo Simula' }); let s = await stato(page); if (s.w === w0) { await tasto(page, 'simula', 3000); await attendi(page, x => x.w > w0, 8000); }
+  await sleep(4000); await attendiSalvataggio543(page, { motivo: 'settimana simulata' }); s = await stato(page); await page.close(); return { w0, ...s };
 }
 const SOLO = process.env.CPM_SOLO; if (SOLO) { console.log(JSON.stringify(await dopo(SOLO))); process.exit(0); }
 const [A1, A2] = await Promise.all([notizia(384, 758, ''), notizia(360, 640, '30')]), [B, C] = await Promise.all([dopo('club'), dopo('club', true)]), [D, E] = await Promise.all([dopo('naz'), simulata()]);

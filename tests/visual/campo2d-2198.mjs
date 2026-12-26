@@ -12,6 +12,7 @@
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
 import fs from 'node:fs';
+import { attendiEvento543 } from './lib/attese-543.mjs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const CPU = 2;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
@@ -23,7 +24,7 @@ async function prova() {
   const base = `http://localhost:${port}/CARRIER-MANAGER-AV.html`;
   const pronta = () => page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   /* il salvataggio si prepara sul banco (servono CLUBS e il calendario del gioco), poi si riapre la pagina VERA */
-  await page.goto(base + '?cpmtest=1', { waitUntil: 'load', timeout: 120000 }); await pronta(); await sleep(800);
+  await page.goto(base + '?cpmtest=1', { waitUntil: 'load', timeout: 120000 }); await pronta(); await sleep(800); await attendiEvento543(page, () => typeof CLUBS !== 'undefined' && !!JSON.parse(localStorage.getItem('cpm-v3') || 'null'), { motivo: 'gioco caricato, salvataggio seminato' });
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('cpm-v3')); const p = s.player; const lc = CLUBS.filter(c => c.lg === p.club.lg);
     p.calendar = generateSeasonCalendar(p.club, lc, p.season * 777 + hashStr(p.club.id)); const m = p.calendar.find(x => x.week > p.week); p.week = m.week;
     p.calendar.forEach(x => { if (x.week < m.week) { x.played = true; x.result = x.result || { homeScore: 1, awayScore: 0, won: true, drew: false }; } });
@@ -52,9 +53,14 @@ async function prova() {
     return { disegni: b2.n - a.n, letture: b2.l - a.l, testimone: b2.t, gioco: b2.gioco }; };
   const V = [], Rr = []; for (let w = 0; w < 6; w++) { const x = await fin(w % 2 === 1); if (!x.gioco) { await page.evaluate(() => { const q = document.querySelector('[data-cpm=scelta-v2] button, [data-cpm=scelte] button'); q && q.click(); }); await sleep(2000); continue; } (w % 2 ? Rr : V).push(x); }
   await page.evaluate(() => { window.__CPM_NO_G2198 = 0; });
-  const B = []; for (const vp of [{ width: 412, height: 800 }, { width: 380, height: 915 }, { width: 412, height: 915 }]) { await page.setViewportSize(vp);
-    const r = await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => { const c = document.querySelector('canvas[data-cpm=campo2d]'); if (!c) return ok(null);
+  const B = []; for (const vp of [{ width: 412, height: 800 }, { width: 380, height: 915 }, { width: 412, height: 915 }]) { let r = null;
+    /* [giro 3060 PO-3287] dopo i sei tratti di A la partita puo' essere entrata in un'azione (scelta o scena 3D): la tela 2D allora non c'e' e la prova diceva
+       «B» senza averla misurata. Si aspetta che il campo torni, rispondendo alla scelta, e si misura; se in tre volte non c'e' resta «tela non trovata» = rosso. */
+    for (let g = 0; g < 3 && !r; g++) { const t1 = Date.now(); while (Date.now() - t1 < 60000 && !(await page.evaluate(() => !!document.querySelector('canvas[data-cpm=campo2d]')))) { await page.evaluate(() => { const q = document.querySelector('[data-cpm=scelta-v2] button, [data-cpm=scelte] button'); q && q.click(); }); await sleep(700); }
+    await page.setViewportSize(vp);
+    r = await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => { const c = document.querySelector('canvas[data-cpm=campo2d]'); if (!c) return ok(null);
       const d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.getBoundingClientRect().width), h = Math.round(c.getBoundingClientRect().height); ok({ tela: [c.width, c.height], css: [w, h], ok: Math.abs(c.width - w * d) <= d && Math.abs(c.height - h * d) <= d }); }))));
+    }
     B.push(r); }
   await ctx.close(); return { inPartita, marca, V, Rr, B };
 }

@@ -11,6 +11,7 @@
    Rosso __CPM_NO_G1935: deve cadere a 360x640. «Non giudicato» = rosso. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiEvento543 } from './lib/attese-543.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = process.argv.includes('--rosso');
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1535-carriera.json', import.meta.url), 'utf8'));
@@ -55,6 +56,7 @@ for (const [w, h, tg] of [[360, 640, '30'], [384, 758, '30'], [384, 758, '0']]) 
     const pr = await trova(page, '^rifiuta$'); let esito = pr ? 'non giudicato («Avanti →» non trovato)' : 'non giudicato («Rifiuta» non trovato)';
     if (pr) { await page.touchscreen.tap(pr.x, pr.y); await sleep(200); await page.touchscreen.tap(pr.x, pr.y); await sleep(2000);
       const pa = await punto(page, '^avanti'); if (pa) { await page.touchscreen.tap(pa.x, pa.y); await sleep(200); await page.touchscreen.tap(pa.x, pa.y); await sleep(2000); }
+      await attendiEvento543(page, () => [...document.querySelectorAll('[role=dialog]')].some(x => x.getBoundingClientRect().height > 0 && /il confronto/i.test(x.innerText || '')) || /confronto con/i.test(JSON.stringify(JSON.parse(localStorage.getItem('cpm-v3')).player.log.slice(0, 3))), { motivo: 'la domanda del confronto si vede, o la risposta e\' nel registro' });
       esito = await page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].filter(x => x.getBoundingClientRect().height > 0 && /il confronto/i.test(x.innerText || '')).pop(); if (!d) return /confronto con/i.test(JSON.stringify(JSON.parse(localStorage.getItem('cpm-v3')).player.log.slice(0, 3))) ? 'risposta data' : 'altro'; return [...d.querySelectorAll('button')].filter(x => x.getBoundingClientRect().height > 0 && !/chiudi|✕|×/i.test(x.innerText || '')).length >= 2 ? 'domanda' : 'risposta data'; }); }
     if (process.env.CPM_FOTO) await page.screenshot({ path: `out/doppio-1935-conf-${ROSSO ? 'rosso' : 'verde'}.png` });
     const okC = esito === 'domanda' && !err.length; prove.push({ conf: true, ok: okC, esito });
