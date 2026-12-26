@@ -19,7 +19,11 @@ const j0 = s9.indexOf('function _no259('), j1 = s9.indexOf('\n', s9.indexOf('ret
 assert.ok(j0 > 0 && j1 > j0, 'ordinaClassifica259 trovata nel sorgente');
 /* [giro 809, estratti-809] il testo estratto legge anche _ovrToWageWeekly133, hashStr e seededRng (rami che questa prova non percorre): ora esistono, cosi' un ramo nuovo non lancia «X is not defined» */
 const STUB809 = { _ovrToWageWeekly133: () => 0, hashStr: (x) => { let h = 5381; for (let i = 0; i < x.length; i++) { h = ((h << 5) + h) ^ x.charCodeAt(i); h = h >>> 0; } return h; }, seededRng: (seed) => { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; } };
-const { indicePrimavera, partitaChiave163 } = new Function('CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng', 'artNaz1426', s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};')(CLUBS, isDerby, STUB809._ovrToWageWeekly133, STUB809.hashStr, STUB809.seededRng, (n, pr) => (pr ? pr + ' ' : '') + n);/* [giro 1375] artNaz1426 (giro 1426, src/17): articolo della nazionale nella frase della partita chiave, ramo che questa prova non percorre */
+/* [giro 3059, estratti-809] il seme del giro 1913 e il mescolatore _mix32 (src/08 e src/13): quelli veri */
+const G1913 = [s.match(/^function _g1913\(k\)\{[\s\S]*?\n(?=function |const |\/\*)/m), fs.readFileSync(path.resolve(path.dirname(SRC), '13-prepartita-formazioni.jsx'), 'utf8').match(/^const _mix32=.*;$/m)].map(m => m && m[0]);
+assert.ok(G1913.every(Boolean), '_g1913 e _mix32 trovate nel sorgente');
+const { _g1913, _mix32 } = new Function(G1913.join('\n') + '\nreturn {_g1913,_mix32};')();
+const { indicePrimavera, partitaChiave163 } = new Function('_g1913', '_mix32', 'CLUBS', 'isDerby', '_ovrToWageWeekly133', 'hashStr', 'seededRng', 'artNaz1426', s9.slice(j0, j1) + '\n' + s.slice(i0, i2) + '\nreturn {indicePrimavera,partitaChiave163};')(_g1913, _mix32, CLUBS, isDerby, STUB809._ovrToWageWeekly133, STUB809.hashStr, STUB809.seededRng, (n, pr) => (pr ? pr + ' ' : '') + n);/* [giro 1375] artNaz1426 (giro 1426, src/17): articolo della nazionale nella frase della partita chiave, ramo che questa prova non percorre */
 const mk = (n, o = {}) => Array.from({ length: n }, (_, i) => ({ season: 1, week: i + 2, goals: 0, assists: 0, rating: 6.5, ...o }));
 const P = (o = {}) => ({ proStatus: 'u18', season: 1, position: 'Attaccante', form: 70, coachTrust: 60, ovr: 66, club: { id: 'milan', p: 78 }, matchHistory: mk(8), ...o });
 

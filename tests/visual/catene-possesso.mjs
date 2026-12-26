@@ -31,7 +31,11 @@ const SRC = fs.readFileSync(path.join(QUI, '..', '..', 'src', '14-motore-possess
    senza il suo rosso appaiato vale la meta'. Stessa forma di tabellino-vero: CPM_ROSSO="__CPM_NO928". */
 const W928 = (process.env.CPM_ROSSO || '').split(',').filter(Boolean).reduce((o, k) => (o[k.trim()] = true, o), {});
 /* [7.999.279] _CPM_TEST e' un globale del gioco (il giro 796 lo legge in tiroEroe): qui non e' il banco, vale false. */
-const crea = new Function('window', '_CPM_TEST', SRC + '\n;return creaMotorePossesso;')(Object.keys(W928).length ? W928 : undefined, false);
+/* [giro 3059, estratti-809] «al 5'» / «all'8'»: al2797 vive in src/01 e i testi del motore la chiamano: quella vera, non una copia */
+const AL2797 = (fs.readFileSync(path.join(QUI, '..', '..', 'src', '01-bootstrap-tema-avatar.jsx'), 'utf8').match(/^function al2797\(n\)\{.*\}$/m) || [''])[0];
+if (!AL2797) { console.log('❌ catene-possesso: al2797 non trovata in src/01'); process.exit(1); }
+const al2797 = new Function(AL2797 + '\nreturn al2797;')();
+const crea = new Function('window', '_CPM_TEST', 'al2797', SRC + '\n;return creaMotorePossesso;')(Object.keys(W928).length ? W928 : undefined, false, al2797);
 const N = +(process.env.CPM_N || 30), MIN = 90, DEC = +(process.env.CPM_DEC || 11);
 const j = (x, y) => ({ x, y });
 const XI = [

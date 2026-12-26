@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.753",
-  "precedente": "7.999.752",
-  "quando": "2026-12-26T20:41:24Z",
+  "versione": "7.999.754",
+  "precedente": "7.999.753",
+  "quando": "2026-12-26T21:42:28Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2964, 2986b, 3054-3055: nei soli momenti salienti il campo 2D fra due azioni dura meno (il 2986 allungava la partita di 43 s, ora circa 20); la stessa partita sceglie le stesse schede di riserva a ogni velocità del telefono; i giocatori lontani si aggiornano a turno (al massimo 16-18 corpi per fotogramma invece di 23 e 4 alternati); i capelli scuri dei giocatori stempiati non escono più castani o grigi",
+  "nota": "giri 3059-3061, 3069-3070: i volti in preparazione non si buttano più se si chiude presto una scena 3D (riapertura infermeria 16 s → 8,5 s); sopra il colletto non spariscono più pezzi di collo (punte nere e puntini sulla gola); nella riunione tecnica il gomito di chi parla sta più distante dal vice",
   "data": "2026-12-21T12:10:00Z"
 }

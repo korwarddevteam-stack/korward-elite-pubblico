@@ -8,6 +8,7 @@
    Rosso (--rosso: __CPM_NO_G2391/2392): A e D devono cadere; B e C valgono in entrambi. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.argv.includes('--rosso'), S = fs.readFileSync(new URL('./fixtures/save-1541-sett35.json', import.meta.url), 'utf8');
 const srv = await startServer(), b = await launchBrowser(), err = [];
 async function apri(patch, w = 384, h = 758, t = '') {
@@ -32,8 +33,8 @@ async function avanza(ferma) { /* A e B */
 }
 async function dopoPartita() { /* C */
   const page = await apri({ week: 36, weekLived: true }); const w0 = (await stato(page)).w;
-  const c = await tasto(page, '^(⏩|🎲|⚡)? ?simula\\b'); await sleep(1200); let s = await stato(page); if (s.w === w0) { await tasto(page, 'simula', 3000); s = await attendi(page, x => x.w > w0, 8000); }
-  await sleep(3000); s = await stato(page); const n = await lista(page); await page.close(); return { c, w0, ...s, n };
+  const c = await tasto(page, '^(⏩|🎲|⚡)? ?simula\\b'); await sleep(1200); await attendiSalvataggio543(page, { motivo: 'dopo Simula' }); let s = await stato(page); if (s.w === w0) { await tasto(page, 'simula', 3000); s = await attendi(page, x => x.w > w0, 8000); }
+  await sleep(3000); await attendiSalvataggio543(page, { motivo: 'settimana salvata' }); s = await stato(page); const n = await lista(page); await page.close(); return { c, w0, ...s, n };
 }
 async function notte(w, h, t, vissuta) { /* D */
   const page = await apri({ week: 23, weekLived: false, ...(vissuta ? { notte867: '5-23' } : {}) }, w, h, t);

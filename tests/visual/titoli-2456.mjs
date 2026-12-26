@@ -8,6 +8,7 @@
    Uso: CPM_CHROME=... node titoli-2456.mjs [--rosso] (rosso = __CPM_NO_G2456) */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'node:fs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.argv.includes('--rosso'), OUT = new URL('./out/titoli-2456/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(), b = await launchBrowser(), err = [], S = 4;
 const base = { name: 'Dino Prova', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: S, week: 1, weekLived: false, age: 24, ovr: 74, tutorialDone: true, position: 'ATT', club: { id: 'milan', n: 'AC Milano', a: 'MIL', p: 88, c: '#7f1d1d', c2: '#ffffff', nat: '🇮🇹', lg: 'Lega A' },
@@ -61,7 +62,7 @@ for (const [w, z] of [[360, 1.3], [384, 0], [412, 0]]) { page = await apri(w, z)
   const at = await page.evaluate(() => { try { const x = settimana2456(window.__CPM_CAREER.snapshot()); return x && x.t; } catch (e) { return null; } });
   const r = await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (!t) return null; t.scrollIntoView({ block: 'center' }); const n = t.querySelector('.cpm-momn400'), q = (n || t).getBoundingClientRect(); return { n: n ? n.innerText : '', dx: q.right, w: innerWidth, sw: document.documentElement.scrollWidth, tasto: [...document.querySelectorAll('button')].filter(e => /vivi la settimana/i.test(e.innerText)).map(e => e.innerText).join('|') }; });
   ok('D', r && at && !r.n && /* [giro 2548 · PO-2775] prima di vivere la settimana il titolo si legge UNA volta, sul tasto: la riga chiusa non lo ripete */ r.tasto.toLowerCase().includes(at.toLowerCase()) && r.dx <= r.w && r.sw <= r.w + 1, `${w}${z ? ' testo 130 %' : ''}: riga chiusa «${r && r.n}» · tasto «${r && r.tasto.replace(/\s+/g, ' ')}»`);
-  await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (t) { t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }); await sleep(400); await page.screenshot({ path: `${OUT}home-${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); await page.close(); }
+  await page.evaluate(() => { const t = [...document.querySelectorAll('button')].find(e => /^\s*La tua settimana/.test(e.innerText)); if (t) { t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }); await sleep(400); await attendiSalvataggio543(page, { motivo: 'settimana aperta' }); await page.screenshot({ path: `${OUT}home-${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); await page.close(); }
 /* foto a meta' stagione, dal salvataggio della stagione giocata sopra */
 if (meta) { page = await apri(384, 0, { ...meta, weekLived: false }); const foto = async (re, n, apre) => { await page.evaluate(([q, a]) => { const t = [...document.querySelectorAll('button')].find(e => new RegExp(q, 'i').test(e.innerText)); if (t) { if (a) t.click(); setTimeout(() => t.scrollIntoView({ block: 'center' }), 60); } }, [re, apre]); await sleep(600); await page.screenshot({ path: `${OUT}${n}-${ROSSO ? 'rosso' : 'verde'}.png` }); };
   await sleep(4500);
