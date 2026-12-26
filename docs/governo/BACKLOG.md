@@ -1148,6 +1148,23 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3096 | 26/12 | giro 2869: dal mental coach il protagonista e in felpa e pantaloni lunghi | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
 | PO-3097 | 26/12 | giro 2870: niente lembo strappato fra le cosce di chi e seduto | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
 | PO-3110 | 26/12 | giro 2883: Non ora sulle offerte di sponsor vale per ogni fascia declinata | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3090 | 26/12 | giro 2863: sui cross e sui calci d'angolo arrivi di corsa sul pallone | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3105 | 26/12 | giro 2878: il quarto compagno del coro entra nell'abbraccio | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3087 | 26/12 | giro 2860: le maniche lunghe di tute, giubbotti e camice hanno le pieghe giuste | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3088 | 26/12 | giro 2861: la riga della tuta arriva al polso e il polsino ha il filetto | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3089 | 26/12 | giro 2862: bordo pulito fra calzettone e scarpino, linguetta dei lacci dritta | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3098 | 26/12 | giro 2871: pullman della parata nel colore del club anche sul muso | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3099 | 26/12 | giro 2872: polo dello staff disegnata meglio | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3100 | 26/12 | giro 2873: le mani del mental coach hanno il colore del suo viso | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3101 | 26/12 | giro 2874: i tifosi davanti al murale applaudono coi piedi fermi | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3102 | 26/12 | giro 2875: vivaio: la corsa del ragazzino ha la sua inquadratura | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3103 | 26/12 | giro 2876: riunione tecnica: sedie con lo schienale curvo | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3104 | 26/12 | giro 2877: notte prima della partita e del mercato: piedi appoggiati a terra | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3111 | 26/12 | giro 2884: dopo un cambio di club niente altre offerte di trasferimento fino alla finestra successiva | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3115 | 26/12 | giro 2888: domande di rimando senza ripetizioni | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3117 | 26/12 | giro 2890: la giacca del presidente ha risvolti con la tacca | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-3118 | 26/12 | giro 2891: camice del medico e polo del fisioterapista dritti | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
+| PO-2710 | 26/12 | giro 2483: guardiano memoria: nessuna scena finita resta viva | giro (treno 26/12) | FATTO — su main con la 7.999.733 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
