@@ -1249,6 +1249,8 @@
     "prova-sito": "node prova-sito.mjs",
     "prova-sito:rosso": "CPM_PROVA_ROSSO=1 node prova-sito.mjs",
     "tubo-2355": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_PARTITE=intera CPM_NO_G2355=1 node prova-sito.mjs",
+    "abiti-2921": "node abiti-2921.mjs",
+    "abiti-2921:rosso": "! CPM_ROSSO=1 node abiti-2921.mjs",
     "nascosti-2920": "CPM_G2920=1 CPM_PARTITE=intera CPM_FLAGS='{\"__CPM_COMEVERO703\":1,\"__CPM_W720\":{\"n\":0,\"log\":[],\"pz\":[]}}' node prova-sito.mjs && ! CPM_G2920=1 CPM_SITO_DIR=dist-web CPM_PARTITE=intera CPM_FLAGS='{\"__CPM_COMEVERO703\":1,\"__CPM_W720\":{\"n\":0,\"log\":[],\"pz\":[]},\"__CPM_NO_G2920\":1}' node prova-sito.mjs",
     "velo-2353": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=intera CPM_NO_G2353=1 node prova-sito.mjs",
     "spazio-1204": "CPM_FORMATI=pc node spazio-296.mjs && ! CPM_FORMATI=pc CPM_ROSSI=__CPM_NO_G1204 node spazio-296.mjs",
