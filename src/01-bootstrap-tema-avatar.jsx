@@ -703,7 +703,7 @@ const _largTesto23=(t,fs,peso)=>String(t||"").length*fs*((peso||0)>=700?0.64:0.5
 const _FONT23="'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
 function _passoFS23(t,disp,scala,peso){for(const f of scala){if(_largTesto23(t,f,peso)<=disp)return f;}return null;}
 /* [23/09 POC] cifre in euro leggibili: 1.000 €, 25.000 €, 1,2 mln € */
-function fmtEuro23(v){v=Math.round(+v||0);if(Math.abs(v)>=1e6)return (v/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+" mln €";return v.toLocaleString('it-IT')+" €";}
+function fmtEuro23(v){v=Math.round(+v||0);if(Math.abs(v)>=1e6)return (v/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+" mln €";return (typeof _F2794==='function'&&_F2794()?String(v).replace(/\B(?=(\d{3})+$)/g,'.'):v.toLocaleString('it-IT'))+" €";}/* [giro 2797] nel filo il punto delle migliaia c'e' anche a quattro cifre */
 /* [giro 531 · PO-728, foto PO 01/12 «Contorno della figurina non si vede bene»] LA CORNICE CHIARA STACCA DAL RITRATTO. La cornice
    standard (grigio chiaro, PO-208) attorno a un ritratto col fondo bianco, separati da un filo BIANCO: tre chiari uno dentro l'altro, il
    bordo non si legge. Quando la cornice e' chiara (contrasto col bianco sotto 1,6:1) il filo fra cornice e ritratto diventa scuro, col
