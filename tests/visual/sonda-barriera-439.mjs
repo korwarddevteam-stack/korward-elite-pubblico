@@ -48,7 +48,7 @@ const CAMPIONE = (L) => { try {
 } catch (e) { return { err: String(e.message).slice(0, 80) }; } };
 
 async function partita(b, url, nome, idx, rosso, cap, ferma, basta) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 /* [giro 3031] si leggono posizioni: piu' fotogrammi */ }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + nome;
   await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_PUN343 = [];
@@ -62,7 +62,7 @@ async function partita(b, url, nome, idx, rosso, cap, ferma, basta) {
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 60000 }).catch(() => {});
-    await page.evaluate((s) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 150 }), idx + 1);
+    await page.evaluate((s) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 500 /* [giro 3031] era 150: sul runner una punizione dava 2 letture, la seconda giudicata col pallone e gli uomini ancora in arrivo */ }), idx + 1);
   } catch (e) { await ctx.close(); return { nome, err: 'apertura: ' + String(e.message).slice(0, 120), scene: [] }; }
   while (Date.now() - t0 < cap) {
     const c = await page.evaluate(CAMPIONE, LETTURA).catch(() => ({}));
@@ -95,7 +95,8 @@ export function giudica(sc) {
      fino a sei letture. Non si giudicano solo le letture d'apertura (hl_intro) finche' il pallone non e' sul suo punto,
      cioe' dove sta nell'ultima lettura. Dalla prima lettura col pallone al suo posto in poi vale tutto. */
   const _u = C0[C0.length - 1], _i = C0.findIndex((c, i) => c.ph !== 'hl_intro' || (!(i === 0 && !c.n) /* il primo fotogramma, prima della passata della barriera */ && Math.hypot(c.ball[0] - _u.ball[0], c.ball[1] - _u.ball[1]) < 0.05));
-  const C = _i < 0 ? [] : C0.slice(_i); sc.ap = C0.length - C.length; if (!C.length) return { ng: 'nessun campione', motivi: ['non giudicata'] };
+  const _f = _i < 0 ? 0 : C0.slice(_i).filter(c => Math.hypot(c.ball[0] - _u.ball[0], c.ball[1] - _u.ball[1]) < 0.05).length; /* [giro 3031] l'ultima lettura e' sempre uguale a se stessa: ne servono due col pallone fermo per dire che e' sul suo punto */
+  const C = _i < 0 || _f < 2 ? [] : C0.slice(_i); sc.ap = C0.length - C.length; if (!C.length) return { ng: 'meno di due letture col pallone fermo', motivi: ['non giudicata'] };
   /* il primo fotogramma della scena: il testimone gira PRIMA della passata che scrive la barriera della scena nuova (_w72, src/12),
      quindi non ha ancora i suoi uomini (misurato: n=0 con 4 corpi gia' a 9,15 m). Li' vale la barriera riconosciuta dai corpi,
      dichiarata nel conto (geo). */

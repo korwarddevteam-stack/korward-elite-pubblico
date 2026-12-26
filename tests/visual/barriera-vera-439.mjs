@@ -15,8 +15,11 @@ import { partite439, giudica } from './sonda-barriera-439.mjs';
 /* [giro 603] vivaio invece di cinque nomi fissi: sul 7.999.252 i cinque del giro 439 davano 1 punizione su 5 partite (seme di partita
    cambiato dal motore) e il guardiano era cieco. Si gioca il vivaio finche' le punizioni bastano; il rosso rigioca PRIMA i nomi che nel
    verde hanno dato la punizione (fino a quel minuto la barriera non cambia il motore), poi il resto del vivaio. */
-const VIVAIO = ['c439-5', ...Array.from({ length: 23 }, (_, i) => `v603-${i}`)];
-const PAR = +(process.env.CPM_PAR || 4);
+/* [giro 3032 PO-3259] prima le cinque partite che danno la punizione con la 7.999.753 (16, 10 al 29', 22 al 34', 6 al 7', 1 al 30'); la 16 e' quella in cui un uomo
+   della barriera restava a centrocampo (corsa sul pallone del gioco di prima). Due pagine per volta: con quattro il runner leggeva la punizione due volte sole. */
+const PRIME = [16, 10, 22, 6, 1];
+const VIVAIO = [...PRIME, ...Array.from({ length: 23 }, (_, i) => i).filter(i => !PRIME.includes(i))].map(i => `v603-${i}`);
+const PAR = +(process.env.CPM_PAR || 2);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const motivi = [];
 console.log('— VERDE —'); const V = await partite439({ b, port, nomi: VIVAIO, par: PAR, cap: 600000, ferma: true, obiettivo: 5 }); /* [giro 2366] cinque: su un banco lento una punizione puo` dare solo letture d`apertura, ne bastano tre giudicate */
 const conPun = V.filter(r => r.scene.length).map(r => r.nome), NOMI_R = [...conPun, ...VIVAIO.filter(n => !conPun.includes(n))];

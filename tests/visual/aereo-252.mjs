@@ -6,7 +6,9 @@
    Verde: nessun salto isolato nelle fasi d'highlight; rosso __CPM_NO_AER252: almeno 2 esecuzioni con salto.                        */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { pagina252, scena252, passiPalla } from './lib/scena-252.mjs';
-const CASI = [[65, 'success', null], [65, 'fail', null], [65, 'fail', 'saved']];
+/* [giro 3031 PO-3258] la gi65 non passa piu' dalla consegna aerea (testimone vuoto in tutti e due i bracci: il rosso non poteva cadere). La scena che ci
+   passa e in cui la regola si vede e' la gi6: col rosso il pallone torna indietro di 3,0-3,2 u in un fotogramma, due esiti su due. La gi65 resta di controllo. */
+const CASI = [[6, 'success', null], [6, 'fail', null], [65, 'success', null]];
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const ris = { verde: [], rosso: [] };
 for (const br of ['verde', 'rosso']) for (const [gi, out, kind] of CASI) {
