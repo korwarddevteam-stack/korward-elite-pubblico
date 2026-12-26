@@ -55,7 +55,7 @@ try {
     const A = await page.evaluate((N) => {
       const p = { ...window.__CPM_CAREER.snapshot(), season: 4, week: 2, windowOfferUsed: false, offerta201: null, transferSaga: null, pistaAgente: null, cuoreChiesto: null };
       const r = (o) => { const x = cuoreAgente2278({ ...p, ...o }); return x ? x.tipo : null; };
-      const casi = { cuore: r({}), scegli: r({ cuoreClub: null }), qui: r({ cuoreClub: p.club.id }), u18: r({ proStatus: 'u18' }), svincolato: r({ contractExpired: true }), prestito: r({ loan: { x: 1 } }),
+      const casi = { cuore: r({}), nonSoSogno: r({ cuoreClub: null, dreamClub: { id: 'roma' } }), qui: r({ cuoreClub: p.club.id }), u18: r({ proStatus: 'u18' }), svincolato: r({ contractExpired: true }), prestito: r({ loan: { x: 1 } }),
         infortunio: r({ injured: true }), ritiro: r({ retireAnnounced: 4 }), chiuso: r({ week: 12 }), usata: r({ windowOfferUsed: true }), lontano: r({ cuoreClub: 'juve', ovr: 66 }), primo: r({ agent: { ...p.agent, lastCheckin: p.agent.since } }),
         dopoNo: r({ cuoreChiesto: { r: 'no', n: 1 } }), dopoFatto: r({ cuoreChiesto: { r: 'fatto', n: 1 } }), attesa: r({ cuoreChiesto: { r: 'attesa', n: 1 } }), attesa2: r({ cuoreChiesto: { r: 'attesa', n: 2 } }), altraPista: r({ pistaAgente: { tipo: 'estero', id: 'x' } }) };
       /* N stagioni settimana per settimana con le due regole vere: quante domande sul cuore, quanti confronti in tutto */
@@ -65,7 +65,7 @@ try {
           const t = cuoreAgente2278(q);
           if (t) { nc++; prima = prima || s + '.' + w; q = { ...q, ...cuoreRisposta2278(q, { r: risp, cuore: cuore || 'roma', pista: risp === 'attesa' }) }; } else q = { ...q, ...agentCheckinApply(q, 'felice') }; }
         return { nc, tot, prima }; };
-      return { casi, no: corri('no', null), attesa: corri('attesa', null), fatto: corri('fatto', 'roma') };
+      return { casi, no: corri('no', 'roma'), attesa: corri('attesa', 'roma'), fatto: corri('fatto', 'roma') };
     }, N);
     console.log('    casi ' + JSON.stringify(A.casi));
     console.log(`    in ${N} stagioni: «no» ${A.no.nc}/${A.no.tot} confronti (prima ${A.no.prima}) · «attesa» ${A.attesa.nc}/${A.attesa.tot} · «fatto» ${A.fatto.nc}/${A.fatto.tot}`);
@@ -82,13 +82,11 @@ try {
     if (!rosso) await scatta(page, 'domanda');
     let S1 = null, off = null;
     if (await clic(page, '[data-cpm="cuore2278-si"]')) { await scatta(page, 'esito'); await clic(page, '[data-cpm="cuore2278-contatta"]'); await sleep(700); off = await page.evaluate(() => /FC Capitale/.test(document.body.innerText)); S1 = await snap(page); await scatta(page, 'offerta'); }
-    /* B3: cuore mai scelto → lo scelgo → fuori portata → pista */
-    let S2 = null, S3 = null, giaNo = null;
+    /* B3 [giro 2280]: lo chiede solo quando si puo' ma nel frattempo la risposta cambia → pista. Il passo della scelta non esiste piu' */
+    let scelte = null, S2 = null, S3 = null, giaNo = null;
     if (!rosso) {
-      await dovuto(page, { week: 2, cuoreClub: null, cuoreChiesto: null, pistaAgente: null, ovr: 66 }); await sleep(900);
-      await scatta(page, 'domanda-scegli'); await clic(page, '[data-cpm="cuore2278-si"]');
-      const sel = await page.$('[data-cpm="cuore2278-dialogo"] [data-cpm="cuore-scelta"]'); if (sel) await sel.selectOption('juve'); await sleep(300); await scatta(page, 'scegli');
-      await clic(page, '[data-cpm="cuore2278-conferma"]'); await scatta(page, 'nonora'); await clic(page, '[data-cpm="cuore2278-pista"]'); S2 = await snap(page);
+      await dovuto(page, { week: 2, cuoreClub: null, dreamClub: { id: 'roma' }, cuoreChiesto: null, pistaAgente: null, transferSaga: null, offerta201: null }); await sleep(900);
+      await clic(page, '[data-cpm="cuore2278-si"]'); scelte = await page.$$eval('[data-cpm="cuore-scelta"]', e => e.length); await scatta(page, 'pista'); await clic(page, '[data-cpm="cuore2278-pista"]'); S2 = await snap(page);
       /* B4: «no» → non torna */
       await dovuto(page, { week: 2, cuoreClub: 'roma', cuoreChiesto: null, pistaAgente: null, ovr: 76 }); await sleep(900);
       await clic(page, '[data-cpm="cuore2278-no"]'); await scatta(page, 'no'); await clic(page, '[data-cpm="cuore2278-chiudi"]'); S3 = await snap(page);
@@ -97,18 +95,18 @@ try {
     console.log(`    a schermo: ${JSON.stringify(P)} · offerta ${off} ${JSON.stringify(S1)}\n    scelta: ${JSON.stringify(S2)}\n    no: ${JSON.stringify(S3)} poi ${JSON.stringify(giaNo)} · errori ${errors.length} ${errors.join(' | ')}`);
     if (!rosso) {
       const c = A.casi;
-      ok(c.cuore === 'cuore' && c.scegli === 'scegli' && c.attesa === 'cuore', 'A1: chiede quando ha senso (cuore noto e possibile, cuore mai detto, pista in attesa)');
+      ok(c.cuore === 'cuore' && c.nonSoSogno === 'cuore' && c.attesa === 'cuore', 'A1: chiede quando ha senso (cuore noto e possibile, cuore scelto solo alla creazione, pista in attesa)');
       ok(['qui', 'u18', 'svincolato', 'prestito', 'infortunio', 'ritiro', 'chiuso', 'usata', 'lontano', 'primo', 'dopoNo', 'dopoFatto', 'attesa2', 'altraPista'].every(k => c[k] === null), 'A2: tace negli altri 14 casi');
       ok(A.no.nc === 1 && A.fatto.nc === 1 && A.attesa.nc >= 1 && A.attesa.nc <= 2 && A.no.tot >= N, `A3: una domanda (due al massimo) in ${N} stagioni, dentro i confronti di sempre`);
       ok(B1.ci && B1.ci.due && B1.ci.tema === 'cuore', 'B1: il passo settimanale vero apre il confronto sul cuore');
       ok(P.cuore === 1 && P.normale === 0 && off && S1 && S1.chiesto.r === 'fatto' && S1.usata && !S1.due, "B2: un solo pannello, dal «si'» all'offerta del club del cuore");
-      ok(S2 && S2.cuore === 'juve' && S2.pista && S2.pista.id === 'juve' && S2.chiesto && S2.chiesto.r === 'attesa' && !S2.due && !S2.usata, 'B3: scelgo il club, oggi non si puo\', resta la pista e nessuna offerta');
+      ok(S2 && scelte === 0 && S2.pista && S2.pista.id === 'roma' && S2.chiesto && S2.chiesto.r === 'attesa' && !S2.due && !S2.usata, 'B3: nessuna scelta da fare, «non subito» lascia la pista e nessuna offerta');
       ok(S3 && S3.chiesto && S3.chiesto.r === 'no' && !S3.pista && !S3.due && giaNo.cuore === 0 && giaNo.normale === 1 && !errors.length, 'B4: dopo un no torna il confronto di sempre, errori 0');
     } else ok(A.casi.cuore === null && A.no.nc === 0 && !(B1.ci && B1.ci.tema) && P.cuore === 0 && P.normale === 1, 'rosso bocciato (nessuna domanda, confronto di sempre)');
     await page.close();
   }
   for (const [flag, rosso] of [[null, false], ['__CPM_NO_G2279', true]]) {
-    const { page, errors } = await apri(salva({ agent: AG }), flag);
+    const { page, errors } = await apri(salva({ agent: AG, cuoreClub: 'roma' }), flag);
     await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.goTab('agente'); }); await sleep(1300);
     const C = await page.evaluate(() => { const y = (t) => { const b = [...document.querySelectorAll('button')].find(x => new RegExp(t, 'i').test(x.innerText)); return b ? Math.round(b.getBoundingClientRect().top) : null; };
       return { tasto: !!document.querySelector('[data-cpm="agente-chiedi-cuore"]'), n: document.querySelectorAll('[data-cpm="agente-chiedi"]').length, chiedi: y('^chiedi al procuratore'), proc: y('^il tuo procuratore'), contratto: y('^il tuo contratto') }; });

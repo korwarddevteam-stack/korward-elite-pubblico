@@ -18,7 +18,7 @@ const srv = await startServer(); const b = await launchBrowser(); const errs = [
 const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' });
 const page = await ctx.newPage(); await installCdnRoutes(page);
 page.on('pageerror', e => errs.push(e.message.slice(0, 160)));
-await page.addInitScript((r) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G2202 = 1;
+await page.addInitScript((r) => { window.__CPM_GLB = false; window.__CPM_NO_G2995 = 1;/* [giro 2995] il video 3D di prima resta la strada di ritirata: qui lo si apre apposta (la nuova apertura la giudica apertura-2995) */ if (r) window.__CPM_NO_G2202 = 1;
   if (!sessionStorage.getItem('__i2202')) { localStorage.clear(); localStorage.setItem('cpm-testo-grande', '30'); sessionStorage.setItem('__i2202', '1'); } }, ROSSO);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(3000);
