@@ -844,3 +844,9 @@ Pelle quasi bianca del protagonista sul pullman: solo sul banco senza nome (test
 ## Giro 2873 / PO-3100 · Le mani del mental coach
 Nello studio la luce cade sulle mani di chi siede a destra: con la taratura del medico erano quasi arancioni sotto un viso scuro (distanza di colore mani-viso mediana 30,5). Ora hanno una taratura loro (`mentale` in CORPO1879 e C2230): 8,5 al livello 2, 4,6 al livello 1, 9,8 al livello 3. Sala atletica e campo: non toccati. Guardiano `mani-staff-2873`, rosso `__CPM_NO_G2873`. Foto `mani-staff-2873-prima-dopo.jpg`.
 La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 cade quando la scena sta ancora caricando sotto il velo.
+
+## Giro 2874 / PO-3101: i piedi dei tifosi davanti al murale
+- Difetto: quando cade il telo i cinque tifosi passano dalla posa da fermi alla clip dell'applauso, che ha le sue gambe: i due piedi strisciavano fino a 16 cm senza un passo.
+- Correzione (src/16, `_busto2874`): dalla clip si tolgono bacino e gambe, restano quelle della posa da fermo. L'eroe tiene le mani lungo i fianchi col gomito un po' piegato (era del tutto dritto). Rosso `__CPM_NO_G2874`.
+- Misura: verde 6 corpi, 0 strisce; rosso 5 corpi su 6, massimo 16 cm. `npm run murale-piedi-2874`; volta-2628 verde.
+- Foto: docs/sviluppo/murale-piedi-2874-prima-dopo.jpg
