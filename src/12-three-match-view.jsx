@@ -10982,6 +10982,13 @@ const S94=sr.current;let q94=S94._t1894;
           let _hx8=_M8.position.x+0.6,_hy8=1.75,_hz8=_M8.position.z;
           if(G.arr.low||_y85<1.1)_hy8=0.35;else{const _a8=(glbAvatars||[]).find(a=>a&&a.proc===_M8);if(_a8&&_a8.root&&_a8.root.visible){if(_a8.__t1890===undefined){_a8.__t1890=null;_a8.root.traverseVisible(o=>{if(!_a8.__t1890&&o.isSkinnedMesh&&o.skeleton)_a8.__t1890=o.skeleton.bones.find(bn=>/head$/i.test(bn.name)&&!/end|top|ik_/i.test(bn.name))||null;});}
             if(_a8.__t1890){const _p8=G.v8||(G.v8=new THREE.Vector3());_a8.__t1890.getWorldPosition(_p8);const _ry=_a8.root.rotation.y;_hx8=_p8.x+Math.sin(_ry)*0.18;_hy8=_p8.y+0.14;_hz8=_p8.z+Math.cos(_ry)*0.18;}}}
+          /* [giro 2969 PO-3196, rosso __CPM_NO_G2969, guardiano incornata-al-volo-2969] IL COMPAGNO CARICA MENTRE IL PALLONE ARRIVA. MISURATO (caccia-2543, 28 cross finiti
+             di testa su 28): la clip di testa partiva solo ad arrivo avvenuto, quindi il pallone saliva di colpo da 1,4 a 1,7-1,9 e restava attaccato alla fronte 5-6
+             fotogrammi (0,17-0,2 s) prima di ripartire. Ora il gesto si arma negli ultimi 0,24 s del volo e la frustata cade sull'arrivo. */
+          const _r9=Math.max(0,_uF8-u)*ballArcDur;if(_hy8!==0.35&&_g380On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2969)&&_r9<=0.24){const S9=sr.current;let M9=S9._m380;
+            if(!M9||M9.k!==P.hlSitKey){M9=S9._m380={k:P.hlSitKey,mesh:_M8,j:0,rem:_r9,pre:1,y0:_hy8};S9._mateFx={mesh:_M8,name:"header",t:_r9+0.55};}
+            if(M9.mesh===_M8&&M9.pre){M9.rem=_r9;M9.j+=aDt;if(_M8._rcvT==null){const _a9=(glbAvatars||[]).find(a=>a&&a.proc===_M8);if((_a9&&_a9.gestures?(_a9._gName==='header'&&(+_a9._gw||0)>=0.5):M9.j>=0.05)||M9.j>=0.15){_M8._rcvT=0;S9._j380m=_M8;}}
+            if(M9.pre&&M9.y0!=null)_hy8=Math.max(_hy8,M9.y0+0.75*(1-_r9/0.24));/* la fronte sale di circa 0,7 u nel salto: il pallone la aspetta li' */}}
           const _q8=clamp((u-0.12)/(_uF8-0.12),0,1),_e8=_q8*_q8*(3-2*_q8);
           /* il punto d'incontro: dove sara' il corpo quando il pallone arriva (corre verso il punto di caduta alla velocita' che ha), piu' lo scarto della fronte.
              Il pallone ci va dividendo la strada che manca per il tempo che manca: velocita' quasi costante, nessuno scatto finale. */
@@ -11611,7 +11618,7 @@ const S94=sr.current;let q94=S94._t1894;
              scena larga il cross e' caduto sul rifinitore in corsa: se all'arrivo lui e' entro 2,6 u, niente secondo volo — il
              pallone resta dov'e', lui lo colpisce (di testa se arriva alto, di piede se arriva basso) e parte l'esito. */
           const _G5=sr.current._g364;
-          if(_G5&&_G5.k===P.hlSitKey&&_G5.arr&&_G5.fase==null&&crossRcvMesh&&!_no364('B')){_G5.fase=(Math.hypot(crossRcvMesh.position.x-ball.position.x,crossRcvMesh.position.z-ball.position.z)<2.6)?1:0;if(_G5.fase===1){sr.current._cgHold=0.14;_G5.low=ball.position.y<1.1?1:0;}}
+          if(_G5&&_G5.k===P.hlSitKey&&_G5.arr&&_G5.fase==null&&crossRcvMesh&&!_no364('B')){_G5.fase=(Math.hypot(crossRcvMesh.position.x-ball.position.x,crossRcvMesh.position.z-ball.position.z)<2.6)?1:0;if(_G5.fase===1){sr.current._cgHold=(sr.current._m380&&sr.current._m380.pre&&sr.current._m380.k===P.hlSitKey&&sr.current._m380.mesh===crossRcvMesh)?0.001/* [giro 2969] ha gia' caricato durante il volo: colpisce subito */:0.14;_G5.low=ball.position.y<1.1?1:0;}}
           const _f364=!!(_G5&&_G5.k===P.hlSitKey&&_G5.fase===1);
           const _u2=_f364?1:Math.min(hlPostArcT/_cgD,1);
           /* [giro 1022 PO-1211, filmino 808 h4 «Palla perfetta per HUGHES, ma il portiere gli chiude lo specchio», rosso __CPM_NO_G1022F] SULL'OCCASIONE
