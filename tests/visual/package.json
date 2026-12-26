@@ -2211,6 +2211,8 @@
     "indietro-2797": "node indietro-2797.mjs && CPM_ROSSO=1 node indietro-2797.mjs",
     "home-2544": "node home-2544.mjs && node home-2544.mjs --rosso",
     "settimana-2729": "node settimana-2729.mjs && node settimana-2729.mjs --rosso",
+    "guida-corta-3004": "CPM_FILO=1 node guida-2655.mjs",
+    "primi-passi-3000": "node primi-passi-3000.mjs && CPM_VP=360x640 node primi-passi-3000.mjs && CPM_ROSSO=1 node primi-passi-3000.mjs",
     "guida-2655": "node guida-2655.mjs && node guida-2655.mjs --rosso",
     "primi-minuti-2653": "node primi-minuti-2653.mjs && node primi-minuti-2653.mjs --rosso",
     "passo-2652": "node passo-2652.mjs && node passo-2652.mjs --rosso",
