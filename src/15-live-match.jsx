@@ -1909,7 +1909,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};if(sit&&sit._s2762&&pPos
   if(action&&action.falloCercato&&rew==="assist"&&!(typeof window!=='undefined'&&window.__CPM_NO_G95D1))return{fam:"dribbling",stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
-if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL,palla:hlBallState};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
+if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,cross:scenaDalMotoreCross,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL,palla:hlBallState};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
 function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosaOsp,nomeEroe,numEroe,inColonna=false}){/* [giro 90 PO-292] inColonna: il pannello vive nella colonna a destra (PC e tablet orizzontale), non sopra il campo */
   const [dati,setDati]=React.useState(null);
