@@ -1,0 +1,19 @@
+/* [giro 2893 · PO-3120] LA TUTA E' UNA GIACCA, NON UNA MAGLIA CON UNA RIGA. Si veste un corpo vero con la tuta (profilo giallo su rosso), luce uniforme, vista dritta sul davanti: si contano i punti gialli
+   delle due tasche (a sinistra e a destra della cerniera, sotto il petto), del filetto del colletto e la riga scura dell'orlo elastico. Rosso __CPM_NO_G2893 (pagina a parte: lo shader si compone al caricamento),
+   deve cadere. CPM_FOTO=<cartella> scrive le foto. */
+import fs from 'node:fs';import {startServer,launchBrowser,installCdnRoutes} from './lib/harness.mjs';
+const srv=await startServer(),b=await launchBrowser();let ko=0;
+for(const rosso of [true,false]){const cx=await b.newContext({viewport:{width:600,height:600},serviceWorkers:'block'});if(rosso)await cx.addInitScript(()=>{window.__CPM_NO_G2893=true});const p=await cx.newPage();await installCdnRoutes(p);const pe=[];p.on('pageerror',e=>pe.push(e.message));
+await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});await p.waitForFunction(()=>typeof corpoCG23==='function'&&typeof kitCG489==='function',null,{timeout:90000});
+const u=await p.evaluate(async()=>{const T=THREE,N=700,pkg=await loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'),re=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});re.setSize(N,N);re.outputEncoding=T.sRGBEncoding;const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
+const kit={shirt:'#8a1c2b',c2:'#ffd23c',shorts:'#2b3140',socks:'#2b3140',shoes:'#222222',pattern:'solid'},K=kitCG489(new Map()),av=corpoCG23(pkg,{...kit,altezza:1.8});K._applyHyperKit(av,kit,null);K._vesti573(av,'tuta',kit);const o=av.isObject3D?av:av.root||av.visualRoot,s=new T.Scene();s.background=new T.Color(0x2040c0);s.add(new T.HemisphereLight(0xffffff,0xffffff,1.1));s.add(o);
+o.traverse(x=>{if(x.isMesh&&!/^HyperShirt/.test(x.material.name||''))x.visible=false});s.updateMatrixWorld(true);const B={};o.traverse(x=>{if(x.isBone&&!B[x.name])B[x.name]=x});const P=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld),L=P('upperarm_l'),R=P('upperarm_r'),lat=L.clone().sub(R),w=lat.length();lat.setY(0).normalize();
+const dav=new T.Vector3().crossVectors(lat,new T.Vector3(0,1,0));if(P('ball_l').sub(P('foot_l')).setY(0).dot(dav)<0)dav.negate();const m=L.clone().add(R).multiplyScalar(.5);m.y-=w*.6;const h=w*.95,k=new T.OrthographicCamera(-h,h,h,-h,.01,50*w);k.position.copy(m).addScaledVector(dav,w*6);k.lookAt(m);re.render(s,k);g.drawImage(re.domElement,0,0);
+const D=g.getImageData(0,0,N,N).data,gi=(x,y)=>{const j=(y*N+x)*4;return D[j]>120&&D[j+1]>D[j]*.55&&D[j+2]<D[j]*.6},lu=(x,y)=>{const j=(y*N+x)*4;return .3*D[j]+.59*D[j+1]+.11*D[j+2]};
+let sx=0,dx=0,co=0,orlo=0;for(let y=0;y<N;y++)for(let x=200;x<500;x++)if(gi(x,y)){if(y>380&&y<570){if(x<340)sx++;else if(x>360)dx++}else if(y>70&&y<150&&x>280&&x<420)co++}
+/* orlo: per colonna, la riga scura piu' netta negli ultimi 45 punti della maglia */let n=0;for(let x=230;x<470;x+=4){if(x>335&&x<365)continue;let z=N-1;while(z>0&&D[(z*N+x)*4+2]>D[(z*N+x)*4]*1.5)z--;const rif=lu(x,z-60);let mi=1e9;for(let y=z-45;y<z-8;y++)mi=Math.min(mi,lu(x,y));n++;if(mi<rif*.8)orlo++}
+return{u:cv.toDataURL(),M:{tascaSx:sx,tascaDx:dx,colletto:co,orlo:+(orlo/n).toFixed(2)}}});await cx.close();
+if(process.env.CPM_FOTO)fs.writeFileSync(`${process.env.CPM_FOTO}/tuta-2893-${rosso?'prima':'dopo'}.png`,Buffer.from(u.u.split(',')[1],'base64'));
+if(pe.length){ko++;console.log(pe[0])}const m=u.M,q={tasche:Math.min(m.tascaSx,m.tascaDx)>=250,colletto:m.colletto>=120,orlo:m.orlo>=.8};console.log(rosso?'rosso':'verde',JSON.stringify(m),JSON.stringify(q));
+for(const v of Object.values(q))if(v===rosso)ko++}
+await b.close();srv.close();console.log(ko?`ROSSO: ${ko} prove`:'VERDE: tasche, colletto e orlo elastico della tuta; il rosso cade');process.exit(ko?1:0);

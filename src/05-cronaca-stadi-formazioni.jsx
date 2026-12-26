@@ -500,10 +500,10 @@ const _SPRECA_OVL298={/* [giro esiti corti] titoli brevi (una riga a 412 px): «
   post:["{G} perfetto · palo","{G} servito · legno"],
   blocked:["{G} perfetto · murato","{G} servito · murato"]};
 const _SPRECA_TX298={
-  saved:["🅰️ Palla perfetta per {C}, ma il portiere gli chiude lo specchio.","🅰️ Il passaggio è d'oro: {C} calcia, para il portiere."],
+  saved:["🅰️ Palla perfetta per {C}, ma il portiere gli chiude lo specchio.","🅰️ Il passaggio è d'oro: {C} conclude, para il portiere."],
   wide:["🅰️ Palla perfetta per {C}… che la manda fuori. Che spreco!","🅰️ Il passaggio è d'oro, {C} non trova la porta."],
   post:["🅰️ Palla perfetta per {C}: palo pieno!","🅰️ Il passaggio è d'oro, {C} colpisce il legno."],
-  blocked:["🅰️ Palla perfetta per {C}, ma il tiro viene murato.","🅰️ Il passaggio è d'oro: {C} calcia, la difesa respinge."]};
+  blocked:["🅰️ Palla perfetta per {C}, ma la conclusione viene murata.","🅰️ Il passaggio è d'oro: {C} conclude, la difesa respinge."]};
 function _giocata298(label){return /cross|traverson|pennell|fendente|mette in mezzo/i.test(String(label||""))?"Cross":"Assist";}
 function _ovlSpreca298(es,label,ric,seed){const P=_SPRECA_OVL298[es]||_SPRECA_OVL298.saved;const i=(((seed|0)%P.length)+P.length)%P.length;
   return {text:P[i].replace(/\{G\}/g,_giocata298(label)).replace(/\{C\}/g,ric||"il compagno"),tone:"partial",cat:"spreca",fam:null,icon:"🅰️"};}
