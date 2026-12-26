@@ -1,0 +1,128 @@
+{
+ "riprese": {
+  "cross-a": {
+   "tipo": "azione",
+   "env": {
+    "GI": 1,
+    "AZ": 0,
+    "BTNS": "acrobatica",
+    "BW": 0.5,
+    "TOD": "dusk",
+    "DA": 5,
+    "CALORE": 1,
+    "SEC": 8,
+    "ESULT": "fists_roar"
+   }
+  },
+  "rigore-c": {
+   "tipo": "azione",
+   "env": {
+    "GI": 5,
+    "AZ": 0,
+    "BTNS": "all.incrocio",
+    "ATT": 60,
+    "BW": 0.55,
+    "TOD": "dusk",
+    "DA": 5,
+    "CALORE": 1,
+    "SEC": 8,
+    "ESULT": "badge_tap"
+   }
+  },
+  "esulta-rovesciata": {
+   "tipo": "azione",
+   "env": {
+    "GI": 1,
+    "AZ": 0,
+    "BTNS": "acrobatica",
+    "BW": 0.5,
+    "TOD": "dusk",
+    "DA": 5,
+    "CALORE": 1,
+    "SEC": 4.9,
+    "ESULT": "arms_up"
+   }
+  },
+  "esulta-rigore": {
+   "tipo": "azione",
+   "env": {
+    "GI": 5,
+    "AZ": 0,
+    "BTNS": "all.incrocio",
+    "ATT": 60,
+    "BW": 0.55,
+    "TOD": "dusk",
+    "DA": 5,
+    "CALORE": 1,
+    "SEC": 4.4,
+    "ESULT": "arms_up"
+   }
+  },
+  "ingresso": {
+   "tipo": "ingresso",
+   "env": {
+    "MODO": "ingresso",
+    "SEC": 2.6,
+    "TOD": "dusk"
+   }
+  },
+  "parata": {
+   "tipo": "scena",
+   "scena": "parata",
+   "props": {
+    "club": "roma",
+    "avatarId": 0,
+    "nome": "Marco Korward",
+    "heroNum": 10
+   },
+   "pezzi": [
+    [
+     4.5,
+     7.5
+    ],
+    [
+     17,
+     19
+    ]
+   ]
+  },
+  "firma": {
+   "tipo": "scena",
+   "scena": "firma",
+   "props": {
+    "club": "roma",
+    "avatarId": 0,
+    "nome": "Marco Korward",
+    "heroNum": 10,
+    "tipo": "trasferimento"
+   },
+   "pezzi": [
+    [
+     7.4,
+     8.7
+    ]
+   ]
+  },
+  "firma-luce": {
+   "tipo": "scena",
+   "scena": "firma",
+   "luce": [
+    0.35,
+    1.6
+   ],
+   "props": {
+    "club": "roma",
+    "avatarId": 0,
+    "nome": "Marco Korward",
+    "heroNum": 10,
+    "tipo": "trasferimento"
+   },
+   "pezzi": [
+    [
+     3.6,
+     5.1
+    ]
+   ]
+  }
+ }
+}

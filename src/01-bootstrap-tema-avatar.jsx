@@ -490,12 +490,27 @@ const VOLTI23={idx:null,stato:"da-caricare",ascolta:new Set()};
 function _caricaVolti23(){
   if(VOLTI23.stato!=="da-caricare")return;
   if(typeof window==='undefined'||typeof fetch!=='function'||window.__CPM_NO_VOLTI23){VOLTI23.stato="spento";return;}
-  VOLTI23.stato="in-corso";
+  VOLTI23.stato="in-corso";_prima3003.volti++;
   fetch("assets/portraits/ai/indice.json").then(r=>r.ok?r.json():null).then(j=>{
     VOLTI23.idx=(j&&j.g&&j.s)?j:null;VOLTI23.stato=VOLTI23.idx?"pronto":"assente";
-    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});
-  }).catch(()=>{VOLTI23.stato="assente";});
+    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});_voltoFatto3003();
+  }).catch(()=>{VOLTI23.stato="assente";_voltoFatto3003();});
 }
+/* [giro 3003 · PO-3230 · Antonio 26/12 «Ho provato su un altro telefono un po' vecchiotto… curatissimo, chiaro, fluido»] PRIMA I VOLTI, POI IL RESTO.
+   Misurato (360x640, processore 6x piu' lento, 200 KB/s): al tocco su «Nuova carriera» partivano insieme tutti i suoni (~3,7 MB), i modelli 3D e le teste;
+   l'indice dei volti arrivava dopo 9 s e i volti non comparivano in 20 s. Ora il titolo scarica l'indice e un volto per aspetto; chi deve scaricare roba
+   pesante passa da `dopoVolti3003`: aspetta i volti in arrivo, al massimo 8 s. Rosso window.__CPM_NO_G3003. */
+const _prima3003={volti:0,coda:[],img:new Map()};
+function _voltoFatto3003(){_prima3003.volti--;if(_prima3003.volti<=0){const q=_prima3003.coda.splice(0);q.forEach(f=>{try{f();}catch(_e){}});}}
+function dopoVolti3003(fn){if(!_g3000(3003)||_prima3003.volti<=0){fn();return;}let gia=false;const una=()=>{if(gia)return;gia=true;fn();};_prima3003.coda.push(una);setTimeout(una,8000);}
+function prendiVolto3003(url){if(!url||_prima3003.img.has(url)||typeof Image==='undefined')return;const im=new Image();let gia=false;const fine=()=>{if(!gia){gia=true;_voltoFatto3003();}};
+  _prima3003.volti++;_prima3003.img.set(url,im);im.onload=im.onerror=fine;try{im.fetchPriority='high';}catch(_e){}im.src=url;if(_prima3003.img.size>40)_prima3003.img.delete(_prima3003.img.keys().next().value);}
+/* dal titolo: l'indice e il primo volto di ogni aspetto della creazione */
+function preparaVolti3003(crea){if(!_g3000(3003))return;
+  /* dalla creazione anche le foto dell'apertura (giro 2995): 0,5 MB che su una rete lenta restavano in fila dietro a suoni e modelli, e il filmato si apriva nero */
+  if(crea&&typeof _fo2995==='function'&&!window.__CPM_NO_G2995)for(let n=0;n<7;n++)prendiVolto3003(_fo2995(n));
+  const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id)));};
+  if(VOLTI23.idx)return vai();/* prima dei volti si registra chi li chiede: l'indice chiama gli ascolti e solo dopo si dichiara finito */VOLTI23.ascolta.add(vai);_caricaVolti23();}
 const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],arbitro:[0.70,0.85],dirigente:[0.85,1]};
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */

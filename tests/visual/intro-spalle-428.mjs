@@ -47,7 +47,7 @@ async function giro(vw, vh, app, rosso) {
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 1 }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(INIETTA146); await page.addInitScript(SEG);
-  await page.addInitScript(([app, rosso]) => { window.__CPM_GLB = true;
+  await page.addInitScript(([app, rosso]) => { window.__CPM_GLB = true; window.__CPM_NO_G2995 = 1;/* [giro 2995] qui si giudica l'eroe 3D dell'apertura di prima (ritirata) */
     /* APP: la build store/TWA non scrive __CPM_INTRO_CG23 ne' __CPM_INTRO_GLB (src/19). __CPM_STORE_BUILD vero spegnerebbe anche il banco (_CPM_TEST)
        e il testimone: si riproduce l'unica differenza che conta per l'intro, i due flag che restano vuoti. */
     if (app) for (const k of ['__CPM_INTRO_CG23', '__CPM_INTRO_GLB']) Object.defineProperty(window, k, { get() { return undefined; }, set() {}, configurable: true }); if (rosso) window.__CPM_NO_G428 = 1; window.__CPM_N146 = [0, 0];
