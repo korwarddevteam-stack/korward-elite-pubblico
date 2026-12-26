@@ -748,6 +748,13 @@ function calcCoachDecision(player,matchWeight=1,rng){
       ?"Le ultime prestazioni ti hanno guadagnato la maglia da titolare."
       :"Sei in formazione. Dai il massimo.";
   }
+  /* [giro 2885 · PO-3112, scelta di Antonio 26/12 «Ingresso dalla panchina»] UN CAMPIONE NON RESTA IN TRIBUNA PER SEMPRE. Se l'eroe e' forte quanto la squadra
+     (al piu' 12 punti sotto il livello della rosa) e il mister lo ha lasciato fuori le ULTIME DUE gare di fila (non convocato), la terza lo porta in panchina e lo
+     fa entrare nel finale (74'-84'): giocando e votato puo' riconquistare la fiducia (votiFid2437). Il posto da titolare non e' garantito; la stanchezza forte e
+     il resto non cambiano. Spento con window.__CPM_NO_G2885. */
+  try{if(status==="not_called"&&(player.proStatus||'u18')==='pro'&&_ovrEdge>=-12&&fatigue<=80&&!(typeof window!=='undefined'&&window.__CPM_NO_G2885)){
+    const _H=Array.isArray(player.matchHistory)?player.matchHistory:[];let _fuori=0;for(let i=_H.length-1;i>=0;i--){if(_H[i]&&_H[i].nonConvocato)_fuori++;else break;}
+    if(_fuori>=2){status="bench";entryMinute=74+Math.floor((((rng||Math.random)()))*11);reason="Due gare fuori: il mister ti ha riportato in panchina. Sei forte quanto la squadra, tieniti pronto: ti farà entrare nel finale.";}}}catch(_e2885){}
   /* [giro 190 · PO-380b · G181-02 «la frase del mister e' identica 6 volte su 6»] LA CONVOCAZIONE RACCONTA LA SETTIMANA VERA.
      La scelta del mister (status, minuto d'ingresso) resta quella di sopra, intatta; cambia solo la FRASE, scelta fra i fatti
      della settimana: l'avversario in calendario, l'ultimo voto e contro chi, la serie di gol, la stanchezza, la forma. Nessun
@@ -1248,15 +1255,15 @@ function pattoInPartita872(p,oppId,context){try{const pt=p&&p.patto872;if(no872(
   if(/^(national|nationsCup|euroMondiale|trial)/.test(String(context||"")))return null;
   const cur=p.club&&(p.club.id||p.club.n),N=cognome872(p.name),U=N.toUpperCase(),dopo=(p.totalMatches|0)-(pt.ve.tm|0);
   const h=hashStr(N+"|"+pt.s+"|str872");
-  if(pt.stato==="mantenuto"&&cur===pt.cid){const S=[U+" UNO DI NOI",U+", PAROLA MANTENUTA",U+" È DELLA CURVA"];return {tipo:"pro",U,str:dopo<3?S[h%S.length]:null};}
-  if(pt.stato==="tradito"){const S=[U+", LE PROMESSE SI MANTENGONO","CHI TRADISCE NON HA CURVA","LA CURVA NON DIMENTICA, "+U];
-    if(pt.k==="resta"){if(oppId!=null&&oppId===pt.cid&&(p.season||1)<=pt.ve.s+1)return {tipo:"contro",U,str:S[h%S.length]};return null;}
-    if(cur===pt.cid&&dopo<3)return {tipo:"contro",U,str:S[h%S.length]};}
+  if(pt.stato==="mantenuto"&&cur===pt.cid){const _n45=p.club&&p.club.nat,S=["uno","parola","curva"].map(k=>frase2945(k,_n45,U));return {tipo:"pro",U,nat:_n45,str:dopo<3?S[h%S.length]:null};}
+  if(pt.stato==="tradito"){const _c45=cur===pt.cid?p.club:(CLUBS.find(c=>c.id===pt.cid||c.n===pt.cid)||null),nat=_c45&&_c45.nat,S=["prom","trad","dim"].map(k=>frase2945(k,nat,U));
+    if(pt.k==="resta"){if(oppId!=null&&oppId===pt.cid&&(p.season||1)<=pt.ve.s+1)return {tipo:"contro",U,nat,str:S[h%S.length]};return null;}
+    if(cur===pt.cid&&dopo<3)return {tipo:"contro",U,nat,str:S[h%S.length]};}
   return null;}catch(_e){return null;}}
 /* il coro: con la curva amica a volte canta il tuo cognome, con la curva tradita ti fischia (solo sui cori di sostegno) */
 function coroPatto872(pp,tipo,r){if(!pp||!/^(home|winning|comeback|derby|pressure|losing|support)$/.test(String(tipo)))return null;
-  const U=pp.U;if(pp.tipo==="pro"&&r<0.35){const C=[U+"! "+U+"! "+U+"!","C'È SOLO UN "+U+"!",U+" UNO DI NOI!","ALÉ, ALÉ, "+U+" ALÉ!"];return C[Math.floor(r*1000)%C.length];}
-  if(pp.tipo==="contro"&&r<0.45){const C=["FIIIIII! FISCHI PER "+U+"!",U+", VERGOGNA!",U+", LE PROMESSE SI MANTENGONO!","BUUUUU! "+U+"!"];return C[Math.floor(r*1000)%C.length];}
+  const U=pp.U;if(pp.tipo==="pro"&&r<0.35){const C=[U+"! "+U+"! "+U+"!",frase2945("solo",pp.nat,U),frase2945("uno",pp.nat,U)+"!",frase2945("ale",pp.nat,U)];return C[Math.floor(r*1000)%C.length];}
+  if(pp.tipo==="contro"&&r<0.45){const C=[frase2945("fischi",pp.nat,U),frase2945("verg",pp.nat,U),frase2945("prom",pp.nat,U)+"!","BUUUUU! "+U+"!"];return C[Math.floor(r*1000)%C.length];}
   return null;}
 try{if(typeof window!=="undefined")window.__CPM_PATTO872={proposta:pattoProposta872,verdetto:pattoVerdetto872,applica:pattoApplica872,partita:pattoInPartita872,coro:coroPatto872,capo:capoCurva872,sconfitta:pattoSconfitta872};}catch(_e){}
 // Sprint 16 — Crowd chants (expanded Sprint 22)
@@ -1281,7 +1288,7 @@ const CROWD_CHANTS={
 const CROWD_CHANTS_LG={
   "Premier Division":{
     goal:["YEEEES! 🎉","WHAT A GOAL! ⭐","BRILLIANT! 🔥","GET IN! ✊","MAGNIFICEEENT!","UNBELIEVABLE! ⚡","WORLDIE! 🌟","PURE CLASS! 💎"],
-    home:["[CLUB]! [CLUB]! [CLUB]!","Come on [CLUB]! 💪","WE ARE [CLUB]! ⚡","[CLUB] TILL I DIE! ❤️","GLORY GLORY [CLUB]! 🏆","OH WHEN THE REDS GO MARCHING IN! 🎺"],
+    home:["[CLUB]! [CLUB]! [CLUB]!","Come on [CLUB]! 💪","WE ARE [CLUB]! ⚡","[CLUB] TILL I DIE! ❤️","GLORY GLORY [CLUB]! 🏆","OHH [CLUB]! OHH [CLUB]! 🎺"],
     danger:["HOLD IT! 🛡️","DEFEND! DEFEND! 🛡️","CLEAR IT! 😱","COME ON BOYS! 💪","KEEPER! KEEPER! 🧤"],
     foul:["REF! 😡","YOU'RE CHEATING! 😤","FOUL! 😤","BOOK HIM! 🟨","ABSOLUTE DISGRACE! 🤬"],
     near_miss:["OHHHH! 😱","SO CLOSE! 😩","AGONY! 😤","THE POST! 😱","KEEPER WAS BEATEN! 😤"],
@@ -1356,7 +1363,7 @@ const CROWD_CHANTS_LG={
   },
   "Liga Oranje":{
     goal:["GOAAAAL! 🎉","PRACHTIG! ⭐","GEWELDIG! 🔥","JA! JA! JA! ✊","FANTASTISCH! ⚡"],
-    home:["[CLUB]! [CLUB]! 🏆","HEJA [CLUB]! 💪","WIJ ZIJN [CLUB]! ⚡"],
+    home:["[CLUB]! [CLUB]! 🏆","HUP [CLUB]! 💪","WIJ ZIJN [CLUB]! ⚡"],
     danger:["VERDEDIGING! 🛡️","HOE DAN! 😱"],foul:["SCHEIDS! 😡","OVERTREDING! 😤"],
     near_miss:["OHHHH! 😱","BIJNA! 😩"],comeback:["NOOIT OPGEVEN! 💪"],winning:["KAMPIOENEN! 🏆"],losing:["HOOFD OMHOOG! 💙"],
   },
@@ -1403,7 +1410,7 @@ const CROWD_CHANTS_NAT={
 /* [7.282.0 collaudo PO «il viola per la Premier League è davvero brutto»] palette rivista: via il viola, e le tinte
    ridistribuite per massima separazione sul verde del prato (la seconda divisione resta la variante chiara della prima). */
 const LEAGUE_COMP_COL={"Lega A":"#22c55e","Lega B":"#86efac","Premier Division":"#e11d48","Championship":"#fb7185","Liga Ibérica":"#dc2626","Liga Ibérica 2":"#fca5a5","Deutsche Liga":"#eab308","Deutsche Liga 2":"#fde047","Ligue Nationale":"#0ea5e9","Ligue Nationale 2":"#7dd3fc","Liga Lusitana":"#10b981","Liga Oranje":"#f97316","Liga Anatolica":"#ec4899","Liga Belga":"#14b8a6","Primavera 1":"#34d399","Primavera 2":"#a7f3d0"};
-const LG_LANG={"Premier Division":"en","Championship":"en","Deutsche Liga":"de","Deutsche Liga 2":"de","Ligue Nationale":"fr","Ligue Nationale 2":"fr","Liga Ibérica":"es","Liga Ibérica 2":"es","Liga Lusitana":"pt","Liga Oranje":"nl","Liga Anatolica":"tr"};
+const LG_LANG={"Premier Division":"en","Championship":"en","Deutsche Liga":"de","Deutsche Liga 2":"de","Ligue Nationale":"fr","Ligue Nationale 2":"fr","Liga Ibérica":"es","Liga Ibérica 2":"es","Liga Lusitana":"pt","Liga Oranje":"nl","Liga Belga":"nl","Liga Anatolica":"tr"};
 const NAT_LANG={"Italia":"it","Inghilterra":"en","Germania":"de","Francia":"fr","Belgio":"fr","Spagna":"es","Argentina":"es","Portogallo":"pt","Brasile":"pt","Olanda":"nl"};
 const LANG_CHANTS={
   en:{ pressure:["COME ON! 💪","PUSH! PUSH! 🔥","ATTACK! ATTACK! ⚡","LET'S GO! 🙌","GET FORWARD! 🏃","WE WANT MORE! 🔥"],
@@ -1458,7 +1465,7 @@ const LANG_CHANTS={
 };
 // risolve il pool di cori nella LINGUA della lega/nazione: per-lega specifico → per-lingua (buchi) → base IT
 const chantPoolFor=(type,isNat,nation,lg)=>{
-  const specific=isNat?((CROWD_CHANTS_NAT[nation||"Italia"]||{})[type]):((CROWD_CHANTS_LG[lg||""]||{})[type]);
+  const specific=isNat?((CROWD_CHANTS_NAT[nation||"Italia"]||{})[type]):((CROWD_CHANTS_LG[lg==="Liga Belga"&&_g2945()?"Liga Oranje":(lg||"")]||{})[type]);/* [giro 2945] il campionato belga cadeva sui cori italiani: canta in fiammingo */
   const lang=isNat?(NAT_LANG[nation||"Italia"]||"it"):(LG_LANG[lg||""]||"it");
   const langPool=(LANG_CHANTS[lang]||{})[type];
   return specific||langPool||CROWD_CHANTS[type]||CROWD_CHANTS.home;

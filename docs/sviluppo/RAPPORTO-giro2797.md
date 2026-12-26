@@ -79,3 +79,17 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Il testo della scelta delle settimane è più corto e intero; «Ho risposto io» dice la domanda e la risposta.
 - Notizie su due righe; niente «livello 1/3» su ciò che non hai comprato; COMPRA spento leggibile; tolto un punto orfano.
 - Guardiano salto-2797: nuovo caso E sul tasto «indietro», verde e rosso eseguiti. Verdi anche filo-2794, profilo-2810, affari-2796, design-system.
+
+## Dodicesima prova al buio (carriera nuova, testo normale) e Indietro del telefono (26/12)
+- Prova: 6 compiti su 9 pieni, 3 a metà; menu 6,5 e 7. Corretti: pagine del trainer vuote in Primavera; la freccia del salto c'è dalla prima settimana (prima dopo due partite); le domande a cui risponde il salto non lampeggiano; il riepilogo dice domanda intera, risposta ed effetti; «all'81'» invece di «al 81'»; apertura di stagione, partita chiave e zona mista riscritte.
+- Indietro del telefono (Antonio 26/12): la guardia di cronologia valeva solo nell'app Android, nel browser il primo Indietro usciva. Ora col filo vale ovunque, con sei voci (Chrome salta quelle aggiunte senza un tocco). Le schede hanno la strada fatta (`_strada2797`), qualunque riquadro fisso si chiude col suo tasto d'uscita, mai con uno che decide; in partita mette in pausa; da Adesso avvisa e poi esce.
+- Interruttore per tutti: `ACCESO2794` in src/17 (oggi false). `?filo=0` torna alla vecchia. I guardiani vecchi restano sulla vecchia interfaccia (`installCdnRoutes`).
+- Guardiano nuovo indietro-2797 (verde e rosso); verdi anche twa-120, indietro-1570, filo-2794, profilo-2810, squadra-2795, affari-2796, design-system, mappa-unica, test:logic; guida-2655 verde a filo acceso; otto salvataggi vecchi senza errori.
+
+## Consegna del 26/12 (filo acceso per tutti)
+
+- `ACCESO2794=true` (src/17): nuova interfaccia per tutti; ritirata `?filo=0` (o `cpm-filo`=0). Sul banco (`?cpmtest=1` e pagine servite da `lib/harness.mjs`) resta la vecchia, salvo `CPM_FILO=1` o `?filo=1`: i guardiani di prima giudicano le schermate di prima.
+- Indietro del telefono dopo una partita: le funzioni del tasto Indietro erano cancellate allo smontaggio della scena 3D (src/12); ora sono esentate e l'esenzione e' controllata da `indietro-2797` (caso E).
+- Tredicesima prova al buio (carriera nuova, 88 tocchi): 9 compiti su 10, facilita' 8, bellezza 7,5, uniformita' 7,5. Corretti: scelta del mister illeggibile, «Fallito · Troppo tardi» su tre righe, costo attaccato al testo, tasti diversi in Opzioni, salto di due aspetti, nomi tagliati in classifica, gol e assist nel dettaglio della settimana, consiglio gia' superato.
+- Verdi su GitHub su 049b9f33: partita-vera, career-critical, save-compat, griglia-mobile, replay, memoria-275, indietro-2797, filo-2794, affari-2796, squadra-2795, profilo-2810, coerenza-2943, twa-120. Verdi in locale su cf6d154e: filo-2794, salto-2797, profilo-2810, design-system, mappa-unica, tema-unico, test:logic.
+- Non girati: gate completo, treno grande. Rosso non spiegato: mister-578 (rosso anche sulla 738). avvio-233 rosso uguale su main.

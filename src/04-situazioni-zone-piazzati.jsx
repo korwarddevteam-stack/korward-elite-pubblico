@@ -966,6 +966,11 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
     const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
     if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
+/* [giro 2931 PO-3158 · Antonio 25/12 «Molto spesso i tiri sono ravvicinati al portiere… rivedere un po' le distanze». Rosso __CPM_NO_G2931] SUI CROSS E SUGLI ANGOLI SI
+   COLPISCE FUORI DALL'AREA PICCOLA. Misurato (seme 879, sesta azione): eroe a 3,6 u dalla linea e portiere, uscito sul pallone, a 1,2 u: i due corpi uno dentro l'altro.
+   Il punto della scena (x 87-93 dal giro 117) non passa piu' 88,5, cioe' sta ad almeno 10 u dalla linea (mai sotto 88: li' il giro 2711 lo riporterebbe avanti), dove si colpisce gia' nella maggior parte dei cross; l'esito e la percentuale leggono ancora il punto
+   del motore attraverso `_s2762`, come nel giro 2762. Nessun sorteggio in piu'. */
+function indietro2931(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2931)||!(+occ.x>88))return occ;const x=88+(Math.min(93,+occ.x)-88)/10;return {...occ,x,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:0}};}
 function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora){
   let h=(seed>>>0)||1;const rnd=()=>{h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return (h>>>8)/16777216;};
   const stat=(k)=>{try{return +((player&&player.stats&&player.stats[k])||60);}catch(_e){return 60;}};
@@ -993,7 +998,7 @@ function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora)
   if(tipo==='punizione'&&typeof fuoriArea343==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G343)){const _f343=fuoriArea343(+occ.x,+occ.y);if(_f343.sp>0)occ={...occ,x:_f343.adv,y:_f343.y};}
   const x=+occ.x,y=+occ.y;
   const sz=(tipo==='punizione'&&!(typeof window!=='undefined'&&window.__CPM_NO_G343))?{x:[x,x],y:[y,y]}:{x:[clamp(x-2,2,96),clamp(x+2,4,98)],y:[clamp(y-3,3,95),clamp(y+3,5,97)]};
-  let mz={x:[clamp(x-8,2,90),occ._s2762?Math.min(x+3,86):clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
+  let mz={x:[clamp(x-8,2,90),occ._s2762?Math.min(x+3,Math.max(86,x+1)):clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
   /* [giro 364 PO-650 «al contatto l'eroe sta a z -0,4, cioe' al CENTRO, in una scena sulla fascia», rosso __CPM_NO_G364A] NELLA SCENA
      DI FASCIA L'EROE RESTA SULLA FASCIA. La zona di movimento era il punto dell'occasione ±12 di lato: da 22 dal centro (la soglia
      con cui il motore dichiara «fascia») si poteva portare l'eroe a 10 dal centro, e da li' la costruzione lo accentrava di altri 12.
@@ -1142,6 +1147,7 @@ function scenaDalMotoreCross(occ,player,seed){
      gia' in area non cambiano di un decimo). Nessun sorteggio in piu': si sposta solo un punto. Rosso __CPM_NO_G117A. */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G117A)){const _x117=+occ.x,_y117=+occ.y;const _cx=clamp(_x117,87,93),_cy=clamp(_y117,38,62);
     if(_cx!==_x117||_cy!==_y117)occ={...occ,x:_cx,y:_cy,_g117:{x:_x117,y:_y117}};}
+  occ=indietro2931(occ);
   return _p6Costruisci(occ,player,seed,P6_CROSS,c,titoli,intro,['area'],ctx,angolo?'angolo':'cross');
 }
 /* [7.999.152 PO-022 Passo 6, strato 7 — decisione PO 08/10: al massimo una scena difensiva a partita, in aggiunta] LA DIFESA NASCE
