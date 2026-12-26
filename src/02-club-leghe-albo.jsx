@@ -74,14 +74,35 @@ const CLUB_NOMI_453={
   /* [giro nomi furbi · Antonio 25-26/12 «Occhio al copyright delle squadre Francesi» · «Il cambio nome deve essere piu' carino e furbo… non sempre -ese finale
      anzi proprio raro o zero» · «I nomi devono essere carini e far intendere la vera squadra (FC Capitale, Zebre, Nerazzurri…)»] I club francesi col nome
      identico al club vero prendono un nome che lo fa riconoscere senza copiarlo: regione, nome antico, soprannome, mare (FC Lugdunum, FC Focea, FC Principato).
-     Antonio 26/12 «Firenze va bene, anche Cremona, non stravolgere quando non serve»: nome vicino all'originale (esonimo italiano o demonimo) o soprannome noto. Gli altri campionati restano come prima. La migrazione (src/09 _INTERM726) porta anche i nomi
+     Antonio 26/12 «Firenze va bene, anche Cremona, non stravolgere quando non serve» · «i soprannomi francesi non mi piacciono, non riesco a ricondurli alla vera squadra»: la citta' si legge sempre (esonimo italiano, oppure citta' + parola neutra di zona). Gli altri campionati restano come prima. La migrazione (src/09 _INTERM726) porta anche i nomi
      «-ese» intermedi al nome di oggi. Rosso window.__CPM_NO_G453 (tabella intera). */
-  mon:["FC Monte Carlo","MTC"],pau:["FC Béarn","BEA"],marse:["FC Marsiglia","MRG"],lyon:["FC Lione","LIO"],nice:["FC Nizza","NIZ"],
-  str:["FC Strasburgo","STB"],mtp:["FC Linguadoca","LNG"],rei:["FC Champagne","CHM"],len:["FC Sangue e Oro","SEO"],bre2:["FC Brestois","BRT"],
-  cle:["FC Auvergne","AUV"],hac:["FC Cielo e Mare","CEM"],gre:["FC Delfinato","DLF"],nic2:["FC Niortais","NRT"],cae:["FC Normanni","NRM"],
-  lav:["FC Lavallois","LVL"],ann:["FC Alta Savoia","ASV"],tro:["FC Troyens","TRY"],ami:["FC Picardia","PIC"],dun:["FC Dunkerquois","DKQ"],
-  gui:["FC Guingampais","GUI"],rod:["FC Ruteni","RUT"],aja2:["FC Aiaccio","AIA"],bas2:["FC Bastiais","BAS"],aux:["FC Auxerrois","AUX"],
-  con2:["FC Concarnois","CON"],val2:["FC Valenciennois","VCN"],
+  mon:["FC Monte Carlo","MTC"],
+  pau:["FC Béarn Pau","PAU"],
+  marse:["FC Marsiglia","MRG"],
+  lyon:["FC Lione","LIO"],
+  nice:["FC Nizza","NIZ"],
+  str:["FC Strasburgo","STB"],
+  mtp:["FC Montpellier Sud","MPS"],
+  rei:["FC Reims Champagne","RCH"],
+  len:["FC Lens Artois","LNA"],
+  bre2:["FC Brest Bretagna","BRT"],
+  cle:["FC Clermont Auvergne","CLV"],
+  hac:["FC Havre Normandia","HVN"],
+  gre:["FC Grenoble Alpi","GRA"],
+  nic2:["FC Niort Marais","NIM"],
+  cae:["FC Caen Normandia","CAN"],
+  lav:["FC Laval Mayenne","LAM"],
+  ann:["FC Annecy Savoia","ANY"],
+  tro:["FC Troyes Aube","TRB"],
+  ami:["FC Amiens Picardia","AMP"],
+  dun:["FC Dunkerque Nord","DKN"],
+  gui:["FC Guingamp Armor","GUI"],
+  rod:["FC Rodez Aveyron","RDA"],
+  aja2:["FC Ajaccio Corsica","AJC"],
+  bas2:["FC Bastia Corsica","BAC"],
+  aux:["FC Auxerre Borgogna","AXB"],
+  con2:["FC Concarneau Bretagna","CNB"],
+  val2:["FC Valenciennes Nord","VAN"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -681,7 +702,7 @@ const CLUB_CORTI_296={
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
   wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",lev:"Val. Nord",
 };
-Object.assign(CLUB_CORTI_296,{mon:"Montecarlo",len:"Sangueoro",hac:"Cielomare",ann:"Savoia",dun:"Dunkerq.",gui:"Guingamp.",val2:"Valencien."});/* [giro nomi furbi] nomi corti oltre 10 caratteri */
+Object.assign(CLUB_CORTI_296,{mon:"Montecarlo",pau:"Pau",mtp:"Montpell.",len:"Lens",rei:"Reims",bre2:"Brest",cle:"Clermont",hac:"Havre",gre:"Grenoble",nic2:"Niort",cae:"Caen",lav:"Laval",ann:"Annecy",tro:"Troyes",ami:"Amiens",dun:"Dunkerque",gui:"Guingamp",rod:"Rodez",aja2:"Ajaccio",bas2:"Bastia",aux:"Auxerre",con2:"Concarneau",val2:"Valencien."});/* [giro nomi furbi] nomi corti oltre 10 caratteri */
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
 const _CAT_296=/\s+(?:U18|U19|Primavera)$/;
