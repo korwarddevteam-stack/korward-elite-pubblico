@@ -3198,7 +3198,7 @@ function kitCG489(_hyperKitMaterialCache){
         /* [giro 581 PO-766 «migliora il mister e relativo vestito»] il disegno si fa a 1024 e si riduce a 512 (4 campioni per texel): i bordi
            del V, dei revers e della cravatta non sono piu' a scalini. Rosso __CPM_NO_G581 (disegno diretto a 512, quello del 573). */
         const SS581=(abito!=='giacca'||(typeof window!=='undefined'&&window.__CPM_NO_G581))?1:2;/* solo la giacca: la tuta del 573 ha righe dritte e resta com'era (giro 1106: i suoi bordi si sfumano sotto, senza mappe a 1024) */
-        const g2890=(C.stile==='giacca'&&_g2890())||((C.stile==='camice'||C.stile==='polo')&&_g2891()),S=512*SS581*(g2890?2:1)/* [giro 2890] la giacca del presidente si vede a mezzo metro: trama a 1024 */,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.fillStyle=C.giacca;x.fillRect(0,0,S,S);let disegnati=0;
+        const g2890=(C.stile==='giacca'&&_g2890())||((C.stile==='camice'||C.stile==='polo')&&_g2891())||((C.stile==='giubbotto'||C.stile==='felpa'||C.stile==='maglione')&&_g2892()),g1024=g2890&&!(C.stile==='giubbotto'||C.stile==='felpa'||C.stile==='maglione'),S=512*SS581*(g1024?2:1)/* [giro 2890] la giacca del presidente si vede a mezzo metro: trama a 1024; i tifosi sono tanti e piu' lontani, restano a 512 (giro 2892) */,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.fillStyle=C.giacca;x.fillRect(0,0,S,S);let disegnati=0;
         const D581={cravatta:0,righe:0,colletto:0,revers:0,pochette:0};const g0=geom?_shirtGeoMap(geom,S):null,g=(g0&&(SS581>1||C.stile))?_liscia581(g0,!!C.stile&&_g2050()):g0;
         if(g){const N=S*S,cov=g.cov,th=g.th,hy=g.hy;let hT=-1e9,hT0=1e9;for(let o=0;o<N;o++)if(cov[o]===1){if(hy[o]>hT)hT=hy[o];if(hy[o]<hT0)hT0=hy[o];}
           const img=x.getImageData(0,0,S,S),D=img.data,G=_hexRGB(C.giacca),P=_hexRGB(C.profilo),W=_hexRGB(C.camicia),K=_hexRGB(C.cravatta),
@@ -3269,7 +3269,7 @@ function kitCG489(_hyperKitMaterialCache){
             }}
           x.putImageData(img,0,0);}
         let cf=c;if(SS581>1){cf=document.createElement('canvas');cf.width=cf.height=512;const xf=cf.getContext('2d');xf.imageSmoothingEnabled=true;try{xf.imageSmoothingQuality='high';}catch(_e){}xf.drawImage(c,0,0,512,512);disegnati=Math.round(disegnati/(SS581*SS581));}
-        if(g2890&&g0&&geom){_shirtGeoMapCache.delete(geom.uuid+'|'+S);_lisce581.delete(g0);}/* [giro 2890] la mappa a 1024 serve una volta sola: non resta in memoria */
+        if(g1024&&g0&&geom){_shirtGeoMapCache.delete(geom.uuid+'|'+S);_lisce581.delete(g0);}/* [giro 2890] la mappa a 1024 serve una volta sola: non resta in memoria */
         const t=new THREE.CanvasTexture(cf);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData={disegnati573:disegnati,mappa573:!!g,campioni581:SS581*SS581,dettagli581:D581};_abitoTex573.set(key,t);return t;};
       /* copia ricolorata delle trame del corpo (tramaTuta457 del giro 457/465) + la MASCHERA di cio' che e' stato vestito, per la pelle */
       const _trama573=(base,colore,tipo,scarpa,mesh)=>{try{const im=base&&base.image;if(!im||!(im.width>0))return null;const _mm=((tipo==='braccia'&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_GMANI))||(tipo==='gambe'&&scarpa&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G1049)))?mesh:null;/* [giro 1049] anche le gambe: la scarpa si prende dalle ossa del piede (vedi sotto) */const _mms=Array.isArray(_mm)?_mm:(_mm?[_mm]:[]);/* [giro 1087 · PO-1318 provv.] gambe sinistra e destra insieme: una trama sola per le due (le scarpe di entrambe dalle ossa dei piedi), non una a testa. Rosso __CPM_NO_G1087 */const key=[base.uuid,colore,tipo,scarpa||'',_mms.map(q=>{const g=q&&((q.userData&&q.userData.geo581)||q.geometry);return g?g.uuid:'';}).sort().join('+')].join('|');if(_abitoTex573.has(key))return _abitoTex573.get(key);
@@ -3537,6 +3537,7 @@ function coloriAbito573(abito,club){const r=coloriAbito573_(abito,club);/* [giro
 const _g1902=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1902);
 const _g2890=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2890);
 const _g2891=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2891);
+const _g2892=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2892);
 function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(255,v*k))),L=[],q=(f,c,d)=>L.push({f,c,d}),sc=mul(G,0.62),ch=G.map(v=>Math.min(255,v*1.2+9));
   const V=(vb,am)=>f=>f>vb?am*Math.pow((f-vb)/(1-vb),0.85):-(vb-f)*2,ret=(a0,f0,la,lf)=>(f,a)=>Math.max(Math.abs(a-a0)-la,(Math.abs(f-f0)-lf)*2),solo=(s,g)=>(f,a,t)=>t*s>0?g(f,a):1;
   const bordo=(g,w)=>(f,a,t)=>Math.abs(g(f,a,t))-w,croce=(a0,f0)=>solo(1,(f,a)=>Math.min(ret(a0,f0,0.075,0.012)(f,a),ret(a0,f0,0.026,0.036)(f,a)));
@@ -3561,6 +3562,30 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
     q((f,a)=>Math.max(Math.abs(a-0.80)-0.24,Math.abs(f-0.22)-0.007),mul(G,0.5),1);
     q((f,a,t,x)=>t<0?Math.max(Math.abs(x-0.165)-0.036,Math.abs(f-0.676)-0.006):1,W,1);q((f,a,t,x)=>t<0?Math.max(Math.abs(x-0.165)-0.042,Math.abs(f-0.664)-0.007):1,mul(G,0.66),1);/* taschino col fazzoletto piegato dritto */
     q((f,a)=>0.955-f,sc,2);return L;}
+  if((C.stile==='giubbotto'||C.stile==='felpa'||C.stile==='maglione')&&_g2892()){/* [giro 2892 · PO-3119] giubbotto, felpa e maglione (giornalisti, tifosi) sul piano del petto come il 2890: il giubbotto era un pullover con una striscia
+       bianca al centro, senza colletto ne' cerniera; la felpa non aveva il cappuccio davanti; orli e colli senza le coste della maglia. Rosso __CPM_NO_G2892. */
+    const ds=(g,c,k)=>q((f,a,t,x)=>g(t<0?-x:x,f),c,k||1),onda=(v,p)=>Math.abs(((v/p)%1+1)%1-0.5)*p,coste=(h,k)=>{q(f=>f-h,mul(G,k));q((f,a)=>Math.max(onda(a,0.085)-0.014,f-h),mul(G,k*0.80));q(f=>Math.abs(f-h)-0.0028,mul(G,k*0.62));};
+    if(C.stile==='giubbotto'){const ap=f=>0.046+0.042*Math.max(0,f-0.1),orlo=(x,f)=>x-ap(f),met=[186,190,196];
+      d((x,f)=>orlo(x,f)-0.026,mul(G,0.86));d((x,f)=>Math.abs(orlo(x,f)-0.026)-0.0020,mul(G,0.55));/* il lembo cucito */
+      d((x,f)=>orlo(x,f)-0.0105,mul(G,0.40));d((x,f)=>orlo(x,f)-0.0065,met);d((x,f)=>Math.max(orlo(x,f)-0.0065,onda(f,0.0125)-0.0024),[96,100,108]);/* cerniera coi denti */
+      d(orlo,W);d((x,f)=>Math.max(orlo(x,f),-orlo(x,f)-0.012),mul(W,0.72));d((x,f)=>Math.max(Math.abs(Math.hypot(x,f-0.985)-0.140)-0.014,orlo(x,f)),mul(W,0.90));d((x,f)=>Math.max(Math.abs(Math.hypot(x,f-0.985)-0.154)-0.0022,orlo(x,f)),mul(W,0.66));/* maglietta sotto, col suo girocollo */
+      const c1=hp(0.080,0.930,0.099,0.762),c2=hp(0.099,0.762,0.172,0.866),col=(x,f)=>Math.max(c1(x,f),c2(x,f),x-0.150);
+      d((x,f)=>col(x,f)-0.011,mul(G,0.62));d(col,mul(G,1.14));d((x,f)=>Math.abs(col(x,f)+0.0100)-0.0016,mul(G,0.80));d((x,f)=>Math.abs(col(x,f)-0.001)-0.0024,mul(G,0.45));/* colletto a due punte */
+      const ts=hp(0.130,0.345,0.172,0.185),fin=(x,f)=>Math.abs(f-0.265)-0.082;d((x,f)=>Math.max(Math.abs(ts(x,f))-0.011,fin(x,f)),mul(G,0.80));d((x,f)=>Math.max(Math.abs(ts(x,f))-0.0036,Math.abs(f-0.265)-0.076),mul(G,0.36));/* tasche oblique */
+      q((f,a,t,x)=>Math.max(x-0.150,0.915-f),mul(G,1.10),2);q((f,a,t,x)=>Math.max(x-0.150,Math.abs(f-0.915)-0.0035),mul(G,0.55),2);
+      q((f,a,t,x)=>Math.max(f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.70));q((f,a,t,x)=>Math.max(onda(a,0.085)-0.014,f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.54));
+      q((f,a,t,x)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?0.13-x:-1),mul(G,0.78));return L;}
+    if(C.stile==='felpa'){coste(0.052,0.80);if(C.banda)q(f=>Math.abs(f-0.57)-0.055,P);
+      const tas=(x,f)=>Math.max(x-0.135,(x-0.135+(f-0.215)*0.62)*0.85,0.085-f,f-0.325);d((x,f)=>tas(x,f)-0.006,mul(G,0.84));d(tas,mul(G,0.96));d((x,f)=>Math.abs(tas(x,f))-0.0026,mul(G,0.58));d((x,f)=>Math.max(Math.abs(tas(x,f)+0.011)-0.0014,f-0.30),mul(G,0.76));/* tasca a marsupio con l'impuntura */
+      const h1=hp(0.002,0.758,0.150,0.880),cap=(x,f)=>Math.max(h1(x,f),x-0.150);
+      d((x,f)=>cap(x,f)-0.012,mul(G,0.76));d(cap,mul(G,1.10));d((x,f)=>Math.abs(cap(x,f)-0.001)-0.0026,mul(G,0.50));d((x,f)=>Math.abs(cap(x,f)+0.012)-0.0016,mul(G,0.82));/* il cappuccio che gira attorno al collo */
+      ds((x,f)=>Math.max(Math.abs(x+0.010-(f-0.76)*0.16)-0.0026,0.762-f),mul(G,0.52));
+      for(const v of [-1,1]){const fu=0.655+(v>0?0.020:0),cx=f=>v*(0.044+0.010*Math.sin((0.83-f)*16));ds((x,f)=>Math.max(Math.abs(x-cx(f)-0.004)-0.0068,fu-0.004-f,f-0.826),mul(G,0.66));ds((x,f)=>Math.max(Math.abs(x-cx(f))-0.0056,fu-f,f-0.830),W);ds((x,f)=>Math.max(Math.abs(x-cx(f))-0.0066,fu-f,f-fu-0.024),mul(W,0.62));
+        ds((x,f)=>Math.hypot(x-v*0.044,f-0.832)-0.0105,[150,154,160]);ds((x,f)=>Math.hypot(x-v*0.044,f-0.832)-0.0060,[40,42,48]);}/* lacci con gli occhielli */
+      const die=(x,f)=>(Math.hypot(x/0.150,(1-f)/0.30)-1)*0.15;q((f,a,t,x)=>die(x,f)-0.010,mul(G,0.78),2);q((f,a,t,x)=>die(x,f),mul(G,1.06),2);q((f,a,t,x)=>Math.abs(die(x,f))-0.0030,mul(G,0.50),2);q((f,a,t,x)=>Math.max(x-0.0022,die(x,f)),mul(G,0.74),2);return L;}
+    coste(0.058,0.74);q(f=>Math.abs(f-0.56)-0.085,P);q(f=>Math.abs(f-0.44)-0.012,P);q(f=>Math.abs(f-0.68)-0.012,P);
+    const gir=(x,f)=>0.150-Math.hypot(x,(f-0.985));q((f,a,t,x)=>Math.max(-gir(x,f),x-0.148),mul(G,0.74),1);q((f,a,t,x)=>Math.abs(gir(x,f))-0.0030,mul(G,0.50),1);q((f,a,t,x)=>Math.max(-gir(x,f),x-0.148,onda(Math.atan2(x,0.985-f),0.13)-0.020),mul(G,0.60),1);/* girocollo a coste */
+    q((f,a,t,x)=>Math.max(x-0.148,0.935-f),mul(G,0.74),2);q((f,a,t,x)=>Math.max(x-0.148,Math.abs(f-0.935)-0.0030),mul(G,0.50),2);q((f,a,t,x)=>Math.max(x-0.148,0.937-f,onda(x,0.020)-0.0032),mul(G,0.60),2);return L;}
   if((C.stile==='camice'||C.stile==='polo')&&_g2891()){/* [giro 2891 · PO-3118] camice e polo sul piano del petto come la giacca del 2890: la croce era storta, la polo non aveva colletto ne' abbottonatura e le righe rosse
        su spalle e fianchi uscivano a pezzi, il camice aveva un risvolto appena visibile. lato = distanza dal centro col segno (+ = sinistra di chi veste). Rosso __CPM_NO_G2891. */
     const lato=g=>(f,a,t,x)=>g(t<0?-x:x,f),ds=(g,c)=>q(lato(g),c,1),rett=(x0,f0,lx,lf)=>(x,f)=>Math.max(Math.abs(x-x0)-lx,Math.abs(f-f0)-lf),cr=(x0,f0)=>(x,f)=>Math.min(rett(x0,f0,0.026,0.0085)(x,f),rett(x0,f0,0.0085,0.026)(x,f));

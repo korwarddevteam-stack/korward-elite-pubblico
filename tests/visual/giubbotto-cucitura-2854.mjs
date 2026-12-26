@@ -11,7 +11,7 @@ const srv = await startServer(), b = await launchBrowser();
 const una = async rosso => {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, serviceWorkers: 'block' }), p = await ctx.newPage();
   await installCdnRoutes(p); const pe = []; p.on('pageerror', e => pe.push(e.message));
-  await p.addInitScript(r => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G2854 = true; }, rosso);
+  await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_NO_G2892 = true; /* il giro 2892 ha ridisegnato il giubbotto: qui si giudica la cucitura di allora */ if (r) window.__CPM_NO_G2854 = true; }, rosso);
   await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
   await p.waitForFunction(() => { try { return typeof ZonaMista2048 === 'function' && (_caricaVolti23(), !!window.__CPM_FIG240('Kone', 'mister')); } catch (e) { return false; } }, null, { timeout: 90000 });
   await p.evaluate(() => {
