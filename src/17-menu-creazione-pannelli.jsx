@@ -604,7 +604,7 @@ function Famiglia857({player,id}){
   </Card></Fisarmonica>);
 }
 function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
-  React.useEffect(()=>{try{if(typeof prepara233!=='function')return;const visto=(()=>{try{return localStorage.getItem('cpm-intro-seen')==='1';}catch(_e){return true;}})();if(!visto&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))prepara233('intro');prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] chi crea un calciatore sta per vedere il video iniziale e il provino: i loro corpi si chiedono qui, con la pillola d'avanzamento, mentre sceglie nome e aspetto */
+  React.useEffect(()=>{try{if(typeof prepara233!=='function')return;const visto=(()=>{try{return localStorage.getItem('cpm-intro-seen')==='1';}catch(_e){return true;}})();if(!visto&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)){if(typeof _g2995==='function'&&_g2995())filmato2995();/* [giro 2995] l'apertura e' un filmato: si chiede qui, e i suoi vecchi corpi 3D non si caricano piu' */else prepara233('intro');}prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] chi crea un calciatore sta per vedere il video iniziale e il provino: i loro corpi si chiedono qui, con la pillola d'avanzamento, mentre sceglie nome e aspetto */
   const _pad850=(!_no850()&&legacyBonus&&legacyBonus.famiglia&&legacyBonus.famiglia.padre)||null;const _cog850=_pad850?_pad850.cognome:"";
   const _max850=_pad850?Math.max(3,NOME_MAX115-_cog850.length-1):NOME_MAX115;
   const[name,setName]=useState(""),[nation,setNation]=useState(_pad850?_pad850.nation:"Italia"),[avatarId,setAvatarId]=useState(_pad850?(_pad850.avatarId|0):0),[page,setPage]=useState(0),[voltoVar,setVoltoVar]=useState(0);
