@@ -1936,6 +1936,7 @@
     "classifica-259": "node classifica-259.mjs",
     "classifica-480": "node classifica-480.mjs && CPM_PROVA_ROSSO=1 node classifica-480.mjs",
     "battito-264": "node battito-264.mjs",
+    "avvio-3053": "node avvio-3053.mjs",
     "rigori-296": "node rigori-296.mjs",
     "stranieri-886": "node stranieri-886.mjs && CPM_PROVA_ROSSO=1 CPM_STAGIONI=3 node stranieri-886.mjs && CPM_PROVA_ROSSO983=1 CPM_STAGIONI=3 node stranieri-886.mjs",
     "titoli-527": "node titoli-527.mjs",
