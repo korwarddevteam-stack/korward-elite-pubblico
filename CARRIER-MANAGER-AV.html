@@ -23946,6 +23946,9 @@ function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G265
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
    Rosso __CPM_NO_G2654. */
+/* [giro 3086 · PO-3313, Antonio 27/12 «L'avvio di stagione completo deve essere il default»] l'apertura di stagione parte subito dai passi uno alla volta;
+   «Veloce» resta a un tocco, sotto ogni passo e nella schermata d'arrivo. Rosso __CPM_NO_G3086 = prima la schermata unica. */
+function _g3086(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G3086);}catch(_e){return true;}}
 function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
 /* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
 function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}
@@ -95903,7 +95906,7 @@ function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,o
 function Arrivo3003({player,onParti,onPassi}){const c=player.club||{},ob=(player.seasonObjectives||[]).slice(0,2);
   const r=(ico,t,x)=><div style={{display:"flex",gap:SP.md,alignItems:"flex-start",padding:"9px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{color:TINTE.oro,flexShrink:0,marginTop:1}}><Ico2797 k={ico} d={24}/></span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{x}</span></span></div>;
   return(<Scena3000 cpm="arrivo3003" z={9999} luogo="spogliatoio" club={c} sopra={<Busto3000 chiave={player.name} tinta={c.c||"#8e1f33"}/>} occhiello={c.n||c.name} titolo={"Benvenuto, "+String(player.name||"").split(/\s+/)[0]} chi={0} voce="Ce l'hai fatta, hai una squadra! Ogni settimana ti alleni, prendi le tue decisioni e poi giochi."
-    piede={<><Tasto3000 cpm="arrivo3003-via" onClick={onParti}>Inizia la stagione</Tasto3000><Tasto3000 secondo cpm="arrivo3003-passi" onClick={onPassi}>Prima scelgo maglia e presentazione</Tasto3000></>}>
+    piede={_g3086()?<><Tasto3000 cpm="arrivo3003-passi" onClick={onPassi}>Inizia la stagione</Tasto3000><Tasto3000 secondo cpm="arrivo3003-via" onClick={onParti}>Veloce: vai subito alla Home</Tasto3000></>/* [giro 3086] */:<><Tasto3000 cpm="arrivo3003-via" onClick={onParti}>Inizia la stagione</Tasto3000><Tasto3000 secondo cpm="arrivo3003-passi" onClick={onPassi}>Prima scelgo maglia e presentazione</Tasto3000></>}>
     <div style={{marginTop:SP.md}}>{ob.length>0&&r("coppe","Il presidente ti chiede",ob.map(o=>o.label).join(" · "))}{r("spogliatoio","La tua maglia","Numero "+(player.jerseyNum||10))}{!_g3000(3018)&&r("fulmine","Cosa fare","Tocca sempre il tasto bianco in basso: è la tua prossima mossa.")}</div></Scena3000>);}
 /* ---- 3004 · una riga alla prima visita di una scheda, solo nella prima stagione ---- */
 const PRIMA3004={get tu(){return _g3000(3018)?"Qui ci sei tu. Più è alta la fiducia del mister, più spesso giochi dall'inizio.":"Qui ci sei tu: forma, attributi e storia.";},squadra:"Qui trovi classifica, calendario, coppe e compagni.",affari:"Qui ci sono contratto, offerte e soldi."};
@@ -106964,8 +106967,8 @@ const getThisWeekMatchday=()=>{
         const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
         /* [giro 2654] la scelta fra le due velocita' e la schermata unica erano due finestre di fila: ora si vede subito cosa succede, con
            «Avvia la stagione» come tasto principale e «Un passo alla volta» sotto. Rosso __CPM_NO_G2654 = prima la scelta. */
-        const _unica2654=_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
-        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654())return(
+        const _unica2654=!_g3086()/* [giro 3086] */&&_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654()&&!_g3086())return(
           <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
             <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -107126,6 +107129,7 @@ const getThisWeekMatchday=()=>{
                 const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn data-azione1536="1" v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
+            {k&&_on425&&_g3086()&&_auto425.length>=2&&!_primaEstate2245&&<Btn v="ghost" fw data-cpm="apertura3086-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})} style={{marginTop:SP.md}}>⚡ Veloce: fai tutto tu</Btn>}
             {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi con «Avvia Stagione»</button>}
           </Modal>);})()}
       {euroGroupModal&&(
