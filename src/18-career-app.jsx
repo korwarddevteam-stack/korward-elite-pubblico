@@ -2356,7 +2356,11 @@ const getThisWeekMatchday=()=>{
       q.diary=capDiary([...(p.diary||[]),{season:sn,week:1,type:"story",e:o.e,estate851:id,headline:`L'estate prima della stagione ${sn}: ${o.l.toLowerCase()}`,body:o.body,color:TH.goldText}]);
       q.log=[`${o.e} La tua estate (S.${sn}): ${o.l.toLowerCase()} — ${o.d}`,...(p.log||[])].slice(0,60);
       return q;});
-    notify(`${o.e} ${o.l}: ${o.d}`,TH.primary);};
+    notify(`${o.e} ${o.l}: ${o.d}`,TH.primary);
+    /* [giro 2950 · PO-3177, Antonio 26/12 «Le scene 3D estive, es vacanza con la famiglia o altro»] la scelta si vede: vacanza e preparazione hanno la loro scena, la scuola
+       calcio riusa il campetto del giro 2816. L'apertura si chiude e riparte da sola a scena finita (vedi riprendi2389Ref). Rosso __CPM_NO_G2950 */
+    if(typeof _g2950==='function'&&_g2950()){const si=id==="scuola"?(!player.injured&&apriScena2569('gente','campetto',{tipo:'campetto',tx:["La scuola calcio del quartiere","Un'estate con i ragazzini di qui. Vogliono tutti la stessa cosa: saltarti e fare gol."]})):(id==="vacanza"||id==="preparazione")&&apriScena2569('estate',id);
+      if(si){setOpeningWiz(false);riprendi2389Ref.current=true;}}};
   const VEL425=["ritiro","presidente","mercato","stampa","maglia","presentazione"];/* [giro 1138 · PO-425] i passi che «Veloce» chiude da solo */
   const VEL425_TXT=(x,p)=>x==="ritiro"?"Parti per il ritiro senza il racconto: preparazione e amichevoli si giocano lo stesso.":x==="presidente"?(_g2654()&&(p.seasonObjectives||[]).length?(p.seasonObjectives||[]).map(o=>o.label).join(" · ")+".":"Obiettivi del Presidente letti: li ritrovi in Carriera."):x==="mercato"?"Mercato segnato come visto.":x==="stampa"?"Conferenza stampa: tono equilibrato.":x==="maglia"?("Tieni la maglia #"+(p.jerseyNum||10)+"."):"Serata di presentazione: saltata.";
   const doVeloce425=()=>{const pend=openingPending();
@@ -2430,8 +2434,8 @@ const getThisWeekMatchday=()=>{
   /* [giro 2596] MISURATO (5 stagioni, sett. 6.4): nei 400 ms fra la richiesta degli autografi e la scena partiva l'infermeria, e le due scene 3D si
      aprivano una sull'altra. Vince l'infermeria; gli autografi restano da vedere e tornano la prima settimana libera. */
   useEffect(()=>{if(!_g2596()||!autScena883||!infScena1018)return;const g=autScena883.gradino;setAut883(null);setPlayer(p=>({...p,autografi883:Math.max(0,(g||1)-1)}));},[autScena883,infScena1018]);// eslint-disable-line
-  useEffect(()=>{if(!riprendi2389Ref.current||ritiroEvent||presEvent||jerseyPickModal)return;riprendi2389Ref.current=false;
-    if(typeof window!=='undefined'&&window.__CPM_NO_G2389)return;if((player.week||1)===1&&screen==="dashboard")openingGate();},[ritiroEvent,presEvent,jerseyPickModal]);
+  useEffect(()=>{if(!riprendi2389Ref.current||ritiroEvent||presEvent||jerseyPickModal||scelta2569||coda2569.current)return;riprendi2389Ref.current=false;
+    if(typeof window!=='undefined'&&window.__CPM_NO_G2389)return;if((player.week||1)===1&&screen==="dashboard")openingGate();},[ritiroEvent,presEvent,jerseyPickModal,scelta2569]);
   /* [giro 2228 · PO-2455, Antonio 24/12 «migliora tutti i dettagli 3D»] I COMPAGNI DEL RITIRO CON LO STESSO VISO. Misurato (384x758, banco): il
      campo del ritiro chiede 12 volti insieme, la cottura ne fa uno alla volta (circa 0,5 s l'uno piu' la lettura) e il velo del giro 1029 si alza
      comunque dopo 10 s: 5 compagni su 12 si vedevano con la testa del pacchetto, uguale per tutti. Ora i volti si mettono in fila appena si apre
