@@ -117,3 +117,24 @@ infermeria-1183 ritiro-1182 bordocampo-1173 firma-1178 impegni-863 zona-mista-20
 battito-264 e bordocampo-1173 («B prato: verde 6.97 < 2 x rosso 3.54»), entrambi identici sulla 713 senza questa
 modifica (copia pulita di HEAD). volti-gpu-590 (giro precedente) nel braccio rosso «non giudicato» sia sulla 713 sia qui
 (5-7 trame lette, ne servono 10): strumento, non questa modifica.
+
+## Quarto pezzo (2482c): i testimoni nati durante la partita
+
+Robot da giocatore (tocchi veri, niente banco, 2x, GC forzato due volte prima di ogni lettura, scene contate con
+`queryObjects` e gruppo rilasciato), tre bracci nello stesso momento, 3 partite:
+
+| | Home dopo 1ª | Home dopo 2ª | fischio 3ª | fine corsa |
+|---|---|---|---|---|
+| 722 | 330 MB · 1 scena | 545 MB · 2 scene | 548 MB · 2 | 539 MB · 2 |
+| 724 | 333 MB · 1 | 542 MB · 2 | 558 MB · 2 | 573 MB · 2 |
+| 724 + 2482b | 324 MB · 1 | 353 MB · 1 | 357 MB · 1 | 369 MB · 1 |
+| 724 + 2482c | 138 MB · 0 | 169 MB · 0 | — | 378 MB · 1 (partita in corso) |
+
+La 724 non e' peggio della 722 (i 1034 MB del collaudo sono senza raccolta). Con 2482b restava la scena della
+partita finita fino alla partita dopo: istantanea nella Home dopo la 1ª partita → `window.__CPM_FOLLA129.corpi2705`,
+una funzione della folla (giro 2705) che chiude sulla scena. Correzione: al montaggio di ThreeMatchView si
+annotano i testimoni-oggetto `window.__CPM_*` gia' presenti (WeakSet); allo smontaggio ogni testimone-oggetto
+semplice NATO durante la partita passa da `_spoglia2482` (restano numeri, testi, vettori). Rosso: `__CPM_NO_G2482`.
+Catena `giro memoria-vera-1840 event-ledger`: vedi sotto.
+
+Catena `giro memoria-vera-1840 event-ledger` su 724+2482c: 18/19 verdi; rosso solo battito-264, gia rosso sulla 713 senza modifiche (pre-esistente).

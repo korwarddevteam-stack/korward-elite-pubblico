@@ -626,6 +626,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   let _p381=(arguments[0]&&arguments[0].piano381)||null;if(_pg&&_pg.lungo&&_p381)_p381={..._p381,parole:_p381.parole+" "+_pg.lungo};
   const _n1233=!(typeof window!=="undefined"&&(window.__CPM_NO_G1233||window.__CPM_NO_G509));
   const _b1240=_n1233&&!(typeof window!=="undefined"&&window.__CPM_NO_G1240);/* [giro 1240 · Antonio 22/12 «la schermata con il pulsante e' davvero brutta… massimo livello di qualita'»] prepartita ricomposta: «Torna alla home» in una barra sua sopra la testata (non piu' schiacciato e tagliato in cima alla scheda), stile della barra delle formazioni; lo stile dell'avversario in una riga centrata sotto le due squadre (non una pillola a capo in una colonna sola); i due tasti secondari pieni e della stessa altezza, la nota dello studio fra i consigli del mister. Rosso __CPM_NO_G1240 = la 7.999.536 *//* il rosso del 509 rimette anche il tasto in fondo: e' il difetto che quel braccio provoca *//* [giro 1233] la nota «Apri l'analisi…» sta nel tasto Analisi, non in una riga sotto (la schermata non scorre). Rosso __CPM_NO_G1233 */
+  const _r2789m=!!(arguments[0]&&arguments[0].riunione2789);/* [giro 2789] la riunione tecnica di questa partita e' gia' stata fatta */
   const _s392=(arguments[0]&&arguments[0].studio392)||null;/* [PO-392] {fatto}: studio gia' fatto in settimana o analisi aperta */
   const _n392=_s392?<div data-cpm="studio392-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,padding:`0 ${SP.md}px`,textAlign:"center"}}>{_s392.fatto?((!(typeof window!=="undefined"&&window.__CPM_NO_G1160P))?"🔎 Avversario studiato: in partita un suggerimento che vale di più.":"🔎 Avversario studiato: in partita avrai un suggerimento che vale di più."):((!(typeof window!=="undefined"&&window.__CPM_NO_G1160P))?"🔎 Apri l'analisi: in partita avrai un suggerimento.":"🔎 Apri l'analisi dell'avversario: in partita avrai un suggerimento in una o due azioni.")}</div>:null;/* [PO-381] il piano del mister per questa gara (letto senza toccare la firma del componente) *//* [giro 876 · PO-1007] il compito del mister per questa gara (letto senza toccare la firma del componente) */
   const isEpic=matchWeight>=8;
@@ -705,16 +706,16 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
             </div>))}
         </div>
       </Card>
-      {((scoutReport&&scoutReport.exploits)||_p381)&&!_via(12)&&(
+      {((scoutReport&&scoutReport.exploits&&!_r2789m)||_p381)&&!_via(12)&&(/* [giro 2789 · PO-3016] dopo la riunione tecnica qui resta solo il promemoria del piano: punti forti e deboli sono gia' stati raccontati */
         <Card style={{padding:_cz509?`${_n1233?SP.xs:SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`}}>
           <SectionHeader style={_n1233?{marginBottom:SP.xs}:undefined}>Il mister · come vincerla</SectionHeader>
           {_p381&&<div data-cpm="piano381" style={{margin:`${SP.xs}px 0 ${SP.sm}px`,padding:_cz509?`${SP.xs}px ${SP.sm}px`:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:TH.surface2,border:`1px solid ${TH.border}`}}>
             {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"baseline",gap:"0 8px"}}><span style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano</span><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>📋 {_p381.txt}</span></div>:<><div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:FW.bold}}>Il piano · la sfida</div>
             <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:2}}>📋 {_p381.txt}</div></>}
-            {!_via(5)&&<div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>}
+            {!_via(5)&&!_r2789m&&<div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45,marginTop:2}}>«{_p381.parole}»</div>}
             {!_via(3)&&<div style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45,marginTop:2}}>{_p381.sfida}: {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"più fiducia e voto in più.":"se lo segui, a fine partita più fiducia del mister e voto in più."}</div>}
           </div>}
-          {scoutReport&&scoutReport.exploits&&<>
+          {scoutReport&&scoutReport.exploits&&!_r2789m&&<>
           {scoutReport.exploits.filter((e,i)=>!_via(i>=1?6:11)&&!(via2549(2554)&&_p381&&e.key&&e.key==={uomo:"dribble",profondita:"through",fasce:"cross"}[_p381.key])/* [giro 2554 · PO-2781] il punto debole su cui e' costruito il piano del mister e' gia' detto dal piano, subito sopra */).map((e,i)=>(
             <div key={i} style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:_n1233?"2px 0":_cz509?"3px 0":"5px 0"}}>
               <span style={{width:6,height:6,borderRadius:"50%",background:TH.success,marginTop:_cz509?6:7,flexShrink:0}}/>
