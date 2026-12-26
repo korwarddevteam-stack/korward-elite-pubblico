@@ -865,7 +865,9 @@ function agentInitiative(p){
   const bias=(arch&&arch.bias)||{};
   const cand=[];
   /* CONTRATTO: scadenza vicina, oppure vali molto piu' di quanto guadagni */
-  if(contrattoInScadenza772(_p))cand.push({k:"contratto",why:"scadenza"});/* [giro 772] */
+  /* [giro 2797] in prestito non c'e' niente da firmare: «il tuo contratto si avvicina alla scadenza» mandava a cercare una firma che non esiste */
+  if(_p.loan){}
+  else if(contrattoInScadenza772(_p))cand.push({k:"contratto",why:"scadenza"});/* [giro 772] */
   else if(_sottopagato378(val,wage))cand.push({k:"contratto",why:"stipendio"});
   /* SPONSOR: la tua immagine vale e non la sta sfruttando nessuno */
   if(pop>=(30-(bias.sponsor||0)*20)&&nSp<Math.min(3,1+Math.floor(pop/30)))cand.push({k:"sponsor",why:"immagine"});

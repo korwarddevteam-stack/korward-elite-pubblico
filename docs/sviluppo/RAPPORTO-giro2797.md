@@ -70,3 +70,5 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Durante il salto la verifica del mister e i momenti della storia aspettano la risposta del giocatore; la finestra lo dice prima, l'elenco distingue «hai scelto tu» e «ho risposto io». Il comando «Salto in pausa» non sta piu' sopra le risposte.
 - La freccia ha la scritta in tutte le schede. La conferma dell'ultima scelta non resta la settimana dopo.
 - Guardiano `salto-2797` (verde e rosso).
+- Decima prova al buio (testo grande, modelli 3D accesi): 7 compiti su 8, 33 tocchi, menu 6 e 7, partita 5 e 7. Corretti: in prestito il procuratore non parla piu' di un contratto in scadenza (vale anche a interruttore spento), la schermata Contratto dice quando finiscono prestito e contratto, «niente partita» nelle settimane di riposo, un solo «Ferma», righe intere nel salto, racconto del salto sopra la scelta, testata fissa piena, «Rifiuta tutte» per lo sponsor.
+- Aperti: durante la scelta sul campo il pannello copre gran parte del campo; mappa 2D affollata.

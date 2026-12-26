@@ -1672,6 +1672,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[modaliN256,setModaliN256]=useState(()=>_modali256.n);/* [giro 26 PO-256] quanti Modal sono aperti: il toast in scena si nasconde, la coda riparte alla chiusura */
   useEffect(()=>{const f=(n)=>{setModaliN256(n);if(!n)setTimeout(_drainNotif,0);};_modali256.ascolta.add(f);return()=>{_modali256.ascolta.delete(f);};},[]);
   const notify=(msg,color=TH.primary,opts)=>{msg=luogo2794(msg);NOTA2797.t=Date.now();NOTA2797.msg=String(msg||"");if(_F2794())try{window.dispatchEvent(new Event("cpm-nota2797"));}catch(_e){}/* [giro 2797] la risposta alla scelta di un momento */
+    if(_F2794()&&salta163&&salta163.fase==="corsa"&&!(opts&&opts.prio&&!/^\W*(vittoria|pareggio|sconfitta)/i.test(msg)))return;/* mentre le settimane scorrono le racconta gia' l'elenco: l'avviso ne copriva una riga, o il titolo appena finito il salto */
     const _e={msg,color,prio:!!(opts&&opts.prio),wk:notifWkRef.current,iv247:!!ivAperta247Ref.current};
     if(_CPM_TEST)try{(window.__CPM_NOTIFQ223=window.__CPM_NOTIFQ223||[]).push(String(msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che il gioco ACCODA (sorgente dell'avviso) */
     /* [giro 1668] un avviso con una chiave sostituisce quelli della stessa chiave ancora in coda: MISURATO (Mondiale, 7 gare nella
@@ -3236,7 +3237,7 @@ const getThisWeekMatchday=()=>{
       const R=_salta163Ref.current;const _chiede2797=_F2794()&&!!(monthlyReviewModal||careerMomentModal);/* [giro 2797] nel filo la verifica del mister e i momenti della tua storia li decidi tu anche durante il salto: la corsa aspetta la risposta e riparte */const _p3d=_chiede2797||_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
       /* [giro 2120] il «Ferma» fisso compare solo se quello della card e' coperto da qualcosa (una finestra, una scena): prima bastava
          una finestra APERTA nello stato, anche quella che la corsa sceglie da sola senza mostrarla, e i «Ferma» a schermo erano due */
-      if(_g2120()){try{const fb=document.querySelector('[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
+      if(_g2120()){try{const fb=document.querySelector(_F2794()?'[data-cpm="ferma2794"]':'[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
         if(!(r.width>0&&r.height>0)||r.bottom<=0||r.top>=H)cop=false;else{const e=document.elementFromPoint(Math.min(Math.max(r.left+r.width/2,1),W-1),Math.min(Math.max(r.top+r.height/2,1),H-1));
           if(e&&e.closest&&e.closest('[data-cpm="salta163-ferma-fisso"]'))cop=null;else cop=!(e&&(e===fb||fb.contains(e)));}}
         if(cop!==null)setCoperta2120(cop);}catch(_e){}}
@@ -9475,7 +9476,7 @@ const getThisWeekMatchday=()=>{
               <span style={{display:"block",fontSize:FS.caption,opacity:0.75}}>{o.d}</span>
             </Btn>))}
           </div>
-          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,sponsorDecl:{tier:sp.tier,season:p.season||1,tiers:[...(((p.sponsorDecl&&p.sponsorDecl.season===(p.season||1))?(p.sponsorDecl.tiers||[p.sponsorDecl.tier]):[])),sp.tier]}/* [giro 2883 · PO-3110] il rifiuto vale per OGNI fascia declinata nella stagione, non solo l'ultima */,log:[`💬 Offerte per lo scarpino declinate: ora conta solo il campo.`,...(p.log||[])].slice(0,60)}))}>Non ora</Btn>
+          <Btn v="ghost" fw onClick={()=>setPlayer(p=>({...p,sponsorDecl:{tier:sp.tier,season:p.season||1,tiers:[...(((p.sponsorDecl&&p.sponsorDecl.season===(p.season||1))?(p.sponsorDecl.tiers||[p.sponsorDecl.tier]):[])),sp.tier]}/* [giro 2883 · PO-3110] il rifiuto vale per OGNI fascia declinata nella stagione, non solo l'ultima */,log:[`💬 Offerte per lo scarpino declinate: ora conta solo il campo.`,...(p.log||[])].slice(0,60)}))}>{_fil?"Rifiuta tutte":"Non ora"/* [giro 2797] il rifiuto vale per la stagione: accanto a «Tienila per dopo» «Non ora» sembrava la stessa cosa */}</Btn>
         </Card>);
         return(
         <Card data-cpm="sponsor335" momentoAperto={aperto} momento={`Offerta di sponsor · ${sp.brand}`}/* [7.999.49 parte A] era un secondo «Il tuo procuratore»: il titolo ora dice cosa c'e' dentro */ momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"9px 12px",background:_n30("linear-gradient(150deg,#101b2a,#14243a)",TH.card),border:_n30("1px solid #2a4a7a","1px solid "+TH.cardBorder)}}>
@@ -9825,7 +9826,7 @@ const getThisWeekMatchday=()=>{
   const _MESS2794=[[/rinnovo/,"Rinnovo"],[/squadra$/,"Senza squadra"],[/avvia la stagione/,"Prima avvia"],[/stagione finita/,"Fine stagione"],[/Nazionale/,"Nazionale"],[/convocato/,"Prima squadra"],[/chiave/,"Partita chiave"]];
   const _barra2794=()=>{const corsa=!!(salta163&&salta163.fase==="corsa");let fr=null;
     if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"settimane"};}}
-    const _cs2794=getContinuaState();if(player.injured&&/riabilitazione/i.test(_cs2794.label||""))_cs2794.sub="una settimana di cure";else if(/^nessuna partita: si passa/.test(_cs2794.sub||""))_cs2794.sub="alla settimana "+((player.week||1)+1);return <Barra2794 bassa={tab!=="dashboard"} cs={_cs2794} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
+    const _cs2794=getContinuaState();if(player.injured&&/riabilitazione/i.test(_cs2794.label||""))_cs2794.sub="una settimana di cure";else if(/^nessuna partita: si passa/.test(_cs2794.sub||""))_cs2794.sub="alla settimana "+((player.week||1)+1);if(!(player.calendar||[]).some(m=>m&&!m.played&&m.week===(player.week||1)))_cs2794.riposo=1;return <Barra2794 bassa={tab!=="dashboard"} cs={_cs2794} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
       onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
   const _ingr2794=()=><button type="button" onClick={()=>setShowSettings(true)} aria-label="Opzioni" className="cpm-press cpm-focus" style={{width:48,height:48,flexShrink:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",padding:0}}><Ico2797 k="opzioni" d={24}/></button>;
@@ -9861,12 +9862,12 @@ const getThisWeekMatchday=()=>{
     let mom=null;if(v0){const v=v0.node?v0:_tit1253(v0.k);const c=v0.node?v0.corpo:_sc199[v0.k];
       mom=<Momento2794 key={v0.k} player={player} v={{...v,k:v0.k}} n={voci.length-coda.length+1} tot={voci.length} onDopo={()=>{setDopo2794({w:sw,k:[...dopo,v0.k]});_scorri113(false);}} corpo={<div className="f2794-corpo" data-t={v0.node?0:1}>{c}</div>}/>;}
     if(mom&&salto)visto2794.current=saltaFine163;const fn=saltaFine163,rec=fn&&fn.rec1243||{},rs=rec.squadra,gia=!!fn&&visto2794.current===fn,ap=!mom&&!gia||racc2794===fn;
-    /* con una scelta aperta il racconto del salto e' una riga sotto: la scelta resta in testa e il racconto non invecchia */
+    /* con una scelta aperta il racconto del salto e' una riga chiusa sopra la scelta (sotto, dopo un salto, nessuno la trovava): la scelta resta in vista e il racconto non invecchia */
     const racconto=salto&&<>{(mom||gia)&&<button type="button" data-cpm="racconto2794" aria-expanded={ap} onClick={()=>setRacc2794(ap?null:fn)} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:52,padding:"8px 14px",marginBottom:_sb(SP.sm),flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
       <span style={{minWidth:0}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold}}>{fn.sett>0?"Com'è andata in "+(fn.sett===1?"1 settimana":fn.sett+" settimane"):"Il salto si è fermato subito"}</span>
       {rs&&<span className="cpm-num" style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.35}}>{[rs.v&&rs.v+(rs.v===1?" vinta":" vinte"),rs.n&&rs.n+" pari",rs.pe&&rs.pe+(rs.pe===1?" persa":" perse"),rs.pos&&"ora "+rs.pos+"º"].filter(Boolean).join(" · ")}</span>}</span><span aria-hidden="true" style={{color:TINTE.sec,transform:ap?"rotate(-90deg)":"rotate(90deg)"}}>›</span></button>}
       {ap&&<div className={mom||gia?"f2794-vista":undefined}>{salto}</div>}</>;
-    return(<><Risposta2797 sw={sw} log={player.log&&player.log[0]} chiavi={voci.map(v=>v.k).join("|")}/>{mom?<>{mom}{racconto}</>:<>
+    return(<><Risposta2797 sw={sw} log={player.log&&player.log[0]} chiavi={voci.map(v=>v.k).join("|")}/>{mom?<>{racconto}{mom}</>:<>
       {voci.length>0&&<button type="button" data-cpm="riprendi2794" onClick={()=>setDopo2794({w:sw,k:[]})} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm),borderColor:TINTE.oro}}><span style={{fontSize:FS.small,fontWeight:FW.bold}}>{voci.length===1?"Hai lasciato una scelta per dopo":"Hai lasciato "+voci.length+" scelte per dopo"}</span><span style={{color:TINTE.oro,fontSize:FS.small,fontWeight:FW.bold}}>Riprendi ›</span></button>}
       {racconto}
       {player.isSuspended&&<div data-cpm="squalifica2794" style={{padding:"10px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TH.txRed,fontSize:FS.body,lineHeight:1.4}}><b style={{color:TH.txRed}}>Squalificato.</b> La prossima partita di club la guardi dalla tribuna, poi torni disponibile.</div>}{_pz2794.gara?<div className="f2794-gara">{_pz2794.gara}</div>:player.injured?null/* fermo per infortunio: la carta dell'infortunio, qui sotto, e' la settimana */:<Settimana2794 club={player.club} cs={cs} passi={_passi2545(cs)} gara={(player.calendar||[]).find(m=>m&&!m.played&&m.week===(player.week||1))}/>}</>}{_g621()&&_mercVis621&&!_unMerc2392()&&<button type="button" data-cpm="mercato2794" onClick={()=>{setSub2466a("merc");goTab("agente");}} className="cpm-press" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:48,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{fontSize:FS.body,fontWeight:FW.semibold}}>{[5,23].includes(player.week||1)?"Ultima settimana di mercato":"Mercato aperto fino alla settimana "+((player.week||1)<=5?5:23)}</span><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>}{_pz2794.nov1}{_pz2794.nov2}</>);};
@@ -11622,7 +11623,7 @@ const getThisWeekMatchday=()=>{
                   <span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:_cc,flex:"none",animation:"pulse 1.2s ease-in-out infinite"}}/>
                   <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",minWidth:0}}>{adesso}</span>
                 </div>
-                <Btn data-cpm="salta163-ferma" v="outline" fw size="lg" style={{order:0}} onClick={_fermaSalto163}>{fermaChiesta163?"Mi fermo a fine settimana…":"⏹ Ferma"}</Btn>{/* [giro 1013] il Ferma sta in alto: le righe sotto crescono e non lo spingono sotto la barra di navigazione */}
+                <Btn data-cpm="salta163-ferma" v="outline" fw size="lg" style={{order:0,...(_fil?{display:"none"}:{})/* nel filo «Ferma il salto» sta nella barra */}} onClick={_fermaSalto163}>{fermaChiesta163?"Mi fermo a fine settimana…":"⏹ Ferma"}</Btn>{/* [giro 1013] il Ferma sta in alto: le righe sotto crescono e non lo spingono sotto la barra di navigazione */}
                 <div data-cpm="salta1013-voci" style={{display:"flex",flexDirection:"column",gap:6,minHeight:162/* quattro righe riservate: il pannello non cambia altezza mentre scorre */}}>
                   {!voci.length&&<div style={{fontSize:FS.small,color:TH.faint}}>Qui compaiono le partite simulate e le scelte fatte da solo.</div>}
                   {voci.map(x=>x.m?(()=>{const m=x.m,e=esito(m);return(
@@ -11637,8 +11638,8 @@ const getThisWeekMatchday=()=>{
                     <div key={x.id} data-cpm="salta1013-scelta" className="cpm-rise" style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:36}}>
                       <span aria-hidden="true" style={{width:24,height:24,flex:"none",borderRadius:RAD.xs,border:"1px solid "+TINTE.sec,color:TINTE.sec,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption}}>✍️</span>
                       <span style={{display:"flex",flexDirection:"column",flex:1,minWidth:0}}>
-                        <span style={{fontSize:FS.small,color:TINTE.testo,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(x.c.txt||"")}</span>
-                        <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{"Sett. "+(x.c.w||"?")+(x.c.tua?" · hai scelto tu":_fil?" · ho risposto io":" · scelto da solo")}</span>
+                        <span style={{fontSize:FS.small,color:TINTE.testo,overflow:"hidden",...(_fil?{lineHeight:1.3,display:"-webkit-box",WebkitBoxOrient:"vertical",WebkitLineClamp:3}:{textOverflow:"ellipsis",whiteSpace:"nowrap"})}}>{_fil?String(x.c.txt||"").replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu,""):String(x.c.txt||"")}</span>
+                        <span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>{"Sett. "+(x.c.w||"?")+(x.c.tua?" · hai scelto tu":_fil?(/^\W*(traguardo|giocatore del mese|indiscrezione)/i.test(String(x.c.txt||""))?"":" · ho risposto io"):" · scelto da solo")}</span>
                       </span>
                     </div>))}
                 </div>
@@ -12476,7 +12477,7 @@ const getThisWeekMatchday=()=>{
           <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
             <Btn v="outline" style={{flex:"1 1 130px",padding:"10px"}} onClick={()=>{
               setPlayer(p=>({...p,agentInit:{...(p.agentInit||{}),open:false}}));
-              setTab(player.agentInit.tab||"agente");
+              if(_fil&&player.agentInit.tab==="club"){_apri2796("agente","contr");return;}setTab(player.agentInit.tab||"agente");
             }}>Vediamo</Btn>
             <Btn v="ghost" style={{flex:"1 1 90px",padding:"10px"}} onClick={()=>setPlayer(p=>({...p,agentInit:{...(p.agentInit||{}),open:false}}))}>Più tardi</Btn>
           </div>
