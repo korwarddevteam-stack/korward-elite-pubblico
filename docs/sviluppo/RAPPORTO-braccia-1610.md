@@ -901,3 +901,14 @@ Guardiano `npm run sparsi-2905` (rosso `__CPM_NO_G2905`). Verdi: ritiro-1774, 11
 ## Giro 2906 · PO-3133: il ritiro si vede
 Nel gioco vero la finestra 3D del racconto del ritiro occupava il 30% dello schermo, con due fasce vuote sopra e sotto. Ora prende lo spazio libero, fino al 56% (384x758) e senza mai spingere fuori i tasti (anche a 360x640). L'ottica si apre in verticale quanto basta a tenere il gruppo: i corpi sono in media 1,24 volte quelli di prima. La pagina della foto di squadra non cambia.
 Guardiano `npm run ritiro-grande-2906` (rosso `__CPM_NO_G2906`). Verdi: griglia-mobile, design-system, ritiro-971, ritiro-1514, ritiro-quadro-2227 (il suo braccio rosso ora spegne anche questo giro). Rossi anche sulla base: ritiro-489 (rosso973), ritiro-1905 (un corpo che attraversa il bordo negli scatti; prima arrivo e partitella). ritiro-518 oltre 9 minuti: solo GitHub. Foto `ritiro-grande-2906.jpg` (prima, dopo, prima, dopo).
+
+## Giri 2907-2908 · PO-3134-3135: ritiro e autografi si aprono prima
+Antonio, 26/12: «mi raccomando all'uniformità, fruibilità di tutte le schermate ed i tempi di caricamento!». Misure sul banco (scheda grafica simulata, processore rallentato x2), non sul telefono: sonda `tests/visual/tempi-aperture-2907.mjs`.
+- 2907 ritiro (src/18): la lista dei volti preparati in anticipo (giro 2228) non aveva i sei tifosi a bordo campo, che si cuocevano sotto il velo fino al suo limite di 10 s; e partiva solo col percorso d'apertura. Ora ci sono anche loro e la fila comincia dalla Home, sul disco. Seconda apertura 14,2 → 9,9 s; la prima resta 8-9 s. Rosso `__CPM_NO_G2907`.
+- 2908 autografi (src/12): la forma della manica e la maschera di mani e scarpe nella trama dipendono dal corpo, non dal colore, e si rifacevano per ogni tifoso. Ora si calcolano una volta: 7 maniche e 15 maschere riusate a ogni apertura. Guadagno piccolo (seconda apertura 11,6 → 11,3 s, quasi rumore): il grosso che resta e' il tessuto delle giacche (`_giaccaTex573`, giro 2921 di un altro ramo) e la compilazione dei programmi. Rosso `__CPM_NO_G2908`.
+- Bosco (2905) e finestra grande (2906) non rallentano: ritiro 7,7 e 8,1 s con loro, 8,7 e 8,8 s senza.
+Guardiano `npm run apri-2907`: vestiti identici punto per punto fra i due bracci (54 su 54), i 18 volti pronti dalla Home, velo che si alza senza arrivare al limite. Verdi anche volti-ritiro-2228, casa-2356, volti-autografi-2715, mappa-unica, test:logic 81/0.
+Insieme agli abiti riusati (giro 2921, ramo 065a35f2, unione di prova): autografi 11,5 s alla prima apertura e 6,7-7,8 s alla seconda; ritiro 8,1 e 9,6 s. Vestiti identici anche li'.
+
+## Giro 2909 · PO-3136: la croce rossa solo su chi cura
+polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del giro 2891 aveva rimesso la croce rossa sulla polo di tattico e allenatori. Ora la porta solo la polo bianca. Il guardiano non conta piu' il giallo al collo: dal 2891 e' un colletto vero. Verde e rosso come atteso.

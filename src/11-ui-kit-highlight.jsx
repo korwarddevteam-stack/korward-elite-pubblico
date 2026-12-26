@@ -6375,6 +6375,12 @@ function titoloMomento2418(text,intent,scoreDiff,min,cx){
   const c=contestoMomento2418(scoreDiff,min,cx);
   return c?base+" · "+c:base;
 }
+/* [giro 2821] il titolo mostrato di una scena: quello in fila del motore, altrimenti la regola di prima. Il momento (punteggio e minuto) resta dove c'era, se ci sta */
+function titoloScena2821(sit,scoreDiff,min,cx){
+  const t=titoloMomento2418(sit.text,sit.intent,scoreDiff,min,cx);if(!sit.mostra2821)return t;
+  const c=(t.indexOf(" · ")>=0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2418))?contestoMomento2418(scoreDiff,min,cx):"";
+  return c&&sit.mostra2821.length+c.length<=52?sit.mostra2821+" · "+c:sit.mostra2821;
+}
 // true se il testo assume uno stato (sotto/rimonta o in vantaggio) che CONTRADDICE il punteggio reale
 function stateIncoherent(t,scoreDiff){
   const losing=/sotto|rimonta|speranza|ci crediamo|svantaggio|riaprire|accorci|disperazione|\b0 ?- ?[1-9]\b/.test(t);

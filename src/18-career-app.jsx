@@ -2455,9 +2455,17 @@ const getThisWeekMatchday=()=>{
      cambia: solo quando e' pronto. Rosso window.__CPM_NO_G2228. */
   const nomiRitiro2228=()=>{try{let ros=[];try{ros=generateTeamRoster(player.club,player.season||1)||[];}catch(_e){}try{if(typeof disponibili919==="function")ros=disponibili919(ros,player)||ros;}catch(_e){}/* [PO-1119] la foto di squadra del ritiro non mette un compagno infortunato (stessa lista dei rigori e della serata, giro 918); rosso __CPM_NO_G919 */const io=String(player.name||"");
       return {eroe:io||"eroe",mister:(player.coach&&player.coach.name)||"mister",compagni:ros.slice(0,12).map(x=>x&&x.name).filter(n=>n&&n!==io).slice(0,10)};}catch(_e){return null;}};
+  const _teste2907=N=>{const L=[N.eroe].concat(N.compagni,[aspettoFigurina225(N.mister,'mister')]);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2907))for(let k=0;k<_NV968;k++)L.push('tifoso968/'+k);try{window.__CPM_RIT2907=L.length;}catch(_e){}return L;};
   const _serve2228=!!(openingWiz&&!ritiroEvent)&&openingPending().includes("ritiro");
   useEffect(()=>{if(!_serve2228||(typeof window!=='undefined'&&window.__CPM_NO_G2228)||typeof preparaTeste502!=='function'||typeof voltiPronti225!=='function')return;
-    let vivo=true;voltiPronti225(8000,false).then(()=>{if(!vivo)return;const N=nomiRitiro2228();if(!N)return;preparaTeste502([N.eroe].concat(N.compagni,[aspettoFigurina225(N.mister,'mister')]));}).catch(()=>{});return()=>{vivo=false;};},[_serve2228]);
+    let vivo=true;voltiPronti225(8000,false).then(()=>{if(!vivo)return;const N=nomiRitiro2228();if(!N)return;preparaTeste502(_teste2907(N));}).catch(()=>{});return()=>{vivo=false;};},[_serve2228]);
+  /* [giro 2907 · PO-3134, Antonio 26/12 «i tempi di caricamento!»] IL RITIRO SI APRE CON TUTTI I VOLTI PRONTI. Misurato (banco, processore x2): alla lista del giro
+     2228 mancavano i sei volti dei tifosi a bordo campo, che si cuocevano sotto il velo fino al suo limite di 10 s (14 s di attesa invece di 8); e la fila
+     partiva solo col percorso d'apertura, pochi secondi prima. Ora ci sono anche loro, e la fila comincia gia' dalla Home quando il ritiro e' in arrivo: le
+     teste vanno sul disco e lasciano la memoria (stessa via dei giri 2356 e 2715). Nessun volto cambia. Rosso window.__CPM_NO_G2907. */
+  const _casa2907=!openingWiz&&!ritiroEvent&&screen==="dashboard"&&(player.week||1)===1&&openingPending().includes("ritiro");
+  useEffect(()=>{if(!_casa2907||(typeof window!=='undefined'&&(window.__CPM_NO_G2228||window.__CPM_NO_G2907))||typeof preparaTeste502!=='function'||typeof voltiPronti225!=='function')return;
+    let vivo=true;const t=setTimeout(()=>{voltiPronti225(8000,false).then(()=>{if(!vivo)return;const N=nomiRitiro2228();if(N)preparaTeste502(_teste2907(N),{casa:true});}).catch(()=>{});},(+window.__CPM_MS2356)||2500);return()=>{vivo=false;clearTimeout(t);};},[_casa2907,player.season,player.club&&player.club.id]);// eslint-disable-line
   const[r481,setR481]=useState(null);/* [giro 481 PO-708] stato delle BOZZE 3D del ritiro: resta null finche' window.__CPM_RITIRO481 non e' acceso */
   const[refuseEvent,setRefuseEvent]=useState(null);/* [7.338.0] la scena delle reazioni al rifiuto di un'offerta */
   const RITIRO_BEHAVIORS=[
