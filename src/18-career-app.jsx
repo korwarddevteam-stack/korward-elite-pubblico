@@ -11076,8 +11076,8 @@ const getThisWeekMatchday=()=>{
         const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
         /* [giro 2654] la scelta fra le due velocita' e la schermata unica erano due finestre di fila: ora si vede subito cosa succede, con
            «Avvia la stagione» come tasto principale e «Un passo alla volta» sotto. Rosso __CPM_NO_G2654 = prima la scelta. */
-        const _unica2654=!_g3086()/* [giro 3086] */&&_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
-        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654()&&!_g3086())return(
+        const _unica2654=_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654())return(
           <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
             <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -11238,7 +11238,6 @@ const getThisWeekMatchday=()=>{
                 const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn data-azione1536="1" v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
-            {k&&_on425&&_g3086()&&_auto425.length>=2&&!_primaEstate2245&&<Btn v="ghost" fw data-cpm="apertura3086-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})} style={{marginTop:SP.md}}>⚡ Veloce: fai tutto tu</Btn>}
             {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi con «Avvia Stagione»</button>}
           </Modal>);})()}
       {euroGroupModal&&(

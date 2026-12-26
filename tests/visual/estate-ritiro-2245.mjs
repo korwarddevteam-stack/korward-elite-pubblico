@@ -24,13 +24,12 @@ async function apri(modo, estate) {
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(300);
   const snap = () => page.evaluate(() => window.__CPM_CAREER.snapshot()); const foto = async n => { if (process.env.CPM_FOTO) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${modo}-${n}.png` }); };
   await page.locator('button').filter({ hasText: /avvia\s*(la\s*)?stagione/i }).first().click({ timeout: 8000 });
-  await page.waitForSelector('[data-cpm="apertura-425-avvia"],[data-cpm="estate851"],[data-cpm="apertura3086-veloce"]', { timeout: 15000 }); /* [giro 2654] niente finestra della scelta: prima l'estate, poi la schermata unica con «Un passo alla volta» */
+  await page.waitForSelector('[data-cpm="apertura-425-avvia"],[data-cpm="estate851"]', { timeout: 15000 }); /* [giro 2654] niente finestra della scelta: prima l'estate, poi la schermata unica con «Un passo alla volta» */
   const passi = []; let campo = null, stato = null;
   for (let i = 0; i < 20; i++) {
     await sleep(500); const pend = await page.evaluate(() => window.__CPM_CAREER.openingPending()); if (!pend.length) break;
     const unica = await page.$('[data-cpm="apertura-425-avvia"]'); const est = await page.$('[data-cpm="estate851"]');
     if (est) { campo = (await snap()).campDone; await foto('estate'); passi.push('estate'); await page.locator(`[data-estate851="${estate}"]`).click(); }
-    else if (modo === 'veloce' && !unica && await page.$('[data-cpm="apertura3086-veloce"]')) { passi.push('tasto Veloce'); await page.click('[data-cpm="apertura3086-veloce"]'); }/* [giro 3086] predefinita la completa */
     else if (unica && modo === 'completa') { passi.push('un passo alla volta'); await page.click('[data-cpm="apertura-425-completa"]'); }
     else if (unica) { await foto('unica'); passi.push('schermata unica'); await unica.click(); }
     else if (pend[0] === 'ritiro') { passi.push('ritiro'); await page.getByText('Salta il racconto').click(); await sleep(500); }

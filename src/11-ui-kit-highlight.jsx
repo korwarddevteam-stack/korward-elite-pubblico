@@ -6492,9 +6492,6 @@ function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G265
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
    Rosso __CPM_NO_G2654. */
-/* [giro 3086 · PO-3313, Antonio 27/12 «L'avvio di stagione completo deve essere il default»] l'apertura di stagione parte subito dai passi uno alla volta;
-   «Veloce» resta a un tocco, sotto ogni passo e nella schermata d'arrivo. Rosso __CPM_NO_G3086 = prima la schermata unica. */
-function _g3086(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G3086);}catch(_e){return true;}}
 function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
 /* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
 function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}
