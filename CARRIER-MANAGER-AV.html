@@ -17494,6 +17494,13 @@ const stileTasto235=(suClub,tinta)=>{const t=tasto235(suClub,tinta);if(_filo2940
 /* Btn — refactor Ondata 1: default 'md' == output attuale (pad "10px 18px" · minHeight 40 · fs 13).
    Nuovi prop opt-in: size(sm|md|lg) · icon · loading. .cpm-press → hover/active (nessun cambio a frame statico). */
 const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.small;}},md:{padding:"10px 18px",minHeight:40,get fontSize(){return FS.body;}},lg:{padding:"13px 22px",minHeight:48,get fontSize(){return FS.bodyLg;}}};/* [giro 2797] letti a ogni disegno: accendendo il testo grande a gioco aperto i tasti restavano piccoli */
+/* [giro 2985 · PO-3212] IL SECONDO TOCCO NON SCEGLIE SULLA SCHERMATA NUOVA. Vero se il tocco e' nato prima che la schermata si vedesse, o entro
+   ATTESA2985 ms: si legge l'ora del TOCCO (timeStamp), non quella in cui il gestore gira, cosi' vale anche col telefono occupato a caricare.
+   Tastiera e lettori di schermo (detail 0) passano sempre. Rosso window.__CPM_NO_G2985. Guardiano tocco-doppio-2985. */
+const ATTESA2985=700;
+/* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
+const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
+const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
 const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="md",icon,loading=false,className="",suClub=false,tinta235=null,...rest})=>{
   if(_g235()&&v==="green")v="primary";/* [giro 235] «Fai girare il nome» era il quarto stile del tasto principale: ora e' il tasto principale */
   const vs={
@@ -49912,6 +49919,12 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
      I testi non si rimpiccioliscono. Sul banco window.__CPM_PP1256 provoca il caso peggiore (competizione, giornata, righe in piu',
      testi lunghi). Rosso __CPM_NO_G1256 = la 7.999.546 (nessun adattamento). */
   const _b1256=!(typeof window!=="undefined"&&(window.__CPM_NO_G1256||window.__CPM_NO_G1240||window.__CPM_NO_G1233||window.__CPM_NO_G509));
+  /* [giro 2985 · PO-3212, Antonio 26/12 «La partita 2d non si vede più tra un azione ed un altra»] col filo il tasto «Gioca» della Home sta
+     proprio dove, 0,2 s dopo, compare «Gioca solo i momenti salienti» (misurato a 384x758: 613-671 contro 621-678): un doppio tocco sceglieva
+     quel modo e il campo 2D restava coperto per tutta la partita. Il tocco nato entro ATTESA2985 ms da quando la schermata si vede non
+     sceglie niente (regola in tocco2985, src/11). */
+  const _nata2985=useRef(null);React.useLayoutEffect(()=>vista2985(_nata2985),[]);
+  const _ferma2985=e=>{if(tocco2985(e,_nata2985.current)){e.preventDefault();e.stopPropagation();}};
   const _MAX1256=13;const [_liv,_setLiv]=useState(0);const _ppRef=useRef(null);
   const _via=k=>_b1256&&_liv>=k;
   React.useLayoutEffect(()=>{if(!_b1256||_liv>=_MAX1256)return;const pp=_ppRef.current;const sc=pp&&pp.closest(".cpm-scroll");if(sc&&sc.scrollHeight-sc.clientHeight>1)_setLiv(l=>Math.min(_MAX1256,l+1));});
@@ -49996,7 +50009,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       {!_b1240&&(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"":"Gioca: "}{p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
     </div>);
     return(
-    <div data-cpm="prepartita23" ref={_ppRef} data-liv1256={_b1256?_liv:undefined} style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
+    <div data-cpm="prepartita23" onClickCapture={_ferma2985} ref={_ppRef} data-liv1256={_b1256?_liv:undefined} style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
       {onBack&&_b1240&&<div data-cpm="barra-1240" style={{display:"flex",alignItems:"center",marginBottom:_cz509?-2:0}}>{/* [giro 1240] la barra del ritorno: a sinistra, in alto, fuori dalla scheda (come «Indietro» delle formazioni, giro 294) */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" title="Torna alla home (Esc)" style={{display:"inline-flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:`0 ${SP.md}px 0 ${SP.sm+2}px`,background:TINTE.inc,border:"1px solid "+TINTE.bordo,borderRadius:RAD.pill,color:TH.text,fontSize:FS.small,fontWeight:FW.bold,letterSpacing:.2,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{display:"inline-block",width:8,height:8,borderLeft:"2px solid currentColor",borderBottom:"2px solid currentColor",transform:"translateX(2px) rotate(45deg)",flexShrink:0}}/>Torna alla home</Btn></div>}
       <Card data-cpm={_g287()?"testata287":undefined}/* [giro 287] da PC altezza dal contenuto (src/19) */ style={{padding:_cz509?`${_n1233?SP.xs:SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`,...(_g114()?{flex:"1 0 auto",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{})}}>
         {onBack&&_n1233&&!_b1240&&<div style={{display:"flex",justifyContent:"flex-start",marginTop:-SP.sm,marginBottom:-SP.xs}}>{/* [giro 1233 · Antonio 22/12 «tasto torna alla home in alto a sinistra, evita lo scroll»] «Torna alla home» sta in cima a sinistra, come prima del giro 509, non in fondo alla pila dei tasti: la schermata e' piu' corta di una riga di tasto e il tasto si raggiunge senza scorrere. Rosso __CPM_NO_G1233 */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" size="sm" style={{minHeight:44}}>Torna alla home</Btn></div>}
@@ -57304,6 +57317,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _rifSalta498=el=>{try{if(_g498&&el&&el.parentElement)el.parentElement.style.setProperty('--salta498h',el.offsetHeight+'px');}catch(_e){}};
   const [ris1545,setRis1545]=useState(0);/* [giro 1545] altezza della fascia della telecronaca sotto il campo (cresce soltanto) */
   const [salienti476,setSalienti476]=useState(null);const salienti476Ref=useRef(null);useEffect(()=>{salienti476Ref.current=salienti476;},[salienti476]);
+  const play2985=useRef(null);React.useLayoutEffect(()=>{if(phase==="playing")return vista2985(play2985);},[phase]);/* [giro 2985] da quando si vede il gioco fluido */
   const _base166=!!(soloHL||(_g243&&soloScelto243)||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SOLO166));
   const _solo166=!!((_g476&&salienti476!==null)?salienti476:_base166)&&!(typeof window!=='undefined'&&window.__CPM_NO_G166);
   useEffect(()=>{if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_LM166={chiesta:!!soloHL,scelta243:!!soloScelto243,attiva:_solo166,scelta476:salienti476};}catch(_e){}}},[soloHL,soloScelto243,_solo166,salienti476]);
@@ -67360,7 +67374,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    (approvato dal PO, 477-tel-2d.png). Rosso window.__CPM_NO_G490 = la pillola grande di prima. */
                 const _d490=_sc&&!(typeof window!=='undefined'&&window.__CPM_NO_G490);
                 return(<button className={(typeof window!=='undefined'&&window.__CPM_NO_G477)?undefined:"cpm-t477"}/* [giro 477] contorno oro al fuoco da tastiera, come i tasti della testata (giro 475) */ aria-keyshortcuts={(typeof window!=='undefined'&&window.__CPM_NO_G477)?undefined:"H"} data-cpm="salienti476" data-modo={_solo166?"salienti":"2d"} data-pausa417ok="" aria-pressed={_solo166?"true":"false"}
-                  onClick={()=>{const _n=!_solo166;salienti476Ref.current=_n;setSalienti476(_n);if(_CPM_TEST){try{(window.__CPM_G476=window.__CPM_G476||[]).push({min:clockRef.current|0,a:_n?"salienti":"2d",fase:String(phaseRef.current)});}catch(_e){}}/* testimone di sola sonda: fuori dal libro mastro, che deve restare identico */}}
+                  onClick={(e)=>{if(phase==="playing"&&tocco2985(e,play2985.current))return;/* [giro 2985] il secondo tocco su «Continua» a fine azione non cambia modo */const _n=!_solo166;salienti476Ref.current=_n;setSalienti476(_n);if(_CPM_TEST){try{(window.__CPM_G476=window.__CPM_G476||[]).push({min:clockRef.current|0,a:_n?"salienti":"2d",fase:String(phaseRef.current)});}catch(_e){}}/* testimone di sola sonda: fuori dal libro mastro, che deve restare identico */}}
                   aria-label={_sc?(_solo166?"Dopo la scena: soli momenti salienti. Tocca per restare sul campo 2D":"Dopo la scena: campo 2D con la cronaca. Tocca per passare ai soli momenti salienti"):(_solo166?"Torna al campo 2D con la cronaca":"Passa ai soli momenti salienti")}
                   title={(_solo166?"Torna al campo 2D con la cronaca":"Salta il gioco fluido: solo i momenti salienti")+((typeof window!=='undefined'&&window.__CPM_NO_G477)?"":" (H)")}
                   data-discreto490={_d490?"1":undefined}

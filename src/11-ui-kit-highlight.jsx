@@ -99,6 +99,13 @@ const stileTasto235=(suClub,tinta)=>{const t=tasto235(suClub,tinta);if(_filo2940
 /* Btn — refactor Ondata 1: default 'md' == output attuale (pad "10px 18px" · minHeight 40 · fs 13).
    Nuovi prop opt-in: size(sm|md|lg) · icon · loading. .cpm-press → hover/active (nessun cambio a frame statico). */
 const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.small;}},md:{padding:"10px 18px",minHeight:40,get fontSize(){return FS.body;}},lg:{padding:"13px 22px",minHeight:48,get fontSize(){return FS.bodyLg;}}};/* [giro 2797] letti a ogni disegno: accendendo il testo grande a gioco aperto i tasti restavano piccoli */
+/* [giro 2985 · PO-3212] IL SECONDO TOCCO NON SCEGLIE SULLA SCHERMATA NUOVA. Vero se il tocco e' nato prima che la schermata si vedesse, o entro
+   ATTESA2985 ms: si legge l'ora del TOCCO (timeStamp), non quella in cui il gestore gira, cosi' vale anche col telefono occupato a caricare.
+   Tastiera e lettori di schermo (detail 0) passano sempre. Rosso window.__CPM_NO_G2985. Guardiano tocco-doppio-2985. */
+const ATTESA2985=700;
+/* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
+const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
+const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
 const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="md",icon,loading=false,className="",suClub=false,tinta235=null,...rest})=>{
   if(_g235()&&v==="green")v="primary";/* [giro 235] «Fai girare il nome» era il quarto stile del tasto principale: ora e' il tasto principale */
   const vs={

@@ -3997,6 +3997,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
   const _rifSalta498=el=>{try{if(_g498&&el&&el.parentElement)el.parentElement.style.setProperty('--salta498h',el.offsetHeight+'px');}catch(_e){}};
   const [ris1545,setRis1545]=useState(0);/* [giro 1545] altezza della fascia della telecronaca sotto il campo (cresce soltanto) */
   const [salienti476,setSalienti476]=useState(null);const salienti476Ref=useRef(null);useEffect(()=>{salienti476Ref.current=salienti476;},[salienti476]);
+  const play2985=useRef(null);React.useLayoutEffect(()=>{if(phase==="playing")return vista2985(play2985);},[phase]);/* [giro 2985] da quando si vede il gioco fluido */
   const _base166=!!(soloHL||(_g243&&soloScelto243)||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_SOLO166));
   const _solo166=!!((_g476&&salienti476!==null)?salienti476:_base166)&&!(typeof window!=='undefined'&&window.__CPM_NO_G166);
   useEffect(()=>{if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_LM166={chiesta:!!soloHL,scelta243:!!soloScelto243,attiva:_solo166,scelta476:salienti476};}catch(_e){}}},[soloHL,soloScelto243,_solo166,salienti476]);
@@ -14053,7 +14054,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    (approvato dal PO, 477-tel-2d.png). Rosso window.__CPM_NO_G490 = la pillola grande di prima. */
                 const _d490=_sc&&!(typeof window!=='undefined'&&window.__CPM_NO_G490);
                 return(<button className={(typeof window!=='undefined'&&window.__CPM_NO_G477)?undefined:"cpm-t477"}/* [giro 477] contorno oro al fuoco da tastiera, come i tasti della testata (giro 475) */ aria-keyshortcuts={(typeof window!=='undefined'&&window.__CPM_NO_G477)?undefined:"H"} data-cpm="salienti476" data-modo={_solo166?"salienti":"2d"} data-pausa417ok="" aria-pressed={_solo166?"true":"false"}
-                  onClick={()=>{const _n=!_solo166;salienti476Ref.current=_n;setSalienti476(_n);if(_CPM_TEST){try{(window.__CPM_G476=window.__CPM_G476||[]).push({min:clockRef.current|0,a:_n?"salienti":"2d",fase:String(phaseRef.current)});}catch(_e){}}/* testimone di sola sonda: fuori dal libro mastro, che deve restare identico */}}
+                  onClick={(e)=>{if(phase==="playing"&&tocco2985(e,play2985.current))return;/* [giro 2985] il secondo tocco su «Continua» a fine azione non cambia modo */const _n=!_solo166;salienti476Ref.current=_n;setSalienti476(_n);if(_CPM_TEST){try{(window.__CPM_G476=window.__CPM_G476||[]).push({min:clockRef.current|0,a:_n?"salienti":"2d",fase:String(phaseRef.current)});}catch(_e){}}/* testimone di sola sonda: fuori dal libro mastro, che deve restare identico */}}
                   aria-label={_sc?(_solo166?"Dopo la scena: soli momenti salienti. Tocca per restare sul campo 2D":"Dopo la scena: campo 2D con la cronaca. Tocca per passare ai soli momenti salienti"):(_solo166?"Torna al campo 2D con la cronaca":"Passa ai soli momenti salienti")}
                   title={(_solo166?"Torna al campo 2D con la cronaca":"Salta il gioco fluido: solo i momenti salienti")+((typeof window!=='undefined'&&window.__CPM_NO_G477)?"":" (H)")}
                   data-discreto490={_d490?"1":undefined}
