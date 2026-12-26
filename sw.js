@@ -76,7 +76,7 @@ self.addEventListener('fetch', e => {
   // [giro 1070 PO-1300, provvisori] librerie e gioco del sito (lib-<impronta>.js, app-<impronta>.js, tools/build-dist.mjs --web): il nome
   //   cambia col contenuto, quindi CACHE-FIRST senza rischio di versione vecchia. Prima stavano dentro la pagina e ogni apertura
   //   riscaricava 9,9 MB e ricompilava tutto (misura in build-dist.mjs). Senza `?v=` (rosso __CPM_NO_G120S) resta network-first.
-  if (VERSIONE && req.method === 'GET' && /\/(app|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)) {
+  if (VERSIONE && req.method === 'GET' && /\/(app[12]?|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)/* [giro 3039] anche app1/app2 */) {
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(h => h || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })))
       .catch(() => fetch(req)));
     return;

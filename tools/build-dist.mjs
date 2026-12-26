@@ -91,6 +91,45 @@ fs.mkdirSync(DIST, { recursive: true });
    esterno a nome fisso lo serve il service worker dalla cache (sw.js, ramo 1070) e il browser ne tiene il codice gia' compilato.
    Il nome cambia quando cambia il contenuto: una versione nuova non puo' mai prendere il file vecchio. Solo il sito (--web): la build
    store resta una pagina sola. Rosso/ritirata: CPM_DIST_INLINE=1 (pagina unica come prima). */
+/* [giro 3039] divide il codice tradotto in app1 (Home) e app2 (src/12, 15, 16 meno cio' che app1 usa). null = un file solo. */
+function _spezza3039(jsxSrc, code) {
+  try {
+    const P = Babel.packages.parser, opt = { sourceType: 'script', plugins: ['estree'], errorRecovery: false };
+    const srcAst = P.parse(jsxSrc, { ...opt, plugins: ['jsx', 'estree'] }).program.body, ast = P.parse(code, opt).program.body;
+    /* Babel mette in testa le sue funzioni d'appoggio (_extends): stanno in app1, le altre istruzioni si allineano una a una */
+    const off = ast.length - srcAst.length;
+    if (off < 0 || off > 4 || ast.slice(0, off).some(st => st.type !== 'FunctionDeclaration' || !/^_/.test(st.id.name)) || srcAst.some((st, i) => st.type !== ast[i + off].type)) { console.log(`[3039] istruzioni ${srcAst.length} nel sorgente e ${ast.length} nel tradotto, non allineate: un file solo`); return null; }
+    const corpo = n => { const f = fs.readdirSync(path.join(ROOT, 'src')).find(x => x.startsWith(n + '-')); const t = fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'); const i = t.indexOf('\n', t.indexOf('CMAV-SRC-HEADER-END')) + 1; return t.slice(i, i + 600); };
+    const at = n => { const c = corpo(n), i = jsxSrc.indexOf(c); if (i < 0 || jsxSrc.indexOf(c, i + 1) >= 0) throw new Error('inizio di src/' + n + ' non univoco'); return i; };
+    const R = [[at('12'), at('13')], [at('15'), at('17')]];
+    const inB = i => { if (i < off) return false; const p = srcAst[i - off].start; return R.some(([a, b]) => p >= a && p < b); };
+    const nomi = n => { const o = []; const w = q => { if (!q) return; if (q.type === 'Identifier') o.push(q.name); else if (q.type === 'ObjectPattern') q.properties.forEach(r => w(r.value || r.argument)); else if (q.type === 'ArrayPattern') q.elements.forEach(w); else if (q.type === 'AssignmentPattern') w(q.left); else if (q.type === 'RestElement') w(q.argument); }; w(n); return o; };
+    const visita = (n, cb, par) => { if (!n || typeof n.type !== 'string') return; cb(n, par); for (const k in n) { if (k === 'start' || k === 'end' || k === 'loc' || k === 'range' || k === 'extra') continue; if ((n.type === 'Property' || n.type === 'MethodDefinition' || n.type === 'PropertyDefinition') && k === 'key' && !n.computed) continue; if (n.type === 'MemberExpression' && k === 'property' && !n.computed) continue; const v = n[k]; if (Array.isArray(v)) v.forEach(x => x && typeof x.type === 'string' && visita(x, cb, n)); else if (v && typeof v.type === 'string') visita(v, cb, n); } };
+    const dich = new Map(); ast.forEach((st, i) => { if (!inB(i)) return; const ns = st.type === 'FunctionDeclaration' || st.type === 'ClassDeclaration' ? [st.id.name] : st.type === 'VariableDeclaration' ? st.declarations.flatMap(d => nomi(d.id)) : []; ns.forEach(n => dich.set(n, i)); });
+    const taglio = n => /^[A-Z]/.test(n) && ast[dich.get(n)].type === 'FunctionDeclaration';
+    const usa = st => { const o = new Set(); visita(st, q => { if (q.type === 'Identifier' && dich.has(q.name) && !taglio(q.name)) o.add(q.name); }); return o; };
+    const serve = new Set(), coda = []; ast.forEach((st, i) => { if (!inB(i)) usa(st).forEach(n => { if (!serve.has(n)) { serve.add(n); coda.push(n); } }); });
+    while (coda.length) usa(ast[dich.get(coda.pop())]).forEach(m => { if (!serve.has(m)) { serve.add(m); coda.push(m); } });
+    const inA = new Set(); ast.forEach((st, i) => { if (!inB(i)) inA.add(i); }); serve.forEach(n => inA.add(dich.get(n)));
+    const tagli = new Set();
+    const riscrivi = st => { const rep = []; visita(st, (q, par) => { if (q.type !== 'Identifier' || !dich.has(q.name) || !taglio(q.name)) return;
+      if (par && /Function/.test(par.type) && (par.id === q || (par.params || []).includes(q))) return; if (par && par.type === 'VariableDeclarator' && par.id === q) return; rep.push(q); });
+      let t = code.slice(st.start, st.end); rep.sort((x, y) => y.start - x.start).forEach(q => { tagli.add(q.name); t = t.slice(0, q.start - st.start) + `__pz2("${q.name}")` + t.slice(q.end - st.start); }); return t; };
+    const a = [], b = []; let fine = 0;
+    ast.forEach((st, i) => { const tra = code.slice(fine, st.start); fine = st.end; if (inA.has(i)) a.push(tra + riscrivi(st)); else b.push(tra + code.slice(st.start, st.end)); });
+    a.push(code.slice(fine));
+    const testa = "var __pz2=(function(){var C={};var vero=function(n){return window.__CPM_PEZZO2&&typeof window[n]==='function'?window[n]:null;};"
+      + "return function(n){var v=vero(n);if(v)return v;if(C[n])return C[n];var W=function(p){var s=React.useState(0);React.useEffect(function(){if(vero(n))return;var f=function(){s[1](1);};window.addEventListener('cpm-pezzo2',f);return function(){window.removeEventListener('cpm-pezzo2',f);};},[]);"
+      + "var v2=vero(n);if(v2)return React.createElement(v2,p);var At=typeof AttesaScena1175a==='function'?AttesaScena1175a:null;"
+      + "return React.createElement('div',{'data-attesa3039':n,style:{position:'fixed',left:0,top:0,right:0,bottom:0,zIndex:9000,background:'#0d1220'}},At?React.createElement(At,{nome:n,pct:0}):null);};C[n]=W;return W;};})();\n";
+    const coda2 = "\n;(function(){var tent=0;function chiedi(){var s=document.createElement('script');s.src='./__APP2_3039__';s.async=false;"
+      + "s.onerror=function(){try{s.parentNode.removeChild(s);}catch(_e){}tent++;var d=Math.min(8000,700*tent);if(navigator.onLine===false)window.addEventListener('online',function o(){window.removeEventListener('online',o);chiedi();});else setTimeout(chiedi,d);};"
+      + "document.head.appendChild(s);}window.__CPM_APP2_3039='./__APP2_3039__';chiedi();})();\n";
+    const bCode = b.join('') + "\n;window.__CPM_PEZZO2=1;try{window.dispatchEvent(new Event('cpm-pezzo2'));}catch(_e){}\n";
+    const info = `spostate in app1 ${serve.size} dichiarazioni di 12/15/16 · componenti attesi ${tagli.size} (${[...tagli].join(', ')})`;
+    return { a: testa + a.join('') + coda2, b: bCode, info };
+  } catch (e) { console.log('[3039] divisione non riuscita (' + e.message + '): un file solo'); return null; }
+}
 let htmlOut = html; const _esterni1070 = [];
 if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
   const _crypto = await import('node:crypto');
@@ -98,6 +137,14 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
   const libCode = [lib('react/umd/react.production.min.js'), lib('react-dom/umd/react-dom.production.min.js'), lib('three/build/three.min.js'),
     lib('three/examples/js/loaders/GLTFLoader.js'), lib('three/examples/js/utils/SkeletonUtils.js')].join('\n;\n');
   const nLib = _nome('lib', libCode), nApp = _nome('app', compiled);
+  /* [giro 3039 · PO-3266, Antonio 26/12 «spingi sulle ottimizzazioni»] IL CODICE DELLE SCENE 3D ARRIVA DOPO LA HOME. Misurato (sonda
+     prima-apertura, 400 KB/s, CPU 4x, telefono vergine): la Home aspettava 9,7 s, di cui ~9 per scaricare app.js (2,99 MB sul filo); i
+     frammenti src/12, src/15 e src/16 (campo 3D, partita, scene) pesano 1,68 MB e alla Home non servono. Qui il gioco esce in due file:
+     app1 (tutto il resto + le 400 dichiarazioni di 12/15/16 che il resto usa, trovate per chiusura dei nomi) e app2 (il resto di 12/15/16).
+     I soli componenti di app2 nominati da app1 (LiveMatch, le scene) passano da __pz2(nome): se app2 c'e' gia' e' il componente vero,
+     altrimenti un involucro che mostra l'attesa delle scene (AttesaScena1175a) e si ridisegna quando app2 arriva. app1 chiede app2 alla
+     fine (script dinamico, non in gara con app1); se la rete cade riprova. Rosso/ritirata: CPM_NO_G3039=1 (un file solo, come prima). */
+  const _sp3039 = process.env.CPM_NO_G3039 ? null : _spezza3039(jsx, compiled);
   const gTag = '<script>\n' + compiled + '\n</script>';
   if (htmlOut.split(inlined).length !== 2 || htmlOut.split(gTag).length !== 2) { console.error('FATAL [1070]: blocchi da esternare non trovati una volta sola'); process.exit(3); }
   /* [giro 1572 · PO-1799] lo script delle librerie (834 KB) stava nella testa della pagina, PRIMA della schermata di caricamento: il
@@ -107,6 +154,13 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
      Rosso CPM_NO_G1572=1 = posizione di prima. */
   if (process.env.CPM_NO_G1572) htmlOut = htmlOut.replace(gTag, () => `<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. -->\n<script src="./${nLib}"></script>`);
   else htmlOut = htmlOut.replace(gTag, () => `<script src="./${nLib}"></script>\n<script src="./${nApp}"></script>`).replace(inlined, () => `<!-- [giro 1070] librerie in ${nLib} (offline, niente CDN). JSX precompilato in ${nApp}. [giro 1572] eseguite dopo la schermata di caricamento. -->\n<link rel="preload" as="script" href="./${nLib}">\n<link rel="preload" as="script" href="./${nApp}">`);
+  if (_sp3039) {
+    const nB = _nome('app2', _sp3039.b), aCode = _sp3039.a.replace('__APP2_3039__', nB), nA = _nome('app1', aCode);
+    if (htmlOut.split(nApp).length !== 4) { console.error('FATAL [3039]: il nome del gioco non compare tre volte nella pagina'); process.exit(3); }
+    htmlOut = htmlOut.split(nApp).join(nA);
+    _esterni1070.push([nLib, libCode], [nA, aCode], [nB, _sp3039.b]);
+    console.log(`[3039] gioco in due file: ${nA} (prima della Home) + ${nB} (dopo) · ${_sp3039.info}`);
+  } else
   _esterni1070.push([nLib, libCode], [nApp, compiled]);
 }
 fs.writeFileSync(path.join(DIST, 'index.html'), htmlOut);

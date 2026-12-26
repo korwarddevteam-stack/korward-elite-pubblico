@@ -89,8 +89,9 @@ jobs:
           cp dist-web/index.html _site/index.html
           cp dist-web/index.html _site/CARRIER-MANAGER-AV.html
           # [giro 1070 PO-1300] librerie e gioco in file a nome d'impronta accanto alla pagina (avvio rapido, serviti dalla cache del service worker)
-          cp dist-web/lib-*.js dist-web/app-*.js _site/
-          for f in $(grep -o 'src="\./[a-z]*-[0-9a-f]\{12\}\.js"' _site/index.html | sed 's/src="\.\///;s/"//'); do
+          # [giro 3039 PO-3266] il gioco puo' uscire in due file (app1 prima della Home, app2 dopo: app2 lo chiede app1, non la pagina)
+          cp dist-web/lib-*.js dist-web/app*-*.js _site/
+          for f in $(grep -o 'src="\./[a-z0-9]*-[0-9a-f]\{12\}\.js"' _site/index.html | sed 's/src="\.\///;s/"//') $(cat dist-web/app1-*.js 2>/dev/null | grep -o "'\./app2-[0-9a-f]\{12\}\.js'" | head -1 | tr -d "'" | sed 's/^\.\///'); do
             [ -s "_site/$f" ] || { echo "::error::manca _site/$f (script della pagina): il gioco non partirebbe"; exit 1; }
           done
           # [giro 923 PO-636] la versione online, letta dall'avviso di aggiornamento della pagina gia' aperta (scritta da build-dist --web)
