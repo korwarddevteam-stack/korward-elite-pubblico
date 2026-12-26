@@ -24701,8 +24701,15 @@ const _TUTA2091=(typeof window!=='undefined'&&window.__CPM_NO_G2861)?`else if(pa
 /* [giro 2893 · PO-3120] LA TUTA SEMBRAVA UNA MAGLIA CON UNA RIGA IN MEZZO (mister ed eroe, in quasi tutte le scene). Ora ha il colletto alto con un filetto del colore del profilo, le due tasche oblique con la
    cerniera, l'orlo elastico a coste e un cursore che si vede. Tutto nello stesso motivo 9, sulla posizione a riposo: nessun programma in piu'. h = altezza dall'orlo. Rosso __CPM_NO_G2893 (pagina a parte). */
 const _g2893=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2893);
+const _g2928=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2928);
+/* dietro (z<0), h9 = altezza dall'orlo: sprone y(ax), filetto chiaro sopra una cucitura scura; pannelli e fianchi: ombra larga + filo */
+const _DIETRO2928=()=>_g2928()?`else{float e9=COP(-${_GIRO1843()}),y9=c.y-(1.338+0.9*ax*ax),v9=ax-(0.088+0.55*max(0.0,c.y-1.12)*max(0.0,c.y-1.12));
+   k=mix(k,A*0.80,e9*COP(0.0045-abs(y9+0.0065)));k*=1.0-0.16*e9*COP(y9)*(1.0-smoothstep(-0.075,-0.025,c.z));k=mix(k,B,e9*COP(0.0026-abs(y9)));
+   float b9=COP(min(-y9-0.004,h9-0.038));k=mix(k,A*0.84,b9*COP(0.0052-abs(v9)));k=mix(k,A*0.50,b9*COP(0.0013-abs(v9)));}
+  `:'';
 const _DETT2893=()=>_g2893()?`if(!br){float h9=c.y-g1742.w,co9=abs(fract(th*28.0)-0.5)-0.2;k=mix(k,A*0.80,COP(0.036-h9));k=mix(k,A*0.60,COP(0.036-h9)*(1.0-smoothstep(0.3,0.9,px/0.0035))*clamp(0.5-co9*6.0,0.0,1.0));k=mix(k,A*0.42,COP(0.0013-abs(h9-0.036)));
-  if(c.z>0.0){vec2 u9=vec2(-0.2747,0.9615),q9=vec2(ax-0.122,h9-0.085);float l=dot(q9,u9),d=abs(dot(q9,vec2(u9.y,-u9.x))),f9=max(-l,l-0.140);k=mix(k,A*0.42,COP(-max(d-0.0062,f9-0.003)));k=mix(k,B,COP(-max(abs(d-0.0072)-0.0014,f9-0.003)));k=mix(k,k1742[3]*0.85,COP(-max(d-0.0019,f9)));k=mix(k,k1742[3]*1.1,COP(-max(d-0.0034,abs(l-0.130)-0.007)));}}
+  if(c.z>0.0){vec2 u9=vec2(-0.2747,0.9615),q9=vec2(ax-0.122,h9-0.085);float l=dot(q9,u9),d=abs(dot(q9,vec2(u9.y,-u9.x))),f9=max(-l,l-0.140);k=mix(k,A*0.42,COP(-max(d-0.0062,f9-0.003)));k=mix(k,B,COP(-max(abs(d-0.0072)-0.0014,f9-0.003)));k=mix(k,k1742[3]*0.85,COP(-max(d-0.0019,f9)));k=mix(k,k1742[3]*1.1,COP(-max(d-0.0034,abs(l-0.130)-0.007)));}
+  ${_DIETRO2928()}}
  `:'';
 const _ZIP2091=`if(pat1742==9){${_DETT2893()}if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+${_g2893()?'0.058':'0.040'}))-vec2(${_g2893()?'0.0046,0.0130':'0.0036,0.0095'});k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
 /* [giro 2109 / PO-2336 «migliora tutti i dettagli 3D»] LE RIGHE DELLA MAGLIA SPEZZATE. Ogni riga era uno spicchio d'angolo attorno al busto: dove il petto sporge o rientra lo spicchio si sposta, e da vicino
@@ -25721,18 +25728,22 @@ const _g1902=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1902);
 const _g2890=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2890);
 const _g2891=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2891);
 const _g2892=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2892);
+/* [giro 2928 · PO-3155] TUTA E GIUBBOTTO DI SPALLE. In zona mista il giornalista da' la schiena alla camera e nello spogliatoio lo fa il mister: dietro il giubbotto aveva un rettangolo per colletto e una riga dritta,
+   la tuta niente. Giubbotto: colletto rivoltato, sprone curvo, fianchi, due cuciture lunghe. Tuta: sprone col filetto del club, cuciture dei
+   pannelli e dei fianchi, nel motivo 9 di sempre (nessun programma in piu'). Rosso __CPM_NO_G2928 (per la tuta in una pagina a parte). */
 /* [giro 2926 · PO-3153] GLI ABITI HANNO ANCHE LA SCHIENA. In infermeria e dal fisioterapista chi cura si vede sempre di lato e di spalle, e li' camice, polo e giacca erano una maglia liscia: tutto il disegno
    stava davanti. Ora: colletto rivoltato con la sua ombra, sprone, cuciture dei fianchi; il camice ha la martingala con due bottoni e la piega sotto, la giacca la cucitura di mezzo, due riprese e
    lo spacco. Stesse trame di prima. d 2 = solo dietro. Rosso __CPM_NO_G2926 */
 const _g2926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2926);
-function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x,f),c,2),dl=st==='giacca'?0.50:0.66,dm=st==='giacca'?0.74:0.84,CO=st==='polo'?P:mul(G,st==='giacca'?1.10:0.99);
+function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x,f),c,2),dl=st==='giacca'?0.50:0.66,dm=st==='giacca'?0.74:0.84,CO=st==='polo'?P:mul(G,st==='giacca'?1.10:st==='giubbotto'?1.14:0.99);
   const riga=g=>{dt((x,f)=>Math.abs(g(x,f))-0.0085,mul(G,dm+0.08));dt((x,f)=>Math.abs(g(x,f))-0.0030,mul(G,dl));};
   /* cucitura del fianco, dall'orlo all'ascella */q((f,a)=>Math.max(Math.abs(a-1.50)-0.030,f-0.74),mul(G,dm+0.06),2);q((f,a)=>Math.max(Math.abs(a-1.50)-0.012,f-0.74),mul(G,dl+0.08),2);
-  if(st!=='giacca'){const sp=(x,f)=>f-(0.775+0.55*x*x);dt((x,f)=>Math.max(Math.abs(sp(x,f)+0.004)-0.0090,x-0.33),mul(G,dm+0.06));dt((x,f)=>Math.max(Math.abs(sp(x,f))-0.0032,x-0.33),mul(G,dl+0.04));}
+  if(st!=='giacca'){const sp=(x,f)=>f-(0.775+0.55*x*x);/* sul giubbotto lo sprone si assottiglia verso la spalla: la' il disegno del busto finisce */const sm=x=>st==='giubbotto'?Math.max(0,x-0.215)*0.10:0;dt((x,f)=>Math.max(Math.abs(sp(x,f)+0.004)-0.0090+sm(x),x-0.33),mul(G,dm+0.06));dt((x,f)=>Math.max(Math.abs(sp(x,f))-0.0032+sm(x)*0.4,x-0.33),mul(G,dl+0.04));}
   if(st==='camice'){const pz=(x,f)=>Math.max(x-0.0030-0.012*Math.max(0,(0.36-f)/0.36),f-0.36);dt((x,f)=>pz(x,f)-0.012,mul(G,0.88));dt(pz,mul(G,0.62));
     const mt=(x,f)=>Math.max(Math.abs(f-0.385)-0.031,x-0.135);dt((x,f)=>mt(x,f+0.012),mul(G,0.74));dt(mt,G);dt((x,f)=>Math.abs(mt(x,f))-0.0028,mul(G,0.60));dt((x,f)=>Math.abs(mt(x,f)+0.0105)-0.0014,mul(G,0.80));
     dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0130,mul(G,0.58));dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0095,[226,230,235]);}
   if(st==='giacca'){for(const [w,k] of [[0.0095,dm+0.08],[0.0038,dl]])dt((x,f)=>Math.max(x-w,f-0.90),mul(G,k));riga((x,f)=>f>0.80?1:x-(0.098+0.055*Math.pow(Math.abs(f-0.42)/0.42,2)));dt((x,f)=>Math.max(x-0.0055,f-0.20),mul(G,0.40));}
+  if(st==='giubbotto'){riga((x,f)=>Math.max(Math.abs(x-(0.118+0.035*Math.pow(Math.abs(f-0.42)/0.42,2))),f-0.765));}
   const co=(x,f)=>Math.max(x-0.150,(0.905+0.9*x*x)-f);dt((x,f)=>co(x,f)-0.014,mul(G,dm));dt((x,f)=>co(x,f)-0.0040,mul(st==='polo'?P:G,dl-0.04));dt(co,CO);dt((x,f)=>Math.abs(co(x,f)+0.0110)-0.0015,mul(CO,st==='polo'?0.72:0.84));}
 function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(255,v*k))),L=[],q=(f,c,d)=>L.push({f,c,d}),sc=mul(G,0.62),ch=G.map(v=>Math.min(255,v*1.2+9));
   const V=(vb,am)=>f=>f>vb?am*Math.pow((f-vb)/(1-vb),0.85):-(vb-f)*2,ret=(a0,f0,la,lf)=>(f,a)=>Math.max(Math.abs(a-a0)-la,(Math.abs(f-f0)-lf)*2),solo=(s,g)=>(f,a,t)=>t*s>0?g(f,a):1;
@@ -25768,9 +25779,9 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
       const c1=hp(0.080,0.930,0.099,0.762),c2=hp(0.099,0.762,0.172,0.866),col=(x,f)=>Math.max(c1(x,f),c2(x,f),x-0.150);
       d((x,f)=>col(x,f)-0.011,mul(G,0.62));d(col,mul(G,1.14));d((x,f)=>Math.abs(col(x,f)+0.0100)-0.0016,mul(G,0.80));d((x,f)=>Math.abs(col(x,f)-0.001)-0.0024,mul(G,0.45));/* colletto a due punte */
       const ts=hp(0.130,0.345,0.172,0.185),fin=(x,f)=>Math.abs(f-0.265)-0.082;d((x,f)=>Math.max(Math.abs(ts(x,f))-0.011,fin(x,f)),mul(G,0.80));d((x,f)=>Math.max(Math.abs(ts(x,f))-0.0036,Math.abs(f-0.265)-0.076),mul(G,0.36));/* tasche oblique */
-      q((f,a,t,x)=>Math.max(x-0.150,0.915-f),mul(G,1.10),2);q((f,a,t,x)=>Math.max(x-0.150,Math.abs(f-0.915)-0.0035),mul(G,0.55),2);
+      const g28=_g2928();if(g28)_schiena2926(C,{G,P},q,mul);else{q((f,a,t,x)=>Math.max(x-0.150,0.915-f),mul(G,1.10),2);q((f,a,t,x)=>Math.max(x-0.150,Math.abs(f-0.915)-0.0035),mul(G,0.55),2);}
       q((f,a,t,x)=>Math.max(f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.70));q((f,a,t,x)=>Math.max(onda(a,0.085)-0.014,f-0.062,Math.abs(t)<Math.PI/2?ap(f)-x:-1),mul(G,0.54));
-      q((f,a,t,x)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?0.13-x:-1),mul(G,0.78));return L;}
+      q((f,a,t,x)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?0.13-x:g28?1:-1),mul(G,0.78));return L;}
     if(C.stile==='felpa'){coste(0.052,0.80);if(C.banda)q(f=>Math.abs(f-0.57)-0.055,P);
       const tas=(x,f)=>Math.max(x-0.135,(x-0.135+(f-0.215)*0.62)*0.85,0.085-f,f-0.325);d((x,f)=>tas(x,f)-0.006,mul(G,0.84));d(tas,mul(G,0.96));d((x,f)=>Math.abs(tas(x,f))-0.0026,mul(G,0.58));d((x,f)=>Math.max(Math.abs(tas(x,f)+0.011)-0.0014,f-0.30),mul(G,0.76));/* tasca a marsupio con l'impuntura */
       const h1=hp(0.002,0.758,0.150,0.880),cap=(x,f)=>Math.max(h1(x,f),x-0.150);
