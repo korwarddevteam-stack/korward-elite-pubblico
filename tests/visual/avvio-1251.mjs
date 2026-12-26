@@ -34,7 +34,13 @@ let C = { sulPre: false, fase: null };
 if (!ROSSO) { const { ctx, page, sulPre } = await prepara(['__CPM_PUL1020_ON', '__CPM_PUL1020_FORZA']); await sleep(6000); C = { sulPre, fase: await page.evaluate(() => window.__F1251) }; await ctx.close(); }
 /* A: percorso vero */
 const { ctx, page, sulPre } = await prepara([]);
-await sleep(6000);
+/* [giro 3089 · PO-3316] si aspetta l'EVENTO «compilazione finita», non 6 s fissi: sul runner di GitHub la preparazione dura piu' di quei
+   secondi e il controllo giudicava la velocita' della macchina. Il giudizio e' lo stesso: sul pre-partita corpi, panchina e compilazione
+   finiscono, e dopo il tocco non ne resta. Il tempo si stampa. Col rosso sul pre-partita non parte niente: restano i 6 s di sempre. */
+let tPrep = null;
+if (ROSSO) await sleep(6000);
+else { const t0 = Date.now(); const q = () => page.evaluate(() => { const s = new Set(window.__CPM_W720.log.map(x => x[0])); return { ok: ['formazione', 'panchina', 'compila'].every(k => s.has(k)), n: window.__CPM_W720.log.length }; });
+  let fermo = 0, n = -1; while (Date.now() - t0 < 90000) { const v = await q(); if (v.ok && v.n === n) fermo++; else fermo = 0; n = v.n; if (fermo >= 4) { tPrep = (Date.now() - t0) / 1000; break; } await sleep(500); } }
 for (let k = 0; k < 40; k++) { const f = await page.evaluate(() => window.__CPM_PHASE()).catch(() => null); if (f === 'formations') break; await clic(page, /Gioca la partita|Vedi le formazioni/); await sleep(500); }
 await sleep(3000);
 const TC = await page.evaluate(() => performance.now()); await clic(page, /Ingresso in campo/);
@@ -43,7 +49,7 @@ const r = await page.evaluate((TC) => { const pr = {}, dp = {}; for (const [k, m
 await ctx.close(); await b.close(); srv.close();
 const dopo = ['formazione', 'panchina', 'compila'].filter(k => (r.dp[k] || 0) > 0);
 const prima = ['formazione', 'panchina', 'compila'].filter(k => (r.pr[k] || 0) > 0);
-console.log(`A pre-partita ${sulPre} · scena nascosta partita in «${r.fase}» · prima del tocco ${JSON.stringify(r.pr)} · dopo ${JSON.stringify(r.dp)} · attesa ${r.att} s`);
+console.log(`A pre-partita ${sulPre} · scena nascosta partita in «${r.fase}» · prima del tocco ${JSON.stringify(r.pr)} · dopo ${JSON.stringify(r.dp)} · attesa ${r.att} s${ROSSO ? '' : ` · preparazione finita sul pre-partita in ${tPrep == null ? 'PIU\' DI 90' : tPrep.toFixed(1)} s`}`);
 if (!ROSSO) console.log(`C pullman in arrivo: pre-partita ${C.sulPre} · scena nascosta sul pre-partita ${C.fase === 'matchday'}`);
 if (errs.length) console.log('ERR', errs.slice(0, 3).join(' | '));
 const okA = sulPre && r.fase === 'matchday' && prima.length === 3 && !dopo.length && r.att != null;

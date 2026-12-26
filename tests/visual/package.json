@@ -892,7 +892,7 @@
     "tabellino-lati": "node tabellino-lati-test.mjs",
     "gol-interazione": "node gol-interazione-test.mjs",
     "dist-web-partita": "node dist-web-partita-test.mjs",
-    "sfondo-ritorno": "node sfondo-ritorno-test.mjs && CPM_ROSSO=1 node sfondo-ritorno-test.mjs",
+    "sfondo-ritorno": "node sfondo-ritorno-test.mjs && CPM_ROSSO=1 node sfondo-ritorno-test.mjs && CPM_ROSSO=3090 node sfondo-ritorno-test.mjs",
     "pannello-fermo": "node pannello-fermo-test.mjs",
     "taccuino-rete": "node taccuino-rete-test.mjs",
     "primo-highlight": "node primo-highlight-test.mjs",
