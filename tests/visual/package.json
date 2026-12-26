@@ -266,6 +266,7 @@
     "barriera-respinge-2955": "node barriera-respinge-2955.mjs",
     "deviato-dritto-2956": "node deviato-dritto-2956.mjs",
     "gol-compagno-veloce-2957": "node gol-compagno-veloce-2957.mjs",
+    "passo-continuo-2958": "node passo-continuo-2958.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
     "testa-libera-2866": "node testa-libera-2866.mjs",
     "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
