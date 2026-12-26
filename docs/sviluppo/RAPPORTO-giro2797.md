@@ -53,5 +53,7 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Testata della partita: col testo grande il risultato era tagliato (difetto anche dell'interfaccia di oggi); la barra ora cresce di 9 o 18 px.
 - Sei salvataggi vecchi aperti col filo: nessun errore di pagina, nessun testo rotto. In parecchi le schede erano coperte da finestre in attesa: si sono viste per intero solo in due.
 - L'avviso dell'impulso della settimana copriva la testata: la risposta ora sta sotto la testata per sei secondi, poi resta la riga «Hai scelto».
-- Verdi qui: filo-2794, profilo-2810, affari-2796, squadra-2795 (coi rossi), design-system. guida-2655 caduta una volta su GitHub («Rivedi la guida» dalla pausa), verde qui sullo stesso codice: causa non accertata, in corsa di nuovo su GitHub.
+- Verdi qui: filo-2794, profilo-2810, affari-2796, squadra-2795 (coi rossi), design-system. guida-2655 caduta una volta su GitHub («Rivedi la guida» dalla pausa), verde qui sullo stesso codice: causa non accertata.
 - Non girati: gate completo, treno grande.
+- Il trainer aperto dagli Attributi tiene accesa la scheda «Tu» (prima passava ad «Affari»). profilo-2810 e affari-2796 verdi dopo la modifica.
+- Su GitHub, commit 80402cd1: career-critical verde; guida-2655 verde alla seconda corsa.
