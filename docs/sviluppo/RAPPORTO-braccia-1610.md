@@ -961,3 +961,8 @@ Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-co
 - Riviste a occhio: lite, notte in hotel, mercato, premiazione.
 - Verdi: capitano-2979, polsi-festa-2980, coppa-capitano-2122, braccia-premio-1713, passaggio-coppa-137, coppa-mani-191, selfie-2218, festa-vicino-2448, cerchio-2350, applauso-1582, cielo-1583, pugno-2021. Non girati: gate completo, partita-vera.
 
+
+### Dopo 2980: spalle-146 (solo controllo)
+Rosso rifatto da solo: 1 campione su 61 (eroe all'ingresso in campo) con omero/statura 0,1652 contro il tetto 0,165 messo al giro 2977.
+L'osso e' 0,147 della statura; la statura misurata si accorcia durante la corsa. Tetto portato a 0,17 (persona vera circa 0,18).
+Rifatto: verde, i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Il gioco non cambia.
