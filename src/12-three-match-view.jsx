@@ -4013,7 +4013,7 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
       for(const fb of [0.735,0.785])ds((x,f)=>Math.hypot(x,f-fb)-0.0085,mul(P,0.80));
       d((x,f)=>foglia(x,f)-0.010,mul(G,0.80));d(foglia,P);d(max(filo(foglia,0.0022),(x,f)=>foglia(x,f)),ch2);d((x,f)=>Math.abs(foglia(x,f)+0.010)-0.0018,mul(P,1.35));/* colletto con l'impuntura */
       if(_g2926())_schiena2926(C,{G,P},q,mul);else{q((f,a,t,x)=>Math.max(x-0.128,0.93-f),P,2);q((f,a,t,x)=>Math.max(x-0.128,Math.abs(f-0.93)-0.003),ch2,2);}
-      q((f,a)=>Math.max(Math.abs(a-Math.PI/2)-0.075,f-0.80),P);/* riga sul fianco */q(f=>Math.abs(f-0.030)-0.0025,mul(G,0.74));ds(cr(0.155,0.705),[205,32,44]);return L;}
+      q((f,a)=>Math.max(Math.abs(a-Math.PI/2)-0.075,f-0.80),P);/* riga sul fianco */q(f=>Math.abs(f-0.030)-0.0025,mul(G,0.74));/* [giro 2909 · PO-3136] la croce rossa solo sulla polo bianca di chi cura (giro 2872): il disegno nuovo del 2891 l'aveva rimessa anche a tattico e allenatori. Rosso __CPM_NO_G2872 */if((typeof window!=='undefined'&&window.__CPM_NO_G2872)||G[0]*0.2126+G[1]*0.7152+G[2]*0.0722>200)ds(cr(0.155,0.705),[205,32,44]);return L;}
     const vb=0.55,w=f=>f>vb?0.082*Math.pow((f-vb)/0.37,0.80):-(vb-f),scollo=(x,f)=>(x-w(f))*0.97,gola=x=>0.858-(x-0.06)*0.55,punta=(x,f)=>(f-gola(x))*0.88,risv=max(hp(0.020,vb-0.02,0.150,0.780),punta,(x,f)=>vb-0.02-f),
       colG=max((x,f)=>x-0.122-(f-0.82)*0.12,(x,f)=>gola(x)+Math.max(0,x-0.086)*0.95-f),l1=mul(G,0.86),l2=mul(G,0.62);
     d((x,f)=>Math.min(risv(x,f),colG(x,f))-0.012,l1);d((x,f)=>Math.min(risv(x,f),colG(x,f))-0.004,l2);d(colG,mul(G,0.98));d(risv,G);d(max(filo(punta,0.0026),(x,f)=>x-0.122),l2);
