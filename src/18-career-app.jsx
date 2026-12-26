@@ -9893,7 +9893,7 @@ const getThisWeekMatchday=()=>{
      nascondono (restano nello stato e tornano a scena chiusa), le altre del fila (mercato, intervista, momento...) restano davanti come
      prima. Rosso __CPM_NO_G984 = come prima (la scena aspetta tutta la fila). */
   const _g984=!(typeof window!=='undefined'&&window.__CPM_NO_G984);
-  const _proc984=_g984&&!!(agentIntro||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent));
+  const _proc984=_g984&&!!(agentIntro||((!_fil||tab==="dashboard")&&player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent));
   /* [giro 1130 PO-1361, agent-lifecycle rosso sul treno 1133] LE FINESTRE NON SI ASPETTANO IN CERCHIO. Misurato (agent-lifecycle sotto carico,
      S2W22, testimone __CPM_FILA1130): confronto del procuratore dovuto, intervista settimanale, offerta di mercato e verifica del mister
      tutti aperti, NESSUNO a schermo, la Home ferma su «chiudi prima la finestra aperta». Il confronto aspetta la fila (intervista, offerta);
@@ -11723,7 +11723,7 @@ const getThisWeekMatchday=()=>{
                  «ANATOLICA» le finiva sotto; la card cresceva di 200 px e «Gioca» scivolava sotto la piega. Ora, quando non ci stanno
                  insieme, la pillola va a capo sotto l'etichetta. Col testo normale restano affiancate. Rosso __CPM_NO_G1540. */}
               <div data-cpm="prossima-testa1540" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,...((typeof window!=="undefined"&&window.__CPM_NO_G1540)?{}:{flexWrap:"wrap",rowGap:6})}}>
-                <span data-cpm="prossima-etichetta1540" style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.12em",textTransform:"uppercase",color:_v(0.85),minWidth:0,...((typeof window!=="undefined"&&window.__CPM_NO_G1540)?{}:{flex:"1 1 150px"})}}>{_ch2753?"Prossima · Prima squadra":<>{_sv200?"Il club gioca senza di te":"Prossima"} · {comp}{_nz131?(" · "+_nz131.turno):_etichettaTurno957(md)}</>}</span>
+                <span data-cpm="prossima-etichetta1540" style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.12em",textTransform:"uppercase",color:_v(0.85),minWidth:0,...((typeof window!=="undefined"&&window.__CPM_NO_G1540)?{}:{flex:"1 1 150px"})}}>{_ch2753?"Prossima · Prima squadra":<>{_sv200?"Il club gioca senza di te · ":_fil?"":"Prossima · "}{comp}{_nz131?(" · "+_nz131.turno):_etichettaTurno957(md)}</>}</span>
                 <span className="cpm-num" style={{...fsTV(FS.body,FW.bold),letterSpacing:"0.06em",background:"rgba(0,0,0,0.28)",color:"#ffffff",borderRadius:999,padding:"5px 10px",whiteSpace:"nowrap",flexShrink:0}}>{((_g2544(2548)&&md.week===(player.week||1))?"":"SETT. "+md.week+" · ")/* [giro 2548] la settimana di oggi e' gia' in testata: qui solo se e' un'altra */+((_ch2753?_ch2753.isHome:home)?"CASA":"TRASFERTA")}</span>
               </div>
               {_sv200&&<div data-cpm="svincolato200-prossima" style={{fontSize:FS.small,fontWeight:FW.semibold,color:_ink,lineHeight:1.4}}>{"Sei svincolato: "+(me.n||"il club")+" gioca questa partita senza di te."}</div>}
@@ -11749,7 +11749,7 @@ const getThisWeekMatchday=()=>{
                 if(!_mot)simulaPronto929Ref.current=true;/* [giro 929] Simula acceso: il primo avanzamento veloce e' possibile */
                 return(
               <div style={{display:"flex",flexDirection:"column",gap:8}}>
-              <Passi2545 passi={_passi2545(cs)} ink={_ink} style={{marginBottom:2}}/>
+              {!_fil/* nel filo la settimana e il passo stanno gia' in testa e nel tasto */&&<Passi2545 passi={_passi2545(cs)} ink={_ink} style={{marginBottom:2}}/>}
               <div style={{display:"flex",gap:8}}>
                 <button data-cpm="avanza23" onClick={cs.disabled?undefined:()=>handleContinua()} disabled={cs.disabled} className={cs.disabled?"":"cpm-press"}
                   style={{flex:"1 1 0",minWidth:0,minHeight:52,borderRadius:RAD.md,border:"none",background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"6px 10px",fontFamily:"inherit"}}>
@@ -12208,7 +12208,7 @@ const getThisWeekMatchday=()=>{
           quattro risposte hanno conseguenze vere e non nuove: accendono l'incarico `cerca_offerte`
           e il flag `transferListed` che il mercato legge gia'. Stessa impaginazione della scena
           d'ingaggio: colonna singola, a tutta pagina, leggibile sul telefono. */}
-      {player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent&&!_filaProc984&&(()=>{
+      {player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent&&!_filaProc984&&(!_fil||tab==="dashboard")/* [giro 2797] nel filo il procuratore ti cerca in Adesso, non sopra la pagina che stai leggendo */&&(()=>{
         const _nm377=(player.agent&&player.agent.name)||agentNameFor(player);
         /* [giro 2278 · PO-2505] il confronto sulla squadra del cuore: domanda dell'agente → (scelta) → valutazione di sempre → contatto o pista */
         const _q2278=player.agentCheckin.tema==="cuore"?cuoreAgente2278(player):null;

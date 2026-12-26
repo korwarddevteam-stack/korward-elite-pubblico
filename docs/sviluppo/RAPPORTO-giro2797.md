@@ -16,3 +16,11 @@ Voce nuova: PO-3026. Solo con l'interruttore del filo acceso (`?filo=1`), salvo 
 ## Prove
 - Guardiani `filo-2794`, `squadra-2795`, `affari-2796` braccio verde; foto a 384x758 con testo normale e grande.
 - Prove al buio di chi non conosce il gioco (intuitivita' / bellezza): interfaccia di oggi 6 / 7; filo 7, 7 / 7,5, 7,5 / 7, 7,5 / 7, 7 / 6 (la quinta, piu' severa, ha dato le correzioni di questo giro).
+
+## Dopo la quinta prova al buio (26/12 notte)
+- Avvisi nel filo: striscia bassa chiara sopra la barra, senza emoji (prima due righe coperte, ora una).
+- Emoji del sistema tolte dai testi di ogni pagina e finestra del filo (`segniSoli2797`, `spoglia2797` su `.cpm-root`); bandiere e stelle restano.
+- «Il confronto» col procuratore si apre solo in Adesso; da un'altra scheda non copre la pagina.
+- Carta della partita: via i passi e «Prossima», entra intera a 384x758.
+- Tasto unico di una tappa della storia: oro come le altre scelte.
+- profilo-2810: soglia del testo di una pagina da 25 a 20 caratteri (Tifosi ne ha 23 senza l'emoji).

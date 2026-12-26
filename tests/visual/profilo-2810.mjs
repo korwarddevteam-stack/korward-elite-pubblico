@@ -41,7 +41,7 @@ const op = async () => { while (i < lavori.length) { const [[W, H, T], [nome, sa
   await tocca(page, '[data-cpm="dietro2794"]'); await tocca(page, '[data-porta="profilo"]'); m = await giudica('storia', 1); const sS = m.sotto, nT = (p.trophies || []).length;
   if (!(m.bacheca < m.griglia) || (nT && +m.trofei !== nT)) cade('C', `${id}: bacheca ${m.bacheca} porte ${m.griglia} trofei ${m.trofei}/${nT}`);
   if (nT && !m.porte.includes('trofei')) cade('C', id + ': la bacheca non si apre'); if ((p.proStatus === 'pro' && p.age >= 32) !== m.porte.includes('ritiro')) cade('E', id + ': fine carriera'); const P = m.porte;
-  for (const k of P) { await tocca(page, `[data-porta="${k}"]`); const d = await giudica('storia ' + k); porte++; if (d.vista !== k || d.testo < 25 || !d.titolo || !/Storia/.test(d.dietro)) cade('D', `${id}: ${k} → ${d.vista}, ${d.testo} caratteri, «${d.titolo}», «${d.dietro}»`); await tocca(page, '[data-cpm="dietro2794"]'); }
+  for (const k of P) { await tocca(page, `[data-porta="${k}"]`); const d = await giudica('storia ' + k); porte++; if (d.vista !== k || d.testo < 20 /* senza emoji (giro 2797) la pagina Tifosi ne ha 23 */ || !d.titolo || !/Storia/.test(d.dietro)) cade('D', `${id}: ${k} → ${d.vista}, ${d.testo} caratteri, «${d.titolo}», «${d.dietro}»`); await tocca(page, '[data-cpm="dietro2794"]'); }
   righe.push(`  ${id}: attributi ${sA}, storia ${sS} px rispetto alla prossima mossa · porte ${P.join(' ')}`); await page.close(); } };
 await op1(); async function op1() { if (process.env.CPM_SOLO) return op(); await Promise.all([op(), sleep(20000).then(op)]); }
 await b.close(); srv.close(); righe.sort().forEach(x => console.log(x)); for (const k in cad) [...new Set(cad[k])].slice(0, 14).forEach(t => console.log(`  ✗ ${k} ${t}`));

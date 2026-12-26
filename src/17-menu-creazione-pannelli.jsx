@@ -4857,7 +4857,7 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
   if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
-const _CSS2794=`.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
+const _CSS2794=`[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
 @media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
 .f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
@@ -4914,8 +4914,12 @@ const _ICO_MOM2797=[[/^patto/,"curva"],[/^sponsor/,"contratto"],[/^(fase|serie|s
 const icoMom2797=(k)=>(_ICO_MOM2797.find(x=>x[0].test(String(k||"")))||[0,"fulmine"])[1];
 /* via l'emoji in testa alle scritte di un pezzo di schermo: si tocca il solo testo, dopo il disegno */
 const _EMO2797=/^[\s]*(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\p{Extended_Pictographic}]*\s*)+/u;
-function spoglia2797(el,sel){try{if(!el)return;const L=sel?el.querySelectorAll(sel):[el];for(const r of L){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue||"";if(v.trim().length>2&&_EMO2797.test(v)&&!/^[\s©®™\d]/.test(v)){const q=v.replace(_EMO2797,"");if(q.trim())n.nodeValue=q;}}}}catch(_e){}}
-function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-velo150 button");spoglia2797(document,'[data-cpm="conferma2794"]');});return null;}
+const _EMOF2797=/^[\s]*(?:(?![\u2605\u2606\u00a9\u00ae\u2122])\p{Extended_Pictographic}[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\p{Extended_Pictographic}]*\s*)+/u;/* come sopra, ma le bandiere restano */
+function spoglia2797(el,sel,_E=_EMO2797){try{if(!el)return;const L=sel?el.querySelectorAll(sel):[el];for(const r of L){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue||"";if(v.trim().length>2&&_E.test(v)&&!/^[\s©®™\d]/.test(v)){const q=v.replace(_E,"");if(q.trim())n.nodeValue=q;}}}}catch(_e){}}
+/* un'emoji da sola accanto a un testo e' un ornamento: nel filo il testo basta. Bandiere, stelle e le figure grandi restano */
+function segniSoli2797(){try{for(const x of document.querySelectorAll('.cpm-velo150 span,.cpm-root:has([data-cpm="barra2794"]) span')){if(x.childElementCount||x.style.display==="none")continue;const q=(x.textContent||"").trim();if(!q||q.length>8)continue;EMO2798.lastIndex=0;
+  if(q.replace(EMO2798,"").trim()===""&&parseFloat(getComputedStyle(x).fontSize)<=26&&x.parentElement&&(x.parentElement.textContent||"").trim().length>q.length+2)x.style.display="none";}}catch(_e){}}
+function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-velo150");spoglia2797(document,'[data-cpm="conferma2794"]');if(document.querySelector('[data-cpm="barra2794"]'))spoglia2797(document,".cpm-root",_EMOF2797);segniSoli2797();});return null;}
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario,destra}){
   const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
@@ -4955,7 +4959,7 @@ function Momento2794({v,n,tot,corpo,onDopo}){const rif=useRef(null),[solo,setSol
     if(/^la tua storia$/i.test(String(v.t||"").trim()))for(const x of rif.current.querySelectorAll(".f2794-corpo div,.f2794-corpo span,.f2794-corpo b")){if(x.childElementCount||x.closest("button")||x.style.display==="none")continue;const q=(x.textContent||"").trim();if(+getComputedStyle(x).fontWeight>=700&&q.length>3&&q.length<48&&!/^la tua storia$/i.test(q)){x.style.display="none";setTit(q);break;}}});
   useEffect(()=>{/* la testa del momento dice gia' icona e titolo: nel corpo non si ripetono */if(rif.current)for(const x of rif.current.querySelectorAll(".f2794-corpo span,.f2794-corpo div")){if(x.childElementCount||x.closest("button"))continue;const q=(x.textContent||"").trim();if(q&&(q===String(v.e).trim()||q===String(v.t).trim()))x.style.display="none";}
     const L=rif.current?[...rif.current.querySelectorAll(".f2794-corpo button")]:[];setSolo(L.length===1&&!/negozia|firma|rispondi|scegli|apri|vai|parla|chiama/i.test(L[0].textContent||""));},[v.k,v.t]);
-  return(<section ref={rif} data-cpm="momento2794" data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
+  return(<section ref={rif} data-cpm="momento2794" data-solo={solo?1:0} data-k={v.k} aria-label={che+": "+v.t} style={{marginBottom:_sb(SP.md),borderRadius:RAD.xl,background:TH.card,border:"1px solid "+TINTE.oro,overflow:"hidden"}}>
     <div style={{padding:"14px 16px 4px",display:"flex",gap:SP.md,alignItems:"flex-start"}}>
       <span aria-hidden="true" style={{width:48,height:48,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.lg,background:"var(--t2797,"+TINTE.tasto+")",color:TINTE.testo}}><Ico2797 k={icoMom2797(v.k)} d={26}/></span>
       <span style={{flex:"1 1 0",minWidth:0}}>
