@@ -243,6 +243,8 @@
     "spazio-tiro-2845": "node spazio-tiro-2845.mjs",
     "giro-vicino-2846": "node giro-vicino-2846.mjs",
     "tiro-parte-forte-2847": "node tiro-parte-forte-2847.mjs",
+    "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
+    "corsia-volo-2864": "node corsia-volo-2864.mjs",
     "rincorsa-testa-2863": "node rincorsa-testa-2863.mjs",
     "corsia-tiro-2849": "node corsia-tiro-2849.mjs",
     "calcio-scoperto-2848": "node calcio-scoperto-2848.mjs",
