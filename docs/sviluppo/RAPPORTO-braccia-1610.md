@@ -952,3 +952,12 @@ Dopo l'unione con main: omero-2977, abiti-2975, firma-1617, volti-parata-2716 (d
 
 La foto di Antonio e' il selfie della festa nello spogliatoio («Foto nel diario»). Con l'omero giusto (2977) il braccio col telefono e' naturale; restava la manica, un tubo vuoto: sopra il braccio la stoffa stava 2,2 cm alta, sotto e davanti circa 1. In `_omero2977` (src/11) la parte di sopra dell'orlo scende fino a 0,6-1,0 cm. Rosso `__CPM_NO_G2978`, guardiano `manica-2978`.
 Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-corpo, mappa-unica. Non girati: gate completo, partita-vera.
+
+## Giri 2979-2980 · PO-3206/3207 (26/12) — il capitano dopo la coppa, i polsi di chi esulta
+
+- **2979** (src/12): nella premiazione il capitano, data la coppa, restava per circa mezzo secondo a braccia alzate nel vuoto (l'applauso partiva subito): mani a 1,46. Ora scendono lungo i fianchi (1,04) e applaude quando l'eroe alza la coppa. Rosso `__CPM_NO_G2979`, guardiano `capitano-2979`.
+- **2980** (src/11 e src/16): nelle clip di festa la mano alzata era piegata sul polso di 33-67 gradi per tutta la durata; ora 15-28. Una correzione al caricamento, vale per spogliatoio, curva, parata e tifosi. Nel selfie chi sta davanti applaude a mani basse: nessuna mano copre un viso. Rosso `__CPM_NO_G2980`, guardiano `polsi-festa-2980`.
+- `coppa-mani-191`: il suo braccio rosso (443) non cadeva piu' per le proporzioni nuove del 2977 (0,19 contro 0,20): aggiunta la bandiera 2977 a quel rosso, il verde non cambia.
+- Riviste a occhio: lite, notte in hotel, mercato, premiazione.
+- Verdi: capitano-2979, polsi-festa-2980, coppa-capitano-2122, braccia-premio-1713, passaggio-coppa-137, coppa-mani-191, selfie-2218, festa-vicino-2448, cerchio-2350, applauso-1582, cielo-1583, pugno-2021. Non girati: gate completo, partita-vera.
+
