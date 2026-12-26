@@ -438,6 +438,7 @@
     "musica-2974": "node musica-2974.mjs",
     "candidate-3054": "node candidate-3054.mjs",
     "sfasati-3055": "node sfasati-3055.mjs",
+    "gesti-pronti-3056": "node gesti-pronti-3056.mjs",
     "visita-2973": "node visita-2973.mjs",
     "finale-gira-2972": "node finale-gira-2972.mjs",
     "pixel-3045": "node pixel-3045.mjs && CPM_ROSSO3045=1 node pixel-3045.mjs",
