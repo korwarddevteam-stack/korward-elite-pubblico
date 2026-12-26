@@ -6113,17 +6113,56 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
     const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
     if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
+/* [giro 2821 PO-3048, richiesta coordinatore 26/12 «cerca le ripetizioni negli highlights»] IL TITOLO DELLA SCENA NON TORNA. Misurato su 18 partite vere di fila (117
+   highlights): un titolo su tre si era gia' visto nella stessa partita (16) o in quella prima (23), perche' ogni tipo ne aveva due («Fra le linee, X esce in ritardo!»
+   20 volte). Ora ogni tipo ha una lista propria per la situazione vera (avversario vicino o no, limite, uno contro uno, pressing alto o basso) e la scena prende il
+   titolo in fila: dentro la partita si va avanti di uno, fra una partita e la dopo di mezza lista. E' SOLO il testo mostrato (sit.mostra2821): sit.text resta quello di prima,
+   perche' alimenta i semi degli esiti e le derivazioni. Nessun sorteggio, niente memoria sul telefono. Rosso __CPM_NO_G2821. */
+function lista2821(sit,occ){
+  const t=sit&&sit._p6,cs=(occ&&occ.cast)||{};const nm=(p)=>(p&&p.nome)?String(p.nome).split(' ').slice(-1)[0]:null;
+  const D=nm(cs.difensore),K=nm(cs.portiere),Q=nm(cs.crossatore)||nm(occ&&occ.origine&&occ.origine.chi),V=nm(cs.portatore)||D;
+  const pr=(sit.tactic&&sit.tactic.pressure)||'medium',alta=pr==='high',d=D||'il marcatore',dM=D||'Il marcatore',k=K||'il portiere',v=V||'il portatore',vM=V||'Il portatore';
+  if(t==='fra-le-linee')return alta?['linee+',['🧠 '+dM+' esce su di te fra le linee!','🧠 Poco spazio sulla trequarti, '+d+' è vicino!','🧠 '+dM+' ti stringe: decidi in fretta!','🧠 Fra le linee con '+d+' alle calcagna!','🧠 Trequarti affollata: serve un\'idea!','🧠 '+dM+' accorcia: gioca subito!','🧠 '+dM+' non ti molla sulla trequarti!','🧠 Fra le linee, ma '+d+' ti ha visto!','🧠 Spazi stretti davanti all\'area: inventa!','🧠 '+dM+' ti arriva di corsa: giocala!']]
+    :['linee',['🧠 Ricevi fra le linee: hai spazio!','🧠 Ti giri fra le linee: alza la testa!','🧠 Trequarti libera davanti a te!','🧠 Fra centrocampo e difesa, palla tua!','🧠 '+dM+' esce in ritardo su di te!','🧠 La difesa scappa indietro: che fai?','🧠 Palla al piede sulla trequarti!','🧠 Nessuno ti esce incontro: avanza!','🧠 Hai un attimo per pensare fra le linee!','🧠 Trequarti tua: detta il passaggio!']];
+  if(t==='fascia')return ['fascia',['↗️ Palla sulla fascia: metti in mezzo?',alta?'↗️ '+(D||'Il terzino')+' ti chiude sulla fascia!':'↗️ '+(D||'Il terzino')+' ti aspetta sulla fascia!','↗️ Largo sulla fascia: guarda l\'area!','↗️ Duello sulla fascia con '+(D||'il terzino')+'!','↗️ Sei largo, palla al piede: come la giochi?','↗️ La fascia è tua: chi c\'è in area?']];
+  if(t==='cross')return ['cross',['✈️ Cross'+(Q?' di '+Q:'')+': attacca il pallone!','✈️ Pallone alto'+(Q?' di '+Q:'')+' in area!','✈️ Arriva il cross'+(Q?' di '+Q:'')+': trova il tempo!','✈️ '+(Q?Q+' la mette in mezzo':'Palla messa in mezzo')+': è per te!','✈️ Traversone'+(Q?' di '+Q:'')+': fatti trovare!','✈️ Il pallone scende in area: vai!']];
+  if(t==='angolo')return ['angolo',['🚩 Calcio d\'angolo'+(Q?' di '+Q:'')+': attacca il pallone!','🚩 Calcio d\'angolo: il pallone spiove in area!','🚩 '+(Q?Q+' batte l\'angolo':'Angolo battuto')+': smarcati!','🚩 Dalla bandierina'+(Q?' '+Q:'')+': trova il tempo!','🚩 Angolo per noi: la palla arriva da te!','🚩 Angolo'+(Q?' di '+Q:'')+': tutti in area, tocca a te!']];
+  if(t==='spalle')return ['spalle',['🧱 '+dM+' ti è addosso: spalle alla porta!','🧱 Spalle alla porta, marcatura stretta!','🧱 '+dM+' non ti lascia girare!','🧱 Ricevi spalle alla porta, '+d+' spinge!','🧱 Senti '+d+' alle spalle: difendi palla!','🧱 Corpo a corpo con '+d+'!']];
+  if(t==='difesa')return (+occ.x>=60)?['difesa+',['🔥 Pressing alto su '+v+': riconquista palla!','🔥 '+vM+' esce palla al piede: aggredisci!','🔥 '+vM+' cerca un compagno: chiudi la strada!','🔥 Costruiscono da dietro: vai su '+v+'!','🔥 '+vM+' è a un passo: rubagli palla!','🔥 '+vM+' alza la testa: non dargli tempo!']]
+    :['difesa',['🛡️ '+vM+' porta palla verso di te: fermalo!','🛡️ Ripartono con '+v+': sei il primo a chiudere!','🛡️ '+vM+' prova a passare: sbarragli la strada!','🛡️ '+vM+' ti viene incontro: tieni la posizione!','🛡️ Ripiegamento: '+v+' prova a ripartire!','🛡️ Tocca a te fermare '+v+'!']];
+  if(t==='conclusione'){const cn=sit.tactic&&sit.tactic.cn;
+    if(cn&&cn.oneOnOne)return ['uno',['⚡ Solo davanti a '+k+'!','⚡ Hai solo il portiere davanti!','⚡ Nessuno fra te e '+k+'!','⚡ A tu per tu con '+k+'!','⚡ Davanti hai solo '+k+'!','⚡ Sei solo in area: '+k+' ti aspetta!']];
+    if(occ&&occ.zona==='limite')return alta?['limite+',['💥 Al limite con '+d+' vicino: fai in fretta!','💥 Limite dell\'area, '+d+' ti stringe!','💥 '+dM+' ti è addosso al limite!','💥 Palla al limite: un attimo e chiudono!','💥 Al limite, '+d+' esce a coprirti!','💥 Poco tempo al limite dell\'area!']]
+      :['limite',['💥 Spazio per il tiro dal limite!','💥 Palla buona al limite dell\'area!','💥 Sei al limite, la porta è lì!','💥 Limite dell\'area: prendi la mira!','💥 Dal limite si vede tutta la porta!','💥 Al limite con la palla sul piede!']];
+    return alta?['area+',['🎯 Palla in area, '+d+' addosso!','🎯 In area con il marcatore alle costole!','🎯 Area piena, '+d+' ti stringe!','🎯 In area non c\'è tempo: '+d+' è lì!','🎯 '+dM+' ti respira addosso in area!','🎯 Palla in area: anticipa '+d+'!']]
+      :['area',['🎯 Palla buona in area!','🎯 Pallone giusto in area: è il momento!','🎯 Sei in area, '+k+' è pronto!','🎯 Palla sul piede, sei in area!','🎯 In area con un attimo di tempo!','🎯 La porta è vicina: scegli bene!']];}
+  if(t==='seguito'&&sit._p6k==='dopo_dribbling')return ['dribbling',['⚡ '+(D?D+' è saltato':'L\'uomo è saltato')+': campo aperto davanti a te!','⚡ Dribbling riuscito, '+(D||'il difensore')+' resta indietro!','⚡ Via '+(D||'il difensore')+', la strada è libera!','⚡ Saltato '+(D||'l\'uomo')+': adesso vai!']];
+  return null;
+}
+const t2821=(p,n)=>n>=10?3*p:(n>>1)*p+(p>>1);/* di tre in tre con le liste lunghe (fra le linee, due o tre scene a partita), di mezza lista e un posto in piu' ogni due con le corte */
+function titolo2821(sit,occ,prima,partite){
+  if(!sit||(typeof window!=='undefined'&&window.__CPM_NO_G2821))return sit;
+  try{const L=lista2821(sit,occ);if(!L)return sit;const n=(prima||[]).filter(s=>s&&s._t2821===L[0]).length;
+    sit._t2821=L[0];sit.mostra2821=L[1][(t2821(Math.max(0,partite|0),L[1].length)+n+(hashStr(L[0])%L[1].length))%L[1].length];}catch(_e){}
+  return sit;
+}
+/* [giro 2822 PO-3049] LE SCELTE CAMBIANO DA UNA SCENA ALL'ALTRA. Misurato: 62 opzioni su 351 gia' offerte nella stessa partita. Un'opzione gia' vista oggi in una scena
+   dello stesso tipo pesa un quarto nel sorteggio (stesso numero di sorteggi; il compagno libero, l'assist garantito e lo stile restano). La probabilita' di riuscita di
+   ogni opzione non cambia. occ.gia2822 = {k:volte}. Rosso __CPM_NO_G2822. */
+const _no2822=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2822;
+function gia2822(prima){const G={};if(_no2822())return G;(prima||[]).forEach(s=>{if(s&&s._k2822)s._k2822.forEach(q=>{G[q]=(G[q]|0)+1;});});return G;}
+const _peso2822=(occ,tipo,t)=>{const n=occ&&occ.gia2822?occ.gia2822[tipo+':'+t.k]|0:0;return n?Math.pow(0.25,Math.min(n,3)):1;};
 function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora){
   let h=(seed>>>0)||1;const rnd=()=>{h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return (h>>>8)/16777216;};
   const stat=(k)=>{try{return +((player&&player.stats&&player.stats[k])||60);}catch(_e){return 60;}};
   if(c&&typeof c==='object'){c.drb=stat('dribbling');c.g623=(Math.imul((seed>>>0)^0x5bd1e995,2654435761)>>>0)%1000/1000;}/* [giro 623 PO-798] il dribbling dell'eroe arriva ai pesi del registro */
-  const pool=REG.map(t=>({t,w:t.w(c)*(0.6+stat(t.st)/100)*_pesoStile67(player,t)})).filter(o=>o.w>0);
+  const pool=REG.map(t=>({t,w:t.w(c)*(0.6+stat(t.st)/100)*_pesoStile67(player,t)*_peso2822(occ,tipo,t)})).filter(o=>o.w>0);
   const scelte=[];
   while(scelte.length<3&&pool.length){const tot=pool.reduce((a,o)=>a+o.w,0);let r=rnd()*tot,i=0;for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break;}
     scelte.push(pool[i].t);pool.splice(i,1);}
   if(scelte.length<2)return null;
   if(!(typeof window!=='undefined'&&(window.__CPM_NO_221||window.__CPM_NO_PASS221))&&!/^(difesa|rigore)$/.test(tipo||'')&&!scelte.some(t=>_rew95(t)==='assist')){/* [7.999.156 PO-221, decisione PO 09/10] ogni scena offensiva offre almeno un'opzione di passaggio/assist: la piu' pesante disponibile prende il posto dell'ultima scelta (nessun sorteggio in piu') */
-    const _c221=REG.filter(t=>_rew95(t)==='assist'&&t.w(c)>0&&scelte.indexOf(t)<0).sort((a,b)=>b.w(c)-a.w(c));if(_c221.length)scelte[scelte.length-1]=_c221[0];}
+    const _c221=REG.filter(t=>_rew95(t)==='assist'&&t.w(c)>0&&scelte.indexOf(t)<0).sort((a,b)=>b.w(c)*_peso2822(occ,tipo,b)-a.w(c)*_peso2822(occ,tipo,a));if(_c221.length)scelte[scelte.length-1]=_c221[0];}
   if(_offri389()&&!/^(difesa|rigore)$/.test(tipo||'')&&!scelte.some(t=>t.k==='fallo')){const _f389=P6_SPALLE.find(t=>t.k==='fallo');if(_f389)scelte[scelte.length-1]=_f389;}/* [giro 389] solo collaudo (?cpmtest=1): ogni scena offensiva del motore offre il fallo cercato, per provocare il caso in partita vera (nessun sorteggio in piu') */
   const actions=scelte.map(t=>A(typeof t.l==='function'?t.l(c):t.l,t.st,t.b,_rew95(t),t.fail,t.n));
   actions.forEach((a,i)=>{if(a&&scelte[i]&&scelte[i].drb&&_rew95(scelte[i])==='chance')a.drb95=true;});/* [giro 95 D2] */
@@ -6149,6 +6188,7 @@ function _p6Costruisci(occ,player,seed,REG,c,titoli,intro,zones,ctx,tipo,ancora)
   const _man=_p6Manovra(occ);/* [7.999.150 strato 5] la manovra vera apre l'introduzione */
   const _pz=(tipo==='punizione'||tipo==='rigore');/* [7.999.153 strato 8a] il piazzato si batte da fermo */
   const s=S(text,zones,_pz?sz:mz,sz,actions,_pz,_pz?0:-1,_man?(_man.txt+' '+intro).trim():intro,tipo==='difesa'?'def':'off',null,ctx);/* [7.999.152] la scena difensiva nasce type def */
+  s._k2822=scelte.map(t=>tipo+':'+t.k);
   s._p6=tipo;s._p6seed=seed>>>0;s._p6man=_man?_man.k:null;if(occ._g126)s._g126=occ._g126;if(occ._s2762)s._s2762=occ._s2762;
   s._p6dist=(occ.pressDist!=null)?+occ.pressDist:null;s._p6dif=(occ.cast&&occ.cast.difensore&&occ.cast.difensore.i!=null)?occ.cast.difensore.i:null;/* [giro 17 PO-123] il marcatore e la sua distanza, come li ha misurati il motore */
   return s;
@@ -6228,6 +6268,9 @@ const P6_LINEE=[
   {k:'fuori',l:'💥 Tiro da fuori',st:'tiro',b:-6,rew:'goal',fail:'miss',n:14,w:(c)=>c.press<2?1:0.6},
   {k:'conduci',l:'🏃 Conduci palla al piede e tira',st:'velocità',b:-2,rew:'goal',fail:'intercept',n:16,w:(c)=>c.press<1.5?1:0.5},
   {k:'finta',l:'🌀 Finta e cambio di passo',st:'dribbling',b:0,rew:'assist',fail:'intercept',n:14,w:(c)=>c.press>=1?1:0.6,drb:1},/* [giro 95 D2] drb: si gioca da dribbling (_rew95) */
+  {k:'appoggio',l:(c)=>'🤝 Appoggio corto per '+(c.ricVicino||'il compagno'),st:'passaggio',b:5,rew:'assist',fail:'intercept',n:7,w:(c)=>_no2822()?0:0.9},/* [giro 2822] come sulla fascia: il passaggio garantito era quasi sempre l'uno-due */
+  {k:'giro',l:'🦵 Tiro a giro da fuori',st:'tecnica',b:-6,rew:'goal',fail:'miss',n:14,w:(c)=>_no2822()?0:c.press<2?0.7:0.4},/* [giro 2822] senza un compagno libero le giocate erano quattro per tre posti: le stesse a ogni scena. Stessi numeri del tiro da fuori e della finta */
+  {k:'doppiopasso',l:'🌀 Doppio passo e via',st:'dribbling',b:0,rew:'assist',fail:'intercept',n:14,w:(c)=>_no2822()?0:c.press>=1?0.8:0.5,drb:1},
   {k:'tacco',l:(c)=>'🦶 Colpo di tacco per '+(c.ricVicino||'il compagno'),st:'tecnica',b:1,rew:'assist',fail:'intercept',n:10,w:(c)=>c.ricVicino?_w623(c,'tacco'):0},/* [giro 623 PO-798] */
 ];
 function scenaDalMotoreFascia(occ,player,seed){
@@ -6458,12 +6501,13 @@ function scenaDalMotoreConclusione(occ,player,seed){
   const c={press,limite,uno,ric};
   let h=(seed>>>0)||1;const rnd=()=>{h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return (h>>>8)/16777216;};
   const stat=(k)=>{try{return +((player&&player.stats&&player.stats[k])||60);}catch(_e){return 60;}};
-  const pool=P6_CONCLUSIONE.map(t=>({t,w:t.w(c)*(0.6+stat(t.st)/100)*_pesoStile67(player,t)})).filter(o=>o.w>0);
+  const pool=P6_CONCLUSIONE.map(t=>({t,w:t.w(c)*(0.6+stat(t.st)/100)*_pesoStile67(player,t)*_peso2822(occ,'conclusione',t)})).filter(o=>o.w>0);
   const scelte=[];
   while(scelte.length<3&&pool.length){const tot=pool.reduce((a,o)=>a+o.w,0);let r=rnd()*tot,i=0;for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break;}
     scelte.push(pool[i].t);pool.splice(i,1);}
   if(ric&&!(typeof window!=='undefined'&&(window.__CPM_NO_221||window.__CPM_NO_PASS221))&&!scelte.some(t=>t.rew==='assist')){/* [7.999.156 PO-221] con un compagno libero l'opzione «Servi X libero» c'e' sempre: prende il posto dell'ultima scelta che non sia l'unico tiro (senza compagno libero nessun passaggio inventato) */
     const _as=P6_CONCLUSIONE.find(t=>t.k==='assist');for(let k=scelte.length-1;k>=0;k--){if(scelte[k].rew==='goal'&&scelte.filter(t=>t.rew==='goal').length<2)continue;scelte[k]=_as;break;}}
+  if(!_no2822()&&!scelte.some(t=>t.rew==='goal')&&occ.gia2822&&Object.keys(occ.gia2822).length){const _g=P6_CONCLUSIONE.filter(t=>t.rew==='goal'&&t.w(c)>0).sort((a,b)=>b.w(c)*_peso2822(occ,'conclusione',b)-a.w(c)*_peso2822(occ,'conclusione',a))[0];const _i=scelte.map(t=>t.rew!=='assist').lastIndexOf(true);if(_g&&_i>=0)scelte[_i]=_g;}/* [giro 2822] il peso ridotto non deve togliere alla scena la sua conclusione */
   if(!scelte.some(t=>t.rew==='goal'))return null;
   const actions=scelte.map(t=>A(typeof t.l==='function'?t.l(c):t.l,t.st,t.b,t.rew,t.fail,t.n));
   const TIT=uno?['⚡ Solo davanti a '+(gk||'al portiere')+'!','⚡ Hai solo il portiere davanti!']
@@ -6476,7 +6520,7 @@ function scenaDalMotoreConclusione(occ,player,seed){
   const mz={x:[clamp(x-8,2,90),occ._s2762?Math.min(x+3,86):clamp(x+8,10,98)],y:[clamp(y-12,3,85),clamp(y+12,15,97)]};
   const ctx={pressure:press>=1.5?'high':press>=0.5?'medium':'low',support:Math.min(occ.liberi|0,3),nearby_def:press>=1.5?2:press>=0.5?1:0,lanes:['central_run'],cn:uno?{oneOnOne:true}:undefined};
   const s=S(text,limite?['bordo','area']:['area'],mz,sz,actions,false,-1,intro,'off',null,ctx);
-  s._p6='conclusione';s._p6seed=seed>>>0;if(occ._g126)s._g126=occ._g126;if(occ._s2762)s._s2762=occ._s2762;
+  s._k2822=scelte.map(t=>'conclusione:'+t.k);s._p6='conclusione';s._p6seed=seed>>>0;if(occ._g126)s._g126=occ._g126;if(occ._s2762)s._s2762=occ._s2762;
   s._p6dist=(occ.pressDist!=null)?+occ.pressDist:null;s._p6dif=(occ.cast&&occ.cast.difensore&&occ.cast.difensore.i!=null)?occ.cast.difensore.i:null;/* [giro 17 PO-123] come in _p6Costruisci */
   return s;
 }
@@ -23529,6 +23573,12 @@ function titoloMomento2418(text,intent,scoreDiff,min,cx){
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G2418B)){const L=TITOLI_TV2418[(intent&&TITOLI_TV2418[intent])?intent:"_"];let h=0;const k=String(text||"")+"|"+(min|0);for(let i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;base=L[h%L.length];}
   const c=contestoMomento2418(scoreDiff,min,cx);
   return c?base+" · "+c:base;
+}
+/* [giro 2821] il titolo mostrato di una scena: quello in fila del motore, altrimenti la regola di prima. Il momento (punteggio e minuto) resta dove c'era, se ci sta */
+function titoloScena2821(sit,scoreDiff,min,cx){
+  const t=titoloMomento2418(sit.text,sit.intent,scoreDiff,min,cx);if(!sit.mostra2821)return t;
+  const c=(t.indexOf(" · ")>=0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2418))?contestoMomento2418(scoreDiff,min,cx):"";
+  return c&&sit.mostra2821.length+c.length<=52?sit.mostra2821+" · "+c:sit.mostra2821;
 }
 // true se il testo assume uno stato (sotto/rimonta o in vantaggio) che CONTRADDICE il punteggio reale
 function stateIncoherent(t,scoreDiff){
@@ -51764,6 +51814,10 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   const _K228V=Object.assign({},_K228,{adv:76}),_PATT228V=0.06/0.05;/* [giro 35] ritarata sulla misura dopo la restrizione della ripresa del giro 27: dal vivo 779,7 passaggi su 40 partite, al bersaglio ~814 manca il +4,4 %. Banco (N=1500): adv 76 + pAtt 0,06 (contro 0,05) = passaggi +4,4 %, tiri +0,2 %, xG +1,4 %, gol +0,1 %. Scartate: la variante +9 % del giro 32 (advC 72 · adv 80 · pAtt 0,08: dal vivo ~850, fuori tolleranza) e advC 71-72 (tiri -2,3 % a +7,4 %) */
   const _vivo228=()=>!!cfg.brainLive&&!_no228()&&!(_W14.__CPM_NO_PASSVIVO228);
   const _KV228=()=>_vivo228()?_K228V:_K228;
+  /* [giro 2822 PO-3049, rosso __CPM_NO_G2822] LA SCENA DIFENSIVA NON ARRIVA SEMPRE ALLO STESSO MINUTO. Misurato su 18 partite: fra il 6' e il 14' in 16 di 18, quasi
+     sempre la seconda azione dell'eroe. Il primo minuto utile ora cambia da partita a partita (5'-24'), scelto dal seme della partita senza consumare sorteggi; resta al
+     massimo una a partita. __CPM_DIF220_OGNI (sonde) tiene il 5'. */
+  const _dif2822=()=>(_W14.__CPM_NO_G2822||_W14.__CPM_DIF220_OGNI>0)?5:5+((Math.imul(((cfg.seed>>>0)^0x2822)>>>0,2654435761)>>>13)%20);
   function decidiTenuta(){
     const P=g[S.poss.padrone];if(!P){libero(S.palla.x,S.palla.y);return;}
     const l=P.team,d=dirDi(l);S.poss.t++;S.conta.tenuta++;S.quota[l]++;
@@ -51773,7 +51827,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        4 u dall'eroe 5,2 volte a partita (pressing alto, quasi sempre nella meta' campo avversaria). La prima di queste, dal 5' in poi,
        diventa l'occasione dell'eroe di tipo «difesa»: cast dichiarato (il portatore e' l'avversario da fermare), il motore si ferma come
        per le altre scene. Nessun rnd(): una lettura della posizione. Solo nel modo brain (partita vissuta). Rosso __CPM_NO_P6D. */
-    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=5&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
+    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=_dif2822()&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
       if(H&&attivo(H)&&H.team!==l&&hyp(P.x,P.y,H.x,H.y)<=4){S._dif152=1;S._dif152m=S.min|0;/* [giro 16 PO-220] __CPM_DIF220_OGNI (solo sonde): una scena difensiva ogni N minuti invece di una a partita, per misurare la chiusura su piu' scene vere */S.conta.occEroe=(S.conta.occEroe|0)+1;const K=g.find(q=>q.gk&&q.team===l&&attivo(q))||null;
         ev("occasione_eroe",{chi:chi(H),zona:zonaDi(advDi(H.x,H.team),H.y),press:+press.toFixed(1),x:+H.x.toFixed(1),y:+H.y.toFixed(1),chiesto:null,attese:0,tipo:"difesa",finestra:false,liberi:0,
           cast:{ricevente:null,difensore:chi(P),portiere:chi(K),portatore:chi(P)}});
@@ -58754,7 +58808,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     if(phase==="hl_intro"){
       const tid=setTimeout(()=>chantFor("home",1500),200);
       chantTimersRef.current.push(tid);
-      if(typeof window!=='undefined'&&window.__CPM_REC){try{const _s838=situations[hlIdx];const _sc838=scoreRef.current||{};const _sd838=isMatchHome?((_sc838.home||0)-(_sc838.away||0)):((_sc838.away||0)-(_sc838.home||0));const _ti838=intentTitle((_s838&&_s838.text)||"",_s838&&_s838.intent,_sd838);const _in838=intentIntro(_s838&&_s838.intro,_sd838);(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:clockRef.current|0,txt:"▶ "+_ti838+(_in838?" — "+_in838:""),intro:1,tipo:(_s838&&_s838.type)||"off"});}catch(_e838){}}/* [7.838 strumento, AC] il diario del playtest registra quello che il player legge nell'intro della scena (titolo + introduzione): senza, il gol dell'eroe sembrava nascere dal nulla. Sola lettura sotto __CPM_REC. */
+      if(typeof window!=='undefined'&&window.__CPM_REC){try{const _s838=situations[hlIdx];const _sc838=scoreRef.current||{};const _sd838=isMatchHome?((_sc838.home||0)-(_sc838.away||0)):((_sc838.away||0)-(_sc838.home||0));const _ti838=(_s838&&_s838.mostra2821)||intentTitle((_s838&&_s838.text)||"",_s838&&_s838.intent,_sd838);const _in838=intentIntro(_s838&&_s838.intro,_sd838);(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:clockRef.current|0,txt:"▶ "+_ti838+(_in838?" — "+_in838:""),intro:1,tipo:(_s838&&_s838.type)||"off"});}catch(_e838){}}/* [7.838 strumento, AC] il diario del playtest registra quello che il player legge nell'intro della scena (titolo + introduzione): senza, il gol dell'eroe sembrava nascere dal nulla. Sola lettura sotto __CPM_REC. */
     }
     if(phase==="hl_choose"){
       setSelectedActionIdx(0);
@@ -60134,7 +60188,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
               try{const _o219=occEroe879Ref.current;if(_o219&&_o219.cast&&!(typeof window!=='undefined'&&window.__CPM_NO_CAST219)&&!/^(cross|angolo|punizione|rigore|difesa)$/.test(_o219.tipo||'')){
                 const _P=_o219.preludio||[];const _u=_P[_P.length-1];const _mp=(_mp813('preludio219')||[]);
                 if(_u&&_u.a&&_u.a.eroe&&_u.da&&!_u.da.eroe&&_u.da.i!=null&&_mp[_u.da.i]&&!_mp[_u.da.i].gk){const q=_mp[_u.da.i];_o219.cast={..._o219.cast,ricevente:{i:_u.da.i,nome:String(q.name||_u.da.nome||''),eroe:false,gk:false,team:'home',x:+(+q.x).toFixed(1),y:+(+q.y).toFixed(1)}};const _v=_P.length>1?_P[_P.length-2]:null;if(_v&&_v.a&&_v.a.i===_u.da.i&&_v.da&&!_v.da.eroe&&_v.da.i!=null&&_mp[_v.da.i]&&!_mp[_v.da.i].gk){const q2=_mp[_v.da.i];_o219.cast={..._o219.cast,apre:{i:_v.da.i,nome:String(q2.name||_v.da.nome||''),team:'home'}};}/* [7.999.155 PO-219b] «A apre per B, che ti serve»: anche A e' nominato, quindi va in scena come B */}}}catch(_e219c){}
-              try{const _o6=occEroe879Ref.current;const _g6=(_o6&&typeof scenaDalMotore==='function')?scenaDalMotore(_o6,player,_lzSeed):null;
+              try{const _o6=occEroe879Ref.current;const _g6=(_o6&&typeof scenaDalMotore==='function')?titolo2821(scenaDalMotore({..._o6,gia2822:gia2822(situationsRef.current.slice(0,hlIdx))},player,_lzSeed),_o6,situationsRef.current.slice(0,hlIdx),(player&&player.totalMatches)|0):null;/* [giri 2821-2822] scelte e titoli guardano le scene gia' giocate oggi */
                 if(_g6){_pick880=_g6;try{if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST))(window.__CPM_P6=window.__CPM_P6||[]).push({min:nx|0,tipo:_g6._p6||null,pr:(_g6.tactic&&_g6.tactic.pressure)||null,text:_g6.text,az:_g6.actions.map(a=>a.label),x:_o6.x,y:_o6.y,press:_o6.press,liberi:_o6.liberi|0,ric:_o6.cast&&_o6.cast.ricevente?_o6.cast.ricevente.nome:null,sz:_g6.startZone,rq:(_g6.actions||[]).map(a=>(a.richiede||[]).join('+')).join('|'),man:_g6._p6man||null,intro:_g6.intro||'',prel:(_o6.preludio||[]).length});}catch(_ew){}}}catch(_e6){}
               /* [7.999.26 — LA SCENA NASCE DALL'ORIGINE DICHIARATA DAL BRAIN. Rosso __CPM_NO_ORIG26] Se l'occasione porta un'origine
                  (cross di un compagno, angolo, punizione in mezzo), la scheda si cerca nell'INTERO catalogo fra quelle che raccontano
@@ -65026,6 +65080,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        — fatica, pressione, qualita' — quindi una probe non puo' riprodurre a comando quello che il PO ha
        visto in partita. Senza, l'unica alternativa e' dedurre dal codice, cioe' indovinare. Test-only. */
     if((_SIT_TEST||_CPM_TEST)&&typeof window!=='undefined'&&window.__CPM_FORCE_KIND){key=window.__CPM_FORCE_KIND;_outKind=window.__CPM_FORCE_KIND;if(esitoPalo241(_outKind,action.label)!==_outKind){key=_outKind=esitoPalo241(_outKind,action.label);_wood=null;}/* [giro 241] il palo chiesto dal collaudo passa dalla stessa regola del gioco */}
+    if(_CPM_TEST&&typeof window!=='undefined'){try{const _s21=situationsRef.current[hlIdxRef.current]||{};(window.__CPM_G2821=window.__CPM_G2821||[]).push({hl:hlIdxRef.current|0,min:clockRef.current|0,tipo:_s21._p6||null,tm:(player&&player.totalMatches)|0,tit:_s21.mostra2821||_s21.text,intro:_s21.intro||'',az:(_s21.actions||[]).map(a=>a.label),sc:action.label,ok:!!ok,key,kind:_outKind||null,txt:_txt1699,ovl:_ovl.text,x:pPosRef.current?Math.round(pPosRef.current.x):null,y:pPosRef.current?Math.round(pPosRef.current.y):null});}catch(_e21){}}/* [giro 2821] testimone di sola lettura: che cosa ha letto e giocato il giocatore in ogni scena */
     setOutcome({text:_txt1699,ok,actionLabel:action.label,outKey:key,mate298:_sp298,overlay:_ovl.text,overlayIcon:_ovl.icon,overlayTone:_ovl.tone,outKind:_outKind,woodwork:_wood,/* [7.217.0] palo o traversa: deciso qui, il 3D lo obbedisce invece di dedurlo per conto suo */revealMs:_rd92,defTraj:_defTraj,cause:(ok?(_posC84[0]&&_posC84[0][1]):(_negC84[0]&&_negC84[0][1]))||null});setChosenAct(action);// [5.84.0 UX-2b] · [7.136.0] overlayIcon
     // LMQP-1/3: registra l'esito risolto + i fatti cinematici DECISI A RUNTIME (deriveHL/hlBallState),
     //   così il check timeline valida gli invarianti CINE sulla decisione LIVE (testa⟹aerea, volée⟹aerea, set-piece⟹palla ferma).
@@ -65316,7 +65371,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     cpmEmit("HighlightAdvance",{from:hlIdx,chained:!!pendingChainSitRef.current});// LMQP-1
     const nx=hlIdx+1;
     // Sprint 77 — Situation Chaining: inject chain before advancing
-    if(pendingChainSitRef.current){const _na98=!!pendingChainSitRef.current._noAss98&&!(typeof window!=='undefined'&&window.__CPM_NO_G98D4);try{cpmEv("scena",{min:clockRef.current|0,src:"secondo-tempo"});}catch(_e){}try{if(typeof scenaSecondoTempo==="function"){const _g22=scenaSecondoTempo(pendingChainSitRef.current,castBrainRef.current,player,((bgSimSeedRef.current^((clockRef.current|0)*7919+nx*131))>>>0));if(_g22)pendingChainSitRef.current={..._g22,_chainDepth:1};}}catch(_e22){}/* [giro 17 PO-022 strato 8b] il secondo tempo si costruisce dal cast del motore (src/04 scenaSecondoTempo); rosso __CPM_NO_SEG022 */try{const _c22=pendingChainSitRef.current;cpmEv("fonte022",{min:clockRef.current|0,hl:nx,tipo:"seguito",fonte:(_c22&&_c22._p6)?"motore":"catena-scritta",gen:(_c22&&_c22._p6)||null,sk:String((_c22&&_c22.text)||"").slice(0,50)});}catch(_e022){}/* [giro 17 PO-022] testimone inerte, vedi fonte022 sopra */
+    if(pendingChainSitRef.current){const _na98=!!pendingChainSitRef.current._noAss98&&!(typeof window!=='undefined'&&window.__CPM_NO_G98D4);try{cpmEv("scena",{min:clockRef.current|0,src:"secondo-tempo"});}catch(_e){}try{if(typeof scenaSecondoTempo==="function"){const _g22=scenaSecondoTempo(pendingChainSitRef.current,castBrainRef.current,player,((bgSimSeedRef.current^((clockRef.current|0)*7919+nx*131))>>>0));if(_g22)pendingChainSitRef.current={...titolo2821(_g22,{cast:castBrainRef.current},situationsRef.current.slice(0,nx),(player&&player.totalMatches)|0),_chainDepth:1};}}catch(_e22){}/* [giro 17 PO-022 strato 8b] il secondo tempo si costruisce dal cast del motore (src/04 scenaSecondoTempo); rosso __CPM_NO_SEG022 */try{const _c22=pendingChainSitRef.current;cpmEv("fonte022",{min:clockRef.current|0,hl:nx,tipo:"seguito",fonte:(_c22&&_c22._p6)?"motore":"catena-scritta",gen:(_c22&&_c22._p6)||null,sk:String((_c22&&_c22.text)||"").slice(0,50)});}catch(_e022){}/* [giro 17 PO-022] testimone inerte, vedi fonte022 sopra */
       let chain=pendingChainSitRef.current;
       /* [giro 98 D4, collaudo carriera 177 n.4, S3 gara 331: «Servi FERRETTI libero» → «il portiere ci mette i guantoni — palla viva», poi nella
          mischia di nuovo «Servi FERRETTI libero» e il gol su respinta registrato come assist dell'eroe] Il passaggio non e' diventato gol: la
@@ -67320,7 +67375,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {phase==="hl_intro"&&curSit&&(
                 <div style={{position:"absolute",inset:0,/* [giro 1976 PO-2203] il testo sta in basso, su un velo che lascia scoperto l'eroe ripreso da vicino */...(_no1976()?{background:"radial-gradient(ellipse at center, rgba(5,8,20,0.42) 0%, rgba(5,8,20,0.74) 100%)",backdropFilter:"blur(2px)",justifyContent:"center",padding:"0 14px"}:{background:"linear-gradient(180deg, rgba(5,8,20,0) 52%, rgba(5,8,20,0.80) 70%, rgba(5,8,20,0.94) 100%)",justifyContent:"flex-end",padding:"0 14px max(22px,env(safe-area-inset-bottom))"}),display:"flex",flexDirection:"column",alignItems:"center",zIndex:8,cursor:"pointer"}} data-intro1976="" onClick={startHL}>
                   {_no1976()&&<div style={{fontSize:FS.title,marginBottom:8}}>⚽</div>}
-                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                  <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   {intentIntro(curSit.intro,_scoreDiff)&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",textAlign:"center",fontStyle:"italic",marginBottom:10,lineHeight:1.4}}>{intentIntro(curSit.intro,_scoreDiff)}</div>}
                   <div style={{fontSize:FS.caption,color:_no108("32")?"rgba(255,255,255,0.3)":TINTE.testo/* [giro 108 G180-32] testo velato a 0,3/0,2 di opacita' sul velo della presentazione: 2,68 e 1,87:1 sul PC (TINTE.sec sul prato velato resta a 3,6:1, misurato). Rosso __CPM_NO_G108_32 */,letterSpacing:2,textTransform:"uppercase",marginBottom:10}}>{curSit.type==="def"?"🛡️ DIFESA":"⚔️ ATTACCO"}</div>
                   <div style={{width:90,height:2,background:"rgba(255,255,255,0.15)",borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",background:"#f59e0b",animation:"shrinkBar 2.5s linear forwards"}}/></div>
@@ -67419,7 +67474,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    Rosso __CPM_NO901 = l'overlay di prima (pad da 40, «⏱ 84%», puntini delle mosse). */
                 _no901?(
                 <div style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,background:"rgba(5,8,20,0.28)",padding:"8px 10px 10px"}}>
-                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:800,textShadow:"0 1px 4px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:800,textShadow:"0 1px 4px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:10}}>
                     {showDPad(curSit)&&<div data-cpm="dpad" style={{flexShrink:0}}><DPad onMove={handleDPad} dark size={40}/></div>}
                     <div style={{flex:1}}>
@@ -67440,7 +67495,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       l'etichetta sopra (il suo senso lo dice la riga di aiuto, che ne prende il colore), le mosse
                       rimaste DENTRO il D-pad al posto dei pallini, aiuto e «Scegli» impilati accanto al pad. */}
                   <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
-                    <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
+                    <div data-cpm="titolo-mossa" style={_g197?{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.2,color:"#f1f5f9",whiteSpace:"normal",overflowWrap:"anywhere"}:{flex:1,minWidth:0,fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>{/* [giro 197] il titolo va a capo intero (due righe con i titoli di oggi): «NITZSCHE ti punta a ce…» si leggeva a meta' a tutte le taglie */}
                     {ZONES[zone]?.label&&<span style={{flexShrink:0,alignSelf:_g197?"flex-start":undefined,padding:"2px 8px",borderRadius:RAD.pill,background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",fontSize:FS.caption,fontWeight:800,color:"#cbd5e1",whiteSpace:"nowrap"}}>📍 {ZONES[zone]?.label}</span>}
                   </div>
                   {curSit.maxMoves>0&&(phase==="hl_choose"?(()=>{const _k210="press210-"+hlIdx+"-"+(pausaT?1:0)+_ist229;const _dl210=_no221?(defDist>60?9000:defDist>35?6000:4000):_durEsit221();/* [giro 221 PO-480] la durata del timer vero */return(<div data-cpm="pressione" aria-label="Pressione" key={_k210} style={{position:"relative",height:4,background:TINTE.oro,borderRadius:RAD.pill,overflow:"hidden",flexShrink:0}}><div style={{position:"absolute",top:0,right:0,bottom:0,width:"0%",background:TINTE.tasto,animation:`cpmPress905 ${_dl210}ms linear forwards`,animationDelay:"-"+Math.min(_dl210,_rit210(_k210))+"ms",animationPlayState:pausaT?"paused":"running"}}/></div>);})()/* [giro 210] in hl_choose la scheda del movimento mostra lo stesso conto alla rovescia della scheda delle giocate */
@@ -67460,7 +67515,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       aiuto, barra «Pressione» da 3 px (ambra → rosso, legata a pressureBar), pallini delle mosse e zona;
                       in fondo il D-pad a 44 px allineato a sinistra e il tasto «Scegli» a destra, alto 52 px. Tutto ≤ 44vh. */}
                   <div style={{width:36,height:4,borderRadius:RAD.pill,background:"rgba(255,255,255,0.22)",alignSelf:"center",flexShrink:0}}/>
-                  <div style={{fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flexShrink:0}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                  <div style={{fontSize:FS.subhead,fontWeight:900,lineHeight:1.15,color:"#f1f5f9",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flexShrink:0}}>{titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   {movesLeft>0&&<div data-cpm="aiuto" style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:"#c4b5fd",flexShrink:0}}>Frecce: sposta l'eroe ({movesLeft} {movesLeft===1?"mossa":"mosse"}) · scegli prima che il marcatore arrivi</div>}
                   {curSit.maxMoves>0&&<div data-cpm="pressione" style={{display:"flex",flexDirection:"column",gap:2,flexShrink:0}}>
                     <div style={{fontSize:FS.caption,fontWeight:700,letterSpacing:.4,color:"rgba(255,255,255,0.5)"}}>Pressione</div>
@@ -67486,7 +67541,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    la fascia bassa sottile di prima, con le percentuali colorate sul bordo dei bottoni. */
                 _no901?(
                 <div data-cpm="scelte" style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,background:"rgba(5,8,20,0.28)",padding:"8px 10px 10px"}}>
-                  <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",fontWeight:700,textShadow:"0 1px 3px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())} &nbsp;·&nbsp; <span style={{color:defDist<25?"#f87171":defDist<50?"#f97316":"#4ade80"}}>{defDist<25?"⚠ Addosso":defDist<50?"Vicino":"Libero"}</span>&nbsp;·&nbsp;<span style={{color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡{energy}</span></div>
+                  <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",fontWeight:700,textShadow:"0 1px 3px rgba(0,0,0,0.9)",marginBottom:5}}>{clock}' — {titoloScena2821(curSit,_scoreDiff,clock,_cx2418())} &nbsp;·&nbsp; <span style={{color:defDist<25?"#f87171":defDist<50?"#f97316":"#4ade80"}}>{defDist<25?"⚠ Addosso":defDist<50?"Vicino":"Libero"}</span>&nbsp;·&nbsp;<span style={{color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡{energy}</span></div>
                   {(+(safeLS.get("cpm-hl-tips")||0))<5&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",background:"rgba(37,99,235,0.35)",borderRadius:RAD.xs,padding:"5px 8px",marginBottom:6}}>💡 Muoviti col pad per cambiare le opzioni d'azione.</div>}{/* [5.84.0 UX-2c] micro-onboarding one-shot (primi 5 HL del device) */}
                   <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
                     {!curSit.lockMovement&&!hideDirCursor(curSit)&&<div data-cpm="dpad" style={{flexShrink:0,opacity:movesLeft>0?1:0.35,filter:movesLeft>0?"none":"grayscale(1)"}}><DPad onMove={movesLeft>0?handleDPad:()=>{}} dark size={40}/></div>}{/* [5.90.0 FIX PO] a mosse esaurite il pad resta come SCUDO disabilitato: smontarlo faceva slittare i bottoni azione sotto il dito → l'azione partiva "da sola" */}
@@ -67561,7 +67616,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                         la riga di aiuto e la barra della pressione. (Nel rosso __CPM_NO901 il pad c'e' ancora, come prima.) */}
                     <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
                       <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:2}}>
-                        <div data-cpm="titolo-hl-v2" style={{fontSize:FS.title,fontWeight:700,lineHeight:1.05,color:TINTE.testo,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontFamily:FONT_TV,textTransform:"uppercase"}}>{titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                        <div data-cpm="titolo-hl-v2" style={{fontSize:FS.title,fontWeight:700,lineHeight:1.05,color:TINTE.testo,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontFamily:FONT_TV,textTransform:"uppercase"}}>{titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                         {_sub901&&(_no190("A")?<div style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec,display:"-webkit-box",WebkitLineClamp:1,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{_sub901}</div>
                            :<FraseIntera190 testo={_sub901} righe={2} style={{fontSize:FS.caption,lineHeight:1.3,fontWeight:600,color:TINTE.sec}}/>)}{/* [giro 190 PO-380a G181-01] il consiglio non si taglia coi puntini: frasi intere, al massimo due righe */}
                       </div>
@@ -67684,7 +67739,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {/* Action zone — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_move"&&curSit&&(
                 <div style={{padding:"8px 10px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                  <div style={{color:"#f59e0b",fontSize:FS.caption,fontWeight:700,marginBottom:5}}>{clock}' — {titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
                     {showDPad(curSit)&&<div data-g2655="pad-pc"><DPad onMove={handleDPad} dark size={isNarrow?52:(_dito292?46:42)}/></div>}
                     <div style={{flex:1}}>
@@ -67719,7 +67774,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {/* hl_choose — desktop only (mobile has overlay on canvas) */}
               {!isNarrow&&phase==="hl_choose"&&curSit&&(
                 <div data-g2655="scelte-pc" style={{padding:"8px 8px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-                  <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {titoloMomento2418(curSit.text,curSit.intent,_scoreDiff,clock,_cx2418())}</div>
+                  <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:4}}>{clock}' — {titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   {/* DPad still visible in hl_choose when moves remain */}
                   {showDPad(curSit)&&(
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:5}}>
