@@ -385,7 +385,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
             </svg>
           </div>
           <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",lineHeight:1}}>
-            <span style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif",fontWeight:900,fontSize:_s1535?26:_homeStadio()?46:40,letterSpacing:.5,whiteSpace:_s1535?"nowrap":undefined,color:"#fff",textShadow:_homeStadio()?"0 2px 14px rgba(0,0,0,0.75), 0 0 28px rgba(255,244,208,0.18)":"0 2px 8px rgba(0,0,0,0.3)",lineHeight:1}}>K<span style={{fontSize:_homeStadio()?36:31,verticalAlign:"baseline"}}>⚽</span>rward</span>
+            <span style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif",fontWeight:900,fontSize:_s1535?26:_homeStadio()?46:40,letterSpacing:.5,whiteSpace:_s1535?"nowrap":undefined,color:"#fff",textShadow:_homeStadio()?"0 2px 14px rgba(0,0,0,0.75), 0 0 28px rgba(255,244,208,0.18)":"0 2px 8px rgba(0,0,0,0.3)",lineHeight:1}}>K<span style={{fontSize:_homeStadio()?36:31,verticalAlign:"baseline"}} data-emo2940="">⚽</span>rward</span>
             <span style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontWeight:400,fontSize:_s1535?20:_homeStadio()?34:30,letterSpacing:1,color:TH.goldText,textShadow:_homeStadio()?"0 2px 10px rgba(0,0,0,0.8), 0 0 18px rgba(232,180,74,0.35)":"0 2px 8px rgba(0,0,0,0.3)",marginTop:0,lineHeight:1}}>Elite</span>
           </div>
           {_homeStadio()?<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:SP.sm,margin:"12px 0 4px"}}><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,transparent,"+TINTE.oro+")"}}/><p style={{color:"rgba(255,255,255,0.92)",fontSize:FS.caption,margin:0,letterSpacing:1.6,whiteSpace:"normal",textAlign:"center",minWidth:0,textTransform:"uppercase",fontWeight:FW.black,textShadow:"0 1px 6px rgba(0,0,0,0.8)"}}>Simulatore di carriera calcistica</p><span aria-hidden="true" style={{flex:"0 1 28px",minWidth:8,height:1,background:"linear-gradient(90deg,"+TINTE.oro+",transparent)"}}/></div>
@@ -4866,11 +4866,16 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
   if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
-const _css2794=()=>`[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
+/* [giro 2940] una scelta dentro una finestra: la stessa forma ovunque */
+const scelta2940=()=>({display:"block",width:"100%",minHeight:52,padding:"12px 14px",borderRadius:RAD.md,border:"1px solid "+TINTE.tasto,background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"});
+const _css2794=()=>`[data-pan2940] button[style*="text-align: left"][style*="background: transparent"],[data-pan2940] button[style*="text-align:left"][style*="background:transparent"],[data-pan2940] button[style*="text-align: left"][style*="background: rgb(13, 15, 20)"],[data-cpm="intervista231"] [data-cpm="risposta24"]{background:${TINTE.tasto}!important;border:1px solid ${TINTE.tasto}!important;border-radius:${RAD.md}px!important;min-height:48px}
+[data-cpm="intervista231"] .cpm-pan150{background:${TINTE.sup}!important;border:1px solid ${TINTE.bordo}!important}[data-cpm="intervista231"] [data-cpm="giornalista1577"]{color:${TINTE.testo}!important}
+[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
 @media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
 .f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
-.cpm-velo150{background:rgba(8,9,13,.8)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cpm-velo150{background:var(--v2940,${TINTE.bg})!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cpm-pan150{box-shadow:none!important}
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
 .cpm-root:has([data-cpm="barra2794"]) .cpm-scroll{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
 .f2794-corpo div[style*="line-height: 1.5"]:not([data-cpm]),.f2794-corpo div[style*="line-height: 1.6"]:not([data-cpm]){color:${TINTE.testo}!important;font-size:${FS.body}px!important}
@@ -4900,6 +4905,7 @@ const ICO2797={
   tutti:"M8.500 6h11.500M8.500 12h11.500M8.500 18h11.500M4 6h.5M4 12h.5M4 18h.5",cessione:"M10 4H5v16h5M14 8l4.500 4-4.500 4M18.500 12H9",investi:"M4 18l5-6 4 3 7-9M15 6h5v5",cerca:"M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l5 5",
   immagine:"M4 10v4h3l8 4.500v-13L7 10zM18 9.500c1.300 1.500 1.300 3.500 0 5",silenzio:"M4 10v4h3l7 4v-12L7 10zM17.500 9.800l4 4.400M21.500 9.800l-4 4.400",guida:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 11v5.500M12 7.500v.3",voci:"M4 5h16v11h-8.500L7 20v-4H4z",accademia:"M3 9.500L12 5l9 4.500-9 4.500zM7 12v4.500c2.500 2 7.500 2 10 0V12M21 9.500V15",auto:"M3.500 16.500v-3.500l2-1 2-4.500h7.500l3 4.500 2.500 1v3.500zM7.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M16.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M6 12h11.500",barca:"M3.500 16h17l-2.500 4H6zM11.500 13V3.500L5 13zM14 13h5l-5-7z",mano:"M12 19.500c-5-3.500-8-6.300-8-10A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2c0 3.700-3 6.500-8 10z",
   tavola:"M7 3.500V9a2 2 0 0 0 4 0V3.500M9 11v9.500M16.500 20.500v-7.500h-2.500c0-5 .5-8 2.500-9.500z",mare:"M12 4.500a8 8 0 0 1 8 7.500H4a8 8 0 0 1 8-7.500M12 12v8.500M6 20.500h12M12 3.500v1",arte:"M4 5h16v14H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 4.500M15.500 8.500h.5",hotel:"M6 20.500V4h12v16.500M4 20.500h16M9.500 8h1M13.500 8h1M9.500 12h1M13.500 12h1M10.500 20.500V16h3v4.500",chiuso:"M6 11h12v9.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",compra:"M5 8.500h14l-1 11.500H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"};
+ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
@@ -4913,6 +4919,31 @@ function disegni2798(x,k){
   if(x.type===Stato1260&&!p.icona){n.icona=<Ico2797 k={{bloccato:"chiuso",completo:"coppe",vuoto:"offerte"}[p.tipo||"vuoto"]||"dashboard"} d={20} col={TINTE.sec}/>;c=1;}
   if(x.type===AnteprimaSezione&&p.voci){n.voci=p.voci.map(v=>({...v,e:disegni2798(v.e),d:disegni2798(v.d)}));c=1;}
   if(!c)return x;const f=n.children;delete n.children;return f===undefined?React.cloneElement(x,n):Array.isArray(f)?React.cloneElement(x,n,...f):React.cloneElement(x,n,f);}
+/* [giro 2940 · PO-3167 · Antonio 26/12 «occhio a rendere graficamente tutto omogeneo»] NEL FILO UN DISEGNO SOLO IN TUTTO IL GIOCO. `disegni2798` cammina
+   in un albero gia' costruito e si ferma ai componenti; le schermate mai riviste (partita, provini, premi, avvisi) restavano piene di emoji. Qui la
+   regola sta dove nasce ogni elemento: una scritta con un'emoji dentro un elemento della pagina diventa `Emo2940`, che la mostra pulita o come icona.
+   Si installa solo a filo acceso: a filo spento React resta intatto. Frecce e comandi (pausa, avanti) non sono emoji e restano. */
+const EMO2940=/(?:(?![\u2190-\u21FF\u23E9-\u23EF\u23F8-\u23FA\u25A0-\u25FF\u2605\u2606\u2716\u2713\u00a9\u00ae\u2122])\p{Extended_Pictographic}(?:\uFE0F|\u200D|[\u{1F3FB}-\u{1F3FF}])*)+/gu;
+const _haEmo2940=t=>{EMO2940.lastIndex=0;return EMO2940.test(t);};
+const _pulita2940=t=>t.replace(EMO2940,m=>PAROLE2798[m.replace(/\uFE0F/g,"")]||"").replace(/^ +(?=\S)/,()=>/^\s/.test(t)?" ":"").replace(/ {2,}/g," ");
+function Emo2940({t,solo}){
+  const e=t.replace(/[\uFE0F\s]/g,""),nudo=t.replace(EMO2940,"").trim(),k=((t.match(EMO2940)||[])[0]||"").replace(/\uFE0F/g,""),ico=SEGNI2798[k]||_ALTRI2940[k];
+  const I=()=><span aria-hidden="true" style={{display:"inline-flex",verticalAlign:"-0.18em"}}><Ico2797 k={ico} d="1.15em"/></span>;
+  if(PAROLE2798[e])return PAROLE2798[e]+(/\s$/.test(t)?" ":"");
+  if(!nudo){if(ico&&solo)return <I/>;return solo==="unico"?t:"";}
+  /* un numero col suo segno («⚽ 0») senza il segno non vuol dire piu' niente */
+  if(ico&&/^[\d\s.,%+\u2212\-€×]+$/.test(nudo))return <><I/>{" "+nudo}</>;
+  return _pulita2940(t);}
+/* i tasti scritti a mano col fondo sfumato o tutti maiuscoli prendono la forma del filo: crema il principale, scritta normale, niente ombra */
+function _tasto2940(p){const s=p.style,g=/linear-gradient/.test(s.background||""),m=s.textTransform==="uppercase";if(!g&&!m)return null;if(/2794|nav/.test((p["data-cpm"]||"")+(p.className||"")))return null;
+  const o={...s};if(m){o.textTransform="none";o.letterSpacing=0;}if(g){o.background=TINTE.testo;o.color=TINTE.bg;o.boxShadow="none";o.textShadow="none";o.borderColor="transparent";if(o.border)o.border="1px solid transparent";delete o.borderColor;}return o;}
+if(typeof React!=="undefined"&&!React.__ce2940&&_F2794()){const ce=React.createElement;React.__ce2940=ce;
+  const NO={style:1,script:1,textarea:1,canvas:1},SOLO_TESTO={option:1,title:1,text:1,tspan:1};
+  const una=(t,c,unico,num,key)=>typeof c==="string"&&_haEmo2940(c)?(SOLO_TESTO[t]?_pulita2940(c):ce(Emo2940,{key,t:c,solo:unico?"unico":num?"num":null})):typeof c==="string"&&c.indexOf("\uFE0F")>=0?c.replace(/([\u2190-\u21FF])\uFE0F/g,"$1\uFE0E"):c;
+  React.createElement=function(t,p){const n=arguments.length;if(typeof t!=="string"||n<3||NO[t]||(p&&p["data-emo2940"]!=null))return ce.apply(this,arguments);if(t==="button"&&p&&p.style){const st=_tasto2940(p);if(st)p={...p,style:st};}
+    let c=0;const a=[t,p];const num=n>3&&(()=>{let s="";for(let i=2;i<n;i++){const x=arguments[i];if(typeof x==="string"||typeof x==="number")s+=x;else if(x!=null&&x!==false)return false;}return /^[\d\s.,%+\u2212\-€×]+$/.test(s.replace(EMO2940,""));})();
+    for(let i=2;i<n;i++){let z=arguments[i];if(Array.isArray(z)){const L=z,N=L.length;let d=0;const r=L.map((x,j)=>{const y=una(t,x,N===1&&n===3,false,"e"+j);if(y!==x)d=1;return y;});if(d)z=r;/* i figli di un componente (Btn, Card) arrivano in una lista */}else z=una(t,z,n===3,num);if(z!==arguments[i])c=1;a.push(z);}
+    return ce.apply(this,a);};}
 function tinta2797(h){let v=String(h||"").replace("#","");if(v.length===3)v=v.replace(/./g,"$&$&");if(!/^[0-9a-f]{6}/i.test(v))return TINTE.tasto;let r=[0,2,4].map(i=>parseInt(v.substr(i,2),16));const hx=()=>"#"+r.map(x=>("0"+Math.round(x).toString(16)).slice(-2)).join("");
   for(let i=0;i<24&&_lum944(hx())>0.10;i++)r=r.map(x=>x*0.9);return hx();}
 /* il fondo delle quattro schede: la luce del club dall'alto e, appena accennate, le linee del campo in basso */

@@ -9210,10 +9210,10 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
         </div>
       )}
       {/* Header */}
-      <div style={{textAlign:"center",marginBottom:16,paddingTop:4}}>
-        <div style={{fontSize:46,marginBottom:6}}>🏅</div>
+      <div style={{textAlign:"center",marginBottom:_filo2940()?SP.md:16,paddingTop:4}}>
+        {_filo2940()?<Testa2940 piena={false} club={club} occhiello={"Stagione "+season+" · "+lg} titolo="Premi della stagione" ico="coppe"/>:<><div style={{fontSize:46,marginBottom:6}}>🏅</div>
         <h1 style={{fontSize:FS.subhead,fontWeight:900,margin:"0 0 4px",color:TH.text}}>Premi della stagione {season}</h1>
-        <p style={{color:TH.muted,fontSize:FS.small,margin:"0 0 4px"}}>Cerimonia di fine stagione · {lg}</p>
+        <p style={{color:TH.muted,fontSize:FS.small,margin:"0 0 4px"}}>Cerimonia di fine stagione · {lg}</p></>}
         {pWinsBoth&&<div style={{display:"inline-block",marginTop:6,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,color:TH.txAmber,fontWeight:900,fontSize:FS.small,padding:"4px 14px",borderRadius:RAD.xl}}>🌟 STAGIONE LEGGENDARIA!</div>}
         {premioIndiv49&&!promessa1504&&!pWinsBoth&&<div style={{display:"inline-block",marginTop:6,background:TH.bgBlue,border:"1px solid "+TH.bdBlue,color:TH.txBlue,fontWeight:900,fontSize:FS.small,padding:"4px 14px",borderRadius:RAD.xl}}>⭐ STAGIONE STRAORDINARIA!</div>}
         {promessa1504&&!pWinsBoth&&<div data-cpm="promessa1504" style={{display:"inline-block",marginTop:6,background:TH.bgPurple,border:"1px solid "+TH.bdPurple,color:TH.txPurple,fontWeight:800,fontSize:FS.small,padding:"4px 14px",borderRadius:RAD.xl}}>💎 Stagione da promessa</div>}
@@ -9458,7 +9458,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,0.85)",marginTop:4}}>{euro?.champion?"CAMPIONI D'EUROPA!":"CAMPIONI!"}</div>
         <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:2}}>{club?.n||""} · la città in festa</div>
       </div>
-      <button onClick={()=>setParata423(false)} style={{position:"absolute",bottom:26,left:"50%",transform:"translateX(-50%)",padding:"12px 34px",borderRadius:RAD.md,border:"none",background:"#7f1d2d",color:"#fff",fontWeight:800,fontSize:FS.bodyLg,boxShadow:"0 4px 18px rgba(0,0,0,0.5)"}}>Continua →</button>
+      <button onClick={()=>setParata423(false)} style={{position:"absolute",bottom:26,left:"50%",transform:"translateX(-50%)",padding:"12px 34px",borderRadius:RAD.md,border:"none",background:_filo2940()?TINTE.testo:"#7f1d2d",color:_filo2940()?TINTE.bg:"#fff",fontWeight:800,fontSize:FS.bodyLg,boxShadow:"0 4px 18px rgba(0,0,0,0.5)"}}>Continua →</button>
     </div>
   );
   // Find LEAGUE_PAIRS for current league to show destination labels
@@ -9668,8 +9668,8 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           traguardo; sotto, i quattro numeri della stagione (gol in oro). Sostituisce l'intestazione pastello e il riquadro stato+numeri:
           stessi dati (emoji/etichetta del traguardo, posizione su N, titolo del giornale, festeggiamenti), nessuno tolto. */}
       <section data-cpm="finestagione-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"6px 2px 0",marginBottom:_sb(SP.sm),marginTop:4}}>
-        <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase",color:TH.goldText}}>Stagione {season} · bilancio</span>
-        <h1 style={{margin:0,...fsTV(FS.display,FW.bold),textTransform:"uppercase",letterSpacing:"0.02em",color:TH.text,overflowWrap:"anywhere"}}>{playerPos+1}° in {club?.lg||"Pro"}</h1>
+        {_filo2940()?<Testa2940 piena={false} club={club} occhiello={"Stagione "+season+" · bilancio"} titolo={(playerPos+1)+"° in "+(club?.lg||"Pro")} vis={<TeamBadge team={club} size={44}/>}/>:<><span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase",color:TH.goldText}}>Stagione {season} · bilancio</span>
+        <h1 style={{margin:0,...fsTV(FS.display,FW.bold),textTransform:"uppercase",letterSpacing:"0.02em",color:TH.text,overflowWrap:"anywhere"}}>{playerPos+1}° in {club?.lg||"Pro"}</h1></>}
         <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name}{" · "}{(!via2549(2555)||isChampion||!_isEuroZone132)&&/* [giro 2555 · PO-2782] in zona Europa lo dice gia' «IN EUROPA!» qui sotto; il posto e' nel titolo */<><span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span>{" · "}</>}{via2549(2555)?"fra "+numTeams+" squadre":(playerPos+1)+"/"+numTeams}</span>
         <div style={{fontSize:FS.body,fontWeight:FW.bold,fontStyle:"italic",color:TH.text,marginTop:4}}>{headline}</div>
         {isChampion&&<div style={{marginTop:8,fontSize:FS.body,fontWeight:800,color:TH.goldText,letterSpacing:0.5}}>🎊 Campioni! La lega è vostra! 🎊</div>}
@@ -10119,12 +10119,12 @@ function ClubPresentationRiquadri({club,contractType,playerName,onContinue}){
   return(
     <div style={{width:"100%"}}>
       {/* Club hero banner */}
-      <div style={{width:"100%",background:`linear-gradient(135deg,${col}28,${col}0a)`,border:`1px solid ${col}55`,borderRadius:RAD.lg,padding:"18px 16px",textAlign:"center",marginBottom:12}}>
+      <div style={{width:"100%",background:_filo2940()?scena2797(club):`linear-gradient(135deg,${col}28,${col}0a)`,border:`1px solid ${col}55`,borderRadius:RAD.lg,padding:"18px 16px",textAlign:"center",marginBottom:12}}>
         <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:8,fontWeight:_W1380}}>🎉 Ufficiale</div>
         <TeamBadge team={club} size={64}/>
         <h1 style={{fontSize:FS.title,fontWeight:900,margin:"10px 0 2px",color:TH.text}}>{club?.n||club?.name}</h1>
         <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:6}}>{club?.lg||club?.nat||"Professionismo"}</div>
-        <div style={{fontSize:FS.caption,color:col,fontWeight:700,padding:"3px 10px",background:`${col}22`,borderRadius:RAD.sm,display:"inline-block"}}>{contractType}</div>
+        <div style={{fontSize:FS.caption,color:_filo2940()?TINTE.testo:col,fontWeight:700,padding:"3px 10px",background:_filo2940()?"rgba(0,0,0,0.28)":`${col}22`,borderRadius:RAD.sm,display:"inline-block"}}>{contractType}</div>
       </div>
       {/* Headline */}
       {!via2549(2646)/* [giro 2646 · PO-2873] nome del club e tipo di contratto sono nella fascia sopra. Rosso __CPM_NO_G2646 */&&<Card bg={TH.bgGreen} border="#bbf7d0" style={{marginBottom:10,padding:"10px 14px"}}>
@@ -10139,7 +10139,7 @@ function ClubPresentationRiquadri({club,contractType,playerName,onContinue}){
         </Card>
         <Card style={{padding:"10px 12px",textAlign:"center"}}>
           <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:3}}>Prestigio</div>
-          <div style={{fontSize:FS.title,fontWeight:900,color:col,lineHeight:1}}>{club?.p||60}</div>
+          <div style={{fontSize:FS.title,fontWeight:900,color:_filo2940()?TINTE.testo:col,lineHeight:1}}>{club?.p||60}</div>
         </Card>
       </div>
       {/* Coach quote */}

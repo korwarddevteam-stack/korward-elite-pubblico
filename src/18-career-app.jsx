@@ -9835,7 +9835,7 @@ const getThisWeekMatchday=()=>{
       <Figurina tipo="giocatore" chiave={player.name} nome={player.name} ruolo={player.position||"Attaccante"} col={c.c} col2={c.c2} larg={Math.min(260,Math.round(window.innerWidth*0.64))}/><div style={{color:"#e2e8f0",fontSize:FS.caption,fontWeight:FW.semibold}}>Tocca per chiudere</div></div>;
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
-    return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
+    return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+";--v2940:radial-gradient(120% 420px at 50% 0,"+tinta2797(c.c)+"73,transparent 100%),"+TINTE.bg+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
       {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
       {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}
@@ -10253,6 +10253,10 @@ const getThisWeekMatchday=()=>{
           ?{cardBg:"linear-gradient(135deg,#1a1204,#2a1e06)",cardBd:"1px solid rgba(245,196,66,0.55)",glow:"0 0 40px rgba(245,196,66,0.28)",kicker:"👑 Un Momento Leggendario",kickerCol:"rgba(253,224,71,0.85)",name:"#fff7e0",boxBd:"#f5c542",boxTxt:"#fde9b0",optTxt:"#fff7e0",optBd:"rgba(245,196,66,0.22)",optBdH:"rgba(245,196,66,0.65)",optBgH:"rgba(245,196,66,0.12)",memCol:"rgba(245,196,66,0.55)"}
           :_fil?{cardBg:TH.card,cardBd:"1px solid "+TINTE.oro,glow:"none",kicker:"Un momento che ricorderai",kickerCol:TINTE.oro,name:TINTE.testo,boxBd:TINTE.oro,boxTxt:TINTE.testo,optTxt:TINTE.testo,optBd:TINTE.sec,optBdH:TINTE.oro,optBgH:TINTE.tasto,memCol:TINTE.sec}/* [giro 2797] nel filo un colore solo per i momenti: l'oro */
           :{cardBg:"linear-gradient(135deg,#0f172a,#1a1535)",cardBd:"1px solid rgba(124,58,237,0.4)",glow:"none",kicker:"⚡ Un Momento Che Ricorderai",kickerCol:"rgba(165,180,252,0.7)",name:"#e0e7ff",boxBd:"#7c3aed",boxTxt:"#c7d2fe",optTxt:"#e0e7ff",optBd:"rgba(165,180,252,0.15)",optBdH:"rgba(165,180,252,0.5)",optBgH:"rgba(124,58,237,0.12)",memCol:"rgba(165,180,252,0.5)"};
+        if(_fil)return(<Modal open dismissable={false} width={420} foglio pannelloCpm="finestra230" testa={{occhiello:_epic?"Un momento leggendario":"Un momento che ricorderai",titolo:careerMomentModal.name||"Momento di carriera",vis:<Volto2797 tipo="giocatore" chiave={player.name} tinta={(player.club&&player.club.c)||"#8e1f33"} h={76} style={{margin:"0 0 -12px"}} ripiego={<Ico2797 k="storia" d={34}/>}/>}}>
+          <div style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.6,marginBottom:SP.lg}}>{resolveEvText(careerMomentModal.txt,player)}</div>
+          <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{(careerMomentModal.choices||[]).map((ch,i)=>(<button key={i} type="button" onClick={()=>handleCareerMoment(ch)} className="cpm-press cpm-focus" style={scelta2940()}>
+            <span style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.4}}>{ch.txt}</span>{ch.mem&&<span style={{display:"block",marginTop:3,fontSize:FS.small,color:TINTE.oro,lineHeight:1.35}}>{"Rimarrà nella storia: «"+ch.mem+"»"}</span>}</button>))}</div></Modal>);
         return(
         <div role="dialog" aria-modal="true" aria-label={careerMomentModal.name||"Momento di carriera"}/* [giro 1481] e' una finestra: lo dice ai lettori di schermo (e alle sonde, che la lasciavano aperta per settimane) */ className={"cpm-velo150"+(_g114()?" cpm-foglio114":"")}/* [giro 114 G184-07] il «momento» e' un foglio sul telefono */ style={{position:"fixed",inset:0,background:finestraOn230()?TH.scrim:"rgba(0,0,0,0.78)",zIndex:9998/* [7.999.49 parte A] era 10001: il toast del risultato (9999) restava sotto il velo */,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
           <Card data-cpm="finestra230" className="cpm-pan150" style={{maxWidth:420,width:"100%",padding:"24px",...(finestraOn230()?finestraStd():{background:_T.cardBg,border:_T.cardBd,boxShadow:_T.glow})}}>
@@ -10691,16 +10695,16 @@ const getThisWeekMatchday=()=>{
                 setPlayer(p=>({...p,offerta201:{o:{...o,_scad201:_sc},s:p.season||1,scad:_sc},log:[`📩 Offerta di ${o.club?.n||"un club"} in sospeso: la trovi nella scheda Agente fino alla settimana ${_sc}.`,...(p.log||[])].slice(0,60)}));
                 notify(`📩 L'offerta resta nella scheda Agente fino alla settimana ${_sc}.`,TH.primary);}}>{_fil?"⏳ Ci penso · resta in Affari fino alla sett. ":"⏳ Ci penso · resta in Agente fino alla sett. "}{_sc}</Btn>);})()}{/* [giro 201 · PO-428] */}
           </div>);
-        return(<Modal open dismissable={false} width={420} footer={_on1247?_az1247:undefined} pannelloCpm={_on1247?"offerta23":undefined}>
+        return(<Modal open dismissable={false} width={420} testa={_fil?{occhiello:transferOffer.isRenewal?"Proposta di rinnovo":"Offerta ufficiale",titolo:(transferOffer.club||{}).n,sotto:[((transferOffer.club||{}).nat||"")+" "+((transferOffer.club||{}).lg||"")],vis:<TeamBadge team={transferOffer.club||{}} size={48}/>,club:transferOffer.club}:undefined} footer={_on1247?_az1247:undefined} pannelloCpm={_on1247?"offerta23":undefined}>
           <div data-cpm={_on1247?"offerta23-corpo":"offerta23"}>
             {transferOffer.taglio913&&(<div data-cpm="taglio913" style={{fontSize:FS.caption,color:TH.txAmber,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,borderRadius:RAD.md,padding:"6px 10px",marginBottom:8,lineHeight:1.45}}>⏸ Rientri dopo un anno fermo: stipendio −{Math.round((1-transferOffer.taglio913.stip)*100)}% e club di un gradino più in basso.</div>)}{/* [giro 913] il taglio dichiarato */}
             {player.dreamClub&&(transferOffer.club.id===player.dreamClub.id||transferOffer.club.n===player.dreamClub.n)&&(
-              <div style={{background:"linear-gradient(135deg,#f59e0b,#d97706)",borderRadius:RAD.md,padding:"7px 12px",marginBottom:10,textAlign:"center"}}>
-                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#fff"}}>🌟 IL TUO CLUB DEI SOGNI!</div>
+              <div style={{background:_fil?TINTE.oro+"2b":"linear-gradient(135deg,#f59e0b,#d97706)",...(_fil?{border:"1px solid "+TINTE.oro}:{}),borderRadius:RAD.md,padding:"7px 12px",marginBottom:10,textAlign:"center"}}>
+                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:_fil?TINTE.oro:"#fff"}}>🌟 IL TUO CLUB DEI SOGNI!</div>
                 <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.85)",marginTop:2}}>Ci hai lavorato tutta la carriera. È arrivato il momento.</div>
               </div>
             )}
-            {(()=>{/* [PO-302 tappa 2b · V2Offerta] LA FASCIA DEL CLUB che offre: colore del club con le righe diagonali, stemma su piastrella,
+            {!_fil&&(()=>{/* [PO-302 tappa 2b · V2Offerta] LA FASCIA DEL CLUB che offre: colore del club con le righe diagonali, stemma su piastrella,
                 nome in carattere TV; inchiostro scelto per contrasto (inkSu945) come la fascia del Club. Stessi dati di prima (nome, nazione, lega). */
               const _oc=transferOffer.club||{},_cc=_oc.c||"#8e1f33",_ink=inkSu945(_cc);
               return(<section data-cpm="offerta-v2" style={{position:"relative",borderRadius:RAD.xl,overflow:"hidden",background:_cc,color:_ink,marginBottom:_sb(SP.sm)}}>
@@ -10985,6 +10989,16 @@ const getThisWeekMatchday=()=>{
         const _title=_ck==="cup"?"COPPA VINTA!":_ck==="euro"?"TRIONFO EUROPEO!":_ck==="nation"?"CAMPIONI!":"CAMPIONI!";
         const _accent=_ck==="cup"?"#f5c542":_ck==="euro"?"#93c5fd":_ck==="nation"?"#34d399":"#f5c542";
         const _conf=["#f5c542","#ef4444","#3b82f6","#22c55e","#ffffff","#f59e0b","#a855f7"];
+        if(_fil){const _cc=[(player.club&&player.club.c)||"#8e1f33",TINTE.oro,TINTE.testo,(player.club&&player.club.c2)||TINTE.oro];/* [giro 2940 · PO-3168] la festa nello stile del filo: i colori del club, l'oro, un tasto solo */
+          return(<div data-cpm="festa2940" role="dialog" aria-modal="true" aria-label={_title} style={{position:"fixed",inset:0,zIndex:9999,display:"flex",flexDirection:"column",padding:"max(24px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))",overflow:"hidden",background:fondo2797(player.club)}}>
+            {Array.from({length:34}).map((_,i)=>{const _w=6+(i%3)*3;return <div key={i} aria-hidden="true" style={{position:"absolute",top:0,left:((i*2.97)%100)+"%",width:_w,height:_w*1.6,background:_cc[i%4],opacity:0,borderRadius:RAD.xs,animation:`confettiFall ${2.4+(i%5)*0.5}s linear ${(i%7)*0.22}s infinite`}}/>;})}
+            <div style={{flex:"1 1 0",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:SP.sm,textAlign:"center",position:"relative",zIndex:2}}>
+              <div style={{animation:"trophyRise 1s ease-out forwards",color:TINTE.oro}}><Ico2797 k="coppe" d={132}/></div>
+              <div style={{...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",color:TINTE.oro}}>Stagione {titleCeleb.season}</div>
+              <div style={{...fsTV(FS.displayLg,FW.black),lineHeight:1.05,color:TINTE.testo,animation:"celebTitle 0.7s ease-out 0.3s both"}}>{{cup:"Coppa vinta!",euro:"Trionfo europeo!"}[_ck]||"Campioni!"}</div>
+              <div style={{...fsTV(FS.title,FW.bold),lineHeight:1.2,color:TINTE.testo}}>{titleCeleb.club}</div>
+              <div style={{fontSize:FS.body,color:TINTE.testo}}>{titleCeleb.name}</div></div>
+            <Btn v="primary" size="lg" fw data-cpm="festeggia251" onClick={()=>setTitleCeleb(null)} style={{position:"relative",zIndex:2}}>Festeggia</Btn></div>);}
         return(
         <div style={{position:"fixed",inset:0,background:"radial-gradient(ellipse at 50% 30%,rgba(20,16,8,0.92),rgba(4,6,14,0.97))",zIndex:9999,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,overflow:"hidden"}}>
           {/* coriandoli */}
@@ -11056,7 +11070,7 @@ const getThisWeekMatchday=()=>{
             <div style={{textAlign:"center",marginBottom:9}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{/* [giro 2557 · PO-2784] l'apertura dice le cose una volta: titolo su una riga; il corpo del passo non ripete l'icona e il nome gia' scritti nel titolo «Passo N di M». Rosso __CPM_NO_G2557 */via2549(2557)?"Apertura":"Settimana di apertura"} · Stagione {player.season||1}</div>
               <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:6}}>
-                {Array.from({length:tot}).map((_,i)=>(<span key={i} style={{width:i===stepN-1&&k?22:8,height:8,borderRadius:RAD.xs,background:i<stepN-1||!k?TH.success:i===stepN-1?TH.primary:TH.cardBorder,transition:"all .25s"}}/>))}
+                {Array.from({length:tot}).map((_,i)=>(<span key={i} style={{width:i===stepN-1&&k?22:8,height:8,borderRadius:RAD.xs,background:_fil?(i<=stepN-1||!k?TINTE.oro:TINTE.tasto):i<stepN-1||!k?TH.success:i===stepN-1?TH.primary:TH.cardBorder,transition:"all .25s"}}/>))}
               </div>
               <div style={{fontSize:FS.small,fontWeight:900,color:TH.text}}>{k?`Passo ${stepN} di ${tot} — ${OPENING_LBL[k]}`:"Tutto pronto!"}</div>
             </div>
