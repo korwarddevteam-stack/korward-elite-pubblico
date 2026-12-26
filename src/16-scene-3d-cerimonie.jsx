@@ -2604,7 +2604,67 @@ let _rCorrMF=null;
     r[k]=function(){if(k==='initTexture'&&_solo2d1636(arguments[0]))return;const pr=_rCorrMF;_rCorrMF=r;try{return F.apply(this,arguments);}finally{_rCorrMF=pr;}};}}catch(_e){}return r;};
   N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__mf2=true;THREE.WebGLRenderer=N;}catch(_e){}})();
 function staccaRendererMF(r){try{if(!r||!r.__regMF||(typeof window!=='undefined'&&window.__CPM_NO_GMF2))return 0;let n=0;for(const [w,f] of r.__regMF){const o=w.deref();if(o){try{o.removeEventListener('dispose',f);n++;}catch(_e){}}}r.__regMF=[];return n;}catch(_e){return 0;}}
-function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
+/* [giro 3033 · PO-3260, Antonio 26/12 «occhio ai tempi di caricamento delle scene 3D, a volte ci mettono davvero tanto»] LA SCHEDA GRAFICA NON RIPARTE
+   DA ZERO A OGNI SCENA. Misurato (carico-3033, 35 scene): ogni scena fuori partita apriva un contesto grafico nuovo e lo buttava in chiusura, quindi
+   ricompilava tutti i suoi programmi (come si disegnano pelle, stoffa, luci, folla) anche alla decima apertura: nella parata 12-13 s su 24-32.
+   Ora alla chiusura il contesto si PARCHEGGIA: tutto cio' che la scena ha caricato (trame, geometrie, bersagli) si cancella subito dalla scheda, lo
+   stato torna quello di un contesto appena nato e la tela si rimpicciolisce; restano solo i programmi gia' compilati. La scena dopo riceve un renderer
+   nuovo su quel contesto e chi chiede un programma con lo stesso identico testo riceve quello pronto. Un programma sta in mano a UN richiedente alla
+   volta (three ricorda per ciascuno i valori gia' mandati: in due si confonderebbero). Un contesto parcheggiato per tipo di tela (con e senza trasparenza: due al massimo); si butta quando comincia una
+   partita (la memoria del telefono serve a lei), quando l'app va sullo sfondo e se il telefono lo perde. Il controllo degli errori di compilazione, che
+   fermava la pagina a ogni programma, si fa una volta sola, quando il programma serve. Rosso __CPM_NO_G3033. Guardiano npm run carico-3033. */
+const R3033={posti:{},nuovi:0,riusi:0,link:0,pronti:0,buttati:0,attesa:0};try{if(typeof window!=='undefined')window.__CPM_R3033=R3033;}catch(_e){}
+const TETTO3033=160;/* programmi tenuti al massimo */
+function _g3033(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3033);}catch(_e){return true;}}
+function _impronta3033(s,h1){let h2=0x41c6ce57^h1;h1^=0xdeadbeef;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}return (h1>>>0).toString(36)+'.'+(h2>>>0).toString(36)+'.'+s.length;}
+function _contesto3033(attr){const cv=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');cv.style.display='block';const gl=cv.getContext('webgl2',attr);if(!gl)return null;
+  const P=Object.getPrototypeOf(gl),C={cv,gl,fermo:false,morto:false,prog:new Map(),n:0,ora:0,vivi:{},asc:[]};
+  for(const k of ['Texture','Buffer','Framebuffer','Renderbuffer','VertexArray','Sampler','Query']){const S=C.vivi[k]=new Set();gl['create'+k]=function(){const o=P['create'+k].call(gl);if(o)S.add(o);return o;};gl['delete'+k]=function(o){if(o)S.delete(o);return P['delete'+k].call(gl,o);};}
+  const via=e=>{try{P.deleteProgram.call(gl,e.p);}catch(_e){}const L=C.prog.get(e.k),i=L?L.indexOf(e):-1;if(i>=0){L.splice(i,1);C.n--;if(!L.length)C.prog.delete(e.k);}};
+  C.sfoltisci=()=>{if(C.n<=TETTO3033)return;const F=[];C.prog.forEach(L=>L.forEach(e=>{if(!e.preso)F.push(e);}));F.sort((a,b)=>a.uso-b.uso);while(C.n>TETTO3033&&F.length)via(F.shift());};
+  gl.createShader=t=>({t,s:''});gl.shaderSource=(h,s)=>{h.s=s;};gl.compileShader=()=>{};gl.deleteShader=()=>{};gl.getShaderInfoLog=()=>'';gl.getShaderParameter=()=>true;
+  gl.createProgram=()=>({sh:[],a0:[],e:null});gl.attachShader=(p,h)=>{p.sh.push(h);};gl.bindAttribLocation=(p,i,n)=>{p.a0.push(i+n);p.b=p.b||[];p.b.push([i,n]);};
+  gl.linkProgram=p=>{let h=7;const k=p.sh.map(x=>x.t+_impronta3033(x.s,h++)).join('|')+'|'+p.a0.join();let L=C.prog.get(k);if(!L)C.prog.set(k,L=[]);let e=L.find(x=>!x.preso);
+    if(!e){const r=P.createProgram.call(gl),v=[];for(const x of p.sh){const z=P.createShader.call(gl,x.t);P.shaderSource.call(gl,z,x.s);P.compileShader.call(gl,z);P.attachShader.call(gl,r,z);v.push(z);}
+      for(const [i,n] of p.b||[])P.bindAttribLocation.call(gl,r,i,n);P.linkProgram.call(gl,r);e={k,p:r,v,par:new Map(),u:[],a:[],l:new Map(),al:new Map()};L.push(e);C.n++;R3033.link++;}else R3033.pronti++;
+    e.preso=p;e.uso=++C.ora;p.e=e;p.sh=[];};
+  const guarda=e=>{if(!e.v)return;const v=e.v,t0=performance.now();e.v=null;try{if(!P.isContextLost.call(gl)&&P.getProgramParameter.call(gl,e.p,gl.LINK_STATUS)===false)console.error('THREE.WebGLProgram: shader error: ',P.getProgramInfoLog.call(gl,e.p),...v.map(z=>P.getShaderInfoLog.call(gl,z)));}catch(_e){}for(const z of v)P.deleteShader.call(gl,z);R3033.attesa+=performance.now()-t0;};
+  const un=(M,k,f)=>{if(!M.has(k))M.set(k,f());return M.get(k);};
+  gl.getProgramInfoLog=()=>'';gl.getProgramParameter=(p,q)=>{const e=p.e;if(!e)return q===gl.LINK_STATUS?false:0;guarda(e);return un(e.par,q,()=>P.getProgramParameter.call(gl,e.p,q));};
+  gl.getActiveUniform=(p,i)=>p.e?(p.e.u[i]||(p.e.u[i]=P.getActiveUniform.call(gl,p.e.p,i))):null;gl.getActiveAttrib=(p,i)=>p.e?(p.e.a[i]||(p.e.a[i]=P.getActiveAttrib.call(gl,p.e.p,i))):null;
+  gl.getUniformLocation=(p,n)=>p.e?un(p.e.l,n,()=>P.getUniformLocation.call(gl,p.e.p,n)):null;gl.getAttribLocation=(p,n)=>p.e?un(p.e.al,n,()=>P.getAttribLocation.call(gl,p.e.p,n)):-1;
+  gl.useProgram=p=>P.useProgram.call(gl,p&&p.e?p.e.p:null);gl.deleteProgram=p=>{if(p&&p.e){if(p.e.preso===p)p.e.preso=null;p.e=null;C.sfoltisci();}};
+  gl.isContextLost=()=>C.fermo||P.isContextLost.call(gl);/* per chi l'ha lasciato, un contesto parcheggiato e' chiuso */
+  const add=cv.addEventListener,rem=cv.removeEventListener;cv.addEventListener=function(t,f,o){C.asc.push([t,f,o]);return add.call(cv,t,f,o);};
+  add.call(cv,'webglcontextlost',()=>{C.prog.clear();C.n=0;C.morto=true;C.togli();});add.call(cv,'webglcontextrestored',()=>{C.prog.clear();C.n=0;});
+  C.togli=()=>{if(R3033.posti[C.ch]===C)delete R3033.posti[C.ch];};C.butta=()=>{C.morto=true;C.fermo=true;C.togli();R3033.buttati++;try{const x=P.getExtension.call(gl,'WEBGL_lose_context');if(x)x.loseContext();}catch(_e){}};
+  C.pulisci=()=>{for(const [t,f,o] of C.asc)try{rem.call(cv,t,f,o);}catch(_e){}C.asc=[];try{_ev1035.delete(cv);_lasciaGl2482(gl);}catch(_e){}
+    C.prog.forEach(L=>L.forEach(e=>{if(e.preso)e.preso.e=null;e.preso=null;}));
+    const G=gl;G.useProgram(null);G.bindVertexArray(null);for(const t of [G.FRAMEBUFFER,G.DRAW_FRAMEBUFFER,G.READ_FRAMEBUFFER])G.bindFramebuffer(t,null);G.bindRenderbuffer(G.RENDERBUFFER,null);
+    for(let i=G.getParameter(G.MAX_COMBINED_TEXTURE_IMAGE_UNITS)-1;i>=0;i--){G.activeTexture(G.TEXTURE0+i);for(const t of [G.TEXTURE_2D,G.TEXTURE_CUBE_MAP,G.TEXTURE_3D,G.TEXTURE_2D_ARRAY])G.bindTexture(t,null);G.bindSampler(i,null);}
+    for(const t of [G.ARRAY_BUFFER,G.ELEMENT_ARRAY_BUFFER,G.PIXEL_PACK_BUFFER,G.PIXEL_UNPACK_BUFFER,G.UNIFORM_BUFFER])G.bindBuffer(t,null);
+    for(const k in C.vivi){const S=C.vivi[k];for(const o of S)P['delete'+k].call(gl,o);S.clear();}
+    for(let i=G.getParameter(G.MAX_VERTEX_ATTRIBS)-1;i>=0;i--){G.disableVertexAttribArray(i);G.vertexAttribDivisor(i,0);}
+    for(const t of [G.BLEND,G.CULL_FACE,G.DEPTH_TEST,G.POLYGON_OFFSET_FILL,G.SAMPLE_ALPHA_TO_COVERAGE,G.SAMPLE_COVERAGE,G.SCISSOR_TEST,G.STENCIL_TEST,G.RASTERIZER_DISCARD])G.disable(t);G.enable(G.DITHER);
+    G.blendColor(0,0,0,0);G.blendEquation(G.FUNC_ADD);G.blendFunc(G.ONE,G.ZERO);G.colorMask(true,true,true,true);G.depthMask(true);G.stencilMask(0xffffffff);G.depthFunc(G.LESS);G.depthRange(0,1);G.stencilFunc(G.ALWAYS,0,0xffffffff);G.stencilOp(G.KEEP,G.KEEP,G.KEEP);
+    G.cullFace(G.BACK);G.frontFace(G.CCW);G.lineWidth(1);G.polygonOffset(0,0);G.clearColor(0,0,0,0);G.clearDepth(1);G.clearStencil(0);G.drawBuffers([G.BACK]);G.readBuffer(G.BACK);
+    for(const [k,v] of [['PACK_ALIGNMENT',4],['UNPACK_ALIGNMENT',4],['UNPACK_FLIP_Y_WEBGL',false],['UNPACK_PREMULTIPLY_ALPHA_WEBGL',false],['UNPACK_COLORSPACE_CONVERSION_WEBGL',G.BROWSER_DEFAULT_WEBGL],['UNPACK_ROW_LENGTH',0],['UNPACK_IMAGE_HEIGHT',0],['UNPACK_SKIP_PIXELS',0],['UNPACK_SKIP_ROWS',0],['UNPACK_SKIP_IMAGES',0],['PACK_ROW_LENGTH',0],['PACK_SKIP_PIXELS',0],['PACK_SKIP_ROWS',0]])G.pixelStorei(G[k],v);
+    C.sfoltisci();if(cv.parentNode)cv.parentNode.removeChild(cv);for(const a of [...cv.attributes])if(a.name!=='width'&&a.name!=='height')cv.removeAttribute(a.name);cv.style.display='block';cv.width=cv.height=1;G.activeTexture(G.TEXTURE0);G.viewport(0,0,1,1);G.scissor(0,0,1,1);G.flush();};
+  return C;}
+function butta3033(){try{for(const k of Object.keys(R3033.posti))R3033.posti[k].butta();}catch(_e){}}
+try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)butta3033();});}catch(_e){}
+(function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__r3033)return;const O=THREE.WebGLRenderer;
+  const N=function(o){const q=o||{},extra=Object.keys(q).some(k=>k!=='antialias'&&k!=='alpha');
+    if(extra||!_g3033()||typeof WebGL2RenderingContext==='undefined'||typeof document==='undefined'){butta3033();return new O(o);}/* la partita (powerPreference) e chi porta la sua tela hanno il loro contesto */
+    const ch=(q.alpha?1:0)+'.'+(q.antialias?1:0);let C=R3033.posti[ch]||null;delete R3033.posti[ch];if(C&&(C.morto||C.cv.isConnected)){C.butta();C=null;}
+    if(C){C.fermo=false;R3033.riusi++;C.cv.width=300;C.cv.height=150;C.gl.viewport(0,0,300,150);C.gl.scissor(0,0,300,150);}
+    else{try{C=_contesto3033({alpha:!!q.alpha,depth:true,stencil:true,antialias:!!q.antialias,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'default',failIfMajorPerformanceCaveat:false});}catch(_e){C=null;}if(!C)return new O(o);C.ch=ch;R3033.nuovi++;}
+    const r=new O({antialias:!!q.antialias,alpha:!!q.alpha,canvas:C.cv,context:C.gl});r.debug.checkShaderErrors=false;let mio=true;
+    r.__posa3033=()=>{if(!mio)return;mio=false;for(const k of ['render','compile','setRenderTarget','initTexture','clear','setSize','setPixelRatio','setViewport','setScissor','readRenderTargetPixels'])if(typeof r[k]==='function')r[k]=()=>{};
+      if(C.morto||!_g3033()||C.gl.isContextLost()){C.butta();return;}try{C.pulisci();C.fermo=true;const p=R3033.posti[C.ch];R3033.posti[C.ch]=C;if(p&&p!==C)p.butta();}catch(_e){C.butta();}};
+    r.forceContextLoss=()=>r.__posa3033();return r;};
+  N.prototype=O.prototype;for(const k of Object.keys(O))N[k]=O[k];N.__r3033=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+function chiudiContestoMF(r){try{staccaRendererMF(r);if(!r||(typeof window!=='undefined'&&window.__CPM_NO_GMF1))return false;if(r.__posa3033){r.__posa3033();return true;}/* [giro 3033] subito: la scena che si apre adesso lo trova gia' libero */setTimeout(()=>{try{if(r.forceContextLoss)r.forceContextLoss();}catch(_e){}},0);return true;}catch(_e){return false;}}
 function _rilascia276(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G276)return 0;const t=_MASC240.u.value;if(t&&t.isTexture){t.dispose();return 1;}return 0;}catch(_e){return 0;}}
 const _g414=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G414);
 /* [giro 2453 · PO-2680, Antonio 24/12 «migliora tutti i dettagli 3D»] CALZETTONI UGUALI PER TUTTA LA SQUADRA. La tinta della pelle riconosce la pelle dalla
