@@ -16,7 +16,7 @@ const SCENA_S = +(process.env.CPM_SCENA_S || 4.5);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function pagina() {
   const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 3 : 1 }); await installCdnRoutes(page);
-  await page.addInitScript((r) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G1022 = 1; window.__CPM_W1022 = []; }, ROSSO);
+  await page.addInitScript((r) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_NO_G2404 = 1; /* coi pugni il pallone vola via per scelta: qui si giudica la presa */ if (r) window.__CPM_NO_G1022 = 1; window.__CPM_W1022 = []; }, ROSSO);
   await openMatch(page, port);
   await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {});
   await sleep(600); return page;
@@ -51,7 +51,9 @@ for (let i = 0; i < scelte.length; i++) {
     const bx = await page.evaluate(() => { const s = window.__CPM_STATE(); const c = document.querySelector('canvas').getBoundingClientRect(); return { x: c.x + (s.ball.ndc.x + 1) / 2 * c.width, y: c.y + (1 - s.ball.ndc.y) / 2 * c.height }; }).catch(() => null);
     if (bx) await page.screenshot({ path: `${FOTO}/presa-${ROSSO ? 'prima' : 'dopo'}-gi${gi}-vicino.jpg`, type: 'jpeg', quality: 85, clip: { x: Math.max(0, Math.min(412 - 150, bx.x - 75)), y: Math.max(0, Math.min(915 - 150, bx.y - 90)), width: 150, height: 150 } }).catch(() => {}); }
   /* la coda: dall'ultimo terzo della finestra di scena in poi (il cross e' arrivato da tempo: volo 0,8-1,6 s) */
-  const coda = camp.filter(c => c.t >= SCENA_S * 0.55 && c.gx != null);
+  let coda = camp.filter(c => c.t >= SCENA_S * 0.55 && c.gx != null);
+  /* dal giro 2404 il volo di alcuni cross e' piu' lungo: se all'inizio della coda il pallone e' ancora in aria si conta dal suo arrivo dal portiere (se non arriva mai la coda resta intera) */
+  { const i = coda.findIndex(c => c.bh >= 0.6 && Math.hypot(c.bx - c.gx, (c.by - c.gy) * 0.68) <= 0.9); if (i > 0 && i <= coda.length / 3) coda = coda.slice(i); }
   const d = coda.map(c => ({ h: c.bh, d: Math.hypot(c.bx - c.gx, (c.by - c.gy) * 0.68) }));
   const inMano = d.filter(x => x.h >= 0.6 && x.d <= 0.9).length;
   const row = { gi, n: coda.length, inMano, dMed: d.length ? +d.map(x => x.d).sort((a, b) => a - b)[Math.floor(d.length / 2)].toFixed(2) : null, gkFuori: coda.length ? +(98.6 - coda.map(c => c.gx).sort((a, b) => a - b)[Math.floor(coda.length / 2)]).toFixed(2) : null, hMed: d.length ? +d.map(x => x.h).sort((a, b) => a - b)[Math.floor(d.length / 2)].toFixed(2) : null, kind: gk && gk.kind, t: gk && gk.t };
