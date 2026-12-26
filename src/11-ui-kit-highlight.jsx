@@ -822,7 +822,7 @@ function Stato1260({tipo="vuoto",icona,titolo,testo,quando,requisito,avanz,azion
       {testo&&<span className="cpm-leggi289" style={{fontSize:compatto?FS.caption:FS.small,color:TH.muted,lineHeight:1.45}}>{testo}</span>}
       {requisito&&<span style={{fontSize:FS.caption,fontWeight:FW.semibold,color:T.acc,lineHeight:1.4}}>{requisito}{avanz?<span className="cpm-num"> · {avanz[0]} di {avanz[1]}</span>:null}</span>}
       {avanz&&<span aria-hidden="true" style={{display:"block",height:4,borderRadius:RAD.pill,background:TH.track||TH.cardBorder,overflow:"hidden",marginTop:2}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,Math.round(avanz[0]/Math.max(1,avanz[1])*100)))+"%",background:T.acc}}/></span>}
-      {quando&&<span style={{alignSelf:"flex-start",display:"inline-flex",alignItems:"center",gap:4,marginTop:2,padding:"2px 8px",borderRadius:RAD.pill,border:"1px solid "+T.acc,color:T.acc,...fsTV(FS.caption,FW.semibold)}}>⏳ {quando}</span>}
+      {quando&&<span style={{alignSelf:"flex-start",display:"inline-flex",alignItems:"center",gap:4,marginTop:2,padding:"2px 8px",borderRadius:RAD.pill,border:"1px solid "+T.acc,color:T.acc,...fsTV(FS.caption,FW.semibold)}}>{typeof _F2794==="function"&&_F2794()?"":"⏳ "}{quando}</span>}
       {azione&&<span style={{marginTop:SP.xs}}>{azione}</span>}
     </span>
   </div>);
