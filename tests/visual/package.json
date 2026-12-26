@@ -259,6 +259,7 @@
     "testa-distanza-2931": "node testa-distanza-2931.mjs",
     "raso-palo-2932": "node raso-palo-2932.mjs",
     "testa-murata-2933": "node testa-murata-2933.mjs",
+    "gira-pallone-2934": "node gira-pallone-2934.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
     "testa-libera-2866": "node testa-libera-2866.mjs",
     "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
