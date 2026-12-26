@@ -664,10 +664,10 @@ function calcSquadRole(player){
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
   return'primavera';})();
-  if(typeof window!=='undefined'&&window.__CPM_NO_G2437)return _r0;
-  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp)return _r0;
+  if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437R))return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp||(player.age||25)>30)return _r0;/* [ritaratura 25/12] chi e' in calo (31+) non ha il posto minimo: difficolta-156 fase «declino» */
   const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
-  const _pav=_mg>=-3?'titolare':_mg>=-10?'rotazione':_mg>=-18?'riserva':'primavera';
+  const _pav=_mg>=-3?'rotazione':_mg>=-12?'riserva':'primavera';/* [ritaratura 25/12] il posto minimo non rende MAI titolare: evita solo la Primavera (difficolta-156) */
   return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
