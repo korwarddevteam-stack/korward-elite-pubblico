@@ -3182,6 +3182,18 @@ function _g2667(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G266
 /* [giro 2894 · PO-3121] I CALZONCINI HANNO LA BANDA DEL CLUB. Maglia, calzettoni e tuta portano i colori del club, i calzoncini erano una macchia tinta unita. Banda di 2,6 cm lungo il fianco, a cavallo
    della cucitura, nel secondo colore del club se stacca dalla stoffa, altrimenti in quello della maglia (bianco con giallo: rosso); cuciture ai due bordi e doppia all'orlo. Usa il posto dell'accento dello
    sponsor (s1925), che sui calzoncini era vuoto: stesso shader, nessuna trama nuova. Solo chi ha un numero (arbitro e pigiama no). Rosso __CPM_NO_G2894 */
+/* [giro 2927 · PO-3154 «cura tutte le scene 3d»] I CALZONCINI DI CHI E' SEDUTO HANNO IL CAVALLO. Fra le due cosce la stoffa era una tavola piatta (lettino, spogliatoio, panchina): niente ombra fra le gambe,
+   niente cucitura, niente pieghe. Sulla forma a riposo: ombra sulla faccia interna delle cosce e attorno al cavallo, cucitura al centro davanti e dietro, cucitura interna della gamba, pieghe che partono dal
+   cavallo. In piedi quasi tutto resta nascosto fra le gambe. Stesso shader dei calzoncini, nessuna trama e nessun programma nuovo. Rosso __CPM_NO_G2927 */
+const _g2927=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2927);}catch(_e){return true;}};
+const _CAVALLO2927=`if(fr1799&&c.y<0.90){vec2 a27=vec2(ax-0.115,c.z+0.02);float in27=smoothstep(0.35,0.98,-a27.x/max(length(a27),1e-4))*smoothstep(0.745,0.70,c.y);
+	vec2 k27=vec2(ax,c.y-0.728);float r27=length(k27),an27=atan(k27.y,max(ax,1e-4));
+	float pi27=(0.5+0.5*cos(an27*6.5+0.4+1.3*clamp(c.x*18.0,-1.0,1.0)+9.0*r27))*smoothstep(0.012,0.040,r27)*(1.0-smoothstep(0.060,0.135,r27));
+	float cr27=1.0-smoothstep(0.0,0.050,r27);
+	diffuseColor.rgb*=(1.0-0.42*in27)*(1.0-0.20*pi27)*(1.0-0.22*cr27);
+	cu=max(cu,smoothstep(0.758,0.778,c.y)*riga1741(c.x,0.0014));
+	cu=max(cu,smoothstep(0.735,0.720,c.y)*step(ax,0.075)*riga1741(c.z-0.004,0.0011));}
+	`;
 const _g2894=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2894);
 function banda2894(shorts,c2,maglia){if(!_g2894())return null;const q=h=>{const m=/^#?([0-9a-f]{6})/i.exec(String(h||''));if(!m)return null;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];},S=q(shorts);if(!S)return null;
   const l=v=>0.2126*v[0]+0.7152*v[1]+0.0722*v[2],C=[c2,maglia].map(h=>({h,v:q(h)})).filter(e=>e.v).map(e=>({h:e.h,l:Math.abs(l(e.v)-l(S)),d:Math.hypot(e.v[0]-S[0],e.v[1]-S[1],e.v[2]-S[2])}));
@@ -3205,7 +3217,7 @@ function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__C
 	${scr&&scr.arb&&mg?'if(fr1799)arb1790(diffuseColor.rgb,c,k1742[0]*diffuse);':''}
 	${!scr?'':mg?`if(!fr1799){}else if(c.z<-0.03){scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.117)/0.205),128.0,256.0);scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.342)/0.066),0.0,64.0);}else if(c.z>0.0)scr1742(diffuseColor.rgb,${_g1925()?`vec2(0.5+c.x/${_FASCIA1925.x.toFixed(3)},(c.y-${_FASCIA1925.y.toFixed(3)})/${_FASCIA1925.h.toFixed(3)})`:'vec2(0.5+c.x/0.20,(c.y-1.242)/0.05)'},64.0,128.0);`
       :`if(c.z>-0.01)scr1742(diffuseColor.rgb,vec2(0.5+(c.x-0.125)/0.13,(c.y-0.589)/0.085),128.0,256.0);${_g1925()?'if(fr1799&&s1925.x>=0.0&&ax>0.12){float b94=abs(c.z+0.02)-0.013;diffuseColor.rgb=mix(diffuseColor.rgb,s1925*diffuse,clamp(0.5-b94/max(fwidth(c.z),1e-5),0.0,1.0));cu=max(cu*step(0.0,b94),0.8*riga1741(b94-0.0025,0.0008));}if(s1925.x>=0.0)cu=max(cu,0.7*riga1741(c.y-0.5965,0.0008));':''}`}
-	diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
+	${mg||!_g2927()?'':_CAVALLO2927}diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
 	${!_g2667()?'':mg?'if(!fr1799)diffuseColor.rgb*=0.46;':'if(!fr1799)diffuseColor.rgb*=mix(0.62,0.30,clamp((c.y-0.575)/0.09,0.0,1.0));'/* giro 2667: dentro il vestito c'e' ombra */}
 	vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),cx=dFdx(c),cy=dFdy(c);float k7=length(sx)/max(length(cx),1e-6);${typeof window!=='undefined'&&window.__CPM_NO_G1799?'':'k7=min(k7,3.0);/* giro 1799: sui triangoli sottilissimi il rapporto esplodeva e la luce impazziva */'}
 	${mg||!_g2667()?'':'if(fr1799&&c.y<0.63){vec3 r67=cross(cx,cy);r67/=max(length(r67),1e-9);vec2 a67=vec2(ax-0.115,c.z+0.02);float d67=max(smoothstep(0.35,0.85,-r67.y),smoothstep(0.1,0.6,-dot(vec2(r67.x*sign(c.x),r67.z),a67/max(length(a67),1e-4))));diffuseColor.rgb*=1.0-0.42*d67*(1.0-smoothstep(0.60,0.63,c.y));}'/* giro 2667: lo spessore dell'orlo che guarda la gamba, letto sulla forma a riposo */}
@@ -3912,6 +3924,19 @@ const _g1902=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1902);
 const _g2890=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2890);
 const _g2891=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2891);
 const _g2892=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2892);
+/* [giro 2926 · PO-3153] GLI ABITI HANNO ANCHE LA SCHIENA. In infermeria e dal fisioterapista chi cura si vede sempre di lato e di spalle, e li' camice, polo e giacca erano una maglia liscia: tutto il disegno
+   stava davanti. Ora: colletto rivoltato con la sua ombra, sprone, cuciture dei fianchi; il camice ha la martingala con due bottoni e la piega sotto, la giacca la cucitura di mezzo, due riprese e
+   lo spacco. Stesse trame di prima. d 2 = solo dietro. Rosso __CPM_NO_G2926 */
+const _g2926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2926);
+function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x,f),c,2),dl=st==='giacca'?0.50:0.66,dm=st==='giacca'?0.74:0.84,CO=st==='polo'?P:mul(G,st==='giacca'?1.10:0.99);
+  const riga=g=>{dt((x,f)=>Math.abs(g(x,f))-0.0085,mul(G,dm+0.08));dt((x,f)=>Math.abs(g(x,f))-0.0030,mul(G,dl));};
+  /* cucitura del fianco, dall'orlo all'ascella */q((f,a)=>Math.max(Math.abs(a-1.50)-0.030,f-0.74),mul(G,dm+0.06),2);q((f,a)=>Math.max(Math.abs(a-1.50)-0.012,f-0.74),mul(G,dl+0.08),2);
+  if(st!=='giacca'){const sp=(x,f)=>f-(0.775+0.55*x*x);dt((x,f)=>Math.max(Math.abs(sp(x,f)+0.004)-0.0090,x-0.33),mul(G,dm+0.06));dt((x,f)=>Math.max(Math.abs(sp(x,f))-0.0032,x-0.33),mul(G,dl+0.04));}
+  if(st==='camice'){const pz=(x,f)=>Math.max(x-0.0030-0.012*Math.max(0,(0.36-f)/0.36),f-0.36);dt((x,f)=>pz(x,f)-0.012,mul(G,0.88));dt(pz,mul(G,0.62));
+    const mt=(x,f)=>Math.max(Math.abs(f-0.385)-0.031,x-0.135);dt((x,f)=>mt(x,f+0.012),mul(G,0.74));dt(mt,G);dt((x,f)=>Math.abs(mt(x,f))-0.0028,mul(G,0.60));dt((x,f)=>Math.abs(mt(x,f)+0.0105)-0.0014,mul(G,0.80));
+    dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0130,mul(G,0.58));dt((x,f)=>Math.hypot(x-0.112,f-0.385)-0.0095,[226,230,235]);}
+  if(st==='giacca'){for(const [w,k] of [[0.0095,dm+0.08],[0.0038,dl]])dt((x,f)=>Math.max(x-w,f-0.90),mul(G,k));riga((x,f)=>f>0.80?1:x-(0.098+0.055*Math.pow(Math.abs(f-0.42)/0.42,2)));dt((x,f)=>Math.max(x-0.0055,f-0.20),mul(G,0.40));}
+  const co=(x,f)=>Math.max(x-0.150,(0.905+0.9*x*x)-f);dt((x,f)=>co(x,f)-0.014,mul(G,dm));dt((x,f)=>co(x,f)-0.0040,mul(st==='polo'?P:G,dl-0.04));dt(co,CO);dt((x,f)=>Math.abs(co(x,f)+0.0110)-0.0015,mul(CO,st==='polo'?0.72:0.84));}
 function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(255,v*k))),L=[],q=(f,c,d)=>L.push({f,c,d}),sc=mul(G,0.62),ch=G.map(v=>Math.min(255,v*1.2+9));
   const V=(vb,am)=>f=>f>vb?am*Math.pow((f-vb)/(1-vb),0.85):-(vb-f)*2,ret=(a0,f0,la,lf)=>(f,a)=>Math.max(Math.abs(a-a0)-la,(Math.abs(f-f0)-lf)*2),solo=(s,g)=>(f,a,t)=>t*s>0?g(f,a):1;
   const bordo=(g,w)=>(f,a,t)=>Math.abs(g(f,a,t))-w,croce=(a0,f0)=>solo(1,(f,a)=>Math.min(ret(a0,f0,0.075,0.012)(f,a),ret(a0,f0,0.026,0.036)(f,a)));
@@ -3935,7 +3960,7 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
     q((f,a,t,x)=>Math.max(Math.abs((t<0?-x:x)+0.043*Math.sqrt(Math.max(0,Math.min(1,(vb-f)/0.10))))-0.0028,f-vb),mul(G,0.45),1);for(const fb of [0.37,0.19]){q((f,a,t,x)=>Math.hypot((t<0?-x:x)+0.020,f-fb)-0.0125,[20,20,24],1);q((f,a,t,x)=>Math.hypot((t<0?-x:x)+0.0215,f-fb-0.002)-0.0065,[58,60,68],1);}/* chiusura e bottoni del 2857 */
     q((f,a)=>Math.max(Math.abs(a-0.80)-0.24,Math.abs(f-0.22)-0.007),mul(G,0.5),1);
     q((f,a,t,x)=>t<0?Math.max(Math.abs(x-0.165)-0.036,Math.abs(f-0.676)-0.006):1,W,1);q((f,a,t,x)=>t<0?Math.max(Math.abs(x-0.165)-0.042,Math.abs(f-0.664)-0.007):1,mul(G,0.66),1);/* taschino col fazzoletto piegato dritto */
-    q((f,a)=>0.955-f,sc,2);return L;}
+    if(_g2926())_schiena2926(C,{G,P},q,mul);else q((f,a)=>0.955-f,sc,2);return L;}
   if((C.stile==='giubbotto'||C.stile==='felpa'||C.stile==='maglione')&&_g2892()){/* [giro 2892 · PO-3119] giubbotto, felpa e maglione (giornalisti, tifosi) sul piano del petto come il 2890: il giubbotto era un pullover con una striscia
        bianca al centro, senza colletto ne' cerniera; la felpa non aveva il cappuccio davanti; orli e colli senza le coste della maglia. Rosso __CPM_NO_G2892. */
     const ds=(g,c,k)=>q((f,a,t,x)=>g(t<0?-x:x,f),c,k||1),onda=(v,p)=>Math.abs(((v/p)%1+1)%1-0.5)*p,coste=(h,k)=>{q(f=>f-h,mul(G,k));q((f,a)=>Math.max(onda(a,0.085)-0.014,f-h),mul(G,k*0.80));q(f=>Math.abs(f-h)-0.0028,mul(G,k*0.62));};
@@ -3968,7 +3993,7 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
       ds((x,f)=>Math.max(Math.abs(x)-0.024,ap-f),mul(G,0.94));ds((x,f)=>Math.abs(Math.max(Math.abs(x)-0.024,ap-f))-0.0028,mul(G,0.66));ds((x,f)=>Math.max(Math.abs(x+0.024)-0.004,ap-f),mul(G,0.60));/* abbottonatura */
       for(const fb of [0.735,0.785])ds((x,f)=>Math.hypot(x,f-fb)-0.0085,mul(P,0.80));
       d((x,f)=>foglia(x,f)-0.010,mul(G,0.80));d(foglia,P);d(max(filo(foglia,0.0022),(x,f)=>foglia(x,f)),ch2);d((x,f)=>Math.abs(foglia(x,f)+0.010)-0.0018,mul(P,1.35));/* colletto con l'impuntura */
-      q((f,a,t,x)=>Math.max(x-0.128,0.93-f),P,2);q((f,a,t,x)=>Math.max(x-0.128,Math.abs(f-0.93)-0.003),ch2,2);
+      if(_g2926())_schiena2926(C,{G,P},q,mul);else{q((f,a,t,x)=>Math.max(x-0.128,0.93-f),P,2);q((f,a,t,x)=>Math.max(x-0.128,Math.abs(f-0.93)-0.003),ch2,2);}
       q((f,a)=>Math.max(Math.abs(a-Math.PI/2)-0.075,f-0.80),P);/* riga sul fianco */q(f=>Math.abs(f-0.030)-0.0025,mul(G,0.74));ds(cr(0.155,0.705),[205,32,44]);return L;}
     const vb=0.55,w=f=>f>vb?0.082*Math.pow((f-vb)/0.37,0.80):-(vb-f),scollo=(x,f)=>(x-w(f))*0.97,gola=x=>0.858-(x-0.06)*0.55,punta=(x,f)=>(f-gola(x))*0.88,risv=max(hp(0.020,vb-0.02,0.150,0.780),punta,(x,f)=>vb-0.02-f),
       colG=max((x,f)=>x-0.122-(f-0.82)*0.12,(x,f)=>gola(x)+Math.max(0,x-0.086)*0.95-f),l1=mul(G,0.86),l2=mul(G,0.62);
@@ -3977,8 +4002,8 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
     const f1=hp(0.004,0.905,0.040,0.800),f2=hp(0.040,0.800,0.112,0.872),foglia=(x,f)=>Math.max(f1(x,f),f2(x,f),scollo(x,f));d((x,f)=>Math.max(Math.abs(x)-0.0022,vb-f,f-0.89),mul(W,0.70));
     d((x,f)=>Math.max(f1(x,f)-0.008,f2(x,f)-0.008,scollo(x,f)),mul(W,0.84));d((x,f)=>Math.max(f1(x,f)-0.0028,f2(x,f)-0.0028,scollo(x,f)),mul(W,0.58));d(foglia,W);/* camicia col colletto aperto */
     ds((x,f)=>Math.max(Math.abs(x+0.043*Math.sqrt(Math.max(0,Math.min(1,(vb-f)/0.10))))-0.0028,f-vb),l2);for(const fb of [0.46,0.34,0.22]){ds((x,f)=>Math.hypot(x+0.018,f-fb)-0.0125,mul(G,0.60));ds((x,f)=>Math.hypot(x+0.018,f-fb)-0.0090,[226,230,235]);}
-    const tasca=(x0,f0,lx,lf)=>{ds((x,f)=>Math.abs(rett(x0,f0,lx,lf)(x,f))-0.0025,l2);ds(rett(x0,f0+lf-0.012,lx,0.0022),mul(G,0.72));};for(const v of [-1,1])tasca(v*0.150,0.17,0.062,0.085);tasca(-0.170,0.665,0.038,0.045);
-    ds(rett(-0.178,0.725,0.0050,0.020),[37,82,170]);ds(rett(-0.160,0.720,0.0045,0.014),[30,34,40]);ds(cr(0.165,0.690),[205,32,44]);q((f,a,t,x)=>Math.max(x-0.135,0.945-f),mul(G,0.90),2);return L;}
+    const tasca=(x0,f0,lx,lf)=>{ds((x,f)=>Math.abs(rett(x0,f0,lx,lf)(x,f))-0.0025,l2);ds(rett(x0,f0+lf-0.012,lx,0.0022),mul(G,0.72));};for(const v of [-1,1])tasca(v*(_g2926()?0.138:0.150),0.17,_g2926()?0.056:0.062,0.085);tasca(-0.170,0.665,0.038,0.045);
+    ds(rett(-0.178,0.725,0.0050,0.020),[37,82,170]);ds(rett(-0.160,0.720,0.0045,0.014),[30,34,40]);ds(cr(0.165,0.690),[205,32,44]);if(_g2926())_schiena2926(C,{G,P},q,mul);else q((f,a,t,x)=>Math.max(x-0.135,0.945-f),mul(G,0.90),2);return L;}
   if(C.stile==='giacca'||C.stile==='camice'){const cam=C.stile==='camice',vb=cam?0.55:0.47,w=V(vb,cam?0.62:0.80);
     q((f,a)=>f>vb-0.03?a-Math.max(0,w(f))-0.21:1,cam?mul(G,0.95):ch,1);q((f,a)=>f>vb-0.03?Math.abs(a-Math.max(0,w(f))-0.21)-0.012:1,mul(G,cam?0.72:0.55),1);/* revers */
     q((f,a)=>Math.max(a-w(f)-0.018,vb-f),mul(G,cam?0.70:0.45),1);q((f,a)=>Math.max(a-w(f),vb-f),W,1);/* camicia */
@@ -16271,13 +16296,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         //   NON fa più la "corsa sul posto" (il run-cycle delle gambe è annullato). Il tuffo (gk_dive) lo controlla quando attivo.
         __w266c('G');
         sr.current._fr295=(sr.current._fr295|0)+1;/* [giro 295 PO-518] contatore di fotogramma: chi ha gia' guidato il portiere in QUESTO fotogramma */
+        if(_CPM_TEST&&awayGkMesh&&isResult&&typeof window!=='undefined'&&window.__CPM_V2867&&hero&&P.hlType==='shot'&&actType==='shot'&&!P.hlDef&&!P.hlSetPiece&&ballArcT<=0&&window.__CPM_V2867.length<4000)window.__CPM_V2867.push([P.hlSitKey,+(awayGkMesh.position.z-hero.position.z*(GOAL_LINE_X-awayGkMesh.position.x)/Math.max(4,GOAL_LINE_X-hero.position.x)).toFixed(2),+awayGkMesh.position.z.toFixed(2),+hero.position.z.toFixed(2)]);/* [giro 2867] testimone: prima del calcio, quanto il portiere sta lontano di lato dalla linea fra chi tira e il centro della porta */
         for(let i=0;i<_players.length&&!P.ceremony&&!P.shootout;i++){const t=_tg[i],pp=_players[i];if(!t||!pp||!t.gk)continue;if(oppActType&&pp.mesh===oppMesh)continue;/* [7.2.0] portieri fermi ai pali durante la premiazione */
           const gm=pp.mesh;
           /* [giro 1051 PO-1254, SOLO SONDE ?cpmtest=1] la geometria di prova del giro 145 (__CPM_G145GEO) mette il portiere di lato al pallone
              per il volo del tiro parato del compagno, ma questo ciclo lo riportava al suo punto nello stesso fotogramma: misurato (highlight-95
              s12/7 «Cross basso teso», __CPM_GKB95) il portiere restava a 22-30 u dal punto su cui convergeva il pallone, e contatto-103 era rosso
              per un portiere che non era li'. Finche' la geometria di prova tiene il portiere, il ciclo non lo guida. Fuori da cpmtest non esiste. */
-          if(_CPM_TEST&&gm===awayGkMesh&&sr.current._g145z!=null&&hlPostArcType==="assist_shot"&&typeof window!=='undefined'&&window.__CPM_G145GEO&&!window.__CPM_NO_G1051){gm.position.z=sr.current._g145z;gm._ctz=gm.position.z;gm._vz=0;continue;}let _gx=G2X(clamp(t.x,2,98));const _gz=G2Z(clamp(t.y,2,98));
+          if(_CPM_TEST&&gm===awayGkMesh&&sr.current._g145z!=null&&hlPostArcType==="assist_shot"&&typeof window!=='undefined'&&window.__CPM_G145GEO&&!window.__CPM_NO_G1051){gm.position.z=sr.current._g145z;gm._ctz=gm.position.z;gm._vz=0;continue;}let _gx=G2X(clamp(t.x,2,98));let _gz=G2Z(clamp(t.y,2,98));
           /* [giro 2031 PO-2258. Rosso __CPM_NO_G2031, guardiano tiro-addosso-2031] IL PORTIERE NON VA ADDOSSO A CHI TIRA.
              MISURATO (gi0, gi10, gi12, tiri dal limite): il portiere aspettava a 7,6-9,6 u dalla linea, l'eroe avanzava di 7 u e al calcio fra i due
              c'erano 0,2-1,5 u. Il pallone non volava: restava a terra davanti al portiere, che lo «prendeva» a mani alte, e gli saltava in mano.
@@ -16288,8 +16314,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           // 5.49.10: il PORTIERE è freezato come gli altri all'avvio dell'highlight — SNAP in posizione poi FERMO durante la fase di lettura,
           //   in attesa dei 2 eventi (conclusione movimenti eroe + scelta). La posa di pronto resta applicata. Sotto cpmtest il freeze è off (gate).
           gm._tx1623=_gx;gm._tz1623=_gz;/* [giro 1623] il punto dove il portiere sta andando, scritto anche mentre la lettura lo tiene fermo */
+          /* [giro 2867] ALL'APERTURA E' GIA' DAL LATO DEL PALLONE. Il punto del motore ci arriva in 2-3 s, mentre lui e' fermo nella lettura: MISURATO (seme 861 h4, eroe a z -9,5) apertura a z 0,05,
+             punto giusto -1,7, e al calcio era ancora a -0,4. Se si apre su un tiro dell'eroe nasce, e resta fino al calcio, entro 1,2 u dalla linea fra il punto logico dell'eroe e il centro della porta (solo alla nascita non basta: poi tornerebbe al punto del motore camminando). */
+          if(isResult&&gm===awayGkMesh&&actType==='shot'&&ballArcActive&&ballArcT>0)sr.current._l2867=P.hlSitKey;/* calcio partito: da qui torna al punto del motore, che segue il pallone */
+          if(isHL&&sr.current._l2867!==P.hlSitKey&&gm===awayGkMesh&&!P.hlDef&&!P.hlSetPiece&&P.hlType==='shot'&&P.playerX>=62&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2867||(_CPM_TEST&&window.__CPM_GKAT119)/* la sonda portiere-265 sceglie lei il punto del portiere */))){const _i67=clamp(G2Z(P.playerY)*(GOAL_LINE_X-_gx)/Math.max(4,GOAL_LINE_X-G2X(P.playerX)),-2.9,2.9);_gz=clamp(_gz,_i67-1.2,_i67+1.2);}
           if(_doSnap){gm.position.x=_gx;gm.position.z=_gz;gm._ctx=_gx;gm._ctz=_gz;gm._vx=0;gm._vz=0;gm._px=_gx;gm._pz=_gz;if(gm===awayGkMesh)sr.current._snap265=1;gm._gd295=sr.current._fr295;}
-          else if(!_readFreeze||(typeof window!=='undefined'&&window.__CPM_NO_G295&&isHL))/* [giro 295 PO-519] MISURATO nel gioco vero (misura-295, stacco e congelamento attivi): nella lettura il portiere non riceve nessuna guida (strada 0 u): lo tiene fermo il congelamento del 5.49.10, e non serve altro. Il rosso __CPM_NO_G295 toglie il congelamento AL SOLO PORTIERE, per provare che il guardiano portiere-295 (braccio 2) vede la scivolata */{gm._gd295=sr.current._fr295;gm._g265=isHL&&!(typeof window!=='undefined'&&window.__CPM_NO_G265);let _gz715=_gz;{const _X=sr.current._x715;if(_X&&gm===awayGkMesh&&isResult&&_X.k===sr.current._actSitKey403&&!(typeof window!=='undefined'&&window.__CPM_NO_G715)){const _n05=!(typeof window!=='undefined'&&window.__CPM_NO_G2405),_p=ballArcActive&&ballArcDur>0?clamp(ballArcT/ballArcDur/(_n05?0.7:1),0,1):1;const _zt=crossRcvMesh?clamp(crossRcvMesh.position.z*(_n05?0.36:0.55),-2.5,2.5):_X.zt;/* [giro 2405] il punto si raggiunge al 70% del volo (arrivandoci alla fine il corpo restava 0,9 u indietro, gi46) e sta piu' lontano da chi colpisce (0,36 invece di 0,55): piu' vicino si trovava gia' sul pallone, il tuffo diventava quello in ritardo del 2027 e lui restava in piedi (gi63, clip 0,42 s) */_gz715=_X.z0+(_zt-_X.z0)*_p*_p*(3-2*_p);}}/* [giro 715] piazzamento durante il volo del cross: verso il lato di chi attacca il pallone (il rifinitore, dove avverra' l'incornata), dentro i pali, pesato sul progresso del volo */let _gx30=_gx;{const _H=sr.current._presa1022;
+          else if(!_readFreeze||(typeof window!=='undefined'&&window.__CPM_NO_G295&&isHL))/* [giro 295 PO-519] MISURATO nel gioco vero (misura-295, stacco e congelamento attivi): nella lettura il portiere non riceve nessuna guida (strada 0 u): lo tiene fermo il congelamento del 5.49.10, e non serve altro. Il rosso __CPM_NO_G295 toglie il congelamento AL SOLO PORTIERE, per provare che il guardiano portiere-295 (braccio 2) vede la scivolata */{gm._gd295=sr.current._fr295;gm._g265=isHL&&!(typeof window!=='undefined'&&window.__CPM_NO_G265);let _gz715=_gz;{const _X=sr.current._x715;if(_X&&gm===awayGkMesh&&isResult&&_X.k===sr.current._actSitKey403&&(_X.k===P.hlSitKey||(typeof window!=='undefined'&&window.__CPM_NO_G2867))/* [giro 2867 PO-3094, guardiano portiere-lato-2867] SOLO NELLA SCENA DEL CROSS: la chiave dell'azione cambia al calcio, quindi durante la costruzione della scena dopo era ancora quella del cross di prima e il portiere andava dal lato di un rifinitore che non c'era piu' (misurato: seme 841 h7, z +2,5 con l'eroe a z -7) */&&!(typeof window!=='undefined'&&window.__CPM_NO_G715)){const _n05=!(typeof window!=='undefined'&&window.__CPM_NO_G2405),_p=ballArcActive&&ballArcDur>0?clamp(ballArcT/ballArcDur/(_n05?0.7:1),0,1):1;const _zt=crossRcvMesh?clamp(crossRcvMesh.position.z*(_n05?0.36:0.55),-2.5,2.5):_X.zt;/* [giro 2405] il punto si raggiunge al 70% del volo (arrivandoci alla fine il corpo restava 0,9 u indietro, gi46) e sta piu' lontano da chi colpisce (0,36 invece di 0,55): piu' vicino si trovava gia' sul pallone, il tuffo diventava quello in ritardo del 2027 e lui restava in piedi (gi63, clip 0,42 s) */_gz715=_X.z0+(_zt-_X.z0)*_p*_p*(3-2*_p);}}/* [giro 715] piazzamento durante il volo del cross: verso il lato di chi attacca il pallone (il rifinitore, dove avverra' l'incornata), dentro i pali, pesato sul progresso del volo */let _gx30=_gx;{const _H=sr.current._presa1022;
             /* [giro 2030 PO-2257. Rosso __CPM_NO_G2030, guardiano pallone-in-mano-2030] COL PALLONE IN MANO NON TORNA AL SUO POSTO DI CORSA.
                Misurato (gi7, gi43): finita la presa comoda la guida del portiere lo riportava sul punto della porta calcolato dal pallone:
                3-5 u di lato fino a 6,7 u/s, col pallone fra le mani. Ora resta dove ha preso e fa due passi calmi verso il campo. */
