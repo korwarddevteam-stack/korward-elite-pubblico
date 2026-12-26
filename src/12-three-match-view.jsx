@@ -1891,9 +1891,19 @@ function _difesa582(idle,jog,root){const out={};const W=(typeof window!=='undefi
    la corsetta al tetto di passi copre ~5,4 u/s: sopra (pressing a 9-12 u/s, seme 73) il piede strisciava ancora. Qui le stesse chiavi
    del gesto (CHIAVI582) sopra la clip dello scatto ripetuta tre volte; la sceglie _scegliGesto23 se il corpo corre oltre 5 u/s.
    Costruite una volta per clip dello scatto, azioni create sul corpo solo alla prima richiesta. */
-function _scatto2687(spr,root){if(!spr||!root)return null;if(spr._s2687!==undefined)return spr._s2687;let out=null;
-  try{const co=_ripeti582(spr,3);out={};for(const k of ['pressing','chiamata']){let c=_sterzata570(co,root,1,k+'582s2687',CHIAVI582[k]);if(c&&k==='pressing')c=_terra582(c,root,co);if(c&&k==='chiamata')c=_tieni1697(c,'r');if(c)c._cyc2687=3;out[k]=c||null;}}catch(_e){out=null;}
-  spr._s2687=out;return out;}
+function* _scattoG3056(spr,root){let out=null;
+  try{const co=_ripeti582(spr,3);out={};for(const k of ['pressing','chiamata']){let c=_sterzata570(co,root,1,k+'582s2687',CHIAVI582[k]);yield 1;if(c&&k==='pressing'){c=_terra582(c,root,co);yield 1;}if(c&&k==='chiamata')c=_tieni1697(c,'r');if(c)c._cyc2687=3;out[k]=c||null;}}catch(_e){out=null;}
+  if(spr._s2687===undefined)spr._s2687=out;}/* [giro 3056] a passi: se nel frattempo il gesto e' servito, resta quello gia' costruito */
+function _scatto2687(spr,root){if(!spr||!root)return null;if(spr._s2687!==undefined)return spr._s2687;
+  try{const W=window.__CPM_W3056=window.__CPM_W3056||{};W.dalVivo=(W.dalVivo|0)+1;}catch(_e){}/* testimone: costruito dentro l'azione */
+  for(const _ of _scattoG3056(spr,root)){}return spr._s2687;}
+/* [giro 3056 · PO-3283] I GESTI DI CORSA SI COSTRUISCONO MENTRE IL 3D E' FERMO. Pressing e chiamata sullo scatto (giro 2687) nascevano alla
+   prima richiesta, cioe' in mezzo a un'azione, insieme alla misura del loro passo (_passoNaturale7): 40-50 + 21 ms di calcolo in un solo fotogramma
+   (processore x4), e circa 23 ms per ogni altra corsa mai misurata. Ora un pezzo ogni 80 ms mentre si gioca sul campo 2D (__CPM_SOSP917).
+   Stesse clip e stessi numeri; niente in piu' prima dell'ingresso in campo. Rosso __CPM_NO_G3056. */
+function* _prep3056(lista,passo){for(const a of lista){if(!a||a._isGk||a._isRef||!a.mx)continue;const L=a._locoClips,S=L&&L.spr;if(!S)continue;
+    if(S._s2687===undefined&&!window.__CPM_NO_G2687)yield* _scattoG3056(S,a.mx.getRoot());
+    const g=S._s2687||{};for(const c of [a.run&&a.run.getClip&&a.run.getClip(),S,L.back,L.strL,L.strR,L.walk,g.pressing,g.chiamata]){if(c&&passo(a,c))yield 1;}}}
 /* DIFESA582-FINE */
 /* [7.999.20] LA MIRA DEL CORPO DURANTE IL GESTO, in un posto solo.
    (a) senza bersaglio nessuna mira: nel 7.999.19 `null + 0` valeva 0 e il corpo si girava verso l'angolo zero;
@@ -2050,7 +2060,7 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
   if(want==='spalla'||want==='corto'){const _x79=_Ldif(want)?a._gDifL582[want]:a.gestures[want];if(_x79)return _segna(_x79,_nm(_x79));want='allungo';}
   if(want==='chiusura'||want==='anticipo'){const _x2321=_Ldif(want)?a._gDifL582[want]:a.gestures[want];return _x2321?_segna(_x2321,_nm(_x2321)):_x2321;}
   if((want==='pressing'||want==='chiamata')&&(a._spS||0)>5&&a._spr252&&a._spr252.getClip&&a.mx&&!(typeof window!=='undefined'&&window.__CPM_NO_G2687)){try{const S=_scatto2687(a._spr252.getClip(),a.mx.getRoot());const c=S&&S[want];
-    if(c){const G=a._gS2687||(a._gS2687={});let x=G[want];if(!x||x._mx2687!==a.mx){x=a.mx.clipAction(c);x.setLoop(THREE.LoopOnce,1);x.clampWhenFinished=true;x.setEffectiveWeight(0);x._mx2687=a.mx;G[want]=x;}return _segna(x,_nm(x));}}catch(_e){}}
+    if(c){try{const W=window.__CPM_W3056=window.__CPM_W3056||{};W.usi=(W.usi|0)+1;}catch(_e){}const G=a._gS2687||(a._gS2687={});let x=G[want];if(!x||x._mx2687!==a.mx){x=a.mx.clipAction(c);x.setLoop(THREE.LoopOnce,1);x.clampWhenFinished=true;x.setEffectiveWeight(0);x._mx2687=a.mx;G[want]=x;}return _segna(x,_nm(x));}}catch(_e){}}
   if(want==='contrasto'||want==='allungo'||want==='pressing'||want==='chiamata'){const _x582=(ai===0&&((want==='contrasto'||want==='allungo')?_Ldif(want):(_PIEDE31==='L'&&a._gDifL582&&a._gDifL582[want])))?a._gDifL582[want]:a.gestures[want];return _x582?_segna(_x582,_nm(_x582)):_x582;}/* [giro 582 PO-758] gli interventi difensivi fatti da noi; il mancino usa lo specchio */
   if(want==='velo'){const _v578=(ai===0&&_PIEDE31==='L'&&a._gVeloL578)?a._gVeloL578:a.gestures.velo;return _v578?_segna(_v578,_nm(_v578)):_v578;}/* [giro 578 PO-759] il velo fatto da noi; il mancino usa lo specchio */
   if(want==='sombrero'){const _s586=(ai===0&&_PIEDE31==='L'&&a._gSombreroL586)?a._gSombreroL586:a.gestures.sombrero;return _s586?_segna(_s586,_nm(_s586)):_s586;}/* [giro 586 PO-759] il sombrero fatto da noi; il mancino usa lo specchio */
@@ -5744,6 +5754,10 @@ function ThreeMatchView(props){
             if(ok.length>=N/8){ok.sort((x,y)=>x-y);const med=ok[ok.length>>1];for(let i=0;i<N;i++)v[i]=clamp(v[i]==null?med:v[i],med*0.5,med*2);let h=0;while(h<N/4&&Math.max(...P[h+1].map((x,j)=>Math.abs(x-P[h][j])))<1e-4*alt)h++;out={D,v,med,tH:D*h/N,alt};}}}
         try{mx.stopAllAction();mx.uncacheRoot(c);}catch(_e){}}
       _PROF76.set(clip.uuid,out);return out;}catch(_e){return null;}};
+    /* [giro 3056] un pezzo ogni 80 ms di campo 2D; a giro finito si ricontrolla ogni secondo (i corpi possono cambiare modello) */
+    let _g3056=null,_n3056=0;const _passo3056=()=>{if((typeof window!=='undefined'&&window.__CPM_NO_G3056)||!glbAvatars)return;if(performance.now()<_n3056)return;
+      try{if(!_g3056)_g3056=_prep3056(glbAvatars.slice(),(a,c)=>{if(_PASSO7.has(c.uuid))return false;_passoNaturale7(a,c);return true;});
+        if(_g3056.next().done){_g3056=null;const W=window.__CPM_W3056=window.__CPM_W3056||{};W.giri=(W.giri|0)+1;}else{const W=window.__CPM_W3056=window.__CPM_W3056||{};W.pezzi=(W.pezzi|0)+1;}}catch(_e){_g3056=null;}_n3056=performance.now()+(_g3056?80:1000);};
     const _passoNaturale7=(av,cl)=>{try{const clip=cl||(av&&av.run&&av.run.getClip&&av.run.getClip());if(!clip)return 0;if(_PASSO7.has(clip.uuid))return _PASSO7.get(clip.uuid);
       let rap=0;const src=av.visualRoot||av.root;
       if(THREE.SkeletonUtils&&THREE.SkeletonUtils.clone&&src){const c=THREE.SkeletonUtils.clone(src);c.position.set(0,0,0);c.rotation.set(0,0,0);c.updateMatrixWorld(true);
@@ -6869,8 +6883,15 @@ function ThreeMatchView(props){
            scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
            root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
         try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
-          for(const a of made){if(a.rig1108||!a.visualRoot||!a.root)continue;a.rig1108=bimbo1108(a.root,pB,a.visualRoot,a.kit1108,a.ap1108,1.25);if(a.rig1108){n++;if(_g2149())_bimboColore2149(a.rig1108.kid);}}
-          try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}}).catch(()=>{});}}catch(_e){}
+          /* [giro 3057 · PO-3284] UN BAMBINO PER VOLTA, E SOLO SE L'INGRESSO C'E' ANCORA. Nascevano tutti in un compito solo appena arrivava il modello:
+             380 ms di calcolo (processore x4). Con l'ingresso saltato, o su un telefono lento, cadeva dentro il primo highlight, per corpi che nessuno
+             avrebbe visto e che non si liberavano piu' (libera1109 era gia' passato). Rosso __CPM_NO_G3057. */
+          const _no3057=!!window.__CPM_NO_G3057,W=window.__CPM_W3057=window.__CPM_W3057||{tardi:0,fatti:0},_dopo=()=>/^(playing|hl_|ended|ceremony)/.test((propsRef.current&&propsRef.current.matchPhase)||'');
+          const _uno=a=>{if(a.rig1108||!a.visualRoot||!a.root)return;a.rig1108=bimbo1108(a.root,pB,a.visualRoot,a.kit1108,a.ap1108,1.25);if(a.rig1108){n++;W.fatti++;if(_dopo())W.tardi++;if(_g2149())_bimboColore2149(a.rig1108.kid);}};
+          const _fine=()=>{try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}};
+          if(_no3057){made.forEach(_uno);_fine();return;}
+          if(_dopo()){W.saltati=made.length;return;}
+          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
@@ -9984,7 +10005,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 1944 · PO-2171] partita in pausa: dopo due fotogrammi col velo PAUSA il giro si ferma (niente logica, niente disegno) e il tempo
          di scena non corre: `last` segue l'orologio, alla ripresa il primo passo e' di un fotogramma. Rosso __CPM_NO_G1944 (lo spegne LiveMatch). */
       try{if(typeof window!=='undefined'&&window.__CPM_PAUSA1944===true){if((sr.current._p1944|0)>=2){last=performance.now();const W=(window.__CPM_W1944=window.__CPM_W1944||{s3:0,s2:0});W.s3++;return;}sr.current._p1944=(sr.current._p1944|0)+1;}else sr.current._p1944=0;}catch(_e1944){}
-      try{if(typeof window!=='undefined'&&window.__CPM_SOSP917===true){sr.current._sosp261=1;return;}}catch(_e917){}
+      try{if(typeof window!=='undefined'&&window.__CPM_SOSP917===true){sr.current._sosp261=1;_passo3056();return;}}catch(_e917){}
       /* [giro 40 PO-261 «Prima apertura vuota», rosso __CPM_NO_APERTURA261] la sospensione si ANNOTA: il fotogramma che la camera ha in
          memoria non e' mai stato a schermo (sopra c'era il campo 2D), quindi all'apertura della scena lo stacco non ha niente da
          nascondere — vedi il blocco dello snap (cerca _sosp261). */

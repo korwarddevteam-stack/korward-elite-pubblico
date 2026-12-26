@@ -91,7 +91,11 @@ if (PARTE.includes('B')) {
     { const w = (t.match(/Sett\. \d+|G\. \d+\/\d+/g) || []).join(); if (w && w !== settW) { settW = w; for (const k in cnt) delete cnt[k]; } }/* [giro 2923] i tocchi si contano per settimana: contati su tutta la corsa, dopo qualche settimana i tasti della Home erano esauriti e il robot si fermava (azzerarli a ogni schermata lo faceva rimbalzare fra due schermate) */
     if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
     if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
-    if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { home = false; await sleep(1500);
+    if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { await sleep(1500);
+      /* [giro 3057] una scena 3D ancora APERTA sopra la Home (zona mista del giro 2048, istantanea: tenuta da __CPM_ZM2048, tolto solo alla chiusura) non e'
+         una scena finita: il robot va avanti, e si misura quando nella pagina non c'e' piu' una tela WebGL. Tetto 60 passi, poi si misura comunque. */
+      if ((global.__ap3057 = (global.__ap3057 | 0) + 1) <= 60 && await page.evaluate(() => [...document.querySelectorAll('canvas')].some(c => { const r = c.getBoundingClientRect(); if (r.width < 100 || r.height < 100) return false; try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }))) { if (global.__ap3057 === 1) console.log('  scena 3D ancora aperta sopra la Home: si misura quando e\' chiusa'); }
+      else { home = false; global.__ap3057 = 0;
       /* lo smontaggio della partita e' rimandato a passi (giro 219, __CPM_SMONTA219): si aspetta che finisca, al massimo 30 s, e si dice quanto */
       const tS = Date.now(); while (Date.now() - tS < 30000 && await page.evaluate(() => typeof window.__CPM_SMONTA219 === 'function')) await sleep(250);
       const sm = await page.evaluate(() => ({ ancora: typeof window.__CPM_SMONTA219 === 'function', fatti: window.__CPM_SMONTATO219 | 0 }));
@@ -99,7 +103,7 @@ if (PARTE.includes('B')) {
       ok(!sm.ancora, `smontaggio della ${partite}ª partita finito entro 30 s nella Home`);
       const m = await mis(); misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · «${sig.slice(0, 70)}»`);
       if (process.env.SNAPB2483 && m.sc > 0 && !global.__snb) { global.__snb = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAPB2483);
-        c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } }
+        c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } } }
     /* [giro 2921] il foglio «Avanti nel tempo» (Simula fino a fine stagione) lo apre il robot stesso quando tocca «Fine st.» senza tasti in priorita':
        copre la Home e i tasti sotto non si toccano piu'. Si chiude con «Annulla» o la ×: la prova vuole partite giocate, non simulate. */
     if (await page.evaluate(() => !!document.querySelector('[data-cpm="foglio2760"]'))) { if (!(await tap('Annulla')) && !(await tap('×'))) await page.keyboard.press('Escape').catch(() => {}); await sleep(800); continue; }
