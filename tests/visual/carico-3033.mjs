@@ -18,7 +18,8 @@ const { launchBrowser, sleep } = await import('./lib/harness.mjs');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const KBS = +(process.env.CPM_KBS || 2000), LAT = 80, CPU = +(process.env.CPM_CPU || 2), PAR = +(process.env.CPM_PAR || 2), PROF = process.env.CPM_PROF === '1', TETTO = +(process.env.CPM_TETTO || 60);
 const DOPO = process.argv[2] === '--dopo';/* [giro 3076 · PO-3303] npm run dopo-partita-3076: la scena aperta subito dopo una partita, rosso CPM_ROSSO3076=1 */
-const FASI = (DOPO ? 'prima,seconda,dopo' : process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
+const INSIEME = process.argv[2] === '--insieme';/* [giro 3077 · PO-3304] npm run insieme-3077: la scena aperta mentre la Home prepara il volto di un altro, coi due bracci nella stessa corsa, rosso CPM_ROSSO3077=1 */
+const FASI = (INSIEME ? 'prima,seconda' : DOPO ? 'prima,seconda,dopo' : process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
 const DIR = path.resolve(ROOT, process.env.CPM_SITO_DIR || 'dist-web');
 if (!process.env.CPM_SITO_DIR) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });
 const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
@@ -45,8 +46,8 @@ const VITA = ['staff.prep1', 'staff.trainer2', 'staff.mental1', 'staff.piano-pal
    CPM_ROSSO3033=1 spegne le tre correzioni: la prova deve bocciare il tempo e i contatori. */
 const GUARDIA = process.argv[2] === '--guardia', TUTTE = process.argv[2] === '--tutte', ROSSO = process.env.CPM_ROSSO3033 === '1';
 const IND0 = 87;/* ms del conto fisso sul banco del 26/12 */ const LIM = { prima: 40, seconda: 8, riapre: 30 }, LIM_S = { parata: { prima: 55, seconda: 24, riapre: 50 }, ritiro: { seconda: 15 }, autografi: { seconda: 10 }, 'gente.murale': { seconda: 10 }, 'tensione.contesta': { seconda: 11 }, 'vita.matrimonio': { seconda: 14 }, aereo: { seconda: 6 }, sorteggio: { prima: 8, seconda: 3, riapre: 8 } };
-const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}), ...(process.env.CPM_ROSSO3076 === '1' ? { __CPM_NO_G3076: 1 } : {}) };
-const scelte = DOPO ? ['firma', 'spogliatoio'] : GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
+const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}), ...(process.env.CPM_ROSSO3076 === '1' ? { __CPM_NO_G3076: 1 } : {}), ...(process.env.CPM_ROSSO3077 === '1' ? { __CPM_NO_G3077: 1 } : {}) };
+const scelte = INSIEME ? ['firma'] : DOPO ? ['firma', 'spogliatoio'] : GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gz': 'application/gzip' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent((q.url || '/').split('?')[0]); if (p === '/') p = '/index.html'; const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { r.writeHead(403); return r.end(); } fs.readFile(fp, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' }); r.end(d); }); });
@@ -106,10 +107,23 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
       await page.evaluate(() => { const C = Object.values(window.__CPM_R3033.posti)[0]; if (!C) return; const g = C.gl; for (let i = 0; i < 50; i++) { const p = g.createProgram(); for (const [t, x] of [[g.VERTEX_SHADER, `void main(){gl_Position=vec4(${i}.);}`], [g.FRAGMENT_SHADER, 'void main(){}']]) { const h = g.createShader(t); g.shaderSource(h, x); g.compileShader(h); g.attachShader(p, h); } g.linkProgram(p); g.deleteProgram(p); } });
       const pieno = await conta(); await partita(); out.tetto = [pieno[0] | 0, (await conta())[0] | 0];
       await page.evaluate(() => { window.__CPM_RAM3076 = 4; }); await partita(); out.piccolo = await conta(); }
+    if (INSIEME) { rete = false; out.coppie = []; for (const n of ['sola', 'insieme', 'insieme', 'sola']) { await page.close(); [page, cdp] = await pagina(); await sleep(1500);
+        if (n === 'insieme') await page.evaluate(sv => { const p = JSON.parse(sv).player; p.club = { ...p.club, id: 'z' + Math.random() }; scaldaPersone3013(p, true); }, SAVE);
+        const q0 = Date.now(); if (n === 'insieme') while (Date.now() - q0 < 30000 && !await page.evaluate(() => _CODA496.q.length && _CODA496.fette > 1)) await sleep(150);/* si apre a cottura cominciata, non dopo un tempo fisso */
+        const m = await misura(page, cdp, 'riapre'); const t = await page.evaluate(() => window.__CPM_G3077); let dopo = null;
+        if (n === 'insieme') { const q1 = Date.now(); while (Date.now() - q1 < 45000 && !(dopo = await page.evaluate(() => { return window.__CPM_G3077.riprese > 0 && _CODA496.fette; }))) await sleep(500); }
+        out.coppie.push({ n, vis: m.vis, manca: m.manca, messe: t.messe, riprese: await page.evaluate(() => window.__CPM_G3077.riprese) }); } }
     if (FASI.includes('riapre')) { await page.close(); rete = false; [page, cdp] = await pagina(); out.riapre = await misura(page, cdp, 'riapre'); } } catch (e) { out.errore = String(e.message).slice(0, 200); }
   await ctx.close(); return out; }
 const R = [], coda = [...scelte]; const riga = r => r ? `${String(r.vis).padStart(5)} s (corpi ${r.corpi} · fermo ${r.fermo}/${r.fermoMax} · rete ${r.rete} ${r.mb} MB · dopo ${r.buco} · programmi ${r.prog.join('/')} · abiti ${r.abiti.join('/')} · volti mancanti all'apertura ${r.manca})` : '-';
 await Promise.all(Array.from({ length: Math.min(PAR, coda.length) }, async () => { while (coda.length) { const r = await prova(coda.shift()); R.push(r); if (PROF) for (const f of FASI) if (r[f] && r[f].prof) console.log('   ' + r.scena + '/' + f + ' ' + r[f].prof.tot + ' ms: ' + r[f].prof.cat); if (process.env.CPM_VOLTI) for (const f of FASI) if (r[f]) console.log('   ' + r.scena + '/' + f + ' ' + r[f].volti + ' restano ' + r[f].restano + ' dopo ' + r[f].arrivo + ' s · ' + r[f].stato);console.log(`${r.scena.padEnd(22)} prima ${riga(r.prima)} | seconda ${riga(r.seconda)} | riapre ${riga(r.riapre)}${r.errore ? ' ERRORE ' + r.errore : ''}${r.errori.length ? ' PAGINA ' + r.errori[0] : ''}`); } }));
+if (INSIEME) { let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
+  for (const x of R) { if (x.errore || x.errori.length || !x.coppie) { ok(false, `${x.scena}: ${x.errore || x.errori[0] || 'non giudicata'}`); continue; }
+    const med = n => { const v = x.coppie.filter(c => c.n === n).map(c => c.vis); return v.some(z => z == null) ? NaN : (v[0] + v[1]) / 2; }, I = x.coppie.filter(c => c.n === 'insieme'); const a = med('sola'), b = med('insieme');
+    ok(b <= a * 1.25 + 0.5, `${x.scena}: visibile dopo ${b.toFixed(1)} s mentre la Home prepara un altro volto, ${a.toFixed(1)} s da sola`);
+    ok(I.every(c => c.messe > 0), `${x.scena}: volto della Home messo da parte ${I.map(c => c.messe).join()}`); ok(I.every(c => c.riprese > 0), `${x.scena}: ripreso quando la scena si vede ${I.map(c => c.riprese).join()}`);
+    ok(x.coppie.every(c => String(c.manca) === '0'), `${x.scena}: volti della scena mancanti ${x.coppie.map(c => c.manca).join()}`); }
+  console.log(rossi ? `ROSSO: ${rossi} controlli non passati` : 'VERDE: la scena non aspetta i volti che la Home prepara per altri'); process.exitCode = rossi ? 1 : 0; }
 if (DOPO) { let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
   for (const x of R) { if (x.errore || x.errori.length) { ok(false, `${x.scena}: ${x.errore || x.errori[0]}`); continue; }
     const [n, p] = x.dopo.prog; ok(p > 0 && p >= 4 * n, `${x.scena} dopo la partita: programmi compilati ${n}, trovati pronti ${p}`);
