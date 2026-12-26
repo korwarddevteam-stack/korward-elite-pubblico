@@ -375,6 +375,7 @@
     "quarto-2878": "node quarto-2878.mjs && CPM_ROSSO=1 node quarto-2878.mjs",
     "braccia-tese-3008": "node braccia-tese-3008.mjs && CPM_ROSSO=1 node braccia-tese-3008.mjs",
     "icone-3038": "node icone-3038.mjs && CPM_ROSSO=1 node icone-3038.mjs",
+    "avvio-diviso-3039": "node avvio-diviso-3039.mjs && CPM_ROSSO=1 node avvio-diviso-3039.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
