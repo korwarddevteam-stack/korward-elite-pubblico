@@ -10391,6 +10391,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              const _r=1.3*_s1/Math.max(0.2,slow);_g47=_S47._g2847={k:P.hlSitKey,q:clamp((_r-1)/(_r+1),0.05,0.45)};}
            if(!_S47._dev628)_au=_au*(1+_g47.q*(1-_au));}
          if(_CPM_TEST&&isResult&&!P.hlDef&&ballArcT>0&&typeof window!=='undefined'){const W=window.__CPM_G2847=window.__CPM_G2847||[];if(W.length<4000)W.push([P.hlSitKey,P.hlType,+_au.toFixed(4),+Math.hypot(_btX-_arcSrcX,_btZ-_arcSrcZ).toFixed(1),+dt.toFixed(4),P.hlOutcomeKind||null]);}/* solo banco: strada fatta e tempo visto */
+         {const p=sr.current._p2967||(sr.current._p2967={x:0,z:0});p.x=ball.position.x;p.z=ball.position.z;}/* [giro 2967] dov'era al fotogramma prima */
          ball.position.x=_arcSrcX+(_btX-_arcSrcX)*_au;ball.position.z=_arcSrcZ+(_btZ-_arcSrcZ)*_au;if((sr.current._ws524=2)&&sr.current._bj0){sr.current._bj0.src='arco';sr.current._bj0.srcs.push('arco');}/* [7.497.0 F2] */
          /* [7.231.0 #41 collaudo PO «non si capisce che è un tiro a giro» (gi17)] IL GIRO GIRA. La x/z era
             un'interpolazione RETTILINEA sorgente→bersaglio: «a giro» ed «esterno» volavano dritti come una
@@ -11356,6 +11357,11 @@ const S94=sr.current;let q94=S94._t1894;
                     const _v24=sr.current._f1624&&sr.current._f1624.k===P.hlSitKey?sr.current._f1624:null;/* [giro 1624] oltre la linea la stessa velocita' del volo (prima il 60%, e la quota cambiava di colpo: da 4,1 a 2,0 u in 0,2 s) */
                     if(_v24&&_v24.vx!=null){const _s24=Math.min(1,34/(Math.hypot(_v24.vx,_v24.vz)||1));hlPostVX=Math.max(5,_v24.vx*_s24);hlPostVZ=_v24.vz*_s24;hlPostVY=clamp(_v24.vy,-14,12);}
                     sr.current._w1165={k:P.hlSitKey,f:_v24&&_v24.vx!=null?_v24.g:0,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:(!_alto65&&ball.position.x<GOAL_LINE_X-0.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G1442))?ballArcTgtZ:null};/* [giro 1442] arco chiuso prima della linea: la z va al punto deciso */
+                    /* [giro 2967 PO-3194, rosso __CPM_NO_G2967, guardiano linea-continua-2967] SULLA LINEA DI FONDO IL PALLONE NON SI INCEPPA. MISURATO (caccia-2543, 98 tiri
+                       arrivati in fondo, 10 volte netto): l'ultimo passo del volo si chiude sul bersaglio, a volte dopo pochi centimetri, e la corsa oltre la linea parte dal
+                       fotogramma dopo: per un istante un pallone a 20 u/s si fermava (fino a 0,3-2 u/s). Ora la parte di fotogramma che avanza la fa gia' con la velocita' nuova. */
+                    if(sr.current._p2967&&!(typeof window!=='undefined'&&window.__CPM_NO_G2967)){const p=sr.current._p2967,v=Math.hypot(hlPostVX,hlPostVZ),r=clamp(1-Math.hypot(ball.position.x-p.x,ball.position.z-p.z)/Math.max(1e-3,v*aDt),0,1)*aDt;
+                      ball.position.x+=hlPostVX*r;ball.position.z+=hlPostVZ*r;ball.position.y=Math.max(0.22,ball.position.y+hlPostVY*r);}
                   }
                   else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }

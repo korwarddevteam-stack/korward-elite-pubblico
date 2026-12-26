@@ -273,6 +273,8 @@
     "passo-continuo-2958": "node passo-continuo-2958.mjs",
     "parata-mani-2965": "node parata-mani-2965.mjs",
     "testa-lontana-2966": "node testa-lontana-2966.mjs",
+    "linea-continua-2967": "node linea-continua-2967.mjs",
+    "riquadro-tuffo-2968": "node riquadro-tuffo-2968.mjs",
     "portiere-lato-2867": "node portiere-lato-2867.mjs",
     "testa-libera-2866": "node testa-libera-2866.mjs",
     "ricevente-lontano-2865": "node ricevente-lontano-2865.mjs",
