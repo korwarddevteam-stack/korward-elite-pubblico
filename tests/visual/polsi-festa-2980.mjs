@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+/* GUARDIANO giro 2980 (PO-3207): nelle clip di festa la mano alzata segue l'avambraccio. Pacchetto cgtrader-clip-rohr come lo consegna il gioco: per le otto clip con le
+   mani al cielo, piega del polso (mano contro avambraccio, dalle chiavi) mediana e massima. VERDE: mediana <= 30 e massimo <= 34 gradi in ogni clip. ROSSO (__CPM_NO_G2980):
+   almeno cinque clip con la mediana oltre 35 (misurato 33-67). Uso: npm run polsi-festa-2980 */
+import { startServer, launchBrowser, installCdnRoutes } from './lib/harness.mjs';
+const srv = await startServer(), b = await launchBrowser(), C = ['goal-celebration-01', 'goal-celebration-02', 'goal-celebration-03', 'clapping-hands-up', 'pointing-up-cheering', 'clap-twice-hand-up', 'hands-up-swaying', 'hands-up-looking-up'];
+async function braccio(rosso) { const ctx = await b.newContext(), page = await ctx.newPage(); await installCdnRoutes(page); if (rosso) await page.addInitScript(() => { window.__CPM_NO_G2980 = 1; });
+  await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => { try { return typeof loadGLB === 'function'; } catch (e) { return false; } }, null, { timeout: 90000 });
+  const r = await page.evaluate(async C => { const T = THREE, g = await loadGLB('./assets/cgtrader-clip-rohr.glb'); await new Promise(r => setTimeout(r, 1500)); const X = new T.Vector3(1, 0, 0), q = new T.Quaternion(), v = new T.Vector3(), R = {};
+    for (const n of C) { const c = g.animations.find(a => a.name === 'rohr-' + n); if (!c) continue; let m = 0, x = 0; for (const t of c.tracks) { if (!/hand_[lr]\.quaternion$/.test(t.name) || /ik_/.test(t.name)) continue; const A = []; for (let i = 0; i < t.values.length; i += 4) A.push(v.copy(X).applyQuaternion(q.fromArray(t.values, i).normalize()).angleTo(X) * 57.296); A.sort((a, b) => a - b); m = Math.max(m, A[A.length >> 1]); x = Math.max(x, A[A.length - 1]); } R[n] = [Math.round(m), Math.round(x)]; } return R; }, C); await ctx.close(); return r; }
+const V = await braccio(false), R = await braccio(true); await b.close(); srv.close(); console.log('verde [mediana,massimo]', JSON.stringify(V)); console.log('rosso', JSON.stringify(R));
+const letto = Object.keys(V).length === C.length && Object.keys(R).length === C.length, ok = letto && Object.values(V).every(x => x[0] <= 30 && x[1] <= 34 && x[1] > 0) && Object.values(R).filter(x => x[0] > 35).length >= 5;
+console.log(ok ? '✅ polsi-festa-2980: verde col verde, rosso col rosso' : `❌ polsi-festa-2980${letto ? '' : ': non giudicato'}`); process.exit(ok ? 0 : 1);

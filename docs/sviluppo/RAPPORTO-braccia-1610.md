@@ -929,3 +929,40 @@ polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del
 
 ### 2975-2976 riportati sulla 7.999.744 (26/12)
 Il conflitto in src/12 veniva dal giro 2921, tolto dalla 743: i due giri ora non ne dipendono piu' (niente cache degli abiti ne' della forma). Rimisurato: autista 1172→833 ms (x0,71) col solo 2975 spento, autista + felpa + maglia 1529→1100 (x0,72), rosso x1,00 e x0,98, impronte uguali su 39 trame. Verdi: abiti-2975, volti-parata-2716 (rosso una volta con cinque browser insieme, verde da solo), autista-2450, maniche-2014, mappa-unica, test:logic 81/0.
+
+## Giro 2977 · PO-3204 (26/12) — le braccia storte avevano una causa sola: l'omero corto
+
+Richiesta di Antonio (26/12): «Mi raccomando alle braccia sembrano sempre un po' storte in tutte le scene».
+
+**Causa misurata.** Su un corpo di 1,80 m la distanza spalla-gomito era 20,4 cm e quella gomito-polso 24,6 (rapporto 0,83; in una persona la parte alta e' la piu' lunga). Il gomito cadeva quasi sull'orlo della manica corta e ogni posa sembrava piegata nel punto sbagliato.
+
+**Correzione, in un punto solo.** `_omero2977` (src/11, al caricamento del modello, una volta): omero 26,5 cm (rapporto 1,08), ossa, tracce delle clip e carne del braccio insieme; l'orlo della manica corta resta dov'era. Vale per ogni corpo adulto, in partita e fuori. Rosso `__CPM_NO_G2977`.
+
+**Seguiti.** src/12: anelli delle maniche lunghe, riga e polsino della tuta rifatti attorno al gomito nuovo. src/16: gomiti dei seduti, braccio del presidente, abbraccio di coppia (polso 65 -> 45 gradi), saluto al matrimonio (gomito 50 -> 60), mano sinistra alla firma, mani del mister sulla scrivania 10 cm piu' avanti.
+
+**Occhio.** 44 scene guardate con la correzione. Giudizio di chi non sapeva quale fosse la nuova, su 10 coppie: 5 nuova (tre nette), 3 vecchia (ufficio, spiaggia, festa, tutte di poco), 2 pari; ha trovato il gomito a punta del mister in ufficio, poi corretto.
+
+**Guardiani.** Nuovo `omero-2977` (verde + rosso). Verdi: braccia-1875, polso-1878, applauso-1618, sciarpa-2777, seduto-1710, mani-firma-1882, firma-1617, mani-cosce-1884, braccia-vita-2570, oggetti-2774, gomito-1592, coppa-in-mano-1711, maniche-2014, maniche-1799, polo-2872, pieghe-maniche-2860, strisce-corpo, grembo-2869, ufficio-862, viso-ufficio-2507, mappa-unica, test:logic 81/0. In quattro bracci rossi e' stata aggiunta `__CPM_NO_G2977` (l'omero giusto da solo toglie parte del difetto di prima); braccia-1875 rosso oltre 75 invece che oltre 90, la stessa soglia del verde.
+`spalle-146`: la banda omero/statura era 0,10-0,13, cioe' il braccio corto; ora 0,135-0,165. Resta un campione dell'eroe in highlight a 2,256 (minimo 2,30), da riguardare.
+Rossi non legati a questo giro: `tuta-2091` (rosso uguale con `__CPM_NO_G2977`), `orlo-1586` (non riproduce il rosso neppure con l'omero vecchio).
+Non girati: gate completo, partita-vera, catena.
+Dopo l'unione con main: omero-2977, abiti-2975, firma-1617, volti-parata-2716 (da solo) verdi. `gesto-1224`: il braccio rosso 1224 spegne anche il 2977 e torna a cadere (0,062 m); il rosso della FESTA nello stesso script balla fra 74,5 e 79,6 gradi contro la soglia di 75: strumento instabile, da riparare.
+
+## Giro 2978 · PO-3205 (26/12) — la manica corta poggia sul braccio
+
+La foto di Antonio e' il selfie della festa nello spogliatoio («Foto nel diario»). Con l'omero giusto (2977) il braccio col telefono e' naturale; restava la manica, un tubo vuoto: sopra il braccio la stoffa stava 2,2 cm alta, sotto e davanti circa 1. In `_omero2977` (src/11) la parte di sopra dell'orlo scende fino a 0,6-1,0 cm. Rosso `__CPM_NO_G2978`, guardiano `manica-2978`.
+Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-corpo, mappa-unica. Non girati: gate completo, partita-vera.
+
+## Giri 2979-2980 · PO-3206/3207 (26/12) — il capitano dopo la coppa, i polsi di chi esulta
+
+- **2979** (src/12): nella premiazione il capitano, data la coppa, restava per circa mezzo secondo a braccia alzate nel vuoto (l'applauso partiva subito): mani a 1,46. Ora scendono lungo i fianchi (1,04) e applaude quando l'eroe alza la coppa. Rosso `__CPM_NO_G2979`, guardiano `capitano-2979`.
+- **2980** (src/11 e src/16): nelle clip di festa la mano alzata era piegata sul polso di 33-67 gradi per tutta la durata; ora 15-28. Una correzione al caricamento, vale per spogliatoio, curva, parata e tifosi. Nel selfie chi sta davanti applaude a mani basse: nessuna mano copre un viso. Rosso `__CPM_NO_G2980`, guardiano `polsi-festa-2980`.
+- `coppa-mani-191`: il suo braccio rosso (443) non cadeva piu' per le proporzioni nuove del 2977 (0,19 contro 0,20): aggiunta la bandiera 2977 a quel rosso, il verde non cambia.
+- Riviste a occhio: lite, notte in hotel, mercato, premiazione.
+- Verdi: capitano-2979, polsi-festa-2980, coppa-capitano-2122, braccia-premio-1713, passaggio-coppa-137, coppa-mani-191, selfie-2218, festa-vicino-2448, cerchio-2350, applauso-1582, cielo-1583, pugno-2021. Non girati: gate completo, partita-vera.
+
+
+### Dopo 2980: spalle-146 (solo controllo)
+Rosso rifatto da solo: 1 campione su 61 (eroe all'ingresso in campo) con omero/statura 0,1652 contro il tetto 0,165 messo al giro 2977.
+L'osso e' 0,147 della statura; la statura misurata si accorcia durante la corsa. Tetto portato a 0,17 (persona vera circa 0,18).
+Rifatto: verde, i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Il gioco non cambia.
