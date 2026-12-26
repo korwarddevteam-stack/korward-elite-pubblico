@@ -2606,7 +2606,10 @@ const _RIGHE2109=()=>_g2826()&&_g2454()&&!(typeof window!=='undefined'&&window._
    piu' stretto che davanti. Ora e' larga 11,2 cm dal colletto all'orlo, davanti e dietro. Rosso __CPM_NO_G2714 */
 const _g2714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2714);
 const _g2713=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2713);
-const _FASCIA2713=()=>_g2826()?`k=mix(A,B,min(COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))),COP(-${_GIRO1843()})));`:`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
+/* [giro 2827 / PO-3054] LA FASCIA A GRADINI SULLA SPALLA. Il bordo esterno passava dalla cucitura della manica e dall'ascella, dove la stoffa si piega di piu': col braccio in avanti si spezzava in tre o quattro
+   angoli. Ora la fascia e' larga 9,2 cm e sta 1,3 cm piu' in dentro: il bordo resta sul petto fino in cima alla spalla e la cucitura non la taglia piu'. Rosso __CPM_NO_G2827 */
+const _g2827=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2827);
+const _FASCIA2713=()=>_g2826()?`k=mix(A,B,min(COP(${_g2827()?'0.046':'0.0525'}-abs(dot(vec2(X+${_g2827()?'0.112':'0.125'},c.y-1.405),vec2(0.8963,0.4434)))),COP(-${_GIRO1843()})));`:`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
 /* [giro 2153 · PO-2380] PUNTINI CHIARI SULLE MANICHE DELLA TUTA. La sfumatura dei bordi (px) cresce con l'inclinazione del triangolo: una scheggia vista
    di taglio (l'orlo della manica corta sotto quella lunga del giro 2014) aveva px di decimetri e prendeva mezza riga bianca dovunque fosse. Il tetto e' otto
    volte il lato corto dell'impronta del punto: i bordi veri non cambiano. Solo il motivo della tuta. Rosso __CPM_NO_G2153. */

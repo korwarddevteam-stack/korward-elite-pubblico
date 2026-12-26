@@ -10,6 +10,7 @@
     "attesa-2055": "node attesa-2055.mjs",
     "dettagli-2054": "node dettagli-2054.mjs",
     "ciocche-2764": "node ciocche-2764.mjs",
+    "spalla-fascia-2827": "node spalla-fascia-2827.mjs && FL=__CPM_NO_G2827 node spalla-fascia-2827.mjs",
     "scalette-2826": "node scalette-2826.mjs",
     "maglia-puntini-2825": "node maglia-puntini-2825.mjs",
     "barba-angolo-2824": "node barba-angolo-2824.mjs",
