@@ -499,3 +499,129 @@ Dopo il 2428 i vicini del pallone vanno al loro posto nell'esito, tutti con la s
 Guardiano `npm run compiti-2432` (semi 4/3 e 3/3): verde chiamata 21/15 e pressing 16/13 fotogrammi; rosso chiamata 0/0 (il pressing resta
 8 fotogrammi nel seme 3 da un altro canale, per questo il rosso giudica la chiamata).
 Gate PASS 00001505, vicini-seguono-2428 verde e rosso.
+
+## Giro 2529 / PO-2756 — due controlli riparati
+
+- `filtrante-intercetto` era rosso anche sulla base senza il giro 2430: l'«arretramento» di 7,4-7,6 u e' la conduzione del raccoglitore
+  del giro 1263 (voluta), come lo era la ripartenza del 7.999.92. Spegnendola in entrambi i bracci (`__CPM_NO_G1263`): verde 0-0,7 u,
+  rosso 2,1 u col taglio al 25% della linea.
+- Il braccio rosso di `intercetto-credibile` era cieco per colpa del mio giro 2430: il testimone leggeva `oppMesh._slideToX` all'armo
+  dell'arco, che ora e' in coda fino al contatto. Il bersaglio in coda resta in `sr.current._w2430` e il testimone lo legge da li'.
+  Rosso: 30 intercetti misurati, mediana 11,7 m/s, 63% sopra 10 (rosso come atteso).
+Gate PASS 00001505, intercetto-credibile verde (mediana 6,5 m/s).
+
+## Giro 2530 / PO-2757 — anche l'anticipo non e' un affondo
+
+Collaudo 7.999.711 (seme 31 highlight 2, «Anticipa sul primo controllo» riuscito, foto 37): anticipo582 (giro 2321) apriva una spaccata
+di ~1,3 gambe con la gamba dietro piegata e la coscia tirata indietro, bacino a 0,80 della quota in piedi. Ora (src/12, `_alza2530` dopo
+`_alza2431`) e' un passo di ~1,0 gambe coi piedi alla stessa quota e il busto meno proteso: visto in foto, il passo deciso davanti
+all'avversario. Rosso `__CPM_NO_G2530`. Guardiano `npm run anticipo-2530` (stesso strumento di allungo-2431): verde 0,95, rosso 0,80.
+Gate PASS 00001505, difesa-582 e gesti-difesa-2321 verdi.
+
+## Giro 2531 / PO-2758 — l'allungo sta più dritto
+
+Collaudo 712: sul contrasto perso (seme 32, highlight 1), visto da dietro, l'eroe restava rannicchiato anche dopo la 2431.
+Nuove chiavi dell'allungo (in `_alza2431`, src/12; ramo vecchio col rosso `__CPM_NO_G2531`): bacino più alto, busto -8/-12/-6,
+appoggio 28/-64 e 26/-60, gamba che si allunga 42/-6 e 40/-6 (il piede deve ancora arrivare lontano: la prima stesura più corta
+faceva rosso `allungo-629`, piede fuori 0,48-0,53 u contro 0,55).
+Misure: bacino in allungo 0,83 della quota in piedi (solo 2431: 0,76; rosso: 0,57) · allungo-629 verde 5/5 (piede fuori 0,56-0,68 u,
+pallone mai toccato) · difesa-582 verde con soglie riscritte (avanti >= 40, bacino giù 8-32, busto >= 2) · gesti-difesa-2321 verde ·
+gate PASS 00001505. Guardiano `allungo-2431` con soglia verde alzata a 0,80.
+
+## Giro 2532 / PO-2759 — il filtrante va al compagno nominato
+
+Segnalato dal thread degli highlights su 7.999.713: «Filtrante per SPENCER» ma riceve e tira OLIVARES (seme 157 h2), «Filtrante per
+RUSSELL» ma riceve HOWARD (seme 154 h3). Misura col testimone B4 (`__CPM_B4REC`): il motore nomina il ricevente (9 e 6), il giro 99 lo
+porta al suo punto davanti all'eroe (x 37,8 col 157), poi `mapCineActors` lo prende come attore del copione del build-up (il più vicino
+all'eroe) e gli fa fare una corsa di sostegno dietro: al passaggio sta a x 26,9 con l'eroe a 32,8, il ramo del passaggio lo scarta
+(dietro la palla) e serve un altro. Correzione (src/12, `mapCineActors`): il ricevente nominato resta fuori dal copione e tiene il suo
+punto. Rosso `__CPM_NO_G2532`. Guardiano `ricevente-2532` (due partite vere): verde usato 1, scartato 0, al lancio 9 (motore 9) e 6
+(motore 6); rosso al lancio 8 e 7.
+
+## Giro 2533 / PO-2760 — dopo la finta l'eroe non torna indietro
+
+Censimento a fotogrammi interi su semi nuovi (240-241, politiche assist e dribble), con conta automatica per corpo di giravolte, scatti
+e corse di schiena (posizioni ogni 0,1 s di scena). Il difetto più visibile: seme 241 highlight 2 «Finta e cambio di passo» riuscita,
+l'eroe a fine finta torna indietro di 2,1-2,4 u in un fotogramma. Trappola sul setter della x dell'eroe: lo scrive il blocco 7.999.92
+(chi riparte col pallone dopo un esito chance), che prende il punto di partenza all'elezione; per 0,3 s il corpo lo muove ancora il suo
+driver (24,2 → 26,7) e la prima scrittura lo riporta a 24,2. Ora, finché non scrive, il blocco segue corpo e pallone. Rosso
+`__CPM_NO_G2533`. Guardiano `balzo-2533` (salti all'indietro 0,8-6 u in hl_result): verde 0 su 439 scritture, rosso 1 (26,67 → 24,22).
+Visti e lasciati: lo stop secco di tutti all'apertura della scelta cade dentro lo stacco d'apertura (non si vede); l'avversario che
+dopo un recupero passa a 5 u dalla camera (seme 55 h1) non dipende dal giro 2428 (stessa distanza col rosso).
+Verifiche: gate PASS 00001505 · scatti-2212 verde · filtrante-intercetto rosso una volta (7,6 u) e verde rifatto (spegne il blocco 92: non
+dipende da questo giro) · daievai-92 KO anche col rosso `__CPM_NO_G2533` (pallone fermo 528-761 ms su gi152/gi179, a caso fra le corse):
+rosso già sulla base, non di questo giro.
+
+## Giro 2698 / PO-2925 — sul calcio d'angolo l'eroe stacca di testa
+
+Mandato del 25/12: calci d'angolo e mischie. Prima ho guardato 14 angoli forzati al banco (a favore, contro, corto, lungo, col gol e
+senza) e i due angoli veri usciti in cinque partite (semi 300-304). Il difetto più visibile è nelle partite vere, seme 301 highlight 4,
+«CALCIO D'ANGOLO: IL PALLONE SPIOVE IN AREA», scelta «Colpo di testa in corsa». Per l'eroe quella scelta è la variante header_diving,
+il tuffo di testa: il pallone arriva alla quota del tuffo (1,31) e il pre-stacco solleva il corpo di 0,08. Ma il corpo CGTrader non ha
+una clip di tuffo: colpisce in piedi con la clip 'header', e così il pallone gli passava sotto il mento (pallone 1,49, osso della testa
+1,67). Ora, sull'angolo che nasce dal motore (`_ORIG26.at` 'corner'), il colpo di testa in corsa diventa uno stacco: il pallone arriva
+alla quota del colpo di testa, il pre-stacco balistico porta la testa all'apice quando arriva il pallone e non vale più la regola del
+tuffo (`_angolo2698` in src/11). Rosso `__CPM_NO_G2698`. Guardiano `testa-angolo-2698` (film-1700, seme 301 highlight 4): verde stacco
+0,376 e pallone 0,15 sopra l'osso della testa (cioè sulla fronte), rosso stacco 0,079 e scarto -0,18. Controllato a mano anche il seme
+303 highlight 6 (angolo di Thornton): stacco 0,37, pallone 1,92 sulla testa a 1,97.
+
+## Giro 2699 / PO-2926 — la frase del gol nomina il colpo giusto
+
+Negli angoli del catalogo chiusi di testa e in gol (gi76 «Colpo di testa sul primo palo»), visti con la costruzione vera accesa, la riga
+dell'esito diceva «Destro perfetto — nessuna speranza!». È una delle otto frasi del gol (OUTCOME_TX.goal) e usciva per qualunque gol:
+anche di testa, anche coi mancini. Ora, sul colpo di testa la frase diventa «Stacco perfetto», col piede sinistro «Sinistro perfetto».
+Rosso `__CPM_NO_G2699`. Guardiano `testo-gol-2699` (banco gi76:2 e gi6:0 in gol, frase imposta con `__CPM_OUTTX_FORZA`): verde
+«Stacco» su entrambe, rosso «Destro». misura-1887 ora legge i testimoni `CPM_LEGGI` anche sulle scene forzate (campo `v`).
+Il caso del mancino non ha un guardiano: il salvataggio di prova è di un destro.
+Verifiche: gate PASS 00001505.
+
+## Giro 2700 / PO-2927 — l'angolo lo batte chi lo batte nel motore
+
+«Chi colpisce davvero rispetto al nome scritto». Nella partita vera seme 301 highlight 4 il motore dichiara l'angolo con crossatore
+SPENCER, ma nel 3D andava sulla bandierina e calciava il compagno più vicino al punto, THORNTON. Lo staging del battitore (src/15,
+`_bi402`) non sapeva chi aveva crossato. Ora l'origine del motore lascia il nome in `cross2700Ref` (accanto a `_ORIG26`) e, sugli angoli,
+va sul punto il compagno con quel cognome. Rosso `__CPM_NO_G2700`. Guardiano `battitore-2700` (testimone `__CPM_BATT2700`, armato da
+`__CPM_BATT2700REC`): verde SPENCER che calcia, rosso THORNTON. `testa-angolo-2698` resta verde sulla stessa scena.
+Visto e lasciato: il nome dell'assist sul gol dell'eroe lo decide il motore quando risolve la scena (giro 437). Non ho trovato in
+questi semi un gol di testa da angolo con l'assist mostrato, quindi non l'ho toccato.
+Verifiche: gate PASS 00001505 · testa-angolo-2698 verde.
+
+## Giro 2701 / PO-2928: sulla palla che balla il portiere ci va sopra
+
+**Difetto** (segnalato dal test sulla 7.999.721, foto 74). Scena gi50 «Triangolo e cross», esito riuscito «il compagno non riesce a concludere: palla che balla». Il pallone moriva a 2-3 u dal portiere e a un metro dal compagno che l'aveva mancato (22 Bailey). I due restavano fermi a guardarlo fino al finale sull'eroe. Il pallone lo veniva a prendere un difensore partito da 8 u.
+
+**Causa.** Il raccoglitore del 7.618 esclude il portiere, e la raccolta del giro 1687/2660 (il portiere scatta, raccoglie il pallone a terra e lo porta al petto) valeva solo sul parato.
+
+**Correzione** (src/12):
+- La consegna mancata del cross (cross_goal con esito occasione, che diventa deflect) arma `_ch2701`.
+- Il blocco 1687 la tratta come una respinta: il portiere raccoglie subito se il pallone è entro 2,3 u, altrimenti scatta (regola 2660) se è entro 6 u. Qui il motore ha già deciso che il compagno non segna, quindi l'attaccante più vicino non gli toglie il pallone.
+- La chiusura della scena (cineBusy) e il finale dei cross sull'eroe (giro 1802) aspettano la presa, al massimo 1,2 s di raccolta, poi partono.
+
+**Misura** (film-1700, seme 42, 384×758):
+- Prima: portiere fermo (1,3 u di strada), pallone mai in mano.
+- Dopo: 4,4 u di strada e pallone in mano al fotogramma 170. Il finale sull'eroe arriva dopo la presa, sempre a nero pieno.
+
+**Guardiano:** `npm run palla-che-balla-2701`, rosso `__CPM_NO_G2701`.
+
+**Verifiche:**
+- cross-finale-1802 verde, con lo stacco di gi17 spostato da 148 a 197.
+- Gate 14/14 PASS, fingerprint 00001505.
+
+## Giro 2702 / PO-2929: nella mischia in area il pallone non resta davanti a chi l'ha mancato
+
+**Difetto** (segnalato dal test sulla 7.999.721, foto 73). Scena gi14 «Cross basso teso», esito «mischia in area». Dopo il tocco mancato l'attaccante (16 Russell) restava accanto al pallone che rotolava piano finché non arrivava il difensore (30).
+
+**Causa.** Il raccoglitore del 7.618 si arma solo 0,5 s dopo l'inizio del deflect, poi impiega altri 0,8 s ad arrivare.
+
+**Correzione** (src/12): sulla consegna mancata del cross (`_ch2701`) il raccoglitore parte al tocco, dopo 0,08 s. Se poi il pallone lo prende il portiere (giro 2701), il raccoglitore viene spento come prima.
+
+**Misura** (film-1700, seme 42, 384×758): fotogrammi col pallone libero entro 2,5 u da chi l'ha mancato.
+- Prima: 15-18.
+- Dopo: 1-4.
+
+**Guardiano:** `npm run mischia-2702`, rosso `__CPM_NO_G2702`.
+
+**Verifiche:**
+- palla-che-balla-2701 e cross-finale-1802 verdi.
+- pallone-libero-2660 esce «non giudicato» anche senza questa modifica (preesistente).
+- Gate 14/14 PASS, fingerprint 00001505.

@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+/* [giro 2877 · PO-3104] LA NOTTE PRIMA DELLA PARTITA: chi sta seduto sul letto ha i piedi per terra. Il letto e' piu' alto di una sedia e le quattro suole restavano sospese.
+   COME MISURA: monta la scena vera e legge il vertice piu' basso di ogni scarpa rispetto al pavimento, piu' le ombre di contatto (due per persona, anche nella notte del mercato).
+   Verde: ogni suola entro 1 cm dal pavimento (o dal tappeto, alto 1,2 cm, nella notte del mercato). Rosso __CPM_NO_G2877: almeno una suola oltre 4 cm (l'ombra ha il suo guardiano, orme-2900). Uso: node piedi-notte-2877.mjs */
+import { CLUB } from './corpo-2629.mjs'; import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const conta = `const P=window.__P1610;if(!P||!P.s||!P.c)return;const W=window.__K2877=window.__K2877||{n:0};if(++W.n%45)return;const S=P.s,R=[];S.updateMatrixWorld(true);let om=0;const C={};S.traverseVisible(o=>{if(o.name==='orme2900')om=o.count;/* dal giro 2900 le ombre delle scarpe sono di tutte le scene */if(!o.isSkinnedMesh||!o.skeleton)return;const r=o.skeleton.bones.find(q=>q.name==='pelvis');if(!r)return;const m=C[r.uuid]=C[r.uuid]||[9,9],p=o.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){if(p.getY(i)>0.05)continue;v.fromBufferAttribute(p,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);const j=p.getX(i)>0?0:1;if(v.y<m[j])m[j]=v.y;}});W.esito={om,suole:Object.values(C).filter(m=>m[0]<1&&m[1]<1).map(m=>m.map(y=>+(y*100).toFixed(1)))};`;
+const srv = await startServer(), b = await launchBrowser(); let male = 0;
+async function braccio(tipo, flag) { const nome = 's2877' + tipo; SCENE[nome] = ['StaffStage2576', { tipo, liv: 2, nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, club: CLUB, val: {} }, 915]; let W = null;
+  await apri(b, srv.address().port, nome, { sec: 6, conta, foto: [], dsf: 1, flag, eti: '-g2877', pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__K2877 && window.__K2877.esito).catch(() => null); return k(); }; } }); return W; }
+const dillo = (n, r, ok) => { console.log(`${ok ? '✓' : '✗'} ${n}: ${r ? `suole ${JSON.stringify(r.suole)} cm, ombre ${r.om}` : 'non giudicato'}`); if (!ok) male++; };
+const v = await braccio('notte2804', []); dillo('verde notte', v, v && v.suole.length === 2 && v.suole.flat().every(y => Math.abs(y) <= 1) && v.om === 4);
+const m = await braccio('mercato2805', []); dillo('verde mercato', m, m && m.suole.length === 1 && m.suole.flat().every(y => Math.abs(y - 1.2) <= 1) && m.om === 2);
+const r = await braccio('notte2804', ['__CPM_NO_G2877']); dillo('rosso', r, r && r.suole.length === 2 && r.suole.flat().some(y => y > 4));
+await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);

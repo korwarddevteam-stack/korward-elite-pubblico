@@ -134,23 +134,23 @@ const INT259={
      diventano piu' pericolose: contropiede alle spalle della linea), «palla» (loro tirano meno, ma anche noi), «eroe» (la prossima
      occasione arriva all'eroe prima, ma la squadra cerca lui e tira meno). Premio e rischio dicono SOLO cio' che il banco ha visto. */
   SCHEDE:{
-    rigore_contro:{txt:c=>"📢 Rigore per loro al "+c.mn+"': la squadra ha la testa bassa e il mister cerca la reazione.",sc:[
+    rigore_contro:{txt:c=>"📢 Rigore per loro "+al2797(c.mn)+"': la squadra ha la testa bassa e il mister cerca la reazione.",sc:[
       {et:"Carico i compagni, reagiamo subito",premio:"più tiri verso la loro porta",rischio:"squadra alta: i loro contropiedi fanno più male",tipo:"spinta",eff:{att:0.45,press:0.5,linea:0.4,gap:-2,dur:15}},
       {et:"Calma, rimettiamo ordine col pallone",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.25,diretto:-0.7,gap:2,dur:15}},
       {et:"Voglio il pallone, ci penso io",premio:"la prossima palla buona arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8,dur:15}}]},
-    espulsione_noi:{txt:c=>"🟥 Siamo rimasti in dieci al "+c.mn+"': il mister richiama tutti con le mani.",sc:[
+    espulsione_noi:{txt:c=>"🟥 Siamo rimasti in dieci "+al2797(c.mn)+"': il mister richiama tutti con le mani.",sc:[
       {et:"Giochiamo come se fossimo in undici",premio:"restiamo pericolosi: più tiri",rischio:"in dieci e alti, ogni contropiede è un'occasione per loro",tipo:"spinta",eff:{att:0.4,press:0.45,linea:0.35,gap:-2,dur:20}},
       {et:"Teniamo palla e facciamoli correre",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.3,diretto:-0.7,gap:2,dur:20}},
       {et:"Corro per due, datela a me",premio:"la prossima palla buona arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8,dur:20}}]},
-    espulsione_loro:{txt:c=>"🟥 Loro in dieci al "+c.mn+"': il mister si sbraccia, «adesso tocca a noi».",sc:[
+    espulsione_loro:{txt:c=>"🟥 Loro in dieci "+al2797(c.mn)+"': il mister si sbraccia, «adesso tocca a noi».",sc:[
       {et:"Approfittiamone, tutti su",premio:"più tiri contro una squadra in dieci",rischio:"squadra alta: i loro contropiedi fanno più male",tipo:"spinta",eff:{att:0.5,press:0.45,linea:0.4,gap:-2,dur:20}},
       {et:"Palla a terra, li facciamo correre",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.2,diretto:-0.7,gap:2,dur:20}},
       {et:"Cerco l'uno contro uno",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8,dur:20}}]},
-    sotto_finale:{txt:c=>"📢 Sotto di un gol al "+c.mn+"': il mister batte le mani, serve il pareggio.",sc:[
+    sotto_finale:{txt:c=>"📢 Sotto di un gol "+al2797(c.mn)+"': il mister batte le mani, serve il pareggio.",sc:[
       {et:"Tutti avanti, pressing alto",premio:"tanti tiri per il pareggio",rischio:"dietro restano praterie per il contropiede",tipo:"spinta",eff:{att:0.6,press:0.6,linea:0.5,gap:-2}},
       {et:"Costruiamo col pallone, senza fretta",premio:"loro tirano di meno, la partita resta aperta",rischio:"il tempo scorre e anche noi tiriamo poco",tipo:"palla",eff:{att:-0.15,diretto:-0.6,gap:2}},
       {et:"Palla a me, la risolvo io",premio:"la prossima occasione arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8}}]},
-    pari_finale:{txt:c=>"📢 Pari al "+c.mn+"': "+(c&&c.finK==='loro'?"ci hanno appena fatto tremare. Il mister ":c&&c.finK==='noi'?"quell'occasione ha acceso lo stadio. Il mister ":"il mister ")+"guarda la panchina, poi te. «Si può vincere».",sc:[
+    pari_finale:{txt:c=>"📢 Pari "+al2797(c.mn)+"': "+(c&&c.finK==='loro'?"ci hanno appena fatto tremare. Il mister ":c&&c.finK==='noi'?"quell'occasione ha acceso lo stadio. Il mister ":"il mister ")+"guarda la panchina, poi te. «Si può vincere».",sc:[
       {et:"Andiamo a vincerla",premio:"più tiri nel finale",rischio:"un contropiede può costare il punto",tipo:"spinta",eff:{att:0.5,press:0.45,linea:0.4,gap:-2}},
       {et:"Il punto va bene, teniamo palla",premio:"loro tirano di meno",rischio:"davanti si crea poco",tipo:"palla",eff:{att:-0.3,diretto:-0.7,gap:3}},
       {et:"Aspetto la palla giusta",premio:"la prossima palla buona è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8}}]},
@@ -158,11 +158,11 @@ const INT259={
       {et:"Teniamo palla nella loro metà",premio:"loro tirano di meno, il tempo passa",rischio:"anche noi tiriamo poco: il gol della sicurezza non arriva",tipo:"palla",eff:{att:-0.35,diretto:-0.7,gap:3}},
       {et:"Cerchiamo il gol che la chiude",premio:"più tiri per chiuderla",rischio:"spazi alle spalle per il loro pareggio",tipo:"spinta",eff:{att:0.35,press:0.4,linea:0.35,gap:-2}},
       {et:"Una ripartenza e la chiudo io",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8}}]},
-    eroe_stanco:{txt:c=>"📢 "+c.eroe+" ha il fiato corto al "+c.mn+"' e la partita è ancora aperta: il mister lo guarda.",sc:[
+    eroe_stanco:{txt:c=>"📢 "+c.eroe+" ha il fiato corto "+al2797(c.mn)+"' e la partita è ancora aperta: il mister lo guarda.",sc:[
       {et:"Rifiato col pallone",premio:"la squadra tiene palla e loro tirano meno",rischio:"si tira meno anche noi",tipo:"palla",eff:{att:-0.2,diretto:-0.6,gap:3,dur:20}},
       {et:"Stringo i denti e pressing",premio:(typeof window!=='undefined'&&window&&window.__CPM_NO_PREMIO44)?"più tiri, palloni recuperati alti":"più tiri verso la porta",/* [giro 44 PO-226 — rosso __CPM_NO_PREMIO44] banco schede-259 (192 partite, stessi semi): col profilo «spinta» i palloni recuperati CALANO (23,9 contro 27,4 ogni 100'), quindi il premio «palloni recuperati» era una promessa falsa */rischio:"se il pressing salta, i loro contropiedi fanno male",tipo:"spinta",eff:{att:0.35,press:0.5,linea:0.35,gap:-2,dur:20}},
       {et:"Mi tengo per l'ultima palla buona",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8,dur:20}}]},
-    panca:{txt:c=>"🪑 "+(c.diff<0?"Sotto di un gol":"Ancora pari")+" al "+c.mn+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",sc:[
+    panca:{txt:c=>"🪑 "+(c.diff<0?"Sotto di un gol":"Ancora pari")+" "+al2797(c.mn)+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",sc:[
       {et:"Studio il loro terzino",premio:"quando entri, la prima occasione arriva prima",rischio:"entri quando lo decide il mister",tipo:"eroe",eff:{ingresso:0,gap:-5}},
       {et:"Chiedo di entrare",premio:"entri prima, con più minuti per incidere",rischio:"entri a freddo: la prima occasione si fa aspettare",tipo:"eroe",eff:{ingresso:1,gap:3}},
       {et:"Mi scaldo da solo",premio:"il mister ti vede pronto e ti anticipa un po'",rischio:"guadagni pochi minuti",tipo:"eroe",eff:{ingresso:2,gap:-1}}]},
@@ -186,11 +186,11 @@ const INT259={
   racconta(r){const o=INT259.opz(r.fatto,r.idx)||{tipo:'spinta',et:''};const d=(k)=>((r.dopo[k]|0)-(r.prima[k]|0));
     const gF=d('gNoi'),gS=d('gLoro'),tN=d('tiriNoi'),tL=d('tiriLoro'),rec=d('recNoi'),cp=d('contro'),min=Math.max(1,(r.m1|0)-(r.m0|0));
     const nm=r.eroe||"il nostro numero dieci";const quale="«"+o.et+"»";const tiri=(n)=>n===1?"un tiro":n+" tiri";
-    if(r.panca){const ent=r.ingresso|0;return{k:'ingresso',n:ent,testo:"🪑 "+quale+": il mister ha deciso, "+nm+" entra al "+ent+"'.",breve:"entri al "+ent+"'"};}
+    if(r.panca){const ent=r.ingresso|0;return{k:'ingresso',n:ent,testo:"🪑 "+quale+": il mister ha deciso, "+nm+" entra "+al2797(ent)+"'.",breve:"entri "+al2797(ent)+"'"};}
     if(gF>0)return{k:'golNoi',n:gF,testo:"✅ "+quale+" ha pagato: "+(gF>1?gF+" gol":"gol")+" nei "+min+" minuti dopo la scelta.",breve:"ha pagato: "+(gF>1?gF+" gol":"gol")+" in "+min+"'"};
     if(gS>0)return{k:'golLoro',n:gS,testo:"❌ "+(o.tipo==='spinta'?"Ci siamo sbilanciati e ci hanno puniti":"Ci hanno puniti lo stesso")+": "+(gS>1?gS+" gol subiti":"gol subito")+" dopo "+quale+".",breve:"ci hanno puniti: "+(gS>1?gS+" gol subiti":"gol subito")};
     if(o.tipo==='spinta'&&cp>0)return{k:'contro',n:cp,testo:"⚠️ "+quale+": la squadra è alta e loro ripartono, "+(cp===1?"un contropiede":cp+" contropiedi")+" alle nostre spalle in "+min+" minuti.",breve:(cp===1?"un contropiede subito":cp+" contropiedi subiti")/* [giro 94 D16] accordo al singolare */};
-    if(o.tipo==='eroe'&&r.occ!=null)return{k:'occEroe',n:r.occ|0,testo:"⭐ "+quale+": la palla buona è arrivata a "+nm+" al "+(r.occ|0)+"'.",breve:"occasione per te al "+(r.occ|0)+"'"};
+    if(o.tipo==='eroe'&&r.occ!=null)return{k:'occEroe',n:r.occ|0,testo:"⭐ "+quale+": la palla buona è arrivata a "+nm+" "+al2797((r.occ|0))+"'.",breve:"occasione per te "+al2797((r.occ|0))+"'"};
     if(tL>=tN+2)return{k:'tiriLoro',n:tL,testo:"⚠️ Dopo "+quale+" abbiamo concesso "+tiri(tL)+" in "+min+" minuti"+(tN?" (noi "+tN+")":", noi nessuno")+".",breve:"concessi "+tiri(tL)};
     if(o.tipo==='spinta'&&rec>=2&&rec>=tN)return{k:'recNoi',n:rec,testo:"✅ Il pressing di "+quale+" morde: "+rec+" palloni recuperati in "+min+" minuti.",breve:rec+" palloni recuperati"};
     if(tN>=2)return{k:'tiriNoi',n:tN,testo:"✅ "+quale+": "+tiri(tN)+" verso la porta in "+min+" minuti"+(tL?" (loro "+tL+")":", loro nessuno")+".",breve:tiri(tN)+" nostri, "+tiri(tL)+" loro"};
@@ -1016,6 +1016,10 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   const _K228V=Object.assign({},_K228,{adv:76}),_PATT228V=0.06/0.05;/* [giro 35] ritarata sulla misura dopo la restrizione della ripresa del giro 27: dal vivo 779,7 passaggi su 40 partite, al bersaglio ~814 manca il +4,4 %. Banco (N=1500): adv 76 + pAtt 0,06 (contro 0,05) = passaggi +4,4 %, tiri +0,2 %, xG +1,4 %, gol +0,1 %. Scartate: la variante +9 % del giro 32 (advC 72 · adv 80 · pAtt 0,08: dal vivo ~850, fuori tolleranza) e advC 71-72 (tiri -2,3 % a +7,4 %) */
   const _vivo228=()=>!!cfg.brainLive&&!_no228()&&!(_W14.__CPM_NO_PASSVIVO228);
   const _KV228=()=>_vivo228()?_K228V:_K228;
+  /* [giro 2822 PO-3049, rosso __CPM_NO_G2822] LA SCENA DIFENSIVA NON ARRIVA SEMPRE ALLO STESSO MINUTO. Misurato su 18 partite: fra il 6' e il 14' in 16 di 18, quasi
+     sempre la seconda azione dell'eroe. Il primo minuto utile ora cambia da partita a partita (5'-24'), scelto dal seme della partita senza consumare sorteggi; resta al
+     massimo una a partita. __CPM_DIF220_OGNI (sonde) tiene il 5'. */
+  const _dif2822=()=>(_W14.__CPM_NO_G2822||_W14.__CPM_DIF220_OGNI>0)?5:5+((Math.imul(((cfg.seed>>>0)^0x2822)>>>0,2654435761)>>>13)%20);
   function decidiTenuta(){
     const P=g[S.poss.padrone];if(!P){libero(S.palla.x,S.palla.y);return;}
     const l=P.team,d=dirDi(l);S.poss.t++;S.conta.tenuta++;S.quota[l]++;
@@ -1025,7 +1029,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        4 u dall'eroe 5,2 volte a partita (pressing alto, quasi sempre nella meta' campo avversaria). La prima di queste, dal 5' in poi,
        diventa l'occasione dell'eroe di tipo «difesa»: cast dichiarato (il portatore e' l'avversario da fermare), il motore si ferma come
        per le altre scene. Nessun rnd(): una lettura della posizione. Solo nel modo brain (partita vissuta). Rosso __CPM_NO_P6D. */
-    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=5&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
+    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=_dif2822()&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
       if(H&&attivo(H)&&H.team!==l&&hyp(P.x,P.y,H.x,H.y)<=4){S._dif152=1;S._dif152m=S.min|0;/* [giro 16 PO-220] __CPM_DIF220_OGNI (solo sonde): una scena difensiva ogni N minuti invece di una a partita, per misurare la chiusura su piu' scene vere */S.conta.occEroe=(S.conta.occEroe|0)+1;const K=g.find(q=>q.gk&&q.team===l&&attivo(q))||null;
         ev("occasione_eroe",{chi:chi(H),zona:zonaDi(advDi(H.x,H.team),H.y),press:+press.toFixed(1),x:+H.x.toFixed(1),y:+H.y.toFixed(1),chiesto:null,attese:0,tipo:"difesa",finestra:false,liberi:0,
           cast:{ricevente:null,difensore:chi(P),portiere:chi(K),portatore:chi(P)}});

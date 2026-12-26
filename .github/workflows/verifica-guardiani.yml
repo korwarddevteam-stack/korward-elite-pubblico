@@ -47,6 +47,14 @@ on:
         type: choice
         options: ['auto', 'prova', 'no']
         default: 'auto'
+      gruppo:
+        description: 'Solo a mano con un elenco (giro 1325): gruppo di concorrenza SUO, cosi la corsa non occupa il posto in attesa dei trenini; vuoto = il gruppo unico del treno'
+        required: false
+        default: ''
+      paralleli:
+        description: 'Solo a mano (giro 1325): tetto di parti alla volta al posto di quello del piano (vuoto = tetto del piano)'
+        required: false
+        default: ''
       rosso_finto:
         description: 'Solo col modo prova: aggiunge un rosso nuovo finto (il rilascio deve fermarsi)'
         required: false
@@ -62,8 +70,9 @@ permissions:
 # sempre posti liberi per «Deploy to GitHub Pages». Prima (giro 317) il gruppo era per ramo con cancel-in-progress: un push nuovo sullo
 # stesso lavoro annullava il trenino in corsa. Limite di GitHub: nel gruppo stanno UNA corsa in corso e UNA in attesa; una terza
 # corsa in coda sostituisce (annulla) quella in attesa, non quella in corsa. Guardiano: npm run deploy-326 (sezione C).
+# [giro 1325] a mano con `gruppo` una corsa di soli rossi non scalza i trenini in attesa; senza `gruppo` e' sempre quello del treno
 concurrency:
-  group: treno-guardiani
+  group: ${{ github.event.inputs.gruppo || 'treno-guardiani' }}
   cancel-in-progress: false
 
 jobs:
@@ -121,6 +130,7 @@ jobs:
         env:
           CPM_TRENO_ELENCO: ${{ github.event.inputs.elenco }}
           CPM_TRENO_OBIETTIVO_MIN: ${{ github.event.inputs.obiettivo_min }}
+          CPM_TRENO_PARALLELI: ${{ github.event.inputs.gruppo && '2' || github.event.inputs.paralleli }}   # [giro 1325] con un gruppo suo la corsa prende al massimo 2 macchine: 17 del treno + 2 + 1 del deploy = 20
           CPM_TRENO_TIPO: ${{ steps.bers.outputs.tipo_chiesto }}
           CPM_TRENO_SHA: ${{ steps.bers.outputs.sha }}
           CPM_TRENO_BASE: ${{ github.event.inputs.rilascio == 'prova' && github.event.inputs.base || '' }}

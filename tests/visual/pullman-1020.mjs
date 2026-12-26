@@ -101,7 +101,7 @@ function giudica(o, v) {
   add('ARRIVO', xs.length >= 10 && xs[0] >= 30/* [giro 2051] la scena comincia col pullman gia' in vista: 38,8 invece di 62 */ && mono && dopo.length >= 3 && dopo.every(b => Math.abs(b[1]) < 0.3), `primo x ${xs[0]} · ultimo ${xs[xs.length - 1]} · mai indietro ${mono} · fermi dopo 5,3 s ${dopo.length}`);
   const Q = (G.quadro || []).filter(x => x[0] >= 1.5), qin = Q.length ? Q.filter(x => x[1]).length / Q.length : 0, fermi = Q.filter(x => x[0] >= 5.3), hmin = fermi.length ? Math.min(...fermi.map(x => x[2])) : 0;
   add('QUADRO', Q.length >= 10 && qin >= 0.95 && hmin >= 0.10, `nel quadro ${(qin * 100).toFixed(0)}% di ${Q.length} · altezza da fermo min ${hmin}`);
-  add('NOMI', G.insegna === PROPS.stadio && G.testo.includes(PROPS.stadio) && G.testo.includes(PROPS.club.n) && G.testo.includes(PROPS.opp.n), `insegna «${G.insegna}» · didascalia «${G.testo}»`);
+  add('NOMI', G.insegna === PROPS.stadio && G.testo.includes(PROPS.stadio)/* [giro 2645] il proprio club non si ripete piu' nella didascalia */ && G.testo.includes(PROPS.opp.n), `insegna «${G.insegna}» · didascalia «${G.testo}»`);
   { const I = G.insFermo || [], ok = I.length >= 3 && I.every(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1); add('INSEGNA', ok, `fuori ${JSON.stringify(I.filter(q => !(q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1)).slice(0,4))} · insegna nel quadro a pullman fermo in ${I.filter(q => q[1] >= -1 && q[2] <= 1 && q[3] >= -1 && q[4] <= 1).length}/${I.length} campioni · ultimo ${JSON.stringify(I[I.length - 1])}`); }
   add('FRECCE', G.frecce > 0, `fotogrammi con le frecce accese ${G.frecce}`);
   add('SALTA', o.campioni >= 10 && o.saltaVisibile === o.campioni, `${o.saltaVisibile}/${o.campioni}`);

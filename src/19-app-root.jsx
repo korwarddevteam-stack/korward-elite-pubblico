@@ -518,7 +518,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
         /* [7.52.3 collaudo PO «metti i cartelloni con il nome del gioco»] due LED «K⚽RWARD ELITE» ai lati della porta */
     {const bc=document.createElement('canvas');bc.width=1024;bc.height=128;const bx2=bc.getContext('2d');
      bx2.fillStyle='#12060a';bx2.fillRect(0,0,1024,128);bx2.textAlign='center';bx2.textBaseline='middle';
-     bx2.fillStyle='#d4a017';bx2.font='900 64px Arial';bx2.fillText('K⚽RWARD',400,62);
+     bx2.fillStyle='#d4a017';bx2.font='900 64px Arial';bx2.fillText('KORWARD',400,62);
      bx2.fillStyle='#d27f8c';bx2.font='italic 800 46px Arial';bx2.fillText('ELITE',780,64);
      bx2.fillStyle='#d4a017';bx2.fillRect(0,0,1024,6);bx2.fillRect(0,122,1024,6);
      const bt2=new THREE.CanvasTexture(bc);bt2.anisotropy=8;
@@ -725,10 +725,10 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
         </div>}
       </div>
       {cap.cta&&<div style={{position:"absolute",left:0,right:0,bottom:"12%",display:"flex",justifyContent:"center",animation:"celebTitle .7s ease-out both"}}>
-        <button data-cpm="intro-cta" onClick={_chiudi15} style={{padding:"15px 34px",minHeight:44,borderRadius:RAD.md,border:"none",background:"linear-gradient(135deg,#b91c1c,#7f1d1d)",color:"#fff",fontSize:FS.subhead,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 8px 30px rgba(185,28,28,0.45)"}}>{_chi15?"Chiudi ✕":"🎬 Comincia dal provino →"}</button>{/* [giro 115 G184-15] riascolto da Home/Profilo: si chiude e basta, quindi dice «Chiudi» */}
+        <button data-cpm="intro-cta" onClick={_chiudi15} style={{padding:"15px 34px",minHeight:44,borderRadius:RAD.md,border:"none",background:_F2794()?TINTE.testo:"linear-gradient(135deg,#b91c1c,#7f1d1d)",color:_F2794()?TINTE.bg:"#fff",fontSize:FS.subhead,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:_F2794()?"none":"0 8px 30px rgba(185,28,28,0.45)"}}>{_F2794()?(_chi15?"Chiudi":"Comincia dal provino"):_chi15?"Chiudi ✕":"🎬 Comincia dal provino →"}</button>{/* [giro 115 G184-15] riascolto da Home/Profilo: si chiude e basta, quindi dice «Chiudi» */}
       </div>}
       {_g427()&&<Altoparlante427 lato="sinistra" pausa={v=>{const st=stRef.current;if(v){if(!st.ferma427)st.ferma427=Date.now();}else if(st.ferma427){st.t0+=Date.now()-st.ferma427;st.ferma427=0;}}}/>}{/* [giro 427 PO-690] l'altoparlante anche nel video iniziale: a sinistra, perche' a destra c'e' «Salta»; col pannello aperto il video si ferma */}
-      <button data-cpm="intro-salta" onClick={_chiudi15} style={{position:"absolute",top:_n12?14:"calc(14px + env(safe-area-inset-top, 0px))",right:_n12?14:"calc(14px + env(safe-area-inset-right, 0px))",padding:_n12?"8px 15px":"10px 18px",minHeight:_n12?undefined:44,minWidth:_n12?undefined:44,borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.3)",background:"rgba(0,0,0,0.4)",color:"#fff",fontSize:_n12?FS.small:FS.body,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>Salta ⏩</button>
+      <button data-cpm="intro-salta" onClick={_chiudi15} style={{position:"absolute",top:_n12?14:"calc(14px + env(safe-area-inset-top, 0px))",right:_n12?14:"calc(14px + env(safe-area-inset-right, 0px))",padding:_n12?"8px 15px":"10px 18px",minHeight:_n12?undefined:44,minWidth:_n12?undefined:44,borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.3)",background:"rgba(0,0,0,0.4)",color:"#fff",fontSize:_n12?FS.small:FS.body,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{_F2794()?"Salta":"Salta ⏩"}</button>
     </div>
   );
 }
@@ -791,29 +791,31 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
   const tocca471=()=>{if(!_g471()||po471)return;const t=Date.now();const L=tocchi471.current.filter(x=>t-x<4000);L.push(t);tocchi471.current=L;if(L.length>=7){tocchi471.current=[];setChiedi471(true);}};
   const imposta471=(on)=>{setStrumentiPO471(on);setPo471(on);setChiedi471(false);};
   useEffect(()=>{if(!_pctab292()||!onClose)return;const f=e=>{if(e.key==="Escape"&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))){e.preventDefault();onClose();}};document.addEventListener("keydown",f);return()=>document.removeEventListener("keydown",f);},[onClose]);/* [giro 90 PO-292 D8] Esc chiude Opzioni. Rosso __CPM_NO_PCTAB292 */
+  const rif97=useRef(null);React.useLayoutEffect(()=>{if(_F2794())spoglia2797(rif97.current);});/* [giro 2797] titoli e tasti a parole, senza emoji */
   const Seg=({active,label,onClick})=>(
     <button onClick={onClick} className="cpm-press" style={{flex:1,padding:'10px 6px',borderRadius:RAD.md,border:`1.5px solid ${active?TH.primary:TH.cardBorder}`,background:active?(TH.primaryTint||TH.track):'transparent',color:active?TH.brandText:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.small,fontWeight:active?FW.bold:FW.regular}}>{label}</button>
   );
   return(
-    <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      <div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+    <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico="opzioni" onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
-      </div>
+      </div>}
       <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'14px 16px',display:'flex',flexDirection:'column',gap:_sb(14)/* [giro 97 PO-299 D18] 14 (15,7 a schermo) fra Audio, Strumenti e Sessione: lo spazio fra riquadri del giro 91. Rosso __CPM_NO_SPAZIO296 */,...((typeof window!=='undefined'&&!window.__CPM_NO_LARGO292&&window.innerWidth>=900)?{width:'100%',maxWidth:760,margin:'0 auto',boxSizing:'border-box'}:{})}}>{/* [giro 90 PO-292 D12] Opzioni a 1850 px: colonna da 760 */}
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
+        {_F2794()&&_g234()&&<Lettura234/>}
         <AudioSettings/>
-        {_g234()&&<Lettura234/>}
+        {!_F2794()&&_g234()&&<Lettura234/>}
         {_g1250m()&&<Misura1250/>}
         {strumenti&&(
-          <Card style={{padding:'12px 14px'}}>
+          <Card style={{padding:'12px 14px',...(_F2794()?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
             <div data-cpm="strumenti23" style={{display:'flex',flexDirection:'column',gap:8}}>{strumenti}</div>
           </Card>)}
         {onExitToMenu&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🚪 Sessione</div>
-            <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati.</div>
+            <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>{via2549(2649)?"Dal menu cambi salvataggio o inizi una nuova carriera. I progressi restano salvati."/* [giro 2649 · PO-2876] rosso __CPM_NO_G2649 */:"Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati."}</div>
             <Btn v="ghost" fw onClick={()=>{onClose&&onClose();onExitToMenu();}} style={{padding:'12px',fontSize:FS.body}}>🏠 Torna al menu principale</Btn>
           </Card>
         )}{/* [7.149.0] uscita al menu (azzera l'auto-ripresa); presente SOLO durante la carriera, non nelle schermate pre-carriera */}
@@ -823,7 +825,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
             {privacy134On()?<button data-cpm="privacy118" onClick={()=>setPrivacy134(true)} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,background:'transparent',cursor:'pointer',fontFamily:'inherit',color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,boxSizing:'border-box'}}>Informativa sulla privacy</button>/* [giro 134 PO-334] si apre dentro il gioco */
             :<a data-cpm="privacy118" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" onClick={e=>{e.preventDefault();openPrivacy();}} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,textDecoration:'none',boxSizing:'border-box'}}>Informativa sulla privacy</a>}
           </Card>)}
-        <div style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'2px 0 8px'}}>Le impostazioni si salvano automaticamente.</div>
+        {!via2549(2649)&&<div style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'2px 0 8px'}}>Le impostazioni si salvano automaticamente.</div>}
         {_g471()&&po471&&(
           <Card style={{padding:'10px 14px'}}>
             <div data-cpm="collaudo471-on" style={{display:'flex',alignItems:'center',gap:10}}>
@@ -863,7 +865,7 @@ function Lettura234(){
      per gradino con aria-checked; stessa riga e stesso posto dell'interruttore di prima. Rosso __CPM_NO_G235 = l'interruttore unico ×1,3. */
   const gradini235=()=>(
     <div style={{marginBottom:10}}>
-      <span style={{display:'flex',flexDirection:'column',minWidth:0,marginBottom:6}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔠 Testo grande</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Ingrandisce le scritte: due gradini, +15% o +30%</span></span>
+      <span style={{display:'flex',flexDirection:'column',minWidth:0,marginBottom:6}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔠 Testo grande</span>{!via2549(2649)&&<span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Ingrandisce le scritte: due gradini, +15% o +30%</span>}{/* i tre tasti sotto lo dicono */}</span>
       <div role="radiogroup" aria-label="Testo grande" data-cpm="gradini235" style={{display:'flex',gap:6}}>
         {[[0,"Normale"],[15,"+15%"],[30,"+30%"]].map(([v,t])=>(
           <button key={v} role="radio" aria-checked={lv===v} onClick={()=>scegli235(v)} className="cpm-press cpm-t40"
@@ -886,7 +888,7 @@ function Lettura234(){
       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
-      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata. Il ritmo normale resta quello di prima.",sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
+      {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata."+(via2549(2649)?"":" Il ritmo normale resta quello di prima."),sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G909)&&<div data-cpm="scossa909">{riga("⚡ Riduci scossa e lampi","In partita: niente scossa dell'inquadratura e niente lampi a schermo. Gli stacchi neri restano.",rs,()=>{const v=!rs;impostaScossa909(v);setRs(v);})}</div>}
     </Card>);
 }
@@ -1206,7 +1208,8 @@ function App(){
   const startNew=(slot=0)=>{setCurrentSlot(slot);trialResumeRef.current=null;try{safeLS.set("cpm-trial-prog","");}catch(_e){}setPhase("create");};/* [7.330.0] nuova partenza esplicita = i provini in sospeso si abbandonano */
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app: la carriera decide da sé (__CPM_BACK_CAREER), dalla creazione si torna
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
-  useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
+  useEffect(()=>{const _filo=_F2794();if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_filo))return;
+    if(_filo&&typeof window.__CPM_GUARDIA2797==="function")window.__CPM_GUARDIA2797();
     window.__CPM_BACK_APP=()=>{
       /* [giro 1570 · PO-1797, scelta 23/12 «Chiude, mette in pausa, poi esce»] MISURATO (sonda indietro-1570): con una finestra aperta
          sulla Home della carriera («Dieci anni di te») Indietro rispondeva «exit» senza toccarla e il secondo Indietro chiudeva l'app con
@@ -1216,6 +1219,22 @@ function App(){
          Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
          window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
       const _g1570=!window.__CPM_NO_G1570;
+      /* [giro 2797] col filo Indietro chiude QUALUNQUE cosa stia sopra la pagina (finestre senza role=dialog, scene 3D, fogli): cerca il riquadro fisso
+         in primo piano e preme il suo tasto d'uscita, mai uno che decide. In partita, a campo aperto, vale la pausa qui sotto */
+      if(_filo){try{
+        const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"&&!e.disabled;};
+        const W=window.innerWidth,H=window.innerHeight,campo=document.querySelector('[data-cpm="pausa475"]');
+        const sopra=(y)=>{let e=document.elementFromPoint(W/2,H*y),f=null;for(;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==="fixed"){const r=e.getBoundingClientRect();if(r.width>=W*0.6&&r.height>=H*0.18&&!e.querySelector(".cpm-nav-tabs"))f=e;}return f;};
+        const q=sopra(0.4)||sopra(0.65)||sopra(0.85);
+        const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
+        const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ci penso|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
+        if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
+          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          if(x){x.click();return "handled";}
+          if(!bt.length){q.click();return "handled";}
+          _avv1570("Scegli una risposta per andare avanti.");return "stay";}
+        if(!q&&!(campo&&vis(campo))&&(phase!=="career"||!document.querySelector(".cpm-nav-tabs"))){const x=[...document.querySelectorAll("button")].filter(vis).find(b=>/^\W*(indietro|torna indietro|torna alla home|annulla|salta l.ingresso|salta ingresso)\b/.test(testo(b).split("|")[1])||/^(indietro|torna)/.test(testo(b)));if(x){x.click();return "handled";}}
+      }catch(_e){}}
       if(_g1570){try{
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
@@ -1229,9 +1248,10 @@ function App(){
           _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
       }catch(_e){}}
       const _esito1570=(()=>{
-      if(phase==="career"){const h=window.__CPM_BACK_CAREER;return typeof h==="function"?(h()||"exit"):"exit";}
+      if(phase==="career"){const h=window.__CPM_BACK_CAREER;const r=typeof h==="function"?(h()||"exit"):"exit";if(_filo&&r==="stay")_avv1570(document.querySelector(".cpm-nav-tabs")?"Scegli una risposta per andare avanti.":"Da qui si va solo avanti: tocca lo schermo.");return r;}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
+      if(_filo)_avv1570(phase==="trial"?"I provini si finiscono: puoi mettere in pausa e riprendere quando vuoi.":"Da qui si va solo avanti: scegli per continuare.");
       return "stay";})();
       if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
       return _esito1570;};});// eslint-disable-line
@@ -1500,7 +1520,7 @@ function App(){
     {_ris167&&<Modal open cpm="riserva-167" pannelloCpm="riserva-167-pannello" dismissable={false} title="Copia di riserva trovata"
       footer={<><Btn v="secondary" onClick={()=>setRiservaNo(a=>[...a,_ris167.slot])}>Non ora</Btn><Btn v="primary" onClick={()=>ripristinaSlot(_ris167.slot)}>Ripristina</Btn></>}>
       <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{_ris167.motivo==="corrotto"?`Il salvataggio ${_ris167.slot+1} non si riesce a leggere.`:`Il salvataggio ${_ris167.slot+1} risulta vuoto.`} C'è una copia di riserva della tua carriera:</div>
-      <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>{_ris167.name} · {_ris167.club}</div>
+      <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>{_ris167.name} · {_renameClub6(_ris167.club)}</div>
       <div style={{fontSize:FS.small,color:TH.muted}}>Stagione {_ris167.season} · settimana {_ris167.week}</div>
       <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>Vuoi ripristinarla?</div>
     </Modal>}{/* [PO-167 · giro 29] finestra standard (Modal → ModalPannello) */}

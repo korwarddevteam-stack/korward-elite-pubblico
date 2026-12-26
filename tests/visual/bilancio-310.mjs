@@ -101,7 +101,7 @@ if (SOLO.includes('C')) for (const rosso of [false, true]) { await flag('__CPM_N
   if (!prep) { metti('C', rosso ? 'rosso' : 'verde', false, 'non giudicato: nessuna lega da 18', {}); continue; }
   await page.waitForFunction(() => window.__CPM_CAREER.snapshot().season === 5, null, { timeout: 10000 }).catch(() => {}); await sleep(700); const r = await page.evaluate(() => window.__CPM_CAREER.startNewSeason());
   await page.waitForFunction(() => window.__CPM_CAREER.snapshot().season === 6, null, { timeout: 15000 }).catch(() => {}); await sleep(500);
-  const m = await page.evaluate(id => { const P = window.__CPM_CAREER.snapshot(); return { stagione: P.season, club: P.club && P.club.id, dopo: (P.clubPrestigeShifts || {})[id], lega: (P.leagueOverrides || {})[id] || (P.club && P.club.lg) }; }, prep.id);
+  const m = await page.evaluate(id => { const P = window.__CPM_CAREER.snapshot(); return { stagione: P.season, club: P.club && P.club.id, dopo: Math.round(spostamento2564(P, id) * 10) / 10,/* [giro 2564] la parte intera ora sta nel prestigio del club: si legge il totale */ lega: (P.leagueOverrides || {})[id] || (P.club && P.club.lg) }; }, prep.id);
   await page.evaluate(() => window.__CPM_CAREER.dismiss());
   const giudicabile = r === true && m.stagione === 6 && m.dopo != null;
   if (!giudicabile) { metti('C', rosso ? 'rosso' : 'verde', false, 'non giudicato: il rinnovo di stagione non e\' avvenuto', { r, ...m }); continue; }

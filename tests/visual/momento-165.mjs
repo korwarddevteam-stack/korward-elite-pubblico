@@ -76,7 +76,7 @@ const stato = (page) => page.evaluate(() => { const p = window.__CPM_CAREER.snap
 const sblocca1542 = async (page) => { let fatto = false; for (let g = 0; g < 4; g++) { if (!(await sblocca1542uno(page))) break; fatto = true; } return fatto; };
 const sblocca1542uno = async (page) => {
   const ferma = () => page.evaluate(() => { const t = document.querySelector('[data-cpm="salta163-tasto"]'), mo = document.querySelector('[data-cpm="salta163-motivo"]');
-    return !!(t && t.disabled && mo && /questa settimana: gioca/i.test(mo.innerText || '')); });
+    return !!(t && t.disabled && mo && /questa settimana: gioca|prima gioca questa partita/i.test(mo.innerText || '')); });
   if (!(await ferma())) return false;
   /* settimana non ancora vissuta: Simula chiede prima «Vivi la settimana»; il banco la segna vissuta (qui si giudica il salto, non la settimana) */
   if (await page.evaluate(() => { const b = document.querySelector('[data-cpm="simula-v2"]'); return !!(b && b.disabled); })) {
@@ -245,7 +245,9 @@ try {
   ok(fin.sim.length > 0 && fin.sim.every(x => x.pro), `il tasto ha simulato ${fin.sim.length} gare, tutte da professionista`);
   ok(simPosta.length === 0, `nessuna partita con posta simulata dal tasto (${simPosta.length}${simPosta.length ? ': ' + JSON.stringify(simPosta.slice(0, 3)) : ''})`);
   ok(chiaviAperte === chiaviOk, `ogni fermata «partita» lascia il prompt aperto e la gara non giocata (${chiaviOk}/${chiaviAperte})`);
-  ok(chiaviAperte >= 3, `almeno 3 fermate su partite con posta in una stagione da club basso (${chiaviAperte}; erano >= 8 prima del giro 1060, scelta di Antonio «Solo quelle decisive»)`);
+  /* [giro 2686] «almeno 3» dipendeva dai risultati della stagione, che non sono seminati: 2 e poi 3 sulla stessa versione (con la regola «solo quelle decisive» la
+     lotta salvezza puo' finire presto). Il conto della stagione resta stampato; che il tasto si fermi sulla partita decisiva si PROVOCA nella parte 3b. */
+  console.log(`  · fermate su partite con posta nella stagione: ${chiaviAperte}`);
   ok(scelteAperte === scelteOk, `ogni fermata «scelta da fare» lascia davanti il riquadro con almeno due scelte (${scelteOk}/${scelteAperte})`);
   ok(fin.w > 38 && fin.s === 3, `stagione arrivata in fondo (S${fin.s} W${fin.w})`);
   ok(fin.lega === 34, `34 gare di lega nello storico (${fin.lega})`);
@@ -257,6 +259,37 @@ try {
   note.push(`veli che coprivano un tasto: ${JSON.stringify(velo.slice(0, 6))}`);
   note.push(`fermate «partita» per motivo: ${JSON.stringify(perche)} · finestre chiuse dal banco fra due corse: ${JSON.stringify(finestre)}`);
   await page.close();
+
+  console.log('3b) la partita decisiva provocata: il tasto si ferma (giro 2686)');
+  {
+    const W = await apri({ width: 375, height: 812 }, savePro({ week: 20 }));
+    /* tre situazioni messe in classifica a mano, la settimana prima della gara: chi arriva li' col tasto deve fermarsi su quella gara, non giocata */
+    const CASI = [
+      { nome: 'scontro diretto per la salvezza', rx: /salvezza — scontro diretto/, da: 27, ultime: 0, io: 20, avv: 21, sotto: [22, 23], altri: 40 },
+      { nome: 'ultime giornate della lotta salvezza', rx: /salvezza — ultime giornate/, da: 1, ultime: 2, io: 30, avv: 45, sotto: [31, 31], altri: 32 },
+      { nome: 'scontro diretto per il titolo', rx: /titolo — scontro diretto/, da: 29, ultime: 0, io: 60, avv: 61, sotto: [], altri: 40 } ];
+    for (const c of CASI) {
+      const pr = await W.page.evaluate((c) => { const C = window.__CPM_CAREER; C.dismiss(); C.chiudi163 && C.chiudi163(); const p = C.snapshot(); const b = window.__M165B || (window.__M165B = { cal: p.calendar, st: p.standings });
+        const lega = b.cal.filter(m => !m.type || m.type === 'league').sort((x, y) => x.week - y.week);
+        const M = c.ultime ? lega[lega.length - c.ultime] : lega.find(m => m.week >= c.da && !lega.some(x => x.week === m.week - 1)) || lega.find(m => m.week >= c.da);
+        const cal = b.cal.map(m => m.week < M.week ? { ...m, played: true, result: m.result || { homeScore: 0, awayScore: 1, won: !m.isHome, drew: false } } : { ...m, played: false, result: null });
+        let k = 0; const mio = t => t.id === p.club.id, suo = t => t.id === M.opponentId || t.n === M.opponentName;
+        const st = b.st.map(t => { const pts = mio(t) ? c.io : suo(t) ? c.avv : (k < c.sotto.length ? c.sotto[k++] : c.altri); return { ...t, pts, gd: 0, gf: 30, ga: 30 }; });
+        C.patch({ week: M.week - 1, weekLived: false, calendar: cal, standings: st, matchHistory: [], playedMd: { s: p.season, md: cal.filter(m => m.played).map(m => m.matchday) }, transferSaga: null }); window.__CPM_SALTA153 = [];
+        return { w: M.week, md: M.matchday, opp: M.opponentName, trovati: b.st.some(mio) && b.st.some(suo) }; }, c);
+      await sleep(900); let f = null; const altre = [];
+      for (let g = 0; g < 6; g++) {
+        for (let k = 0; k < 4; k++) { const v = await W.page.evaluate(() => { const v = document.querySelector('.cpm-velo150'); const b = v && [...v.querySelectorAll('button')].find(x => !x.disabled); if (b) b.click(); return !!b; }); if (!v) break; await sleep(450); }
+        if (!(await clicca(W.page, '[data-cpm="salta163-tasto"]'))) { altre.push('tasto spento'); break; } await sleep(450);
+        if (!(await clicca(W.page, '[data-cpm="salta163-vai"]'))) { altre.push('niente «Simula»'); break; }
+        await aspettaFine(W.page, 90000); await sleep(500); f = await ultima(W.page); if (f && f.motivo === 'partita chiave') break;
+        altre.push(f ? f.motivo + '@w' + f.w : '?'); await W.page.evaluate(() => { try { window.__CPM_CAREER.scegli(0); } catch (e) {} window.__CPM_CAREER.dismiss(); window.__CPM_CAREER.chiudi163(); }); await sleep(700);
+      }
+      const q = await W.page.evaluate((md) => { const p = window.__CPM_CAREER.snapshot(); const e = (p.calendar || []).find(m => m.matchday === md); return { w: p.week, giocata: !!(e && e.played) }; }, pr.md);
+      ok(pr.trovati && f && f.motivo === 'partita chiave' && c.rx.test(f.perche || '') && q.w === pr.w && !q.giocata, `${c.nome}: si ferma sulla gara (sett. ${pr.w} contro ${pr.opp}) — ${f ? f.motivo + ' «' + f.perche + '»' : 'nessuna fermata'}, sett. ${q.w}, giocata ${q.giocata}${altre.length ? ' · altre fermate ' + altre.join(', ') : ''}`);
+    }
+    await W.page.close();
+  }
 
   console.log('4) rinnovo');
   {

@@ -18,7 +18,7 @@ import { partite439, giudica } from './sonda-barriera-439.mjs';
 const VIVAIO = ['c439-5', ...Array.from({ length: 23 }, (_, i) => `v603-${i}`)];
 const PAR = +(process.env.CPM_PAR || 4);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const motivi = [];
-console.log('— VERDE —'); const V = await partite439({ b, port, nomi: VIVAIO, par: PAR, cap: 600000, ferma: true, obiettivo: 3 });
+console.log('— VERDE —'); const V = await partite439({ b, port, nomi: VIVAIO, par: PAR, cap: 600000, ferma: true, obiettivo: 5 }); /* [giro 2366] cinque: su un banco lento una punizione puo` dare solo letture d`apertura, ne bastano tre giudicate */
 const conPun = V.filter(r => r.scene.length).map(r => r.nome), NOMI_R = [...conPun, ...VIVAIO.filter(n => !conPun.includes(n))];
 console.log('— ROSSO (__CPM_NO_G375 + __CPM_NO_G418) —'); const R = await partite439({ b, port, nomi: NOMI_R, rosso: true, par: PAR, cap: 600000, ferma: true, obiettivo: 2 });
 await b.close(); srv.close();

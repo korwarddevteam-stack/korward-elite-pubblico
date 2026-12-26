@@ -768,7 +768,8 @@ function valutaVita2384(p){
   const r=propostaRinnovo2384(p);
   if(r.rifiuta){out.testo=r.pres1008?"Il presidente oggi non vuole sentirne parlare: con lui i rapporti sono pessimi. Prima ricuci, poi firmi.":"Il club oggi non è convinto: la fiducia del mister è troppo bassa. Riconquista il posto e torno a bussare.";return out;}
   out.esito="si";out.anni=durata438(p,3);out.wage=r.baseWage;out.netto=nettoFirma155(p,r.baseWage);out.totale=Math.max(1,d)+out.anni;out.prima=!(p.vita2384&&p.vita2384.id===club.id);
-  out.testo=`Era ora che me lo chiedessi. Il presidente ci sta: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo. Loro hanno la tua parola, tu hai la loro.`;
+  const _g2566=crescita2566(p);/* [giro 2566] chi ha fatto crescere il club ha una ragione vera per restare */
+  out.testo=_g2566?`Quando sei arrivato questo club valeva ${_g2566.da} di prestigio, oggi ${_g2566.ora}. Se resti si sale ancora, se vai si ferma. Il presidente lo sa: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo.`:`Era ora che me lo chiedessi. Il presidente ci sta: ${out.anni===1?"una stagione":out.anni+" stagioni"} in più, senza tirare sul prezzo. Loro hanno la tua parola, tu hai la loro.`;
   return out;}
 /* i campi oltre al contratto (quello lo scrive la firma del rinnovo di sempre) */
 function firmaVita2384(p){
@@ -864,7 +865,9 @@ function agentInitiative(p){
   const bias=(arch&&arch.bias)||{};
   const cand=[];
   /* CONTRATTO: scadenza vicina, oppure vali molto piu' di quanto guadagni */
-  if(contrattoInScadenza772(_p))cand.push({k:"contratto",why:"scadenza"});/* [giro 772] */
+  /* [giro 2797] in prestito non c'e' niente da firmare: «il tuo contratto si avvicina alla scadenza» mandava a cercare una firma che non esiste */
+  if(_p.loan){}
+  else if(contrattoInScadenza772(_p))cand.push({k:"contratto",why:"scadenza"});/* [giro 772] */
   else if(_sottopagato378(val,wage))cand.push({k:"contratto",why:"stipendio"});
   /* SPONSOR: la tua immagine vale e non la sta sfruttando nessuno */
   if(pop>=(30-(bias.sponsor||0)*20)&&nSp<Math.min(3,1+Math.floor(pop/30)))cand.push({k:"sponsor",why:"immagine"});

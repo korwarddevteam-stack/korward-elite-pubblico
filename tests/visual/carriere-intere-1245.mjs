@@ -52,6 +52,9 @@ async function giocaCarriera(nome, prof) {
   page.on('pageerror', e => { const m = String(e.message).slice(0, 200); if (C.pageerror.length < 30) { C.pageerror.push({ ctx: ctxLabel, m }); console.log('PAGEERROR', nome, ctxLabel, m); } });
   page.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 200); if (/BABEL|in-browser Babel|Failed to load resource/.test(t)) return; if (C.errori.length < 30) { C.errori.push({ ctx: ctxLabel, m: t }); console.log('CONSOLE-ERROR', nome, t); } } });
   page.on('crash', () => dif('crash', 'CRASH DELLA PAGINA'));
+  if (process.env.CPM_FLAGS) await page.addInitScript(f => { for (const k of f.split(',')) window[k] = 1; }, process.env.CPM_FLAGS);
+  if (process.env.CPM_FIDUCIA) await page.addInitScript(() => { /* [giro 2437] registra ogni variazione della fiducia del mister con settimana e prima riga del registro */ window.__FID = []; let u = null; setInterval(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = j && j.player; if (p && p.coachTrust !== u) { window.__FID.push([p.season, p.week, u, p.coachTrust, p.squadRole, ((p.log || [])[0] || '').slice(0, 70), (p.matchHistory || []).slice(-1).map(m => m.rating)[0]]); u = p.coachTrust; } } catch (e) {} }, 150); });
+  if (process.env.CPM_OFFERTE) await page.addInitScript(() => { /* [giro 2437] conta le offerte/indiscrezioni di mercato arrivate da sole (transferSaga) per stagione, leggendo l'autosalvataggio */ window.__OFF = {}; setInterval(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = j && j.player; if (p && p.transferSaga) { const k = 'S' + p.transferSaga.season + ' ' + p.transferSaga.club + ' w' + p.transferSaga.week + (p.transferSaga.delivered ? ' UFFICIALE' : ''); window.__OFF[k] = (p.club && p.club.n) + ' ovr' + p.ovr + ' club.p' + (p.club && p.club.p); } } catch (e) {} }, 400); });
   await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_CALLUP = []; });
   const apri = async () => {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
@@ -64,7 +67,7 @@ async function giocaCarriera(nome, prof) {
   };
   /* 1) prima apertura per leggere i club veri del catalogo e scrivere il salvataggio del profilo */
   await apri();
-  const scelta = await page.evaluate(({ prof }) => {
+  const scelta = await page.evaluate(({ prof, LEGA }) => {
     const pickClub = (lista, how) => { const L = lista.slice().sort((a, b) => a.p - b.p); if (how === 'min-p') return L[0]; if (how === 'max-p') return L[L.length - 1]; if (how === 'mid-p') return L[Math.floor(L.length * 0.55)]; return L[0]; };
     try {
       if (prof.u18) { const L = (typeof ALL_U18_CLUBS !== 'undefined' ? ALL_U18_CLUBS : U18_CLUBS); return { club: pickClub(L, 'min-p') }; }
@@ -72,10 +75,10 @@ async function giocaCarriera(nome, prof) {
       /* una lega sola per i profili «piccolo/fondo» (la piu' bassa di prestigio) e la prima per «grande» */
       const leghe = {}; L.forEach(c => { (leghe[c.lg] = leghe[c.lg] || []).push(c); });
       const nomi = Object.keys(leghe).filter(k => leghe[k].length >= 16);
-      const lg = (prof.pick === 'max-p') ? nomi.sort((a, b) => Math.max(...leghe[b].map(x => x.p)) - Math.max(...leghe[a].map(x => x.p)))[0] : nomi[0];
+      const lg = (LEGA && leghe[LEGA]) ? LEGA : (prof.pick === 'max-p') ? nomi.sort((a, b) => Math.max(...leghe[b].map(x => x.p)) - Math.max(...leghe[a].map(x => x.p)))[0] : nomi[0];
       return { club: pickClub(leghe[lg], prof.pick), lega: lg };
     } catch (e) { return { err: String(e.message) }; }
-  }, { prof });
+  }, { prof, LEGA: process.env.CPM_LEGA || '' });
   if (!scelta || scelta.err || !scelta.club) { dif('sonda', 'catalogo club non letto: ' + JSON.stringify(scelta).slice(0, 120)); await ctx.close(); return C; }
   const cl = scelta.club;
   if (process.env.CPM_ETA) prof = { ...prof, eta: +process.env.CPM_ETA };
@@ -140,7 +143,7 @@ async function giocaCarriera(nome, prof) {
       const p = await snapP();
       if (p && typeof p === 'object') {
         /* invarianti di stagione */
-        const rec = { stagione: st.season, club: p.club && p.club.n, lega: p.club && p.club.lg, posPre: pre && pre.standings ? (pre.standings.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0) || ((b.gf || 0) - (b.ga || 0)) - ((a.gf || 0) - (a.ga || 0))).findIndex(t => pre.club && t.id === pre.club.id) + 1) : null, nSq: (p.standings || []).length, clubInClass: !!(p.standings || []).find(t => p.club && t.id === p.club.id), eta: p.age, ovr: p.ovr, gol: p.goals, presenze: p.matches, totGol: p.totalGoals, totPres: p.totalMatches, banca: p.bankBalance, contratto: p.contract && p.contract.duration, pro: p.proStatus, ruolo: p.squadRole || null };
+        const rec = { stagione: st.season, club: p.club && p.club.n, lega: p.club && p.club.lg, posPre: pre && pre.standings ? (pre.standings.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0) || ((b.gf || 0) - (b.ga || 0)) - ((a.gf || 0) - (a.ga || 0))).findIndex(t => pre.club && t.id === pre.club.id) + 1) : null, nSq: (p.standings || []).length, clubInClass: !!(p.standings || []).find(t => p.club && t.id === p.club.id), eta: p.age, ovr: p.ovr, gol: p.goals, presenze: p.matches, totGol: p.totalGoals, totPres: p.totalMatches, banca: p.bankBalance, contratto: p.contract && p.contract.duration, pro: p.proStatus, ruolo: p.squadRole || null, fiducia: p.coachTrust, forma: p.form, morale: p.morale, ultimiVoti: (p.matchHistory || []).slice(-5).map(m => m.rating) };
         C.stagioni.push(rec);
         if (p.proStatus === 'pro' && p.age != null && p.age !== eta0 + stagFatte && !prof.u18) dif('eta', `${where}: eta ${p.age}, attesa ${eta0 + stagFatte} dopo ${stagFatte} stagioni`);
         if (p.totalGoals != null && p.goals != null && p.totalGoals < p.goals) dif('gol', `${where}: gol totali ${p.totalGoals} < gol stagione ${p.goals}`);
@@ -217,7 +220,7 @@ async function giocaCarriera(nome, prof) {
       if (v && v.sx > 2) dif('scroll-orizzontale', `${where} (${scr}): la pagina esce di ${v.sx}px a destra`);
     }
     /* eventi della carriera: ogni tanto un infortunio e un'offerta di trasferimento, come capita a un giocatore */
-    if (C.passi % 47 === 0 && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
+    if (C.passi % 47 === 0 && !process.env.CPM_SENZA_INFORTUNI && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
     if (C.passi % 61 === 0 && !prof.u18 && stagFatte >= 1) {
       const o = await page.evaluate(() => { try { return window.__CPM_CAREER.forceOffer(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);
       if (typeof o === 'string' && o.startsWith('error:')) dif('offerta', `${where}: forceOffer ${o.slice(0, 100)}`);
@@ -261,6 +264,8 @@ async function giocaCarriera(nome, prof) {
     const tot = cu.length, q = (f) => cu.filter(f).length;
     C.convocazioni = { valutazioni: tot, svincolato: q(x => x.sv), infortunato: q(x => x.inj), occupata: q(x => x.busy), passa: q(x => x.passa), sopraSoglia: q(x => x.ovr >= (x.gate || 999)), eligNeg: q(x => x.elig != null && x.elig <= 0), ultime: cu.slice(-4) };
     console.log('CONVOCAZIONI', nome, JSON.stringify(C.convocazioni).slice(0, 600)); }
+  if (process.env.CPM_FIDUCIA) C.fiduciaLog = await page.evaluate(() => window.__FID).catch(() => null);
+  if (process.env.CPM_OFFERTE) C.offerte = await page.evaluate(() => window.__OFF).catch(() => null);
   const fin = await snapP(); if (fin) C.finale = { s: fin.season, w: fin.week, eta: fin.age, ovr: fin.ovr, club: fin.club && fin.club.n, gol: fin.totalGoals, pres: fin.totalMatches, nat: fin.natCaps != null ? fin.natCaps : undefined };
   /* funzioni attese ma mai viste */
   if (nome === 'veterano' && stagFatte >= 4) {

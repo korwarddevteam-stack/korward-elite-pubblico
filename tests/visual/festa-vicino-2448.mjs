@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+/* [giro 2448 · PO-2675] GUARDIANO: LA FESTA NELLO SPOGLIATOIO SI VEDE DA VICINO. 412x915, orologio a passi, corpi accesi, le tre versioni (secchio, cerchio, selfie). A ogni fotogramma,
+   secondo la ripresa che la scena dichiara: quanto schermo occupa il marcatore (riprese 0 e 1) o il mister (ripresa 2), viso dentro il quadro, e nel cerchio viso non coperto da un compagno.
+   Verde: marcatore almeno 26% nella stanza e 40% nella ripresa sua, mister almeno 85%, visi nel quadro. Nel selfie la mano col telefono sta nel quadro finche' si riprende da fuori.
+   Rosso __CPM_NO_G2448: mister e marcatore piu' piccoli di almeno un sesto. */
+import { apri } from './braccia-passi-1610.mjs';
+import { startServer, launchBrowser } from './lib/harness.mjs';
+function conto() { const P = window.__P1610, S = P && P.s, c = P && P.c, G = window.__CPM_G854; if (!S || !c || !G || !G.pronta || !window.__B80) return; const R = window.__B80.F2448 = window.__B80.F2448 || [], T = THREE, w = o => o.getWorldPosition(new T.Vector3());
+  S.updateMatrixWorld(true); c.updateMatrixWorld(true); const O = []; S.traverseVisible(o => { if (o.isBone && o.name === 'pelvis') { let p = o; while (p.parent && p.parent !== S) p = p.parent; const B = {}; p.traverse(x => { if (x.isBone && !B[x.name]) B[x.name] = x; }); if (B.head && B.foot_l) O.push(B); } });
+  if (O.length < 4) return; const mis = O.reduce((a, b) => w(b.head).distanceTo(new T.Vector3(-2.6, 1.7, 0.7)) < w(a.head).distanceTo(new T.Vector3(-2.6, 1.7, 0.7)) ? b : a), C = new T.Vector3(0, 1.7, G.scena === 'cerchio' ? -0.95 : G.scena === 'selfie' ? -0.4 : -1.15), io = O.filter(b => b !== mis).reduce((a, b) => w(b.head).distanceTo(C) < w(a.head).distanceTo(C) ? b : a);
+  const q = o => w(o).project(c), mi = B => { const h = q(B.head), f = Math.min(q(B.ball_l).y, q(B.ball_r).y); return { a: (h.y - f) / 2 * 1.1, d: h.z < 1 && Math.abs(h.x) < 0.9 && Math.abs(h.y) < 0.92 }; };
+  const e = w(io.head), k = c.position, cop = O.some(B => { if (B === io) return false; return ['head', 'spine_03'].some(n => { const v = w(B[n]).sub(k), d = e.clone().sub(k), L = d.length(); d.normalize(); const t = v.dot(d); return t > 0.2 && t < L - 0.3 && v.addScaledVector(d, -t).length() < 0.16; }); });
+  const m = ['hand_l', 'hand_r'].map(n => q(io[n])).sort((a, b) => b.y - a.y)[0]; R.push({ s: G.tScena, b: G.beat, pov: !!G._pov, io: mi(io), mis: mi(mis), cop, mano: Math.abs(m.x) < 0.97 }); }
+const srv = await startServer(), b = await launchBrowser(); let ok = true;
+const uno = async (v, flag) => { const r = await apri(b, srv.address().port, 'festa', { sec: 13, flag, conta: `(${conto})()`, eti: '-g2448', pagina: p => p.addInitScript(x => { window.__CPM_SCENA_festa = x; }, v) }), F = r.F2448 || [];
+  const med = a => { const s = a.slice().sort((x, y) => x - y); return +(s[s.length >> 1] || 0).toFixed(3); }, B = k => F.filter(f => f.b === k && !f.pov), q = (a, g) => +(a.filter(g).length / Math.max(1, a.length)).toFixed(2);
+  return { n: F.length, stanza: med(B(0).map(f => f.io.a)), sua: med(B(1).map(f => f.io.a)), mister: med(B(2).map(f => f.mis.a)), visi: q([...B(0), ...B(1)], f => f.io.d), visoM: q(B(2), f => f.mis.d), coperto: q(B(1), f => f.cop), mano: q(B(1).filter(f => f.s > 3.4), f => f.mano), pe: (r.pe || []).length }; };
+for (const v of (process.argv[2] || 'gavettone,cerchio,selfie').split(',')) { const [g, r] = await Promise.all([uno(v, []), uno(v, ['__CPM_NO_G2448'])]), no = [];
+  if (g.n < 150 || r.n < 150) no.push('non misurato'); if (g.pe) no.push('errori di pagina'); if (g.stanza < 0.26) no.push('stanza ' + g.stanza); if (g.sua < 0.4) no.push('ripresa sua ' + g.sua); if (g.mister < 0.85) no.push('mister ' + g.mister); if (g.visi < 0.97 || g.visoM < 0.97) no.push('visi fuori quadro'); if (g.coperto > 0.08) no.push('viso coperto ' + g.coperto); if (v === 'selfie' && g.mano < 0.9) no.push('telefono fuori quadro ' + g.mano);
+  if (!(r.mister < g.mister / 1.17 && r.stanza < g.stanza / 1.17)) no.push('il rosso non si vede'); if (no.length) ok = false; console.log(`${no.length ? 'NO ' + no.join(' · ') : 'ok'} ${v}: verde ${JSON.stringify(g)}\n   rosso ${JSON.stringify(r)}`); }
+await b.close(); srv.close(); console.log(ok ? '✅ festa-vicino-2448' : '❌ festa-vicino-2448'); process.exit(ok ? 0 : 1);

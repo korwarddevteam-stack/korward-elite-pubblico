@@ -399,7 +399,7 @@ const _MISS_TX={
    lo decide UNA volta handleAction (campo `woodwork`="alto", come palo e traversa del 7.217) e lo consumano insieme 3D, riquadro e
    riga dell'esito. Deterministico: gesto, etichetta e seme della scena. */
 const _ALTO_OVL1165=["Alto sopra la traversa","Sopra la traversa","Alto!","Finisce in curva"];
-const _ALTO_TX1165=["🚀 Alto sopra la traversa!","😩 Troppo sotto il pallone: vola sopra la traversa.","😬 La conclusione si impenna e finisce alta.","💨 Sopra la traversa — non di molto."];
+const _ALTO_TX1165=["🚀 Alto sopra la traversa!","😩 Troppo sotto il pallone: vola sopra la traversa.","😬 La conclusione si impenna e finisce alta.","💨 Il pallone passa sopra la traversa."];
 /* [giro 1856 PO-2083] il tiro alto che un difensore ha deviato (decide il motore): la riga racconta la deviazione, non l'errore di chi tira */
 const _ALTO_DEV_TX1856=["🔀 La deviazione alza il pallone sopra la traversa.","🔀 Un tocco del difensore e il tiro si impenna oltre la traversa.","🔀 Deviato quanto basta: il pallone sorvola la traversa."];
 function altoFuori1165(type,variant,label,seed){
@@ -500,10 +500,10 @@ const _SPRECA_OVL298={/* [giro esiti corti] titoli brevi (una riga a 412 px): «
   post:["{G} perfetto · palo","{G} servito · legno"],
   blocked:["{G} perfetto · murato","{G} servito · murato"]};
 const _SPRECA_TX298={
-  saved:["🅰️ Palla perfetta per {C}, ma il portiere gli chiude lo specchio.","🅰️ Il passaggio è d'oro: {C} calcia, para il portiere."],
+  saved:["🅰️ Palla perfetta per {C}, ma il portiere gli chiude lo specchio.","🅰️ Il passaggio è d'oro: {C} conclude, para il portiere."],
   wide:["🅰️ Palla perfetta per {C}… che la manda fuori. Che spreco!","🅰️ Il passaggio è d'oro, {C} non trova la porta."],
   post:["🅰️ Palla perfetta per {C}: palo pieno!","🅰️ Il passaggio è d'oro, {C} colpisce il legno."],
-  blocked:["🅰️ Palla perfetta per {C}, ma il tiro viene murato.","🅰️ Il passaggio è d'oro: {C} calcia, la difesa respinge."]};
+  blocked:["🅰️ Palla perfetta per {C}, ma la conclusione viene murata.","🅰️ Il passaggio è d'oro: {C} conclude, la difesa respinge."]};
 function _giocata298(label){return /cross|traverson|pennell|fendente|mette in mezzo/i.test(String(label||""))?"Cross":"Assist";}
 function _ovlSpreca298(es,label,ric,seed){const P=_SPRECA_OVL298[es]||_SPRECA_OVL298.saved;const i=(((seed|0)%P.length)+P.length)%P.length;
   return {text:P[i].replace(/\{G\}/g,_giocata298(label)).replace(/\{C\}/g,ric||"il compagno"),tone:"partial",cat:"spreca",fam:null,icon:"🅰️"};}
@@ -541,8 +541,8 @@ const CLUB_STADIUMS={
   "vill":"Estadio Amarillo","ath":"Estadio Vasco","rsoc":"Estadio Donostiarra","cel":_g248("Estadio de la Ría","Estadio Oriolan"),
   "bay":_g464("Alpenland Arena","München Arena"),"bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Leipzig Arena","b04":"Werkstadt Arena",
   "fra":"Frankfurt Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlin Arena",
-  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lyon Stadium","lille":"Lille Stadium",
-  "mon":"Stade de la Corniche","ren":"Rennes Park","nice":"Riviera Stadium","len":"Lens Stadium",
+  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lione Stadium","lille":"Lilla Stadium",
+  "mon":"Stade de la Corniche","ren":"Rennes Park","nice":"Riviera Stadium","len":"Lens Artois Stadium",
   "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdam Stadion","az":"Alkmaar Stadion",/* [6.74.0 QA-P0] */
   "ben":"Estádio Lisboa","por":"Estádio Azul","spo":_g248("Estádio Lisboa Norte","Estádio Rendalto"),
   "gal":"Istanbul Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",

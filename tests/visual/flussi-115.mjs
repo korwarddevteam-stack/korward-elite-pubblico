@@ -57,8 +57,10 @@ const altezza = async (page, f, p, sch) => { await sleep(200); const a = await p
   if (PC413(f, sch)) { const t = await page.evaluate(() => { const pp = document.querySelector('[data-cpm="provino-pre"]'); if (!pp) return null;
       const vis = el => { const cs = getComputedStyle(el); const q = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && q.width > 0 && q.height > 0; };
       const btn = [...pp.querySelectorAll('button')].find(x => /Inizia il provino/i.test(x.textContent || '')); if (!btn) return null;
-      const figli = [...pp.firstElementChild.children].filter(vis); if (!figli.length) return null; const ult = figli[figli.length - 1].getBoundingClientRect(); const qb = btn.getBoundingClientRect();
+      const col = [...pp.children].find(x => x.tagName === 'DIV' && x.children.length > 1 && !x.contains(btn)) || pp.firstElementChild;/* [giro 2655] il primo figlio e' l'altoparlante (giro 427), non la colonna dei riquadri */ const figli = [...col.children].filter(vis); if (!figli.length) return null; const ult = figli[figli.length - 1].getBoundingClientRect(); const qb = btn.getBoundingClientRect();
       return { attacco: Math.round(qb.top - ult.bottom), fondo: Math.round(qb.bottom), H: innerHeight }; }).catch(() => null);
+    /* [giro 2729] dal giro 2653 il secondo e il terzo provino non hanno piu' la schermata «Inizia il provino»: si va dritti in partita. Si giudica QUESTO */
+    if (!t && sch === 'pre-2') { const d = await page.evaluate(() => ({ pre: !!document.querySelector('[data-cpm="provino-pre"]'), due: /PROVINO 2\s*\/3/.test(document.body.innerText || '') })); if (!d.pre) return esito(f, p, d.due, `${sch}: niente schermata in mezzo (giro 2653), «Provino 2/3» a schermo ${d.due ? 'si' : 'no'}`); }
     if (!t) return esito(f, p, null, `${sch}: tasto o riquadri del provino non trovati (decisione PO-551)`);
     return esito(f, p, t.attacco >= 0 && t.attacco <= 24 && t.fondo <= t.H, `${sch} da PC (decisione PO-551): tasto a ${t.attacco} px dall'ultimo riquadro (max 24), fondo del tasto ${t.fondo}/${t.H} · vuoto in fondo ${a.vuoto} px = ${a.pct}% stampato, non giudicato da PC`); }
   const ok = !!a.scorre || a.pct <= 12; esito(f, p, ok, `${sch}: ${a.scorre ? 'scorre' : 'vuoto ' + a.vuoto + ' px = ' + a.pct + '%'} (soglia 12%, ultimo «${a.ultimo}»)`); };
@@ -190,11 +192,11 @@ for (const f of scelti()) {
   if (f.w <= 380) { const tr = (R1.nomi || []).filter(x => x.tronco); esito(f, '23', !!(R1.nomi && R1.nomi.length) && !tr.length, R1.nomi ? `nomi a fine partita: ${R1.nomi.map(x => '«' + x.t.replace(/\n/g, ' ') + '»' + (x.tronco ? ' TRONCO' : '')).join(' · ')}` : 'fine partita non vista'); }
   await attendi(page, () => /PROVINO 1 DI 3 · COMPLETATO/.test(document.body.innerText || ''), null, 15000); await sleep(500);
   await foto(page, f, 'provino-post-1'); await altezza(page, f, '02', 'post-1');
-  await premi(page, 'Vai al Provino'); await attendi(page, () => /IL PROVINO · PASSO 2|PROVINO 2 DI 3/.test(document.body.innerText || ''), null, 10000); await sleep(500);
+  await premi(page, 'Vai al Provino'); await attendi(page, () => /PROVINO 2\s*\/3/.test(document.body.innerText || ''), null, 10000); await sleep(500); /* [giro 2653] dal secondo provino si va dritti alla pre-partita */
   await foto(page, f, 'provino-pre-2'); await altezza(page, f, '02', 'pre-2');
-  await premi(page, 'Inizia il provino'); await giocaProvino(page, f, 2);
+  await giocaProvino(page, f, 2);
   await attendi(page, () => /PROVINO 2 DI 3 · COMPLETATO/.test(document.body.innerText || ''), null, 15000); await premi(page, 'Vai al Provino');
-  await attendi(page, () => /IL PROVINO · PASSO 3|PROVINO 3 DI 3/.test(document.body.innerText || ''), null, 10000); await premi(page, 'Inizia il provino'); await giocaProvino(page, f, 3);
+  await attendi(page, () => /PROVINO 3\s*\/3/.test(document.body.innerText || ''), null, 10000); await giocaProvino(page, f, 3);
   /* G184-20: dopo il terzo, la schermata dei risultati deve RESTARE (riepilogo) e le offerte partire dal tasto */
   const offSubito = await attendi(page, () => /Offerte ricevute/.test(document.body.innerText || ''), null, 3000);
   const rie = await page.evaluate(() => { const r = document.querySelector('[data-cpm="provini-riepilogo"]'); const t = document.querySelector('[data-cpm="provini-offerte"]'); return { righe: r ? (r.innerText.match(/Provino \d/g) || []).length : 0, tasto: !!t }; });

@@ -67,6 +67,11 @@ try {
   ok(!!torna, 'chiuso il wizard la guida torna');
 
   console.log('A) schede, misura, testi');
+  /* [giro 2654] all'arrivo una scheda sola con un tasto; la guida intera si apre dall'ingranaggio, ed e' quella che si legge qui */
+  if (!ROSSO) { const una = await guida(); ok(!!una && /Benvenuto/.test(una.testo) && /⚙️/.test(una.testo), `all'arrivo una scheda sola (${una ? una.testo.slice(0, 60) : 'assente'})`);
+    await page.click('[data-cpm="tutorial-avanti"]'); await sleep(400); ok(!(await guida()), 'un tocco la chiude');
+    await page.evaluate(() => { const c = [...document.querySelectorAll('button[aria-label="Opzioni"]')].filter(b => b.getBoundingClientRect().width > 0); if (c.length) c[0].click(); });
+    await attendi(() => page.evaluate(() => { const e = document.querySelector('[data-cpm="guida922-rivedi"]'); if (!e) return false; e.click(); return true; }), 5000); await sleep(700); }
   const visti = []; let g = await guida();
   for (let i = 0; i < 12 && g; i++) {
     visti.push(g); await foto(`922-scheda-${i + 1}`);

@@ -68,10 +68,44 @@ const CLUB_NOMI_453={
   wat:["FC Colnemead","CNM"],sto:["FC Kilnford","KLF"],qpr:["FC Whitlock","WTK"],
   che:["FC Kingsreach","KGR"],whu:["FC Eastwharf","EWF"],eve:["FC Northdock","NDK"],lei:["FC Soarvale","SRV"],ful:["FC Millbourne","MLB"],
   bre:["FC Bransholt","BHT"],avl:["FC Heathmoor","HTM"],
-  vill:["FC Naranjal","NRJ"],rsoc:["FC Donostiarra","DNS"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
-  bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
-  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
-  pau:["FC Béarnais","BEA"],mon:["FC Rocher","ROC"],
+  vill:["FC Naranjal","NRJ"],rsoc:["FC San Sebastián","SSB"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
+  bay:["FC Alpenland","APL"],kol:["FC Colonia","CLN"],s04:["FC Emschertal","EMT"],
+  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Anversa Nord","ANR"],farense:["FC Faro Algarve","FAR"],kas:["FC Istanbul Kasim","KAS"],
+  /* [giro nomi furbi · Antonio 25-26/12 «Occhio al copyright delle squadre Francesi» · «Il cambio nome deve essere piu' carino e furbo… non sempre -ese finale
+     anzi proprio raro o zero» · «I nomi devono essere carini e far intendere la vera squadra (FC Capitale, Zebre, Nerazzurri…)»] I club francesi col nome
+     identico al club vero prendono un nome che lo fa riconoscere senza copiarlo: regione, nome antico, soprannome, mare (FC Lugdunum, FC Focea, FC Principato).
+     Antonio 26/12 «Firenze va bene, anche Cremona, non stravolgere quando non serve» · «i soprannomi francesi non mi piacciono, non riesco a ricondurli alla vera squadra»: la citta' si legge sempre (esonimo italiano, oppure citta' + parola neutra di zona). Gli altri campionati restano come prima. La migrazione (src/09 _INTERM726) porta anche i nomi
+     «-ese» intermedi al nome di oggi. Rosso window.__CPM_NO_G453 (tabella intera). */
+  mon:["FC Monte Carlo","MTC"],
+  pau:["FC Béarn Pau","PAU"],
+  marse:["FC Marsiglia","MRG"],
+  lyon:["FC Lione","LIO"],
+  nice:["FC Nizza","NIZ"],
+  str:["FC Strasburgo","STB"],
+  mtp:["FC Montpellier Sud","MPS"],
+  rei:["FC Reims Champagne","RCH"],
+  len:["FC Lens Artois","LNA"],
+  bre2:["FC Brest Bretagna","BRT"],
+  cle:["FC Clermont Auvergne","CLV"],
+  hac:["FC Havre Normandia","HVN"],
+  gre:["FC Grenoble Alpi","GRA"],
+  nic2:["FC Niort Marais","NIM"],
+  cae:["FC Caen Normandia","CAN"],
+  lav:["FC Laval Mayenne","LAM"],
+  ann:["FC Annecy Savoia","ANY"],
+  tro:["FC Troyes Aube","TRB"],
+  ami:["FC Amiens Picardia","AMP"],
+  dun:["FC Dunkerque Nord","DKN"],
+  gui:["FC Guingamp Armor","GUI"],
+  rod:["FC Rodez Aveyron","RDA"],
+  aja2:["FC Ajaccio Corsica","AJC"],
+  bas2:["FC Bastia Corsica","BAC"],
+  aux:["FC Auxerre Borgogna","AXB"],
+  con2:["FC Concarneau Bretagna","CNB"],
+  lille:["FC Lilla","LIL"],ren:["FC Rennes Bretagna","REN"],nan:["FC Nantes Loira","NAN"],
+  genk:["FC Genk Limburgo","GNK"],pad:["FC Paderborn Ovest","PAD"],gron:["FC Groninga Nord","GRO"],heer:["FC Heerenveen Frisia","HEE"],estoril:["FC Estoril Costa","EST"],chav:["FC Chaves Norte","CHV"],alm:["FC Almería Sud","ALS"],
+
+  val2:["FC Valenciennes Nord","VAN"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -90,8 +124,8 @@ if(!_NO_G460)Object.keys(SOPRANNOMI_460).forEach(id=>{_RIT460[id]=CLUB_NOMI_453[
    (parola del proprio club + il suo stadio). Rosso window.__CPM_NO_G464 = stato del giro 460. */
 const _NO_G464=typeof window!=="undefined"&&!!window.__CPM_NO_G464;
 const _g464=(nuovo,prima)=>(_NO_G453||!_NO_G464)?prima:nuovo;
-const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",mon:"Monaco",pau:"FC Pau",
-  farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
+const NOMI_VERI_464={avl:"Aston",atm:"Manzanares",bay:"Munchen",s04:"Emscher 04",
+  sal:"1919"};
 const _RIT464={};/* id → [nome, sigla] del giro 453 tolti: la migrazione li porta al nome di prima */
 if(!_NO_G464)Object.keys(NOMI_VERI_464).forEach(id=>{_RIT464[id]=CLUB_NOMI_453[id];delete CLUB_NOMI_453[id];});
 const _PRIMA453={};/* id → [nome, sigla] effettivi del 7.999.219 (251 se c'era, altrimenti mkT): la migrazione li porta al nome nuovo */
@@ -381,6 +415,82 @@ const U18_CLUBS_P2 = CLUBS.filter(c=>c.lg==="Lega B").sort((a,b)=>b.p-a.p).map(c
 // Pool completo U18 per la schermata offerte
 const ALL_U18_CLUBS = [...U18_CLUBS, ...U18_CLUBS_P2];
 
+/* [giri 2564-2568 · PO-2791-2795, Antonio 25/12 «Deve anche essere possibile il sogno, un club piccolo che diventa più prestigioso»]
+   LA SCALATA DEL CLUB. Misurato prima (sonda misura-scalata-2564, FC Salernum, 15 stagioni, eroe da 72 a 88): il club cresceva solo come
+   `clubPrestigeShifts`, che il gioco legge in classifica e in partita, mentre ambienti, ingaggi, offerte, obiettivi e avversari leggono
+   `club.p`, fermo a 45 per sempre; e due carriere su tre tornavano giù anche con un campione in rosa.
+   Ora la crescita si CONSOLIDA al cambio di stagione: la parte intera passa in `player.forza2564` {idClub: punti} e diventa il prestigio
+   vero del club ovunque (CLUBS e player.club), nello spostamento resta solo la frazione. Unica verità = prestigio d'albo + forza2564 +
+   spostamento. `CLUBS` è condiviso fra le carriere: applicaForza2564 lo rimette sempre dall'albo prima di applicare quella aperta.
+   Campi facoltativi, nessun cambio di SAVE_VERSION: un salvataggio vecchio si converte al primo cambio di stagione.
+   Rosso window.__CPM_NO_G2564 = com'era. Guardiano `npm run scalata-2564`. */
+const _ALBO2564=(()=>{const m={};CLUBS.forEach(c=>{m[c.id||c.n]=c.p;});return m;})();
+const PRESTIGIO_MAX_2564=99;
+const TAPPE_2564=[
+  {p:58,e:"🧱",t:"Non più una piccola",d:"Centro sportivo, spogliatoio e sala stampa cambiano passo: adesso è un club di medio livello."},
+  {p:68,e:"🌱",t:"Una realtà del calcio",d:"Le grandi hanno smesso di guardarlo dall'alto in basso e i giocatori lo scelgono volentieri."},
+  {p:78,e:"🏛️",t:"Un grande club",d:"Uffici, sala stampa e serate sono quelli delle grandi: da adesso si parte per vincere."},
+  {p:88,e:"👑",t:"Tra i grandi d'Europa",d:"Il nome del club fa paura in tutta Europa. Quello che sembrava un sogno è la realtà."}];
+function _no2564(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2564;}catch(_e){return false;}}
+function prestigioAlbo2564(id,ripiego){const v=_ALBO2564[id];return v!=null?v:(ripiego||60);}
+/* spostamento TOTALE di un club rispetto all'albo: parte consolidata + spostamento della stagione */
+function spostamento2564(p,id){return ((p&&p.clubPrestigeShifts||{})[id]||0)+(_no2564()?0:((p&&p.forza2564||{})[id]||0));}
+function applicaForza2564(forza){const f=_no2564()?{}:(forza||{});let n=0;
+  CLUBS.forEach(c=>{const id=c.id||c.n,v=_ALBO2564[id]+(f[id]||0);if(c.p!==v){c.p=v;n++;}});
+  if(n&&typeof _CAND947!=="undefined"){_CAND947.clear();_CACHE947.clear();}/* i convocati dai club leggono il prestigio */
+  return n;}
+/* quanto una stella che RESTA fa crescere il suo club in una stagione: serve che sia più forte del club, che giochi, che segni o faccia
+   segnare e che la squadra non deluda. Più stagioni nel club, più pesa (metà il primo anno, pieno dal quarto). Zero se se ne va. */
+function spintaStella2564(q){
+  if((q.presenze||0)<15||!q.resta||q.retrocesso)return 0;
+  const resa=clamp((((q.gol||0)+(q.assist||0)*0.7)/q.presenze-0.22)/0.28,0,1);
+  const stacco=clamp(((q.ovr||60)-(q.forza||60))/6,0,4);
+  const livello=clamp(((q.ovr||60)-68)/14,0.15,1);/* un buon giocatore aiuta, un campione (82 e oltre) trascina: il sogno resta raro */
+  const anni=[0.5,0.7,0.85,1][Math.min(3,Math.max(0,(q.stagioni||1)-1))];
+  return stacco*resa*anni*livello*(q.sottoAttese?0.5:1);}
+/* chiude la stagione: `tot` = spostamenti totali già calcolati dal cambio di stagione, `n` = stato nuovo dell'eroe */
+function consolida2564(p,n,tot){try{
+  if(_no2564()||(p.proStatus||"u18")!=="pro"||!n.club||n.club.isU18)return n;
+  const idV=p.club&&(p.club.id||p.club.n),idN=n.club.id||n.club.n,resta=idV===idN;
+  const forza={...(p.forza2564||{})},sh={...tot};
+  new Set([...Object.keys(forza),...(resta?[idN]:[])]).forEach(id=>{
+    if(_ALBO2564[id]==null)return;const t=sh[id]||0,k=Math.max(-10,Math.round(t));/* giù: al massimo 10 punti sotto l'albo, il resto resta nello spostamento */
+    if(k)forza[id]=k;else delete forza[id];sh[id]=Math.round((t-k)*10)/10;});
+  const pDi=(id,r)=>_ALBO2564[id]!=null?_ALBO2564[id]+(forza[id]||0):r;
+  const club={...n.club,p:pDi(idN,n.club.p)};
+  const eff=club.p+(sh[idN]||0),prima=prestigioAlbo2564(idN,club.p)+spostamento2564(p,idN);
+  const s0=p.scalata2564,st=(s0&&s0.id===idN)?{...s0}:{id:idN,da:Math.round(!s0&&resta&&stagioniClub2384(p)>=1?Math.min(prima,prestigioAlbo2564(idN,prima)):prima)/* salvataggio vecchio: si parte dall'albo */,s:p.season||1,tappa:TAPPE_2564.filter(x=>prima>=x.p).length};
+  st.ora=Math.round(eff);let voce=null;
+  const liv=TAPPE_2564.filter(x=>eff>=x.p).length;
+  if(resta&&liv>st.tappa){const T=TAPPE_2564[liv-1];st.tappa=liv;st.sTappa=n.season;
+    voce={season:p.season||1,week:38,type:"story",k2564:liv,e:T.e,headline:`${club.n}: ${T.t.charAt(0).toLowerCase()+T.t.slice(1)}`,body:`${T.d} Prestigio ${st.ora}${st.ora>st.da?`: quando sei arrivato era ${st.da}`:""}.`,color:"#f59e0b"};}
+  else if(resta&&st.tappa>0&&eff<TAPPE_2564[st.tappa-1].p-4){st.tappa=liv;delete st.sTappa;
+    voce={season:p.season||1,week:38,type:"story",k2564:-1,e:"📉",headline:`${club.n} fa un passo indietro`,body:`Il prestigio scende a ${st.ora}: quello che si era costruito non è per sempre, e adesso va riconquistato.`,color:"#94a3b8"};}
+  const casa=resta?casa2567(p,n,club):null;/* [giri 2567-2568] stadio e livello del club */
+  const voci=[voce,casa&&casa.stadio].filter(Boolean);
+  return {...n,club,forza2564:forza,clubPrestigeShifts:sh,scalata2564:st,...(casa&&casa.memo?{casa2567:casa.memo}:{}),
+    standings:(n.standings||[]).map(r=>{const id=r&&(r.id||r.n);return r&&!r.isU18&&_ALBO2564[id]!=null&&r.p!==pDi(id,r.p)?{...r,p:pDi(id,r.p)}:r;}),
+    ...(voci.length?{diary:capDiary([...(n.diary||[]),...voci]),log:[...voci.map(v=>`${v.e} ${v.headline}`),...(n.log||[])].slice(0,60)}:{})};
+}catch(_e){if(typeof console!=="undefined")console.warn("[CPM] consolida2564",_e);return n;}}
+/* [giri 2567-2568 · PO-2794/2795] al cambio di stagione, se l'eroe resta: 1) lo stadio che cresce, coi posti veri di prima e di dopo; 2) il passaggio
+   di livello del club (livello2413: piccolo fino a 57, medio, grande da 78), quello che cambia sala stampa, spogliatoio, ufficio e presentazione.
+   Il passaggio si segna UNA volta per livello e per club in casa2567 {v:{club:[livelli]},a:{id,l,s}}: `a` è la festa da fare in questa stagione
+   (momento2588, src/03). Campo pigro, nessun bump. Nasce solo qui, mai al caricamento: un salvataggio vecchio aperto non festeggia niente. */
+function casa2567(p,n,club){try{const id=club.id||club.n,o={},c0=p.casa2567||null;
+  if(!no2567()){const t=x=>((x&&x.clubEvo&&x.clubEvo.clubId===id&&x.clubEvo.stadiumTier)||0),a=stadiumConfigFor(p.club,{stadiumTier:t(p)}),b=stadiumConfigFor(club,{stadiumTier:t(n)}),nuovo=b.template!==a.template&&b.capacity>=a.capacity;
+    if(b.capacity>=a.capacity*1.12||nuovo&&b.capacity>=a.capacity*1.04){const m=v=>Number(v).toLocaleString("it-IT");
+      o.stadio={season:p.season||1,week:38,type:"story",e:"🏟️",headline:nuovo?`${club.n} ha un nuovo stadio`:`${club.n} amplia lo stadio`,body:`Da ${m(a.capacity)} a ${m(b.capacity)} posti: anni di crescita che adesso si vedono anche da fuori.`,color:"#38bdf8"};}}
+  if(!no2568()){const l0=livello2413(p.club),l1=livello2413(club),v=(c0&&c0.v&&c0.v[id])||[];
+    if(l1>l0&&!v.includes(l1))o.memo={v:{...((c0&&c0.v)||{}),[id]:[...v,...[1,2].filter(x=>x<=l1&&!v.includes(x))]},a:{id,l:l1,s:n.season}};
+    else if(c0&&c0.a)o.memo={v:c0.v||{}};}
+  return o;}catch(_e){return null;}}
+function no2568(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2568;}catch(_e){return false;}}
+/* [giro 2566 · PO-2793] quanto è salito il club da quando ci giochi, per chi lo racconta (scheda Club, procuratore, biografia). null = niente da dire */
+function crescita2566(p){const st=p&&p.scalata2564,c=p&&p.club;
+  if(_no2564()||!st||!c||c.isU18||st.id!==(c.id||c.n))return null;
+  const ora=Math.round(clamp((c.p||60)+((p.clubPrestigeShifts||{})[st.id]||0),1,99));/* lo stesso numero scritto nella scheda Club */
+  return ora-st.da<8?null:{da:st.da,ora,s:st.s,punti:ora-st.da};}
+
 // Sprint 84: Paired leagues for promotion/relegation [upper, lower]
 const LEAGUE_PAIRS=[["Lega A","Lega B"],["Premier Division","Championship"],["Deutsche Liga","Deutsche Liga 2"],["Ligue Nationale","Ligue Nationale 2"],["Liga Ibérica","Liga Ibérica 2"]];
 
@@ -446,7 +556,7 @@ const LEAGUE_RECORDS={
   },
   "Ligue Nationale":{
     allTimeScorer:{name:"Pierre Delacroix",goals:274,club:_nc251("psg",_g248("FC Parigi Ovest","FC Lumeranza")),era:"1980–2002"},
-    seasonRecord:{name:"Alain Mercier",goals:37,club:"FC Marseille",season:"1972-73"},
+    seasonRecord:{name:"Alain Mercier",goals:37,club:_nc251("marse","FC Marseille"),season:"1972-73"},
     topScorers:[
       {name:"Pierre Delacroix",goals:274},{name:"Jacques Fontaine",goals:238},
       {name:"Alain Mercier",goals:211},{name:"René Dubois",goals:183},{name:"Michel Garnier",goals:152},
@@ -558,6 +668,7 @@ function EmoText({children}){
   if(typeof children!=="string")return children;
   let has=false;try{has=/\p{Extended_Pictographic}/u.test(children);}catch(e){}
   if(!has)return children;
+  if(typeof _F2794==='function'&&_F2794()&&typeof _pulita2940==='function'){const n=_pulita2940(children).replace(/^\s*[\u2190-\u21FF\u23E9-\u23FA]\uFE0F?\s*/,'').replace(/(\d')\s+(?=\S)/,'$1 ');if(n.trim())return n;}/* [giro 2797] nel filo la cronaca e i titoli della partita sono parole: il segno in testa diventava un tondino */
   const parts=children.split(_EMO_RUN);
   return parts.map((p,i)=>(i%2===1)?<span key={i} style={{textShadow:"none",filter:"drop-shadow(0 1px 2px rgba(0,0,0,0.55))"}}>{p}</span>:p);
 }
@@ -591,10 +702,11 @@ const clubFoundedYear=(id)=>((!_NO_G458B&&!_NO_G453&&CLUB_NOMI_453[id])?0:CLUB_F
    Guardiano tests/visual/rigori-296.mjs (statico: tutti i club hanno un nome corto <= 10, unico, diverso dalla sigla). */
 const CLUB_CORTI_296={
   lazio:"Celesti",sam:"Sampierd.",mun:"Rovers",wol:"Wolverh.",cel:"Ría Vigo",ray:"Madrid E.",mgb:"Niederrh.",ber:"Köpenick",psg:"Paris IdF",
-  mtp:"Montpell.",spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
+  spo:"Lisboa N.",casa:"Lisboa O.",vsc:"Vimaran.",rioave:"Vila Conde",bav:"Foz Douro",fama:"Famalic.",spa:"Spangen",
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
-  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",val2:"Valencien.",lev:"Val. Nord",
+  wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",lev:"Val. Nord",
 };
+Object.assign(CLUB_CORTI_296,{lille:"Lilla",ren:"Rennes",nan:"Nantes",kol:"Colonia",rsoc:"San Sebas.",ant:"Anversa N.",farense:"Faro Alg.",kas:"Ist. Kasim",genk:"Genk Limb.",pad:"Paderb. O.",gron:"Groninga",heer:"Heerenv.",estoril:"Estoril C.",chav:"Chaves N.",alm:"Almería S.",mon:"Montecarlo",pau:"Pau",mtp:"Montpell.",len:"Lens",rei:"Reims",bre2:"Brest",cle:"Clermont",hac:"Havre",gre:"Grenoble",nic2:"Niort",cae:"Caen",lav:"Laval",ann:"Annecy",tro:"Troyes",ami:"Amiens",dun:"Dunkerque",gui:"Guingamp",rod:"Rodez",aja2:"Ajaccio",bas2:"Bastia",aux:"Auxerre",con2:"Concarneau",val2:"Valencien."});/* [giro nomi furbi] nomi corti oltre 10 caratteri */
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
 const _CAT_296=/\s+(?:U18|U19|Primavera)$/;

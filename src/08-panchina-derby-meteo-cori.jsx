@@ -200,18 +200,21 @@ const BENI759=[
   {k:"fondazione2",base:"fondazione",lv:2,req:"fondazione",e:"🤝",l:"Centro sportivo per ragazzi",c:900000,st:"sobrio",pop:3,trust:1,mor:0,tif:"Il centro sportivo della tua fondazione apre nel quartiere.",mis:"Il mister porta la squadra all'inaugurazione."},
   {k:"fondazione3",base:"fondazione",lv:3,req:"fondazione2",e:"🤝",l:"Fondazione internazionale",c:2500000,st:"sobrio",pop:5,trust:2,mor:0,tif:"La tua fondazione apre scuole calcio in tre paesi.",mis:"Il mister in conferenza: «Un campione anche fuori dal campo.»"},
   {k:"ristorante",e:"🍝",l:"Ristorante col tuo nome",c:800000,st:"sobrio",pop:2,trust:1,mor:0,tif:"Al tuo ristorante la sera si mangia sotto le tue maglie incorniciate.",mis:"Il mister prenota per la cena di fine girone."},
+  /* [giro 2570 · PO-2797, Antonio 25/12 «se compro la casa al mare, faccio vedere la scena della casa al mare con la famiglia»] rosso __CPM_NO_G2570 */
+  {k:"casamare",e:"🏖️",l:"Casa al mare",c:1500000,st:"sobrio",pop:2,trust:0,mor:0,tif:"D'estate ti trovano in spiaggia coi bambini del paese: due palleggi per tutti.",mis:"Il mister: «Il mare fa bene. A luglio però ti voglio in ritiro.»"},
   {k:"arte",e:"🎨",l:"Collezione d'arte",c:2000000,st:"sobrio",pop:2,trust:0,mor:0,tif:"Presti due quadri al museo della città: la piazza apprezza.",mis:"Il mister non commenta: «Basta che non li appenda nello spogliatoio.»"},
   {k:"quotaclub",e:"🏟️",l:"Quota del club della tua città",c:3500000,st:"sobrio",pop:5,trust:2,mor:0,tif:"Compri una quota del club dove hai tirato i primi calci: festa in paese.",mis:"Il mister: «Pensa già al dopo, ma con la testa giusta.»"},
   {k:"hotel",e:"🏨",l:"Hotel sul lungomare",c:4000000,st:"sobrio",pop:3,trust:0,mor:0,tif:"Il tuo hotel ospita il ritiro della squadra giovanile.",mis:"Il mister ti chiede lo sconto per le famiglie dei ragazzi."},
   {k:"jet",e:"🛩️",l:"Jet privato",c:5000000,st:"vistoso",pop:4,trust:-3,mor:0,tif:"Il jet privato atterra in città: lo vede tutto il paese.",mis:"Il mister: «Con la squadra si viaggia in pullman.»"}].map(function(d){return {...d,fx:fx759(d)};});
 const BENI_LINEE759=["casa","auto","barca","fondazione"];
-function beniCatalogo759(){return no759()?BENI24:BENI24.concat(BENI759);}
+function _g2570(){return !(typeof window!=="undefined"&&window.__CPM_NO_G2570);}
+function beniCatalogo759(){return no759()?BENI24:BENI24.concat(_g2570()?BENI759:BENI759.filter(function(d){return d.k!=="casamare";}));}
 function bene759(k){const C=beniCatalogo759();for(let i=0;i<C.length;i++)if(C[i].k===k)return C[i];return null;}
 /* righe dell'Ufficio: per ogni linea il livello piu' alto posseduto («✓ TUO») e il prossimo da comprare; poi i beni nuovi, in ordine di prezzo */
 function beniRighe759(p){const b=(p&&p.beni24)||[],C=beniCatalogo759(),own=function(k){return b.indexOf(k)>=0;},out=[];
   BENI_LINEE759.forEach(function(ln){const L=C.filter(function(d){return d.k===ln||d.base===ln;}).sort(function(x,y){return (x.lv||1)-(y.lv||1);});
     let top=0;L.forEach(function(d,i){if(own(d.k))top=i+1;});if(top)out.push({d:L[top-1],own:true,liv:top,n:L.length});if(L[top])out.push({d:L[top],own:false,liv:top+1,n:L.length});});
-  BENI759.filter(function(d){return !d.base&&!no759();}).sort(function(x,y){return x.c-y.c;}).forEach(function(d){out.push({d,own:own(d.k),liv:own(d.k)?1:0,n:1});});
+  beniCatalogo759().filter(function(d){return !d.base&&BENI_LINEE759.indexOf(d.k)<0;}).sort(function(x,y){return x.c-y.c;}).forEach(function(d){out.push({d,own:own(d.k),liv:own(d.k)?1:0,n:1});});
   return out;}
 function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
 function beniMorale24(p){if(typeof window!=="undefined"&&window.__CPM_NO_BENI24)return 0;const b=(p&&p.beni24)||[];return BENI24.reduce(function(a,d){return a+(b.indexOf(d.k)>=0?d.mor:0);},0);}
@@ -225,11 +228,11 @@ const sponsorView=(p)=>{try{
   if((p.proStatus||"u18")!=="pro")return null;
   const sn=p.season||1;const pop=p.popularity||0;
   const owned=new Set((p.sponsors||[]).map(s=>s.tier));
-  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?p.sponsorDecl.tier:null;
+  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?new Set([p.sponsorDecl.tier,...((typeof window!=="undefined"&&window.__CPM_NO_G2883)?[]:(p.sponsorDecl.tiers||[]))]):new Set();/* [giro 2883 · PO-3110] piu' fasce declinate insieme */
   const shift=p.agentStyle==="global"?6:0;/* §S5: l'agenzia global apre le porte prima */
   const _maxOwnedMin=Math.max(-1,..._SPON_TIERS.filter(x=>owned.has(x.k)).map(x=>x.min));/* [7.162.0 super-test ECO-F11] */
   const _sg859=seguaciSponsor859(p);/* [giro 859 · PO-956] i seguaci aprono la fascia fino a 10 punti prima (0 col rosso) */
-  const t=_SPON_TIERS.find(t=>pop>=(t.min-shift-(_sg859?_sg859.anticipo:0))&&!owned.has(t.k)&&declined!==t.k&&t.min>=_maxOwnedMin/* mai una fascia SOTTO quella già firmata: il testimonial globale non firma col panificio locale */);
+  const t=_SPON_TIERS.find(t=>pop>=(t.min-shift-(_sg859?_sg859.anticipo:0))&&!owned.has(t.k)&&!declined.has(t.k)&&t.min>=_maxOwnedMin/* mai una fascia SOTTO quella già firmata: il testimonial globale non firma col panificio locale */);
   if(!t)return null;
   const seed=hashStr((p.name||"x")+"_sp_"+t.k+"_"+Math.floor((sn-1)/3));
   const brand=t.brands[seed%t.brands.length];
@@ -252,7 +255,7 @@ function _g1016(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1016);}
 const SCARPINO_FORMULE1016=[
   {k:"soldi",e:"💰",l:"Soldi subito",d:"un assegno alla firma, poi un fisso più basso"},
   {k:"gol",e:"⚽",l:"Bonus gol",d:"fisso più basso, ma ogni gol in stagione vale un premio"},
-  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: meno soldi, più popolarità"}];
+  {k:"prestigio",e:"⭐",l:"Prestigio",d:"il marchio che fa immagine: in tutto meno soldi, ma più popolarità"}];
 function scarpinoOfferte1016(p){try{
   if(!_g1016())return null;const sp=sponsorView(p);if(!sp||sp.tier!=="tecnico")return null;
   const t=_SPON_TIERS.find(function(x){return x.k==="tecnico";});const W=sp.weekly;
@@ -354,7 +357,7 @@ function uffAvviso289(spec){const t=String(spec).split(":")[0];
 function impScelte289(ch,p){if(no289()||!ch||!ch.some(function(c){return c&&c.v289;}))return ch;
   return ch.map(function(c){const v=c&&c.v289;if(!v)return c;const out={...c,...v};delete out.v289;
     if(v.uff289){const co=uffCosto289(p,v.uff289),sw=uffSett289(p,v.uff289);out.ef={...(v.ef||{})};if(co>0)out.ef.bank=-co;
-      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");}
+      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");out.txt=luogo2794(out.txt);}
     return out;});}
 /* [giro 981 · PO-1068, scelta PO 15/12 «Conta a metà come i beni»] L'ACCADEMIA ENTRA NEL PATRIMONIO NETTO A META' DEL SUO COSTO, come i beni:
    somma dei prezzi dei livelli posseduti (1 Accademia 150 mila · 2 Centro tecnico 1,2 mln · 3 Convitto 3 mln) × 0,5. Nessun campo nuovo (legge
@@ -374,6 +377,7 @@ const BENI_REAZ281={
   fondazione:{w:["stampa","La tua fondazione inaugura un campetto: servizio al telegiornale locale.",{pop:2}],l:["compagni","Nella settimana storta i compagni vengono con te all'evento della fondazione.",{chem:2}]},
   /* [giro 827 · PO-1019/PO-1069] i cinque beni nuovi del 759 parlano come le quattro linee: sobri difesi dai tifosi, vistosi costano fiducia dopo una sconfitta */
   ristorante:{w:["tifosi","I tifosi riempiono il tuo ristorante dopo la partita: «Si mangia bene e si vince.»",{pop:1}],l:["compagni","Dopo la sconfitta la squadra cena al tuo ristorante: lo spogliatoio si ricompatta.",{chem:1}]},
+  casamare:{w:["tifosi","«L'abbiamo visto in spiaggia a giocare coi ragazzini»: il paese di mare ti adotta.",{pop:1}],l:["compagni","Dopo la sconfitta porti due compagni nella casa al mare: una giornata di silenzio che serviva.",{chem:1}]},
   arte:{w:["stampa","Un critico d'arte elogia la tua collezione: «Un calciatore con occhio.»",{pop:1}],l:["stampa","«Pensa ai quadri, non al campo»: un editoriale ti rimprovera dopo la sconfitta.",{pop:-1}]},
   quotaclub:{w:["tifosi","Nel club della tua città ti applaudono come un presidente onorario.",{pop:2}],l:["tifosi","Dopo la sconfitta la piazza ti difende: «Ha messo i suoi soldi nel club, non è un mercenario.»",{pop:1}]},
   hotel:{w:["stampa","Il tuo hotel sul lungomare finisce sulle guide: «L'investimento del bomber.»",{pop:1}],l:["compagni","Dopo la sconfitta i compagni ti scrivono: «Offri tu all'hotel?» Lo spogliatoio sorride.",{chem:1}]},
@@ -650,11 +654,21 @@ function calcSquadRole(player){
     const _ord94=['primavera','riserva','rotazione','titolare','leader'];
     const _r94=(isCap&&ovr>=80&&trust>=75)?'leader':(ovr>=78&&trust>=72&&avgRat>=6.8)?'titolare':(ovr>=68&&trust>=55&&avgRat>=6.2)?'rotazione':(ovr>=58&&trust>=40)?'riserva':'primavera';
     return _ord94.indexOf(_r94)>=_ord94.indexOf(_pr94.r)?_r94:_pr94.r;}
+  /* [giro 2437 · PO-2664 «posto minimo», scelta di Antonio 25/12 20:08] il ruolo non dipende SOLO dalla fiducia: chi e' fra i migliori del suo
+     club (il prestigio del club vale la media dei compagni, come in calcCoachDecision) non finisce in fondo. Margine = ovr - prestigio:
+     >= -3 titolare, >= -10 rotazione, >= -18 riserva. Un ovr 91 in un club da 99 (margine -8) non scende sotto rotazione; vale per ogni club
+     perche' e' relativo. Rosso __CPM_NO_G2437. */
+  const _r0=(()=>{
   if(isCap&&ovr>=80&&trust>=75)return'leader';
   if(ovr>=78&&trust>=72&&avgRat>=6.8)return'titolare';
   if(ovr>=68&&trust>=55&&avgRat>=6.2)return'rotazione';
   if(ovr>=58&&trust>=40)return'riserva';
-  return'primavera';
+  return'primavera';})();
+  if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437R))return _r0;
+  const _cp=(player.club&&(player.club.prestige||player.club.p))||0;if(!_cp||(player.age||25)>30)return _r0;/* [ritaratura 25/12] chi e' in calo (31+) non ha il posto minimo: difficolta-156 fase «declino» */
+  const _mg=ovr-_cp,_o=['primavera','riserva','rotazione','titolare','leader'];
+  const _pav=_mg>=-3?'rotazione':_mg>=-12?'riserva':'primavera';/* [ritaratura 25/12] il posto minimo non rende MAI titolare: evita solo la Primavera (difficolta-156) */
+  return _o.indexOf(_pav)>_o.indexOf(_r0)?_pav:_r0;
 }
 
 /* ========================================
@@ -734,6 +748,13 @@ function calcCoachDecision(player,matchWeight=1,rng){
       ?"Le ultime prestazioni ti hanno guadagnato la maglia da titolare."
       :"Sei in formazione. Dai il massimo.";
   }
+  /* [giro 2885 · PO-3112, scelta di Antonio 26/12 «Ingresso dalla panchina»] UN CAMPIONE NON RESTA IN TRIBUNA PER SEMPRE. Se l'eroe e' forte quanto la squadra
+     (al piu' 12 punti sotto il livello della rosa) e il mister lo ha lasciato fuori le ULTIME DUE gare di fila (non convocato), la terza lo porta in panchina e lo
+     fa entrare nel finale (74'-84'): giocando e votato puo' riconquistare la fiducia (votiFid2437). Il posto da titolare non e' garantito; la stanchezza forte e
+     il resto non cambiano. Spento con window.__CPM_NO_G2885. */
+  try{if(status==="not_called"&&(player.proStatus||'u18')==='pro'&&_ovrEdge>=-12&&fatigue<=80&&!(typeof window!=='undefined'&&window.__CPM_NO_G2885)){
+    const _H=Array.isArray(player.matchHistory)?player.matchHistory:[];let _fuori=0;for(let i=_H.length-1;i>=0;i--){if(_H[i]&&_H[i].nonConvocato)_fuori++;else break;}
+    if(_fuori>=2){status="bench";entryMinute=74+Math.floor((((rng||Math.random)()))*11);reason="Due gare fuori: il mister ti ha riportato in panchina. Sei forte quanto la squadra, tieniti pronto: ti farà entrare nel finale.";}}}catch(_e2885){}
   /* [giro 190 · PO-380b · G181-02 «la frase del mister e' identica 6 volte su 6»] LA CONVOCAZIONE RACCONTA LA SETTIMANA VERA.
      La scelta del mister (status, minuto d'ingresso) resta quella di sopra, intatta; cambia solo la FRASE, scelta fra i fatti
      della settimana: l'avversario in calendario, l'ultimo voto e contro chi, la serie di gol, la stanchezza, la forma. Nessun
@@ -1234,15 +1255,15 @@ function pattoInPartita872(p,oppId,context){try{const pt=p&&p.patto872;if(no872(
   if(/^(national|nationsCup|euroMondiale|trial)/.test(String(context||"")))return null;
   const cur=p.club&&(p.club.id||p.club.n),N=cognome872(p.name),U=N.toUpperCase(),dopo=(p.totalMatches|0)-(pt.ve.tm|0);
   const h=hashStr(N+"|"+pt.s+"|str872");
-  if(pt.stato==="mantenuto"&&cur===pt.cid){const S=[U+" UNO DI NOI",U+", PAROLA MANTENUTA",U+" È DELLA CURVA"];return {tipo:"pro",U,str:dopo<3?S[h%S.length]:null};}
-  if(pt.stato==="tradito"){const S=[U+", LE PROMESSE SI MANTENGONO","CHI TRADISCE NON HA CURVA","LA CURVA NON DIMENTICA, "+U];
-    if(pt.k==="resta"){if(oppId!=null&&oppId===pt.cid&&(p.season||1)<=pt.ve.s+1)return {tipo:"contro",U,str:S[h%S.length]};return null;}
-    if(cur===pt.cid&&dopo<3)return {tipo:"contro",U,str:S[h%S.length]};}
+  if(pt.stato==="mantenuto"&&cur===pt.cid){const _n45=p.club&&p.club.nat,S=["uno","parola","curva"].map(k=>frase2945(k,_n45,U));return {tipo:"pro",U,nat:_n45,str:dopo<3?S[h%S.length]:null};}
+  if(pt.stato==="tradito"){const _c45=cur===pt.cid?p.club:(CLUBS.find(c=>c.id===pt.cid||c.n===pt.cid)||null),nat=_c45&&_c45.nat,S=["prom","trad","dim"].map(k=>frase2945(k,nat,U));
+    if(pt.k==="resta"){if(oppId!=null&&oppId===pt.cid&&(p.season||1)<=pt.ve.s+1)return {tipo:"contro",U,nat,str:S[h%S.length]};return null;}
+    if(cur===pt.cid&&dopo<3)return {tipo:"contro",U,nat,str:S[h%S.length]};}
   return null;}catch(_e){return null;}}
 /* il coro: con la curva amica a volte canta il tuo cognome, con la curva tradita ti fischia (solo sui cori di sostegno) */
 function coroPatto872(pp,tipo,r){if(!pp||!/^(home|winning|comeback|derby|pressure|losing|support)$/.test(String(tipo)))return null;
-  const U=pp.U;if(pp.tipo==="pro"&&r<0.35){const C=[U+"! "+U+"! "+U+"!","C'È SOLO UN "+U+"!",U+" UNO DI NOI!","ALÉ, ALÉ, "+U+" ALÉ!"];return C[Math.floor(r*1000)%C.length];}
-  if(pp.tipo==="contro"&&r<0.45){const C=["FIIIIII! FISCHI PER "+U+"!",U+", VERGOGNA!",U+", LE PROMESSE SI MANTENGONO!","BUUUUU! "+U+"!"];return C[Math.floor(r*1000)%C.length];}
+  const U=pp.U;if(pp.tipo==="pro"&&r<0.35){const C=[U+"! "+U+"! "+U+"!",frase2945("solo",pp.nat,U),frase2945("uno",pp.nat,U)+"!",frase2945("ale",pp.nat,U)];return C[Math.floor(r*1000)%C.length];}
+  if(pp.tipo==="contro"&&r<0.45){const C=[frase2945("fischi",pp.nat,U),frase2945("verg",pp.nat,U),frase2945("prom",pp.nat,U)+"!","BUUUUU! "+U+"!"];return C[Math.floor(r*1000)%C.length];}
   return null;}
 try{if(typeof window!=="undefined")window.__CPM_PATTO872={proposta:pattoProposta872,verdetto:pattoVerdetto872,applica:pattoApplica872,partita:pattoInPartita872,coro:coroPatto872,capo:capoCurva872,sconfitta:pattoSconfitta872};}catch(_e){}
 // Sprint 16 — Crowd chants (expanded Sprint 22)
@@ -1267,7 +1288,7 @@ const CROWD_CHANTS={
 const CROWD_CHANTS_LG={
   "Premier Division":{
     goal:["YEEEES! 🎉","WHAT A GOAL! ⭐","BRILLIANT! 🔥","GET IN! ✊","MAGNIFICEEENT!","UNBELIEVABLE! ⚡","WORLDIE! 🌟","PURE CLASS! 💎"],
-    home:["[CLUB]! [CLUB]! [CLUB]!","Come on [CLUB]! 💪","WE ARE [CLUB]! ⚡","[CLUB] TILL I DIE! ❤️","GLORY GLORY [CLUB]! 🏆","OH WHEN THE REDS GO MARCHING IN! 🎺"],
+    home:["[CLUB]! [CLUB]! [CLUB]!","Come on [CLUB]! 💪","WE ARE [CLUB]! ⚡","[CLUB] TILL I DIE! ❤️","GLORY GLORY [CLUB]! 🏆","OHH [CLUB]! OHH [CLUB]! 🎺"],
     danger:["HOLD IT! 🛡️","DEFEND! DEFEND! 🛡️","CLEAR IT! 😱","COME ON BOYS! 💪","KEEPER! KEEPER! 🧤"],
     foul:["REF! 😡","YOU'RE CHEATING! 😤","FOUL! 😤","BOOK HIM! 🟨","ABSOLUTE DISGRACE! 🤬"],
     near_miss:["OHHHH! 😱","SO CLOSE! 😩","AGONY! 😤","THE POST! 😱","KEEPER WAS BEATEN! 😤"],
@@ -1342,7 +1363,7 @@ const CROWD_CHANTS_LG={
   },
   "Liga Oranje":{
     goal:["GOAAAAL! 🎉","PRACHTIG! ⭐","GEWELDIG! 🔥","JA! JA! JA! ✊","FANTASTISCH! ⚡"],
-    home:["[CLUB]! [CLUB]! 🏆","HEJA [CLUB]! 💪","WIJ ZIJN [CLUB]! ⚡"],
+    home:["[CLUB]! [CLUB]! 🏆","HUP [CLUB]! 💪","WIJ ZIJN [CLUB]! ⚡"],
     danger:["VERDEDIGING! 🛡️","HOE DAN! 😱"],foul:["SCHEIDS! 😡","OVERTREDING! 😤"],
     near_miss:["OHHHH! 😱","BIJNA! 😩"],comeback:["NOOIT OPGEVEN! 💪"],winning:["KAMPIOENEN! 🏆"],losing:["HOOFD OMHOOG! 💙"],
   },
@@ -1389,7 +1410,7 @@ const CROWD_CHANTS_NAT={
 /* [7.282.0 collaudo PO «il viola per la Premier League è davvero brutto»] palette rivista: via il viola, e le tinte
    ridistribuite per massima separazione sul verde del prato (la seconda divisione resta la variante chiara della prima). */
 const LEAGUE_COMP_COL={"Lega A":"#22c55e","Lega B":"#86efac","Premier Division":"#e11d48","Championship":"#fb7185","Liga Ibérica":"#dc2626","Liga Ibérica 2":"#fca5a5","Deutsche Liga":"#eab308","Deutsche Liga 2":"#fde047","Ligue Nationale":"#0ea5e9","Ligue Nationale 2":"#7dd3fc","Liga Lusitana":"#10b981","Liga Oranje":"#f97316","Liga Anatolica":"#ec4899","Liga Belga":"#14b8a6","Primavera 1":"#34d399","Primavera 2":"#a7f3d0"};
-const LG_LANG={"Premier Division":"en","Championship":"en","Deutsche Liga":"de","Deutsche Liga 2":"de","Ligue Nationale":"fr","Ligue Nationale 2":"fr","Liga Ibérica":"es","Liga Ibérica 2":"es","Liga Lusitana":"pt","Liga Oranje":"nl","Liga Anatolica":"tr"};
+const LG_LANG={"Premier Division":"en","Championship":"en","Deutsche Liga":"de","Deutsche Liga 2":"de","Ligue Nationale":"fr","Ligue Nationale 2":"fr","Liga Ibérica":"es","Liga Ibérica 2":"es","Liga Lusitana":"pt","Liga Oranje":"nl","Liga Belga":"nl","Liga Anatolica":"tr"};
 const NAT_LANG={"Italia":"it","Inghilterra":"en","Germania":"de","Francia":"fr","Belgio":"fr","Spagna":"es","Argentina":"es","Portogallo":"pt","Brasile":"pt","Olanda":"nl"};
 const LANG_CHANTS={
   en:{ pressure:["COME ON! 💪","PUSH! PUSH! 🔥","ATTACK! ATTACK! ⚡","LET'S GO! 🙌","GET FORWARD! 🏃","WE WANT MORE! 🔥"],
@@ -1444,7 +1465,7 @@ const LANG_CHANTS={
 };
 // risolve il pool di cori nella LINGUA della lega/nazione: per-lega specifico → per-lingua (buchi) → base IT
 const chantPoolFor=(type,isNat,nation,lg)=>{
-  const specific=isNat?((CROWD_CHANTS_NAT[nation||"Italia"]||{})[type]):((CROWD_CHANTS_LG[lg||""]||{})[type]);
+  const specific=isNat?((CROWD_CHANTS_NAT[nation||"Italia"]||{})[type]):((CROWD_CHANTS_LG[lg==="Liga Belga"&&_g2945()?"Liga Oranje":(lg||"")]||{})[type]);/* [giro 2945] il campionato belga cadeva sui cori italiani: canta in fiammingo */
   const lang=isNat?(NAT_LANG[nation||"Italia"]||"it"):(LG_LANG[lg||""]||"it");
   const langPool=(LANG_CHANTS[lang]||{})[type];
   return specific||langPool||CROWD_CHANTS[type]||CROWD_CHANTS.home;

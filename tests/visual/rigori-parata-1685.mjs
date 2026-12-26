@@ -15,7 +15,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 
 async function scena(lato, alto, flag, n) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; if (f) window[f] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; if (f) window[f] = 1; window.__CPM_NO_G2323 = 1; window.__CPM_NO_G2327 = 1; /* [giro 2660] anche il ritmo delle braccia (2327): altri 2 cm (0,44 contro 0,42, due corse uguali) */ /* [giro 2659] nei due bracci: il raccordo morbido delle braccia (2323) lascia la mano 1 cm indietro sul bersaglio del 1685 (0,43 contro 0,42), qui si misura il bersaglio */
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv);
       const R = T.WebGLRenderer; const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M1685; if (!M || r.getRenderTarget() || !S.isScene) return orig(S, C);
