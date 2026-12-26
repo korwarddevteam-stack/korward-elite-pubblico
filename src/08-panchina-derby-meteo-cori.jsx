@@ -228,7 +228,7 @@ const sponsorView=(p)=>{try{
   if((p.proStatus||"u18")!=="pro")return null;
   const sn=p.season||1;const pop=p.popularity||0;
   const owned=new Set((p.sponsors||[]).map(s=>s.tier));
-  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?new Set([p.sponsorDecl.tier,...((typeof window!=="undefined"&&window.__CPM_NO_G2438)?[]:(p.sponsorDecl.tiers||[]))]):new Set();/* [fix 26/12] piu' fasce declinate insieme */
+  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?new Set([p.sponsorDecl.tier,...((typeof window!=="undefined"&&window.__CPM_NO_G2883)?[]:(p.sponsorDecl.tiers||[]))]):new Set();/* [giro 2883 · PO-3110] piu' fasce declinate insieme */
   const shift=p.agentStyle==="global"?6:0;/* §S5: l'agenzia global apre le porte prima */
   const _maxOwnedMin=Math.max(-1,..._SPON_TIERS.filter(x=>owned.has(x.k)).map(x=>x.min));/* [7.162.0 super-test ECO-F11] */
   const _sg859=seguaciSponsor859(p);/* [giro 859 · PO-956] i seguaci aprono la fascia fino a 10 punti prima (0 col rosso) */
