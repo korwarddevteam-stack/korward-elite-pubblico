@@ -947,3 +947,8 @@ Richiesta di Antonio (26/12): «Mi raccomando alle braccia sembrano sempre un po
 Rossi non legati a questo giro: `tuta-2091` (rosso uguale con `__CPM_NO_G2977`), `orlo-1586` (non riproduce il rosso neppure con l'omero vecchio).
 Non girati: gate completo, partita-vera, catena.
 Dopo l'unione con main: omero-2977, abiti-2975, firma-1617, volti-parata-2716 (da solo) verdi. `gesto-1224`: il braccio rosso 1224 spegne anche il 2977 e torna a cadere (0,062 m); il rosso della FESTA nello stesso script balla fra 74,5 e 79,6 gradi contro la soglia di 75: strumento instabile, da riparare.
+
+## Giro 2978 · PO-3205 (26/12) — la manica corta poggia sul braccio
+
+La foto di Antonio e' il selfie della festa nello spogliatoio («Foto nel diario»). Con l'omero giusto (2977) il braccio col telefono e' naturale; restava la manica, un tubo vuoto: sopra il braccio la stoffa stava 2,2 cm alta, sotto e davanti circa 1. In `_omero2977` (src/11) la parte di sopra dell'orlo scende fino a 0,6-1,0 cm. Rosso `__CPM_NO_G2978`, guardiano `manica-2978`.
+Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-corpo, mappa-unica. Non girati: gate completo, partita-vera.

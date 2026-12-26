@@ -5080,14 +5080,14 @@ function _omero2977(g){if(!g||!g.scene||g._k2977||(typeof window!=='undefined'&&
   g.scene.updateMatrixWorld(true);const scheletri=new Set(),forme=new Set(),G4=['getX','getY','getZ','getW'],v=new T.Vector3(),q=new T.Vector3(),lim=x=>Math.max(0,Math.min(1,x));
   g.scene.traverse(m=>{if(!m.isSkinnedMesh)return;const s=m.skeleton,ix=n=>s.bones.findIndex(b=>b.name===n);if(!s._r2977)Object.defineProperty(s,'_r2977',{value:s.boneInverses.map(x=>x.clone().invert())});const P=i=>new T.Vector3().setFromMatrixPosition(s._r2977[i]);
     const Z=[];for(const l of LATI){const iU=ix('upperarm_'+l),iL=ix('lowerarm_'+l);if(iU<0||iL<0)continue;const U=P(iU),a=P(iL).sub(U),L=a.length();a.normalize();
-      const tipo=s.bones.map(b=>{if(b.name==='upperarm_'+l||b.name==='upperarm_twist_01_'+l)return 1;for(let o=b;o&&o.isBone;o=o.parent)if(o===s.bones[iL])return 2;return 0;});Z.push({U,a,L,tipo,iU,iT:ix('upperarm_twist_01_'+l)});}
+      const su=(typeof window!=='undefined'&&window.__CPM_NO_G2978)?null:new T.Vector3(0,1,0).addScaledVector(a,-a.y).normalize();const tipo=s.bones.map(b=>{if(b.name==='upperarm_'+l||b.name==='upperarm_twist_01_'+l)return 1;for(let o=b;o&&o.isBone;o=o.parent)if(o===s.bones[iL])return 2;return 0;});Z.push({U,a,L,su,tipo,iU,iT:ix('upperarm_twist_01_'+l)});}
     if(!Z.length)return;
     if(!scheletri.has(s)){scheletri.add(s);for(const z of Z){const sposta=(i,d)=>s.boneInverses[i].multiply(new T.Matrix4().makeTranslation(-z.a.x*d,-z.a.y*d,-z.a.z*d));z.tipo.forEach((t,i)=>{if(t===2)sposta(i,(K2977-1)*z.L);});if(z.iT>=0)sposta(z.iT,(K2977-1)*P(z.iT).sub(z.U).length());}}
     const F=m.geometry;if(forme.has(F))return;forme.add(F);const maglia=/Shirt/i.test([].concat(m.material).map(x=>x&&x.name||'').join()),p=F.attributes.position,SI=F.attributes.skinIndex,SW=F.attributes.skinWeight;if(!p||!SI||!SW)return;const inv=m.bindMatrix.clone().invert();
     for(let i=0;i<p.count;i++)for(const z of Z){let w=0,wl=0;for(const f of G4){const t=z.tipo[SI[f](i)];if(t)w+=SW[f](i);if(t===2)wl+=SW[f](i);}if(!(w>0))continue;
       if(maglia&&wl>0)SI.setXYZW(i,...G4.map(f=>{const j=SI[f](i);return z.tipo[j]===2?z.iU:j;}));/* la manica corta segue l'omero, non l'avambraccio */
       v.fromBufferAttribute(p,i).applyMatrix4(m.bindMatrix);const t=q.subVectors(v,z.U).dot(z.a)/z.L;
-      if(maglia){const k=lim((t-0.35)/0.5)*w;if(!(k>0))continue;v.addScaledVector(q.addScaledVector(z.a,-t*z.L),-0.12*k);}else v.addScaledVector(z.a,(K2977-1)*z.L*lim((t-0.45)/0.55)*w);
+      if(maglia){const k=lim((t-0.35)/0.5)*w;if(!(k>0))continue;v.addScaledVector(q.addScaledVector(z.a,-t*z.L),-0.12*k);if(z.su){const c=q.normalize().dot(z.su);if(c>0)v.addScaledVector(z.su,-0.017*k*c);}}/* [giro 2978 · PO-3205] sopra il braccio la manica stava alta 2,2 cm (sotto e davanti 1): col braccio alzato restava un tubo vuoto. Ora poggia. Rosso __CPM_NO_G2978 */else v.addScaledVector(z.a,(K2977-1)*z.L*lim((t-0.45)/0.55)*w);
       v.applyMatrix4(inv);p.setXYZ(i,v.x,v.y,v.z);mossi++;}
     p.needsUpdate=true;SI.needsUpdate=true;F.computeBoundingBox();F.computeBoundingSphere();});
   for(const l of LATI)for(const n of ['lowerarm_','upperarm_twist_01_'])if(B[n+l])B[n+l].position.multiplyScalar(K2977);
