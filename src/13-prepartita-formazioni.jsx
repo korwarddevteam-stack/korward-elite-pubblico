@@ -593,6 +593,12 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
      I testi non si rimpiccioliscono. Sul banco window.__CPM_PP1256 provoca il caso peggiore (competizione, giornata, righe in piu',
      testi lunghi). Rosso __CPM_NO_G1256 = la 7.999.546 (nessun adattamento). */
   const _b1256=!(typeof window!=="undefined"&&(window.__CPM_NO_G1256||window.__CPM_NO_G1240||window.__CPM_NO_G1233||window.__CPM_NO_G509));
+  /* [giro 2985 · PO-3212, Antonio 26/12 «La partita 2d non si vede più tra un azione ed un altra»] col filo il tasto «Gioca» della Home sta
+     proprio dove, 0,2 s dopo, compare «Gioca solo i momenti salienti» (misurato a 384x758: 613-671 contro 621-678): un doppio tocco sceglieva
+     quel modo e il campo 2D restava coperto per tutta la partita. Il tocco nato entro ATTESA2985 ms da quando la schermata si vede non
+     sceglie niente (regola in tocco2985, src/11). */
+  const _nata2985=useRef(null);React.useLayoutEffect(()=>vista2985(_nata2985),[]);
+  const _ferma2985=e=>{if(tocco2985(e,_nata2985.current)){e.preventDefault();e.stopPropagation();}};
   const _MAX1256=13;const [_liv,_setLiv]=useState(0);const _ppRef=useRef(null);
   const _via=k=>_b1256&&_liv>=k;
   React.useLayoutEffect(()=>{if(!_b1256||_liv>=_MAX1256)return;const pp=_ppRef.current;const sc=pp&&pp.closest(".cpm-scroll");if(sc&&sc.scrollHeight-sc.clientHeight>1)_setLiv(l=>Math.min(_MAX1256,l+1));});
@@ -677,7 +683,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       {!_b1240&&(mySide?lato!==mySide:lato==="away")&&(()=>{const p=getClubPersona(t);return p?<div style={{fontSize:FS.caption,color:TH.muted,background:TH.surface2,borderRadius:RAD.pill,padding:"2px 8px",marginTop:4,display:"inline-block"}}>{p.e} {!(typeof window!=="undefined"&&window.__CPM_NO_G1160P)?"":"Gioca: "}{p.desc.toLowerCase()}</div>:null;})()}{/* [7.999.49 parte A] lo stile spiegato (desc), non il solo nome */}
     </div>);
     return(
-    <div data-cpm="prepartita23" ref={_ppRef} data-liv1256={_b1256?_liv:undefined} style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
+    <div data-cpm="prepartita23" onClickCapture={_ferma2985} ref={_ppRef} data-liv1256={_b1256?_liv:undefined} style={{width:"100%",display:"flex",flexDirection:"column",gap:_sb(SP.md),...(_g114()?{flex:"1 0 auto"}:{})/* [giro 114 G184-01] schermata piena */}}>
       {onBack&&_b1240&&<div data-cpm="barra-1240" style={{display:"flex",alignItems:"center",marginBottom:_cz509?-2:0}}>{/* [giro 1240] la barra del ritorno: a sinistra, in alto, fuori dalla scheda (come «Indietro» delle formazioni, giro 294) */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" title="Torna alla home (Esc)" style={{display:"inline-flex",alignItems:"center",gap:SP.sm,minHeight:44,padding:`0 ${SP.md}px 0 ${SP.sm+2}px`,background:TINTE.inc,border:"1px solid "+TINTE.bordo,borderRadius:RAD.pill,color:TH.text,fontSize:FS.small,fontWeight:FW.bold,letterSpacing:.2,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{display:"inline-block",width:8,height:8,borderLeft:"2px solid currentColor",borderBottom:"2px solid currentColor",transform:"translateX(2px) rotate(45deg)",flexShrink:0}}/>Torna alla home</Btn></div>}
       <Card data-cpm={_g287()?"testata287":undefined}/* [giro 287] da PC altezza dal contenuto (src/19) */ style={{padding:_cz509?`${_n1233?SP.xs:SP.sm}px ${SP.md}px`:`${SP.md}px ${SP.lg}px`,...(_g114()?{flex:"1 0 auto",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{})}}>
         {onBack&&_n1233&&!_b1240&&<div style={{display:"flex",justifyContent:"flex-start",marginTop:-SP.sm,marginBottom:-SP.xs}}>{/* [giro 1233 · Antonio 22/12 «tasto torna alla home in alto a sinistra, evita lo scroll»] «Torna alla home» sta in cima a sinistra, come prima del giro 509, non in fondo alla pila dei tasti: la schermata e' piu' corta di una riga di tasto e il tasto si raggiunge senza scorrere. Rosso __CPM_NO_G1233 */}<Btn data-cpm="indietro-1233" onClick={onBack} v="ghost" size="sm" style={{minHeight:44}}>Torna alla home</Btn></div>}
