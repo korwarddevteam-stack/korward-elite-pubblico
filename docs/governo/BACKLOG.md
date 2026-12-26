@@ -1278,6 +1278,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3278 | 26/12 | giro 3051: PC: parole intere in italiano | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-3279 | 26/12 | giro 3052: PC: solo da 1100 px in su, il telefono resta identico | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-3256 | 26/12 | giro 3029: il cross bloccato dal portiere gli entra nelle mani senza accelerare in aria | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3213 | 26/12 | giro 2986: fra due momenti si vede il campo 2D, poi subito la scena 3D, niente schermata rossa e verde | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
