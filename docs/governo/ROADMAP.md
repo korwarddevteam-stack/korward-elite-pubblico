@@ -32,7 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
-| 25/12 | 7.999.737 giro 2928: tuta e giubbotto disegnati bene anche di spalle, con colletto rivoltato, sprone curvo, cuciture e filetto del club — sul ramo, rituali in corsa. |
+| 25/12 | 7.999.737 giro 2928: tuta e giubbotto disegnati bene anche di spalle, con colletto rivoltato, sprone curvo, cuciture e filetto del club — gate completo verde, su main (f099ee37). |
 | 25/12 | 7.999.736 giri 2867, 2926-2927: quando ti prepari a tirare il portiere si mette dal tuo lato, invece di lasciare aperta la porta dalla parte sbagliata; camici, giacche e polo disegnati bene anche di spalle, calzoncini di chi è seduto con cavallo, cuciture e pieghe — gate completo verde, su main (1c09b669). |
 | 25/12 | 7.999.735 giri 2866, 2896-2899, 2900-2902, 2925, 2485: di testa hai la porta libera davanti e la punizione a giro non passa addosso ai compagni, ombra sotto ogni scarpa nelle scene fuori partita, presentatori della Notte dei premi in smoking e con gambe, capelli e scarpe veri, scarpini con fascia e cuciture — gate completo verde, su main (93509144). |
 | 25/12 | 7.999.734 giri 2864-2865, 2892-2895, 2484: correzione di un difetto online (durante la scelta del tiro un compagno poteva scattare di colpo di 24 metri): quando tiri i compagni lasciano libera la linea fino alla porta e chi serví vicino alla porta tira da più lontano; tute con tasche e cerniera, calzoncini con banda del club, giubbotti e felpe, scarpe vere con suola e lacci per chi è in tuta o in abito — gate completo verde, su main (4b534a1a). |
