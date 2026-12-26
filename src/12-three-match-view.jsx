@@ -160,12 +160,13 @@ function _leggeri2232(avs,camera,H,eroe){const F=[];try{_W2232.corpi=_W2232.legg
   }catch(_e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_E2232=String(_e&&_e.stack||_e);}
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W2232=_W2232;}catch(_e){}return F;}
 function _ridai2232(F){for(let i=0;i<F.length;i+=2)F[i].geometry=F[i+1];}
+const _FINE3045={t:0,pr:0};/* [giro 3045] fine dell'ultimo disegno 3D, ultima definizione usata */
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
   _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}const _o2197=_m1950&&_ombre2197(renderer,scene,camera,R);try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;if(_o2197)_ombre2197fine(renderer,R);}
-  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
+  _FINE3045.t=performance.now();try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _g1810(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1810);}catch(_e){return true;}}/* PO-2037 */
 function _g1811(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1811);}catch(_e){return true;}}/* PO-2038 */
 function _g1812(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1812);}catch(_e){return true;}}/* PO-2039 */
@@ -4390,20 +4391,30 @@ function ThreeMatchView(props){
        (!isDesktop); sotto ?cpmtest=1 e' spenta come ogni regola di presentazione, la arma __CPM_ADATTA547. Testimone __CPM_ADA547 (sempre
        scritto), rosso __CPM_NO_G547 (pixelRatio fisso come prima). Una chiamata a fotogramma, nessuna allocazione: il passo e'
        setPixelRatio, che ridimensiona la tela (stessa dimensione CSS) e nient'altro. Guardiano npm run fluidita-547. */
+    /* [giro 3045 · PO-3272] MENO PIXEL SOLO QUANDO SERVONO. Il giro 547 abbassava la definizione a ogni telefono lento, anche quando a rallentare
+       era il processore (il conto della scena), dove togliere pixel sfoca e non da' un fotogramma in piu'; e si fermava a 1,0 anche quando la
+       scheda grafica restava sotto i 20 al secondo. Ora si misura il tempo del conto (dall'inizio del ciclo alla fine del disegno) contro il
+       tempo del fotogramma: se il conto ne occupa piu' dell'80% la definizione non scende; se ne occupa meno di meta' e si e' ancora sotto 20 al
+       secondo a 1,0, c'e' un ultimo gradino a 0,75, che risale come gli altri. Un telefono sopra 24 non cambia. Rosso __CPM_NO_G3045. */
     try{if(typeof inizio1632==='function')inizio1632();}catch(_e1632){}/* [giro 1632] la qualita' della partita si fissa all'apertura della scena */
-    const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4};
+    const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4,t0:0,js:0,conto:0,fermato:0};
     try{if(typeof window!=='undefined')window.__CPM_ADA547=_a547;}catch(_e547){}
+    /* [giro 3045] la partita dopo riparte dalla definizione trovata nell'ultima (stessa seduta): prima ricominciava da 1,5 e i primi secondi del primo highlight tornavano lenti. Se il telefono regge risale da sola. */
+    try{const u=_FINE3045.pr;if(!isDesktop&&u&&u<_a547.base-1e-6&&typeof window!=='undefined'&&!window.__CPM_NO_G3045&&!window.__CPM_NO_G547&&(!_CPM_TEST||window.__CPM_ADATTA547)){_a547.pr=Math.max(_a547.pav,u);renderer.setPixelRatio(_a547.pr);_a547.ripreso=1;}}catch(_e3045){}
     const _adatta547=(now,raw)=>{try{_a547.n=(_a547.n|0)+1;_a547.raw=raw;
       if(isDesktop||!(raw>0.001&&raw<1))return;
       if(typeof window!=='undefined'&&(window.__CPM_NO_G547||(_CPM_TEST&&!window.__CPM_ADATTA547)))return;
       const A=_a547;let fx=raw;if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FT547>0)fx=+window.__CPM_FT547;/* solo collaudo: tempo del fotogramma dichiarato dalla sonda (il banco headless non ha un telefono fluido); le durate restano in tempo vero */
       A.ft=A.ft*0.9+fx*0.1;
+      const _o45=!(typeof window!=='undefined'&&window.__CPM_NO_G3045),_t45=performance.now();if(A.t0&&_FINE3045.t>A.t0)A.js=A.js*0.9+(_FINE3045.t-A.t0)/1000*0.1;A.t0=_t45;A.conto=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_CONTO3045!=null)?+window.__CPM_CONTO3045:Math.min(1,A.js/Math.max(1e-4,A.ft));/* quota del fotogramma presa dal conto */
+      const _pav45=_o45&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
       if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<1/45){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
       if(now-A.ult<2000)return;
-      if(A.lento>=1.5&&A.pr>A.pav+1e-6){A.pr=Math.max(A.pav,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
+      if(_o45&&A.lento>=1.5&&A.conto>0.8&&A.pr>_pav45+1e-6){A.fermato++;A.lento=0;}/* lento per il conto: meno pixel non aiutano */
+      else if(A.lento>=1.5&&A.pr>_pav45+1e-6){A.pr=Math.max(_pav45,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
         if(now-A.tSu<10000)A.attesa=Math.min(60,A.attesa*2);}
       else if(A.fluido>=A.attesa&&A.pr<A.base-1e-6){A.pr=Math.min(A.base,+(A.pr+0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.su++;A.ult=now;A.tSu=now;A.lento=0;A.fluido=0;}
-    }catch(_e547){}};
+      _FINE3045.pr=A.pr;}catch(_e547){}};
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=isDesktop?THREE.PCFSoftShadowMap:THREE.BasicShadowMap;
     /* [23/09 — BUDGET RENDERER della review ottimizzata, ricostruito dalla copia di recupero.
        Solo un TESTIMONE: dice a che densita' di pixel e con quali ombre sta girando la scena, cosi' il
