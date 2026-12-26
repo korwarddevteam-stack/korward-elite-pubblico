@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const MOMENTI=8,MAXV=+(process.env.CPM_MAX||0.2),MINR=+(process.env.CPM_MIN||0.5);
 async function braccio(rosso){const srv=await startServer(),b=await launchBrowser();try{const p=await (await b.newContext({viewport:{width:384,height:758}})).newPage();await installCdnRoutes(p);const err=[];p.on('pageerror',e=>err.push(e.message));
-  await p.addInitScript(o=>Object.assign(window,o),rosso?{__CPM_GLB:true,__CPM_NO_G2666:1}:{__CPM_GLB:true});
+  await p.addInitScript(o=>Object.assign(window,o),rosso?{__CPM_GLB:true,__CPM_NO_G2666:1,__CPM_NO_G2825:1/* [giro 2825] lo scarto in pendenza non esiste piu' per nessuna maglia */}:{__CPM_GLB:true});
   await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});
   await p.waitForFunction(()=>{try{_caricaVolti23();return !!window.__CPM_FIG240('Kone')}catch(e){return false}},null,{timeout:90000});
   await p.evaluate(()=>{document.getElementById('root').style.display='none';window.__CPM_G240W={chiedi:false,scena:'x',esiti:[],foto:[],fotoMax:0};const F=window.figurina240,M=window.misuraPelle240;window.W2666={};window.figurina240=function(av,ch,s,ru){if(ru==='eroe')W2666.av=av;return F.apply(this,arguments)};window.misuraPelle240=function(s,r,sc,c){W2666.r=r;W2666.s=sc;W2666.c=c;return M.apply(this,arguments)};
