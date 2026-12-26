@@ -828,7 +828,7 @@ const _no2676=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2676;
 const _no2681=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2681;
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
 const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
-const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;
+const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;const _no2878=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2878;
 const _no2680=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2680;
 const _no2679=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2679;/* [giro 2679] nel coro un pugno alto, mai la resa */
 const _no2678=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2678||window.__CPM_NO_G2121B);/* [giro 2678] la festa non finisce mani sui fianchi */
@@ -18358,7 +18358,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;
               const _dx=hero.position.x-pp.mesh.position.x,_dz=hero.position.z-pp.mesh.position.z,_d=Math.hypot(_dx,_dz);
               /* [giro 2616 PO-2843] chi qui non viene guidato (troppo lontano, non ancora partito, gia' arrivato) restava senza nessuno che lo muovesse: correndo a 5-7,5 u/s si inchiodava in un fotogramma e ripartiva di colpo alla sua partenza (semi 61 e 68). Ora frena col suo modello a inerzia, girato verso il marcatore. Rosso __CPM_NO_G2616. */
-              const _fr2616=()=>{const _m=pp.mesh;_w2749(_m,ii);
+              const _fr2616=()=>{const _m=pp.mesh;if(_m._g2676===1&&sr.current._grp2676&&sr.current._grp2676.run.indexOf(_m)===3&&!_no2878())return;/* [giro 2878] il quarto del gruppo lo guida solo il gruppo */_w2749(_m,ii);
                 /* [giro 2749 PO-2976] CHI FRENA HA UNA GUIDA SOLA. Misurato (semi 816 h3 e 811 h5, chi muove ogni corpo fotogramma per fotogramma): il driver di formazione portava il compagno al suo posto (la linea di fondo) e questa frenata lo muoveva una SECONDA volta nello stesso fotogramma: velocita' doppia, 18 u/s (65 km/h), attraverso la porta. Ora chi frena qui esce dal driver di formazione dal fotogramma dopo; se il driver lo ha gia' mosso, qui non si muove. Rosso __CPM_NO_G2749. */
                 if(!(typeof window!=='undefined'&&window.__CPM_NO_G2749)){_m._fr2749=sr.current._n798;if(_m._n798===sr.current._n798)return;}
                 if(!(typeof window!=='undefined'&&window.__CPM_NO_G2616)&&Math.hypot(_m._vx||0,_m._vz||0)>0.3)animOne(_m,_m.position.x,_m.position.z,aDt,ak,hero.position.x,hero.position.z);};
@@ -18465,8 +18465,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                abbraccia davvero, petto contro petto, e l'eroe si gira verso di lui e ricambia; gli altri due lo stringono dai fianchi. Poi si lasciano e
                tornano in campo. La durata della scena non cambia: l'abbraccio occupa il tempo in cui l'eroe stava da solo. */
             if(isResult&&!_no2676()&&!P.ceremony&&_pl){const _ck=_pl.key;let _L=((sr.current._coro637&&sr.current._coro637.k===_ck&&sr.current._coro637.run)||[]).filter(m=>m&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<11);
+              const _coro2878=_L.length>3&&!_no2878();/* [giro 2878 · PO-3105] col coro di quattro il quarto entra nel gruppo (prima restava fuori a 2-3 u a guardare) */
               if(!_L.length){sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=="home"||src.gk||!pp.mesh||pp.mesh===hero)return;const _d=Math.hypot(hero.position.x-pp.mesh.position.x,hero.position.z-pp.mesh.position.z);if(_d<8)_L.push(pp.mesh);});}
-              _L=_L.map(m=>[Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z),m]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+              _L=_L.map(m=>[Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z),m]).sort((a,b)=>a[0]-b[0]).slice(0,_coro2878?4:3).map(x=>x[1]);
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_GRP2676=()=>{const G=sr.current&&sr.current._grp2676;return G?G.run:null;};/* [giro 2677, solo collaudo] chi e' il primo del gruppo */
               sr.current._grp2676=_L.length?{k:sr.current._actSitKey403||P.hlSitKey,t:0,run:_L,ta:null,end:null}:null;_L.forEach(m=>{m._w2676=(!(typeof window!=='undefined'&&window.__CPM_NO_G2689)&&m._slot2112!=null)?Math.min(1,m._w2112||0):0;m._g2676=1;});}/* [giro 2689 · PO-2916] il peso dell'abbraccio continua da quello del coro: ripartendo da 0 la distanza minima fra i corpi (blocco 96D5) tornava da 0,42 a 0,62-1,0 in un fotogramma e i corpi disegnati saltavano di 0,3-0,5 u */
             sr.current.players.forEach(pp=>{if(pp.mesh){pp.mesh._celT371=0;pp.mesh._cel577=null;pp.mesh._stop577=null;pp.mesh._slot2112=null;}});sr.current._g577=null;}// [6.76.0 LMV-A4] assegnamenti assoluti → cleanup esplicito
@@ -18481,17 +18482,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(G.run.length>1&&!(typeof window!=='undefined'&&window.__CPM_NO_G2689)){const _ang=m=>Math.atan2(m.position.x-_hx,m.position.z-_hz),_dA=(a,b)=>Math.abs(((a-b+Math.PI*3)%(Math.PI*2))-Math.PI);
                 const _perm=G.run.length===2?[[0,1],[1,0]]:[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];let _bp=null,_bc=1e9,_ba=G.a0;
                 for(const P of _perm){const q=G.run[P[0]],_aq=_ang(q),a0=_dA(_p1,_aq)<=_dA(_p2,_aq)?_p1:_p2;const T=[a0,a0+Math.PI,_ac+Math.PI];let c=0;P.forEach((j,i)=>{c+=_dA(T[i],_ang(G.run[j]));});if(c<_bc-1e-6){_bc=c;_bp=P;_ba=a0;}}
-                if(_bp){G.run=_bp.map(j=>G.run[j]);G.a0=_ba;}}}/* il primo si mette DI LATO rispetto alla camera (dal lato da cui arriva): davanti all'eroe lo copriva di schiena, dietro spariva */
+                if(_bp){G.run=_bp.map(j=>G.run[j]).concat(G.run.slice(3));G.a0=_ba;}}}/* il primo si mette DI LATO rispetto alla camera (dal lato da cui arriva): davanti all'eroe lo copriva di schiena, dietro spariva */
             const _d0=Math.hypot(m0.position.x-_hx,m0.position.z-_hz);
             if(_d0<2.6&&_fe){const _da=((G.ac-_fe.y+Math.PI*3)%(Math.PI*2))-Math.PI;_fe.y+=_da*Math.min(1,aDt*3);}/* l'eroe si apre verso la camera: i compagni gli si stringono ai fianchi */
-            G.run.forEach((m,i)=>{const _sa=i===0?(_no2677()?G.a0:G.a0-0.17*Math.sign(((G.ac+Math.PI-G.a0+Math.PI*3)%(Math.PI*2))-Math.PI)):(i===1?G.a0+Math.PI:G.ac+Math.PI);/* gli altri: lato opposto e dietro l'eroe, mai fra lui e la camera */const _r=_no2677()?(i===0?0.5:0.52):(i===2?0.64:(i===1?0.74:0.70));/* [giro 2677] di fianco 0,57: a 0,5 i piedi aperti dell'eroe entravano nelle scarpe del compagno */const _tx=_hx+_r*Math.sin(_sa),_tz=_hz+_r*Math.cos(_sa);
+            G.run.forEach((m,i)=>{const _sa=i===0?(_no2677()?G.a0:G.a0-0.17*Math.sign(((G.ac+Math.PI-G.a0+Math.PI*3)%(Math.PI*2))-Math.PI)):(i===1?G.a0+Math.PI:(i===3?(G.a3!=null?G.a3:(G.a3=(()=>{const _am=Math.atan2(m.position.x-_hx,m.position.z-_hz),_q1=G.ac+Math.PI+0.8,_q2=G.ac+Math.PI-0.8,_dq=a=>Math.abs(((a-_am+Math.PI*3)%(Math.PI*2))-Math.PI);return _dq(_q1)<=_dq(_q2)?_q1:_q2;})())):G.ac+Math.PI));/* gli altri: lato opposto e dietro l'eroe, mai fra lui e la camera; [giro 2878] il quarto dietro, dal lato da cui arriva */const _r=_no2677()?(i===0?0.5:0.52):(i===3?0.84:(i===2?0.64:(i===1?0.74:0.70)));/* [giro 2677] di fianco 0,57: a 0,5 i piedi aperti dell'eroe entravano nelle scarpe del compagno */let _tx=_hx+_r*Math.sin(_sa),_tz=_hz+_r*Math.cos(_sa);
+              if(i===3&&!_no2878()){const _am=Math.atan2(m.position.x-_hx,m.position.z-_hz),_dc=((_am-G.ac+Math.PI*3)%(Math.PI*2))-Math.PI;if(Math.abs(_dc)<1.45){const _sw=G.ac+(Math.sign(_dc)||1)*1.8;_tx=_hx+1.25*Math.sin(_sw);_tz=_hz+1.25*Math.cos(_sw);}}/* [giro 2878] se arriva dal lato della camera gira largo di fianco al gruppo: passando dritto si fermava davanti e copriva tutti */
               const _rel=G.end!=null&&G.t>G.end-0.5;/* congedo: si staccano e tornano */
               m._celT371=1;
-              if(!_rel&&!(m._fr2749===sr.current._n798&&m._n798===sr.current._n798)){/* [giro 2749] non due volte nello stesso fotogramma */animOne(m,_tx,_tz,aDt,ak,_hx,_hz);const _ex=_tx-m.position.x,_ez=_tz-m.position.z,_el=Math.hypot(_ex,_ez);if(_el<1.6){const _st=Math.min(_el,3.6*aDt);if(_el>1e-4){m.position.x+=_ex/_el*_st;m.position.z+=_ez/_el*_st;}m._vx=0;m._vz=0;}}
+              if(!_rel&&!(m._fr2749===sr.current._n798&&m._n798===sr.current._n798)){/* [giro 2749] non due volte nello stesso fotogramma */animOne(m,_tx,_tz,aDt,ak,_hx,_hz);const _ex=_tx-m.position.x,_ez=_tz-m.position.z,_el=Math.hypot(_ex,_ez);if(_el<(i===3&&!_no2878()?4.8:1.6)){const _st=Math.min(_el,(i===3?3.1:3.6)*aDt);/* [giro 2878] il quarto arriva da 2-3 u: col solo modello a inerzia frenava allontanandosi per tutto l'abbraccio */if(_el>1e-4){m.position.x+=_ex/_el*_st;m.position.z+=_ez/_el*_st;}m._vx=0;m._vz=0;}}
               const _d=Math.hypot(m.position.x-_hx,m.position.z-_hz);
               if(_d<1.4){const _th=Math.atan2(_hx-m.position.x,_hz-m.position.z),_dc=((_th-G.ac+Math.PI*3)%(Math.PI*2))-Math.PI;const _ry=_d<0.9?G.ac+Math.max(-0.6,Math.min(0.6,_dc)):_th;/* da vicino guarda la camera, girato verso l'eroe: abbraccio di fianco */const _da=((_ry-m.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;m.rotation.y+=_da*Math.min(1,aDt*7);try{const _av=(glbAvatars||[]).find(a=>a&&a.proc===m);if(_av&&_av.root)_av.root.rotation.y=m.rotation.y;}catch(_e){}}
               if(_d<0.44&&_d>1e-4){m.position.x=_hx+(m.position.x-_hx)/_d*0.44;m.position.z=_hz+(m.position.z-_hz)/_d*0.44;}
-              const _wt=(_d<0.8&&!_rel)?1:0;m._w2676=(m._w2676||0)+(_wt-(m._w2676||0))*Math.min(1,aDt*(_wt?4:3.2));
+              const _wt=(_d<(i===3?1.0:0.8)&&!_rel)?1:0;m._w2676=(m._w2676||0)+(_wt-(m._w2676||0))*Math.min(1,aDt*(_wt?4:3.2));
               if(i===0&&_d<0.7&&G.ta==null)G.ta=G.t;});
             if(G.end==null&&G.ta!=null)G.end=Math.min(3.4,G.ta+1.9);if(G.end==null&&G.t>3.4)G.end=G.t;
             if(G.end!=null&&G.t>G.end+0.35)_fin();}}
