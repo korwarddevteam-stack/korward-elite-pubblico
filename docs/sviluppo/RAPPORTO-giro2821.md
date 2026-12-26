@@ -30,3 +30,8 @@ distanze di tiro sono vincolate.
 Guardiano nuovo `npm run ripetizioni-2821` (cinque partite, verde + rosso): verde 1 titolo ripetuto, rosso 16. Sonda: `misura-ripetizioni-2821.mjs`.
 `film-1700`, `ritmo-1979`, `apertura-punto-1283` e `cross-area-1281` girano col 2822 spento, perché le loro scene a seme fisso cambierebbero; `CPM_FLAGS=__CPM_NO_G2822=0` riaccende.
 Altri guardiani a seme fisso su partita vera possono trovare scene diverse: in quel caso spegnere il 2822 nei due bracci.
+Con le scene nuove due guardiani a seme fisso erano rossi:
+- `scene-2253`: verde anche col 2822 acceso; il braccio rosso non cadeva più (1 vuoto lungo su 3 partite). Ora il rosso spegne anche il 2822 e cade (2 su 3).
+- `difesa-220`: «l'eroe non arriva mai entro 4 u dal portatore». Il guardiano campiona a orologio (150 ms). Misurato a passo fisso su 23 scene difensive, l'eroe parte a 1,8-3 u e arriva a
+  0,6-1,7 u sia col 2822 (11 scene) sia senza (12): nessun difetto. Il guardiano gira col 2822 spento nei due bracci, soglia invariata.
+Non girati: gate completo, `partita-vera`.
