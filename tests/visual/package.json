@@ -2325,6 +2325,7 @@
     "stemma-1838": "node stemma-1838.mjs",
     "braccia-1875": "node braccia-1875.mjs",
     "sponsor-1925": "node sponsor-1925.mjs",
+    "sponsor-declina-2883": "node sponsor-declina-2883.mjs",
     "guardalinee-1839": "node guardalinee-1839.mjs",
     "memoria-vera-1840": "CPM_N=2 CPM_SEC=20 CPM_GIUDICA=1 node vera-1839.mjs",
     "riccioli-1841": "node riccioli-1841.mjs",
