@@ -37,3 +37,14 @@ Banco: 360x640, processore 6 volte più lento, 200 KB/s, versione del sito compr
 - La striscia «Preparo i giocatori» non si vede più sulle schermate dei primi passi né sul cartellino «PROVINO 1/3».
 - Rosso `__CPM_NO_G3003`; prova D di `primi-passi-3000` (rete lenta, due bracci).
 - Resta: avvio fino al titolo circa 15,6 s su quel banco e attesa prima della partita (thread «Rendere il gioco più rapido»); blocco di circa 0,9 s al tocco «Inizia i provini» (il tasto mostra subito la rotellina).
+
+## Giro 3018 (PO-3245): i due cronisti accompagnano chi comincia
+Antonio, 26/12 15:24: «Speluega bene il gioco. Introduci anche i cronisti e spiega bene»; 15:25: «Devono fare un po' da Caronte».
+
+- Corrado Bertelli e Nadia Fracassi (prima coppia di `TELECRONISTI`, coi volti che hanno già in cronaca) si presentano dopo «Nuova carriera» in due schermate: chi sono, poi cosa si fa (in partita, in settimana, fuori dal campo). «Salta» sulla prima. Solo se non c'è nessuna carriera salvata.
+- Poi parlano in ogni passaggio, uno alla volta: creazione, provini, esito, offerte, arrivo, lezioni della prima partita. Lui racconta, lei spiega.
+- Nei tre provini e nel debutto la telecronaca è la loro; dopo torna la coppia scelta per ogni gara.
+- Alla prima Home salutano, indicando il tasto principale. È la nona lezione, al posto della fiducia del mister, che ora sta nella riga della prima visita di «Tu». «Rivedi la guida» dalle opzioni finisce con lo stesso saluto.
+- Spiegazioni rimesse perché il taglio le aveva tolte: rischio e premio accanto al numero, a cosa serve il voto, a cosa serve il piede preferito, cosa guardare in un'offerta.
+- Codice: `Benvenuto3018`, `Voce3018`, `Tondo3018` in src/17; `_TESTI3018` in src/11; una riga in src/15 e src/18. Rosso `window.__CPM_NO_G3018`; prova E di `primi-passi-3000`.
+- Col testo più grande su 360x640 la seconda schermata, l'esito, le offerte e l'arrivo scorrono; il tasto resta in vista.

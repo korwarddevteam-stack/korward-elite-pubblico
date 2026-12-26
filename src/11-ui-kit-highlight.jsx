@@ -190,12 +190,18 @@ const LEZIONI2655=[
    dall'esito e il tasto per andare avanti e' l'unico della schermata. Rosso __CPM_NO_G3004 = le dodici di prima. */
 const _corta3004=()=>typeof _g3000==="function"&&_g3000(3004);
 const _TESTI3004={numero:"Il numero è la tua bravura: più è alto, più spesso riesce. Accanto leggi rischio e premio.",tempo:"Questa barra è il tempo per scegliere. Quando finisce, arriva l'avversario.",energia:"Questa è la tua energia. Quando è bassa, la palla ti arriva meno spesso."};
-const lezioni2655=()=>_corta3004()?LEZIONI2655.filter(x=>!["rischio","voto","avanti"].includes(x.id)).map(x=>_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x):LEZIONI2655;
+/* [giro 3018 · PO-3245, Antonio 26/12 «Speluega bene il gioco. Introduci anche i cronisti» · «Devono fare un po' da Caronte»] le stesse lezioni le dicono i due
+   cronisti: lui racconta, lei spiega. La fiducia del mister sta nella riga di «Tu»; l'ultima lezione e' il saluto, sul tasto principale della prima Home. */
+const _TESTI3018={inizio:()=>"Siamo in diretta! "+(document.querySelector('[data-cpm="solo-166-velo"]')?"Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare.":"Questo puntino sei tu. Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare."),
+  numero:()=>"Il numero è la tua bravura: più è alto, più spesso riesce. Accanto leggi quanto rischi e cosa ci guadagni."};
+const _CHI3018={numero:1,tempo:1,scelta:1,energia:1};
+const _SALUTO3018={id:"saluto",attende:true,rit:900,sel:'[data-cpm="gioca2794"]',testo:()=>"Questo tasto è sempre la tua prossima mossa. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"};
+const lezioni2655=()=>_corta3004()&&_g3000(3018)?LEZIONI2655.filter(x=>!["rischio","voto","avanti","fiducia"].includes(x.id)).map(x=>_TESTI3018[x.id]?{...x,testo:_TESTI3018[x.id]}:_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x).concat(_SALUTO3018):_corta3004()?LEZIONI2655.filter(x=>!["rischio","voto","avanti"].includes(x.id)).map(x=>_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x):LEZIONI2655;
 const CHIAVE2655="cpm-guida2655";
 const leggi2655=()=>{try{const s=JSON.parse(localStorage.getItem(CHIAVE2655)||"null");return s&&typeof s==="object"?{...s,visti:s.visti||{}}:null;}catch(_e){return null;}};
 const scrivi2655=s=>{try{localStorage.setItem(CHIAVE2655,JSON.stringify(s));}catch(_e){}try{window.dispatchEvent(new Event("cpm2655"));}catch(_e){}};
 const avvia2655=()=>{if(_g2655()&&!leggi2655())scrivi2655({attiva:true,visti:{}});};/* primo provino di chi non l'ha mai vista */
-const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera&&!_corta3004()?{voto:true,avanti:true}:{},tot:carriera&&!_corta3004()?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
+const rivedi2655=carriera=>scrivi2655({attiva:true,riv:carriera?1:0,visti:carriera&&!_corta3004()?{voto:true,avanti:true}:{},tot:carriera&&!_corta3004()?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
 /* pronte: le lezioni che adesso hanno senso, decise da chi chiama; scena: chiave della scena in corso */
 function useGuida2655(pronte,scena,dati){
   const [st,setSt]=React.useState(leggi2655);const [salta,setSalta]=React.useState({});const [bene,setBene]=React.useState(null);const [su,setSu]=React.useState(null);
@@ -207,7 +213,7 @@ function useGuida2655(pronte,scena,dati){
     try{if(window.__CPM_G2655)window.__CPM_G2655.push({fatta:id,t:Date.now()});}catch(_e){}};
   const chiudi=()=>{scrivi2655({...(leggi2655()||{visti:{}}),attiva:false,saltata:true});setBene("Guida saltata. La ritrovi quando metti in pausa.");};
   const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||lezioni2655().length;
-  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
+  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":k==="saluto"?"Buona carriera!":undefined)} onSalta={chiudi}/>}
     {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
@@ -249,10 +255,11 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      <div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>
-      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>Ho capito</button>}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{testo.current}</div></div></div>
+      :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
+      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
+      <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
         <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
     </div></>}</div>;
 };

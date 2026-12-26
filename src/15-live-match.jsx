@@ -4996,7 +4996,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   /* [7.486.0] LA COPPIA DI QUESTA PARTITA, seedata su avversario+stagione+settimana: stessa gara, stesse
      voci, come un palinsesto — e nessun campo nuovo da salvare. */
   const telecronistiRef=useRef(null);
-  if(!telecronistiRef.current)telecronistiRef.current=pickTelecronisti((opponent&&(opponent.id||opponent.n))+"_"+(player.season||1)+"_"+(player.week||1));
+  if(!telecronistiRef.current)telecronistiRef.current=(context==="trial"||!(player.matches||0)&&(player.season||1)===1)&&_g3000(3018)?TELECRONISTI[0]/* [giro 3018] provini e debutto: la coppia che ti ha accompagnato fin qui */:pickTelecronisti((opponent&&(opponent.id||opponent.n))+"_"+(player.season||1)+"_"+(player.week||1));
   const tcPresRef=useRef(false);/* la presentazione esce una volta sola */
   const storiaRef2423=useRef(undefined);if(storiaRef2423.current===undefined){storiaRef2423.current=storia2423(player,opponent,context);if(storiaRef2423.current)storiaRef2423.current={...storiaRef2423.current,detto:false,golPend:null,golDetto:false};}/* [giro 2423] la storia dell'eroe per la telecronaca */
   const tcCountRef=useRef(0);/* ogni quante righe la seconda voce interviene */
