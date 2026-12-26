@@ -46,12 +46,18 @@ const OSSERVA = () => {
     if (!b) { O.err.push('pulsante assente al tocco ' + n + ' (fase ' + f + ')'); return false; }
     const r = b.getBoundingClientRect(); const pr = { n, f, min: cl(), score: sc(), modoPrima: b.getAttribute('data-modo'), etichetta: (b.getAttribute('aria-label') || ''), area: [Math.round(r.width), Math.round(r.height)], t: performance.now() };
     b.click(); O.tocchi.push(pr);
-    setTimeout(() => { const b2 = document.querySelector('[data-cpm="salienti476"]'); pr.dopo = { f: window.__CPM_PHASE ? window.__CPM_PHASE() : null, min: cl(), score: sc(), modo: b2 && b2.getAttribute('data-modo'), testo: b2 ? ((b2.textContent || '') + ' ' + (b2.getAttribute('aria-label') || '')).trim() : null };/* [giro 503] dal giro 490 nelle scene il tasto e' solo icona: quello che dice lo dice l'aria-label */ }, 150);
+    /* [giro 2988] l'esito del tocco si legge al primo campione (5 ms) in cui il tasto ha cambiato modo, non 150 ms dopo: nei salienti la scena seguente arriva
+       in meno, il tocco 2 partiva prima della lettura del tocco 1, e sotto una scena «da guardare» (punizione, vis204) il tasto non c'e'. Oltre 1 s si legge com'e'. */
+    const leggi = () => { const b2 = document.querySelector('[data-cpm="salienti476"]'); if ((!b2 || b2.getAttribute('data-modo') === pr.modoPrima) && performance.now() - pr.t < 1000) return false;
+      pr.dopo = { f: window.__CPM_PHASE ? window.__CPM_PHASE() : null, min: cl(), score: sc(), modo: b2 && b2.getAttribute('data-modo'), testo: b2 ? ((b2.textContent || '') + ' ' + (b2.getAttribute('aria-label') || '')).trim() : null }; return true; };/* [giro 503] dal giro 490 nelle scene il tasto e' solo icona: quello che dice lo dice l'aria-label */
+    if (!leggi()) attesa2988 = leggi;
     return true; };
+  let attesa2988 = null;
   const iv = setInterval(() => { try {
+    if (attesa2988) { if (!attesa2988()) return; attesa2988 = null; }
     const f = window.__CPM_PHASE ? window.__CPM_PHASE() : null, m = cl(), s = sc();
     const k = f + '|' + m + '|' + (s ? s.join('-') : '');
-    if (k !== ult) { ult = k; O.serie.push([performance.now() | 0, f, m, s ? s[0] : null, s ? s[1] : null, !!document.querySelector('[data-cpm="solo-166-velo"]'), !!document.querySelector('[data-cpm="campo2d"]')]); }
+    if (k !== ult) { ult = k; O.serie.push([performance.now() | 0, f, m, s ? s[0] : null, s ? s[1] : null, !!document.querySelector('[data-cpm="solo-166-velo"]'), !!document.querySelector('[data-cpm="campo2d"]') || !document.querySelector('[data-cpm="salienti476"]')/* [giro 2988] senza tasto in gioco fluido = scena da guardare in 3D (punizione, rigore: vis204): il campo cede il posto di proposito */, !document.querySelector('[data-cpm="salienti476"]')]); }
     if (O.piano === 3 && f === 'playing' && m != null && m !== mUlt789) { mUlt789 = m; pl789++; }
     if (f !== fP) { if (f === 'hl_intro' && m > 10) sceneDopo10++; if (f === 'hl_intro' && m > 50) sceneDopo50++; fP = f; }
     if (O.piano === 0 && f === 'playing' && m >= 10) { if (tocca(1)) O.piano = 1; else O.piano = 9; }
@@ -83,7 +89,7 @@ async function partita({ rosso = false, tocchi = false, foto = false } = {}) {
 
 /* ms reali per minuto di gioco fluido fra t0 e t1 (dalla serie) */
 function passo(serie, t0, t1) { const pl = serie.filter(x => x[0] >= t0 && x[0] <= t1 && x[1] === 'playing' && x[2] != null);
-  if (pl.length < 3) return null; let ms = 0, min = 0; for (let i = 1; i < pl.length; i++) { const dm = pl[i][2] - pl[i - 1][2]; if (dm > 0 && dm <= 3 && serie.indexOf(pl[i]) === serie.indexOf(pl[i - 1]) + 1) { ms += pl[i][0] - pl[i - 1][0]; min += dm; } }
+  if (pl.length < 3) return null; let ms = 0, min = 0; for (let i = 1; i < pl.length; i++) { const dm = pl[i][2] - pl[i - 1][2]; if (dm > 0 && dm <= 3 && !pl[i - 1][7] && !pl[i][7]/* [giro 2988] il minuto fermo per una scena da guardare non e' passo di gioco fluido */ && serie.indexOf(pl[i]) === serie.indexOf(pl[i - 1]) + 1) { ms += pl[i][0] - pl[i - 1][0]; min += dm; } }
   return min >= 2 ? Math.round(ms / min) : null; }
 
 function giudica(R, P, rosso) {
