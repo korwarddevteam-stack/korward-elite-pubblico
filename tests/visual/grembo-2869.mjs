@@ -3,8 +3,8 @@
    A il protagonista e' in felpa e pantaloni lunghi (niente completo da partita) · B fra le cosce di chi sta seduto c'e' stoffa dei pantaloni: lo stesso fotogramma
    con e senza la stoffa; i punti che cambiano erano sedia o maglia (almeno 40) e adesso hanno il colore dei pantaloni (mai un buco nero; fino a un quarto sono bordi sfumati).
    Rossi: __CPM_NO_G2869 (completo da partita) e __CPM_NO_G2870 (lembo strappato e sedia in vista). CPM_GIRI=n ripete il verde.
-   Lettura nulla: 3 volte su circa 40 (sempre livello 2) i due fotogrammi, con e senza stoffa, sono usciti identici per TUTTI i corpi; causa non trovata (non si e' ripetuto con la cattura armata).
-   In quel caso si rilegge 6 passi dopo, al massimo 5 volte, e il numero di riletture si stampa; se resta nullo e' rosso. */
+Lettura nulla: a banco carico la scena sta ancora caricando sotto il velo (9-25 disegni invece di tutti) e il fotogramma e' vuoto: si rilegge 6 passi dopo, al massimo 5 volte,
+   e il numero di riletture si stampa; se resta nullo e' rosso. */
 import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
 const player = { name: 'Marco Ferrante', nation: 'Italia', avatarId: 3, season: 6, week: 6, age: 24, club: { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, jerseyNum: 9 };
 for (const l of [1, 2, 3]) SCENE['mental' + l] = ['StaffScena2576', { sc: { tipo: 'mental', liv: l }, player }, 915];
