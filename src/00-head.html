@@ -409,7 +409,7 @@ html.cpm-riduci234 *,html.cpm-riduci234 *::before,html.cpm-riduci234 *::after{an
   window._hide=function(){
     if(done)return; done=true; try{clearInterval(mt);}catch(_e){}
     try{ if(fill){fill.style.animation="none";fill.style.transform="scaleX(1)";} if(pct){pct.style.animation="none";pct.style.setProperty("--sp3p","100");} }catch(_e){}
-    if(msg){msg.style.opacity="";msg.textContent="Si scende in campo! ⚽";}
+    if(msg){msg.style.opacity="";msg.textContent="Si scende in campo!";}
     var e=document.getElementById("ld"); if(e){ setTimeout(function(){ e.style.opacity="0"; setTimeout(function(){ e.style.display="none"; },440); },230); }
   };
   /* [giro 1572 · PO-1799] PRIMO AVVIO CON RETE LENTA. MISURATO (sonda primi10, sito pubblicato, rete 1,6 Mbit/s + CPU 4x, telefono

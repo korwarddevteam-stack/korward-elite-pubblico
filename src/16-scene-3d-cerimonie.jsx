@@ -1295,7 +1295,7 @@ function InterviewStage3D({avatarId=0,club=null,ctx="win",seed=7,jName=null,senz
     cx.strokeStyle='rgba(255,255,255,0.045)';for(let x=0;x<1024;x+=64){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,384);cx.stroke();}
     cx.textAlign='center';
     for(let r2=0;r2<4;r2++){const off=(r2%2)?128:0;for(let c=-1;c<5;c++){const X=off+c*256+128;
-      cx.fillStyle=(r2+c)%2?'#8e1f33':'#d4a017';cx.font='900 34px Arial';cx.fillText('K⚽RWARD',X,70+r2*88);
+      cx.fillStyle=(r2+c)%2?'#8e1f33':'#d4a017';cx.font='900 34px Arial';cx.fillText('KORWARD',X,70+r2*88);
       cx.fillStyle='rgba(255,255,255,0.5)';cx.font='italic 700 20px Arial';cx.fillText((r2+c)%2?'MIXED ZONE':'ELITE',X,98+r2*88);}}
     const vg=cx.createRadialGradient(512,192,150,512,192,560);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');cx.fillStyle=vg;cx.fillRect(0,0,1024,384);
     const bt=new THREE.CanvasTexture(cv);
@@ -1543,7 +1543,7 @@ function InterviewStage3D({avatarId=0,club=null,ctx="win",seed=7,jName=null,senz
           bx.fillStyle='#f4f5f8';bx.fillRect(0,0,128,176);bx.strokeStyle='#c7ccd6';bx.lineWidth=3;bx.strokeRect(2,2,124,172);
           bx.fillStyle='#8e1f33';bx.fillRect(2,2,124,40);// header granata
           bx.fillStyle='#ffffff';bx.textAlign='center';bx.font='900 22px Arial';bx.fillText('PRESS',64,29);
-          bx.fillStyle='#f4c04a';bx.font='800 11px Arial';bx.fillText('K⚽RWARD ELITE',64,15);
+          bx.fillStyle='#f4c04a';bx.font='800 11px Arial';bx.fillText('KORWARD ELITE',64,15);
           // foto-sagoma (busto) su fondo azzurrino
           /* [7.483.0] EQUILIBRIO INTERNO. Guardata a 4x (`out/tesserino/petto.png`) la credenziale ha il
              peso visivo rovesciato: il CODICE A BARRE occupava 34 righe su 176 ed era l'elemento piu'
@@ -18235,7 +18235,7 @@ function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,ch
   React.useEffect(()=>{const VL=_vl2055();const t0=performance.now();let lim=t0+durata;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=null;W.t0=t0;W.titolo=titolo;}catch(_e){}
     const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(attesa&&attesa())lim=performance.now()+durata;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);
   return(
-    <div data-cpm="scelta2569" style={{position:"fixed",inset:0,zIndex:10001,background:sf2756(fondo),overflow:"hidden"}}>
+    <div data-cpm="scelta2569" data-luo2797={dove2797((titolo||"")+" "+(riga||""))} style={{position:"fixed",inset:0,zIndex:10001,background:sf2756(fondo),overflow:"hidden"}}>
       {children}
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 22px",background:"linear-gradient(180deg,rgba(0,0,0,0.62),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none",display:"flex",gap:10}}>
         <div style={{flex:1,minWidth:0}}>
