@@ -24,3 +24,10 @@ Voce nuova: PO-3026. Solo con l'interruttore del filo acceso (`?filo=1`), salvo 
 - Carta della partita: via i passi e «Prossima», entra intera a 384x758.
 - Tasto unico di una tappa della storia: oro come le altre scelte.
 - profilo-2810: soglia del testo di una pagina da 25 a 20 caratteri (Tifosi ne ha 23 senza l'emoji).
+
+## Sesta prova al buio (7 e 6) e «chi ti parla si vede»
+- 16 compiti su 16 in 46 tocchi. Critica principale: «quasi solo rettangoli grigi, poche immagini».
+- `ritaglia2797`/`Volto2797`: il ritratto della figurina scontornato nel telefono, una volta sola, con la maglia nel colore del club (o la giacca per procuratore, presidente, mister). Se la foto manca resta l'icona.
+- `tribuna2797`/`scena2797`: tribuna di sera nei colori del club, in SVG, dietro testate e momenti. `Eroe2797`: la testa di «Tu» col giocatore grande.
+- Forma, morale e fatica con una parola; scadenza del contratto in un solo modo; migliaia col punto anche a quattro cifre; chi non promette alla curva riceve una risposta.
+- filo-2794, squadra-2795, affari-2796, profilo-2810 VERDI (braccio verde).
