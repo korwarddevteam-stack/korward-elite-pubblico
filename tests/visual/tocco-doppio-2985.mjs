@@ -35,17 +35,19 @@ const prova = async ([W, H, T]) => { const id = `${W}x${H}${T ? ' testo grande' 
   righe.push(`${id}: Gioca a y ${pg.join('-')}, pre-partita dopo il secondo tocco ${resta ? 'ancora aperta' : 'saltata'}`);
   if (ROSSO) { /* nel rosso si torna al modo intero per giudicare D */ await apri(); await gioca(); await sleep(1000); }
   await tocca(page, Q('gioca-336'));
-  const st = () => page.evaluate(() => { const v = document.querySelector('[data-cpm="vista2d"] canvas'), s = document.querySelector('[data-cpm="salienti476"]'); let h = 0, verde = 0; if (v && v.width) { const d = v.getContext('2d').getImageData(0, 0, v.width, v.height).data; let n = 0; for (let i = 0; i < d.length; i += 4 * 61) { n++; if (d[i + 1] > d[i] + 15 && d[i + 1] > d[i + 2] + 5) verde++; h = (h * 31 + d[i] + 3 * d[i + 1]) | 0; } verde = Math.round(100 * verde / n); }
+  const st = () => page.evaluate(() => { const v = document.querySelector('[data-cpm="vista2d"] canvas'), s = document.querySelector('[data-cpm="salienti476"]'); let h = 0, verde = 0; if (v && v.width) { const d = v.getContext('2d').getImageData(v.width / 3 | 0, 0, v.width / 3 | 0, v.height)/* il terzo centrale: a 360 px col testo grande il campo e' stretto e ai lati c'e' il pubblico */.data; let n = 0; for (let i = 0; i < d.length; i += 4 * 61) { n++; if (d[i + 1] > d[i] + 15 && d[i + 1] > d[i + 2] + 5) verde++; h = (h * 31 + d[i] + 3 * d[i + 1]) | 0; } verde = Math.round(100 * verde / n); }
     return { f: window.__CPM_PHASE && window.__CPM_PHASE(), v: !!v, velo: !!document.querySelector('[data-cpm="solo-166-velo"]'), verde, h, modo: s && s.dataset.modo }; });
   /* avanza: salta l'ingresso, sceglie la prima giocata, chiude l'esito */
   const passo = () => page.evaluate(() => { const vis = [...document.querySelectorAll('button')].filter(e => e.offsetParent && !e.disabled); const f = window.__CPM_PHASE && window.__CPM_PHASE(), T = e => (e.innerText || '').trim(); let x = vis.find(e => /^(Salta l.ingresso|Salta ingresso|Salta la guida|Scendi in campo|Ho capito|Continua|Avanti)/i.test(T(e))); if (!x && f === 'hl_choose') x = vis.find(e => /rischi|sicura/i.test(T(e))); if (x) x.click(); });
   let azioni = 0, viste = 0, ultima = 0, prima = '', t0 = Date.now(); let d = null;
-  while (Date.now() - t0 < 150000 && viste < 2) { const s = await st();
+  /* il riquadro del mister (una scelta a tempo) copre il campo per disegno: si risponde e si guarda dopo */
+  const mister = () => page.evaluate(() => { const f = document.querySelector('[data-cpm="finestra230"]'); if (!f) return false; const x = f.querySelector('button'); if (x) x.click(); return true; });
+  while (Date.now() - t0 < 150000 && viste < 2) { const s = await st(); if (await mister()) { await sleep(600); continue; }
     if (s.f === 'hl_intro' && prima !== 'hl_intro') { azioni++; if (azioni === 1 && !d) { d = 1; await arma(page, Q('salienti476'), 'playing'); } }
     if (d === 1) { const t = await page.evaluate(() => window.__TD); if (t && t.fatto) { d = 2; righe.push(`${id}: secondo tocco a fine azione, modo ${t.modo}`); if (!t.su) cade('non giudicato', id + ': il secondo tocco a fine azione non e\' arrivato sul tasto');
       if (t.modo === 'salienti') { cade('D', `${id}: il secondo tocco a fine azione ha messo i salienti`); await sleep(800); await page.evaluate(() => { const e = document.querySelector('[data-cpm="salienti476"]'); if (e) e.click(); }); await sleep(200); } } }
     if (s.f === 'playing' && azioni > ultima && d === 2) { await sleep(300);
-      const h = new Set(); let ok = 0, n = 0; for (let k = 0; k < 6; k++) { const q = await st(); if (q.f !== 'playing') break; n++; if (q.v && !q.velo && q.verde > 20) ok++; h.add(q.h); await sleep(150); }
+      const h = new Set(); let ok = 0, n = 0; for (let k = 0; k < 6; k++) { const q = await st(); if (q.f !== 'playing' || await mister()) break; n++; if (q.v && !q.velo && q.verde > 20) ok++; h.add(q.h); await sleep(150); }
       if (n < 2) { prima = 'hl_'; continue; } ultima = azioni; if (ok < n || h.size < 2) cade('C', `${id}: dopo l'azione ${azioni} campo in vista ${ok}/${n}, disegni diversi ${h.size}`); viste++; righe.push(`${id}: dopo l'azione ${azioni} campo 2D in vista ${ok}/${n}, disegni diversi ${h.size}`); }
     prima = s.f; if (s.f === 'ended') break; await passo(); await sleep(250); }
   if (d !== 2) cade('non giudicato', id + ': secondo tocco a fine azione mai dato'); if (viste < 2) cade('non giudicato', `${id}: gioco fluido visto dopo ${viste} azioni su 2`);

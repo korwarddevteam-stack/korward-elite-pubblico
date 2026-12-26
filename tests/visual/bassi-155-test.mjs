@@ -83,7 +83,7 @@ const provaD17 = async (page, rosso) => { if (rosso) await page.evaluate(() => {
 const SOGLIA_D21 = 7.5;
 const provaD21 = async (page, rosso) => { if (rosso) await page.evaluate(() => { window.__CPM_NO_G155_D21 = true; });
   await sleep(800); await premi(page, 'Nuova carriera'); await sleep(900); await ferma(page);
-  await page.evaluate(() => { const s = [...document.querySelectorAll('summary')].find(x => /Club dei sogni/.test(x.textContent || '')); if (s && s.parentElement && !s.parentElement.open) s.click(); }); await sleep(500);
+  await page.evaluate(() => { const s = [...document.querySelectorAll('summary')].find(x => /Squadra del cuore/.test(x.textContent || '')); if (s && s.parentElement && !s.parentElement.open) s.click(); }); await sleep(500);
   const m = await page.evaluate(() => { const box = document.querySelector('[data-cpm="sogni155"]'); if (!box) return null; const bt = [...box.querySelectorAll('button')].map(x => x.getBoundingClientRect()).filter(r => r.height > 0);
     const g = []; for (let i = 0; i + 1 < bt.length; i++) g.push(Math.round((bt[i + 1].top - bt[i].bottom) * 10) / 10); g.sort((a, c) => a - c); return { n: bt.length, min: g[0], mediana: g[g.length >> 1] }; });
   await page.evaluate(() => { delete window.__CPM_NO_G155_D21; });
