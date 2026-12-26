@@ -1208,7 +1208,8 @@ function App(){
   const startNew=(slot=0)=>{setCurrentSlot(slot);trialResumeRef.current=null;try{safeLS.set("cpm-trial-prog","");}catch(_e){}setPhase("create");};/* [7.330.0] nuova partenza esplicita = i provini in sospeso si abbandonano */
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app: la carriera decide da sé (__CPM_BACK_CAREER), dalla creazione si torna
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
-  useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
+  useEffect(()=>{const _filo=_F2794();if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_filo))return;
+    if(_filo&&typeof window.__CPM_GUARDIA2797==="function")window.__CPM_GUARDIA2797();
     window.__CPM_BACK_APP=()=>{
       /* [giro 1570 · PO-1797, scelta 23/12 «Chiude, mette in pausa, poi esce»] MISURATO (sonda indietro-1570): con una finestra aperta
          sulla Home della carriera («Dieci anni di te») Indietro rispondeva «exit» senza toccarla e il secondo Indietro chiudeva l'app con
@@ -1218,6 +1219,22 @@ function App(){
          Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
          window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
       const _g1570=!window.__CPM_NO_G1570;
+      /* [giro 2797] col filo Indietro chiude QUALUNQUE cosa stia sopra la pagina (finestre senza role=dialog, scene 3D, fogli): cerca il riquadro fisso
+         in primo piano e preme il suo tasto d'uscita, mai uno che decide. In partita, a campo aperto, vale la pausa qui sotto */
+      if(_filo){try{
+        const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"&&!e.disabled;};
+        const W=window.innerWidth,H=window.innerHeight,campo=document.querySelector('[data-cpm="pausa475"]');
+        const sopra=(y)=>{let e=document.elementFromPoint(W/2,H*y),f=null;for(;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==="fixed"){const r=e.getBoundingClientRect();if(r.width>=W*0.6&&r.height>=H*0.18&&!e.querySelector(".cpm-nav-tabs"))f=e;}return f;};
+        const q=sopra(0.4)||sopra(0.65)||sopra(0.85);
+        const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
+        const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
+        if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
+          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          if(x){x.click();return "handled";}
+          if(!bt.length){q.click();return "handled";}
+          _avv1570("Scegli una risposta per andare avanti.");return "stay";}
+        if(!q&&!(campo&&vis(campo))&&(phase!=="career"||!document.querySelector(".cpm-nav-tabs"))){const x=[...document.querySelectorAll("button")].filter(vis).find(b=>/^\W*(indietro|torna indietro|torna alla home|annulla|salta l.ingresso|salta ingresso)\b/.test(testo(b).split("|")[1])||/^(indietro|torna)/.test(testo(b)));if(x){x.click();return "handled";}}
+      }catch(_e){}}
       if(_g1570){try{
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
@@ -1231,9 +1248,10 @@ function App(){
           _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
       }catch(_e){}}
       const _esito1570=(()=>{
-      if(phase==="career"){const h=window.__CPM_BACK_CAREER;return typeof h==="function"?(h()||"exit"):"exit";}
+      if(phase==="career"){const h=window.__CPM_BACK_CAREER;const r=typeof h==="function"?(h()||"exit"):"exit";if(_filo&&r==="stay")_avv1570(document.querySelector(".cpm-nav-tabs")?"Scegli una risposta per andare avanti.":"Da qui si va solo avanti: tocca lo schermo.");return r;}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
+      if(_filo)_avv1570(phase==="trial"?"I provini si finiscono: puoi mettere in pausa e riprendere quando vuoi.":"Da qui si va solo avanti: scegli per continuare.");
       return "stay";})();
       if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
       return _esito1570;};});// eslint-disable-line

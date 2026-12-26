@@ -211,25 +211,25 @@ try{if(typeof window!=='undefined'){window.__CPM_LATI10=latiTabellino10;window._
    applica scegli681 (atteggiamento del motore via chiedi.ordine226, minuto d'ingresso via INT226.ingresso). Stessa forma delle
    schede INTX669, cosi' viaggiano sullo stesso binario (cronaca → PopScelta919 → scegli681). */
 const SCHEDE226={
- panca_sotto:{fam:"MISTER",txt:c=>"\ud83e\ude91 Sotto di "+(Math.abs(c.diff)===1?"un gol":Math.abs(c.diff)+" gol")+" al "+c.mn+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",
+ panca_sotto:{fam:"MISTER",txt:c=>"\ud83e\ude91 Sotto di "+(Math.abs(c.diff)===1?"un gol":Math.abs(c.diff)+" gol")+" "+al2797(c.mn)+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" annuisce e torna a guardare il campo: entrera' quando lo chiamano, pronto."},{et:"Chiedo di entrare",es:c=>c.eroe+" si alza e chiede la maglia: il mister ci pensa un attimo, poi lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" comincia a correre lungo la linea senza dire niente: il mister lo vede pronto e lo anticipa di qualche minuto."}]},
- panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari al "+c.mn+"': la partita è bloccata e il mister cerca una soluzione con gli occhi.",
+ panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari "+al2797(c.mn)+"': la partita è bloccata e il mister cerca una soluzione con gli occhi.",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" resta seduto e studia il terzino avversario: quando entra sapra' dove andare."},{et:"Chiedo di entrare",es:c=>c.eroe+" si fa avanti: «Mister, mettimi dentro». Il preparatore lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" si toglie la pettorina e fa qualche allungo: il mister se ne accorge e lo chiama un po' prima."}]},
  misura_85:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Un gol di vantaggio all'"+c.mn+"': le indicazioni del mister sono chiare, abbassarsi, chiudere tutto, niente rischi.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" rientra e si mette davanti alla difesa: la squadra si abbassa compatta."},{et:"Faccio di testa mia",es:c=>c.eroe+" resta alto a cercare il gol del ko: la squadra lo segue, si gioca ancora in avanti."},
    {et:"Teniamo palla nella loro metà",es:c=>c.eroe+" chiede il pallone e lo fa girare lontano dalla nostra area: si rischia poco, ma si tira poco."}]},
- sotto_70:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Sotto al "+c.mn+"': il mister batte le mani e chiama tutti avanti, serve il gol.",
+ sotto_70:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Sotto "+al2797(c.mn)+"': il mister batte le mani e chiama tutti avanti, serve il gol.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" alza i giri: la squadra sale e comincia a tirare da ogni posizione."},{et:"Faccio di testa mia",es:c=>c.eroe+" tiene la calma e la posizione: meglio un'occasione vera che dieci tiri a caso."},
    {et:"Spingo, ma restiamo corti",es:c=>c.eroe+" sale, ma chiede ai compagni di restare corti: si attacca senza lasciare buchi dietro."}]},
- pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari al "+c.mn+"': il mister chiede di provarci, «questa si può vincere».",
+ pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari "+al2797(c.mn)+"': il mister chiede di provarci, «questa si può vincere».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" chiama la palla e la squadra spinge: si cerca la porta più spesso."},{et:"Faccio di testa mia",es:c=>c.eroe+" preferisce non sbilanciarsi: un punto non si butta."},
    {et:"Ci provo, ma solo sulle palle giuste",es:c=>c.eroe+" aspetta il momento: si tira quando c'è lo spazio, non prima."}]},
- avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio al "+c.mn+"': il mister abbassa le mani, «gestiamo».",
+ avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio "+al2797(c.mn)+"': il mister abbassa le mani, «gestiamo».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" fa girare palla e abbassa il ritmo: la squadra amministra."},{et:"Faccio di testa mia",es:c=>c.eroe+" vuole il terzo: continua ad attaccare lo spazio."},
    {et:"Gestisco, ma resto pericoloso",es:c=>c.eroe+" abbassa il ritmo ma non smette di guardare la porta: se si apre lo spazio, si riparte."}]},
- eroe_stanco:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha il fiato corto al "+c.mn+"': il mister gli fa segno di gestirsi.",
+ eroe_stanco:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha il fiato corto "+al2797(c.mn)+"': il mister gli fa segno di gestirsi.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si risparmia e resta in posizione: la squadra gli copre le spalle."},{et:"Faccio di testa mia",es:c=>c.eroe+" stringe i denti e continua a pressare: la squadra lo segue."},
    {et:"Rifiato col pallone",es:c=>c.eroe+" smette di pressare ma chiede palla corta: riprende fiato giocando, senza sparire."}]},
  eroe_marcato:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha perso "+(c.duelliP|0)+" duelli col suo marcatore: il mister gli indica di allargarsi e portarlo via.",
@@ -1866,7 +1866,7 @@ function filtraCoriTitolo236(pool,player,context,alt){if(!Array.isArray(pool)||(
   if(club&&primaInClassifica236(player))return pool;
   const no=(a)=>(Array.isArray(a)?a:[]).filter(t=>!CORO_TITOLO236.test(String(t)));
   const f=no(pool);if(f.length)return f;const g=no(alt);return g.length?g:pool;}/* pool fatto solo di titoli (es. «CHAMPIONS!»): si canta il tifo di casa della stessa lingua */
-function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" al "+em+"'"):("⚽ Tuo "+parola+" al "+em+"'");}
+function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" "+al2797(em)+"'"):("⚽ Tuo "+parola+" "+al2797(em)+"'");}
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
     <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>{(icona?icona+" ":"")+String(titolo).toUpperCase()}</div>{children}</>);
@@ -4280,8 +4280,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     scoreRef.current={...scoreRef.current,home:fin.home,away:fin.away};
     ReactDOM.flushSync(()=>{setAvviso209(null);setScore(sc=>({...sc,home:fin.home,away:fin.away}));setMStats(p=>({...p,goals:gF,assists:aF}));
       setMxStats(p=>({...p,shots:(p.shots|0)+tiriN,oppShots:(p.oppShots|0)+tiriL}));if(entrato)setOnBench(false);setClock(c=>Math.max(c,90));
-      for(const q of mom){if(q.k==="player_goal")pushMatchEvent(q.m,"player_goal",em=>"⚽ Tuo gol al "+em+"'");else if(q.k==="goal")pushMatchEvent(q.m,"goal","⚽ Gol di "+(q.n||"un compagno"));else if(q.k==="opp_goal")pushMatchEvent(q.m,"opp_goal","😨 Gol di "+(q.n||"un avversario"));
-        else if(q.k==="yellow")pushMatchEvent(q.m,"yellow",em=>"🟨 Ammonizione al "+em+"'");else pushMatchEvent(q.m,"red",em=>"🟥 ESPULSO! al "+em+"'");}});
+      for(const q of mom){if(q.k==="player_goal")pushMatchEvent(q.m,"player_goal",em=>"⚽ Tuo gol "+al2797(em)+"'");else if(q.k==="goal")pushMatchEvent(q.m,"goal","⚽ Gol di "+(q.n||"un compagno"));else if(q.k==="opp_goal")pushMatchEvent(q.m,"opp_goal","😨 Gol di "+(q.n||"un avversario"));
+        else if(q.k==="yellow")pushMatchEvent(q.m,"yellow",em=>"🟨 Ammonizione "+al2797(em)+"'");else pushMatchEvent(q.m,"red",em=>"🟥 ESPULSO! "+al2797(em)+"'");}});
     mStatsSnapRef.current={...mStatsSnapRef.current,goals:gF,assists:aF};clockRef.current=Math.max(clockRef.current|0,90);
     try{addCom("⏩ La partita prosegue simulata dal "+m0+"': finisce "+((isMatchHome===false&&!(typeof window!=='undefined'&&window.__CPM_NO_G2078))?(fin.away+"-"+fin.home):(fin.home+"-"+fin.away))+".",/* [giro 2078] casa prima */"#93c5fd",90);}catch(_e){}
     if(goEnd215Ref.current)goEnd215Ref.current();else _goEndOrCeremony();
@@ -8503,7 +8503,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
             const _o=INT259.opz(_R.fatto,_R.idx)||{};
             const _voce=_es.k==='golNoi'?"«Così! È questa la strada!»":_es.k==='golLoro'?(_o.tipo==='spinta'?"«Troppo alti, ci hanno presi alle spalle!»":"«Su la testa, c'è ancora tempo!»")
               :_es.k==='contro'?"«Attenti dietro, ci ripartono addosso!»":_es.k==='occEroe'?"«Era quella la palla giusta!»":_es.k==='recNoi'?"«Così, aggrediteli!»"
-              :_es.k==='ingresso'?"«Preparati, tocca a te al "+(_R.ingresso|0)+"'.»":(_es.k==='tiriLoro'&&_es.n>=2)?"«Stiamo concedendo troppo, stringete!»":_es.k==='tiriLoro'?"«Bene così, non vedono palla!»"
+              :_es.k==='ingresso'?"«Preparati, tocca a te "+al2797((_R.ingresso|0))+"'.»":(_es.k==='tiriLoro'&&_es.n>=2)?"«Stiamo concedendo troppo, stringete!»":_es.k==='tiriLoro'?"«Bene così, non vedono palla!»"
               :(_es.k==='tiriNoi'&&_es.n>=2)?"«Continuate a calciare!»":"«Pazienza, restiamo dentro la partita.»";
             try{addCom(_es.testo,"#c4b5fd",nx);}catch(_e){}try{addCoach("\ud83d\udce2 "+_voce,nx);}catch(_e){}
             if(typeof window!=='undefined'){try{(window.__CPM_S259=window.__CPM_S259||{schede:[],scelte:[],racconti:[]}).racconti.push({fatto:_R.fatto,idx:_R.idx,m0:_R.m0,m1:nx,esito:_es,voce:_voce,prima:_R.foto,dopo:_dopo,occ:_r.occ,ingresso:_R.ingresso,panca:!!_R.panca,coerente:INT259.verifica(_r,_es)});}catch(_e){}}}
@@ -9507,10 +9507,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             // Dynamic HL — queue a reactive highlight a few minutes after conceding
             if(nx<75&&numHLRef.current<8&&!onBenchRef.current&&!subbedOffRef.current&&!heroRedRef.current)reactiveHLQueueRef.current.push(/* [7.178.0 RC-17] niente «il momento è tuo» a eroe fuori dal campo *//* [7.489.0] minuto SEEDATO: un highlight e' un evento, e deve cadere allo stesso minuto a tutte le velocita' */nx+4+Math.floor(_rndM()*5));}
           if(/red|injury/.test(String(ev.ef||""))){try{salIstRef691.current=Date.now()+6000;}catch(_e691){}}/* [7.691.0] rosso o infortunio: sei secondi di scena */
-          if(ev.ef==="opp_red"){if(oppRedRef.current){setMomentum(m=>clamp(m+6,0,100));/* [7.178.0 RC-5] SECONDO rosso estratto: solo un filo di momentum — niente evento/flash/possesso duplicati (il modello ha UN rosso) */}else{oppRedRef.current=true;setMomentum(m=>clamp(m+20,0,100));setPossession(p=>clamp(p+8,20,80));flashScreen({col:"rgba(22,163,74,0.20)",dur:600});pushMatchEvent(nx,"red",em=>"🟥 Espulsione avversaria al "+em+"'");}}
+          if(ev.ef==="opp_red"){if(oppRedRef.current){setMomentum(m=>clamp(m+6,0,100));/* [7.178.0 RC-5] SECONDO rosso estratto: solo un filo di momentum — niente evento/flash/possesso duplicati (il modello ha UN rosso) */}else{oppRedRef.current=true;setMomentum(m=>clamp(m+20,0,100));setPossession(p=>clamp(p+8,20,80));flashScreen({col:"rgba(22,163,74,0.20)",dur:600});pushMatchEvent(nx,"red",em=>"🟥 Espulsione avversaria "+al2797(em)+"'");}}
           if(ev.ef==="opp_injury"){setMomentum(m=>clamp(m+8,0,100));flashScreen({col:"rgba(245,158,11,0.15)",dur:400});}
           // Sprint 113: track palo/traversa in match events
-          if(ev.txt&&(ev.txt.includes("PALO")||ev.txt.includes("TRAVERSA"))&&ev.ms?.shots)pushMatchEvent(nx,"post",em=>"🔩 Palo/traversa al "+em+"'");
+          if(ev.txt&&(ev.txt.includes("PALO")||ev.txt.includes("TRAVERSA"))&&ev.ms?.shots)pushMatchEvent(nx,"post",em=>"🔩 Palo/traversa "+al2797(em)+"'");
           if(ev.poss){
             setPossession(p=>clamp(p+(ev.poss||0),20,80));
             if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(ev.poss>0?1:-1,"riga-recupero");/* [7.532.0 NO543] la riga di recupero passa il TURNO: e' il «chi ha la palla adesso» che la trama consumera' */
@@ -11855,12 +11855,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(_hadYellow&&_cardSeed<46)_card="red_2y";  // 2ª ammonizione
       else if(_cardSeed<32)_card="yellow";              // ammonizione
       if(_card)_carta9=_card==="yellow"?"yellow":"red";
-      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione al "+em+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito al "+_ckC+"'","#f59e0b");}catch(_e){}}
+      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione "+al2797(em)+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito "+al2797(_ckC)+"'","#f59e0b");}catch(_e){}}
       else if(_card){heroRedRef.current=true;sentOffRef.current=true;flashScreen({col:"rgba(220,38,38,0.30)",dur:800});
         pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");_sovra1987("espulsione",_surnBG(player.name||""),true,_ckC);
-        try{notify("🟥 ESPULSO al "+_ckC+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
+        try{notify("🟥 ESPULSO "+al2797(_ckC)+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
         // uscita dal campo: riusa il binario SOSTITUITO (l'eroe esce, la squadra chiude in 10)
-        subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso al "+_ckC+"'";}
+        subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso "+al2797(_ckC)+"'";}
     }
     /* [giro 1699 PO-1926 — coordinatore 24/12: «Scena 168: il riquadro dice "Sei stato ammonito" ma l'arbitro non mostra il cartellino»]
        MISURATO nel codice: la riga dell'esito del fallo si pescava da OUTCOME_TX.foul (3 varianti, 2 col cartellino) a caso sul seme,
@@ -11904,7 +11904,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [giro 1138 · PO-415] FILTRANTE BUONO = passaggio in profondita' arrivato al compagno (davanti alla porta) che poi non segna: il passaggio
        conta in pagella (motore) e compare nei momenti chiave. Rosso __CPM_NO_G415. */
     const _thr415=(()=>{try{if(!_sp298||(typeof window!=='undefined'&&window.__CPM_NO_G415))return false;const c=deriveHL(_fkSit,action);return !!c&&c.pattern==="THROUGH_BALL";}catch(_e){return false;}})();
-    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
+    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" "+al2797(em)+"': lo mette davanti alla porta");}
     try{ const _M=motoreRef.current;
       /* [23/09 POC — B2] con il dado del brain, la scelta risolta diventa una catena di eventi veri del motore (attori del cast):
          il tabellino e le pagelle li conta il motore. Il vecchio ponte `registra` resta solo nel rosso. */
@@ -11932,7 +11932,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(key==="foul")_M.registra('fallo',_lato,{});
       if(_outKind==="corner")_M.registra('corner',_lato,{});
     } }catch(_e915){}
-    setMStats(s=>{let{goals,assists,rb,xg}={...s};const _xgAdd=calcXG(action,pPos.x);xg=Math.round((xg+_xgAdd)*100)/100;const _ck=clockRef.current;if(ok){if(key==="goal"){goals++;rb+=5;pushMatchEvent(_ck,"player_goal",em=>"⚽ Tuo gol al "+em+"'"+(_assistBy?" (assist di "+_assistBy+")":""));}if(key==="assist"){assists++;rb+=3;pushMatchEvent(_ck,"player_assist",em=>"🎯 Assist"+(_assistTo?" per "+_assistTo:"")+" al "+em+"'");}/* [6.5.1 Polish A] score differito a fireGoalCeleb (palla in rete) */if(!["goal","assist"].includes(key))rb+=1;}else{if(key==="goal_against"){rb-=3;golScena235Ref.current=1;if(!(typeof window!=="undefined"&&window.__CPM_NO_GA85)){golSubito85Ref.current=(golSubito85Ref.current|0)+1;}else{setScore(sc=>({...sc,away:sc.away+1}));golSubito161("scena-difensiva");}try{cpmEv("goal",{min:clockRef.current,side:"away",src:"scena-difensiva"});}catch(_e759){}/* [7.759.0] TROVATO DAL GUARDIANO A 4 PARTITE (banda tabellone 7.756: raccontati 2-4, punteggio 2-5): il gol subito nella scena difensiva entrava nel punteggio senza l'evento «goal» del libro mastro — l'unico dei cinque scrittori del punteggio senza la sua riga di verita'. */setMxStats(x=>({...x,oppShots:(x.oppShots||0)+1}));/* [7.163.0 LIVE-F8] il gol subito È un tiro avversario: il box-score non può avere più gol che tiri */pushMatchEvent(_ck,"opp_goal",em=>"😨 Gol subito al "+em+"'");}if(key==="miss_easy"){rb-=2;pushMatchEvent(_ck,"miss",em=>"😱 Gol clamorosamente sprecato al "+em+"'");}}return{goals,assists,rb,xg};});
+    setMStats(s=>{let{goals,assists,rb,xg}={...s};const _xgAdd=calcXG(action,pPos.x);xg=Math.round((xg+_xgAdd)*100)/100;const _ck=clockRef.current;if(ok){if(key==="goal"){goals++;rb+=5;pushMatchEvent(_ck,"player_goal",em=>"⚽ Tuo gol "+al2797(em)+"'"+(_assistBy?" (assist di "+_assistBy+")":""));}if(key==="assist"){assists++;rb+=3;pushMatchEvent(_ck,"player_assist",em=>"🎯 Assist"+(_assistTo?" per "+_assistTo:"")+" "+al2797(em)+"'");}/* [6.5.1 Polish A] score differito a fireGoalCeleb (palla in rete) */if(!["goal","assist"].includes(key))rb+=1;}else{if(key==="goal_against"){rb-=3;golScena235Ref.current=1;if(!(typeof window!=="undefined"&&window.__CPM_NO_GA85)){golSubito85Ref.current=(golSubito85Ref.current|0)+1;}else{setScore(sc=>({...sc,away:sc.away+1}));golSubito161("scena-difensiva");}try{cpmEv("goal",{min:clockRef.current,side:"away",src:"scena-difensiva"});}catch(_e759){}/* [7.759.0] TROVATO DAL GUARDIANO A 4 PARTITE (banda tabellone 7.756: raccontati 2-4, punteggio 2-5): il gol subito nella scena difensiva entrava nel punteggio senza l'evento «goal» del libro mastro — l'unico dei cinque scrittori del punteggio senza la sua riga di verita'. */setMxStats(x=>({...x,oppShots:(x.oppShots||0)+1}));/* [7.163.0 LIVE-F8] il gol subito È un tiro avversario: il box-score non può avere più gol che tiri */pushMatchEvent(_ck,"opp_goal",em=>"😨 Gol subito "+al2797(em)+"'");}if(key==="miss_easy"){rb-=2;pushMatchEvent(_ck,"miss",em=>"😱 Gol clamorosamente sprecato "+al2797(em)+"'");}}return{goals,assists,rb,xg};});
     // [6.41.0 collaudo PO «hanno festeggiato i tifosi ospiti anziché quelli di casa»] GOL SUBITO via highlight
     //   DIFENSIVO (goal_against): segna l'AVVERSARIO → devono esultare i SUOI tifosi. Prima questo path
     //   incrementava il punteggio ma NON emetteva alcun wave-event → nessuna esultanza sul gol subito (la
@@ -15078,7 +15078,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 return Object.assign({},r,{breve:_ef.breve});});}catch(_e280){}}
             return(<div data-cpm="riep259" style={{margin:"0 0 "+((typeof window!=='undefined'&&window.__CPM_NO_G270)?14:_sb(14))+"px",/* [giro 270] spazio fra riquadri fratelli = SP.box (regola PO-296, spazio-296: 14 px misurati sul telefono, anche su 7.999.196). Rosso __CPM_NO_G270 = 14 px */padding:"10px 12px",borderRadius:RAD.md,background:TH.card,border:`1px solid ${TH.divider}`,textAlign:"left"}}>
               {_L.map((r,i)=>(<div key={i} style={{fontSize:FS.small,lineHeight:1.4,color:TH.text,marginTop:i?6:0}}>
-                <span style={{fontWeight:FW.bold}}>{"\ud83e\udde0 La tua scelta al "+r.m0+"': "}</span>{"«"+r.et+"»"}
+                <span style={{fontWeight:FW.bold}}>{"\ud83e\udde0 La tua scelta "+al2797(r.m0)+"': "}</span>{"«"+r.et+"»"}
                 <span style={{color:TH.muted}}>{" \u2192 "+(r.breve||"non c'è stato il tempo di vederne l'effetto")}</span></div>))}
             </div>);})()}
           </div>
