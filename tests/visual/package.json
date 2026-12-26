@@ -2351,6 +2351,7 @@
     "viso-serata-2835": "node viso-serata-2835.mjs",
     "fisio-schiena-2836": "node fisio-schiena-2836.mjs",
     "vivaio-piedi-2837": "node vivaio-piedi-2837.mjs",
+    "viso-autista-2839": "node viso-autista-2839.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
