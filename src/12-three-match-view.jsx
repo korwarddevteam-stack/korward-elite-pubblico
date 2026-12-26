@@ -2578,7 +2578,13 @@ const _TUTA2091=(typeof window!=='undefined'&&window.__CPM_NO_G2861)?`else if(pa
    di dettaglio) sul lato esterno, e il polsino ha il suo filetto. s = 0 al gomito, 1 al polso. Rosso __CPM_NO_G2861 */
 `else if(pat1742==9){vec3 w=vec3(0.7538,-0.3441,0.5595),q=vec3(ax,c.yz)-vec3(0.3805,1.3322,-0.0592);float s=dot(q,w)/0.2406,t=0.5*(s+sqrt(s*s+0.03)),su=s>0.0?dot(q,vec3(0.4152,0.9097,0.0)):c.y-1.37+0.30*(ax-0.2),co=mix(1.0,0.829,smoothstep(-0.1,0.3,s));
  if(su>0.0&&s<0.92)k=mix(k,B,COP(0.0095-co*abs(c.z-mix(-0.047,0.0753,t))));if(ax>0.45)k=mix(k,B,COP(0.0024-abs(s-0.922)*0.2406));}`;
-const _ZIP2091=`if(pat1742==9){if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+0.040))-vec2(0.0036,0.0095);k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
+/* [giro 2893 · PO-3120] LA TUTA SEMBRAVA UNA MAGLIA CON UNA RIGA IN MEZZO (mister ed eroe, in quasi tutte le scene). Ora ha il colletto alto con un filetto del colore del profilo, le due tasche oblique con la
+   cerniera, l'orlo elastico a coste e un cursore che si vede. Tutto nello stesso motivo 9, sulla posizione a riposo: nessun programma in piu'. h = altezza dall'orlo. Rosso __CPM_NO_G2893 (pagina a parte). */
+const _g2893=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2893);
+const _DETT2893=()=>_g2893()?`if(!br){float h9=c.y-g1742.w,co9=abs(fract(th*28.0)-0.5)-0.2;k=mix(k,A*0.80,COP(0.036-h9));k=mix(k,A*0.60,COP(0.036-h9)*(1.0-smoothstep(0.3,0.9,px/0.0035))*clamp(0.5-co9*6.0,0.0,1.0));k=mix(k,A*0.42,COP(0.0013-abs(h9-0.036)));
+  if(c.z>0.0){vec2 u9=vec2(-0.2747,0.9615),q9=vec2(ax-0.122,h9-0.085);float l=dot(q9,u9),d=abs(dot(q9,vec2(u9.y,-u9.x))),f9=max(-l,l-0.140);k=mix(k,A*0.42,COP(-max(d-0.0062,f9-0.003)));k=mix(k,B,COP(-max(abs(d-0.0072)-0.0014,f9-0.003)));k=mix(k,k1742[3]*0.85,COP(-max(d-0.0019,f9)));k=mix(k,k1742[3]*1.1,COP(-max(d-0.0034,abs(l-0.130)-0.007)));}}
+ `:'';
+const _ZIP2091=`if(pat1742==9){${_DETT2893()}if(c.z>0.0){float x9=abs(c.x),d9=1.0-smoothstep(0.25,0.6,px/0.0042);k=mix(k,A*0.45,COP(0.0062-x9));k=mix(k,k1742[3]*mix(0.78,0.45+0.75*step(0.5,fract(c.y/0.0042+(c.x>0.0?0.5:0.0))),d9),COP(0.0024-x9));vec2 l9=abs(vec2(c.x,c.y-tp1742[24].y+${_g2893()?'0.058':'0.040'}))-vec2(${_g2893()?'0.0046,0.0130':'0.0036,0.0095'});k=mix(k,k1742[3]*1.15,COP(-max(l9.x,l9.y)));}return k;}`;
 /* [giro 2109 / PO-2336 «migliora tutti i dettagli 3D»] LE RIGHE DELLA MAGLIA SPEZZATE. Ogni riga era uno spicchio d'angolo attorno al busto: dove il petto sporge o rientra lo spicchio si sposta, e da vicino
    la riga faceva una piega a ogni triangolo. E la manica cominciava a 21,3 cm dal centro, non alla cucitura: le righe si interrompevano con uno scalino accanto alla spalla, poi piu' strette di quelle del petto.
    Ora sul busto sono verticali, a distanza fissa dal centro (una riga in mezzo al petto, simmetriche; sul fianco girano attorno al corpo), e sulla manica corrono lungo il braccio dalla cucitura all'orlo, larghe
@@ -2634,7 +2640,7 @@ vec3 motivo1742(vec3 c){float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.7,X
  else if(pat1742==8){if(!br){float dy=abs(fr-0.5)*H;k=mix(k,vec3(0.0056),COP(0.10*H-dy));k=mix(k,vec3(0.905),COP(0.072*H-dy));k=mix(k,B,COP(0.035*H-dy));}}
  ${_g2091()?_TUTA2091:''}
  if(!br&&length(vec2(X,c.z+0.03))<${_NO1835?'0.108':'0.16'}&&h1742.w>0.5){float q=(th+PI)/(2.0*PI)*48.0-0.5,f=floor(q);int i=int(mod(f,48.0)),j=int(mod(f+1.0,48.0));
-  ${_NO1835?'k=mix(k,k1742[2],COP(c.y-mix(tp1742[i].y,tp1742[j].y,q-f)+0.022));':'vec3 p=vec3(X,c.y,c.z),a=tp1742[i],b=tp1742[j];k=mix(k,k1742[2],COP(0.021-min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))])))));'}}
+  ${_NO1835?'k=mix(k,k1742[2],COP(c.y-mix(tp1742[i].y,tp1742[j].y,q-f)+0.022));':'vec3 p=vec3(X,c.y,c.z),a=tp1742[i],b=tp1742[j];'+(_g2893()?'float s9=min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))]))),h9=pat1742==9?0.034:0.021;if(pat1742==9)k=mix(k,B,COP(0.0372-s9));k=mix(k,k1742[2],COP(h9-s9));':'k=mix(k,k1742[2],COP(0.021-min(seg1835(p,a,b),min(seg1835(p,tp1742[int(mod(f+47.0,48.0))],a),seg1835(p,b,tp1742[int(mod(f+2.0,48.0))])))));')+''}}
  ${_g2091()?_ZIP2091:''}if(br)k=mix(k,k1742[3],COP(${_POLS1836('ax')}));return k;}
 `;
 /* il profilo della scollatura: la quota piu' alta della maglia per ogni angolo attorno al collo, lungo i lati dei triangoli (i vertici del corpo leggero sono radi) */
