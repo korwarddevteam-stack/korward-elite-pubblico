@@ -864,3 +864,9 @@ La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 c
 - Misura: gradino massimo 0,1 mm (rosso 18,5). `npm run sedie-2876`.
 - Infermeria: cinque visi guardati, pelle a posto. Il controllo infermeria-pelle-2506 era rosso perche' confrontava due mediane di visi diversi: ora confronta lo stesso viso nei due bracci, soglie invariate.
 - Foto: docs/sviluppo/sedie-2876-prima-dopo.jpg
+
+## Giro 2877 / PO-3104: seduti di notte coi piedi per terra
+- Difetto: nella notte prima della partita i due seduti sul letto tenevano le suole sospese (2-5 cm); nella notte del mercato le scarpe entravano 2-3 cm nel tappeto. Nessuna ombra sotto le scarpe.
+- Correzione (src/16, `_piediGiu2877`): il bacino resta sul materasso, si gira la coscia attorno all'anca di quanto manca alla suola; le mani tornano ad appoggiarsi. `_ombrePiedi2877`: ombra di contatto sotto ogni scarpa. Rosso `__CPM_NO_G2877`.
+- Misura: suole a 0,3-0,4 cm dal pavimento e a 0-0,1 cm dal tappeto; rosso fino a 5,1 cm. `npm run piedi-notte-2877`; notte-2804 e mercato-2805 verdi.
+- Foto: docs/sviluppo/piedi-notte-2877-prima-dopo.jpg
