@@ -2796,6 +2796,75 @@ const SEASON_END_PRESIDENT=[
 ];
 
 // Sprint 100 — President opening speech variants
+/* [giro 3087 · PO-3314, Antonio 27/12 00:05 «Con il presidente all'inizio ci devo parlare davvero»] IL COLLOQUIO D'INIZIO STAGIONE.
+   Il passo «Il Presidente ti convoca» era un foglio da leggere con un tasto solo. Ora sono tre scambi: ti accoglie (e se l'anno prima gli hai
+   risposto, si ricorda che cosa e com'e' finita), ti dice che cosa vuole e ti chiede se ci stai, poi chiede che cosa vuoi tu da lui. Ogni risposta
+   ha una reazione e un effetto piccolo e dichiarato; quella sull'obiettivo si paga o si incassa al colloquio dell'anno dopo, col piazzamento vero
+   (leagueArchive). Funzioni pure, nessun sorteggio: tutto da stagione, club e nome. Campo pigro pres3087 {s,cid,imp,t,q}, nessun bump del
+   salvataggio. In Primavera non c'e' ancora un rapporto col presidente (giro 1008): le stesse risposte toccano solo morale, mister e intesa.
+   Rosso window.__CPM_NO_G3087 = il foglio di prima. Guardiano `npm run presidente-3087`. */
+const _g3087=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3087);
+const NOMI3087={rap:"Rapporto col presidente",morale:"Morale",fid:"Fiducia del mister",intesa:"Intesa con la squadra"};
+/* com'e' finita la risposta dell'anno scorso: {met,pos,d,txt} o null (altro club, nessun colloquio, piazzamento non archiviato) */
+function memoria3087(p){try{const S=p.season||1,m=p.pres3087,cid=cid1008(p);if(!m||m.s!==S-1||!m.imp||!m.t||m.cid!==cid)return null;
+  const a=(p.leagueArchive||[]).find(x=>x&&x.season===S-1&&x.playerClubId===cid&&x.playerPos>=1);if(!a)return null;
+  const pos=a.playerPos,met=pos<=m.t,dove=pos===1?"abbiamo vinto il campionato":"siamo arrivati "+(typeof POSTI2588!=="undefined"&&POSTI2588[pos]||(pos===11?"all'":"al ")+pos+"° posto"),k=m.imp+(met?"1":"0");
+  const V={parola1:[3,"Un anno fa mi hai dato la tua parola, e "+dove+". L'hai mantenuta."],parola0:[-3,"Un anno fa mi hai dato la tua parola. Volevo i primi "+m.t+", "+dove+". Me lo ricordo."],
+    piu1:[5,"Un anno fa mi dicesti che potevi fare anche di più. Bene: "+dove+". Avevi ragione tu."],piu0:[-6,"Un anno fa mi hai promesso più di quanto ti chiedessi. Poi "+dove+". Le parole grosse si pagano."],
+    pazienza1:[4,"Un anno fa mi chiedesti pazienza, e invece "+dove+". Queste sorprese mi piacciono."],pazienza0:[0,"Un anno fa mi chiedesti pazienza e l'ho avuta: "+dove+". Quest'anno ne ho di meno."]}[k];
+  return V?{met,pos,d:V[0],txt:V[1]}:null;}catch(_e){return null;}}
+/* i tre scambi: [{k,q,ob?,r:[{id,t,re,fx}]}] — q = quello che dice lui, t = la tua risposta, re = come reagisce, fx = effetti */
+function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n=(typeof stagioniClub2384==="function"?stagioniClub2384(p):0),nuovo=S<=1||n===0,mem=memoria3087(p);
+  const frase=String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
+  if(mem)A={q:mem.txt,r:mem.met?[
+      {id:"squadra",t:"Il merito è di tutta la squadra",re:"Bravo. Così parla uno che nello spogliatoio conta.",fx:{intesa:3}},
+      {id:"ancora",t:"E quest'anno facciamo meglio",re:"È quello che volevo sentire.",fx:{rap:2}},
+      {id:"calma",t:"Ora si ricomincia da zero",re:"Giusto. L'anno scorso non dà punti.",fx:{fid:2}}]:[
+      {id:"colpa",t:"Ha ragione, mi prendo la mia parte",re:"Apprezzo. Altri avrebbero dato la colpa all'arbitro.",fx:{rap:3}},
+      {id:"rifaccio",t:"Quest'anno mi rifaccio",re:"Ti guardo negli occhi e ci credo. Fammelo vedere.",fx:{morale:3}},
+      {id:"altri",t:"Non è dipeso solo da me",re:"Può darsi. Ma io adesso parlo con te.",fx:{morale:2,rap:-2}}]};
+  else if(nuovo)A={q:(S<=1?frase:"Benvenuto. Qui si lavora sodo e si parla chiaro.")+" Toglimi una curiosità: perché hai scelto noi?",r:[
+      {id:"gioco",t:"Perché qui so di potermi giocare il posto",re:"Il posto te lo dà il mister, non io. Ma mi piace che tu lo voglia.",fx:{fid:2}},
+      {id:"maglia",t:"Per questa maglia e per la sua gente",re:"Allora sei già uno di noi. La gente se ne accorge.",fx:{rap:2}},
+      {id:"alto",t:"Perché voglio arrivare in alto",re:"Bene. Si sale insieme, però: prima la squadra.",fx:{morale:3}}]};
+  else A=[{q:frase+" E dimmi la verità: com'è lo spogliatoio?",r:[
+      {id:"unito",t:"Unito: ci si aiuta tutti",re:"Si vede anche da fuori. Tenetevelo stretto.",fx:{intesa:3}},
+      {id:"lavoro",t:"C'è da lavorare, ma ci siamo",re:"Sincero. Preferisco così.",fx:{rap:2}},
+      {id:"mister",t:"Di questo parli col mister, non con me",re:"Ah! Risposta da capitano. Va bene, chiederò a lui.",fx:{fid:2}}]},
+    {q:frase+" In città non si parla che di voi. Ti pesa?",r:[
+      {id:"carica",t:"No, mi dà la carica",re:"Allora sei nel posto giusto.",fx:{morale:3}},
+      {id:"unpo",t:"Un po' sì, ma so gestirlo",re:"Lo ammetti. Non è da tutti.",fx:{rap:2}},
+      {id:"campo",t:"Penso ad allenarmi, il resto non lo sento",re:"Il mister sarà contento di saperlo.",fx:{fid:2}}]},
+    {q:frase+" Tu come ci arrivi, a questa stagione?",r:[
+      {id:"fame",t:"Con la fame del primo giorno",re:"Quella non si compra. Tienila fino a maggio.",fx:{morale:3}},
+      {id:"testa",t:"Con la testa giusta",re:"È dalla testa che partono le gambe.",fx:{fid:2}},
+      {id:"conti",t:"Con qualche conto da regolare",re:"Regolali in campo. A me interessano i punti.",fx:{rap:1,morale:1}}]}][(S+hashStr(String(p.name||"x")))%3];
+  const am=typeof ambizione337==="function"?ambizione337(p,(p.standings||[]).length):{usato:"",t:12},so=(p.seasonObjectives||[]).find(o=>o&&o.type==="standing"&&o.target);
+  const vuole=u18?"Qui conta crescere, ma io le partite le voglio vincere.":am.usato==="titolo"?"Quest'anno voglio vincere il campionato.":am.usato==="europa"?(am.seconda?"Quest'anno voglio salire di categoria.":"Quest'anno voglio l'Europa."):am.usato==="meta"?"Voglio una stagione tranquilla, senza guardarci alle spalle.":am.usato==="salvezza"?"Quest'anno dobbiamo salvarci, e prima possibile.":"Voglio chiudere nei primi "+am.t+".";
+  return{mem,t:so?so.target:am.t,scambi:[{k:"a",...A},
+    {k:"b",ob:true,q:vuole+" Da te mi aspetto questo: ci stai?",r:[
+      {id:"parola",t:"Ci sto. Ha la mia parola",re:"Mi basta. L'anno prossimo, qui, ne riparliamo.",fx:{rap:3}},
+      {id:"piu",t:"Posso fare anche di più",re:"Me lo segno. Se non arriva, te lo ricorderò io.",fx:{rap:5}},
+      {id:"pazienza",t:"È tanto: le chiedo pazienza",re:"La pazienza costa cara. Ma almeno me lo dici in faccia.",fx:{rap:-2,morale:3}}]},
+    {k:"c",q:"E tu? Che cosa chiedi a me?",r:[
+      {id:"difesa",t:"Che mi difenda, quando andrà male",re:"Fuori da questa stanza sei uno dei miei. Sempre.",fx:{morale:3}},
+      {id:"mister",t:"Una buona parola col mister",re:"Una sola, però. Il resto digliela coi piedi.",fx:{fid:2}},
+      {id:"niente",t:"Niente. Parlerò sul campo",re:"Mi piaci. Allora ci vediamo in tribuna.",fx:{rap:2}}]}]};}
+/* gli effetti di una risposta per questo giocatore: senza rapporto col presidente (Primavera, rosso del 1008) diventano un punto di morale */
+function effetti3087(p,fx){const f={...(fx||{})},pro=(p.proStatus||"u18")==="pro"&&!no1008();if(!pro&&f.rap){f.morale=(f.morale||0)+(f.rap>0?1:-1);delete f.rap;}
+  /* la fiducia del mister ha un tetto fatto dai risultati (frenoFid2099, giro 2799): dove non salirebbe, la stessa risposta ti da' morale invece di promettere a vuoto */
+  if(f.fid>0){let ok=true;try{const c=p.coachTrust==null?60:p.coachTrust;ok=c+4<=100&&(typeof frenoFid2099!=="function"||Math.round(frenoFid2099({...p,coachTrust:c+4,fidRif2099:c,fidCalo2099:(p.season||1)*100+(p.week||1)}).coachTrust-c)>=4);}catch(_e){}
+    if(!ok){f.morale=(f.morale||0)+f.fid;delete f.fid;}}
+  Object.keys(f).forEach(k=>{if(!f[k])delete f[k];});return f;}
+const testo3087=f=>Object.keys(NOMI3087).filter(k=>f&&f[k]).map(k=>NOMI3087[k]+" "+(f[k]>0?"+":"−")+Math.abs(f[k])).join(" · ");
+/* il colloquio e' finito: p -> p con gli effetti sommati, il ricordo per l'anno dopo e una riga nel diario. ids = {a,b,c} */
+function chiudi3087(p,ids){const S=p.season||1,C=colloquio3087(p),som={};const add=f=>Object.keys(f).forEach(k=>{som[k]=(som[k]||0)+f[k];});
+  if(C.mem&&C.mem.d)add(effetti3087(p,{rap:C.mem.d}));const sc=C.scambi.map(x=>x.r.find(r=>r.id===(ids||{})[x.k])).filter(Boolean);sc.forEach(r=>add(effetti3087(p,r.fx)));
+  const q={...p,presidentModalSeason:S,pres3087:{s:S,cid:cid1008(p),imp:(ids||{}).b||null,t:C.t,q:(ids||{}).c||null}};
+  if(som.morale)q.morale=clamp((p.morale==null?70:p.morale)+som.morale,0,100);if(som.fid)q.coachTrust=clamp((p.coachTrust==null?60:p.coachTrust)+som.fid,0,100);if(som.intesa)q.teamChemistry=clamp((p.teamChemistry==null?50:p.teamChemistry)+som.intesa,0,100);
+  if(som.rap){const v=tocca1008(p,som.rap);if(v)q.pres870=v;}
+  if(sc[1])q.diary=capDiary([...(p.diary||[]),{season:S,week:p.week||1,type:"story",e:"🏛️",headline:"A colloquio col presidente",body:"«"+C.scambi[1].q+"» Gli ho risposto: «"+sc[1].t+"».",color:TH.goldText}]);
+  return q;}
 function getPresidentOpeningQuote(player){
   const s=player.season||1;
   const ct=player.coachTrust||50;
