@@ -19,3 +19,21 @@ Ritirata: `window.__CPM_NO_G3000` … `__CPM_NO_G3004`.
 - `npm run primi-passi-3000` (384×758, 360×640, rosso): tocchi veri dalla creazione alla Home, niente da scorrere, tasti ≥ 44 px, Indietro del telefono, righe una volta sola, salvataggio vecchio intatto.
 - `npm run guida-corta-3004`: la guida di 9 lezioni col filo acceso.
 Col testo più grande su 360×640 riepilogo, offerte e arrivo scorrono; il tasto resta sempre in vista.
+
+
+## Telefono debole (Antonio 26/12 15:06 «Ho provato su un altro telefono un po' vecchiotto»)
+
+Banco: 360x640, processore 6 volte più lento, 200 KB/s, versione del sito compressa.
+
+| | Prima | Dopo |
+|---|---|---|
+| Volti nella creazione | mai visti in 20 s | già presenti alla prima foto dopo il tocco |
+| Suoni al primo tocco | tutti insieme, circa 3,7 MB | due per volta, dopo i volti |
+| Scaricato fino alla vigilia | non misurato allo stesso punto | 6,6 MB |
+| Titolo | tre passi tagliati dalla barra in basso | tutto in una schermata |
+
+- `preparaVolti3003` (src/01): dal titolo, solo per chi comincia, indice e un volto per aspetto. `dopoVolti3003`: suoni (src/09) e modelli della partita (src/11) partono dopo i volti, al massimo 8 s dopo.
+- Sagoma finché il volto non arriva; cambiando volto resta quello di prima, velato.
+- La striscia «Preparo i giocatori» non si vede più sulle schermate dei primi passi né sul cartellino «PROVINO 1/3».
+- Rosso `__CPM_NO_G3003`; prova D di `primi-passi-3000` (rete lenta, due bracci).
+- Resta: avvio fino al titolo circa 15,6 s su quel banco e attesa prima della partita (thread «Rendere il gioco più rapido»); blocco di circa 0,9 s al tocco «Inizia i provini» (il tasto mostra subito la rotellina).

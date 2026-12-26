@@ -872,12 +872,24 @@ const VOLTI23={idx:null,stato:"da-caricare",ascolta:new Set()};
 function _caricaVolti23(){
   if(VOLTI23.stato!=="da-caricare")return;
   if(typeof window==='undefined'||typeof fetch!=='function'||window.__CPM_NO_VOLTI23){VOLTI23.stato="spento";return;}
-  VOLTI23.stato="in-corso";
+  VOLTI23.stato="in-corso";_prima3003.volti++;
   fetch("assets/portraits/ai/indice.json").then(r=>r.ok?r.json():null).then(j=>{
     VOLTI23.idx=(j&&j.g&&j.s)?j:null;VOLTI23.stato=VOLTI23.idx?"pronto":"assente";
-    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});
-  }).catch(()=>{VOLTI23.stato="assente";});
+    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});_voltoFatto3003();
+  }).catch(()=>{VOLTI23.stato="assente";_voltoFatto3003();});
 }
+/* [giro 3003 · PO-3230 · Antonio 26/12 «Ho provato su un altro telefono un po' vecchiotto… curatissimo, chiaro, fluido»] PRIMA I VOLTI, POI IL RESTO.
+   Misurato (360x640, processore 6x piu' lento, 200 KB/s): al tocco su «Nuova carriera» partivano insieme tutti i suoni (~3,7 MB), i modelli 3D e le teste;
+   l'indice dei volti arrivava dopo 9 s e i volti non comparivano in 20 s. Ora il titolo scarica l'indice e un volto per aspetto; chi deve scaricare roba
+   pesante passa da `dopoVolti3003`: aspetta i volti in arrivo, al massimo 8 s. Rosso window.__CPM_NO_G3003. */
+const _prima3003={volti:0,coda:[],img:new Map()};
+function _voltoFatto3003(){_prima3003.volti--;if(_prima3003.volti<=0){const q=_prima3003.coda.splice(0);q.forEach(f=>{try{f();}catch(_e){}});}}
+function dopoVolti3003(fn){if(!_g3000(3003)||_prima3003.volti<=0){fn();return;}let gia=false;const una=()=>{if(gia)return;gia=true;fn();};_prima3003.coda.push(una);setTimeout(una,8000);}
+function prendiVolto3003(url){if(!url||_prima3003.img.has(url)||typeof Image==='undefined')return;const im=new Image();let gia=false;const fine=()=>{if(!gia){gia=true;_voltoFatto3003();}};
+  _prima3003.volti++;_prima3003.img.set(url,im);im.onload=im.onerror=fine;try{im.fetchPriority='high';}catch(_e){}im.src=url;if(_prima3003.img.size>40)_prima3003.img.delete(_prima3003.img.keys().next().value);}
+/* dal titolo: l'indice e il primo volto di ogni aspetto della creazione */
+function preparaVolti3003(){if(!_g3000(3003))return;const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id)));};
+  if(VOLTI23.idx)return vai();/* prima dei volti si registra chi li chiede: l'indice chiama gli ascolti e solo dopo si dichiara finito */VOLTI23.ascolta.add(vai);_caricaVolti23();}
 const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],arbitro:[0.70,0.85],dirigente:[0.85,1]};
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
@@ -13291,7 +13303,12 @@ const AudioMgr=(function(){
   const _cat149=k=>/^(ball|gk)\./.test(k)?'match':/^ref\./.test(k)?'referee':/^crowd\./.test(k)?'crowd':/^music\./.test(k)?'music':'sfx';
   const _buf149={};let _seed149=0;const _cnt149={},_last149={},_plays149={};
   function _pick149(k,n){const c=_cnt149[k]=(_cnt149[k]|0)+1;let i=(hashStr(k+'|'+_seed149+'|'+c)>>>0)%n;if(n>1&&i===_last149[k])i=(i+1)%n;_last149[k]=i;return i;}
-  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_tryFetchDecode([A149+n+'.ogg',A149+n+'.mp3'],0,buf=>{(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
+  /* [giro 3003] i suoni si scaricano a due per volta (prima tutti insieme, ~3,7 MB): interfaccia e musica del menu, poi pallone e arbitro, poi il resto. In partita la coda si apre. */
+  const _coda3003=[];let _vivi3003=0;
+  const _ord3003=k=>/^(ui|notify|week)\./.test(k)?0:k==='music.home'?1:/^(ball|gk|ref)\./.test(k)?2:/^crowd\./.test(k)?3:4;
+  function _svuota3003(){while(_coda3003.length&&(inMatch||_vivi3003<2)){const j=_coda3003.shift();_vivi3003++;_tryFetchDecode(j.urls,0,j.ok,()=>{_vivi3003--;_svuota3003();});}}
+  function _carica3003(k,urls,ok){if(typeof _g3000==='function'&&_g3000(3003))_coda3003.push({o:_ord3003(k),urls,ok});else _tryFetchDecode(urls,0,ok);}
+  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_carica3003(k,[A149+n+'.ogg',A149+n+'.mp3'],buf=>{(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
       if(k==='music.home'&&_g430On()&&!inMatch&&!_cer161&&(_intro430||_MENU430.test(String(_curPhase))))musicStart('home');/* [giro 430] il file arriva dopo lo sblocco: parte appena decodificato */
       if(k==='crowd.bed'&&inMatch&&bed&&!bed.g172&&!_matchHushed)_swapBed172();/* [giro 172] il letto vero arriva dopo l'avvio: passa ai grani in dissolvenza */});});});}
   function _play149(name,mul,catOver){
@@ -13308,14 +13325,15 @@ const AudioMgr=(function(){
       _plays149[k]=(_plays149[k]|0)+1;if(k!==name)_plays149[name]=(_plays149[name]|0)+1;return true;}catch(_e){return false;}
   }
   const _urlBufs={};let _samplesTried=false;
-  function _tryFetchDecode(urls,i,onOk){
-    if(!ctx||i>=urls.length)return;
-    fetch(urls[i]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>ctx.decodeAudioData(ab)).then(buf=>onOk(buf)).catch(()=>_tryFetchDecode(urls,i+1,onOk));
+  function _tryFetchDecode(urls,i,onOk,fine){
+    if(!ctx||i>=urls.length){if(fine)fine();return;}
+    fetch(urls[i]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>ctx.decodeAudioData(ab)).then(buf=>{onOk(buf);if(fine){const f=fine;fine=null;f();}}).catch(()=>{if(fine!==null)_tryFetchDecode(urls,i+1,onOk,fine);});
   }
   function loadSamples(){
     if(_samplesTried||SILENT()||!ready)return;_samplesTried=true;
     if(_g149On())try{_load149();}catch(_e){}
-    try{Object.keys(URL_SFX).forEach(k=>{if(k==='crowd.roar'&&_g149On())return;const v=k==='crowd.bed'?_bedUrls238():URL_SFX[k];_tryFetchDecode(Array.isArray(v)?v:[v],0,buf=>{_urlBufs[k]=buf;if(k==='crowd.bed'&&inMatch&&bed&&!bed.real)_swapBedToReal();});});}catch(_e){}
+    try{Object.keys(URL_SFX).forEach(k=>{if(k==='crowd.roar'&&_g149On())return;const v=k==='crowd.bed'?_bedUrls238():URL_SFX[k];_carica3003('z.'+k,Array.isArray(v)?v:[v],buf=>{_urlBufs[k]=buf;if(k==='crowd.bed'&&inMatch&&bed&&!bed.real)_swapBedToReal();});});}catch(_e){}
+    if(_coda3003.length){_coda3003.sort((a,b)=>a.o-b.o);dopoVolti3003(_svuota3003);}
   }
   function playSample(key,peak,cat,dur){
     if(!ready||!_urlBufs[key])return false;
@@ -22548,7 +22566,7 @@ const _vol233={gruppi:[],iv:0};
 function _acc302(){try{const b=tasto235(false).bg;const c=(typeof b==='string'&&b[0]==='#')?legCol944(b,TINTE.sup):TINTE.testo;return (typeof c==='string'&&c)?c:TINTE.testo;}catch(_e){return TINTE.testo;}}
 function _sfum302(){const c=_acc302();return /^#[0-9a-f]{6}$/i.test(c)?'linear-gradient(90deg,'+c+'73,'+c+')':c;}
 function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_vol233.gruppi.filter(g=>!g.fine);let el=document.getElementById('cpm-avanz233');
-  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]');
+  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'+(_g3000(3003)?',[data-scena3000],[data-cpm="provino-cartellino"]':''));/* [giro 3003] sulle schermate dei primi passi la striscia si sovrapponeva alla testata: li' non serve */
   if(!vivi.length){_vol233.max=0;if(el)el.remove();if(_vol233.iv){clearInterval(_vol233.iv);_vol233.iv=0;}return;}
   if(!el){el=document.createElement('div');el.id='cpm-avanz233';el.setAttribute('data-cpm','avanzamento233');el.setAttribute('role','status');
     /* striscia sottile in cima allo schermo (larga tutto, alta 18 px + area sicura): non copre titoli ne' tasti e non prende i tocchi */
@@ -22573,7 +22591,7 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
   try{const w=(window.__CPM_G233=window.__CPM_G233||{});(w.gruppi=w.gruppi||[]).push(g);}catch(_e){}
   const agg237=()=>{try{const G=_vol233.gruppi;window.__CPM_PRE237={fatti:G.reduce((s,x)=>s+x.fatti,0),tot:G.reduce((s,x)=>s+x.urls.length,0),t0:G[0].t0,fine:G.every(x=>x.fine)?Date.now()-G[0].t0:null};}catch(_e){}};agg237();/* lo stesso testimone delle sonde di PO-237/PO-241 */
   let prox=0,vivi=Math.min(window.__CPM_NO_ATTESA241?1:6,L.length);const n0=vivi;const pross=()=>{const i=prox++;if(i>=L.length){if(--vivi===0){g.fine=Date.now()-g.t0;agg237();_pillola233();}return;}_segna233(L[i],loadGLB(L[i])).then(()=>{g.fatti++;agg237();},()=>{}).then(pross);};
-  for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
+  if(gruppo==='partita')dopoVolti3003(()=>{for(let k=0;k<n0;k++)pross();});else for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
 /* [giro 1175a · PO 21/12 «la rotella e la schermata nera mentre carica il 3D: piu' carina la schermata di precaricamento»; rosso window.__CPM_NO_G1175a]
    UNA SOLA schermata d'attesa per tutte le scene 3D (intro, presentazione, parata, ritiro, spogliatoio, partita): fondo scuro opaco con un alone nel
    colore del club (_TP235.c, crema fuori carriera), disco col pallone che pulsa, titolo della scena in arrivo, un consiglio, la barra di prima con un
@@ -89753,6 +89771,8 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
     return()=>window.removeEventListener("keydown",onKey);
   },[slots,confirmDel,onLoad,onNew]);// eslint-disable-line
   const hasAny=slots.some(Boolean);
+  React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
+  const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -89773,7 +89793,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
         <div aria-hidden style={{position:"absolute",inset:0,background:"radial-gradient(130% 85% at 84% -12%,rgba(255,255,255,0.22),transparent 55%)"}}/>
         <div aria-hidden style={{position:"absolute",left:-30,bottom:-40,width:180,height:180,borderRadius:"50%",border:"18px solid rgba(255,255,255,0.05)"}}/></>}
         <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:9,right:12,zIndex:1}}/>
-        <div style={{position:"relative",textAlign:"center",padding:_s1535?"44px 12px 16px"/* sotto la versione, che col testo grande arriva al logo */:_homeStadio()?"34px 20px 128px":"28px 20px 24px"}}>
+        <div style={{position:"relative",textAlign:"center",padding:_s1535?"44px 12px 16px"/* sotto la versione, che col testo grande arriva al logo */:_basso3003?"30px 20px 34px":_homeStadio()?"34px 20px 128px":"28px 20px 24px"}}>
           <div className="lrise" style={{display:"inline-block",marginBottom:11,lineHeight:0}}>
             <svg width={_s1535?40:_homeStadio()?68:60} height={_s1535?40:_homeStadio()?68:60} viewBox="0 0 100 100" style={{filter:_homeStadio()?"drop-shadow(0 0 18px rgba(232,180,74,0.45)) drop-shadow(0 6px 16px rgba(0,0,0,0.5))":"drop-shadow(0 6px 16px rgba(0,0,0,0.35))"}}>
               <rect className="lb lb1" x="24" y="46" width="15" height="26" rx="7" fill="#fff"/>
@@ -94440,9 +94460,12 @@ function ritaglia2797(url,tinta,morbido=1){const k=url+"|"+tinta+"|"+morbido;if(
       for(let m=0;m<morbido;m++){const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
       g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
-function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style,voltoId=null}){const[u,setU]=useState(null),[,rif]=useState(0);
+/* [giro 3003] finche' il volto non arriva si vede una sagoma, mai un riquadro vuoto */
+const Sagoma3003=({h})=><svg data-cpm="sagoma3003" aria-hidden="true" width={h} height={h} viewBox="0 0 100 100" style={{display:"block",flexShrink:0,opacity:.34,animation:"cpmSag3003 1.6s ease-in-out infinite alternate"}}><style>{"@keyframes cpmSag3003{from{opacity:.2}to{opacity:.38}}@media (prefers-reduced-motion:reduce){[data-cpm=sagoma3003]{animation:none!important}}"}</style><path fill={TINTE.testo} d="M50 14c-12 0-20 9-20 22 0 14 8 27 20 27s20-13 20-27c0-13-8-22-20-22zM40 62v7c-14 4-30 8-34 31h88c-4-23-20-27-34-31v-7c-6 5-14 5-20 0z"/></svg>;
+function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style,voltoId=null,sagoma=false}){sagoma=sagoma&&_g3000(3003);const pronta=React.useRef(null);const[u,setU]=useState(null),[,rif]=useState(0);
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
-  const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url)ritaglia2797(url,tinta,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo)setU(x||false);});return()=>{vivo=false;};},[url,tinta]);
+  const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta]);
+  if(sagoma&&!u&&(u===null||!url)){if(!pronta.current)return <Sagoma3003 h={h}/>;/* si cambia volto: resta quello di prima, velato, finche' il nuovo non c'e' */return <img data-cpm="volto2797" data-ok={0} alt="" aria-hidden="true" src={pronta.current} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:.45,transition:"opacity .25s",...style}}/>;}
   if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* la tribuna di sera nei colori del club: sta dietro alle testate e ai momenti */
 const _TRIB2797={};
@@ -94973,16 +94996,17 @@ function Scena3000({cpm,luogo,club,passo,tot,indietro,occhiello,titolo,sotto,sop
 const Tasto3000=({cpm,onClick,off,secondo,children,sotto,dati})=><button type="button" data-cpm={cpm} {...(dati||{})} onClick={onClick} disabled={!!off} className="cpm-press cpm-focus" style={{width:"100%",minHeight:secondo?48:58,padding:"9px 16px",borderRadius:RAD.lg,cursor:off?"default":"pointer",fontFamily:"inherit",...(secondo?{border:"1px solid rgba(255,255,255,0.24)",background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontSize:FS.bodyLg,fontWeight:FW.semibold}:{border:0,background:off?TINTE.tasto:TINTE.testo,color:off?TINTE.sec:TINTE.bg,...fsTV(FS.title,FW.black),lineHeight:1.15})}}>{children}{sotto&&<span style={{display:"block",fontFamily:"'Barlow','Segoe UI',sans-serif",fontSize:FS.small,fontWeight:FW.medium,letterSpacing:0,textTransform:"none",lineHeight:1.3,marginTop:2,opacity:.85}}>{sotto}</span>}</button>;
 const Busto3000=({chiave,voltoId,tinta,max=330})=>{const rif=useRef(null),[h,setH]=useState(0);
   React.useLayoutEffect(()=>{const e=rif.current;if(!e)return;const f=()=>setH(Math.max(0,Math.min(max,e.clientHeight,e.clientWidth)));f();if(typeof ResizeObserver==="undefined")return;const ro=new ResizeObserver(f);ro.observe(e);return()=>ro.disconnect();},[max]);
-  return <div ref={rif} style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>{h>40&&<Volto2797 tipo="giocatore" chiave={chiave} voltoId={voltoId} tinta={tinta} h={h} style={{WebkitMaskImage:"linear-gradient(#000 82%,transparent)",maskImage:"linear-gradient(#000 82%,transparent)"}}/>}</div>;};
+  return <div ref={rif} style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>{h>40&&<Volto2797 sagoma tipo="giocatore" chiave={chiave} voltoId={voltoId} tinta={tinta} h={h} style={{WebkitMaskImage:"linear-gradient(#000 82%,transparent)",maskImage:"linear-gradient(#000 82%,transparent)"}}/>}</div>;};
 /* ---- 3000 · la creazione ---- */
 function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,avatarId,setAvatarId,avs,volti,volto,voltoVar,setVoltoVar,piede,setPiede,fis,dreamClub,setDreamClub,challengeId,setChallengeId,onBack,go}){
   const[passo,setPasso]=useState(1),[apri,setApri]=useState(null),[cerca,setCerca]=useState(""),c=_GRANATA3000,ok=!!name.trim(),N=volti.length;
+  React.useEffect(()=>{preparaVolti3003();},[]);React.useEffect(()=>{if(N>1&&_g3000(3003)&&VOLTI23.idx)[1,2,-1].forEach(d=>prendiVolto3003(voltoUrl("giocatore","avatar-"+avatarId,volti[((voltoVar+d)%N+N)%N])));},[avatarId,voltoVar,N]);/* [giro 3003] i volti accanto arrivano prima del tocco sulla freccia */
   const gira=d=>setVoltoVar(v=>((v+d)%N+N)%N);
   const freccia=(d,t)=><button type="button" data-cpm={"volto3000-"+(d>0?"dopo":"prima")} aria-label={t} onClick={()=>gira(d)} className="cpm-press cpm-focus" style={{position:"absolute",top:"50%",marginTop:-26,[d>0?"right":"left"]:0,width:52,height:52,padding:0,borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.24)",background:"rgba(10,12,18,0.6)",color:TINTE.testo,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d>0?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}/></svg></button>;
   const sopra=<div style={{position:"relative",flex:"1 1 0",minHeight:0,width:"100%",display:"flex"}}><Busto3000 chiave={"avatar-"+avatarId} voltoId={volto} tinta={c.c}/>{passo===1&&N>1&&<>{freccia(-1,"Volto precedente")}{freccia(1,"Volto successivo")}</>}</div>;
   if(passo===1)return(<Scena3000 cpm="crea3000" dati={{"data-passo":1}} luogo="spogliatoio" club={c} passo={1} tot={2} indietro={onBack} sopra={sopra} titolo={padre?"Tuo figlio":"Chi sei?"}
     piede={<Tasto3000 cpm="crea-avanti-v2" off={!ok} onClick={()=>setPasso(2)}>{ok?"Avanti":"Scrivi il tuo nome"}</Tasto3000>}>
-    <div data-cpm="aspetti3000" role="group" aria-label="Aspetto" style={{display:"flex",gap:6,overflowX:"auto",margin:"10px -18px 0",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:null} tinta={c.c} h={54}/></button>);})}</div>
+    <div data-cpm="aspetti3000" role="group" aria-label="Aspetto" style={{display:"flex",gap:6,overflowX:"auto",margin:"10px -18px 0",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 sagoma tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:null} tinta={c.c} h={54}/></button>);})}</div>
     <style>{`#cpm-nome401:focus{border-color:${TINTE.oro}!important;box-shadow:none!important}`}</style>
     <input id="cpm-nome401" name="cpm-hero-name" aria-label="Il tuo nome" value={name} maxLength={max} placeholder="Il tuo nome" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}}
       style={{width:"100%",boxSizing:"border-box",minHeight:56,marginTop:10,padding:"8px 16px",borderRadius:RAD.lg,border:"2px solid "+(ok?"rgba(255,255,255,0.3)":TINTE.oro),background:"rgba(10,12,18,0.82)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,fontWeight:FW.bold,textAlign:"center"}}/>
@@ -94992,7 +95016,7 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
   const extra=(k,t,v,invito)=><button type="button" data-cpm={"extra3000-"+k} onClick={()=>setApri(k)} className="cpm-press cpm-focus" style={{flex:invito?"1.7 1 0":"1 1 0",minWidth:0,minHeight:52,padding:"7px 12px",borderRadius:RAD.md,border:"1px solid "+(invito?TINTE.oro:"rgba(255,255,255,0.2)"),background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.2}}>{t}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.25,color:v?TINTE.oro:TINTE.sec,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:v?"nowrap":"normal"}}>{v||invito||"Facoltativo"}</span></button>;
   const et={display:"block",fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo,margin:"14px 0 6px"};
   return(<><Scena3000 cpm="crea3000" dati={{"data-passo":2}} luogo="citta" club={c} passo={2} tot={2} indietro={()=>setPasso(1)} sopra={sopra} titolo={"Piacere, "+name.trim().split(/\s+/)[0]}
-    piede={<Tasto3000 cpm="crea-inizia3000" onClick={go} sotto="Tre partite davanti agli osservatori">Inizia i provini</Tasto3000>}>
+    piede={<Tasto3000 cpm="crea-inizia3000" dati={{"data-pesante213":""}} onClick={go} sotto="Tre partite davanti agli osservatori">Inizia i provini</Tasto3000>}>
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:SP.md}}>
       <label style={{minWidth:0}}><span style={et}>Nazionalità</span><select data-cpm="crea-nazione" value={nation} disabled={!!padre} onChange={e=>setNation(e.target.value)} style={{width:"100%",minHeight:50,padding:"8px 10px",borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.bold}}>{NATIONS.map(n=><option key={n}>{n}</option>)}</select></label>
       {setPiede&&<div style={{minWidth:0}}><span style={et}>Piede preferito</span><div data-cpm="crea-piede369" role="group" aria-label="Piede preferito" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:4,padding:3,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup}}>{[["L","Sinistro"],["R","Destro"]].map(([k,t])=>{const sel=piede===k;return <button key={k} type="button" data-piede={k} aria-pressed={sel} onClick={()=>setPiede(k)} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 2px",border:0,borderRadius:RAD.sm,background:sel?TINTE.testo:"transparent",color:sel?TINTE.bg:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>{t}</button>;})}</div></div>}

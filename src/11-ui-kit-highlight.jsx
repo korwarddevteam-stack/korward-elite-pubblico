@@ -5153,7 +5153,7 @@ const _vol233={gruppi:[],iv:0};
 function _acc302(){try{const b=tasto235(false).bg;const c=(typeof b==='string'&&b[0]==='#')?legCol944(b,TINTE.sup):TINTE.testo;return (typeof c==='string'&&c)?c:TINTE.testo;}catch(_e){return TINTE.testo;}}
 function _sfum302(){const c=_acc302();return /^#[0-9a-f]{6}$/i.test(c)?'linear-gradient(90deg,'+c+'73,'+c+')':c;}
 function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_vol233.gruppi.filter(g=>!g.fine);let el=document.getElementById('cpm-avanz233');
-  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]');
+  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'+(_g3000(3003)?',[data-scena3000],[data-cpm="provino-cartellino"]':''));/* [giro 3003] sulle schermate dei primi passi la striscia si sovrapponeva alla testata: li' non serve */
   if(!vivi.length){_vol233.max=0;if(el)el.remove();if(_vol233.iv){clearInterval(_vol233.iv);_vol233.iv=0;}return;}
   if(!el){el=document.createElement('div');el.id='cpm-avanz233';el.setAttribute('data-cpm','avanzamento233');el.setAttribute('role','status');
     /* striscia sottile in cima allo schermo (larga tutto, alta 18 px + area sicura): non copre titoli ne' tasti e non prende i tocchi */
@@ -5178,7 +5178,7 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
   try{const w=(window.__CPM_G233=window.__CPM_G233||{});(w.gruppi=w.gruppi||[]).push(g);}catch(_e){}
   const agg237=()=>{try{const G=_vol233.gruppi;window.__CPM_PRE237={fatti:G.reduce((s,x)=>s+x.fatti,0),tot:G.reduce((s,x)=>s+x.urls.length,0),t0:G[0].t0,fine:G.every(x=>x.fine)?Date.now()-G[0].t0:null};}catch(_e){}};agg237();/* lo stesso testimone delle sonde di PO-237/PO-241 */
   let prox=0,vivi=Math.min(window.__CPM_NO_ATTESA241?1:6,L.length);const n0=vivi;const pross=()=>{const i=prox++;if(i>=L.length){if(--vivi===0){g.fine=Date.now()-g.t0;agg237();_pillola233();}return;}_segna233(L[i],loadGLB(L[i])).then(()=>{g.fatti++;agg237();},()=>{}).then(pross);};
-  for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
+  if(gruppo==='partita')dopoVolti3003(()=>{for(let k=0;k<n0;k++)pross();});else for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
 /* [giro 1175a · PO 21/12 «la rotella e la schermata nera mentre carica il 3D: piu' carina la schermata di precaricamento»; rosso window.__CPM_NO_G1175a]
    UNA SOLA schermata d'attesa per tutte le scene 3D (intro, presentazione, parata, ritiro, spogliatoio, partita): fondo scuro opaco con un alone nel
    colore del club (_TP235.c, crema fuori carriera), disco col pallone che pulsa, titolo della scena in arrivo, un consiglio, la barra di prima con un
