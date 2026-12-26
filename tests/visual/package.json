@@ -442,6 +442,7 @@
     "bimbi-saltati-3057": "node bimbi-saltati-3057.mjs",
     "prova-schermo-3058": "node prova-schermo-3058.mjs",
     "folla-2d-3081": "node folla-2d-3081.mjs",
+    "un-byte-3082": "node un-byte-3082.mjs",
     "visita-2973": "node visita-2973.mjs",
     "finale-gira-2972": "node finale-gira-2972.mjs",
     "pixel-3045": "node pixel-3045.mjs && CPM_ROSSO3045=1 node pixel-3045.mjs",
