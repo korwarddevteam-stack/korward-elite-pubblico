@@ -26347,7 +26347,11 @@ const _g1875=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1875),_g1875g=(
 const TETTO1878=75,_g1878=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1878);
 let _w1875=null;
 function _riposo1875(B){const h=B.hand_l;if(!h)return null;if(h.userData.r1875!==undefined)return h.userData.r1875;_nc1952(h.userData,'r1875',null);
-  let r=h;while(r.parent)r=r.parent;let S=null;r.traverse(o=>{if(!S&&o.isSkinnedMesh&&o.skeleton&&o.skeleton.boneInverses.length===o.skeleton.bones.length&&o.skeleton.bones.indexOf(h)>=0)S=o.skeleton;});if(!S)return null;
+  /* [giro 3047 · PO-3274] si sale un genitore alla volta e si cerca solo li' sotto: lo scheletro sta nel corpo stesso. Prima si partiva dalla radice della scena
+     (~15.000 oggetti, per ognuno dei corpi, tutti nello stesso fotogramma: 176-195 ms fermi al primo esito, processore x4). Un corpo senza scheletro arriva comunque alla radice. Rosso __CPM_NO_G3047. */
+  const cerca=r=>{let S=null;const giu=o=>{if(S)return;if(o.isSkinnedMesh&&o.skeleton&&o.skeleton.boneInverses.length===o.skeleton.bones.length&&o.skeleton.bones.indexOf(h)>=0){S=o.skeleton;return;}const c=o.children;for(let i=0;i<c.length&&!S;i++)giu(c[i]);};giu(r);return S;};
+  const t3047=typeof window!=='undefined'&&window.__CPM_T3047,a3047=t3047?performance.now():0;let r=h,S=null;if(typeof window!=='undefined'&&window.__CPM_NO_G3047){while(r.parent)r=r.parent;S=cerca(r);}else{while(r.parent&&!r.parent.isScene&&r.isBone)r=r.parent;for(;r&&!S;r=r.parent)S=cerca(r);}
+  if(t3047){const m=performance.now()-a3047;let q=h;while(q.parent)q=q.parent;t3047.push([m,S===cerca(q),!!S]);}if(!S)return null;
   const T=THREE,tr=n=>S.bones.find(b=>b.name===n)||null,loc=(a,b)=>{const i=S.bones.indexOf(a),j=S.bones.indexOf(b),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();
     new T.Matrix4().multiplyMatrices(S.boneInverses[i],new T.Matrix4().copy(S.boneInverses[j]).invert()).decompose(p,q,s);return {p,q:q.normalize()};};
   const R={};for(const k of ['l','r']){const C=tr('clavicle_'+k),U=tr('upperarm_'+k),L=tr('lowerarm_'+k),H=tr('hand_'+k);if(!C||!U||!L||!H)return null;const LT=tr('lowerarm_twist_01_'+k),UT=tr('upperarm_twist_01_'+k),h1=loc(L,H),l1=loc(U,L),u1=loc(C,U);
