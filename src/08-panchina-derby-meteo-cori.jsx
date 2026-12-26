@@ -228,11 +228,11 @@ const sponsorView=(p)=>{try{
   if((p.proStatus||"u18")!=="pro")return null;
   const sn=p.season||1;const pop=p.popularity||0;
   const owned=new Set((p.sponsors||[]).map(s=>s.tier));
-  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?p.sponsorDecl.tier:null;
+  const declined=(p.sponsorDecl&&p.sponsorDecl.season===sn)?new Set([p.sponsorDecl.tier,...((typeof window!=="undefined"&&window.__CPM_NO_G2883)?[]:(p.sponsorDecl.tiers||[]))]):new Set();/* [giro 2883 · PO-3110] piu' fasce declinate insieme */
   const shift=p.agentStyle==="global"?6:0;/* §S5: l'agenzia global apre le porte prima */
   const _maxOwnedMin=Math.max(-1,..._SPON_TIERS.filter(x=>owned.has(x.k)).map(x=>x.min));/* [7.162.0 super-test ECO-F11] */
   const _sg859=seguaciSponsor859(p);/* [giro 859 · PO-956] i seguaci aprono la fascia fino a 10 punti prima (0 col rosso) */
-  const t=_SPON_TIERS.find(t=>pop>=(t.min-shift-(_sg859?_sg859.anticipo:0))&&!owned.has(t.k)&&declined!==t.k&&t.min>=_maxOwnedMin/* mai una fascia SOTTO quella già firmata: il testimonial globale non firma col panificio locale */);
+  const t=_SPON_TIERS.find(t=>pop>=(t.min-shift-(_sg859?_sg859.anticipo:0))&&!owned.has(t.k)&&!declined.has(t.k)&&t.min>=_maxOwnedMin/* mai una fascia SOTTO quella già firmata: il testimonial globale non firma col panificio locale */);
   if(!t)return null;
   const seed=hashStr((p.name||"x")+"_sp_"+t.k+"_"+Math.floor((sn-1)/3));
   const brand=t.brands[seed%t.brands.length];
@@ -357,7 +357,7 @@ function uffAvviso289(spec){const t=String(spec).split(":")[0];
 function impScelte289(ch,p){if(no289()||!ch||!ch.some(function(c){return c&&c.v289;}))return ch;
   return ch.map(function(c){const v=c&&c.v289;if(!v)return c;const out={...c,...v};delete out.v289;
     if(v.uff289){const co=uffCosto289(p,v.uff289),sw=uffSett289(p,v.uff289);out.ef={...(v.ef||{})};if(co>0)out.ef.bank=-co;
-      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");}
+      out.txt=String(v.txt||c.txt).replace("{COSTO}",_eur49(co)).replace("{SETT}",_eur49(sw)+" a settimana");out.txt=luogo2794(out.txt);}
     return out;});}
 /* [giro 981 · PO-1068, scelta PO 15/12 «Conta a metà come i beni»] L'ACCADEMIA ENTRA NEL PATRIMONIO NETTO A META' DEL SUO COSTO, come i beni:
    somma dei prezzi dei livelli posseduti (1 Accademia 150 mila · 2 Centro tecnico 1,2 mln · 3 Convitto 3 mln) × 0,5. Nessun campo nuovo (legge
