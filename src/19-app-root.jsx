@@ -216,43 +216,51 @@ function SitTest({sitN}){
    alla partita. Ora sono riprese delle scene di oggi (rovesciata, firma, rigore, esultanza, parata, ingresso in campo), montate in un filmato
    muto verticale (assets/apertura/): si apre subito, non monta nessun 3D e lascia al telefono il tempo di preparare i corpi del provino.
    - Il file NON pesa sull'avvio: si chiede quando si apre la creazione del calciatore (filmato2995), mai prima, mai col risparmio dati.
-   - Se non parte entro 3,5 s, si ferma, o il telefono non lo legge: le stesse tappe con le foto (assets/apertura/foto-*.jpg). Con «riduci
+   - Se all'apertura il file sta ancora arrivando si aspetta al massimo 2 s sulla prima foto (mai due scarichi); se si ferma per 3,5 s, col
+     risparmio dati, o se il telefono non lo legge: le stesse tappe con le foto (assets/apertura/foto-*.jpg). Con «riduci
      movimento» si parte dalle foto, ferme.
    - I suoni sono quelli del gioco (AudioMgr), quindi il tasto muto e i volumi valgono; col pannello audio aperto il filmato aspetta.
    Le tappe seguono l'orologio del filmato. Rosso __CPM_NO_G2995 = l'apertura di prima. Guardiano apertura-2995. Strumenti per rigirarlo:
    tools/apertura-2995/. */
 const DUR2995=12.93,APE2995='./assets/apertura/';
 const _fo2995=n=>APE2995+'foto-'+n+'.jpg';
-const TAPPE2995=[{t:0,marchio:1,foto:_fo2995(1)},{t:2.73,a:"Il primo contratto",foto:_fo2995(2)},{t:5.2,a:"La giocata la scegli tu",foto:_fo2995(3)},{t:6.5,a:"E lo stadio esplode",foto:_fo2995(3)},{t:7.87,a:"Una città ai tuoi piedi",foto:_fo2995(4)},{t:10.8,fine:1,foto:_fo2995(5)}];
-const SUONI2995=[[0.4,"ball.kick"],[1.15,"ball.net"],[1.3,"crowd.roar"],[5.62,"ball.kick"],[6.05,"ball.net"],[6.2,"crowd.roar"],[7.9,"crowd.applause"],[10.8,"crowd.applause"]];
+const TAPPE2995=[{t:0,marchio:1,foto:_fo2995(1)},{t:2.73,a:"Il primo contratto",foto:_fo2995(2)},{t:5.2,a:"La giocata la scegli tu",foto:_fo2995(6)},{t:6.5,a:"E lo stadio esplode",foto:_fo2995(3)},{t:7.87,a:"Una città ai tuoi piedi",foto:_fo2995(4)},{t:10.8,fine:1,foto:_fo2995(5)}];
+const SUONI2995=[[0.4,"ball.kick"],[1.15,"ball.net"],[1.3,"crowd.roar"],[5.22,"ref.whistle"],[5.62,"ball.kick"],[6.05,"ball.net"],[6.2,"crowd.roar"],[7.9,"crowd.applause"],[10.8,"crowd.applause"]];
 const _g2995=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2995);}catch(_e){return true;}};
-const _film2995={url:null,p:null};
+const _film2995={url:null,p:null,stop:null};
+function _lenta2995(){try{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||"")));}catch(_e){return false;}}
 function _tipo2995(){try{const v=document.createElement('video');if(v.canPlayType('video/mp4; codecs="avc1.64001f"'))return 'apertura.mp4';}catch(_e){}return null;}
 function _calmo2995(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_e){return false;}}
 /* chiede il filmato in anticipo e lo tiene in memoria finche' l'apertura non si chiude */
 function filmato2995(){try{
-  if(!_g2995()||_film2995.p||_film2995.url||_calmo2995())return;const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
+  if(!_g2995()||_film2995.p||_film2995.url)return;
+  /* prima le foto (mezzo MB in tutto): con la rete lenta l'apertura ha sempre un'immagine; il filmato si mette in fila dietro */
+  const foto=Promise.all([0,1,2,6,3,4,5].map(i=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=_fo2995(i);})));
+  if(_calmo2995()||_lenta2995())return;
   const f=_tipo2995();if(!f)return;
-  _film2995.p=fetch(APE2995+f).then(r=>r.ok?r.blob():null).then(b=>{_film2995.p=null;if(b)_film2995.url=URL.createObjectURL(b);}).catch(()=>{_film2995.p=null;});
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;_film2995.stop=ac;
+  _film2995.p=foto.then(()=>fetch(APE2995+f,ac?{signal:ac.signal}:undefined)).then(r=>r.ok?r.blob():null).then(b=>{_film2995.p=null;_film2995.stop=null;if(b)_film2995.url=URL.createObjectURL(b);return _film2995.url;}).catch(()=>{_film2995.p=null;_film2995.stop=null;return null;});
 }catch(_e){}}
 function Apertura2995({onDone,nome,riascolto}){
   const vid=React.useRef(null),st=React.useRef({t:0,ult:0,s:0,fermo:false,foto:false,chiusa:false});
   const file=React.useMemo(_tipo2995,[]),calmo=React.useMemo(_calmo2995,[]);
-  const[foto,setFoto]=useState(!file||calmo),[k,setK]=useState(0);
-  const src=React.useMemo(()=>_film2995.url||(file?APE2995+file:null),[]);// eslint-disable-line
+  const[foto,setFoto]=useState(!file||calmo||(!_film2995.url&&_lenta2995())),[k,setK]=useState(0);
+  /* se il filmato sta ancora arrivando non lo si chiede due volte: si aspetta quello, sopra la prima foto, e dopo 2 s si passa alle foto */
+  const[src,setSrc]=useState(()=>_film2995.url||(file&&!_film2995.p?APE2995+file:null)),attesa=React.useRef(!src);
+  React.useEffect(()=>{if(src||foto||!_film2995.p)return;let vivo=true;_film2995.p.then(u=>{if(!vivo)return;if(u)setSrc(u);else setFoto(true);});return()=>{vivo=false;};},[]);// eslint-disable-line
   const nm=nome&&String(nome).trim()?String(nome).trim().split(/\s+/):null,chi=nm?(nm.length>1?nm.slice(1).join(" "):nm[0]):null;
-  const chiudi=()=>{const S=st.current;if(S.chiusa)return;S.chiusa=true;try{if(_film2995.url){URL.revokeObjectURL(_film2995.url);_film2995.url=null;}}catch(_e){}onDone&&onDone();};
+  const chiudi=()=>{const S=st.current;if(S.chiusa)return;S.chiusa=true;try{if(_film2995.stop)_film2995.stop.abort();}catch(_e){}try{if(_film2995.url){URL.revokeObjectURL(_film2995.url);_film2995.url=null;}}catch(_e){}onDone&&onDone();};
   st.current.foto=foto;
   React.useEffect(()=>{
     const S=st.current;S.ult=performance.now();let fermoDa=performance.now(),vt=-1;
-    const passa=()=>{if(!S.foto){S.foto=true;setFoto(true);}};
+    const passa=()=>{if(!S.foto){S.foto=true;setFoto(true);try{if(_film2995.stop)_film2995.stop.abort();}catch(_e){}}};
     const iv=setInterval(()=>{const o=performance.now(),dt=Math.min(0.5,(o-S.ult)/1000);S.ult=o;if(S.fermo||document.hidden){fermoDa=o;return;}
       const v=vid.current;
       if(S.foto)S.t+=dt;
-      else if(v){if(v.ended)S.t=Math.max(S.t+dt,v.currentTime);else{S.t=v.currentTime;if(v.currentTime!==vt){vt=v.currentTime;fermoDa=o;}else{if(v.paused)v.play().catch(()=>{});if(o-fermoDa>3500)passa();}}}
+      else if(v){if(v.ended)S.t=Math.max(S.t+dt,v.currentTime);else{S.t=v.currentTime;if(v.currentTime!==vt){vt=v.currentTime;fermoDa=o;}else{if(v.paused&&v.currentSrc)v.play().catch(()=>{});if(o-fermoDa>(attesa.current&&vt<=0?2000:3500))passa();}}}
       let n=0;for(let i=0;i<TAPPE2995.length;i++)if(S.t>=TAPPE2995[i].t)n=i;setK(n);
       while(S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
-      try{if(typeof window!=='undefined')window.__CPM_G2995={t:Math.round(S.t*100)/100,k:n,foto:S.foto,anticipo:/^blob:/.test(src||""),file};}catch(_e){}
+      try{if(typeof window!=='undefined')window.__CPM_G2995={t:Math.round(S.t*100)/100,k:n,foto:S.foto,anticipo:/^blob:/.test((vid.current&&vid.current.currentSrc)||""),file};}catch(_e){}
       if(S.t>DUR2995+(riascolto?3.5:8))chiudi();
     },80);
     return()=>clearInterval(iv);
@@ -263,9 +271,9 @@ function Apertura2995({onDone,nome,riascolto}){
     <style>{`@keyframes a2995su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes a2995zoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}@media (prefers-reduced-motion: reduce){[data-cpm="apertura2995"] *{animation-duration:.01s!important}}`}</style>
     {/* su uno schermo largo il filmato resta verticale al centro, con la sua foto sfocata intorno */}
     <img src={TAPPE2995[0].foto} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(28px) brightness(.45)"}}/>
-    <div style={{position:"absolute",top:0,bottom:0,left:"50%",transform:"translateX(-50%)",width:"min(100vw, 62vh)",overflow:"hidden"}}>
-      {foto?<img key={T.foto} data-cpm="apertura-foto" src={T.foto} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",animation:calmo?"none":"a2995zoom 4s linear both"}}/>
-        :<video ref={vid} data-cpm="apertura-video" src={src} poster={_fo2995(0)} muted autoPlay playsInline preload="auto" disablePictureInPicture onError={()=>setFoto(true)} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",transform:T.fine?"scale(1.09)":"none",transformOrigin:"55% 40%",transition:T.fine?"transform 9s cubic-bezier(.2,.5,.4,1)":"none"}}/>}
+    <div style={{position:"absolute",top:0,bottom:0,left:"50%",transform:"translateX(-50%)",width:"min(100%, 62vh)",overflow:"hidden"}}>
+      {foto?<img key={T.foto} data-cpm="apertura-foto" src={T.foto} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",background:k===0?`url(${_fo2995(0)}) center/cover`:"none",animation:calmo?"none":"a2995zoom 4s linear both"}}/>
+        :<video ref={vid} data-cpm="apertura-video" src={src||undefined} poster={_fo2995(0)} muted autoPlay playsInline preload="auto" disablePictureInPicture onError={()=>setFoto(true)} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",transform:T.fine?"scale(1.09)":"none",transformOrigin:"55% 40%",transition:T.fine?"transform 9s cubic-bezier(.2,.5,.4,1)":"none"}}/>}
       <div style={{position:"absolute",left:0,right:0,bottom:0,height:T.fine?"56%":"34%",background:"linear-gradient(0deg,rgba(13,15,20,0.94) 0%,rgba(13,15,20,0.62) 45%,rgba(13,15,20,0) 100%)",transition:"height .5s ease",pointerEvents:"none"}}/>
       <div aria-live="polite" style={{position:"absolute",left:24,right:24,bottom:"calc(46px + env(safe-area-inset-bottom, 0px))",pointerEvents:T.fine?"auto":"none"}}>
         {T.marchio&&<div key="m" style={{animation:"a2995su .6s ease-out both"}}><div style={{filter:"drop-shadow(0 2px 10px rgba(5,8,16,0.85))"}}><Wordmark size={50} color={TINTE.testo} elite={oro}/></div><div style={{fontSize:FS.bodyLg,color:TINTE.testo,fontWeight:600,marginTop:8,textShadow:"0 2px 12px rgba(5,8,16,0.8)"}}>Vivi la carriera di un calciatore</div></div>}
