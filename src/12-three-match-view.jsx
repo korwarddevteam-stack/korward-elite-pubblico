@@ -4106,7 +4106,21 @@ const _BUD720=40;const _FET720=(typeof window!=='undefined'&&+window.__CPM_FET72
 let _mc720=null;const _mcq720=[];
 function _dopo720(fn){try{if(!_mc720){_mc720=new MessageChannel();_mc720.port1.onmessage=()=>{const f=_mcq720.shift();if(f)f();};}_mcq720.push(fn);_mc720.port2.postMessage(0);}catch(_e){setTimeout(fn,0);}}
 function _passo720(){return new Promise(r=>_cedi714(()=>_dopo720(r)));}
-function _w720(k,ms){try{if(typeof window!=='undefined'){const A=window.__CPM_AV3024;if(A&&A.n){const c=String(k||'').split(':')[0];A.n[c]=(A.n[c]|0)+1;}}}catch(_e){}/* [giro 3024] conto dei pezzi per l'attesa «Si entra in campo» (src/15) */try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
+/* [giro 3075 · PO-3302, rosso __CPM_NO_G3075] I TEMPI DELL'INGRESSO IN CAMPO, SUL TELEFONO VERO. Sul banco l'attesa «Si entra in campo» e'
+   dominata dalla scheda grafica simulata (giri 2924, 3027, 3074): per sapere quale fase accorciare serve il telefono. Qui ogni pezzo della
+   preparazione (lo stesso conto di _w720) va in un registro di modulo, piccolo e senza bisogno di sonde; quando l'attesa si toglie (src/15)
+   _ingresso3075 somma i pezzi fra il tocco e l'ingresso, aggiunge la scheda grafica e salva SOLO in localStorage ('cpm-ingresso3075'). Non
+   parte nulla verso la rete. La riga la mostra Opzioni, sotto la versione (src/19). */
+const _R3075=[];let _gpu3075=null;
+function _g3075(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3075);}catch(_e){return true;}}
+function _gpuDi3075(r){try{if(_gpu3075||!r||!_g3075())return;const gl=r.getContext();let s=null;try{const e=gl.getExtension('WEBGL_debug_renderer_info');s=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null;}catch(_e){}if(!s)s=gl.getParameter(gl.RENDERER);_gpu3075=String(s||'').replace(/\s+/g,' ').trim().slice(0,70)||null;}catch(_e){}}
+const _NOMI3075={formazione:'corpi',panchina:'panchina',prova:'prova del disegno',compila:'compilazione',texture:'trame',gesti2167:'gesti'};
+function _ingresso3075(v){try{if(!_g3075()||!v||v.clic==null||v.tolta==null||v.r3075)return null;v.r3075=1;const dp={};let som=0;
+  for(const [k,ms,t] of _R3075){if(t<v.clic||t>v.tolta+50)continue;const c=String(k||'').split(':')[0];if(String(k).indexOf('fermo:')===0)continue;const n=_NOMI3075[c]||'altro';dp[n]=(dp[n]||0)+ms;som+=ms;}
+  _R3075.length=0;const s=(v.tolta-v.clic)/1000,altro=Math.max(0,s*1000-som);if(altro>50)dp['resto']=(dp['resto']||0)+altro;
+  const o={v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),s:+s.toFixed(1),f:Object.fromEntries(Object.entries(dp).map(([k,ms])=>[k,+(ms/1000).toFixed(1)])),gpu:_gpu3075,ts:Date.now()};
+  try{localStorage.setItem('cpm-ingresso3075',JSON.stringify(o));}catch(_e){}return o;}catch(_e){return null;}}
+function _w720(k,ms){try{if(_g3075()){_R3075.push([k,Math.round(ms),Math.round(performance.now())]);if(_R3075.length>400)_R3075.splice(0,_R3075.length-400);}if(typeof window!=='undefined'){const A=window.__CPM_AV3024;if(A&&A.n){const c=String(k||'').split(':')[0];A.n[c]=(A.n[c]|0)+1;}}}catch(_e){}/* [giro 3024] conto dei pezzi per l'attesa «Si entra in campo» (src/15) */try{const W=typeof window!=='undefined'&&window.__CPM_W720;if(W&&W.n!=null){W.n++;W[k]=(W[k]|0)+1;if(ms>(W.max|0)){W.max=Math.round(ms);W.dove=k;}if(W.log&&W.log.length<600)W.log.push([k,Math.round(ms),Math.round(performance.now())]);}}catch(_e){}}/* testimone dei pezzi (solo sonda: window.__CPM_W720={n:0}) */
 /* [giro 720b · PO-950] IL TOCCO SI VEDE PRIMA DEL PEZZO. Antonio sulla 7.999.268: «quando premi ingresso in campo non riesco a capire se ho
    premuto davvero». Misurato (sonda col tocco a 1,2 s dalle formazioni, ramo 720): clic gestito in 0,14-0,25 s, ma subito dopo partiva il
    primo pezzo della preparazione (il primo corpo della formazione, 0,6-0,8 s che non si spezzano) PRIMA che l'attesa «Si entra in campo»
@@ -4385,7 +4399,7 @@ function ThreeMatchView(props){
     //   Fallback: messaggio leggibile nel mount + abort pulito del setup 3D (la partita resta giocabile via UI).
     try{if(typeof window!=='undefined'&&typeof window.__CPM_SMONTA219==='function')window.__CPM_SMONTA219();}catch(_e219){}/* [giro 219] lo smontaggio rimandato della partita PRECEDENTE si chiude prima di aprire un contesto nuovo */
     let renderer;
-    try{renderer=new THREE.WebGLRenderer({antialias:isDesktop,powerPreference:'high-performance'});}
+    try{renderer=new THREE.WebGLRenderer({antialias:isDesktop,powerPreference:'high-performance'});_gpuDi3075(renderer);/* [giro 3075] il nome della scheda grafica, una volta */}
     catch(_eGL){
       try{mount.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;color:#94a3b8;font-size:12px;text-align:center;padding:14px">Grafica 3D non disponibile su questo dispositivo.<br/>La partita prosegue normalmente.</div>';}catch(_e){}
       if(typeof window!=='undefined')window.__CPM_MATCH_ACTIVE=false;

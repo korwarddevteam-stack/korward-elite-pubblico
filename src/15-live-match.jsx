@@ -4234,7 +4234,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
       const glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
       const pronto=(ph==="walkout"||ph==="playing")&&(!glbExp||window.__CPM_HYPER_COMPILED74===true||!!window.__CPM_GLB_FAIL||!!document.querySelector('[data-cpm="avviso3d209"]'));
       if(pronto&&!av3024Ref.current.dip100&&(av3024Ref.current.att100|0)<3&&!window.__CPM_NO_G3025&&!window.__CPM_NO_G3024){av3024Ref.current.att100=(av3024Ref.current.att100|0)+1;setAtt703T(t=>t+1);return;}/* [giro 3025] si entra quando il 100% e' stato disegnato (un fotogramma dopo), al massimo tre giri (750 ms) */
-      if(pronto||Date.now()-att703.t0>45000){try{const v=window.__CPM_ATT703V;if(v)v.tolta=performance.now();}catch(_e){}setAtt703(null);return;}
+      if(pronto||Date.now()-att703.t0>45000){try{const v=window.__CPM_ATT703V;if(v){v.tolta=performance.now();if(typeof _ingresso3075==='function')_ingresso3075(v);}}catch(_e){}/* [giro 3075] i tempi dell'ingresso restano sul telefono */setAtt703(null);return;}
       setAtt703T(t=>t+1);}catch(_e){setAtt703(null);}},250);return()=>clearInterval(iv);},[att703]);
   const [walkHold74,setWalkHold74]=useState(false);/* [7.999.59] l'ingresso aspetta il 3D pronto (vedi ThreeMatchView) */
   useEffect(()=>{if(phase!=="walkout"){setWalkHold74(false);return;}const iv=setInterval(()=>{try{setWalkHold74(!!window.__CPM_WALKHOLD74);}catch(_e){}},200);return()=>clearInterval(iv);},[phase]);
