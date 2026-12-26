@@ -651,6 +651,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
      piede «Inizia i provini»: logo, titolo su due righe e frase sotto i passi prendevano mezzo schermo. Sugli schermi bassi (sotto 720 px, o
      sotto 800 col testo ingrandito) niente logo, titolo piu' piccolo e niente frase ripetuta. Rosso window.__CPM_NO_G1643. */
   const _corto1643=(()=>{try{if(window.__CPM_NO_G1643)return false;const tg=+(localStorage.getItem('cpm-testo-grande')||0);return window.innerHeight<(tg>0?800:720);}catch(_e){return false;}})();
+  if(_g3000(3000))return <Crea3000 {...{name,setName,max:_max850,cognome:_cog850,padre:_pad850,legacyBonus,nation,setNation,avatarId,setAvatarId,avs:_avs850,volti:_cand23,volto:voltoScelto,voltoVar,setVoltoVar,piede:_piede369,setPiede:_no369?null:setPiede369,fis:_no369?null:_fis369,dreamClub,setDreamClub,challengeId,setChallengeId,onBack,go}}/>;/* [giro 3000] */
   const perPage=10;const totalPages=Math.ceil(_avs850.length/perPage);const pageAvatars=_avs850.slice(page*perPage,(page+1)*perPage);
   return(
     <div style={{width:"100%"}}>
@@ -855,6 +856,7 @@ function OffersScreen({player,trialStats,onChoose}){
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
   },[offers,selIdx,onChoose]);// eslint-disable-line
+  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:perf>50,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
   return(
     <div className={piena114()/* [giro 114 G184-03] offerte a schermata piena */+" cpm-pc289"/* [giro 289] da PC: colonna compatta e centrata (src/19) */} style={{width:"100%"}}>
       {_g401()&&<Passi401 n={3} lati={_F2794()?44:0}/>}
@@ -927,7 +929,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
      non era ancora avanzato → si rigiocava un provino e il riepilogo ne mostrava 4. I risultati sono cappati a 3
      e l'append ha la guardia. */
   const _res0=(resume&&Array.isArray(resume.res))?resume.res.slice(0,3):[];
-  const[trialNum,setTrialNum]=useState(()=>Math.min(_res0.length,2)),[results,setResults]=useState(()=>_res0),[phase,setPhase]=useState(()=>(_res0.length>=3&&!_no115("20"))?"post":"pre");/* [giro 115 G184-20] tre risultati salvati = si riapre sul riepilogo (che ora resta a schermo), non sul provino 3 */
+  const[trialNum,setTrialNum]=useState(()=>Math.min(_res0.length,2)),[results,setResults]=useState(()=>_res0),[phase,setPhase]=useState(()=>(_res0.length>=3&&!_no115("20"))?"post":_g3000(3001)?"match":"pre");/* [giro 115 G184-20] tre risultati salvati = si riapre sul riepilogo (che ora resta a schermo), non sul provino 3 */
   const[oppList]=useState(()=>{try{if(resume&&Array.isArray(resume.opps)&&resume.opps.length===3){const l=resume.opps.map(id=>TRIAL_OPPONENTS.find(o=>o.id===id)).filter(Boolean);if(l.length===3)return l;}}catch(_e){}return shuffle(TRIAL_OPPONENTS).slice(0,3);});
   useEffect(()=>{try{let _sl=null;try{const _pv=JSON.parse(safeLS.get("cpm-trial-prog")||"null");if(_pv&&Number.isInteger(_pv.slot))_sl=_pv.slot;}catch(_e2){}safeLS.set("cpm-trial-prog",JSON.stringify({ph:"trial",p:initPlayer,tn:trialNum,res:results,opps:oppList.map(o=>o.id),slot:_sl}));}catch(_e){}},[trialNum,results]);// eslint-disable-line — [7.330.0] persistenza avanzamento provini · [7.332.0] lo SLOT dell'envelope precedente si PRESERVA (TrialFlow non conosce currentSlot; perderlo = firma su slot 0 = carriera sovrascritta)
   const opp=oppList[trialNum]||oppList[0];
@@ -985,6 +987,7 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
       :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
     const _react=(_on915&&_m915.k>=3)?["Non la tua giornata migliore. I club però decidono sul totale dei tre provini.","Una prova onesta. I club ora pesano il totale dei tre provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]/* [giro 915] dopo il terzo non ci sono «prossimi provini» */:_on915?["Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.","Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]:_r>=7.5?"Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato.":_r>=6.5?"Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.":_r>=5.5?"Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.":"Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.";
     const _pieno02=!_no115("02"),_rie20=done&&!_no115("20")&&results.length>=3;
+    if(_g3000(3001))return <EsitoProvino3001 key="esito3001" {...{player,club:_granata,n:trialNum+1,last,results,opps:oppList,titolo:_title,misura:_mis915,fine:_rie20,guida:_g55,onAvanti:()=>{if(_rie20)onComplete(results.slice(0,3));else{_g55.fatta("avanti");_avanti2653();}}}}/>;/* [giro 3001] */
     return <div key={_g2653()?"post2653":undefined}/* [giro 2653] riquadro nuovo, non quello della partita riusato: li' LiveMatch, uscendo, toglie `flex` dallo stile e il tasto restava a meta' schermo */ data-cpm="provino-post" data-guida2655={_g55.k||undefined} style={_pieno02?{width:"100%",maxWidth:560,margin:"0 auto",minHeight:"100%",display:"flex",flexDirection:"column"}:{width:"100%",maxWidth:560,margin:"0 auto"}}>{_g55.nodo}{_g427()&&<Altoparlante427/>}{/* [giro 427 PO-690] l'altoparlante fra un provino e l'altro (nella partita c'e' quello della barra) */}
       <div style={_pieno02?{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",gap:4}:undefined}>{/* [giro 115 G184-02] «schermata piena»: il blocco centrale prende l'altezza che avanza, il tasto sta in fondo */}
       <div style={{textAlign:"center",marginBottom:10}}>
@@ -3814,14 +3817,15 @@ const BENVENUTO2794={icon:"🌟",title:"Benvenuto, {name}!",text:"Il tasto bianc
 const PASSI2794=[
   {icon:"🌟",title:"Benvenuto in Korward Elite!",text:"Sei {name}, un giovane talento. In «Adesso» vedi una cosa alla volta: prima quello che devi decidere, poi la prossima partita. Il tasto bianco in basso è sempre la tua prossima mossa."},
   {icon:"🗓️",title:"La stagione in cima",text:"Ogni casella è una settimana: tocca quella che ti interessa per vedere partita e risultato. «Tienila per dopo» lascia una scelta in sospeso fino alla settimana successiva."},
-  {icon:"⚽",title:"Gioca le partite",text:"Quando c'è una partita il tasto diventa «Gioca»: seguila tutta o «Gioca solo i momenti salienti». Quando l'azione arriva a te la partita si ferma: a volte ti sposti con le frecce, poi scegli la giocata."},
-  {icon:"⏩",title:"La freccia va avanti nel tempo",text:"Dopo 2 partite, in basso a destra, compare «Salta settimane»: scegli tu quante. Alle cose piccole risponde il gioco e poi te le racconta; su quelle che contano si ferma. «Simula», sotto la partita, fa giocare solo quella."},
+  {icon:"⚽",title:"Gioca le partite",text:"Seguila tutta o «Gioca solo i momenti salienti». Quando il pallone arriva a te la partita si ferma e scegli tu la giocata."},
+  {icon:"⏩",title:"Vai avanti nel tempo",text:"«Salta settimane», in basso a destra: scegli tu quante. Alle cose piccole risponde il gioco e poi te le racconta; su quelle che contano si ferma."},
   {icon:"🧭",title:"Tu, Squadra, Affari",text:"«Tu»: forma, numeri e storia. «Squadra»: classifica, calendario, coppe e rosa. «Affari»: contratto, offerte e soldi. Opzioni e guida: l'ingranaggio in alto a destra. Buona carriera!"},
 ];
 const _passi2794=()=>_F2794()?PASSI2794:TUTORIAL_STEPS;
-function TutorialOverlay({name,step,onNext,onSkip,rivista}){
+function TutorialOverlay({name,step,onNext,onSkip,rivista,player,onParti,onPassi}){
   /* [giro 2654] all'arrivo in Home una scheda sola; la guida intera (le schede di sempre) si apre dall'ingranaggio */
   const _una2654=_g2654()&&_g922()&&!rivista;
+  if(_una2654&&onParti&&_g3000(3003))return <Arrivo3003 player={player} onParti={onParti} onPassi={onPassi}/>;/* [giro 3003] */
   const s=_una2654?(_F2794()?BENVENUTO2794:BENVENUTO2654):(_passi2794()[step]||_passi2794()[0]);
   const isLast=_una2654||step===_passi2794().length-1;
   const txt=s.text.replace(/\{name\}/g,name||"Campione");
@@ -5022,7 +5026,7 @@ function Filo2794({player,chiave,onCalendario,destra}){
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
 const _RIT2797=new Map();
-function ritaglia2797(url,tinta){const k=url+"|"+tinta;if(_RIT2797.has(k))return _RIT2797.get(k);
+function ritaglia2797(url,tinta,morbido=1){const k=url+"|"+tinta+"|"+morbido;if(_RIT2797.has(k))return _RIT2797.get(k);
   const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{try{const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];
       const mi=i=>Math.min(d[i*4],d[i*4+1],d[i*4+2]),ma=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),metti=(i,da)=>{if(!V[i]&&(mi(i)>222||(da!=null&&mi(i)>165&&ma(i)-mi(i)<16&&Math.abs(mi(i)-mi(da))<=3))/* l'ombra grigia del fondo sfuma piano: si toglie anche lei */){V[i]=1;Q.push(i);}};for(let x=0;x<N;x++){metti(x);metti(x*N);metti(x*N+N-1);}
       while(Q.length){const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}
@@ -5035,12 +5039,12 @@ function ritaglia2797(url,tinta){const k=url+"|"+tinta;if(_RIT2797.has(k))return
         const mx=Math.max(d[j],d[j+1],d[j+2]),mn=Math.min(d[j],d[j+1],d[j+2]);
         if(vic){d[j+3]=Math.round(255*Math.max(0,1-vic*0.16-(mn>150?(mn-150)/130:0)));}
         if((y>N*0.72&&mx>95&&(mx-mn)<mx*0.13)||(y>N*0.6&&mx>140&&(mx-mn)<mx*0.07)){const l=Math.min(1.18,Math.pow(mx/202,2.4));d[j]=Math.min(255,T[0]*l);d[j+1]=Math.min(255,T[1]*l);d[j+2]=Math.min(255,T[2]*l);}}
-      {const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
+      for(let m=0;m<morbido;m++){const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
       g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
-function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style}){const[u,setU]=useState(null),[,rif]=useState(0);
+function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style,voltoId=null}){const[u,setU]=useState(null),[,rif]=useState(0);
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
-  const url=chiave?voltoUrl(tipo,chiave):null;useEffect(()=>{let vivo=true;setU(null);if(url)ritaglia2797(url,tinta).then(x=>{if(vivo)setU(x||false);});return()=>{vivo=false;};},[url,tinta]);
+  const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url)ritaglia2797(url,tinta,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo)setU(x||false);});return()=>{vivo=false;};},[url,tinta]);
   if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* la tribuna di sera nei colori del club: sta dietro alle testate e ai momenti */
 const _TRIB2797={};
@@ -5537,3 +5541,112 @@ function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){albero=disegni279
     if(v==="torneo")return nudo("s24-s");
     return nudo("coppe340-storico");};
   return(<div className="f2796" data-cpm="coppe2796" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:_sb(SP.sm)}}><GruppoCtx235.Provider value={true}>{pagina()}</GruppoCtx235.Provider></div>);}
+
+/* ===== [giri 3000-3004 · PO-3227-3231, Antonio 26/12 «Tutti wizard iniziali-guida devono essere rivisti»] I PRIMI PASSI NELLA GRAFICA DEL FILO.
+   Una cosa alla volta, a tutto schermo: in alto il luogo disegnato e chi sei, in basso poche parole e un tasto solo.
+   3000 creazione in due schermate (volto e nome · nazione, piede e il facoltativo) · 3001 provini: niente scheda prima della pre-partita, vigilia ed esito
+   corti · 3002 offerte: si tocca un club, si firma in fondo · 3003 arrivo: benvenuto e apertura di stagione insieme · 3004 guida in partita piu' corta e
+   una riga alla prima visita di Tu, Squadra e Affari. Vale solo col filo (`_F2794`): le schermate di prima restano per il banco. Chi ha una carriera
+   avviata non vede niente di nuovo (tutorialDone). Rossi window.__CPM_NO_G3000 … 3004. Guardiano primi-passi-3000. */
+function _g3000(n){try{return _F2794()&&!window["__CPM_NO_G"+n];}catch(_e){return false;}}
+const _GRANATA3000={c:"#7a1f2b",c2:"#e8c98f"};
+/* l'altezza che si vede davvero: con la tastiera aperta il tasto resta sopra i tasti */
+function useAlto3000(){const vv=typeof window!=="undefined"&&window.visualViewport;const[h,setH]=useState(null);
+  useEffect(()=>{if(!vv)return;const f=()=>setH(vv.height<window.innerHeight-60?Math.round(vv.height):null);vv.addEventListener("resize",f);return()=>vv.removeEventListener("resize",f);},[]);// eslint-disable-line
+  return h;}
+/* la schermata: `sopra` = il disegno in primo piano (si restringe da solo), `children` = scelte, `piede` = il tasto */
+function Scena3000({cpm,luogo,club,passo,tot,indietro,occhiello,titolo,sotto,sopra,children,piede,z=60,dati}){const alto=useAlto3000(),c=club||_GRANATA3000;
+  return(<div data-cpm={cpm} {...(dati||{})} style={{position:"fixed",top:0,left:0,right:0,...(alto?{height:alto}:{bottom:0}),zIndex:z,background:sfondo2797(luogo,c),color:TINTE.testo,overflow:"hidden"}}>
+    <div style={{height:"100%",maxWidth:480,margin:"0 auto",boxSizing:"border-box",padding:"calc(14px + env(safe-area-inset-top,0px)) 18px calc(14px + env(safe-area-inset-bottom,0px))",display:"flex",flexDirection:"column",overflowY:"auto"}}>
+      <div style={{display:"flex",alignItems:"center",gap:SP.md,minHeight:44,flexShrink:0,paddingRight:56}}>
+        {indietro&&<button type="button" data-cpm="indietro3000" onClick={indietro} aria-label="Indietro" className="cpm-press cpm-focus" style={{width:44,height:44,flexShrink:0,padding:0,borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.22)",background:"rgba(10,12,18,0.6)",color:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>}
+        {tot>1&&<span data-cpm="passi3000" role="img" aria-label={"Passo "+passo+" di "+tot} style={{display:"flex",gap:6,flex:1}}>{Array.from({length:tot},(_,i)=><i key={i} style={{flex:1,height:5,borderRadius:RAD.pill,background:i<passo?TINTE.oro:"rgba(255,255,255,0.28)"}}/>)}</span>}
+      </div>
+      <div style={{flex:"1 1 0",minHeight:alto?0:"min(120px,12vh)",display:"flex",flexDirection:"column",justifyContent:"flex-end",alignItems:"center",overflow:"hidden"}}>{sopra}</div>
+      <div style={{flexShrink:0,position:"relative",zIndex:0}}>
+        <i aria-hidden="true" style={{position:"absolute",zIndex:-1,left:-18,right:-18,top:-44,bottom:"calc(-14px - env(safe-area-inset-bottom,0px))",pointerEvents:"none",background:"linear-gradient(rgba(10,12,18,0),rgba(10,12,18,0.86) 84px)"}}/>
+        {occhiello&&<div style={{...fsTV(FS.small,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TINTE.oro,marginTop:SP.sm}}>{occhiello}</div>}
+        {titolo&&<h1 style={{...fsTV(FS.display,FW.black),lineHeight:1.05,margin:"2px 0 0",color:TINTE.testo,overflowWrap:"anywhere"}}>{titolo}</h1>}
+        {sotto&&<p style={{fontSize:FS.bodyLg,lineHeight:1.4,margin:"6px 0 0",color:TINTE.testo}}>{sotto}</p>}
+        {children}
+        {piede&&<div style={{position:"sticky",bottom:0,zIndex:1,background:"linear-gradient(rgba(10,12,18,0),rgba(10,12,18,0.9) 14px)",paddingTop:SP.sm,marginTop:SP.sm,display:"flex",flexDirection:"column",gap:SP.sm}}>{piede}</div>}
+      </div>
+    </div></div>);}
+const Tasto3000=({cpm,onClick,off,secondo,children,sotto,dati})=><button type="button" data-cpm={cpm} {...(dati||{})} onClick={onClick} disabled={!!off} className="cpm-press cpm-focus" style={{width:"100%",minHeight:secondo?48:58,padding:"9px 16px",borderRadius:RAD.lg,cursor:off?"default":"pointer",fontFamily:"inherit",...(secondo?{border:"1px solid rgba(255,255,255,0.24)",background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontSize:FS.bodyLg,fontWeight:FW.semibold}:{border:0,background:off?TINTE.tasto:TINTE.testo,color:off?TINTE.sec:TINTE.bg,...fsTV(FS.title,FW.black),lineHeight:1.15})}}>{children}{sotto&&<span style={{display:"block",fontFamily:"'Barlow','Segoe UI',sans-serif",fontSize:FS.small,fontWeight:FW.medium,letterSpacing:0,textTransform:"none",lineHeight:1.3,marginTop:2,opacity:.85}}>{sotto}</span>}</button>;
+const Busto3000=({chiave,voltoId,tinta,max=330})=>{const rif=useRef(null),[h,setH]=useState(0);
+  React.useLayoutEffect(()=>{const e=rif.current;if(!e)return;const f=()=>setH(Math.max(0,Math.min(max,e.clientHeight,e.clientWidth)));f();if(typeof ResizeObserver==="undefined")return;const ro=new ResizeObserver(f);ro.observe(e);return()=>ro.disconnect();},[max]);
+  return <div ref={rif} style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>{h>40&&<Volto2797 tipo="giocatore" chiave={chiave} voltoId={voltoId} tinta={tinta} h={h} style={{WebkitMaskImage:"linear-gradient(#000 82%,transparent)",maskImage:"linear-gradient(#000 82%,transparent)"}}/>}</div>;};
+/* ---- 3000 · la creazione ---- */
+function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,avatarId,setAvatarId,avs,volti,volto,voltoVar,setVoltoVar,piede,setPiede,fis,dreamClub,setDreamClub,challengeId,setChallengeId,onBack,go}){
+  const[passo,setPasso]=useState(1),[apri,setApri]=useState(null),[cerca,setCerca]=useState(""),c=_GRANATA3000,ok=!!name.trim(),N=volti.length;
+  const gira=d=>setVoltoVar(v=>((v+d)%N+N)%N);
+  const freccia=(d,t)=><button type="button" data-cpm={"volto3000-"+(d>0?"dopo":"prima")} aria-label={t} onClick={()=>gira(d)} className="cpm-press cpm-focus" style={{position:"absolute",top:"50%",marginTop:-26,[d>0?"right":"left"]:0,width:52,height:52,padding:0,borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.24)",background:"rgba(10,12,18,0.6)",color:TINTE.testo,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d>0?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}/></svg></button>;
+  const sopra=<div style={{position:"relative",flex:"1 1 0",minHeight:0,width:"100%",display:"flex"}}><Busto3000 chiave={"avatar-"+avatarId} voltoId={volto} tinta={c.c}/>{passo===1&&N>1&&<>{freccia(-1,"Volto precedente")}{freccia(1,"Volto successivo")}</>}</div>;
+  if(passo===1)return(<Scena3000 cpm="crea3000" dati={{"data-passo":1}} luogo="spogliatoio" club={c} passo={1} tot={2} indietro={onBack} sopra={sopra} titolo={padre?"Tuo figlio":"Chi sei?"}
+    piede={<Tasto3000 cpm="crea-avanti-v2" off={!ok} onClick={()=>setPasso(2)}>{ok?"Avanti":"Scrivi il tuo nome"}</Tasto3000>}>
+    <div data-cpm="aspetti3000" role="group" aria-label="Aspetto" style={{display:"flex",gap:6,overflowX:"auto",margin:"10px -18px 0",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:null} tinta={c.c} h={54}/></button>);})}</div>
+    <style>{`#cpm-nome401:focus{border-color:${TINTE.oro}!important;box-shadow:none!important}`}</style>
+    <input id="cpm-nome401" name="cpm-hero-name" aria-label="Il tuo nome" value={name} maxLength={max} placeholder="Il tuo nome" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}}
+      style={{width:"100%",boxSizing:"border-box",minHeight:56,marginTop:10,padding:"8px 16px",borderRadius:RAD.lg,border:"2px solid "+(ok?"rgba(255,255,255,0.3)":TINTE.oro),background:"rgba(10,12,18,0.82)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,fontWeight:FW.bold,textAlign:"center"}}/>
+    {(padre||name.length>=max)&&<div style={{marginTop:6,fontSize:FS.small,textAlign:"center",color:TINTE.testo}}>{padre?<>Cognome: <b>{cognome}</b>, come tuo padre</>:"È il nome più lungo che ci sta"}</div>}
+  </Scena3000>);
+  const sfida=challengeId?CHALLENGES.find(x=>x.id===challengeId):null;
+  const extra=(k,t,v,invito)=><button type="button" data-cpm={"extra3000-"+k} onClick={()=>setApri(k)} className="cpm-press cpm-focus" style={{flex:invito?"1.7 1 0":"1 1 0",minWidth:0,minHeight:52,padding:"7px 12px",borderRadius:RAD.md,border:"1px solid "+(invito?TINTE.oro:"rgba(255,255,255,0.2)"),background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.2}}>{t}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.25,color:v?TINTE.oro:TINTE.sec,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:v?"nowrap":"normal"}}>{v||invito||"Facoltativo"}</span></button>;
+  const et={display:"block",fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo,margin:"14px 0 6px"};
+  return(<><Scena3000 cpm="crea3000" dati={{"data-passo":2}} luogo="citta" club={c} passo={2} tot={2} indietro={()=>setPasso(1)} sopra={sopra} titolo={"Piacere, "+name.trim().split(/\s+/)[0]}
+    piede={<Tasto3000 cpm="crea-inizia3000" onClick={go} sotto="Tre partite davanti agli osservatori">Inizia i provini</Tasto3000>}>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:SP.md}}>
+      <label style={{minWidth:0}}><span style={et}>Nazionalità</span><select data-cpm="crea-nazione" value={nation} disabled={!!padre} onChange={e=>setNation(e.target.value)} style={{width:"100%",minHeight:50,padding:"8px 10px",borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.bold}}>{NATIONS.map(n=><option key={n}>{n}</option>)}</select></label>
+      {setPiede&&<div style={{minWidth:0}}><span style={et}>Piede preferito</span><div data-cpm="crea-piede369" role="group" aria-label="Piede preferito" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:4,padding:3,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup}}>{[["L","Sinistro"],["R","Destro"]].map(([k,t])=>{const sel=piede===k;return <button key={k} type="button" data-piede={k} aria-pressed={sel} onClick={()=>setPiede(k)} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 2px",border:0,borderRadius:RAD.sm,background:sel?TINTE.testo:"transparent",color:sel?TINTE.bg:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>{t}</button>;})}</div></div>}
+    </div>
+    <div style={{display:"flex",gap:SP.sm,marginTop:14}}>{extra("sogno","Squadra del cuore",dreamClub&&dreamClub.n,"Il tuo agente partirà da qui")}{extra("sfida","Sfida in più",sfida&&sfida.name)}</div>
+    {(padre||legacyBonus)&&<p data-cpm={padre?"figlio850-testa":undefined} style={{fontSize:FS.small,lineHeight:1.4,margin:"10px 0 0",color:TINTE.testo}}>{padre?"Figlio di "+padre.nome+", "+padre.gol+" gol in "+padre.presenze+" presenze.":"Eredità "+legacyBonus.label+"."}{legacyBonus&&legacyBonus.statBoost?" Parti con +"+legacyBonus.statBoost+" in tutti gli attributi.":""}</p>}
+  </Scena3000>
+  {apri==="sogno"&&<Modal open cpm="sogno3000" title="Squadra del cuore" onClose={()=>setApri(null)} quadro={{luogo:"stadio",chi:null}} footer={<Btn fw onClick={()=>setApri(null)}>{dreamClub?"Fatto":"Chiudi"}</Btn>}>
+    <input aria-label="Cerca una squadra" value={cerca} onChange={e=>setCerca(e.target.value)} placeholder="Cerca una squadra" style={{width:"100%",boxSizing:"border-box",minHeight:46,padding:"8px 12px",borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.inc,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.bodyLg,marginBottom:SP.sm}}/>
+    <div data-cpm="sogni155" style={{height:270,overflowY:"auto",display:"flex",flexDirection:"column",gap:6}}>{CLUBS.filter(x=>!x.isU18&&(!cerca||(x.n+" "+x.a).toLowerCase().includes(cerca.toLowerCase()))).sort((a,b)=>b.p-a.p).map(x=>{const sel=dreamClub&&dreamClub.id===x.id;return(<button key={x.id} type="button" aria-pressed={!!sel} onClick={()=>setDreamClub(sel?null:x)} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:48,padding:"6px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}><TeamBadge team={x} size={30}/><b style={{flex:1,minWidth:0,fontSize:FS.body}}>{x.n}</b><span style={{fontSize:FS.small,color:TINTE.sec}}>{x.lg}</span></button>);})}</div></Modal>}
+  {apri==="sfida"&&<Modal open cpm="sfida3000" title="Una sfida in più" onClose={()=>setApri(null)} quadro={{luogo:"campo",chi:null}} footer={<Btn fw onClick={()=>setApri(null)}>{sfida?"Fatto":"Chiudi"}</Btn>}>
+    <div style={{display:"flex",flexDirection:"column",gap:6}}>{CHALLENGES.map(x=>{const sel=challengeId===x.id;return(<button key={x.id} type="button" aria-pressed={sel} onClick={()=>setChallengeId(sel?null:x.id)} className="cpm-press cpm-focus" style={{padding:"10px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",textAlign:"left"}}><b style={{display:"block",fontSize:FS.body}}>{x.name}</b><span style={{display:"block",fontSize:FS.small,lineHeight:1.35}}>{x.desc}</span></button>);})}</div></Modal>}</>);
+}
+/* ---- 3001 · i provini: la vigilia e l'esito ---- */
+function Vigilia3001({n,casa,ospite,stadio,cielo,ora,onGioca,onSolo,testi,onStudia,guardia}){const nomi=["Primo provino","Secondo provino","Ultimo provino"];
+  const S=t=><div style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><div style={{display:"flex",justifyContent:"center",filter:"drop-shadow(0 8px 14px rgba(0,0,0,.5))"}}><TeamBadge team={t} size={104}/></div><div style={{...fsTV(FS.subhead,FW.bold),lineHeight:1.15,marginTop:10,color:TINTE.testo,overflowWrap:"anywhere"}}>{t.name||t.n}</div></div>;
+  return(<div onClickCapture={guardia}><Scena3000 cpm="vigilia3001" luogo="stadio" club={_GRANATA3000} passo={n+1} tot={3} occhiello={nomi[n]||nomi[2]} titolo={["Fatti vedere","Conferma chi sei","Convincili adesso"][n]||"Fatti vedere"}
+    sotto={n===0?"Gli osservatori guardano gol, assist e voto. Dopo tre provini arrivano i club.":n===1?"Ti hanno notato. Ancora una prova così e i club si muovono.":"È l'ultima occasione prima delle offerte."}
+    sopra={<div style={{width:"100%",display:"flex",alignItems:"flex-start",gap:SP.sm,margin:"auto 0"}}>{S(casa)}<span aria-hidden="true" style={{...fsTV(FS.h,FW.black),color:TINTE.oro,marginTop:38}}>VS</span>{S(ospite)}</div>}
+    piede={<><Tasto3000 cpm="gioca-336" onClick={onGioca} sotto={testi.gioca}>Gioca la partita</Tasto3000>
+      {onSolo&&<Tasto3000 secondo cpm="solo-243" dati={{"data-pesante213":""}} onClick={onSolo} sotto={testi.solo}>Gioca solo i momenti salienti</Tasto3000>}
+      {onStudia&&<button type="button" data-cpm="analisi-392" onClick={onStudia} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Studia l'avversario ›</button>}</>}>
+    <div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:SP.sm}}>{[stadio,cielo,"ore "+ora].filter(Boolean).join(" · ")}</div></Scena3000></div>);}
+function EsitoProvino3001({player,club,n,last,results,opps,titolo,misura,fine,guida,onAvanti}){const v=x=>String(x).replace(".",",");
+  const dato=(t,x,k)=><div {...(k?{"data-g2655":k}:{})} style={{flex:"1 1 0",textAlign:"center",padding:"10px 4px",borderRadius:RAD.md,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)"}}><b className="cpm-num" style={{display:"block",...fsTV(FS.displayLg,FW.black),lineHeight:1,color:TINTE.testo}}>{x}</b><span style={{fontSize:FS.small,color:TINTE.testo}}>{t}</span></div>;
+  return(<><Scena3000 cpm="provino-post" dati={{"data-guida2655":guida.k||undefined}} luogo="stadio" club={club} passo={n} tot={3} sopra={<Busto3000 chiave={player.name} voltoId={player.voltoEroe} tinta={club.c}/>}
+    occhiello={fine?"Provini finiti":"Provino "+n+" di 3 finito"} titolo={titolo} sotto={misura}
+    piede={<Tasto3000 cpm={fine?"provini-offerte":"provino-avanti3001"} dati={fine?undefined:{"data-g2655":"avanti"}} onClick={onAvanti}>{fine?"Vedi le offerte":n===1?"Vai al secondo provino":"Vai all'ultimo provino"}</Tasto3000>}>
+    {fine?<div data-cpm="provini-riepilogo" style={{marginTop:SP.md,borderRadius:RAD.md,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)",padding:"2px 14px"}}>{results.slice(0,3).map((r,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:40,borderTop:i?"1px solid rgba(255,255,255,0.12)":0,fontSize:FS.body}}><span style={{flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{opps[i]?opps[i].n:"Provino "+(i+1)}</span><span className="cpm-num" style={{whiteSpace:"nowrap"}}>{(r.goals||0)+" gol, "+(r.assists||0)+" assist"}</span><b className="cpm-num" style={{minWidth:34,textAlign:"right",color:TINTE.oro}}>{v(r.rating)}</b></div>)}</div>
+      :<div style={{display:"flex",gap:SP.sm,marginTop:SP.md}}>{dato("Gol",last.goals||0)}{dato("Assist",last.assists||0)}{dato("Voto",v(last.rating),"voto-finale")}</div>}
+  </Scena3000>{guida.nodo}</>);}
+/* ---- 3002 · le offerte ---- */
+function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(/ U18$/,"");
+  const riga=(t,x)=><div style={{display:"flex",gap:SP.sm,fontSize:FS.body,lineHeight:1.4}}><span style={{width:72,flexShrink:0,color:TINTE.sec}}>{t}</span><span style={{minWidth:0}}>{x}</span></div>;
+  return(<Scena3000 cpm="offerte3002" luogo="ufficio" club={{c:s.c,c2:s.c2}} sopra={<Busto3000 chiave={player.name} voltoId={player.voltoEroe} tinta={s.c}/>} titolo={offers.length+" club ti vogliono"}
+    sotto={gol+" gol e media "+media+" nei provini."+(forti?" Sono fra i più forti.":"")}
+    piede={<Tasto3000 cpm="firma3002" dati={{"data-pesante213":""}} onClick={()=>onChoose(s,prom[offers.indexOf(s)])}>{"Firma con "+nome(s)}</Tasto3000>}>
+    <div role="radiogroup" aria-label="Scegli il club" style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>{offers.map((c,i)=>{const on=i===offers.indexOf(s),p=prom[i];return(
+      <button key={c.id} type="button" role="radio" aria-checked={on} data-cpm="offerta915" onClick={()=>setSel(i)} className="cpm-press cpm-focus" style={{width:"100%",padding:"10px 14px",borderRadius:RAD.lg,border:"2px solid "+(on?TINTE.oro:"rgba(255,255,255,0.16)"),background:on?"rgba(16,20,29,0.9)":"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
+        <span style={{display:"flex",alignItems:"center",gap:SP.md}}><TeamBadge team={c} size={on?54:42}/><span style={{flex:1,minWidth:0}}><b style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15}}>{nome(c)}</b><span style={{display:"block",fontSize:FS.small,color:TINTE.testo,lineHeight:1.35}}>{c.lg+(vivaio&&c.id===vivaio?" · il club di tuo padre":"")}</span></span>
+          {i===top&&<b style={{fontSize:FS.small,color:TINTE.oro,flexShrink:0}}>Il più forte</b>}</span>
+        {on&&p&&<span style={{display:"block",marginTop:SP.sm,paddingTop:SP.sm,borderTop:"1px solid rgba(255,255,255,0.14)"}}>{riga("Tu",<b>{p.titolare?"Titolare dalla prima":"Parti dalla panchina"}</b>)}{p.mister&&riga("Mister",String(p.mister.name).replace(/^Mister /,"")+", "+String(p.mister.style||"").toLowerCase())}{p.stadio&&riga("Stadio",(p.stadio.cap||0).toLocaleString("it-IT")+" posti")}{riga("Crescita","+"+p.crescita+"% in allenamento")}</span>}
+      </button>);})}</div></Scena3000>);}
+/* ---- 3003 · l'arrivo: benvenuto e apertura di stagione in una schermata ---- */
+function Arrivo3003({player,onParti,onPassi}){const c=player.club||{},ob=(player.seasonObjectives||[]).slice(0,2);
+  const r=(ico,t,x)=><div style={{display:"flex",gap:SP.md,alignItems:"flex-start",padding:"9px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{color:TINTE.oro,flexShrink:0,marginTop:1}}><Ico2797 k={ico} d={24}/></span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{x}</span></span></div>;
+  return(<Scena3000 cpm="arrivo3003" z={9999} luogo="spogliatoio" club={c} sopra={<Busto3000 chiave={player.name} tinta={c.c||"#8e1f33"}/>} occhiello={c.n||c.name} titolo={"Benvenuto, "+String(player.name||"").split(/\s+/)[0]}
+    piede={<><Tasto3000 cpm="arrivo3003-via" onClick={onParti}>Inizia la stagione</Tasto3000><Tasto3000 secondo cpm="arrivo3003-passi" onClick={onPassi}>Prima scelgo maglia e presentazione</Tasto3000></>}>
+    <div style={{marginTop:SP.md}}>{ob.length>0&&r("coppe","Il presidente ti chiede",ob.map(o=>o.label).join(" · "))}{r("spogliatoio","La tua maglia","Numero "+(player.jerseyNum||10))}{r("fulmine","Cosa fare","Tocca sempre il tasto bianco in basso: è la tua prossima mossa.")}</div></Scena3000>);}
+/* ---- 3004 · una riga alla prima visita di una scheda, solo nella prima stagione ---- */
+const PRIMA3004={tu:"Qui ci sei tu: forma, attributi e storia.",squadra:"Qui trovi classifica, calendario, coppe e compagni.",affari:"Qui ci sono contratto, offerte e soldi."};
+function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useState(()=>{try{return _g3000(3004)&&(player.season||1)===1&&(player.week||1)<=8&&player.tutorialDone===true&&localStorage.getItem(ch)!=="1";}catch(_e){return false;}});
+  useEffect(()=>{if(su)try{localStorage.setItem(ch,"1");}catch(_e){}},[]);// eslint-disable-line
+  if(!su||!PRIMA3004[k])return null;
+  return(<div data-cpm="prima3004" style={{display:"flex",alignItems:"center",gap:SP.md,padding:"4px 4px 4px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TINTE.sup,color:TINTE.testo,fontSize:FS.body,lineHeight:1.35}}><span style={{flex:1}}>{PRIMA3004[k]}</span><button type="button" aria-label="Chiudi il suggerimento" onClick={()=>setSu(false)} className="cpm-press cpm-focus" style={{minWidth:44,minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,cursor:"pointer"}}>×</button></div>);}

@@ -150,7 +150,7 @@ const TESTI929={
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In basso a destra c'è la freccia «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
-  const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. La freccia dorata in basso salta le settimane tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
+  const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. «Salta settimane», in basso a destra, passa quelle tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
   return <div data-cpm="sugg929" data-sugg929={k} data-pausa417ok="" role="dialog" aria-label={t.titolo} onClick={onChiudi}
     style={{position:dentro?"absolute":"fixed",inset:0,zIndex:dentro?31:9990,background:"rgba(5,8,20,0.62)",display:"flex",alignItems:sopra?"flex-start":"flex-end",justifyContent:"center",padding:sopra?"calc(16px + env(safe-area-inset-top,0px)) 16px 16px":"16px 16px calc(24px + env(safe-area-inset-bottom,0px))",cursor:"pointer"}}>
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
@@ -186,22 +186,27 @@ const LEZIONI2655=[
   {id:"avanti",fai:true,porta:true,attende:true,sel:'[data-g2655="avanti"]',testo:()=>"Dopo ogni partita vedi com'è andata. Poi tocca qui per andare avanti."},
   {id:"fiducia",porta:true,attende:true,sel:'[data-cpm="gradini235-home"] > *:first-child',rit:700,testo:()=>"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
 ];
+/* [giro 3004 · PO-3231] nel filo la guida e' piu' corta: numero e rischio stanno sulla stessa riga e si spiegano insieme; il voto e' gia' spiegato
+   dall'esito e il tasto per andare avanti e' l'unico della schermata. Rosso __CPM_NO_G3004 = le dodici di prima. */
+const _corta3004=()=>typeof _g3000==="function"&&_g3000(3004);
+const _TESTI3004={numero:"Il numero è la tua bravura: più è alto, più spesso riesce. Accanto leggi rischio e premio.",tempo:"Questa barra è il tempo per scegliere. Quando finisce, arriva l'avversario.",energia:"Questa è la tua energia. Quando è bassa, la palla ti arriva meno spesso."};
+const lezioni2655=()=>_corta3004()?LEZIONI2655.filter(x=>!["rischio","voto","avanti"].includes(x.id)).map(x=>_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x):LEZIONI2655;
 const CHIAVE2655="cpm-guida2655";
 const leggi2655=()=>{try{const s=JSON.parse(localStorage.getItem(CHIAVE2655)||"null");return s&&typeof s==="object"?{...s,visti:s.visti||{}}:null;}catch(_e){return null;}};
 const scrivi2655=s=>{try{localStorage.setItem(CHIAVE2655,JSON.stringify(s));}catch(_e){}try{window.dispatchEvent(new Event("cpm2655"));}catch(_e){}};
 const avvia2655=()=>{if(_g2655()&&!leggi2655())scrivi2655({attiva:true,visti:{}});};/* primo provino di chi non l'ha mai vista */
-const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera?{voto:true,avanti:true}:{},tot:carriera?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
+const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera&&!_corta3004()?{voto:true,avanti:true}:{},tot:carriera&&!_corta3004()?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
 /* pronte: le lezioni che adesso hanno senso, decise da chi chiama; scena: chiave della scena in corso */
 function useGuida2655(pronte,scena,dati){
   const [st,setSt]=React.useState(leggi2655);const [salta,setSalta]=React.useState({});const [bene,setBene]=React.useState(null);const [su,setSu]=React.useState(null);
   React.useEffect(()=>{const f=()=>setSt(leggi2655());window.addEventListener("cpm2655",f);return()=>window.removeEventListener("cpm2655",f);},[]);
   React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1500);return()=>clearTimeout(t);},[bene]);
   const viva=_g2655()&&!!st&&!!st.attiva&&!st.saltata;const visti=(st&&st.visti)||{};
-  const l=viva?LEZIONI2655.find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
-  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!LEZIONI2655.every(x=>v[x.id])});if(parola)setBene(parola);
+  const l=viva?lezioni2655().find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
+  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!lezioni2655().every(x=>v[x.id])});if(parola)setBene(parola);
     try{if(window.__CPM_G2655)window.__CPM_G2655.push({fatta:id,t:Date.now()});}catch(_e){}};
   const chiudi=()=>{scrivi2655({...(leggi2655()||{visti:{}}),attiva:false,saltata:true});setBene("Guida saltata. La ritrovi quando metti in pausa.");};
-  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||LEZIONI2655.length;
+  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||lezioni2655().length;
   const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
     {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;

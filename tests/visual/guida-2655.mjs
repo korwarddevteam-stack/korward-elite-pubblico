@@ -61,10 +61,10 @@ async function segui(p, fino, ms, lista = viste) { const t0 = Date.now(); let ul
     else await tocca(p, { re: 'risultati provino|^continua|^avanti|^salta|inizia il provino' }) || await tocca(p, { sel: INTERA ? '[data-cpm="gioca-336"]' : '[data-cpm="solo-243"]' });
     await sleep(350); } return false; }
 const vedeFine = p => p.evaluate(() => !!document.querySelector('[data-cpm="provino-post"]'));
-const VOLUTE = ['inizio', 'mossa', 'scegli', 'numero', 'rischio', 'scelta', 'esito', 'energia', 'tempo', 'voto', 'avanti'];
+const VOLUTE = ['inizio', 'mossa', 'scegli', 'numero', 'rischio', 'scelta', 'esito', 'energia', 'tempo', 'voto', 'avanti'].filter(x => process.env.CPM_FILO !== '1' || !['rischio', 'voto', 'avanti'].includes(x)/* [giro 3004] col filo la guida e' di 9 lezioni */);
 try {
   console.log('1) il primo provino seguendo la guida'); let p = await apri();
-  await segui(p, async () => viste.includes('avanti') || ((await vedeFine(p)) && !(await p.evaluate(() => document.querySelector('[data-cpm="provino-post"]')?.dataset.guida2655))), ROSSO ? 200000 : 1200000/* [giro 2760] su macchine lente 700 s finivano a partita in corso */);
+  await segui(p, async () => viste.includes('avanti') || process.env.CPM_FILO === '1' && VOLUTE.every(x => viste.includes(x)) || ((await vedeFine(p)) && !(await p.evaluate(() => document.querySelector('[data-cpm="provino-post"]')?.dataset.guida2655))), ROSSO ? 200000 : 1200000/* [giro 2760] su macchine lente 700 s finivano a partita in corso */);
   if (FOTO) await p.screenshot({ path: `${FOTO}/80-fine-primo.jpg`, type: 'jpeg', quality: 86 }); console.log(`  fine del primo provino: fase ${await fase(p)}, guida ${await p.evaluate(() => localStorage.getItem('cpm-guida2655'))}`);
   const primo = [...viste]; no('D', ['inizio', 'numero', 'rischio', 'scelta', 'esito', 'voto', 'avanti'].every(x => primo.includes(x)), `primo provino: ${primo.join(' · ') || 'nessuna lezione'}`);
   if (!ROSSO && primo.length < VOLUTE.length) { console.log('2) le lezioni rimaste nel secondo provino'); await segui(p, async () => VOLUTE.every(x => viste.includes(x)), 260000); }

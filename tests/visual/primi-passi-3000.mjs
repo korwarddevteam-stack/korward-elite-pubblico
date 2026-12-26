@@ -1,0 +1,57 @@
+/* [giri 3000-3004, Antonio 26/12 «Tutti wizard iniziali-guida devono essere rivisti»] I PRIMI PASSI NELLA GRAFICA DEL FILO. Sul telefono, coi tocchi veri:
+   creazione in due schermate (senza nome non si passa, Indietro del telefono torna al passo prima, il facoltativo si apre e si richiude) → subito la vigilia
+   del primo provino · riepilogo del terzo provino → offerte → firma → arrivo → Home in tre tocchi · la riga di spiegazione di Tu, Squadra e Affari esce una
+   volta sola, mai a chi ha gia' una carriera. In ogni schermata nuova: niente da scorrere, tasti alti almeno 44 px e dentro lo schermo.
+   ROSSO CPM_ROSSO=1 (__CPM_NO_G3000…3004): tornano le schermate di prima. CPM_VP=360x640 · CPM_TESTO=30 · CPM_FOTO=cartella. */
+import fs from 'node:fs';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const ROSSO = process.env.CPM_ROSSO === '1', TG = process.env.CPM_TESTO || '', FOTO = process.env.CPM_FOTO || '', [W, H] = (process.env.CPM_VP || '384x758').split('x').map(Number);
+const srv = await startServer(), url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?filo=1`, b = await launchBrowser(), cad = [], errori = [];
+const ok = (c, t) => { console.log((c ? '  ✓ ' : '  ✗ ') + t); if (!c) cad.push(t); return c; };
+if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
+async function apri(ls, riepilogo) {
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p); p.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
+  await p.addInitScript(([ls, r, rosso, tg]) => { window.__CPM_GLB = false; if (rosso) for (const n of [3000, 3001, 3002, 3003, 3004]) window['__CPM_NO_G' + n] = 1; if (r) window.__CPM_RIEPILOGO915 = 1;
+    if (!sessionStorage.getItem('p3000')) { sessionStorage.setItem('p3000', '1'); localStorage.setItem('cpm-intro-seen', '1'); if (tg) localStorage.setItem('cpm-testo-grande', tg); for (const k in ls) localStorage.setItem(k, ls[k]); } }, [ls, !!riepilogo, ROSSO, TG]);
+  await p.goto(url, { waitUntil: 'load', timeout: 120000 }); return p; }
+const c = n => `[data-cpm="${n}"]`, c_e = (p, s, t = 15000) => p.waitForSelector(s, { timeout: ROSSO ? 5000 : t }).then(() => true).catch(() => false);
+const tocca = async (p, s) => { await sleep(900); await p.tap(s); };/* un tasto comparso sotto il dito non prende il tocco per ~0,8 s (giro 1935, voluto) */
+async function misura(p, nome, cpm) { await sleep(700); if (FOTO) await p.screenshot({ path: `${FOTO}/${nome}.png` });
+  const r = await p.evaluate(q => { const e = document.querySelector(q), f = e.firstElementChild, k = [...e.querySelectorAll('button')].filter(x => x.offsetWidth && !x.closest('[data-cpm="aspetti3000"]')).map(x => { const r = x.getBoundingClientRect(); return [x.innerText.slice(0, 20) || x.getAttribute('aria-label'), Math.round(r.height), r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1]; });
+    return { sc: f.scrollHeight - f.clientHeight, lar: document.documentElement.scrollWidth - innerWidth, bassi: k.filter(x => x[1] < 44), fuori: k.filter(x => x[2]) }; }, c(cpm));
+  /* col testo piu' grande su un telefono basso il testo puo' scorrere, il tasto resta comunque in vista */ ok((r.sc <= 1 || TG && H < 700) && r.lar <= 0 && !r.bassi.length && !r.fuori.length, `${nome}: tutto in una schermata, tasti raggiungibili ${JSON.stringify(r)}`); }
+/* A · creazione */
+let p = await apri({}), prova = null;
+await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].filter(e => e.offsetWidth && /nuova carriera/i.test(e.innerText)).pop(); if (x) x.click(); return !!document.querySelector('#cpm-nome401'); }, null, { timeout: 90000, polling: 1200 });
+if (ok(await c_e(p, c('crea3000')), 'A la creazione nuova si apre')) {
+  await misura(p, 'creazione-1', 'crea3000'); ok(await p.$eval(c('crea-avanti-v2'), e => e.disabled), 'A senza nome non si passa');
+  const v0 = await p.evaluate(() => document.querySelector('[data-cpm="crea3000"] [data-cpm="volto2797"] img,[data-cpm="crea3000"] img')?.src); await tocca(p, c('volto3000-dopo')); await sleep(1200);
+  ok(v0 !== await p.evaluate(() => document.querySelector('[data-cpm="crea3000"] [data-cpm="volto2797"] img,[data-cpm="crea3000"] img')?.src), 'A la freccia cambia il volto');
+  await p.fill('#cpm-nome401', 'Leo Prova'); await tocca(p, c('crea-avanti-v2')); await c_e(p, c('crea-inizia3000')); await misura(p, 'creazione-2', 'crea3000');
+  await p.evaluate(() => window.__CPM_BACK_APP()); await sleep(500); ok(await p.$eval(c('crea3000'), e => e.dataset.passo) === '1' && await p.inputValue('#cpm-nome401') === 'Leo Prova', 'A Indietro torna al volto e tiene il nome');
+  await tocca(p, c('crea-avanti-v2')); await c_e(p, c('extra3000-sfida')); await tocca(p, c('extra3000-sfida')); await sleep(900); ok(!!await p.$('.cpm-velo150'), 'A la sfida facoltativa si apre'); await p.evaluate(() => window.__CPM_BACK_APP()); await sleep(700);
+  ok(!await p.$('.cpm-velo150') && await p.$eval(c('crea3000'), e => e.dataset.passo) === '2', 'A Indietro chiude solo la finestra');
+  await tocca(p, c('crea-inizia3000')); ok(await c_e(p, c('vigilia3001'), 40000), 'A dalla creazione subito alla vigilia del provino'); await misura(p, 'vigilia', 'vigilia3001');
+  prova = await p.evaluate(() => localStorage.getItem('cpm-trial-prog')); }
+await p.context().close();
+/* B · riepilogo, offerte, firma, arrivo, Home */
+if (!prova) prova = JSON.stringify({ ph: 'trial', p: { seme1968: 1, name: 'Leo Prova', nation: 'Italia', avatarId: 0, foot: 'R', position: 'Attaccante', age: 17 }, tn: 0, opps: ['t_acc', 't_giov', 't_pol'], slot: 0 });
+const t = JSON.parse(prova); t.ph = 'trial'; t.res = [{ goals: 1, assists: 1, rating: 7.2 }, { goals: 0, assists: 1, rating: 6.4 }, { goals: 2, assists: 0, rating: 7.9 }];
+if (!ROSSO) { p = await apri({ 'cpm-trial-prog': JSON.stringify(t) }, true); let tocchi = 0;
+  ok(await c_e(p, c('provino-post'), 60000), 'B il riepilogo dei provini'); await misura(p, 'riepilogo', 'provino-post'); await tocca(p, c('provini-offerte')); tocchi++;
+  ok(await c_e(p, c('offerte3002')), 'B le offerte'); await misura(p, 'offerte', 'offerte3002');
+  const nomi = await p.$$eval(c('offerta915'), e => e.map(x => x.innerText.split('\n').find(r => r.length > 5))); if (nomi.length > 1) { await tocca(p, c('offerta915') + ' >> nth=1'); await sleep(400); }
+  const firma = await p.$eval(c('firma3002'), e => e.innerText); ok(nomi.length < 2 || firma.includes(nomi[1]), `B il tasto firma col club toccato: «${firma}»`); await tocca(p, c('firma3002')); tocchi++;
+  ok(await c_e(p, c('arrivo3003')), 'B l\'arrivo nel club'); await misura(p, 'arrivo', 'arrivo3003'); await tocca(p, c('arrivo3003-via')); tocchi++;
+  ok(await p.waitForFunction(() => !document.querySelector('[data-cpm="arrivo3003"]') && !!document.querySelector('[data-cpm="barra2794"]') && !document.querySelector('.cpm-velo150'), null, { timeout: 15000 }).then(() => 1).catch(() => 0), `B dal riepilogo alla Home in ${tocchi} tocchi`); await sleep(2500);
+  for (const [i, k] of [[2, 'Tu'], [3, 'Squadra'], [4, 'Affari']]) { await tocca(p, `.cpm-nav-tabs button:nth-of-type(${i})`); await sleep(700); const una = !!await p.$(c('prima3004')); if (FOTO) await p.screenshot({ path: `${FOTO}/prima-${k}.png` });
+    await tocca(p, '.cpm-nav-tabs button:nth-of-type(1)'); await tocca(p, `.cpm-nav-tabs button:nth-of-type(${i})`); await sleep(700); ok(una && !await p.$(c('prima3004')), `B ${k}: la riga alla prima visita, poi mai piu'`); }
+  await p.context().close();
+  /* C · chi ha gia' una carriera non rivede niente */
+  const j = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1541-sett35.json', import.meta.url))), save = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'career', player: j }; save.player.tutorialDone = true;
+  p = await apri({ 'cpm-v3': JSON.stringify(save) }); await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x && !document.querySelector('.cpm-nav-tabs')) x.click(); return !!document.querySelector('.cpm-nav-tabs button'); }, null, { timeout: 60000, polling: 1000 });
+  await sleep(2500); let visto = await p.$(c('arrivo3003')); for (const i of [2, 3, 4]) { await p.evaluate(i => document.querySelectorAll('.cpm-nav-tabs button')[i - 1].click(), i); await sleep(700); visto = visto || await p.$(c('prima3004')); } ok(!visto, 'C chi ha gia\' una carriera non rivede benvenuto ne\' righe'); }
+await b.close(); srv.close(); if (errori.length) cad.push('errori di pagina: ' + errori.slice(0, 3).join(' · '));
+for (const x of cad) console.log('  ✗ ' + x);
+if (ROSSO) { console.log(cad.length ? 'ROSSO come deve: tornano le schermate di prima' : '✗ il rosso non cade'); process.exit(cad.length ? 0 : 1); }
+console.log(cad.length ? `✗ primi-passi-3000 (${W}x${H})` : `✓ primi-passi-3000 (${W}x${H}${TG ? ', testo grande' : ''})`); process.exit(cad.length ? 1 : 0);
