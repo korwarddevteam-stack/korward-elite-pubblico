@@ -24943,9 +24943,22 @@ const _un2862=(s,a,b)=>{if(s.split(a).length!==2)throw new Error('2862');return 
 const _scarpa2862=()=>{if(!_g2862())return _g1842()?_SCARPA1842:_SCARPA1790;let s=_un2862(_SCARPA1842,'float K=mix(','float n62=0.90*smoothstep(1.05,0.45,abs(th)),r62=length(vec2(abs(c.x)-0.13,c.z+0.087-(c.y-0.12)*0.125))-(c.x<0.0?0.0483-0.0098*th*th+0.0062*th:0.0455-0.0046*th*th+0.0004*th);float K=mix(');
   s=_un2862(s,'(K+0.0008-c.y)','(K+0.0008-y62)');s=s.split('K-c.y').join('K-y62');return _un2862(s,',px=max(length(dFdx(c))+',',y62=K+(c.y-K-n62*r62)/(1.0+n62*n62),px=max(length(dFdx(c))+');};
 const _lacci2862=()=>_g2862()?_un2862(_un2862(_lacci2025(),'||c.z<-0.034||','||c.z<-0.050||'),'void lacci1842(inout vec3 d){vec3 c=vC1790;','void lacci1842(inout vec3 d){vec3 c=vC1790,d62=d;').replace(/\}\s*$/,'d=mix(d62,d,CL(c.z*0.866-c.y*0.5+0.0815));}\n'):_lacci2025();
+/* [giro 2925 · PO-3152] LO SCARPINO E' FATTO DI PEZZI. Da vicino era una sagoma liscia, quasi sempre bianca: nessuna cucitura, suola e tomaia dello stesso bianco, e sotto l'ultimo laccio avanzava un
+   quadratino grigio di linguetta. Ora: una fascia del secondo colore corre sopra la suola e sale verso il tallone, con la sua cucitura; sulla punta due cuciture ad arco; una fessura d'ombra fra tomaia e
+   suola; la linguetta finisce tonda subito dopo l'ultimo laccio. Solo colore, stesso shader di prima: nessun triangolo, trama o programma in piu'. Rosso __CPM_NO_G2925 */
+const _g2925=()=>_g2862()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2925);
+const _DISEGNO2925=`void disegno2925(inout vec3 d){vec3 c=vC1790;if(c.y>0.110||c.y<0.012)return;float px=max(length(dFdx(c))+length(dFdy(c)),1e-5)*0.6,x=abs(c.x)-0.132,s=c.z*0.866-c.y*0.5;
+ float su=CL(c.y-0.021),g=c.y-0.0300-0.024*smoothstep(0.030,-0.070,c.z),pt=smoothstep(0.30,0.50,fract(c.z/0.0052))*smoothstep(1.0,0.80,fract(c.z/0.0052));
+ float ar=s+7.0*x*x-0.036,a1=min(abs(ar),abs(ar-0.0052)),px2=fract(x/0.0046),pa=smoothstep(0.25,0.45,px2)*smoothstep(1.0,0.80,px2),fi=smoothstep(0.0011,0.0004,px);
+ d*=1.0-0.62*mix(0.55,pa,fi)*CL(0.00075-a1)*CL(g-0.0050);
+ d*=1.0-0.55*mix(0.55,pt,fi)*CL(0.00070-abs(g-0.0028))*su*CL(c.z+0.070);
+ d=mix(d,s1790[1]*(0.80+0.20*smoothstep(0.0,-0.012,g)),CL(-g)*su);
+ d*=1.0-0.55*CL(0.0010-abs(c.y-0.0212));}
+`;
+const _lacci2925=()=>_g2925()?_un2862(_lacci2862(),'in0=min(w-ax,0.060-c.z)','in0=min(w-ax,0.0128-(c.z*0.866-c.y*0.5)-26.0*x*x)').replace(/$/,()=>_DISEGNO2925):_lacci2862();
 function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_g1842()?_COLLO1842:_COLLO1745};
   sh.vertexShader='varying vec3 vC1790;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1790=position;');
-  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+_scarpa2862()+(_g1842()?_lacci2862():'')+(su?_suola2025():'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
+  const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+_scarpa2862()+(_g1842()?_lacci2925():'')+(su?_suola2025():'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g2925()?'disegno2925(diffuseColor.rgb);':'')+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
 function _scarpa1790(m,t){m.userData=Object.assign({},m.userData,{scarpa1790:t});const f=sh=>_iniettaScarpa1790(sh,t,!!(m.map&&m.map.encoding===THREE.sRGBEncoding));f._g1741=true;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'scarpa1790';
   m.extensions=Object.assign({},m.extensions,{derivatives:true});m.needsUpdate=true;return m;}
 /* [giro 1791 / PO-2018 «migliora tutti i dettagli 3D»] SCARPINI DIVERSI. Tutti avevano lo stesso scarpino bianco. Il colore dipende solo dal numero di maglia: lo stesso giocatore ha gli stessi scarpini in partita,
