@@ -808,3 +808,9 @@ Chi cammina non si tocca; rampa 0,5 s; escluso lo scambio di maglia. Fuori dalla
 - Verdi: coppa-in-mano-1711, coppa-capitano-2122, coppa-mani-191, passaggio-coppa-137, premiazione-132, 1186, 1561, sotto-curva-2583, mappa-unica, test:logic 81/0.
 - Non giudicato: premiazione-434 (supera i 10 minuti qui). Non girati: gate completo e partita-vera.
 Foto: premiazione-gambe-2832-prima-dopo.jpg.
+
+## Giro 2833 / PO-3060 · Presentazione: la fila non sta a gambe larghe
+La posa ferma teneva le caviglie a 45 cm; ora 32 cm (`_gambeSu1821`, prima dell'appoggio dei piedi, svanisce col peso del passo). Foto `presentazione-gambe-2833-prima-dopo.jpg`. Guardiano `gambe-serata-2833` (rosso `__CPM_NO_G2833`: 0,454 m).
+
+## Giro 2834 / PO-3061 · Ritiro: il passo tiene il terreno
+Corsa di gruppo, slalom e arrivo giravano la clip a ritmo fisso mentre la velocità del corpo cambiava. Ora ritmo = velocità vera / velocità del piede nella clip (`ritmo2834`), e le svolte dello slalom sono curve. Scivolata del piede appoggiato, peggiore: corsa 9 → 5 cm (fino a 16 sul giro lungo), slalom 21 → 11, arrivo 18 → 11 (mediana 15 → 6). Guardiano `passo-ritiro-2834` (rosso `__CPM_NO_G2834`).

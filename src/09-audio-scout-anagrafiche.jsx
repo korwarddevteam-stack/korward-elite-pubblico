@@ -611,6 +611,22 @@ const AudioMgr=(function(){
   function ceremony(k,brano){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;_br2562=v?(brano||null):null;
     _scegli96();if(SILENT()||!_g161On()||!ready)return;
     if(v)_cerStart161();else if(musScene&&String(musScene).indexOf('cer:')===0)musicStop(true);}
+  /* [giro 2757 · PO-2984] LA PARATA HA LA VOCE DELLA GENTE: sotto la musica di fine stagione il brusio vero dello stadio, e a turno i cori della curva, applausi ed
+     esultanze (file gia' nel gioco, CC0). Bus 'crowd': valgono cursore Pubblico, muto e pausa. I file si caricano all'ingresso e si liberano all'uscita.
+     L'ordine dipende dal club, nessun Math.random. Testimone __CPM_CORTEO2757. Rosso window.__CPM_NO_G2757. */
+  const cor57={on:false,gen:0,g:null,vivi:[],t:null,log:[]},FILE57={letto:['sfx/crowd/letto-1',0.14],coro0:['sfx/tifo/coro-1',0.20],coro1:['sfx/tifo/coro-2',0.20],coro2:['sfx/tifo/coro-3',0.20],mani:['sfx/crowd/applausi-1',0.17],urlo:['sfx/crowd/esulta-1',0.17]};
+  function corteo2757(on,id){if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
+      if(g)try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.25);setTimeout(()=>{V.forEach(s=>{try{s.stop();s.disconnect();}catch(_e){}});try{g.disconnect();}catch(_e){}},1300);}catch(_e){}return;}
+    if(cor57.on||(typeof window!=='undefined'&&window.__CPM_NO_G2757)||SILENT())return;const G=++cor57.gen,B={};let prox=0,n=0;Object.assign(cor57,{on:true,log:[],vivi:[]});const seme=hashStr('corteo2757|'+id)>>>0;
+    const parti=(k,t,ciclo)=>{const b=B[k];if(!b||!cor57.g)return 0;const s=ctx.createBufferSource(),a=ctx.createGain();s.buffer=b;s.loop=!!ciclo;a.gain.value=FILE57[k][1];s.connect(a);a.connect(cor57.g);s.start(t);cor57.vivi.push(s);cor57.log.push([k,+t.toFixed(2)]);
+      s.onended=()=>{try{s.disconnect();a.disconnect();}catch(_e){}const i=cor57.vivi.indexOf(s);if(i>=0)cor57.vivi.splice(i,1);};return b.duration;};
+    const giro=()=>{if(cor57.gen!==G||!ready)return;try{
+        if(!cor57.g){cor57.g=ctx.createGain();cor57.g.gain.value=0.0001;cor57.g.connect(dest('crowd'));cor57.g.gain.setTargetAtTime(1,now(),0.7);prox=ctx.currentTime+1.5;
+          for(const k in FILE57)_tryFetchDecode([A149+FILE57[k][0]+'.ogg',A149+FILE57[k][0]+'.mp3'],0,b=>{if(cor57.gen!==G)return;B[k]=b;if(k==='letto')parti('letto',ctx.currentTime,true);});}
+        if(ctx.currentTime<prox-0.5)return;const t=Math.max(ctx.currentTime+0.05,prox),i=n%3;/* un coro due volte, poi le mani, poi un urlo; un respiro fra uno e l'altro */
+        if(i===0){const k='coro'+((seme+(n/3|0))%3),d=parti(k,t);if(!d)return;parti(k,t+d);prox=t+d*2+0.6;}else{const d=parti(i===1?'mani':'urlo',t);if(!d)return;prox=t+d*0.8+(i===2?1.2:0);}n++;}catch(_e){}};
+    giro();cor57.t=setInterval(giro,300);}
+  if(typeof window!=='undefined')window.__CPM_CORTEO2757=()=>({on:cor57.on,vivi:cor57.vivi.length,log:cor57.log.slice(),g:!!cor57.g});
   function scene(phase){
     _curPhase=phase;
     if(SILENT())return;
@@ -892,7 +908,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,brano2562,festa882,inno,tema,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
