@@ -435,6 +435,7 @@
     "qualita-3043": "node qualita-3043.mjs",
     "volti-lenti-3046": "node volti-lenti-3046.mjs",
     "volti-appunti-3083": "node volti-appunti-3083.mjs",
+    "schermate-chiuse-3084": "node schermate-chiuse-3084.mjs",
     "scheletro-3047": "node scheletro-3047.mjs && CPM_ROSSO3047=1 node scheletro-3047.mjs",
     "musica-2974": "node musica-2974.mjs",
     "candidate-3054": "node candidate-3054.mjs",

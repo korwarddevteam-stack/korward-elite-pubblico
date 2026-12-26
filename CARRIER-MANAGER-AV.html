@@ -674,6 +674,17 @@ const _g260=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G260);
 const _g1134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1134);/* [giro 1134 · PO-386] Ufficio in Primavera con contenuti */
 function livelloTesto235(){try{const v=localStorage.getItem('cpm-testo-grande');if(v==='15')return _g235()?15:30;if(v==='1'||v==='30')return 30;return 0;}catch(_e){return 0;}}
 function testoGrande234(){return livelloTesto235()>0;}
+/* [giro 3084 · PO-3311] CHI SI RIMISURA AL CAMBIO DI FINESTRA NON RESTA IN MEMORIA DA CHIUSO. Misurato (istantanea dopo due partite): la testata
+   della Home (adatta1575) e la barra delle sezioni (giro 1538) mettevano a ogni apertura un ascoltatore su window che nessuno toglieva: ogni
+   Home chiusa restava in memoria intera (320 nodi solo dalla testata) e a ogni rotazione o tastiera aperta si rimisuravano anche le morte.
+   Ora un ascoltatore solo per tutti e un elenco di righe vive: chi non e' piu' nella pagina esce dall'elenco (a ogni nuova riga, 1,5 s dopo
+   che una riga si stacca, e prima di ogni rimisura). Testimone __CPM_W3084 (righe in elenco). Rosso __CPM_NO_G3084 = un ascoltatore per riga. */
+const _RIGHE3084=new Map();let _arm3084=false,_tm3084=0;
+function _sfoltisci3084(){_RIGHE3084.forEach((v,el)=>{if(el.isConnected)return;_RIGHE3084.delete(el);el._a1575=el._fit1538=0;/* se mai tornasse nella pagina si rimette in elenco */});try{window.__CPM_W3084=_RIGHE3084.size;}catch(_e){}}
+function _stacca3084(){if(_tm3084||!_RIGHE3084.size)return;_tm3084=setTimeout(()=>{_tm3084=0;_sfoltisci3084();},1500);}
+function _ascolta3084(el,rif,testo){if(window.__CPM_NO_G3084)return false;
+  if(!_arm3084){_arm3084=true;window.addEventListener('resize',()=>{_sfoltisci3084();_RIGHE3084.forEach(v=>v.rif());});window.addEventListener('cpm-testo234',()=>{_sfoltisci3084();_RIGHE3084.forEach(v=>{if(v.testo)v.testo();});});}
+  _sfoltisci3084();_RIGHE3084.set(el,{rif,testo});window.__CPM_W3084=_RIGHE3084.size;return true;}
 /* [giro 1575 · PO-1802] UNA RIGA SOLA ANCHE COL TESTO GRANDE. Col testo grande del telefono (130%) E quello del gioco, a 360 px la testata
    della carriera andava su sei righe (nome del club, lega/stagione/posto, titolo/ora/versione) e la striscia «Sostieni»/«Problemi e
    idee» su due: misurato, ~250 px utili su 640. Ora queste righe, se non ci stanno, si rimpiccioliscono quanto basta per stare su una
@@ -683,7 +694,7 @@ function testoGrande234(){return livelloTesto235()>0;}
 function _g1575(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1575);}
 function adatta1575(el,minPx){
   try{
-    if(!el||!_g1575())return;
+    if(!el){_stacca3084();return;}if(!_g1575())return;
     const fit=()=>{try{
       if(!el.isConnected)return;
       el.style.removeProperty('zoom');el.style.whiteSpace='nowrap';el.style.flexWrap='nowrap';el.setAttribute('data-a1575','1');
@@ -701,7 +712,7 @@ function adatta1575(el,minPx){
       for(let i=0;i<3&&el.scrollWidth>el.clientWidth+1;i++){k=Math.floor(k*0.97*100)/100;if(fs*k<(minPx||13))break;el.style.zoom=String(k);el.setAttribute('data-k1575',String(k));}
     }catch(_f){}};
     fit();
-    if(!el._a1575){el._a1575=1;const r=()=>fit();window.addEventListener('resize',r);window.addEventListener('cpm-testo234',()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);});
+    if(!el._a1575){el._a1575=1;const r=()=>fit(),t234=()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);};if(!_ascolta3084(el,r,t234)){window.addEventListener('resize',r);window.addEventListener('cpm-testo234',t234);}
       try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}
       try{if(window.ResizeObserver&&!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el._fs2256=getComputedStyle(el).fontSize;const ro2=new ResizeObserver(()=>{const f=getComputedStyle(el).fontSize;if(f!==el._fs2256){el._fs2256=f;fit();}});ro2.observe(el);}}catch(_e){}/* [giro 2256] il corpo del testo cambia senza che cambi la larghezza (testo del telefono ingrandito): si rifa' la misura *//* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
       try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);}catch(_e){}setTimeout(fit,900);}
@@ -112577,13 +112588,13 @@ const getThisWeekMatchday=()=>{
          solo scorrendo la barra di lato senza nessun segno. Ora, se le voci non ci stanno, le etichette si rimpiccioliscono quanto serve
          (zoom sulle sole scritte, mai sotto 0,6) e stanno tutte a vista; col testo normale non cambia niente. Rosso __CPM_NO_G1538. */}
       {!(typeof window!=="undefined"&&window.__CPM_NO_G1538)&&<style>{".cpm-nav-tabs[data-k1538] button>div{zoom:var(--k1538)}"}</style>}
-      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el||window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
+      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el){_stacca3084();return;}if(window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
           if(!window.__CPM_NO_G1547&&getComputedStyle(el).flexDirection!=="column"&&cw>0){/* [giro 1547 · PO-1774] col testo grande (130% di sistema + testo grande del gioco, o 200%) le voci stavano dentro la barra ma ATTACCATE: 0-1 px fra «Carriera», «Agente» e «Ufficio», che si leggevano come una parola sola. Ora lo zoom delle scritte lascia almeno 8 px fra una voce e l'altra; col testo normale (10-13 px di spazio) non cambia niente. Rosso __CPM_NO_G1547. */
             const _ls=[...el.querySelectorAll("button>div")],_n=_ls.length;let _sw=0;for(const d of _ls){const _r=document.createRange();_r.selectNodeContents(d);_sw+=_r.getBoundingClientRect().width;}
             const _k=_n&&_sw>0?Math.max(0.5,Math.min(1,Math.floor((el.getBoundingClientRect().width-4-_n*8)/_sw*100)/100)):1;if(_k<1){el.setAttribute("data-k1538","1");el.style.setProperty("--k1538",String(_k));}}
           else if(getComputedStyle(el).flexDirection!=="column"&&cw>0&&sw>cw+1){let k=1;el.setAttribute("data-k1538","1");
             for(let i=0;i<4&&el.scrollWidth>el.clientWidth+1&&k>0.6;i++){k=Math.max(0.6,Math.floor(k*(el.clientWidth-4)/el.scrollWidth*100)/100);el.style.setProperty("--k1538",String(k));}}}catch(_f){}};/* lo zoom tocca solo le scritte: si stringe a passi finche' la barra ci sta */
-        fit();if(!el._fit1538){el._fit1538=1;window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+        fit();if(!el._fit1538){el._fit1538=1;if(!_ascolta3084(el,fit,null))window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
         {tabs.map(t=>{const _act=(_fil&&tab==="ufficio"&&_da2797.current?"tu"/* [giro 2797] il trainer aperto dagli Attributi: resti in «Tu» */:_tabToContainer(tab))===t.id;return(<button key={t.id} className={_act?"cpm-tab-act":""} onClick={()=>goTab(t.id)} title={`${t.l} [${t.k}]`} {...(_g234()?{"aria-current":_act?"page":undefined,"aria-label":t.l}:{})}/* [giro 234 PO-459] la voce attiva si dichiara */ style={{flex:(typeof window!=="undefined"&&window.__CPM_NO_BARRA72)?"1 1 0":"1 1 auto"/* [giro 72 collaudo 172 B1 «a 360 px CARRIERA e AGENTE quasi attaccate» — rosso __CPM_NO_BARRA72] bottoni di larghezza UGUALE: lo spazio fra due etichette dipendeva dalla loro lunghezza (misurato a 360 px: 12,6 px fra Carriera e Agente contro 17-19 fra le altre). Base = contenuto, lo spazio libero si divide in parti uguali: stesso spazio fra tutte le voci */,minWidth:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?52:0,padding:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?"15px 6px 14px":_fil?"6px 1px 4px":"15px 1px 14px",border:"none",background:"transparent"/* [21/09 · PO «aumenta un po' l'altezza dei pulsanti menu'»] togliendo icona e riga del tasto (7.955) la voce era rimasta bassa: il bersaglio del dito torna sopra i 44 px consigliati per il tocco */,cursor:"pointer",fontFamily:"inherit",color:_act?TH.brandText:TH.faint,borderTop:`2px solid ${_act?TH.primary:"transparent"}`,transition:"all .15s"}}>{_fil&&<span aria-hidden="true" style={{display:"flex",justifyContent:"center",marginBottom:2}}><Ico2797 k={t.id} d={20} col={_act?TINTE.bg:TINTE.sec}/></span>}<div style={_NAV954(_act)}>{t.l}</div></button>);})}
         {/* [7.96.0 collaudo PO «elimina il pulsante IT (rimandiamo l'i18n) e metti Impostazioni SEMPRE visibile nel menu»]
             il vecchio bottone lingua 🌐 è sostituito da ⚙️ Opzioni, sempre presente nella barra di navigazione. */}
