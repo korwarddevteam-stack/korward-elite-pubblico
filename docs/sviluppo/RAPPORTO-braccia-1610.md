@@ -814,3 +814,6 @@ La posa ferma teneva le caviglie a 45 cm; ora 32 cm (`_gambeSu1821`, prima dell'
 
 ## Giro 2834 / PO-3061 · Ritiro: il passo tiene il terreno
 Corsa di gruppo, slalom e arrivo giravano la clip a ritmo fisso mentre la velocità del corpo cambiava. Ora ritmo = velocità vera / velocità del piede nella clip (`ritmo2834`), e le svolte dello slalom sono curve. Scivolata del piede appoggiato, peggiore: corsa 9 → 5 cm (fino a 16 sul giro lungo), slalom 21 → 11, arrivo 18 → 11 (mediana 15 → 6). Guardiano `passo-ritiro-2834` (rosso `__CPM_NO_G2834`).
+
+## Giro 2835 / PO-3062 · Presentazione: i visi hanno il colore della figurina in ogni festa
+Il giro 2559 ha dato alla presentazione tredici feste con luci diverse, ma la compensazione della pelle era una sola. Misurato sul fotogramma del giocatore (`viso-serata-2835`, distanza CIE76 mediana dal ritratto): stadio spento 22 → 6, droni 17 → 2, merenda 8,7 → 4, furgone 8,8 → 6,5, tifo 6,3 → 2,3. Le altre feste stavano già sotto 6,5; `fuochi` 4. A stadio spento e coi droni braccia e gambe hanno un fattore loro. `presentazione-225` (braccio verde), rosso su main 727, torna verde. Foto `presentazione-visi-2835-prima-dopo.jpg`. Rosso `__CPM_NO_G2835`.

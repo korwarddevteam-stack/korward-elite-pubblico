@@ -1121,6 +1121,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3053 | 26/12 | giro 2826: niente scalette sulla maglia alla manica | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
 | PO-3054 | 26/12 | giro 2827: la fascia della maglia arriva dritta in cima alla spalla | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
 | PO-3080 | 26/12 | giro 2853: capelli castani per medico e fisioterapista | giro (treno 26/12) | FATTO — su main con la 7.999.729 (26/12) | — | — | — | — |
+| PO-3056 | 26/12 | giro 2829: monumenti della citta anche in aereo, pullman, autografi, ufficio, presentazione e scuola calcio | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
+| PO-3062 | 26/12 | giro 2835: nella serata di presentazione i visi hanno il colore della figurina in ogni festa | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
+| PO-3081 | 26/12 | giro 2854: cucitura del giubbotto dritta e sfumata | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
+| PO-3082 | 26/12 | giro 2855: pieghe fra le dita in ombra, non macchie rosse sulle mani | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
+| PO-3083 | 26/12 | giro 2856: niente trattini scuri lungo le cuciture degli abiti | giro (treno 26/12) | FATTO — su main con la 7.999.730 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
