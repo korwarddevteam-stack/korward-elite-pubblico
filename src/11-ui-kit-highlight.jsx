@@ -132,7 +132,7 @@ const AvvisoSalienti290=({style})=>{
 const _g929=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G929)&&(!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_TIP929));
 const CORTI2654={
   saliente:{icona:"⚽",titolo:"Come si gioca",testo:"Ora guarda la partita: quando la palla arriva a te si ferma tutto e scegli tu la giocata. Il numero accanto a ogni giocata è la tua abilità: più è alto, più spesso riesce."},
-  veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula» gioca da sola la partita di questa settimana. La freccia in basso a destra, «Vai al prossimo momento», salta le settimane tranquille e si ferma quando serve una tua scelta."},
+  veloce:{icona:"⏩",titolo:"Hai poco tempo?",get testo(){return _F2794()?"«Simula», sotto la partita, la gioca da sola. «Salta settimane», in basso a destra, va avanti di quanto vuoi tu e si ferma sulle scelte che contano.":"«Simula» gioca da sola la partita di questa settimana. La freccia in basso a destra, «Vai al prossimo momento», salta le settimane tranquille e si ferma quando serve una tua scelta.";}},
 };
 const TESTI929={
   partita:{icona:"⚽",titolo:"Prima del calcio d'inizio: due strade",testo:"«Gioca la partita» te la fa vivere tutta: formazioni, ingresso in campo e la partita con la cronaca, che si ferma quando l'azione arriva a te. «Gioca solo i momenti salienti» salta il resto: giochi solo le tue azioni e la partita scorre veloce. Il risultato lo decide la stessa partita."},
