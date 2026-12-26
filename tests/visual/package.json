@@ -2429,6 +2429,7 @@
     "aereo-vicino-2903": "node aereo-vicino-2903.mjs",
     "sorteggio-vicino-2904": "node sorteggio-vicino-2904.mjs",
     "sparsi-2905": "node sparsi-2905.mjs",
+    "ritiro-grande-2906": "node ritiro-grande-2906.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

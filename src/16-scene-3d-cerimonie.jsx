@@ -10580,6 +10580,8 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const scene=new T.Scene();scene.fog=new T.Fog(sera?0xe9a56a:(PA==="caldo"?0xeadcc4:PA==="valle"?0xd6e0e6:0xcfe6f7),PA==="valle"?42:70,PA==="valle"?190:260);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'ritiro481'});
     const cam=new T.PerspectiveCamera(campoV?34:40,W()/H(),0.3,600);
+    if(campoV&&_g2906()){/* [giro 2906] la finestra ora e' alta: l'ottica si apre in verticale quanto basta a tenere il gruppo nel quadro, e i corpi escono comunque piu' grandi. cam.fov resta quello della regia */
+      const su=cam.updateProjectionMatrix.bind(cam);cam.updateProjectionMatrix=()=>{const f=cam.fov;if(cam.aspect<1.25)cam.fov=2*Math.atan(Math.tan(f*Math.PI/360)*Math.pow(1.5/cam.aspect,0.65))*180/Math.PI;su();cam.fov=f;};cam.updateProjectionMatrix();}
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";const lv=_g2413()?livello2413(club):1;/* [giro 2417] piccolo, medio (il ritiro di prima), grande */
     const stato={idea,ora:_tod,paes1911:PA,pronta:false,corpi:0,fase:"attesa",t:0,esito:null,modo:st.current.modo,figurine:0,a489,g2417:{liv:lv}};
     const S={};try{window.__CPM_R481=stato;}catch(_e){}
@@ -13967,6 +13969,9 @@ function _addetto2606(T,o){o=o||{};const P=[],N=[],C=[];const col=new T.Color(),
 function _g2903(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2903);}catch(_e){return true;}}
 /* [giro 2905 · PO-3132] R e' lineare in n: R(i+7200) e R(i+7300) differiscono di una costante, quindi ogni punto (x,y) preso cosi' cade su una sola diagonale
    (grana dell'asfalto, nuvole e alberi in fila). Chi SPARGE oggetti usa Rg; le scelte singole restano su R, cosi' le scene non cambiano persone ne' tempi. */
+/* [giro 2906 · PO-3133] IL RITIRO SI VEDE: su un telefono la finestra 3D del racconto era alta un quinto dello schermo, con due fasce vuote sopra e sotto. Ora prende
+   lo spazio libero (fino a meta' schermo). Vale per src/16 (ottica) e src/18 (pagina). Rosso __CPM_NO_G2906. Guardiano npm run ritiro-grande-2906. */
+function _g2906(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2906);}catch(_e){return true;}}
 function _g2905(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2905);}catch(_e){return true;}}
 function _spargi2905(seme,R){if(!_g2905())return R;return n=>{let h=((seme>>>0)^Math.imul(n+1,2654435761))>>>0;h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^(h>>>16))>>>0)/4294967296;};}
 /* un solido a sezioni di profilo alare: ogni sezione = [x del bordo d'attacco, y, z, corda, spessore, inclinazione]. sg = -1 specchia sul lato -z */
