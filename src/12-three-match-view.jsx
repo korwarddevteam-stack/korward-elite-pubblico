@@ -160,12 +160,13 @@ function _leggeri2232(avs,camera,H,eroe){const F=[];try{_W2232.corpi=_W2232.legg
   }catch(_e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_E2232=String(_e&&_e.stack||_e);}
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W2232=_W2232;}catch(_e){}return F;}
 function _ridai2232(F){for(let i=0;i<F.length;i+=2)F[i].geometry=F[i+1];}
+const _FINE3045={t:0,pr:0};/* [giro 3045] fine dell'ultimo disegno 3D, ultima definizione usata */
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
   const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
   _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}const _o2197=_m1950&&_ombre2197(renderer,scene,camera,R);try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;if(_o2197)_ombre2197fine(renderer,R);}
-  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
+  _FINE3045.t=performance.now();try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_W1525=_W1525;}catch(_e){}}
 function _g1810(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1810);}catch(_e){return true;}}/* PO-2037 */
 function _g1811(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1811);}catch(_e){return true;}}/* PO-2038 */
 function _g1812(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1812);}catch(_e){return true;}}/* PO-2039 */
@@ -4392,20 +4393,30 @@ function ThreeMatchView(props){
        (!isDesktop); sotto ?cpmtest=1 e' spenta come ogni regola di presentazione, la arma __CPM_ADATTA547. Testimone __CPM_ADA547 (sempre
        scritto), rosso __CPM_NO_G547 (pixelRatio fisso come prima). Una chiamata a fotogramma, nessuna allocazione: il passo e'
        setPixelRatio, che ridimensiona la tela (stessa dimensione CSS) e nient'altro. Guardiano npm run fluidita-547. */
+    /* [giro 3045 · PO-3272] MENO PIXEL SOLO QUANDO SERVONO. Il giro 547 abbassava la definizione a ogni telefono lento, anche quando a rallentare
+       era il processore (il conto della scena), dove togliere pixel sfoca e non da' un fotogramma in piu'; e si fermava a 1,0 anche quando la
+       scheda grafica restava sotto i 20 al secondo. Ora si misura il tempo del conto (dall'inizio del ciclo alla fine del disegno) contro il
+       tempo del fotogramma: se il conto ne occupa piu' dell'80% la definizione non scende; se ne occupa meno di meta' e si e' ancora sotto 20 al
+       secondo a 1,0, c'e' un ultimo gradino a 0,75, che risale come gli altri. Un telefono sopra 24 non cambia. Rosso __CPM_NO_G3045. */
     try{if(typeof inizio1632==='function')inizio1632();}catch(_e1632){}/* [giro 1632] la qualita' della partita si fissa all'apertura della scena */
-    const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4};
+    const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4,t0:0,js:0,conto:0,fermato:0};
     try{if(typeof window!=='undefined')window.__CPM_ADA547=_a547;}catch(_e547){}
+    /* [giro 3045] la partita dopo riparte dalla definizione trovata nell'ultima (stessa seduta): prima ricominciava da 1,5 e i primi secondi del primo highlight tornavano lenti. Se il telefono regge risale da sola. */
+    try{const u=_FINE3045.pr;if(!isDesktop&&u&&u<_a547.base-1e-6&&typeof window!=='undefined'&&!window.__CPM_NO_G3045&&!window.__CPM_NO_G547&&(!_CPM_TEST||window.__CPM_ADATTA547)){_a547.pr=Math.max(_a547.pav,u);renderer.setPixelRatio(_a547.pr);_a547.ripreso=1;}}catch(_e3045){}
     const _adatta547=(now,raw)=>{try{_a547.n=(_a547.n|0)+1;_a547.raw=raw;
       if(isDesktop||!(raw>0.001&&raw<1))return;
       if(typeof window!=='undefined'&&(window.__CPM_NO_G547||(_CPM_TEST&&!window.__CPM_ADATTA547)))return;
       const A=_a547;let fx=raw;if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FT547>0)fx=+window.__CPM_FT547;/* solo collaudo: tempo del fotogramma dichiarato dalla sonda (il banco headless non ha un telefono fluido); le durate restano in tempo vero */
       A.ft=A.ft*0.9+fx*0.1;
+      const _o45=!(typeof window!=='undefined'&&window.__CPM_NO_G3045),_t45=performance.now();if(A.t0&&_FINE3045.t>A.t0)A.js=A.js*0.9+(_FINE3045.t-A.t0)/1000*0.1;A.t0=_t45;A.conto=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_CONTO3045!=null)?+window.__CPM_CONTO3045:Math.min(1,A.js/Math.max(1e-4,A.ft));/* quota del fotogramma presa dal conto */
+      const _pav45=_o45&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
       if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<1/45){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
       if(now-A.ult<2000)return;
-      if(A.lento>=1.5&&A.pr>A.pav+1e-6){A.pr=Math.max(A.pav,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
+      if(_o45&&A.lento>=1.5&&A.conto>0.8&&A.pr>_pav45+1e-6){A.fermato++;A.lento=0;}/* lento per il conto: meno pixel non aiutano */
+      else if(A.lento>=1.5&&A.pr>_pav45+1e-6){A.pr=Math.max(_pav45,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
         if(now-A.tSu<10000)A.attesa=Math.min(60,A.attesa*2);}
       else if(A.fluido>=A.attesa&&A.pr<A.base-1e-6){A.pr=Math.min(A.base,+(A.pr+0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.su++;A.ult=now;A.tSu=now;A.lento=0;A.fluido=0;}
-    }catch(_e547){}};
+      _FINE3045.pr=A.pr;}catch(_e547){}};
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=isDesktop?THREE.PCFSoftShadowMap:THREE.BasicShadowMap;
     /* [23/09 — BUDGET RENDERER della review ottimizzata, ricostruito dalla copia di recupero.
        Solo un TESTIMONE: dice a che densita' di pixel e con quali ombre sta girando la scena, cosi' il
@@ -5337,6 +5348,32 @@ function ThreeMatchView(props){
           _q2316.copy(q).normalize().invert();o.d.copy(o.out).normalize().multiply(_q2316);const a=o.d.angleTo(_id2316),l=Math.min(a,(o.vel*1.2+0.05)*passo);if(a>1e-4){o.d.slerp(_id2316,l/a);o.s=true;if(typeof window!=='undefined'&&window.__CPM_G2316){window.__CPM_G2316.n=(window.__CPM_G2316.n||0)+1;}}o.vel=Math.min(w,o.vel*1.5+0.05);}
         else o.vel=w;
         o.raw.copy(q);if(o.s)q.premultiply(o.d);o.out.copy(q);}};
+    /* [giro 3044 · PO-3271] L'ANIMAZIONE DEI CORPI CALCOLA SOLO CIO' CHE SI MUOVE (Antonio 26/12: «spingi sulle ottimizzazioni»).
+       Misurato sui corpi in campo (25 mixer, 3-4 clip accese ciascuno, 225 tracce per clip): le 75 tracce di scala e 74 delle 75 di posizione
+       valgono sempre quanto l'osso ha gia' a riposo (scarto massimo 0,002 centimetri), ma il mixer le interpolava, le mescolava e le confrontava a
+       ogni fotogramma. Qui restano fuori dal suo giro le tracce che, in TUTTE le clip accese su quel corpo, coincidono col valore di partenza
+       dell'osso; se cambia l'insieme delle clip si rifa' il conto, con due giri
+       interi quando una traccia diventa ferma solo adesso.
+       In piu', oltre 30 u di distanza apparente (corretta con l'apertura dell'ottica: uno zoom conta come avvicinarsi), restano fuori anche le dita
+       (38 ossa su 75, meno di due pixel): tengono l'ultima posa e un giro su dieci le aggiorna. Rosso __CPM_NO_G3044, solo le dita __CPM_NO_G3044D. */
+    const _DITA3044=/^(thumb|index|middle|ring|pinky)_/i,_T21=Math.tan(21*Math.PI/180),_NO3044=k=>typeof window!=='undefined'&&!!window[k];
+    const _ap3044=function(i){const m=this._m3044;if(m&&m._via3044>=this._l3044)return;return THREE.PropertyMixer.prototype.apply.call(this,i);};
+    const _campo3044=t=>{let c=t._k3044;if(c)return c;const n=t.getValueSize(),v=t.values;c=t._k3044={n,a:new Float64Array(n).fill(Infinity),z:new Float64Array(n).fill(-Infinity)};for(let k=0;k<v.length;k++){const q=k%n;if(v[k]<c.a[q])c.a[q]=v[k];if(v[k]>c.z[q])c.z[q]=v[k];}return c;};
+    const _fermo3044=(t,m)=>{const g=/\.(position|scale)$/.exec(t.name);if(!g||/^(upperarm|clavicle|pelvis|root)/.test(t.name)/* le sposta di proposito la regola delle spalle (146): restano del mixer */||!m||!(m.buffer instanceof Float64Array))return false;const c=_campo3044(t),o=3*c.n;let mag=0;for(let q=0;q<c.n;q++)mag=Math.max(mag,Math.abs(m.buffer[o+q]));const tol=g[1]==='scale'?2e-4:Math.min(0.006,3e-4*mag);
+      for(let q=0;q<c.n;q++){const x=m.buffer[o+q];if(!(c.z[q]-x<=tol&&x-c.a[q]<=tol))return false;}return true;};
+    const _piano3044=mx=>{const n=mx._nActiveActions,A=mx._actions;let S=mx._s3044;let ok=!!S&&S.L.length===n&&--S.eta>0;for(let k=0;ok&&k<n;k++)if(S.L[k].a!==A[k]||S.L[k].I!==A[k]._interpolants||S.L[k].B!==A[k]._propertyBindings)ok=false;if(ok)return S;
+      const V=S?S.pm:null,vivi=new Set(),pm=new Set();S=mx._s3044={L:[],pm,eta:90,interi:S?S.interi:2,fermi:0,dita:0};
+      for(let k=0;k<n;k++){const a=A[k],T=a._clip.tracks,B=a._propertyBindings;for(let j=0;j<B.length;j++){const m=B[j];pm.add(m);if(!_fermo3044(T[j],m))vivi.add(m);}}
+      for(const m of pm){const p=m.binding&&m.binding.parsedPath,no=p&&p.nodeName;const era=V&&V.has(m)?m._l3044:0;m._m3044=mx;m.apply=_ap3044;m._l3044=!vivi.has(m)?1:(no&&_DITA3044.test(no)?2:9);if(m._l3044===1){S.fermi++;if(era!==1)S.interi=2;}else if(m._l3044===2)S.dita++;}
+      for(let k=0;k<n;k++){const a=A[k],I=a._interpolants,B=a._propertyBindings,l={a,I,B,i1:[],b1:[],i2:[],b2:[]};for(let j=0;j<B.length;j++){const v=B[j]._l3044;if(v>1){l.i1.push(I[j]);l.b1.push(B[j]);}if(v>2){l.i2.push(I[j]);l.b2.push(B[j]);}}S.L.push(l);}
+      return S;};
+    const _mixer3044=(av,dt,f,index)=>{const mx=av.mx,W=typeof window!=='undefined'?window.__CPM_G3044:null;let via=0,S=null;
+      if(!_NO3044('__CPM_NO_G3044')&&mx._actions&&THREE.PropertyMixer){S=_piano3044(mx);if(S.interi>0)S.interi--;else{via=1;
+        if(av.root&&camera&&(f+(index|0))%10!==0&&!_NO3044('__CPM_NO_G3044D')){const e=av.root.matrixWorld.elements,p=camera.position,d=Math.hypot(e[12]-p.x,e[13]-p.y,e[14]-p.z)*Math.tan((camera.fov||42)*Math.PI/360)/_T21;if(d>30){via=2;if(W&&!(W.d2min<d))W.d2min=d;}}}}
+      if(W){W.giri=(W.giri||0)+1;W['v'+via]=(W['v'+via]||0)+1;if(S){W.fermi=S.fermi;W.dita=S.dita;}}
+      if(!via){mx.update(dt);return;}
+      try{for(const l of S.L){l.a._interpolants=via>1?l.i2:l.i1;l.a._propertyBindings=via>1?l.b2:l.b1;}mx._via3044=via;mx.update(dt);}
+      finally{mx._via3044=0;for(const l of S.L){l.a._interpolants=l.I;l.a._propertyBindings=l.B;}}};
     const _updateAvatarMixerLod=(av,delta,index,technical)=>{if(!av||!av.mx)return false;
       const enabled=!(typeof window!=='undefined'&&window.__CPM_ANIM_LOD===false);
       let cadence=1,protectedPose=!!technical||index===0||!!av._isHero||!!av._carta9||!!av._gName||!!av._gPrev||((av._gw||0)>0.02);
@@ -5351,7 +5388,7 @@ function ThreeMatchView(props){
       if(protectedPose)_animLodStats.protected++;if(cadence===1)_animLodStats.fullRate++;else if(cadence===2)_animLodStats.halfRate++;else _animLodStats.quarterRate++;
       if(!due)return false;
       av._animLodAccum=(av._animLodAccum||0)+delta;const sample=Math.min(av._animLodAccum,0.066);av._animLodAccum=0;
-      av.mx.update(sample);if(av._l2316)_togli2316(av);av._dt1592=sample;const _o1815=!(typeof window!=='undefined'&&window.__CPM_NO_G1815);if(!_o1815||!(av._hyper&&av.visualRoot))_gomito1592(av,true);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);_dis1031(av.visualRoot);_dis1025(av.visualRoot);if(_o1815)_gomito1592(av,true);/* [giro 1815 · PO-2042] il gomito 1592 si scrive per primo, quindi si disfa per ULTIMO: disfatto prima della vita dello scambio di maglia non riconosceva l'osso (gia' cambiato dalla vita), non si toglieva e si sommava a ogni fotogramma. Misurato: braccia dell'eroe e dell'avversario che mulinavano 5 giri al secondo (mani a 10,8 u/s) per tutto l'incontro e la stretta. Rosso __CPM_NO_G1815 *//* [giro 1031] all'inverso dell'ordine in cui si scrivono: abbraccio, vita, presa *//* [giro 1025] anche l'abbraccio *//* [giro 874] la presa si disfa prima della postura */_braccia1693(av);_corrPostura23(_ossa23(av.visualRoot));_gomito1592(av,false);_liscio2316(av,sample);}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
+      _mixer3044(av,sample,f,index);if(av._l2316)_togli2316(av);av._dt1592=sample;const _o1815=!(typeof window!=='undefined'&&window.__CPM_NO_G1815);if(!_o1815||!(av._hyper&&av.visualRoot))_gomito1592(av,true);if(typeof window!=='undefined'&&window.__CPM_J469)av._mx469={f:_animLodStats.frames,s:+sample.toFixed(3),c:cadence,p:[+_animLodProbe.x.toFixed(2),+_animLodProbe.y.toFixed(2),+_animLodProbe.z.toFixed(4)],cm:camera.uuid===(sr.current.camera&&sr.current.camera.uuid)?1:0};if(av._hyper&&av.visualRoot){_dis874(av.visualRoot);_dis1031(av.visualRoot);_dis1025(av.visualRoot);if(_o1815)_gomito1592(av,true);/* [giro 1815 · PO-2042] il gomito 1592 si scrive per primo, quindi si disfa per ULTIMO: disfatto prima della vita dello scambio di maglia non riconosceva l'osso (gia' cambiato dalla vita), non si toglieva e si sommava a ogni fotogramma. Misurato: braccia dell'eroe e dell'avversario che mulinavano 5 giri al secondo (mani a 10,8 u/s) per tutto l'incontro e la stretta. Rosso __CPM_NO_G1815 *//* [giro 1031] all'inverso dell'ordine in cui si scrivono: abbraccio, vita, presa *//* [giro 1025] anche l'abbraccio *//* [giro 874] la presa si disfa prima della postura */_braccia1693(av);_corrPostura23(_ossa23(av.visualRoot));_gomito1592(av,false);_liscio2316(av,sample);}_piedi77(av);_animLodStats.mixerUpdates++;_animLodStats.lastFrameUpdates++;return true;
     };
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_BURST77=(home)=>{goalBurstT=0;goalBurstHome=!!home;goalBurstStadHome=!!home;return true;};}catch(_e77b){}/* [7.999.77+] test-only: fa esultare la panchina come per un gol (home=true: la panchina di casa) */
     if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))try{window.__CPM_F077_SET=(v)=>{const a=(glbAvatars||[]).find(x=>x&&x.proc&&x.proc._isHero);if(!a)return false;a._f077=+v;return true;};}catch(_e203){}/* [7.999.143] test-only: impone la quota a terra dell'eroe (una partita che l'ha trascinata giu'), per un guardiano piedi-203 che non dipenda dal caso */

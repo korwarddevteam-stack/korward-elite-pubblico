@@ -1473,8 +1473,24 @@ function _parte1632(){const W=typeof window!=='undefined'?window:null;
   return {liv:a==='ridotta'?'ridotta':'piena',auto,da:a==='ridotta'?'ricordata':'automatica'};}
 function qualita1632(){if(!_g1632())return 'piena';if(Q1632.scena==null){const p=_parte1632();Q1632.liv=Q1632.scena=p.liv;Q1632.on=p.auto;Q1632.da=p.da;}return Q1632.scena;}
 function effetto1632(costo){return costo==='caro'?qualita1632()==='piena':true;}
+/* [giro 3043 · PO-3270 «spingi sulle ottimizzazioni», Antonio 26/12 — rosso window.__CPM_NO_G3043, guardiano npm run qualita-3043] LA QUALITA' TORNA SU.
+   Un telefono che per una partita sola va piano (batteria bassa, un aggiornamento in corso, caldo) perdeva il pubblico 3D PER SEMPRE (giro 499: nessuna
+   strada di ritorno) e gli effetti finche' non superava 45 fps (giro 1632), che un telefono normale da 30-40 non raggiunge mai. Ora si conta la partita
+   giocata TUTTA in ridotto con almeno 3 finestre di 5 s e nessuna sotto 30 fps: la partita DOPO riparte piena, pubblico compreso. Se ricade, per
+   riprovare ne servono 2, poi 4, 8, 16 (niente altalena); una partita piena di almeno 6 finestre senza cadute azzera l'attesa. Un telefono davvero
+   lento sta sotto 30 anche in ridotto: non riprova mai. Solo fra una partita e l'altra. Memoria: localStorage 'cpm-qualita-risale' {a:attesa,b:partite buone}. */
+function _g3043(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3043)&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST);}catch(_e){return false;}}
+function _leggi3043(){try{const m=JSON.parse(localStorage.getItem('cpm-qualita-risale')||'null');if(m&&m.a>=1&&m.b>=0)return m;}catch(_e){}return {a:1,b:0};}
+function _scrivi3043(m){try{localStorage.setItem('cpm-qualita-risale',JSON.stringify(m));}catch(_e){}}
+function _rid3043(){try{return (localStorage.getItem('cpm-qualita-auto')==='ridotta'&&!localStorage.getItem('cpm-qualita-forma'))||(localStorage.getItem('cpm-folla-decl')==='1'&&!localStorage.getItem('cpm-folla-forma'));}catch(_e){return false;}}
+function _inizio3043(){if(!_g3043())return;const Q=Q1632;let rid=_rid3043();
+  if(rid){const m=_leggi3043();if(m.b>=m.a){try{localStorage.removeItem('cpm-qualita-auto');localStorage.removeItem('cpm-folla-decl');}catch(_e){}_scrivi3043({a:Math.min(16,m.a*2),b:0});Q.su=0;Q.blocco=0;rid=false;}}
+  Q.p43={rid,n:0,min:999,conta:false};}
+function _finestra3043(fps){const p=Q1632.p43;if(!p||!_g3043())return;p.n++;p.min=Math.min(p.min,fps);
+  if(p.rid){const ok=p.n>=3&&p.min>=30;if(ok!==p.conta){p.conta=ok;const m=_leggi3043();m.b=Math.max(0,m.b+(ok?1:-1));_scrivi3043(m);}}
+  else if(p.n===6&&p.min>=24&&!_rid3043()){try{localStorage.removeItem('cpm-qualita-risale');}catch(_e){}}}
 /* all'apertura di ogni scena 3D di partita: il livello in attesa diventa quello della partita, si riparte a contare */
-function inizio1632(){Q1632.scena=null;qualita1632();if(Q1632.liv!==Q1632.scena)Q1632.scena=Q1632.liv;Q1632.fr=0;Q1632.t=0;Q1632.last=0;Q1632.fin=0;Q1632.bassi=0;Q1632.alti=0;Q1632.fase='';
+function inizio1632(){_inizio3043();Q1632.scena=null;qualita1632();if(Q1632.liv!==Q1632.scena)Q1632.scena=Q1632.liv;Q1632.fr=0;Q1632.t=0;Q1632.last=0;Q1632.fin=0;Q1632.bassi=0;Q1632.alti=0;Q1632.fase='';
   try{if(typeof window!=='undefined')window.__CPM_Q1632=Q1632;}catch(_e){}}
 /* una chiamata a fotogramma disegnato dal giro della partita (src/12) */
 function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena==null)inizio1632();
@@ -1484,11 +1500,11 @@ function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena
   if(!Q.on||!hl){Q.last=0;return;}
   const g=Q.last?(now-Q.last)/1000:0;Q.last=now;if(!(g>0&&g<0.6))return;Q.fr++;Q.t+=g;if(Q.t<5)return;
   let fps=Q.fr/Q.t;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_Q1632_FPS>0)fps=+window.__CPM_Q1632_FPS;}catch(_e){}
-  Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;
+  Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;_finestra3043(fps);
   if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;if(Q.su>0&&_g1955())Q.blocco=1;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
   else{Q.alti=fps>45&&!Q.blocco?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;Q.su++;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
 (function(){try{if(typeof window==='undefined'||!window.location)return;const q=new URLSearchParams(window.location.search||"").get('qualita');
-  if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');}}catch(_e){}})();
+  if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');localStorage.removeItem('cpm-qualita-risale');}}catch(_e){}})();
 let _F129_ATLAS=null;
 /* [giro 1082 · PO-1312] «Mancano i tifosi!» (Antonio 17/12, foto: sedili e sciarpe sui muretti, nessun tifoso; gia' il 13/12 a Istanbul).
    L'atlante delle sagome e' UNA tela 2D tenuta per tutta la sessione. Sul telefono Chrome puo' perdere il contenuto delle tele 2D
