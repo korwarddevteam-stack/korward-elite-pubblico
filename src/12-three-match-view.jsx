@@ -2861,6 +2861,18 @@ function _g2667(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G266
 /* [giro 2894 · PO-3121] I CALZONCINI HANNO LA BANDA DEL CLUB. Maglia, calzettoni e tuta portano i colori del club, i calzoncini erano una macchia tinta unita. Banda di 2,6 cm lungo il fianco, a cavallo
    della cucitura, nel secondo colore del club se stacca dalla stoffa, altrimenti in quello della maglia (bianco con giallo: rosso); cuciture ai due bordi e doppia all'orlo. Usa il posto dell'accento dello
    sponsor (s1925), che sui calzoncini era vuoto: stesso shader, nessuna trama nuova. Solo chi ha un numero (arbitro e pigiama no). Rosso __CPM_NO_G2894 */
+/* [giro 2927 · PO-3154 «cura tutte le scene 3d»] I CALZONCINI DI CHI E' SEDUTO HANNO IL CAVALLO. Fra le due cosce la stoffa era una tavola piatta (lettino, spogliatoio, panchina): niente ombra fra le gambe,
+   niente cucitura, niente pieghe. Sulla forma a riposo: ombra sulla faccia interna delle cosce e attorno al cavallo, cucitura al centro davanti e dietro, cucitura interna della gamba, pieghe che partono dal
+   cavallo. In piedi quasi tutto resta nascosto fra le gambe. Stesso shader dei calzoncini, nessuna trama e nessun programma nuovo. Rosso __CPM_NO_G2927 */
+const _g2927=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2927);}catch(_e){return true;}};
+const _CAVALLO2927=`if(fr1799&&c.y<0.90){vec2 a27=vec2(ax-0.115,c.z+0.02);float in27=smoothstep(0.35,0.98,-a27.x/max(length(a27),1e-4))*smoothstep(0.745,0.70,c.y);
+	vec2 k27=vec2(ax,c.y-0.728);float r27=length(k27),an27=atan(k27.y,max(ax,1e-4));
+	float pi27=(0.5+0.5*cos(an27*6.5+0.4+1.3*clamp(c.x*18.0,-1.0,1.0)+9.0*r27))*smoothstep(0.012,0.040,r27)*(1.0-smoothstep(0.060,0.135,r27));
+	float cr27=1.0-smoothstep(0.0,0.050,r27);
+	diffuseColor.rgb*=(1.0-0.42*in27)*(1.0-0.20*pi27)*(1.0-0.22*cr27);
+	cu=max(cu,smoothstep(0.758,0.778,c.y)*riga1741(c.x,0.0014));
+	cu=max(cu,smoothstep(0.735,0.720,c.y)*step(ax,0.075)*riga1741(c.z-0.004,0.0011));}
+	`;
 const _g2894=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2894);
 function banda2894(shorts,c2,maglia){if(!_g2894())return null;const q=h=>{const m=/^#?([0-9a-f]{6})/i.exec(String(h||''));if(!m)return null;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];},S=q(shorts);if(!S)return null;
   const l=v=>0.2126*v[0]+0.7152*v[1]+0.0722*v[2],C=[c2,maglia].map(h=>({h,v:q(h)})).filter(e=>e.v).map(e=>({h:e.h,l:Math.abs(l(e.v)-l(S)),d:Math.hypot(e.v[0]-S[0],e.v[1]-S[1],e.v[2]-S[2])}));
@@ -2884,7 +2896,7 @@ function _stoffa1741(m,tipo,scr){if(!m||(typeof window!=='undefined'&&window.__C
 	${scr&&scr.arb&&mg?'if(fr1799)arb1790(diffuseColor.rgb,c,k1742[0]*diffuse);':''}
 	${!scr?'':mg?`if(!fr1799){}else if(c.z<-0.03){scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.117)/0.205),128.0,256.0);scr1742(diffuseColor.rgb,vec2(0.5-c.x/0.31,(c.y-1.342)/0.066),0.0,64.0);}else if(c.z>0.0)scr1742(diffuseColor.rgb,${_g1925()?`vec2(0.5+c.x/${_FASCIA1925.x.toFixed(3)},(c.y-${_FASCIA1925.y.toFixed(3)})/${_FASCIA1925.h.toFixed(3)})`:'vec2(0.5+c.x/0.20,(c.y-1.242)/0.05)'},64.0,128.0);`
       :`if(c.z>-0.01)scr1742(diffuseColor.rgb,vec2(0.5+(c.x-0.125)/0.13,(c.y-0.589)/0.085),128.0,256.0);${_g1925()?'if(fr1799&&s1925.x>=0.0&&ax>0.12){float b94=abs(c.z+0.02)-0.013;diffuseColor.rgb=mix(diffuseColor.rgb,s1925*diffuse,clamp(0.5-b94/max(fwidth(c.z),1e-5),0.0,1.0));cu=max(cu*step(0.0,b94),0.8*riga1741(b94-0.0025,0.0008));}if(s1925.x>=0.0)cu=max(cu,0.7*riga1741(c.y-0.5965,0.0008));':''}`}
-	diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
+	${mg||!_g2927()?'':_CAVALLO2927}diffuseColor.rgb*=(0.80+0.53*T.b)*(1.0-0.30*cu);
 	${!_g2667()?'':mg?'if(!fr1799)diffuseColor.rgb*=0.46;':'if(!fr1799)diffuseColor.rgb*=mix(0.62,0.30,clamp((c.y-0.575)/0.09,0.0,1.0));'/* giro 2667: dentro il vestito c'e' ombra */}
 	vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),cx=dFdx(c),cy=dFdy(c);float k7=length(sx)/max(length(cx),1e-6);${typeof window!=='undefined'&&window.__CPM_NO_G1799?'':'k7=min(k7,3.0);/* giro 1799: sui triangoli sottilissimi il rapporto esplodeva e la luce impazziva */'}
 	${mg||!_g2667()?'':'if(fr1799&&c.y<0.63){vec3 r67=cross(cx,cy);r67/=max(length(r67),1e-9);vec2 a67=vec2(ax-0.115,c.z+0.02);float d67=max(smoothstep(0.35,0.85,-r67.y),smoothstep(0.1,0.6,-dot(vec2(r67.x*sign(c.x),r67.z),a67/max(length(a67),1e-4))));diffuseColor.rgb*=1.0-0.42*d67*(1.0-smoothstep(0.60,0.63,c.y));}'/* giro 2667: lo spessore dell'orlo che guarda la gamba, letto sulla forma a riposo */}
