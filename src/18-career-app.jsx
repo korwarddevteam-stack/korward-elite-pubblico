@@ -9863,7 +9863,7 @@ const getThisWeekMatchday=()=>{
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
     DI2797.player=player;return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+";--v2940:radial-gradient(120% 420px at 50% 0,"+tinta2797(c.c)+"73,transparent 100%),"+TINTE.bg+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
-      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
+      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}{tab==="dashboard"&&_g3005()&&<Servizi3005/>}
       {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}{tab==="tu"&&<PrimaVisita3004 k="tu" player={player}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}{tab==="squadra"&&<PrimaVisita3004 k="squadra" player={player}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
@@ -9940,6 +9940,11 @@ const getThisWeekMatchday=()=>{
         </section>);}}/>
       )}
   </>);
+  const _o3005=_g3005();/* [giro 3005 · PO-3233] Opzioni per gruppi */
+  const _copiaRie=()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}};
+  const _rivGiorno=()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");};
+  const _rivPartita=()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);};
+  const _rivIntro=()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}};
   const _opz2797={width:"100%",minHeight:44,padding:"10px 14px",borderRadius:RAD.md,border:0,background:TINTE.tasto,color:TINTE.testo,cursor:"pointer",fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.medium,marginBottom:8};/* un solo disegno per i tasti delle Opzioni */
   const _cimaN335=_g335()&&tab==="dashboard"&&((_g199()&&_sc199N.length>0)||(_g198()&&player.contractExpired&&(player.proStatus||"u18")==="pro"));
   const _fila23=!(typeof window!=='undefined'&&window.__CPM_NO_CODA23)&&!!(weekLiveModal||monthlyReviewModal||interviewModal||careerMomentModal||misterDiscorsoModal||interviewFeedback||showMatchPrompt||negoModal||titleCeleb||jerseyPickModal||transferOffer||refuseEvent||(openingWiz&&(player.week||1)===1));
@@ -9964,13 +9969,13 @@ const getThisWeekMatchday=()=>{
       <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
-      {showSettings&&<SettingsScreen strumenti={<>
-          {_fil&&<div data-cpm="servizi2794" style={{display:"flex",flexDirection:"column",gap:8}}>{/* [giro 2794] salvataggio, sostegno e segnalazioni stavano in ogni schermata */}
+      {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
+          {_fil&&!_o3005&&<div data-cpm="servizi2794" style={{display:"flex",flexDirection:"column",gap:8}}>{/* [giro 2794] salvataggio, sostegno e segnalazioni stavano in ogni schermata */}
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={doSave}>{"Salva la carriera"+(lastSaved?" · ultimo "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"")}</Btn>
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={apriSegnala1573}>Problemi e idee</Btn>
             {donazioneVisibile260()&&<Btn v="secondary" fw style={{fontSize:FS.body}} onClick={openDonation}>Sostieni il progetto</Btn>}</div>}
           {/* Sprint 20 — Career card copy button in profile */}
-          <Btn onClick={()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}}} v={_fil?"secondary":"ghost"} fw style={_fil?{fontSize:FS.body}:{padding:"10px",fontSize:FS.small}}>{_fil?"Copia il riepilogo della carriera":"📋 Copia Riepilogo Carriera"}</Btn>
+          {!_o3005&&<Btn onClick={_copiaRie} v={_fil?"secondary":"ghost"} fw style={_fil?{fontSize:FS.body}:{padding:"10px",fontSize:FS.small}}>{_fil?"Copia il riepilogo della carriera":"📋 Copia Riepilogo Carriera"}</Btn>}
           {/* [7.92.0 collaudo PO «sezione/menu dedicato per le impostazioni»] entry al menu IMPOSTAZIONI dedicato
               (Grafica: tema + modelli 3D · Audio: volumi/musica/effetti/pubblico/arbitro/muto/vibrazione) */}
           {/* [7.338.0] 🐞 APPUNTI DI COLLAUDO — quelli presi col tasto ⚠️ durante la partita: qui si rileggono,
@@ -10051,12 +10056,12 @@ const getThisWeekMatchday=()=>{
               </div>}
             </Card>);})()}
           {/* [6.84.0 collaudo PO «l'esporta salvataggio in fondo a tutto»] Export save — ULTIMA voce del sottotab Profilo */}
-          <Card style={_fil?{padding:0,border:0,background:"transparent",marginTop:8}:{padding:"7px 12px"}} shadow={false}>
-            {_g922()&&<button data-cpm="guida922-rivedi" onClick={()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");}} style={_fil?_opz2797:{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>📘 Rivedi la guida del primo giorno</button>}{/* [giro 922 · PO-714] */}
-            {_g2655()&&<button data-cpm="guida2655-rivedi" onClick={()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);}} style={_fil?_opz2797:{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>⚽ Rivedi la guida della partita</button>}{/* [giro 2655 · PO-2882] */}
-            <button onClick={()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}} style={_fil?_opz2797:{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:_fil?TINTE.testo:TH.faint,marginBottom:6}}>🎬 Rivedi l'intro</button>{/* [7.32.0 collaudo PO «rivedibile»] */}
+          {!_o3005&&<Card style={_fil?{padding:0,border:0,background:"transparent",marginTop:8}:{padding:"7px 12px"}} shadow={false}>
+            {_g922()&&<button data-cpm="guida922-rivedi" onClick={_rivGiorno} style={_fil?_opz2797:{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>📘 Rivedi la guida del primo giorno</button>}{/* [giro 922 · PO-714] */}
+            {_g2655()&&<button data-cpm="guida2655-rivedi" onClick={_rivPartita} style={_fil?_opz2797:{width:"100%",minHeight:44,padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:TH.text,fontWeight:FW.bold,marginBottom:6}}>⚽ Rivedi la guida della partita</button>}{/* [giro 2655 · PO-2882] */}
+            <button onClick={_rivIntro} style={_fil?_opz2797:{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:_fil?TINTE.testo:TH.faint,marginBottom:6}}>🎬 Rivedi l'intro</button>{/* [7.32.0 collaudo PO «rivedibile»] */}
             <button onClick={exportSave} style={_fil?_opz2797:{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:_fil?TINTE.testo:TH.faint}}>{_fil?"Salva una copia su file":<>📁 {L.export||"Esporta salvataggio JSON"}</>}</button>
-          </Card>
+          </Card>}
           </>} onClose={()=>setShowSettings(false)} onExitToMenu={onExitToMenu}/>}
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
@@ -10729,9 +10734,9 @@ const getThisWeekMatchday=()=>{
         return(<Modal open dismissable={false} width={420} testa={_fil?{occhiello:transferOffer.isRenewal?"Proposta di rinnovo":"Offerta ufficiale",titolo:(transferOffer.club||{}).n,sotto:[((transferOffer.club||{}).nat||"")+" "+((transferOffer.club||{}).lg||"")],vis:<TeamBadge team={transferOffer.club||{}} size={48}/>,club:transferOffer.club}:undefined} footer={_on1247?_az1247:undefined} pannelloCpm={_on1247?"offerta23":undefined}>
           <div data-cpm={_on1247?"offerta23-corpo":"offerta23"}>
             {transferOffer.taglio913&&(<div data-cpm="taglio913" style={{fontSize:FS.caption,color:TH.txAmber,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,borderRadius:RAD.md,padding:"6px 10px",marginBottom:8,lineHeight:1.45}}>⏸ Rientri dopo un anno fermo: stipendio −{Math.round((1-transferOffer.taglio913.stip)*100)}% e club di un gradino più in basso.</div>)}{/* [giro 913] il taglio dichiarato */}
-            {player.dreamClub&&(transferOffer.club.id===player.dreamClub.id||transferOffer.club.n===player.dreamClub.n)&&(
+            {!transferOffer.isRenewal&&(c=>c&&c.fonte==="tua"&&transferOffer.club.id===c.club.id)(cuore2280(player))&&(
               <div style={{background:_fil?TINTE.oro+"2b":"linear-gradient(135deg,#f59e0b,#d97706)",...(_fil?{border:"1px solid "+TINTE.oro}:{}),borderRadius:RAD.md,padding:"7px 12px",marginBottom:10,textAlign:"center"}}>
-                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:_fil?TINTE.oro:"#fff"}}>🌟 IL TUO CLUB DEI SOGNI!</div>
+                <div style={{fontSize:FS.bodyLg,fontWeight:900,color:_fil?TINTE.oro:"#fff"}}>❤️ LA TUA SQUADRA DEL CUORE!</div>
                 <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.85)",marginTop:2}}>Ci hai lavorato tutta la carriera. È arrivato il momento.</div>
               </div>
             )}
@@ -12286,7 +12291,7 @@ const getThisWeekMatchday=()=>{
           d'ingaggio: colonna singola, a tutta pagina, leggibile sul telefono. */}
       {player.agentCheckin&&player.agentCheckin.due&&player.hasAgent&&player.agent&&!_filaProc984&&(!_fil||tab==="dashboard")/* [giro 2797] nel filo il procuratore ti cerca in Adesso, non sopra la pagina che stai leggendo */&&(()=>{
         const _nm377=(player.agent&&player.agent.name)||agentNameFor(player);
-        /* [giro 2278 · PO-2505] il confronto sulla squadra del cuore: domanda dell'agente → (scelta) → valutazione di sempre → contatto o pista */
+        /* [giro 2278 · PO-2505] il confronto sulla squadra del cuore: domanda dell'agente → valutazione di sempre → contatto o pista */
         const _q2278=player.agentCheckin.tema==="cuore"?cuoreAgente2278(player):null;
         if(_q2278){
           const _st=_cuore2278||{passo:"domanda"},_idC=_st.id||(_q2278.club&&_q2278.club.id)||null,_v=_st.passo==="esito"?valutaClubAgente(player,_idC):null;
@@ -12296,16 +12301,12 @@ const getThisWeekMatchday=()=>{
           let _c=null,_f=null;
           if(_st.passo==="no"){_c=_dice(<>«Chiaro, non te lo chiederò più. Se un giorno cambi idea, sai dove trovarmi.»<div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>{_fil?"Puoi sempre chiederglielo tu: Affari › Procuratore.":"Puoi sempre chiederglielo tu: scheda Agente, «Chiedi al procuratore»."}</div></>);
             _f=<Btn data-cpm="cuore2278-chiudi" v="primary" size="lg" fw onClick={()=>_fine({r:"no"})}>Chiudi</Btn>;}
-          else if(_st.passo==="scegli"){_c=<>{_dice("«Dimmi la verità: per quale squadra facevi il tifo da bambino?»")}{_sceltaCuore2278(_st.sel,v=>setCuore2278({..._st,sel:v}))}</>;
-            _f=<><Btn data-cpm="cuore2278-conferma" v="primary" size="lg" fw disabled={!_st.sel} onClick={()=>{if(_st.sel)setCuore2278({passo:"esito",id:_st.sel,scelta:true});}}>È questa</Btn>
-              <Btn v="ghost" size="lg" fw onClick={()=>setCuore2278({passo:"no"})}>Lascia stare</Btn></>;}
           else if(_v){_c=_dice(<span data-cpm="cuore2278-esito" data-esito={_v.esito}>«{_v.testo}»</span>);
             _f=<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="cuore2278-contatta" v="primary" size="lg" fw onClick={()=>{const _id=_idC;if(_contattaAg2278(_id,"cuore",p=>cuoreRisposta2278(p,{r:"fatto",cuore:_id})))setCuore2278(null);else _fine({r:"attesa",pista:true});}}>📞 Chiamali adesso</Btn>}
               {(_v.esito==="si"||_v.esito==="nonora")&&<Btn data-cpm="cuore2278-pista" v={_v.esito==="si"&&_v.ora?"secondary":"primary"} size="lg" fw onClick={()=>_fine({r:"attesa",pista:true})}>{_v.esito==="nonora"?"Tienila d'occhio":_v.ora?"Non subito, tieni aperta la pista":"Va bene, aspettiamo il mercato"}</Btn>}
-              {(_v.esito==="gia"||_v.esito==="no")&&<Btn v="primary" size="lg" fw onClick={()=>_fine({r:"attesa"})}>Chiudi</Btn>}
-              {_st.scelta&&<Btn v="ghost" size="lg" fw onClick={()=>setCuore2278({passo:"scegli",sel:_idC})}>Ho sbagliato squadra</Btn>}</>;}
+              {(_v.esito==="gia"||_v.esito==="no")&&<Btn v="primary" size="lg" fw onClick={()=>_fine({r:"attesa"})}>Chiudi</Btn>}</>;}
           else{_c=_dice(<><div style={{marginBottom:battuta531()}}>«{_q2278.apertura}»</div><div style={{marginBottom:battuta531()}}>«{_q2278.lettura}»</div><div style={{fontWeight:FW.bold}}>«{_q2278.domanda}»</div></>);
-            _f=<>{_risp("si",_q2278.si,()=>setCuore2278(_q2278.tipo==="scegli"?{passo:"scegli"}:{passo:"esito",id:_idC}))}{_risp("no",_q2278.no,()=>setCuore2278({passo:"no"}))}</>;}
+            _f=<>{_risp("si",_q2278.si,()=>setCuore2278({passo:"esito",id:_idC}))}{_risp("no",_q2278.no,()=>setCuore2278({passo:"no"}))}</>;}
           return(<Modal open dismissable={false} width={440} title="La squadra del cuore" pannelloCpm="cuore2278"
             footer={<div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:SP.sm}}>{_f}</div>}>
             <div data-cpm="cuore2278-dialogo" data-passo={_st.passo} data-tipo={_q2278.tipo}>
@@ -15451,20 +15452,23 @@ const getThisWeekMatchday=()=>{
             </div>
           </Card>
           </Fisarmonica>}
-          {/* Sprint 23 — Club dei Sogni card */}
-          {player.dreamClub&&(player.proStatus||"u18")==="pro"&&(()=>{
-            const achieved=(player.history||[]).some(h=>h.clubId===player.dreamClub.id||h.club===player.dreamClub.n)||player.club?.id===player.dreamClub.id||player.club?.n===player.dreamClub.n;
+          {/* Sprint 23 · [giro 2280 · PO-2507] LA SQUADRA DEL CUORE (era «Club dei sogni»): la stessa che conosce il procuratore, e qui si cambia */}
+          {cuore2280(player)&&(()=>{
+            const _q2280=cuore2280(player),_c2280=_q2280.club,_qui2280=!!player.club&&player.club.id===_c2280.id;
+            const achieved=_qui2280||(player.history||[]).some(h=>h.clubId===_c2280.id);
             return(
-              <Fisarmonica id="profilo-club-sogni" titolo={"Club dei sogni: "+(player.dreamClub.n||"–")}>{/* [7.999.49 parte A] stessa fisarmonica delle altre sezioni */}
+              <Fisarmonica id="profilo-club-sogni" titolo={"Squadra del cuore: "+_c2280.n}>
               <Card style={{padding:"11px 14px",background:achieved?"linear-gradient(135deg,#78350f,#92400e)":"linear-gradient(135deg,#1e293b,#0f172a)",border:`1px solid ${achieved?"#f59e0b44":"rgba(255,255,255,0.08)"}`,borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
                 <div style={{display:"flex",alignItems:"center",gap:8}}>
-                  <TeamBadge team={player.dreamClub} size={36}/>
+                  <TeamBadge team={_c2280} size={36}/>
                   <div style={{flex:1}}>
-                    {achieved&&<div style={{fontSize:FS.caption,color:"#fde68a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>🏆 Sogno realizzato!</div>}{/* [7.999.49 parte A] «Club dei sogni» lo dice gia' il titolo */}
-                    <div style={{fontSize:FS.body,fontWeight:900,color:achieved?"#fef3c7":"#e2e8f0"}}>{player.dreamClub.n}</div>
-                    <div style={{fontSize:FS.caption,color:achieved?"#fde68a80":"rgba(255,255,255,0.35)"}}>{achieved?"Ci hai giocato. Non lo dimenticherai mai.":"Non hai ancora ricevuto un'offerta. Il tuo sogno ti aspetta."}</div>
+                    {achieved&&<div style={{fontSize:FS.caption,color:"#fde68a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:2,fontWeight:_W1380}}>{_qui2280?"❤️ È la tua maglia":"❤️ Ci hai giocato"}</div>}
+                    <div style={{fontSize:FS.body,fontWeight:900,color:achieved?"#fef3c7":"#e2e8f0"}}>{_c2280.n}</div>
+                    <div style={{fontSize:FS.caption,color:achieved?"#fde68a":"rgba(255,255,255,0.72)",lineHeight:1.45}}>{cap1426(LEGAME2280[_q2280.fonte])}.{player.hasAgent?" Il tuo procuratore lo sa.":""}</div>
                   </div>
                 </div>
+                <div style={{fontSize:FS.small,color:"#e2e8f0",marginTop:SP.md}}>Se è un'altra, cambiala qui:</div>
+                {_sceltaCuore2278(_c2280.id,v=>{if(!v)return;setPlayer(p=>cambiaCuore2280(p,v));notify("❤️ Squadra del cuore: "+((CLUBS.find(c=>c.id===v)||{}).n||"")+".",TH.primary);})}
               </Card>
               </Fisarmonica>
             );
@@ -16010,7 +16014,7 @@ const getThisWeekMatchday=()=>{
                     contattoClubAgente). Rosso __CPM_NO_GCUORE = riquadro assente. */}
                 {(_nodoChiedi2279=!(typeof window!=='undefined'&&window.__CPM_NO_GCUORE)&&(player.proStatus||"u18")==="pro"&&(()=>{
                   var _nmC=(player.agent&&player.agent.name)||((typeof agentNameFor==="function")?agentNameFor(player):"Il tuo procuratore");
-                  var _cuore=player.cuoreClub?CLUBS.find(function(c){return c.id===player.cuoreClub;}):null;
+                  var _c2280=cuore2280(player),_cuore=_c2280&&_c2280.club;/* [giro 2280] la conosce gia' */
                   var _pista=player.pistaAgente||null;
                   var _pistaC=_pista&&_pista.id?CLUBS.find(function(c){return c.id===_pista.id;}):null;
                   var _vP=_pistaC?(_pista.tipo==="prestito"?valutaPrestitoAg2383:valutaClubAgente)(player,_pistaC.id):null;
@@ -16024,9 +16028,9 @@ const getThisWeekMatchday=()=>{
                       <div style={{fontSize:FS.small,color:TH.muted}}>Il tuo procuratore</div></div></div>);
                   var _x=_chiedi;var _corpo=null,_piede=null;
                   if(_x&&_x.tipo==="cuore"&&(_x.passo==="scegli"||!_cuore)){
-                    _corpo=(<>{_riga("«Dimmi la verità: per quale squadra facevi il tifo da bambino?»")}
+                    _corpo=(<>{_riga("«Ho capito male io. Segno quella giusta.»")}
                       {_sceltaCuore2278(_x.sel,function(v){setChiedi({..._x,sel:v});})}</>);
-                    _piede=(<><Btn data-cpm="cuore-conferma" v="primary" size="lg" fw disabled={!_x.sel} onClick={function(){if(!_x.sel)return;setPlayer(function(p){return{...p,cuoreClub:_x.sel};});setChiedi({tipo:"cuore",passo:"esito",id:_x.sel});}}>È questa</Btn>
+                    _piede=(<><Btn data-cpm="cuore-conferma" v="primary" size="lg" fw disabled={!_x.sel} onClick={function(){if(!_x.sel)return;setPlayer(function(p){return cambiaCuore2280(p,_x.sel);});setChiedi({tipo:"cuore",passo:"esito",id:_x.sel});}}>È questa</Btn>
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Lascia stare</Btn></>);
                   }else if(_x&&_x.tipo==="vita"){
                     /* [giro 2384 · PO-2611] «Voglio restare qui a vita»: la cifra del rinnovo di sempre, senza rilanci */
@@ -16084,12 +16088,12 @@ const getThisWeekMatchday=()=>{
                     _piede=(<Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Ci penso ancora</Btn>);
                   }else if(_x&&(_x.tipo==="cuore"||(_x.passo==="esito"&&_x.tipo!=="europa"))){/* [giro 1007] l'esito «europa» ha il suo ramo */
                     var _id=_x.id||(_cuore&&_cuore.id);var _v=valutaClubAgente(player,_id);
-                    _corpo=(<>{_x.tipo==="cuore"&&_riga("«La tua squadra del cuore, il "+((_v.club&&_v.club.n)||"club")+". Ci ho pensato.»")}
+                    _corpo=(<>{_x.tipo==="cuore"&&_riga("«So quanto tieni "+artClub1426((_v.club&&_v.club.n)||"club","a")+". Ci ho già pensato.»")}
                       <div style={{height:SP.sm}}/>{_riga(<span data-cpm="agente-esito" data-esito={_v.esito}>«{_v.testo}»</span>)}</>);
                     _piede=(<>{_v.esito==="si"&&_v.ora&&<Btn data-cpm="agente-contatta" v="primary" size="lg" fw onClick={function(){_contatta(_id,_x.tipo);}}>📞 Chiamali adesso</Btn>}
                       {_v.esito==="si"&&!_v.ora&&<Btn data-cpm="agente-pista" v="primary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Pista aperta: "+_v.club.n+". Ti avviso quando apre il mercato.",TH.primary);}}>Va bene, aspettiamo il mercato</Btn>}
                       {_v.esito==="nonora"&&<Btn data-cpm="agente-pista" v="secondary" size="lg" fw onClick={function(){_segnaPista(_id,_x.tipo,_v.club&&_v.club.lg);setChiedi(null);notify("🤵 Il procuratore tiene d'occhio "+artClub1426(_v.club.n,"")+".",TH.primary);}}>Tienilo d'occhio</Btn>}
-                      {_x.tipo==="cuore"&&_v.esito!=="gia"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_id});}}>Ho sbagliato squadra</Btn>}
+                      {_x.tipo==="cuore"&&_v.esito!=="gia"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_id});}}>È un'altra squadra</Btn>}
                       {_x.tipo==="estero"&&<Btn v="ghost" size="lg" fw onClick={function(){setChiedi({tipo:"estero",passo:"proposte",lg:_x.lg});}}>Vediamo gli altri</Btn>}
                       <Btn v="ghost" size="lg" fw onClick={function(){setChiedi(null);}}>Chiudi</Btn></>);
                   }else if(_x&&_x.tipo==="estero"&&_x.passo==="proposte"){
@@ -16124,16 +16128,18 @@ const getThisWeekMatchday=()=>{
                         </div></div>}
                       {(function(){/* [giro 1007 · PO-1165] «Torno a casa» dai 30 anni, e la riga di nostalgia quando giochi gia' nel club del cuore */
                         if(typeof window!=='undefined'&&window.__CPM_NO_G1007)return null;
-                        if(_cuore&&player.club&&player.club.id===_cuore.id)return(<div data-cpm="agente-cuore-qui" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginBottom:8}}>❤️ Indossi la maglia della tua squadra del cuore. «Goditela: è una cosa che capita a pochi.»</div>);
+                        if(_cuore&&player.club&&player.club.id===_cuore.id)return(<div data-cpm="agente-cuore-qui" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginBottom:8}}>❤️ {_c2280.fonte==="cresciuto"?"Giochi nella squadra dove sei cresciuto. «So quanto ci tieni: non ti propongo di andartene per tornare a casa, a casa ci sei già.»":"Indossi la maglia della tua squadra del cuore. «Goditela: è una cosa che capita a pochi.»"}</div>);
                         var _rt=ritornoAg(player);if(!_rt||(_pistaC&&_rt.club&&_pistaC.id===_rt.club.id))return null;
                         return(<div data-cpm="agente-ritorno" data-tipo={_rt.tipo} style={{padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.cardBorder,marginBottom:8}}>
                           <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>🏠 Tornare a casa</div>
                           <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>«{_rt.testo}»</div>
-                          <Btn data-cpm="agente-ritorno-apri" v="secondary" fw style={{marginTop:6}} onClick={function(){setChiedi(_rt.club?{tipo:"cuore",passo:"esito",id:_rt.club.id}:{tipo:"cuore",passo:"scegli"});}}>{_rt.club?"Parliamone":"Te lo dico"}</Btn>
+                          <Btn data-cpm="agente-ritorno-apri" v="secondary" fw style={{marginTop:6}} onClick={function(){setChiedi({tipo:"cuore",passo:"esito",id:_rt.club.id});}}>Parliamone</Btn>
                         </div>);})()}
                       <div style={{display:"flex",flexDirection:"column",gap:6}}>
                         {!_no2383()&&ruoloGioca2383(player)!=="titolare"&&!player.loan&&!player.contractExpired&&<Btn data-cpm="agente-chiedi-prestito" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"prestito",passo:"proposte"});}}>⚽ Fammi giocare di più</Btn>}
-                        <Btn data-cpm="agente-chiedi-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi(_cuore?{tipo:"cuore",passo:"esito",id:_cuore.id}:{tipo:"cuore",passo:"scegli"});}}>❤️ Si può andare nella mia squadra del cuore?</Btn>
+                        {_cuore&&player.club&&player.club.id===_cuore.id
+                          ?<Btn data-cpm="agente-cambia-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"cuore",passo:"scegli",sel:_cuore.id});}}>❤️ La mia squadra del cuore è un'altra</Btn>
+                          :<Btn data-cpm="agente-chiedi-cuore" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi(_cuore?{tipo:"cuore",passo:"esito",id:_cuore.id}:{tipo:"cuore",passo:"scegli"});}}>❤️ {_cuore?"Si può andare "+artClub1426(_cuore.n,"a")+"?":"Si può andare nella mia squadra del cuore?"}</Btn>}
                         <Btn data-cpm="agente-chiedi-estero" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"estero",passo:"dove"});}}>✈️ Voglio fare un'esperienza all'estero</Btn>
                         {!(typeof window!=='undefined'&&window.__CPM_NO_G1007)&&<Btn data-cpm="agente-chiedi-europa" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"europa",passo:"proposte"});}}>🏆 Voglio giocare le coppe europee</Btn>}
                         {vitaAperta2384(player)&&<Btn data-cpm="agente-chiedi-vita" v="secondary" fw style={{justifyContent:"flex-start",textAlign:"left"}} onClick={function(){setChiedi({tipo:"vita"});}}>🏅 Voglio restare qui a vita</Btn>}
