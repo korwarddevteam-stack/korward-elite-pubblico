@@ -22,7 +22,7 @@ async function braccio(rosso) {
     const n = Object.keys(g).find(k => k !== p.name && !(g[k].i)); if (!n) return null;
     window.__CPM_CAREER.patch({ sagas: { ...(p.sagas || {}), capitano: { s: p.season || 1, st: 0, w: p.week || 1, ch: [], d: { cap: n }, done: false } } }); return n; });
   await sleep(1500);
-  try { await page.getByText('🎖️ La fascia', { exact: false }).first().click({ timeout: 5000 }); await sleep(1000); } catch (e) {}/* nel blocco «Da decidere» la card si apre col tocco */
+  try { await page.getByText('La fascia', { exact: false }).first().click({ timeout: 5000 }); await sleep(1000); } catch (e) {}/* nel blocco «Da decidere» la card si apre col tocco */
   const testo = await page.evaluate(() => document.body.innerText); if (process.env.DBG) { fs.writeFileSync("/tmp/t1782.txt", testo); await page.screenshot({ path: "/tmp/t1782.png" }); }
   let clic = false; try { await page.getByText('Me la prendo io', { exact: false }).first().click({ timeout: 6000 }); clic = true; } catch (e) {}
   await sleep(1200);

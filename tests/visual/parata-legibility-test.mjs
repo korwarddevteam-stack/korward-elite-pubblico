@@ -48,13 +48,19 @@ const CLUBS = [
   if (i0 < 0 || i1 < 0) { guasti.push('(1) il blocco che disegna la scritta non e\' stato trovato nel sorgente: sonda cieca'); }
   else {
     const blocco = src.slice(i0 + 4, i1);   // via il `try{` iniziale
+    /* [giro 3059 PO-3286] dal giro 2945 la scritta la da' frase2945 (src/10) secondo la nazione del club: qui la sonda moriva con «frase2945 is not
+       defined». Si prende la tabella vera, club italiano; il pannello ritagliato del 2625 resta spento come prima (la sonda misura la scritta). */
+    const s10 = await import('fs').then(fs => fs.readFileSync(new URL('../../src/10-folla-stadi-ritiro.jsx', import.meta.url), 'utf8'));
+    const t0 = s10.indexOf('const _g2945='), t1 = s10.indexOf('\nconst motto2945=', t0);
+    if (t0 < 0 || t1 < 0) guasti.push('(1) la tabella delle frasi (frase2945) non e\' stata trovata in src/10: sonda cieca');
+    const PRIMA3059 = s10.slice(t0, t1) + "\nconst _g2625=()=>false,_N23=true,_g705=true,_pannello2625=()=>{},club={nat:'🇮🇹'};\n";
     const page = await b.newPage();
     await page.goto('about:blank');
     for (const c of CLUBS) {
       for (const euro of [true, false]) {
-        const m = await page.evaluate(({ hex, euroWin, codice }) => {
+        const m = await page.evaluate(({ hex, euroWin, codice, prima }) => {
           const awayHex = '#f5f5f4', homeHex = hex;
-          const f = new Function('homeHex', 'awayHex', 'euroWin', 'const _g2625=()=>false;' + codice + '\nreturn cv;');
+          const f = new Function('homeHex', 'awayHex', 'euroWin', prima + codice + '\nreturn cv;');
           const cv = f(homeHex, awayHex, euroWin);
           const cx = cv.getContext('2d');
           /* si guardano i PIXEL veri: quanto inchiostro c'e', se tocca i bordi (tagliata) e che
@@ -73,7 +79,7 @@ const CLUBS = [
           const l1 = rel(testo), l2 = rel(fondo);
           return { W: cv.width, inchiostro, bordoSx, bordoDx,
             contrasto: +(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2)) };
-        }, { hex: c.hex, euroWin: euro, codice: blocco });
+        }, { hex: c.hex, euroWin: euro, codice: blocco, prima: PRIMA3059 });
         const et = euro ? "CAMPIONI D'EUROPA" : 'CAMPIONI';
         const tagliata = m.bordoSx > 0 || m.bordoDx > 0;
         console.log(`(1) «${et}» · ${c.n} (${c.hex}): tela ${m.W}px · inchiostro ${m.inchiostro} campioni · tocca i bordi ${tagliata ? 'SI ✗' : 'no ✓'} · contrasto ${m.contrasto}:1 ${m.contrasto < 3 ? '→ ILLEGGIBILE ✗' : '✓'}`);

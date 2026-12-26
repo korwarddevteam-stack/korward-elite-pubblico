@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1', guai = [], ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
 const OUT = new URL('./out/gente-2580/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(), b = await launchBrowser();
@@ -52,7 +53,7 @@ await libera(); s = await scena(4000); ok(!s, 'dopo la chiusura non torna');
   ok(!(await prova('accademia giovane', { academy24: A(S - 2, [G(74, S - 1)]) }, 5000)), 'accademia di due stagioni: nessuna scena');
   const n0 = ((await salvato()).diary || []).length, v = await prova('vero', { academy24: A(S - 5, [G(66, S - 3), G(74, S - 2)]) }, ROSSO ? 6000 : 25000);
   ok(!!v && v.modo === 'vivaio2', 'accademia di cinque stagioni, ragazzo da 74: la scena ' + (v ? v.testo.slice(0, 130) : '(niente)'));
-  if (v) { sana(v, 5, 'vivaio'); ok(/Luca Marchetti/.test(v.testo), 'vivaio: nel titolo il nome vero del registro'); await sleep(3000); await foto('4-vivaio'); await grande('vivaio'); await chiusa('vivaio'); const q = await salvato(), d = (q.diary || []).filter(x => /Luca Marchetti si allena/.test(x.headline || '')); ok(d.length === 1, 'vivaio: una riga nel diario (' + d.length + ')'); }
+  if (v) { sana(v, 5, 'vivaio'); ok(/Luca Marchetti/.test(v.testo), 'vivaio: nel titolo il nome vero del registro'); await sleep(3000); await foto('4-vivaio'); await grande('vivaio'); await chiusa('vivaio'); await attendiSalvataggio543(page, { motivo: 'diario del vivaio' }); const q = await salvato(), d = (q.diary || []).filter(x => /Luca Marchetti si allena/.test(x.headline || '')); ok(d.length === 1, 'vivaio: una riga nel diario (' + d.length + ')'); }
   ok(!(await prova('ancora', { academy24: A(S - 5, [G(74, S - 2), G(77, S - 1)]) }, 6000)), 'una volta in carriera: non torna'); }
 ok(!pe.length, 'nessun errore in pagina ' + (pe[0] || ''));
 await b.close(); srv.close(); if (ROSSO) { console.log(guai.length ? `VERDE braccio rosso gente-2580: ${guai.length} guai trovati` : 'ROSSO braccio rosso gente-2580: non separa'); process.exit(guai.length ? 0 : 1); }

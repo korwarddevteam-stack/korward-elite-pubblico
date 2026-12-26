@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1', guai = [], ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
 const OUT = new URL('./out/staff-2576/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(), b = await launchBrowser(), page = await (await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true })).newPage(); await installCdnRoutes(page);
@@ -16,7 +17,7 @@ await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?
 try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }); } catch (_e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(900);
 const libera = async () => { try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (_e) {} try { await page.getByText('Ho capito').first().click({ timeout: 1500 }); } catch (_e) {} await sleep(500); };
-const get = async () => { await sleep(1500); return page.evaluate(() => { const v = JSON.parse(localStorage.getItem('cpm-v3') || '{}'), p = v.player || v; return { week: p.week, season: p.season, prove: p.prove2579 || null, stats: { ...p.stats }, forma: p.form, fatica: p.fatigue }; }); };
+const get = async () => { await sleep(1500); await attendiSalvataggio543(page, { motivo: 'valori salvati' }); return page.evaluate(() => { const v = JSON.parse(localStorage.getItem('cpm-v3') || '{}'), p = v.player || v; return { week: p.week, season: p.season, prove: p.prove2579 || null, stats: { ...p.stats }, forma: p.form, fatica: p.fatigue }; }); };
 const patch = async o => { await page.evaluate(o => window.__CPM_CAREER.patch(o), o); await sleep(900); await libera(); };
 const scena = async ms => { const c = await page.waitForSelector('[data-cpm="scelta2569"]', { timeout: ms }).catch(() => null); if (!c) return null; await page.waitForFunction(() => window.__CPM_S2576 && (window.__CPM_S2576.pronta || window.__CPM_S2576.err), null, { timeout: 90000 }).catch(() => {}); await sleep(process.env.CPM_FOTO ? 6000 : 2500);
   return page.evaluate(() => { const s = window.__CPM_S2576 || {}; return { tipo: s.tipo, liv: s.liv, corpi: s.corpi, calls: s.calls, righe: s.val && s.val.righe, prova: !!(s.val && s.val.prova), err: Object.keys(s).filter(k => /^err/.test(k)).map(k => k + ': ' + s[k]).join(' '), testo: document.querySelector('[data-cpm="scelta2569"]').innerText.replace(/\n/g, ' ') }; }); };
