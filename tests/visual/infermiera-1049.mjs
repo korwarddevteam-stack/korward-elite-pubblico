@@ -60,6 +60,8 @@ await page.evaluate(() => { window.__MED1049.traverse(o => { if (!o.isMesh) retu
       if (m0.onBeforeCompile && n === 'HyperShorts') { m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; } if (/^HyperLeg/.test(n)) { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(!gl_FrontFacing)gl_FragColor=vec4(1.0,1.0,0.0,1.0);'); }; m.customProgramCacheKey = () => 'rovescio1049'; } }
     /* giro 2014: la manica lunga e' un pezzo della maglia (vertici da `da` in poi), non piu' la pelle del braccio tinta: si dipinge verde come il braccio */
     const mm = o.geometry && o.geometry.userData && o.geometry.userData.maniche2014; if (mm) { const g = o.geometry.clone(), c = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < c.length; i++) c[i] = i < mm.da * 3 ? 0.5 : (i % 3 === 1 ? 1 : 0); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); o.geometry = g; m.color.set('#ffffff'); m.vertexColors = true; }
+    /* [giro 3071] coi corpi di oggi l'incavo del ginocchio non si ribalta piu' da solo e il rosso non cadeva: lo si provoca, uguale nei due bracci (un triangolo della gamba su 40 girato). Col rimedio non si vede, senza si'. */
+    if (/^HyperLeg/.test(n) && o.geometry.index) { const g = o.geometry.clone(), I = g.index; for (let t = 0; t + 2 < I.count; t += 120) { const q = I.getX(t + 1); I.setX(t + 1, I.getX(t + 2)); I.setX(t + 2, q); } o.geometry = g; }
     o.material = m; }); window.__R1049.render(window.__S1049, window.__C1049); });
 await sleep(200);
 const tinte = await page.screenshot({ clip: CLIP });
