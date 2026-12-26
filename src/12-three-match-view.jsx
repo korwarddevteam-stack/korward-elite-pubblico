@@ -3517,9 +3517,14 @@ function kitCG489(_hyperKitMaterialCache){
              e tempi in partita, testimone __CPM_MAPPE1024), ogni riga e' una distanza d dalla sua soglia; la pendenza di d fra i texel vicini
              della stessa zona dice quanta parte del texel e' riga (copertura 0,5 - d/pendenza) e il colore si mescola. Rosso __CPM_NO_G1106. */
           const AA1106=abito==='tuta'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1106),mix1106=(A0,B0,k)=>[A0[0]+(B0[0]-A0[0])*k,A0[1]+(B0[1]-A0[1])*k,A0[2]+(B0[2]-A0[2])*k];
+          const g2856=!!C.stile&&!(typeof window!=='undefined'&&window.__CPM_NO_G2856);
           const cop1106=(o,fd)=>{const d=fd(o);if(!AA1106)return d<0?1:0;let gx=0,gy=0,nx=0,ny=0;const c0=cov[o];
+            if(g2856){/* [giro 2856 · PO-3083] negli abiti dei ruoli ogni strato vale 1 dalla parte dove non si disegna (davanti/dietro, oltre un angolo): quel salto entrava nella pendenza e
+               lungo la spalla, il collo e il fianco uscivano trattini scuri. Un salto non e' una pendenza: quel vicino non conta. Rosso __CPM_NO_G2856. */
+              for(const [q,v] of [[o-1,o%S>0],[o+1,o%S<S-1]])if(v&&cov[q]===c0){const e=Math.abs(fd(q)-d);if(e<0.2){gx+=e;nx++;}}
+              for(const [q,v] of [[o-S,o>=S],[o+S,o<N-S]])if(v&&cov[q]===c0){const e=Math.abs(fd(q)-d);if(e<0.2){gy+=e;ny++;}}}else{
             if(o%S>0&&cov[o-1]===c0){gx+=Math.abs(d-fd(o-1));nx++;}if(o%S<S-1&&cov[o+1]===c0){gx+=Math.abs(fd(o+1)-d);nx++;}
-            if(o>=S&&cov[o-S]===c0){gy+=Math.abs(d-fd(o-S));ny++;}if(o<N-S&&cov[o+S]===c0){gy+=Math.abs(fd(o+S)-d);ny++;}
+            if(o>=S&&cov[o-S]===c0){gy+=Math.abs(d-fd(o-S));ny++;}if(o<N-S&&cov[o+S]===c0){gy+=Math.abs(fd(o+S)-d);ny++;}}
             const gr=Math.hypot(nx?gx/nx:0,ny?gy/ny:0);if(!(gr>1e-6)||gr>0.5)return d<0?1:0;return Math.max(0,Math.min(1,0.5-d/gr));};
           const dMan1106=q=>Math.abs(th[q])-0.16,dZip1106=q=>{const tq=th[q];return Math.min(Math.abs(tq),Math.PI-Math.abs(tq))-0.013;},dFia1106=q=>Math.abs(Math.abs(th[q])-Math.PI/2)-0.05;
           /* [giro 1902 · PO-2129] gli abiti dei ruoli: si disegnano a strati, ognuno una distanza dal suo bordo (sfumata dal giro 1106) */
@@ -3827,7 +3832,8 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
   else if(C.stile==='felpa'){q(f=>f-0.045,sc);q(f=>0.93-f,mul(G,0.74));const tas=(f,a)=>Math.max(a-0.62+Math.max(0,f-0.16)*1.5,(0.075-f)*2,(f-0.33)*2);q(tas,mul(G,0.93),1);q(bordo(tas,0.013),sc,1);
     q((f,a)=>Math.max(Math.abs(a-0.13)-0.017,0.70-f,f-0.93),W,1);q((f,a)=>Math.hypot(a/0.80,(1-f)/0.30)-1,mul(G,0.80),2);q((f,a)=>Math.abs(Math.hypot(a/0.80,(1-f)/0.30)-1)-0.035,mul(G,0.55),2);if(C.banda)q(f=>Math.abs(f-0.57)-0.055,P);}
   else if(C.stile==='giubbotto'){const ap=f=>0.15+0.16*Math.max(0,f-0.35);q((f,a)=>a-ap(f)-0.05,sc,1);q((f,a)=>a-ap(f)-0.022,[188,192,198],1);q((f,a)=>a-ap(f),W,1);q(f=>0.93-f,sc,2);q((f,a)=>a>0.42?0.93-f:1,sc,1);
-    q((f,a)=>a>ap(f)?f-0.06:1,sc,1);q(f=>f-0.06,sc,2);q((f,a)=>Math.max(Math.abs(a-0.66-(f-0.24)*0.9)-0.018,Math.abs(f-0.24)-0.085),mul(G,0.45),1);q((f,a)=>Math.abs(f-0.78)-0.005<0&&a>ap(f)?-1:1,mul(G,0.7));}
+    q((f,a)=>a>ap(f)?f-0.06:1,sc,1);q(f=>f-0.06,sc,2);q((f,a)=>Math.max(Math.abs(a-0.66-(f-0.24)*0.9)-0.018,Math.abs(f-0.24)-0.085),mul(G,0.45),1);if(typeof window!=='undefined'&&window.__CPM_NO_G2854)q((f,a)=>Math.abs(f-0.78)-0.005<0&&a>ap(f)?-1:1,mul(G,0.7));
+    else q((f,a,t)=>Math.max(Math.abs(f-0.78)-0.0065*Math.max(0,Math.min(1,(1.15-a)/0.6)),Math.abs(t)<Math.PI/2?ap(f)-a:-1),mul(G,0.78));}/* [giro 2854 · PO-3081] la cucitura sulle spalle era un si'/no per punto: usciva a denti di sega e finiva di colpo a meta' schiena, con un vuoto al centro. Ora e' una distanza dal bordo (sfumata dal giro 1106), intera sulla schiena, che si assottiglia verso l'ascella. Rosso __CPM_NO_G2854. */
   else if(C.stile==='maglione'){q(f=>f-0.05,sc);q((f,a)=>0.94-f,sc);q(f=>Math.abs(f-0.56)-0.085,P);q(f=>Math.abs(f-0.44)-0.012,P);q(f=>Math.abs(f-0.68)-0.012,P);}
   return L;}
 function coloriAbito573_(abito,club){const k=club||{};if(k.stile&&_g1902())return{abito,stile:k.stile,banda:k.banda,giacca:k.shirt,pantaloni:k.pantaloni||'#1c2230',cintura:k.pantaloni||'#1c2230',profilo:k.c2||'#f2f2f2',camicia:k.camicia||'#f4f4f2',cravatta:k.cravatta||'#7a1f2b',scarpe:k.scarpe||'#24262b'};const c=k.shirt||'#1f3a5f';const L=(x=>0.2126*x[0]+0.7152*x[1]+0.0722*x[2])(_rgb573(c));
