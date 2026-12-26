@@ -1667,7 +1667,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     setTimeout(()=>{setNotif(null);if(modaleAperto256()&&!nx.rip256)notifQRef.current.unshift({...nx,rip256:1});/* [giro 26 PO-256] il Modal si e' aperto mentre il toast era in scena (e lo ha nascosto): torna in testa alla coda, una volta sola */setTimeout(()=>{notifBusyRef.current=false;if(!notifQRef.current.length)setNotifPending(false);_drainNotif();},260);},_dur);};
   const[modaliN256,setModaliN256]=useState(()=>_modali256.n);/* [giro 26 PO-256] quanti Modal sono aperti: il toast in scena si nasconde, la coda riparte alla chiusura */
   useEffect(()=>{const f=(n)=>{setModaliN256(n);if(!n)setTimeout(_drainNotif,0);};_modali256.ascolta.add(f);return()=>{_modali256.ascolta.delete(f);};},[]);
-  const notify=(msg,color=TH.primary,opts)=>{msg=luogo2794(msg);NOTA2797.t=Date.now();NOTA2797.msg=String(msg||"");/* [giro 2797] la risposta alla scelta di un momento */
+  const notify=(msg,color=TH.primary,opts)=>{msg=luogo2794(msg);NOTA2797.t=Date.now();NOTA2797.msg=String(msg||"");if(_F2794())try{window.dispatchEvent(new Event("cpm-nota2797"));}catch(_e){}/* [giro 2797] la risposta alla scelta di un momento */
     const _e={msg,color,prio:!!(opts&&opts.prio),wk:notifWkRef.current,iv247:!!ivAperta247Ref.current};
     if(_CPM_TEST)try{(window.__CPM_NOTIFQ223=window.__CPM_NOTIFQ223||[]).push(String(msg));}catch(_t){}/* [PO-223] solo collaudo: cio' che il gioco ACCODA (sorgente dell'avviso) */
     /* [giro 1668] un avviso con una chiave sostituisce quelli della stessa chiave ancora in coda: MISURATO (Mondiale, 7 gare nella

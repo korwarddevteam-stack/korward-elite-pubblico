@@ -47,3 +47,11 @@ manca per il prossimo gradino, «Notizia ·» sulle righe senza scelta, il panne
 Testo grande acceso a gioco aperto: i tasti (`_BTN_SIZE`) e il CSS del filo restavano alla misura di prima; ora si leggono a ogni disegno
 (il difetto dei tasti c'era anche nell'interfaccia di oggi).
 Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che corre mentre la scena carica su un telefono lento.
+
+## 26/12 notte, dopo l'unione con la 7.999.728
+
+- Testata della partita: col testo grande il risultato era tagliato (difetto anche dell'interfaccia di oggi); la barra ora cresce di 9 o 18 px.
+- Sei salvataggi vecchi aperti col filo: nessun errore di pagina, nessun testo rotto. In parecchi le schede erano coperte da finestre in attesa: si sono viste per intero solo in due.
+- L'avviso dell'impulso della settimana copriva la testata: la risposta ora sta sotto la testata per sei secondi, poi resta la riga «Hai scelto».
+- Verdi qui: filo-2794, profilo-2810, affari-2796, squadra-2795 (coi rossi), design-system. guida-2655 caduta una volta su GitHub («Rivedi la guida» dalla pausa), verde qui sullo stesso codice: causa non accertata, in corsa di nuovo su GitHub.
+- Non girati: gate completo, treno grande.
