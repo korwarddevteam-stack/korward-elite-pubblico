@@ -24705,7 +24705,17 @@ const _g2109=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2109);
 const _g2454=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2454);
 const _FIANCO2454=`if(ax>0.10){float q4=due?5.0:3.0;v=mix(0.10+(q4*P-0.10)*atan(ax-0.10,max(abs(c.z+0.02),0.001))/1.5708,ax,smoothstep(1.29,1.39,c.y))/P;}
   else v=ax/P;`;
-const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
+/* [giro 2826 / PO-3053] LE SCALETTE AL GIRO MANICA. Fascia, righe e cerchi finivano alla cucitura con un «si o no» per punto: su ogni altro bordo c'e' la sfumatura di un punto (COP), li' una scaletta giallo su rosso.
+   Ora anche il passaggio busto-manica e' sfumato: si calcolano i due disegni e si mescolano. Stesso shader. Rosso __CPM_NO_G2826 */
+const _g2826=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2826);
+const _RIGHE2826=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,e=COP(${_GIRO1843()}),w=0.0,v,d;
+  if(e>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;d=fract(v)-ce;d-=floor(d+0.5);w=e*COP((hw-abs(d))*length(q)*2.0*PI/n);}
+  if(e<1.0){${_FIANCO2454}d=fract(v)-ce;d-=floor(d+0.5);w+=(1.0-e)*COP((hw-abs(d))*P);}
+  k=mix(A,B,w);}
+ else if(pat1742==3){float P=0.62*R,e=COP(${_GIRO1843()}),v=(${_POLS1836('ax')}+0.31*R)/P-0.25,d=v-floor(v+0.5),w=e*COP((0.25-abs(d))*P);
+  v=(c.y-g1742.w)/P-0.25;d=v-floor(v+0.5);w+=(1.0-e)*COP((0.25-abs(d))*P);k=mix(A,B,w);}
+ else `;
+const _RIGHE2109=()=>_g2826()&&_g2454()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2026)?_RIGHE2826():`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
   if(${_GIRO1843()}>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;m=length(q)*2.0*PI/n;}
   else ${_g2454()?_FIANCO2454:'v=(ax+smoothstep(0.10,0.16,ax)*max(0.0,0.045-abs(c.z+0.02))*(1.0-smoothstep(1.27,1.34,c.y)))/P;'}
   float d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*m));}else `;
@@ -24716,7 +24726,7 @@ const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due
    piu' stretto che davanti. Ora e' larga 11,2 cm dal colletto all'orlo, davanti e dietro. Rosso __CPM_NO_G2714 */
 const _g2714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2714);
 const _g2713=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2713);
-const _FASCIA2713=()=>`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
+const _FASCIA2713=()=>_g2826()?`k=mix(A,B,min(COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))),COP(-${_GIRO1843()})));`:`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
 /* [giro 2153 · PO-2380] PUNTINI CHIARI SULLE MANICHE DELLA TUTA. La sfumatura dei bordi (px) cresce con l'inclinazione del triangolo: una scheggia vista
    di taglio (l'orlo della manica corta sotto quella lunga del giro 2014) aveva px di decimetri e prendeva mezza riga bianca dovunque fosse. Il tetto e' otto
    volte il lato corto dell'impronta del punto: i bordi veri non cambiano. Solo il motivo della tuta. Rosso __CPM_NO_G2153. */
