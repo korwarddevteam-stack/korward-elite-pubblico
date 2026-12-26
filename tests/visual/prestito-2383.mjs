@@ -16,7 +16,7 @@ const salva = (over = {}) => { const s = 67; return { name: 'Guardiano Riserva',
   club: CLUB, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
   form: 66, morale: 60, fatigue: 10, coachTrust: 45, popularity: 30, value: 4, squadRole: 'riserva', contract: { duration: 3, wage: 6000, expiresAtSeason: 6 }, contractExpired: false,
   matchHistory: [], bankBalance: 90000, u18Seasons: 1, hasAgent: true, agent: { name: 'Marco Bellini', rapport: 60, since: { s: 2, w: 1 }, lastCheckin: { s: 4, w: 1 } },
-  agentCheckin: { due: false, s: 4, w: 1 }, history: [], worldMemory: [], rival: null, totalMatches: 40, totalGoals: 8, matches: 0, log: [], ...AP, ...over }; };
+  agentCheckin: { due: false, s: 4, w: 1 }, cuoreClub: 'roma', history: [], worldMemory: [], rival: null, totalMatches: 40, totalGoals: 8, matches: 0, log: [], ...AP, ...over }; };
 fs.mkdirSync('out', { recursive: true });
 const srv = await startServer(); const port = srv.address().port;
 const browser = await launchBrowser();

@@ -2,7 +2,7 @@
 /* [giro 1007 · PO-1165 «Quella + le idee piu' semplici»] GUARDIANO agente-1007 — le due idee semplici del rapporto agente-cuore.
    A. Funzioni pure di src/06: proposteEuropaAg (al massimo 3 club dalla zona Europa del loro campionato, fattibili prima, mai il tuo club),
       zonaEuropaAg (classifica vera del tuo campionato se c'e' una giornata giocata, altrimenti prestigio; posti = postiEuropa530),
-      ritornoAg («torno a casa»: dai 30 anni, cuore altrove → proposta; senza cuore → te lo chiede; gia' nel cuore o giovane → niente).
+      ritornoAg («torno a casa»: dai 30 anni, cuore altrove → proposta; cuore dalla creazione → lo sa (giro 2280); gia' nel cuore o giovane → niente).
    B. Schermata: tab Agente → riga «Tornare a casa» + tasto «Voglio giocare le coppe europee» → club → esito.
    Rosso window.__CPM_NO_G1007: nessuna proposta, nessun ritorno, nessun tasto → DEVE essere bocciato.
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node agente-1007.mjs */
@@ -63,7 +63,7 @@ try {
       const r = (q) => { const x = ritornoAg(q); return x ? x.tipo + ':' + (x.club ? x.club.id : '-') : null; };
       return { n: pr.length, si: pr.filter(x => x.esito === 'si').length, inZona, mio: pr.some(x => x.club.id === p.club.id),
         zA: zA.length, zAvera: zA.some(z => z.vera), zV0: zV[0] && zV[0].club.id, deb: della[0].id, zVvera: zV.every(z => z.vera),
-        rCuore: r(p), rGiovane: r({ ...p, age: 25 }), rScegli: r({ ...p, cuoreClub: null }), rQui: r({ ...p, cuoreClub: p.club.id }) };
+        rCuore: r(p), rGiovane: r({ ...p, age: 25 }), rScegli: r({ ...p, cuoreClub: null, dreamClub: { id: 'roma' } }), rQui: r({ ...p, cuoreClub: p.club.id }) };
     });
     console.log(`    proposte coppe ${A.n} (${A.si} fattibili, in zona ${A.inZona}, proprio club ${A.mio}) · zona Lega A ${A.zA} (prestigio) · classifica vera 1° ${A.zV0} (atteso ${A.deb})`);
     console.log(`    ritorno: 31 anni cuore ${A.rCuore} · 25 anni ${A.rGiovane} · senza cuore ${A.rScegli} · gia' nel cuore ${A.rQui}`);
@@ -84,7 +84,7 @@ try {
     if (!rosso) {
       ok(A.n >= 1 && A.n <= 3 && A.si >= 1 && A.inZona && !A.mio, 'verde A1: proposte per le coppe dalla zona Europa, fattibili, mai il proprio club');
       ok(A.zA === 7 && !A.zAvera && A.zV0 === A.deb && A.zVvera, "verde A2: zona Europa dalla classifica vera quando c'e', altrimenti dal prestigio (7 posti in Lega A)");
-      ok(A.rCuore === 'cuore:roma' && A.rGiovane === null && A.rScegli === 'scegli:-' && A.rQui === null, "verde A3: «torno a casa» dai 30 anni, solo se il cuore e' altrove");
+      ok(A.rCuore === 'cuore:roma' && A.rGiovane === null && A.rScegli === 'cuore:roma' && A.rQui === null, "verde A3: «torno a casa» dai 30 anni, solo se il cuore e' altrove");
       ok(B.fisa && B.ritorno && B.bottone && B.club >= 1 && B.club <= 3 && B.esito === 'si' && !errors.length, "verde B: riga del ritorno e domanda sulle coppe fino all'esito");
     } else ok(A.n === 0 && A.rCuore === null && !B.bottone && !B.ritorno, 'rosso bocciato (nessuna proposta, nessun ritorno, nessun tasto)');
     await page.close();

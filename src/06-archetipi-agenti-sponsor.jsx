@@ -573,7 +573,7 @@ if(typeof window!=='undefined'){window.agentCheckinDue=agentCheckinDue;window.ag
    l'offerta nasce da generateTransferOffer (stesso stipendio, tipo e minuti delle offerte di sempre) con la pista `forza` sul club
    scelto. Il contatto si fa solo a mercato aperto e una volta per finestra (windowOfferUsed, come «Fai girare il nome»); a mercato
    chiuso resta una PISTA (`pistaAgente` {tipo,id,lg,s,w}) e il tasto «Avvia il contatto» compare quando la finestra apre.
-   La squadra del cuore non esiste nei dati: la scegli tu la prima volta (`cuoreClub`, id di CLUBS). Campi opzionali e additivi:
+   La squadra del cuore la da' `cuore2280` (giro 2280): `cuoreClub` (id di CLUBS) e' quella che hai cambiato tu. Campi opzionali e additivi:
    nessun SAVE bump. Rosso window.__CPM_NO_GCUORE: niente domande, niente pista forzata (comportamento di prima). */
 function _noCuore(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_GCUORE;}catch(_e){return false;}}
 function mercatoApertoAg(p){const w=(p&&p.week)||1;return(w>=1&&w<=5)||(w>=19&&w<=23);}
@@ -593,6 +593,24 @@ function _no2387(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G23
 function vuoleRestare2387(p){if(_no2387())return false;const v=volonta769(p);
   return!!v&&v.v==="restare"&&(v.f==="vita"||v.f==="agente"||v.f==="procuratore"||v.f==="wi_prestito_inverno"||/^mister/.test(v.f||""));}
 function firmaFresca2387(p){const v=p&&p.vita2384;return!_no2387()&&!!v&&!!p.club&&v.id===p.club.id&&v.s===(p.season||1);}
+/* [giro 2280 · PO-2507, Antonio 26/12 «L'agente deve già conoscere la mia squadra del cuore»] UNA SOLA FONTE, e nessuno te la chiede piu'.
+   Il «Club dei sogni» della creazione (`dreamClub`) esisteva gia', ma il procuratore non lo guardava e chiedeva da capo. Ordine:
+   1) `cuoreClub`, cambiata da te nel profilo o parlandone col procuratore; 2) `dreamClub`, scelta alla creazione; 3) il club del padre, nella
+   carriera del figlio (giro 850); 4) il club dove sei cresciuto (prima riga della storia, altrimenti quello di oggi). Pura, niente di
+   nuovo nel salvataggio. fonte: "tua" (1-2) | "padre" | "cresciuto". Rosso window.__CPM_NO_G2280: conosce solo `cuoreClub`, com'era. */
+function cuore2280(p){
+  if(typeof CLUBS==="undefined")return null;const _p=p||{};
+  const trova=(id,n)=>(id||n)?CLUBS.find(c=>!c.isU18&&(c.id===id||(!id&&c.n===n)))||null:null;
+  const di=(club,fonte)=>club?{club,fonte}:null;
+  const tua=di(trova(_p.cuoreClub),"tua");
+  if(tua||(typeof window!=="undefined"&&window.__CPM_NO_G2280))return tua;
+  const d=_p.dreamClub||{},f=(_p.famiglia&&_p.famiglia.padre)||{},h=(_p.history||[]).find(x=>x&&x.clubId)||{};
+  return di(trova(d.id,d.n),"tua")||di(trova((f.ultimoClub&&f.ultimoClub.id)||f.vivaioId),"padre")||di(trova(h.clubId)||trova(_p.club&&_p.club.id),"cresciuto");}
+/* cambiarla: una scrittura sola, cosi' procuratore, profilo, offerte e notizie dicono lo stesso club. Il «no» e la pista
+   valevano per quella di prima */
+function cambiaCuore2280(p,id){const c=CLUBS.find(x=>x.id===id);if(!c)return p;const q=cuore2280(p),altra=!q||q.club.id!==c.id;
+  return{...p,cuoreClub:c.id,dreamClub:c,...(altra?{cuoreChiesto:null,...(p.pistaAgente&&p.pistaAgente.tipo==="cuore"?{pistaAgente:null}:{})}:{})};}
+const LEGAME2280={tua:"la squadra che tifavi da bambino",padre:"la squadra di tuo padre",cresciuto:"la squadra dove sei cresciuto"};
 function valutaClubAgente(p,clubId){
   const _p=p||{};const club=(typeof CLUBS!=="undefined")?CLUBS.find(c=>c.id===clubId):null;
   if(!club)return{esito:"no",testo:"Non conosco questo club."};
@@ -643,7 +661,7 @@ function proposteEsteroAg(p,lg,max){
       quindi il procuratore li ordina per prestigio del club (con lo spostamento di prestigio della carriera, clubPrestigeShifts) — e lo
       DICE («di solito», non «sono qualificati»). Quanti posti: postiEuropa530 (la regola unica del rollover); che coppa: coppaPerPosto763.
    2) «Torno a casa»: dai 30 anni, se la squadra del cuore e' un'altra, il procuratore la propone lui (riga nel riquadro + tasto che apre la
-      stessa valutazione); se il cuore non l'hai ancora detto, ti chiede quale sia. Niente contratto nuovo: il contatto e' quello di sempre.
+      stessa valutazione). Quale sia lo sa gia' (cuore2280). Niente contratto nuovo: il contatto e' quello di sempre.
    Rosso window.__CPM_NO_G1007: niente terzo tasto, niente proposta di ritorno (com'era). */
 function _no1007(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G1007;}catch(_e){return false;}}
 function zonaEuropaAg(p,lg){
@@ -667,10 +685,9 @@ function proposteEuropaAg(p,max){
 function ritornoAg(p){
   if(_no1007()||_noCuore())return null;const _p=p||{};
   if((_p.proStatus||"u18")!=="pro"||(+_p.age||0)<30||_p.loan||!_p.hasAgent)return null;
-  const cuore=_p.cuoreClub&&typeof CLUBS!=="undefined"?CLUBS.find(c=>c.id===_p.cuoreClub):null;
-  if(cuore&&_p.club&&_p.club.id===cuore.id)return null;
-  if(cuore)return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere ${artClub1426(cuore.n,"a")}, la squadra che tifavi da bambino, è il momento di parlarne.`};
-  return{tipo:"scegli",club:null,testo:`Hai ${_p.age} anni. C'è una squadra a cui sei legato da bambino? Se vuoi tornare a casa, dimmi quale.`};}
+  const q=cuore2280(_p),cuore=q&&q.club;
+  if(!cuore||(_p.club&&_p.club.id===cuore.id))return null;
+  return{tipo:"cuore",club:cuore,testo:`Hai ${_p.age} anni. Se un giorno vuoi chiudere ${artClub1426(cuore.n,"in")}, ${LEGAME2280[q.fonte]}, è il momento di parlarne.`};}
 /* [giro 2383 · PO-2610] «FAMMI GIOCARE DI PIU'». Chi e' riserva (o fuori rosa) chiede al procuratore un prestito in un club dove sarebbe
    titolare. Il prestito per giocare esisteva solo come opportunita' che arriva a caso (wi_prestito_inverno, cm_lotta_prestito_giocare).
    Nessun mercato nuovo: l'offerta nasce da generateTransferOffer (tipo prestito, minuti da titolare, stipendio e bonus del giro 351), una
@@ -789,8 +806,8 @@ function contattoClubAgente(p,clubId){
    confronto periodico e' maturo e le condizioni ci sono, quel confronto parla della squadra del cuore invece di chiedere «sei felice
    qui?» (`agentCheckin.tema`="cuore", deciso nel chokepoint settimanale). Quindi stessa cadenza e stesse fermate di «Vai al prossimo
    momento». Condizioni: professionista sotto contratto, non in prestito, non infortunato ne' in ritiro, mercato aperto con la ricerca
-   ancora da usare, nessuna trattativa in corso, almeno un confronto gia' fatto. Se il cuore non l'hai mai detto te lo fa scegliere; se lo
-   sa, chiede solo quando valutaClubAgente dice «si'». `cuoreChiesto` {r,s,w,n}: «no» e «fatto» (contatto avviato) = mai piu'; «attesa» =
+   ancora da usare, nessuna trattativa in corso, almeno un confronto gia' fatto. [giro 2280] Quale sia non lo chiede: lo
+   sa (cuore2280), e propone solo quando valutaClubAgente dice «si'». `cuoreChiesto` {r,s,w,n}: «no» e «fatto» (contatto avviato) = mai piu'; «attesa» =
    torna una sola volta, quando diventa possibile. Campi opzionali e additivi: nessun SAVE bump. Rosso window.__CPM_NO_G2278. */
 function cuoreAgente2278(p){
   if(_noCuore()||(typeof window!=="undefined"&&window.__CPM_NO_G2278)||typeof CLUBS==="undefined")return null;
@@ -805,25 +822,23 @@ function cuoreAgente2278(p){
   if(_p.pistaAgente&&_p.pistaAgente.tipo!=="cuore")return null;
   if(q&&(q.r==="no"||q.r==="fatto"||(+q.n||0)>=2))return null;
   if(vuoleRestare2387(_p))return null;
-  const club=_p.cuoreClub?CLUBS.find(c=>c.id===_p.cuoreClub):null;
-  if(!club)return q?null:{tipo:"scegli",club:null,apertura:"Oggi niente contratti e niente numeri: voglio sapere una cosa di te.",
-    lettura:"Quasi tutti, da bambini, hanno una squadra per cui fanno il tifo. Se la conosco, posso tenerla d'occhio per te.",
-    domanda:"Ti piacerebbe giocare nella tua squadra del cuore?",si:"Sì. Ti dico qual è.",no:"No, preferisco non mischiare le cose."};
-  if(club.id===_p.club.id||valutaClubAgente(_p,club.id).esito!=="si")return null;
-  return{tipo:"cuore",club,apertura:(q||_p.pistaAgente)?`Ti ricordi quando abbiamo parlato ${artClub1426(club.n,"di")}?`:"C'è una cosa che non c'entra con i soldi, e te la devo chiedere.",
-    lettura:`So quanto conta per te. Ho guardato il tuo livello e i loro conti: oggi non è più solo un sogno.`,
-    domanda:`Vuoi giocare ${artClub1426(club.n,"in")}, la tua squadra del cuore?`,si:"Sì, è quello che ho sempre voluto.",no:"No, sto bene dove sono."};}
+  const c2=cuore2280(_p),club=c2&&c2.club;
+  if(!club||club.id===_p.club.id||valutaClubAgente(_p,club.id).esito!=="si")return null;
+  if(c2.fonte!=="tua"&&(+club.p||60)<=(+_p.club.p||60)-8)return null;/* un passo indietro lo propone solo per una squadra scelta da te; per le altre c'e' «Tornare a casa» dai 30 anni */
+  return{tipo:"cuore",club,apertura:(q||_p.pistaAgente)?`Ti ricordi quando abbiamo parlato ${artClub1426(club.n,"di")}?`:`So quanto tieni ${artClub1426(club.n,"a")}: è ${LEGAME2280[c2.fonte]}.`,
+    lettura:`Ho guardato il tuo livello e i loro conti: oggi non è più solo un sogno.`,
+    domanda:`Provo a sentirli?`,si:"Sì, è quello che ho sempre voluto.",no:"No, sto bene dove sono."};}
 /* l'esito, puro. r: "no" | "attesa" | "fatto"; cuore = id scelto; pista = true lascia la pista aperta sul club del cuore */
 function cuoreRisposta2278(p,{r,cuore,pista}={}){
-  const _p=p||{};const S=_p.season||1,W=_p.week||1,id=cuore||_p.cuoreClub||null;
+  const _p=p||{};const S=_p.season||1,W=_p.week||1,_c=cuore2280(_p),id=cuore||(_c&&_c.club.id)||null;
   const out={agentCheckin:{due:false,s:S,w:W},cuoreChiesto:{r:r||"no",s:S,w:W,n:((_p.cuoreChiesto&&+_p.cuoreChiesto.n)||0)+1}};
-  if(id)out.cuoreClub=id;
+  if(id&&!(_c&&_c.club.id===id))out.cuoreClub=id;
   if(_p.agent){out.agent={..._p.agent,rapport:Math.max(0,Math.min(100,(+_p.agent.rapport||50)+3)),lastCheckin:{s:S,w:W}};
     if(pista&&typeof agentRemember==="function")out.agent.memory=agentRemember(_p.agent.memory,{k:"decisione",v:"esplora",s:S,w:W});}
   if(pista&&id){const c=CLUBS.find(x=>x.id===id);out.pistaAgente={tipo:"cuore",id,lg:(c&&c.lg)||null,s:S,w:W};}
   else if(_p.pistaAgente&&_p.pistaAgente.tipo==="cuore")out.pistaAgente=null;
   return out;}
-if(typeof window!=='undefined'){window.cuoreAgente2278=cuoreAgente2278;window.cuoreRisposta2278=cuoreRisposta2278;window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
+if(typeof window!=='undefined'){window.cuore2280=cuore2280;window.cambiaCuore2280=cambiaCuore2280;window.cuoreAgente2278=cuoreAgente2278;window.cuoreRisposta2278=cuoreRisposta2278;window.valutaClubAgente=valutaClubAgente;window.legheEsteroAg=legheEsteroAg;window.proposteEsteroAg=proposteEsteroAg;
   window.contattoClubAgente=contattoClubAgente;window.cassaClubAg=cassaClubAg;window.mercatoApertoAg=mercatoApertoAg;
   window.zonaEuropaAg=zonaEuropaAg;window.proposteEuropaAg=proposteEuropaAg;window.ritornoAg=ritornoAg;
   window.valutaPrestitoAg2383=valutaPrestitoAg2383;window.propostePrestitoAg2383=propostePrestitoAg2383;window.quotaTitolare2383=quotaTitolare2383;
