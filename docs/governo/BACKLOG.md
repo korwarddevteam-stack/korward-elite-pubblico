@@ -1264,6 +1264,19 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3149 | 26/12 | giro 2922: matrimonio costruito un invitato alla volta, pagina ferma 17 → 3 s | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
 | PO-3250 | 26/12 | giro 3023: misura: cosa togliere dall'attesa di «Si entra in campo» | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
 | PO-3251 | 26/12 | giro 3024: «Si entra in campo» dice cosa prepara e a che punto è | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3206 | 26/12 | giro 2979: in premiazione il capitano, data la coppa, abbassa le braccia | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3207 | 26/12 | giro 2980: chi esulta ha i polsi dritti, nessuna mano davanti ai visi nel selfie | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3243 | 26/12 | giro 3016: volti già pronti anche nelle scene improvvise | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3255 | 26/12 | giro 3028: il cross sbagliato esce sul fondo, la punizione in area viaggia come un cross vero | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3265 | 26/12 | giro 3038: icone dell'app ricompresse senza perdita | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3270 | 26/12 | giro 3043: dopo una partita storta il pubblico 3D torna da solo | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3271 | 26/12 | giro 3044: il mixer dei corpi lavora meno (−68% di tracce) | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3272 | 26/12 | giro 3045: sui telefoni lenti la definizione scende solo se serve | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3275 | 26/12 | giro 3048: partita su PC a tutto schermo con cronaca e pagelle a destra | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3276 | 26/12 | giro 3049: PC: cronaca viva a destra | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3277 | 26/12 | giro 3050: PC: pagelle vive a destra | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3278 | 26/12 | giro 3051: PC: parole intere in italiano | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3279 | 26/12 | giro 3052: PC: solo da 1100 px in su, il telefono resta identico | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
