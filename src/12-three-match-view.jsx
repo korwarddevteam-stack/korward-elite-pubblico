@@ -7219,7 +7219,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        nazione a nazione»] pool di BRAND DI FANTASIA (copyright-safe, mai reali) con palette e stile propri;
        la selezione è SEEDATA da props.adSeed (club+stagione+nazione, da LiveMatch) → ogni stadio/stagione
        espone un mix diverso. Korward (brand del gioco) resta sui cartelloni dietro le porte. */
-    const _ultrasLang=(nat)=>{const f=String(nat||"");if(/🇩🇪|🇦🇹|🇨🇭/.test(f))return "de";if(/🇬🇧|🇮🇪|🇺🇸|🏴/.test(f))return "en";if(/🇪🇸|🇦🇷|🇲🇽|🇺🇾|🇨🇴|🇨🇱/.test(f))return "es";if(/🇫🇷|🇲🇨/.test(f))return "fr";if(/🇵🇹|🇧🇷/.test(f))return "pt";if(/🇳🇱|🇧🇪/.test(f))return "nl";if(/🇹🇷/.test(f))return "tr";return "it";};/* [7.281.0] spostata QUI: la usano sia gli striscioni sia i cartelloni, che si costruiscono prima */
+    const _ultrasLang=linguaTifo2945;/* [7.281.0] spostata QUI: la usano sia gli striscioni sia i cartelloni, che si costruiscono prima */
     /* [7.281.0 collaudo PO «i cartelloni pubblicitari devono essere nella lingua della squadra ospitante»]
        Le tagline erano ITALIANE ovunque: in uno stadio inglese si leggeva «ACQUA DI SORGENTE · LA PAUSA GIUSTA».
        Ora ogni brand porta la tagline nelle 8 lingue del gioco e la scelta segue la NAZIONE DI CASA (la stessa
@@ -7227,7 +7227,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        si traduce, e sono comunque di fantasia. */
     const AD_BRANDS=[["VOLTARA",{it:"carica istantanea",en:"energy drink",de:"Energydrink",fr:"boisson énergisante",es:"bebida energética",pt:"bebida energética",nl:"energiedrank",tr:"enerji içeceği"},"#0b1c2e","#ffd24a"],["BANCA MERIDIA",{it:"dal 1921",en:"since 1921",de:"seit 1921",fr:"depuis 1921",es:"desde 1921",pt:"desde 1921",nl:"sinds 1921",tr:"1921'den beri"},"#101418","#9fd3ff"],["SKYLINEA",{it:"voli low cost",en:"low-cost flights",de:"Billigflüge",fr:"vols low cost",es:"vuelos low cost",pt:"voos low cost",nl:"goedkope vluchten",tr:"ucuz uçuş"},"#0e2038","#ffffff"],["FORTEZZA",{it:"assicurazioni",en:"insurance",de:"Versicherungen",fr:"assurances",es:"seguros",pt:"seguros",nl:"verzekeringen",tr:"sigorta"},"#161233","#f0a63a"],["LUNACOLA",{it:"gusto notturno",en:"night taste",de:"Geschmack der Nacht",fr:"goût nocturne",es:"sabor nocturno",pt:"sabor noturno",nl:"smaak van de nacht",tr:"gecenin tadı"},"#1a0d20","#ff7ab8"],["VIVISCHERMO",{it:"la TV che vive",en:"the TV that lives",de:"Fernsehen, das lebt",fr:"la TV qui vit",es:"la tele que vive",pt:"a TV que vive",nl:"tv die leeft",tr:"yaşayan televizyon"},"#0a0a12","#7dff9a"],["MONTEVERDE",{it:"caffè d'autore",en:"signature coffee",de:"Kaffeekunst",fr:"café d'auteur",es:"café de autor",pt:"café de autor",nl:"koffie met karakter",tr:"özel kahve"},"#14210f","#ffe9c4"],["LESTOVIA",{it:"fibra & mobile",en:"fibre & mobile",de:"Glasfaser & Mobil",fr:"fibre & mobile",es:"fibra y móvil",pt:"fibra e móvel",nl:"glasvezel & mobiel",tr:"fiber ve mobil"},"#211010","#ff9d5c"],["NORDIK",{it:"abbigliamento sportivo",en:"sportswear",de:"Sportbekleidung",fr:"vêtements de sport",es:"ropa deportiva",pt:"roupa desportiva",nl:"sportkleding",tr:"spor giyim"},"#0f1a24","#bfe3ff"],["OLIMPO",{it:"scarpe da gara",en:"race shoes",de:"Laufschuhe",fr:"chaussures de course",es:"zapatillas de carrera",pt:"sapatilhas de corrida",nl:"hardloopschoenen",tr:"yarış ayakkabısı"},"#191308","#ffd700"],["VELATOUR",{it:"viaggi su misura",en:"tailor-made travel",de:"Reisen nach Maß",fr:"voyages sur mesure",es:"viajes a medida",pt:"viagens à medida",nl:"reizen op maat",tr:"size özel seyahat"},"#0c2226","#8ef4e0"],["GRANFORNO",{it:"pizza in 5'",en:"pizza in 5 min",de:"Pizza in 5 Min",fr:"pizza en 5 min",es:"pizza en 5 min",pt:"pizza em 5 min",nl:"pizza in 5 min",tr:"5 dakikada pizza"}/* [7.282.0 collaudo PO «vedo ancora cartelloni con la lingua sbagliata»: «PIZZA IN 5'» era identico in italiano e inglese, quindi in Inghilterra si leggeva comunque italiano */,"#241108","#ffcf8a"],["ORAFICIO",{it:"orologi svizzeri",en:"swiss watches",de:"Schweizer Uhren",fr:"montres suisses",es:"relojes suizos",pt:"relógios suíços",nl:"zwitserse horloges",tr:"isviçre saatleri"},"#141414","#e8d9a0"],["TITANIO",{it:"motori elettrici",en:"electric motors",de:"Elektromotoren",fr:"moteurs électriques",es:"motores eléctricos",pt:"motores elétricos",nl:"elektromotoren",tr:"elektrikli motorlar"},"#0d1220","#c3ccf0"],["BRIOSNACK",{it:"la pausa giusta",en:"the right break",de:"die richtige Pause",fr:"la bonne pause",es:"la pausa perfecta",pt:"a pausa certa",nl:"de juiste pauze",tr:"doğru mola"},"#231b06","#fff06a"],["CRISTALLA",{it:"acqua di sorgente",en:"spring water",de:"Quellwasser",fr:"eau de source",es:"agua de manantial",pt:"água da nascente",nl:"bronwater",tr:"kaynak suyu"},"#0a1c2c","#aee4ff"],["FALCOMOTO",{it:"due ruote libere",en:"two free wheels",de:"zwei freie Räder",fr:"deux roues libres",es:"dos ruedas libres",pt:"duas rodas livres",nl:"twee vrije wielen",tr:"özgür iki teker"},"#1c0d0d","#ff6a4a"],["METEORA",{it:"videogiochi",en:"video games",de:"Videospiele",fr:"jeux vidéo",es:"videojuegos",pt:"videojogos",nl:"videogames",tr:"video oyunları"},"#160a26","#c07aff"],["PONTE",{it:"finanza semplice",en:"simple finance",de:"einfache Finanzen",fr:"finance simple",es:"finanzas simples",pt:"finanças simples",nl:"eenvoudig financieren",tr:"kolay finans"},"#0d1e16","#8ce8b0"],["ROSAVENTO",{it:"auto ibride",en:"hybrid cars",de:"Hybridautos",fr:"voitures hybrides",es:"coches híbridos",pt:"carros híbridos",nl:"hybride auto's",tr:"hibrit otomobil"},"#0f2010","#b6ff7d"],["SIRENA",{it:"musica in streaming",en:"music streaming",de:"Musik-Streaming",fr:"musique en streaming",es:"música en streaming",pt:"música em streaming",nl:"muziekstreaming",tr:"müziği akıtan"},"#081826","#6ad6ff"],["VULCANO GYM",{it:"allenati vero",en:"train for real",de:"trainiere richtig",fr:"entraîne-toi vraiment",es:"entrena de verdad",pt:"treina a sério",nl:"echt trainen",tr:"gerçekten çalış"},"#200a0a","#ffb04a"]];
     const _adLang=_ultrasLang(stadiumHomeNat||homeClub?.nat||"");
-    const _adTag=(b)=>{const t=b[1];return (typeof t==="string")?t:((t&&(t[_adLang]||t.it))||"");};
+    const _adTag=(b)=>{const t=b[1];return (typeof t==="string")?t:((t&&(t[_adLang]||(_g2945()&&_adLang!=="it"&&t.en)||t.it))||"");};
     /* [giro 64 PO-071 «cartelloni sponsor diversi per tipologia» — rosso __CPM_NO_ADK064] il perimetro era identico in tutti gli
        impianti (stesse strisce LED). Ora la FATTURA segue la tipologia del giro 46: BORGO = insegne dipinte su legno (fondo
        chiaro, assi, nessuna banda luminosa, illuminate dalla scena), MATTONI = smalto d'epoca (verde/blu scuro, cornice crema,
@@ -7800,6 +7800,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _tHCol=sHome,_tACol=sAway;
     const _hc2=homeClub?.c2||"#f0f0f0",_ac2=(!(typeof window!=='undefined'&&window.__CPM_NO_G171)&&stadiumAwayCol2)||"#f0f0f0";/* [giro 171 PO-368] bandiere, sciarpe e teli ospiti col SECONDO colore sociale del club ospite (era un bianco fisso). Rosso __CPM_NO_G171 */
     const _tifoSeed=(_adSeed44>>>0)||1;/* seed per-match (deterministico) per disegni bandiere/nomi gruppi */
+    const _t45=(k,t)=>{try{if(_CPM_TEST&&typeof window!=="undefined")(window.__CPM_TIFO2945=window.__CPM_TIFO2945||[]).push([k,String(t||"")]);}catch(_e){}};/* [giro 2945] testimone: ogni scritta del tifo costruita in questa partita */
     const _ultrasToken=ultrasToken458;/* [giro 458] stessa regola, ora globale (src/10): la usa anche l'audit delle scritte dello stadio */
     /* [7.174.0 collaudo PO «perché le bandiere hanno la F?»] l iniziale era charAt(0) del nome GREZZO («FC Parmense» → F
        di FC, senza significato): ora è l iniziale del TOPONIMO (_ultrasToken → P di PARMENSE, S di SALERNUM). */
@@ -7903,7 +7904,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     };
     const _ULTRAS_POOLS=ULTRAS_POOLS458;/* [giro 458] il catalogo vive in src/10 (globale): l'audit del copyright lo legge senza aprire una partita */
     const _UID=10;// quanti template iniziali sono NOMI DI GRUPPO (identità) — il resto sono motti
-    const _ultrasName=(nm,seed,slot,nat,fid)=>{const T=_ultrasToken(nm);const yr=clubFoundedYear(fid||nm);const L=_ultrasLang(nat);
+    const _ultrasName=(nm,seed,slot,nat,fid)=>{const _z45=strisciaNaz2945(nm,seed,slot);if(_z45)return _z45;/* [giro 2945] */const T=_ultrasToken(nm);const yr=clubFoundedYear(fid||nm);const L=_ultrasLang(nat);
       const P0=_ULTRAS_POOLS[L]||_ULTRAS_POOLS.it;
       const CLS=_TOK_CLASS[T]||"P";/* default: nome proprio (i toponimi sono la maggioranza) */
       const _req=(t)=>{const m=/^([PFMNC])\|/.exec(t);return m?m[1]:"";};
@@ -8027,7 +8028,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        nome dello stadio, es. Stadio Meneghino dei Rossoneri». Il nome VERO arriva dalla prop
        stadiumVenue (getStadiumName); il pannello usa la modalita' LED di _mkStriscione (14x1.6,
        testo ambra a scorrimento) su ENTRAMBE le facciate laterali, centrato, sopra i board. */
-    if(stadiumVenue&&!_picc2341()){try{const _vn658=String(stadiumVenue).toUpperCase();
+    if(stadiumVenue&&!_picc2341()){try{const _vn658=insegna2945(stadiumVenue,stadiumHomeName);/* [giro 2945] */
       /* [7.668.0 collaudo PO «deve essere piu' in alto, alla fine della copertura delle tribune»]
          LA QUOTA NON SI SCEGLIE PIU' A OCCHIO. Lo stadio esporta gia' la geometria vera della
          pensilina (curve.roofEnd.top, 7.437/7.565): il pannello si appende LI', appena sotto il filo
@@ -8069,7 +8070,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       _mkStriscione(0,36.2,Math.PI,'#0a0c10','#ffb020',_vn658,_yLed668,true,28,2.4);/* [7.661.0] piu' lungo (19->28) e piu' in alto (20,5->23,5), come chiesto in collaudo */
       }
     }catch(_e658){}}/* [7.659.0] PO in collaudo: «un po piu grande ed in alto, all altezza della copertura» — y 9,2 -> 20,5 (il bordo gradinata sta a 23-26), pannello 14x1.6 -> 19x2.2 */
-    const _stadHN=stadiumHomeName||homeClub?.n||"",_stadAN=stadiumAwayName||"";const _stadHNat=stadiumHomeNat||homeClub?.nat||"",_stadANat=stadiumAwayNat||"";const _stadHId=stadiumHomeId||homeClub?.id||"",_stadAId=stadiumAwayId||"";
+    const _stadHN=stadiumHomeName||homeClub?.n||"",_stadAN=stadiumAwayName||"";const _stadHId=stadiumHomeId||homeClub?.id||"",_stadAId=stadiumAwayId||"",_natDi45=i=>{const c=_g2945()&&i?CLUBS.find(q=>q.id===i):null;return (c&&c.nat)||"";};/* [giro 2945] se la gara non porta la bandiera, la si legge dal club */const _stadHNat=stadiumHomeNat||_natDi45(_stadHId)||homeClub?.nat||"",_stadANat=stadiumAwayNat||_natDi45(_stadAId)||"";
     // 2 striscioni per tribuna — SOLO colori di casa (§5); il lato ospite vive nella Curva Nord
     /* [7.189.0 collaudo PO «gli striscioni… devono essere appoggiati proprio sul MURO delle tribune»] anche i drappi
        delle tribune Est/Ovest stavano a mezz'aria (y default 5.5, z stimato): ora sono ancorati alla faccia frontale
@@ -8153,7 +8154,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 244 PO-509 — rosso __CPM_NO_G244] una coreografia del catalogo COREO244 al posto del disegno unico. TAGLIA: 3 = finali, derby e
          gare di livello massimo (tier 3) · 2 = coppe europee, Nazionale, tier 2 (la misura di ieri) · 1 = le altre gare di cartello. */
       const _no244=(typeof window!=='undefined'&&window.__CPM_NO_G244);
-      const _mk244=(home,id,tg,c1,c2,sig,nome,anno03,figura)=>{
+      const _mk244=(home,id,tg,c1,c2,sig,nome,anno03,figura)=>{_t45(home?"coreoCasa":"coreoOspiti",[sig,nome,anno03].join("|"));
         const TG=[[0.20,0.80,19],[0.14,0.86,25],[0.08,0.92,28]][id==='sciarpata'?2:tg-1],T0=TG[0],T1=TG[1],ZW=TG[2],fl=!home;
         const _tela=(W,H)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;return cv;};
         const _fin=(cv,cella)=>{const x=cv.getContext('2d'),W=cv.width,H=cv.height,cs=cella||8;/* grana e griglia dei cartoncini, come nel giro 206 */
@@ -8272,11 +8273,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(_cfg.coreo>=2&&_tifoAway)_mkCoreo(false,_css(_tACol),_css(_ac2));
       try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:"oggi",anim:false,taglia:0,ospiti:null};}catch(_e){}
       }else if(_co252>=1&&(_tifoHome||(_co252>=2&&_tifoAway))){
-        const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i)?'':String(clubFoundedYear(i)||''),_sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03);
+        const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i||(_g2945()&&/-nt$/.test(i)))?'':String(clubFoundedYear(i)||''),_sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03);
         const _tg=(_k==="normale")?1:(_k==="finale"||_k==="derby"||_ctier>=3)?3:((_k==="europea"||_k==="nazionale"||_ctier>=2)?2:1);
         const _corto=(n)=>{const t=String(n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,"").trim();return t.length<=13?t:"";};
-        if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(_stadHN),_an03(_stadHId),_fg03);
-        if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(_stadAN),_an03(_stadAId),_fg03);
+        if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(nomeTifo2945(_stadHN)),_an03(_stadHId),_fg03);
+        if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(nomeTifo2945(_stadAN)),_an03(_stadAId),_fg03);
         G.id244=_sc.id;
         try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={occasione:_oc03,id:_tifoHome?_sc.id:null,anim:!!(_tifoHome&&(COREO244.find(c=>c.id===_sc.id)||{}).anim),taglia:_tg,ospiti:(_co252>=2&&_tifoAway)?_sc.osp:null,mem:!!_sc.mem,riaperta:!!_sc.riaperta,pezzi:G.coreo.length,cartoncini:G.t1732|0,buco:G.buco2402||null};}catch(_e){}
       }
@@ -8444,9 +8445,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        TUTTA la pendenza (richiesta del PO), senza griglia e mai due aste grandi vicine. Tribune: bandiere di casa sopra il parapetto,
        a Ovest fuori dalla colonna del tunnel (regola del giro 485: il volume della stoffa si dichiara nella scatola della mesh). */
     const _b1730=_G1730?(()=>{try{
-      const nm=(id,n)=>{const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
+      const nm=(id,n)=>{if(nazTifo2945(n))return nomeTifo2945(n);/* [giro 2945] */const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
-      let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
+      _t45("sciarpaCasa",nm(0,_stadHN));_t45("sciarpaOspiti",nm(0,_stadAN));let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
       const I38=(typeof _g2538==='function'&&_g2538()&&((sr.current.crowdMats||{}).folla129||{}).impugna2538)||null;
       const L=[],TG={p:[1.05,0.70,1.9,0.42,0.0062],m:[2.1,1.36,3.5,0.40,0.0040],g:[4.0,2.55,6.2,0.34,0.0024]};/* larghezza, altezza, asta, ampiezza, velocita' (rad/ms) */
       /* [giro 1738] il maxischermo si legge: davanti (visto dal prato, camera bassa) solo aste che stanno sotto il suo bordo; le altre si spostano di lato */
@@ -8573,7 +8574,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const teloMs=[];
     /* [giro 1736 PO-1963] derby, finali e gare di livello massimo (la gara del titolo): bandierone copre-settore nelle due curve e tamburi in prima fila */
     const _f1736=(_g1736()&&(isDerby||!!props.isFinal||_ctier>=3||(_G206&&(_G206.tipo==='derby'||_G206.tipo==='finale'))))?(()=>{try{const R=sr.current.stadiumRoot||scene,due=_cg185&&_cg185.tiers>1,ta=due?0.50:0.70,tb=0.07,S=[],T=[],lu=tod==='night'?0.80:tod==='dusk'?0.90:1;
-      const lato=(casa,c1,c2,sg)=>{const k=MOTTI1736[((_tifoSeed>>>3)+(casa?0:2))%MOTTI1736.length],o=copri1736(R,{casa,semi:17,a:[_cxAt(ta,casa),_cyAt(ta,casa)+2.5],b:[_cxAt(tb,casa),_cyAt(tb,casa)+2.5],c1,c2,sigla:String(sg||'').toUpperCase().slice(0,4),motto:k});
+      const lato=(casa,c1,c2,sg)=>{const k=motto2945(casa?_stadHNat:_stadANat,casa?_stadHN:_stadAN,(_tifoSeed>>>3)+(casa?0:2),casa),_w45=_t45(casa?"copriCasa":"copriOspiti",k),o=copri1736(R,{casa,semi:17,a:[_cxAt(ta,casa),_cyAt(ta,casa)+2.5],b:[_cxAt(tb,casa),_cyAt(tb,casa)+2.5],c1,c2,sigla:String(sg||'').toUpperCase().slice(0,4),motto:k});
         o.U.uLu.value=lu;o.casa=casa;o.a=0;o.g=-1;S.push(o);for(const z of [-15,-12.2,12.2,15])T.push({x:_cxAt(0,casa)+(casa?-0.5:0.5),y:_cyAt(0,casa)+1.5,z,casa,c1,c2});};
       const css=h=>typeof h==='number'?('#'+(h>>>0).toString(16).padStart(6,'0').slice(-6)):String(h||'#888888');
       if(_tifoHome)lato(true,css(_tHCol),css(_hc2),stadiumHomeAbbr||(homeClub&&homeClub.a));if(_tifoAway)lato(false,css(_tACol),css(_ac2),stadiumAwayAbbr);if(!S.length)return null;
@@ -8591,8 +8592,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       m.position.set(x,4.8,z);m.userData.tifo485='telo';/* [7.171.0] telo più basso (sopra la folla bassa) → lo striscione del gruppo vive sull anello alto senza sovrapporsi */m.rotation.y=rotY;m._home=isHome;m._base=geo.attributes.position.array.slice();(sr.current.stadiumRoot||scene).add(m);teloMs.push(m);};
     // [7.125.0] TELO solo tier≥2 (le partite sobrie NON hanno il drappo → alternanza per importanza); la scritta
     //   ALTERNA per seed tra abbreviazione del club, una parola-coro e solo-colori → varia tra una partita e l'altra.
-    const _teloWords=["ULTRAS","FEDELI","ORGOGLIO","CUORE","LA NOSTRA CASA"];
-    const _teloLbl=(_choSeed%3===0)?(club?.a||""):(_choSeed%3===1)?_teloWords[(_choSeed>>>2)%_teloWords.length]:"";/* [7.147.0] >>> (seed unsigned: >>2 con segno dava indice negativo → scritta undefined) */
+    const _zT45=nazTifo2945(_stadHN),_teloWords=_g2945()?((TIFO2945[_zT45?_zT45[1]:_ultrasLang(_stadHNat)]||{t:(NAZ_MOTTI2945[(_zT45||["","en"])[1]]||NAZ_MOTTI2945.en)[1]}).t):TIFO2945.it.t;/* [giro 2945] la parola del telo nella lingua di chi gioca in casa */
+    const _teloLbl=(_choSeed%3===0)?((_g2945()&&stadiumHomeAbbr)||club?.a||""):(_choSeed%3===1)?_teloWords[(_choSeed>>>2)%_teloWords.length]:"";/* [7.147.0] >>> (seed unsigned: >>2 con segno dava indice negativo → scritta undefined) */
+    if(_teloLbl)_t45("telo",_teloLbl);
     if(_ctier>=2&&!_f1736){/* [giro 1736] nelle gare che contano al posto della tenda appesa c'e' il bandierone copre-settore */
       if(_tifoHome)_mkTelo(_sideX-2.6,0,-Math.PI/2,_tHCol,_hc2,_teloLbl,true);/* [7.171.0] stesso fix specchio del telo (la scritta ULTRAS/club era mirrored) */
       if(_tifoAway)_mkTelo(-_sideX+2.6,0,Math.PI/2,_tACol,_ac2,"",false);

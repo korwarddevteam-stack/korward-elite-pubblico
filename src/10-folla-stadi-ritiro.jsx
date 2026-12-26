@@ -260,6 +260,82 @@ if(typeof window!=='undefined')window.__CPM_settori141=settoriFolla141;
 const ultrasToken458=(nm)=>{const t=String(nm||"").replace(/\b(FC|AC|AS|US|SS|SC|CF|CD|SD|RC|AT|KV|BV|SV|VF[BL]|Real|Athletic|Atletico|Sporting|Racing|Club|Deportivo|United|City|Town|County|Calcio|U18)\b/gi," ").trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";return t.toUpperCase();};
 /* [giro 1736 · PO-1963] i motti del bandierone che copre il settore: inventati, senza riferimenti a cori o slogan di squadre vere; li legge anche l'audit */
 const MOTTI1736=["QUESTA È CASA NOSTRA","QUI BATTE IL CUORE","VOCE CUORE COLORI","NOVANTA MINUTI DI VOCE","IN CAMPO CON VOI","OGNI PALLONE È NOSTRO"];
+/* [giro 2945 · PO-3172 · Antonio 26/12 «Occhio che alcune coreografie durante la partita sono sempre in italiano»] LA LINGUA DEL TIFO.
+   Prima: il bandierone copri-settore e il telo avevano parole solo italiane per tutti; una nazionale fuori dalle otto lingue del gioco
+   (Croazia, Polonia, Giappone, Marocco...) cadeva sull'italiano; il nome della nazionale su sciarpe, scritte e cori era quello italiano.
+   Qui una tabella sola: linguaTifo2945 (bandiera -> lingua), NAZ_TIFO2945 (nome italiano della nazionale -> nome nella sua lingua),
+   NAZ_MOTTI2945 (gruppi e motti senza anno di fondazione), TIFO2945 (motti del bandierone, parole del telo, frasi delle scene).
+   La prima voce di `m` parla di casa: la curva ospite non la prende mai. Rosso __CPM_NO_G2945. Guardiano lingua-tifo-2945. */
+const _g2945=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2945);
+const linguaTifo2945=(nat)=>{const f=String(nat||"");
+  for(const [r,l] of [[/🇩🇪|🇦🇹|🇨🇭/,"de"],[/🇪🇸|🇦🇷|🇲🇽|🇺🇾|🇨🇴|🇨🇱/,"es"],[/🇫🇷|🇲🇨/,"fr"],[/🇵🇹|🇧🇷/,"pt"],[/🇳🇱|🇧🇪/,"nl"],[/🇹🇷/,"tr"],[/🇬🇧|🇮🇪|🇺🇸|🏴/,"en"]])if(r.test(f))return l;
+  if(!_g2945())return "it";
+  for(const [r,l] of [[/🇨🇦|🇦🇺|🇳🇬|🇬🇭/,"en"],[/🇸🇳|🇨🇲/,"fr"],[/🇭🇷/,"hr"],[/🇷🇸/,"sr"],[/🇵🇱/,"pl"],[/🇸🇪/,"sv"],[/🇩🇰/,"da"],[/🇯🇵/,"ja"],[/🇰🇷/,"ko"],[/🇲🇦|🇪🇬/,"ar"]])if(r.test(f))return l;
+  return (!f||/🇮🇹/.test(f))?"it":"en";};
+/* nome italiano della nazionale -> [nome sugli spalti, lingua, orgoglio nazionale (solo dove la frase lo vuole declinato)] */
+const NAZ_TIFO2945={"Italia":["ITALIA","it"],"Spagna":["ESPAÑA","es"],"Francia":["FRANCE","fr"],"Germania":["DEUTSCHLAND","de"],"Inghilterra":["ENGLAND","en"],"Portogallo":["PORTUGAL","pt"],"Brasile":["BRASIL","pt"],
+  "Argentina":["ARGENTINA","es"],"Olanda":["NEDERLAND","nl"],"Belgio":["BELGIQUE","fr"],"Uruguay":["URUGUAY","es"],"Croazia":["HRVATSKA","hr","PONOS HRVATSKE"],"Messico":["MÉXICO","es"],"Colombia":["COLOMBIA","es"],"Svizzera":["SCHWEIZ","de"],
+  "Danimarca":["DANMARK","da","DANMARKS STOLTHED"],"Marocco":["المغرب","ar","فخر المغرب"],"Senegal":["SÉNÉGAL","fr"],"Giappone":["日本","ja"],"USA":["USA","en"],"Stati Uniti":["USA","en"],"Serbia":["СРБИЈА","sr","ПОНОС СРБИЈЕ"],"Polonia":["POLSKA","pl","DUMA POLSKI"],
+  "Svezia":["SVERIGE","sv","SVERIGES STOLTHET"],"Turchia":["TÜRKİYE","tr"],"Corea del Sud":["대한민국","ko"],"Nigeria":["NIGERIA","en"],"Cile":["CHILE","es"],"Australia":["AUSTRALIA","en"],"Camerun":["CAMEROUN","fr"],"Egitto":["مصر","ar","فخر مصر"],"Ghana":["GHANA","en"],"Canada":["CANADA","en"]};
+const nazTifo2945=(nm)=>_g2945()&&Object.prototype.hasOwnProperty.call(NAZ_TIFO2945,String(nm||""))?NAZ_TIFO2945[nm]:null;
+/* [gruppi e curva ({T} = nome), motti] */
+const NAZ_MOTTI2945={
+  it:[["SEMPRE {T}","{T} NEL CUORE","CUORE {T}"],["UNA SOLA VOCE","I NOSTRI COLORI","NOI CON VOI","FINO ALL'ULTIMO MINUTO"]],
+  en:[["COME ON {T}","ALWAYS {T}","{T} TILL THE END"],["WITH ONE VOICE","ALWAYS WITH YOU","THROUGH THICK AND THIN","TOGETHER TO THE END"]],
+  de:[["AUF GEHT'S {T}","{T} IM HERZEN","{T} BIS ZUM ENDE"],["UNSERE FARBEN","EINE STIMME","MIT HERZ UND STIMME","GEMEINSAM BIS ZUM ENDE"]],
+  es:[["VAMOS {T}","SIEMPRE {T}","{T} EN EL CORAZÓN"],["NUESTROS COLORES","UNA SOLA VOZ","HASTA EL FINAL","UN SOLO CORAZÓN"]],
+  fr:[["ALLEZ {T}","TOUJOURS {T}","{T} DANS LE CŒUR"],["NOS COULEURS","UNE SEULE VOIX","JUSQU'AU BOUT","UN SEUL CŒUR"]],
+  pt:[["FORÇA {T}","SEMPRE {T}","{T} NO CORAÇÃO"],["AS NOSSAS CORES","UMA SÓ VOZ","UM SÓ CORAÇÃO","SEMPRE JUNTOS"]],
+  nl:[["KOM OP {T}","ALTIJD {T}","{T} IN ONS HART"],["ONZE KLEUREN","ÉÉN STEM","TOT HET EINDE","SAMEN STERK"]],
+  tr:[["HAYDİ {T}","HEP {T}","AŞKIMIZ {T}"],["RENKLERİMİZ","TEK SES","SONUNA KADAR","HEP BİRLİKTE"]],
+  hr:[["{T}"],["JEDNO SRCE","JEDAN GLAS","UVIJEK UZ VAS","ZAJEDNO DO KRAJA","NAŠE BOJE"]],
+  sr:[["{T}"],["ЈЕДНО СРЦЕ","ЈЕДАН ГЛАС","УВЕК УЗ ВАС","ЗАЈЕДНО ДО КРАЈА","НАШЕ БОЈЕ"]],
+  pl:[["{T}"],["JEDNO SERCE","JEDEN GŁOS","ZAWSZE Z WAMI","RAZEM DO KOŃCA","NASZE BARWY"]],
+  sv:[["{T}"],["ETT HJÄRTA","EN RÖST","ALLTID MED ER","TILLSAMMANS TILL SLUTET","VÅRA FÄRGER"]],
+  da:[["{T}"],["ÉT HJERTE","ÉN STEMME","ALTID MED JER","SAMMEN TIL DET SIDSTE","VORES FARVER"]],
+  ja:[["{T}"],["心をひとつに","最後まで共に","いつも共に","ひとつの声"]],
+  ko:[["{T}"],["하나된 마음","끝까지 함께","우리는 하나","언제나 함께"]],
+  ar:[["{T}"],["قلب واحد","صوت واحد","معًا حتى النهاية","دائمًا معكم"]]};
+/* m = bandierone copri-settore (la prima e' da squadra di casa) · t = telo · il resto = frasi delle scene ({X} = cognome, sigla o club) */
+const TIFO2945={
+  it:{m:["QUESTA È CASA NOSTRA","QUI BATTE IL CUORE","VOCE CUORE COLORI","NOVANTA MINUTI DI VOCE","IN CAMPO CON VOI","OGNI PALLONE È NOSTRO"],t:["ULTRAS","FEDELI","ORGOGLIO","CUORE","LA NOSTRA CASA"],
+    forza:"FORZA {X}",benv:"BENVENUTO {X}",ciao:"CIAO {X}!",uno:"{X} UNO DI NOI",unoSolo:"UNO DI NOI",grazie:"GRAZIE {X}",grazieB:"GRAZIE!",tutti:"SIAMO TUTTI QUI",avanti:"AVANTI RAGAZZI",squadra:"LA NOSTRA SQUADRA",maglia:"ONORATE LA MAGLIA",voi:"NOI CI SIAMO SEMPRE. E VOI?",tua:"LA NOSTRA MAGLIA È LA TUA",campioni:"CAMPIONI",europa:"CAMPIONI D'EUROPA",bimbi:"FORZA CAMPIONI",gioca:"QUI SI GIOCA",raga:"FORZA RAGA",
+    parola:"{X}, PAROLA MANTENUTA",curva:"{X} È DELLA CURVA",prom:"{X}, LE PROMESSE SI MANTENGONO",trad:"CHI TRADISCE NON HA CURVA",dim:"LA CURVA NON DIMENTICA, {X}",solo:"C'È SOLO UN {X}!",ale:"ALÉ, ALÉ, {X} ALÉ!",fischi:"FIIIIII! FISCHI PER {X}!",verg:"{X}, VERGOGNA!"},
+  en:{m:["THIS IS OUR HOME","OUR HEART BEATS HERE","VOICE HEART COLOURS","NINETY MINUTES OF NOISE","ON THE PITCH WITH YOU","EVERY BALL IS OURS"],t:["TOGETHER","FAITHFUL","PRIDE","HEART","OUR HOME"],
+    forza:"COME ON {X}",benv:"WELCOME {X}",ciao:"HELLO {X}!",uno:"{X} ONE OF US",unoSolo:"ONE OF US",grazie:"THANK YOU {X}",grazieB:"THANK YOU!",tutti:"WE ARE ALL HERE",avanti:"COME ON LADS",squadra:"THIS IS OUR TEAM",maglia:"HONOUR THE SHIRT",voi:"WE ARE ALWAYS HERE. ARE YOU?",tua:"OUR SHIRT IS YOUR SHIRT",campioni:"CHAMPIONS",europa:"CHAMPIONS OF EUROPE",bimbi:"COME ON CHAMPIONS",gioca:"WE PLAY HERE",raga:"COME ON LADS",
+    parola:"{X} KEPT HIS WORD",curva:"{X} BELONGS TO US",prom:"{X}, PROMISES ARE MADE TO BE KEPT",trad:"TRAITORS HAVE NO HOME HERE",dim:"WE DON'T FORGET, {X}",solo:"THERE'S ONLY ONE {X}!",ale:"OLÉ, OLÉ, {X} OLÉ!",fischi:"BOOOOO! BOO {X}!",verg:"{X}, SHAME ON YOU!"},
+  de:{m:["DAS IST UNSER ZUHAUSE","HIER SCHLÄGT DAS HERZ","STIMME HERZ FARBEN","NEUNZIG MINUTEN LAUT","MIT EUCH AUF DEM PLATZ","JEDER BALL GEHÖRT UNS"],t:["GEMEINSAM","TREUE","LEIDENSCHAFT","HERZ","UNSER ZUHAUSE"],
+    forza:"AUF GEHT'S {X}",benv:"WILLKOMMEN {X}",ciao:"HALLO {X}!",uno:"{X} EINER VON UNS",unoSolo:"EINER VON UNS",grazie:"DANKE {X}",grazieB:"DANKE!",tutti:"WIR SIND ALLE DA",avanti:"AUF GEHT'S JUNGS",squadra:"UNSERE MANNSCHAFT",maglia:"EHRT DAS TRIKOT",voi:"WIR SIND IMMER DA. UND IHR?",tua:"UNSER TRIKOT IST DEIN TRIKOT",campioni:"CHAMPIONS",europa:"KÖNIGE VON EUROPA",bimbi:"AUF GEHT'S CHAMPIONS",gioca:"HIER WIRD GESPIELT",raga:"LOS JUNGS",
+    parola:"{X} HÄLT WORT",curva:"{X} GEHÖRT ZUR KURVE",prom:"{X}, VERSPROCHEN IST VERSPROCHEN",trad:"KEINE KURVE FÜR VERRÄTER",dim:"DIE KURVE VERGISST NICHT, {X}",solo:"ES GIBT NUR EINEN {X}!",ale:"OLÉ, OLÉ, {X} OLÉ!",fischi:"PFUI! PFIFFE FÜR {X}!",verg:"{X}, SCHÄM DICH!"},
+  es:{m:["ESTA ES NUESTRA CASA","AQUÍ LATE EL CORAZÓN","VOZ CORAZÓN COLORES","NOVENTA MINUTOS DE VOZ","EN EL CAMPO CON VOSOTROS","CADA BALÓN ES NUESTRO"],t:["JUNTOS","FIELES","ORGULLO","CORAZÓN","NUESTRA CASA"],
+    forza:"VAMOS {X}",benv:"BIENVENIDO {X}",ciao:"¡HOLA {X}!",uno:"{X} UNO DE LOS NUESTROS",unoSolo:"UNO DE LOS NUESTROS",grazie:"GRACIAS {X}",grazieB:"¡GRACIAS!",tutti:"AQUÍ ESTAMOS TODOS",avanti:"VAMOS CHICOS",squadra:"NUESTRO EQUIPO",maglia:"HONRAD LA CAMISETA",voi:"NOSOTROS SIEMPRE ESTAMOS. ¿Y VOSOTROS?",tua:"NUESTRA CAMISETA ES LA TUYA",campioni:"CAMPEONES",europa:"CAMPEONES DE EUROPA",bimbi:"VAMOS CAMPEONES",gioca:"AQUÍ SE JUEGA",raga:"VAMOS CHICOS",
+    parola:"{X}, PALABRA CUMPLIDA",curva:"{X} ES DE LA GRADA",prom:"{X}, LAS PROMESAS SE CUMPLEN",trad:"SIN PALABRA NO HAY GRADA",dim:"LA GRADA NO OLVIDA, {X}",solo:"¡SOLO HAY UN {X}!",ale:"¡OÉ, OÉ, {X} OÉ!",fischi:"¡FUERA! ¡PITOS PARA {X}!",verg:"¡{X}, QUÉ VERGÜENZA!"},
+  fr:{m:["VOICI NOTRE MAISON","ICI BAT NOTRE CŒUR","VOIX CŒUR COULEURS","UNE VOIX POUR 90 MINUTES","SUR LE TERRAIN AVEC VOUS","CHAQUE BALLON EST À NOUS"],t:["ENSEMBLE","FIDÈLES","FIERTÉ","CŒUR","NOTRE MAISON"],
+    forza:"ALLEZ {X}",benv:"BIENVENUE {X}",ciao:"SALUT {X} !",uno:"{X} L'UN DES NÔTRES",unoSolo:"L'UN DES NÔTRES",grazie:"MERCI {X}",grazieB:"MERCI !",tutti:"NOUS SOMMES TOUS LÀ",avanti:"ALLEZ LES GARS",squadra:"NOTRE ÉQUIPE",maglia:"HONOREZ LE MAILLOT",voi:"NOUS SOMMES TOUJOURS LÀ. ET VOUS ?",tua:"NOTRE MAILLOT EST LE TIEN",campioni:"CHAMPIONS",europa:"CHAMPIONS D'EUROPE",bimbi:"ALLEZ LES CHAMPIONS",gioca:"ICI ON JOUE",raga:"ALLEZ LES GARS",
+    parola:"{X}, PAROLE TENUE",curva:"{X} EST DU VIRAGE",prom:"{X}, UNE PROMESSE SE TIENT",trad:"PAS DE VIRAGE POUR LES TRAÎTRES",dim:"LE VIRAGE N'OUBLIE PAS, {X}",solo:"IL N'Y A QU'UN {X} !",ale:"ALLEZ, ALLEZ, {X} ALLEZ !",fischi:"HOUUUU ! SIFFLETS POUR {X} !",verg:"{X}, LA HONTE !"},
+  pt:{m:["ESTA É A NOSSA CASA","AQUI BATE O CORAÇÃO","VOZ CORAÇÃO CORES","NOVENTA MINUTOS DE VOZ","DENTRO DE CAMPO CONVOSCO","CADA BOLA É NOSSA"],t:["JUNTOS","FIÉIS","ORGULHO","CORAÇÃO","A NOSSA CASA"],
+    forza:"FORÇA {X}",benv:"BEM-VINDO {X}",ciao:"OLÁ {X}!",uno:"{X} UM DOS NOSSOS",unoSolo:"UM DOS NOSSOS",grazie:"OBRIGADO {X}",grazieB:"OBRIGADO!",tutti:"ESTAMOS TODOS AQUI",avanti:"FORÇA RAPAZES",squadra:"A NOSSA EQUIPA",maglia:"HONREM A CAMISOLA",voi:"NÓS ESTAMOS SEMPRE AQUI. E VOCÊS?",tua:"A NOSSA CAMISOLA É A TUA",campioni:"CAMPEÕES",europa:"CAMPEÕES DA EUROPA",bimbi:"FORÇA CAMPEÕES",gioca:"AQUI JOGA-SE",raga:"FORÇA MALTA",
+    parola:"{X}, PALAVRA CUMPRIDA",curva:"{X} É DA BANCADA",prom:"{X}, AS PROMESSAS CUMPREM-SE",trad:"SEM PALAVRA NÃO HÁ BANCADA",dim:"A BANCADA NÃO ESQUECE, {X}",solo:"SÓ HÁ UM {X}!",ale:"OLÉ, OLÉ, {X} OLÉ!",fischi:"UUUUH! ASSOBIOS PARA {X}!",verg:"{X}, QUE VERGONHA!"},
+  nl:{m:["DIT IS ONS THUIS","HIER KLOPT ONS HART","STEM HART KLEUREN","NEGENTIG MINUTEN LAWAAI","MET JULLIE OP HET VELD","ELKE BAL IS VAN ONS"],t:["SAMEN","TROUW","TROTS","HART","ONS THUIS"],
+    forza:"KOM OP {X}",benv:"WELKOM {X}",ciao:"HALLO {X}!",uno:"{X} ÉÉN VAN ONS",unoSolo:"ÉÉN VAN ONS",grazie:"BEDANKT {X}",grazieB:"BEDANKT!",tutti:"WE ZIJN ER ALLEMAAL",avanti:"KOM OP JONGENS",squadra:"DIT IS ONZE PLOEG",maglia:"EER HET SHIRT",voi:"WIJ ZIJN ER ALTIJD. EN JULLIE?",tua:"ONS SHIRT IS JOUW SHIRT",campioni:"KAMPIOENEN",europa:"KAMPIOENEN VAN EUROPA",bimbi:"KOM OP KAMPIOENEN",gioca:"HIER WORDT GEVOETBALD",raga:"KOM OP JONGENS",
+    parola:"{X} HIELD WOORD",curva:"{X} HOORT BIJ ONS",prom:"{X}, BELOFTE MAAKT SCHULD",trad:"GEEN TRIBUNE VOOR VERRADERS",dim:"WIJ VERGETEN NIET, {X}",solo:"ER IS MAAR ÉÉN {X}!",ale:"OLÉ, OLÉ, {X} OLÉ!",fischi:"BOEEEE! FLUITEN VOOR {X}!",verg:"{X}, SCHAAM JE!"},
+  tr:{m:["BURASI BİZİM EVİMİZ","KALBİMİZ BURADA ATIYOR","SES YÜREK RENKLER","DOKSAN DAKİKA TEK SES","SAHADA SİZİNLEYİZ","HER TOP BİZİM"],t:["BİRLİKTE","SADAKAT","GURUR","YÜREK","BİZİM EVİMİZ"],
+    forza:"HAYDİ {X}",benv:"HOŞ GELDİN {X}",ciao:"MERHABA {X}!",uno:"{X} BİZDEN BİRİ",unoSolo:"BİZDEN BİRİ",grazie:"TEŞEKKÜRLER {X}",grazieB:"TEŞEKKÜRLER!",tutti:"HEPİMİZ BURADAYIZ",avanti:"HAYDİ ÇOCUKLAR",squadra:"BİZİM TAKIMIMIZ",maglia:"FORMAYA SAHİP ÇIKIN",voi:"BİZ HEP BURADAYIZ. YA SİZ?",tua:"FORMAMIZ SENİN FORMAN",campioni:"ŞAMPİYON",europa:"AVRUPA ŞAMPİYONU",bimbi:"HAYDİ ŞAMPİYONLAR",gioca:"BURADA OYNANIR",raga:"HAYDİ ÇOCUKLAR",
+    parola:"{X} SÖZÜNÜ TUTTU",curva:"{X} TRİBÜNÜN ADAMI",prom:"{X}, SÖZ VERİLDİ Mİ TUTULUR",trad:"SÖZÜNDE DURMAYANA TRİBÜN YOK",dim:"TRİBÜN UNUTMAZ, {X}",solo:"TEK {X} VAR!",ale:"OLEY, OLEY, {X} OLEY!",fischi:"YUUUUH! {X} ISLIKLANIYOR!",verg:"{X}, YAZIKLAR OLSUN!"}};
+/* la frase k nella lingua del club (la scelta del giocatore resta in italiano: parlano solo i tifosi) */
+const frase2945=(k,nat,x)=>{const l=_g2945()?linguaTifo2945(nat):"it";return ((TIFO2945[l]||TIFO2945.en)[k]||TIFO2945.it[k]||"").replace(/\{X\}/g,String(x==null?"":x)).trim();};
+/* il motto del bandierone: n = numero del seme; la curva ospite non dice mai «casa nostra» */
+const motto2945=(nat,nm,n,casa)=>{if(!_g2945())return MOTTI1736[n%MOTTI1736.length];
+  const z=nazTifo2945(nm),l=z?z[1]:linguaTifo2945(nat),L=TIFO2945[l]?TIFO2945[l].m:[...(NAZ_MOTTI2945[l]||NAZ_MOTTI2945.en)[1],...(z&&z[2]?[z[2]]:[])];
+  return (casa||!TIFO2945[l])?L[n%L.length]:L[1+n%(L.length-1)];};
+/* lo striscione di una nazionale: slot 4 e 5 = curva, gli altri = tribune (mai due uguali) */
+const strisciaNaz2945=(nm,seed,slot)=>{const z=nazTifo2945(nm);if(!z)return null;const P=NAZ_MOTTI2945[z[1]]||NAZ_MOTTI2945.en,h=Math.abs(hashStr("naz|"+nm))>>>0,main=slot===4||slot===5;
+  const L=main?P[0]:[...P[1],...(z[2]?[z[2]]:[])];return L[(main?h:(h+(seed>>>0)+slot))%L.length].replace(/\{T\}/g,z[0]);};
+/* l'insegna dello stadio quando gioca in casa una nazionale: era «STADIO NAZIONALE — GERMANIA» anche a Berlino */
+const STADIO_NAZ2945={it:"STADIO NAZIONALE",en:"NATIONAL STADIUM",de:"NATIONALSTADION",es:"ESTADIO NACIONAL",fr:"STADE NATIONAL",pt:"ESTÁDIO NACIONAL",nl:"NATIONAAL STADION",tr:"MİLLİ STADYUM",hr:"NACIONALNI STADION",sr:"НАЦИОНАЛНИ СТАДИОН",pl:"STADION NARODOWY",sv:"NATIONALSTADION",da:"NATIONALSTADION",ja:"国立競技場",ko:"국립경기장",ar:"الملعب الوطني"};
+const insegna2945=(testo,nm)=>{const z=nazTifo2945(nm),t=String(testo||"").toUpperCase();return z&&(/^STADIO NAZIONALE/.test(t)||t.indexOf(String(nm).toUpperCase())>=0)?STADIO_NAZ2945[z[1]]:t;};
+/* nome da scrivere sugli spalti: la nazionale nella sua lingua, il club com'e' */
+const nomeTifo2945=(nm)=>{const z=nazTifo2945(nm);return z?z[0]:nm;};
 const ULTRAS_POOLS458={
         it:["P|FEDELISSIMI {T}","F|GRADINATA {T}","P|FIGLI DI {T}","M|CUORE {T}","FORZA {T}","SEMPRE {T}","GENERAZIONE {Y}","M|GRUPPO {T} {Y}","F|CURVA {T} {Y}","C|{T} SIAMO NOI",
             "UN SOLO GRIDO","NOI CON VOI","UNA SOLA VOCE","I NOSTRI COLORI","DAL {Y} CON TE","FINO ALL'ULTIMO MINUTO","{T} SEMPRE CON TE","{T} NEL CUORE","F|PASSIONE {T}","F|ANIMA {T}","M|ORGOGLIO {T}","SETTORE {C} {Y}","{T} FINO ALLA FINE"],
