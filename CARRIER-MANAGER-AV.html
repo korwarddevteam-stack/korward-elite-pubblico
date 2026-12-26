@@ -24689,6 +24689,8 @@ function _occhi2325(av,dt,bp,fermo,cam){try{const S=av&&(av._s2325||(av._s2325={
 const _no2366=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2366;
 const _no2367=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2367;
 const _no2955=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2955;
+const _no2956=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2956;
+const _no2957=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2957;
 const _no2365=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2365||window.__CPM_NO_G1760);
 function _uomo2365(k,i,j){const h=_mix32((hashStr(String(k))^(i*7919))>>>0),g=_mix32(hashStr(String(k)+'m')>>>0),u=(h%1000)/1000,H=(_no2367()?0.38:0.47)+0.10*u;
   return{k,d:((j*2+(j>1?1:0)+g)%4)/3*0.07,H,T:Math.sqrt(8*H/9.81),br:(j+g)%3,rac:(_no2367()?0.75:1.05)+(_no2367()?0.5:0.4)*(((h>>>10)%1000)/1000),as:((h>>>20)%2)?1:-1,dg:0.05+0.3*(((h>>>8)%100)/100)};}
@@ -32884,7 +32886,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     /* [giro 1709 PO-1936] lo stesso per la NOSTRA porta (L=-1): sul gol subito il pallone si fermava a x -49,15 e la rete (-49,4) restava immobile.
        I conti si fanno in coordinate dell'attacco (bx = L * x). Rosso __CPM_NO_G1709. */
     const _g1709=_g1701&&!(typeof window!=='undefined'&&window.__CPM_NO_G1709);
-    const _inRete1701=(h,alto,L=1)=>{const S=_s1701,b=ball.position,v=sr.current._vp1701||{x:0,y:0};
+    const _inRete1701=(h,alto,L=1)=>{const S=_s1701,b=ball.position,_v57=L>0&&sr.current._v2957&&sr.current._v2957.k===propsRef.current.hlSitKey?sr.current._v2957:null,v=_v57||sr.current._vp1701||{x:0,y:0};/* [giro 2957] */
       if(hlPostArcT<=h*1.5||S.k!==propsRef.current.hlSitKey){S.k=propsRef.current.hlSitKey;S.vx=L>0?clamp(v.x,15,24):clamp(Math.max(-v.x,0.85*Math.hypot(v.x,v.z||0)),8,24);/* nella nostra porta certi palloni arrivano quasi di traverso: conta la velocita' in pianta */S.l=L;S.vy=clamp(v.y,-5,3);S.max=0;S.t=-1;
         /* [giro 2930] in rete il pallone prosegue sulla SUA strada: prima, finito l'arco 2-5 u davanti alla porta, piegava di colpo verso il bersaglio (mediana 28 gradi) */
         S.k2930=L>0&&v.x>4&&!(typeof window!=='undefined'&&window.__CPM_NO_G2930)?clamp((v.z||0)/v.x,-1.6,1.6):null;S.z2930=S.k2930!=null?clamp(b.z+(GOAL_LINE_X-b.x)*S.k2930,-3.3,3.3):null;S.vz=S.k2930!=null?S.k2930*S.vx:0;}
@@ -34607,7 +34609,21 @@ const S94=sr.current;let q94=S94._t1894;
             if(v>=1&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_T1017&&u<0.97){const f2=_piede628(D.av,ball.position.x,ball.position.z,null),hy=f2?f2[1]:-9;/* il piede che sceglie la regola in pianta (quella prima del giro 675) */if(hy<0.75){v=0.999;D.w1017=(D.w1017|0)+1;if(!D.j1017){D.j1017=1;try{const g=D.av._gAct,cn=g&&g.getClip&&String(g.getClip().name||'');const du=(g.getClip().duration||1),tj=/^mx-soccer-tackle(-3)?$/.test(cn)?0.40*du:null;if(tj!=null&&g.time<tj){g.time=tj;if(D.r)D.r.j1017=cn;}}catch(_e1017){}}}else if(D.r&&D.w1017)D.r.w1017=D.w1017;}let f=_piede628(D.av,ball.position.x,ball.position.z,0.25);let fx=D.dx,fz=D.dz,fy=0.25;
             if(f){const dd=Math.hypot(f[0]-D.dx,f[2]-D.dz);D._dd=dd;D._fy=f[1];fx=dd>1.2?D.dx+(f[0]-D.dx)*1.2/dd:f[0];fz=dd>1.2?D.dz+(f[2]-D.dz)*1.2/dd:f[2];fy=f[1];}
             const yc=Math.max(0.22,Math.min(_no675()?0.45:1.3,fy+0.08));/* [giro 675 PO-871] il pallone sale fino al piede alzato della scivolata (misurato: entrambi i piedi a 0,9-1,2 u in una fase della clip, l'altro lontano): prima si fermava a 0,45 u, sotto la gamba */
+            if(_no2956()){
             ball.position.x=D.sx+(fx-D.sx)*v;ball.position.z=D.sz+(fz-D.sz)*v;ball.position.y=ballArcY0+(yc-ballArcY0)*v+0.22*Math.sin(v*Math.PI);
+            }else{
+              /* [giro 2956 PO-3183, rosso __CPM_NO_G2956] IL TIRO CHE VIENE DEVIATO VIAGGIA DRITTO E COSTANTE FINO AL PIEDE. Misurato in partita vera (seme 893 azione 2, seme 895 azione 5): il
+                 pallone mirava a ogni fotogramma al piede piu' vicino, che nella scivolata cambia (sinistro, destro): a meta' strada piegava da solo di 30-40 gradi e passava da 24 a 37 u/s senza
+                 che nessuno lo toccasse. Il piede viene gia' portato sul punto deciso (giro 628), quindi il pallone va dritto li' e solo nell'ultimo tratto si aggiusta sul piede vero; non supera
+                 di oltre un quinto la velocita' con cui e' partito, e se il piede e' un po' piu' in la' lo raggiunge qualche centesimo dopo. Chi devia, esito e bersaglio non cambiano. */
+              const T=Math.max(ballArcT,0),dT=Math.max(0,T-(D.pT||0));D.pT=T;
+              if(D.ax==null){D.ax=D.dx;D.az=D.dz;D.lx=D.sx;D.lz=D.sz;D.v0=Math.hypot(D.dx-D.sx,D.dz-D.sz)/Math.max(0.05,D.uP*ballArcDur);}
+              const f6=_piede628(D.av,D.dx,D.dz,0.25),e6=clamp((v-0.35)/0.6,0,1);if(f6){let gx=f6[0]-D.dx,gz=f6[2]-D.dz;const gd=Math.hypot(gx,gz);if(gd>1.2){gx*=1.2/gd;gz*=1.2/gd;}const w6=e6*e6*(3-2*e6)*clamp((1.2-gd)/0.7,0,1),/* un piede ancora lontano dal punto deciso ci sta arrivando: non si insegue */k=1-Math.exp(-dT/0.03);let ux=(D.dx+gx*w6-D.ax)*k,uz=(D.dz+gz*w6-D.az)*k;const un=Math.hypot(ux,uz),um=0.16*D.v0*dT;if(un>um){ux*=um/un;uz*=um/un;}/* mai una piega visibile */D.ax+=ux;D.az+=uz;}
+              const qx=D.sx+(D.ax-D.sx)*v-D.lx,qz=D.sz+(D.az-D.sz)*v-D.lz,q=Math.hypot(qx,qz),mx=D.v0*1.2*dT,c=q>mx?mx/Math.max(1e-6,q):1;
+              D.lx+=qx*c;D.lz+=qz*c;ball.position.x=D.lx;ball.position.z=D.lz;ball.position.y=ballArcY0+(yc-ballArcY0)*v+0.22*Math.sin(v*Math.PI);
+              if(v>=1&&q*(1-c)>0.12&&T-D.uP*ballArcDur<0.12&&u<0.95)v=0.999;
+            }
+            if(_CPM_TEST&&typeof window!=='undefined')try{const W=window.__CPM_G2956=window.__CPM_G2956||[];if(W.length<3000)W.push([P.hlSitKey,+Math.max(ballArcT,0).toFixed(4),+ball.position.x.toFixed(3),+ball.position.z.toFixed(3),+v.toFixed(3),+D.dx.toFixed(2),+D.dz.toFixed(2),+fx.toFixed(2),+fz.toFixed(2),+D.m?.position.x.toFixed(2),+D.m?.position.z.toFixed(2)]);}catch(_e){}/* solo banco: la strada fino al piede, nei due bracci */
             if(f){let fd=Math.hypot(f[0]-ball.position.x,f[1]-ball.position.y,f[2]-ball.position.z);if(D.r)for(const b of [D.av._ballL,D.av._ballR,D.av._footL,D.av._footR]){if(!b)continue;const e=b.matrixWorld.elements;fd=Math.min(fd,Math.hypot(e[12]-ball.position.x,e[13]-ball.position.y,e[14]-ball.position.z));}/* [giro 675] il testimone misura il piede piu' vicino, qualunque sia */if(fd<D.fd)D.fd=fd;}
             if(v>=1){D.tocco=true;D.cx=ball.position.x;D.cz=ball.position.z;D.cy=ball.position.y;D.uC=Math.max(u,0);
               /* [giro 1624] dopo il tocco il pallone non accelera: MISURATO (gi8, tiro di potenza fuori deviato) 14,9 u/s fino al piede e 20,5 dopo, con un salto
@@ -35639,7 +35655,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _M5._x2405k=_k5;oppActType="gk_dive";oppActT=0;oppMesh=_M5;sr.current._dive603=0;oppDiveDir=_z5>=_M5.position.z?1:-1;_M5._divePz=_M5.position.z;_M5._diveYaw=_M5.rotation.y;_M5._diveBallY=0.9;
               _M5._diveToZ=_M5.position.z+clamp((_z5-_M5.position.z)*0.45,-2.2,2.2);_M5._diveDur=Math.max(0.8,_T5+0.2);_M5._x715d=null;_M5._t2405={k:_k5,T:_T5};}
             if(_u3>=0.55&&awayGkMesh&&!oppActType&&!(_on5&&awayGkMesh._x2405k===sr.current._actSitKey403)){oppActType="gk_dive";{try{if(typeof window!=='undefined'&&window.__CPM_REC){const _G=(window.__CPM_GK799=window.__CPM_GK799||[]);if(_G.length<200)_G.push({tag:"T5",t:(typeof ballArcT!=="undefined"&&ballArcT!=null)?+(+ballArcT).toFixed(2):null,act:(typeof ballArcActive!=="undefined"&&ballArcActive)?1:0,dur:(typeof ballArcDur!=="undefined"&&ballArcDur!=null)?+(+ballArcDur).toFixed(2):null});}}catch(_e799){}}oppActT=0;oppMesh=awayGkMesh;oppDiveDir=ball.position.z>=oppMesh.position.z?1:-1;oppMesh._divePz=oppMesh.position.z;oppMesh._diveYaw=oppMesh.rotation.y;oppMesh._diveToZ=clamp(oppMesh.position.z+(ball.position.z-oppMesh.position.z)*0.3,oppMesh.position.z-4,oppMesh.position.z+4);}
-            if(_u3>=1){hlPostArcType="in_net";hlPostArcT=0;hlInNetFlashed=false;contactFlashT=0;}}}// [5.78.0 SIT-4] chance ⇒ mai rete // 3DV-14: flash al secondo tocco
+            if(_u3>=1){hlPostArcType="in_net";hlPostArcT=0;hlInNetFlashed=false;contactFlashT=0;
+              /* [giro 2957 PO-3184, rosso __CPM_NO_G2957] IL TIRO DEL COMPAGNO ENTRA IN RETE CON LA SUA VELOCITA'. Misurato in partita vera (seme 887 azione 3, seme 893 azione 6): il volo finiva un
+                 metro prima della linea a meta' fotogramma, la rete leggeva quella velocita' monca (6 u/s) e il pallone scendeva a 12-15 invece di 22, con un singhiozzo davanti alla porta. */
+              sr.current._v2957=null;sr.current._v2957f=P.hlSitKey;const _vq=sr.current._vp1701;if(!_no2957()&&_vq&&_vq.x>10&&_vq.x<45&&sr.current._f103x!=null){sr.current._v2957={k:P.hlSitKey,x:_vq.x,y:_vq.y,z:_vq.z||0};
+                const _m=_vq.x*aDt-(ball.position.x-sr.current._f103x);if(_m>0&&_m<2){ball.position.x+=_m;ball.position.z=clamp(ball.position.z+(_vq.z||0)/_vq.x*_m,-3.3,3.3);}}}}}// [5.78.0 SIT-4] chance ⇒ mai rete // 3DV-14: flash al secondo tocco
         else if(hlPostArcType==="deflect"){// 3DV-14: deflect con fisica rimbalzo (gravity + restituzione)
           if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_NO_G711&&sr.current._s711!==P.hlSitKey){sr.current._s711=P.hlSitKey;ball.position.z+=2.3;}/* [giro 711 PO-930, solo banco] il salto provocato, primo fotogramma del deflect */
           const _w24=(sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&sr.current._w1165.f)?sr.current._w1165:null;/* [giro 1624] tiro fuori: gravita' e attriti veri */
@@ -35891,7 +35911,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
       const moved=Math.hypot(ball.position.x-obx,ball.position.y-oby,ball.position.z-obz);
       // QW-B: rotazione fisica — asse determinato dalla direzione di movimento
       const _bvx=ball.position.x-obx,_bvz=ball.position.z-obz;
-      if(_g1701&&dt>0.001&&moved<4){const _vp=sr.current._vp1701||(sr.current._vp1701={x:0,y:0,z:0,s:0});_vp.x=_bvx/dt;_vp.y=(ball.position.y-oby)/dt;_vp.z=_bvz/dt;_vp.s=moved/dt;}
+      if(_g1701&&dt>0.001&&moved<4){const _vp=sr.current._vp1701||(sr.current._vp1701={x:0,y:0,z:0,s:0});_vp.x=_bvx/dt;_vp.y=(ball.position.y-oby)/dt;_vp.z=_bvz/dt;_vp.s=moved/dt;if(_CPM_TEST&&isResult&&sr.current._v2957f&&sr.current._v2957f===P.hlSitKey&&typeof window!=='undefined')try{const W=window.__CPM_G2957=window.__CPM_G2957||[];if(W.length<900)W.push([P.hlSitKey,+ball.position.x.toFixed(2),+(moved/dt).toFixed(1),hlPostArcType]);}catch(_e){}/* solo banco: velocita' del tiro del compagno fino in rete */}
       const _rotF=2.4+moved*0.8;ball.rotation.z-=_bvx*_rotF;ball.rotation.x+=_bvz*_rotF;ball.rotation.y+=0.015;
       // QW-A: contact flash — impulso di scala pallone al kick/header (0.18s)
       /* [7.529.0 collaudo PO «e' molto piccolo» — rosso __CPM_NO534] Il 3DV-12 renderizzava il pallone al
