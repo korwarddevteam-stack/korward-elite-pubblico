@@ -9,7 +9,7 @@
 **Correzione (src/12, rosso `__CPM_NO_G2932`).** La regola del 2190 vale anche per il palo. Esito, lato e portiere non cambiano.
 
 **Misura.** Quota massima in volo da 1,88 a 0,24 u, stesso palo colpito. Provate anche le altre punizioni (gi 13, 78, 81, tre azioni, quattro esiti, 36 casi): il pallone non passa
-mai a meno di 0,34 u da un corpo della barriera; 5 casi senza corpi entro 3 u nel tratto misurato.
+mai a meno di 0,34 u da un corpo della barriera; in 4 casi non ci sono corpi entro 3 u nel tratto misurato.
 
 **Guardiano:** `npm run raso-palo-2932` (verde e rosso, circa 45 s).
 
