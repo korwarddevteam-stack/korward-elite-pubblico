@@ -3500,7 +3500,11 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
     const lt=f=>0.15+0.10*Math.min(1,Math.max(0,(0.74-f)/0.2)),fd=(f,a)=>f>0.74?1:Math.max(a-Math.min(lt(f),Math.max(0,w(f))),vb-f);
     if(!cam){q(fd,K,1);q((f,a,t)=>f>0.74||f<vb?1:Math.max(fd(f,a),Math.abs((((f*13+t*3)%1)+1)%1-0.5)-0.12),mul(K,0.66),1);q((f,a)=>Math.max(a-0.19-1.7*Math.max(0,f-0.74),0.735-f),mul(K,0.86),1);}/* cravatta, righe, nodo (il collo del corpo taglia il davanti a circa 0,80) */
     const c0=cam?0.03:0.27;q((f,a)=>{const x=a-c0;return Math.max(0.70+Math.max(0,x)*0.42-f,-x,x-0.26);},W,1);q((f,a)=>{const x=a-c0;return x<0||x>0.26||f>0.92?1:Math.abs(f-0.70-x*0.42)-0.006;},mul(W,0.62),1);/* colletto a punte */
-    q((f,a)=>f<vb?a-0.010:1,mul(G,cam?0.66:0.45),1);for(const fb of cam?[0.46,0.30,0.14]:[0.37,0.19])q((f,a)=>Math.hypot(a-0.055,(f-fb)*1.7)-0.026,cam?[205,210,216]:[20,20,24],1);
+    const bt=cam?[0.46,0.30,0.14]:[0.37,0.19],cb=cam?[205,210,216]:[20,20,24];
+    if(typeof window!=='undefined'&&window.__CPM_NO_G2857){q((f,a)=>f<vb?a-0.010:1,mul(G,cam?0.66:0.45),1);for(const fb of bt)q((f,a)=>Math.hypot(a-0.055,(f-fb)*1.7)-0.026,cb,1);}
+    else{/* [giro 2857 · PO-3084] la chiusura correva esatta sul centro del petto, dove la trama e' tagliata in due: usciva spezzettata, con due file di bottoni. Ora il davanti si sovrappone
+         come in una giacca vera: un orlo solo a un paio di centimetri dal centro e una fila di bottoni accanto; l'orlo sta sulla destra di chi la veste. Il taschino resta a destra: a sinistra c'e' lo stemma del club. Rosso __CPM_NO_G2857. */
+      q((f,a,t)=>Math.max(Math.abs(t+0.22*Math.sqrt(Math.max(0,Math.min(1,(vb-f)/0.10))))-0.013,f-vb),mul(G,cam?0.66:0.45),1);for(const fb of bt)q((f,a,t)=>Math.hypot((t+0.12)*0.5,(f-fb)*2.1)-0.025,cb,1);}
     for(const ff of [cam?0.30:0.22])q((f,a)=>Math.max(Math.abs(a-0.80)-0.24,Math.abs(f-ff)-0.007),mul(G,cam?0.70:0.5),1);
     if(cam)q(bordo((f,a)=>Math.max(Math.abs(a-0.80)-0.24,(Math.abs(f-0.20)-0.10)*1.6),0.008),mul(G,0.80),1);
     q(solo(-1,ret(0.86,0.665,0.14,0.006)),mul(G,cam?0.68:0.5),1);
