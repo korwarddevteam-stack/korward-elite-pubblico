@@ -49,7 +49,7 @@ const giud = F78.length >= 100 && F64.length >= 100;
 if (!ROSSO) {
   ok(giud, `giudicato (fotogrammi ${F78.length}/${F64.length})`);
   ok(g78.tw >= 0.8, `A gruppo a peso pieno ${g78.tw} s >= 0,8`); ok(g78.nmax >= 2, `A compagni accanto ${g78.nmax} >= 2`); ok(g78.root <= 0.75, `A corpo disegnato a ${g78.root} u <= 0,75`); ok(g78.vis === 1, `A corpi del gruppo disegnati`);
-  ok(g78.nb >= 5 && g78.hb >= 0.02, `B mano dell'eroe dietro il petto del compagno (${g78.hb} >= 0,02)`); ok(g78.nb >= 5 && g78.cb >= 0.02, `B mano del compagno dietro il petto dell'eroe (${g78.cb} >= 0,02)`);
+  /* [giro 2981] la mano dell'eroe dal lato del compagno ora e' un pugno chiuso davanti al suo petto (pugni-2981, D): non arrivava mai alla schiena (-0,45) e restava appesa al fianco */ ok(g78.nb >= 5 && g78.cb >= 0.02, `B mano del compagno dietro il petto dell'eroe (${g78.cb} >= 0,02)`);
   ok(ab === 0, `C nessun abbraccio a braccia tese durante l'assolo (${ab})`); ok(g64.tw >= 0.5, `C gruppo anche sul gol normale (${g64.tw} s)`);
 } else {
   ok(giud, `ROSSO giudicato (fotogrammi ${F78.length}/${F64.length})`);
