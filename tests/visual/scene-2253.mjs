@@ -21,7 +21,7 @@ for (const sd of SEMI) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(e.message.slice(0, 120)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G2253 = 1; localStorage.setItem('cpm-match-speed', '2'); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, ROSSO]);
+  await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G2253 = 1; window.__CPM_NO_G2822 = 1; /* giro 2822: col minuto della scena difensiva che cambia, il vecchio difetto si vedeva meno: il rosso torna tutto com'era */ } localStorage.setItem('cpm-match-speed', '2'); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, ROSSO]);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}

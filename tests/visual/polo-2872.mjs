@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* [giro 2872 · PO-3099] GUARDIANO della polo dello staff (il tattico nel colloquio): A il secondo colore del club sta sul giro del collo, non a brandelli sulle spalle (punti
-   gialli nel fotogramma del giocatore, nel riquadro del collo e delle spalle: al massimo 3 per mille) · B la croce rossa di chi cura non e' sulla polo del colore del club
-   (punti rosso croce nella trama della maglia: nessuno) · C sulla polo bianca del fisioterapista la croce resta. Rosso __CPM_NO_G2872: A e B devono cadere. «Non giudicato» = rosso. */
+/* [giro 2872 · PO-3099] GUARDIANO della polo dello staff (il tattico nel colloquio): la croce rossa di chi cura non e' sulla polo del colore del club (punti rosso croce nella
+   trama della maglia: nessuno) e sulla polo bianca del fisioterapista resta. Rosso __CPM_NO_G2872. «Non giudicato» = rosso.
+   [giro 2909 · PO-3136] il controllo A (secondo colore solo sul giro del collo) e' tolto: dal giro 2891 la polo ha un colletto vero di quel colore, e i brandelli
+   sulle spalle li guarda il guardiano di quel giro. */
 import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
 const club = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' }, val = { vel: 74, fis: 71, forma: 68, fatica: 22, bpm: 170, riposo: 55, insegna: club.n };
 const base = { nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, club };
@@ -15,6 +16,6 @@ const conta = `const P=window.__P1610;if(!P.s||!P.r)return;const N=window.__n72=
 const srv = await startServer(), b = await launchBrowser(); let ko = 0;
 for (const rosso of [0, 1]) { let R = null;
   const r = await apri(b, srv.address().port, 'tattico2872', { sec: 4, eti: 'g2872' + (rosso ? 'r' : ''), conta, flag: rosso ? ['__CPM_NO_G2872'] : [], pagina: p => { const c = p.context(), z = c.close.bind(c); c.close = async () => { R = await p.evaluate(() => window.__M72 || null).catch(() => null); return z(); }; } });
-  const giud = R && !R.ecc && R.punti > 2000, ok = giud && (rosso ? R.mille > 10 && R.cr > 0 : R.mille <= 3 && R.cr === 0 && R.bianca && !r.pe.length); if (!ok) ko++;
+  const giud = R && !R.ecc && R.punti > 2000, ok = giud && (rosso ? R.cr > 0 : R.cr === 0 && R.bianca && !r.pe.length); if (!ok) ko++;
   console.log(`${rosso ? 'ROSSO' : 'VERDE'} ${ok ? 'ok' : giud ? 'KO' : 'non giudicato'}: ${JSON.stringify(R)} ${r.pe.join('|')}`); }
 await b.close(); srv.close(); console.log(ko ? '✗ polo-2872' : '✓ polo-2872'); process.exit(ko ? 1 : 0);

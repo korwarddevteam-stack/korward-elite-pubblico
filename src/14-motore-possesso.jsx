@@ -1016,6 +1016,10 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   const _K228V=Object.assign({},_K228,{adv:76}),_PATT228V=0.06/0.05;/* [giro 35] ritarata sulla misura dopo la restrizione della ripresa del giro 27: dal vivo 779,7 passaggi su 40 partite, al bersaglio ~814 manca il +4,4 %. Banco (N=1500): adv 76 + pAtt 0,06 (contro 0,05) = passaggi +4,4 %, tiri +0,2 %, xG +1,4 %, gol +0,1 %. Scartate: la variante +9 % del giro 32 (advC 72 · adv 80 · pAtt 0,08: dal vivo ~850, fuori tolleranza) e advC 71-72 (tiri -2,3 % a +7,4 %) */
   const _vivo228=()=>!!cfg.brainLive&&!_no228()&&!(_W14.__CPM_NO_PASSVIVO228);
   const _KV228=()=>_vivo228()?_K228V:_K228;
+  /* [giro 2822 PO-3049, rosso __CPM_NO_G2822] LA SCENA DIFENSIVA NON ARRIVA SEMPRE ALLO STESSO MINUTO. Misurato su 18 partite: fra il 6' e il 14' in 16 di 18, quasi
+     sempre la seconda azione dell'eroe. Il primo minuto utile ora cambia da partita a partita (5'-24'), scelto dal seme della partita senza consumare sorteggi; resta al
+     massimo una a partita. __CPM_DIF220_OGNI (sonde) tiene il 5'. */
+  const _dif2822=()=>(_W14.__CPM_NO_G2822||_W14.__CPM_DIF220_OGNI>0)?5:5+((Math.imul(((cfg.seed>>>0)^0x2822)>>>0,2654435761)>>>13)%20);
   function decidiTenuta(){
     const P=g[S.poss.padrone];if(!P){libero(S.palla.x,S.palla.y);return;}
     const l=P.team,d=dirDi(l);S.poss.t++;S.conta.tenuta++;S.quota[l]++;
@@ -1025,7 +1029,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        4 u dall'eroe 5,2 volte a partita (pressing alto, quasi sempre nella meta' campo avversaria). La prima di queste, dal 5' in poi,
        diventa l'occasione dell'eroe di tipo «difesa»: cast dichiarato (il portatore e' l'avversario da fermare), il motore si ferma come
        per le altre scene. Nessun rnd(): una lettura della posizione. Solo nel modo brain (partita vissuta). Rosso __CPM_NO_P6D. */
-    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=5&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
+    if(cfg.brainLive&&(!S._dif152||(_W14.__CPM_DIF220_OGNI>0&&(S.min|0)-(S._dif152m|0)>=window.__CPM_DIF220_OGNI))&&!P.eroe&&!P.gk&&(S.min|0)>=_dif2822()&&!(typeof window!=='undefined'&&window&&(window.__CPM_NO_P6D||window.__CPM_NO_P6))){const H=g[HERO];
       if(H&&attivo(H)&&H.team!==l&&hyp(P.x,P.y,H.x,H.y)<=4){S._dif152=1;S._dif152m=S.min|0;/* [giro 16 PO-220] __CPM_DIF220_OGNI (solo sonde): una scena difensiva ogni N minuti invece di una a partita, per misurare la chiusura su piu' scene vere */S.conta.occEroe=(S.conta.occEroe|0)+1;const K=g.find(q=>q.gk&&q.team===l&&attivo(q))||null;
         ev("occasione_eroe",{chi:chi(H),zona:zonaDi(advDi(H.x,H.team),H.y),press:+press.toFixed(1),x:+H.x.toFixed(1),y:+H.y.toFixed(1),chiesto:null,attese:0,tipo:"difesa",finestra:false,liberi:0,
           cast:{ricevente:null,difensore:chi(P),portiere:chi(K),portatore:chi(P)}});
