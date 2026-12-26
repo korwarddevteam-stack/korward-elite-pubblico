@@ -38063,6 +38063,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           hero.rotation.y+=_spD*Math.min(aDt*3.2,1);
         }
         let _hxg=P.playerX||50,_hyg=P.playerY||50;const _pat=P.hlPattern||"";
+        /* [giro 2863 PO-3090, rosso __CPM_NO_G2863, guardiano rincorsa-testa-2863] SUL CROSS SI ARRIVA DI CORSA. MISURATO (partita vera, seme 826 h5): mentre il cross volava (1,2 s) l'eroe
+           restava immobile sul punto del colpo e saltava da fermo. Ora, quando il pallone arriva da un compagno (cross, angolo, punizione in mezzo), nella lettura aspetta 2,6 u piu' indietro
+           rispetto alla porta e parte negli ultimi 0,8 s del volo: sul punto del colpo, lo stesso di prima, arriva insieme al pallone. Bersagli logici, esito e durata non cambiano. */
+        {const S=sr.current,on=!_cineTest&&!P.hlDef&&hero&&!P.ceremony&&typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&/^hl_/.test(P.matchPhase||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G2863);let R=S._r2863;
+          if(R&&(R.k!==P.hlSitKey||!on))R=S._r2863=null;const rd=!isResult;
+          if(on&&rd&&P.playerX!=null){const x=G2X(_hxg),z=G2Z(_hyg),gx=48.6-x,gz=-z,gl=Math.hypot(gx,gz)||1,L=clamp(gl-6,0,2.6);R=S._r2863={k:P.hlSitKey,x,z,ux:gx/gl,uz:gz/gl,L,s:0};}
+          if(R&&!R.f){const vola=tlOn&&tlSeg&&tlSeg[0]&&tlSeg[0].tag==='orig26';if(!rd&&R.v&&!vola)R.f=1;else{if(vola&&!rd)R.v=1;
+            const D=vola?tlSeg[0].dur:1,t0=Math.max(0,D-0.8),u=vola&&!rd?clamp((tlT+aDt-t0)/(D-t0),0,1):0;R.s=Math.pow(u,1.4);const b=R.L*(1-R.s);R.px=R.x-R.ux*b;R.pz=R.z-R.uz*b;_hxg=R.px+50;_hyg=R.pz/0.68+50;}}}
         /* [7.236.0 batch «compare e scompare»] se l'executor ha portato l'eroe avanti col build-up, la
            conclusione parte DA LÌ: l'ancora della approach è il punto d'arrivo della costruzione (stessa
            scena), non lo spot d'apertura — il calcio avviene dov'è il pallone, niente teleport all'indietro. */
@@ -39695,6 +39703,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [7.999.64 taccuino PO #7, seconda causa — rosso __CPM_NO_TESTA63B] il cross del motore puntava la posizione dell'eroe AL LANCIO:
              l'eroe intanto si muove e il pallone gli passava a 0,7-1,0u dalla testa (misurato sul flusso vero). Il volo segue l'eroe vivo. */
           if(tlSeg&&tlSeg[0]&&tlSeg[0].tag==='orig26'&&hero&&hero.position&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA63B)){tlSeg[0].to=[hero.position.x+50,hero.position.z/0.68+50];}
+          {const R=sr.current._r2863;if(R&&!R.f&&R.v&&R.k===P.hlSitKey&&hero&&tlSeg[0]&&tlSeg[0].tag==='orig26'){const h=hero.position;if(Math.hypot(R.px-h.x,R.pz-h.z)<1.2){h.x=R.px;h.z=R.pz;}
+            tlSeg[0].to=[R.x+50,R.z/0.68+50];/* il pallone va sul punto del colpo, non su chi sta ancora arrivando */}}
+          if(_CPM_TEST&&typeof window!=='undefined'&&tlSeg[0]&&tlSeg[0].tag==='orig26'&&hero){const W=window.__CPM_G2863=window.__CPM_G2863||[];if(W.length<3000)W.push([P.hlSitKey,+hero.position.x.toFixed(3),+hero.position.z.toFixed(3),+aDt.toFixed(4),+ball.position.x.toFixed(2),+ball.position.z.toFixed(2)]);}
           let acc=0,bi=0; for(;bi<tlBuildN;bi++){if(tlT<acc+tlSeg[bi].dur)break;acc+=tlSeg[bi].dur;}
           /* [giro 226 PO-491, rosso __CPM_NO_G226] LA FINTA DA FERMO ASPETTA L'UOMO. La finta inserita prima della giocata (7.999.145) parte
              a tempo zero, con l'eroe fermo: se l'avversario che esce a chiudere non e' ancora arrivato (misurato: 6-15u su gi100, gi71,
