@@ -30804,8 +30804,15 @@ function ThreeMatchView(props){
            scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
            root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
         try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
-          for(const a of made){if(a.rig1108||!a.visualRoot||!a.root)continue;a.rig1108=bimbo1108(a.root,pB,a.visualRoot,a.kit1108,a.ap1108,1.25);if(a.rig1108){n++;if(_g2149())_bimboColore2149(a.rig1108.kid);}}
-          try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}}).catch(()=>{});}}catch(_e){}
+          /* [giro 3057 · PO-3284] UN BAMBINO PER VOLTA, E SOLO SE L'INGRESSO C'E' ANCORA. Nascevano tutti in un compito solo appena arrivava il modello:
+             380 ms di calcolo (processore x4). Con l'ingresso saltato, o su un telefono lento, cadeva dentro il primo highlight, per corpi che nessuno
+             avrebbe visto e che non si liberavano piu' (libera1109 era gia' passato). Rosso __CPM_NO_G3057. */
+          const _no3057=!!window.__CPM_NO_G3057,W=window.__CPM_W3057=window.__CPM_W3057||{tardi:0,fatti:0},_dopo=()=>/^(playing|hl_|ended|ceremony)/.test((propsRef.current&&propsRef.current.matchPhase)||'');
+          const _uno=a=>{if(a.rig1108||!a.visualRoot||!a.root)return;a.rig1108=bimbo1108(a.root,pB,a.visualRoot,a.kit1108,a.ap1108,1.25);if(a.rig1108){n++;W.fatti++;if(_dopo())W.tardi++;if(_g2149())_bimboColore2149(a.rig1108.kid);}};
+          const _fine=()=>{try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}};
+          if(_no3057){made.forEach(_uno);_fine();return;}
+          if(_dopo()){W.saltati=made.length;return;}
+          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
