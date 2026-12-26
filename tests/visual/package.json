@@ -1256,6 +1256,8 @@
     "presidente-2588": "node presidente-2588.mjs",
     "citta-vita-2602": "CPM_SOLO=comune,chiesa,casa,villa,presidente node citta-2508.mjs",
     "citta-2508": "node citta-2508.mjs",
+    "monumenti-2829": "node monumenti-2829.mjs",
+    "monumenti-2829:rosso": "node monumenti-2829.mjs --rosso",
     "monumenti-2828": "node monumenti-2828.mjs",
     "monumenti-2828:rosso": "node monumenti-2828.mjs --rosso",
     "monumenti-2817": "node monumenti-2817.mjs",
