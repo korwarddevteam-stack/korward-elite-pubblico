@@ -1,4 +1,4 @@
-# Giri 3033 · 3034 · 3035 · 3036 (PO-3260 · PO-3261 · PO-3262 · PO-3263) — quanto ci mette una scena 3D a comparire
+# Giri 3033 · 3034 · 3035 · 3036 · 3037 (PO-3260 · PO-3261 · PO-3262 · PO-3263 · PO-3264) — quanto ci mette una scena 3D a comparire
 
 Antonio, 26/12: «occhio ai tempi di caricamento delle scene 3D, a volte ci mettono davvero tanto» e «Nelle scene 3D i volti devono essere già caricati!».
 
@@ -26,6 +26,13 @@ Medie su 34 scene (prima del lavoro → col 3033 e il 3034): prima apertura 15,2
    di una scena si sommano. Ora un file di `assets/` già controllato sotto la versione corrente si legge dalla copia; dopo un aggiornamento si richiede una volta.
    Banco, 12 file in fila con 700 ms di risposta: 8,5 s → 0,03 s. L'attesa di una rete muta, quando serve ancora, scende da 6 a 3 s. **Conseguenza per i rilasci:** un file di
    `assets/` cambiato senza versione nuova non arriva a chi l'ha già; con la versione nuova arriva. Rosso: `CPM_ROSSO3036=1` (service worker di prima).
+
+5. **3037 · la pagina aspettava la scheda grafica un programma alla volta** (profilo della prima apertura: 3,4-4,7 s fermi su 19-22). Ora, sotto la schermata d'attesa, i
+   programmi dei materiali entrati in scena si chiedono tutti insieme senza pretenderli e intanto vestiti e volti vanno avanti; il primo disegno arriva quando sono
+   pronti (al massimo 1,5 s dopo se il telefono non sa dirlo, 3 s se lo sa). Rosso `__CPM_NO_G3037`.
+   Coi volti già sul disco, due coppie alternate: firma 12,2 · 10,9 → 9,1 · 9,0 s; spogliatoio 11,6 · 11,2 → 10,4 · 10,6 s. Coi volti ancora da preparare il
+   totale non cambia: in quel caso comanda la loro preparazione, che il gioco anticipa dalla Home. Con la rete pronta subito la prima apertura non scende: la rete
+   non è la causa principale.
 
 ## Seconda apertura, secondi
 | scena | prima | ora |
@@ -56,6 +63,7 @@ volta dopo la scena li aspetta di nuovo (12-15 s). Li anticipa il lavoro sui vol
 
 ## Controlli
 - `npm run carico-3033` (nuovo, verde e rosso): limite di tempo per scena, programmi e abiti ritrovati. `npm run carico-3033:tutte` per tutte le scene.
+- `npm run programmi-3037` (nuovo, verde e rosso): scena di prova disegnata col lancio e senza, 0 punti diversi, stesso numero di programmi.
 - `npm run rete-lenta-3036` (nuovo, verde e rosso); `sw-modelli-1417`, `sw-cache-120`, `avvio-1070`, `avvio-1572` verdi.
 - `volti-parata-2716` verde: 0 corpi su 66 senza la loro testa quando il velo si alza.
 - `contesti-mf`: 2 contesti su 36 aperture (prima 36), tele vive 0. Il conteggio delle tele guarda ora solo quelle grandi come lo schermo: quello di prima contava le
@@ -64,3 +72,6 @@ volta dopo la scena li aspetta di nuovo (12-15 s). Li anticipa il lavoro sui vol
   l'istantanea della memoria ha mostrato che era la zona mista dell'intervista, aperta da sola nella Home in quel momento. Provato di proposito: aperta 1 scena,
   chiusa 0, due volte su due. Il controllo ora conta a parte le scene a schermo.
 - `volti-nuova-3017`, `volti-casa-3013`, `gz-1552`, `avviso-923`, `twa-120`, `licenze-184` verdi.
+- Giro 3037: catena `giro programmi-3037 carico-3033` 19/19 verde; `contesti-mf` e `volti-parata-2716` verdi. `memoria-2483` A ha poi trovato una scena chiusa rimasta viva
+  (la lista vera dei valori era scritta dentro la funzione che riceve la scena, e la teneva con sé): corretto, e sul codice corretto verdi `memoria-2483` A e B,
+  `programmi-3037`, `contesti-mf` e `carico-3033`.
