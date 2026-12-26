@@ -929,3 +929,20 @@ polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del
 
 ### 2975-2976 riportati sulla 7.999.744 (26/12)
 Il conflitto in src/12 veniva dal giro 2921, tolto dalla 743: i due giri ora non ne dipendono piu' (niente cache degli abiti ne' della forma). Rimisurato: autista 1172→833 ms (x0,71) col solo 2975 spento, autista + felpa + maglia 1529→1100 (x0,72), rosso x1,00 e x0,98, impronte uguali su 39 trame. Verdi: abiti-2975, volti-parata-2716 (rosso una volta con cinque browser insieme, verde da solo), autista-2450, maniche-2014, mappa-unica, test:logic 81/0.
+
+## Giro 2977 · PO-3204 (26/12) — le braccia storte avevano una causa sola: l'omero corto
+
+Richiesta di Antonio (26/12): «Mi raccomando alle braccia sembrano sempre un po' storte in tutte le scene».
+
+**Causa misurata.** Su un corpo di 1,80 m la distanza spalla-gomito era 20,4 cm e quella gomito-polso 24,6 (rapporto 0,83; in una persona la parte alta e' la piu' lunga). Il gomito cadeva quasi sull'orlo della manica corta e ogni posa sembrava piegata nel punto sbagliato.
+
+**Correzione, in un punto solo.** `_omero2977` (src/11, al caricamento del modello, una volta): omero 26,5 cm (rapporto 1,08), ossa, tracce delle clip e carne del braccio insieme; l'orlo della manica corta resta dov'era. Vale per ogni corpo adulto, in partita e fuori. Rosso `__CPM_NO_G2977`.
+
+**Seguiti.** src/12: anelli delle maniche lunghe, riga e polsino della tuta rifatti attorno al gomito nuovo. src/16: gomiti dei seduti, braccio del presidente, abbraccio di coppia (polso 65 -> 45 gradi), saluto al matrimonio (gomito 50 -> 60), mano sinistra alla firma, mani del mister sulla scrivania 10 cm piu' avanti.
+
+**Occhio.** 44 scene guardate con la correzione. Giudizio di chi non sapeva quale fosse la nuova, su 10 coppie: 5 nuova (tre nette), 3 vecchia (ufficio, spiaggia, festa, tutte di poco), 2 pari; ha trovato il gomito a punta del mister in ufficio, poi corretto.
+
+**Guardiani.** Nuovo `omero-2977` (verde + rosso). Verdi: braccia-1875, polso-1878, applauso-1618, sciarpa-2777, seduto-1710, mani-firma-1882, firma-1617, mani-cosce-1884, braccia-vita-2570, oggetti-2774, gomito-1592, coppa-in-mano-1711, maniche-2014, maniche-1799, polo-2872, pieghe-maniche-2860, strisce-corpo, grembo-2869, ufficio-862, viso-ufficio-2507, mappa-unica, test:logic 81/0. In quattro bracci rossi e' stata aggiunta `__CPM_NO_G2977` (l'omero giusto da solo toglie parte del difetto di prima); braccia-1875 rosso oltre 75 invece che oltre 90, la stessa soglia del verde.
+`spalle-146`: la banda omero/statura era 0,10-0,13, cioe' il braccio corto; ora 0,135-0,165. Resta un campione dell'eroe in highlight a 2,256 (minimo 2,30), da riguardare.
+Rossi non legati a questo giro: `tuta-2091` (rosso uguale con `__CPM_NO_G2977`), `orlo-1586` (non riproduce il rosso neppure con l'omero vecchio).
+Non girati: gate completo, partita-vera, catena.
