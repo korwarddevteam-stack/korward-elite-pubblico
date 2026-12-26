@@ -8275,7 +8275,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       }else if(_co252>=1&&(_tifoHome||(_co252>=2&&_tifoAway))){
         const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i||(_g2945()&&/-nt$/.test(i)))?'':String(clubFoundedYear(i)||''),_sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03);
         const _tg=(_k==="normale")?1:(_k==="finale"||_k==="derby"||_ctier>=3)?3:((_k==="europea"||_k==="nazionale"||_ctier>=2)?2:1);
-        const _corto=(n)=>{const t=String(n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,"").trim();return t.length<=13?t:"";};
+        const _corto=(n)=>{const t=String(n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,"").trim();return t.length<=13?t:(nomeCurva2946(n,13)||"");};
         if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(nomeTifo2945(_stadHN)),_an03(_stadHId),_fg03);
         if(_co252>=2&&_tifoAway)_mk244(false,_sc.osp,_tg,_css(_tACol),_css(_ac2),String(props.stadiumAwayAbbr||"").slice(0,4),_corto(nomeTifo2945(_stadAN)),_an03(_stadAId),_fg03);
         G.id244=_sc.id;
@@ -8445,7 +8445,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        TUTTA la pendenza (richiesta del PO), senza griglia e mai due aste grandi vicine. Tribune: bandiere di casa sopra il parapetto,
        a Ovest fuori dalla colonna del tunnel (regola del giro 485: il volume della stoffa si dichiara nella scatola della mesh). */
     const _b1730=_G1730?(()=>{try{
-      const nm=(id,n)=>{if(nazTifo2945(n))return nomeTifo2945(n);/* [giro 2945] */const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
+      const nm=(id,n)=>{const _q46=nomeCurva2946(n,16);if(_q46)return _q46;/* [giri 2945-2946] */const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(n||"")}))||String(n||"");return c.length<=12?c:_ultrasToken(n)||c.slice(0,12);};
       const AT=atlante1730({c1:_tHCol,c2:_hc2,sigla:String(stadiumHomeAbbr||(homeClub&&homeClub.a)||"").toUpperCase(),nome:nm(0,_stadHN)},{c1:_tACol,c2:_ac2,sigla:String(stadiumAwayAbbr||"").toUpperCase(),nome:nm(0,_stadAN)});
       _t45("sciarpaCasa",nm(0,_stadHN));_t45("sciarpaOspiti",nm(0,_stadAN));let h=(_tifoSeed^0x51d7)>>>0;const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};
       const I38=(typeof _g2538==='function'&&_g2538()&&((sr.current.crowdMats||{}).folla129||{}).impugna2538)||null;

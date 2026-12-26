@@ -17,7 +17,8 @@ async function braccio(no) {
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }).catch(() => {});
   await page.addStyleTag({ content: 'body *{visibility:hidden!important} canvas{visibility:visible!important}' });
   const costi = {};
-  for (const v in VISTE) { await page.evaluate(c => { window.__CPM_CAM904 = c; }, VISTE[v]); await sleep(1800); costi[v] = await page.evaluate(() => { const r = window.__CPM_RINFO769(); return { d: r.calls, t: r.tri }; }); }
+  for (const v in VISTE) { await page.evaluate(c => { window.__CPM_CAM904 = c; }, VISTE[v]); await sleep(1800); /* [giro 2947] si conta a scena ferma: all'apertura i calciatori attraversano il quadro (sulla stessa build da 217 a 345 mila triangoli). Tre campioni di fila entro l'1%, poi quelli */
+    let u = [], q; for (let k = 0; k < 40; k++) { q = await page.evaluate(() => { const r = window.__CPM_RINFO769(); return { d: r.calls, t: r.tri }; }); u = [...u.slice(-2), q.t]; if (k > 9 && Math.max(...u) < Math.min(...u) * 1.01) break; await sleep(350); } costi[v] = q; }
   const fase = () => page.evaluate(() => { const B = window.__CPM_B1730; return B && B.U ? B.U.uF.value.x : 0; }); const f0 = await fase(); await sleep(700); const f1 = await fase();
   const r = await page.evaluate(() => {
     const B = window.__CPM_B1730 || null, S = window.__CPM_S1731 || null, F = window.__CPM_FOLLA129 || {}, res = (window.__CPM_FOLLA499_RES || {}).sciarpate || [], tun = (window.__CPM_STADI246 || {}).tunnel || { x: 0 };

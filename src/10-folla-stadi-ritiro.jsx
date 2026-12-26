@@ -257,7 +257,17 @@ if(typeof window!=='undefined')window.__CPM_settori141=settoriFolla141;
 /* [giro 458 PO-593] LE SCRITTE DELLA CURVA (striscioni dei gruppi e motti), spostate qui da ThreeMatchView senza cambiare una
    parola: {T} = toponimo/soprannome dal NOME MOSTRATO del club (ultrasToken458), {Y} = anno di fondazione (clubFoundedYear), {C} =
    iniziale del toponimo. Globali perche' l'audit del copyright (src/09) le controlla club per club senza aprire una partita. */
-const ultrasToken458=(nm)=>{const t=String(nm||"").replace(/\b(FC|AC|AS|US|SS|SC|CF|CD|SD|RC|AT|KV|BV|SV|VF[BL]|Real|Athletic|Atletico|Sporting|Racing|Club|Deportivo|United|City|Town|County|Calcio|U18)\b/gi," ").trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";return t.toUpperCase();};
+/* [giro 2946 · PO-3173 · Antonio 26/12 «non modificare solo il nome ma anche ciò che ne consegue, coreografie ecc»] coi nomi «citta' + zona» la parola
+   PIU' LUNGA era quella sbagliata: Rennes e Brest erano tutt'e due «BRETAGNA», il Monte Carlo «MONTE», San Sebastián «SEBASTIÁN», Parigi
+   «ÎLE-DE-FRANCE». Ora la curva dice la parola del nome corto (Rennes, Brest, Paris); i nomi che stanno insieme restano interi. Rosso __CPM_NO_G2946 */
+const tokenCitta2946=(nm)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2946)return "";
+  const n=String(nm||"").replace(/^(FC|AC|AT|CF|SC|AS|US)\s+/i,"").replace(/\s+(Primavera|U18|U19)$/i,"").trim(),W=n.split(/\s+/);if(W.length<2||/^\d+$/.test(W[1])||/Rovers|United|City|Town|County/i.test(n))return "";
+  if(/^(San|Sant|Santa|Saint|Monte|Vila|Foz|Ría|Las|Los|La|El|Le)$/i.test(W[0]))return n.toUpperCase();
+  const c=((typeof nomeCorto296==='function'&&nomeCorto296({n:String(nm)}))||"").split(/\s+/)[0];return (W.find(w=>w===c)||W[0]).toUpperCase();};
+/* il nome da sciarpa e da coreografia: il nome corto se e' una parola intera, altrimenti la citta' (mai «San Sebas.») */
+const nomeCurva2946=(nm,max)=>{const z=nazTifo2945(nm);if(z)return z[0];if(typeof window!=='undefined'&&window.__CPM_NO_G2946)return "";
+  const c=(typeof nomeCorto296==='function'&&nomeCorto296({n:String(nm||"")}))||"",t=tokenCitta2946(nm)||ultrasToken458(nm);const q=c&&!/\./.test(c)?c:t;return q.length<=max?q:"";};
+const ultrasToken458=(nm)=>{const c46=tokenCitta2946(nm);if(c46)return c46;const t=String(nm||"").replace(/\b(FC|AC|AS|US|SS|SC|CF|CD|SD|RC|AT|KV|BV|SV|VF[BL]|Real|Athletic|Atletico|Sporting|Racing|Club|Deportivo|United|City|Town|County|Calcio|U18)\b/gi," ").trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";return t.toUpperCase();};
 /* [giro 1736 · PO-1963] i motti del bandierone che copre il settore: inventati, senza riferimenti a cori o slogan di squadre vere; li legge anche l'audit */
 const MOTTI1736=["QUESTA È CASA NOSTRA","QUI BATTE IL CUORE","VOCE CUORE COLORI","NOVANTA MINUTI DI VOCE","IN CAMPO CON VOI","OGNI PALLONE È NOSTRO"];
 /* [giro 2945 · PO-3172 · Antonio 26/12 «Occhio che alcune coreografie durante la partita sono sempre in italiano»] LA LINGUA DEL TIFO.

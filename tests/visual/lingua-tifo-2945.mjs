@@ -3,7 +3,9 @@
    A) regola, senza partita: per tutti i club e tutte le nazionali, in casa e in trasferta, motto del bandierone, striscioni, telo e nome sono
       nella lingua del Paese; la curva ospite non dice mai «casa nostra»; ogni scritta sta nei 26 caratteri; le frasi delle scene esistono in ogni lingua;
    B) partite vere al banco (club e nazionali scelte con __CPM_SQ2945F): si leggono le scritte costruite davvero nello stadio e nessuna e' italiana.
-   CPM_ROSSO=1 gira con __CPM_NO_G2945 e deve uscire 1. */
+   C) nomi (giro 2946): la parola della curva e' la citta' o il soprannome per intero, mai la regione che due club dividono; sciarpa mai con l'abbreviazione puntata.
+   D) leggibile (giro 2947): sigla e motto del bandierone staccano almeno 3,3 a 1 dalla tela per ogni club.
+   CPM_ROSSO=1 gira con __CPM_NO_G2945, __CPM_NO_G2946, __CPM_NO_G2947 e deve uscire 1. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -13,7 +15,7 @@ const GARE = [['bay', 'gal', 'derby'], ['club', 'psg', 'big'], ['Croazia', 'Polo
 async function gara([casa, osp, tipo], conRegola) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p);
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await p.addInitScript(o => { if (o.r) window.__CPM_NO_G2945 = 1; window.__CPM_GLB = false; window.__CPM_TOD = 'day'; window.__CPM_TIPO206 = o.tipo;
+  await p.addInitScript(o => { if (o.r) window.__CPM_NO_G2945 = window.__CPM_NO_G2946 = window.__CPM_NO_G2947 = 1; window.__CPM_GLB = false; window.__CPM_TOD = 'day'; window.__CPM_TIPO206 = o.tipo;
     window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: 0.7, awayFill: 0.8, intensity: 0.8, capacity: 30000, attendance: 21000, seed: 7, meteo23: '' };
     const t = setInterval(() => { try { const q = o.sq.map(i => CLUBS.find(c => c.id === i) || Object.entries(NAT_CLUB_DATA).map(([n, d]) => ({ ...d, n })).find(d => d.n === i)); if (q[0] && q[1]) { window.__CPM_SQ2945F = q; clearInterval(t); } } catch (e) {} }, 30); }, { r: ROSSO, tipo, sq: [casa, osp] });
   await openMatch(p, srv.address().port, { skipLoadAll: true, name: 'Lingua2945' });
@@ -24,6 +26,10 @@ async function gara([casa, osp, tipo], conRegola) {
         if (linguaTifo2945(c.nat) !== l) G.push(`${c.n}: lingua ${linguaTifo2945(c.nat)}, attesa ${l}`);
         for (let k = 0; k < 12; k++) for (const casa of [true, false]) { n++; const m = v(() => motto2945(c.nat, c.n, k, casa)), L = TIFO2945[l].m; if (!L.includes(m)) G.push(`${c.n} ${casa ? 'casa' : 'ospiti'}: «${m}» non e' in ${l}`); if (!casa && m === L[0]) G.push(`${c.n} ospiti: «${m}» e' una frase di casa`); } }
       const pub = new Set();
+      for (const c of CLUBS) { const k = contrasto2947(c.c, scritta2947(c.c, c.c2)); if (!(k >= 3.3)) G.push(`${c.n}: motto illeggibile sul bandierone, contrasto ${k.toFixed(1)}`); }
+      const tk = {}; for (const c of CLUBS) { const t = ultrasToken458(c.n), q = nomeCurva2946(c.n, 16); (tk[t] = tk[t] || []).push(c.n); if (!q || /\./.test(q) || q.length > 16) G.push(`${c.n}: sulla sciarpa «${q}»`); if (!t || t.length < 3) G.push(`${c.n}: parola «${t}»`); }
+      for (const [t, l] of Object.entries(tk)) if (l.length > 1 && !l.every(x => x.replace(/^(FC|CF|AC|AT|SC) /, '').toUpperCase().startsWith(t))) G.push(`«${t}» in curva per club di citta' diverse: ${l.join(', ')}`);
+      for (const [n, a] of [['FC San Sebastián', 'SAN SEBASTIÁN'], ['FC Rennes Bretagna', 'RENNES'], ['FC Brest Bretagna', 'BREST'], ['FC Paris Île-de-France', 'PARIS'], ['FC Monte Carlo', 'MONTE CARLO']]) if (ultrasToken458(n) !== a) G.push(`${n}: in curva «${ultrasToken458(n)}», atteso «${a}»`);
       for (const [nm, d] of Object.entries(NAT_CLUB_DATA)) { const z = nazTifo2945(nm); if (!z) { G.push(`${nm}: nazionale senza nome nella sua lingua`); continue; } const nat = linguaTifo2945(d.nat); if (nat !== z[1] && nm !== 'Belgio') G.push(`${nm}: bandiera ${nat}, tabella ${z[1]}`);
         const S = []; for (let s = 0; s < 6; s++) S.push(strisciaNaz2945(nm, 7, s)); for (let k = 0; k < 8; k++) S.push(motto2945(d.nat, nm, k, true), motto2945(d.nat, nm, k, false)); n += S.length;
         for (const t of S) { if (!t || t.length > 26 || /[{}]/.test(t)) G.push(`${nm}: scritta «${t}»`); if (nm !== 'Italia' && IT.has(t)) G.push(`${nm}: «${t}» in italiano`); if (z[0] !== nm.toUpperCase() && String(t).includes(nm.toUpperCase())) G.push(`${nm}: nome italiano in «${t}»`); }

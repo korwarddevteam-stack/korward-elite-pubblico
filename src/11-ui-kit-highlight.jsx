@@ -2281,7 +2281,7 @@ function atlante1730(casa,ospiti){
   const c=document.createElement("canvas");c.width=1024;c.height=512;const x=c.getContext("2d"),CW=204,CH=128,celle={casa:[],ospiti:[],sciarpeCasa:[],sciarpeOspiti:[]};
   const disegna=(ox,oy,sq,d)=>{const a=sq.c1,b=sq.c2,W=CW,H=CH;x.save();x.beginPath();x.rect(ox,oy,W,H);x.clip();x.translate(ox,oy);x.fillStyle=a;x.fillRect(0,0,W,H);x.fillStyle=b;
     const sigla=(px,cx,cy,mw,col)=>{const s=String(sq.sigla||"");if(!s)return;let f=px;x.font="900 "+f+"px Arial, sans-serif";const w=x.measureText(s).width;if(w>mw){f=Math.floor(f*mw/w);x.font="900 "+f+"px Arial, sans-serif";}
-      x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=f*0.14;x.strokeStyle="rgba(0,0,0,0.45)";x.strokeText(s,cx,cy);x.fillStyle=col;x.fillText(s,cx,cy);};
+      x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=f*0.14;x.strokeStyle="rgba(0,0,0,0.45)";x.strokeText(s,cx,cy);x.fillStyle=scritta2947(col===a?b:a,col);x.fillText(s,cx,cy);};
     const scudo=(cx,cy,h)=>{const w=h*0.84;x.beginPath();x.moveTo(cx-w/2,cy-h/2);x.quadraticCurveTo(cx,cy-h*0.40,cx+w/2,cy-h/2);x.lineTo(cx+w/2,cy+h*0.05);x.quadraticCurveTo(cx+w*0.46,cy+h*0.36,cx,cy+h/2);x.quadraticCurveTo(cx-w*0.46,cy+h*0.36,cx-w/2,cy+h*0.05);x.closePath();
       x.fillStyle=a;x.fill();x.lineWidth=5;x.strokeStyle=b;x.stroke();x.lineWidth=2;x.strokeStyle="rgba(0,0,0,0.45)";x.stroke();sigla(h*0.34,cx,cy-h*0.03,w*0.76,b);};
     if(d===0)x.fillRect(0,H/2,W,H/2);
@@ -2300,7 +2300,7 @@ function atlante1730(casa,ospiti){
     x.save();x.beginPath();x.rect(ox,oy,512,32);x.clip();x.translate(ox,oy);x.fillStyle=a;x.fillRect(0,0,512,32);x.fillStyle=b;
     if(d===0){x.fillRect(0,0,512,7);x.fillRect(0,25,512,7);}else if(d===1)for(let k=0;k<512;k+=64)x.fillRect(k,0,32,32);else if(d===2)x.fillRect(0,12,512,8);else for(let k=0;k<4;k++)x.fillRect(k<2?26+k*30:512-42-(k-2)*30,0,16,32);
     if(d!==1&&q.nome){let f=24;const s=String(q.nome).toUpperCase();x.font="900 "+f+"px Arial, sans-serif";const w=x.measureText(s).width;if(w>300){f=Math.max(12,Math.floor(f*300/w));x.font="900 "+f+"px Arial, sans-serif";}
-      x.textAlign="center";x.textBaseline="middle";const lw=x.measureText(s).width;x.fillStyle=a;x.fillRect(256-lw/2-8,1,lw+16,30);x.lineWidth=3;x.lineJoin="round";x.strokeStyle="rgba(0,0,0,0.35)";x.strokeText(s,256,17);x.fillStyle=b;x.fillText(s,256,17);}
+      x.textAlign="center";x.textBaseline="middle";const lw=x.measureText(s).width;x.fillStyle=a;x.fillRect(256-lw/2-8,1,lw+16,30);x.lineWidth=3;x.lineJoin="round";x.strokeStyle="rgba(0,0,0,0.35)";x.strokeText(s,256,17);x.fillStyle=scritta2947(a,b);x.fillText(s,256,17);}
     x.fillStyle="rgba(0,0,0,0.28)";for(let k=2;k<14;k+=4){x.fillRect(k,0,2,32);x.fillRect(512-k,0,2,32);}/* frange */
     x.restore();(i<4?celle.sciarpeCasa:celle.sciarpeOspiti).push(uv(ox,oy,512,32));}
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;return{tex:t,celle,cv:c};
@@ -2432,6 +2432,10 @@ function torce1733(parent,liste,alto){
 /* [giro 1736 · PO-1963 — rosso __CPM_NO_G1736] LE GARE CHE CONTANO. Il bandierone copre-settore: una tela sola stesa sulle teste dell'anello basso, che si
    srotola dall'alto e ondeggia sotto le mani di chi la regge. a/b = [x,y] del bordo alto e basso (l'anello e' un piano inclinato), semi = mezza larghezza. */
 function _g1736(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1736);}
+/* [giro 2947 · PO-3174 — rosso __CPM_NO_G2947] IL MOTTO SI LEGGE. Col blu e rosso, il rosso e verde o l'oro su bianco la scritta nel secondo colore del club spariva
+   nella tela: sotto 3,3 a 1 di contrasto (formula WCAG) sigla e motto sono bianchi o quasi neri, quello che stacca di piu'. Tela e scudo restano nei colori del club */
+const contrasto2947=(a,b)=>{const L=h=>{const c=new THREE.Color(h),f=v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);},x=L(a),y=L(b);return(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+const scritta2947=(fondo,col)=>{try{if((typeof window!=='undefined'&&window.__CPM_NO_G2947)||contrasto2947(fondo,col)>=3.3)return col;return contrasto2947(fondo,'#ffffff')>=contrasto2947(fondo,'#14161c')?'#ffffff':'#14161c';}catch(_e){return col;}};
 function _telaCopri1736(c1,c2,sigla,motto){
   const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
   for(let i=0;i<11;i++){x.fillStyle=i%2?c2:c1;x.fillRect(i*1024/11,0,1024/11+1,512);}
@@ -2439,8 +2443,8 @@ function _telaCopri1736(c1,c2,sigla,motto){
   scudo(1.08,'rgba(0,0,0,0.28)');scudo(1.04,c2);scudo(0.95,c1);scudo(0.88,c2);scudo(0.84,c1);
   const testo=(t,cy,px,mw,col,bordo)=>{let f=px;const s=String(t||'').toUpperCase();if(!s)return;x.font="900 "+f+"px Arial, sans-serif";const w=x.measureText(s).width;if(w>mw){f=Math.floor(f*mw/w);x.font="900 "+f+"px Arial, sans-serif";}
     x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';if(bordo){x.lineWidth=f*0.12;x.strokeStyle=bordo;x.strokeText(s,512,cy);}x.fillStyle=col;x.fillText(s,512,cy);};
-  testo(sigla,196,150,240,c2,'rgba(0,0,0,0.35)');
-  x.fillStyle=c2;x.fillRect(0,408,1024,92);x.fillStyle=c1;x.fillRect(0,416,1024,76);testo(motto,456,64,960,c2,'rgba(0,0,0,0.35)');
+  const _s47=scritta2947(c1,c2);testo(sigla,196,150,240,_s47,'rgba(0,0,0,0.35)');
+  x.fillStyle=c2;x.fillRect(0,408,1024,92);x.fillStyle=c1;x.fillRect(0,416,1024,76);testo(motto,456,64,960,_s47,_s47==='#14161c'?'rgba(255,255,255,0.4)':'rgba(0,0,0,0.35)');
   x.strokeStyle=c2;x.lineWidth=14;x.strokeRect(7,7,1010,498);
   const t=new THREE.CanvasTexture(c);if(THREE.sRGBEncoding!=null)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
 function copri1736(parent,o){
