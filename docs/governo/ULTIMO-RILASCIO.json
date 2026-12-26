@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.731",
-  "precedente": "7.999.730",
-  "quando": "2026-12-26T03:05:23Z",
+  "versione": "7.999.732",
+  "precedente": "7.999.731",
+  "quando": "2026-12-26T03:08:26Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2794-2799, 2810: la nuova interfaccia «Il filo» entra nel gioco con l'interruttore SPENTO (chi gioca non vede differenze; si prova aggiungendo ?filo=1 all'indirizzo); valgono per tutti tre correzioni (il risultato della partita non è più tagliato col testo grande, i tasti crescono subito quando si accende il testo grande, le cifre di quattro numeri restano com'erano) e l'avviso dopo una scelta dice la fiducia del mister vera, non un +8 che resta fermo sotto il tetto",
+  "nota": "giri 2847-2849, 2836-2839, 2857-2859, 2868-2870, 2883: il tiro parte forte e rallenta in volo come un pallone vero, mentre calci il difensore non ti copre e i compagni ti lasciano libera la corsia, il fisioterapista massaggia con la schiena dritta, il ragazzo del vivaio si ferma senza strisciare i piedi, l'ombra sotto i bambini è piccola e morbida, il viso dell'autista ha il colore giusto, giacca e camice si chiudono con orlo e bottoni, i pantaloni di tute e completi hanno riga e pieghe, da solo con la casa nuova guardi le chiavi e alzi il viso, dal mental coach sei in felpa, «Non ora» sulle offerte di sponsor vale per ogni fascia",
   "data": "2026-12-21T12:10:00Z"
 }

@@ -1134,6 +1134,20 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3026 | 26/12 | giro 2799: la fiducia annunciata dopo una scelta e quella che resta | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
 | PO-3037 | 26/12 | giro 2810: Il filo: Attributi e Storia e trofei in pagine brevi | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
 | PO-3038 | 26/12 | giro 2811: Il filo: seconda pagina di Attributi e Storia e trofei | giro (treno 26/12) | FATTO — su main con la 7.999.731 (26/12), interruttore spento | — | — | — | — |
+| PO-3074 | 26/12 | giro 2847: il tiro parte forte e rallenta in volo | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3075 | 26/12 | giro 2848: mentre calci il difensore non ti copre | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3076 | 26/12 | giro 2849: i compagni ti lasciano libera la corsia del tiro | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3063 | 26/12 | giro 2836: il fisioterapista massaggia con la schiena quasi dritta | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3064 | 26/12 | giro 2837: il ragazzo del vivaio si ferma senza strisciare i piedi | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3065 | 26/12 | giro 2838: ombra di contatto piccola e morbida sotto i bambini | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3066 | 26/12 | giro 2839: il viso dell autista ha il colore della figurina | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3084 | 26/12 | giro 2857: giacca e camice con orlo intero e fila di bottoni | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3085 | 26/12 | giro 2858: pantaloni della tuta con la riga del club | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3086 | 26/12 | giro 2859: pantaloni con pieghe a ginocchio e caviglia | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3095 | 26/12 | giro 2868: da solo con la casa o l auto nuova guardi le chiavi e alzi il viso | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3096 | 26/12 | giro 2869: dal mental coach il protagonista e in felpa e pantaloni lunghi | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3097 | 26/12 | giro 2870: niente lembo strappato fra le cosce di chi e seduto | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
+| PO-3110 | 26/12 | giro 2883: Non ora sulle offerte di sponsor vale per ogni fascia declinata | giro (treno 26/12) | FATTO — su main con la 7.999.732 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
