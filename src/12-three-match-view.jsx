@@ -3197,9 +3197,14 @@ function kitCG489(_hyperKitMaterialCache){
              e tempi in partita, testimone __CPM_MAPPE1024), ogni riga e' una distanza d dalla sua soglia; la pendenza di d fra i texel vicini
              della stessa zona dice quanta parte del texel e' riga (copertura 0,5 - d/pendenza) e il colore si mescola. Rosso __CPM_NO_G1106. */
           const AA1106=abito==='tuta'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1106),mix1106=(A0,B0,k)=>[A0[0]+(B0[0]-A0[0])*k,A0[1]+(B0[1]-A0[1])*k,A0[2]+(B0[2]-A0[2])*k];
+          const g2856=!!C.stile&&!(typeof window!=='undefined'&&window.__CPM_NO_G2856);
           const cop1106=(o,fd)=>{const d=fd(o);if(!AA1106)return d<0?1:0;let gx=0,gy=0,nx=0,ny=0;const c0=cov[o];
+            if(g2856){/* [giro 2856 · PO-3083] negli abiti dei ruoli ogni strato vale 1 dalla parte dove non si disegna (davanti/dietro, oltre un angolo): quel salto entrava nella pendenza e
+               lungo la spalla, il collo e il fianco uscivano trattini scuri. Un salto non e' una pendenza: quel vicino non conta. Rosso __CPM_NO_G2856. */
+              for(const [q,v] of [[o-1,o%S>0],[o+1,o%S<S-1]])if(v&&cov[q]===c0){const e=Math.abs(fd(q)-d);if(e<0.2){gx+=e;nx++;}}
+              for(const [q,v] of [[o-S,o>=S],[o+S,o<N-S]])if(v&&cov[q]===c0){const e=Math.abs(fd(q)-d);if(e<0.2){gy+=e;ny++;}}}else{
             if(o%S>0&&cov[o-1]===c0){gx+=Math.abs(d-fd(o-1));nx++;}if(o%S<S-1&&cov[o+1]===c0){gx+=Math.abs(fd(o+1)-d);nx++;}
-            if(o>=S&&cov[o-S]===c0){gy+=Math.abs(d-fd(o-S));ny++;}if(o<N-S&&cov[o+S]===c0){gy+=Math.abs(fd(o+S)-d);ny++;}
+            if(o>=S&&cov[o-S]===c0){gy+=Math.abs(d-fd(o-S));ny++;}if(o<N-S&&cov[o+S]===c0){gy+=Math.abs(fd(o+S)-d);ny++;}}
             const gr=Math.hypot(nx?gx/nx:0,ny?gy/ny:0);if(!(gr>1e-6)||gr>0.5)return d<0?1:0;return Math.max(0,Math.min(1,0.5-d/gr));};
           const dMan1106=q=>Math.abs(th[q])-0.16,dZip1106=q=>{const tq=th[q];return Math.min(Math.abs(tq),Math.PI-Math.abs(tq))-0.013;},dFia1106=q=>Math.abs(Math.abs(th[q])-Math.PI/2)-0.05;
           /* [giro 1902 · PO-2129] gli abiti dei ruoli: si disegnano a strati, ognuno una distanza dal suo bordo (sfumata dal giro 1106) */

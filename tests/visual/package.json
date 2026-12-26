@@ -11,6 +11,7 @@
     "dettagli-2054": "node dettagli-2054.mjs",
     "ciocche-2764": "node ciocche-2764.mjs",
     "mani-macchie-2855": "node mani-macchie-2855.mjs",
+    "cuciture-abiti-2856": "node cuciture-abiti-2856.mjs",
     "giubbotto-cucitura-2854": "node giubbotto-cucitura-2854.mjs",
     "capelli-medico-2853": "node capelli-medico-2853.mjs",
     "spalla-fascia-2827": "node spalla-fascia-2827.mjs && FL=__CPM_NO_G2827 node spalla-fascia-2827.mjs",
