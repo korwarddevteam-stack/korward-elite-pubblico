@@ -580,6 +580,13 @@ const GOCCIA899=2;/* [giro 899 PO-802] righe accodate dalla scheda che escono in
 const MATCH_TICK_MS=(typeof window!=='undefined'&&window.__CPM_NO564)?900:1700;
 const MIN2986=2500,LENTI2986=5,PASSOL2986=400;/* [giro 2986] il campo fra due momenti si vede almeno 2,5 s; nei soli salienti i primi 5 minuti di ogni tratto durano 0,4 s l'uno */
 const _g2986=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2986);
+/* [giro 2986b — LE ATTESE DI TROPPO. Rosso __CPM_NO_G2986B] MISURATO su una partita intera a soli salienti: +43 s (317 contro 274). Tre cause:
+   a. scene in cui il pallone consegnato si ferma a 4-8 u dall'eroe: la soglia «entro 4 u» non arrivava mai e si aspettava il tetto (12 s il campo e
+      altri 8 s il testo). Ora un pallone fermo per 1,2 s e 8 fotogrammi entro 8 u e' arrivato (`_fermo2986`).
+   b. il testo d'apertura (2,5 s) partiva da capo a scena mostrata: nei soli salienti il titolo si legge gia' nella fascia sotto il campo, sulla scena resta 1,5 s.
+   c. i minuti lenti servivano a riempire i 2,5 s di campo, che l'attesa della scena riempie gia': da 0,4 a 0,25 s l'uno. */
+const _g2986b=()=>_g2986()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2986B),PASSOB2986=250,INTROB2986=1500;
+const _fermo2986=(M,cb,n)=>{const d=cb&&cb.dl1567;if(!_g2986b()||d==null||d>8||(cb.d1567||0)>1){M.d=null;return false;}if(M.d==null||Math.abs(d-M.d)>.3){M.d=d;M.n=n;M.f=cb.in1567||0;return false;}return n-M.n>=1200&&(cb.in1567||0)-M.f>=8;};
 const PASSO2989=140;/* [giro 2989] ms per minuto di gioco nei soli momenti salienti: 90 minuti in ~13 s, il campo si segue a occhio */
 const MATCH_SPEEDS=[1,1.5,2];
 /* MIGRAZIONE: chi aveva scelto 1,25x trova un valore che non esiste piu'. Non si lascia una preferenza
@@ -4220,20 +4227,22 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      segnali del giro 1567) e comunque finche' il campo non si e' visto 2,5 s, poi si passa diretti alla scena. Sotto, la scena 3D si prepara come prima; il
      testo d'apertura e il suo tempo partono quando la scena si vede. Tetto 12 s. Vale solo venendo dal campo (non per il seguito di un'azione, le scene
      forzate, la partita in 2D). Rosso __CPM_NO_G2986. Guardiano campo-2986. */
+  const intro2986=useRef(2500);/* [giro 2986b] quanto dura il testo d'apertura sulla scena */
   const passa2986=useRef({f:null,campo:false,t0:0,m0:0,on:false,vis0:0,ap:0});
   const [,setFine2986]=useState(0);
   {const T=passa2986.current,_n=performance.now(),_campo=phase==="playing"&&!vis204;
     if(_campo&&!T.campo){T.t0=_n;if(T.f!=="playing")T.m0=clockRef.current|0;}
-    if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
-    if(phase!=="hl_intro")T.on=false;
+    if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.p1=0;T.rip=0;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
+    if(phase!=="hl_intro")T.on=false;if(phase==="playing")intro2986.current=2500;else if(T.on&&_solo166&&_g2986b())intro2986.current=INTROB2986;
     T.f=phase;T.campo=_campo;}
   const tiene2986=passa2986.current.on;
-  useEffect(()=>{if(!tiene2986)return;const T=passa2986.current,_cb0=cineBusyRef.current;
+  useEffect(()=>{if(!tiene2986)return;const T=passa2986.current,_cb0=cineBusyRef.current,_mf={};
     const iv=setInterval(()=>{const n=performance.now(),cb=cineBusyRef.current;
-      const pronta=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&(cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(cb.dl1567==null||cb.dl1567<=4)&&n>_CUT471.at+(_CUT471.dur||0)+60;
+      const _fm=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&_fermo2986(_mf,cb,n);
+      const pronta=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&(cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(_fm||cb.dl1567==null||cb.dl1567<=4)&&n>_CUT471.at+(_CUT471.dur||0)+60;
       /* pronta e FERMA: misurato, il 3D chiede spesso un secondo stacco 0,2-0,5 s dopo il primo (scena vista per un attimo, poi nero, poi scena). Si aspettano 600 ms e 8 fotogrammi di quiete */
-      if(!pronta)T.q=null;else if(!T.q)T.q={n,f:cb.in1567||0};const ferma=!!T.q&&n-T.q.n>=600&&(cb.in1567||0)-T.q.f>=8;
-      if((ferma&&n-T.vis0>=MIN2986)||n-T.ap>12000){clearInterval(iv);T.on=false;if(_CPM_TEST&&typeof window!=="undefined"){try{(window.__CPM_P2986=window.__CPM_P2986||[]).push({campo:Math.round(n-T.vis0),attesa:Math.round(n-T.ap),pronta:ferma});}catch(_e){}}setFine2986(k=>k+1);}},50);
+      if(!pronta){if(T.q)T.rip=(T.rip|0)+1;T.q=null;}else if(!T.q){T.q={n,f:cb.in1567||0};if(!T.p1)T.p1=n;}const ferma=!!T.q&&n-T.q.n>=600&&(cb.in1567||0)-T.q.f>=8;
+      if((ferma&&n-T.vis0>=MIN2986)||n-T.ap>12000){clearInterval(iv);T.on=false;if(_CPM_TEST&&typeof window!=="undefined"){try{(window.__CPM_P2986=window.__CPM_P2986||[]).push({campo:Math.round(n-T.vis0),attesa:Math.round(n-T.ap),pronta:ferma,prima:Math.round((T.p1||n)-T.ap),ultima:Math.round((T.q?T.q.n:n)-T.ap),riprese:T.rip|0,quadri:cb&&cb.in1567||0,ingresso:Math.round(T.ap-T.vis0)});}catch(_e){}}setFine2986(k=>k+1);}},50);
     return()=>clearInterval(iv);},[tiene2986]);// eslint-disable-line
   const modo2D196Ref=useRef(false);
   /* [giro 209 PO-470 — rosso __CPM_NO_G209] DECISIONE DEL PO (15/11): «Eviterei proprio il ripiego 2D, se non va il 3D avvisare il player
@@ -5981,15 +5990,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(phase!=="hl_intro"||paused||tiene2986)return;/* [giro 2986] il testo d'apertura parte quando la scena si vede */
     const _fd292=forceDst292Ref.current;
     const go=_fd292?(()=>{forceDst292Ref.current=null;setPhase(_fd292.dst);}):startHL;
-    const _introMs51=_fd292?_fd292.ms:(typeof window!=='undefined'&&window.__CPM_REVIEW&&situations[hlIdx]&&situations[hlIdx]._chainDepth)?1200:2500;/* [7.234.0 #51] in REVISIONE l'intro del SECONDO TEMPO è metà: il contesto è già noto, la conclusione deve arrivare mentre il PO sta ancora guardando */
+    const _introMs51=_fd292?_fd292.ms:(typeof window!=='undefined'&&window.__CPM_REVIEW&&situations[hlIdx]&&situations[hlIdx]._chainDepth)?1200:intro2986.current;/* [7.234.0 #51] in REVISIONE l'intro del SECONDO TEMPO è metà: il contesto è già noto, la conclusione deve arrivare mentre il PO sta ancora guardando */
     /* [giro 1567 PO-1794 — rosso __CPM_NO_G1567] L'INTRODUZIONE SI CHIUDE DA SOLA SOLO DOPO CHE LA SCENA E' STATA DISEGNATA.
        Il timer dell'intro e' tempo di parete (2,5 s): su un telefono lento (misurato col browser del runner, fotogrammi da 2-5 s)
        scadeva con UN fotogramma disegnato, e la scelta si apriva col pallone ancora dove l'aveva lasciato la scena prima (gi84:
        a meta' campo, 33 u dall'eroe) per poi saltare all'eroe all'avvio della costruzione. Ora, scaduto il tempo, si aspetta che il
        3D abbia disegnato almeno 3 fotogrammi di questa intro (lo scatto del giro 1565 avviene al primo) e che il pallone sia entro 4 u
        dal suo punto (inseguitore arrivato) e, se la scena ha la consegna d'apertura (7.383), entro 4 u dall'eroe; tetto 8 s. Il tocco resta libero. */
-    const _t01567=Date.now(),_cb01567=cineBusyRef.current;let t=null;
-    const _pronta1567=()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1567)return true;if(Date.now()-_t01567>8000)return true;const cb=cineBusyRef.current;if(!cb||cb===_cb01567||cb.ph1567!=='hl_intro')return false;return (cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(cb.dl1567==null||cb.dl1567<=4);};
+    const _t01567=Date.now(),_cb01567=cineBusyRef.current,_mf1567={};let t=null;
+    const _pronta1567=()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G1567)return true;if(Date.now()-_t01567>8000)return true;const cb=cineBusyRef.current;if(!cb||cb===_cb01567||cb.ph1567!=='hl_intro')return false;const _fm=_fermo2986(_mf1567,cb,performance.now());return (cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(_fm||cb.dl1567==null||cb.dl1567<=4);};
     const _vai1567=()=>{if(_pronta1567())go();else{if(typeof window!=='undefined'){try{window.__CPM_G1567=(window.__CPM_G1567||0)+1;}catch(_e){}}t=setTimeout(_vai1567,150);}};
     t=setTimeout(_vai1567,_introMs51);
     const onKey=e=>{if(_scrive386(e))return;if(e.key===" "||e.key==="Enter"){clearTimeout(t);go();}};
@@ -7263,7 +7272,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
             if(!(_cur79&&_cur79._chainDepth)&&!_approvedForce){
               const _lzSeed=(((bgSimSeedRef.current^(hlIdx*2654435761))>>>0)+nx*97)>>>0;
               const _used79=situationsRef.current.slice(0,hlIdx).map(s2=>s2&&s2.text).filter(Boolean);
-              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
+              /* [giro 3054 PO-3281, rosso __CPM_NO_G3054, guardiano candidate-3054] IL PALLONE DEL MOTORE, NON QUELLO GIA' MESSO IN SCENA. A questo punto l'apertura puo' aver gia'
+                 dato il pallone al compagno piu' vicino (giro 84), che sta dove l'ha portato il tempo reale: stessa partita, 54,6 o 79,0 a seconda della velocita' del telefono.
+                 __CPM_OST3054 (solo collaudo): sposta il pallone messo in scena, per provocare il caso. */
+              const _bx3054=()=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3054)&&MOTORE870&&motoreRef.current){try{const _p=motoreRef.current.stato().palla;if(_p&&_p.x!=null)return clamp(_p.x,0,100);}catch(_e){}}
+                return (ballTargetRef.current||ballPosRef.current||{}).x-(_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_OST3054||0);};
+              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:_bx3054(),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
               /* [7.880] LA SITUAZIONE SI SCEGLIE DOVE STA L'EROE. Rosso __CPM_NO880.
                  Misurato sulla 7.879: il pallone non salta piu' all'apertura (0u) ma l'EROE si' (fino a
                  21,7u), perche' la scena lo CLAMPA dentro la `startZone` pre-autorata della situazione
@@ -7286,7 +7300,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                    sta A MONTE, in quante schede sopravvivono ai filtri contestuali di `_fresh79`.
                    Questo contatore e' inerte e serve al prossimo passo, per non farlo indovinare. */
                 try{if(typeof window!=='undefined'&&_zm){
-                  cpmEv("candidate",{min:nx|0,fresche:_fresh79.length,
+                  cpmEv("candidate",{min:nx|0,schede:_fresh79.map(s2=>String(s2&&s2.text||"").slice(0,14)).join("|"),fresche:_fresh79.length,
                     dentro:_fresh79.filter(s2=>s2&&s2.type!=='def'&&_dentro(s2)).length,
                     zona:_fresh79.filter(s2=>s2&&s2.zones&&_zm.indexOf(s2.zones[0])>=0&&s2.type!=='def').length});}}catch(_e958){}
                 /* [23/09 POC — punto 4: LA SCENA HA L'INTENZIONE DELL'OCCASIONE DEL BRAIN. Carta bianca del PO sulle situazioni. Rosso
@@ -11183,7 +11197,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [giro 2989 · PO-3216, Antonio 26/12 14:39 «Il campo 2D nello sfondo non si vedeva proprio»] nei soli momenti salienti i minuti correvano a
        tutta la velocita' del processore (~25 ms l'uno): col velo tolto il campo sarebbe stato un lampo, e il lotto occupava il filo del disegno.
        Ora un minuto dura PASSO2989 ms: il campo si vede correre in avanti fino al momento dopo. Stessi battiti, stesso ordine. Rosso __CPM_NO_G2989. */
-    const _g2989=!(typeof window!=='undefined'&&window.__CPM_NO_G2989),_passo2986=()=>((_g2986()&&(clockRef.current|0)-passa2986.current.m0<LENTI2986)?PASSOL2986:PASSO2989)/_SUB898;let _u2989=performance.now();
+    const _g2989=!(typeof window!=='undefined'&&window.__CPM_NO_G2989),_passo2986=()=>((_g2986()&&(clockRef.current|0)-passa2986.current.m0<LENTI2986)?(_g2986b()?PASSOB2986:PASSOL2986):PASSO2989)/_SUB898;let _u2989=performance.now();
     const _lotto166=()=>{const _t0=performance.now();let _n=0,_tetto=_max513;
       if(_g2989){if(_CUT471&&_CUT471.at&&_t0<_CUT471.at+(_CUT471.dur||0)+80){_u2989=_t0;return;}/* i minuti aspettano che lo stacco nero si apra: prima un tratto corto passava tutto sotto il nero e il campo non compariva mai */const _msB2989=_passo2986(),_k=Math.floor((_t0-_u2989)/_msB2989);if(_k<1)return;_u2989=_k>_SUB898?_t0:_u2989+_k*_msB2989;/* mai recuperare piu' di un minuto: dopo un avviso o una pausa si riparte piano */_tetto=Math.min(_max513,_k,_SUB898);}
       if(golFino173Ref.current){if(_t0<golFino173Ref.current)return;golFino173Ref.current=0;setGolAvv173(null);}/* [giro 173] l'avviso sul gol: si aspetta, poi si riparte */
@@ -14232,7 +14246,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{fontSize:(typeof window!=="undefined"&&window.__CPM_NO_G2989)?FS.display:FS.h,fontWeight:FW.black,color:TINTE.testo,fontFamily:FONT_TV,fontVariantNumeric:"tabular-nums",lineHeight:1}}>{clock}'</div>
                 {golAvv173&&_sh173
                   ?<div data-cpm="gol-173" data-lato={golAvv173.lato} role="status" style={{fontSize:FS.subhead,fontWeight:FW.black,color:golAvv173.lato==="noi"?TINTE.oro:TINTE.testo,lineHeight:1.3}}>{golAvv173.lato==="noi"?("GOL! "+golAvv173.nome+" "+golAvv173.min+"'"):("Gol subito · "+golAvv173.nome+" "+golAvv173.min+"'")}</div>
-                  :<div data-cpm="solo-253-testo" style={{fontSize:FS.small,color:TINTE.testo}}>{(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?"Eccolo: tocca a te":"Si va al prossimo momento"}</div>}
+                  :<div data-cpm="solo-253-testo" style={{fontSize:FS.small,color:TINTE.testo}}>{(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?(_g2986b()&&curSit?titoloScena2821(curSit,_scoreDiff,clock,_cx2418()):"Eccolo: tocca a te"):"Si va al prossimo momento"}</div>}
               </div>}
               {/* [giro 476 · PO-706] il pulsante del passaggio a caldo 2D <-> momenti salienti. Stessa famiglia dei comandi della testata
                  (giro 475): fondo TINTE.tasto, testo TINTE.testo, raggio RAD.xs, stato attivo in oro; alto 44 (area di tocco piena con ogni
@@ -14568,7 +14582,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",textAlign:"center",marginBottom:8,textShadow:"0 0 20px #f59e0b"}}>{titoloScena2821(curSit,_scoreDiff,clock,_cx2418())}</div>
                   {intentIntro(curSit.intro,_scoreDiff)&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)",textAlign:"center",fontStyle:"italic",marginBottom:10,lineHeight:1.4}}>{intentIntro(curSit.intro,_scoreDiff)}</div>}
                   <div style={{fontSize:FS.caption,color:_no108("32")?"rgba(255,255,255,0.3)":TINTE.testo/* [giro 108 G180-32] testo velato a 0,3/0,2 di opacita' sul velo della presentazione: 2,68 e 1,87:1 sul PC (TINTE.sec sul prato velato resta a 3,6:1, misurato). Rosso __CPM_NO_G108_32 */,letterSpacing:2,textTransform:"uppercase",marginBottom:10}}>{curSit.type==="def"?"🛡️ DIFESA":"⚔️ ATTACCO"}</div>
-                  <div style={{width:90,height:2,background:"rgba(255,255,255,0.15)",borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",background:"#f59e0b",animation:"shrinkBar 2.5s linear forwards"}}/></div>
+                  <div style={{width:90,height:2,background:"rgba(255,255,255,0.15)",borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",background:"#f59e0b",animation:`shrinkBar ${intro2986.current/1000}s linear forwards`}}/></div>
                   <div style={{fontSize:FS.caption,color:_no108("32")?"rgba(255,255,255,0.2)":TINTE.testo,marginTop:6}}>{"Tocca per iniziare"}</div>
                 </div>
               )}
