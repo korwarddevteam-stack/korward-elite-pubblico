@@ -4185,6 +4185,13 @@ function _chiave720(o,lu){const g=o.geometry,m=o.material,ms=Array.isArray(m)?m:
    fila (`coda`): mai due insieme sulla scheda grafica. */
 function _provaA720(renderer,scene,camera,vivo,fatte,coda,presto){if(typeof window!=='undefined'&&window.__CPM_NO_TEX16)return Promise.resolve();
   const vai=()=>_provaA720b(renderer,scene,camera,vivo,fatte||new WeakSet(),presto);if(!coda)return vai();const p=(coda.p||Promise.resolve()).then(vai,vai);coda.p=p;return p;}
+/* [giro 3058 · PO-3285 «spingi sulle ottimizzazioni»] LA PROVA SOTTO L'ATTESA DISEGNA SULLO SCHERMO, NON SU UN BERSAGLIO A PARTE. Misurato col robot a
+   tocchi veri: i primi due fotogrammi della prima azione 3D duravano 1,9 s e 1,0 s senza programmi ne' trame nuove. La scheda grafica prepara i
+   disegni per il FORMATO su cui si disegna: provati su un bersaglio 4x4, per lo schermo li rifaceva al primo disegno vero. Qui lo stesso lavoro
+   va in un angolo 4x4 dello schermo, finche' lo copre l'attesa (o la partita non e' ancora aperta); la passata rimandata del 2920, a partita
+   in corso, resta sul bersaglio (disegnare un angolo svuota il resto della tela). Rosso __CPM_NO_G3058, testimone __CPM_W3058. */
+const _w3058={schermo:0,fuori:0};try{if(typeof window!=='undefined')window.__CPM_W3058=_w3058;}catch(_e){}
+function _schermo3058(fatte,presto){try{if(typeof window==='undefined'||window.__CPM_NO_G3058||(fatte&&fatte.tutti2920))return false;return _sotto1237()||!!(presto&&!presto());}catch(_e){return false;}}
 function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performance.now();
   /* MISURATO (banco): la stessa prova spezzata in fette costa alla grafica software il doppio del colpo unico (la folla 3D da sola sono 36
      mesh pesanti da disegnare). Allora: si disegna per intero UN rappresentante per combinazione di materiale, geometria, ossa, istanze e
@@ -4213,7 +4220,8 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
         for(let j=0;j<sl.length;j++){const o=sl[j];if(!(o.layers.mask&(1<<LAY))){o.layers.enable(LAY);lay.push(o);}for(let q=o;q;q=q.parent)if(!q.visible){q.visible=true;tocc.push(q);}}
         for(let j=0;j<LUCI.length;j++){const o=LUCI[j];if(!(o.layers.mask&(1<<LAY))){o.layers.enable(LAY);lay.push(o);}}camera.layers.set(LAY);
         const _vuoto=i>=NR&&!(typeof window!=='undefined'&&window.__CPM_PIENO720);if(_vuoto)for(let j=0;j<sl.length;j++){const g=sl[j].geometry;if(g&&g.drawRange&&!dr.has(g)){dr.set(g,g.drawRange.count);g.drawRange.count=0;}}
-        renderer.setRenderTarget(_rt);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);renderer.setRenderTarget(_prev);}
+        if(_schermo3058(fatte,presto)){_w3058.schermo++;const vp=renderer.getViewport(new THREE.Vector4()),sc=renderer.getScissor(new THREE.Vector4()),st=renderer.getScissorTest();try{renderer.setRenderTarget(null);renderer.setViewport(0,0,4,4);renderer.setScissor(0,0,4,4);renderer.setScissorTest(true);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);}finally{renderer.setScissorTest(st);renderer.setScissor(sc);renderer.setViewport(vp);renderer.setRenderTarget(_prev);}}
+        else{_w3058.fuori++;renderer.setRenderTarget(_rt);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);renderer.setRenderTarget(_prev);}}
       catch(_e4){try{renderer.setRenderTarget(_prev);}catch(_e6){}}finally{dr.forEach((c,g)=>{g.drawRange.count=c;});dr.clear();camera.layers.mask=_cm;scene.autoUpdate=_au;for(let j=0;j<lay.length;j++)lay[j].layers.disable(LAY);for(let j=0;j<tocc.length;j++)tocc[j].visible=false;}
       i+=sl.length;const tf=performance.now()-t0;let tg=0;
       if(FEN&&!fast){let f=null;try{f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_e){}const tq=performance.now();
