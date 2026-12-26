@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/* [giro 2864 · PO-3091] LA CORSIA DEL TIRO RESTA LIBERA FINCHE' IL PALLONE VOLA. Partite vere: seme 848 h6 e 845 h4. Testimone __CPM_G2864: per ogni fotogramma del volo la distanza in
+/* [giro 2864 · PO-3091] LA CORSIA DEL TIRO RESTA LIBERA FINCHE' IL PALLONE VOLA. Partite vere: seme 846 h4 e 845 h4. Testimone __CPM_G2864: per ogni fotogramma del volo la distanza in
    pianta fra il pallone e il compagno piu' vicino. Verde: mai sotto 1,5 u. Rosso (__CPM_NO_G2864): sotto 1,2 u. Nessun fotogramma di volo = non giudicato = rosso. CPM_CASI=seme:hl,… */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const CASI = (process.env.CPM_CASI || '848:6,845:4').split(',').map(x => x.split(':'));
+const CASI = (process.env.CPM_CASI || '846:4,845:4').split(',').map(x => x.split(':'));
 const gira = ([seme, hl], rosso) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv2864-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2864', CPM_FLAGS: rosso ? '__CPM_NO_G2864' : '' } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
