@@ -5316,7 +5316,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     // Sprint 155: national team identity; Sprint 156: language-congruent chant pool
     const _isNat=context==="national"||context==="nationsCup"||context==="euroMondiale_group"||context==="euroMondiale_ko"||context==="euroMondiale"||context==="euroMondiale_qualif";
     const _natD=_isNat?(NAT_CLUB_DATA[player.nation||"Italia"]||{a:"ITA",c:"#003399"}):null;
-    const clubN=(typeof window!=="undefined"&&window.__CPM_NO_CORO23)?(_isNat?(_natD?.a||player.nation||"Nazionale"):(player.club?.a||player.club?.n||player.club?.name||"la squadra")):(_isNat?(player.nation||_natD?.n||_natD?.a||"Nazionale"):String(player.club?.n||player.club?.name||player.club?.a||"la squadra").replace(/\s+Primavera$/i,""));/* [23/09 POC — collaudo PO «nei cori non la sigla ma il nome per intero», «Primavera e' sottinteso nei cori»] rosso __CPM_NO_CORO23 */
+    const clubN=(typeof window!=="undefined"&&window.__CPM_NO_CORO23)?(_isNat?(_natD?.a||player.nation||"Nazionale"):(player.club?.a||player.club?.n||player.club?.name||"la squadra")):(_isNat?(nomeTifo2945(player.nation)||_natD?.n||_natD?.a||"Nazionale"):String(player.club?.n||player.club?.name||player.club?.a||"la squadra").replace(/\s+Primavera$/i,""));/* [23/09 POC — collaudo PO «nei cori non la sigla ma il nome per intero», «Primavera e' sottinteso nei cori»] rosso __CPM_NO_CORO23 */
     // [6.39.0] pool nella LINGUA giusta: per-lega/nazione → per-lingua (riempie i buchi) → base IT
     const pool=filtraCoriTitolo236(chantPoolFor(_type,_isNat,player.nation,player.club?.lg),player,context,chantPoolFor("home",_isNat,player.nation,player.club?.lg));
     const t=pick(pool);
@@ -13012,8 +13012,9 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      scheda Club (7.5.4): il pre-partita era l'ultima schermata rimasta indietro, e diceva all'utente che il
      suo club bicampione d'Europa vale ancora quanto la matricola che era. Stesso clamp 1-99 degli altri siti. */
   const _effP207=(t)=>{try{if(!t)return t;const _sh=(player.clubPrestigeShifts||{})[t.id||t.n]||0;return _sh?{...t,p:clamp((t.p||60)+_sh,1,99)}:t;}catch(_e){return t;}};
-  const homeTeamObj=_effP207(isNatCtx?{id:_myNatData.id,n:player.nation||"Italia",a:_myNatData.a,p:_myNatData.p,c:_myNatData.c,c2:_myNatData.c2,nat:_myNatData.nat,lg:"Nazionale"}:isMatchHome?(player.club||opponent):opponent);
-  const awayTeamObj=_effP207(isNatCtx?opponent:isMatchHome?opponent:(player.club||opponent));
+  const _sq45=(_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_SQ2945F)||null;/* [giro 2945] solo banco: le due squadre della foto (club o nazionali) */
+  const homeTeamObj=_effP207(_sq45?_sq45[0]:isNatCtx?{id:_myNatData.id,n:player.nation||"Italia",a:_myNatData.a,p:_myNatData.p,c:_myNatData.c,c2:_myNatData.c2,nat:_myNatData.nat,lg:"Nazionale"}:isMatchHome?(player.club||opponent):opponent);
+  const awayTeamObj=_effP207(_sq45?_sq45[1]:isNatCtx?opponent:isMatchHome?opponent:(player.club||opponent));
   /* [giro 203 · PO-460] varco di PROVA (solo ?cpmtest=1): __CPM_BARRA203(casa,ospiti) mette sulla BARRA in alto due squadre
      qualunque, per misurare sigle e nomi lunghi/corti sul DOM vero; null torna alle squadre della partita. Il resto della
      partita (maglie, 3D, cronaca) non lo legge. */
