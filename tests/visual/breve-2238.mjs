@@ -58,7 +58,7 @@ for (const tipo of ROSSO ? ['career', 'cup'] : ['career', 'cup', 'naz']) {
   const A = await apriCarriera166({ vp: { width: 360, height: 640 }, mobile: true, dsf: FOTO ? 2 : 1, init, nome: 'Collaudo Breve' }), P = A.page;
   try {
     if (tipo !== 'career') await prepara(P, tipo);
-    await sleep(500); let g;
+    await sleep(500); let g; const n0 = await P.evaluate(() => (window.__CPM_CAREER.snapshot().matchHistory || []).length);/* prima della partita: a fine 3D il gancio del banco viene svuotato (giro 2482) */
     if (tipo === 'naz') g = await giocaNaz(P); else { await apriPrompt166(P); g = await gioca166(P, 'solo', { seme: 7304 }); await sleep(1500); }
     if (!g.finita) throw new Error('partita non finita');
     const s = []; for (const k of [0, 1, 2, 3]) { await vai(P, k); s.push(await leggi(P)); if (FOTO) await P.screenshot({ path: `${FOTO}/breve-${tipo}-${ROSSO ? 'rosso' : 'verde'}-${k + 1}.png` }); }
@@ -75,9 +75,8 @@ for (const tipo of ROSSO ? ['career', 'cup'] : ['career', 'cup', 'naz']) {
     await grande(P, true); const G = []; for (const k of [0, 1, 2, 3]) { await vai(P, k); G.push(await leggi(P)); if (FOTO && (k === 0 || k === 3)) await P.screenshot({ path: `${FOTO}/breve-${tipo}-${ROSSO ? 'rosso' : 'verde'}-grande-${k + 1}.png` }); }
     ok('B', G.every(x => x.puntini === 4 && x.sovra <= 1 && x.fuori <= 0 && x.margine >= 8), `testo grande: puntini sotto un tasto ${G.map(x => x.sovra.toFixed(0)).join('/')} px · fuori di lato ${G.map(x => x.fuori).join('/')} px · margine a destra del piede ${G.map(x => x.margine).join('/')} px`);
     await grande(P, false); await vai(P, 0);
-    const n0 = await P.evaluate(() => (window.__CPM_CAREER.snapshot().matchHistory || []).length);
     await P.click('[data-cpm="salta200"]'); let ms = null; const t0 = Date.now();
-    while (Date.now() - t0 < 20000) { await sleep(250); if (await P.evaluate(() => !document.querySelector('[data-cpm="rassegna200"]') && !!document.querySelector('.cpm-nav-tabs') && !!window.__CPM_CAREER.snapshot())) { ms = Date.now() - t0; break; } }
+    while (Date.now() - t0 < 20000) { await sleep(250); if (await P.evaluate(() => !document.querySelector('[data-cpm="rassegna200"]') && !!document.querySelector('.cpm-nav-tabs') && typeof window.__CPM_CAREER.snapshot === 'function')) { ms = Date.now() - t0; break; } }
     await sleep(800); const n1 = await P.evaluate(() => (window.__CPM_CAREER.snapshot().matchHistory || []).length);
     ok('C', ms != null && (tipo !== 'career' || n1 === n0 + 1), `un tocco → carriera ${ms != null ? 'si' : 'NO'} · partite salvate ${n0} → ${n1}`);
     const fin = await P.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return { Gol: p.goals | 0, Presenze: p.matches | 0 }; }), num = Object.fromEntries(s[3].num);

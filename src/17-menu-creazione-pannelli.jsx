@@ -5028,27 +5028,37 @@ function Filo2794({player,chiave,onCalendario,destra}){
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
 const _RIT2797=new Map();
-function ritaglia2797(url,tinta,morbido=1){const k=url+"|"+tinta+"|"+morbido;if(_RIT2797.has(k))return _RIT2797.get(k);
+/* [giro 2990] la maglia col disegno vero del club: strisce, fasce, meta', banda, maniche. `motivo` = "disegno|#secondocolore" */
+function _secondo2990(pat,x,y){return pat==="stripes"||pat==="stripesw"?Math.floor(x*(pat==="stripes"?13:8)+0.5)%2===1:pat==="hoops"?Math.floor((y-0.7)*20)%2===1:pat==="halves"||pat==="half"?x>0.5:pat==="vband"?Math.abs(x-0.5)<0.11:pat==="band"?y>0.86&&y<0.94:pat==="sash"?Math.abs((x-0.18)*0.42-(y-0.72))<0.05:pat==="sleeves"?x<0.17||x>0.83:false;}
+function ritaglia2797(url,tinta,motivo,morbido=1){const k=url+"|"+tinta+"|"+morbido+(motivo?"|"+motivo:"");if(_RIT2797.has(k))return _RIT2797.get(k);
   const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{try{const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];
       const mi=i=>Math.min(d[i*4],d[i*4+1],d[i*4+2]),ma=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),metti=(i,da)=>{if(!V[i]&&(mi(i)>222||(da!=null&&mi(i)>165&&ma(i)-mi(i)<16&&Math.abs(mi(i)-mi(da))<=3))/* l'ombra grigia del fondo sfuma piano: si toglie anche lei */){V[i]=1;Q.push(i);}};for(let x=0;x<N;x++){metti(x);metti(x*N);metti(x*N+N-1);}
       while(Q.length){const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}
       if(Q.length===0&&V.reduce((a,b)=>a+b,0)<N*N*0.12)return ok(null);/* una foto col suo fondo non si scontorna */
       /* le spalle verso il basso si allargano e basta: una maglia chiara sul fondo bianco veniva mangiata a morsi */
       {let sx=N,dx=-1;for(let y=Math.round(N*0.7);y<N;y++){for(let x=0;x<N;x++)if(!V[y*N+x]){if(x<sx)sx=x;break;}for(let x=N-1;x>=0;x--)if(!V[y*N+x]){if(x>dx)dx=x;break;}for(let x=sx;x<=dx;x++)V[y*N+x]=0;}}
-      const h=String(tinta||"#374151").replace("#",""),T=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0);
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4;if(V[i]){d[j+3]=0;continue;}
-        let vic=0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,-2]]){const X=x+a,Y=y+b;if(X>=0&&X<N&&Y>=0&&V[Math.min(N-1,Y)*N+X])vic++;}
-        const mx=Math.max(d[j],d[j+1],d[j+2]),mn=Math.min(d[j],d[j+1],d[j+2]);
-        if(vic){d[j+3]=Math.round(255*Math.max(0,1-vic*0.16-(mn>150?(mn-150)/130:0)));}
-        if((y>N*0.72&&mx>95&&(mx-mn)<mx*0.13)||(y>N*0.6&&mx>140&&(mx-mn)<mx*0.07)){const l=Math.min(1.18,Math.pow(mx/202,2.4));d[j]=Math.min(255,T[0]*l);d[j+1]=Math.min(255,T[1]*l);d[j+2]=Math.min(255,T[2]*l);}}
-      for(let m=0;m<morbido;m++){const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
+      const h=String(tinta||"#374151").replace("#",""),T0=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0),mo=motivo?String(motivo).split("|"):null,T2=mo?[1,3,5].map(i=>parseInt(String(mo[1]||"").substr(i,2),16)||0):T0;
+      /* [giro 2991] LA MAGLIA E LE SPALLE SENZA SCALINI: la maglia e' una maschera sfumata (non un si'/no per pixel), si allarga ai pezzetti chiari del
+         colletto rimasti fuori, e il bordo delle spalle e' lisciato. Prima il contorno copiava a morsi il fondo bianco della foto. */
+      const liscia=(A,r)=>{let B=A;for(let v=0;v<2;v++){const C=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let q=0,n=0;for(let u=-r;u<=r;u++){const X=v?x:x+u,Y=v?y+u:y;if(X<0||X>=N||Y<0)continue;q+=B[Math.min(N-1,Y)*N+X];n++;}C[y*N+x]=q/n;}B=C;}return B;};
+      const S=new Float32Array(N*N),F=[],lu=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),sa=i=>{const m=lu(i);return m?(m-mi(i))/m:0;};
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(V[i])continue;const mx=lu(i),sc=sa(i);if((y>N*0.72&&mx>95&&sc<0.13)||(y>N*0.6&&mx>140&&sc<0.07)){S[i]=1;F.push(i);}}
+      for(let g=0;g<5&&F.length;g++){const L=F.splice(0);for(const i of L){const x=i%N,y=(i/N)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||X>=N||Y<N*0.62||Y>=N)continue;const k=Y*N+X;if(!S[k]&&!V[k]&&lu(k)>95&&sa(k)<0.21){S[k]=1;F.push(k);}}}}
+      const K=new Float32Array(N*N);for(let i=0;i<N*N;i++)K[i]=V[i]?0:1;
+      const Kv=liscia(liscia(K,1),1),Ks=liscia(liscia(K,4),4),gr=(v,a,b)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u);};
+      for(let i=0;i<N*N;i++)if(V[i]&&((i/N)|0)>N*0.7&&Ks[i]>0.3)S[i]=1;/* fuori dal bordo c'e' il bianco della foto: li' e' maglia */
+      const W=liscia(S,1);
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4,sp=gr(y/N,0.7,0.76),mx=lu(i),m0=mi(i),w=gr(W[i],0.12,0.62);
+        if(w>0){const l=V[i]?0.95:Math.min(1.18,Math.pow(Math.max(mx,sp*w*120)/202,2.4)),T=mo&&_secondo2990(mo[0],x/N,y/N)?T2:T0;for(let c=0;c<3;c++)d[j+c]=Math.min(255,d[j+c]*(1-w)+T[c]*l*w);}
+        const testa=V[i]?0:gr(Kv[i],0.58,0.99)*(Kv[i]<0.985?1-Math.max(0,Math.min(1,(m0-105)/80)):1),spalle=gr(Ks[i],0.42,0.68);d[j+3]=Math.round(255*(testa*(1-sp)+spalle*sp));}
+      for(let m=1;m<morbido;m++){const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* [giro 3000] grande a tutto schermo: contorno ancora piu' morbido */
       g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
 /* [giro 3003] finche' il volto non arriva si vede una sagoma, mai un riquadro vuoto */
 const Sagoma3003=({h})=><svg data-cpm="sagoma3003" aria-hidden="true" width={h} height={h} viewBox="0 0 100 100" style={{display:"block",flexShrink:0,opacity:.34,animation:"cpmSag3003 1.6s ease-in-out infinite alternate"}}><style>{"@keyframes cpmSag3003{from{opacity:.2}to{opacity:.38}}@media (prefers-reduced-motion:reduce){[data-cpm=sagoma3003]{animation:none!important}}"}</style><path fill={TINTE.testo} d="M50 14c-12 0-20 9-20 22 0 14 8 27 20 27s20-13 20-27c0-13-8-22-20-22zM40 62v7c-14 4-30 8-34 31h88c-4-23-20-27-34-31v-7c-6 5-14 5-20 0z"/></svg>;
-function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style,voltoId=null,sagoma=false}){sagoma=sagoma&&_g3000(3003);const pronta=React.useRef(null);const[u,setU]=useState(null),[,rif]=useState(0);
+function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style,voltoId=null,sagoma=false}){sagoma=sagoma&&_g3000(3003);const pronta=React.useRef(null);const[u,setU]=useState(null),[,rif]=useState(0);
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
-  const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta]);
+  const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,motivo,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta,motivo]);
   if(sagoma&&!u&&(u===null||!url)){if(!pronta.current)return <Sagoma3003 h={h}/>;/* si cambia volto: resta quello di prima, velato, finche' il nuovo non c'e' */return <img data-cpm="volto2797" data-ok={0} alt="" aria-hidden="true" src={pronta.current} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:.45,transition:"opacity .25s",...style}}/>;}
   if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* la tribuna di sera nei colori del club: sta dietro alle testate e ai momenti */

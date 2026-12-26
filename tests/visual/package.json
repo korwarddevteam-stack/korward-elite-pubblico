@@ -2498,6 +2498,8 @@
     "storia-2423": "node storia-2423.mjs",
     "testi-2427": "node testi-2427.mjs",
     "testi-2065": "node testi-2065.mjs",
+    "stagione-2992": "node stagione-2992.mjs && node stagione-2992.mjs --rosso",
+    "fischio-2990": "node fischio-2990.mjs && node fischio-2990.mjs --rosso",
     "breve-2238": "node breve-2238.mjs && node breve-2238.mjs --rosso",
     "tabellino-2079": "node tabellino-2079.mjs && FL=__CPM_NO_G2079 node tabellino-2079.mjs",
     "passo2-2080": "node passo2-2080.mjs && FL=__CPM_NO_G2080 node passo2-2080.mjs",
