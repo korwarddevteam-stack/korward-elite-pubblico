@@ -1,0 +1,18 @@
+/* [giro 2891 · PO-3118] CAMICE E POLO DISEGNATI DRITTI. Un corpo vero col camice e uno con la polo, luce uniforme, vista dritta sul petto: la croce rossa deve stare dritta (il braccio in alto e
+   quello in basso sulla stessa verticale) ed essere larga quanto alta; la polo deve avere il colletto colorato davanti. Rosso __CPM_NO_G2891, deve cadere. CPM_FOTO=<cartella> scrive la foto. */
+import fs from 'node:fs';import {startServer,launchBrowser,installCdnRoutes} from './lib/harness.mjs';
+const srv=await startServer(),b=await launchBrowser(),p=await (await b.newContext({viewport:{width:600,height:600},serviceWorkers:'block'})).newPage();await installCdnRoutes(p);const pe=[];p.on('pageerror',e=>pe.push(e.message));
+await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});await p.waitForFunction(()=>typeof corpoCG23==='function'&&typeof kitCG489==='function',null,{timeout:90000});
+const u=await p.evaluate(async()=>{const T=THREE,N=700,re=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});re.setSize(N,N);re.outputEncoding=T.sRGBEncoding;const cv=document.createElement('canvas');cv.width=2*N;cv.height=2*N;const g=cv.getContext('2d'),M=[];
+for(let r=0;r<2;r++)for(let i=0;i<2;i++){window.__CPM_NO_G2891=r===0;const pkg=await loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'),kit={stile:i?'polo':'camice',shirt:'#f2f2f2',c2:'#1f4a9a',camicia:'#a9c4dc',shorts:'#2b3140',socks:'#2b3140',shoes:'#2a2622',pattern:'solid'};
+const K=kitCG489(new Map()),av=corpoCG23(pkg,{...kit,altezza:1.8});K._applyHyperKit(av,kit,null);K._vesti573(av,'tuta',kit);const o=av.isObject3D?av:av.root||av.visualRoot,s=new T.Scene();s.background=new T.Color(0x88aa99);s.add(new T.HemisphereLight(0xffffff,0xffffff,1.6));s.add(o);o.updateMatrixWorld(true);
+const B={};o.traverse(x=>{if(x.isBone&&!B[x.name])B[x.name]=x});const P=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld),L=P('upperarm_l'),R=P('upperarm_r'),lat=L.clone().sub(R),w=lat.length();lat.setY(0).normalize();const dav=new T.Vector3().crossVectors(lat,new T.Vector3(0,1,0));if(P('ball_l').sub(P('foot_l')).setY(0).dot(dav)<0)dav.negate();const m=L.clone().add(R).multiplyScalar(.5);m.y-=w*.35;
+const h=w*.62,k=new T.OrthographicCamera(-h,h,h,-h,.01,50*w);k.position.copy(m).addScaledVector(dav,w*6);k.lookAt(m);re.render(s,k);g.drawImage(re.domElement,i*N,r*N);
+const D=g.getImageData(i*N,r*N,N,N).data,l=(x,y)=>{const q=(y*N+x)*4;return .3*D[q]+.59*D[q+1]+.11*D[q+2]};
+const Rr=[];let col=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const q=(y*N+x)*4;if(x>400&&x<600&&y>180&&y<420&&D[q]>D[q+1]*1.8&&D[q]>D[q+2]*1.6)Rr.push([x,y]);if(x>230&&x<470&&y>60&&y<200&&D[q+2]>D[q]*1.8)col++}
+const ys=Rr.map(a=>a[1]),xs=Rr.map(a=>a[0]),y0=Math.min(...ys),y1=Math.max(...ys),al=y1-y0+1,la=Math.max(...xs)-Math.min(...xs)+1,mx=f=>{const a=Rr.filter(f).map(a=>a[0]);return a.reduce((p,c)=>p+c,0)/a.length};
+M.push({arm:r?'verde':'rosso',abito:i?'polo':'camice',punti:Rr.length,storta:+Math.abs(mx(a=>a[1]<y0+al*.25)-mx(a=>a[1]>y1-al*.25)).toFixed(1),forma:+(la/al).toFixed(2),colletto:col})}
+return{u:cv.toDataURL(),M}});await b.close();srv.close();
+if(process.env.CPM_FOTO)fs.writeFileSync(process.env.CPM_FOTO+'/camice-polo-2891.png',Buffer.from(u.u.split(',')[1],'base64'));
+let ko=pe.length;for(const m of u.M){const ok=m.punti>=200&&m.storta<=1.5&&m.forma>=.85&&m.forma<=1.15&&(m.abito==='camice'||m.colletto>=1500);console.log(JSON.stringify(m),ok?'ok':'cade');if(ok!==(m.arm==='verde'))ko++}
+console.log(ko?`ROSSO: ${ko} prove ${pe[0]||''}`:'VERDE: croce dritta su camice e polo, colletto della polo; il rosso cade');process.exit(ko?1:0);
