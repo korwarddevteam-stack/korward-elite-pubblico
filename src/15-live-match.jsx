@@ -1867,9 +1867,15 @@ function filtraCoriTitolo236(pool,player,context,alt){if(!Array.isArray(pool)||(
   const no=(a)=>(Array.isArray(a)?a:[]).filter(t=>!CORO_TITOLO236.test(String(t)));
   const f=no(pool);if(f.length)return f;const g=no(alt);return g.length?g:pool;}/* pool fatto solo di titoli (es. «CHAMPIONS!»): si canta il tifo di casa della stessa lingua */
 function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" "+al2797(em)+"'"):("⚽ Tuo "+parola+" "+al2797(em)+"'");}
+/* nel filo le etichette non sono in maiuscolo: vale per le quattro schede e per il piede, la testata del risultato resta quella della diretta */
+const POST2797='[data-scheda200] [style*="uppercase"]:not([data-cpm="post-v2"] *),[data-cpm="piede202"] [style*="uppercase"]{text-transform:none!important;letter-spacing:.2px!important}';
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
     <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>{(icona?icona+" ":"")+String(titolo).toUpperCase()}</div>{children}</>);
+  /* [giro 2797 · Antonio 26/12 «rendere graficamente tutto omogeneo»] nel filo le sezioni del dopo partita sono carte come nel resto del gioco:
+     titolo scritto normale, niente fisarmonica da aprire e chiudere */
+  if(typeof _F2794==='function'&&_F2794())return(<section data-carta2797={id} style={{..._carta2795,textAlign:"left",marginBottom:SP.sm}}>
+    <h3 style={{margin:"0 0 8px",...fsTV(FS.subhead,FW.bold),color:TINTE.testo}}>{titolo}</h3><div data-cpm="sez210">{children}</div></section>);
   return(<Fisarmonica id={id} titolo={titolo} icona={icona} aperta={true} style={{textAlign:"left"}}>
     <Card style={{padding:"9px 10px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",marginBottom:0}}><div data-cpm="sez210">{children}</div></Card>
   </Fisarmonica>);}
@@ -14994,6 +15000,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           {/* [6.88.0 collaudo PO «post-partita più moderno, in linea con prematch/rassegna»] HERO BROADCAST:
               banda scura con hairline nel colore della competizione, squadre con spina-colore, esito chiaro +
               CELEBRAZIONE scalata sull'importanza (coriandoli sui big win, curva citata; il titolo ha la sua cerimonia). */}
+          {typeof _F2794==='function'&&_F2794()&&<style>{POST2797}</style>}
           <div data-scheda200="1" style={_v200(0)}>
           {(()=>{
             const _hWon=winning||(_drawShootout&&_shootoutWon);
@@ -15384,7 +15391,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             <div style={{display:"flex",alignItems:"center",gap:14,padding:_g202()?"8px 12px":"12px 14px",background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,textAlign:"left"}}>{/* [giro 202] pagella piu' bassa */}
               <div className="cpm-num" data-cpm="pagella2238" style={{fontSize:_g202()?36:46,fontWeight:900,color:rcInk,lineHeight:1,flexShrink:0}}>{_g2238()?String(rating).replace(".",","):rating}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontSize:FS.small,fontWeight:700,color:rcInk,marginBottom:_g202()?4:6,..._g202()?{display:"flex",alignItems:"baseline",gap:8}:{}}}>{_g202()&&<span style={{color:TH.muted,letterSpacing:1}}>PAGELLA</span>}{/* [giro 202] l'etichetta entra nel riquadro */}<span>{rating>=9?"Prestazione storica!":rating>=8?"Eccellente!":rating>=7?"Buona partita":rating>=6?"Sufficiente":"Da migliorare"}</span></div>
+                <div style={{fontSize:FS.small,fontWeight:700,color:rcInk,marginBottom:_g202()?4:6,..._g202()?{display:"flex",alignItems:"baseline",gap:8}:{}}}>{_g202()&&<span style={{color:TH.muted,letterSpacing:1}}>{typeof _F2794==='function'&&_F2794()?"Pagella":"PAGELLA"}</span>}{/* [giro 202] l'etichetta entra nel riquadro */}<span>{rating>=9?"Prestazione storica!":rating>=8?"Eccellente!":rating>=7?"Buona partita":rating>=6?"Sufficiente":"Da migliorare"}</span></div>
                 <div style={{height:6,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.round(rating*10)}%`,background:rc,borderRadius:RAD.pill,transition:"width .5s"}}/></div>
                 <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.faint,marginTop:3}}><span>4.0</span><span>10.0</span></div>
               </div>
@@ -15408,7 +15415,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             </div>}
             {/* Sprint 113 — Key match events timeline */}
             {matchEvents.length>0&&<div style={{marginTop:10,textAlign:"left"}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:4}}>MOMENTI CHIAVE</div>
+              <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:4}}>{typeof _F2794==='function'&&_F2794()?"Momenti chiave":"MOMENTI CHIAVE"}</div>
               <div data-cpm="momenti202" style={_g224()?{display:"flex",flexDirection:"column",gap:4}:_g202()?{columnCount:matchEvents.length>2?2:1,columnGap:12}:{display:"flex",flexDirection:"column",gap:3}}>{/* [giro 202] su due colonne (da tre momenti in su), in ordine di minuto: prima la sinistra poi la destra, righe compatte */}
                 {matchEvents.map((ev,i)=><div key={i} style={{display:"flex",gap:6,alignItems:_g202()?"baseline":"center",..._g202()?{lineHeight:1.25,gap:4,breakInside:"avoid",marginBottom:3}:{},fontSize:FS.caption,color:semTesto945(ev.type==="player_goal"||ev.type==="player_assist"?TH.success:ev.type==="opp_goal"?TH.danger:ev.type==="red"?"#f59e0b":TH.muted,TH.surface3)/* [7.976.0 A19] TH.success (#16a34a) su bianco misurava 3,30:1: l'inchiostro scurito della stessa famiglia e' #166534, 7,13:1. L'ambra del rosso (#f59e0b, 2,15:1) non era nel campione misurato ma era rossa lo stesso */}}>
                   <span style={{fontSize:FS.caption,fontWeight:700,minWidth:22,color:TH.faint}}>{ev.min}'</span>
