@@ -4901,7 +4901,12 @@ function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-vel
 function Filo2794({player,chiave,onCalendario,destra}){
   const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
   const per={};(player.calendar||[]).forEach(m=>{if(m&&m.week>=1&&m.week<=38)(per[m.week]=per[m.week]||[]).push(m);});
-  useEffect(()=>{setAp(null);try{const el=rif.current,q=el&&el.querySelector('[data-w="'+w+'"]');if(q)el.scrollLeft=Math.max(0,q.offsetLeft-el.offsetLeft-(el.clientWidth-q.offsetWidth)/2);}catch(_e){}},[w,player.season]);
+  /* la settimana di adesso al centro: si misura a schermo e si rimette a posto se la striscia cambia misura (dopo un'intervista a tutto schermo
+     mostrava le settimane 32-38) */
+  useEffect(()=>{setAp(null);const el=rif.current;if(!el)return;let toccata=false;
+    const centra=()=>{try{const q=el.querySelector('[data-w="'+w+'"]');if(!q||toccata)return;const a=q.getBoundingClientRect(),b=el.getBoundingClientRect();if(!(b.width>0))return;const z=b.width/(el.offsetWidth||b.width);el.scrollLeft=Math.max(0,Math.round(el.scrollLeft+((a.left+a.width/2)-(b.left+b.width/2))/z));}catch(_e){}};
+    const m=()=>{toccata=true;};el.addEventListener("pointerdown",m);centra();const t=[80,400,1200].map(x=>setTimeout(centra,x));let ro=null;try{ro=new ResizeObserver(centra);ro.observe(el);}catch(_e){}
+    return()=>{t.forEach(clearTimeout);el.removeEventListener("pointerdown",m);if(ro)ro.disconnect();};},[w,player.season]);
   const chi=(m)=>{const c=CLUBS.find(x=>x.id===m.opponentId);return c?c.a:String(m.opponentName||"?").replace(/^(FC|AC|AS|US|SC)\s+/i,"").slice(0,3).toUpperCase();};
   const col=(r)=>r.won?"#4ade80":r.drew?"#e5e7eb":"#fca5a5";
   const sel=ap&&per[ap]||null,vt=m=>{const h=(player.matchHistory||[]).find(x=>x&&x.week===m.week&&(x.season==null||x.season===(player.season||1))&&(!x.opponent||x.opponent===m.opponentName)&&+x.rating>0);return h?(+h.rating).toFixed(1).replace(".",","):"";};
