@@ -3977,7 +3977,7 @@ function ThreeMatchView(props){
 
   useEffect(()=>{
     const mount=mountRef.current;if(!mount)return;_t714('montaggio');
-    const _deb2482=!(typeof window!=='undefined'&&window.__CPM_NO_G2482);const _prima1840=_deb2482?new WeakSet():new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'){if(_deb2482)_prima1840.add(window[k]);else _prima1840.set(k,window[k]);}}catch(_e){}/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] la mappa nome→funzione teneva vive le funzioni della partita prima (e con loro la sua scena): ogni vista tratteneva la precedente. Un insieme debole riconosce la funzione senza trattenerla *//* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
+    const _deb2482=!(typeof window!=='undefined'&&window.__CPM_NO_G2482);const _primaO2482=new WeakSet();try{if(_deb2482)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&window[k]&&typeof window[k]==='object')_primaO2482.add(window[k]);}catch(_e){}/* [giro 2482c] i testimoni-oggetto che c'erano gia' al montaggio */const _prima1840=_deb2482?new WeakSet():new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'){if(_deb2482)_prima1840.add(window[k]);else _prima1840.set(k,window[k]);}}catch(_e){}/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] la mappa nome→funzione teneva vive le funzioni della partita prima (e con loro la sua scena): ogni vista tratteneva la precedente. Un insieme debole riconosce la funzione senza trattenerla *//* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
     // game coords (0-100) → mondo 3D: lunghezza su x (-50..50), larghezza su z (-34..34)
     const G2X=gx=>(gx-50)*1.0, G2Z=gy=>(gy-50)*0.68;
     // ORIENTAMENTO CAMPO — sorgente unica di verità: home attacca verso +x (porta avversaria a destra)
@@ -24931,6 +24931,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       };const _p3_219=()=>{
       try{_stacca2482(_F2482);}catch(_e2482){}
       try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
+      /* [giro 2482c · PO-2709] ogni testimone-oggetto nato durante questa partita (window.__CPM_*) resta ai soli valori semplici: il robot giocatore
+         ha trovato la scena della partita finita viva fino alla partita dopo da window.__CPM_FOLLA129.corpi2705 (una funzione della folla, giro 2705) */
+      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
       try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
