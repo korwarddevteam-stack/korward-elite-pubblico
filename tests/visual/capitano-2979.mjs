@@ -7,7 +7,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const srv = await startServer(), b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 384, height: 758 } }), pe = []; await installCdnRoutes(page); page.on('pageerror', e => pe.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(r => { if (r) window.__CPM_NO_G2979 = 1; window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; }, rosso);
+  await page.addInitScript(r => { if (r) window.__CPM_NO_G2979 = 1; window.__CPM_NO_G2981 = 1; window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CER_HOLD = true; }, rosso);
   await openMatch(page, srv.address().port); await sleep(2500); await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ name: 'COPPA NAZIONALE', kind: 'cup' }));
   await page.waitForFunction(() => window.__CPM_CER425 && window.__CPM_CER425.beatsD, null, { timeout: 30000 }).catch(() => {}); await sleep(1500);
   await page.evaluate(() => { const C = window.__CPM_CER425; window.__K2979 = []; window.__CPM_CERT_SET = C.beatsD[0] + 0.1; const f = () => { const P = window.__CPM_PREMIO23; if (P && P.capitano) window.__K2979.push([P.beat, P.maniY, P.gesto]); requestAnimationFrame(f); }; f(); });

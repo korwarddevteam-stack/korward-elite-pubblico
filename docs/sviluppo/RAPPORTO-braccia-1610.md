@@ -966,3 +966,15 @@ Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-co
 Rosso rifatto da solo: 1 campione su 61 (eroe all'ingresso in campo) con omero/statura 0,1652 contro il tetto 0,165 messo al giro 2977.
 L'osso e' 0,147 della statura; la statura misurata si accorcia durante la corsa. Tetto portato a 0,17 (persona vera circa 0,18).
 Rifatto: verde, i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Il gioco non cambia.
+
+## Giro 2981 · PO-3208 (26/12) — braccia e mani dell'eroe quando esulta
+
+Antonio, guardando il video della campagna: «Occhio a braccia e mani, sembra offeso l'eroe». Le scene sono «GOOOL!» e «Lo stadio esplode». Causa nel gioco, non nel montaggio: l'urlo (`pugni577`) aveva mani aperte e gomiti larghi, dopo il gol partiva `fiato577` (mani sui fianchi, testa bassa), nell'abbraccio il braccio vicino al compagno restava appeso sul fianco e l'altro era dritto a mano aperta.
+
+- src/12: `K2981` (urlo a pugni raccolti, respiro dopo il gol a testa alta, applauso davanti al petto), dita chiuse (`_chiudi2981`, `_dita2981`), pugno alto a gomito piegato (`_pugno2677`), pugno al petto (`_petto2981`), mano attorno alla vita che si ferma a meta' schiena. La posa delle mani sui fianchi resta solo per chi ha sbagliato (`sconforto577`). Rosso `__CPM_NO_G2981`.
+- Guardiano nuovo `pugni-2981` (verde + `:rosso`).
+- Guardiani adattati: `abbraccio-1279` (nell'urlo il marcatore non alza piu' le braccia: si giudica il totale), `abbraccio-2676` (la mano dell'eroe non e' piu' dietro il compagno: la giudica pugni-2981), `fiato-2121` (accetta `sconforto577` dopo un errore); ai bracci rossi di `applauso-1582`, `capitano-2979`, `vita-2677`, `abbraccio-1279` si aggiunge la bandiera 2981.
+- Verdi: pugni-2981, coro-2679, festa-2678, braccia-tese-3008, fiato-2121, omero-2977, polsi-festa-2980, spalle-146, capitano-2979, applauso-1582, cielo-1583, esultanze-577, esultanze-637, rigore-reazione-1628, protesta-2124, aereo-2381, coppa-capitano-2122, coppa-in-mano-1711, spalle-2680, scambio-1025, mappa-unica, test:logic 81/0. I dieci da applauso-1582 a scambio-1025 sono stati girati prima dell'ultimo ritocco (altezza del pugno, mano alla vita).
+- Rossi che ci sono anche senza questo giro: `abbraccio-2676` (mano del compagno -0,08), `vita-2677` (sguardo dei compagni 39 con la bandiera spenta, soglia 35; piedi), `fiato-2683` (nessuna clip da giudicare).
+- Instabili: `abbraccio-1279` badge_tap (dipende da quali compagni arrivano: verde 4 volte su 6 qui, 5 su 8 sulla versione online, dove arriva a 0,45), `abbraccio-raccordo-2688` (il braccio rosso 2689 non e' caduto; il verde e' 0 e 0).
+- Non girati: gate completo, partita-vera.

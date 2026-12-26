@@ -19,7 +19,7 @@ const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; if (r) { window.__CPM_NO_G1279 = 1; window.__CPM_NO_G2676 = 1; window.__CPM_NO_G2679 = 1; } }, rosso);/* [giro 2679] nel coro l'eroe ora alza un pugno solo (pugni577) e non le due braccia: il difetto delle braccia dentro a braccia alzate torna solo col coro di prima *//* [giro 2676] chi sta di fianco all'eroe ora gli passa il braccio dietro la schiena (_cingi2676) e non entra piu' nell'abbraccio petto contro petto: il difetto di prima si riproduce solo spegnendo anche quello */
+  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G637W = {}; window.__CPM_G651W = {}; if (r) { window.__CPM_NO_G1279 = 1; window.__CPM_NO_G2676 = 1; window.__CPM_NO_G2679 = 1; window.__CPM_NO_G2981 = 1; } }, rosso);/* [giro 2679] nel coro l'eroe ora alza un pugno solo (pugni577) e non le due braccia: il difetto delle braccia dentro a braccia alzate torna solo col coro di prima *//* [giro 2676] chi sta di fianco all'eroe ora gli passa il braccio dietro la schiena (_cingi2676) e non entra piu' nell'abbraccio petto contro petto: il difetto di prima si riproduce solo spegnendo anche quello */
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 140)));
   await openMatch(page, port, { name: rosso ? 'Abbr1279r' : 'Abbr1279' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
@@ -47,9 +47,9 @@ const out = {};
 for (const br of BR) { const rosso = br === 'rosso'; console.log(`\n── ${rosso ? 'ROSSO __CPM_NO_G1279' : 'VERDE'} ──`); out[br] = await braccio(rosso); }
 await Promise.race([b.close(), sleep(5000)]); srv.close(); console.log('');
 if (out.verde) { const v = out.verde.ris;
-  ok(v.length === 2 && v.every(r => r.fine && r.n >= 20 && r.nsu >= 10), `VERDE giudicato: ${v.map(r => `${r.pick} fine ${r.fine} fotogrammi ${r.n} a braccia alzate ${r.nsu}`).join(' · ')}`);
-  ok(v.length === 2 && v.every(r => r.bs >= 10), `VERDE mani abbassate attive: ${v.map(r => r.bs).join(', ')} (>= 10)`);
-  ok(v.length === 2 && v.every(r => r.qsu != null && r.qsu <= 0.20 && r.q <= 0.35), `VERDE braccia dentro le braccia del marcatore: alzate ${v.map(r => r.qsu).join(', ')} (<= 0,20) · tutta l'esultanza ${v.map(r => r.q).join(', ')} (<= 0,35)`);
+  ok(v.length === 2 && v.every(r => r.fine && r.n >= 20 && (r.nsu >= 10 || r.pick === 'run_to_crowd'))/* [giro 2981] qui il marcatore urla coi pugni raccolti: non alza piu' le braccia */, `VERDE giudicato: ${v.map(r => `${r.pick} fine ${r.fine} fotogrammi ${r.n} a braccia alzate ${r.nsu}`).join(' · ')}`);
+  ok(v.length === 2 && v.every(r => r.bs >= 10 || r.nsu === 0), `VERDE mani abbassate attive: ${v.map(r => r.bs).join(', ')} (>= 10)`);
+  ok(v.length === 2 && v.every(r => (r.nsu === 0 || (r.qsu != null && r.qsu <= 0.20)) && r.q <= 0.35), `VERDE braccia dentro le braccia del marcatore: alzate ${v.map(r => r.qsu).join(', ')} (<= 0,20) · tutta l'esultanza ${v.map(r => r.q).join(', ')} (<= 0,35)`);
   ok(!out.verde.errors.length, `VERDE pageerror ${out.verde.errors.length}${out.verde.errors.length ? ': ' + out.verde.errors[0] : ''}`); }
 if (out.rosso) { const r = out.rosso.ris;
   ok(r.length === 2 && r.every(x => x.fine && x.nsu >= 10 && x.qsu >= 0.5), `ROSSO cade: braccia dentro a braccia alzate ${r.map(x => x.qsu).join(', ')} (>= 0,50) su ${r.map(x => x.nsu).join(', ')} fotogrammi`); }
