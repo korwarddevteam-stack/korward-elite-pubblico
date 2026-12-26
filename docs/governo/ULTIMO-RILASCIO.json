@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.752",
-  "precedente": "7.999.751",
-  "quando": "2026-12-26T19:59:33Z",
+  "versione": "7.999.753",
+  "precedente": "7.999.752",
+  "quando": "2026-12-26T20:41:24Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2963, 2974, 3025: «Si entra in campo» è più rapido (dal tocco all'ingresso 12,8 s contro 17 s, la percentuale non si ferma più per 3-5 s e arriva a 100); la musica resta compressa e si decodifica solo quando suona (audio in memoria da 113 a 25 MB); vista di lato la barba resta folta fino all'orecchio e del colore della figurina, senza macchia arancione",
+  "nota": "giri 2964, 2986b, 3054-3055: nei soli momenti salienti il campo 2D fra due azioni dura meno (il 2986 allungava la partita di 43 s, ora circa 20); la stessa partita sceglie le stesse schede di riserva a ogni velocità del telefono; i giocatori lontani si aggiornano a turno (al massimo 16-18 corpi per fotogramma invece di 23 e 4 alternati); i capelli scuri dei giocatori stempiati non escono più castani o grigi",
   "data": "2026-12-21T12:10:00Z"
 }
