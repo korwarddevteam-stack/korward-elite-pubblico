@@ -1,8 +1,8 @@
 /* [giro 2437 · PO-2664] guardiano: i voti muovono la fiducia del mister (votiFid2437, src/17) e il ruolo ha un posto minimo dal margine
    ovr-prestigio (calcSquadRole, src/08). Scelta di Antonio 25/12 20:08 «Voti e posto minimo».
-   A  voti: 5 partite nuove a 7,6 → +5; a 6,8 → +1; a 5,0 → -6; a 6,2 → 0; senza rating/non convocato → 0; Primavera non toccata;
+   A  voti: 5 partite nuove a 7,6 → +3; 4 a 7,2 → +1; 6,8 → 0; a 5,0 → -6; a 6,2 → 0; senza rating/non convocato → 0; Primavera non toccata;
       al primo passaggio (senza contatore) niente arretrati; cambio stagione = si riparte dal contatore, nessun salto.
-   B  posto minimo: ovr 91 fiducia 5 in club da 99 (margine -8) → almeno rotazione; ovr 91 in club da 85 (+6) → titolare;
+   B  posto minimo (mai titolare, evita solo la Primavera): ovr 91 fiducia 5 in club da 99 (margine -8) → almeno riserva; margine >= -3 → rotazione;
       ovr 70 in club da 99 (-29) → primavera con fiducia 5; Primavera sempre primavera.
    C  pagina vera: una partita giocata da 8,0 con fiducia 40 la alza, ma il tetto dei risultati (giro 2099) la ferma: con 6 gare a 7,6 e 0 gol il tetto e' 94.
    Rosso window.__CPM_NO_G2437: i voti non muovono nulla e il ruolo torna a dipendere dalla sola fiducia. */
@@ -25,13 +25,13 @@ async function braccio(rosso) {
   const U = await page.evaluate(() => { const mh = (r, n) => Array.from({ length: n }, () => ({ rating: r, goals: 0 }));
     const b = (h, extra) => ({ proStatus: 'pro', season: 1, week: 10, coachTrust: 50, fidN2437: { s: 1, n: 0 }, matchHistory: h, ...(extra || {}) });
     const t = p => votiFid2437(p).coachTrust;
-    return { alta: t(b(mh(7.6, 5))), media: t(b(mh(6.8, 5))), bassa: t(b(mh(5.0, 5))), neutra: t(b(mh(6.2, 5))),
+    return { alta: t(b(mh(7.6, 5))), media: t(b(mh(7.2, 4))), neutra2: t(b(mh(6.8, 5))), bassa: t(b(mh(5.0, 5))), neutra: t(b(mh(6.2, 5))),
       senzaVoto: t(b([{ rating: null }, { nonConvocato: true, rating: 7.8 }, { squalificato: true, rating: 7.8 }])),
       prim: t(b(mh(7.6, 5), { proStatus: 'u18' })), primoPassaggio: votiFid2437({ proStatus: 'pro', season: 1, coachTrust: 50, matchHistory: mh(7.6, 9) }).coachTrust,
       stagione: votiFid2437({ ...b(mh(7.6, 3)), season: 2 }).coachTrust, secondoGiro: (() => { const p1 = votiFid2437(b(mh(7.6, 5))); return votiFid2437(p1).coachTrust; })(),
       r1: calcSquadRole({ proStatus: 'pro', ovr: 91, coachTrust: 5, club: { p: 99 }, matchHistory: [] }), r2: calcSquadRole({ proStatus: 'pro', ovr: 91, coachTrust: 5, club: { p: 85 }, matchHistory: [] }),
       r3: calcSquadRole({ proStatus: 'pro', ovr: 70, coachTrust: 5, club: { p: 99 }, matchHistory: [] }), r4: calcSquadRole({ proStatus: 'u18', ovr: 95, coachTrust: 90, club: { p: 60 }, matchHistory: [] }),
-      r5: calcSquadRole({ proStatus: 'pro', ovr: 91, coachTrust: 5, club: { p: 91 }, matchHistory: [] }) }; });
+      r5: calcSquadRole({ proStatus: 'pro', ovr: 91, coachTrust: 5, club: { p: 91 }, matchHistory: [] }), r6: calcSquadRole({ proStatus: 'pro', ovr: 91, age: 33, coachTrust: 5, club: { p: 91 }, matchHistory: [] }) }; });
   /* C: pagina vera. Il contatore si arma al primo giro, poi arrivano 6 partite a 7,6 */
   await page.evaluate(() => window.__CPM_CAREER.patch({ coachTrust: 40 })); await sleep(1500);
   const arm = await page.evaluate(() => window.__CPM_CAREER.snapshot().fidN2437 || null);
@@ -42,20 +42,22 @@ async function braccio(rosso) {
 const V = await braccio(false), R = await braccio(true);
 console.log('verde', JSON.stringify(V)); console.log('rosso', JSON.stringify(R));
 const u = V.U, ord = ['primavera', 'riserva', 'rotazione', 'titolare', 'leader'];
-if (u.alta !== 55) fail.push(`A: 5 partite a 7,6 → +5 (${u.alta})`);
-if (Math.abs(u.media - 51) > 0.01) fail.push(`A: 5 partite a 6,8 → +1 (${u.media})`);
+if (Math.abs(u.alta - 53) > 0.01) fail.push(`A: 5 partite a 7,6 → +3 (${u.alta})`);
+if (Math.abs(u.media - 51) > 0.01) fail.push(`A: 4 partite a 7,2 → +1 (${u.media})`);
+if (u.neutra2 !== 50) fail.push(`A: voti 6,8 (il voto neutro di difficolta-156) non spostano nulla (${u.neutra2})`);
 if (Math.abs(u.bassa - 44) > 0.01) fail.push(`A: 5 partite a 5,0 → -6 (${u.bassa})`);
 if (u.neutra !== 50) fail.push(`A: voti 6,2 → 0 (${u.neutra})`);
 if (u.senzaVoto !== 50) fail.push(`A: senza voto / non convocato / squalificato → 0 (${u.senzaVoto})`);
 if (u.prim !== 50) fail.push(`A: la Primavera non e' toccata (${u.prim})`);
 if (u.primoPassaggio !== 50) fail.push(`A: al primo passaggio niente arretrati (${u.primoPassaggio})`);
 if (u.stagione !== 50) fail.push(`A: cambio stagione = si riparte, nessun salto (${u.stagione})`);
-if (u.secondoGiro !== 55) fail.push(`A: rilanciare senza nuove partite non conta due volte (${u.secondoGiro})`);
-if (ord.indexOf(u.r1) < 2) fail.push(`B: ovr 91 in club da 99 con fiducia 5 almeno rotazione (${u.r1})`);
-if (ord.indexOf(u.r2) < 3) fail.push(`B: ovr 91 in club da 85 titolare (${u.r2})`);
+if (Math.abs(u.secondoGiro - 53) > 0.01) fail.push(`A: rilanciare senza nuove partite non conta due volte (${u.secondoGiro})`);
+if (ord.indexOf(u.r1) < 1) fail.push(`B: ovr 91 in club da 99 con fiducia 5 almeno riserva, mai primavera (${u.r1})`);
+if (ord.indexOf(u.r2) < 2 || ord.indexOf(u.r2) > 2) fail.push(`B: ovr 91 in club da 85 con fiducia 5: rotazione, mai titolare dal solo posto minimo (${u.r2})`);
 if (u.r3 !== 'primavera') fail.push(`B: ovr 70 in club da 99 con fiducia 5 resta primavera (${u.r3})`);
 if (u.r4 !== 'primavera') fail.push(`B: la Primavera resta primavera (${u.r4})`);
-if (ord.indexOf(u.r5) < 3) fail.push(`B: margine 0 titolare (${u.r5})`);
+if (u.r6 !== 'primavera') fail.push(`B: da 31 anni (in calo) niente posto minimo (${u.r6})`);
+if (u.r5 !== 'rotazione') fail.push(`B: margine 0 con fiducia 5: rotazione (${u.r5})`);
 if (!(V.P > 40 && V.P <= 55)) fail.push(`C: pagina vera: 6 partite a 7,6 con fiducia 40 la alzano ma il tetto 2099 la ferma a 55 (${V.P}, contatore ${JSON.stringify(V.arm)})`);
 if (R.U.alta !== 50 || R.U.r1 !== 'primavera' || R.P !== 40) fail.push(`rosso: senza il giro 2437 i voti non contano e il ruolo e' solo fiducia (${R.U.alta}/${R.U.r1}/${R.P})`);
 await br.close(); srv.close();
