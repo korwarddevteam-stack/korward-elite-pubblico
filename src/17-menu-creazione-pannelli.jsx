@@ -2844,6 +2844,15 @@ function tettoFid2099(p){const M=((p&&p.matchHistory)||[]).filter(m=>m&&m.rating
    <=6,0 -0,3 · <=5,5 -0,8 · <=5,0 -1,2 (tetto dei risultati del giro 2099 invariato: frenoFid2099 lo applica a ogni rialzo). Si legge da
    matchHistory, quindi vale per partita dal vivo, simulata e della Nazionale, senza toccare i punti in cui la partita si chiude. Al primo
    passaggio (salvataggi vecchi) si contano solo le partite gia' presenti come viste: niente arretrati. Rosso __CPM_NO_G2437 = come prima. */
+/* [giro 2884 · PO-3111, scelta del coordinatore] dopo un cambio di club (prestito compreso) niente altre offerte di trasferimento fino alla finestra successiva
+   (finestre: sett. 1-5 e 19-23; «fase» = stagione*2 + (sett>=19)). Il cambio si riconosce dal club visto l'ultima volta (`clubVisto2884`): un salvataggio
+   senza il campo lo scrive e non blocca nulla. Spento con window.__CPM_NO_G2884. Ritorna {blocca, patch}. */
+function bloccoCambio2884(p,wk){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2884)return {blocca:false,patch:null};
+  const id=p&&p.club&&(p.club.id||p.club.n);if(!id)return {blocca:false,patch:null};
+  const s=p.season||1,w=wk||p.week||1,fase=s*2+(w>=19?1:0);const v=p.clubVisto2884;
+  if(!v)return {blocca:false,patch:{clubVisto2884:{id,fase:-1}}};
+  if(v.id!==id)return {blocca:true,patch:{clubVisto2884:{id,fase}}};
+  return {blocca:v.fase===fase,patch:null};}catch(_e){return {blocca:false,patch:null};}}
 function votiFid2437(p){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2437||window.__CPM_NO_G2437V))return p;}catch(_e){}
   if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
   if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
