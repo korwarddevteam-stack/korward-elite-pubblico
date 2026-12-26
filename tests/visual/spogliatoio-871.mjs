@@ -23,11 +23,12 @@ import fs from 'node:fs';
 const OUT = new URL('./out/spogliatoio-871/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const CLUB = { id: 'liv', n: 'FC Merseyside', a: 'MER', p: 80, c: '#dc2626', c2: '#f5f5f5', nat: '🏴', lg: 'Premier Division' };
 const AP = { campDone: true, presidentModalSeason: 3, jerseyNumSeason: 3, drawSeen: 3, mercatoSeen: 3, presentSeason: 3 };
+/* [giro 3062 PO-3289] fiducia di partenza 40: dal giro 2099 senza voti recenti i rialzi si fermano a 55, e partendo da 70 le risposte non la muovevano piu' */
 function salva(over = {}) {
   const s = 78;
   return { name: 'Guardiano Spogliatoio', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 8, weekLived: false, age: 27, ovr: s, tutorialDone: true, position: 'CEN',
     club: CLUB, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
-    form: 70, morale: 70, fatigue: 10, coachTrust: 70, teamChemistry: 60, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], matches: 0, goals: 0, assists: 0, bankBalance: 80000, u18Seasons: 1,
+    form: 70, morale: 70, fatigue: 10, coachTrust: 40, teamChemistry: 60, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], matches: 0, goals: 0, assists: 0, bankBalance: 80000, u18Seasons: 1,
     history: [], worldMemory: [], rival: null, totalMatches: 120, totalGoals: 20, log: [], diary: [], sagas: {}, ...AP, ...over };
 }
 async function apri(browser, port, player, flags, vw = 412) {

@@ -218,7 +218,10 @@ async function avvia(page) {
 /* (F) prime stagioni memorabili: S.1 → milePool ≥5 · primo anno pro → ≥5 · meta' carriera → 0 */
 {
   const casi = [
-    ['S.1', { season: 1, week: 6, age: 17, proStatus: 'u18', presidentModalSeason: 1, jerseyNumSeason: 1, drawSeen: 1, mercatoSeen: 1, presentSeason: 1, seasonPledge: { season: 1, tone: 'equilibrato' }, history: [] }, (n) => n >= 5],
+    ['S.1', { season: 1, week: 6, age: 17, proStatus: 'u18', presidentModalSeason: 1, jerseyNumSeason: 1, drawSeen: 1, mercatoSeen: 1, presentSeason: 1, seasonPledge: { season: 1, tone: 'equilibrato' }, history: [],
+      /* [giro 3062 PO-3289] la busta paga e' passata al primo anno da pro (giro 1601) e «il bar» aspetta la prima chiamata in prima squadra (giro 1602):
+         il ragazzo di questa prova e' gia' stato chiamato una volta, la soglia resta 5 */
+      ps153: { s: 1, chiamate: 1, presenze: 0, gol: 0, assist: 0, ultimaW: 5, conv: null, partite: [] } }, (n) => n >= 5],
     ['primo pro', { season: 6, week: 6, age: 19, proSeason: 6 }, (n) => n >= 5],
     ['metà carriera', { season: 6, week: 6, age: 27, proSeason: 2 }, (n) => n === 0],
   ];
