@@ -828,3 +828,7 @@ Guardiano `vivaio-piedi-2837` per tutti e due; verdi anche ombre-1029 e gala-102
 
 ## Giro 2839 / PO-3066 · Pullman: il viso dell'autista non e' piu' bianco
 La compensazione era tarata col testimone che inquadra la bocca, in ombra dietro il parabrezza: sul fotogramma del giocatore, di profilo, il viso usciva 200,186,167 contro 209,143,113 della figurina (quasi bianco) a tutte e tre le ore. Rimisurato a schermo: notte 173,126,105, giorno 183,136,110, tramonto 182,126,105. Guardiano `viso-autista-2839` (rosso `__CPM_NO_G2839`); verde anche pullman-1362. Foto `autista-viso-2839-prima-dopo.jpg` (la prima e' la vecchia, poi notte, giorno, tramonto).
+
+## Giro 2868 / PO-3095 · Da solo con la casa o l'auto nuova: viso alto, gomiti morbidi
+Chi non ha compagna ne' padre in scena stava sull'attenti: viso 25° verso il basso, braccia tese (176-178°), caviglie a 27 cm. Ora guarda le chiavi e a 2,4 s alza il viso (10°), gomiti 152-160° (quota del polso calcolata sulla lunghezza del braccio), caviglie a 19 cm; con la famiglia il viso e' piu' alto (forza 0,72). Guardiano `chiavi-solo-2868` (rosso `__CPM_NO_G2868`); verde braccia-vita-2570. Foto `chiavi-solo-2868-prima-dopo.jpg`.
+Fuori ambito, trovato: autista-2450 rosso sulla PARATA (0 punti di scocca letti nel braccio verde): questo giro e il 2839 non toccano la parata.
