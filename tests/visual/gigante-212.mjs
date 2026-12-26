@@ -69,7 +69,7 @@ async function nuovaPagina(v, init) {
   const ctx = await b.newContext({ viewport: { width: VP[v].width, height: VP[v].height }, deviceScaleFactor: 1, isMobile: !!VP[v].isMobile, hasTouch: !!VP[v].hasTouch, serviceWorkers: 'block' });
   await installCdnRoutes(ctx); const page = await ctx.newPage(); if (+process.env.CPM_CPU_LENTO > 1) { /* [giro 435] solo misura: CPU rallentata come un runner conteso */ const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_CPU_LENTO }); } const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(o => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_G212W = []; window.__CPM_G212MAX = 3000; if (o.rb) window.__CPM_NO_G212B = 1; if (o.r) { window.__CPM_NO_G212 = 1; window.__CPM_NO_G206 = 1; }/* [7.999.195 madre] dopo l'unione col giro 206 il gigante ha due correzioni (212 causa, 206 rete di sicurezza): il rosso le spegne entrambe */
-    try { localStorage.setItem('cpm-intro-seen', '1'); if (o.ls) for (const k in o.ls) localStorage.setItem(k, o.ls[k]); } catch (e) {} }, { r: ROSSO, rb: ROSSO_BIMBI, ls: init || null });
+    window.__CPM_NO_G2995 = 1;/* [giro 2995] qui si giudica la scena 3D dell'apertura di prima (ritirata) */ try { localStorage.setItem('cpm-intro-seen', '1'); if (o.ls) for (const k in o.ls) localStorage.setItem(k, o.ls[k]); } catch (e) {} }, { r: ROSSO, rb: ROSSO_BIMBI, ls: init || null });
   return { ctx, page, errs };
 }
 async function carriera(page, sv) {

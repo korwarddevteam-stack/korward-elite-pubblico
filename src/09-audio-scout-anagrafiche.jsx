@@ -170,7 +170,12 @@ const AudioMgr=(function(){
   const _cat149=k=>/^(ball|gk)\./.test(k)?'match':/^ref\./.test(k)?'referee':/^crowd\./.test(k)?'crowd':/^music\./.test(k)?'music':'sfx';
   const _buf149={};let _seed149=0;const _cnt149={},_last149={},_plays149={};
   function _pick149(k,n){const c=_cnt149[k]=(_cnt149[k]|0)+1;let i=(hashStr(k+'|'+_seed149+'|'+c)>>>0)%n;if(n>1&&i===_last149[k])i=(i+1)%n;_last149[k]=i;return i;}
-  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_tryFetchDecode([A149+n+'.ogg',A149+n+'.mp3'],0,buf=>{(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
+  /* [giro 3003] i suoni si scaricano a due per volta (prima tutti insieme, ~3,7 MB): interfaccia e musica del menu, poi pallone e arbitro, poi il resto. In partita la coda si apre. */
+  const _coda3003=[];let _vivi3003=0;
+  const _ord3003=k=>/^(ui|notify|week)\./.test(k)?0:k==='music.home'?1:/^(ball|gk|ref)\./.test(k)?2:/^crowd\./.test(k)?3:4;
+  function _svuota3003(){while(_coda3003.length&&(inMatch||_vivi3003<2)){const j=_coda3003.shift();_vivi3003++;_tryFetchDecode(j.urls,0,j.ok,()=>{_vivi3003--;_svuota3003();});}}
+  function _carica3003(k,urls,ok){if(typeof _g3000==='function'&&_g3000(3003))_coda3003.push({o:_ord3003(k),urls,ok});else _tryFetchDecode(urls,0,ok);}
+  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_carica3003(k,[A149+n+'.ogg',A149+n+'.mp3'],buf=>{(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
       if(k==='music.home'&&_g430On()&&!inMatch&&!_cer161&&(_intro430||_MENU430.test(String(_curPhase))))musicStart('home');/* [giro 430] il file arriva dopo lo sblocco: parte appena decodificato */
       if(k==='crowd.bed'&&inMatch&&bed&&!bed.g172&&!_matchHushed)_swapBed172();/* [giro 172] il letto vero arriva dopo l'avvio: passa ai grani in dissolvenza */});});});}
   function _play149(name,mul,catOver){
@@ -187,14 +192,15 @@ const AudioMgr=(function(){
       _plays149[k]=(_plays149[k]|0)+1;if(k!==name)_plays149[name]=(_plays149[name]|0)+1;return true;}catch(_e){return false;}
   }
   const _urlBufs={};let _samplesTried=false;
-  function _tryFetchDecode(urls,i,onOk){
-    if(!ctx||i>=urls.length)return;
-    fetch(urls[i]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>ctx.decodeAudioData(ab)).then(buf=>onOk(buf)).catch(()=>_tryFetchDecode(urls,i+1,onOk));
+  function _tryFetchDecode(urls,i,onOk,fine){
+    if(!ctx||i>=urls.length){if(fine)fine();return;}
+    fetch(urls[i]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>ctx.decodeAudioData(ab)).then(buf=>{onOk(buf);if(fine){const f=fine;fine=null;f();}}).catch(()=>{if(fine!==null)_tryFetchDecode(urls,i+1,onOk,fine);});
   }
   function loadSamples(){
     if(_samplesTried||SILENT()||!ready)return;_samplesTried=true;
     if(_g149On())try{_load149();}catch(_e){}
-    try{Object.keys(URL_SFX).forEach(k=>{if(k==='crowd.roar'&&_g149On())return;const v=k==='crowd.bed'?_bedUrls238():URL_SFX[k];_tryFetchDecode(Array.isArray(v)?v:[v],0,buf=>{_urlBufs[k]=buf;if(k==='crowd.bed'&&inMatch&&bed&&!bed.real)_swapBedToReal();});});}catch(_e){}
+    try{Object.keys(URL_SFX).forEach(k=>{if(k==='crowd.roar'&&_g149On())return;const v=k==='crowd.bed'?_bedUrls238():URL_SFX[k];_carica3003('z.'+k,Array.isArray(v)?v:[v],buf=>{_urlBufs[k]=buf;if(k==='crowd.bed'&&inMatch&&bed&&!bed.real)_swapBedToReal();});});}catch(_e){}
+    if(_coda3003.length){_coda3003.sort((a,b)=>a.o-b.o);dopoVolti3003(_svuota3003);}
   }
   function playSample(key,peak,cat,dur){
     if(!ready||!_urlBufs[key])return false;
