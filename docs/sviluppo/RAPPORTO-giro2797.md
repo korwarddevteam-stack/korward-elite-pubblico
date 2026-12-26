@@ -93,3 +93,12 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Tredicesima prova al buio (carriera nuova, 88 tocchi): 9 compiti su 10, facilita' 8, bellezza 7,5, uniformita' 7,5. Corretti: scelta del mister illeggibile, «Fallito · Troppo tardi» su tre righe, costo attaccato al testo, tasti diversi in Opzioni, salto di due aspetti, nomi tagliati in classifica, gol e assist nel dettaglio della settimana, consiglio gia' superato.
 - Verdi su GitHub su 049b9f33: partita-vera, career-critical, save-compat, griglia-mobile, replay, memoria-275, indietro-2797, filo-2794, affari-2796, squadra-2795, profilo-2810, coerenza-2943, twa-120. Verdi in locale su cf6d154e: filo-2794, salto-2797, profilo-2810, design-system, mappa-unica, tema-unico, test:logic.
 - Non girati: gate completo, treno grande. Rosso non spiegato: mister-578 (rosso anche sulla 738). avvio-233 rosso uguale su main.
+
+## «Impulsi senza grafica» (Antonio, 26/12 13:19) e ultime emoji
+
+- Causa: nel filo il velo delle finestre e' pieno (prima lasciava intravedere la Home): sopra un foglio corto restava mezza schermata vuota (misurato: fino al 44-50% dell'altezza).
+- `Quadro2797` (src/17), montato da `Modal` e `BottomSheet`: un luogo disegnato nei colori del club (spogliatoio, stadio, campo, citta', ufficio, scelto dal testo) e chi ti parla in grande (compagno, mister, procuratore, presidente o tu). Il disegno e' nel codice: c'e' dal primo fotogramma, niente file da caricare. Sul telefono tutte le finestre del filo sono fogli in basso. Il volto piccolo in testata sparisce quando c'e' quello grande.
+- Ritratti scontornati: tolta l'ombra grigia del fondo, spalle senza morsi, contorno morbido (guardati 40 volti).
+- Guardiano `quadro-2797` (misura la foto: striscia vuota piu' alta sotto il 22%, subito e a finestra ferma): verde 19 finestre su 19 (massimo 6%), rosso `__CPM_NO_G2797Q` 16 finestre su 19 vuote.
+- Emoji: tolte da sipari, tabellone LED, cartelli, logo della Home, avviso «Grafica 3D». Nessuna in partita e dopo partita. `coerenza-2943` legge anche le scritte fatte a mano nel codice.
+- Non girati: gate completo, partita-vera.
