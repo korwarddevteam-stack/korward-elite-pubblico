@@ -1947,7 +1947,7 @@ function mister2990(o){const{vinta,pari,voto,gol,assist,mai,elim,nat}=o;
   if(mai)return vinta?"Bella vittoria. Oggi eri in panchina: tieniti pronto.":"Oggi sei rimasto fuori. Allenati forte, il tuo momento arriva.";
   if(elim)return voto>=7.5?"Usciamo, ma tu hai dato tutto.":"Usciamo dal torneo. Fa male, dobbiamo reagire.";
   if(vinta)return voto>=8?(gol?"Giocate così ci portano lontano.":"Hai fatto girare tutta la squadra."):voto>=6.5?(gol||assist?"Bravo, sei stato decisivo.":"Buon lavoro, continua così."):"Abbiamo vinto, ma da te mi aspetto di più.";
-  if(pari)return voto>=7.5?"Un punto che porta la tua firma.":gol?"Il tuo gol vale un punto. Ci è mancato il secondo.":"Partita bloccata: serve più coraggio davanti.";
+  if(pari)return voto>=7.5?"Un punto che porta la tua firma.":gol?"Il tuo gol vale un punto. Ci è mancato il secondo.":assist?"Il tuo assist vale un punto. Ci è mancato il secondo gol.":"Partita bloccata: serve più coraggio davanti.";
   return voto>=7.5?"Tu ci hai provato fino alla fine.":gol?"Il tuo gol non è bastato. Dobbiamo fare meglio.":nat?"Serata storta. Torna al club e fatti trovare pronto.":"Sotto le aspettative. Domani si torna al lavoro.";}
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
