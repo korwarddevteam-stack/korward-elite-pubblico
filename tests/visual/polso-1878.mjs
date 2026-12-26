@@ -8,7 +8,7 @@ const FL = (process.env.CPM_FL || '').split(',').filter(Boolean);
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 async function scena(sc, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(([r, fl]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_NO_ESIT2112 = 1; window.__CPM_CINE = 1; if (r) { window.__CPM_NO_G1878 = 1; window.__CPM_NO_G2018 = 1; /* il giro 2018 ha tolto a monte la causa dei polsi oltre 90 a corpo steso */ } for (const f of fl) window[f] = 1; }, [rosso, FL]);
+  await page.addInitScript(([r, fl]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_NO_ESIT2112 = 1; window.__CPM_CINE = 1; if (r) { window.__CPM_NO_G2977 = 1; window.__CPM_NO_G1878 = 1; window.__CPM_NO_G2018 = 1; /* il giro 2018 ha tolto a monte la causa dei polsi oltre 90 a corpo steso */ } for (const f of fl) window[f] = 1; }, [rosso, FL]);
   const o = { gi: sc.gi };
   try {
     await openMatch(page, port); await sleep(800);
