@@ -1828,6 +1828,8 @@
     "svincolato-913": "node svincolato-913.mjs",
     "agente-cuore": "node agente-cuore.mjs",
     "cuore-2278": "node cuore-2278.mjs",
+    "carico-3033": "node carico-3033.mjs --guardia && (CPM_ROSSO3033=1 node carico-3033.mjs --guardia; test $? -eq 1)",
+    "carico-3033:tutte": "node carico-3033.mjs --tutte",
     "velo-2668": "node velo-2668.mjs",
     "parata-pulita-2757": "node parata-pulita-2757.mjs",
     "parata-pulita-2757:rosso": "node parata-pulita-2757.mjs --rosso",

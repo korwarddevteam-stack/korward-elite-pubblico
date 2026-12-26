@@ -5,6 +5,7 @@
      seconda  la stessa scena chiusa e riaperta nella stessa sessione;
      riapre   app chiusa e riaperta: modelli gia' sul telefono (il service worker li tiene), volti cotti sul disco.
    Il tempo va dal montaggio al primo fotogramma visibile: tela disegnata, nessuna schermata d'attesa sopra, nessun filtro nero.
+   Guardiano: npm run carico-3033 (verde e rosso) · npm run carico-3033:tutte (tutte le scene col loro limite).
    Uso: node carico-3033.mjs [scena|fam.chiave,...]  CPM_PAR=2 CPM_CPU=2 CPM_KBS=2000 CPM_PROF=1 (profilo) CPM_FASI=prima,seconda,riapre
         CPM_SITO_DIR=<cartella> per non ricostruire · CPM_FLAGS='{"__CPM_..":1}' · CPM_OUT=file.json */
 import http from 'node:http';
@@ -35,8 +36,16 @@ const SCENE = {
   bordocampo: ['BordoCampoStage876', { club: CLUB, coachName: 'Rinaldi' }], autografi: ['AutografiStage883', { club: CLUB, stagione: 1, gradino: 2, ...E, ...N }],
   sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', eroe: 'Marco Ferrante' }], zonamista: ['ZonaMista2048', { avatarId: 3, club: CLUB, jName: 'Laura Benni', eroe: 'Marco Ferrante' }],
 };
-const VITA = ['staff.prep1', 'staff.trainer2', 'staff.mental1', 'staff.piano-palla', 'inv.su', 'beni.casamare', 'vita.matrimonio', 'vita.nascita', 'vita.pallone', 'gente.murale', 'gente.accademia1', 'gente.campetto', 'tensione.contesta', 'tensione.lite', 'estate.vacanza', 'estate.preparazione', 'gente.campettoestate'];
-const scelte = process.argv[2] ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
+const VITA = ['staff.prep1', 'staff.trainer2', 'staff.mental1', 'staff.piano-palla', 'inv.su', 'beni.casamare', 'vita.matrimonio', 'vita.nascita', 'vita.pallone', 'gente.murale', 'gente.accademia1', 'gente.campetto', 'tensione.contesta', 'tensione.lite', 'estate.vacanza', 'estate.preparazione'];
+/* GUARDIANO: --guardia (cinque scene, le tre curate dai giri 3033-3035) o --tutte (ogni scena, nel treno grande). Due giudizi:
+     a contatore (non dipende dalla macchina): alla seconda apertura i programmi si trovano pronti, a gioco riaperto gli abiti si riprendono dal disco;
+     a tempo: ogni scena sta sotto il suo LIMITE in secondi. I limiti sono presi sul banco (CPU x2) con margine circa doppio sulla misura, e si allargano con
+     l'indice della macchina (un conto fisso in JavaScript, 1 = banco), mai si stringono.
+   CPM_ROSSO3033=1 spegne le tre correzioni: la prova deve bocciare il tempo e i contatori. */
+const GUARDIA = process.argv[2] === '--guardia', TUTTE = process.argv[2] === '--tutte', ROSSO = process.env.CPM_ROSSO3033 === '1';
+const IND0 = 87;/* ms del conto fisso sul banco del 26/12 */ const LIM = { prima: 40, seconda: 8, riapre: 30 }, LIM_S = { parata: { prima: 55, seconda: 18, riapre: 50 }, ritiro: { seconda: 12 }, autografi: { seconda: 11.5 }, 'gente.murale': { seconda: 11.5 }, 'tensione.contesta': { seconda: 11.5 }, 'vita.matrimonio': { seconda: 14 }, aereo: { seconda: 6 }, sorteggio: { prima: 8, seconda: 3, riapre: 8 } };
+const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}) };
+const scelte = GUARDIA ? (ROSSO ? ['autografi', 'gente.murale'] : ['autografi', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gz': 'application/gzip' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent((q.url || '/').split('?')[0]); if (p === '/') p = '/index.html'; const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { r.writeHead(403); return r.end(); } fs.readFile(fp, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' }); r.end(d); }); });
@@ -71,7 +80,7 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
   const out = { scena: nome, errori: [] };
   const pagina = async () => { const page = await ctx.newPage(); page.on('pageerror', e => out.errori.push(String(e.message).slice(0, 140)));
     await page.route(/^https?:\/\//, r => /^https?:\/\/localhost/.test(r.request().url()) ? r.fallback() : r.abort());
-    await page.addInitScript(f => { Object.assign(window, { __CPM_PRESENT: 1, __CPM_GLB: true, __CPM_TOD: 'night', __CPM_T196ON: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1, __CPM_SCENE2569: 1 }, f || {}); }, process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : null); await page.addInitScript(CRONO);
+    await page.addInitScript(f => { Object.assign(window, { __CPM_PRESENT: 1, __CPM_GLB: true, __CPM_TOD: 'night', __CPM_T196ON: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1, __CPM_SCENE2569: 1 }, f || {}); }, FLAGS); await page.addInitScript(CRONO);
     await page.goto(`http://localhost:${port}/?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1500);
     const cdp = await ctx.newCDPSession(page); if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); return [page, cdp]; };
   const misura = async (page, cdp, fase) => { tubo = { byte: 0, file: 0, ult: 0 }; const T0 = Date.now(); if (PROF) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); }
@@ -81,6 +90,7 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
     const L = (await page.evaluate(() => window.__L3033)).filter(x => x[0] >= w.t0 - 60 && x[0] < w.t0 + (w.vis ?? 1e9)); const s = x => x == null ? null : +(x / 1000).toFixed(1);
     const r = { vis: s(w.vis), tela: s(w.tela), primo: s(w.primo), corpi: s(w.corpi), rete: tubo.ult ? +((tubo.ult - T0) / 1000).toFixed(1) : 0, mb: +(tubo.byte / 1e6).toFixed(1), fermo: s(L.reduce((a, x) => a + x[1], 0)), fermoMax: s(Math.max(0, ...L.map(x => x[1]))), buco: s(w.buco) };
     const g1 = await page.evaluate(() => ({ ...window.__CPM_R3033 })); const a1 = await page.evaluate(() => ({ ...window.__CPM_G3034 })); r.abiti = [a1.dipinte | 0, a1.riprese | 0, a1.kb | 0];/* giacche dipinte, riprese dal magazzino (dall'apertura della pagina), kb */ r.prog = [(g1.link | 0) - (g0.link | 0), (g1.pronti | 0) - (g0.pronti | 0), s((g1.attesa || 0) - (g0.attesa || 0))];/* programmi compilati, trovati pronti, secondi ad aspettarli */
+    r.volti = await page.evaluate(() => { const g = window.__CPM_G3035; return g ? JSON.stringify(g) : ''; });
     if (PROF) r.prof = riassumi((await cdp.send('Profiler.stop')).profile, 0, w.vis ?? 1e9);
     if (process.env.CPM_FOTO) await page.screenshot({ path: `${process.env.CPM_FOTO}/${nome}-${fase}.jpg`, type: 'jpeg', quality: 70 }).catch(() => {});
     /* chi gioca guarda la scena: si chiude quando i volti hanno finito di arrivare (al massimo 25 s), non a meta' della loro preparazione */
@@ -90,5 +100,14 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
     if (FASI.includes('riapre')) { await page.close(); rete = false; [page, cdp] = await pagina(); out.riapre = await misura(page, cdp, 'riapre'); } } catch (e) { out.errore = String(e.message).slice(0, 200); }
   await ctx.close(); return out; }
 const R = [], coda = [...scelte]; const riga = r => r ? `${String(r.vis).padStart(5)} s (corpi ${r.corpi} · fermo ${r.fermo}/${r.fermoMax} · rete ${r.rete} ${r.mb} MB · dopo ${r.buco} · programmi ${r.prog.join('/')} · abiti ${r.abiti.join('/')})` : '-';
-await Promise.all(Array.from({ length: Math.min(PAR, coda.length) }, async () => { while (coda.length) { const r = await prova(coda.shift()); R.push(r); if (PROF) for (const f of FASI) if (r[f] && r[f].prof) console.log('   ' + r.scena + '/' + f + ' ' + r[f].prof.tot + ' ms: ' + r[f].prof.cat); console.log(`${r.scena.padEnd(22)} prima ${riga(r.prima)} | seconda ${riga(r.seconda)} | riapre ${riga(r.riapre)}${r.errore ? ' ERRORE ' + r.errore : ''}${r.errori.length ? ' PAGINA ' + r.errori[0] : ''}`); } }));
+await Promise.all(Array.from({ length: Math.min(PAR, coda.length) }, async () => { while (coda.length) { const r = await prova(coda.shift()); R.push(r); if (PROF) for (const f of FASI) if (r[f] && r[f].prof) console.log('   ' + r.scena + '/' + f + ' ' + r[f].prof.tot + ' ms: ' + r[f].prof.cat); if (process.env.CPM_VOLTI) for (const f of FASI) if (r[f]) console.log('   ' + r.scena + '/' + f + ' ' + r[f].volti);console.log(`${r.scena.padEnd(22)} prima ${riga(r.prima)} | seconda ${riga(r.seconda)} | riapre ${riga(r.riapre)}${r.errore ? ' ERRORE ' + r.errore : ''}${r.errori.length ? ' PAGINA ' + r.errori[0] : ''}`); } }));
+if (GUARDIA || TUTTE) {
+  const conto = () => { const g = () => { const t = performance.now(); let a = 1; for (let i = 0; i < 6e7; i++) a = Math.imul(a ^ i, 2654435761); return [performance.now() - t, a]; }; g(); return Math.min(g()[0], g()[0], g()[0]); };
+  const IND = Math.max(1, conto() / IND0); let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
+  console.log(`indice della macchina ${IND.toFixed(2)}${ROSSO ? ' · ROSSO: correzioni spente' : ''}`);
+  for (const x of R) { if (x.errore || x.errori.length) { ok(false, `${x.scena}: ${x.errore || x.errori[0]}`); continue; }
+    for (const f of FASI) { const l = ((LIM_S[x.scena] || {})[f] || LIM[f]) * IND, v = x[f] && x[f].vis; ok(v != null && v <= l, `${x.scena} ${f}: visibile dopo ${v ?? '—'} s (limite ${l.toFixed(1)})`); }
+    if (x.seconda) { const [n, p] = x.seconda.prog; ok(p > 0 && p >= 3 * n, `${x.scena} seconda: programmi compilati ${n}, trovati pronti ${p}`); }
+    if (x.riapre && x.prima && x.prima.abiti[0]) ok(x.riapre.abiti[1] > 0 && x.riapre.abiti[0] <= 1, `${x.scena} riapre: abiti ripresi dal disco ${x.riapre.abiti[1]}, ridipinti ${x.riapre.abiti[0]}`); }
+  console.log(rossi ? `ROSSO: ${rossi} controlli non passati` : 'VERDE: ogni scena si vede entro il suo limite'); process.exitCode = rossi ? 1 : 0; }
 await browser.close(); srv.close(); if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify(R, null, 1));
