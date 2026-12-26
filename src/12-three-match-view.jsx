@@ -1160,12 +1160,12 @@ function _vita2677(root,tgt,w,hop){try{if(!(w>0.02)||!root||!tgt)return 0;const 
   /* testa verso la testa dell'altro: dalla direzione in cui guarda il corpo (davanti della radice) */
   root.getWorldQuaternion(W.uw);W.f.set(0,0,1).applyQuaternion(W.uw);W.f.y=0;W.f.normalize();B.H.getWorldPosition(W.a);W.b.subVectors(tgt,W.a);W.b.y=0;if(W.b.lengthSq()>1e-6){W.b.normalize();let ang=Math.atan2(W.f.x*W.b.z-W.f.z*W.b.x,W.f.dot(W.b));/* segno: rotazione attorno a -y */ang=Math.max(-0.7,Math.min(0.7,-ang));W.c.set(0,1,0);rot(B.H,ang*w,W.c);}
   return 1;}catch(_e){return 0;}}
-let _w2676=null;
+let _w2676=null;const W3008={k:1,s:new THREE.Vector3(),f:new THREE.Vector3(),h:new THREE.Vector3(),t:new THREE.Vector3()};
 function _cingi2676(rA,rB,w,tipo){try{if(!(w>0.02)||!rA||!rB)return 0;const T=THREE;const W=_w2676||(_w2676={a:new T.Vector3(),b:new T.Vector3(),f:new T.Vector3(),r:new T.Vector3(),t:new T.Vector3(),p:new T.Vector3(),q:new T.Quaternion(),l:new T.Vector3(),g:new T.Vector3()});
   const PB=_ossa1025(rB),BLb=_braccio1025(rB,'l'),BRb=_braccio1025(rB,'r');if(!PB||!BLb||!BRb)return 0;rB.updateMatrixWorld(true);rA.updateMatrixWorld(true);
   rB.getWorldQuaternion(W.q);W.f.set(0,0,1).applyQuaternion(W.q);W.f.y=0;W.f.normalize();/* davanti di B */
   rA.getWorldPosition(W.a);PB.pe.getWorldPosition(W.b);
-  const mx=(B,tg,pole)=>{if(!B||!_ik1025(B,tg,1,pole))return 0;const s=Math.max(0,Math.min(1,w)),e=s*s*(3-2*s);for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;if(!u.q1025o)u.q1025o=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(u.q1025o,e);u.q1025o.copy(b.quaternion);}B.U.updateMatrixWorld(true);return 1;};
+  const mx=(B,tg,pole)=>{if(B&&!(typeof window!=='undefined'&&window.__CPM_NO_G3008)){const _s=B.U.getWorldPosition(W3008.s),_L=_s.distanceTo(B.F.getWorldPosition(W3008.f))+W3008.f.distanceTo(B.H.getWorldPosition(W3008.h)),_D=tg.distanceTo(_s);W3008.k=_L>1e-4?Math.max(0,Math.min(1,(1.05*_L-_D)/(0.17*_L))):1;if(_L>1e-4&&_D>0.88*_L)tg=W3008.t.copy(tg).sub(_s).multiplyScalar(0.88*_L/_D).add(_s);}else W3008.k=1;/* oltre il 105% il braccio resta alla clip: una mano che si allunga nel vuoto e' peggio di una mano che aspetta *//* [giro 3008 · PO-3235] mai il braccio dritto: oltre l'88% della lunghezza del braccio la mano si ferma prima (misurato seme 421: gomiti a 8-18 gradi, braccia tese a croce verso il compagno) */if(!B||!_ik1025(B,tg,1,pole))return 0;const s=Math.max(0,Math.min(1,w))*W3008.k,e=s*s*(3-2*s);for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;if(!u.q1025o)u.q1025o=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(u.q1025o,e);u.q1025o.copy(b.quaternion);}B.U.updateMatrixWorld(true);return 1;};
   if(tipo==='dietro'){let k=0;for(const [BA,BB] of [[_braccio1025(rA,'l'),BLb],[_braccio1025(rA,'r'),BRb]]){if(!BA)continue;BB.U.getWorldPosition(W.t);W.t.y+=0.05;W.t.addScaledVector(W.f,-0.07);W.p.set(0,-1,0).addScaledVector(W.f,-0.6);k+=mx(BA,W.t,W.p);}return k;}
   /* il braccio di A dal lato di B, la spalla di B lontana da A */
   W.r.subVectors(W.b,W.a);W.r.y=0;BLb.U.getWorldPosition(W.l);BRb.U.getWorldPosition(W.g);const farB=(W.l.distanceToSquared(W.a)>W.g.distanceToSquared(W.a))?W.l:W.g;
@@ -10406,6 +10406,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              const _r=1.3*_s1/Math.max(0.2,slow);_g47=_S47._g2847={k:P.hlSitKey,q:clamp((_r-1)/(_r+1),0.05,0.45)};}
            if(!_S47._dev628)_au=_au*(1+_g47.q*(1-_au));}
          if(_CPM_TEST&&isResult&&!P.hlDef&&ballArcT>0&&typeof window!=='undefined'){const W=window.__CPM_G2847=window.__CPM_G2847||[];if(W.length<4000)W.push([P.hlSitKey,P.hlType,+_au.toFixed(4),+Math.hypot(_btX-_arcSrcX,_btZ-_arcSrcZ).toFixed(1),+dt.toFixed(4),P.hlOutcomeKind||null]);}/* solo banco: strada fatta e tempo visto */
+         {const p=sr.current._p2967||(sr.current._p2967={x:0,z:0});p.x=ball.position.x;p.z=ball.position.z;}/* [giro 2967] dov'era al fotogramma prima */
          ball.position.x=_arcSrcX+(_btX-_arcSrcX)*_au;ball.position.z=_arcSrcZ+(_btZ-_arcSrcZ)*_au;if((sr.current._ws524=2)&&sr.current._bj0){sr.current._bj0.src='arco';sr.current._bj0.srcs.push('arco');}/* [7.497.0 F2] */
          /* [7.231.0 #41 collaudo PO «non si capisce che è un tiro a giro» (gi17)] IL GIRO GIRA. La x/z era
             un'interpolazione RETTILINEA sorgente→bersaglio: «a giro» ed «esterno» volavano dritti come una
@@ -11371,6 +11372,11 @@ const S94=sr.current;let q94=S94._t1894;
                     const _v24=sr.current._f1624&&sr.current._f1624.k===P.hlSitKey?sr.current._f1624:null;/* [giro 1624] oltre la linea la stessa velocita' del volo (prima il 60%, e la quota cambiava di colpo: da 4,1 a 2,0 u in 0,2 s) */
                     if(_v24&&_v24.vx!=null){const _s24=Math.min(1,34/(Math.hypot(_v24.vx,_v24.vz)||1));hlPostVX=Math.max(5,_v24.vx*_s24);hlPostVZ=_v24.vz*_s24;hlPostVY=clamp(_v24.vy,-14,12);}
                     sr.current._w1165={k:P.hlSitKey,f:_v24&&_v24.vx!=null?_v24.g:0,rimb:0,alto:_alto65?1:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:(!_alto65&&ball.position.x<GOAL_LINE_X-0.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G1442))?ballArcTgtZ:null};/* [giro 1442] arco chiuso prima della linea: la z va al punto deciso */
+                    /* [giro 2967 PO-3194, rosso __CPM_NO_G2967, guardiano linea-continua-2967] SULLA LINEA DI FONDO IL PALLONE NON SI INCEPPA. MISURATO (caccia-2543, 98 tiri
+                       arrivati in fondo, 10 volte netto): l'ultimo passo del volo si chiude sul bersaglio, a volte dopo pochi centimetri, e la corsa oltre la linea parte dal
+                       fotogramma dopo: per un istante un pallone a 20 u/s si fermava (fino a 0,3-2 u/s). Ora la parte di fotogramma che avanza la fa gia' con la velocita' nuova. */
+                    if(sr.current._p2967&&!(typeof window!=='undefined'&&window.__CPM_NO_G2967)){const p=sr.current._p2967,v=Math.hypot(hlPostVX,hlPostVZ),r=clamp(1-Math.hypot(ball.position.x-p.x,ball.position.z-p.z)/Math.max(1e-3,v*aDt),0,1)*aDt;
+                      ball.position.x+=hlPostVX*r;ball.position.z+=hlPostVZ*r;ball.position.y=Math.max(0.22,ball.position.y+hlPostVY*r);}
                   }
                   else{hlPostVX=0;hlPostVZ=0;hlPostVY=Math.min(2.2,1.2+(ballArcH||1.5)*0.5);sr.current._z367={k:P.hlSitKey,z:ballArcTgtZ};}
                 }

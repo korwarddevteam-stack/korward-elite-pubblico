@@ -85,7 +85,7 @@ async function braccio(rosso) {
     // 4. intro
     const n0 = r1 ? r1.src.length : 0;
     await p.evaluate(() => window.dispatchEvent(new CustomEvent('cpm-replay-intro'))).catch(() => {});
-    const rI = await aspetta(p, r => r.src.slice(n0).some(e => /crowd\/(boato|esulta)/.test(e.file || '') && !e.finito), 40000);
+    const rI = await aspetta(p, r => r.src.slice(n0).some(e => /referee\/fischio/.test(e.file || ''))/* [giro 2995] nel filmato il fischio arriva al rigore, dopo il primo boato */ && r.src.slice(n0).some(e => /crowd\/(boato|esulta)/.test(e.file || '') && !e.finito), 40000);
     const nuovi = rI ? rI.src.slice(n0) : []; const mI = vivaMusica(rI); const boato = nuovi.find(e => /crowd\/(boato|esulta)/.test(e.file || '') && !e.finito);
     const fx = ['referee/fischio', 'ball/calcio', 'ball/rete', 'crowd/'].map(k => nuovi.some(e => (e.file || '').indexOf(k) >= 0));
     const altriI = nuovi.filter(e => e.file && /^music\//.test(e.file));

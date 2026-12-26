@@ -150,7 +150,7 @@ const TESTI929={
   veloce:{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», accanto al tasto in cima, fa giocare da sola la partita di questa settimana e ti dà subito il risultato. In basso a destra c'è la freccia «Vai al prossimo momento»: fa scorrere da solo le settimane di routine e si ferma sulle partite che contano, sulle scelte e sulle offerte. Lo puoi fermare quando vuoi."},
 };
 const Suggerimento929=({k,onChiudi,dentro=false,sopra=false})=>{/* sopra: la nuvoletta in alto, per lasciare visibili i tasti di cui parla */
-  const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. La freccia dorata in basso salta le settimane tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
+  const t=(k==="veloce"&&_F2794())?{icona:"⏩",titolo:"Hai poco tempo?",testo:"«Simula», sotto la partita, gioca da sola questa settimana. «Salta settimane», in basso a destra, passa quelle tranquille e si ferma quando serve una tua scelta."}:(_g2654()&&CORTI2654[k])||TESTI929[k];if(!t)return null;
   return <div data-cpm="sugg929" data-sugg929={k} data-pausa417ok="" role="dialog" aria-label={t.titolo} onClick={onChiudi}
     style={{position:dentro?"absolute":"fixed",inset:0,zIndex:dentro?31:9990,background:"rgba(5,8,20,0.62)",display:"flex",alignItems:sopra?"flex-start":"flex-end",justifyContent:"center",padding:sopra?"calc(16px + env(safe-area-inset-top,0px)) 16px 16px":"16px 16px calc(24px + env(safe-area-inset-bottom,0px))",cursor:"pointer"}}>
     <div data-cpm="sugg929-nuvola" style={{width:"100%",maxWidth:380,background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:SP.lg,textAlign:"left"}}>
@@ -186,23 +186,34 @@ const LEZIONI2655=[
   {id:"avanti",fai:true,porta:true,attende:true,sel:'[data-g2655="avanti"]',testo:()=>"Dopo ogni partita vedi com'è andata. Poi tocca qui per andare avanti."},
   {id:"fiducia",porta:true,attende:true,sel:'[data-cpm="gradini235-home"] > *:first-child',rit:700,testo:()=>"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
 ];
+/* [giro 3004 · PO-3231] nel filo la guida e' piu' corta: numero e rischio stanno sulla stessa riga e si spiegano insieme; il voto e' gia' spiegato
+   dall'esito e il tasto per andare avanti e' l'unico della schermata. Rosso __CPM_NO_G3004 = le dodici di prima. */
+const _corta3004=()=>typeof _g3000==="function"&&_g3000(3004);
+const _TESTI3004={numero:"Il numero è la tua bravura: più è alto, più spesso riesce. Accanto leggi rischio e premio.",tempo:"Questa barra è il tempo per scegliere. Quando finisce, arriva l'avversario.",energia:"Questa è la tua energia. Quando è bassa, la palla ti arriva meno spesso."};
+/* [giro 3018 · PO-3245, Antonio 26/12 «Speluega bene il gioco. Introduci anche i cronisti» · «Devono fare un po' da Caronte»] le stesse lezioni le dicono i due
+   cronisti: lui racconta, lei spiega. La fiducia del mister sta nella riga di «Tu»; l'ultima lezione e' il saluto, sul tasto principale della prima Home. */
+const _TESTI3018={inizio:()=>"Siamo in diretta! "+(document.querySelector('[data-cpm="solo-166-velo"]')?"Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare.":"Questo puntino sei tu. Quando la palla arriva a te il gioco si ferma, e scegli tu cosa fare."),
+  numero:()=>"Il numero è la tua bravura: più è alto, più spesso riesce. Accanto leggi quanto rischi e cosa ci guadagni."};
+const _CHI3018={numero:1,tempo:1,scelta:1,energia:1};
+const _SALUTO3018={id:"saluto",attende:true,rit:900,sel:'[data-cpm="gioca2794"]',testo:()=>"Questo tasto è sempre la tua prossima mossa. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"};
+const lezioni2655=()=>_corta3004()&&_g3000(3018)?LEZIONI2655.filter(x=>!["rischio","voto","avanti","fiducia"].includes(x.id)).map(x=>_TESTI3018[x.id]?{...x,testo:_TESTI3018[x.id]}:_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x).concat(_SALUTO3018):_corta3004()?LEZIONI2655.filter(x=>!["rischio","voto","avanti"].includes(x.id)).map(x=>_TESTI3004[x.id]?{...x,testo:()=>_TESTI3004[x.id]}:x):LEZIONI2655;
 const CHIAVE2655="cpm-guida2655";
 const leggi2655=()=>{try{const s=JSON.parse(localStorage.getItem(CHIAVE2655)||"null");return s&&typeof s==="object"?{...s,visti:s.visti||{}}:null;}catch(_e){return null;}};
 const scrivi2655=s=>{try{localStorage.setItem(CHIAVE2655,JSON.stringify(s));}catch(_e){}try{window.dispatchEvent(new Event("cpm2655"));}catch(_e){}};
 const avvia2655=()=>{if(_g2655()&&!leggi2655())scrivi2655({attiva:true,visti:{}});};/* primo provino di chi non l'ha mai vista */
-const rivedi2655=carriera=>scrivi2655({attiva:true,visti:carriera?{voto:true,avanti:true}:{},tot:carriera?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
+const rivedi2655=carriera=>scrivi2655({attiva:true,riv:carriera?1:0,visti:carriera&&!_corta3004()?{voto:true,avanti:true}:{},tot:carriera&&!_corta3004()?LEZIONI2655.length-2:undefined});/* in carriera le due lezioni del dopo provino non servono */
 /* pronte: le lezioni che adesso hanno senso, decise da chi chiama; scena: chiave della scena in corso */
 function useGuida2655(pronte,scena,dati){
   const [st,setSt]=React.useState(leggi2655);const [salta,setSalta]=React.useState({});const [bene,setBene]=React.useState(null);const [su,setSu]=React.useState(null);
   React.useEffect(()=>{const f=()=>setSt(leggi2655());window.addEventListener("cpm2655",f);return()=>window.removeEventListener("cpm2655",f);},[]);
   React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1500);return()=>clearTimeout(t);},[bene]);
   const viva=_g2655()&&!!st&&!!st.attiva&&!st.saltata;const visti=(st&&st.visti)||{};
-  const l=viva?LEZIONI2655.find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
-  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!LEZIONI2655.every(x=>v[x.id])});if(parola)setBene(parola);
+  const l=viva?lezioni2655().find(x=>pronte.includes(x.id)&&!visti[x.id]&&!salta[scena+x.id]):null;const k=l?l.id:null;
+  const fatta=(id,parola)=>{const s=leggi2655();if(!s||s.visti[id])return;const v={...s.visti,[id]:true};scrivi2655({...s,visti:v,attiva:!lezioni2655().every(x=>v[x.id])});if(parola)setBene(parola);
     try{if(window.__CPM_G2655)window.__CPM_G2655.push({fatta:id,t:Date.now()});}catch(_e){}};
   const chiudi=()=>{scrivi2655({...(leggi2655()||{visti:{}}),attiva:false,saltata:true});setBene("Guida saltata. La ritrovi quando metti in pausa.");};
-  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||LEZIONI2655.length;
-  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":undefined)} onSalta={chiudi}/>}
+  const n=Object.keys(visti).length+1-((st&&st.tot)?2:0),tot=(st&&st.tot)||lezioni2655().length;
+  const nodo=<>{l&&<Guida2655 key={scena+k} l={l} n={n} tot={tot} dati={dati||{}} onMostrata={()=>setSu(k)} onAssente={()=>setSalta(x=>({...x,[scena+k]:true}))} onAvanti={()=>fatta(k,k==="fiducia"?"Guida finita. Buona carriera!":k==="saluto"?"Buona carriera!":undefined)} onSalta={chiudi}/>}
     {bene&&<div data-cpm="bene2655" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
@@ -244,10 +255,11 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      <div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>
-      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>Ho capito</button>}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{testo.current}</div></div></div>
+      :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
+      {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
+      <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
         <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
     </div></>}</div>;
 };
@@ -5182,7 +5194,7 @@ const _vol233={gruppi:[],iv:0};
 function _acc302(){try{const b=tasto235(false).bg;const c=(typeof b==='string'&&b[0]==='#')?legCol944(b,TINTE.sup):TINTE.testo;return (typeof c==='string'&&c)?c:TINTE.testo;}catch(_e){return TINTE.testo;}}
 function _sfum302(){const c=_acc302();return /^#[0-9a-f]{6}$/i.test(c)?'linear-gradient(90deg,'+c+'73,'+c+')':c;}
 function _pillola233(){try{if(typeof document==='undefined')return;const vivi=_vol233.gruppi.filter(g=>!g.fine);let el=document.getElementById('cpm-avanz233');
-  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]');
+  const coperta=!!document.querySelector('[data-cpm="attesa196"],[data-cpm="attesa233"]'+(_g3000(3003)?',[data-scena3000],[data-cpm="provino-cartellino"]':''));/* [giro 3003] sulle schermate dei primi passi la striscia si sovrapponeva alla testata: li' non serve */
   if(!vivi.length){_vol233.max=0;if(el)el.remove();if(_vol233.iv){clearInterval(_vol233.iv);_vol233.iv=0;}return;}
   if(!el){el=document.createElement('div');el.id='cpm-avanz233';el.setAttribute('data-cpm','avanzamento233');el.setAttribute('role','status');
     /* striscia sottile in cima allo schermo (larga tutto, alta 18 px + area sicura): non copre titoli ne' tasti e non prende i tocchi */
@@ -5207,7 +5219,7 @@ function prepara233(gruppo){try{if(typeof window==='undefined'||window.__CPM_GLB
   try{const w=(window.__CPM_G233=window.__CPM_G233||{});(w.gruppi=w.gruppi||[]).push(g);}catch(_e){}
   const agg237=()=>{try{const G=_vol233.gruppi;window.__CPM_PRE237={fatti:G.reduce((s,x)=>s+x.fatti,0),tot:G.reduce((s,x)=>s+x.urls.length,0),t0:G[0].t0,fine:G.every(x=>x.fine)?Date.now()-G[0].t0:null};}catch(_e){}};agg237();/* lo stesso testimone delle sonde di PO-237/PO-241 */
   let prox=0,vivi=Math.min(window.__CPM_NO_ATTESA241?1:6,L.length);const n0=vivi;const pross=()=>{const i=prox++;if(i>=L.length){if(--vivi===0){g.fine=Date.now()-g.t0;agg237();_pillola233();}return;}_segna233(L[i],loadGLB(L[i])).then(()=>{g.fatti++;agg237();},()=>{}).then(pross);};
-  for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
+  if(gruppo==='partita')dopoVolti3003(()=>{for(let k=0;k<n0;k++)pross();});else for(let k=0;k<n0;k++)pross();_pillola233();return g;}catch(_e){return null;}}
 /* [giro 1175a · PO 21/12 «la rotella e la schermata nera mentre carica il 3D: piu' carina la schermata di precaricamento»; rosso window.__CPM_NO_G1175a]
    UNA SOLA schermata d'attesa per tutte le scene 3D (intro, presentazione, parata, ritiro, spogliatoio, partita): fondo scuro opaco con un alone nel
    colore del club (_TP235.c, crema fuori carriera), disco col pallone che pulsa, titolo della scena in arrivo, un consiglio, la barra di prima con un

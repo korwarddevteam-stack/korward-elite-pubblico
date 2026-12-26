@@ -72,7 +72,7 @@ async function contesto(schermo, mobile) {
 /* ---------- (2) intro ---------- */
 if (!PARTE || PARTE === '2') {
   const { ctx, pg, rete, errs, lenta } = await contesto({ width: 375, height: 667 }, true);
-  await pg.addInitScript(f => { for (const k of f) window[k] = 1; }, FLAGS);
+  await pg.addInitScript(f => { window.__CPM_NO_G2995 = 1;/* [giro 2995] il video 3D di prima resta la strada di ritirata: qui lo si apre apposta (la nuova apertura la giudica apertura-2995) */ for (const k of f) window[k] = 1; }, FLAGS);
   await pg.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
   await pg.waitForFunction(() => /Nuova carriera/i.test(document.body.innerText || '')/* [giro 1112] maiuscolo da CSS */, null, { timeout: 120000 });
   await sleep(1500); rete.tappa = 'creazione'; await lenta(0.6);/* il corpo dell'intro (7 MB) impiega ~12 s: piu' dei 5,5 s oltre i quali, prima, comparivano i fantocci */
