@@ -16,6 +16,7 @@ Le fonti dei monumenti sono quelle dei rapporti 2598 e 2828. Nessun monumento nu
 ## Controlli
 - Nuovo `npm run monumenti-2829`: almeno due segni per ognuna delle 27 città, visibili di giorno, al tramonto e di notte, non bruciati, meno di 400 ms per tela. Verde; rosso (`__CPM_NO_G2829`) con 60 prove fallite.
 - Verdi sul codice finale, prima dell'unione con la 728: monumenti-2828, monumenti-2817, citta-2508 (Roma: ufficio, presentazione; Salerno: tutte le scene), citta-vita-2602, ufficio-2416, simbolo-stadio-2528, design-system, mappa-unica, audit-copyright (0).
+- Ripetuti dopo l'unione con la 728, verdi: monumenti-2829, monumenti-2828, parata-pulita-2757, tifosi-parata-2830, citta-2508 (parata di Roma), design-system, mappa-unica.
 
 ## Non provato
 Mappa intera, sentinelle, fluidità su un telefono vero.

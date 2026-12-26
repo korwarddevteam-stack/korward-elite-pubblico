@@ -119,7 +119,8 @@ const tG = +((PIANO.match(/TETTO_GRANDE\s*=\s*(\d+)/) || [])[1] || MACCHINE), tT
    diversi) non stanno piu' nelle 20. Il caso peggiore dipende dalla concorrenza del workflow: un gruppo UNICO (che non dipende dal ramo
    ne' dall'evento) senza annullare → una corsa del treno alla volta; altrimenti due corse insieme (il gruppo per ramo del giro 317
    lasciava correre insieme treno grande su main e trenino su lavoro/**, o due lavoro/**). */
-const capienza = (wf, g, t) => { const c = (wf.match(/^concurrency:\s*\n\s+group:\s*([^\n#]+?)\s*\n\s+cancel-in-progress:\s*(\S+)/m) || []);
+/* [giro 1325] il gruppo puo' essere scelto a mano (`gruppo`, solo workflow_dispatch con un elenco): per il conto delle macchine conta il gruppo di tutti, 'treno-guardiani', e la corsa con gruppo suo e' tenuta a 2 parti (17 + 2 + deploy = 20, riga CPM_TRENO_PARALLELI) */
+const capienza = (wf0, g, t) => { const wf = wf0.replace("${{ github.event.inputs.gruppo || 'treno-guardiani' }}", 'treno-guardiani'); const c = (wf.match(/^concurrency:\s*\n\s+group:\s*([^\n#]+?)\s*\n\s+cancel-in-progress:\s*(\S+)/m) || []);
   const unica = !!c[1] && !/\$\{\{/.test(c[1]) && c[2] === 'false';
   return { unica, gruppo: c[1] || 'nessuno', peggio: (unica ? Math.max(g, t, 1) : Math.max(g, 1) + Math.max(t, 1)) + 1 }; };
 const cap = capienza(TRENO, tG, tT);
