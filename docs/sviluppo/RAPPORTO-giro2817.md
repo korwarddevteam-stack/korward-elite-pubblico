@@ -5,6 +5,7 @@ Antonio, 26/12 00:00: «2/3 cose fondamentali ci devono essere per città».
 ## Cosa cambia
 - **Parata**: ai lati della via ci sono uno o due monumenti in 3D per ognuna delle 24 città estere (`ALTRE2758`, `MONU2758`, telaio del giro 2758). Barcellona e Nizza ne hanno uno in 3D, gli altri nel panorama.
 - **Altre scene con la città** (pullman, aereo, autografi, ufficio, villa, scuola): gli stessi monumenti sono aggiunti al panorama dipinto (`SEGNI2817`), di giorno e di notte. Ogni città ne ha 2 o 3.
+- Nella parata ciò che sta già in 3D lungo la via si toglie dal profilo dipinto (`fondo2817`): prima Dortmund mostrava due U. Le altre scene tengono il profilo intero.
 - Una tela sola di sedici caselle per tutti, luce cotta nei vertici. Triangoli per monumento 108-3520 (tetto 4000).
 
 ## Misure
