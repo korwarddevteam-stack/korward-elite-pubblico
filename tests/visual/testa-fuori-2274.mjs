@@ -3,6 +3,7 @@
 //   cross dell'eroe al banco (gi16, 17, 46, «fuori» provocato con __CPM_SPRECA174; testimone __CPM_W1281) e punizione in area in partita vera (seme 91, terzo saliente; testimone __CPM_W1807).
 // negli ultimi 24 fotogrammi della scena (l'esito e' a schermo) chi ha colpito e almeno un palo devono stare dentro il quadro disegnato.
 // Verde: almeno il 90% in ogni scena. Rosso (__CPM_NO_G2274): meno del 20% in ogni scena. Una scena senza 24 fotogrammi = «non giudicato» = rosso.
+// [giro 2780] dalla 7.999.722 il colpo della punizione (seme 91) finisce vicino a chi colpisce e il difetto li' non nasce piu', nemmeno col rosso (provato anche a 2779 e 2780 spenti): quella scena vale solo per il verde.
 // [giro 2275] il giro 2253 distribuisce diversamente le scene dell'eroe: qui e' spento nei due bracci, cosi' il seme ritrova la stessa azione.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,5 +20,5 @@ const braccio = async rosso => { const no = rosso ? ',__CPM_NO_G2274' : '';
     film({ CPM_SEME: '91', CPM_NOME: '91', CPM_HL: '3', CPM_ESITO: 'fail', CPM_POLITICA: 'dribble', CPM_OGNI: '10', CPM_INIT: 'window.__CPM_W1807=[]', CPM_LEGGI: '__CPM_W1807' }, '__CPM_REC=1' + no, 'indice.json', I => ({ punizione: voto(I.map(x => (x.v && x.v.__CPM_W1807) || []).reduce((a, b) => b.length > a.length ? b : a, []).filter(f => f.on), 'm') }))]);
   return { ...banco, ...vera }; };
 const V = await braccio(0), R = await braccio(1), tutte = (X, f) => Object.keys(X).length === 4 && Object.values(X).every(x => x.n === 24 && f(x.bene));
-const okV = tutte(V, b => b >= 0.9), okR = tutte(R, b => b < 0.2);
+const okV = tutte(V, b => b >= 0.9), okR = Object.keys(R).length === 4 && Object.entries(R).every(([k, x]) => x.n === 24 && (k === 'punizione' || x.bene < 0.2));
 console.log((okV ? '✓' : '✗') + ' verde ' + JSON.stringify(V) + '\n' + (okR ? '✓' : '✗') + ' rosso ' + JSON.stringify(R) + '\n' + (okV && okR ? '✅ testa-fuori-2274 verde' : '❌ testa-fuori-2274 ROSSO')); process.exit(okV && okR ? 0 : 1);
