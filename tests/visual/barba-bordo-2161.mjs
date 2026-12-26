@@ -11,7 +11,7 @@ const FIG = J('../../assets/teste470/figurine.json').t, PELLE = J('../../tools/r
 const camp = tutti.filter((_, i) => i % Math.floor(tutti.length / 60) === 7).slice(0, 60);
 const srv = await startServer(), b = await launchBrowser(), ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx);
 const gira = async rosso => { const p = await ctx.newPage(), err = [], out = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(r => { if (r) window.__CPM_NO_G2161 = 1; }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
+  await p.addInitScript(r => { if (r) window.__CPM_NO_G2161 = window.__CPM_NO_G2963 = 1;/* il 2963 ridipinge la stessa zona */ }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
   await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 }); await p.evaluate(() => new Promise(r => _prep470(r)));
   for (const m of camp) out.push(await p.evaluate(async ([n, file, pelle]) => { const S = TESTE470, c = await LAB.corpo('lod0'); LAB.mostra('lod0'); via470(c.av); testa470(c.av, { n, file, p: pelle }); const t0 = performance.now();
     while (!(c.av.userData.testa470 && c.av.userData.testa470.pronta && c.av.userData.testa470.geo) && performance.now() - t0 < 15000) await new Promise(r => setTimeout(r, 30));

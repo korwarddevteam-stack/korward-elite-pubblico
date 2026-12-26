@@ -56,7 +56,12 @@ for (let g = 1; g <= PARTITE; g++) {
         gl.bindTexture(gl.TEXTURE_2D, b0); gl.activeTexture(at); window.__N590 = tex.length; return n + ' trame su ' + tex.length; }));
       if (br !== 'gpunero') {
       await sleep(+(process.env.CPM_ATTESA590 || 14000));
-      const st = await p.evaluate(() => { const D = window.__CPM3D, rn = D.renderer, S = TESTE470; const tex = []; D.scene.traverse(o => { const U = o.userData && o.userData.testa470; if (U && U.tex && U.pronta && tex.indexOf(U.tex) < 0) tex.push(U.tex); }); let nere = 0, giud = 0; tex.forEach(t => { const r = window.__CPM_GPU590 && window.__CPM_GPU590(rn, t); if (!r) return; giud++; if (r.persa) nere++; }); const ra = S.atl478 && window.__CPM_GPU590 ? window.__CPM_GPU590(rn, S.atl478) : null; const d = window.__CPM_DIF520; return { trame: tex.length, giud, nere, atlPersa: ra ? !!ra.persa : null, dif: d ? { giri: d.giri, perse: d.perse, ricotte: d.ricotte, native: d.native, gpuC: d.gpuC, gpuR: d.gpuR, motivi: d.motivi } : null, fase: window.__CPM_PHASE && window.__CPM_PHASE() }; });
+      /* [giro 3071] su una macchina carica le prime dieci teste arrivano dopo i 14 s: si aspettano (tetto 60 s), poi vale il minimo di sempre */
+      if (br === 'stato') await p.waitForFunction(() => { const tex = []; window.__CPM3D.scene.traverse(o => { const U = o.userData && o.userData.testa470; if (U && U.tex && U.pronta && tex.indexOf(U.tex) < 0) tex.push(U.tex); }); return tex.length >= 10; }, null, { timeout: 60000, polling: 500 }).catch(() => {});
+      const st = await p.evaluate(() => { const D = window.__CPM3D, rn = D.renderer, S = TESTE470; const tex = []; D.scene.traverse(o => { const U = o.userData && o.userData.testa470; if (U && U.tex && U.pronta && tex.indexOf(U.tex) < 0) tex.push(U.tex); }); let nere = 0, giud = 0; tex.forEach(t => { const r = window.__CPM_GPU590 && window.__CPM_GPU590(rn, t); if (!r) return; giud++; if (r.persa) nere++; }); const ra = S.atl478 && window.__CPM_GPU590 ? window.__CPM_GPU590(rn, S.atl478) : null; const d = window.__CPM_DIF520;
+        /* [giro 3072] l'atlante dei ricci si legge ANCHE da qui, senza passare dal controllo del gioco: dal giro 2090 quello non lo sapeva piu' leggere (null) e il verde lo prendeva per sano */
+        let atlNera = null; try { const pr = S.atl478 && rn.properties.get(S.atl478); if (pr && pr.__webglTexture) { const gl = rn.getContext(), W = S.atl478.image.width, a = new Uint8Array(W * 4), f0 = gl.getParameter(gl.FRAMEBUFFER_BINDING), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pr.__webglTexture, 0); gl.readPixels(0, S.atl478.image.height >> 1, W, 1, gl.RGBA, gl.UNSIGNED_BYTE, a); gl.bindFramebuffer(gl.FRAMEBUFFER, f0); gl.deleteFramebuffer(fb); let m = 0; for (let i = 0; i < a.length; i += 4) m = Math.max(m, a[i] + a[i + 1] + a[i + 2]); atlNera = m <= 6; } } catch (e) {}
+        return { trame: tex.length, giud, nere, atlNera, atlPersa: ra ? !!ra.persa : null, dif: d ? { giri: d.giri, perse: d.perse, ricotte: d.ricotte, native: d.native, gpuC: d.gpuC, gpuR: d.gpuR, motivi: d.motivi } : null, fase: window.__CPM_PHASE && window.__CPM_PHASE() }; });
       console.log('STATO590', br, JSON.stringify(st)); window_esito.push({ br, ...st });
       }
     }
@@ -86,11 +91,13 @@ for (let g = 1; g <= PARTITE; g++) {
 console.log('pageerror', errs.length, errs.slice(0, 3));
 await b.close(); srv.close();
 if (process.argv.includes('--guardiano')) {
-  const E = globalThis.__E590 || [], st = E.find(x => x.br === 'stato'), gn = E.find(x => x.br === 'dopo'), rosso = FLAG.some(f => /__CPM_NO_G590/.test(f));
+  const E = globalThis.__E590 || [], st = E.find(x => x.br === 'stato'), gn = E.find(x => x.br === 'dopo'), rosso = FLAG.some(f => /__CPM_NO_G590/.test(f)), r3072 = FLAG.some(f => /__CPM_NO_G3072/.test(f));
   if (!st || !gn || st.giud < 10 || gn.giud < 10) { console.log('❌ NON GIUDICATO (= rosso): trame lette dalla scheda', st && st.giud, gn && gn.giud, '(ne servono almeno 10)'); process.exit(2); }
+  if (gn.atlNera == null || !r3072 && (st.atlPersa == null || gn.atlPersa == null)) { console.log('❌ NON GIUDICATO (= rosso): atlante dei ricci non letto', st.atlPersa, gn.atlPersa, gn.atlNera); process.exit(2); }
+  if (r3072) { const ok = gn.atlNera && gn.nere === 0; console.log(`${ok ? '✅ ROSSO 3072 visto' : '❌ il rosso 3072 NON si vede'}: dopo la perdita teste nere ${gn.nere}/${gn.giud}, atlante dei ricci ${gn.atlNera ? 'NERO' : 'sano'}`); process.exit(ok ? 0 : 1); }
   if (errs.length) { console.log('❌ pageerror', errs.slice(0, 2)); process.exit(1); }
   const fp = st.nere + ((st.dif && st.dif.gpuR) | 0);
-  const ok = rosso ? (gn.nere >= Math.ceil(gn.giud / 2) && gn.atlPersa) : (fp === 0 && gn.nere === 0 && !gn.atlPersa);
+  const ok = rosso ? (gn.nere >= Math.ceil(gn.giud / 2) && gn.atlPersa && gn.atlNera) : (fp === 0 && gn.nere === 0 && !gn.atlPersa && !gn.atlNera);
   console.log(`${ok ? '✅' : '❌'} ${rosso ? (ok ? 'ROSSO visto' : 'il rosso NON si vede (guardiano cieco)') : (ok ? 'PASS volti-gpu-590' : 'FAIL volti-gpu-590')}: prima ${st.nere}/${st.giud} nere, ricariche a vuoto ${(st.dif && st.dif.gpuR) | 0} · dopo la perdita sulla scheda ${gn.nere}/${gn.giud} nere, atlante dei ricci ${gn.atlPersa ? 'perso' : 'sano'} · difesa ${JSON.stringify(gn.dif)}`);
   process.exit(ok ? 0 : 1);
 }

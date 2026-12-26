@@ -2112,7 +2112,7 @@ function buildFolla129(scene,planes,o){
   const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
-  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
+  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
     sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
@@ -4866,6 +4866,13 @@ function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.so
   for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){if(lato&&lato[j]&&(lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
       if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
     const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*(lungo?0.010:0.028)/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-(lungo?0.055:0.02),z*q+cz);if(lungo&&k!==i&&UV)UV.setXY(i,UV.getX(k),UV.getY(k));}
+  /* [giro 3070 · PO-3297] LE PUNTE NERE SULLA GOLA: la testa preparata in anticipo (Home, disco) si calcola prima che arrivi la maglia, quindi coi punti di prima di questo taglio: il collo restava
+     strappato sopra il colletto e si vedeva la fodera. Qui si ricorda di quanto scende ogni punto, e _chioma470 (src/16) lo applica alle teste che non lo hanno. E i punti doppi della cucitura
+     prendono gli stessi pesi: a testa girata si aprivano di un decimo di millimetro (puntini scuri in fila sulla gola). Rosso __CPM_NO_G3070 */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G3070)){const mi=[],mx=[];for(let i=0;i<Q.count;i++){const a=Q.getX(i),b=Q.getY(i),c=Q.getZ(i);if(Math.abs(a-X[i*3])+Math.abs(b-X[i*3+1])+Math.abs(c-X[i*3+2])>1e-6){mi.push(i);mx.push(X[i*3],X[i*3+1],X[i*3+2],a,b,c);}}
+    g.userData.sceso3070={i:new Uint32Array(mi),p:new Float32Array(mx)};
+    if(SI&&SW){const V=new Map();let s70=0;for(let i=0;i<Q.count;i++){const c=Math.round(X[i*3]*1e5)+','+Math.round(X[i*3+1]*1e5)+','+Math.round(X[i*3+2]*1e5),j=V.get(c);if(j===undefined){V.set(c,i);continue;}
+        if(v[i]>0.02)continue;/* i sepolti hanno gia' i pesi del punto sotto cui scendono */SI.setXYZW(i,SI.getX(j),SI.getY(j),SI.getZ(j),SI.getW(j));SW.setXYZW(i,SW.getX(j),SW.getY(j),SW.getZ(j),SW.getW(j));s70++;}g.userData.sceso3070.saldati=s70;}}
   if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}if(lungo&&UV)UV.needsUpdate=true;Q.needsUpdate=true;
   /* [giro 2023 · PO-2250] IL TRIANGOLO SCURO SUL COLLO (portiere, compagni, avversari): sul collo alleggerito qualche triangolino resta girato al contrario delle direzioni dei suoi vertici, e la
      pelle, che si disegna sulle due facce, li' prendeva la luce da dentro. Si rigira: stessi punti, stessa forma. Rosso __CPM_NO_G2023 */
@@ -6492,6 +6499,9 @@ function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G265
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
    Rosso __CPM_NO_G2654. */
+/* [giro 3086 · PO-3313, Antonio 27/12 «L'avvio di stagione completo deve essere il default»] l'apertura di stagione parte subito dai passi uno alla volta;
+   «Veloce» resta a un tocco, sotto ogni passo e nella schermata d'arrivo. Rosso __CPM_NO_G3086 = prima la schermata unica. */
+function _g3086(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G3086);}catch(_e){return true;}}
 function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
 /* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
 function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}

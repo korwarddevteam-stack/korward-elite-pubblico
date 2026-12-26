@@ -16,7 +16,7 @@ const srv = await startServer(); const port = srv.address().port;
 const b = await launchBrowser();
 const tot = { rete: 0, rit: 0, scop: 0, coppie: 0, corte: 0, scop792: 0 }; const errs = [];
 for (let c = 1; c <= CORSE; c++) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage();
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 /* [giro 3031] meta' risoluzione: stesso gioco, piu' fotogrammi; a oltre 300 ms per fotogramma il nero pieno non entra nel tetto dei 2,5 s e si giudicava il banco */ }); const page = await ctx.newPage();
   await installCdnRoutes(page); page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   if (CPU > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
   await page.addInitScript(([br, noa, nob]) => { window.__CPM_GLB = false; window.__CPM_P758 = []; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; window.__CPM_CUT807 = [];
@@ -35,14 +35,14 @@ for (let c = 1; c <= CORSE; c++) {
       await sleep(1500);
     }
     const { L, C, S } = await page.evaluate(() => ({ L: (window.__CPM_CUT807 || []).slice(), C: (window.__CPM_CAM792 || []).slice(), S: (window.__CPM_P758 || []).slice() }));
-    const rete = L.filter(e => e.e === 'persa758').length, scop = S.filter(x => !x.pieno).length, scop792 = C.filter(x => !(x.op != null && x.op >= 0.9)).length;
+    const rete = L.filter(e => e.e === 'persa758').length, scop = S.filter(x => !x.pieno && !(x.fd > 160)).length, lenti = S.filter(x => !x.pieno && x.fd > 160).length /* [giro 3031] il nero dura al massimo 1,2 s e la sua finestra piena 0,34 di quello meno un fotogramma e mezzo: sopra 160 ms per fotogramma puo' non contenerne nessuno. Non giudicato, dichiarato */, scop792 = C.filter(x => !(x.op != null && x.op >= 0.9)).length;
     /* coppie: richieste consecutive a meno di 40 ms l'una dall'altra; si giudica il primo montaggio dopo il gruppo e prima della richiesta seguente */
     let coppie = 0, corte = 0;
     for (let i = 0; i < L.length; i++) { if (L[i].e !== 'req') continue; let j = i; const g = [L[i]]; while (true) { let k = j + 1; while (k < L.length && L[k].e !== 'req' && L[k].e !== 'com') k++; if (k < L.length && L[k].e === 'req' && L[k].t - L[j].t < 40) { g.push(L[k]); j = k; } else break; }
       if (g.length >= 2 && new Set(g.map(x => x.d)).size > 1) { let k = j + 1; while (k < L.length && L[k].e !== 'req' && L[k].e !== 'com') k++; const cm = L[k]; if (cm && cm.e === 'com') { coppie++; const mx = Math.max(...g.map(x => x.d)); if (cm.d < mx) { corte++; console.log('      accorciato', JSON.stringify({ chieste: g.map(x => x.d), montato: cm.d })); } } }
       i = j; }
-    Object.assign(tot, { rete: tot.rete + rete, scop: tot.scop + scop, rit: tot.rit + S.length, coppie: tot.coppie + coppie, corte: tot.corte + corte, scop792: tot.scop792 + scop792 });
-    console.log(`corsa ${c} · ri-tagli 758 ${S.length} (attese ${S.map(x => x.att + 'ms' + (x.pieno ? '' : ' A VISTA')).join(', ') || '-'}) · rete 811 ${rete} · scatti 792 scoperti ${scop792}/${C.length} · coppie ${coppie} · accorciate ${corte}`);
+    Object.assign(tot, { rete: tot.rete + rete, scop: tot.scop + scop, rit: tot.rit + S.length - lenti, coppie: tot.coppie + coppie, corte: tot.corte + corte, scop792: tot.scop792 + scop792 });
+    console.log(`corsa ${c} · ri-tagli 758 ${S.length} (attese ${S.map(x => x.att + 'ms' + (x.pieno ? '' : ' A VISTA') + '/' + x.fd).join(', ') || '-'}; attesa/fotogramma, ${lenti} non giudicati per lentezza) · rete 811 ${rete} · scatti 792 scoperti ${scop792}/${C.length} · coppie ${coppie} · accorciate ${corte}`);
   } catch (e) { console.log(`corsa ${c}: errore ${String(e.message).slice(0, 100)}`); }
   await ctx.close();
 }

@@ -1286,6 +1286,26 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3280 | 26/12 | giro 3053: al fischio d'inizio il pallone resta al centro | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
 | PO-3200 | 26/12 | giro 2973: la partita è un po più leggera quando la scena cambia (visite 24 → 9) | giro (treno 26/12) | FATTO — su main con la 7.999.751 (26/12) | — | — | — | — |
 | PO-3253 | 26/12 | giro 3026: l'icona dello stadio è un campo visto dall'alto, gli edifici hanno il palazzo | giro (treno 26/12) | FATTO — su main con la 7.999.751 (26/12) | — | — | — | — |
+| PO-3190 | 26/12 | giro 2963: vista di lato la barba resta folta fino all'orecchio, senza macchia arancione | giro (treno 26/12) | FATTO — su main con la 7.999.752 (26/12) | — | — | — | — |
+| PO-3201 | 26/12 | giro 2974: la musica si decodifica solo quando suona (audio in memoria da 113 a 25 MB) | giro (treno 26/12) | FATTO — su main con la 7.999.752 (26/12) | — | — | — | — |
+| PO-3252 | 26/12 | giro 3025: «Si entra in campo» più rapido: prova del primo fotogramma a fette, percentuale fino a 100 senza fermarsi | giro (treno 26/12) | FATTO — su main con la 7.999.752 (26/12) | — | — | — | — |
+| PO-3191 | 26/12 | giro 2964: i capelli scuri dei giocatori stempiati non escono più castani o grigi | giro (treno 26/12) | FATTO — su main con la 7.999.753 (26/12) | — | — | — | — |
+| PO-3281 | 26/12 | giro 3054: la stessa partita sceglie le stesse schede di riserva a ogni velocità del telefono | giro (treno 26/12) | FATTO — su main con la 7.999.753 (26/12) | — | — | — | — |
+| PO-3282 | 26/12 | giro 3055: i giocatori lontani si aggiornano a turno, al massimo 16-18 corpi per fotogramma | giro (treno 26/12) | FATTO — su main con la 7.999.753 (26/12) | — | — | — | — |
+| PO-3286 | 26/12 | giro 3059: prove di partita e carriera riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
+| PO-3288 | 26/12 | giro 3061: riunione tecnica: il gomito di chi parla sta più distante dal vice | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
+| PO-3296 | 26/12 | giro 3069: i volti in preparazione non si buttano se si chiude presto la scena 3D | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
+| PO-3297 | 26/12 | giro 3070: sopra il colletto non spariscono più pezzi di collo | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
+| PO-3208 | 26/12 | giro 2981: nelle esultanze l'eroe ha i pugni chiusi e i gomiti raccolti | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3283 | 26/12 | giro 3056: pressing e chiamata in corsa si costruiscono a pezzetti mentre si gioca | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3284 | 26/12 | giro 3057: i bambini dell'ingresso in campo nascono uno per volta | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3301 | 26/12 | giro 3074: rapporto: la partita preparata in anticipo non regge | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3302 | 26/12 | giro 3075: i tempi dell'ultimo ingresso in campo si leggono in Opzioni | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3259 | 26/12 | giro 3032: nelle punizioni la barriera e' al completo dal primo istante | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
+| PO-3299 | 26/12 | giro 3072: se il telefono perde la memoria grafica i ricci non restano neri | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
+| PO-3285 | 26/12 | giro 3058: la prova del disegno sotto l'attesa non rifa il lavoro nella prima azione | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
+| PO-3308 | 26/12 | giro 3081: sui telefoni lenti la folla cambia aspetto sotto il campo 2D | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
+| PO-3313 | 26/12 | giro 3086: l'apertura di stagione parte dai passi uno alla volta, Veloce resta come tasto | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

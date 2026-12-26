@@ -6,6 +6,7 @@
       risposta «resto» coi tasti veri, estate fino alla chiusura del mercato, poi salvataggio, pagina ricaricata e partita ripresa.
    Rosso: __CPM_NO_G2501 DEVE far uscire tutte e due le domande. Uso: node minuti-2501.mjs */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); console.log((c ? '  ✓ ' : '  ✗ ') + m); }, ROSSO = '__CPM_NO_G2501';
 const CLUB = { id: 'tor', n: 'FC Torino Santa Rita', a: 'TSR', p: 74, c: '#6c1f2e', c2: '#f5f5f5', nat: '🇮🇹', lg: 'Lega A' }, s = 67;
 const AP = { campDone: true, presidentModalSeason: 4, jerseyNumSeason: 4, drawSeen: 4, mercatoSeen: 4, presentSeason: 4 };
@@ -47,7 +48,7 @@ async function braccio(prima, flag) {
       if (v.due) (R.coda = R.coda || []).push(await page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(), F = window.__CPM_FILA1130 || {}; return { w: p.week, regola: !!panchinaAgente2385(p), dietro: Object.keys(F).filter(k => F[k]).join('+'), inf: !!p.injured, ruolo: p.squadRole, off: !!p.offerta201, usata: !!p.windowOfferUsed, dlg: [...document.querySelectorAll('[role="dialog"]')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 70)) }; }));
       if (!v.due && !(await page.$('[role="dialog"]'))) break; await page.evaluate(() => { const C = window.__CPM_CAREER; try { C.scegli(0); } catch (e) {} C.dismiss(); if (((window.__CPM_FILA1130 || {}).interviewModal)) C.chiudi163(); /* un'intervista uscita a caso tiene in fila il procuratore finche' non la si chiude: 1 volta su 15 */ }); await sleep(600); } }
   /* il salvataggio: cio' che resta scritto, e la partita ripresa */
-  await sleep(1500); const leggi = () => page.evaluate(() => { const g = JSON.parse(localStorage.getItem('cpm-v3') || '{}'), p = g.player || g; return { p2385: p.panchina2385 && p.panchina2385.r, m2501: p.minuti2501 && p.minuti2501.r, dich: p.dich769 && p.dich769.v, lista: !!p.transferListed, due: !!(p.agentCheckin && p.agentCheckin.due), w: p.week }; });
+  await sleep(1500); await attendiSalvataggio543(page, { motivo: 'scelta sui minuti' }); const leggi = () => page.evaluate(() => { const g = JSON.parse(localStorage.getItem('cpm-v3') || '{}'), p = g.player || g; return { p2385: p.panchina2385 && p.panchina2385.r, m2501: p.minuti2501 && p.minuti2501.r, dich: p.dich769 && p.dich769.v, lista: !!p.transferListed, due: !!(p.agentCheckin && p.agentCheckin.due), w: p.week }; });
   R.salvato = await leggi(); if (!flag) { await entra(page); R.ripresa = await stato(page); }
   await page.close(); return R;
 }

@@ -2,6 +2,7 @@
 import { eroe, apri, stato } from './novita-709-lib.mjs';
 import { sleep } from './lib/harness.mjs';
 import fs from 'fs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const { page, errors } = await apri(eroe({ age: 23, season: 1, week: 2, ovr: 88, goals: 0, matches: 0, contract: { duration: 3, wage: 9000, expiresAtSeason: 3 }, nationalCaps: 12 }));
 let trovato = null;
 for (let i = 0; i < 2600 && !trovato; i++) {
@@ -13,5 +14,5 @@ for (let i = 0; i < 2600 && !trovato; i++) {
   if (r.em && r.em.a) { trovato = r; }
 }
 console.log('trovato', JSON.stringify(trovato), 'errori', errors.length);
-if (trovato) { await sleep(2500); const sv = await page.evaluate(() => localStorage.getItem('cpm-v3')); fs.writeFileSync('/tmp/naz-prima-estate.json', sv); console.log('salvato', sv.length); }
+if (trovato) { await sleep(2500); await attendiSalvataggio543(page, { motivo: 'estate della nazionale' }); const sv = await page.evaluate(() => localStorage.getItem('cpm-v3')); fs.writeFileSync('/tmp/naz-prima-estate.json', sv); console.log('salvato', sv.length); }
 process.exit(0);

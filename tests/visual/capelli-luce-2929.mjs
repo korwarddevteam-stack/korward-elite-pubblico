@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-/* GUARDIANO [giro 2929 · PO-3156 «migliora tutti i dettagli 3D»] I CAPELLI SCURI NON SONO UN CASCO. Due teste nere e due castane vestite nella scena dello spot, stessa posa, foto dall'alto davanti. Sulla
+/* GUARDIANO [giro 2929 · PO-3156 «migliora tutti i dettagli 3D»] I CAPELLI SCURI NON SONO UN CASCO. Tre teste scure e due chiare vestite nella scena dello spot, stessa posa, foto dall'alto davanti. Sulla
    chioma si misura il distacco fra le ciocche in luce e quelle in ombra (95° meno 30° percentile di luminanza) con la fascia di luce e senza, nello stesso istante. Verde: sulle scure il distacco cresce
-   almeno di 1,5 volte, la media sale di 12 punti al massimo, la tinta (rosso/blu) resta entro 0,25; sulle due castane la media si sposta al massimo di 8 punti. Rosso __CPM_NO_G2929: nessuna differenza.
-   Uso: npm run capelli-luce-2929 · CPM_FOTO=cartella (sinistra senza, destra con). Uscita 0 = verde. */
+   almeno di 1,5 volte, la media sale di 12 punti al massimo, la tinta (rosso/blu) resta entro 0,25; sulle due chiare la media si sposta al massimo di 8 punti. Rosso __CPM_NO_G2929: nessuna differenza.
+   Uso: npm run capelli-luce-2929 · CPM_FOTO=cartella (sinistra senza, destra con). Uscita 0 = verde.
+   [giro 2964] Luca Marin (stempiato castano scuro) stava fra le chiare solo perche' il suo colore era mescolato con la pelle: ora e' fra le scure, e fra le chiare entra Tom Walker. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-const NOMI = ['Marco Ferrante', 'Paolo Costa', 'Diego Ruiz', 'Luca Marin'], FOTO = process.env.CPM_FOTO || ''; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
+const NOMI = ['Marco Ferrante', 'Paolo Costa', 'Diego Ruiz', 'Luca Marin', 'Tom Walker'], FOTO = process.env.CPM_FOTO || ''; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 const FLAG = { verde: {}, rosso: { __CPM_NO_G2929: 1 } }, err = [], R = {};
 async function testa(p, nome, k) {
   await p.evaluate(nome => { window.__V = { p: [] }; window.__CPM_G240W = { chiedi: false, scena: 'x', esiti: [], foto: [], fotoMax: 0 }; const el = document.createElement('div'); el.id = 'bv'; el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999'; document.body.appendChild(el); window.__rv = ReactDOM.createRoot(el); window.__rv.render(React.createElement(ImpegnoStage863, { tipo: 'spot', club: CLUBS.find(c => c.id === 'alm'), avatarId: 3, heroNum: 9, stagione: 1, nome })); }, nome);
@@ -24,6 +25,6 @@ await Promise.all(Object.keys(FLAG).map(async k => { const ctx = await b.newCont
   await p.waitForFunction(() => { const z = window.__CPM_PRE502; return z && z.chiesti > 0 && z.pronti >= z.chiesti; }, null, { timeout: 90000 }); R[k] = {}; for (const n of NOMI) R[k][n] = await testa(p, n, k); await ctx.close(); }).map(q => q.catch(e => err.push(String(e).slice(0, 300))))); await b.close(); srv.close();
 for (const e of err) console.log('errore', e); let ok = !err.length; const no = t => { ok = false; return '  <- NO: ' + t; };
 for (const n of NOMI) { const v = (R.verde || {})[n], r = (R.rosso || {})[n]; if (!v || !r) { console.log(`  ${n}: NON GIUDICATO`); ok = false; continue; }
-  const [s, c] = v.R, [rs, rc] = r.R, scura = s.media < 60, q = c.stacco / Math.max(1, s.stacco), qr = rc.stacco / Math.max(1, rs.stacco); if (scura !== (n === "Marco Ferrante" || n === "Diego Ruiz")) ok = false;
+  const [s, c] = v.R, [rs, rc] = r.R, scura = s.media < 60, q = c.stacco / Math.max(1, s.stacco), qr = rc.stacco / Math.max(1, rs.stacco); if (scura !== (n === "Marco Ferrante" || n === "Diego Ruiz" || n === "Luca Marin")) ok = false;
   console.log(`  ${n} (${v.cls}, ${scura ? 'scura' : 'chiara'}): stacco ${s.stacco} -> ${c.stacco} · media ${s.media} -> ${c.media} · rosso/blu ${s.rb} -> ${c.rb} | rosso: stacco ${rs.stacco} -> ${rc.stacco}${!scura || q >= 1.5 ? '' : no('casco')}${Math.abs(c.media - s.media) <= (scura ? 12 : 8) && Math.abs(c.rb / s.rb - 1) <= .25 ? '' : no('colore')}${qr < 1.05 ? '' : no('il rosso non separa')}`); }
 console.log(ok ? '✅ VERDE capelli-luce-2929' : '❌ ROSSO capelli-luce-2929'); process.exit(ok ? 0 : 1);
