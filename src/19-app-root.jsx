@@ -518,7 +518,7 @@ function IntroCinematic({onDone,nome,riascolto,avatarId}){
         /* [7.52.3 collaudo PO «metti i cartelloni con il nome del gioco»] due LED «K⚽RWARD ELITE» ai lati della porta */
     {const bc=document.createElement('canvas');bc.width=1024;bc.height=128;const bx2=bc.getContext('2d');
      bx2.fillStyle='#12060a';bx2.fillRect(0,0,1024,128);bx2.textAlign='center';bx2.textBaseline='middle';
-     bx2.fillStyle='#d4a017';bx2.font='900 64px Arial';bx2.fillText('K⚽RWARD',400,62);
+     bx2.fillStyle='#d4a017';bx2.font='900 64px Arial';bx2.fillText('KORWARD',400,62);
      bx2.fillStyle='#d27f8c';bx2.font='italic 800 46px Arial';bx2.fillText('ELITE',780,64);
      bx2.fillStyle='#d4a017';bx2.fillRect(0,0,1024,6);bx2.fillRect(0,122,1024,6);
      const bt2=new THREE.CanvasTexture(bc);bt2.anisotropy=8;

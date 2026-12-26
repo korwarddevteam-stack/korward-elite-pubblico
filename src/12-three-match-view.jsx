@@ -4364,7 +4364,7 @@ function ThreeMatchView(props){
     let renderer;
     try{renderer=new THREE.WebGLRenderer({antialias:isDesktop,powerPreference:'high-performance'});}
     catch(_eGL){
-      try{mount.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;color:#94a3b8;font-size:12px;text-align:center;padding:14px">⚠️ Grafica 3D non disponibile su questo dispositivo.<br/>La partita prosegue normalmente.</div>';}catch(_e){}
+      try{mount.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;color:#94a3b8;font-size:12px;text-align:center;padding:14px">Grafica 3D non disponibile su questo dispositivo.<br/>La partita prosegue normalmente.</div>';}catch(_e){}
       if(typeof window!=='undefined')window.__CPM_MATCH_ACTIVE=false;
       return()=>{};
     }
@@ -7997,7 +7997,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           const tx2=new THREE.CanvasTexture(c2);tx2.wrapS=THREE.RepeatWrapping;tx2.anisotropy=4;if(_g2338)tx2.repeat.x=Math.min(1,(ledW||14)*128/((ledH||1.6)*2048));/* lettere in proporzione: la striscia intera era schiacciata di un quarto */if(_led70&&THREE.sRGBEncoding!=null)tx2.encoding=THREE.sRGBEncoding;return tx2;};
         if(_CPM_TEST&&typeof window!=="undefined")window.__CPM_LED2338=_mkLed662;/* banco: insegna-piena-2338 prova i nomi di tutti gli stadi */
         const stexL=_mkLed662(String(text||"").toUpperCase()+"   •   ","#ffb020");
-        const stexG=_mkLed662((typeof window!=="undefined"&&window.__CPM_NO_G2338)?"⚽ GOL!   ⚽ GOL!   ⚽ GOL!   ":"⚽ GOL!   ","#7dff8a");
+        const stexG=_mkLed662((typeof window!=="undefined"&&window.__CPM_NO_G2338)?"⚽ GOL!   ⚽ GOL!   ⚽ GOL!   ":(_F2794()?"GOL!   ":"⚽ GOL!   ")/* [giro 2797] nel filo niente emoji, nemmeno sul maxischermo */,"#7dff8a");
         const _matL=(!(typeof window!=='undefined'&&window.__CPM_NO_LED70))?new THREE.MeshBasicMaterial({map:stexL,side:THREE.FrontSide,toneMapped:false}):new THREE.MeshBasicMaterial({map:stexL,side:THREE.FrontSide,transparent:true,opacity:0.98,depthWrite:false});
         const smL=new THREE.Mesh(new THREE.PlaneGeometry(ledW||14,ledH||1.6),_matL);
         smL.position.set(cx,yPos!=null?yPos:5.5,z);smL.rotation.y=rotY;(sr.current.stadiumRoot||scene).add(smL);
