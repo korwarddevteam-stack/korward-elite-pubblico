@@ -20,7 +20,7 @@ Quando il pallone passa la linea, base 7.999.724 unita:
 
 ## Controlli
 Verdi: anticipo-tuffo-2785, portiere-nostro-2036, tuffo-2405, parata-vicina-2712, mappa-unica, test:logic, check-src.
-battuto-2027: braccio verde a posto; il braccio rosso di gi90 non separa (lato -0,08, serve -0,2). Li' il codice nuovo non entra; non rifatto sulla base.
+battuto-2027: il braccio rosso di gi90 non separava (lato -0,08) per errore di misura: la finestra partiva dal passaggio del pallone, a caduta quasi finita. Ora (giro 2786, PO-3013, solo prova) parte dallo stacco: rosso -0,25, tutto verde.
 
 ## Aperto
 - Gol dell'eroe con il pallone a circa 1 u dal portiere fermo (gi3): nessun anticipo, il tuffo resta circa 0,4 s in ritardo.

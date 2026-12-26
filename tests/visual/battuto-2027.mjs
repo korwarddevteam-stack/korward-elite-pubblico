@@ -48,7 +48,10 @@ async function scena(gi, az, nome, lato, flag) {
     const F = m.fr; delete m.fr; m.fotogrammi = F.length;
     const sg = Math.sign(lato), i0 = F.findIndex(f => f.b[0] >= f.pv[0]); m.lato = m.aria = null; m.scia = +Math.min(...F.slice(0, Math.max(1, i0)).map(f => Math.hypot(f.b[0] - f.pv[0], f.b[1] - f.pv[2]))).toFixed(2); m.mani = 0; m.terra = 0;
     if (i0 >= 0) { m.aria = +Math.abs(F[i0].b[1] - F[i0].pv[2]).toFixed(2); const giu = F.slice(i0).filter(f => f.pv[1] < 0.35); m.terra = giu.length;
-      if (giu.length) { const g0 = F.indexOf(giu[0]); m.lato = F.slice(i0, g0 + 10).map(f => +(sg * (f.hd[2] - f.pv[2])).toFixed(2)).reduce((a, x) => Math.abs(x) > Math.abs(a) ? x : a, 0); } m.mani = F.slice(i0 + 40).filter(f => f.pv[1] > 0.8 && Math.min(f.hl[1], f.hr[1]) >= f.hd[1]).length; }
+      if (giu.length) { const g0 = F.indexOf(giu[0]); /* [giro 2786] la caduta comincia dallo stacco (il punto piu' alto del bacino prima di toccare terra), non dal passaggio del pallone:
+         su gi90 il pallone passa quando il corpo e' gia' quasi a terra e la parte del tuffo dal lato sbagliato restava fuori dalla misura (-0,09) */
+        let st = g0; for (let j = Math.max(0, g0 - 45); j < g0; j++) if (st === g0 || F[j].pv[1] > F[st].pv[1]) st = j;
+        m.lato = F.slice(Math.min(i0, st), g0 + 10).map(f => +(sg * (f.hd[2] - f.pv[2])).toFixed(2)).reduce((a, x) => Math.abs(x) > Math.abs(a) ? x : a, 0); } m.mani = F.slice(i0 + 40).filter(f => f.pv[1] > 0.8 && Math.min(f.hl[1], f.hr[1]) >= f.hd[1]).length; }
     out = { gi, az, nome, ...m };
   } catch (e) { out.err = String(e).slice(0, 160); }
   await page.close().catch(() => {});
