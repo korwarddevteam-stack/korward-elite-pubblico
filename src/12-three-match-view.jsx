@@ -20415,7 +20415,9 @@ sr.current._c1272v=true;
           if(a7.v){if(_d96<3)a7.v=false;else sr.current._v2277=true;}}
         /* [giro 2639 PO-2866, rosso __CPM_NO_G2639, guardiano testa-lontana-2639] COLPO DI TESTA SU PALLONE CHE ARRIVA DA LONTANO: LA CAMERA STA DIETRO L'EROE VERSO LA PORTA.
            Misurato (partita vera seme 179, gol di testa su angolo): finito il peso di questo blocco la camera tornava al punto della regia, 36 u indietro, mentre l'eroe colpiva: alto 0,08 del quadro, sul bordo, fra dieci corpi. */
-        if(P.hlType==='header'&&sr.current._a2277&&sr.current._a2277.m>16&&!(typeof window!=='undefined'&&window.__CPM_NO_G2639)){
+        /* [giro 2818 PO-3045, rosso __CPM_NO_G2818, guardiano volo-lontano-2818] vale anche per il tiro al volo: finito l'arrivo del pallone l'eroe calciava visto da 30 u, tagliato sul bordo durante il volo (partita vera seme 271) */
+        const _vo18=P.hlType==='shot'&&!(typeof window!=='undefined'&&window.__CPM_NO_G2818);
+        if((P.hlType==='header'||_vo18)&&sr.current._a2277&&sr.current._a2277.m>16&&!(typeof window!=='undefined'&&window.__CPM_NO_G2639)){
           const _gx=AWAY_GOAL_X-hero.position.x,_gz=-hero.position.z,_gd=Math.hypot(_gx,_gz)||1,_ux=_gx/_gd,_uz=_gz/_gd;
           tPx=clamp(hero.position.x-_ux*13,-53,53);tPy=4.8;tPz=clamp(hero.position.z-_uz*13,-37,37);tLx=hero.position.x+_ux*2;tLy=1.4;tLz=hero.position.z+_uz*2;}
         /* [giro 2114 PO-2341, rosso __CPM_NO_G2114] SE IL PALLONE ARRIVA ALLE SPALLE DELL'EROE LA CAMERA RESTA DIETRO TUTTI E DUE. Misurato (partita vera,
