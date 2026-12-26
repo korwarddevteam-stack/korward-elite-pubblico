@@ -24699,6 +24699,7 @@ function _occhi2325(av,dt,bp,fermo,cam){try{const S=av&&(av._s2325||(av._s2325={
    Come il 2325 la posa si scrive subito prima del disegno e si toglie dopo. */
 const _no2366=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2366;
 const _no2367=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2367;
+const _no2955=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2955;
 const _no2365=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2365||window.__CPM_NO_G1760);
 function _uomo2365(k,i,j){const h=_mix32((hashStr(String(k))^(i*7919))>>>0),g=_mix32(hashStr(String(k)+'m')>>>0),u=(h%1000)/1000,H=(_no2367()?0.38:0.47)+0.10*u;
   return{k,d:((j*2+(j>1?1:0)+g)%4)/3*0.07,H,T:Math.sqrt(8*H/9.81),br:(j+g)%3,rac:(_no2367()?0.75:1.05)+(_no2367()?0.5:0.4)*(((h>>>10)%1000)/1000),as:((h>>>20)%2)?1:-1,dg:0.05+0.3*(((h>>>8)%100)/100)};}
@@ -36742,11 +36743,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 1764 PO-1991, rosso __CPM_NO_G1764] CHI STA IN BARRIERA NON ESCE SU CHI HA CALCIATO. Misurato (gi161, gi15): su punizione il
                  difensore piu' vicino al tiro e' un uomo della barriera; la reazione lo faceva uscire dalla fila e camminare fin dentro l'eroe (8 u).
                  La barriera salta e basta (giro 1760); la respinta (`blocked`) resta com'era. */
-              const _bar1764=(m)=>!!(m&&m._mur1760&&P.hlOutcomeKind!=="blocked"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1764));
+              const _bar1764=(m)=>!!(m&&m._mur1760&&(P.hlOutcomeKind!=="blocked"||!_no2955())/* [giro 2955] anche sulla respinta: la fa col corpo, saltando */&&!(typeof window!=='undefined'&&window.__CPM_NO_G1764));
               sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(!src||src.team!=='away'||src.gk)return;
                 const _m=pp.mesh;if(!_m||_m===oppMesh||_bar1764(_m))return;const _d=Math.hypot(_m.position.x-_px519,_m.position.z-_pz519);
                 if(_d<_bd519){_bd519=_d;_bm519=_m;}});
               {const _c519=_castDif23(_bm519,_px519,_pz519,9);if(_c519&&_c519!==_bm519&&!_bar1764(_c519)){_bm519=_c519;_bd519=Math.hypot(_c519.position.x-_px519,_c519.position.z-_pz519);}}/* [23/09 POC] chi reagisce e' il difensore del brain, se e' li' */
+              if(t==="freekick"&&/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!/cross|short/.test(P.hlVariant||"")&&!_no2955()){_bm519=null;_bd519=1e9;}/* [giro 2955] ha gia' respinto la barriera: nessun altro va in tackle su chi ha calciato (visto in partita: un difensore correva fino ad appoggiarglisi) */
               if(!(_bm519&&_bd519<9)&&typeof window!=='undefined'&&window.__CPM_REA42N!==undefined){try{window.__CPM_REA42N.push({f:_fam519,d:_bm519?+_bd519.toFixed(1):null,k:P.hlOutcomeKind||null});}catch(_e){}}/* [giro 42 testimone] perche' nessun gesto */
               /* [giro 796 PO-1039] il motore ha deciso la deviazione di questo tiro: il 3D la deve mostrare anche se il piu' vicino all'eroe sta
                  oltre i 9 u (prima la scivolata nasceva solo da questa reazione). Il gesto resta col tetto: oltre i 9 u lo fa solo chi devia davvero. */
@@ -37071,6 +37073,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             else{let _pre513=gwOf(t,"pre")||0;{const _k34=_tiro34Arma(P,t);if(_k34)_pre513=_k34.pre;}/* [7.999.34] il pallone parte al contatto della clip caricata */{const _p177=_g177Pre(P,t);if(_p177>0)_pre513=_p177;}/* [giro 177] rigore e punizione: il caricamento dura fino al contatto della clip che l'eroe suonera' */if(_pre513>0)ballArcT=-_pre513;}
             if(typeof window!=='undefined'&&window.__CPM_PRE513!==undefined){try{window.__CPM_PRE513.push({t:t,pre:+(-Math.min(0,ballArcT)).toFixed(2)});}catch(_e){}}
           }
+          /* [giro 2955 PO-3182, rosso __CPM_NO_G2955] LA PUNIZIONE RESPINTA SBATTE SULLA BARRIERA. Misurato in partita vera (semi 890-898: 4 punizioni dirette su 6):
+             il punto del muro era il taglio del tiro murato, al 30% della strada verso la porta (4,8 u), ma la barriera sta a 9,15 m: il pallone rimbalzava
+             nel vuoto a 3,4-4,9 u dall'uomo piu' vicino. Ora arriva sul petto dell'uomo di barriera piu' vicino alla linea del tiro (sugli stinchi se e' rasoterra),
+             all'altezza a cui il suo salto lo porta in quell'istante. Nessun sorteggio, esito invariato. */
+          if(ballArcActive&&t==="freekick"&&!P.hlDef&&/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!/cross|short/.test(P.hlVariant||"")&&ball&&ball.position&&!_no2955()){
+            const bx=ball.position.x,bz=ball.position.z,ax=48.6-bx,az=clamp(_rz801*6,-2.5,2.5)-bz,al=Math.hypot(ax,az)||1;let m=null,b=1e9;
+            (sr.current.players||[]).forEach(pp=>{const q=pp&&pp.mesh;if(!q||!q._mur1760)return;const dx=q.position.x-bx,dz=q.position.z-bz;if(dx*ax+dz*az<=0)return;const d=Math.abs(dx*az-dz*ax)/al;if(d<b){b=d;m=q;}});
+            if(m){const dx=m.position.x-bx,dz=m.position.z-bz,l=Math.hypot(dx,dz)||1,L=Math.max(2,l-0.12);
+              ballArcTgtX=bx+dx/l*L;ballArcTgtZ=bz+dz/l*L;ballArcDur=L/(P.hlRaso1624?25:23);
+              const y=m._mu65?_tempi2365(m._mu65,ballArcDur+0.12).y:0.3;
+              ballArcTgtY=P.hlRaso1624?0.3+y:1.3+y;ballArcH=P.hlRaso1624?0.05:0.35;
+              if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC))try{(window.__CPM_G2955=window.__CPM_G2955||[]).push({k:P.hlSitKey,L:+L.toFixed(1),y:+ballArcTgtY.toFixed(2),raso:!!P.hlRaso1624});}catch(_e){}}}
           /* [giro 2191 PO-2418, rosso __CPM_NO_G2191] IL TIRO NON ATTRAVERSA IL DIFENSORE. Visto in partita vera e misurato (12 tiri non respinti, corpi accesi: in almeno 4
              il pallone passa a 0,05-0,26 u dalle ossa di un avversario): chi sta sulla linea del tiro fra il pallone e la porta non viene mai guardato. Ora, dal
              caricamento del gesto, chi ha il corpo sulla traiettoria (sotto 1,9 u di quota) fa mezzo passo dal suo lato: il pallone gli passa accanto. Portiere, barriera,
