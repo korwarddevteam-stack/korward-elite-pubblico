@@ -10558,18 +10558,26 @@ function _noG2850(){return typeof window!=='undefined'&&!!window.__CPM_NO_G2850;
    Rosso window.__CPM_NO_G2850 = le regole di prima. Guardiano npm run domande-2850. */
 const _TIT2850=/titolo|scudetto|volata|campioni d|testa della classifica|vincere il campionato/i;
 const _SALV2850=/retroced|salvezza|salvarsi|zona calda|non retrocedere/i;
+const _EUR2850=/zona europea|posto europeo|qualificazione europea|in Europa|coppe europee/i;
 const _STAG2850=/cambiare la stagione|obiettivi stagionali/i;
+/* [giro 2850] la zona europea di campionato: «certa» (nessuno puo' piu' superarti fuori dai primi E posti) o «persa» (E squadre hanno gia' piu' dei tuoi punti massimi) */
+function europa2850(p,st,wk){try{
+  const lg=(p.club&&p.club.lg)||"",E=typeof postiEuropa530==="function"?postiEuropa530(lg):0,n=st.length;
+  if(!(E>0&&E<n))return{certa:false,persa:false};
+  const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name),mine=st.find(t=>t&&(t.id===cid||(cn&&(t.n||t.name)===cn)));if(!mine)return{certa:false,persa:false};
+  const v=verdettoDeciso(p,st,wk),R=v.R==null?0:v.R,my=mine.pts||0,oth=st.filter(t=>t!==mine);
+  return{certa:oth.filter(o=>(o.pts||0)+3*R>=my).length<E,persa:oth.filter(o=>(o.pts||0)>my+3*R).length>=E};}catch(_e){return{certa:false,persa:false};}}
 function verdettoPost2850(p,r){try{
   if(!p||!r||_noG2850())return null;
   const st0=p.standings||[];if(st0.length<2)return null;
   const wk=p.week||1,sn=p.season||1;
   const contata=(p.matchHistory||[]).some(m=>m&&!m.national&&(m.season||1)===sn&&(m.week||1)===wk&&m.opponent===r.opponent);
   const pre=verdettoDeciso(p,st0,wk);
-  if(contata)return{pre,post:verdettoDeciso(p,st0,wk+1),appena:{}};
+  if(contata){const po=verdettoDeciso(p,st0,wk+1);po.eu=europa2850(p,st0,wk+1);return{pre,post:po,appena:{}};}
   const md=(p.calendar||[]).find(m=>m&&(!m.type||m.type==="league")&&(m.week||0)===wk&&!m.played);
   const cid=p.club&&(p.club.id||p.club.n);
   const st1=updateStandings(st0,cid,r,p.clubPrestigeShifts||{},{opponentId:(md&&md.opponentId)||r.opponentId||r.opponent,seed:standingsSeed(cid,sn,wk)});
-  const post=verdettoDeciso(p,st1,wk+1);
+  const post=verdettoDeciso(p,st1,wk+1);post.eu=europa2850(p,st1,wk+1);pre.eu=europa2850(p,st0,wk);
   return{pre,post,appena:{titolo:!pre.titoloVinto&&post.titoloVinto,salvezza:!pre.salvezzaCerta&&post.salvezzaCerta&&!post.titoloVinto,retro:!pre.retroCerta&&post.retroCerta}};
 }catch(_e){return null;}}
 /* la domanda (o il rilancio) parla di una storia che il verdetto ha gia' chiuso? Le domande dedicate al verdetto (t2850) sono esenti. */
@@ -10579,6 +10587,7 @@ function temaChiuso2850(q,es){try{
   if((v.titoloVinto||v.titoloPerso)&&_TIT2850.test(t))return true;
   if((v.salvezzaCerta||v.retroCerta)&&_SALV2850.test(t))return true;
   if((v.titoloVinto||v.retroCerta)&&_STAG2850.test(t))return true;
+  if(v.eu&&(v.eu.certa||v.eu.persa)&&_EUR2850.test(t))return true;/* Europa gia' certa o gia' persa */
   return false;}catch(_e){return false;}}
 /* il verdetto di OGGI (settimana, vigilia): nessuna gara da aggiungere */
 function temaChiusoSett2850(q,p){try{
@@ -95007,7 +95016,7 @@ const getThisWeekMatchday=()=>{
       toast1664:(m,o)=>{try{notify(m,TH.primary,o);return true;}catch(e){return "error:"+(e&&e.message);}},
       toast1666:(m,v)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true,...(v?{visto1667:true}:{})});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
       forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
-      forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2}});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
+      forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:(part&&part.opp)||"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2},...(part&&part.casa1360?{casa1360:part.casa1360}:{})/* [giro 2850] solo sonde: avversario e squadra di casa della foto */});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
       forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,...(x1360&&x1360.notable?{notable:x1360.notable}:{})/* [giro 1577] solo banco: etichetta della partita */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
       notify247:(m)=>{try{notify(m||"💪 +3 ⚡+14 ⭐+12");return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 19 PO-247] solo il guardiano toast-247 */
       apriIntro253:()=>{try{setAgentIntro({fee:agentHireFee(player),amb:null});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 24 PO-253] solo il guardiano procuratore-253: apre il primo incontro col procuratore */

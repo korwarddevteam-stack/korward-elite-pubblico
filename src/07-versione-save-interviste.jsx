@@ -1934,18 +1934,26 @@ function _noG2850(){return typeof window!=='undefined'&&!!window.__CPM_NO_G2850;
    Rosso window.__CPM_NO_G2850 = le regole di prima. Guardiano npm run domande-2850. */
 const _TIT2850=/titolo|scudetto|volata|campioni d|testa della classifica|vincere il campionato/i;
 const _SALV2850=/retroced|salvezza|salvarsi|zona calda|non retrocedere/i;
+const _EUR2850=/zona europea|posto europeo|qualificazione europea|in Europa|coppe europee/i;
 const _STAG2850=/cambiare la stagione|obiettivi stagionali/i;
+/* [giro 2850] la zona europea di campionato: «certa» (nessuno puo' piu' superarti fuori dai primi E posti) o «persa» (E squadre hanno gia' piu' dei tuoi punti massimi) */
+function europa2850(p,st,wk){try{
+  const lg=(p.club&&p.club.lg)||"",E=typeof postiEuropa530==="function"?postiEuropa530(lg):0,n=st.length;
+  if(!(E>0&&E<n))return{certa:false,persa:false};
+  const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name),mine=st.find(t=>t&&(t.id===cid||(cn&&(t.n||t.name)===cn)));if(!mine)return{certa:false,persa:false};
+  const v=verdettoDeciso(p,st,wk),R=v.R==null?0:v.R,my=mine.pts||0,oth=st.filter(t=>t!==mine);
+  return{certa:oth.filter(o=>(o.pts||0)+3*R>=my).length<E,persa:oth.filter(o=>(o.pts||0)>my+3*R).length>=E};}catch(_e){return{certa:false,persa:false};}}
 function verdettoPost2850(p,r){try{
   if(!p||!r||_noG2850())return null;
   const st0=p.standings||[];if(st0.length<2)return null;
   const wk=p.week||1,sn=p.season||1;
   const contata=(p.matchHistory||[]).some(m=>m&&!m.national&&(m.season||1)===sn&&(m.week||1)===wk&&m.opponent===r.opponent);
   const pre=verdettoDeciso(p,st0,wk);
-  if(contata)return{pre,post:verdettoDeciso(p,st0,wk+1),appena:{}};
+  if(contata){const po=verdettoDeciso(p,st0,wk+1);po.eu=europa2850(p,st0,wk+1);return{pre,post:po,appena:{}};}
   const md=(p.calendar||[]).find(m=>m&&(!m.type||m.type==="league")&&(m.week||0)===wk&&!m.played);
   const cid=p.club&&(p.club.id||p.club.n);
   const st1=updateStandings(st0,cid,r,p.clubPrestigeShifts||{},{opponentId:(md&&md.opponentId)||r.opponentId||r.opponent,seed:standingsSeed(cid,sn,wk)});
-  const post=verdettoDeciso(p,st1,wk+1);
+  const post=verdettoDeciso(p,st1,wk+1);post.eu=europa2850(p,st1,wk+1);pre.eu=europa2850(p,st0,wk);
   return{pre,post,appena:{titolo:!pre.titoloVinto&&post.titoloVinto,salvezza:!pre.salvezzaCerta&&post.salvezzaCerta&&!post.titoloVinto,retro:!pre.retroCerta&&post.retroCerta}};
 }catch(_e){return null;}}
 /* la domanda (o il rilancio) parla di una storia che il verdetto ha gia' chiuso? Le domande dedicate al verdetto (t2850) sono esenti. */
@@ -1955,6 +1963,7 @@ function temaChiuso2850(q,es){try{
   if((v.titoloVinto||v.titoloPerso)&&_TIT2850.test(t))return true;
   if((v.salvezzaCerta||v.retroCerta)&&_SALV2850.test(t))return true;
   if((v.titoloVinto||v.retroCerta)&&_STAG2850.test(t))return true;
+  if(v.eu&&(v.eu.certa||v.eu.persa)&&_EUR2850.test(t))return true;/* Europa gia' certa o gia' persa */
   return false;}catch(_e){return false;}}
 /* il verdetto di OGGI (settimana, vigilia): nessuna gara da aggiungere */
 function temaChiusoSett2850(q,p){try{

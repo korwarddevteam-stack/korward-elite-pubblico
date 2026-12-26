@@ -43,6 +43,10 @@ try {
     // D: vigilia/settimana a titolo vinto: «cambiare la stagione» (prematch) e «obiettivi stagionali» non si chiedono
     const stag = INTERVIEW_QS.find(q => /cambiare la stagione/.test(q.q));
     res.D = { stag: !!stag, chiusaB: !!(stag && temaChiusoSett2850(stag, B)), chiusaC: !!(stag && temaChiusoSett2850(stag, C)) };
+    // F: Europa di campionato gia' certa (B: primi con 50 punti di vantaggio) o gia' persa (ultimi): «zona europea» non si chiede; a Europa aperta si'
+    const qEu = INTERVIEW_QS.find(q => /zona europea/.test(q.q));
+    const F = base(30, [5, 60, 55, 50, 45, 40]);
+    res.F = { q: !!qEu, certa: !!(qEu && temaChiuso2850(qEu, esitoTurno211(B, r))), persa: !!(qEu && temaChiuso2850(qEu, esitoTurno211(F, r))), aperta: !!(qEu && temaChiuso2850(qEu, esitoTurno211(base(30, [50, 52, 51, 49, 48, 47]), r))) };
     // E: contrasto della sigla su tutti i colori di club
     const lum = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; const v = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const rap = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -65,6 +69,9 @@ if (!out.C.pool.some(x => /volata/.test(x.q))) f.push('C: a titolo aperto la vol
 if (!out.D.stag || !out.D.chiusaB) f.push('D: a titolo vinto la vigilia chiede ancora «cambiare la stagione»');
 if (out.D.chiusaC) f.push('D: a titolo aperto la domanda di vigilia e\' stata tolta');
 if (out.E.n < 20 || out.E.nmale) f.push('E: sigla illeggibile su ' + out.E.nmale + ' colori di club su ' + out.E.n + ' (peggiore ' + out.E.peggiore + ': ' + out.E.male.join(' ') + ')');
+if (!out.F.q || !out.F.certa) f.push('F: a Europa gia\' certa la domanda sulla zona europea esce ancora');
+if (!out.F.persa) f.push('F: a Europa gia\' persa la domanda sulla zona europea esce ancora');
+if (out.F.aperta) f.push('F: a Europa aperta la domanda e\' stata tolta');
 if (out.errs) f.push('errori di pagina: ' + out.errs[0]);
 console.log(f.length ? '✗ ' + f.join(' · ') : '✓ domande-2850 verde');
 process.exit(f.length ? 1 : 0);
