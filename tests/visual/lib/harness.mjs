@@ -171,6 +171,9 @@ const _CDN_MAP = [
   [/phaser(\.min)?\.js/,             path.join(_NM, 'phaser/dist/phaser.min.js')],
 ];
 export async function installCdnRoutes(page) {
+  /* [giro 2797] i guardiani vecchi misurano l'interfaccia a sei schede anche quando «Il filo» e' acceso per tutti (ACCESO2794 in src/17): chi prova il filo
+     scrive __CPM_G2794 = 1 di suo o apre con ?filo=1; CPM_FILO=1 lascia decidere il gioco */
+  if (process.env.CPM_FILO !== '1') await page.addInitScript(() => { if (window.__CPM_G2794 == null && !/[?&]filo=1/.test(location.search)) window.__CPM_G2794 = 0; });
   await page.route(/^https?:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//, route => {
     const url = route.request().url();
     const hit = _CDN_MAP.find(([rx]) => rx.test(url));
