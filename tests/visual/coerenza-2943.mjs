@@ -49,4 +49,4 @@ await b.close(); srv.close();
 if (errori.length) guai.push('errori di pagina: ' + [...new Set(errori)].join(' | '));
 if (viste < 9) guai.push('viste solo ' + viste + ' schermate su 9');
 console.log(`[${ROSSO ? 'rosso' : 'verde'}] coerenza-2943: ${guai.length ? 'NO · ' + guai.length + ' · ' + guai[0] : 'VERDE · ' + viste + ' schermate'}`);
-process.exit(guai.length ? 1 : 0);
+process.exit(ROSSO ? (guai.some(g => /viola|gialli|maiusc/.test(g)) ? 0 : 1) : guai.length ? 1 : 0); // il rosso deve cadere sulla tavolozza
