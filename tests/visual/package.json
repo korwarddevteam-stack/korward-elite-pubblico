@@ -2440,6 +2440,8 @@
     "sparsi-2905": "node sparsi-2905.mjs",
     "ritiro-grande-2906": "node ritiro-grande-2906.mjs",
     "apri-2907": "node apri-2907.mjs",
+    "abiti-2975": "node abiti-2975.mjs",
+    "abiti-2975:rosso": "! CPM_ROSSO=1 node abiti-2975.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

@@ -3620,9 +3620,10 @@ function kitCG489(_hyperKitMaterialCache){
             if(F){const EO=F.o,EI=F.i,EK=F.k,NE=EO.length;let e=0;for(let o=0;o<N;o++){if(!cov[o])continue;const nz=1+0.03*(((Math.imul(o^(o>>>7),2654435761)>>>0)%1000)/1000-0.5)*2;for(let c=0;c<3;c++)Q[c]=Math.min(255,G[c]*nz);
               while(e<NE&&EO[e]===o){const c=L[EI[e]].c,k=EK[e];for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;e++;}
               put(o,Q);}}
-            else{const RO=kf?[]:null,RI=kf?[]:null,RK=kf?[]:null;
+            else{const v07=_g2975(),nL=L.length,h07=Math.max(1e-4,hT-hT0);const RO=kf?[]:null,RI=kf?[]:null,RK=kf?[]:null;
             for(let o=0;o<N;o++){if(!cov[o])continue;const nz=1+0.03*(((Math.imul(o^(o>>>7),2654435761)>>>0)%1000)/1000-0.5)*2;for(let c=0;c<3;c++)Q[c]=Math.min(255,G[c]*nz);
-              if(cov[o]===1)for(let i=0;i<L.length;i++){const d=fd[i](o);if(d>0.06)continue;const k=d<-0.06?1:cop1106(o,fd[i]);if(k>0){const c=L[i].c;for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;if(RO){RO.push(o);RI.push(i);RK.push(k);}}}
+              if(cov[o]===1&&v07){const t=gp.th[o],at=Math.abs(t),v=at<Math.PI/2,ff=fF(o),aa=Math.min(at,Math.PI-at),xa=gp.ax[o]/h07;for(let i=0;i<nL;i++){const l=L[i];if(l.d===1?!v:l.d===2&&v)continue;const d=l.f(ff,aa,t,xa);if(d>0.06)continue;const k=d<-0.06?1:cop1106(o,fd[i]);if(k>0){const c=l.c;for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;if(RO){RO.push(o);RI.push(i);RK.push(k);}}}}
+              else if(cov[o]===1)for(let i=0;i<L.length;i++){const d=fd[i](o);if(d>0.06)continue;const k=d<-0.06?1:cop1106(o,fd[i]);if(k>0){const c=L[i].c;for(let j=0;j<3;j++)Q[j]+=(c[j]-Q[j])*k;disegnati++;if(RO){RO.push(o);RI.push(i);RK.push(k);}}}
               put(o,Q);}
             if(RO)_mettiForma2921(kf,{o:Uint32Array.from(RO),i:Uint16Array.from(RI),k:Float64Array.from(RK)});}}
           else for(let o=0;o<N;o++){if(!cov[o])continue;
@@ -3989,11 +3990,14 @@ function _schiena2926(C,{G,P},q,mul){const st=C.stile,dt=(g,c)=>q((f,a,t,x)=>g(x
   if(st==='giacca'){for(const [w,k] of [[0.0095,dm+0.08],[0.0038,dl]])dt((x,f)=>Math.max(x-w,f-0.90),mul(G,k));riga((x,f)=>f>0.80?1:x-(0.098+0.055*Math.pow(Math.abs(f-0.42)/0.42,2)));dt((x,f)=>Math.max(x-0.0055,f-0.20),mul(G,0.40));}
   if(st==='giubbotto'){riga((x,f)=>Math.max(Math.abs(x-(0.118+0.035*Math.pow(Math.abs(f-0.42)/0.42,2))),f-0.765));}
   const co=(x,f)=>Math.max(x-0.150,(0.905+0.9*x*x)-f);dt((x,f)=>co(x,f)-0.014,mul(G,dm));dt((x,f)=>co(x,f)-0.0040,mul(st==='polo'?P:G,dl-0.04));dt(co,CO);dt((x,f)=>Math.abs(co(x,f)+0.0110)-0.0015,mul(CO,st==='polo'?0.72:0.84));}
+/* [giro 2975 · PO-3202] IL DISEGNO DEGLI ABITI SENZA CONTI RIPETUTI. Per ogni punto della trama altezza, angolo e distanza si ricalcolavano per ognuno dei 20-30 strati, e «max» creava due
+   elenchi a ogni chiamata: la giacca dell'autista della parata (trama a 1024) costava 4-5 s al processore rallentato x2. Stessi numeri al bit, stessi pixel. Rosso __CPM_NO_G2975. */
+function _g2975(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2975);}catch(_e){return true;}}
 function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(255,v*k))),L=[],q=(f,c,d)=>L.push({f,c,d}),sc=mul(G,0.62),ch=G.map(v=>Math.min(255,v*1.2+9));
   const V=(vb,am)=>f=>f>vb?am*Math.pow((f-vb)/(1-vb),0.85):-(vb-f)*2,ret=(a0,f0,la,lf)=>(f,a)=>Math.max(Math.abs(a-a0)-la,(Math.abs(f-f0)-lf)*2),solo=(s,g)=>(f,a,t)=>t*s>0?g(f,a):1;
   const bordo=(g,w)=>(f,a,t)=>Math.abs(g(f,a,t))-w,croce=(a0,f0)=>solo(1,(f,a)=>Math.min(ret(a0,f0,0.075,0.012)(f,a),ret(a0,f0,0.026,0.036)(f,a)));
   const XY=g=>(f,a,t,x)=>g(x,f),hp=(x1,y1,x2,y2)=>{const l=Math.hypot(x2-x1,y2-y1),nx=(y2-y1)/l,ny=-(x2-x1)/l;return(x,f)=>(x-x1)*nx+(f-y1)*ny;},/* >0 a destra di chi va da 1 a 2 */
-    max=(...F)=>(x,f)=>Math.max(...F.map(h=>h(x,f))),filo=(g,w)=>(x,f)=>Math.abs(g(x,f))-w,d=(g,c,k)=>q(XY(g),c,k||1);
+    max=_g2975()?(...F)=>{const n=F.length;return n===2?(x,f)=>Math.max(F[0](x,f),F[1](x,f)):n===3?(x,f)=>Math.max(F[0](x,f),F[1](x,f),F[2](x,f)):(x,f)=>{let m=-Infinity;for(let i=0;i<n;i++)m=Math.max(m,F[i](x,f));return m;};}:(...F)=>(x,f)=>Math.max(...F.map(h=>h(x,f))),filo=(g,w)=>(x,f)=>Math.abs(g(x,f))-w,d=(g,c,k)=>q(XY(g),c,k||1);
   if(C.stile==='giacca'&&_g2890()){/* [giro 2890 · PO-3117] LA GIACCA SEMBRAVA UN CARDIGAN: bordo largo uguale dallo scollo all'orlo, niente tacca, niente colletto della camicia, nodo della cravatta come una striscia.
        L'angolo attorno al busto si stringe salendo verso il collo, quindi un disegno fatto con l'angolo li' si deforma: qui si disegna sul piano del petto, come un cartamodello:
        x = distanza dal centro, f = altezza, stessa unita' (1 = altezza del busto). Rosso __CPM_NO_G2890. */
