@@ -784,7 +784,8 @@ function Privacy134({onClose}){
       return <p key={i} style={P}>{riga(v)}</p>;})}</div>
   </Modal>);
 }
-function SettingsScreen({onClose,onExitToMenu,strumenti}){
+function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
+  const _o=_g3005()&&_g234();/* [giro 3005 · PO-3233] nel filo: due riquadri in cima, poi gruppi di righe tutte uguali */
   const[privacy134,setPrivacy134]=useState(false);/* [giro 134 PO-334] */
   /* [giro 471 · PO-701] GESTO NASCOSTO DEL PO: 7 tocchi su «Versione» entro 4 s aprono la conferma; lo sblocco vale sul dispositivo. */
   const[po471,setPo471]=useState(()=>strumentiPO471());const[chiedi471,setChiedi471]=useState(false);const tocchi471=useRef([]);
@@ -797,29 +798,33 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
   );
   return(
     <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico="opzioni" onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico={_o?null:"opzioni"} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
       </div>}
       <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'14px 16px',display:'flex',flexDirection:'column',gap:_sb(14)/* [giro 97 PO-299 D18] 14 (15,7 a schermo) fra Audio, Strumenti e Sessione: lo spazio fra riquadri del giro 91. Rosso __CPM_NO_SPAZIO296 */,...((typeof window!=='undefined'&&!window.__CPM_NO_LARGO292&&window.innerWidth>=900)?{width:'100%',maxWidth:760,margin:'0 auto',boxSizing:'border-box'}:{})}}>{/* [giro 90 PO-292 D12] Opzioni a 1850 px: colonna da 760 */}
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
-        {_F2794()&&_g234()&&<Lettura234/>}
-        <AudioSettings/>
+        {_o&&<Cima3005/>}
+        {_o&&gruppi&&<Gruppo3005 t="La tua carriera" ordine={-2} righe={[...gruppi.carriera,onExitToMenu&&{k:"menu",ico:"esci",t:"Torna al menu principale",s:"Per cambiare salvataggio o iniziare da capo",f:()=>{onClose&&onClose();onExitToMenu();}}]}/>}
+        {_o&&gruppi&&<Gruppo3005 t="Guida" ordine={-2} righe={gruppi.guida}/>}
+        {_F2794()&&_g234()&&(_o?<Gruppo3005 t="Lettura"><Lettura234/></Gruppo3005>:<Lettura234/>)}
+        {_o?<Gruppo3005 t="Suono e vibrazione"><AudioSettings/></Gruppo3005>:<AudioSettings/>}
         {!_F2794()&&_g234()&&<Lettura234/>}
-        {_g1250m()&&<Misura1250/>}
+        {_g1250m()&&(_o?<Gruppo3005 t="Prestazioni"><Misura1250/></Gruppo3005>:<Misura1250/>)}
         {strumenti&&(
-          <Card style={{padding:'12px 14px',...(_F2794()?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
+          <Card style={{padding:'12px 14px',...(_F2794()&&!_o?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>{_o?"Collaudo":"🧰 Strumenti"}</div>
             <div data-cpm="strumenti23" style={{display:'flex',flexDirection:'column',gap:8}}>{strumenti}</div>
           </Card>)}
-        {onExitToMenu&&(
+        {onExitToMenu&&!(_o&&gruppi)&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🚪 Sessione</div>
             <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>{via2549(2649)?"Dal menu cambi salvataggio o inizi una nuova carriera. I progressi restano salvati."/* [giro 2649 · PO-2876] rosso __CPM_NO_G2649 */:"Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati."}</div>
             <Btn v="ghost" fw onClick={()=>{onClose&&onClose();onExitToMenu();}} style={{padding:'12px',fontSize:FS.body}}>🏠 Torna al menu principale</Btn>
           </Card>
         )}{/* [7.149.0] uscita al menu (azzera l'auto-ripresa); presente SOLO durante la carriera, non nelle schermate pre-carriera */}
-        {!(typeof window!=='undefined'&&window.__CPM_NO_G118P)&&(
+        {_o&&!window.__CPM_NO_G118P&&<Gruppo3005 t="Informazioni" righe={[{k:"privacy",ico:"privacy",cpm:"privacy118",t:"Informativa sulla privacy",f:()=>{if(privacy134On())setPrivacy134(true);else openPrivacy();}}]}/>}
+        {!_o&&!(typeof window!=='undefined'&&window.__CPM_NO_G118P)&&(
           <Card style={{padding:'12px 14px'}}>{/* [giro 118 PO-322] informativa sulla privacy raggiungibile dall'app (richiesta Google Play) */}
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🔒 Privacy</div>
             {privacy134On()?<button data-cpm="privacy118" onClick={()=>setPrivacy134(true)} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,background:'transparent',cursor:'pointer',fontFamily:'inherit',color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,boxSizing:'border-box'}}>Informativa sulla privacy</button>/* [giro 134 PO-334] si apre dentro il gioco */
@@ -834,7 +839,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
               <Btn v="ghost" onClick={()=>imposta471(false)} style={{flexShrink:0}}>Nascondi</Btn>
             </div>
           </Card>)}
-        {_g1573()&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
+        {_g1573()&&!_o&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
         {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
@@ -885,7 +890,7 @@ function Lettura234(){
     </div>);
   return(
     <Card data-cpm="lettura234" style={{padding:'12px 14px'}}>
-      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
+      {!_g3005()&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>}
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata."+(via2549(2649)?"":" Il ritmo normale resta quello di prima."),sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
@@ -916,9 +921,9 @@ function AudioSettings(){
   );
   return(
     <Card style={{padding:'12px 14px',...(_g114()?{flex:'1 0 auto',display:'flex',flexDirection:'column',justifyContent:'space-evenly'}:{})/* [giro 114 G184-05] il blocco Audio cresce e distribuisce le righe */}}>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
+      {!_g3005()&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700}}>🎧 Audio</div>
-      </div>
+      </div>}
       {/* [7.999.49 parte A] «Muto totale» era un bottone che non diceva il suo stato: ora interruttore come gli altri */}
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔇 Silenzia tutto</span>
@@ -1803,7 +1808,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
 function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
   const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
   return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>
+    {!_g3005()&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
       <span style={{display:'flex',flexDirection:'column',minWidth:0}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>Misura prestazioni</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Registra la fluidità e i tempi di avvio delle partite. Il tasto 📊 in basso a sinistra mostra il riepilogo da copiare.</span></span>
       <button role="switch" aria-checked={!!on} aria-label="Misura prestazioni" data-cpm="misura1250-tasto" onClick={cambia} className={_g114()?"cpm-t40":undefined} style={{width:42,height:24,borderRadius:RAD.md,border:'none',cursor:'pointer',background:on?TH.success:TH.cardBorder,position:'relative',flexShrink:0}}>
