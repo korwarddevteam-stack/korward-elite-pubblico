@@ -49,17 +49,24 @@ if(mm)w.matchMedia=function(q){if(/prefers-reduced-motion\s*:\s*reduce/.test(Str
   if(window.__CPM_NO_G120)return;
   var q=location.search||'',r=document.referrer||'',tw=/[?&]app=twa(&|$)/.test(q)||r.indexOf('android-app://com.korward.elite')===0;
   try{if(tw)sessionStorage.setItem('cpm-app-twa','1');else if(sessionStorage.getItem('cpm-app-twa')==='1')tw=true;}catch(_e){}
+  /* [giro 2797 · Antonio 26/12 «tornare indietro alla schermata precedente anche con la freccia indietro del telefono»] la guardia vale anche
+     nel browser e nel gioco messo sulla schermata Home (l'accende src/19 col filo: window.__CPM_GUARDIA2797). Una voce sola non basta: Chrome salta le
+     voci aggiunte senza un tocco, e due Indietro di fila uscivano dal gioco. Se ne tengono SEI, rimesse a ogni tocco e a ogni Indietro gestito;
+     quando si esce si torna sotto tutte, cosi' la pressione dopo esce davvero. La profondita' sta in history.state e sopravvive alla ricarica. */
+  var avviata=false,prof=0,SEI=6,salto=false;
+  window.__CPM_GUARDIA2797=function(){if(avviata)return;avviata=true;
+    var log=window.__CPM_G120_LOG=window.__CPM_G120_LOG||[];
+    var arma=function(){try{while(prof<SEI){history.pushState({cpm120:prof+1},'');prof++;}}catch(_e){}};
+    try{var st=history.state;if(st&&typeof st.cpm120==='number')prof=st.cpm120;else history.replaceState({cpm120:0},'');}catch(_e){}
+    arma();
+    window.addEventListener('popstate',function(e){prof=(e.state&&typeof e.state.cpm120==='number')?e.state.cpm120:0;if(salto){salto=false;return;}var esito='exit';
+      try{var h=window.__CPM_BACK_APP;if(typeof h==='function')esito=h()||'exit';}catch(_e){esito='exit';}
+      log.push(esito);if(esito!=='exit')arma();else if(prof>0){salto=true;history.go(-prof);}});
+    /* dopo un 'exit' la guardia torna al primo tocco: l'Indietro successivo e' di nuovo del gioco */
+    document.addEventListener('pointerdown',arma,true);};
   if(!tw)return;
   window.__CPM_APP_TWA=true;window.__CPM_STORE_BUILD=true;
-  var log=window.__CPM_G120_LOG=[],armata=false;
-  var arma=function(){if(armata)return;try{history.pushState({cpm120:1},'');armata=true;}catch(_e){}};
-  try{history.replaceState({cpm120:0},'');}catch(_e){}
-  arma();
-  window.addEventListener('popstate',function(){armata=false;var esito='exit';
-    try{var h=window.__CPM_BACK_APP;if(typeof h==='function')esito=h()||'exit';}catch(_e){esito='exit';}
-    log.push(esito);if(esito!=='exit')arma();});
-  /* dopo un 'exit' la guardia torna al primo tocco: l'Indietro successivo e' di nuovo del gioco */
-  document.addEventListener('pointerdown',arma,true);
+  window.__CPM_GUARDIA2797();
 }catch(_e){}})();
 </script>
 <script>
@@ -1078,6 +1085,8 @@ const _largTesto23=(t,fs,peso)=>String(t||"").length*fs*((peso||0)>=700?0.64:0.5
 const _FONT23="'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
 function _passoFS23(t,disp,scala,peso){for(const f of scala){if(_largTesto23(t,f,peso)<=disp)return f;}return null;}
 /* [23/09 POC] cifre in euro leggibili: 1.000 €, 25.000 €, 1,2 mln € */
+/* «al 45'», ma «all'81'», «all'8'», «all'11'» */
+function al2797(n){n=Math.round(+n||0);return n===1||n===8||n===11||(n>=80&&n<90)?"all'"+n:"al "+n;}
 function fmtEuro23(v){v=Math.round(+v||0);if(Math.abs(v)>=1e6)return (v/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+" mln €";return (typeof _F2794==='function'&&_F2794()?String(v).replace(/\B(?=(\d{3})+$)/g,'.'):v.toLocaleString('it-IT'))+" €";}/* [giro 2797] nel filo il punto delle migliaia c'e' anche a quattro cifre */
 /* [giro 531 · PO-728, foto PO 01/12 «Contorno della figurina non si vede bene»] LA CORNICE CHIARA STACCA DAL RITRATTO. La cornice
    standard (grigio chiaro, PO-208) attorno a un ritratto col fondo bianco, separati da un filo BIANCO: tre chiari uno dentro l'altro, il
@@ -4277,7 +4286,7 @@ const VITA_EVENTS=[
   {id:"vita_tendenza",cat:"social",r:"r",cond:p=>(p.popularity||20)>=55,txt:p=>`🔥 Sei in tendenza. Migliaia di post sul tuo nome, metà complimenti e metà consigli tattici non richiesti. ${(p.club&&p.club.n)||"Il club"} ripubblica il migliore.`,ef:{popularity:8,morale:5},mem:"Il giorno in tendenza"},
   {id:"vita_opinionista",cat:"social",r:"c",cond:p=>(p.form||70)<55,txt:"💬 Un opinionista ti definisce «discontinuo come il wifi in galleria». Fa male perché è scritto bene.",ef:{morale:-4}},
   {id:"vita_bimbo_maglia",cat:"social",r:"r",cond:p=>no352()||nuovo352(p)/* [giro 352] «non c'erano ancora le tue»: il primo anno nel club */,txt:"🧒 Allo stadio un bambino ha la maglia bianca col tuo nome scritto a pennarello: non c'erano ancora le tue nella sua taglia. Gliela firmi. Non smette più di saltare.",ef:{morale:8,popularity:3},mem:"La maglia scritta a pennarello"},
-  {id:"vita_mixed_zone",cat:"social",r:"c",txt:"🎙️ In mixed zone: «Preferisci segnare o far segnare?» Rispondi «Vincere» e te ne vai. La clip diventa una gif.",ef:{popularity:3,morale:2}},
+  {id:"vita_mixed_zone",cat:"social",r:"c",txt:"🎙️ In zona mista ti chiedono: «Preferisci segnare o far segnare?» «Vincere», dici, e te ne vai. Il video gira dappertutto.",ef:{popularity:3,morale:2}},
   {id:"vita_meme_scivolata",cat:"social",r:"c",cond:p=>(p.form||70)<50,txt:"🙈 La tua scivolata a vuoto è diventata un meme. Lo posti tu per primo con scritto «pattinaggio artistico: 9.5». I tifosi ti perdonano tutto.",ef:{morale:2,popularity:4}},
   // ---- VITA DELL'EROE ----
   {id:"vita_primo_stipendio",cat:"vita",r:"u",cond:p=>(p.salary||0)>=10,txt:"💶 Il primo stipendio VERO. Lo guardi sul telefono per dieci minuti. Poi chiami casa: stasera offri tu, e non si discute.",ef:{morale:8},mem:"Il primo stipendio vero"},
@@ -50877,23 +50886,23 @@ const INT259={
      diventano piu' pericolose: contropiede alle spalle della linea), «palla» (loro tirano meno, ma anche noi), «eroe» (la prossima
      occasione arriva all'eroe prima, ma la squadra cerca lui e tira meno). Premio e rischio dicono SOLO cio' che il banco ha visto. */
   SCHEDE:{
-    rigore_contro:{txt:c=>"📢 Rigore per loro al "+c.mn+"': la squadra ha la testa bassa e il mister cerca la reazione.",sc:[
+    rigore_contro:{txt:c=>"📢 Rigore per loro "+al2797(c.mn)+"': la squadra ha la testa bassa e il mister cerca la reazione.",sc:[
       {et:"Carico i compagni, reagiamo subito",premio:"più tiri verso la loro porta",rischio:"squadra alta: i loro contropiedi fanno più male",tipo:"spinta",eff:{att:0.45,press:0.5,linea:0.4,gap:-2,dur:15}},
       {et:"Calma, rimettiamo ordine col pallone",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.25,diretto:-0.7,gap:2,dur:15}},
       {et:"Voglio il pallone, ci penso io",premio:"la prossima palla buona arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8,dur:15}}]},
-    espulsione_noi:{txt:c=>"🟥 Siamo rimasti in dieci al "+c.mn+"': il mister richiama tutti con le mani.",sc:[
+    espulsione_noi:{txt:c=>"🟥 Siamo rimasti in dieci "+al2797(c.mn)+"': il mister richiama tutti con le mani.",sc:[
       {et:"Giochiamo come se fossimo in undici",premio:"restiamo pericolosi: più tiri",rischio:"in dieci e alti, ogni contropiede è un'occasione per loro",tipo:"spinta",eff:{att:0.4,press:0.45,linea:0.35,gap:-2,dur:20}},
       {et:"Teniamo palla e facciamoli correre",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.3,diretto:-0.7,gap:2,dur:20}},
       {et:"Corro per due, datela a me",premio:"la prossima palla buona arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8,dur:20}}]},
-    espulsione_loro:{txt:c=>"🟥 Loro in dieci al "+c.mn+"': il mister si sbraccia, «adesso tocca a noi».",sc:[
+    espulsione_loro:{txt:c=>"🟥 Loro in dieci "+al2797(c.mn)+"': il mister si sbraccia, «adesso tocca a noi».",sc:[
       {et:"Approfittiamone, tutti su",premio:"più tiri contro una squadra in dieci",rischio:"squadra alta: i loro contropiedi fanno più male",tipo:"spinta",eff:{att:0.5,press:0.45,linea:0.4,gap:-2,dur:20}},
       {et:"Palla a terra, li facciamo correre",premio:"loro tirano di meno",rischio:"anche noi tiriamo di meno",tipo:"palla",eff:{att:-0.2,diretto:-0.7,gap:2,dur:20}},
       {et:"Cerco l'uno contro uno",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8,dur:20}}]},
-    sotto_finale:{txt:c=>"📢 Sotto di un gol al "+c.mn+"': il mister batte le mani, serve il pareggio.",sc:[
+    sotto_finale:{txt:c=>"📢 Sotto di un gol "+al2797(c.mn)+"': il mister batte le mani, serve il pareggio.",sc:[
       {et:"Tutti avanti, pressing alto",premio:"tanti tiri per il pareggio",rischio:"dietro restano praterie per il contropiede",tipo:"spinta",eff:{att:0.6,press:0.6,linea:0.5,gap:-2}},
       {et:"Costruiamo col pallone, senza fretta",premio:"loro tirano di meno, la partita resta aperta",rischio:"il tempo scorre e anche noi tiriamo poco",tipo:"palla",eff:{att:-0.15,diretto:-0.6,gap:2}},
       {et:"Palla a me, la risolvo io",premio:"la prossima occasione arriva a te, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8}}]},
-    pari_finale:{txt:c=>"📢 Pari al "+c.mn+"': "+(c&&c.finK==='loro'?"ci hanno appena fatto tremare. Il mister ":c&&c.finK==='noi'?"quell'occasione ha acceso lo stadio. Il mister ":"il mister ")+"guarda la panchina, poi te. «Si può vincere».",sc:[
+    pari_finale:{txt:c=>"📢 Pari "+al2797(c.mn)+"': "+(c&&c.finK==='loro'?"ci hanno appena fatto tremare. Il mister ":c&&c.finK==='noi'?"quell'occasione ha acceso lo stadio. Il mister ":"il mister ")+"guarda la panchina, poi te. «Si può vincere».",sc:[
       {et:"Andiamo a vincerla",premio:"più tiri nel finale",rischio:"un contropiede può costare il punto",tipo:"spinta",eff:{att:0.5,press:0.45,linea:0.4,gap:-2}},
       {et:"Il punto va bene, teniamo palla",premio:"loro tirano di meno",rischio:"davanti si crea poco",tipo:"palla",eff:{att:-0.3,diretto:-0.7,gap:3}},
       {et:"Aspetto la palla giusta",premio:"la prossima palla buona è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8}}]},
@@ -50901,11 +50910,11 @@ const INT259={
       {et:"Teniamo palla nella loro metà",premio:"loro tirano di meno, il tempo passa",rischio:"anche noi tiriamo poco: il gol della sicurezza non arriva",tipo:"palla",eff:{att:-0.35,diretto:-0.7,gap:3}},
       {et:"Cerchiamo il gol che la chiude",premio:"più tiri per chiuderla",rischio:"spazi alle spalle per il loro pareggio",tipo:"spinta",eff:{att:0.35,press:0.4,linea:0.35,gap:-2}},
       {et:"Una ripartenza e la chiudo io",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.2,gap:-8}}]},
-    eroe_stanco:{txt:c=>"📢 "+c.eroe+" ha il fiato corto al "+c.mn+"' e la partita è ancora aperta: il mister lo guarda.",sc:[
+    eroe_stanco:{txt:c=>"📢 "+c.eroe+" ha il fiato corto "+al2797(c.mn)+"' e la partita è ancora aperta: il mister lo guarda.",sc:[
       {et:"Rifiato col pallone",premio:"la squadra tiene palla e loro tirano meno",rischio:"si tira meno anche noi",tipo:"palla",eff:{att:-0.2,diretto:-0.6,gap:3,dur:20}},
       {et:"Stringo i denti e pressing",premio:(typeof window!=='undefined'&&window&&window.__CPM_NO_PREMIO44)?"più tiri, palloni recuperati alti":"più tiri verso la porta",/* [giro 44 PO-226 — rosso __CPM_NO_PREMIO44] banco schede-259 (192 partite, stessi semi): col profilo «spinta» i palloni recuperati CALANO (23,9 contro 27,4 ogni 100'), quindi il premio «palloni recuperati» era una promessa falsa */rischio:"se il pressing salta, i loro contropiedi fanno male",tipo:"spinta",eff:{att:0.35,press:0.5,linea:0.35,gap:-2,dur:20}},
       {et:"Mi tengo per l'ultima palla buona",premio:"la prossima occasione è tua, prima",rischio:"tutto passa da te: i compagni tirano meno",tipo:"eroe",eff:{att:-0.15,gap:-8,dur:20}}]},
-    panca:{txt:c=>"🪑 "+(c.diff<0?"Sotto di un gol":"Ancora pari")+" al "+c.mn+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",sc:[
+    panca:{txt:c=>"🪑 "+(c.diff<0?"Sotto di un gol":"Ancora pari")+" "+al2797(c.mn)+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",sc:[
       {et:"Studio il loro terzino",premio:"quando entri, la prima occasione arriva prima",rischio:"entri quando lo decide il mister",tipo:"eroe",eff:{ingresso:0,gap:-5}},
       {et:"Chiedo di entrare",premio:"entri prima, con più minuti per incidere",rischio:"entri a freddo: la prima occasione si fa aspettare",tipo:"eroe",eff:{ingresso:1,gap:3}},
       {et:"Mi scaldo da solo",premio:"il mister ti vede pronto e ti anticipa un po'",rischio:"guadagni pochi minuti",tipo:"eroe",eff:{ingresso:2,gap:-1}}]},
@@ -50929,11 +50938,11 @@ const INT259={
   racconta(r){const o=INT259.opz(r.fatto,r.idx)||{tipo:'spinta',et:''};const d=(k)=>((r.dopo[k]|0)-(r.prima[k]|0));
     const gF=d('gNoi'),gS=d('gLoro'),tN=d('tiriNoi'),tL=d('tiriLoro'),rec=d('recNoi'),cp=d('contro'),min=Math.max(1,(r.m1|0)-(r.m0|0));
     const nm=r.eroe||"il nostro numero dieci";const quale="«"+o.et+"»";const tiri=(n)=>n===1?"un tiro":n+" tiri";
-    if(r.panca){const ent=r.ingresso|0;return{k:'ingresso',n:ent,testo:"🪑 "+quale+": il mister ha deciso, "+nm+" entra al "+ent+"'.",breve:"entri al "+ent+"'"};}
+    if(r.panca){const ent=r.ingresso|0;return{k:'ingresso',n:ent,testo:"🪑 "+quale+": il mister ha deciso, "+nm+" entra "+al2797(ent)+"'.",breve:"entri "+al2797(ent)+"'"};}
     if(gF>0)return{k:'golNoi',n:gF,testo:"✅ "+quale+" ha pagato: "+(gF>1?gF+" gol":"gol")+" nei "+min+" minuti dopo la scelta.",breve:"ha pagato: "+(gF>1?gF+" gol":"gol")+" in "+min+"'"};
     if(gS>0)return{k:'golLoro',n:gS,testo:"❌ "+(o.tipo==='spinta'?"Ci siamo sbilanciati e ci hanno puniti":"Ci hanno puniti lo stesso")+": "+(gS>1?gS+" gol subiti":"gol subito")+" dopo "+quale+".",breve:"ci hanno puniti: "+(gS>1?gS+" gol subiti":"gol subito")};
     if(o.tipo==='spinta'&&cp>0)return{k:'contro',n:cp,testo:"⚠️ "+quale+": la squadra è alta e loro ripartono, "+(cp===1?"un contropiede":cp+" contropiedi")+" alle nostre spalle in "+min+" minuti.",breve:(cp===1?"un contropiede subito":cp+" contropiedi subiti")/* [giro 94 D16] accordo al singolare */};
-    if(o.tipo==='eroe'&&r.occ!=null)return{k:'occEroe',n:r.occ|0,testo:"⭐ "+quale+": la palla buona è arrivata a "+nm+" al "+(r.occ|0)+"'.",breve:"occasione per te al "+(r.occ|0)+"'"};
+    if(o.tipo==='eroe'&&r.occ!=null)return{k:'occEroe',n:r.occ|0,testo:"⭐ "+quale+": la palla buona è arrivata a "+nm+" "+al2797((r.occ|0))+"'.",breve:"occasione per te "+al2797((r.occ|0))+"'"};
     if(tL>=tN+2)return{k:'tiriLoro',n:tL,testo:"⚠️ Dopo "+quale+" abbiamo concesso "+tiri(tL)+" in "+min+" minuti"+(tN?" (noi "+tN+")":", noi nessuno")+".",breve:"concessi "+tiri(tL)};
     if(o.tipo==='spinta'&&rec>=2&&rec>=tN)return{k:'recNoi',n:rec,testo:"✅ Il pressing di "+quale+" morde: "+rec+" palloni recuperati in "+min+" minuti.",breve:rec+" palloni recuperati"};
     if(tN>=2)return{k:'tiriNoi',n:tN,testo:"✅ "+quale+": "+tiri(tN)+" verso la porta in "+min+" minuti"+(tL?" (loro "+tL+")":", loro nessuno")+".",breve:tiri(tN)+" nostri, "+tiri(tL)+" loro"};
@@ -53169,25 +53178,25 @@ try{if(typeof window!=='undefined'){window.__CPM_LATI10=latiTabellino10;window._
    applica scegli681 (atteggiamento del motore via chiedi.ordine226, minuto d'ingresso via INT226.ingresso). Stessa forma delle
    schede INTX669, cosi' viaggiano sullo stesso binario (cronaca → PopScelta919 → scegli681). */
 const SCHEDE226={
- panca_sotto:{fam:"MISTER",txt:c=>"\ud83e\ude91 Sotto di "+(Math.abs(c.diff)===1?"un gol":Math.abs(c.diff)+" gol")+" al "+c.mn+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",
+ panca_sotto:{fam:"MISTER",txt:c=>"\ud83e\ude91 Sotto di "+(Math.abs(c.diff)===1?"un gol":Math.abs(c.diff)+" gol")+" "+al2797(c.mn)+"': il mister si gira verso la panchina e incrocia lo sguardo di "+c.eroe+".",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" annuisce e torna a guardare il campo: entrera' quando lo chiamano, pronto."},{et:"Chiedo di entrare",es:c=>c.eroe+" si alza e chiede la maglia: il mister ci pensa un attimo, poi lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" comincia a correre lungo la linea senza dire niente: il mister lo vede pronto e lo anticipa di qualche minuto."}]},
- panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari al "+c.mn+"': la partita è bloccata e il mister cerca una soluzione con gli occhi.",
+ panca_pari:{fam:"MISTER",txt:c=>"\ud83e\ude91 Ancora pari "+al2797(c.mn)+"': la partita è bloccata e il mister cerca una soluzione con gli occhi.",
   sc:[{et:"Resto concentrato",es:c=>c.eroe+" resta seduto e studia il terzino avversario: quando entra sapra' dove andare."},{et:"Chiedo di entrare",es:c=>c.eroe+" si fa avanti: «Mister, mettimi dentro». Il preparatore lo manda a scaldarsi."},
    {et:"Mi scaldo da solo",es:c=>c.eroe+" si toglie la pettorina e fa qualche allungo: il mister se ne accorge e lo chiama un po' prima."}]},
  misura_85:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Un gol di vantaggio all'"+c.mn+"': le indicazioni del mister sono chiare, abbassarsi, chiudere tutto, niente rischi.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" rientra e si mette davanti alla difesa: la squadra si abbassa compatta."},{et:"Faccio di testa mia",es:c=>c.eroe+" resta alto a cercare il gol del ko: la squadra lo segue, si gioca ancora in avanti."},
    {et:"Teniamo palla nella loro metà",es:c=>c.eroe+" chiede il pallone e lo fa girare lontano dalla nostra area: si rischia poco, ma si tira poco."}]},
- sotto_70:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Sotto al "+c.mn+"': il mister batte le mani e chiama tutti avanti, serve il gol.",
+ sotto_70:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Sotto "+al2797(c.mn)+"': il mister batte le mani e chiama tutti avanti, serve il gol.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" alza i giri: la squadra sale e comincia a tirare da ogni posizione."},{et:"Faccio di testa mia",es:c=>c.eroe+" tiene la calma e la posizione: meglio un'occasione vera che dieci tiri a caso."},
    {et:"Spingo, ma restiamo corti",es:c=>c.eroe+" sale, ma chiede ai compagni di restare corti: si attacca senza lasciare buchi dietro."}]},
- pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari al "+c.mn+"': il mister chiede di provarci, «questa si può vincere».",
+ pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari "+al2797(c.mn)+"': il mister chiede di provarci, «questa si può vincere».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" chiama la palla e la squadra spinge: si cerca la porta più spesso."},{et:"Faccio di testa mia",es:c=>c.eroe+" preferisce non sbilanciarsi: un punto non si butta."},
    {et:"Ci provo, ma solo sulle palle giuste",es:c=>c.eroe+" aspetta il momento: si tira quando c'è lo spazio, non prima."}]},
- avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio al "+c.mn+"': il mister abbassa le mani, «gestiamo».",
+ avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio "+al2797(c.mn)+"': il mister abbassa le mani, «gestiamo».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" fa girare palla e abbassa il ritmo: la squadra amministra."},{et:"Faccio di testa mia",es:c=>c.eroe+" vuole il terzo: continua ad attaccare lo spazio."},
    {et:"Gestisco, ma resto pericoloso",es:c=>c.eroe+" abbassa il ritmo ma non smette di guardare la porta: se si apre lo spazio, si riparte."}]},
- eroe_stanco:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha il fiato corto al "+c.mn+"': il mister gli fa segno di gestirsi.",
+ eroe_stanco:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha il fiato corto "+al2797(c.mn)+"': il mister gli fa segno di gestirsi.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si risparmia e resta in posizione: la squadra gli copre le spalle."},{et:"Faccio di testa mia",es:c=>c.eroe+" stringe i denti e continua a pressare: la squadra lo segue."},
    {et:"Rifiato col pallone",es:c=>c.eroe+" smette di pressare ma chiede palla corta: riprende fiato giocando, senza sparire."}]},
  eroe_marcato:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha perso "+(c.duelliP|0)+" duelli col suo marcatore: il mister gli indica di allargarsi e portarlo via.",
@@ -54824,7 +54833,7 @@ function filtraCoriTitolo236(pool,player,context,alt){if(!Array.isArray(pool)||(
   if(club&&primaInClassifica236(player))return pool;
   const no=(a)=>(Array.isArray(a)?a:[]).filter(t=>!CORO_TITOLO236.test(String(t)));
   const f=no(pool);if(f.length)return f;const g=no(alt);return g.length?g:pool;}/* pool fatto solo di titoli (es. «CHAMPIONS!»): si canta il tifo di casa della stessa lingua */
-function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" al "+em+"'"):("⚽ Tuo "+parola+" al "+em+"'");}
+function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" "+al2797(em)+"'"):("⚽ Tuo "+parola+" "+al2797(em)+"'");}
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
     <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>{(icona?icona+" ":"")+String(titolo).toUpperCase()}</div>{children}</>);
@@ -57238,8 +57247,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
     scoreRef.current={...scoreRef.current,home:fin.home,away:fin.away};
     ReactDOM.flushSync(()=>{setAvviso209(null);setScore(sc=>({...sc,home:fin.home,away:fin.away}));setMStats(p=>({...p,goals:gF,assists:aF}));
       setMxStats(p=>({...p,shots:(p.shots|0)+tiriN,oppShots:(p.oppShots|0)+tiriL}));if(entrato)setOnBench(false);setClock(c=>Math.max(c,90));
-      for(const q of mom){if(q.k==="player_goal")pushMatchEvent(q.m,"player_goal",em=>"⚽ Tuo gol al "+em+"'");else if(q.k==="goal")pushMatchEvent(q.m,"goal","⚽ Gol di "+(q.n||"un compagno"));else if(q.k==="opp_goal")pushMatchEvent(q.m,"opp_goal","😨 Gol di "+(q.n||"un avversario"));
-        else if(q.k==="yellow")pushMatchEvent(q.m,"yellow",em=>"🟨 Ammonizione al "+em+"'");else pushMatchEvent(q.m,"red",em=>"🟥 ESPULSO! al "+em+"'");}});
+      for(const q of mom){if(q.k==="player_goal")pushMatchEvent(q.m,"player_goal",em=>"⚽ Tuo gol "+al2797(em)+"'");else if(q.k==="goal")pushMatchEvent(q.m,"goal","⚽ Gol di "+(q.n||"un compagno"));else if(q.k==="opp_goal")pushMatchEvent(q.m,"opp_goal","😨 Gol di "+(q.n||"un avversario"));
+        else if(q.k==="yellow")pushMatchEvent(q.m,"yellow",em=>"🟨 Ammonizione "+al2797(em)+"'");else pushMatchEvent(q.m,"red",em=>"🟥 ESPULSO! "+al2797(em)+"'");}});
     mStatsSnapRef.current={...mStatsSnapRef.current,goals:gF,assists:aF};clockRef.current=Math.max(clockRef.current|0,90);
     try{addCom("⏩ La partita prosegue simulata dal "+m0+"': finisce "+((isMatchHome===false&&!(typeof window!=='undefined'&&window.__CPM_NO_G2078))?(fin.away+"-"+fin.home):(fin.home+"-"+fin.away))+".",/* [giro 2078] casa prima */"#93c5fd",90);}catch(_e){}
     if(goEnd215Ref.current)goEnd215Ref.current();else _goEndOrCeremony();
@@ -61461,7 +61470,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,onMatchE
             const _o=INT259.opz(_R.fatto,_R.idx)||{};
             const _voce=_es.k==='golNoi'?"«Così! È questa la strada!»":_es.k==='golLoro'?(_o.tipo==='spinta'?"«Troppo alti, ci hanno presi alle spalle!»":"«Su la testa, c'è ancora tempo!»")
               :_es.k==='contro'?"«Attenti dietro, ci ripartono addosso!»":_es.k==='occEroe'?"«Era quella la palla giusta!»":_es.k==='recNoi'?"«Così, aggrediteli!»"
-              :_es.k==='ingresso'?"«Preparati, tocca a te al "+(_R.ingresso|0)+"'.»":(_es.k==='tiriLoro'&&_es.n>=2)?"«Stiamo concedendo troppo, stringete!»":_es.k==='tiriLoro'?"«Bene così, non vedono palla!»"
+              :_es.k==='ingresso'?"«Preparati, tocca a te "+al2797((_R.ingresso|0))+"'.»":(_es.k==='tiriLoro'&&_es.n>=2)?"«Stiamo concedendo troppo, stringete!»":_es.k==='tiriLoro'?"«Bene così, non vedono palla!»"
               :(_es.k==='tiriNoi'&&_es.n>=2)?"«Continuate a calciare!»":"«Pazienza, restiamo dentro la partita.»";
             try{addCom(_es.testo,"#c4b5fd",nx);}catch(_e){}try{addCoach("\ud83d\udce2 "+_voce,nx);}catch(_e){}
             if(typeof window!=='undefined'){try{(window.__CPM_S259=window.__CPM_S259||{schede:[],scelte:[],racconti:[]}).racconti.push({fatto:_R.fatto,idx:_R.idx,m0:_R.m0,m1:nx,esito:_es,voce:_voce,prima:_R.foto,dopo:_dopo,occ:_r.occ,ingresso:_R.ingresso,panca:!!_R.panca,coerente:INT259.verifica(_r,_es)});}catch(_e){}}}
@@ -62465,10 +62474,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             // Dynamic HL — queue a reactive highlight a few minutes after conceding
             if(nx<75&&numHLRef.current<8&&!onBenchRef.current&&!subbedOffRef.current&&!heroRedRef.current)reactiveHLQueueRef.current.push(/* [7.178.0 RC-17] niente «il momento è tuo» a eroe fuori dal campo *//* [7.489.0] minuto SEEDATO: un highlight e' un evento, e deve cadere allo stesso minuto a tutte le velocita' */nx+4+Math.floor(_rndM()*5));}
           if(/red|injury/.test(String(ev.ef||""))){try{salIstRef691.current=Date.now()+6000;}catch(_e691){}}/* [7.691.0] rosso o infortunio: sei secondi di scena */
-          if(ev.ef==="opp_red"){if(oppRedRef.current){setMomentum(m=>clamp(m+6,0,100));/* [7.178.0 RC-5] SECONDO rosso estratto: solo un filo di momentum — niente evento/flash/possesso duplicati (il modello ha UN rosso) */}else{oppRedRef.current=true;setMomentum(m=>clamp(m+20,0,100));setPossession(p=>clamp(p+8,20,80));flashScreen({col:"rgba(22,163,74,0.20)",dur:600});pushMatchEvent(nx,"red",em=>"🟥 Espulsione avversaria al "+em+"'");}}
+          if(ev.ef==="opp_red"){if(oppRedRef.current){setMomentum(m=>clamp(m+6,0,100));/* [7.178.0 RC-5] SECONDO rosso estratto: solo un filo di momentum — niente evento/flash/possesso duplicati (il modello ha UN rosso) */}else{oppRedRef.current=true;setMomentum(m=>clamp(m+20,0,100));setPossession(p=>clamp(p+8,20,80));flashScreen({col:"rgba(22,163,74,0.20)",dur:600});pushMatchEvent(nx,"red",em=>"🟥 Espulsione avversaria "+al2797(em)+"'");}}
           if(ev.ef==="opp_injury"){setMomentum(m=>clamp(m+8,0,100));flashScreen({col:"rgba(245,158,11,0.15)",dur:400});}
           // Sprint 113: track palo/traversa in match events
-          if(ev.txt&&(ev.txt.includes("PALO")||ev.txt.includes("TRAVERSA"))&&ev.ms?.shots)pushMatchEvent(nx,"post",em=>"🔩 Palo/traversa al "+em+"'");
+          if(ev.txt&&(ev.txt.includes("PALO")||ev.txt.includes("TRAVERSA"))&&ev.ms?.shots)pushMatchEvent(nx,"post",em=>"🔩 Palo/traversa "+al2797(em)+"'");
           if(ev.poss){
             setPossession(p=>clamp(p+(ev.poss||0),20,80));
             if(!(typeof window!=='undefined'&&window.__CPM_NO543))setTurn616(ev.poss>0?1:-1,"riga-recupero");/* [7.532.0 NO543] la riga di recupero passa il TURNO: e' il «chi ha la palla adesso» che la trama consumera' */
@@ -64813,12 +64822,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(_hadYellow&&_cardSeed<46)_card="red_2y";  // 2ª ammonizione
       else if(_cardSeed<32)_card="yellow";              // ammonizione
       if(_card)_carta9=_card==="yellow"?"yellow":"red";
-      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione al "+em+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito al "+_ckC+"'","#f59e0b");}catch(_e){}}
+      if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione "+al2797(em)+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito "+al2797(_ckC)+"'","#f59e0b");}catch(_e){}}
       else if(_card){heroRedRef.current=true;sentOffRef.current=true;flashScreen({col:"rgba(220,38,38,0.30)",dur:800});
         pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");_sovra1987("espulsione",_surnBG(player.name||""),true,_ckC);
-        try{notify("🟥 ESPULSO al "+_ckC+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
+        try{notify("🟥 ESPULSO "+al2797(_ckC)+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
         // uscita dal campo: riusa il binario SOSTITUITO (l'eroe esce, la squadra chiude in 10)
-        subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso al "+_ckC+"'";}
+        subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso "+al2797(_ckC)+"'";}
     }
     /* [giro 1699 PO-1926 — coordinatore 24/12: «Scena 168: il riquadro dice "Sei stato ammonito" ma l'arbitro non mostra il cartellino»]
        MISURATO nel codice: la riga dell'esito del fallo si pescava da OUTCOME_TX.foul (3 varianti, 2 col cartellino) a caso sul seme,
@@ -64862,7 +64871,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [giro 1138 · PO-415] FILTRANTE BUONO = passaggio in profondita' arrivato al compagno (davanti alla porta) che poi non segna: il passaggio
        conta in pagella (motore) e compare nei momenti chiave. Rosso __CPM_NO_G415. */
     const _thr415=(()=>{try{if(!_sp298||(typeof window!=='undefined'&&window.__CPM_NO_G415))return false;const c=deriveHL(_fkSit,action);return !!c&&c.pattern==="THROUGH_BALL";}catch(_e){return false;}})();
-    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" al "+em+"': lo mette davanti alla porta");}
+    if(_thr415){const _rn415=((x)=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1922)&&/^[A-ZÀ-Ý'’-]{2,}$/.test(x))?x.charAt(0)+x.slice(1).toLowerCase():x)(_ricNome298(castBrainRef.current));/* [giro 1922 · PO-2149] «Filtrante per COSTA» fra «Gol di Costa»: il nome del ricevente arriva dal 3D in maiuscolo. Rosso __CPM_NO_G1922 */pushMatchEvent(clockRef.current,"key_pass",em=>"🎯 Filtrante per "+_rn415+" "+al2797(em)+"': lo mette davanti alla porta");}
     try{ const _M=motoreRef.current;
       /* [23/09 POC — B2] con il dado del brain, la scelta risolta diventa una catena di eventi veri del motore (attori del cast):
          il tabellino e le pagelle li conta il motore. Il vecchio ponte `registra` resta solo nel rosso. */
@@ -64890,7 +64899,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       else if(key==="foul")_M.registra('fallo',_lato,{});
       if(_outKind==="corner")_M.registra('corner',_lato,{});
     } }catch(_e915){}
-    setMStats(s=>{let{goals,assists,rb,xg}={...s};const _xgAdd=calcXG(action,pPos.x);xg=Math.round((xg+_xgAdd)*100)/100;const _ck=clockRef.current;if(ok){if(key==="goal"){goals++;rb+=5;pushMatchEvent(_ck,"player_goal",em=>"⚽ Tuo gol al "+em+"'"+(_assistBy?" (assist di "+_assistBy+")":""));}if(key==="assist"){assists++;rb+=3;pushMatchEvent(_ck,"player_assist",em=>"🎯 Assist"+(_assistTo?" per "+_assistTo:"")+" al "+em+"'");}/* [6.5.1 Polish A] score differito a fireGoalCeleb (palla in rete) */if(!["goal","assist"].includes(key))rb+=1;}else{if(key==="goal_against"){rb-=3;golScena235Ref.current=1;if(!(typeof window!=="undefined"&&window.__CPM_NO_GA85)){golSubito85Ref.current=(golSubito85Ref.current|0)+1;}else{setScore(sc=>({...sc,away:sc.away+1}));golSubito161("scena-difensiva");}try{cpmEv("goal",{min:clockRef.current,side:"away",src:"scena-difensiva"});}catch(_e759){}/* [7.759.0] TROVATO DAL GUARDIANO A 4 PARTITE (banda tabellone 7.756: raccontati 2-4, punteggio 2-5): il gol subito nella scena difensiva entrava nel punteggio senza l'evento «goal» del libro mastro — l'unico dei cinque scrittori del punteggio senza la sua riga di verita'. */setMxStats(x=>({...x,oppShots:(x.oppShots||0)+1}));/* [7.163.0 LIVE-F8] il gol subito È un tiro avversario: il box-score non può avere più gol che tiri */pushMatchEvent(_ck,"opp_goal",em=>"😨 Gol subito al "+em+"'");}if(key==="miss_easy"){rb-=2;pushMatchEvent(_ck,"miss",em=>"😱 Gol clamorosamente sprecato al "+em+"'");}}return{goals,assists,rb,xg};});
+    setMStats(s=>{let{goals,assists,rb,xg}={...s};const _xgAdd=calcXG(action,pPos.x);xg=Math.round((xg+_xgAdd)*100)/100;const _ck=clockRef.current;if(ok){if(key==="goal"){goals++;rb+=5;pushMatchEvent(_ck,"player_goal",em=>"⚽ Tuo gol "+al2797(em)+"'"+(_assistBy?" (assist di "+_assistBy+")":""));}if(key==="assist"){assists++;rb+=3;pushMatchEvent(_ck,"player_assist",em=>"🎯 Assist"+(_assistTo?" per "+_assistTo:"")+" "+al2797(em)+"'");}/* [6.5.1 Polish A] score differito a fireGoalCeleb (palla in rete) */if(!["goal","assist"].includes(key))rb+=1;}else{if(key==="goal_against"){rb-=3;golScena235Ref.current=1;if(!(typeof window!=="undefined"&&window.__CPM_NO_GA85)){golSubito85Ref.current=(golSubito85Ref.current|0)+1;}else{setScore(sc=>({...sc,away:sc.away+1}));golSubito161("scena-difensiva");}try{cpmEv("goal",{min:clockRef.current,side:"away",src:"scena-difensiva"});}catch(_e759){}/* [7.759.0] TROVATO DAL GUARDIANO A 4 PARTITE (banda tabellone 7.756: raccontati 2-4, punteggio 2-5): il gol subito nella scena difensiva entrava nel punteggio senza l'evento «goal» del libro mastro — l'unico dei cinque scrittori del punteggio senza la sua riga di verita'. */setMxStats(x=>({...x,oppShots:(x.oppShots||0)+1}));/* [7.163.0 LIVE-F8] il gol subito È un tiro avversario: il box-score non può avere più gol che tiri */pushMatchEvent(_ck,"opp_goal",em=>"😨 Gol subito "+al2797(em)+"'");}if(key==="miss_easy"){rb-=2;pushMatchEvent(_ck,"miss",em=>"😱 Gol clamorosamente sprecato "+al2797(em)+"'");}}return{goals,assists,rb,xg};});
     // [6.41.0 collaudo PO «hanno festeggiato i tifosi ospiti anziché quelli di casa»] GOL SUBITO via highlight
     //   DIFENSIVO (goal_against): segna l'AVVERSARIO → devono esultare i SUOI tifosi. Prima questo path
     //   incrementava il punteggio ma NON emetteva alcun wave-event → nessuna esultanza sul gol subito (la
@@ -68036,7 +68045,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 return Object.assign({},r,{breve:_ef.breve});});}catch(_e280){}}
             return(<div data-cpm="riep259" style={{margin:"0 0 "+((typeof window!=='undefined'&&window.__CPM_NO_G270)?14:_sb(14))+"px",/* [giro 270] spazio fra riquadri fratelli = SP.box (regola PO-296, spazio-296: 14 px misurati sul telefono, anche su 7.999.196). Rosso __CPM_NO_G270 = 14 px */padding:"10px 12px",borderRadius:RAD.md,background:TH.card,border:`1px solid ${TH.divider}`,textAlign:"left"}}>
               {_L.map((r,i)=>(<div key={i} style={{fontSize:FS.small,lineHeight:1.4,color:TH.text,marginTop:i?6:0}}>
-                <span style={{fontWeight:FW.bold}}>{"\ud83e\udde0 La tua scelta al "+r.m0+"': "}</span>{"«"+r.et+"»"}
+                <span style={{fontWeight:FW.bold}}>{"\ud83e\udde0 La tua scelta "+al2797(r.m0)+"': "}</span>{"«"+r.et+"»"}
                 <span style={{color:TH.muted}}>{" \u2192 "+(r.breve||"non c'è stato il tempo di vederne l'effetto")}</span></div>))}
             </div>);})()}
           </div>
@@ -93494,8 +93503,10 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    usabile […] tutto molto logico» e, sulla scheda, «Il filo, tutto subito». Adesso (un momento alla volta, col filo della stagione in cima) · Tu ·
    Squadra · Affari; «Gioca» e la freccia del tempo sempre in basso. Dietro un interruttore SPENTO: __CPM_G2794, ?filo=1 o cpm-filo=1.
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
+const ACCESO2794=false;/* L'INTERRUTTORE PER TUTTI: con true il filo e' l'interfaccia di chiunque; ?filo=0 o cpm-filo=0 torna a quella di prima. Sotto ?cpmtest=1 resta quella
+   di prima (i guardiani vecchi la misurano), salvo __CPM_G2794 */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
-  if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
+  if(v==null){const q=((window.location.search||"").match(/[?&]filo=([01])\b/)||[])[1]||safeLS.get("cpm-filo");v=q==="1"||(q!=="0"&&ACCESO2794&&!/[?&]cpmtest=1/.test(window.location.search||""));}return v;}catch(_e){return false;}};})();
 const _css2794=()=>`[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
 @media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
@@ -93576,7 +93587,7 @@ function Filo2794({player,chiave,onCalendario,destra}){
   return(<section data-cpm="filo2794" aria-label="La stagione, settimana per settimana" style={{marginBottom:_sb(SP.md),padding:"10px 10px 10px",borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:scena2797(player.club)}}>
     <div data-cpm="dove2794" style={{display:"flex",alignItems:"center",gap:10,padding:"0 0 9px 2px"}}><TeamBadge team={player.club||{}} size={40}/>
       <span style={{flex:"1 1 0",minWidth:0}}><span className="cpm-num" style={{display:"block",...fsTV(FS.h,FW.black),lineHeight:1.05,color:TINTE.testo}}>{"Settimana "+w}</span>
-        <span className="cpm-num" style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,opacity:0.92}}>{pr?(pr.week===w?"Ora ":"Poi ")+(pr.opponentName||"")+(pr.isHome!==false?" in casa":" fuori casa"):((player.club&&(player.club.n||player.club.name))||"")}</span></span>{destra}</div>
+        <span className="cpm-num" style={{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,opacity:0.92}}>{pr?(pr.week===w?"Ora: ":"Poi: ")+(pr.opponentName||"")+(pr.isHome!==false?", in casa":", fuori casa"):((player.club&&(player.club.n||player.club.name))||"")}</span></span>{destra}</div>
     <div ref={rif} className="f2794-filo">
       {Array.from({length:38},(_,i)=>i+1).map(k=>{const L=per[k]||[],m=L[0],r=m&&m.played&&m.result,qui=k===w,oro=!r&&(k===chiave||(m&&m.type&&m.type!=="league"));
         const t=r?(r.homeScore+"-"+r.awayScore):m?chi(m):"riposo";
@@ -93628,7 +93639,7 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
 /* la risposta a quello che hai appena scelto, dove stavi guardando: l'avviso in basso da solo non si notava (settima prova al buio) */
 /* una risposta data dal salto si capisce solo con la sua domanda: la prima frase del fatto, poi la risposta */
-function riga2797(fatto,risposta){const p=t=>String(t||"").replace(_EMO2797,"").trim();let f=(p(fatto).match(/^.*?[.!?…»](?=\s|$)/)||[p(fatto)])[0];if(f.length>90)f=f.slice(0,90).replace(/\s+\S*$/,"")+"…";const r=p(risposta).replace(/^«|»\.?$/g,"");return f?f+" Risposta: «"+r+"»":r;}
+function riga2797(fatto,risposta){const p=t=>String(t||"").replace(_EMO2797,"").trim();let f=(p(fatto).match(/^.*?[.!?…»](?=\s|$)/)||[p(fatto)])[0];if(f.length>150)f=f.slice(0,150).replace(/\s+\S*$/,"")+"…";const r=p(risposta).replace(/^«|»\.?$/g,"");return f?f+" Risposta: «"+r+"»":r;}
 const NOTA2797={t:0,q:0,k:"",msg:"",sw:"",txt:""};/* q = quando hai risposto: t cambia a ogni avviso, e la conferma restava anche la settimana dopo */
 function Risposta2797({sw,log,chiavi}){const[txt,setTxt]=useState(NOTA2797.sw===sw?NOTA2797.txt:""),vivo=useRef({});vivo.current={log,chiavi,sw};
   useEffect(()=>{const su=e=>{const b=e.target&&e.target.closest&&e.target.closest(".f2794-corpo button"),m=b&&b.closest('[data-cpm="momento2794"]');if(!m)return;const k=m.dataset.k,l0=vivo.current.log,t0=Date.now(),lab=(b.textContent||"").replace(_EMO2797,"").trim();
@@ -93769,10 +93780,10 @@ function Attributi2810({player,vai,onStaff,ruolo}){
           {c&&<span aria-label="in crescita" style={{marginLeft:"auto",fontSize:FS.small,color:TINTE.oro}}>↑</span>}<span className="cpm-num" style={{...fsTV(FS.subhead,FW.black),lineHeight:1.1,color:TINTE.testo}}>{v}</span></span>
         <span aria-hidden="true" style={{display:"block",height:6,marginTop:4,borderRadius:RAD.pill,background:TINTE.tasto,overflow:"hidden"}}><span style={{display:"block",height:"100%",width:Math.max(0,Math.min(100,v))+"%",borderRadius:RAD.pill,background:c?TINTE.oro:TINTE.sec}}/></span></div>);})}
     </div>
-    <button type="button" data-porta="piano2810" onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
+    <button type="button" data-porta="piano2810" disabled={player.proStatus!=="pro"}/* in Primavera lo staff privato non c'e' ancora: portava a due pagine vuote */ onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
       <span style={{...fsTV(FS.body,FW.bold),color:TINTE.oro}}>Dove cresci</span>
       <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4}}>{su.length?"Allenandoti cresci soprattutto in "+su[0]+" e "+su[1]+"."+(anni>=31?" Dai 31 anni il fisico cala.":""):"Ti alleni su dove sei più indietro."}</span>
-      <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
+      <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":player.proStatus!=="pro"?"Col primo contratto da professionista un personal trainer ti fa scegliere cosa migliorare.":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
       <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
@@ -94692,7 +94703,7 @@ function parole2759(ef){const N={morale:"Morale",form:"Forma",fatigue:"Fatica",p
 function _g2163(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2163);}catch(_e){return true;}}
 function _g2120(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2120);}catch(_e){return true;}}
 /* cosa fare adesso, per ogni motivo di fermata: una riga sola, in parole */
-const AZIONE1243={"partita chiave":"Questa la giochi tu: la trovi qui sotto.","mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
+const AZIONE1243={get "partita chiave"(){return _F2794()?"È una partita che conta: la trovi qui sotto.":"Questa la giochi tu: la trovi qui sotto.";},"mercato":"C'è una proposta da guardare: decidi tu.","chiamata":"Ti hanno convocato: la partita ti aspetta.",
   "momento importante":"Una scelta che conta: è aperta davanti a te.","intervista":"Ti aspettano per un'intervista.","infortunio":"Ti sei fatto male: la riabilitazione parte dal tasto qui sotto.",
   "fine stagione":"La stagione è finita: chiudila per vedere premi e verdetti.","scelta da fare":"C'è una scelta che il gioco non fa al posto tuo.","hai cambiato schermata":"Hai cambiato schermata: riparti quando vuoi.",
   "nessun progresso":"Qualcosa aspetta una tua risposta.","apertura di stagione":"Si apre la stagione nuova: tocca a te.","fermato da te":"Ti sei fermato tu: riparti quando vuoi.","settimana scelta":"Sei arrivato alla settimana che avevi scelto.","rinnovo":"Il contratto aspetta una risposta."};
@@ -96047,7 +96058,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app (solo modalita' app, vedi src/00-head.html): chiude il riquadro aperto,
      da una scheda torna alla Home della carriera, in partita e nei passaggi obbligati NON fa niente (mai abbandonare una partita:
      principio 6.55.0), dalla Home lascia uscire. Registrato a ogni render → closure fresca. Rosso __CPM_NO_G120. */
-  useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
+  /* [giro 2797] LA STRADA FATTA: ogni pagina delle quattro schede lascia la sua traccia e Indietro la ripercorre; arrivare in Adesso la azzera
+     (da li' si esce), tornare col tasto scritto toglie l'ultima. Le finestre sopra le chiude src/19. */
+  const _strada2797=useRef({q:null,p:[]});
+  const _qui2797=(()=>{const t=tab,v=t==="profile"?vista2810:t==="club"?vista2795:["agente","ufficio","coppe"].includes(t)?vista2796:null;return JSON.stringify([t,screen,v||null,t==="agente"?_sub2466a:t==="ufficio"?_sub2466u:null]);})();
+  useEffect(()=>{const S=_strada2797.current;if(!_fil||["match","postmatch","press"].includes(screen)||S.q===_qui2797)return;const da=S.q;S.q=_qui2797;
+    if(screen==="dashboard"){S.p=[];return;}if(S.p[S.p.length-1]===_qui2797)S.p.pop();else if(da)S.p=[...S.p,da].slice(-20);},[_qui2797]);// eslint-disable-line
+  const _indietro2797=()=>{const S=_strada2797.current,k=S.p.pop();if(!k)return false;const [t,sc,v,su]=JSON.parse(k);S.q=k;
+    if(t==="agente"&&su)setSub2466a(su);if(t==="ufficio"&&su)setSub2466u(su);if(t==="profile")setVista2810(v);if(t==="club")setVista2795(v);if(["agente","ufficio","coppe"].includes(t))setVista2796(v);
+    if(t!==tab||sc!==screen)goTab(sc);else _scorri113(false);return true;};
+  useEffect(()=>{if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_fil))return;
     window.__CPM_BACK_CAREER=()=>{
       if(screen==="match")return "stay";
       if(weekLiveModal){setWeekLiveModal(null);return "handled";}
@@ -96057,6 +96077,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(!window.__CPM_NO_G1570&&salta163&&salta163.fase==="conferma"){setSalta163(null);return "handled";}/* [giro 1570] la conferma di «Vai al prossimo momento» (nel riquadro, non e' una finestra) si annulla come col suo «Annulla» */
       if(screen==="postmatch"||screen==="press"){setScreen("dashboard");setTab("dashboard");return "handled";}
       if(screen==="dashboard")return "exit";
+      if(_fil&&_indietro2797())return "handled";
       if(_fil&&screen==="club"){const da=vista2795d(vista2795).da;if(da){_vai2795(da);return "handled";}}/* [giro 2795] indietro di un passo */
       if(_fil&&["agente","ufficio","coppe"].includes(screen)){const da=VISTE2796[_qui2796()].da;if(da){_vai2796(da);return "handled";}if(_da2797.current){_da2797.current();return "handled";}goTab(_tabToContainer(screen));return "handled";}/* [giro 2796] indietro di un passo */
       if(_fil){const c=_tabToContainer(screen);if(["tu","squadra","affari"].includes(c)){goTab(c===screen?"dashboard":c);return "handled";}}
@@ -97383,7 +97404,7 @@ const getThisWeekMatchday=()=>{
         if(!ok.length)return _saltaStop163("scelta da fare");
         const u=(Math.abs(hashStr("ps153|scelta|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+(weekLiveModal.impId||weekLiveModal.cat||"sp")))%1000)/1000;
         const pk=ok[Math.min(ok.length-1,Math.floor(u*ok.length))];
-        setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?riga2797(_txt,pk.c.txt):String(pk.c.txt||"")}]}:s);
+        setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?riga2797(_txt,pk.c.txt)+(x=>x.length?" "+x.slice(0,2).map(e=>e.n+" "+e.t).join(", ")+".":"")(effetti2243(player,pk.c.ef)):String(pk.c.txt||"")}]}:s);
         handleImpulseChoice(pk.c);return;}
       if(showMatchPrompt){
         {const _c=chiamata912(player);if(_c&&!_c.giocata)return _saltaStop163("chiamata",{chi:"prima squadra"});}/* [giro 912] la chiamata in prima squadra ferma la corsa (D5) */
@@ -103858,7 +103879,7 @@ const getThisWeekMatchday=()=>{
   /* ═══ [giro 2794 · PO-3021] «IL FILO»: il montaggio delle quattro schede. I pezzi sono in src/17. */
   const _MESS2794=[[/rinnovo/,"Rinnovo"],[/squadra$/,"Senza squadra"],[/avvia la stagione/,"Prima avvia"],[/stagione finita/,"Fine stagione"],[/Nazionale/,"Nazionale"],[/convocato/,"Prima squadra"],[/chiave/,"Partita chiave"]];
   const _barra2794=()=>{const corsa=!!(salta163&&salta163.fase==="corsa");let fr=null;
-    if(!corsa&&_saltaOn163()&&!_nuovo2254(player)){const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"settimane"};}}
+    if(!corsa&&_saltaOn163()){/* nel filo la freccia c'e' dalla prima settimana: Antonio 25/12 «deve essere in testa sempre»; prima compariva dopo due partite */const m=_saltaMotivo163();if(m){const x=_MESS2794.find(q=>q[0].test(m));fr={off:1,m,t:x?x[1]:"In pausa"};}else{const p=_saltaPrev163(player);fr={due:!!salta163&&salta163.fase==="conferma",t:p&&p.chiave?"fino a sett.\u00a0"+p.chiave.w:"settimane"};}}
     const _cs2794=getContinuaState();if(player.injured&&/riabilitazione/i.test(_cs2794.label||""))_cs2794.sub="una settimana di cure";else if(/^nessuna partita: si passa/.test(_cs2794.sub||""))_cs2794.sub="alla settimana "+((player.week||1)+1);if(!(player.calendar||[]).some(m=>m&&!m.played&&m.week===(player.week||1)))_cs2794.riposo=1;return <Barra2794 bassa={tab!=="dashboard"} cs={_cs2794} onGo={()=>{if(tab!=="dashboard")goTab("dashboard");handleContinua();}} corsa={corsa} ferma={fermaChiesta163} onFerma={_fermaSalto163} freccia={fr}
       onFreccia={()=>{if(salta163&&salta163.fase==="conferma"&&!fr.off){_saltaAvvia163();return;}/* il secondo tocco conferma */if(fr.off){if(_rinnAperto173(player)){openNegoModal();return;}if(/trova una squadra/.test(fr.m)){_vaiAgente198();return;}goTab("dashboard");notify("Il salto è in pausa: "+fr.m,TH.muted);return;}
         goTab("dashboard");setSaltaFine163(null);setSalta163({fase:"conferma",w1541:player.week,s1541:player.season});}}/>;};
@@ -104143,7 +104164,7 @@ const getThisWeekMatchday=()=>{
       })()}
 
       {/* == WeekLife modal == */}
-      {weekLiveModal&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&(
+      {weekLiveModal&&!(_fil&&salta163&&salta163.fase==="corsa")/* la domanda a cui risponde la corsa non lampeggia: quelle tue fermano la corsa e si vedono */&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&(
         /* [23/09 POC — collaudo PO «impulsi non standard, uniforma con la grafica»] il pop-up della settimana usa il
            Modal del kit (scrim, pannello, raggio e ombra di tutte le altre finestre), non un velo e una Card fatti a
            mano; il compagno che parla e' la sua FIGURINA; le scelte sono Btn del kit, larghe come il pollice.
@@ -105068,7 +105089,7 @@ const getThisWeekMatchday=()=>{
         const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
         if(_on425&&(_modo425==="veloce"||_unica2654)&&_auto425.length>0&&!_primaEstate2245)return(
           <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
-            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
+            <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?_fil?"Ho preparato tutto io: puoi partire subito, oppure scegliere tu un passo alla volta.":"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
               {pend.filter(x=>!VEL425.includes(x)).length>0&&<div style={{fontSize:FS.caption,color:TH.faint}}>Ti chiederemo ancora: {pend.filter(x=>!VEL425.includes(x)).map(x=>OPENING_LBL[x]).join(" · ")}.</div>}
@@ -105546,7 +105567,7 @@ const getThisWeekMatchday=()=>{
         const _nodo=(tab==="dashboard"||(_fil&&tab==="tu"&&(player.proStatus||"u18")==="u18"))&&((player.proStatus||"u18")==="u18"||_pro165(player))&&(()=>{
         /* [giro 165] da professionista la card porta solo il tasto «Vai al prossimo momento» (niente Indice Primavera) */
         const _isPro=(player.proStatus||"u18")!=="u18";
-        const _noIP=_isPro||(_fil&&tab==="dashboard")/* [giro 2794] la corsa alla prima squadra sta in Tu */||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||_nuovo2254(player);
+        const _noIP=_isPro||(_fil&&tab==="dashboard")/* [giro 2794] la corsa alla prima squadra sta in Tu */||(typeof window!=='undefined'&&!!window.__CPM_NO_IP153),_noSa=(_fil&&tab==="tu")/* [giro 2794] in Tu la corsa alla prima squadra, il salto e' la freccia */||!_saltaOn163()||(!_fil&&_nuovo2254(player));
         if(_noIP&&_noSa)return null;
         if(_g2544(2547)&&_noIP&&!saltaFine163&&!salta163&&(player.week||1)>38)return null;/* [giro 2547] a campionato finito il salto non c'e': l'unica cosa da fare e' «Chiudi la stagione», subito sopra */
         /* [giro 1644 · PO-1871, percorso del tester nuovo 24/12] il primo giorno di stagione questa card (tacche a zero e tasto spento «prima avvia
@@ -112407,7 +112428,8 @@ function App(){
   const startNew=(slot=0)=>{setCurrentSlot(slot);trialResumeRef.current=null;try{safeLS.set("cpm-trial-prog","");}catch(_e){}setPhase("create");};/* [7.330.0] nuova partenza esplicita = i provini in sospeso si abbandonano */
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app: la carriera decide da sé (__CPM_BACK_CAREER), dalla creazione si torna
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
-  useEffect(()=>{if(typeof window==="undefined"||!window.__CPM_APP_TWA)return;
+  useEffect(()=>{const _filo=_F2794();if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_filo))return;
+    if(_filo&&typeof window.__CPM_GUARDIA2797==="function")window.__CPM_GUARDIA2797();
     window.__CPM_BACK_APP=()=>{
       /* [giro 1570 · PO-1797, scelta 23/12 «Chiude, mette in pausa, poi esce»] MISURATO (sonda indietro-1570): con una finestra aperta
          sulla Home della carriera («Dieci anni di te») Indietro rispondeva «exit» senza toccarla e il secondo Indietro chiudeva l'app con
@@ -112417,6 +112439,22 @@ function App(){
          Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
          window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
       const _g1570=!window.__CPM_NO_G1570;
+      /* [giro 2797] col filo Indietro chiude QUALUNQUE cosa stia sopra la pagina (finestre senza role=dialog, scene 3D, fogli): cerca il riquadro fisso
+         in primo piano e preme il suo tasto d'uscita, mai uno che decide. In partita, a campo aperto, vale la pausa qui sotto */
+      if(_filo){try{
+        const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"&&!e.disabled;};
+        const W=window.innerWidth,H=window.innerHeight,campo=document.querySelector('[data-cpm="pausa475"]');
+        const sopra=(y)=>{let e=document.elementFromPoint(W/2,H*y),f=null;for(;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==="fixed"){const r=e.getBoundingClientRect();if(r.width>=W*0.6&&r.height>=H*0.18&&!e.querySelector(".cpm-nav-tabs"))f=e;}return f;};
+        const q=sopra(0.4)||sopra(0.65)||sopra(0.85);
+        const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
+        const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
+        if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
+          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          if(x){x.click();return "handled";}
+          if(!bt.length){q.click();return "handled";}
+          _avv1570("Scegli una risposta per andare avanti.");return "stay";}
+        if(!q&&!(campo&&vis(campo))&&(phase!=="career"||!document.querySelector(".cpm-nav-tabs"))){const x=[...document.querySelectorAll("button")].filter(vis).find(b=>/^\W*(indietro|torna indietro|torna alla home|annulla|salta l.ingresso|salta ingresso)\b/.test(testo(b).split("|")[1])||/^(indietro|torna)/.test(testo(b)));if(x){x.click();return "handled";}}
+      }catch(_e){}}
       if(_g1570){try{
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
@@ -112430,9 +112468,10 @@ function App(){
           _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
       }catch(_e){}}
       const _esito1570=(()=>{
-      if(phase==="career"){const h=window.__CPM_BACK_CAREER;return typeof h==="function"?(h()||"exit"):"exit";}
+      if(phase==="career"){const h=window.__CPM_BACK_CAREER;const r=typeof h==="function"?(h()||"exit"):"exit";if(_filo&&r==="stay")_avv1570(document.querySelector(".cpm-nav-tabs")?"Scegli una risposta per andare avanti.":"Da qui si va solo avanti: tocca lo schermo.");return r;}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
+      if(_filo)_avv1570(phase==="trial"?"I provini si finiscono: puoi mettere in pausa e riprendere quando vuoi.":"Da qui si va solo avanti: scegli per continuare.");
       return "stay";})();
       if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
       return _esito1570;};});// eslint-disable-line
