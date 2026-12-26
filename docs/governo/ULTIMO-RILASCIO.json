@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.754",
-  "precedente": "7.999.753",
-  "quando": "2026-12-26T21:42:28Z",
+  "versione": "7.999.755",
+  "precedente": "7.999.754",
+  "quando": "2026-12-26T22:32:57Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3059-3061, 3069-3070: i volti in preparazione non si buttano più se si chiude presto una scena 3D (riapertura infermeria 16 s → 8,5 s); sopra il colletto non spariscono più pezzi di collo (punte nere e puntini sulla gola); nella riunione tecnica il gomito di chi parla sta più distante dal vice",
+  "nota": "giri 2981, 3056-3057, 3074-3075: nelle esultanze l'eroe ha i pugni chiusi e i gomiti raccolti, niente mani sui fianchi dopo il gol; pressing e chiamata in corsa non si costruiscono più in mezzo all'azione; i 22 bambini dell'ingresso in campo nascono uno per volta (390 ms in meno in un fotogramma); i tempi dell'ultimo ingresso in campo si leggono in Opzioni sotto la versione",
   "data": "2026-12-21T12:10:00Z"
 }

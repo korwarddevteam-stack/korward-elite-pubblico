@@ -1296,6 +1296,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3288 | 26/12 | giro 3061: riunione tecnica: il gomito di chi parla sta più distante dal vice | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
 | PO-3296 | 26/12 | giro 3069: i volti in preparazione non si buttano se si chiude presto la scena 3D | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
 | PO-3297 | 26/12 | giro 3070: sopra il colletto non spariscono più pezzi di collo | giro (treno 26/12) | FATTO — su main con la 7.999.754 (26/12) | — | — | — | — |
+| PO-3208 | 26/12 | giro 2981: nelle esultanze l'eroe ha i pugni chiusi e i gomiti raccolti | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3283 | 26/12 | giro 3056: pressing e chiamata in corsa si costruiscono a pezzetti mentre si gioca | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3284 | 26/12 | giro 3057: i bambini dell'ingresso in campo nascono uno per volta | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3301 | 26/12 | giro 3074: rapporto: la partita preparata in anticipo non regge | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
+| PO-3302 | 26/12 | giro 3075: i tempi dell'ultimo ingresso in campo si leggono in Opzioni | giro (treno 26/12) | FATTO — su main con la 7.999.755 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
