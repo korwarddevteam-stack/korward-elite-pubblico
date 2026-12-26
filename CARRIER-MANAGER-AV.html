@@ -67227,7 +67227,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
              vista 2D non stanno piu' SOPRA il campo ma nella colonna a destra: il campo prende tutta la larghezza e la striscia dei tiri non
              si sovrappone piu' ai timbri dell'esito. Rosso __CPM_NO_LARGO292 = il pannello sopra il campo, come nella 177. */
           const _panCol292=_largo292()&&!isNarrow&&phase==="playing"&&!(typeof window!=='undefined'&&(window.__CPM_NO917||window.__CPM_NO918));
-          const _pc=_pc3048(),_hlPc=_pc&&/^hl_/.test(phase),_strettaPc=_hlPc&&(window.innerHeight||0)<940;/* [giro 3048] durante un'azione su uno schermo basso cronaca e pagelle si dividono lo stesso riquadro */
+          const _pc=_pc3048(),_hlPc=_pc&&/^hl_/.test(phase),_bassaPc=_pc&&(window.innerHeight||0)<700,_strettaPc=_bassaPc||(_hlPc&&(window.innerHeight||0)<940);/* [giro 3048] durante un'azione su uno schermo basso cronaca e pagelle si dividono lo stesso riquadro */
           try{if(typeof window!=='undefined')window.__CPM_PANCOL292=!!_panCol292;}catch(_e292){}/* letto dal riquadro «A disposizione» (panca64) */
           const _pan918el=()=>(<PannelloLive2D motore={motoreRef.current}
                     latoSx={isMatchHome?"home":"away"}
@@ -68337,7 +68337,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                     <div style={{flex:1}}>
                       <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>📍 {ZONES[zone]?.label}{(!isNarrow&&!_dito292&&!_g300())?" · WASD":""}</div>
                       {!_no210&&!_g300()&&!isNarrow&&!_dito292&&showDPad(curSit)&&<div data-cpm="aiuto-diagonali" style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:3}}>Diagonali: due frecce insieme</div>}{/* [giro 210 PO-401 E] le diagonali da tastiera esistevano gia' ma nessun testo lo diceva */}
-                      {curSit.maxMoves>0&&<div style={{fontSize:FS.caption,color:"#60a5fa",fontWeight:700,marginBottom:3}}>{"●".repeat(movesLeft)}{"○".repeat(Math.max(0,curSit.maxMoves-movesLeft))} {_F2794()?(movesLeft===1?"1 mossa":movesLeft+" mosse"):movesLeft+" mov"}</div>}
+                      {curSit.maxMoves>0&&<div style={{fontSize:FS.caption,color:"#60a5fa",fontWeight:700,marginBottom:3}}>{"●".repeat(movesLeft)}{"○".repeat(Math.max(0,curSit.maxMoves-movesLeft))} {_pc3048()?(movesLeft===1?"1 mossa":movesLeft+" mosse"):movesLeft+" mov"}</div>}
                       {curSit.maxMoves>0&&(
                         <div style={{marginBottom:4}}>
                           <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TINTE.sec,marginBottom:2}}><span>⏱ Pressione</span><span>{Math.round(pressureBar*100)}%</span></div>
@@ -68374,7 +68374,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       <div style={{flex:1}}>
                         <div style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:2}}>📍 {ZONES[zone]?.label}</div>
                         {!_no210&&!_g300()&&!_dito292&&<div data-cpm="aiuto-diagonali" style={{fontSize:FS.caption,color:TINTE.sec,marginBottom:2}}>Diagonali: due frecce insieme</div>}{/* [giro 210 PO-401 E] */}
-                        <div style={{fontSize:FS.caption,color:"#60a5fa",fontWeight:700}}>{"●".repeat(movesLeft)}{"○".repeat(Math.max(0,curSit.maxMoves-movesLeft))} {_F2794()?(movesLeft===1?"1 mossa":movesLeft+" mosse"):movesLeft+" mov"}</div>
+                        <div style={{fontSize:FS.caption,color:"#60a5fa",fontWeight:700}}>{"●".repeat(movesLeft)}{"○".repeat(Math.max(0,curSit.maxMoves-movesLeft))} {_pc3048()?(movesLeft===1?"1 mossa":movesLeft+" mosse"):movesLeft+" mov"}</div>
                       </div>
                     </div>
                   )}
@@ -68463,7 +68463,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               )}
 
               {/* Stats grid — desktop only (mobile has compact stats bar in cronaca section below) */}
-              {_pc&&(()=>{let v=null;try{const e=motoreRef.current&&motoreRef.current.pagelle&&motoreRef.current.pagelle().find(x=>x&&x.eroe);if(e)v=e.voto;}catch(_e){}
+              {_pc&&!(_hlPc&&_bassaPc)&&(()=>{let v=null;try{const e=motoreRef.current&&motoreRef.current.pagelle&&motoreRef.current.pagelle().find(x=>x&&x.eroe);if(e)v=e.voto;}catch(_e){}
                 return <Eroe3048 voci={[["Voto",v==null?"–":(+v).toFixed(1).replace(".",","),v>=6.5?TINTE.verde:v!=null&&v<5.5?TINTE.rosso:null],["Gol",mStats.goals],["Assist",mStats.assists],["Energia",energy+"%",energy>25?null:TINTE.rosso]]}/>;})()}
               {!isNarrow&&!_pc&&<div style={{padding:"8px 10px",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"4px 8px"}}>
