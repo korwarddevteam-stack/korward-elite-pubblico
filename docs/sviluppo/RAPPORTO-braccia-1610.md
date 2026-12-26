@@ -920,3 +920,9 @@ polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del
 - **Provato e tolto**: velo tenuto giu' anche fra giocatori e folla (21,9/22,5/24,2 s contro 26,0/19,3/19,0): nessun vantaggio.
 - **Resta** (telefono vero): compilazione ~4 s sul banco e vestizione di eroe, compagni e tifosi ~5 s; il resto e' la scheda grafica simulata.
 - **Guardiano** `npm run abiti-2975` (+ `:rosso`). Verdi: volti-parata-2716, autista-2450, abiti-2921, polo-2872, maniche-2014, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2976 · PO-3203 · Vestire i corpi senza lavoro inutile (26/12)
+- **Causa misurata** (profilo della sola vestizione, src/12): le trame di pantaloni e maniche leggevano da `window` due interruttori per ognuno dei 262 mila punti; la mappa del busto creava cinque elenchi per ogni punto vuoto; la lisciatura della mappa (27% della vestizione dell'autista) calcolava cinque canali quando gli abiti dei ruoli ne leggono uno, l'altezza, e scorreva le colonne saltando per tutta la mappa.
+- **Fatto**: interruttori letti una volta, niente elenchi, solo l'altezza dove basta, colonne scorse riga per riga. Stesse somme nello stesso ordine. Rosso `__CPM_NO_G2976`.
+- **Misura** (senza rallentamento, minimo di 9 turni): autista + felpa + maglia a strisce 1472→1056 e 1514→1073 ms (x0,72 e x0,71); rosso x1,04. Il solo abito dell'autista, con 2975 e 2976 insieme, da 1551 a circa 816 ms, in corse diverse. Impronte uguali su 39 trame di 10 vestiti. Vale per ogni scena coi corpi vestiti, partita compresa.
+- **Guardiano**: `npm run abiti-2975` (B2). Verdi: abiti-2921, volti-parata-2716, polo-2872, maniche-2014, mappa-unica, test:logic. Non girati: gate completo, partita-vera.
