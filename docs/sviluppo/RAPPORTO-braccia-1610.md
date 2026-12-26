@@ -912,3 +912,20 @@ Insieme agli abiti riusati (giro 2921, ramo 065a35f2, unione di prova): autograf
 
 ## Giro 2909 · PO-3136: la croce rossa solo su chi cura
 polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del giro 2891 aveva rimesso la croce rossa sulla polo di tattico e allenatori. Ora la porta solo la polo bianca. Il guardiano non conta piu' il giallo al collo: dal 2891 e' un colletto vero. Verde e rosso come atteso.
+
+## Giro 2975 · PO-3202 · La prima parata si apre senza conti ripetuti (26/12)
+- **Causa misurata** (banco, CPU x2, scheda grafica simulata, prima apertura 20-29 s): (1) la testa dell'autista non era nella lista preparata dalla Home, il velo la aspettava (~8 s di cottura) fino al suo limite; (2) `_giaccaTex573` ricalcolava altezza, angolo e distanza di ogni punto per ognuno dei 20-30 strati e `max` creava due elenchi a ogni chiamata.
+- **Fatto**: `chiAutista2450` (src/16) usata sia dalla scena sia da `scaldaParata2716`; in src/12 i conti per punto si fanno una volta. Rosso `__CPM_NO_G2975`.
+- **Misura**: giacca dell'autista 1551→1210 ms e 1562→1213 ms (minimo di 9 turni, x0,78); rosso x1,03 e x0,99. Impronte delle tele uguali su 7 stili. Volti pronti alla parata 24 su 24, limite del velo mai raggiunto. Il tempo intero dell'apertura sul banco balla di 5-7 s fra una corsa e l'altra: non si dichiara un guadagno sul totale.
+- **Provato e tolto**: velo tenuto giu' anche fra giocatori e folla (21,9/22,5/24,2 s contro 26,0/19,3/19,0): nessun vantaggio.
+- **Resta** (telefono vero): compilazione ~4 s sul banco e vestizione di eroe, compagni e tifosi ~5 s; il resto e' la scheda grafica simulata.
+- **Guardiano** `npm run abiti-2975` (+ `:rosso`). Verdi: volti-parata-2716, autista-2450, abiti-2921, polo-2872, maniche-2014, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2976 · PO-3203 · Vestire i corpi senza lavoro inutile (26/12)
+- **Causa misurata** (profilo della sola vestizione, src/12): le trame di pantaloni e maniche leggevano da `window` due interruttori per ognuno dei 262 mila punti; la mappa del busto creava cinque elenchi per ogni punto vuoto; la lisciatura della mappa (27% della vestizione dell'autista) calcolava cinque canali quando gli abiti dei ruoli ne leggono uno, l'altezza, e scorreva le colonne saltando per tutta la mappa.
+- **Fatto**: interruttori letti una volta, niente elenchi, solo l'altezza dove basta, colonne scorse riga per riga. Stesse somme nello stesso ordine. Rosso `__CPM_NO_G2976`.
+- **Misura** (senza rallentamento, minimo di 9 turni): autista + felpa + maglia a strisce 1472→1056 e 1514→1073 ms (x0,72 e x0,71); rosso x1,04. Il solo abito dell'autista, con 2975 e 2976 insieme, da 1551 a circa 816 ms, in corse diverse. Impronte uguali su 39 trame di 10 vestiti. Vale per ogni scena coi corpi vestiti, partita compresa.
+- **Guardiano**: `npm run abiti-2975` (B2). Verdi: abiti-2921, volti-parata-2716, polo-2872, maniche-2014, mappa-unica, test:logic. Non girati: gate completo, partita-vera.
+
+### 2975-2976 riportati sulla 7.999.744 (26/12)
+Il conflitto in src/12 veniva dal giro 2921, tolto dalla 743: i due giri ora non ne dipendono piu' (niente cache degli abiti ne' della forma). Rimisurato: autista 1172→833 ms (x0,71) col solo 2975 spento, autista + felpa + maglia 1529→1100 (x0,72), rosso x1,00 e x0,98, impronte uguali su 39 trame. Verdi: abiti-2975, volti-parata-2716 (rosso una volta con cinque browser insieme, verde da solo), autista-2450, maniche-2014, mappa-unica, test:logic 81/0.

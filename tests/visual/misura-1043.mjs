@@ -7,13 +7,19 @@
    CPM_FOTO=<cartella> scrive una foto per scena. Stampa una riga JSON per scena. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { orologio1610 } from './braccia-passi-1610.mjs';
+/* [giro 2962] orologio fermo per i controlli che misurano un viso in una scena che si muove: durante il caricamento la scena avanza di 1 ms a passo e disegna un passo su sei (i modelli
+   arrivano in tempo vero), poi `avanti2962` la porta a un istante scelto (disegna solo gli ultimi due passi) e lascia ridisegnare quell'istante quante volte serve. `orologio2962` va messo prima della pagina. */
+export const orologio2962 = async page => { await page.addInitScript(() => { window.__RAF2962 = window.requestAnimationFrame.bind(window); }); await page.addInitScript(orologio1610); };
+export const fermo2962 = page => page.evaluate(() => { const P = window.__P1610, O = THREE.WebGLRenderer, N = function (o) { const r = new O(o), R = r.render; r.render = function () { if (!P.salta) return R.apply(this, arguments); }; return r; }; N.prototype = O.prototype; Object.assign(N, O); THREE.WebGLRenderer = N; P.mano = true; P.d = 1; let k = 0; const g = () => { if (P.d != null && !P.occupato) { P.salta = P.d > 0 && k++ % 6 > 0; P.passo(P.d); P.salta = false; } window.__RAF2962(g); }; window.__RAF2962(g); });
+export const avanti2962 = (page, ms, passo = 1000 / 30) => page.evaluate(async ([ms, p]) => { const P = window.__P1610; P.occupato = true; for (let i = Math.round(ms / p); i > 0; i--) { P.salta = i > 2; P.passo(p); await new Promise(r => { const m = new MessageChannel(); m.port1.onmessage = r; m.port2.postMessage(0); }); } P.salta = false; P.d = 0; P.occupato = false; }, [ms, passo]);
 export const CLUB = { id: 'prova1043', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
 export const SCENE = [
   { k: 'firma', comp: 'FirmaStage1019', fasi: ['firma', 'foto'], props: { tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 } },
   { k: 'ufficio', comp: 'UfficioStage862', props: { coachName: 'Aldo Benvenuti', tema: 'fiducia' } },
-  { k: 'impegno-spot', comp: 'ImpegnoStage863', props: { tipo: 'spot', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
+  { k: 'impegno-spot', comp: 'ImpegnoStage863', props: { tipo: 'spot', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 }, fermo: 2400 },
   { k: 'impegno-ospedale', comp: 'ImpegnoStage863', props: { tipo: 'ospedale', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
-  { k: 'impegno-scuola', comp: 'ImpegnoStage863', props: { tipo: 'scuola', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
+  { k: 'impegno-scuola', comp: 'ImpegnoStage863', props: { tipo: 'scuola', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 }, fermo: 2400 },
   { k: 'impegno-beneficenza', comp: 'ImpegnoStage863', props: { tipo: 'beneficenza', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6 } },
   { k: 'autografi-883', comp: 'AutografiStage883', props: { nome: 'Marco Ferrante', avatarId: 3, heroNum: 9, stagione: 6, gradino: 2 }, pin: 2500 },
 ];
@@ -48,10 +54,11 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
             const pc = pr(c), pq = pr(r); const vis = o.visible !== false; visi.push({ nome: u.chi240.nome, ruolo: u.chi240.ruolo, cotta: !!(u.testa470.tex && u.testa470.pronta), c: pc, rad: Math.hypot(pq[0] - pc[0], pq[1] - pc[1]), vis,
               collo: Nk ? (() => { const m = Nk.getWorldPosition(new T.Vector3()).lerp(h, 0.35); const pm = pr(m), pm2 = pr(m.clone().addScaledVector(dx, 0.035)); return { c: pm, rad: Math.hypot(pm2[0] - pm[0], pm2[1] - pm[1]) }; })() : null, mani: hs.map(b => { const m = b.getWorldPosition(new T.Vector3()); const pm = pr(m), pm2 = pr(m.clone().addScaledVector(dx, 0.04)); return { c: pm, rad: Math.hypot(pm2[0] - pm[0], pm2[1] - pm[1]) }; }) }); });
           W.visi = visi; W.url = cv.toDataURL('image/png'); W.wh = [cv.width, cv.height]; } } catch (e) { window.__S1043E = String(e.message); } return out; }; return r; }; N.prototype = O.prototype; N.__s1043 = true; N.__v1029 = true; THREE.WebGLRenderer = N; }; }, { rosso, d532, flag });
+  if (S.fermo) await orologio2962(page);/* [giro 2962] spot e scuola: la scena corre, la misura si fa sempre S.fermo ms dopo l'alzata del velo */
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const R = { k: S.k, rosso };
-  await page.evaluate(() => window.__ARMA1043());
+  await page.evaluate(() => window.__ARMA1043()); if (S.fermo) await fermo2962(page);
   R.mont = await page.evaluate(([S, CLUB]) => { try { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
     ReactDOM.createRoot(el).render(React.createElement(window[S.comp] || eval(S.comp), Object.assign({ club: CLUB }, S.props))); return true; } catch (e) { return String(e && e.message || e); } }, [S, CLUB]);
   if (R.mont === true) {
@@ -72,7 +79,7 @@ export async function misuraScena(b, port, S, { rosso = false, d532 = null, foto
           const v = (W.visi || []).filter(x => x.vis && x.c[2] < 1 && x.nome); return { tot: v.length, cotte: v.filter(x => x.cotta).length }; });
         if (ultimo.tot > 0 && ultimo.cotte === ultimo.tot) return Object.assign({ ms: Date.now() - t0 }, ultimo); await sleep(1500); }
       return Object.assign({ ms: Date.now() - t0, scaduta: true }, ultimo); })();
-    await sleep(1200);
+    if (S.fermo) await avanti2962(page, S.fermo); await sleep(1200);
     if (foto) { fs.mkdirSync(foto, { recursive: true }); await page.screenshot({ path: `${foto}/${S.k}${rosso ? '-prima' : '-dopo'}.jpg`, type: 'jpeg', quality: 85 }); }
     R.schermo = await schermo(page);
     R.visi = []; for (const fase of (S.fasi || [null])) {

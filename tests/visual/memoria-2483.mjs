@@ -76,18 +76,19 @@ if (PARTE.includes('B')) {
   const { ctx, page, pe, mis } = await pagina('');
   await sleep(1500);
   const tasti = () => page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 8 && r.height >= 8 && c.visibility !== 'hidden' && c.display !== 'none' && !e.disabled; })
-    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home)$/.test(t)));
+    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)));/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
   const testo = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 4000));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tap = async (t) => { const h = await page.evaluateHandle((t) => [...document.querySelectorAll('button,[role=button]')].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && !e.disabled && (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60) === t; }) || null, t);
     const el = h.asElement(); if (!el) return false; await el.scrollIntoViewIfNeeded().catch(() => {}); await sleep(120); const bb = await el.boundingBox(); if (!bb) return false;
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2; const cop = await page.evaluate(([x, y, e]) => { const q = document.elementFromPoint(x, y); return !(q && (q === e || e.contains(q) || q.contains(e))); }, [cx, cy, el]).catch(() => true);
     if (cop) return false; await page.mouse.click(cx, cy); return true; };
-  const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
+  const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
     /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
-  const cnt = {}; let last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
+  const cnt = {}; let settW = '', last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
   for (let i = 0; i < 1400 && misure.length < NM; i++) {
     const t = await testo(), sig = t.slice(0, 160); if (sig === last) same++; else { same = 0; last = sig; }
+    { const w = (t.match(/Sett\. \d+|G\. \d+\/\d+/g) || []).join(); if (w && w !== settW) { settW = w; for (const k in cnt) delete cnt[k]; } }/* [giro 2923] i tocchi si contano per settimana: contati su tutta la corsa, dopo qualche settimana i tasti della Home erano esauriti e il robot si fermava (azzerarli a ogni schermata lo faceva rimbalzare fra due schermate) */
     if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
     if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
     if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { home = false; await sleep(1500);
@@ -99,11 +100,17 @@ if (PARTE.includes('B')) {
       const m = await mis(); misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · «${sig.slice(0, 70)}»`);
       if (process.env.SNAPB2483 && m.sc > 0 && !global.__snb) { global.__snb = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAPB2483);
         c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } }
+    /* [giro 2921] il foglio «Avanti nel tempo» (Simula fino a fine stagione) lo apre il robot stesso quando tocca «Fine st.» senza tasti in priorita':
+       copre la Home e i tasti sotto non si toccano piu'. Si chiude con «Annulla» o la ×: la prova vuole partite giocate, non simulate. */
+    if (await page.evaluate(() => !!document.querySelector('[data-cpm="foglio2760"]'))) { if (!(await tap('Annulla')) && !(await tap('×'))) await page.keyboard.press('Escape').catch(() => {}); await sleep(800); continue; }
     const ts = await tasti(); let fatto = false, scelto = '';
     for (const re of PRIO) { const m = ts.find(x => re.test(x) && (cnt[x] || 0) < 4); if (m && await tap(m)) { fatto = true; scelto = m; break; } }
     if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[(same + i) % pool.length]; if (await tap(m)) scelto = m; }
     if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
-    if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | ')); break; }
+    if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | '));
+      /* [giro 2921] chi copre i tasti: per ognuno, l'elemento che sta davvero sotto il suo centro */
+      console.log('  sotto i tasti: ' + await page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8; }).slice(0, 6).map(e => { const r = e.getBoundingClientRect(), q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const d = x => x ? (x.tagName + (x.dataset && x.dataset.cpm ? '[' + x.dataset.cpm + ']' : '') + (typeof x.className === 'string' && x.className ? '.' + x.className.split(' ')[0] : '')) : 'nulla'; const sopra = q && !(q === e || e.contains(q) || q.contains(e)); let c = q, L = []; while (sopra && c && L.length < 4) { L.push(d(c)); c = c.parentElement; } return (e.innerText || '').trim().slice(0, 18).replace(/\s+/g, ' ') + (sopra ? ' ⟵ ' + L.join('<') : ' libero') + ' y' + Math.round(r.y); }).join(' · ')));
+      break; }
     await sleep(1400);
   }
   ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);

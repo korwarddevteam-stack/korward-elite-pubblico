@@ -44,7 +44,7 @@ async function apri(player, flag) {
 }
 const clic = async (page, sel) => { const h = await page.$(sel); if (!h) return false; await h.scrollIntoViewIfNeeded(); await h.click(); await sleep(500); return true; };
 const apriFisa = async (page) => {
-  if (await page.$('[data-cpm="agente-chiedi-cuore"]')) return true;
+  if (await page.$('[data-cpm="agente-chiedi-cuore"],[data-cpm="agente-cambia-cuore"]')) return true;
   const t = page.locator('button', { hasText: 'Chiedi al procuratore' }).first();
   if (!(await t.count())) return false;
   await t.scrollIntoViewIfNeeded(); await t.click(); await sleep(600); return true;
@@ -71,7 +71,7 @@ try {
     /* B — la schermata */
     await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.goTab('agente'); }); await sleep(1200);
     const B = { fisa: await apriFisa(page), cuore: false, esito: null, offerta: null, snap: null, leghe: 0, club: 0 };
-    if (await clic(page, '[data-cpm="agente-chiedi-cuore"]')) {
+    if (await clic(page, '[data-cpm="agente-cambia-cuore"]')/* [giro 2280] senza altre notizie il cuore e' il club dove sei cresciuto: qui e' quello di oggi, e lo cambio */ || await clic(page, '[data-cpm="agente-chiedi-cuore"]')) {
       B.cuore = true;
       await page.selectOption('[data-cpm="cuore-scelta"]', 'roma').catch(() => {}); await sleep(300);
       await clic(page, '[data-cpm="cuore-conferma"]');

@@ -1229,6 +1229,27 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3212 | 26/12 | giro 2985: un doppio tocco su «Gioca» non copre più il campo 2D tra un'azione e l'altra | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3198 | 26/12 | giro 2971: nell'esultanza il compagno non copre più lo schermo | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
 | PO-3113 | 26/12 | giro 2886: il tasto Partita in tribuna dice quale gara si salta | giro (treno 26/12) | FATTO — su main con la 7.999.744 (26/12) | — | — | — | — |
+| PO-3232 | 26/12 | giro 3005: Adesso: Sostieni il progetto e Problemi e idee sempre in vista | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3233 | 26/12 | giro 3006: Opzioni rifatte per gruppi | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3234 | 26/12 | giro 3007: Opzioni: gruppi e voci più chiari | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-2507 | 26/12 | giro 2280: il procuratore conosce già la squadra del cuore | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3187 | 26/12 | giro 2960: via la lineetta scura sul collo sotto l'orecchio | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3188 | 26/12 | giro 2961: stempiati: capelli davanti all'orecchio uniti alla basetta | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3193 | 26/12 | giro 2966: il compagno servito lontano calcia col pallone sul piede, niente testa da 40 metri | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3202 | 26/12 | giro 2975: alla prima parata il volto dell'autista è già pronto, giacche disegnate una volta | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3203 | 26/12 | giro 2976: vestire i corpi 3D costa circa il 28% di processore in meno | giro (treno 26/12) | FATTO — su main con la 7.999.745 (26/12) | — | — | — | — |
+| PO-3222 | 26/12 | giro 2995: l'apertura è un filmato girato dal gioco vero, pronta anche con la rete lenta | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3227 | 26/12 | giro 3000: primi passi: con la tastiera aperta il tasto Avanti resta in vista | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3228 | 26/12 | giro 3001: la vigilia del secondo provino non dice più «ti hanno notato» dopo una brutta prova | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3229 | 26/12 | giro 3002: primi passi nel Filo guidati | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3230 | 26/12 | giro 3003: volti subito anche su un telefono lento, suoni e modelli dopo | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3231 | 26/12 | giro 3004: la vigilia dice il provino giusto anche riaprendo il gioco; la guida conosce le 9 lezioni | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3245 | 26/12 | giro 3018: i due cronisti accompagnano chi comincia | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3214 | 26/12 | giro 2987: nei momenti salienti il tasto «Torna al campo» sta in mezzo allo schermo | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3189 | 26/12 | giro 2962: pelle e viso a orologio di scena fermo (controlli stabili) | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3194 | 26/12 | giro 2967: il tiro fuori passa la linea di fondo senza bloccarsi | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3195 | 26/12 | giro 2968: il tuffo non si chiama più «Conclusione centrale» | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3235 | 26/12 | giro 3008: abbraccio di gruppo senza braccia tese a croce verso un compagno lontano | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

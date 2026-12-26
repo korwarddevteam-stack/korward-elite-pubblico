@@ -211,6 +211,88 @@ function SitTest({sitN}){
     </div>
   </div>;
 }
+/* [giro 2995 · PO-3222 · Antonio 26/12 14:29 «Il video intro è rimasto terribile!»] L'APERTURA È UN FILMATO GIRATO DAL GIOCO VERO.
+   Prima l'apertura era una scena 3D scritta apposta (IntroCinematic, qui sotto): prato, porta, tribune e maglia suoi, rimasti indietro rispetto
+   alla partita. Ora sono riprese delle scene di oggi (rovesciata, firma, rigore, esultanza, parata, ingresso in campo), montate in un filmato
+   muto verticale (assets/apertura/): si apre subito, non monta nessun 3D e lascia al telefono il tempo di preparare i corpi del provino.
+   - Il file NON pesa sull'avvio: si chiede quando si apre la creazione del calciatore (filmato2995), mai prima, mai col risparmio dati.
+   - Se all'apertura il file sta ancora arrivando si aspetta al massimo 2 s sulla prima foto (mai due scarichi); se si ferma per 3,5 s, col
+     risparmio dati, o se il telefono non lo legge: le stesse tappe con le foto (assets/apertura/foto-*.jpg). Con «riduci
+     movimento» si parte dalle foto, ferme.
+   - I suoni sono quelli del gioco (AudioMgr), quindi il tasto muto e i volumi valgono; col pannello audio aperto il filmato aspetta.
+   Le tappe seguono l'orologio del filmato. Rosso __CPM_NO_G2995 = l'apertura di prima. Guardiano apertura-2995. Strumenti per rigirarlo:
+   tools/apertura-2995/. */
+const DUR2995=12.93,APE2995='./assets/apertura/';
+const _fo2995=n=>APE2995+'foto-'+n+'.jpg';
+const TAPPE2995=[{t:0,marchio:1,foto:_fo2995(1)},{t:2.73,a:"Il primo contratto",foto:_fo2995(2)},{t:5.2,a:"La giocata la scegli tu",foto:_fo2995(6)},{t:6.5,a:"E lo stadio esplode",foto:_fo2995(3)},{t:7.87,a:"Una città ai tuoi piedi",foto:_fo2995(4)},{t:10.8,fine:1,foto:_fo2995(5)}];
+const SUONI2995=[[0.4,"ball.kick"],[1.15,"ball.net"],[1.3,"crowd.roar"],[5.22,"ref.whistle"],[5.62,"ball.kick"],[6.05,"ball.net"],[6.2,"crowd.roar"],[7.9,"crowd.applause"],[10.8,"crowd.applause"]];
+const _g2995=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2995);}catch(_e){return true;}};
+const _film2995={url:null,p:null,stop:null};
+function _lenta2995(){try{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||"")));}catch(_e){return false;}}
+function _tipo2995(){try{const v=document.createElement('video');if(v.canPlayType('video/mp4; codecs="avc1.64001f"'))return 'apertura.mp4';}catch(_e){}return null;}
+function _calmo2995(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(_e){return false;}}
+/* chiede il filmato in anticipo e lo tiene in memoria finche' l'apertura non si chiude */
+function filmato2995(){try{
+  if(!_g2995()||_film2995.p||_film2995.url)return;
+  /* prima le foto (mezzo MB in tutto): con la rete lenta l'apertura ha sempre un'immagine; il filmato si mette in fila dietro */
+  const foto=Promise.all([0,1,2,6,3,4,5].map(i=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=_fo2995(i);})));
+  if(_calmo2995()||_lenta2995())return;
+  const f=_tipo2995();if(!f)return;
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;_film2995.stop=ac;
+  _film2995.p=foto.then(()=>fetch(APE2995+f,ac?{signal:ac.signal}:undefined)).then(r=>r.ok?r.blob():null).then(b=>{_film2995.p=null;_film2995.stop=null;if(b)_film2995.url=URL.createObjectURL(b);return _film2995.url;}).catch(()=>{_film2995.p=null;_film2995.stop=null;return null;});
+}catch(_e){}}
+function Apertura2995({onDone,nome,riascolto}){
+  const vid=React.useRef(null),st=React.useRef({t:0,ult:0,s:0,fermo:false,foto:false,chiusa:false});
+  const file=React.useMemo(_tipo2995,[]),calmo=React.useMemo(_calmo2995,[]);
+  const[foto,setFoto]=useState(!file||calmo||(!_film2995.url&&_lenta2995())),[k,setK]=useState(0);
+  /* se il filmato sta ancora arrivando non lo si chiede due volte: si aspetta quello, sopra la prima foto, e dopo 2 s si passa alle foto */
+  const[src,setSrc]=useState(()=>_film2995.url||(file&&!_film2995.p?APE2995+file:null)),attesa=React.useRef(!src);
+  React.useEffect(()=>{if(src||foto||!_film2995.p)return;let vivo=true;_film2995.p.then(u=>{if(!vivo)return;if(u)setSrc(u);else setFoto(true);});return()=>{vivo=false;};},[]);// eslint-disable-line
+  const nm=nome&&String(nome).trim()?String(nome).trim().split(/\s+/):null,chi=nm?(nm.length>1?nm.slice(1).join(" "):nm[0]):null;
+  const chiudi=()=>{const S=st.current;if(S.chiusa)return;S.chiusa=true;try{if(_film2995.stop)_film2995.stop.abort();}catch(_e){}try{if(_film2995.url){URL.revokeObjectURL(_film2995.url);_film2995.url=null;}}catch(_e){}onDone&&onDone();};
+  st.current.foto=foto;
+  React.useEffect(()=>{
+    const S=st.current;S.ult=performance.now();let fermoDa=performance.now(),vt=-1;
+    const passa=()=>{if(!S.foto){S.foto=true;setFoto(true);try{if(_film2995.stop)_film2995.stop.abort();}catch(_e){}}};
+    const iv=setInterval(()=>{const o=performance.now(),dt=Math.min(0.5,(o-S.ult)/1000);S.ult=o;if(S.fermo||document.hidden){fermoDa=o;return;}
+      const v=vid.current;
+      if(S.foto)S.t+=dt;
+      else if(v){if(v.ended)S.t=Math.max(S.t+dt,v.currentTime);else{S.t=v.currentTime;if(v.currentTime!==vt){vt=v.currentTime;fermoDa=o;}else{if(v.paused&&v.currentSrc)v.play().catch(()=>{});if(o-fermoDa>(attesa.current&&vt<=0?2000:3500))passa();}}}
+      let n=0;for(let i=0;i<TAPPE2995.length;i++)if(S.t>=TAPPE2995[i].t)n=i;setK(n);
+      while(S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
+      try{if(typeof window!=='undefined')window.__CPM_G2995={t:Math.round(S.t*100)/100,k:n,foto:S.foto,anticipo:/^blob:/.test((vid.current&&vid.current.currentSrc)||""),file};}catch(_e){}
+      if(S.t>DUR2995+(riascolto?3.5:8))chiudi();
+    },80);
+    return()=>clearInterval(iv);
+  },[]);// eslint-disable-line
+  const T=TAPPE2995[k],oro=TINTE.oro;
+  const tit={fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontWeight:800,color:TINTE.testo,lineHeight:1.02,letterSpacing:0.2,textWrap:"balance",textShadow:"0 2px 18px rgba(5,8,16,0.75)"};
+  return(<div data-cpm="apertura2995" data-foto={foto?1:0} data-tappa={k} style={{position:"fixed",inset:0,zIndex:10050,background:TINTE.bg,overflow:"hidden",fontFamily:"inherit"}}>
+    <style>{`@keyframes a2995su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes a2995zoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}@media (prefers-reduced-motion: reduce){[data-cpm="apertura2995"] *{animation-duration:.01s!important}}`}</style>
+    {/* su uno schermo largo il filmato resta verticale al centro, con la sua foto sfocata intorno */}
+    <img src={TAPPE2995[0].foto} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(28px) brightness(.45)"}}/>
+    <div style={{position:"absolute",top:0,bottom:0,left:"50%",transform:"translateX(-50%)",width:"min(100%, 62vh)",overflow:"hidden"}}>
+      {foto?<img key={T.foto} data-cpm="apertura-foto" src={T.foto} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",background:k===0?`url(${_fo2995(0)}) center/cover`:"none",animation:calmo?"none":"a2995zoom 4s linear both"}}/>
+        :<video ref={vid} data-cpm="apertura-video" src={src||undefined} poster={_fo2995(0)} muted autoPlay playsInline preload="auto" disablePictureInPicture onError={()=>setFoto(true)} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",transform:T.fine?"scale(1.09)":"none",transformOrigin:"55% 40%",transition:T.fine?"transform 9s cubic-bezier(.2,.5,.4,1)":"none"}}/>}
+      <div style={{position:"absolute",left:0,right:0,bottom:0,height:T.fine?"56%":"34%",background:"linear-gradient(0deg,rgba(13,15,20,0.94) 0%,rgba(13,15,20,0.62) 45%,rgba(13,15,20,0) 100%)",transition:"height .5s ease",pointerEvents:"none"}}/>
+      <div aria-live="polite" style={{position:"absolute",left:24,right:24,bottom:"calc(46px + env(safe-area-inset-bottom, 0px))",pointerEvents:T.fine?"auto":"none"}}>
+        {T.marchio&&<div key="m" style={{animation:"a2995su .6s ease-out both"}}><div style={{filter:"drop-shadow(0 2px 10px rgba(5,8,16,0.85))"}}><Wordmark size={50} color={TINTE.testo} elite={oro}/></div><div style={{fontSize:FS.bodyLg,color:TINTE.testo,fontWeight:600,marginTop:8,textShadow:"0 2px 12px rgba(5,8,16,0.8)"}}>Vivi la carriera di un calciatore</div></div>}
+        {T.a&&<div key={T.a} data-cpm="apertura-riga" style={{...tit,fontSize:"clamp(34px, 10vw, 46px)",animation:"a2995su .45s ease-out both"}}>{T.a}</div>}
+        {T.fine&&<div key="f" style={{animation:"a2995su .6s ease-out both"}}>
+          <div data-cpm="apertura-fine" style={{...tit,fontSize:"clamp(40px, 12vw, 56px)",overflowWrap:"anywhere"}}>{riascolto?"Questa è la tua storia":"Adesso tocca a te"}{chi?<>,<br/><span style={{color:oro}}>{chi}</span></>:""}</div>
+          <button data-cpm="intro-cta" onClick={chiudi} className="cpm-press cpm-focus" style={{marginTop:20,width:"100%",padding:"15px 20px",minHeight:52,borderRadius:RAD.md,border:"none",background:TINTE.testo,color:TINTE.bg,fontSize:FS.subhead,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{riascolto?"Chiudi":"Comincia dal provino"}</button>
+        </div>}
+      </div>
+      {/* il filo: una tappa per ogni momento della carriera */}
+      <div aria-hidden="true" data-cpm="apertura-filo" style={{position:"absolute",left:24,right:24,bottom:"calc(24px + env(safe-area-inset-bottom, 0px))",height:2,background:"rgba(244,241,234,0.28)"}}>
+        <div style={{position:"absolute",inset:0,background:oro,transformOrigin:"0 50%",transform:`scaleX(${k/(TAPPE2995.length-1)})`,transition:"transform .7s ease"}}/>
+        {TAPPE2995.map((x,i)=><span key={i} style={{position:"absolute",left:(i/(TAPPE2995.length-1)*100)+"%",top:-3,width:8,height:8,marginLeft:-4,borderRadius:RAD.pill,background:i<=k?oro:"#5b616d",transition:"background .4s ease .2s"}}/>)}
+      </div>
+    </div>
+    <Altoparlante427 lato="sinistra" pausa={v=>{st.current.fermo=!!v;const q=vid.current;try{if(q){if(v)q.pause();else if(!q.ended)q.play().catch(()=>{});}}catch(_e){}}}/>
+    <button data-cpm="intro-salta" onClick={chiudi} className="cpm-press cpm-focus" style={{position:"absolute",top:"calc(20px + env(safe-area-inset-top, 0px))",right:"calc(14px + env(safe-area-inset-right, 0px))",padding:"10px 18px",minHeight:44,minWidth:44,borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.22)",background:"rgba(10,12,18,0.72)",color:TINTE.testo,fontSize:FS.body,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>Salta</button>
+  </div>);
+}
 /* [7.32.0 direttiva PO «video tutorial emozionale del live match prima dei provini, per impatto e adozione»]
    INTRO CINEMATICA — trailer renderizzato IN-ENGINE (zero asset video: vincolo peso Play Store): notte di
    stadio, corsa palla al piede, micro-tutorial del live match (scegli l'azione · mira · energia), IL TIRO
@@ -218,6 +300,7 @@ function SitTest({sitN}){
    per device (localStorage 'cpm-intro-seen'), sempre skippabile, SPENTA sotto ?cpmtest=1 (harness/validator
    attraversano il flusso create→trial). Pattern GalaStage3D: scena Three dedicata, dispose profondo,
    fallback poster se WebGL/reduced-motion. */
+function Intro2995(p){return _g2995()?<Apertura2995 {...p}/>:<IntroCinematic {...p}/>;}/* [giro 2995] */
 function IntroCinematic({onDone,nome,riascolto,avatarId}){
   const ref=React.useRef(null);
   /* [giro 115 PO-321 «Sistemiamo anche il video iniziale»] sette correzioni del collaudo 184, ognuna col suo rosso
@@ -784,7 +867,8 @@ function Privacy134({onClose}){
       return <p key={i} style={P}>{riga(v)}</p>;})}</div>
   </Modal>);
 }
-function SettingsScreen({onClose,onExitToMenu,strumenti}){
+function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
+  const _o=_g3005()&&_g234();/* [giro 3005 · PO-3233] nel filo: due riquadri in cima, poi gruppi di righe tutte uguali */
   const[privacy134,setPrivacy134]=useState(false);/* [giro 134 PO-334] */
   /* [giro 471 · PO-701] GESTO NASCOSTO DEL PO: 7 tocchi su «Versione» entro 4 s aprono la conferma; lo sblocco vale sul dispositivo. */
   const[po471,setPo471]=useState(()=>strumentiPO471());const[chiedi471,setChiedi471]=useState(false);const tocchi471=useRef([]);
@@ -797,29 +881,33 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
   );
   return(
     <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico="opzioni" onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico={_o?null:"opzioni"} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
       </div>}
       <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'14px 16px',display:'flex',flexDirection:'column',gap:_sb(14)/* [giro 97 PO-299 D18] 14 (15,7 a schermo) fra Audio, Strumenti e Sessione: lo spazio fra riquadri del giro 91. Rosso __CPM_NO_SPAZIO296 */,...((typeof window!=='undefined'&&!window.__CPM_NO_LARGO292&&window.innerWidth>=900)?{width:'100%',maxWidth:760,margin:'0 auto',boxSizing:'border-box'}:{})}}>{/* [giro 90 PO-292 D12] Opzioni a 1850 px: colonna da 760 */}
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
-        {_F2794()&&_g234()&&<Lettura234/>}
-        <AudioSettings/>
+        {_o&&<Cima3005/>}
+        {_o&&gruppi&&<Gruppo3005 t="La tua carriera" ordine={-2} righe={[...gruppi.carriera,onExitToMenu&&{k:"menu",ico:"esci",t:"Torna al menu principale",s:"Per cambiare salvataggio o iniziare da capo",f:()=>{onClose&&onClose();onExitToMenu();}}]}/>}
+        {_o&&gruppi&&<Gruppo3005 t="Guida" ordine={-2} righe={gruppi.guida}/>}
+        {_F2794()&&_g234()&&(_o?<Gruppo3005 t="Lettura"><Lettura234/></Gruppo3005>:<Lettura234/>)}
+        {_o?<Gruppo3005 t="Suono e vibrazione"><AudioSettings/></Gruppo3005>:<AudioSettings/>}
         {!_F2794()&&_g234()&&<Lettura234/>}
-        {_g1250m()&&<Misura1250/>}
+        {_g1250m()&&(_o?<Gruppo3005 t="Prestazioni"><Misura1250/></Gruppo3005>:<Misura1250/>)}
         {strumenti&&(
-          <Card style={{padding:'12px 14px',...(_F2794()?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
-            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>🧰 Strumenti</div>
+          <Card style={{padding:'12px 14px',...(_F2794()&&!_o?{order:-1}:{})/* [giro 2794] salvare viene prima dei volumi */}}>
+            <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>{_o?"Collaudo":"🧰 Strumenti"}</div>
             <div data-cpm="strumenti23" style={{display:'flex',flexDirection:'column',gap:8}}>{strumenti}</div>
           </Card>)}
-        {onExitToMenu&&(
+        {onExitToMenu&&!(_o&&gruppi)&&(
           <Card style={{padding:'12px 14px'}}>
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🚪 Sessione</div>
             <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:10}}>{via2549(2649)?"Dal menu cambi salvataggio o inizi una nuova carriera. I progressi restano salvati."/* [giro 2649 · PO-2876] rosso __CPM_NO_G2649 */:"Il gioco riprende automaticamente da qui alla riapertura. Torna al menu solo se vuoi cambiare salvataggio o iniziare una nuova carriera — i progressi restano salvati."}</div>
             <Btn v="ghost" fw onClick={()=>{onClose&&onClose();onExitToMenu();}} style={{padding:'12px',fontSize:FS.body}}>🏠 Torna al menu principale</Btn>
           </Card>
         )}{/* [7.149.0] uscita al menu (azzera l'auto-ripresa); presente SOLO durante la carriera, non nelle schermate pre-carriera */}
-        {!(typeof window!=='undefined'&&window.__CPM_NO_G118P)&&(
+        {_o&&!window.__CPM_NO_G118P&&<Gruppo3005 t="Informazioni" righe={[{k:"privacy",ico:"privacy",cpm:"privacy118",t:"Informativa sulla privacy",f:()=>{if(privacy134On())setPrivacy134(true);else openPrivacy();}}]}/>}
+        {!_o&&!(typeof window!=='undefined'&&window.__CPM_NO_G118P)&&(
           <Card style={{padding:'12px 14px'}}>{/* [giro 118 PO-322] informativa sulla privacy raggiungibile dall'app (richiesta Google Play) */}
             <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:8}}>🔒 Privacy</div>
             {privacy134On()?<button data-cpm="privacy118" onClick={()=>setPrivacy134(true)} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,background:'transparent',cursor:'pointer',fontFamily:'inherit',color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,boxSizing:'border-box'}}>Informativa sulla privacy</button>/* [giro 134 PO-334] si apre dentro il gioco */
@@ -834,7 +922,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti}){
               <Btn v="ghost" onClick={()=>imposta471(false)} style={{flexShrink:0}}>Nascondi</Btn>
             </div>
           </Card>)}
-        {_g1573()&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
+        {_g1573()&&!_o&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
         {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
@@ -885,7 +973,7 @@ function Lettura234(){
     </div>);
   return(
     <Card data-cpm="lettura234" style={{padding:'12px 14px'}}>
-      <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>
+      {!_g3005()&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>👓 Lettura</div>}
       {_g235()?gradini235():riga("🔠 Testo grande","Ingrandisce le scritte del 30%",tg,()=>{const v=!tg;try{localStorage.setItem('cpm-testo-grande',v?'1':'0');}catch(_e){}applicaTesto234(v);setTg(v);try{window.dispatchEvent(new CustomEvent('cpm-testo234'));}catch(_e){}})}
       {riga("🐢 Riduci animazioni","Meno movimento nei menu e nelle schermate",ra,()=>{const v=!ra;try{localStorage.setItem('cpm-riduci-anim',v?'1':'0');}catch(_e){}try{document.documentElement.classList.toggle('cpm-riduci234',v);}catch(_e){}setRa(v);try{dimenticaScossa909();}catch(_e){}setRs(riduciScossa909());})}
       {!(typeof window!=='undefined'&&window.__CPM_NO_G2248)&&<div data-cpm="senza-fretta2248">{riga("⏳ Senza fretta","Negli highlights hai 4 volte il tempo per scegliere la giocata."+(via2549(2649)?"":" Il ritmo normale resta quello di prima."),sf,()=>{const v=!sf;try{localStorage.setItem('cpm-senza-fretta',v?'1':'0');}catch(_e){}setSf(v);})}</div>}
@@ -916,9 +1004,9 @@ function AudioSettings(){
   );
   return(
     <Card style={{padding:'12px 14px',...(_g114()?{flex:'1 0 auto',display:'flex',flexDirection:'column',justifyContent:'space-evenly'}:{})/* [giro 114 G184-05] il blocco Audio cresce e distribuisce le righe */}}>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
+      {!_g3005()&&<div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700}}>🎧 Audio</div>
-      </div>
+      </div>}
       {/* [7.999.49 parte A] «Muto totale» era un bottone che non diceva il suo stato: ora interruttore come gli altri */}
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
         <span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>🔇 Silenzia tutto</span>
@@ -1317,7 +1405,7 @@ function App(){
   const wrap=ch=>(
     <div className="cpm-root" style={{background:TH.bgGrad,color:TH.text,colorScheme:"dark",/* [G1.6 grafica] i controlli nativi (select/option, scrollbar) seguono il tema: senza color-scheme le <option> restano nere sul fondo scuro (541 nodi a 1,29:1 nella Creazione, tema scuro) */fontFamily:"'Barlow','Segoe UI',sans-serif"}}>
       {_g1573()&&<Segnala1573/>}{/* [giro 1573] una finestra sola per tutte le fasi */}
-      {showIntro&&<IntroCinematic riascolto nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>setShowIntro(false)}/>}{/* [7.32.0] replay on-demand sopra ogni fase */}
+      {showIntro&&<Intro2995 riascolto nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>setShowIntro(false)}/>}{/* [7.32.0] replay on-demand sopra ogni fase */}
       {/* [7.331.0 direttiva PO «questo pulsante opzioni deve essere visibile solo nella home e a carriera avviata»]
           il bottone fisso ⚙️ (7.104/7.134) è RIMOSSO da creazione/provini/offerte: Opzioni vive solo nella nav
           della Home e nella nav della carriera. SettingsQuickBtn resta definito ma non montato. */}
@@ -1528,7 +1616,7 @@ function App(){
       <button onClick={()=>setPhase("review")} style={{background:"none",border:"1px dashed "+TH.divider,color:TH.faint,borderRadius:RAD.sm,padding:"7px 14px",fontSize:FS.caption,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>🎬 Revisione azioni (sviluppo)</button>
     </div>}</>);/* [7.211.0] ingresso al wizard di revisione — solo in sviluppo, mai nella build store */
   if(phase==="create")return wrap(<CreateScreen onCreate={onCreate} legacyBonus={legacyBonus} onClearLegacy={()=>setLegacyBonus(null)} onBack={()=>setPhase("home")}/>);
-  if(phase==="cinematic"&&player)return wrap(<IntroCinematic nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>{try{safeLS.set("cpm-intro-seen","1");}catch(_e){}setPhase("trial");}}/>);/* [7.32.0] */
+  if(phase==="cinematic"&&player)return wrap(<Intro2995 nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>{try{safeLS.set("cpm-intro-seen","1");}catch(_e){}setPhase("trial");}}/>);/* [7.32.0] */
   if(phase==="trial"&&player)return wrap(<TrialFlow player={player} onComplete={onTrials} resume={trialResumeRef.current}/>);{/* [7.330.0] ripresa provini · [7.331.0] niente più segnale onLive: il tasto Opzioni non esiste nelle fasi pre-carriera */}
   if(phase==="offers"&&player)return wrap(<OffersScreen player={player} trialStats={trials} onChoose={onChoose}/>);
   if(phase==="career"&&player)return wrap(<CareerApp player={player} currentSlot={currentSlot} onRefreshSlots={refreshSlots} lang={lang} toggleLang={toggleLang} onNewGamePlusCB={(bonus)=>{setLegacyBonus(bonus);setPhase("create");}} onExitToMenu={()=>{try{safeLS.set("cpm-active","");safeLS.set("cpm-match-resume","");}catch(_e){}setPlayer(null);setPhase("home");refreshSlots();}}/>);/* [7.149.0] uscita al menu: azzera l'auto-ripresa (carriera + partita) → prossimo boot torna alla home */
@@ -1803,7 +1891,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
 function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
   const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
   return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>
-    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>
+    {!_g3005()&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
       <span style={{display:'flex',flexDirection:'column',minWidth:0}}><span style={{fontSize:FS.small,color:TH.text,fontWeight:600}}>Misura prestazioni</span><span style={{fontSize:FS.caption,color:TH.faint,lineHeight:1.35}}>Registra la fluidità e i tempi di avvio delle partite. Il tasto 📊 in basso a sinistra mostra il riepilogo da copiare.</span></span>
       <button role="switch" aria-checked={!!on} aria-label="Misura prestazioni" data-cpm="misura1250-tasto" onClick={cambia} className={_g114()?"cpm-t40":undefined} style={{width:42,height:24,borderRadius:RAD.md,border:'none',cursor:'pointer',background:on?TH.success:TH.cardBorder,position:'relative',flexShrink:0}}>

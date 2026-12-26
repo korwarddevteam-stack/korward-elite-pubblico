@@ -11,7 +11,7 @@ export const OUT = 'out/braccia-1610/';
 const src = fs.readFileSync(new URL('./braccia-cens-1580.mjs', import.meta.url), 'utf8');
 const i0 = src.indexOf('function aggancio1580()'), i1 = src.indexOf('\nasync function misura(');
 if (i0 < 0 || i1 < 0) throw new Error('aggancio1580 non trovato in braccia-cens-1580.mjs');
-const AGG = src.slice(i0, i1).replace('return R(s, cm); }; return r; };', 'const P = window.__P1610; if (P && s && s.isScene) { P.r = r; P.s = s; P.c = cm; if (P.salta) return; } return R(s, cm); }; return r; };');
+const AGG = src.slice(i0, i1).replace('return R(s, cm); }; return r; };', 'const P = window.__P1610; if (P && s && s.isScene) { P.r = r; P.s = s; P.c = cm; if (window.__SUB1610 && !P.mano) { let n = 0; s.traverseVisible(o => { if (o.isSkinnedMesh) n++; }); if (n) P.mano = true; } if (P.salta) return; } return R(s, cm); }; return r; };');
 if (!AGG.includes('__P1610')) throw new Error('disegno non agganciato');
 export function orologio1610() { /* performance.now, Date.now, requestAnimationFrame e timer su un orologio solo; `passo(ms)` lo porta avanti a mano */
   const pn = performance.now.bind(performance), dn = Date.now, raf = window.requestAnimationFrame.bind(window), sti = window.setInterval.bind(window);
@@ -24,10 +24,10 @@ export function orologio1610() { /* performance.now, Date.now, requestAnimationF
   const quadro = () => { const q = [...P.q.values()]; P.q.clear(); const t = performance.now(); for (const f of q) try { f(t); } catch (e) { P.err = String(e); } };
   P.passo = ms => { P.mano = true; P.t += ms; timer(); quadro(); };
   sti(() => { if (!P.mano) timer(); }, 4); const giro = () => { if (!P.mano) quadro(); raf(giro); }; raf(giro); }
-export async function apri(b, porta, nome, { flag = [], props = {}, sec = 20, foto = [], zoom = null, eti = '', passo = 1000 / 30, dsf = 1, pagina = null, conta = null, prepara = null, senzaCorpi = false /* [giro 2450] la scena puo' non avere corpi: dopo 10 s si parte lo stesso */ } = {}) {
+export async function apri(b, porta, nome, { flag = [], props = {}, sec = 20, foto = [], zoom = null, eti = '', passo = 1000 / 30, dsf = 1, pagina = null, conta = null, prepara = null, subito = false /* [giro 2960] orologio fermo dal primo fotogramma con un corpo: sotto carico la scena correva via prima che il banco la fermasse */, senzaCorpi = false /* [giro 2450] la scena puo' non avere corpi: dopo 10 s si parte lo stesso */ } = {}) {
   const [comp, pr, alto] = nome === 'sala' ? ['SalaStampa1187', { avatarId: 3, club: { id: 'mer', n: 'FC Merseyside', a: 'MER', c: '#8e1f33', c2: '#f0b33a', lg: 'Premier Division' }, ctx: 'win', eroe: 'Carrascito', partita: { hs: 2, as: 1 }, opp: 'Test' }] : SCENE[nome]; fs.mkdirSync(OUT, { recursive: true });
   const ctx = await b.newContext({ viewport: { width: 412, height: alto || 915 }, deviceScaleFactor: dsf }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  if (pagina) await pagina(page); if (conta) await page.addInitScript(f => { window.__C1610 = new Function(f); }, conta); const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
+  if (pagina) await pagina(page); if (subito) await page.addInitScript(() => { window.__SUB1610 = 1; }); if (conta) await page.addInitScript(f => { window.__C1610 = new Function(f); }, conta); const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.addInitScript(f => { window.__CPM_GLB = true; window.__B80_OFF = 1; for (const k of f) { const [n, v] = k.split('='); window[n] = v || 1; } /* [giro 2559] anche NOME=valore */ }, flag); await page.addInitScript(orologio1610); await page.addInitScript({ content: AGG + '\naggancio1580();' });
   await page.goto(`http://localhost:${porta}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000, polling: 200 }).catch(() => {});
   await sleep(800);
