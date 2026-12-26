@@ -46,6 +46,9 @@ for (const [n, attesa, k, ...a] of [['adesso', 'Settimana', 'goTab', 'dashboard'
   if (!ok) guai.push(n + ': porta mancante ' + k); else await guarda(p, n, attesa);
 }
 await b.close(); srv.close();
+/* le scritte messe a mano (sipari, cartelli, tabellone) non passano da React e nessuno toglieva le loro emoji: si leggono nel codice. Il tasto 📊 e' solo della prova di velocita' */
+{ const fs = await import('node:fs'), D = new URL('../../src/', import.meta.url), EMO = /(?![\u2605\u2606])[\u{1F300}-\u{1FAFF}\u{26BD}\u{2600}-\u{26FF}]/u;
+  for (const f of fs.readdirSync(D)) fs.readFileSync(new URL(f, D), 'utf8').split('\n').forEach((r, i) => { for (const m of r.replace(/\/\*.*?\*\//g, '').matchAll(/(?:innerHTML|textContent)\s*=\s*(?:'[^']*'|"[^"]*"|`[^`]*`)|fillText\((?:'[^']*'|"[^"]*"|`[^`]*`)/g)) if (EMO.test(m[0]) && !/📊/.test(m[0])) guai.push(`emoji scritta a mano in ${f}:${i + 1} (${m[0].slice(0, 60)})`); }); }
 if (errori.length) guai.push('errori di pagina: ' + [...new Set(errori)].join(' | '));
 if (viste < 9) guai.push('viste solo ' + viste + ' schermate su 9');
 console.log(`[${ROSSO ? 'rosso' : 'verde'}] coerenza-2943: ${guai.length ? 'NO · ' + guai.length + ' · ' + guai[0] : 'VERDE · ' + viste + ' schermate'}`);
