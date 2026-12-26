@@ -1738,12 +1738,13 @@ const CHAIN_SITS={
 function coachPostMatch(won,drew,goals,assists,rating,opponentPrestige,o){
   var base="";o=o||{};
   var pR=opponentPrestige||65;
+  var _c2990=typeof _g2990==="function"&&_g2990();/* [giro 2990] il mister non contraddice il voto: 7,1 «Buona partita» e «mi aspetto di piu' da te» stavano insieme */
   if(won&&goals>=2)base="Partita dominata! "+goals+" gol — hai dimostrato la tua classe.";
   else if(won&&goals===1&&assists>=1)base="Vittoria meritata. Un gol e un assist: prestazione da leader.";
-  else if(won)base=goals===0&&assists===0?"Abbiamo vinto ma mi aspetto di più da te. Sii più decisivo.":"Bravo. Vittoria importante — continuiamo su questa strada.";
+  else if(won)base=goals===0&&assists===0?_c2990&&rating>=6.5?"Buon lavoro, continua così. Adesso cerca anche il gol.":"Abbiamo vinto ma mi aspetto di più da te. Sii più decisivo.":"Bravo. Vittoria importante — continuiamo su questa strada.";
   else if(drew&&pR>=80)base="Pari contro una big? Rispetto, ma la vittoria era alla nostra portata.";
   else if(drew)base=goals>=1?"Un punto solo con un tuo gol. Ci è mancato il raddoppio.":"Partita bloccata. Devi trovare soluzioni diverse quando si fatica a segnare.";
-  else base=goals>=1?"Sconfitta che brucia. Il tuo gol non è bastato — dobbiamo fare meglio.":"Prestazione sotto le aspettative. Domani in campo — c'è molto su cui lavorare.";
+  else base=goals>=1?"Sconfitta che brucia. Il tuo gol non è bastato — dobbiamo fare meglio.":_c2990&&rating>=7?"Sconfitta che brucia, ma tu ci hai provato fino alla fine.":"Prestazione sotto le aspettative. Domani in campo — c'è molto su cui lavorare.";
   /* [7.999.64 collaudo PO «c'e' poco da allenarsi dopo un'eliminazione dalle coppe / tornei con la nazionale». Rosso __CPM_NO_ELIM64]
      «Domani in campo» e' la frase del campionato: dopo un'eliminazione il torneo e' finito, dopo la Nazionale si torna al club. */
   if(!won&&!drew&&(o.elim||o.nat)&&!(typeof window!=='undefined'&&window.__CPM_NO_ELIM64)){

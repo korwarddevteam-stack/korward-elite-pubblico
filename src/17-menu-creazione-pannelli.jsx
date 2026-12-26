@@ -5021,25 +5021,27 @@ function Filo2794({player,chiave,onCalendario,destra}){
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
 const _RIT2797=new Map();
-function ritaglia2797(url,tinta){const k=url+"|"+tinta;if(_RIT2797.has(k))return _RIT2797.get(k);
+/* [giro 2990] la maglia col disegno vero del club: strisce, fasce, meta', banda, maniche. `motivo` = "disegno|#secondocolore" */
+function _secondo2990(pat,x,y){return pat==="stripes"||pat==="stripesw"?Math.floor(x*(pat==="stripes"?13:8)+0.5)%2===1:pat==="hoops"?Math.floor((y-0.7)*20)%2===1:pat==="halves"||pat==="half"?x>0.5:pat==="vband"?Math.abs(x-0.5)<0.11:pat==="band"?y>0.86&&y<0.94:pat==="sash"?Math.abs((x-0.18)*0.42-(y-0.72))<0.05:pat==="sleeves"?x<0.17||x>0.83:false;}
+function ritaglia2797(url,tinta,motivo){const k=url+"|"+tinta+(motivo?"|"+motivo:"");if(_RIT2797.has(k))return _RIT2797.get(k);
   const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{try{const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];
       const mi=i=>Math.min(d[i*4],d[i*4+1],d[i*4+2]),ma=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),metti=(i,da)=>{if(!V[i]&&(mi(i)>222||(da!=null&&mi(i)>165&&ma(i)-mi(i)<16&&Math.abs(mi(i)-mi(da))<=3))/* l'ombra grigia del fondo sfuma piano: si toglie anche lei */){V[i]=1;Q.push(i);}};for(let x=0;x<N;x++){metti(x);metti(x*N);metti(x*N+N-1);}
       while(Q.length){const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}
       if(Q.length===0&&V.reduce((a,b)=>a+b,0)<N*N*0.12)return ok(null);/* una foto col suo fondo non si scontorna */
       /* le spalle verso il basso si allargano e basta: una maglia chiara sul fondo bianco veniva mangiata a morsi */
       {let sx=N,dx=-1;for(let y=Math.round(N*0.7);y<N;y++){for(let x=0;x<N;x++)if(!V[y*N+x]){if(x<sx)sx=x;break;}for(let x=N-1;x>=0;x--)if(!V[y*N+x]){if(x>dx)dx=x;break;}for(let x=sx;x<=dx;x++)V[y*N+x]=0;}}
-      const h=String(tinta||"#374151").replace("#",""),T=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0);
+      const h=String(tinta||"#374151").replace("#",""),T0=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0),mo=motivo?String(motivo).split("|"):null,T2=mo?[1,3,5].map(i=>parseInt(String(mo[1]||"").substr(i,2),16)||0):T0;
       for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4;if(V[i]){d[j+3]=0;continue;}
         let vic=0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,-2]]){const X=x+a,Y=y+b;if(X>=0&&X<N&&Y>=0&&V[Math.min(N-1,Y)*N+X])vic++;}
         const mx=Math.max(d[j],d[j+1],d[j+2]),mn=Math.min(d[j],d[j+1],d[j+2]);
         if(vic){d[j+3]=Math.round(255*Math.max(0,1-vic*0.16-(mn>150?(mn-150)/130:0)));}
-        if((y>N*0.72&&mx>95&&(mx-mn)<mx*0.13)||(y>N*0.6&&mx>140&&(mx-mn)<mx*0.07)){const l=Math.min(1.18,Math.pow(mx/202,2.4));d[j]=Math.min(255,T[0]*l);d[j+1]=Math.min(255,T[1]*l);d[j+2]=Math.min(255,T[2]*l);}}
+        if((y>N*0.72&&mx>95&&(mx-mn)<mx*0.13)||(y>N*0.6&&mx>140&&(mx-mn)<mx*0.07)){const l=Math.min(1.18,Math.pow(mx/202,2.4)),T=mo&&_secondo2990(mo[0],x/N,y/N)?T2:T0;d[j]=Math.min(255,T[0]*l);d[j+1]=Math.min(255,T[1]*l);d[j+2]=Math.min(255,T[2]*l);}}
       {const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
       g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
-function Volto2797({tipo,chiave,tinta,h=96,ripiego=null,style}){const[u,setU]=useState(null),[,rif]=useState(0);
+function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style}){const[u,setU]=useState(null),[,rif]=useState(0);
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
-  const url=chiave?voltoUrl(tipo,chiave):null;useEffect(()=>{let vivo=true;setU(null);if(url)ritaglia2797(url,tinta).then(x=>{if(vivo)setU(x||false);});return()=>{vivo=false;};},[url,tinta]);
+  const url=chiave?voltoUrl(tipo,chiave):null;useEffect(()=>{let vivo=true;setU(null);if(url)ritaglia2797(url,tinta,motivo).then(x=>{if(vivo)setU(x||false);});return()=>{vivo=false;};},[url,tinta,motivo]);
   if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* la tribuna di sera nei colori del club: sta dietro alle testate e ai momenti */
 const _TRIB2797={};

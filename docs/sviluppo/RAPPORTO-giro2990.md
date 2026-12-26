@@ -1,0 +1,29 @@
+# Giro 2990 · PO-3217 · Il dopo partita in una schermata sola
+
+Antonio, 26/12: «Rivedi il post partita, troppe schermate...più sintetica e figa».
+Sostituisce, solo nell'interfaccia «Il filo», le quattro schede (PO-385/461/488/490).
+
+## Cosa vede il giocatore
+Al fischio finale una schermata, senza scorrere: esito, risultato coi marcatori (i gol tuoi in oro, sempre visibili), il tuo volto con la maglia del
+club (colori e disegno veri), voto grande che sale, gol, assist, posto in classifica con le posizioni guadagnate o perse, titolo del giornale, frase
+del mister, prossima partita. Un tasto, «Torna alla Home». «Tutti i dettagli» e' facoltativo: Partita, Tu, Giornali, Classifica (o Tabellone).
+Toni: raggi oro con voto da 8 in su, coriandoli se vinci, colori spenti se perdi. Chi ha chiesto meno movimento vede tutto fermo.
+
+## Come
+- `Fine2990` + `dati2990()` in src/15: solo lettura, niente calcoli nuovi e niente salvataggi. Il titolo ha una sorgente sola (`titolo2990`).
+- Se lo spazio non basta si stringe a gradini (data-liv 0-4): via mister, giornale, prossima; restano nei dettagli.
+- Nei primi 0,7 s il tocco non fa uscire (chi stava ancora toccando per andare avanti).
+- `ritaglia2797` accetta il disegno della maglia (strisce, fasce, meta', banda, maniche).
+- Virgole al posto dei punti, momenti chiave detti una volta, scudo per «Recuperi», il mister dei dettagli non contraddice piu' il voto.
+
+## Difetto trovato dal guardiano e corretto
+Senza vittoria uno «0» invisibile in cima spingeva «Torna alla Home» 19 px sotto il bordo.
+
+## Prove
+`npm run fischio-2990`: partite vere di campionato, Coppa Nazionale (persa ai rigori) e Coppa delle Nazioni a 384x758, piu' quattro casi disegnati a
+384x758, 360x640 e 360x640 col testo grande. Rosso `__CPM_NO_G2990`: tornano le quattro schede e cade.
+Con dati preparati, non con partite vere: panchina, sconfitta nei 90', testo grande, 5 marcatori.
+
+## Strumenti
+`breve-2238` era rosso per il gancio `__CPM_CAREER`, che a fine 3D risulta svuotato: ora conta le partite salvate prima del fischio d'inizio.
+`rassegna-200` ha tutti i controlli verdi (14/14) ma esce rosso su «partita salvata prima di Salta … carriera false»: stesso sintomo, non corretto qui.
