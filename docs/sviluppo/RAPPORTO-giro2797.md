@@ -79,3 +79,9 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Il testo della scelta delle settimane è più corto e intero; «Ho risposto io» dice la domanda e la risposta.
 - Notizie su due righe; niente «livello 1/3» su ciò che non hai comprato; COMPRA spento leggibile; tolto un punto orfano.
 - Guardiano salto-2797: nuovo caso E sul tasto «indietro», verde e rosso eseguiti. Verdi anche filo-2794, profilo-2810, affari-2796, design-system.
+
+## Dodicesima prova al buio (carriera nuova, testo normale) e Indietro del telefono (26/12)
+- Prova: 6 compiti su 9 pieni, 3 a metà; menu 6,5 e 7. Corretti: pagine del trainer vuote in Primavera; la freccia del salto c'è dalla prima settimana (prima dopo due partite); le domande a cui risponde il salto non lampeggiano; il riepilogo dice domanda intera, risposta ed effetti; «all'81'» invece di «al 81'»; apertura di stagione, partita chiave e zona mista riscritte.
+- Indietro del telefono (Antonio 26/12): la guardia di cronologia valeva solo nell'app Android, nel browser il primo Indietro usciva. Ora col filo vale ovunque, con sei voci (Chrome salta quelle aggiunte senza un tocco). Le schede hanno la strada fatta (`_strada2797`), qualunque riquadro fisso si chiude col suo tasto d'uscita, mai con uno che decide; in partita mette in pausa; da Adesso avvisa e poi esce.
+- Interruttore per tutti: `ACCESO2794` in src/17 (oggi false). `?filo=0` torna alla vecchia. I guardiani vecchi restano sulla vecchia interfaccia (`installCdnRoutes`).
+- Guardiano nuovo indietro-2797 (verde e rosso); verdi anche twa-120, indietro-1570, filo-2794, profilo-2810, squadra-2795, affari-2796, design-system, mappa-unica, test:logic; guida-2655 verde a filo acceso; otto salvataggi vecchi senza errori.
