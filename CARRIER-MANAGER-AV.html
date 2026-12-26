@@ -13293,7 +13293,7 @@ const AudioMgr=(function(){
   let _br2562=null;
   function _suona2562(key,b){const go=buf=>{if(_br2562!==b||mus||inMatch||!cfg.on.music||!buf)return;try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(b.g,now(),0.5);
       const s=ctx.createBufferSource();s.buffer=buf;s.loop=b.loop;s.connect(g);s.start();musScene=key;mus={g,S:null,step:0,key,src:s,mk:b.f,vol:b.g};}catch(_e){}};
-    const k=Object.keys(F149).find(x=>F149[x].f[0]===b.f&&_buf149[x]&&_buf149[x][0]);if(k)go(_buf149[k][0]);else _tryFetchDecode([A149+b.f+'.ogg',A149+b.f+'.mp3',A149+'music/ceremony/cacciatori-di-tempeste.ogg'/* senza rete e mai scaricato: il brano di sempre, che e' nel precaricamento */],0,go);}
+    const k=Object.keys(F149).find(x=>F149[x].f[0]===b.f&&_pronta2974(x));if(k)_decod2974(k,go);else _tryFetchDecode([A149+b.f+'.ogg',A149+b.f+'.mp3',A149+'music/ceremony/cacciatori-di-tempeste.ogg'/* senza rete e mai scaricato: il brano di sempre, che e' nel precaricamento */],0,go);}
   let _cer161=null,_ga161=0;
   // [giro 172 — PO-369 «l'audio del pubblico e' terribile» (finto/sporco · troppo forte · sempre uguale) e PO-370 «effetti nel menu»
   //   («piu' discreti e brevi»)] MISURATO prima (tools/audio-172/misura-file.py, tests/visual/misura-172.mjs): il letto era un file
@@ -13324,11 +13324,25 @@ const AudioMgr=(function(){
   /* [giro 3003] i suoni si scaricano a due per volta (prima tutti insieme, ~3,7 MB): interfaccia e musica del menu, poi pallone e arbitro, poi il resto. In partita la coda si apre. */
   const _coda3003=[];let _vivi3003=0;
   const _ord3003=k=>/^(ui|notify|week)\./.test(k)?0:k==='music.home'?1:/^(ball|gk|ref)\./.test(k)?2:/^crowd\./.test(k)?3:4;
-  function _svuota3003(){while(_coda3003.length&&(inMatch||_vivi3003<2)){const j=_coda3003.shift();_vivi3003++;_tryFetchDecode(j.urls,0,j.ok,()=>{_vivi3003--;_svuota3003();});}}
-  function _carica3003(k,urls,ok){if(typeof _g3000==='function'&&_g3000(3003))_coda3003.push({o:_ord3003(k),urls,ok});else _tryFetchDecode(urls,0,ok);}
-  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_carica3003(k,[A149+n+'.ogg',A149+n+'.mp3'],buf=>{(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
+  function _svuota3003(){while(_coda3003.length&&(inMatch||_vivi3003<2)){const j=_coda3003.shift();_vivi3003++;(j.solo?_scarica2974:_tryFetchDecode)(j.urls,0,j.ok,()=>{_vivi3003--;_svuota3003();});}}
+  function _carica3003(k,urls,ok,solo){if(typeof _g3000==='function'&&_g3000(3003))_coda3003.push({o:_ord3003(k),urls,ok,solo});else (solo?_scarica2974:_tryFetchDecode)(urls,0,ok);}
+  /* [giro 2974 · PO-3201] LE MUSICHE RESTANO COMPRESSE FINCHE' NON SUONANO. All'avvio si decodificavano 79 file: 114 MB sempre in memoria, 96 dei quali
+     sono cinque brani lunghi che in partita non suonano mai. Ora di quei brani si tiene il file com'e' (circa 2 MB in tutto); si decodifica quando il brano
+     parte e l'audio decodificato vive solo dentro la sorgente che suona: spenta quella, la memoria torna. Il brano parte appena pronto, con la stessa
+     dissolvenza. Se il file non si decodifica si passa all'MP3, come prima. Effetti, cori e pubblico restano pronti. Rosso __CPM_NO_G2974, guardiano musica-2974. */
+  const _g2974On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2974);
+  const _lunga2974=k=>_g2974On()&&/^music\./.test(k),_comp2974={};
+  function _scarica2974(urls,i,ok,fine){if(i>=urls.length){if(fine)fine();return;}
+    fetch(urls[i]).then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(ab=>{try{ok({ab,urls:urls.slice(i+1)});}catch(_e){}if(fine)fine();},()=>_scarica2974(urls,i+1,ok,fine));}
+  const _pronta2974=k=>!!((_buf149[k]&&_buf149[k][0])||_comp2974[k]);
+  function _decod2974(k,go,no){const b=_buf149[k]&&_buf149[k][0],c=_comp2974[k];if(b){go(b);return;}if(!c||!ctx){if(no)no();return;}
+    ctx.decodeAudioData(c.ab.slice(0)).then(go,()=>_tryFetchDecode(c.urls,0,go,no));}
+  /* accende il brano k dentro la musica m gia' dichiarata; se nel frattempo m e' stata spenta non parte niente */
+  function _suona2974(k,m,loop,tau){_decod2974(k,b=>{if(mus!==m||m.src)return;try{const s=ctx.createBufferSource();s.buffer=b;s.loop=loop;s.connect(m.g);m.g.gain.setTargetAtTime(F149[k].g,now(),tau);s.start();m.src=s;}catch(_e){}},
+    ()=>{if(mus===m&&!m.src){mus=null;musScene=null;}});}
+  function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_carica3003(k,[A149+n+'.ogg',A149+n+'.mp3'],buf=>{if(buf&&buf.ab)_comp2974[k]=buf;else(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
       if(k==='music.home'&&_g430On()&&!inMatch&&!_cer161&&(_intro430||_MENU430.test(String(_curPhase))))musicStart('home');/* [giro 430] il file arriva dopo lo sblocco: parte appena decodificato */
-      if(k==='crowd.bed'&&inMatch&&bed&&!bed.g172&&!_matchHushed)_swapBed172();/* [giro 172] il letto vero arriva dopo l'avvio: passa ai grani in dissolvenza */});});});}
+      if(k==='crowd.bed'&&inMatch&&bed&&!bed.g172&&!_matchHushed)_swapBed172();/* [giro 172] il letto vero arriva dopo l'avvio: passa ai grani in dissolvenza */},_lunga2974(k));});});}
   function _play149(name,mul,catOver){
     if(!_g149On()||!ready)return false;
     const k=(_g172On()&&ALIAS172[name])||_ALIAS149[name]||name,E=F149[k],L=_buf149[k];if(!E||!L)return false;if(K161[k]&&!_g161On())return false;if(K172[k]&&!_g172On())return false;
@@ -13659,12 +13673,14 @@ const AudioMgr=(function(){
     musicStop(true);musScene=key;
     if(_br2562&&key==='cer:presentazione'){musScene=null;_suona2562(key,_br2562);return;}/* [giro 2562] */
     if(String(key).indexOf('cer:')===0){const mk=_cerMk316(key.slice(4)),L=mk&&_buf149[mk];
+      if(mk&&!(L&&L[0])&&_pronta2974(mk))try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));_plays149[mk]=(_plays149[mk]|0)+1;mus={g,S:null,step:0,key,src:null,mk};_suona2974(mk,mus,false,0.5);return;}catch(_e){mus=null;musScene=null;return;}
       if(!L||!L[0]){musScene=null;return;}
       try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(F149[mk].g,now(),0.5);
         const s=ctx.createBufferSource();s.buffer=L[0];s.loop=false;s.connect(g);s.start();_plays149[mk]=(_plays149[mk]|0)+1;
         mus={g,S:null,step:0,key,src:s,mk};}catch(_e){musScene=null;}
       return;}
     {const mk=key==='career'?'music.career':'music.home',L=_g149On()&&_buf149[mk];
+     if(_g149On()&&!(L&&L[0])&&_pronta2974(mk))try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));_plays149[mk]=(_plays149[mk]|0)+1;_suona429=F149[mk].f[0];mus={g,S:null,step:0,key,src:null};_suona2974(mk,mus,true,0.6);return;}catch(_e){mus=null;musScene=key;}
      if(L&&L[0])try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(F149[mk].g,now(),0.6);
        const s=ctx.createBufferSource();s.buffer=L[0];s.loop=true;s.connect(g);s.start();_plays149[mk]=(_plays149[mk]|0)+1;_suona429=F149[mk].f[0];
        mus={g,S:null,step:0,key,src:s};return;}catch(_e){}}
@@ -13759,7 +13775,7 @@ const AudioMgr=(function(){
   }
   /* [23/09 POC — collaudo PO «musica menu da eliminare»] fuori dalla partita niente musica: resta solo l'ambiente. Rosso __CPM_NO_MUSICA23 */
   const _mus23=(k)=>{if(_cer161&&_g161On())return;/* [giro 161] una cerimonia in corso tiene la sua musica */
-    if(_g430On()&&(k==='home'||k==='menu'||k==='intro')){if(_buf149['music.home']&&_buf149['music.home'][0])musicStart('home');else musicStop(true);return;}/* [giro 430] brano A, una sola scena: mai la sintesi (se il file non e' pronto parte al caricamento) */
+    if(_g430On()&&(k==='home'||k==='menu'||k==='intro')){if(_pronta2974('music.home'))musicStart('home');else musicStop(true);return;}/* [giro 430] brano A, una sola scena: mai la sintesi (se il file non e' pronto parte al caricamento) */
     if(typeof window!=='undefined'&&window.__CPM_NO_MUSICA23)musicStart(k);else musicStop(true);};
   /* [giro 430] il video intro suona A sopra qualunque schermata (riascolto dalla home o dalle Opzioni); alla chiusura torna la scena di prima */
   function intro(on){on=!!on;if(!_g430On()||on===_intro430)return;_intro430=on;if(SILENT()||!ready||inMatch)return;if(on){_mus23('intro');ambienceStop();}else scene(_curPhase);}
@@ -14046,7 +14062,7 @@ const AudioMgr=(function(){
   // [giro 20] solo prova: quali file del brusio il gioco caricherebbe (vuoto col rosso) e se il buffer e' gia' decodificato
   if(typeof window!=='undefined')window.__CPM_BRUSIO238=()=>({urls:_bedUrls238().slice(),decodificato:!!_urlBufs['crowd.bed'],durata:_urlBufs['crowd.bed']?_urlBufs['crowd.bed'].duration:0});
   if(typeof window!=='undefined')window.__CPM_AUDIO149=()=>{const o={on:_g149On(),ready,seed:_seed149,plays:{..._plays149},eventi:{}};
-    Object.keys(F149).forEach(k=>{const E=F149[k],L=_buf149[k]||[];o.eventi[k]={g:E.g,n:E.f.length,file:E.f.map((n,i)=>{const b=L[i];if(!b)return {n,caricato:false};
+    Object.keys(F149).forEach(k=>{const E=F149[k],L=_buf149[k]||[];o.eventi[k]={g:E.g,n:E.f.length,file:E.f.map((n,i)=>{const b=L[i];if(!b)return _comp2974[k]?{n,caricato:true,compresso:true/* [giro 2974] pronto, si decodifica quando suona */}:{n,caricato:false};
       let pk=0,ss=0,N=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let j=0;j<d.length;j++){const v=Math.abs(d[j]);if(v>pk)pk=v;ss+=v*v;}N+=d.length;}
       return {n,caricato:true,durata:+b.duration.toFixed(3),picco_db:+(20*Math.log10(pk*E.g+1e-12)).toFixed(1),rms_db:+(20*Math.log10(Math.sqrt(ss/Math.max(1,N))*E.g+1e-12)).toFixed(1)};})};});
     o.sintesi=Object.keys(SFX);return o;};
@@ -14054,7 +14070,7 @@ const AudioMgr=(function(){
   if(typeof window!=='undefined')window.__CPM_AUDIO172=()=>({on:_g172On(),ready,seed:_seed149,letto:bed?{g172:!!bed.g172,real:!!bed.real,livello:+(bed.level||0).toFixed(3),guadagno:bed.g172?+_bedGain172(bed.level).toFixed(4):null,grani:_bedN172}:null,
     grani:_logBed172.slice(),scelte:_log172.slice(),plays:{..._plays149},piano:(seed,n,lens)=>{const o=[];let pr=null;for(let c=1;c<=n;c++){pr=_bedPlan172(seed,c,pr,lens);o.push(pr);}return o;},parametri:{...BED172}});
   // [giro 429] testimone (solo lettura): scelta, file di music.home, se e' decodificato, cosa suona ORA in loop (null = niente)
-  if(typeof window!=='undefined')window.__CPM_MENU429S=()=>{const B=_buf149['music.home'],b=B&&B[0];return {g430:_g430On(),intro:_intro430,file:F149['music.home'].f[0],caricato:!!b,durata:b?+b.duration.toFixed(3):0,
+  if(typeof window!=='undefined')window.__CPM_MENU429S=()=>{const B=_buf149['music.home'],b=(B&&B[0])||(mus&&musScene==='home'&&mus.src&&mus.src.buffer);return {g430:_g430On(),intro:_intro430,file:F149['music.home'].f[0],caricato:!!b,durata:b?+b.duration.toFixed(3):0,
     suona:(mus&&mus.src&&(musScene==='home'||musScene==='menu'))?_suona429:null,scena:musScene||null,brusio:!!amb};};
   if(typeof window!=='undefined')window.__CPM_AUDIO161=()=>({on:_g161On(),ready,cerimonia:_cer161,musica:musScene,brano:(mus&&mus.mk)||null,loop:!!(mus&&mus.src&&mus.src.loop),vol:(mus&&mus.vol)||null/* [giro 2562] */,g316:_g316On(),golSubiti:_ga161,plays:{..._plays149}});
   function debug(){ return {ready,unlocked,silent:SILENT(),ctx:ctx?ctx.state:'none',inMatch,scene:musScene,bed:!!bed,played:_played,cfg:getCfg(),catalog:Object.keys(SFX)}; }

@@ -27,6 +27,7 @@ const A = 'music/menu/429-a-orchestra';
 const AGGANCIO = () => {
   if (window.__A430) return; const L = window.__A430 = { t0: performance.now(), src: [], osc: 0, media: [] };
   const url = new WeakMap(), bufUrl = new WeakMap(), edges = new WeakMap();
+  const sl = ArrayBuffer.prototype.slice; ArrayBuffer.prototype.slice = function () { const r = sl.apply(this, arguments); try { if (url.has(this)) url.set(r, url.get(this)); } catch (_e) {} return r; }; /* [giro 2974] le musiche si decodificano da una copia del file tenuto compresso: la copia porta il nome del file */
   const of = window.fetch; window.fetch = function (i) { const u = String((i && i.url) || i); return of.apply(this, arguments).then(r => { try { const ab = r.arrayBuffer.bind(r); r.arrayBuffer = () => ab().then(b => { try { url.set(b, u); } catch (_e) {} return b; }); } catch (_e) {} return r; }); };
   const D = BaseAudioContext.prototype.decodeAudioData; BaseAudioContext.prototype.decodeAudioData = function (ab, ...x) { const u = url.get(ab); const p = D.call(this, ab, ...x); if (p && p.then) p.then(b => { if (u && b) bufUrl.set(b, u); }).catch(() => {}); return p; };
   const C = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d, ...x) { try { if (d instanceof AudioNode) { const a = edges.get(this) || []; a.push(d); edges.set(this, a); } } catch (_e) {} return C.call(this, d, ...x); };
