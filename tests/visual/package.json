@@ -318,6 +318,7 @@
     "fiato-2683": "node fiato-2683.mjs && CPM_ROSSO=1 node fiato-2683.mjs",
     "scivolata-2684": "node scivolata-2684.mjs && CPM_ROSSO=1 node scivolata-2684.mjs",
     "tre-lati-2685": "node tre-lati-2685.mjs && CPM_ROSSO=1 node tre-lati-2685.mjs",
+    "quarto-2878": "node quarto-2878.mjs && CPM_ROSSO=1 node quarto-2878.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
     "stacco-guardalinee-1999": "node stacco-guardalinee-1999.mjs",
