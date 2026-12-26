@@ -946,3 +946,4 @@ Richiesta di Antonio (26/12): «Mi raccomando alle braccia sembrano sempre un po
 `spalle-146`: la banda omero/statura era 0,10-0,13, cioe' il braccio corto; ora 0,135-0,165. Resta un campione dell'eroe in highlight a 2,256 (minimo 2,30), da riguardare.
 Rossi non legati a questo giro: `tuta-2091` (rosso uguale con `__CPM_NO_G2977`), `orlo-1586` (non riproduce il rosso neppure con l'omero vecchio).
 Non girati: gate completo, partita-vera, catena.
+Dopo l'unione con main: omero-2977, abiti-2975, firma-1617, volti-parata-2716 (da solo) verdi. `gesto-1224`: il braccio rosso 1224 spegne anche il 2977 e torna a cadere (0,062 m); il rosso della FESTA nello stesso script balla fra 74,5 e 79,6 gradi contro la soglia di 75: strumento instabile, da riparare.
