@@ -1194,6 +1194,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3158 | 26/12 | giro 2931: su cross e angoli colpisci di testa da una distanza vera, senza il portiere addosso | giro (treno 26/12) | FATTO — su main con la 7.999.739 (26/12) | — | — | — | — |
 | PO-3159 | 26/12 | giro 2932: la punizione rasoterra che prende il palo passa davvero a terra sotto la barriera | giro (treno 26/12) | FATTO — su main con la 7.999.739 (26/12) | — | — | — | — |
 | PO-3162 | 26/12 | giro 2935: capelli corti mossi e crespi con ciuffetti veri | giro (treno 26/12) | FATTO — su main con la 7.999.739 (26/12) | — | — | — | — |
+| PO-3130 | 26/12 | giro 2903: l'aereo da vicino: ali vere, porte, finestrini leggibili e scaletta | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
+| PO-3131 | 26/12 | giro 2904: lo studio del sorteggio: parete accesa, riflessi e luci vere | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
+| PO-3160 | 26/12 | giro 2933: il colpo di testa murato parte deciso e non accelera in volo | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
+| PO-3163 | 26/12 | giro 2936: i capelli chiari non hanno più chiazze color pelle | giro (treno 26/12) | FATTO — su main con la 7.999.740 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

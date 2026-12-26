@@ -68,21 +68,44 @@ const CLUB_NOMI_453={
   wat:["FC Colnemead","CNM"],sto:["FC Kilnford","KLF"],qpr:["FC Whitlock","WTK"],
   che:["FC Kingsreach","KGR"],whu:["FC Eastwharf","EWF"],eve:["FC Northdock","NDK"],lei:["FC Soarvale","SRV"],ful:["FC Millbourne","MLB"],
   bre:["FC Bransholt","BHT"],avl:["FC Heathmoor","HTM"],
-  vill:["FC Naranjal","NRJ"],rsoc:["FC Donostiarra","DNS"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
-  bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
-  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
+  vill:["FC Naranjal","NRJ"],rsoc:["FC San Sebastián","SSB"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
+  bay:["FC Alpenland","APL"],kol:["FC Colonia","CLN"],s04:["FC Emschertal","EMT"],
+  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Anversa Nord","ANR"],farense:["FC Faro Algarve","FAR"],kas:["FC Istanbul Kasim","KAS"],
   /* [giro nomi furbi · Antonio 25-26/12 «Occhio al copyright delle squadre Francesi» · «Il cambio nome deve essere piu' carino e furbo… non sempre -ese finale
      anzi proprio raro o zero» · «I nomi devono essere carini e far intendere la vera squadra (FC Capitale, Zebre, Nerazzurri…)»] I club francesi col nome
      identico al club vero prendono un nome che lo fa riconoscere senza copiarlo: regione, nome antico, soprannome, mare (FC Lugdunum, FC Focea, FC Principato).
-     Gli altri campionati restano come prima (FC Amsterdam, FC Bergamo vanno bene), salvo Gigliati e Torrazzo. La migrazione (src/09 _INTERM726) porta anche i nomi
+     Antonio 26/12 «Firenze va bene, anche Cremona, non stravolgere quando non serve» · «i soprannomi francesi non mi piacciono, non riesco a ricondurli alla vera squadra»: la citta' si legge sempre (esonimo italiano, oppure citta' + parola neutra di zona). Gli altri campionati restano come prima. La migrazione (src/09 _INTERM726) porta anche i nomi
      «-ese» intermedi al nome di oggi. Rosso window.__CPM_NO_G453 (tabella intera). */
-  mon:["FC Principato","PRI"],pau:["FC Béarn","BEA"],marse:["FC Focea","FOC"],lyon:["FC Lugdunum","LUG"],nice:["FC Costa Azzurra","CAZ"],
-  str:["FC Alsazia","ALS"],mtp:["FC Paillade","PAI"],rei:["FC Champagne","CHM"],len:["FC Artois","ART"],bre2:["FC Finistère","FIN"],
-  cle:["FC Auvergne","AUV"],hac:["FC Cielo e Mare","CEM"],gre:["FC Delfinato","DLF"],nic2:["FC Marais","MRS"],cae:["FC Normanni","NRM"],
-  lav:["FC Mayenne","MYN"],ann:["FC Alta Savoia","ASV"],tro:["FC Aube","AUB"],ami:["FC Picardia","PIC"],dun:["FC Fiandre","FND"],
-  gui:["FC Armor","ARM"],rod:["FC Rouergue","ROU"],aja2:["FC Imperiale","IMP"],bas2:["FC Mori","MOR"],aux:["FC Borgogna","BOR"],
-  con2:["FC Cornouaille","CRN"],val2:["FC Hainaut","HAI"],
-  fio:["FC Gigliati","GGL"],cre:["FC Torrazzo","TRZ"],
+  mon:["FC Monte Carlo","MTC"],
+  pau:["FC Béarn Pau","PAU"],
+  marse:["FC Marsiglia","MRG"],
+  lyon:["FC Lione","LIO"],
+  nice:["FC Nizza","NIZ"],
+  str:["FC Strasburgo","STB"],
+  mtp:["FC Montpellier Sud","MPS"],
+  rei:["FC Reims Champagne","RCH"],
+  len:["FC Lens Artois","LNA"],
+  bre2:["FC Brest Bretagna","BRT"],
+  cle:["FC Clermont Auvergne","CLV"],
+  hac:["FC Havre Normandia","HVN"],
+  gre:["FC Grenoble Alpi","GRA"],
+  nic2:["FC Niort Marais","NIM"],
+  cae:["FC Caen Normandia","CAN"],
+  lav:["FC Laval Mayenne","LAM"],
+  ann:["FC Annecy Savoia","ANY"],
+  tro:["FC Troyes Aube","TRB"],
+  ami:["FC Amiens Picardia","AMP"],
+  dun:["FC Dunkerque Nord","DKN"],
+  gui:["FC Guingamp Armor","GUI"],
+  rod:["FC Rodez Aveyron","RDA"],
+  aja2:["FC Ajaccio Corsica","AJC"],
+  bas2:["FC Bastia Corsica","BAC"],
+  aux:["FC Auxerre Borgogna","AXB"],
+  con2:["FC Concarneau Bretagna","CNB"],
+  lille:["FC Lilla","LIL"],ren:["FC Rennes Bretagna","REN"],nan:["FC Nantes Loira","NAN"],
+  genk:["FC Genk Limburgo","GNK"],pad:["FC Paderborn Ovest","PAD"],gron:["FC Groninga Nord","GRO"],heer:["FC Heerenveen Frisia","HEE"],estoril:["FC Estoril Costa","EST"],chav:["FC Chaves Norte","CHV"],alm:["FC Almería Sud","ALS"],
+
+  val2:["FC Valenciennes Nord","VAN"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -101,8 +124,8 @@ if(!_NO_G460)Object.keys(SOPRANNOMI_460).forEach(id=>{_RIT460[id]=CLUB_NOMI_453[
    (parola del proprio club + il suo stadio). Rosso window.__CPM_NO_G464 = stato del giro 460. */
 const _NO_G464=typeof window!=="undefined"&&!!window.__CPM_NO_G464;
 const _g464=(nuovo,prima)=>(_NO_G453||!_NO_G464)?prima:nuovo;
-const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",
-  farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
+const NOMI_VERI_464={avl:"Aston",atm:"Manzanares",bay:"Munchen",s04:"Emscher 04",
+  sal:"1919"};
 const _RIT464={};/* id → [nome, sigla] del giro 453 tolti: la migrazione li porta al nome di prima */
 if(!_NO_G464)Object.keys(NOMI_VERI_464).forEach(id=>{_RIT464[id]=CLUB_NOMI_453[id];delete CLUB_NOMI_453[id];});
 const _PRIMA453={};/* id → [nome, sigla] effettivi del 7.999.219 (251 se c'era, altrimenti mkT): la migrazione li porta al nome nuovo */
@@ -683,7 +706,7 @@ const CLUB_CORTI_296={
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
   wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",brn:"Braunschw.",lev:"Val. Nord",
 };
-Object.assign(CLUB_CORTI_296,{nice:"Azzurra",hac:"Cielomare",ann:"Savoia",con2:"Cornouail."});/* [giro nomi furbi] nomi corti oltre 10 caratteri */
+Object.assign(CLUB_CORTI_296,{lille:"Lilla",ren:"Rennes",nan:"Nantes",kol:"Colonia",rsoc:"San Sebas.",ant:"Anversa N.",farense:"Faro Alg.",kas:"Ist. Kasim",genk:"Genk Limb.",pad:"Paderb. O.",gron:"Groninga",heer:"Heerenv.",estoril:"Estoril C.",chav:"Chaves N.",alm:"Almería S.",mon:"Montecarlo",pau:"Pau",mtp:"Montpell.",len:"Lens",rei:"Reims",bre2:"Brest",cle:"Clermont",hac:"Havre",gre:"Grenoble",nic2:"Niort",cae:"Caen",lav:"Laval",ann:"Annecy",tro:"Troyes",ami:"Amiens",dun:"Dunkerque",gui:"Guingamp",rod:"Rodez",aja2:"Ajaccio",bas2:"Bastia",aux:"Auxerre",con2:"Concarneau",val2:"Valencien."});/* [giro nomi furbi] nomi corti oltre 10 caratteri */
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
 const _CAT_296=/\s+(?:U18|U19|Primavera)$/;

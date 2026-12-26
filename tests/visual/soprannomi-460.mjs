@@ -40,14 +40,9 @@ const T = {
   bres: ['FC Leonessa', 'LNS', 'FC Cidneo', 'CDN', 'Leonessa', 'Lega B'],
   /* [giro 464] classe A fuori dalla Championship */
   avl: ['FC Aston', 'AST', 'FC Heathmoor', 'HTM', 'Aston', 'Premier Division'],
-  rsoc: ['FC Sociedad', 'SOC', 'FC Donostiarra', 'DNS', 'Sociedad', 'Liga Ibérica'],
   atm: ['AT Manzanares', 'ATM', 'FC Meseta Sur', 'MSU', 'Manzanares', 'Liga Ibérica'],
   bay: ['FC Munchen', 'MUC', 'FC Alpenland', 'APL', 'Munchen', 'Deutsche Liga'],
-  kol: ['FC Koln', 'KLN', 'FC Rheinbogen', 'RHB', 'Koln', 'Deutsche Liga'],
   s04: ['FC Emscher 04', 'EMS', 'FC Emschertal', 'EMT', 'Emscher 04', 'Deutsche Liga 2'],
-  farense: ['FC Farense', 'FAR', 'FC Algarvio', 'AGV', 'Farense', 'Liga Lusitana'],
-  ant: ['FC Antwerp', 'ANT', 'FC Schelde', 'SCD', 'Antwerp', 'Liga Belga'],
-  kas: ['FC Kasimpasa', 'KAS', 'FC Haliç', 'HLC', 'Kasimpasa', 'Liga Anatolica'],
   sal: ['FC Salernum 1919', 'SLR', 'FC Costiera', 'CST', '1919', 'Lega B'],
 };
 /* [giro 464] stadi: main 7.999.220 / giro 453 */
@@ -141,8 +136,8 @@ try {
     await ctx.close();
   }
   /* D · classifiche a schermo, telefono 390x844 dsf 2 */
-  for (const [lega, eroe, tag] of [['Premier Division', 'avl', 'premier'], ['Championship', 'lut', 'championship'], ['Liga Ibérica', 'rsoc', 'liga-iberica'], ['Lega B', 'sal', 'lega-b'],
-    ['Deutsche Liga', 'bay', 'deutsche-liga'], ['Liga Belga', 'ant', 'liga-belga'], ['Liga Lusitana', 'farense', 'liga-lusitana'], ['Liga Anatolica', 'kas', 'liga-anatolica']]) {
+  for (const [lega, eroe, tag] of [['Premier Division', 'avl', 'premier'], ['Championship', 'lut', 'championship'], ['Liga Ibérica', 'vill', 'liga-iberica'], ['Lega B', 'sal', 'lega-b'],
+    ['Deutsche Liga', 'bay', 'deutsche-liga']]) {
     const { page, ctx, errs } = await apri(b, port, { flags, dsf: 2 });
     await page.evaluate(([lega, eroe]) => { const la = CLUBS.filter(c => c.lg === lega); const st = initStandings(la).map(r => { const g = 19, w = Math.round(g * r.p / 140), dr = Math.min(g - w, 5); return { ...r, played: g, wins: w, draws: dr, losses: g - w - dr, gf: w * 2 + dr, ga: (g - w) * 1, gd: w * 2 + dr - (g - w), pts: w * 3 + dr }; });
       const me = la.find(c => c.id === eroe); window.__CPM_CAREER.patch({ club: { ...me, isU18: false }, standings: st }); }, [lega, eroe]);
