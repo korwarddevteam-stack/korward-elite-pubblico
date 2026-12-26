@@ -506,7 +506,10 @@ function dopoVolti3003(fn){if(!_g3000(3003)||_prima3003.volti<=0){fn();return;}l
 function prendiVolto3003(url){if(!url||_prima3003.img.has(url)||typeof Image==='undefined')return;const im=new Image();let gia=false;const fine=()=>{if(!gia){gia=true;_voltoFatto3003();}};
   _prima3003.volti++;_prima3003.img.set(url,im);im.onload=im.onerror=fine;try{im.fetchPriority='high';}catch(_e){}im.src=url;if(_prima3003.img.size>40)_prima3003.img.delete(_prima3003.img.keys().next().value);}
 /* dal titolo: l'indice e il primo volto di ogni aspetto della creazione */
-function preparaVolti3003(){if(!_g3000(3003))return;const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id)));};
+function preparaVolti3003(crea){if(!_g3000(3003))return;
+  /* dalla creazione anche le foto dell'apertura (giro 2995): 0,5 MB che su una rete lenta restavano in fila dietro a suoni e modelli, e il filmato si apriva nero */
+  if(crea&&typeof _fo2995==='function'&&!window.__CPM_NO_G2995)for(let n=0;n<6;n++)prendiVolto3003(_fo2995(n));
+  const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id)));};
   if(VOLTI23.idx)return vai();/* prima dei volti si registra chi li chiede: l'indice chiama gli ascolti e solo dopo si dichiara finito */VOLTI23.ascolta.add(vai);_caricaVolti23();}
 const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],arbitro:[0.70,0.85],dirigente:[0.85,1]};
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
