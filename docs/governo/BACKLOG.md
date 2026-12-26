@@ -1250,6 +1250,20 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3194 | 26/12 | giro 2967: il tiro fuori passa la linea di fondo senza bloccarsi | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
 | PO-3195 | 26/12 | giro 2968: il tuffo non si chiama più «Conclusione centrale» | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
 | PO-3235 | 26/12 | giro 3008: abbraccio di gruppo senza braccia tese a croce verso un compagno lontano | giro (treno 26/12) | FATTO — su main con la 7.999.746 (26/12) | — | — | — | — |
+| PO-3216 | 26/12 | giro 2989: nei momenti salienti il campo 2D resta visibile e in movimento, «Torna al campo» in una fascia sotto | giro (treno 26/12) | FATTO — su main con la 7.999.747 (26/12) | — | — | — | — |
+| PO-3215 | 26/12 | giro 2988: passaggio-476: la prova sbagliava, non il gioco | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3217 | 26/12 | giro 2990: dopo partita in una schermata | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3218 | 26/12 | giro 2991: dopo partita: risultato dei rigori e maglia col disegno del club | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3219 | 26/12 | giro 2992: fine stagione in una schermata: 2 tocchi invece di 5 | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3204 | 26/12 | giro 2977: omero della lunghezza giusta in tutti i corpi | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3205 | 26/12 | giro 2978: la manica corta poggia sul braccio alzato | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3196 | 26/12 | giro 2969: sul cross il compagno colpisce di testa al volo | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3240 | 26/12 | giro 3013: volti pronti nelle scene 3D (Home prepara eroe, mister, staff, compagni) | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3241 | 26/12 | giro 3014: volti in primo piano sotto il velo | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3242 | 26/12 | giro 3015: volti salvati letti insieme | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3149 | 26/12 | giro 2922: matrimonio costruito un invitato alla volta, pagina ferma 17 → 3 s | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3250 | 26/12 | giro 3023: misura: cosa togliere dall'attesa di «Si entra in campo» | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
+| PO-3251 | 26/12 | giro 3024: «Si entra in campo» dice cosa prepara e a che punto è | giro (treno 26/12) | FATTO — su main con la 7.999.748 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

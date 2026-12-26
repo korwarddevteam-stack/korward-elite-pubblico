@@ -2380,7 +2380,7 @@ const getThisWeekMatchday=()=>{
     if(pend.includes("stampa"))doOpeningPledge("equilibrato");
     setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
     /* [giro 2654] chiuse tutte le voci non serve un'altra finestra che dica «Tutto pronto»: si torna alla Home, dove il tasto dice la prossima mossa */
-    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
+    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018)))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
     notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
@@ -7332,6 +7332,7 @@ const getThisWeekMatchday=()=>{
       // Sprint 87: compute awards before setSeasonEndData so we can pass them · [7.24.4] _awards ora calcolato UNA volta sopra (snapshot-first)
       setSeasonEndData({season:player.season,club:player.club,finalStandings,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion,playerPos:Math.max(0,playerPos),isChampion,awards:_awards,seasonObjectives:player.seasonObjectives||[],rival:player.rival?{...player.rival,goals:rivalSeasonGoals(player,{full:true})}:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
       // Sprint 49: show awards ceremony before season end screen
+      if(typeof _g2992==='function'&&_g2992()&&!podio2992(_awards)){setScreen("seasonEnd");return;}/* [giro 2992] fuori da tutti i podi si va alla sintesi: la notte dei premi e' li', a richiesta */
       setSeasonAwardsData(_awards);
       setScreen("seasonAwards");
       return;

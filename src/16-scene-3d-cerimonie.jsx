@@ -9100,7 +9100,84 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   },[]);
   return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden"}}/>;
 }
-function SeasonAwardsScreen({awards,player,season,club,onContinue}){
+/* [giro 2992 · PO-3219 · Antonio 26/12 «Rivedi il post partita, troppe schermate...più sintetica e figa», stesso stile per la fine stagione]
+   LA STAGIONE IN UNA SCHERMATA. Dal tasto «Chiudi la stagione» si passava da galà, foglio dei vincitori, «Premi della stagione» e bilancio (tre
+   volte lo schermo). Col filo: se sei sul podio di un premio la serata resta la tua (buste comprese), altrimenti si arriva subito qui; il posto in
+   classifica, il voto medio, i numeri, premi, coppe e obiettivi in una schermata sola. La notte dei premi (PO-199) e tutto il bilancio di prima
+   restano a un tocco. Rosso __CPM_NO_G2992 = la sequenza di prima. Guardiano stagione-2992. */
+const _g2992=()=>_g2990()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2992);
+/* i premi della serata, uno per riga: titolo, vincitore, il tuo posto (0 = vinto, -1 = fuori dal podio) */
+function premi2992(a){const o=[];if(!a)return o;const p=(t,r)=>{r=(r||[]).filter(Boolean);if(r[0])o.push({t,chi:r[0].name,tu:r.findIndex(x=>x.isPlayer)});},t3=x=>x&&Array.isArray(x.top3)&&x.top3.length===3?x.top3:[];
+  p("Trofeo d'Oro",t3(a.palloneOro));p("Re dei Bomber",t3(a.scarpaOro));p("MVP della stagione",t3(a.leagueMvp));p("Capocannoniere",t3(a.leagueTopScorer));
+  if(a.leagueYoung&&a.leagueYoung.isYoungEligible)p("Giovane dell'Anno",[a.leagueYoung.winner]);
+  if(a.special&&a.special.winner&&a.special.winner.name)p(a.special.title,[a.special.winner]);
+  return o;}
+const pulito2992=(t)=>_pulita2940(String(t||"")).replace(/\s+/g," ").trim();
+const podio2992=(a)=>premi2992(a).some(x=>x.tu>=0);
+function Stagione2992({d,occupato,avvisi,onVia,onPremi,onTutto,onRitiro}){
+  const fermo=riduciScossa909(),grande=testoGrande234(),[liv,setLiv]=useState(0),[mis,setMis]=useState(0),[avv,setAvv]=useState(false),[sicuro,setSicuro]=useState(false),corpo=useRef(null),zona=useRef(null),nato=useRef(Date.now());
+  const nr=d.righe.length+(avvisi.length?1:0);
+  useEffect(()=>{setLiv(0);},[grande,nr]);
+  React.useLayoutEffect(()=>{const c=corpo.current,z=zona.current;if(!c||!z)return;const m=()=>{if(c.scrollHeight>c.clientHeight+1){setLiv(l=>Math.min(6,l+1));return;}const k=Math.round(Math.min(z.clientHeight,z.clientWidth*0.5,250));setMis(q=>Math.abs(q-k)<3?q:k);};
+    m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(c);ro.observe(z);}return()=>{if(ro)ro.disconnect();};},[liv,grande,nr]);
+  useEffect(()=>{const f=()=>setLiv(0);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+  const tocca=(f)=>()=>{if(Date.now()-nato.current>700)f();};
+  const c=(d.club&&d.club.c)||"#8e1f33",c2=(d.club&&d.club.c2)||"#f4f1ea",TONO={grande:TINTE.oro,bella:TINTE.verde,pari:TINTE.testo,persa:TINTE.rosso}[d.tono];
+  const su=(n)=>fermo?undefined:"f2990su .45s cubic-bezier(.16,.9,.3,1) "+(n*0.09).toFixed(2)+"s both",occhio={fontSize:FS.caption,color:TINTE.sec,lineHeight:1.25};
+  const cella=(k,v,l)=>(<div key={k} data-cpm={"s2992-"+k} style={{flex:"1 1 0",minWidth:0,textAlign:"center",padding:"6px 2px",borderRadius:RAD.md,background:"rgba(13,15,20,.62)",border:"1px solid rgba(255,255,255,.12)"}}>
+    <b className="cpm-num" style={{display:"block",...fsTV(FS.h,FW.black),color:TINTE.testo}}>{v}</b><div style={{...occhio,color:TINTE.testo,opacity:.8}}>{l}</div></div>);
+  const riga=(r,i)=>{const El=r.k==="premi"||r.k==="avvisi"?"button":"div",f=r.k==="premi"?tocca(onPremi):r.k==="avvisi"?()=>setAvv(true):null;
+    return(<El key={r.k} type={f?"button":undefined} onClick={f||undefined} data-cpm={"s2992-r-"+r.k} className={f?"cpm-press cpm-focus":undefined} style={{display:"flex",alignItems:"center",gap:10,width:"100%",boxSizing:"border-box",padding:liv>0?"6px 12px":"8px 12px",minHeight:44,textAlign:"left",border:0,borderTop:i?"1px solid "+TINTE.bordo:0,background:"transparent",color:TINTE.testo,fontFamily:"inherit",cursor:f?"pointer":undefined}}>
+      <span style={{flexShrink:0,width:30,display:"flex",justifyContent:"center",color:r.oro?TINTE.oro:TINTE.sec}}><Ico2797 k={r.ico} d={24}/></span>
+      <span style={{flex:1,minWidth:0}}>{(liv<5||r.k!=="premi")&&<span style={{display:"block",...occhio}}>{r.l}</span>}<b style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.25,color:r.oro?TINTE.oro:TINTE.testo,overflowWrap:"anywhere"}}>{r.v}</b>{r.n&&liv<2&&<span style={{display:"block",...occhio}}>{r.n}</span>}</span>
+      {f&&<span aria-hidden="true" style={{flexShrink:0,fontSize:FS.subhead,color:TINTE.sec}}>›</span>}</El>);};
+  const righe=[...d.righe,avvisi.length?{k:"avvisi",ico:"post",l:avvisi.length===1?"Un avviso":avvisi.length+" avvisi",v:pulito2992(avvisi[avvisi.length-1].msg)}:null].filter(Boolean).filter(r=>!(liv>2&&r.k==="coppa"||liv>3&&r.k==="obiettivi"||liv>5&&r.k==="contratto"))/* poco spazio: cio' che esce resta nei dettagli */;
+  return(<section data-cpm="stagione2992" data-tono={d.tono} data-liv={liv} className="f2990" aria-label={"Stagione "+d.stagione} style={{position:"fixed",inset:0,zIndex:60,overflow:"hidden",background:luogo2797("stadio",d.club)+" center top/cover no-repeat,"+TINTE.bg,color:TINTE.testo}}>
+    <style>{CSS2990}</style>
+    <span aria-hidden="true" style={{position:"absolute",inset:0,background:d.tono==="persa"?"linear-gradient(180deg,rgba(9,12,20,.80) 0,rgba(12,18,32,.62) 42%,rgba(9,12,20,.95) 78%)":"linear-gradient(180deg,rgba(9,12,20,.66) 0,rgba(9,12,20,.26) 44%,rgba(9,12,20,.92) 80%)"}}/>
+    {(d.tono==="grande"||d.tono==="bella")&&!fermo&&<span aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>{Array.from({length:d.tono==="grande"?28:14}).map((_,i)=><i key={i} style={{position:"absolute",top:0,left:((i*37+5)%100)+"%",width:7,height:12,borderRadius:2,background:[c,c2,TINTE.oro][i%3],animation:"f2990cade "+(3.2+(i%5)*0.6).toFixed(1)+"s linear "+((i%9)*0.28).toFixed(2)+"s 2 both"}}/>)}</span>}
+    <div style={{position:"relative",height:"100%",maxWidth:560,margin:"0 auto",boxSizing:"border-box",padding:"calc(10px + env(safe-area-inset-top,0px)) 14px calc(10px + env(safe-area-inset-bottom,0px))",display:"flex",flexDirection:"column"}}>
+      <div ref={corpo} style={{flex:"1 1 0",minHeight:0,overflowY:liv>=6?"auto":"hidden",display:"flex",flexDirection:"column",gap:8}}>
+        <header style={{textAlign:"center",flexShrink:0,animation:su(0)}}>
+          <div data-cpm="s2992-dove" style={{fontSize:FS.small,lineHeight:1.3,color:TINTE.testo,opacity:.85}}>{"Stagione "+d.stagione+" · "+d.lega}</div>
+          <h2 data-cpm="s2992-esito" style={{margin:0,...fsTV(liv>1||d.esito.length>16?FS.display:FS.displayLg,FW.black),lineHeight:1.02,color:TONO,textShadow:"0 3px 14px rgba(0,0,0,.55)",overflowWrap:"anywhere"}}>{d.esito}</h2>
+          {d.sotto&&<div data-cpm="s2992-sotto" style={{fontSize:FS.body,lineHeight:1.3,color:TINTE.testo,textWrap:"balance"}}>{d.sotto}</div>}
+        </header>
+        <div data-cpm="s2992-posto" style={{flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",gap:12,animation:su(1)}}>
+          <TeamBadge team={d.club} size={liv>1?44:60}/>
+          <span className="cpm-num" data-posto={d.posto} style={{...fsTV(liv>1?FS.hero:Math.round(FS.hero*1.3),FW.black),lineHeight:.9,color:TINTE.testo,textShadow:"0 4px 18px rgba(0,0,0,.6)",animation:fermo?undefined:"f2990pop .55s ease-out .15s both"}}>{d.posto}°</span>
+          <span style={{minWidth:0,maxWidth:"46%"}}><b style={{display:"block",...fsTV(FS.bodyLg,FW.bold),lineHeight:1.12,color:TINTE.testo,overflowWrap:"anywhere"}}>{d.club.n||d.club.name}</b><span style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>{"su "+d.su+" squadre"}</span></span>
+        </div>
+        <div ref={zona} style={{flex:"1 1 0",minHeight:liv>4?(grande?104:90):grande?(liv>1?150:176):112,display:"flex",alignItems:"flex-end",gap:6}}>
+          <div style={{position:"relative",flex:"0 0 "+(mis||150)+"px",height:mis||150,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+            {d.tono==="grande"&&<span aria-hidden="true" style={{position:"absolute",left:"50%",top:"50%",width:"150%",height:"150%",margin:"-75% 0 0 -75%",borderRadius:"50%",background:"repeating-conic-gradient(rgba(232,180,74,.34) 0 9deg,transparent 9deg 24deg)",WebkitMaskImage:"radial-gradient(circle,#000 20%,transparent 68%)",maskImage:"radial-gradient(circle,#000 20%,transparent 68%)",animation:fermo?undefined:"f2990gira 40s linear infinite"}}/>}
+            <span style={{position:"relative",filter:d.tono==="persa"?"saturate(.55) brightness(.82)":undefined,animation:su(2),marginBottom:-Math.round((mis||150)*0.07),WebkitMaskImage:SFUMA2990[0],maskImage:SFUMA2990[0]}}><span style={{display:"block",WebkitMaskImage:SFUMA2990[1],maskImage:SFUMA2990[1]}}><Volto2797 tipo="giocatore" chiave={d.nome} tinta={c} motivo={d.motivo} h={mis||150}/></span></span>
+          </div>
+          <div style={{flex:"1 1 0",minWidth:0,paddingBottom:4,animation:su(3)}}>
+            {d.media!=null&&<><div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>Voto medio</div>
+              <div className="cpm-num" data-cpm="s2992-media" style={{...fsTV(liv>0||grande?FS.hero:Math.round(FS.hero*1.35),FW.black),lineHeight:.92,color:d.media>=7.5?TINTE.oro:d.media>=6?TINTE.testo:TINTE.rosso,textShadow:"0 4px 18px rgba(0,0,0,.6)"}}><Conta2990 v={d.media} fermo={fermo} dec/></div></>}
+            <div data-cpm="s2992-titolo" hidden={liv>4} style={{...fsTV(FS.bodyLg,FW.bold),lineHeight:1.18,marginTop:2,color:TINTE.testo,textWrap:"balance"}}>{d.titolo}</div>
+          </div>
+        </div>
+        <div style={{flexShrink:0,display:"flex",gap:6,animation:su(4)}}>{cella("gol",<Conta2990 v={d.gol} fermo={fermo||d.gol<2}/>,"Gol")}{cella("assist",<Conta2990 v={d.assist} fermo={fermo||d.assist<2}/>,"Assist")}{cella("presenze",d.presenze,"Presenze")}{cella("ovr",d.ovr,"OVR")}</div>
+        <div style={{flexShrink:0,borderRadius:RAD.lg,overflow:"hidden",background:"rgba(26,30,39,.92)",border:"1px solid "+TINTE.bordo,animation:su(5)}}>{righe.map(riga)}</div>
+      </div>
+      <div style={{flexShrink:0,display:"flex",flexWrap:"wrap",justifyContent:"center",columnGap:18,marginTop:4}}>
+        <button type="button" data-cpm="s2992-tutto" onClick={tocca(onTutto)} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Tutti i dettagli ›</button>
+        {onRitiro&&!d.addio&&<button type="button" data-cpm="s2992-ritiro" onClick={tocca(()=>sicuro?onRitiro():setSicuro(true))/* non si torna indietro: due tocchi */} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"transparent",color:sicuro?TINTE.rosso:TINTE.sec,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>{sicuro?"Sicuro? Tocca ancora":"Smetto di giocare ›"}</button>}
+      </div>
+      <button type="button" data-cpm="s2992-via" disabled={occupato} onClick={tocca(d.addio&&onRitiro?onRitiro:onVia)} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:54,border:0,borderRadius:RAD.lg,background:TINTE.testo,color:TINTE.bg,...fsTV(FS.subhead,FW.bold),cursor:"pointer",opacity:occupato?.55:1}}>{occupato?"Riepilogo in corso…":d.addio?"Il giorno dell'addio":"Inizia la stagione "+(d.stagione+1)}</button>
+    </div>
+    {avv&&<div role="dialog" aria-label="Avvisi" data-cpm="s2992-avvisi" style={{position:"fixed",inset:0,zIndex:61,display:"flex",flexDirection:"column",background:TINTE.bg}}>
+      <Testa2940 titolo="Avvisi di fine stagione" club={d.club} onClose={()=>setAvv(false)}/>
+      <div style={{flex:1,minHeight:0,overflowY:"auto",padding:"8px 16px",width:"100%",maxWidth:560,margin:"0 auto",boxSizing:"border-box"}}>{avvisi.map((a,i)=><div key={i} data-cpm="avviso1548" style={{padding:"12px 0",borderTop:i?"1px solid "+TINTE.bordo:0,fontSize:FS.body,lineHeight:1.4,color:TINTE.testo}}>{pulito2992(a.msg)}</div>)}</div></div>}
+  </section>);}
+/* le schede a richiesta (premi, dettagli) stanno sopra la sintesi e si chiudono con ×, col tasto in basso o con Indietro */
+function Foglio2992({titolo,sotto,club,onClose,cpm,children}){return(<div role="dialog" aria-label={titolo} data-cpm={cpm} style={{position:"fixed",inset:0,zIndex:60,display:"flex",flexDirection:"column",background:TINTE.bg}}>
+  <Testa2940 titolo={titolo} sotto={sotto} club={club} onClose={onClose}/>
+  <div style={{flex:1,minHeight:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}}><div style={{maxWidth:900,margin:"0 auto",padding:12,boxSizing:"border-box"}}>{children}</div></div>
+  <div style={{flexShrink:0,padding:"8px 14px calc(10px + env(safe-area-inset-bottom,0px))",borderTop:"1px solid "+TINTE.bordo}}><button type="button" data-cpm="s2992-torna" onClick={onClose} className="cpm-press cpm-focus" style={{display:"block",width:"100%",maxWidth:560,margin:"0 auto",minHeight:54,border:0,borderRadius:RAD.lg,background:TINTE.testo,color:TINTE.bg,...fsTV(FS.subhead,FW.bold),cursor:"pointer"}}>Torna alla stagione</button></div></div>);}
+function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/* [giro 2992] richiesta = aperta dalla sintesi: «vista» se la serata c'e' gia' stata */
   const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival,special}=awards;
   const lg=club?.lg||"Pro";
   const pWinsBoth=palloneOro.playerWins&&scarpaOro.playerWins;
@@ -9182,7 +9259,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
     return seq;}catch(_e){return[];}},[]);// eslint-disable-line
   const [galaAct,setGalaAct]=React.useState(0);
   const [galaN,setGalaN]=React.useState(0);// 0 busta chiusa · 1 rivela 3° · 2 rivela 2° · 3 rivela 1°
-  const [galaOff,setGalaOff]=React.useState(false);
+  const [galaOff,setGalaOff]=React.useState(richiesta==="vista");
   const _actG=_galaSeq[galaAct]||null;
   const _galaLast=galaAct>=_galaSeq.length-1;
   const _galaTop3=_actG?_actG.rows:[];
@@ -9227,7 +9304,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {_galaOn&&_g51&&(()=>{const N=_mom201.length;const mom=g51>=1&&g51<=N?_mom201[g51-1]:null;const breve=g51===BREVE2388;const rie=g51>N&&!breve;
         const _fig=(nome,me,l)=>{try{return <Figurina tipo="giocatore" chiave={me?((player&&player.name)||"eroe"):(nome||"npc")} larg={l}/>;}catch(_e){return null;}};
         const _num=(c,k)=>c&&c.goals!=null&&(k==="capo"||k==="scarpa"||k==="oro"||k==="mvp")?c.goals:null;
-        const _chiudi=()=>setGalaOff(true);
+        const _chiudi=()=>{if(_g2992()&&!richiesta)onContinue();else setGalaOff(true);};/* [giro 2992] dopo la serata si va alla sintesi: i podi sono li', a richiesta */
         const _fuori2246=!(typeof window!=='undefined'&&window.__CPM_NO_G2246)&&!_galaSeq.some(a=>(a.rows||[]).some(r=>r&&r.isPlayer));
         const _breve2388=_fuori2246&&!(typeof window!=='undefined'&&window.__CPM_NO_G2388);
         const _rv199=(typeof window!=='undefined'&&window.__CPM_NO_BUSTA199)?3:busta199;
@@ -9377,7 +9454,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       )}
       {/* Header */}
       <div style={{textAlign:"center",marginBottom:_filo2940()?SP.md:16,paddingTop:4}}>
-        {_filo2940()?<Testa2940 piena={false} club={club} occhiello={"Stagione "+season+" · "+lg} titolo="Premi della stagione" ico="coppe"/>:<><div style={{fontSize:46,marginBottom:6}}>🏅</div>
+        {richiesta?null:_filo2940()?<Testa2940 piena={false} club={club} occhiello={"Stagione "+season+" · "+lg} titolo="Premi della stagione" ico="coppe"/>:<><div style={{fontSize:46,marginBottom:6}}>🏅</div>
         <h1 style={{fontSize:FS.subhead,fontWeight:900,margin:"0 0 4px",color:TH.text}}>Premi della stagione {season}</h1>
         <p style={{color:TH.muted,fontSize:FS.small,margin:"0 0 4px"}}>Cerimonia di fine stagione · {lg}</p></>}
         {pWinsBoth&&<div style={{display:"inline-block",marginTop:6,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,color:TH.txAmber,fontWeight:900,fontSize:FS.small,padding:"4px 14px",borderRadius:RAD.xl}}>🌟 STAGIONE LEGGENDARIA!</div>}
@@ -9389,7 +9466,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {/* [7.999.49 parte A] la stagione del giocatore sale in cima, subito sotto il titolo */}
       {/* [24/09 POC — commento PO sulla chiusura «standardizza, rendila piu' bella»] LA TUA STAGIONE: prima dell'unico bottone
           primario, il riepilogo con la figurina dell'eroe e i numeri veri (gol, assist, presenze, voto medio). Rosso __CPM_NO_RIEPILOGO23. */}
-      {!(typeof window!=='undefined'&&window.__CPM_NO_RIEPILOGO23)&&(()=>{const _mh=(player.matchHistory||[]).filter(m=>m&&typeof m.rating==="number");
+      {!richiesta/* [giro 2992] i numeri tuoi stanno nella sintesi */&&!(typeof window!=='undefined'&&window.__CPM_NO_RIEPILOGO23)&&(()=>{const _mh=(player.matchHistory||[]).filter(m=>m&&typeof m.rating==="number");
         const _vm=_mh.length?(_mh.reduce((a,m)=>a+m.rating,0)/_mh.length):null;
         const _n=[["Gol",player.goals||0],["Assist",player.assists||0],["Presenze",player.matches||_mh.length||0],["Voto medio",_vm!=null?_vm.toFixed(1).replace(".",","):"—"]];
         return(<Card data-cpm="riepilogo23" style={{marginBottom:10,padding:"14px 16px"}}>
@@ -9581,11 +9658,11 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue}){
       {/* [giro 1533 · PO-1760] il tasto per andare avanti stava in fondo all'elenco dei premi: a 412 px, con «Tutti i podi» e i premi europei, finiva
           oltre 1000 px sotto la piega e la schermata non diceva come uscire (trovato giocando tre stagioni di una carriera nuova). Ora il piede resta
           fermo in basso sopra il contenuto, come i piedi delle altre schermate di fine stagione. Rosso __CPM_NO_G1533 */}
-      <div data-cpm="premi-piede1533" ref={(p)=>{/* come il giro 1296: lo scorritore tiene 80 px per la barra delle schede, che qui non c'e': il piede scende di quel padding */try{if(!p||window.__CPM_NO_G1533)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1533)?undefined:{position:"sticky",bottom:0,zIndex:5,margin:"4px 0 0",padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
+      {!richiesta&&<div data-cpm="premi-piede1533" ref={(p)=>{/* come il giro 1296: lo scorritore tiene 80 px per la barra delle schede, che qui non c'e': il piede scende di quel padding */try{if(!p||window.__CPM_NO_G1533)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1533)?undefined:{position:"sticky",bottom:0,zIndex:5,margin:"4px 0 0",padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
       <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...((typeof window!=='undefined'&&window.__CPM_NO_G1931)?{}:{textWrap:"balance"})}}>
         {(typeof window!=='undefined'&&window.__CPM_NO_G1931)?"Vai al bilancio della stagione →":"Vai al bilancio della stagione\u00a0→"/* [giro 1931 · PO-2158] col testo grande la freccia andava da sola sulla seconda riga: ora resta attaccata all'ultima parola */}
       </Btn>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -9613,6 +9690,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   /* [7.423.0 evolutiva PO] LA PARATA DEL PULLMAN SCOPERTO: su scudetto o coppa europea, prima del
      resoconto la citta' fa festa. Stato locale (non tocca il salvataggio), si chiude con Continua. */
   const[parata423,setParata423]=React.useState(()=>!!(isChampion||euro?.champion));
+  const[vista2992,setVista2992]=React.useState("");const _tt=_g2992();/* "" sintesi · "tutto" · "premi" */
   const[rosa2452]=React.useState(()=>(isChampion||euro?.champion)?rosaParata2452(club?{...player,club,season:season||player?.season}:player):null);
   if(parata423)return(
     <div style={{position:"fixed",inset:0,zIndex:400}}>
@@ -9808,13 +9886,32 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   //   stagione con un BANNER PREMIUM dedicato, SOPRA il titolo di lega — colori della competizione, copy epico.
   const _natWin25=(player.worldMemory||[]).find(m=>m&&m.season===season&&m.won&&(m.type==="euro_mondiale"||m.type==="nations_cup"))||null;
   const _celebrate83=isChampion||isPromoted||_isEuroZone132||euroChamp||!!_natWin25;/* [7.8.3] coriandoli sui traguardi positivi · [7.25.0] +trionfi europei/nazionali */
-  return(
+  if(_tt&&vista2992!=="tutto"){
+    const _pr=premi2992(awards),_miei=_pr.filter(x=>x.tu===0).map(x=>x.t),_pod=_pr.filter(x=>x.tu>0),_xi=!!(awards&&awards.leagueTeamOfYear),_mvp=_pr.find(x=>/^MVP/.test(x.t))||_pr[0];if(_xi)_miei.push("Squadra dell'Anno");
+    const _v=(player.matchHistory||[]).filter(m=>m&&typeof m.rating==="number"),_ok=objs.filter(o=>o.done).length,_cup=!!player.cup?.champion;
+    const _ko=(euro?.koResults||[]),_ul=_ko.length?String(_ko[_ko.length-1].phase||""):"",_dv={r16:"Fuori agli ottavi",quarti:"Fuori ai quarti",sf:"Fuori in semifinale",final:"Finale persa"}[_ul];
+    const _natT=_natWin25?(_natWin25.type==="nations_cup"?"Coppa delle Nazioni vinta":_natWin25.type_em==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):null;
+    const _cop=[_cup&&"Coppa Nazionale vinta",euroChamp&&nomeEC1665(euro.competition)+" vinta",_natT].filter(Boolean),_dove=nomeEC1665(_isCL132?"UCL":_isEL132?"UEL":"UECL");
+    const _kit=typeof kitPatternFor==="function"&&club&&club.c2?kitPatternFor(club):null;
+    const d={stagione:season,lega:club?.lg||"Campionato",club:club||{},nome:player.name,addio:!!farewell,posto:playerPos+1,su:numTeams,
+      motivo:_kit&&_kit!=="solid"?_kit+"|"+club.c2:null,tono:isChampion||euroChamp||_natWin25?"grande":isPromoted||_isEuroZone132||_cup?"bella":isRelegated?"persa":"pari",
+      esito:isChampion?"Campioni!":euroChamp?"Campioni d'Europa!":_natWin25?_natT+"!":isPromoted?"Promossi!":_isEuroZone132?"In Europa!":isRelegated?"Retrocessi":_cup?"Coppa vinta!":_justMissedEuro132?"A un soffio dall'Europa":"Stagione finita",
+      sotto:isChampion?null:_isEuroZone132?"Qualificati in "+_dove:isPromoted&&_promoDestLg99?"L'anno prossimo in "+_promoDestLg99:isRelegated&&_relegDestLg99?"L'anno prossimo in "+_relegDestLg99:null,
+      media:_v.length?_v.reduce((a,m)=>a+m.rating,0)/_v.length:null,titolo:String(headline||"").replace(/^"|"$/g,""),gol:playerStats.goals|0,assist:playerStats.assists|0,presenze:playerStats.matches|0,ovr:playerStats.ovr|0,
+      righe:[_pr.length?{k:"premi",ico:"coppe",oro:_miei.length>0,l:"La notte dei premi",v:_miei.length?_miei.join(" · "):_pod.length?(_pod[0].tu+1)+"° nel premio "+_pod[0].t:(/^MVP/.test(_mvp.t)?"MVP":_mvp.t)+": "+_mvp.chi}:null,
+        _cop.length?{k:"coppa",ico:"coppe",oro:true,l:"Coppe",v:_cop.join(" · ")}:euroActive?{k:"coppa",ico:"coppe",l:nomeEC1665(euro.competition),v:_dv||(euroElim?"Fuori nella fase a gironi":euroPhaseLabel||"In corsa")}:null,
+        objs.length?{k:"obiettivi",ico:"piano",l:"Obiettivi della stagione",v:_ok===objs.length?(objs.length===1?"Centrato":"Centrati tutti e "+objs.length):_ok+" su "+objs.length+(_ok===1?" centrato":" centrati"),n:_ok<objs.length?(objs.length-_ok>1?"Mancati: ":"Mancato: ")+objs.filter(o=>!o.done).map(o=>pulito2992(o.label)).join(" · "):null}:null,
+        !farewell&&contractExpiredNow?{k:"contratto",ico:"contratto",l:"Contratto",v:"In scadenza",n:"Tratta il rinnovo o trova una squadra"}:null].filter(Boolean)};
+    return(<><Stagione2992 d={d} occupato={!!notifBusy} avvisi={avvisi1548||[]} onVia={onNewSeason} onRitiro={onRetire} onPremi={()=>setVista2992("premi")} onTutto={()=>setVista2992("tutto")}/>
+      {vista2992==="premi"&&<Foglio2992 cpm="s2992-premi" titolo="Premi della stagione" sotto={"Stagione "+season+" · "+(club?.lg||"")} club={club} onClose={()=>setVista2992("")}><SeasonAwardsScreen awards={awards} player={player} season={season} club={club} onContinue={()=>setVista2992("")} richiesta={podio2992(awards)?"vista":"si"}/></Foglio2992>}</>);}
+  const _foglio=(c)=>_tt?<Foglio2992 cpm="s2992-dettagli" titolo="Tutti i dettagli" sotto={"Stagione "+season+" · "+(club?.lg||"")} club={club} onClose={()=>setVista2992("")}>{c}</Foglio2992>:c;
+  return _foglio(
     <div style={{width:"100%"}}>
-      {_celebrate83&&(<div style={{position:"fixed",inset:0,pointerEvents:"none",overflow:"hidden",zIndex:60}}>
+      {!_tt&&_celebrate83&&(<div style={{position:"fixed",inset:0,pointerEvents:"none",overflow:"hidden",zIndex:60}}>
         {Array.from({length:44}).map((_,i)=>{const _cc=["#f59e0b","#22c55e","#60a5fa","#f472b6","#facc15","#ef4444",club?.c||"#22c55e"];return <span key={i} style={{position:"absolute",left:((i*47)%100)+"%",top:"-8%",width:8,height:13,borderRadius:3,background:_cc[i%_cc.length],animation:`confettiFall ${(2.6+(i%5)*0.7).toFixed(1)}s linear ${((i%9)*0.4).toFixed(2)}s infinite`,opacity:0.92}}/>;})}
       </div>)}
       {/* [7.25.0] BANNER PREMIUM — trionfo europeo di club / trionfo in Nazionale: PRIMA di tutto il resto */}
-      {(euroChamp||_natWin25)&&(()=>{
+      {!_tt&&(euroChamp||_natWin25)&&(()=>{
         const _CFG={UCL:{bg:"linear-gradient(150deg,#0a1c46,#1d4ed8 45%,#0a1c46)",fg:"#dbeafe",title:"CAMPIONI D'EUROPA!",sub:"Il tetto d'Europa: la notte più prestigiosa che il calcio conosca."},
           UEL:{bg:"linear-gradient(150deg,#431c03,#ea7c1a 45%,#431c03)",fg:"#ffedd5",title:"L'EUROPA È VOSTRA!",sub:"Un trofeo continentale: vale più di qualsiasi campionato."},
           UECL:{bg:"linear-gradient(150deg,#26103f,#7c3aed 45%,#26103f)",fg:"#ede9fe",title:"CAMPIONI DI CONFERENCE!",sub:"La prima stella europea: una notte che vale una storia intera."}};
@@ -9833,7 +9930,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
       {/* [PO-302 tappa 2b · V2FineStagione] IL BILANCIO: occhiello «Stagione N · bilancio», posizione e lega in carattere TV, club e
           traguardo; sotto, i quattro numeri della stagione (gol in oro). Sostituisce l'intestazione pastello e il riquadro stato+numeri:
           stessi dati (emoji/etichetta del traguardo, posizione su N, titolo del giornale, festeggiamenti), nessuno tolto. */}
-      <section data-cpm="finestagione-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"6px 2px 0",marginBottom:_sb(SP.sm),marginTop:4}}>
+      {!_tt&&<><section data-cpm="finestagione-v2" style={{display:"flex",flexDirection:"column",gap:4,padding:"6px 2px 0",marginBottom:_sb(SP.sm),marginTop:4}}>
         {_filo2940()?<Testa2940 piena={false} club={club} occhiello={"Stagione "+season+" · bilancio"} titolo={(playerPos+1)+"° in "+(club?.lg||"Pro")} vis={<TeamBadge team={club} size={44}/>}/>:<><span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:"0.16em",textTransform:"uppercase",color:TH.goldText}}>Stagione {season} · bilancio</span>
         <h1 style={{margin:0,...fsTV(FS.display,FW.bold),textTransform:"uppercase",letterSpacing:"0.02em",color:TH.text,overflowWrap:"anywhere"}}>{playerPos+1}° in {club?.lg||"Pro"}</h1></>}
         <span style={{fontSize:FS.body,color:TH.muted}}>{club?.n||club?.name}{" · "}{(!via2549(2555)||isChampion||!_isEuroZone132)&&/* [giro 2555 · PO-2782] in zona Europa lo dice gia' «IN EUROPA!» qui sotto; il posto e' nel titolo */<><span style={{color:isChampion?TH.goldText:(isPromoted||_isEuroZone132)?TH.success:isRelegated?TH.danger:TH.muted,fontWeight:FW.bold}}>{statusEmoji} {statusLabel}</span>{" · "}</>}{via2549(2555)?"fra "+numTeams+" squadre":(playerPos+1)+"/"+numTeams}</span>
@@ -9859,7 +9956,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
             <span className="cpm-num" style={{...fsTV(FS.display,FW.bold),color:k.c}}>{k.v}</span>
             <span style={{fontSize:FS.caption,fontWeight:FW.semibold,letterSpacing:"0.12em",textTransform:"uppercase",color:TH.muted}}>{k.l}</span>
           </div>))}
-      </section>
+      </section></>}
       {/* Sprint 100: narrative + coach dialog */}
       <Card style={{marginBottom:8,padding:"12px 14px"}}>
         <div className="cpm-leggi289" style={{fontSize:FS.caption,color:TH.text,lineHeight:1.55,marginBottom:_coachLine100?10:0,fontStyle:"italic"}}>{narrative}</div>
@@ -10174,7 +10271,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         </div>
       </div>
 
-      {onRetire&&(player.age||17)>=35&&(
+      {!_tt&&onRetire&&(player.age||17)>=35&&(
         <div style={{marginBottom:8,padding:"10px 14px",borderRadius:RAD.sm,background:TH.bgAmber,border:"1px solid "+TH.bdAmber,textAlign:"center"}}>
           <div style={{fontSize:FS.caption,color:TH.txAmber,marginBottom:6}}>Hai {player.age} anni. Vuoi concludere qui la tua carriera con una cerimonia d'addio?</div>
           <Btn onClick={onRetire} v="danger" fw>👟 Ritirati — Fine di un'era</Btn>
@@ -10187,7 +10284,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           scorso — e la coda 7.286.0, che comprime le raffiche, fa sì che l'attesa duri pochi secondi. */}
       {/* [giro 155 B12, collaudo 177: «Il giorno dell'addio» sotto la piega, dopo 7 fisarmoniche] il tasto che chiude la stagione
           (o la carriera) resta FISSO in fondo allo schermo, come il piede dell'analisi 217. Rosso __CPM_NO_G155_B12. */}
-      <div data-cpm="fine155-piede" ref={_pie1296} style={_g155("B12")?{}:{position:"sticky",bottom:0,zIndex:5,paddingTop:SP.xl,paddingBottom:`calc(${SP.sm}px + env(safe-area-inset-bottom, 0px))`,background:"linear-gradient(to bottom,transparent 0,"+TH.bg+" "+SP.lg+"px)"/* [Voce nuova: KCC] la striscia piena tagliava di netto l'ultima card («Classifica finale» coperta): ora sfuma */}}>
+      {!_tt&&<div data-cpm="fine155-piede" ref={_pie1296} style={_g155("B12")?{}:{position:"sticky",bottom:0,zIndex:5,paddingTop:SP.xl,paddingBottom:`calc(${SP.sm}px + env(safe-area-inset-bottom, 0px))`,background:"linear-gradient(to bottom,transparent 0,"+TH.bg+" "+SP.lg+"px)"/* [Voce nuova: KCC] la striscia piena tagliava di netto l'ultima card («Classifica finale» coperta): ora sfuma */}}>
       {(avvisi1548&&avvisi1548.length>0)&&(/* [giro 1548 · PO-1775] gli avvisi della fine stagione tutti insieme, sopra il tasto */
         <div data-cpm="avvisi1548" role="status" aria-live="polite" style={{background:TH.surface3,border:"1px solid "+TH.divider,borderLeft:"4px solid "+TH.primary,borderRadius:RAD.md,padding:"8px 6px 8px 12px",marginBottom:SP.sm,boxShadow:TH.el3}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm}}>
@@ -10210,7 +10307,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
         {notifBusy?((!(typeof window!=='undefined'&&window.__CPM_NO_G1931)&&typeof livelloTesto235==='function'&&livelloTesto235()>0&&(typeof window!=='undefined'?window.innerWidth:999)<420)?"📣 Riepilogo…":"📣 Riepilogo in corso…"):`🆕 Inizia Stagione ${season+1} →`}{/* [giro 1931 · PO-2158] su un telefono stretto col testo grande «Riepilogo in corso…» andava su due righe: il tasto era alto 92 px e quando diventava «Inizia Stagione» scendeva a 62, cioe' il tasto che stai per toccare si spostava di 30 px proprio allo scadere dei 4 s. Ora l'attesa sta su una riga. Rosso __CPM_NO_G1931 */}
       </Btn>
       )}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -14723,7 +14820,7 @@ function _maniScrivaniaUff(av,yPiano,zMani){const T=THREE,R={};let sk=null;av.tr
     U.getWorldPosition(S);F.getWorldPosition(E);Hd.getWorldPosition(H);const sx=Math.sign(S.x-cx)||(l==='l'?1:-1);
     t.set(cx+sx*0.2,yPiano+K6[1],zMani);
     const a1=E.distanceTo(S),b1=H.distanceTo(E);D.subVectors(t,S);let dl=D.length();if(a1<1e-5||b1<1e-5||dl<1e-5)continue;D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-4,dl));
-    P.set(sx*0.7,-1,-0.15);P.addScaledVector(D,-P.dot(D));if(P.lengthSq()<1e-10)continue;P.normalize();/* il gomito: in fuori e in basso */
+    P.set(sx*0.5,-1,-0.15);P.addScaledVector(D,-P.dot(D));if(P.lengthSq()<1e-10)continue;P.normalize();/* il gomito: in fuori e in basso */
     const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));e.copy(S).addScaledVector(D,ca*a1).addScaledVector(P,sa*a1);
     a.subVectors(E,S).normalize();c.subVectors(e,S).normalize();q.setFromUnitVectors(a,c);U.getWorldQuaternion(bw);U.parent.getWorldQuaternion(pw);U.quaternion.copy(pw.invert().multiply(q).multiply(bw));U.updateMatrixWorld(true);
     F.getWorldPosition(E);Hd.getWorldPosition(H);a.subVectors(H,E).normalize();c.copy(S).addScaledVector(D,dl).sub(E).normalize();q.setFromUnitVectors(a,c);F.getWorldQuaternion(bw);F.parent.getWorldQuaternion(pw);F.quaternion.copy(pw.invert().multiply(q).multiply(bw));F.updateMatrixWorld(true);
@@ -14989,7 +15086,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
           const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(0,0.55,-0.62);
           const SED=window.__CPM_SED_OFF!=null?+window.__CPM_SED_OFF:0.07;/* il piano del sedile sotto il centro del bacino */
           if(sedile){sedile.position.set(pv.x,pv.y-SED-0.04,pv.z-0.04);}if(schienale){schienale.position.set(pv.x,pv.y-SED+0.38,pv.z-0.3);if(_g2053()&&window.__CPM_UFF1771&&window.__CPM_UFF1771.poltrona){const b=pv.y-SED+0.005,h=1.3-b;if(h>0.75){schienale.scale.y=h/0.75;schienale.position.y=b+h/2;}}/* [giro 2053] lo schienale arriva fino al bordo imbottito: prima fra i due restava un buco */}
-          try{if(!window.__CPM_NO_MANI_UFF)stato.mani=_maniScrivaniaUff(av,0.785,-0.2);}catch(_e){stato.mani={errore:String(_e&&_e.message||_e)};}
+          try{if(!window.__CPM_NO_MANI_UFF)stato.mani=_maniScrivaniaUff(av,0.785,window.__CPM_NO_G2977?-0.2:-0.10/* giro 2977: mani 10 cm piu' avanti, il gomito si distende e resta tondo */);}catch(_e){stato.mani={errore:String(_e&&_e.message||_e)};}
           baseSed=[];av.traverse(o=>{if(o.isBone)baseSed.push([o,o.quaternion.clone(),o.position.clone()]);});
           try{mx.stopAllAction();}catch(_e){}mx=null;stato.clip='seduto';
           stato.seduto={bacino:+pv.y.toFixed(3),bacinoZ:+pv.z.toFixed(3),sedile:sedile?+(sedile.position.y+0.04).toFixed(3):null,piedi:+(0.126*alt/1.8).toFixed(3),corpoY:+av.position.y.toFixed(3)};}
@@ -16607,7 +16704,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
           if(cs){/* la posa seduta: primo fotogramma di sit-to-stand, FERMA (come il mister seduto dell'ufficio e lo spogliatoio 854) */
             const mx=new T.AnimationMixer(av);const a=mx.clipAction(cs);a.play();a.time=0.02;a.paused=true;mx.update(0);
             const B={};av.traverse(o=>{if(o.isBone)B[o.name]=o;});stato.seduto1710=_seduto1710(av,B);const _v=new T.Vector3();av.updateMatrixWorld(true);
-            if(_g2156()){try{stato.cosce=_cosceGiu2156(B);_gambale2012(av,1);const g=av.userData.g2012;stato.gambale=g?g.m.map(m=>[m.n,+m.pr.toFixed(3),+m.dp.toFixed(3)]):null;if(g)g.m.length=0;/* posa ferma: i conti non servono piu' */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1884)){stato.mani1884=_maniSu1884(av,1,typeof window!=='undefined'&&window.__CPM_NO_G2626?null:0.30);/* [giro 2626 · PO-2853] sul lettino i gomiti stanno piu' vicini al busto: con l'apertura delle altre scene uscivano di 4,4 cm dalla spalla. Rosso __CPM_NO_G2626 */av.userData.m1884=null;/* mani sulle cosce: la posa resta, la base si salva qui sotto */}}catch(e){stato.errGambale=String(e&&e.message||e);}}
+            if(_g2156()){try{stato.cosce=_cosceGiu2156(B);_gambale2012(av,1);const g=av.userData.g2012;stato.gambale=g?g.m.map(m=>[m.n,+m.pr.toFixed(3),+m.dp.toFixed(3)]):null;if(g)g.m.length=0;/* posa ferma: i conti non servono piu' */if(!(typeof window!=='undefined'&&window.__CPM_NO_G1884)){stato.mani1884=_maniSu1884(av,1,typeof window!=='undefined'&&window.__CPM_NO_G2626?null:0.12);/* [giro 2626 · PO-2853] sul lettino i gomiti stanno piu' vicini al busto: con l'apertura delle altre scene uscivano di 4,4 cm dalla spalla. Rosso __CPM_NO_G2626 */av.userData.m1884=null;/* mani sulle cosce: la posa resta, la base si salva qui sotto */}}catch(e){stato.errGambale=String(e&&e.message||e);}}
             const pv=B.pelvis?B.pelvis.getWorldPosition(new T.Vector3()):new T.Vector3(-0.3,0.55,0);
             const SED=(typeof window!=='undefined'&&window.__CPM_SED1018!=null)?+window.__CPM_SED1018:0.07;/* il piano sotto il centro del bacino (lo stesso dell'ufficio); ritarato dal testimone «dentro» */
             const BORDO=(typeof window!=='undefined'&&window.__CPM_BORDO1018!=null)?+window.__CPM_BORDO1018:0.16;/* dal bacino al bordo davanti del lettino: le cosce appoggiano, le gambe pendono fuori */
@@ -16821,14 +16918,14 @@ function _pelleMano1882(av,l,pezzo,quota){/* quota(x,z): superficie sotto la man
     for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/tot;if(!(w>=0.6))continue;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(quota?v.y-quota(v.x,v.z):v.y);cx+=v.x;cz+=v.z;n++;}});
   if(!n)return null;y.sort((a,b)=>a-b);return {n,min:y[0],q10:y[Math.floor(n*0.1)],med:y[n>>1],x:cx/n,z:cz/n};}
 function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega,quota){const T=THREE,t=tW.clone(),B=av.userData.nb1019;let P=null;t.y=(quota?quota(t.x,t.z):piano)+0.04;if(quota)piano=0;
-  for(let g=0;g<4;g++){_mano1019(av,l,t,aL,cL,pole,true);const N=av.userData.nb1019;try{_ditaSF5(N,l);}catch(_e){}
+  for(let g=0;g<8/* giro 2977: con l'omero lungo la discesa chiede qualche passo in piu'; si ferma da sola a 0,6 mm */;g++){_mano1019(av,l,t,aL,cL,pole,true);const N=av.userData.nb1019;try{_ditaSF5(N,l);}catch(_e){}
     const I=N['index_01_'+l].getWorldPosition(new T.Vector3()),K=N['pinky_01_'+l].getWorldPosition(new T.Vector3()),M=N['middle_01_'+l].getWorldPosition(new T.Vector3()),H=N['hand_'+l].getWorldPosition(new T.Vector3()),asse=I.clone().sub(K).normalize(),gira=(b,a)=>{const qb=b.getWorldQuaternion(new T.Quaternion()).normalize(),qp=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();b.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromAxisAngle(asse,a)).multiply(qb)).normalize();b.updateMatrixWorld(true);};
     const v=M.clone().sub(H).normalize(),giu=new T.Vector3().crossVectors(asse,v).y<0?1:-1;/* verso che porta le dita in basso */
     ['index','middle','ring','pinky'].forEach((f,i)=>[0.20,0.42,0.30].forEach((a,j)=>{const b=N[f+'_0'+(j+1)+'_'+l];if(b)gira(b,giu*a*piega*(1+0.10*i));}));
     /* il pollice: nella posa distesa pende 6 cm sotto il palmo e teneva in aria tutta la mano. Si porta accanto all'indice, in piano */
     {const a=N['thumb_01_'+l],c=N['thumb_03_'+l];if(a&&c)for(let k=0;k<2;k++){const pa=a.getWorldPosition(new T.Vector3()),d=c.getWorldPosition(new T.Vector3()).sub(pa).normalize(),m=v.clone().multiplyScalar(0.86).addScaledVector(asse,0.55);m.y=0;m.normalize();m.y=0.02;m.normalize();
       const qb=a.getWorldQuaternion(new T.Quaternion()).normalize(),qp=a.parent.getWorldQuaternion(new T.Quaternion()).normalize();a.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromUnitVectors(d,m)).multiply(qb)).normalize();a.updateMatrixWorld(true);}}
-    P=_pelleMano1882(av,l,null,quota);if(!P)return null;const d=piano+0.0015-P.min-(quota&&!(typeof window!=='undefined'&&window.__CPM_NO_G2442)?Math.max(0,Math.min(0.009,P.q10-P.min-0.009)):0);/* [giro 2442 · PO-2669] sulla coscia il tessuto cede: il punto piu' sporgente (pollice, nocca) affonda fino a 9 mm e il palmo appoggia. Con le mani rifatte restava alto 2 cm. Rosso __CPM_NO_G2442 */if(Math.abs(d)<0.0006)break;t.y+=d;}
+    P=_pelleMano1882(av,l,null,quota);if(!P)return null;const d=piano+0.0015-P.min-(quota&&!(typeof window!=='undefined'&&window.__CPM_NO_G2442)?Math.max(0,Math.min(0.009,P.q10-P.min-0.009)):0);/* [giro 2442 · PO-2669] sulla coscia il tessuto cede: il punto piu' sporgente (pollice, nocca) affonda fino a 9 mm e il palmo appoggia. Con le mani rifatte restava alto 2 cm. Rosso __CPM_NO_G2442 */if(Math.abs(d)<0.0006)break;t.y+=g<2?d:d*0.4;/* smorzata, o rimbalza fra due quote */}
   return P;}
 /* [giro 1884 · PO-2111] DA SEDUTI LE MANI STANNO SULLE COSCE. Nello spogliatoio la clip lasciava la destra tesa a mezz'aria fra le gambe e la sinistra
    sollevata sul ginocchio. Ora ogni mano e' posata sulla sua coscia, dita accostate e un poco piegate, finche' la pelle tocca la gamba disegnata.
@@ -17388,7 +17485,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         /* solo banco: la quota della pelle delle tre mani che posano, in tutti e due i bracci */
         if(_g1882()){const t82=performance.now();try{const Y=DY+0.006;/* il sottomano in pelle */
           for(const l of ['l','r']){const s=l==='l'?1:-1,tw=new T.Vector3(s*0.17,0,l==='l'?0.40:0.36);P0.av.localToWorld(tw);const p=_posaMano1882(P0.av,l,tw,[-s*0.42,0.15,1],[-s,0.12,0],[s*0.75,-1,-0.1],Y,0.42);if(p)_ombraMano1882(scene,p,Y,s*0.4);}
-          const p=_posaMano1882(E0.av,'l',new T.Vector3(lato(E0,'l'),0,zE+0.03),[-0.42,0.15,1],[-1,0.12,0],[0.7,-1,-0.15],Y,0.42);if(p)_ombraMano1882(scene,p,Y,Math.PI-0.4);}catch(_e){stato.err1882=String(_e&&_e.message||_e).slice(0,120);}stato.ms1882=Math.round(performance.now()-t82);}
+          const p=_posaMano1882(E0.av,'l',new T.Vector3(lato(E0,'l'),0,zE+0.03),[-0.42,0.13,1],[-1,0.12,0],[0.7,-1,-0.15],Y,0.42);if(p)_ombraMano1882(scene,p,Y,Math.PI-0.4);}catch(_e){stato.err1882=String(_e&&_e.message||_e).slice(0,120);}stato.ms1882=Math.round(performance.now()-t82);}
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{const f=(u,l)=>{const p=_pelleMano1882(u.av,l);return p&&{min:p.min-DY-0.006,q10:p.q10-DY-0.006,med:p.med-DY-0.006,pezzi:['hand','thumb','index','middle','ring','pinky'].map(z=>{const q=_pelleMano1882(u.av,l,z);return q&&+((q.min-DY-0.006)*1000).toFixed(0);})};};stato.mani1882={presL:f(P0,'l'),presR:f(P0,'r'),eroeL:f(E0,'l')};}catch(_e){}}
         fissa(P0);fissa(E0);E0.firmaX=xR;E0.zR=zE-0.02;E0.yR=yE+0.04;
         /* il foglio sotto la penna: la punta (2 cm oltre l'indice) cade a sinistra della linea della firma */
@@ -17427,7 +17524,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         const V=[],v=new T.Vector3();for(const o of M){const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){if(P.getY(i)<1.2)continue;v.fromBufferAttribute(P,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);if(v.y<sp.y+0.14&&v.distanceTo(sp)<0.25)V.push(v.clone());}}
         const su=(x,z)=>{const o=sp.clone().addScaledVector(dx,x).addScaledVector(fw,z);let y=-9;for(const q of V)if(Math.hypot(q.x-o.x,q.z-o.z)<0.03&&q.y>y)y=q.y;o.y=y;return y>-9?o:null;};
         const p0=su(k.x,k.z),p1=su(k.x+k.g[0],k.z+k.g[1]);if(!p0||!p1)throw new Error('spalla '+V.length);p0.y+=k.s;p1.y+=k.d;const D=p1.clone().sub(p0).normalize(),qi=P0.av.getWorldQuaternion(new T.Quaternion()).invert(),lo=v=>{v.applyQuaternion(qi);return [v.x,v.y,v.z];};
-        const C=fw.clone().multiplyScalar(0.9).addScaledVector(dx,0.45);stato.ik.spalla=_mano1019(P0.av,'r',p0,lo(D.clone()),lo(C),[0,-0.35,-1],true);
+        const C=fw.clone().multiplyScalar(0.9).addScaledVector(dx,0.45);stato.ik.spalla=_mano1019(P0.av,'r',p0,lo(D.clone()),lo(C),(typeof window!=='undefined'&&window.__CPM_POLO2778)||[0,-0.05,-1],true);
         /* le dita scendono, una per una, finche' toccano la tuta (spalle di statura diversa) */
         {const B2=ossa(P0),as=new T.Vector3(),w1=new T.Vector3(),w2=new T.Vector3(),q=new T.Quaternion(),bw=new T.Quaternion(),pw=new T.Quaternion(),alto=p=>{let y=-9;for(const o of V)if(o.y>y&&Math.hypot(o.x-p.x,o.z-p.z)<0.03)y=o.y;return y>-9?p.y-y:0;};as.crossVectors(new T.Vector3(0,1,0),D).normalize();
           for(const d of ['index','middle','ring','pinky']){const F=[1,2,3].map(n=>B2[d+'_0'+n+'_r']);let sg=0;for(let g=0;g<9;g++){F[1].getWorldPosition(w1);F[2].getWorldPosition(w2);let m=Math.min(alto(w1),alto(w2));w2.addScaledVector(w1.sub(w2).negate(),0.7);m=Math.min(m,alto(w2));if(!sg)sg=m<0.014?-1:1;if(sg>0?m<(d==='index'?0.040:0.026):m>=0.014)break;/* gia' dentro la tuta: il dito si rialza */
@@ -19274,7 +19371,7 @@ function tiene2570(d,e,petto){if(_storto2570())return;const T=THREE,x=e.av.posit
   const posa=()=>{d.av.updateMatrixWorld(true);for(const m of P){v.copy(m.k);if(m.o)m.o.localToWorld(v);d.av.worldToLocal(v);d.braccio(m.l,[v.x,v.y,v.z],m.p);d.palmo(m.l,m.a,m.c);}};
   posa();const p0=d.passo;d.passo=(dt,t)=>{p0(dt,t);e.av.updateMatrixWorld(true);posa();};d.tiene=P.length;}
 function abbraccia2570(e,d){const T=THREE,b=d.B.rupperarm;if(!b)return;if(_storto2570()){e.mani.push({l:'r',w:new T.Vector3(d.av.position.x-0.16,1.10,-0.17),a:[-1,0.1,0.15],c:[0,1,0],p:[-1,-0.3,-0.6]});return;}/* il polso sta sopra e dietro la spalla di lei, le dita scendono davanti sul braccio */
-  const m={l:'r',w:new T.Vector3(),a:[-0.56,-0.19,0.80],c:[0.75,0.10,0.60],p:[-0.10,-1,-0.86]},p0=e.passo,v=new T.Vector3(),av=e.av;let D=null;e.mani.push(m);
+  const m={l:'r',w:new T.Vector3(),a:[-0.45,0.10,0.88],c:[0.75,0.10,0.60],p:[-0.40,-1,-0.70]/* giro 2977: con l'omero lungo il gomito sta piu' in fuori e la mano segue l'avambraccio (polso 65 -> 45 gradi) */},p0=e.passo,v=new T.Vector3(),av=e.av;let D=null;e.mani.push(m);
   /* le dita seguono la curva della spalla: ogni falange piega verso il palmo */
   const dita=()=>{if(!D){D=[];const n=av.userData.nb1019;if(!n)return;for(const f of ['index','middle','ring','pinky'])for(let i=1;i<=3;i++){const o=n[f+'_0'+i+'_r'];if(o)D.push([o,[0.52,0.40,0.22][i-1]]);}}
     const H=av.userData.nb1019&&av.userData.nb1019.hand_r;if(!H)return;const P=n=>av.userData.nb1019[n].getWorldPosition(new T.Vector3()),ax=P('index_01_r').sub(P('pinky_01_r')).normalize();
@@ -19379,7 +19476,7 @@ function montaNozze2571(S,{player}){const {T,scene,tela,stato}=S,fam=famiglia257
     const gen=function*(){/* [giro 2922] la costruzione degli invitati, a pezzi */
     const e=yield* uomo2570g(scene,q.pkg,K,{x:0.21,z:0,ry:-0.14,avatarId:player.avatarId||0,nome:player.name||'eroe',scena:'nozze2571',ruolo:'eroe',abito:abito('#1c2a4a','#e9e4da')});if(e)S.gente.push(e);
     yield 1;let d=null;if(q.f1){d=donna2570(scene,q.f1,{scena:'nozze2571',x:-0.175,z:0.11,ry:0.26,h:1.70,nome:fam.compagna||((player.life||{}).name)||'sposa',lista:S.lista,vestito:{colore:'#fbf7ef',gonna:'#fbf7ef',largo:0.43,strascico:0.75}});if(d){velo2571(T,d);const bq=[0.02,1.02,0.235];bouquet2571(T,d,bq);d.braccio('l',[0.055,0.985,0.165],[0.8,-0.5,-0.5]);d.braccio('r',[-0.055,0.955,0.165],[-0.8,-0.5,-0.5]);d.fissa();d.sguardo=[-0.12,0];d.passo=(dt,t)=>d.posa(t);S.gente.push(d);}}/* gli sposi si guardano dopo la prima manciata di petali */
-    if(e){if(d)abbraccia2570(e,d);/* l'altra mano saluta gli invitati */const m={l:'l',w:new T.Vector3(),a:[0.1,1,0.1],c:[-1,0.1,0.1],p:[0.25,-1,-0.35]};e.mani.push(m);const p0=e.passo,sy=spalla2570(e.av);e.passo=(dt,t)=>{const s=Math.min(1,Math.max(0,(t-0.8)/1.1)),k=s*s*(3-2*s),o=Math.sin(t*4.2)*0.06*k;const ar=Math.sin(Math.PI*k);m.w.set(0.49+0.14*k+0.05*ar+o,0.86+(sy-0.785)*k,0.05+0.15*k+0.16*ar);m.a=[0.12*k+o*2.5,-1+2*k,0.12+0.5*Math.sin(Math.PI*k)];m.c=[-k,0.1*k,1-k+0.05];p0(dt,t);};e.guarda=new T.Vector3(-0.05,2.35,3.6);e.forza=0.7;if(d)sguardi2570(d,e,{da:3.0,a:6.2,f:0.6});}
+    if(e){if(d)abbraccia2570(e,d);/* l'altra mano saluta gli invitati */const m={l:'l',w:new T.Vector3(),a:[0.1,1,0.1],c:[-1,0.1,0.1],p:[0.25,-1,-0.35]};e.mani.push(m);const p0=e.passo,sy=spalla2570(e.av);e.passo=(dt,t)=>{const s=Math.min(1,Math.max(0,(t-0.8)/1.1)),k=s*s*(3-2*s),o=Math.sin(t*4.2)*0.06*k;const ar=Math.sin(Math.PI*k);m.w.set(0.49+0.19*k+0.05*ar+o,0.86+(sy-0.765)*k,0.05+0.15*k+0.16*ar);m.a=[0.12*k+o*2.5,-1+2*k,0.12+0.5*Math.sin(Math.PI*k)];m.c=[-k,0.1*k,1-k+0.05];p0(dt,t);};e.guarda=new T.Vector3(-0.05,2.35,3.6);e.forza=0.7;if(d)sguardi2570(d,e,{da:3.0,a:6.2,f:0.6});}
     /* gli invitati: due ali che applaudono, ognuno coi suoi colori e il suo passo */
     const cv=['#5b6472','#7a5a44','#3f5b4c'],cc=['#c2525c','#d9b25a','#8fb0cf'],pos=[[1.16,-0.85,-0.75],[-1.22,-1.0,0.75],[1.52,-1.75,-0.65]];for(let i=0;i<com.length;i++){const n=com[i],[x,z,ry]=pos[i],u=yield* uomo2570g(scene,P2,K,{x,z,ry,h:1.78+r(i)*0.1,nome:n,tipo:'giocatore',scena:'nozze2571',ruolo:'invitato',abito:abito(cv[i],cc[i]),clip:'rohr-standing-clapping',muove:true,vel:0.85+r(i+4)*0.3,t:r(i+8)*2});if(u)S.gente.push(u);}
     if(fam.padre){const u=yield* uomo2570g(scene,P2,K,{x:0.82,z:-1.55,ry:-0.4,h:1.77,nome:fam.padre.nome,tipo:'mister',scena:'nozze2571',ruolo:'padre',abito:abito('#4a4f5a','#b98b3a'),clip:'rohr-standing-clapping',muove:true,vel:0.8,t:0.7});if(u)S.gente.push(u);}

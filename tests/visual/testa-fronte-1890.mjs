@@ -8,12 +8,12 @@
    Misura: distanza fra l'osso della testa e il pallone nell'ultimo fotogramma prima che il pallone si stacchi (al fotogramma dopo la
    distanza cresce di oltre 0,3 u).
    Verde: in ogni scena con l'incornata la distanza e' <= 0,5 u (almeno 5 scene).
-   Rosso CPM_ROSSO=1 (__CPM_NO_G1890): almeno 4 scene oltre 0,6 u. ~6 minuti a braccio. */
+   Rosso CPM_ROSSO=1 (__CPM_NO_G1890 e, dal giro 2969, __CPM_NO_G2969: il gesto armato in volo porta gia' il pallone sulla fronte): almeno 4 scene oltre 0,6 u. ~6 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/testa-fronte-1890' + (ROSSO ? '-rosso' : '');
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '46:0,67:2,100:0,101:1,177:1,176:1', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '7', CPM_FLAGS: ROSSO ? '__CPM_NO_G1890' : '' } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '46:0,67:2,100:0,101:1,177:1,176:1', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '7', CPM_FLAGS: ROSSO ? '__CPM_NO_G1890,__CPM_NO_G2969' : '' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const d = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'));
 let scene = 0, lontani = 0, oltre = 0; const righe = [];
