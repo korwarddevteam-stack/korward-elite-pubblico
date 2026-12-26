@@ -17,7 +17,7 @@ const SAVE = { phase: 'career', player: {
   goals: 0, assists: 0, matches: 0, totalMatches: 0, totalGoals: 0, matchHistory: [],
   contract: { duration: 3, wage: 1000, expiresAtSeason: 4 } } };
 const init = (page, rosso, extra) => page.addInitScript(([r, x]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; if (r === true) window.__CPM_NO_G146 = 1; else if (typeof r === 'string') r.split(',').filter(Boolean).forEach(k => { window[k] = 1; });
-  try { localStorage.setItem('cpm-intro-seen', '1'); if (x) localStorage.setItem('cpm-v3', JSON.stringify(x)); } catch (e) {} }, [rosso, extra || null]);
+  window.__CPM_NO_G2995 = 1;/* [giro 2995] qui si giudica la scena 3D dell'apertura di prima (ritirata) */ try { localStorage.setItem('cpm-intro-seen', '1'); if (x) localStorage.setItem('cpm-v3', JSON.stringify(x)); } catch (e) {} }, [rosso, extra || null]);
 async function pagina(browser, vp, rosso, extra) { const ctx = await browser.newContext({ viewport: vp }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   await page.addInitScript(INIETTA146); await init(page, rosso, extra); page._ctx = ctx; return page; }
 const foto = (page, nome) => page.screenshot({ path: `out/g146/${nome}.png` }).catch(() => {});

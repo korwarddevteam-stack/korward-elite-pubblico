@@ -23,7 +23,7 @@ const ko = []; const riga = [];
 for (const f of F) {
   const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1, serviceWorkers: 'block' }; if (f.t) { opt.isMobile = true; opt.hasTouch = true; }
   const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
-  await page.addInitScript(r => { try { localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-dark', '0'); } catch (e) {} window.__CPM_GLB = true; if (r) { window.__CPM_NO_G118 = true; window.__CPM_NO_G118P = true; } }, ROSSO);
+  await page.addInitScript(r => { window.__CPM_NO_G2995 = 1;/* [giro 2995] qui si giudica la scena 3D dell'apertura di prima (ritirata) */ try { localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-dark', '0'); } catch (e) {} window.__CPM_GLB = true; if (r) { window.__CPM_NO_G118 = true; window.__CPM_NO_G118P = true; } }, ROSSO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(2500);
   /* B) privacy */
