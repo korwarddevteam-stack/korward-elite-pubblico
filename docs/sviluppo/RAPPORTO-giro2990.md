@@ -33,3 +33,10 @@ Con dati preparati, non con partite vere: panchina, sconfitta nei 90', testo gra
 - Ritratti (`ritaglia2797`, src/17: vale ovunque nel filo): la maglia e' una maschera sfumata invece di un si'/no per pixel, il colletto non lascia
   piu' pezzetti chiari, spalle lisciate, niente puntini bianchi attorno ai capelli. Giudicato a occhio su otto volti.
 - `fischio-2990` controlla che la serie scritta sia quella calciata, e che fuori dai rigori non compaia.
+
+## Unione con la 7.999.746 (26/12)
+Il conflitto era in `src/17` (`ritaglia2797`/`Volto2797`) con i giri 3000 e 3003. Restano tutti e due i lavori: sagoma, volto precedente velato e contorno
+piu' morbido dei volti grandi (primi passi); maglia col disegno del club e spalle lisce (2990-2991). La memoria dei ritagli distingue colore, disegno e morbidezza.
+Rigirati sulla versione unita, tutti verdi: fischio-2990, primi-passi-3000, guida-corta-3004, opzioni-3005, salienti-2987, tocco-doppio-2985, breve-2238,
+filo-2794, coerenza-2943, quadro-2797, indietro-2797, salto-2797, griglia-mobile, design-system, tema-unico, test:logic, save-compat, mappa-unica, career-critical.
+Non girati: gate completo, partita-vera, replay.

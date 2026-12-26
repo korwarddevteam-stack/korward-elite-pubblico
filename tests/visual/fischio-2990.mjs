@@ -52,7 +52,7 @@ const CASI = {
   marcatori: { tono: 'grande', festa: 2, gs: 7, gd: 0, golSx: ["Alvarado 4'", "Lehmann 10'", "Sosa 14'", "Kruger 24'", "Ferri 32', 40', 67'"], golDx: [], voto: 9.3, gol: 3 },
   sconfitta: { tono: 'persa', festa: 0, esito: 'Sconfitta', gs: 0, gd: 2, golSx: [], golDx: ["De Vries 8'", "Mastrangelo 62'"], voto: 5.1, giudizio: 'Giornata storta', gol: 0, mossa: -3, minuti: "Sostituito al 78'", mister: 'Sotto le aspettative. Domani si torna al lavoro.' },
   panchina: { voto: null, giudizio: null, titolo: 'Vittoria di carattere', mister: 'Oggi sei rimasto fuori. Allenati forte, il tuo momento arriva.', golSx: ["Alvarado 12'", "Lehmann 40'"] },
-  rigori: { festa: 2, esito: 'Sconfitta ai rigori', tono: 'persa', comp: 'Coppa Nazionale · Quarti di Finale', gs: 1, gd: 1, pos: null, rigori: '10-11', titolo: 'Dal dischetto alla gloria: Ferri e compagni alzano la coppa', minuti: "Entrato al 60'", lungo: true } };
+  rigori: { festa: 0, esito: 'Sconfitta ai rigori', tono: 'persa', comp: 'Coppa Nazionale · Quarti di Finale', gs: 1, gd: 1, pos: null, rigori: '10-11', titolo: 'Fuori ai rigori: Ferri e i suoi compagni sono stati eliminati', minuti: "Entrato al 60'", lungo: true } };
 
 for (const tipo of ROSSO ? ['career'] : ['career', 'cup', 'naz']) {
   righe.push(`${tipo}:`);
