@@ -799,3 +799,12 @@ faceva la mossa del selfie senza telefono in mano (un braccio piegato sopra la t
 - Rosso uguale su main: parata-1755 (trame +2,1 Mpx contro il limite di 1,5: main 36,28 contro 34,19, qui 34,70 contro 32,62).
 - Rosso uguale su main: pelle-240 sulla parata (capelli dell’autista).
 Foto: parata-tifosi-2830-prima-dopo.jpg.
+
+## Giro 2832 (PO-3059) — nella premiazione nessuno sta a gambe larghe
+Le clip da fermo tengono le caviglie a 48-57 cm: eroe e capitano accanto alla coppa, e tutta la squadra dietro, stavano come portieri. Ora chi e' fermo
+(attesa, applauso, coppa alzata) ha le caviglie a 30-33 cm, con la stessa regola delle altre scene (giri 1820-1821), dopo la clip e prima delle mani.
+Chi cammina non si tocca; rampa 0,5 s; escluso lo scambio di maglia. Fuori dalla cerimonia il codice non fa niente. Rosso `__CPM_NO_G2832`.
+- Guardiano `gambe-premio-2832`: verde massimo 0,333 m su 10 corpi; rosso eroe 0,513 e 0,477.
+- Verdi: coppa-in-mano-1711, coppa-capitano-2122, coppa-mani-191, passaggio-coppa-137, premiazione-132, 1186, 1561, sotto-curva-2583, mappa-unica, test:logic 81/0.
+- Non giudicato: premiazione-434 (supera i 10 minuti qui). Non girati: gate completo e partita-vera.
+Foto: premiazione-gambe-2832-prima-dopo.jpg.
