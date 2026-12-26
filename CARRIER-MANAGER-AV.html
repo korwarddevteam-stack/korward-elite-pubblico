@@ -73858,6 +73858,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
         for(let i=0;i<men.length;i++){const m=men[i],cm=m.userData.cam225,S=m.userData.st225||(m.userData.st225={lin:0,ts:0,fatto:false,w:0,ww:0});
           if(m.userData.ris256){try{m.userData.ris256(0);}catch(_e){}}/* [giro 256] IN TESTA al fotogramma, prima di ogni altra posa (misurato: il primo passaggio della regola delle spalle lavorava sulla posa gia' risolta del fotogramma prima e l'omero oscillava di 20 gradi a fotogramma): via cio' che la risoluzione della cerniera ha scritto */
           if(cm&&cm.ap)cm.ap.disfa();/* [giro 1718] in testa: via le gambe portate all'appoggio */
+          _gambeGiu1821(m);/* [giro 2833] e quelle strette */
           const mio=called&&i===pi;if(!mio){S.fatto=false;S.ts=0;}
           const zA=LZ+(cm?cm.Dc:1.35);let tz=LZ,goal=0;
           const c240=m.userData.sal240||null,fin240=c240?Math.min(c240.dur-RAMPA240,2.90-RAMPA240):2.05;/* [giro 240] con la clip il braccio e' giu' a 2,90 s come nel giro 225 (2,05 + 0,85): il chiamato torna in fila entro i 6 s di scena che giudica presentazione-142. La clip e' un applauso continuo: se ne usa il primo tratto */
@@ -73880,7 +73881,12 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
           if(_t2223)u.g2223.d=orient256(m);
+          /* [giro 2833 · PO-3060] LA FILA NON STA A GAMBE LARGHE: la posa ferma tiene le caviglie a mezzo metro, da portiere. Stessa regola delle altre scene
+             (giro 1821), prima dell'appoggio dei piedi; nel cammino svanisce col peso del passo. U = un metro per un uomo di 1,80. Rosso __CPM_NO_G2833. */
+          if(!u.U2833){const a=m.getObjectByName('thigh_l'),b=m.getObjectByName('foot_l');u.U2833=a&&b?a.getWorldPosition(new THREE.Vector3()).distanceTo(b.getWorldPosition(new THREE.Vector3()))/0.82:-1;}
+          if(u.U2833>0){try{const no=!!window.__CPM_NO_G2833,g=(!no||_CPM_TEST)?_gambeSu1821(m,no?99:0.32*u.U2833,_sm(1-S.ww)):null;if(_CPM_TEST&&g)u.g2833=[g[0]/u.U2833,g[1]/u.U2833,S.ww];}catch(_e){}}
           if(cm)cm.terra(dt);}
+        if(_CPM_TEST)window.__CPM_G2833=men.map(m=>m.userData.g2833||null);
         _w144=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.w:0;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PRES142)window.__CPM_PRES142.ts240=(called&&men[pi]&&men[pi].userData.st225)?men[pi].userData.st225.ts:0;}catch(_e){}
         /* la pelle sulla testa: la mappa dei capelli puo' arrivare dopo e sostituire il materiale (cgCapelli142) */
         if((t225.fot%20)===0||(_g240()&&t225.fot<90))for(let i=0;i<men.length;i++){const u=men[i].userData;if(u.fig225&&u.fig225.p){/* [giro 240] nei primi fotogrammi a ogni giro: la testa non resta senza tinta mentre arrivano le mappe dei capelli */if(_g240()&&u.lin225)_pelle225(men[i],u.fig225.p,true,resa240('serata'),true,ESP240,u.fig225.k);else _pelle225(men[i],u.fig225.p,!!u.lin225);}}
@@ -78750,6 +78756,11 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         if(gesto){const c=clipDi(gesto.n);if(c){const a=u.mx.clipAction(c);a.reset();a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true;a.timeScale=gesto.vel||1;a.play();L.ge=a;L.gt=0;L.gd=gesto.dura;}}
         if(L.ge){L.gt+=dt;L.g+=((L.gt<L.gd?1:0)-L.g)*(1-Math.exp(-dt*(L.gt<L.gd?16:8)));if(L.gt>L.gd&&L.g<0.01){L.ge.stop();L.ge=null;L.g=0;}else L.ge.setEffectiveWeight(L.g);}
         let mx=-1;for(const n in L.a){const a=L.a[n];if(n!=='idle')a.time=(((L.f+PASSI43.f[n])%1+1)%1)*a.getClip().duration;a.setEffectiveWeight(w[n]*(1-L.g));if(w[n]>mx){mx=w[n];u.cur=a;}}};
+    /* [giro 2834 · PO-3061] RITIRO: IL PASSO TIENE IL TERRENO. Nella corsa di gruppo, fra i coni e all'arrivo la clip girava a ritmo fisso mentre il corpo andava piu' piano o piu' forte
+       (l'anello e' un'ellisse, chi sta all'esterno fa piu' strada): ogni piede appoggiato scivolava di 8-19 cm. Ora il ritmo e' velocita' vera / velocita' del piede nella clip. Rosso __CPM_NO_G2834. */
+    const ritmo2834=dt=>{if(window.__CPM_NO_G2834||!(dt>1e-4))return;for(const u of uomini){const a=u.cur,n=a&&a.getClip().name,p=u.av.position,q=u.p34;u.p34={x:p.x,z:p.z};if(u._L43||!u.av.visible||(n!=='walk'&&n!=='jog')){u.v34=null;continue;}
+        if(!(n in PASSI43.v)){PASSI43.v[n]=_passoClip1718(u.av,a.getClip())||({walk:1.4,jog:2.6})[n];PASSI43.f[n]=_fase2343(u.av,a.getClip());u.v34=null;}
+        const v=q?Math.hypot(p.x-q.x,p.z-q.z)/dt:0;if(!(v>0.3&&v<6))continue;u.v34=u.v34==null?v:u.v34+(v-u.v34)*Math.min(1,dt*12);a.timeScale=Math.max(0.5,Math.min(1.7,u.v34/PASSI43.v[n]));}};
     const cl518=(u,n,o)=>{if(!u||u._c518===n)return;u._c518=n;suona(u,n,Object.assign({sfuma:0.25},o||{}));};
     const rot518=(u,ry,dt)=>{u._ry=(u._ry==null||dt<0)?ry:u._ry+_ang518(ry-u._ry)*Math.min(1,dt*7);return u._ry;};
     const v518=new T.Vector3(),g518=new T.Vector3(),d518=new T.Vector3();
@@ -78787,7 +78798,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
             if(_g701()&&clipDi(_forza1822())){const n=Math.floor((el-sc.t0)/4.2);if(n!==sc.g701){sc.g701=n;mi._c518=null;cl518(mi,n%2?_forza1822():'idle',{vel:n%2?0.8:0.5,sfuma:0.35});}}}};
         sc.cam=_g2227()?{pos:[mx+2.4,2.1,mz-8.2],look:[mx-1.1,1.1,mz+1.5]}/* [giro 2227 · PO-2454] nel quadro stretto del telefono il mister era tagliato a meta' dal bordo: ora intero a sinistra, il gruppo davanti a lui, il vice a destra */:{pos:[mx-1.3,2.05,mz-5.4],look:[mx,1.25,mz+3.6]};}
       else if(id==="coni"){/* slalom fra i coni su due corsie, ritorno all'esterno */
-        const P=46.4;const via=(L,s)=>{s=((s%P)+P)%P;const sd=L<0?-1:1;
+        const P=46.4;const via=(L,s)=>{/* [giro 2834] le quattro svolte secche a 90 gradi diventano curve di un metro e mezzo: il piede d'appoggio scivolava di 25 cm */s=((s%P)+P)%P;if(window.__CPM_NO_G2834||(s>1.2&&s<18.8)||(s>24.4&&s<42))return via0(L,s);let x=0,z=0,n=0;for(let k=-4;k<=4;k++){const w=5-Math.abs(k),q=via0(L,s+k*0.3);x+=q[0]*w;z+=q[1]*w;n+=w;}return [x/n,z/n];};const via0=(L,s)=>{s=((s%P)+P)%P;const sd=L<0?-1:1;
           if(s<20){const z=8+s;return [L+Math.sin((z-9)*Math.PI/2)*0.75,z];}if(s<23.2)return [L+sd*(s-20),28];if(s<43.2)return [L+sd*3.2,28-(s-23.2)];return [L+sd*3.2-sd*(s-43.2),8];};
         S.cor518=tutti.map((u,i)=>({u,L:i%2?3.2:-3.2,s:Math.floor(i/2)*9.28+(i%2)*4.6}));S.cor518.forEach((c,i)=>cl518(c.u,'jog',{t:_g2221()?passo2221(i,'jog'):R(4200+i),vel:1.0,sfuma:0}));
         fermo(gk,0,0.6,0,'gk-ready');fermo(mi,0,31,Math.PI);fermo(sf,-8.6,18,Math.PI/2);
@@ -79055,6 +79066,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         const a=0.6+el*0.045;_v.set(_c.x+Math.sin(a)*13,3.4,_c.z+Math.cos(a)*13);if(fot<3)cam.position.copy(_v);else cam.position.lerp(_v,Math.min(1,dt*(_g1824()?2.4:0.8)));
         if(fot<3||!S.gv){S.gv=1;S.guarda.copy(_c);}else S.guarda.lerp(_c,Math.min(1,dt*(_g1824()?6:0.9)));}
       if(idea==="foto"){const zz=10.2-Math.min(1,el/6)*1.5;cam.position.z+=(zz-cam.position.z)*Math.min(1,dt*2);}
+      if(campoV&&((S.cor&&!S.sc)||(S.sc&&(S.sc.id==='coni'||S.sc.id==='arrivo'))))ritmo2834(dt);
       const g2020=campoV&&_g2020();if(g2020)for(const u of uomini)_guarda2020(u,dt,true);
       for(let i=0;i<uomini.length;i++){_maniGiu1884(uomini[i].av);_respiraGiu2224(uomini[i].av);uomini[i].mx.update(dt);}
       if(S.sc&&S.sc.dopo)S.sc.dopo(dt);/* [giro 971] pose per ossa dopo il mixer, prima di _spalle146 */
