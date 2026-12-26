@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+/* [giro 2483 · PO-2710] GUARDIANO «una scena finita non resta in memoria», sul percorso vero e sulle scene fuori campo.
+   Misura sempre con la raccolta forzata (due HeapProfiler.collectGarbage) e conta le THREE.Scene vive con Runtime.queryObjects
+   in un gruppo di oggetti RILASCIATO subito (senza rilascio la console di DevTools tiene vive le scene contate: trappola del giro 2482).
+   A · scene fuori campo: ogni famiglia registrata in SCENE2569 (fino a CPM_CHIAVI2483 chiavi per famiglia, predefinito 2) e la notte
+       prima della finale (Notte2804) si aprono e si chiudono due volte; dopo ogni chiusura le scene vive devono tornare quelle di prima.
+   B · percorso vero: dal salvataggio fixtures/carriera-2483.json il robot gioca CPM_PARTITE2483 partite (predefinito 2) con tocchi
+       veri, senza ?cpmtest, a 2x; nella Home dopo ogni partita nessuna scena viva e heap sotto CPM_MB2483 MB (predefinito 260).
+   Rosso: CPM_ROSSO=1 accende window.__CPM_NO_G2482 (testimoni non spogliati, ascoltatori non staccati): il guardiano deve cadere.
+   CPM_PARTE2483=A|B per una parte sola. */
+import fs from 'fs';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const ROSSO = process.env.CPM_ROSSO === '1', PARTE = process.env.CPM_PARTE2483 || 'AB';
+const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || 2), MB = +(process.env.CPM_MB2483 || 260);
+const guai = []; const ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
+const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+const srv = await startServer(), b = await launchBrowser(), port = srv.address().port;
+async function pagina(url) {
+  const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); await installCdnRoutes(page);
+  await page.addInitScript(([s, r]) => { if (r) window.__CPM_NO_G2482 = 1; try { localStorage.setItem('cpm-match-speed', '2'); } catch (e) {}
+    if (!sessionStorage.getItem('i2483')) { localStorage.setItem('cpm-v3', s); sessionStorage.setItem('i2483', '1'); } }, [SAVE, ROSSO]);
+  const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
+  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${url}`, { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 120000 });
+  const cdp = await ctx.newCDPSession(page);
+  const conta = async (proto) => { const pr = await cdp.send('Runtime.evaluate', { expression: proto, objectGroup: 'g2483' }); let n = -1;
+    if (pr.result.objectId) { const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: pr.result.objectId, objectGroup: 'g2483' });
+      n = (await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.length}', returnByValue: true })).result.value; }
+    return n; };
+  const mis = async () => { await cdp.send('HeapProfiler.collectGarbage'); await sleep(300); await cdp.send('HeapProfiler.collectGarbage');
+    const mb = await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1048576));
+    const sc = await conta('THREE.Scene.prototype'), rn = await conta('THREE.WebGLRenderer.prototype');
+    await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'g2483' }); return { mb, sc, rn }; };
+  return { ctx, page, pe, mis };
+}
+/* ---------- A: scene fuori campo ---------- */
+if (PARTE.includes('A')) {
+  console.log('A · scene fuori campo' + (ROSSO ? ' (rosso)' : ''));
+  const { ctx, page, pe, mis } = await pagina('?cpmtest=1');
+  await page.addInitScript(() => { window.__CPM_SCENE2569 = 1; });
+  await page.waitForFunction(() => !!window.__CPM_P2569, null, { timeout: 90000 });
+  const elenco = await page.evaluate((K) => { const S = eval('SCENE2569'), out = []; for (const [fam, F] of Object.entries(S)) Object.keys(F.chiavi).slice(0, K).forEach(k => out.push([fam, k]));
+    try { if (typeof eval('Notte2804') === 'function') out.push(['notte2804', 'final']); } catch (e) {} return out; }, KMAX);
+  const apri = (fam, k) => page.evaluate(([fam, k, s]) => { const p = JSON.parse(s).player, h = React.createElement; window.__fin2483 = 0;
+    let e = document.getElementById('banco2483'); if (e) { e._r.unmount(); e.remove(); } e = document.createElement('div'); e.id = 'banco2483'; document.body.appendChild(e); e._r = ReactDOM.createRoot(e);
+    const fine = () => { window.__fin2483 = 1; };
+    if (fam === 'notte2804') { const N = eval('Notte2804'); e._r.render(h(N, { n: { variante: 0, torneo: 'Coppa', stanza: 0 }, player: p, onFine: fine })); }
+    else e._r.render(h(window.__CPM_P2569.Scelta, { sc: { fam, k, variante: 0, tipo: k.replace(/\d+$/, ''), liv: 2 }, player: p, onFine: fine })); }, [fam, k, SAVE]);
+  const chiudi = () => page.evaluate(() => { const e = document.getElementById('banco2483'); if (e) { e._r.unmount(); e.remove(); } });
+  await sleep(1500); const base = await mis(); console.log(`  base: ${base.mb} MB · scene ${base.sc} · renderer ${base.rn}`);
+  let aperte = 0, prima = null, dopo1 = null;
+  for (let giro = 1; giro <= 2; giro++) { if (giro === 2) dopo1 = await mis(); for (const [fam, k] of elenco) {
+    await apri(fam, k);
+    const t0 = Date.now(); let r3 = 0; while (Date.now() - t0 < 20000) { r3 = await page.evaluate(() => document.querySelectorAll('#banco2483 canvas').length); if (r3) break; await sleep(250); }
+    await sleep(r3 ? 4000 : 500); if (r3) aperte++;
+    const den = await mis(); await chiudi(); await sleep(600); let m = await mis();
+    const attese = () => page.evaluate(() => { const R = eval('TESTE470').rit; return Object.keys(R).filter(k => R[k] && !R[k].ok).length; });
+    for (let t = 0; m.sc > base.sc && t < ATT; t += 2000) { await sleep(2000); m = await mis(); }
+    const pend = await attese();
+    console.log(`  ${giro}° ${fam}.${k}: tela ${r3 ? 'si' : 'no'} · aperta scene ${den.sc} · chiusa ${m.mb} MB scene ${m.sc} renderer ${m.rn} · volti in cottura ${pend}`);
+    ok(m.sc <= base.sc, `${giro}° ${fam}.${k}: chiusa, scene vive ${m.sc} (base ${base.sc})`);
+    if (giro === 1 && !prima) prima = m;
+    if (process.env.SNAP2483 && giro === 1 && fam === (process.env.SNAPFAM2483 || 'tensione') && m.sc > base.sc && !global.__sn) { global.__sn = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAP2483);
+      c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); }
+  } }
+  const fin = await mis();
+  ok(aperte >= elenco.length, `scene 3D davvero aperte: ${aperte} su ${elenco.length * 2}`);
+  ok(fin.mb - dopo1.mb <= 20, `heap: il secondo giro di scene aggiunge ${fin.mb - dopo1.mb} MB (${dopo1.mb} → ${fin.mb}, tetto +20; base ${base.mb}, il primo giro riempie le cache di volti e modelli)`);
+  ok(!pe.length, 'nessun errore di pagina' + (pe.length ? ': ' + pe[0] : ''));
+  await ctx.close();
+}
+/* ---------- B: percorso vero ---------- */
+if (PARTE.includes('B')) {
+  console.log('B · percorso vero, ' + NM + ' partite' + (ROSSO ? ' (rosso)' : ''));
+  const { ctx, page, pe, mis } = await pagina('');
+  await sleep(1500);
+  const tasti = () => page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 8 && r.height >= 8 && c.visibility !== 'hidden' && c.display !== 'none' && !e.disabled; })
+    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home)$/.test(t)));
+  const testo = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 4000));
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tap = async (t) => { const h = await page.evaluateHandle((t) => [...document.querySelectorAll('button,[role=button]')].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && !e.disabled && (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60) === t; }) || null, t);
+    const el = h.asElement(); if (!el) return false; await el.scrollIntoViewIfNeeded().catch(() => {}); await sleep(120); const bb = await el.boundingBox(); if (!bb) return false;
+    const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2; const cop = await page.evaluate(([x, y, e]) => { const q = document.elementFromPoint(x, y); return !(q && (q === e || e.contains(q) || q.contains(e))); }, [cx, cy, el]).catch(() => true);
+    if (cop) return false; await page.mouse.click(cx, cy); return true; };
+  const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
+    /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
+  const cnt = {}; let last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
+  for (let i = 0; i < 1400 && misure.length < NM; i++) {
+    const t = await testo(), sig = t.slice(0, 160); if (sig === last) same++; else { same = 0; last = sig; }
+    if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
+    if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
+    if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { home = false; await sleep(1500);
+      /* lo smontaggio della partita e' rimandato a passi (giro 219, __CPM_SMONTA219): si aspetta che finisca, al massimo 30 s, e si dice quanto */
+      const tS = Date.now(); while (Date.now() - tS < 30000 && await page.evaluate(() => typeof window.__CPM_SMONTA219 === 'function')) await sleep(250);
+      const sm = await page.evaluate(() => ({ ancora: typeof window.__CPM_SMONTA219 === 'function', fatti: window.__CPM_SMONTATO219 | 0 }));
+      console.log(`  smontaggio rimandato: ${sm.ancora ? 'ANCORA IN CORSO dopo 30 s' : 'finito'} (attesa ${((Date.now() - tS) / 1000).toFixed(1)} s, smontaggi ${sm.fatti})`);
+      ok(!sm.ancora, `smontaggio della ${partite}ª partita finito entro 30 s nella Home`);
+      const m = await mis(); misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · «${sig.slice(0, 70)}»`);
+      if (process.env.SNAPB2483 && m.sc > 0 && !global.__snb) { global.__snb = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAPB2483);
+        c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } }
+    const ts = await tasti(); let fatto = false, scelto = '';
+    for (const re of PRIO) { const m = ts.find(x => re.test(x) && (cnt[x] || 0) < 4); if (m && await tap(m)) { fatto = true; scelto = m; break; } }
+    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[(same + i) % pool.length]; if (await tap(m)) scelto = m; }
+    if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
+    if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | ')); break; }
+    await sleep(1400);
+  }
+  ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
+  misure.forEach((m, j) => { ok(m.sc === 0, `Home dopo la ${j + 1}ª partita: scene vive ${m.sc}`); ok(m.mb <= MB, `Home dopo la ${j + 1}ª partita: ${m.mb} MB (tetto ${MB})`); });
+  await ctx.close();
+}
+await b.close(); srv.close();
+console.log(guai.length ? `ROSSO: ${guai.length} controlli · ${guai[0]}` : 'VERDE: nessuna scena finita resta viva');
+process.exit(guai.length ? 1 : 0);

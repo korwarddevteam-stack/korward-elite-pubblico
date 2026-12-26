@@ -4472,8 +4472,11 @@ function sviluppoColore178(renderer,scene,opts){try{
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G2298)&&typeof _VER1338!=='undefined'){
         if(!C2298.l||C2298.v!==_VER1338||C2298.s!==s){const l=[];s.traverse(o=>{if(o.isLight||o.material)l.push(o);});C2298.l=l;C2298.v=_VER1338;C2298.s=s;C2298.rifatti++;}
         const l=C2298.l;for(let i=0;i<l.length;i++)visita(l[i]);C2298.giri++;
-        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=(window.__CPM_V2298=window.__CPM_V2298||{});W[(opts&&opts.nome)||'?']=C2298;
-          if(window.__CPM_VERIFICA2298){const q=[];s.traverse(o=>{if(o.isLight||o.material)q.push(o);});if(q.length!==l.length||q.some((o,i)=>o!==l[i]))C2298.diversi++;}}}
+        if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=(window.__CPM_V2298=window.__CPM_V2298||{});
+          if(window.__CPM_VERIFICA2298){const q=[];s.traverse(o=>{if(o.isLight||o.material)q.push(o);});if(q.length!==l.length||q.some((o,i)=>o!==l[i]))C2298.diversi++;}
+          /* [giro 2483 · PO-2710] il testimone porta una COPIA dei conti, non C2298: C2298.s e C2298.l tenevano viva la scena chiusa (con il suo
+             renderer) finche' un'altra scena dello stesso nome non la sostituiva. Rosso __CPM_NO_G2482 (= C2298 come prima). */
+          const k2483=(opts&&opts.nome)||'?';if(window.__CPM_NO_G2482)W[k2483]=C2298;else{let t=W[k2483];if(!t||!t.t2483)t=W[k2483]={t2483:1,l:{length:0}};t.giri=C2298.giri;t.rifatti=C2298.rifatti;t.diversi=C2298.diversi;t.l.length=l.length;}}}
       else s.traverse(visita);}catch(_e){}
     if(pB)pB.call(this,r,s,c,t);};
   scene.onAfterRender=function(r,s,c){for(let i=0;i<L.length;i+=2)L[i].intensity=L[i+1];L.length=0;if(pA)pA.call(this,r,s,c);};
