@@ -2379,6 +2379,7 @@
     "polo-2872": "node polo-2872.mjs",
     "mani-staff-2873": "node mani-staff-2873.mjs",
     "murale-piedi-2874": "node murale-piedi-2874.mjs",
+    "vivaio-stacco-2875": "node vivaio-stacco-2875.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

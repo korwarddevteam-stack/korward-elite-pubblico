@@ -850,3 +850,10 @@ La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 c
 - Correzione (src/16, `_busto2874`): dalla clip si tolgono bacino e gambe, restano quelle della posa da fermo. L'eroe tiene le mani lungo i fianchi col gomito un po' piegato (era del tutto dritto). Rosso `__CPM_NO_G2874`.
 - Misura: verde 6 corpi, 0 strisce; rosso 5 corpi su 6, massimo 16 cm. `npm run murale-piedi-2874`; volta-2628 verde.
 - Foto: docs/sviluppo/murale-piedi-2874-prima-dopo.jpg
+
+## Giro 2875 / PO-3102: vivaio, due inquadrature diverse
+- Difetto: il ragazzino che corre e lui cresciuto erano ripresi quasi dallo stesso punto (21 cm di differenza): allo stacco l'eroe, prima tagliato a meta' sul bordo, compariva di colpo dall'altra parte.
+- Correzione (src/16, scena vivaio): la prima ripresa e' bassa, ad altezza di bambino, dal lato opposto all'eroe, e accompagna la corsa. Il ragazzo arriva gia' girato: da fermo i piedi non ruotano piu'. Rosso `__CPM_NO_G2875`.
+- Misura: verde ai tre livelli, camera 3,28 m, eroe fuori quadro prima dello stacco, piedi 0 cm; rosso 0,21 m ed eroe nel quadro. `npm run vivaio-stacco-2875`; vivaio-piedi-2837 verde.
+- L'accademia e' stata guardata: li' lo stacco e' coperto dai ragazzi che passano davanti alla camera, non si tocca.
+- Foto: docs/sviluppo/vivaio-stacco-2875-prima-dopo.jpg
