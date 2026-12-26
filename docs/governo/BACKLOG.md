@@ -1099,6 +1099,12 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3018 | 25/12 | giro 2791: riunione tecnica: bocca, volti, piedi dei seduti | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
 | PO-3043 | 25/12 | giro 2816: il campetto dove l eroe ha cominciato | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
 | PO-3045 | 25/12 | giro 2818: tiro al volo da cross con la camera dietro l eroe | giro (treno 25/12) | FATTO — su main con la 7.999.727 (25/12) | — | — | — | — |
+| PO-3013 | 25/12 | giro 2786: il compagno largo non sta addosso al tiratore | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3014 | 25/12 | giro 2787: il compagno non sta addosso all eroe nelle scene di tiro | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3050 | 25/12 | giro 2823: basetta dei rasati senza macchia | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3051 | 25/12 | giro 2824: angolo della mandibola del colore della barba | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3057 | 25/12 | giro 2830: i tifosi della parata hanno volti diversi | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3058 | 25/12 | giro 2831: niente selfie senza telefono nella parata | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
