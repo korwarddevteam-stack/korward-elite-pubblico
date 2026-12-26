@@ -35322,7 +35322,9 @@ const S94=sr.current;let q94=S94._t1894;
                    Punizione e rigore (bersaglio dentro i pali, uscita a meno di 1,05 m dal palo: misurato) restano com'erano. */
                 sr.current._z367=null;/* il punto deciso vale per questa sola conclusione */
                 const _alto65=!!(sr.current._alto1165&&sr.current._alto1165.k===P.hlSitKey);
-                if(_isShotHL&&_c1407(P)){
+                const _x28=sr.current._x3028&&sr.current._x3028.k===P.hlSitKey?sr.current._x3028:null;
+                if(_x28){hlPostVX=Math.max(5,_x28.vx);hlPostVZ=_x28.vz;hlPostVY=clamp(_x28.vy,-14,4);sr.current._w1165={k:P.hlSitKey,f:_x28.g,rimb:0,alto:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:null};}/* [giro 3028] il cross lungo prosegue oltre il fondo */
+                else if(_isShotHL&&_c1407(P)){
                   /* [giro 1407 PO-1634, rosso __CPM_NO_G1407] LA DEVIAZIONE IN ANGOLO LA FA IL PORTIERE. Il riquadro e la cronaca dicono «Respinta in corner»,
                      «Deviata in angolo», ma l'esito corner su tiro e colpo di testa era trattato come un tiro fuori: niente tuffo (il cancello del 6.4.1 lo
                      escludeva), e col bersaglio dentro i pali la respinta del 7.514 lo rimandava in campo. MISURATO (gi9 volee, gi64 testa, esito corner,
@@ -36125,7 +36127,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            if(sr.current._ok640!=null&&sr.current._ok640===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G640))_tx83=ball.position.x;/* [giro 640] dopo l'intercetto il pallone non scivola verso un punto d'assestamento (misurato: gi111 da x 43,4 a 38 con l'intercettore che lo inseguiva): resta dove il difensore l'ha fermato, e lui lo raccoglie */
            if(sr.current._corto2031!=null&&sr.current._corto2031.k===P.hlSitKey&&P.hlOutcomeKind==='saved'&&!_wide83&&!P.hlDef)_tx83=Math.max(_tx83,sr.current._corto2031.x);/* [giro 2031] il punto fisso d'assestamento (x 39) stava 4 u davanti al portiere: su un tiro da vicino la respinta scappava oltre la sua portata e lui restava a guardarla. Ora si ferma a 1,6 u e la raccoglie (giro 1687) */
            if(sr.current._sv1275===P.hlSitKey&&!_wide83&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G1275))_tx83=Math.max(_tx83,AWAY_GOAL_X-7);/* [giro 1275 PO-1502, rosso __CPM_NO_G1275] LA PARATA DEL TIRO DEL COMPAGNO NON ROTOLA FUORI DALL'AREA. Su un assist (hlType «pass») il tiro del compagno parato si assestava come un passaggio, a playerX+16 col tetto di 74: misurato in partita vera (seme 77, «Servi THORNTON libero») il pallone respinto andava da x 94 a x 74,3 logici, 19 u, rotolando da solo fino al limite dell'area. Ora si assesta dove si assesta la parata di un tiro dell'eroe (AWAY_GOAL_X-7, x 89 logico). */
-           const _w1165=_wide83&&_sf83&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
+           const _w1165=_wide83&&(_sf83||!!(sr.current._x3028&&sr.current._x3028.k===P.hlSitKey))&&!P.hlDef&&sr.current._w1165&&sr.current._w1165.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G1165);
            if(_w1165){/* [giro 1165] il tiro fuori prosegue oltre la linea fino al cartellone di fondo, e non rientra in campo */
              const W=sr.current._w1165;ball.position.x+=hlPostVX*aDt;hlPostVX*=(1-aDt*(W.f?(ball.position.y>0.35?0.1:1.2):(ball.position.y>0.35?0.35:1.4)));if(!W.f&&!W.alto&&ball.position.x>GOAL_LINE_X)hlPostVZ*=Math.max(0,1-aDt*6);/* oltre la linea il largo non scivola lungo il fondo (tiri-367: tetto 1,2 m) */
              /* [giro 1442 PO-1669 — rosso __CPM_NO_G1442] LA PUNIZIONE FUORI NON SI ALLARGA DOPO L'ARCO. punizione-746 rosso sul treno grande dal
@@ -37742,6 +37744,19 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               {const g=sr.current._g1855;if(g&&g.mira&&g.fatto&&g.m===_bm87&&ballArcDur>0.55){_bm87._rea42={k:P.hlSitKey,x:ballArcTgtX,z:ballArcTgtZ};_bm87._ctx=ballArcTgtX;_bm87._ctz=ballArcTgtZ;sr.current._tardi28={k:P.hlSitKey,f:_via28};return _bm87;}}
               return _via28();});}
             if(typeof window!=='undefined'&&window.__CPM_REC1287){try{(window.__CPM_G1287=window.__CPM_G1287||[]).push({k:P.hlSitKey,b:[+_bx87.toFixed(1),+_bz87.toFixed(1)],orig:_o87,tgt:[+ballArcTgtX.toFixed(1),+ballArcTgtZ.toFixed(1)],cut:+_cut87.toFixed(1),dif:_bm87?+_bd87.toFixed(1):null});}catch(_e){}}}
+          /* [giro 3028 PO-3255, rosso __CPM_NO_G3028, guardiano cross-lungo-3028] IL CROSS SBAGLIATO VOLA OLTRE TUTTI ED ESCE. MISURATO (caccia-2543, seme 930 azione 5,
+             «Cross sul secondo palo», esito fuori): il pallone cadeva in mezzo all'area sul bersaglio del cross riuscito, si spegneva da 21 a 2,5 u/s a un metro e mezzo dalla
+             porta col portiere fermo a guardarlo, e poi scivolava di lato da solo per uscire. Ora il cross fuori e' lungo: passa sopra le teste, supera il secondo palo ed
+             esce sul fondo con la velocita' del volo (la corsa oltre la linea e' quella del tiro fuori, giro 1165). Esito e probabilita' non cambiano. */
+          sr.current._x3028=null;
+          if((t==="cross"||(_con1861&&!/short/.test(P.hlVariant||"")))&&ballArcActive&&!P.hlDef&&P.hlSuccess!==true&&(_con1861?/^(out|wide)$/:/^(out|wide|overhit|missed)$/).test(P.hlOutcomeKind||"")&&ball&&!(typeof window!=='undefined'&&window.__CPM_NO_G3028)){
+            const _bx=ball.position.x,_bz=ball.position.z,_h=(Math.abs(hashStr(String(P.hlSitKey)+"|x3028"))%1000)/1000,_sg=Math.abs(_bz)>6?-Math.sign(_bz):(ballArcTgtZ<0?-1:1);
+            ballArcTgtX=GOAL_LINE_X+0.4;ballArcTgtZ=_sg*(7.5+3.5*_h);ballArcTgtY=1.1+0.8*_h;
+            const _l=Math.hypot(ballArcTgtX-_bx,ballArcTgtZ-_bz);ballArcDur=clamp(_l/21,0.6,2.2);ballArcProf=null;ballArcH=Math.max(1.6,1.35*ballArcDur*ballArcDur);
+            crossRcvMesh=null;if(sr.current._g364&&sr.current._g364.k===P.hlSitKey)sr.current._g364.arr=null;
+            sr.current._x3028={k:P.hlSitKey,vx:(ballArcTgtX-_bx)/ballArcDur,vz:(ballArcTgtZ-_bz)/ballArcDur,vy:(ballArcTgtY-ball.position.y-4*ballArcH)/ballArcDur,g:clamp(8*ballArcH/(ballArcDur*ballArcDur),9,22)};}
+          /* [giro 3028] e la punizione messa in area non va piu' forte di un cross vero: misurato 42 u/s (150 km/h, gi14), ora al piu' 25 in media */
+          if(_con1861&&ballArcActive&&!P.hlDef&&ball&&!(typeof window!=='undefined'&&window.__CPM_NO_G3028))ballArcDur=Math.max(ballArcDur,Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z)/25);
           /* [giro 715 PO-942, rosso __CPM_NO_G715] MISURATO (misura-715, cross forzati a gol, corpi accesi): sul cross il portiere avversario
              restava FERMO per tutto il volo (z -2,0 -> -1,7 con il pallone che attraversava l'area da z -20 a +5,3) e il tuffo partiva solo
              all'incornata: al contatto la clip era a 0,36 s, cioe' in piedi (stacco della clip a 0,8 s). Qui si registra dove va il cross:

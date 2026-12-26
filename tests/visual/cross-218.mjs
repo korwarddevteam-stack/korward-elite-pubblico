@@ -44,7 +44,7 @@ for (const rosso of [false, true]) {
     await ctx.close(); }
   /* parte 3: 3D, scena forzata in partita vera */
   { const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-    await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; window.__CPM_REC = true; if (r) window.__CPM_NO_CROSS218 = 1; localStorage.setItem('cpm-match-speed', '4'); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+    await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; window.__CPM_REC = true; if (r) { window.__CPM_NO_CROSS218 = 1; window.__CPM_NO_G3028 = 1; /* il 3028 da solo porta gia' fuori il cross sbagliato */ } localStorage.setItem('cpm-match-speed', '4'); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
     await page.goto(URL0, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
     try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
