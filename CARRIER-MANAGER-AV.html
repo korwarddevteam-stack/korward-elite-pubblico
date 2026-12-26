@@ -95009,8 +95009,8 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
 /* ---- 3001 · i provini: la vigilia e l'esito ---- */
 function Vigilia3001({n,casa,ospite,stadio,cielo,ora,onGioca,onSolo,testi,onStudia,guardia}){const nomi=["Primo provino","Secondo provino","Ultimo provino"];
   const S=t=><div style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><div style={{display:"flex",justifyContent:"center",filter:"drop-shadow(0 8px 14px rgba(0,0,0,.5))"}}><TeamBadge team={t} size={104}/></div><div style={{...fsTV(FS.subhead,FW.bold),lineHeight:1.15,marginTop:10,color:TINTE.testo,overflowWrap:"anywhere"}}>{t.name||t.n}</div></div>;
-  return(<div onClickCapture={guardia}><Scena3000 cpm="vigilia3001" luogo="stadio" club={_GRANATA3000} passo={n+1} tot={3} occhiello={nomi[n]||nomi[2]} titolo={["Fatti vedere","Conferma chi sei","Convincili adesso"][n]||"Fatti vedere"}
-    sotto={n===0?"Gli osservatori guardano gol, assist e voto. Dopo tre provini arrivano i club.":n===1?"Ti hanno notato. Ancora una prova così e i club si muovono.":"È l'ultima occasione prima delle offerte."}
+  return(<div onClickCapture={guardia}><Scena3000 cpm="vigilia3001" luogo="stadio" club={_GRANATA3000} passo={n+1} tot={3} occhiello={nomi[n]||nomi[2]} titolo={["Fatti vedere","Lascia il segno","Convincili adesso"][n]||"Fatti vedere"}
+    sotto={n===0?"Gli osservatori guardano gol, assist e voto. Dopo tre provini arrivano i club.":n===1?"Gli osservatori sono tornati: contano ancora gol, assist e voto.":"È l'ultima occasione prima delle offerte."}
     sopra={<div style={{width:"100%",display:"flex",alignItems:"flex-start",gap:SP.sm,margin:"auto 0"}}>{S(casa)}<span aria-hidden="true" style={{...fsTV(FS.h,FW.black),color:TINTE.oro,marginTop:38}}>VS</span>{S(ospite)}</div>}
     piede={<><Tasto3000 cpm="gioca-336" onClick={onGioca} sotto={testi.gioca}>Gioca la partita</Tasto3000>
       {onSolo&&<Tasto3000 secondo cpm="solo-243" dati={{"data-pesante213":""}} onClick={onSolo} sotto={testi.solo}>Gioca solo i momenti salienti</Tasto3000>}
