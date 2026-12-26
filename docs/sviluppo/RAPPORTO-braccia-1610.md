@@ -857,3 +857,10 @@ La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 c
 - Misura: verde ai tre livelli, camera 3,28 m, eroe fuori quadro prima dello stacco, piedi 0 cm; rosso 0,21 m ed eroe nel quadro. `npm run vivaio-stacco-2875`; vivaio-piedi-2837 verde.
 - L'accademia e' stata guardata: li' lo stacco e' coperto dai ragazzi che passano davanti alla camera, non si tocca.
 - Foto: docs/sviluppo/vivaio-stacco-2875-prima-dopo.jpg
+
+## Giro 2876 / PO-3103: le sedie della riunione tecnica
+- Difetto: lo schienale era fatto di cinque assicelle dritte affiancate; da dietro, l'inquadratura di tutta la riunione, il bordo faceva gradini di quasi 2 cm.
+- Correzione (src/16): guscio curvo in un pezzo con gli angoli tondi, fascia del club sulla stessa curva, seduta con gli angoli tondi. Rosso `__CPM_NO_G2876`.
+- Misura: gradino massimo 0,1 mm (rosso 18,5). `npm run sedie-2876`.
+- Infermeria: cinque visi guardati, pelle a posto. Il controllo infermeria-pelle-2506 era rosso perche' confrontava due mediane di visi diversi: ora confronta lo stesso viso nei due bracci, soglie invariate.
+- Foto: docs/sviluppo/sedie-2876-prima-dopo.jpg
