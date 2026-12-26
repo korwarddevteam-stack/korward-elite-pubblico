@@ -24478,8 +24478,13 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             const eA=A.proc===hero,eB=B.proc===hero;const _pA=!_no2270()&&A._isGk&&!eB&&!B._isGk,_pB=!_no2270()&&B._isGk&&!eA&&!A._isGk;/* [giro 2270] un compagno che gli passava accanto lo spostava di 0,15 u e lo rimetteva a posto in un fotogramma: cede chi passa */const gA=(A._y96||_pA)&&!eB?1:0,gB=(B._y96||_pB)&&!eA?1:0;const kA=_gk11?(eA?1:0):(eA?0:(eB?1:gA!==gB?gB:0.5)),kB=_gk11?(eB?1:0):(eB?0:(eA?1:gA!==gB?gA:0.5));
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
           if(!mv)break;}
-        if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&P.matchPhase==='hl_result'&&P.hlType==='shot'&&!P.hlDef){const e=_L96.find(a=>a.proc===hero);if(e){let d=99;(sr.current.players||[]).forEach((pp,ii)=>{const q=(P.allPlayers||[])[ii];if(!pp||!q||q.team!=='away'||q.gk)return;const a=_L96.find(x=>x.proc===pp.mesh);if(a&&!a._gName)d=Math.min(d,Math.hypot(a._sx96-e._sx96,a._sz96-e._sz96));});
-          const W=(window.__CPM_G2845=window.__CPM_G2845||[]);if(W.length<4000)W.push([P.hlSitKey,actType||'',ballArcActive?+ballArcT.toFixed(2):null,+d.toFixed(2)]);}}
+        /* [giro 2845, seconda parte] e non sta sul pallone: seme 833 h2, il marcatore a 0,3 u dal pallone, davanti ai piedi di chi calciava. Un avversario senza gesto resta ad
+           almeno 1,1 u dalla linea fra l'eroe e il pallone (che gli sta ai piedi, entro 2 u) */
+        if(_sp2845&&ball&&hero){const e=_L96.find(a=>a.proc===hero);if(e){const bx2=ball.position.x-e._sx96,bz2=ball.position.z-e._sz96,l2=bx2*bx2+bz2*bz2;if(l2>0.01&&l2<4)for(const a of _L96){if(!_sp2845.v.has(a.proc)||a._gName)continue;
+          const rx=a._sx96-e._sx96,rz=a._sz96-e._sz96,u=clamp((rx*bx2+rz*bz2)/l2,0,1);let px=rx-u*bx2,pz=rz-u*bz2,d=Math.hypot(px,pz);const m=1.1*_sp2845.w;if(d>=m)continue;if(d<0.02){px=-bz2;pz=bx2;d=Math.hypot(px,pz);a._sx96+=px/d*m;a._sz96+=pz/d*m;continue;}
+          a._sx96+=px/d*(m-d);a._sz96+=pz/d*(m-d);}}}
+        if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&P.matchPhase==='hl_result'&&P.hlType==='shot'&&!P.hlDef){const e=_L96.find(a=>a.proc===hero);if(e){let d=99,pd=99;(sr.current.players||[]).forEach((pp,ii)=>{const q=(P.allPlayers||[])[ii];if(!pp||!q||q.team!=='away'||q.gk)return;const a=_L96.find(x=>x.proc===pp.mesh);if(a&&!a._gName){d=Math.min(d,Math.hypot(a._sx96-e._sx96,a._sz96-e._sz96));pd=Math.min(pd,Math.hypot(a._sx96-ball.position.x,a._sz96-ball.position.z));}});
+          const W=(window.__CPM_G2845=window.__CPM_G2845||[]);if(W.length<4000)W.push([P.hlSitKey,actType||'',ballArcActive?+ballArcT.toFixed(2):null,+d.toFixed(2),+pd.toFixed(2)]);}}
         for(const a of _L96){a.root.position.x=a._sx96-(a._y96?a._y96[0]:0);a.root.position.z=a._sz96-(a._y96?a._y96[1]:0);}
       }}catch(_e96s){}
       /* [giro 2406 PO-2633 «parate irreali». Rosso __CPM_NO_G2406, guardiano tuffo-basso-2406] SUL PALLONE RASO IL TUFFO E' RASO. MISURATO: al contatto il
