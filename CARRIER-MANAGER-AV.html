@@ -24041,8 +24041,16 @@ function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G133
    intera coi corpi veri (90', 98 rifacimenti a versione invariata): 0 elenchi diversi da quello tenuto. Nel codice nessuno tocca
    `children` o `parent` a mano (add/remove/clear di three contano la versione). Rosso __CPM_NO_G2195 (= prudenza di prima), guardiano
    elenco-2195 (sotto il banco confronta l'elenco tenuto con una visita completa). */
+/* [giro 2973 · PO-3200] UNA VISITA SOLA PER TRE ELENCHI. Quando la scena cambia forma (dopo un gol, un volto nuovo) controllo texture, ombre e
+   maglie scheletrate rifacevano ognuno il proprio elenco visitando tutti i 13.500 nodi, spesso nello stesso fotogramma (CPU x4: 85 ms in 14 s
+   di esultanza). Ora il primo che chiede fa la visita e gli altri prendono l'elenco pronto, finche' la versione non cambia: stessi elenchi,
+   stesso ordine. Nessuno li modifica. L'elenco sta appeso alla scena e muore con lei. Rosso __CPM_NO_G2973, guardiano visita-2973. */
+const _W2973={visite:0,chieste:0};
+function _liste2973(scene){_W2973.chieste++;let L=scene._l2973;const no=typeof window!=='undefined'&&window.__CPM_NO_G2973;
+  if(no||!L||L.v!==_VER1338){const m=[],lu=[],sk=[];_W2973.visite++;scene.traverse(o=>{if(o.material)m.push(o);else if(o.isLight)lu.push(o);if(o.isSkinnedMesh)sk.push(o);});L={v:_VER1338,m,lu,sk};if(!no)Object.defineProperty(scene,'_l2973',{value:L,enumerable:false,writable:true,configurable:true});}
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_W2973=_W2973;if(window.__CPM_CTRL2973){const m=[],lu=[],sk=[];scene.traverse(o=>{if(o.material)m.push(o);else if(o.isLight)lu.push(o);if(o.isSkinnedMesh)sk.push(o);});const u=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);_W2973.prove=(_W2973.prove|0)+1;if(!(u(m,L.m)&&u(lu,L.lu)&&u(sk,L.sk)))_W2973.diversi=(_W2973.diversi|0)+1;}}}catch(_e){}return L;}
 function _conMateriale1338(scene,C){/* C: {v,g,l} cache per scena */const _p2195=(typeof window!=='undefined'&&window.__CPM_NO_G2195);if(C.l&&C.v===_VER1338&&(!_p2195||(C.g++%8)!==0))return C.l;
-  const l=[];scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_C2195=C;}catch(_e){}return l;}
+  const l=_p2195?[]:_liste2973(scene).m;if(_p2195)scene.traverse(o=>{if(o.material)l.push(o);});C.l=l;C.v=_VER1338;C.g=1;C.rifatti=(C.rifatti|0)+1;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_C2195=C;}catch(_e){}return l;}
 /* [giro 1407 PO-1634] esito «corner» su tiro, colpo di testa, punizione o rigore dell'eroe = deviazione del portiere (rosso __CPM_NO_G1407) */
 /* [giro 1408 PO-1635] per ogni clip di presa: [istante delle mani al pallone, istante in cui fermarsi col pallone stretto], misurati sulle clip
    a corpo fermo (quota delle mani ogni 0,1 s): gk-high-catch mani in alto 1,0-1,3 e poi cade all'indietro; catch-3 salta, mani in alto a 1,6,
@@ -24117,7 +24125,7 @@ function _aggiorna1950(scene){if(scene.matrixAutoUpdate)scene.updateMatrix();
 function _ombre2197(renderer,scene,camera,R){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2197)return false;const SM=renderer.shadowMap;if(!SM||!SM.enabled||SM.autoUpdate!==true)return false;
   let W=SM._w2197;if(!W){W={n:0};const f=SM.render;Object.defineProperty(SM,'_w2197',{value:W,enumerable:false});SM.render=function(L){if(this.enabled&&(this.autoUpdate||this.needsUpdate)&&L&&L.length)W.n++;return f.apply(this,arguments);};
     try{renderer.domElement.addEventListener('webglcontextrestored',()=>{W.n++;});}catch(_e){}}
-  const C=R.o2197||(R.o2197={sg:null,n:-1,fot:0,rif:0});if(!C.l||C.v!==_VER1338){const l=[],lu=[];scene.traverse(o=>{if(o.material)l.push(o);else if(o.isLight)lu.push(o);});C.l=l;C.lu=lu;C.v=_VER1338;C.sg=null;}
+  const C=R.o2197||(R.o2197={sg:null,n:-1,fot:0,rif:0});if(!C.l||C.v!==_VER1338){const L=_liste2973(scene);C.l=L.m;C.lu=L.lu;C.v=_VER1338;C.sg=null;}
   const A=[];let din=false;const vis=o=>{for(let x=o;x;x=x.parent){if(!x.visible)return false;if(x===scene)return true;}return false;};const mat=e=>{for(let i=0;i<16;i++)A.push(e[i]);};
   A.push(SM.type,camera.layers.mask);
   for(let i=0;i<C.lu.length;i++){const L=C.lu[i];if(!L.castShadow||!L.shadow||!vis(L))continue;const S=L.shadow,c=S.camera;if(S.autoUpdate===false)return false;
@@ -24148,7 +24156,7 @@ function _leggeri2232(avs,camera,H,eroe){const F=[];try{_W2232.corpi=_W2232.legg
 function _ridai2232(F){for(let i=0;i<F.length;i+=2)F[i].geometry=F[i+1];}
 const _FINE3045={t:0,pr:0};/* [giro 3045] fine dell'ultimo disegno 3D, ultima definizione usata */
 function _disegna1525(renderer,scene,camera,R){/* R: cache per scena {v,l} delle maglie scheletrate */
-  const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){const l=[];scene.traverse(o=>{if(o.isSkinnedMesh)l.push(o);});R.l=l;R.v=_VER1338;}
+  const on=_g1525();if(on||R.l){if(!R.l||R.v!==_VER1338){R.l=_liste2973(scene).sk;R.v=_VER1338;}
     for(let i=0;i<R.l.length;i++){const o=R.l[i];if(!o._c1525)Object.defineProperty(o,'_c1525',{value:1,enumerable:false,writable:true});o.frustumCulled=on;}
     if(!on)R.l=null;}
   _FR1525++;_W1525.ultimo=_W1525.saltate;_ATT1525=on?1:0;const _au1950=scene.autoUpdate,_m1950=_au1950&&_g1950();if(_m1950){_aggiorna1950(scene);scene.autoUpdate=false;}/* [giro 1957 · PO-2184] il testimone del giro 1999 scrive SOLO quando e' armato: prima la seconda meta' stava fuori dall'if, lanciava un'eccezione a ogni render e allocava un vettore (CPU x4, gi14: _disegna1525 10 ms per fotogramma, JS in scelta 77,7 -> 64,4 ms). Rosso __CPM_NO_G1957 = codice della 7.999.689. Guardiano npm run disegno-1957. */try{if(typeof window!=='undefined'){const W1999=window.__CPM_ST1999;if(W1999){if(W1999.ph===2)W1999.rc=[+camera.position.x.toFixed(1),+camera.position.y.toFixed(1),+camera.position.z.toFixed(1),+camera.fov.toFixed(0)];const _d=new THREE.Vector3();camera.getWorldDirection(_d);W1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}else if(window.__CPM_NO_G1957){const _d=new THREE.Vector3();camera.getWorldDirection(_d);window.__CPM_ST1999.dir=[+_d.x.toFixed(2),+_d.z.toFixed(2)];}}}catch(_e){}const _o2197=_m1950&&_ombre2197(renderer,scene,camera,R);try{renderer.render(scene,camera);}finally{_ATT1525=0;if(_m1950)scene.autoUpdate=_au1950;if(_o2197)_ombre2197fine(renderer,R);}
