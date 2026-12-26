@@ -1872,6 +1872,86 @@ function filtraCoriTitolo236(pool,player,context,alt){if(!Array.isArray(pool)||(
 function momentoPiazzato224(parola,em){return _g224x()?("⚽ Tuo gol su "+parola+" "+al2797(em)+"'"):("⚽ Tuo "+parola+" "+al2797(em)+"'");}
 /* nel filo le etichette non sono in maiuscolo: vale per le quattro schede e per il piede, la testata del risultato resta quella della diretta */
 const POST2797='[data-scheda200] [style*="uppercase"]:not([data-cpm="post-v2"] *),[data-cpm="piede202"] [style*="uppercase"]{text-transform:none!important;letter-spacing:.2px!important}';
+/* [giri 2990-2994 · PO-3217/3221 · Antonio 26/12 «Rivedi il post partita, troppe schermate...più sintetica e figa»] IL FISCHIO FINALE IN UNA SCHERMATA.
+   Nel filo le quattro schede (PO-385/461/488/490) diventano una pagina sola che sta nello schermo: risultato e marcatori, il tuo volto e il tuo voto,
+   gol, assist e posto in classifica, un titolo di giornale, una frase del mister, la prossima partita e UN tasto per tornare alla Home. Tutto il resto
+   (tabellino, giornali, classifica) sta dietro «Tutti i dettagli», facoltativo. Riceve dati gia' pronti (`d`): non calcola e non salva niente.
+   Se lo spazio non basta (telefono basso, testo grande) si stringe da sola a gradini: prima se ne va il mister, poi il giornale, poi la prossima: tutto
+   resta nei dettagli. Rosso __CPM_NO_G2990 = le quattro schede. Guardiano fischio-2990. */
+const _g2990=()=>typeof _F2794==='function'&&_F2794()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2990);
+const virg2990=(t)=>_g2990()?String(t).replace(".",","):t;/* una virgola sola: nel dopo partita convivevano 7,5 · 7.3 · 10.0 */
+const voto2990=(v)=>(Math.round((+v||0)*10)/10).toFixed(1).replace(".",",");
+const CSS2990='@keyframes f2990su{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@keyframes f2990pop{0%{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}@keyframes f2990gira{to{transform:rotate(360deg)}}@keyframes f2990cade{0%{transform:translateY(-6vh) rotate(0)}100%{transform:translateY(106vh) rotate(620deg)}}@media (prefers-reduced-motion:reduce){.f2990 *{animation:none!important}}';
+/* il numero sale da 0 al suo valore in 0,9 s: chi non vuole movimento lo vede subito fermo */
+/* il busto non finisce con un taglio netto: sfuma in basso e sulle spalle */
+const SFUMA2990=["linear-gradient(180deg,#000 78%,transparent 99%)","linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)"];
+function Conta2990({v,fermo,dec}){const[x,setX]=useState(fermo?v:0);
+  useEffect(()=>{if(fermo){setX(v);return;}let id=0,t0=0;const passo=(t)=>{if(!t0)t0=t;const u=Math.min(1,(t-t0)/900);setX(v*(1-Math.pow(1-u,3)));if(u<1)id=requestAnimationFrame(passo);};id=requestAnimationFrame(passo);
+    const fine=setTimeout(()=>setX(v),1400);/* anche a pagina lenta il numero vero arriva */return()=>{cancelAnimationFrame(id);clearTimeout(fine);};},[v,fermo]);
+  return dec?voto2990(x):String(Math.round(x));}
+function Fine2990({d,onHome,onTutto}){
+  const fermo=riduciScossa909(),grande=testoGrande234(),[liv,setLiv]=useState(0),[mis,setMis]=useState(0),corpo=useRef(null),zona=useRef(null),nato=useRef(Date.now());
+  useEffect(()=>{setLiv(0);},[grande]);
+  React.useLayoutEffect(()=>{const c=corpo.current,z=zona.current;if(!c||!z)return;const m=()=>{if(c.scrollHeight>c.clientHeight+1){setLiv(l=>Math.min(4,l+1));return;}const k=Math.round(Math.min(z.clientHeight,z.clientWidth*0.5,240));setMis(q=>Math.abs(q-k)<3?q:k);};
+    m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(c);ro.observe(z);}return()=>{if(ro)ro.disconnect();};},[liv,grande]);
+  useEffect(()=>{const f=()=>setLiv(0);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+  /* chi stava ancora toccando lo schermo per andare avanti non esce senza aver visto niente */
+  const tocca=(f)=>()=>{if(Date.now()-nato.current>700)f();};
+  const c=(d.club&&d.club.c)||"#8e1f33",c2=(d.club&&d.club.c2)||"#f4f1ea",TONO={grande:TINTE.oro,vinta:TINTE.verde,pari:TINTE.sec,persa:TINTE.rosso}[d.tono];
+  const su=(n)=>fermo?undefined:"f2990su .45s cubic-bezier(.16,.9,.3,1) "+(n*0.09).toFixed(2)+"s both";
+  const riga={display:"flex",alignItems:"center",gap:10,padding:"8px 12px"},occhio={fontSize:FS.caption,color:TINTE.sec,lineHeight:1.25};
+  const lato=(t,k)=>(<><div style={{gridColumn:k?3:1,gridRow:1,display:"flex",justifyContent:"center"}}><TeamBadge team={t} size={liv>1?44:54}/></div>
+    <NomeSquadraRighe1304 cpm="f2990-nome" team={t} fb={k?"Ospiti":"Casa"} righe={2} style={{gridColumn:k?3:1,gridRow:2,...fsTV(FS.bodyLg,FW.bold),lineHeight:1.12,color:TINTE.testo,textAlign:"center",width:"100%"}}/>
+    <div data-cpm={"f2990-gol-"+(k?"dx":"sx")} style={{gridColumn:k?3:1,gridRow:3,fontSize:FS.small,lineHeight:1.3,color:TINTE.testo,opacity:.86,textAlign:"center",overflowWrap:"anywhere"}}>{(()=>{const L=k?d.golDx:d.golSx,n=liv>0?2:4;const V=L.slice(0,L.length>n?n-1:n),mio=x=>!!d.mio&&String(x).toLowerCase().startsWith(d.mio.toLowerCase()+" "),io=L.find(mio);if(io&&!V.includes(io))V[V.length-1]=io;/* i gol tuoi si vedono sempre */return <>{V.map((x,i)=><div key={i} style={mio(x)?{fontWeight:FW.bold,color:TINTE.oro}:undefined}>{x}</div>)}{L.length>n&&<div>{"e altri "+(L.length-n+1)}</div>}</>;})()}</div></>);
+  const cella=(k,v,l,extra)=>(<div key={l} data-cpm={"f2990-"+k} style={{flex:"1 1 0",minWidth:0,textAlign:"center",padding:"6px 2px",borderRadius:RAD.md,background:"rgba(13,15,20,.62)",border:"1px solid rgba(255,255,255,.12)"}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:3}}><b className="cpm-num" style={{...fsTV(FS.h,FW.black),color:TINTE.testo}}>{v}</b>{extra}</div><div style={{...occhio,color:TINTE.testo,opacity:.8}}>{l}</div></div>);
+  const freccia=(m)=>(<span data-cpm="f2990-mossa" role="img" aria-label={(m>0?"su di ":"giù di ")+Math.abs(m)} style={{display:"inline-flex",alignItems:"center",gap:1,fontSize:FS.small,fontWeight:FW.bold,color:m>0?TINTE.verde:TINTE.rosso}}><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d={m>0?"M6 1.500l5 8.500H1z":"M6 10.500L1 2h10z"} fill="currentColor"/></svg>{Math.abs(m)}</span>);
+  const righe=[
+    d.titolo&&liv<3?<div key="g" data-cpm="f2990-giornale" style={riga}><span style={{flexShrink:0,width:36,display:"flex",justifyContent:"center",color:TINTE.oro}}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v9a1.500 1.500 0 0 1-3 0M7 8.500h7M7 12h3v4H7zM12.500 12H14M12.500 15.500H14"/></svg></span><span style={{minWidth:0}}><span style={{display:"block",...occhio}}>{d.testata}</span><b style={{display:"block",...fsTV(FS.subhead,FW.bold),lineHeight:1.12,color:TINTE.testo}}>{d.titolo}</b></span></div>:null,
+    d.mister&&liv<2?<div key="m" data-cpm="f2990-mister" style={riga}><span style={{flexShrink:0,width:36,height:36,borderRadius:RAD.pill,overflow:"hidden",background:"#27303f"}}><Volto2797 tipo="mister" chiave={d.misterNome} tinta="#27303f" h={36}/></span><span style={{minWidth:0,fontSize:FS.body,lineHeight:1.3,color:TINTE.testo}}>«{d.mister}»</span></div>:null,
+    d.prossima&&liv<4?<div key="p" data-cpm="f2990-prossima" style={riga}><span style={{flexShrink:0,width:36,display:"flex",justifyContent:"center",color:TINTE.sec}}>{d.avv?<TeamBadge team={d.avv} size={32}/>:<Ico2797 k="calendario" d={24}/>}</span><span style={{minWidth:0}}><span style={{display:"block",...occhio}}>{d.prossimaL}</span><b style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.25,color:TINTE.testo}}>{d.prossima}</b></span></div>:null].filter(Boolean);
+  return(<section data-cpm="fine2990" data-tono={d.tono} data-liv={liv} className="f2990" aria-label="Fischio finale" style={{position:"fixed",inset:0,zIndex:60,overflow:"hidden",background:luogo2797("stadio",d.club)+" center top/cover no-repeat,"+TINTE.bg,color:TINTE.testo}}>
+    <style>{CSS2990}</style>
+    <span aria-hidden="true" style={{position:"absolute",inset:0,background:d.tono==="persa"?"linear-gradient(180deg,rgba(9,12,20,.80) 0,rgba(12,18,32,.62) 42%,rgba(9,12,20,.95) 78%)":"linear-gradient(180deg,rgba(9,12,20,.66) 0,rgba(9,12,20,.26) 44%,rgba(9,12,20,.92) 80%)"}}/>
+    {d.festa>0&&!fermo&&<span aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}>{Array.from({length:d.festa>1?26:14}).map((_,i)=><i key={i} style={{position:"absolute",top:0,left:((i*37+5)%100)+"%",width:7,height:12,borderRadius:2,background:[c,c2,TINTE.oro][i%3],animation:"f2990cade "+(3.2+(i%5)*0.6).toFixed(1)+"s linear "+((i%9)*0.28).toFixed(2)+"s 2 both"}}/>)}</span>}
+    <div style={{position:"relative",height:"100%",maxWidth:560,margin:"0 auto",boxSizing:"border-box",padding:"calc(10px + env(safe-area-inset-top,0px)) 14px calc(10px + env(safe-area-inset-bottom,0px))",display:"flex",flexDirection:"column"}}>
+      <div ref={corpo} style={{flex:"1 1 0",minHeight:0,overflowY:liv>=4?"auto":"hidden",display:"flex",flexDirection:"column",gap:8}}>
+        <header style={{textAlign:"center",flexShrink:0,animation:su(0)}}>
+          <div data-cpm="f2990-comp" style={{fontSize:FS.small,lineHeight:1.3,color:TINTE.testo,opacity:.85}}>{d.comp}</div>
+          <h2 data-cpm="f2990-esito" style={{margin:0,...fsTV(liv>1?FS.display:FS.displayLg,FW.black),lineHeight:1.02,color:TONO===TINTE.sec?TINTE.testo:TONO,textShadow:"0 3px 14px rgba(0,0,0,.55)",overflowWrap:"anywhere"}}>{d.esito}</h2>
+        </header>
+        <div data-cpm="f2990-risultato" style={{flexShrink:0,display:"grid",gridTemplateColumns:"minmax(0,1fr) auto minmax(0,1fr)",columnGap:8,rowGap:4,alignItems:"start",animation:su(1)}}>
+          {lato(d.casa,0)}
+          <div className="cpm-num" data-cpm="f2990-punti" aria-label={d.gs+" a "+d.gd} style={{gridColumn:2,gridRow:1,alignSelf:"center",...fsTV(FS.hero,FW.black),lineHeight:.9,color:TINTE.testo,whiteSpace:"nowrap",textShadow:"0 4px 18px rgba(0,0,0,.6)",animation:fermo?undefined:"f2990pop .55s ease-out .15s both"}}>{d.gs}<span style={{padding:"0 7px",opacity:.55}}>-</span>{d.gd}</div>
+          {d.rigori&&<div data-cpm="f2990-rigori" style={{gridColumn:2,gridRow:2,textAlign:"center",whiteSpace:"nowrap",lineHeight:1.1}}><span style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>rigori </span><b className="cpm-num" style={{...fsTV(FS.h,FW.black),color:TINTE.testo}}>{d.rigori}</b></div>}
+          {lato(d.ospiti,1)}
+        </div>
+        <div ref={zona} style={{flex:"1 1 0",minHeight:grande?128:118,display:"flex",alignItems:"flex-end",gap:6}}>
+          <div style={{position:"relative",flex:"0 0 "+(mis||150)+"px",height:mis||150,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+            {d.tono==="grande"&&<span aria-hidden="true" style={{position:"absolute",left:"50%",top:"50%",width:"150%",height:"150%",margin:"-75% 0 0 -75%",borderRadius:"50%",background:"repeating-conic-gradient(rgba(232,180,74,.34) 0 9deg,transparent 9deg 24deg)",WebkitMaskImage:"radial-gradient(circle,#000 20%,transparent 68%)",maskImage:"radial-gradient(circle,#000 20%,transparent 68%)",animation:fermo?undefined:"f2990gira 40s linear infinite"}}/>}
+            <span style={{position:"relative",filter:d.tono==="persa"?"saturate(.55) brightness(.82)":undefined,animation:su(2),marginBottom:-Math.round((mis||150)*0.07),WebkitMaskImage:SFUMA2990[0],maskImage:SFUMA2990[0]}}><span style={{display:"block",WebkitMaskImage:SFUMA2990[1],maskImage:SFUMA2990[1]}}><Volto2797 tipo="giocatore" chiave={d.nome} tinta={d.maglia} motivo={d.motivo} h={mis||150}/></span></span>
+          </div>
+          <div style={{flex:"1 1 0",minWidth:0,paddingBottom:4,animation:su(3)}}>
+            {d.voto!=null?(<><div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>Il tuo voto</div>
+              <div className="cpm-num" data-cpm="f2990-voto" data-voto={voto2990(d.voto)} aria-label={"Il tuo voto: "+voto2990(d.voto)} style={{...fsTV(liv>1||grande?FS.hero:Math.round(FS.hero*1.35),FW.black),lineHeight:.92,color:d.voto>=8?TINTE.oro:d.voto>=6?TINTE.testo:TINTE.rosso,textShadow:"0 4px 18px rgba(0,0,0,.6)"}}><Conta2990 v={d.voto} fermo={fermo} dec/></div>
+              <div data-cpm="f2990-giudizio" style={{...fsTV(FS.subhead,FW.bold),lineHeight:1.15,color:d.voto>=8?TINTE.oro:TINTE.testo}}>{d.giudizio}</div></>)
+              :<div data-cpm="f2990-fuori" style={{...fsTV(FS.h,FW.bold),lineHeight:1.12,color:TINTE.testo}}>Non sei entrato in campo</div>}
+            {d.minuti&&<div data-cpm="f2990-minuti" style={{fontSize:FS.small,lineHeight:1.3,color:TINTE.testo,opacity:.85}}>{d.minuti}</div>}
+          </div>
+        </div>
+        <div style={{flexShrink:0,display:"flex",gap:6,animation:su(4)}}>{d.voto!=null&&cella("golmiei",<Conta2990 v={d.gol} fermo={fermo||d.gol<2}/>,"Gol")}{d.voto!=null&&cella("assist",<Conta2990 v={d.assist} fermo={fermo||d.assist<2}/>,"Assist")}{d.pos!=null&&cella("posto",d.pos+"°",d.posL,d.mossa?freccia(d.mossa):null)}</div>
+        {righe.length>0&&<div style={{flexShrink:0,borderRadius:RAD.lg,background:"rgba(26,30,39,.92)",border:"1px solid "+TINTE.bordo,animation:su(5)}}>{righe.map((x,i)=><div key={i} style={i?{borderTop:"1px solid "+TINTE.bordo}:undefined}>{x}</div>)}</div>}
+      </div>
+      <button type="button" data-cpm="f2990-tutto" onClick={tocca(onTutto)} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,marginTop:4,border:0,background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Tutti i dettagli ›</button>
+      <button type="button" data-cpm="post-continua-v2" onClick={tocca(onHome)} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:54,border:0,borderRadius:RAD.lg,background:TINTE.testo,color:TINTE.bg,...fsTV(FS.subhead,FW.bold),cursor:"pointer"}}>{d.tasto}</button>
+    </div></section>);}
+/* una frase sola del mister, coerente col voto: nei dettagli resta il suo commento intero */
+function mister2990(o){const{vinta,pari,voto,gol,assist,mai,elim,nat}=o;
+  if(mai)return vinta?"Bella vittoria. Oggi eri in panchina: tieniti pronto.":"Oggi sei rimasto fuori. Allenati forte, il tuo momento arriva.";
+  if(elim)return voto>=7.5?"Usciamo, ma tu hai dato tutto.":"Usciamo dal torneo. Fa male, dobbiamo reagire.";
+  if(vinta)return voto>=8?(gol?"Giocate così ci portano lontano.":"Hai fatto girare tutta la squadra."):voto>=6.5?(gol||assist?"Bravo, sei stato decisivo.":"Buon lavoro, continua così."):"Abbiamo vinto, ma da te mi aspetto di più.";
+  if(pari)return voto>=7.5?"Un punto che porta la tua firma.":gol?"Il tuo gol vale un punto. Ci è mancato il secondo.":assist?"Il tuo assist vale un punto. Ci è mancato il secondo gol.":"Partita bloccata: serve più coraggio davanti.";
+  return voto>=7.5?"Tu ci hai provato fino alla fine.":gol?"Il tuo gol non è bastato. Dobbiamo fare meglio.":nat?"Serata storta. Torna al club e fatti trovare pronto.":"Sotto le aspettative. Domani si torna al lavoro.";}
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
     <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>{(icona?icona+" ":"")+String(titolo).toUpperCase()}</div>{children}</>);
@@ -4243,6 +4323,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{const v=window.__CPM_ATT703V;if(v)v.disegnata=performance.now();}catch(_e){}setPhase(dest);},0)));};
+  /* [giro 3024 · PO-3251, rosso __CPM_NO_G3024] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO. Chi ha provato la partita al buio (7.999.746, primo provino,
+     processore x4: 6,6 s di attesa) vedeva solo una barretta che pulsa e il «Lo sapevi?», e pensava che il gioco fosse bloccato. Sotto l'attesa il lavoro
+     e' in fila e si conta a pezzi (src/12 _w720): i modelli, i ventidue in campo, la panchina, la prova del primo fotogramma. Qui il passo vero e una
+     percentuale che non torna mai indietro; dentro ogni passo cresce coi pezzi fatti e si ferma al 97% finche' l'attesa non si toglie. */
+  const av3024Ref=useRef({max:0});
+  useEffect(()=>{try{window.__CPM_AV3024={n:{}};}catch(_e){}},[]);/* il conto parte con la partita: la scena nascosta del pre-partita (giro 1251) conta gia' */
+  const _av3024=(tick)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3024)return null;const n=((window.__CPM_AV3024||{}).n)||{};
+    const st=(n.prova|0)+(n.compila|0)+(n.texture|0)>0?3:(n.panchina|0)>0?2:(n.formazione|0)>0?1:0;const f=(x,m)=>1-Math.exp(-x/m);
+    const B=[4,22,58,74],S=[18,36,16,23],q=st===0?f(tick|0,16):st===1?f(n.formazione|0,12):st===2?f(n.panchina|0,5):f((n.prova|0)+(n.compila|0)+(n.texture|0),8);
+    const pct=Math.max(av3024Ref.current.max,Math.min(97,Math.round(B[st]+S[st]*q)));av3024Ref.current.max=pct;
+    const T=["Arrivano i giocatori","Le squadre si preparano","La panchina prende posto","Si accendono le luci dello stadio"];return {passo:st+1,pct,testo:T[st]+"…"};}catch(_e){return null;}};
   const avvia714Ref=useRef(null);avvia714Ref.current=_avvia703;const apri2814Ref=useRef(false);apri2814Ref.current=!!rit2812;/* [giro 2814] Invio con la scena aperta sulla pre-partita la salta, non apre le formazioni sotto */
   useEffect(()=>{if(!att703)return;const iv=setInterval(()=>{try{const ph=phaseRef.current;if(ph!=="walkout"&&ph!=="playing"&&ph!=="matchday"&&ph!=="formations"){setAtt703(null);return;}
       const glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
@@ -12645,6 +12736,43 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
         <div className="cpm-num" style={{fontSize:FS.h,fontWeight:FW.black,color:col||TH.text,lineHeight:1.1}}>{String(x).replace(".",",")}</div><div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.2}}>{l}</div></div>))}</div>}
       {(pr||mot)&&<div data-cpm="breve2238-prossima" style={{marginTop:celle.length?6:0,paddingTop:celle.length?6:0,borderTop:celle.length?"1px solid "+TH.divider:"none",fontSize:FS.small,lineHeight:1.35,color:TH.text,textAlign:"center"}}>{pr?(<><span style={{color:TH.muted}}>Prossima: </span><b>{pr.riga}</b></>):mot}</div>}
     </div>);};
+  /* il titolo del giornale sulla partita: una sorgente sola per la scheda dei giornali (in maiuscolo) e per la schermata unica */
+  const titolo2990=(n,fin)=>{const g=mStats.goals|0,a=mStats.assists|0;
+    return _drawShootout?(fin?(_shootoutWon?`Dal dischetto alla gloria: ${n} e compagni alzano la coppa`:`Finale persa ai rigori: ${n} e compagni secondi`):_shootoutWon?`Dal dischetto alla gloria: ${n} e compagni passano`:`Fuori ai rigori: ${n} e compagni eliminati`)
+      :winning?(g>=4?`Poker di ${n}!`:g>=2?`${n} show: ${g} gol`:g>=1?`${n} decide il match`:a>=1?`${n} illumina: ${a} assist`:"Vittoria di carattere"):(!winning&&!losing)?(g>=1?`${n} segna, finisce pari`:"Pareggio combattuto"):(g>=1?`${n} non basta`:"KO amaro");};
+  /* Sprint 113 — i momenti chiave della gara: nella scheda del voto, o (giro 2990) nella voce «Partita» dei dettagli */
+  const _momenti2990=()=>matchEvents.length>0&&<div style={{marginTop:10,textAlign:"left"}}>
+              {!det2990&&<div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:4}}>{typeof _F2794==='function'&&_F2794()?"Momenti chiave":"MOMENTI CHIAVE"}</div>}
+              <div data-cpm="momenti202" style={_g224()?{display:"flex",flexDirection:"column",gap:4}:_g202()?{columnCount:matchEvents.length>2?2:1,columnGap:12}:{display:"flex",flexDirection:"column",gap:3}}>{/* [giro 202] su due colonne (da tre momenti in su), in ordine di minuto: prima la sinistra poi la destra, righe compatte */}
+                {matchEvents.map((ev,i)=><div key={i} style={{display:"flex",gap:6,alignItems:_g202()?"baseline":"center",..._g202()?{lineHeight:1.25,gap:4,breakInside:"avoid",marginBottom:3}:{},fontSize:FS.caption,color:semTesto945(ev.type==="player_goal"||ev.type==="player_assist"?TH.success:ev.type==="opp_goal"?TH.danger:ev.type==="red"?"#f59e0b":TH.muted,TH.surface3)/* [7.976.0 A19] TH.success (#16a34a) su bianco misurava 3,30:1: l'inchiostro scurito della stessa famiglia e' #166534, 7,13:1. L'ambra del rosso (#f59e0b, 2,15:1) non era nel campione misurato ma era rossa lo stesso */}}>
+                  <span style={{fontSize:FS.caption,fontWeight:700,minWidth:22,color:TH.faint}}>{ev.min}'</span>
+                  <span>{via2549(2556)?String(ev.txt||"").replace(new RegExp("\\s+al "+ev.min+"'$"),"")/* [giro 2556] il minuto e' gia' a sinistra della riga */:ev.txt}</span>
+                </div>)}
+              </div>
+            </div>;
+  const [det2990,setDet2990]=useState(false);/* «Tutti i dettagli» aperti sopra la schermata unica */
+  const dati2990=()=>{const W=winning||(_drawShootout&&_shootoutWon),P=!W&&!losing&&!_drawShootout,mai=benchStart&&onBench&&!subbedOff,v=mai?null:_voto2238(),cl=player.club||{};
+    let c=null;try{c=rassegnaComp232(player,context,{mg:score.home|0,og:score.away|0,vinta:W,rig:_drawShootout,fase:mdEuroPhase,avv:(opponent&&(opponent.n||opponent.name))||""});}catch(_e){c=null;}
+    let pos=null,posL="In classifica",mossa=0;try{if(c&&c.tipo==="girone"&&c.io>=0){pos=c.io+1;posL="Nel girone";}
+      else if(context==="career"){const ord=t=>ordinaClassifica259(t||[],(a,b)=>(b.pts|0)-(a.pts|0)||((b.gd!=null?b.gd:(b.gf|0)-(b.ga|0))-(a.gd!=null?a.gd:(a.gf|0)-(a.ga|0)))||(b.gf|0)-(a.gf|0)),io=t=>t.findIndex(r=>r.id===cl.id||r.clubId===cl.id);
+        const i=io(ord(_dopo2238().tab)),k=(player.standings||[]).some(r=>(r.played|0)>0)?io(ord(player.standings)):-1;if(i>=0){pos=i+1;if(k>=0)mossa=k-i;}}}catch(_e){pos=null;}
+    /* la prossima e' la prima gara vera che trovi in calendario, di qualunque competizione; fuori dal campionato la dice la competizione */
+    let pr=null,prL="Prossima partita",avv=null;try{if(context==="career"){const wk=player.week||1,m=[...(player.calendar||[])].filter(m=>m&&!m.played&&(m.week|0)>wk).sort((a,b)=>(a.week|0)-(b.week|0))[0];
+        if(m){pr=(m.isHome!==false?"In casa":"In trasferta")+" contro "+(m.opponentName||"l'avversario");avv=CLUBS.find(q=>q.id===m.opponentId)||null;if(m.type)prL+=" · "+({cup:"Coppa Nazionale",euro:"Coppa europea",euro_group:"Coppa europea",nations:"Nazionale",national:"Nazionale",friendly:"Amichevole"}[m.type]||m.competition||"Coppa");}
+        else{prL="Campionato";pr=(c&&c.motivo)||null;}}
+      else if(c){if(c.prossima)pr=c.prossima.riga;else{pr=c.motivo;prL=c.comp;}}}catch(_e){}
+    const gruppo=L=>{const o=[];for(const x of L){const m=/^(.*) (\d+)'$/.exec(x);const k=m&&m[1]!=="Gol"&&o.find(q=>q[0]===m[1]);if(k)k[1].push(m[2]+"'");else o.push(m?[m[1],[m[2]+"'"]]:[x,[]]);}return o.map(([n,t])=>n+(t.length?" "+t.join(", "):""));};
+    const mc=marcatori1986(matchEvents,isMatchHome!==false,player.name,200),pw=(player.name||"").trim().split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w)),j=(player.journalists||[])[0];
+    const elim=!!(!W&&!P&&(context==="cup"||context==="euro_ko"||context==="euroMondiale_ko")),fest=ceremony&&!ceremony.light?testiFesta527(ceremony):null,nor=x=>{x=String(x||"");return x===x.toUpperCase()?x.charAt(0)+x.slice(1).toLowerCase():x;};
+    const min=benchStart?(mai?null:`Entrato al ${benchMinute}'`):sentOffRef.current||heroRedRef.current?"Espulso":subbedOff?`Sostituito al ${subOffMinRef.current}'`:null;
+    const col=(isMatchHome===false?scoreAwayCol:scoreHomeCol)||cl.c||"#8e1f33";
+    return{tono:v!=null&&v>=8&&!losing?"grande":W?"vinta":P?"pari":"persa",festa:W?(fest?2:v!=null&&v>=8?2:1):0,
+      esito:fest?nor(fest.titolo):_drawShootout?(_shootoutWon?"Vittoria ai rigori":"Sconfitta ai rigori"):W?"Vittoria":P?"Pareggio":"Sconfitta",comp:context==="trial"?"Provino":(fest&&fest.sotto?nor(fest.sotto):_compLabel+(!_leagueCtx&&_tvComp&&_tvComp.phase?" · "+_tvComp.phase:_roundLabel&&_leagueCtx?" · "+_roundLabel:"")),
+      casa:homeTeamObj,ospiti:awayTeamObj,gs:isMatchHome?score.home:score.away,gd:isMatchHome?score.away:score.home,golSx:gruppo(mc.sx),golDx:gruppo(mc.dx),rigori:(()=>{const q=_drawShootout&&soState&&soState.seq;if(!q)return null;const n=l=>q.filter(k=>k.side===l&&k.scored).length,h=n("H"),a=n("A");return isMatchHome!==false?h+"-"+a:a+"-"+h;})(),
+      nome:player.name,mio:pw[pw.length-1]||"",maglia:col,motivo:!_isNatCtx&&cl.c2&&String(col).toLowerCase()===String(cl.c).toLowerCase()&&typeof kitPatternFor==="function"&&kitPatternFor(cl)&&kitPatternFor(cl)!=="solid"?kitPatternFor(cl)+"|"+cl.c2:null,club:_isNatCtx?{c:col,c2:"#f4f1ea"}:cl,voto:v,giudizio:v==null?null:v>=9?"Prestazione storica":v>=8?"Che partita!":v>=7?"Buona partita":v>=6?"Sufficiente":"Giornata storta",minuti:min,gol:mStats.goals|0,assist:mStats.assists|0,pos,posL,mossa,
+      titolo:titolo2990(pw[pw.length-1]||player.name||"L'eroe",!!_isNeutralFinal),testata:(j&&(j.paper||j.name))||((typeof NEWSPAPERS!=="undefined"&&NEWSPAPERS[0]&&NEWSPAPERS[0].name)||"Sport Korward"),
+      mister:context==="trial"?null:mister2990({vinta:W,pari:P,voto:v||6,gol:mStats.goals|0,assist:mStats.assists|0,mai,elim,nat:_isNatCtx}),misterNome:(misterInPartita(player,context)||{}).name||"mister",
+      prossima:context==="trial"?null:pr,prossimaL:prL,avv,tasto:context==="trial"?"Vedi l'esito del provino":"Torna alla Home"};};
   const _nav200=()=>{const _t239=_tab239();const _T=_t239?[..._T200.slice(0,3),"Tabellone e prossima partita"]:_T200,_C=_t239?[..._C200.slice(0,3),"Tabellone"]:_C200;return(<div style={{flex:_g1648?"0 1 auto":"0 0 auto",minWidth:_g2240?96:0/* [giro 2240] i 4 puntini (24 px l'uno) finivano sotto «Torna alla Home» a 360 px */,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
     <div style={{display:"flex",alignItems:"center"}}>{_T.map((t,i)=>(<button key={i} type="button" data-cpm="puntino200" aria-label={"Scheda "+(i+1)+" di 4: "+t} aria-current={sk200===i?"step":undefined} onClick={()=>setSk200(i)}
       style={{width:24,height:28,border:"none",background:"transparent",padding:0,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{width:sk200===i?16:8,height:8,borderRadius:RAD.pill,background:sk200===i?TINTE.oro:TH.track,transition:"width .2s"}}/></button>))}</div>
@@ -13339,12 +13467,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             paddingTop:"calc(16px + env(safe-area-inset-top,0px))",paddingBottom:"calc("+(typeof _quadri2797==="function"&&_quadri2797()?"8%":"16px")+" + env(safe-area-inset-bottom,0px))",paddingLeft:20,paddingRight:20}}>
           <div aria-hidden="true" style={{color:"#f59e0b",fontSize:34,marginBottom:8,filter:"drop-shadow(0 0 14px rgba(245,158,11,0.7))"}}>🏟️</div>
           <div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:"#f59e0b",letterSpacing:2.5,textTransform:"uppercase",marginBottom:8}}>{att703.dest==="walkout"?"Si entra in campo":"Si comincia"}</div>
-          <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>
+          {(()=>{const a=_av3024(att703T);if(!a)return <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)",marginBottom:18}}>Prepariamo lo stadio e le squadre…</div>;
+            return <div data-cpm="avanz3024" style={{marginBottom:18}}><div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)"}}>{a.testo}</div><div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.6)",marginTop:4}}>Passo {a.passo} di 4 · {a.pct}%</div></div>;})()}
           {txt&&<div data-cpm="curiosita703" style={{maxWidth:340,width:"100%",boxSizing:"border-box",padding:"14px 16px",borderRadius:RAD.md,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(245,158,11,0.35)"}}>
             <div style={{fontSize:FS.caption,fontWeight:FW.black,color:"#f59e0b",letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Lo sapevi?</div>
             <div style={{fontSize:FS.body,color:"#fff",lineHeight:1.45}}>{txt}</div></div>}
-          <div style={{marginTop:18,width:120,height:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-            <div style={{height:"100%",width:"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,animation:"pulse 1.1s ease-in-out infinite alternate"}}/></div>
+          {(()=>{const a=_av3024(att703T);return <div style={{marginTop:18,width:a?200:120,height:a?6:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
+            <div data-cpm={a?"barra3024":undefined} style={{height:"100%",width:a?a.pct+"%":"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,transition:a?"width .4s ease-out":undefined,animation:a?undefined:"pulse 1.1s ease-in-out infinite alternate"}}/></div>;})()}
         </div>);})()}
       {phase==="matchday"&&!showScout&&(()=>{
         const mw=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
@@ -15000,10 +15129,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          corpo SCROLLABILE + bottone di conferma PINNATO in basso (sempre visibile e raggiungibile): committa il
          risultato via handleEnd. Prima la card poteva traboccare oltre il viewport (wrapper overflow:hidden) →
          bottone irraggiungibile → l'utente usciva dal tasto Home in alto perdendo la partita. */}
-      {phase==="ended"&&(
-        <div data-cpm="rassegna200" style={{display:"flex",flexDirection:"column",height:"100%",minHeight:0,width:"100%"}}>
+      {phase==="ended"&&_g2990()&&!det2990&&<Fine2990 d={dati2990()} onHome={handleEnd} onTutto={()=>{setSk200(0);setDet2990(true);}}/>}
+      {phase==="ended"&&(!_g2990()||det2990)&&(
+        <div data-cpm="rassegna200" data-det2990={det2990?"1":undefined} style={{display:"flex",flexDirection:"column",height:"100%",minHeight:0,width:"100%",...(det2990?{position:"fixed",inset:0,height:"auto",zIndex:60,background:TINTE.bg}:{})}}>
+        {det2990&&<><Testa2940 titolo="Tutti i dettagli" sotto={(isMatchHome?score.home:score.away)+"-"+(isMatchHome?score.away:score.home)+" · "+_compLabel} club={_isNatCtx?undefined:player.club} onClose={()=>setDet2990(false)}/>
+          {_g200()&&<div style={{padding:"10px 12px 0",flexShrink:0,width:"100%",maxWidth:900,margin:"0 auto",boxSizing:"border-box"}}><Tabs items={["Partita","Tu","Giornali",_tab239()?"Tabellone":"Classifica"].map((l,i)=>({id:i,label:l}))} value={sk200} onChange={setSk200}/></div>}</>}
         <div ref={scroll200Ref} style={{flex:1,minHeight:0,overflowY:"auto",WebkitOverflowScrolling:"touch",padding:isNarrow?"0":"0 0 4px"}}>
-        <Card style={{textAlign:"center",padding:"22px"}}>
+        <Card style={{textAlign:"center",padding:"22px",...(det2990?{padding:"12px",background:"transparent",border:"none",boxShadow:"none",maxWidth:900,margin:"0 auto"}:{})}}>
           {/* [7.95.0 collaudo PO «schermata post-partita ridondante + il "giornale" non sembra un giornale: comprimile
               in un'unica schermata giornale»] la 2ª schermata post-partita (rassegna stampa) è RIMOSSA (onMatchEnd →
               dashboard): il riepilogo ended È ora il GIORNALE — testata serif + data + TITOLONE derivato dal risultato. */}
@@ -15013,12 +15145,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             /* [giro 1563 PO-1790, rosso __CPM_NO_G1563] FINALE DECISA DAI RIGORI: il titolo diceva «PASSANO» su una coppa alzata ed «ELIMINATI» su una
                finale persa (misurato: finale del Mondiale persa 7-8, tabellone «ELIMINATI AI RIGORI»). In finale non c'e' un turno da passare. */
             const _fin1563=!!_isNeutralFinal&&!(typeof window!=='undefined'&&window.__CPM_NO_G1563);
-            const _hl=_drawShootout?(_fin1563?(_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI ALZANO LA COPPA`:`FINALE PERSA AI RIGORI: ${_hn} E COMPAGNI SECONDI`):_shootoutWon?`DAL DISCHETTO ALLA GLORIA: ${_hn} E COMPAGNI PASSANO`:`FUORI AI RIGORI: ${_hn} E COMPAGNI ELIMINATI`)
-              :winning?(_g>=4?`POKER DI ${_hn}!`:_g>=2?`${_hn} SHOW: ${_g} GOL`:_g>=1?`${_hn} DECIDE IL MATCH`:_a>=1?`${_hn} ILLUMINA: ${_a} ASSIST`:"VITTORIA DI CARATTERE"):(!winning&&!losing)?(_g>=1?`${_hn} SEGNA, FINISCE PARI`:"PAREGGIO COMBATTUTO"):(_g>=1?`${_hn} NON BASTA`:"KO AMARO");
+            const _hl=titolo2990(_hn,_fin1563).toUpperCase();/* [giro 2990] le parole stanno in titolo2990, le stesse della schermata unica */
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_G1563T=_hl;
             const _paper=((player.journalists||[])[0]&&(player.journalists[0].paper||player.journalists[0].name))||((typeof NEWSPAPERS!=="undefined"&&NEWSPAPERS[0]&&NEWSPAPERS[0].name)||"Sport Korward");
             const _serif="inherit";/* [23/09 POC — richiesta PO «uniforma la grafica come le altre schermate»] il carattere del gioco (Barlow), non piu' con grazie */
-            return(<div style={{margin:"-22px -22px 14px",padding:"14px 18px 12px",background:TH.card,borderBottom:`1px solid ${TH.divider}`,textAlign:"left"}}>
+            return(<div style={{margin:"-22px -22px 14px",padding:"14px 18px 12px",background:TH.card,borderBottom:`1px solid ${TH.divider}`,textAlign:"left",...(det2990?{margin:"0 0 12px",borderRadius:RAD.lg,border:"1px solid "+TH.divider}:{})}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",borderBottom:`1px solid ${TH.divider}`,paddingBottom:5,marginBottom:9}}>
                 <div style={{fontFamily:_serif,fontSize:FS.subhead,fontWeight:FW.black,letterSpacing:0.2,color:TH.text}}>📰 {_paper}</div>
                 <div style={{fontSize:FS.caption,color:TH.muted,letterSpacing:0.4,whiteSpace:"nowrap"}}>Stag. {player.season||1} · {(()=>{/* [giro 19 PO-244, collaudo 165 N4 — rosso __CPM_NO_GIORN244] «G.» e' la GIORNATA di campionato (dal calendario, come l'etichetta del turno), non la settimana: dopo una settimana senza campionato i due numeri divergono. Fuori dal campionato la fase sta gia' nella testata: qui si dice la settimana. */if(typeof window!=='undefined'&&window.__CPM_NO_GIORN244)return 'G. '+(player.week||1);const _m244=/^Giornata (\d+)/.exec(String(_roundLabel||''));return _m244?'G. '+_m244[1]:'Sett. '+(player.week||1);})()}</div>
@@ -15028,7 +15159,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           </div>
           <div data-scheda200="1" style={_v200(0)}>
           {_g253&&_solo166&&benchStart&&onBench&&!subbedOff&&(<div data-cpm="salienti-253-mai" role="status" style={{margin:"0 0 12px",padding:"10px 12px",borderRadius:RAD.md,background:TH.bgBlue,border:"1px solid "+TH.bdBlue,color:TH.text,fontSize:FS.small,lineHeight:1.45,textAlign:"left"}}>{/* [giro 253] partita a soli salienti partita dalla panchina e mai entrato: lo si dice chiaro */}<b>Non sei entrato in campo.</b> Il mister non ti ha fatto entrare: la partita è scorsa tutta in cronaca veloce, senza momenti salienti da giocare.</div>)}
-          {ceremony&&!ceremony.light&&_g202()&&(<div data-cpm="festa-v2" style={{margin:"-8px -8px 10px",padding:"8px 12px",borderRadius:RAD.md,background:TINTE.bg,boxShadow:"inset 0 0 0 1.5px "+TINTE.oro,position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:12,textAlign:"left"}}>{/* [giro 202] la festa in una banda sola: trofeo accanto al titolo, stesse tre righe */}
+          {!det2990&&ceremony&&!ceremony.light&&_g202()&&(<div data-cpm="festa-v2" style={{margin:"-8px -8px 10px",padding:"8px 12px",borderRadius:RAD.md,background:TINTE.bg,boxShadow:"inset 0 0 0 1.5px "+TINTE.oro,position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:12,textAlign:"left"}}>{/* [giro 202] la festa in una banda sola: trofeo accanto al titolo, stesse tre righe */}
             <div style={{fontSize:34,lineHeight:1,flexShrink:0,animation:"trophyRise 1s ease-out, trophyGlow 1.6s ease-in-out infinite 1s"}}>🏆</div>
             <div style={{minWidth:0}}>
               <div style={{fontSize:FS.h,color:TINTE.testo,letterSpacing:1,textShadow:"0 2px 8px rgba(0,0,0,0.4)",fontFamily:FONT_TV,fontWeight:800,lineHeight:1}}>{testiFesta527(ceremony).titolo}</div>
@@ -15048,7 +15179,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               CELEBRAZIONE scalata sull'importanza (coriandoli sui big win, curva citata; il titolo ha la sua cerimonia). */}
           {typeof _F2794==='function'&&_F2794()&&<style>{POST2797}</style>}
           <div data-scheda200="1" style={_v200(0)}>
-          {(()=>{
+          {!det2990/* [giro 2990] il risultato e' gia' nella schermata unica e nella testata */&&(()=>{
             const _hWon=winning||(_drawShootout&&_shootoutWon);
             const _hDrew=!winning&&!losing;
             const _celebTier=_hWon?((ceremony&&!ceremony.light)?3:(_isFinalKO||mw>=8)?2:(mw>=6||!!drby)?1:0):0;/* [7.42.0] la festa light non alza trofei */
@@ -15227,7 +15358,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _tipo={cup:"Coppa",euro:"Coppa europea",nations:"Nazionale",national:"Nazionale",friendly:"Amichevole"};
             const _riga=(i,k)=>{const r=_st[i];const io=i===_io;const zc=_zone(i);const gap=k>0&&i-_idx[k-1]>1;
               return(<React.Fragment key={i}>{gap&&<div aria-hidden="true" style={{textAlign:"center",color:TH.faint,fontSize:FS.caption,lineHeight:1,padding:"1px 0"}}>⋯</div>}
-                <div data-cpm={io?"classifica200-io":"classifica224-riga"} style={{display:"flex",alignItems:"center",gap:8,padding:"1px 6px",background:io?TH.surface2:"transparent",borderRadius:RAD.sm,boxShadow:zc?("inset 3px 0 0 "+zc):"none",fontSize:FS.small,fontWeight:io?FW.bold:FW.semibold,color:TH.text,lineHeight:1.35}}>
+                <div data-cpm={io?"classifica200-io":"classifica224-riga"} style={{display:"flex",alignItems:"center",gap:8,padding:"1px 6px",background:io?TH.surface2:"transparent",borderRadius:_g2990()?0:RAD.sm,boxShadow:zc?("inset 3px 0 0 "+zc):"none",/* [giro 2990] col bordo tondo la tacca della zona usciva curva e tagliata */fontSize:FS.small,fontWeight:io?FW.bold:FW.semibold,color:TH.text,lineHeight:1.35}}>
                   <span className="cpm-num" style={{minWidth:26,color:TH.muted,paddingLeft:4}}>{(i+1)+"°"}</span>
                   <span style={{flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.fullName||r.n||r.name||r.id}</span>
                   <span className="cpm-num" style={{flex:"0 0 auto"}}>{(r.pts|0)+" pt"}</span></div></React.Fragment>);};
@@ -15240,7 +15371,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _gN=_g336n?((player.goals||0)+(_res336.goals|0)):player.goals,_aN=_g336n?((player.assists||0)+(_res336.assists|0)):player.assists,_mN=_g336n?((player.matches||0)+1):player.matches;
             const _rat336=_g336n&&typeof _res336.rating==="number"&&isFinite(_res336.rating)?[..._rat.map(m=>m.rating),_res336.rating]:_rat.map(m=>m.rating);
             const _vmN=_g336n?(_rat336.length?(Math.round(10*_rat336.reduce((s,v)=>s+v,0)/_rat336.length)/10):null):_vm;
-            const _num=[["Gol",_gN],["Assist",_aN],["Presenze",_mN],["Voto medio",_vmN!=null?_vmN.toFixed(1):null]].filter(x=>x[1]!=null&&x[1]!=="");
+            const _num=[["Gol",_gN],["Assist",_aN],["Presenze",_mN],["Voto medio",_vmN!=null?virg2990(_vmN.toFixed(1)):null]].filter(x=>x[1]!=null&&x[1]!=="");
             let _obj=[];try{const _sp=(typeof _objSpent==="function")?_objSpent(player):{g:0,a:0,m:0};const _sd=ordinaClassifica259(_dopo336||player.standings||[],(x,y)=>((y.pts||0)-(x.pts||0))||(((y.gf||0)-(y.ga||0))-((x.gf||0)-(x.ga||0))));
               const _pi=_sd.findIndex(t=>t.id===_cl.id||t.n===_cl.n);
               _obj=(player.seasonObjectives||[]).filter(o=>o&&o.label&&typeof objCurrent==="function").map(o=>{if(o.type==="standing"&&_pi<0)return null;const cur=objCurrent(o,{g:_gN||0,a:_aN||0,m:_mN||0},_sp,_pi+1);
@@ -15323,13 +15454,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               passano tutti gli eventi — non dalla cronaca e non dalle tue azioni, che erano due sorgenti
               diverse. Si mostrano solo le voci che il motore produce davvero: una riga vuota e' peggio di una
               riga assente. */}
-          {_g2238()&&<div data-scheda200="1" style={_v200(0)}>{_breve2238()}</div>}
+          {_g2238()&&!det2990&&<div data-scheda200="1" style={_v200(0)}>{_breve2238()}</div>}
           <div data-scheda200={_g202()?"1":"4"} data-cpm="tabellino202" style={_v200(_g202()?0:3)}>
           {(()=>{ let _T=null; try{ _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null; }catch(_e){}
             if(!_T||!_T.home||!_T.away)return null;
             const _ord=ordineTabellino280(_T,isMatchHome);const _mine=_ord.sx,_loro=_ord.dx;/* [PO-280 bis] _mine/_loro qui = colonna sinistra/destra */
             const _tSx1232=(_ord.eroeSx?(isMatchHome?homeTeamObj:awayTeamObj):homeTeamObj),_tDx1232=(_ord.eroeSx?(isMatchHome?awayTeamObj:homeTeamObj):awayTeamObj);const _g1232=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1232);const _nSx=(_ord.eroeSx?(isMatchHome?homeTeamObj:awayTeamObj):homeTeamObj)?.n||(_ord.eroeSx?"La tua squadra":"Casa"),_nDx=(_ord.eroeSx?(isMatchHome?awayTeamObj:homeTeamObj):awayTeamObj)?.n||(_ord.eroeSx?"Avversari":"La tua squadra");
-            const _righe=!(typeof window!=='undefined'&&window.__CPM_NO_STAT23)?righeTabellino23(_mine,_loro).map(r=>[r.et,r.pct?r.sx+"%":r.dec?r.sx.toFixed(2):r.sx,r.pct?r.dx+"%":r.dec?r.dx.toFixed(2):r.dx,r.sx||(r.n?0.001:0),r.dx||(r.n?0.001:0)]):[
+            const _righe=!(typeof window!=='undefined'&&window.__CPM_NO_STAT23)?righeTabellino23(_mine,_loro).map(r=>[r.et,r.pct?r.sx+"%":r.dec?virg2990(r.sx.toFixed(2)):r.sx,r.pct?r.dx+"%":r.dec?virg2990(r.dx.toFixed(2)):r.dx,r.sx||(r.n?0.001:0),r.dx||(r.n?0.001:0)]):[
               /* [7.915.0] il GOL mancava dal tabellino: la voce piu' importante della gara non c'era */
               ["Gol",_mine.gol,_loro.gol,_mine.gol,_loro.gol],
               ["Possesso",_mine.possesso+"%",_loro.possesso+"%",_mine.possesso,_loro.possesso],
@@ -15413,6 +15544,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             </Sez210>);
           })()}
           </div>
+          {det2990&&matchEvents.length>0&&<div data-scheda200="1" style={_v200(0)}><Sez210 id="post-momenti2990" titolo="Momenti chiave">{_momenti2990()}</Sez210></div>}
           <div data-scheda200="2" style={_v200(1)}>
           <Sez210 id="post-numeri" titolo={via2549(2647)?"Nel dettaglio":"Il tuo tabellino in numeri"/* [giro 2647 · PO-2874] due riquadri vicini con lo stesso titolo. Rosso __CPM_NO_G2647 */}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
@@ -15435,11 +15567,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             {/* [7.86.0 collaudo PO «standardizza UX/UI»] PAGELLA: voto + meter (voto/10) in un pannello del kit */}
             {!_g202()&&<div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:6,textAlign:"left"}}>PAGELLA</div>}
             <div style={{display:"flex",alignItems:"center",gap:14,padding:_g202()?"8px 12px":"12px 14px",background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,textAlign:"left"}}>{/* [giro 202] pagella piu' bassa */}
-              <div className="cpm-num" data-cpm="pagella2238" style={{fontSize:_g202()?36:46,fontWeight:900,color:rcInk,lineHeight:1,flexShrink:0}}>{_g2238()?String(rating).replace(".",","):rating}</div>
+              <div className="cpm-num" data-cpm="pagella2238" style={{fontSize:_g202()?36:46,fontWeight:900,color:rcInk,lineHeight:1,flexShrink:0}}>{_g2990()?voto2990(rating):_g2238()?String(rating).replace(".",","):rating}</div>
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:FS.small,fontWeight:700,color:rcInk,marginBottom:_g202()?4:6,..._g202()?{display:"flex",alignItems:"baseline",gap:8}:{}}}>{_g202()&&<span style={{color:TH.muted,letterSpacing:1}}>{typeof _F2794==='function'&&_F2794()?"Pagella":"PAGELLA"}</span>}{/* [giro 202] l'etichetta entra nel riquadro */}<span>{rating>=9?"Prestazione storica!":rating>=8?"Eccellente!":rating>=7?"Buona partita":rating>=6?"Sufficiente":"Da migliorare"}</span></div>
                 <div style={{height:6,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.round(rating*10)}%`,background:rc,borderRadius:RAD.pill,transition:"width .5s"}}/></div>
-                <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.faint,marginTop:3}}><span>4.0</span><span>10.0</span></div>
+                <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.faint,marginTop:3}}><span>{virg2990("4.0")}</span><span>{virg2990("10.0")}</span></div>
               </div>
             </div>
             {/* Sprint 113 — Coach post-match evaluation */}
@@ -15459,16 +15591,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.4}}>«{_r2397.frase}»</div>
               </div>
             </div>}
-            {/* Sprint 113 — Key match events timeline */}
-            {matchEvents.length>0&&<div style={{marginTop:10,textAlign:"left"}}>
-              <div style={{fontSize:FS.caption,color:TH.muted,fontWeight:700,letterSpacing:1,marginBottom:4}}>{typeof _F2794==='function'&&_F2794()?"Momenti chiave":"MOMENTI CHIAVE"}</div>
-              <div data-cpm="momenti202" style={_g224()?{display:"flex",flexDirection:"column",gap:4}:_g202()?{columnCount:matchEvents.length>2?2:1,columnGap:12}:{display:"flex",flexDirection:"column",gap:3}}>{/* [giro 202] su due colonne (da tre momenti in su), in ordine di minuto: prima la sinistra poi la destra, righe compatte */}
-                {matchEvents.map((ev,i)=><div key={i} style={{display:"flex",gap:6,alignItems:_g202()?"baseline":"center",..._g202()?{lineHeight:1.25,gap:4,breakInside:"avoid",marginBottom:3}:{},fontSize:FS.caption,color:semTesto945(ev.type==="player_goal"||ev.type==="player_assist"?TH.success:ev.type==="opp_goal"?TH.danger:ev.type==="red"?"#f59e0b":TH.muted,TH.surface3)/* [7.976.0 A19] TH.success (#16a34a) su bianco misurava 3,30:1: l'inchiostro scurito della stessa famiglia e' #166534, 7,13:1. L'ambra del rosso (#f59e0b, 2,15:1) non era nel campione misurato ma era rossa lo stesso */}}>
-                  <span style={{fontSize:FS.caption,fontWeight:700,minWidth:22,color:TH.faint}}>{ev.min}'</span>
-                  <span>{via2549(2556)?String(ev.txt||"").replace(new RegExp("\\s+al "+ev.min+"'$"),"")/* [giro 2556] il minuto e' gia' a sinistra della riga */:ev.txt}</span>
-                </div>)}
-              </div>
-            </div>}
+            {!det2990&&_momenti2990()}
           </div>);})()}
           </div>
           <div data-scheda200="3" style={_v200(2)}>
@@ -15518,7 +15641,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               </div>}
               {/* MIGLIORE IN CAMPO + LA CURVA (tifosi) */}
               {/* [giro 2556 · PO-2783] il migliore in campo e' gia' nella testata del risultato (giro 2007, stessa pagella): nei giornali non si ripete e la curva prende la riga. Rosso __CPM_NO_G2556 */}
-              {(()=>{let gia=false;try{gia=via2549(2556)&&!window.__CPM_NO_G2007&&!!(motoreRef.current&&motoreRef.current.pagelle&&motoreRef.current.pagelle().some(x=>x&&typeof x.voto==='number'));}catch(_e){}
+              {(()=>{let gia=false;try{gia=!det2990&&via2549(2556)&&!window.__CPM_NO_G2007&&!!(motoreRef.current&&motoreRef.current.pagelle&&motoreRef.current.pagelle().some(x=>x&&typeof x.voto==='number'));}catch(_e){}
               return <div style={{marginTop:14,display:"grid",gridTemplateColumns:gia?"1fr":"1fr 1fr",gap:8}}>
                 {!gia&&<div data-cpm="motm23" style={{background:TINTE.sup,borderRadius:RAD.md,padding:`${SP.sm}px ${SP.md}px`,display:"flex",gap:SP.sm,alignItems:"center",border:"1px solid "+TINTE.oro+"66"}}>
                   <div style={{flexShrink:0}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={_press.motm===player.name?(player.name||"eroe"):_press.motm} larg={36}/>;}catch(_e){return null;}})()}</div>
@@ -15545,11 +15668,11 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             in coda (a 1459-1872 px su schermi da 740-915: «Risultati provino» / «Torna alla Home» si trovava solo scorrendo tutto). Ora e'
             appiccicato al fondo dello scorrimento. Rosso __CPM_NO_G1304. */}
         <div data-cpm="piede202" style={{flexShrink:0,...(!(typeof window!=='undefined'&&window.__CPM_NO_G1304)?{position:"sticky",bottom:0,zIndex:5}:{})/* [giro 1371 · PO-1598] lo scorritore ha 28 px di imbottitura sotto: il piede fermo si ferma SOPRA e in quella striscia passavano tabellino e statistiche (misurato a 412 col testo grande). L'ombra piena del colore di fondo copre la striscia; la tela la taglia al bordo. Rosso __CPM_NO_G1371 */,padding:isNarrow?"10px 12px":"12px 0 4px",...(_g202()?{paddingBottom:isNarrow?"calc(10px + env(safe-area-inset-bottom,0px))":"calc(4px + env(safe-area-inset-bottom,0px))"}:{}),background:TH.bg,borderTop:isNarrow?`1px solid ${TH.border}`:"none",boxShadow:[isNarrow?"0 -4px 16px rgba(0,0,0,0.07)":null,(!(typeof window!=='undefined'&&(window.__CPM_NO_G1304||window.__CPM_NO_G1371)))?"0 48px 0 0 "+TH.bg:null].filter(Boolean).join(",")||"none"}}>
-          {(_g200()&&sk200<3)?(<div data-cpm="nav200" style={{display:"flex",gap:SP.sm,alignItems:"center"}}>
+          {(!det2990&&_g200()&&sk200<3)?(<div data-cpm="nav200" style={{display:"flex",gap:SP.sm,alignItems:"center"}}>
             <Btn onClick={handleEnd} v="ghost" data-cpm="salta200" style={{flex:"0 0 auto",minHeight:54,padding:"14px 14px",fontSize:FS.body,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em",...(_g2238()?{color:TH.text,lineHeight:1.15,paddingLeft:8,paddingRight:8}:{})}}>{_g2238()?"Salta tutto":"Salta"}</Btn>
             {_nav200()}
             <Btn onClick={()=>setSk200(k=>Math.min(3,k+1))} v="primary" data-cpm="avanti200" style={{flex:_g1648?"1 0 auto":"1 1 0",minWidth:0,whiteSpace:_g1648?"nowrap":undefined,padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Avanti ›</Btn>
-          </div>):(<div style={_g200()?{display:"flex",gap:SP.sm,alignItems:"center"}:undefined}>{_g200()&&_nav200()}
+          </div>):(<div style={_g200()?{display:"flex",gap:SP.sm,alignItems:"center"}:undefined}>{!det2990&&_g200()&&_nav200()}
           <Btn onClick={handleEnd} v="primary" fw style={{padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}} data-cpm="post-continua-v2">
             {context==="trial"?"📋 Risultati provino":(_no190("A")?"🏟️ Torna alla dashboard":"🏟️ Torna alla Home")} {/* [23/09 POC] scritta Enter tolta (richiesta PO) */}
           </Btn></div>)}
