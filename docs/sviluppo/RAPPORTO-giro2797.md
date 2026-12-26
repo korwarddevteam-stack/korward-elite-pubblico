@@ -31,3 +31,19 @@ Voce nuova: PO-3026. Solo con l'interruttore del filo acceso (`?filo=1`), salvo 
 - `tribuna2797`/`scena2797`: tribuna di sera nei colori del club, in SVG, dietro testate e momenti. `Eroe2797`: la testa di «Tu» col giocatore grande.
 - Forma, morale e fatica con una parola; scadenza del contratto in un solo modo; migliaia col punto anche a quattro cifre; chi non promette alla curva riceve una risposta.
 - filo-2794, squadra-2795, affari-2796, profilo-2810 VERDI (braccio verde).
+
+## Settima e ottava prova al buio, confronto con l'interfaccia di oggi (26/12 notte)
+Stesso giudice severo, stesso salvataggio, stessi 16 compiti.
+
+| Interfaccia | Intuitività | Bellezza | Tocchi | Compiti |
+|---|---|---|---|---|
+| Oggi | 6 | 5 | 29 | 14 pieni, 2 a metà |
+| Il filo (corpi 3D spenti) | 7 | 5 | 26 | 16 (uno a metà) |
+| Il filo, corretto, corpi 3D accesi | 7 | 6 (menu 7, scene 3D 4) | 32 | 16 |
+
+Corretto: risposta a ogni scelta scritta dove stava il momento (`Risposta2797`), «La curva ti aspetta» che sa quante settimane sono passate,
+indietro dallo Staff torna ad Attributi, «Parti dalla panchina» nelle formazioni, tasto «Attiva» al posto del «+» a livello 0, barre su quanto
+manca per il prossimo gradino, «Notizia ·» sulle righe senza scelta, il pannello «Salto in pausa» sparisce quando la scena chiede già una scelta.
+Testo grande acceso a gioco aperto: i tasti (`_BTN_SIZE`) e il CSS del filo restavano alla misura di prima; ora si leggono a ogni disegno
+(il difetto dei tasti c'era anche nell'interfaccia di oggi).
+Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che corre mentre la scena carica su un telefono lento.

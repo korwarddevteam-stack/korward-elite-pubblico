@@ -95,7 +95,7 @@ function tasto235(suClub,tinta){
 const stileTasto235=(suClub,tinta)=>{const t=tasto235(suClub,tinta);return{background:t.bg,color:t.ink,border:t.bordo,fontFamily:FONT_TV,fontWeight:FW.black,textTransform:"uppercase",letterSpacing:"0.04em"};};
 /* Btn — refactor Ondata 1: default 'md' == output attuale (pad "10px 18px" · minHeight 40 · fs 13).
    Nuovi prop opt-in: size(sm|md|lg) · icon · loading. .cpm-press → hover/active (nessun cambio a frame statico). */
-const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,fontSize:FS.small},md:{padding:"10px 18px",minHeight:40,fontSize:FS.body},lg:{padding:"13px 22px",minHeight:48,fontSize:FS.bodyLg}};
+const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.small;}},md:{padding:"10px 18px",minHeight:40,get fontSize(){return FS.body;}},lg:{padding:"13px 22px",minHeight:48,get fontSize(){return FS.bodyLg;}}};/* [giro 2797] letti a ogni disegno: accendendo il testo grande a gioco aperto i tasti restavano piccoli */
 const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="md",icon,loading=false,className="",suClub=false,tinta235=null,...rest})=>{
   if(_g235()&&v==="green")v="primary";/* [giro 235] «Fai girare il nome» era il quarto stile del tasto principale: ora e' il tasto principale */
   const vs={
@@ -279,6 +279,7 @@ const Notif=({msg,color,alto})=>{if(typeof window!=='undefined'&&window.__CPM_NO
      Ora si misura la barra vera (.cpm-nav-bar) e il toast sta 8 px sopra il suo bordo; senza barra (partita) resta a 96. Rosso __CPM_NO_G1249 */
   let _b1249=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1249))try{const nb=document.querySelector('.cpm-nav-bar');const _r1249=nb&&nb.getBoundingClientRect();if(_r1249&&_r1249.height>0){const t=_r1249.top,H=window.innerHeight||0;if(t>H*0.5&&t<H)_b1249=Math.round(H-t)+8;}}catch(_e1249){}
   const _alto247=!!(alto&&!(typeof window!=='undefined'&&window.__CPM_NO_TOAST247));
+  if(typeof _F2794==='function'&&_F2794()&&NOTA2797.txt&&NOTA2797.txt===tx.replace(_EMO2797,"").trim().replace(/^La tua scelta: /,""))return null;/* la risposta e' gia' scritta in cima */
   if(typeof _F2794==='function'&&_F2794()&&document.querySelector('[data-cpm="barra2794"]'))/* [giro 2797] nel filo l'avviso e' una striscia bassa sopra la barra, senza emoji: copre meta' di prima */
     return(<PostoToast1937 alto={_alto247} basso={_b1249!=null?_b1249-4:96} calc={_b1249==null} chiave={String(msg)}><div data-cpm="toast23" role="status" className="cpm-rise" style={{display:"flex",alignItems:"center",gap:SP.sm,maxWidth:360,minWidth:0,minHeight:34,background:TINTE.testo,borderRadius:RAD.md,padding:"6px 14px",boxShadow:TH.el3}}>
       <span aria-hidden="true" style={{width:8,height:8,borderRadius:"50%",background:color||TH.primary,flexShrink:0}}/><span style={{fontSize:FS.small,fontWeight:FW.semibold,color:TINTE.bg,lineHeight:1.25,minWidth:0,overflowWrap:"anywhere"}}>{tx}</span></div></PostoToast1937>);

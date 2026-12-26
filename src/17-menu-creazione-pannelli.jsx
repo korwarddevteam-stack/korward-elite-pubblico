@@ -4857,7 +4857,7 @@ function SocialProfilo853({player,setPlayer,soloPost,nudo}){
    Qui i pezzi da disegnare; il montaggio e' in CareerApp (src/18, _fil). Guardiano filo-2794. */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
   if(v==null)v=/[?&]filo=1\b/.test(window.location.search||"")||safeLS.get("cpm-filo")==="1";return v;}catch(_e){return false;}};})();
-const _CSS2794=`[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
+const _css2794=()=>`[data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
 @media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
 .f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
@@ -4987,11 +4987,20 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(presidente|promessa)/.test(k)&&typeof chiavePres2620==="function"&&p.club)return{tipo:"dirigente",chiave:chiavePres2620(p.club),tinta:ab};
   if(/^(esame|riconquista|fisico|allenamento)/.test(k)&&p.coach&&p.coach.name)return{tipo:"mister",chiave:p.coach.name,tinta:ab};
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
+/* la risposta a quello che hai appena scelto, dove stavi guardando: l'avviso in basso da solo non si notava (settima prova al buio) */
+const NOTA2797={t:0,msg:"",sw:"",txt:""};
+function Risposta2797({sw,log,chiavi}){const[txt,setTxt]=useState(NOTA2797.sw===sw?NOTA2797.txt:""),vivo=useRef({});vivo.current={log,chiavi,sw};
+  useEffect(()=>{const su=e=>{const b=e.target&&e.target.closest&&e.target.closest(".f2794-corpo button"),m=b&&b.closest('[data-cpm="momento2794"]');if(!m)return;const k=m.dataset.k,l0=vivo.current.log,t0=Date.now(),lab=(b.textContent||"").replace(_EMO2797,"").trim();
+      setTimeout(()=>{const v=vivo.current;if(v.chiavi.split("|").includes(k))return;const n=NOTA2797.t>=t0-50?NOTA2797.msg:v.log!==l0&&v.log?String(v.log):lab;const t=n.replace(_EMO2797,"").replace(/^La tua scelta: /,"");NOTA2797.sw=v.sw;NOTA2797.txt=t;setTxt(t);},450);};
+    document.addEventListener("click",su,true);return()=>document.removeEventListener("click",su,true);},[]);
+  useEffect(()=>{if(NOTA2797.sw!==sw)setTxt("");},[sw]);
+  if(!txt)return null;return(<div data-cpm="risposta2797" role="status" className="cpm-rise" style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"10px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.lg,background:"rgba(74,222,128,.10)",border:"1px solid rgba(74,222,128,.45)"}}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flexShrink:0}}><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span style={{fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,overflowWrap:"anywhere",display:"-webkit-box",WebkitBoxOrient:"vertical",WebkitLineClamp:testoGrande234()?2:3,overflow:"hidden"}}>{txt}</span></div>);}
 /* la testa di «Tu»: il tuo giocatore, grande, nello stadio del tuo club */
 function Eroe2797({player,sotto,destra,onApri}){const c=player.club||{};return(<header data-cpm="testa2794" data-eroe2797="1" style={{position:"relative",overflow:"hidden",display:"flex",alignItems:"stretch",minHeight:148,marginBottom:_sb(SP.sm),borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:scena2797(c)}}>
   <span style={{flex:"1 1 0",minWidth:0,padding:"14px 0 12px 16px",display:"flex",flexDirection:"column",justifyContent:"space-between",gap:6,position:"relative",zIndex:1}}>
     <span><span style={{display:"block",...fsTV(String(player.name||"").split(/\s+/).some(x=>x.length>10)?FS.title:FS.h,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{player.name}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,marginTop:3}}>{sotto}</span></span>
-    <span style={{display:"flex",alignItems:"baseline",gap:6}}><b className="cpm-num" style={{...fsTV(FS.displayLg,FW.black),lineHeight:0.95,color:TINTE.oro}}>{Math.round(player.ovr||60)}</b><span style={{fontSize:FS.small,color:TINTE.testo}}>valore</span></span></span>
+    <span style={{display:"flex",alignItems:"baseline",gap:6}}><b className="cpm-num" style={{...fsTV(FS.displayLg,FW.black),lineHeight:0.95,color:TINTE.oro}}>{Math.round(player.ovr||60)}</b><span style={{fontSize:FS.small,color:TINTE.testo}}>OVR</span></span></span>
   <button type="button" data-cpm="figurina-testata" aria-label="Apri la figurina" onClick={onApri} className="cpm-press" style={{alignSelf:"flex-end",flexShrink:0,width:140,minHeight:146,marginRight:46,padding:0,border:0,background:"transparent",display:"flex",alignItems:"flex-end",justifyContent:"center",cursor:"pointer"}}><Volto2797 tipo="giocatore" chiave={player.name} tinta={c.c||"#8e1f33"} h={150} ripiego={<span style={{paddingBottom:12}}><FiguraV2 player={player} w={76}/></span>}/></button>
   <span style={{position:"absolute",top:10,right:10,zIndex:2}}>{destra}</span></header>);}
 /* un momento della settimana: una scelta, grande, col suo contenuto gia' aperto */
@@ -5118,7 +5127,7 @@ function Attributi2810({player,vai,onStaff,ruolo}){
     </div>
     <button type="button" data-porta="piano2810" onClick={onStaff} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",marginBottom:_sb(SP.sm)}}>
       <span style={{...fsTV(FS.body,FW.bold),color:TINTE.oro}}>Dove cresci</span>
-      <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4}}>{su.length?"Allenandoti cresci prima in "+su[0]+", dove sei più indietro, poi in "+su[1]+"."+(anni>=31?" Dai 31 anni il fisico cala.":""):"Ti alleni su dove sei più indietro."}</span>
+      <span style={{fontSize:FS.small,color:TINTE.testo,lineHeight:1.4}}>{su.length?"Allenandoti cresci soprattutto in "+su[0]+" e "+su[1]+"."+(anni>=31?" Dai 31 anni il fisico cala.":""):"Ti alleni su dove sei più indietro."}</span>
       <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
@@ -5200,7 +5209,7 @@ function Rosa2795({player,vai,compagni}){
   const io=player.name||"",R=rosaClub434(player),vera=R.slice(0,11),G=gerarchia416(player,"career",vera),F=fascia299(player,R),chi=v=>!v?null:(v.eroe||v.nome===io||v===io)?"Tu":(v.nome||v),
     rig=G?G.rig[0]:rigorista257(player,"career",vera),pun=G?G.pun[0]:punizionista(player,"career",vera);
   const pro=(player.proStatus||"u18")==="pro",ru=player.squadRole||"riserva",altro=R[11]&&R[R.length-1],panca=panca2798(player)&&!!altro,gira=pro&&!player.isCaptain&&ru==="rotazione"&&!!altro,nAlt=altro?cognome2795(altro.name):"";
-  const xi=panca?vera.map(x=>x.name===io?{...altro,ln:x.ln,role:x.role}:x):vera,cap=F&&F.cap,capFuori=cap&&cap!==io&&!xi.some(x=>x.name===cap),tiro=[["Rigori",chi(rig)],["Punizioni",chi(pun)],["Capitano",cap&&chi(cap),capFuori||(cap===io&&panca)?"oggi in panchina":null]].filter(r=>r[1]);
+  const xi=panca?vera.map(x=>x.name===io?{...altro,ln:x.ln,role:x.role}:x):vera,cap=F&&F.cap,capFuori=cap&&cap!==io&&!xi.some(x=>x.name===cap),tiro=[["Rigori",chi(rig)],["Punizioni",chi(pun)],["Capitano",cap&&chi(cap),capFuori||(cap===io&&panca)?(panca?"ora in panchina":"in panchina se giochi tu"):null]].filter(r=>r[1]);
   const [t,d]=player.isCaptain?["Sei il capitano","Il posto è tuo."]:!pro?["Giochi in Primavera","Il primo contratto da professionista si guadagna qui."]:ru==="primavera"?["Sei fuori dai titolari","Per il mister sei ancora un ragazzo."]:ru==="riserva"?["Parti dalla panchina","Davanti a te adesso c'è "+nAlt+"."]:ru==="rotazione"?["Ti giochi il posto","A volte parti, a volte entri per "+nAlt+"."]:ru==="leader"?["Sei un leader","Parti dall'inizio e la squadra ti segue."]:["Sei titolare","Se stai bene, parti dall'inizio."];
   const ch=Math.round(player.teamChemistry||60),c=player.club||{};
   return(<div data-cpm="rosa2795">
