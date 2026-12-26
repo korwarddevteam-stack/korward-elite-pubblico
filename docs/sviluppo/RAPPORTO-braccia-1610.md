@@ -835,3 +835,38 @@ Fuori ambito, trovato: autista-2450 rosso sulla PARATA (0 punti di scocca letti 
 
 ## Giri 2869-2870 / PO-3096-3097 · Il colloquio in felpa, e i pantaloni interi di chi sta seduto
 2869: dal mental coach il protagonista stava in completo da partita coi calzettoni; ora felpa del club e pantaloni lunghi. 2870: da seduti il cavallo dei calzoncini del modello restava un lembo strappato fra le cosce e sotto si vedeva la sedia, in tutte le scene di StaffStage2576 con persone sedute (mental coach, notte prima della finale, mercato, salotto). `_grembo2870` attacca al bacino un ovale di stoffa dello stesso colore e toglie il lembo. Guardiano `grembo-2869` (stesso fotogramma con e senza stoffa: 53-177 punti che erano sedia o maglia ora sono pantaloni; rossi `__CPM_NO_G2869`, `__CPM_NO_G2870`). Verde staff-2576. In due prove durante la messa a punto, prima dei valori finali, la stoffa era uscita nera: con quelli finali mai, in piu' di 15 caricamenti (causa non trovata; il guardiano la prenderebbe). La riunione tecnica non l'ho guardata da vicino (vuole dati suoi). Foto `grembo-2869-2870-prima-dopo.jpg`.
+
+## Giri 2871-2872 / PO-3098-3099 · Il pullman della parata nel colore del club anche sul muso, la polo dello staff
+2871: `autista-2450` era rosso sulla parata con zero punti letti: il muso nuovo e' una tela sola e la scocca nuda in quadro e' poca. Griglia di raggi due volte piu' fitta, stesso minimo (200) e stesse soglie. Riaperto l'occhio, il granata era slavato (distanza 9,5, massimo 8): le luci della strada si spargevano sulla vernice opaca. Vernice piu' lucida (0,36 -> 0,26) e luce ritarata: 4,1 il granata, 5,6 il blu. Rosso `__CPM_NO_G2871`.
+2872: il secondo colore della polo copriva le spalle a brandelli e il tattico portava la croce rossa del medico. Ora il colore sta sul giro del collo, il profilo si ferma sotto l'ascella e la croce resta sulle sole polo bianche. Guardiano `polo-2872` (giallo nel riquadro delle spalle 0,8 per mille contro 39,7 col rosso; croce 0 contro 65 punti), rosso `__CPM_NO_G2872`. Foto `polo-2872-prima-dopo.jpg`.
+Pelle quasi bianca del protagonista sul pullman: solo sul banco senza nome (testa generica); col nome del giocatore, come nel gioco, prende la figurina. Niente da correggere.
+
+## Giro 2873 / PO-3100 · Le mani del mental coach
+Nello studio la luce cade sulle mani di chi siede a destra: con la taratura del medico erano quasi arancioni sotto un viso scuro (distanza di colore mani-viso mediana 30,5). Ora hanno una taratura loro (`mentale` in CORPO1879 e C2230): 8,5 al livello 2, 4,6 al livello 1, 9,8 al livello 3. Sala atletica e campo: non toccati. Guardiano `mani-staff-2873`, rosso `__CPM_NO_G2873`. Foto `mani-staff-2873-prima-dopo.jpg`.
+La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 cade quando la scena sta ancora caricando sotto il velo.
+
+## Giro 2874 / PO-3101: i piedi dei tifosi davanti al murale
+- Difetto: quando cade il telo i cinque tifosi passano dalla posa da fermi alla clip dell'applauso, che ha le sue gambe: i due piedi strisciavano fino a 16 cm senza un passo.
+- Correzione (src/16, `_busto2874`): dalla clip si tolgono bacino e gambe, restano quelle della posa da fermo. L'eroe tiene le mani lungo i fianchi col gomito un po' piegato (era del tutto dritto). Rosso `__CPM_NO_G2874`.
+- Misura: verde 6 corpi, 0 strisce; rosso 5 corpi su 6, massimo 16 cm. `npm run murale-piedi-2874`; volta-2628 verde.
+- Foto: docs/sviluppo/murale-piedi-2874-prima-dopo.jpg
+
+## Giro 2875 / PO-3102: vivaio, due inquadrature diverse
+- Difetto: il ragazzino che corre e lui cresciuto erano ripresi quasi dallo stesso punto (21 cm di differenza): allo stacco l'eroe, prima tagliato a meta' sul bordo, compariva di colpo dall'altra parte.
+- Correzione (src/16, scena vivaio): la prima ripresa e' bassa, ad altezza di bambino, dal lato opposto all'eroe, e accompagna la corsa. Il ragazzo arriva gia' girato: da fermo i piedi non ruotano piu'. Rosso `__CPM_NO_G2875`.
+- Misura: verde ai tre livelli, camera 3,28 m, eroe fuori quadro prima dello stacco, piedi 0 cm; rosso 0,21 m ed eroe nel quadro. `npm run vivaio-stacco-2875`; vivaio-piedi-2837 verde.
+- L'accademia e' stata guardata: li' lo stacco e' coperto dai ragazzi che passano davanti alla camera, non si tocca.
+- Foto: docs/sviluppo/vivaio-stacco-2875-prima-dopo.jpg
+
+## Giro 2876 / PO-3103: le sedie della riunione tecnica
+- Difetto: lo schienale era fatto di cinque assicelle dritte affiancate; da dietro, l'inquadratura di tutta la riunione, il bordo faceva gradini di quasi 2 cm.
+- Correzione (src/16): guscio curvo in un pezzo con gli angoli tondi, fascia del club sulla stessa curva, seduta con gli angoli tondi. Rosso `__CPM_NO_G2876`.
+- Misura: gradino massimo 0,1 mm (rosso 18,5). `npm run sedie-2876`.
+- Infermeria: cinque visi guardati, pelle a posto. Il controllo infermeria-pelle-2506 era rosso perche' confrontava due mediane di visi diversi: ora confronta lo stesso viso nei due bracci, soglie invariate.
+- Foto: docs/sviluppo/sedie-2876-prima-dopo.jpg
+
+## Giro 2877 / PO-3104: seduti di notte coi piedi per terra
+- Difetto: nella notte prima della partita i due seduti sul letto tenevano le suole sospese (2-5 cm); nella notte del mercato le scarpe entravano 2-3 cm nel tappeto. Nessuna ombra sotto le scarpe.
+- Correzione (src/16, `_piediGiu2877`): il bacino resta sul materasso, si gira la coscia attorno all'anca di quanto manca alla suola; le mani tornano ad appoggiarsi. `_ombrePiedi2877`: ombra di contatto sotto ogni scarpa. Rosso `__CPM_NO_G2877`.
+- Misura: suole a 0,3-0,4 cm dal pavimento e a 0-0,1 cm dal tappeto; rosso fino a 5,1 cm. `npm run piedi-notte-2877`; notte-2804 e mercato-2805 verdi.
+- Foto: docs/sviluppo/piedi-notte-2877-prima-dopo.jpg
