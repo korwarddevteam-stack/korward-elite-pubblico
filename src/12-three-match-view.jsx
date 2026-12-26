@@ -4156,6 +4156,16 @@ function _g1464(k){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1464)ret
    si aspetta a vuoto). Stesso disegno, stessi programmi. Rosso __CPM_NO_G1467. */
 /* [giro 1550 · PO-1777] i gesti del corpo in formazione a pezzi (rosso __CPM_NO_G1550: in un colpo, come prima) */
 function _g1550(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1550);}catch(_e){return true;}}
+/* [giro 3025 · PO-3252, rosso __CPM_NO_G3025] SOTTO L'ATTESA LA PROVA DEL PRIMO FOTOGRAMMA VA A FETTE GRANDI. Antonio 26/12: «Il si entra in campo e' lento».
+   MISURATO (banco, sito, processore x2, percorso realistico: 20 s in Home, 3 s sulla pre-partita, 3 s sulle formazioni, poi «Ingresso in campo»):
+   prima del tocco la pagina e' gia' piena (formazione, panchina, volti); dopo il tocco quasi tutto e' la prova del primo fotogramma, che dal giro 1467
+   va a fette piccole (un rappresentante per combinazione, parte sul filo sotto 80 ms) e ogni fetta aspetta la scheda grafica: tante attese invece di
+   poche. Tocco → ingresso 17,8-23,1 s; con la prova in un colpo (come prima del 1467) 13,3-18,5 s, ma con la pagina ferma per secondi sotto
+   l'attesa (barra immobile: «sembra bloccato»). Qui la via di mezzo: SOLO con l'attesa a schermo, la prova parte da 6 rappresentanti per fetta e la
+   fetta si regola su _FET3025 ms (parte sul filo fino a _BUF3025): poche attese della scheda grafica, e fra una fetta e l'altra la pagina respira
+   (la barra si aggiorna). Prima del tocco nulla cambia. */
+const _FET3025=1500,_BUF3025=1000;
+function _g3025(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3025)return false;}catch(_e){}return true;}
 function _g1467(k){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1467)return false;}catch(_e){}return k==='compila'||k==='texture'||k==='prova';}
 /* compilazione a fette: renderer.compile(scene) visita i materiali con scene.traverse; qui la visita si limita a una fetta di oggetti (le luci
    le legge con traverseVisible, che resta intero: i programmi sono gli stessi della compilazione in un colpo). */
@@ -4191,14 +4201,14 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
      nel gioco in 2D (fasi diverse da 'playing' = ferma). Misurato 6+6 a bracci alternati: prova sotto il velo 14,4 -> 10,8 s di media. */
   const _sk2920=!(typeof window!=='undefined'&&window.__CPM_NO_G2920)&&!fatte.tutti2920;scene.traverse(o=>{if(o.material&&(o.isMesh||o.isLine||o.isPoints||o.isSprite)){if(fatte.has(o))return;if(_sk2920){let _h=false;for(let q=o;q;q=q.parent)if(!q.visible){_h=true;break;}if(_h){_H2920.push(o);return;}}fatte.add(o);const k=_chiave720(o,lu);if(!chiavi.has(k)){chiavi.add(k);R.push(o);}else Q.push(o);}});
   for(let j=0;j<_H2920.length;j++){const o=_H2920[j],k=_chiave720(o,lu);if(chiavi.has(k)){fatte.add(o);Q.push(o);}else fatte.resto2920=(fatte.resto2920|0)+1;}
-  const L=R.concat(Q),NR=R.length,dr=new Map();try{const W=window.__CPM_W720;if(W)(W.prove=W.prove||[]).push([NR,Q.length]);}catch(_e){}
+  const L=R.concat(Q),NR=R.length,dr=new Map();try{const _A=window.__CPM_AV3024;if(_A&&_A.n)_A.pt=(_A.pt|0)+L.length;}catch(_e){}/* [giro 3025] oggetti da provare */try{const W=window.__CPM_W720;if(W)(W.prove=W.prove||[]).push([NR,Q.length]);}catch(_e){}
   const _rt=new THREE.WebGLRenderTarget(4,4);if(!(typeof window!=='undefined'&&window.__CPM_NO_G219))_rt.texture.encoding=renderer.outputEncoding;
   const LUCI=[];scene.traverse(o=>{if(o.isLight)LUCI.push(o);});const LAY=31;let primo=true;
   /* la scheda grafica si aspetta con una barriera (WebGL2 fenceSync) interrogata fra un compito e l'altro, non con readPixels: il filo principale
      resta libero mentre il processo grafico disegna, e la fetta successiva parte solo a lavoro finito (l'arretrato non si accumula). Senza
      WebGL2: readPixels come il 7.999.16. Le fette si regolano sul tempo VERO della fetta (filo + scheda grafica). */
   let gl=null;try{gl=renderer.getContext();}catch(_e){}const FEN=!!(gl&&typeof gl.fenceSync==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_FENCE720));
-  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(fatte.tutti2920&&fatte.ferma2920){let _f=false;try{_f=!!fatte.ferma2920();}catch(_e){}if(_f){yield 2;continue;}}if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}if(fast&&!_g1467('prova'))k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
+  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(fatte.tutti2920&&fatte.ferma2920){let _f=false;try{_f=!!fatte.ferma2920();}catch(_e){}if(_f){yield 2;continue;}}if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}const _f3025=fast&&_g3025();if(_f3025&&i===0&&k<6)k=6;/* [giro 3025] sotto l'attesa si parte da 6 rappresentanti per fetta */if(fast&&!_g1467('prova'))k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
       /* la fetta si isola col livello 31 della camera (niente giro di visibilita' su tutta la scena), si accende solo la catena dei genitori
          nascosti, le matrici si aggiornano una volta sola (al primo pezzo) */
       try{if(primo){scene.updateMatrixWorld();primo=false;}scene.autoUpdate=false;
@@ -4207,13 +4217,13 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
         const _vuoto=i>=NR&&!(typeof window!=='undefined'&&window.__CPM_PIENO720);if(_vuoto)for(let j=0;j<sl.length;j++){const g=sl[j].geometry;if(g&&g.drawRange&&!dr.has(g)){dr.set(g,g.drawRange.count);g.drawRange.count=0;}}
         renderer.setRenderTarget(_rt);renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);renderer.setRenderTarget(_prev);}
       catch(_e4){try{renderer.setRenderTarget(_prev);}catch(_e6){}}finally{dr.forEach((c,g)=>{g.drawRange.count=c;});dr.clear();camera.layers.mask=_cm;scene.autoUpdate=_au;for(let j=0;j<lay.length;j++)lay[j].layers.disable(LAY);for(let j=0;j<tocc.length;j++)tocc[j].visible=false;}
-      i+=sl.length;const tf=performance.now()-t0;let tg=0;
+      i+=sl.length;try{const _A=window.__CPM_AV3024;if(_A&&_A.n)_A.pf=(_A.pf|0)+sl.length;}catch(_e){}/* [giro 3025] oggetti provati, per la percentuale dell'attesa (src/15) */const tf=performance.now()-t0;let tg=0;
       if(FEN&&!fast){let f=null;try{f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_e){}const tq=performance.now();
         if(f){while(performance.now()-tq<8000){let st=null;try{st=gl.getSyncParameter(f,gl.SYNC_STATUS);}catch(_e){break;}if(st===gl.SIGNALED)break;let _pp=false;try{_pp=!!(presto&&presto());}catch(_e){}if(_pp){try{const _px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,_px);}catch(_e5){}break;}/* clic arrivato: si smette di aspettare a vuoto */yield 2;}try{gl.deleteSync(f);}catch(_e){}}tg=performance.now()-tq;}
       else{try{const _px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,_px);}catch(_e5){}}
       (renderer.info.programs||[]).forEach(pg=>{try{pg.getUniforms();}catch(_e3){}});
       const dt=performance.now()-t0;try{const W=window.__CPM_W720;if(W&&W.pz&&W.pz.length<800)W.pz.push([sl.length,Math.round(tf),Math.round(tg),(renderer.info.programs||[]).length]);}catch(_e){}
-      k=Math.max(1,Math.min(256,Math.round(k*Math.min(2,dt>1?_FET720/dt:2))));if(tf>_BUD720*2)k=Math.max(1,Math.min(k,Math.round(k*_BUD720*2/tf)));/* anche la parte sul filo resta corta */yield 1;}
+      {const _FE=_f3025?_FET3025:_FET720,_BU=_f3025?_BUF3025:_BUD720*2;k=Math.max(1,Math.min(256,Math.round(k*Math.min(2,dt>1?_FE/dt:2))));if(tf>_BU)k=Math.max(1,Math.min(k,Math.round(k*_BU/tf)));}/* anche la parte sul filo resta corta */yield 1;}
     try{_rt.dispose();}catch(_e){}renderer.shadowMap.needsUpdate=true;if(typeof window!=='undefined')(window.__CPM_PROVA16=window.__CPM_PROVA16||[]).push(+(performance.now()-_tp).toFixed(0));})(),vivo,'prova',presto);}
 /* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] LA PARTITA FINITA RESTAVA IN MEMORIA (memoria-938: +220 MB a partita, tre scene vive alla terza).
    Ogni oggetto che il renderer disegna (geometria, materiale, trama) riceve un suo ascoltatore 'dispose', e renderer.dispose() non lo toglie: un

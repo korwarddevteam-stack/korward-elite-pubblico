@@ -4338,7 +4338,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(avv714Ref.current&&_on714())return;avv714Ref.current=true;/* [giro 714 PO-937] Invio arriva da due ascoltatori: un solo avvio */
     if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
     if(!_on703()){setPhase(dest);return;}let L=[];try{L=curiosita703(player,opponent,context,isMatchHome);}catch(_e){}let i0=0;try{i0=(+localStorage.getItem('cpm-curio703')|0);localStorage.setItem('cpm-curio703',String(i0+1));}catch(_e){}
-    setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
+    setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{av3024Ref.current={max:0};}catch(_e){}/* [giro 3025] ogni attesa riparte da zero */try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{const v=window.__CPM_ATT703V;if(v)v.disegnata=performance.now();}catch(_e){}setPhase(dest);},0)));};
   /* [giro 3024 · PO-3251, rosso __CPM_NO_G3024] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO. Chi ha provato la partita al buio (7.999.746, primo provino,
@@ -4347,15 +4347,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      percentuale che non torna mai indietro; dentro ogni passo cresce coi pezzi fatti e si ferma al 97% finche' l'attesa non si toglie. */
   const av3024Ref=useRef({max:0});
   useEffect(()=>{try{window.__CPM_AV3024={n:{}};}catch(_e){}},[]);/* il conto parte con la partita: la scena nascosta del pre-partita (giro 1251) conta gia' */
-  const _av3024=(tick)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3024)return null;const n=((window.__CPM_AV3024||{}).n)||{};
+  const _av3024=(tick)=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3024)return null;const A=window.__CPM_AV3024||{},n=A.n||{};
     const st=(n.prova|0)+(n.compila|0)+(n.texture|0)>0?3:(n.panchina|0)>0?2:(n.formazione|0)>0?1:0;const f=(x,m)=>1-Math.exp(-x/m);
-    const B=[4,22,58,74],S=[18,36,16,23],q=st===0?f(tick|0,16):st===1?f(n.formazione|0,12):st===2?f(n.panchina|0,5):f((n.prova|0)+(n.compila|0)+(n.texture|0),8);
-    const pct=Math.max(av3024Ref.current.max,Math.min(97,Math.round(B[st]+S[st]*q)));av3024Ref.current.max=pct;
+    const B=[4,22,58,74],S=[18,36,16,window.__CPM_NO_G3025?23:25],q=st===0?f(tick|0,16):st===1?f(n.formazione|0,12):st===2?f(n.panchina|0,5):((A.pt|0)>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G3025)?Math.min(1,(A.pf|0)/A.pt):f((n.prova|0)+(n.compila|0)+(n.texture|0),8));
+    /* [giro 3025, rosso __CPM_NO_G3025] il passo 4 cresce con gli oggetti davvero provati (src/12, _provaA720b) e arriva al 99%; il 100% quando la prova e' finita */const fin=window.__CPM_HYPER_COMPILED74===true&&!window.__CPM_NO_G3025;if(fin&&!av3024Ref.current.cento){av3024Ref.current.cento=true;requestAnimationFrame(()=>{av3024Ref.current.dip100=true;});}const pct=fin?100:Math.max(av3024Ref.current.max,Math.min(window.__CPM_NO_G3025?97:99,Math.round(B[st]+S[st]*q)));av3024Ref.current.max=pct;
     const T=["Arrivano i giocatori","Le squadre si preparano","La panchina prende posto","Si accendono le luci dello stadio"];return {passo:st+1,pct,testo:T[st]+"…"};}catch(_e){return null;}};
   const avvia714Ref=useRef(null);avvia714Ref.current=_avvia703;const apri2814Ref=useRef(false);apri2814Ref.current=!!rit2812;/* [giro 2814] Invio con la scena aperta sulla pre-partita la salta, non apre le formazioni sotto */
   useEffect(()=>{if(!att703)return;const iv=setInterval(()=>{try{const ph=phaseRef.current;if(ph!=="walkout"&&ph!=="playing"&&ph!=="matchday"&&ph!=="formations"){setAtt703(null);return;}
       const glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
       const pronto=(ph==="walkout"||ph==="playing")&&(!glbExp||window.__CPM_HYPER_COMPILED74===true||!!window.__CPM_GLB_FAIL||!!document.querySelector('[data-cpm="avviso3d209"]'));
+      if(pronto&&!av3024Ref.current.dip100&&(av3024Ref.current.att100|0)<3&&!window.__CPM_NO_G3025&&!window.__CPM_NO_G3024){av3024Ref.current.att100=(av3024Ref.current.att100|0)+1;setAtt703T(t=>t+1);return;}/* [giro 3025] si entra quando il 100% e' stato disegnato (un fotogramma dopo), al massimo tre giri (750 ms) */
       if(pronto||Date.now()-att703.t0>45000){try{const v=window.__CPM_ATT703V;if(v)v.tolta=performance.now();}catch(_e){}setAtt703(null);return;}
       setAtt703T(t=>t+1);}catch(_e){setAtt703(null);}},250);return()=>clearInterval(iv);},[att703]);
   const [walkHold74,setWalkHold74]=useState(false);/* [7.999.59] l'ingresso aspetta il 3D pronto (vedi ThreeMatchView) */
@@ -13497,7 +13498,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             <div style={{fontSize:FS.caption,fontWeight:FW.black,color:"#f59e0b",letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Lo sapevi?</div>
             <div style={{fontSize:FS.body,color:"#fff",lineHeight:1.45}}>{txt}</div></div>}
           {(()=>{const a=_av3024(att703T);return <div style={{marginTop:18,width:a?200:120,height:a?6:3,background:"rgba(255,255,255,0.12)",borderRadius:RAD.pill,overflow:"hidden"}}>
-            <div data-cpm={a?"barra3024":undefined} style={{height:"100%",width:a?a.pct+"%":"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,transition:a?"width .4s ease-out":undefined,animation:a?undefined:"pulse 1.1s ease-in-out infinite alternate"}}/></div>;})()}
+            <div data-cpm={a?"barra3024":undefined} style={{height:"100%",width:a?a.pct+"%":"40%",background:_g2756()?"#fff":"#f59e0b",borderRadius:RAD.pill,transition:a?"width .4s ease-out":undefined,animation:a?undefined:"pulse 1.1s ease-in-out infinite alternate",position:"relative",overflow:"hidden"}}>{a&&!window.__CPM_NO_G3025?<><style>{"@keyframes cpmRif3025{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}"}</style><div data-cpm="riflesso3025" style={{position:"absolute",top:0,bottom:0,left:0,width:"40%",background:"linear-gradient(90deg,transparent,"+(_g2756()?"rgba(15,23,42,.28)":"rgba(255,255,255,.75)")+",transparent)",animation:"cpmRif3025 1.3s linear infinite",willChange:"transform"}}/></>:null}</div></div>;})()}{/* [giro 3025] riflesso che scorre sulla barra: un'animazione di sola trasformazione gira anche a pagina occupata (la prova a fette grandi), cosi' l'attesa non sembra mai ferma */}
         </div>);})()}
       {phase==="matchday"&&!showScout&&(()=>{
         const mw=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
