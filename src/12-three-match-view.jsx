@@ -3757,9 +3757,11 @@ function _maniche2014(maglia,braccia,tex,C,riga){try{if(typeof window!=='undefin
    pantalone dritto attorno al centro della sua sezione: orlo 0,062 sopra la scarpa, ginocchio 0,068, coscia 0,092; dove la gamba e'
    gia' piu' larga resta com'e' (+4%). Sotto 0,085 (scarpa) niente cambia, fra 0,085 e 0,11 entra in rampa. Solo sui corpi vestiti
    (_vesti573); i calciatori non cambiano. Rosso __CPM_NO_G581. */
-function _bacino2050(r,peso){const p=r.onBeforeCompile;r.onBeforeCompile=function(sh,q){if(p)p.call(this,sh,q);
+/* [giro 2902, PO-3129] sed (solo per le gambe delle scene fuori partita) = {value:0|1}: da seduti la coscia e' girata di 90 gradi e la forma liscia dell'inguine puntava dalla parte opposta della stoffa,
+   la luce spariva e restava una macchia nera a puntini. Con 1 la forma liscia vale solo dove concorda con la stoffa. Rosso __CPM_NO_G2902 */
+function _bacino2050(r,peso,sed){const p=r.onBeforeCompile;r.onBeforeCompile=function(sh,q){if(p)p.call(this,sh,q);if(sed)sh.uniforms.uSed2902=sed;
   sh.vertexShader='varying vec3 vN2050;\nvarying float vY2050;\n'+sh.vertexShader.replace('#include <skinnormal_vertex>','#include <skinnormal_vertex>\nvY2050=position.y;{vec3 b50=normalize(vec3(sign(position.x)*max(0.0,abs(position.x)-0.09)*9.0,0.0,position.z<0.0?-1.0:1.0));\n#ifdef USE_SKINNING\nb50=vec4(skinMatrix*vec4(b50,0.0)).xyz;\n#endif\nvN2050=normalMatrix*b50;}');
-  sh.fragmentShader='varying vec3 vN2050;\nvarying float vY2050;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float k50='+peso+';vec3 n50=normalize(vN2050+vec3(0.0,0.0,1e-4));if(n50.z<0.0)n50=-n50;normal=normalize(mix(normal,n50,k50));}');};}
+  sh.fragmentShader=(sed?'uniform float uSed2902;\n':'')+'varying vec3 vN2050;\nvarying float vY2050;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float k50='+peso+';vec3 n50=normalize(vN2050+vec3(0.0,0.0,1e-4));if(n50.z<0.0)n50=-n50;'+(sed?'k50*=mix(1.0,smoothstep(0.35,0.85,dot(normal,n50)),uSed2902);':'')+'normal=normalize(mix(normal,n50,k50));}');};}
 function _g2050(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G2050||window.__CPM_NO_G2049));}catch(_e){return true;}}
 const ORLO2049=0.095;function _g2049(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2049);}catch(_e){return true;}}
 const _PANT581=[[0.10,0.062],[0.25,0.064],[0.40,0.068],[0.55,0.076],[0.70,0.092],[0.86,0.100]],_GEO581=new WeakMap();

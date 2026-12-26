@@ -876,3 +876,8 @@ La lettura nulla di `grembo-2869` e' spiegata: a banco carico il fotogramma 90 c
 - Correzione (src/16, `_orme2900`, chiamata da `_antiZ1241`, il punto che precede ogni disegno): due macchie strette per persona seguono caviglia e punta e spariscono quando il piede si alza. Una InstancedMesh per scena. Le ombre fisse del giro 2877 sono sostituite da queste. Rosso `__CPM_NO_G2900`. Escluso il filmato d'avvio.
 - Misura: 18 scene con piedi a terra nel quadro, nessuna scarpa senza ombra e nessuna ombra coperta dal pavimento; rosso 20 su 20 senza. Costo 0,04-0,12 ms per fotogramma sul banco (solo processore), una chiamata di disegno in piu'.
 - `npm run orme-2900` (`--censimento` per tutte). Foto: docs/sviluppo/orme-2900-prima-dopo.jpg
+
+## Giri 2901-2902 / PO-3128-3129: chi sta seduto col mental coach
+- 2901: una scarpa del mental coach entrava 2,7 cm nel pavimento; ora passa da `_piediGiu2877` (suole entro 0,5 cm nei tre livelli). Rosso `__CPM_NO_G2901`.
+- 2902: macchia nera a puntini e toppa chiara sulla coscia di chi e' seduto (mental coach, notte prima della partita, mercato). Causa misurata colorando i materiali: la forma liscia dell'inguine (giro 2050) e' pensata per chi sta in piedi; con la coscia girata di 90 gradi puntava dalla parte opposta della stoffa. Ora, solo per chi e' seduto, vale dove concorda con la stoffa (src/12 `_bacino2050`, terzo parametro; acceso da `_grembo2870`). In partita lo shader non cambia. Rosso `__CPM_NO_G2902`: 26,6% di punti neri contro 0%.
+- `npm run seduti-2902`; grembo-2869, mani-staff-2873, notte-2804, mercato-2805 verdi. Foto: docs/sviluppo/seduti-2902-prima-dopo.jpg
