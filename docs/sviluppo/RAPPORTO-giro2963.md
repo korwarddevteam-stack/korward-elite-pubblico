@@ -6,7 +6,7 @@
 
 **Correzione (src/16, solo cottura della testa).** Il colore dei peli si prende dalla barba che il ritratto mostra dalla bocca in giù (`_pelo2963`); di lato la barba va verso quel colore, schiarito mescolando peli e pelle (`_sfuma2963`), con peli corti che scendono verso il mento (`_peli2963`). Sotto la bocca comincia presto, sopra sfuma sulla guancia (`_avanti2963`). Sui rasati a zero la basetta sfuma salendo. Rosso `__CPM_NO_G2963`, dentro la firma della cache delle teste.
 
-**Risultato.** Di lato resta il 74-85 % dello scuro davanti. Rasati, baffi sottili, pizzetti e chi non ha barba: identici punto per punto. I tempi di cottura nei due bracci differiscono da -13 a +24 % da testa a testa (misura con altri controlli in corso, quindi rumorosa); in una corsa precedente da sola erano pari. `teste-502` verde.
+**Risultato.** Di lato resta il 74-85 % dello scuro davanti. Rasati, baffi sottili, pizzetti e chi non ha barba: identici punto per punto. Tempo di cottura, senza altri controlli in corso, due corse per sei barbe: 17413 ms contro 17360 ms senza il ritocco (+0.3 %). `teste-502` verde.
 
 **Guardiano.** `npm run barba-lato-2963` (circa 1 minuto, due bracci, 6 barbe e 4 teste di controllo), nella riga di src/16. Le soglie sono state fissate dopo la misura e riscritte una volta durante il giro, prima della consegna: la prima stesura (85-96 %) faceva una basetta troppo scura secondo `basetta-620`.
 
