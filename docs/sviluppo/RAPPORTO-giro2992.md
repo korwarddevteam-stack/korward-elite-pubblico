@@ -20,3 +20,7 @@ obiettivi, contratto, che restano nei dettagli. In src/18 si salta `seasonAwards
 ## Prove
 `npm run stagione-2992`: 384x758 e 360x640, normale e testo grande, premi, buste, dettagli, Indietro, stagione nuova, caso col podio. Rosso `__CPM_NO_G2992`.
 Guardati anche campioni (con parata), retrocessi, meta' classifica e 36 anni, con classifiche preparate (non carriere giocate).
+
+## Rigirati sopra la 7.999.746 (26/12)
+Verdi: stagione-2992 (verde + rosso), fischio-2990, fine-2388, bilancio-2521, passaggi-2391, coerenza-2943, filo-2794, indietro-2797, design-system, tema-unico,
+test:logic, save-compat, mappa-unica, career-critical. Non girati: gate completo, partita-vera, replay.
