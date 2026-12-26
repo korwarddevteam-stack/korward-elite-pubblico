@@ -7263,7 +7263,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
             if(!(_cur79&&_cur79._chainDepth)&&!_approvedForce){
               const _lzSeed=(((bgSimSeedRef.current^(hlIdx*2654435761))>>>0)+nx*97)>>>0;
               const _used79=situationsRef.current.slice(0,hlIdx).map(s2=>s2&&s2.text).filter(Boolean);
-              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
+              /* [giro 3054 PO-3281, rosso __CPM_NO_G3054, guardiano candidate-3054] IL PALLONE DEL MOTORE, NON QUELLO GIA' MESSO IN SCENA. A questo punto l'apertura puo' aver gia'
+                 dato il pallone al compagno piu' vicino (giro 84), che sta dove l'ha portato il tempo reale: stessa partita, 54,6 o 79,0 a seconda della velocita' del telefono.
+                 __CPM_OST3054 (solo collaudo): sposta il pallone messo in scena, per provocare il caso. */
+              const _bx3054=()=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3054)&&MOTORE870&&motoreRef.current){try{const _p=motoreRef.current.stato().palla;if(_p&&_p.x!=null)return clamp(_p.x,0,100);}catch(_e){}}
+                return (ballTargetRef.current||ballPosRef.current||{}).x-(_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_OST3054||0);};
+              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:_bx3054(),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
               /* [7.880] LA SITUAZIONE SI SCEGLIE DOVE STA L'EROE. Rosso __CPM_NO880.
                  Misurato sulla 7.879: il pallone non salta piu' all'apertura (0u) ma l'EROE si' (fino a
                  21,7u), perche' la scena lo CLAMPA dentro la `startZone` pre-autorata della situazione
@@ -7286,7 +7291,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                    sta A MONTE, in quante schede sopravvivono ai filtri contestuali di `_fresh79`.
                    Questo contatore e' inerte e serve al prossimo passo, per non farlo indovinare. */
                 try{if(typeof window!=='undefined'&&_zm){
-                  cpmEv("candidate",{min:nx|0,fresche:_fresh79.length,
+                  cpmEv("candidate",{min:nx|0,schede:_fresh79.map(s2=>String(s2&&s2.text||"").slice(0,14)).join("|"),fresche:_fresh79.length,
                     dentro:_fresh79.filter(s2=>s2&&s2.type!=='def'&&_dentro(s2)).length,
                     zona:_fresh79.filter(s2=>s2&&s2.zones&&_zm.indexOf(s2.zones[0])>=0&&s2.type!=='def').length});}}catch(_e958){}
                 /* [23/09 POC — punto 4: LA SCENA HA L'INTENZIONE DELL'OCCASIONE DEL BRAIN. Carta bianca del PO sulle situazioni. Rosso

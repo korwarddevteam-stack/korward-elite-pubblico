@@ -443,6 +443,8 @@
     "volti-lenti-3046": "node volti-lenti-3046.mjs",
     "scheletro-3047": "node scheletro-3047.mjs && CPM_ROSSO3047=1 node scheletro-3047.mjs",
     "musica-2974": "node musica-2974.mjs",
+    "candidate-3054": "node candidate-3054.mjs",
+    "sfasati-3055": "node sfasati-3055.mjs",
     "visita-2973": "node visita-2973.mjs",
     "finale-gira-2972": "node finale-gira-2972.mjs",
     "pixel-3045": "node pixel-3045.mjs && CPM_ROSSO3045=1 node pixel-3045.mjs",

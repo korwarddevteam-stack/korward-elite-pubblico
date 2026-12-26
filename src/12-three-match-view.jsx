@@ -5406,7 +5406,7 @@ function ThreeMatchView(props){
         const distance=camera.position.distanceTo(_animLodWorld);
         cadence=!inView?4:(distance>46?3:(distance>26?2:1));
       }
-      const f=(av._animLodFrame=(av._animLodFrame||0)+1),due=cadence===1||(f%cadence===0);
+      const f=(av._animLodFrame=(av._animLodFrame||0)+1),due=cadence===1||((f+(typeof window!=='undefined'&&window.__CPM_NO_G3055?0:(index|0)))%cadence===0);/* [giro 3055 PO-3282, rosso __CPM_NO_G3055, guardiano sfasati-3055] un corpo per volta: il contatore partiva uguale per tutti, quindi i corpi a passo ridotto si aggiornavano TUTTI nello stesso fotogramma (uno pesante e uno o due vuoti) */
       if(protectedPose)_animLodStats.protected++;if(cadence===1)_animLodStats.fullRate++;else if(cadence===2)_animLodStats.halfRate++;else _animLodStats.quarterRate++;
       if(!due)return false;
       av._animLodAccum=(av._animLodAccum||0)+delta;const sample=Math.min(av._animLodAccum,0.066);av._animLodAccum=0;
