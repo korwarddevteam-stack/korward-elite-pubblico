@@ -42,10 +42,17 @@ Effetti delle quattro scelte, salvataggio, versione, motore della partita. Nessu
 - Perdita trovata e corretta: la funzione di misura del banco teneva viva la scena dopo la chiusura; ora si azzera (`Palco2570`).
 - Memoria della sola scena base: 36 aperture, 36 contesti grafici chiusi, 41,1 → 41,4 MB fra secondo e terzo giro.
 
-@@PROVE@@
+## Prove (sul banco)
+Tutte sul codice unito a main 7.999.739, ciascuna con il suo braccio rosso dove esiste.
+- `estate-2950`: 9 casi aperti dalla scelta vera. Il caso con gli amici gioca anche l'estate dopo dal salvataggio vero: stessa scelta, altra scena. Lo stesso caso è verde anche con «Filo» (`CPM_FILO=1`).
+- `estate-2951` (nuovo): sette storie da 16 estati con la scelta e la memoria del gioco, mai due uguali di fila, compagna e figlio nei testi solo se ci sono; poi 38 prove, ogni scena con ogni compagnia (persone giuste, al massimo 100 chiamate, scarpa sul pallone, scheda grafica liberata).
+- `braccia-vita-2570`: sette casi d'estate (tre base, malga, gelato, falò in coppia e col figlio). Partitelle e corse non sono fra questi: quelle regole valgono per le pose abbracciate; le loro braccia sono state guardate a occhio.
+- `memoria-2570`: 45 aperture, 45 contesti grafici chiusi, con malga, lungomare e falò.
+- Verdi: estate-851, apertura-425, home-opening, scelte-2569, campetto-2816, regia-2593, estate-2692, orme-2900, infermeria-pelle-2506, capelli-luce-2929, design-system, mappa-unica, filo-2794, salto-2797, indietro-2797, asset-pubblici, check-src@@CODA@@.
+- Verdi solo sulla scena base, prima dell'unione: vita-2570, estate-ritiro-2245.
+- Mentre girava la coda è stata spostata una mucca sullo sfondo della malga: le prove finite prima di quel ritocco (estate-2950, braccia-vita-2570) non sono state rifatte per quello.
 
 ## Limiti
 - Banco senza scheda grafica: la fluidità su un telefono vero non è misurata.
 - `orme-2900` gira le sue quattro scene, non quelle nuove.
-- La prova con «Filo» non è sul ramo dell'interfaccia nuova, che non è ancora su main.
-- Non girati: gate completo delle situazioni, treno grande, career-critical.
+- Non girati: gate completo delle situazioni, treno grande.
