@@ -10,7 +10,8 @@
    ROSSO window.__CPM_NO_G1043 (fattore 1): deve cadere B o C.
    [giro 2663 · PO-2890] Questa sonda inquadra la BOCCA, che col capo chino e' in ombra: tarando li' il viso usciva pallido sullo schermo del giocatore. I giri 2621 (tifosi degli
    autografi) e 2663 (spot, scuola) tarano sul fotogramma vero e hanno i loro guardiani (autografi-gemelli-2621, viso-impegni-2663): qui restano spenti nei due bracci, e si giudica
-   il solo fattore del giro 1043. Soglie non toccate. */
+   il solo fattore del giro 1043. Soglie non toccate.
+   [giro 2962] Spot e scuola a orologio di scena fermo (misura-1043, S.fermo): la foto cadeva in un punto diverso del palleggio e lo spot ballava fra 5,8 e 6,3. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { SCENE, misuraScena } from './misura-1043.mjs';
 const K = ['impegno-spot', 'impegno-scuola', 'autografi-883'];
