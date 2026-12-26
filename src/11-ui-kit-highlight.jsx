@@ -4866,6 +4866,13 @@ function _collo1740(g){const sc=_COL1740.sc;if(!g||!sc||!_g1740()||g.userData.so
   for(let i=0;i<Q.count;i++){if(!(v[i]>0.003))continue;let k=i;if(v[i]>0.02&&su.length){let b=1e9;for(const j of su){if(lato&&lato[j]&&(lato[j]>0)!==(lato[i]>0))continue;const d=(X[j*3]-X[i*3])**2+(X[j*3+1]-X[i*3+1])**2+(X[j*3+2]-X[i*3+2])**2;if(d<b){b=d;k=j;}}
       if(SI&&SW){SI.setXYZW(i,SI.getX(k),SI.getY(k),SI.getZ(k),SI.getW(k));SW.setXYZW(i,SW.getX(k),SW.getY(k),SW.getZ(k),SW.getW(k));}}
     const x=X[k*3],z=X[k*3+2]-cz,r=Math.hypot(x,z);if(r<0.03)continue;const t=Math.min(1,(v[i]-0.003)/0.017),q=1-Math.min(0.5,t*(lungo?0.010:0.028)/r);Q.setXYZ(i,x*q,k===i?X[i*3+1]:X[k*3+1]+v[k]-(lungo?0.055:0.02),z*q+cz);if(lungo&&k!==i&&UV)UV.setXY(i,UV.getX(k),UV.getY(k));}
+  /* [giro 3070 · PO-3297] LE PUNTE NERE SULLA GOLA: la testa preparata in anticipo (Home, disco) si calcola prima che arrivi la maglia, quindi coi punti di prima di questo taglio: il collo restava
+     strappato sopra il colletto e si vedeva la fodera. Qui si ricorda di quanto scende ogni punto, e _chioma470 (src/16) lo applica alle teste che non lo hanno. E i punti doppi della cucitura
+     prendono gli stessi pesi: a testa girata si aprivano di un decimo di millimetro (puntini scuri in fila sulla gola). Rosso __CPM_NO_G3070 */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G3070)){const mi=[],mx=[];for(let i=0;i<Q.count;i++){const a=Q.getX(i),b=Q.getY(i),c=Q.getZ(i);if(Math.abs(a-X[i*3])+Math.abs(b-X[i*3+1])+Math.abs(c-X[i*3+2])>1e-6){mi.push(i);mx.push(X[i*3],X[i*3+1],X[i*3+2],a,b,c);}}
+    g.userData.sceso3070={i:new Uint32Array(mi),p:new Float32Array(mx)};
+    if(SI&&SW){const V=new Map();let s70=0;for(let i=0;i<Q.count;i++){const c=Math.round(X[i*3]*1e5)+','+Math.round(X[i*3+1]*1e5)+','+Math.round(X[i*3+2]*1e5),j=V.get(c);if(j===undefined){V.set(c,i);continue;}
+        if(v[i]>0.02)continue;/* i sepolti hanno gia' i pesi del punto sotto cui scendono */SI.setXYZW(i,SI.getX(j),SI.getY(j),SI.getZ(j),SI.getW(j));SW.setXYZW(i,SW.getX(j),SW.getY(j),SW.getZ(j),SW.getW(j));s70++;}g.userData.sceso3070.saldati=s70;}}
   if(SI&&SW){SI.needsUpdate=true;SW.needsUpdate=true;}if(lungo&&UV)UV.needsUpdate=true;Q.needsUpdate=true;
   /* [giro 2023 · PO-2250] IL TRIANGOLO SCURO SUL COLLO (portiere, compagni, avversari): sul collo alleggerito qualche triangolino resta girato al contrario delle direzioni dei suoi vertici, e la
      pelle, che si disegna sulle due facce, li' prendeva la luce da dentro. Si rigira: stessi punti, stessa forma. Rosso __CPM_NO_G2023 */

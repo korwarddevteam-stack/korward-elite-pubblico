@@ -37,7 +37,7 @@ export async function misura589({ no589 = false, no620 = false, rosso496 = false
   /* [giro 667] dy: la camera guarda piu' in basso (window.__LAB_DY), cosi' di fronte il mento 3D sta tutto nel quadro (a 0 il quadro finisce a ~1,4 u sotto gli occhi, sopra il contorno del mento) · no667: rosso del pizzetto */
   if (dy !== null || process.env.CPM_DY589) await p.addInitScript(v => { window.__LAB_DY = v; }, dy !== null ? dy : +process.env.CPM_DY589);
   if (no667 || process.env.CPM_NO667 === '1') await p.addInitScript(() => { window.__CPM_NO_G667 = 1; });
-  if (no620 || process.env.CPM_NO620 === '1') await p.addInitScript(() => { window.__CPM_NO_G620 = 1; });/* [giro 620] basetta senza schiaritura */
+  if (no620 || process.env.CPM_NO620 === '1') await p.addInitScript(() => { window.__CPM_NO_G620 = window.__CPM_NO_G2963 = 1; });/* [giro 620] basetta senza schiaritura */
   await p.addInitScript(([no, r4]) => { window.__CPM_T589 = []; window.__CPM_T667 = []; window.__CPM_T685 = []; if (no) window.__CPM_NO_G589 = 1; if (r4) window.__CPM_NO_TESTE496 = 1; }, [no589, rosso496]);
   await p.goto(`http://localhost:${port}/tests/visual/teste-470.html`); await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 });
   { const e = await p.evaluate(() => window.LAB_ERR); if (e) throw new Error(e); }

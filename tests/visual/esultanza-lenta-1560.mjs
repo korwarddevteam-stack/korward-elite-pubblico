@@ -3,7 +3,7 @@
    automatico seme 505, politica tiro, corpi accesi, CPU rallentata CPM_CPU_LENTO, default 3): al 5° highlight l'eroe segna di volée
    sul corner; la scena la chiude l'attesa del gol (7.163), che prima saltava l'attesa dell'esultanza. Testimone __CPM_G1560
    {parete, scena, serve}: secondi di SCENA concessi alla festa contro quelli che servono. Verde: scena >= 0,85 x serve oppure
-   tetto di 14 s reali raggiunto. CPM_ROSSO=1 arma __CPM_NO_G1560 e pretende scena < 0,6 x serve. Non giudicato = rosso. */
+   tetto di 14 s reali raggiunto. CPM_ROSSO=1 arma __CPM_NO_G1560 e pretende almeno una festa tagliata (il contrario del verde); il verde le vuole tutte a posto (giro 3031: tutta la partita, giocate dell'eroe sempre riuscite). Non giudicato = rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.CPM_CPU_LENTO) process.env.CPM_CPU_LENTO = '3';
@@ -25,15 +25,20 @@ try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
 await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 120000 }).catch(() => {});
 await page.evaluate((s) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'shot', tickMs: 150 }), SEME);
-const t0 = Date.now(); let w = null, gol = 0;
+/* [giro 3031] le giocate dell'eroe riescono sempre, in entrambi i bracci: col solo sorteggio il braccio rosso oggi finiva la partita senza gol e non giudicava niente */
+await page.evaluate(() => { setInterval(() => { window.__CPM_FORCE_OUTCOME = 'success'; }, 100); });
+const t0 = Date.now(); let gol = 0; const feste = [];/* [giro 3031] tutte le feste della partita, non la prima: il taglio nasce solo quando il pallone entra tardi */
 while (Date.now() - t0 < +(process.env.CPM_TETTO || 480000)) {
   let r; try { r = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), w: window.__CPM_G1560 || null, sc: window.__CPM_SCORE ? window.__CPM_SCORE() : null })); } catch (e) { break; }
-  if (r.sc) gol = r.sc.home; if (r.w) { w = r.w; break; } if (r.ph === 'ended' || r.ph === 'ceremony') break;
+  if (r.sc) gol = r.sc.home; if (r.w && !feste.some(q => q.parete === r.w.parete)) { feste.push(r.w); if (ROSSO && r.w.scena != null && r.w.scena < 0.85 * r.w.serve && r.w.parete < 13500) break; } if (r.ph === 'ended' || r.ph === 'ceremony') break;
   await sleep(500);
 }
 await b.close().catch(() => {}); srv.close();
 const braccio = ROSSO ? 'rosso' : 'verde';
-if (!w || w.scena == null) { console.log(`esultanza-lenta-1560 [${braccio}] NON GIUDICATO: nessuna esultanza chiusa dall'attesa (gol di casa ${gol})`); process.exit(1); }
-const ok = ROSSO ? w.scena < 0.6 * w.serve : (w.scena >= 0.85 * w.serve || w.parete >= 13500);
-console.log(`esultanza-lenta-1560 [${braccio}] scena ${w.scena} s su ${w.serve} s · parete ${w.parete} ms → ${ok ? 'OK' : 'ROSSO'}`);
+const giud = feste.filter(w => w.scena != null), misura = giud.map(w => `${w.scena} s su ${w.serve} (parete ${w.parete} ms)`).join(' · ');
+if (!giud.length) { console.log(`esultanza-lenta-1560 [${braccio}] NON GIUDICATO: nessuna esultanza chiusa dall'attesa (gol di casa ${gol})`); process.exit(1); }
+/* [giro 3031] un metro solo per i due bracci: festa tagliata = meno di 0,85 dei suoi secondi e chiusa prima del tetto dei 14 s reali */
+const intera = w => w.scena >= 0.85 * w.serve || w.parete >= 13500;
+const ok = ROSSO ? giud.some(w => !intera(w)) : giud.every(intera);
+console.log(`esultanza-lenta-1560 [${braccio}] ${giud.length} feste, secondi di scena: ${misura} → ${ok ? 'OK' : 'ROSSO'}`);
 process.exit(ok ? 0 : 1);
