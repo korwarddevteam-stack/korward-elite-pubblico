@@ -48,7 +48,12 @@ async function braccio(scena, rosso) {
     const tot = W.rr.info.render.triangles, pelle = []; s.traverse(o => { if (o.isSkinnedMesh && o.visible) { o.visible = false; pelle.push(o); } }); W.or(s, c); const I = W.rr.info.render, con = [I.triangles, I.calls]; let solo = null; if (m) { m.visible = false; W.or(s, c); solo = [con[0] - I.triangles, con[1] - I.calls]; m.visible = true; }/* il peso della sola citta', accesa e spenta nello stesso istante */ pelle.forEach(o => { o.visible = true; });
     /* quanto schermo occupa davvero la citta', tolto cio' che le sta davanti: una griglia di raggi */
     let vista = null; if (m && m.name === 'citta2508' && camera) { const rc = new THREE.Raycaster(), L = []; s.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.visible) L.push(o); }); let n = 0, k = 0; for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) { rc.setFromCamera({ x: (i + .5) / 10 - 1, y: (j + .5) / 20 - 1 }, c); const q = rc.intersectObjects(L, false)[0]; n++; if (q && q.object === m) k++; } vista = +(k / n).toFixed(3); }
-    return { t: window.__CPM_CITTA2508 || null, quadro, vista, solo, calls: con[1], tri: con[0], tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
+    /* [giro 2828] in parata il tempo si giudica come triangoli e chiamate: fondo, monumenti e piazze accesi e spenti A TURNO nello stesso istante. Fra due bracci cambia la folla
+       nel quadro (fino a 60.000 triangoli): misurato, i monumenti ne aggiungono meno di 400 e 1-3 chiamate, ma il tempo dei due bracci differiva di 40 ms */
+    let msSenza = null, msCon = null; if (m && camera) { const C = [], off = []; s.traverse(o => { if (['citta2508', 'monumento2758', 'piazza2758'].includes(o.name) && o.visible) C.push(o); }); const a = [], z = [], conta = on => { C.forEach(o => { o.visible = on; }); W.or(s, c); return [I.triangles, I.calls]; }; off[0] = conta(false); off[1] = conta(true);/* i conti nello stesso istante, senza lasciare girare la scena in mezzo */
+      for (let j = 0; j < 12; j++) { const on = j % 2; C.forEach(o => { o.visible = !!on; }); const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); (on ? a : z).push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
+      C.forEach(o => { o.visible = true; }); msCon = +Math.min(...a).toFixed(1); msSenza = +Math.min(...z).toFixed(1); solo = [off[1][0] - off[0][0], off[1][1] - off[0][1]]; }
+    return { t: window.__CPM_CITTA2508 || null, msCon, msSenza, quadro, vista, solo, calls: con[1], tri: con[0], tot, mpx: +mpx.toFixed(2), mf: +mf.toFixed(2), ms: +Math.min(...T).toFixed(1) };
   }, camera);
   R.pe = page.pe; await page.context().close(); console.log(scena, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
@@ -83,8 +88,8 @@ try {
     if (r.t) no(`B ${s}: il rosso non spegne`);
     /* in parata folla e accessori cambiano dettaglio da soli (fino a 6.500 triangoli fra due corse uguali, margine 6.000): li' si giudica la sola citta' */
     const dT = s === 'parata' && v.solo ? v.solo[0] : v.tri - r.tri, dC = s === 'parata' && v.solo ? v.solo[1] : v.calls - r.calls;
-    if (dT > r.tot * .02) no(`C ${s}: triangoli +${dT}, ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (dC > 4) no(`C ${s}: chiamate +${dC}, ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0) + (PRIMA[s] || 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); if (v.ms > r.ms * 1.15 + 1) no(`C ${s}: disegno ${v.ms} contro ${r.ms} ms`);
-    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · sola citta' ${v.solo} · ${v.ms}/${r.ms} ms (verde/rosso)`);
+    if (dT > r.tot * .02) no(`C ${s}: triangoli +${dT}, ${v.tri} contro ${r.tri} (scena intera ${r.tot})`); if (dC > 4) no(`C ${s}: chiamate +${dC}, ${v.calls} contro ${r.calls}`); if (v.mf - r.mf > Math.max(r.mpx * .04, VITA.includes(s) ? .25 : 0) + (PRIMA[s] || 0)/* scene leggere: un quarto di milione di punti, 1 MB */) no(`C ${s}: tele della scena ${v.mf} contro ${r.mf} Mpx (tutte ${r.mpx})`); const [mv, mr] = v1.msCon != null ? [Math.min(v1.msCon, v2.msCon), Math.min(v1.msSenza, v2.msSenza)] : [v.ms, r.ms]; if (mv > mr * 1.15 + 1) no(`C ${s}: disegno ${mv} contro ${mr} ms`);
+    console.log(`C ${s}: ${v.calls}/${r.calls} ch · ${v.tri}/${r.tri} tri · ${v.mf}/${r.mf} Mpx senza corpi (tutte ${r.mpx}) · sola citta' ${v.solo} · ${mv}/${mr} ms (${v1.msCon != null ? 'con e senza la citta\'' : 'verde/rosso'})`);
   }
 } catch (e) { no('ERRORE ' + e.message); }
 await b.close(); srv.close(); console.log(ok ? 'citta-2508: VERDE' : 'citta-2508: ROSSO'); process.exit(ok ? 0 : 1);

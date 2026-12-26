@@ -828,6 +828,7 @@ const _no2676=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2676;
 const _no2681=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2681;
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
 const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
+const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;
 const _no2680=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2680;
 const _no2679=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2679;/* [giro 2679] nel coro un pugno alto, mai la resa */
 const _no2678=()=>typeof window!=='undefined'&&!!(window.__CPM_NO_G2678||window.__CPM_NO_G2121B);/* [giro 2678] la festa non finisce mani sui fianchi */
@@ -2904,7 +2905,17 @@ const _g2109=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2109);
 const _g2454=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2454);
 const _FIANCO2454=`if(ax>0.10){float q4=due?5.0:3.0;v=mix(0.10+(q4*P-0.10)*atan(ax-0.10,max(abs(c.z+0.02),0.001))/1.5708,ax,smoothstep(1.29,1.39,c.y))/P;}
   else v=ax/P;`;
-const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
+/* [giro 2826 / PO-3053] LE SCALETTE AL GIRO MANICA. Fascia, righe e cerchi finivano alla cucitura con un «si o no» per punto: su ogni altro bordo c'e' la sfumatura di un punto (COP), li' una scaletta giallo su rosso.
+   Ora anche il passaggio busto-manica e' sfumato: si calcolano i due disegni e si mescolano. Stesso shader. Rosso __CPM_NO_G2826 */
+const _g2826=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2826);
+const _RIGHE2826=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,e=COP(${_GIRO1843()}),w=0.0,v,d;
+  if(e>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;d=fract(v)-ce;d-=floor(d+0.5);w=e*COP((hw-abs(d))*length(q)*2.0*PI/n);}
+  if(e<1.0){${_FIANCO2454}d=fract(v)-ce;d-=floor(d+0.5);w+=(1.0-e)*COP((hw-abs(d))*P);}
+  k=mix(A,B,w);}
+ else if(pat1742==3){float P=0.62*R,e=COP(${_GIRO1843()}),v=(${_POLS1836('ax')}+0.31*R)/P-0.25,d=v-floor(v+0.5),w=e*COP((0.25-abs(d))*P);
+  v=(c.y-g1742.w)/P-0.25;d=v-floor(v+0.5);w+=(1.0-e)*COP((0.25-abs(d))*P);k=mix(A,B,w);}
+ else `;
+const _RIGHE2109=()=>_g2826()&&_g2454()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2026)?_RIGHE2826():`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due?0.047:0.0754,ce=due?0.0:0.5,hw=due?0.1:0.25,v,m=P;
   if(${_GIRO1843()}>0.0){float n=due?10.0:6.0;vec2 q=vec2(c.z+0.045,c.y-1.385+0.30*(ax-0.2));v=atan(abs(q.x),q.y)/(2.0*PI)*n;m=length(q)*2.0*PI/n;}
   else ${_g2454()?_FIANCO2454:'v=(ax+smoothstep(0.10,0.16,ax)*max(0.0,0.045-abs(c.z+0.02))*(1.0-smoothstep(1.27,1.34,c.y)))/P;'}
   float d=fract(v)-ce;d-=floor(d+0.5);k=mix(A,B,COP((hw-abs(d))*m));}else `;
@@ -2915,7 +2926,10 @@ const _RIGHE2109=()=>`if(pat1742==1||pat1742==2){bool due=pat1742==2;float P=due
    piu' stretto che davanti. Ora e' larga 11,2 cm dal colletto all'orlo, davanti e dietro. Rosso __CPM_NO_G2714 */
 const _g2714=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2714);
 const _g2713=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2713);
-const _FASCIA2713=()=>`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
+/* [giro 2827 / PO-3054] LA FASCIA A GRADINI SULLA SPALLA. Il bordo esterno passava dalla cucitura della manica e dall'ascella, dove la stoffa si piega di piu': col braccio in avanti si spezzava in tre o quattro
+   angoli. Ora la fascia e' larga 9,2 cm e sta 1,3 cm piu' in dentro: il bordo resta sul petto fino in cima alla spalla e la cucitura non la taglia piu'. Rosso __CPM_NO_G2827 */
+const _g2827=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2827);
+const _FASCIA2713=()=>_g2826()?`k=mix(A,B,min(COP(${_g2827()?'0.046':'0.0525'}-abs(dot(vec2(X+${_g2827()?'0.112':'0.125'},c.y-1.405),vec2(0.8963,0.4434)))),COP(-${_GIRO1843()})));`:`if(${_GIRO1843()}<=0.0)k=mix(A,B,COP(0.0525-abs(dot(vec2(X+0.125,c.y-1.405),vec2(0.8963,0.4434)))));`;
 /* [giro 2153 · PO-2380] PUNTINI CHIARI SULLE MANICHE DELLA TUTA. La sfumatura dei bordi (px) cresce con l'inclinazione del triangolo: una scheggia vista
    di taglio (l'orlo della manica corta sotto quella lunga del giro 2014) aveva px di decimetri e prendeva mezza riga bianca dovunque fosse. Il tetto e' otto
    volte il lato corto dell'impronta del punto: i bordi veri non cambiano. Solo il motivo della tuta. Rosso __CPM_NO_G2153. */
@@ -18160,6 +18174,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             window.__CPM_CELN=(window.__CPM_CELN||0)+1;}catch(_e){}}
           const _pl=(P.celebPlan||((typeof window!=='undefined'&&window.__CPM_NO392)?null:sr.current._celPlan393))||null,_cdur=(_pl&&_pl.dur)||2.4,_cdel=(_pl&&_pl.delay)||0;/* [7.393.0] prima il prop (fresco), poi la copia; l'interruttore di prova esclude la copia per dimostrare il rosso */
           {const S=sr.current._ks1406;if(S&&_pl&&S.k===_pl.key&&S.t>=0&&S.t<1.9&&celebT>_cdur*0.95&&!_no2684())celebT=_cdur*0.95;}/* [giro 2684 · PO-2911, rosso __CPM_NO_G2684] LA SCIVOLATA SI VEDE. Misurato (seme 63, gi6, knee_slide, calore 2): la corsa durava 3,3 s e la scivolata partiva a fine esultanza, 0,4 s di ginocchia e poi il fiato in piedi. Ora il tempo dell'esultanza aspetta che la scivolata abbia avuto 1,9 s (frenata di 1 s + in ginocchio a braccia larghe) */
+          {const K=sr.current._coro637;if(K&&_pl&&K.k===_pl.key&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_G2685D=window.__CPM_G2685D||{});W.coro=!!_pl.coro;W.n=(K.run||[]).length;W.ok=Math.max(W.ok|0,(K.run||[]).filter(m=>m&&m._slot2112!=null&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<0.8).length);W.dm=Math.min(W.dm==null?99:W.dm,Math.max(...(K.run||[]).map(m=>m?Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z):99)));}catch(_e){}}if(K&&_pl&&K.k===_pl.key&&!_pl.coro&&(K.run||[]).length>=2&&celebT<_cdur&&!_no2685()&&K.run.every(m=>m&&m._slot2112!=null&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<1.0)){celebT=_cdur;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_G2685=(window.__CPM_G2685|0)+1;}catch(_e){}}}}/* [giro 2685 · PO-2912, rosso __CPM_NO_G2685] I COMPAGNI NON FANNO LA FILA. Misurato (seme 304, HL4, assist, 384x758, segnalato dal thread degli highlights): nel gol normale i posti dei compagni sono tutti dal lato da cui arrivano (95, 118, 120 gradi dalla camera), e arrivati aspettavano fermi in fila indiana, a 0,6 u l'uno dall'altro e braccia dentro le schiene, fino alla fine del tempo dell'assolo (0,5 s); solo allora l'abbraccio del giro 2676 li metteva a destra, dietro e a sinistra. Ora, appena tutti sono arrivati, l'assolo si chiude e parte subito l'abbraccio. Provati e tolti: posti a destra, sinistra e dietro fin dall'arrivo: chi doveva passare dall'altra parte girava largo e non arrivava in tempo */
           const _cu=Math.min(celebT/_cdur,1);
           /* [giro 342 PO-629] l'esultanza non taglia il colpo di testa: MISURATO (testa-342) su 7 gol di testa su 16 la clip di gioia partiva
              0,09-0,19 s di scena dopo il contatto, a pallone ancora in volo, e il corpo cadeva di colpo dall'apice (35-50 u/s). Il piano arriva
