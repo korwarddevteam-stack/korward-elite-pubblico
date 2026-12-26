@@ -11,7 +11,7 @@ const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./
 const ROSSO = !!process.env.CPM_ROSSO, SEME = +(process.env.CPM_SEME || 505);
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const srv = await startServer(); const b = await launchBrowser();
-const ctx = await b.newContext({ viewport: { width: 412, height: 915 } });
+const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 /* [giro 3031] sul banco lento le due feste si chiudono sul tetto dei 14 s reali e i bracci si somigliano */ });
 const page = await ctx.newPage(); await installCdnRoutes(page);
 const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + SEME;
 await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_REC = 1; window.__CPM_TOD = 'day';
