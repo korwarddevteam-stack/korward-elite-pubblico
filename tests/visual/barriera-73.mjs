@@ -25,6 +25,8 @@ async function braccio(rosso, no418, prova) {
      pallone e 10 righe di lato, dentro i 9,15 m e fuori dalla barriera (__CPM_SPOSTA534, solo banco): col 418 la regola lo porta a 10,15 u
      (la barriera resta i quattro piu' vicini), col rosso __CPM_NO_G418 resta li' e la fascia si allarga. */
   let pv = null; if (prova) { await p.waitForFunction(() => (window.__CPM_MUR72 || []).length >= 4, null, { timeout: 60000 }).catch(() => {});
+    /* [giro 3031] il punto si sceglie col pallone gia' sulla punizione: letto troppo presto era ancora 15 u piu' indietro e il difensore finiva alle sue spalle, lontano (rosso mai visto) */
+    let q = null; for (let k = 0; k < 40; k++) { const b = await p.evaluate(() => { const b = window.__CPM_STATE().ball; return [b.x, b.y]; }); if (q && k > 2 && Math.hypot(b[0] - q[0], b[1] - q[1]) < 0.3) break; q = b; await attendi(0.4); }
     pv = await p.evaluate(() => { const s = window.__CPM_STATE(), bl = s.ball, mur = new Set((window.__CPM_MUR72 || []).map(o => o.i));
       const c = s.players.map((q, i) => ({ q, i })).filter(o => o.q.team === 'away' && !o.q.gk && !mur.has(o.i)).sort((a, c) => Math.hypot(a.q.x - bl.x, a.q.y - bl.y) - Math.hypot(c.q.x - bl.x, c.q.y - bl.y))[0];
       if (!c) return null; const dy = bl.y + 10.3 <= 95 ? 10.3 : -10.3; window.__CPM_SPOSTA534 = { i: c.i, x: bl.x + 5, y: bl.y + dy }; return window.__CPM_SPOSTA534; }); }
@@ -35,7 +37,7 @@ async function braccio(rosso, no418, prova) {
   if (process.env.CPM_DUMP418) console.log(JSON.stringify(cc));
   const fatto = await p.evaluate(() => (window.__CPM_SPOSTA534 || {}).fatto | 0).catch(() => 0);
   await p.close(); const l = cc.map(c => c.largo).filter(x => x != null);
-  return { pv, fatto, n: Math.min(...cc.map(c => c.n)), largo: l.length === cc.length ? Math.max(...l) : null, min: l.length ? Math.min(...l) : null, k: cc.length };
+  return { pv, fatto, fuori: cc.filter(c => c.fuori).length, n: Math.min(...cc.map(c => c.n)), largo: l.length === cc.length ? Math.max(...l) : null, min: l.length ? Math.min(...l) : null, k: cc.length };
 }
 const v = await braccio(false, false), r = await braccio(true, false), vp = await braccio(false, false, true);
 /* il braccio 418 si ripete (al massimo 3 aperture, dichiarate): la scena forzata non nasce sempre dallo stesso punto e solo in alcune un
@@ -45,6 +47,8 @@ console.log(`VERDE: ${v.n} in barriera · larga ${v.largo == null ? '—' : v.la
 console.log(`ROSSO (__CPM_NO_MURO72): ${r.n} in barriera · larga ${r.largo == null ? '—' : r.largo.toFixed(1)}u`);
 console.log(`VERDE PROVOCATO (difensore libero a ${vp.pv ? '8,6' : '—'}u, base spostata ${vp.fatto} fotogrammi): ${vp.n} in barriera · larga ${vp.largo == null ? '—' : vp.largo.toFixed(1)}u`);
 console.log(`ROSSO (__CPM_NO_G418): larga fino a ${z.largo == null ? '—' : z.largo.toFixed(1)}u (deve superare 6u in almeno un momento) · aperture ${prove418}/3 · base spostata ${z.fatto} fotogrammi`);
-const ok = v.n === 4 && v.largo != null && v.largo <= 6 && r.largo != null && r.largo >= 9 && z.largo != null && z.largo > 6 && vp.fatto > 0 && z.fatto > 0 && vp.n === 4 && vp.largo != null && vp.largo <= 6;
+/* [giro 3031] senza barriera i difensori fra 7 e 12 m possono essere meno di quattro (o nessuno): e' il difetto stesso, non una misura mancata. Conta solo se la scena e' rimasta alla scelta in tutti i momenti */
+const rossoMuro = r.fuori === 0 && (r.n < 4 || (r.largo != null && r.largo >= 9));
+const ok = v.n === 4 && v.largo != null && v.largo <= 6 && rossoMuro && z.largo != null && z.largo > 6 && vp.fatto > 0 && z.fatto > 0 && vp.n === 4 && vp.largo != null && vp.largo <= 6;
 await b.close(); srv.close();
 console.log(ok ? '✅ barriera-73 verde (e il rosso si vede)' : '❌ barriera-73 ROSSO'); process.exit(ok ? 0 : 1);

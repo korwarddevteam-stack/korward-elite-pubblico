@@ -88,7 +88,10 @@ async function tiro(sc, rosso) {
 async function braccio(rosso) {
   const dif = []; let n = 0;
   console.log(`\n— braccio ${rosso ? 'ROSSO (__CPM_NO_G265)' : 'VERDE'} —`);
-  for (const sc of SCENE) { n++; const o = await tiro(sc, rosso); const id = sc.p ? `gi${sc.gi} rientro provocato #${n}` : `gi${sc.gi} ${sc.k} #${n}`;
+  for (const sc of SCENE) { n++; let o = await tiro(sc, rosso);
+    /* [giro 3031] rientro provocato senza partenza = la sonda non ha provocato niente (sul runner succede alla prima pagina, ancora fredda): si riapre la pagina, al massimo 2 volte. Un rientro misurato non si rifa' mai */
+    for (let q = 0; q < 2 && sc.p && /^il portiere non parte/.test(o.nonGiud || ''); q++) { console.log('  ↻ rientro non partito: pagina riaperta'); o = await tiro(sc, rosso); }
+    const id = sc.p ? `gi${sc.gi} rientro provocato #${n}` : `gi${sc.gi} ${sc.k} #${n}`;
     if (o.nonGiud) { console.log(`  ⚠ ${id}: NON GIUDICATO (${o.nonGiud})`); dif.push(`${id}: non giudicato (${o.nonGiud})`); continue; }
     const d = [];
     if (o.prov) { if (o.lat > GIRO) d.push(`giro largo (${o.lat} u di lato rispetto alla retta verso il suo punto)`); if (o.xMax > LINEA) d.push(`in porta (x ${o.xMax}, linea ${LINEA})`); if (o.dF > 1.0 || o.vF > 1.0) d.push(`non torna (dopo 2,5 s a ${o.dF} u dal suo punto, ${o.vF} u/s)`);

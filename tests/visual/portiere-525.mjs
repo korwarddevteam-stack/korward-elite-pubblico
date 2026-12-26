@@ -17,7 +17,9 @@ import { spawnSync } from 'node:child_process';
    CPM_PAR semi finche' le parate giudicate bastano (rosso: e il tuffo prima del tiro e' visto); il rosso gioca PRIMA i semi che nel
    verde hanno dato parate. Soglie invariate. CPM_SEMI=... gioca solo quei semi (comportamento di prima). */
 const VIVAIO = (process.env.CPM_SEMI || '13,2021,101,404,7,31,55,77,909,1234,3131,4242,5150,6060,7070,8080').split(',').map(Number);
-const FERMA = !process.env.CPM_SEMI, GRUPPO = +(process.env.CPM_PAR || 4);
+const FERMA = !process.env.CPM_SEMI, GRUPPO = +(process.env.CPM_PAR || 2);
+/* [giro 3031] sul runner 16 partite, 86 minuti, minuto mediano 18, 0 parate. Ora: due pagine per volta a meta' risoluzione, solo occasioni da tiro, prima
+   azione, esito fallito (parata o fuori): 4 parate in due partite intere. Il tuffo prima del tiro si conta su ogni reazione del portiere. */
 /* [giro 754 PO-924] NEI TEMPI SUL RUNNER. Due terzi della parete di ogni partita stavano in hl_result ad aspettare, in tempo DI SCENA, il
    post-arco e la finestra di lettura (a ~1/10 del reale con quattro pagine GLB accese): sul runner tutte le partite arrivavano al tetto di
    540 s prima del fischio. Ora la sonda tocca «Continua» (lo skip manuale) quando la scena ha finito cio' che il guardiano misura: 0,6 s di
@@ -26,18 +28,18 @@ const FERMA = !process.env.CPM_SEMI, GRUPPO = +(process.env.CPM_PAR || 4);
 const NO754 = !!(process.env.__CPM_NO_G754 || process.env.CPM_NO_G754);
 function gruppo(flag, semi) {
   const r = spawnSync(process.execPath, ['misura-410-vere.mjs'], { cwd: new URL('.', import.meta.url).pathname, encoding: 'utf8', maxBuffer: 64 << 20,
-    env: { ...process.env, CPM_SEMI: semi.join(','), CPM_PAR: String(GRUPPO), CPM_FLAG: flag, ...(NO754 ? { CPM_SALTA754: '0' } : {}) } });
+    env: { ...process.env, CPM_SEMI: semi.join(','), CPM_PAR: String(GRUPPO), CPM_FLAG: flag, CPM_DSF: '0.5', CPM_ESITO: 'fail', CPM_TIPO: 'conclusione', CPM_POLITICA: 'first', ...(NO754 ? { CPM_SALTA754: '0' } : {}) } });
   const riga = (r.stdout || '').split('\n').find(l => l.startsWith('JSON525 '));
   if (!riga) { console.log((r.stdout || '').slice(-2000), (r.stderr || '').slice(-2000)); return null; }
   return JSON.parse(riga.slice(8));
 }
 const SEMI_GIOCATI = {};
 function braccio(flag, ordine, basta) {
-  const parate = []; let g525 = 0, giocati = []; const partite = [];
+  const parate = []; let g525 = 0, prima = 0, giocati = []; const partite = [];
   for (let i = 0; i < ordine.length; i += FERMA ? GRUPPO : ordine.length) {
     const semi = ordine.slice(i, FERMA ? i + GRUPPO : ordine.length); const J = gruppo(flag, semi); giocati.push(...semi);
-    if (!J) return null; parate.push(...J.parate); g525 += J.g525 | 0; partite.push(...(J.partite690 || []));
-    if (FERMA && basta(parate)) break;
+    if (!J) return null; parate.push(...J.parate); g525 += J.g525 | 0; prima += J.prima | 0; partite.push(...(J.partite690 || []));
+    if (FERMA && basta(parate, prima)) break;
   }
   SEMI_GIOCATI[flag || 'verde'] = giocati;
   console.log(`    (semi giocati ${giocati.join(',')} · parate del brain trattenute dal giro 525 nelle scene: ${g525})`);
@@ -55,16 +57,16 @@ function braccio(flag, ordine, basta) {
     if (o.vy != null && o.vy < 0.4 && o.by > 0.6) d.push(`corpo steso (bacino ${o.vy}) sotto un pallone a ${o.by}`);
     return { o, d }; });
   for (const { o, d } of difetti) console.log(`    ${d.length ? '✗' : '✓'} seme ${o.sd} scena ${o.hk} ${o.ht} · ${o.act} clip ${o.cur} ${o.ct} · lato ${o.lato} · pallone a ${o.vis} u dal bacino (quota ${o.vy}, pallone ${o.by})${d.length ? ' → ' + d.join('; ') : ''}`);
-  return { n: parate.length, k: difetti.filter(x => x.d.length).length, pre: difetti.filter(x => x.o.pre > 0).length, semi: parate.map(o => o.sd) };
+  return { n: parate.length, k: difetti.filter(x => x.d.length).length, pre: prima, semi: parate.map(o => o.sd) };
 }
 const rossoFlag = process.env.__CPM_NO_G525 || process.env.CPM_NO_G525 ? '__CPM_NO_G525' : '';
 console.log(`portiere-525 · partite vere (vivaio ${VIVAIO.join(',')}) · braccio VERDE${rossoFlag ? ' (interruttore acceso: atteso rosso)' : ''}`);
 const V = braccio(rossoFlag, VIVAIO, (P) => P.length >= 3);
 console.log(`portiere-525 · braccio ROSSO (__CPM_NO_G525)`);
 const conParate = V ? [...new Set(V.semi)] : [];
-const R = braccio('__CPM_NO_G525', [...conParate, ...VIVAIO.filter(x => !conParate.includes(x))], (P) => P.length >= 3 && P.some(o => o.pre > 0));
-const okV = V && V.n >= 3 && V.k === 0, okR = R && R.n >= 3 && R.pre >= 1;
+const R = braccio('__CPM_NO_G525', [...conParate, ...VIVAIO.filter(x => !conParate.includes(x))], (P, prima) => P.length >= 3 && prima > 0);
+const okV = V && V.n >= 3 && V.k === 0 && V.pre === 0, okR = R && R.n >= 3 && R.pre >= 1;
 console.log(`VERDE: ${V ? `${V.k} difetti su ${V.n} parate giudicate` : 'sonda senza esito'}${V && V.n < 3 ? ' — NON GIUDICATO (meno di 3 parate)' : ''}`);
-console.log(`ROSSO: ${R ? `tuffo prima del tiro in ${R.pre} parate, difetto in ${R.k} su ${R.n} (atteso il tuffo prima del tiro in almeno 1, almeno 3 parate)` : 'sonda senza esito'}`);
+console.log(`ROSSO: ${R ? `tuffo prima del tiro in ${R.pre} reazioni, difetto in ${R.k} su ${R.n} (atteso il tuffo prima del tiro in almeno 1, almeno 3 parate)` : 'sonda senza esito'}`);
 if (okV && okR) { console.log('\n✅ portiere-525 VERDE (verde col verde, rosso col rosso): nelle partite vere la parata si chiude sul corpo visibile al contatto.'); process.exit(0); }
 console.log('\n❌ portiere-525 ROSSO'); process.exit(1);
