@@ -1109,6 +1109,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3077 | 26/12 | giro 2850: a titolo vinto la conferenza chiede del trionfo | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-3078 | 26/12 | giro 2851: a titolo, salvezza o retrocessione decisi niente domande di corsa | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-3079 | 26/12 | giro 2852: la sigla della squadra sul punteggio della sala stampa si legge su ogni colore | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
+| PO-3052 | 26/12 | giro 2825: niente puntini scuri della maglia su colletto, polsini e braccia | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
