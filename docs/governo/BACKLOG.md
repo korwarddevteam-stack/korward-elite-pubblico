@@ -1215,7 +1215,6 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3173 | 26/12 | giro 2946: la curva dice la città | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
 | PO-3174 | 26/12 | giro 2947: scritte dei bandieroni leggibili | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
 | PO-3182 | 26/12 | giro 2955: la punizione respinta sbatte sugli uomini della barriera | giro (treno 26/12) | FATTO — su main con la 7.999.742 (26/12) | — | — | — | — |
-| PO-3148 | 26/12 | giro 2921: scene 3D: gli abiti già disegnati non si ridisegnano (matrimonio da 20 a 4 s alla seconda apertura) | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
 | PO-3134 | 26/12 | giro 2907: il ritiro si apre con i volti già pronti dalla Home | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
 | PO-3135 | 26/12 | giro 2908: maniche e mani delle tute calcolate una volta sola | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
 | PO-3136 | 26/12 | giro 2909: la croce rossa è solo sulla polo bianca di chi cura | giro (treno 26/12) | FATTO — su main con la 7.999.743 (26/12) | — | — | — | — |
