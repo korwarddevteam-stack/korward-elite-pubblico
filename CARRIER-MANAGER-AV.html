@@ -28085,7 +28085,7 @@ function _g1550(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G155
    l'attesa (barra immobile: «sembra bloccato»). Qui la via di mezzo: SOLO con l'attesa a schermo, la prova parte da 6 rappresentanti per fetta e la
    fetta si regola su _FET3025 ms (parte sul filo fino a _BUF3025): poche attese della scheda grafica, e fra una fetta e l'altra la pagina respira
    (la barra si aggiorna). Prima del tocco nulla cambia. */
-const _FET3025=1500,_BUF3025=1000;
+const _FET3025=1200,_BUF3025=800,_REP3025=(typeof window!=='undefined'&&+window.__CPM_REP3025)||8;
 function _g3025(){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3025)return false;}catch(_e){}return true;}
 function _g1467(k){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1467)return false;}catch(_e){}return k==='compila'||k==='texture'||k==='prova';}
 /* compilazione a fette: renderer.compile(scene) visita i materiali con scene.traverse; qui la visita si limita a una fetta di oggetti (le luci
@@ -28129,7 +28129,7 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
      resta libero mentre il processo grafico disegna, e la fetta successiva parte solo a lavoro finito (l'arretrato non si accumula). Senza
      WebGL2: readPixels come il 7.999.16. Le fette si regolano sul tempo VERO della fetta (filo + scheda grafica). */
   let gl=null;try{gl=renderer.getContext();}catch(_e){}const FEN=!!(gl&&typeof gl.fenceSync==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_FENCE720));
-  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(fatte.tutti2920&&fatte.ferma2920){let _f=false;try{_f=!!fatte.ferma2920();}catch(_e){}if(_f){yield 2;continue;}}if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}const _f3025=fast&&_g3025();if(_f3025&&i===0&&k<6)k=6;/* [giro 3025] sotto l'attesa si parte da 6 rappresentanti per fetta */if(fast&&!_g1467('prova'))k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
+  return _drena720a((function*(){let i=0,k=1;while(i<L.length){if(fatte.tutti2920&&fatte.ferma2920){let _f=false;try{_f=!!fatte.ferma2920();}catch(_e){}if(_f){yield 2;continue;}}if(i===NR)k=8;let fast=false;try{fast=!!(presto&&presto());}catch(_e){}const _f3025=fast&&_g3025();if(_f3025&&i===0&&k<4)k=4;if(_f3025&&i<NR)k=Math.min(k,_REP3025);/* [giro 3025] sotto l'attesa si parte da 4 rappresentanti per fetta, mai piu' di _REP3025: l'attesa dei programmi nuovi (getUniforms) cresce con loro */if(fast&&!_g1467('prova'))k=L.length-i;else if(i<NR)k=Math.min(k,NR-i);/* la scena e' a schermo (clic gia' arrivato, attesa disegnata): il resto in un colpo, come il 7.999.16 */const sl=L.slice(i,i+k),tocc=[],lay=[];const t0=performance.now();const _prev=renderer.getRenderTarget();const _cm=camera.layers.mask,_au=scene.autoUpdate;
       /* la fetta si isola col livello 31 della camera (niente giro di visibilita' su tutta la scena), si accende solo la catena dei genitori
          nascosti, le matrici si aggiornano una volta sola (al primo pezzo) */
       try{if(primo){scene.updateMatrixWorld();primo=false;}scene.autoUpdate=false;
@@ -28143,7 +28143,7 @@ function _provaA720b(renderer,scene,camera,vivo,fatte,presto){const _tp=performa
         if(f){while(performance.now()-tq<8000){let st=null;try{st=gl.getSyncParameter(f,gl.SYNC_STATUS);}catch(_e){break;}if(st===gl.SIGNALED)break;let _pp=false;try{_pp=!!(presto&&presto());}catch(_e){}if(_pp){try{const _px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,_px);}catch(_e5){}break;}/* clic arrivato: si smette di aspettare a vuoto */yield 2;}try{gl.deleteSync(f);}catch(_e){}}tg=performance.now()-tq;}
       else{try{const _px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,_px);}catch(_e5){}}
       (renderer.info.programs||[]).forEach(pg=>{try{pg.getUniforms();}catch(_e3){}});
-      const dt=performance.now()-t0;try{const W=window.__CPM_W720;if(W&&W.pz&&W.pz.length<800)W.pz.push([sl.length,Math.round(tf),Math.round(tg),(renderer.info.programs||[]).length]);}catch(_e){}
+      const dt=performance.now()-t0;try{const W=window.__CPM_W720;if(W&&W.pz&&W.pz.length<800)W.pz.push([sl.length,Math.round(tf),Math.round(tg),(renderer.info.programs||[]).length,Math.round(dt)]);}catch(_e){}
       {const _FE=_f3025?_FET3025:_FET720,_BU=_f3025?_BUF3025:_BUD720*2;k=Math.max(1,Math.min(256,Math.round(k*Math.min(2,dt>1?_FE/dt:2))));if(tf>_BU)k=Math.max(1,Math.min(k,Math.round(k*_BU/tf)));}/* anche la parte sul filo resta corta */yield 1;}
     try{_rt.dispose();}catch(_e){}renderer.shadowMap.needsUpdate=true;if(typeof window!=='undefined')(window.__CPM_PROVA16=window.__CPM_PROVA16||[]).push(+(performance.now()-_tp).toFixed(0));})(),vivo,'prova',presto);}
 /* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] LA PARTITA FINITA RESTAVA IN MEMORIA (memoria-938: +220 MB a partita, tre scene vive alla terza).
