@@ -73883,7 +73883,7 @@ function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||type
     /* [giro 496] UNA FIGURINA ALLA VOLTA (_turno496): lettura del ritratto + cottura in fila. In parallelo le 22 letture restavano vive insieme
        in attesa della cottura (heap misurato 350 MB contro 140): ora ce n'e' una sola viva, come quando la cottura era immediata. */
     const tc502=_ora502();/* [giro 502] testimone dei tempi per corpo (solo se la sonda ha creato window.__CPM_T502) */
-    const wav1222=_rif1222(av);/* [giro 1222] la fila tiene il corpo per riferimento debole: vedi _rif1222 */
+    const wav1222=_rif1222(av);_nota3069(n,file,U.pelle,wav1222);/* [giro 1222] la fila tiene il corpo per riferimento debole: vedi _rif1222 */
     const coda502=()=>{const j3014=fatto=>{const av=wav1222.deref();if(!av||av.userData.testa470!==U){_salto1222();fatto();return;}const tj502=_ora502();_prep470(()=>{const S=TESTE470,riga=S.dati.t[n+''];if(!riga||av.userData.testa470!==U||U.pronta){fatto();return;}
       _disco502(n,riga,U.pelle,()=>_leggi470(n,file,riga,U.pelle,R=>{if(av.userData.testa470!==U){fatto();return;}try{U.rit=R;if(!R.mod)R.mod=_modello470(R);U.mod=R.mod;_lru496(n,R);
           /* [giro 496] la cottura va in coda e a fette (_cotto496): chi chiede la stessa figurina mentre cuoce aspetta la stessa trama */
@@ -74008,6 +74008,19 @@ function _subito502(wav,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE4
   if(_PRE502.stato[k]==='coda'){(_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{const av=wav.deref();if(av&&av.userData.testa470===U)_dopo496(()=>lavoro(()=>{}));});return true;}
   if(_g3015()&&_disco502ok()&&!_lento508()){_letti3015(k,n,U.pelle,()=>{const av=wav.deref();if(!av||av.userData.testa470!==U)return;if(pronta(S.rit[k]))_dopo496(()=>lavoro(()=>{}));else coda();});return true;}
   return false;}catch(_e){return false;}}
+/* [giro 3069 · PO-3296] LA SCENA CHIUSA PRESTO NON BUTTA I VOLTI. Misurato (infermeria aperta da zero e chiusa dopo 2,5 s, processore x5): i corpi escono dalla
+   memoria e i loro turni si saltano, 0 volti su 2 cotti; alla riapertura si aspettava tutto da capo. Ora ogni volto chiesto da una scena fuori partita si
+   segna (corpi per riferimento debole: la scena chiusa non resta in memoria); se i suoi corpi spariscono prima della cottura, si prepara lo stesso per la via
+   del giro 2356: a turno libero, sul disco, niente in memoria. Al massimo 8 per volta, i piu' grandi nel quadro. Mai in partita, «Simula» li ferma come le altre.
+   Rosso window.__CPM_NO_G3069. Testimone __CPM_G3069 {riprese:[numeri]}. */
+const _R3069={m:new Map(),t:0};
+function _g3069(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3069);}catch(_e){return true;}}
+function _nota3069(n,file,p,w){try{if(!_g3069()||typeof WeakRef!=='function'||!(w instanceof WeakRef)||window.__CPM_FASE496||!_disco502ok())return;const k=n+'',R=TESTE470.rit&&TESTE470.rit[k];if(R&&R.ok&&R.tex)return;
+  const e=_R3069.m.get(k);if(e){e.a.push(w);return;}_R3069.m.set(k,{n,file,p,a:[w],px:0,t:Date.now()});if(!_R3069.t)_R3069.t=setTimeout(_giro3069,2500);}catch(_e){}}
+function _giro3069(){const Q=_R3069;Q.t=0;try{if(!window.__CPM_FASE496){const L=[];
+    for(const [k,e] of Q.m){const R=TESTE470.rit[k];if((R&&R.ok&&(R.tex||R.cuoce))){Q.m.delete(k);continue;}/* cotta, o in cottura: si salva da sola */if(e.a.some(w=>w.deref())){if(Date.now()-e.t>120000)Q.m.delete(k);continue;}Q.m.delete(k);L.push(e);}
+    if(L.length){L.sort((a,b)=>b.px-a.px);const V=L.slice(0,8).map(e=>({n:e.n,file:e.file,p:e.p}));preparaTeste502(V,{casa:true});try{const W=window.__CPM_G3069||(window.__CPM_G3069={riprese:[]});W.riprese=W.riprese.concat(V.map(v=>v.n)).slice(-40);}catch(_e){}}}}catch(_e){}
+  if(Q.m.size)Q.t=setTimeout(_giro3069,2500);}
 /* [giro 3015 · PO-3242] LE TESTE GIA' SUL DISCO SI LEGGONO TUTTE INSIEME, FUORI DALLA FILA. Misurato alla parata (22 corpi, 23 teste preparate nella Home e
    tutte sul disco): a velo alzato fino a 64 corpi su 66 avevano ancora la testa provvisoria. La fila ne serviva una alla volta: ogni lettura (15-40 ms) aspettava
    il giro completo del filo principale, occupato a montare i corpi (le prime due 4,9 e 5,7 s), e una testa da cuocere davanti teneva ferme tutte le altre.
@@ -74130,6 +74143,7 @@ function _ordina3014(c){try{const Q=_TURNO496.q;if(Q.length<2||!c||!c.isPerspect
   c.updateMatrixWorld();c.getWorldPosition(O.w);O.f.setFromProjectionMatrix(O.m.multiplyMatrices(c.projectionMatrix,O.m.copy(c.matrixWorld).invert()));const P={};
   for(const e of _AR1073.m.values()){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||av.userData[e.k]!==U)continue;let on=true;for(let q=av;q;q=q.parent)if(q.visible===false){on=false;break;}if(!on)continue;
     av.getWorldPosition(O.v);O.v.y+=1.5;const d=O.v.distanceTo(O.w),k=U.n+'',z=(O.f.containsPoint(O.v)?1000:1)/Math.max(0.1,d);if(!(P[k]>=z))P[k]=z;}
+  for(const k in P){const e=_R3069.m.get(k);if(e)e.px=P[k];}
   const g=j=>j._n3014!=null&&P[j._n3014]||0,V=Q.map((j,i)=>[j,g(j),i]);V.sort((a,b)=>b[1]-a[1]||a[2]-b[2]);let mosso=0;V.forEach((x,i)=>{if(Q[i]!==x[0])mosso=1;Q[i]=x[0];});if(mosso)try{window.__CPM_G3014=(window.__CPM_G3014|0)+1;}catch(_e){}}catch(_e){}}
 
 /* [giro 520 · PO-736] DIFESA DELLE TESTE + TESTIMONE SUL DISPOSITIVO (decisione PO 03/12 «Difesa nel codice + testimone»).

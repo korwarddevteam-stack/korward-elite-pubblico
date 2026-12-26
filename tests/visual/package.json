@@ -18,6 +18,7 @@
     "ciocche-2764": "node ciocche-2764.mjs",
     "mani-macchie-2855": "node mani-macchie-2855.mjs",
     "volti-casa-3013": "node volti-casa-3013.mjs",
+    "volti-chiusa-3069": "node volti-chiusa-3069.mjs && CPM_ROSSO=1 node volti-chiusa-3069.mjs",
     "volti-nuova-3017": "node volti-nuova-3017.mjs",
     "barba-lato-2963": "node barba-lato-2963.mjs",
     "capelli-stempiati-2964": "node capelli-stempiati-2964.mjs",
