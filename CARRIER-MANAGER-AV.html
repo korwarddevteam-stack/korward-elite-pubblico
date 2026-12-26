@@ -4380,7 +4380,7 @@ const CAREER_MOMENTS=[
    txt:"📱 Il presidente ti convoca alle 22:00: «Ho un'offerta sul tavolo. Il doppio del tuo stipendio. Firma adesso o la ritiro.»",
    choices:[
      {txt:"✍️ Firmo. È il calcio, non la poesia.",ef:{value:0.8,morale:6,coachTrust:-12,popularity:8,wageMult:2,contractYears:2},mem:"Firmasti per il doppio. Il club capì."},/* [7.161.0 A2] la firma ora RINNOVA davvero: stipendio ×2 e +2 anni (prima il contratto non cambiava = contraddizione visibile nel Tab Agente) */
-     {txt:"❌ «Non è la mia priorità. Resto per sport.»",ef:{coachTrust:15,morale:12,popularity:18},mem:"Rifiutasti il doppio per lealtà. Divenne leggenda."},
+     {txt:"«Non è la mia priorità. Resto per sport.»",ef:{coachTrust:15,morale:12,popularity:18},mem:"Rifiutasti il doppio per lealtà. Divenne leggenda."},
    ]},
   {id:"cm_rivale_sorpasso",name:"Il Sorpasso",
    trigger:(p)=>!!(p.rival&&(p.rival.totalGoals||0)>=(p.totalGoals||0)+5&&(p.season||1)>=3),
@@ -67101,7 +67101,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
               {sovra1987&&!_no1987()&&!_big2077/* [giro 2077] */&&(_no2750()||!_HL2750.test(phase))/* [giro 2750] */&&(()=>{const _mt=isMatchHome===false?awayTeamObj:homeTeamObj,_lt=isMatchHome===false?homeTeamObj:awayTeamObj;const _sxH=!_swap893;/* la squadra di casa sta a sinistra fino al 45' */if(_F2794()&&vis204&&phase==="playing")return null;/* le scritte del calcio piazzato stanno nello stesso punto */const _isH=sovra1987.mio?(isMatchHome!==false):(isMatchHome===false);return <Sovra1987 key={"sv"+sovra1987.key} d={{...sovra1987,team:sovra1987.mio?_mt:_lt,dx:_isH!==_sxH,punti:((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`}}/>;})()}{/* [giro 1987] */}
-              {rec2009&&!_no2009()&&!_big2077/* [giro 2077] */&&<Recupero2009 key={"rc"+rec2009.key} n={rec2009.n}/>}{/* [giro 2009] */}{ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow} occ={_occ2408}/>}{/* [giro 1986] */}
+              {rec2009&&!(phase==="ceremony"&&_F2794())&&!_no2009()&&!_big2077/* [giro 2077] */&&<Recupero2009 key={"rc"+rec2009.key} n={rec2009.n}/>}{/* [giro 2009] */}{ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow} occ={_occ2408}/>}{/* [giro 1986] */}
               {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
               {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
                 {(typeof window!=="undefined"&&window.__CPM_NO_G99D9)?<div style={{fontSize:isNarrow?38:52,fontWeight:900,color:goalCinema.col,letterSpacing:6,animation:"goalDrop 2.6s ease-out forwards",textShadow:`0 0 30px ${goalCinema.col},0 0 60px ${goalCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.6)"}}>{goalCinema.text}</div>
@@ -67175,7 +67175,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   __CPM_NO541] IL CORO VIENE DALLA CURVA: sale nella fascia gradinate (top 20%), non piu' a
                   bottom 8% incollato al banner (bottom 1,5%). Col rosso torna dov'era. Il gate dei tick quieti
                   vive alla sorgente (fireChant). */}
-              {crowdChant&&(()=>{
+              {crowdChant&&!(ht1986&&_F2794())/* [giro 2943] mai sopra la fascia di fine primo tempo */&&(()=>{
                 const isGoal=crowdChant.type==="goal";
                 const isDanger=crowdChant.type==="danger";
                 const isFoul=crowdChant.type==="foul";
@@ -67501,7 +67501,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   </div>
                 </div>
                 ):_hl94?(
-                <div data-cpm="mossa" data-v94="1" style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,maxHeight:"44vh",boxSizing:"border-box",overflow:"hidden",borderRadius:"16px 16px 0 0",background:"linear-gradient(180deg,rgba(38,49,76,0.94) 0%,rgba(22,30,49,0.97) 100%)",borderTop:"1px solid rgba(196,181,253,0.35)",boxShadow:"0 -10px 28px rgba(0,0,0,0.45)",padding:"10px 14px 12px",display:"flex",flexDirection:"column",gap:8}}>
+                <div data-cpm="mossa" data-v94="1" style={{position:"absolute",bottom:0,left:0,right:0,zIndex:16,maxHeight:"44vh",boxSizing:"border-box",overflow:"hidden",borderRadius:"16px 16px 0 0",background:_F2794()?TINTE.inc+"f5":"linear-gradient(180deg,rgba(38,49,76,0.94) 0%,rgba(22,30,49,0.97) 100%)",borderTop:_F2794()?"1px solid "+TINTE.bordo:"1px solid rgba(196,181,253,0.35)",boxShadow:"0 -10px 28px rgba(0,0,0,0.45)",padding:"10px 14px 12px",display:"flex",flexDirection:"column",gap:8}}>
                   {/* [7.999.83 #94 — PO «migliora la grafica negli highlight: racconto azioni, D-Pad, movimenti»] MISURATO
                       con la sonda _hl94 (412×915, scene 24/18/110): la scheda della 7.905 era alta 259 px e partiva a
                       y 655, mentre il centro dell'eroe stava a y 615 — gambe e pallone sotto la scheda proprio nel passo
@@ -78285,7 +78285,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           {_mo.map((d,i)=>(<div key={i} style={{display:"flex",gap:8,alignItems:"flex-start",padding:"6px 0",borderBottom:i<_mo.length-1?`1px dashed ${TH.cardBorder}`:"none"}}>
             <span style={{fontSize:FS.body}}>{d.e||"📌"}</span>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:FS.caption,fontWeight:800,color:d.color||TH.text}}>{d.headline}</div>
+              <div style={{fontSize:FS.caption,fontWeight:800,color:_F2794()?TINTE.testo:d.color||TH.text}}>{d.headline}</div>
               {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(d.body).slice(0,90)}</div>}
             </div>
             <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>{via2549(2555)?"sett. ":"W"}{d.week||"–"}</span>
@@ -84514,7 +84514,7 @@ function ImpegnoScena863({imp,player,onFine}){
       <ImpegnoStage863 tipo={imp.tipo} club={player.club} avatarId={player.avatarId||0} nome={player.name||""} heroNum={player.jerseyNum||0} stagione={player.season||1}/>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Fuori dal campo</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI863[imp.tipo]||""}{imp.tipo==="spot"?(" · "+marchio863(player.name)):""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{TITOLI863[imp.tipo]||""}{imp.tipo==="spot"?(" · "+marchio863(player.name)):""}</div>
       </div>
       <button data-cpm="salta863" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);
@@ -85054,7 +85054,7 @@ function InfermeriaScena1018({inf,player,onFine}){
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Infermeria</div>}{/* [giro 2644 · PO-2871] titoli delle scene: via il luogo che si vede e le parole ripetute nella voce sotto. Rosso __CPM_NO_G2644 */}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI1018[inf.tipo]||""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{TITOLI1018[inf.tipo]||""}</div>
         {!(via2549(2644)&&(inf.tipo==="visita"||inf.label))&&<div style={{fontSize:FS.caption,fontWeight:600,marginTop:2,opacity:0.85,paddingRight:88}}>{sotto}</div>}
       </div>
       <button data-cpm="salta1018" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
@@ -85832,7 +85832,7 @@ function FirmaScena1019({firma,player,onFine}){
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 14px",background:"linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Ufficio del presidente</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{tipo==='rinnovo'?"Rinnovo":"Firma"} con {club.n||"il club"}{anni>0?` · ${anni} ann${anni===1?"o":"i"}`:""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{tipo==='rinnovo'?"Rinnovo":"Firma"} con {club.n||"il club"}{anni>0?` · ${anni} ann${anni===1?"o":"i"}`:""}</div>
       </div>
       <div data-cpm="frase1019" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none",opacity:(fase==='seduti'||fase==='firma'||fase==='sguardi'||fase==='foto')?1:0,transition:"opacity .5s"}}>
         <div style={{display:"inline-block",maxWidth:560,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
@@ -86627,7 +86627,7 @@ function AutografiScena883({aut,player,onFine}){
       <div data-cpm="lampo883" style={{position:"absolute",inset:0,background:"#fff",opacity:lampo?0.95:0,transition:lampo?"none":"opacity 520ms ease-out",pointerEvents:"none"}}/>
       <div data-cpm="titolo1434" style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:window.__CPM_NO_G1434?"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))":"linear-gradient(180deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.62) 70%,rgba(0,0,0,0) 100%)",textShadow:window.__CPM_NO_G1434?undefined:"0 1px 3px rgba(0,0,0,0.7)",paddingBottom:window.__CPM_NO_G1434?undefined:28,color:"#fff",pointerEvents:"none"}}>{/* [giro 1434 · PO-1661] a 360x640 col testo grande titolo e gradino vanno su piu' righe e scendono sopra la facciata chiara e l'insegna: col velo al 55% che sfuma subito il bianco si leggeva male e sembrava sovrapposto all'insegna. Velo pieno fino al 70% della fascia, ombra sotto le lettere. Rosso __CPM_NO_G1434 */}
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8,paddingRight:window.__CPM_NO_G1434?undefined:88/* [giro 1434] l'occhiello passava sotto «Salta» */}}>{_g1023()?"All'uscita del centro sportivo":"Al centro sportivo"}</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
         {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+(via2549(2644)?"»":_g1023()?"»: i tifosi ti aspettano all'uscita":"»: i piccoli tifosi ti aspettano all'uscita")}</div>}
       </div>
       {foto&&<div data-cpm="foto883" style={{position:"absolute",left:"50%",bottom:"max(28px, env(safe-area-inset-bottom))",transform:"translateX(-50%) rotate(-3deg)",width:"min(50vw, 240px)",background:"#fbfaf6",padding:"8px 8px 10px",borderRadius:RAD.xs,boxShadow:"0 10px 30px rgba(0,0,0,0.45)",pointerEvents:"none"}}>
@@ -86668,6 +86668,8 @@ class Rete2569 extends React.Component{constructor(p){super(p);this.state={ko:fa
 function SceltaScena2569({sc,player,onFine,onScelta}){const F=sc&&SCENE2569[sc.fam];if(!F||!F.comp)return null;const C=F.comp;
   return <Rete2569 onFine={onFine}><C sc={sc} player={player} onFine={onFine} onScelta={onScelta}/></Rete2569>;}
 /* il velo comune: titolo, scena (children), «Salta» 64x44, chiusura da sola a fine tempo (il tempo sotto il velo di caricamento non conta) */
+/* [giro 2943] nel filo il titolo sopra una scena 3D ha lo stesso carattere delle testate */
+const _tit2943=()=>_F2794()?{fontFamily:"'Barlow Condensed',sans-serif",fontSize:FS.title,fontWeight:700,lineHeight:1.1}:null;
 function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,children,fondo="#0d1220"}){/* attesa() = true finche' la scena aspetta una scelta: il tempo non corre (giro 2808) */
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=come;W.tFine=performance.now();}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();const t0=performance.now();let lim=t0+durata;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=null;W.t0=t0;W.titolo=titolo;}catch(_e){}
@@ -86677,8 +86679,8 @@ function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,ch
       {children}
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 22px",background:"linear-gradient(180deg,rgba(0,0,0,0.62),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none",display:"flex",gap:10}}>
         <div style={{flex:1,minWidth:0}}>
-          {sopra&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.85}}>{sopra}</div>}
-          <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2}}>{titolo}</div>
+          {sopra&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.85,...(_F2794()?{opacity:1,color:TINTE.oro,letterSpacing:1,fontFamily:"'Barlow Condensed',sans-serif"}:{})}}>{sopra}</div>}
+          <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,..._tit2943()}}>{titolo}</div>
         </div>
         {/* [giro 2579] il posto del tasto «Salta», largo quanto lui anche col testo ingrandito: occhiello e titolo non ci finiscono sotto */}
         <div aria-hidden="true" style={{flex:"none",visibility:"hidden",minWidth:64,padding:"8px 14px",border:"1px solid transparent",fontSize:FS.body,fontWeight:800,whiteSpace:"nowrap"}}>Salta ›</div>
@@ -92560,21 +92562,22 @@ function TutorialOverlay({name,step,onNext,onSkip,rivista}){
   );
 }
 /* Sprint 217 — MilestoneCelebrationModal: overlay per milestone big (g50,g100,m100,ovr90) */
-function MilestoneCelebrationModal({milestone,onDismiss}){
+function MilestoneCelebrationModal({milestone:_m0,onDismiss}){
+  const milestone=_F2794()?{..._m0,color:TINTE.oro}:_m0;/* [giro 2943] un oro solo per tutte le tappe: prima rosso, viola o verde secondo la tappa */
   const _f97=_F2794();React.useEffect(()=>{if(_f97)return;/* [giro 2797] si chiude da te: sparendo da sola, il dito finiva su «Tienila per dopo» della carta sotto */const t=setTimeout(onDismiss,4500);return()=>clearTimeout(t);},[]);
   const icon=milestone.txt.split(" ")[0];
   const title=milestone.txt.split(" ").slice(1).join(" ");
   return(
-    <div onClick={onDismiss} style={{position:"fixed",inset:0,background:_f97?`radial-gradient(90% 60% at 50% 34%, ${milestone.color}40, ${TINTE.bg} 72%), ${TINTE.bg}`:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
+    <div onClick={onDismiss} style={{position:"fixed",inset:0,background:_f97?`radial-gradient(90% 60% at 50% 34%, ${milestone.color}30, ${TINTE.bg} 72%), ${TINTE.bg}`:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
       <div style={{textAlign:"center",maxWidth:320,width:"100%"}} onClick={e=>e.stopPropagation()}>
-        <div style={{fontSize:68,marginBottom:8,filter:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
-        <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:`0 2px 20px ${milestone.color}`}}>{title}</div>
+        <div style={{fontSize:68,marginBottom:8,color:_f97?TINTE.oro:undefined,filter:_f97?undefined:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
+        <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:_f97?undefined:`0 2px 20px ${milestone.color}`}}>{title}</div>
         {milestone.sub&&<div style={{fontSize:FS.body,color:"rgba(255,255,255,0.72)",marginBottom:20,lineHeight:1.6,padding:"0 8px"}}>{milestone.sub}</div>}
         {milestone.festa&&<div data-cpm="festa-435" style={{display:"flex",gap:SP.md,alignItems:"center",textAlign:"left",background:"rgba(255,255,255,0.08)",borderRadius:RAD.md,padding:"10px 12px",marginBottom:20}}>
           {milestone.maglia&&<div style={{flex:"0 0 56px"}}><Maglia435 c={milestone.maglia.c} c2={milestone.maglia.c2} gol={milestone.gol} size={56}/></div>}
           <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",lineHeight:1.45}}>🎆 {milestone.festa}</div></div>}
-        <div style={{width:72,height:3,background:milestone.color,borderRadius:RAD.pill,margin:"0 auto 20px",boxShadow:`0 0 14px ${milestone.color}`}}/>
-        <button onClick={onDismiss} style={{background:milestone.color,color:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>{_f97?"Continua":"🎉 Fantastico!"}</button>
+        <div style={{width:72,height:3,background:milestone.color,borderRadius:RAD.pill,margin:"0 auto 20px",boxShadow:_f97?undefined:`0 0 14px ${milestone.color}`}}/>
+        <button onClick={onDismiss} style={{background:_f97?TINTE.testo:milestone.color,color:_f97?TINTE.bg:"#fff",border:"none",borderRadius:RAD.md,padding:"13px 32px",fontWeight:800,fontSize:FS.bodyLg,cursor:"pointer",letterSpacing:"0.02em",fontFamily:"inherit"}}>{_f97?"Continua":"🎉 Fantastico!"}</button>
         {!_f97&&<div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.35)",marginTop:10}}>Tocca per chiudere</div>}
       </div>
     </div>
@@ -93650,8 +93653,8 @@ function Emo2940({t,solo}){
   if(ico&&/^[\d\s.,%+\u2212\-€×]+$/.test(nudo))return <><I/>{" "+nudo}</>;
   return _pulita2940(t);}
 /* i tasti scritti a mano col fondo sfumato o tutti maiuscoli prendono la forma del filo: crema il principale, scritta normale, niente ombra */
-function _tasto2940(p){const s=p.style,g=/linear-gradient/.test(s.background||""),m=s.textTransform==="uppercase",sx=s.textAlign==="left"&&!g&&s.color&&s.color!==TINTE.testo&&(s.color===TINTE.oro||s.color===TH.txAmber)&&p["aria-pressed"]==null;if(!g&&!m&&!sx)return null;if(/2794|nav/.test((p["data-cpm"]||"")+(p.className||"")))return null;
-  const o={...s};if(sx){o.color=TINTE.testo;o.background=TINTE.tasto;o.border="1px solid #3a4150";}/* una scelta con titolo e spiegazione: riquadro neutro, non testo tutto in oro */if(m){o.textTransform="none";o.letterSpacing=0;}if(g&&/^linear-gradient\([^#]*rgba\(255,\s*255,\s*255,\s*0\.[01]/.test(s.background)){o.background=TINTE.tasto;}/* un velo chiaro su fondo scuro e' una scelta, non il tasto principale: crema, col testo chiaro sotto, non si leggeva */else if(g){o.background=TINTE.testo;o.color=TINTE.bg;o.boxShadow="none";o.textShadow="none";o.borderColor="transparent";if(o.border)o.border="1px solid transparent";delete o.borderColor;}return o;}
+function _tasto2940(p){const s=p.style,_v2943=/linear-gradient\([^#]*rgba\(255,\s*255,\s*255/.test(s.background||""),g=!_v2943&&/linear-gradient/.test(s.background||""),m=s.textTransform==="uppercase",sx=s.textAlign==="left"&&!g&&s.color&&s.color!==TINTE.testo&&(s.color===TINTE.oro||s.color===TH.txAmber)&&p["aria-pressed"]==null;if(_v2943){const o={...s,background:TINTE.tasto,border:s.border?"1px solid #3a4150":s.border};if(m){o.textTransform="none";o.letterSpacing=0;}return o;}/* una scelta col fondo trasparente (il mister a partita in corso) ha dentro testi chiari: riquadro neutro, mai crema */if(!g&&!m&&!sx)return null;if(/2794|nav/.test((p["data-cpm"]||"")+(p.className||"")))return null;
+  const o={...s};if(sx){o.color=TINTE.testo;o.background=TINTE.tasto;o.border="1px solid #3a4150";}/* una scelta con titolo e spiegazione: riquadro neutro, non testo tutto in oro */if(m){o.textTransform="none";o.letterSpacing=0;}if(g){o.background=TINTE.testo;o.color=TINTE.bg;o.boxShadow="none";o.textShadow="none";o.borderColor="transparent";if(o.border)o.border="1px solid transparent";delete o.borderColor;}return o;}
 /* [giro 2943 · PO-3170] UNA TAVOLOZZA SOLA nel filo: i colori scritti a mano nelle schermate vecchie (indaco, viola, azzurri, gialli di quattro
    tipi, fondi a sfumatura) diventano quelli di TINTE nel punto in cui l'elemento nasce. I colori dei club non passano di qui: sono blu e
    viola pieni, che questa tabella non contiene. */
@@ -103330,8 +103333,8 @@ const getThisWeekMatchday=()=>{
     try{if(_sc518&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&Array.isArray(window.__CPM_R518_FORZA))window.__CPM_R518_FORZA.forEach((x,k)=>{if(x&&_sc518[k]!=="foto"&&k<_sc518.length)_sc518[k]=x;});}catch(_e){}/* solo banco: scene forzate per pagina (il guardiano le prova tutte e dieci) */
     const _modoSt=_b.scena==="foto"?"foto":((_sc518&&_sc518[_i])||"vivo");
     return(
-    <div style={{position:"fixed",inset:0,zIndex:9997,background:"linear-gradient(180deg,#07131f 0%,#0c2233 55%,#123047 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:_on518?"max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom))":18}}>
-      <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:_on518?2:3,textTransform:"uppercase",color:"rgba(255,255,255,0.55)",marginBottom:_on518?6:8,textAlign:"center"}}>Ritiro pre-campionato · Stagione {player.season||1}</div>
+    <div style={{position:"fixed",inset:0,zIndex:9997,background:_F2794()?fondo2797(player.club):"linear-gradient(180deg,#07131f 0%,#0c2233 55%,#123047 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:_on518?"max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom))":18}}>
+      <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:_on518?2:3,textTransform:"uppercase",color:_F2794()?TINTE.oro:"rgba(255,255,255,0.55)",marginBottom:_on518?6:8,textAlign:"center"}}>Ritiro pre-campionato · Stagione {player.season||1}</div>
       {_campo489&&(<div key="campo489" data-cpm="ritiro489" data-modo={_modo489} data-scena518={_on518?_modoSt:undefined} style={{position:"relative",width:"100%",maxWidth:440,height:_b.scena==="foto"?"31vh":"27vh",borderRadius:RAD.sm,overflow:"hidden",marginBottom:_on518?8:10,flexShrink:_on518?1:0,minHeight:_on518?96:undefined,border:"1px solid rgba(255,255,255,0.14)",display:_vivo489?"block":"none"}}>
         <RitiroStage481 key="campo489" club={player.club} avatarId={player.avatarId} plan={plan} idea="campo" modo={_on518?_modoSt:_modo489} pausa={!_vivo489} nomi={_nomi489} heroNum={player.jerseyNum||0} stagione={player.season||1} comando={(_b.scena==="foto"&&r481&&r481.scatto)?{tipo:"scatto",n:r481.scatto}:null} onFoto={(u)=>setR481(s=>({...(s||{}),foto:u}))}/>
         {_b.scena==="foto"&&r481&&r481.scatto&&!_f481&&(<div style={{position:"absolute",inset:0,background:"#fff"}}/>)}
@@ -103376,7 +103379,7 @@ const getThisWeekMatchday=()=>{
             </button>))}
         </div>)}
       </Card>
-      <div style={{display:"flex",gap:5,margin:_on518?"10px 0 8px":"12px 0 8px",flexShrink:0}}>{_bs.map((_,i)=>(<span key={i} style={{width:i===_i?20:7,height:7,borderRadius:RAD.xs,background:i<=_i?"#f59e0b":"rgba(255,255,255,0.28)",transition:"all .25s"}}/>))}</div>
+      <div style={{display:"flex",gap:5,margin:_on518?"10px 0 8px":"12px 0 8px",flexShrink:0}}>{_bs.map((_,i)=>(<span key={i} style={{width:i===_i?20:7,height:7,borderRadius:RAD.xs,background:i<=_i?_F2794()?TINTE.oro:"#f59e0b":"rgba(255,255,255,0.28)",transition:"all .25s"}}/>))}</div>
       {!_last&&(<div style={{display:"flex",gap:8,width:"100%",maxWidth:440}}>
         <Btn v="primary" fw onClick={()=>setRitiroEvent({beat:_i+1})}>Avanti →</Btn>
         <Btn v="ghost" onClick={()=>setRitiroEvent({beat:_n-1})} style={{flexShrink:0}}>Vai al finale</Btn>
@@ -110372,7 +110375,7 @@ const getThisWeekMatchday=()=>{
                         <div key="voci2796" style={{marginTop:10,paddingTop:10,borderTop:"1px solid #a7f3d0"}}>
                           <div style={{fontSize:FS.caption,color:TH.txGreen,fontWeight:700,textTransform:"uppercase",letterSpacing:1.2,marginBottom:6}}>Voci di Mercato</div>
                           {_rumors.map(function(r,i){return(
-                            <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<_rumors.length-1?"1px solid #d1fae5":"none"}}>
+                            <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",borderBottom:i<_rumors.length-1?"1px solid "+(_F2794()?"rgba(255,255,255,0.10)":"#d1fae5"):"none"}}>
                               <div style={{width:20,height:20,flexShrink:0}}><TeamBadge team={r.club} size={20}/></div>
                               <NomeSquadra182 as="span" team={r.club} style={{flex:1,fontSize:FS.caption,color:TH.txGreen,fontWeight:600}}/>
                               <TaccheV2 n={/Trattativa|Forte/.test(r.int)?3:/moderato/.test(r.int)?2:1} col={/Trattativa|Forte/.test(r.int)?TINTE.verde:/moderato/.test(r.int)?TINTE.giallo:TINTE.sec} label={"Interesse: "+r.int.replace(/^\S+\s/,"")}/>{/* [PO-302 tappa 2 · V2Agente] indicatore d'interesse a 3 tacche, la parola resta */}

@@ -9751,7 +9751,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           {_mo.map((d,i)=>(<div key={i} style={{display:"flex",gap:8,alignItems:"flex-start",padding:"6px 0",borderBottom:i<_mo.length-1?`1px dashed ${TH.cardBorder}`:"none"}}>
             <span style={{fontSize:FS.body}}>{d.e||"📌"}</span>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:FS.caption,fontWeight:800,color:d.color||TH.text}}>{d.headline}</div>
+              <div style={{fontSize:FS.caption,fontWeight:800,color:_F2794()?TINTE.testo:d.color||TH.text}}>{d.headline}</div>
               {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(d.body).slice(0,90)}</div>}
             </div>
             <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>{via2549(2555)?"sett. ":"W"}{d.week||"–"}</span>
@@ -15980,7 +15980,7 @@ function ImpegnoScena863({imp,player,onFine}){
       <ImpegnoStage863 tipo={imp.tipo} club={player.club} avatarId={player.avatarId||0} nome={player.name||""} heroNum={player.jerseyNum||0} stagione={player.season||1}/>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Fuori dal campo</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI863[imp.tipo]||""}{imp.tipo==="spot"?(" · "+marchio863(player.name)):""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{TITOLI863[imp.tipo]||""}{imp.tipo==="spot"?(" · "+marchio863(player.name)):""}</div>
       </div>
       <button data-cpm="salta863" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
     </div>);
@@ -16520,7 +16520,7 @@ function InfermeriaScena1018({inf,player,onFine}){
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8}}>Infermeria</div>}{/* [giro 2644 · PO-2871] titoli delle scene: via il luogo che si vede e le parole ripetute nella voce sotto. Rosso __CPM_NO_G2644 */}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{TITOLI1018[inf.tipo]||""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{TITOLI1018[inf.tipo]||""}</div>
         {!(via2549(2644)&&(inf.tipo==="visita"||inf.label))&&<div style={{fontSize:FS.caption,fontWeight:600,marginTop:2,opacity:0.85,paddingRight:88}}>{sotto}</div>}
       </div>
       <button data-cpm="salta1018" onClick={()=>chiudi('salta')} style={{position:"absolute",top:"max(14px, env(safe-area-inset-top))",right:14,minWidth:64,minHeight:44,padding:"8px 14px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.45)",background:"rgba(0,0,0,0.45)",color:"#fff",fontSize:FS.body,fontWeight:800,fontFamily:"inherit",cursor:"pointer"}}>Salta ›</button>
@@ -17298,7 +17298,7 @@ function FirmaScena1019({firma,player,onFine}){
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 14px",background:"linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.75}}>Ufficio del presidente</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{tipo==='rinnovo'?"Rinnovo":"Firma"} con {club.n||"il club"}{anni>0?` · ${anni} ann${anni===1?"o":"i"}`:""}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{tipo==='rinnovo'?"Rinnovo":"Firma"} con {club.n||"il club"}{anni>0?` · ${anni} ann${anni===1?"o":"i"}`:""}</div>
       </div>
       <div data-cpm="frase1019" style={{position:"absolute",left:16,right:16,bottom:"calc(env(safe-area-inset-bottom,0px) + 28px)",textAlign:"center",pointerEvents:"none",opacity:(fase==='seduti'||fase==='firma'||fase==='sguardi'||fase==='foto')?1:0,transition:"opacity .5s"}}>
         <div style={{display:"inline-block",maxWidth:560,padding:"10px 14px",borderRadius:RAD.md,background:"rgba(8,10,15,0.72)",color:"#fff"}}>
@@ -18093,7 +18093,7 @@ function AutografiScena883({aut,player,onFine}){
       <div data-cpm="lampo883" style={{position:"absolute",inset:0,background:"#fff",opacity:lampo?0.95:0,transition:lampo?"none":"opacity 520ms ease-out",pointerEvents:"none"}}/>
       <div data-cpm="titolo1434" style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:window.__CPM_NO_G1434?"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))":"linear-gradient(180deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.62) 70%,rgba(0,0,0,0) 100%)",textShadow:window.__CPM_NO_G1434?undefined:"0 1px 3px rgba(0,0,0,0.7)",paddingBottom:window.__CPM_NO_G1434?undefined:28,color:"#fff",pointerEvents:"none"}}>{/* [giro 1434 · PO-1661] a 360x640 col testo grande titolo e gradino vanno su piu' righe e scendono sopra la facciata chiara e l'insegna: col velo al 55% che sfuma subito il bianco si leggeva male e sembrava sovrapposto all'insegna. Velo pieno fino al 70% della fascia, ombra sotto le lettere. Rosso __CPM_NO_G1434 */}
         {!via2549(2644)&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.8,paddingRight:window.__CPM_NO_G1434?undefined:88/* [giro 1434] l'occhiello passava sotto «Salta» */}}>{_g1023()?"All'uscita del centro sportivo":"Al centro sportivo"}</div>}
-        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
+        <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,paddingRight:88,..._tit2943()}}>{_g1023()?"Autografi e foto coi tifosi":"La fila degli autografi"}</div>
         {parola&&<div style={{fontSize:FS.body,fontWeight:600,marginTop:2,paddingRight:88,opacity:0.9}}>{"Ora sei «"+parola+(via2549(2644)?"»":_g1023()?"»: i tifosi ti aspettano all'uscita":"»: i piccoli tifosi ti aspettano all'uscita")}</div>}
       </div>
       {foto&&<div data-cpm="foto883" style={{position:"absolute",left:"50%",bottom:"max(28px, env(safe-area-inset-bottom))",transform:"translateX(-50%) rotate(-3deg)",width:"min(50vw, 240px)",background:"#fbfaf6",padding:"8px 8px 10px",borderRadius:RAD.xs,boxShadow:"0 10px 30px rgba(0,0,0,0.45)",pointerEvents:"none"}}>
@@ -18134,6 +18134,8 @@ class Rete2569 extends React.Component{constructor(p){super(p);this.state={ko:fa
 function SceltaScena2569({sc,player,onFine,onScelta}){const F=sc&&SCENE2569[sc.fam];if(!F||!F.comp)return null;const C=F.comp;
   return <Rete2569 onFine={onFine}><C sc={sc} player={player} onFine={onFine} onScelta={onScelta}/></Rete2569>;}
 /* il velo comune: titolo, scena (children), «Salta» 64x44, chiusura da sola a fine tempo (il tempo sotto il velo di caricamento non conta) */
+/* [giro 2943] nel filo il titolo sopra una scena 3D ha lo stesso carattere delle testate */
+const _tit2943=()=>_F2794()?{fontFamily:"'Barlow Condensed',sans-serif",fontSize:FS.title,fontWeight:700,lineHeight:1.1}:null;
 function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,children,fondo="#0d1220"}){/* attesa() = true finche' la scena aspetta una scelta: il tempo non corre (giro 2808) */
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=come;W.tFine=performance.now();}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();const t0=performance.now();let lim=t0+durata;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=null;W.t0=t0;W.titolo=titolo;}catch(_e){}
@@ -18143,8 +18145,8 @@ function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,ch
       {children}
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 22px",background:"linear-gradient(180deg,rgba(0,0,0,0.62),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none",display:"flex",gap:10}}>
         <div style={{flex:1,minWidth:0}}>
-          {sopra&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.85}}>{sopra}</div>}
-          <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2}}>{titolo}</div>
+          {sopra&&<div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:2,textTransform:"uppercase",opacity:0.85,...(_F2794()?{opacity:1,color:TINTE.oro,letterSpacing:1,fontFamily:"'Barlow Condensed',sans-serif"}:{})}}>{sopra}</div>}
+          <div style={{fontSize:FS.bodyLg,fontWeight:800,marginTop:2,..._tit2943()}}>{titolo}</div>
         </div>
         {/* [giro 2579] il posto del tasto «Salta», largo quanto lui anche col testo ingrandito: occhiello e titolo non ci finiscono sotto */}
         <div aria-hidden="true" style={{flex:"none",visibility:"hidden",minWidth:64,padding:"8px 14px",border:"1px solid transparent",fontSize:FS.body,fontWeight:800,whiteSpace:"nowrap"}}>Salta ›</div>
