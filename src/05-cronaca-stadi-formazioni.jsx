@@ -541,8 +541,8 @@ const CLUB_STADIUMS={
   "vill":"Estadio Amarillo","ath":"Estadio Vasco","rsoc":"Estadio Donostiarra","cel":_g248("Estadio de la Ría","Estadio Oriolan"),
   "bay":_g464("Alpenland Arena","München Arena"),"bvb":_g251("Hörde Stadion","Goldwald Stadion"),"rbl":"Leipzig Arena","b04":"Werkstadt Arena",
   "fra":"Frankfurt Arena","s04":_g251("Emscher Arena","Gelsenkirchen Arena")/* [giro 251 PO-512] stadio col nome tolto dal PO */,"bsc":"Berlin Arena",
-  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lione Stadium","lille":"Lillese Stadium",
-  "mon":"Stade de la Corniche","ren":"Rennese Park","nice":"Riviera Stadium","len":"Lens Artois Stadium",
+  "psg":"Parc Royal","marse":"Stade du Littoral","lyon":"Lione Stadium","lille":"Lilla Stadium",
+  "mon":"Stade de la Corniche","ren":"Rennes Park","nice":"Riviera Stadium","len":"Lens Artois Stadium",
   "ajax":"Grachten Arena","psv":"Brabantia Stadion","feye":"Rotterdam Stadion","az":"Alkmaar Stadion",/* [6.74.0 QA-P0] */
   "ben":"Estádio Lisboa","por":"Estádio Azul","spo":_g248("Estádio Lisboa Norte","Estádio Rendalto"),
   "gal":"Istanbul Stadium","fenk":"Marmara Stadyumu","bes":"Boğaz Park",
