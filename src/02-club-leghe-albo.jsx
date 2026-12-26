@@ -67,10 +67,10 @@ const CLUB_NOMI_453={
   bri:["FC Brigport","BGP"],milw:["FC Riverlane","RVL"],bla:["FC Cottonford","CTF"],pre:["FC Ribblemead","RBM"],car:["FC Llanmere","LMR"],
   wat:["FC Colnemead","CNM"],sto:["FC Kilnford","KLF"],qpr:["FC Whitlock","WTK"],
   che:["FC Kingsreach","KGR"],whu:["FC Eastwharf","EWF"],eve:["FC Northdock","NDK"],lei:["FC Soarvale","SRV"],ful:["FC Millbourne","MLB"],
-  bre:["FC Bransholt","BHT"],avl:["FC Heathmoor","HTM"],
-  vill:["FC Naranjal","NRJ"],rsoc:["FC Donostiarra","DNS"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
-  bay:["FC Alpenland","APL"],kol:["FC Rheinbogen","RHB"],s04:["FC Emschertal","EMT"],
-  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],ant:["FC Schelde","SCD"],farense:["FC Algarvio","AGV"],kas:["FC Haliç","HLC"],
+  bre:["FC Bransholt","BHT"],
+  vill:["FC Naranjal","NRJ"],vld:["FC Vallisoletano","VLS"],esp:["FC Tibidabo","TBD"],atm:["FC Meseta Sur","MSU"],
+  
+  sal:["FC Costiera","CST"],bres:["FC Cidneo","CDN"],
   /* [giro francesi · Antonio 25/12 «Occhio al copyright delle squadre Francesi, alcuni nomi sono identici» · «Non devono essere super trasformati ma
      facilmente riconoscibili»] I club di Ligue Nationale 1 e 2 col nome IDENTICO a quello del club vero (o al suo esonimo italiano) prendono
      l'AGGETTIVO della citta' in italiano, come FC Lillese / Rennese / Nantese (gia' nel gioco): niente nome di club vero (Olympique, AS, Stade...).
@@ -82,6 +82,30 @@ const CLUB_NOMI_453={
   gre:["FC Grenoblese","GRN"],nic2:["FC Niortese","NRT"],cae:["FC Caenese","CAE"],lav:["FC Lavalese","LVL"],ann:["FC Annecese","ANC"],
   tro:["FC Troyese","TRY"],ami:["FC Amienese","AMI"],dun:["FC Dunkerquese","DKQ"],gui:["FC Guingampese","GUI"],rod:["FC Rodezese","ROD"],
   aja2:["FC Aiaccina","AIA"],bas2:["FC Bastiese","BAS"],aux:["FC Auxerrese","AUX"],con2:["FC Concarnese","CON"],val2:["FC Valenciennese","VCN"],
+  /* [giro altri campionati · Antonio 25/12 «Sì, tutti»] stesso criterio dei francesi: i nomi IDENTICI alla citta' o al club vero (o all'esonimo italiano) diventano l'aggettivo della citta'. Restano i nomi gia' inventati, i soprannomi e gli aggettivi (FC Lariano, FC Bruzio, Sassolese, Zebre…). */
+  ata:["FC Bergamasca","BRG"],fio:["FC Gigliati","GGL"],gen:["FC Genovese","GNV"],cre:["FC Torrazzo","TRZ"],
+  mcy:["FC Mancuniano","MCN"],mun:["Mancunian Rovers","MCR"],avl:["FC Birminghamese","BRM"],wol:["FC Wolverhamptonese","WLV"],
+  cry:["FC Croydonese","CYD"],nfo:["FC Nottinghamese","NTT"],rma:["CF Madrilense","CFM"],ray:["FC Madrilense Este","MAD"],
+  ath:["FC Bilbaíno","BIL"],alm:["FC Almeriano","FAL"],rsoc:["FC Donostiarra","DNS"],bay:["FC Monacense","MCE"],
+  rbl:["FC Lipsiense","LPS"],bsc:["FC Berlinese","FBL"],ber:["FC Berlinese Köpenick","BKP"],fra:["FC Francofortese","FFT"],
+  fre:["FC Friburghese","FRB"],stu:["FC Stoccardese","STC"],aug:["FC Augustano","AGS"],mai:["FC Magonzese","MGZ"],
+  kol:["FC Colonese","CLN"],dsc:["FC Darmstadtese","DMT"],boc:["FC Bochumese","BCH"],ben:["FC Lisbonese","FLS"],
+  spo:["FC Lisbonese Norte","LNO"],casa:["FC Lisbonese Ovest","LIS"],estoril:["FC Estorilense","EST"],chav:["FC Chavense","CHA"],
+  aves:["FC Avense","AVS"],morei:["FC Moreirano","MRA"],farense:["FC Algarvio","AGV"],ajax:["FC Amsterdamese","AMS"],
+  feye:["FC Rotterdamese","RTD"],spa:["FC Rotterdamese Spangen","RSP"],exc:["FC Rotterdamese Kralingen","RKL"],az:["FC Alkmaarese","ALK"],
+  twe:["FC Enschedese","ENS"],vita:["FC Arnhemese","ARN"],heer:["FC Frisone","FRS"],wil:["FC Tilburghese","TIL"],
+  nec:["FC Nimeghese","NMG"],her:["FC Almelese","ALM"],gor:["FC Deventrese","DEV"],cam:["FC Leeuwardese","LWR"],
+  genk:["FC Genkese","GNK"],gent:["FC Gantese","GNT"],std:["FC Liegese","LIG"],ant:["FC Anversano","ANS"],
+  ohl:["FC Lovaniense","LOV"],cha:["FC Carolese","CRL"],mec:["FC Malinese","MLN"],kor:["FC Kortrijkese","KOR"],
+  stu2:["FC Truidonese","TRU"],wes:["FC Westerlose","WES"],ser:["FC Seraingese","SER"],zul:["FC Waregemese","WAR"],
+  eup:["FC Eupenese","EUP"],gal:["FC Istanbulese","IST"],tra:["FC Trabzonese","TRA"],ada:["FC Adanese","ADA"],
+  siv:["FC Sivasese","SIV"],kas:["FC Haliç","HLC"],ank:["FC Ankarese","ANK"],ant2:["FC Antalyese","ANA"],
+  kon:["FC Konyese","KON"],kay:["FC Kayserese","KAY"],hat:["FC Hatayese","HAT"],riz:["FC Rizese","RIZ"],
+  ala:["FC Alanyese","ALA"],kag:["FC Fatihese","FAT"],pen:["FC Pendikese","PEN"],sam2:["FC Samsunese","SAM"],
+  bas:["FC Istanbulese Ovest","IOV"],hbu:["FC Amburghese","AMB"],han:["FC Annoverese","ANO"],nub:["FC Norimberghese","NRB"],kar:["FC Karlsruhese","KRL"],
+  kil:["FC Kielese","KIE"],duf:["FC Düsseldorfese","FDF"],fur:["FC Fürthese","FUR"],s04:["FC Emschertal","EMT"],
+  pad:["FC Paderbornese","PAD"],ros:["FC Rostockese","ROS"],brn:["FC Brunsvicense","BRN"],dre:["FC Dresdense","DRE"],
+  stp:["FC Hafen Amburghese","HAF"],osn:["FC Osnabrückese","OSN"],arm:["FC Bielefeldese","BIE"],
 };
 /* [giro 460 PO-695 — decisione PO 28/11: «Torno a FC Hornets», «I soprannomi vanno bene», «Tutti i 14»; rischio a carico del PO,
    come per le citta' del 17/11] I 14 club della classe B del rapporto 453 (soprannome, stadio o quartiere veri) TORNANO al nome e
@@ -100,7 +124,7 @@ if(!_NO_G460)Object.keys(SOPRANNOMI_460).forEach(id=>{_RIT460[id]=CLUB_NOMI_453[
    (parola del proprio club + il suo stadio). Rosso window.__CPM_NO_G464 = stato del giro 460. */
 const _NO_G464=typeof window!=="undefined"&&!!window.__CPM_NO_G464;
 const _g464=(nuovo,prima)=>(_NO_G453||!_NO_G464)?prima:nuovo;
-const NOMI_VERI_464={avl:"Aston",rsoc:"Sociedad",atm:"Manzanares",bay:"Munchen",kol:"Koln",s04:"Emscher 04",farense:"Farense",ant:"Antwerp",kas:"Kasimpasa",sal:"1919"};
+const NOMI_VERI_464={atm:"Manzanares",sal:"1919"};
 const _RIT464={};/* id → [nome, sigla] del giro 453 tolti: la migrazione li porta al nome di prima */
 if(!_NO_G464)Object.keys(NOMI_VERI_464).forEach(id=>{_RIT464[id]=CLUB_NOMI_453[id];delete CLUB_NOMI_453[id];});
 const _PRIMA453={};/* id → [nome, sigla] effettivi del 7.999.219 (251 se c'era, altrimenti mkT): la migrazione li porta al nome nuovo */
@@ -474,8 +498,8 @@ const LEAGUE_RECORDS={
   // [5.96.0 DB-3] Deutsche Liga 2 / Ligue Nationale 2 / Liga Ibérica 2: prima cadevano sul
   //   fallback _LR_DEFAULT coi nomi ITALIANI (capocannoniere "Giovanni Caruso" in Germania…).
   "Deutsche Liga 2":{
-    allTimeScorer:{name:"Horst Brandner",goals:214,club:"FC Hamburg",era:"1988–2004"},
-    seasonRecord:{name:"Lukas Steinbach",goals:31,club:"FC Braunschweig",season:"2009-10"},
+    allTimeScorer:{name:"Horst Brandner",goals:214,club:_nc251("hbu","FC Hamburg"),era:"1988–2004"},
+    seasonRecord:{name:"Lukas Steinbach",goals:31,club:_nc251("brn","FC Braunschweig"),season:"2009-10"},
     topScorers:[
       {name:"Horst Brandner",goals:214},{name:"Uwe Lindemann",goals:188},
       {name:"Dieter Falkner",goals:171},{name:"Jonas Krebs",goals:156},{name:"Rainer Vogler",goals:149},
@@ -506,7 +530,7 @@ const LEAGUE_RECORDS={
     ]
   },
   "Premier Division":{
-    allTimeScorer:{name:"Alan Fothergill",goals:292,club:"FC Manchester",era:"1992–2014"},
+    allTimeScorer:{name:"Alan Fothergill",goals:292,club:_nc251("mcy","FC Manchester"),era:"1992–2014"},
     seasonRecord:{name:"Jamie Perkins",goals:41,club:_nc251("che","FC Stamford"),season:"2011-12"},
     topScorers:[
       {name:"Alan Fothergill",goals:292},{name:"Wayne Dobbins",goals:254},
@@ -514,7 +538,7 @@ const LEAGUE_RECORDS={
     ]
   },
   "Liga Ibérica":{
-    allTimeScorer:{name:"Raúl Bengoechea",goals:351,club:"CF Madrid",era:"1994–2015"},
+    allTimeScorer:{name:"Raúl Bengoechea",goals:351,club:_nc251("rma","CF Madrid"),era:"1994–2015"},
     seasonRecord:{name:"Carlos Villanueva",goals:43,club:"FC Valenciano",season:"2011-12"},
     topScorers:[
       {name:"Raúl Bengoechea",goals:351},{name:"Carlos Villanueva",goals:302},
@@ -538,7 +562,7 @@ const LEAGUE_RECORDS={
     ]
   },
   "Liga Lusitana":{
-    allTimeScorer:{name:"Rui Vilarinho",goals:289,club:"FC Lisboa",era:"1982–2003"},
+    allTimeScorer:{name:"Rui Vilarinho",goals:289,club:_nc251("ben","FC Lisboa"),era:"1982–2003"},
     seasonRecord:{name:"João Figueiredo",goals:37,club:_nc251("por","FC Portomar"),season:"1985-86"},/* [6.74.0 QA-P0] il club era già de-brandizzato in DB (764) ma il record era sfuggito */
     topScorers:[
       {name:"Rui Vilarinho",goals:289},{name:"Pedro Carvalho",goals:251},
@@ -546,7 +570,7 @@ const LEAGUE_RECORDS={
     ]
   },
   "Liga Oranje":{
-    allTimeScorer:{name:"Johan Bakker",goals:271,club:"FC Amsterdam",era:"1966–1985"},
+    allTimeScorer:{name:"Johan Bakker",goals:271,club:_nc251("ajax","FC Amsterdam"),era:"1966–1985"},
     seasonRecord:{name:"Pieter de Groot",goals:35,club:"FC Brabantia",season:"1983-84"},/* [6.74.0 QA-P0] */
     topScorers:[
       {name:"Johan Bakker",goals:271},{name:"Pieter de Groot",goals:243},
@@ -562,7 +586,7 @@ const LEAGUE_RECORDS={
     ]
   },
   "Liga Anatolica":{
-    allTimeScorer:{name:"Serkan Yılmaz",goals:258,club:"FC Istanbul",era:"1994–2014"},
+    allTimeScorer:{name:"Serkan Yılmaz",goals:258,club:_nc251("gal","FC Istanbul"),era:"1994–2014"},
     seasonRecord:{name:"Murat Demir",goals:34,club:"FC Kadıköy",season:"2006-07"},
     topScorers:[
       {name:"Serkan Yılmaz",goals:258},{name:"Murat Demir",goals:223},
@@ -617,14 +641,14 @@ const compLbl=x=>{const v=String(x==null?"":x);if(typeof window!=="undefined"&&w
 // Sprint 137: historical continental competition winners
 const EURO_COMP_WINNERS={
   UCL:[
-    {s:2024,club:"CF Madrid",nat:"🇪🇸"},{s:2023,club:"FC Manchester",nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
-    {s:2022,club:"CF Madrid",nat:"🇪🇸"},{s:2021,club:_nc251("che","FC Stamford"),nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+    {s:2024,club:_nc251("rma","CF Madrid"),nat:"🇪🇸"},{s:2023,club:_nc251("mcy","FC Manchester"),nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+    {s:2022,club:_nc251("rma","CF Madrid"),nat:"🇪🇸"},{s:2021,club:_nc251("che","FC Stamford"),nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
     {s:2020,club:_nc251("bay",_g248("FC Isar","FC Valdenau")),nat:"🇩🇪"},{s:2019,club:"FC Merseyside",nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
-    {s:2018,club:"CF Madrid",nat:"🇪🇸"},
+    {s:2018,club:_nc251("rma","CF Madrid"),nat:"🇪🇸"},
   ],
   UEL:[
-    {s:2024,club:"FC Bergamo",nat:"🇮🇹"},{s:2023,club:"FC Hispalense",nat:"🇪🇸"},
-    {s:2022,club:"FC Frankfurt",nat:"🇩🇪"},{s:2021,club:_nc251("vill","FC Submarino"),nat:"🇪🇸"},
+    {s:2024,club:_nc251("ata","FC Bergamo"),nat:"🇮🇹"},{s:2023,club:"FC Hispalense",nat:"🇪🇸"},
+    {s:2022,club:_nc251("fra","FC Frankfurt"),nat:"🇩🇪"},{s:2021,club:_nc251("vill","FC Submarino"),nat:"🇪🇸"},
     {s:2020,club:"FC Hispalense",nat:"🇪🇸"},{s:2019,club:_nc251("che","FC Stamford"),nat:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
     {s:2018,club:_nc251("atm","AT Manzanares"),nat:"🇪🇸"},
   ],
@@ -680,6 +704,7 @@ const CLUB_CORTI_296={
   exc:"Kralingen",usj:"Brux. Sud",stu2:"St-Truiden",bch:"Anversa S.",bas:"Ist. Ovest",cat:"Catanzar.",sal:(_NO_G453||!_NO_G464)?"Salernum":"Costiera"/* [giro 464] */,shu:_NO_G453?"Sheffield":"Forgeham",
   wba:_NO_G453?"West Brom.":"Tipworth",rsoc:(_NO_G453||!_NO_G464)?"":"Donostia.",vld:(_NO_G453||!_NO_G460)?"":"Valliso."/* [giro 460] torna «FC Pucela» */,bla:_NO_G453?"":"Cottonford",stp:"Hafen",str:"Strasburg.",mtp:"Montpell.",cle:"Clermont.",dun:"Dunkerque.",val2:"Valencien.",marse:"Marsigl.",gui:"Guingamp.",brn:"Braunschw.",lev:"Val. Nord",
 };
+Object.assign(CLUB_CORTI_296,{avl:"Birmingh.",nfo:"Nottingh.",rsoc:"Donostia.",fra:"Francof.",fre:"Friburg.",stu:"Stoccard.",dsc:"Darmstad.",spo:"Lisbon. N.",casa:"Lisbon. O.",estoril:"Estoril.",ajax:"Amsterdam.",feye:"Rotterdam.",wil:"Tilburg.",cam:"Leeuwar.",kor:"Kortrijk.",gal:"Istanbul.",nub:"Norimberg.",kar:"Karlsruh.",duf:"Düsseld.",pad:"Paderb.",brn:"Brunsvic.",osn:"Osnabrück.",arm:"Bielefeld."});/* [giro altri campionati] nomi corti dei club rinominati */
 const CORTO_MAX_296=10;
 const _PREF_SOC296=/^(?:FC|AC|CF|AT|SC|SS|US|AS|U\.S\.|A\.C\.|A\.S\.)\s+(?=\S)/;
 const _CAT_296=/\s+(?:U18|U19|Primavera)$/;

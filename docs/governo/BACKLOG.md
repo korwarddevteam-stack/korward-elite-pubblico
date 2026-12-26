@@ -1043,6 +1043,49 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-2970 | 25/12 | giro 2743: duello perso senza coprire l eroe | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
 | PO-2977 | 25/12 | giro 2750: linguetta dei cartellini dopo la scelta | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
 | PO-2978 | 25/12 | giro 2751: nome intero dell avversario sul tasto Gioca | giro (treno 25/12) | FATTO — su main con la 7.999.722 (25/12) | — | — | — | — |
+| PO-2527 | 25/12 | giro 2300: pallone rinviato coerente nel lotto degli highlight | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2911 | 25/12 | giro 2684: scivolata sulle ginocchia visibile | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2968 | 25/12 | giro 2741: niente riga chiara sulla cima dei ricci | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2971 | 25/12 | giro 2744: cross dal fondo con porta e portiere nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2979 | 25/12 | giro 2752: titolo dopo il provino sull interesse dei club | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2988 | 25/12 | giro 2761: contrasto perso con avversario e pallone nel quadro | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2980 | 25/12 | giro 2753: nella settimana della chiamata in prima squadra la card Prossima mostra gli stemmi e la trasferta giusti | giro (treno 25/12) | FATTO — su main con la 7.999.723 (25/12) | — | — | — | — |
+| PO-2664 | 25/12 | giro 2437: fiducia del mister dai voti e posto minimo | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2856 | 25/12 | giro 2629: brindisi col presidente a braccio piegato | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2857 | 25/12 | giro 2630: investimento senza scivolare e piedi piantati | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2917 | 25/12 | giro 2690: pressing da fermo | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2973 | 25/12 | giro 2746: camera sul lato libero nel contrasto | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2985 | 25/12 | giro 2758: decisioni in testa alla Home | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2986 | 25/12 | giro 2759: avvisi con il loro riferimento | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2939 | 25/12 | giro 2712: tiro ravvicinato del compagno parato con le mani | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2974 | 25/12 | giro 2747: difensore che chiude a velocità umana | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2975 | 25/12 | giro 2748: palla al piede e tiro a velocità umana | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2928 | 25/12 | giro 2701: cross mancato, il portiere raccoglie il pallone | giro (treno 25/12) | FATTO — su main con la 7.999.724 (25/12) | — | — | — | — |
+| PO-2929 | 25/12 | giro 2702: mischia dopo il cross mancato | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2955 | 25/12 | giro 2728: difensore che intercetta con una sola guida | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2983 | 25/12 | giro 2756: niente schermo nero mentre la scena si carica | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2991 | 25/12 | giro 2764: capelli lisci a ciocche | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-3006 | 25/12 | giro 2779: camera su chi ha segnato dopo lo uno-due | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-3011 | 25/12 | giro 2784: eroe riparte dopo il contrasto vinto | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2992 | 25/12 | giro 2765: capelli legati senza frangia con le ciocche | giro (treno 25/12) | FATTO — su main con la 7.999.725 (25/12) | — | — | — | — |
+| PO-2996 | 25/12 | giro 2769: ginocchio fermo nel ritorno in fila | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3000 | 25/12 | giro 2773: maschera dell ossigeno sul viso | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3007 | 25/12 | giro 2780: camera dietro chi colpisce sul secondo palo | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3035 | 25/12 | giro 2808: tifosi che ti aspettano ai cancelli | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2976 | 25/12 | giro 2749: festa dopo il gol a velocità umana | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2987 | 25/12 | giro 2760: freccia fissa «Vai al prossimo momento» | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2989 | 25/12 | giro 2762: tiri da 13-18 metri | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2993 | 25/12 | giro 2766: rasati uniformi | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2994 | 25/12 | giro 2767: attaccatura senza bordo arancione | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3008 | 25/12 | giro 2781: avversario non copre l eroe nel primo piano dell esultanza | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3009 | 25/12 | giro 2782: cross senza compagni: camera sull eroe | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3036 | 25/12 | giro 2809: lite nello spogliatoio | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3010 | 25/12 | giro 2783: camera davanti all eroe quando recupera il pallone | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3001 | 25/12 | giro 2774: cappello di Natale sulla testa | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3002 | 25/12 | giro 2775: pollici su penne e bicchieri | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3003 | 25/12 | giro 2776: tablet dello staff in mano | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-2995 | 25/12 | giro 2768: barba che segue la mandibola | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
+| PO-3012 | 25/12 | giro 2785: sul gol il portiere stacca in tempo | giro (treno 25/12) | FATTO — su main con la 7.999.726 (25/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

@@ -733,3 +733,47 @@ Senza scatti: capitano, sconfitta, fascia, festa in cerchio, selfie. «giro», �
 - La sonda `fluidita-2224` ora legge anche le ossa dei bambini: scuola calcio, ospedale e autografi senza scatti ne' statue.
 - Misurate e a posto anche nozze, neonato, casa al mare, discorso del presidente, trainer, mental coach, preparatore, investimenti, accademia, vivaio.
 - Foto: volta-2628.jpg.
+
+## Giri 2629-2630 · PO-2856-2857 · braccia, mani, gambe e piedi in movimento
+Antonio 25/12 20:10: «Occhio sempre alla naturalezza della braccia, mani, gambe e piedi nelle scene 3d».
+Sonda nuova `corpo-2629.mjs` (orologio finto a 1/30 s): piede appoggiato che striscia, ginocchio rovescio o di lato, punta del piede, piedi incrociati, polso, gomito, dita, tremolio, scatti.
+- 2629 brindisi col presidente: chi e' seduto brinda col gomito a 92-94 gradi e 10 cm sotto la spalla (prima 115-118 e 4 cm); il bicchiere sta piu' vicino. Per un istante, mentre lo prendono, due compagni distendono ancora quasi tutto il braccio.
+- 2630 investimento: col pugno il protagonista scivolava indietro di circa 1,9 m per rimettersi dritto (ora il piede sinistro torna giu', 26 cm); a braccia a V restava in posa da pugile coi piedi che strisciavano per 57 cm (ora 0) e il braccio a mezz'aria (ora lungo il fianco); con la perdita i piedi scivolavano di 24-27 cm (ora 0).
+- Misurate senza difetti: nozze, neonato, mare, dieci acquisti, mental coach, accademia, sei serate del presidente.
+- Guardiano `naturale-2629` (verde + rossi `__CPM_NO_G2629`, `__CPM_NO_G2630`). Verdi anche staff-2576, presidente-2588, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 2769 · PO-2996: il ginocchio non scatta (presentazione e spogliatoio)
+- Sintomo: nel ritorno in fila alla presentazione della squadra il ginocchio destro saltava di 11,6 cm in un fotogramma; nello spogliatoio, andando al tunnel, 8 scatti fino a 8 cm.
+- Causa misurata: `_appoggio1718` porta la caviglia sul punto d'appoggio. Con la gamba quasi dritta due centimetri di bersaglio valgono circa 25 gradi di ginocchio (176 → 155 in un fotogramma).
+- Correzione: la correzione del ginocchio rispetto alla clip cambia al massimo di 200 gradi al secondo; la gamba non resta mai piu' lunga del dovuto di oltre 2,4 cm.
+- Dopo: presentazione 3 scatti → 0, spogliatoio 8 → 2 (massimo 5,5 cm). Costo: allo spogliatoio, in un solo fotogramma d'appoggio, la punta scende 0,6 cm in piu' (-3,6 contro -3,0).
+- Guardiano `ginocchio-2769` (verde + rosso `__CPM_NO_G2769`); passi-1718 verde.
+
+## Giro 2773 · PO-3000: la maschera dell'ossigeno aderisce al viso
+Antonio 25/12: «La maschera dell'ossigeno. Quando urlo non è disegnata molto bene, non è attaccata al viso. Mi raccomando, tutti i dettagli delle scene 3D.»
+- Dove: test da sforzo del centro (preparatore, livello 3), unica scena del gioco con la maschera; l'eroe corre per tutta la scena, non c'e' un momento da fermo.
+- Causa: la maschera era una palla appesa davanti al naso (bordo fino a 58 mm dalla pelle, bocca scoperta), con una fascia sola all'altezza sbagliata e nessun tubo.
+- Correzione (src/16 `_viso2773`, `_maschera2773`, `_tubo2773`): il guscio e' costruito sulla forma del viso di quell'eroe, dalla radice del naso al mento, con bordo morbido, due valvole e raccordo; due elastici (sopra l'orecchio e sotto il lobo) che girano sulla testa; tubo corrugato fino all'analizzatore sul tappeto, che segue la corsa. Bordo ed elastici si muovono con la pelle; quando arriva il volto vero la maschera si rifa' su quello.
+- Misure in corsa, tre volti: bordo a 1,7 mm dalla pelle, viso mai fuori dal guscio, elastici entro 7,6 mm, mano mai a meno di 9 cm dal tubo.
+- Guardiano `maschera-2773`, rosso `__CPM_NO_G2773`. Verdi: staff-2576, memoria-2576, prova-2579, mappa-unica, test:logic 81/0. Guardati a occhio sette volti (barba, ricci, chiari, scuri). Non girati: gate completo, partita-vera.
+- Foto: maschera-2773.jpg.
+
+## Giri 2770-2772 · PO-2997-2999: sotto la curva gambe e braccia non scattano
+Antonio 25/12 20:10: «Occhio sempre alla naturalezza della braccia, mani, gambe e piedi nelle scene 3d».
+- 2770 salti della fila: il salto si carica e atterra con le ginocchia (`_salto2583`); ginocchia che scattano 47 → 0 (massimo 11,4 cm → 0).
+- 2771 passi rimasti accesi: spegnendo un canale di passo a meta' dissolvenza restava un peso che muoveva le gambe di chi era fermo; compagni con un passo acceso 8 → 0. ⚠️ La pulizia sta nel codice dei corpi usato anche in partita (src/12, dopo `_locoFade`).
+- 2772 gomiti: il verso del gomito passa dalla clip al gesto insieme al peso del gesto (`_polo2772`), e la mano di chi applaude fa un arco invece di tagliare davanti al viso; scatti dell'avambraccio 26 → 0 nelle scuse, 19 → 1 (4 cm) in trasferta.
+- Guardiano `curva-gambe-2770`, rossi `__CPM_NO_G2770/2771/2772`. Verdi: sotto-curva-2583, curva-gambe-2614, loco-directional, fluidita-2224, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giri 2774-2776 (PO-3001/3002/3003): oggetti addosso e in mano
+
+Richiesta: Antonio 25/12 21:29 «mi raccomando, tutti i dettagli delle scene 3D». Primi piani di teste e mani in 14 scene (sonda `macro-2774.mjs`).
+
+| Voce | Prima | Dopo |
+|---|---|---|
+| 2774 cappello di Natale: bordo-testa, spicchio peggiore | 36-41 mm (un anello rigido, storto) | 2-4 mm, costruito sul contorno della testa; lo chignon sta sotto |
+| 2775 pollice-oggetto: firma · autografo · bicchieri · penna della cartellina | 35 · 30 · 10-15 · 15 mm | a contatto (circa -1 mm) |
+| 2776 tavoletta e cartellina dello staff: osso della nocca dal fondo | 102-105 mm, sospesa | 24-25 mm (lo spessore della mano), pollice sul bordo |
+
+Guardiano `oggetti-2774` (verde + rosso, `__CPM_NO_G2774` · `__CPM_NO_G2775` · `__CPM_NO_G2776`). Verdi anche staff-2576, presidente-2588, autografi-1719, firma-volto-2446, maschera-2773, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `oggetti-2774-prima-dopo.jpg`.
+Aperto: sciarpa della firma non stretta fra dita e pollice.
