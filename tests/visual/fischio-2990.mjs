@@ -43,7 +43,7 @@ const guarda = (page) => page.evaluate(() => {
   for (const e of s.querySelectorAll('[data-cpm]')) { const r = e.getBoundingClientRect(), tasto = e.tagName === 'BUTTON'; if (!r.width) continue;
     if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > (tasto ? innerHeight : piede.top) + 1 || e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') fuori.push(e.dataset.cpm); }
   const pieni = [...s.querySelectorAll('button')].filter(e => !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(e).backgroundColor)).length;
-  return { liv: +s.dataset.liv, tono: s.dataset.tono, scorre: corpo.scrollHeight - corpo.clientHeight, fuori, pieni, tasti: s.querySelectorAll('button').length, punti: tx('f2990-punti'), voto: (q('f2990-voto') || { dataset: {} }).dataset.voto || '',
+  return { liv: +s.dataset.liv, tono: s.dataset.tono, scorre: corpo.scrollHeight - corpo.clientHeight, fuori, pieni, tasti: s.querySelectorAll('button').length, punti: tx('f2990-punti'), rigori: tx('f2990-rigori'), voto: (q('f2990-voto') || { dataset: {} }).dataset.voto || '',
     posto: tx('f2990-posto'), golmiei: tx('f2990-golmiei'), esito: tx('f2990-esito'), titolo: tx('f2990-giornale'), prossima: tx('f2990-prossima'), nomi: tx('f2990-gol-sx') + ' ' + tx('f2990-gol-dx'), puntini: document.querySelectorAll('[data-cpm="puntino200"]').length };
 });
 const grande = (page, si) => page.evaluate(si => { try { localStorage.setItem('cpm-testo-grande', si ? '30' : '0'); } catch (e) {} if (typeof applicaTesto234 === 'function') applicaTesto234(si ? 30 : 0); }, si).then(() => sleep(500));
@@ -52,7 +52,7 @@ const CASI = {
   marcatori: { tono: 'grande', festa: 2, gs: 7, gd: 0, golSx: ["Alvarado 4'", "Lehmann 10'", "Sosa 14'", "Kruger 24'", "Ferri 32', 40', 67'"], golDx: [], voto: 9.3, gol: 3 },
   sconfitta: { tono: 'persa', festa: 0, esito: 'Sconfitta', gs: 0, gd: 2, golSx: [], golDx: ["De Vries 8'", "Mastrangelo 62'"], voto: 5.1, giudizio: 'Giornata storta', gol: 0, mossa: -3, minuti: "Sostituito al 78'", mister: 'Sotto le aspettative. Domani si torna al lavoro.' },
   panchina: { voto: null, giudizio: null, titolo: 'Vittoria di carattere', mister: 'Oggi sei rimasto fuori. Allenati forte, il tuo momento arriva.', golSx: ["Alvarado 12'", "Lehmann 40'"] },
-  rigori: { festa: 2, esito: 'Sconfitta ai rigori', tono: 'persa', comp: 'Coppa Nazionale · Quarti di Finale', gs: 1, gd: 1, pos: null, titolo: 'Dal dischetto alla gloria: Ferri e compagni alzano la coppa', minuti: "Entrato al 60'", lungo: true } };
+  rigori: { festa: 2, esito: 'Sconfitta ai rigori', tono: 'persa', comp: 'Coppa Nazionale · Quarti di Finale', gs: 1, gd: 1, pos: null, rigori: '10-11', titolo: 'Dal dischetto alla gloria: Ferri e compagni alzano la coppa', minuti: "Entrato al 60'", lungo: true } };
 
 for (const tipo of ROSSO ? ['career'] : ['career', 'cup', 'naz']) {
   righe.push(`${tipo}:`);
@@ -71,6 +71,8 @@ for (const tipo of ROSSO ? ['career'] : ['career', 'cup', 'naz']) {
       ok('A', s.esito && s.titolo && s.prossima, `«${s.esito}» · «${s.titolo}» · «${s.prossima}»`);
       const sc = await P.evaluate(() => { const k = window.__CPM_SCORE; const v = typeof k === 'function' ? k() : k; return v ? [v.home, v.away].sort().join('-') : null; });
       ok('B', sc && s.punti.replace(/\s/g, '').split('-').map(Number).sort().join('-') === sc, `risultato «${s.punti}» = partita (${sc})`);
+      const so = await P.evaluate(() => { const q = window.__CPM_SO1562; if (!q || !q.length) return null; const n = l => q.filter(k => k.s === l && k.e === 'goal').length; return [n('H'), n('A')]; });
+      ok('B', /rigori/i.test(s.esito) ? so && (s.rigori.match(/\d+/g) || []).map(Number).sort().join('-') === so.slice().sort().join('-') : !s.rigori, `serie dei rigori «${s.rigori}» = calciati ${so ? so.join('-') : 'nessuno'}`);
       await P.click('[data-cpm="f2990-tutto"]'); await sleep(700);
       const tab = await P.evaluate(() => [...document.querySelectorAll('[role=tab]')].filter(e => e.getClientRects().length).map(e => e.innerText.trim()));
       const apri = async (i) => { await P.evaluate(i => [...document.querySelectorAll('[role=tab]')].filter(e => e.getClientRects().length)[i].click(), i); await sleep(500); if (FOTO) await P.screenshot({ path: `${FOTO}/fischio-${tipo}-dettagli-${i + 1}.png` }); };

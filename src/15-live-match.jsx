@@ -1920,7 +1920,7 @@ function Fine2990({d,onHome,onTutto}){
         <div data-cpm="f2990-risultato" style={{flexShrink:0,display:"grid",gridTemplateColumns:"minmax(0,1fr) auto minmax(0,1fr)",columnGap:8,rowGap:4,alignItems:"start",animation:su(1)}}>
           {lato(d.casa,0)}
           <div className="cpm-num" data-cpm="f2990-punti" aria-label={d.gs+" a "+d.gd} style={{gridColumn:2,gridRow:1,alignSelf:"center",...fsTV(FS.hero,FW.black),lineHeight:.9,color:TINTE.testo,whiteSpace:"nowrap",textShadow:"0 4px 18px rgba(0,0,0,.6)",animation:fermo?undefined:"f2990pop .55s ease-out .15s both"}}>{d.gs}<span style={{padding:"0 7px",opacity:.55}}>-</span>{d.gd}</div>
-          {d.rigori&&<div style={{gridColumn:2,gridRow:2,fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,textAlign:"center"}}>{d.rigori}</div>}
+          {d.rigori&&<div data-cpm="f2990-rigori" style={{gridColumn:2,gridRow:2,textAlign:"center",whiteSpace:"nowrap",lineHeight:1.1}}><span style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>rigori </span><b className="cpm-num" style={{...fsTV(FS.h,FW.black),color:TINTE.testo}}>{d.rigori}</b></div>}
           {lato(d.ospiti,1)}
         </div>
         <div ref={zona} style={{flex:"1 1 0",minHeight:grande?128:118,display:"flex",alignItems:"flex-end",gap:6}}>
@@ -12724,7 +12724,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const col=(isMatchHome===false?scoreAwayCol:scoreHomeCol)||cl.c||"#8e1f33";
     return{tono:v!=null&&v>=8&&!losing?"grande":W?"vinta":P?"pari":"persa",festa:W?(fest?2:v!=null&&v>=8?2:1):0,
       esito:fest?nor(fest.titolo):_drawShootout?(_shootoutWon?"Vittoria ai rigori":"Sconfitta ai rigori"):W?"Vittoria":P?"Pareggio":"Sconfitta",comp:context==="trial"?"Provino":(fest&&fest.sotto?nor(fest.sotto):_compLabel+(!_leagueCtx&&_tvComp&&_tvComp.phase?" · "+_tvComp.phase:_roundLabel&&_leagueCtx?" · "+_roundLabel:"")),
-      casa:homeTeamObj,ospiti:awayTeamObj,gs:isMatchHome?score.home:score.away,gd:isMatchHome?score.away:score.home,golSx:gruppo(mc.sx),golDx:gruppo(mc.dx),rigori:null,
+      casa:homeTeamObj,ospiti:awayTeamObj,gs:isMatchHome?score.home:score.away,gd:isMatchHome?score.away:score.home,golSx:gruppo(mc.sx),golDx:gruppo(mc.dx),rigori:(()=>{const q=_drawShootout&&soState&&soState.seq;if(!q)return null;const n=l=>q.filter(k=>k.side===l&&k.scored).length,h=n("H"),a=n("A");return isMatchHome!==false?h+"-"+a:a+"-"+h;})(),
       nome:player.name,mio:pw[pw.length-1]||"",maglia:col,motivo:!_isNatCtx&&cl.c2&&String(col).toLowerCase()===String(cl.c).toLowerCase()&&typeof kitPatternFor==="function"&&kitPatternFor(cl)&&kitPatternFor(cl)!=="solid"?kitPatternFor(cl)+"|"+cl.c2:null,club:_isNatCtx?{c:col,c2:"#f4f1ea"}:cl,voto:v,giudizio:v==null?null:v>=9?"Prestazione storica":v>=8?"Che partita!":v>=7?"Buona partita":v>=6?"Sufficiente":"Giornata storta",minuti:min,gol:mStats.goals|0,assist:mStats.assists|0,pos,posL,mossa,
       titolo:titolo2990(pw[pw.length-1]||player.name||"L'eroe",!!_isNeutralFinal),testata:(j&&(j.paper||j.name))||((typeof NEWSPAPERS!=="undefined"&&NEWSPAPERS[0]&&NEWSPAPERS[0].name)||"Sport Korward"),
       mister:context==="trial"?null:mister2990({vinta:W,pari:P,voto:v||6,gol:mStats.goals|0,assist:mStats.assists|0,mai,elim,nat:_isNatCtx}),misterNome:(misterInPartita(player,context)||{}).name||"mister",

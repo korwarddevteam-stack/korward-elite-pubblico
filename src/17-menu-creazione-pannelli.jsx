@@ -5032,12 +5032,19 @@ function ritaglia2797(url,tinta,motivo){const k=url+"|"+tinta+(motivo?"|"+motivo
       /* le spalle verso il basso si allargano e basta: una maglia chiara sul fondo bianco veniva mangiata a morsi */
       {let sx=N,dx=-1;for(let y=Math.round(N*0.7);y<N;y++){for(let x=0;x<N;x++)if(!V[y*N+x]){if(x<sx)sx=x;break;}for(let x=N-1;x>=0;x--)if(!V[y*N+x]){if(x>dx)dx=x;break;}for(let x=sx;x<=dx;x++)V[y*N+x]=0;}}
       const h=String(tinta||"#374151").replace("#",""),T0=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0),mo=motivo?String(motivo).split("|"):null,T2=mo?[1,3,5].map(i=>parseInt(String(mo[1]||"").substr(i,2),16)||0):T0;
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4;if(V[i]){d[j+3]=0;continue;}
-        let vic=0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,-2]]){const X=x+a,Y=y+b;if(X>=0&&X<N&&Y>=0&&V[Math.min(N-1,Y)*N+X])vic++;}
-        const mx=Math.max(d[j],d[j+1],d[j+2]),mn=Math.min(d[j],d[j+1],d[j+2]);
-        if(vic){d[j+3]=Math.round(255*Math.max(0,1-vic*0.16-(mn>150?(mn-150)/130:0)));}
-        if((y>N*0.72&&mx>95&&(mx-mn)<mx*0.13)||(y>N*0.6&&mx>140&&(mx-mn)<mx*0.07)){const l=Math.min(1.18,Math.pow(mx/202,2.4)),T=mo&&_secondo2990(mo[0],x/N,y/N)?T2:T0;d[j]=Math.min(255,T[0]*l);d[j+1]=Math.min(255,T[1]*l);d[j+2]=Math.min(255,T[2]*l);}}
-      {const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* contorno morbido, non a scalini */
+      /* [giro 2991] LA MAGLIA E LE SPALLE SENZA SCALINI: la maglia e' una maschera sfumata (non un si'/no per pixel), si allarga ai pezzetti chiari del
+         colletto rimasti fuori, e il bordo delle spalle e' lisciato. Prima il contorno copiava a morsi il fondo bianco della foto. */
+      const liscia=(A,r)=>{let B=A;for(let v=0;v<2;v++){const C=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let q=0,n=0;for(let u=-r;u<=r;u++){const X=v?x:x+u,Y=v?y+u:y;if(X<0||X>=N||Y<0)continue;q+=B[Math.min(N-1,Y)*N+X];n++;}C[y*N+x]=q/n;}B=C;}return B;};
+      const S=new Float32Array(N*N),F=[],lu=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),sa=i=>{const m=lu(i);return m?(m-mi(i))/m:0;};
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(V[i])continue;const mx=lu(i),sc=sa(i);if((y>N*0.72&&mx>95&&sc<0.13)||(y>N*0.6&&mx>140&&sc<0.07)){S[i]=1;F.push(i);}}
+      for(let g=0;g<5&&F.length;g++){const L=F.splice(0);for(const i of L){const x=i%N,y=(i/N)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||X>=N||Y<N*0.62||Y>=N)continue;const k=Y*N+X;if(!S[k]&&!V[k]&&lu(k)>95&&sa(k)<0.21){S[k]=1;F.push(k);}}}}
+      const K=new Float32Array(N*N);for(let i=0;i<N*N;i++)K[i]=V[i]?0:1;
+      const Kv=liscia(liscia(K,1),1),Ks=liscia(liscia(K,4),4),gr=(v,a,b)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u);};
+      for(let i=0;i<N*N;i++)if(V[i]&&((i/N)|0)>N*0.7&&Ks[i]>0.3)S[i]=1;/* fuori dal bordo c'e' il bianco della foto: li' e' maglia */
+      const W=liscia(S,1);
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4,sp=gr(y/N,0.7,0.76),mx=lu(i),m0=mi(i),w=gr(W[i],0.12,0.62);
+        if(w>0){const l=V[i]?0.95:Math.min(1.18,Math.pow(Math.max(mx,sp*w*120)/202,2.4)),T=mo&&_secondo2990(mo[0],x/N,y/N)?T2:T0;for(let c=0;c<3;c++)d[j+c]=Math.min(255,d[j+c]*(1-w)+T[c]*l*w);}
+        const testa=V[i]?0:gr(Kv[i],0.58,0.99)*(Kv[i]<0.985?1-Math.max(0,Math.min(1,(m0-105)/80)):1),spalle=gr(Ks[i],0.42,0.68);d[j+3]=Math.round(255*(testa*(1-sp)+spalle*sp));}
       g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
 function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style}){const[u,setU]=useState(null),[,rif]=useState(0);

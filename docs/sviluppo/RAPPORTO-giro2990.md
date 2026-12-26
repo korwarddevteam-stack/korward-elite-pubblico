@@ -27,3 +27,9 @@ Con dati preparati, non con partite vere: panchina, sconfitta nei 90', testo gra
 ## Strumenti
 `breve-2238` era rosso per il gancio `__CPM_CAREER`, che a fine 3D risulta svuotato: ora conta le partite salvate prima del fischio d'inizio.
 `rassegna-200` ha tutti i controlli verdi (14/14) ma esce rosso su «partita salvata prima di Salta … carriera false»: stesso sintomo, non corretto qui.
+
+# Giro 2991 · PO-3218 · Rigori e ritratti senza scalini
+- Partita decisa ai rigori: sotto il risultato c'e' la serie («rigori 4-5»), contata dai rigori davvero calciati.
+- Ritratti (`ritaglia2797`, src/17: vale ovunque nel filo): la maglia e' una maschera sfumata invece di un si'/no per pixel, il colletto non lascia
+  piu' pezzetti chiari, spalle lisciate, niente puntini bianchi attorno ai capelli. Giudicato a occhio su otto volti.
+- `fischio-2990` controlla che la serie scritta sia quella calciata, e che fuori dai rigori non compaia.
