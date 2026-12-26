@@ -4997,6 +4997,8 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(esame|riconquista|fisico|allenamento)/.test(k)&&p.coach&&p.coach.name)return{tipo:"mister",chiave:p.coach.name,tinta:ab};
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
 /* la risposta a quello che hai appena scelto, dove stavi guardando: l'avviso in basso da solo non si notava (settima prova al buio) */
+/* una risposta data dal salto si capisce solo con la sua domanda: la prima frase del fatto, poi la risposta */
+function riga2797(fatto,risposta){const p=t=>String(t||"").replace(_EMO2797,"").trim();let f=(p(fatto).match(/^.*?[.!?…»](?=\s|$)/)||[p(fatto)])[0];if(f.length>90)f=f.slice(0,90).replace(/\s+\S*$/,"")+"…";const r=p(risposta).replace(/^«|»\.?$/g,"");return f?f+" Risposta: «"+r+"»":r;}
 const NOTA2797={t:0,q:0,k:"",msg:"",sw:"",txt:""};/* q = quando hai risposto: t cambia a ogni avviso, e la conferma restava anche la settimana dopo */
 function Risposta2797({sw,log,chiavi}){const[txt,setTxt]=useState(NOTA2797.sw===sw?NOTA2797.txt:""),vivo=useRef({});vivo.current={log,chiavi,sw};
   useEffect(()=>{const su=e=>{const b=e.target&&e.target.closest&&e.target.closest(".f2794-corpo button"),m=b&&b.closest('[data-cpm="momento2794"]');if(!m)return;const k=m.dataset.k,l0=vivo.current.log,t0=Date.now(),lab=(b.textContent||"").replace(_EMO2797,"").trim();

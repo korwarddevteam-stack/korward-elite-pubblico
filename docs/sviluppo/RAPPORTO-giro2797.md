@@ -72,3 +72,10 @@ Restano, fuori da questo giro: resa delle scene 3D e della partita, tempo che co
 - Guardiano `salto-2797` (verde e rosso).
 - Decima prova al buio (testo grande, modelli 3D accesi): 7 compiti su 8, 33 tocchi, menu 6 e 7, partita 5 e 7. Corretti: in prestito il procuratore non parla piu' di un contratto in scadenza (vale anche a interruttore spento), la schermata Contratto dice quando finiscono prestito e contratto, «niente partita» nelle settimane di riposo, un solo «Ferma», righe intere nel salto, racconto del salto sopra la scelta, testata fissa piena, «Rifiuta tutte» per lo sponsor.
 - Aperti: durante la scelta sul campo il pannello copre gran parte del campo; mappa 2D affollata.
+
+## Undicesima prova al buio (testo grande, 9 compiti su 9, 24 tocchi) e correzioni
+- Coppe aperte da Squadra: «indietro» diceva «Attributi» (il ritorno dello staff restava armato). Ora vale solo finché sei nello staff.
+- Durante il salto il riquadro fisso «Salto in pausa» copriva la frase del fisioterapista: nel filo non c'è più, «Ferma il salto» sta nella barra.
+- Il testo della scelta delle settimane è più corto e intero; «Ho risposto io» dice la domanda e la risposta.
+- Notizie su due righe; niente «livello 1/3» su ciò che non hai comprato; COMPRA spento leggibile; tolto un punto orfano.
+- Guardiano salto-2797: nuovo caso E sul tasto «indietro», verde e rosso eseguiti. Verdi anche filo-2794, profilo-2810, affari-2796, design-system.

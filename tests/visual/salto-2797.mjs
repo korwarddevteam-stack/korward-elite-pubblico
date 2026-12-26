@@ -1,7 +1,7 @@
 /* [giro 2797 · prova da giocatore del 26/12 sulla 7.999.734] IL SALTO DELLE SETTIMANE NEL FILO, a 384x758 e a 360x640 col testo grande.
    VERDE: (A) in Tu, Squadra e Affari la freccia ha la sua scritta, intera; (B) una settimana con partita simulata costa DUE tocchi, i tasti del
    numero di settimane tengono il testo; (C) il risultato si legge in cima, poi non resta la settimana dopo; (D) la verifica del mister ferma la
-   corsa finche' non rispondi tu, nessuna risposta e' coperta, dopo la risposta la corsa riparte. ROSSO CPM_ROSSO=1 (interruttore spento): A e B cadono. */
+   corsa finche' non rispondi tu, nessuna risposta e' coperta, dopo la risposta la corsa riparte; (E) «indietro» torna da dove sei venuto. ROSSO CPM_ROSSO=1 (interruttore spento): A e B cadono. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1' || process.argv.includes('--rosso');
@@ -21,6 +21,10 @@ const prova = async ([W, H, T]) => { const id = `${W}x${H}${T ? ' testo ' + T : 
   for (const k of [1, 2, 3]) { await page.evaluate(k => { const e = document.querySelectorAll('.cpm-nav-tabs button')[k]; if (e) e.click(); }, k); await sleep(400);
     const f = await page.evaluate(() => { const e = document.querySelector('[data-cpm="freccia2794"]'); return e && { t: e.innerText.trim(), fuori: e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1 }; });
     if (!f || !/\p{L}{3}/u.test(f.t) || f.fuori) cade('A', `${id}: scheda ${k + 1} freccia ${JSON.stringify(f)}`); }
+  /* (E) il trainer aperto dagli Attributi torna agli Attributi; poi le Coppe aperte da Squadra tornano a Squadra */
+  if (!ROSSO) { const nav = k => page.evaluate(k => document.querySelectorAll('.cpm-nav-tabs button')[k].click(), k), ind = () => page.evaluate(() => ((document.querySelector('[data-cpm="dietro2794"]') || {}).innerText || '').trim());
+    await nav(1); await sleep(400); await pigia('[data-cpm="eroe-attributi"]'); await sleep(400); await page.evaluate(() => { const e = [...document.querySelectorAll('button')].find(q => q.offsetParent && /trainer/i.test(q.innerText)); if (e) e.click(); }); await sleep(500); const i1 = await ind();
+    await nav(2); await sleep(400); await pigia('[data-porta="coppe"]'); await sleep(500); const i2 = await ind(); if (!/Attributi/.test(i1) || !/Squadra/.test(i2)) cade('E', `${id}: indietro dal trainer «${i1}», dalle Coppe «${i2}»`); await nav(0); await sleep(400); }
   const salta = async () => { await pigia('[data-cpm="freccia2794"]'); if (!await aspetta(() => !!document.querySelector('[data-cpm="quante2797"] button'), null, 3000)) return false;
     const q = await page.evaluate(() => [...document.querySelectorAll('[data-cpm="quante2797"] button')].filter(e => e.scrollWidth > e.clientWidth + 1).length); if (q) cade('B', `${id}: ${q} tasti col testo fuori`); await pigia('[data-cpm="quante2797"] button'); return true; };
   const w0 = await sett(); if (!await salta()) cade('B', id + ': nessuna scelta delle settimane');
