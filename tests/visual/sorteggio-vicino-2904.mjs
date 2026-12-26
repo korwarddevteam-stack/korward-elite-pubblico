@@ -1,0 +1,19 @@
+#!/usr/bin/env node
+/* [giro 2904 · PO-3131] LO STUDIO DEL SORTEGGIO DA VICINO, misurato sulla scena montata alla camera del gioco: i grani di pulviscolo non stanno su un
+   reticolo (passi ripetuti fra un grano e il successivo sotto il 5%), la parete non e' scritta a rovescio, niente macchia bruciata sul pavimento (meno dello 0,2%
+   di pixel oltre 235 nel quarto basso del fotogramma), le linee degli abbinamenti restano dentro la cornice, il tabellone si specchia nel pavimento con le caselle
+   girate allo stesso modo. Il rosso (__CPM_NO_G2904) deve fallire tutto. */
+import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+function misura() { const P = window.__P1610; if (window.__b0 == null) window.__b0 = P.t; const t = window.__CPM_FERMA1021 = (P.t - window.__b0) / 1000; if (!P.s || t < 8 || window.__fatto) return; window.__fatto = 1;
+  const S = P.s, r = { reticolo: null, rovescio: null, linee: null, macchia: null, specchio: null }; S.updateMatrixWorld(true); let tab = null, sp = null;
+  S.traverse(o => { if (o.isPoints) { const a = o.geometry.attributes.position, m = {}; let k = 0; for (let i = 1; i < a.count; i++) { const c = (a.getX(i) - a.getX(i - 1)).toFixed(1) + '|' + (a.getZ(i) - a.getZ(i - 1)).toFixed(1); m[c] = (m[c] || 0) + 1; } for (const c in m) if (m[c] > 3) k += m[c]; r.reticolo = Math.round(100 * k / (a.count - 1)); }
+    if (o.isMesh && o.geometry.type === 'CylinderGeometry' && o.geometry.parameters.radiusTop === 26) r.rovescio = o.material.map.repeat.x > 0;
+    if (o.name === 'specchio2904') sp = o; if (o.isMesh && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.height === 1 && o.position.x < -4) { let p = o; while (p && p !== sp) p = p.parent; if (!p || !sp) { r.linee = Math.min(r.linee == null ? 9 : r.linee, +(o.position.x).toFixed(2)); tab = tab || o.parent; } } });
+  if (sp && tab) { const g = L => L.children.filter(o => o.isGroup).map(o => o.rotation.x.toFixed(3)).join(); r.specchio = g(tab) === g(sp) && sp.scale.y === -1; }
+  const _sa = P.salta; P.salta = false; P.r.render(S, P.c); r.disegni = P.r.info.render.calls; P.salta = _sa; const c = document.createElement('canvas'), e = P.r.domElement; c.width = e.width; c.height = e.height >> 2; const q = c.getContext('2d'); q.drawImage(e, 0, -(e.height - c.height)); const d = q.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) > 235 && d[i + 1] > 200) n++; r.macchia = +(400 * n / d.length).toFixed(2);
+  window.__B80 = window.__B80 || {}; window.__B80.a2904 = r; }
+const s = await startServer(), b = await launchBrowser(); const fa = f => apri(b, s.address().port, 'sorteggio', { sec: 8.6, foto: [5, 8.3], dsf: 2, flag: ['__CPM_FERMA1021=0.01', ...f], eti: f.length ? '-vicino-rosso' : '-vicino', conta: '(' + misura + ')()', senzaCorpi: true });
+const v = await fa([]), z0 = await fa(['__CPM_NO_G2904']); await b.close(); s.close(); const a = v.a2904, z = z0.a2904; console.log('verde', JSON.stringify(a), 'rosso', JSON.stringify(z), 'errori', v.pe.length);
+if (!a || !z) { console.log('NON GIUDICATO: misura assente'); process.exit(2); }
+const E = []; if (!(a.reticolo < 5)) E.push('pulviscolo in fila ' + a.reticolo + '%'); if (a.rovescio !== false) E.push('parete a rovescio'); if (!(a.linee > -5.4)) E.push('linee fuori dalla cornice ' + a.linee); if (!(a.macchia < 0.2)) E.push('macchia sul pavimento ' + a.macchia + '%'); if (a.specchio !== true) E.push('specchio assente o fermo'); if (v.pe.length) E.push('errori ' + v.pe[0]);
+if (!(z.reticolo >= 5 && z.rovescio === true && z.linee <= -5.4 && z.macchia >= 0.2 && !z.specchio)) E.push('il rosso non cade'); console.log(E.length ? 'ROSSO: ' + E.join(' · ') : 'VERDE: pulviscolo, parete, pavimento, linee e specchio a posto'); process.exit(E.length ? 1 : 0);
