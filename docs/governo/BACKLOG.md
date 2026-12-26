@@ -1105,6 +1105,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3051 | 25/12 | giro 2824: angolo della mandibola del colore della barba | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
 | PO-3057 | 25/12 | giro 2830: i tifosi della parata hanno volti diversi | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
 | PO-3058 | 25/12 | giro 2831: niente selfie senza telefono nella parata | giro (treno 25/12) | FATTO — su main con la 7.999.728 (25/12) | — | — | — | — |
+| PO-3059 | 26/12 | giro 2832: nella premiazione eroe, capitano e compagni a gambe naturali | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
+| PO-3077 | 26/12 | giro 2850: a titolo vinto la conferenza chiede del trionfo | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
+| PO-3078 | 26/12 | giro 2851: a titolo, salvezza o retrocessione decisi niente domande di corsa | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
+| PO-3079 | 26/12 | giro 2852: la sigla della squadra sul punteggio della sala stampa si legge su ogni colore | giro (treno 26/12) | FATTO — su main con la 7.999.728 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
