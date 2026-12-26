@@ -2343,6 +2343,8 @@
     "sciarpa-2777": "node sciarpa-2777.mjs",
     "tifosi-parata-2830": "node tifosi-parata-2830.mjs",
     "gambe-premio-2832": "node gambe-premio-2832.mjs",
+    "gambe-serata-2833": "node gambe-serata-2833.mjs",
+    "passo-ritiro-2834": "node passo-ritiro-2834.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
