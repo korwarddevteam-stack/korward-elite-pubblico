@@ -1279,6 +1279,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3279 | 26/12 | giro 3052: PC: solo da 1100 px in su, il telefono resta identico | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-3256 | 26/12 | giro 3029: il cross bloccato dal portiere gli entra nelle mani senza accelerare in aria | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
 | PO-3213 | 26/12 | giro 2986: fra due momenti si vede il campo 2D, poi subito la scena 3D, niente schermata rossa e verde | giro (treno 26/12) | FATTO — su main con la 7.999.749 (26/12) | — | — | — | — |
+| PO-3199 | 26/12 | giro 2972: la camera dei momenti decisivi resta dietro l'eroe verso la porta | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
+| PO-3244 | 26/12 | giro 3017: volti pronti nei primi provini, alla prima partita e nella parata sui telefoni lenti | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
+| PO-3273 | 26/12 | giro 3046: sui telefoni lenti i volti della partita si preparano a mezza definizione | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
+| PO-3274 | 26/12 | giro 3047: lo scheletro non si cerca più nel corpo a ogni fotogramma (62 → 0,2 ms) | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
+| PO-3280 | 26/12 | giro 3053: al fischio d'inizio il pallone resta al centro | giro (treno 26/12) | FATTO — su main con la 7.999.750 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

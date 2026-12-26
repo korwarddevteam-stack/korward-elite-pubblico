@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.749",
-  "precedente": "7.999.748",
-  "quando": "2026-12-26T17:37:30Z",
+  "versione": "7.999.750",
+  "precedente": "7.999.749",
+  "quando": "2026-12-26T18:36:19Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2986, 2979-2980, 3016, 3028, 3038, 3043-3045, 3048-3052: fra due momenti si vede il campo 2D, poi subito la scena 3D (niente schermata rossa e verde); data la coppa il capitano abbassa le braccia e chi esulta ha i polsi dritti; il cross sbagliato esce sul fondo senza spegnersi davanti alla porta, la punizione in area viaggia come un cross vero e il cross bloccato entra nelle mani del portiere senza accelerare in aria; volti pronti anche nelle scene improvvise; icone dell'app più leggere; sui telefoni lenti la definizione della scena scende solo se serve, il mixer dei corpi lavora meno e dopo una partita storta il pubblico 3D torna da solo; su PC a tutto schermo la partita ha cronaca e pagelle vive a destra",
+  "nota": "giri 2972, 3017, 3046-3047, 3053: nei momenti che contano, con il contrasto vinto e il pallone lontano o il passaggio intercettato, la camera resta dietro l'eroe verso la porta senza girare sulla tribuna; volti pronti nei primi provini, alla prima partita e nella parata sui telefoni lenti; sui telefoni lenti i volti della partita si preparano a mezza definizione e lo scheletro non si cerca più nel corpo a ogni fotogramma; al fischio d'inizio il pallone resta al centro",
   "data": "2026-12-21T12:10:00Z"
 }
