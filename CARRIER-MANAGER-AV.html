@@ -94950,11 +94950,11 @@ function _g3000(n){try{return _F2794()&&!window["__CPM_NO_G"+n];}catch(_e){retur
 const _GRANATA3000={c:"#7a1f2b",c2:"#e8c98f"};
 /* l'altezza che si vede davvero: con la tastiera aperta il tasto resta sopra i tasti */
 function useAlto3000(){const vv=typeof window!=="undefined"&&window.visualViewport;const[h,setH]=useState(null);
-  useEffect(()=>{if(!vv)return;const f=()=>setH(vv.height<window.innerHeight-60?Math.round(vv.height):null);vv.addEventListener("resize",f);return()=>vv.removeEventListener("resize",f);},[]);// eslint-disable-line
+  useEffect(()=>{if(!vv)return;const f=()=>{let z=1;for(let e=document.querySelector('[data-scena3000]');e;e=e.parentElement)z*=parseFloat(getComputedStyle(e).zoom)||1;/* il gioco ingrandisce la pagina sui telefoni: l'altezza va riportata alla sua misura */setH(vv.height<window.innerHeight-60?Math.floor(vv.height/z):null);};vv.addEventListener("resize",f);return()=>vv.removeEventListener("resize",f);},[]);// eslint-disable-line
   return h;}
 /* la schermata: `sopra` = il disegno in primo piano (si restringe da solo), `children` = scelte, `piede` = il tasto */
 function Scena3000({cpm,luogo,club,passo,tot,indietro,occhiello,titolo,sotto,sopra,children,piede,z=60,dati}){const alto=useAlto3000(),c=club||_GRANATA3000;
-  return(<div data-cpm={cpm} {...(dati||{})} style={{position:"fixed",top:0,left:0,right:0,...(alto?{height:alto}:{bottom:0}),zIndex:z,background:sfondo2797(luogo,c),color:TINTE.testo,overflow:"hidden"}}>
+  return(<div data-cpm={cpm} data-scena3000="1" {...(dati||{})} style={{position:"fixed",top:0,left:0,right:0,...(alto?{height:alto}:{bottom:0}),zIndex:z,background:sfondo2797(luogo,c),color:TINTE.testo,overflow:"hidden"}}>
     <div style={{height:"100%",maxWidth:480,margin:"0 auto",boxSizing:"border-box",padding:"calc(14px + env(safe-area-inset-top,0px)) 18px calc(14px + env(safe-area-inset-bottom,0px))",display:"flex",flexDirection:"column",overflowY:"auto"}}>
       <div style={{display:"flex",alignItems:"center",gap:SP.md,minHeight:44,flexShrink:0,paddingRight:56}}>
         {indietro&&<button type="button" data-cpm="indietro3000" onClick={indietro} aria-label="Indietro" className="cpm-press cpm-focus" style={{width:44,height:44,flexShrink:0,padding:0,borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.22)",background:"rgba(10,12,18,0.6)",color:TINTE.testo,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>}
