@@ -777,3 +777,12 @@ Richiesta: Antonio 25/12 21:29 «mi raccomando, tutti i dettagli delle scene 3D�
 
 Guardiano `oggetti-2774` (verde + rosso, `__CPM_NO_G2774` · `__CPM_NO_G2775` · `__CPM_NO_G2776`). Verdi anche staff-2576, presidente-2588, autografi-1719, firma-volto-2446, maschera-2773, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `oggetti-2774-prima-dopo.jpg`.
 Aperto: sciarpa della firma non stretta fra dita e pollice.
+
+## Giri 2777-2778 (PO-3004/3005): la foto della firma
+
+| Voce | Prima | Dopo |
+|---|---|---|
+| 2777 sciarpa: dita davanti al tessuto e sotto il bordo | 0 dita su 4 (dietro, sospese), polsi a 87° | almeno 3 su 4 per mano, pollice dietro, polsi 36-44° |
+| 2778 mano del presidente sulla spalla | dentro la spalla (6-15 cm), polso 68° | posata sopra la tuta, braccio dietro il collo, polso 43-45° |
+
+Guardiano `sciarpa-2777` (due volti, verde + rosso, `__CPM_NO_G2777` · `__CPM_NO_G2778`). `firma-1617` ora giudica il solo pollice, perché le dita passano davanti di proposito. Non girati: gate completo, partita-vera (solo src/16 toccato). Foto `firma-2777-prima-dopo.jpg`.
