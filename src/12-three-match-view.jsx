@@ -16443,7 +16443,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current.players.forEach((pp,ii)=>{const m=pp&&pp.mesh,src=(P.allPlayers||[])[ii];if(!m||!src||src.team!=='away'||src.gk||m._mur1760||(D&&D.m===m))return;
               /* oltre il punto d'arrivo il pallone entra in rete dritto: vale quella strada (gi6: difensore sulla linea) */
               const rete=P.hlSuccess===true&&m.position.x>ballArcTgtX-0.6;if(rete&&ballArcActive&&l>8)return;const rx=m.position.x-p0.x,rz=m.position.z-(rete?ballArcTgtZ:p0.z),av=rete?rx:rx*ex+rz*ez;if(av<-0.3||av>14||(!rete&&av>l+2))return;
-              const la=rete?rz:rz*ex-rx*ez,w=l>0.8&&!rete?clamp(av/l,0,1):1,u=u0+(1-u0)*w,y=p0.y+(ballArcTgtY-p0.y)*w+ballArcH*4*(1-u)*(u-u0);if(Math.abs(la)>=0.95||y>2)return;
+              const la=rete?rz:rz*ex-rx*ez,w=l>0.8&&!rete?clamp(av/l,0,1):1,u=u0+(1-u0)*w,y=p0.y+(ballArcTgtY-p0.y)*w+ballArcH*4*(1-u)*(u-u0);if(Math.abs(la)>=0.95||y>(_te66&&!window.__CPM_NO_G3264?2.6:2)/* [giro 3264] di testa il pallone ora parte da 2,2: chi e' davanti si scosta lo stesso */)return;
               const q=G.s[ii]||(G.s[ii]={g:la<0?-1:1,la:+la.toFixed(2),av:+av.toFixed(1),y:+y.toFixed(1),m:0}),d=Math.min((_te66?1.05:0.95)-q.g*la,(_te66?7:4)*aDt);if(d<=0)return;
               if(!rete)m.position.x-=ez*q.g*d;m.position.z+=(rete?1:ex)*q.g*d;m._ctx=m.position.x;m._ctz=m.position.z;q.m+=d;});
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G2191=G;}}catch(_e){}}}
@@ -16635,6 +16635,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _hx=hero.position.x,_hz=hero.position.z,_mx=_hx-_r38.x,_mz=_hz-_r38.z,_mv=Math.hypot(_mx,_mz)/Math.max(aDt,1e-3);
                 if(!_r38.f&&Math.hypot(_hx-_hold31.x,_hz-_hold31.z)>2&&((_px-_hx)*_dx+(_pz-_hz)*_dz<=0))_r38.f=1;
                 _r38.x=_hx;_r38.z=_hz;if(_r38.f===1){if(_mv<0.6&&_r38.v)_r38.f=2;_r38.v=1;_r38.px=_hx;_r38.pz=_hz;}if(_r38.f){_hx95=_r38.px;_hz95=_r38.pz;}}}
+            /* [giro 3265 PO-3492, rosso __CPM_NO_G3265, guardiano scivolata-riparte-3265] VINTO IL PALLONE E DATO AL COMPAGNO, L'EROE RIPARTE. MISURATO (partita vera, seme 442 hl 2, scivolata riuscita): il pallone
+               andava a 10 u, lo portava via un compagno e l'eroe, rialzato, restava fermo e di spalle all'azione fino alla fine. Ora accompagna la ripartenza: fino a 7 u avanti, passando di lato al battuto. */
+            if(P.hlSuccess===true&&!(typeof window!=='undefined'&&window.__CPM_NO_G3265)){let _r=sr.current._r3265;if(!_r||_r.k!==P.hlSitKey)_r=sr.current._r3265={k:P.hlSitKey,t:0,sg:0};
+              if(_r.t>0||(!ballArcActive&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>5))_r.t+=aDt;
+              if(_r.t>0.4){if(!_r.sg){const S=sr.current._c31,m=S&&S.k===P.hlSitKey&&S.i>=0&&sr.current.players[S.i]&&sr.current.players[S.i].mesh;_r.sg=m&&m.position.z>_hold31.z?-1:1;}
+                const _u=Math.min((_r.t-0.4)/2,1),_e=1-(1-_u)*(1-_u);_hx95=_hold31.x+Math.max(0,Math.min(7,40-_hold31.x))*_e;_hz95=clamp(_hold31.z+_r.sg*2*_e,-29,29);_ch95=1;}}
             if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC1495)){try{const _W95=(window.__CPM_G1495=window.__CPM_G1495||{});const _e=(_W95[String(P.hlSitKey)]=_W95[String(P.hlSitKey)]||{corsa:0,dW0:null,dW:null,vince:null});
               _e.corsa=Math.max(_e.corsa,+Math.hypot(hero.position.x-_hold31.x,hero.position.z-_hold31.z).toFixed(2));_e.vince=_q95&&_q95.k===P.hlSitKey&&_q95.win?(_q95.win===hero?'eroe':'altro'):null;
               if(_q95&&_q95.k===P.hlSitKey&&_q95.win&&_q95.win!==hero){const _d=+Math.hypot(hero.position.x-_q95.win.position.x,hero.position.z-_q95.win.position.z).toFixed(2);if(_e.dW0==null)_e.dW0=_d;_e.dW=_d;}}catch(_e1495){}}}
@@ -20642,13 +20648,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         // 3DV-13/14: reazione eroe post-azione — miss (testa bassa) o fist (pugno vittoria)
         if(heroPostT>=0){heroPostT+=aDt;const _hpu=Math.min(heroPostT/1.6,1),_hsw=Math.sin(_hpu*Math.PI);
           if(heroPostType==="miss"){if(hero._hd)hero._hd.rotation.x=-_hsw*0.9;hero._aL.rotation.z=_hsw*1.3;hero._aR.rotation.z=-_hsw*1.3;hero.position.y=0;}
-          else if(heroPostType==="fist"){const _fu=Math.min(_hpu*2,1),_fd=Math.max(0,_hpu*2-1);hero._aR.rotation.x=-_fu*(1-_fd)*2.2;hero._aR.rotation.z=_fu*(1-_fd)*0.6;hero.position.y=_fu*(1-_fd)*0.3;}// 3DV-14: braccio destro su, poi giù
+          else if(heroPostType==="fist"){const _fu=Math.min(_hpu*2,1),_fd=Math.max(0,_hpu*2-1);hero._aR.rotation.x=-_fu*(1-_fd)*2.2;hero._aR.rotation.z=_fu*(1-_fd)*0.6;hero.position.y=_q482()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3265)?0:_fu*(1-_fd)*0.3;}/* [giro 3265 PO-3492] il saltello col pugno era del corpo procedurale: al corpo 3D restavano solo i 30 cm, e per 1,6 s dopo ogni recupero, passaggio o finta riuscita l'eroe correva a mezz'aria */// 3DV-14: braccio destro su, poi giù
           else if(heroPostType==="recv"){/* [7.311.0] CONTROLLO: chi si e' smarcato ADDOMESTICA il pallone —
              piede che va sulla palla e braccia che bilanciano. Tutto scalato da _hsw = sin(u·π) → si azzera
              da solo a u=1 (invariante CINE-VAR), nessun cleanup assoluto necessario. GLB-ON domina comunque
              la clip `receive` che l'actType «build» gia' richiede. */
             if(hero._lR)hero._lR.rotation.x=-_hsw*0.55;if(hero._aL)hero._aL.rotation.z=_hsw*0.5;if(hero._aR)hero._aR.rotation.z=-_hsw*0.35;hero.position.y=0;}
           if(_hpu>=1){heroPostT=-1;heroPostType=null;if(hero._hd)hero._hd.rotation.x=0;hero._aL.rotation.z=0;hero._aR.rotation.z=0;hero._aR.rotation.x=0;hero.position.y=0;}}
+        if(_CPM_TEST&&isResult&&hero){const W=window.__CPM_G3265=window.__CPM_G3265||[];if(W.length<6000)W.push([P.hlSitKey,+aDt.toFixed(4),+hero.position.x.toFixed(2),+hero.position.z.toFixed(2),+hero.position.y.toFixed(3)]);}/* [giro 3265] testimone: dove sta l'eroe e quanto e' staccato dal prato */
         // 3DV-FIX3: esultanza compagni sul gol di casa — braccia alzate + saltello (home outfield = indici 1-9)
         if(goalBurstHome&&goalBurstT>=0){const _ta=Math.min(goalBurstT/0.5,1)*Math.max(0,1-goalBurstT/1.8);
           sr.current.players.forEach((pp,ii)=>{if(ii>0&&ii<10&&pp.mesh){pp.mesh._aL.rotation.x=-2.0*_ta;pp.mesh._aR.rotation.x=-2.0*_ta;pp.mesh._aL.rotation.z=-0.4*_ta;pp.mesh._aR.rotation.z=0.4*_ta;pp.mesh.position.y=Math.abs(Math.sin(goalBurstT*6+ii*1.3))*0.38*_ta;}});}
