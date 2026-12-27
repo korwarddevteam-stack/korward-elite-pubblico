@@ -1,11 +1,11 @@
 // [giro 1545 · PO-1772, scelta di Antonio 23/12 15:45 «Sotto il campo (3)»] col testo grande la telecronaca del gioco fluido sta in una
-// fascia SOTTO il campo 2D, a sinistra di «Salienti»: non copre giocatori ne' il tasto. Col testo normale nulla cambia.
+// fascia SOTTO il campo 2D, a sinistra di «Salienti»: non copre giocatori ne' il tasto. 
 // Partita di carriera vera (salvataggio S12) col testo grande delle Opzioni (+30%) a 412x915, 360x800 e 360x640, e a testo normale
-// a 412x915. Pretende: col testo grande la riga sta sotto il fondo del campo, dentro il riquadro, senza toccare «Salienti»; a testo
-// normale niente fascia. Rosso CPM_ROSSO=1 (__CPM_NO_G1545): la riga torna sopra il campo. CPM_FOTO=1: foto in out/telecronaca-1545/.
+// a 412x915. Pretende: col testo grande la riga sta sotto il fondo del campo, dentro il riquadro, senza toccare «Salienti»; dal giro
+// 3190 (Antonio 27/12) la fascia c'e' anche a testo normale, alta fissa. Rosso CPM_ROSSO=1 (__CPM_NO_G1545): la riga torna sopra il campo. CPM_FOTO=1: foto in out/telecronaca-1545/.
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-const ROSSO=process.env.CPM_ROSSO==='1',FOTO=!!process.env.CPM_FOTO,OUT='out/telecronaca-1545',FL=ROSSO?['__CPM_NO_G1545']:[];if(FOTO)fs.mkdirSync(OUT,{recursive:true});
+const ROSSO=process.env.CPM_ROSSO==='1',FOTO=!!process.env.CPM_FOTO,OUT='out/telecronaca-1545',FL=ROSSO?['__CPM_NO_G1545','__CPM_NO_G3190']:[];if(FOTO)fs.mkdirSync(OUT,{recursive:true});
 const CASI=[[412,915,'30'],[360,800,'30'],[360,640,'30'],[412,915,'0']];
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
@@ -31,7 +31,7 @@ while(Date.now()-t0<60000&&n<4){ const m=await page.evaluate(()=>{const c=docume
   const sal=[...box.querySelectorAll('button')].find(x=>/Salienti|Campo 2D/.test(x.textContent||'')&&!x.dataset.discreto490);
   const a=r(c),q=r(box),k=r(cv),s=sal?r(sal):null;const inter=(u,v)=>u&&v&&!(u.right<=v.left||v.right<=u.left||u.bottom<=v.top||v.bottom<=u.top);
   return {fascia:!!document.querySelector('[data-fascia1545]'),sotto:a.top>=k.bottom-2,dentro:a.bottom<=q.bottom+1&&a.top>=q.top,sal:!!s,tocca:inter(a,s),com:[Math.round(a.top),Math.round(a.bottom)],campo:[Math.round(k.top),Math.round(k.bottom)]};});
-  if(m){n++;ult=m;const ok=TG==='0'?(!m.fascia):(m.fascia&&m.sotto&&m.dentro&&m.sal&&!m.tocca);if(!ok){bad++;console.log('  fuori posto '+JSON.stringify(m));}if(FOTO&&n===2)await page.screenshot({path:`${OUT}/${ROSSO?'rosso':'verde'}-${W}x${H}-t${TG}.png`});await sleep(2500);} else await sleep(400);}
+  if(m){n++;ult=m;const ok=(m.fascia&&m.sotto&&m.dentro&&m.sal&&!m.tocca);if(!ok){bad++;console.log('  fuori posto '+JSON.stringify(m));}if(FOTO&&n===2)await page.screenshot({path:`${OUT}/${ROSSO?'rosso':'verde'}-${W}x${H}-t${TG}.png`});await sleep(2500);} else await sleep(400);}
 await ctx.close(); esiti.push({caso:`${W}x${H} testo ${TG}`,n,bad,ult}); console.log(`${W}x${H} testo ${TG}: ${n} campioni, ${bad} fuori posto · ultimo ${JSON.stringify(ult)}`);
 }
 await b.close(); srv.close();
@@ -39,4 +39,4 @@ if(err.length)console.log('errori: '+err.slice(0,2).join(' | '));
 const giud=esiti.every(e=>e.n>=2);const grandiOk=esiti.filter(e=>!/testo 0/.test(e.caso)).every(e=>e.bad===0),normOk=esiti.filter(e=>/testo 0/.test(e.caso)).every(e=>e.bad===0);
 const verde=giud&&grandiOk&&normOk&&!err.length;
 console.log(`[${ROSSO?'rosso':'verde'}] telecronaca-1545: ${giud?(verde?'col testo grande la riga sta sotto il campo':'difetto'):'NON GIUDICATO'} → ${verde?'VERDE':'ROSSO'}`);
-process.exit(ROSSO?((giud&&!grandiOk&&normOk)?0:1):(verde?0:1));
+process.exit(ROSSO?((giud&&!grandiOk&&!normOk)?0:1):(verde?0:1));

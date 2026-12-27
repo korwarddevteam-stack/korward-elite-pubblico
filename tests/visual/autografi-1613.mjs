@@ -4,7 +4,8 @@
    - SCIARPA: i vertici della sciarpa contro la base del collo, negli assi del corpo. I capi devono scendere sul petto (0,25-0,50 m sotto il collo),
      davanti (il busto si china: fino a 0,04 m dietro il collo) e non di lato (entro 0,19 m), e niente deve salire sopra il mento (0,12 m).
    - APPLAUSO: mani vicine (meno di 0,9 larghezze di spalle) all'altezza della faccia (oltre 0,1 larghezze sopra le spalle) = la gente si copre il volto.
-   VERDE: sciarpe a posto, volti coperti sotto la soglia, polsi sotto i 100 gradi. ROSSO __CPM_NO_G1613: sciarpe di traverso e volti coperti. */
+   VERDE: sciarpe a posto, volti coperti sotto la soglia, polsi sotto i 100 gradi. ROSSO __CPM_NO_G1613: sciarpe di traverso e volti coperti.
+   [giro 3175 · PO-3402] il rosso spegne anche il 2977: con l'omero piu' lungo le mani scendono da sole e il braccio rosso dava 6 volti coperti come il verde. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
 const CONTA = `const P=window.__P1610,S=window.__B80;if(!P.s||!S.on)return;const T=THREE,D=S.g1613=S.g1613||{sc:[],ma:[]};const p=o=>new T.Vector3().setFromMatrixPosition(o.matrixWorld);
@@ -16,7 +17,7 @@ P.s.traverseVisible(o=>{if(o.isSkinnedMesh){const k=o.skeleton,id=k._b80&&k._b80
  if(!nk)return;const c=p(nk),qi=av.getWorldQuaternion(new T.Quaternion()).invert(),v=new T.Vector3();const V=[];o.traverse(m=>{if(!m.isMesh)return;const a=m.geometry.attributes.position;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld).sub(c).applyQuaternion(qi);V.push([v.x,v.y,v.z]);}});
  const y0=Math.min(...V.map(x=>x[1])),b=V.filter(x=>x[1]<y0+.06);D.sc.push([Math.max(...V.map(x=>x[1])),y0,Math.max(...V.map(x=>Math.abs(x[0]))),Math.min(...b.map(x=>x[2]))]);});`;
 const srv = await startServer(), b = await launchBrowser();
-const [EV, ER] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1613']]].map(([e, flag]) => apri(b, srv.address().port, 'autografi', { sec: 13, eti: '-g1613' + e, flag, conta: CONTA }))); await b.close(); srv.close();
+const [EV, ER] = await Promise.all([['v', []], ['r', ['__CPM_NO_G1613', '__CPM_NO_G2977']]].map(([e, flag]) => apri(b, srv.address().port, 'autografi', { sec: 13, eti: '-g1613' + e, flag, conta: CONTA }))); await b.close(); srv.close();
 const giudica = r => { const D = r.g1613 || { sc: [], ma: [] }; const storta = D.sc.filter(([su, giu, lato, av]) => su > 0.12 || giu > -0.25 || giu < -0.5 || lato > 0.19 || av < -0.04).length;
   const vicine = D.ma.filter(x => x[1] < 0.9); return { passi: D.n || 0, corpi: new Set(D.ma.map(x => x[0])).size, sciarpe: D.sc.length, storta, vicine: vicine.length, volto: vicine.filter(x => x[2] > 0.1).length, polso: Math.round(Math.max(0, ...D.ma.map(x => x[3]))), pe: (r.pe || []).length }; };
 const V = giudica(EV), R = giudica(ER); console.log('  verde: ' + JSON.stringify(V)); console.log('  rosso: ' + JSON.stringify(R));
