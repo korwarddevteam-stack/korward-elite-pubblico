@@ -19,7 +19,10 @@ import { ROOT, startServer, launchBrowser, installCdnRoutes, sleep } from './lib
 const fail = [];
 const s15 = fs.readFileSync(path.join(ROOT, 'src', '15-live-match.jsx'), 'utf8');
 const pezzo = s15.slice(s15.indexOf('const SCHEDE226={'), s15.indexOf('const INTX669=['));
-const caricaSchede = (W) => Function('window', pezzo + '\nreturn {SCHEDE226,schedaVista234};')(W);
+/* [giro 1325] i testi usano al2797 (src/01): il pezzo estratto la porta con se', come il gioco la trova nello scope globale */
+const s01 = fs.readFileSync(path.join(ROOT, 'src', '01-bootstrap-tema-avatar.jsx'), 'utf8');
+const _i = s01.indexOf('function al2797('); const al2797Src = _i >= 0 ? s01.slice(_i, s01.indexOf('\n', _i)) : 'function al2797(n){return "al "+n;}';
+const caricaSchede = (W) => Function('window', al2797Src + '\n' + pezzo + '\nreturn {SCHEDE226,schedaVista234};')(W);
 const PAROLA = /\bordin[ei]\b/i;
 const C = { mn: 72, diff: -1, eroe: 'Vairo', duelliP: 3 };
 

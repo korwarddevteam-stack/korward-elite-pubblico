@@ -15,6 +15,7 @@
    striscia sparisce → DEVE essere bocciato in tutte e tre le parti. «Non giudicato» = rosso. Verde e rosso stampati per ultimi.
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node forma-239.mjs   (CPM_SOLO239=L|T|A per una parte sola) */
 import { sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';
 import { apriCarriera166, apriPrompt166, gioca166, chiudi166 } from './lib/partita-166.mjs';
 import { festa } from './misura-202.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -90,13 +91,13 @@ async function parteA(init) {
   try {
     /* [giro 3068] mentre la partita e' a schermo gli agganci __CPM_CAREER sono svuotati: patch si tiene da prima, il giocatore si legge dal salvataggio */
     await A.page.evaluate(() => { window.__PATCH239 = window.__CPM_CAREER.patch; });
-    await apriPrompt166(A.page); g = await gioca166(A.page, 'solo', { seme: 7304 }); await sleep(1200);
+    await apriPrompt166(A.page); g = await gioca166(A.page, 'solo', { seme: 7304 }); if (g.finita) await attendiEvento543(A.page, () => !!document.querySelector('[data-cpm="rassegna200"]'), { motivo: 'rassegna a schermo' });/* [giro 1325] evento al posto di sleep(1200) */
     if (g.finita) {
       await A.page.evaluate(() => { const p = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}); const F = ['WWDLW', 'LDWWL', 'DDWLW', 'WLLDW', 'LWDWD'];
         const st = (p.standings || []).map((r, i) => { const f = F[i % F.length]; const w = 3 + (i % 3), d = 2, l = 5 - (i % 3); return { ...r, wins: w, draws: d, losses: l, played: w + d + l, pts: w * 3 + d, gf: 14 - i % 5, ga: 10, gd: 4 - i % 5, f239: f }; });
         window.__PATCH239({ standings: st }); });
       await A.page.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.standings.every(r => r.f239); } catch (e) { return false; } }, null, { timeout: 15000 }).catch(() => {}); await festa(A.page); await A.page.setViewportSize({ width: 375, height: 667 }); await sleep(600);
-      await A.page.evaluate(() => { const d = document.querySelectorAll('[data-cpm="puntino200"]'); if (d[3]) d[3].click(); }); await sleep(600);
+      await A.page.evaluate(() => { const d = document.querySelectorAll('[data-cpm="puntino200"]'); if (d[3]) d[3].click(); }); await A.page.waitForFunction(() => [...document.querySelectorAll('[data-scheda200]')].some(e => e.getAttribute('data-scheda200') === '4'), null, { timeout: 10000 });/* [giro 1325] la scheda 4 e' a schermo, non un tempo fisso */
       m = await A.page.evaluate(() => { const p = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}); const wk = p.week || 1;
         const nx = [...(p.calendar || [])].filter(x => x && !x.played && (x.week | 0) > wk).sort((a, b) => (a.week | 0) - (b.week | 0))[0] || null;
         const r = nx ? (p.standings || []).find(x => x.id === nx.opponentId) : null; const q = document.querySelector('[data-cpm="anteprima224-forma"]');

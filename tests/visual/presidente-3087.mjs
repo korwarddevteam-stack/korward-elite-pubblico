@@ -4,6 +4,7 @@
    B memoria: l'anno dopo si ricorda la risposta e com'e' finita (centrata e mancata); C altro club: nessun ricordo; D Primavera: nessun «rapporto».
    Verde + rosso (CPM_NO_G3087=1: il foglio di prima, deve cadere). CPM_FOTO=<prefisso> salva le foto. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = !!process.env.CPM_NO_G3087, FOTO = process.env.CPM_FOTO, v = 70, S = 3;
 const base = (x = {}) => ({ name: 'Marco Ferri', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: S, week: 1, weekLived: false, age: 24, ovr: v, tutorialDone: true, position: 'ATT', jerseyNum: 9, jerseyNumSeason: S, presentSeason: S, mercatoSeen: S, campDone: true, seasonPledge: { season: S, tone: 'equilibrato' },
   club: { id: 'sal', n: 'FC Salernum', a: 'SAL', p: 45, c: '#7f1d1d', c2: '#ffffff', nat: '🇮🇹', lg: 'Lega B' }, stats: { 'velocità': v, tecnica: v, fisico: v, 'mentalità': v, tiro: v, passaggio: v, dribbling: v, posizionamento: v },
@@ -22,7 +23,7 @@ for (const c of CASI.filter(c => !process.env.CPM_CASO || c.n.startsWith(process
   await page.addInitScript(([s, t, r]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (r) window.__CPM_NO_G3087 = 1; if (t) localStorage.setItem('cpm-testo-grande', t); if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [{ phase: 'career', player: c.p }, c.testo || '', ROSSO]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
   await page.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x) x.click(); return !!window.__CPM_CAREER; }, null, { timeout: 60000, polling: 300 }); await sleep(1200);
-  await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(300);
+  await page.evaluate(() => window.__CPM_CAREER.dismiss()); await attendiSalvataggio543(page, { motivo: 'carriera pronta' });/* [giro 1325] */
   const leggi = () => page.evaluate(() => { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return { rap: p.pres870 && p.pres870.cid === p.club.id ? p.pres870.v : 0, morale: p.morale, fid: p.coachTrust, intesa: p.teamChemistry, s: p.presidentModalSeason, m: p.pres3087, d: (p.diary || []).filter(x => /colloquio col presidente/.test(x.headline || '')).length }; });
   const prima = await leggi();
   await page.locator('button:visible').filter({ hasText: /avvia\s*(la\s*)?stagione|inizia la stagione/i }).first().click({ timeout: 8000 }).catch(async e => { if (FOTO) await page.screenshot({ path: FOTO + '-blocco.png' }); throw e; }); await sleep(900);
@@ -40,7 +41,7 @@ for (const c of CASI.filter(c => !process.env.CPM_CASO || c.n.startsWith(process
     for (const z of r.fx.split(' · ').filter(Boolean)) { const m = z.match(/^(.*) ([+−])(\d+)$/); if (!m || !NOMI[m[1]]) no('effetto illeggibile ' + z); else { visto[NOMI[m[1]]] += (m[2] === '+' ? 1 : -1) * +m[3]; righe++; } }
     await page.locator('[data-pres3087]').nth(i < 3 ? c.sc[i] : 0).click(); await sleep(350); }
   if (await page.locator('[data-cpm=colloquio3087]').count()) no('il colloquio non si chiude');
-  await sleep(1500); const dopo = await leggi();
+  await attendiSalvataggio543(page, { motivo: 'dopo il colloquio' }); const dopo = await leggi();/* [giro 1325] evento al posto di sleep(1500) */
   if (dopo.s !== c.p.season && !ROSSO) no('passo non chiuso'); if (!ROSSO) { for (const k of Object.keys(visto)) if ((dopo[k] || 0) - (prima[k] || 0) !== visto[k]) no(`${k}: scritto ${visto[k]}, salvato ${(dopo[k] || 0) - (prima[k] || 0)}`); if (!dopo.m || dopo.m.s !== c.p.season || !dopo.m.imp) no('risposta non ricordata'); if (dopo.d !== 1) no('diario ' + dopo.d); }
   console.log(`${c.n}: ${righe} effetti dichiarati, ${JSON.stringify(visto)}`); await page.close(); }
 await b.close(); srv.close(); guasti.forEach(g => console.log('  ✗ ' + g)); const ok = !guasti.length; console.log(`[${ROSSO ? 'rosso' : 'verde'}] presidente-3087: ${ok ? 'VERDE' : 'ROSSO'}`); process.exit(ok ? 0 : 1);
