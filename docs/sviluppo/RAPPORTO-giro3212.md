@@ -20,4 +20,4 @@ Quando l'eroe chiude, anticipa o va spalla a spalla, ora fa il passo con le gamb
 - Restano rossi: `pressing-fermo-2690` (nella scena campione il pressing da fermo non capita più, non giudicato), `contrasto-1978` (camera: gi155 eroe coperto 0,30, gi133 il braccio rosso non separa più) e `anticipo-2319` (la partita campione non ha più quell'azione).
 
 ## Unione col giro 3202 (PO-3429)
-I due giri toccano l'attesa del pallone negli stessi gesti. Insieme: le gambe camminano (3212), l'eroe parte subito e il pallone vinto resta a terra e vicino (3202). Guardati a video chiusura, anticipo e spalla a spalla con entrambi accesi. Verdi sul codice unito: `affondo-2335`, `contrasto-terra-3202`, `gesti-difesa-2321`, `contrasti-2379`, `allungo-605`.
+I due giri toccano l'attesa del pallone negli stessi gesti. Insieme: le gambe camminano (3212), l'eroe parte subito e il pallone vinto resta a terra e vicino (3202). Guardati a video chiusura, anticipo e spalla a spalla con entrambi accesi. Verdi sul codice unito: `affondo-2335`, `contrasto-terra-3202`, `gesti-difesa-2321` e `contrasti-2379`.

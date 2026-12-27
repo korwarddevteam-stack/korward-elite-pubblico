@@ -1394,6 +1394,14 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3437 | 27/12 | giro 3210: rigore: in area solo tiratore e portiere, pallone sul dischetto | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
 | PO-3450 | 27/12 | giro 3223: la coppa ha due manici e una base | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
 | PO-3451 | 27/12 | giro 3224: la festa di fine partita non e coperta da pali e rete | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3246 | 27/12 | giro 3019: la prima schermata e lo stadio a tutto schermo | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3438 | 27/12 | giro 3211: punizione con rincorsa e respinta sulla barriera | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3443 | 27/12 | giro 3216: antialias sui telefoni e definizione piena in ingresso e festa | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3447 | 27/12 | giro 3220: controllo bambini-294 su tutti i 22 bambini | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3448 | 27/12 | giro 3221: tre controlli rimessi in pari | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3449 | 27/12 | giro 3222: autografi: foto ricordo con tutti i tifosi | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3452 | 27/12 | giro 3225: attesa delle scene fuori campo non piena | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3459 | 27/12 | giro 3232: carta Prossima di coppa senza classifica | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
