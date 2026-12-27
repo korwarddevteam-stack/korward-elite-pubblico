@@ -61,5 +61,5 @@ cottura dei volti che passa dalla scheda. Sul telefono di Antonio non è misurab
   solo sui telefoni lenti). È una scelta fra due richieste di Antonio (tempo e volti): la chiedo prima di farla.
 - Corpi della fila costruiti dopo l'apertura solo se entrano fuori dal quadro (autografi, parata): serve sapere prima
   dove starà ogni corpo; da valutare scena per scena.
-- Fermo di ~3 s al primo disegno della scena (segnalato dalla sala stampa, giro 3236): qui si vede dentro il velo
-  (parata 5,9 s), quindi oggi non ferma i tocchi fuori dalla sala; il grosso è scheda simulata.
+- Fermo di ~3 s al primo disegno della scena (segnalato dalla sala stampa, giro 3236): qui cade dentro il velo
+  (parata 5,9 s) e il grosso è scheda simulata; non ho misurato se ferma i tocchi.
