@@ -23628,22 +23628,25 @@ function buildHLTimeline(hl,o){
     set('DEF1',GX-13,tgt[1]+_sg364*2); set('DEF2',GX-12,tg2[1]-_sg364*2); set('DEF3',sx+7,yIn(3));
     const mid=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
     const f1=mid(A[fin],tgt,0.45),f2=mid(A[fin],tgt,0.78),s1=mid(A.MATE3,tg2,0.45),s2=mid(A.MATE3,tg2,0.8);
-    B('carry',1.15,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+9,sy+(yW-sy)*0.6,true),mv('DEF3',sx+11,yIn(2.5)),mv(fin,f1[0],f1[1],true),mv('MATE3',s1[0],s1[1],true),mv(sp,sx+9,yIn(10),true)]);
-    B('beat',0.80,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',xC,yW,true),mv('DEF3',xC-3,yIn(4)),mv(fin,f2[0],f2[1],true),mv('MATE3',s2[0],s2[1],true),mv(sp,xC-7,yIn(11),true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2.5),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2.5)]);
+    /* [giro 3203 PO-3430, rosso __CPM_NO_G3203] chi e' gia' vicino al fondo ha poca strada: camminava 2 s per 3 u accanto al pallone prima di crossare. Il tempo segue la strada. */
+    const _k3203=(typeof window!=='undefined'&&window.__CPM_NO_G3203)?1:clamp(Math.hypot(xC-sx,(yW-sy)*0.62)/13,0.5,1);
+    B('carry',1.15*_k3203,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+9,sy+(yW-sy)*0.6,true),mv('DEF3',sx+11,yIn(2.5)),mv(fin,f1[0],f1[1],true),mv('MATE3',s1[0],s1[1],true),mv(sp,sx+9,yIn(10),true)]);
+    B('beat',0.80*_k3203,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',xC,yW,true),mv('DEF3',xC-3,yIn(4)),mv(fin,f2[0],f2[1],true),mv('MATE3',s2[0],s2[1],true),mv(sp,xC-7,yIn(11),true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2.5),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2.5)]);
     B('cross',0.55,{from:'HERO',to:{pt:tgt},kind:'cross'},[mv(fin,tgt[0],tgt[1],true),mv('MATE3',tg2[0],tg2[1],true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2)]);
     B('control',0.18,{from:{pt:tgt},to:fin,kind:'carry'},[]);
     concl(fin,headerFinish?'header':'shot');
     _m364={fin,sp,due:'MATE3',tgt:tgt.slice(),tg2:tg2.slice(),sg:_sg364,yW,xC};
   } else if(pat==='NEAR_POST_CROSS'||pat==='FAR_POST_CROSS'||pat==='CUTBACK'){// CROSS: conduzione, 1v1, cross, inserimenti, marcature, conclusione
+    const _n3203=typeof window!=='undefined'&&!!window.__CPM_NO_G3203;
     set('MATE1',sx+6,clamp(sy+side*4,6,94)); set('MATE2',sx+10,clamp(sy-side*8,6,94));
     set('DEF1',sx+12,clamp(sy-side*2,6,94)); set('DEF2',sx+14,clamp(sy-side*6,6,94)); set('DEF3',sx+6,clamp(sy+side*9,6,94));
     B('carry',0.40,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+10,clamp(sy+side*11,6,94),true),mv('DEF3',sx+11,clamp(sy+side*10,6,94))]);
     if(_tre775){/* [7.775.1] scambio corto sulla fascia prima del cross, con il compagno che NON rifinisce: usare il rifinitore lasciava la giocata a due uomini (misurato: cross ancora a 2) */
       const _spalla=(pat==='FAR_POST_CROSS')?'MATE1':'MATE2';
       B('scambio',0.30,{from:'HERO',to:_spalla,kind:'pass'},[mv('HERO',sx+13,clamp(sy+side*12,6,94),true)]);
-      B('ritorno',0.30,{from:_spalla,to:'HERO',kind:'give'},[]);
+      B('ritorno',0.30,{from:_spalla,to:'HERO',kind:'give'},_n3203?[]:[mv('HERO',sx+15,clamp(sy+side*12,6,94),true)]);/* [giro 3203] ricevuto il ritorno crossa quasi di prima: restava fermo sul pallone quasi un secondo */
     }
-    B('beat',0.30,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',sx+15,clamp(sy+side*12,6,94),true),mv('DEF3',sx+13,clamp(sy+side*9,6,94))]);
+    B('beat',(_tre775&&!_n3203)?0.10:0.30,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',sx+15,clamp(sy+side*12,6,94),true),mv('DEF3',sx+13,clamp(sy+side*9,6,94))]);
     const tgt=pat==='FAR_POST_CROSS'?[GX-9,clamp(GY-side*12,18,82)]:pat==='CUTBACK'?[GX-16,clamp(GY+side*3,18,82)]:[GX-6,clamp(GY+side*6,18,82)];
     const fin=pat==='FAR_POST_CROSS'?'MATE2':'MATE1';
     B('cross',0.55,{from:'HERO',to:{pt:tgt},kind:'cross'},[mv(fin,tgt[0],tgt[1],true),mv('DEF1',tgt[0]+1,tgt[1]+side*2),mv('DEF2',tgt[0]+1,tgt[1]-side*2)]);
@@ -33455,7 +33458,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(W.__CPM_G2313){try{const q=v(m0),z=r&&v(r);W.__CPM_G2313.push({k:String(P.hlSitKey),a0:+q.a.toFixed(2),l0:+q.l.toFixed(2),a:z?+z.a.toFixed(2):null,l:z?+z.l.toFixed(2):null});}catch(_e){}}
       return r;};
     const _tiro34Arma=(P,t)=>{try{sr.current._t34=null;if(P.hlDef||(typeof window!=='undefined'&&window.__CPM_NO_TIRO34))return null;
-      const _v144=String(P.hlVariant||'');const _alt144=_rinc144()&&((t==='cross'&&_v144!=='cross_cutback'&&_v144!=='cross_rabona')||(t==='pass'&&/^(pass_lofted|long_pass|chip_pass)$/.test(_v144)));
+      const _v144=String(P.hlVariant||'');const _alt144=_rinc144()&&((t==='cross'&&(_v144!=='cross_cutback'||!(typeof window!=='undefined'&&window.__CPM_NO_G3203))&&_v144!=='cross_rabona')||(t==='pass'&&/^(pass_lofted|long_pass|chip_pass)$/.test(_v144)));
       if(t!=='shot'&&!_alt144&&!(t==='freekick'&&_g177Pun()&&hero&&hero._glbDriven))return null;/* [giro 177, solo con __CPM_SI_PUN177] punizione col tiro in corsa */
       if(/rovesciat|sforbiciat/i.test(String(P.hlActLbl||''))||(!_rinc144()&&(P.hlVariant==='shot_chip'||P.hlVariant==='shot_volley')))return null;
       const av=(glbAvatars||[]).find(a=>a&&a.proc===hero);if(!av||!av._gStrike34||!av._gStrike34.R)return null;const r=av._gStrike34.R.getClip()._root34;if(!r)return null;
@@ -33607,7 +33610,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         shot_chip:{clip:'kick',prof:'campana'},shot_volley:{clip:'volley',prof:'tesa'}},
       penalty:{base:{clip:'penalty',prof:'tesa'},penalty_panenka:{clip:'penalty',prof:'campana'}},
       freekick:{base:{clip:'kick',prof:null}},
-      cross:{base:{clip:'cross',prof:'campana'},cross_near_post:{clip:'cross',prof:'campana'},cross_far_post:{clip:'cross',prof:'campana'},cross_low_driven:{clip:'cross',prof:'tesa'},cross_cutback:{clip:'pass',prof:null},cross_after_dribble:{clip:'cross',prof:'campana'},...((typeof window!=='undefined'&&window.__CPM_NO_G587)?{}:{cross_rabona:{clip:'rabona',prof:'campana'}})/* [giro 587 PO-759] la rabona ha la sua clip (rabona587); col rosso torna all'alias del cross */},
+      cross:{base:{clip:'cross',prof:'campana'},cross_near_post:{clip:'cross',prof:'campana'},cross_far_post:{clip:'cross',prof:'campana'},cross_low_driven:{clip:'cross',prof:'tesa'},cross_cutback:(typeof window!=='undefined'&&window.__CPM_NO_G3203)?{clip:'pass',prof:null}:{clip:'cross',prof:null}/* [giro 3203] il cross a rientrare si calcia: col gesto del passaggio il pallone partiva da solo davanti a un uomo fermo a braccia aperte */,cross_after_dribble:{clip:'cross',prof:'campana'},...((typeof window!=='undefined'&&window.__CPM_NO_G587)?{}:{cross_rabona:{clip:'rabona',prof:'campana'}})/* [giro 587 PO-759] la rabona ha la sua clip (rabona587); col rosso torna all'alias del cross */},
       header:{base:{clip:'header',prof:null},header_diving:{clip:'header',prof:'tesa'},header_far_post:{clip:'header',prof:null}},
       dribble:{base:{clip:'dribble',prof:null},dribble_feint:{clip:'finta',prof:null},dribble_inside:{clip:'rientro',prof:null}/* [giro 575 PO-755] fatti da noi (_rientro575/_finta575); col rosso __CPM_NO_G575 i gesti sono la vecchia `change` */,dribble_outside:{clip:'sterzata',prof:null}/* [giro 570 PO-525] la sterzata fatta da noi (_sterzata570); col rosso __CPM_NO_G570 il gesto `sterzata` e' la vecchia `change` */,double_step:{clip:'doppio',prof:null}/* [giro 572 PO-505] il doppio passo fatto da noi (_doppio572); col rosso __CPM_NO_G572 il gesto `doppio` e' la vecchia `change` */,roulette:{clip:'ruleta',prof:null}},
       pass:{base:{clip:'pass',prof:null},pass_ground:{clip:'shortPass',prof:null},pass_lofted:{clip:'longPass',prof:'campana'},one_two:{clip:'shortPass',prof:null},heel:{clip:'heel',prof:null}/* [giro 578 PO-759] il tacco ha la sua clip (tacco576, giro 576) */},
@@ -34562,6 +34565,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          il rallentatore partiva da 0,28 proprio mentre l'eroe doveva scattare sull'uomo, e sullo schermo restava quasi fermo per 0,6-1,3 s. */
       const _c3202=(q)=>!!(q&&q.hlDef&&!(q.hlDefTraj&&(q.hlDefTraj.toOwnGoal||q.hlDefTraj.gkClaim||q.hlDefTraj.inbound||q.hlDefTraj.kind==='foul'))&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3202));
       if(isResult&&_c3202(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
+      const _c3203=(q)=>!!(q&&!q.hlDef&&/^(cross|pass)$/.test(q.hlType||'')&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3203));
+      if(isResult&&_c3203(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
       const aDt=dt*slow,ak=Math.min(1,aDt*6.5);
       /* [7.461.0] LA DICHIARAZIONE DELLA SCENA, statement ISOLATO fuori da ogni catena if/else (la trappola
          del registratore infilato davanti a un `else if` e' gia' stata pagata nel 7.457). Il renderer non
@@ -39354,7 +39359,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              if(_fw51>0&&!P.hlDef){const _bgx51=(P.ballX!=null?P.ballX:_hxg),_bgy51=(P.ballY!=null?P.ballY:_hyg);
                _hxg=clamp(_hxg+(_bgx51-_hxg)*_fw51*0.45,2,96);_hyg=clamp(_hyg+(_bgy51-_hyg)*_fw51*0.35,2,98);}}
           }
-          {const _l58=sr.current._hlAdv||(sr.current._hlAdv={});_l58.k=P.hlSitKey;_l58.x=_hxg;_l58.y=_hyg;}
+          {const _l58=sr.current._hlAdv||(sr.current._hlAdv={});_l58.k=P.hlSitKey;_l58.x=_hxg;_l58.y=_hyg;_l58.t3204=null;}
         }
         /* [7.358.0 collaudo PO #93 «effetto elastico, l'eroe sembra smarrito»] IL RIENTRO. Tutto
            l'avanzamento d'esito vive dentro `if(isResult&&actType)`: quando la finestra del gesto si chiude
@@ -39365,7 +39370,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            in avanti (`>_hxg`): non tira mai l'eroe piu' avanti di dove sarebbe andato, gli impedisce solo
            di rinculare. Stesso ragionamento gia' adottato per la spinta della sponda (_o2Push). Il
            bersaglio LOGICO nei props non e' toccato -> firma golden invariata per costruzione. */
-        else if(isResult&&!P.hlDef){const _l58=sr.current._hlAdv;if(_l58&&_l58.k===P.hlSitKey&&_l58.x>_hxg){_hxg=_l58.x;_hyg=_l58.y;}}
+        else if(isResult&&!P.hlDef){const _l58=sr.current._hlAdv;if(_l58&&_l58.k===P.hlSitKey&&_l58.x>_hxg){_hxg=_l58.x;_hyg=_l58.y;}
+          /* [giro 3204 PO-3431, rosso __CPM_NO_G3204, guardiano dopo-passaggio-3204] CHI HA PASSATO IL PALLONE CONTINUA A CORRERE. MISURATO (partite vere, semi 423 e 425, «Uno-due»): 0,9 s dopo la
+             scelta l'eroe si fermava in un fotogramma e guardava il resto dell'azione a braccia lungo i fianchi. Ora accompagna: fino a 6 u avanti in 1,8 s, rallentando; meno se la giocata e' fallita. */
+          if(_l58&&_l58.k===P.hlSitKey&&/^(pass|cross)$/.test(P.hlType||'')&&!(celebT>=0)&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3204)){
+            if(_l58.t3204==null){_l58.t3204=0;_l58.x3204=_hxg;}_l58.t3204+=aDt;const _u=Math.min(_l58.t3204/1.8,1),_m=Math.max(0,Math.min(P.hlSuccess===true?6:3.5,90-_l58.x3204));
+            _hxg=Math.max(_hxg,_l58.x3204+_m*(1-(1-_u)*(1-_u)));}}
         const _players=sr.current.players;
         // [7.47.0 BL-11 PERF] pooling delle allocazioni per-frame del PASS 1: prima ogni frame allocava
         //   ~22 object literal + 3 array + 1 Set sul path più caldo del render-loop (pressione GC) → ora

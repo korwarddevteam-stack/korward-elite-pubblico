@@ -605,6 +605,8 @@
     "tocchi-corsa-3200": "node tocchi-corsa-3200.mjs",
     "stacco-testa-3201": "node stacco-testa-3201.mjs",
     "contrasto-terra-3202": "node contrasto-terra-3202.mjs",
+    "cross-corsa-3203": "node cross-corsa-3203.mjs",
+    "dopo-passaggio-3204": "node dopo-passaggio-3204.mjs",
     "duello-quadro-3119": "node duello-quadro-3119.mjs",
     "compagno-camera-2971": "node compagno-camera-2971.mjs",
     "rincorsa-2638": "node rincorsa-2638.mjs",
