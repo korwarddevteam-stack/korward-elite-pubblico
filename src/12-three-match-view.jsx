@@ -9397,6 +9397,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        Fuori ambito, dichiarato: serie dei rigori (ha la sua macchina), punizione e passaggio corto (vedi _g177Keys e il rapporto). */
     const _g177On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G177);
     const _q482=()=>!!(hero&&hero._glbDriven)&&_g177On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G482);/* [giro 482, PO-709] tiri a terra col corpo 3D: quota dalla clip, non dal salto procedurale */
+    const _q3291=()=>_q482()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3291);/* [giro 3291, PO-3518] al volo e rovesciata: il salto e' gia' nella clip; quello procedurale (0,55 e 1,8 u) ci si sommava e il bacino arrivava a 3 u */
+    const _ac3291=P=>_q3291()&&/rovesciat|sforbiciat|acrobat/i.test(String(P.hlActLbl||''));
     /* [giro 342 PO-629] interruttore dei colpi di testa: __CPM_NO_G342 = comportamento di prima del giro (rosso del guardiano testa-342) */
     const _g342On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G342);
     /* [giro 422 PO-640, decisione PO del giro 342 dubbio D «Tutte le consigliate»] interruttore del pre-stacco esteso all'attesa del
@@ -12657,7 +12659,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          /* [giro 2187 PO-2414, rosso __CPM_NO_G2187] ROVESCIATA: stesso difetto, piede e pallone a 0,54-0,63 u al colpo. Il pallone aspetta in aria nel punto in cui il
             piede sara' all'istante del calcio (la clip non ha avanzamento proprio). */
          if(!_p29&&_kc23.alto&&!_V.on&&_kb23&&_cgAvatar.root&&ballArcT<0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2187))try{
-           const _ac=_cgAvatar._gAct,_R=_cgAvatar.root,_tc=Math.min(_clipDur-0.02,(+_ac.time||0)+(-ballArcT)*(+_ac.getEffectiveTimeScale()||1));
+           const _ac=_cgAvatar._gAct,_R=_cgAvatar.root,_tc=Math.min(_clipDur-0.02,(_q3291()?0.04:0)/* il corpo si disegna dopo il pallone */+(+_ac.time||0)+(-ballArcT)*(+_ac.getEffectiveTimeScale()||1));
            const _q=_ossoClip2129(_ac.getClip(),_kb23,_R,_tc,sr.current._v2129||(sr.current._v2129=new THREE.Vector3()));
            if(_q){_q.applyMatrix4(_R.matrixWorld);if(Number.isFinite(_q.x)&&Number.isFinite(_q.y)&&Number.isFinite(_q.z)&&Math.hypot(_q.x-hero.position.x,_q.z-hero.position.z)<2.5){
              _cx=_q.x;_cz=_q.z;_cy23=Math.max(0.34,_q.y);ballArcY0=_cy23;_p29=true;_anchor="piede-2187";}}}catch(_e2187){}
@@ -12666,7 +12668,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             parabola che dura quanto il caricamento: il pallone sta gia' scendendo quando parte il gesto, accelera e arriva sul piede proprio al calcio; di lato non cambia niente. */
          let _y2539=null;if(P.hlVariant==='shot_volley'&&!_V.on&&ballArcT<0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2539)){
            let _F=sr.current._f2539;if(!_F||_F.k!==P.hlSitKey||_F.dur!==ballArcDur)_F=sr.current._f2539={k:P.hlSitKey,dur:ballArcDur,y0:ball.position.y,T:Math.max(0.05,-ballArcT)};
-           const _u9=clamp(1+ballArcT/_F.T,0,1);_y2539=_F.y0+(_cy23-_F.y0)*_u9+Math.min(0.5,0.5*_F.T*_F.T)*4*_u9*(1-_u9);}
+           const _u9=clamp(1+ballArcT/_F.T,0,1);_y2539=_F.y0+(_cy23-_F.y0)*_u9+(_ac3291(P)?0.7/* [giro 3291] sulla rovesciata il pallone sale e spiove sul piede: fermo alla vita, il corpo gli passava attraverso */:Math.min(0.5,0.5*_F.T*_F.T))*4*_u9*(1-_u9);}
          const _px274=ball.position.x,_pz274=ball.position.z;
          if(_V.on&&_V.f<_V.D){_V.f+=aDt;_V.tr+=(sr.current._dtReal708||aDt);const _u=Math.min(_V.f/_V.D,1);
            ball.position.x=_V.sx+(_cx-_V.sx)*_u;ball.position.z=_V.sz+(_cz-_V.sz)*_u;ball.position.y=_V.sy+(_cy23-_V.sy)*_u+_V.H*Math.sin(_u*Math.PI);
@@ -15289,7 +15291,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _hyg=clamp(_hyg+(_lby46-_hyg)*_ap*0.9,2,98);}
             }
           } else {
-            const _amp=(actType==="shot"||actType==="header")?5:actType==="tackle"?6:actType==="dribble"?(P.hlSuccess===false?4:10):actType==="cross"?3:2.5;/* [7.358.0] il dribbling RIUSCITO supera l'uomo (10u), quello FALLITO parte e viene fermato (4u): stessa lettura, esito diverso — prima il fallito ne riceveva 2,5 perche' si chiamava `build` *//* [7.218.0] sul DRIBBLING l'avanzamento era 4 e finiva a meta gesto: l'eroe restava piantato mentre la palla se ne andava. Un dribbling e superare l'uomo, quindi ora corre davvero oltre */
+            const _amp=(actType==="shot"&&_ac3291(P))?1/* [giro 3291] la rovesciata e' un salto sul posto: con 5 u l'eroe scivolava in aria e poi sulla schiena, e il piede arrivava 0,7 u oltre il pallone */:(actType==="shot"||actType==="header")?5:actType==="tackle"?6:actType==="dribble"?(P.hlSuccess===false?4:10):actType==="cross"?3:2.5;/* [7.358.0] il dribbling RIUSCITO supera l'uomo (10u), quello FALLITO parte e viene fermato (4u): stessa lettura, esito diverso — prima il fallito ne riceveva 2,5 perche' si chiamava `build` *//* [7.218.0] sul DRIBBLING l'avanzamento era 4 e finiva a meta gesto: l'eroe restava piantato mentre la palla se ne andava. Un dribbling e superare l'uomo, quindi ora corre davvero oltre */
             const _apD=(actType==="dribble")?Math.min(actT/_T2,1):_ap;/* sul dribbling la corsa dura QUANTO il gesto, non meta */
             _hxg=clamp(_hxg+_apD*_amp*(_anch51?0.45:1),2,96);// home attacca verso x crescente · [7.236.0] ancorato a fine build-up (già avanti): passo di follow-through dimezzato, non un'altra corsa
             /* [7.230.0 #46 collaudo PO «Rientra e tira: non si vede il movimento dell'eroe con la palla»] IL
@@ -18578,12 +18580,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _v586=(typeof window!=='undefined'&&window.__CPM_NO586);
                 hero._lR.rotation.x=(_v586?-2.9:2.4)*sw;hero._lL.rotation.x=(_v586?0.5:-0.35)*sw;
                 hero._aL.rotation.x=1.3*sw;hero._aR.rotation.x=-0.9*sw;
-                hero.position.y=sw*0.55;
+                hero.position.y=_q3291()?0:sw*0.55;
                 if(hero._torso){hero._torso.rotation.x=-0.22*sw;hero._torso.rotation.y=sw*0.3;}
                 if(_CPM_TEST&&typeof window!=='undefined'){try{window.__CPM_VOLLEY={u:+u.toFixed(2),acro:0,tx:+((hero._torso&&hero._torso.rotation.x)||0).toFixed(2),ty:+((hero._torso&&hero._torso.rotation.y)||0).toFixed(2),y:+hero.position.y.toFixed(2),rx:+(hero.rotation.x||0).toFixed(2),lR:+hero._lR.rotation.x.toFixed(2)};}catch(_e){}}
               } else {
               const _rv575=(typeof window!=='undefined'&&window.__CPM_NO575)?0:1;
-              hero._lR.rotation.x=-3.2*sw;hero._lL.rotation.x=-1.6*sw;hero._aL.rotation.x=(_rv575?2.4:1.8)*sw;hero._aR.rotation.x=(_rv575?-2.0:-1.2)*sw;hero.position.y=sw*(_rv575?1.8:1.5);
+              hero._lR.rotation.x=-3.2*sw;hero._lL.rotation.x=-1.6*sw;hero._aL.rotation.x=(_rv575?2.4:1.8)*sw;hero._aR.rotation.x=(_rv575?-2.0:-1.2)*sw;hero.position.y=_q3291()?0:sw*(_rv575?1.8:1.5);
               if(hero._torso){hero._torso.rotation.y=sw*0.5;}if(_rv575){
                 /* [7.569.0 — LA ROVESCIATA RUOTAVA ATTORNO ALL'ASSE SBAGLIATO, e questa e' la frase del PO:
                    «il piede che calcia non e' rivolto verso la porta». In three.js l'ordine di Eulero
