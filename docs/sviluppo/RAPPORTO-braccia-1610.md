@@ -1036,3 +1036,23 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - **Come l'ho trovato.** Dopo la lite ho contato in 37 scene chi sta in piedi con le mani giunte in basso (nocche a meno di 42 cm, sotto la cintura, oltre il 25% del tempo): contestazione 7 su 7 (eroe compreso), murale 5 su 6. Nell'infermeria il medico ascolta con le mani davanti al camice: lasciato, e' un gesto naturale. La parata non e' stata misurata (tempo scaduto sul banco), sorteggio, aereo, gala' e riunione non hanno corpi interi in piedi leggibili dalla sonda.
 - **Correzione** (src/16): `_giu3152` (= `_lungo3127`) sulla posa ferma. Ora 0 su 13. Rosso `__CPM_NO_G3152`, guardiano `mani-attesa-3152` (verde e rosso), riga src/16.
 - Verdi: mani-attesa-3152, contesta-2808, murale-piedi-2874, applausi-3150, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 3153 · PO-3380 — nell'abbraccio dopo il gol chi abbraccia scansa le braccia del marcatore
+- **Difetto** (rosso di `abbraccio-1279`, segnalato dal thread dei controlli: badge_tap 0,567 su Actions sulla 761). Sul banco, sulla 767: 23-28% dei fotogrammi a braccia alzate (due corse), 38% in una corsa di run_to_crowd.
+- **Causa misurata.** Col marcatore a braccia al cielo chi arriva deve cingergli la vita, ma spesso e' oltre la portata del braccio (peso della portata 0-0,3, giro 3008): il braccio resta alla clip, all'altezza dell'omero di lui, e gli passa dentro. Lo stesso fa il braccio libero, che nessuno guida. Il numero balla perche' dipende da quali compagni arrivano e quanto sono alti.
+- **Correzione** (src/12, `_scansa3153`): ultimo passo dopo tutte le pose, mano o meta' avambraccio a meno di 17 cm dalle ossa delle braccia del marcatore = il braccio intero gira dalla spalla di quanto manca, quindi senza scatti. Rosso `__CPM_NO_G3153` (aggiunto al braccio rosso di abbraccio-1279). Soglie del guardiano non toccate.
+- **Misura**: badge_tap 0% in 4 corse su 4; run_to_crowd 0-8,6% (il resto sono gli ultimi 0,3 s, quando l'abbraccio si scioglie). Braccio rosso 0,77 e 0,78.
+- Verdi: abbraccio-1279 e abbraccio-2112 (verde e rosso), coro-2679, braccia-tese-3008, pugni-2981, mappa-unica, test:logic 81/0.
+- Rossi uguali sulla 767 senza questo giro: abbraccio-2676 (stesso numero, -0,072), abbraccio-2376 (non separa il rosso), tre-lati-2685 (braccio rosso), quarto-2878 (2 rossi su 3 sulla base, 3 su 3 qui), vita-2677 (2 su 3 sulla base, 2 su 3 qui). Non girati: gate completo, partita-vera.
+
+## Giro 3154 · PO-3381 — il quarto compagno arriva all'abbraccio
+- **Difetto** (rosso di `quarto-2878`, presente anche sulla 767: 2 corse su 3): col coro di quattro il quarto compagno entrava nel gruppo ma alla fine della scena stava a 4,2-4,5 u dall'eroe.
+- **Causa misurata** (seme 402, tre corse uguali): entra nel gruppo a 4,3-4,6 u mentre corre di lato a 6-8 u/s. Il passo diretto del giro 2878 valeva solo sotto 4,8 u dal suo posto; oltre lo guidava il solo modello a inerzia, che lo portava fino a 5 u. La scena finisce 0,7 s dopo.
+- **Correzione** (src/12, ciclo del gruppo 2676): la sua corsa parte dalla velocita' che ha, piega verso il posto e rallenta arrivando (3,1-7 u/s). Sotto 1,6 u resta il passo di prima. Rosso `__CPM_NO_G3154`.
+- **Misura**: alla fine 1,15 · 1,33 · 1,26 u (tetto 1,5). Riguardato in foto: entra di corsa dal lato della camera, l'eroe resta visibile.
+- Verdi: quarto-2878 (3 su 3 e braccio rosso), abbraccio-1279, abbraccio-2112, vita-2677, coro-2679, compagni-2373, festa-corsa-2749, test:logic. Rosso uguale alla base: abbraccio-2676 (-0,073). Non girati: gate completo, partita-vera.
+
+## Giro 3195 · PO-3422 — `abbraccio-2676` misura l'abbraccio che si vede (solo controllo)
+- Il rosso fisso (B, -0,07) non era un difetto del gioco: il braccio verde spegneva il giro 2677 e pretendeva la mano dietro il petto. Nel gioco vero la mano da' la pacca sulla spalla (guardato in foto, gi78 seme 51).
+- Ora il verde gira col gioco com'e' e B chiede che la mano di ogni compagno stia sul corpo dell'eroe (mediana <= 0,33 u dall'asse del busto; misurato 0,13-0,29). Soglie di A e C non toccate. Il rosso resta su A e C: senza gruppo B non ha niente da misurare.
+- Verde due volte su due e braccio rosso come atteso. Gioco non modificato.
