@@ -107,7 +107,7 @@ export function metriche(run) {
        banco la scena forzata non ha quel nero e il passo dal punto della scena prima sembrava un salto (2 cross su 14) */
     const velo2211 = b.ph === 'hl_intro' && db > 12 && !process.env.CPM_NO_G2211;
     if (!velo2211 && db > sb.d && db > 60 * dt + 3) sb = { d: +db.toFixed(1), dt: +dt.toFixed(3), ws: b.ws, src: b.src, a: +(b.ck).toFixed(2), dopo: i >= n0 ? 1 : 0, arc: b.arc ? 1 : 0 };
-    const dc = Math.hypot(b.c[0] - a.c[0], b.c[1] - a.c[1], b.c[2] - a.c[2]); /* [giro 3131 PO-3358] la camera si muove sul tempo VERO del fotogramma, la scena col rallentatore dell'esito (0,28): sul runner un passo
+    const dc = Math.hypot(b.c[0] - a.c[0], b.c[1] - a.c[1], b.c[2] - a.c[2]); /* [giro 3132 PO-3359] la camera si muove sul tempo VERO del fotogramma, la scena col rallentatore dell'esito (0,28): sul runner un passo
        regolare di 0,05 s valeva 0,014 s di scena e 2,6-2,9 u sembravano un salto (4 cross su 14; sul banco nessuno). L'intervallo e' il piu' lungo dei
        due, al piu' 0,05 s: un salto vero (da 4 u in su) si vede sempre. */
     const dtC = Math.max(dt, Math.min(0.05, a.t != null && b.t != null ? (b.t - a.t) / 1000 : 0));

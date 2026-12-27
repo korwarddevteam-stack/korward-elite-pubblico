@@ -57,7 +57,7 @@ async function partita(braccio) {
       const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
       page._errs = []; page.on('pageerror', e => page._errs.push(String(e.message).slice(0, 140)));
       await page.addInitScript(INIT);
-      await page.addInitScript(([r, p]) => { if (r === 'rosso') window.__CPM_NO_G585 = 1; if (r === 'rosso2112') { window.__CPM_NO_G2112Z = 1; window.__CPM_NO_G226 = 1; }/* [giro 3131] oggi l'uomo arriva prima: senza la sola regola 2112 e' gia' fermo (0 u). Si toglie tutta l'attesa, cosi' il tocco parte mentre corre */ window.__CPM_FORCE_PIEDE31 = p; window.__CPM_REC585 = 1; }, [braccio, piede]);
+      await page.addInitScript(([r, p]) => { if (r === 'rosso') window.__CPM_NO_G585 = 1; if (r === 'rosso2112') { window.__CPM_NO_G2112Z = 1; window.__CPM_NO_G226 = 1; }/* [giro 3132] oggi l'uomo arriva prima: senza la sola regola 2112 e' gia' fermo (0 u). Si toglie tutta l'attesa, cosi' il tocco parte mentre corre */ window.__CPM_FORCE_PIEDE31 = p; window.__CPM_REC585 = 1; }, [braccio, piede]);
       await openMatch(page, port);
       await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 60000 }).catch(() => {});
       page._glb = await page.evaluate(() => window.__CPM_GLB_READY === true); await sleep(600); return page;

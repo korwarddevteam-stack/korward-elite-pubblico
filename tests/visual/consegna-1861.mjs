@@ -45,7 +45,7 @@ for (const br of ['verde', 'rosso']) {
   { const o = E['51:0:out']; if (o.err) met('C fuori', false, 0, 0, o.err); else { const x = o.v[o.v.length - 1].b[0]; met('C fuori', true, x > 48.6 && !o.v.some(f => f.gk === 'dive'), x < 48, `pallone alla fine a x ${x.toFixed(1)} (linea 48,6)`); } }
   { const o = E['13:2:intercepted']; if (o.err || !o.scelta.corpi.some(c => c[4])) met('D difesa', false, 0, 0, o.err || 'squadre non lette'); else {
     const L = o.scelta.corpi.filter(c => c[4] === 'away' && !c[2] && !c[3] && c[0] > o.scelta.b[0] + 2), cor = L.filter(c => Math.abs(c[1]) < 6).length;
-    met('D difesa', true, L.length >= 4 && !cor, L.length <= 1 || cor >= 1 /* [giro 3131] oggi altre regole portano avversari oltre il pallone anche senza la 1862: il difetto resta visibile dal corridoio del tiro occupato, che il verde vieta */, `avversari oltre il pallone, barriera esclusa: ${L.length} · nel corridoio del tiro: ${cor}`); } }
+    met('D difesa', true, L.length >= 4 && !cor, L.length <= 1 || cor >= 1 /* [giro 3132] oggi altre regole portano avversari oltre il pallone anche senza la 1862: il difetto resta visibile dal corridoio del tiro occupato, che il verde vieta */, `avversari oltre il pallone, barriera esclusa: ${L.length} · nel corridoio del tiro: ${cor}`); } }
   fin.push(`${br.toUpperCase()} ${R.every(Boolean) ? 'ok' : 'KO'}: ${R.filter(Boolean).length} prove su ${R.length}`);
 }
 srv.close(); for (const f of fin) console.log(f);

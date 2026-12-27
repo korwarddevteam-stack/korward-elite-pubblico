@@ -4,7 +4,7 @@
    quando si apre il riquadro la tela sale di 18vh e il petto dell'eroe arrivava a 0,10 della finestra, con la testa sotto il tabellone.
    GLB acceso, orologio finto a passi di 33 ms, dal calcio a 3 s dopo. La salita della tela dura 0,32 s: si giudica dal decimo passo in poi.
    VERDE: in ogni scena il petto resta sempre oltre 0,15 della finestra. ROSSO (__CPM_NO_G1864): sulla scena 19 sotto 0,13 per almeno 5 passi.
-   [giro 3131 PO-3358] Il rosso gira solo a mano (CPM_SOLO=rosso): spento il 1864 il petto resta a 0,29-0,34 (7 scene), spenti anche 1800, 1803, 2118 e
+   [giro 3132 PO-3359] Il rosso gira solo a mano (CPM_SOLO=rosso): spento il 1864 il petto resta a 0,29-0,34 (7 scene), spenti anche 1800, 1803, 2118 e
    2369 a 0,20-0,26: oggi tiene l'eroe in basso anche la regia del finale, e il difetto di allora (0,10) non si riproduce piu'. Il verde, che e' cio'
    che vede chi gioca, resta giudicato su entrambe le scene.
    «Non giudicato» (contatto non visto, riquadro non aperto, meno di 40 passi, errore) = rosso.

@@ -1,4 +1,4 @@
-# Giro 3131 · PO-3358: gli altri 30 controlli rossi sul 3D in partita (nel titolo di un commit compare ancora come 3123)
+# Giro 3132 · PO-3359: gli altri 30 controlli rossi sul 3D in partita (nei titoli dei commit compare ancora come 3123 e 3131)
 
 Nota di versione: altri controlli automatici su tiri, contrasti, portiere e camera giudicano il gioco di oggi. Nessuna modifica al gioco.
 

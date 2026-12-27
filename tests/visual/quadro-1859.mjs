@@ -12,7 +12,7 @@ import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const SCENE = (process.env.CPM_SCENE || '55:1:wide,55:1:goal').split(',');
 const srv = await startServer(), port = srv.address().port;
-/* [giro 3131 PO-3358] a volte l'orologio finto si ferma prima che la scelta parta e il calcio non arriva mai (contatto non visto, 0 passi): la scena
+/* [giro 3132 PO-3359] a volte l'orologio finto si ferma prima che la scelta parta e il calcio non arriva mai (contatto non visto, 0 passi): la scena
    si rifa', al piu' 3 volte e solo se non giudicata; un esito misurato non si ripete. */
 async function scena(c, rosso) { let o; for (let i = 0; i < 3; i++) { o = await scena0(c, rosso); if (!o.err) break; console.log(`  (${rosso ? 'rosso' : 'verde'} ${c}: ${o.err}, rifaccio)`); } return o; }
 async function scena0(c, rosso) {
