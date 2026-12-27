@@ -43454,7 +43454,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           //   Curva Sud (x=+) con il trofeo alzato, i compagni al seguito · (B3) SOTTO LA CURVA: raduno + salti verso
           //   i tifosi, il pubblico risponde a ondate · (B4) PODIO a centrocampo: l'eroe sale, alza il trofeo,
           //   apice di coriandoli e fuochi. Solo visivo, deterministico nel percorso (random solo su coriandoli/fuochi).
-          if(ceremonyT<0){ceremonyT=0;trophyGrp.visible=!(P.ceremony&&(P.ceremony.light||P.ceremony.kind==="promo"));/* [7.425.0] la promozione festeggia SENZA coppa: il premio e' la categoria *//* [7.42.0] big-win: festa SENZA coppa */_cerHx0=hero.position.x;_cerHz0=hero.position.z;
+          if(ceremonyT<0){ceremonyT=0;trophyGrp.visible=!(P.ceremony&&(P.ceremony.light||P.ceremony.kind==="promo"));/* [7.425.0] la promozione festeggia SENZA coppa: il premio e' la categoria *//* [7.42.0] big-win: festa SENZA coppa */
+            /* [giro 3224] «IL FESTEGGIAMENTO NON DEVE ESSERE IMPALLATO DAI PALI E TRAVERSE» (Antonio 27/12 13:36). Le riprese della festa stanno a
+               5,5-11 u dall'eroe, sempre dal lato opposto alla sua curva: se l'ultima azione finiva sotto quella porta la camera nasceva DIETRO la
+               porta e traversa, pali e rete gli tagliavano le gambe. La cerimonia si apre con uno stacco: in quel fotogramma il gruppo si sposta
+               (tutti dello stesso passo, i portieri restano) dove ogni ripresa resta sul prato. Le riprese non cambiano. Rosso __CPM_NO_G3224. */
+            if(typeof window!=='undefined'&&window.__CPM_CER3224&&(_CPM_TEST||_SIT_TEST)){hero.position.x=+window.__CPM_CER3224[0];hero.position.z=+window.__CPM_CER3224[1];}/* solo collaudo: dove finisce l'ultima azione */
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G3224)){
+              const _d32=((propsRef.current.heroStandHome===false)?-1:1)*((P.half===2&&!(typeof window!=='undefined'&&window.__CPM_NO732))?-1:1);/* stesso lato di _cSgn, qui sotto */
+              const _x32=_d32*clamp(_d32*hero.position.x,-34,43),_z32=clamp(hero.position.z,-29,21),_dx32=_x32-hero.position.x,_dz32=_z32-hero.position.z;
+              if(_dx32||_dz32){for(const pp of (sr.current.players||[])){const m=pp&&pp.mesh;if(!m||m===hero||pp.gk)continue;m.position.x=clamp(m.position.x+_dx32,-46,46);m.position.z=clamp(m.position.z+_dz32,-32,32);}
+                hero.position.x=_x32;hero.position.z=_z32;}}
+            _cerHx0=hero.position.x;_cerHz0=hero.position.z;
             try{ball.visible=false;ballHalo.visible=false;}catch(_e429){}/* [7.429.0 collaudo PO «palla che va appresso all'eroe» in premiazione] il pallone non partecipa alla cerimonia: la partita e' finita */}
           ceremonyT+=aDt;
           /* [7.429.0 strumentazione] WARP del clock cerimonia (test-only): in headless il ritmo dei frame
@@ -95862,6 +95873,11 @@ Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0
    Rosso: window.__CPM_NO_G3026 rende il disegno di prima. Guardiano npm run icona-3026. */
 const _TORTA3026=ICO2797.club,_STADIO3026="M4.500 5.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17V7a1.500 1.500 0 0 1 1.500-1.500zM12 5.500v13M14.300 12a2.300 2.300 0 1 1-4.600 0 2.300 2.300 0 1 1 4.600 0M3 9.300h3v5.400H3M21 9.300h-3v5.400h3";
 try{Object.defineProperty(ICO2797,"club",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3026)?_TORTA3026:_STADIO3026;}});}catch(_e){ICO2797.club=_STADIO3026;}
+/* [giro 3223] «SEMBRA UN CALICE DI VINO» (Antonio 27/12 13:36, coro della festa di fine partita): il segno «coppe» (🏆 ovunque) era una conca
+   stretta su uno stelo, senza manici. Ora e' un trofeo: conca larga, due manici, stelo corto e base piena a gradino. Rosso __CPM_NO_G3223,
+   guardiano npm run coppa-3223. */
+const _CALICE3223=ICO2797.coppe,_TROFEO3223="M7 3.500h10v5a5 5 0 0 1-10 0zM7 5.300H3.500v.900a3.800 3.800 0 0 0 3.700 3.800M17 5.300h3.500v.900a3.800 3.800 0 0 1-3.700 3.800M12 13.500V17M8.800 20.500v-1.700A1.800 1.800 0 0 1 10.600 17h2.800a1.800 1.800 0 0 1 1.800 1.800v1.700M6.500 20.500h11";
+try{Object.defineProperty(ICO2797,"coppe",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3223)?_CALICE3223:_TROFEO3223;}});}catch(_e){ICO2797.coppe=_TROFEO3223;}
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
