@@ -3536,7 +3536,7 @@ function pickCoachWeekMsg(p){
    __CPM_NO_G372. Le righe restano tutte nel mazzo: cambia solo quando possono uscire. */
 const SFIDUCIA372=["Sono preoccupato. Se non cambia qualcosa, dovrò prendere decisioni difficili.","Ti ho tolto dai titolari in qualche gara e non mi è piaciuto farlo. Dammi un motivo per rimetterti.","Lo spogliatoio ha bisogno di te, ma io devo scegliere chi mi dà garanzie. Oggi non me ne dai.","Ti ho voluto io in questa rosa. Non farmi passare per quello che ha sbagliato valutazione.","In questo momento un ragazzo della Primavera mi darebbe le stesse garanzie. È dura da sentire, lo so.","Non ti mollo, ma non posso nemmeno aspettarti in eterno. Il tempo nel calcio è tiranno.","Ti sto valutando, come valuto tutti. Dammi tre buone gare di fila e cambia tutto, per te.","La media è un posto comodo, ma pericoloso. Da lì si scivola in panchina senza accorgersene."];
 const FIDUCIA_PIENA372=["Il presidente mi ha chiesto di te. Gli ho detto una cosa sola: è il nostro faro.","Non ricordo un giocatore così determinante da quando alleno. Godiamocelo, ma con la fame di sempre.","Sei l'esempio che porto ai giovani del vivaio. Sappi che questo, per un tecnico, vale più di dieci gol.","Ho difeso le tue scelte davanti alla squadra. Ora tocca a te ripagare la fiducia."];
-function rigaAmmessa372(p,l){if(typeof _g372==="function"&&!_g372())return true;const g=gradoFiducia372(p.coachTrust||60);
+function rigaAmmessa372(p,l){if(typeof _g372==="function"&&!_g372())return true;const g=gradoFiducia372(p.coachTrust??60);
   if(g>=3&&SFIDUCIA372.indexOf(l)>=0)return false;if(g<=1&&FIDUCIA_PIENA372.indexOf(l)>=0)return false;return true;}
 /* [giro 421 PO-684 collaudo PO «un po' contraddittorio, il nuovo mister non mi vedeva di buon occhio»]
    LA VERIFICA TRIMESTRALE ASCOLTAVA SOLO LA FORMA. La battuta si sceglieva dalla fascia di rendimento
@@ -3552,7 +3552,7 @@ function rigaAmmessa372(p,l){if(typeof _g372==="function"&&!_g372())return true;
    esistono gia' (vale anche per le carriere in corso, come quella del PO). Rosso `__CPM_NO_G421`. */
 function rapportoMister421(p){
   const s=(p&&p.season)||1;
-  /* [giro 441] stessa lettura della barra e del 372 (`coachTrust||60`): a fiducia salvata 0 la barra mostra 60 «Fiducioso»,
+  /* [giro 441] stessa lettura della barra e del 372 (`coachTrust??60`): a fiducia salvata 0 la barra mostra 60 «Fiducioso»,
      e prima il 421 lo chiamava «freddo» mentre il 372 lo trattava da fiducioso (mazzo che si contraddiceva) */
   const fiducia=(p&&p.coachTrust)||60;
   let nuovo=false,perche=null;
@@ -4781,7 +4781,7 @@ function deriveStances(p){try{
   const my=st.findIndex(r=>r&&r.id===cid);const pos=my>=0?my+1:null;
   const objPos=objPos1391(p,st.length);
   let pres=null;if(pos!=null&&(p.week||1)>=6){const d=objPos-pos;pres=d>=3?"contento":d<=-4?"freddo":"neutro";}
-  const tr=p.coachTrust||70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
+  const tr=p.coachTrust??70;const mister=tr>=85?"esempio":tr<50?"freddo":"neutro";
   let curva=null;
   if((p.standings||[]).length){const fl=(p.fanLegend||[]).find(f=>f&&f.clubId===cid);const seasons=(fl&&fl.seasons)||0;
     const clubGoals=colClub1964(p,cid).g;/* [giro 1964] solo i gol col club */
@@ -5543,7 +5543,7 @@ function Club2795({vista,albero,player,vai,dati}){albero=disegni2798(albero);
   if(typeof window!=="undefined"&&window.__CPM_V2795)window.__CPM_V2795={vista:v,pezzi:P.map(x=>x.k),resto:resto.map(x=>x.k)};
   const titolo=(t,s,k)=><section key={k||t} data-cpm={k} style={_carta2795}><span style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.2}}>{t}</span>{s&&<span style={{display:"block",marginTop:4,fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>{s}</span>}</section>;
   if(v==="rosa")return <Rosa2795 player={player} vai={vai} compagni={di("spogliatoio").length>0}/>;
-  if(v==="club"){const porta=(k,t,s,x)=>di(k).length>0&&{k,t,s,f:()=>vai(k),...x},tr=GRADINI235.fiducia.p[gradoFiducia372(player.coachTrust||60)].toLowerCase(),nt=trofei|0,
+  if(v==="club"){const porta=(k,t,s,x)=>di(k).length>0&&{k,t,s,f:()=>vai(k),...x},tr=GRADINI235.fiducia.p[gradoFiducia372(player.coachTrust??60)].toLowerCase(),nt=trofei|0,
       voci=[porta("mister","Mister",player.contractExpired?"Chi allena la squadra":"Verso di te: "+tr),pro&&{k:"presidente",t:"Presidente",s:pj?pj.t:"Il progetto e gli impegni",f:()=>vai("presidente")},
         porta("stadio","Stadio",posti>=1000?Math.round(posti/1000)+" mila posti":posti+" posti"),porta("bacheca","Bacheca",nt?(nt===1?"1 trofeo con te":nt+" trofei con te"):"Il primo trofeo è da vincere"),
         porta("stagioni","Stagioni del club","Com'è finita, anno per anno")].filter(Boolean);if(voci.length%2)voci[voci.length-1].largo=1;

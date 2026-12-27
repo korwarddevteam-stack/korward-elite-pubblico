@@ -2074,7 +2074,7 @@ function avviso985(p){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G985|
   return"🧳 "+d.L+" ha chiesto la cessione: apri il riquadro nella Home entro la prossima settimana, poi il mercato di gennaio chiude.";}catch(_e){return null;}}
 function effetto878(q,d,k){const b=d.mio==="vincente"?3:d.mio==="medio"?2:-3;const sal=k==="saluto";
   return{teamChemistry:clamp((q.teamChemistry||60)+b+(sal?2:-1),0,100),morale:clamp((q.morale||70)+(d.mio==="perdente"?-2:0)+(sal?1:0),0,100),
-    coachTrust:clamp((q.coachTrust||60)+(sal?0:1),0,100)};}
+    coachTrust:clamp((q.coachTrust??60)+(sal?0:1),0,100)};}
 /* [giro 889 · PO-1097] IL NUOVO ARRIVATO AL POSTO DEL SENATORE CEDUTO. Prima della 889 il titolare che prendeva lo slot del ceduto
    (la generazione dopo, giro 878) compariva in rosa senza una riga. Ora alla cessione il gioco lo presenta: una pagina di diario e un
    avviso con nome, ruolo e club di provenienza. Tutto DERIVATO e deterministico: il nome e il ruolo sono quelli che la rosa avra' con la
