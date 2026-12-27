@@ -18,7 +18,7 @@ function film(flags) {
     const out = fs.mkdtempSync('/tmp/pressing-fermo-2690-');
     const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],
       env: { ...process.env, CPM_INIT: INIT, CPM_ARRAY: '__G2690A', CPM_OUT: out, CPM_SEME: '42', CPM_GI: '14', CPM_ESITO: 'success',
-        CPM_SEC: '9', CPM_OGNI: '6', CPM_W: '384', CPM_H: '758', CPM_FLAGS: flags } });
+        CPM_SEC: '10.1', CPM_OGNI: '6', CPM_W: '384', CPM_H: '758', CPM_FLAGS: flags } });
     let err = ''; p.stderr.on('data', d => { err += d; });
     const t = setTimeout(() => p.kill('SIGKILL'), 560000);
     p.on('close', code => { clearTimeout(t); const f = path.join(out, 'array.json');

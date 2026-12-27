@@ -10,7 +10,7 @@ const SCENE = (process.env.CPM_SCENE || '17,96').split(',');
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cf1802-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE.join(','), CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_ARRAY: '__CPM_F1802', CPM_FLAGS: '__CPM_NO_G3159' + (rosso ? ',__CPM_NO_G1802' : '') } });
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_ARRAY: '__CPM_F1802', CPM_FLAGS: '__CPM_NO_G3159,__CPM_NO_G3203' /* [giro 3203] vicino al fondo si crossa un secondo prima: i 135 fotogrammi sono tarati sul tempo di prima */ + (rosso ? ',__CPM_NO_G1802' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); S.neri = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];

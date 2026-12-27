@@ -2109,6 +2109,7 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      corto; l'allungo lungo resta col pallone lontano e dove la scelta non dice l'intervento (gol subito: giro 629), la scivolata solo dove la scelta la dice. I tempi non cambiano: la finestra
      del gesto la decide la famiglia chiesta (_gName). */
   const _g79=(ai===0&&_geo2379&&!(typeof window!=='undefined'&&window.__CPM_NO_G2379)&&!/scivol|tackle/i.test(String(lbl||'')))?_geo2379:null;
+  if(want==='pressing'&&_g79&&(+_g79.db||9)<2.6&&_ok2321===true&&a.gestures.anticipo&&!(typeof window!=='undefined'&&window.__CPM_NO_G3202))want='anticipo';/* [giro 3202] il recupero riuscito in pressione tocca il pallone: con la sola corsetta (pressing582) il pallone partiva da solo a 1,3 u dall'eroe (banco gi32 az.1, gi128 az.0) */
   if(_g79&&lbl&&/^(allungo|lunge|contrasto|chiusura|anticipo)$/.test(want)){const L=String(lbl),w0=want;
     const fam=/contrast|spall/i.test(L)?'c':/chiusur|chiudi|raddopp/i.test(L)?'h':/anticip/i.test(L)?'a':null,corre=(+_g79.v||0)>=1.6;
     if(_ok2321===true){if(fam==='c'&&corre&&a.gestures.spalla)want='spalla';}
@@ -2168,6 +2169,9 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      il pallone gli sbatte addosso, si rialza. Le altre scivolate (palla persa, fallo, cronaca) non cambiano. Testimone __CPM_G2429. */
   const _f2429=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='muro'&&a.proc._src598[1]===chiave;
   if(_f2429&&!(typeof window!=='undefined'&&window.__CPM_NO_G2429)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
+  /* [giro 3202 PO-3429, rosso __CPM_NO_G3202] L'EROE IN SCIVOLATA VA COL PIEDE SUL PALLONE. MISURATO (gi31 az.0, corpo dell'eroe): con mx-soccer-tackle-3 si tuffa e rotola coi piedi dietro (mai a meno di
+     1,07 u dal pallone), con mx-soccer-tackle fa una capriola con la gamba a 0,6-0,9 u da terra; solo mx-soccer-tackle-2 distende la gamba bassa davanti (0,96 u, dal 22% al 60% della clip). */
+  if(want==='tackle'&&ai===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G3202)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
   if(_f2429&&typeof window!=='undefined'){try{const W=(window.__CPM_G2429=window.__CPM_G2429||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))]});}catch(_e){}}
   const _w763=act=>{if(_f763&&typeof window!=='undefined'){try{const W=(window.__CPM_G763=window.__CPM_G763||[]);if(W.length<200)W.push({k:chiave,pool:[...new Set(v.map(_nm))],scelta:_nm(act)});}catch(_e){}}return act;};
   if(v.length===1)return _w763(_t31(_segna(v[0],(a._gVar&&a._gVar[want])?null:(a._gVar?'unica':'senza-varianti'))));
@@ -9360,7 +9364,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(W.__CPM_G2313){try{const q=v(m0),z=r&&v(r);W.__CPM_G2313.push({k:String(P.hlSitKey),a0:+q.a.toFixed(2),l0:+q.l.toFixed(2),a:z?+z.a.toFixed(2):null,l:z?+z.l.toFixed(2):null});}catch(_e){}}
       return r;};
     const _tiro34Arma=(P,t)=>{try{sr.current._t34=null;if(P.hlDef||(typeof window!=='undefined'&&window.__CPM_NO_TIRO34))return null;
-      const _v144=String(P.hlVariant||'');const _alt144=_rinc144()&&((t==='cross'&&_v144!=='cross_cutback'&&_v144!=='cross_rabona')||(t==='pass'&&/^(pass_lofted|long_pass|chip_pass)$/.test(_v144)));
+      const _v144=String(P.hlVariant||'');const _alt144=_rinc144()&&((t==='cross'&&(_v144!=='cross_cutback'||!(typeof window!=='undefined'&&window.__CPM_NO_G3203))&&_v144!=='cross_rabona')||(t==='pass'&&/^(pass_lofted|long_pass|chip_pass)$/.test(_v144)));
       if(t!=='shot'&&!_alt144&&!(t==='freekick'&&_g177Pun()&&hero&&hero._glbDriven))return null;/* [giro 177, solo con __CPM_SI_PUN177] punizione col tiro in corsa */
       if(/rovesciat|sforbiciat/i.test(String(P.hlActLbl||''))||(!_rinc144()&&(P.hlVariant==='shot_chip'||P.hlVariant==='shot_volley')))return null;
       const av=(glbAvatars||[]).find(a=>a&&a.proc===hero);if(!av||!av._gStrike34||!av._gStrike34.R)return null;const r=av._gStrike34.R.getClip()._root34;if(!r)return null;
@@ -9512,7 +9516,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         shot_chip:{clip:'kick',prof:'campana'},shot_volley:{clip:'volley',prof:'tesa'}},
       penalty:{base:{clip:'penalty',prof:'tesa'},penalty_panenka:{clip:'penalty',prof:'campana'}},
       freekick:{base:{clip:'kick',prof:null}},
-      cross:{base:{clip:'cross',prof:'campana'},cross_near_post:{clip:'cross',prof:'campana'},cross_far_post:{clip:'cross',prof:'campana'},cross_low_driven:{clip:'cross',prof:'tesa'},cross_cutback:{clip:'pass',prof:null},cross_after_dribble:{clip:'cross',prof:'campana'},...((typeof window!=='undefined'&&window.__CPM_NO_G587)?{}:{cross_rabona:{clip:'rabona',prof:'campana'}})/* [giro 587 PO-759] la rabona ha la sua clip (rabona587); col rosso torna all'alias del cross */},
+      cross:{base:{clip:'cross',prof:'campana'},cross_near_post:{clip:'cross',prof:'campana'},cross_far_post:{clip:'cross',prof:'campana'},cross_low_driven:{clip:'cross',prof:'tesa'},cross_cutback:(typeof window!=='undefined'&&window.__CPM_NO_G3203)?{clip:'pass',prof:null}:{clip:'cross',prof:null}/* [giro 3203] il cross a rientrare si calcia: col gesto del passaggio il pallone partiva da solo davanti a un uomo fermo a braccia aperte */,cross_after_dribble:{clip:'cross',prof:'campana'},...((typeof window!=='undefined'&&window.__CPM_NO_G587)?{}:{cross_rabona:{clip:'rabona',prof:'campana'}})/* [giro 587 PO-759] la rabona ha la sua clip (rabona587); col rosso torna all'alias del cross */},
       header:{base:{clip:'header',prof:null},header_diving:{clip:'header',prof:'tesa'},header_far_post:{clip:'header',prof:null}},
       dribble:{base:{clip:'dribble',prof:null},dribble_feint:{clip:'finta',prof:null},dribble_inside:{clip:'rientro',prof:null}/* [giro 575 PO-755] fatti da noi (_rientro575/_finta575); col rosso __CPM_NO_G575 i gesti sono la vecchia `change` */,dribble_outside:{clip:'sterzata',prof:null}/* [giro 570 PO-525] la sterzata fatta da noi (_sterzata570); col rosso __CPM_NO_G570 il gesto `sterzata` e' la vecchia `change` */,double_step:{clip:'doppio',prof:null}/* [giro 572 PO-505] il doppio passo fatto da noi (_doppio572); col rosso __CPM_NO_G572 il gesto `doppio` e' la vecchia `change` */,roulette:{clip:'ruleta',prof:null}},
       pass:{base:{clip:'pass',prof:null},pass_ground:{clip:'shortPass',prof:null},pass_lofted:{clip:'longPass',prof:'campana'},one_two:{clip:'shortPass',prof:null},heel:{clip:'heel',prof:null}/* [giro 578 PO-759] il tacco ha la sua clip (tacco576, giro 576) */},
@@ -10463,6 +10467,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(isResult&&tlOn)sr.current._tl2959=P.hlSitKey;else if(!isResult)sr.current._tl2959=null;
       let slow=isResult?((tlOn&&!_no460)?1:(0.28+0.72*Math.min(resultT/1.6,1))):1;
       if(isResult&&!tlOn&&!_no460&&resultT<0.45&&sr.current._tl2959!=null&&sr.current._tl2959===P.hlSitKey&&!_no2959()){const _u=resultT/0.45;slow+=(1-slow)*(1-_u*_u*(3-2*_u));}
+      /* [giro 3202 PO-3429, rosso __CPM_NO_G3202, guardiano contrasto-terra-3202] IL CONTRASTO SI PREPARA A TEMPO VERO. MISURATO (banco, 14 contrasti riusciti; partite vere semi 423 e 425):
+         il rallentatore partiva da 0,28 proprio mentre l'eroe doveva scattare sull'uomo, e sullo schermo restava quasi fermo per 0,6-1,3 s. */
+      const _c3202=(q)=>!!(q&&q.hlDef&&!(q.hlDefTraj&&(q.hlDefTraj.toOwnGoal||q.hlDefTraj.gkClaim||q.hlDefTraj.inbound||q.hlDefTraj.kind==='foul'))&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3202));
+      if(isResult&&_c3202(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
+      const _c3203=(q)=>!!(q&&!q.hlDef&&/^(cross|pass)$/.test(q.hlType||'')&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3203));
+      if(isResult&&_c3203(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
       const aDt=dt*slow,ak=Math.min(1,aDt*6.5);
       /* [7.461.0] LA DICHIARAZIONE DELLA SCENA, statement ISOLATO fuori da ogni catena if/else (la trappola
          del registratore infilato davanti a un `else if` e' gia' stata pagata nel 7.457). Il renderer non
@@ -10671,6 +10681,14 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            if(_CPM_TEST&&typeof window!=='undefined'){const W=(window.__CPM_G2145=window.__CPM_G2145||{});const k=String(P.hlSitKey||'');const w=W[k]||(W[k]={d0:+_e5.toFixed(2),px:_cm.position.x,pz:_cm.position.z,via:0});w.via=+(w.via+Math.hypot(_cm.position.x-w.px,_cm.position.z-w.pz)).toFixed(2);w.px=_cm.position.x;w.pz=_cm.position.z;w.d1=+_e5.toFixed(2);}}
          if(_cm){const _ex=hero.position.x-_cm.position.x,_ez=hero.position.z-_cm.position.z,_el=Math.hypot(_ex,_ez)||1;const _gx=_cm.position.x+_ex/_el*0.7,_gz=_cm.position.z+_ez/_el*0.7,_k=Math.min(1,aDt*10);
            ball.position.x+=(_gx-ball.position.x)*_k;ball.position.z+=(_gz-ball.position.z)*_k;if((sr.current._ws524=32)&&sr.current._bj0){sr.current._bj0.src='portatore31';sr.current._bj0.srcs.push('portatore31');}}}
+       /* [giro 3202] al contatto il pallone tenuto dall'eroe esce di lato rispetto al duello, dalla parte piu' libera: il punto d'arrivo era deciso all'inizio dell'esito, accanto a dove l'eroe
+          stava PRIMA di scattare, e il pallone tornava indietro passandogli sotto. */
+       {const S2=sr.current,_q2=S2._post31;if(_useTgt&&ballArcT<=0&&isResult&&hero&&_c3202(P)&&P.hlSuccess===true&&_q2&&_q2.k===P.hlSitKey&&_q2.win===hero&&Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z)<8){
+         let dx=ball.position.x-hero.position.x,dz=ball.position.z-hero.position.z;const dl=Math.hypot(dx,dz);
+         if(dl>0.25&&dl<3){dx/=dl;dz/=dl;if(!S2._l3202||S2._l3202.k!==P.hlSitKey){let best=-1e9,sg=1;for(const c of [1,-1]){const tx=ball.position.x-dz*c*2.4,tz=ball.position.z+dx*c*2.4;let m=9;
+               (S2.players||[]).forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&pp.mesh)m=Math.min(m,Math.hypot(pp.mesh.position.x-tx,pp.mesh.position.z-tz));});
+               const v=Math.min(m,5)+(-dz*c)*1.2-(Math.abs(tz)>28?6:0);if(v>best){best=v;sg=c;}}S2._l3202={k:P.hlSitKey,sg};}
+           const c=S2._l3202.sg;ballArcTgtX=clamp(ball.position.x-dz*c*2.2+0.6,-47,Math.max(G2X(68),Math.min(46,ball.position.x+1.5)));ballArcTgtZ=clamp(ball.position.z+dx*c*2.2,-30,30);ballArcDur=Math.max(ballArcDur,0.4);}}}
        if(_useTgt&&ballArcT<=0){_arcSrcX=ball.position.x;_arcSrcZ=ball.position.z;if((_CPM_TEST||_SIT_TEST))sr.current._arcSrc382={x:+ball.position.x.toFixed(1),z:+ball.position.z.toFixed(1)};/* [7.382.0] il punto di PARTENZA dell'arco sopravvive alla fine del volo (test-only): `_arcSrcX` viene azzerato all'arrivo, e il dispatch — che si scrive proprio li' — non poteva piu' dire da dove il pallone fosse partito. Senza questo, «il lancio in profondita' e' orizzontale» si misura dall'eroe-MESH, che al momento del lancio puo' essere gia' altrove, e si finisce per giudicare la direzione sbagliata. */}// [6.74.0 3D-6] cattura la partenza al lancio dell'arco (durante il wind-up 3D-8 resta agganciata al piede)
        /* ⚠️ [7.817.0 — S2 v2: IL PALLONE VA AI PIEDI DEL PORTATORE LOGICO. Rosso __CPM_NO817]
           La 7.813 (impostare `_por526` dal carrier) e' stata revocata: la colla scatta solo se il pallone e' GIA' entro
@@ -10737,7 +10755,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             nel punto di passaggio il pallone stia a 1,5 u (tetto 4 u; niente se l'eroe e' a ridosso della sorgente o della porta).
             La pancia vale 0 agli estremi: partenza, bersaglio in porta e gol non cambiano. Il blocco del giro 629 punta la gamba su questo
             punto curvato (sr.current._g644). Testimone sr.current._g644 (letto da __CPM_SCIV381). */
-         if(isResult&&P.hlDef&&hero&&!_cineTest&&!_tackleCarrier&&P.hlSuccess!==true&&P.hlDefTraj&&P.hlDefTraj.toOwnGoal&&!P.hlDefTraj.inbound&&!(typeof window!=='undefined'&&window.__CPM_NO_G644)){try{const S=sr.current;
+         const _p3202=P.hlSuccess===true&&_c3202(P),_r644=_p3202?0.9:1.5;/* [giro 3202] anche il pallone vinto e giocato gira attorno all'eroe, non gli passa dentro */
+         if(isResult&&P.hlDef&&hero&&!_cineTest&&!_tackleCarrier&&(_p3202||P.hlSuccess!==true&&P.hlDefTraj&&P.hlDefTraj.toOwnGoal&&!P.hlDefTraj.inbound)&&!(typeof window!=='undefined'&&window.__CPM_NO_G644)){try{const S=sr.current;
            if(S._g644&&S._g644.k!==P.hlSitKey)S._g644=null;
            if(!S._g644&&ballArcT>0){let _a644=null;for(const _x of (glbAvatars||[]))if(_x&&_x.proc===hero){_a644=_x;break;}
              const _R=(_a644&&_a644.root)||hero,_rx=_R.position.x,_rz=_R.position.z;
@@ -10751,14 +10770,15 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
              const _f=((_rx-_arcSrcX)*_cx+(_rz-_arcSrcZ)*_cz)/(_cl*_cl),_d=(_rx-_arcSrcX)*_nx+(_rz-_arcSrcZ)*_nz;
              let _B=0,_sg=0;
              let _pk=0;
-             if(_f>0.08&&_f<0.94&&Math.abs(_d)<1.5){_sg=Math.abs(_d)>0.05?-Math.sign(_d):(((_arcSrcZ+_btZ)*0.5*_nz>=0)?1:-1);_B=Math.min(4,(1.5-Math.abs(_d))/Math.max(0.25,Math.sin(Math.PI*_f)));}
+             if(_p3202&&_f>-0.12&&_f<=0.3&&Math.abs(_d)<_r644&&_cl>1){_sg=Math.abs(_d)>0.05?-Math.sign(_d):(((_arcSrcZ+_btZ)*0.5*_nz>=0)?1:-1);_B=_r644-Math.abs(_d);_pk=Math.max(0.18,_f);}/* [giro 3202] il piede tocca il pallone di lato: gli esce accanto, non fra le gambe */
+             else if(_f>0.08&&_f<0.94&&Math.abs(_d)<_r644){_sg=Math.abs(_d)>0.05?-Math.sign(_d):(((_arcSrcZ+_btZ)*0.5*_nz>=0)?1:-1);_B=Math.min(4,(_r644-Math.abs(_d))/Math.max(0.25,Math.sin(Math.PI*_f)));}
              /* [giro 668 PO-833 — L'EROE A RIDOSSO DEL TIRATORE. Rosso __CPM_NO_G668; guardiano addosso-668, sonda misura-668]
                 Col 644 la pancia sin(u·pi) ha il massimo a meta' volo: con l'eroe a meno dell'8% della corda dal tiratore (f <= 0,08) non
                 serviva a nulla e il blocco la spegneva — il tiro passava dentro l'eroe (provocato: 0,0-0,3 u dalla radice). Qui la pancia ha
                 il massimo PROPRIO sull'eroe: sale come sin(pi/2·u/f) fino a f, scende come cos(pi/2·(u-f)/(1-f)) fino alla porta (0 agli
                 estremi: partenza, bersaglio e gol non cambiano). Ampiezza 1,5-|d|. Niente se l'eroe sta a meno di 0,5 u dal pallone lungo la
                 corda (sarebbe dentro il tiratore: corpi separati, fuori ambito). */
-             else if(!(typeof window!=='undefined'&&window.__CPM_NO_G668)&&_f>0&&_f<=0.08&&_f*_cl>=0.5&&Math.abs(_d)<1.5){_sg=Math.abs(_d)>0.05?-Math.sign(_d):(((_arcSrcZ+_btZ)*0.5*_nz>=0)?1:-1);_B=1.5-Math.abs(_d);_pk=_f;}
+             else if(!(typeof window!=='undefined'&&window.__CPM_NO_G668)&&_f>0&&_f<=0.08&&_f*_cl>=0.5&&Math.abs(_d)<_r644){_sg=Math.abs(_d)>0.05?-Math.sign(_d):(((_arcSrcZ+_btZ)*0.5*_nz>=0)?1:-1);_B=_r644-Math.abs(_d);_pk=_f;}
              S._g644={k:P.hlSitKey,B:+(_B*_sg).toFixed(3),nx:_nx,nz:_nz,f:+_f.toFixed(3),d0:+_d.toFixed(2),sx:_arcSrcX,sz:_arcSrcZ,tx:_btX,tz:_btZ,pk:_pk,L:+_cl.toFixed(2),a:_a644};}
            const G=S._g644;if(G&&G.B){const _o=G.B*_pancia668(G,_au);ball.position.x+=G.nx*_o;ball.position.z+=G.nz*_o;}
            /* [giro 668] testimone (solo banco, entrambi i bracci): distanza minima in pianta pallone-radice dell'eroe durante il volo */
@@ -11188,7 +11208,7 @@ const S94=sr.current;let q94=S94._t1894;
         if(isResult&&P.hlDef&&hero&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G605)){try{const S=sr.current;
           const _dt605=P.hlDefTraj||{};const _tc605=!_dt605.toOwnGoal&&!_dt605.gkClaim&&(P.hlSuccess===true||/^(short_clear|safe_clear|loose_second|throw_in|corner_conceded)$/.test(_dt605.kind||''));
           let _a605=null;for(const _x of (glbAvatars||[]))if(_x&&_x.proc===hero){_a605=_x;break;}
-          const _ga605=_a605&&_a605._gAct,_cl605=_ga605&&_ga605.getClip&&_ga605.getClip(),_su605=!!(_cl605&&(/allungo582/.test(_cl605.name||'')||(!(typeof window!=='undefined'&&window.__CPM_NO_G2321)&&/^(contrasto|chiusura|anticipo)582/.test(_cl605.name||'')))&&_ga605.getEffectiveWeight()>=0.3);/* [giro 2321] anche i tre interventi in piedi portano il piede sul pallone */
+          const _ga605=_a605&&_a605._gAct,_cl605=_ga605&&_ga605.getClip&&_ga605.getClip(),_su605=!!(_cl605&&(/allungo582/.test(_cl605.name||'')||(!(typeof window!=='undefined'&&window.__CPM_NO_G2321)&&/^(contrasto|chiusura|anticipo)582/.test(_cl605.name||''))||(P.hlSuccess===true&&_c3202(P)&&/tackle/.test(_cl605.name||'')))&&(_ga605.getEffectiveWeight()>=(_c3202(P)?0.08:0.3)||(!(typeof window!=='undefined'&&window.__CPM_NO_G3212)&&(_a605._gw||0)>=0.3&&(_a605._w2335==null?1:_a605._w2335)<0.999))/* [giro 3212] mentre le gambe sono della corsa (giro 2335) il gesto e' in corso: il pallone lo aspetta lo stesso */ /* [giro 3202] l'allungo in corsa cede peso alla corsa fino a 0,15 (cedi 35): non e' finito */),_sc3202=_su605&&/tackle/.test(_cl605.name||''),_al3202=_su605&&_c3202(P)&&/allungo582/.test(_cl605.name||'');/* [giro 3202] e la scivolata riuscita: il pallone partiva prima che il piede arrivasse *//* [giro 2321] anche i tre interventi in piedi portano il piede sul pallone */
           if(S._g605&&S._g605.k!==P.hlSitKey)S._g605=null;
           if(_tc605&&_su605&&_a605.root){let G=S._g605;if(!G)G=S._g605={k:P.hlSitKey,x:null,z:null,tocco:false,w:0,n:0,fd:null,via:null};
             /* il piede della gamba che si allunga: quello piu' lontano dalla radice (non dal nome della clip: col mancino e lo specchio
@@ -11200,11 +11220,12 @@ const S94=sr.current;let q94=S94._t1894;
             if(_fb605&&!G.tocco&&ballArcActive&&ballArcT<=0){const _e=_fb605.matrixWorld.elements,_fx=_e[12],_fy=_e[13],_fz=_e[14];
               const _cx=ball.position.x,_cz=ball.position.z,_rx=_a605.root.position.x,_rz=_a605.root.position.z;
               let _vx=_fx-_rx,_vz=_fz-_rz,_vl=Math.hypot(_vx,_vz);
+              if(_sc3202||_al3202){/* la gamba distesa va dall'eroe al pallone: all'inizio della clip il piede piu' lontano e' quello di spinta, dietro */const _cl=Math.hypot(_cx-_rx,_cz-_rz)||1,_fw=(_vx*(_cx-_rx)+_vz*(_cz-_rz))/_cl;if(_un605<(_al3202?0.34:0.18)||_fw<0.6){_vl=_al3202?0.8:0.95;_vx=(_cx-_rx)/_cl*_vl;_vz=(_cz-_rz)/_cl*_vl;}}
               if(_vl<0.7){let _ux,_uz;if(_vl>0.25){_ux=_vx/_vl;_uz=_vz/_vl;}else{const _cl=Math.hypot(_cx-_rx,_cz-_rz)||1;_ux=(_cx-_rx)/_cl;_uz=(_cz-_rz)/_cl;}_vx=_ux*0.7;_vz=_uz*0.7;}
               const _tx=_cx-_vx,_tz=_cz-_vz;let _fd=Math.hypot(_fx-_cx,_fy-ball.position.y,_fz-_cz);for(const _b of [_bL605,_bR605]){if(!_b)continue;const _q=_b.matrixWorld.elements;_fd=Math.min(_fd,Math.hypot(_q[12]-_cx,_q[13]-ball.position.y,_q[14]-_cz));}G.fd=+_fd.toFixed(2);/* il tocco vale con l'uno o l'altro piede */
               if(Math.hypot(_tx-hero.position.x,_tz-hero.position.z)<=4){G.x=_tx;G.z=_tz;G.n++;}
-              if(G.fd<=0.32){G.tocco=true;G.via='tocco';}
-              else if(ballArcT+aDt>=0){if(_un605<0.66&&G.w<1.3){G.w+=aDt;ballArcT=-aDt;}else G.via=(_un605>=0.66?'clip':'tetto');}}
+              if(!(_al3202&&_un605<0.36)/* prima del 36% l'allungo e' ancora corsa: la gamba non e' distesa */&&G.fd<=(_un605<0.25||!(P.hlSuccess===true&&_c3202(P))?0.32:_sc3202?0.47:_al3202&&_un605>=0.47?0.4:0.32)/* la punta e' a 0,2 dalla caviglia misurata */){G.tocco=true;G.via='tocco';}
+              else if(ballArcT+aDt>=0){if(_un605<(_sc3202?0.48:0.66)&&G.w<1.3){G.w+=aDt;ballArcT=-aDt;}else G.via=(_un605>=0.66?'clip':'tetto');}}
             else if(!G.tocco&&ballArcActive&&ballArcT>0&&!G.via)G.via='partito';
             if(typeof window!=='undefined'&&window.__CPM_REC&&G.via&&!G.rec){G.rec=1;try{const W=(window.__CPM_G605=window.__CPM_G605||[]);if(W.length<400)W.push({k:String(P.hlSitKey),via:G.via,fd:G.fd,w:+G.w.toFixed(2),u:+_un605.toFixed(2),n:G.n});}catch(_eW){}}}
           else if(S._g605&&S._g605.k===P.hlSitKey&&!_su605)S._g605.x=null;/* la clip e' finita: il bersaglio torna al driver ordinario (l'appoggio del giro 31 tiene il punto raggiunto) */
@@ -14012,6 +14033,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(!_dt.gkClaim&&!_dt.toOwnGoal){const _d41=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);
               if(!(typeof window!=='undefined'&&window.__CPM_NO_G2541)&&_d41/26>ballArcDur)ballArcDur=Math.min(_d41/26,1.6);
               sr.current._f2541=P.hlSitKey;}
+            /* [giro 3202] il pallone vinto (o perso) nel contrasto rotola: saltava a 0,6-1,15 u e passava attraverso cosce e busto. Restano alti solo rinvii, spazzate, lanci oltre 16 u e giocate di testa. */
+            if(_c3202(P)&&P.hlDefGesto!=='aerial'&&!/clear/.test(_dt.kind||'')&&!_dt.toTouch&&!_dt.toGoalLine&&Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z)<16)ballArcH=Math.min(ballArcH,0.08);
             if(typeof window!=='undefined'&&window.__CPM_REC1286&&P.hlSuccess===true){try{(window.__CPM_G1286=window.__CPM_G1286||[]).length<100&&window.__CPM_G1286.push({k:P.hlSitKey,kind:_dt.kind||null,px:+_px.toFixed(1),tx:+(ballArcTgtX+50).toFixed(1),bx:+(ball.position.x+50).toFixed(1),hx:hero?+(hero.position.x+50).toFixed(1):null,no:window.__CPM_NO_G1286?1:0});}catch(_e){}}/* [giro 1286] testimone, in entrambi i bracci */
             if(!(P.hlDefTraj&&P.hlDefTraj.inbound)&&!_dt.toOwnGoal)ballArcT=-0.35;}
           ballArcIsBG=ballArcActive; // 3DV-11: usa TGT esplicito anche per archi HL (come BG arc)
@@ -15242,7 +15265,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              if(_fw51>0&&!P.hlDef){const _bgx51=(P.ballX!=null?P.ballX:_hxg),_bgy51=(P.ballY!=null?P.ballY:_hyg);
                _hxg=clamp(_hxg+(_bgx51-_hxg)*_fw51*0.45,2,96);_hyg=clamp(_hyg+(_bgy51-_hyg)*_fw51*0.35,2,98);}}
           }
-          {const _l58=sr.current._hlAdv||(sr.current._hlAdv={});_l58.k=P.hlSitKey;_l58.x=_hxg;_l58.y=_hyg;}
+          {const _l58=sr.current._hlAdv||(sr.current._hlAdv={});_l58.k=P.hlSitKey;_l58.x=_hxg;_l58.y=_hyg;_l58.t3204=null;}
         }
         /* [7.358.0 collaudo PO #93 «effetto elastico, l'eroe sembra smarrito»] IL RIENTRO. Tutto
            l'avanzamento d'esito vive dentro `if(isResult&&actType)`: quando la finestra del gesto si chiude
@@ -15253,7 +15276,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            in avanti (`>_hxg`): non tira mai l'eroe piu' avanti di dove sarebbe andato, gli impedisce solo
            di rinculare. Stesso ragionamento gia' adottato per la spinta della sponda (_o2Push). Il
            bersaglio LOGICO nei props non e' toccato -> firma golden invariata per costruzione. */
-        else if(isResult&&!P.hlDef){const _l58=sr.current._hlAdv;if(_l58&&_l58.k===P.hlSitKey&&_l58.x>_hxg){_hxg=_l58.x;_hyg=_l58.y;}}
+        else if(isResult&&!P.hlDef){const _l58=sr.current._hlAdv;if(_l58&&_l58.k===P.hlSitKey&&_l58.x>_hxg){_hxg=_l58.x;_hyg=_l58.y;}
+          /* [giro 3204 PO-3431, rosso __CPM_NO_G3204, guardiano dopo-passaggio-3204] CHI HA PASSATO IL PALLONE CONTINUA A CORRERE. MISURATO (partite vere, semi 423 e 425, «Uno-due»): 0,9 s dopo la
+             scelta l'eroe si fermava in un fotogramma e guardava il resto dell'azione a braccia lungo i fianchi. Ora accompagna: fino a 6 u avanti in 1,8 s, rallentando; meno se la giocata e' fallita. */
+          if(_l58&&_l58.k===P.hlSitKey&&/^(pass|cross)$/.test(P.hlType||'')&&!(celebT>=0)&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3204)){
+            if(_l58.t3204==null){_l58.t3204=0;_l58.x3204=_hxg;}_l58.t3204+=aDt;const _u=Math.min(_l58.t3204/1.8,1),_m=Math.max(0,Math.min(P.hlSuccess===true?6:3.5,90-_l58.x3204));
+            _hxg=Math.max(_hxg,_l58.x3204+_m*(1-(1-_u)*(1-_u)));}}
         const _players=sr.current.players;
         // [7.47.0 BL-11 PERF] pooling delle allocazioni per-frame del PASS 1: prima ogni frame allocava
         //   ~22 object literal + 3 array + 1 Set sul path più caldo del render-loop (pressione GC) → ora
@@ -23887,7 +23915,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                dell'affondo e solo se la radice si muove, il gesto cede le gambe alla corsa (stesso canale del peso della presa del portiere, _w89):
                fra u 0,38 e 0,70 il gesto e' pieno, quindi l'affondo e il tocco del pallone restano quelli di prima (il giro 605 aspetta il piede sul pallone fino a u 0,66: cedere da 0,62 lo staccava, allungo-605 rosso); dopo, se la radice si muove ancora, le gambe tornano alla corsa (misurato: 26 fotogrammi su 39 in moto a gambe ferme dopo l'affondo). */
             if(_ai===0&&_a._gAct&&!_mv89&&!(typeof window!=='undefined'&&window.__CPM_NO_G2335)){let _t35=1;const _c35=_a._gAct.getClip&&_a._gAct.getClip();
-              if(_c35&&/allungo582/.test(_c35.name||'')){const _u35=(+_a._gAct.time||0)/Math.max(1e-3,_c35.duration),_f35=_u35<0.24?1:(_u35<0.38?(0.38-_u35)/0.14:((_u35<0.70||(ballArcActive&&ballArcT<0.05))?0:Math.min(1,(_u35-0.70)/0.06))),_q35=Math.max(0,Math.min(1,((_a._spS||0)-0.6)/1.4));_t35=1-0.85*_f35*_q35*_q35*(3-2*_q35);}
+              if(_c35&&(/allungo582/.test(_c35.name||'')||(/(chiusura|anticipo|spalla|corto)582/.test(_c35.name||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3212)))){/* [giro 3212 PO-3439, rosso __CPM_NO_G3212, guardiano affondo-2335] i gesti nati dopo (giri 2321 e 2379) hanno la stessa base ferma e lo stesso affondo fra 0,40 e 0,66, ma la regola non li conosceva: la «Chiusura immediata» era tornata a scivolare (39 fotogrammi su 66 a gambe ferme) */const _u35=(+_a._gAct.time||0)/Math.max(1e-3,_c35.duration),_e35=/allungo582/.test(_c35.name||'')?0.70:0.66/* gli interventi in piedi chiudono a 0,66: da li' le gambe tornano alla corsa */,_f35=_u35<0.24?1:(_u35<0.38?(0.38-_u35)/0.14:((_u35<_e35||(ballArcActive&&ballArcT<0.05))?0:Math.min(1,(_u35-_e35)/0.06))),_q35=Math.max(0,Math.min(1,((_a._spS||0)-0.6)/1.4));_t35=1-0.85*_f35*_q35*_q35*(3-2*_q35);}
               _a._w2335=(_a._w2335==null)?_t35:_a._w2335+(_t35-_a._w2335)*Math.min(1,dt*10);if(_a._w2335>0.999&&_t35===1)_a._w2335=1;_a._w89=_a._w2335;}
             /* [giro 2690 PO-2917, rosso __CPM_NO_G2690] CHI FA PRESSING DA FERMO NON CORRE SUL POSTO. MISURATO (banco gi14 «Cross basso teso»,
                seme 42, esito riuscito, 7.999.721): il difensore che resta accanto al pallone libero monta pressing582 per 6 s quasi fermo (0-0,6 u/s);
