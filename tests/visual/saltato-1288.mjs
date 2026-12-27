@@ -6,7 +6,7 @@
    1,4 u dietro l'eroe, col suo modello di corsa). Banco, corpi accesi, tre scene di dribbling con tiro (gi112 riuscita, gi21 riuscita
    e sbagliata): testimone __CPM_G1288.max = distanza massima eroe-difensore del duello dopo la finta, finche' dura la costruzione.
    Verde: tutte <= 5,5 u. Rosso (__CPM_NO_G1288 = difensore piantato): almeno due >= 6,5 u. Misurato: verde 3,6-4,0 · rosso 7,1-7,9.
-   [giro 3123 PO-3350] Dal giro 2762 l'eroe calcia da piu' lontano: lo scatto dopo la finta e' piu' corto, gi21 finisce a 3-4 u dal difensore in
+   [giro 3131 PO-3358] Dal giro 2762 l'eroe calcia da piu' lontano: lo scatto dopo la finta e' piu' corto, gi21 finisce a 3-4 u dal difensore in
    tutti e due i bracci e non dice nulla. Rimisurate le 33 azioni di finta con tiro del catalogo: scatto lungo in gi23, gi92, gi95, gi112. Li' il
    difensore ha solo 0,5-0,7 s fra il sorpasso e il calcio: si gira e parte (misurato 1,3 m verso la porta), quindi resta a 5,8-6,2 u; piantato
    arriva a 7,2-7,6 u. Verde: tutte <= 6,6 u e rincorsa partita (c=1). Rosso: almeno 3 su 4 >= 7 u, mai partita la rincorsa. */

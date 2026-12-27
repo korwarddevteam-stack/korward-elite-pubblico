@@ -16,7 +16,7 @@ if (CPU > 1) { const cdp = await page.context().newCDPSession(page); await cdp.s
 await page.addInitScript(([no, glb, fl]) => { window.__CPM_GLB = glb; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_CAM792 = []; if (no) window.__CPM_NO_G792 = 1; for (const f of fl) window[f] = 1; try { localStorage.setItem('cpm-devtools', '1'); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [NO, process.env.CPM_GLB === '1', (process.env.CPM_FLAGS || '').split(',').filter(Boolean)]);
 let righe = [], partita = 1; const subito = [];
 const raccogli = async () => { try { const r = await page.evaluate(() => (window.__CPM_CAM792 || []).splice(0)); righe = righe.concat(r.map(x => ({ ...x, p: partita, gi: FORZA ? GIS[(scene - 1 + GIS.length) % GIS.length] : null })));
-  /* [giro 3123 PO-3350] senza la regola del 792 lo scatto spesso NON aspetta affatto: la maschera di parete lo crede coperto e la camera salta
+  /* [giro 3131 PO-3358] senza la regola del 792 lo scatto spesso NON aspetta affatto: la maschera di parete lo crede coperto e la camera salta
      subito, col nero non ancora dipinto (misurato: 0 scatti dopo attesa in 24 scene, il braccio rosso usciva «cieco»). Quei salti stanno nel
      registro __CPM_CAM471 (d = lunghezza, op = opacita' vera): si leggono in tutti e due i bracci, sopra le 6 u della regola. */
   const s = await page.evaluate(() => (window.__CPM_CAM471 || []).splice(0)); for (const x of s) if (x.d > 6 && x.mask && !x.held && x.op != null) subito.push({ ...x, gi: FORZA ? GIS[(scene - 1 + GIS.length) % GIS.length] : null }); } catch (e) {} };

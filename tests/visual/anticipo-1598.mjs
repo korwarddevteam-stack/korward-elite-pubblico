@@ -25,7 +25,7 @@ const braccio = (nome, flag) => { for (let g = 0; g < 2; g++) { /* una ripetizio
   if (a.length >= 30) return { n: a.length, min: Math.min(...a.map(x => x[1])), via: +Math.max(...a.map(x => Math.hypot(x[2] - a[0][2], x[3] - a[0][3]))).toFixed(1) }; } return { n: 0, min: null, via: null }; };
 const V = braccio('verde', ''), D = braccio('due-guide', '__CPM_NO_G2728');
 const R = braccio('rosso', '__CPM_NO_G1598');
-/* [giro 3123 PO-3350] Quale spegnimento mostra il difetto. A togliere il 1598 il difensore corre dritto e, coi rinvii di traiettoria di adesso, sfiora
+/* [giro 3131 PO-3358] Quale spegnimento mostra il difetto. A togliere il 1598 il difensore corre dritto e, coi rinvii di traiettoria di adesso, sfiora
    l'eroe a 1,4-1,7 u senza toccarlo (7 passaggi su 8): quel braccio si stampa ma non giudica piu'. Il corpo a corpo si vede sempre spegnendo il solo
    2728 (0,20 · 0,38 · 0,40 · 0,48 u in 4 passaggi su 4): e' lui il braccio rosso, sulla stessa soglia di prima (<= 0,9 u). La strada doppia (>= 13 u)
    non torna piu' ogni volta (7,7 · 7,8 · 12,5 · 14): si stampa. Verde e soglie del verde invariati. */

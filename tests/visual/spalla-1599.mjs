@@ -11,7 +11,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function scena(gi, ak, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night'; });
-  /* [giro 3123 PO-3350] dal giro 2321 la chiusura e il contrasto vinti, dal 1690 il contrasto della famiglia «press» e dal 2379 la gamba scelta
+  /* [giro 3131 PO-3358] dal giro 2321 la chiusura e il contrasto vinti, dal 1690 il contrasto della famiglia «press» e dal 2379 la gamba scelta
      dal lato del pallone hanno la loro clip in piedi: a spegnere il solo 1599 non torna piu' l'allungo. Il rosso spegne anche quelle tre. */
   if (rosso) await page.addInitScript(() => { for (const g of [1599, 1690, 2321, 2379]) window['__CPM_NO_G' + g] = 1; });
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);

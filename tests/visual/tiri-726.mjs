@@ -22,7 +22,7 @@ const g = [];
 /* [giro 1238 PO-1465] I BRACCI GIRANO UNO ALLA VOLTA: su Actions (2 processori) i quattro in parallelo con due semi ciascuno non arrivavano mai a un tiro in scena
    entro il tetto di 420 s (corsa 51155356400: «provocati 7, in scena 0» in TUTTI i bracci; il 22/12 mattina «solo 1 tiri fuori»). Lezione muro-735:
    i guardiani lunghi in parallelo danno «non giudicato». CPM_PARALLELO=1 torna a prima. */
-/* [giro 3123 PO-3350] IL VERDE CONTINUA FINCHE' NON HA VISTO ABBASTANZA. Con due semi sul runner i tiri del compagno in scena erano 3 (corsa
+/* [giro 3131 PO-3358] IL VERDE CONTINUA FINCHE' NON HA VISTO ABBASTANZA. Con due semi sul runner i tiri del compagno in scena erano 3 (corsa
    52039952540), sotto il minimo di 5 e senza nemmeno un palo: «non giudicato» pur con tre su tre giusti. Se la copertura manca si giocano altri semi,
    uno alla volta (al piu' 4), e si somma: minimi e pavimenti non cambiano. */
 const manca = R => R.sprechiInScena < 5 || ['wide', 'post', 'blocked'].some(e => R.perEsito[e].n < 1);

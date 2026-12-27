@@ -20,7 +20,7 @@ for (const nome of ['verde', 'rosso']) { const rosso = nome === 'rosso'; const d
     await page.evaluate(g => window.__CPM_FORCE_SIT((g + 61) % SITUATIONS.length, true), gi); await sleep(1200);
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi); await sleep(2000);
     await page.evaluate(k => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_FORCE_KIND = k; window.__CPM_DISPATCH = null; window.__CPM_RESOLVE(0); }, kd);
-    /* [giro 3123 PO-3350] la conclusione parte quando il gesto arriva al pallone: sul banco lento oltre i 3,5 s fissi di prima. Si aspetta la partenza vera (al massimo 40 s), poi un attimo per il post-arco */
+    /* [giro 3131 PO-3358] la conclusione parte quando il gesto arriva al pallone: sul banco lento oltre i 3,5 s fissi di prima. Si aspetta la partenza vera (al massimo 40 s), poi un attimo per il post-arco */
     await page.waitForFunction(() => !!window.__CPM_DISPATCH, null, { timeout: 40000 }).catch(() => {}); await sleep(800);
     const r = await page.evaluate(() => { const o = window.__CPM_OUTCOME || {}, d = window.__CPM_DISPATCH || {}; return { ok: o.ok, outKind: o.outKind || null, d3: d.kind || null, post: d.post || null, visto: !!window.__CPM_DISPATCH }; });
     console.log(`[${nome}] gi${gi} ${kd}: ok=${r.ok} outKind=${r.outKind} 3D=${r.d3} post=${r.post}`);
