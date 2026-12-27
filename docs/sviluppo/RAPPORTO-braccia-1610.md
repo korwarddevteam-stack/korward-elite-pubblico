@@ -1031,3 +1031,8 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - **Correzione** (src/16, `AMB2576.lite`): la posa ferma di tutti e cinque passa da `_lungo3127` (braccia lungo i fianchi). Ora 62-88 cm. Rosso `__CPM_NO_G3151`, guardiano `lite-mani-3151` (verde e rosso), riga src/16.
 - Riguardate da vicino e lasciate cosi': ritorno in campo, addio.
 - Verdi: lite-mani-3151, lite-2809, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 3152 · PO-3379 — chi aspetta in piedi ha le braccia lungo i fianchi (contestazione, murale)
+- **Come l'ho trovato.** Dopo la lite ho contato in 37 scene chi sta in piedi con le mani giunte in basso (nocche a meno di 42 cm, sotto la cintura, oltre il 25% del tempo): contestazione 7 su 7 (eroe compreso), murale 5 su 6. Nell'infermeria il medico ascolta con le mani davanti al camice: lasciato, e' un gesto naturale. La parata non e' stata misurata (tempo scaduto sul banco), sorteggio, aereo, gala' e riunione non hanno corpi interi in piedi leggibili dalla sonda.
+- **Correzione** (src/16): `_giu3152` (= `_lungo3127`) sulla posa ferma. Ora 0 su 13. Rosso `__CPM_NO_G3152`, guardiano `mani-attesa-3152` (verde e rosso), riga src/16.
+- Verdi: mani-attesa-3152, contesta-2808, murale-piedi-2874, applausi-3150, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
