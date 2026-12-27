@@ -68,3 +68,44 @@ Non confermato sul telefono. I volti neri all'ingresso li segue il thread «Far 
 
 **Catena `node ci-runner.mjs giro pixel-3142` su 7.999.768: 18/18 verdi.** (Durante la catena ho lanciato per errore tre
 copie di gk-dive-sync/partita-vera/schermate-97 credendola morta; le ho fermate dopo un minuto, la catena le ha girate per conto suo.)
+
+## 3142b — «sgranato solo finché serve» (scelta del coordinatore, 27/12 10:24)
+
+Misura dopo il primo commit: highlights in partita vera a processore x4 (sonda scratch da `fluidita-547`, corpi accesi, notte,
+3045 acceso, 30 s di highlights). Il minimo 1,0 costava fluidità sul banco:
+
+| | definizione | fotogramma mediano | 90° | massimo |
+|---|---|---|---|---|
+| 768 (2 corse) | 0,75 | 150 / 150 ms | 183 | 333-433 |
+| 3142 minimo 1,0 (2 corse) | 1,0 | 267 / 167 ms | 217-367 | 417-517 |
+
+La scheda grafica del banco è simulata e paga i pixel più di un telefono, ma la direzione è chiara. Ho proposto ad Antonio tre
+strade. Il coordinatore ha scelto la consigliata.
+
+**Correzione 3142b:**
+- il gradino 0,75 del 3045 torna a valere sotto 20 fotogrammi al secondo;
+- la risalita a 30 fotogrammi al secondo del 3142 resta, quindi lo toglie appena il telefono si riprende;
+- la partita dopo riparte almeno da 1,0. La ripresa del 3045 fa già `Math.max(pav, ultima)` con pavimento 1,0.
+
+`pixel-3142`:
+- verde: S0 sale a 1,5, A scende a 0,75, S torna a 1,5;
+- rosso: 1 / 0,75 / 0,75.
+
+`pixel-3045` è verde e rosso.
+
+Banco x4, coppie alternate (stesso giro di macchina):
+
+| | definizione | mediano | 90° | 99° | massimo |
+|---|---|---|---|---|---|
+| 768 | 0,75 | 233 / 217 ms | 283 / 267 | 367 / 350 | 767 / 517 |
+| 3142b | 0,75 | 150 / 150 ms | 183 / 183 | 267 / 267 | 367 / 283 |
+
+La variante non è più lenta della 768. La differenza a favore non la attribuisco a una causa: lo stesso braccio della 768 un'ora prima
+dava 150 ms. Il banco è rumoroso.
+
+Cosa vede Antonio: su un telefono in affanno il 3D può ancora diventare un po' sgranato, ma torna nitido da solo quando il telefono
+si riprende, e ogni partita parte nitida. Non confermato sul telefono.
+
+**3142b revocato (27/12 10:49).** Antonio ha risposto alla scheda: «tendi sempre alla nitidezza!». Vale quindi il 3142 così com'è
+(minimo 1,0, risalita a 30). La variante non è stata committata e la sua catena è stata fermata a 11/18. La fluidità sui telefoni
+lenti va recuperata altrove, senza togliere nitidezza.
