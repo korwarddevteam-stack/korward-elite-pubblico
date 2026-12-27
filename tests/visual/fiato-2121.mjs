@@ -23,10 +23,10 @@ async function braccio(flag, gi, esito) {
   await page.evaluate(() => window.__CPM_RESOLVE(0)).catch(() => {});
   { const c0 = await scena(), t0 = Date.now(); while (Date.now() - t0 < 180000 && (await scena()) - c0 < 9) await sleep(200); }
   const R = await page.evaluate(() => window.__FI21 || []).catch(() => []); await page.close().catch(() => {});
-  let iL = -1, f0 = false; for (let i = 0; i < R.length; i++) { if (R[i][1] === 'fiato577') f0 = true; if (f0 && /^(applauso|grinta|cielo)577$/.test(R[i][1])) break; if (R[i][1] === 'lift' || R[i][1] === 'miss' || /577$/.test(R[i][1]) && R[i][1] !== 'fiato577') iL = i; }
+  let iL = -1, f0 = false; for (let i = 0; i < R.length; i++) { if (R[i][1] === 'fiato577') f0 = true; if (f0 && /^(applauso|grinta|cielo)577$/.test(R[i][1])) break; if (R[i][1] === 'lift' || R[i][1] === 'miss' || /577$/.test(R[i][1]) && R[i][1] !== 'fiato577' && R[i][1] !== 'sconforto577') iL = i; }
   /* [giro 2678] dopo il fiato la festa continua verso il pubblico (festa-2678): qui si giudica il solo fiato, nel primo secondo e mezzo dopo l'esultanza */
   const D0 = iL >= 0 ? R.slice(iL + 1) : [], D = D0.filter(x => x[0] - D0[0][0] <= 1.6);
-  const fi = D.filter(x => x[1] === 'fiato577'), fw = fi.slice(Math.floor(fi.length / 3)).map(x => x[2]);
+  const fi = D.filter(x => x[1] === 'fiato577' || x[1] === 'sconforto577'/* giro 2981: dopo un errore il gesto ha il suo nome */), fw = fi.slice(Math.floor(fi.length / 3)).map(x => x[2]);
   const r = { campioni: R.length, esultanza: iL >= 0, dopo_s: D.length ? +(D[D.length - 1][0] - D[0][0]).toFixed(2) : 0, fiato: D.length ? +(fi.length / D.length).toFixed(2) : 0, respiro_cm: fw.length ? +((Math.max(...fw) - Math.min(...fw)) * 100).toFixed(1) : 0 };
   console.log(`  gi${gi} ${esito} ${flag || 'verde'}: ${JSON.stringify(r)}`); return r;
 }

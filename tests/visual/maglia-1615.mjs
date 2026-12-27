@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 /* [giro 1615 · PO-1842] GUARDIANO DELLE MAGLIE SUL PULLMAN SCOPERTO: il colore del club si riconosce anche quando e' scuro. A 10,4 s della parata si
-   legge il petto (mediana 5x5) dei corpi sul tetto rivolti alla camera e si confronta la mediana col colore del club (HSV).
+   legge il petto (mediana del riquadro) dei corpi sul tetto e si confronta la mediana col colore del club (HSV).
    VERDE, granata #8a1c2b e blu #1d4ed8: tono entro 14 gradi, saturazione >= 0,72 di quella del club, luminosita' entro 0,15.
-   ROSSO __CPM_NO_G1615, granata: marrone (almeno una delle tre fuori). Il rosso acceso resta a pullman-204. */
+   ROSSO __CPM_NO_G1615, granata: marrone (almeno una delle tre fuori). Il rosso acceso resta a pullman-204.
+   [giro 3071] ogni petto si inquadra da solo, di fronte, con le luci della scena: dal quadro della parata il punto finiva su braccia, coppa e parapetto
+   (blu letto #6a493d) e cambiava con l'inquadratura del momento. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
-const C = `const P=window.__P1610,S=window.__B80;if(!P.s||S.mg||(P.t-S.t0)/1000<10.4)return;S.mg=[];const T=THREE,r=P.r,W=r.domElement.width,H=r.domElement.height,L=[];S.on=false;P.salta=false;
-P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton._b80||o.skeleton._b80.id>13||L.some(x=>x[0]===o.skeleton._b80.id))return;const b=o.skeleton.bones,g=n=>new T.Vector3().setFromMatrixPosition(b.find(z=>z.name===n).matrixWorld);
- const p=g('spine_03'),f=new T.Vector3().crossVectors(g('upperarm_l').sub(g('upperarm_r')),new T.Vector3(0,1,0)).normalize(),v=p.clone().project(P.c);L.push([o.skeleton._b80.id,Math.round((v.x+1)/2*W),Math.round((v.y+1)/2*H),P.c.position.clone().sub(p).normalize().dot(f)]);});
-r.render(P.s,P.c);const gl=r.getContext();for(const [id,x,y,d] of L){if(x<2||y<2||x>W-3||y>H-3||d<0.2)continue;const a=new Uint8Array(100);gl.readPixels(x-2,y-2,5,5,gl.RGBA,gl.UNSIGNED_BYTE,a);S.mg.push([0,1,2].map(k=>{const q=[];for(let i=k;i<100;i+=4)q.push(a[i]);return q.sort((m,n)=>m-n)[12];}));}P.salta=true;S.on=true;`;
+const C = `const P=window.__P1610,S=window.__B80;if(!P.s||S.mg||(P.t-S.t0)/1000<10.4)return;S.mg=[];const T=THREE,r=P.r,W=r.domElement.width,H=r.domElement.height,L=[];S.on=false;P.salta=false;P.s.updateMatrixWorld(true);
+P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton._b80||o.skeleton._b80.id>13)return;const id=o.skeleton._b80.id,x=L.find(x=>x.id===id);if(x){x.m.push(o);return;}const b=o.skeleton.bones,g=n=>new T.Vector3().setFromMatrixPosition(b.find(z=>z.name===n).matrixWorld);
+ L.push({id,m:[o],p:g('spine_03'),f:new T.Vector3().crossVectors(g('upperarm_l').sub(g('upperarm_r')),new T.Vector3(0,1,0)).normalize()});});
+const gl=r.getContext(),tutti=[];P.s.traverse(o=>{if(o.isMesh||o.isSprite||o.isPoints||o.isLine)tutti.push([o,o.layers.mask]);});
+for(const {m,p,f} of L){for(const [o] of tutti)if(!m.includes(o))o.layers.disableAll();const c=new T.PerspectiveCamera(20,W/H,.05,60);c.position.copy(p).addScaledVector(f,3);c.lookAt(p);c.updateMatrixWorld();r.render(P.s,c);
+ const l=Math.round(H*.045),a=new Uint8Array(4*l*l),q=[];gl.readPixels((W-l)>>1,(H-l)>>1,l,l,gl.RGBA,gl.UNSIGNED_BYTE,a);for(let i=0;i<a.length;i+=4)q.push([a[i],a[i+1],a[i+2]]);S.mg.push([0,1,2].map(k=>q.map(z=>z[k]).sort((m,n)=>m-n)[q.length>>1]));if(!S.foto)S.foto=r.domElement.toDataURL('image/jpeg');
+ for(const [o,k] of tutti)o.layers.mask=k;}r.render(P.s,P.c);P.salta=true;S.on=true;`;
 const hsv = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); const h = !d ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; };
 const med = a => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], srv = await startServer(), b = await launchBrowser();
 const prova = async (nome, c, flag) => { const r = await apri(b, srv.address().port, 'parata', { sec: 10.6, dsf: 2, eti: '-g1615' + nome, conta: C, flag, props: { club: { id: 'liv'/* [giro 2451] un club a tinta unita: ora sul pullman c'e' anche il motivo, e una fascia al centro del petto falsava la lettura del colore */, n: 'Atletico Valdora', a: 'ATV', c, c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' } } });
