@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.758",
-  "precedente": "7.999.757",
-  "quando": "2026-12-27T00:56:28Z",
+  "versione": "7.999.759",
+  "precedente": "7.999.758",
+  "quando": "2026-12-27T01:34:10Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 2982-2983, 3093-3094, 3073, 3113-3114, 3085: il viso grande dell'eroe resta solo quando la notizia è lui (nelle finestre, in Home, al fischio finale, nelle offerte e all'arrivo al club si vede ciò di cui si parla); esultanze con le mani davvero dietro le orecchie e le ginocchia sull'erba nella scivolata; nel ritiro e alla festa mani e braccia hanno il colore del viso",
+  "nota": "giri 3039-3040: il gioco si carica in due file (la Home a freddo passa da 9,7 a 5,4 s) e i caratteri escono dalla pagina in un file a parte; versione tutta sua, si toglie con un solo passo",
   "data": "2026-12-21T12:10:00Z"
 }
