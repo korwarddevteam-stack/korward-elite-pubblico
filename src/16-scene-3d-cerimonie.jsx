@@ -12217,7 +12217,7 @@ function braccia_SF3(av,target){if(!_gSF3()||!av||typeof THREE==='undefined')ret
     const a=Math.acos(Math.max(-1,Math.min(1,S.w.dot(S.giu))));const A=a*180/Math.PI;const k=A<=45?1:A>=60?0:(60-A)/15;const d=(a-tg)*k;
     if(!(d>0.004)){out.push([+A.toFixed(0),+A.toFixed(0)]);continue;}
     S.ax.crossVectors(S.w,S.giu);if(S.ax.lengthSq()<1e-8){out.push(null);continue;}S.ax.normalize();
-    S.qd.setFromAxisAngle(S.ax,d);ua.getWorldQuaternion(S.q);S.q.premultiply(S.qd);ua.parent.getWorldQuaternion(S.qp);S.qp.invert();ua.quaternion.copy(S.qp.multiply(S.q));ua.updateMatrixWorld(true);
+    S.qd.setFromAxisAngle(S.ax,d);if(_g3147())_mira3147(ua,S.w,S.v.copy(S.w).applyQuaternion(S.qd));else{ua.getWorldQuaternion(S.q);S.q.premultiply(S.qd);ua.parent.getWorldQuaternion(S.qp);S.qp.invert();ua.quaternion.copy(S.qp.multiply(S.q));}ua.updateMatrixWorld(true);
     out.push([+A.toFixed(0),+(A-d*180/Math.PI).toFixed(0)]);}
   return out;}
 function _gSF2(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GSF2);}catch(_e){return true;}}/* [scene fuori partita · pezzo SF2] il soffitto dello spogliatoio */
@@ -15578,12 +15578,12 @@ function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.vis
    meta' e si incrociavano davanti alla bocca (ospedale: 2 bimbi su 3 incrociati in 122-140 fotogrammi su 140). Qui la posizione di lato della mano,
    misurata dal centro del petto in larghezze di spalle, si riporta a quella del pilota, con un IK a due ossa che tiene il piano del gomito e la
    rotazione della mano. Solo con la mano entro 0,75 larghezze dal centro (a braccia lungo i fianchi non cambia nulla). Rosso __CPM_NO_G1581. */
-function _ik1581(U,F,H,t,W,polo){const {a,b,c,d,e,n,q,q2,m}=W;const rq=(o,qq)=>qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));
+function _ik1581(U,F,H,t,W,polo){const {a,b,c,d,e,n,q,q2,m}=W;const g47=_g3147(),rq=(o,qq)=>g47?_qW908(o,qq):qq.setFromRotationMatrix(m.extractRotation(o.matrixWorld));/* [giro 3147] assi deformati */
   a.setFromMatrixPosition(U.matrixWorld);b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);const hq=rq(H,W.hq);
   const l1=a.distanceTo(b),l2=b.distanceTo(c);d.subVectors(t,a);let L=d.length();if(L<1e-4||l1<1e-4||l2<1e-4)return;d.divideScalar(L);L=Math.min(l1+l2-1e-4,Math.max(Math.abs(l1-l2)+1e-4,L));
   if(polo)n.copy(polo);else n.subVectors(b,a);n.addScaledVector(d,-n.dot(d));if(n.lengthSq()<1e-10)return;/* [giro 1619] polo: dove deve andare il gomito */n.normalize();const cA=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),sA=Math.sqrt(1-cA*cA);
   e.copy(a).addScaledVector(d,l1*cA).addScaledVector(n,l1*sA);/* gomito nuovo */
-  const gira=(o,da,a2)=>{q.setFromUnitVectors(da.normalize(),a2.normalize());rq(o,q2).premultiply(q);o.parent.updateWorldMatrix(true,false);o.quaternion.copy(rq(o.parent,W.qp).invert().multiply(q2));o.updateMatrixWorld(true);};
+  const gira=(o,da,a2)=>{if(g47){_mira3147(o,da,a2);o.updateMatrixWorld(true);return;}q.setFromUnitVectors(da.normalize(),a2.normalize());rq(o,q2).premultiply(q);o.parent.updateWorldMatrix(true,false);o.quaternion.copy(rq(o.parent,W.qp).invert().multiply(q2));o.updateMatrixWorld(true);};
   gira(U,W.f.subVectors(b,a),W.g.subVectors(e,a));b.setFromMatrixPosition(F.matrixWorld);c.setFromMatrixPosition(H.matrixWorld);
   gira(F,W.f.subVectors(c,b),W.g.copy(a).addScaledVector(d,L).sub(b));H.quaternion.copy(rq(F,W.qp).invert().multiply(hq));H.updateMatrixWorld(true);}
 /* [giro 1619 · PO-1846] «braccia… posizione umana» (Antonio 23/12): i due presentatori del gala' erano statue — la busta tenuta di lato a braccio
@@ -17150,12 +17150,12 @@ function _mano1019(av,l,tW,aL,cL,poleL,dita){const T=THREE;let sk=av.userData.sk
   const a1=E.distanceTo(S),b1=H.distanceTo(E);D.subVectors(tW,S);let dl=D.length();if(a1<1e-5||b1<1e-5||dl<1e-5)return null;D.multiplyScalar(1/dl);dl=Math.max(Math.abs(a1-b1)+1e-4,Math.min(a1+b1-1e-4,dl));
   P.set(poleL[0],poleL[1],poleL[2]).applyQuaternion(qa);P.addScaledVector(D,-P.dot(D));if(P.lengthSq()<1e-10)return null;P.normalize();
   const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));e.copy(S).addScaledVector(D,ca*a1).addScaledVector(P,sa*a1);
-  a.subVectors(E,S).normalize();c.subVectors(e,S).normalize();q.setFromUnitVectors(a,c);U.getWorldQuaternion(bw);U.parent.getWorldQuaternion(pw);U.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();U.updateMatrixWorld(true);
-  F.getWorldPosition(E);Hd.getWorldPosition(H);a.subVectors(H,E).normalize();c.copy(S).addScaledVector(D,dl).sub(E).normalize();q.setFromUnitVectors(a,c);F.getWorldQuaternion(bw);F.parent.getWorldQuaternion(pw);F.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();F.updateMatrixWorld(true);
+  a.subVectors(E,S).normalize();c.subVectors(e,S).normalize();if(_g3147())_mira3147(U,a,c);else{q.setFromUnitVectors(a,c);U.getWorldQuaternion(bw);U.parent.getWorldQuaternion(pw);U.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();}U.updateMatrixWorld(true);
+  F.getWorldPosition(E);Hd.getWorldPosition(H);a.subVectors(H,E).normalize();c.copy(S).addScaledVector(D,dl).sub(E).normalize();if(_g3147())_mira3147(F,a,c);else{q.setFromUnitVectors(a,c);F.getWorldQuaternion(bw);F.parent.getWorldQuaternion(pw);F.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();}F.updateMatrixWorld(true);
   Hd.getWorldPosition(H);M.getWorldPosition(a);a.sub(H).normalize();I.getWorldPosition(c);Pk.getWorldPosition(e);c.sub(e);c.addScaledVector(a,-c.dot(a)).normalize();
   m0.makeBasis(a,c,e.crossVectors(a,c));q0.setFromRotationMatrix(m0);
   a.set(aL[0],aL[1],aL[2]).applyQuaternion(qa).normalize();c.set(cL[0],cL[1],cL[2]).applyQuaternion(qa);c.addScaledVector(a,-c.dot(a)).normalize();m1.makeBasis(a,c,e.crossVectors(a,c));q1.setFromRotationMatrix(m1);
-  q.copy(q1).multiply(q0.invert());Hd.getWorldQuaternion(bw);Hd.parent.getWorldQuaternion(pw);Hd.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();Hd.updateMatrixWorld(true);
+  q.copy(q1).multiply(q0.invert());if(_g3147()){_qW908(Hd,bw);_qW908(Hd.parent,pw);}else{Hd.getWorldQuaternion(bw);Hd.parent.getWorldQuaternion(pw);}Hd.quaternion.copy(pw.invert().multiply(q).multiply(bw)).normalize();Hd.updateMatrixWorld(true);
   if(dita){try{const idx=av.userData.ix1019||(av.userData.ix1019=(()=>{const m=new Map();sk.bones.forEach((b,k)=>m.set(b,k));return m;})());const mm=new T.Matrix4(),pp=v(),ss=v(),qd=new T.Quaternion(),re=new RegExp('^(index|middle|ring|pinky|thumb)_0[1-3]_'+l+'$');
     sk.bones.forEach((b,k)=>{if(!re.test(b.name))return;const kp=idx.get(b.parent);if(kp==null)return;mm.copy(sk.boneInverses[kp]).multiply(m0.copy(sk.boneInverses[k]).invert());mm.decompose(pp,qd,ss);b.quaternion.copy(qd);});Hd.updateMatrixWorld(true);}catch(_e){}}
   Hd.getWorldPosition(H);return {scarto:+H.distanceTo(tW).toFixed(3)};}

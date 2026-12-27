@@ -8,7 +8,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 export async function misura698(b, port, { flags = '', scene = [18, 47, 111, 158], esiti = ['success', 'fail'], dopo = 16, prima = 1.2, basta = false } = {}) { /* basta: smette di guardare 0,5 s di scena dopo la fine segnata */
   const ctx = await b.newContext({ viewport: { width: 1062, height: 549 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((fl) => { window.__CPM_GLB = true; window.__CPM_TOD = 'day'; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC = true; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
+  await page.addInitScript((fl) => { window.__CPM_GLB = true; window.__CPM_TOD = 'day'; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC = true; window.__CPM_PARETE103 = 150000;/* [giro 3133 PO-3360] a 2,5 fps (runner) 5,5 s di scena sono 44 s veri: la chiusura arrivava dal tetto di sicurezza di 30 s, col 3D occupato. Qui conta la fine di SCENA (stesso valore delle altre sonde lente) */ (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
   await openMatch(page, port, { name: 'Fine698' });
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
   await page.evaluate(() => { const C = window.__CPM_SC663 = { s: 0, fr: 0, w0: performance.now() }; let last = performance.now(); const L = (now) => { const raw = (now - last) / 1000; last = now; if (!window.__CPM_FROZEN) { C.s += Math.min(Math.max(raw, 0), 0.05); C.fr++; } requestAnimationFrame(L); }; requestAnimationFrame(L); });
