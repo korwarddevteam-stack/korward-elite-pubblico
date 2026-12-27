@@ -11,7 +11,7 @@
 | autografi, un tifoso | 1,1 | 8,2 |
 | autografi, un altro tifoso | 1,2 | 3,9 |
 
-Guardate anche parata, spot, scuola, ritiro, ospedale e spogliatoio (con una taratura precedente): nessun colpo sotto 4,9 cm, né prima né dopo. Resta stretto un tifoso agli autografi (4 cm), che usa un'altra clip.
+Guardate anche parata, spot, scuola, ritiro, ospedale e spogliatoio (con una taratura precedente): nessun colpo sotto 4,9 cm, né prima né dopo. Resta stretto un tifoso agli autografi (4 cm), uguale prima e dopo.
 
 **Causa.** `_batte1618` (src/12) portava a contatto solo i battiti troppo larghi; quelli troppo stretti restavano come nella clip.
 
