@@ -1347,6 +1347,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3372 | 26/12 | giro 3145: capelli chiari con la tinta giusta in ritiro e sul pullman | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
 | PO-3373 | 26/12 | giro 3146: mani del fisioterapista col colore della sua figurina | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
 | PO-3318 | 26/12 | giro 3091: controllo: la memoria resta ferma dopo la terza partita | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3349 | 26/12 | giro 3122: dopo un tiro fallito nei minuti decisivi la camera resta dietro l eroe | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3382 | 26/12 | giro 3155: sul gol del compagno chi segna portiere e porta restano nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3374 | 26/12 | giro 3147: le mani nelle scene 3D senza salti di un fotogramma | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3360 | 26/12 | giro 3133: rigori: il cambio di tiratore ha sempre il suo stacco | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
