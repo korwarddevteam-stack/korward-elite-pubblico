@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.757",
-  "precedente": "7.999.756",
-  "quando": "2026-12-27T00:18:25Z",
+  "versione": "7.999.758",
+  "precedente": "7.999.757",
+  "quando": "2026-12-27T00:56:28Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3082-3084, 3087-3088: nell'avvio di stagione si parla davvero col presidente (tre domande, tre risposte) e a ogni passo c'è l'immagine di ciò di cui si parla, non sempre il volto dell'eroe; meno memoria (testo del programma a un byte per carattere, 11 MB in meno; volti pronti senza appunti di cottura, circa 12 MB in meno; schermate della carriera chiuse non restano in memoria)",
+  "nota": "giri 2982-2983, 3093-3094, 3073, 3113-3114, 3085: il viso grande dell'eroe resta solo quando la notizia è lui (nelle finestre, in Home, al fischio finale, nelle offerte e all'arrivo al club si vede ciò di cui si parla); esultanze con le mani davvero dietro le orecchie e le ginocchia sull'erba nella scivolata; nel ritiro e alla festa mani e braccia hanno il colore del viso",
   "data": "2026-12-21T12:10:00Z"
 }

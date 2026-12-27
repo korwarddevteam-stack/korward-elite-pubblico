@@ -1311,6 +1311,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3311 | 26/12 | giro 3084: le schermate della carriera chiuse non restano in memoria | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
 | PO-3314 | 26/12 | giro 3087: a inizio stagione col presidente si parla davvero | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
 | PO-3315 | 26/12 | giro 3088: a ogni passo dell'apertura di stagione c'e l'immagine di cio di cui si parla | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3209 | 26/12 | giro 2982: esultanze con le mani dietro le orecchie e ginocchia sull'erba | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3320 | 26/12 | giro 3093: il viso grande dell'eroe resta solo quando la notizia e lui | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3321 | 26/12 | giro 3094: nelle finestre e nelle offerte si vede cio di cui si parla | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3300 | 26/12 | giro 3073: nel ritiro di giorno mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3340 | 26/12 | giro 3113: nel ritiro al tramonto mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3341 | 26/12 | giro 3114: alla festa nello spogliatoio mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3312 | 26/12 | giro 3085: prove riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
