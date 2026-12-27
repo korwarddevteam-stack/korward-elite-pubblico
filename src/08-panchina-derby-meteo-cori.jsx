@@ -448,7 +448,7 @@ function presentazione1014(coach){const c=coach||{};const st=c.style||"Bilanciat
 /* i numeri della stagione che spettano al mister esonerato (gia' scritti nel suo rigo dello storico) */
 function quota1014(p){const s=(p&&p.season)||1;const e=((p&&p.coachHistory)||[]).find(c=>c&&c.esonerato1014&&c.season===s);return e?{goals:e.goals|0,assists:e.assists|0,matches:e.matches|0}:{goals:0,assists:0,matches:0};}
 function esonero1014(p,nuovo){if(!_g1014())return{};const old=(p&&p.coach)||{};const s=(p&&p.season)||1;
-  const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust??60,esonerato1014:true,week:p.week||1};
+  const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust||60,esonerato1014:true,week:p.week||1};
   return{coach:{name:nuovo.name,style:nuovo.style,trustMod:nuovo.trustMod||0},coachHistory:[...((p&&p.coachHistory)||[]),rigo].slice(-20)};}
 function coachDiClub23(club,season,p){try{const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
   const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];return{name:misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
@@ -625,7 +625,7 @@ const SQUAD_ROLES=['primavera','riserva','rotazione','titolare','leader'];
    (18-career-app, _capElig: eta' 27+, 130+ presenze, fiducia 90+, OVR 80+, OVR non sotto il livello della squadra, popolarita' 58+) e
    poi arriva in una settimana qualunque (estrazione al 10%): il riquadro ne scriveva tre. Ora le scrive tutte e dice che la fascia
    arriva col tempo. Rosso __CPM_NO_G155_D14. */
-function gradinoLeader155(p){const a=p.age||18,m=p.totalMatches||0,t=p.coachTrust??60,o=p.ovr||60,cp=((p.club&&(p.club.prestige||p.club.p))||65)-2,po=Math.round(p.popularity||20);
+function gradinoLeader155(p){const a=p.age||18,m=p.totalMatches||0,t=p.coachTrust||60,o=p.ovr||60,cp=((p.club&&(p.club.prestige||p.club.p))||65)-2,po=Math.round(p.popularity||20);
   if(_g155("D14"))return `Prossimo gradino — Leader: la fascia si guadagna (età 27+ (ora ${a}) · 130+ presenze (ora ${m}) · fiducia del mister 90+ (ora ${t}))`;
   const ok=a>=27&&m>=130&&t>=90&&o>=80&&o>=cp&&po>=58;
   return `Prossimo gradino — Leader: la fascia si guadagna (età 27+ (ora ${a}) · 130+ presenze (ora ${m}) · fiducia del mister 90+ (ora ${t}) · OVR 80+ e non sotto il livello della squadra, ${cp} (ora ${o}) · popolarità 58+ (ora ${po}))`+(ok?". Ci sei: la fascia può arrivare in una qualunque delle prossime settimane.":". Con tutte e sei, la fascia arriva nelle settimane successive, non subito.");}
@@ -639,7 +639,7 @@ const _g372=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G372);
 function gradoFiducia372(t){const x=Math.round(+t||0);return SOGLIE_FIDUCIA372.filter(v=>x>=v).length;}/* 0 crisi · 1 dubbio · 2 neutro · 3 fiducioso · 4 totale */
 function calcSquadRole(player){
   const ovr=player.ovr||60;
-  const trust=player.coachTrust??60;
+  const trust=player.coachTrust||60;
   const proStatus=player.proStatus||'u18';
   const recent=(player.matchHistory||[]).slice(-5);
   const avgRat=recent.length?recent.reduce((s,m)=>s+(m.rating||6),0)/recent.length:6.5;/* [7.39.0 §9.2] a storico vuoto (inizio stagione: matchHistory è STAGIONALE) beneficio del dubbio 6.5 — il vecchio 6.0 bloccava strutturalmente rotazione (≥6.2) e titolare (≥6.8): la «gerarchia iniziale dal ritiro» usciva SEMPRE riserva; il gradino titolare resta da dimostrare sul campo */
@@ -675,7 +675,7 @@ function calcSquadRole(player){
    COACH DECISION — titolare / panchina / non convocato
 ======================================== */
 function calcCoachDecision(player,matchWeight=1,rng){
-  const trust=clamp(player.coachTrust??60,0,100);
+  const trust=clamp(player.coachTrust||60,0,100);
   const form=clamp(player.form||70,30,95); // Sprint 153: canonical fallback + bounds
   const fatigue=clamp(player.fatigue||0,0,100);
   // recent 3-match average rating (fallback 6.0)

@@ -653,12 +653,12 @@ const ritiroHierarchyVerdict=(p,plan)=>{
   const lastH=(p.history||[]).slice(-1)[0]||null;
   const lastG=lastH?(lastH.leagueGoals!=null?lastH.leagueGoals:(lastH.goals||0)):0;
   let s=(ovr-lvl)*1.1+(age<=20?-4:age>=30?2:0)+Math.min(6,(p.totalMatches||0)/40)
-    +(lastG>=15?5:lastG>=8?2:0)+(p.isCaptain?6:0)+((p.coachTrust??60)-60)*0.12
+    +(lastG>=15?5:lastG>=8?2:0)+(p.isCaptain?6:0)+((p.coachTrust||60)-60)*0.12
     -(plan&&plan.inRole?5:0);
   const rival=plan&&plan.inRole?` L'arrivo di ${plan.inRole.name} nel tuo reparto alza la concorrenza.`:"";
   /* [giro 3095 · PO-3322] il ritiro diceva «punto fermo» e la settimana dopo la Home diceva «Qualcosa si è raffreddato, ti parla meno» (fiducia sotto 50):
      con un mister freddo le gerarchie restano aperte. */
-  if(s>=12&&!((p.coachTrust??60)<50&&!(typeof window!=='undefined'&&window.__CPM_NO_G3095)))return{band:"fermo",msg:"Il mister ti considera un punto fermo: sei tra i titolari, ma dovrai confermarti ogni settimana."+rival,fx:{trust:2,morale:2}};
+  if(s>=12&&!((p.coachTrust||60)<50&&!(typeof window!=='undefined'&&window.__CPM_NO_G3095)))return{band:"fermo",msg:"Il mister ti considera un punto fermo: sei tra i titolari, ma dovrai confermarti ogni settimana."+rival,fx:{trust:2,morale:2}};
   if(s>=5)return{band:"vicino",msg:"Sei vicino ai titolari: le gerarchie sono aperte e le deciderà il campo."+rival,fx:{trust:1,morale:1}};
   if(s>=-2)return{band:"alternativa",msg:"Lo staff tecnico ti considera una valida alternativa: sfrutta ogni occasione."+rival,fx:{}};
   if(s>=-8)return{band:"indietro",msg:"Parti leggermente indietro nelle gerarchie: il mister vuole osservarti nelle prime settimane."+rival,fx:{morale:-1}};

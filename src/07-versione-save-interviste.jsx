@@ -1522,8 +1522,8 @@ function pickInterviewByCtx(p,matchResult=null,escludi183=null){/* [giro 183] es
   if((p.age||18)>29)ctx.add("veteran");
   if((p.proStatus||"u18")==="u18")ctx.add("u18");
   if((p.proStatus||"u18")==="pro")ctx.add("pro");
-  if((p.coachTrust??60)>=80)ctx.add("high_trust");
-  if((p.coachTrust??60)<40)ctx.add("low_trust");
+  if((p.coachTrust||60)>=80)ctx.add("high_trust");
+  if((p.coachTrust||60)<40)ctx.add("low_trust");
   if((p.popularity||20)>=75)ctx.add("high_popularity");
   if(((typeof leagueGoalsOf==="function")?leagueGoalsOf(p):(p.goals||0))>=8)ctx.add("top_scorer");/* [7.161.0 M5] gol di LEGA (non tutte le competizioni) e soglia da vero bomber */
   // [7.1.3 collaudo PO «non era una partita in trasferta! tutto deve avere un senso ed una logica»] alcune domande
@@ -2446,7 +2446,7 @@ function pubblica853(p,tono){try{
   const post={sn:q.sn,wk:q.wk,opp:q.opp,hs:q.hs,as:q.as,tono,txt:w.txt,comm:w.comm,d,fx};
   const logT=tono==="polemico"?"Il mister e lo spogliatoio non hanno gradito il tuo post.":tono==="umile"?"La società apprezza il tuo post: è l'immagine che vuole dare.":"Il tuo post carica l'ambiente.";
   return{...p,
-    coachTrust:clamp((p.coachTrust??60)+(fx.coachTrust||0),0,100),
+    coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),
     teamChemistry:clamp((p.teamChemistry||60)+(fx.teamChemistry||0),0,100),
     morale:clamp((p.morale||70)+(fx.morale||0),0,100),
     value:Math.max(0.5,(p.value||0.8)+(fx.value||0)),

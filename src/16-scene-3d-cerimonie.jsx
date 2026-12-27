@@ -10016,7 +10016,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   const headline=getSeasonHeadline(playerStats.goals||0,playerStats.assists||0,playerPos,isChampion,isRelegated,_extraNarr100);
   // Sprint 100: pick contextual coach dialog
   const _coachResult100=classeMister155({isChampion,euroChamp:!!euro?.champion,isRelegated,isPromoted,cupChamp:!!player.cup?.champion,top:playerPos<=numTeams/2});/* [7.421.0 collaudo PO — screenshot fine S.19] IL MISTER NON SAPEVA DELL'EUROPA: la classificazione non aveva la voce «euro» — dopo una CHAMPIONS VINTA (senza scudetto) cadeva su «good» e diceva «Stagione discreta... puntiamo piu' in alto». Il presidente celebrava, il mister sminuiva: due voci dalla stessa serata che non si erano parlate. */
-  const _ct100=player.coachTrust??50;
+  const _ct100=player.coachTrust||50;
   const _cs100=player.coach?.style||null;
   const _coachPool100=poolMister155(_coachResult100,_ct100,_cs100,playerStats.matches||0);
   const _coachLine100=(_coachPool100.length>0?_coachPool100:SEASON_END_COACH.filter(d=>d.result===_coachResult100||d.result==="any"))[hashStr((player.name||"x")+String(season||1))%Math.max(1,(_coachPool100.length||1))];

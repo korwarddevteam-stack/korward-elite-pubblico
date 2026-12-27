@@ -763,7 +763,7 @@ if(typeof window!=='undefined'){window.panchinaAgente2385=panchinaAgente2385;win
    popolarita' solo la prima volta in quel club; la fiducia del mister no, la decidono i risultati (giro 2099). `vita2384` {id,s}: campo opzionale. Rosso window.__CPM_NO_G2384: niente tasto. */
 function _no2384(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2384;}catch(_e){return false;}}
 function propostaRinnovo2384(p){
-  const role=(typeof calcSquadRole==="function")?calcSquadRole(p):null,trust=p.coachTrust??60;
+  const role=(typeof calcSquadRole==="function")?calcSquadRole(p):null,trust=p.coachTrust||60;
   const sog=sogliaRifiuto1008(p);/* [giro 1008] coi rapporti molto tesi col presidente il club non tratta gia' sotto 48 */
   const tiepida=role==="riserva"&&trust<52;
   if(trust<sog||tiepida)return{rifiuta:true,pres1008:trust>=40&&sog>40&&!tiepida,baseWage:(p.contract&&p.contract.wage)||0};
@@ -1035,7 +1035,7 @@ function agentAdvice(p,ag){
   const arch=a?AGENT_ARCH_BY_ID(a.arch||a.id):null;
   const bias=(arch&&arch.bias)||{mercato:0,soldi:0,sponsor:0,restare:0};
   const m=+_p.matches||0,g=+_p.goals||0,as=+_p.assists||0;
-  const mor=+_p.morale||50,trust=+_p.coachTrust??50,pop=+_p.popularity||0;
+  const mor=+_p.morale||50,trust=+_p.coachTrust||50,pop=+_p.popularity||0;
   const wage=(_p.contract&&+_p.contract.wage)||0,val=+_p.value||0;
   /* «gioca poco ma rende bene» (§11): il rendimento si giudica sui contributi PER PARTITA, non
      sul totale — altrimenti chi gioca poco sembra sempre scarso. */

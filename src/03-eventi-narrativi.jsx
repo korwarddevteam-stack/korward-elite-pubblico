@@ -595,7 +595,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🎓 Resto un'ora con lui",ef:{chem:6,coachTrust:5,fatigue:6}},
     {txt:"⏱ Non oggi",ef:{fatigue:-2,chem:-2}},
   ]},
-  {id:"wi_intervista_scomoda",cat:"tensione",cond:p=>(p.coachTrust??70)<55/* [7.472.0] «il mister ti sta usando male» e' una provocazione che regge solo se il mister davvero non ti sostiene: qui il contesto NON e' la prestazione (quella e' _criticaOk) ma il rapporto col tecnico */,txt:"Un giornalista ti stuzzica: «Il mister ti sta usando male, non trovi?» La risposta finirà in prima pagina.",choices:[
+  {id:"wi_intervista_scomoda",cat:"tensione",cond:p=>(p.coachTrust||70)<55/* [7.472.0] «il mister ti sta usando male» e' una provocazione che regge solo se il mister davvero non ti sostiene: qui il contesto NON e' la prestazione (quella e' _criticaOk) ma il rapporto col tecnico */,txt:"Un giornalista ti stuzzica: «Il mister ti sta usando male, non trovi?» La risposta finirà in prima pagina.",choices:[
     {txt:"🔥 Dico quello che penso",ef:{popularity:9,coachTrust:-10,morale:4}},
     {txt:"🧊 Glissa con diplomazia",ef:{coachTrust:5,popularity:-2}},
   ]},
@@ -793,7 +793,7 @@ const WEEKLY_IMPULSES=[
   ]},
   {id:"wi_vice_infortunato",cat:"leadership",cond:p=>{/* [7.161.0 M1] «guida il gruppo» non si chiede a una riserva sfiduciata o a un 17enne · [7.470.0 collaudo PO «prematuro»] NE' A CHI E' APPENA ARRIVATO. La guardia guardava solo la FIDUCIA DEL MISTER, che a un nuovo acquisto parte gia' a 60-70: bastava essere professionista per farsi chiedere di guidare il gruppo alla SECONDA settimana in un club nuovo — lo screenshot del PO e' S.3 W.2. Guidare un gruppo e' una questione di ANZIANITA', e il dato c'e' gia': le stagioni con questo club nella `history` (la stessa misura con cui si diventa «bandiera», r.~29106). Ora serve almeno una stagione piena qui E aver passato le prime settimane — a meno di essere il CAPITANO, che il grado ce l'ha per definizione. */
     if((p.proStatus||"u18")!=="pro")return false;
-    if(!((p.coachTrust??60)>=60||p.isCaptain))return false;
+    if(!((p.coachTrust||60)>=60||p.isCaptain))return false;
     if(p.isCaptain)return true;
     const _cid=p.club&&p.club.id;
     const _st=(p.history||[]).filter(h=>h&&h.clubId===_cid).length;
@@ -856,7 +856,7 @@ const WEEKLY_IMPULSES=[
     {txt:"🎯 Resto concentrato e in silenzio",ef:{mentalità:1,form:4,fatigue:-3}},
     {txt:"😰 Ammetto di essere un po' teso",ef:{mentalità:1,coachTrust:4,morale:-4}},
   ]},
-  {id:"wi_figlia_mister",cond:_cx154(p=>(p.coachTrust??60)>=65/* «papa' parla sempre di te»: il mister ti stima davvero */),cat:"personale",txt:"La figlia del mister ti ferma dopo l'allenamento: «Papà parla sempre di te. Sei il suo preferito.»",choices:[
+  {id:"wi_figlia_mister",cond:_cx154(p=>(p.coachTrust||60)>=65/* «papa' parla sempre di te»: il mister ti stima davvero */),cat:"personale",txt:"La figlia del mister ti ferma dopo l'allenamento: «Papà parla sempre di te. Sei il suo preferito.»",choices:[
     {txt:"😊 «È un onore. Gli sarò sempre grato.»",ef:{coachTrust:9,morale:8}},
     {txt:"😅 Ridi imbarazzato e cambi argomento",ef:{morale:4}},
   ]},
@@ -889,7 +889,7 @@ const WEEKLY_IMPULSES=[
     {txt:"✈️ Li porto in tribuna d'onore",ef:{bank:-6000,morale:9}},
     {txt:"📞 Li sento al telefono, ora no",ef:{morale:2,fatigue:-2}},
   ]},
-  {id:"wi_infortunato_posto",cat:"tensione",seg:{da:"wi_vice_infortunato",c:0,min:3,max:10,spo:1}/* [giro 775 · PO-1025] il compagno che rientra e' il vice-capitano che si era fatto male («Il vice-capitano si fa male»), quando al suo posto hai preso tu le responsabilita' (scelta 0: e' per questo che teme di non ritrovare il posto): esce 3-10 settimane dopo, una volta per infortunio, nello stesso club. Prima bastava la fiducia del mister: nessun compagno infortunato dietro. Rosso __CPM_NO_G775 = condizione di prima */,cond:p=>(no775()||segOk154("wi_infortunato_posto",p))&&(p.coachTrust??60)>=60/* [7.472.0] si chiede una parola a chi UNA PAROLA CE L'HA: se il mister non ti ascolta, questa richiesta non arriverebbe mai a te */,txt:"Il vice-capitano sta rientrando dall'infortunio e teme di non ritrovare il posto. Ti chiede di spendere una parola per lui col mister.",choices:[
+  {id:"wi_infortunato_posto",cat:"tensione",seg:{da:"wi_vice_infortunato",c:0,min:3,max:10,spo:1}/* [giro 775 · PO-1025] il compagno che rientra e' il vice-capitano che si era fatto male («Il vice-capitano si fa male»), quando al suo posto hai preso tu le responsabilita' (scelta 0: e' per questo che teme di non ritrovare il posto): esce 3-10 settimane dopo, una volta per infortunio, nello stesso club. Prima bastava la fiducia del mister: nessun compagno infortunato dietro. Rosso __CPM_NO_G775 = condizione di prima */,cond:p=>(no775()||segOk154("wi_infortunato_posto",p))&&(p.coachTrust||60)>=60/* [7.472.0] si chiede una parola a chi UNA PAROLA CE L'HA: se il mister non ti ascolta, questa richiesta non arriverebbe mai a te */,txt:"Il vice-capitano sta rientrando dall'infortunio e teme di non ritrovare il posto. Ti chiede di spendere una parola per lui col mister.",choices:[
     {txt:"🤝 Parlo col mister: se lo merita",ef:{chem:6,coachTrust:-2}},
     {txt:"😤 Il posto se lo riprende in campo",ef:{coachTrust:4,chem:-5}},
   ]},/* [7.472.0 collaudo PO «strana richiesta»] LA PREMESSA ERA STRANA, NON IL MOMENTO. Un compagno che
@@ -2016,7 +2016,7 @@ function primoTrofeoFresco1488(p){if(typeof window!=='undefined'&&window.__CPM_N
   const t=(p.trophies||[])[0];if(!t)return false;const s=p.season||1,w=p.week||1,ts=t.season||0;return ts===s||(ts===s-1&&w<=8);}
 function careerPhase(p){try{
   if(!p||(p.proStatus||"u18")!=="pro")return "astro";
-  const age=p.age||18,pop=p.popularity||20,role=p.squadRole||"rotazione",trust=p.coachTrust??60;
+  const age=p.age||18,pop=p.popularity||20,role=p.squadRole||"rotazione",trust=p.coachTrust||60;
   const cid=p.club&&(p.club.id||p.club.n);
   const clubSeasons=((p.fanLegend||[]).find(f=>f&&f.clubId===cid)||{}).seasons||0;
   /* [7.161.0 M2] priorità riviste dal super-test: la LOTTA vince anche sul giovane (un 21enne riserva in crisi
@@ -2060,7 +2060,7 @@ const VITA_EVENTS=[
   {id:"vita_scherzo_scarpe",cat:"squadra",r:"c",cond:p=>no352()||veterano352(p)||giovane352(p)||(nuovo352(p)&&eta352(p)<=27)/* [giro 352 PO-613] la vittima e' il giovane o il nuovo arrivato; il trentenne e' il veterano */,txt:p=>(!no352()&&veterano352(p))?"🧦 Il ragazzo salito dalla Primavera trova gli scarpini appesi alla traversa. Tu fischietti innocente: la tradizione l'hai portata tu, anni fa. Domani lo aiuti a scegliere la sua prima vittima.":"🧦 Trovi gli scarpini appesi alla traversa. Il veterano fischietta innocente. La tradizione va rispettata: domani tocca a te scegliere la vittima.",ef:{morale:4}},
   {id:"vita_consiglio_veterano",cat:"squadra",r:"c",cond:p=>no352()?((p.ovr||60)<78):(((p.ovr||60)<78&&giovane352(p)&&!p.isCaptain)||veterano352(p))/* [giro 352 PO-613] il consiglio lo riceve il giovane; il trentenne lo da' */,txt:p=>(!no352()&&veterano352(p))?"🎙️ A fine allenamento trattieni il ragazzo nuovo: «Guarda meno il pallone e più lo spazio. Il resto viene da sé.» Annuisce serio. Te l'aveva detto il tuo primo capitano.":"🎙️ Il capitano ti trattiene a fine allenamento: «Guarda meno il pallone e più lo spazio. Il resto viene da sé.» Te lo scrivi mentalmente.",ef:{form:3,morale:4}},
   {id:"vita_aiuto_compagno",cat:"squadra",r:"r",cond:p=>_no190("A")||(p.proStatus||"u18")==="pro",/* [giro 190 G181-01] «il ragazzo della Primavera» lo racconta chi non e' piu' della Primavera */txt:"🤝 Il ragazzo della Primavera ti chiede di restare dopo l'allenamento per i tiri. Un'ora dopo segna il suo primo gol in partitella e corre ad abbracciare TE.",ef:{morale:6,coachTrust:4},mem:"Il giorno in cui hai fatto da maestro"},
-  {id:"vita_sale_pranzo",cat:"squadra",r:"c",cond:p=>(p.coachTrust??60)<60,txt:"😠 Il tuo concorrente di reparto non ti passa il sale a pranzo da tre giorni. La panchina pesa a tutti — ma il sale, dai.",ef:{morale:-3}},
+  {id:"vita_sale_pranzo",cat:"squadra",r:"c",cond:p=>(p.coachTrust||60)<60,txt:"😠 Il tuo concorrente di reparto non ti passa il sale a pranzo da tre giorni. La panchina pesa a tutti — ma il sale, dai.",ef:{morale:-3}},
   {id:"vita_gruppo_meme",cat:"squadra",r:"c",cond:p=>(p.popularity||20)>=40,txt:"📱 Il gruppo squadra è pieno di meme sulla tua ultima intervista. Il migliore lo ha fatto il magazziniere. Lo salvi anche tu.",ef:{morale:4,popularity:2}},
   {id:"vita_karaoke",cat:"squadra",r:"r",fest:true,txt:"🎤 Serata karaoke d'iniziazione per i nuovi: uno stona così tanto che il mister, di passaggio, applaude per pietà. Il video resta nel gruppo per sempre.",ef:{morale:6,chem:3},mem:"La serata karaoke passata alla storia"},
   // ---- SOCIAL, MEDIA E TIFOSI ----
@@ -2242,7 +2242,7 @@ const CAREER_MOMENTS=[
       ventenne arrivato da poco, che capitano non poteva esserlo per definizione. La fascia si assegna (7.5.0)
       a chi ha 27 anni, 130 presenze, fiducia ≥90 e OVR ≥80: la CANDIDATURA mancata deve stare appena sotto
       quella soglia, non a metà strada dall'esordio. */
-   trigger:(p)=>p.proStatus==="pro"&&(p.coachTrust??60)>=75&&!p.isCaptain&&(p.season||1)>=5&&(p.age||18)>=26&&(p.totalMatches||0)>=110&&["titolare","leader"].indexOf(p.squadRole||"")>=0,
+   trigger:(p)=>p.proStatus==="pro"&&(p.coachTrust||60)>=75&&!p.isCaptain&&(p.season||1)>=5&&(p.age||18)>=26&&(p.totalMatches||0)>=110&&["titolare","leader"].indexOf(p.squadRole||"")>=0,
    prob:0.04,
    txt:"👕 Il mister annuncia il nuovo capitano. Non sei tu. Ti guarda negli occhi: «So cosa stai pensando. Dimostrami che ho sbagliato.»",
    choices:[
@@ -2351,7 +2351,7 @@ const CAREER_MOMENTS=[
    ]},
   // ── TITOLARE (affermato) ──
   {id:"cm_tit_leader_designato",name:"Il Leader Designato",phase:"titolare",tier:"raro",
-   trigger:(p)=>careerPhase(p)==="titolare"&&(p.coachTrust??60)>=70&&!p.isCaptain&&(p.totalMatches||0)>=60&&(p.squadRole||"rotazione")!=="riserva"&&(p.squadRole||"rotazione")!=="primavera"/* [7.161.0 M2] «sei il prossimo leader» mai a un panchinaro */,
+   trigger:(p)=>careerPhase(p)==="titolare"&&(p.coachTrust||60)>=70&&!p.isCaptain&&(p.totalMatches||0)>=60&&(p.squadRole||"rotazione")!=="riserva"&&(p.squadRole||"rotazione")!=="primavera"/* [7.161.0 M2] «sei il prossimo leader» mai a un panchinaro */,
    prob:0.10,
    txt:"🧭 Nello spogliatoio qualcosa è cambiato: i giovani ti cercano, il mister ti ascolta. «Tu sei il prossimo leader di questo gruppo. Prenditelo.»",
    choices:[
@@ -2535,7 +2535,7 @@ function registra873(p,ev){try{if(no873()||!ev||!ev.pres873||!PROM873[ev.pres873
 function scadute873(p){if(no873()||!p||!Array.isArray(p.promPres873))return[];const sn=p.season||1,wk=p.week||1;
   return p.promPres873.filter(x=>x&&x.esito==null&&PROM873[x.t]&&(x.s<sn||wk>=x.scad));}
 /* verifica sui fatti e applica: ritorna i campi da scrivere e le righe di diario (puro) */
-function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;let mor=p.morale||70,tr=p.coachTrust??60;const righe=[];
+function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;let mor=p.morale||70,tr=p.coachTrust||60;const righe=[];
   const _buono1008=rapporto1008(p)>=30;let _d1008=0;/* [giro 1008] */
   const L=p.promPres873.map(x=>{if(!due.includes(x))return x;
     if(!no1606()&&x.cid&&x.cid!==cid1008(p))return{...x,esito:"decaduta",wE:p.week||1,sE:p.season||1};/* [giro 1606] la promessa era del presidente del club che hai lasciato: decade in silenzio, niente «ha mantenuto la parola» del club nuovo */
@@ -2561,14 +2561,14 @@ function risolvi873(p){try{const due=scadute873(p);if(!due.length)return null;le
 const no875=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G875;
 const SCELTE875=[
   {k:"cessione",l:"🚪 Chiedi la cessione",d:"In lista trasferimenti · fiducia del mister −8 · popolarità −2 · morale +3",
-    fx:(p)=>({transferListed:true,coachTrust:clamp((p.coachTrust??60)-8,0,100),popularity:clamp((p.popularity||20)-2,0,100),morale:clamp((p.morale||70)+3,0,100)}),
+    fx:(p)=>({transferListed:true,coachTrust:clamp((p.coachTrust||60)-8,0,100),popularity:clamp((p.popularity||20)-2,0,100),morale:clamp((p.morale||70)+3,0,100)}),
     txt:()=>"🚪 Promessa mancata: hai chiesto la cessione. Sei in lista trasferimenti."},
   {k:"conferenza",l:"🎙️ Parlane in conferenza",d:"Popolarità +4 · morale +4 · fiducia −3 · rischio multa (metà stipendio settimanale)",
-    fx:(p)=>{const m=multa875(p);return{popularity:clamp((p.popularity||20)+4,0,100),morale:clamp((p.morale||70)+4,0,100),coachTrust:clamp((p.coachTrust??60)-3,0,100),
+    fx:(p)=>{const m=multa875(p);return{popularity:clamp((p.popularity||20)+4,0,100),morale:clamp((p.morale||70)+4,0,100),coachTrust:clamp((p.coachTrust||60)-3,0,100),
       ...(m>0?{bankBalance:Math.max(0,Math.round((p.bankBalance||0)-m))}:{})};},
     txt:(p)=>{const m=multa875(p);return m>0?`🎙️ Hai detto tutto in conferenza. Il club non gradisce: multa di ${Math.round(m).toLocaleString("it-IT")} €.`:"🎙️ Hai detto tutto in conferenza. Il club incassa in silenzio: nessuna multa.";}},
   {k:"resta",l:"🫡 Resta a guidare la squadra",d:"Fiducia del mister +5 · intesa con la squadra +4 · morale −2",
-    fx:(p)=>({coachTrust:clamp((p.coachTrust??60)+5,0,100),teamChemistry:clamp((p.teamChemistry||60)+4,0,100),morale:clamp((p.morale||70)-2,0,100)}),
+    fx:(p)=>({coachTrust:clamp((p.coachTrust||60)+5,0,100),teamChemistry:clamp((p.teamChemistry||60)+4,0,100),morale:clamp((p.morale||70)-2,0,100)}),
     txt:()=>"🫡 Promessa mancata, ma resti al tuo posto: lo spogliatoio lo nota."},
 ];
 /* multa della conferenza: 0 o meta' dello stipendio settimanale, tiro seedato (solo collaudo: window.__CPM_MULTA875 = true/false) */
@@ -2877,7 +2877,7 @@ function chiudi3087(p,ids){const S=p.season||1,C=colloquio3087(p),som={};const a
   return q;}
 function getPresidentOpeningQuote(player){
   const s=player.season||1;
-  const ct=player.coachTrust??50;
+  const ct=player.coachTrust||50;
   const pop=player.popularity||0;
   const isFirstSeason=s<=1;
   /* [giro 721 · PO-951 · decisione PO 07/12 21:01 «Nel palmarès, non al club»] la Coppa Nazionale e il titolo europeo vinti col
