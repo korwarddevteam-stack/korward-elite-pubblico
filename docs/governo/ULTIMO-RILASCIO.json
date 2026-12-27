@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.778",
-  "precedente": "7.999.777",
-  "quando": "2026-12-27T19:26:34Z",
+  "versione": "7.999.779",
+  "precedente": "7.999.778",
+  "quando": "2026-12-27T19:38:14Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giro 3214: nella festa dopo il gol il compagno accanto mette la mano sulla spalla dell'eroe e due compagni che si incrociano non si scambiano piu' di posto in un lampo, e sul gol subito la telecamera arriva in tempo sulla porta; giro 3219: al tetto dei 12 s il campo 2D resta finche' la scena 3D si vede, niente stacchi neri (su un telefono carico il campo puo' restare fino a 25 s invece di 12); giri 3255, 3261, 3262: dopo il calcio nessun avversario passa dentro l'eroe, su passaggio e cross il marcatore non e' disegnato addosso al pallone e dopo un lancio la gamba si ferma all'anca; giro 3256: fuori dal campo le persone non inquadrate non si disegnano piu' (meno lavoro grafico in spogliatoio, presentazione e ritiro)",
+  "nota": "giri 3243-3244: quando in Nazionale c'e' un compagno o un ex compagno di club convocato con te il gioco lo racconta, e anche i nuovi acquisti di un ex compagno (spegnimenti __CPM_NO_G3243 e __CPM_NO_G3244)",
   "data": "2026-12-21T12:10:00Z"
 }

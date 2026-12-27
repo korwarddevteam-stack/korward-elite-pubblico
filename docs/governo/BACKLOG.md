@@ -1430,6 +1430,8 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3488 | 27/12 | giro 3261: marcatore non addosso al pallone | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
 | PO-3489 | 27/12 | giro 3262: gamba ferma all'anca dopo il lancio | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
 | PO-3498 | 27/12 | giro 3271: dove va l'attesa del velo (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3470 | 27/12 | giro 3243: compagni e ex compagni convocati in Nazionale | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
+| PO-3471 | 27/12 | giro 3244: nuovo acquisto di un ex compagno | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
