@@ -4565,6 +4565,12 @@ function ThreeMatchView(props){
        scheda grafica restava sotto i 20 al secondo. Ora si misura il tempo del conto (dall'inizio del ciclo alla fine del disegno) contro il
        tempo del fotogramma: se il conto ne occupa piu' dell'80% la definizione non scende; se ne occupa meno di meta' e si e' ancora sotto 20 al
        secondo a 1,0, c'e' un ultimo gradino a 0,75, che risale come gli altri. Un telefono sopra 24 non cambia. Rosso __CPM_NO_G3045. */
+    /* [giro 3142 · PO-3369, Antonio 27/12 «Sbaglio o la qualita' del 3d e' minore e piu' scattosa?», foto dell'inno con la batteria all'8%] LA DEFINIZIONE
+       NON SCENDE SOTTO 1,0 E TORNA SU A 30 AL SECONDO. Nella foto il 3D era disegnato a ~260-300 punti di larghezza su 412: il gradino 0,75 del giro 3045.
+       E una volta scesa non tornava piu': la risalita del 547 voleva 45 fotogrammi al secondo, che un telefono da 30-40 non fa mai, e dal 3045 la
+       partita dopo riparte dalla definizione dell'ultima, quindi un momento di telefono lento (batteria, caldo) restava per tutta la seduta.
+       Ora: pavimento 1,0 sempre (niente gradino 0,75) e la soglia di «fluido» per risalire e' 30 al secondo (lento resta sotto 24: isteresi 24/30, e
+       l'attesa raddoppiata del 547 contro l'altalena resta). Rosso __CPM_NO_G3142 = come la 768. Guardiano pixel-3142. */
     try{if(typeof inizio1632==='function')inizio1632();}catch(_e1632){}/* [giro 1632] la qualita' della partita si fissa all'apertura della scena */
     const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4,t0:0,js:0,conto:0,fermato:0};
     try{if(typeof window!=='undefined')window.__CPM_ADA547=_a547;}catch(_e547){}
@@ -4576,8 +4582,8 @@ function ThreeMatchView(props){
       const A=_a547;let fx=raw;if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FT547>0)fx=+window.__CPM_FT547;/* solo collaudo: tempo del fotogramma dichiarato dalla sonda (il banco headless non ha un telefono fluido); le durate restano in tempo vero */
       A.ft=A.ft*0.9+fx*0.1;
       const _o45=!(typeof window!=='undefined'&&window.__CPM_NO_G3045),_t45=performance.now();if(A.t0&&_FINE3045.t>A.t0)A.js=A.js*0.9+(_FINE3045.t-A.t0)/1000*0.1;A.t0=_t45;A.conto=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_CONTO3045!=null)?+window.__CPM_CONTO3045:Math.min(1,A.js/Math.max(1e-4,A.ft));/* quota del fotogramma presa dal conto */
-      const _pav45=_o45&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
-      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<1/45){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
+      const _o42=!(typeof window!=='undefined'&&window.__CPM_NO_G3142);/* [giro 3142] */const _pav45=_o45&&!_o42&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
+      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<(_o42?1/30:1/45)){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
       if(now-A.ult<2000)return;
       if(_o45&&A.lento>=1.5&&A.conto>0.8&&A.pr>_pav45+1e-6){A.fermato++;A.lento=0;}/* lento per il conto: meno pixel non aiutano */
       else if(A.lento>=1.5&&A.pr>_pav45+1e-6){A.pr=Math.max(_pav45,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
@@ -7002,7 +7008,7 @@ function ThreeMatchView(props){
         /* [giro 1109 · PO-1339] i bambini dell'ingresso diventano il bambino vero (modello RenderHub del repo privato, come in reparto e alla
            scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
            root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
-        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
+        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){let _att3184=!window.__CPM_NO_G3184;made.forEach(a=>{a._att3184=()=>_att3184&&!a.rig1108;});const _p3184=loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
           /* [giro 3057 · PO-3284] UN BAMBINO PER VOLTA, E SOLO SE L'INGRESSO C'E' ANCORA. Nascevano tutti in un compito solo appena arrivava il modello:
              380 ms di calcolo (processore x4). Con l'ingresso saltato, o su un telefono lento, cadeva dentro il primo highlight, per corpi che nessuno
              avrebbe visto e che non si liberavano piu' (libera1109 era gia' passato). Rosso __CPM_NO_G3057. */
@@ -7011,7 +7017,11 @@ function ThreeMatchView(props){
           const _fine=()=>{try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}};
           if(_no3057){made.forEach(_uno);_fine();return;}
           if(_dopo()){W.saltati=made.length;return;}
-          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});}}catch(_e){}
+          /* [giro 3184] sotto il velo non si aspetta un giro di disegno fra un bambino e l'altro (sul banco 22 giri non finivano in tempo): un pezzo da
+             40 ms, poi la mano alla pagina. Appena la scena e' scoperta si torna al passo di prima, uno per fotogramma. */
+          if(!window.__CPM_NO_G3184&&window.__CPM_HYPER_COMPILED74!==true){const _vv=()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo();let _i=0;
+            return new Promise(ok=>{const giro=()=>{try{if(!_vv()){ok();return;}const t0=performance.now();while(_i<made.length&&performance.now()-t0<40)_uno(made[_i++]);if(_i<made.length){setTimeout(giro,0);return;}}catch(_e){}_fine();ok();};giro();});}
+          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});_p3184.then(()=>{_att3184=false;});/* modello mancante: si vede il corpo di prima */if(sr.current)sr.current._bimbiP3184=_p3184;/* [giro 3184] la prova del primo fotogramma li aspetta */}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
@@ -7120,7 +7130,11 @@ function ThreeMatchView(props){
           if(_hyperFull){_replaceBenchWithHyper(pkg);try{window.__CPM_HYPER_MASCOT_BUILDER=list=>_replaceMascotsWithHyper(pkg,list);const pending=window.__CPM_HYPER_MASCOT_LIST;if(pending)window.__CPM_HYPER_MASCOT_BUILDER(pending);window.__CPM_HYPER_ASSISTANT_BUILDER=list=>_replaceAssistantsWithHyper(pkg,list);const assistantPending=window.__CPM_HYPER_ASSISTANT_LIST;if(assistantPending)window.__CPM_HYPER_ASSISTANT_BUILDER(assistantPending);}catch(_e){}}
           try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}
           try{if(!(typeof window!=='undefined'&&window.__CPM_NO_WALKHOLD74)){const _vai74=()=>_cedi714(()=>{_t714('prova');if(_a720&&sr.current&&sr.current._provaA720){sr.current._provaA720().then(()=>{try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}},()=>{try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});return;}/* [giro 720] a fette */try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});/* [giro 714] *//* [giro 219] il fotogramma di prova aspetta (al massimo 2,5 s) la copia nascosta del mister: MISURATO su PC che, arrivando dopo, i suoi due programmi si compilavano a ingresso gia' visibile (un compito da 983 ms) */
-            if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219)){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};sr.current._misterP219.then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
+            /* [giro 3184 · PO-3411] I BAMBINI VERI PRIMA DI SCOPRIRE LA SCENA. MISURATO sul banco: se il modello arriva tardi nascevano uno per volta a
+               velo gia' caduto, e per 1,3-2 s i 22 bambini si vedevano col corpo e la testa da adulto rimpiccioliti (il pilota). Ora la prova del primo
+               fotogramma aspetta anche loro, al massimo 2,5 s come il mister: cosi' si prova pure il loro disegno. Rosso __CPM_NO_G3184. */
+            const _q3184=[];if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219))_q3184.push(sr.current._misterP219.catch(()=>{}));if(sr.current&&sr.current._bimbiP3184&&!(typeof window!=='undefined'&&window.__CPM_NO_G3184))_q3184.push(sr.current._bimbiP3184);
+            if(_q3184.length){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};Promise.all(_q3184).then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
           try{window.__CPM_HYPER_CASUAL_STATUS=_cgtraderAjaxReview?'ready-cgtrader-ajax-review':(_cgtraderReview?'ready-cgtrader-review':(_cgtraderSquadReview?'ready-cgtrader-lod2-benchmark':(_cgtraderMixedLodBenchmark?'ready-cgtrader-mixed-lod-benchmark':(_hyperFull?'ready-full':(_hyperIntro?'ready-lineup':'ready')))));}catch(_e){}
         }).catch(error=>{try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}try{window.__CPM_HYPER_CASUAL_STATUS='fallback:'+String(error&&error.message||'load failed');}catch(_e){}try{if(typeof benchFigs!=='undefined'&&benchFigs)benchFigs.forEach(f=>{if(f._nasc293){f.visible=true;f._nasc293=false;}});}catch(_e){}});
       }
@@ -8041,6 +8055,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _mkMascot=(pmesh,kitInt,casa)=>{const c=mkFig(kitInt,1.04);c._mascot196=true;c.visible=false;scene.add(c);_mascots.push({c,p:pmesh,casa:!!casa});};
     _homeMeshes.forEach(m=>_mkMascot(m,_aColInt,true));_awayMeshes.forEach(m=>_mkMascot(m,_hColInt,false));
     try{window.__CPM_HYPER_MASCOT_LIST=_mascots;if(window.__CPM_HYPER_MASCOT_BUILDER)window.__CPM_HYPER_MASCOT_BUILDER(_mascots);}catch(_e){}
+    /* [giro 3184] il modello del bimbo (300 KB) si chiede subito: chiesto alla nascita dei bambini arrivava quando il velo stava gia' cadendo. */
+    try{if(_useGLB&&!window.__CPM_NO_G3184&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&!/^(playing|hl_|ended|ceremony)/.test((propsRef.current&&propsRef.current.matchPhase)||''))loadGLB(URL_BIMBO_LOD1109).catch(()=>{});}catch(_e){}
 
     // Sprint 3D-G3A / 3DV-8 / 3DV-11: bandiere bicolore animate + striscioni sulle curve
     // 3DV-11: _fez = faccia frontale della tribuna (endZ - endD/2) — era calcolato dentro la geometria!
@@ -12580,9 +12596,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          /* [giro 226 PO-491, rosso __CPM_NO_G226] il pallone stava a 1,35u nel verso in cui GUARDA il corpo: fermo l'eroe, restava di
             fianco (misurato 1,4-2,05u dal piede su gi30). Ora sta a 0,85u nel verso della CORSA, e a eroe fermo davanti a lui. */
          if(!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const _v6=sr.current._g226v;_fr6=0.85;if(_v6&&Math.hypot(_v6[0],_v6[1])>1.5){const _l6=Math.hypot(_v6[0],_v6[1]);_fx=_v6[0]/_l6;_fz=_v6[1]/_l6;sr.current._g226d=[_fx,_fz];}else{const _d6=sr.current._g226d||[1,0];_fx=_d6[0];_fz=_d6[1];}}
+         const _vv85=sr.current._g226v;if(_vv85&&!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){const _u=((sr.current._tt85=(sr.current._tt85||0)+aDt)%0.5)/0.5;_fr6=0.72+0.5*clamp((Math.hypot(_vv85[0],_vv85[1])-1.5)/5,0,1)*4*_u*(1-_u);}
          const _cx=hero.position.x+_fx*_fr6,_cz=hero.position.z+_fz*_fr6,_ck=Math.min(aDt*7,1);
+         /* [giro 3200] palla e corsa insieme: l'inseguimento da solo restava indietro di v/7 (a 9 u/s il pallone 0,5 u DIETRO l'eroe). Quando il pallone non e' piu' avanti del suo posto prende anche il passo dell'eroe */
+         if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)&&_vv85&&(ball.position.x-hero.position.x)*_fx+(ball.position.z-hero.position.z)*_fz<_fr6+0.05){ball.position.x+=_vv85[0]*aDt;ball.position.z+=_vv85[1]*aDt;}
          ball.position.x+=(_cx-ball.position.x)*_ck;ball.position.z+=(_cz-ball.position.z)*_ck;
-         ball.position.y+=(0.42-ball.position.y)*Math.min(aDt*6,1);}      else{const _aY=(!isResult&&!P.hlDef&&typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))?null:aerialContactY(P,isHL,isResult,sr.current._preStrike);/* [7.999.26] mentre si sceglie il pallone e' sul piede del crossatore: niente quota di colpo */
+         ball.position.y+=(((typeof window!=='undefined'&&window.__CPM_NO_G3200)?0.42:0.22/* [giro 3200] a terra */)-ball.position.y)*Math.min(aDt*6,1);}      else{const _aY=(!isResult&&!P.hlDef&&typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))?null:aerialContactY(P,isHL,isResult,sr.current._preStrike);/* [7.999.26] mentre si sceglie il pallone e' sul piede del crossatore: niente quota di colpo */
         /* [7.389.0 collaudo PO #87 «il pallone deve essere a terra, tra i piedi dell'eroe, e non a mezza
            altezza all'inizio della scena»] UN PALLONE ADDOSSO A UN UOMO STA AI SUOI PIEDI.
            La riga qui sotto tiene in quota il pallone di una scena AEREA, e il suo argomento e' giusto: se
@@ -14989,7 +15008,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _ceremonyCarpet.rotation.z=_c;}}}
         for(const m of _mascots){const p=m.p;if(!p){continue;}const _hx=Math.sin(p.rotation.y),_hz=Math.cos(p.rotation.y);// "mano nella mano": di lato rispetto al verso di marcia
           const _av911=m.glb911;const _t911=(_av911&&_av911.root)?_av911.root:m.c;/* [7.911.0 C11] il corpo CH38 al posto della figura */
-          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=true;
+          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=!(_av911._att3184&&_av911._att3184());/* [giro 3184] mai il corpo d'adulto rimpicciolito al posto del bambino che sta arrivando */
           _t911.position.set(p.position.x+_hz*0.72,0,p.position.z-_hx*0.72);_t911.rotation.y=p.rotation.y;
           /* [giro 88 PO-294 «i bambini arrivati a destinazione devono stare fermi»] MISURATO (sonda del giro, GLB accesi): il bambino
              seguiva la mano del giocatore (posizione = giocatore + 0,72 di lato, ruotata con la rotazione del giocatore): il giocatore
@@ -17264,7 +17283,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                di palla sull'erba ai piedi di chi doveva STACCARE, più il teleport al crossatore al via del cross.
                Ora la palla segue i piedi del PORTATORE VERO del beat (fromId/toId), e sull'ULTIMO passo verso una
                conclusione AEREA non scende mai a terra (è il cross che sta arrivando: resta in quota, formula sopra). */
-            if(sg.kind==='carry'&&!(bi===tlBuildN-1&&_aerTL!=null)){
+            /* [giro 3200] anche il tratto di DRIBBLING dell'eroe passa di qui: il pallone gli stava sotto il corpo, 0,3 u dietro, per tutto lo scatto. Il sombrero e' in volo e resta suo */
+            const _dr85=sg.kind==='dribble'&&(sg.fromId==='HERO'||sg.toId==='HERO')&&sg.tag!=='orig26'&&(_aerTL==null||_drb1721)&&!(sg.tag==='feint'&&sr.current._fnt39&&sr.current._fnt39.k===P.hlSitKey&&sr.current._fnt39.c==='sombrero')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3200);
+            if(_dr85||sg.kind==='carry'&&!(bi===tlBuildN-1&&_aerTL!=null)){
               const _hid=(typeof sg.toId==='string')?sg.toId:((typeof sg.fromId==='string')?sg.fromId:null);
               const _hm=(_hid==='HERO')?hero:((tlMap&&_hid)?tlMap[_hid]:null);
               if(_hm){
@@ -17369,6 +17390,21 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 ball.position.x=_hm.position.x+Math.cos(_thN382)*0.95;
                 ball.position.z=_hm.position.z+Math.sin(_thN382)*0.95;
                 ball.position.y=0.42;
+                /* [giro 3200 · PO-3427. Rosso __CPM_NO_G3200, guardiano tocchi-corsa-3200] IL PALLONE CONDOTTO STA A TERRA E SI TOCCA. Era appeso a 0,42 u (20 cm sull'erba)
+                   a distanza fissa, e al via saltava dal piede a 0,95 u in un fotogramma col corpo ancora fermo. Ora rotola (0,22), parte dal piede quando il corpo parte
+                   davvero, e a ogni tocco (piede avanti, da mezzo secondo in su) scappa avanti e viene ripreso. Lo spostamento e' relativo al corpo: nessun ritardo da rincorrere. */
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){
+                  const _v85=_cdU0229/Math.max(aDt,1e-3),_n85=sr.current._n798;let q=_hm._q3200;
+                  if(!q||q.f<_n85-1){const ox=(sr.current._f103x!=null?sr.current._f103x:ball.position.x)-_hm.position.x,oz=(sr.current._f103z!=null?sr.current._f103z:ball.position.z)-_hm.position.z,od=Math.hypot(ox,oz);
+                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};}
+                  q.f=_n85;q.v+=(Math.min(_v85,12)-q.v)*Math.min(aDt*8,1);const _r85=clamp((q.v-1.2)/5,0,1);q.tc+=aDt;
+                  if(q.e<1)q.e=Math.min(1,q.e+aDt*clamp(q.v/2.5,0.12,1)/0.3);
+                  let _pr=null;const _a85=(glbAvatars||[]).find(x=>x&&x.proc===_hm&&x._footL&&x._footR);
+                  if(_a85){const R=_a85.root.matrixWorld.elements;for(const b of [_a85._footL,_a85._footR]){const e=b.matrixWorld.elements,w=(e[12]-R[12])*Math.cos(_thN382)+(e[14]-R[14])*Math.sin(_thN382);if(e[13]<0.55&&(_pr==null||w>_pr))_pr=w;}}
+                  const _T85=0.5,_u85=Math.min(q.tc/_T85,1);if(_r85>0&&_u85>=1&&(_pr==null||_pr>0.3||q.tc>0.75)){q.tc=0;q.nt=(q.nt||0)+1;}
+                  let _d85=0.72+(sg.tag==='feint'?0.12:0.55)*_r85*4*_u85*(1-_u85),_t85=_thN382;
+                  if(q.e<1){const e=q.e*q.e*(3-2*q.e);let da=_thN382-q.a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;_t85=q.a0+da*e;_d85=q.d0+(_d85-q.d0)*e;q.tc=Math.min(q.tc,_T85*0.5);}
+                  ball.position.x=_hm.position.x+Math.cos(_t85)*_d85;ball.position.z=_hm.position.z+Math.sin(_t85)*_d85;ball.position.y=0.22;}
                 /* [giro 103 — scena3d-96 D11, pc-gi64-parata 3,5u in 0,05 s, scrittori «buildup-volo+testa» nello stesso fotogramma: il
                    residuo dichiarato dal 7.515] al passaggio volo→conduzione il volo (tappato a 48 u/s dal giro 96a) e' indietro sul piano e
                    la colla recuperava tutto il ritardo in UN fotogramma, a qualunque fps. Ora, solo se il pallone e' lontano dal piede (>1,5u

@@ -23,3 +23,6 @@ Nel rosso di `telecronaca-1545` servono i due interruttori insieme (`G1545` e `G
 
 ## Noto
 `panca-64` è rossa nel braccio verde («schede d'interazione in panchina 1») anche con questo giro spento: non dipende da qui.
+
+## Prova riparata
+`freccia-107` cercava il tasto Pausa dal simbolo, che ora è un disegno: non fermava più il gioco e a volte al 46' si apriva un'azione (un formato diverso ogni volta). Ora gioca l'azione e misura quando il campo torna; nessuna soglia cambiata.
