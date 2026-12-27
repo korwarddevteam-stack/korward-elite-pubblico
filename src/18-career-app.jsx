@@ -3406,6 +3406,11 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),_L=(player.calendar||[]).filter(x=>x&&x.played),_sim=_L.length&&_L[_L.length-1].simulated===true&&typeof _g3016==='function'&&_g3016(),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:_sim?3500:9000);
     return()=>{clearTimeout(a);clearTimeout(b);};},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,player.proStatus]);// eslint-disable-line
+  /* [giro 3227 · PO-3454] «Vai al prossimo momento» puo' fermarsi su un colloquio dopo pochi secondi, prima dei 2 s di quiete della Home: i volti delle persone della
+     carriera si chiedono appena parte la corsa. E il mister che arriva dopo un esonero si prepara quando il club lo annuncia. Rosso __CPM_NO_G3227 */
+  const corre3227=!!(salta163&&salta163.fase==="corsa");
+  useEffect(()=>{if(corre3227&&typeof _g3227==='function'&&_g3227())scaldaPersone3013(player,false);},[corre3227,player.coach&&player.coach.name,player.club&&player.club.id]);// eslint-disable-line
+  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaMister3227!=='function')return;try{const v=sackView(player);if(v&&v.st==="sack")scaldaMister3227(v.newName);}catch(_e){}},[screen,player.week,player.season]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
