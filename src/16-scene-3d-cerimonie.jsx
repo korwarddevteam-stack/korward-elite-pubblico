@@ -18681,6 +18681,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
        Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
     const chi2621=sceltaTifosi2715(seme,nome);
+    const postoFoto3197=(u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);};
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
@@ -18695,7 +18696,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
         if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03])){stato.telefoni++;b.userData.tel1877=tel;}}
-        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;u.tel=b.userData.tel1877||null;delete b.userData.tel1877;bimbi.push(u);yield 1;}};
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;u.tel=b.userData.tel1877||null;delete b.userData.tel1877;bimbi.push(u);if(stato.fase==='foto'&&_g3197())postoFoto3197(u,i);/* [giro 3197] */yield 1;}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -18733,12 +18734,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       _resto1521();
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
-    let tPrev=performance.now(),fot=0,faseOra='fila';
-    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
+    let tPrev=performance.now(),fot=0,faseOra='fila',tPrev3197=tPrev;const T3197=stato.att3197={ms:0};
+    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);const d3197=now-tPrev3197;tPrev3197=now;tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);stato.t0+=_tieni3197(stato,T3197,now-stato.t0,d3197);/* [giro 3197] */const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
       const fase=el<FASE883?'fila':'foto';
       if(fase!==faseOra&&eroe){faseOra=fase;stato.fase=fase;stato.tFoto=now;/* stacco: tutti in posa per la foto */
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
-        if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach((u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
+        if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach(postoFoto3197);}
         else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
       if(stato.f1719)_togli1719(stato.f1719);for(const u of uomini){if(u.tel)_molla1877(u);u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);if(u.tel&&_g1877())_telefono1877(u,stato.w1877||(stato.w1877={}));}
       if(eroe&&stato.f1719){const w=stato.f1719;if(fase==='fila')_firma1719(eroe.av,scene,Math.max(0,el)/1000,w.pen,w);else{w.pen.visible=false;if(_g1023())_spalla1719(eroe.av,[['l',bimbi[1]],['r',bimbi[0]]],w);}}/* [giro 1719] */
@@ -18762,12 +18763,20 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
 }
 /* il velo a tutto schermo: titolo, scena, stacco nero al cambio di tempo, lampo della foto, foto ricordo, «Salta» in alto a destra;
    si chiude da solo dopo DURATA883 (orologio della pagina) */
+/* [giro 3197 · PO-3424] LA FOTO RICORDO ASPETTA TUTTI I TIFOSI. Il velo si alza comunque dopo 10 s (tetto del giro 1029): su un telefono lento in quel momento
+   i tifosi pronti sono 1-5 su 8, la foto partiva lo stesso e chi arrivava dopo restava nella posa della fila, di profilo e fuori posto (misurato: processore x4,
+   velo alzato con 5 tifosi, gli altri tre spuntavano a scena aperta; banco carico, foto con uno o due tifosi e l'eroe abbracciato al vuoto).
+   Ora i due orologi (scena e riquadro) si fermano 0,6 s prima dello stacco finche' i corpi non ci sono tutti, al massimo MAX3197 ms; chi arriva a foto iniziata
+   si mette al suo posto della foto. Con i corpi pronti in tempo non cambia nulla. Rosso window.__CPM_NO_G3197, guardiano autografi-tutti-3197. */
+const MAX3197=9000;
+function _g3197(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3197);}catch(_e){return true;}}
+function _tieni3197(st,o,el,d){if(!st||st.pronta||!(d>0)||el<FASE883-600||(o.ms||0)>=MAX3197||!_g3197())return 0;const k=Math.min(d,el-(FASE883-600),MAX3197-(o.ms||0));o.ms=(o.ms||0)+k;return k;}
 function AutografiScena883({aut,player,onFine}){
   useTema2696("vita");
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
-    const t=setInterval(()=>{off+=_fermoVelo1029(VL);const el=performance.now()-t0-off;ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
+  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now(),TN3197={u:t0};let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
+    const t=setInterval(()=>{off+=_fermoVelo1029(VL);const n3197=performance.now();let el=n3197-t0-off;{const k=_tieni3197(window.__CPM_AUT883,TN3197,el,n3197-TN3197.u);TN3197.u=n3197;off+=k;el-=k;}/* [giro 3197] */ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
   if(!aut)return null;const parola=parolaPop883(aut.gradino);
   return(
     <div data-cpm="autografi883" data-gradino={aut.gradino} style={{position:"fixed",inset:0,zIndex:9998,background:sf2756("#a9d3ee")}}>
