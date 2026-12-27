@@ -1365,6 +1365,12 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3386 | 26/12 | giro 3159: la camera resta sulla porta sul tiro del compagno parato | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
 | PO-3389 | 26/12 | giro 3162: l autista tiene le mani sul volante senza polsi piegati | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
 | PO-3390 | 26/12 | giro 3163: chi cammina nelle scene non scatta piu col ginocchio | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
+| PO-3391 | 26/12 | giro 3164: chi applaude non attraversa le dita dell altra mano | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3392 | 26/12 | giro 3165: sul calcio d angolo di testa l eroe non e tagliato dal quadro | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3393 | 26/12 | giro 3166: dopo l assist la camera resta su chi ha segnato | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3394 | 26/12 | giro 3167: nell esultanza larga nessun avversario tagliato davanti alla camera | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3398 | 26/12 | giro 3171: avvio piu rapido su rete lenta (la carriera sta nel secondo file) | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3399 | 26/12 | giro 3172: l avviso Rete lenta non viene piu coperto | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
