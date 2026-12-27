@@ -28,7 +28,20 @@ const WEB = process.argv.includes('--web');
    dist-web-babel/ (mai in dist-web/, che e' quella che il deploy pubblica). Solo con --web. */
 const BABEL_BROWSER = WEB && process.argv.includes('--babel-browser');
 const DIST = path.join(ROOT, WEB ? (BABEL_BROWSER ? 'dist-web-babel' : 'dist-web') : 'dist');
-const lib = p => fs.readFileSync(path.join(NM, p), 'utf8');
+/* [giro 3082 · PO-3309] IL TESTO DEL PROGRAMMA STA IN MEMORIA A UN BYTE PER CARATTERE. Il motore JavaScript tiene il sorgente a un byte per
+   carattere solo se TUTTI i caratteri stanno sotto 256; ne basta uno fuori (un trattino lungo, un'emoji) e ogni carattere ne occupa due.
+   Misurato sul sito costruito: 9,88 milioni di caratteri nel gioco, 11.140 fuori (emoji, trattini, frecce), piu' uno solo nelle librerie:
+   20,5 MB invece di 10,3, tenuti per tutta la sessione. Qui, solo nella build, quei caratteri diventano \uXXXX: stesse stringhe, stessa
+   logica, nessuna differenza a schermo. Un carattere dopo una barra rovesciata non si puo' riscrivere: la build si ferma e lo dice.
+   Ritirata CPM_NO_G3082=1. Guardiano un-byte-3082. */
+const G3082 = !process.env.CPM_NO_G3082;
+const unByte3082 = (code, chi) => {
+  if (!G3082 || code == null) return code;
+  const male = code.match(/(?:^|[^\\])(?:\\\\)*\\[^\x00-\xff]/);
+  if (male) { console.error(`FATAL [3082]: ${chi}: carattere fuori dai 256 dopo una barra rovesciata: ${JSON.stringify(male[0])}`); process.exit(3); }
+  return code.replace(/[^\x00-\xff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+};
+const lib = p => unByte3082(fs.readFileSync(path.join(NM, p), 'utf8'), p);
 
 const t0 = Date.now();
 let html = fs.readFileSync(SRC, 'utf8');
@@ -50,6 +63,7 @@ if (BABEL_BROWSER) { compiled = null; console.log('--babel-browser: JSX NON trad
    che misura il sito costruito. Ritirata: CPM_DIST_LARGO=1 (codice indentato come prima). */
 else try { compiled = Babel.transform(jsx, { presets: ['react'], compact: !process.env.CPM_DIST_LARGO, comments: false, sourceMaps: false }).code; }
 catch (e) { console.error('FATAL: transpilazione Babel fallita:', e.message); process.exit(1); }
+compiled = unByte3082(compiled, 'gioco');
 if (compiled != null) console.log(`JSX transpilato: ${(Buffer.byteLength(compiled) / 1024) | 0} KB`);
 
 // ---- 1.2 — inline delle librerie locali al posto delle CDN ----

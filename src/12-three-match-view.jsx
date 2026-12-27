@@ -1231,6 +1231,17 @@ function _applauso1582(root,w,t,ph){try{if(!(w>0))return 0;const PB=_ossa1025(ro
    festa-composta: col pugno che spingeva e l'applauso sopra la testa l'alzata arrivava a 0,057 sul tetto di 0,05). Le braccia vanno con l'IK del 1025 (gomito in fuori), il polso torna in linea con
    l'avambraccio e le dita si chiudono (pugno) o restano distese, piegate attorno all'asse del palmo misurato sulle ossa della mano.
    Mano e dita si disfano in testa al fotogramma (_dis1583), omero e avambraccio con _dis1025. Rosso __CPM_NO_G1583. */
+/* [giro 2982 · PO-3209] «cura le scene 3d» (Antonio 26/12). «Fatemi sentire» (orecchie577) teneva le mani aperte a una spanna dalla testa, palme al cielo: non si capiva.
+   Dopo la clip i polsi vanno accanto al viso e le mani, dita in su, stanno dietro le orecchie; gomiti in fuori e bassi. Si disfa con
+   _dis1583 e _dis1025. Rosso __CPM_NO_G2982. */
+function _orecchie2982(root,w){try{if(!(w>0)||(typeof window!=='undefined'&&window.__CPM_NO_G2982))return 0;const T=THREE,PB=_ossa1025(root),BL=_braccio1025(root,'l'),BR=_braccio1025(root,'r');if(!PB||!PB.te||!BL||!BR)return 0;
+  const W=_orecchie2982.W||(_orecchie2982.W={a:new T.Vector3(),b:new T.Vector3(),r:new T.Vector3(),f:new T.Vector3(),up:new T.Vector3(),h:new T.Vector3(),t:new T.Vector3(),p:new T.Vector3(),fa:new T.Vector3(),q:new T.Quaternion()});
+  root.updateMatrixWorld(true);BL.U.getWorldPosition(W.a);BR.U.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(sw<1e-4)return 0;PB.te.getWorldPosition(W.h);PB.te.getWorldQuaternion(W.q);
+  W.up.addVectors(W.a,W.b).multiplyScalar(-0.5).add(W.h).normalize();W.r.subVectors(W.a,W.b);W.r.addScaledVector(W.up,-W.r.dot(W.up)).normalize();root.getWorldQuaternion(W.q);W.f.set(0,0,1).applyQuaternion(W.q);W.f.addScaledVector(W.up,-W.f.dot(W.up)).normalize();
+  let n=0;for(const [B,l,s] of [[BL,'l',1],[BR,'r',-1]]){W.t.copy(W.h).addScaledVector(W.r,s*OR2982.x*sw).addScaledVector(W.up,OR2982.y*sw).addScaledVector(W.f,OR2982.z*sw);W.p.copy(W.r).multiplyScalar(s).addScaledVector(W.up,OR2982.pu).addScaledVector(W.f,OR2982.pf);
+    if(!_ik1025(B,W.t,w,W.p))continue;n++;W.fa.copy(W.up).multiplyScalar(0.9).addScaledVector(W.r,-0.30*s).addScaledVector(W.f,-0.22).normalize();_mano1583(root,l,W.fa,0,w);}
+  return n;}catch(_e){return 0;}}
+const OR2982={x:0.57,y:-0.05,z:0.11,pu:-0.9,pf:0.55};if(typeof window!=='undefined')window.__CPM_OR2982=OR2982;
 let _w1583=null;
 function _dis1583(root){try{const L=root&&root.userData&&root.userData.c1583;if(!L)return;for(const o of L){if(o.p){if(o.p.position.equals(o.po))o.p.position.copy(o.pi);continue;}if(o.b.quaternion.equals(o.qo))o.b.quaternion.copy(o.qi);}L.length=0;}catch(_e){}}
 function _mano1583(root,lato,fa,curl,w){try{const T=THREE,W=_w1583;const u=root.userData;const K='m1583'+lato;let M=u[K];
@@ -23786,7 +23797,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               _a.root.updateMatrixWorld(true);const y0=_a.root.position.y;let kn=1e9,pi=1e9;
               K6.forEach((b,ii)=>{if(!b)return;b.getWorldPosition(v6);const y=v6.y-y0;if(ii<2)kn=Math.min(kn,y);else pi=Math.min(pi,y);});
               if(kn<1e8&&pi<1e8&&S6){const kr=0.075;const basso=Math.min(kn-kr,pi);if(S6.ref==null)S6.ref=Math.min(pi,kn-kr);
-                const giu=Math.max(0,basso-S6.ref);_a.root.position.y=y0-giu;_a.root.updateMatrixWorld(true);
+                /* [giro 2983 · PO-3210] il primo fotogramma del gesto cade DENTRO la corsa, coi piedi staccati: riferimento 0,19 invece di 0,03-0,06, e per tutta l'esultanza le ginocchia
+                   restavano 13-15 cm sopra il prato, con l'ombra staccata. Il riferimento e' quello della pelle che tocca (misurato sui vertici), ed entra col peso del gesto. Rosso __CPM_NO_G2983 */
+                const _n83=typeof window!=='undefined'&&window.__CPM_NO_G2983,giu=_n83?Math.max(0,basso-S6.ref):Math.max(0,basso-Math.min(S6.ref,0.058))*Math.min(1,_a.gestures.ginocchia577.getEffectiveWeight()/0.6);_a.root.position.y=y0-giu;_a.root.updateMatrixWorld(true);
                 if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){const W6=window.__CPM_G1406||(window.__CPM_G1406={n:0,giuMax:0});W6.n++;W6.giuMax=Math.max(W6.giuMax,+giu.toFixed(3));W6.kn=+(kn-giu).toFixed(3);W6.pi=+(pi-giu).toFixed(3);W6.w=+(_a._gw||0).toFixed(2);W6.ref=+S6.ref.toFixed(3);}}}catch(_e1406){}}
             if(_ai===0&&sr.current._ctx152&&typeof window!=='undefined'&&window.__CPM_G152W&&(_CPM_TEST||_SIT_TEST)){try{/* [giro 152 PO-355 «a volte l'eroe vola con le braccia alzate»] testimone per fotogramma: quota del piede piu' basso sopra il prato, posizione, clip e pausa, pesi */
               const W=window.__CPM_G152W;if(W.length<40000){let _f=null;if(_a._footL&&_a._footR){const _v=new THREE.Vector3();_a._footL.getWorldPosition(_v);const _l=_v.y;_a._footR.getWorldPosition(_v);_f=Math.min(_l,_v.y)-(_a.root?_a.root.position.y:0)-(_a._fs203!=null?_a._fs203:0.118);}
@@ -23966,7 +23979,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             if(!_a._h2832)_a._h2832=_altezza7(_a)||1.8;const _k=_a._k2832,_e=_gambeSu1821(_r,_no32?99:0.32*_a._h2832/1.8,_k*_k*(3-2*_k));if(_W32&&_e)_W32.push({n:_a.proc===hero?'eroe':String(_a.proc._num||''),k:+_k.toFixed(2),da:+(_e[0]*1.8/_a._h2832).toFixed(3),a:+(_e[1]*1.8/_a._h2832).toFixed(3)});}}catch(_e2832){if(typeof window!=='undefined')window.__CPM_E2832=String(_e2832&&_e2832.stack||_e2832);}}
         /* [giro 1582] l'applauso batte davvero (vedi _applauso1582): dopo clip e postura, su ogni corpo che suona applauso577 */
         if(glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G1582)){try{const _t82=performance.now()/1000;let _n82=0;for(const _a of glbAvatars){if(!_a)continue;const _r=_a.visualRoot||_a.root;if(!_r)continue;
-          if(_a._ik1582){_dis1583(_r);_dis1025(_r);_a._ik1582=0;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false||(_a._k1711||0)>0.02||_k1711(_a)>0)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
+          if(_a._ik1582){_dis1583(_r);_dis1025(_r);_a._ik1582=0;}if(_a._gName==='orecchie577'&&_a._gAct&&_r.visible!==false){const _d2=_a._gAct.getClip().duration||1,_w2=(_a._gAct.time/_d2-0.12)/0.28;_a._ik1582=_orecchie2982(_r,clamp(_w2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1))||0;continue;}if(_a._gName!=='applauso577'||!_a._gAct||_r.visible===false||(_a._k1711||0)>0.02||_k1711(_a)>0)continue;const _d=_a._gAct.getClip().duration||1;const _w=clamp((_a._gAct.time/_d-0.2)/0.2,0,1)*clamp(_a._gAct.getEffectiveWeight(),0,1);
           if(_w>0.02){_a._ik1582=((typeof window!=='undefined'&&window.__CPM_NO_G1712)?_applauso1582:_applauso1712)(_r,_w,_t82,((_a.proc&&_a.proc._num)||0)*0.9)||0;if(_a._ik1582)_n82++;}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_N1582=(window.__CPM_N1582|0)+_n82;}catch(_e1582){}}
         /* [giro 1584] chi alza il trofeo lo prende per i manici (vedi _alza1584) */

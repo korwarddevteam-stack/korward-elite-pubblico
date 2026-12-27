@@ -18,7 +18,7 @@ const V = {/* nome: [componente, dati, secondi, da che secondo, soglia della tes
   sala: ['SalaStampa1187', { avatarId: 3, club: CLUB, ctx: 'win', jName: 'Laura Benni', eroe: 'Marco Ferrante' }, 22, 0, 0.15, 5, 40],
   zonamista: ['ZonaMista2048', { avatarId: 3, club: CLUB, jName: 'Laura Benni', eroe: 'Marco Ferrante' }, 22, 0, 0.15, 5, 20],
   firma: ['FirmaStage1019', { club: CLUB, tipo: 'trasferimento', nome: 'Marco Ferrante', ...E }, 13, 0, 0.15, 5, 15],
-  brindisi: ['DiscorsoStage2588', { club: CLUB, dati: DISC, ...E, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: COMP, trofei: [] }, 17, 10.5, 0.10, 0, 90],
+  brindisi: ['DiscorsoStage2588', { club: CLUB, dati: DISC, ...E, heroName: 'Marco Ferrante', mister: { name: 'Carlo Bruni' }, compagni: COMP, trofei: [] }, 21, 10.5, 0.10, 0, 90],
   gala: ['GalaStage3D', { beat: 2, heroWins: true, avatarId: 3, seed: 7, act: 0 }, 12],
   sorteggio: ['Sorteggio1021', { forma: 'girone', club: CLUB, avv: [OPP, { ...OPP, id: 'o2', n: 'Sporting Lirea', a: 'SPL' }, { ...OPP, id: 'o3', n: 'FK Dravo', a: 'FKD' }], comp: 'UCL', turno: 'Fase a gironi' }, 1],
   contesta: ['tensione.contesta', null, 1] };
@@ -39,7 +39,7 @@ async function prova(nome, rosso) { const [comp, props, dur, da, soglia, max, mi
   try { await installCdnRoutes(page); await page.addInitScript(r => { Object.assign(window, { __CPM_PRESENT: 1, __CPM_GLB: true, __CPM_TOD: 'night', __CPM_T196ON: 1, __CPM_SCENE2569: 1 }); if (r) for (let i = 3098; i < 3104; i++) window['__CPM_NO_G' + i] = 1; }, rosso); await page.addInitScript(DENTRO);
     await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
     const m = await page.evaluate(([c, p]) => window.__apri3098(c, p), [comp, props || SAVE]); if (m !== true) throw new Error(m); let testo = '';
-    if (nome === 'sorteggio') { await page.waitForFunction(() => /Comincia il sorteggio/.test(document.getElementById('b3098').textContent), null, { timeout: 40000 }); testo = await page.evaluate(() => (document.getElementById('b3098').textContent.match(/Comincia il sorteggio.{0,14}/) || [''])[0]); }
+    if (nome === 'sorteggio') testo = await (await page.waitForFunction(() => (document.getElementById('b3098').textContent.match(/Comincia il sorteggio.{6,14}/) || [''])[0], null, { timeout: 40000 })).jsonValue(); /* letta nello stesso istante in cui compare */
     await page.waitForFunction(() => window.__W3098.t0 != null, null, { timeout: 60000 }); await page.waitForFunction(d => (performance.now() - window.__W3098.t0) / 1000 > d, dur, { timeout: 60000 });
     const w = await page.evaluate(() => ({ c: window.__W3098.c, fig: window.__W3098.fig, eroe: window.__W3098.eroe, tx: window.__TX.length })), B = rosso ? 'rosso' : 'verde'; let ok, t;
     if (nome === 'gala') { const n = Array.isArray(w.fig) ? w.fig.filter(Boolean).length : -1; ok = rosso ? n >= 0 && n < 2 : n === 2; t = `presentatori gia' vestiti quando compaiono ${Math.max(0, n)} su 2`; }
