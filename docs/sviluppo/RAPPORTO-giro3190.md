@@ -6,12 +6,14 @@
 Sonda `misura-3190.mjs` (posizione dei riquadri a ogni fotogramma):
 - 384x758, testo normale: il riquadro della telecronaca passava da 30 a 89 px di altezza a ogni frase (16 cambi in 18 minuti di gioco, fino a 74 px) e stava sopra il campo in 1539 fotogrammi su 1546.
 - 360x640, testo grande: si stringeva anche il campo (2 volte, 32 px).
+- All'apertura di ogni momento la striscia in fondo (gol, energia, voto) spariva col campo ancora in vista: il campo cresceva di 40 px per circa 2,5 secondi.
 - Partita intera: all'intervallo il pannello usciva di scena e l'erba saliva di 132 px, poi riscendeva alla ripresa.
 
 ## Correzione (solo `src/15-live-match.jsx`, rosso `__CPM_NO_G3190`)
 - Telefono in verticale: fascia ad altezza fissa sotto il campo, intestazione sempre presente, testo che comincia sempre nello stesso punto; se una frase non ci sta si riduce il carattere, non cresce il riquadro.
 - «Salienti» e «Salta» dentro la fascia (in panchina e da sostituito «Salienti» sta sopra).
 - La percentuale di energia ha una larghezza fissa.
+- La striscia in fondo resta finché resta il campo.
 - All'intervallo il campo tiene il margine che aveva.
 - Prezzo: il campo è un po' più basso e il volto del telecronista non compare più nella telecronaca 2D.
 
