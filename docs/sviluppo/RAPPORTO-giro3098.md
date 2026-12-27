@@ -24,6 +24,9 @@ Misura: altezza della testa dell'eroe in rapporto al quadro, un campione ogni 0,
 - Rossi gia' con questi giri spenti (stesso esito con gli interruttori): zona-mista-2048 (avambraccio e mano del giornalista), orlo-2049 (mano), sala-1751 (dettaglio in basso).
 - Catena `giro viso-3098`: 18 su 18 verdi.
 
+- Dopo l'unione con main (7.999.758): viso-3098, insieme-3077, dopo-partita-3076, festa-braccia-3114, ritiro-viso-3073, firma-1019, gala-1175, test:logic, save-compat, mappa-unica verdi; memoria-2483 verde (nessuna scena viva; Home 150 e 165 MB dopo la 1ª e 2ª partita, tetto 260). firma-1019 con altre due prove accanto e' uscito rosso una volta (7 tratti di inchiostro contro 8): da solo 21.
+- La catena da 18 e' stata girata prima dell'unione con la 7.999.758.
+
 ## Non fatto
 - Telefono vero non provato.
 - Presidente della firma con volto provvisorio nella foto finale, se non e' gia' pronto: era cosi' anche prima, passato al lavoro sui volti.
