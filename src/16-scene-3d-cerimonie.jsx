@@ -19671,6 +19671,17 @@ if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{w
 if(typeof LUCI1895!=='undefined'){LUCI1895.mare2570={da:[-4,6.5,-3.2],c:[0.1,0,0],r:3.4,o:0.42,y:0.012,alto:2.4,solo:1};}
 if(typeof RESA240!=='undefined'){RESA240.mare2570=[1.475,0.780,0.717];}
 /* chi c'e' davvero: {compagna, figlio:{anni}, padre} */
+/* [giro 3273 · PO-3500, Antonio 27/12 «ottimizza le prestazioni di caricamento delle scene 3D, ci vuole un pò prima che compaiano»] GLI INVITATI DEL
+   MATRIMONIO SONO PRONTI PRIMA. La scena (montaNozze2571) mette in piazza l'eroe, tre compagni (i primi tre di player.teammates) e il padre: nessuno li
+   preparava, e chi non gioca titolare (fuori dagli undici che la Home cuoce) si cuoceva sotto il velo. La scelta «Il matrimonio d'estate» resta in Home per
+   tutta la settimana 1: mentre la si legge i loro volti vanno in fila, con le stesse chiavi che usa la scena (figurina240 su nome + tipo). Rosso
+   window.__CPM_NO_G3273 */
+function _g3273(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3273);}catch(_e){return true;}}
+function invitatiNozze3273(p){const F=(n,t)=>{try{const f=aspettoFigurina225(n,t);return f&&f.file?f:n;}catch(_e){return n;}},L=[(p&&p.name)||'eroe'];
+  ((p&&p.teammates)||[]).filter(x=>x&&x.name).slice(0,3).forEach(x=>L.push(F(x.name,'giocatore')));try{const f=famiglia2570(p);if(f&&f.padre&&f.padre.nome)L.push(F(f.padre.nome,'mister'));}catch(_e){}return L;}
+function scaldaNozze3273(p){try{if(!p||!_g3273()||typeof voltiPronti225!=='function')return null;const L=invitatiNozze3273(p);
+  try{window.__CPM_G3273={L:L.map(x=>typeof x==='string'?x:(x.nome||x.file||'?')),t:performance.now()};}catch(_e){}
+  return voltiPronti225(8000,false).then(()=>{preparaTeste502(L);return L;}).catch(()=>null);}catch(_e){return null;}}
 function famiglia2570(p){const L=(p&&p.life)||{},s=(p&&p.season)||1,st=L.stage||null;let padre=null;try{const d=(typeof padre852==='function')?padre852(p):null;if(d&&d.nome)padre=d;}catch(_e){}
   return {compagna:(st==='coppia'||st==='sposato'||st==='genitore')&&L.name?L.name:null,sposati:st==='sposato'||st==='genitore',figlio:st==='genitore'?{anni:Math.max(0,s-((L.since&&L.since.s)||s))}:null,padre};}
 /* braccio a due ossa per scheletri qualunque (attori Rocketbox): spalla-gomito-polso al punto W, gomito verso il polo */
