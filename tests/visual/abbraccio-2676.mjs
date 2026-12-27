@@ -27,7 +27,7 @@ AV.forEach((a,i)=>{if(!a||a===h||!a.proc||!a.root)return;const m=a.proc;const d=
  r.push(c);});if(window.__G2676R.length<5000)window.__G2676R.push(r);}catch(e){}}requestAnimationFrame(step);})();`;
 function film(gi, seme) {
   const out = `/tmp/abbraccio-2676-${ROSSO ? 'r' : 'v'}-${gi}`; fs.rmSync(out, { recursive: true, force: true });
-  const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '11', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
+  const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '12.2', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
   env.CPM_FLAGS = '__CPM_NO_G2986=0,'/* tarato col 2986 acceso */ + (ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_X');/* [giro 3195] il gioco com'e': prima il verde spegneva il 2677, una scena che nessuno vede */
   try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
   try { return JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) { return []; }

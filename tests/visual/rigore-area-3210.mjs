@@ -23,7 +23,7 @@ function giudica({ nome, L }) {
     const q = f.L.filter(p => (p[0] === 'h' || p[0] === 'a') && ((p[1] >= 32.1 && Math.abs(p[2]) <= 20.16) || Math.hypot(p[1] - X, p[2]) < 9.15));
     if (q.length > maxIntr) maxIntr = q.length; if (q.length) intr.set(f.ph, Math.max(intr.get(f.ph) || 0, q.length));
     corpi = Math.min(corpi, f.L.filter(p => p[0] === 'h' || p[0] === 'a').length);
-    palla = Math.max(palla, Math.hypot(f.b[0] - X, f.b[2]));
+    if (f.ph !== 'hl_result') palla = Math.max(palla, Math.hypot(f.b[0] - X, f.b[2]));/* dopo la scelta il calcio e' il primo spostamento oltre 0,3 u: con i fotogrammi radi del runner un inizio di volo passava per pallone spostato */
     const e = f.L.find(p => p[0] === 'E'); if (e && f.ph !== 'hl_result') { dietro = Math.min(dietro, f.b[0] - e[1]); lato = Math.max(lato, Math.abs(e[2] - f.b[2])); }
   }
   const r = { nome, n, lettura, corpi, intrusi: maxIntr, fasi: [...intr].map(v => v.join(':')).join(' '), palla: +palla.toFixed(2), dietro: +dietro.toFixed(2), lato: +lato.toFixed(2), calcio: via };

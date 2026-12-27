@@ -11461,7 +11461,7 @@ const S94=sr.current;let q94=S94._t1894;
            c'e' sempre; dipende dalla fase di ballArcT, non dal tetto. Ora, sul tiro o colpo di testa fuori, se il pallone non e' sul bersaglio l'arco
            dura UN fotogramma in piu' (stessa regola e stessa chiave del 123, una volta per arco): la scrittura normale (u=1) lo porta sul punto con un
            passo dello stesso ordine dei precedenti. Nessun sorteggio. */
-        if(!_w123&&u>=1&&!_early74&&isResult&&!P.hlDef&&P.hlSuccess===false&&P.hlOutcomeKind==="wide"&&(P.hlType==="shot"||P.hlType==="header")&&_arcSrcX!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G750)){
+        if(!_w123&&u>=1&&!_early74&&isResult&&!P.hlDef&&P.hlSuccess===false&&((P.hlOutcomeKind==="wide"&&(P.hlType==="shot"||P.hlType==="header"))||(P.hlType==="freekick"&&/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!/cross|short/.test(P.hlVariant||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G3211))/* [giro 3211] la punizione respinta rimbalza sul corpo, non un passo prima (0,72 u a 30 fotogrammi al secondo) */)&&_arcSrcX!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G750)){
           const _id750=String(P.hlSitKey)+':w:'+_arcSrcX.toFixed(3)+':'+ballArcDur.toFixed(3);
           if(sr.current._w123!==_id750&&Math.hypot(ball.position.x-ballArcTgtX,ball.position.z-ballArcTgtZ)>0.05){sr.current._w123=_id750;_w123=true;}}
         if((u>=1&&!_w123)||_early74){

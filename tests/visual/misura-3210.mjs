@@ -33,9 +33,9 @@ while (Date.now() - T < +(E.CPM_TETTO || 560000)) {
   const tx = s.c && s.c.t || '', mio = KIND === 'pen' ? /RIGORE|dischetto/i.test(tx) : KIND === 'foul' ? /punizione/i.test(tx) : /angolo|corner/i.test(tx);
   if (!prov && s.ph === 'playing' && s.m >= MIN) prov = await page.evaluate(k => { try { window.__CPM_MOTORE_OBJ().chiedi.piazzato({ lato: 'home', kind: k, x: k === 'pen' ? 89 : k === 'foul' ? 77 : 99, y: k === 'corner' ? 98 : 50, batt: k === 'corner' ? undefined : 21 }); return true; } catch (e) { return false; } }, KIND);
   const k = s.ph + '|' + tx; if (k !== ultimo) { if (/^hl_/.test(s.ph) || s.ph === 'playing') console.log(`${s.m}' ${s.ph} «${tx.slice(0, 60)}»`); ultimo = k; tph = Date.now(); if (FOTO && mio && /^hl_/.test(s.ph)) { fs.mkdirSync(FOTO, { recursive: true }); await page.screenshot({ path: `${FOTO}/${s.m}-${s.ph}.jpg`, type: 'jpeg' }); } }
-if (mio && s.ph === 'hl_result') scelto = scelto || 1; if (scelto && s.ph === 'playing') { fine = 'visto'; break; }
+  if (mio && s.ph === 'hl_result') scelto = scelto || 1; if (scelto && s.ph === 'playing') { fine = 'visto'; break; }
   if (s.ph === 'ended') { fine = 'ended'; break; }
-  if (s.ph === 'hl_choose' && s.n && Date.now() - tph > (mio ? 4000 : 200)) { if (mio) { if (FOTO) await page.screenshot({ path: `${FOTO}/${s.m}-scelta-tardi.jpg`, type: 'jpeg' }); scelto = Date.now(); } await page.evaluate(() => window.__CPM_RESOLVE(0)); }
+  if (s.ph === 'hl_choose' && s.n && Date.now() - tph > (mio ? 4000 : 200) && (!mio || Date.now() - tph > 90000 || await page.evaluate(() => window.__W3210.filter(f => f.ph !== 'hl_result').length) >= 16)) { if (mio) { if (FOTO) await page.screenshot({ path: `${FOTO}/${s.m}-scelta-tardi.jpg`, type: 'jpeg' }); scelto = Date.now(); } await page.evaluate(() => window.__CPM_RESOLVE(0)); }
   await sleep(100);
 }
 const DBG = await page.evaluate(() => window.__DBG3210 || []); if (E.CPM_DBG) fs.writeFileSync(E.CPM_DBG, JSON.stringify(DBG)); const W = await page.evaluate(() => window.__W3210), err = await page.evaluate(() => window.__E3210); await b.close(); srv.close();
