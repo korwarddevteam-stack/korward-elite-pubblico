@@ -6305,7 +6305,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
         for(let i=0;i<men.length;i++){const m=men[i],u=m.userData,S=u.st225,cm=u.cam225;
           if(!_no192c){try{_posa192(m,i,0,cm?cm.osc:0,_g261?2:0);}catch(_e){}}
           const _t2223=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&S.w>0&&!u.g2223;if(_t2223)u.g2223={a:orient256(m)};/* [giro 2223 · PO-2450] solo banco: il braccio prima e dopo il saluto nello stesso fotogramma */
-          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
+          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')m.userData.no3150=1/* [giro 3150] qui l'applauso alla tribuna e' gia' suo (giri 1618, 256): resta */,_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
           if(_t2223)u.g2223.d=orient256(m);
           /* [giro 2833 · PO-3060] LA FILA NON STA A GAMBE LARGHE: la posa ferma tiene le caviglie a mezzo metro, da portiere. Stessa regola delle altre scene
@@ -20400,10 +20400,12 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
     if(W===0)return i===0?{'missed-chance':gesto2808(u,1.5,3.0,0,1)}:{};
     if(W===1)return i===1?{'missed-chance':gesto2808(u,0.5,1.7,0,1.5)}:{};
     return i===1?{'missed-chance':gesto2808(u,1.4,3.2,0,1)}:{};};
+  /* [giro 3151 · PO-3378] petto a petto si stava con le mani giunte davanti all'inguine (la posa di `idle`): braccia lungo i fianchi */
+  const giu3151=av=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3151))try{_lungo3127(av);}catch(_e){}};
   const somma=(w,g)=>{const k=1-(w.walk?w.walk[0]:0),o={...w};for(const n in g)o[n]=[g[n][0]*k,g[n][1]];return o;};
   const giocatore=(A,q,i,pos)=>{const K=A.K,kit=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:c.due,socks:casa,shoes:'#141418'};kit.stemma=club;try{_motivo2451(kit,club,c.due);}catch(_e){}const ap=appearanceFromSeed(hashStr(q.name||('lite'+i)));const alt=1.76+_r1770(hashStr(q.name||'')%997)*0.13;
     const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
-    scene.add(av);const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}stato.corpi++;const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(t=>dove(i,t),vw,()=>i===1&&R.s===1&&passo(t0)>2?1:0.55);let t0=0;
+    scene.add(av);const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}stato.corpi++;giu3151(av);const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(t=>dove(i,t),vw,()=>i===1&&R.s===1&&passo(t0)>2?1:0.55);let t0=0;
     return attore2808(T,A,av,['walk','missed-chance'],t=>{t0=t;return somma(cam(t),gesti(i,t));},{punto:V(),B:A.ossa(av)});};
   /* una mano nel mondo, mescolata alla posa di sotto con peso k; le ossa si rimettono a posto al fotogramma dopo */
   const mano=(g,l,w,a,cL,pole,k)=>{if(k<=0)return;const B=g.B,N=['upperarm_','lowerarm_','hand_'].map(n=>B[n+l]);if(N.some(o=>!o))return;const q0=N.map(o=>o.quaternion.clone());N.forEach((o,i)=>pre.push([o,q0[i]]));g.av.updateMatrixWorld(true);_mano1019(g.av,l,w,a,cL,pole,true);try{_ditaSF5(g.av.userData.nb1019,l);}catch(_e){}N.forEach((o,i)=>{const z=o.quaternion.clone();o.quaternion.copy(q0[i]).slerp(z,k);});g.av.updateMatrixWorld(true);};
@@ -20411,7 +20413,7 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
   /* discutono con la mano aperta davanti al petto, palmo in su, che batte le parole: niente braccia al cielo (i gesti dell'arbitro stonavano). k = [attacco, rilascio] */
   const parla=(g,l,t,k)=>{if(!g||k<=0)return;const z=l==='l'?1:-1,y=g.av.rotation.y,q=(a,b,h)=>V(Math.sin(y)*a+Math.cos(y)*b,h,Math.cos(y)*a-Math.sin(y)*b),s=g.B['upperarm_'+l].getWorldPosition(V()),b=Math.sin(t*5.2)*0.5+Math.sin(t*2.3+1)*0.5;mano(g,l,s.add(q(0.325+0.020*b,z*0.02,-0.175+0.035*b)),q(0.93,-z*0.18,0.24+0.10*b).toArray(),q(0.22,-z*0.34,0.91).toArray(),q(-0.25,z*0.50,-0.83).toArray(),k);};
   return {suoli:[pav],sfondo:0x9aa2ae,bimbi:false,
-    eroe:(av,B,A)=>{eroe=av;const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(doveE,vw);
+    eroe:(av,B,A)=>{eroe=av;const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}giu3151(av);const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(doveE,vw);
       ge=attore2808(T,A,av,['walk'],t=>cam(t),{eroe:1,punto:V(0,1.5,-0.5),B});},
     staff:(A)=>{[...due2,...altri].slice(0,4).forEach((q,i)=>{f[i]=giocatore(A,q,i);});},
     agg:(t)=>{for(const [b,q] of pre)b.quaternion.copy(q);pre=[];const u=passo(t),W=R.s;
