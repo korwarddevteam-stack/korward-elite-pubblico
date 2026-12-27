@@ -107701,7 +107701,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{player.club?.n||"–"} · S.{player.season||1}</div>
               </div>
               {/* Offer summary */}
-              <div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
+              {!(step==="refused"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3205))&&(<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Proposta del club</div>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                   <div>
@@ -107711,7 +107711,7 @@ const getThisWeekMatchday=()=>{
                   </div>
                   <div style={{fontSize:FS.title,fontWeight:900,color:TH.txGreen}}>✔</div>
                 </div>
-              </div>
+              </div>)}{/* [giro 3205 · PO-3432] quando il club rifiuta, il riquadro con la cifra non si mostra: contraddiceva il rifiuto. Rosso __CPM_NO_G3205 */}
 
               {step==="choose"&&(
                 <div>
