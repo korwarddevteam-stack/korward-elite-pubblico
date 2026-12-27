@@ -1025,3 +1025,9 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - Verdi: applausi-3150, fascia-vicino-3127, murale-piedi-2874, gente-2580, campetto-2816, contesta-2808, estate-2950 (alla seconda: la prima e' caduta su «Salta» nella scena del padre, come una corsa sulla versione di prima), estate-2951, autografi-883 (3 corse su 5: una a banco carico senza corpi, una sulla mediana della pelle), polsi-festa-2980, spalle-146, mappa-unica, test:logic 81/0.
 - Rossi: `applauso-1618` (stessi numeri 2,1/11,5 cm sulla versione di prima) e `autografi-1613` (mani sulla faccia, stesso esito sulla versione di prima). `festa-882`: solo la pozza d'acqua (0,25-0,42 contro 0,30), che dipende dai fotogrammi del banco; non rifatto sulla versione di prima.
 - Non giudicato: ritiro-701 (oltre 9 minuti col banco carico). Non girati: gate completo, partita-vera.
+
+## Giro 3151 · PO-3378 — la lite nello spogliatoio: via le mani giunte davanti ai calzoncini
+- **Difetto.** I due che litigano petto a petto (e chi li separa) partivano dalla posa di `idle`, con le mani una sull'altra davanti ai calzoncini: 37-39 cm fra le nocche.
+- **Correzione** (src/16, `AMB2576.lite`): la posa ferma di tutti e cinque passa da `_lungo3127` (braccia lungo i fianchi). Ora 62-88 cm. Rosso `__CPM_NO_G3151`, guardiano `lite-mani-3151` (verde e rosso), riga src/16.
+- Riguardate da vicino e lasciate cosi': ritorno in campo, addio.
+- Verdi: lite-mani-3151, lite-2809, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
