@@ -29,6 +29,7 @@
     "volti-estate-3149": "node volti-estate-3149.mjs",
     "testa-scatti-3148": "node testa-scatti-3148.mjs",
     "volti-altri-3116": "node volti-altri-3116.mjs",
+    "chi-conta-3228": "node chi-conta-3228.mjs",
     "ufficio-cornice-3115": "node ufficio-cornice-3115.mjs",
     "ritiro-viso-3073": "node ritiro-viso-3073.mjs",
     "gola-3070": "node gola-3070.mjs && CPM_ROSSO=1 node gola-3070.mjs",

@@ -74960,12 +74960,18 @@ function _davanti3017(ord){try{if(!_g3017()||ord.length<2)return;const q=_TURNO4
 /* [giro 3014 · PO-3241] SOTTO IL VELO PRIMA I VOLTI IN PRIMO PIANO. La fila cuoceva le teste nell'ordine di nascita dei corpi: al tetto del velo poteva essere
    pronto un tifoso sul fondo e non l'eroe davanti alla camera. Ora, finche' la scena e' coperta, la fila si riordina per grandezza sullo schermo (fuori quadro in
    fondo); l'attesa non si allunga. Rosso window.__CPM_NO_G3014. Testimone __CPM_G3014 = riordini fatti. */
+/* [giro 3228 · PO-3455, Antonio 27/12 «È importante che il viso venga caricato bene»] PRIMA CHI CONTA. La fila guardava solo quanto e' grande un volto nel quadro
+   d'apertura: con molti compagni in scena (spogliatoio, auguri del mister) il mister sul fondo finiva ultimo, e quando la camera gli si avvicinava aveva ancora
+   la testa del pacchetto. Fuori dalla partita eroe, mister, presidente e capitano passano davanti agli altri, anche fuori quadro, e il velo li aspetta (stesso
+   tetto di prima). Rosso window.__CPM_NO_G3228. */
+const CONTA3228={eroe:1,mister:1,presidente:1,capitano:1};
+function _conta3228(av){try{if(typeof window==='undefined'||window.__CPM_NO_G3228||window.__CPM_FASE496)return false;const c=av&&av.userData&&av.userData.chi240;return !!(c&&c.nome&&CONTA3228[c.ruolo]);}catch(_e){return false;}}
 function _g3014(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3014);}catch(_e){return true;}}
 const _O3014={t:0,v:null,w:null,m:null,f:null};
 function _ordina3014(c){try{const Q=_TURNO496.q;if(Q.length<2||!c||!c.isPerspectiveCamera||!_g3014())return;const ora=performance.now(),O=_O3014;if(ora-O.t<300)return;O.t=ora;const T=THREE;if(!O.v){O.v=new T.Vector3();O.w=new T.Vector3();O.m=new T.Matrix4();O.f=new T.Frustum();}
   c.updateMatrixWorld();c.getWorldPosition(O.w);O.f.setFromProjectionMatrix(O.m.multiplyMatrices(c.projectionMatrix,O.m.copy(c.matrixWorld).invert()));const P={};
   for(const e of _AR1073.m.values()){const U=e.u.deref(),av=e.a.deref();if(!U||U.pronta||!av||av.userData[e.k]!==U)continue;let on=true;for(let q=av;q;q=q.parent)if(q.visible===false){on=false;break;}if(!on)continue;
-    av.getWorldPosition(O.v);O.v.y+=1.5;const d=O.v.distanceTo(O.w),k=U.n+'',z=(O.f.containsPoint(O.v)?1000:1)/Math.max(0.1,d);if(!(P[k]>=z))P[k]=z;}
+    av.getWorldPosition(O.v);O.v.y+=1.5;const d=O.v.distanceTo(O.w),k=U.n+'',z=(O.f.containsPoint(O.v)?1000:1)/Math.max(0.1,d)+(_conta3228(av)?1e5:0);if(!(P[k]>=z))P[k]=z;}
   for(const k in P){const e=_R3069.m.get(k);if(e)e.px=P[k];}
   const g=j=>j._n3014!=null&&P[j._n3014]||0,V=Q.map((j,i)=>[j,g(j),i]);V.sort((a,b)=>b[1]-a[1]||a[2]-b[2]);let mosso=0;V.forEach((x,i)=>{if(Q[i]!==x[0])mosso=1;Q[i]=x[0];});if(mosso)try{window.__CPM_G3014=(window.__CPM_G3014|0)+1;}catch(_e){}}catch(_e){}}
 
@@ -76772,7 +76778,7 @@ function _g3035(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G303
 function _mancano3035(s,c,r){const n=_voltiInArrivo1029(s);if(!n||!c||!c.isPerspectiveCamera||!_g3035()||_TIENI1521>0)return n;
   try{const T=THREE,O=_mancano3035,v=O.v||(O.v=new T.Vector3()),w=O.w||(O.w=new T.Vector3()),m=O.m||(O.m=new T.Matrix4()),f=O.f||(O.f=new T.Frustum()),h=r.domElement.clientHeight||r.domElement.height;
     c.updateMatrixWorld();c.getWorldPosition(w);f.setFromProjectionMatrix(m.multiplyMatrices(c.projectionMatrix,m.copy(c.matrixWorld).invert()));const L=[],k=0.25*h/(2*Math.tan(c.fov*Math.PI/360));
-    s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U)return;for(let p=x;p;p=p.parent)if(p.visible===false||p.userData.libero3017)return;x.getWorldPosition(v);v.y+=1.6;if(!f.containsPoint(v)){if(u.entra3227&&!U.pronta)L.push([PX3035*2,0]);return;}L.push([Math.round(k/Math.max(0.1,v.distanceTo(w))),U.pronta?1:0]);});
+    s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U)return;for(let p=x;p;p=p.parent)if(p.visible===false||p.userData.libero3017)return;x.getWorldPosition(v);v.y+=1.6;if(!f.containsPoint(v)){if((u.entra3227||_conta3228(x))&&!U.pronta)L.push([_conta3228(x)?1000:PX3035*2,0]);return;}const h3=Math.round(k/Math.max(0.1,v.distanceTo(w)));L.push([!U.pronta&&_conta3228(x)?Math.max(h3,1000):h3,U.pronta?1:0]);/* [giro 3228] chi conta sta fra i primi tre che il velo aspetta */});
     L.sort((a,b)=>b[0]-a[0]);const q=L.filter((x,i)=>!x[1]&&(i<1||x[0]>=PX3035)).length;try{const W=window.__CPM_G3035||(window.__CPM_G3035={});W.L=L;W.tutti=n;W.mancano=q;}catch(_e){}return q;}catch(_e){return n;}}
 /* mentre la tela e' velata, al centro un segno discreto di attesa (tre punti che pulsano), sotto ai testi e a «Salta» della scena */
 function _attesa1029(cv,q2756){try{const host=cv&&cv.parentElement;if(!host)return null;if(!document.getElementById('st1029v')){const st=document.createElement('style');st.id='st1029v';
