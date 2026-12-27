@@ -1910,6 +1910,7 @@
     "parata-pulita-2757:rosso": "node parata-pulita-2757.mjs --rosso",
     "nero-2756": "node nero-2756.mjs",
     "nero-2756:rosso": "node nero-2756.mjs --rosso",
+    "nero-3219": "node nero-3219.mjs",
     "crescita-2567": "node crescita-2567.mjs",
     "scalata-2564": "node scalata-2564.mjs",
     "vita-2384": "node vita-2384.mjs",

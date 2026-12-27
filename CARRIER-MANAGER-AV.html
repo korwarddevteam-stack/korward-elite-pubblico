@@ -58184,7 +58184,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const [,setFine2986]=useState(0);
   {const T=passa2986.current,_n=performance.now(),_campo=phase==="playing"&&!vis204;
     if(_campo&&!T.campo){T.t0=_n;if(T.f!=="playing")T.m0=clockRef.current|0;}
-    if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.p1=0;T.rip=0;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
+    if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.v3219=null;T.p1=0;T.rip=0;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
     if(phase!=="hl_intro")T.on=false;if(phase==="playing")intro2986.current=2500;else if(T.on&&_solo166&&_g2986b())intro2986.current=INTROB2986;
     T.f=phase;T.campo=_campo;}
   const tiene2986=passa2986.current.on;
@@ -58194,7 +58194,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
       const pronta=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&(cb.in1567||0)>=3&&(cb.d1567||0)<=4&&(_fm||cb.dl1567==null||cb.dl1567<=4)&&n>_CUT471.at+(_CUT471.dur||0)+60;
       /* pronta e FERMA: misurato, il 3D chiede spesso un secondo stacco 0,2-0,5 s dopo il primo (scena vista per un attimo, poi nero, poi scena). Si aspettano 600 ms e 8 fotogrammi di quiete */
       if(!pronta){if(T.q)T.rip=(T.rip|0)+1;T.q=null;}else if(!T.q){T.q={n,f:cb.in1567||0};if(!T.p1)T.p1=n;}const ferma=!!T.q&&n-T.q.n>=600&&(cb.in1567||0)-T.q.f>=8;
-      if((ferma&&n-T.vis0>=MIN2986)||n-T.ap>12000){clearInterval(iv);T.on=false;if(_CPM_TEST&&typeof window!=="undefined"){try{(window.__CPM_P2986=window.__CPM_P2986||[]).push({campo:Math.round(n-T.vis0),attesa:Math.round(n-T.ap),pronta:ferma,prima:Math.round((T.p1||n)-T.ap),ultima:Math.round((T.q?T.q.n:n)-T.ap),riprese:T.rip|0,quadri:cb&&cb.in1567||0,ingresso:Math.round(T.ap-T.vis0)});}catch(_e){}}setFine2986(k=>k+1);}},50);
+      /* [giro 3219 · PO-3446, segnalato dal thread dei volti rifacendo nero-2756] AL TETTO NON SI PASSA AL BUIO. A 12 s il campo se ne andava comunque: su un
+         telefono carico la scena aveva disegnato 2 fotogrammi e sotto c'erano ancora i suoi stacchi neri (misurato, processore x8 con quattro partite insieme:
+         tetto a 16-19 s, 2 fotogrammi, 0,6-1,3 s di nero nei 4 s dopo). Ora oltre i 12 s il campo resta finche' la scena non si vede davvero: 3 fotogrammi,
+         nessuno stacco in corso, e cosi' per 600 ms e 8 fotogrammi di fila (il pallone puo' ancora assestarsi: si vede quello). Con 2 fotogrammi una pagina
+         su due passava ancora al nero: dopo il campo arrivavano i ri-tagli di scena del giro 758 (stacchi fino a 1,2 s sui fotogrammi lenti); uno stacco
+         nella finestra la fa ripartire da capo. Tetto vero 25 s. Rosso __CPM_NO_G3219. */
+      const _g3219=!(typeof window!=='undefined'&&window.__CPM_NO_G3219),vede=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&(cb.in1567||0)>=3&&n>_CUT471.at+(_CUT471.dur||0)+60;
+      if(!vede)T.v3219=null;else if(!T.v3219)T.v3219={n,f:cb.in1567||0};const visto3219=!!T.v3219&&n-T.v3219.n>=600&&(cb.in1567||0)-T.v3219.f>=8;
+      const tetto3219=n-T.ap>12000&&(!_g3219||visto3219||n-T.ap>25000);
+      if((ferma&&n-T.vis0>=MIN2986)||tetto3219){clearInterval(iv);T.on=false;if(_CPM_TEST&&typeof window!=="undefined"){try{(window.__CPM_P2986=window.__CPM_P2986||[]).push({campo:Math.round(n-T.vis0),attesa:Math.round(n-T.ap),pronta:ferma,prima:Math.round((T.p1||n)-T.ap),ultima:Math.round((T.q?T.q.n:n)-T.ap),riprese:T.rip|0,vista3219:visto3219,v3219:{cb:!!cb,nuovo:cb!==_cb0,ph:cb&&cb.ph1567,stacco:Math.round(_CUT471.at+(_CUT471.dur||0)-n),q:T.v3219?Math.round(n-T.v3219.n):null},quadri:cb&&cb.in1567||0,ingresso:Math.round(T.ap-T.vis0)});}catch(_e){}}setFine2986(k=>k+1);}},50);
     return()=>clearInterval(iv);},[tiene2986]);// eslint-disable-line
   const modo2D196Ref=useRef(false);
   /* [giro 209 PO-470 — rosso __CPM_NO_G209] DECISIONE DEL PO (15/11): «Eviterei proprio il ripiego 2D, se non va il 3D avvisare il player
