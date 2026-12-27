@@ -79,7 +79,9 @@ if (PARTE.includes('B')) {
     .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)));/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
   const testo = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 4000));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const tap = async (t) => { const h = await page.evaluateHandle((t) => [...document.querySelectorAll('button,[role=button]')].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && !e.disabled && (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60) === t; }) || null, t);
+  /* [giro 3085] la maniglia si libera a fine tocco: tenuta, la sonda stessa lascia vive le schermate chiuse (~5.000 nodi a partita) */
+  const tap = async (t) => { const M = {}; const r = await tap0(t, M).catch(() => false); if (M.h) await M.h.dispose().catch(() => {}); return r; };
+  const tap0 = async (t, M) => { const h = M.h = await page.evaluateHandle((t) => [...document.querySelectorAll('button,[role=button]')].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && !e.disabled && (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60) === t; }) || null, t);
     const el = h.asElement(); if (!el) return false; await el.scrollIntoViewIfNeeded().catch(() => {}); await sleep(120); const bb = await el.boundingBox(); if (!bb) return false;
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2; const cop = await page.evaluate(([x, y, e]) => { const q = document.elementFromPoint(x, y); return !(q && (q === e || e.contains(q) || q.contains(e))); }, [cx, cy, el]).catch(() => true);
     if (cop) return false; await page.mouse.click(cx, cy); return true; };

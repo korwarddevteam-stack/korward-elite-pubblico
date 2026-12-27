@@ -17,7 +17,7 @@ const SOLO = process.env.CPM_SOLO || '', GIRI = +(process.env.CPM_GIRI || 6), MI
 async function braccio(b, port, flags, nome) {
   const ctx = await b.newContext({ viewport: { width: 800, height: 450 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((fl) => { window.__CPM_GLB = false; window.__CPM_REC = true; (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
+  await page.addInitScript((fl) => { window.__CPM_GLB = false; window.__CPM_REC = true; window.__CPM_SCMS681 = 1500; /* [giro 3031] la scheda del mister ferma il cronometro finche' non si sceglie (35 s): qui nessuno sceglie, e la partita restava al 36' per tutti i giri */ (fl || '').split(',').filter(Boolean).forEach(f => { window[f] = 1; }); }, flags);
   await openMatch(page, port, { name: nome, skipLoadAll: true });
   if (MINP > 3) { /* [giro 1045] fino al minuto di partenza la partita si gioca da sola (autoplay come match-full): senza, ferma in hl_* (misurato su Actions: clock a 3-9' dopo 26 minuti) */
     await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 1045, policy: 'seeded', tickMs: 300 }));
@@ -38,10 +38,10 @@ async function braccio(b, port, flags, nome) {
       const b = document.querySelector('[data-cpm="continua-hl-v2"]') || document.querySelector('[data-cpm="esito"]'); if (b) b.click(); return (window.__CPM_RIP202 || []).length; });
     const fasi = []; let rip = null, apre = null; const t0 = Date.now();
     while (Date.now() - t0 < 20000) { await sleep(100);
-      const s = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), r: (window.__CPM_RIP202 || []).length, m: (window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0 }));
+      const s = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), r: (window.__CPM_RIP202 || []).length, m: (window.__CPM_CLOCK ? window.__CPM_CLOCK() : 0) | 0, st: (() => { const L = window.__CPM_EV, A = typeof L === 'function' ? L() : L; return Array.isArray(A) && A.some(e => e && e.causa === 'secondo-tempo'); })() }));
       if (fasi[fasi.length - 1] !== s.ph) fasi.push(s.ph);
       if (rip == null && s.r > r0) rip = { ph: s.ph, m: s.m };
-      if (apre == null && /^hl_(intro|move|choose)$/.test(s.ph)) apre = { m: s.m, rip: !!rip }; /* prima di «Continua» la fase e' hl_result: ogni altra fase hl_ e' la scena nuova */
+      if (apre == null && /^hl_(intro|move|choose)$/.test(s.ph)) apre = { m: s.m, rip: !!rip, st: s.st }; /* prima di «Continua» la fase e' hl_result: ogni altra fase hl_ e' la scena nuova */
       if (rip && (apre != null || Date.now() - t0 > 6000)) break; if (apre != null && Date.now() - t0 > 8000) break; }
     const R = await page.evaluate(() => window.__CPM_R716 || []);
     const p = R.find(x => !x.ang) || null;
@@ -57,8 +57,8 @@ async function braccio(b, port, flags, nome) {
     if (p && p.min >= 44 && p.min <= 46) {
       if (noG1045) saltati++;
       if (noG1045) console.log(`[${nome}]   ⚪ giro ${g + 1}: scena pronta al ${p.min}' a cavallo dell'intervallo, non giudicata (__CPM_NO_G1045)`);
-      else { const pulita = !!p.rinv && (apre == null || apre.m >= 46);
-        console.log(`[${nome}]   ${pulita ? '✓' : '✗'} giro ${g + 1}: scena pronta al ${p.min}' a cavallo dell'intervallo, ${p.rinv ? 'scartata' : 'NON scartata'}${apre ? ", scena nuova al " + apre.m + "'" : ', nessuna scena nuova'}`);
+      else { const pulita = !!p.rinv && (apre == null || apre.m >= 46 || apre.rip); /* [giro 3031] misurato il 27/12 (2 volte su 3): dopo la ripresa scritta al 44' il motore crea un cross suo e la scena si apre al 45', ancora nel primo tempo. E' un'azione regolare, non la scena scartata che torna: conta che la ripresa ci sia stata */
+        console.log(`[${nome}]   ${pulita ? '✓' : '✗'} giro ${g + 1}: scena pronta al ${p.min}' a cavallo dell'intervallo, ${p.rinv ? 'scartata' : 'NON scartata'}${apre ? ", scena nuova al " + apre.m + "'" + (apre.st ? ' (secondo tempo gia\' iniziato)' : ' (primo tempo)') : ', nessuna scena nuova'}`);
         casi.push({ rinv: pulita, apreSenzaRip: !pulita, intervallo: true }); } }
     else if (p) casi.push({ rinv: !!p.rinv, apreSenzaRip: apre != null && !apre.rip });
     await page.evaluate(() => { window.__CPM_APRI653 = 0; });

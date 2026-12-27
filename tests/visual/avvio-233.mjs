@@ -48,7 +48,7 @@ if (!PARTE || PARTE === '1') {
   const o = await misura({ percorso: 'nuovo', rete: 'libera', ozio: 12000, flags: FLAGS, fino: 'menu', file: '/CARRIER-MANAGER-AV.html', root: DIST });
   const R = o.richieste; const filo = R.reduce((s, r) => s + r.filo, 0), file = R.reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
   console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s · ${R.filter(r => /\.(html|js)(\?|$)/.test(r.url)).map(r => r.url.split('/').pop() + ' ' + MB(r.corpo) + '/' + MB(r.filo)).join(' · ')}`);
-  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e5) && R.some(r => /\/app-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
+  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e5) && R.some(r => /\/app[12]?-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
   g(1, filo <= SOGLIA_FILO, `byte sul filo prima del menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
   g(1, file <= SOGLIA_FILE, `byte di file prima del menu + 12 s: ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})`);
   g(1, M.length === 0, `modelli 3D e capelli chiesti senza che il giocatore tocchi nulla: ${M.length} richieste, ${MB(M.reduce((s, r) => s + r.corpo, 0))} MB${M.length ? ' · primo a +' + M[0].t + ' ms: ' + M[0].url : ''}`);

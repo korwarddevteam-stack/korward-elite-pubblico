@@ -38,5 +38,6 @@ const dl = LISCI.map(n => N[n] && N[n].dL).filter(v => typeof v === 'number'); c
 prova('N', 'nuca dei brizzolati lisci, dL mediana', dl.length >= 8 ? med(dl) : null, med(dl) >= SG.nucaLisci, `${dl.length} teste · soglia >= ${SG.nucaLisci}`);
 const lc = Object.entries(LC).filter(([, o]) => o), fp = lc.filter(([, o]) => o.g597 && o.g597.si).map(([n]) => n);
 prova('F', 'falsi grigi fra castani e neri', lc.length >= 36 ? fp.length : null, fp.length <= SG.falsiMax, `${lc.length} letti${fp.length ? ' · ' + fp.join(',') : ''} · soglia <= ${SG.falsiMax}`);
-if (NO) { const ok = esiti.W === false && esiti.G === false && esiti.N === false && esiti.F && nonGiud === 0; console.log(`braccio ROSSO 597 (window.__CPM_NO_G597): ${ok ? 'cadono W, G e N, F verde → ROSSO come atteso ✅' : 'NON e\' rosso come atteso ❌'}`); process.exit(ok ? 0 : 1); }
+/* [giro 3071] N non deve piu' cadere: la nuca dei brizzolati lisci la tengono anche i giri venuti dopo (rosso -3,7, dentro la soglia -4,6). Resta la sua soglia nel braccio verde. */
+if (NO) { const ok = esiti.W === false && esiti.G === false && esiti.F && nonGiud === 0; console.log(`braccio ROSSO 597 (window.__CPM_NO_G597): ${ok ? 'cadono W e G, F verde → ROSSO come atteso ✅' : 'NON e\' rosso come atteso ❌'}`); process.exit(ok ? 0 : 1); }
 console.log(`braccio VERDE (giro 597): prove fallite ${rossi}, non giudicate ${nonGiud} → ${rossi === 0 ? 'VERDE ✅' : 'ROSSO ❌'}`); process.exit(rossi === 0 ? 0 : 1);
