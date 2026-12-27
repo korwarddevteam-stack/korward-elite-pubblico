@@ -3,7 +3,7 @@
    Contrasto dell'eroe perso (esito beaten): il pallone schizza via di lato e chi ha vinto il duello lo raggiunge a 1,3-1,4 u e si ferma li'
    ~0,35 s prima di prenderlo, perche' il suo punto (0,6 u dietro il pallone nel suo verso) gli resta a piu' di 0,8 u e la presa del giro 1593
    non scatta. Ora la presa scatta anche mentre frena sul suo punto (src/12, blocco _post31). Partita vera: salvataggio S12 come difensore,
-   notte, pilota automatico «first», seme CPM_SEMI (default 145), primo highlight. Misura in tempo di scena durante l'esito: tempo con il
+   notte, pilota automatico «first», semi CPM_SEMI, primo highlight. Misura in tempo di scena durante l'esito: tempo con il
    vincitore (l'avversario che a fine finestra ha il pallone) fra 0,9 e 2,2 u dal pallone e quasi fermo (sotto 1,5 u/s), dopo che il pallone si
    e' mosso e allontanato oltre 2,2 u, e prima che lo prenda (entro 0,9 u).
    VERDE: fermo <= 0,15 s. ROSSO (window.__CPM_NO_G1597): fermo >= 0,25 s. Esce 0 solo con verde verde E rosso rosso. */
@@ -11,10 +11,12 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-const SD = +(process.env.CPM_SEMI || 145);
+/* [giro 3031] un seme solo invecchia a ogni modifica del motore (col 145 il duello non lascia piu' il pallone lontano): si prova il rosso sui semi in ordine
+   finche' il difetto si vede, poi si giudica il verde su QUELLA partita. Nessun seme che lo mostri = prova cieca = rosso. */
+const SEMI = String(process.env.CPM_SEMI || '149,145,152,153,154,155').split(',').map(Number); let SD = SEMI[0];
 const srv = await startServer(); const b = await launchBrowser();
 async function gioca(rosso) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } });
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 /* [giro 3031] si misurano posizioni: piu' fotogrammi */ });
   const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + SD; pl.position = 'Difensore';
@@ -52,7 +54,9 @@ async function gioca(rosso) {
   const r = { campioni: R.length, vincitore: win, fermo: +fermo.toFixed(2), presa: presa != null, errori: errori.length };
   console.log(`  ${rosso ? 'ROSSO' : 'VERDE'}: ${JSON.stringify(r)}`); return r;
 }
-const V = await gioca(false), Rr = await gioca(true);
+let Rr = null;
+for (const x of SEMI) { SD = x; Rr = await gioca(true); if (Rr.fermo >= 0.25) break; console.log(`  seme ${x}: il difetto non si presenta`); }
+const V = await gioca(false);
 await b.close(); srv.close();
 const okV = V.campioni > 20 && V.presa && V.fermo <= 0.15, okR = Rr.campioni > 20 && Rr.presa && Rr.fermo >= 0.25;
 console.log(okV && okR ? '✅ presa-1597 VERDE (verde col verde, rosso col rosso)' : `❌ presa-1597 ROSSO (verde ${okV} · rosso separa ${okR})`);

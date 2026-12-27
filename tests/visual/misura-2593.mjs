@@ -6,6 +6,7 @@
    le scene che vivono dentro la partita (pullman, spogliatoio, intervista in sala) non passano di qui e il riepilogo lo dice. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const NS = +(process.argv[2] || 3), PI = +(process.argv[3] || 0), seme = +(process.argv[4] || 1), ROSSO = process.env.CPM_ROSSO || '', GIOV = !!process.env.CPM_U18, s0 = GIOV ? 1 : 2;
 const PR = [{ v: 64, lg: 'Lega B', id: 'sal', n: 'FC Salernum', p: 45, eta: 19, nome: 'Dino Prova' }, { v: 80, lg: 'Lega A', id: 'milan', n: 'AC Milano', p: 88, eta: 20, nome: 'Elio Prova' }][PI], v = GIOV ? 56 + PI * 8 : PR.v;
 const srv = await startServer(), b = await launchBrowser(), page = await b.newPage({ viewport: { width: 384, height: 758 } }); await installCdnRoutes(page);
@@ -46,7 +47,7 @@ for (let i = 0; i < NS * 160; i++) {
   /* fine Primavera: si sceglie la prima offerta e si va avanti fino alla Home */
   if (GIOV) for (let k = 0; k < 14; k++) { const sc = await page.evaluate(() => window.__CPM_CAREER.screen()); if (sc !== 'proTransition' && sc !== 'clubPresentation') break;
     const c = await page.evaluate(() => { const q = [...document.querySelectorAll('button,[role=button]')].filter(e => !e.disabled && e.offsetHeight > 20); const x = q.find(e => /firma|accett|conferma|scegli|professionist/i.test(e.innerText) && !/resta|rifiut/i.test(e.innerText)) || q.find(e => /continua|avanti|inizia|salta|vai/i.test(e.innerText)); if (x) x.click(); return (x || { innerText: 'NIENTE: ' + q.map(e => e.innerText.slice(0, 30)).join('|') }).innerText.replace(/\s+/g, ' ').slice(0, 160); });
-    T.push({ s: p0.season, w: p0.week, t: 'passaggio', x: sc + ': ' + c }); await sleep(900); if (k > 1) await apri().catch(() => {}); }
+    T.push({ s: p0.season, w: p0.week, t: 'passaggio', x: sc + ': ' + c }); await sleep(900); await attendiSalvataggio543(page, { motivo: 'passaggio salvato' }); if (k > 1) await apri().catch(() => {}); }
   /* il primo contratto dura due stagioni: qui si allunga, come nella prova da professionista, o dalla terza l'eroe e' svincolato e il calendario e' vuoto */
   if (GIOV && !lungo && p0.proStatus === 'pro' && p0.contract) { lungo = true; await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('cpm-v3')), q = d.player || d; q.contract = { ...q.contract, duration: 20, expiresAtSeason: 22 }; window.__CPM_FERMO = JSON.stringify(d); });
     const nuovo = await page.evaluate(() => window.__CPM_FERMO); await page.addInitScript(n => { if (!sessionStorage.getItem('lungo')) { sessionStorage.setItem('lungo', '1'); localStorage.setItem('cpm-v3', n); } }, nuovo);

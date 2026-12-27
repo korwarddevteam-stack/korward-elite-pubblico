@@ -17,8 +17,8 @@ async function apri(ls, riepilogo) {
 const c = n => `[data-cpm="${n}"]`, c_e = (p, s, t = 15000) => p.waitForSelector(s, { timeout: ROSSO ? 5000 : t }).then(() => true).catch(() => false);
 const tocca = async (p, s) => { await sleep(900); await p.tap(s); };/* un tasto comparso sotto il dito non prende il tocco per ~0,8 s (giro 1935, voluto) */
 async function misura(p, nome, cpm) { await sleep(700); if (FOTO) await p.screenshot({ path: `${FOTO}/${nome}.png` });
-  const r = await p.evaluate(q => { const e = document.querySelector(q), f = e.firstElementChild, k = [...e.querySelectorAll('button')].filter(x => x.offsetWidth && !x.closest('[data-cpm="aspetti3000"]')).map(x => { const r = x.getBoundingClientRect(); return [x.innerText.slice(0, 20) || x.getAttribute('aria-label'), Math.round(r.height), r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1]; });
-    return { sc: f.scrollHeight - f.clientHeight, lar: document.documentElement.scrollWidth - innerWidth, bassi: k.filter(x => x[1] < 44), fuori: k.filter(x => x[2]) }; }, c(cpm));
+  const r = await p.evaluate(([q, scorre]) => { const e = document.querySelector(q), f = e.firstElementChild, k = [...e.querySelectorAll('button')].filter(x => x.offsetWidth && !x.closest('[data-cpm="aspetti3000"]') && !(scorre && x.dataset.cpm === 'offerta915')/* le schede dei club scorrono, il tasto no */).map(x => { const r = x.getBoundingClientRect(); return [x.innerText.slice(0, 20) || x.getAttribute('aria-label'), Math.round(r.height), r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1]; });
+    return { sc: f.scrollHeight - f.clientHeight, lar: document.documentElement.scrollWidth - innerWidth, bassi: k.filter(x => x[1] < 44), fuori: k.filter(x => x[2]) }; }, [c(cpm), !!TG && H < 700]);
   /* col testo piu' grande su un telefono basso il testo puo' scorrere, il tasto resta comunque in vista */ ok((r.sc <= 1 || TG && H < 700) && r.lar <= 0 && !r.bassi.length && !r.fuori.length, `${nome}: tutto in una schermata, tasti raggiungibili ${JSON.stringify(r)}`); }
 /* E · [giro 3018] i due cronisti: benvenuto in due schermate, «Salta», la stessa voce in ogni passaggio, il saluto alla prima Home e poi basta */
 const voce = async (p, chi, nome) => ok(await p.$eval(c('voce3018') + ' ' + c('volto3018'), e => e.dataset.chi).catch(() => null) === String(chi), `E ${nome}: parla ${chi ? 'Nadia Fracassi' : 'Corrado Bertelli'}`);
@@ -42,7 +42,7 @@ if (ok(await c_e(p, c('crea3000')), 'A la creazione nuova si apre')) { await voc
 await p.context().close();
 /* B · riepilogo, offerte, firma, arrivo, Home */
 if (!prova) prova = JSON.stringify({ ph: 'trial', p: { seme1968: 1, name: 'Leo Prova', nation: 'Italia', avatarId: 0, foot: 'R', position: 'Attaccante', age: 17 }, tn: 0, opps: ['t_acc', 't_giov', 't_pol'], slot: 0 });
-const t = JSON.parse(prova); t.ph = 'trial'; t.res = [{ goals: 1, assists: 1, rating: 7.2 }, { goals: 0, assists: 1, rating: 6.4 }, { goals: 2, assists: 0, rating: 7.9 }];
+const t = JSON.parse(prova); t.ph = 'trial'; t.res = [{ goals: 3, assists: 1, rating: 9.2 }, { goals: 2, assists: 1, rating: 8.6 }, { goals: 3, assists: 0, rating: 9.1 }]/* tre offerte: il caso che riempie di piu' */;
 if (!ROSSO) { p = await apri({ 'cpm-trial-prog': JSON.stringify(t), 'cpm-guida2655': JSON.stringify({ attiva: true, visti: Object.fromEntries('inizio mossa scegli numero tempo scelta esito energia'.split(' ').map(k => [k, true])) }) }, true); let tocchi = 0;
   ok(await c_e(p, c('provino-post'), 60000), 'B il riepilogo dei provini'); await misura(p, 'riepilogo', 'provino-post'); await voce(p, 1, 'esito dei provini'); await tocca(p, c('provini-offerte')); tocchi++;
   ok(await c_e(p, c('offerte3002')), 'B le offerte'); await misura(p, 'offerte', 'offerte3002'); await voce(p, 1, 'offerte');

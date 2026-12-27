@@ -11,7 +11,7 @@ const FIG = J('../../assets/teste470/figurine.json').t, PELLE = J('../../tools/r
 const B0 = tutti.filter(m => FIG[num(m)][10]), camp = [...new Set([...[807, 609, 299, 990].map(n => tutti.find(m => num(m) === n)).filter(Boolean), ...B0.filter((_, i) => i % 22 === 5)])];
 const srv = await startServer(), b = await launchBrowser();
 const gira = async rosso => { const ctx = await b.newContext({ viewport: { width: 400, height: 400 } }); await installCdnRoutes(ctx); const p = await ctx.newPage(), err = [], out = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(r => { if (r) window.__CPM_NO_G2824 = 1; }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
+  await p.addInitScript(r => { if (r) window.__CPM_NO_G2824 = window.__CPM_NO_G2963 = 1;/* il 2963 ridipinge la stessa zona: spento anche lui, o il difetto del 2824 resta coperto */ }, rosso); await p.goto(`http://localhost:${srv.address().port}/tests/visual/teste-470.html`);
   await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 }); await p.evaluate(() => new Promise(r => _prep470(r)));
   for (const m of camp) out.push(await p.evaluate(async ([n, file, pelle]) => { const S = TESTE470, c = await LAB.corpo('lod0'); LAB.mostra('lod0'); via470(c.av); testa470(c.av, { n, file, p: pelle }); const t0 = performance.now();
     while (!(c.av.userData.testa470 && c.av.userData.testa470.pronta && c.av.userData.testa470.geo) && performance.now() - t0 < 15000) await new Promise(r => setTimeout(r, 30));
@@ -24,7 +24,7 @@ const gira = async rosso => { const ctx = await b.newContext({ viewport: { width
   await ctx.close(); return { out, err }; };
 const [V, R] = await Promise.all([gira(false), gira(true)]); await b.close(); srv.close();
 const gi = X => X.out.filter(o => o.s !== undefined), med = a => a.slice().sort((x, y) => x - y)[a.length >> 1], sv = gi(V).map(o => o.s), sr = gi(R).map(o => o.s), f = x => x === undefined ? '-' : x.toFixed(1);
-const B = X => med(gi(X).filter(o => o.barba !== undefined).map(o => o.barba)); for (const o of gi(V)) { const r = R.out.find(x => x.n === o.n); console.log(`  figurina ${o.n}: verde ${f(o.s)} % · rosso ${f(r && r.s)} % · barba ${o.barba.toFixed(2)}/${r && r.barba.toFixed(2)}`); }
+const B = X => med(gi(X).filter(o => o.barba !== undefined).map(o => o.barba)); for (const o of gi(V)) { const r = R.out.find(x => x.n === o.n); console.log(`  figurina ${o.n}: verde ${f(o.s)} % · rosso ${f(r && r.s)} % · barba ${o.barba.toFixed(2)}/${r && r.barba ? r.barba.toFixed(2) : "rada"}`); }
 const ng = []; for (const [k, X] of [['verde', V], ['rosso', R]]) { if (X.err.length) ng.push(`${k}: errore di pagina ${X.err[0]}`); if (X.out.some(o => o.manca)) ng.push(`${k}: teste non cotte`); if (gi(X).length < 8) ng.push(`${k}: ${gi(X).length} teste misurate, meno di 8`); }
 const okV = med(sv) <= 6 && Math.max(...sv) <= 9, okR = med(sr) >= 13;
 console.log(ng.length ? 'NON GIUDICATO: ' + ng.join(' · ') : (okV && okR ? 'VERDE' : 'ROSSO') + ` · barba piu' scura sotto l'orecchio: braccio verde mediana ${f(med(sv))} % (<= 6), peggiore ${f(Math.max(...sv))} % (<= 9) · braccio rosso mediana ${f(med(sr))} % (>= 13) · ${sv.length} teste`);

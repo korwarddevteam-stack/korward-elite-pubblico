@@ -19,13 +19,13 @@ const SAVE = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Itali
 async function braccio(b, url, nome, rosso, primo) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: FOTO ? 3 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(ctx);
   await page.addInitScript(o => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); localStorage.setItem('cpm-intro-seen', '1');
-    Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_MS2356: 4000/* prima si posa la classifica */ }, o.r ? { __CPM_NO_G2716: 1 } : {}); }, { s: SAVE, r: rosso });
+    Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_MS2356: 4000/* prima si posa la classifica */ }, o.r ? { __CPM_NO_G2716: 1, __CPM_NO_G3013: 1 } : {}); }, { s: SAVE, r: rosso });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => typeof ParataBus3D === 'function' && document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1000);
   await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 });
   await page.evaluate(primo => { window.__CPM_CAREER.dismiss(); const C = CLUBS.filter(c => c.lg === 'Lega A'); window.__CPM_CAREER.patch({ standings: C.map((c, i) => ({ id: c.id, n: c.n, a: c.a, c: c.c, p: c.p, pts: c.id === 'juve' ? (primo ? 90 : 51) : 80 - i * 3, gf: 40, ga: 20, gd: 20, w: 20, d: 5, l: 8, played: 33 })) }); }, primo);
-  const conta = () => page.evaluate(() => { const t = window.__CPM_T2356, q = window.__CPM_PAR2716; return { chiesti: q ? q.nomi.length : 0, fatte: q && t ? t.lasciate + t.gia : 0 }; });
-  let q = { chiesti: 0, fatte: 0 }; const t0 = Date.now(), max = primo && !rosso ? 75000 : 9000; while (Date.now() - t0 < max && !(q.chiesti && q.fatte >= q.chiesti)) { q = await conta(); await sleep(400); }
+  const conta = () => page.evaluate(() => { const t = window.__CPM_T2356, q = window.__CPM_PAR2716; const w = window.__CPM_G3013;/* [giro 3013] nella stessa fila ci sono anche le persone della carriera: si aspettano tutte */ return { chiesti: q ? q.nomi.length : 0, fatte: q && t && w && w.poi && t.lasciate + t.gia >= t.chieste ? q.nomi.length : 0 }; });
+  let q = { chiesti: 0, fatte: 0 }; const t0 = Date.now(), max = primo && !rosso ? 110000 : 9000; while (Date.now() - t0 < max && !(q.chiesti && q.fatte >= q.chiesti)) { q = await conta(); await sleep(400); }
   if (!primo) { await ctx.close(); console.log(`  ${nome}: teste chieste ${q.chiesti}`); return { q }; }
   await page.evaluate(() => { const P = window.__P2716 = [], F = window.figurina240, w0 = window.__CPM_VELO1029 ? { ...window.__CPM_VELO1029 } : { velate: 0, tetto: 0 }; window.figurina240 = function (av, ch, sc) { if (sc === 'parata') P.push(av); return F.apply(this, arguments); };
     const senza = () => P.filter(av => { let si = false; av.traverse(o => { const U = o.userData && o.userData.testa470; if (U && U.pronta) si = true; }); return !si; }).length, t0 = performance.now();

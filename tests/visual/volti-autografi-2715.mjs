@@ -28,7 +28,7 @@ async function braccio(b, url, rosso) {
   await page.addInitScript(o => { if (!sessionStorage.getItem('g2715')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('g2715', '1'); }
     if (sessionStorage.getItem('g2715') === '2') { const d = JSON.parse(localStorage.getItem('cpm-v3')); d.player.popularity = 60; d.player.autografi883 = 3; localStorage.setItem('cpm-v3', JSON.stringify(d)); sessionStorage.setItem('g2715', '3'); }/* al ricaricamento: la pagina che si chiude risalva i suoi dati */
     localStorage.setItem('cpm-intro-seen', '1');
-    Object.assign(window, { __CPM_GLB: true, __CPM_AUTOGRAFI883: 1, __CPM_DISCO502: 1, __CPM_MS2356: 300 }, o.r ? { __CPM_NO_G2715: 1 } : {}); }, { s: SAVE, r: rosso });
+    Object.assign(window, { __CPM_GLB: true, __CPM_AUTOGRAFI883: 1, __CPM_DISCO502: 1, __CPM_MS2356: 300, __CPM_NO_G3013: 1/* le persone della carriera hanno il loro guardiano */ }, o.r ? { __CPM_NO_G2715: 1 } : {}); }, { s: SAVE, r: rosso });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await entra(page);
   const pronte = () => page.evaluate(() => { const t = window.__CPM_T2356; return window.__CPM_AUT2715 && t ? t.lasciate + t.gia : 0; });
   let n = 0; const t0 = Date.now(); while (Date.now() - t0 < (rosso ? 6000 : 150000) && n < 9) { n = await pronte(); await sleep(400); }

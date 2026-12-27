@@ -317,7 +317,7 @@ PO, 14/10 sera, testuale: «Ti autorizzo a modificare il blocco della pubblicazi
 
 ## 14/10 sera — fonti dei Crediti (PO-238), questionario
 
-- Modello CGTrader: «Soccer Player - Rigged», autore Hisenberg, acquistato il 2026-09-20 (12,19 $, ordine #17876008, foto docs/governo/foto/po238-ordine-cgtrader.jpg); licenza: «Royalty Free (standard)» (risposta PO).
+- Modello CGTrader: «Soccer Player - Rigged», autore Hisenberg, acquistato il 2026-09-20 (12,19 $, ordine #17876008, ricevuta nel repository privato korward-elite-asset, ricevute/po238-ordine-cgtrader.jpg); licenza: «Royalty Free (standard)» (risposta PO).
 - Corpo «Regular Male»: Mixamo (Adobe) (risposta PO).
 - Ritratti delle figurine: «Open Ai con APi a pagamento» (risposta PO): generati con l'API a pagamento di OpenAI.
 - Font (Great Vibes, Barlow, Barlow Condensed), suoni (Mixkit 3022, Freesound 69245) e versione DiceBear: «Verificale tu» → verifica su fonti pubbliche ufficiali con citazione; dove non verificabile «Non posso confermarlo».

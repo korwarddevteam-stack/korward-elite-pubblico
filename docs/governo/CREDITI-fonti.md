@@ -12,7 +12,7 @@ Giro 233 (17/11, PO-453 «primo avvio leggero»): le quattro texture della testa
 
 | Risorsa | Autore | Licenza | Fonte |
 |---|---|---|---|
-| Giocatori 3D «Soccer Player - Rigged» (CGTrader) | Hisenberg | Royalty Free (standard) — dichiarata dal PO | ordine CGTrader #17876008 del 2026-09-20, foto docs/governo/foto/po238-ordine-cgtrader.jpg |
+| Giocatori 3D «Soccer Player - Rigged» (CGTrader) | Hisenberg | Royalty Free (standard) — dichiarata dal PO | ordine CGTrader #17876008 del 2026-09-20, ricevuta (foto) nel repository privato korward-elite-asset, ricevute/po238-ordine-cgtrader.jpg |
 | Corpo «Regular Male» | Mixamo (Adobe) | — (dichiarata dal PO la provenienza) | risposta PO 14/10 |
 | Ritratti delle figurine | generati con l'API a pagamento di OpenAI | — | risposta PO 14/10 |
 | Font Great Vibes | Robert Leuschke («The Great Vibes Pro Project Authors») | SIL Open Font License 1.1 | github.com/google/fonts/blob/main/ofl/greatvibes/METADATA.pb, OFL.txt |

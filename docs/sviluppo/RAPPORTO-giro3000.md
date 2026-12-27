@@ -48,3 +48,4 @@ Antonio, 26/12 15:24: «Speluega bene il gioco. Introduci anche i cronisti e spi
 - Spiegazioni rimesse perché il taglio le aveva tolte: rischio e premio accanto al numero, a cosa serve il voto, a cosa serve il piede preferito, cosa guardare in un'offerta.
 - Codice: `Benvenuto3018`, `Voce3018`, `Tondo3018` in src/17; `_TESTI3018` in src/11; una riga in src/15 e src/18. Rosso `window.__CPM_NO_G3018`; prova E di `primi-passi-3000`.
 - Col testo più grande su 360x640 la seconda schermata, l'esito, le offerte e l'arrivo scorrono; il tasto resta in vista.
+- Dopo la prova al buio del 26/12: tre offerte ora stanno intere a 360x640 (la terza finiva sotto «Firma»); via l'avviso «Tutto pronto» che copriva le notizie nella prima Home, lo sostituisce il saluto. Resta l'attesa prima della partita (14-26 s), del thread «Rendere il gioco più rapido».

@@ -89,8 +89,12 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     : NO9 ? T.leggiMappa(fs.readFileSync(path.join(QUI, 'fixtures/ci-runner-giro328-orfani.mjs.txt'), 'utf8')) : mappa;
   const riga8 = f => [...new Set(m8.MAPPA.filter(([re]) => re.test(f)).flatMap(r => r[1]))];
   const r16 = riga8('src/16-x.jsx'), r18 = riga8('src/18-x.jsx');
-  ok(r16.length < r18.length && !r16.includes('calendario-218') && r18.includes('calendario-218') && r16.includes('serata-314') && r16.includes('presentazione-225'),
-    `src/16 ha la sua riga: ${r16.length} guardiani contro ${r18.length} di src/18 (calendario-218 solo su src/18; serata-314 e presentazione-225 su src/16)`);
+  /* [giro 3059 PO-3286] prima si pretendeva «riga di src/16 piu' corta di quella di src/18»: era un modo indiretto, e i guardiani delle
+     scene nati dopo l'hanno resa la piu' lunga (497 contro 416). Quel che conta e' che un vagone su src/16 non giochi i guardiani che
+     provano solo la carriera: si conta quanti ne lascia fuori (con la mappa di prima del 328 le due righe erano uguali: 0 → rosso). */
+  const soloCarriera = r18.filter(g => !r16.includes(g));
+  ok(soloCarriera.length > 0 && !r16.includes('calendario-218') && r18.includes('calendario-218') && r16.includes('serata-314') && r16.includes('presentazione-225'),
+    `src/16 ha la sua riga: ${r16.length} guardiani, e ne lascia fuori ${soloCarriera.length} dei ${r18.length} di src/18 (calendario-218 solo su src/18; serata-314 e presentazione-225 su src/16)`);
   const inMappa = new Set(m8.MAPPA.flatMap(r => r[1])), via = Object.entries(m8.CATENE).filter(([k]) => !['nucleo', 'sentinelle'].includes(k)).flatMap(([, l]) => l).filter(n => !/^ci(:|$)/.test(n) && !inMappa.has(n));
   /* [giro 329, decisione PO 22/11 19:40] i 50 guardiani senza riga trovati dal 328 restano SOLO nel treno grande notturno: elenco
      dichiarato SOLO_NOTTE_329 in ci-runner.mjs. Ogni guardiano delle catene sta in una riga O nell'elenco; nessuno dell'elenco in una riga. */
@@ -119,10 +123,11 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     const grande = sc8(['src/19-x.jsx'], { durate: dur }), piccolo = sc8(['src/09-x.jsx'], { durate: dur });
     const tutti8 = [...new Set([...Object.values(m8.CATENE).flat(), ...m8.MAPPA.flatMap(r => r[1])])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
     const g19 = [...new Set([...m8.MAPPA.filter(([re]) => re.test('src/19-x.jsx')).flatMap(r => r[1]), ...m8.CATENE.sentinelle])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
-    /* [giro 1238 PO-1465] DIMOSTRAZIONE, non regola: «src/19 su poche macchine e' piu' lento della mappa» valeva con 4 macchine finche' la mappa era piccola; la mappa e' cresciuta (211 guardiani su src/19 contro ~1000, 270 min contro 315 col tetto 18) e a 4 il confronto non scatta piu' (il rosso del treno 22/12). Si dimostra con 2 macchine (src/19 ~530 min > mappa): resta invariato cio' che conta, cioe' che col tetto vero (18) src/19 resti un trenino. Nessun tetto vero e' cambiato. */
-    const a4 = T.pareteAttesa(g19, dur, 2), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
+    /* [giro 1238 PO-1465] DIMOSTRAZIONE, non regola: «src/19 su poche macchine e' piu' lento della mappa» valeva con 4 macchine finche' la mappa era piccola; la mappa e' cresciuta (211 guardiani su src/19 contro ~1000, 270 min contro 315 col tetto 18) e a 4 il confronto non scatta piu' (il rosso del treno 22/12). Si dimostra con 2 macchine (src/19 ~530 min > mappa): resta invariato cio' che conta, cioe' che col tetto vero (18) src/19 resti un trenino. Nessun tetto vero e' cambiato.
+       [giro 3059 PO-3286] La mappa e' cresciuta ancora (595 min contro i 555 di src/19 su 2 macchine): la dimostrazione passa a 1 macchina. */
+    const a4 = T.pareteAttesa(g19, dur, 1), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
     ok(a4.parete_s > am.parete_s && grande.tipo === 'trenino' && a15.parete_s <= am.parete_s && piccolo.tipo === 'trenino' && T.TETTI_328.trenino === 17,/* [giro 514] 15 → 18, [giro 1325] 17 (riserva 3) */
-      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 2 macchine contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
+      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 1 macchina contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
     const t308 = fs.readFileSync(path.join(QUI, 'ci-treno-308.mjs'), 'utf8').match(/TETTO_GRANDE = (\d+), TETTO_TRENINO = (\d+)/);
     ok(t308 && +t308[1] === T.TETTI_328.grande && +t308[2] === T.TETTI_328.trenino, `tetti del confronto = tetti di ci-treno-308 (${t308 ? t308.slice(1).join('/') : '?'})`); }
 }

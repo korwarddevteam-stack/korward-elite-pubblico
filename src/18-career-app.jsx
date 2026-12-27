@@ -2380,7 +2380,7 @@ const getThisWeekMatchday=()=>{
     if(pend.includes("stampa"))doOpeningPledge("equilibrato");
     setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
     /* [giro 2654] chiuse tutte le voci non serve un'altra finestra che dica «Tutto pronto»: si torna alla Home, dove il tasto dice la prossima mossa */
-    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
+    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018)))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
     notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
@@ -2510,9 +2510,9 @@ const getThisWeekMatchday=()=>{
   React.useEffect(()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G2356||typeof preparaTeste502!=='function'||typeof nomiPartita2356!=='function')return;
     if(screen!=="dashboard"||tab!=="dashboard")return;if(player.injured||player.isSuspended||player.contractExpired)return;
     const md=getThisWeekMatchday();if(!md||md.played||(md.type&&md.type!=="league"&&md.type!=="cup"))return;if(chiamata912(player))return;
-    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));if(!gioc.length||gioc[gioc.length-1].simulated===true)return;
+    const gioc=(player.calendar||[]).filter(m=>m&&m.played&&(!m.type||m.type==="league"));const _n3017=typeof _g3017==='function'&&_g3017(),_sim3017=!!gioc.length&&gioc[gioc.length-1].simulated===true&&!(typeof _g3016==='function'&&_g3016()&&motivo2789(player,md));if(!_n3017&&(!gioc.length||_sim3017))return;/* [giro 3016] chi simula di solito gioca le partite importanti: quelle si preparano lo stesso. [giro 3017] anche la prima partita della stagione (prima non partiva mai) e, piu' tardi, quella di chi simula: se resta fermo sulla Home sta decidendo, e «Simula» butta la fila */
     const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
-      if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},(+window.__CPM_MS2356)||3000);
+      if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},_sim3017?((+window.__CPM_MS2356)*2||8000):(+window.__CPM_MS2356)||3000);
     return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
   const startMatch=(resumeSnap=null)=>{
     if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
@@ -3401,6 +3401,10 @@ const getThisWeekMatchday=()=>{
   const par2716=typeof parataVicina2716==='function'&&screen==="dashboard"&&parataVicina2716(player);
   useEffect(()=>{if(typeof scaldaParata2716!=='function')return;const D=seasonEndData;if(D&&(screen==="seasonAwards"||screen==="seasonEnd")&&(D.isChampion||(D.euro&&D.euro.champion))){scaldaParata2716(D.club?{...player,club:D.club,season:D.season||player.season}:player,true);return;}
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
+  /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
+     3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
+  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),_L=(player.calendar||[]).filter(x=>x&&x.played),_sim=_L.length&&_L[_L.length-1].simulated===true&&typeof _g3016==='function'&&_g3016(),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:_sim?3500:9000);
+    return()=>{clearTimeout(a);clearTimeout(b);};},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,player.proStatus]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;
@@ -7328,6 +7332,7 @@ const getThisWeekMatchday=()=>{
       // Sprint 87: compute awards before setSeasonEndData so we can pass them · [7.24.4] _awards ora calcolato UNA volta sopra (snapshot-first)
       setSeasonEndData({season:player.season,club:player.club,finalStandings,playerStats:{goals:player.goals||0,assists:player.assists||0,matches:player.matches||0,ovr:player.ovr||60},champion,playerPos:Math.max(0,playerPos),isChampion,awards:_awards,seasonObjectives:player.seasonObjectives||[],rival:player.rival?{...player.rival,goals:rivalSeasonGoals(player,{full:true})}:null,euro:player.euro||null,leagueOverrides:player.leagueOverrides||{}});
       // Sprint 49: show awards ceremony before season end screen
+      if(typeof _g2992==='function'&&_g2992()&&!podio2992(_awards)){setScreen("seasonEnd");return;}/* [giro 2992] fuori da tutti i podi si va alla sintesi: la notte dei premi e' li', a richiesta */
       setSeasonAwardsData(_awards);
       setScreen("seasonAwards");
       return;
@@ -11071,8 +11076,8 @@ const getThisWeekMatchday=()=>{
         const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
         /* [giro 2654] la scelta fra le due velocita' e la schermata unica erano due finestre di fila: ora si vede subito cosa succede, con
            «Avvia la stagione» come tasto principale e «Un passo alla volta» sotto. Rosso __CPM_NO_G2654 = prima la scelta. */
-        const _unica2654=_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
-        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654())return(
+        const _unica2654=!_g3086()/* [giro 3086] */&&_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654()&&!_g3086())return(
           <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
             <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -11233,6 +11238,7 @@ const getThisWeekMatchday=()=>{
                 const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn data-azione1536="1" v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
+            {k&&_on425&&_g3086()&&_auto425.length>=2&&!_primaEstate2245&&<Btn v="ghost" fw data-cpm="apertura3086-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})} style={{marginTop:SP.md}}>⚡ Veloce: fai tutto tu</Btn>}
             {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi con «Avvia Stagione»</button>}
           </Modal>);})()}
       {euroGroupModal&&(

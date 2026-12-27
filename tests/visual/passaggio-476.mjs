@@ -46,12 +46,18 @@ const OSSERVA = () => {
     if (!b) { O.err.push('pulsante assente al tocco ' + n + ' (fase ' + f + ')'); return false; }
     const r = b.getBoundingClientRect(); const pr = { n, f, min: cl(), score: sc(), modoPrima: b.getAttribute('data-modo'), etichetta: (b.getAttribute('aria-label') || ''), area: [Math.round(r.width), Math.round(r.height)], t: performance.now() };
     b.click(); O.tocchi.push(pr);
-    setTimeout(() => { const b2 = document.querySelector('[data-cpm="salienti476"]'); pr.dopo = { f: window.__CPM_PHASE ? window.__CPM_PHASE() : null, min: cl(), score: sc(), modo: b2 && b2.getAttribute('data-modo'), testo: b2 ? ((b2.textContent || '') + ' ' + (b2.getAttribute('aria-label') || '')).trim() : null };/* [giro 503] dal giro 490 nelle scene il tasto e' solo icona: quello che dice lo dice l'aria-label */ }, 150);
+    /* [giro 2988] l'esito del tocco si legge al primo campione (5 ms) in cui il tasto ha cambiato modo, non 150 ms dopo: nei salienti la scena seguente arriva
+       in meno, il tocco 2 partiva prima della lettura del tocco 1, e sotto una scena «da guardare» (punizione, vis204) il tasto non c'e'. Oltre 1 s si legge com'e'. */
+    const leggi = () => { const b2 = document.querySelector('[data-cpm="salienti476"]'); if ((!b2 || b2.getAttribute('data-modo') === pr.modoPrima) && performance.now() - pr.t < 1000) return false;
+      pr.dopo = { f: window.__CPM_PHASE ? window.__CPM_PHASE() : null, min: cl(), score: sc(), modo: b2 && b2.getAttribute('data-modo'), testo: b2 ? ((b2.textContent || '') + ' ' + (b2.getAttribute('aria-label') || '')).trim() : null }; return true; };/* [giro 503] dal giro 490 nelle scene il tasto e' solo icona: quello che dice lo dice l'aria-label */
+    if (!leggi()) attesa2988 = leggi;
     return true; };
+  let attesa2988 = null;
   const iv = setInterval(() => { try {
+    if (attesa2988) { if (!attesa2988()) return; attesa2988 = null; }
     const f = window.__CPM_PHASE ? window.__CPM_PHASE() : null, m = cl(), s = sc();
     const k = f + '|' + m + '|' + (s ? s.join('-') : '');
-    if (k !== ult) { ult = k; O.serie.push([performance.now() | 0, f, m, s ? s[0] : null, s ? s[1] : null, !!document.querySelector('[data-cpm="solo-166-velo"]'), !!document.querySelector('[data-cpm="campo2d"]')]); }
+    if (k !== ult) { ult = k; O.serie.push([performance.now() | 0, f, m, s ? s[0] : null, s ? s[1] : null, !!document.querySelector('[data-cpm="solo-166-velo"]'), !!document.querySelector('[data-cpm="campo2d"]') || !document.querySelector('[data-cpm="salienti476"]')/* [giro 2988] senza tasto in gioco fluido = scena da guardare in 3D (punizione, rigore: vis204): il campo cede il posto di proposito */, !document.querySelector('[data-cpm="salienti476"]')]); }
     if (O.piano === 3 && f === 'playing' && m != null && m !== mUlt789) { mUlt789 = m; pl789++; }
     if (f !== fP) { if (f === 'hl_intro' && m > 10) sceneDopo10++; if (f === 'hl_intro' && m > 50) sceneDopo50++; fP = f; }
     if (O.piano === 0 && f === 'playing' && m >= 10) { if (tocca(1)) O.piano = 1; else O.piano = 9; }
@@ -83,7 +89,7 @@ async function partita({ rosso = false, tocchi = false, foto = false } = {}) {
 
 /* ms reali per minuto di gioco fluido fra t0 e t1 (dalla serie) */
 function passo(serie, t0, t1) { const pl = serie.filter(x => x[0] >= t0 && x[0] <= t1 && x[1] === 'playing' && x[2] != null);
-  if (pl.length < 3) return null; let ms = 0, min = 0; for (let i = 1; i < pl.length; i++) { const dm = pl[i][2] - pl[i - 1][2]; if (dm > 0 && dm <= 3 && serie.indexOf(pl[i]) === serie.indexOf(pl[i - 1]) + 1) { ms += pl[i][0] - pl[i - 1][0]; min += dm; } }
+  if (pl.length < 3) return null; let ms = 0, min = 0; for (let i = 1; i < pl.length; i++) { const dm = pl[i][2] - pl[i - 1][2]; if (dm > 0 && dm <= 3 && !pl[i - 1][7] && !pl[i][7]/* [giro 2988] il minuto fermo per una scena da guardare non e' passo di gioco fluido */ && serie.indexOf(pl[i]) === serie.indexOf(pl[i - 1]) + 1) { ms += pl[i][0] - pl[i - 1][0]; min += dm; } }
   return min >= 2 ? Math.round(ms / min) : null; }
 
 function giudica(R, P, rosso) {
@@ -111,7 +117,7 @@ function giudica(R, P, rosso) {
   const bOk = tr.length === 4 && tr.every(x => x.velo != null && x.passo != null && (x.verso === 'salienti' ? (x.velo >= 0.9 && x.passo <= tettoSal) : (x.velo <= 0.05 && x.campo >= 0.9 && x.passo >= 600)));
   ok(`B velo e passo del minuto nei tratti (salienti: velo, <= ${tettoSal} ms/min = 400 x passo 2D/850 · 2D: campo, >= 600 ms/min)`, bOk, tr.map(x => `${x.n}→${x.verso}: velo ${x.velo == null ? '-' : Math.round(x.velo * 100) + '%'} campo ${x.campo == null ? '-' : Math.round(x.campo * 100) + '%'} ${x.passo == null ? '-' : x.passo + ' ms/min'}`).join(' · '));
   const t2 = T[1], t4 = T[3];
-  ok('C cambio a scena in corso non la interrompe (intro e scelta restano, «dopo la scena»)', !!t2 && !!t4 && t2.f === 'hl_intro' && t2.dopo && /hl_intro|hl_move/.test(t2.dopo.f) && /dopo la scena/i.test(t2.dopo.testo || '') && t4.f === 'hl_choose' && t4.dopo && /hl_choose|hl_result/.test(t4.dopo.f) && /dopo la scena/i.test(t4.dopo.testo || '')
+  ok('C cambio a scena in corso non la interrompe (intro e scelta restano, «dopo la scena»)', !!t2 && !!t4 && t2.f === 'hl_intro' && t2.dopo && /hl_intro|hl_move/.test(t2.dopo.f) && /dopo la scena|soli momenti salienti|torna al campo/i.test(t2.dopo.testo || '')/* [giro 2986] mentre il campo resta visibile in attesa della scena il tasto e' ancora quello del campo */ && t4.f === 'hl_choose' && t4.dopo && /hl_choose|hl_result/.test(t4.dopo.f) && /dopo la scena/i.test(t4.dopo.testo || '')
     && S.some(x => x[0] > t4.t && x[1] === 'hl_result'),
     [t2, t4].filter(Boolean).map(t => `${t.n}: ${t.f}→${t.dopo && t.dopo.f} «${t.dopo && t.dopo.testo}»`).join(' · '));
   let indietro = []; for (let i = 1; i < S.length; i++) { const a = S[i - 1], b = S[i]; if (a[2] != null && b[2] != null && b[2] < a[2] && !/^(ceremony|ended)$/.test(b[1])) indietro.push(`min ${a[2]}→${b[2]}`);/* [giro 503] al fischio il gioco scrive il minuto 90 di proposito (src/15: cpmEv('fine',{min:90,minVero}) e return 90) e il tabellone mostra FT: in ceremony/ended il minuto non e' a schermo */ if (a[3] != null && b[3] != null && (b[3] < a[3] || b[4] < a[4])) indietro.push(`gol ${a[3]}-${a[4]}→${b[3]}-${b[4]}`); }
