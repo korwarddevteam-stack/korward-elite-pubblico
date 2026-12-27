@@ -12668,6 +12668,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          let _g700=_gain;
          if(!_nearImpact&&!(typeof window!=='undefined'&&window.__CPM_NO_G700)&&aDt>0){const _d700=Math.hypot(_cx-ball.position.x,_cz-ball.position.z);
            const _v700=Math.max(12,_d700/Math.max(-ballArcT,aDt));if(_d700*_gain>_v700*aDt)_g700=_v700*aDt/_d700;}
+         /* [giro 3253, stesso rosso] col pallone fra i piedi il passaggio lo sposta di 0,75 u verso il piede che calcia: lo faceva in un decimo di secondo e poi aspettava (misurato 9,6 u/s, poi fermo 0,2 s). Ora ci rotola per tutto il caricamento. */
+         if(!_nearImpact&&!_kc23.alto&&P.hlType==='pass'&&!P.hlDef&&aDt>0&&ballArcT<0&&sr.current._f3253&&sr.current._f3253.k===P.hlSitKey&&sr.current._f3253.on){const _d=Math.hypot(_cx-ball.position.x,_cz-ball.position.z);if(_d<1.3&&_d>1e-4)_g700=Math.min(1,Math.max(2,_d/Math.max(-ballArcT-0.05,aDt))*aDt/_d);}
          if(_p29&&aDt>0){const _d=Math.hypot(_cx-ball.position.x,_cz-ball.position.z),_v=Math.max(3,_d/Math.max(-ballArcT-(_no2959()?0.08:0.03),aDt));/* [giro 2959] ci arriva appena prima del piede: con 0,08 s d'anticipo si piantava e aspettava */_g700=_d>1e-4?Math.min(1,_v*aDt/_d):1;}/* [giro 2129] ci rotola a passo costante e ci arriva prima del piede */
          if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{const _px=ball.position.x,_pz=ball.position.z,_st=Math.hypot(_cx-_px,_cz-_pz)*_g700;
            const W=(window.__CPM_K700=window.__CPM_K700||{});const w=W[P.hlSitKey]||(W[P.hlSitKey]={n:0,max:0,maxU:0,d0:null,rosso:(typeof window!=='undefined'&&window.__CPM_NO_G700)?1:0});
@@ -14553,10 +14555,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                compagno (appoggio e ritorno), ma l'uomo vero puo' essere a 20-30 u alle spalle, fuori quadro. MISURATO su «Ricevi fra le linee» → «Tiro da fuori»: il pallone
                tornava indietro di 17-28 u verso nessuno e poi rientrava, prima di un tiro da x 37 invece che da dove si era scelto. Se l'uomo dello scambio e' oltre
                12 u lo scambio non si gioca e l'eroe tira da dov'e'. L'uno-due scelto dal giocatore resta. */
+            /* [giro 3254 PO-3481, rosso __CPM_NO_G3254, guardiano passaggio-piedi-3253] ...ANCHE SE IL COMPAGNO E' VICINO, E ANCHE PER IL PASSAGGIO. MISURATO (partite vere semi 423 hl 1 e 426 hl 1, banco gi25 e gi120):
+               scelta la giocata il pallone lasciava i piedi dell'eroe a 32 u/s senza che nessuno lo toccasse, andava a un compagno a 9 u e tornava alla stessa velocita'; il tiro partiva 1,5 s dopo e 8 u piu' avanti. */
             try{const _it42=P.hlIntent&&typeof P.hlIntent==='object'?P.hlIntent.type:P.hlIntent;
-              if(!P.hlDef&&!P.hlSetPiece&&_tlKind==='shot'&&tlBuildN>0&&tlMap&&_it42!=='onetwo'&&hero&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<4){
+              const _si54=!(typeof window!=='undefined'&&window.__CPM_NO_G3254);if(!P.hlDef&&!P.hlSetPiece&&(_tlKind==='shot'||(_si54&&_tlKind==='pass'&&P.hlVariant!=='one_two'))&&tlBuildN>0&&tlMap&&_it42!=='onetwo'&&hero&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<4){
                 let _dm=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];if(!g||(g.kind!=='pass'&&g.kind!=='give'))continue;[g.fromId,g.toId].forEach(id=>{const m=typeof id==='string'&&id[0]==='M'?tlMap[id]:null;if(m)_dm=Math.max(_dm,Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z));});}
-                const _no42=typeof window!=='undefined'&&!!window.__CPM_NO_G2542,_s42=_dm>12;
+                const _no42=typeof window!=='undefined'&&!!window.__CPM_NO_G2542,_s42=_dm>12||(_si54&&_dm>0);
                 if(_s42&&!_no42){tlBuildN=0;tlOn=false;}
                 if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2542=window.__CPM_G2542||[]);if(L.length<300)L.push({k:P.hlSitKey,d:+_dm.toFixed(1),salta:_s42?1:0,it:_it42||null,pat:(_tlc.meta&&_tlc.meta.pattern)||null});}
               }}catch(_e2542){}
@@ -15235,7 +15239,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         //   auto-azzerante a fine azione. Escluso sui set-piece (rigore/punizione battuti da fermo, regia dedicata).
         if(isResult&&actType&&actType!=="penalty"&&actType!=="freekick"){
           const _T2=gwOf(actType,"app");/* [7.512.0 R2] catena sostituita dalla tabella unica GESTURE_WIN — vedi r.~12344 */
-          const _ap=Math.min((actT/_T2)/0.5,1);// avvicinamento completo entro il contatto (~metà gesto), poi tiene
+          /* [giro 3253 PO-3480, rosso __CPM_NO_G3253, guardiano passaggio-piedi-3253] CHI PASSA NON SUPERA IL PALLONE PRIMA DI CALCIARLO. MISURATO (partita vera seme 426 hl 3 e banco gi25, 105, 120): l'eroe
+             partiva subito e al calcio era 0,4-0,6 u oltre il pallone, che usciva da dietro i talloni e gli passava accanto. Col pallone gia' fra i piedi la corsa in avanti comincia al calcio. */
+          let _at53=actT;if(actType==="pass"&&!P.hlDef&&!_cineTest&&ball&&!(typeof window!=='undefined'&&window.__CPM_NO_G3253)){const F=sr.current._f3253&&sr.current._f3253.k===P.hlSitKey?sr.current._f3253:(sr.current._f3253={k:P.hlSitKey,on:Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<0.7&&ball.position.y<0.5,t:null});
+            if(F.on){if(F.t==null&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>0.55)F.t=Math.max(0,actT-dt);_at53=F.t==null?0:actT-F.t;}}
+          const _ap=Math.min((_at53/_T2)/0.5,1);// avvicinamento completo entro il contatto (~metà gesto), poi tiene
           if(P.hlDef&&(actType==="tackle"||actType==="dribble"||actType==="build")){
             // 5.49.15 INTERCETTO/RECUPERO DIFENSIVO: l'eroe scivola VERSO il pallone (non in avanti verso la porta) → la scivolata finisce SUL pallone, non "a vuoto"
             /* [7.246.0 batch PO «Scivolata non prende il pallone, posizione sbagliata»] P.ballX/BallY sono
