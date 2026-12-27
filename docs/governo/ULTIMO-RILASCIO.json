@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.762",
-  "precedente": "7.999.761",
-  "quando": "2026-12-27T03:39:27Z",
+  "versione": "7.999.763",
+  "precedente": "7.999.762",
+  "quando": "2026-12-27T04:18:36Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3076-3077, 3033-3037, 3098-3103, 3062-3068, 3089-3090, 3120, 3131, 3132: le scene 3D fuori campo mostrano meno il viso dell'eroe e più il luogo e le altre persone, si aprono prima dopo la partita e i modelli già controllati non tornano in rete (sw.js); il campo 2D non resta nero tornando nell'app, il tasto Inizia Stagione non va a capo a 360 px; dopo il cross il compagno che tira resta nel quadro; il presidente alla cena ha il suo viso; prove riparate",
+  "nota": "giri 3121, 3127, 3145-3146, 3091-3092: nei cross lunghi il pallone e chi lo riceve restano nel quadro, la consegna della fascia ha inquadratura libera, braccia naturali e applausi veri, i capelli chiari in ritiro e sul pullman hanno la tinta giusta, le mani del fisioterapista il colore della sua figurina; nuovo controllo che la memoria resti ferma dopo la terza partita",
   "data": "2026-12-21T12:10:00Z"
 }

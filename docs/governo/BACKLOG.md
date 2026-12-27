@@ -1342,6 +1342,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3347 | 26/12 | giro 3120: dopo il cross il compagno che tira resta nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
 | PO-3358 | 26/12 | giro 3131: il presidente alla cena ha il suo viso | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
 | PO-3359 | 26/12 | giro 3132: prove 3D riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3348 | 26/12 | giro 3121: nei cross lunghi pallone e ricevente restano nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3354 | 26/12 | giro 3127: consegna della fascia: inquadratura libera e applausi veri | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3372 | 26/12 | giro 3145: capelli chiari con la tinta giusta in ritiro e sul pullman | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3373 | 26/12 | giro 3146: mani del fisioterapista col colore della sua figurina | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3318 | 26/12 | giro 3091: controllo: la memoria resta ferma dopo la terza partita | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
