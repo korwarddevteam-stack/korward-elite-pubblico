@@ -1,0 +1,76 @@
+name: Prova iPhone (giro 3120)
+# Sonda sola, nessuna scrittura nel repo, nessun modello pubblicato (gli asset privati restano nel checkout del runner).
+# A) WebKit (il motore di Safari) con emulazione iPhone, su Linux e su macOS: apertura, salvataggio, scena 3D, partita, secondo piano.
+# B) Simulatore iOS vero (macOS, xcrun simctl): Safari di iPhone, foto con tacca e barra, secondo piano vero.
+# Parte a mano, oppure sul ramo di prova della sessione (solo se cambia questo file).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-obc5ep']
+    paths: ['.github/workflows/iphone-3120.yml', 'tests/visual/iphone-webkit-3120.mjs', 'tests/visual/ios-simulatore-3120.mjs', 'tests/visual/ios-driver-3120.js']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-3120
+  cancel-in-progress: false
+jobs:
+  webkit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        device: ['iPhone 15', 'iPhone SE']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: WebKit
+        working-directory: tests/visual
+        run: npx playwright install --with-deps webkit
+      - name: Prova
+        working-directory: tests/visual
+        run: CPM_DEVICE="${{ matrix.device }}" CPM_OUT="out/iphone-3120/${{ matrix.os }}" node iphone-webkit-3120.mjs 2>&1 | tee ../../prova.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webkit-${{ matrix.os }}-${{ matrix.device == 'iPhone 15' && 'iphone15' || 'iphonese' }}
+          path: |
+            prova.log
+            tests/visual/out/iphone-3120
+  simulatore:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Simulatori disponibili
+        run: xcrun simctl list devices available | head -40
+      - name: Prova nel simulatore
+        working-directory: tests/visual
+        run: CPM_OUT="out/ios-sim-3120" node ios-simulatore-3120.mjs 2>&1 | tee ../../sim.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulatore-ios
+          path: |
+            sim.log
+            tests/visual/out/ios-sim-3120
