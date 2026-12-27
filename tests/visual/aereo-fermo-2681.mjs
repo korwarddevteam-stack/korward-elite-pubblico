@@ -11,7 +11,7 @@ const AV=window.__CPM_AV1029&&window.__CPM_AV1029();if(!AV)return;const h=AV.fin
 let best=null,bw=0;(h.mx._actions||[]).forEach(a=>{const w=a.getEffectiveWeight();if(w>bw){bw=w;best=a.getClip().name;}});
 if(window.__G2681R.length<5000)window.__G2681R.push([+(+window.__CPM_SCENET||0).toFixed(3),best,+bw.toFixed(2)]);}catch(e){window.__G2681E=String(e);}}requestAnimationFrame(step);})();`;
 const out = `/tmp/aereo-fermo-2681-${ROSSO ? 'r' : 'v'}`; fs.rmSync(out, { recursive: true, force: true });
-const env = { ...process.env, CPM_OUT: out, CPM_SEME: '22', CPM_GI: '81', CPM_ESITO: 'success', CPM_SEC: '10', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2681R' };
+const env = { ...process.env, CPM_OUT: out, CPM_SEME: '22', CPM_GI: '81', CPM_ESITO: 'success', CPM_SEC: '11.1', CPM_CEL: 'airplane', CPM_HEAT: '1', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2681R' };
 if (ROSSO) env.CPM_FLAGS = '__CPM_NO_G2681';
 try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
 let F = []; try { F = JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) {}

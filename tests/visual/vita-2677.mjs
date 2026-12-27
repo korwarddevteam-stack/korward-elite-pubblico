@@ -37,7 +37,7 @@ G.forEach((a,i)=>{const B=sk(a);if(!B)return;const hd=P(B,'head');const q=B.head
  r.c.push([run?run.indexOf(a.proc):i,look,+pel.toFixed(3),hi]);});r.f=+fmin.toFixed(3);
 if(window.__G2677R.length<4000)window.__G2677R.push(r);}catch(e){window.__G2677E=String(e);}}requestAnimationFrame(step);})();`;
 const out = `/tmp/vita-2677-${ROSSO ? 'r' : 'v'}`; fs.rmSync(out, { recursive: true, force: true });
-const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '10', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2677R' };
+const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '11.1', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2677R' };
 env.CPM_FLAGS = '__CPM_NO_G2986=0'/* tarato col 2986 acceso */ + (ROSSO ? ',__CPM_NO_G2677,__CPM_NO_G2981' : '');
 try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
 let F = []; try { F = JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) {}
