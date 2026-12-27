@@ -86,10 +86,27 @@ let _tetto3190=null;/* {w,h,t}: il tetto si misura una volta per misura di scher
 function tettoFascia3190(box){try{const w=window.innerWidth,h=window.innerHeight;if(_tetto3190&&_tetto3190.w===w&&_tetto3190.h===h)return _tetto3190.t;
   const b=box.getBoundingClientRect(),st=box.querySelector('[data-cpm="striscia918"]');if(!(b.height>300)||!st)return null;/* al montaggio il riquadro non ha ancora la sua altezza: si misura al disegno dopo */
   const pan=Math.max(0,st.getBoundingClientRect().bottom-b.top+4),t=Math.max(88,Math.round(Math.min(b.height*0.34,b.height-pan/0.45-2)));_tetto3190={w,h,t};if(_CPM_TEST)window.__CPM_T3190=[b.height,pan,t,altaFascia3190()];return t;}catch(_e){return null;}}
+/* [giro 3192] COL TESTO AL 200% NIENTE TAGLI, SOVRAPPOSIZIONI O RIGHE CHE CRESCONO NELLA PARTITA 2D. MISURATO (testo-grande-400, 360-430 px al 200%):
+   il nome del commentatore finiva coi puntini, in fondo energia e voto si coprivano, le statistiche in alto andavano su due righe e coprivano
+   mezzo campo. Regola di Antonio: il riquadro resta alto uguale, si riduce il carattere. La riga tiene l'altezza che ha a carattere pieno e
+   una variabile (--k3192) stringe i corpi finche' ci sta; non risale durante la partita, cosi' la misura non balla. Dove il testo ci sta
+   gia' (testo normale) non tocca niente. Rosso __CPM_NO_G3192. */
+const _no3192=()=>(typeof window!=='undefined'&&window.__CPM_NO_G3192);
+const f3192=px=>_no3192()?px:"calc("+px+"px * var(--k3192,1))";
+function stringi3192(el,riparti){if(!el||_no3192())return;try{const w=el.clientWidth;if(!w)return;const ch=w+'|'+scalaTesto1545();
+    if(riparti||el.__ch3192!==ch){el.__ch3192=ch;el.__k3192=1;el.style.removeProperty('--k3192');el.style.height='';
+      /* la riga in fondo si misura sulla zona dal nome piu' lungo e sull'energia al 100%: cosi' il carattere non cambia quando l'eroe si sposta */
+      if(el.dataset.riga3192==='fondo'&&el.lastElementChild){const c=el.cloneNode(true);c.style.cssText+=';position:absolute;visibility:hidden;left:0;width:'+w+'px';c.removeAttribute('data-riga3192');for(const x of c.querySelectorAll('[data-cpm],[data-g2655]')){if(x.dataset.g2655==='energia')x.textContent='⚡ 100%';x.removeAttribute('data-cpm');x.removeAttribute('data-g2655');}
+        c.lastElementChild.textContent='📍 '+Object.values(ZONES).map(z=>(z&&z.label)||'').sort((a,b)=>b.length-a.length)[0];el.parentElement.appendChild(c);let k=1;while(c.scrollWidth>c.clientWidth&&k>0.45){k-=0.04;c.style.setProperty('--k3192',String(k));}c.remove();
+        if(k<1){el.style.height=getComputedStyle(el).height;el.style.setProperty('--k3192',String(k));el.__k3192=k;}}}
+    let k=el.__k3192;if(el.scrollWidth<=el.clientWidth)return;if(k===1)el.style.height=getComputedStyle(el).height;
+    while(el.scrollWidth>el.clientWidth&&k>0.45){k-=0.04;el.style.setProperty('--k3192',String(k));}el.__k3192=k;}catch(_e){}}
+function riga3192(el){if(!el||_no3192())return;stringi3192(el);try{if(!el.__ro3192&&typeof ResizeObserver!=='undefined'){el.__ro3192=new ResizeObserver(()=>requestAnimationFrame(()=>{if(el.isConnected)stringi3192(el);}));el.__ro3192.observe(el);for(const c of el.children)el.__ro3192.observe(c);}}catch(_e){}}
 function adatta3190(el){if(!el)return;const fai=()=>{try{const box=el.closest('[data-cpm="com661"]');if(!box||!box.isConnected)return;const v=box.closest('[data-cpm="vista3d-box"]');if(!v)return;
     /* a sinistra del tasto che sta nella fascia: «Salienti», oppure «Salta» in panchina e da sostituito */
     const bq=v.getBoundingClientRect(),cb=box.getBoundingClientRect();let sx=bq.right;for(const x of v.querySelectorAll('[data-cpm="salienti476"],[data-cpm="salta"]')){const q=x.getBoundingClientRect();if(q.height>0&&q.bottom>cb.top+2&&q.top<cb.bottom)sx=Math.min(sx,q.left);}
     box.style.right=Math.max(8,Math.round(bq.right-sx+8))+'px';
+    stringi3192(el.previousElementSibling,true);
     const base=FS.body;let k=1;el.style.fontSize='';const alto=()=>el.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom-3.5;
     while(alto()&&k>0.62){k-=0.04;el.style.fontSize=(base*k)+'px';}el.dataset.scala533=String(Math.round(k*100)/100);}catch(_e){}};
   fai();requestAnimationFrame(fai);try{if(!el.__ro3190&&typeof ResizeObserver!=='undefined'){/* testo del telefono cambiato a riga ferma: cambia l'altezza della riga di testa o del testo */let occ=0,dopo=0;const giro=()=>{occ=1;requestAnimationFrame(()=>{fai();requestAnimationFrame(()=>{occ=0;if(dopo){dopo=0;fai();}});});};el.__ro3190=new ResizeObserver(()=>{if(occ){dopo=1;return;}giro();});/* un cambio arrivato mentre si adattava si riprende dopo: prima si perdeva e la riga restava tagliata (cronaca-testo-533 su GitHub, 360 px al 130%) */el.__ro3190.observe(el);const t=el.previousElementSibling,c=el.closest('[data-cpm="com661"]');if(t)el.__ro3190.observe(t);if(c)el.__ro3190.observe(c);}}catch(_e){}try{if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(fai);}catch(_e){}}
@@ -2149,14 +2166,14 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
           </div>
           <span style={{fontSize:FS.caption,fontWeight:FW.black,color:_sigla970(colDx),letterSpacing:.6}}>{siglaDx}</span>
         </div>
-        <div style={{display:"flex",justifyContent:"space-between",marginTop:5,gap:SP.xs,...((typeof window!=='undefined'&&window.__CPM_NO_G1455)?{}:{flexWrap:"wrap",rowGap:2})}}>{/* [giro 1455 · PO-1682] col testo al 200% su 360-375 px le quattro colonne su una riga (valori senza a-capo, giro 1373) si sovrapponevano: ora una colonna che non ci sta passa alla riga sotto, intera. Rosso __CPM_NO_G1455 */}
+        <div ref={riga3192} style={{display:"flex",justifyContent:"space-between",marginTop:5,gap:SP.xs,...((typeof window!=='undefined'&&window.__CPM_NO_G1455)||!_no3192()?{}:{flexWrap:"wrap",rowGap:2})}}>{/* [giro 1455 · PO-1682] col testo al 200% su 360-375 px le quattro colonne su una riga (valori senza a-capo, giro 1373) si sovrapponevano: ora una colonna che non ci sta passa alla riga sotto, intera. Rosso __CPM_NO_G1455 */}
           {[["possesso",_poco110?"–":(A.possesso||50)+"%",_poco110?"–":(100-(A.possesso||50))+"%"],
             ["tiri",_num918(A.tiri),_num918(B.tiri)],
             ["in porta",_num918(A.inPorta),_num918(B.inPorta)],
             [intero?"gol attesi":"xG",_dec918(A.xg),_dec918(B.xg)]].map(c=>(
-            <div key={c[0]} style={(typeof window!=='undefined'&&window.__CPM_NO_G1373)?{flex:1,textAlign:"center"}:{flex:"1 1 auto",minWidth:0,textAlign:"center"}}>{/* [giro 1373 · PO-1600] quattro colonne uguali: a 360 col testo grande «0,00 · 0,11» dell'xG non ci stava e andava a capo (la riga cresceva di 16 px e l'xG ospite finiva sotto, staccato). Ora ogni colonna prende lo spazio del suo contenuto e il valore resta su una riga. Rosso __CPM_NO_G1373 */}
-              <div style={{fontSize:FS.caption,color:_COL918.fioco,textTransform:"uppercase",letterSpacing:.5,fontWeight:FW.semibold,whiteSpace:"nowrap"}}>{c[0]}</div>
-              <div data-cpm="val1373" style={{fontSize:FS.small,fontWeight:FW.bold,color:_COL918.testo,fontVariantNumeric:"tabular-nums",...((typeof window!=='undefined'&&window.__CPM_NO_G1373)?{}:{whiteSpace:"nowrap"})}}>
+            <div key={c[0]} style={(typeof window!=='undefined'&&window.__CPM_NO_G1373)?{flex:1,textAlign:"center"}:{flex:_no3192()?"1 1 auto":"1 0 auto",minWidth:0,textAlign:"center"}}>{/* [giro 1373 · PO-1600] quattro colonne uguali: a 360 col testo grande «0,00 · 0,11» dell'xG non ci stava e andava a capo (la riga cresceva di 16 px e l'xG ospite finiva sotto, staccato). Ora ogni colonna prende lo spazio del suo contenuto e il valore resta su una riga. Rosso __CPM_NO_G1373 */}
+              <div style={{fontSize:f3192(FS.caption),color:_COL918.fioco,textTransform:"uppercase",letterSpacing:.5,fontWeight:FW.semibold,whiteSpace:"nowrap"}}>{c[0]}</div>
+              <div data-cpm="val1373" style={{fontSize:f3192(FS.small),fontWeight:FW.bold,color:_COL918.testo,fontVariantNumeric:"tabular-nums",...((typeof window!=='undefined'&&window.__CPM_NO_G1373)?{}:{whiteSpace:"nowrap"})}}>
                 <span>{c[1]}</span><span style={{color:_COL918.fioco,fontWeight:FW.medium}}> · </span><span>{c[2]}</span></div>
             </div>))}
         </div>
@@ -2541,6 +2558,7 @@ function Recupero2009({n}){const fermo=riduciScossa909();
     </div></div>);}
 function Sovra1987({d}){const fermo=riduciScossa909();const t=d.team||{};const c=t.col||t.c||"#2563eb";const K=SOVRA1987[d.k]||SOVRA1987.ammonizione;
   return(<div data-cpm="sovra1987" ref={el=>_sotto2750(el,'[data-cpm="coro-pill"]')} data-k={d.k} style={{position:"absolute",top:8,[d.dx?"right":"left"]:8,maxWidth:"72%",zIndex:21,pointerEvents:"none",fontFamily:FONT_TV,display:"flex",borderRadius:RAD.sm,overflow:"hidden",boxShadow:"0 6px 18px rgba(0,0,0,0.5)",border:"1px solid rgba(255,255,255,0.14)",flexDirection:d.dx?"row-reverse":"row",animation:(fermo?"sv1987f":"sv1987")+" 4.5s cubic-bezier(.16,.9,.3,1) both"}}>
+    {!_no3192()&&testoGrande1545()&&<style>{'[data-cpm="striscia918"]>*{opacity:0;transition:opacity .15s}'}</style>/* [giro 3192] col testo grande la linguetta copriva a meta' numeri e sigle: finche' c'e' lei (4,5 s) la striscia sotto resta vuota, alta uguale */}
     <style>{"@keyframes sv1987{0%{opacity:0;transform:translateY(-10px)}9%,90%{opacity:1;transform:translateY(0)}100%{opacity:0}}@keyframes sv1987f{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0}}"}</style>
     <div style={{width:6,flex:"0 0 auto",background:c,...bordoStriscia1985(c,t.col2||t.c2)}}/>
     <div style={{display:"flex",alignItems:"center",gap:SP.sm,background:"rgba(9,12,20,0.94)",padding:"5px 10px 5px 8px",minWidth:0,flexDirection:d.dx?"row-reverse":"row"}}>
@@ -14009,7 +14027,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                    <div /* [7.695.0] sottopancia: il contenitore prende tutta la larghezza e la riga si taglia con i puntini, invece di uscire dallo schermo come faceva la prima stesura (fotografata) */ style={_f3190?{display:"block",animation:"cpmVoce3190 .22s ease-out"}:_sot695?{display:"block",width:"100%",boxSizing:"border-box",padding:"7px 12px",borderRadius:RAD.sm,background:"linear-gradient(90deg, rgba(5,8,16,0) 0%, rgba(5,8,16,0.78) 12%, rgba(5,8,16,0.78) 88%, rgba(5,8,16,0) 100%)"}:{display:"inline-block",padding:"10px 16px",borderRadius:RAD.md,background:"radial-gradient(ellipse at center, rgba(5,8,16,0.62) 0%, rgba(5,8,16,0.28) 70%, transparent 100%)"}}>
                      {(()=>{/* [23/09 POC] la seconda voce ha la sua FIGURINA: prima era solo «🎧 Nome:» nel testo. Rosso __CPM_NO_TC23 */
                        const _m=!(typeof window!=='undefined'&&window.__CPM_NO_TC23)&&String(coms[0].text||"").match(/^🎧\s*([^:«]+?):\s*/);if(_f3190){/* [giro 3190] l'intestazione c'e' sempre, alta una riga: il testo sotto parte sempre dallo stesso punto */
-                         return(<div data-cpm={_m?"voce23":"testa3190"} style={{fontSize:FS.caption,lineHeight:1.25,marginBottom:2,color:TINTE.sec,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{_m?<><b style={{color:"#e8edf6"}}>{_m[1].trim()}</b> · commento</>:"Telecronaca"}</div>);}
+                         return(<div data-cpm={_m?"voce23":"testa3190"} style={{fontSize:f3192(FS.caption),lineHeight:1.25,marginBottom:2,color:TINTE.sec,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{_m?<><b style={{color:"#e8edf6"}}>{_m[1].trim()}</b> · commento</>:"Telecronaca"}</div>);}
                        if(!_m)return null;const _n=_m[1].trim();
                        return(<div data-cpm="voce23" style={{display:"flex",alignItems:"center",justifyContent:_sot695?"flex-start":"center",gap:8,marginBottom:_sot695?4:8}}>
                          {(()=>{try{return <Figurina tipo={(typeof TELECRONISTE_F23!=='undefined'&&TELECRONISTE_F23.has(_n))?"giornalista_f":"giornalista"} chiave={_n} larg={_sot695?28:36}/>;}catch(_e){return null;}})()}
@@ -15180,12 +15198,12 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
         <div data-cpm="striscia"/* [7.901.0] etichetta stabile: la sonda hud-c3 la usa come fondo della zona di campo (dal fondo della barra a qui), nessun cambio di stile */ style={{flexShrink:0,background:"#050810",padding:"5px 10px 8px",borderTop:"1px solid rgba(255,255,255,0.07)"}}>
           {/* Compact stats bar */}
           {(()=>{const _rb_cs=Math.min(mStats.rb,30);const _raw_cs=clamp(5.8+_rb_cs*0.13+(score.home>score.away?0.35:score.home<score.away?-0.30:0),4.0,10.0);let _r_cs=Math.round(_raw_cs*10)/10;/* [giro 169 PO-366 — foto PO: riquadro «7,4 voto», barra «★ 7.1» nella stessa schermata] la barra calcolava ancora la formula vecchia dei bonus delle scene, mentre riquadro della festa, voto registrato (_buildEndResult, VOTO20) e card PC (VOTO23) leggono la PAGELLA del motore. Ora anche la barra legge la pagella: una sola fonte, in corso e al fischio. Rosso __CPM_NO_G169_VOTO */try{if(!(typeof window!=='undefined'&&window.__CPM_NO_G169_VOTO)&&motoreRef.current&&motoreRef.current.pagelle){const _e169=motoreRef.current.pagelle().find(x=>x&&x.eroe);if(_e169&&typeof _e169.voto==='number')_r_cs=Math.round(_e169.voto*10)/10;}}catch(_e169b){}const _rc_cs=_r_cs>=8?"#4ade80":_r_cs>=6.5?"#f59e0b":"#f87171";return(
-            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:5,paddingBottom:4,borderBottom:"1px solid rgba(255,255,255,0.07)"}}>
-              <span style={{fontSize:FS.caption,fontWeight:900,color:"#4ade80"}}>⚽ {mStats.goals}</span>
-              <span style={{fontSize:FS.caption,fontWeight:900,color:"#60a5fa"}}>🎯 {mStats.assists}</span>
-              <span data-g2655="energia" style={{...((typeof window!=='undefined'&&window.__CPM_NO_G3190)?{}:{fontVariantNumeric:"tabular-nums",minWidth:"4.1em",whiteSpace:"nowrap"})/* [giro 3190] da 100% a 86% il voto accanto si spostava */,fontSize:FS.caption,fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
-              <span data-cpm="voto-barra" style={{fontSize:FS.caption,fontWeight:900,color:_rc_cs}}>⭐ {_F2794()?(+_r_cs).toFixed(1).replace(".",","):_r_cs}</span>
-              <span style={{fontSize:FS.caption,color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>{phase==="ceremony"&&_g2584()?null/* [giro 2584] a partita finita la zona del campo non vuol dire niente */:<>📍 {ZONES[zone]?.label||zone}</>}</span>
+            <div data-riga3192="fondo" ref={riga3192} style={{display:"flex",alignItems:"center",gap:10,marginBottom:5,paddingBottom:4,borderBottom:"1px solid rgba(255,255,255,0.07)"}}>
+              <span style={{fontSize:f3192(FS.caption),...(_no3192()?{}:{whiteSpace:"nowrap",flexShrink:0}),fontWeight:900,color:"#4ade80"}}>⚽ {mStats.goals}</span>
+              <span style={{fontSize:f3192(FS.caption),...(_no3192()?{}:{whiteSpace:"nowrap",flexShrink:0}),fontWeight:900,color:"#60a5fa"}}>🎯 {mStats.assists}</span>
+              <span data-g2655="energia" style={{...((typeof window!=='undefined'&&window.__CPM_NO_G3190)?{}:{fontVariantNumeric:"tabular-nums",minWidth:"4.1em",whiteSpace:"nowrap"})/* [giro 3190] da 100% a 86% il voto accanto si spostava */,fontSize:f3192(FS.caption),...(_no3192()?{}:{whiteSpace:"nowrap",flexShrink:0}),fontWeight:700,color:energy>50?"#4ade80":energy>25?"#f59e0b":"#f87171"}}>⚡ {energy}%</span>
+              <span data-cpm="voto-barra" style={{fontSize:f3192(FS.caption),...(_no3192()?{}:{whiteSpace:"nowrap",flexShrink:0}),fontWeight:900,color:_rc_cs}}>⭐ {_F2794()?(+_r_cs).toFixed(1).replace(".",","):_r_cs}</span>
+              <span style={{fontSize:f3192(FS.caption),...(_no3192()?{}:{whiteSpace:"nowrap",flexShrink:0}),color:"#94a3b8"/* [7.976.0 A17] misurato dalla griglia: rgba(255,255,255,0.3) su #050810 = 2,57:1. #94a3b8 sullo stesso fondo = 7,81:1 */,marginLeft:"auto"}}>{phase==="ceremony"&&_g2584()?null/* [giro 2584] a partita finita la zona del campo non vuol dire niente */:<>📍 {ZONES[zone]?.label||zone}</>}</span>
             </div>
           );})()}
           {(()=>{/* [7.347.0] auto-chiusura col taccuino aperto. [7.529.0 collaudo PO «il box cronaca esterno
