@@ -9,9 +9,11 @@
    rot   rotazione dell'omero su se stesso (+ esterna), solo sotto i 120 gradi di elevazione. */
 export const installaBV = () => { const T = THREE, G = 180 / Math.PI, V = () => new T.Vector3();
   const ossa = av => { const B = {}; av.traverse(o => { if (o.isBone && !B[o.name]) B[o.name] = o; }); return B; };
-  const cal = {};/* cerniera del gomito nello spazio dell'omero: dalla clip di corsa del pacchetto, una volta */
+  const cal = { l: { a: new T.Vector3(-0.131, -0.020, -0.991) }, r: { a: new T.Vector3(-0.131, -0.021, -0.991) } };/* cerniera del gomito nello spazio dell'omero: dalla clip di corsa del pacchetto, una volta */
   const BV = window.BV = { ossa, taratura: pkg => { for (const k of ['l', 'r']) { const c = _gomito225(pkg, k); cal[k] = { a: c.asse.clone(), ref: c.ref.clone() }; } return cal; },
-    misura: (av, B) => { B = B || ossa(av); av.updateMatrixWorld(true); const P = n => B[n].getWorldPosition(V()), q = n => { const o = B[n]; return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(o.matrixWorld)); };
+    /* misura il corpo COME VIENE DISEGNATO: dentro l'aggiornamento dello scheletro, dopo la regola unica (giro 3198) */
+    disegnato: (av, B) => { let sk = null, x = null; av.traverse(o => { if (!sk && o.isSkinnedMesh) sk = o.skeleton; }); av.updateMatrixWorld(true); const v0 = window.__CPM_VEDI3198; window.__CPM_VEDI3198 = s => { if (s === sk) x = BV.misura(av, B, 1); }; sk.update(); window.__CPM_VEDI3198 = v0; return x || BV.misura(av, B); },
+    misura: (av, B, fermo) => { B = B || ossa(av); if (!fermo) av.updateMatrixWorld(true); /* corpo specchiato: si misura il suo riflesso */ const RF = B.upperarm_l.matrixWorld.determinant() < 0 ? new T.Matrix4().makeScale(-1, 1, 1) : new T.Matrix4(), MW = n => new T.Matrix4().multiplyMatrices(RF, B[n].matrixWorld), P = n => V().setFromMatrixPosition(MW(n)), q = n => new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(MW(n)));
       const su = P('neck_01').sub(P('pelvis')).normalize(), dx = P('upperarm_r').sub(P('upperarm_l')); dx.addScaledVector(su, -dx.dot(su)).normalize(); const av1 = V().crossVectors(su, dx).normalize();
       const out = {};
       for (const k of ['l', 'r']) { const s = k === 'r' ? 1 : -1, S = P('upperarm_' + k), E = P('lowerarm_' + k), H = P('hand_' + k), m = P('middle_01_' + k), ix = P('index_01_' + k), pk = P('pinky_01_' + k), th = P('thumb_02_' + k);

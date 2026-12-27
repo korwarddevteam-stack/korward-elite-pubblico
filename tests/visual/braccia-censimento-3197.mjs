@@ -17,7 +17,7 @@ const R = await page.evaluate(async ({ FIL, US, FOTO }) => { const T = THREE, pk
   const out = [], foto = [];
   for (const [nome, fa] of G) { if (!re.test(nome)) continue; const av = corpoCG23(pkg, { shirt: '#7a3cf0', shorts: '#fff', socks: '#7a3cf0', altezza: 1.8 }), B = BV.ossa(av); const c = fa(av); if (!c) { out.push({ nome, vuota: 1 }); continue; } try { _polsi1695({ visualRoot: av }, [c]); } catch (e) {}
     const mx = new T.AnimationMixer(av), a = mx.clipAction(c); a.setLoop(T.LoopOnce, 1); a.clampWhenFinished = true; a.play(); const r = { nome, d: c.duration, m: [] };
-    for (const u of US) { mx.setTime(u * c.duration * 0.999); av.updateMatrixWorld(true); _spalle146(_ossa23(av)); if (window.__DOPO) window.__DOPO(av, u); r.m.push({ u, ...BV.misura(av, B) });
+    for (const u of US) { mx.setTime(u * c.duration * 0.999); av.updateMatrixWorld(true); _spalle146(_ossa23(av)); if (window.__DOPO) window.__DOPO(av, u); window.__CPM_ORA3198 = (window.__CPM_ORA3198 || 1) + 1000; r.m.push({ u, ...BV.disegnato(av, B) });
       if (R3) { sc.add(av); const y = B.neck_01.getWorldPosition(new T.Vector3()); R3.setScissorTest(true); [[0, 0.1, 3.4], [2.4, 0.3, 2.4]].forEach((p, i) => { R3.setViewport(i * 500, 0, 500, 520); R3.setScissor(i * 500, 0, 500, 520); cam.position.set(y.x + p[0], y.y + p[1], y.z + p[2]); cam.lookAt(y.x, y.y + 0.05, y.z); R3.render(sc, cam); }); foto.push([nome.replace(/\W+/g, '_') + '-' + String(u).replace('.', ''), R3.domElement.toDataURL('image/jpeg', 0.9)]); sc.remove(av); } }
     out.push(r); }
   return { out, foto }; }, { FIL, US, FOTO });

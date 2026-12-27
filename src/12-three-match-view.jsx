@@ -1840,6 +1840,52 @@ const B3197={
   orecchie577:[{u:0},{u:0.24,cl:4,l:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5},r:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5}},
     {u:0.42,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}},
     {u:1.00,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}}]};
+/* [giro 3198 · PO-3425, Antonio 27/12 21:46 «Riesci a risolvere definitivamente la questione braccia??»] UNA REGOLA SOLA PER I GOMITI, IN OGNI SCENA.
+   Misurato prima (braccia-censimento-3197): 94 gesti su 147 fuori dai limiti di un braccio vero, 80 perche' l'avambraccio esce di lato dal piano del gomito. In partita lo correggeva
+   _gomito1592 solo mentre dura un gesto, fuori partita quasi nessuno. Qui la correzione sta nell'ultimo punto per cui passa OGNI corpo prima di essere disegnato: l'aggiornamento dello
+   scheletro. Omero e avambraccio ruotano su se stessi finche' il gomito piega da una parte sola, quella giusta. Spalla, gomito, polso, mano e dita restano dove li ha messi la scena:
+   prese, abbracci e coppe non cambiano. Le ossa non vengono toccate (si correggono le sole matrici del disegno, e poi si rimettono): clip e altre regole continuano a leggere la loro posa.
+   Fra 6 e 18 gradi di flessione entra a poco a poco (a braccio disteso il piano del gomito non esiste) e non gira a piu' di 12 radianti al secondo. Rosso __CPM_NO_G3198. */
+const HU3198=[-0.131,-0.020,-0.991],HL3198=[-0.136,-0.003,-0.991];/* cerniera del gomito nello spazio dell'omero e dell'avambraccio, dalla clip di corsa (_gomito225), uguale nei tre livelli di dettaglio */
+function _prep3198(sk){const B={};for(const b of sk.bones)if(b&&/^(upperarm|lowerarm|hand)_[lr]$/.test(b.name))B[b.name]=b;const R=[];
+  for(const k of ['l','r']){const U=B['upperarm_'+k],L=B['lowerarm_'+k],H=B['hand_'+k];if(!U||!L||!H||L.parent!==U||H.parent!==L)return null;
+    const p=L.position,q=H.position;if(Math.abs(p.x)<0.95*p.length()||Math.abs(q.x)<0.95*q.length()||!U.children.some(c=>/^upperarm_twist_01/.test(c.name)))return null;/* solo lo scheletro dei corpi CGTrader */
+    /* il corpo di riserva «regular» ha gli stessi nomi ma le ossa girate in un altro modo: nella posa di costruzione la piega del gomito deve guardare avanti */
+    {const iu=sk.boneInverses[sk.bones.indexOf(U)],il=sk.boneInverses[sk.bones.indexOf(L)];if(!iu||!il)return null;const M=new THREE.Matrix4().copy(iu).invert().elements,N=new THREE.Matrix4().copy(il).invert().elements;const x=N[12]-M[12],y=N[13]-M[13],z=N[14]-M[14],l=Math.hypot(x,y,z)||1;if(Math.abs(_ang3198(M,HU3198,x/l,y/l,z/l,y/l,-x/l,0))>0.5)return null;}
+    const S=U._s3198||(U._s3198={t:-1e9,u:0,l:0});/* [giro 3198] la torsione dell'avambraccio si divide: l'osso di mezzo (lowerarm_twist_01) sta a meta' strada fra gomito e mano, come in un braccio vero, dove il radio gira intorno all'ulna per tutta la lunghezza.
+       Prima restava dove lo lasciava la clip e, quando la mano la mette la scena, tutta la torsione si strozzava al polso. hh = la cerniera vista dalla mano nella posa di costruzione */
+    const TL=L.children.find(c=>/^lowerarm_twist_01/.test(c.name))||null;let hh=null,tr=null;if(TL){const bw=b=>new THREE.Matrix4().copy(sk.boneInverses[sk.bones.indexOf(b)]).invert(),q=m=>new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
+      if(sk.bones.indexOf(TL)>=0&&sk.bones.indexOf(H)>=0){const ql=q(bw(L)),v=new THREE.Vector3(HL3198[0],HL3198[1],HL3198[2]).applyQuaternion(ql);const inv=b=>v.clone().applyQuaternion(q(bw(b)).invert()).toArray();hh=inv(H);tr=inv(TL);}}
+    R.push({U,L,H,S,TL:hh?TL:null,hh,tr,seg:k==='l'?-1:1,mt:new Float64Array(9),kt:0,mu:new Float64Array(9),ml:new Float64Array(9),ku:0,kl:0,ux:0,uy:0,uz:0,fx:0,fy:0,fz:0});}
+  return R;}
+/* angolo intorno a n (unitario) fra la cerniera h dell'osso di matrice e e la direzione voluta w (perpendicolare a n) */
+function _ang3198(e,h,nx,ny,nz,wx,wy,wz){const a=h[0]/Math.hypot(e[0],e[1],e[2]),b=h[1]/Math.hypot(e[4],e[5],e[6]),c=h[2]/Math.hypot(e[8],e[9],e[10]);let x=a*e[0]+b*e[4]+c*e[8],y=a*e[1]+b*e[5]+c*e[9],z=a*e[2]+b*e[6]+c*e[10];
+  const d=x*nx+y*ny+z*nz;x-=d*nx;y-=d*ny;z-=d*nz;return Math.atan2(nx*(y*wz-z*wy)+ny*(z*wx-x*wz)+nz*(x*wy-y*wx),x*wx+y*wy+z*wz);}
+/* ruota la parte 3x3 della matrice e di t intorno a n; con px anche la posizione, intorno al punto p */
+function _gira3198(e,t,nx,ny,nz,px,py,pz){const c=Math.cos(t),s=Math.sin(t),q=1-c;const m0=c+nx*nx*q,m1=ny*nx*q+nz*s,m2=nz*nx*q-ny*s,m3=nx*ny*q-nz*s,m4=c+ny*ny*q,m5=nz*ny*q+nx*s,m6=nx*nz*q+ny*s,m7=ny*nz*q-nx*s,m8=c+nz*nz*q;
+  for(let i=0;i<12;i+=4){const x=e[i],y=e[i+1],z=e[i+2];e[i]=m0*x+m3*y+m6*z;e[i+1]=m1*x+m4*y+m7*z;e[i+2]=m2*x+m5*y+m8*z;}
+  if(px!==undefined){const x=e[12]-px,y=e[13]-py,z=e[14]-pz;e[12]=px+m0*x+m3*y+m6*z;e[13]=py+m1*x+m4*y+m7*z;e[14]=pz+m2*x+m5*y+m8*z;}}
+/* cio' che e' appeso all'osso ma non e' osso (fascia, orologio) gira con lui */
+function _appesi3198(o,t,nx,ny,nz,px,py,pz){const C=o.children;for(let i=0;i<C.length;i++){const c=C[i];if(c.isBone)continue;if(c.traverse)c.traverse(k=>_gira3198(k.matrixWorld.elements,t,nx,ny,nz,px,py,pz));}}
+const _corto3198=(x,t,m)=>{const d=t-x;return Math.abs(d)<=m?t:x+(d>0?m:-m);};
+function _mezzo3198(A,g,h,fx,fy,fz,sl){if(!A.TL)return;const t=A.TL.matrixWorld.elements;
+  /* cerniera dell'avambraccio nel mondo, perpendicolare all'avambraccio, gia' con il giro sl della regola */
+  const a=HL3198[0]/Math.hypot(g[0],g[1],g[2]),b=HL3198[1]/Math.hypot(g[4],g[5],g[6]),c=HL3198[2]/Math.hypot(g[8],g[9],g[10]);let x=a*g[0]+b*g[4]+c*g[8],y=a*g[1]+b*g[5]+c*g[9],z=a*g[2]+b*g[6]+c*g[10];const d=x*fx+y*fy+z*fz;x-=d*fx;y-=d*fy;z-=d*fz;const l=Math.hypot(x,y,z);if(!(l>1e-6))return;x/=l;y/=l;z/=l;
+  /* quanto gira la mano rispetto al gomito (dalla posa di costruzione, palmo in giu'): si conta fra -100 e +260 gradi verso la supinazione, il campo di un braccio vero */
+  const m=(g[0]*(g[5]*g[10]-g[6]*g[9])-g[1]*(g[4]*g[10]-g[6]*g[8])+g[2]*(g[4]*g[9]-g[5]*g[8])<0?-1:1)*A.seg;let ang=-(_ang3198(h,A.hh,fx,fy,fz,x,y,z))-sl;ang*=m;while(ang>4.54)ang-=6.28318531;while(ang<-1.745)ang+=6.28318531;ang*=m;
+  const at=_ang3198(t,A.tr,fx,fy,fz,x,y,z);let giro=at+sl+ang*0.5;while(giro>Math.PI)giro-=6.28318531;while(giro<-Math.PI)giro+=6.28318531;if(Math.abs(giro)<0.01)return;
+  A.kt=1;for(let i=0,j=0;i<12;i+=4,j+=3){A.mt[j]=t[i];A.mt[j+1]=t[i+1];A.mt[j+2]=t[i+2];}_gira3198(t,giro,fx,fy,fz);}
+function _regola3198(R,ora){for(const A of R){const e=A.U.matrixWorld.elements,g=A.L.matrixWorld.elements,h=A.H.matrixWorld.elements,S=A.S;A.ku=A.kl=A.kt=0;
+  let ux=g[12]-e[12],uy=g[13]-e[13],uz=g[14]-e[14],fx=h[12]-g[12],fy=h[13]-g[13],fz=h[14]-g[14];const lu=Math.hypot(ux,uy,uz),lf=Math.hypot(fx,fy,fz);if(!(lu>1e-6)||!(lf>1e-6))continue;ux/=lu;uy/=lu;uz/=lu;fx/=lf;fy/=lf;fz/=lf;
+  let wx=uy*fz-uz*fy,wy=uz*fx-ux*fz,wz=ux*fy-uy*fx;const sn=Math.hypot(wx,wy,wz),fl=Math.atan2(sn,ux*fx+uy*fy+uz*fz);let tu=0,tl=0;
+  if(fl>0.105){/* un corpo specchiato (scala x negativa: il portiere del filmato d'apertura e quello che si tuffa dall'altra parte) piega dall'altra parte: senza questo segno le maniche si strozzavano, visto in foto */const ds=(e[0]*(e[5]*e[10]-e[6]*e[9])-e[1]*(e[4]*e[10]-e[6]*e[8])+e[2]*(e[4]*e[9]-e[5]*e[8])<0?-1:1)/sn;wx*=ds;wy*=ds;wz*=ds;const x=Math.min(1,(fl-0.105)/0.21),k=x*x*(3-2*x);tu=k*_ang3198(e,HU3198,ux,uy,uz,wx,wy,wz);tl=k*_ang3198(g,HL3198,fx,fy,fz,wx,wy,wz);}
+  const dt=(ora-S.t)/1000;if(dt>=0&&dt<0.25){const m=12*Math.min(0.07,dt);S.u=_corto3198(S.u,tu,m);S.l=_corto3198(S.l,tl,m);}else{S.u=tu;S.l=tl;}S.t=ora;
+  _mezzo3198(A,g,h,fx,fy,fz,S.l);if(Math.abs(S.u)<0.01&&Math.abs(S.l)<0.01)continue;A.ku=1;for(let i=0,j=0;i<12;i+=4,j+=3){A.mu[j]=e[i];A.mu[j+1]=e[i+1];A.mu[j+2]=e[i+2];A.ml[j]=g[i];A.ml[j+1]=g[i+1];A.ml[j+2]=g[i+2];}
+  _gira3198(e,S.u,ux,uy,uz);_gira3198(g,S.l,fx,fy,fz);if(ora!==S.app){S.app=ora;if(A.U.children.length>2)_appesi3198(A.U,S.u,ux,uy,uz,e[12],e[13],e[14]);if(A.L.children.length>2)_appesi3198(A.L,S.l,fx,fy,fz,g[12],g[13],g[14]);}}}
+function _rimetti3198(R){for(const A of R){if(A.kt){const t=A.TL.matrixWorld.elements;for(let i=0,j=0;i<12;i+=4,j+=3){t[i]=A.mt[j];t[i+1]=A.mt[j+1];t[i+2]=A.mt[j+2];}}if(!A.ku)continue;const e=A.U.matrixWorld.elements,g=A.L.matrixWorld.elements;for(let i=0,j=0;i<12;i+=4,j+=3){e[i]=A.mu[j];e[i+1]=A.mu[j+1];e[i+2]=A.mu[j+2];g[i]=A.ml[j];g[i+1]=A.ml[j+1];g[i+2]=A.ml[j+2];}}}
+(function(){if(typeof THREE==='undefined'||!THREE.Skeleton||THREE.Skeleton.prototype._g3198)return;const P=THREE.Skeleton.prototype,prima=P.update;P._g3198=1;
+  P.update=function(){let R=this._r3198;if(R===undefined)R=this._r3198=_prep3198(this);const no=typeof window!=='undefined'&&window.__CPM_NO_G3198,T=typeof _CPM_TEST!=='undefined'&&_CPM_TEST;if(!R||no){prima.call(this);if(T&&R&&window.__CPM_VEDI3198)window.__CPM_VEDI3198(this,R);return;}
+    _regola3198(R,(T&&window.__CPM_ORA3198)||performance.now());prima.call(this);if(T&&window.__CPM_VEDI3198)window.__CPM_VEDI3198(this,R);_rimetti3198(R);};})();
 const K2981={pugni577:PUGNI2981,fiato577:FIATO2981,applauso577:APPLAUSO2981};
 function _esulta577(idle,root,nome){const _k81=!_no2981()&&K2981[nome];const c=_sterzata570(_fermo577(idle),root,1,nome,_k81||(_no2381()&&PRIMA2381[nome])||(nome==='sconforto577'?CHIAVI577.fiato577:CHIAVI577[nome])||CHIAVI2326[nome]);if(!_no3197()&&B3197[nome])_braccia3197(c,root,B3197[nome]);return !_no2981()&&/^(pugni|fiato|grinta)577$/.test(nome)?_chiudi2981(c,'lr'):c;}/* la grinta (pugni al petto) aveva le stesse mani aperte */
 /* ESULTANZE577-FINE */
