@@ -530,6 +530,7 @@ function agentCheckinAsk(p,ag){
   else if(adv.temi.indexOf("scadenza")>=0)lettura="Il tuo contratto si avvicina alla fine, e queste sono le settimane in cui si decide.";
   else if(adv.temi.indexOf("stipendio")>=0)lettura="Il tuo contratto non rispecchia più il giocatore che sei diventato.";
   else if(adv.temi.indexOf("morale")>=0)lettura="Ti vedo giù. Prima di parlare di mercato voglio capire da cosa dipende.";
+  else if(adv.verso==="restare"&&fatica3095(_p))lettura="La squadra fa fatica, tu no. Non avrei fretta di muovermi.";
   else if(adv.verso==="restare")lettura="Ti vedo bene, e la squadra gira. Non avrei fretta di muovermi.";
   /* [giro 1981 · PO-2208, coordinatore 24/12 «ripetizioni»] il confronto col procuratore torna ogni ~18 settimane e apriva sempre con le
      stesse due frasi (3 carriere x 3 stagioni: 15 volte identiche). Ora apertura e domanda girano su quattro varianti nello stesso tono,
@@ -1025,6 +1026,10 @@ function agentInit(o){
 /* Il CONSIGLIO, puro: legge il contesto che il gioco gia' tiene (minuti, morale, fiducia del
    mister, contratto, valutazione) e lo traduce in una lettura. Qui non decide NIENTE — la §28 dice
    che il procuratore consiglia e l'Eroe decide — e infatti torna un giudizio, non un'azione. */
+/* [giro 3095 · PO-3322] «la squadra gira» detto con la squadra ultima e senza vittorie: vero se dopo cinque giornate sei nel terzo basso */
+function fatica3095(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3095)return false;const st=(p&&p.standings)||[],n=st.length,c=p&&p.club;if(n<6||!c)return false;
+  const o=[...st].sort((a,b)=>(b.pts||0)-(a.pts||0)||((b.gf||0)-(b.ga||0))-((a.gf||0)-(a.ga||0))||(b.gf||0)-(a.gf||0)),i=o.findIndex(r=>r&&(r.id===c.id||r.isPlayer));
+  return i>=0&&(o[i].played||0)>=5&&i+1>n*2/3;}catch(_e){return false;}}
 function agentAdvice(p,ag){
   const _p=p||{};const a=ag||_p.agent||null;
   const arch=a?AGENT_ARCH_BY_ID(a.arch||a.id):null;
@@ -1035,7 +1040,7 @@ function agentAdvice(p,ag){
   /* «gioca poco ma rende bene» (§11): il rendimento si giudica sui contributi PER PARTITA, non
      sul totale — altrimenti chi gioca poco sembra sempre scarso. */
   const rendi=m>0?((g+as*0.7)/m):0;
-  const poco=m>0&&trust<45;
+  const poco=m>0&&trust<45&&(m>=4||(typeof window!=='undefined'&&window.__CPM_NO_G3095));/* [giro 3095 · PO-3322] «non stai ricevendo lo spazio che meriti» dopo la prima giornata, giocata per intero: di spazio si parla da quattro partite in poi */
   const bene=rendi>=0.35;
   const temi=[];
   if(poco&&bene)temi.push("spazio");            /* non e' il rendimento, e' il minutaggio */

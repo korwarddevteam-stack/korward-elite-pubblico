@@ -1981,6 +1981,8 @@ function europa2850(p,st,wk){try{
   const cid=p.club&&p.club.id,cn=p.club&&(p.club.n||p.club.name),mine=st.find(t=>t&&(t.id===cid||(cn&&(t.n||t.name)===cn)));if(!mine)return{certa:false,persa:false};
   const v=verdettoDeciso(p,st,wk),R=v.R==null?0:v.R,my=mine.pts||0,oth=st.filter(t=>t!==mine);
   return{certa:oth.filter(o=>(o.pts||0)+3*R>=my).length<E,persa:oth.filter(o=>(o.pts||0)>my+3*R).length>=E};}catch(_e){return{certa:false,persa:false};}}
+/* [giro 3095 · PO-3322] «la salvezza è matematica, abbiamo sofferto» chiesto a chi era terzo: la salvezza è una notizia solo per chi sta nella metà bassa */
+function bassa3095(st,cid){if(typeof window!=='undefined'&&window.__CPM_NO_G3095)return true;const o=[...(st||[])].sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)),i=o.findIndex(r=>r&&(r.id===cid||r.n===cid));return i<0||i+1>o.length/2;}
 function verdettoPost2850(p,r){try{
   if(!p||!r||_noG2850())return null;
   const st0=p.standings||[];if(st0.length<2)return null;
@@ -1992,7 +1994,7 @@ function verdettoPost2850(p,r){try{
   const cid=p.club&&(p.club.id||p.club.n);
   const st1=updateStandings(st0,cid,r,p.clubPrestigeShifts||{},{opponentId:(md&&md.opponentId)||r.opponentId||r.opponent,seed:standingsSeed(cid,sn,wk)});
   const post=verdettoDeciso(p,st1,wk+1);post.eu=europa2850(p,st1,wk+1);pre.eu=europa2850(p,st0,wk);
-  return{pre,post,appena:{titolo:!pre.titoloVinto&&post.titoloVinto,salvezza:!pre.salvezzaCerta&&post.salvezzaCerta&&!post.titoloVinto,retro:!pre.retroCerta&&post.retroCerta}};
+  return{pre,post,appena:{titolo:!pre.titoloVinto&&post.titoloVinto,salvezza:!pre.salvezzaCerta&&post.salvezzaCerta&&!post.titoloVinto&&bassa3095(st1,cid),retro:!pre.retroCerta&&post.retroCerta}};
 }catch(_e){return null;}}
 /* la domanda (o il rilancio) parla di una storia che il verdetto ha gia' chiuso? Le domande dedicate al verdetto (t2850) sono esenti. */
 function temaChiuso2850(q,es){try{
