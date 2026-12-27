@@ -19,6 +19,7 @@
     "mani-macchie-2855": "node mani-macchie-2855.mjs",
     "volti-casa-3013": "node volti-casa-3013.mjs",
     "festa-braccia-3114": "node festa-braccia-3114.mjs",
+    "ufficio-cornice-3115": "node ufficio-cornice-3115.mjs",
     "ritiro-viso-3073": "node ritiro-viso-3073.mjs",
     "gola-3070": "node gola-3070.mjs && CPM_ROSSO=1 node gola-3070.mjs",
     "volti-chiusa-3069": "node volti-chiusa-3069.mjs && CPM_ROSSO=1 node volti-chiusa-3069.mjs",
