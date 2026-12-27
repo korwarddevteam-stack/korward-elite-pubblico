@@ -21672,7 +21672,10 @@ sr.current._c1272v=true;
          /* [giro 364] nella scena larga di cross il perno della camera e' il PUNTO DEL CROSS (dove l'eroe sta correndo), non l'eroe: il
             bersaglio e' fermo per tutta la corsa e la camera ci arriva prima di lui (misurato col perno sull'eroe: la camera lo inseguiva
             con 14 u di ritardo e a fine volo era ancora a meta' giro, rifinitore nel quadro per il 37% del volo) */
-         const _pv364=(_x364&&S1._g364.cw)?S1._g364.cw:null,_lg364=_r364?[G2X(+P.playerX),G2Z(+P.playerY)]:null;/* nella lettura il perno e' il punto logico dell'eroe (lo stesso della regola prima dello scatto di scena) */
+         let _pv364=(_x364&&S1._g364.cw)?S1._g364.cw:null;const _lg364=_r364?[G2X(+P.playerX),G2Z(+P.playerY)]:null;/* nella lettura il perno e' il punto logico dell'eroe (lo stesso della regola prima dello scatto di scena) */
+         /* [giro 3157 PO-3384, rosso __CPM_NO_G3157, guardiano fascia-dietro-3157] LA CAMERA NON SUPERA L'EROE NELLA DISCESA SULLA FASCIA. MISURATO (partite vere, semi 411, 412 e 413, tutte e tre le discese): il perno era gia' sul punto del
+            cross, la camera ci andava subito e si trovava a fianco dell'eroe ancora fermo: lo sguardo girava da 38 a 92 gradi verso il centrocampo vuoto, col viso in vista e la porta fuori, e poi tornava. Ora il perno precede l'eroe di 5 u lungo la corsa, di piu' quando manca poco: al cross la camera e' gia' al suo posto e si vede chi riceve */
+         if(_pv364&&!(typeof window!=='undefined'&&window.__CPM_NO_G3157)){const x=S1._g364.cw[0]-hero.position.x,z=S1._g364.cw[1]-hero.position.z,l=Math.hypot(x,z),k=Math.min(1,(5+Math.max(0,15-l)*1.3)/Math.max(l,0.01));_pv364=[hero.position.x+x*k,hero.position.z+z*k];}
          const _hx1=_pv364?Math.max(_pv364[0],hero.position.x):(_lg364?_lg364[0]:hero.position.x),_hz1=_pv364?_pv364[1]:(_lg364?_lg364[1]:hero.position.z);let _dx1=ball.position.x-_hx1,_dz1=ball.position.z-_hz1,_d1=Math.hypot(_dx1,_dz1);
          const _new364=_r364&&!(S1._g241&&S1._g241.k===P.hlSitKey);/* primo fotogramma della scena per questa regia */
          if(_x364){_dx1=S1._g364.tw[0]-_hx1;_dz1=S1._g364.tw[1]-_hz1;_d1=Math.hypot(_dx1,_dz1);}
