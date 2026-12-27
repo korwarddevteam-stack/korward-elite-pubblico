@@ -2549,6 +2549,7 @@
     "ombre-pullman-3124": "node ombre-pullman-3124.mjs",
     "gambe-bimbi-3125": "node gambe-bimbi-3125.mjs",
     "calzoni-figlio-3126": "node calzoni-figlio-3126.mjs",
+    "fascia-vicino-3127": "node fascia-vicino-3127.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
