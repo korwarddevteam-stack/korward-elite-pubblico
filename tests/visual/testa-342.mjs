@@ -101,11 +101,17 @@ export function analizza(W) {
     salto = Math.max(salto, F[i][C.py]);
     if (rel >= -0.7 && rel <= -0.2) { vCorsa += Math.hypot(F[i][C.px] - F[i - 1][C.px], F[i][C.pz] - F[i - 1][C.pz]) / dt; nC++; } }
   /* piedi: a terra = entro 0,07 u dalla quota minima di quel piede nella finestra; scivolo = strada in pianta fatta mentre e' a terra */
-  const piede = (X, Y, Z) => { let g = 1e9; for (let i = 0; i < n; i++) if (Math.abs(F[i][C.t] - tc) <= 1.2) g = Math.min(g, F[i][Y]); let s = 0, sg = 0, vm = 0, su = null, giu = null;
+  /* [giro 3134 PO-3361] IL PIEDE IN VOLO NON SCIVOLA. MISURATO (prestacco-422, gi48 e gi108): negli ultimi fotogrammi del salto il corpo e' ancora in aria (quota
+     0,035 -> 0,007 u) e i piedi, a 2-6 cm dal prato, contavano come «a terra»: 0,11-0,12 u a fotogramma, quanto avanza il corpo in volo (0,107). Il numero dipendeva da
+     quanti fotogrammi cadevano li' (0,08-0,40 u sulla stessa scena). Si contano solo i passi col corpo a terra (quota <= 0,02, la soglia dell'atterraggio qui sotto).
+     Limite di 0,60 invariato; lo scivolo dopo l'atterraggio e nel caricamento resta giudicato. */
+  const piede = (X, Y, Z) => { let g = 1e9; for (let i = 0; i < n; i++) if (Math.abs(F[i][C.t] - tc) <= 1.2) g = Math.min(g, F[i][Y]); let s = 0, sg = 0, vm = 0, su = null, giu = null; const passi = [];
     for (let i = 1; i < n; i++) { const rel = F[i][C.t] - tc; if (Math.abs(rel) > 1.2) continue; const a = F[i - 1][Y] - g < 0.07, b = F[i][Y] - g < 0.07; const dt = F[i][C.t] - F[i - 1][C.t];
-      if (a && b && dt > 1e-5) { const st = Math.hypot(F[i][X] - F[i - 1][X], F[i][Z] - F[i - 1][Z]); s += st; vm = Math.max(vm, st / dt); if (F[i][C.g] === 'header' && F[i][C.gw] >= 0.3) sg += st; }
+      if (a && b && dt > 1e-5) { const st = Math.hypot(F[i][X] - F[i - 1][X], F[i][Z] - F[i - 1][Z]); s += st; vm = Math.max(vm, st / dt); if (F[i][C.g] === 'header' && F[i][C.gw] >= 0.3 && !(F[i - 1][C.py] > 0.02 || F[i][C.py] > 0.02)) { sg += st; passi.push([rel, st, F[i][C.gw], F[i][C.cel]]); } }
       if (a && !b && rel <= 0.05) su = rel; if (!a && b && rel > 0 && giu == null) giu = rel; }
-    return { s, sg, vm, su, giu }; };
+    return { s, sg, vm, su, giu, passi }; };
+  /* [giro 3134] i sei passi piu' lunghi del piede che scivola di piu': istante dal contatto, strada, peso del gesto, esultanza (solo stampa, per attribuire uno scivolo) */
+  const doveS = P => P.passi.slice().sort((a, b) => b[1] - a[1]).slice(0, 6).sort((a, b) => a[0] - b[0]).map(x => `${x[0].toFixed(2)}s:${x[1].toFixed(2)}u/${(+x[2]).toFixed(1)}${x[3] === 1 ? 'E' : ''}`).join(' ');
   const pl = piede(C.lx, C.ly, C.lz), pr = piede(C.rx, C.rY, C.rz);
   /* atterraggio: velocita' verticale del corpo nell'ultimo fotogramma in aria dopo il picco */
   let atterr = 0, tTerra = null; for (let i = Math.max(1, ip); i < n; i++) { if (F[i - 1][C.py] > 0.02 && F[i][C.py] <= 0.02) { const dt = F[i][C.t] - F[i - 1][C.t]; atterr = dt > 0 ? (F[i - 1][C.py] - F[i][C.py]) / dt : 0; tTerra = F[i][C.t] - tc; break; } }
@@ -117,7 +123,7 @@ export function analizza(W) {
     scClip: (F[ic][C.g] === 'header' && F[ic][C.ct] >= 0 && F[ic][C.ts] > 0) ? r2((F[ic][C.ct] - 0.79) / F[ic][C.ts]) : null,
     gesto: F[ic][C.g], fase: dur > 0 && F[ic][C.ct] >= 0 ? r2(F[ic][C.ct] / dur) : null, ts: r2(F[ic][C.ts]), peso: r2(F[ic][C.gw]), actT: r2(F[ic][C.at]),
     salto: r2(salto), saltoTesta: r2(F[ip][C.hy] - h0), atterr: r2(atterr), tTerra: r2(tTerra), vCorsa: r2(nC ? vCorsa / nC : 0), scatto: r2(scatto), tScatto: r2(tScatto), scattoCel: r2(scattoCel), nCel, giro: Math.round(giro),
-    scivolo: r2(Math.max(pl.sg, pr.sg)), scivoloTot: r2(Math.max(pl.s, pr.s)), vScivolo: r2(Math.max(pl.vm, pr.vm)), staccoSx: r2(pl.su), staccoDx: r2(pr.su), busto: Math.round(busto), clip: W.m && W.m.clip || null, vr: W.m && W.m.vr || null, kind: W.m && W.m.kind || null, chi: W.m ? W.m.chi : null };
+    scivoloDove: doveS(pl.sg >= pr.sg ? pl : pr), scivolo: r2(Math.max(pl.sg, pr.sg)), scivoloTot: r2(Math.max(pl.s, pr.s)), vScivolo: r2(Math.max(pl.vm, pr.vm)), staccoSx: r2(pl.su), staccoDx: r2(pr.su), busto: Math.round(busto), clip: W.m && W.m.clip || null, vr: W.m && W.m.vr || null, kind: W.m && W.m.kind || null, chi: W.m ? W.m.chi : null };
 }
 
 export function giudica(r) {
