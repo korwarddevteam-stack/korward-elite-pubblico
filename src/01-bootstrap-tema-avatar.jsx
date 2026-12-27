@@ -498,14 +498,17 @@ const _slugVolto=(x)=>String(x==null?"":x).toLowerCase().normalize("NFD").replac
       l'eroe (nome, «eroe-N», «avatar-N») portano allo stesso volto.
    La carnagione dell'indice serve SOLO ad avvicinare il volto all'aspetto 3D dell'eroe: non si mostra mai. Rosso __CPM_NO_VOLTI23. */
 const VOLTI23={idx:null,stato:"da-caricare",ascolta:new Set()};
-function _caricaVolti23(){
+function _caricaVolti23(dopo3227){
   if(VOLTI23.stato!=="da-caricare")return;
   if(typeof window==='undefined'||typeof fetch!=='function'||window.__CPM_NO_VOLTI23){VOLTI23.stato="spento";return;}
-  VOLTI23.stato="in-corso";_prima3003.volti++;
+  VOLTI23.stato="in-corso";if(!dopo3227)_prima3003.volti++;
   fetch("assets/portraits/ai/indice.json").then(r=>r.ok?r.json():null).then(j=>{
     VOLTI23.idx=(j&&j.g&&j.s)?j:null;VOLTI23.stato=VOLTI23.idx?"pronto":"assente";
-    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});_voltoFatto3003();
-  }).catch(()=>{VOLTI23.stato="assente";_voltoFatto3003();});
+    VOLTI23.ascolta.forEach(f=>{try{f();}catch(_e){}});if(!dopo3227)_voltoFatto3003();
+  }).catch(()=>{if(!dopo3227)_voltoFatto3003();
+    /* [giro 3227 · PO-3454] un guasto di rete passeggero lasciava la partita senza figurine fino alla ricarica: si riprova, sei volte in circa un minuto */
+    if(!window.__CPM_NO_G3227&&(dopo3227|0)<6)setTimeout(()=>{if(VOLTI23.idx)return;VOLTI23.stato="da-caricare";_caricaVolti23((dopo3227|0)+1);},1000*Math.pow(2,dopo3227|0));
+    else VOLTI23.stato="assente";});
 }
 /* [giro 3003 · PO-3230 · Antonio 26/12 «Ho provato su un altro telefono un po' vecchiotto… curatissimo, chiaro, fluido»] PRIMA I VOLTI, POI IL RESTO.
    Misurato (360x640, processore 6x piu' lento, 200 KB/s): al tocco su «Nuova carriera» partivano insieme tutti i suoni (~3,7 MB), i modelli 3D e le teste;
