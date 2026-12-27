@@ -48509,6 +48509,12 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             const _su1279=_yh1279>_yt1279;if(dm<99){W.n=(W.n|0)+1;W.bs=_bs1279>0?(W.bs|0)+1:(W.bs|0);if(dm<0.12)W.dentro=(W.dentro|0)+1;if(_su1279){W.nsu=(W.nsu|0)+1;if(dm<0.12)W.dsu=(W.dsu|0)+1;}W.dmin=Math.min(W.dmin==null?99:W.dmin,+dm.toFixed(3));}}catch(_eW){}}
           if(celebT>=0&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)&&window.__CPM_G2112){const W=window.__CPM_G2112;W.f=(W.f|0)+1;W.ik=Math.max(W.ik|0,_n2112);if(_n2112>=2)W.f2=(W.f2|0)+1;{let _c07=0;sr.current._coro637.run.forEach(m=>{if(m&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<0.7)_c07++;});if(_c07>=2)W.v2=(W.v2|0)+1;}/* testimone in entrambi i bracci: fotogrammi con due compagni stretti attorno al marcatore */
             const _ds=sr.current._coro637.run.map(m=>m?Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z):99);W.dmin=Math.min(W.dmin==null?99:W.dmin,..._ds);if(W.f%8===0){(W.h=W.h||[]).push([+celebT.toFixed(2),..._ds.map(x=>+x.toFixed(2)),...sr.current._coro637.run.map(m=>m?+(m._w2112||0).toFixed(2):0)]);}}}catch(_e2112){}}
+        /* [giro 3268 PO-3495, rosso __CPM_NO_G3268, guardiano braccia-festa-3268] LE BRACCIA DI CHI ABBRACCIA NON SCATTANO. MISURATO (gol di gi0, gi1, gi5, gi6, gi78): l'omero girava di 90-145
+           gradi in un fotogramma, anche piu' volte di fila: la presa cambia (spalla, vita, scapole), il gomito cambia lato, e fra festa e gruppo per un fotogramma torna la clip. Ultimo passo, come nella
+           premiazione (_fluido1713): entro 2 u dall'eroe le braccia di chi e' nella festa, e per 0,5 s dopo, girano al massimo a 12 radianti al secondo di scena. */
+        if(P.matchPhase==='hl_result'&&!P.ceremony&&hero&&glbAvatars&&!(typeof window!=='undefined'&&window.__CPM_NO_G3268)){let _pr=0;
+          for(const a of glbAvatars){const m=a&&a.proc;if(!m||m===hero||a._team!=='home'||a._isGk)continue;if(m._slot2112!=null||m._g2676===1)a._t3268=0.5;else if(a._t3268>0)a._t3268-=aDt;if(!(a._t3268>0))continue;
+            const r=a.visualRoot||a.root;if(!r||r.visible===false)continue;if(!_pr){_f1713++;_pr=1;}_fluido1713(r,aDt,Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)>2,2);}}
         /* [giro 874] LA PRESA DELLA STRETTA DI MANO, dopo che tutti i corpi hanno avuto clip e postura (le due mani si cercano nello stesso
            fotogramma). Il testimone legge le ossa dei due corpi disegnati, anche col rosso. */
         /* [scambio vero] LE MAGLIE IN MANO, dopo clip e postura: ognuna ha il bordo alto fra le due mani di chi la tiene; fra passa0 e passa1
@@ -49636,7 +49642,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            corpi avanti e indietro di 0,5-1 u per fotogramma, per 0,3 s. Ora per chi festeggia riparte dalla disposizione del fotogramma prima, che si riassorbe piano. */
         /* vale anche per il compagno che a esito mostrato passa di corsa sul punto dell'eroe (gi44, 1,1 u in un fotogramma): gli gira attorno, non salta dall'altra parte */
         const _fe3267=P.matchPhase==='hl_result'&&!!hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G3267),_gr3267=m=>m._g2676===1||m._slot2112!=null,_in3267=a=>!!a.proc&&a.proc!==hero&&(_gr3267(a.proc)||(!a._isGk&&a._team==='home')),_fr3267=sr.current._n798;
-        if(_fe3267)for(const a of _L96){const q=a._o3267;if(q&&q.k===P.hlSitKey&&q.f===_fr3267-1&&_in3267(a)){const w=Math.exp(-aDt*2.5);a._sx96+=q.x*w;a._sz96+=q.z*w;}}
+        if(_fe3267)for(const a of _L96){const q=a._o3267;if(q&&q.k===P.hlSitKey&&q.f===_fr3267-1&&_in3267(a)){const w=Math.exp(-aDt*10);a._sx96+=q.x*w;a._sz96+=q.z*w;}}
         const _on1411=!(typeof window!=='undefined'&&window.__CPM_NO_G1411)&&P.matchPhase==='hl_result'&&!!awayGkMesh&&!!hero&&(oppActType==='gk_catch'||oppActType==='gk_block'||oppActType==='gk_dive'||ballArcActive||sr.current._l1411===P.hlSitKey);
         if(_on1411)sr.current._l1411=P.hlSitKey;/* acceso una volta, resta acceso fino a fine esito: il gesto del portiere finisce prima della scena */
         /* [giro 1569 PO-1796 — rosso __CPM_NO_G1569] A AZIONE FINITA NESSUNO RESTA ATTACCATO ALL'EROE. MISURATO (gi14 punizione, presa alta

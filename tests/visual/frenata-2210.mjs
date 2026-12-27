@@ -6,6 +6,7 @@
    Misura: scene d'attacco forzate (film-1700, passo fisso 30 fps, corpi accesi; 42 di riscaldamento, poi 102, 120, 125, 130), solo fotogrammi
    dell'esito. Conta i corpi di movimento (ne' eroe ne' portieri) che correvano sopra 1,5 u/s, restano fermi un fotogramma (sotto 0,05 u/s) e
    ripartono sopra 0,5 u/s. Due bracci sulle stesse scene: verde (gioco) e rosso (window.__CPM_NO_G2210; dal giro 2331 anche __CPM_NO_G2331-2333).
+   [giro 3267] aggiunte 100 e 121: col codice della 777 gi120-130 non mostrano piu' il difetto nemmeno col rosso (oggi 102, 100, 121).
    [27/12] Prima erano due partite vere (semi 1 e 6): coi salienti spostati il rosso ne vedeva uno solo e i corpi non bastavano.
    GIUDICA: verde 0 arresti · rosso almeno 3 in tutto e in almeno 2 scene. Meno di 1500 corpi-fotogrammi in un braccio = 2. ~40 secondi.
    USO: node frenata-2210.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
@@ -19,7 +20,7 @@ const INIT = `window.__FREN2210A=[];(()=>{const g=()=>{requestAnimationFrame(g);
 A.forEach((a,i)=>{if(!a||!a.root)return;for(let q=a.root;q;q=q.parent)if(q.visible===false)return;
 o.push([i,a.proc&&a.proc._isHero?1:0,a._isGk?1:0,+a.root.position.x.toFixed(3),+a.root.position.z.toFixed(3)]);});
 window.__FREN2210A.push({k:window.__CPM_G96().sk,o});}catch(e){}};requestAnimationFrame(g);})();`;
-const SCENE = process.env.CPM_SCENE || '42,102,120,125,130';
+const SCENE = process.env.CPM_SCENE || '42,102,120,125,130,100,121';
 const film = flags => new Promise(res => {
   const out = fs.mkdtempSync('/tmp/frenata-2210-');
   const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],

@@ -21,3 +21,8 @@ Dopo: massimo 0,10 u sulle 8 scene del guardiano (rosso 0,58); nessun salto oltr
 ## Prove riparate
 `abbraccio-2376`: i bracci girano insieme; il rosso spegne anche 3266 e 3267; il braccio del 3214 è passato a `festa-ferma-3267`, dove il caso capita sempre.
 `misura-3210` (rigore-area-3210): contava come lettura anche i fotogrammi delle scene prima; sul runner lento sceglieva dopo 10 e la prova usciva «non giudicata». Il gioco era giusto: 0 intrusi.
+
+`abbraccio-2376` ora gira su scene forzate (gi6,78 e gi0,1,5): i semi di partita di prima non davano più la festa. `vita-2677`, criterio dei piedi: distanza nello spazio e per almeno
+4 fotogrammi di fila; l'ultimo passo di chi arriva passa per 2-3 fotogrammi a 5-7 cm. Provato ad allargare il posto (0,74 → 0,78 u): la mano non arriva più alla spalla (0,37 contro 0,33), scartato.
+`frenata-2210`: aggiunte gi100 e gi121 (rosso 7 arresti in 3 scene, verde 0). `tiri-2189`: su gi6 e gi116 nessuno sta più sulla linea del tiro, in gi2 un avversario ci viene
+messo dalla prova (verde 0,83 u, rosso 0,16); per la velocità basta che una delle due scene la mostri.
