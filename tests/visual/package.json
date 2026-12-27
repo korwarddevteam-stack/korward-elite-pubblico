@@ -2640,6 +2640,7 @@
     "convocazioni-2098": "node convocazioni-2098.mjs",
     "autografi-2040": "node autografi-2040.mjs",
     "orlo-2049": "node orlo-2049.mjs",
+    "subito-3236": "node subito-3236.mjs && node subito-3236.mjs --rosso",
     "prematch-3235": "node prematch-3235.mjs && node prematch-3235.mjs --rosso",
     "zona-mista-2048": "node zona-mista-2048.mjs && node zona-mista-2048.mjs --rosso",
     "zona-mista-2041": "CPM_FOTO=0 node zm-2041.mjs --giudica && CPM_FOTO=0 CASI=915x412x0,740x360x0 node zm-2041.mjs --rosso",
