@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.771",
-  "precedente": "7.999.770",
-  "quando": "2026-12-27T11:21:51Z",
+  "versione": "7.999.772",
+  "precedente": "7.999.771",
+  "quando": "2026-12-27T12:59:40Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3142, 3184, 3190, 3200: il 3D non resta sgranato (definizione mai sotto 1,0, risalita a 30 fotogrammi al secondo); chi corre palla al piede ha il pallone che rotola a terra davanti ai piedi; ai bambini dell'ingresso si aspetta il modello prima di mostrarli; nella partita 2D sul telefono la parte bassa resta ferma",
+  "nota": "giri 3144, 3191, 3201, 3205, 3210, 3211, 3137, 3223, 3224: le maglie dei giocatori che non si vedono lasciano la memoria grafica e tornano identiche quando servono; nel rigore in area restano solo tiratore e portiere e il pallone sta sul dischetto; sui gol il pallone non attraversa piu' il portiere in tuffo; nella punizione il tuo giocatore prende la rincorsa e calcia; nel colpo di testa lo stacco si vede e il pallone parte dalla fronte; quando il club rifiuta il rinnovo non mostra piu' la sua proposta; una telecronaca lunga col testo grande non resta tagliata sui telefoni lenti; la coppa ha due manici e una base; la festa di fine partita non e' piu' coperta da pali e rete",
   "data": "2026-12-21T12:10:00Z"
 }

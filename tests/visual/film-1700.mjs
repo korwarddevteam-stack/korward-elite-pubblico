@@ -10,7 +10,7 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const E = process.env, OUT = E.CPM_OUT || 'out/film-1700', SEME = +(E.CPM_SEME || 1), HL = +(E.CPM_HL || 1), OGNI = +(E.CPM_OGNI || 4), DT = +(E.CPM_DT || 33);
 fs.mkdirSync(OUT, { recursive: true });
-const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
+const save = JSON.parse(fs.readFileSync(process.env.CPM_SAVE || new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const srv = await startServer(), b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: +(E.CPM_W || 412), height: +(E.CPM_H || 915) }, deviceScaleFactor: +(E.CPM_DSF || 1) });
 const page = await ctx.newPage(); await installCdnRoutes(page);
