@@ -41,6 +41,7 @@ const mont = await page.evaluate(([comp, props]) => {
 let E = null;
 if (mont === true) {
   await page.waitForFunction(() => window.__R1029 && window.__R1029.n > 3, null, { timeout: 90000 }).catch(() => {}); await sleep(8000);
+  await page.waitForFunction(() => typeof _veloAttivo1029 !== 'function' || !_veloAttivo1029(), null, { timeout: 45000 }).catch(() => {}); await sleep(1500); /* [giro 3231] sotto il velo le trame non sono ancora sulla scheda: col banco carico C non si vedeva */
   E = await page.evaluate(() => { const W = window.__R1029, rr = W.ul || W.r[0]; if (!rr || !W.sc) return null; const mats = new Map();
     W.sc.traverse(o => { let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) vis = false; if (vis && o.isMesh && o.material && !Array.isArray(o.material) && /^KorwardNativeHair_/.test(o.material.name || '')) mats.set(o.material.uuid, o.material); });
     const lati = [...mats.values()].map(m => m.map && m.map.image ? m.map.image.width : 0); const su = [];

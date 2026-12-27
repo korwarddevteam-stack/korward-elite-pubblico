@@ -715,11 +715,32 @@ function _stanza2413(T,k){const {liv,add,tela,cC,c1,c2,PY,PZ,S,box,FONT,nome,sig
    quasi nero (#0b1020) sui chiari (FC Valenciano #f5f5f5, giallo, bianco). Sceglie il migliore dei due per rapporto di contrasto (_rap944, src/01).
    Rosso window.__CPM_NO_G2850 = bianco sempre, come prima. */
 function inchiostro2850(bg){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2850)return "#fff";return _rap944(bg,"#ffffff")>=_rap944(bg,"#0b1020")?"#fff":"#0b1020";}catch(_e){return "#fff";}}
+/* [giro 3236 · PO-3463, Antonio 27/12 «ottimizza le prestazioni di caricamento delle scene 3D, ci vuole un pò prima che compaiano»] PRIMA LA DOMANDA, POI LA SALA.
+   Misurato dal percorso vero («Gioca», partita importante): la sala si costruiva tutta dentro il clic, quindi domanda e risposte restavano invisibili per 1,4-1,6 s
+   (processore x4: 2,6-3,2 s) e poi il tocco aspettava la fine del vestito dell'eroe (un fermo solo di 2,2-2,5 s a x4). Ora il foglio si disegna subito con la schermata
+   d'attesa della conferenza, e la sala nasce dietro a pezzi corti: fra un pezzo e l'altro i tocchi passano. Chi risponde e va avanti chiude una sala a meta' senza
+   lasciare niente acceso. L'immagine finita e' la stessa. Rosso window.__CPM_NO_G3236. */
+function _g3236(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3236);}catch(_e){return true;}}
+/* La stanza vuota non si disegna piu': era un fermo di 0,8 s sotto l'attesa, che nessuno vedeva. Qui si mette giu' il velo del giro 1029 (una chiamata con la camera vera e
+   niente da disegnare: le luci restano accese, cosi' i programmi sono quelli della scena intera) e si chiedono i programmi senza pretenderli (giro 3037); il primo disegno
+   vero arriva quando l'eroe e' vestito. Provato e scartato: disegnare un pezzo per volta (fermi piu' corti, ma la sala compariva 0,5-1 s dopo). */
+function _velo3236(r,s,cam){const V=s.children.filter(o=>o.visible&&!o.isLight);V.forEach(o=>{o.visible=false;});try{r.render(s,cam);}finally{V.forEach(o=>{o.visible=true;});}
+  try{if(r.__c3037&&_g3037())_lancia3037(r,s,cam);}catch(_e){}}
+function _aPassi3236(host,g,S,via){let att=null;const segna=document.createElement('div');
+  try{segna.style.cssText='position:absolute;inset:0';host.appendChild(segna);att=_schermo2756(segna);segna.remove();}catch(_e){}
+  const giro=()=>{if(!S.vivo)return;const t0=performance.now();let r;try{do{r=g.next();}while(!r.done&&performance.now()-t0<16);}catch(e){r={done:true};try{console.warn('[CPM-3236]',e);}catch(_e){}}
+    if(att&&host.querySelectorAll('[data-att2756]').length>1){att.remove();att=null;}/* da qui l'attesa e' quella della tela (giro 2756) */
+    if(!r.done)setTimeout(giro,0);else if(att){_viaSchermo2756(att);att=null;}};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(giro,0)));
+  return()=>{via();try{if(att)att.remove();}catch(_e){}};}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
-    const T=THREE;let alive=true,raf=0;
+    /* [giro 3236] rosso: tutto in un colpo dentro il clic, come prima */
+    const S3236={vivo:true,chiudi:null},via3236=()=>{S3236.vivo=false;const f=S3236.chiudi;S3236.chiudi=null;if(f)f();};
+    const gen=function*(){
+    const T=THREE;let alive=true,raf=0,prep3236=_g3236();
     let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
     const W=()=>host.clientWidth||412,H=()=>host.clientHeight||284;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());
@@ -729,6 +750,15 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const scene=new T.Scene();scene.background=new T.Color(0x06080d);scene.fog=new T.Fog(0x06080d,9,22);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'sala1187'});
     const cam=new T.PerspectiveCamera(32,W()/H(),0.05,40);
+    const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};let ro=null;
+    /* la chiusura esiste da subito: chi risponde e passa oltre a sala ancora a meta' non lascia niente acceso */
+    S3236.chiudi=()=>{alive=false;try{setTimeout(()=>_spoglia2482(stato),0);}catch(_e2482){}/* [giro 2482b] a smontaggio finito il testimone resta coi soli valori semplici */cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(ro)ro.disconnect();}catch(_e){}
+      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
+      try{if(stato._st)stato._st.dispose();if(env1751)env1751.dispose();if(vet2413){const e=vet2413.userData.vetrina2413.env;if(e)e.dispose();}}catch(_e){}
+      try{renderer.dispose();if(typeof chiudiContestoMF==='function')chiudiContestoMF(renderer);}catch(_e){}
+      try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
+      try{if(window.__CPM_SALA1187===stato)window.__CPM_SALA1187=null;}catch(_e){}};
+    yield 1;
     /* [giro 1360] chi ospita: casa===undefined (presentazione, rosso, interviste vecchie) = il club dell'eroe come prima; null = campo neutro */
     const on1360=_g1360()&&(casa!==undefined||!!comp),neutro=on1360&&casa===null&&!!comp,osp=(on1360&&casa)?casa:club,cp=on1360?comp:null;
     const set=neutro?{n:cp.nome,a:cp.sigla,c:cp.col,c2:"#e2e8f0"}:osp;
@@ -778,6 +808,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     pann.position.set(0,PY+PH/2,PZ);ag(pann);
     try{if(typeof stemmaTela1021==='function'&&set&&!neutro){const t=stemmaTela1021(set,T,256,()=>{try{if(!alive)return;stemmaImg=t.image;const g=tessT.image.getContext("2d");disegnaTessera(g);tessT.needsUpdate=true;stato.stemma=true;
         if(gonna){disegnaGonna(gonna.image.getContext("2d"));gonna.needsUpdate=true;}}catch(_e){}});stato._st=t;}}catch(_e){}
+    yield 1;
     /* l'alone dietro l'eroe (luce di controcampo sul pannello) e la cornice LED */
     const aloneT=tela(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(0.35,"rgba(255,255,255,0.4)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,128,128);});
     const alone=new T.Mesh(new T.PlaneGeometry(3.6,2.4),new T.MeshBasicMaterial({map:aloneT,color:new T.Color(0xffffff).lerp(cC,0.25),transparent:true,opacity:0.3,depthWrite:false,blending:T.AdditiveBlending}));alone.position.set(0,PY+1.5,PZ+0.02);if(!pic)ag(alone);
@@ -799,6 +830,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       ag(new T.Mesh(_fondi1750(pz),new T.MeshStandardMaterial({map:lg,emissiveMap:lg,emissive:0xffffff,emissiveIntensity:0.3,roughness:0.7})));}
     if(lv===2){box(12,5,0.1,mMuro,0,2.5,PZ-0.08);for(const s of [-1,1]){box(0.1,5,9,mMuro,s*5.2,2.5,2.4);box(0.06,3.2,0.06,mLed,s*5.12,1.9,0.2);}}
     const vetr=(!neutro&&(!club||!osp||osp===club||osp.id===club.id))?trofei2413(trofei,osp):[];stato.g2413={...(stato.g2413||{}),liv:lv,trofei:vetr.length};let vet2413=null;
+    yield 1;
     /* ── pavimento lucido, pedana con moquette nel colore del club e filo LED sul bordo ── */
     const pavT=tela(256,256,g=>{g.fillStyle=pic?"#8d897f":lv===1?"#23262d":"#0b0e14";g.fillRect(0,0,256,256);if(pic)for(let i=0;i<700;i++){g.fillStyle=i%2?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.09)';g.fillRect((i*37)%256,(i*91)%256,2,2);}g.strokeStyle=pic?"#5a574f":lv===1?"#1a1d23":"#161b25";g.lineWidth=2;for(let k=0;k<=4;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64,256);g.stroke();g.beginPath();g.moveTo(0,k*64);g.lineTo(256,k*64);g.stroke();}});
     pavT.wrapS=pavT.wrapT=T.RepeatWrapping;pavT.repeat.set(9,9);
@@ -823,6 +855,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const gonna=tela(1024,272,(g)=>disegnaGonna(g));
     {const gm=new T.Mesh(new T.PlaneGeometry(2.9,DY-PY-0.05),new T.MeshStandardMaterial({map:gonna,emissiveMap:gonna,emissive:0xffffff,emissiveIntensity:pic?0.1:0.22,roughness:pic?0.9:0.55}));gm.position.set(0,PY+(DY-PY-0.05)/2,0.482);ag(gm);
       box(2.9,DY-PY-0.05,0.02,S(0x0c0e13,0.6),0,PY+(DY-PY-0.05)/2,0.47);for(const s of [-1,1])box(0.03,DY-PY-0.05,0.86,S(0x0c0e13,0.6),s*1.435,PY+(DY-PY-0.05)/2,0.05);}
+    yield 1;
     /* la targhetta col nome, la bottiglietta col tappo e l'etichetta del club, il bicchiere */
     {const nm=String(eroe||"").toUpperCase()||"CAPITANO";const tg=tela(256,72,(g,w,h)=>{g.fillStyle="#f4f5f7";g.fillRect(0,0,w,h);g.fillStyle=c1;g.fillRect(0,h-8,w,8);g.fillStyle="#111827";g.textAlign="center";g.textBaseline="middle";const f=fit(g,nm,w-24,40);g.font="900 "+f+"px "+FONT;g.fillText(nm,w/2,h/2-3);});
       const tm=new T.Mesh(new T.PlaneGeometry(0.34,0.095),new T.MeshStandardMaterial({map:tg,roughness:0.6}));tm.position.set(-0.62,DY+0.045,0.34);tm.rotation.x=-0.42;ag(tm);
@@ -851,6 +884,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
         const capsula=new T.Mesh(new T.CylinderGeometry(0.019,0.016,0.075,12),mFer);capsula.position.copy(testa).addScaledVector(dir,-0.02);capsula.quaternion.copy(q);ag(capsula);
         const spugna=new T.Mesh(new T.SphereGeometry(0.026,14,10),mSch);spugna.position.copy(testa).addScaledVector(dir,0.022);spugna.scale.set(1,1.25,1);spugna.quaternion.copy(q);ag(spugna);
         microfoni.push(testa);});}
+    yield 1;
     /* ── la sedia dell'eroe e, accanto, quella vuota dell'addetto stampa ── */
     const mSed=S(0x17191f,0.55);let sedile=null,schienale=null;
     sedile=box(0.52,0.08,0.5,mSed,0,PY+0.5,ZE-0.1);schienale=box(0.46,0.5,0.07,mSed,0,PY+0.8,ZE-0.38);
@@ -877,6 +911,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const NP=lv<2?1:140,pp=new Float32Array(NP*3),pv=new Float32Array(NP);for(let i=0;i<NP;i++){pp[i*3]=(rn()-0.5)*6;pp[i*3+1]=PY+rn()*3.2;pp[i*3+2]=-1.4+rn()*3.2;pv[i]=0.02+rn()*0.05;}
     const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pp,3));
     ag(new T.Points(pg,new T.PointsMaterial({map:aloneT,size:0.035,color:0xe6ebff,transparent:true,opacity:0.5,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:true})));
+    yield 1;
     /* ── la platea: due file di giornalisti seduti di spalle (sedie, giacche, nuche), qualche telefono alzato, la telecamera sul treppiede ── */
     const lampiP=[];const viva1903=_g1903()?_vivi1903(T):null;
     {const xs=[];for(let fila=0;fila<2;fila++)for(let x=-2.55;x<=2.56;x+=0.6){if(Math.abs(x+fila*0.3)<0.5)continue;if(lv<2&&(pic?(fila||Math.abs(x)>2.3||(x>1&&x<1.4)):fila&&x>0.4))continue;xs.push([x+fila*0.3,2.0+fila*0.85,fila]);}
@@ -912,6 +947,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
           const fr=new T.Mesh(new T.PlaneGeometry(0.08,0.146),S(0x16181e,0.35,0.3));fr.position.copy(tel.position);fr.position.z+=0.004;ag(fr);lampiP.push(tel.position.clone());}});
       for(const im of [giac,nuca,spal])if(im.instanceColor)im.instanceColor.needsUpdate=true;
       giac.userData.noU1187=nuca.userData.noU1187=spal.userData.noU1187=sch.userData.noU1187=sed2.userData.noU1187=1;scene.add(giac,nuca,spal,sch,sed2);stato.giornalisti=n;}}
+    yield 1;
     if(!pic){const tc=new T.Group();tc.position.set(2.45,0,1.7);tc.rotation.y=-0.55;scene.add(tc);const mF=S(0x1b1e24,0.4,0.6);
       for(let k=0;k<3;k++){const a=k*2.094;const g=new T.Mesh(new T.CylinderGeometry(0.014,0.018,1.45,6),mF);g.position.set(Math.sin(a)*0.22,0.68,Math.cos(a)*0.22);g.rotation.set(Math.cos(a)*0.16,0,-Math.sin(a)*0.16);tc.add(g);}
       const corpoT=new T.Mesh(new T.BoxGeometry(0.2,0.24,0.46),S(0x22252c,0.45,0.4));corpoT.position.set(0,1.53,0);tc.add(corpoT);
@@ -928,6 +964,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     /* [giro 2413] la vetrina coi trofei vinti dall'eroe con questo club, sulla pedana accanto al pannello */
     if(vetr.length)try{vet2413=vetrina2413(T,{trofei:vetr,liv:lv,c:c1,vetro:lv<2});if(vet2413){vet2413.position.set(-1.5,PY,PZ+0.36);vet2413.rotation.y=0.16;scene.add(vet2413);stato.g2413.vetrina={...vet2413.userData.vetrina2413,env:undefined};}}catch(_e){stato.errore='vetrina: '+String(_e&&_e.message||_e).slice(0,80);}
     if(lv<2){scene.background.setHex(pic?0x3a3a38:0x0d1016);scene.fog=null;}
+    yield 1;
     /* ── unione dei pezzi fermi (stessa regola del giro 1184: solo pezzi pieni senza mappa, per finitura) ── */
     const unisci=()=>{const per=new Map(),luci=[];scene.updateMatrixWorld(true);
       scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.userData.noU1187)return;if(o.parent!==scene)return;const mt=o.material;if(!mt||Array.isArray(mt))return;
@@ -940,6 +977,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       if(luci.length>1){scene.add(new T.Mesh(fondi(luci),new T.MeshBasicMaterial({vertexColors:true})));stato.chiamateUnite++;}};
     const _sedili=[sedile,schienale];if(on1751){sedile.material=S(new T.Color(0x3a3f4a).lerp(cC,0.25).getHex(),0.85);schienale.material=sedile.material;}
     try{if(!(typeof window!=='undefined'&&window.__CPM_NO_U1187)){sedile.userData.noU1187=schienale.userData.noU1187=1;unisci();}}catch(_e){stato.errore='unisci: '+String(_e&&_e.message||_e).slice(0,80);}
+    yield 1;
     const _omb=(typeof _ombre1029==='function')?_ombre1029(scene,[ped,pav]):null;
     /* ── le inquadrature: A mezzo busto frontale (la camera fra le teste della platea), B largo dalla platea, C tre quarti da destra ── */
     const INQ={B:{p:[-1.55,2.05,3.75],p2:[-1.3,1.98,3.45],g:[0.1,PY+1.0,ZE],f:33},A:{p:[0.16,PY+1.42,1.62],p2:[0.1,PY+1.39,1.34],g:[0,PY+1.18,ZE],f:30},
@@ -958,15 +996,16 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     /* ── l'eroe ── */
     let corpo=null,baseSed=null,SQ=null;const _v=new T.Vector3();
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
-    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}if(viva1903)stato.g2053=_plateaVera2053(pkg,viva1903,viva1903.forme2053);
-      try{const clipSed=(pkg.animations||[]).find(c=>c&&c.name==='sit-to-stand');
+    Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){prep3236=false;stato.errore='pacchetto';stato.pronta=true;return;}
+      const corpo3236=function*(){try{if(viva1903)stato.g2053=_plateaVera2053(pkg,viva1903,viva1903.forme2053);yield 1;
+        const clipSed=(pkg.animations||[]).find(c=>c&&c.name==='sit-to-stand');
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
         const kitCasa=(typeof buildKit==='function')?buildKit(h1):{shirt:h1,shorts:h2,socks:h1,shoes:'#141418'};kitCasa.stemma=club;
-        const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});if(!av){stato.errore='corpo';stato.pronta=true;return;}
+        const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});if(!av){stato.errore='corpo';stato.pronta=true;return;}yield 1;
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-        try{if(K)K._applyHyperKit(av,kitCasa,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',kitCasa);}catch(_e){}
+        try{if(K)K._applyHyperKit(av,kitCasa,null);}catch(_e){}yield 1;try{if(K&&K._vesti573g)yield* K._vesti573g(av,'tuta',kitCasa);else if(K&&K._vesti573)K._vesti573(av,'tuta',kitCasa);}catch(_e){}yield 1;
         try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
-        const fg=(typeof figurina240==='function')?figurina240(av,eroe||'eroe','sala1187','eroe'):null;if(fg)stato.figurina=true;
+        const fg=(typeof figurina240==='function')?figurina240(av,eroe||'eroe','sala1187','eroe'):null;if(fg)stato.figurina=true;yield 1;
         av.position.set(0,0,ZE);av.rotation.y=0;scene.add(av);corpo=av;stato.corpi=1;
         if(clipSed){const mx=new T.AnimationMixer(av);const a=mx.clipAction(clipSed);a.play();a.time=0.02;a.paused=true;mx.update(0);
           const fot0=[];av.traverse(o=>{if(o.isBone)fot0.push([o,o.quaternion.clone(),o.position.clone()]);});try{mx.stopAllAction();mx.uncacheRoot(av);}catch(_e){}for(const e of fot0){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}
@@ -978,7 +1017,8 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
           try{stato.mani=_maniScrivaniaUff(av,DY,-0.2);}catch(_e){stato.mani={errore:String(_e&&_e.message||_e).slice(0,80)};}
           baseSed=[];av.traverse(o=>{if(o.isBone)baseSed.push([o,o.quaternion.clone(),o.position.clone()]);});stato.seduto={bacino:+pv.y.toFixed(3)};}
         SQ=(typeof _sguardo891==='function')?_sguardo891(av):null;
-        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-1187]',_e);}catch(_ee){}}});
+        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-1187]',_e);}catch(_ee){}}};
+      if(_g3236())_pezzi1521(corpo3236(),()=>alive,'sala1187').then(()=>{prep3236=false;});else{const g=corpo3236();while(!g.next().done);}});
     /* ── il tempo: la regia parte quando il velo si alza (1029); lo sguardo va al giornalista che ha chiesto, poi a un altro, poi in camera ── */
     const gz=new T.Vector3(-0.55,1.2,2.4),gzT=new T.Vector3(),GZ=[[-0.55,1.2,2.4],[0.9,1.2,2.2],[-0.2,1.3,3.0],[-1.2,1.15,2.0]];
     const tLampi=[];{let t=1.6;while(t<60){tLampi.push(t);t+=(1.1+rn()*2.6)*(pic?3:lv===1?1.6:1);}}
@@ -1000,18 +1040,16 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
       if(t0!=null&&iL<tLampi.length&&el>=tLampi[iL]){iL++;tL=el;stato.lampi++;const p=lampiP.length?lampiP[Math.floor(rn()*lampiP.length)]:new T.Vector3(-0.6,1.5,1.9);lampo.position.copy(p);lampo.position.z-=0.1;flare.position.copy(p);flare.position.z-=0.02;}
       {const d=el-tL;const a=d>=0&&d<0.22?1-d/0.22:0;lampo.intensity=2.6*a;flareM.opacity=0.9*a;flare.quaternion.copy(cam.quaternion);}
       if(_omb)try{_omb.agg();}catch(_e){}
+      if(prep3236)return;/* [giro 3236] niente stanza vuota sotto l'attesa: si disegna a eroe vestito */
       _antiZ1241(scene,'salastampa',renderer);renderer.render(scene,cam);
       try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('sala1187',renderer,scene,cam);}catch(_e){}
       if(corpo&&((fot%20)===0||fot<90)&&typeof rifaiPelle240==='function'){try{rifaiPelle240(corpo);}catch(_e){}}};
+    if(prep3236)_velo3236(renderer,scene,cam);
     tick();
-    const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
-    window.addEventListener('resize',onR);let ro=null;try{if(typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(onR);ro.observe(host);}}catch(_e){}
-    return()=>{alive=false;try{setTimeout(()=>_spoglia2482(stato),0);}catch(_e2482){}/* [giro 2482b] a smontaggio finito il testimone resta coi soli valori semplici */cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(ro)ro.disconnect();}catch(_e){}
-      try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{if(stato._st)stato._st.dispose();if(env1751)env1751.dispose();if(vet2413){const e=vet2413.userData.vetrina2413.env;if(e)e.dispose();}}catch(_e){}
-      try{renderer.dispose();if(typeof chiudiContestoMF==='function')chiudiContestoMF(renderer);}catch(_e){}
-      try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
-      try{if(window.__CPM_SALA1187===stato)window.__CPM_SALA1187=null;}catch(_e){}};
+    window.addEventListener('resize',onR);try{if(typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(onR);ro.observe(host);}}catch(_e){}
+    };
+    if(!_g3236()){const g=gen();while(!g.next().done);return via3236;}
+    return _aPassi3236(host,gen(),S3236,via3236);
   },[]);
   /* la grafica TV sopra la scena: LIVE, il risultato, il sottopancia col nome */
   const sigla=String((club&&(club.a||club.n))||"").slice(0,3).toUpperCase();
@@ -5018,6 +5056,9 @@ function staff553(casa,osp){try{if(typeof aspettoFigurina225!=='function'||typeo
     const ap=Object.assign({},appearanceFromSeed(hashStr('mister/'+sl)),fg.hair?{hair:fg.hair}:null,{_fig240:fg});
     out[k]={chiave:ch,fg,ap,z,h:+(1.70+(hashStr('statura553/'+sl)%17)/100).toFixed(2)};});
   return Object.keys(out).length?out:null;}catch(_e){return null;}}
+/* [giro 3230 · PO-3457] L'ARBITRO HA IL VOLTO PRONTO COME I VENTIDUE. Era l'unica persona in campo fuori dalla lista delle teste da preparare (Home e prepartita): entrava
+   davanti alle due file col viso generico e lo cambiava dopo circa 10 s. Stessa chiave di refMesh (src/12, giro 1790). Rosso window.__CPM_NO_G3230 */
+function arbitro3230(club){try{if((typeof window!=='undefined'&&window.__CPM_NO_G3230)||typeof aspettoFigurina225!=='function')return [];const f=aspettoFigurina225("arbitro-"+((club&&(club.n||club.name))||"L'avversario"),'arbitro');return f&&f.file?[f]:[];}catch(_e){return [];}}
 function chiaveOspiti553(club){const c=club||{};return 'mister/'+(c.id||c.n||'ospiti');}
 /* [giro 860 · PO-1087] il padre del figlio d'arte in tribuna nel 3D: la sua figurina e' il volto che aveva da eroe (famiglia.padre.voltoEroe,
    chiave «volto-N» di tipo «padre»); senza volto salvato (salvataggi vecchi) il primo candidato del suo aspetto, come per l'eroe (chiave
@@ -6914,9 +6955,9 @@ function _g1521(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G152
 /* [giro 3017] pausa: finche' e' vera i pezzi aspettano (al massimo 4 s). Nella parata prima si vestono i volti di chi sta sul tetto, poi arriva la folla: misurato col
    processore quattro volte piu' lento, al tetto del velo 17 giocatori su 18 avevano ancora la faccia provvisoria pur coi volti gia' sul disco */
 function _pezzi1521(g,vivo,k,pausa){_TIENI1521++;let fatto=false;const via=()=>{if(!fatto){fatto=true;_TIENI1521=Math.max(0,_TIENI1521-1);}};
-  return new Promise(ok=>{let pz=0;const tp3017=performance.now();const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}if(pausa&&performance.now()-tp3017<4000&&pausa()){setTimeout(giro,30);return;}if(pausa&&!pz)setTimeout(via,3500);/* [giro 3017] pronti i volti della squadra, la folla trattiene il velo al massimo altri 3,5 s: su un telefono lento entra a scena aperta, al posto dei pannelli */const t0=performance.now();let r;
-      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;
-      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
+  return new Promise(ok=>{let pz=0,mx=0;const tp3017=performance.now();const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}if(pausa&&performance.now()-tp3017<4000&&pausa()){setTimeout(giro,30);return;}if(pausa&&!pz)setTimeout(via,3500);/* [giro 3017] pronti i volti della squadra, la folla trattiene il velo al massimo altri 3,5 s: su un telefono lento entra a scena aperta, al posto dei pannelli */const t0=performance.now();let r;
+      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;mx=Math.max(mx,performance.now()-t0);
+      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,mx:Math.round(mx)/* [giro 3229] il pezzo piu' lungo, per il guardiano */,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
     setTimeout(giro,0);});}
 function _g1522(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1522);}catch(_e){return true;}}/* [giro 1522] ritiro e firma a pezzi */
 function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
@@ -6995,12 +7036,16 @@ function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
    2,6) e il viso nella trama occupa circa un quarto del lato: a 1024 restano ~250 texel per ~100 px di viso disegnato. Qui ogni
    materiale dei capelli della scena passa a una COPIA a 1024 della sua trama, una per colore, solo per questa scena (la trama a
    2048 resta in cache per le scene di primo piano e non sale mai sulla scheda della parata). Rosso __CPM_NO_G1029C. */
-function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1029C)return 0;let n=0;
+/* [giro 3231 PO-3458] LA COPIA E' UNA PER TRAMA, NON UNA PER PERSONA. La memoria di qui sopra andava per materiale, e da quando ogni corpo ha il
+   suo materiale dei capelli ogni persona della parata si rifaceva la stessa copia: 14 trame da 1024 identiche in scheda invece di 2, e una
+   tela ridotta e caricata a ogni persona che entrava nel quadro. Il materiale resta uno per persona, la trama e' in comune. Rosso __CPM_NO_G3231 */
+function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1029C)return 0;let n=0;const una=!(typeof window!=='undefined'&&window.__CPM_NO_G3231);
   scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(!/^KorwardNativeHair_/.test(m.name||'')||/\|1029c$/.test(m.name))return;
     for(let q=o;q;q=q.parent)if(!q.visible)return; /* solo cio' che si disegna: una copia per un livello di dettaglio nascosto costava memoria senza togliere nulla (autografi +52 MB, infermeria +11) */
     const map=m.map,im=map&&map.image;if(!im||!(im.width>N))return;let m2=cache.get(m.uuid);
-    if(!m2){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);
-      const t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;
+    if(!m2){let t=una?cache.get(map.uuid):null;/* [giro 3231] */if(!t){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);
+      t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;if(una)cache.set(map.uuid,t);
+      try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_COPIE3231=(window.__CPM_COPIE3231|0)+1;}catch(_e){}}
       m2=m.clone();m2.name=m.name+'|1029c';m2.map=t;m2.needsUpdate=true;cache.set(m.uuid,m2);}
     o.material=m2;n++;});return n;}catch(_e){return 0;}}
 /* [giro 1074 PO-1304, provvisori — rosso __CPM_NO_G1074, guardiano parata-1074] UN TIFOSO SPENTO NON SI RICALCOLA.
