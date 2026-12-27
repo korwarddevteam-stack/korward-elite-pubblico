@@ -34,3 +34,8 @@ Rosse per la lentezza del runner, corrette nella prova (nessuna modifica al gioc
 - `tabellone-214` B: se una serie da' pochi campioni se ne giocano altre, fino a tre, e i conti si sommano.
 - `campo-2986` D: corpi semplici (piu' fotogrammi) e attesa al tetto giudicata da 40 fotogrammi invece che da 20: alla scena pronta ne servono
   20-32, quindi a 20 il controllo bocciava una macchina lenta. Col rosso le attese al tetto hanno 88-89 fotogrammi. Nessuna attesa giudicata = rosso.
+
+### riduci-909 (terza parte della ripetizione su GitHub)
+Il braccio verde passava, il rosso no: «scossa 0 fotogrammi». La prova smetteva di guardare a 61 fotogrammi e sul runner lento il pallone non era ancora in porta.
+Ora aspetta che il pallone superi la linea (è lì che si arma la scossa) più 20 fotogrammi, in tutti e due i bracci; se il pallone non arriva è «non giudicato». Soglie uguali.
+Banco: verde 0 fotogrammi di scossa e 0 lampi passati; rosso 14 fotogrammi, potenza massima 0,55, 1 lampo passato.

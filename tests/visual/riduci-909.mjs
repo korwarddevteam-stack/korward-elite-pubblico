@@ -77,12 +77,14 @@ async function partita(port, rosso) {
     await page.evaluate(() => { window.__CPM_FROZEN = false; window.__CPM_SCOSSA548 = []; window.__CPM_FORCE_OUTCOME = 'success'; });
     await page.evaluate(() => window.__CPM_RESOLVE(0));
     /* si aspetta un EVENTO: il lampo del gol chiesto e 60 fotogrammi di testimone dopo; tetto di parete 120 s */
-    const t0 = Date.now(); let st = null;
+    /* [giro 3089] l'evento e' il pallone oltre la linea di porta (li' si arma la scossa), non «60 fotogrammi»: sul runner lento i 61 fotogrammi
+       finivano prima del gol e il rosso non vedeva la scossa. Dopo la linea si lasciano 20 fotogrammi, in entrambi i bracci. */
+    const t0 = Date.now(); let st = null, nGol = null;
     while (Date.now() - t0 < 120000) {
       await sleep(500);
-      st = await page.evaluate(() => ({ l: (window.__CPM_LAMPI909 || []).length, n: (window.__CPM_SCOSSA548 || []).length }));
-      if (st.l > 0 && st.n > 60) break;
-      if (st.n > 60 && Date.now() - t0 > 30000) break;
+      st = await page.evaluate(() => ({ l: (window.__CPM_LAMPI909 || []).length, n: (window.__CPM_SCOSSA548 || []).length, x: (() => { try { const b = window.__CPM_BALL(); return b && b.x; } catch (e) { return null; } })() }));
+      if (nGol == null && st.x != null && st.x > 98.3 /* __CPM_BALL da x + 50: la linea e' a 98,6 */) nGol = st.n;
+      if (nGol != null && st.n > 60 && st.n >= nGol + 20) break;
     }
     /* [giro 3068] dal giro 1702 il gol non ha piu' il velo bianco: il lampo si chiede con un errore a porta vuota (esito miss_easy), che lo ha ancora */
     if (!st.l) {
@@ -95,6 +97,7 @@ async function partita(port, rosso) {
         if (visto) break;
       }
     }
+    if (nGol == null) return { nonG: 'il pallone non e\' mai arrivato in porta', errs };
     const r = await page.evaluate(() => { const W = window.__CPM_SCOSSA548 || [], L = window.__CPM_LAMPI909 || [];
       return { fot: W.length, scossa: W.filter(w => w.p > 0.01).length, pmax: Math.max(0, ...W.map(w => w.p || 0)), lampi: L.length, passati: L.filter(x => !x.no).length }; });
     return { ...r, errs };
