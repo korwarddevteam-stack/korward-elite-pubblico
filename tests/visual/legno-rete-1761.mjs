@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* [giri 1761-1764 PO-1988..1991] GUARDIANO «GOL, PALO E BARRIERA SUI CALCI PIAZZATI DELL'EROE». Corpi accesi, 412x915, orologio della pagina a passi di 60 ms (20 ms sul palo).
-   R rete (gi5, rigore segnato)      il pallone, oltre la linea, non si sposta di lato piu' di 0,2 u            rosso __CPM_NO_G1761: > 1,2 u
+   R rete (gi5, rigore segnato)      il pallone, oltre la linea, non torna verso il centro piu' di 0,2 u        rosso __CPM_NO_G1761: > 1,2 u
+     [giro 3270] conta solo lo spostamento contro il verso del tiro: dal giro 2957 il pallone continua la sua diagonale fino alla rete di lato (0,4 u)
    P palo (gi5, rigore sul legno)    arriva a meno di 0,45 u dal piano dei pali e la quota non cade (> 0,45 u    rosso __CPM_NO_G1763: si ferma prima (> 0,6 u)
                                      in 60 ms)      mentre va verso la porta                                       e la quota cade
    A attesa (gi161 senza apertura)   il tiro parte entro 3 s di scena dall'armo                                    rosso __CPM_NO_G1762: resta in attesa
@@ -30,7 +31,7 @@ async function scena(c, rosso) {
   } finally { await b.close().catch(() => {}); }
 }
 const giudica = { /* → [non giudicato?, misura, verde?, rosso?] */
-  R: S => { const d = S.filter(s => s.x > 48.65); if (d.length < 8) return [`oltre la linea solo ${d.length} campioni`]; const v = Math.max(...d.map(s => Math.abs(s.z - d[0].z))); return [null, `spostamento di lato in rete ${v.toFixed(2)} u (entrato a z ${d[0].z})`, v <= 0.2, v > 1.2]; },
+  R: S => { const d = S.filter(s => s.x > 48.65); if (d.length < 8) return [`oltre la linea solo ${d.length} campioni`]; const g = Math.sign(d[0].z) || 1, L = d.map(s => g * (s.z - d[0].z)), v = Math.max(0, ...L.map(q => -q)), fuori = Math.max(...L); return [null, `ritorno verso il centro in rete ${v.toFixed(2)} u · avanti sulla diagonale ${fuori.toFixed(2)} u (entrato a z ${d[0].z})`, v <= 0.2 && fuori <= 0.6, v > 1.2]; },
   P: S => { const d = S.filter(s => s.t >= 0); if (d.length < 20) return [`campioni dal calcio ${d.length}`]; const i = d.reduce((a, s, k) => s.x > d[a].x ? k : a, 0); let cade = 0; for (let k = 3; k <= i; k++) cade = Math.max(cade, d[k - 3].y - d[k].y); const m = 48.6 - d[i].x; return [null, `distanza minima dal piano dei pali ${m.toFixed(2)} u · caduta massima di quota in 60 ms ${cade.toFixed(2)} u`, m < 0.45 && cade <= 0.45, m > 0.6 && cade > 0.6]; },
   A: S => { if (S.length < 20) return [`campioni ${S.length}`]; const i = S.findIndex(s => s.t >= 0); return [null, i < 0 ? `tiro mai partito in ${(S.length * 0.06).toFixed(1)} s` : `tiro partito dopo ${(i * 0.06).toFixed(1)} s`, i >= 0 && i * 0.06 <= 3, i < 0]; },
   B: S => { const d = S.filter(s => s.t >= 0).slice(0, 25); if (d.length < 25 || d.some(s => s.m.length !== 4)) return [`campioni ${d.length}, uomini ${[...new Set(d.map(s => s.m.length))].join('/')}`]; const v = Math.max(...[0, 1, 2, 3].map(k => Math.max(...d.map(s => Math.hypot(s.m[k][0] - d[0].m[k][0], s.m[k][1] - d[0].m[k][1]))))); return [null, `spostamento massimo di un uomo della barriera ${v.toFixed(2)} u`, v <= 1, v > 2.5]; },
