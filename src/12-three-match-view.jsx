@@ -6986,7 +6986,7 @@ function ThreeMatchView(props){
         /* [giro 1109 · PO-1339] i bambini dell'ingresso diventano il bambino vero (modello RenderHub del repo privato, come in reparto e alla
            scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
            root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
-        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
+        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){let _att3184=!window.__CPM_NO_G3184;made.forEach(a=>{a._att3184=()=>_att3184&&!a.rig1108;});const _p3184=loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
           /* [giro 3057 · PO-3284] UN BAMBINO PER VOLTA, E SOLO SE L'INGRESSO C'E' ANCORA. Nascevano tutti in un compito solo appena arrivava il modello:
              380 ms di calcolo (processore x4). Con l'ingresso saltato, o su un telefono lento, cadeva dentro il primo highlight, per corpi che nessuno
              avrebbe visto e che non si liberavano piu' (libera1109 era gia' passato). Rosso __CPM_NO_G3057. */
@@ -6995,7 +6995,11 @@ function ThreeMatchView(props){
           const _fine=()=>{try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}};
           if(_no3057){made.forEach(_uno);_fine();return;}
           if(_dopo()){W.saltati=made.length;return;}
-          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});}}catch(_e){}
+          /* [giro 3184] sotto il velo non si aspetta un giro di disegno fra un bambino e l'altro (sul banco 22 giri non finivano in tempo): un pezzo da
+             40 ms, poi la mano alla pagina. Appena la scena e' scoperta si torna al passo di prima, uno per fotogramma. */
+          if(!window.__CPM_NO_G3184&&window.__CPM_HYPER_COMPILED74!==true){const _vv=()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo();let _i=0;
+            return new Promise(ok=>{const giro=()=>{try{if(!_vv()){ok();return;}const t0=performance.now();while(_i<made.length&&performance.now()-t0<40)_uno(made[_i++]);if(_i<made.length){setTimeout(giro,0);return;}}catch(_e){}_fine();ok();};giro();});}
+          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});_p3184.then(()=>{_att3184=false;});/* modello mancante: si vede il corpo di prima */if(sr.current)sr.current._bimbiP3184=_p3184;/* [giro 3184] la prova del primo fotogramma li aspetta */}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
@@ -7104,7 +7108,11 @@ function ThreeMatchView(props){
           if(_hyperFull){_replaceBenchWithHyper(pkg);try{window.__CPM_HYPER_MASCOT_BUILDER=list=>_replaceMascotsWithHyper(pkg,list);const pending=window.__CPM_HYPER_MASCOT_LIST;if(pending)window.__CPM_HYPER_MASCOT_BUILDER(pending);window.__CPM_HYPER_ASSISTANT_BUILDER=list=>_replaceAssistantsWithHyper(pkg,list);const assistantPending=window.__CPM_HYPER_ASSISTANT_LIST;if(assistantPending)window.__CPM_HYPER_ASSISTANT_BUILDER(assistantPending);}catch(_e){}}
           try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}
           try{if(!(typeof window!=='undefined'&&window.__CPM_NO_WALKHOLD74)){const _vai74=()=>_cedi714(()=>{_t714('prova');if(_a720&&sr.current&&sr.current._provaA720){sr.current._provaA720().then(()=>{try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}},()=>{try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});return;}/* [giro 720] a fette */try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});/* [giro 714] *//* [giro 219] il fotogramma di prova aspetta (al massimo 2,5 s) la copia nascosta del mister: MISURATO su PC che, arrivando dopo, i suoi due programmi si compilavano a ingresso gia' visibile (un compito da 983 ms) */
-            if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219)){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};sr.current._misterP219.then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
+            /* [giro 3184 · PO-3411] I BAMBINI VERI PRIMA DI SCOPRIRE LA SCENA. MISURATO sul banco: se il modello arriva tardi nascevano uno per volta a
+               velo gia' caduto, e per 1,3-2 s i 22 bambini si vedevano col corpo e la testa da adulto rimpiccioliti (il pilota). Ora la prova del primo
+               fotogramma aspetta anche loro, al massimo 2,5 s come il mister: cosi' si prova pure il loro disegno. Rosso __CPM_NO_G3184. */
+            const _q3184=[];if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219))_q3184.push(sr.current._misterP219.catch(()=>{}));if(sr.current&&sr.current._bimbiP3184&&!(typeof window!=='undefined'&&window.__CPM_NO_G3184))_q3184.push(sr.current._bimbiP3184);
+            if(_q3184.length){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};Promise.all(_q3184).then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
           try{window.__CPM_HYPER_CASUAL_STATUS=_cgtraderAjaxReview?'ready-cgtrader-ajax-review':(_cgtraderReview?'ready-cgtrader-review':(_cgtraderSquadReview?'ready-cgtrader-lod2-benchmark':(_cgtraderMixedLodBenchmark?'ready-cgtrader-mixed-lod-benchmark':(_hyperFull?'ready-full':(_hyperIntro?'ready-lineup':'ready')))));}catch(_e){}
         }).catch(error=>{try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}try{window.__CPM_HYPER_CASUAL_STATUS='fallback:'+String(error&&error.message||'load failed');}catch(_e){}try{if(typeof benchFigs!=='undefined'&&benchFigs)benchFigs.forEach(f=>{if(f._nasc293){f.visible=true;f._nasc293=false;}});}catch(_e){}});
       }
@@ -8025,6 +8033,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _mkMascot=(pmesh,kitInt,casa)=>{const c=mkFig(kitInt,1.04);c._mascot196=true;c.visible=false;scene.add(c);_mascots.push({c,p:pmesh,casa:!!casa});};
     _homeMeshes.forEach(m=>_mkMascot(m,_aColInt,true));_awayMeshes.forEach(m=>_mkMascot(m,_hColInt,false));
     try{window.__CPM_HYPER_MASCOT_LIST=_mascots;if(window.__CPM_HYPER_MASCOT_BUILDER)window.__CPM_HYPER_MASCOT_BUILDER(_mascots);}catch(_e){}
+    /* [giro 3184] il modello del bimbo (300 KB) si chiede subito: chiesto alla nascita dei bambini arrivava quando il velo stava gia' cadendo. */
+    try{if(_useGLB&&!window.__CPM_NO_G3184&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&!/^(playing|hl_|ended|ceremony)/.test((propsRef.current&&propsRef.current.matchPhase)||''))loadGLB(URL_BIMBO_LOD1109).catch(()=>{});}catch(_e){}
 
     // Sprint 3D-G3A / 3DV-8 / 3DV-11: bandiere bicolore animate + striscioni sulle curve
     // 3DV-11: _fez = faccia frontale della tribuna (endZ - endD/2) — era calcolato dentro la geometria!
@@ -14966,7 +14976,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _ceremonyCarpet.rotation.z=_c;}}}
         for(const m of _mascots){const p=m.p;if(!p){continue;}const _hx=Math.sin(p.rotation.y),_hz=Math.cos(p.rotation.y);// "mano nella mano": di lato rispetto al verso di marcia
           const _av911=m.glb911;const _t911=(_av911&&_av911.root)?_av911.root:m.c;/* [7.911.0 C11] il corpo CH38 al posto della figura */
-          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=true;
+          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=!(_av911._att3184&&_av911._att3184());/* [giro 3184] mai il corpo d'adulto rimpicciolito al posto del bambino che sta arrivando */
           _t911.position.set(p.position.x+_hz*0.72,0,p.position.z-_hx*0.72);_t911.rotation.y=p.rotation.y;
           /* [giro 88 PO-294 «i bambini arrivati a destinazione devono stare fermi»] MISURATO (sonda del giro, GLB accesi): il bambino
              seguiva la mano del giocatore (posizione = giocatore + 0,72 di lato, ruotata con la rotazione del giocatore): il giocatore
