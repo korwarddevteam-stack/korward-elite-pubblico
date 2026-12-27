@@ -11246,9 +11246,13 @@ const S94=sr.current;let q94=S94._t1894;
               let _vx=_fx-_rx,_vz=_fz-_rz,_vl=Math.hypot(_vx,_vz);
               if(_sc3202||_al3202){/* la gamba distesa va dall'eroe al pallone: all'inizio della clip il piede piu' lontano e' quello di spinta, dietro */const _cl=Math.hypot(_cx-_rx,_cz-_rz)||1,_fw=(_vx*(_cx-_rx)+_vz*(_cz-_rz))/_cl;if(_un605<(_al3202?0.34:0.18)||_fw<0.6){_vl=_al3202?0.8:0.95;_vx=(_cx-_rx)/_cl*_vl;_vz=(_cz-_rz)/_cl*_vl;}}
               if(_vl<0.7){let _ux,_uz;if(_vl>0.25){_ux=_vx/_vl;_uz=_vz/_vl;}else{const _cl=Math.hypot(_cx-_rx,_cz-_rz)||1;_ux=(_cx-_rx)/_cl;_uz=(_cz-_rz)/_cl;}_vx=_ux*0.7;_vz=_uz*0.7;}
-              const _tx=_cx-_vx,_tz=_cz-_vz;let _fd=Math.hypot(_fx-_cx,_fy-ball.position.y,_fz-_cz);for(const _b of [_bL605,_bR605]){if(!_b)continue;const _q=_b.matrixWorld.elements;_fd=Math.min(_fd,Math.hypot(_q[12]-_cx,_q[13]-ball.position.y,_q[14]-_cz));}G.fd=+_fd.toFixed(2);/* il tocco vale con l'uno o l'altro piede */
+              const _tx=_cx-_vx,_tz=_cz-_vz;let _fd=Math.hypot(_fx-_cx,_fy-ball.position.y,_fz-_cz);for(const _b of [_bL605,_bR605]){if(!_b)continue;const _q=_b.matrixWorld.elements;_fd=Math.min(_fd,Math.hypot(_q[12]-_cx,_q[13]-ball.position.y,_q[14]-_cz));}G.fd=+_fd.toFixed(2);if(_un605>=0.3)G.fm=Math.min(G.fm==null?9:G.fm,_fd);/* il tocco vale con l'uno o l'altro piede */
               if(Math.hypot(_tx-hero.position.x,_tz-hero.position.z)<=4){G.x=_tx;G.z=_tz;G.n++;}
               if(!(_al3202&&_un605<0.36)/* prima del 36% l'allungo e' ancora corsa: la gamba non e' distesa */&&G.fd<=(_un605<0.25||!(P.hlSuccess===true&&_c3202(P))?0.32:_sc3202?0.47:_al3202&&_un605>=0.47?0.4:0.32)/* la punta e' a 0,2 dalla caviglia misurata */){G.tocco=true;G.via='tocco';}
+              /* [giro 3289 PO-3516, rosso __CPM_NO_G3289, guardiano piede-pallone-3289] IL PIEDE CHE E' GIA' ARRIVATO TOCCA. MISURATO (partita vera, seme 445 hl 1, «Chiusura immediata» persa): nel punto piu'
+                 vicino la caviglia stava a 0,34 dal pallone, 2 cm oltre la soglia: niente tocco, e per mezzo secondo gamba tesa e pallone fermi mentre l'eroe arretrava. Se il piede comincia ad
+                 allontanarsi dopo essere arrivato entro 0,5, quello era il tocco. */
+              else if(!(typeof window!=='undefined'&&window.__CPM_NO_G3289)&&_un605>=0.36&&G.fm<=0.5&&_fd>G.fm+0.004){G.tocco=true;G.via='sfiora';}
               else if(ballArcT+aDt>=0){if(_un605<(_sc3202?0.48:0.66)&&G.w<1.3){G.w+=aDt;ballArcT=-aDt;}else G.via=(_un605>=0.66?'clip':'tetto');}}
             else if(!G.tocco&&ballArcActive&&ballArcT>0&&!G.via)G.via='partito';
             if(typeof window!=='undefined'&&window.__CPM_REC&&G.via&&!G.rec){G.rec=1;try{const W=(window.__CPM_G605=window.__CPM_G605||[]);if(W.length<400)W.push({k:String(P.hlSitKey),via:G.via,fd:G.fd,w:+G.w.toFixed(2),u:+_un605.toFixed(2),n:G.n});}catch(_eW){}}}
@@ -20643,7 +20647,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              la clip `receive` che l'actType «build» gia' richiede. */
             if(hero._lR)hero._lR.rotation.x=-_hsw*0.55;if(hero._aL)hero._aL.rotation.z=_hsw*0.5;if(hero._aR)hero._aR.rotation.z=-_hsw*0.35;hero.position.y=0;}
           if(_hpu>=1){heroPostT=-1;heroPostType=null;if(hero._hd)hero._hd.rotation.x=0;hero._aL.rotation.z=0;hero._aR.rotation.z=0;hero._aR.rotation.x=0;hero.position.y=0;}}
-        if(_CPM_TEST&&isResult&&hero){const W=window.__CPM_G3265=window.__CPM_G3265||[];if(W.length<6000)W.push([P.hlSitKey,+aDt.toFixed(4),+hero.position.x.toFixed(2),+hero.position.z.toFixed(2),+hero.position.y.toFixed(3)]);}/* [giro 3265] testimone: dove sta l'eroe e quanto e' staccato dal prato */
+        if(_CPM_TEST&&isResult&&hero){const W=window.__CPM_G3265=window.__CPM_G3265||[];if(W.length<6000)W.push([P.hlSitKey,+aDt.toFixed(4),+hero.position.x.toFixed(2),+hero.position.z.toFixed(2),+hero.position.y.toFixed(3),+ball.position.x.toFixed(2),+ball.position.z.toFixed(2)]);}/* [giro 3265] testimone: dove sta l'eroe e quanto e' staccato dal prato */
         // 3DV-FIX3: esultanza compagni sul gol di casa — braccia alzate + saltello (home outfield = indici 1-9)
         if(goalBurstHome&&goalBurstT>=0){const _ta=Math.min(goalBurstT/0.5,1)*Math.max(0,1-goalBurstT/1.8);
           sr.current.players.forEach((pp,ii)=>{if(ii>0&&ii<10&&pp.mesh){pp.mesh._aL.rotation.x=-2.0*_ta;pp.mesh._aR.rotation.x=-2.0*_ta;pp.mesh._aL.rotation.z=-0.4*_ta;pp.mesh._aR.rotation.z=0.4*_ta;pp.mesh.position.y=Math.abs(Math.sin(goalBurstT*6+ii*1.3))*0.38*_ta;}});}
