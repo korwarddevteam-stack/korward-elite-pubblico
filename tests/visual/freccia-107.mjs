@@ -67,13 +67,17 @@ async function giro(k, casa, rosso) {
     /* foto dal vivo (niente pausa: la pausa vela lo schermo) */
     const s0 = await page.evaluate(MIS); if (s0 && s0.aperto) await freccia(page); await sleep(500); await foto('1-chiuso');
     await freccia(page); await sleep(500); await foto('2-aperto'); await freccia(page); await sleep(400);
-    /* da qui in pausa: il cronometro si ferma e gli highlight non spengono il 2D */
-    await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(q => (q.textContent || '').trim() === '⏸'); if (x) x.click(); }); await sleep(500);
+    await sleep(500);
     M.chiuso = await page.evaluate(MIS);
     await freccia(page); await sleep(500); M.aperto = await page.evaluate(MIS);
     await freccia(page); await sleep(500); M.richiuso = await page.evaluate(MIS);
     await linguetta(page, 'Statistiche'); await sleep(500); M.daLinguetta = await page.evaluate(MIS);
     await page.evaluate(() => window.__CPM_SALTA297(46, 1, 0)); await sleep(1200); M.al46 = await page.evaluate(MIS);
+    /* [giro 3190] il tasto Pausa ora e' un disegno e la prova non lo premeva piu': il gioco scorre, e a volte al 46' si apre un'azione che copre il
+       pannello. Si gioca l'azione e si misura quando il campo torna */
+    for (let i = 0; i < 90 && !(M.al46 && M.al46.clock >= 46); i++) {
+      await page.evaluate(() => { const f = window.__CPM_PHASE && window.__CPM_PHASE(), r = f === 'hl_choose' ? /rischi|sicura/i : /^(Continua|Avanti|Scegli)/i; const x = [...document.querySelectorAll('button')].find(q => q.offsetParent && !q.disabled && r.test((q.innerText || '').trim())); if (x) x.click(); });
+      await sleep(700); M.al46 = await page.evaluate(MIS); if (M.al46) { M.al46.fase = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); if (M.al46.fase !== 'playing') M.al46 = null; } }
   } catch (e) { ko.push('eccezione: ' + String(e && e.message || e).slice(0, 160)); }
   if (errs.length) ko.push('pageerror: ' + errs.slice(0, 2).join(' | '));
   await ctx.close(); return { k, casa, M, ko };
@@ -96,7 +100,7 @@ function giudica(r) {
   if (!M.aperto.aperto) C.push('C: la freccia non apre il pannello');
   if (M.richiuso.aperto) C.push('C: la freccia non richiude');
   if (!M.daLinguetta || !M.daLinguetta.aperto || !/Statistiche/.test(M.daLinguetta.vista || '')) C.push(`C: «Statistiche» a pannello chiuso non apre le statistiche (aperto=${M.daLinguetta && M.daLinguetta.aperto}, vista=${M.daLinguetta && M.daLinguetta.vista})`);
-  if (!M.al46 || M.al46.clock !== 46) C.push('C: 46\' non raggiunto'); else if (M.al46.aperto !== M.daLinguetta.aperto || M.al46.vista !== M.daLinguetta.vista) C.push(`C: al 46' lo stato cambia (${M.daLinguetta.aperto}/${M.daLinguetta.vista} → ${M.al46.aperto}/${M.al46.vista})`);
+  if (!M.al46 || !(M.al46.clock >= 46 && M.al46.clock < 90)/* [giro 3190] conta essere nel secondo tempo, a campo in vista */) C.push('C: 46\' non raggiunto (orologio ' + (M.al46 && M.al46.clock) + ')'); else if (M.al46.aperto !== M.daLinguetta.aperto || M.al46.vista !== M.daLinguetta.vista) C.push(`C: al 46' lo stato cambia (${M.daLinguetta.aperto}/${M.daLinguetta.vista} → ${M.al46.aperto}/${M.al46.vista})`);
   for (const [n, s] of [['chiuso', M.chiuso], ['aperto', M.aperto]]) {
     for (const [nn, x] of [['striscia alta', s.striscia], ['tabellone', s.tabellone], ['cronaca', s.cronaca]]) if (sov(s.pannello, x)) D.push(`D: ${n}: pannello ${JSON.stringify(s.pannello)} sopra ${nn} ${JSON.stringify(x)}`);
     const f = s.freccia; if (f && (f[0] < 4 || f[1] < 4 || f[0] + f[2] > s.W - 4 || f[1] + f[3] > s.H - 4)) D.push(`D: ${n}: freccia a meno di 4 px dal bordo ${JSON.stringify(f)}`);
