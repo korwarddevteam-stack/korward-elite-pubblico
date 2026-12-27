@@ -2182,9 +2182,9 @@ function convocati3243(p){const vuoto={club:[],ex:[]};try{
   const out={club:[],ex:[]};
   for(const q of naz){if(!q||!q.clubId||q.name===p.name)continue;
     if(q.clubId===p.club.id){const i=mio.findIndex(x=>x&&x.name===q.name);if(i<0)continue;
-      out.club.push({nome:q.name,club:p.club.n,anni:Math.min(qui,anniClub871(p.club,sn,i))});continue;}
+      out.club.push({nome:q.name,club:p.club.n,id:p.club.id,anni:Math.min(qui,anniClub871(p.club,sn,i))});continue;}
     const L=H.filter(h=>h.clubId===q.clubId&&rosaDi(h).has(q.name));
-    if(L.length)out.ex.push({nome:q.name,club:L[L.length-1].club,anni:L.length});}
+    if(L.length)out.ex.push({nome:q.name,club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length});}
   return out;}catch(_e){return vuoto;}}
 /* al massimo due frasi (compagni di club, ex compagni), diverse fra una convocazione e l'altra; [] se non c'e' nessuno */
 function frasi3243(p,opp){try{
