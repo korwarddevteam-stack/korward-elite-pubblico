@@ -611,6 +611,8 @@
     "contrasto-terra-3202": "node contrasto-terra-3202.mjs",
     "cross-corsa-3203": "node cross-corsa-3203.mjs",
     "dopo-passaggio-3204": "node dopo-passaggio-3204.mjs",
+    "gamba-lancio-3262": "node gamba-lancio-3262.mjs",
+    "spazio-passaggio-3261": "node spazio-passaggio-3261.mjs",
     "largo-eroe-3255": "node largo-eroe-3255.mjs",
     "passaggio-piedi-3253": "node passaggio-piedi-3253.mjs",
     "dribbling-perso-3251": "node dribbling-perso-3251.mjs",

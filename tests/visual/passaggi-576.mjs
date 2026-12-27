@@ -7,7 +7,7 @@
      A. TABELLA   __CPM_GESTI: pass_ground → shortPass, pass_lofted → longPass, cross → cross (le chiavi su cui sono montati i gesti nuovi)
      B. PROVINI   (provini-576.mjs, sorgente = src/12) le clip esistono destre e specchiate, con le misure al contatto CONTRO LA LORO
                   BASE (stesso corpo, stessa base): corto punta aperta >= APRE gradi; lancio caricamento OPPURE gamba che sale dopo il contatto
-                  >= +CARICA cm, e busto indietro >= +INDIETRO gradi (sul tiro in corsa la gamba e' gia' tutta dietro: li' conta la salita); cross busto lontano dal pallone >= +LONTANO gradi e accompagnamento incrociato >= +INCROCIO cm;
+                  >= +CARICA cm, e busto indietro >= +INDIETRO gradi (sul tiro in corsa la gamba e' gia' tutta dietro: li' il piede sale all'altezza del bacino, mai oltre SU_MAX cm, giro 3262); cross busto lontano dal pallone >= +LONTANO gradi e accompagnamento incrociato >= +INCROCIO cm;
                   tacco piede dietro il corpo al contatto (<= -DIETRO cm). Tutte: niente sotto il prato oltre 2 cm, piede d'appoggio che
                   non sale piu' della base (+1 cm). Specchio = stesse misure (entro 0,5).
      C. PARTITA   scene di passaggio a terra, lancio e cross provocate (destro e mancino forzato): l'eroe suona (testimone __CPM_G576,
@@ -23,7 +23,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, __dirname as L
 import { INIT, esegui, sleep } from './lib/dribbling-226.mjs';
 import { provini } from './provini-576.mjs';
 const OUT = path.join(LIBDIR, '..', 'out', 'passaggi-576'); fs.mkdirSync(OUT, { recursive: true });
-const APRE = 30, CARICA = 15, INDIETRO = 5, LONTANO = 5, INCROCIO = 15, DIETRO = 20, SOTTO_MAX = 2;
+const APRE = 30, CARICA = 15, INDIETRO = 5, LONTANO = 5, INCROCIO = 15, DIETRO = 20, SOTTO_MAX = 2, SU_MAX = 45;
 const T0 = Date.now();
 const rapp = {};
 const NOSTRE = { shortPass: /^corto576/, longPass: /^lancio576/, cross: /^cross576/ };
@@ -93,7 +93,7 @@ for (const rosso of [false, true]) {
   for (const s of ['', '~m']) {
     chk('corto576' + s, (r, b) => r.apertura_piede - b.apertura_piede >= APRE);
     for (const x of ['', '-corsa']) {
-      chk('lancio576' + x + s, (r, b) => (r.carica_cm - b.carica_cm >= CARICA || r.piede_su_cm - b.piede_su_cm >= CARICA) && r.busto_indietro - b.busto_indietro >= INDIETRO);
+      chk('lancio576' + x + s, (r, b) => (x ? r.piede_su_cm >= 0 && r.piede_su_cm <= SU_MAX /* [giro 3262 PO-3489] nella rincorsa la gamba arriva all'anca e si ferma: prima saliva fino alla testa */ : r.carica_cm - b.carica_cm >= CARICA) && r.busto_indietro - b.busto_indietro >= INDIETRO);
       chk('cross576' + x + s, (r, b) => r.busto_lontano - b.busto_lontano >= LONTANO && r.incrocio_cm - b.incrocio_cm >= INCROCIO);
     }
     chk('tacco576' + s, (r) => r.piede_avanti_cm <= -DIETRO);
