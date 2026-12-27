@@ -338,7 +338,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         .map(l => { const [sha, ref] = l.split('\t'); return { sha, nome: ref.replace('refs/heads/', '') }; });
       const rami = righe.map(r => (r.nome === main ? { ...r, nome: 'main' } : r));
       const lavori = rami.filter(r => /^lavoro\/\d+$/.test(r.nome)).map(r => r.nome);
-      if (lavori.length) gitProva(cwd, ['fetch', '-q', remoto, ...lavori.map(r => `+refs/heads/${r}:refs/remotes/${remoto}/${r}`), `+refs/heads/${main}:refs/remotes/${remoto}/${main}`]);
+      /* [giro 3135, PO-3362] main si scarica SEMPRE, anche senza rami lavoro/*: il custode scrive «partito» su main mentre il treno parte, quindi
+         la punta letta con ls-remote puo' essere piu' nuova del clone («fatal: unable to read tree», notti del 26 e 27/12: treno grande mai
+         partito). Rosso CPM_NO_G3135=1 = comportamento di prima. */
+      if (lavori.length || process.env.CPM_NO_G3135 !== '1') gitProva(cwd, ['fetch', '-q', remoto, ...lavori.map(r => `+refs/heads/${r}:refs/remotes/${remoto}/${r}`), `+refs/heads/${main}:refs/remotes/${remoto}/${main}`]);
       const mainSha = (rami.find(r => r.nome === 'main') || {}).sha;
       const b = sceltaBersaglio(rami, sha => !!mainSha && gitProva(cwd, ['merge-base', '--is-ancestor', sha, mainSha]).status === 0);
       if (!b) throw new Error('nessun bersaglio (ne\' lavoro/<numero> ne\' main)');

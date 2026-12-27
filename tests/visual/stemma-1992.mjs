@@ -3,16 +3,17 @@
    camera guarda lo stemma di fronte alla stoffa, senza prospettiva; due disegni, con e senza stemma: la differenza e' lo stemma. Dai momenti dei suoi
    punti si leggono larghezza, altezza e inclinazione (rispetto al busto) e si confrontano con quelli della tela. Errore = quanto e' stretto o largo
    (logaritmo) e quanto e' inclinato. Verde: media dei corpi <= 0,7 x il rosso __CPM_NO_G1992 e larghezza media entro il 10% dal disegno.
-   Meno di 5 corpi misurati = non giudicato. */
+   Meno di 5 corpi misurati = non giudicato.
+   [giro 3161] In queste scene a dettaglio pieno (2009 vertici) c'e' ormai solo l'eroe, tre corpi in tutto: si misurano anche le maglie medie (988). */
 import { startServer, launchBrowser, apriPartita780, sleep } from './lib/harness.mjs';
 const srv = await startServer(), b = await launchBrowser(); let ok = true; const no = t => { ok = false; console.log('  ✗ ' + t); };
 function misura() {
   if (typeof window.__CPM_AV1029 !== 'function' || !window.__CPM_AV1029()) return []; /* fra due scene la vista si rimonta */
   const T = THREE, rr = window.__RR, s = window.__SC, vc = window.__CAM, L = 256, rt = new T.WebGLRenderTarget(L, L), out = [];
   const mom = f => { let n = 0, x = 0, y = 0, a = 0, c = 0, d = 0; for (let j = 0; j < L; j++) for (let i = 0; i < L; i++) if (f(i, j)) { n++; x += i; y += j; a += i * i; c += j * j; d += i * j; } x /= n; y /= n; return { n, xx: a / n - x * x, yy: c / n - y * y, xy: d / n - x * y }; };
-  for (const a of window.__CPM_AV1029()) { if (!a || !a.root) continue; let o = null; a.root.updateMatrixWorld(true); a.root.traverse(m => { if (!m.isSkinnedMesh || !m.material || m.material.name !== 'HyperShirt' || !m.material.userData.stemma1838) return; for (let v = m; v; v = v.parent) if (!v.visible) return; if (m.geometry.attributes.position.count > 1500) o = m; }); if (!o) continue;
-    const P = o.geometry.attributes.position, V = [], M = o.skeleton.bones.find(q => q.name === 'spine_03'), i0 = o.skeleton.bones.indexOf(M), R = new T.Matrix4().multiplyMatrices(M.matrixWorld, o.skeleton.boneInverses[i0]); o.skeleton.update();
-    for (let i = 0; i < P.count; i++) if (P.getZ(i) > 0 && Math.abs(P.getX(i) - .085) < .05 && Math.abs(P.getY(i) - 1.345) < .05) { const v = new T.Vector3().fromBufferAttribute(P, i); o.boneTransform(i, v); V.push(v.applyMatrix4(o.matrixWorld)); } if (V.length < 5) continue;
+  for (const a of window.__CPM_AV1029()) { if (!a || !a.root) continue; let o = null; a.root.updateMatrixWorld(true); a.root.traverse(m => { if (!m.isSkinnedMesh || !m.material || m.material.name !== 'HyperShirt' || !m.material.userData.stemma1838) return; for (let v = m; v; v = v.parent) if (!v.visible) return; if (m.geometry.attributes.position.count > 900) o = m; }); if (!o) continue;
+    const P = o.geometry.attributes.position, V = [], G = P.count > 1500 ? .05 : .08/* la maglia media ha meno vertici: finestra piu' larga */, M = o.skeleton.bones.find(q => q.name === 'spine_03'), i0 = o.skeleton.bones.indexOf(M), R = new T.Matrix4().multiplyMatrices(M.matrixWorld, o.skeleton.boneInverses[i0]); o.skeleton.update();
+    for (let i = 0; i < P.count; i++) if (P.getZ(i) > 0 && Math.abs(P.getX(i) - .085) < G && Math.abs(P.getY(i) - 1.345) < G) { const v = new T.Vector3().fromBufferAttribute(P, i); o.boneTransform(i, v); V.push(v.applyMatrix4(o.matrixWorld)); } if (V.length < 4) continue;
     const c = V.reduce((p, q) => p.add(q), new T.Vector3()).multiplyScalar(1 / V.length), su = new T.Vector3(0, 1, 0).transformDirection(R), dx = new T.Vector3(1, 0, 0).transformDirection(R), av = new T.Vector3(0, 0, 1).transformDirection(R);
     /* normale della stoffa: piano ai minimi quadrati nel riferimento del busto */
     let A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], B = [0, 0, 0]; for (const v of V) { const q = v.clone().sub(c), r = [q.dot(dx), q.dot(su), 1], z = q.dot(av); for (let i = 0; i < 3; i++) { B[i] += r[i] * z; for (let j = 0; j < 3; j++) A[i][j] += r[i] * r[j]; } } const D = new T.Matrix3().set(...A.flat()).invert(), k = new T.Vector3(...B).applyMatrix3(D), nn = av.clone().addScaledVector(dx, -k.x).addScaledVector(su, -k.y).normalize();

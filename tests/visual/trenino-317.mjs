@@ -346,6 +346,20 @@ try {
   /* dopo il rilascio l'ultimo rilascio e' il tag: un trenino sulla stessa punta del lavoro non ha piu' niente da giocare oltre le sentinelle */
   x = node(W, TT, 'scegli', '--sha', rm('refs/heads/lavoro/317'), '--uscita', SC); const s2 = JSON.parse(fs.readFileSync(SC, 'utf8'));
   ok(s2.base.come.includes('tag v' + V1) && s2.tipo === 'trenino', `D9 dopo il rilascio la base e' il tag: ${s2.base.come} · toccati ${s2.toccati.join(', ') || 'nessuno'} · ${s2.guardiani.length} guardiani`);
+  /* [giro 3135] D10: solo main sul remoto, e main avanza DOPO il clone (il custode che scrive «partito»): il commit del bersaglio deve
+     esserci nel clone, o `git checkout` muore e il treno grande non parte. Braccio rosso interno: senza lo scaricamento il commit manca. */
+  { const R0 = path.join(TMP, 'notte-rem.git'), A = path.join(TMP, 'notte-a');
+    g(TMP, 'init', '-q', '--bare', '-b', 'main', R0); g(TMP, 'init', '-q', '-b', 'main', A);
+    const com = t => g(A, '-c', 'user.name=prova', '-c', 'user.email=prova@example.invalid', 'commit', '-q', '--allow-empty', '-m', t);
+    com('uno'); g(A, 'remote', 'add', 'origin', R0); g(A, 'push', '-q', 'origin', 'main');
+    const cloni = ['verde', 'rosso'].map(n => { const d = path.join(TMP, 'notte-' + n); g(TMP, 'clone', '-q', '--no-local', R0, d); return d; });
+    fs.writeFileSync(path.join(A, 'partito'), 'x'); g(A, 'add', 'partito'); com('partito'); g(A, 'push', '-q', 'origin', 'main');
+    const [v, r] = cloni.map((d, i) => { const env = { ...process.env }; if (i) env.CPM_NO_G3135 = '1';
+      const y = spawnSync(process.execPath, [TT, 'bersaglio', '--cwd', d], { encoding: 'utf8', env });
+      let b = null; try { b = JSON.parse(y.stdout.trim().split('\n').at(-1)); } catch {}
+      return { b, c: !!b && spawnSync('git', ['checkout', '-q', b.sha], { cwd: d }).status === 0 }; });
+    ok(v.b && v.b.ramo === 'main' && v.c, `D10 main avanza mentre la notte parte: il commit del bersaglio ${v.c ? 'si apre' : 'NON si apre'}`);
+    ok(r.b && !r.c, `D10 braccio rosso (CPM_NO_G3135=1): il commit ${r.c ? 'si apre: la prova non vede il difetto' : 'manca, come nelle notti del 26 e 27/12'}`); }
 } catch (err) { ok(false, 'percorso D interrotto: ' + (err.stderr || err.message).toString().slice(-600)); }
 finally { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch {} }
 

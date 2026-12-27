@@ -9,7 +9,8 @@
    spalle/anche 2,30-2,65, spalla non piu' giu' di 0,56 anche sotto il collo, omero 0,13-0,165 (giro 2977: omero allungato alla misura vera) e avambraccio 0,12-0,155 della statura, e il
    braccio che tiene il microfono ha il gomito piegato (105-155 gradi: quasi teso verso chi guarda si legge corto), su cinque istanti; H la mano col microfono non e' al contrario (Antonio 24/12 «quasi spezzata»): palmo verso la
    sinistra di chi lo tiene, indice verso la testata, polso entro 35 gradi, dita e pollice attorno al manico, testata verso la bocca; F dopo la partita resta la sala stampa. Rosso __CPM_NO_G2048: il riquadro senza scena, deve cadere.
-   Con CPM_FLAG=__CPM_NO_G2019 (spalle cadenti di prima) il punto G deve cadere. */
+   Con CPM_FLAG=__CPM_NO_G2019 (spalle cadenti di prima) il punto G deve cadere.
+   Con CPM_FLAG=__CPM_NO_G3161 (mano vicina di prima del 3161) deve cadere H, il polso. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
