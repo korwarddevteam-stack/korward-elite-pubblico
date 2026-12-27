@@ -8940,7 +8940,13 @@ const privacy134On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G134P);
    torna anche dentro l'app (TWA), con la stessa disposizione del sito (filo a sinistra di «Idee e feedback»). Il criterio del giro 120
    (window.__CPM_APP_TWA) resta per le altre differenze sito/app, che non cambiano. __CPM_NO_G260 non ha piu' effetto. Rosso:
    window.__CPM_NO_G370 rinasconde il pulsante nell'app (comportamento del giro 260). */
-const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&window.__CPM_NO_G370);
+/* [giro 3300 · Antonio 27/12 22:34 «ok non rischiamo»] SUPERA la decisione del 26/11 (giro 370): nell'app Play (TWA) il «Sostieni il progetto» e ogni
+   altro punto che porta a PayPal NON compaiono: la regola Google sui pagamenti (support.google.com/googleplay/android-developer/answer/9858738)
+   vieta di portare a un metodo di pagamento esterno e non si puo' confermare che una donazione personale sia ammessa. Nel browser resta com'e'.
+   Criterio unico __CPM_APP_TWA (src/00-head.html: ?app=twa, referrer android-app://, oppure il segno di sessione «cpm-app-twa» che sopravvive
+   alla ricarica senza parametro). Tutti i punti (Servizi del filo, striscia, fine stagione) passano da questa funzione e da openDonation.
+   Rosso: window.__CPM_NO_G3300 rimette il pulsante anche nell'app. Guardiano: tests/visual store-236 (S9). */
+const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&!window.__CPM_NO_G3300);
 const openDonation=()=>{try{if(!donazioneVisibile260())return;window.open(DONATION_URL,"_blank","noopener,noreferrer");}catch(e){}};
 // #6: indirizzo feedback OFFUSCATO (non in chiaro nel sorgente) — ricomposto a runtime dai char-code → niente scraping banale
 const _feedbackTo=()=>String.fromCharCode(107,111,114,119,97,114,100,46,100,101,118,116,101,97,109,64,103,109,97,105,108,46,99,111,109);/* [21/09 · direttiva PO: «la mail delle idee non deve essere inviata piu' alla mia mail, ma a korward.devteam@gmail.com»] La casella personale del PO esce dal gioco. Resta l'offuscamento in codici di carattere: e' li' perche' un indirizzo scritto in chiaro dentro una pagina pubblica viene raccolto dai raccoglitori di spam, e la casella nuova merita la stessa protezione della vecchia. */
