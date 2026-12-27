@@ -3531,7 +3531,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      poi) lo schermo va al nero per STACCO191_MS col tabellino ✓ ✗ sopra; sotto il nero il 3D rifa' la scena (src/12, _sh191) e la
      rincorsa parte dopo lo stacco. Solo presentazione: la serie, gli esiti e i tempi del tabellino restano quelli di prima. */
   const STACCO191_MS=500,SPOSTA191_MS=600;/* il nero dura meno dello spostamento della rincorsa nel 3D (0,6 s, src/12 _sh191): finito il nero il rigorista si vede fermo e girato prima di partire (misurato: a nero = spostamento, una corsa su due del guardiano senza campioni utili) */const [st191,setSt191]=useState(null);
-  useEffect(()=>{const k=soFx&&soFx.key;if(!(k>=1)||(typeof window!=='undefined'&&window.__CPM_NO_G191B))return;setSt191(k);const t=setTimeout(()=>setSt191(s=>s===k?null:s),STACCO191_MS);return()=>clearTimeout(t);},[soFx&&soFx.key]);// eslint-disable-line
+  useEffect(()=>{const k=soFx&&soFx.key;if(!(k>=1)||(typeof window!=='undefined'&&window.__CPM_NO_G191B))return;setSt191(k);
+    /* [giro 3133 PO-3360, rosso __CPM_NO_G3133] SUL TELEFONO LENTO LO STACCO SPARIVA. Il nero durava 500 ms di orologio: con fotogrammi da 0,7-0,9 s poteva accendersi e spegnersi fra
+       due fotogrammi e il giocatore vedeva il tiratore cambiare di colpo (lotteria-191, CPU x6: 2 cambi su 6 senza nero). Ora si toglie solo dopo che il 3D ha disegnato almeno un
+       fotogramma sotto il nero di QUESTO rigore (`nero3133`, src/12); al massimo 1,5 s in piu', poi si toglie comunque. A fotogrammi normali nulla cambia. */
+    const t0=Date.now();let t=null;const _via=()=>{const c=cineBusyRef.current;if(!(typeof window!=='undefined'&&window.__CPM_NO_G3133)&&c&&c.nero3133!==k&&Date.now()-t0<STACCO191_MS+1500){t=setTimeout(_via,40);return;}setSt191(s=>s===k?null:s);};
+    t=setTimeout(_via,STACCO191_MS);return()=>clearTimeout(t);},[soFx&&soFx.key]);// eslint-disable-line
   const soDoneRef=useRef(false);
   function _startShootout(){
     try{
