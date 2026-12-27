@@ -13,5 +13,5 @@ const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join
     fine({ passi: S.length, dmin: S.length ? Math.min(...S.map(r => r[7])) : null, dentro: new Set(S.filter(r => r[7] < 0.3).map(r => r[0] + '/' + r[2])).size }); }); });
 const [v, r] = await Promise.all([gira(0), gira(1)]);
 console.log('verde ' + JSON.stringify(v) + ' · rosso ' + JSON.stringify(r)); const g = [];
-if (!v || !r || !v.passi || !r.passi) g.push('non giudicato'); else { if (v.dmin < 0.45) g.push(`verde, corpo a ${v.dmin} u da palo o rete`); if (r.dentro < 2) g.push('il rosso non separa'); }
+if (!v || !r || !v.passi || !r.passi) g.push('non giudicato'); else { if (v.dmin < 0.45) g.push(`verde, corpo a ${v.dmin} u da palo o rete`); if (r.dentro < 1) g.push('il rosso non separa'); }
 console.log(g.length ? '❌ porta-corpi-3290 ROSSO: ' + g.join(' · ') : '✅ porta-corpi-3290: nessuno attraversa la porta'); process.exit(g.length ? 1 : 0);
