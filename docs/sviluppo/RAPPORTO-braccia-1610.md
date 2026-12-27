@@ -1044,3 +1044,10 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - **Misura**: badge_tap 0% in 4 corse su 4; run_to_crowd 0-8,6% (il resto sono gli ultimi 0,3 s, quando l'abbraccio si scioglie). Braccio rosso 0,77 e 0,78.
 - Verdi: abbraccio-1279 e abbraccio-2112 (verde e rosso), coro-2679, braccia-tese-3008, pugni-2981, mappa-unica, test:logic 81/0.
 - Rossi uguali sulla 767 senza questo giro: abbraccio-2676 (stesso numero, -0,072), abbraccio-2376 (non separa il rosso), tre-lati-2685 (braccio rosso), quarto-2878 (2 rossi su 3 sulla base, 3 su 3 qui), vita-2677 (2 su 3 sulla base, 2 su 3 qui). Non girati: gate completo, partita-vera.
+
+## Giro 3154 · PO-3381 — il quarto compagno arriva all'abbraccio
+- **Difetto** (rosso di `quarto-2878`, presente anche sulla 767: 2 corse su 3): col coro di quattro il quarto compagno entrava nel gruppo ma alla fine della scena stava a 4,2-4,5 u dall'eroe.
+- **Causa misurata** (seme 402, tre corse uguali): entra nel gruppo a 4,3-4,6 u mentre corre di lato a 6-8 u/s. Il passo diretto del giro 2878 valeva solo sotto 4,8 u dal suo posto; oltre lo guidava il solo modello a inerzia, che lo portava fino a 5 u. La scena finisce 0,7 s dopo.
+- **Correzione** (src/12, ciclo del gruppo 2676): la sua corsa parte dalla velocita' che ha, piega verso il posto e rallenta arrivando (3,1-7 u/s). Sotto 1,6 u resta il passo di prima. Rosso `__CPM_NO_G3154`.
+- **Misura**: alla fine 1,15 · 1,33 · 1,26 u (tetto 1,5). Riguardato in foto: entra di corsa dal lato della camera, l'eroe resta visibile.
+- Verdi: quarto-2878 (3 su 3 e braccio rosso), abbraccio-1279, abbraccio-2112, vita-2677, coro-2679, compagni-2373, festa-corsa-2749, test:logic. Rosso uguale alla base: abbraccio-2676 (-0,073). Non girati: gate completo, partita-vera.
