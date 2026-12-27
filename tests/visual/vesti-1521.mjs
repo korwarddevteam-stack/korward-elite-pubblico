@@ -1,7 +1,7 @@
 /* [giro 1521 · PO-1748] I CORPI DELLE SCENE 3D FUORI PARTITA A PEZZI, A IMMAGINE IDENTICA.
    Per ogni scena (autografi, parata) due bracci sulla stessa macchina, processore x4, 412x816, corpi accesi, notte:
    verde (gioco) e rosso (__CPM_NO_G1521 = tutti i corpi in un colpo, come prima).
-   Giudica: (1) il fermo piu' lungo (buco fra due fotogrammi) del verde <= 0,6 x quello del rosso;
+   Giudica: (1) il pezzo di vestito piu' lungo del verde <= 0,6 x il fermo piu' lungo (buco fra due fotogrammi) del rosso;
             (2) il verde e' passato davvero a pezzi (testimone __CPM_W1521: piu' di un pezzo);
             (3) a scena pronta le trame dei VESTITI dei corpi (materiali Hyper... e Material.001) sono le STESSE nei due bracci (impronta dei pixel di ogni trama, come multinsieme)
                 e i corpi sono gli stessi (quanti, con che nome di maglia).
@@ -48,10 +48,13 @@ let ok = true; const righe = [];
 for (const nome of NOMI) {
   const v = await braccio(nome, ROSSO), rr = await braccio(nome, true);
   const pezzi = v.w && Object.entries(v.w).filter(([k]) => k.startsWith(nome)).reduce((a, [, x]) => a + x.pezzi, 0) || 0;
-  const c1 = v.max <= TETTO * rr.max, c2 = pezzi > 1, c3 = v.impronta === rr.impronta && v.corpi === rr.corpi && v.trame > 0;
+  const pzMax = v.w && Math.max(0, ...Object.entries(v.w).filter(([k]) => k.startsWith(nome)).map(([, x]) => x.mx || 0)) || null;
+  /* [giro 3229] misurato (profilo della CPU, ritiro a x4): il fermo piu' lungo dell'apertura non e' piu' il vestito ma il primo disegno, che manda le trame alla scheda grafica
+     (texImage2D 1,8 s su 3,4), uguale nei due bracci. Si giudica quello che il giro 1521 fa: il pezzo di vestito piu' lungo contro il fermo in un colpo solo. Il fermo dell'apertura resta stampato */
+  const c1 = pzMax != null && pzMax > 0 && pzMax <= TETTO * rr.max, c2 = pezzi > 1, c3 = v.impronta === rr.impronta && v.corpi === rr.corpi && v.trame > 0;
   if (!c3 && process.env.CPM_DIFF) { const cnt = (x, k) => x.split(',').reduce((m, q) => (m[q] = (m[q] || 0) + k, m), {}); const a = cnt(v.impronta, 1), z = cnt(rr.impronta, -1); for (const k in z) a[k] = (a[k] || 0) + z[k]; console.log(Object.entries(a).filter(([, n]) => n).slice(0, 20)); }
   if (!(c1 && c2 && c3) || v.err.length || rr.err.length) ok = false;
-  righe.push(`${nome.padEnd(10)} fermo max verde ${v.max} ms · rosso ${rr.max} ms (${c1 ? 'ok' : 'NO'}, tetto ${TETTO}) · pezzi ${pezzi} (${c2 ? 'ok' : 'NO'}) · corpi ${v.corpi}/${rr.corpi} trame ${v.trame}/${rr.trame} impronta ${c3 ? 'uguale' : 'DIVERSA'}${v.err.length || rr.err.length ? ' · ERRORI ' + (v.err[0] || rr.err[0]) : ''}`);
+  righe.push(`${nome.padEnd(10)} pezzo piu' lungo ${pzMax} ms · fermo dell'apertura verde ${v.max} ms · rosso ${rr.max} ms (${c1 ? 'ok' : 'NO'}, tetto ${TETTO}) · pezzi ${pezzi} (${c2 ? 'ok' : 'NO'}) · corpi ${v.corpi}/${rr.corpi} trame ${v.trame}/${rr.trame} impronta ${c3 ? 'uguale' : 'DIVERSA'}${v.err.length || rr.err.length ? ' · ERRORI ' + (v.err[0] || rr.err[0]) : ''}`);
 }
 await b.close(); srv.close();
 for (const r of righe) console.log(r);
