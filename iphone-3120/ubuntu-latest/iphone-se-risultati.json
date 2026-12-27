@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "dispositivo": "iPhone SE",
+  "motore": "WebKit 27.2",
+  "os": "linux",
+  "data": "2026-12-27T10:23:22.956Z",
+  "nota": "velocita' del runner (GL software): non vale per un telefono vero",
+  "viewport": {
+   "width": 320,
+   "height": 568
+  },
+  "dpr": 2
+ },
+ "passi": {
+  "apertura-home": {
+   "esito": "ok",
+   "msAlMontaggio": 21338,
+   "webgl2": true,
+   "webgl1": true,
+   "audioCtx": true,
+   "serviceWorker": true,
+   "indexedDB": true,
+   "localStorage": true,
+   "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover",
+   "safeAreaTopLetto": "0px",
+   "innerW": 320,
+   "innerH": 568,
+   "scrollOrizzontale": false,
+   "titolo": "Korward Elite: Football Career Simulator"
+  },
+  "salvataggio": {
+   "esito": "ok",
+   "prima": {
+    "nome": "Samuelito Vairo",
+    "stagione": 12,
+    "settimana": 38,
+    "ovr": 93,
+    "club": "FC Merseyside"
+   },
+   "dopoRicarica": {
+    "nome": "Samuelito Vairo",
+    "stagione": 12,
+    "settimana": 38,
+    "ovr": 93,
+    "club": "FC Merseyside"
+   },
+   "dopoChiusura": {
+    "nome": "Samuelito Vairo",
+    "stagione": 12,
+    "settimana": 38,
+    "ovr": 93,
+    "club": "FC Merseyside"
+   }
+  },
+  "scena-3d-fuori-campo": {
+   "esito": "ok",
+   "canvas": 1,
+   "w": 457,
+   "h": 811,
+   "fov": 50
+  },
+  "secondo-piano": {
+   "esito": "ok",
+   "prima": {
+    "stagione": 12,
+    "settimana": 38
+   },
+   "dopo": {
+    "stagione": 12,
+    "settimana": 38,
+    "root": 1
+   },
+   "nota": "visibilitychange+pagehide/pageshow simulati: la sospensione vera di iOS (processo congelato) non e' riproducibile qui"
+  },
+  "partita": {
+   "esito": "ok",
+   "fasiViste": [
+    "playing",
+    "hl_intro",
+    "hl_choose"
+   ],
+   "highlight3D": true,
+   "minutoIniziale": 1,
+   "minutoFinale": 6,
+   "secondiPerMinutoDiGioco": 3.08,
+   "canvas": [
+    {
+     "w": 459,
+     "h": 699
+    }
+   ],
+   "secondiTotali": 44
+  },
+  "audio": {
+   "esito": "ok",
+   "creati": 1,
+   "stati": [
+    "running"
+   ],
+   "sampleRate": 44100,
+   "nota": "in WebKit senza altoparlante si vede solo se il contesto parte (running): l'ascolto vero va fatto su un telefono"
+  }
+ },
+ "errori": [],
+ "riepilogo": {
+  "apertura-home": "ok",
+  "salvataggio": "ok",
+  "scena-3d-fuori-campo": "ok",
+  "secondo-piano": "ok",
+  "partita": "ok",
+  "audio": "ok"
+ }
+}
