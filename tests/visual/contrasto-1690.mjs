@@ -11,7 +11,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function scena(gi, ak, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night'; });
-  if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1690 = 1; });
+  if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1690 = 1; window.__CPM_NO_G3202 = 1; });/* [giro 3202] il 3202 cambia la corsetta riuscita in anticipo: spento nel rosso */
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   const st = () => page.evaluate(() => +window.__CPM_SCENET || 0).catch(() => 0);
   await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi).catch(() => {});
@@ -24,7 +24,7 @@ async function scena(gi, ak, rosso) {
   const r = await page.evaluate(() => ({ tl: window.__CPM_TIMELINE ? (window.__CPM_TIMELINE().filter(e => e.type === 'ActionResolved').slice(-1)[0] || {}) : {}, g: window.__CPM_G1690 || null, v: window.__CPM_VAR23 || {} })).catch(() => ({ tl: {}, g: null, v: {} }));
   await page.close();
   const nomi = new Set([...clip, ...Object.values(r.v).flatMap(o => Object.keys(o))]);
-  return { gi, lbl: r.tl.label, ok: r.tl.ok, contr: nomi.has('contrasto582'), allu: nomi.has('pressing582'), g: !!(r.g && r.g.length), nomi: [...nomi].join(',') };
+  return { gi, lbl: r.tl.label, ok: r.tl.ok, contr: nomi.has('contrasto582') || nomi.has('contrasto582~m')/* specchio dal giro 2379 */, allu: clip.has('pressing582')/* solo l'eroe: gli altri possono andare in pressione */, g: !!(r.g && r.g.length), nomi: [...nomi].join(',') };
 }
 let verde = true, rosso = true;
 for (const [gi, ak] of [[127, 0], [131, 1]]) {
