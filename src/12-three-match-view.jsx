@@ -19314,7 +19314,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           //   Curva Sud (x=+) con il trofeo alzato, i compagni al seguito · (B3) SOTTO LA CURVA: raduno + salti verso
           //   i tifosi, il pubblico risponde a ondate · (B4) PODIO a centrocampo: l'eroe sale, alza il trofeo,
           //   apice di coriandoli e fuochi. Solo visivo, deterministico nel percorso (random solo su coriandoli/fuochi).
-          if(ceremonyT<0){ceremonyT=0;trophyGrp.visible=!(P.ceremony&&(P.ceremony.light||P.ceremony.kind==="promo"));/* [7.425.0] la promozione festeggia SENZA coppa: il premio e' la categoria *//* [7.42.0] big-win: festa SENZA coppa */_cerHx0=hero.position.x;_cerHz0=hero.position.z;
+          if(ceremonyT<0){ceremonyT=0;trophyGrp.visible=!(P.ceremony&&(P.ceremony.light||P.ceremony.kind==="promo"));/* [7.425.0] la promozione festeggia SENZA coppa: il premio e' la categoria *//* [7.42.0] big-win: festa SENZA coppa */
+            /* [giro 3224] «IL FESTEGGIAMENTO NON DEVE ESSERE IMPALLATO DAI PALI E TRAVERSE» (Antonio 27/12 13:36). Le riprese della festa stanno a
+               5,5-11 u dall'eroe, sempre dal lato opposto alla sua curva: se l'ultima azione finiva sotto quella porta la camera nasceva DIETRO la
+               porta e traversa, pali e rete gli tagliavano le gambe. La cerimonia si apre con uno stacco: in quel fotogramma il gruppo si sposta
+               (tutti dello stesso passo, i portieri restano) dove ogni ripresa resta sul prato. Le riprese non cambiano. Rosso __CPM_NO_G3224. */
+            if(typeof window!=='undefined'&&window.__CPM_CER3224&&(_CPM_TEST||_SIT_TEST)){hero.position.x=+window.__CPM_CER3224[0];hero.position.z=+window.__CPM_CER3224[1];}/* solo collaudo: dove finisce l'ultima azione */
+            if(!(typeof window!=='undefined'&&window.__CPM_NO_G3224)){
+              const _d32=((propsRef.current.heroStandHome===false)?-1:1)*((P.half===2&&!(typeof window!=='undefined'&&window.__CPM_NO732))?-1:1);/* stesso lato di _cSgn, qui sotto */
+              const _x32=_d32*clamp(_d32*hero.position.x,-34,43),_z32=clamp(hero.position.z,-29,21),_dx32=_x32-hero.position.x,_dz32=_z32-hero.position.z;
+              if(_dx32||_dz32){for(const pp of (sr.current.players||[])){const m=pp&&pp.mesh;if(!m||m===hero||pp.gk)continue;m.position.x=clamp(m.position.x+_dx32,-46,46);m.position.z=clamp(m.position.z+_dz32,-32,32);}
+                hero.position.x=_x32;hero.position.z=_z32;}}
+            _cerHx0=hero.position.x;_cerHz0=hero.position.z;
             try{ball.visible=false;ballHalo.visible=false;}catch(_e429){}/* [7.429.0 collaudo PO «palla che va appresso all'eroe» in premiazione] il pallone non partecipa alla cerimonia: la partita e' finita */}
           ceremonyT+=aDt;
           /* [7.429.0 strumentazione] WARP del clock cerimonia (test-only): in headless il ritmo dei frame

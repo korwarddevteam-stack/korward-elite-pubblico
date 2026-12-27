@@ -4931,6 +4931,11 @@ Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0
    Rosso: window.__CPM_NO_G3026 rende il disegno di prima. Guardiano npm run icona-3026. */
 const _TORTA3026=ICO2797.club,_STADIO3026="M4.500 5.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17V7a1.500 1.500 0 0 1 1.500-1.500zM12 5.500v13M14.300 12a2.300 2.300 0 1 1-4.600 0 2.300 2.300 0 1 1 4.600 0M3 9.300h3v5.400H3M21 9.300h-3v5.400h3";
 try{Object.defineProperty(ICO2797,"club",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3026)?_TORTA3026:_STADIO3026;}});}catch(_e){ICO2797.club=_STADIO3026;}
+/* [giro 3223] «SEMBRA UN CALICE DI VINO» (Antonio 27/12 13:36, coro della festa di fine partita): il segno «coppe» (🏆 ovunque) era una conca
+   stretta su uno stelo, senza manici. Ora e' un trofeo: conca larga, due manici, stelo corto e base piena a gradino. Rosso __CPM_NO_G3223,
+   guardiano npm run coppa-3223. */
+const _CALICE3223=ICO2797.coppe,_TROFEO3223="M7 3.500h10v5a5 5 0 0 1-10 0zM7 5.300H3.500v.900a3.800 3.800 0 0 0 3.700 3.800M17 5.300h3.500v.900a3.800 3.800 0 0 1-3.700 3.800M12 13.500V17M8.800 20.500v-1.700A1.800 1.800 0 0 1 10.600 17h2.800a1.800 1.800 0 0 1 1.800 1.800v1.700M6.500 20.500h11";
+try{Object.defineProperty(ICO2797,"coppe",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3223)?_CALICE3223:_TROFEO3223;}});}catch(_e){ICO2797.coppe=_TROFEO3223;}
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
