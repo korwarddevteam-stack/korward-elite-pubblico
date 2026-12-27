@@ -13410,6 +13410,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                const _W3=(window.__CPM_G1493=window.__CPM_G1493||[]);if(_W3.length<60)_W3.push({k:String(P.hlSitKey||''),lbl:String(P.hlActLbl||''),pat:P.hlPattern||null,ok:!!_fwd,ri:_r3,tg:passTargetMesh?_pl3.findIndex(pp=>pp&&pp.mesh===passTargetMesh):-1,d:_m3?+Math.hypot(ballArcTgtX-_m3.position.x,ballArcTgtZ-_m3.position.z).toFixed(2):null});}catch(_e1493){}}
              if(P.hlVariant==="pass_ground"&&ballArcH>0.32)ballArcH=0.32;
              else if(P.hlVariant==="pass_lofted"&&ballArcH<1.6)ballArcH=1.6;
+             /* [giro 3263 PO-3490, rosso __CPM_NO_G3263, guardiano palla-bassa-3263] UN PASSAGGIO DI POCHI METRI RESTA A TERRA. L'altezza di partenza (1,4-1,8 m) valeva per ogni passaggio senza una promessa nell'etichetta:
+                nell'uno-due il pallone saliva a 1,7 m in 0,13 s per un compagno a 10 m (semi 435 e 436, hl 3). Ora solo chi dice «lancio/parabola/sopra» scavalca; gli altri restano bassi, un po' piu' alti oltre i 16 m, e corrono a non piu' di 19 u/s. */
+             else if(P.hlVariant!=="pass_ground"&&P.hlVariant!=="pass_lofted"&&!/sopra|scucchiai|al volo/i.test(String(P.hlActLbl||''))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3263)){const l=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);
+               ballArcH=Math.min(ballArcH,0.2+Math.max(0,l-16)/20*0.62);ballArcDur=Math.max(ballArcDur,Math.min(l/19,1.4));}
              if(Math.abs(ballArcTgtZ)<4.6){const _capP=GOAL_LINE_X-5.2;if(ballArcTgtX>_capP)ballArcTgtX=_capP;}}_rst798();}// la palla converge sul punto di intercetto dove il difensore scivola
           else if(t==="tackle"){ballArcT=0;ballArcActive=true;
             // FIX FASE DIFENSIVA (5.47.17): in un highlight DIFENSIVO (P.hlDef) la palla NON va MAI scaraventata verso la porta avversaria.
