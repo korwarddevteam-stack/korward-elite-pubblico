@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.767",
-  "precedente": "7.999.766",
-  "quando": "2026-12-27T07:20:25Z",
+  "versione": "7.999.768",
+  "precedente": "7.999.767",
+  "quando": "2026-12-27T08:06:02Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3141, 3158-3159, 3162-3163, 3170: i gesti dei giocatori occupano memoria solo quando partono (−110 MB a partita); la camera resta dietro l'eroe quando ruba il pallone e sul tiro del compagno parato; l'autista tiene le mani sul volante senza polsi piegati; chi cammina nelle scene non scatta più col ginocchio; la prova dell'avvio misura ciò che il menu aspetta",
+  "nota": "giri 3164-3167, 3171-3172, 3175: chi applaude non attraversa le dita dell'altra mano; negli highlights la camera non taglia l'eroe sul calcio d'angolo, resta su chi ha segnato dopo l'assist e non taglia l'avversario nell'esultanza; l'avvio su rete lenta è più rapido (carriera nel secondo file) e l'avviso «Rete lenta» non viene coperto; controlli riparati",
   "data": "2026-12-21T12:10:00Z"
 }
