@@ -74590,6 +74590,7 @@ function persone3013(p){try{if(!p||!p.club)return null;const cid=String(p.club.i
     if(opp)(dati2789(p,md,opp,motivo2789(p,md)||{tipo:'big'},null).chiavi||[]).forEach(x=>{const f=F(x.chiave,x.fig);if(f)poi.unshift(f);});}catch(_e){}
   try{const S=typeof stato2588==='function'&&(p.proStatus||'u18')==='pro'?stato2588(p):null;if(S&&S.senza>=3&&S.perse>=2)for(let v=0;v<2;v++)for(let i=0;i<6;i++)poi.push('tifoso-contesta/'+cid+'/'+v+'/'+i);}catch(_e){}
   if(_g3116())altri3116(p,poi,F);
+  if(_g3149())cari3149(p,poi,F,b);
   poi.push(...dopo);return {primi,poi};}catch(_e){return null;}}
 /* [giro 3116 · PO-3343] CHI RESTAVA FUORI DALLA LISTA. Censimento di 33 scene fuori dal campo coi volti della Home gia' pronti: chi cambiava ancora viso a
    scena aperta era il presidente di un club nuovo (firma: la Home prepara solo quello di oggi), il giornalista della zona mista, i bambini degli autografi
@@ -74603,6 +74604,13 @@ function altri3116(p,poi,F){try{const J=p.journalists||[],s0=J.length?String(J[0
     if(typeof autografi883==='function'&&typeof gradinoPop883==='function'&&_g2621()){const d=autografi883(p),ora=gradinoPop883(p.popularity),g=d&&d.scena?d.scena:gradinoPop883((+p.popularity||0)+6)>ora?ora+1:0;/* la fila arriva quando la popolarita' passa la tacca: si prepara quando manca poco */
       if(g){const chi=sceltaTifosi2715(semeAut2715(p.club,g,p.season||1,p.name||''),p.name||'');for(let i=0;i<8;i++)poi.push(chi(i));}}
     if((p.week||1)<=2||(p.week||1)>=36)for(let i=0;i<_NV968;i++)poi.push('tifoso968/'+i);/* il ritiro apre la stagione */}catch(_e){}}
+/* [giro 3149 · PO-3376] LA VACANZA E GLI AMICI. I compagni della storia (player.teammates) non sono quelli della formazione: vengono in vacanza, al matrimonio e
+   a cena, e nella lista della Home mancavano. Con loro il padre, il preparatore dell'estate e l'assistente del trainer (arriva col secondo livello). A
+   inizio e fine stagione, quando si sceglie l'estate, passano davanti alla rosa. Rosso window.__CPM_NO_G3149 */
+function _g3149(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3149);}catch(_e){return true;}}
+function cari3149(p,poi,F,trainer){try{const L=[],w=p.week||1,metti=(n,t)=>{const f=n&&n!==p.name?F(n,t):null;if(f)L.push(f);};(p.teammates||[]).map(x=>x&&x.name).filter(Boolean).slice(0,3).forEach(n=>metti(n));
+    const d=typeof padre852==='function'?padre852(p):null;if(d)metti(d.nome,'mister');if(w<=2||w>=36)metti('Dario Colonna');if(trainer===1)metti('staff-assistente/'+String(p.club.id||p.club.n||'club'));
+    if(w<=2||w>=36)poi.unshift(...L);else poi.push(...L);}catch(_e){}}
 /* l'offerta di un club: chi si incontra subito dopo la firma */
 function scaldaFirma3116(club){try{if(!_g3116()||!club||!_g3013()||!_g2356()||!_disco502ok()||typeof voltiPronti225!=='function')return null;const cid=String(club.id||club.n||'club');
   return voltiPronti225(8000,false).then(()=>{const f=aspettoFigurina225(chiavePres2620(club),'dirigente'),L=[f&&f.file?f:null,'staff-medico/'+cid+'/visita'].filter(Boolean);try{window.__CPM_F3116=L.map(x=>typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});return L;}).catch(()=>null);}catch(_e){return null;}}
@@ -81471,6 +81479,7 @@ function _parla884(av){const T=THREE,B={},LR=['r','l'];
    base salvata, altrimenti la base e' la posa nuova della clip: niente accumulo. Rotazione totale al massimo 0,8 rad (46°). Peso w 0..1.
    Rosso window.__CPM_NO_G891 (la testa resta quella di idle, come il 884). */
 function _g891(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G891);}catch(_e){return true;}}
+function _g3148(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3148);}
 function _sguardo891(av){const T=THREE;let sm=null,head=null,neck=null;
   av.traverse(o=>{if(!sm&&o.isSkinnedMesh&&o.skeleton&&o.skeleton.bones.some(b=>b.name==='head'))sm=o;if(o.isBone){if(o.name==='head')head=o;else if(o.name==='neck_01')neck=o;}});
   if(!sm||!head||!neck||!neck.parent||!head.parent)return null;
@@ -81478,10 +81487,12 @@ function _sguardo891(av){const T=THREE;let sm=null,head=null,neck=null;
   const Q={r:new T.Quaternion(),m:new T.Quaternion(),a:new T.Quaternion(),pw:new T.Quaternion(),q:new T.Quaternion(),q2:new T.Quaternion(),id:new T.Quaternion(),
     f:new T.Vector3(),f0:new T.Vector3(),d:new T.Vector3(),t:new T.Vector3(),h:new T.Vector3(),p:new T.Vector3(),s:new T.Vector3()};
   const ossa=[neck,head],base=ossa.map(o=>o.quaternion.clone()),scritto=[null,null];
-  const vista=(out)=>{av.updateMatrixWorld(true);av.matrixWorld.decompose(Q.p,Q.r,Q.s);sm.matrixWorld.decompose(Q.p,Q.m,Q.s);head.matrixWorld.decompose(Q.p,Q.a,Q.s);
+  /* [giro 3148 · PO-3375, guardiano testa-scatti-3148] LO SGUARDO NON SALTA. Misurato: nella zona mista la testa girava di 3-4 gradi in un fotogramma col busto fermo.
+     Come nel giro 3147: collo e testa hanno assi non perpendicolari e la rotazione letta da `decompose` cambia formula di colpo. Ora si legge con `_qW908`. Rosso __CPM_NO_G3148 */
+  const vista=(out)=>{av.updateMatrixWorld(true);if(_g3148()){_qW908(av,Q.r);_qW908(sm,Q.m);_qW908(head,Q.a);}else{av.matrixWorld.decompose(Q.p,Q.r,Q.s);sm.matrixWorld.decompose(Q.p,Q.m,Q.s);head.matrixWorld.decompose(Q.p,Q.a,Q.s);}
     Q.r.normalize();Q.m.normalize();Q.a.normalize();
     return out.set(0,0,1).applyQuaternion(Q.r).applyQuaternion(Q.m.invert()).applyQuaternion(qbi).applyQuaternion(Q.a).normalize();};
-  const giro=(b,q)=>{b.parent.updateMatrixWorld(true);b.parent.getWorldQuaternion(Q.pw);Q.pw.normalize();b.quaternion.premultiply(Q.q2.copy(Q.pw).invert().multiply(q).multiply(Q.pw)).normalize();b.updateMatrixWorld(true);};
+  const giro=(b,q)=>{b.parent.updateMatrixWorld(true);if(_g3148())_qW908(b.parent,Q.pw);else b.parent.getWorldQuaternion(Q.pw);Q.pw.normalize();b.quaternion.premultiply(Q.q2.copy(Q.pw).invert().multiply(q).multiply(Q.pw)).normalize();b.updateMatrixWorld(true);};
   const giu=(v)=>Math.asin(Math.max(-1,Math.min(1,-v.y)))*180/Math.PI;/* gradi sotto l'orizzonte */
   const ang=(u,v)=>Math.acos(Math.max(-1,Math.min(1,u.dot(v))))*180/Math.PI;
   const f=function(w,tgt){let rip=0;
@@ -82492,8 +82503,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           else if(!A.testa[i]&&dx*dx+dy*dy+dz*dz<0.2*0.2){A.testa[i]=1;Gv.sullaTesta++;const L=Math.hypot(dx,dz)||1;V[3*i]=dx/L*0.9;V[3*i+2]=dz/L*0.9;V[3*i+1]*=0.3;}/* sulla testa: scivola via di lato */
           if(P[3*i+1]<=0.02){P[3*i+1]=0.02;V[3*i]=V[3*i+1]=V[3*i+2]=0;aTerra++;}}}
         Gv.gocce=A.nate;if(A.geo)A.geo.attributes.position.needsUpdate=true;const r=0.6*Math.min(1,aTerra/(A.N*0.6));Gv.pozza=+r.toFixed(2);A.poz.scale.setScalar(Math.max(0.001,r));}
-      if(S.ride882&&S.mister&&S.mister.B.neck_01&&s<TT.foto+0.6){const t=s-TT.mister,b=S.mister.B.neck_01;const ang=-(0.2+0.08*Math.sin(t*17))*sm882((t+0.1)/0.35);/* la testa all'indietro, a scatti: ride */
-        const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);b.parent.getWorldQuaternion(_qp882);_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
+      if(S.ride882&&S.mister&&S.mister.B.neck_01&&s<TT.foto+(_g3148()?1:0.6)){const t=s-TT.mister,b=S.mister.B.neck_01;const ang=-(0.2+0.08*Math.sin(t*17))*sm882((t+0.1)/0.35)*(_g3148()?1-sm882((s-TT.foto-0.6)/0.4):1);/* [giro 3148] la risata si spegne in 0,4 s: finiva di colpo e la testa scattava di 2 cm *//* la testa all'indietro, a scatti: ride */
+        const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);if(_g3148())_qW908(b.parent,_qp882);else b.parent.getWorldQuaternion(_qp882);/* [giro 3148] */_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
         if(Math.abs(ang)>Gv.ride)Gv.ride=+Math.abs(ang).toFixed(3);}};
     const scatta882=()=>{try{const src=renderer.domElement,w=src.width,h=src.height,ow=240,oh=180;const sw=Math.min(w,h*ow/oh),sh=sw*oh/ow,sx=(w-sw)/2,sy=Math.max(0,Math.min(h-sh,(h-sh)/2+h*0.04));
       const c=document.createElement('canvas');c.width=ow;c.height=oh;const g=c.getContext('2d');g.drawImage(src,sx,sy,sw,sh,0,0,ow,oh);
@@ -82609,8 +82620,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const on=s>=TT.gav+0.3&&s<TT.mister-0.25;
       for(const u of uomini){if(!u.casa)continue;const p=u.av.position;const d=Math.hypot(p.x-u.casa.x,p.z-u.casa.z);if(d>W.deriva)W.deriva=+d.toFixed(3);p.x=u.casa.x;p.z=u.casa.z;
         if(u.salta){const t=s-(TT.gav+0.3);const a=on?0.09*Math.min(1,t/0.4,(TT.mister-0.25-s)/0.4):0;u.salto=a*Math.abs(Math.sin(Math.PI*1.7*t+(u.fase||0)*Math.PI));if(u.salto>W.salto)W.salto=+u.salto.toFixed(3);}}
-      if(S.ride882&&S.mister&&S.mister.B.neck_01&&s<TT.foto+0.6){const t=s-TT.mister,b=S.mister.B.neck_01;const ang=-(0.2+0.08*Math.sin(t*17))*sm882((t+0.1)/0.35);
-        const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);b.parent.getWorldQuaternion(_qp882);_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
+      if(S.ride882&&S.mister&&S.mister.B.neck_01&&s<TT.foto+(_g3148()?1:0.6)){const t=s-TT.mister,b=S.mister.B.neck_01;const ang=-(0.2+0.08*Math.sin(t*17))*sm882((t+0.1)/0.35)*(_g3148()?1-sm882((s-TT.foto-0.6)/0.4):1);/* [giro 3148] la risata si spegne in 0,4 s: finiva di colpo e la testa scattava di 2 cm */
+        const ry=S.mister.av.rotation.y;_ax882.set(Math.cos(ry),0,-Math.sin(ry));S.mister.av.updateMatrixWorld(true);if(_g3148())_qW908(b.parent,_qp882);else b.parent.getWorldQuaternion(_qp882);/* [giro 3148] */_q882.setFromAxisAngle(_ax882,ang);const inv=_qp882.clone().invert();b.quaternion.premultiply(_qp882).premultiply(_q882).premultiply(inv);
         if(Math.abs(ang)>W.ride)W.ride=+Math.abs(ang).toFixed(3);}};
     const _tl=new T.Vector3(),_tr=new T.Vector3(),_th=new T.Vector3();
     const telVar=(s)=>{const u=S.marc;if(u&&S.tel&&_g2218()){u.tel=S.tel;_selfie2218(u,sm882((s-TT.gav+0.2)/0.8)*(1-sm882((s-TT.mister+0.2)/0.6)),G.var);return;}if(!u||!S.tel||typeof _ossa23!=='function')return;const B=_ossa23(u.av);if(!B.hand_l||!B.hand_r||!u.B.head)return;u.av.updateMatrixWorld(true);
@@ -87804,7 +87815,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());el+=dt;fot++;stato.t=+el.toFixed(2);
       const k=Math.min(1,el/7),e=k*k*(3-2*k);cam.position.set(1.6-0.7*e,1.6-0.05*e,4.9-1.35*e);cam.lookAt(guarda);if(k>=1)stato.fine=true;
       if(corpo){for(const q in base)base[q].b.quaternion.copy(base[q].q);}/* invariante 261: collo e testa si riscrivono in assoluto a ogni fotogramma */
-      if(mx){_respiraGiu2224(corpo);_gambeGiu1821(corpo);mx.update(dt);}
+      if(mx){_respiraGiu2224(corpo);_gambeGiu1821(corpo);mx.update(dt);if(_g3148())for(const q in base)base[q].q.copy(base[q].b.quaternion);}/* [giro 3148] la clip va quasi ferma e il mixer riscrive un osso solo quando cambia: la base era la posa dello scheletro e dopo 2 s la testa scattava di 0,6 cm. La base ora e' l'ultima posa della clip */
       if(corpo){try{const g=_gambeSu1821(corpo,0.32,1);if(g)stato.gambe1821=g;}catch(_e){}}/* [giro 1821] */
       if(corpo){try{const r=braccia_SF3(corpo,12);if(r)stato.bracciaSF3=r;}catch(_e){}}/* [SF3] braccia a riposo, prima della regola delle spalle */
       if(corpo&&mx){try{_respira2224(corpo,{mani:true,k:0.6});}catch(_e){}}/* [giro 2224] */
