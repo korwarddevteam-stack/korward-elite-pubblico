@@ -935,6 +935,7 @@ function _no437(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G437
 function etaRosa437(club,season,i){
   if(_no437())return null;
   const ss=Math.max(1,season||1),cid=(club&&(club.id||club.n))||"x";
+  {const a=(typeof arr3244==="function")?arr3244(club,i,ss):null;if(a&&a.eta)return a.eta+(ss-a.s);}/* [giro 3244] l'ex compagno arrivato porta la SUA eta' */
   const ph=Math.abs(hashStr(cid+"_ph_"+i))%7,gen=Math.floor((ss+ph)/7);
   const h=_mix871(hashStr(cid+"|eta437|"+i+"|"+gen));
   const anni=anniClub871(club,ss,i);

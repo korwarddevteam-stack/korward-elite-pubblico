@@ -4566,7 +4566,9 @@ const getThisWeekMatchday=()=>{
   ];
   /* la saga VISIBILE questa settimana: quella gia' in corso col suo episodio maturo, altrimenti la
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
-  try{partenzeSet878(partenze878(player));}catch(_e){}try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
+  try{partenzeSet878(partenze878(player));}catch(_e){}
+  useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
+    setPlayer(p=>applica3244(p,q));if(q.arrivo){const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-linetry{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */
@@ -8512,9 +8514,18 @@ const getThisWeekMatchday=()=>{
   const _modo229=(resumeSnap,daStart)=>{if(!_g229())return;if(resumeSnap&&resumeSnap.v){soloHL166Ref.current=!!resumeSnap.s166;}else if(!daStart){soloHL166Ref.current=!!soloChiesta166Ref.current;}soloChiesta166Ref.current=false;};
   /* [giro 848 · PO-914] l'ultimo passo prima del campo per le tre porte della Nazionale: annuncio (e festa per prima chiamata ed
      Europeo/Mondiale) — mai sulla ripresa dopo il background. Le scelte stanno in convocazione848 (src/17). */
+  /* [giro 3243 · Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»] una pagina di diario per
+     ogni convocazione (mai per le gare successive dello stesso raduno) e, se non c'e' la scena grande, anche un avviso. Nessuno da
+     nominare = niente. Frasi e dati: convocati3243/frasi3243 (src/09). Rosso __CPM_NO_G3243. */
+  const racconta3243=(tipo,opp,grande)=>{try{const C=frasi3243(player,opp);if(!C.length)return;const testo=C.join(" ");
+    const sn=player.season||1,wk=player.week||1;
+    setPlayer(p=>{if((p.diary||[]).some(d=>d&&d.k3243===sn+"|"+wk))return p;
+      return{...p,diary:capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🤝",k3243:sn+"|"+wk,headline:"In Nazionale con te",body:testo,color:"#2563eb"}])};});
+    if(!grande)setTimeout(()=>notify("🤝 "+testo,TH.accent),90);}catch(_e){}};
   const _inCampo848=(tipo,opp,resumeSnap)=>{
     try{if(_g848()&&!(resumeSnap&&resumeSnap.v)){const r=convocazione848(player,{tipo,opp});
       try{if(typeof window!=='undefined')window.__CPM_ULT848={tipo,opp,r:r?(r.grande?"grande":"avviso"):"niente",chiavi:r&&r.chiavi||[]};}catch(_e){}
+      if(r)racconta3243(tipo,opp,!!r.grande);/* [giro 3243] chi del club e chi fra i vecchi compagni e' convocato con te */
       if(r&&r.grande){setFesta848({dati:r.dati,chiavi:r.chiavi});setScreen("convocazione848");return;}
       if(r&&r.avviso)setTimeout(()=>notify(r.avviso,TH.accent),50);}}catch(_e){}
     setScreen("match");};
@@ -11177,6 +11188,7 @@ const getThisWeekMatchday=()=>{
                     <span style={{marginLeft:"auto",color:TH.muted,fontSize:FS.caption}}>{mm.outN?`saluta ${mm.outN} 👋`:""}</span>
                   </div>))}
                   <div style={{fontSize:FS.caption,color:TH.faint,marginTop:4}}>Chi arriva prende il posto di chi parte — stretta di mano e benvenuto nello spogliatoio.</div>
+                  {ex3244(player).map(a=><div key={a.nome} data-cpm="ex3244" style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:6}}>🤝 {testo3244(a).corpo}</div>)}
                 </div>):(<div style={{marginBottom:9,fontSize:FS.caption,color:TH.muted}}>Mercato tranquillo: il club conferma il <strong>blocco squadra</strong> della scorsa stagione — lo spogliatoio riparte compatto.</div>)}
                 <Btn data-azione1536="1" v="primary" fw onClick={()=>setPlayer(p=>({...p,mercatoSeen:p.season||1}))}>{_mv.length>0?"Benvenuti ai nuovi →":"Avanti tutta →"}</Btn>
               </div>);})()}
