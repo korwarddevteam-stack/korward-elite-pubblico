@@ -6156,7 +6156,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
         for(let i=0;i<men.length;i++){const m=men[i],u=m.userData,S=u.st225,cm=u.cam225;
           if(!_no192c){try{_posa192(m,i,0,cm?cm.osc:0,_g261?2:0);}catch(_e){}}
           const _t2223=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&S.w>0&&!u.g2223;if(_t2223)u.g2223={a:orient256(m)};/* [giro 2223 · PO-2450] solo banco: il braccio prima e dopo il saluto nello stesso fotogramma */
-          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
+          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')m.userData.no3150=1/* [giro 3150] qui l'applauso alla tribuna e' gia' suo (giri 1618, 256): resta */,_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
           if(_t2223)u.g2223.d=orient256(m);
           /* [giro 2833 · PO-3060] LA FILA NON STA A GAMBE LARGHE: la posa ferma tiene le caviglie a mezzo metro, da portiere. Stessa regola delle altre scene

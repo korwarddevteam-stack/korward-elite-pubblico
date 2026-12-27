@@ -1015,3 +1015,13 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - Guardiano `fascia-vicino-3127` (verde e rosso): telecamera dal corpo piu' vicino 99 cm (8 col rosso), mani dell'eroe a 29 cm dal centro (9), battono le mani 6 persone capitano compreso (0).
 - Verdi: fascia-434, spogliatoio-vicino-3108, seduti-2902, orme-2900, gesti-884, sguardo-891, cerchio-2350, mappa-unica, test:logic 81/0. Girati insieme ad altri, fascia-434, gesti-884, sguardo-891 e cerchio-2350 erano rossi: da soli sono verdi.
 - Rossi anche senza questo giro: `spogliatoio-1026` (cade solo il braccio rosso: 6,3 cm sulla base, 7,6 qui, soglia 8; il verde passa a 0 cm) e `ritmo-2051` (pullman e autografi, durate). Non girati: gate completo, partita-vera.
+
+## Giro 3150 · PO-3377 — chi applaude batte le mani, in tutte le scene (Antonio 26/12 23:54 «cura le scene 3d»)
+- **Difetto.** Nelle scene estive i compagni e il preparatore «applaudivano» coi palmi aperti sulla pancia (altezza 0,21-0,25 della statura sopra il bacino, un contatto o due in 2 s). Stessa clip, stesso difetto in accademia (eroe e bambini), murale, campetto, contestazione, autografi, ritorno in campo.
+- **Correzione.** Una sola, in `_spalle146` (src/12): chi ci passa `petto` e' chi applaude con quelle clip, e riceve il gesto vero `_applauso1712`, ognuno col suo tempo; entra ed esce in 0,35 s, quindi chi smette non scatta. I bambini lo prendono dal corpo nascosto che li guida, con le mani piu' larghe di 3,6 cm per lato (senza si attraversavano). Fuori: la serata di presentazione (`no3150`), che ha gia' il suo applauso. Rosso `__CPM_NO_G3150`.
+- **Misura** (palmi, ultimi 2 s, in % della statura): da 8-32 a mani basse a 5-44 davanti al petto, 4-5 battute.
+- Guardiano `applausi-3150` (spiaggia, preparazione, accademia, murale; verde e rosso), riga src/12.
+- Riguardate a occhio: spiaggia, accademia, murale, campetto, contestazione, festa, autografi, presentazione.
+- Verdi: applausi-3150, fascia-vicino-3127, murale-piedi-2874, gente-2580, campetto-2816, contesta-2808, estate-2950 (alla seconda: la prima e' caduta su «Salta» nella scena del padre, come una corsa sulla versione di prima), estate-2951, autografi-883 (3 corse su 5: una a banco carico senza corpi, una sulla mediana della pelle), polsi-festa-2980, spalle-146, mappa-unica, test:logic 81/0.
+- Rossi: `applauso-1618` (stessi numeri 2,1/11,5 cm sulla versione di prima) e `autografi-1613` (mani sulla faccia, stesso esito sulla versione di prima). `festa-882`: solo la pozza d'acqua (0,25-0,42 contro 0,30), che dipende dai fotogrammi del banco; non rifatto sulla versione di prima.
+- Non giudicato: ritiro-701 (oltre 9 minuti col banco carico). Non girati: gate completo, partita-vera.

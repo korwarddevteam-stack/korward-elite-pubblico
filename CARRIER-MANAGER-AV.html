@@ -25566,7 +25566,7 @@ function _applauso1712(root,w,t,ph,lon){/* lon [giro 2587]: mani piu' avanti e d
     V.A.crossVectors(V.D,V.n).multiplyScalar(M.s).normalize();
     V.m1.makeBasis(V.A,V.n,V.D);V.m2.makeBasis(M.a,M.n,M.d);if(V.m2.determinant()<0||V.m1.determinant()<0){V.m1.makeBasis(V.n,V.A,V.D);V.m2.makeBasis(M.n,M.a,M.d);}
     V.q.setFromRotationMatrix(V.m1.multiply(V.m2.transpose())).normalize();
-    V.o.copy(M.off).applyQuaternion(V.q);V.t.copy(V.c).addScaledVector(V.r,s*(0.016+0.36*sw*k)).addScaledVector(V.up,s*0.012+0.04*sw*k).sub(V.o);
+    V.o.copy(M.off).applyQuaternion(V.q);V.t.copy(V.c).addScaledVector(V.r,s*(0.016+(root.userData.rig1108?0.036/* il bambino che si vede ha le braccia piu' lunghe del corpo che lo guida: senza, le mani si attraversano */:0)+0.36*sw*k)).addScaledVector(V.up,s*0.012+0.04*sw*k).sub(V.o);
     V.p.copy(V.up).multiplyScalar(-1).addScaledVector(V.r,s*0.45);_polo2772(B,V.t,V.p,w);if(!_ik1025(B,V.t,w,V.p))continue;n++;
     const H=M.H;H.updateWorldMatrix(true,true);H.parent.getWorldQuaternion(V.pw).normalize().invert();const o={b:H,qi:H.quaternion.clone(),qo:null};L.push(o);V.q.premultiply(V.pw);H.quaternion.slerp(V.q,w);H.updateMatrixWorld(true);o.qo=H.quaternion.clone();}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
@@ -26559,7 +26559,18 @@ const POSTO2289=[[16,-32],[-6,12],[20,24],[5,-22],[22,30],[-10,-36],[11,18],[18,
 function _posto2289(av,i){if(typeof window!=='undefined'&&window.__CPM_NO_G2289)return;const T=THREE,P=POSTO2289[i%12],B={};av.traverse(o=>{if(o.isBone&&/^(spine_01|spine_03|neck_01|head)$/.test(o.name))B[o.name]=o;});
   const q=new T.Quaternion(),r=new T.Quaternion(),x=new T.Vector3(1,0,0),y=new T.Vector3(0,1,0),gira=(b,asse,gradi)=>{if(!b)return;b.parent.getWorldQuaternion(q).normalize();r.setFromAxisAngle(asse,gradi*Math.PI/180);b.quaternion.premultiply(r.premultiply(q.clone().invert()).multiply(q));b.updateMatrixWorld(true);};
   av.updateMatrixWorld(true);gira(B.spine_01,x,-P[0]*0.6);gira(B.spine_03,x,-P[0]*0.4);gira(B.neck_01,x,P[0]*0.5);gira(B.head,x,P[0]*0.5);/* il viso resta all'altezza di prima */gira(B.spine_03,y,P[1]*0.15);gira(B.neck_01,y,P[1]*0.35);gira(B.head,y,P[1]*0.5);}
-function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
+/* [giro 3150 · PO-3377] CHI APPLAUDE BATTE DAVVERO LE MANI, in ogni scena fuori dal campo. Le clip «rohr-standing-clapping» e «rohr-clapping-hands-up» tengono i palmi aperti
+   all'altezza della pancia e quasi non si toccano (vedi 3127): chi passa `petto` alla regola delle spalle e' appunto chi applaude con quelle clip, quindi il gesto vero
+   (_applauso1712: gomiti giu', palmi che si guardano davanti al petto) entra qui, una volta per tutte, col peso della clip. Ognuno ha il suo tempo. Rosso __CPM_NO_G3150. */
+let _n3150=0;
+function _radice3150(B){let o=B&&B.upperarm_l;while(o&&!(o.userData&&o.userData.b23===B))o=o.parent;return o||null;}
+function _spalle146(B,F,petto){const R=B&&(B.r3150||(B.r3150=_radice3150(B)));if(!R||R.userData.no3150||(!(petto>0)&&!R.userData.b3150)){if(R)R.userData.t3150=1;return _spalle146c(B,F,petto);}
+  const no=typeof window!=='undefined'&&(window.__CPM_NO_G3150||window.__CPM_NO_G146),t=(typeof performance!=='undefined'?performance.now():0)/1000,v=R.userData.t3150;let b=R.userData.b3150;if(!b)b=R.userData.b3150={i:_n3150++%12,w:v==null?1:0,t,f:0};
+  if(b.f){_dis1583(R);_dis1025(R);b.f=0;}const m=_spalle146c(B,F,petto);if(no)return m;
+  const g=Math.max(0,Math.min(1,petto||0)),d=Math.max(0,t-b.t)/0.35;b.t=t;b.w=b.w<g?Math.min(g,b.w+d):Math.max(g,b.w-d);/* entra ed esce in un terzo di secondo: chi smette di applaudire non scatta */
+  if(b.w>0){let N=null;if(R.userData.rig1108){N=b.nas;if(!N){N=b.nas=[];R.traverse(o=>{if(o.isSkinnedMesh&&!o.visible&&o.skeleton&&o.skeleton.bones.indexOf(B.upperarm_l)>=0)N.push(o);});}for(const o of N)o.visible=true;}/* i bambini: il corpo che si vede copia quello nascosto sotto, il gesto si fa su quello */
+    if(_applauso1712(R,b.w*b.w*(3-2*b.w),t*(0.90+0.03*((b.i*5)%8)),b.i*2.39))b.f=1;if(N)for(const o of N)o.visible=false;}return m;}
+function _spalle146c(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
   const LA={l:B.lowerarm_l,r:B.lowerarm_r},HA={l:B.hand_l,r:B.hand_r};
@@ -75571,7 +75582,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
         for(let i=0;i<men.length;i++){const m=men[i],u=m.userData,S=u.st225,cm=u.cam225;
           if(!_no192c){try{_posa192(m,i,0,cm?cm.osc:0,_g261?2:0);}catch(_e){}}
           const _t2223=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&S.w>0&&!u.g2223;if(_t2223)u.g2223={a:orient256(m)};/* [giro 2223 · PO-2450] solo banco: il braccio prima e dopo il saluto nello stesso fotogramma */
-          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
+          if(u.sal240){try{u.sal240.applica(S.w,S.ts);if(S.w>0&&typeof _spalle146==='function')m.userData.no3150=1/* [giro 3150] qui l'applauso alla tribuna e' gia' suo (giri 1618, 256): resta */,_spalleRampa261(m,S.lin,_g1618()?_petto1613(u.sal240.nome):0);}catch(_e){}if(u.ris256){try{u.ris256(S.w);}catch(_e){}}/* [giro 256] il gomito torna una cerniera, a ossa ferme (chiamata anche a peso 0: rimette a posto cio' che ha scritto) */}/* [giro 240 PO-499] clip Rohr, poi la regola delle spalle */
           else if(S.w>0&&u.sal225){try{u.sal225(S.w,S.ts);}catch(_e){}}
           if(_t2223)u.g2223.d=orient256(m);
           /* [giro 2833 · PO-3060] LA FILA NON STA A GAMBE LARGHE: la posa ferma tiene le caviglie a mezzo metro, da portiere. Stessa regola delle altre scene
