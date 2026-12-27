@@ -10472,7 +10472,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const _c3202=(q)=>!!(q&&q.hlDef&&!(q.hlDefTraj&&(q.hlDefTraj.toOwnGoal||q.hlDefTraj.gkClaim||q.hlDefTraj.inbound||q.hlDefTraj.kind==='foul'))&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3202));
       if(isResult&&_c3202(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
       const _c3203=(q)=>!!(q&&!q.hlDef&&/^(cross|pass)$/.test(q.hlType||'')&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3203));
-      if(isResult&&_c3203(P))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
+      /* [giro 3215 PO-3442, rosso __CPM_NO_G3215, guardiano dribbling-perso-3215] stessa causa sul dribbling: col rallentatore a 0,28 l'eroe restava piantato mezzo secondo prima della finta */
+      const _d3215=(q)=>!!(q&&!q.hlDef&&q.hlType==='dribble'&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3215));
+      if(isResult&&(_c3203(P)||_d3215(P)))slow=Math.max(slow,0.8+0.2*Math.min(resultT/0.5,1));
       const aDt=dt*slow,ak=Math.min(1,aDt*6.5);
       /* [7.461.0] LA DICHIARAZIONE DELLA SCENA, statement ISOLATO fuori da ogni catena if/else (la trappola
          del registratore infilato davanti a un `else if` e' gia' stata pagata nel 7.457). Il renderer non
@@ -10689,6 +10691,14 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
                (S2.players||[]).forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&pp.mesh)m=Math.min(m,Math.hypot(pp.mesh.position.x-tx,pp.mesh.position.z-tz));});
                const v=Math.min(m,5)+(-dz*c)*1.2-(Math.abs(tz)>28?6:0);if(v>best){best=v;sg=c;}}S2._l3202={k:P.hlSitKey,sg};}
            const c=S2._l3202.sg;ballArcTgtX=clamp(ball.position.x-dz*c*2.2+0.6,-47,Math.max(G2X(68),Math.min(46,ball.position.x+1.5)));ballArcTgtZ=clamp(ball.position.z+dx*c*2.2,-30,30);ballArcDur=Math.max(ballArcDur,0.4);}}}
+       /* [giro 3215] finche' il piede del difensore non arriva il pallone resta al piede dell'eroe che corre: prima si fermava un quarto di secondo e l'eroe gli passava sopra */
+       {const p=sr.current._persa3215;if(p&&_useTgt&&isResult&&hero&&ballArcActive&&ballArcT<=0&&p.k===P.hlSitKey&&!sr.current._c665){
+         if(p.ox==null){p.ox=ball.position.x-hero.position.x;p.oz=ball.position.z-hero.position.z;const l=Math.hypot(p.ox,p.oz);if(l>0.9){p.ox*=0.9/l;p.oz*=0.9/l;}}
+         const nx=hero.position.x+p.ox,nz=hero.position.z+p.oz,k=Math.min(1,aDt*12),dx=(nx-ball.position.x)*k,dz=(nz-ball.position.z)*k;ball.position.x+=dx;ball.position.z+=dz;ballArcTgtX+=dx;ballArcTgtZ+=dz;
+         /* e se ne va di fianco, dalla parte di chi lo toglie: il punto d'arrivo «verso il difensore» lo faceva passare sotto l'eroe quando il difensore arriva da dietro */
+         if(p.m){let ux=ball.position.x-hero.position.x,uz=ball.position.z-hero.position.z;const l=Math.hypot(ux,uz);if(l>0.25){ux/=l;uz/=l;}else{ux=1;uz=0;}
+           const mx=p.m.position.x-ball.position.x,mz=p.m.position.z-ball.position.z;if(!p.sg){const q=-mx*uz+mz*ux;p.sg=Math.abs(q)>0.3?Math.sign(q):(ball.position.z>0?-1:1);}
+           ballArcTgtX=clamp(ball.position.x-uz*p.sg*2.1-ux*0.4,-47,47);ballArcTgtZ=clamp(ball.position.z+ux*p.sg*2.1-uz*0.4,-30,30);}}}
        if(_useTgt&&ballArcT<=0){_arcSrcX=ball.position.x;_arcSrcZ=ball.position.z;if((_CPM_TEST||_SIT_TEST))sr.current._arcSrc382={x:+ball.position.x.toFixed(1),z:+ball.position.z.toFixed(1)};/* [7.382.0] il punto di PARTENZA dell'arco sopravvive alla fine del volo (test-only): `_arcSrcX` viene azzerato all'arrivo, e il dispatch — che si scrive proprio li' — non poteva piu' dire da dove il pallone fosse partito. Senza questo, «il lancio in profondita' e' orizzontale» si misura dall'eroe-MESH, che al momento del lancio puo' essere gia' altrove, e si finisce per giudicare la direzione sbagliata. */}// [6.74.0 3D-6] cattura la partenza al lancio dell'arco (durante il wind-up 3D-8 resta agganciata al piede)
        /* ⚠️ [7.817.0 — S2 v2: IL PALLONE VA AI PIEDI DEL PORTATORE LOGICO. Rosso __CPM_NO817]
           La 7.813 (impostare `_por526` dal carrier) e' stata revocata: la colla scatta solo se il pallone e' GIA' entro
@@ -11684,7 +11694,10 @@ const S94=sr.current;let q94=S94._t1894;
                 sr.current._z367=null;/* il punto deciso vale per questa sola conclusione */
                 const _alto65=!!(sr.current._alto1165&&sr.current._alto1165.k===P.hlSitKey);
                 const _x28=sr.current._x3028&&sr.current._x3028.k===P.hlSitKey?sr.current._x3028:null;
-                if(_x28){hlPostVX=Math.max(5,_x28.vx);hlPostVZ=_x28.vz;hlPostVY=clamp(_x28.vy,-14,4);sr.current._w1165={k:P.hlSitKey,f:_x28.g,rimb:0,alto:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:null};}/* [giro 3028] il cross lungo prosegue oltre il fondo */
+                const _pp15=sr.current._persa3215&&sr.current._persa3215.k===P.hlSitKey?sr.current._persa3215:null;
+                if(_pp15){/* [giro 3215 PO-3442, rosso __CPM_NO_G3215] IL PALLONE TOLTO NON RIMBALZA INDIETRO. Finito il tocco partiva la respinta a caso (di lato a 8-14 u/s, con un balzo): misurato su gi30, il pallone tornava indietro a 10 u/s passando fra i due corpi. Ora rotola piano nel verso del tocco e lo prende chi l'ha tolto. */
+                  const _dx15=ballArcTgtX-_arcSrcX||0,_dz15=ballArcTgtZ-_arcSrcZ||0,_l15=Math.hypot(_dx15,_dz15)||1;hlPostVX=0;hlPostVZ=_dz15/_l15*2;hlPostVY=0;}
+                else if(_x28){hlPostVX=Math.max(5,_x28.vx);hlPostVZ=_x28.vz;hlPostVY=clamp(_x28.vy,-14,4);sr.current._w1165={k:P.hlSitKey,f:_x28.g,rimb:0,alto:0,x0:+ball.position.x.toFixed(2),z0:+ball.position.z.toFixed(2),zT:null};}/* [giro 3028] il cross lungo prosegue oltre il fondo */
                 else if(_isShotHL&&_c1407(P)){
                   /* [giro 1407 PO-1634, rosso __CPM_NO_G1407] LA DEVIAZIONE IN ANGOLO LA FA IL PORTIERE. Il riquadro e la cronaca dicono «Respinta in corner»,
                      «Deviata in angolo», ma l'esito corner su tiro e colpo di testa era trattato come un tiro fuori: niente tuffo (il cancello del 6.4.1 lo
@@ -11752,7 +11765,7 @@ const S94=sr.current;let q94=S94._t1894;
                      seconda scivolata non parte. Quando questo highlight ha un intercettore (scivolata «intercetto» armata col volo): niente
                      deviazione, niente seconda scivolata; finita la sua scivolata lui e' il raccoglitore (_pkCol415, il driver del 7.415 lo porta
                      a 1,2 u dal pallone). Senza intercettore (nessun avversario a portata) resta il ramo di prima. */
-                  const _i640=(!(typeof window!=='undefined'&&window.__CPM_NO_G640)&&sr.current._int640&&sr.current._int640.k===P.hlSitKey&&sr.current._int640.m)?sr.current._int640.m:null;
+                  const _i640=(!(typeof window!=='undefined'&&window.__CPM_NO_G640)&&sr.current._int640&&sr.current._int640.k===P.hlSitKey&&sr.current._int640.m)?sr.current._int640.m:_pp15?_pp15.m:null;/* [giro 3215] nella conduzione persa il pallone e' gia' di chi l'ha tolto: nessuna seconda scivolata */
                   sr.current._ok640=_i640?P.hlSitKey:null;if(_i640){hlPostVX=0;hlPostVZ=0;hlPostVY=0;sr.current._pkCol415={m:_i640,k:P.hlSitKey};}
                   if(typeof window!=='undefined'&&window.__CPM_INT640!==undefined){try{const _W=window.__CPM_INT640;if(_W.length<200){const _im6=sr.current._int640&&sr.current._int640.k===P.hlSitKey?sr.current._int640.m:null;_W.push({k:P.hlSitKey,int:_im6?1:0,sec:0,vz:hlPostVZ,vy:hlPostVY,x0:ball.position.x,z0:ball.position.z,dmax:0,dint:null,m:_im6});}}catch(_e){}}/* testimone solo-sonde: in entrambi i bracci */
                   if(!_i640){_nm=_castDif23(_nm,_rx598,_rz598,14);}else _nm=null;
@@ -12490,6 +12503,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               e' stato murato, 3u indietro. */
            {const _blk70=!(typeof window!=='undefined'&&window.__CPM_NO_MURO70)&&(_sf83||(P.hlType==="cross"&&P.hlOutcomeKind==="blocked"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1287)))/* [giro 1287] anche il cross murato si assesta dove e' stato murato */&&!_wide83&&!P.hlDef&&(P.hlOutcomeKind==="blocked"||P.hlOutcomeKind==="wall_blocked"||P.hlOutcomeKind==="intercepted");
             if(_blk70){if(sr.current._blkK70!==P.hlSitKey){sr.current._blkK70=P.hlSitKey;sr.current._blkX70=ball.position.x;}_tx83=Math.min(_tx83,sr.current._blkX70-3);const g=sr.current._g1855;if(g&&g.k===P.hlSitKey)_tx83=sr.current._blkX70+(g.mira&&g.ux!=null?g.vx*3-g.ux*1.5:g.vx*2-0.8);/* [giro 1855] e non torna addosso a lui */}}
+           if(sr.current._persa3215&&sr.current._persa3215.k===P.hlSitKey)_tx83=ball.position.x;/* [giro 3215] */
            if(sr.current._ok640!=null&&sr.current._ok640===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G640))_tx83=ball.position.x;/* [giro 640] dopo l'intercetto il pallone non scivola verso un punto d'assestamento (misurato: gi111 da x 43,4 a 38 con l'intercettore che lo inseguiva): resta dove il difensore l'ha fermato, e lui lo raccoglie */
            if(sr.current._corto2031!=null&&sr.current._corto2031.k===P.hlSitKey&&P.hlOutcomeKind==='saved'&&!_wide83&&!P.hlDef)_tx83=Math.max(_tx83,sr.current._corto2031.x);/* [giro 2031] il punto fisso d'assestamento (x 39) stava 4 u davanti al portiere: su un tiro da vicino la respinta scappava oltre la sua portata e lui restava a guardarla. Ora si ferma a 1,6 u e la raccoglie (giro 1687) */
            if(sr.current._sv1275===P.hlSitKey&&!_wide83&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G1275))_tx83=Math.max(_tx83,AWAY_GOAL_X-7);/* [giro 1275 PO-1502, rosso __CPM_NO_G1275] LA PARATA DEL TIRO DEL COMPAGNO NON ROTOLA FUORI DALL'AREA. Su un assist (hlType «pass») il tiro del compagno parato si assestava come un passaggio, a playerX+16 col tetto di 74: misurato in partita vera (seme 77, «Servi THORNTON libero») il pallone respinto andava da x 94 a x 74,3 logici, 19 u, rotolando da solo fino al limite dell'area. Ora si assesta dove si assesta la parata di un tiro dell'eroe (AWAY_GOAL_X-7, x 89 logico). */
@@ -12796,7 +12810,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  un lancio percepito] la palla persa nel contrasto viene POKATA VIA di poco (≤9u nella direzione
                  del raccoglitore): è lui che viene a prendersela, non il pallone che vola da lui. */
               const _ddx49=_nm.position.x-hero.position.x,_ddz49=_nm.position.z-hero.position.z,_dl49=Math.hypot(_ddx49,_ddz49)||1,_cl49=Math.min(_dl49,9);
-              ballArcT=0;ballArcActive=true;ballArcIsBG=true;ballArcProf=null;ballArcTgtY=0.22;ballArcH=0.5;ballArcDur=0.42;ballArcTgtX=hero.position.x+_ddx49/_dl49*_cl49;ballArcTgtZ=hero.position.z+_ddz49/_dl49*_cl49;contactFlashT=0;
+              ballArcT=0;ballArcActive=true;ballArcIsBG=true;ballArcProf=null;ballArcTgtY=0.22;ballArcH=(typeof window!=='undefined'&&window.__CPM_NO_G3215)?0.5:0.03/* [giro 3215] il pallone tolto nel contrasto rotola: la parabola di mezzo metro lo faceva passare all'altezza delle ginocchia attraverso i due corpi */;ballArcDur=0.42;ballArcTgtX=hero.position.x+_ddx49/_dl49*_cl49;ballArcTgtZ=hero.position.z+_ddz49/_dl49*_cl49;contactFlashT=0;
               /* [giro 226 PO-491 — IL PALLONE SE NE VA QUANDO ARRIVA IL CONTRASTO, NON PRIMA. Rosso __CPM_NO_G226] MISURATO sul dribbling
                  puro perso (gi30, gi120): il tocco che porta via il pallone partiva al fotogramma zero, mentre chi contrasta era ancora a
                  6,9-9,7u e arrivava ~0,45 s dopo — il pallone lasciava l'eroe da solo (10u di lato in mezzo secondo) e la camera lo
@@ -12804,7 +12818,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  se l'uomo parte da oltre 2,5u, 0,20 s da oltre 1,5u. */
               if(t==="dribble"&&!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const _w6=_dl49>2.5?0.40:(_dl49>1.5?0.20:0);if(_w6>0)ballArcT=-_w6;}
               sr.current._mateFx={mesh:_nm,name:_gestoPersa2146(P,_nm),t:1.1};_nm._src598=["persa",P.hlSitKey];/* [giro 2146] scivolata solo se il testo la dice *//* [7.250.0 gi38] il difensore che entra sul pallone SUONA la clip scivolata (GLB) — la slide procedurale era invisibile sotto il CH38 */
-              sr.current._pkCol415={m:_nm,k:P.hlSitKey};/* [7.415.0 gi71] e a scivolata finita va a RACCOGLIERE il pallone pokato (driver nel blocco anim). CHIAVATO alla scena: il primo giro senza chiave e' stato beccato dal check motion del gate (gi2, difensori a 27,1u dal portatore) — nel flusso del gate un raccoglitore stantio trascinava un difensore della scena VECCHIA dietro alla palla nuova */
+              sr.current._persa3215=(typeof window!=='undefined'&&window.__CPM_NO_G3215)?null:{m:_nm,k:P.hlSitKey};sr.current._pkCol415={m:_nm,k:P.hlSitKey};/* [7.415.0 gi71] e a scivolata finita va a RACCOGLIERE il pallone pokato (driver nel blocco anim). CHIAVATO alla scena: il primo giro senza chiave e' stato beccato dal check motion del gate (gi2, difensori a 27,1u dal portatore) — nel flusso del gate un raccoglitore stantio trascinava un difensore della scena VECCHIA dietro alla palla nuova */
               {const _d665=Math.hypot(_nm.position.x-hero.position.x,_nm.position.z-hero.position.z);sr.current._c665=null;
                if(_on665&&_d665>2.7){/* [giro 665] lontano: niente scivolata ancora — prima la corsa a chiudere, il contrasto lo arma la regia _c665 */
                  oppActType=null;oppActT=0;oppMesh._slideToX=null;if(sr.current._mateFx&&sr.current._mateFx.mesh===_nm)sr.current._mateFx=null;sr.current._pkCol415=null;ballArcT=-9;
@@ -18006,6 +18020,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 let _vx=-1,_vz=(ball.position.z>=0?1:-1)*0.45;const _vl=Math.hypot(_vx,_vz);_vx/=_vl;_vz/=_vl;
                 const _fx=_pc415.position.x+_vx*0.6,_fz=_pc415.position.z+_vz*0.6;
                 _q=sr.current._c1263={k:P.hlSitKey,m:_pc415,vx:_vx,vz:_vz,p0x:_pc415.position.x,p0z:_pc415.position.z,ox:ball.position.x-_fx,oz:ball.position.z-_fz,f:0,t:0};
+                {const p=sr.current._persa3215;if(p&&p.k===P.hlSitKey&&p.m===_pc415){/* [giro 3215] chi ha tolto il pallone ci va incontro e poi curva verso la sua meta' campo: prima girava sul posto e il pallone gli tornava ai piedi da solo, a 11-17 u/s */
+                  const _bx=ball.position.x-_pc415.position.x,_bz=ball.position.z-_pc415.position.z,_bl=Math.hypot(_bx,_bz);if(_bl>0.2){_q.bx=_vx;_q.bz=_vz;_q.vx=_bx/_bl;_q.vz=_bz/_bl;_q.ox=_bx-_q.vx*0.6;_q.oz=_bz-_q.vz*0.6;}}}
                 hlPostVX=0;hlPostVZ=0;hlPostVY=0;}}
             if(_q){_q.t+=aDt;
               /* [giro 1598 PO-1825, rosso __CPM_NO_G1598] CHI TI ANTICIPA NON TI PASSA ATTRAVERSO. Misurato (banco gi47 «Filtrante» fallito, esito
@@ -24893,7 +24909,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
            costruzione, un salto alla CONSEGNA (9,5u nella sonda diagnostica, 14,1u nel rapporto di partenza). Il blocco e' pensato per
            DOPO l'arco: ora aspetta che la costruzione sia finita. Rosso __CPM_NO_BU229. */
         const _bu229b=!(typeof window!=='undefined'&&window.__CPM_NO_BU229)&&tlOn;
-        if(_P93.matchPhase==='hl_result'&&!_bu229b&&!ballArcActive&&(!hlPostArcType||(_bF93&&hlPostArcType==='deflect'&&hlPostArcT>0.25))&&ball&&!_P93.hlDef&&(_bS93||_bF93)&&!(typeof window!=='undefined'&&window.__CPM_NO_CONDUCI93)){
+        /* [giro 3215 PO-3442, rosso __CPM_NO_G3215] PALLONE PERSO NEL DRIBBLING: UNA GUIDA SOLA. Chi ruba il pallone lo raccoglie gia' (raccoglitore 1263) e nello stesso tempo lo
+           muoveva anche questo blocco: alla presa lo rimetteva 0,7 u davanti al corpo, 1,7-2 u in un fotogramma dall'altra parte. */
+        const _pr15=sr.current._persa3215,_pk15=sr.current._pkCol415,_uno15=!!(_pr15&&_pk15&&_pr15.k===_P93.hlSitKey&&_pk15.k===_pr15.k&&_pk15.m===_pr15.m);
+        if(!_uno15&&_P93.matchPhase==='hl_result'&&!_bu229b&&!ballArcActive&&(!hlPostArcType||(_bF93&&hlPostArcType==='deflect'&&hlPostArcT>0.25))&&ball&&!_P93.hlDef&&(_bS93||_bF93)&&!(typeof window!=='undefined'&&window.__CPM_NO_CONDUCI93)){
           let _c93=sr.current._con93;
           if(!_c93){const _team93=_bS93?'home':'away';let _bd=1e9,_bm=null;
             sr.current.players.forEach((pp,ii)=>{const src=(_P93.allPlayers||[])[ii];if(src&&src.team===_team93&&!src.gk&&pp.mesh&&pp.mesh!==hero){const d=Math.hypot(pp.mesh.position.x-ball.position.x,pp.mesh.position.z-ball.position.z);if(d<_bd){_bd=d;_bm=pp.mesh;}}});
