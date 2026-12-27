@@ -7,6 +7,13 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
+/* [giro 3065 PO-3292] il salvataggio e' alla settimana 38, l'ultima di campionato: al fischio si passa alla 39 e si apre subito il gala' di fine
+   stagione, che prende il posto dell'intervista. Qui si giudica una partita NORMALE: si torna alla 37, con le gare dalla 37 in poi da giocare. */
+{ const p = save.player; p.week = 37; p.weekLived = false; p.calendar = p.calendar.map(c => (c.week >= 37 && c.matchday < 900) ? { ...c, played: false, result: null } : c); p.matchHistory = (p.matchHistory || []).filter(m => !(m.week >= 37));
+  /* e i tre registri che dicono «gia' giocata» (playedMd, gare in classifica): senza, la bonifica 7.418 ritira la voce e la partita non si apre */
+  const via = p.calendar.filter(c => c.week >= 37 && c.matchday < 900).map(c => c.matchday); const min = Math.min(...via);
+  if (p.playedMd && Array.isArray(p.playedMd.md)) p.playedMd = { ...p.playedMd, md: p.playedMd.md.filter(n => n < min) };
+  p.standings = (p.standings || []).map(r => ({ ...r, played: Math.min(r.played, min - 1) })); }
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso, naz) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
@@ -30,7 +37,9 @@ async function braccio(rosso, naz) {
   const t0 = Date.now(); let ph; while (Date.now() - t0 < 400000) { ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null); if (ph === 'ended' || ph === 'ceremony') break; await sleep(800); }
   if (rosso && !naz) await page.evaluate(() => { Math.random = () => 0.999; });/* il sorteggio di prima (18%) fallisce sempre */
   const settimana = () => page.evaluate(() => { try { return window.__CPM_CAREER.snapshot().week; } catch (e) { return null; } });
-  for (let k = 0; k < 24 && (await settimana()) === w0; k++) { if (await page.evaluate(() => !!window.__IV231)) break; await page.keyboard.press('Enter'); await sleep(500); }
+  /* [giro 3065] a carriera non ancora montata la settimana si legge null: non e' «passata», si continua ad avanzare (sul runner di GitHub la
+     prova si fermava sulla classifica del dopo partita). Fino a 60 tocchi. */
+  for (let k = 0; k < 60; k++) { const w = await settimana(); if (w != null && w !== w0) break; if (await page.evaluate(() => !!window.__IV231)) break; await page.keyboard.press('Enter'); await sleep(500); }
   for (let k = 0; k < 30 && !(await page.evaluate(() => !!window.__IV231)); k++) { await sleep(700);/* la finestra parte 0,9 s dopo il risultato e aspetta in coda (mercato, momento, pagella del mese) */
     if (k > 3) await page.evaluate(() => { if (window.__CPM_IVBLK231 && /settimana|mercato/.test(window.__CPM_IVBLK231)) { try { window.__CPM_CAREER.dismiss(); } catch (e) {} } const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null);
       const x = bs.find(b => /^(Continua|Chiudi|Prosegui|Avanti|OK|Ho capito)/i.test((b.textContent || '').trim()) && !/Vivi la Settimana|Gioca/i.test(b.textContent || '')); if (x) x.click(); }); }

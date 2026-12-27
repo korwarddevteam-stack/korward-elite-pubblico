@@ -37,7 +37,7 @@ export async function misura214(browser, port, { rosso216 = false, rosso = false
   const prima = await pg.evaluate(() => { const r = document.querySelector('[data-cpm="risultato-v2"]'), m = document.querySelector('[data-cpm="minuto-v2"]'); return { ris: r ? r.textContent : null, min: m ? m.textContent : null }; });
   await pg.evaluate(() => window.__CPM_SO_FORCE && window.__CPM_SO_FORCE());
   await pg.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'shootout', null, { timeout: 20000 }).catch(() => {});
-  const leggi = () => pg.evaluate(() => {
+  const leggiFn = () => {
     const ph = window.__CPM_PHASE && window.__CPM_PHASE(); const so = window.__CPM_SO_STATE && window.__CPM_SO_STATE();
     const r = document.querySelector('[data-cpm="risultato-v2"]'), m = document.querySelector('[data-cpm="minuto-v2"]');
     const tab = [...document.querySelectorAll('div')].find(d => d.children.length === 0 && /CALCI DI RIGORE/.test(d.textContent));
@@ -49,11 +49,16 @@ export async function misura214(browser, port, { rosso216 = false, rosso = false
     const blEl = [...document.querySelectorAll('[data-cpm="barra"] [data-cpm="scudo-casa"],[data-cpm="barra"] [data-cpm="scudo-ospiti"]')];
     const scorre = blEl.some(e => e.getAnimations().some(a => a.playState === 'running'));/* lo scorrimento di 0,6 s degli stemmi (cpmSwapCasa905) quando la barra si specchia */
     const sx = bl.length >= 2 ? bl[0].t : null, dx = bl.length >= 2 ? bl[bl.length - 1].t : null;
-    const tabSig = tab ? [...tab.parentElement.querySelectorAll('span')].map(x => x.textContent.trim()).filter(t => /^[A-Z]{2,3}$/.test(t)) : [];
+    const tabSig = tab ? [...tab.parentElement.querySelectorAll('span')].map(x => (x.getAttribute('data-cpm') === 'rigori2008-sigla' ? (x.lastChild || {}).textContent || '' : x.textContent).trim())/* [giro 3068] dal giro 2008 accanto alla sigla c'e' lo stemma, che contiene lettere: si legge solo la sigla */.filter(t => /^[A-Z]{2,3}$/.test(t)) : [];
     const tabNum = tab ? [...tab.parentElement.querySelectorAll('.cpm-num')].map(x => x.textContent.replace(/\s+/g, ''))[0] || null : null;
     return { scorre, sx, dx, tabSx: tabSig[0] || null, tabNum, ph, so: so ? { hs: so.hs, as: so.as, done: so.done } : null, ris: r ? r.textContent.replace(/\s+/g, '') : null, min: m ? m.textContent.trim() : null,
       stacco: !!document.querySelector('[data-cpm="stacco191"]'), box: b ? { x: Math.round(b.left), y: Math.round(b.top), width: Math.round(b.width), height: Math.round(b.height) } : null };
-  });
+  };
+  const leggi = () => pg.evaluate(leggiFn);
+  /* [giro 3068] LA CERIMONIA LA GUARDA ANCHE LA PAGINA: su PC, col 3D disegnato dal processore, una sola coppia di foto dura piu' della
+     cerimonia intera e la sonda arrivava a partita chiusa («chiusura:ended»). Un testimone dentro la pagina legge la striscia ogni 100 ms
+     con la STESSA funzione e tiene l'ultima lettura della cerimonia uguale a quella prima. Stesso giudizio, nessuna soglia cambiata. */
+  await pg.evaluate((f) => { const g = eval('(' + f + ')'); let pre = null; setInterval(() => { try { const x = g(); if (x.ph !== 'ceremony' || !x.ris || x.sx == null || x.scorre) { pre = null; return; } const k = JSON.stringify([x.ris, x.min, x.sx, x.dx]); if (k === pre) window.__CER214 = x; pre = k; } catch (e) {} }, 100); }, leggiFn.toString());
   /* [giro 272] la seconda foto INVERTE la tela invece di nasconderla: nascosta, Chrome compone il tabellone su un altro livello e
      l'antialiasing degli angoli dei pallini cambia (misurato: 1 pixel a (236,66), verde 0e2a1d contro 0d0f14, su 196 e 197). Invertita,
      i livelli restano quelli e ogni pixel da cui si vede il 3D cambia lo stesso (il rosso C __CPM_NO_G214 resta di decine di migliaia). */
@@ -105,6 +110,7 @@ export async function misura214(browser, port, { rosso216 = false, rosso = false
   if (ultimo272 && ultimo272.ph !== 'shootout') { dopo = ultimo272; fasiDopo272.push('chiusura:' + dopo.ph + (dopo.min ? '/' + dopo.min : '')); }
   for (let i = 0; i < 80 && !ok272(dopo); i++) { await sleep(250); dopo = await leggiStabile(); fasiDopo272.push(dopo.ph + (dopo.min ? '/' + dopo.min : '') + '@' + (Date.now() - tDopo));
     if (dopo.ph === 'shootout') continue; if (dopo.ph !== 'ceremony') break; if (dopo.ris && dopo.sx != null && !/RIGORI/i.test(dopo.min || '')) break; }
+  if (!ok272(dopo)) { const t = await pg.evaluate(() => window.__CER214 || null); if (t) { dopo = t; fasiDopo272.push('testimone:' + t.ph + (t.min ? '/' + t.min : '')); } }
   if (foto && dopo.ris) await pg.screenshot({ path: foto + '-dopo.png' });
   if (foto && fotoMeta) fs.writeFileSync(foto + '-serie.png', fotoMeta);
   await pg.close();

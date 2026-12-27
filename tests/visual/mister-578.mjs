@@ -24,7 +24,7 @@ async function partita(rosso, W, H, NOME) {
   const page = await b.newPage({ viewport: { width: W, height: H } }); await installCdnRoutes(page);
   const save = JSON.parse(JSON.stringify(SAVE)); save.player.name = NOME;
   await page.addInitScript((o) => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_SCMS681 = 30000; window.__CPM_NO_ORD18 = 1;
-    if (o.rosso) window.__CPM_NO_G578 = 1; localStorage.setItem('cpm-match-speed', '4'); localStorage.setItem('cpm-v3', JSON.stringify(o.save)); }, { save, rosso });
+    if (o.rosso) { window.__CPM_NO_G578 = 1; window.__CPM_NO_G2077 = 1; /* [giro 3066] dal giro 2077 la cronaca tace da sola sotto ogni finestra aperta: per rivedere la frase doppia vanno spente tutte e due le correzioni */ } localStorage.setItem('cpm-match-speed', '4'); localStorage.setItem('cpm-v3', JSON.stringify(o.save)); }, { save, rosso });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   await sleep(1200); try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -42,13 +42,14 @@ async function partita(rosso, W, H, NOME) {
     const f578 = pop.querySelector('[data-cpm="frase578"]'); const frase = (f578 || card.children[1] || {}).innerText || '';
     const pezzo = frase.replace(/\s+/g, ' ').trim().slice(0, 30);
     const com = document.querySelector('[data-cpm="com661"]'); const testoCom = com ? com.innerText.replace(/\s+/g, ' ') : '';
+    const doppi = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (tw.nextNode()) { const e = tw.currentNode.parentElement; if (!e || pop.contains(e) || /SCRIPT|STYLE/.test(e.tagName) || !e.getClientRects().length) continue; if (pezzo && tw.currentNode.data.replace(/\s+/g, ' ').includes(pezzo.slice(0, 22))) { const c = e.closest('[data-cpm]'); doppi.push(c ? c.getAttribute('data-cpm') : e.tagName); } } const fase = window.__CPM_PHASE && window.__CPM_PHASE();
     let fuori = 0; card.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.right > W + 0.5 || q.left < -0.5)) fuori++; });
-    return { nuova: !!f578, centro: Math.abs((r.top + r.bottom) / 2 - H / 2) < 40, pezzo, doppia: !!pezzo && testoCom.includes(pezzo), fondo: Math.round(H - r.bottom), cima: Math.round(r.top), quotaCima: +(r.top / H).toFixed(3), fuori };
+    return { nuova: !!f578, centro: Math.abs((r.top + r.bottom) / 2 - H / 2) < 40, pezzo, doppi, fase, testoCom: testoCom.slice(0, 160), doppia: !!pezzo && testoCom.includes(pezzo), fondo: Math.round(H - r.bottom), cima: Math.round(r.top), quotaCima: +(r.top / H).toFixed(3), fuori };
   });
   await page.close();
   return { W, rosso, giudicato: true, ...m };
 }
-const ris = await Promise.all([braccio(false, 412, 915), braccio(false, 360, 780), braccio(true, 412, 915)]);
+const ris = process.env.CPM_SOLO_ROSSO ? [await braccio(true, 412, 915)] : await Promise.all([braccio(false, 412, 915), braccio(false, 360, 780), braccio(true, 412, 915)]);
 for (const r of ris) console.log(JSON.stringify(r));
 const verdi = ris.filter(r => !r.rosso); const rosso = ris.find(r => r.rosso);
 const ver = verdi.every(r => r.giudicato && r.nuova && !r.doppia && r.centro && r.fondo >= 0 && r.cima >= 0 && r.fuori === 0);

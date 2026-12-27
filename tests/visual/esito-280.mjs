@@ -16,7 +16,10 @@ import { ROOT, startServer, launchBrowser, installCdnRoutes, sleep } from './lib
 
 const fail = [];
 const s14 = fs.readFileSync(path.join(ROOT, 'src', '14-motore-possesso.jsx'), 'utf8');
-const code = s14.slice(s14.indexOf('/* CMAV-SRC-HEADER-END */') + '/* CMAV-SRC-HEADER-END */'.length);
+/* [giro 3089] il racconto usa al2797 («al 5'», «all'8'», giro 2797), che vive in src/01: si prende da li' com'e', senza riscriverla */
+const al2797src = (fs.readFileSync(path.join(ROOT, 'src', '01-bootstrap-tema-avatar.jsx'), 'utf8').match(/^function al2797\(.*$/m) || [''])[0];
+if (!al2797src) throw new Error('al2797 non trovata in src/01: non giudicato');
+const code = al2797src + '\n' + s14.slice(s14.indexOf('/* CMAV-SRC-HEADER-END */') + '/* CMAV-SRC-HEADER-END */'.length);
 const carica = (W) => Function('decideExecution', 'window', code + '\nreturn {crea:creaMotorePossesso,INT259};')(undefined, W);
 
 /* ---------- (A) banco del motore ---------- */

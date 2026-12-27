@@ -8,7 +8,7 @@ const righe = []; const errori = []; let tutteVerdi = true;
 for (const [w, h, pc, max] of [[360, 640, 130, 60], [412, 915, 100, 46]]) {
   const page = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await installCdnRoutes(page);
-  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G1433 = 1; });
+  if (ROSSO) await page.addInitScript(() => { window.__CPM_NO_G1433 = 1; window.__CPM_NO_G1575 = 1;/* [giro 3068] dal giro 1575 la scritta si rimpicciolisce per stare su una riga e nasconde il difetto: il rosso toglie anche quella */ });
   await page.addInitScript(INIT, { seme: 4242, tema: 'scuro', rossi: [], save: SAVE });
   await page.addInitScript(pc => { const f = () => { if (!document.head) return setTimeout(f, 5); const st = document.createElement('style'); st.textContent = `html{-webkit-text-size-adjust:${pc}%!important;text-size-adjust:${pc}%!important}`; document.head.appendChild(st); }; f(); }, pc);
   page.on('pageerror', e => errori.push(w + ': ' + e.message));
