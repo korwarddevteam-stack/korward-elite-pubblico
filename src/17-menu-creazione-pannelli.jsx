@@ -1685,6 +1685,12 @@ if(typeof window!=='undefined'){window.__CPM_VIGILIA2513=vigiliaClub2513;window.
 function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
 const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
 function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
+/* [giro 3243] compagni ed ex compagni nella lista della scena: al massimo 3, nomi come in lista, frase sotto i 60 caratteri.
+   Fonte: convocati3243 (src/09). Rosso __CPM_NO_G3243: lista vuota. */
+function compagniConvocati(p){try{const C=convocati3243(p);const breve=(t,r)=>t.length<60?t:r;
+  return C.club.slice(0,2).map(x=>({n:x.nome,tipo:"compagno",club:x.club,frase:breve("Il tuo compagno "+artClub1426(x.club,"a"),"Un tuo compagno di club")}))
+    .concat(C.ex.slice(0,2).map(x=>({n:x.nome,tipo:"ex",club:x.club,frase:breve((x.anni>1?x.anni+" stagioni":"Una stagione")+" insieme "+artClub1426(x.club,"a"),"Un tuo vecchio compagno")}))).slice(0,3);
+}catch(_e){return[];}}
 function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const club=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[nation])||{id:"xx-nt",nat:nd.flag};
@@ -1696,7 +1702,7 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{compagni:compagniConvocati(p),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
