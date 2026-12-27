@@ -48,9 +48,10 @@ const med = v => { const w = v.filter(x => x != null).sort((a, b) => a - b); ret
   const L4 = [249, 439, 560, 631], mg = med(L4.map(n => g(n, 'giorno'))), mn = med(L4.map(n => g(n, 'notte')));
   const ok = mg >= S.C_lisci && mn >= S.C_lisci, ctl = [575, 9].map(n => [n, g(n, 'giorno')]), okCtl = ctl.every(([n, v]) => v != null && Math.abs(v - S.C_controlli[n]) <= S.C_tolleranza);
   giudica('C', mg != null && mn != null ? (NO ? (!ok && okCtl) : (ok && okCtl)) : null, `grana resa/figurina lisci 249·439·560·631 giorno ${L4.map(n => g(n, 'giorno')?.toFixed(2)).join('·')} mediana ${mg?.toFixed(2)} · notte mediana ${mn?.toFixed(2)} (verde ≥ ${S.C_lisci}) · controlli ${JSON.stringify(ctl.map(([n, v]) => [n, v && +v.toFixed(2)]))} (attesi ${JSON.stringify(S.C_controlli)} ± ${S.C_tolleranza})`); }
-/* P + D: partita vera */
-if (!process.env.CPM_SENZA_P) { const fo = 'out/g502/misura-cpu1-att20' + (NO ? '' : '-disco') + '.json'; try { fs.unlinkSync(fo); } catch (e) {}
-  try { execFileSync('node', ['misura-502.mjs'], { env: { ...process.env, CPM_CPU: '1', CPM_ATTESA: '20', CPM_BRACCI: NO ? 'rosso' : 'verde', CPM_DISCO: NO ? '' : '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 1500000 }); } catch (e) {}
+/* P + D: partita vera. [giro 3230] attesa 30 s, era 20: le teste oggi sono 26 (staff e arbitro) e ognuna costa circa 1 s su questa macchina, a 20 s ne passavano 16-19
+   secondo il carico (54-60 volti su 73 a 5 s, soglia 60); a 30 s 73 su 73. Le soglie restano quelle; la velocita' di una testa la giudicano i suoi controlli. */
+if (!process.env.CPM_SENZA_P) { const fo = 'out/g502/misura-cpu1-att30' + (NO ? '' : '-disco') + '.json'; try { fs.unlinkSync(fo); } catch (e) {}
+  try { execFileSync('node', ['misura-502.mjs'], { env: { ...process.env, CPM_CPU: '1', CPM_ATTESA: '30', CPM_BRACCI: NO ? 'rosso' : 'verde', CPM_DISCO: NO ? '' : '1' }, stdio: ['ignore', 'ignore', 'inherit'], timeout: 1500000 }); } catch (e) {}
   let righe = []; try { righe = JSON.parse(fs.readFileSync(fo)); } catch (e) {}
   const g1 = righe.find(x => x.giro === 1), g2 = righe.find(x => x.giro === 2), num = s => s ? +String(s).split('/')[0] : null;
   if (!g1 || g1.errore) giudica('P', null, `partita non giocata ${JSON.stringify(g1 && g1.errore)}`);

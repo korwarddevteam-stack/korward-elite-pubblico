@@ -5014,6 +5014,9 @@ function staff553(casa,osp){try{if(typeof aspettoFigurina225!=='function'||typeo
     const ap=Object.assign({},appearanceFromSeed(hashStr('mister/'+sl)),fg.hair?{hair:fg.hair}:null,{_fig240:fg});
     out[k]={chiave:ch,fg,ap,z,h:+(1.70+(hashStr('statura553/'+sl)%17)/100).toFixed(2)};});
   return Object.keys(out).length?out:null;}catch(_e){return null;}}
+/* [giro 3230 · PO-3457] L'ARBITRO HA IL VOLTO PRONTO COME I VENTIDUE. Era l'unica persona in campo fuori dalla lista delle teste da preparare (Home e prepartita): entrava
+   davanti alle due file col viso generico e lo cambiava dopo circa 10 s. Stessa chiave di refMesh (src/12, giro 1790). Rosso window.__CPM_NO_G3230 */
+function arbitro3230(club){try{if((typeof window!=='undefined'&&window.__CPM_NO_G3230)||typeof aspettoFigurina225!=='function')return [];const f=aspettoFigurina225("arbitro-"+((club&&(club.n||club.name))||"L'avversario"),'arbitro');return f&&f.file?[f]:[];}catch(_e){return [];}}
 function chiaveOspiti553(club){const c=club||{};return 'mister/'+(c.id||c.n||'ospiti');}
 /* [giro 860 · PO-1087] il padre del figlio d'arte in tribuna nel 3D: la sua figurina e' il volto che aveva da eroe (famiglia.padre.voltoEroe,
    chiave «volto-N» di tipo «padre»); senza volto salvato (salvataggi vecchi) il primo candidato del suo aspetto, come per l'eroe (chiave
