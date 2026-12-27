@@ -1,4 +1,4 @@
-# Giro 3132 · PO-3359 — In ritiro e sul pullman della parata i capelli hanno il colore della figurina
+# Giro 3145 · PO-3372 (primo commit col numero 3132) — In ritiro e sul pullman della parata i capelli hanno il colore della figurina
 
 **Come è venuto fuori.** Censimento di viso, mani e capelli di chi ha una figurina, in venti scene del banco, contro il ritratto. Fuori posto: i capelli di ritiro e parata.
 
@@ -6,7 +6,7 @@
 
 **Causa.** Le due scene all'aperto non avevano la taratura della chioma del giro 2230: i capelli prendevano intera la compensazione della pelle, che spinge il rosso.
 
-**Correzione** (`src/16`, solo numeri nella tabella `C2230`, nessun programma grafico nuovo): terne per `ritiro-day`, `ritiro-dusk` e `parata`, per ruolo. Rosso `__CPM_NO_G3132`.
+**Correzione** (`src/16`, solo numeri nella tabella `C2230`, nessun programma grafico nuovo): terne per `ritiro-day`, `ritiro-dusk` e `parata`, per ruolo. Rosso `__CPM_NO_G3145`.
 
 **Misura.** Rossore = rosso/verde reso diviso rosso/verde del ritratto, mediana delle chiome non nere (1 = stessa tinta):
 
@@ -16,7 +16,7 @@
 | ritiro al tramonto | 1,41 | 1,06 |
 | pullman della parata | 1,33 | 1,01 |
 
-**Guardiano** `npm run capelli-aperto-3132` (2 min 37 s, verde e rosso insieme, limite 1,18).
+**Guardiano** `npm run capelli-aperto-3145` (2 min 37 s, verde e rosso insieme, limite 1,18).
 
 **Limiti.** Simone Leone (151,99,70) non cambia con la taratura e resta com'era; i capelli quasi neri restano più scuri del ritratto, come nelle altre scene.
 
@@ -24,4 +24,4 @@
 
 **Non girati:** gate, partita-vera, sentinelle, pelle-240, memoria.
 
-Foto: `giro3132/prima-dopo.jpg` (ritiro di giorno, prima e dopo).
+Foto: `giro3145/prima-dopo.jpg` (ritiro di giorno, prima e dopo).
