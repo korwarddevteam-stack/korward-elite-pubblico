@@ -5262,7 +5262,8 @@ const getThisWeekMatchday=()=>{
   /* [7.999.135 PO-214] la presentazione nella sala stampa dell'intervista: le tre risposte sono i tre toni di sempre (PRES_TONI) */
   const presIntervista214=(p,oppName)=>{const pv=presentazioneView(p)||{};const J=(p.journalists||[]);const j=J.length?J[Math.abs(hashStr(String((p.club&&p.club.id)||"c")))%J.length]:null;
     const _ton={ambizioso:"diretto",equilibrato:"diplomatico",umile:"umile"};
-    return{q:{q:pv.prestito?"Benvenuto a {club}: arrivi in prestito, cosa vuoi dimostrare in questi mesi?":"Benvenuto a {club}! Cosa ti ha convinto a sceglierci e cosa prometti ai tifosi?",
+    const _a3095=/^(FC|AC|AS|AT|SC|AFC|SSC|US|CF|CD|SV|SK|FK)\s/.test(String((p.club&&p.club.n)||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3095)?"al":"a";/* [giro 3095] «Benvenuto al FC Colonia» */
+    return{q:{q:pv.prestito?`Benvenuto ${_a3095} {club}: arrivi in prestito, cosa vuoi dimostrare in questi mesi?`:`Benvenuto ${_a3095} {club}! Cosa ti ha convinto a sceglierci e cosa prometti ai tifosi?`,
       a:PRES_TONI.map(t=>({tone:_ton[t.k]||"diplomatico",txt:String(t.l).replace(/[«»]/g,""),ef:{},pres:t.k}))},
       paper:j||NEWSPAPERS[0],journalistId:j?j.id:null,opponent:oppName||null,matchCtx:"presentazione"};};
   /* [giro 522 · PO-659, residuo di PO-214] «Simula» saltava la presentazione al club nuovo: la sala stampa si apriva solo da «Gioca»
@@ -6092,9 +6093,9 @@ const getThisWeekMatchday=()=>{
       const iWeeks=player.injuryWeeks||1;
       const iType=player.injuryType||"stiramento";
       if(!player.weekLived){
-        return{label:L.rehab,sub:`${iWeeks} ${L.rehabWeeksLeft} · ${INJURY_TYPES_META[iType]?.label||iType}`,color:TH.txAmber,disabled:false};
+        return{label:L.rehab,sub:`${iWeeks} ${iWeeks===1&&L.rehabWeekLeft||L.rehabWeeksLeft} · ${INJURY_TYPES_META[iType]?.label||iType}`,color:TH.txAmber,disabled:false};
       }
-      return{label:L.advanceInjured,sub:`${iWeeks} ${L.stopWeeksLeft}`,color:"#dc2626",disabled:false};
+      return{label:L.advanceInjured,sub:`${iWeeks} ${iWeeks===1&&L.stopWeekLeft||L.stopWeeksLeft}`,color:"#dc2626",disabled:false};
     }
     /* [7.493.0 direttiva PO «il bottone vivi la settimana, nella prima settimana chiamalo avvia stagione
        con un'iconcina specifica»] ALLA PRIMA SETTIMANA IL BOTTONE DICE COSA FA DAVVERO. Dal 7.491 quel
@@ -9069,13 +9070,15 @@ const getThisWeekMatchday=()=>{
           u18Goals:(p.u18Goals||0)+(p.goals||0),u18Assists:(p.u18Assists||0)+(p.assists||0),u18Matches:(p.u18Matches||0)+(p.matches||0),
           goals:0,assists:0,matches:0,
           salto323:{...(p.salto323||{s:p.season||1,w:tc.salto323.w}),accettato:true,tipo:tc.salto323.tipo,club:tc.club.n,aperta:null,coda:[]}}:{}),log:[..._compLog7,`🔄 ${tc.type}: ${tc.club.n} (${tc.club.lg||tc.club.nat})!`,...(p.log||[])].slice(0,60),standings:newStandings,calendar:[...newCalendar,..._keptComp7].sort((x,y)=>(x.week||0)-(y.week||0)),cup:_updCup7,euro:_updEuro7,worldMemory:oldClubMem,rival:newRival,fanLegend:updFL,teammates:newTeammates,justRecovered:false};})();
-      if(!_lasc950.length)return _r950;
-      return{..._r950,camminiLasciati950:[...(p.camminiLasciati950||[]),..._lasc950].slice(-20),
+      const _p3095=(typeof window!=='undefined'&&window.__CPM_NO_G3095)?{}:{transferSaga:null,...(p.social&&p.social.pend?{social:{...p.social,pend:null}}:{})};/* [giro 3095 · PO-3322] hai firmato: la «Saga di mercato» col club in cui sei appena arrivato restava in Home come offerta da ascoltare, e il post da scrivere era sulla partita del club lasciato */
+      if(!_lasc950.length)return{..._r950,..._p3095};
+      return{..._r950,..._p3095,camminiLasciati950:[...(p.camminiLasciati950||[]),..._lasc950].slice(-20),
         diary:capDiary([...(_r950.diary||p.diary||[]),..._lasc950.map(x=>({season:x.season,week:x.week,type:"story",e:x.tipo==="cup"?"🏆":"🌍",
           headline:x.tipo==="cup"?"La Coppa resta "+artClub1426(x.club,"a"):"Il cammino europeo resta "+artClub1426(x.club,"a"),
           body:corpoCammino1480(x,newClub.n,euroSig)/* [giro 1480 · PO-1709] */,color:TH.muted}))])};
     });
     setTransferOffer(null);
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G3095))setWeekLiveModal(null);/* [giro 3095] l'episodio della settimana parlava ancora della classifica del club lasciato */
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
     setPresentationData({club:tc.club,contractType:tc.type,playerName:player.name});
     setScreen("clubPresentation");
@@ -11125,7 +11128,7 @@ const getThisWeekMatchday=()=>{
                schermo e il tasto per andare avanti stava in fondo alla finestra, da scorrere: ora il gruppo dei tasti del passo resta attaccato
                al fondo della finestra (sticky), col testo normale non si muove. Le scelte che SONO il contenuto (estate, conferenza) scorrono.
                Rosso __CPM_NO_G1536. */}
-            {!(typeof window!=='undefined'&&window.__CPM_NO_G1536)&&<style>{"div[data-azione1536]{position:sticky;bottom:0;z-index:2;background:"+TH.surface3+";box-shadow:0 -10px 12px -6px "+TH.surface3+";padding-top:8px;padding-bottom:2px}button[data-azione1536]{position:sticky;bottom:6px;z-index:2;box-shadow:0 0 0 6px "+TH.surface3+",0 -10px 14px 2px "+TH.surface3+"}"}</style>}
+            {!(typeof window!=='undefined'&&window.__CPM_NO_G1536)&&<style>{"div[data-azione1536]{position:sticky;bottom:0;z-index:2;background:"+TH.surface3+";box-shadow:0 -10px 12px -6px "+TH.surface3+";padding-top:8px;padding-bottom:2px"+(window.__CPM_NO_G3095?"":";margin-top:12px")+"}button[data-azione1536]{"+(window.__CPM_NO_G3095?"":"margin-top:12px!important;")+"position:sticky;bottom:6px;z-index:2;box-shadow:0 0 0 6px "+TH.surface3+",0 -10px 14px 2px "+TH.surface3+"}"}</style>}
             <div style={{textAlign:"center",marginBottom:9}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{/* [giro 2557 · PO-2784] l'apertura dice le cose una volta: titolo su una riga; il corpo del passo non ripete l'icona e il nome gia' scritti nel titolo «Passo N di M». Rosso __CPM_NO_G2557 */via2549(2557)?"Apertura":"Settimana di apertura"} · Stagione {player.season||1}</div>
               <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:6}}>
