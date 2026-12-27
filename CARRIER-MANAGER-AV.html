@@ -5051,10 +5051,12 @@ function memoria3087(p){try{const S=p.season||1,m=p.pres3087,cid=cid1008(p);if(!
     pazienza1:[4,"Un anno fa mi chiedesti pazienza, e invece "+dove+". Queste sorprese mi piacciono."],pazienza0:[0,"Un anno fa mi chiedesti pazienza e l'ho avuta: "+dove+". Quest'anno ne ho di meno."]}[k];
   return V?{met,pos,d:V[0],txt:V[1]}:null;}catch(_e){return null;}}
 /* i tre scambi: [{k,q,ob?,r:[{id,t,re,fx}]}] — q = quello che dice lui, t = la tua risposta, re = come reagisce, fx = effetti */
+/* [giro 3095] vinta la coppa europea il presidente apriva con «non possiamo permetterci stagioni mediocri»: un trofeo di club dell'anno prima, vinto qui, si nomina */
+function _coppa3095(p){return !(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&(p.trophies||[]).some(t=>t&&t.season===(p.season||1)-1&&!t.isNational&&t.type!=="int"&&t.club&&p.club&&(t.club===p.club.n||t.club===p.club.name));}
 function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n=(typeof stagioniClub2384==="function"?stagioniClub2384(p):0),nuovo=S<=1||n===0,mem=memoria3087(p);
   const _ls3095=p.lastLeagueShift,_ls=!(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&_ls3095&&_ls3095.season===S-1&&(p.leagueArchive||[]).some(x=>x&&x.season===S-1&&x.playerClubId===cid1008(p))?_ls3095:null;
   /* [giro 3095 · PO-3322] un mese dopo la retrocessione il presidente apriva con «Semplice: lavora, segna, vinci»: retrocessione e promozione le nomina lui per primo */
-  const frase=_ls&&_ls.playerRelegated?"Siamo retrocessi, e non l'ho ancora mandata giù. Quest'anno si risale.":_ls&&_ls.playerPromoted?"Siamo saliti, ed è stata una festa. Adesso viene il difficile: restarci.":String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
+  const frase=_ls&&_ls.playerRelegated?"Siamo retrocessi, e non l'ho ancora mandata giù. Quest'anno si risale.":_ls&&_ls.playerPromoted?"Siamo saliti, ed è stata una festa. Adesso viene il difficile: restarci.":_coppa3095(p)?"L'anno scorso abbiamo alzato un trofeo insieme. Adesso tutti vorranno batterci.":String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
   if(mem&&mem.via)A={q:mem.txt,r:[
       {id:"cresciuto",t:"Torno più forte di come sono partito",re:"È per questo che ti abbiamo lasciato andare.",fx:{morale:3}},
       {id:"vale",t:"La parola che le ho dato vale ancora",re:"Allora ripartiamo da lì.",fx:{rap:2}},

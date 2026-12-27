@@ -3,7 +3,7 @@
 Antonio, 27/12: «Spingi». Solo correzioni.
 
 **Come**: un giocatore automatico tocca i pulsanti che si vedono (nessuna scorciatoia di codice): dalla stagione 2 alla 4 a 384x758,
-stagione 6 a 360x640 con testo grande. Si leggono testi e schermate, si corregge, si rigioca.
+stagione 6 e apertura della 7 a 360x640 con testo grande. Si leggono testi e schermate, si corregge, si rigioca.
 
 **Il presidente ricorda**: rigiocato senza cambiare squadra. Stagione 2 «Posso fare anche di più» (obiettivo 12°), squadra 13ª,
 stagione 3: «Un anno fa mi hai promesso più di quanto ti chiedessi. Poi siamo arrivati al 13° posto. Le parole grosse si pagano.»
@@ -24,6 +24,7 @@ stagione 3: «Un anno fa mi hai promesso più di quanto ti chiedessi. Poi siamo 
 13. «La salvezza e' matematica, abbiamo sofferto» chiesto a chi e' terzo.
 14. «Benvenuto a FC…», «1 settimane», «accordo di sponsorizzazione»: testi.
 15. Pulsante fisso che copriva l'ultima riga.
+16. Presidente che dopo una coppa europea vinta apre con «non puo' permettersi stagioni mediocri».
 
 ## Guardiano
 `npm run carriera-3095` (verde + rosso `__CPM_NO_G3095`, cade in A, B e C). Riga `src/18-|src/10-` della MAPPA.
