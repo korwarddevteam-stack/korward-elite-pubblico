@@ -2513,6 +2513,7 @@
     "esultanza-vicino-2982:rosso": "CPM_ROSSO=1 node esultanza-vicino-2982.mjs",
     "spogliatoio-vicino-3108": "node spogliatoio-vicino-3108.mjs",
     "spogliatoio-vicino-3108:rosso": "CPM_ROSSO=1 node spogliatoio-vicino-3108.mjs",
+    "gambe-sedute-3113": "node gambe-sedute-3113.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

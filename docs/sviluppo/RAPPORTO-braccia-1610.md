@@ -993,3 +993,9 @@ Antonio 26/12 23:54 «cura le scene 3d». Filmate a passi di mezzo secondo tutte
 - Guardiano `spogliatoio-vicino-3108` (+ `:rosso`), riga src/16.
 - Bracci rossi aggiornati (il verde non cambia): `fluidita-2224` spogliatoio (+3108), `gavettone-887` acqua (+3110).
 - Rossi già sulla base (rifatti sulla versione senza questi giri): `festa-1616` (tre motivi, il braccio che sfiora il secchio balla fra 1 e 6 cm da un giro all'altro). `gavettone-895`: verde passa, il suo secondo rosso (`rosso1500`) è cieco; non rifatto sulla base. Non girati: gate completo, partita-vera.
+
+## Giri 3112-3113 (PO-3339-3340) · zona mista e colloquio col mental coach
+Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala stampa.
+- **3112** zona mista: col braccio lungo il giusto (giro 2977) la mano del giornalista era rimasta al posto di prima, gomito 111 gradi e polso piegato di 37-41. Ora il braccio si tende: gomito ~133, polso ~22. Rosso `__CPM_NO_G3112`. `zona-mista-2048` (era rosso dal 2977): la fascia dell'omero segue la misura nuova (0,13-0,165 della statura), quella del polso non cambia; `orlo-2049` di nuovo verde.
+- **3113** mental coach: ginocchia in fuori 14 → 5 gradi, piede 25 → 7 (`_strette3113`, prima di posare le mani; vale per chiunque si sieda nelle scene di `StaffStage2576`, notte, riunione e mercato compresi); via il lembo strappato dei pantaloni sul fianco (`_seduta2804`) e il piede della sedia che bucava il sedile. Rosso `__CPM_NO_G3113`, guardiano `gambe-sedute-3113`.
+- Guardiani aggiornati: `seduti-2902` (il suo rosso con le gambe di prima, il riquadro guardava quella coscia), `grembo-2869` (giudica la stoffa a gambe aperte, il caso in cui si vede: a gambe raccolte restano pochi punti di bordo).
