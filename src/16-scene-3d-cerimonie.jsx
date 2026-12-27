@@ -12990,14 +12990,17 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const P884={f:null,w:0,el:0,tn:0,off:false,hr:null,hl:null,pv:null};
     /* [giro 2592] chi parla riparte ogni fotogramma dalla posa della clip: quando la clip sta ferma il mixer non riscrive le spalle, che restavano gia' corrette dalla
        regola 146 mentre le braccia ripartivano dalla base. MISURATO (fluida-2588): mani che saltano di 13-18 cm all'inizio del discorso, circa una volta su nove */
-    const CAPO2592=(u,giu)=>{if(!D||no2588())return;if(!u.p2592){const L=[];u.av.traverse(o=>{if(o.isBone&&/^(clavicle|upperarm|lowerarm|lowerarm_twist_01|hand)_[lr]$/.test(o.name))L.push({o,q:new THREE.Quaternion(),p:new THREE.Vector3()});});u.p2592=L;u.p2592.ok=false;}
+    /* [giro 3183 · PO-3410] LO STESSO PER IL CAPITANO CHE PARLA PRIMA DELLA PARTITA. Il rimedio valeva solo per il dopo partita: nello spogliatoio di prima le mani del capitano
+       saltavano di 26 cm in un fotogramma mentre parlava e di 19 quando smetteva. Rosso __CPM_NO_G3183. */
+    const g3183=!D&&!F&&scP==='capitano'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3183);
+    const CAPO2592=(u,giu)=>{if((!D&&!g3183)||no2588())return;if(!u.p2592){const L=[];u.av.traverse(o=>{if(o.isBone&&/^(clavicle|upperarm|lowerarm|lowerarm_twist_01|hand)_[lr]$/.test(o.name))L.push({o,q:new THREE.Quaternion(),p:new THREE.Vector3()});});u.p2592=L;u.p2592.ok=false;}
       const L=u.p2592;if(giu){if(L.ok)for(const x of L){x.o.quaternion.copy(x.q);x.o.position.copy(x.p);}}else{for(const x of L){x.q.copy(x.o.quaternion);x.p.copy(x.o.position);}L.ok=true;}};
     const PARLA884=()=>{const u=S.cap;const kp=!D&&scP==='capitano';if((!D&&!kp)||!u||P884.off||!_g884())return;const tn=performance.now();const dts=P884.tn?Math.min(0.25,(tn-P884.tn)/1000):0;P884.tn=tn;
       const vuole=kp?!!G.capOra:G.beat===1;
       if(vuole&&!P884.f){const ac=u.cur;if(!ac){P884.off=true;return;}u.av.updateMatrixWorld(true);P884.f=_parla884(u.av);if(!P884.f){P884.off=true;G.parla884={errore:'ossa'};return;}
         const c=ac.getClip(),AR=/(^|[.\/])(upperarm|lowerarm|lowerarm_twist_01|hand)_[lr]\.quaternion$/;
         const senza=c._senza884||(c._senza884=new THREE.AnimationClip(c.name+'-senza-braccia884',c.duration,c.tracks.filter(t=>!AR.test(t.name))));
-        const a2=u.mx.clipAction(senza);a2.reset();a2.setLoop(THREE.LoopRepeat,Infinity);a2.timeScale=ac.timeScale;a2.play();a2.time=ac.time;a2.setEffectiveWeight(1);ac.stop();u.cur=a2;
+        if(g3183){P884.t0=ac.time;P884.bra=c._braccia3183||(c._braccia3183=new THREE.AnimationClip(c.name+'-braccia3183',c.duration,c.tracks.filter(t=>AR.test(t.name))));}const a2=u.mx.clipAction(senza);a2.reset();a2.setLoop(THREE.LoopRepeat,Infinity);a2.timeScale=ac.timeScale;a2.play();a2.time=ac.time;a2.setEffectiveWeight(1);ac.stop();u.cur=a2;
         P884.hr=u.av.getObjectByName('hand_r');P884.hl=u.av.getObjectByName('hand_l');G.parla884={w:0,sec:0,clip:senza.name,tracce:senza.tracks.length,tolte:c.tracks.length-senza.tracks.length,mani:null,strada:0,quota:0};}
       if(!P884.f)return;
       P884.w=vuole?Math.min(1,P884.w+dts/0.5):Math.max(0,P884.w-dts/0.6);if(P884.w>0)P884.el+=dts;
@@ -13121,7 +13124,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(c.arr&&s>=TT.urlo+(_g3181()?0.2:0)&&!c.ur){/* [giro 3181] il pugno parte a braccia arrivate: prima la sfumatura si accavallava e la destra saltava di 20 cm */c.ur=true;suona(u,'rohr-fist-up-cheering',{t:_g3181()?0:0.4,vel:1,sfuma:_g3181()?0.8:0.25});W.urlo=true;}}
       if(s>=TT.giro&&s<TT.cammina){let dm=9;for(let a=0;a<S.cer.length;a++)for(let b2=a+1;b2<S.cer.length;b2++){const p=S.cer[a].u.av.position,q=S.cer[b2].u.av.position;dm=Math.min(dm,Math.hypot(p.x-q.x,p.z-q.z));}if(W.dMin==null||dm<W.dMin)W.dMin=+dm.toFixed(2);}};
     const capPre=(s)=>{const u=S.cap;if(!u)return;const p=u.av.position;p.x=CAPP.x;p.z=CAPP.z;
-      if(s>=TT.applauso+0.7&&!S.capClap){S.capClap=true;P884.off=true;P891.off=true;suona(u,'rohr-standing-clapping',{vel:0.9,sfuma:0.4});G.capClap=+s.toFixed(2);}};
+      if(g3183&&!S.capClap&&P884.w>0&&s>=TT.applauso+0.7&&s<TT.applauso+1.6)return;/* [giro 3183] prima finisce di abbassare le mani: l'applauso le prendeva a meta' strada */
+      if(s>=TT.applauso+0.7&&!S.capClap){S.capClap=true;P884.off=true;P891.off=true;if(g3183&&P884.bra&&u.vive3179){/* le braccia tornano a una clip, ferma sulla posa in cui le lascia il gesto: senza, l'applauso sfumava dalla posa di riposo dello scheletro */const i=u.mx.clipAction(P884.bra);i.reset();i.play();i.time=P884.t0;i.paused=true;i.setEffectiveWeight(1);u.vive3179.add(i);}suona(u,'rohr-standing-clapping',{vel:0.9,sfuma:0.4});G.capClap=+s.toFixed(2);}};
     /* [PO-434] la fascia: al braccio sinistro del capitano uscente finche' parla (la porta lui), dopo lo stacco al TUO braccio sinistro */
     const _fa={a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),y:new T.Vector3(0,1,0),q:new T.Quaternion(),f:new T.Vector3(),l:new T.Vector3(),x:new T.Vector3(),k:new T.Vector3(),r:new T.Quaternion()};
     const fascia434Fot=(s)=>{if(!S.fa&&G.pronta){const tx=tela(256,64,g=>{g.fillStyle="#f5c518";g.fillRect(0,0,256,64);g.fillStyle="#d9a90c";g.fillRect(0,0,256,5);g.fillRect(0,59,256,5);
