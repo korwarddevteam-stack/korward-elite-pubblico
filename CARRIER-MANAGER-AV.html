@@ -77001,6 +77001,25 @@ function _g2052(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G205
 function _g2716(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2716);}catch(_e){return true;}}
 /* [giro 3037] vero quando si puo' disegnare: al primo passaggio si chiedono i programmi, poi si aspetta che siano pronti */
 function _fermo3037(V,r,s,c,q){const C=r.__c3037;if(!C||!_g3037())return true;if(V.q3037!==q){V.q3037=q;V.t3037=performance.now();if(!_lancia3037(r,s,c))return true;return false;}const p=C.pronti3037();return p===true||performance.now()-V.t3037>ATT3037*(p===false?2:1);}
+/* [giro 3256 · PO-3483] CHI NON E' INQUADRATO NON SI DISEGNA. Le maglie coi muscoli hanno frustumCulled spento (la loro sfera e' un punto fra i piedi,
+   giro 2534), quindi fuori dal campo il telefono disegnava tutti a ogni fotogramma: MISURATO nello spogliatoio 6 persone su 7 fuori dal quadro
+   (42 disegni su 71, 73 mila triangoli su 100), nel ritiro fino a 23 su 32 (161 su 306), alla festa fino a 7 su 8 (49 su 86).
+   Qui, solo per la durata di UN disegno e per la camera di quel disegno, si spengono le maglie di chi sta tutto fuori: una sfera attorno al bacino larga
+   una volta e mezza la distanza dell'osso piu' lontano mai vista. Il bacino si aggiorna adesso (non al fotogramma prima): chi entra di colpo
+   con uno stacco c'e' subito. Una maglia mai disegnata, o con una trama non ancora sulla scheda, si disegna comunque: niente scatti quando entra.
+   Mai in partita e mai dove ci sono ombre vere (chi e' fuori puo' farne una dentro). Rosso window.__CPM_NO_G3256 */
+function _fuori3256(r,s,c){try{if(!s||!s.isScene||!c||!c.isPerspectiveCamera||r.shadowMap.enabled||s.userData.noVelo1029||(typeof window!=='undefined'&&window.__CPM_NO_G3256))return 0;
+  let U=r.__f3256;if(!U||U.s!==s){const T=THREE;U=r.__f3256={s,k:0,L:[],visti:U?U.visti:new WeakMap(),spente:[],nuove:[],F:new T.Frustum(),M:new T.Matrix4(),S:new T.Sphere(),v:new T.Vector3(),R:new WeakMap()};}
+  if(U.k++%30===0){const G=new Map();s.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton||!o.skeleton.bones.length)return;const b0=o.skeleton.bones[0];let e=G.get(b0);if(!e){const B=o.skeleton.bones,b=B.find(x=>x.name==='pelvis')||b0;e={b,m:[],r:0};U.v.setFromMatrixPosition(b.matrixWorld);const x=U.v.x,y=U.v.y,z=U.v.z;let d=0;
+        for(const q of B){const E=q.matrixWorld.elements;d=Math.max(d,(E[12]-x)*(E[12]-x)+(E[13]-y)*(E[13]-y)+(E[14]-z)*(E[14]-z));}e.r=Math.max(Math.sqrt(d),U.R.get(b0)||0);U.R.set(b0,e.r);G.set(b0,e);}e.m.push(o);});U.L=[...G.values()];}
+  U.spente.length=0;U.nuove.length=0;if(!U.L.length)return 0;
+  c.updateWorldMatrix(true,false);U.F.setFromProjectionMatrix(U.M.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
+  for(const e of U.L){let via=false;if(e.r>0){e.b.updateWorldMatrix(true,false);U.S.center.setFromMatrixPosition(e.b.matrixWorld);U.S.radius=e.r*1.5;via=!U.F.intersectsSphere(U.S);}
+    for(const o of e.m){if(!o.visible)continue;const m=o.material,t=m&&m.map,q=U.visti.get(o);if(q&&q.m===m&&q.t===t&&(!t||q.v===t.version)){if(via){o.visible=false;U.spente.push(o);}}else U.nuove.push(o);}}
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_F3256||(window.__CPM_F3256={disegni:0,spente:0});W.disegni++;W.spente+=U.spente.length;}
+  return U.spente.length+U.nuove.length;}catch(_e){try{_dentro3256(r);}catch(_e2){}return 0;}}
+function _dentro3256(r){const U=r.__f3256;if(!U)return;for(const o of U.spente)o.visible=true;U.spente.length=0;
+  for(const o of U.nuove){let su=true;for(let q=o;q&&su;q=q.parent)su=q.visible;if(su){const m=o.material,t=m&&m.map;U.visti.set(o,{m,t,v:t?t.version:0});}}U.nuove.length=0;}
 function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,velato:false,k:0};
   const W=()=>{try{return window.__CPM_VELO1029||(window.__CPM_VELO1029={velate:0,rivelate:0,tetto:0,msMax:0,frSenza:0});}catch(_e){return {};}};
   const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;const s2756=V.s2756;V.s2756=null;_viaSchermo2756(s2756);if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);const c=r.domElement;c.style.transition=s2756?'none':'filter .25s ease-out';/* [giro 2756] la scena entra in dissolvenza da sotto la schermata */c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
@@ -77013,7 +77032,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
     if(V.fatto&&c===V.cam&&_g3035())_ordina3014(c);/* [giro 3035] */
     if(V.s2756&&!V.velato&&s&&s.isScene){_viaSchermo2756(V.s2756,true);V.s2756=null;}/* [giro 2756] una scena che non si vela si vede dal primo disegno */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
-    const _f1914=_oriz1914(s,c);if(_f1914===null)return R(s,c);try{return R(s,c);}finally{c.fov=_f1914;c.updateProjectionMatrix();}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
+    const _f1914=_oriz1914(s,c),_n3256=V.fatto?_fuori3256(r,s,c):0;if(_f1914===null&&!_n3256)return R(s,c);try{return R(s,c);}finally{if(_n3256)_dentro3256(r);if(_f1914!==null){c.fov=_f1914;c.updateProjectionMatrix();}}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
   const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);return D2668.apply(r,arguments);};/* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
