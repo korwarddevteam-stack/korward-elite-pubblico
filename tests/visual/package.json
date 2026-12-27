@@ -801,6 +801,7 @@
     "tifosi-1029": "node tifosi-1029.mjs",
     "murale-pronto-3257": "node murale-pronto-3257.mjs",
     "cerimonia-pronta-3258": "node cerimonia-pronta-3258.mjs",
+    "coni-3259": "node coni-3259.mjs",
     "fuori-quadro-3256": "node fuori-quadro-3256.mjs",
     "capelli-copia-3231": "node capelli-copia-3231.mjs",
     "capelli-parata-1029": "node capelli-parata-1029.mjs && CPM_ROSSO=1 node capelli-parata-1029.mjs",

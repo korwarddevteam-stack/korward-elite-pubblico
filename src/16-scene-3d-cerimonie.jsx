@@ -11489,8 +11489,8 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
             if(_g701()&&clipDi(_forza1822())){const n=Math.floor((el-sc.t0)/4.2);if(n!==sc.g701){sc.g701=n;mi._c518=null;cl518(mi,n%2?_forza1822():'idle',{vel:n%2?0.8:0.5,sfuma:0.35});}}}};
         sc.cam=_g2227()?{pos:[mx+2.4,2.1,mz-8.2],look:[mx-1.1,1.1,mz+1.5]}/* [giro 2227 · PO-2454] nel quadro stretto del telefono il mister era tagliato a meta' dal bordo: ora intero a sinistra, il gruppo davanti a lui, il vice a destra */:{pos:[mx-1.3,2.05,mz-5.4],look:[mx,1.25,mz+3.6]};}
       else if(id==="coni"){/* slalom fra i coni su due corsie, ritorno all'esterno */
-        const P=46.4;const via=(L,s)=>{/* [giro 2834] le quattro svolte secche a 90 gradi diventano curve di un metro e mezzo: il piede d'appoggio scivolava di 25 cm */s=((s%P)+P)%P;if(window.__CPM_NO_G2834||(s>1.2&&s<18.8)||(s>24.4&&s<42))return via0(L,s);let x=0,z=0,n=0;for(let k=-4;k<=4;k++){const w=5-Math.abs(k),q=via0(L,s+k*0.3);x+=q[0]*w;z+=q[1]*w;n+=w;}return [x/n,z/n];};const via0=(L,s)=>{s=((s%P)+P)%P;const sd=L<0?-1:1;
-          if(s<20){const z=8+s;return [L+Math.sin((z-9)*Math.PI/2)*0.75,z];}if(s<23.2)return [L+sd*(s-20),28];if(s<43.2)return [L+sd*3.2,28-(s-23.2)];return [L+sd*3.2-sd*(s-43.2),8];};
+        const P=46.4;const via=(L,s)=>{/* [giro 2834] le quattro svolte secche a 90 gradi diventano curve di un metro e mezzo: il piede d'appoggio scivolava di 25 cm */s=((s%P)+P)%P;if(window.__CPM_NO_G2834||(_g3259()?s>1.8&&s<18.2:s>1.2&&s<18.8)||(s>24.4&&s<42))return via0(L,s);let x=0,z=0,n=0;for(let k=-4;k<=4;k++){const w=5-Math.abs(k),q=via0(L,s+k*0.3);x+=q[0]*w;z+=q[1]*w;n+=w;}if(!_g3259())return [x/n,z/n];/* [giro 3259] dalla curva allo slalom si passa in un metro e mezzo, non di colpo */const m=s<20?Math.max(0,Math.min(1,Math.max(1.8-s,s-18.2)/1.2)):1,w=m*m*(3-2*m),q=w<1?via0(L,s):[0,0];return [x/n*w+q[0]*(1-w),z/n*w+q[1]*(1-w)];};const via0=(L,s)=>{s=((s%P)+P)%P;const sd=L<0?-1:1;
+          if(s<20){const z=8+s;return [L+(_g3259()&&(z<9||z>27)?0:Math.sin((z-9)*Math.PI/2)*0.75),z];}if(s<23.2)return [L+sd*(s-20),28];if(s<43.2)return [L+sd*3.2,28-(s-23.2)];return [L+sd*3.2-sd*(s-43.2),8];};
         S.cor518=tutti.map((u,i)=>({u,L:i%2?3.2:-3.2,s:Math.floor(i/2)*9.28+(i%2)*4.6}));S.cor518.forEach((c,i)=>cl518(c.u,'jog',{t:_g2221()?passo2221(i,'jog'):R(4200+i),vel:1.0,sfuma:0}));
         fermo(gk,0,0.6,0,'gk-ready');fermo(mi,0,31,Math.PI);fermo(sf,-8.6,18,Math.PI/2);
         sc.upd=(dt)=>{for(const c of S.cor518){c.s+=dt*2.6;const a=via(c.L,c.s),b=via(c.L,c.s+0.35);metti(c.u,a[0],0,a[1],rot518(c.u,Math.atan2(b[0]-a[0],b[1]-a[1]),dt));}};
@@ -17374,6 +17374,8 @@ function _segueCoscia2442(av,S){if(!S.su2442||(typeof window!=='undefined'&&wind
    della coscia: per un secondo le mani uscivano dal pantaloncino. Dopo tutte le pose il polso resta fuori dalla coscia (R3176 dall'asse), spinto verso la faccia davanti; lo
    spostamento entra ed esce con una molla, e in testa al fotogramma si disfa. Rosso window.__CPM_NO_G3176. */
 const R3176=0.115,_v3176={};
+/* [giro 3259 · PO-3486] RITIRO, SLALOM FRA I CONI: entrando e uscendo dallo slalom il corpo saltava di 16 cm di lato in un fotogramma (il percorso aveva due scalini di 75 cm). Rosso __CPM_NO_G3259 */
+function _g3259(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3259);}
 function _g3176(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3176);}
 function _g3177(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3177);}
 function _disfa3176(av){const S=av.userData.f3176;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
