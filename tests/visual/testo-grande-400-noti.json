@@ -6,18 +6,6 @@
    "k": "tagliato|div@barra-nome-182",
    "tipo": "tagliato",
    "dove": "375/200 375/200 390/130 390/130 430/130 430/200 430/200"
-  },
-  {
-   "schermata": "fine-partita",
-   "k": "tagliato|div@post-nome-squadra|Selezione Granata",
-   "tipo": "tagliato",
-   "dove": "360/200 375/200 390/200 412/200 430/200"
-  },
-  {
-   "schermata": "fine-partita",
-   "k": "tagliato|div@post-nome-squadra|Polisportiva Centro",
-   "tipo": "tagliato",
-   "dove": "360/200 375/200 390/200 412/200 430/200"
   }
  ]
 }
