@@ -29,10 +29,12 @@ async function scena(gi, flag) {
     if (risolto && ph === 'playing') break;
     if (ph === 'hl_choose' || ph === 'hl_result') {
       const r = await page.evaluate(() => { const S = window.__CPM_STATE(); if (!S || !S.ok) return null;
-        const cx = S.camera.x + 50, cy = S.camera.z / 0.68 + 50, L = S.camLook || { x: 0, z: 0 }; let c = 0;
+        const cx = S.camera.x + 50, cy = S.camera.z / 0.68 + 50, L = S.camLook || { x: 0, z: 0 }; let c = 0; const gol = S.ball && S.ball.x >= 98.5;
         for (const p of S.players) { if (p.gk) continue; const d = Math.hypot(p.x - cx, (p.y - cy) * 0.68);
           const davanti = (p.x - 50 - S.camera.x) * (L.x - S.camera.x) + ((p.y - 50) * 0.68 - S.camera.z) * (L.z - S.camera.z) > 0;
-          if (davanti && (d < 3 || (p.onScreen && d < 5))) { c = 1; break; } }
+          /* [27/12] nella festa la regia chiude sull'eroe e i compagni che lo abbracciano (entro 2,6 u da lui) SONO la scena: non lo coprono, salvo a meno di 3 u dalla camera */
+          const abbr = gol && S.hero && p.team === S.hero.team && Math.hypot(p.x - S.hero.x, (p.y - S.hero.y) * 0.68) < 2.6;
+          if (davanti && (d < 3 || (!abbr && p.onScreen && d < 5))) { c = 1; break; } }
         const R = window.__CPM_R2112; let k = null; if (R && R.m) { k = 0; for (const q of Object.values(R.m)) if (q.x >= 58 && q.x <= 82 && Math.abs(q.y - 50) * 0.68 < 7) k++; }
         return { c, k }; }).catch(() => null);
       if (r) { tot++; cop += r.c; if (r.k != null) corr = r.k; }
