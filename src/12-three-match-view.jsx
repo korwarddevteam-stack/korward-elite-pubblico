@@ -1773,8 +1773,75 @@ const POLLICE2981={thumb_01:[0.593,0.264,-0.029,0.76],thumb_02:[0.109,0.07,0.443
 /* le mani che si chiudono: 'lr' tutte e due, 'l'/'r' una sola; dal 4% al 16% del gesto, poi restano chiuse */
 function _chiudi2981(c,lati){try{if(!c)return c;const D=c.duration,a=new THREE.Quaternion(),b=new THREE.Quaternion();c.tracks=c.tracks.map(t=>{const m=/((?:index|middle|ring|pinky|thumb)_0\d)_([lr])\.quaternion$/.exec(t.name);if(!m||lati.indexOf(m[2])<0)return t;const q=POLLICE2981[m[1]]||_POSA2021.d[m[1]+'_l'];if(!q)return t;
     a.fromArray(t.values,0).normalize();b.fromArray(q).normalize();const v=[...a.toArray()];for(const k of [0,0.35,0.7,1])v.push(...a.clone().slerp(b,k).toArray());v.push(...b.toArray());return new THREE.QuaternionKeyframeTrack(t.name,[0,0.04*D,0.08*D,0.12*D,0.16*D,D],v);});}catch(_e){}return c;}
+/* [giro 3197 · PO-3424, Antonio 27/12 «Proprio il numero 10 ha le braccia montate male». Rosso __CPM_NO_G3197, guardiano braccia-vere-3197] LE BRACCIA SCRITTE COME BRACCIA.
+   MISURATO (sonda braccia-censimento-3197, metro lib/braccio-vero): le esultanze fatte da noi ruotavano omero e avambraccio attorno agli assi del corpo. Alzare l'omero di lato di 158 gradi senza
+   ruotarlo su se stesso lascia la piega del gomito in avanti e in fuori: palmi verso l'esterno, pollici lontani dalla testa, un braccio che nessuno ha. In un braccio vero alzato (clip di persone vere
+   mx-victory, mx-goalkeeper) la piega del gomito guarda la testa. Qui la posa si scrive come la si descrive: u dove va l'omero, p dove guarda la piega del gomito (nel corpo: [in fuori, su, avanti]),
+   g flessione del gomito, t torsione dell'avambraccio (0 = pollice dalla parte della piega, + palmo in su), d polso verso il dorso, v polso verso il pollice. Il gomito e' una cerniera per costruzione.
+   Fra due chiavi l'omero va per arco e gli angoli in proporzione. */
+const _no3197=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3197;
+/* k lato · u, p direzioni nel mondo · H {h,w} direzione delle dita e lato del pollice nello spazio della mano -> orientazioni nel mondo di omero, avambraccio, mano */
+function _braccio3197(k,u,p,g,t,d,v,H,o){const T=THREE,s=k==='r'?1:-1,D=Math.PI/180,M=new T.Matrix4(),V=()=>new T.Vector3(),pp=p.clone().addScaledVector(u,-p.dot(u)).normalize(),h=V().crossVectors(u,pp),X=u.clone().multiplyScalar(-s),Z=h.clone().negate();o=o||{};
+  o.U=new T.Quaternion().setFromRotationMatrix(M.makeBasis(X,V().crossVectors(Z,X),Z));o.l=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,-1),g*D);o.L=o.U.clone().multiply(o.l);
+  const f=u.clone().multiplyScalar(Math.cos(g*D)).addScaledVector(pp,Math.sin(g*D)),c=V().crossVectors(h,f),lat=V().crossVectors(f,c),w=c.multiplyScalar(Math.cos(t*D)).addScaledVector(lat,s*Math.sin(t*D)),n=V().crossVectors(f,w).multiplyScalar(-s);
+  const hd=f.multiplyScalar(Math.cos(d*D)*Math.cos(v*D)).addScaledVector(n,-Math.sin(d*D)*Math.cos(v*D)).addScaledVector(w,Math.sin(v*D)).normalize();w.addScaledVector(hd,-w.dot(hd)).normalize();
+  const a=H.h.clone().normalize(),b=H.w.clone().addScaledVector(a,-H.w.dot(a)).normalize(),A=new T.Matrix4().makeBasis(a,b,V().crossVectors(a,b));M.makeBasis(hd,w,V().crossVectors(hd,w));
+  o.H=new T.Quaternion().setFromRotationMatrix(M.multiply(A.transpose()));return o;}
+/* riscrive le braccia di una clip: K = [{u, l:{u,p,g,t,d,v}, r:{...}, cl}] ; un lato assente nella chiave resta com'e' nella clip; cl = gradi di cui sale la clavicola */
+function _braccia3197(clip,root,K){try{if(!clip||!root||typeof THREE==='undefined')return clip;const T=THREE,B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});if(!B.pelvis||!B.neck_01||!B.lowerarm_twist_01_l||!B.middle_metacarpal_l)return clip;
+  const I={};clip.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');(I[t.name.slice(0,i)]||(I[t.name.slice(0,i)]={}))[t.name.slice(i+1)]=t.createInterpolant();});const D=clip.duration,N=Math.max(2,Math.round(D*30)+1),TT=[],E=1/57.29578;for(let i=0;i<N;i++)TT.push(Math.min(D,i/30));
+  const loc=(n,t)=>{const x=I[n]||{};return {q:x.quaternion?new T.Quaternion().fromArray(x.quaternion.evaluate(t)).normalize():B[n].quaternion.clone().normalize(),p:x.position?new T.Vector3().fromArray(x.position.evaluate(t)):B[n].position.clone()};};
+  const fk=(n,t,C)=>{if(C[n])return C[n];const a=loc(n,t),pa=B[n].parent;if(!pa||!pa.isBone||B[pa.name]!==pa)return (C[n]=a);const P=fk(pa.name,t,C);return (C[n]={q:P.q.clone().multiply(a.q),p:a.p.applyQuaternion(P.q).add(P.p)});};
+  const lati=['l','r'].filter(k=>K.some(x=>x[k])),out={};for(const k of lati)for(const n of ['clavicle_','upperarm_','lowerarm_','hand_'])out[n+k]=[];
+  const base=t=>{const C={},P=n=>fk(n,t,C).p,su=P('neck_01').clone().sub(P('pelvis')).normalize(),dx=P('upperarm_r').clone().sub(P('upperarm_l'));dx.addScaledVector(su,-dx.dot(su)).normalize();return {C,su,dx,av:new T.Vector3().crossVectors(su,dx)};};
+  const dir=(F,k,a)=>F.dx.clone().multiplyScalar(a[0]*(k==='r'?1:-1)).addScaledVector(F.su,a[1]).addScaledVector(F.av,a[2]).normalize();
+  for(const k of lati){const KK=K.filter(x=>x[k]||x.u===0);
+    for(let i=0;i<N;i++){const u=TT[i]/D,F=base(TT[i]),C=F.C,W=n=>fk(n+k,TT[i],C).q.clone();let a=KK[0],b=KK[KK.length-1];for(let j=0;j+1<KK.length;j++)if(u>=KK[j].u&&u<=KK[j+1].u){a=KK[j];b=KK[j+1];break;}if(u>=b.u)a=b;let x=a===b?1:(u-a.u)/(b.u-a.u);x=x*x*(3-2*x);
+      const mc=loc('middle_metacarpal_'+k,0),ix=loc('index_metacarpal_'+k,0),pk=loc('pinky_metacarpal_'+k,0),m1=loc('middle_01_'+k,0).p.applyQuaternion(mc.q).add(mc.p),i1=loc('index_01_'+k,0).p.applyQuaternion(ix.q).add(ix.p),p1=loc('pinky_01_'+k,0).p.applyQuaternion(pk.q).add(pk.p),H={h:m1,w:i1.sub(p1)};
+      const cp=B['clavicle_'+k].parent.name,CP=fk(cp,TT[i],C).q.clone(),cl=(a.cl||0)+((b.cl||0)-(a.cl||0))*x,Qc=new T.Quaternion().setFromAxisAngle(F.av,(k==='l'?1:-1)*cl*E).multiply(W('clavicle_'));/* la clavicola sale: attorno all'asse avanti */
+      const posa=y=>{if(!y[k])return null;const z=y[k];return _braccio3197(k,dir(F,k,z.u),dir(F,k,z.p),z.g,z.t||0,z.d||0,z.v||0,H);};const A0=posa(a),B0=posa(b),orig={U:W('upperarm_'),l:loc('lowerarm_'+k,TT[i]).q,h:loc('hand_'+k,TT[i]).q};
+      const uu=(A0?A0.U:orig.U).clone().slerp(B0?B0.U:orig.U,x),ll=(A0?A0.l:orig.l).clone().slerp(B0?B0.l:orig.l,x),ha=A0?A0.L.clone().invert().multiply(A0.H):orig.h,hb=B0?B0.L.clone().invert().multiply(B0.H):orig.h,hh=ha.clone().slerp(hb,x);
+      out['clavicle_'+k].push(CP.invert().multiply(Qc));out['upperarm_'+k].push(Qc.clone().invert().multiply(uu));out['lowerarm_'+k].push(ll);out['hand_'+k].push(hh);}}
+  for(const n in out){let z=null;const v=[];for(const q of out[n]){if(z&&z.dot(q)<0)q.set(-q.x,-q.y,-q.z,-q.w);z=q;v.push(q.x,q.y,q.z,q.w);}clip.tracks=clip.tracks.filter(t=>t.name!==n+'.quaternion');clip.tracks.push(new T.QuaternionKeyframeTrack(n+'.quaternion',TT,v));}
+  clip.b3197=1;return clip;}catch(_e){if(typeof window!=='undefined')window.__CPM_E3197=String(_e&&_e.stack||_e);return clip;}}
+const B3197={
+  /* braccia al cielo: si aprono di lato (palmi avanti), poi su a V, piega del gomito verso la testa, palmi avanti; due spinte */
+  cielo577:[{u:0},{u:0.24,cl:8,l:{u:[0.93,0.25,0.28],p:[-0.2,0.75,0.6],g:38,t:12},r:{u:[0.93,0.18,0.32],p:[-0.2,0.75,0.6],g:42,t:12}},
+    {u:0.55,cl:22,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}},
+    {u:0.70,cl:18,l:{u:[0.50,0.85,0.14],p:[-0.86,0.3,0.42],g:30,t:10,d:4},r:{u:[0.46,0.87,0.18],p:[-0.88,0.3,0.38],g:36,t:14,d:2}},
+    {u:0.85,cl:24,l:{u:[0.37,0.92,0.09],p:[-0.90,0.2,0.36],g:10,t:16,d:8},r:{u:[0.31,0.94,0.12],p:[-0.92,0.2,0.32],g:12,t:20,d:6}},
+    {u:1.00,cl:22,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}}],
+  /* in ginocchio: braccia larghe in alto, palmi avanti e un po' in su */
+  ginocchia577:[{u:0},{u:0.05,cl:4,l:{u:[0.90,-0.30,0.32],p:[-0.1,0.35,0.93],g:30,t:15},r:{u:[0.90,-0.34,0.28],p:[-0.1,0.35,0.93],g:34,t:15}},
+    {u:0.13,cl:12,l:{u:[0.86,0.48,0.16],p:[-0.40,0.70,0.60],g:24,t:28,d:8},r:{u:[0.84,0.52,0.18],p:[-0.42,0.70,0.58],g:28,t:26,d:6}},
+    {u:0.62,cl:16,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}},
+    {u:0.81,cl:12,l:{u:[0.84,0.52,0.14],p:[-0.46,0.68,0.56],g:30,t:28,d:8},r:{u:[0.81,0.56,0.16],p:[-0.48,0.66,0.56],g:34,t:26,d:6}},
+    {u:1.00,cl:16,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}}],
+  /* mano destra sullo stemma (due colpi), sinistra al cielo */
+  petto577:[{u:0},{u:0.24,cl:4,l:{u:[0.92,0.20,0.32],p:[-0.2,0.75,0.6],g:36,t:12},r:{u:[0.50,-0.80,0.34],p:[-0.55,0.35,0.76],g:85,t:22}},
+    {u:0.40,cl:14,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.46,-0.87,0.13],p:[-0.86,0.10,0.50],g:128,t:36,d:-2}},
+    {u:0.52,cl:14,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.52,-0.80,0.26],p:[-0.76,0.16,0.62],g:114,t:34,d:4}},
+    {u:0.64,cl:14,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.46,-0.87,0.13],p:[-0.86,0.10,0.50],g:128,t:36,d:-2}},
+    {u:0.76,cl:14,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.52,-0.80,0.26],p:[-0.76,0.16,0.62],g:114,t:34,d:4}},
+    {u:1.00,cl:14,l:{u:[0.39,0.91,0.10],p:[-0.90,0.2,0.38],g:13,t:14,d:6},r:{u:[0.46,-0.87,0.13],p:[-0.86,0.10,0.50],g:128,t:36,d:-2}}],
+  /* mani sulla testa: gomiti in fuori e avanti, avambracci che rientrano */
+  testa577:[{u:0},{u:0.16,l:{u:[0.35,-0.75,0.56],p:[-0.35,0.60,0.72],g:85,t:15},r:{u:[0.35,-0.75,0.56],p:[-0.35,0.60,0.72],g:85,t:15}},
+    {u:0.30,cl:8,l:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30},r:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30}},
+    {u:0.55,cl:14,l:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14},r:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14}},
+    {u:1.00,cl:12,l:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14},r:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14}}],
+  /* «ma cosa ho fatto?»: gomiti ai fianchi, avambracci avanti e in fuori, palmi in su */
+  protesta577:[{u:0},{u:0.18,cl:2,l:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:66,t:62,d:6},r:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:70,t:62,d:6}},
+    {u:0.34,cl:8,l:{u:[0.34,-0.93,0.08],p:[0.34,0.05,0.94],g:82,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.30,0.05,0.95],g:86,t:74,d:12}},
+    {u:0.50,cl:2,l:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:58,t:60,d:6},r:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:62,t:60,d:6}},
+    {u:0.66,cl:8,l:{u:[0.34,-0.93,0.08],p:[0.36,0.05,0.93],g:84,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.32,0.05,0.94],g:80,t:74,d:12}},
+    {u:0.84,l:{u:[0.26,-0.96,0.02],p:[0.05,0.02,0.99],g:50,t:40},r:{u:[0.26,-0.96,0.02],p:[0.05,0.02,0.99],g:50,t:40}},
+    {u:1.00,l:{u:[0.26,-0.96,0.02],p:[-0.05,0.02,0.99],g:40,t:25},r:{u:[0.26,-0.96,0.02],p:[-0.05,0.02,0.99],g:40,t:25}}],
+  /* mani alle orecchie: le mette in posto _orecchie2982, qui il braccio ci arriva da solo */
+  orecchie577:[{u:0},{u:0.24,cl:4,l:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5},r:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5}},
+    {u:0.42,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}},
+    {u:1.00,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}}]};
 const K2981={pugni577:PUGNI2981,fiato577:FIATO2981,applauso577:APPLAUSO2981};
-function _esulta577(idle,root,nome){const _k81=!_no2981()&&K2981[nome];const c=_sterzata570(_fermo577(idle),root,1,nome,_k81||(_no2381()&&PRIMA2381[nome])||(nome==='sconforto577'?CHIAVI577.fiato577:CHIAVI577[nome])||CHIAVI2326[nome]);return !_no2981()&&/^(pugni|fiato|grinta)577$/.test(nome)?_chiudi2981(c,'lr'):c;}/* la grinta (pugni al petto) aveva le stesse mani aperte */
+function _esulta577(idle,root,nome){const _k81=!_no2981()&&K2981[nome];const c=_sterzata570(_fermo577(idle),root,1,nome,_k81||(_no2381()&&PRIMA2381[nome])||(nome==='sconforto577'?CHIAVI577.fiato577:CHIAVI577[nome])||CHIAVI2326[nome]);if(!_no3197()&&B3197[nome])_braccia3197(c,root,B3197[nome]);return !_no2981()&&/^(pugni|fiato|grinta)577$/.test(nome)?_chiudi2981(c,'lr'):c;}/* la grinta (pugni al petto) aveva le stesse mani aperte */
 /* ESULTANZE577-FINE */
 /* VELO578-INIZIO */
 /* [giro 578 PO-759 — IL VELO FATTO DA NOI, censimento gesti PO-754 del 04/12] Il velo non aveva clip: la scena «Fai il velo per il
