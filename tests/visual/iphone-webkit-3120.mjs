@@ -101,7 +101,7 @@ try {
 
 /* 4+5. partita vera: ingresso in campo, gioco fluido, highlight 3D, e audio dopo un tocco */
 try {
-  const { ctx, p } = await nuovo(); const t0 = Date.now();
+  const { ctx, p } = await nuovo(null, { f: () => { window.__CPM_AUDIO402 = 1; }, a: null }); const t0 = Date.now(); /* sotto ?cpmtest=1 l'audio e' muto per costruzione: __CPM_AUDIO402 lo accende */
   await openMatch(p, port, { skipLoadAll: true });
   await shot(p, '04-partita-aperta');
   const visti = new Set(); let minuto0 = null, minuto1 = null, hl = false; const fine = Date.now() + 240000;

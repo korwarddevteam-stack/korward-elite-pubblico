@@ -2,7 +2,8 @@
    Stati (sessionStorage 'drv'): home → carriera → ricarica → [secondo piano] → partita → fine. Niente tocchi veri (click da codice): l'audio, che
    pretende un gesto vero, qui non si prova. */
 (function () {
-  if (window.__drv) return; window.__drv = 1; window.__drvViva = 1;
+  if (window.__drv) return; window.__drv = 1; window.__CPM_AUDIO402 = 1; window.__drvViva = 1;
+  window.__acs = []; ['AudioContext', 'webkitAudioContext'].forEach(function (k) { var A = window[k]; if (!A) return; var W = function () { var c = new (Function.prototype.bind.apply(A, [null].concat([].slice.call(arguments))))(); window.__acs.push(c); return c; }; W.prototype = A.prototype; try { window[k] = W; } catch (e) {} });
   var S = function () { try { return JSON.parse(sessionStorage.getItem('drv') || '{}'); } catch (e) { return {}; } };
   var set = function (o) { var s = S(); for (var k in o) s[k] = o[k]; sessionStorage.setItem('drv', JSON.stringify(s)); };
   var rep = function (ev, d, shot) { try { fetch('/__rep', { method: 'POST', body: JSON.stringify({ ev: ev, d: d || {}, shot: shot || null, t: Date.now() }), keepalive: true }); } catch (e) {} };
@@ -55,7 +56,7 @@
         if (ph && /^hl_(choose|result)$/.test(ph)) { hl = true; await sleep(1800); rep('highlight', { fase: ph }, 'highlight-3d'); break; }
         await sleep(700);
       }
-      rep('partita', { fasiViste: Object.keys(visti), highlight3D: hl, minutoIniziale: m0 && m0.m, minutoFinale: m1 && m1.m, secondiPerMinuto: (m0 && m1 && m1.m > m0.m) ? +(((m1.t - m0.t) / 1000) / (m1.m - m0.m)).toFixed(2) : null, fps: await fps(3000), audio: (function () { return { creati: 0 }; })() });
+      rep('partita', { fasiViste: Object.keys(visti), highlight3D: hl, minutoIniziale: m0 && m0.m, minutoFinale: m1 && m1.m, secondiPerMinuto: (m0 && m1 && m1.m > m0.m) ? +(((m1.t - m0.t) / 1000) / (m1.m - m0.m)).toFixed(2) : null, fps: await fps(3000), audio: { creati: window.__acs.length, stati: window.__acs.map(function (c) { return c.state; }), nota: 'senza tocco vero iOS lascia il contesto sospeso' } });
       set({ stage: 'fine' }); rep('fine', {}); return;
     }
   }

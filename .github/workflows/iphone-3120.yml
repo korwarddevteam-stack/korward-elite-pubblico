@@ -9,7 +9,7 @@ on:
     branches: ['claude/project-thread-obc5ep']
     paths: ['.github/workflows/iphone-3120.yml', 'tests/visual/iphone-webkit-3120.mjs', 'tests/visual/ios-simulatore-3120.mjs', 'tests/visual/ios-driver-3120.js']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: iphone-3120
   cancel-in-progress: false
@@ -40,6 +40,14 @@ jobs:
       - name: Prova
         working-directory: tests/visual
         run: CPM_DEVICE="${{ matrix.device }}" CPM_OUT="out/iphone-3120/${{ matrix.os }}" node iphone-webkit-3120.mjs 2>&1 | tee ../../prova.log
+      - name: Foto e risultati su un ramo (gli artifact non si scaricano dalla sessione)
+        if: always()
+        run: |
+          B="risultati/iphone-3120-webkit-${{ matrix.os }}-${{ matrix.device == 'iPhone 15' && 'iphone15' || 'iphonese' }}"
+          rm -rf /tmp/res && mkdir /tmp/res && cp -R tests/visual/out/iphone-3120 /tmp/res/ 2>/dev/null || true
+          cp prova.log /tmp/res/ 2>/dev/null || true
+          cd /tmp/res && git init -q && git config user.name risultati && git config user.email risultati@users.noreply.github.com
+          git checkout -q -b "$B" && git add -A && git commit -qm "risultati prova iPhone" && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && git push -q -f origin "$B"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,6 +75,14 @@ jobs:
       - name: Prova nel simulatore
         working-directory: tests/visual
         run: CPM_OUT="out/ios-sim-3120" node ios-simulatore-3120.mjs 2>&1 | tee ../../sim.log
+      - name: Foto e risultati su un ramo (gli artifact non si scaricano dalla sessione)
+        if: always()
+        run: |
+          B="risultati/iphone-3120-simulatore"
+          rm -rf /tmp/res && mkdir /tmp/res && cp -R tests/visual/out/ios-sim-3120 /tmp/res/ 2>/dev/null || true
+          cp sim.log /tmp/res/ 2>/dev/null || true
+          cd /tmp/res && git init -q && git config user.name risultati && git config user.email risultati@users.noreply.github.com
+          git checkout -q -b "$B" && git add -A && git commit -qm "risultati prova iPhone" && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && git push -q -f origin "$B"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
