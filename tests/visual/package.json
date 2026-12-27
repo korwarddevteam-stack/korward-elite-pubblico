@@ -649,6 +649,8 @@
     "primavera-ufficio-1134": "node primavera-ufficio-1134.mjs && CPM_NO_G1134=1 node primavera-ufficio-1134.mjs; test $? -eq 1",
     "leggende-382": "node leggende-382.mjs && CPM_NO_G382=1 node leggende-382.mjs; test $? -eq 1",
     "bentornato-383": "node bentornato-383.mjs && CPM_NO_G383=1 node bentornato-383.mjs; test $? -eq 1",
+    "viso-3093": "node viso-3093.mjs && CPM_CASO=A CPM_FINESTRE=12 CPM_NO_G3093=1 node viso-3093.mjs",
+    "viso-3094": "node viso-3094.mjs && CPM_NO_G3094=1 node viso-3094.mjs",
     "immagini-3088": "node immagini-3088.mjs && ! CPM_NO_G3088=1 node immagini-3088.mjs",
     "presidente-3087": "node presidente-3087.mjs && ! CPM_NO_G3087=1 node presidente-3087.mjs",
     "apertura-425": "node apertura-425.mjs && ! CPM_NO_G425=1 node apertura-425.mjs && ! CPM_NO_G3086=1 node apertura-425.mjs",

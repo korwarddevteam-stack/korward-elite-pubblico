@@ -1904,7 +1904,7 @@ function Fine2990({d,onHome,onTutto}){
   useEffect(()=>{const f=()=>setLiv(0);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
   /* chi stava ancora toccando lo schermo per andare avanti non esce senza aver visto niente */
   const tocca=(f)=>()=>{if(Date.now()-nato.current>700)f();};
-  const c=(d.club&&d.club.c)||"#8e1f33",c2=(d.club&&d.club.c2)||"#f4f1ea",TONO={grande:TINTE.oro,vinta:TINTE.verde,pari:TINTE.sec,persa:TINTE.rosso}[d.tono];
+  const _cosa=fine3094(d),c=(d.club&&d.club.c)||"#8e1f33",c2=(d.club&&d.club.c2)||"#f4f1ea",TONO={grande:TINTE.oro,vinta:TINTE.verde,pari:TINTE.sec,persa:TINTE.rosso}[d.tono];
   const su=(n)=>fermo?undefined:"f2990su .45s cubic-bezier(.16,.9,.3,1) "+(n*0.09).toFixed(2)+"s both";
   const riga={display:"flex",alignItems:"center",gap:10,padding:"8px 12px"},occhio={fontSize:FS.caption,color:TINTE.sec,lineHeight:1.25};
   const lato=(t,k)=>(<><div style={{gridColumn:k?3:1,gridRow:1,display:"flex",justifyContent:"center"}}><TeamBadge team={t} size={liv>1?44:54}/></div>
@@ -1936,7 +1936,7 @@ function Fine2990({d,onHome,onTutto}){
         <div ref={zona} style={{flex:"1 1 0",minHeight:grande?128:118,display:"flex",alignItems:"flex-end",gap:6}}>
           <div style={{position:"relative",flex:"0 0 "+(mis||150)+"px",height:mis||150,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
             {d.tono==="grande"&&<span aria-hidden="true" style={{position:"absolute",left:"50%",top:"50%",width:"150%",height:"150%",margin:"-75% 0 0 -75%",borderRadius:"50%",background:"repeating-conic-gradient(rgba(232,180,74,.34) 0 9deg,transparent 9deg 24deg)",WebkitMaskImage:"radial-gradient(circle,#000 20%,transparent 68%)",maskImage:"radial-gradient(circle,#000 20%,transparent 68%)",animation:fermo?undefined:"f2990gira 40s linear infinite"}}/>}
-            <span style={{position:"relative",filter:d.tono==="persa"?"saturate(.55) brightness(.82)":undefined,animation:su(2),marginBottom:-Math.round((mis||150)*0.07),WebkitMaskImage:SFUMA2990[0],maskImage:SFUMA2990[0]}}><span style={{display:"block",WebkitMaskImage:SFUMA2990[1],maskImage:SFUMA2990[1]}}><Volto2797 tipo="giocatore" chiave={d.nome} tinta={d.maglia} motivo={d.motivo} h={mis||150}/></span></span>
+            {_cosa?<span data-cpm="f2990-cosa" style={{position:"relative",animation:su(2),paddingBottom:6}}><Cosa2797 c={_cosa} club={{...(d.club||{}),c:d.maglia||c}} h={Math.round((mis||150)*.9)}/></span>:<span style={{position:"relative",filter:d.tono==="persa"?"saturate(.55) brightness(.82)":undefined,animation:su(2),marginBottom:-Math.round((mis||150)*0.07),WebkitMaskImage:SFUMA2990[0],maskImage:SFUMA2990[0]}}><span style={{display:"block",WebkitMaskImage:SFUMA2990[1],maskImage:SFUMA2990[1]}}><Volto2797 tipo="giocatore" chiave={d.nome} tinta={d.maglia} motivo={d.motivo} h={mis||150}/></span></span>}
           </div>
           <div style={{flex:"1 1 0",minWidth:0,paddingBottom:4,animation:su(3)}}>
             {d.voto!=null?(<><div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85}}>Il tuo voto</div>
