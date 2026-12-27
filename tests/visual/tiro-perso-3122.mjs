@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const SCENE = (process.env.CPM_PROVA || '41:0:saved,76:0:blocked,61:0:saved').split(',').map(s => { const [g, a, k] = s.split(':'); return [g, a, 'fail', k]; }), TELA = 0.51; // larghezza/altezza della tela 3D a 384x758
+const SCENE = (process.env.CPM_PROVA || '41:0:blocked,76:0:saved,61:0:blocked').split(',').map(s => { const [g, a, k] = s.split(':'); return [g, a, 'fail', k]; }), TELA = 0.51; // larghezza/altezza della tela 3D a 384x758
 const film = ([gi, az, es, kind], rosso) => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tp3122-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: az, CPM_ESITO: es, CPM_SEC: '4', CPM_OGNI: '0',
     CPM_W: '384', CPM_H: '758', CPM_INIT: `window.__CPM_FORCE_KIND='${kind}'`, CPM_FLAGS: '__CPM_CONTA2178=1' + (rosso ? ',__CPM_NO_G3122' : '') } });

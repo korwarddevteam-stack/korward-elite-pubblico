@@ -4,7 +4,7 @@
 
 **3122 — tiro o colpo di testa fallito nei minuti decisivi** (hl 7, 86', 1-2, testa murata). La camera girava di circa 140 gradi attorno all'eroe in 1,5 s per
 cercargli il viso: porta, portiere e difensori sparivano. Ora resta dietro di lui verso la porta, come negli highlights normali (giro 2206). Rigore escluso.
-Azimut della camera negli ultimi 1,5 s: prima da 55 a -84 gradi, dopo da 28 a 21. Guardiano `tiro-perso-3122` (banco gi41, gi76, gi61), rosso `__CPM_NO_G3122`.
+Azimut della camera negli ultimi 1,5 s: prima da 55 a -84 gradi, dopo da 28 a 21. Guardiano `tiro-perso-3122` (banco: gi41 e gi61 murati, gi76 parato), rosso `__CPM_NO_G3122`. Scartato gi76 murato: il suo braccio rosso ballava fra 0,03 e 0,5.
 
 **3155 — gol del compagno sul cross dell'eroe** (hl 3, 37'). Mentre la palla entrava lo sguardo la seguiva: chi aveva segnato usciva dal quadro e per 0,7 s c'era solo
 la porta. Ora l'ottica si apre quanto serve (stessa regola del 2721, tetto 70 gradi) e restano insieme marcatore, portiere e porta.
