@@ -317,7 +317,7 @@ PO, 14/10 sera, testuale: «Ti autorizzo a modificare il blocco della pubblicazi
 
 ## 14/10 sera — fonti dei Crediti (PO-238), questionario
 
-- Modello CGTrader: «Soccer Player - Rigged», autore Hisenberg, acquistato il 2026-09-20 (12,19 $, ordine #17876008, foto docs/governo/foto/po238-ordine-cgtrader.jpg); licenza: «Royalty Free (standard)» (risposta PO).
+- Modello CGTrader: «Soccer Player - Rigged», autore Hisenberg, acquistato il 2026-09-20 (12,19 $, ordine #17876008, ricevuta nel repository privato korward-elite-asset, ricevute/po238-ordine-cgtrader.jpg); licenza: «Royalty Free (standard)» (risposta PO).
 - Corpo «Regular Male»: Mixamo (Adobe) (risposta PO).
 - Ritratti delle figurine: «Open Ai con APi a pagamento» (risposta PO): generati con l'API a pagamento di OpenAI.
 - Font (Great Vibes, Barlow, Barlow Condensed), suoni (Mixkit 3022, Freesound 69245) e versione DiceBear: «Verificale tu» → verifica su fonti pubbliche ufficiali con citazione; dove non verificabile «Non posso confermarlo».
@@ -2698,3 +2698,4 @@ Antonio 21/12 07:50 UTC: «Non ricordo le idee, proponi una ad una»; le rispost
 - Antonio 25/12 (10:16-10:32 Roma), sezione Agente e Ufficio (giro 2466 / PO-2693): «Migliora la sezione e le funzionalita' agente e ufficio, sono un po' un'accozzaglia di roba.», poi «Valuta se necessaria una nuova sezione»; sulla scheda ha scelto «Sotto-schede dentro le due».
 - Antonio 25/12 (12:07 UTC, msg cmsg_018jYW7dJssW9JejXsAZLwoCAtsbUUG8iLkXkAD6t6PZEy): «Spingi. Domani e' l'ultimo giorno di evoluzione, poi solo stabilizzazione, correzione, performance, dopo il rilascio in produzione, poi continueremo ad evolverlo, ma con una strategia di rilascio un po' piu' cautelativa. Prima che vada qualcosa in produzione va collaudata bene.»
 - Antonio 25/12 (17:02 UTC, msg cmsg_018jYW7dJssW9JejXsAZLwoCSNw4B7ySfXszesGZShrafa), risposta alla domanda sulla musica nuova (vigilia, vittoria, sconfitta, scene di vita, ufficio e firma; +6,7 MB; giro 2696 / PO-2923): «Vanno bene» → musica anche fuori dalle cerimonie, supera la scelta dell'11/11 «musica solo nelle cerimonie».
+- Antonio 27/12 (00:04-00:55 Roma, via coordinatore; msg cmsg_018jYW7dJssW9JejXsAZLwoCYXBS3Nasg75T3FcjyWtskF 23:54 UTC del 26/12): «Spingi di più e non far vedere spesso il viso dell'eroe, cura le scene 3d» → nelle scene 3D (highlights, presidente, cerimonie) la camera sta dietro/di lato all'eroe e non sul suo viso quando non serve; vale come correzione di difetto visibile anche dopo il 26/12. Altre richieste dello stesso giorno: l'avvio di stagione completo è il percorso di default; col presidente all'inizio si parla davvero.

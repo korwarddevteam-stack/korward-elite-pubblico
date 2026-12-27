@@ -14,7 +14,7 @@ File: `src/17-menu-creazione-pannelli.jsx` (+ `CARRIER-MANAGER-AV.html` ricompos
    bottone «Nuova carriera» e sotto la card di presentazione. Selettore: `data-cpm="crediti254-pulsante"`.
 2. **Contenuto.** Nuova tabella `CREDITI254`, che riprende **solo** le 11 righe di `docs/governo/CREDITI-fonti.md`:
    - Modelli 3D: giocatori 3D «Soccer Player - Rigged» (CGTrader), autore Hisenberg, Royalty Free (standard) dichiarata dal PO,
-     ordine #17876008 del 20/09/2026. **Il nome del prodotto è confermato dalla foto** `po238-ordine-cgtrader.jpg`:
+     ordine #17876008 del 20/09/2026. **Il nome del prodotto è confermato dalla foto** `po238-ordine-cgtrader.jpg` (ora nel repository privato korward-elite-asset, ricevute/):
      «Soccer Player - Rigged», Author: Hisenberg, Purchased on 2026-09-20, Order ID #17876008. Il vecchio nome
      «Realistic Soccer Player v2 rigged» non compare nella foto ed è stato tolto. Poi il corpo «Regular Male» (Mixamo, Adobe).
    - Illustrazioni: ritratti delle figurine (generati con l'API a pagamento di OpenAI), DiceBear «Avataaars» (Pablo Stanley),

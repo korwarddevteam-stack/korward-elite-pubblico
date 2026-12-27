@@ -34,6 +34,16 @@ const inCorso1070 = new Map();/* [giro 1070] url -> copia in cache non ancora fi
 //   `korward-modelli-1`, che l'attivazione non tocca; se la rete non da' risposta entro 6 s e la copia c'e', si usa la copia (la rete
 //   intanto finisce e la aggiorna); senza rete la copia. Registrato senza `?v=` tutto come prima.
 const MODELLI1417 = 'korward-modelli-1';
+// [giro 3036 · PO-3263, Antonio 26/12 «occhio ai tempi di caricamento delle scene 3D, a volte ci mettono davvero tanto»] UN MODELLO GIA'
+//   CONTROLLATO DA QUESTA VERSIONE NON TORNA IN RETE. Con network-first ogni scena, a ogni avvio, richiedeva di nuovo uno per uno i suoi
+//   10-30 file gia' sul telefono (il sito li dichiara max-age=0, must-revalidate): con poco campo ogni file aspettava la rete fino a 6 s. Un
+//   file di assets/ cambia solo con una versione nuova: dopo la prima risposta buona sotto questa versione si annota (nella cache della
+//   versione, che l'aggiornamento cancella) e da li' in poi si usa la copia. Dopo un aggiornamento si torna a chiedere, una volta per file, e
+//   l'attesa di una rete muta scende da 6 a 3 s. Le richieste che pretendono la rete (cache 'reload'/'no-store') e quelle a pezzi (Range) passano di la'.
+const segno3036 = u => { const x = new URL(u); return new URL('./__visto3036?u=' + encodeURIComponent(x.pathname + x.search), self.location.href).href; };
+const segna3036 = u => caches.open(CACHE).then(c => c.put(segno3036(u), new Response('1'))).catch(() => {});
+const pronto3036 = req => (req.cache === 'reload' || req.cache === 'no-store' || req.headers.has('range')) ? Promise.resolve(null)
+  : caches.open(CACHE).then(c => c.match(segno3036(req.url))).then(v => v ? caches.open(MODELLI1417).then(c => c.match(req, { ignoreVary: true })) : null).catch(() => null);
 const isModello1417 = u => { try { const x = new URL(u); return x.origin === self.location.origin && /\/assets\//.test(x.pathname); } catch (_e) { return false; } };
 
 self.addEventListener('install', e => {
@@ -41,7 +51,15 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
       // uno per uno e senza propagare gli errori: un file mancante non deve impedire l'installazione
-      .then(c => Promise.all(GUSCIO.concat(AUDIO149).map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}))))
+      .then(c => Promise.all(GUSCIO.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}))))
+      // [giro 3041 · PO-3268, Antonio 26/12 «spingi sulle ottimizzazioni»] I SUONI NON SI RISCARICANO A OGNI VERSIONE. Prima i 70 file
+      //   audio (3 MB) entravano nella cache CON la versione: a ogni aggiornamento (fino a tre al giorno) l'activate la cancellava e
+      //   l'install li riscaricava tutti, in concorrenza coi primi modelli della scena (misurato: 70 file ogg a ogni versione). Ora stanno
+      //   nella cache dei modelli (giro 1417, non si chiama con la versione): se ci sono gia' restano, se sono nella cache della versione
+      //   di prima si copiano, solo i mancanti vanno in rete. Il file in uso si rinnova comunque dalla rete (strada dei file di assets/).
+      //   Ritirata: rimettere la riga di prima (GUSCIO.concat(AUDIO149) nella cache della versione). Guardiano suoni-3041.
+      .then(() => caches.open(MODELLI1417)).then(cm => Promise.all(AUDIO149.map(u => cm.match(u).then(h => h || caches.match(u)
+        .then(o => o ? cm.put(u, o) : fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return cm.put(u, r); }))).catch(() => {}))))
       .then(() => self.skipWaiting(), () => self.skipWaiting())
   );
 });
@@ -62,7 +80,7 @@ self.addEventListener('message', e => {
   e.waitUntil(Promise.all([caches.open(CACHE), caches.open(MODELLI1417)]).then(([c0, cm]) => Promise.all(d.urls.slice(0, 400).map(u => {
     try { if (new URL(u).origin !== self.location.origin) return null; } catch (_e) { return null; }
     const c = isModello1417(u) ? cm : c0;/* [giro 1417] */
-    return (inCorso1070.get(u) || Promise.resolve()).then(() => c.match(u)).then(h => h || fetch(u).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}));
+    return (inCorso1070.get(u) || Promise.resolve()).then(() => c.match(u)).then(h => h || fetch(u).then(r => { if (r.ok) return c.put(u, r).then(() => c === cm ? segna3036(u) : null); }).catch(() => {}));
   }))).catch(() => {}));
 });
 
@@ -76,19 +94,22 @@ self.addEventListener('fetch', e => {
   // [giro 1070 PO-1300, provvisori] librerie e gioco del sito (lib-<impronta>.js, app-<impronta>.js, tools/build-dist.mjs --web): il nome
   //   cambia col contenuto, quindi CACHE-FIRST senza rischio di versione vecchia. Prima stavano dentro la pagina e ogni apertura
   //   riscaricava 9,9 MB e ricompilava tutto (misura in build-dist.mjs). Senza `?v=` (rosso __CPM_NO_G120S) resta network-first.
-  if (VERSIONE && req.method === 'GET' && /\/(app|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)) {
+  if (VERSIONE && req.method === 'GET' && (/\/(app[12]?|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)/* [giro 3039] anche app1/app2 */ || /\/font-[0-9a-f]{12}\.woff2$/.test(new URL(url).pathname)/* [giro 3040] e i caratteri */)) {
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(h => h || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })))
       .catch(() => fetch(req)));
     return;
   }
-  if (VERSIONE && req.method === 'GET' && isModello1417(url)) {/* [giro 1417] modelli: rete prima, copia stabile, copia se la rete tace 6 s */
-    const rete = fetch(req).then(r => { if (r.ok) { const clone = r.clone(); const p = caches.open(MODELLI1417).then(c => c.put(req, clone)).catch(() => {}).then(() => { inCorso1070.delete(req.url); }); inCorso1070.set(req.url, p); } return r; });
+  if (VERSIONE && req.method === 'GET' && isModello1417(url)) {/* [giro 1417] modelli: rete prima, copia stabile, copia se la rete tace 3 s */
+    e.respondWith(pronto3036(req).then(gia => {
+    if (gia) return gia;/* [giro 3036] */
+    const rete = fetch(req).then(r => { if (r.ok) { const clone = r.clone(); const p = caches.open(MODELLI1417).then(c => c.put(req, clone)).then(() => segna3036(req.url)).catch(() => {}).then(() => { inCorso1070.delete(req.url); }); inCorso1070.set(req.url, p); } return r; });
     const copia = () => caches.match(req, { ignoreVary: true });
-    e.respondWith(new Promise(res => {
+    return new Promise(res => {
       let fatto = false; const dai = r => { if (!fatto && r) { fatto = true; res(r); } };
-      const t = setTimeout(() => { copia().then(h => dai(h)).catch(() => {}); }, 6000);
+      const t = setTimeout(() => { copia().then(h => dai(h)).catch(() => {}); }, 3000);
       rete.then(r => { clearTimeout(t); if (r.ok || fatto) return dai(r); return copia().then(h => dai(h || r)); },
         () => { clearTimeout(t); copia().then(h => { if (h) dai(h); else if (!fatto) { fatto = true; res(Response.error()); } }); });
+    });
     }));
     return;
   }

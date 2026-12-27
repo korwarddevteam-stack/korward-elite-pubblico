@@ -126,7 +126,8 @@ async function apriProvino(init) {
 async function gioca(page, { finoAlFischio, registrata }) {
   const o = { visti: [], walkout: false, walkoutPrimaScena: null, velo: false, lm: null, minMax: 0 };
   await page.evaluate(() => document.querySelector('[data-cpm="solo-243"]').click());
-  const t0 = Date.now(); let auto = false, faseP = null, tPlay = 0, ultT = Date.now(), min0 = null, minScena = null, playScena = null;
+  const t0 = Date.now(); const minuti = []; let mP = null, tM = 0;
+  let auto = false, faseP = null, tPlay = 0, ultT = Date.now(), min0 = null, minScena = null, playScena = null;
   while (Date.now() - t0 < (finoAlFischio ? 420000 : 150000)) {
     const s = await page.evaluate(() => ({ f: window.__CPM_PHASE ? window.__CPM_PHASE() : null, v: !!document.querySelector('[data-cpm="solo-166-velo"]'), lm: window.__CPM_LM166 || null,
       m: window.__CPM_BALL3 ? ((window.__CPM_BALL3() || {}).c | 0) : 0, ap: typeof window.__CPM_AUTOPLAY === 'function' })).catch(() => null);
@@ -134,6 +135,7 @@ async function gioca(page, { finoAlFischio, registrata }) {
     if (s) {
       if (faseP === 'playing') tPlay += ora - ultT;
       if (s.f !== faseP) { o.visti.push(s.f); faseP = s.f; }
+      if (s.f !== 'playing') mP = null; else if (mP === null) { mP = s.m || 0; tM = ora; o.tratti = (o.tratti || 0) + 1; } else if ((s.m || 0) > mP) { minuti.push(Math.round((ora - tM) / (s.m - mP))); mP = s.m; tM = ora; }
       if (s.f === 'walkout') o.walkout = true;
       if (s.v) o.velo = true; if (s.lm) o.lm = s.lm; o.minMax = Math.max(o.minMax, s.m || 0);
       if (s.f === 'playing' && min0 === null) min0 = s.m || 0;
@@ -148,9 +150,13 @@ async function gioca(page, { finoAlFischio, registrata }) {
     ultT = ora; await sleep(120);
   }
   o.passo = (minScena != null && min0 != null && minScena - min0 >= 20) ? Math.round(playScena / (minScena - min0)) : null;
-  o.minScena = minScena; o.min0 = min0;
+  o.minScena = minScena; o.min0 = min0; o.minuti = minuti;
   /* fino al fischio: il passo si misura sull'intera partita (il provino ha la prima scena al 3': troppo presto per misurarlo li') */
   if (finoAlFischio && o.finita && min0 != null && o.minMax - min0 >= 30) o.passo = Math.round(tPlay / (o.minMax - min0));
+  /* [giro 3067 PO-3294] il passo e' la MEDIANA dei minuti, non la media: dentro «playing» cadono anche le attese volute (un calcio piazzato da
+     guardare, il campo che resta finche' la scena 3D e' pronta: un solo minuto da 7,5 s su 17) e la media le spalmava sul gioco fluido. La
+     soglia resta 400 ms; servono almeno 10 minuti misurati, altrimenti non giudicato. */
+  o.media = o.passo; o.passo = o.passo != null && minuti.length >= 10 ? [...minuti].sort((a, b) => a - b)[minuti.length >> 1] : null;
   if (finoAlFischio && o.finita && registrata) {
     for (let i = 0; i < 70 && !o.registrata; i++) {
       o.registrata = await registrata(page).catch(() => false);
@@ -224,7 +230,7 @@ function giudica(o, fischio) {
     { k: 'unico punto', ok: o.pp && o.fuori.length === 0, info: ng || `tasti fuori dalla pre-partita ${J(o.fuori)}` },
     { k: 'ingresso prima della prima scena', ok: !!o.tasto && g.walkout === true && g.walkoutPrimaScena === true, info: o.tasto ? `fasi ${J(g.visti)}` : 'NON GIUDICATO: tasto assente' },
     { k: 'a soli salienti', ok: !!o.tasto && !!g.lm && g.lm.attiva === true && g.lm.scelta243 === true && g.velo && g.passo != null && g.passo <= 400,
-      info: o.tasto ? `testimone ${J(g.lm)} · velo ${g.velo} · ${g.passo == null ? 'passo NON GIUDICATO' : g.passo + ' ms/minuto'} (minuti ${g.min0}→${g.minScena})` : 'NON GIUDICATO: tasto assente' },
+      info: o.tasto ? `testimone ${J(g.lm)} · velo ${g.velo} · ${g.passo == null ? 'passo NON GIUDICATO' : g.passo + ' ms/minuto (media ' + g.media + ')'} (minuti ${g.min0}→${g.minScena}) · tratti ${g.tratti} · per minuto ${J(g.minuti)}` : 'NON GIUDICATO: tasto assente' },
   ];
   if (fischio) righe.push({ k: 'fischio finale e registrata', ok: !!g.finita && !!g.registrata, info: `finita ${!!g.finita} al ${g.minMax}' · registrata ${!!g.registrata}${g.ultimo ? ' · schermata: ' + g.ultimo : ''}` });
   righe.push({ k: 'errori di pagina', ok: !(o.errs || []).length && !o.err, info: J([o.errs, o.err || null]) });

@@ -31,7 +31,12 @@ import { misura214 } from './sonda-214.mjs';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 const TEL = { width: 375, height: 667 }, PC = { width: 1366, height: 768 };
 const A = await misura214(browser, port, { viewport: TEL, finale: true });
-const B = await misura214(browser, port, { viewport: PC, finale: true, trasferta: true });
+/* [giro 3068] su PC una coppia di foto costa piu' di un secondo e la serie passa in 3-6 campioni (runner di GitHub: 3). RIPETIZIONE DICHIARATA:
+   se i campioni non bastano si gioca un'altra serie, fino a tre in tutto, e i conti si SOMMANO: un difetto in una qualunque delle serie resta
+   nel totale (il minimo richiesto e le soglie non cambiano). */
+const unisci = (a, b) => { const o = { ...b }; for (const k of Object.keys(b)) { if (/^diffMax/.test(k)) o[k] = a[k] == null ? b[k] : b[k] == null ? a[k] : Math.max(a[k], b[k]); else if (/^(diffMin|bianchi)/.test(k)) o[k] = b[k] ?? a[k]; else if (typeof b[k] === 'number' && typeof a[k] === 'number') o[k] = a[k] + b[k]; else if (Array.isArray(b[k])) o[k] = [...new Set([...a[k], ...b[k]])]; }
+  if (!(a.dopo && a.dopo.ph === 'ceremony')) { o.dopo = a.dopo; o.dopoSx = a.dopoSx; o.dopoDx = a.dopoDx; } return o; };
+let B = null; for (let k = 0; k < 3; k++) { const x = await misura214(browser, port, { viewport: PC, finale: true, trasferta: true }); B = B ? unisci(B, x) : x; B.serieGiocate = k + 1; if (B.campioni >= 5 && B.pixelGiudicati >= 3 && B.pixelLuceGiudicati >= 3 && B.giudicati216 >= 5 && B.serieDiverse >= 1) break; }
 const C = await misura214(browser, port, { viewport: TEL, finale: true, rosso: true });
 const D = await misura214(browser, port, { viewport: TEL, finale: true, trasferta: true });
 const E = await misura214(browser, port, { viewport: TEL, finale: true, trasferta: true, rosso216: true });

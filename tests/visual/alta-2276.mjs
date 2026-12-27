@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 const braccio = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'g2276-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: '1', CPM_AZ: '0', CPM_SEC: '5', CPM_ESITO: 'success', CPM_TOD: 'night', CPM_OGNI: '0', CPM_CEL: 'arms_up', CPM_HEAT: '0',
-    CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_G1700W', CPM_FLAGS: '__CPM_OST2276' + (rosso ? ',__CPM_NO_G2276' : '') } });
+    CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_G1700W', CPM_FLAGS: '__CPM_OST2276,__CPM_NO_G2971'/* [giro 3118] il 2971 non disegna il compagno provocato accanto alla camera, e il 2276 non lo vedeva piu' */ + (rosso ? ',__CPM_NO_G2276' : '') } });
   p.on('exit', () => { let W = []; try { W = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const Y = W.filter(q => q.t >= 1.6 && q.z).map(q => q.cy).sort((a, b) => a - b); ok({ n: Y.length, quota: Y.length ? +Y[Y.length >> 1].toFixed(2) : null }); }); });
 const [V, R] = await Promise.all([braccio(0), braccio(1)]), okV = V.n >= 12 && V.quota < 1.9, okR = R.n >= 12 && R.quota >= 3;

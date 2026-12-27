@@ -27,7 +27,7 @@ const mkSave = () => ({ phase: 'career', player: { name: 'Lotteria Probe', natio
   stats: { 'velocità': 80, tecnica: 79, fisico: 78, 'mentalità': 80, tiro: 82, passaggio: 79, dribbling: 81, posizionamento: 80 },
   form: 70, fatigue: 10, morale: 68, contract: { duration: 3, wage: 12000, expiresAtSeason: 7 } } });
 
-async function braccio(schermo, rossi, foto, cpu = +(process.env.CPM_CPU || 1)) {
+async function braccio(schermo, rossi, foto, cpu = +(process.env.CPM_CPU || 1), radi = 0) {
   const pg = await browser.newPage({ viewport: SCHERMI[schermo] }); await installCdnRoutes(pg);
   const errs = []; pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await pg.addInitScript(([sv, r]) => { window.__CPM_GLB = true; window.__CPM_SO191 = [];
@@ -43,16 +43,19 @@ async function braccio(schermo, rossi, foto, cpu = +(process.env.CPM_CPU || 1)) 
   await pg.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false));
   await pg.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   if (cpu > 1) { const cdp = await pg.context().newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
+  /* [giro 3133] FOTOGRAMMI RADI: la scheda grafica lenta consegna un fotogramma ogni `radi` ms mentre gli orologi della pagina corrono (runner del treno: 3 campioni
+     per rigore). La CPU rallentata da sola non lo produce sul banco: qui si provoca ritardando ogni requestAnimationFrame. */
+  if (radi) await pg.evaluate(ms => { const R = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => setTimeout(() => R(f), ms); }, radi);
   await pg.evaluate(() => { window.__CPM_SO_FORCE && window.__CPM_SO_FORCE(); const C = (window.__CPM_C191 = []); const t0 = performance.now();
     /* [giro 567] si leggono TUTTI i fotogrammi disegnati (numerati dal testimone), non l'ultimo al momento del campione: a fotogrammi lenti
        due fotogrammi possono cadere fra due campioni. Il nero viene dal testimone (stesso commit del 3D) quando c'e', altrimenti dal DOM. */
     let ult = 0; window.__CPM_C191T = setInterval(() => { const W = window.__CPM_SO191 || []; if (C.length > 4000) return; const dom = !!document.querySelector('[data-cpm="stacco191"]');
       for (const w of W) { if (!(w.n > ult)) continue; ult = w.n;
         C.push({ t: +(performance.now() - t0).toFixed(0), key: w.key, u: w.u, sh: w.sh, ang: w.ang, altri: w.altri.length, gkT: w.gkT, st: w.st != null ? (w.st || dom && w === W[W.length - 1]) : dom }); } }, 50); });
-  const scatti = []; let ultimaK = null; const fatti = new Set(); const t0 = Date.now();
-  while (Date.now() - t0 < 60000) {
+  const scatti = []; let ultimaK = null, visto = 0; const fatti = new Set(); const t0 = Date.now();
+  while (Date.now() - t0 < (cpu > 1 || radi ? 100000 : 60000)) {
     const s = await pg.evaluate(() => { const C = window.__CPM_C191 || []; return { c: C[C.length - 1] || null, ph: window.__CPM_PHASE && window.__CPM_PHASE() }; });
-    if (s.ph && s.ph !== 'shootout' && Date.now() - t0 > 5000) break;
+    if (s.ph === 'shootout') visto = 1; if (s.ph && s.ph !== 'shootout' && Date.now() - t0 > (visto ? 5000 : 45000)) break;/* [giro 3133] a CPU x6 la serie puo' aprirsi dopo 5 s: usciva prima di cominciare, 0 cambi */
     const c = s.c;
     if (foto && c && c.key != null && c.key >= 1 && c.key <= 2) {
       const ur = c.u - c.sh; const tag = (nome) => `${foto}/${schermo}-${rossi.length ? 'rosso' + rossi.join('') : 'verde'}-r${c.key}-${nome}.png`;
@@ -78,7 +81,7 @@ async function braccio(schermo, rossi, foto, cpu = +(process.env.CPM_CPU || 1)) 
     return { k, campioni: S.length, stacco, angMax: fermo.length ? Math.max(...fermo.map(c => c.ang)) : null, nFermo: fermo.length, primo,
       portiereAltro: tiro.filter(c => c.altri > 0).length, nTiro: tiro.length, finito }; }).filter(x => x.finito);
   if (process.env.CPM_DUMP) for (const x of cambi) if (!x.nFermo) console.log('DUMP r' + x.k + ' ' + C.filter(c => c.key === x.k).slice(0, 40).map(c => `${c.t}:${c.st ? 'N' : '-'}${(c.u - c.sh).toFixed(2)}`).join(' '));
-  return { schermo: schermo + (cpu > 1 ? ' cpu×' + cpu : ''), rossi: rossi.join(''), errs: errs.length, cambi, scatti };
+  return { schermo: schermo + (cpu > 1 ? ' cpu×' + cpu : '') + (radi ? ' radi ' + radi + ' ms' : ''), rossi: rossi.join(''), errs: errs.length, cambi, scatti };
 }
 
 const giudica = (r) => { const g = r.cambi; const n = g.length;
@@ -112,6 +115,10 @@ if (!process.env.CPM_NO_LENTO) {
   const rL = await braccio('pc', ['567'], null, 6); stampa(rL); const gR = giudica(rL);
   const vistoL = gR.n >= 3 && gR.fermoDiretto < gR.n;
   esiti.push(`${vistoL ? '✅' : '❌'} rosso __CPM_NO_G567 (${rL.schermo}): ${vistoL ? 'il difetto si vede' : 'rosso NON visto'} (fermo diretto ${gR.fermoDiretto}/${gR.n})`); ok = ok && vistoL; }
+/* [giro 3133 PO-3360] FOTOGRAMMI OGNI 0,8 s: ogni cambio deve mostrare comunque il suo nero (misurato: 6/6, rosso __CPM_NO_G3133 2/6). */
+{ const v = await braccio('pc', [], null, 1, 800), r = await braccio('pc', ['3133'], null, 1, 800); stampa(v); stampa(r); const a = giudica(v), z = giudica(r);
+  const pa = v.errs === 0 && a.n >= 3 && a.stacco === a.n, pz = z.n >= 3 && z.stacco < z.n; ok = ok && pa && pz;
+  esiti.push(`${pa ? '✅' : '❌'} verde ${v.schermo}: stacco ${a.stacco}/${a.n}`, `${pz ? '✅' : '❌'} rosso __CPM_NO_G3133: ${pz ? 'il difetto si vede' : 'rosso NON visto'} (stacco ${z.stacco}/${z.n})`); }
 for (const c of ['B', 'C', 'D']) { const r = await braccio('telefono', [c]); stampa(r); const g = giudica(r);
   const visto = g.n >= 3 && (c === 'B' ? g.stacco === 0 : c === 'C' ? g.sguardoOk < g.n && g.sguardoNG === 0 : g.portiereOk < g.n && g.portiereNG === 0);
   esiti.push(`${visto ? '✅' : '❌'} rosso __CPM_NO_G191${c}: ${visto ? 'il difetto si vede' : 'rosso NON visto'} (${JSON.stringify(g)})`); ok = ok && visto; }

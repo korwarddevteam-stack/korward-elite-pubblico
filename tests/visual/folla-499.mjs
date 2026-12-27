@@ -30,7 +30,7 @@ async function pagina(o) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'night'; window.__CPM_STADIUM_TPL_FORCE = 'moderno_it'; window.__CPM_STADIUM_CAP_FORCE = o.crowd.capacity;
-    window.__CPM_CROWD_OVERRIDE = o.crowd; if (o.soglia) window.__CPM_FOLLA499_SOGLIA = o.soglia; for (const k of o.no || []) window[k] = 1; }, { crowd: CROWD, ...o });
+    window.__CPM_CROWD_OVERRIDE = o.crowd; if (o.soglia) window.__CPM_FOLLA499_SOGLIA = o.soglia; window.__CPM_TETTO3081 = 3;/* [giro 3081] qui il campo 2D non torna mai: si prova il ripiego dentro la scena */ for (const k of o.no || []) window[k] = 1; }, { crowd: CROWD, ...o });
   await openMatch(page, port, { skipLoadAll: true, name: 'Folla499', query: o.query || null }); await sleep(800);
   await page.evaluate(() => window.__CPM_FORCE_SIT(13, true)); await sleep(3000);
   const a = await leggi(page); let z = a;

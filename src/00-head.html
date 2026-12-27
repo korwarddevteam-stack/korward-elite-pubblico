@@ -109,7 +109,10 @@ if(mm)w.matchMedia=function(q){if(/prefers-reduced-motion\s*:\s*reduce/.test(Str
         (performance.getEntriesByType('resource')||[]).forEach(function(x){if(x.name&&x.name.indexOf(o)===0)u.push(x.name.split('#')[0]);});
         sw.postMessage({tipo:'cpm-cache',urls:u});}catch(_e){}};
       /* subito se controlla gia', altrimenti al primo controllo; e di nuovo dopo 60 s (i GLB dell'intro arrivano dopo il «load») */
-      if(navigator.serviceWorker.controller)consegna();else navigator.serviceWorker.addEventListener('controllerchange',consegna);
+      /* [giro 3042 · PO-3269] anche a OGNI cambio di service worker, non solo al primo: dopo un aggiornamento il service worker nuovo
+         cancella la cache della versione di prima (pagina e file del gioco compresi) e, senza questa consegna, per il primo minuto la
+         pagina senza rete non si apriva (misurato: pagina d'errore del browser, anche col service worker della 757). Ritirata __CPM_NO_G3042. */
+      if(navigator.serviceWorker.controller){consegna();if(!window.__CPM_NO_G3042)navigator.serviceWorker.addEventListener('controllerchange',consegna);}else navigator.serviceWorker.addEventListener('controllerchange',consegna);
       setTimeout(consegna,60000);
     }catch(_e){}});
   }
@@ -405,7 +408,7 @@ html.cpm-riduci234 *,html.cpm-riduci234 *::before,html.cpm-riduci234 *::after{an
   //   Qui solo: rotazione messaggi (best-effort) + SNAP a 100% quando React monta (window._hide).
   var done=false,mi=0,mt=0;
   var lento1572=false,LENTI1572=["Rete lenta: stiamo ancora scaricando il gioco…","Il primo avvio è il più lungo: poi parte subito"];
-  mt=setInterval(function(){ if(done||!msg)return; mi=(mi+1)%MSGS.length; msg.style.opacity="0"; setTimeout(function(){ if(done)return; msg.textContent=MSGS[mi]; msg.style.opacity=""; },240); },1150);
+  mt=setInterval(function(){ if(done||!msg)return; mi=(mi+1)%MSGS.length; msg.style.opacity="0"; setTimeout(function(){ if(done||(lento1572&&!window.__CPM_NO_G3172))return;/* [giro 3172 PO-3399] il cambio in dissolvenza partito prima dei 15 s scriveva un messaggio calcistico SOPRA «Rete lenta» mezzo secondo dopo (misurato: 15,7 s «Rete lenta», 16,2 s «Gonfiamo i palloni…» fino a 18,7 s). Rosso window.__CPM_NO_G3172. */ msg.textContent=MSGS[mi]; msg.style.opacity=""; },240); },1150);
   window._hide=function(){
     if(done)return; done=true; try{clearInterval(mt);}catch(_e){}
     try{ if(fill){fill.style.animation="none";fill.style.transform="scaleX(1)";} if(pct){pct.style.animation="none";pct.style.setProperty("--sp3p","100");} }catch(_e){}

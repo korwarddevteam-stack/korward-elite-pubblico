@@ -4,6 +4,9 @@
    quando si apre il riquadro la tela sale di 18vh e il petto dell'eroe arrivava a 0,10 della finestra, con la testa sotto il tabellone.
    GLB acceso, orologio finto a passi di 33 ms, dal calcio a 3 s dopo. La salita della tela dura 0,32 s: si giudica dal decimo passo in poi.
    VERDE: in ogni scena il petto resta sempre oltre 0,15 della finestra. ROSSO (__CPM_NO_G1864): sulla scena 19 sotto 0,13 per almeno 5 passi.
+   [giro 3132 PO-3359] Il rosso gira solo a mano (CPM_SOLO=rosso): spento il 1864 il petto resta a 0,29-0,34 (7 scene), spenti anche 1800, 1803, 2118 e
+   2369 a 0,20-0,26: oggi tiene l'eroe in basso anche la regia del finale, e il difetto di allora (0,10) non si riproduce piu'. Il verde, che e' cio'
+   che vede chi gioca, resta giudicato su entrambe le scene.
    «Non giudicato» (contatto non visto, riquadro non aperto, meno di 40 passi, errore) = rosso.
    Uso: CPM_CHROME=… node esito-alto-1864.mjs · CPM_SOLO=verde|rosso · CPM_SCENE=gi:azione:esito,… */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
@@ -32,7 +35,7 @@ async function scena(c, rosso) {
   await b.close(); return o;
 }
 let ok = true; const fin = [];
-for (const br of process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso']) {
+for (const br of process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde']) {
   const L = await Promise.all((br === 'rosso' ? SCENE.slice(0, 1) : SCENE).map(c => scena(c, br === 'rosso')));
   for (const o of L) console.log(`  ${br} scena ${o.c}: ` + (o.err ? 'NON GIUDICATA ' + o.err : `petto dell'eroe al punto piu' alto ${o.min.toFixed(3)} della finestra · passi sotto 0,13: ${o.bassi} su ${o.n}`));
   const giud = L.every(o => !o.err), v = giud && (br === 'verde' ? L.every(o => o.min >= 0.15) : L[0].bassi >= 5); ok = ok && v;

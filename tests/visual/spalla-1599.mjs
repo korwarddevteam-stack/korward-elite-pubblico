@@ -11,7 +11,9 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function scena(gi, ak, rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night'; });
-  if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1599 = 1; });
+  /* [giro 3132 PO-3359] dal giro 2321 la chiusura e il contrasto vinti, dal 1690 il contrasto della famiglia «press» e dal 2379 la gamba scelta
+     dal lato del pallone hanno la loro clip in piedi: a spegnere il solo 1599 non torna piu' l'allungo. Il rosso spegne anche quelle tre. */
+  if (rosso) await page.addInitScript(() => { for (const g of [1599, 1690, 2321, 2379]) window['__CPM_NO_G' + g] = 1; });
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   const st = () => page.evaluate(() => +window.__CPM_SCENET || 0).catch(() => 0);
   await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi).catch(() => {});
@@ -23,7 +25,7 @@ async function scena(gi, ak, rosso) {
     for (const x of c) clip.add(x); await sleep(60); }
   const r = await page.evaluate(() => ({ tl: window.__CPM_TIMELINE ? (window.__CPM_TIMELINE().filter(e => e.type === 'ActionResolved').slice(-1)[0] || {}) : {}, g: window.__CPM_G1599 || null, v: window.__CPM_VAR23 || {} })).catch(() => ({ tl: {}, g: null, v: {} }));
   await page.close();
-  const nomi = new Set([...clip, ...Object.values(r.v).flatMap(o => Object.keys(o))]);
+  const nomi = new Set([...clip, ...Object.values(r.v).flatMap(o => Object.keys(o))].filter(Boolean).map(n => String(n).split('~')[0]));/* «~m» = la stessa clip allo specchio (gamba dal lato del pallone, giro 2379) */
   return { gi, lbl: r.tl.label, ok: r.tl.ok, contr: nomi.has('contrasto582'), allu: nomi.has('allungo582'), g: !!(r.g && r.g.length), nomi: [...nomi].join(',') };
 }
 let verde = true, rosso = true;

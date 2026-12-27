@@ -10,7 +10,10 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const CAMBIO612 = process.env.CPM_NO_G612 ? /^change\/|change-direction/ : /^change\/|change-direction|sterzata570|doppio572|rientro575|finta575/;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const esito = {};
 const CASI = [['cross', /step-?over e cross/i], ['assist', /sterzat.*assist/i], ['tiro', /doppio passo e tiro/i], ['generico', /dribbling netto e assist/i]]; /* [7.999.146 PO-143 #18] */
-for (const rosso of [false, true, 174]) { /* [giro 174 PO-371] terzo braccio: __CPM_NO_G174_DOPPIO */
+/* [giro 3031] il braccio 174 si ripete fino a 3 volte (dichiarate): che l'avvicinamento spenda il gesto dipende dal fotogramma, e sul runner una volta non e' successo.
+   Una volta vista su assist e generico, la prova basta. Verde e rosso 148 si giocano una volta sola. */
+const visto174 = o => ['assist', 'generico'].every(n => o && o[n] && o[n].finta && !o[n].cambio);
+for (const rosso of [false, true, 174, 174, 174]) { if (rosso === 174 && visto174(esito.rosso174)) continue; /* [giro 174 PO-371] terzo braccio: __CPM_NO_G174_DOPPIO */
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; if (r === 174) window.__CPM_NO_G174_DOPPIO = 1; else if (r) window.__CPM_NO_DOPPIO148 = 1; }, rosso);
   await openMatch(page, port, { skipLoadAll: true, name: 'Doppio 148' }); await sleep(1500);

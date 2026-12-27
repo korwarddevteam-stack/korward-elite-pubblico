@@ -51,7 +51,7 @@ async function scene(p, ms, ogni = 5000, cb = null) { const t0 = Date.now(); let
 
 async function braccio(nome) {
   const rosso = nome === 'lento-rosso' || nome === 'libero-rosso' || (ROSSO && (nome === 'lento' || nome === 'ritorno')); const freno = /^lento/.test(nome) ? FRENO : 1;/* «libero»/«libero-rosso»: senza freno, solo misura (dichiarata, non giudicata) */
-  const init = { __CPM_PRESENT: 1, __CPM_T196ON: 1, __CPM_TOD: 'night', __CPM_ADATTA547: 1, ...(rosso ? { __CPM_NO_G547: 1 } : {}), ...(nome === 'fluido' ? { __CPM_FT547: 1 / 60 } : {}) };
+  const init = { __CPM_PRESENT: 1, __CPM_T196ON: 1, __CPM_TOD: 'night', __CPM_ADATTA547: 1, __CPM_NO_G3045: 1/* il gradino a 0,75 e il conto del processore li giudica pixel-3045 */, ...(rosso ? { __CPM_NO_G547: 1 } : {}), ...(nome === 'fluido' ? { __CPM_FT547: 1 / 60 } : {}) };
   const r = { braccio: nome, freno, rosso };
   const A = await apriCarriera166({ vp: { width: 412, height: 915 }, mobile: true, init, glb: true, nome: 'Fluidita Quattro' }); const p = A.page; const cdp = await A.ctx.newCDPSession(p);
   try {

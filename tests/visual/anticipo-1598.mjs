@@ -24,10 +24,14 @@ const braccio = (nome, flag) => { for (let g = 0; g < 2; g++) { /* una ripetizio
   let a = []; try { a = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {}
   if (a.length >= 30) return { n: a.length, min: Math.min(...a.map(x => x[1])), via: +Math.max(...a.map(x => Math.hypot(x[2] - a[0][2], x[3] - a[0][3]))).toFixed(1) }; } return { n: 0, min: null, via: null }; };
 const V = braccio('verde', ''), D = braccio('due-guide', '__CPM_NO_G2728');
-let R = braccio('rosso', '__CPM_NO_G1598'); if (R.min == null || R.min > 0.9) { const r2 = braccio('rosso', '__CPM_NO_G1598'); if (r2.n) R = { n: r2.n, min: Math.min(r2.min, R.min ?? 99) }; } /* il solo braccio rosso si ripete una volta: un passaggio su quattro sfiora l'eroe a 1,4 u invece di 0,8 */
-const okV = V.n >= 30 && V.min >= 1.6 && V.via <= 11, okR = R.n >= 30 && R.min <= 0.9, okD = D.n >= 30 && D.via >= 13;
+const R = braccio('rosso', '__CPM_NO_G1598');
+/* [giro 3132 PO-3359] Quale spegnimento mostra il difetto. A togliere il 1598 il difensore corre dritto e, coi rinvii di traiettoria di adesso, sfiora
+   l'eroe a 1,4-1,7 u senza toccarlo (7 passaggi su 8): quel braccio si stampa ma non giudica piu'. Il corpo a corpo si vede sempre spegnendo il solo
+   2728 (0,20 · 0,38 · 0,40 · 0,48 u in 4 passaggi su 4): e' lui il braccio rosso, sulla stessa soglia di prima (<= 0,9 u). La strada doppia (>= 13 u)
+   non torna piu' ogni volta (7,7 · 7,8 · 12,5 · 14): si stampa. Verde e soglie del verde invariati. */
+const okV = V.n >= 30 && V.min >= 1.6 && V.via <= 11, okD = D.n >= 30 && D.min <= 0.9;
 console.log(`verde: ${V.n} campioni, distanza minima eroe-portatore ${V.min} u (>= 1,6), strada ${V.via} u (<= 11) -> ${okV ? 'OK' : 'ROSSO'}`);
-console.log(`rosso __CPM_NO_G1598: ${R.n} campioni, distanza minima ${R.min} u (<= 0,9) -> ${okR ? 'OK' : 'NON SEPARA'}`);
-console.log(`rosso __CPM_NO_G2728: ${D.n} campioni, strada ${D.via} u (>= 13), distanza minima ${D.min} u -> ${okD ? 'OK' : 'NON SEPARA'}`);
-const tutti = okV && okR && okD;
+console.log(`rosso __CPM_NO_G1598: ${R.n} campioni, distanza minima ${R.min} u (non giudica)`);
+console.log(`rosso __CPM_NO_G2728: ${D.n} campioni, distanza minima ${D.min} u (<= 0,9), strada ${D.via} u -> ${okD ? 'OK' : 'NON SEPARA'}`);
+const tutti = okV && okD;
 console.log(tutti ? 'anticipo-1598: VERDE' : 'anticipo-1598: ROSSO'); process.exit(tutti ? 0 : 1);

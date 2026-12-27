@@ -929,3 +929,110 @@ polo-2872 era rosso gia' sul ramo prima dei giri 2907-2908: il disegno nuovo del
 
 ### 2975-2976 riportati sulla 7.999.744 (26/12)
 Il conflitto in src/12 veniva dal giro 2921, tolto dalla 743: i due giri ora non ne dipendono piu' (niente cache degli abiti ne' della forma). Rimisurato: autista 1172→833 ms (x0,71) col solo 2975 spento, autista + felpa + maglia 1529→1100 (x0,72), rosso x1,00 e x0,98, impronte uguali su 39 trame. Verdi: abiti-2975, volti-parata-2716 (rosso una volta con cinque browser insieme, verde da solo), autista-2450, maniche-2014, mappa-unica, test:logic 81/0.
+
+## Giro 2977 · PO-3204 (26/12) — le braccia storte avevano una causa sola: l'omero corto
+
+Richiesta di Antonio (26/12): «Mi raccomando alle braccia sembrano sempre un po' storte in tutte le scene».
+
+**Causa misurata.** Su un corpo di 1,80 m la distanza spalla-gomito era 20,4 cm e quella gomito-polso 24,6 (rapporto 0,83; in una persona la parte alta e' la piu' lunga). Il gomito cadeva quasi sull'orlo della manica corta e ogni posa sembrava piegata nel punto sbagliato.
+
+**Correzione, in un punto solo.** `_omero2977` (src/11, al caricamento del modello, una volta): omero 26,5 cm (rapporto 1,08), ossa, tracce delle clip e carne del braccio insieme; l'orlo della manica corta resta dov'era. Vale per ogni corpo adulto, in partita e fuori. Rosso `__CPM_NO_G2977`.
+
+**Seguiti.** src/12: anelli delle maniche lunghe, riga e polsino della tuta rifatti attorno al gomito nuovo. src/16: gomiti dei seduti, braccio del presidente, abbraccio di coppia (polso 65 -> 45 gradi), saluto al matrimonio (gomito 50 -> 60), mano sinistra alla firma, mani del mister sulla scrivania 10 cm piu' avanti.
+
+**Occhio.** 44 scene guardate con la correzione. Giudizio di chi non sapeva quale fosse la nuova, su 10 coppie: 5 nuova (tre nette), 3 vecchia (ufficio, spiaggia, festa, tutte di poco), 2 pari; ha trovato il gomito a punta del mister in ufficio, poi corretto.
+
+**Guardiani.** Nuovo `omero-2977` (verde + rosso). Verdi: braccia-1875, polso-1878, applauso-1618, sciarpa-2777, seduto-1710, mani-firma-1882, firma-1617, mani-cosce-1884, braccia-vita-2570, oggetti-2774, gomito-1592, coppa-in-mano-1711, maniche-2014, maniche-1799, polo-2872, pieghe-maniche-2860, strisce-corpo, grembo-2869, ufficio-862, viso-ufficio-2507, mappa-unica, test:logic 81/0. In quattro bracci rossi e' stata aggiunta `__CPM_NO_G2977` (l'omero giusto da solo toglie parte del difetto di prima); braccia-1875 rosso oltre 75 invece che oltre 90, la stessa soglia del verde.
+`spalle-146`: la banda omero/statura era 0,10-0,13, cioe' il braccio corto; ora 0,135-0,165. Resta un campione dell'eroe in highlight a 2,256 (minimo 2,30), da riguardare.
+Rossi non legati a questo giro: `tuta-2091` (rosso uguale con `__CPM_NO_G2977`), `orlo-1586` (non riproduce il rosso neppure con l'omero vecchio).
+Non girati: gate completo, partita-vera, catena.
+Dopo l'unione con main: omero-2977, abiti-2975, firma-1617, volti-parata-2716 (da solo) verdi. `gesto-1224`: il braccio rosso 1224 spegne anche il 2977 e torna a cadere (0,062 m); il rosso della FESTA nello stesso script balla fra 74,5 e 79,6 gradi contro la soglia di 75: strumento instabile, da riparare.
+
+## Giro 2978 · PO-3205 (26/12) — la manica corta poggia sul braccio
+
+La foto di Antonio e' il selfie della festa nello spogliatoio («Foto nel diario»). Con l'omero giusto (2977) il braccio col telefono e' naturale; restava la manica, un tubo vuoto: sopra il braccio la stoffa stava 2,2 cm alta, sotto e davanti circa 1. In `_omero2977` (src/11) la parte di sopra dell'orlo scende fino a 0,6-1,0 cm. Rosso `__CPM_NO_G2978`, guardiano `manica-2978`.
+Verdi: manica-2978, omero-2977, selfie-2218, maniche-2014, polo-2872, strisce-corpo, mappa-unica. Non girati: gate completo, partita-vera.
+
+## Giri 2979-2980 · PO-3206/3207 (26/12) — il capitano dopo la coppa, i polsi di chi esulta
+
+- **2979** (src/12): nella premiazione il capitano, data la coppa, restava per circa mezzo secondo a braccia alzate nel vuoto (l'applauso partiva subito): mani a 1,46. Ora scendono lungo i fianchi (1,04) e applaude quando l'eroe alza la coppa. Rosso `__CPM_NO_G2979`, guardiano `capitano-2979`.
+- **2980** (src/11 e src/16): nelle clip di festa la mano alzata era piegata sul polso di 33-67 gradi per tutta la durata; ora 15-28. Una correzione al caricamento, vale per spogliatoio, curva, parata e tifosi. Nel selfie chi sta davanti applaude a mani basse: nessuna mano copre un viso. Rosso `__CPM_NO_G2980`, guardiano `polsi-festa-2980`.
+- `coppa-mani-191`: il suo braccio rosso (443) non cadeva piu' per le proporzioni nuove del 2977 (0,19 contro 0,20): aggiunta la bandiera 2977 a quel rosso, il verde non cambia.
+- Riviste a occhio: lite, notte in hotel, mercato, premiazione.
+- Verdi: capitano-2979, polsi-festa-2980, coppa-capitano-2122, braccia-premio-1713, passaggio-coppa-137, coppa-mani-191, selfie-2218, festa-vicino-2448, cerchio-2350, applauso-1582, cielo-1583, pugno-2021. Non girati: gate completo, partita-vera.
+
+
+### Dopo 2980: spalle-146 (solo controllo)
+Rosso rifatto da solo: 1 campione su 61 (eroe all'ingresso in campo) con omero/statura 0,1652 contro il tetto 0,165 messo al giro 2977.
+L'osso e' 0,147 della statura; la statura misurata si accorcia durante la corsa. Tetto portato a 0,17 (persona vera circa 0,18).
+Rifatto: verde, i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Il gioco non cambia.
+
+## Giro 2981 · PO-3208 (26/12) — braccia e mani dell'eroe quando esulta
+
+Antonio, guardando il video della campagna: «Occhio a braccia e mani, sembra offeso l'eroe». Le scene sono «GOOOL!» e «Lo stadio esplode». Causa nel gioco, non nel montaggio: l'urlo (`pugni577`) aveva mani aperte e gomiti larghi, dopo il gol partiva `fiato577` (mani sui fianchi, testa bassa), nell'abbraccio il braccio vicino al compagno restava appeso sul fianco e l'altro era dritto a mano aperta.
+
+- src/12: `K2981` (urlo a pugni raccolti, respiro dopo il gol a testa alta, applauso davanti al petto), dita chiuse (`_chiudi2981`, `_dita2981`), pugno alto a gomito piegato (`_pugno2677`), pugno al petto (`_petto2981`), mano attorno alla vita che si ferma a meta' schiena. La posa delle mani sui fianchi resta solo per chi ha sbagliato (`sconforto577`). Rosso `__CPM_NO_G2981`.
+- Guardiano nuovo `pugni-2981` (verde + `:rosso`).
+- Guardiani adattati: `abbraccio-1279` (nell'urlo il marcatore non alza piu' le braccia: si giudica il totale), `abbraccio-2676` (la mano dell'eroe non e' piu' dietro il compagno: la giudica pugni-2981), `fiato-2121` (accetta `sconforto577` dopo un errore); ai bracci rossi di `applauso-1582`, `capitano-2979`, `vita-2677`, `abbraccio-1279` si aggiunge la bandiera 2981.
+- Verdi: pugni-2981, coro-2679, festa-2678, braccia-tese-3008, fiato-2121, omero-2977, polsi-festa-2980, spalle-146, capitano-2979, applauso-1582, cielo-1583, esultanze-577, esultanze-637, rigore-reazione-1628, protesta-2124, aereo-2381, coppa-capitano-2122, coppa-in-mano-1711, spalle-2680, scambio-1025, mappa-unica, test:logic 81/0. I dieci da applauso-1582 a scambio-1025 sono stati girati prima dell'ultimo ritocco (altezza del pugno, mano alla vita).
+- Rossi che ci sono anche senza questo giro: `abbraccio-2676` (mano del compagno -0,08), `vita-2677` (sguardo dei compagni 39 con la bandiera spenta, soglia 35; piedi), `fiato-2683` (nessuna clip da giudicare).
+- Instabili: `abbraccio-1279` badge_tap (dipende da quali compagni arrivano: verde 4 volte su 6 qui, 5 su 8 sulla versione online, dove arriva a 0,45), `abbraccio-raccordo-2688` (il braccio rosso 2689 non e' caduto; il verde e' 0 e 0).
+- Non girati: gate completo, partita-vera.
+
+## Giri 2982-2983 · PO-3209, PO-3210 (Antonio 26/12 «Spingi di più … cura le scene 3d»)
+- Tutte le esultanze del catalogo riguardate da vicino, di notte, con la pesca imposta. A posto: braccia al cielo, corsa verso i compagni, corsa lunga, corsa sotto la curva, aeroplano, stemma, applauso, contenuta, pugni.
+- **2982, mani alle orecchie**: le mani stavano larghe e davanti al viso (punta delle dita fino a 49 cm dal centro della testa). Ora sono dietro le orecchie, dita in su, 18 cm al massimo. `_orecchie2982`, rosso `__CPM_NO_G2982`.
+- **2983, scivolata sulle ginocchia**: il riferimento a terra si prendeva al primo fotogramma del gesto, dentro la corsa coi piedi staccati (0,194): ginocchia a 13-15 cm dal prato. Ora la pelle tocca (da -0,3 a +2 cm). Rosso `__CPM_NO_G2983`.
+- Guardiano `esultanza-vicino-2982` (e `:rosso`). Verdi: ginocchia-1406, esultanze-577, aereo-2381, spalle-2680, applauso-1582, cielo-1583, pugni-2981, mappa-unica, test:logic 81/0. Rosso anche senza questi giri: il braccio rosso di scivolata-2684 (3,43 s). Non girati: gate completo, partita-vera.
+
+## Giri 3108-3111 (PO-3335-3338) · spogliatoio e festa visti da vicino
+Antonio 26/12 23:54 «cura le scene 3d». Filmate a passi di mezzo secondo tutte le versioni dello spogliatoio (mister, cerchio, capitano), della festa (secchio, cerchio, selfie) e la premiazione (a posto).
+- **3108** passo di chi cammina: 83 cm fra le caviglie alla velocità di una stanza, sembravano affondi. `_passoCorto3108` (src/16): gambe al 70% verso la posa in piedi, bacino +2,8 cm perché le suole restino a terra; ora 66 cm, piede d'appoggio 0,13 m/s. Rosso `__CPM_NO_G3108`.
+- **3109** chi posa il secchio, e chi ondeggiava le braccia, nella foto applaude: prima un braccio di traverso o la mano davanti al viso. Rosso `__CPM_NO_G3109`.
+- **3110-3111** sguardi: il festeggiato guarda davanti a sé finché l'acqua non lo tocca (36 → 2 gradi); nel selfie e nella foto i compagni guardano l'obiettivo (peggiore 77 → 31 gradi). Rosso `__CPM_NO_G3110`.
+- Guardiano `spogliatoio-vicino-3108` (+ `:rosso`), riga src/16.
+- Bracci rossi aggiornati (il verde non cambia): `fluidita-2224` spogliatoio (+3108), `gavettone-887` acqua (+3110).
+- Rossi già sulla base (rifatti sulla versione senza questi giri): `festa-1616` (tre motivi, il braccio che sfiora il secchio balla fra 1 e 6 cm da un giro all'altro). `gavettone-895`: verde passa, il suo secondo rosso (`rosso1500`) è cieco; non rifatto sulla base. Non girati: gate completo, partita-vera.
+
+## Giri 3112 e 3123 (PO-3339 e PO-3350) · zona mista e colloquio col mental coach
+Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala stampa.
+- **3112** zona mista: col braccio lungo il giusto (giro 2977) la mano del giornalista era rimasta al posto di prima, gomito 111 gradi e polso piegato di 37-41. Ora il braccio si tende: gomito ~133, polso ~22. Rosso `__CPM_NO_G3112`. `zona-mista-2048` (era rosso dal 2977): la fascia dell'omero segue la misura nuova (0,13-0,165 della statura), quella del polso non cambia; `orlo-2049` di nuovo verde.
+- **3123** mental coach: ginocchia in fuori 14 → 5 gradi, piede 25 → 7 (`_strette3123`, prima di posare le mani; vale per chiunque si sieda nelle scene di `StaffStage2576`, notte, riunione e mercato compresi); via il lembo strappato dei pantaloni sul fianco (`_seduta2804`) e il piede della sedia che bucava il sedile. Rosso `__CPM_NO_G3123`, guardiano `gambe-sedute-3123`.
+- Guardiani aggiornati: `seduti-2902` (il suo rosso con le gambe di prima, il riquadro guardava quella coscia), `grembo-2869` (giudica la stoffa a gambe aperte, il caso in cui si vede: a gambe raccolte restano pochi punti di bordo).
+
+## Giri 3124-3126 (27/12): parata, scuola calcio, vita privata viste da vicino
+
+- **3124 / PO-3351, parata.** Le ombre sotto le scarpe (giro 2900) ricordavano la quota del pavimento nel mondo, ma il ponte del pullman oscilla: sparivano sotto il ponte o coprivano le scarpe. Ora la quota è ricordata rispetto all'oggetto. Misura: da −10,2..14,1 cm a 1,4-1,5 cm. Rosso `__CPM_NO_G3124`, guardiano `ombre-pullman-3124`.
+- **3125 / PO-3352, scuola calcio.** La bambina col pugno in alto aveva le ginocchia piegate di 29 gradi e di profilo sembrava seduta: gambe e bacino ora vengono dalla clip in piedi, 14 gradi al massimo. Rosso `__CPM_NO_G3125`, guardiano `gambe-bimbi-3125`.
+- **3126 / PO-3353, figlio dell'eroe e bambini in reparto.** I pantaloni lunghi erano calzoncini sopra una calzamaglia: gradino al ginocchio, due fessure con la pelle, denti di stoffa sulle scarpe. Ora la gamba prende la larghezza dei calzoncini sopra l'orlo, che le rientra sotto (orlo fuori dalla gamba: da 2,6 a 0,3 cm), con una stoffa e una luce sole. Rosso `__CPM_NO_G3126`, guardiano `calzoni-figlio-3126`. `dettagli-2053` e `revisione-1775` cercavano la gamba per nome del materiale: ora anche per etichetta `gamba3126`.
+- Verdi: i tre guardiani nuovi, orme-2900, figlio-2575, dettagli-2053, bimbo-1108, bimbo-1109, bimbi-pelle-1880, scuola-1770, ospedale-1170, ospedale-1772, arrivo-2447, parata-bus-2625, mappa-unica, test:logic 81/0; revisione-1775 (verde 15/15, rosso 0/15).
+- Rosso già sulla base: scuola-1172 (solo la voce dei fotogrammi: 25 contro 31,3 sulla versione di prima, 24,3 contro 28,7 qui).
+- Non girati: gate completo, partita-vera.
+
+## Giro 3127 · PO-3354 — la consegna della fascia e gli applausi (richiesta di Antonio 26/12 23:54 «cura le scene 3d»)
+- Difetti (src/16): dopo lo stacco il vecchio capitano finiva dove passa la telecamera, che per circa due secondi mostrava l'interno della sua maglia; la «C» della fascia era capovolta; l'eroe in piedi teneva le mani davanti ai calzoncini; chi applaudiva non batteva mai le mani (clip `sit-clap`: un pugno in aria e l'altra mano sulla pancia, mani mai a meno di 29 cm; `rohr-standing-clapping`: mani ferme a 13-15 cm).
+- Ora: capitano dal lato senza fascia; «C» dritta; braccia lungo i fianchi (`_lungo3127`); applauso guidato da `_applauso1712` (`BATTE3127`/`MANI3127`), anche nello spogliatoio prima della partita. Rosso `__CPM_NO_G3127`.
+- Guardiano `fascia-vicino-3127` (verde e rosso): telecamera dal corpo piu' vicino 99 cm (8 col rosso), mani dell'eroe a 29 cm dal centro (9), battono le mani 6 persone capitano compreso (0).
+- Verdi: fascia-434, spogliatoio-vicino-3108, seduti-2902, orme-2900, gesti-884, sguardo-891, cerchio-2350, mappa-unica, test:logic 81/0. Girati insieme ad altri, fascia-434, gesti-884, sguardo-891 e cerchio-2350 erano rossi: da soli sono verdi.
+- Rossi anche senza questo giro: `spogliatoio-1026` (cade solo il braccio rosso: 6,3 cm sulla base, 7,6 qui, soglia 8; il verde passa a 0 cm) e `ritmo-2051` (pullman e autografi, durate). Non girati: gate completo, partita-vera.
+
+## Giro 3150 · PO-3377 — chi applaude batte le mani, in tutte le scene (Antonio 26/12 23:54 «cura le scene 3d»)
+- **Difetto.** Nelle scene estive i compagni e il preparatore «applaudivano» coi palmi aperti sulla pancia (altezza 0,21-0,25 della statura sopra il bacino, un contatto o due in 2 s). Stessa clip, stesso difetto in accademia (eroe e bambini), murale, campetto, contestazione, autografi, ritorno in campo.
+- **Correzione.** Una sola, in `_spalle146` (src/12): chi ci passa `petto` e' chi applaude con quelle clip, e riceve il gesto vero `_applauso1712`, ognuno col suo tempo; entra ed esce in 0,35 s, quindi chi smette non scatta. I bambini lo prendono dal corpo nascosto che li guida, con le mani piu' larghe di 3,6 cm per lato (senza si attraversavano). Fuori: la serata di presentazione (`no3150`), che ha gia' il suo applauso. Rosso `__CPM_NO_G3150`.
+- **Misura** (palmi, ultimi 2 s, in % della statura): da 8-32 a mani basse a 5-44 davanti al petto, 4-5 battute.
+- Guardiano `applausi-3150` (spiaggia, preparazione, accademia, murale; verde e rosso), riga src/12.
+- Riguardate a occhio: spiaggia, accademia, murale, campetto, contestazione, festa, autografi, presentazione.
+- Verdi: applausi-3150, fascia-vicino-3127, murale-piedi-2874, gente-2580, campetto-2816, contesta-2808, estate-2950 (alla seconda: la prima e' caduta su «Salta» nella scena del padre, come una corsa sulla versione di prima), estate-2951, autografi-883 (3 corse su 5: una a banco carico senza corpi, una sulla mediana della pelle), polsi-festa-2980, spalle-146, mappa-unica, test:logic 81/0.
+- Rossi: `applauso-1618` (stessi numeri 2,1/11,5 cm sulla versione di prima) e `autografi-1613` (mani sulla faccia, stesso esito sulla versione di prima). `festa-882`: solo la pozza d'acqua (0,25-0,42 contro 0,30), che dipende dai fotogrammi del banco; non rifatto sulla versione di prima.
+- Non giudicato: ritiro-701 (oltre 9 minuti col banco carico). Non girati: gate completo, partita-vera.
+
+## Giro 3151 · PO-3378 — la lite nello spogliatoio: via le mani giunte davanti ai calzoncini
+- **Difetto.** I due che litigano petto a petto (e chi li separa) partivano dalla posa di `idle`, con le mani una sull'altra davanti ai calzoncini: 37-39 cm fra le nocche.
+- **Correzione** (src/16, `AMB2576.lite`): la posa ferma di tutti e cinque passa da `_lungo3127` (braccia lungo i fianchi). Ora 62-88 cm. Rosso `__CPM_NO_G3151`, guardiano `lite-mani-3151` (verde e rosso), riga src/16.
+- Riguardate da vicino e lasciate cosi': ritorno in campo, addio.
+- Verdi: lite-mani-3151, lite-2809, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.
+
+## Giro 3152 · PO-3379 — chi aspetta in piedi ha le braccia lungo i fianchi (contestazione, murale)
+- **Come l'ho trovato.** Dopo la lite ho contato in 37 scene chi sta in piedi con le mani giunte in basso (nocche a meno di 42 cm, sotto la cintura, oltre il 25% del tempo): contestazione 7 su 7 (eroe compreso), murale 5 su 6. Nell'infermeria il medico ascolta con le mani davanti al camice: lasciato, e' un gesto naturale. La parata non e' stata misurata (tempo scaduto sul banco), sorteggio, aereo, gala' e riunione non hanno corpi interi in piedi leggibili dalla sonda.
+- **Correzione** (src/16): `_giu3152` (= `_lungo3127`) sulla posa ferma. Ora 0 su 13. Rosso `__CPM_NO_G3152`, guardiano `mani-attesa-3152` (verde e rosso), riga src/16.
+- Verdi: mani-attesa-3152, contesta-2808, murale-piedi-2874, applausi-3150, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera.

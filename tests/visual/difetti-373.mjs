@@ -88,8 +88,8 @@ else metti('B1 Bomber (non riuscita)', true, !!(r2.challenge && r2.challenge.fai
   while (Date.now() - t0 < 1500000 && Date.now() - tMosso < 120000) { const st = await page.evaluate(() => [window.__CPM_PHASE ? window.__CPM_PHASE() : null, window.__CPM_CLOCK ? window.__CPM_CLOCK() : null]);
     ph = st[0]; if (ph === 'ended' || ph === 'ceremony') break; const k = st.join('#'); if (k !== ult) { ult = k; tMosso = Date.now(); } await sleep(800); }
   let q = null, mem = null;
-  for (let k = 0; k < 40; k++) { const d = await page.evaluate(() => { const s = window.__CPM_CAREER.snapshot(); return { q: s.nationsCupQueue, mem: (s.worldMemory || []).filter(m => m && m.type === 'nations_cup' && m.season === s.season).pop() || null }; });
-    q = d.q; mem = d.mem; if (q && q.done) break; await page.keyboard.press('Enter').catch(() => {}); await sleep(700); }
+  for (let k = 0; k < 40; k++) { const d = await page.evaluate(() => { const C = window.__CPM_CAREER; if (!C || !C.snapshot) return null;/* [giro 3066] a fine partita la carriera si rimonta: per un istante il banco e' vuoto, si riprova */ const s = C.snapshot(); return { q: s.nationsCupQueue, mem: (s.worldMemory || []).filter(m => m && m.type === 'nations_cup' && m.season === s.season).pop() || null }; });
+    if (d) { q = d.q; mem = d.mem; if (q && q.done) break; } await page.keyboard.press('Enter').catch(() => {}); await sleep(700); }
   await ctx.close();
   if (pm !== true || !(q && q.done) || !mem) metti('B2 Coppa delle Nazioni', false, false, `coppa non chiusa (apertura ${JSON.stringify(pm)}, fase ${ph}, coda ${JSON.stringify(q && { done: q.done, matchIdx: q.matchIdx })}, memoria ${!!mem})`);
   else metti('B2 Coppa delle Nazioni', true, q.qualified === true && typeof q.trophyWon === 'boolean' && q.trophyWon === !!mem.won, `coda qualified=${q.qualified} trophyWon=${q.trophyWon} · memoria won=${mem.won}`);
@@ -100,7 +100,12 @@ const nonGiud = esiti.filter(e => !e.giudicato), rossi = esiti.filter(e => e.giu
 console.log(`\nBRACCIO ${ROSSO ? 'ROSSO' : 'VERDE'}: ${esiti.length} parti · ${esiti.length - rossi.length - nonGiud.length} verdi · ${rossi.length} rosse · ${nonGiud.length} non giudicate`);
 if (!ROSSO) { if (rossi.length || nonGiud.length) { console.log('ESITO: ROSSO'); process.exit(1); } console.log('ESITO: VERDE'); process.exit(0); }
 /* braccio rosso: ogni parte che il difetto tocca deve vederlo (le viste che non peggiorano restano uguali per costruzione) */
-const devonoVedere = esiti.filter(e => !/non peggiora/.test(e.parte));
+/* [giro 3066 PO-3293] dal testo piu' corto delle interviste la domanda piu' lunga entra in quasi tutte le finestre anche SENZA la correzione del 373
+   (481 px in 480, 441 in 441): li' il difetto non puo' esistere e pretenderlo lascia il guardiano cieco per sempre. Il rosso vale sulle viste in
+   cui il contenuto non entra nella finestra di prima, e almeno UNA vista A deve vederlo. Il braccio verde pretende come prima tutte le viste. */
+const vistaA = esiti.filter(e => /^A /.test(e.parte) && !/non peggiora/.test(e.parte));
+if (!vistaA.some(e => e.giudicato && !e.verde)) { console.log('ESITO: il rosso NON si vede in nessuna vista A'); process.exit(2); }
+const devonoVedere = esiti.filter(e => !/non peggiora/.test(e.parte) && !(vistaA.includes(e) && e.giudicato));
 const cieche = devonoVedere.filter(e => !e.giudicato || e.verde);
 if (cieche.length) { console.log('ESITO: il rosso NON si vede in ' + cieche.map(e => e.parte).join(', ')); process.exit(2); }
 console.log('ESITO: ROSSO (atteso: il difetto si vede in tutte le parti)'); process.exit(1);

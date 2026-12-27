@@ -17,7 +17,7 @@ const m = S18.match(/const _no192=([^;]+);\s*const _pool=INTERVIEW_QS\.filter\((
 if (!m) { console.log('❌ conferenza-192: filtro non trovato in src/18'); process.exit(1); }
 const pool = (rosso, player, derby) => { const window = rosso ? { __CPM_NO_DERBY192: 1 } : {};
   const _no192 = new Function('window', 'return ' + m[1])(window);
-  return QS.filter(new Function('_no192', 'player', 'derby', 'return ' + m[2])(_no192, player, derby)); };
+  return QS.filter(new Function('_no192', 'player', 'derby', 'temaChiusoSett2850', 'return ' + m[2])(_no192, player, derby, () => false)); };/* [giro 3059] temaChiusoSett2850 (giro 2850, src/07): qui nessuna storia e' chiusa */
 const DERBY = q => /quasi un derby/.test(q.q);
 const casi = [['Primavera, nessun derby', { proStatus: 'u18', isU18: true }, null], ['Primavera, derby', { proStatus: 'u18', isU18: true }, { name: 'D' }],
   ['pro, nessun derby', { proStatus: 'pro' }, null], ['pro, derby', { proStatus: 'pro' }, { name: 'D' }]];

@@ -5,7 +5,7 @@
    dei 915 del telefono), corpi accesi, due bracci su pagine nuove: verde e rosso (window.__CPM_NO_G1173 = sedili a scatola, vetro senza
    telaio, prato a macchie, sacca a palla, palazzina a scatola). Misure a 10 s (la camera e' arrivata):
    (A) testimone __CPM_BC876W.bordo1173: 6 sedili a guscio e almeno 40 pezzi aggiunti (rosso: assente);
-   (B) DETTAGLIO sulla panchina (righe 48-80%, colonne 35-100%: sedili, profili, borracce) e sul prato davanti (righe 88-99%): gradiente medio
+   (B) DETTAGLIO sulla panchina (righe 48-80%, colonne 35-100%: sedili, profili, borracce) e sul prato davanti (righe 88-99%, colonne 42-100%: senza le scarpe del mister): gradiente medio
        di luminanza, verde almeno SOGLIA_B volte il rosso;
    (C) i corpi ci sono tutti come nel rosso;
    (D) COSTO: chiamate di disegno verde <= rosso; fotogrammi (il migliore di quattro finestre da 3 s) verde >= 0,85 x rosso; texture entro
@@ -41,7 +41,7 @@ async function braccio(rosso) {
   const f = new URL(rosso ? 'rosso.png' : 'verde.png', OUT).pathname;
   await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 412, height: 421 } });
   const png = PNG.sync.read(fs.readFileSync(f));
-  const R = { rosso, mont: m, panchina: gradiente(png, 0.48, 0.80, 0.35, 1), prato: gradiente(png, 0.88, 0.99) };
+  const R = { rosso, mont: m, panchina: gradiente(png, 0.48, 0.80, 0.35, 1), prato: gradiente(png, 0.88, 0.99, 0.42, 1)/* [giro 3161] solo erba: le scarpe del mister (bianche e nere, uguali nei due bracci) alzavano anche il rosso */ };
   Object.assign(R, await page.evaluate(async () => { const S = window.__CPM_BC876W || {}; const fin = []; for (let k = 0; k < 4; k++) { const n0 = window.__R1173.n; await new Promise(r => setTimeout(r, 3000)); fin.push((window.__R1173.n - n0) / 3); }/* il migliore di quattro finestre: il banco condiviso rallenta a scatti, il costo vero e' quello senza disturbi */
     return { pronta: !!S.pronta, corpi: S.corpi, clip: S.clip, arredi: S.bordo1173 || null, calls: window.__R1173.calls, fps: +Math.max(...fin).toFixed(1), fin: fin.map(v => +v.toFixed(1)), heapMB: (window.gc && (window.gc(), window.gc()), performance.memory) ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, mpx: (() => { const tx = new Set(); let px = 0; if (window.__R1173.sc) window.__R1173.sc.traverse(o => { if (o.isMesh) [].concat(o.material || []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) tx.add(m[k]); }); }); tx.forEach(t => { const im = t.image; if (im && im.width) px += im.width * im.height; }); return +(px / 1e6).toFixed(2); })() }; }));
   R.pe = pe; await ctx.close(); console.log(JSON.stringify(R)); return R;

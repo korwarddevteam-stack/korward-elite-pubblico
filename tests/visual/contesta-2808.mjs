@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SAVE, INIT } from './lib/banco-g0.mjs';
+import { attendiSalvataggio543 } from './lib/attese-543.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1', guai = [], ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
 const OUT = new URL('./out/contesta-2808/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true }); const [VW, VH] = (process.env.CPM_VP || '384x758').split('x').map(Number);
 const srv = await startServer(), b = await launchBrowser(), pe = [];
@@ -36,9 +37,9 @@ const giro = async (nome, scelta) => { const p = await apri({}); const c = await
     ok(Math.min(...g.alt.slice(-2)) >= 44, 'tasti alti almeno 44: ' + g.alt.map(Math.round)); ok(!g.f.length, `testo al 200%: ${g.n} scritte ` + g.f.join(' | ')); await sleep(11000); ok(await p.evaluate(() => !!document.querySelector('[data-cpm="tasti2808"]')), 'senza scelta la scena aspetta (11 s oltre)'); }
   await p.click(scelta == null ? '[data-cpm="salta2569"]' : `[data-cpm="scelta2808-${scelta}"]`); await sleep(process.env.CPM_FOTO ? 3500 : 1200);
   if (scelta != null) { const t = await p.evaluate(() => { const e = document.querySelector('[data-cpm="scelta2569"]'); return e ? { t: e.innerText.replace(/\n/g, ' '), k: !!e.querySelector('[data-cpm="tasti2808"]') } : null; }); ok(!!t && !t.k, nome + ': dopo la scelta i tasti spariscono e la scena continua: ' + (t ? t.t.slice(0, 130) : '(chiusa)')); if (process.env.CPM_FOTO) await p.screenshot({ path: `${OUT}${nome}-2-${VW}.jpg`, type: 'jpeg', quality: 88 }); }
-  const fine = await p.waitForFunction(() => !document.querySelector('[data-cpm="scelta2569"]'), null, { timeout: 60000 }).then(() => 1, () => 0); await sleep(700); const q = await stato(p), m = await p.evaluate(() => !!(window.__CPM_S2576 || {}).perso), d = [q.pop - pr.pop, q.mor - pr.mor, q.mis - pr.mis, q.di - pr.di];
+  const fine = await p.waitForFunction(() => !document.querySelector('[data-cpm="scelta2569"]'), null, { timeout: 60000 }).then(() => 1, () => 0); await sleep(700); await attendiSalvataggio543(p, { motivo: 'scelta salvata' }); const q = await stato(p), m = await p.evaluate(() => !!(window.__CPM_S2576 || {}).perso), d = [q.pop - pr.pop, q.mor - pr.mor, q.mis - pr.mis, q.di - pr.di];
   ok(!!fine && m, nome + ': si chiude da sola e libera la scheda grafica'); const at = scelta === 0 ? [3, 1, 0, 1] : scelta === 1 ? [-3, 0, 2, 1] : [0, 0, 0, 0]; ok(JSON.stringify(d) === JSON.stringify(at), `${nome}: popolarità, morale, forma, diario ${JSON.stringify(d)} (attesi ${JSON.stringify(at)})`);
-  if (nome === 'salta') { await p.evaluate(w => window.__CPM_CAREER.patch({ week: w }), W + 1); await sleep(800); await libera(p); ok(!(await velo(p, 5000)), 'la settimana dopo non torna'); } await p.context().close(); };
+  if (nome === 'salta') { await p.evaluate(w => window.__CPM_CAREER.patch({ week: w }), W + 1); await sleep(800); await attendiSalvataggio543(p, { motivo: 'settimana dopo salvata' }); await libera(p); ok(!(await velo(p, 5000)), 'la settimana dopo non torna'); } await p.context().close(); };
 await Promise.all([giro('scendi', 0), giro('dritto', 1)]); if (!ROSSO) await giro('salta', null);
 ok(!pe.length, 'nessun errore in pagina ' + (pe[0] || '')); await b.close(); srv.close();
 if (ROSSO) { console.log(guai.length ? `VERDE braccio rosso contesta-2808: ${guai.length} guai trovati` : 'ROSSO braccio rosso contesta-2808: non separa'); process.exit(guai.length ? 0 : 1); }

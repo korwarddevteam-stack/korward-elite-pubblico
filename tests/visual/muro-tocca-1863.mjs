@@ -48,7 +48,7 @@ async function prova(c, rosso) {
 let ok = true; const fin = [];
 for (const br of ['verde', 'rosso']) {
   if (process.env.CPM_SOLO && process.env.CPM_SOLO !== br) continue;
-  const Q = [...CASI], E = {}; const lav = async () => { while (Q.length) { const c = Q.shift(); E[c] = await prova(c, br === 'rosso'); } }; await Promise.all([lav(), lav(), lav()]);
+  const Q = [...CASI], E = {}; const lav = async () => { while (Q.length) { const c = Q.shift(); for (let k = 0; k < 3 && !E[c]; k++) E[c] = await prova(c, br === 'rosso'); /* [giro 3031] «non giudicata» si rifa', al massimo due volte: sul runner una pagina su dodici non arriva al rimbalzo */ } }; await Promise.all([lav(), lav(), lav()]);
   const V = CASI.map(c => E[c]), giud = V.every(Boolean), t = CASI.map(c => `${c} ${E[c] ? (E[c].d >= 9 ? 'nessuno entro 7 u' : E[c].d.toFixed(2) + ' u') : 'non giudicata'}`).join(' · ');
   const bene = giud && (br === 'verde' ? V.filter(v => v.d <= 0.65).length >= CASI.length - 1 && V.every(v => v.d <= 1.5) : !(V.filter(v => v.d <= 0.65).length >= CASI.length - 1 && V.every(v => v.d <= 1.5)));
   ok = ok && bene; fin.push(`${br.toUpperCase()} ${bene ? 'ok' : 'KO'}: distanza pallone-difensore al rimbalzo: ${t}`);

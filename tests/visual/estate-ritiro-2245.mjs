@@ -5,7 +5,7 @@
    B  nel diario l'estate stia prima del ritiro
    C  alla fine non resti nessun passo in sospeso
    D  «Veloce» e «Completa» lascino lo stesso giocatore dopo estate e ritiro (morale, forma, fatica, fiducia, intesa, attributi)
-   Verde: tutto a posto. Rosso (--rosso, __CPM_NO_G2245): «Veloce» deve cadere. --misura: le quattro estati, effetti stampati. CPM_FOTO=1 = foto. */
+   Verde: tutto a posto. Rosso (--rosso, __CPM_NO_G2245 e __CPM_NO_G3086: dal giro 3086 si parte dai passi, il difetto vive solo nella schermata unica): «Veloce» deve cadere. --misura: le quattro estati, effetti stampati. CPM_FOTO=1 = foto. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import fs from 'fs';
 const ROSSO = process.argv.includes('--rosso'), MIS = process.argv.includes('--misura'), OUT = 'out/estate-ritiro-2245'; if (process.env.CPM_FOTO) fs.mkdirSync(OUT, { recursive: true });
@@ -16,7 +16,7 @@ const save = { phase: 'career', player: { name: 'Prova Estate', nation: 'Italia'
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const err = [];
 async function apri(modo, estate) {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, deviceScaleFactor: process.env.CPM_FOTO ? 2 : 1, isMobile: true, hasTouch: true }); await installCdnRoutes(page); page.on('pageerror', e => err.push(e.message.slice(0, 160)));
-  await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_V425 = 1; if (r) window.__CPM_NO_G2245 = 1; localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [save, ROSSO]);
+  await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; window.__CPM_V425 = 1; if (r) { window.__CPM_NO_G2245 = 1; window.__CPM_NO_G3086 = 1; } localStorage.setItem('cpm-v3', JSON.stringify(d)); }, [save, ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
   await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 });
@@ -24,12 +24,13 @@ async function apri(modo, estate) {
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(300);
   const snap = () => page.evaluate(() => window.__CPM_CAREER.snapshot()); const foto = async n => { if (process.env.CPM_FOTO) await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${modo}-${n}.png` }); };
   await page.locator('button').filter({ hasText: /avvia\s*(la\s*)?stagione/i }).first().click({ timeout: 8000 });
-  await page.waitForSelector('[data-cpm="apertura-425-avvia"],[data-cpm="estate851"]', { timeout: 15000 }); /* [giro 2654] niente finestra della scelta: prima l'estate, poi la schermata unica con «Un passo alla volta» */
+  await page.waitForSelector('[data-cpm="apertura-425-avvia"],[data-cpm="estate851"],[data-cpm="apertura3086-veloce"]', { timeout: 15000 }); /* [giro 2654] niente finestra della scelta: prima l'estate, poi la schermata unica con «Un passo alla volta» */
   const passi = []; let campo = null, stato = null;
   for (let i = 0; i < 20; i++) {
     await sleep(500); const pend = await page.evaluate(() => window.__CPM_CAREER.openingPending()); if (!pend.length) break;
     const unica = await page.$('[data-cpm="apertura-425-avvia"]'); const est = await page.$('[data-cpm="estate851"]');
     if (est) { campo = (await snap()).campDone; await foto('estate'); passi.push('estate'); await page.locator(`[data-estate851="${estate}"]`).click(); }
+    else if (modo === 'veloce' && !unica && await page.$('[data-cpm="apertura3086-veloce"]')) { passi.push('tasto Veloce'); await page.click('[data-cpm="apertura3086-veloce"]'); }/* [giro 3086] predefinita la completa */
     else if (unica && modo === 'completa') { passi.push('un passo alla volta'); await page.click('[data-cpm="apertura-425-completa"]'); }
     else if (unica) { await foto('unica'); passi.push('schermata unica'); await unica.click(); }
     else if (pend[0] === 'ritiro') { passi.push('ritiro'); await page.getByText('Salta il racconto').click(); await sleep(500); }

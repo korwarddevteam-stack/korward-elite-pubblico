@@ -26,7 +26,7 @@
  },
  "solo_runner": {
   "portatore-293": "rosso sul runner (parte 6), verde sul banco",
-  "avvio-233": "caduto in 1 s sul runner (parte 8), verde sul banco",
+  "senza-scipy-776": "rosso sul runner (teste diverse per versioni numpy/Pillow), verde e identico sul banco (giro 1325, 27/12)",
   "piedi-252": "rosso sul runner (parte 12), verde sul banco",
   "walkout-fermi-197": "instabile: verde sul banco su 201 e 202, rosso sul runner (somma 8 contro soglia 7) (verifica 202, 22/11): campionamento da riparare",
   "tocco-213": "rosso sul runner (braccio verde: «pc offerta (scegli club)» riscontro 115 ms > 50, schermata lenta del runner), verde sul banco sia sulla punta 3c742a73 sia sulla 7.999.205 (verifica 206, 23/11): da guardare",

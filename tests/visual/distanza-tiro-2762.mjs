@@ -45,9 +45,12 @@ const okV = V.c.min >= 14.5 && V.t.min >= 13 && v.b <= 0.01, okR = R.c.min < 8 &
 if (!giud) console.log('NON GIUDICATO: troppe poche scene');
 const mv = Math.min(...m1.map(z => z[1])), mr = Math.min(...m0.map(z => z[1])), sp = Math.max(...m1.map((z, i) => Math.abs(z[2] - m0[i][2]))), okM = m1.length === m0.length && m1.length >= 20 && mv >= 14.5 && sp <= 0.01 && mr < 11;
 console.log(`SCENE A MANO ${okM ? 'ok' : 'KO'}: la piu' vicina parte a ${mv} u (rosso ${mr}) su ${m1.length} · punto letto dall'esito spostato al massimo di ${sp.toFixed(3)}`);
+/* [giro 3136] scambio e tiro su tre scene del catalogo forzate (prima: seme 822, terza azione, che il 26/12 e' diventata un'altra azione): non dipende piu' da una partita.
+   Misura __CPM_TS2763: distanza dalla porta a cui l'eroe finisce lo scambio. Misurato: verde 14,8-14,9 u, rosso 12,8-12,9. Scena mancante = non giudicato = rosso. */
+const GI = [4, 8, 11];
 const film = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ts2763-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '822', CPM_HL: '3', CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_TS2763', CPM_FLAGS: rosso ? '__CPM_NO_G2763' : '' } });
-  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A.length ? A[A.length - 1][1] : 0); }); });
-const [sv, sr2] = await Promise.all([film(0), film(1)]), okS = sv >= 14 && sr2 > 0 && sr2 < 13;
-console.log(`SCAMBIO E TIRO ${okS ? 'ok' : 'KO'}: l'eroe finisce la costruzione a ${sv} u dalla porta (rosso ${sr2}, 0 = non giudicato)`);
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '1', CPM_GI: GI.join(','), CPM_AZ: '0', CPM_SEC: '3.5', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.5', CPM_ARRAY: '__CPM_TS2763', CPM_FLAGS: rosso ? '__CPM_NO_G2763' : '' } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A.map(r => r[1])); }); });
+const [sv, sr2] = await Promise.all([film(0), film(1)]), okS = sv.length === GI.length && sr2.length === GI.length && sv.every(d => d >= 14) && sr2.every(d => d < 13);
+console.log(`SCAMBIO E TIRO ${okS ? 'ok' : 'KO'}: l'eroe finisce lo scambio a ${sv.join(' · ') || 'niente'} u dalla porta (rosso ${sr2.join(' · ') || 'niente'}) su ${GI.length} scene`);
 const ok = giud && okV && okR && okM && okS; console.log(ok ? '✅ distanza-tiro-2762: si tira da una distanza vera e la percentuale di gol non cambia' : `❌ distanza-tiro-2762 ROSSO (verde ${okV} · braccio rosso ${okR})`); process.exit(ok ? 0 : 1);

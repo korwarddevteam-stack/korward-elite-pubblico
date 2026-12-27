@@ -292,6 +292,17 @@ const _g260=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G260);
 const _g1134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1134);/* [giro 1134 · PO-386] Ufficio in Primavera con contenuti */
 function livelloTesto235(){try{const v=localStorage.getItem('cpm-testo-grande');if(v==='15')return _g235()?15:30;if(v==='1'||v==='30')return 30;return 0;}catch(_e){return 0;}}
 function testoGrande234(){return livelloTesto235()>0;}
+/* [giro 3084 · PO-3311] CHI SI RIMISURA AL CAMBIO DI FINESTRA NON RESTA IN MEMORIA DA CHIUSO. Misurato (istantanea dopo due partite): la testata
+   della Home (adatta1575) e la barra delle sezioni (giro 1538) mettevano a ogni apertura un ascoltatore su window che nessuno toglieva: ogni
+   Home chiusa restava in memoria intera (320 nodi solo dalla testata) e a ogni rotazione o tastiera aperta si rimisuravano anche le morte.
+   Ora un ascoltatore solo per tutti e un elenco di righe vive: chi non e' piu' nella pagina esce dall'elenco (a ogni nuova riga, 1,5 s dopo
+   che una riga si stacca, e prima di ogni rimisura). Testimone __CPM_W3084 (righe in elenco). Rosso __CPM_NO_G3084 = un ascoltatore per riga. */
+const _RIGHE3084=new Map();let _arm3084=false,_tm3084=0;
+function _sfoltisci3084(){_RIGHE3084.forEach((v,el)=>{if(el.isConnected)return;_RIGHE3084.delete(el);el._a1575=el._fit1538=0;/* se mai tornasse nella pagina si rimette in elenco */});try{window.__CPM_W3084=_RIGHE3084.size;}catch(_e){}}
+function _stacca3084(){if(_tm3084||!_RIGHE3084.size)return;_tm3084=setTimeout(()=>{_tm3084=0;_sfoltisci3084();},1500);}
+function _ascolta3084(el,rif,testo){if(window.__CPM_NO_G3084)return false;
+  if(!_arm3084){_arm3084=true;window.addEventListener('resize',()=>{_sfoltisci3084();_RIGHE3084.forEach(v=>v.rif());});window.addEventListener('cpm-testo234',()=>{_sfoltisci3084();_RIGHE3084.forEach(v=>{if(v.testo)v.testo();});});}
+  _sfoltisci3084();_RIGHE3084.set(el,{rif,testo});window.__CPM_W3084=_RIGHE3084.size;return true;}
 /* [giro 1575 · PO-1802] UNA RIGA SOLA ANCHE COL TESTO GRANDE. Col testo grande del telefono (130%) E quello del gioco, a 360 px la testata
    della carriera andava su sei righe (nome del club, lega/stagione/posto, titolo/ora/versione) e la striscia «Sostieni»/«Problemi e
    idee» su due: misurato, ~250 px utili su 640. Ora queste righe, se non ci stanno, si rimpiccioliscono quanto basta per stare su una
@@ -301,7 +312,7 @@ function testoGrande234(){return livelloTesto235()>0;}
 function _g1575(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1575);}
 function adatta1575(el,minPx){
   try{
-    if(!el||!_g1575())return;
+    if(!el){_stacca3084();return;}if(!_g1575())return;
     const fit=()=>{try{
       if(!el.isConnected)return;
       el.style.removeProperty('zoom');el.style.whiteSpace='nowrap';el.style.flexWrap='nowrap';el.setAttribute('data-a1575','1');
@@ -319,7 +330,7 @@ function adatta1575(el,minPx){
       for(let i=0;i<3&&el.scrollWidth>el.clientWidth+1;i++){k=Math.floor(k*0.97*100)/100;if(fs*k<(minPx||13))break;el.style.zoom=String(k);el.setAttribute('data-k1575',String(k));}
     }catch(_f){}};
     fit();
-    if(!el._a1575){el._a1575=1;const r=()=>fit();window.addEventListener('resize',r);window.addEventListener('cpm-testo234',()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);});
+    if(!el._a1575){el._a1575=1;const r=()=>fit(),t234=()=>{setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);};if(!_ascolta3084(el,r,t234)){window.addEventListener('resize',r);window.addEventListener('cpm-testo234',t234);}
       try{if(window.ResizeObserver&&el.parentElement){let lw=-1;const ro=new ResizeObserver(()=>{const w=el.parentElement?Math.round(el.parentElement.getBoundingClientRect().width):0;if(w!==lw){lw=w;fit();}});ro.observe(el.parentElement);}}catch(_e){}
       try{if(window.ResizeObserver&&!(typeof window!=='undefined'&&window.__CPM_NO_G2256)){el._fs2256=getComputedStyle(el).fontSize;const ro2=new ResizeObserver(()=>{const f=getComputedStyle(el).fontSize;if(f!==el._fs2256){el._fs2256=f;fit();}});ro2.observe(el);}}catch(_e){}/* [giro 2256] il corpo del testo cambia senza che cambi la larghezza (testo del telefono ingrandito): si rifa' la misura *//* la larghezza della casa cambia (testo grande dalle Opzioni, rotazione): si rifa' la misura */
       try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit);}catch(_e){}setTimeout(fit,900);}

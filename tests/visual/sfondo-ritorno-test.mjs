@@ -4,11 +4,13 @@
    SIMULA il danno (la tela di servizio dello sfondo viene svuotata, come fa il telefono) e poi il ritorno in primo piano
    (visibilitychange → visible). Verde: il prato torna verde. CPM_ROSSO=1 → __CPM_NO_SFONDO12: resta nero. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, matchPhase } from './lib/harness.mjs';
-const ROSSO = process.env.CPM_ROSSO === '1';
+/* [giro 3090 · PO-3317] in pausa il campo non si ridisegna (giro 1944): il ritorno in primo piano con la partita IN PAUSA lasciava il
+   prato sparito. La prova gira gia' in pausa, quindi giudica proprio questo; CPM_ROSSO=3090 → __CPM_NO_G3090: resta nero. */
+const R3090 = process.env.CPM_ROSSO === '3090', ROSSO = process.env.CPM_ROSSO === '1' || R3090;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-await page.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_SFONDO12 = 1; }, ROSSO);
+await page.addInitScript(([r, r3]) => { window.__CPM_GLB = false; if (r3) window.__CPM_NO_G3090 = 1; else if (r) window.__CPM_NO_SFONDO12 = 1; }, [ROSSO, R3090]);
 await openMatch(page, port, { skipLoadAll: true, name: 'Sfondo12' });
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 12, policy: 'seeded', tickMs: 300 }));
 /* [giro 1571 · PO-1798] la sonda era cieca: aspettava «playing» e poi 2 s fissi, ma dal giro 716 gli highlight si incatenano subito e
@@ -39,5 +41,5 @@ if (!isVerde(prima)) fails.push('sonda cieca: il prato non era verde nemmeno pri
 if (isVerde(rotto)) fails.push('sonda cieca: il danno simulato non ha tolto il prato');
 if (!isVerde(dopo)) fails.push('dopo il ritorno in primo piano il prato resta nero');
 if (errs.length) fails.push('errori di pagina: ' + errs.slice(0, 2).join(' | '));
-if (ROSSO) { const ok = fails.length === 1 && fails[0].startsWith('dopo il ritorno'); console.log(ok ? '✅ ROSSO come atteso: senza il 7.999.12 il prato resta nero' : '❌ il rosso non riproduce il difetto\n  ' + fails.join('\n  ')); process.exit(ok ? 0 : 1); }
+if (ROSSO) { const ok = fails.length === 1 && fails[0].startsWith('dopo il ritorno'); console.log(ok ? '✅ ROSSO come atteso: senza la correzione il prato resta nero' : '❌ il rosso non riproduce il difetto\n  ' + fails.join('\n  ')); process.exit(ok ? 0 : 1); }
 console.log(fails.length ? '❌ FAIL sfondo-ritorno\n  ' + fails.join('\n  ') : '✅ PASS sfondo-ritorno'); process.exit(fails.length ? 1 : 0);
