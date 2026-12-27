@@ -13,7 +13,7 @@ const alt = q => !q.hf || !q.hh || q.hf[2] >= 1 || q.hh[2] >= 1 || Math.abs((q.h
 const conta = R => { const H = {}; for (const q of R) { if (!q.ph.startsWith('hl_') || !q.c) continue; const h = H[q.hl] = H[q.hl] || { ap: 0, vicino: 0, tot: 0 }; h.tot += 0.033;
     const a = q.ph === 'hl_intro' ? q.c[1] < 3 : false; if (a) h.ap += 0.033; if (a || (q.ph !== 'hl_intro' && alt(q) >= 0.2)) h.vicino += 0.033; } return Object.values(H); };
 let ko = 0; const dice = (ok, t) => { console.log((ok ? '✅ ' : '❌ ') + t); if (!ok) ko++; };
-const [V, R] = await Promise.all([gioca('v', '__CPM_CONTA2178='), gioca('r', '__CPM_CONTA2178=,__CPM_NO_G2178')]);
+const [V, R] = await Promise.all([gioca('v', '__CPM_CONTA2178=,__CPM_NO_G3118'), gioca('r', '__CPM_CONTA2178=,__CPM_NO_G2178,__CPM_NO_G3118')/* [giro 3118] senza quel giro il primo highlight ha ancora la sua apertura: qui si giudica solo il 2178 */]);
 fs.rmSync(d, { recursive: true, force: true });
 if (!V || !R) { console.log('❌ partita non giudicata'); process.exit(1); }
 const v = conta(V), r = conta(R), m = (H, k) => H.reduce((s, h) => s + h[k], 0) / Math.max(1, H.length);
