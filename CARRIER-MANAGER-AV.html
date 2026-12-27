@@ -76196,7 +76196,7 @@ function _pezzi1521(g,vivo,k,pausa){_TIENI1521++;let fatto=false;const via=()=>{
       if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
     setTimeout(giro,0);});}
 function _g1522(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1522);}catch(_e){return true;}}/* [giro 1522] ritiro e firma a pezzi */
-function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(s&&s.userData&&s.userData.attesa3102>0)return 1;/* [giro 3102] qualcuno si sta ancora vestendo */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
+function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
   try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.visite++;}}catch(_e){}let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false||p.userData.libero3017/* [giro 3017] chi sta dietro a un vetro non trattiene il velo */)return;n++;});return n;}
 /* [giro 3035 · PO-3262, Antonio 26/12 «Nelle scene 3D i volti devono essere già caricati!» e «occhio ai tempi di caricamento delle scene 3D»] IL VELO
    NON ASPETTA I VOLTI CHE NESSUNO PUO' DISTINGUERE. Il velo restava finche' ogni corpo della scena non aveva la sua testa, anche fuori dal quadro o in fondo
@@ -76205,7 +76205,7 @@ function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi anc
    giro 3014 si riordina anche a scena aperta). Il tetto di 10 s resta. Rosso window.__CPM_NO_G3035. Testimone __CPM_G3035 {L:[pixel,pronta],tutti,mancano}. */
 const PX3035=14;
 function _g3035(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3035);}catch(_e){return true;}}
-function _mancano3035(s,c,r){const n=_voltiInArrivo1029(s);if(!n||!c||!c.isPerspectiveCamera||!_g3035()||_TIENI1521>0||(s.userData&&s.userData.attesa3102>0))return n;
+function _mancano3035(s,c,r){const n=_voltiInArrivo1029(s);if(!n||!c||!c.isPerspectiveCamera||!_g3035()||_TIENI1521>0)return n;
   try{const T=THREE,O=_mancano3035,v=O.v||(O.v=new T.Vector3()),w=O.w||(O.w=new T.Vector3()),m=O.m||(O.m=new T.Matrix4()),f=O.f||(O.f=new T.Frustum()),h=r.domElement.clientHeight||r.domElement.height;
     c.updateMatrixWorld();c.getWorldPosition(w);f.setFromProjectionMatrix(m.multiplyMatrices(c.projectionMatrix,m.copy(c.matrixWorld).invert()));const L=[],k=0.25*h/(2*Math.tan(c.fov*Math.PI/360));
     s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U)return;for(let p=x;p;p=p.parent)if(p.visible===false||p.userData.libero3017)return;x.getWorldPosition(v);v.y+=1.6;if(!f.containsPoint(v))return;L.push([Math.round(k/Math.max(0.1,v.distanceTo(w))),U.pronta?1:0]);});
@@ -78268,8 +78268,9 @@ function _gala1757(o){const {T,scene,warm,cones,colMs,carpet,wall,ring,floor,con
     const ce=new T.Mesh(new T.CylinderGeometry(0.017,0.019,0.006,18),new T.MeshStandardMaterial({color:0x9c1524,roughness:0.35}));ce.rotation.x=Math.PI/2;ce.position.set(0,-0.074,0.004);lembo.add(ce);const st=new T.Mesh(new T.TorusGeometry(0.0095,0.0017,6,16),ce.material);st.position.set(0,-0.074,0.008);lembo.add(st);W.busta=1;}
   try{window.__CPM_GALA1757=W;}catch(_e){}return W;}
 /* [giro 3102 · PO-3329, Antonio 27/12 «cura le scene 3d»] LA SERATA DEI PREMI SI APRE COI PRESENTATORI GIA' VESTITI. Il palco compariva vuoto o con lei in golf
-   marrone e stivali e lui in maglione bianco, e dopo qualche secondo abiti e capelli cambiavano sotto gli occhi. Il velo ora aspetta i due abiti
-   (attesa3102 sulla scena, col tetto di sempre) e le figurine partono insieme ai modelli. In verticale la ripresa di chi presenta tiene intera anche la coppa. Rosso __CPM_NO_G3102. */
+   marrone e stivali e lui in maglione bianco, e dopo qualche secondo abiti e capelli cambiavano sotto gli occhi. Ora il palco si apre subito,
+   con la coppa sotto i riflettori, e i due entrano in luce insieme (0,8 s) quando abito e capelli sono finiti: nessuna attesa in piu' (farli aspettare dal velo
+   costava 5 s alla prima apertura, sul banco); le figurine partono insieme ai modelli. In verticale la ripresa di chi presenta tiene intera anche la coppa. Rosso __CPM_NO_G3102. */
 const _g3102=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3102);
 function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   const ref=React.useRef(null);const st=React.useRef({beat:0,heroWins:false,act:0});
@@ -78412,7 +78413,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     envCard.position.set(0,0.01,-0.012);env.add(envCard);
     env.position.set(0.78,1.28,-0.72);env.rotation.y=-0.5;scene.add(env);env.visible=false;if(_g1757()){try{_gala1757({T:THREE,scene,warm:warmTheme,cones,colMs,carpet:scene.userData._moq1757,wall:scene.userData._wall1757,ring,floor,conf:confSys,busta:{corpo:envBody,lembo:envFlap}});}catch(_e){try{console.warn('gala1757',_e);}catch(_e2){}}}/* [7.85.0 opzione 2] busta nascosta: era pensata in mano al presentatore → senza persone floaterebbe orfana; la cerimonia resta trofeo + podio + faretti + coriandoli + pubblico in silhouette */
     // ── avatar CH38: PRESENTATORE elegante + (al reveal) VINCITORE = avatar carriera ──
-    const _glbRootsG=[];const _mixersG=[];const _tint948=[],_vivoG={morto:false};let presM=null,presF=null,heroAv=null,_heroLift=null,_heroLiftOn=false;
+    const _glbRootsG=[];const _mixersG=[];const _tint948=[],_vivoG={morto:false};let luce3102=null;/* [giro 3102] i presentatori che entrano in luce */let presM=null,presF=null,heroAv=null,_heroLift=null,_heroLiftOn=false;
     const _gv=new THREE.Vector3(),_gv2=new THREE.Vector3();
     const _gq=new THREE.Quaternion(),_gq2=new THREE.Quaternion(),_ge=new THREE.Euler();/* [7.143.0] busta bone-parented */
     let _bodyG=null,_idleG=null,_liftG=null,_walkG=null,_kw51=false;/* [7.999.51] _kw51: _bodyG e' il corpo della partita (korward), vestito in smoking da mkTux51 */
@@ -78514,13 +78515,13 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
          DUE presentatori Rocketbox ai lati del podio: uomo (Male_Adult_03, giacca) a destra + donna
          (Female_Adult_11, abito da cerimonia) a sinistra. L'atto PARI apre la donna, il dispari l'uomo;
          la busta passa di mano ad ogni atto (re-parent). Se un file manca presenta l'altro da solo. */
-      if(_g3102()){scene.userData.attesa3102=1;try{voltiPronti225(4000);}catch(_e){}}const pronti3102=[];
+      if(_g3102())try{voltiPronti225(4000,false);}catch(_e){}const pronti3102=[];
       Promise.all([loadGLB('./assets/actor-presenter.glb').catch(()=>null),loadGLB('./assets/actor-presenter-f.glb').catch(()=>null)]).then(([aM,aF])=>{
         if(!THREE.SkeletonUtils||!THREE.SkeletonUtils.clone)return;
         if(aM&&aM.scene)presM=mkActorG(aM,{at:fig.position,rotY:fig.rotation.y,height:pH,chiave:'Tommaso Varesi',tipo:'giornalista',resa948:RESA948.m,gala1902:'m'});/* stessi nome e tipo della figurina del conduttore */
         if(aF&&aF.scene)presF=mkActorG(aF,{at:{x:-1.62,y:0,z:-0.62},rotY:0.55,height:1.70,chiave:'Chiara Loreti',tipo:'giornalista_f',resa948:RESA948.f,gala1902:'f'});/* [7.328.0] fuori dal footprint del podio (era -1.15 = gambe nella pedana) */
-        [presM,presF].forEach(p=>{if(p&&p.pronto3102)pronti3102.push(p.pronto3102);});
-        if(presM||presF)env.visible=true;/* la busta torna in scena SOLO con chi la regge */
+        if(_g3102())[presM,presF].forEach(p=>{if(p&&p.pronto3102){pronti3102.push(p.pronto3102);p.root.visible=false;}});
+        if((presM||presF)&&!pronti3102.length)env.visible=true;/* la busta torna in scena SOLO con chi la regge */
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_GALA52={presentatore:!!presM,presentatrice:!!presF};}catch(_e){}}
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_FIG948=()=>({presentatore:presM&&presM.fig948||null,presentatrice:presF&&presF.fig948||null});
           window.__CPM_PRIMO948=(chi,dist,via)=>{const p=chi==='f'?presF:presM;if(!p||!p.bones.head)return null;const _vis=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.blending===THREE.AdditiveBlending&&o.visible){_vis.push([o,true]);o.visible=false;}});/* i coni di luce additivi attraversano il primo piano: fascia chiara sulla guancia che dipende dal momento */
@@ -78528,7 +78529,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
             const sz=renderer.getSize(new THREE.Vector2()),fw=new THREE.Vector3(0,0,1).applyQuaternion(p.rotQ),c2=new THREE.PerspectiveCamera(14,sz.x/sz.y,0.05,40);c2.position.copy(h).addScaledVector(fw,dist||0.9);c2.lookAt(h);
             renderer.render(scene,c2);const u=renderer.domElement.toDataURL('image/jpeg',0.9);_vis.forEach(([m,v])=>{m.visible=v;});return {u,w:sz.x,h:sz.y};};}catch(_e){}}/* [richiesta PO 10/12] solo banco: primo piano del presentatore, per la foto figurina accanto al 3D */
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_PRES516=()=>({presentatore:misura516(presM&&presM.root),presentatrice:misura516(presF&&presF.root)});}catch(_e){}}/* [giro 516] taglia dei presentatori, misurata sui vertici dopo la pelle */
-      }).catch(()=>{}).then(()=>Promise.all(pronti3102)).catch(()=>{}).then(()=>{scene.userData.attesa3102=0;});
+      }).catch(()=>{}).then(()=>pronti3102.length?Promise.all(pronti3102).catch(()=>{}).then(()=>{if(_vivoG.morto)return;const M=new Map();[presM,presF].forEach(p=>{if(!p)return;p.root.visible=true;p.root.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.color&&!M.has(m))M.set(m,[m.color.clone(),m.transparent,m.opacity]);});});});env.visible=true;luce3102={M,t:0};}):0).catch(()=>{});
       /* [7.999.51 PO «il momento in 3D», «in abito da sera»] l'eroe torna sul palco col CORPO DELLA PARTITA (lo stesso della festa di
          vittoria), vestito da mkTux51. Dal 7.85 _bodyG non veniva mai caricato: il vincitore non poteva salire. Rosso __CPM_NO_GALA51. */
       /* [7.999.52 PO «lascia perdere l'eroe nel gala' 3D, il risultato e' terribile… lascia solo i presentatori»] l'eroe in smoking
@@ -78648,6 +78649,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       flashes.forEach(f=>{if(f.t<0&&Math.sin(t*13+f.sp.position.x*7)>(winB?0.86:0.985))f.t=0;if(f.t>=0){f.t+=0.05;const o=Math.max(0,1-f.t*3.2);f.sp.material.opacity=o;if(o>0.6)flashLight.intensity=1.4;if(f.t>0.4)f.t=-1;}});
       flashLight.intensity*=0.86;
       // ── REGIA a beat (stacchi dolci dt-corretti); i beat 1-2 inquadrano il LATO di chi presenta (7.144.0) ──
+      if(luce3102){const L=luce3102;L.t+=dt;const c=Math.min(1,L.t/0.8),k=c*c*(3-2*c),a=Math.min(1,L.t/0.35);L.M.forEach((v,m)=>{m.color.copy(v[0]).multiplyScalar(k);const tr=a<1||v[1];m.transparent=tr;m.opacity=v[2]*a;});if(c>=1)luce3102=null;}
       const _psgn=actP===presF?-1:1;
       const tgt=b===0?[camVX,2.2,9.3,0,1.4,-0.8]
         :b===1?[camVX+1.35*_psgn,1.72,5.4,1.25*_psgn,1.35,-0.72]/* [7.328.0] presentatori spostati a |x|=1.72 → il lookAt li segue */
@@ -87014,7 +87016,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     /* ── le inquadrature ── */
     const SH={largo:{p:[2.7,1.75,2.4],p2:[2.45,1.65,2.15],g:[0,0.92,0]},primo:_g1029m()?(_primo2037()||{p:[1.0,1.42,-0.18],p2:[0.92,1.34,-0.1],g:[0.22,0.8,0.27]}):{p:[0.66,1.1,-0.02],p2:[0.6,1.06,0.02],g:[0.22,0.8,0.27]},foto:{p:[0,1.42,3.4],p2:[0,1.4,3.15],g:[0,1.25,0.9]}};
     if(g2446){SH.largo={p:[1.85,1.75,-1.75],p2:[1.7,1.66,-1.6],g:[0.08,0.95,0.42]};SH.primo={p:[1.15,1.5,-0.95],p2:[1.05,1.42,-0.85],g:[0.14,0.92,0.42]};SH.pres={p:[0.95,1.62,1.75],p2:[0.9,1.6,1.65],g:[0.0,1.0,-0.8]};}
-    if(g2446&&_g3100()){SH.largo={p:[1.05,2.0,2.55],p2:[0.92,1.94,2.25],g:[0,0.92,-0.35]};SH.primo={p:[0.75,1.85,1.9],p2:[0.7,1.78,1.78],g:[0,0.85,-0.3]};SH.pres={p:[0.75,1.9,-2.1],p2:[0.72,1.88,-2.0],g:[0.05,0.88,0.4]};}
+    if(g2446&&_g3100()){/* apertura larga dalle spalle del presidente · mani e contratto mentre si firma · poi il largo col presidente (il suo volto non trattiene il velo) */SH.largo={p:[0.75,1.9,-2.1],p2:[0.72,1.88,-2.0],g:[0.05,0.88,0.4]};SH.primo={p:[1.1,1.58,-0.02],p2:[1.03,1.52,0.02],g:[0.1,0.77,0.13]};SH.pres={p:[1.05,2.0,2.55],p2:[0.92,1.94,2.25],g:[0,0.92,-0.35]};}
     const setCam=(k,e)=>{const s=SH[k];cam.position.set(s.p[0]+(s.p2[0]-s.p[0])*e,s.p[1]+(s.p2[1]-s.p[1])*e,s.p[2]+(s.p2[2]-s.p[2])*e);let gx=s.g[0];if(k==='foto'&&_g1617()){gx+=0.05;cam.position.x+=0.05;cam.position.z=Math.max(cam.position.z,0.9+_dist1617(cam)*(1.05-0.05*e));}cam.lookAt(gx,s.g[1],s.g[2]);};
     setCam('largo',0);stato.stanza=true;
     if(_g2413()){try{const L=trofei2413(trofei,club);stato.g2416.trofei=L.length;if(L.length){vet2416=vetrina2413(T,{trofei:L,liv:lv,c:homeHex,vetro:false});vet2416.position.set(-2.88,0,-1.1);vet2416.rotation.y=Math.PI/2;scene.add(vet2416);}}catch(_e){try{console.warn('vetrina2416',_e);}catch(_e2){}}}/* [giro 2416] i trofei vinti con questo club, accanto al mobile del presidente */
