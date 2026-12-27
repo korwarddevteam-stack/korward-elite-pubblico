@@ -1360,6 +1360,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3379 | 26/12 | giro 3152: chi aspetta in piedi tiene le braccia lungo i fianchi | giro (treno 26/12) | FATTO — su main con la 7.999.766 (26/12) | — | — | — | — |
 | PO-3362 | 26/12 | giro 3135: il treno grande della notte torna a partire (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.766 (26/12) | — | — | — | — |
 | PO-3388 | 26/12 | giro 3161: controlli di zona mista e bordo campo allineati (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.766 (26/12) | — | — | — | — |
+| PO-3368 | 26/12 | giro 3141: i gesti dei giocatori occupano memoria solo quando partono (-110 MB a partita) | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
+| PO-3385 | 26/12 | giro 3158: la camera resta dietro l eroe quando ruba il pallone | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
+| PO-3386 | 26/12 | giro 3159: la camera resta sulla porta sul tiro del compagno parato | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
+| PO-3389 | 26/12 | giro 3162: l autista tiene le mani sul volante senza polsi piegati | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
+| PO-3390 | 26/12 | giro 3163: chi cammina nelle scene non scatta piu col ginocchio | giro (treno 26/12) | FATTO — su main con la 7.999.767 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
