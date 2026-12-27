@@ -5443,6 +5443,10 @@ const _g3131=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3131);
 RESA240.sala2588=RESA240.spogliatoio;if(SPOG861.r)SPOG861.r.presidente2588=[0.66,0.52,0.45];C2230.sala2588={presidente:[0.29,0.34,0.49]};CORPO1879.sala2588={presidente:[0.73,0.53,0.60]};
 /* e lo stesso presidente che consola la squadra nello spogliatoio dopo una sconfitta: stesso difetto, altra luce, altra taratura */
 if(_g3131()){if(SPOG861.r)SPOG861.r.presidente=[0.80,0.64,0.59];if(C2230.spogliatoio)C2230.spogliatoio.presidente=[0.32,0.38,0.58];if(CORPO1879.spogliatoio)CORPO1879.spogliatoio.presidente=[0.85,0.76,0.88];}
+/* [giro 3132 · PO-3359] RITIRO E PARATA: CAPELLI DEL COLORE DELLA FIGURINA. Le due scene all'aperto non avevano una taratura della chioma (giro 2230): prendeva intera la compensazione
+   della pelle e castani chiari e biondi uscivano rossicci. Una terna per ora e per ruolo, tarata su 14 persone in ritiro e 16 sul pullman. Rosso __CPM_NO_G3132, guardiano capelli-aperto-3132. */
+if(!(typeof window!=='undefined'&&window.__CPM_NO_G3132)){C2230['ritiro-day']={compagno:[0.55,0.88,1.0],eroe:[0.7,1.1,1.3],mister:[0.7,1.3,1.6]};C2230['ritiro-dusk']={compagno:[1.1,1.8,2.2],eroe:[1.3,2.1,2.9],mister:[1.6,2.8,3.5]};
+  C2230.parata={eroe:[1.0,1.55,1.9],'tetto-sx':[0.85,1.4,1.9],'tetto-dx':[1.3,2.4,4.2]};}
 const _cr1879=new Map();
 function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo);/* `luci` = la scena delle luci: la festa usa quelle dello spogliatoio ma ha braccia sue */try{if(typeof window!=='undefined'&&window.__CPM_NO_G1879)return r;const P=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CORPO1879,t=(P&&P[scena])||CORPO1879[scena];if(!t)return r;
   const f=Array.isArray(t)?t:(t[ruolo]||t.tutti);if(!f)return r;const c=_cr1879.get(r)||{};const k=scena+"|"+ruolo;if(c[k])return c[k];const b=r.corpo||r,n=[r[0],r[1],r[2]];n.corpo=[b[0]*f[0],b[1]*f[1],b[2]*f[2]];c[k]=n;_cr1879.set(r,c);return n;}catch(_e){return r;}}
