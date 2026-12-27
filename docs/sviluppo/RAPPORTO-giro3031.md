@@ -26,4 +26,29 @@ Verdi senza modifiche: pallone-1743, rigori-dischetto, muro-tocca-1863, muro-735
 
 Passato al thread delle camere: cross-camera-1261 (configurazione che in partita non esiste).
 
-Ancora da giudicare: tiri-726, portiere-1200, parata-948, parata-710, parata-1755, barriera-vera-439, prestacco-422, reazioni-1734, aereo-252, testa-consegna-1282, ripresa-1045, buildup-sync.
+## Seconda parte
+
+| Controllo | Che cosa sbagliava la prova | Correzione | Esito in locale |
+|---|---|---|---|
+| barriera-vera-439 | **qui sbagliava il gioco**: vedi giro 3032; in più sul runner due sole letture | correzione in `src/12`; due pagine per volta, prima le partite che danno la punizione | verde |
+| aereo-252 | la gi65 non passa più dalla consegna aerea, il rosso non poteva cadere | gi6 | verde |
+| presa-cross-1408 | a volte il portiere respinge coi pugni, e il pallone vola via per scelta | pugni spenti: qui si giudica la presa | verde |
+| muro-tocca-1863 | una scena non giudicata bocciava tutto | la scena si rifà, al massimo due volte | verde |
+| tiri-726 | il braccio `rosso1126`, dichiarato non raggiungibile dal giro 1238, bocciava solo per pochi tiri | non gira più da sé | sul runner il resto era verde; non rifatto in locale |
+| prestacco-422 | a banco carico la scelta a volte non viene presa e la scena resta ferma | la scelta si ripete se dopo 8 s la scena è ancora lì | verde da solo |
+
+Verdi senza modifiche: parata-948, parata-710, reazioni-1734, testa-consegna-1282, buildup-sync, portatore-286 (da solo; sotto carico due casi non giudicati).
+
+Non nostri: parata-1755 è la parata in pullman (sul runner 1,6 fotogrammi al secondo contro 2,0 del braccio rosso); deviazione-804 già noto, la prova dice «non giudicato».
+
+Ultima parte su GitHub, 27/12:
+
+| Controllo | Causa del rosso | Correzione | Esito |
+|---|---|---|---|
+| ripresa-1045 | la scheda del mister (25') ferma il cronometro finché non si sceglie: la prova non sceglieva e la partita restava al 36' | la scheda si chiude da sé dopo 1,5 s | tre bracci su tre a segno |
+| ferma-salto | il «Ferma» sta ora nella barra (giro 2797) e alla settimana 12 cade una partita chiave, quindi il salto è in pausa | si cerca il tasto visibile; settimana 6 | verde 5 su 5, rosso valido |
+| prestacco-422, braccio esultanza | il caso (esultanza prima del montaggio del gesto) capita circa 1 volta su 25 | esce dal giro automatico, resta lanciabile a mano | **non più coperto** da nessuna prova automatica |
+| prestacco-422, rosso G452 | i voli durano meno fotogrammi, il caso lento non si raggiunge | dichiarato non raggiungibile quando i fotogrammi sono pochi | dichiarato |
+| portiere-1200 | nessuna | nessuna | verde su GitHub |
+
+Ripresa-1045, regola corretta: la prova bocciava ogni scena nuova aperta prima del 46'. Misurato: dopo la ripresa scritta al 44' il motore crea un cross suo e la scena si apre al 45', nel primo tempo e a gioco ripreso. È un'azione regolare. Ora è pulita se la scena scartata è rinviata e la nuova si apre dopo la ripresa (oppure dal 46').
