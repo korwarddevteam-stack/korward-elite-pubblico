@@ -46,11 +46,16 @@ if (!PARTE || PARTE === '1') {
   const RADICE = path.resolve('../..'); execFileSync('node', [path.join(RADICE, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore', env: process.env });
   const DIST = path.join(RADICE, 'dist-web'); fs.copyFileSync(path.join(DIST, 'index.html'), path.join(DIST, 'CARRIER-MANAGER-AV.html'));
   const o = await misura({ percorso: 'nuovo', rete: 'libera', ozio: 12000, flags: FLAGS, fino: 'menu', file: '/CARRIER-MANAGER-AV.html', root: DIST });
-  const R = o.richieste; const filo = R.reduce((s, r) => s + r.filo, 0), file = R.reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
+  /* [giro 3170 PO-3397] dal giro 3039 il gioco e' in due file: app1 disegna il menu, app2 (src/12/15/16, partita e scene 3D) lo chiede
+     app1 e arriva DOPO, senza che il menu lo aspetti (lo prova avvio-diviso-3039). Il tetto dei FILE vale per cio' che il menu
+     aspetta (app2 escluso, stampato a parte); il tetto SUL FILO resta su tutto, app2 compreso, ed e' lui a sorvegliare la
+     crescita del codice. Dal giro 3040 la pagina non porta piu' i caratteri in base64 (40 KB): la misura valida chiede >10 KB. */
+  const R = o.richieste; const eApp2 = r => /\/app2-[0-9a-f]+\.js/.test(r.url); const A2 = R.filter(eApp2);
+  const filo = R.reduce((s, r) => s + r.filo, 0), file = R.filter(r => !eApp2(r)).reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
   console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s · ${R.filter(r => /\.(html|js)(\?|$)/.test(r.url)).map(r => r.url.split('/').pop() + ' ' + MB(r.corpo) + '/' + MB(r.filo)).join(' · ')}`);
-  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e5) && R.some(r => /\/app-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
+  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e4) && R.some(r => /\/app1?-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
   g(1, filo <= SOGLIA_FILO, `byte sul filo prima del menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
-  g(1, file <= SOGLIA_FILE, `byte di file prima del menu + 12 s: ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})`);
+  g(1, file <= SOGLIA_FILE, `byte di file che il menu aspetta (+12 s, secondo file escluso): ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})${A2.length ? ' · secondo file ' + MB(A2.reduce((s, r) => s + r.corpo, 0)) + ' MB, ' + MB(A2.reduce((s, r) => s + r.filo, 0)) + ' sul filo (contato nel tetto sul filo)' : ''}`);
   g(1, M.length === 0, `modelli 3D e capelli chiesti senza che il giocatore tocchi nulla: ${M.length} richieste, ${MB(M.reduce((s, r) => s + r.corpo, 0))} MB${M.length ? ' · primo a +' + M[0].t + ' ms: ' + M[0].url : ''}`);
   if (o.errs.length) g(1, false, `errori di pagina: ${o.errs.slice(0, 2).join(' | ')}`);
 }
@@ -81,13 +86,14 @@ if (!PARTE || PARTE === '2') {
   const P = []; for (let i = 0; i < 8; i++) { P.push(await pg.evaluate(() => { const e = document.querySelector('[data-cpm="avanzamento233"]'); if (!e) return null; const b = e.getBoundingClientRect(); return { pct: +e.getAttribute('data-pct'), vis: getComputedStyle(e).display !== 'none' && b.width > 40 && b.top >= 0 && b.right <= innerWidth + 1, testo: e.innerText.trim() }; })); await sleep(200); }
   if (FOTO) await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-creazione-pillola.png` });
   const pil = P.filter(Boolean);
-  g(2, cl && pil.some(p => p.vis && /3D/.test(p.testo) && /%/.test(p.testo)), `creazione: pillola d'avanzamento visibile ${pil.length}/8 campioni${pil[0] ? ' · «' + pil[0].testo + '»' : ''} · richieste ${rete.L.filter(x => x.tappa === 'creazione').map(x => x.u.split('/').pop()).join(', ') || 'nessuna'}`);
+  g(2, cl && pil.some(p => p.vis && /giocatori/i.test(p.testo) && /%/.test(p.testo)), `creazione: pillola d'avanzamento visibile ${pil.length}/8 campioni${pil[0] ? ' · «' + pil[0].testo + '»' : ''} · richieste ${rete.L.filter(x => x.tappa === 'creazione').map(x => x.u.split('/').pop()).join(', ') || 'nessuna'}`);
   rete.tappa = 'intro'; const ci = await clickByText(pg, 'INIZIA I PROVINI');
   const C = []; const t0 = Date.now(); let fotoFatta = false;
   while (Date.now() - t0 < 45000) { const s = await pg.evaluate(() => { const a = document.querySelector('[data-cpm="attesa233"]'); const w = window.__CPM_G233 || {}; return { att: !!a, pct: a ? +a.getAttribute('data-pct') : null, glb: !!window.__CPM_INTRO_GLB, fant: !!w.introFantocci, salt: w.introSaltata || null, tela: !!document.querySelector('canvas'), salta: !!document.querySelector('[data-cpm="intro-salta"]') }; }).catch(() => null);
     if (s) { s.t = Date.now() - t0; C.push(s); if (s.att && !fotoFatta && s.t > 1500 && FOTO) { fotoFatta = true; await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-intro-attesa.png` }); } if (s.glb && C.filter(c => c.glb).length > 8) break; if (s.salt) break; } await sleep(200); }
   if (FOTO) await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-intro-corpi.png` });
-  const conTela = C.filter(c => c.tela && c.salta); const senza = conTela.filter(c => !c.glb && c.t > 700); const scoperti = senza.filter(c => !c.att); const arr = C.find(c => c.glb);
+  const conTela = C.filter(c => c.tela && c.salta); const senza = conTela.filter(c => !c.glb && c.t > 700); const primaAtt = C.find(c => c.att); /* [giro 3089] dal giro 1202 la copertura ha un TETTO di 20 s: con questa rete lenta i corpi arrivano a ~28 s, quindi oltre il tetto (20 s dalla comparsa, piu' 1 s di campionamento) la scena scoperta e' voluta e non si giudica */
+  const scoperti = senza.filter(c => !c.att && !(primaAtt && c.t - primaAtt.t > 19000)); const arr = C.find(c => c.glb);
   const pcts = [...new Set(C.filter(c => c.att).map(c => c.pct))];
   g(2, ci && conTela.length >= 5, `intro: scena 3D osservata (${conTela.length} campioni con la tela)`);
   g(2, !C.some(c => c.fant), `intro: fantocci di ripiego ${C.some(c => c.fant) ? 'COMPARSI' : 'mai comparsi'}`);
@@ -126,7 +132,7 @@ async function partita(nome, schermo, mobile) {
   console.log(`  [${nome}] fasi: ${C.filter((c, i) => i === 0 || c.ph !== C[i - 1].ph || c.att !== C[i - 1].att || c.pr !== C[i - 1].pr).map(c => `${(c.t / 1000).toFixed(0)}s ${c.ph}${c.att ? ' ATTESA ' + c.pct + '%' : ''} ${c.pr || ''}`).join(' → ').slice(0, 600)}`);
   g(3, prima === 0, `${nome}: modelli chiesti restando sul menu: ${prima}${prima ? ' (' + rete.L.filter(x => x.tappa === 'menu').slice(0, 3).map(x => x.u.split('/').pop()).join(', ') + '…)' : ''}`);
   g(3, Lp.filter(x => /\.glb$/.test(x.u)).length >= 5, `${nome}: modelli chiesti dall'ingresso in carriera in poi: ${Lp.length} file, ${MB(byte)} MB (${rete.L.filter(x => x.tappa === 'carriera').length} in carriera, ${rete.L.filter(x => x.tappa === 'partita').length} all'apertura della partita)`);
-  g(3, pilC.length >= 3 && pctC.length >= 2 && pctC[pctC.length - 1] > pctC[0] && /3D/.test(pilC[0].testo), `${nome}: in carriera la pillola d'avanzamento e' in vista ${pilC.length}/16 campioni, percentuale ${pctC.join('→') || '-'}${pilC[0] ? ' · «' + pilC[0].testo + '»' : ''}`);
+  g(3, pilC.length >= 3 && pctC.length >= 2 && pctC[pctC.length - 1] > pctC[0] && /giocatori/i.test(pilC[0].testo), `${nome}: in carriera la pillola d'avanzamento e' in vista ${pilC.length}/16 campioni, percentuale ${pctC.join('→') || '-'}${pilC[0] ? ' · «' + pilC[0].testo + '»' : ''}`);
   g(3, in3D.length >= 12 && nudi.length === 0, `${nome}: scena 3D in vista senza corpi pronti: ${nudi.length} campioni su ${in3D.length}${nudi[0] ? ' (primo: ' + nudi[0].ph + ' ' + nudi[0].pr + ')' : ''}`);
   g(3, !C.some(c => c.avv || c.d2), `${nome}: nessun avviso «3D non caricabile» ne' 2D`);
   g(3, visto >= 3 && pctA.length >= 2 && pctA[pctA.length - 1] > pctA[0], `${nome}: partita aperta a scaricamento in corso — schermata d'attesa in vista ${C.filter(c => c.att).length} campioni, percentuale ${pctA.join('→') || '-'}`);

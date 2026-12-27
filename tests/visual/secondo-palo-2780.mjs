@@ -9,7 +9,7 @@ import path from 'node:path';
 const dentro = q => !!q && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1 && q[2] < 1;
 const braccio = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'g2780-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_W: '384', CPM_H: '758', CPM_SEME: '252', CPM_NOME: '252', CPM_HL: '2', CPM_ESITO: 'fail', CPM_POLITICA: 'shot', CPM_RUOLO: 'Attaccante', CPM_TOD: 'day',
-    CPM_OGNI: '2', CPM_INIT: 'window.U2780=()=>{const W=window.__CPM_W1281||[],q=W[W.length-1];return q?{i:W.length,pa:q.pa,r8:q.r8,porta:q.porta}:null}', CPM_LEGGI: 'U2780', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_WFX458=rain' + (rosso ? ',__CPM_NO_G2780' : '') } });
+    CPM_OGNI: '2', CPM_INIT: 'window.U2780=()=>{const W=window.__CPM_W1281||[],q=W[W.length-1];return q?{i:W.length,pa:q.pa,r8:q.r8,porta:q.porta}:null}', CPM_LEGGI: 'U2780', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_WFX458=rain' + (rosso ? ',__CPM_NO_G2780,__CPM_NO_G3120'/* il 3120 da solo rimette in quadro un po' del caso: il rosso e' il gioco di prima */ : '') } });
   p.on('exit', () => { let I = []; try { I = JSON.parse(fs.readFileSync(d + '/indice.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const v = new Set(), G = I.map(x => x.v && x.v.U2780).filter(q => q && !v.has(q.i) && v.add(q.i)), c = G.findIndex(q => q.pa === 'assist_shot'), F = c < 0 ? [] : G.slice(c);
     ok({ n: F.length, insieme: +(F.filter(q => q.r8 && dentro(q.r8[1]) && q.porta.some(dentro)).length / Math.max(1, F.length)).toFixed(2) }); }); });

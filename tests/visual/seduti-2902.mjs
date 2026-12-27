@@ -11,5 +11,5 @@ async function braccio(eti, flag) { let W = null; await apri(b, srv.address().po
 const dillo = (n, r, ok) => { console.log(`${ok ? '✓' : '✗'} ${n}: suole ${JSON.stringify(r.suole)} cm, punti neri sulla coscia ${r.neri}%`); if (!ok) male++; };
 let v = await braccio('v', []); if (v.neri > 90) { console.log('  foto tutta nera (la prima pagina a freddo a volte la scatta prima del disegno): non giudicata, la rifaccio una volta'); v = await braccio('v', []); } dillo('verde', v, v.suole.length === 2 && v.suole.flat().every(y => Math.abs(y) <= 1) && v.neri < 0.3);
 const a = await braccio('a', ['__CPM_NO_G2901']); dillo('rosso 2901', a, a.suole.flat().some(y => y < -2));
-const c = await braccio('c', ['__CPM_NO_G2902']); dillo('rosso 2902', c, c.neri > 1);
+const c = await braccio('c', ['__CPM_NO_G2902', '__CPM_NO_G3123']); dillo('rosso 2902', c, c.neri > 1);
 await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);

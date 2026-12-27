@@ -122,6 +122,7 @@ export async function attendiEvento543(page, cond, o = {}) {
    --------------------------------------------------------------------------------------------------------------------------- */
 const LETTURA_543 = /localStorage\.getItem\(\s*['"`]cpm-v3['"`]/;
 const ATTESA_543 = /\b(?:sleep|waitForTimeout)\(\s*(\d+)\s*\)/;
+const EVENTO_3059 = /attendiSalvataggio543\(|attendiEvento543\(/;
 export function senzaCommenti543(testo) {
   let dentro = false;
   return String(testo).split('\n').map(r => {
@@ -145,9 +146,14 @@ export function censisciAttese543(testo) {
   L.forEach((r, i) => { const m = r.match(/(?:const|let|async function|function)\s+([A-Za-z_$][\w$]*)\s*(?:=|\()/);
     if (!m) return; let fine = Math.min(L.length, i + 4);
     if (process.env.CPM_NO_G560 !== '1' && DEF_560.test(r)) for (let j = i + 1; j < fine; j++) if (DEF_560.test(L[j])) { fine = j; break; }
-    if (LETTURA_543.test(L.slice(i, fine).join('\n'))) aiutanti.add(m[1]); });
+    const corpo = L.slice(i, fine).join('\n'), leg = corpo.search(LETTURA_543), att = corpo.search(EVENTO_3059);
+    if (leg >= 0 && !(process.env.CPM_NO_G3059 !== '1' && att >= 0 && att < leg)) aiutanti.add(m[1]); });/* [giro 3059] un aiutante che aspetta l'evento prima di leggere non e' una lettura nuda */
   const reA = aiutanti.size ? new RegExp('\\b(?:' + [...aiutanti].join('|') + ')\\s*\\(') : null;
   const defA = aiutanti.size ? new RegExp('(?:const|let|function)\\s+(?:' + [...aiutanti].join('|') + ')\\b') : null;
+  /* [giro 3059] un aiutante scritto tutto su una riga (graffe chiuse) e' una DEFINIZIONE: la sua attesa non viene eseguita prima della
+     riga dopo. */
+  const FRECCIA_3059 = /^(?:export\s+)?(?:(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>|(?:async\s+)?function\s)/;
+  const sola = r => process.env.CPM_NO_G3059 !== '1' && r != null && FRECCIA_3059.test(r) && (r.match(/\{/g) || []).length === (r.match(/\}/g) || []).length;
   const out = [];
   L.forEach((r, i) => {
     const legge = LETTURA_543.test(r) || (reA && reA.test(r) && !defA.test(r));
@@ -155,9 +161,12 @@ export function censisciAttese543(testo) {
     const pos = LETTURA_543.test(r) ? r.search(LETTURA_543) : r.search(reA);
     for (let k = 0; k <= 2; k++) {
       const s = k ? L[i - k] : r.slice(0, pos);
-      if (s == null) break;
+      if (s == null || (k && sola(s))) break;
       if (k && /waitForFunction|attendiSalvataggio543\(|attendiEvento543\(|\b(?:for|while)\s*\(/.test(s)) break;/* un'attesa dell'evento in mezzo chiude la ricerca */
-      const m = s.match(ATTESA_543);
+      /* [giro 3059] sulla riga della lettura conta quel che sta fra l'ultimo evento atteso e la lettura (prima l'evento si vedeva solo se stava su un'altra riga) */
+      const ev = !k && process.env.CPM_NO_G3059 !== '1' ? Math.max(s.lastIndexOf('attendiSalvataggio543('), s.lastIndexOf('attendiEvento543(')) : -1;
+      const m = (ev >= 0 ? s.slice(ev) : s).match(ATTESA_543);
+      if (ev >= 0 && !m) break;
       if (m && (/\b(?:break|continue)\b/.test(s) || /\b(?:for|while)\s*\(/.test(s))) break;
       if (m) { out.push({ riga_attesa: i + 1 - k, riga_lettura: i + 1, attesa: m[0], testo: r.trim().slice(0, 160) }); break; }
     }

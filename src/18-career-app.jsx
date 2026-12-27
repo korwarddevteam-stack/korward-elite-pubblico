@@ -5263,7 +5263,8 @@ const getThisWeekMatchday=()=>{
   /* [7.999.135 PO-214] la presentazione nella sala stampa dell'intervista: le tre risposte sono i tre toni di sempre (PRES_TONI) */
   const presIntervista214=(p,oppName)=>{const pv=presentazioneView(p)||{};const J=(p.journalists||[]);const j=J.length?J[Math.abs(hashStr(String((p.club&&p.club.id)||"c")))%J.length]:null;
     const _ton={ambizioso:"diretto",equilibrato:"diplomatico",umile:"umile"};
-    return{q:{q:pv.prestito?"Benvenuto a {club}: arrivi in prestito, cosa vuoi dimostrare in questi mesi?":"Benvenuto a {club}! Cosa ti ha convinto a sceglierci e cosa prometti ai tifosi?",
+    const _a3095=/^(FC|AC|AS|AT|SC|AFC|SSC|US|CF|CD|SV|SK|FK)\s/.test(String((p.club&&p.club.n)||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3095)?"al":"a";/* [giro 3095] «Benvenuto al FC Colonia» */
+    return{q:{q:pv.prestito?`Benvenuto ${_a3095} {club}: arrivi in prestito, cosa vuoi dimostrare in questi mesi?`:`Benvenuto ${_a3095} {club}! Cosa ti ha convinto a sceglierci e cosa prometti ai tifosi?`,
       a:PRES_TONI.map(t=>({tone:_ton[t.k]||"diplomatico",txt:String(t.l).replace(/[«»]/g,""),ef:{},pres:t.k}))},
       paper:j||NEWSPAPERS[0],journalistId:j?j.id:null,opponent:oppName||null,matchCtx:"presentazione"};};
   /* [giro 522 · PO-659, residuo di PO-214] «Simula» saltava la presentazione al club nuovo: la sala stampa si apriva solo da «Gioca»
@@ -6093,9 +6094,9 @@ const getThisWeekMatchday=()=>{
       const iWeeks=player.injuryWeeks||1;
       const iType=player.injuryType||"stiramento";
       if(!player.weekLived){
-        return{label:L.rehab,sub:`${iWeeks} ${L.rehabWeeksLeft} · ${INJURY_TYPES_META[iType]?.label||iType}`,color:TH.txAmber,disabled:false};
+        return{label:L.rehab,sub:`${iWeeks} ${iWeeks===1&&L.rehabWeekLeft||L.rehabWeeksLeft} · ${INJURY_TYPES_META[iType]?.label||iType}`,color:TH.txAmber,disabled:false};
       }
-      return{label:L.advanceInjured,sub:`${iWeeks} ${L.stopWeeksLeft}`,color:"#dc2626",disabled:false};
+      return{label:L.advanceInjured,sub:`${iWeeks} ${iWeeks===1&&L.stopWeekLeft||L.stopWeeksLeft}`,color:"#dc2626",disabled:false};
     }
     /* [7.493.0 direttiva PO «il bottone vivi la settimana, nella prima settimana chiamalo avvia stagione
        con un'iconcina specifica»] ALLA PRIMA SETTIMANA IL BOTTONE DICE COSA FA DAVVERO. Dal 7.491 quel
@@ -9070,13 +9071,15 @@ const getThisWeekMatchday=()=>{
           u18Goals:(p.u18Goals||0)+(p.goals||0),u18Assists:(p.u18Assists||0)+(p.assists||0),u18Matches:(p.u18Matches||0)+(p.matches||0),
           goals:0,assists:0,matches:0,
           salto323:{...(p.salto323||{s:p.season||1,w:tc.salto323.w}),accettato:true,tipo:tc.salto323.tipo,club:tc.club.n,aperta:null,coda:[]}}:{}),log:[..._compLog7,`🔄 ${tc.type}: ${tc.club.n} (${tc.club.lg||tc.club.nat})!`,...(p.log||[])].slice(0,60),standings:newStandings,calendar:[...newCalendar,..._keptComp7].sort((x,y)=>(x.week||0)-(y.week||0)),cup:_updCup7,euro:_updEuro7,worldMemory:oldClubMem,rival:newRival,fanLegend:updFL,teammates:newTeammates,justRecovered:false};})();
-      if(!_lasc950.length)return _r950;
-      return{..._r950,camminiLasciati950:[...(p.camminiLasciati950||[]),..._lasc950].slice(-20),
+      const _p3095=(typeof window!=='undefined'&&window.__CPM_NO_G3095)?{}:{transferSaga:null,...(p.social&&p.social.pend?{social:{...p.social,pend:null}}:{})};/* [giro 3095 · PO-3322] hai firmato: la «Saga di mercato» col club in cui sei appena arrivato restava in Home come offerta da ascoltare, e il post da scrivere era sulla partita del club lasciato */
+      if(!_lasc950.length)return{..._r950,..._p3095};
+      return{..._r950,..._p3095,camminiLasciati950:[...(p.camminiLasciati950||[]),..._lasc950].slice(-20),
         diary:capDiary([...(_r950.diary||p.diary||[]),..._lasc950.map(x=>({season:x.season,week:x.week,type:"story",e:x.tipo==="cup"?"🏆":"🌍",
           headline:x.tipo==="cup"?"La Coppa resta "+artClub1426(x.club,"a"):"Il cammino europeo resta "+artClub1426(x.club,"a"),
           body:corpoCammino1480(x,newClub.n,euroSig)/* [giro 1480 · PO-1709] */,color:TH.muted}))])};
     });
     setTransferOffer(null);
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G3095))setWeekLiveModal(null);/* [giro 3095] l'episodio della settimana parlava ancora della classifica del club lasciato */
     if(_g483())setInterviewModal(m=>(m&&m.matchCtx!=="presentazione")?null:m);/* [giro 483 · PO-710] firmato: nessuna intervista del vecchio club resta in coda */
     setPresentationData({club:tc.club,contractType:tc.type,playerName:player.name});
     setScreen("clubPresentation");
@@ -10080,7 +10083,7 @@ const getThisWeekMatchday=()=>{
         return(<Modal z={9997} cpm="dieci-anni-447" title={"🎞️ "+(_r.season===15?"Quindici":"Dieci")+" anni di te"} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Che viaggio!</Btn>}><DieciAnniCorpo447 r={_r}/></Modal>);})()}
       {(()=>{const _gm=(player.giocatoreMese1015||[]);const _u=_gm[_gm.length-1];if(!_u||!_u.won||_u.visto||milestoneModal||careerMomentModal||_g1015())return null;
         const _chiudi=()=>setPlayer(q=>({...q,giocatoreMese1015:(q.giocatoreMese1015||[]).map(a=>a===_u||(a&&a.season===_u.season&&a.week===_u.week)?{...a,visto:true}:a)}));
-        return(<Modal z={9996} cpm="giocatore-mese1015" title={"⭐ Giocatore del mese · "+_u.month} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Grande!</Btn>}>
+        return(<Modal z={9996} cpm="giocatore-mese1015" quadro={{luogo:"palco",eroe:true}/* [giro 3093] un premio e' suo: qui il viso resta */} title={"⭐ Giocatore del mese · "+_u.month} onClose={_chiudi} dismissable={false} footer={<Btn onClick={_chiudi} fw>Grande!</Btn>}>
           <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:SP.sm}}>Il voto dei tifosi ti ha premiato. Questi i tre candidati:</div>
           {_u.cand.map((c,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 0",borderBottom:i<_u.cand.length-1?"1px solid "+TH.cardBorder:"none"}}>
             <div style={{flex:1,minWidth:0}}><div style={{fontSize:FS.body,fontWeight:c.eroe?800:600,color:TH.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.eroe?"Tu":c.n}{c.club?" · "+c.club:""}</div>
@@ -10116,7 +10119,7 @@ const getThisWeekMatchday=()=>{
         const priLabel=pri>=70?"Alta (qualsiasi numero)":pri>=40?"Media (nr. ≥10)":"Bassa (nr. ≥20)";
         const selected=pendingJerseyNum!==null?pendingJerseyNum:(player.jerseyNum||10);
         return(
-          <Modal open dismissable={false} width={420} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+          <Modal open dismissable={false} width={420} quadro={quadro3088("maglia",player,{num:selected})} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
                 <div style={{fontSize:FS.display,marginBottom:4}}>👕</div>
                 <div style={{fontSize:FS.caption,color:"#93c5fd",textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Numero di Maglia</div>
@@ -10157,7 +10160,7 @@ const getThisWeekMatchday=()=>{
            mano; il compagno che parla e' la sua FIGURINA; le scelte sono Btn del kit, larghe come il pollice.
            Rosso __CPM_NO_IMPULSO23: il pop-up di prima. */
         !(typeof window!=='undefined'&&window.__CPM_NO_IMPULSO23)?(
-        <Modal open dismissable={false} width={420} foglio quadro={(m=>({luogo:m.isSpogliatoio?"spogliatoio":m.isRehab?"campo":dove2797((m.cat||"")+" "+(m.event&&m.event.txt)),chi:m.isSpogliatoio&&m.teammate&&m.teammate.name?{tipo:"giocatore",chiave:m.teammate.name,tinta:(player.club&&player.club.c)||"#8e1f33"}:parla2797(m.event&&m.event.txt,player)}))(weekLiveModal)}>
+        <Modal open dismissable={false} width={420} foglio quadro={(m=>({testo:m.event&&m.event.txt,luogo:m.isSpogliatoio?"spogliatoio":m.isRehab?"campo":dove2797((m.cat||"")+" "+(m.event&&m.event.txt)),chi:m.isSpogliatoio&&m.teammate&&m.teammate.name?{tipo:"giocatore",chiave:m.teammate.name,tinta:(player.club&&player.club.c)||"#8e1f33"}:parla2797(m.event&&m.event.txt,player)}))(weekLiveModal)}>
           <div data-cpm="settimana23" style={{display:"flex",flexDirection:"column",gap:_sb(SP.md)}}>
             {_g1266()?(()=>{const m=weekLiveModal;/* [giro 1266 · PO-1493] la testa comune delle finestre */
               let vis;try{vis=m.isSpogliatoio&&m.teammate?.name?<Figurina data-doppio2797="1" tipo="giocatore" chiave={m.teammate.name} larg={44}/>:(m.isImpulse?(m.event?.e||"💡"):m.isRehab?"🏥":"📋");}catch(_e){vis="👥";}
@@ -10294,7 +10297,7 @@ const getThisWeekMatchday=()=>{
           ?{cardBg:"linear-gradient(135deg,#1a1204,#2a1e06)",cardBd:"1px solid rgba(245,196,66,0.55)",glow:"0 0 40px rgba(245,196,66,0.28)",kicker:"👑 Un Momento Leggendario",kickerCol:"rgba(253,224,71,0.85)",name:"#fff7e0",boxBd:"#f5c542",boxTxt:"#fde9b0",optTxt:"#fff7e0",optBd:"rgba(245,196,66,0.22)",optBdH:"rgba(245,196,66,0.65)",optBgH:"rgba(245,196,66,0.12)",memCol:"rgba(245,196,66,0.55)"}
           :_fil?{cardBg:TH.card,cardBd:"1px solid "+TINTE.oro,glow:"none",kicker:"Un momento che ricorderai",kickerCol:TINTE.oro,name:TINTE.testo,boxBd:TINTE.oro,boxTxt:TINTE.testo,optTxt:TINTE.testo,optBd:TINTE.sec,optBdH:TINTE.oro,optBgH:TINTE.tasto,memCol:TINTE.sec}/* [giro 2797] nel filo un colore solo per i momenti: l'oro */
           :{cardBg:"linear-gradient(135deg,#0f172a,#1a1535)",cardBd:"1px solid rgba(124,58,237,0.4)",glow:"none",kicker:"⚡ Un Momento Che Ricorderai",kickerCol:"rgba(165,180,252,0.7)",name:"#e0e7ff",boxBd:"#7c3aed",boxTxt:"#c7d2fe",optTxt:"#e0e7ff",optBd:"rgba(165,180,252,0.15)",optBdH:"rgba(165,180,252,0.5)",optBgH:"rgba(124,58,237,0.12)",memCol:"rgba(165,180,252,0.5)"};
-        if(_fil)return(<Modal open dismissable={false} width={420} foglio quadro={{luogo:dove2797(careerMomentModal.txt)}} pannelloCpm="finestra230" testa={{occhiello:_epic?"Un momento leggendario":"Un momento che ricorderai",titolo:careerMomentModal.name||"Momento di carriera",vis:<span data-doppio2797="1"><Volto2797 tipo="giocatore" chiave={player.name} tinta={(player.club&&player.club.c)||"#8e1f33"} h={76} style={{margin:"0 0 -12px"}} ripiego={<Ico2797 k="storia" d={34}/>}/></span>}}>
+        if(_fil)return(<Modal open dismissable={false} width={420} foglio quadro={{luogo:dove2797(careerMomentModal.txt),testo:(careerMomentModal.name||"")+". "+careerMomentModal.txt}} pannelloCpm="finestra230" testa={{occhiello:_epic?"Un momento leggendario":"Un momento che ricorderai",titolo:careerMomentModal.name||"Momento di carriera",vis:<span data-doppio2797="1"><Volto2797 tipo="giocatore" chiave={player.name} tinta={(player.club&&player.club.c)||"#8e1f33"} h={76} style={{margin:"0 0 -12px"}} ripiego={<Ico2797 k="storia" d={34}/>}/></span>}}>
           <div style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.6,marginBottom:SP.lg}}>{resolveEvText(careerMomentModal.txt,player)}</div>
           <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{(careerMomentModal.choices||[]).map((ch,i)=>(<button key={i} type="button" onClick={()=>handleCareerMoment(ch)} className="cpm-press cpm-focus" style={scelta2940()}>
             <span style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.4}}>{ch.txt}</span>{ch.mem&&<span style={{display:"block",marginTop:3,fontSize:FS.small,color:TINTE.oro,lineHeight:1.35}}>{"Rimarrà nella storia: «"+ch.mem+"»"}</span>}</button>))}</div></Modal>);
@@ -10380,7 +10383,7 @@ const getThisWeekMatchday=()=>{
        via PORTALE su `document.body`: `fixed` torna relativo al viewport e lo z-index compete alla radice. */
     return ReactDOM.createPortal((
         <Volti1577><div data-cpm="intervista231" ref={_iv3d&&_g1577()?_ref1577:undefined} data-ctx={interviewModal.matchCtx||""} className={"cpm-velo150"+(_iv3d?" cpm-scena150":_fil?" cpm-foglio114":"")}/* [giro 150 PO-352] la regola condivisa delle finestre (src/19): su PC e tablet velo scuro, finestra centrata alta quanto il contenuto */ style={_iv3d?{position:"fixed",inset:0,background:"rgba(0,0,0,0.60)",zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center",padding:0}:{position:"fixed",inset:0,background:"rgba(0,0,0,0.60)",zIndex:9998,display:"flex",alignItems:"center",justifyContent:"center",padding:16,overflowY:"auto"}}>
-          {!_iv3d&&_fil&&!(typeof window!=='undefined'&&window.__CPM_NO_G2797Q)&&<Quadro2797 q={{luogo:"stadio",chi:chi2797("",player)}}/>}{/* [giro 2797] l'intervista senza scena 3D: niente vuoto intorno */}
+          {!_iv3d&&_fil&&!(typeof window!=='undefined'&&window.__CPM_NO_G2797Q)&&<Quadro2797 q={_g3093()?{luogo:"stampa",chi:null,cosa:{che:"microfoni"}}:{luogo:"stadio",chi:chi2797("",player)}}/>}{/* [giro 2797] l'intervista senza scena 3D: niente vuoto intorno */}
           {_iv3d&&(typeof window!=='undefined'&&window.__CPM_NO963)&&<InterviewStage3D avatarId={player.avatarId||0} club={((interviewModal&&interviewModal.club)||player.club)||null} ctx={interviewModal.matchCtx} seed={7} jName={(interviewModal.paper&&interviewModal.paper.name)||null} senzaCorpi={!(typeof window!=='undefined'&&window.__CPM_NO947)}/>}
           {/* [7.977.0 — collaudo PO dal suo Android: «schermata rotta e brutta». LA CAUSA E' UN COMMENTO.
               Qui stava un commento in stile C, NUDO, fra due espressioni JSX, cioe' FUORI dalle graffe: quello
@@ -11077,8 +11080,8 @@ const getThisWeekMatchday=()=>{
         const _modo425=(opModo425&&opModo425.s===_snW)?opModo425.m:null;
         /* [giro 2654] la scelta fra le due velocita' e la schermata unica erano due finestre di fila: ora si vede subito cosa succede, con
            «Avvia la stagione» come tasto principale e «Un passo alla volta» sotto. Rosso __CPM_NO_G2654 = prima la scelta. */
-        const _unica2654=_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
-        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654())return(
+        const _unica2654=!_g3086()/* [giro 3086] */&&_g2654()&&!_modo425&&!(k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245))/* prima l'estate (giro 2245) */&&_auto425.length>=2;
+        if(_on425&&k&&!_modo425&&stepN===1&&_auto425.length>=2&&!_g2654()&&!_g3086())return(
           <Modal open dismissable={false} width={430} cpm="apertura-425" title="🏟️ Apertura di stagione">
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.md}}>Come vuoi aprire la stagione {_snW}? Ci sono {pend.length} cose da sistemare prima della prima giornata.</div>
             <div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -11090,7 +11093,7 @@ const getThisWeekMatchday=()=>{
            Rosso __CPM_NO_G2245. */
         const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
         if(_on425&&(_modo425==="veloce"||_unica2654)&&_auto425.length>0&&!_primaEstate2245)return(
-          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
+          <Modal open dismissable={false} width={430} quadro={quadro3088("",player)} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?_fil?"Ho preparato tutto io: puoi partire subito, oppure scegliere tu un passo alla volta.":"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
@@ -11101,14 +11104,32 @@ const getThisWeekMatchday=()=>{
                scorre sopra. Rosso __CPM_NO_G1430 = tasti affiancati in fondo al corpo. */}
             {(typeof window!=='undefined'&&window.__CPM_NO_G1430)&&<div data-cpm="apertura1430" style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>}
           </Modal>);
+        const _mov3088=(()=>{/* [giro 3088] arrivi e partenze, letti una volta: li usano il passo del mercato e l'immagine sopra (il volto del primo acquisto) */
+          if(k!=="mercato")return [];const _snM=player.season||1;let _mv=[];
+              try{const _cu=generateTeamRoster(player.club,_snM),_pr=generateTeamRoster(player.club,_snM-1);
+                /* [7.470.0 collaudo PO «che fantasia nei nomi, 2 Nico Greco»] LO STESSO GIOCATORE ARRIVAVA
+                   E SALUTAVA. L'accoppiamento era POSIZIONALE: si confrontava lo slot i della rosa di
+                   quest'anno con lo slot i di quella dell'anno prima e, se i nomi differivano, si scriveva
+                   «arriva A, saluta B». Ma la rosa viene rigenerata e l'ORDINE non e' stabile: chi era in
+                   slot 3 e ora sta in slot 5 compare come ARRIVO in 5 (perche' in 5 prima c'era un altro) e
+                   come PARTENZA in 3 (perche' in 3 ora c'e' un altro). E' esattamente lo screenshot del PO:
+                   «→ Nico Greco» in una riga e «saluta Nico Greco» in quella dopo. Arrivi e partenze sono
+                   DIFFERENZE DI INSIEME, non coppie di posizione: chi c'e' in entrambe le rose non si e'
+                   mosso, qualunque slot occupi. L'abbinamento arriva-per-chi-parte resta, ma solo fra chi e'
+                   davvero nuovo e chi e' davvero uscito. */
+                const _prN=new Set(_pr.map(r=>r&&r.name)),_cuN=new Set(_cu.map(r=>r&&r.name));
+                const _arr=_cu.filter(r=>r&&!_prN.has(r.name)),_part=_pr.filter(r=>r&&!_cuN.has(r.name));
+                const _nRow=Math.min(6,Math.max(_arr.length,_part.length));
+                for(let _q=0;_q<_nRow;_q++)_mv.push({i:_q,role:(_arr[_q]&&_arr[_q].role)||(_part[_q]&&_part[_q].role)||"",inN:(_arr[_q]&&_arr[_q].name)||null,outN:(_part[_q]&&_part[_q].name)||null});}catch(_e){}
+          return _mv;})();
         const _ecNW=nomeEC1665(_euW?.competition)||"Coppa Europea";
         return(
-        <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             {/* [giro 1536 · PO-1763] col testo al 200% un passo della settimana d'apertura (mercato: arrivi e partenze) e' piu' alto dello
                schermo e il tasto per andare avanti stava in fondo alla finestra, da scorrere: ora il gruppo dei tasti del passo resta attaccato
                al fondo della finestra (sticky), col testo normale non si muove. Le scelte che SONO il contenuto (estate, conferenza) scorrono.
                Rosso __CPM_NO_G1536. */}
-            {!(typeof window!=='undefined'&&window.__CPM_NO_G1536)&&<style>{"div[data-azione1536]{position:sticky;bottom:0;z-index:2;background:"+TH.surface3+";box-shadow:0 -10px 12px -6px "+TH.surface3+";padding-top:8px;padding-bottom:2px}button[data-azione1536]{position:sticky;bottom:6px;z-index:2;box-shadow:0 0 0 6px "+TH.surface3+",0 -10px 14px 2px "+TH.surface3+"}"}</style>}
+            {!(typeof window!=='undefined'&&window.__CPM_NO_G1536)&&<style>{"div[data-azione1536]{position:sticky;bottom:0;z-index:2;background:"+TH.surface3+";box-shadow:0 -10px 12px -6px "+TH.surface3+";padding-top:8px;padding-bottom:2px"+(window.__CPM_NO_G3095?"":";margin-top:12px")+"}button[data-azione1536]{"+(window.__CPM_NO_G3095?"":"margin-top:12px!important;")+"position:sticky;bottom:6px;z-index:2;box-shadow:0 0 0 6px "+TH.surface3+",0 -10px 14px 2px "+TH.surface3+"}"}</style>}
             <div style={{textAlign:"center",marginBottom:9}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>{/* [giro 2557 · PO-2784] l'apertura dice le cose una volta: titolo su una riga; il corpo del passo non ripete l'icona e il nome gia' scritti nel titolo «Passo N di M». Rosso __CPM_NO_G2557 */via2549(2557)?"Apertura":"Settimana di apertura"} · Stagione {player.season||1}</div>
               <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:6}}>
@@ -11134,7 +11155,8 @@ const getThisWeekMatchday=()=>{
               </div>
               <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>Anche saltando, ritiro e amichevoli si giocano lo stesso: perdi solo il racconto (e la tua scelta di atteggiamento).</div>
             </div>);})()}
-            {k==="presidente"&&(<div>
+            {k==="presidente"&&_g3087()&&<Colloquio3087 player={player} onFine={ids=>setPlayer(p=>chiudi3087(p,ids))}/>}{/* [giro 3087 · PO-3314] si parla, non si legge un foglio */}
+            {k==="presidente"&&!_g3087()&&(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:8}}>{via2549(2557)?"Nel suo ufficio ti dice gli obiettivi della stagione.":"🏛️ Il Presidente ti convoca nel suo ufficio: gli obiettivi della stagione."}</div>
               <div style={{fontSize:FS.small,color:TH.text,fontStyle:"italic",marginBottom:8,paddingLeft:8,borderLeft:`3px solid ${TH.accent}`}}>{getPresidentOpeningQuote(player)}</div>
               {_g337()&&(player.proStatus||"u18")==="pro"&&(()=>{const am=ambizione337(player,(player.standings||[]).length);/* [giro 337 · PO-606] il presidente dichiara la stessa ambizione */
@@ -11145,22 +11167,7 @@ const getThisWeekMatchday=()=>{
               <Btn data-azione1536="1" v="primary" fw onClick={()=>setPlayer(p=>({...p,presidentModalSeason:p.season||1}))}>Capito, Presidente</Btn>
             </div>)}
             {k==="mercato"&&(()=>{/* [7.147.0 collaudo PO] PRESENTAZIONE del mercato: chi ARRIVA si presenta al gruppo, chi PARTE saluta */
-              const _snM=player.season||1;let _mv=[];
-              try{const _cu=generateTeamRoster(player.club,_snM),_pr=generateTeamRoster(player.club,_snM-1);
-                /* [7.470.0 collaudo PO «che fantasia nei nomi, 2 Nico Greco»] LO STESSO GIOCATORE ARRIVAVA
-                   E SALUTAVA. L'accoppiamento era POSIZIONALE: si confrontava lo slot i della rosa di
-                   quest'anno con lo slot i di quella dell'anno prima e, se i nomi differivano, si scriveva
-                   «arriva A, saluta B». Ma la rosa viene rigenerata e l'ORDINE non e' stabile: chi era in
-                   slot 3 e ora sta in slot 5 compare come ARRIVO in 5 (perche' in 5 prima c'era un altro) e
-                   come PARTENZA in 3 (perche' in 3 ora c'e' un altro). E' esattamente lo screenshot del PO:
-                   «→ Nico Greco» in una riga e «saluta Nico Greco» in quella dopo. Arrivi e partenze sono
-                   DIFFERENZE DI INSIEME, non coppie di posizione: chi c'e' in entrambe le rose non si e'
-                   mosso, qualunque slot occupi. L'abbinamento arriva-per-chi-parte resta, ma solo fra chi e'
-                   davvero nuovo e chi e' davvero uscito. */
-                const _prN=new Set(_pr.map(r=>r&&r.name)),_cuN=new Set(_cu.map(r=>r&&r.name));
-                const _arr=_cu.filter(r=>r&&!_prN.has(r.name)),_part=_pr.filter(r=>r&&!_cuN.has(r.name));
-                const _nRow=Math.min(6,Math.max(_arr.length,_part.length));
-                for(let _q=0;_q<_nRow;_q++)_mv.push({i:_q,role:(_arr[_q]&&_arr[_q].role)||(_part[_q]&&_part[_q].role)||"",inN:(_arr[_q]&&_arr[_q].name)||null,outN:(_part[_q]&&_part[_q].name)||null});}catch(_e){}
+              const _mv=_mov3088;
               return(<div>
                 <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{!via2549(2557)&&"📰 "}Primo giorno di raduno: il mister presenta i <strong>nuovi acquisti</strong> al gruppo — e si salutano i compagni che lasciano il club.</div>
                 {_mv.length>0?(<div style={{marginBottom:9}}>
@@ -11239,6 +11246,7 @@ const getThisWeekMatchday=()=>{
                 const t=f.length?f.join(", "):"tutto pronto";return t.charAt(0).toUpperCase()+t.slice(1)+": ora parla il campo.";})()}</div>
               <Btn data-azione1536="1" v="primary" fw onClick={_wdone}>Si parte! →</Btn>
             </div>)}
+            {k&&_on425&&_g3086()&&_auto425.length>=2&&!_primaEstate2245&&<Btn v="ghost" fw data-cpm="apertura3086-veloce" onClick={()=>setOpModo425({s:_snW,m:"veloce"})} style={{marginTop:SP.md}}>⚡ Veloce: fai tutto tu</Btn>}
             {k&&<button onClick={_wclose} style={{display:"block",margin:"12px auto 0",background:"none",border:"none",color:TH.faint,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Chiudi — riprendi quando vuoi con «Avvia Stagione»</button>}
           </Modal>);})()}
       {euroGroupModal&&(
@@ -17227,13 +17235,13 @@ const getThisWeekMatchday=()=>{
          solo scorrendo la barra di lato senza nessun segno. Ora, se le voci non ci stanno, le etichette si rimpiccioliscono quanto serve
          (zoom sulle sole scritte, mai sotto 0,6) e stanno tutte a vista; col testo normale non cambia niente. Rosso __CPM_NO_G1538. */}
       {!(typeof window!=="undefined"&&window.__CPM_NO_G1538)&&<style>{".cpm-nav-tabs[data-k1538] button>div{zoom:var(--k1538)}"}</style>}
-      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el||window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
+      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el){_stacca3084();return;}if(window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
           if(!window.__CPM_NO_G1547&&getComputedStyle(el).flexDirection!=="column"&&cw>0){/* [giro 1547 · PO-1774] col testo grande (130% di sistema + testo grande del gioco, o 200%) le voci stavano dentro la barra ma ATTACCATE: 0-1 px fra «Carriera», «Agente» e «Ufficio», che si leggevano come una parola sola. Ora lo zoom delle scritte lascia almeno 8 px fra una voce e l'altra; col testo normale (10-13 px di spazio) non cambia niente. Rosso __CPM_NO_G1547. */
             const _ls=[...el.querySelectorAll("button>div")],_n=_ls.length;let _sw=0;for(const d of _ls){const _r=document.createRange();_r.selectNodeContents(d);_sw+=_r.getBoundingClientRect().width;}
             const _k=_n&&_sw>0?Math.max(0.5,Math.min(1,Math.floor((el.getBoundingClientRect().width-4-_n*8)/_sw*100)/100)):1;if(_k<1){el.setAttribute("data-k1538","1");el.style.setProperty("--k1538",String(_k));}}
           else if(getComputedStyle(el).flexDirection!=="column"&&cw>0&&sw>cw+1){let k=1;el.setAttribute("data-k1538","1");
             for(let i=0;i<4&&el.scrollWidth>el.clientWidth+1&&k>0.6;i++){k=Math.max(0.6,Math.floor(k*(el.clientWidth-4)/el.scrollWidth*100)/100);el.style.setProperty("--k1538",String(k));}}}catch(_f){}};/* lo zoom tocca solo le scritte: si stringe a passi finche' la barra ci sta */
-        fit();if(!el._fit1538){el._fit1538=1;window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+        fit();if(!el._fit1538){el._fit1538=1;if(!_ascolta3084(el,fit,null))window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
         {tabs.map(t=>{const _act=(_fil&&tab==="ufficio"&&_da2797.current?"tu"/* [giro 2797] il trainer aperto dagli Attributi: resti in «Tu» */:_tabToContainer(tab))===t.id;return(<button key={t.id} className={_act?"cpm-tab-act":""} onClick={()=>goTab(t.id)} title={`${t.l} [${t.k}]`} {...(_g234()?{"aria-current":_act?"page":undefined,"aria-label":t.l}:{})}/* [giro 234 PO-459] la voce attiva si dichiara */ style={{flex:(typeof window!=="undefined"&&window.__CPM_NO_BARRA72)?"1 1 0":"1 1 auto"/* [giro 72 collaudo 172 B1 «a 360 px CARRIERA e AGENTE quasi attaccate» — rosso __CPM_NO_BARRA72] bottoni di larghezza UGUALE: lo spazio fra due etichette dipendeva dalla loro lunghezza (misurato a 360 px: 12,6 px fra Carriera e Agente contro 17-19 fra le altre). Base = contenuto, lo spazio libero si divide in parti uguali: stesso spazio fra tutte le voci */,minWidth:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?52:0,padding:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?"15px 6px 14px":_fil?"6px 1px 4px":"15px 1px 14px",border:"none",background:"transparent"/* [21/09 · PO «aumenta un po' l'altezza dei pulsanti menu'»] togliendo icona e riga del tasto (7.955) la voce era rimasta bassa: il bersaglio del dito torna sopra i 44 px consigliati per il tocco */,cursor:"pointer",fontFamily:"inherit",color:_act?TH.brandText:TH.faint,borderTop:`2px solid ${_act?TH.primary:"transparent"}`,transition:"all .15s"}}>{_fil&&<span aria-hidden="true" style={{display:"flex",justifyContent:"center",marginBottom:2}}><Ico2797 k={t.id} d={20} col={_act?TINTE.bg:TINTE.sec}/></span>}<div style={_NAV954(_act)}>{t.l}</div></button>);})}
         {/* [7.96.0 collaudo PO «elimina il pulsante IT (rimandiamo l'i18n) e metti Impostazioni SEMPRE visibile nel menu»]
             il vecchio bottone lingua 🌐 è sostituito da ⚙️ Opzioni, sempre presente nella barra di navigazione. */}

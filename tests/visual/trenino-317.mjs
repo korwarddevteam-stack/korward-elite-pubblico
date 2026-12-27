@@ -89,8 +89,12 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     : NO9 ? T.leggiMappa(fs.readFileSync(path.join(QUI, 'fixtures/ci-runner-giro328-orfani.mjs.txt'), 'utf8')) : mappa;
   const riga8 = f => [...new Set(m8.MAPPA.filter(([re]) => re.test(f)).flatMap(r => r[1]))];
   const r16 = riga8('src/16-x.jsx'), r18 = riga8('src/18-x.jsx');
-  ok(r16.length < r18.length && !r16.includes('calendario-218') && r18.includes('calendario-218') && r16.includes('serata-314') && r16.includes('presentazione-225'),
-    `src/16 ha la sua riga: ${r16.length} guardiani contro ${r18.length} di src/18 (calendario-218 solo su src/18; serata-314 e presentazione-225 su src/16)`);
+  /* [giro 3059 PO-3286] prima si pretendeva «riga di src/16 piu' corta di quella di src/18»: era un modo indiretto, e i guardiani delle
+     scene nati dopo l'hanno resa la piu' lunga (497 contro 416). Quel che conta e' che un vagone su src/16 non giochi i guardiani che
+     provano solo la carriera: si conta quanti ne lascia fuori (con la mappa di prima del 328 le due righe erano uguali: 0 → rosso). */
+  const soloCarriera = r18.filter(g => !r16.includes(g));
+  ok(soloCarriera.length > 0 && !r16.includes('calendario-218') && r18.includes('calendario-218') && r16.includes('serata-314') && r16.includes('presentazione-225'),
+    `src/16 ha la sua riga: ${r16.length} guardiani, e ne lascia fuori ${soloCarriera.length} dei ${r18.length} di src/18 (calendario-218 solo su src/18; serata-314 e presentazione-225 su src/16)`);
   const inMappa = new Set(m8.MAPPA.flatMap(r => r[1])), via = Object.entries(m8.CATENE).filter(([k]) => !['nucleo', 'sentinelle'].includes(k)).flatMap(([, l]) => l).filter(n => !/^ci(:|$)/.test(n) && !inMappa.has(n));
   /* [giro 329, decisione PO 22/11 19:40] i 50 guardiani senza riga trovati dal 328 restano SOLO nel treno grande notturno: elenco
      dichiarato SOLO_NOTTE_329 in ci-runner.mjs. Ogni guardiano delle catene sta in una riga O nell'elenco; nessuno dell'elenco in una riga. */
@@ -119,10 +123,11 @@ ok(sent.length === 17, `sentinelle lette dalla mappa: ${sent.length} (attese 17)
     const grande = sc8(['src/19-x.jsx'], { durate: dur }), piccolo = sc8(['src/09-x.jsx'], { durate: dur });
     const tutti8 = [...new Set([...Object.values(m8.CATENE).flat(), ...m8.MAPPA.flatMap(r => r[1])])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
     const g19 = [...new Set([...m8.MAPPA.filter(([re]) => re.test('src/19-x.jsx')).flatMap(r => r[1]), ...m8.CATENE.sentinelle])].filter(n => !/^ci(:|$)/.test(n) && pkg.scripts[n]);
-    /* [giro 1238 PO-1465] DIMOSTRAZIONE, non regola: «src/19 su poche macchine e' piu' lento della mappa» valeva con 4 macchine finche' la mappa era piccola; la mappa e' cresciuta (211 guardiani su src/19 contro ~1000, 270 min contro 315 col tetto 18) e a 4 il confronto non scatta piu' (il rosso del treno 22/12). Si dimostra con 2 macchine (src/19 ~530 min > mappa): resta invariato cio' che conta, cioe' che col tetto vero (18) src/19 resti un trenino. Nessun tetto vero e' cambiato. */
-    const a4 = T.pareteAttesa(g19, dur, 2), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
+    /* [giro 1238 PO-1465] DIMOSTRAZIONE, non regola: «src/19 su poche macchine e' piu' lento della mappa» valeva con 4 macchine finche' la mappa era piccola; la mappa e' cresciuta (211 guardiani su src/19 contro ~1000, 270 min contro 315 col tetto 18) e a 4 il confronto non scatta piu' (il rosso del treno 22/12). Si dimostra con 2 macchine (src/19 ~530 min > mappa): resta invariato cio' che conta, cioe' che col tetto vero (18) src/19 resti un trenino. Nessun tetto vero e' cambiato.
+       [giro 3059 PO-3286] La mappa e' cresciuta ancora (595 min contro i 555 di src/19 su 2 macchine): la dimostrazione passa a 1 macchina. */
+    const a4 = T.pareteAttesa(g19, dur, 1), a15 = T.pareteAttesa(g19, dur, T.TETTI_328.trenino), am = T.pareteAttesa(tutti8, dur, T.TETTI_328.grande);
     ok(a4.parete_s > am.parete_s && grande.tipo === 'trenino' && a15.parete_s <= am.parete_s && piccolo.tipo === 'trenino' && T.TETTI_328.trenino === 17,/* [giro 514] 15 → 18, [giro 1325] 17 (riserva 3) */
-      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 2 macchine contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
+      `regola «piu' lento → completo» ricalcolata a ${T.TETTI_328.trenino}: src/19 (${g19.length} guardiani) ~${Math.round(a4.parete_s / 60)} min su 1 macchina contro ~${Math.round(am.parete_s / 60)} della mappa (scatterebbe), ~${Math.round(a15.parete_s / 60)} su ${T.TETTI_328.trenino} → ${grande.tipo}; src/09 ${piccolo.tipo}`);
     const t308 = fs.readFileSync(path.join(QUI, 'ci-treno-308.mjs'), 'utf8').match(/TETTO_GRANDE = (\d+), TETTO_TRENINO = (\d+)/);
     ok(t308 && +t308[1] === T.TETTI_328.grande && +t308[2] === T.TETTI_328.trenino, `tetti del confronto = tetti di ci-treno-308 (${t308 ? t308.slice(1).join('/') : '?'})`); }
 }
@@ -341,6 +346,20 @@ try {
   /* dopo il rilascio l'ultimo rilascio e' il tag: un trenino sulla stessa punta del lavoro non ha piu' niente da giocare oltre le sentinelle */
   x = node(W, TT, 'scegli', '--sha', rm('refs/heads/lavoro/317'), '--uscita', SC); const s2 = JSON.parse(fs.readFileSync(SC, 'utf8'));
   ok(s2.base.come.includes('tag v' + V1) && s2.tipo === 'trenino', `D9 dopo il rilascio la base e' il tag: ${s2.base.come} · toccati ${s2.toccati.join(', ') || 'nessuno'} · ${s2.guardiani.length} guardiani`);
+  /* [giro 3135] D10: solo main sul remoto, e main avanza DOPO il clone (il custode che scrive «partito»): il commit del bersaglio deve
+     esserci nel clone, o `git checkout` muore e il treno grande non parte. Braccio rosso interno: senza lo scaricamento il commit manca. */
+  { const R0 = path.join(TMP, 'notte-rem.git'), A = path.join(TMP, 'notte-a');
+    g(TMP, 'init', '-q', '--bare', '-b', 'main', R0); g(TMP, 'init', '-q', '-b', 'main', A);
+    const com = t => g(A, '-c', 'user.name=prova', '-c', 'user.email=prova@example.invalid', 'commit', '-q', '--allow-empty', '-m', t);
+    com('uno'); g(A, 'remote', 'add', 'origin', R0); g(A, 'push', '-q', 'origin', 'main');
+    const cloni = ['verde', 'rosso'].map(n => { const d = path.join(TMP, 'notte-' + n); g(TMP, 'clone', '-q', '--no-local', R0, d); return d; });
+    fs.writeFileSync(path.join(A, 'partito'), 'x'); g(A, 'add', 'partito'); com('partito'); g(A, 'push', '-q', 'origin', 'main');
+    const [v, r] = cloni.map((d, i) => { const env = { ...process.env }; if (i) env.CPM_NO_G3135 = '1';
+      const y = spawnSync(process.execPath, [TT, 'bersaglio', '--cwd', d], { encoding: 'utf8', env });
+      let b = null; try { b = JSON.parse(y.stdout.trim().split('\n').at(-1)); } catch {}
+      return { b, c: !!b && spawnSync('git', ['checkout', '-q', b.sha], { cwd: d }).status === 0 }; });
+    ok(v.b && v.b.ramo === 'main' && v.c, `D10 main avanza mentre la notte parte: il commit del bersaglio ${v.c ? 'si apre' : 'NON si apre'}`);
+    ok(r.b && !r.c, `D10 braccio rosso (CPM_NO_G3135=1): il commit ${r.c ? 'si apre: la prova non vede il difetto' : 'manca, come nelle notti del 26 e 27/12'}`); }
 } catch (err) { ok(false, 'percorso D interrotto: ' + (err.stderr || err.message).toString().slice(-600)); }
 finally { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch {} }
 

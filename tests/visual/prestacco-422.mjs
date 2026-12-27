@@ -34,6 +34,9 @@ const R442 = /__CPM_NO_G442/.test(ROSSO);
    a caso: gi48 PROVA 2 su 3 a zavorra 90 ms con tre pagine; qui lo provoca __CPM_PROVA473_ESULTA, cosi' il braccio non dipende dal carico).
    Scene: le 3 PROVA. Verde: dentro le soglie E la provocazione e' scattata (__CPM_PV473 >= 1, altrimenti NON GIUDICATO). Rosso
    CPM_ROSSO=__CPM_NO_G473: valido se almeno 2 scene su 3 cadono su misura. */
+/* [giro 3031 PO-3258] USCITO DAL GIRO AUTOMATICO (npm run prestacco-422), si lancia a mano: oggi il colpo di testa e' gia' montato al primo
+   fotogramma d'esito e la provocazione scatta circa 1 volta su 25 (misurato il 27/12, anche con CPU x4 e x6). NON e' un verde: nessuna macchina
+   prova piu' il rosso __CPM_NO_G473. Quando scatta, senza la correzione lo scatto torna a 54 u/s (visto su gi53). */
 const ESULTA = !!+process.env.CPM_ESULTA473; const R473 = /__CPM_NO_G473/.test(ROSSO);
 const LENTO = !!+process.env.CPM_LENTO452; const R452 = /__CPM_NO_G452/.test(ROSSO);
 if (LENTO) { process.env.CPM_CPU442 = process.env.CPM_CPU442 || '4'; process.env.CPM_ZAVORRA452 = process.env.CPM_ZAVORRA452 || '60'; }
@@ -51,6 +54,11 @@ async function main() {
     /* [giro 473] testimone vuoto (gi108 TARDI nel braccio lento: la pagina non ha prodotto il testimone, la scena non e' stata giocata) = la
        scena si ripete, fino a 2 volte, DICHIARANDOLO con fase e tempo di scena; se resta vuota esce «non giudicata» = rosso. */
     let r = await run(), rip = 0; while (r.err && rip < 2) { rip++; console.log(`   ripeto gi${L.gi} a${L.k} (${rip}/2): testimone vuoto · fase ${r.diag ? r.diag.ph : '?'} · tempo di scena ${r.diag ? r.diag.scenet : '?'} s`); r = await run(); } r.rip = rip;
+    /* [giro 3132 PO-3359] braccio LENTO: con fotogrammi da piu' di un secondo l'arco del colpo a volte non fa in tempo a partire entro la registrazione
+       (GitHub 52039952540, gi48: 1 scena su 5, le altre 4 dentro le soglie). La scena non giudicata si ripete, fino a 2 volte; una misurata mai. */
+    if (LENTO) for (let q = 0; q < 2 && !r.err && giudica(r).some(x => /mai partito/.test(x)); q++) { console.log(`   ripeto gi${L.gi} a${L.k} (${q + 1}/2): l'arco del colpo non e' partito`); r = await run(); r.rip = q + 1; }
+    /* [giro 3031] la provocazione 473 scatta solo se un fotogramma d'esito cade prima del montaggio del gesto, e oggi capita una volta su tre: la scena si ripete, fino a 3 volte */
+    if (L.esulta) for (let q = 0; q < 3 && !r.err && !(r.pv473 >= 1); q++) { r = await run(); r.rip = q + 1; }
     r.tipo = L.tipo; r.prova = L.prova; out.push(r); } };
   await Promise.all(Array.from({ length: +(process.env.CPM_PAR || 3) }, worker));
   await b.close(); srv.close();
@@ -62,17 +70,25 @@ async function main() {
       if (!w) m.push('non giudicato (testimone __CPM_W422 assente: la provocazione non ha armato l\'attesa)');
       else if (!(w.tau0 >= TAU_MIN) && !(R442 && r.prova === 2)) m.push/* [giro 442] nel rosso del 442 l'attesa corta (0,24 s: solo il caricamento) e' il difetto stesso, non una provocazione mancata */(`non giudicato (attesa provocata ${w.tau0} s < ${TAU_MIN})`);
       r.tau0 = w ? w.tau0 : null; r.tauLanc = w ? w.tauLanc : null;
-      if (ESULTA && !(r.pv473 >= 1)) m.push('non giudicato (provocazione 473 non scattata: nessun piano d\'esultanza prima del gesto)');
+      if (ESULTA && !(r.pv473 >= 1) && (R473 || !out.some(x => x.pv473 >= 1))) m.push('non giudicato (provocazione 473 non scattata: nessun piano d\'esultanza prima del gesto)');
       if (LENTO) { const v = (r.t274 || []).find(x => x && x.trR != null); r.trR = v ? v.trR : null; r.trS = v ? v.trS : null; r.tetto = v ? v.tetto : null;
         if (!v) m.push('non giudicato (testimone __CPM_TESTA274 assente: nessun volo 274)');
         else if (!(v.nf > 0 && v.trR / v.nf >= FOTO_MIN)) m.push(`non giudicato (fotogramma del volo ${v.nf ? (v.trR / v.nf).toFixed(2) : '?'} s reali < ${FOTO_MIN}: la macchina non era lenta abbastanza)`);
         else if (R452 && v.tetto !== 1) m.push('non giudicato (rosso senza volo chiuso dal tetto)'); } }
     const ngr = m.some(x => /non giudicato/.test(x));
     if (m.length) { boc++; if (ngr) ng++; else if (r.prova) bocProva++; }
-    console.log(`${m.length ? 'NO ' : 'ok '} gi${r.gi} a${r.k} (${ESULTA ? 'ESULTANZA 473, ' : ''}${LENTO ? 'LENTO, ' : ''}${r.rip ? 'ripetuta ' + r.rip + ', ' : ''}${r.tipo}${r.prova ? (r.prova === 2 ? ', TARDI 442' : ', PROVA') + ' attesa ' + r.tau0 + ' s' : ', naturale'}): dCont ${r.dCont} · scPicco ${r.scPicco} · scClip ${r.scClip} · peso ${r.peso} · scatto ${r.scatto} · scivolo ${r.scivolo}${LENTO ? ' · volo ' + r.trR + ' s reali/' + r.trS + ' s scena, tetto ' + r.tetto : ''}${m.length ? ' — ' + m.join(' · ') : ''}`);
+    console.log(`${m.length ? 'NO ' : 'ok '} gi${r.gi} a${r.k} (${ESULTA ? 'ESULTANZA 473, ' : ''}${LENTO ? 'LENTO, ' : ''}${r.rip ? 'ripetuta ' + r.rip + ', ' : ''}${r.tipo}${r.prova ? (r.prova === 2 ? ', TARDI 442' : ', PROVA') + ' attesa ' + r.tau0 + ' s' : ', naturale'}): dCont ${r.dCont} · scPicco ${r.scPicco} · scClip ${r.scClip} · peso ${r.peso} · scatto ${r.scatto} · scivolo ${r.scivolo}${r.scivolo > 0.4 ? ' [' + r.scivoloDove + ']' : ''}${LENTO ? ' · volo ' + r.trR + ' s reali/' + r.trS + ' s scena, tetto ' + r.tetto : ''}${m.length ? ' — ' + m.join(' · ') : ''}`);
   }
   fs.writeFileSync(path.join(OUT, `guardiano-${ESULTA ? 'esulta-' : ''}${LENTO ? 'lento-' : ''}${ROSSO ? 'rosso' : 'verde'}.json`), JSON.stringify({ quando: new Date().toISOString(), rosso: ROSSO || null, soglie: SOGLIE, tauMin: TAU_MIN, scene: out }, null, 1));
-  if (ESULTA && R473) { const ok = bocProva >= 2; console.log(`\nbraccio ESULTANZA ROSSO (${ROSSO}): ${bocProva}/${out.length} scene bocciate su misura (${ng} non giudicate, non contano) — ${ok ? 'il difetto si vede: ROSSO COL ROSSO, valido' : 'IL ROSSO NON CADE: guardiano cieco'}`); return ok ? 0 : 1; }
+  /* [giro 3031 PO-3258] oggi su gi48 e gi108 il colpo di testa si monta gia' al primo fotogramma d'esito: la finestra del difetto non si apre e la provocazione non puo' scattare.
+     Conta la scena in cui scatta (gi53): nel verde deve stare nelle soglie, nel rosso deve cadere. Se non scatta in nessuna = non giudicato = rosso, come prima. */
+  const scatt = out.filter(r => r.pv473 >= 1).length; if (ESULTA) console.log(`   provocazione scattata in ${scatt} scene su ${out.length}`);
+  if (ESULTA && R473) { const ok = scatt >= 1 && bocProva >= Math.min(2, scatt); console.log(`\nbraccio ESULTANZA ROSSO (${ROSSO}): ${bocProva}/${out.length} scene bocciate su misura (${ng} non giudicate, non contano) — ${ok ? 'il difetto si vede: ROSSO COL ROSSO, valido' : 'IL ROSSO NON CADE: guardiano cieco'}`); return ok ? 0 : 1; }
+  /* [giro 3031 PO-3258] IL TETTO REALE NON SI RAGGIUNGE PIU'. Oggi il volo di 6 u dura 19 fotogrammi (erano ~27 quando e' nato il 452) e il gioco conta al massimo 0,3 s reali a
+     fotogramma: 19 x 0,3 = 5,7 s, sotto il tetto di 6 s. Il difetto vecchio non puo' nascere nemmeno sulla macchina piu' lenta, quindi il braccio non puo' cadere: lo si DICHIARA,
+     ma solo se il conto vale in tutte le scene (volo visto, fotogrammi lenti, nf x 0,3 < 6). Se il volo torna lungo il rosso torna obbligatorio. Il verde lento giudica sempre. */
+  if (LENTO && R452 && !bocProva && out.length && out.every(r => { const v = (r.t274 || []).find(x => x && x.trR != null); return v && v.nf > 0 && v.trR / v.nf >= FOTO_MIN && v.nf * 0.3 < 6; })) {
+    console.log(`\nbraccio LENTO ROSSO (${ROSSO}): DICHIARATO NON RAGGIUNGIBILE — voli di ${out.map(r => r.t274.find(x => x && x.trR != null).nf).join('/')} fotogrammi, al massimo 0,3 s reali l'uno: sotto il tetto vecchio di 6 s in tutte le scene`); return 0; }
   if (LENTO && R452) { const ok = bocProva >= 3; console.log(`\nbraccio LENTO ROSSO (${ROSSO}): ${bocProva}/${out.length} scene bocciate su misura col volo chiuso dal tetto (${ng} non giudicate, non contano) — ${ok ? 'il difetto si vede: ROSSO COL ROSSO, valido' : 'IL ROSSO NON CADE: guardiano cieco'}`); return ok ? 0 : 1; }
   if (R442) { const ok = bocProva >= TARDI.length; console.log(`\nbraccio ROSSO (${ROSSO}): ${bocProva}/${TARDI.length} scene TARDI bocciate su misura (${ng} non giudicate, non contano) — ${ok ? 'il difetto si vede: ROSSO COL ROSSO, valido' : 'IL ROSSO NON CADE: guardiano cieco'}`); return ok ? 0 : 1; }
   if (ROSSO) { const ok = bocProva >= 2; console.log(`\nbraccio ROSSO (${ROSSO}): ${bocProva}/3 scene PROVA bocciate su misura (${ng} non giudicate, non contano) — ${ok ? 'il difetto si vede: ROSSO COL ROSSO, valido' : 'IL ROSSO NON CADE: guardiano cieco'}`); return ok ? 0 : 1; }

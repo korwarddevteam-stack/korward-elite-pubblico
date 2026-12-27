@@ -12,7 +12,7 @@ import path from 'node:path';
 const quota = F => +(F.filter(g => Math.abs(g.b[0]) < 0.97 && Math.abs(g.b[1]) < 0.97 && Math.abs(g.hh[0]) < 0.95 && Math.abs(g.hh[1]) < 0.95).length / F.length).toFixed(2);
 const film = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fp2720-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: '192', CPM_NOME: '192', CPM_RUOLO: 'Centrocampista', CPM_TOD: 'day', CPM_ESITO: 'fail', CPM_HL: '2', CPM_POLITICA: 'shot',
-    CPM_OGNI: '2', CPM_W: '384', CPM_H: '758', CPM_LEGGI: '__CPM_G96', CPM_MAXF: '230', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_WFX458=rain' + (rosso ? ',__CPM_NO_G2720' : '') } });
+    CPM_OGNI: '2', CPM_W: '384', CPM_H: '758', CPM_LEGGI: '__CPM_G96', CPM_MAXF: '230', CPM_FLAGS: '__CPM_NO_G2986=0,__CPM_CONTA2178=0,__CPM_WFX458=rain' + (rosso ? ',__CPM_NO_G2720' : '') } });
   p.on('exit', () => { let S = []; try { S = JSON.parse(fs.readFileSync(d + '/indice.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const T = S.filter(x => x.ph === 'hl_result').map(x => x.v && x.v.__CPM_G96).filter(g => g && g.hw && g.bw && g.hh && g.b).slice(-28), dist = T.map(g => Math.hypot(g.bw[0] - g.hw[0], g.bw[2] - g.hw[1]));
     ok(T.length < 25 || Math.max(...dist) < 4 ? null : { n: T.length, lontano: +Math.max(...dist).toFixed(1), insieme: quota(T), fine: quota(T.slice(-10)) }); }); });

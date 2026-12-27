@@ -2112,7 +2112,7 @@ function buildFolla129(scene,planes,o){
   const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
-  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});
+  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
     sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
@@ -6499,6 +6499,9 @@ function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G265
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
    Rosso __CPM_NO_G2654. */
+/* [giro 3086 · PO-3313, Antonio 27/12 «L'avvio di stagione completo deve essere il default»] l'apertura di stagione parte subito dai passi uno alla volta;
+   «Veloce» resta a un tocco, sotto ogni passo e nella schermata d'arrivo. Rosso __CPM_NO_G3086 = prima la schermata unica. */
+function _g3086(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G3086);}catch(_e){return true;}}
 function _g2654(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2654);}catch(_e){return true;}}
 /* due testi dicono la stessa cosa? si confrontano solo le lettere: niente emoji, maiuscole, punteggiatura */
 function stessaFrase2653(a,b){const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const x=f(a);return !!x&&x===f(b);}

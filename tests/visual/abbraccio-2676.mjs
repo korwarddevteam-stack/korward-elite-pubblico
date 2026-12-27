@@ -27,7 +27,7 @@ AV.forEach((a,i)=>{if(!a||a===h||!a.proc||!a.root)return;const m=a.proc;const d=
 function film(gi, seme) {
   const out = `/tmp/abbraccio-2676-${ROSSO ? 'r' : 'v'}-${gi}`; fs.rmSync(out, { recursive: true, force: true });
   const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '11', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
-  env.CPM_FLAGS = ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_G2677';/* [giro 2677] qui si giudica lo strato del 2676 da solo: col 2677 le mani vanno sulla spalla (pacca, braccio piegato) e le misura vita-2677 */
+  env.CPM_FLAGS = '__CPM_NO_G2986=0,'/* tarato col 2986 acceso */ + (ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_G2677');/* [giro 2677] qui si giudica lo strato del 2676 da solo: col 2677 le mani vanno sulla spalla (pacca, braccio piegato) e le misura vita-2677 */
   try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
   try { return JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) { return []; }
 }
@@ -49,7 +49,7 @@ const giud = F78.length >= 100 && F64.length >= 100;
 if (!ROSSO) {
   ok(giud, `giudicato (fotogrammi ${F78.length}/${F64.length})`);
   ok(g78.tw >= 0.8, `A gruppo a peso pieno ${g78.tw} s >= 0,8`); ok(g78.nmax >= 2, `A compagni accanto ${g78.nmax} >= 2`); ok(g78.root <= 0.75, `A corpo disegnato a ${g78.root} u <= 0,75`); ok(g78.vis === 1, `A corpi del gruppo disegnati`);
-  ok(g78.nb >= 5 && g78.hb >= 0.02, `B mano dell'eroe dietro il petto del compagno (${g78.hb} >= 0,02)`); ok(g78.nb >= 5 && g78.cb >= 0.02, `B mano del compagno dietro il petto dell'eroe (${g78.cb} >= 0,02)`);
+  /* [giro 2981] la mano dell'eroe dal lato del compagno ora e' un pugno chiuso davanti al suo petto (pugni-2981, D): non arrivava mai alla schiena (-0,45) e restava appesa al fianco */ ok(g78.nb >= 5 && g78.cb >= 0.02, `B mano del compagno dietro il petto dell'eroe (${g78.cb} >= 0,02)`);
   ok(ab === 0, `C nessun abbraccio a braccia tese durante l'assolo (${ab})`); ok(g64.tw >= 0.5, `C gruppo anche sul gol normale (${g64.tw} s)`);
 } else {
   ok(giud, `ROSSO giudicato (fotogrammi ${F78.length}/${F64.length})`);

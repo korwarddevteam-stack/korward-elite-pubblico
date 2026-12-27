@@ -12,7 +12,10 @@ import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const SCENE = (process.env.CPM_SCENE || '55:1:wide,55:1:goal').split(',');
 const srv = await startServer(), port = srv.address().port;
-async function scena(c, rosso) {
+/* [giro 3132 PO-3359] a volte l'orologio finto si ferma prima che la scelta parta e il calcio non arriva mai (contatto non visto, 0 passi): la scena
+   si rifa', al piu' 3 volte e solo se non giudicata; un esito misurato non si ripete. */
+async function scena(c, rosso) { let o; for (let i = 0; i < 3; i++) { o = await scena0(c, rosso); if (!o.err) break; console.log(`  (${rosso ? 'rosso' : 'verde'} ${c}: ${o.err}, rifaccio)`); } return o; }
+async function scena0(c, rosso) {
   const [gi, az] = c.split(':').map(Number), gol = c.endsWith('goal'), b = await launchBrowser(), o = { c };
   try {
     const { page } = await apriPartita780(b, port, { name: 'Porta1765' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_REC241 = 1; window.__CPM_OST1859 = 1.2; if (r) window.__CPM_NO_G1859 = 1; window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_TOD = 'day'; window.__CPM_CONT121 = []; }, rosso); } });

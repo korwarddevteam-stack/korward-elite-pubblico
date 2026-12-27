@@ -28,7 +28,7 @@
    ROSSO `CPM_NO_G797=1` = lo scatto immediato sotto la maschera di parete (7.471): deve uscire 1.
 
      CPM_CHROME=… PLAYWRIGHT_BROWSERS_PATH=… node camera-cut-mask-test.mjs [--verbose]              */
-import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, matchPhase } from './lib/harness.mjs';
+import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep, matchPhase, forceSituation } from './lib/harness.mjs';
 
 const VERB = process.argv.includes('--verbose');
 const SCENE_TARGET = +(process.env.CPM_SCENES || 22);
@@ -91,6 +91,24 @@ for (let round = 0; round < SCENE_TARGET * 12 && (scene < SCENE_TARGET || (giudi
   for (const r of w.h) attese.push({ ...r, sc: scene });
   scene++;
 }
+/* [giro 3133 PO-3360] MISURATO (corsa GitHub 52039954449): 21 scene vere, 21 salti oltre soglia, tutti all'apertura «nascosta» del giro 261 (prima c'e' il
+   campo 2D) e nessuno stacco d'esito: 0 salti da giudicare = CIECO. Dalle regie dei giri 1800-1807 gli stacchi d'esito nelle scene vere sono rari. Finche'
+   i giudicati sono meno di 3 si provocano, con le scene e l'esito sbagliato della sonda camera-nero-792, che arma lo stacco d'esito. Soglia, giudice (nero
+   vero) e minimo invariati. */
+const FGI = [2, 5, 6, 7, 9, 11, 12, 13, 14, 15, 23], TF = Date.now(); let forzate = 0;
+const visti797 = () => NO797 && (snaps.some(s => s.d >= SOGLIA && !s.held && !s.nascosto && !(s.op >= 0.9)));
+while ((giudicatiOra() < 3 || (NO797 && !visti797())) && forzate < 2 * FGI.length && Date.now() - TF < BUDGET) {
+  if (!forzate) { await openMatch(page, port, { skipLoadAll: true }); await sleep(700); }
+  await page.evaluate(() => { window.__CPM_CAM471 = []; window.__CPM_CAM792 = []; window.__CPM_FORCE_OUTCOME = 'fail'; });
+  await forceSituation(page, FGI[forzate % FGI.length], { settle: 300, choose: true }).catch(() => {});
+  await page.waitForFunction(() => { try { return window.__CPM_PHASE() === 'hl_choose'; } catch (e) { return false; } }, { timeout: 20000 }).catch(() => {});
+  await sleep(500); await page.evaluate(() => { window.__CPM_CAM471 = []; window.__CPM_CAM792 = []; window.__CPM_RESOLVE && window.__CPM_RESOLVE(0); }).catch(() => {});
+  await page.waitForFunction(() => (window.__CPM_CAM792 || []).length > 0 || (window.__CPM_CAM471 || []).some(x => x.d >= 6 && !x.held), { timeout: 9000 }).catch(() => {});
+  await sleep(400); const w = await page.evaluate(() => ({ a: (window.__CPM_CAM471 || []).slice(), h: (window.__CPM_CAM792 || []).slice() }));
+  for (const r of w.a) snaps.push({ ...r, sc: 'f' + forzate }); for (const r of w.h) attese.push({ ...r, sc: 'f' + forzate });
+  forzate++; scene++;
+}
+if (forzate) console.log(`scene provocate (esito sbagliato): ${forzate}`);
 await b.close(); srv.close();
 
 if (!snaps.length) { console.log('❌ nessuno snap di camera osservato: il guardiano e\' cieco, non verde'); process.exit(2); }

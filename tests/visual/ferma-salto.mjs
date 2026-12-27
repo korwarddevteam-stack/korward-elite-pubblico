@@ -8,7 +8,7 @@
    Rosso: CPM_ROSSO=1 arma __CPM_NO_GFERMA -> il tasto fisso non esiste: B deve cadere. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1';
-const base = (extra) => ({ phase: 'career', player: Object.assign({ name: 'Marco Ferrante', nation: 'Italia', avatarId: 5, proStatus: 'pro', season: 6, week: 12, weekLived: false, age: 24, ovr: 78, tutorialDone: true,
+const base = (extra) => ({ phase: 'career', player: Object.assign({ name: 'Marco Ferrante', nation: 'Italia', avatarId: 5, proStatus: 'pro', season: 6, week: +(process.env.CPM_W || 6)/* [giro 3031] alla settimana 12 oggi cade una partita chiave: il salto e' in pausa e la corsa non parte */, weekLived: false, age: 24, ovr: 78, tutorialDone: true,
   position: 'Attaccante', campDone: true, mercatoSeen: 6, presidentModalSeason: 6, jerseyNumSeason: 6, presentSeason: 6, drawSeen: 6, jerseyNum: 11,
   squadRole: 'titolare', coachTrust: 70, value: 30, popularity: 45, goals: 0, assists: 0, matches: 0, matchHistory: [], diary: [], bankBalance: 400000,
   seasonObjectives: [{ t: 'Segna 20 gol', n: 20, v: 0 }], coach: { name: 'Aldo Benvenuti', style: 'equilibrato' },
@@ -33,7 +33,7 @@ const stato = page => page.evaluate(() => { const p = window.__CPM_CAREER.snapsh
 /* avvio della corsa dal tasto vero (click da script: sotto una scena il tasto e' coperto) */
 const avvia = async page => page.evaluate(async () => { const z = ms => new Promise(r => setTimeout(r, ms));
   const t = document.querySelector('[data-cpm="salta163-tasto"]'); if (!t || t.disabled) return 'tasto ' + (t ? 'spento' : 'assente');
-  t.click(); for (let i = 0; i < 30; i++) { await z(100); const v = document.querySelector('[data-cpm="salta163-vai"]'); if (v) { v.click(); return 'ok'; } } return 'conferma assente'; });
+  t.click(); for (let i = 0; i < 200; i++)/* [giro 3031] 20 s: a banco carico la conferma arriva dopo i 3 s di prima */ { await z(100); const v = document.querySelector('[data-cpm="salta163-vai"]'); if (v) { v.click(); return 'ok'; } } return 'conferma assente'; });
 const nStop = page => page.evaluate(() => (window.__CPM_SALTA153 || []).length);
 /* ripresa = la settimana avanza, oppure la corsa fa di nuovo un passo e si ferma per un motivo suo (partita chiave, mercato...):
    una fermata registrata DOPO la scena con passi > 0 e' la prova che i passi sono ripartiti. Non vale «nessun progresso». */
@@ -49,9 +49,9 @@ async function prova(nome, conTela) {
   if (conTela) await page.evaluate(() => { const c = document.createElement('canvas'); c.id = 'tela-prova'; c.width = 300; c.height = 300; c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:10001;background:#123'; document.body.appendChild(c); });
   E.avvio = await avvia(page); if (E.avvio !== 'ok') { E.guasti.push('avvio: ' + E.avvio); E.errori = err.slice(0, 3); esiti.push(E); await ctx.close(); return; }
   await sleep(700);
-  const SEL = conTela ? '[data-cpm="salta163-ferma-tasto"]' : '[data-cpm="salta163-ferma"]';
+  const SEL = conTela ? '[data-cpm="salta163-ferma-tasto"]' : '[data-cpm="ferma2794"]:visible, [data-cpm="salta163-ferma"]:visible';/* [giro 3031] nella Home nuova (giro 2797) il Ferma sta nella barra: quello della card c'e' ancora ma e' nascosto */
   if (!conTela && await page.$('[data-cpm="salta163-ferma-tasto"]')) E.guasti.push('doppione: tasto fisso presente con la card in vista');
-  const t = await page.$(SEL);
+  const t = await page.waitForSelector(SEL, { state: 'visible', timeout: 10000 }).catch(() => null);/* [giro 3031] sul runner la card arriva dopo i 700 ms fissi: si aspetta il tasto, non un tempo */
   if (!t) E.guasti.push('tasto ' + (conTela ? 'fisso' : 'della card') + ' assente');
   else {
     const bb = await t.boundingBox(); const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;

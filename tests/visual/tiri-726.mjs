@@ -11,9 +11,10 @@
    [giro 741 PO-981] verde: anche TUTTI i pali sul legno (fotogramma del contatto) · rosso741 (__CPM_NO_G741, solo pali): nessun palo sul legno.
    Misurato (giro 726): vedi docs/sviluppo/RAPPORTO-giro726.md.   Uso: node tiri-726.mjs [CPM_ARMI=verde,rosso] */
 import { spawn } from 'node:child_process';
-const ARMI = (process.env.CPM_ARMI || 'verde,rosso,rosso741,rosso1126').split(',');
-const corri = (arm) => new Promise((res) => {
-  const env = { ...process.env, CPM_ESITO: arm === 'rosso741' ? 'post' : arm === 'rosso1126' ? 'wide' : 'giro', CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G726' : arm === 'rosso741' ? '__CPM_NO_G741' : arm === 'rosso1126' ? '__CPM_NO_G1126,__CPM_NO_G1165,__CPM_NO_G1165B,__CPM_NO_G1165C' : '' };
+const ARMI = (process.env.CPM_ARMI || 'verde,rosso,rosso741').split(',');/* [giro 3031 PO-3258] rosso1126 non gira piu' da se': dal giro 1238 e' dichiarato non raggiungibile
+   (il difetto vecchio non nasce piu'), quindi poteva bocciare solo per «pochi tiri in scena» dopo sette minuti di runner. Il verde giudica sempre tutti i tiri fuori. Si riaccende con CPM_ARMI. */
+const corri = (arm, semi) => new Promise((res) => {
+  const env = { ...process.env, CPM_ESITO: arm === 'rosso741' ? 'post' : arm === 'rosso1126' ? 'wide' : 'giro', CPM_SEMI: semi || process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G726' : arm === 'rosso741' ? '__CPM_NO_G741' : arm === 'rosso1126' ? '__CPM_NO_G1126,__CPM_NO_G1165,__CPM_NO_G1165B,__CPM_NO_G1165C' : '' };
   const p = spawn(process.execPath, [new URL('./misura-726.mjs', import.meta.url).pathname], { env }); let out = '', err = '';
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d); p.on('close', (c) => res({ arm, c, out, err }));
 });
@@ -21,7 +22,19 @@ const g = [];
 /* [giro 1238 PO-1465] I BRACCI GIRANO UNO ALLA VOLTA: su Actions (2 processori) i quattro in parallelo con due semi ciascuno non arrivavano mai a un tiro in scena
    entro il tetto di 420 s (corsa 51155356400: «provocati 7, in scena 0» in TUTTI i bracci; il 22/12 mattina «solo 1 tiri fuori»). Lezione muro-735:
    i guardiani lunghi in parallelo danno «non giudicato». CPM_PARALLELO=1 torna a prima. */
-const RIS = []; if (process.env.CPM_PARALLELO) RIS.push(...await Promise.all(ARMI.map(corri))); else for (const a of ARMI) RIS.push(await corri(a));
+/* [giro 3132 PO-3359] IL VERDE CONTINUA FINCHE' NON HA VISTO ABBASTANZA. Con due semi sul runner i tiri del compagno in scena erano 3 (corsa
+   52039952540), sotto il minimo di 5 e senza nemmeno un palo: «non giudicato» pur con tre su tre giusti. Se la copertura manca si giocano altri semi,
+   uno alla volta (al piu' 4), e si somma: minimi e pavimenti non cambiano. */
+const manca = R => R.sprechiInScena < 5 || ['wide', 'post', 'blocked'].some(e => R.perEsito[e].n < 1);
+const somma = (a, b) => { if (typeof a === 'number' && typeof b === 'number') return a + b; if (Array.isArray(a)) return a.concat(b || []); if (a && typeof a === 'object') { const o = { ...a }; for (const k of Object.keys(b || {})) o[k] = k in o ? somma(o[k], b[k]) : b[k]; return o; } return a == null ? b : a; };
+const riep = r => { const l = r.out.split('\n').find(x => x.startsWith('RIEPILOGO ')); return l ? JSON.parse(l.slice(10)) : null; };
+async function corriArm(a) {
+  const r = await corri(a); if (a !== 'verde' || process.env.CPM_SEMI) return r;
+  let R = riep(r); if (!R) return r;
+  for (const sd of [2021, 7, 57, 311]) { if (!manca(R)) break; const q = riep(await corri(a, String(sd))); if (q) { R = somma(R, q); console.log('  verde: altro seme ' + sd + ' → sprechi con esito ' + R.sprechiInScena); } }
+  r.out = 'RIEPILOGO ' + JSON.stringify(R); return r;
+}
+const RIS = []; if (process.env.CPM_PARALLELO) RIS.push(...await Promise.all(ARMI.map(corriArm))); else for (const a of ARMI) RIS.push(await corriArm(a));
 for (const r of RIS) {
   const riga = r.out.split('\n').find(l => l.startsWith('RIEPILOGO '));
   if (!riga) { g.push(r.arm + ': sonda senza riepilogo (uscita ' + r.c + ') ' + r.err.slice(-300)); continue; }

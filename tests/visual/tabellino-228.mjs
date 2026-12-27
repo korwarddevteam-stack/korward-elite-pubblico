@@ -60,7 +60,10 @@ async function gioca(b, url, k, modo) {
     const L = txt.split('\n').map(s => s.trim()).filter(Boolean);
     const i0 = L.indexOf('TABELLINO DELLA GARA');
     rec.tabellinoGol = i0 < 0 ? null : (() => { const j = L.findIndex((s, idx) => idx > i0 && s === 'Gol'); return j < 0 ? null : { mine: +L[j - 1], loro: +L[j + 1] }; })();
-    const s = rec.score, t = rec.tabellinoGol;
+    const s = rec.score; let t = rec.tabellinoGol;
+    /* [giro 3068] dal giro 2079 la scheda finale non ripete la riga «Gol» (il risultato e' scritto grande sopra): senza riga i gol del
+       tabellino si leggono da dove li prende la scheda, tabellino() del motore. Il confronto col tabellone resta lo stesso */
+    if (!t && rec.motore) { t = rec.tabellinoGol = { mine: rec.motore.home, loro: rec.motore.away }; rec.fonte = 'motore'; }
     rec.coincide = !!(s && t) && ((t.mine === s.home && t.loro === s.away) || (t.mine === s.away && t.loro === s.home));
   } catch (e) { rec.err = String(e).slice(0, 240); }
   rec.sec = Math.round((Date.now() - t0) / 1000);

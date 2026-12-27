@@ -16,7 +16,7 @@
              vicina della testa della clip. Non arriva a guardarlo: la clip dell'applauso tiene la testa ~105° lontano e il collo ha il tetto di
              46° (misurato: ~106° → ~60°). Girare il corpo toglierebbe il viso dalla camera, che in quel momento inquadra lui.
    Rosso: GESTO assente nell'ufficio; gli scarti di sguardo misurati dallo stesso testimone (in tutti e due i bracci) sopra la soglia
-   verde (BORDO CAMPO > 3°, SPOGLIATOIO > 6°, FESTA > 75°, il verde sta a ~60°). Errori di pagina = rosso.
+   verde (BORDO CAMPO > 3°, SPOGLIATOIO > 6°, FESTA > 46°, il tetto del collo, e 35° oltre il verde: misurati 74,7° contro 8,6°; il vecchio 75 stava a un decimo di grado dalla misura, giro 3031). Errori di pagina = rosso.
    Uso: node gesti-sguardi-992.mjs · CPM_SOLO=ufficio|bordo|pre|festa (parziale: non vale) · CPM_FOTO=1 foto a 412 px (2x) in out/gesti-sguardi-992/ */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -32,7 +32,7 @@ const FESTA = { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: false
 const srv = await startServer(), port = srv.address().port, url = `http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, browser = await launchBrowser();
 const d3 = (a, b) => (a && b) ? Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) : null;
 async function pagina(init, arg) {
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 2 : 1 }), page = await ctx.newPage();
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 2 : 0.5 /* [giro 3031] senza foto basta meta' risoluzione: si misurano le ossa, servono fotogrammi (sul runner 0 campioni nella festa) */ }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(init, arg);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
@@ -120,7 +120,7 @@ if (R.pre) { const V = R.pre.verde, Rr = R.pre.rosso, g = V.sg || {}, gr = Rr.sg
   s(!V.errs.length && !Rr.errs.length, `SPOGLIATOIO errori di pagina ${V.errs.length}/${Rr.errs.length} ${JSON.stringify(V.errs.concat(Rr.errs)).slice(0, 200)}`); }
 if (R.festa) { const V = R.festa.verde, Rr = R.festa.rosso, g = V.sg || {}, gr = Rr.sg || {};/* la clip dell'applauso gira la testa di ~105° lontano dal marcatore: il collo arriva al suo tetto (46°), non oltre */
   s(V.aperta && g.n >= 5 && g.chi === 'marcatore' && gr.errMed - g.errMed >= 35, `FESTA SGUARDO verde: la testa si gira verso il marcatore · scarto medio ${g.errMed}° contro ${gr.errMed}° della clip (almeno 35° in meno; il tetto del collo e' 46°)`);
-  s(Rr.aperta && gr.n >= 5 && gr.errMed > 75, `FESTA rosso: scarto medio ${gr.errMed}° con la testa della clip (> 75) → il guardiano lo vede`);
+  s(Rr.aperta && gr.n >= 5 && gr.errMed > 46 && gr.errMed >= g.errMed + 35, `FESTA rosso: scarto medio ${gr.errMed}° con la testa della clip (> 46, piu' di quanto il collo possa girare, e 35 oltre il verde) → il guardiano lo vede`);
   s(!V.errs.length && !Rr.errs.length, `FESTA errori di pagina ${V.errs.length}/${Rr.errs.length} ${JSON.stringify(V.errs.concat(Rr.errs)).slice(0, 200)}`); }
 console.log(es.join('\n'));
 const tutto = parti.length === 4;

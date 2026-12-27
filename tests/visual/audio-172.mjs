@@ -166,8 +166,8 @@ async function partita(rosso, vp, tag) {
       await page.locator('[data-cpm="audio-muto"]').click(); await sleep(200);
       await page.locator('[data-cpm="audio-chiudi"]').click(); await sleep(400);
       o.chiuso = !(await page.locator('[data-cpm="audio-pannello"]').isVisible().catch(() => false));
-      const cambia = (ms) => page.waitForFunction((c) => (window.__CPM_PHASE() + '@' + window.__CPM_CLOCK()) !== c, c2, { timeout: ms, polling: 300 }).then(() => true).catch(() => false);
-      o.riparte = await cambia(6000);
+      const t6 = Date.now(); const cambia = (ms) => page.waitForFunction((c) => (window.__CPM_PHASE() + '@' + window.__CPM_CLOCK()) !== c, c2, { timeout: ms, polling: 300 }).then(() => true).catch(() => false);
+      o.riparte = await cambia(/^hl_intro@/.test(c2) ? 25000 : 6000); o.msRiparte = Date.now() - t6;/* [giro 3067] aprendo sull'ingresso di un momento la fase dopo arriva quando la scena 3D e' pronta (giro 2986: il campo resta fino a 12 s): 6 s erano meno dell'attesa voluta */
       /* in hl_choose la partita aspetta la scelta del giocatore: la fa l'autoplay (che col pannello aperto e la pausa non agisce), e la
          fase deve avanzare. Senza questo, aprire il pannello durante una scelta dava un «non giudicato» (misurato sul PC) */
       if (!o.riparte && /^hl_choose@/.test(c2)) { o.sceltaAutoplay = true; await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 3, policy: 'seeded', tickMs: 300 })); o.riparte = await cambia(15000); await page.evaluate(() => window.__CPM_AUTOPLAY(false)).catch(() => {}); }
@@ -181,7 +181,7 @@ async function partita(rosso, vp, tag) {
   const sv = o.salvato; const okS = !!sv && sv.ls && Math.abs(sv.ls.crowd - 0.37 * 0.37) < 1e-6 && sv.cfg.crowd === sv.ls.crowd /* [giro 1133] dal giro 921 il cursore e' una curva quadratica (posVol921): posizione 37 = volume 0,1369 */ && sv.ls.mute === true && sv.cfg.mute === true;
   return [
     { nome: `11 [${tag}] icona in 2D e in 3D, pannello Pubblico/Effetti/Musica + Muto`, ok: !!o.icona2D && !!o.icona3D && !!o.pannello && o.cursori === 4 && (rosso || !!o.pannello3D), info: `2D: fase ${o.fase2D} icona ${o.icona2D} · pannello ${o.pannello} (${o.cursori}/4 comandi) · 3D: fase ${o.fase3D} icona ${o.icona3D} pannello ${o.pannello3D}${!o.fase2D || !o.fase3D ? ' · fase mai raggiunta: NON GIUDICATO' : ''}` },
-    { nome: `12 [${tag}] pausa col pannello aperto, ripresa alla chiusura`, ok: !!o.pausa && o.pausa.ferma && o.chiuso && o.riparte, info: `${JSON.stringify(o.pausa || null)} · chiuso ${o.chiuso} · riparte ${o.riparte}${o.sceltaAutoplay ? ' (scelta fatta dall\'autoplay)' : ''}` },
+    { nome: `12 [${tag}] pausa col pannello aperto, ripresa alla chiusura`, ok: !!o.pausa && o.pausa.ferma && o.chiuso && o.riparte, info: `${JSON.stringify(o.pausa || null)} · chiuso ${o.chiuso} · riparte ${o.riparte} (${o.msRiparte} ms)${o.sceltaAutoplay ? ' (scelta fatta dall\'autoplay)' : ''}` },
     { nome: `13 [${tag}] cursori e Muto salvati nelle stesse impostazioni`, ok: okS, info: JSON.stringify(sv || null) },
     { nome: `   [${tag}] errori di pagina`, ok: errs.length === 0, info: JSON.stringify(errs.slice(0, 3)) }];
 }
