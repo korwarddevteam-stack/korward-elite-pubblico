@@ -20204,6 +20204,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                Ora ogni rigore DEVE disegnare un fotogramma fermo fuori dallo stacco: se l'orologio ha gia' superato la finestra, il fotogramma
                resta sul dischetto (a 0 sotto il nero, a 0,30 appena il nero e' tolto) e il successivo torna all'orologio, senza ritardo che si
                accumula. A 60 fps la finestra (0,55 s) contiene sempre un fotogramma e il nero e' gia' tolto: resa identica. Rosso __CPM_NO_G567. */
+            if(P.shootout.stacco567&&P.cineBusy&&P.cineBusy.current)P.cineBusy.current.nero3133=_k.key;/* [giro 3133] questo fotogramma e' stato disegnato sotto il nero dello stacco: src/15 puo' toglierlo */
             if(!(typeof window!=='undefined'&&window.__CPM_NO_G567)&&sr.current._fermo567!==_k.key){const _st567=!!(P.shootout&&P.shootout.stacco567);
               if(_u>=0&&_u<_ur67&&!_st567)sr.current._fermo567=_k.key;
               else if(_u>=_ur67){if(_st567)_u=0;else{_u=_g1767?0.26:0.30;sr.current._fermo567=_k.key;}}}
