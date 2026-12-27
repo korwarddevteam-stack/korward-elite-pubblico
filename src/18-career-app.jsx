@@ -3420,6 +3420,8 @@ const getThisWeekMatchday=()=>{
   const corre3227=!!(salta163&&salta163.fase==="corsa");
   useEffect(()=>{if(corre3227&&typeof _g3227==='function'&&_g3227())scaldaPersone3013(player,false);},[corre3227,player.coach&&player.coach.name,player.club&&player.club.id]);// eslint-disable-line
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaMister3227!=='function')return;try{const v=sackView(player);if(v&&v.st==="sack")scaldaMister3227(v.newName);}catch(_e){}},[screen,player.week,player.season]);// eslint-disable-line
+  const inv3257=!!weekLiveModal&&weekLiveModal.impId==='wi_murale';/* [giro 3257] mentre si legge l'invito al murale i volti dei tifosi si preparano */
+  useEffect(()=>{if(inv3257&&typeof scaldaMurale3257==='function')scaldaMurale3257(player);},[inv3257]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
      Un salvataggio senza il campo lo riceve in silenzio col gradino di oggi; la scena aspetta che non ci siano partita, finestre o altre scene. */
   useEffect(()=>{try{if(typeof autografi883!=='function')return;const d=autografi883(player);if(!d)return;

@@ -40,7 +40,7 @@ function misura(A) {
       if (!vivo || !q || q.k !== k - 1 || r[7]) continue;
       if (!(r[6] === 1 && r[5] !== q.r[5])) continue; /* solo ossa aggiornate in questo fotogramma */
       const vx = (r[1] - q.r[1]) * 30, vz = (r[2] - q.r[2]) * 30, v = Math.hypot(vx, vz); if (v <= 3 || v > 40) continue; n++;
-      const off = Math.abs(((Math.atan2(vx, vz) - r[3] + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * 57.3;
+      const d0 = Math.atan2(vx, vz) - r[3], off = Math.abs(Math.atan2(Math.sin(d0), Math.cos(d0))) * 57.3;
       if ((r[4] === 'strL' || r[4] === 'strR') && off < 30) { f++; if (ex.length < 4) ex.push(`f${k} c${r[0]} ${r[4]} ${v.toFixed(1)} u/s ${off.toFixed(0)}°`); } } }
   return { n, f, ex };
 }
