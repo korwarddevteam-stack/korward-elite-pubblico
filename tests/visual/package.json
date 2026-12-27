@@ -2348,6 +2348,7 @@
     "parata-vicino-1448": "node parata-vicino-1448.mjs && CPM_ROSSO=1 node parata-vicino-1448.mjs",
     "formaz-1546": "node formaz-1546.mjs",
     "telecronaca-1545": "node telecronaca-1545.mjs",
+    "fermo-3190": "node fermo-3190.mjs && node fermo-3190.mjs --rosso",
     "barra-1547": "node barra-1547.mjs",
     "targhetta-1449": "node targhetta-1449.mjs && CPM_ROSSO=1 node targhetta-1449.mjs",
     "avvisi-1548": "node avvisi-1548.mjs",
