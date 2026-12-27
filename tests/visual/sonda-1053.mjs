@@ -24,7 +24,7 @@ export async function ritiroFoto(b, port, tod, flags, nFoto) { const w = { __CPM
 import { PNG } from 'pngjs';
 import fs from 'node:fs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-/* [giro 3196] opz.pelle: si giudica la sola PELLE DEL VISO. Fuori i capelli del ritratto (oltre 20 L* sotto la sua mediana: in partita li ridisegna lo shader a fili
+/* [giro 3221] opz.pelle: si giudica la sola PELLE DEL VISO. Fuori i capelli del ritratto (oltre 20 L* sotto la sua mediana: in partita li ridisegna lo shader a fili
    veri del 2111, piu' scuri) e le orecchie (oltre il bordo del viso alle tempie, piu' 5 % del riquadro: hanno la loro luce in trasparenza). */
 export function macchie(resa, rit, soglia = 12, opz = {}) { const A = PNG.sync.read(Buffer.from(resa.split(',')[1], 'base64')), B = PNG.sync.read(Buffer.from(rit.split(',')[1], 'base64'));
   const W = B.width, H = B.height, px = [];

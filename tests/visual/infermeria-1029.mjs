@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 1029 · PO-1219 «scene 3D molto credibili e di qualita' alta»] GUARDIANO: L'INFERMERIA NON E' UN FONDO BIANCO. La scena
    (InfermeriaStage1018, visita) si monta da sola sul banco (?cpmtest=1, corpi accesi, 412x915), pagina nuova per braccio; foto 4 s dopo che
-   il velo si e' alzato (giro 3196: a tempo fisso si fotografava il velo in tutti e due i bracci; velo mai alzato = non giudicato, rosso).
+   il velo si e' alzato (giro 3221: a tempo fisso si fotografava il velo in tutti e due i bracci; velo mai alzato = non giudicato, rosso).
    VERDE: (A) la stanza vestita c'e' (testimone __CPM_INF1018.stanza1029: piastrelle, battiscopa, vinile, controsoffitto con plafoniere);
    (B) la quota di pixel quasi bianchi (tutti i canali >= 228) scende almeno di un terzo rispetto al rosso; (C) nessun errore di pagina.
    ROSSO window.__CPM_NO_G1029I: la stanza di prima. Foto out/infermeria-1029/{prima,dopo}.jpg. */

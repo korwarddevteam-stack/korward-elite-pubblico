@@ -1,4 +1,4 @@
-# Giro 3195 · PO-3422 — il controllo dei bambini all'ingresso li giudica di nuovo tutti
+# Giro 3220 · PO-3447 — il controllo dei bambini all'ingresso li giudica di nuovo tutti
 
 `bambini-294` era rosso: giudicava 16 bambini su 22 e ne pretende 20. Nessun difetto nel gioco.
 

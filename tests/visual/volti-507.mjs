@@ -70,7 +70,7 @@ if (!SOLO || SOLO === 'A') { const { ctx, p, err } = await pagina(); const tutte
   const bassa = at.filter(a => a < -1.0).length; prova('A3', 'attaccature finite piu\' in basso della figurina di oltre 1 mm', letti.length >= 700 ? bassa : null, bassa <= S.attBasse, `soglia <= ${S.attBasse}`); }
 
 if (!SOLO || SOLO === 'F') { const camp = (process.env.CPM_CAMP || '439,858,773,84,560,631,821,575,9,29,164,249,344,405,483,508,590,664,782,846,857,12,15,129,32,773').split(',').filter((x, i, a) => a.indexOf(x) === i);
-  /* [giro 3196] LE PUNTE SI MISURANO SENZA LE CIOCCHE DEL 2764. P e' nata per i fili del 507 («punte scure regolari»); dal giro 2764 i corti e lisci hanno le
+  /* [giro 3221] LE PUNTE SI MISURANO SENZA LE CIOCCHE DEL 2764. P e' nata per i fili del 507 («punte scure regolari»); dal giro 2764 i corti e lisci hanno le
      ciocche disegnate, volute, e la stessa misura le contava come punte: 2,68 con le ciocche, 1,41 senza (25 figurine, stesso codice). Seconda pagina, in
      parallelo, solo sulle lisce; con le ciocche resta un tetto di non peggioramento (Pc, 2,68 misurato + 15 %). */
   const raccogli = async (camp, ext) => { const { ctx, p, err } = await pagina(ext); const F = {};

@@ -8,7 +8,7 @@
    VERDE: almeno MIN foto, mediana degli scuri <= SOGLIA_V, nessuna foto con chiari oltre CHIARI_MAX, mediana dL dei corpi entro ±DL_MAX
           (la tinta non si sposta), nessun errore di pagina.
    ROSSO (window.__CPM_NO_G1053, normali della geometria come prima): mediana degli scuri >= SOGLIA_R. «Non giudicato» = rosso.
-   [giro 3196] sola pelle del viso (macchie, opz.pelle): capelli a fili veri (2111) e orecchie facevano 2,5-3,6 % di scuri e 5,6 % di chiari col viso pulito (foto
+   [giro 3221] sola pelle del viso (macchie, opz.pelle): capelli a fili veri (2111) e orecchie facevano 2,5-3,6 % di scuri e 5,6 % di chiari col viso pulito (foto
    guardate). Di giorno, 10 foto per braccio, senza capelli e orecchie: verde mediana 0,4 %, chiari max 1,0 %; rosso mediana 9,5 %. Soglie invariate.
    Uso: node volti-1053.mjs · CPM_SOLO=verde|rosso · CPM_ORE=day,dusk · CPM_N=10 */
 import { startServer, launchBrowser } from './lib/harness.mjs';

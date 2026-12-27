@@ -14,7 +14,7 @@
    camminavano ancora al momento del salto) e non distingueva nulla; il salto e' coperto da ingresso-285/walkout-fermi-197.
    VERDE: soglie rispettate con >= 20 bambini e >= 200 letture. ROSSO (__CPM_NO_BIMBI294): spostamento > 0,2 u oppure clip calma <= 70%
    il guardiano deve accorgersene.
-   [giro 3195 · PO-3422] L'INGRESSO E' QUELLO CON L'INNO (__CPM_TIPO206 = 'europea'). Nella partita normale l'ingresso si chiude 2 s dopo l'ultimo
+   [giro 3220 · PO-3447] L'INGRESSO E' QUELLO CON L'INNO (__CPM_TIPO206 = 'europea'). Nella partita normale l'ingresso si chiude 2 s dopo l'ultimo
    arrivo, cioe' quanto l'assestamento: le ultime sei coppie non si potevano mai giudicare (16 bambini su 22, il guardiano ne vuole 20). Con
    l'inno le squadre restano schierate 7 s in piu'; arrivo e fermata dei bambini passano dallo stesso codice. I due bracci girano insieme. Uso: node bambini-294.mjs */
 import fs from 'fs';

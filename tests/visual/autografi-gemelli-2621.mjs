@@ -5,8 +5,8 @@
    (come il 2619): si giudica la mediana degli otto, perche' il singolo viso cambia con l'ombra del vicino.
    VERDE  otto ritratti e otto abiti diversi, nessuno col viso dell'eroe, pallore mediano entro PALLIDO.
    ROSSO (__CPM_NO_G2621) meno di otto ritratti e di otto abiti, pallore oltre PALLIDO.
-   [giro 3197] il velo aspetta tutti i corpi (__CPM_TETTO1050, solo banco): con tre pagine insieme si alzava al tetto dei 10 s e la foto aveva 0-5 tifosi su 8,
-   cioe' si giudicava la velocita' del banco. L'attesa dei tifosi in gioco la giudica autografi-tutti-3197.
+   [giro 3222] il velo aspetta tutti i corpi (__CPM_TETTO1050, solo banco): con tre pagine insieme si alzava al tetto dei 10 s e la foto aveva 0-5 tifosi su 8,
+   cioe' si giudicava la velocita' del banco. L'attesa dei tifosi in gioco la giudica autografi-tutti-3222.
    Uso: node autografi-gemelli-2621.mjs · CPM_FOTO=1 scrive out/g2621/. Uscita 0 = verde. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
