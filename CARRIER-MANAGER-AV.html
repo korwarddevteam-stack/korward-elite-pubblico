@@ -74134,6 +74134,7 @@ function persone3013(p){try{if(!p||!p.club)return null;const cid=String(p.club.i
     if(opp)(dati2789(p,md,opp,motivo2789(p,md)||{tipo:'big'},null).chiavi||[]).forEach(x=>{const f=F(x.chiave,x.fig);if(f)poi.unshift(f);});}catch(_e){}
   try{const S=typeof stato2588==='function'&&(p.proStatus||'u18')==='pro'?stato2588(p):null;if(S&&S.senza>=3&&S.perse>=2)for(let v=0;v<2;v++)for(let i=0;i<6;i++)poi.push('tifoso-contesta/'+cid+'/'+v+'/'+i);}catch(_e){}
   if(_g3116())altri3116(p,poi,F);
+  if(_g3149())cari3149(p,poi,F,b);
   poi.push(...dopo);return {primi,poi};}catch(_e){return null;}}
 /* [giro 3116 · PO-3343] CHI RESTAVA FUORI DALLA LISTA. Censimento di 33 scene fuori dal campo coi volti della Home gia' pronti: chi cambiava ancora viso a
    scena aperta era il presidente di un club nuovo (firma: la Home prepara solo quello di oggi), il giornalista della zona mista, i bambini degli autografi
@@ -74147,6 +74148,13 @@ function altri3116(p,poi,F){try{const J=p.journalists||[],s0=J.length?String(J[0
     if(typeof autografi883==='function'&&typeof gradinoPop883==='function'&&_g2621()){const d=autografi883(p),ora=gradinoPop883(p.popularity),g=d&&d.scena?d.scena:gradinoPop883((+p.popularity||0)+6)>ora?ora+1:0;/* la fila arriva quando la popolarita' passa la tacca: si prepara quando manca poco */
       if(g){const chi=sceltaTifosi2715(semeAut2715(p.club,g,p.season||1,p.name||''),p.name||'');for(let i=0;i<8;i++)poi.push(chi(i));}}
     if((p.week||1)<=2||(p.week||1)>=36)for(let i=0;i<_NV968;i++)poi.push('tifoso968/'+i);/* il ritiro apre la stagione */}catch(_e){}}
+/* [giro 3149 · PO-3376] LA VACANZA E GLI AMICI. I compagni della storia (player.teammates) non sono quelli della formazione: vengono in vacanza, al matrimonio e
+   a cena, e nella lista della Home mancavano. Con loro il padre, il preparatore dell'estate e l'assistente del trainer (arriva col secondo livello). A
+   inizio e fine stagione, quando si sceglie l'estate, passano davanti alla rosa. Rosso window.__CPM_NO_G3149 */
+function _g3149(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3149);}catch(_e){return true;}}
+function cari3149(p,poi,F,trainer){try{const L=[],w=p.week||1,metti=(n,t)=>{const f=n&&n!==p.name?F(n,t):null;if(f)L.push(f);};(p.teammates||[]).map(x=>x&&x.name).filter(Boolean).slice(0,3).forEach(n=>metti(n));
+    const d=typeof padre852==='function'?padre852(p):null;if(d)metti(d.nome,'mister');if(w<=2||w>=36)metti('Dario Colonna');if(trainer===1)metti('staff-assistente/'+String(p.club.id||p.club.n||'club'));
+    if(w<=2||w>=36)poi.unshift(...L);else poi.push(...L);}catch(_e){}}
 /* l'offerta di un club: chi si incontra subito dopo la firma */
 function scaldaFirma3116(club){try{if(!_g3116()||!club||!_g3013()||!_g2356()||!_disco502ok()||typeof voltiPronti225!=='function')return null;const cid=String(club.id||club.n||'club');
   return voltiPronti225(8000,false).then(()=>{const f=aspettoFigurina225(chiavePres2620(club),'dirigente'),L=[f&&f.file?f:null,'staff-medico/'+cid+'/visita'].filter(Boolean);try{window.__CPM_F3116=L.map(x=>typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});return L;}).catch(()=>null);}catch(_e){return null;}}
