@@ -15,8 +15,10 @@ velocita' massima del pallone 12,9-21,3 -> 6,1 u/s. Riguardata la partita vera s
 
 **Guardiano** `npm run dribbling-perso-3215` (~80 s, verde + rosso).
 
-**Verdi.** @VERDI@
+**Verdi.** Uniti alla 774: dribbling-perso-3215, dopo-passaggio-3204, cross-corsa-3203, mappa-unica, check-src. Prima dell'unione: duello-perso-1593, saltato-1288, anticipo-1598, tocchi-corsa-3200,
+contrasto-terra-3202, contrasto-perso-2761, passo-continuo-2958.
 
 **Rossi non di questo giro.** chiusura-665: braccio verde 5 su 5, il braccio rosso non separa neanche spegnendo il 3215. dribbling-226: gi18 az.1 successo (camera), gia' noto.
 
-**Non finiti.** dribbling-226 oltre i 560 s. salti-274 non girato (troppo lungo).
+**Non finiti.** dribbling-226 oltre i 560 s. piede-598: braccio verde letto a meta' prova, piede sul pallone a 0,12 e 0,26 u nei due palloni persi, verdetto non arrivato entro il tempo.
+inseguimento-1495 non giudicato (al suo seme non c'e' piu' un contrasto, in entrambi i bracci). salti-274 non girato (troppo lungo).
