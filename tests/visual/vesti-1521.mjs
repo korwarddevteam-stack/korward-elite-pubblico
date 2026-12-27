@@ -31,6 +31,8 @@ async function braccio(nome, rosso) {
     const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); const t = performance.now(); window.__GAP = [];
     ReactDOM.createRoot(el).render(React.createElement(C, props)); return t; }, [comp, props]);
   await sleep(OSS * 1000);
+  /* [giro 3073] su una macchina carica dopo 24 s i corpi stavano ancora arrivando (56 su 63) e i due bracci non si potevano confrontare: si aspetta che il numero stia fermo 20 s (tetto 90 s) */
+  for (let k = 0, n0 = -1, f = 0; k < 45 && f < 10; k++) { const n = await page.evaluate(() => { let n = 0; if (window.__SC1521) window.__SC1521.traverse(o => { if (o.isSkinnedMesh) n++; }); return n; }); f = n > 0 && n === n0 ? f + 1 : 0; n0 = n; await sleep(2000); }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   const r = await page.evaluate(t0 => { const G = window.__GAP.filter(x => x[0] + x[1] >= t0); const mx = Math.max(0, ...G.map(x => x[1]));
     const s = window.__SC1521; const imp = []; let corpi = 0; const cv = document.createElement('canvas'); const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -38,7 +40,7 @@ async function braccio(nome, rosso) {
       for (let i = 0; i < d.length; i += 3) { a ^= d[i]; a = Math.imul(a, 16777619) >>> 0; } return w + 'x' + hh + ':' + a.toString(16); } catch (e) { return 'err'; } };
     const viste = new Map();
     if (s) s.traverse(o => { if (o.isSkinnedMesh) { corpi++; for (const m of [].concat(o.material)) { if (!m || !m.map || !m.map.image || !/^(Hyper|Material\.001$)/.test(m.name || '')) continue;/* solo i vestiti: le copie a 1024 dei capelli (giro 1029) dipendono da chi e' nel quadro in quel momento */ const im = m.map.image;
-      if (!(im instanceof HTMLCanvasElement)) continue; if (!viste.has(im)) viste.set(im, h(im)); imp.push(viste.get(im)); } } });
+      if (!(im instanceof HTMLCanvasElement)) continue; { let q = o; while (q && !(q.userData && q.userData.chi240)) q = q.parent; if (q && /^autista/.test(q.userData.chi240.nome || '')) continue; }/* [giro 3073] l'autista dal giro 3017 ha la divisa a 512 (prima 1024) solo nel percorso a pezzi: scelta voluta */ if (!viste.has(im)) viste.set(im, h(im)); imp.push(viste.get(im)); } } });
     imp.sort(); return { max: Math.round(mx), corpi, trame: imp.length, impronta: imp.join(','), w: window.__CPM_W1521 || null }; }, t0);
   await ctx.close(); return { ...r, err };
 }

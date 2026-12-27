@@ -27,7 +27,9 @@ Partite vere intere filmate a passo fisso (384x758), semi 394-404: 11 partite, 7
 ## Rossi che restano (non riparati)
 - `tiro-compagno-2721`: verde a 0,64 invece di 0,90, identico coi due giri spenti. Da guardare: può essere un difetto vero.
 - `coperto-2743`: il verde è a posto, il rosso separa solo a volte (0-1,0 su 0,5).
-- `volo-lontano-2818`: il verde è a posto, il rosso dà 4 fotogrammi invece di 5. Non provato coi due giri spenti (la scena è una volée: il 3119 non agisce, il 3118 riguarda solo l'esultanza).
-- `vita-2677` e `abbraccio-2676`: rossi sul braccio verde (posa dei corpi). Girano coi momenti che contano, dove i due giri non agiscono; non provati sulla base.
+- `volo-lontano-2818`: il verde è a posto, il rosso dà 4 fotogrammi invece di 5.
+- `vita-2677` e `abbraccio-2676`: rossi sul braccio verde (posa dei corpi).
 
 Non girati: gate completo, catena notte.
+
+Aggiunta: `volo-lontano-2818`, `vita-2677` e `abbraccio-2676` rifatti coi giri 3118 e 3119 spenti: stessi rossi, stessi numeri. Non dipendono da questi giri.

@@ -41,7 +41,15 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
       // uno per uno e senza propagare gli errori: un file mancante non deve impedire l'installazione
-      .then(c => Promise.all(GUSCIO.concat(AUDIO149).map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}))))
+      .then(c => Promise.all(GUSCIO.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}))))
+      // [giro 3041 · PO-3268, Antonio 26/12 «spingi sulle ottimizzazioni»] I SUONI NON SI RISCARICANO A OGNI VERSIONE. Prima i 70 file
+      //   audio (3 MB) entravano nella cache CON la versione: a ogni aggiornamento (fino a tre al giorno) l'activate la cancellava e
+      //   l'install li riscaricava tutti, in concorrenza coi primi modelli della scena (misurato: 70 file ogg a ogni versione). Ora stanno
+      //   nella cache dei modelli (giro 1417, non si chiama con la versione): se ci sono gia' restano, se sono nella cache della versione
+      //   di prima si copiano, solo i mancanti vanno in rete. Il file in uso si rinnova comunque dalla rete (strada dei file di assets/).
+      //   Ritirata: rimettere la riga di prima (GUSCIO.concat(AUDIO149) nella cache della versione). Guardiano suoni-3041.
+      .then(() => caches.open(MODELLI1417)).then(cm => Promise.all(AUDIO149.map(u => cm.match(u).then(h => h || caches.match(u)
+        .then(o => o ? cm.put(u, o) : fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return cm.put(u, r); }))).catch(() => {}))))
       .then(() => self.skipWaiting(), () => self.skipWaiting())
   );
 });
@@ -76,7 +84,7 @@ self.addEventListener('fetch', e => {
   // [giro 1070 PO-1300, provvisori] librerie e gioco del sito (lib-<impronta>.js, app-<impronta>.js, tools/build-dist.mjs --web): il nome
   //   cambia col contenuto, quindi CACHE-FIRST senza rischio di versione vecchia. Prima stavano dentro la pagina e ogni apertura
   //   riscaricava 9,9 MB e ricompilava tutto (misura in build-dist.mjs). Senza `?v=` (rosso __CPM_NO_G120S) resta network-first.
-  if (VERSIONE && req.method === 'GET' && /\/(app|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)) {
+  if (VERSIONE && req.method === 'GET' && (/\/(app[12]?|lib)-[0-9a-f]{12}\.js$/.test(new URL(url).pathname)/* [giro 3039] anche app1/app2 */ || /\/font-[0-9a-f]{12}\.woff2$/.test(new URL(url).pathname)/* [giro 3040] e i caratteri */)) {
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(h => h || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })))
       .catch(() => fetch(req)));
     return;

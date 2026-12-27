@@ -11,7 +11,9 @@ const QUI = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(QU
 const Babel = createRequire(import.meta.url)('@babel/standalone');
 const costruisci = (vecchio) => { const env = { ...process.env }; delete env.CPM_NO_G3082; if (vecchio) env.CPM_NO_G3082 = '1';
   execFileSync(process.execPath, ['tools/build-dist.mjs', '--web'], { cwd: ROOT, env, stdio: ['ignore', 'ignore', 'inherit'] });
-  const o = {}; for (const p of ['app', 'lib']) { const f = fs.readdirSync(DIR).filter(x => x.startsWith(p + '-') && x.endsWith('.js')); if (f.length !== 1) throw new Error(p + ': ' + f.length + ' file'); o[p] = fs.readFileSync(path.join(DIR, f[0]), 'utf8'); } return o; };
+  const o = {}; for (const p of ['app', 'lib']) { const f = fs.readdirSync(DIR).filter(x => (p === 'app' ? /^app[12]?-[0-9a-f]{12}\.js$/ : /^lib-[0-9a-f]{12}\.js$/).test(x)).sort(); if (!(f.length === 1 || (p === 'app' && f.length === 2))) throw new Error(p + ': ' + f.length + ' file');
+    /* [giro 3039] il gioco puo' uscire in due file (app1 + app2): si giudicano insieme; il nome di app2 scritto in app1 dipende dal contenuto di app2, quindi si toglie dal confronto */
+    o[p] = f.map(x => fs.readFileSync(path.join(DIR, x), 'utf8')).join(';\n').replace(/app2-[0-9a-f]{12}\.js/g, 'app2-X.js'); } return o; };
 const fuori = s => (s.match(/[^\x00-\xff]/g) || []).length;
 const sciogli = s => s.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 const valori = code => { const o = []; let nodi = 0;

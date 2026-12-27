@@ -978,3 +978,9 @@ Antonio, guardando il video della campagna: «Occhio a braccia e mani, sembra of
 - Rossi che ci sono anche senza questo giro: `abbraccio-2676` (mano del compagno -0,08), `vita-2677` (sguardo dei compagni 39 con la bandiera spenta, soglia 35; piedi), `fiato-2683` (nessuna clip da giudicare).
 - Instabili: `abbraccio-1279` badge_tap (dipende da quali compagni arrivano: verde 4 volte su 6 qui, 5 su 8 sulla versione online, dove arriva a 0,45), `abbraccio-raccordo-2688` (il braccio rosso 2689 non e' caduto; il verde e' 0 e 0).
 - Non girati: gate completo, partita-vera.
+
+## Giri 2982-2983 · PO-3209, PO-3210 (Antonio 26/12 «Spingi di più … cura le scene 3d»)
+- Tutte le esultanze del catalogo riguardate da vicino, di notte, con la pesca imposta. A posto: braccia al cielo, corsa verso i compagni, corsa lunga, corsa sotto la curva, aeroplano, stemma, applauso, contenuta, pugni.
+- **2982, mani alle orecchie**: le mani stavano larghe e davanti al viso (punta delle dita fino a 49 cm dal centro della testa). Ora sono dietro le orecchie, dita in su, 18 cm al massimo. `_orecchie2982`, rosso `__CPM_NO_G2982`.
+- **2983, scivolata sulle ginocchia**: il riferimento a terra si prendeva al primo fotogramma del gesto, dentro la corsa coi piedi staccati (0,194): ginocchia a 13-15 cm dal prato. Ora la pelle tocca (da -0,3 a +2 cm). Rosso `__CPM_NO_G2983`.
+- Guardiano `esultanza-vicino-2982` (e `:rosso`). Verdi: ginocchia-1406, esultanze-577, aereo-2381, spalle-2680, applauso-1582, cielo-1583, pugni-2981, mappa-unica, test:logic 81/0. Rosso anche senza questi giri: il braccio rosso di scivolata-2684 (3,43 s). Non girati: gate completo, partita-vera.
