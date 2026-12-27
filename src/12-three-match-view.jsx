@@ -48,6 +48,13 @@
 let _VER1338=0;
 function _g1338(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1338);}catch(_e){return true;}}
 (function(){try{const P=(typeof THREE!=='undefined')&&THREE.Object3D&&THREE.Object3D.prototype;if(!P||P._ver1338)return;
+/* [giro 3141 · PO-3368] GESTI PIGRI: ogni corpo crea un'AnimationAction per ogni gesto (69 corpi, ~120 azioni l'uno), e three.js le costruisce con un interpolatore per pista (225 piste): 8.328 azioni vive e 1,57 milioni di interpolatori all'avvio della 1a partita, ~60-80 MB di heap, per gesti di cui in una partita se ne suonano il 5%. L'azione nuova lascia andare i suoi interpolatori (restano piste, legami e impostazioni) e li rifa' dalle piste la prima volta che il mixer la attiva (play/fadeIn/crossFade passano tutti da _activateAction) o la rilega: stessi oggetti che avrebbe fatto il costruttore, quindi stesse pose. Chi ritocca una pista dopo la creazione (giri 381/682) la ritrova nell'interpolatore rifatto. Rosso __CPM_NO_G3141 = interpolatori subito, com'era; __CPM_ROTTO3141 (solo collaudo) rifa' gli interpolatori che scrivono in un buffer loro invece che nel mixer, per provare che il guardiano vede le pose. Guardiano gesti-3141 */
+(function(){try{if(typeof THREE==='undefined'||!THREE.AnimationMixer)return;const M=THREE.AnimationMixer.prototype;if(M._v3141||!M._activateAction||!M._bindAction||!M._isActiveAction)return;M._v3141=1;const V=Object.freeze([]),ca=M.clipAction,ac=M._activateAction,ba=M._bindAction;
+  const fai=a=>{const tr=a._clip.tracks,n=tr.length,I=new Array(n),B=a._propertyBindings,S=a._interpolantSettings;for(let i=0;i!==n;++i){const q=tr[i].createInterpolant(null);q.settings=S;const b=B&&B[i];if(b)q.resultBuffer=(typeof window!=='undefined'&&window.__CPM_ROTTO3141)?new q.sampleValues.constructor(q.valueSize):b.buffer;I[i]=q;}a._interpolants=I;if(typeof window!=='undefined'&&window.__CPM_A3141)window.__CPM_A3141.fatte++;};
+  M.clipAction=function(c,r,bm){const n0=this._actions.length,a=ca.call(this,c,r,bm);if(a&&this._actions.length>n0&&a._interpolants!==V&&!this._isActiveAction(a)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3141)){a._interpolants=V;if(typeof window!=='undefined'&&window.__CPM_A3141)window.__CPM_A3141.pigre++;}return a;};
+  M._activateAction=function(a){if(a&&a._interpolants===V)fai(a);return ac.call(this,a);};
+  M._bindAction=function(a,p){if(a&&a._interpolants===V)fai(a);return ba.call(this,a,p);};
+}catch(e){}})();
   Object.defineProperty(P,'_ver1338',{value:1,enumerable:false});
   for(const k of ['add','remove','clear']){const f=P[k];if(typeof f!=='function')continue;P[k]=function(){_VER1338++;return f.apply(this,arguments);};}}catch(_e){}})();
 /* [giro 2195 · PO-2422] L'ELENCO SI RIFA' SOLO QUANDO LA SCENA CAMBIA FORMA. Il rifacimento «per prudenza» ogni 8 giri (2 s) visitava di
@@ -2439,8 +2446,11 @@ function _polo1610(W,U,a1,b1){const T=THREE,X=_w1610||(_w1610={h:new T.Vector3()
    alcune non si toccano mai. L'apertura oltre il punto piu' stretto degli ultimi battiti (k1618) si allarga e il punto piu' stretto diventa contatto
    (0,30 larghezze di spalle fra le nocche). Rosso window.__CPM_NO_G1618. */
 function _nocca1618(H,l){return H.userData.n1618||(H.userData.n1618=H.getObjectByName('middle_01_'+l)||null);}
+/* [giro 3164 · PO-3391] LE MANI SI FERMANO QUANDO SI TOCCANO. Il punto piu' stretto diventava contatto solo se le mani restavano lontane: nell'applauso della presentazione
+   le nocche arrivavano a 1,6 cm e le dita uscivano dal dorso dell'altra mano. Ora anche il punto troppo stretto si apre fino al contatto. Rosso window.__CPM_NO_G3164. */
+const CONT3164=0.28,_g3164=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3164);
 function _batte1618(W,UL,UR,ML,MR,peso){if((typeof window!=='undefined'&&window.__CPM_NO_G1618)||!ML||!MR)return false;UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;
-  ML.getWorldPosition(W.c);MR.getWorldPosition(W.d);const k=W.c.distanceTo(W.d)/sw,z=Math.max(0,Math.min(1,(0.75-k)/0.3)),u=UL.userData,m=u.k1618=Math.min(k,(u.k1618==null?9:u.k1618)+0.0015),ap=(0.9*(k-m)-0.5*Math.max(0,m-0.3))*z*z*(3-2*z)*peso*sw;if(!(Math.abs(ap)>1e-4))return false;
+  ML.getWorldPosition(W.c);MR.getWorldPosition(W.d);const k=W.c.distanceTo(W.d)/sw,z=Math.max(0,Math.min(1,(0.75-k)/0.3)),u=UL.userData,m=u.k1618=Math.min(k,(u.k1618==null?9:u.k1618)+0.0015),c3=_g3164()?Math.max(0,Math.min(CONT3164,0.11/sw)-m):0,ap=((0.9+2.6*c3)*(k-m)-0.5*Math.max(0,m-0.3)+0.5*c3)*z*z*(3-2*z)*peso*sw;if(!(Math.abs(ap)>1e-4))return false;
   W.e.subVectors(W.a,W.b).multiplyScalar(ap/sw);W.h0.l.add(W.e);W.h0.r.sub(W.e);return true;}
 function _mani1613(W,UL,UR,peso){UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;const dm=W.h0.l.distanceTo(W.h0.r)/sw,k=Math.max(0,Math.min(1,(1.7-dm)/0.8)),w=peso*k*k*(3-2*k);if(!(w>0))return false;
   const q=((W.h0.l.y+W.h0.r.y)-(W.a.y+W.b.y))/2/sw,giu=Math.min(0,-0.42-q)*w*sw;if(!(giu<-1e-4))return false;W.h0.l.y+=giu;W.h0.r.y+=giu;return true;}
