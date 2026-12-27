@@ -1,17 +1,17 @@
-/* GIRO 3200 (PO-3427) — «Rigore con giocatori dentro l'area» (Antonio, 27/12, con foto).
-   Partita VERA dal salvataggio della settimana 12 (misura-3200.mjs): si gioca fino al 9', il motore fischia un rigore per l'eroe e all'apertura
+/* GIRO 3210 (PO-3437) — «Rigore con giocatori dentro l'area» (Antonio, 27/12, con foto).
+   Partita VERA dal salvataggio della settimana 12 (misura-3210.mjs): si gioca fino al 9', il motore fischia un rigore per l'eroe e all'apertura
    della scena sei corpi stanno ancora in area con addosso la festa dell'azione prima (il caso della foto). Dall'annuncio fino al calcio, in OGNI
    fotogramma dopo il disegno:
      A) in area (16,5 m disegnati) e nella lunetta (9,15 m dal dischetto) solo eroe e portiere, delle due squadre;
      B) il pallone sta sul dischetto disegnato (37,6 · 0), scarto massimo 0,15 u;
      C) l'eroe aspetta DIETRO il pallone, almeno 0,5 u, e a non piu' di 1,5 u di lato.
-   Braccio rosso (__CPM_NO_G3200): la stessa partita deve mostrare almeno quattro intrusi.
-   Uso: npm run rigore-area-3200   (circa 8 minuti; CPM_RAPIDO=1 = solo verde) */
+   Braccio rosso (__CPM_NO_G3210): la stessa partita deve mostrare almeno quattro intrusi.
+   Uso: npm run rigore-area-3210   (circa 8 minuti; CPM_RAPIDO=1 = solo verde) */
 import { spawn } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
-const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'rig3200-')), X = 37.6;
+const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'rig3210-')), X = 37.6;
 const gioca = (nome, flag) => new Promise(ok => {
   const out = path.join(DIR, nome + '.json');
-  const p = spawn(process.execPath, ['misura-3200.mjs'], { env: { ...process.env, CPM_KIND: 'pen', CPM_MIN: '8', CPM_PROVOCA: '1', CPM_FLAGS: flag, CPM_OUT: out, CPM_TETTO: '780000' } });
+  const p = spawn(process.execPath, ['misura-3210.mjs'], { env: { ...process.env, CPM_KIND: 'pen', CPM_MIN: '8', CPM_PROVOCA: '1', CPM_FLAGS: flag, CPM_OUT: out, CPM_TETTO: '780000' } });
   let log = ''; p.stdout.on('data', d => log += d); p.stderr.on('data', d => log += d);
   p.on('close', () => { let L = []; try { L = JSON.parse(fs.readFileSync(out, 'utf8')); } catch (e) {} ok({ nome, L, log }); });
 });
@@ -29,7 +29,7 @@ function giudica({ nome, L }) {
   const r = { nome, n, lettura, corpi, intrusi: maxIntr, fasi: [...intr].map(v => v.join(':')).join(' '), palla: +palla.toFixed(2), dietro: +dietro.toFixed(2), lato: +lato.toFixed(2), calcio: via };
   console.log(`[${nome}] fotogrammi prima del calcio ${n} (lettura ${lettura}) · corpi di movimento ${corpi} · intrusi in area o lunetta ${maxIntr}${r.fasi ? ' (' + r.fasi + ')' : ''} · pallone dal dischetto ${r.palla} · eroe dietro il pallone ${r.dietro}, di lato ${r.lato} · calcio ${via ? 'visto' : 'NON visto'}`); return r;
 }
-const R = await Promise.all([gioca('verde', ''), ...(process.env.CPM_RAPIDO ? [] : [gioca('rosso', '__CPM_NO_G3200')])]);
+const R = await Promise.all([gioca('verde', ''), ...(process.env.CPM_RAPIDO ? [] : [gioca('rosso', '__CPM_NO_G3210')])]);
 const guasti = [], [v, r] = R.map(giudica);
 if (v.lettura < 12 || v.corpi < 18 || !v.calcio) { guasti.push('verde NON GIUDICATO: scena non vista fino al calcio'); console.log(R[0].log.slice(-900)); }
 else { if (v.intrusi) guasti.push(`A ${v.intrusi} giocatori in area prima del calcio`); if (v.palla > 0.15) guasti.push(`B pallone a ${v.palla} dal dischetto`); if (v.dietro < 0.5 || v.lato > 1.5) guasti.push(`C eroe non dietro il pallone (${v.dietro}, lato ${v.lato})`); }
