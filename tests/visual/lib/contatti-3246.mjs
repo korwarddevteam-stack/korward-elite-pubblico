@@ -1,0 +1,36 @@
+/* [giro 3246] quanto entra un corpo in un altro, misurato sulla PELLE e sui VESTITI disegnati (non sulle ossa).
+   Da eseguire nella pagina: page.evaluate(contatti3246, {dx}). Ogni vertice visibile di un corpo cerca il vertice piu' vicino dell'altro: se sta dal lato interno della
+   sua normale, la distanza e' la profondita'. Risultato: per coppia e per parte del corpo, profondita' massima (cm), quanti punti oltre 1 cm, e distanza minima.
+   Il bimbo e' disegnato da un modello suo: si misura quello che si vede. */
+export function contatti3246(o) {
+  const T = window.THREE, C = window.__CPM_VITA2570._chi, G = o && o.passo || 0.03, dietro = (o && o.oltre) || 0.15;
+  const parte = n => { n = (n || '').replace(/^bip01_?/i, ''); const s = /(_l$|^l_)/i.test(n) ? 'S' : 'D';
+    if (/hand|index|middle|ring|pinky|thumb|finger/i.test(n)) return 'mano' + s; if (/fore|lowerarm/i.test(n)) return 'avambraccio' + s; if (/upperarm|clav|shoulder/i.test(n)) return 'omero' + s;
+    if (/head|neck|jaw|eye|face|tongue|hair/i.test(n)) return 'testa'; if (/thigh|calf|foot|ball|toe|leg/i.test(n)) return 'gamba'; return 'busto'; };
+  const corpi = {}, visibile = m => { for (let n = m; n; n = n.parent) if (!n.visible) return false; return true; };
+  for (const k of ['e', 'd', 'pa', 'b']) { const u = C[k]; if (!u) continue; const rad = [u.av]; if (u.rig && u.rig.kid) rad.push(u.rig.kid); const P = [], N = [], Z = [];
+    for (const r of rad) { let w = r; while (w.parent) w = w.parent; w.updateMatrixWorld(true); r.traverse(m => { if (!m.isMesh || !m.geometry || !visibile(m)) return; const g = m.geometry, p = g.attributes.position, nn = g.attributes.normal; if (!p || !nn) return; const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+      if (mat && (mat.transparent && mat.opacity < 0.5)) return; const capelli = /hair|capell|opacity|card|scalp|lash|nail/i.test(mat && mat.name || '');
+      const usati = new Uint8Array(p.count); if (g.index) { const I = g.index.array; for (let i = 0; i < I.length; i++) usati[I[i]] = 1; } else usati.fill(1);
+      const v = new T.Vector3(), n = new T.Vector3(), a = new T.Vector3(), sk = m.isSkinnedMesh && m.skeleton, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+      const M = sk ? m.skeleton.bones.map((b, i) => new T.Matrix4().multiplyMatrices(b.matrixWorld, m.skeleton.boneInverses[i]).multiply(m.bindMatrix)) : null, nomi = sk ? m.skeleton.bones.map(b => parte(b.name)) : null;
+      let fisso = m.name === 'gonna2570' ? 'gonna' : 'busto'; if (!sk) for (let q = m; q && q !== r; q = q.parent) if (q.isBone) { fisso = parte(q.name); break; }
+      const get = (A, i, k) => k === 0 ? A.getX(i) : k === 1 ? A.getY(i) : k === 2 ? A.getZ(i) : A.getW(i);
+      for (let i = 0; i < p.count; i++) { if (!usati[i]) continue; v.fromBufferAttribute(p, i); n.fromBufferAttribute(nn, i); let z = fisso;
+        if (sk) { let tot = 0, mx = 0, x = 0, y = 0, q = 0, nx = 0, ny = 0, nz = 0; for (let k = 0; k < 4; k++) tot += get(sw, i, k); if (!tot) continue; for (let k = 0; k < 4; k++) { const w = get(sw, i, k) / tot; if (!w) continue; const b = get(si, i, k); if (w > mx) { mx = w; z = nomi[b]; } a.copy(v).applyMatrix4(M[b]); x += a.x * w; y += a.y * w; q += a.z * w; a.copy(n).transformDirection(M[b]); nx += a.x * w; ny += a.y * w; nz += a.z * w; } v.set(x, y, q); n.set(nx, ny, nz).normalize(); }
+        else { v.applyMatrix4(m.matrixWorld); n.transformDirection(m.matrixWorld); }
+        if (capelli) z = 'capelli'; P.push(v.x, v.y, v.z); N.push(n.x, n.y, n.z); Z.push(z); } }); }
+    const H = new Map(); for (let i = 0; i < Z.length; i++) { if (/capelli|mano|avambraccio/.test(Z[i])) continue;/* si guarda chi entra in busto, spalle, testa, gambe e gonna */ const c = Math.floor(P[3 * i] / G) + ',' + Math.floor(P[3 * i + 1] / G) + ',' + Math.floor(P[3 * i + 2] / G); let l = H.get(c); if (!l) H.set(c, l = []); l.push(i); }
+    corpi[k] = { P, N, Z, H }; }
+  const R = {}, r = Math.ceil(dietro / G); for (const a in corpi) for (const b in corpi) { if (a === b) continue; const A = corpi[a], B = corpi[b], Q = {};
+    let x0 = 9, x1 = -9, z0 = 9, z1 = -9; for (let i = 0; i < B.P.length; i += 3) { x0 = Math.min(x0, B.P[i]); x1 = Math.max(x1, B.P[i]); z0 = Math.min(z0, B.P[i + 2]); z1 = Math.max(z1, B.P[i + 2]); }
+    for (let i = 0; i < A.Z.length; i++) { const x = A.P[3 * i], y = A.P[3 * i + 1], z = A.P[3 * i + 2]; if (x < x0 - dietro || x > x1 + dietro || z < z0 - dietro || z > z1 + dietro) continue;
+      const cx = Math.floor(x / G), cy = Math.floor(y / G), cz = Math.floor(z / G); let best = dietro * dietro, bi = -1; for (let s = 0; s <= r; s++) { if (bi >= 0 && Math.sqrt(best) < (s - 1) * G) break; for (let ix = -s; ix <= s; ix++) for (let iy = -s; iy <= s; iy++) for (let iz = -s; iz <= s; iz++) { if (Math.max(Math.abs(ix), Math.abs(iy), Math.abs(iz)) !== s) continue; const l = B.H.get((cx + ix) + ',' + (cy + iy) + ',' + (cz + iz)); if (l) for (const j of l) { const q = (B.P[3 * j] - x) ** 2 + (B.P[3 * j + 1] - y) ** 2 + (B.P[3 * j + 2] - z) ** 2; if (q < best) { best = q; bi = j; } } } }
+      if (bi < 0) continue; const dx = x - B.P[3 * bi], dy = y - B.P[3 * bi + 1], dz = z - B.P[3 * bi + 2], d = Math.sqrt(best), s = dx * B.N[3 * bi] + dy * B.N[3 * bi + 1] + dz * B.N[3 * bi + 2], k = A.Z[i] + '>' + B.Z[bi], q = Q[k] || (Q[k] = { n: 0, dentro: 0, fondi: 0, max: 0, min: 9 });
+      q.n++; const fondo = { omero: 0.065, testa: 0.10, gamba: 0.09 }[B.Z[bi].replace(/[SD]$/, '')] || 0.14;/* piu' in la' del centro di un arto non e' dentro: e' l'orlo di una manica */ if (s < -0.3 * d && d < fondo) { if (-s > q.max) { q.max = -s; q.dove = [x, y, z].map(w => +w.toFixed(2)); } if (-s > 0.01) q.dentro++; if (-s > 0.035) q.fondi++; } else q.min = Math.min(q.min, d); }
+    for (const k in Q) { const q = Q[k]; R[a + '.' + k.replace('>', ' > ' + b + '.')] = { cm: +(q.max * 100).toFixed(1), punti: q.dentro, fondi: q.fondi, vicino: q.min < 9 ? +(q.min * 100).toFixed(1) : null, dove: q.dove }; } }
+  return R; }
+/* le braccia rispetto alla statura, sul corpo che si vede: spalla-gomito-polso-punta del medio */
+export function braccia3246() { const T = window.THREE, C = window.__CPM_VITA2570._chi, R = {}; for (const k of ['e', 'd', 'pa', 'b']) { const u = C[k]; if (!u) continue; const r = u.rig && u.rig.kid || u.av, N = {}; r.updateMatrixWorld(true); r.traverse(o => { if (o.isBone) N[o.name.toLowerCase()] = N[o.name.toLowerCase()] || o; });
+  const f = re => { const n = Object.keys(N).find(x => re.test(x)); return n && N[n].getWorldPosition(new T.Vector3()); }, L = {}; for (const [s, a] of [['S', 'l'], ['D', 'r']]) { const U = f(new RegExp(`^(bip01_)?(upperarm_${a}|${a}_?upperarm)$`)), F = f(new RegExp(`^(bip01_)?(lowerarm_${a}|${a}_?forearm|${a}_?lowerarm)$`)), H = f(new RegExp(`^(bip01_)?(hand_${a}|${a}_?hand)$`)), M = f(new RegExp(`^(middle_03_${a}|${a}_?mid3|${a}_?middle3)$`)) || f(new RegExp(`^(middle_01_${a}|${a}_?mid1|${a}_?middle1)$`)); if (U && F && H) L[s] = { omero: +U.distanceTo(F).toFixed(3), avambraccio: +F.distanceTo(H).toFixed(3), mano: M ? +H.distanceTo(M).toFixed(3) : null }; }
+  R[k] = { alto: u.alto3246 || null, ...L, ossa: L.S ? undefined : Object.keys(N).slice(0, 60).join(' ') }; } return R; }

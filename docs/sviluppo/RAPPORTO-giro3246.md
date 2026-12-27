@@ -35,3 +35,25 @@ I volti di oggi non aprono la bocca; il figlio ha un'espressione un po' seria. N
 - Filmato: `video-3246.mjs` (orologio finto, un passo per fotogramma: i movimenti hanno la velocita' vera anche sul banco lento).
 - Suono non ascoltato sul banco (nessun audio nelle prove): si giudica sul telefono.
 - Ritocchi: con i genitori l'abbraccio sta davanti al divano (le gambe del padre non ci entrano piu'), il padre e' di fianco e i tre visi si vedono sempre; pelle della madre tarata per il suo modello (`resa3246`): guance da 166,111,96 (grigia) a circa quelle del padre.
+
+## Seconda revisione (27/12, sera): volti e gesti
+
+Antonio: «ok la scena, ma vanno naturalizzati i gesti e migliorati i volti...la madre sembra sfreggiata.»
+
+- **Madre.** Gli sfregi erano le rughe disegnate sulla trama: tolte. L'età la danno i capelli grigi (`grigi3246`, per zona della trama: le ciocche chiare passavano per pelle e restavano rosse) e il sorriso arriva col nome (`sorriso3246`, vertici di bocca, guance e palpebre).
+- **Genitori sempre uguali.** Alla prima apertura si sceglievano prima dell'arrivo dei ritratti, alla seconda dopo: il padre cambiava viso. Ora `casa3246` si rifà a ritratti pronti.
+- **Gesti.** Attesa proteso a mani giunte (`attesa3246`), mano di lei sul suo avambraccio e poi alla bocca (`maniLei3246`), mani nei capelli una dopo l'altra, salto con la clip vera `mx-victory-jump` e piedi a terra (`aTerra3246`), padre con la clip `rohr-clap-twice-hand-up`, abbraccio che parte già vicino, due pacche del padre.
+- **Figlio.** Salta anche lui, poi si stringe alla vita del papà (`stretti3246`); sorriso più largo e sopracciglia meno cadenti (`allegro3246`).
+- **Lezioni.** Il mixer non riscrive un osso che non è cambiato: dopo aver rimesso una posa va svegliato (`_sveglia3246`). Le clip del pacchetto «po» muovono anche la radice: va tolta, o il corpo finisce altrove. Nelle foto a tempo fermo questo non si vedeva, nel filmato sì.
+- **Mai fatto:** ascoltato il suono, misurata la fluidità su un telefono vero.
+
+## Terza revisione (27/12, notte): abbracci e bimbo
+
+Antonio, sui filmati: «gli abbracci attraversano il corpo dell'eroe, bimbo con braccia lunghissime ecc».
+
+- **Misura prima.** `lib/contatti-3246.mjs` misura sulla pelle e sui vestiti disegnati quanto una parte di un corpo entra in un altro: mani e braccia entravano fino a 9 cm in spalla e schiena, il braccio del padre fino a 11 cm in quello dell'eroe durante il salto.
+- **Abbracci.** Prese scritte in `STRETTI3246` (punto, dita, palmo, gomito per ogni mano) e cercate riducendo la profondità sulla pelle; le mani arrivano aperte e si posano (`stretti3246`). Padre con una mano sola sulla spalla; figlio alla vita, mani intere e visibili.
+- **Bimbo.** Le braccia sono 0,38 della statura (proporzione normale): sembravano lunghissime perché tese sopra la testa. Ora salta coi gomiti piegati (`braccia3246`) e la mano parte dal verso aperto del modello.
+- **Trovati cercando altro:** gambe piegate in volo, come seduti (`gambe3246`); padre che si scontrava con l'eroe nel salto; genitori tagliati dal bordo del telefono; pelle del bimbo che bucava la manica al gomito.
+- **Guardiano.** Sezione A di `salotto-3246` (`lib/abbracci-3246.mjs`): punti di mani e avambracci affondati oltre 3,5 cm, sei istanti, tetto 120. Verde figlio 27 e genitori 33; rosso (prese spinte dentro) 644 e 850. Gomito del bimbo nel salto al massimo 138° (verde 123, clip 148).
+- **Resta:** contatti leggeri di 3-4 cm fra mano e felpa, gambe che sfiorano la gonna lunga in basso; maniche a contatto sul divano.
