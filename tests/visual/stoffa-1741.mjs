@@ -16,7 +16,7 @@ async function scena(SC) {
   await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { timeout: 180000 });
   await page.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(600);
   if (SC === 'coppa') await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' })); else await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), 30);
-  await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.root && a.root.visible).length >= 15 && !!window.__RR; }, null, { timeout: 150000 }).catch(() => {});
+  await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); const n = A ? A.filter(a => a && a.root && a.root.visible).length : 0, z = window.__z3229 = window.__z3229 || { n: -1, t: 0 }, ora = performance.now(); if (n !== z.n) { z.n = n; z.t = ora; } return !!window.__RR && (n >= 15 || (n >= 4 && ora - z.t > 6000))/* [giro 3229] oggi in questa scena se ne vedono 7-8: basta che il numero sia fermo da 6 s, prima si aspettava il tetto di 150 s */; }, null, { timeout: 150000 }).catch(() => {});
   await sleep(6000);
   const r = await page.evaluate(() => {
     const T = THREE, rr = window.__RR, sc = window.__SC, W = rr.domElement.width, H = rr.domElement.height; window.__CPM_FROZEN = true;

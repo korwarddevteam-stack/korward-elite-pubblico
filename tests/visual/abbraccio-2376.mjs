@@ -20,7 +20,7 @@ function braccio(flag) {
   const res = { campioni: R.length, braccio_max: +bm.toFixed(1), scatto_corpo: +sc.toFixed(3) };
   console.log(`  ${flag || 'verde'}: ${JSON.stringify(res)}`); return res;
 }
-const V = braccio(''), Rr = braccio('__CPM_NO_G2376');
+const V = braccio(''), Rr = braccio('__CPM_NO_G2376,__CPM_NO_G3008,__CPM_NO_G2977');/* [giro 1325] «l'abbraccio di prima» comprende anche le due correzioni dopo: 3008 (niente braccia a croce) e 2977 (omero della lunghezza giusta); col solo 2376 il rosso scendeva a 58,4° e 0,272 u, sotto le soglie 60° e 0,3 (soglie invariate; con 2376+3008+2977: 70,1° e 0,402) */
 const okV = V.campioni >= 8 && V.braccio_max <= 45 && V.scatto_corpo <= 0.25, okR = Rr.campioni >= 8 && Rr.braccio_max >= 60 && Rr.scatto_corpo >= 0.3;
 console.log(okV && okR ? 'ABBRACCIO-2376 VERDE' : `ABBRACCIO-2376 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);

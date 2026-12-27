@@ -34,6 +34,8 @@ function PwaInstallBanner(){
     return()=>{window.removeEventListener('cpm_installready',onReady);window.removeEventListener('cpm_installed',onDone);};
   },[]);
   if(window.matchMedia('(display-mode: standalone)').matches)return null;
+  if(_g3000(3019)){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(!installable&&!ios)return null;/* [giro 3019] il blu su blu non si leggeva: testo chiaro su fondo scuro, su una riga compatta */
+    const T=installable?'button':'div';return(<T data-cpm="installa3019" {...(installable?{onClick:()=>window._cpmInstall?.(),className:"cpm-press cpm-focus"}:{})} style={{display:'block',width:'100%',minHeight:44,boxSizing:'border-box',background:'rgba(13,15,20,0.6)',border:'1px solid '+TINTE.bordo,borderRadius:RAD.md,padding:'7px 14px',marginBottom:0,textAlign:'center',fontFamily:'inherit',fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,cursor:installable?'pointer':'default'}}>{installable?<b>Installa Korward Elite come app</b>:<><b>Installa su iPhone / iPad</b><br/>Safari, Condividi, «Aggiungi a Home»</>}</T>);}
   if(installable)return(
     <div onClick={()=>window._cpmInstall?.()} style={{display:'flex',alignItems:'center',gap:8,background:TH.bgBlue,border:'1px solid #bfdbfe',borderRadius:RAD.md,padding:'10px 14px',marginBottom:9,cursor:'pointer'}}>
       <div style={{fontSize:FS.title,lineHeight:1}}>📲</div>
@@ -357,6 +359,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const hasAny=slots.some(Boolean);
   React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
   const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
+  if(!hasAny&&_g3000(3019))return(<><Titolo3019 onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -4931,6 +4934,11 @@ Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0
    Rosso: window.__CPM_NO_G3026 rende il disegno di prima. Guardiano npm run icona-3026. */
 const _TORTA3026=ICO2797.club,_STADIO3026="M4.500 5.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17V7a1.500 1.500 0 0 1 1.500-1.500zM12 5.500v13M14.300 12a2.300 2.300 0 1 1-4.600 0 2.300 2.300 0 1 1 4.600 0M3 9.300h3v5.400H3M21 9.300h-3v5.400h3";
 try{Object.defineProperty(ICO2797,"club",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3026)?_TORTA3026:_STADIO3026;}});}catch(_e){ICO2797.club=_STADIO3026;}
+/* [giro 3223] «SEMBRA UN CALICE DI VINO» (Antonio 27/12 13:36, coro della festa di fine partita): il segno «coppe» (🏆 ovunque) era una conca
+   stretta su uno stelo, senza manici. Ora e' un trofeo: conca larga, due manici, stelo corto e base piena a gradino. Rosso __CPM_NO_G3223,
+   guardiano npm run coppa-3223. */
+const _CALICE3223=ICO2797.coppe,_TROFEO3223="M7 3.500h10v5a5 5 0 0 1-10 0zM7 5.300H3.500v.900a3.800 3.800 0 0 0 3.700 3.800M17 5.300h3.500v.900a3.800 3.800 0 0 1-3.700 3.800M12 13.500V17M8.800 20.500v-1.700A1.800 1.800 0 0 1 10.600 17h2.800a1.800 1.800 0 0 1 1.800 1.800v1.700M6.500 20.500h11";
+try{Object.defineProperty(ICO2797,"coppe",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3223)?_CALICE3223:_TROFEO3223;}});}catch(_e){ICO2797.coppe=_TROFEO3223;}
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
@@ -5136,6 +5144,10 @@ function dove2797(t){t=String(t||"").toLowerCase();
 function parla2797(t,p){t=String(t||"").slice(0,90).toLowerCase();return/mister|allenatore/.test(t)?chi2797("esame",p):/procuratore|agente/.test(t)?chi2797("procuratore",p):/presidente/.test(t)?chi2797("presidente",p):chi2797("",p);}
 const DI2797={player:null},_quadri2797=()=>_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);
 /* lo stesso luogo come fondo di una schermata intera (vigilia, fine della Coppa, attesa della partita): in alto si vede, sotto le scritte e' scuro */
+/* [giro 3225 · PO-3452] il luogo disegnato a tutto riquadro, senza bande scure: per l'attesa di una scena 3D, che sta in un riquadro largo quanto lo schermo ma basso (la riunione tecnica: 384x~510).
+   Li' sfondo2797, alto il 74%, lasciava una scheda stretta in mezzo al nero. Col testo dell'attesa al centro il velo scuro serve solo in alto e in basso; sotto=1: titolo, consiglio e barra stanno in basso (attesa dei modelli), li' il velo e' piu' fitto e il
+   disegno e' largo quanto basta (a tutto schermo e' quello di sempre: ingrandirlo lasciava un terzo di cielo liscio, quadro-2797). */
+const sfondoPieno3225=(che,c,sotto,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"66 0,"+buio+"26 30%,"+buio+(sotto?"a6 52%,"+buio+"d9":"33 62%,"+buio+"8c")+" 100%),"+(sotto?"linear-gradient(180deg,transparent 400px,"+buio+" 561px),":"")+luogo2797(che,c)+(sotto?" center top/max(100%,432px) auto no-repeat,":" center 40%/cover no-repeat,")+buio;
 const sfondo2797=(che,c,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"80 0,"+buio+"40 14%,"+buio+"26 38%,"+buio+"73 58%,"+buio+" 80%),"+luogo2797(che,c)+(typeof window!=="undefined"&&window.innerWidth>=700?" center top/auto 100% repeat-x,":" center top/auto 74% no-repeat,")+buio;
 /* [giro 3088 · PO-3315, Antonio 27/12 00:05 «Non ci deve essere sempre il faccione dell'eroe mentre avanzo nell'avvio di stagione»] LA COSA DI CUI SI PARLA, al posto
    del busto: l'ombrellone dell'estate, il pullman del ritiro, i microfoni della conferenza, la maglia col tuo numero, l'urna dei sorteggi… Disegni nel codice, nei
@@ -5868,3 +5880,48 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
   useEffect(()=>{if(su)try{localStorage.setItem(ch,"1");}catch(_e){}},[]);// eslint-disable-line
   if(!su||!PRIMA3004[k])return null;
   return(<div data-cpm="prima3004" style={{display:"flex",alignItems:"center",gap:SP.md,padding:"4px 4px 4px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TINTE.sup,color:TINTE.testo,fontSize:FS.body,lineHeight:1.35}}><span style={{flex:1}}>{PRIMA3004[k]}</span><button type="button" aria-label="Chiudi il suggerimento" onClick={()=>setSu(false)} className="cpm-press cpm-focus" style={{minWidth:44,minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,cursor:"pointer"}}>×</button></div>);}
+/* [giro 3019 · PO-3246 — Antonio 27/12 «La home dei provini è ancora questa??», «è proprio la grafica che è scadente rispetto al gioco»]
+   IL TITOLO DI CHI NON HA ANCORA UNA CARRIERA: una scena vera del gioco a tutto schermo (le foto dell'apertura, gia' nel pacchetto e gia' in
+   memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
+   Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
+   cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
+function Titolo3019({onVai,onCrediti}){
+  const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
+  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
+  /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
+     testo grande, riga dell'installazione), quindi si misura e si rimisura quando cambia */
+  React.useLayoutEffect(()=>{const f=()=>{try{const R=rad.current,T=testi.current;if(!R||!T)return;const n=[R.clientWidth,R.clientHeight,T.offsetTop].map(Math.round);setMis(p=>p&&p.every((x,i)=>x===n[i])?p:n);}catch(_e){}};
+    f();const t=setTimeout(f,600);window.addEventListener("resize",f);let ro=null;try{ro=new ResizeObserver(f);ro.observe(testi.current);}catch(_e){}
+    return()=>{clearTimeout(t);window.removeEventListener("resize",f);if(ro)ro.disconnect();};},[]);
+  const L=mis?mis[0]:400,H=mis?mis[1]:760,su=mis?mis[2]:380,pc=L>=640,basso=H<660;
+  const lf=pc?Math.max(L*0.5,H*0.62):L,af=lf*2,topF=pc?-af*0.09:Math.min(0,Math.max(-af*0.2,su-14-VOLTO*af));
+  const om="0 2px 14px rgba(5,8,16,0.9)",dk=a=>"rgba(13,15,20,"+a+")";
+  const kw=basso?58:pc?84:66;
+  const marchio=<div style={{textAlign:"center"}}>
+    <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{filter:"drop-shadow(0 3px 12px rgba(5,8,16,0.75))",lineHeight:1,whiteSpace:"nowrap"}}>
+      <div style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif",fontWeight:900,fontSize:kw,letterSpacing:-0.5,lineHeight:1,color:TINTE.testo}}>K<BallO em={0.74} va="-0.04em"/>rward</div>
+      <div style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontSize:Math.round(kw*0.74),lineHeight:1,letterSpacing:1,color:TINTE.oro,marginTop:-Math.round(kw*0.1)}}>Elite</div></div>
+    <div style={{fontSize:FS.body,fontWeight:FW.semibold,color:TINTE.testo,marginTop:basso?4:8,textShadow:om}}>Simulatore di carriera calcistica</div>
+    <div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:2,textShadow:om}}>Da promessa a leggenda</div></div>;
+  return(<div ref={rad} data-cpm="titolo3019" data-foto={ok?1:0} style={{position:"fixed",inset:0,zIndex:1,overflow:"hidden",background:"radial-gradient(120% 60% at 50% 0%,#2a2350 0%,"+TINTE.bg+" 70%)"}}>
+    <style>{`@keyframes t3019z{from{transform:scale(1.07)}to{transform:scale(1)}}@keyframes t3019s{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      .cpm-root .cpm-v2nav{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs{background:rgba(13,15,20,0.5)!important;border-color:rgba(255,255,255,0.1)!important}
+      .cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act::before{background:${TINTE.oro}!important}
+      .cpm-root .cpm-v2nav .cpm-nav-tabs button div{color:${TINTE.testo}!important}
+      @media (prefers-reduced-motion: reduce){[data-cpm="titolo3019"] *{animation:none!important}}`}</style>
+    {pc&&<img src={src} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(30px) brightness(.4)"}}/>}
+    <div style={{position:"absolute",top:topF,height:af,width:lf,...(pc?{right:0,WebkitMaskImage:"linear-gradient(90deg,transparent 0%,#000 34%)",maskImage:"linear-gradient(90deg,transparent 0%,#000 34%)"}:{left:(L-lf)/2})}}>
+      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
+    {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:
+      <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-60,background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/>}
+    <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
+    <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
+      <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
+      {_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
+        {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
+          <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
+          <span style={{fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,fontWeight:FW.semibold,textWrap:"balance"}}>{t}</span></li>)}</ol>}
+      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)"}}>Nuova carriera</button>
+      <PwaInstallBanner/><BottoneLeggende382/>
+      {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
+    </div></div>);}

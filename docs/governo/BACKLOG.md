@@ -1371,6 +1371,58 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3394 | 26/12 | giro 3167: nell esultanza larga nessun avversario tagliato davanti alla camera | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
 | PO-3398 | 26/12 | giro 3171: avvio piu rapido su rete lenta (la carriera sta nel secondo file) | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
 | PO-3399 | 26/12 | giro 3172: l avviso Rete lenta non viene piu coperto | giro (treno 26/12) | FATTO — su main con la 7.999.768 (26/12) | — | — | — | — |
+| PO-3380 | 26/12 | giro 3153: chi abbraccia scansa le braccia del marcatore | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3381 | 26/12 | giro 3154: il quarto compagno arriva davvero all abbraccio | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3395 | 26/12 | giro 3168: dopo un passaggio o un cross sbagliato la camera resta sull azione | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3396 | 26/12 | giro 3169: sul gol su passaggio tira il compagno scritto sul riquadro | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3400 | 26/12 | giro 3173: avvio su rete lenta piu leggero | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3412 | 26/12 | giro 3185: il salto settimane ha i numeri 1-4 sempre attivi | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3417 | 26/12 | giro 3190: nella partita 2D sul telefono la parte bassa non balza piu | giro (treno 26/12) | FATTO — su main con la 7.999.769 (26/12) | — | — | — | — |
+| PO-3403 | 26/12 | giro 3176: nello spogliatoio le mani non passano dentro le cosce quando l eroe si alza | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3404 | 26/12 | giro 3177: nella riunione in cerchio le dita non entrano nelle cosce | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3406 | 26/12 | giro 3179: al primo passo mani e piedi non scattano | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3409 | 26/12 | giro 3182: se la memoria grafica e piena la testa non diventa nera | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3410 | 26/12 | giro 3183: il capitano che parla non fa saltare le mani | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3423 | 26/12 | giro 3196: riunione tecnica: braccio dritto per chi indica, braccia lungo i fianchi per chi ascolta | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3369 | 26/12 | giro 3142: il 3D non resta sgranato: definizione minima 1,0 e risalita a 30 fotogrammi al secondo | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
+| PO-3411 | 26/12 | giro 3184: all ingresso in campo i bambini si mostrano solo quando il modello e pronto | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
+| PO-3427 | 26/12 | giro 3200: nella corsa palla al piede il pallone rotola a terra davanti ai piedi | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
+| PO-3371 | 27/12 | giro 3144: le maglie non viste lasciano la memoria grafica e tornano identiche | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3418 | 27/12 | giro 3191: telecronaca lunga col testo grande non tagliata sui telefoni lenti | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3428 | 27/12 | giro 3201: nel colpo di testa lo stacco si vede e il pallone parte dalla fronte | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3432 | 27/12 | giro 3205: rinnovo rifiutato: non compare la proposta del club | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3437 | 27/12 | giro 3210: rigore: in area solo tiratore e portiere, pallone sul dischetto | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3450 | 27/12 | giro 3223: la coppa ha due manici e una base | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3451 | 27/12 | giro 3224: la festa di fine partita non e coperta da pali e rete | giro (treno 27/12) | FATTO — su main con la 7.999.772 (27/12) | — | — | — | — |
+| PO-3246 | 27/12 | giro 3019: la prima schermata e lo stadio a tutto schermo | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3438 | 27/12 | giro 3211: punizione con rincorsa e respinta sulla barriera | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3443 | 27/12 | giro 3216: antialias sui telefoni e definizione piena in ingresso e festa | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3447 | 27/12 | giro 3220: controllo bambini-294 su tutti i 22 bambini | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3448 | 27/12 | giro 3221: tre controlli rimessi in pari | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3449 | 27/12 | giro 3222: autografi: foto ricordo con tutti i tifosi | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3452 | 27/12 | giro 3225: attesa delle scene fuori campo non piena | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3459 | 27/12 | giro 3232: carta Prossima di coppa senza classifica | giro (treno 27/12) | FATTO — su main con la 7.999.773 (27/12) | — | — | — | — |
+| PO-3453 | 27/12 | giro 3226: Notte dei Premi senza blocchi | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
+| PO-3454 | 27/12 | giro 3227: colloquio col mister senza viso predefinito | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
+| PO-3462 | 27/12 | giro 3235: intervista prima della partita in sala stampa 3D | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
+| PO-3429 | 27/12 | giro 3202: contrasti piu naturali | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3430 | 27/12 | giro 3203: cross dell eroe in corsa | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3431 | 27/12 | giro 3204: dopo il passaggio l eroe continua l azione | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3439 | 27/12 | giro 3212: contrasto: arriva sul pallone coi passi | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3465 | 27/12 | giro 3238: le qualificazioni mondiali col nome giusto | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3466 | 27/12 | giro 3239: cartello dell intervallo non copre il gioco | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3440 | 27/12 | giro 3213: rigore con rincorsa vera | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3444 | 27/12 | giro 3217: misura dei tempi di comparsa delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3445 | 27/12 | giro 3218: tagli provati sui tempi delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3478 | 27/12 | giro 3251: dribbling perso, l'eroe parte subito e il pallone rubato resta basso | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3456 | 27/12 | giro 3229: polsino del guanto del portiere | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3457 | 27/12 | giro 3230: arbitro con il volto pronto all'ingresso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3458 | 27/12 | giro 3231: parata con una copia sola dei capelli | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3463 | 27/12 | giro 3236: conferenza stampa subito leggibile | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3419 | 27/12 | giro 3192: partita 2D col testo grande | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3479 | 27/12 | giro 3252: porta nel quadro dopo il tiro perso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3480 | 27/12 | giro 3253: pallone fra i piedi: tira o passa subito | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3481 | 27/12 | giro 3254: passaggio senza superare il pallone | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
@@ -1434,12 +1486,19 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-1915 | 24/12 | giro 1688: dopo il tuffo il portiere non salta più mentre si rialza; ricaduta dalla presa alta più lenta | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1688.md |
 | PO-1916 | 24/12 | giro 1689: nella presa comoda e negli spostamenti il portiere va sul pallone coi passi | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1689.md |
 
-## Idee da riprendere (1)
+## Idee da riprendere (8)
 
 Decisione PO 05/12 (pulizia, domanda 1): le idee dei questionari di novembre (PO-381…447) escono dalla coda attiva e si riprendono quando il PO lo chiede.
 
 | ID | Data | Titolo | Tipo | Stato | Lotto | Release | Guardiano | Fonte/citazione |
 |---|---|---|---|---|---|---|---|---|
+| PO-3600 | 27/12 11:22 | Scena 3D «L'esordio fra i grandi»: a bordocampo il quarto uomo alza la lavagna col tuo numero, il mister ti dice due parole ed entri | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3601 | 27/12 11:22 | Scena 3D «Il passaggio del testimone»: il compagno che ti ha fatto da mentore si ritira e ti lascia i suoi scarpini; anni dopo lo fai tu con un ragazzo | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3602 | 27/12 11:22 | Scena 3D «La finale persa»: la coppa la alzano gli altri, tu passi accanto con la medaglia al collo, poi il pullman in silenzio | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3603 | 27/12 11:22 | Scena 3D «Da solo in palestra»: dopo un infortunio grave gli altri si allenano fuori dalla finestra, poi il primo pallone toccato di nuovo; porta alla scena «Sei tornato» | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3604 | 27/12 11:22 | Scena 3D «La prima notte in una città nuova»: casa vuota, scatoloni e la telefonata ai tuoi, per i trasferimenti lontani | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3605 | 27/12 11:22 | Scena 3D «L'amico contro»: nel tunnel ritrovi da avversario un vecchio compagno: abbraccio o sguardo freddo secondo come vi eravate lasciati | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
+| PO-3606 | 27/12 11:22 | Scena 3D «Dall'altra parte della rete»: dopo il ritiro guardi tuo figlio alla sua prima partita; chiude la storia e apre quella del figlio d'arte | nuova scena 3D (dopo la produzione) | IDEA — dopo l'uscita in produzione (non si costruisce adesso) | L8 | — | — | Antonio 27/12 11:22 UTC, sulle sette scene proposte dal coordinatore: «tutte molto carine» (domanda 11:21: «dopo l'uscita in produzione, quali potrebbero essere le scene 3D mancanti che farebbero al caso del racconto...») |
 | PO-429 | 14/11 11:40 | PO dal giro 189 (G189-17), questionario «194 difetti, 195 idee»: Partita su PC a tutto schermo: colonna destra con cronaca e pagelle vive, etichette in italiano | miglioramento (PC) | FATTO — su main con la 7.999.749 (26/12): giri 3048-3052, cronaca e pagelle a destra su PC a tutto schermo | in coda | — | — | rilascio 05/12 |
 
 ## Idee dei questionari già chiuse (storico, spostate il 23/12)

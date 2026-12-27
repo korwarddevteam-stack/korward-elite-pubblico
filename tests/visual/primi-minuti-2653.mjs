@@ -4,8 +4,9 @@
    A  da «Nuova carriera» al calcio d'inizio del primo provino: i tre passi scritti senza spiegazioni doppie, pre-partita del provino senza
       il terzo tasto, e al calcio d'inizio la guida passo per passo (giro 2655), a partita ferma, che si salta con un tocco;
    B  giocato il primo provino coi soli momenti salienti, UN tocco porta alla pre-partita del secondo;
-   C  dalle offerte alla Home: gol e media scritti una volta; in Home UNA scheda di guida; «Avvia Stagione» apre UNA finestra con gli
-      obiettivi veri e «Avvia la stagione»; dopo quel tocco si e' in Home, senza altre finestre e senza «Hai poco tempo?».
+   C  dalle offerte alla Home: gol e media scritti una volta; in Home UNA scheda di guida; «Avvia Stagione» parte dai passi uno alla
+      volta (giro 3086, Antonio 27/12 «L'avvio di stagione completo deve essere il default»); da li' «Veloce» apre UNA finestra con gli obiettivi
+      veri e «Avvia la stagione»: tre tocchi in tutto; dopo si e' in Home, senza altre finestre e senza «Hai poco tempo?».
    Verde: tutto. --rosso (__CPM_NO_G2653 e __CPM_NO_G2654): A, B e C devono cadere tutti e tre. CPM_FOTO=<cartella> salva le foto.
    Uso: cd tests/visual && CPM_CHROME=/opt/pw-browsers/chromium node primi-minuti-2653.mjs [--rosso] */
 import fs from 'node:fs';
@@ -64,9 +65,11 @@ try {
     await tocca(p, '^scegli'); await p.waitForSelector('[data-cpm="tutorial-avanti"]', { timeout: 60000 }); await sleep(500); await foto(p, '8-benvenuto');
     let schede = 0; while (await p.$('[data-cpm="tutorial-avanti"]') && schede < 9) { schede++; await tocca(p, 'avanti|inizia la carriera'); await sleep(500); } no('C', schede === 1, `schede di guida all'arrivo in Home: ${schede}`);
     await sleep(1200); /* un tasto comparso sotto il dito appena usato non prende il tocco per qualche decimo (giro 1935, voluto) */ let tocchi = 0; await tocca(p, 'avvia stagione'); tocchi++; await sleep(900); await foto(p, '9-apertura');
+    no('C', /Passo 1 di \d/i.test(await testo(p)) && !!(await p.$('[data-cpm="apertura3086-veloce"]')), 'la stagione si apre dal primo passo, con «Veloce» a un tocco');
+    if (await tocca(p, 'veloce: fai tutto tu', 6000)) tocchi++; await sleep(1300);/* come sopra: il tasto comparso sotto il dito */ await foto(p, '9b-veloce');
     const ap = await p.evaluate(() => { const e = document.querySelector('[data-voce425="presidente"]'); return e ? e.innerText.replace(/\s+/g, ' ') : null; }); no('C', !!ap && !/letti/.test(ap), `la finestra dice gli obiettivi veri (${ap || 'voce assente'})`);
-    for (let i = 0; i < 5 && !(await p.evaluate(() => /Vivi la Settimana/i.test(document.querySelector('[data-cpm="prossima-v2"]')?.innerText || '') && !document.querySelector('[data-cpm^="apertura-425"]') && !/Tutto pronto!|SI PARTE/i.test(document.body.innerText))); i++) { if (await tocca(p, 'veloce|avvia la stagione|^si parte', 4000)) tocchi++; await sleep(900); }
-    await foto(p, '10-home'); no('C', tocchi === 2, `tocchi da «Avvia Stagione» alla settimana: ${tocchi}`);
+    for (let i = 0; i < 5 && !(await p.evaluate(() => /Vivi la Settimana/i.test(document.querySelector('[data-cpm="prossima-v2"]')?.innerText || '') && !document.querySelector('[data-cpm^="apertura-425"]') && !/Tutto pronto!|SI PARTE/i.test(document.body.innerText))); i++) { if (await tocca(p, 'veloce|avvia la stagione|^si parte', 4000)) tocchi++; await sleep(1300); }
+    await foto(p, '10-home'); no('C', tocchi === 3, `tocchi da «Avvia Stagione» alla settimana: ${tocchi}`);
     await tocca(p, 'vivi la settimana'); for (let i = 0; i < 8; i++) { await sleep(700); if (await p.$('[data-cpm="sugg929"]')) break; await p.evaluate(() => { const d = document.querySelector('[role=dialog],[data-cpm*="impulso"]'); const x = d && [...d.querySelectorAll('button')].find(q => !q.disabled && q.getBoundingClientRect().height > 0); if (x) x.click(); }); }
     no('C', !(await p.$('[data-cpm="sugg929"]')), 'nessun «Hai poco tempo?» prima della partita d\'esordio'); await foto(p, '11-partita'); await p.context().close(); }
 } catch (e) { errori.push('eccezione ' + String(e.message).slice(0, 200)); }

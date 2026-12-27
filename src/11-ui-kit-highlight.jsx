@@ -5273,17 +5273,19 @@ function _col2756(){return (_TP235&&_TP235.c)||null;}/* il colore del club; fuor
 const _TIT2756={spogliatoio854:"Lo spogliatoio",discorso2588:"La sala del club",pullman1020:"Verso lo stadio",aereo1348:"Si parte",sorteggio1021:"Il sorteggio",gala51:"La notte dei premi",ufficio862:"L'ufficio",firma1019:"La firma",arrivo2560:"La presentazione"};
 /* [giro 2797] dove succede la scena in arrivo: il suo luogo disegnato fa da fondo all'attesa */
 const _LUO2797={"Lo spogliatoio":"spogliatoio","L'ufficio":"ufficio","La firma":"ufficio","L'infermeria":"campo"};
-const _attesa2797=(tit,def,luo)=>typeof _quadri2797==="function"&&_quadri2797()?sfondo2797(luo||_LUO2797[tit]||"stadio",(DI2797.player||{}).club):def;
+const _attesa2797=(tit,def,luo,pieno)=>typeof _quadri2797==="function"&&_quadri2797()?(pieno?sfondoPieno3225:sfondo2797)(luo||_LUO2797[tit]||"stadio",(DI2797.player||{}).club,...(pieno===2?[1]:[])):def;
+/* [giro 3225 · PO-3452] sul telefono l'attesa di una scena riempie il suo riquadro (da 700 px in su il disegno e' gia' alto quanto il riquadro e si ripete di lato). Rosso window.__CPM_NO_G3225 */
+const _g3225=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3225&&window.innerWidth<700;
 /* [giro 2797] i sipari sono scritti a mano (innerHTML), fuori da React: la regola «niente emoji nel filo» li' non arriva. Qui il segno nasce gia' disegnato */
 function segnoHtml2797(e,d){const k=_F2794()&&(SEGNI2798[e.replace(/\uFE0F/g,"")]||_ALTRI2940[e.replace(/\uFE0F/g,"")]||"marcatori");return k&&ICO2797[k]?'<svg width="'+d+'" height="'+d+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO2797[k]+'"/></svg>':e;}
 function _schermo2756(cv){try{const host=cv&&cv.parentElement;if(!host||!_g2756()||!cv.isConnected)return null;const q=cv.getBoundingClientRect();if(q.width<innerWidth*.8||q.height<innerHeight*.25)return null;
   _css1175a();if(getComputedStyle(host).position==='static')host.style.position='relative';let tit='';for(let x=host;x&&!tit;x=x.parentElement)tit=x.getAttribute('data-tit2756')||_TIT2756[x.getAttribute('data-cpm')]||'';
   const k=q.height<420?.72:1,d=document.createElement('div');d.setAttribute('data-att2756','');
-  d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;opacity:.995;pointer-events:none;background:'+_attesa2797(tit,_fondo2756(_col2756()),(host.closest('[data-luo2797]')||{dataset:{}}).dataset.luo2797)+';display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;box-sizing:border-box;padding:0 26px '+Math.round(70*k)+'px;';
+  d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;opacity:.995;pointer-events:none;background:'+_attesa2797(tit,_fondo2756(_col2756()),(host.closest('[data-luo2797]')||{dataset:{}}).dataset.luo2797,_g3225())+';display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;box-sizing:border-box;padding:0 26px '+Math.round(_g3225()&&typeof _quadri2797==="function"&&_quadri2797()?q.height*.36:70*k)+'px;';/* [giro 3225] pallone e titolo stanno nel cielo del disegno, non sulla folla */
   d.innerHTML='<div data-pal2756 style="width:'+64*k+'px;height:'+64*k+'px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:'+32*k+'px;margin-bottom:'+12*k+'px;animation:cpmAttPal1175a 1.6s ease-in-out infinite">'+segnoHtml2797('⚽',34*k)+'</div><div style="font-size:'+Math.round(20*k)+'px;font-weight:900;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)">'+(tit||'Ci siamo quasi')+'</div>';
   host.appendChild(d);return d;}catch(_e){return null;}}/* .995: un fondo del tutto opaco farebbe saltare la tela che sta sotto al compositore del browser, e la resa che prepara i materiali scivolerebbe a scena aperta (stesso motivo del «nero, non trasparente» del giro 1029) */
 function _viaSchermo2756(d,subito){try{if(!d||!d.parentNode)return;if(subito){d.parentNode.removeChild(d);return;}d.style.transition='opacity .35s ease-out';d.style.opacity='0';setTimeout(()=>{try{if(d.parentNode)d.parentNode.removeChild(d);}catch(_e){}},420);}catch(_e){}}
-function _dati1175a(nome){const c=_col1175a();const k=Math.floor(Date.now()/4000);return{c,chiaro:_g2756()?"rgba(255,255,255,.75)":null,tit:_TIT1175a[nome]||"Ci siamo quasi",tip:_TIP1175a[k%_TIP1175a.length],fondo:_g2756()?_attesa2797(_TIT1175a[nome],_fondo2756(_col2756())):'radial-gradient(circle at 50% 36%,'+c+'38 0%,#050814 68%)'+((typeof window!=='undefined'&&window.__CPM_NO_G1201)?'':',#050814')};}/* [giro 1201 · PO-1427 · prova-sito] lo sfondo dell'attesa e' OPACO (giro 196: «dietro non si vede niente»): il centro del cerchio colorato era trasparente al 78% e sotto si leggeva «Si accendono i riflettori» del velo dell'ingresso (7-8 s con la rete del telefono, foto di Antonio 22/12 00:10). Ora il cerchio sta su un fondo pieno. Rosso __CPM_NO_G1201 */
+function _dati1175a(nome){const c=_col1175a();const k=Math.floor(Date.now()/4000);return{c,chiaro:_g2756()?"rgba(255,255,255,.75)":null,tit:_TIT1175a[nome]||"Ci siamo quasi",tip:_TIP1175a[k%_TIP1175a.length],fondo:_g2756()?_attesa2797(_TIT1175a[nome],_fondo2756(_col2756()),null,_g3225()&&2):'radial-gradient(circle at 50% 36%,'+c+'38 0%,#050814 68%)'+((typeof window!=='undefined'&&window.__CPM_NO_G1201)?'':',#050814')};}/* [giro 1201 · PO-1427 · prova-sito] lo sfondo dell'attesa e' OPACO (giro 196: «dietro non si vede niente»): il centro del cerchio colorato era trasparente al 78% e sotto si leggeva «Si accendono i riflettori» del velo dell'ingresso (7-8 s con la rete del telefono, foto di Antonio 22/12 00:10). Ora il cerchio sta su un fondo pieno. Rosso __CPM_NO_G1201 */
 /* versione React (la partita, src/15): stesse scritte, stessi colori */
 function AttesaScena1175a({nome,pct,sotto,marca}){_css1175a();const d=React.useMemo(()=>_dati1175a(nome),[nome]);const p=Math.round((pct||0)*100);
   return<div data-att1175a="" data-cpm={marca} style={{position:"absolute",inset:0,background:d.fondo,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:typeof _quadri2797==="function"&&_quadri2797()?"flex-end":"center",zIndex:42,padding:typeof _quadri2797==="function"&&_quadri2797()?"0 26px 9%":"0 26px",textAlign:"center"}}>
@@ -6079,22 +6081,25 @@ function buildHLTimeline(hl,o){
     set('DEF1',GX-13,tgt[1]+_sg364*2); set('DEF2',GX-12,tg2[1]-_sg364*2); set('DEF3',sx+7,yIn(3));
     const mid=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
     const f1=mid(A[fin],tgt,0.45),f2=mid(A[fin],tgt,0.78),s1=mid(A.MATE3,tg2,0.45),s2=mid(A.MATE3,tg2,0.8);
-    B('carry',1.15,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+9,sy+(yW-sy)*0.6,true),mv('DEF3',sx+11,yIn(2.5)),mv(fin,f1[0],f1[1],true),mv('MATE3',s1[0],s1[1],true),mv(sp,sx+9,yIn(10),true)]);
-    B('beat',0.80,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',xC,yW,true),mv('DEF3',xC-3,yIn(4)),mv(fin,f2[0],f2[1],true),mv('MATE3',s2[0],s2[1],true),mv(sp,xC-7,yIn(11),true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2.5),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2.5)]);
+    /* [giro 3203 PO-3430, rosso __CPM_NO_G3203] chi e' gia' vicino al fondo ha poca strada: camminava 2 s per 3 u accanto al pallone prima di crossare. Il tempo segue la strada. */
+    const _k3203=(typeof window!=='undefined'&&window.__CPM_NO_G3203)?1:clamp(Math.hypot(xC-sx,(yW-sy)*0.62)/13,0.5,1);
+    B('carry',1.15*_k3203,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+9,sy+(yW-sy)*0.6,true),mv('DEF3',sx+11,yIn(2.5)),mv(fin,f1[0],f1[1],true),mv('MATE3',s1[0],s1[1],true),mv(sp,sx+9,yIn(10),true)]);
+    B('beat',0.80*_k3203,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',xC,yW,true),mv('DEF3',xC-3,yIn(4)),mv(fin,f2[0],f2[1],true),mv('MATE3',s2[0],s2[1],true),mv(sp,xC-7,yIn(11),true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2.5),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2.5)]);
     B('cross',0.55,{from:'HERO',to:{pt:tgt},kind:'cross'},[mv(fin,tgt[0],tgt[1],true),mv('MATE3',tg2[0],tg2[1],true),mv('DEF1',tgt[0]+1,tgt[1]+_sg364*2),mv('DEF2',tg2[0]+1,tg2[1]-_sg364*2)]);
     B('control',0.18,{from:{pt:tgt},to:fin,kind:'carry'},[]);
     concl(fin,headerFinish?'header':'shot');
     _m364={fin,sp,due:'MATE3',tgt:tgt.slice(),tg2:tg2.slice(),sg:_sg364,yW,xC};
   } else if(pat==='NEAR_POST_CROSS'||pat==='FAR_POST_CROSS'||pat==='CUTBACK'){// CROSS: conduzione, 1v1, cross, inserimenti, marcature, conclusione
+    const _n3203=typeof window!=='undefined'&&!!window.__CPM_NO_G3203;
     set('MATE1',sx+6,clamp(sy+side*4,6,94)); set('MATE2',sx+10,clamp(sy-side*8,6,94));
     set('DEF1',sx+12,clamp(sy-side*2,6,94)); set('DEF2',sx+14,clamp(sy-side*6,6,94)); set('DEF3',sx+6,clamp(sy+side*9,6,94));
     B('carry',0.40,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+10,clamp(sy+side*11,6,94),true),mv('DEF3',sx+11,clamp(sy+side*10,6,94))]);
     if(_tre775){/* [7.775.1] scambio corto sulla fascia prima del cross, con il compagno che NON rifinisce: usare il rifinitore lasciava la giocata a due uomini (misurato: cross ancora a 2) */
       const _spalla=(pat==='FAR_POST_CROSS')?'MATE1':'MATE2';
       B('scambio',0.30,{from:'HERO',to:_spalla,kind:'pass'},[mv('HERO',sx+13,clamp(sy+side*12,6,94),true)]);
-      B('ritorno',0.30,{from:_spalla,to:'HERO',kind:'give'},[]);
+      B('ritorno',0.30,{from:_spalla,to:'HERO',kind:'give'},_n3203?[]:[mv('HERO',sx+15,clamp(sy+side*12,6,94),true)]);/* [giro 3203] ricevuto il ritorno crossa quasi di prima: restava fermo sul pallone quasi un secondo */
     }
-    B('beat',0.30,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',sx+15,clamp(sy+side*12,6,94),true),mv('DEF3',sx+13,clamp(sy+side*9,6,94))]);
+    B('beat',(_tre775&&!_n3203)?0.10:0.30,{from:'HERO',to:'HERO',kind:'dribble'},[mv('HERO',sx+15,clamp(sy+side*12,6,94),true),mv('DEF3',sx+13,clamp(sy+side*9,6,94))]);
     const tgt=pat==='FAR_POST_CROSS'?[GX-9,clamp(GY-side*12,18,82)]:pat==='CUTBACK'?[GX-16,clamp(GY+side*3,18,82)]:[GX-6,clamp(GY+side*6,18,82)];
     const fin=pat==='FAR_POST_CROSS'?'MATE2':'MATE1';
     B('cross',0.55,{from:'HERO',to:{pt:tgt},kind:'cross'},[mv(fin,tgt[0],tgt[1],true),mv('DEF1',tgt[0]+1,tgt[1]+side*2),mv('DEF2',tgt[0]+1,tgt[1]-side*2)]);

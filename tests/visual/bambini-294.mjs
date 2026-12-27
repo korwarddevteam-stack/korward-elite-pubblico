@@ -13,7 +13,10 @@
    «Salta ingresso»: il braccio di prova (peso di camminata dopo il salto) e' stato tolto: verde e rosso davano entrambi 1,0 (i bambini
    camminavano ancora al momento del salto) e non distingueva nulla; il salto e' coperto da ingresso-285/walkout-fermi-197.
    VERDE: soglie rispettate con >= 20 bambini e >= 200 letture. ROSSO (__CPM_NO_BIMBI294): spostamento > 0,2 u oppure clip calma <= 70%
-   il guardiano deve accorgersene. Uso: node bambini-294.mjs */
+   il guardiano deve accorgersene.
+   [giro 3220 · PO-3447] L'INGRESSO E' QUELLO CON L'INNO (__CPM_TIPO206 = 'europea'). Nella partita normale l'ingresso si chiude 2 s dopo l'ultimo
+   arrivo, cioe' quanto l'assestamento: le ultime sei coppie non si potevano mai giudicare (16 bambini su 22, il guardiano ne vuole 20). Con
+   l'inno le squadre restano schierate 7 s in piu'; arrivo e fermata dei bambini passano dallo stesso codice. I due bracci girano insieme. Uso: node bambini-294.mjs */
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-194-primavera-w38.json', import.meta.url)));
@@ -21,7 +24,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const ASSESTA = 2.0, DEG = 180 / Math.PI;
 async function braccio(rosso, salta) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALKTEST74 = 1; if (r) window.__CPM_NO_BIMBI294 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
+  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_WALKTEST74 = 1; window.__CPM_TIPO206 = 'europea'; if (r) window.__CPM_NO_BIMBI294 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [save, rosso]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -63,7 +66,7 @@ async function braccio(rosso, salta) {
   for (const k of ['spostMax', 'vMax', 'rotMax', 'legMax']) out[k] = +out[k].toFixed(3);
   return out;
 }
-const v = await braccio(false, false), r = await braccio(true, false);
+const [v, r] = await Promise.all([braccio(false, false), braccio(true, false)]);
 console.log('VERDE:', JSON.stringify(v)); console.log('ROSSO (__CPM_NO_BIMBI294):', JSON.stringify(r));
 const okV = v.bambini >= 20 && v.letture >= 200 && v.spostMax <= 0.02 && v.vMax <= 0.05 && v.rotMax <= 0.5 && v.quota >= 0.95 && v.legMax <= 12;
 const okR = r.letture >= 100 && (r.spostMax > 0.2 || r.quota <= 0.70);
