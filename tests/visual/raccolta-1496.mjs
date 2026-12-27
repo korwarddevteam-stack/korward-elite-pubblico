@@ -6,6 +6,8 @@
    va dritto e scatta. Testimone __CPM_G1496 {chiave: {d0 (distanza iniziale), t (secondi di scena per arrivare a 1,25 u), arr, dmin}}.
    Partita vera (salvataggio S12, pilota automatico «last», corpi accesi, teatro e costruzione accesi), semi CPM_SEMI (default 113),
    primi CPM_MAXHL highlight (default 3).
+   [giro 3123 PO-3350] Il testimone scrive l'arrivo al primo fotogramma DOPO, a passi di 0,05 s di scena: 1,0 s vero si legge 1,05 (due corse su due il
+   27/12, 1,65 u di strada da fermo). Si legge il limite con quel passo in piu'; il rosso resta oltre 1,5 s.
    VERDE: ogni raccolta partita entro 6 u arriva (arr) in al piu' 1,0 s di scena (almeno una, o non giudicato).
    ROSSO (window.__CPM_NO_G1496, la guida di prima): almeno una non arriva o ci mette piu' di 1,5 s. Esce 0 solo con verde verde E rosso rosso.
    USO: CPM_CHROME=/opt/pw-browsers/chromium node raccolta-1496.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1) */
@@ -17,7 +19,7 @@ const SEMI = (process.env.CPM_SEMI || '113').split(',').map(Number), MAXHL = +(p
 const srv = await startServer(); const b = await launchBrowser();
 
 async function gioca(sd, rosso) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } });
+  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 });
   const page = await ctx.newPage(); await installCdnRoutes(page);
   const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
@@ -46,7 +48,7 @@ function braccio(rosso) { return (async () => { const tutti = []; let hl = 0, er
   for (const k in r.W) tutti.push(Object.assign({ sd, k }, r.W[k])); }
   const nome = rosso ? 'ROSSO' : 'VERDE', vicine = tutti.filter(e => e.d0 != null && e.d0 <= 6);
   console.log(`${nome}: highlight ${hl} · errori ${err} · raccolte ${JSON.stringify(tutti)}`);
-  const pronte = vicine.filter(e => e.arr && e.t <= 1.0).length, lente = vicine.filter(e => !e.arr || e.t > 1.5).length;
+  const pronte = vicine.filter(e => e.arr && e.t <= 1.05 + 1e-6).length, lente = vicine.filter(e => !e.arr || e.t > 1.5).length;
   const ok = rosso ? lente >= 1 : (vicine.length >= 1 && pronte === vicine.length);
   console.log(`${nome}: raccolte vicine ${vicine.length} · arrivate entro 1 s ${pronte} · lente o mai arrivate ${lente} → ${ok ? 'come atteso' : (vicine.length ? (rosso ? 'il rosso non si vede' : 'raccoglitore lento') : 'NON GIUDICATO')}`);
   return ok; })(); }

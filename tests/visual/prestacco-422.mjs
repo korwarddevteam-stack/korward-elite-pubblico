@@ -54,6 +54,9 @@ async function main() {
     /* [giro 473] testimone vuoto (gi108 TARDI nel braccio lento: la pagina non ha prodotto il testimone, la scena non e' stata giocata) = la
        scena si ripete, fino a 2 volte, DICHIARANDOLO con fase e tempo di scena; se resta vuota esce «non giudicata» = rosso. */
     let r = await run(), rip = 0; while (r.err && rip < 2) { rip++; console.log(`   ripeto gi${L.gi} a${L.k} (${rip}/2): testimone vuoto · fase ${r.diag ? r.diag.ph : '?'} · tempo di scena ${r.diag ? r.diag.scenet : '?'} s`); r = await run(); } r.rip = rip;
+    /* [giro 3123 PO-3350] braccio LENTO: con fotogrammi da piu' di un secondo l'arco del colpo a volte non fa in tempo a partire entro la registrazione
+       (GitHub 52039952540, gi48: 1 scena su 5, le altre 4 dentro le soglie). La scena non giudicata si ripete, fino a 2 volte; una misurata mai. */
+    if (LENTO) for (let q = 0; q < 2 && !r.err && giudica(r).some(x => /mai partito/.test(x)); q++) { console.log(`   ripeto gi${L.gi} a${L.k} (${q + 1}/2): l'arco del colpo non e' partito`); r = await run(); r.rip = q + 1; }
     /* [giro 3031] la provocazione 473 scatta solo se un fotogramma d'esito cade prima del montaggio del gesto, e oggi capita una volta su tre: la scena si ripete, fino a 3 volte */
     if (L.esulta) for (let q = 0; q < 3 && !r.err && !(r.pv473 >= 1); q++) { r = await run(); r.rip = q + 1; }
     r.tipo = L.tipo; r.prova = L.prova; out.push(r); } };
