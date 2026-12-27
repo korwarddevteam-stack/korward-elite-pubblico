@@ -34,3 +34,4 @@ I volti di oggi non aprono la bocca; il figlio ha un'espressione un po' seria. N
 - La lista a due colonne ha un fondo scuro (solo dopo il salotto).
 - Filmato: `video-3246.mjs` (orologio finto, un passo per fotogramma: i movimenti hanno la velocita' vera anche sul banco lento).
 - Suono non ascoltato sul banco (nessun audio nelle prove): si giudica sul telefono.
+- Ritocchi: con i genitori l'abbraccio sta davanti al divano (le gambe del padre non ci entrano piu'), il padre e' di fianco e i tre visi si vedono sempre; pelle della madre tarata per il suo modello (`resa3246`): guance da 166,111,96 (grigia) a circa quelle del padre.

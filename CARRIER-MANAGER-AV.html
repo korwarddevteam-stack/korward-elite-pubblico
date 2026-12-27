@@ -89483,7 +89483,7 @@ function donna2570(scene,g,o){const T=THREE;if(!g||!g.scene||!T.SkeletonUtils)re
   R.sguardo=[0,0];R.posa=(t)=>{const qg=gr.getWorldQuaternion(new T.Quaternion()),Y=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0).applyQuaternion(qg);for(const [b,q0,n] of R.base){b.quaternion.copy(q0);}
     const gi=(b,ax,a)=>{if(!b||!a)return;b.updateWorldMatrix(true,false);const pw=b.parent.getWorldQuaternion(new T.Quaternion()).normalize(),q=new T.Quaternion().setFromAxisAngle(ax.clone().applyQuaternion(pw.clone().invert()),a);b.quaternion.premultiply(q).normalize();};
     gi(B.spine2,X,0.008*Math.sin(t*1.5));const s=R.sguardo,Xs=X.clone().applyAxisAngle(Y,s[0]);/* si china attorno all'asse del viso gia' girato */gi(B.neck,Y,s[0]*0.4);gi(B.neck,Xs,s[1]*0.4);gi(B.head,Y,s[0]*0.6+0.02*Math.sin(t*0.7));gi(B.head,Xs,s[1]*0.6+0.012*Math.sin(t*0.9+1));};
-  if(o.nome&&typeof aspettoFigurina225==='function'){const asp=o.eta3246?o.eta3246(volto2570(o.nome)):volto2570(o.nome);if(asp){R.fig=asp.n;R.asp=asp;const e=tingiAttoreFigura948(av,asp,lista,(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_RESA2570)||RESA2570[o.scena]||RESA2570.mare2570);R.tinta=e;}}
+  if(o.nome&&typeof aspettoFigurina225==='function'){const asp=o.eta3246?o.eta3246(volto2570(o.nome)):volto2570(o.nome);if(asp){R.fig=asp.n;R.asp=asp;const e=tingiAttoreFigura948(av,asp,lista,(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_RESA2570)||o.resa3246||RESA2570[o.scena]||RESA2570.mare2570);R.tinta=e;}}
   _stoffa2570(av,V,lista,tr);try{R.sorriso=sorrideDonna2570(av);}catch(_e){}
   return R;}
 const RESA2570={mare2570:[216,163,113],nozze2571:[216,165,118]};/* tarate con tests/visual/tara-2570.mjs su cinque carnagioni: tinta entro 1,5 gradi */
@@ -91212,13 +91212,13 @@ function rughe3246(av,lista){try{av.traverse(o=>{if(!o.isMesh)return;const f=m=>
     const t=new THREE.CanvasTexture(c),q=m.map;t.flipY=q.flipY;t.encoding=q.encoding;t.wrapS=q.wrapS;t.wrapT=q.wrapT;t.anisotropy=q.anisotropy||1;const n=m.clone();n.map=t;n.needsUpdate=true;if(lista)lista.push(t,n);return n;};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);});}catch(_e){}}
 /* L'ABBRACCIO: lui e lei petto a petto di tre quarti, i visi verso la camera, le mani di lui sulla schiena di lei e quelle di lei sulle sue spalle; il padre dietro li stringe tutti e due.
    u = secondi dello stacco: nel primo mezzo secondo si vanno incontro, poi si cullano appena */
-function stretti3246(X,u,dt,t){const {e,d,pa,mE,mP}=X,V=THREE.Vector3,q=_liscia3246(u,0,0.5),al=-1.22+0.05*Math.sin(u*1.7),F=new V(Math.sin(al),0,Math.cos(al)),L=new V(Math.cos(al),0,-Math.sin(al)),C=new V(0.03+0.018*Math.sin(u*1.7),0,0.12),gap=0.30+0.42*(1-q),pt=(o,f,l,y)=>new V(o.x+F.x*f+L.x*l,y,o.z+F.z*f+L.z*l),w=(l,y,f)=>[L.x*l+F.x*f,y,L.z*l+F.z*f];
+function stretti3246(X,u,dt,t){const {e,d,pa,mE,mP}=X,V=THREE.Vector3,q=_liscia3246(u,0,0.5),al=-1.22+0.05*Math.sin(u*1.7),F=new V(Math.sin(al),0,Math.cos(al)),L=new V(Math.cos(al),0,-Math.sin(al)),C=new V(0.03+0.018*Math.sin(u*1.7),0,X.pa?0.34:0.12),gap=0.30+0.42*(1-q),pt=(o,f,l,y)=>new V(o.x+F.x*f+L.x*l,y,o.z+F.z*f+L.z*l),w=(l,y,f)=>[L.x*l+F.x*f,y,L.z*l+F.z*f];
   const pe=pt(C,-gap/2,0,0),pd=pt(C,gap/2,-0.055,0);const hs=spalla2570(e.av);
   if(d){d.siedi(false);d.av.position.set(pd.x,0,pd.z);d.av.rotation.y=al+Math.PI;d.av.updateMatrixWorld(true);/* il viso di lei: appoggiato, girato verso la camera */d.sguardo[0]=-0.95*q;d.sguardo[1]=0.10*q;d.posa(t);
     const y=hs+0.045;for(const l of ['l','r']){const s=l==='l'?1:-1;d.braccio(l,[s*0.135,y-0.02*(s>0?1:0),0.27+0.03*q],[s*1,-0.55,0.1]);d.palmo(l,w(s*0.72*q,-0.10,-0.75),w(s*0.6,0.30,0.6));}}
   if(e){e.siedi(false);e.av.position.set(pe.x,X.SY,pe.z);e.av.rotation.y=al;e.mani.length=0;if(d)for(const [l,s,y] of [['l',1,1.13],['r',-1,1.22]]){const m=mE[l];m.w.copy(pt(pd,(s>0?0.045:-0.045)*q,s*(s>0?0.205:0.165),y));m.a=w(-s*0.30,s>0?0.12:0.05,0.95);m.c=w(0,1,-0.1);m.p=w(s*1,-0.75,-0.25);e.mani.push(m);}
     e.guarda=X.GU.set(C.x-0.75,1.40,1.25);e.forza=0.75;e.passo(dt,t);}
-  if(pa){const px=C.x-0.12;pa.av.position.set(px,pa.av.position.y,C.z-0.40-0.25*(1-q));pa.av.rotation.y=0.02;pa.mani.length=0;const a=mP.l,b=mP.r;{const o=pt(pe,-0.150,0,1.34);a.w.set(o.x,o.y,o.z-0.09);a.a=[-0.10,-0.25,0.95];a.c=[0.1,1,0.25];a.p=[1,-0.5,-0.1];}{const o=pt(pd,0.150,0,1.27);b.w.set(o.x,o.y,o.z-0.09);b.a=[0.10,-0.25,0.95];b.c=[-0.1,1,0.25];b.p=[-1,-0.5,-0.1];}if(q>0.3)pa.mani.push(a,b);pa.guarda=X.GP.set(C.x,1.42,1.0);pa.forza=0.8;pa.passo(dt,t);}}
+  if(pa){/* il padre arriva di fianco, alle spalle di lui: davanti al divano e col viso libero fra tutti e tre */pa.av.position.set(C.x+0.47+0.25*(1-q),pa.av.position.y,C.z-0.16);pa.av.rotation.y=-0.72;pa.mani.length=0;const a=mP.l,b=mP.r;{const o=pt(pe,-0.03,0.265,1.24);a.w.set(o.x,o.y,o.z);a.a=[-0.85,0.05,0.35];a.c=[0,1,0];a.p=[1,-0.8,0.2];}{const o=pt(pe,-0.10,-0.10,hs+0.055);b.w.set(o.x,o.y,o.z);b.a=[-0.80,-0.20,0.45];b.c=[0.45,0.1,0.85];b.p=[-0.3,-0.9,-0.6];}if(q>0.3)pa.mani.push(a,b);pa.guarda=X.GP.set(C.x-0.35,1.45,1.0);pa.forza=0.8;pa.passo(dt,t);}}
 /* dal divano in piedi in un attimo: si parte dalla posa seduta e si arriva a quella dell'esultanza */
 function scatta3246(u3,giu,k){if(k>=1||!giu)return;for(const [b,q,p] of giu.posa){b.quaternion.slerp(q,1-k);b.position.lerp(p,1-k);}u3.av.position.lerp(giu.pos,1-k);u3.av.updateMatrixWorld(true);}
 /* i fuochi e i lampi sulla citta': arrivano col boato della strada */
@@ -91237,14 +91237,14 @@ function montaSalotto3246(S,{player,sc,ctl}){const {T,scene,stato,cam,renderer}=
   carica2570({donna:true,donna2:fam.genitori,clip:true,bimbo:fam.figlio&&fam.figlio.anni>=2}).then(q=>{if(!S.vivo()||!q.pkg){stato.errore=stato.errore||'corpi';return;}const K=kitCG489(new Map()),sc3='salotto3246';
     /* prima chi si guarda di piu': tu, lei, il CT, il padre, il figlio */
     e=uomo2570(scene,q.pkg,K,oe={x:0.20,z:0,ry:-0.16,avatarId:p.avatarId||0,nome:p.name||'eroe',scena:sc3,ruolo:'eroe',abito:{stile:'felpa',shirt:'#8ea0b4',c2:'#6d8097',camicia:'#ffffff',pantaloni:'#2b3444',scarpe:'#ecebe6'}});
-    const f=fam.genitori&&q.f2?q.f2:q.f1;if(f)d=donna2570(scene,f,{scena:sc3,x:-0.170,z:0.11,ry:0.46,h:1.67,nome:fam.lei.nome,lista:S.lista,eta3246:fam.genitori&&q.f2?capelliMamma3246:null,vestito:fam.genitori?{colore:'#7d5a78',gonna:'#7d5a78',largo:0.25}:{colore:'#c4604f',gonna:'#c4604f',motivo:['#f3d9c0','#e9b9a0'],largo:0.26}});
+    const f=fam.genitori&&q.f2?q.f2:q.f1;if(f)d=donna2570(scene,f,{scena:sc3,x:-0.170,z:0.11,ry:0.46,h:1.67,nome:fam.lei.nome,lista:S.lista,eta3246:fam.genitori&&q.f2?capelliMamma3246:null,/* il modello della mamma ha la trama della pelle piu' scura e spenta: con la taratura della compagna usciva grigia */resa3246:fam.genitori&&q.f2?[197,134,95]:null,vestito:fam.genitori?{colore:'#7d5a78',gonna:'#7d5a78',largo:0.25}:{colore:'#c4604f',gonna:'#c4604f',motivo:['#f3d9c0','#e9b9a0'],largo:0.26}});
     if(d&&fam.genitori&&q.f2)rughe3246(d.av,S.lista);
     ct=uomo2570(scene,q.pkg,K,{x:0,z:ZS3246,ry:0,h:1.80,nome:sc.ct,tipo:'mister',scena:sc3,ruolo:'mister',vesti:1,abito:{shirt:sc.col,c2:sc.col2,pantaloni:'#1c2430',scarpe:'#e9ecef'},t:1.0});
     if(fam.padre)pa=uomo2570(scene,q.pkg,K,op={x:-0.66,z:-1.52,ry:0.10,h:1.78,nome:fam.padre.nome,tipo:'mister',scena:sc3,ruolo:'padre',abito:{stile:'maglione',shirt:'#3f5873',c2:'#3f5873',pantaloni:'#b9a582',camicia:'#f2efe8',scarpe:'#5a4030'},t:1.2});
     if(fam.figlio&&fam.figlio.anni>=2){const h=stato.altoB=Math.min(1.50,0.78+fam.figlio.anni*0.065);b=bimbo2570(scene,q.pkg,q.pkgB,K,ob={x:0.80,z:0.18,ry:-0.10,h,seme:(p.name||'x')+'|'+(fam.compagna||''),pelle:pelleFiglio2570(p,fam.compagna),capelli:((d&&d.asp)||{}).hair,clips:q.clips,clip:'rohr-standing-clapping',vel:0.3,fermo:1,papa:new T.Vector3(0.2,1.7,0.3),guarda:TV.clone()});}
     else if(fam.figlio){car=carrozzina2570(T,'#38587a');car.position.set(0.95,0,0.45);car.rotation.y=0.3;casa.G.add(car);/* la culla si vede: la camera della festa e dell'abbraccio si sposta un poco verso di lei */}
     if(e)siede3246(e,q.clips,0.27,-0.05);if(d)d.alta3246=fam.genitori?1:0;if(d)siedeLei3246(d,scene,-0.27,0.06);
-    DX3246.v=fam.figlio?0.26:0;if(pa)DX3246.v=0.20;DX3246.b=b?0.24:0;DX3246.c=b?0.16:0;
+    DX3246.v=fam.figlio?0.26:0;if(pa)DX3246.v=0.20;DX3246.b=b?0.24:0;DX3246.p=pa?1:0;DX3246.c=b?0.16:0;
     for(const u of [e,d,b,pa])if(u&&u.av)inCasa.push(u.av);if(ct)inStudio.push(ct.av);
     if(ct){cgCorporatura(ct.av,{girth:0.92});/* il foglio della lista: lo tiene con due mani, lo guarda mentre legge e sul tuo nome alza gli occhi */const fo=new T.Mesh(new T.PlaneGeometry(0.21,0.297),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:0.9,map:foglio3246(S.tela,sc)}));fo.position.set(0,FO[1],ZS3246+FO[2]);fo.rotation.x=FO[3];stu.G.add(fo);fo.position.z=FO[2];ct.foglio=fo;
       for(const l of ['l','r']){const s=l==='l'?1:-1;ct.mani.push({l,w:new T.Vector3(s*0.165,FO[1]-0.065,ZS3246+FO[2]-0.035),a:[-s*0.72,0.45,0.50],c:[-s*0.25,0.75,-0.35],p:[s*0.9,-0.7,-0.35]});}ct.guarda=new T.Vector3();ct.forza=0.75;}
@@ -91273,7 +91273,7 @@ function montaSalotto3246(S,{player,sc,ctl}){const {T,scene,stato,cam,renderer}=
     const C=REGIA3246[k](u,din),f=C[6]||47;M.camA=M.camB=[C[0],C[1],C[2]];M.guarda=[C[3],C[4],C[5]];if(cam.aspect<0.62&&Math.abs(cam.fov-f)>0.01){cam.fov=f;cam.updateProjectionMatrix();}};
   return M;}
 /* le inquadrature: [x,y,z, guarda x,y,z, ottica] col tempo dello stacco u (secondi) e la sua durata d */
-const DX3246={v:0,b:0,c:0};/* col figlio o la culla il quadro si allarga verso destra */
+const DX3246={v:0,b:0,c:0,p:0};/* col figlio o la culla il quadro si allarga verso destra */
 const REGIA3246={
   salotto:(u,d)=>{const e=u/d;return [0.05,1.80-0.06*e,-2.75+0.30*e,0,1.02,2.6,56];},
   visi:(u,d)=>{const e=u/d;return [0.10+DX3246.b,1.32,3.05-0.45*e+DX3246.b*2.2,-0.02+DX3246.b,0.98,-0.7,46];},
@@ -91282,7 +91282,7 @@ const REGIA3246={
   nome:(u,d)=>[0,1.60,ZS3246+2.05-0.12*Math.min(1,u/d),0,1.42,ZS3246,40],
   sente:(u,d)=>{const e=u/d;return [0.10,1.22,1.62-0.10*e,0.10,1.13,-0.6,44];},
   festa:(u,d)=>{/* la camera sta giu' con lui e lo segue nello scatto, a mano */const e=u/d,k=_liscia3246(u,0.02,0.42),q=0.022*Math.exp(-u*0.9);return [-0.20+0.22*e+DX3246.v+q*Math.sin(u*31),0.95+0.25*k+q*Math.sin(u*27+1),2.65+0.65*k-0.12*e+DX3246.v,0.06+DX3246.v*1.1+q*Math.sin(u*23+2),1.02+0.26*k+q*Math.cos(u*29),0,48];},
-  abbraccio:(u,d)=>{/* gira piano attorno a loro e si stringe */const e=_liscia3246(u,0,d);return [0.62-0.80*e+DX3246.c,1.50,2.35-0.55*e*(DX3246.c?0.2:1)+DX3246.c*3,0.02+DX3246.c*0.9,1.27,0,44];}};
+  abbraccio:(u,d)=>{/* gira piano attorno a loro e si stringe */const e=_liscia3246(u,0,d),p=DX3246.p;return [0.62-(p?0.62:0.80)*e+DX3246.c+0.10*p,1.50,2.35-0.55*e*(DX3246.c?0.2:1)+DX3246.c*3+0.72*p,0.02+DX3246.c*0.9+0.08*p,1.27,0.22*p,44];}};
 /* gli stacchi e le durate (secondi); la diretta dura quanto serve a leggere i reparti fino al tuo */
 function stacchi3246(sc){const g=(sc&&sc.gruppi)||[],i=Math.max(0,g.findIndex(x=>x.l.some(y=>y.eroe))),j=g[i]?Math.max(0,g[i].l.findIndex(y=>y.eroe)):0;return {i,j,L:[['salotto',2.4],['visi',2.5],['tv',0.45+i*1.2+j*0.4+0.5],['teso',1.9],['nome',1.15],['sente',1.5],['festa',2.0],['abbraccio',4.0]]};}
 function SalottoStage3246({player,sc,ctl}){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_ROMPI3246)throw new Error('3246 rotta');return <Palco2570 nome="salotto3246" monta={S=>montaSalotto3246(S,{player,sc,ctl})} durata={20000} sfondo="#070d18"/>;}
