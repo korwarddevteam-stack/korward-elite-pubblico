@@ -84,7 +84,7 @@ async function giocaCarriera(nome, prof) {
   if (process.env.CPM_ETA) prof = { ...prof, eta: +process.env.CPM_ETA };
   if (process.env.CPM_OVR) prof = { ...prof, ovr: +process.env.CPM_OVR };
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
-    club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
+    club: cl, stats: STATS(prof.ovr), form: 70, coachTrust: 60, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
   if (process.env.CPM_CONTR != null && player.contract) { player.contract = { ...player.contract, duration: +process.env.CPM_CONTR, expiresAtSeason: +process.env.CPM_CONTR + (+process.env.CPM_SEASON0 || 1) - 1 }; }
   if (process.env.CPM_POS) player.position = process.env.CPM_POS;
