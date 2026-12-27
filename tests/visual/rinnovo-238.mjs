@@ -74,7 +74,7 @@ async function stagione(rosso) {
        «la partita chiave è questa settimana: giocala qui sotto»: due partite chiave in settimane di fila sono la norma. Il guardiano si
        arrendeva li' (stagione ferma alla 27 o alla 37): ora fa quello che dice il gioco, simula la partita dalla Home e riprende. Se la
        settimana non avanza dopo tre tentativi il blocco e' vero e si dichiara. */
-    if (st.motivo && /partita chiave è questa settimana/.test(st.motivo)) {
+    if (st.motivo && /partita chiave è questa settimana|prima gioca questa partita/.test(st.motivo)) {
       let avanti = false; for (let k = 0; k < 3 && !avanti; k++) { await simulaChiave(page); const s2 = await stato(page); avanti = s2.w > st.w || s2.s > st.s; }
       chiaviHome++; if (avanti) continue; fermate['partita chiave non simulabile'] = 1; break; }
     let preso = false; for (let k = 0; k < 6 && !preso; k++) { preso = await clicca(page, '[data-cpm="salta163-tasto"]'); if (!preso) { await chiudiRiepilogo(page); await sleep(400); if (k >= 1) { /* una finestra col velo (es. «Il mister ti cerca») copre il tasto: si risponde come il giocatore, con la prima scelta */ if (await richiamo(page, visti)) continue; await page.evaluate(() => { const v = document.querySelector('.cpm-velo150'); const b = v && [...v.querySelectorAll('button')].find(x => !x.disabled); if (b) b.click(); }); } await sleep(600); } }

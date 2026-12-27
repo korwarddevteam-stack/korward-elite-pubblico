@@ -31,7 +31,7 @@ const SOGGETTI = [29, 3, 5, 9, 12, 15, 32, 6, 773, 273];
 const S = { corr: 0.75, de: 12, pelleLato: 8, barbaSi: 8, barbaNo: 3, capelli: 10, cucitura: 14, riquadro: 50, gradino: 2.6 };
 /* [giro 474] soglie dei cinque difetti, fissate DOPO la misura dei due bracci (verde = codice 474 · rosso = window.__CPM_NO_G474, cioe' il codice del 470), a meta' strada:
    D1 sommita' coi capelli (frazione dei punti in cima piu' vicini ai capelli che alla pelle, chi ha capelli in cima nella figurina): verde 0,85-1 · rosso 0,016 (mister 1) → ≥ 0,5
-   D2 chiazze color pelle dentro la chioma (% della chioma vista, davanti e a ±50°, chi ha contrasto capelli/pelle ≥ 30): verde 0,35-1,62 · rosso 2,19 (barba folta) 2,57 (baffi) → ≤ 1,9
+   D2 chiazze color pelle dentro la chioma (% della chioma vista, davanti e a ±50°, chi ha contrasto capelli/pelle ≥ 30): verde 0,35-1,62 · rosso 2,19 (barba folta) 2,57 (baffi) → ≤ 1,9 · [giro 2964] senza il contorno della testa: verde 0-0,02 · rosso 474 fino a 1,6 → ≤ 0,5
       gradini dell'attaccatura (mm di scarto dal bordo liscio, non ricci): verde 0,05-1,18 · rosso fino a 1,59 (mister 2) e 3,72 (mister 1) → ≤ 1,4
    D3 ricci: scuro «a toppe» (% della chioma da dietro che e' scuro largo piu' di ~3 mm): verde 20,3-23,5 · rosso 29,9-32,2 → ≤ 26,7
    D4 bordo alto della barba di lato: scarto dalla retta (mm): verde 1,33-7,7 · rosso 0,39-0,91 (tirato col righello) → ≥ 1,1
@@ -39,7 +39,7 @@ const S = { corr: 0.75, de: 12, pelleLato: 8, barbaSi: 8, barbaNo: 3, capelli: 1
       rilievo della fronte di notte (scarto % dell'ombra dal piano, rasati e stempiati): verde 5,66-5,71 · rosso 6,54-6,59 → ≤ 6,1
    Misurati ma NON giudicati (non separano i due bracci o vanno al contrario, dichiarato nel rapporto): larghezza della sfumatura della barba, dente di sega del bordo,
    salto fra caselle, ombra sotto l'arcata, ombra della bocca, ciocche per 10 cm². */
-const S4 = { cima: 0.5, chiazze: 1.9, gradAtt: 1.4, toppe: 26.7, retta: 1.1, naso: 0.84, fronte: 6.1 };
+const S4 = { cima: 0.5, chiazze: 0.5, gradAtt: 1.4, toppe: 26.7, retta: 1.1, naso: 0.84, fronte: 6.1 };
 /* [giro 478] soglie fissate DOPO la misura dei due bracci, a meta' strada (verde = riccioli di geometria e grigio corretto · rosso = window.__CPM_NO_G478):
    D6 sagoma mossa (mm): verde 1,54-1,55 · rosso 1,08-1,09 → ≥ 1,31      D6 rilievo che prende luce (%): verde 10,8-12,0 · rosso 0,48-0,60 → ≥ 5,9
    D7 grigio non caldo (saturazione della chioma del mister 1): verde 0,19 · rosso 0,327 → ≤ 0,26 */
@@ -124,7 +124,9 @@ for (const n of SOGGETTI) { if (SOLO && !SOLO.includes(n)) continue; const v = M
             const cls = new Uint8Array(W * H); /* 0 sfondo/fuori · 1 pelle · 2 capelli */ for (let y = yB; y < H; y++) for (let x = 0; x < W; x++) { const k = y * W + x; if (sfondo(I, k)) continue; cls[k] = dL(Lq, k, Lc) < dL(Lq, k, Lp) ? 2 : 1; }
             const vis = new Uint8Array(W * H), pila = []; for (let x = 0; x < W; x++) { const k = yB * W + x; if (cls[k] === 1) { vis[k] = 1; pila.push(k); } }
             while (pila.length) { const k = pila.pop(), x = k % W, y = (k / W) | 0; for (const j of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, y > yB ? k - W : -1, y < H - 1 ? k + W : -1]) if (j >= 0 && cls[j] === 1 && !vis[j]) { vis[j] = 1; pila.push(j); } }
-            for (let k = yB * W; k < W * H; k++) { if (cls[k] === 2) chioma++; else if (cls[k] === 1 && !vis[k]) isole++; }
+            /* [giro 2964] il contorno della testa non conta: li' il bordo sfumato mescola capelli e sfondo, e su capelli scuri passava per pelle (figurina 29: 287 punti su 288).  La soglia scende da 1,9 a 0,5 */
+            const orlo = k => { for (let j = -2; j <= 2; j++) for (let e = -2; e <= 2; e++) if (!cls[k + j * W + e]) return true; return false; };
+            for (let k = yB * W; k < W * H; k++) { if (cls[k] === 2) chioma++; else if (cls[k] === 1 && !vis[k] && !orlo(k)) isole++; }
             if (az !== 0) { const bordo = []; const s = az > 0 ? 1 : -1; for (let y = yB + 2; y < H; y++) { let x = s > 0 ? 0 : W - 1, visto = 0, bx = -1; for (let n = 0; n < W; n++, x += s) { const c = cls[y * W + x]; if (c === 1) visto++; else if (c === 2 && visto >= 3) { let ok = true; for (let e = 1; e <= 2; e++) if (cls[y * W + x + s * e] !== 2) ok = false; if (ok) { bx = x; break; } } else if (c === 0 && visto) break; } if (bx >= 0) bordo.push(bx); else if (bordo.length) break; }
               if (bordo.length > 14) { for (let k = 5; k < bordo.length - 5; k++) { const f = bordo.slice(k - 5, k + 6).sort((p, q) => p - q); scarti.push(Math.abs(bordo[k] - f[5]) / pxmm); } } } }
           G.chiazze = (chioma > 400 && contrasto > 0) ? +(isole / chioma * 100).toFixed(2) : null; G.gradiniAtt = scarti.length > 12 ? +(scarti.reduce((s, q) => s + q, 0) / scarti.length).toFixed(2) : null; G.gradiniAttMax = scarti.length > 12 ? +pct(scarti, 0.95).toFixed(2) : null; } cioc2764.forEach(o => { o.visible = true; });

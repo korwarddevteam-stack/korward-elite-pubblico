@@ -21,7 +21,7 @@ async function autografi(rosso) { const { ctx, page, err } = await pagina(rosso 
     const nomi = {}; for (const s of window.__SC) s.traverse(o => { if (o.isSkinnedMesh) nomi[o.name] = 1; /* la testa no: i volti si cuociono uno alla volta e arrivano in momenti diversi */ if (!o.isSkinnedMesh || o.name === 'part_00000001005' || (o.userData && o.userData.chioma470)) return; const m = [].concat(o.material)[0]; const k = o.name + '|' + geo(o.geometry) + '|' + tex(m && m.map); V[k] = (V[k] || 0) + 1; n++; });
     return { n, V, nomi: Object.keys(nomi), scene: window.__SC.size, riusi: window.__CPM_T2908, velo: window.__CPM_VELO1029 }; });
   R.err = err; await ctx.close(); return R; }
-async function ritiro(rosso) { const { ctx, page, err } = await pagina({ __CPM_DISCO502: 1, __CPM_MS2356: 800, ...(rosso ? { __CPM_NO_G2907: 1 } : {}) }, SAVE489), R = { err };
+async function ritiro(rosso) { const { ctx, page, err } = await pagina({ __CPM_DISCO502: 1, __CPM_MS2356: 800, __CPM_NO_G3013: 1/* le persone della carriera hanno il loro guardiano */, ...(rosso ? { __CPM_NO_G2907: 1 } : {}) }, SAVE489), R = { err };
   await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(1500);
   const non = page.locator('button', { hasText: /^Non ora$/ }); await non.first().click({ timeout: 1000 }).catch(() => {});
   const avvia = page.locator('button', { hasText: /Avvia Stagione/i }); R.home = (await avvia.count()) > 0;
