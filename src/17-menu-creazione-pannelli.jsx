@@ -5141,6 +5141,10 @@ function dove2797(t){t=String(t||"").toLowerCase();
 function parla2797(t,p){t=String(t||"").slice(0,90).toLowerCase();return/mister|allenatore/.test(t)?chi2797("esame",p):/procuratore|agente/.test(t)?chi2797("procuratore",p):/presidente/.test(t)?chi2797("presidente",p):chi2797("",p);}
 const DI2797={player:null},_quadri2797=()=>_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);
 /* lo stesso luogo come fondo di una schermata intera (vigilia, fine della Coppa, attesa della partita): in alto si vede, sotto le scritte e' scuro */
+/* [giro 3225 · PO-3452] il luogo disegnato a tutto riquadro, senza bande scure: per l'attesa di una scena 3D, che sta in un riquadro largo quanto lo schermo ma basso (la riunione tecnica: 384x~510).
+   Li' sfondo2797, alto il 74%, lasciava una scheda stretta in mezzo al nero. Col testo dell'attesa al centro il velo scuro serve solo in alto e in basso; sotto=1: titolo, consiglio e barra stanno in basso (attesa dei modelli), li' il velo e' piu' fitto e il
+   disegno e' largo quanto basta (a tutto schermo e' quello di sempre: ingrandirlo lasciava un terzo di cielo liscio, quadro-2797). */
+const sfondoPieno3225=(che,c,sotto,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"66 0,"+buio+"26 30%,"+buio+(sotto?"a6 52%,"+buio+"d9":"33 62%,"+buio+"8c")+" 100%),"+(sotto?"linear-gradient(180deg,transparent 400px,"+buio+" 561px),":"")+luogo2797(che,c)+(sotto?" center top/max(100%,432px) auto no-repeat,":" center 40%/cover no-repeat,")+buio;
 const sfondo2797=(che,c,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"80 0,"+buio+"40 14%,"+buio+"26 38%,"+buio+"73 58%,"+buio+" 80%),"+luogo2797(che,c)+(typeof window!=="undefined"&&window.innerWidth>=700?" center top/auto 100% repeat-x,":" center top/auto 74% no-repeat,")+buio;
 /* [giro 3088 · PO-3315, Antonio 27/12 00:05 «Non ci deve essere sempre il faccione dell'eroe mentre avanzo nell'avvio di stagione»] LA COSA DI CUI SI PARLA, al posto
    del busto: l'ombrellone dell'estate, il pullman del ritiro, i microfoni della conferenza, la maglia col tuo numero, l'urna dei sorteggi… Disegni nel codice, nei

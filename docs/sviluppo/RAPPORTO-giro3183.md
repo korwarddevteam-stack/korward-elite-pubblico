@@ -8,6 +8,6 @@ Trovato rifacendo l'esame degli scatti dopo l'unione con main 768 (spogliatoio, 
 - **Dopo:** 4,1 cm il cambio più grande in tutta la scena (rosso nella stessa corsa 22,6).
 - **Guardiano:** `npm run mani-capitano-3183` (~50 s, verde e rosso insieme).
 
-Stesso esame su altre undici scene: nello spogliatoio e nella festa il più grande è 10 cm (il brivido dell'eroe dopo il secchio, voluto); negli autografi e nella fascia i salti sono di tutti i corpi nello stesso fotogramma (il cambio di scena, non ricontrollato fotogramma per fotogramma).
+Stesso esame su altre undici scene: nello spogliatoio e nella festa il più grande è 10 cm (il brivido dell'eroe dopo il secchio, voluto); negli autografi e nella fascia i salti sono di tutti i corpi nello stesso fotogramma (lo stacco di camera, ricontrollato).
 
 Verdi: gesti-884, sguardo-891, presidente-2588, fascia-vicino-3127, cerchio-2350, mano-scatti-3147. Non girati: gate, partita-vera, sentinelle.

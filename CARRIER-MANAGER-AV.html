@@ -22822,17 +22822,19 @@ function _col2756(){return (_TP235&&_TP235.c)||null;}/* il colore del club; fuor
 const _TIT2756={spogliatoio854:"Lo spogliatoio",discorso2588:"La sala del club",pullman1020:"Verso lo stadio",aereo1348:"Si parte",sorteggio1021:"Il sorteggio",gala51:"La notte dei premi",ufficio862:"L'ufficio",firma1019:"La firma",arrivo2560:"La presentazione"};
 /* [giro 2797] dove succede la scena in arrivo: il suo luogo disegnato fa da fondo all'attesa */
 const _LUO2797={"Lo spogliatoio":"spogliatoio","L'ufficio":"ufficio","La firma":"ufficio","L'infermeria":"campo"};
-const _attesa2797=(tit,def,luo)=>typeof _quadri2797==="function"&&_quadri2797()?sfondo2797(luo||_LUO2797[tit]||"stadio",(DI2797.player||{}).club):def;
+const _attesa2797=(tit,def,luo,pieno)=>typeof _quadri2797==="function"&&_quadri2797()?(pieno?sfondoPieno3225:sfondo2797)(luo||_LUO2797[tit]||"stadio",(DI2797.player||{}).club,...(pieno===2?[1]:[])):def;
+/* [giro 3225 · PO-3452] sul telefono l'attesa di una scena riempie il suo riquadro (da 700 px in su il disegno e' gia' alto quanto il riquadro e si ripete di lato). Rosso window.__CPM_NO_G3225 */
+const _g3225=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3225&&window.innerWidth<700;
 /* [giro 2797] i sipari sono scritti a mano (innerHTML), fuori da React: la regola «niente emoji nel filo» li' non arriva. Qui il segno nasce gia' disegnato */
 function segnoHtml2797(e,d){const k=_F2794()&&(SEGNI2798[e.replace(/\uFE0F/g,"")]||_ALTRI2940[e.replace(/\uFE0F/g,"")]||"marcatori");return k&&ICO2797[k]?'<svg width="'+d+'" height="'+d+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICO2797[k]+'"/></svg>':e;}
 function _schermo2756(cv){try{const host=cv&&cv.parentElement;if(!host||!_g2756()||!cv.isConnected)return null;const q=cv.getBoundingClientRect();if(q.width<innerWidth*.8||q.height<innerHeight*.25)return null;
   _css1175a();if(getComputedStyle(host).position==='static')host.style.position='relative';let tit='';for(let x=host;x&&!tit;x=x.parentElement)tit=x.getAttribute('data-tit2756')||_TIT2756[x.getAttribute('data-cpm')]||'';
   const k=q.height<420?.72:1,d=document.createElement('div');d.setAttribute('data-att2756','');
-  d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;opacity:.995;pointer-events:none;background:'+_attesa2797(tit,_fondo2756(_col2756()),(host.closest('[data-luo2797]')||{dataset:{}}).dataset.luo2797)+';display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;box-sizing:border-box;padding:0 26px '+Math.round(70*k)+'px;';
+  d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;opacity:.995;pointer-events:none;background:'+_attesa2797(tit,_fondo2756(_col2756()),(host.closest('[data-luo2797]')||{dataset:{}}).dataset.luo2797,_g3225())+';display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;box-sizing:border-box;padding:0 26px '+Math.round(_g3225()&&typeof _quadri2797==="function"&&_quadri2797()?q.height*.36:70*k)+'px;';/* [giro 3225] pallone e titolo stanno nel cielo del disegno, non sulla folla */
   d.innerHTML='<div data-pal2756 style="width:'+64*k+'px;height:'+64*k+'px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:'+32*k+'px;margin-bottom:'+12*k+'px;animation:cpmAttPal1175a 1.6s ease-in-out infinite">'+segnoHtml2797('⚽',34*k)+'</div><div style="font-size:'+Math.round(20*k)+'px;font-weight:900;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)">'+(tit||'Ci siamo quasi')+'</div>';
   host.appendChild(d);return d;}catch(_e){return null;}}/* .995: un fondo del tutto opaco farebbe saltare la tela che sta sotto al compositore del browser, e la resa che prepara i materiali scivolerebbe a scena aperta (stesso motivo del «nero, non trasparente» del giro 1029) */
 function _viaSchermo2756(d,subito){try{if(!d||!d.parentNode)return;if(subito){d.parentNode.removeChild(d);return;}d.style.transition='opacity .35s ease-out';d.style.opacity='0';setTimeout(()=>{try{if(d.parentNode)d.parentNode.removeChild(d);}catch(_e){}},420);}catch(_e){}}
-function _dati1175a(nome){const c=_col1175a();const k=Math.floor(Date.now()/4000);return{c,chiaro:_g2756()?"rgba(255,255,255,.75)":null,tit:_TIT1175a[nome]||"Ci siamo quasi",tip:_TIP1175a[k%_TIP1175a.length],fondo:_g2756()?_attesa2797(_TIT1175a[nome],_fondo2756(_col2756())):'radial-gradient(circle at 50% 36%,'+c+'38 0%,#050814 68%)'+((typeof window!=='undefined'&&window.__CPM_NO_G1201)?'':',#050814')};}/* [giro 1201 · PO-1427 · prova-sito] lo sfondo dell'attesa e' OPACO (giro 196: «dietro non si vede niente»): il centro del cerchio colorato era trasparente al 78% e sotto si leggeva «Si accendono i riflettori» del velo dell'ingresso (7-8 s con la rete del telefono, foto di Antonio 22/12 00:10). Ora il cerchio sta su un fondo pieno. Rosso __CPM_NO_G1201 */
+function _dati1175a(nome){const c=_col1175a();const k=Math.floor(Date.now()/4000);return{c,chiaro:_g2756()?"rgba(255,255,255,.75)":null,tit:_TIT1175a[nome]||"Ci siamo quasi",tip:_TIP1175a[k%_TIP1175a.length],fondo:_g2756()?_attesa2797(_TIT1175a[nome],_fondo2756(_col2756()),null,_g3225()&&2):'radial-gradient(circle at 50% 36%,'+c+'38 0%,#050814 68%)'+((typeof window!=='undefined'&&window.__CPM_NO_G1201)?'':',#050814')};}/* [giro 1201 · PO-1427 · prova-sito] lo sfondo dell'attesa e' OPACO (giro 196: «dietro non si vede niente»): il centro del cerchio colorato era trasparente al 78% e sotto si leggeva «Si accendono i riflettori» del velo dell'ingresso (7-8 s con la rete del telefono, foto di Antonio 22/12 00:10). Ora il cerchio sta su un fondo pieno. Rosso __CPM_NO_G1201 */
 /* versione React (la partita, src/15): stesse scritte, stessi colori */
 function AttesaScena1175a({nome,pct,sotto,marca}){_css1175a();const d=React.useMemo(()=>_dati1175a(nome),[nome]);const p=Math.round((pct||0)*100);
   return<div data-att1175a="" data-cpm={marca} style={{position:"absolute",inset:0,background:d.fondo,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:typeof _quadri2797==="function"&&_quadri2797()?"flex-end":"center",zIndex:42,padding:typeof _quadri2797==="function"&&_quadri2797()?"0 26px 9%":"0 26px",textAlign:"center"}}>
@@ -88514,6 +88516,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
     /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
        Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
     const chi2621=sceltaTifosi2715(seme,nome);
+    const postoFoto3222=(u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);};
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
@@ -88528,7 +88531,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
           [-0.045,0.045].forEach((x,k)=>{const c=new T.Mesh(new T.BoxGeometry(0.06,0.3,0.018),new T.MeshStandardMaterial({color:k?awayHex:homeHex,roughness:0.95}));c.position.set(x,-0.17,0.075);g.add(c);});
           if(attacca(b,'neck_01',g,[0,0,0]))stato.sciarpe++;g.userData.sciarpa1023=true;}
         if(TEL1023.indexOf(i)>=0){const tel=new T.Mesh(new T.BoxGeometry(0.075,0.15,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));if(attacca(b,'hand_r',tel,[0,0.09,0.03])){stato.telefoni++;b.userData.tel1877=tel;}}
-        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;u.tel=b.userData.tel1877||null;delete b.userData.tel1877;bimbi.push(u);yield 1;}};
+        const f=P1023[i];const u=metti(b,f[0],f[1],Math.atan2(0-f[0],0.3-f[1]),CL1023[i],0.75+R(70+i)*0.3,R(80+i)*2);u.i=i;u.tel=b.userData.tel1877||null;delete b.userData.tel1877;bimbi.push(u);if(stato.fase==='foto'&&_g3222())postoFoto3222(u,i);/* [giro 3222] */yield 1;}};
     const ATTESA=['idle','idle','idle','idle','idle','idle']/* in fila si aspetta fermi (le clip d'attesa con le braccia alzavano il viso verso la luce: pelle bimodale 0,81 / 1,2) */,FESTA=['rohr-clapping-hands-up','rohr-fist-up-cheering','rohr-pointing-up-cheering','rohr-hands-up-swaying','rohr-clapping-hands-up','rohr-fist-up-cheering'];
     Promise.all([_pr,_pr2,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg,rohr])=>{if(!pkg||!alive)return;
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
@@ -88566,12 +88569,12 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       _resto1521();
     }).catch(()=>{});
     /* ── il ciclo: clip, regola delle spalle (giro 146), regia a due tempi, lampo e foto ── */
-    let tPrev=performance.now(),fot=0,faseOra='fila';
-    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
+    let tPrev=performance.now(),fot=0,faseOra='fila',tPrev3222=tPrev;const T3222=stato.att3222={ms:0};
+    const VL1029=_vl2055();const loop=()=>{if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.05,(now-tPrev)/1000);const d3197=now-tPrev3222;tPrev3222=now;tPrev=now;fot++;stato.t0+=_fermoVelo1029(VL1029);stato.t0+=_tieni3222(stato,T3222,now-stato.t0,d3197);/* [giro 3222] */const el=now-stato.t0;/* [giro 1029] ferma sotto il velo */
       const fase=el<FASE883?'fila':'foto';
       if(fase!==faseOra&&eroe){faseOra=fase;stato.fase=fase;stato.tFoto=now;/* stacco: tutti in posa per la foto */
         sposta(eroe,0,0,0);suona(eroe,CLIP_FOTO_EROE,0.9,0.2);tavolo991.forEach(m=>{m.visible=false;});stato.clipEroe.push(eroe.clip);
-        if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach((u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
+        if(_g1023()){sposta(eroe,0,0.15,0);bimbi.forEach(postoFoto3222);}
         else bimbi.forEach((u,k)=>{const p=FOTO[k%FOTO.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.6);suona(u,FESTA[k%FESTA.length],0.8+R(120+k)*0.3,R(130+k)*1.5);});}
       if(stato.f1719)_togli1719(stato.f1719);for(const u of uomini){if(u.tel)_molla1877(u);u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av),null,_petto1613(u.clip));}catch(_e){}}if(_g991())aTerra(u);if(u.tel&&_g1877())_telefono1877(u,stato.w1877||(stato.w1877={}));}
       if(eroe&&stato.f1719){const w=stato.f1719;if(fase==='fila')_firma1719(eroe.av,scene,Math.max(0,el)/1000,w.pen,w);else{w.pen.visible=false;if(_g1023())_spalla1719(eroe.av,[['l',bimbi[1]],['r',bimbi[0]]],w);}}/* [giro 1719] */
@@ -88595,12 +88598,20 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
 }
 /* il velo a tutto schermo: titolo, scena, stacco nero al cambio di tempo, lampo della foto, foto ricordo, «Salta» in alto a destra;
    si chiude da solo dopo DURATA883 (orologio della pagina) */
+/* [giro 3222 · PO-3449] LA FOTO RICORDO ASPETTA TUTTI I TIFOSI. Il velo si alza comunque dopo 10 s (tetto del giro 1029): su un telefono lento in quel momento
+   i tifosi pronti sono 1-5 su 8, la foto partiva lo stesso e chi arrivava dopo restava nella posa della fila, di profilo e fuori posto (misurato: processore x4,
+   velo alzato con 5 tifosi, gli altri tre spuntavano a scena aperta; banco carico, foto con uno o due tifosi e l'eroe abbracciato al vuoto).
+   Ora i due orologi (scena e riquadro) si fermano 0,6 s prima dello stacco finche' i corpi non ci sono tutti, al massimo MAX3222 ms; chi arriva a foto iniziata
+   si mette al suo posto della foto. Con i corpi pronti in tempo non cambia nulla. Rosso window.__CPM_NO_G3222, guardiano autografi-tutti-3222. */
+const MAX3222=9000;
+function _g3222(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3222);}catch(_e){return true;}}
+function _tieni3222(st,o,el,d){if(!st||st.pronta||!(d>0)||el<FASE883-600||(o.ms||0)>=MAX3222||!_g3222())return 0;const k=Math.min(d,el-(FASE883-600),MAX3222-(o.ms||0));o.ms=(o.ms||0)+k;return k;}
 function AutografiScena883({aut,player,onFine}){
   useTema2696("vita");
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
-  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now();let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
-    const t=setInterval(()=>{off+=_fermoVelo1029(VL);const el=performance.now()-t0-off;ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
+  React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now(),TN3222={u:t0};let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
+    const t=setInterval(()=>{off+=_fermoVelo1029(VL);const n3222=performance.now();let el=n3222-t0-off;{const k=_tieni3222(window.__CPM_AUT883,TN3222,el,n3222-TN3222.u);TN3222.u=n3222;off+=k;el-=k;}/* [giro 3222] */ev.forEach((e,i)=>{if(!fatti[i]&&el>=e[0]){fatti[i]=1;e[1]();}});},30);return ()=>clearInterval(t);},[]);
   if(!aut)return null;const parola=parolaPop883(aut.gradino);
   return(
     <div data-cpm="autografi883" data-gradino={aut.gradino} style={{position:"fixed",inset:0,zIndex:9998,background:sf2756("#a9d3ee")}}>
@@ -96159,6 +96170,10 @@ function dove2797(t){t=String(t||"").toLowerCase();
 function parla2797(t,p){t=String(t||"").slice(0,90).toLowerCase();return/mister|allenatore/.test(t)?chi2797("esame",p):/procuratore|agente/.test(t)?chi2797("procuratore",p):/presidente/.test(t)?chi2797("presidente",p):chi2797("",p);}
 const DI2797={player:null},_quadri2797=()=>_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);
 /* lo stesso luogo come fondo di una schermata intera (vigilia, fine della Coppa, attesa della partita): in alto si vede, sotto le scritte e' scuro */
+/* [giro 3225 · PO-3452] il luogo disegnato a tutto riquadro, senza bande scure: per l'attesa di una scena 3D, che sta in un riquadro largo quanto lo schermo ma basso (la riunione tecnica: 384x~510).
+   Li' sfondo2797, alto il 74%, lasciava una scheda stretta in mezzo al nero. Col testo dell'attesa al centro il velo scuro serve solo in alto e in basso; sotto=1: titolo, consiglio e barra stanno in basso (attesa dei modelli), li' il velo e' piu' fitto e il
+   disegno e' largo quanto basta (a tutto schermo e' quello di sempre: ingrandirlo lasciava un terzo di cielo liscio, quadro-2797). */
+const sfondoPieno3225=(che,c,sotto,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"66 0,"+buio+"26 30%,"+buio+(sotto?"a6 52%,"+buio+"d9":"33 62%,"+buio+"8c")+" 100%),"+(sotto?"linear-gradient(180deg,transparent 400px,"+buio+" 561px),":"")+luogo2797(che,c)+(sotto?" center top/max(100%,432px) auto no-repeat,":" center 40%/cover no-repeat,")+buio;
 const sfondo2797=(che,c,buio=TINTE.bg)=>"linear-gradient(180deg,"+buio+"80 0,"+buio+"40 14%,"+buio+"26 38%,"+buio+"73 58%,"+buio+" 80%),"+luogo2797(che,c)+(typeof window!=="undefined"&&window.innerWidth>=700?" center top/auto 100% repeat-x,":" center top/auto 74% no-repeat,")+buio;
 /* [giro 3088 · PO-3315, Antonio 27/12 00:05 «Non ci deve essere sempre il faccione dell'eroe mentre avanzo nell'avvio di stagione»] LA COSA DI CUI SI PARLA, al posto
    del busto: l'ombrellone dell'estate, il pullman del ritiro, i microfoni della conferenza, la maglia col tuo numero, l'urna dei sorteggi… Disegni nel codice, nei
