@@ -15225,7 +15225,7 @@ function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] sen
   const lastPool=seededShuffle([...names.last],base^0x9E3779B9);
   const ss=Math.max(1,season||1),_TEN=7;/* anni medi di permanenza in uno slot */
   const _usati49=new Set();
-  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&!r.arr&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s)_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
+  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s&&(!r.arr||arr3244(club,r.slot,ss)===r))_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
      nella rosa del Club comparivano due «Sergio Monti» con ruoli diversi. Un nome gia' usato scala al cognome successivo (deterministico). */
   /* [giro 112b] i ruoli dei titolari seguono il modulo del club (rosso __CPM_NO_G112: i ruoli 4-3-3 di sempre, senza linee) */
   const _mod112=_no112()?null:moduliTab112()[moduloClub(club)];
@@ -15365,12 +15365,13 @@ if(typeof window!=='undefined'){try{window.__CPM_ARRIVO889={arrivo:arrivo889,tes
    avevi lasciati. Al massimo uno per stagione (35 su 100 quando c'e' un candidato), mai oltre i 33 anni, mai da un club molto piu' grande.
    Se invece sei tu ad arrivare dove un ex ceduto gioca gia', lui compare in rosa senza racconto d'acquisto. Rosso window.__CPM_NO_G3244. */
 function _no3244(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G3244;}catch(_e){return false;}}
+const _ETAMAX3244=35;/* oltre, l'arrivato smette e il posto torna al ricambio della rosa */
 function arr3244(club,i,ss){if(!_PART878.length||_no3244())return null;const id=club&&club.id;if(!id)return null;
   const ph=Math.abs(hashStr(id+"_ph_"+i))%7;
-  for(let k=_PART878.length-1;k>=0;k--){const r=_PART878[k];if(r&&r.arr&&r.cl===id&&r.slot===i&&ss>=r.s&&Math.floor((ss+ph)/7)===Math.floor((r.s+ph)/7))return r;}
+  for(let k=_PART878.length-1;k>=0;k--){const r=_PART878[k];if(r&&r.arr&&r.cl===id&&r.slot===i&&ss>=r.s&&(r.eta||26)+(ss-r.s)<=_ETAMAX3244&&Math.floor((ss+ph)/7)===Math.floor((r.s+ph)/7))return r;}
   return null;}
 function registro3244(p){try{if(_no3244())return[];const out=[];for(const r of (p&&p.exArrivi)||[]){if(!r||!r.cl||!(r.slot>=0)||!r.nome)continue;
-  out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome});}return out;}catch(_e){return[];}}
+  out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome,a3244:1});}return out;}catch(_e){return[];}}
 function _club3244(id,n){return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&c.n===n)))||null;}
 function acquisto3244(p){try{
   if(_no3244()||!p||!p.club||!p.club.id||(p.proStatus||"u18")!=="pro"||p.loan||(p.week||1)>2)return null;
@@ -15501,11 +15502,12 @@ function _prefMaglie600(cid,q,tit){/* ordine di preferenza FISSO della persona: 
   const seed=Math.abs(hashStr(cid+"_num600_"+((q&&q.name)||"x")))||7;
   return _moderni600(q&&q.role,tit).map(([c,w])=>{const h=(Math.imul((seed^Math.imul(c,0x9E3779B1))>>>0,2654435761)>>>0)%1000003;return[c,-Math.log((h+1)/1000004)/w];}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);}
 function _primoLibero600(pref,used,tit){for(const c of pref)if(!used.has(c))return c;const st=tit?2:24;for(let d=0;d<99;d++){const c=((st-1+d)%99)+1;if(!used.has(c))return c;}return 0;}
+function _segno3244(cid){let k="";for(const r of _PART878)if(r&&(r.arr||r.a3244)&&r.cl===cid)k+="|"+r.slot+r.nome+r.s;return k;}
 function _maglieBase600(club,ss,roster){
   /* IL NUMERO SI PRENDE QUANDO SI ARRIVA E NON SI CAMBIA PIU'. Stagione per stagione: chi era gia' nella rosa (stesso slot, stesso
      nome) tiene il numero della stagione prima; chi arriva sceglie fra quelli rimasti liberi. Misurato prima di questa regola: lo
      stesso giocatore cambiava numero nell'11% dei passaggi di stagione (quando partiva un compagno, prendeva il numero liberato). */
-  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss;
+  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss+_segno3244(cid);
   if(C.has(k))return C.get(k);
   const R=roster||generateTeamRoster(club,ss);if(C.has(k))return C.get(k);/* generateTeamRoster ha gia' chiamato noi */
   const prev=ss>1?_maglieBase600(club,ss-1,null):null,used=new Set(),out=new Array(R.length).fill(0),nuovi=[];
@@ -54630,9 +54632,6 @@ const INTX669=[
  {id:"ex_gol",ev:1,fam:"EROE",cond:c=>!!c.exClub&&c.eroeGolDaPoco,
   txt:c=>"⚽ Gol al "+c.exNome+"! "+c.eroe+" si ferma un attimo: davanti a lui c'è la curva che per anni ha cantato il suo nome.",cons:{},
   sc:[{et:"Esulto con i compagni",es:c=>c.eroe+" corre ad abbracciare la squadra: oggi la maglia è un'altra. "+(c.exFischi?"I fischi della curva salgono.":"Dalla curva arriva qualche applauso, ma meno di prima."),cons:{intesa:1,affetto:-2}},{et:"Non esulto, alzo una mano alla curva",es:c=>c.eroe+" resta immobile e alza una mano verso i suoi vecchi tifosi: un gesto di rispetto che la curva ricorda.",cons:{fiducia:1,affetto:2}},{et:"Chiedo scusa ai vecchi tifosi",es:c=>c.eroe+" si porta le mani al petto verso la curva e poi torna a centrocampo: i compagni lo capiscono.",cons:{coinv:1,affetto:1}}]},
- {id:"co_azz",fam:"COMPAGNI",cond:c=>!!c.azz&&c.mn>=4&&c.mn<=38,/* [giro 3243] in Nazionale con un compagno di club o un ex */
-  txt:c=>c.azzEx?("🤝 In questa Nazionale c'è anche "+c.azz+": vi conoscete dai tempi "+artClub1426(c.azzClub,"di")+", e prima del via vi siete cercati con lo sguardo."):("🤝 In questa Nazionale c'è anche "+c.azz+", compagno "+artClub1426(c.azzClub,"a")+": fra voi basta un'occhiata."),cons:{},
-  sc:[{et:"Lo cerco appena posso",es:c=>c.eroe+" fa segno a "+c.azz+": i movimenti li conoscono già tutti e due.",cons:{intesa:1,coinv:1}},{et:"Penso alla squadra",es:c=>c.eroe+" resta nella sua posizione: in Nazionale si gioca per tutti.",cons:{fiducia:1}}]},
  {id:"ex_compagno",fam:"COMPAGNI",cond:c=>!!c.exComp&&c.mn>=4&&c.mn<=38,/* [PO-437] l'ex compagno ceduto, oggi avversario */
   txt:c=>"🤝 Di fronte c'è "+c.exComp+": per anni ha diviso lo spogliatoio con "+c.eroe+(c.exCompArch==="amico"?", e fuori dal campo erano inseparabili":"")+". Al primo contrasto si guardano e per un attimo sorridono tutti e due.",cons:{},
   sc:[{et:"Gli batto la mano e torno a giocare",es:c=>c.eroe+" gli dà una pacca sulla spalla: «Dopo ti offro la cena. Adesso però perdi.»",cons:{fiducia:1}},{et:"Nessuno sconto: il duello è vero",es:c=>c.eroe+" lo affronta a ogni pallone come un avversario qualsiasi: "+c.exComp+" ride, ma non molla un centimetro.",cons:{coinv:2}},{et:"Lo provoco come ai vecchi tempi",es:c=>c.eroe+" gli ricorda quella volta in allenamento: "+c.exComp+" scuote la testa e lo indica. Il pubblico non capisce, loro due sì.",cons:{coinv:1,intesa:1}}]},
@@ -59624,6 +59623,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(sc&&typeof window!=='undefined'){try{window.__CPM_SC681_IN=(window.__CPM_SC681_IN||0)+1;}catch(_e){}}/* [7.721 strumentazione] righe con scelta ENTRATE nel banner */
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:(t??clockRef.current)|0,txt:String(text||""),sc:sc?1:0});}catch(_e802){}}/* [strumento PLAYTEST] ogni riga che ENTRA nel banner, con il suo minuto: e' l'unica cosa che il player legge davvero. Il registro `chronicle` non porta il testo (solo le righe-fatto lo fanno), quindi ritmo, ripetitivita' ed enfasi della telecronaca non erano misurabili — e cio' che non si misura, nel red team, diventa opinione. Sola lettura sotto __CPM_REC: non tocca stato ne' render. */if(sc)scVista618Ref.current=sc;/* [giro 618] la riga con la scelta e' entrata: da qui la scheda e' a schermo */if(sc)setScFreeze681(true);/* [7.682.0] la partita si ferma qui, e riparte quando la scelta e' presa */setComs(p=>[{text,color,t:t??clockRef.current,sc:sc||null,sci:null,fam:(opts&&opts.fam)||null,chi:(opts&&opts.chi)||null/* [7.919] la riga sa CHI PARLA: senza, il pop-up della scelta non puo' mettere una faccia sulla frase */},...p].slice(0,16));},[]);
   addComRef681.current=addCom;scegli681Ref.current=scegli681;
+  /* [giro 3243] in Nazionale con un compagno di club o un ex: UNA riga di cronaca nei primi minuti, senza fermare la partita (le schede
+     a scelta sono solo le «poche ma decisive» del PO-259). Non dice che gioca: e' fra i convocati. Rosso __CPM_NO_G3243 (nessun dato). */
+  const azz3243Detto=useRef(false);
+  useEffect(()=>{const a=azz3243Ref.current;if(!a||azz3243Detto.current||phase!=="playing"||clock<8||(coms[0]&&clock-coms[0].t<1))return;/* aspetta un minuto senza altre righe, se no viene coperta subito */azz3243Detto.current=true;
+    addCom(a.ex?("🤝 In questa Nazionale c'è anche "+a.nome+": vi conoscete dai tempi "+artClub1426(a.club,"di")+".")
+      :("🤝 Con la maglia della Nazionale c'è anche "+a.nome+", tuo compagno "+artClub1426(a.club,"a")+"."),TH.accent,clock);},[phase,clock]);// eslint-disable-line
   /* [giro 44 PO-260 — rosso __CPM_NO_POP260] COLLAUDO 3D 169: al fischio era ancora aperta la scheda «Due gol di vantaggio al 84'», sopra
      «Salta premiazione». Una scheda ancora in sospeso quando la partita esce dal gioco per finire (cerimonia o fischio) si chiude con la
      scelta NEUTRA dichiarata «scelta da sola» (stessa via del timer di scadenza), cosi' la scelta arriva al motore e non resta appesa. */
@@ -62958,7 +62963,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                quando la panchina se ne accorge. E' cio' che trasforma tre momenti sparsi in un filo. */
             const _c669={mn:nx,diff:_mio-_suo,duelliV:_N.duelliV,duelliP:_N.duelliP,occFallite:_N.occFallite,
               giocate:_N.giocate,marcatura:_N.marcatura,golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),eroe:"",compagno:"",
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),...(azz3243Ref.current?{azz:azz3243Ref.current.nome,azzClub:azz3243Ref.current.club,azzEx:!!azz3243Ref.current.ex}:{}),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
               fatte:(_N.fatte||[]),scelte:(_N.scelte||[]),
               scelto:(id,ramo)=>{try{return (_N.scelte||[]).indexOf(id+"#"+ramo)>=0;}catch(_e){return false;}},
               haFatto:(id)=>{try{return (_N.fatte||[]).indexOf(id)>=0;}catch(_e){return false;}},
@@ -63535,7 +63540,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _ctx={mn:nx,diff:_mio-_suo,eroe:_eroe,compagno:_cmp,duelliV:_N.duelliV,duelliP:_N.duelliP,finK:(_intxK669&&_intxK669.finK)||null,
               occFallite:_N.occFallite,giocate:_N.giocate,marcatura:_N.marcatura,
               golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),...(azz3243Ref.current?{azz:azz3243Ref.current.nome,azzClub:azz3243Ref.current.club,azzEx:!!azz3243Ref.current.ex}:{}),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
             try{intxCtxRef681.current=_ctx;}catch(_e681){}
             let _t=null;try{_t=_intxK669.txt(_ctx);}catch(_e){_t=null;}
             if(_t){
@@ -101642,7 +101647,8 @@ const getThisWeekMatchday=()=>{
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
   try{partenzeSet878(partenze878(player));}catch(_e){}
   useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
-    setPlayer(p=>applica3244(p,q));if(q.arrivo){const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-linetry{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
+    setPlayer(p=>applica3244(p,q));if(q.arrivo){const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
+  try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */
@@ -105595,7 +105601,10 @@ const getThisWeekMatchday=()=>{
     const sn=player.season||1,wk=player.week||1;
     setPlayer(p=>{if((p.diary||[]).some(d=>d&&d.k3243===sn+"|"+wk))return p;
       return{...p,diary:capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🤝",k3243:sn+"|"+wk,headline:"In Nazionale con te",body:testo,color:"#2563eb"}])};});
-    if(!grande)setTimeout(()=>notify("🤝 "+testo,TH.accent),90);}catch(_e){}};
+    if(!grande)avv3243Ref.current="🤝 "+C[0];/* l'avviso porta una frase sola, il resto e' nel diario */}catch(_e){}};
+  /* la partita copre gli avvisi: questo aspetta che il giocatore ne sia uscito */
+  const avv3243Ref=useRef(null);
+  useEffect(()=>{if(screen==="match"||!avv3243Ref.current)return;const t=avv3243Ref.current;avv3243Ref.current=null;notify(t,TH.accent);},[screen]);// eslint-disable-line
   const _inCampo848=(tipo,opp,resumeSnap)=>{
     try{if(_g848()&&!(resumeSnap&&resumeSnap.v)){const r=convocazione848(player,{tipo,opp});
       try{if(typeof window!=='undefined')window.__CPM_ULT848={tipo,opp,r:r?(r.grande?"grande":"avviso"):"niente",chiavi:r&&r.chiavi||[]};}catch(_e){}

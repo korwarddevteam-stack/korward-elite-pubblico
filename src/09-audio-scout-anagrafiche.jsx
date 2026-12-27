@@ -1973,7 +1973,7 @@ function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] sen
   const lastPool=seededShuffle([...names.last],base^0x9E3779B9);
   const ss=Math.max(1,season||1),_TEN=7;/* anni medi di permanenza in uno slot */
   const _usati49=new Set();
-  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&!r.arr&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s)_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
+  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s&&(!r.arr||arr3244(club,r.slot,ss)===r))_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
      nella rosa del Club comparivano due «Sergio Monti» con ruoli diversi. Un nome gia' usato scala al cognome successivo (deterministico). */
   /* [giro 112b] i ruoli dei titolari seguono il modulo del club (rosso __CPM_NO_G112: i ruoli 4-3-3 di sempre, senza linee) */
   const _mod112=_no112()?null:moduliTab112()[moduloClub(club)];
@@ -2113,12 +2113,13 @@ if(typeof window!=='undefined'){try{window.__CPM_ARRIVO889={arrivo:arrivo889,tes
    avevi lasciati. Al massimo uno per stagione (35 su 100 quando c'e' un candidato), mai oltre i 33 anni, mai da un club molto piu' grande.
    Se invece sei tu ad arrivare dove un ex ceduto gioca gia', lui compare in rosa senza racconto d'acquisto. Rosso window.__CPM_NO_G3244. */
 function _no3244(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G3244;}catch(_e){return false;}}
+const _ETAMAX3244=35;/* oltre, l'arrivato smette e il posto torna al ricambio della rosa */
 function arr3244(club,i,ss){if(!_PART878.length||_no3244())return null;const id=club&&club.id;if(!id)return null;
   const ph=Math.abs(hashStr(id+"_ph_"+i))%7;
-  for(let k=_PART878.length-1;k>=0;k--){const r=_PART878[k];if(r&&r.arr&&r.cl===id&&r.slot===i&&ss>=r.s&&Math.floor((ss+ph)/7)===Math.floor((r.s+ph)/7))return r;}
+  for(let k=_PART878.length-1;k>=0;k--){const r=_PART878[k];if(r&&r.arr&&r.cl===id&&r.slot===i&&ss>=r.s&&(r.eta||26)+(ss-r.s)<=_ETAMAX3244&&Math.floor((ss+ph)/7)===Math.floor((r.s+ph)/7))return r;}
   return null;}
 function registro3244(p){try{if(_no3244())return[];const out=[];for(const r of (p&&p.exArrivi)||[]){if(!r||!r.cl||!(r.slot>=0)||!r.nome)continue;
-  out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome});}return out;}catch(_e){return[];}}
+  out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome,a3244:1});}return out;}catch(_e){return[];}}
 function _club3244(id,n){return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&c.n===n)))||null;}
 function acquisto3244(p){try{
   if(_no3244()||!p||!p.club||!p.club.id||(p.proStatus||"u18")!=="pro"||p.loan||(p.week||1)>2)return null;
@@ -2249,11 +2250,12 @@ function _prefMaglie600(cid,q,tit){/* ordine di preferenza FISSO della persona: 
   const seed=Math.abs(hashStr(cid+"_num600_"+((q&&q.name)||"x")))||7;
   return _moderni600(q&&q.role,tit).map(([c,w])=>{const h=(Math.imul((seed^Math.imul(c,0x9E3779B1))>>>0,2654435761)>>>0)%1000003;return[c,-Math.log((h+1)/1000004)/w];}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);}
 function _primoLibero600(pref,used,tit){for(const c of pref)if(!used.has(c))return c;const st=tit?2:24;for(let d=0;d<99;d++){const c=((st-1+d)%99)+1;if(!used.has(c))return c;}return 0;}
+function _segno3244(cid){let k="";for(const r of _PART878)if(r&&(r.arr||r.a3244)&&r.cl===cid)k+="|"+r.slot+r.nome+r.s;return k;}
 function _maglieBase600(club,ss,roster){
   /* IL NUMERO SI PRENDE QUANDO SI ARRIVA E NON SI CAMBIA PIU'. Stagione per stagione: chi era gia' nella rosa (stesso slot, stesso
      nome) tiene il numero della stagione prima; chi arriva sceglie fra quelli rimasti liberi. Misurato prima di questa regola: lo
      stesso giocatore cambiava numero nell'11% dei passaggi di stagione (quando partiva un compagno, prendeva il numero liberato). */
-  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss;
+  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss+_segno3244(cid);
   if(C.has(k))return C.get(k);
   const R=roster||generateTeamRoster(club,ss);if(C.has(k))return C.get(k);/* generateTeamRoster ha gia' chiamato noi */
   const prev=ss>1?_maglieBase600(club,ss-1,null):null,used=new Set(),out=new Array(R.length).fill(0),nuovi=[];
