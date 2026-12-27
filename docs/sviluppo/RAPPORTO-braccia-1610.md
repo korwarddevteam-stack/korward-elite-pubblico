@@ -1051,3 +1051,8 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - **Correzione** (src/12, ciclo del gruppo 2676): la sua corsa parte dalla velocita' che ha, piega verso il posto e rallenta arrivando (3,1-7 u/s). Sotto 1,6 u resta il passo di prima. Rosso `__CPM_NO_G3154`.
 - **Misura**: alla fine 1,15 · 1,33 · 1,26 u (tetto 1,5). Riguardato in foto: entra di corsa dal lato della camera, l'eroe resta visibile.
 - Verdi: quarto-2878 (3 su 3 e braccio rosso), abbraccio-1279, abbraccio-2112, vita-2677, coro-2679, compagni-2373, festa-corsa-2749, test:logic. Rosso uguale alla base: abbraccio-2676 (-0,073). Non girati: gate completo, partita-vera.
+
+## Giro 3195 · PO-3422 — `abbraccio-2676` misura l'abbraccio che si vede (solo controllo)
+- Il rosso fisso (B, -0,07) non era un difetto del gioco: il braccio verde spegneva il giro 2677 e pretendeva la mano dietro il petto. Nel gioco vero la mano da' la pacca sulla spalla (guardato in foto, gi78 seme 51).
+- Ora il verde gira col gioco com'e' e B chiede che la mano di ogni compagno stia sul corpo dell'eroe (mediana <= 0,33 u dall'asse del busto; misurato 0,13-0,29). Soglie di A e C non toccate. Il rosso resta su A e C: senza gruppo B non ha niente da misurare.
+- Verde due volte su due e braccio rosso come atteso. Gioco non modificato.
