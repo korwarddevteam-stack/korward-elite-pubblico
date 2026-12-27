@@ -23311,6 +23311,21 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(m.position.x>_FX3210&&Math.abs(m.position.z)<_FZ3210){if(m.position.x-_FX3210<_FZ3210-Math.abs(m.position.z))m.position.x=_FX3210;else m.position.z=(m.position.z<0?-1:1)*_FZ3210;}
               const dx=m.position.x-_DX3210,dz=m.position.z,d=Math.hypot(dx,dz)||1;if(d<_FR3210){m.position.z=(dz<0?-1:1)*Math.sqrt(Math.max(0,_FR3210*_FR3210-dx*dx));}
               m._vx=0;m._vz=0;}}}
+        /* [giro 3290 PO-3517, rosso __CPM_NO_G3290, guardiano porta-corpi-3290] NESSUNO PASSA ATTRAVERSO LA PORTA (Antonio 27/12, foto dell'esultanza: un avversario in corsa dentro il palo). Le guide dei corpi non
+           sanno che la porta c'e': pali a x 48,6 e 49,4, z 3,66, con la rete di lato e di fondo. Ultima parola dopo tutte le guide, per i ventidue e l'arbitro: chi si avvicina a meno di 0,48 u da palo o rete
+           ne viene tenuto fuori e gli scivola accanto. I portieri che si tuffano o sono a terra restano dove sono: la mano sul palo e' vera. */
+        {const _no90=typeof window!=='undefined'&&window.__CPM_NO_G3290,_T90=_CPM_TEST&&typeof window!=='undefined'?(window.__CPM_G3290=window.__CPM_G3290||[]):null;
+          for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],m=_a&&_a.proc;if(!m)continue;const ax=Math.abs(m.position.x),az=Math.abs(m.position.z);
+            if(ax<48||ax>50||az>4.3)continue;
+            const sx=m.position.x<0?-1:1,sz=m.position.z<0?-1:1,gk=!!_a._isGk,_giu=gk&&(!!_a._gName||(_a._gw||0)>0.05);
+            if(!_no90&&!_giu){let x=ax,z=az;const R=0.48;
+              for(let g=0;g<2;g++){
+                if(z<3.66&&Math.abs(x-49.4)<R)x=49.4+(x>=49.4?R:-R);/* rete di fondo, da dentro o da dietro */
+                const cx=clamp(x,48.6,49.4);let dx=x-cx,dz=z-3.66,q=Math.hypot(dx,dz);if(q<R){if(q<0.01){dx=0;dz=1;q=1;}x=cx+dx/q*R;z=3.66+dz/q*R;}}/* pali e rete di lato */
+              if(x!==ax||z!==az){m.position.x=sx*x;m.position.z=sz*z;const nx=sx*(x-ax),nz=sz*(z-az),n=Math.hypot(nx,nz)||1,v=((m._vx||0)*nx+(m._vz||0)*nz)/n;if(v<0){m._vx-=v*nx/n;m._vz-=v*nz/n;}/* si ferma solo la spinta contro la porta: di lato si continua a correre */}}
+            if(_T90&&_T90.length<8000){const x=Math.abs(m.position.x),z=Math.abs(m.position.z),d=Math.min(Math.hypot(x-clamp(x,48.6,49.4),z-3.66),z<3.66?Math.abs(x-49.4):9);
+              if(d<0.6)_T90.push([String(P.hlSitKey),+(celebT||0).toFixed(2),_ai,gk?1:0,_giu?1:0,+m.position.x.toFixed(2),+m.position.z.toFixed(2),+d.toFixed(2)]);}
+          }}
         for(const _a of glbAvatars)if(_a&&_a._k2832>0){const _r=_a.visualRoot||_a.root;if(_r&&_r.userData.giu1821)_gambeGiu1821(_r);}/* [giro 2832] prima della clip si tolgono le gambe del fotogramma scorso */
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
           /* [7.999.7] TESTIMONE DEL PATTINAMENTO DEI PIEDI (sola lettura, acceso solo da __CPM_PIEDI_REC). Definizione da OmniControl
