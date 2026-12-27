@@ -47314,8 +47314,12 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(S._k1889!==P.hlSitKey){S._k1889=P.hlSitKey;S._v1889=new Set();}
               if(!S._frs1889){S._frs1889=new THREE.Frustum();S._pm1889=new THREE.Matrix4();S._sph1889=new THREE.Sphere();}
               S._pm1889.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);S._frs1889.setFromProjectionMatrix(S._pm1889);
+              /* [giro 3269 PO-3496, rosso __CPM_NO_G3269, guardiano sparisce-1889] MISURATO (6 scene su 7 riuscite): alla fine dell'azione 1-2 giocatori a 19-25 u
+                 dalla camera sparivano in mezzo al quadro. Qui si guardava solo la camera della REGIA, ma il fotogramma DISEGNATO e' ruotato e allargato dopo (blocco
+                 «QUADRO DELL'EROE»): si guarda anche l'ultimo fotogramma disegnato (_vp469). */
+              const _d3269=_vpOk469&&!window.__CPM_NO_G3269;if(_d3269){if(!S._frd3269)S._frd3269=new THREE.Frustum();S._frd3269.setFromProjectionMatrix(_vp469);}
               let _n89=0;for(const x of _ord){if(_n89>=8)break;if(_tieni.has(x.index)||!S._v1889.has(x.index))continue;const q=x.av.proc&&x.av.proc.position;if(!q)continue;
-                S._sph1889.center.set(q.x,1.0,q.z);S._sph1889.radius=3.0;if(!S._frs1889.intersectsSphere(S._sph1889)){S._v1889.delete(x.index);continue;}_tieni.add(x.index);_n89++;}
+                S._sph1889.center.set(q.x,1.0,q.z);S._sph1889.radius=3.0;if(!S._frs1889.intersectsSphere(S._sph1889)&&!(_d3269&&S._frd3269.intersectsSphere(S._sph1889))){S._v1889.delete(x.index);continue;}_tieni.add(x.index);_n89++;}
               for(const i of _tieni)S._v1889.add(i);if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G1889={n:_n89,v:S._v1889.size,t:_tieni.size};}
             /* [giro 1714 · PO-1941, rosso __CPM_NO_G1714] nella premiazione con la coppa non restano uno o due AVVERSARI spaiati in mezzo al campo (dopo i rigori portiere e un compagno erano in quadro dietro la squadra) */
             if(P.ceremony&&!P.ceremony.light&&P.ceremony.kind!=='maglia'&&P.ceremony.kind!=='promo'&&P.ceremony.kind!=='bigwin'&&_g1714())for(const x of _ord)if(x.index!==0&&x.av._team==='away')_tieni.delete(x.index);
