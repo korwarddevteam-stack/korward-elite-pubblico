@@ -286,6 +286,10 @@ function _sigla1360(n){const w=String(n||"").replace(/[^A-Za-z\u00C0-\u017F0-9 ]
   if(!w.length)return "C";if(w.length===1)return w[0].slice(0,3).toUpperCase();return w.slice(0,3).map(x=>/^\d+$/.test(x)?x:x[0]).join("").toUpperCase();}
 /* la competizione di una partita, dal contesto: nome come in partita (src/15 _compLabel), sigla, colore e forma dell'emblema */
 function compIntervista1360(player,context){try{if(!_g1360())return null;const p=player||{},cx=String(context||"");
+  /* [qualificazioni 27/12] la qualificazione (girone o sosta) ha il suo nome e non il logo della fase finale. Rosso __CPM_NO_GQUALIF */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF)){let t=cx==="euroMondiale_qualif"?((p.euroMondiale&&p.euroMondiale.type)==="Mondiale"?"Mondiale":"Europeo"):null;
+    if(cx==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&m.q440&&m.week===(p.week||1));if(md)t=(/Qualificazioni (Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||"Europeo";}
+    if(t)return {nome:"Qualificazioni "+t,sigla:t==="Mondiale"?"Q·MND":"Q·EUR",col:"#3b3f8f",tipo:"nazioni"};}
   if(/^euroMondiale/.test(cx)){const mo=(p.euroMondiale&&p.euroMondiale.type)==="Mondiale";const nome=(cx==="euroMondiale_qualif"?"Qualificazioni ":"")+(mo?"Mondiale":"Europeo");
     return {nome,sigla:mo?"MND":"EURO",col:mo?"#f5c542":"#1b4fc0",tipo:mo?"mondiale":"europeo"};}
   if(cx==="nationsCup")return {nome:"Coppa delle Nazioni",sigla:"CdN",col:"#12756d",tipo:"nazioni"};
