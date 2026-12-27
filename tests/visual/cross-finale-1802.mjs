@@ -1,6 +1,7 @@
 // [giro 1802 PO-2029] IL FINALE DEI CROSS TORNA SULL'EROE. Scene forzate a passo fisso (film-1700.mjs con CPM_GI, corpi accesi, 412 px): gi17 cross respinto · gi96 assist in rete.
 // Verde: negli ultimi 60 fotogrammi di 9 s eroe sempre nel quadro, alto fra 0,2 e 0,34 dell'immagine, camera sotto i 2,8 u, busto sopra il riquadro; un solo cambio di camera (oltre 3 u) dopo il cross
 // concluso e a nero pieno (18%-60% dello stacco); il cambio non arriva prima del fotogramma 135 (4,5 s dalla scelta). Rosso (__CPM_NO_G1802): eroe fuori dal quadro in almeno meta' degli ultimi 60.
+// [giro 3159] sul cross parato non si torna piu' sull'eroe nemmeno nei momenti che contano: qui il 3159 e' spento nei due bracci, per provare il passaggio col nero (che resta sul cross finito in rete).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,7 +10,7 @@ const SCENE = (process.env.CPM_SCENE || '17,96').split(',');
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cf1802-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE.join(','), CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_ARRAY: '__CPM_F1802', CPM_FLAGS: rosso ? '__CPM_NO_G1802' : '' } });
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_ARRAY: '__CPM_F1802', CPM_FLAGS: '__CPM_NO_G3159' + (rosso ? ',__CPM_NO_G1802' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); S.neri = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
