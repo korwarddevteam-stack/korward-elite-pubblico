@@ -48,7 +48,8 @@ async function braccio(nome, init, soloA) { const R = { nome, err: [] };
     R.foto = await vaiAllaFoto(page); await sleep(3000);
     if (!init.__CPM_NO_G489) R.attesa = await attendiTeste(page);/* [giro 973] nel rosso del 489 i corpi vengono dal seme: niente teste da aspettare */
     if (init.__CPM_PROVA973) R.alterate973 = await page.evaluate(() => { let n = 0; const S = typeof TESTE470 !== 'undefined' ? TESTE470 : null; const D = window.__CPM_R481_DBG; if (!S || !D) return 0;
-      for (const u of D.uomini) u.av.traverse(m => { if (!m.isMesh || !m.material) return; for (const mt of (Array.isArray(m.material) ? m.material : [m.material])) { const f = mt && S.fatti.get(mt); if (f && f.K && f.d532 && !f.p973) { f.d532.multiplyScalar(2); f.p973 = 1; n++; } } }); return n; });
+      for (const u of D.uomini) u.av.traverse(m => { if (!m.isMesh || !m.material) return; for (const mt of (Array.isArray(m.material) ? m.material : [m.material])) { const f = mt && S.fatti.get(mt); if (f && f.K && f.d532 && !f.p973) { f.d532.multiplyScalar(2); f.p973 = 1; n++; (window.__nomi973 = window.__nomi973 || []).push((u.av.userData.chi240 || {}).nome); } } }); return n; });
+    if (init.__CPM_PROVA973) R.nomi973 = await page.evaluate(() => window.__nomi973 || []);
     /* A. figurine: tre passate, per ogni corpo la migliore (come pelle-240) */
     const corpi = {}, pass973 = {};
     for (let g = 0; g < 3; g++) { await page.evaluate(() => { window.__CPM_G240W = { chiedi: true, scena: 'ritiro', esiti: [], raggio: 0.18, rif532: true }; });
@@ -127,7 +128,8 @@ if (out.verde) { const V = out.verde, add = x => g.push('verde · ' + x);
   if (!(V.dopoScelta && V.dopoScelta.campDone)) add('D racconto intero: ritiro non chiuso'); if (!(V.vaiFinale && V.dopoFinale && V.dopoFinale.campDone)) add('D «Vai al finale»: ritiro non chiuso'); if (!(V.salta && V.dopoSalta && V.dopoSalta.campDone)) add('D «Salta il racconto»: ritiro non chiuso');
   V.err.forEach(x => add('D errore di pagina: ' + x)); }
 if (out.verde && !VECCHIO973) { const n = (out.verde.corpi || []).filter(c => c.rifTipo === 'ritratto').length; if (n < MIN_FIG) g.push(`verde · A973 teste cotte giudicate sul ritratto ${n} < ${MIN_FIG} (non giudicato)`); }
-if (out.rosso973) { const Ro = out.rosso973, L = (Ro.corpi || []).filter(c => c.rifTipo === 'ritratto'), fuori = L.filter(c => !(c.dE <= DE_PELLE));
+if (out.rosso973) { /* [giro 3117] solo le teste alterate: dal 3116 anche i tifosi hanno la testa cotta (pronta quando capita) e non sono fra gli alterati */
+  const Ro = out.rosso973, L = (Ro.corpi || []).filter(c => c.rifTipo === 'ritratto' && (Ro.nomi973 || []).includes(c.nome)), fuori = L.filter(c => !(c.dE <= DE_PELLE));
   console.log(`   rosso973: teste cotte giudicate ${L.length}, fuori soglia ${fuori.length}`);
   if (!(Ro.alterate973 > 0) || L.length < MIN_FIG || fuori.length < L.length) g.push(`rosso973 · A il difetto non si vede su ogni testa cotta (alterate ${Ro.alterate973}, giudicate ${L.length}, fuori ${fuori.length})`); }
 if (out.verde && out.rosso) { const V = out.verde, Ro = out.rosso;
