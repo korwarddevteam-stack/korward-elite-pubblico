@@ -615,6 +615,7 @@
     "porta-corpi-3290": "node porta-corpi-3290.mjs",
     "rovesciata-piede-3291": "node rovesciata-piede-3291.mjs",
     "pallone-testa-3292": "node pallone-testa-3292.mjs",
+    "anticipo-riparte-3293": "node anticipo-riparte-3293.mjs",
     "piede-pallone-3289": "node piede-pallone-3289.mjs",
     "scivolata-riparte-3265": "node scivolata-riparte-3265.mjs",
     "corsa-testa-3264": "node corsa-testa-3264.mjs",
