@@ -59,6 +59,20 @@ if (CHE.includes('A') || CHE.includes('D')) {
   console.log('errori', JSON.stringify(A.errs.slice(0, 3)));
   await A.b.close().catch(() => {}); A.srv.close();
 }
+if (CHE.includes('E')) {/* la card del diario nella pagina vera: Carriera > Storia > Diario */
+  const A = await apri(3246);
+  try {
+    await A.page.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot();
+      C.patch({ season: 3, diary: [...(p.diary || []), { season: 3, week: 6, type: 'story', e: '🤝', k3243: '3|6', headline: 'In Nazionale con te', body: "Un pezzo del FC Zebre si sposta in Nazionale: ci sono anche Christian Silvestri e Simone Rossi. In raduno ritrovi Enrico De Luca: 2 stagioni insieme al FC Nerazzurri.",
+        color: '#2563eb', r3243: [{ n: 'Christian Silvestri', t: 'compagno', club: 'FC Zebre', c: 'juve', anni: 1 }, { n: 'Simone Rossi', t: 'compagno', club: 'FC Zebre', c: 'juve', anni: 1 }, { n: 'Enrico De Luca', t: 'ex', club: 'FC Nerazzurri', c: 'inter', anni: 2 }] }] }); });
+    await sleep(800);
+    for (const t of ['TU', 'Storia', 'Diario']) { const ok = await A.page.evaluate(t => { const L = [...document.querySelectorAll('button,[role=button],a,[data-porta],summary')].filter(e => { const x = (e.innerText || '').trim().toUpperCase(); return x === t.toUpperCase() || x.startsWith(t.toUpperCase()); });
+        L.sort((a, b) => a.innerText.length - b.innerText.length); if (!L[0]) return [...document.querySelectorAll('button')].slice(-12).map(b => b.innerText.slice(0, 25)); L[0].click(); return 'ok'; }, t); console.log('  clic', t, JSON.stringify(ok)); await sleep(1300); }
+    const el = await A.page.$('[data-cpm=card3243]'); if (el) { await el.scrollIntoViewIfNeeded(); await A.page.evaluate(() => window.scrollBy(0, 120)); }
+    await aspettaVolti(A); await scatta(A, 'E-diario');
+  } catch (e) { console.log('E errore', String(e.message).slice(0, 200)); }
+  await A.b.close().catch(() => {}); A.srv.close();
+}
 if (CHE.includes('B')) {
   const A = await apri(3245);
   try {

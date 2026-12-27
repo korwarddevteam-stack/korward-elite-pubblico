@@ -1756,11 +1756,12 @@ function Arrivo3244({player,a,onChiudi}){const club=(player&&player.club)||{};co
   const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const da=_club3243(a.daId,a.da),ins=_club3243(null,a.insieme);const x={n:a.nome,tipo:"ex",club:a.insieme,id:ins&&ins.id,anni:a.anni||1};
   const riga=(cl,t,s)=><div style={{display:"flex",alignItems:"center",gap:SP.md,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{flexShrink:0,width:34,display:"flex",justifyContent:"center"}}>{cl?<TeamBadge team={cl} size={32}/>:null}</span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{s}</span></span></div>;
+  const torna=!a.gia&&!!club.n&&a.insieme===club.n;/* «Torna» solo se ha gia' giocato in QUESTO club */
   const battuta=a.gia?"Guarda chi si rivede! Stavolta lo spogliatoio è lo stesso.":"Quando ho saputo che c'eri tu non ci ho pensato due volte.";
   useEffect(()=>{try{window.__CPM_ARRIVO3244={nome:a.nome};}catch(_e){}},[]);// eslint-disable-line
   return(<Scena3000 cpm="arrivo3244" z={9998} luogo="campo" club={c} indietro={chiudi}
-    sopra={<Facce3243 persone={[{...x,id:(da&&da.id)||x.id,club:a.da||a.insieme}]} max={230}/>} occhiello={a.gia?"Spogliatoio · "+(club.n||""):"Centro sportivo · nuovo acquisto"} titolo={a.gia?"Di nuovo insieme":"Torna "+_cog3243(a.nome)}
-    piede={<Tasto3000 cpm="arrivo3244-avanti" onClick={chiudi}>Bentornato</Tasto3000>}>
+    sopra={<Facce3243 persone={[{...x,id:(da&&da.id)||x.id,club:a.da||a.insieme}]} max={230}/>} occhiello={a.gia?"Spogliatoio · "+(club.n||""):"Centro sportivo · nuovo acquisto"} titolo={a.gia?"Di nuovo insieme":(torna?"Torna ":"Ritrovi ")+_cog3243(a.nome)}
+    piede={<Tasto3000 cpm="arrivo3244-avanti" onClick={chiudi}>{a.gia?"Allo spogliatoio":torna?"Bentornato":"Benvenuto"}</Tasto3000>}>
     <div style={{marginTop:SP.sm}}>
       {!a.gia&&riga(da,"Arriva "+artClub1426(a.da,"da"),a.nome+(a.eta?", "+a.eta+" anni":"")+(a.da===a.insieme?" · "+((a.anni||1)>1?a.anni+" stagioni":"una stagione")+" insieme lì":""))}
       {(a.gia||a.da!==a.insieme)&&riga(ins,storia3243(x),a.gia?"Adesso giocate di nuovo insieme "+artClub1426(club.n||"","a")+".":"Da questa settimana è in rosa con te.")}
@@ -1769,12 +1770,12 @@ function Arrivo3244({player,a,onChiudi}){const club=(player&&player.club)||{};co
   </Scena3000>);}
 /* la card piccola (diario, mercato): volti in fila e la riga di storia */
 function Card3243({persone,testo}){if(!persone||!persone.length)return null;
-  return(<div data-cpm="card3243" style={{display:"flex",alignItems:"center",gap:SP.md,marginTop:6,padding:"8px 10px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo}}>
-    <span style={{display:"flex",flexShrink:0}}>{persone.slice(0,3).map((x,i)=>{return(<span key={x.n} style={{position:"relative",width:44,height:44,marginLeft:i?-10:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",border:"2px solid "+TINTE.bordo,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+  return(<div data-cpm="card3243" style={{display:"flex",flexDirection:"column",alignItems:"stretch",gap:6,marginTop:6,boxSizing:"border-box",width:"100%",minWidth:0,padding:"8px 10px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo}}>
+    <span style={{display:"flex",flexShrink:0,alignSelf:"flex-start"}}>{persone.slice(0,3).map((x,i)=>{return(<span key={x.n} style={{position:"relative",width:44,height:44,marginLeft:i?-10:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",border:"2px solid "+TINTE.bordo,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
       <Volto2797 tipo="giocatore" chiave={x.n} tinta="#2a3346" h={44}/></span>);})}</span>
-    <span style={{minWidth:0,flex:1}}>{persone.slice(0,3).map(x=>{const cl=_club3243(x.id||x.c,x.club);return(<span key={x.n} style={{display:"flex",alignItems:"center",gap:6,minWidth:0,lineHeight:1.3}}>
-      {cl&&<span style={{flexShrink:0,display:"flex"}}><TeamBadge team={cl} size={16}/></span>}
-      <span style={{minWidth:0,fontSize:FS.small,color:TINTE.testo,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}><b>{x.n}</b>{testo?"":" · "+storia3243(x)}</span></span>);})}
+    <span style={{minWidth:0,flex:1}}>{persone.slice(0,3).map(x=>{const cl=_club3243(x.id||x.c,x.club);return(<span key={x.n} style={{display:"flex",alignItems:"flex-start",gap:6,minWidth:0,lineHeight:1.3,marginTop:2}}>
+      {cl&&<span style={{flexShrink:0,display:"flex",marginTop:1}}><TeamBadge team={cl} size={16}/></span>}
+      <span style={{minWidth:0,fontSize:FS.small,color:TINTE.testo,overflowWrap:"anywhere"}}><b>{x.n}</b>{testo?"":<span style={{color:TINTE.sec}}>{" · "+storia3243(x)}</span>}</span></span>);})}
       {testo&&<span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.35,marginTop:2}}>{testo}</span>}</span></div>);}
 if(typeof window!=='undefined'){try{window.__CPM_RITROVO3243F={ritrovo:ritrovo3243,segna:segnaRitrovo3243,storia:storia3243,battuta:battuta3243};}catch(_e){}}
 function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
