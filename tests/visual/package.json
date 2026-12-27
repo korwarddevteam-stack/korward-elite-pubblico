@@ -343,6 +343,7 @@
     "rete-2112": "node rete-2112.mjs",
     "arbitro-2112": "node arbitro-2112.mjs",
     "rigore-area-3210": "node rigore-area-3210.mjs",
+    "rigore-rincorsa-3213": "node rigore-rincorsa-3213.mjs",
     "punizione-ferma-3211": "node punizione-ferma-3211.mjs",
     "rigore-posti-2112": "node rigore-posti-2112.mjs",
     "rigore-camera-1244": "node rigore-camera-1244.mjs",
