@@ -479,6 +479,7 @@
     "pixel-3045": "node pixel-3045.mjs && CPM_ROSSO3045=1 node pixel-3045.mjs",
     "pixel-3142": "node pixel-3142.mjs && CPM_ROSSO3142=1 node pixel-3142.mjs",
     "trame-3144": "node trame-3144.mjs && CPM_ROSSO3144=1 node trame-3144.mjs",
+    "definizione-3216": "node definizione-3216.mjs && CPM_ROSSO3216=1 node definizione-3216.mjs",
     "ossa-3044": "node ossa-3044.mjs && CPM_ROSSO3044=1 node ossa-3044.mjs",
     "disegno-1957": "node disegno-1957.mjs && CPM_ROSSO1957=1 node disegno-1957.mjs",
     "gelo-1958": "node gelo-1958.mjs && CPM_ROSSO1958=1 node gelo-1958.mjs",
