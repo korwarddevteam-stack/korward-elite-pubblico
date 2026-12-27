@@ -799,7 +799,7 @@
     "ombre-1029": "node ombre-1029.mjs",
     "ritiro-1029": "node ritiro-1029.mjs",
     "tifosi-1029": "node tifosi-1029.mjs",
-    "visi-vicini-3257": "node visi-vicini-3257.mjs",
+    "murale-pronto-3257": "node murale-pronto-3257.mjs",
     "fuori-quadro-3256": "node fuori-quadro-3256.mjs",
     "capelli-copia-3231": "node capelli-copia-3231.mjs",
     "capelli-parata-1029": "node capelli-parata-1029.mjs && CPM_ROSSO=1 node capelli-parata-1029.mjs",

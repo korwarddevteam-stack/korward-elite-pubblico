@@ -1,39 +1,39 @@
-# Giro 3257 · PO-3484 — Allo scadere del velo si guardano tutti i visi vicini
+# Giro 3257 · PO-3484 — Il murale ha i tifosi pronti prima di aprirsi
 
-Richiesta: Antonio 26/12 «Nelle scene 3D i volti devono essere già caricati!». Difetto trovato dal thread «Far comparire
-prima le scene 3D» (giro 3271): autografi si apriva al tetto dei 10 s con sei-otto tifosi col viso del pacchetto.
+Richieste: Antonio 26/12 «Nelle scene 3D i volti devono essere già caricati!» e 27/12 «ottimizza le prestazioni di
+caricamento delle scene 3D, ci vuole un pò prima che compaiano».
 
-## Causa (misurata sul percorso vero: Home 20 s, processore x2, sito `dist-web`)
+La prima stesura (commit 1f90599e8) faceva aspettare al velo tutti i visi vicini: murale da 17 a 25 s. Fermata dal
+coordinatore e sostituita da questa: l'attesa non si allunga, i visi si preparano prima.
 
-1. La proroga del giro 3227 (velo fino a 20 s) guardava solo i tre visi più grandi.
-2. Se al tetto la scena stava ancora preparando i corpi (`_TIENI1521`), il velo si alzava senza guardare nessun viso.
+## Causa
 
-## Correzione (`src/16`, `_tiene3227`)
+I cinque tifosi del murale stavano nella lista della Home dopo i compagni in campo, e l'invito, che si legge per
+qualche secondo prima della scena, non preparava niente.
 
-Al tetto il velo aspetta ogni viso alto almeno 26 punti e i corpi ancora in preparazione. Limite invariato: due volte il tetto.
-Rosso `__CPM_NO_G3257`.
+## Correzione (`src/16`, `src/18`), rosso `__CPM_NO_G3257`
 
-## Prima e dopo
+1. Mentre l'invito è sullo schermo i volti di eroe e tifosi vanno in fila davanti a quelli della Home.
+2. Nella lista della Home (popolarità da 50 in su, murale mai visto) vengono prima dei compagni.
+3. La proroga del velo del giro 3227 conta dal momento in cui la scena è coperta: 20 s in tutto, non dall'arrivo dei
+   corpi. È scritto nel codice; nessuna prova di questo giro ha raggiunto quel limite.
 
-| scena | prima | dopo |
+## Prima e dopo (sito `dist-web`, Home 20 s, processore x2, due bracci insieme)
+
+| tempo per preparare | prima | dopo |
 |---|---|---|
-| murale | 17,1 s, 3 visi provvisori (31 punti) | 24,7 s, 0 |
-| autografi (tifosi mai preparati) | 13,5 s, 6 visi | 24 s, 5 visi |
-| parata | 20,7 s | 21,1 s |
-| ritiro | 14,8 s, 0 | 14,6 s, 0 |
-| spogliatoio | 13,3 s, 0 | 13,5 s, 0 |
-| matrimonio | 15,8 s, 3 visi da 19-21 punti | uguale |
+| 6 s di invito (due prove) | 16,6 e 16,3 s, 3 visi provvisori | 17,5 e 17,4 s, 0 e 1 |
+| 20 s | 17,2 s, 3 visi provvisori | 9,8 s, 0 |
 
-Limiti:
-- Sugli autografi col telefono x2 il limite dei 20 s non basta se nessun tifoso è stato preparato. La prova apre la
-  scena con un club diverso da quello della carriera: nel gioco la Home prepara quei tifosi prima (giro 2715), quindi
-  è il caso peggiore, non quello normale.
-- Il prezzo è un'attesa più lunga (murale +7,6 s) solo quando i visi non sono pronti.
-- Tempi del banco, non del telefono di Antonio. Vacanza non misurata (la sonda non l'ha aperta).
+Chi risponde all'invito in pochi secondi su un telefono lento, coi tifosi non ancora preparati dalla Home, può vedere
+ancora un viso arrivare dopo. Con 6 s d'invito l'apertura è circa 1 s più tarda. Tempi del banco, non del telefono di Antonio.
+
+Autografi: nel gioco i tifosi li prepara già la Home (giro 2715); la sonda usa un club di prova e misura il caso peggiore.
+Lì il comportamento resta quello di prima.
 
 ## Controlli
 
-Nuovo `npm run visi-vicini-3257` (circa 35 s, verde e rosso), nella riga di `src/16` della mappa.
-Verdi anche viso-sempre-3227, chi-conta-3228, attesa-piena-3225, volti-casa-3013, parata-1074, ritiro-489, autografi-tutti-3222,
-mappa-unica.
-Non girati: gate, partita-vera, sentinelle, memoria, spalle-146, pelle-240.
+Nuovo `npm run murale-pronto-3257` (circa 30 s, verde e rosso). Il collegamento dell'invito è giudicato nel sorgente, non giocando la carriera.
+Verdi: volti-casa-3013, volti-altri-3116, mappa-unica, career-invariants, save-compat. viso-sempre-3227 (infermeria, zona mista)
+e chi-conta-3228 rossi con altre prove in corsa, verdi da soli.
+Non girati: gate, partita-vera, sentinelle, memoria, career-critical, spalle-146, pelle-240.
