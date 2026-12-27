@@ -22,7 +22,7 @@ function salva(name, over = {}) {
   const s = 78;
   return { name, nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 23, weekLived: true, age: 24, ovr: s, tutorialDone: true, position: 'ATT',
     club: CLUB, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s }, value: 12,
-    form: 70, morale: 72, fatigue: 10, coachTrust: 70, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], bankBalance: 80000, u18Seasons: 1,
+    form: 70, morale: 72, fatigue: 10, coachTrust: 45/* [giro 3063] sotto 55: dal giro 2099 senza voti recenti i rialzi oltre 55 si fermano */, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], bankBalance: 80000, u18Seasons: 1,
     hasAgent: true, agent: { id: 'ag1', name: 'Marco Gestini', style: 'boutique', rapport: 60, since: { s: 1, w: 1 }, lastCheckin: { s: 3, w: 22 } }, agentTask: null, agentStyleSeen: 3, renewWarn94: 3,
     history: [], worldMemory: [], rival: null, totalMatches: 61, totalGoals: 31, log: [], ...AP, ...over };
 }
@@ -115,7 +115,7 @@ if (V) {
   ok(V.chA.length >= 1 && V.chA.every(x => x.stato !== 'aperta' || true), `verde A: la notte ha avuto chiamate (${V.chA.length})`);
   ok(V.modA === 1, `verde A: notte rifiutata → schermata della cessione (${V.modA})`);
   ok(cs.tipo === 'trasferimento definitivo' && k >= 1.5 && k <= 1.81 && !V.chA.some(x => x.club === cs.club), `verde A: cessione al ${cs.club}, definitiva, ${cs.fee} mln = ${k && k.toFixed(2)}× il valore, club che non aveva chiamato`);
-  ok(V.A && V.A.club === 'FC Merseyside' && V.A.ct === 74 && V.A.mor === 68, `verde A muro: resti (${V.A && V.A.club}), fiducia 70→${V.A && V.A.ct}, morale 72→${V.A && V.A.mor}`);
+  ok(V.A && V.A.club === 'FC Merseyside' && V.A.ct === 49 && V.A.mor === 68, `verde A muro: resti (${V.A && V.A.club}), fiducia 45→${V.A && V.A.ct}, morale 72→${V.A && V.A.mor}`);
   ok(V.A && V.A.pres && V.A.pres.cid === 'liv' && V.A.pres.v === -15 && V.A.dich && V.A.dich.v === 'restare' && V.A.log.some(l => /muro/i.test(l)) && V.modAdopo === 0, `verde A muro: presidente -15 (${V.A && JSON.stringify(V.A.pres)}), procuratore «restare», riga nel registro, schermata chiusa`);
   ok(V.modB === 1 && V.B && V.csB && V.B.club === V.csB.club && V.B.pres && V.B.pres.cid === 'liv' && V.B.pres.v === 8 && V.B.log.some(l => /Cessione accettata/.test(l)) && V.modBdopo === 0, `verde B accetta: club ${V.B && V.B.club} = ${V.csB && V.csB.club}, vecchio presidente +8`);
   ok(V.Cascolta > 0 && V.C === 0 && V.Coff === 1, `verde C: offerta ascoltata → nessuna cessione (${V.C}), modale offerta (${V.Coff})`);

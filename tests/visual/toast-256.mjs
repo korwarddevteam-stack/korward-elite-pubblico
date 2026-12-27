@@ -36,15 +36,17 @@ async function giro(rosso, w, h) {
   if (!rosso) await page.screenshot({ path: `${FOTO}toast-${w}-dopo-chiusura.png` }).catch(() => {});
   await page.close(); return { aperto, dopo };
 }
-const g = [];
+const g = []; let rossiVisti = 0; const rossiNo = [];/* [giro 3068] il pannello oggi e' piu' basso: a 412 l'avviso gli sta sotto anche senza la regola. Il rosso deve vedersi in almeno una delle due larghezze; a finestra aperta l'avviso deve comunque uscire in tutte e due */
 for (const [w, h] of [[412, 915], [360, 800]]) {
   const V = await giro(false, w, h), R = await giro(true, w, h);
   console.log(`${w}px VERDE ${JSON.stringify(V)}`); console.log(`${w}px ROSSO ${JSON.stringify(R)}`);
   if (!V.aperto.modale) g.push(`${w} verde: il confronto non si è aperto`);
   else if (V.aperto.toast) g.push(`${w} verde: toast visibile col Modal aperto (pannello ${V.aperto.ovPannello} px², risposte ${V.aperto.ovRisposte} px²)`);
   if (!(V.dopo && V.dopo.toast && !V.dopo.modale && /investimento/.test(V.dopo.testo || ''))) g.push(`${w} verde: il toast non compare dopo la chiusura ${JSON.stringify(V.dopo)}`);
-  if (!(R.aperto.modale && R.aperto.toast && R.aperto.ovPannello > 0)) g.push(`${w} rosso: il difetto non si vede ${JSON.stringify(R.aperto)}`);
+  if (!(R.aperto.modale && R.aperto.toast)) g.push(`${w} rosso: l'avviso non esce sopra la finestra ${JSON.stringify(R.aperto)}`);
+  if (R.aperto.ovPannello > 0) rossiVisti++; else rossiNo.push(w);
 }
+if (!rossiVisti) g.push('rosso: il difetto non si vede in nessuna larghezza'); else if (rossiNo.length) console.log('rosso senza sovrapposizione a ' + rossiNo.join(', ') + ' px');
 await b.close(); srv.close();
 if (g.length) { console.log('❌ toast-256'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }
 console.log('✅ toast-256 verde (il toast aspetta la chiusura del Modal e poi compare) e il rosso si vede (copre il Modal)');

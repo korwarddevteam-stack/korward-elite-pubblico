@@ -5,9 +5,12 @@
    (D) [2986b] col pallone provocato fermo a 5,5 u dall'eroe (succede a tratti da solo) nessuna attesa arriva al tetto di 12 s e il testo sulla scena sta sotto 5 s. ROSSO --rosso (__CPM_NO_G2986): A e B cadono. ROSSO --rosso-b (__CPM_NO_G2986B): D cade. */
 import { corsa } from './misura-2986.mjs';
 const ROSSO = process.argv.includes('--rosso'), ROSSOB = process.argv.includes('--rosso-b'), cad = {}, cade = (k, t) => { (cad[k] = cad[k] || []).push(t); };
-if (!ROSSO) try { const r = await corsa({ rossoB: ROSSOB, modo: 'salienti', cpu: 1, momenti: 2, lontano: 5.5 }), P = r.pass.filter(p => p.ap); r.errori.forEach(e => cade('errori', 'lontano: ' + e)); if (r.tiene.length < 2) cade('non giudicato', `lontano: ${r.tiene.length} attese`);
+/* [giro 3089] D gira coi corpi semplici: il pallone fermo non dipende dai corpi e sul runner di GitHub i corpi 3D lasciavano 17-23 fotogrammi in 12 s,
+   mentre alla scena pronta ne servono 20-32 (misurato sul banco). Un'attesa al tetto si giudica da 40 fotogrammi in su; nessuna attesa giudicata = non giudicato. */
+if (!ROSSO) try { const r = await corsa({ rossoB: ROSSOB, modo: 'salienti', cpu: 1, momenti: 2, lontano: 5.5, glb: false }), P = r.pass.filter(p => p.ap); r.errori.forEach(e => cade('errori', 'lontano: ' + e)); if (r.tiene.length < 2) cade('non giudicato', `lontano: ${r.tiene.length} attese`);
   console.log(`  pallone a 5,5 u: attese ${JSON.stringify(r.tiene.map(t => [t.attesa, t.pronta, t.quadri]))} · testo sulla scena ${P.map(p => p.apertura).join(' ')} ms`);
-  r.tiene.forEach((t, i) => { if (!t.pronta && t.quadri >= 20) cade('D', `attesa ${i + 1} fino al tetto, ${t.attesa} ms`); }); P.slice(1).forEach(p => { if (p.apertura > 5000) cade('D', `testo sulla scena ${p.apertura} ms`); });
+  if (!r.tiene.some(t => t.pronta || t.quadri >= 40)) cade('non giudicato', 'lontano: macchina troppo lenta, nessuna attesa con 40 fotogrammi');
+  r.tiene.forEach((t, i) => { if (!t.pronta && t.quadri >= 40) cade('D', `attesa ${i + 1} fino al tetto, ${t.attesa} ms`); }); P.slice(1).forEach(p => { if (p.apertura > 5000) cade('D', `testo sulla scena ${p.apertura} ms`); });
 } catch (e) { cade('errori', 'lontano: ' + String(e.message).slice(0, 160)); }
 if (!ROSSOB) await Promise.all((ROSSO ? ['salienti'] : ['salienti', '2d']).map(async modo => { try {
   const r = await corsa({ rosso: ROSSO, modo, cpu: 2, momenti: 2 }), P = r.pass.filter(p => p.ap); r.errori.forEach(e => cade('errori', modo + ': ' + e)); if (P.length < 2) cade('non giudicato', `${modo}: ${P.length} passaggi`);
