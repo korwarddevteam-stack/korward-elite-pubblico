@@ -5018,6 +5018,9 @@ function staff553(casa,osp){try{if(typeof aspettoFigurina225!=='function'||typeo
     const ap=Object.assign({},appearanceFromSeed(hashStr('mister/'+sl)),fg.hair?{hair:fg.hair}:null,{_fig240:fg});
     out[k]={chiave:ch,fg,ap,z,h:+(1.70+(hashStr('statura553/'+sl)%17)/100).toFixed(2)};});
   return Object.keys(out).length?out:null;}catch(_e){return null;}}
+/* [giro 3230 · PO-3457] L'ARBITRO HA IL VOLTO PRONTO COME I VENTIDUE. Era l'unica persona in campo fuori dalla lista delle teste da preparare (Home e prepartita): entrava
+   davanti alle due file col viso generico e lo cambiava dopo circa 10 s. Stessa chiave di refMesh (src/12, giro 1790). Rosso window.__CPM_NO_G3230 */
+function arbitro3230(club){try{if((typeof window!=='undefined'&&window.__CPM_NO_G3230)||typeof aspettoFigurina225!=='function')return [];const f=aspettoFigurina225("arbitro-"+((club&&(club.n||club.name))||"L'avversario"),'arbitro');return f&&f.file?[f]:[];}catch(_e){return [];}}
 function chiaveOspiti553(club){const c=club||{};return 'mister/'+(c.id||c.n||'ospiti');}
 /* [giro 860 · PO-1087] il padre del figlio d'arte in tribuna nel 3D: la sua figurina e' il volto che aveva da eroe (famiglia.padre.voltoEroe,
    chiave «volto-N» di tipo «padre»); senza volto salvato (salvataggi vecchi) il primo candidato del suo aspetto, come per l'eroe (chiave
@@ -6914,9 +6917,9 @@ function _g1521(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G152
 /* [giro 3017] pausa: finche' e' vera i pezzi aspettano (al massimo 4 s). Nella parata prima si vestono i volti di chi sta sul tetto, poi arriva la folla: misurato col
    processore quattro volte piu' lento, al tetto del velo 17 giocatori su 18 avevano ancora la faccia provvisoria pur coi volti gia' sul disco */
 function _pezzi1521(g,vivo,k,pausa){_TIENI1521++;let fatto=false;const via=()=>{if(!fatto){fatto=true;_TIENI1521=Math.max(0,_TIENI1521-1);}};
-  return new Promise(ok=>{let pz=0;const tp3017=performance.now();const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}if(pausa&&performance.now()-tp3017<4000&&pausa()){setTimeout(giro,30);return;}if(pausa&&!pz)setTimeout(via,3500);/* [giro 3017] pronti i volti della squadra, la folla trattiene il velo al massimo altri 3,5 s: su un telefono lento entra a scena aperta, al posto dei pannelli */const t0=performance.now();let r;
-      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;
-      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
+  return new Promise(ok=>{let pz=0,mx=0;const tp3017=performance.now();const giro=()=>{if(vivo&&!vivo()){via();ok(false);return;}if(pausa&&performance.now()-tp3017<4000&&pausa()){setTimeout(giro,30);return;}if(pausa&&!pz)setTimeout(via,3500);/* [giro 3017] pronti i volti della squadra, la folla trattiene il velo al massimo altri 3,5 s: su un telefono lento entra a scena aperta, al posto dei pannelli */const t0=performance.now();let r;
+      try{do{r=g.next();}while(!r.done&&performance.now()-t0<40);}catch(e){r={done:true};try{console.warn('[CPM-1521]',k,e&&e.message);}catch(_e){}}pz++;mx=Math.max(mx,performance.now()-t0);
+      if(!r.done){setTimeout(giro,0);return;}via();try{if(typeof window!=='undefined'){const W=window.__CPM_W1521||(window.__CPM_W1521={});W[k||'scena']={pezzi:pz,mx:Math.round(mx)/* [giro 3229] il pezzo piu' lungo, per il guardiano */,t:Math.round(performance.now())};}}catch(_e){}ok(true);};
     setTimeout(giro,0);});}
 function _g1522(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1522);}catch(_e){return true;}}/* [giro 1522] ritiro e firma a pezzi */
 function _voltiInArrivo1029(s){if(_TIENI1521>0)return 1;/* [giro 1521] corpi ancora in preparazione */if(_nessunoInArrivo1073()){try{if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_V1073||(window.__CPM_V1073={salti:0,visite:0});W.salti++;if(window.__CPM_VER1073){let n=0;s.traverse(x=>{const u=x.userData,U=u&&(u.testa470||u.testa467);if(!U||U.pronta)return;for(let p=x;p;p=p.parent)if(p.visible===false)return;n++;});if(n>0)W.errori=(W.errori|0)+1;}/* collaudo: la visita di prima avrebbe detto 0? */}}catch(_e){}return 0;}
@@ -6995,12 +6998,16 @@ function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G10
    2,6) e il viso nella trama occupa circa un quarto del lato: a 1024 restano ~250 texel per ~100 px di viso disegnato. Qui ogni
    materiale dei capelli della scena passa a una COPIA a 1024 della sua trama, una per colore, solo per questa scena (la trama a
    2048 resta in cache per le scene di primo piano e non sale mai sulla scheda della parata). Rosso __CPM_NO_G1029C. */
-function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1029C)return 0;let n=0;
+/* [giro 3231 PO-3458] LA COPIA E' UNA PER TRAMA, NON UNA PER PERSONA. La memoria di qui sopra andava per materiale, e da quando ogni corpo ha il
+   suo materiale dei capelli ogni persona della parata si rifaceva la stessa copia: 14 trame da 1024 identiche in scheda invece di 2, e una
+   tela ridotta e caricata a ogni persona che entrava nel quadro. Il materiale resta uno per persona, la trama e' in comune. Rosso __CPM_NO_G3231 */
+function _capelliRidotti1029(scene,cache,N){try{if(typeof window!=='undefined'&&window.__CPM_NO_G1029C)return 0;let n=0;const una=!(typeof window!=='undefined'&&window.__CPM_NO_G3231);
   scene.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(!/^KorwardNativeHair_/.test(m.name||'')||/\|1029c$/.test(m.name))return;
     for(let q=o;q;q=q.parent)if(!q.visible)return; /* solo cio' che si disegna: una copia per un livello di dettaglio nascosto costava memoria senza togliere nulla (autografi +52 MB, infermeria +11) */
     const map=m.map,im=map&&map.image;if(!im||!(im.width>N))return;let m2=cache.get(m.uuid);
-    if(!m2){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);
-      const t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;
+    if(!m2){let t=una?cache.get(map.uuid):null;/* [giro 3231] */if(!t){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,N,N);
+      t=new THREE.CanvasTexture(c);t.flipY=map.flipY;t.encoding=map.encoding;t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.anisotropy=map.anisotropy;t.needsUpdate=true;if(una)cache.set(map.uuid,t);
+      try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_COPIE3231=(window.__CPM_COPIE3231|0)+1;}catch(_e){}}
       m2=m.clone();m2.name=m.name+'|1029c';m2.map=t;m2.needsUpdate=true;cache.set(m.uuid,m2);}
     o.material=m2;n++;});return n;}catch(_e){return 0;}}
 /* [giro 1074 PO-1304, provvisori — rosso __CPM_NO_G1074, guardiano parata-1074] UN TIFOSO SPENTO NON SI RICALCOLA.
