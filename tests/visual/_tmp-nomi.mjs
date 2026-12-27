@@ -1,3 +1,0 @@
-import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs';
-const s=await startServer(),b=await launchBrowser();const r=await apri(b,s.address().port,'ritiro',{sec:0.1,conta:`const o={};for(const a of 'Omar Kofi Ibra Moussa Luis Pedro Jamal Yaya Sadio Leo Marco Adama'.split(' '))for(const c of 'Kone Diallo Silva Traore Mensah Rossi Santos Okafor Bianchi Sow'.split(' ')){const f=aspettoFigurina225(a+' '+c);if(!f||!f.p||o[f.n])continue;const L=parseInt(f.p.slice(2,4),16);o[f.n]=[a+' '+c,f.n,f.k,f.h,f.p,L];}window.__B80.g1878={c:Object.values(o).sort((x,y)=>x[5]-y[5])}`});
-for(const x of r.g1878.c)console.log(x.join(' '));await b.close();s.close();

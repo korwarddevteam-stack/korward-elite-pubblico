@@ -1,8 +1,0 @@
-import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { CONTA, dE, dL } from './viso-braccia-1879.mjs';
-const N=['Luca Ferri','Simone Leone','Adama Sow','Andrea Riva','Davide Conti','Matteo Sala','Kofi Mensah','Paolo Greco','Sadio Silva','Marco Bassi','Nicola Testa','Enrico Villa'];
-const E=[['Marco Ferrante',N],['Kofi Mensah',[...N.slice(6),...N.slice(0,6)]],['Andrea Riva',[...N.slice(3),...N.slice(0,3)]]];
-const med=a=>a.sort((x,y)=>x-y)[a.length>>1],s=await startServer(),b=await launchBrowser(),lin=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};const F=process.env.CORPO?JSON.parse(process.env.CORPO):null;
-await Promise.all(E.map(async([er,nn],i)=>{const comp=nn.filter(n=>n!==er).slice(0,10).map((name,j)=>({name,num:j+2}));
- const r=await apri(b,s.address().port,'festa',{dsf:2,props:{compagni:comp,eroe:er,mister:{name:'Carlo Bruni',style:'Offensivo'}},sec:8.2,foto:process.env.FT?[2,3.3,4.7,6,8]:[],eti:(process.env.ETI||'-fes')+i,prepara:[...nn,er,'Carlo Bruni','Prova Eroe'],flag:[],pagina:p=>p.addInitScript(([v,e])=>{if(v)window.__CPM_CORPO1879=v;window.__CPM_EROE23={nome:e,volto:null,avatarId:null,ruolo:'Attaccante'};},[F,er]),conta:CONTA([50,70,90,110,130,150,170,190,210,230,250,270])});
- const M={};for(const [n,c,ma,av,vi] of r.g1878.c)if(vi)for(const [t,x] of [['m',ma],['a',av]])if(x){const m=M[c]=M[c]||{d:[],l:[],f:[[],[],[]],v:[]};m.d.push(dE(x,vi));m.l.push(dL(x,vi));m.v.push(n+t+dE(x,vi));[0,1,2].forEach(j=>m.f[j].push(lin(vi[j])/lin(x[j])));}
- for(const k in M)console.log(i,k,'dE',med(M[k].d),'dL',med(M[k].l),'f',M[k].f.map(x=>+med(x).toFixed(2)).join('/'),M[k].v.join(' '));if(r.g1878.err)console.log(r.g1878.err);}));await b.close();s.close();

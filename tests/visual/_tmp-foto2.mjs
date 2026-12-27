@@ -1,4 +1,0 @@
-import fs from 'node:fs'; import { startServer, launchBrowser } from './lib/harness.mjs'; import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs';
-const pl=JSON.parse(fs.readFileSync(new URL('./fixtures/carriera-2483.json',import.meta.url),'utf8')).player;const L=process.argv[2].split(',');
-for(const n of L){const [fam,k,v]=n.split('.');SCENE[n]=['SceltaScena2569',{sc:{fam,k,variante:+(v||0),tipo:k.replace(/\d+$/,''),liv:+(process.env.LIV||2)},player:pl}];}
-const F=(process.env.F||'2,5,8').split(',').map(Number),s=await startServer(),b=await launchBrowser();await Promise.all(L.map(async n=>{const r=await apri(b,s.address().port,n,{foto:F,sec:Math.max(...F)+.5,eti:'-c'+(process.env.LIV||''),flag:(process.env.FL||'').split(',').filter(Boolean)});console.log(r.files.join(' '));}));await b.close();s.close();
