@@ -1405,6 +1405,12 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3453 | 27/12 | giro 3226: Notte dei Premi senza blocchi | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
 | PO-3454 | 27/12 | giro 3227: colloquio col mister senza viso predefinito | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
 | PO-3462 | 27/12 | giro 3235: intervista prima della partita in sala stampa 3D | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
+| PO-3429 | 27/12 | giro 3202: contrasti piu naturali | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3430 | 27/12 | giro 3203: cross dell eroe in corsa | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3431 | 27/12 | giro 3204: dopo il passaggio l eroe continua l azione | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3439 | 27/12 | giro 3212: contrasto: arriva sul pallone coi passi | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3465 | 27/12 | giro 3238: le qualificazioni mondiali col nome giusto | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3466 | 27/12 | giro 3239: cartello dell intervallo non copre il gioco | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
