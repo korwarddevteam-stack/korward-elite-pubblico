@@ -30,6 +30,6 @@ if (esiti.some(e => !e.clip.length)) { console.log('❌ NON GIUDICATO: un eroe s
 const buoni = esiti.filter(e => e.clip.some(c => e.s.vuole.test(c))).length;
 if (ROSSO) { if (buoni === esiti.length) { console.log('✅ prova del rosso riuscita: senza la correzione il contrasto perso e\' di nuovo l\'affondo basso'); process.exit(0); } console.log('❌ PROVA DEL ROSSO FALLITA'); process.exit(2); }
 const allungo = esiti.filter(e => e.clip.some(c => /^allungo582/.test(c))).length;
-const tempi = esiti.every(e => e.fam.length === 1 && e.fam[0] === 'allungo');
+const tempi = esiti.every(e => e.fam[0] === 'allungo' && e.fam.slice(1).every(f => /^(miss|sconforto577|fiato577)$/.test(f)));/* dopo l'intervento perso l'eroe mostra il disappunto: e' un altro gesto, non un cambio di famiglia */
 if (allungo || buoni !== esiti.length || !tempi) { console.log(`❌ gesti attesi ${buoni}/${esiti.length} · affondi bassi ${allungo} · famiglia invariata ${tempi}`); process.exit(2); }
 console.log('✅ contrasto perso in piedi col piede dal lato del pallone, spalla e allungo corto si montano, tempi invariati');

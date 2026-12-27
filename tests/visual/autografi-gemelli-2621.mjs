@@ -5,6 +5,8 @@
    (come il 2619): si giudica la mediana degli otto, perche' il singolo viso cambia con l'ombra del vicino.
    VERDE  otto ritratti e otto abiti diversi, nessuno col viso dell'eroe, pallore mediano entro PALLIDO.
    ROSSO (__CPM_NO_G2621) meno di otto ritratti e di otto abiti, pallore oltre PALLIDO.
+   [giro 3222] il velo aspetta tutti i corpi (__CPM_TETTO1050, solo banco): con tre pagine insieme si alzava al tetto dei 10 s e la foto aveva 0-5 tifosi su 8,
+   cioe' si giudicava la velocita' del banco. L'attesa dei tifosi in gioco la giudica autografi-tutti-3222.
    Uso: node autografi-gemelli-2621.mjs · CPM_FOTO=1 scrive out/g2621/. Uscita 0 = verde. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -15,7 +17,7 @@ const med = a => { const s = [...a].sort((x, y) => x - y); return (s[(s.length -
 
 async function braccio(b, url, rosso, [club, eroe]) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, ...(rosso ? { __CPM_NO_G2621: 1 } : {}) });
+  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, __CPM_TETTO1050: 90000, ...(rosso ? { __CPM_NO_G2621: 1 } : {}) });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { try { return typeof AutografiStage883 === 'function' && (_caricaVolti23(), !!window.__CPM_FIG240('Kone', 'mister')) && document.getElementById('root').children.length > 0; } catch (e) { return false; } }, null, { timeout: 90000 });
   /* le teste si cuociono prima di montare la scena: col disegno acceso ci mettono piu' di un minuto e si misurerebbe la testa del pacchetto */
@@ -29,7 +31,7 @@ async function braccio(b, url, rosso, [club, eroe]) {
     const el = document.createElement('div'); el.id = 'banco2621'; el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999'; document.body.appendChild(el);
     ReactDOM.createRoot(el).render(React.createElement(AutografiStage883, { club: CLUBS.find(c => c.id === cid), avatarId: 3, nome, heroNum: 9, stagione: 1, gradino: 2 }));
   }, [club, eroe]);
-  const pronta = await page.waitForFunction(() => { const v = window.__CPM_VELO1029, a = window.__CPM_AUT883; return v && v.velate > 0 && v.rivelate >= v.velate && _nessunoInArrivo1073() && a && a.fase === 'foto'; }, null, { timeout: 60000 }).then(() => true, () => false); await sleep(2500);
+  const pronta = await page.waitForFunction(() => { const v = window.__CPM_VELO1029, a = window.__CPM_AUT883; return v && v.velate > 0 && v.rivelate >= v.velate && _nessunoInArrivo1073() && a && a.fase === 'foto'; }, null, { timeout: 110000 }).then(() => true, () => false); await sleep(2500);
   /* la testa sta 9 cm sopra il suo osso; il riquadro copre fronte, guance e mento */
   const T = await page.evaluate(() => { const W = window.__W2621, d = document.querySelector('#banco2621 canvas').getBoundingClientRect(), V = () => new THREE.Vector3(); return { abiti: W.abiti, visi: W.p.map(x => {
     let h = null, n = null; x.av.traverse(o => { if (o.isBone && o.name === 'head') h = h || o; if (o.isBone && o.name === 'neck_01') n = n || o; }); if (!h || !n || !W.cam) return { ru: x.ru, file: x.file };
