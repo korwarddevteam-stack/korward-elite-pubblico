@@ -580,6 +580,8 @@
     "intercetto-porta-2970": "node intercetto-porta-2970.mjs",
     "festa-larga-3118": "node festa-larga-3118.mjs",
     "ricevente-cross-3121": "node ricevente-cross-3121.mjs",
+    "tiro-perso-3122": "node tiro-perso-3122.mjs",
+    "marcatore-rete-3155": "node marcatore-rete-3155.mjs",
     "duello-quadro-3119": "node duello-quadro-3119.mjs",
     "compagno-camera-2971": "node compagno-camera-2971.mjs",
     "rincorsa-2638": "node rincorsa-2638.mjs",

@@ -2,6 +2,7 @@
 // gi0 tiro parato · gi7 testa sul palo · gi30 dribbling fermato · gi105 passaggio intercettato. Si misura la camera DISEGNATA.
 // Verde, negli ultimi 20 fotogrammi di 8 s: eroe alto fra 0,2 e 0,34 dell'immagine, camera sotto i 2,8 u, busto nella fascia visibile sopra il riquadro. Durante il finale: camera mai
 // oltre 2,2 u in 33 ms, eroe mai spostato di oltre 0,3 di quadro ed eroe sempre nel quadro (PO-506). Rosso (__CPM_NO_G1803): eroe sotto 0,2 e camera sopra i 2,8 u.
+// [giro 3122] il dribbling perso (gi30) nei momenti che contano ha dal 2761 il finale largo con chi va via: qui e' spento nei due bracci, si giudica il finale sull'eroe.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,7 +11,7 @@ const SCENE = (process.env.CPM_SCENE || '0,7,30,105').split(',');
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fa1803-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE.join(','), CPM_AZ: 0,
-    CPM_ESITO: 'fail', CPM_OGNI: 0, CPM_SEC: 8, CPM_FLAGS: rosso ? '__CPM_NO_G1803' : '' } });
+    CPM_ESITO: 'fail', CPM_OGNI: 0, CPM_SEC: 8, CPM_FLAGS: '__CPM_NO_G2761=1' + (rosso ? ',__CPM_NO_G1803' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
