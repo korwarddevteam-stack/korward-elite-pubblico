@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 3246] SONDA (non guardiano): fotogrammi per un filmato della convocazione vista dal divano. Poi: ffmpeg -framerate 20 -i v-%04d.jpg …
-   Uso: node video-3246.mjs <secondi totali>   CPM_CASO=coppia|figlio|neonato|genitori|padre · CPM_VP=384x758 · CPM_DSF=2 · CPM_CAMERE='[[x,y,z,mx,my,mz],…]' (a ogni secondo) · CPM_AV=0..n · CPM_NUDA=1 senza scritte */
+   Uso: node video-3246.mjs <secondi totali>   CPM_CASO=coppia|figlio|neonato|genitori|padre · CPM_VP=384x758 · CPM_DSF=2 · CPM_CAMERE='[[x,y,z,mx,my,mz],…]' (a ogni secondo) · CPM_AV=0..n · CPM_NUDA=1 senza scritte · CPM_DA=secondo da cui partire */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const OUT = process.env.CPM_OUT || new URL('./out/foto-3246/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
@@ -20,5 +20,5 @@ if(process.env.CPM_JS)console.log(JSON.stringify(await page.evaluate(process.env
 const FPS = 20, N = Math.round((+(process.argv[2] || 21)) * FPS);
 await page.evaluate(() => { let f = performance.now(), q = []; const D0 = Date.now() - f; performance.now = () => f; Date.now = () => D0 + f; window.requestAnimationFrame = c => { q.push(c); return q.length; }; window.__PASSO = ms => { f += ms; const p = q; q = []; for (const c of p) try { c(f); } catch (e) { console.error(e); } }; });
 await page.evaluate(() => { window.__CPM_T3246 = 0.02; }); await sleep(400);
-for (let i = 0; i < N; i++) { await page.evaluate(([t, ms]) => { window.__CPM_T3246 = t; window.__PASSO(ms); }, [0.02 + i / FPS, 1000 / FPS]); await sleep(75); await page.screenshot({ path: `${OUT}v-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 88 }); }
+for (let i = Math.round(+(process.env.CPM_DA || 0) * FPS); i < N; i++) { await page.evaluate(([t, ms]) => { window.__CPM_T3246 = t; window.__PASSO(ms); }, [0.02 + i / FPS, 1000 / FPS]); await sleep(75); await page.screenshot({ path: `${OUT}v-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 88 }); }
 console.log('fotogrammi', N, pe.join(' | ')); await b.close(); srv.close();
