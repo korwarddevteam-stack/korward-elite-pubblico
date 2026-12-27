@@ -2,7 +2,8 @@
 /* [giro 1793 · PO-2020 «migliora tutti i dettagli 3D»] GUARDIANO: I PANTALONCINI NON BUCANO LA MAGLIA (telefono 384x758, gi30, corpi accesi, posa vera).
    Per ogni corpo e ogni suo livello: solo maglia e pantaloncini, a tinta unita, da 8 lati all'altezza dell'orlo.
    buco = cm2 di pantaloncini davanti alla maglia (il punto e' maglia se si disegna la maglia da sola), nei 6 cm sopra l'orlo della colonna, somma degli 8 lati; mediana dei corpi per livello.
-   Misurato (mediana dei corpi): corpo leggero 24,8 -> 2,2 cm2, corpo medio 11,9 -> 1,7. Verde <= 5 e <= 4, rosso >= 12 e >= 6. Rosso FL=__CPM_NO_G1793. */
+   Misurato (mediana dei corpi): corpo leggero 24,8 -> 2,2 cm2, corpo medio 11,9 -> 1,7. Verde <= 5 e <= 1,5, rosso >= 12 e >= 3. Rosso FL=__CPM_NO_G1793.
+   [giro 3229] corpo medio da fermo, tre corse per braccio: verde 0,37-0,43, rosso 3,5-4,2 (era <= 4 e >= 6: il verde e' piu' stretto). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
@@ -17,8 +18,8 @@ await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { tim
 await page.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(600);
 if (SC === 'coppa') await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' }));
 else { const n = +SC.replace(/\D/g, ''); await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), n); if (SC.startsWith('esito')) { await sleep(5000); await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }); } }
-await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.root && a.root.visible).length >= 15 && !!window.__RR; }, null, { timeout: 150000 }).catch(() => console.log('corpi non pronti'));
-await sleep(+(E.CPM_ATTESA || 9000));
+await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); const n = A ? A.filter(a => a && a.root && a.root.visible).length : 0, z = window.__z3229 = window.__z3229 || { n: -1, t: 0 }, ora = performance.now(); if (n !== z.n) { z.n = n; z.t = ora; } return !!window.__RR && (n >= 15 || (n >= 4 && ora - z.t > 6000))/* [giro 3229] oggi in questa scena se ne vedono 7-8: basta che il numero sia fermo da 6 s, prima si aspettava il tetto di 150 s */; }, null, { timeout: 150000 }).catch(() => console.log('corpi non pronti'));
+await sleep(+(E.CPM_ATTESA || 20000));/* [giro 3229] a corpi fermi: appena arrivano corrono ancora e il corpo leggero (quello lontano) segna 7-10 cm2, da fermo 2-2,6 in tre corse */
 /* [giro 1799] la posa cambia da una corsa all'altra e una foto sola oscillava fra 1,6 e 5,7 cm2: tre momenti, 36 misure per livello, stessa soglia */
 const r = { out: [], im: [] };
 for (let giro = 0; giro < 3; giro++) { if (giro) { await page.evaluate(() => { window.__CPM_FROZEN = false; }); await sleep(4000); }
@@ -38,5 +39,5 @@ if (E.FOTO) r.im.forEach(([n, u]) => fs.writeFileSync(`${E.FOTO}-${n}.jpg`, Buff
 await b.close(); srv.close(); const G = {}; for (const x of r.out) (G[x.punti < 700 ? 'leggero' : 'medio'] = G[x.punti < 700 ? 'leggero' : 'medio'] || []).push(x.buco);
 const med = l => l && l.length >= 6 ? [...l].sort((a, b) => a - b)[l.length >> 1] : null, L = med(G.leggero), M = med(G.medio); console.log(`corpi leggeri ${(G.leggero || []).length}: ${L} cm2 · corpi medi ${(G.medio || []).length}: ${M} cm2`);
 if (L === null || M === null) { console.log('❌ NON GIUDICATO'); process.exit(1); }
-if (ROSSO) { const ok = L >= 12 && M >= 6; console.log(ok ? '✅ ROSSO come atteso: i pantaloncini bucano la maglia' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
-const ok = L <= 5 && M <= 4; console.log(ok ? '✅ PASS orlo-1793' : '❌ FAIL orlo-1793'); process.exit(ok ? 0 : 1);
+if (ROSSO) { const ok = L >= 12 && M >= 3; console.log(ok ? '✅ ROSSO come atteso: i pantaloncini bucano la maglia' : '❌ il rosso non riproduce'); process.exit(ok ? 0 : 1); }
+const ok = L <= 5 && M <= 1.5; console.log(ok ? '✅ PASS orlo-1793' : '❌ FAIL orlo-1793'); process.exit(ok ? 0 : 1);
