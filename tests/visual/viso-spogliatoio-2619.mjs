@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { visoSchermo } from './viso-ufficio-2507.mjs';
-const FOTO = process.env.CPM_FOTO === '1', LIM = 8, PALLIDO = 1.05, NOMI = ['Kone', 'Rinaldi', 'Moretti', 'Diallo'], BOX = [.46, .365, .575, .435];
+const FOTO = process.env.CPM_FOTO === '1', LIM = 8, PALLIDO = 1.05, VISO = 4000, NOMI = ['Kone', 'Rinaldi', 'Moretti', 'Diallo'], BOX = [.46, .365, .575, .435];
 const OUT = new URL('./out/g2619/', import.meta.url).pathname; if (FOTO) fs.mkdirSync(OUT, { recursive: true });
 const med = a => { const s = [...a].sort((x, y) => x - y); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; };
 
@@ -28,9 +28,12 @@ async function braccio(b, url, rosso) {
       window.__r2619 = ReactDOM.createRoot(el); window.__r2619.render(React.createElement(Spogliatoio854, { club, mister: { name: nome, style: 'Bilanciato' }, heroName: 'Marco Ferrante', avatarId: 3, heroNum: 9, tipo: 'derby', compagni: [] })); }, nome);
     const pronta = await page.waitForFunction(() => { const v = window.__CPM_VELO1029; return v && v.velate > 0 && v.rivelate >= v.velate; }, null, { timeout: 60000 }).then(() => true, () => false);
     /* il mister in quadro mentre parla: la sua frase e' sullo schermo (il nome compare solo li') */
-    const parla = await page.waitForFunction(n => [...document.querySelectorAll('#banco2619 div')].some(d => !d.children.length && d.textContent.trim() === n), nome, { timeout: 30000 }).then(() => true, () => false); await sleep(2000);
+    const parla = await page.waitForFunction(n => [...document.querySelectorAll('#banco2619 div')].some(d => !d.children.length && d.textContent.trim() === n), nome, { timeout: 30000 }).then(() => true, () => false); await sleep(600);
     const cotta = await page.evaluate(() => _nessunoInArrivo1073());
-    const m = await visoSchermo(page, nome, BOX), d = pronta && parla && cotta && m.dE != null ? m.dE : null, pal = d == null ? null : (m.reso[2] / m.reso[0]) / (m.rif[2] / m.rif[0]); E.push(d == null ? null : { d, pal }); if (FOTO) fs.writeFileSync(`${OUT}${rosso ? 'rosso' : 'verde'}-${nome}.jpg`, m.f);
+    /* [giro 3131] il primo piano dura poco e un istante fisso cadeva a volte dopo lo stacco (0 punti) o a mezzo viso (613): si legge da quando parla e vale il fotogramma col viso piu' pieno */
+    let m = await visoSchermo(page, nome, BOX);
+    for (let i = 0; i < 14 && !(m.px >= VISO); i++) { await sleep(400); const q = await visoSchermo(page, nome, BOX); if (q.px > (m.px || 0)) m = q; }
+    const d = pronta && parla && cotta && m.dE != null && m.px >= 3000 ? m.dE : null, pal = d == null ? null : (m.reso[2] / m.reso[0]) / (m.rif[2] / m.rif[0]); E.push(d == null ? null : { d, pal }); if (FOTO) fs.writeFileSync(`${OUT}${rosso ? 'rosso' : 'verde'}-${nome}.jpg`, m.f);
     console.log(`  ${rosso ? 'rosso' : 'verde'} ${nome.padEnd(8)} ritratto ${m.rif} · a schermo ${m.reso} (${m.px} punti) · distanza ${d == null ? `non misurata (velo ${pronta}, parla ${parla}, testa ${cotta})` : `${d.toFixed(1)} · pallore ${pal.toFixed(2)}`}`);
     await page.evaluate(() => { window.__r2619.unmount(); document.getElementById('banco2619').remove(); }); await sleep(300);
   }
