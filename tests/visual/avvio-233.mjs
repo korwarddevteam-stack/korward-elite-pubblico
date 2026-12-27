@@ -46,11 +46,16 @@ if (!PARTE || PARTE === '1') {
   const RADICE = path.resolve('../..'); execFileSync('node', [path.join(RADICE, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore', env: process.env });
   const DIST = path.join(RADICE, 'dist-web'); fs.copyFileSync(path.join(DIST, 'index.html'), path.join(DIST, 'CARRIER-MANAGER-AV.html'));
   const o = await misura({ percorso: 'nuovo', rete: 'libera', ozio: 12000, flags: FLAGS, fino: 'menu', file: '/CARRIER-MANAGER-AV.html', root: DIST });
-  const R = o.richieste; const filo = R.reduce((s, r) => s + r.filo, 0), file = R.reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
+  /* [giro 3170 PO-3397] dal giro 3039 il gioco e' in due file: app1 disegna il menu, app2 (src/12/15/16, partita e scene 3D) lo chiede
+     app1 e arriva DOPO, senza che il menu lo aspetti (lo prova avvio-diviso-3039). Il tetto dei FILE vale per cio' che il menu
+     aspetta (app2 escluso, stampato a parte); il tetto SUL FILO resta su tutto, app2 compreso, ed e' lui a sorvegliare la
+     crescita del codice. Dal giro 3040 la pagina non porta piu' i caratteri in base64 (40 KB): la misura valida chiede >10 KB. */
+  const R = o.richieste; const eApp2 = r => /\/app2-[0-9a-f]+\.js/.test(r.url); const A2 = R.filter(eApp2);
+  const filo = R.reduce((s, r) => s + r.filo, 0), file = R.filter(r => !eApp2(r)).reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
   console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s · ${R.filter(r => /\.(html|js)(\?|$)/.test(r.url)).map(r => r.url.split('/').pop() + ' ' + MB(r.corpo) + '/' + MB(r.filo)).join(' · ')}`);
-  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e5) && R.some(r => /\/app[12]?-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
+  g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e4) && R.some(r => /\/app1?-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
   g(1, filo <= SOGLIA_FILO, `byte sul filo prima del menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
-  g(1, file <= SOGLIA_FILE, `byte di file prima del menu + 12 s: ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})`);
+  g(1, file <= SOGLIA_FILE, `byte di file che il menu aspetta (+12 s, secondo file escluso): ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})${A2.length ? ' · secondo file ' + MB(A2.reduce((s, r) => s + r.corpo, 0)) + ' MB, ' + MB(A2.reduce((s, r) => s + r.filo, 0)) + ' sul filo (contato nel tetto sul filo)' : ''}`);
   g(1, M.length === 0, `modelli 3D e capelli chiesti senza che il giocatore tocchi nulla: ${M.length} richieste, ${MB(M.reduce((s, r) => s + r.corpo, 0))} MB${M.length ? ' · primo a +' + M[0].t + ' ms: ' + M[0].url : ''}`);
   if (o.errs.length) g(1, false, `errori di pagina: ${o.errs.slice(0, 2).join(' | ')}`);
 }
