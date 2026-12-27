@@ -27,3 +27,10 @@ Nessuna soglia abbassata.
 - `senza-scipy-776`: vedi RAPPORTO-giro3059.
 
 **Non girati:** gate completo, partita-vera, mappa intera. `tabellone-214`: bracci A, C, D, E verdi insieme, B rifatto da solo dopo la correzione.
+
+## Ripetizione su GitHub (52026773471, commit 8782c4b4)
+Rosse per la lentezza del runner, corrette nella prova (nessuna modifica al gioco, soglie invariate salvo dove detto):
+- `presentazione-522`: aspetta che la settimana avanzi. `intervista-231`: la settimana non ancora leggibile non vale «passata».
+- `tabellone-214` B: se una serie da' pochi campioni se ne giocano altre, fino a tre, e i conti si sommano.
+- `campo-2986` D: corpi semplici (piu' fotogrammi) e attesa al tetto giudicata da 40 fotogrammi invece che da 20: alla scena pronta ne servono
+  20-32, quindi a 20 il controllo bocciava una macchina lenta. Col rosso le attese al tetto hanno 88-89 fotogrammi. Nessuna attesa giudicata = rosso.

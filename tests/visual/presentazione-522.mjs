@@ -43,6 +43,9 @@ for (const rosso of [false, true]) {
     if (pp) { try { await page.locator('[data-cpm="prima-pagina24"] button').last()/* [giro 3067] il tasto della prima pagina: «Chiudi» lo ha anche un'altra finestra */.click({ timeout: 5000 }); risp++; } catch (e) {} }
   }
   await attendiSalvataggio543(page, { motivo: 'risposte, prima pagina e simulazione salvate', dopo: s0.risposte ? nR522 : null });
+  /* [giro 3067] la simulazione della giornata finisce dopo il salvataggio delle risposte: si aspetta l'evento «settimana avanzata» (30 s al
+     massimo; se non arriva il giudizio qui sotto resta rosso) */
+  for (let k = 0; k < 60 && (await leggi(page)).week === prima.week; k++) await sleep(500);
   const dopo = await leggi(page);
   const _e = { passi, prima, sala: s0, durante, risp, dopo };
   console.log((rosso ? 'rosso ' : 'verde ') + JSON.stringify(_e));
