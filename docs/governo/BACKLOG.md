@@ -1306,6 +1306,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3285 | 26/12 | giro 3058: la prova del disegno sotto l'attesa non rifa il lavoro nella prima azione | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
 | PO-3308 | 26/12 | giro 3081: sui telefoni lenti la folla cambia aspetto sotto il campo 2D | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
 | PO-3313 | 26/12 | giro 3086: l'apertura di stagione parte dai passi uno alla volta, Veloce resta come tasto | giro (treno 26/12) | FATTO — su main con la 7.999.756 (26/12) | — | — | — | — |
+| PO-3309 | 26/12 | giro 3082: il testo del programma pesa 11 MB in meno in memoria | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3310 | 26/12 | giro 3083: i volti pronti non tengono gli appunti della cottura, circa 12 MB in meno | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3311 | 26/12 | giro 3084: le schermate della carriera chiuse non restano in memoria | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3314 | 26/12 | giro 3087: a inizio stagione col presidente si parla davvero | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3315 | 26/12 | giro 3088: a ogni passo dell'apertura di stagione c'e l'immagine di cio di cui si parla | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

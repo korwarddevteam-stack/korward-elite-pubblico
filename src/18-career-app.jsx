@@ -10115,7 +10115,7 @@ const getThisWeekMatchday=()=>{
         const priLabel=pri>=70?"Alta (qualsiasi numero)":pri>=40?"Media (nr. ≥10)":"Bassa (nr. ≥20)";
         const selected=pendingJerseyNum!==null?pendingJerseyNum:(player.jerseyNum||10);
         return(
-          <Modal open dismissable={false} width={420} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+          <Modal open dismissable={false} width={420} quadro={quadro3088("maglia",player,{num:selected})} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
                 <div style={{fontSize:FS.display,marginBottom:4}}>👕</div>
                 <div style={{fontSize:FS.caption,color:"#93c5fd",textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Numero di Maglia</div>
@@ -11089,7 +11089,7 @@ const getThisWeekMatchday=()=>{
            Rosso __CPM_NO_G2245. */
         const _primaEstate2245=k==="estate"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2245);
         if(_on425&&(_modo425==="veloce"||_unica2654)&&_auto425.length>0&&!_primaEstate2245)return(
-          <Modal open dismissable={false} width={430} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
+          <Modal open dismissable={false} width={430} quadro={quadro3088("",player)} cpm="apertura-425-veloce" title={_g2654()?"🏟️ Apertura di stagione":"⚡ Apertura veloce"} footer={(typeof window!=='undefined'&&window.__CPM_NO_G1430)?undefined:<div data-cpm="apertura1430" style={{display:"flex",flexDirection:"column",gap:8,width:"100%"}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" fw data-cpm={_g2654()?"apertura-425-completa":undefined} onClick={()=>setOpModo425({s:_snW,m:"completa"})}>{_g2654()?"Un passo alla volta":"Completa"}</Btn></div>}>
             <div style={{fontSize:FS.small,color:TH.muted,marginBottom:SP.sm}}>{_g2654()?_fil?"Ho preparato tutto io: puoi partire subito, oppure scegliere tu un passo alla volta.":"È già tutto deciso. Se vuoi scegliere tu, vai un passo alla volta.":"Tutto deciso con i valori predefiniti. Cambiare idea? Scegli «Completa»."}</div>
             <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:SP.md}}>
               {_auto425.map(x=>(<div key={x} data-voce425={x} style={{fontSize:FS.small,color:TH.text,padding:"6px 8px",borderRadius:RAD.xs,border:"1px solid "+TH.cardBorder}}><b>{OPENING_LBL[x]}</b><div style={{fontSize:FS.caption,color:TH.muted}}>{VEL425_TXT(x,player)}</div></div>))}
@@ -11100,9 +11100,27 @@ const getThisWeekMatchday=()=>{
                scorre sopra. Rosso __CPM_NO_G1430 = tasti affiancati in fondo al corpo. */}
             {(typeof window!=='undefined'&&window.__CPM_NO_G1430)&&<div data-cpm="apertura1430" style={{display:"flex",gap:8}}><Btn v="primary" fw data-cpm="apertura-425-avvia" onClick={doVeloce425}>⚡ Avvia la stagione</Btn><Btn v="ghost" onClick={()=>setOpModo425({s:_snW,m:"completa"})} style={{flexShrink:0}}>Completa</Btn></div>}
           </Modal>);
+        const _mov3088=(()=>{/* [giro 3088] arrivi e partenze, letti una volta: li usano il passo del mercato e l'immagine sopra (il volto del primo acquisto) */
+          if(k!=="mercato")return [];const _snM=player.season||1;let _mv=[];
+              try{const _cu=generateTeamRoster(player.club,_snM),_pr=generateTeamRoster(player.club,_snM-1);
+                /* [7.470.0 collaudo PO «che fantasia nei nomi, 2 Nico Greco»] LO STESSO GIOCATORE ARRIVAVA
+                   E SALUTAVA. L'accoppiamento era POSIZIONALE: si confrontava lo slot i della rosa di
+                   quest'anno con lo slot i di quella dell'anno prima e, se i nomi differivano, si scriveva
+                   «arriva A, saluta B». Ma la rosa viene rigenerata e l'ORDINE non e' stabile: chi era in
+                   slot 3 e ora sta in slot 5 compare come ARRIVO in 5 (perche' in 5 prima c'era un altro) e
+                   come PARTENZA in 3 (perche' in 3 ora c'e' un altro). E' esattamente lo screenshot del PO:
+                   «→ Nico Greco» in una riga e «saluta Nico Greco» in quella dopo. Arrivi e partenze sono
+                   DIFFERENZE DI INSIEME, non coppie di posizione: chi c'e' in entrambe le rose non si e'
+                   mosso, qualunque slot occupi. L'abbinamento arriva-per-chi-parte resta, ma solo fra chi e'
+                   davvero nuovo e chi e' davvero uscito. */
+                const _prN=new Set(_pr.map(r=>r&&r.name)),_cuN=new Set(_cu.map(r=>r&&r.name));
+                const _arr=_cu.filter(r=>r&&!_prN.has(r.name)),_part=_pr.filter(r=>r&&!_cuN.has(r.name));
+                const _nRow=Math.min(6,Math.max(_arr.length,_part.length));
+                for(let _q=0;_q<_nRow;_q++)_mv.push({i:_q,role:(_arr[_q]&&_arr[_q].role)||(_part[_q]&&_part[_q].role)||"",inN:(_arr[_q]&&_arr[_q].name)||null,outN:(_part[_q]&&_part[_q].name)||null});}catch(_e){}
+          return _mv;})();
         const _ecNW=nomeEC1665(_euW?.competition)||"Coppa Europea";
         return(
-        <Modal open dismissable={false} width={430}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             {/* [giro 1536 · PO-1763] col testo al 200% un passo della settimana d'apertura (mercato: arrivi e partenze) e' piu' alto dello
                schermo e il tasto per andare avanti stava in fondo alla finestra, da scorrere: ora il gruppo dei tasti del passo resta attaccato
                al fondo della finestra (sticky), col testo normale non si muove. Le scelte che SONO il contenuto (estate, conferenza) scorrono.
@@ -11133,7 +11151,8 @@ const getThisWeekMatchday=()=>{
               </div>
               <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>Anche saltando, ritiro e amichevoli si giocano lo stesso: perdi solo il racconto (e la tua scelta di atteggiamento).</div>
             </div>);})()}
-            {k==="presidente"&&(<div>
+            {k==="presidente"&&_g3087()&&<Colloquio3087 player={player} onFine={ids=>setPlayer(p=>chiudi3087(p,ids))}/>}{/* [giro 3087 · PO-3314] si parla, non si legge un foglio */}
+            {k==="presidente"&&!_g3087()&&(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:8}}>{via2549(2557)?"Nel suo ufficio ti dice gli obiettivi della stagione.":"🏛️ Il Presidente ti convoca nel suo ufficio: gli obiettivi della stagione."}</div>
               <div style={{fontSize:FS.small,color:TH.text,fontStyle:"italic",marginBottom:8,paddingLeft:8,borderLeft:`3px solid ${TH.accent}`}}>{getPresidentOpeningQuote(player)}</div>
               {_g337()&&(player.proStatus||"u18")==="pro"&&(()=>{const am=ambizione337(player,(player.standings||[]).length);/* [giro 337 · PO-606] il presidente dichiara la stessa ambizione */
@@ -11144,22 +11163,7 @@ const getThisWeekMatchday=()=>{
               <Btn data-azione1536="1" v="primary" fw onClick={()=>setPlayer(p=>({...p,presidentModalSeason:p.season||1}))}>Capito, Presidente</Btn>
             </div>)}
             {k==="mercato"&&(()=>{/* [7.147.0 collaudo PO] PRESENTAZIONE del mercato: chi ARRIVA si presenta al gruppo, chi PARTE saluta */
-              const _snM=player.season||1;let _mv=[];
-              try{const _cu=generateTeamRoster(player.club,_snM),_pr=generateTeamRoster(player.club,_snM-1);
-                /* [7.470.0 collaudo PO «che fantasia nei nomi, 2 Nico Greco»] LO STESSO GIOCATORE ARRIVAVA
-                   E SALUTAVA. L'accoppiamento era POSIZIONALE: si confrontava lo slot i della rosa di
-                   quest'anno con lo slot i di quella dell'anno prima e, se i nomi differivano, si scriveva
-                   «arriva A, saluta B». Ma la rosa viene rigenerata e l'ORDINE non e' stabile: chi era in
-                   slot 3 e ora sta in slot 5 compare come ARRIVO in 5 (perche' in 5 prima c'era un altro) e
-                   come PARTENZA in 3 (perche' in 3 ora c'e' un altro). E' esattamente lo screenshot del PO:
-                   «→ Nico Greco» in una riga e «saluta Nico Greco» in quella dopo. Arrivi e partenze sono
-                   DIFFERENZE DI INSIEME, non coppie di posizione: chi c'e' in entrambe le rose non si e'
-                   mosso, qualunque slot occupi. L'abbinamento arriva-per-chi-parte resta, ma solo fra chi e'
-                   davvero nuovo e chi e' davvero uscito. */
-                const _prN=new Set(_pr.map(r=>r&&r.name)),_cuN=new Set(_cu.map(r=>r&&r.name));
-                const _arr=_cu.filter(r=>r&&!_prN.has(r.name)),_part=_pr.filter(r=>r&&!_cuN.has(r.name));
-                const _nRow=Math.min(6,Math.max(_arr.length,_part.length));
-                for(let _q=0;_q<_nRow;_q++)_mv.push({i:_q,role:(_arr[_q]&&_arr[_q].role)||(_part[_q]&&_part[_q].role)||"",inN:(_arr[_q]&&_arr[_q].name)||null,outN:(_part[_q]&&_part[_q].name)||null});}catch(_e){}
+              const _mv=_mov3088;
               return(<div>
                 <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{!via2549(2557)&&"📰 "}Primo giorno di raduno: il mister presenta i <strong>nuovi acquisti</strong> al gruppo — e si salutano i compagni che lasciano il club.</div>
                 {_mv.length>0?(<div style={{marginBottom:9}}>
@@ -17227,13 +17231,13 @@ const getThisWeekMatchday=()=>{
          solo scorrendo la barra di lato senza nessun segno. Ora, se le voci non ci stanno, le etichette si rimpiccioliscono quanto serve
          (zoom sulle sole scritte, mai sotto 0,6) e stanno tutte a vista; col testo normale non cambia niente. Rosso __CPM_NO_G1538. */}
       {!(typeof window!=="undefined"&&window.__CPM_NO_G1538)&&<style>{".cpm-nav-tabs[data-k1538] button>div{zoom:var(--k1538)}"}</style>}
-      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el||window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
+      <div className="cpm-nav-tabs" ref={(el)=>{try{if(!el){_stacca3084();return;}if(window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
           if(!window.__CPM_NO_G1547&&getComputedStyle(el).flexDirection!=="column"&&cw>0){/* [giro 1547 · PO-1774] col testo grande (130% di sistema + testo grande del gioco, o 200%) le voci stavano dentro la barra ma ATTACCATE: 0-1 px fra «Carriera», «Agente» e «Ufficio», che si leggevano come una parola sola. Ora lo zoom delle scritte lascia almeno 8 px fra una voce e l'altra; col testo normale (10-13 px di spazio) non cambia niente. Rosso __CPM_NO_G1547. */
             const _ls=[...el.querySelectorAll("button>div")],_n=_ls.length;let _sw=0;for(const d of _ls){const _r=document.createRange();_r.selectNodeContents(d);_sw+=_r.getBoundingClientRect().width;}
             const _k=_n&&_sw>0?Math.max(0.5,Math.min(1,Math.floor((el.getBoundingClientRect().width-4-_n*8)/_sw*100)/100)):1;if(_k<1){el.setAttribute("data-k1538","1");el.style.setProperty("--k1538",String(_k));}}
           else if(getComputedStyle(el).flexDirection!=="column"&&cw>0&&sw>cw+1){let k=1;el.setAttribute("data-k1538","1");
             for(let i=0;i<4&&el.scrollWidth>el.clientWidth+1&&k>0.6;i++){k=Math.max(0.6,Math.floor(k*(el.clientWidth-4)/el.scrollWidth*100)/100);el.style.setProperty("--k1538",String(k));}}}catch(_f){}};/* lo zoom tocca solo le scritte: si stringe a passi finche' la barra ci sta */
-        fit();if(!el._fit1538){el._fit1538=1;window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+        fit();if(!el._fit1538){el._fit1538=1;if(!_ascolta3084(el,fit,null))window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
         {tabs.map(t=>{const _act=(_fil&&tab==="ufficio"&&_da2797.current?"tu"/* [giro 2797] il trainer aperto dagli Attributi: resti in «Tu» */:_tabToContainer(tab))===t.id;return(<button key={t.id} className={_act?"cpm-tab-act":""} onClick={()=>goTab(t.id)} title={`${t.l} [${t.k}]`} {...(_g234()?{"aria-current":_act?"page":undefined,"aria-label":t.l}:{})}/* [giro 234 PO-459] la voce attiva si dichiara */ style={{flex:(typeof window!=="undefined"&&window.__CPM_NO_BARRA72)?"1 1 0":"1 1 auto"/* [giro 72 collaudo 172 B1 «a 360 px CARRIERA e AGENTE quasi attaccate» — rosso __CPM_NO_BARRA72] bottoni di larghezza UGUALE: lo spazio fra due etichette dipendeva dalla loro lunghezza (misurato a 360 px: 12,6 px fra Carriera e Agente contro 17-19 fra le altre). Base = contenuto, lo spazio libero si divide in parti uguali: stesso spazio fra tutte le voci */,minWidth:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?52:0,padding:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?"15px 6px 14px":_fil?"6px 1px 4px":"15px 1px 14px",border:"none",background:"transparent"/* [21/09 · PO «aumenta un po' l'altezza dei pulsanti menu'»] togliendo icona e riga del tasto (7.955) la voce era rimasta bassa: il bersaglio del dito torna sopra i 44 px consigliati per il tocco */,cursor:"pointer",fontFamily:"inherit",color:_act?TH.brandText:TH.faint,borderTop:`2px solid ${_act?TH.primary:"transparent"}`,transition:"all .15s"}}>{_fil&&<span aria-hidden="true" style={{display:"flex",justifyContent:"center",marginBottom:2}}><Ico2797 k={t.id} d={20} col={_act?TINTE.bg:TINTE.sec}/></span>}<div style={_NAV954(_act)}>{t.l}</div></button>);})}
         {/* [7.96.0 collaudo PO «elimina il pulsante IT (rimandiamo l'i18n) e metti Impostazioni SEMPRE visibile nel menu»]
             il vecchio bottone lingua 🌐 è sostituito da ⚙️ Opzioni, sempre presente nella barra di navigazione. */}

@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.756",
-  "precedente": "7.999.755",
-  "quando": "2026-12-26T23:14:46Z",
+  "versione": "7.999.757",
+  "precedente": "7.999.756",
+  "quando": "2026-12-27T00:18:25Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3031-3032, 3058, 3071-3072, 3081, 3086: l'apertura di stagione parte dai passi uno alla volta («Completa»), «Veloce» resta come tasto; nelle punizioni la barriera è al completo dal primo istante; se il telefono perde la memoria grafica i ricci non restano neri; la prova del disegno sotto l'attesa «Si entra in campo» non rifà il lavoro nella prima azione; sui telefoni lenti la folla passa a sagome sotto il campo 2D e non nel mezzo dell'azione",
+  "nota": "giri 3082-3084, 3087-3088: nell'avvio di stagione si parla davvero col presidente (tre domande, tre risposte) e a ogni passo c'è l'immagine di ciò di cui si parla, non sempre il volto dell'eroe; meno memoria (testo del programma a un byte per carattere, 11 MB in meno; volti pronti senza appunti di cottura, circa 12 MB in meno; schermate della carriera chiuse non restano in memoria)",
   "data": "2026-12-21T12:10:00Z"
 }
