@@ -4927,6 +4927,9 @@ const getThisWeekMatchday=()=>{
     if(lf.stage==="genitore"&&quiet&&((sn*7+wk)%3)===0){const c=typeof cresce2575==='function'?cresce2575(p):null;if(c)return{st:"cresce",name:lf.name,e:c.e,t:c.t,d:c.d(lf.name||"La mamma"),c};}/* [25/12] prima, dopo la nascita, la vita privata taceva per tutta la carriera. Rosso __CPM_NO_G2575B */
     return null;
   }catch(_e){return null;}};
+  /* [giro 3273] mentre la scelta del matrimonio e' in Home, i volti degli invitati si preparano */
+  const noz3273=tab==="dashboard"&&screen!=="match"&&(()=>{try{const v=lifeView(player);return !!v&&v.st==="matrimonio";}catch(_e){return false;}})();
+  useEffect(()=>{if(!noz3273)return;try{window.__CPM_N3273=(window.__CPM_N3273|0)+1;}catch(_e){}/* testimone: la scelta e' in Home, anche col rosso */if(typeof scaldaNozze3273==='function')scaldaNozze3273(player);},[noz3273]);// eslint-disable-line
   // [7.29.0 ONDA 4 — §S5] IL PROCURATORE CON UNA FACCIA: la filosofia d'agenzia è una SCELTA con effetti
   //   reali — boutique: commissione 10%→8% (pochi assistiti, tanta cura) · global: le fasce sponsor si
   //   aprono 6 punti di popolarità prima. p.agentStyle lazy.

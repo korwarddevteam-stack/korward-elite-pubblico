@@ -1433,6 +1433,14 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3484 | 27/12 | giro 3257: murale con i volti pronti | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
 | PO-3490 | 27/12 | giro 3263: pallone a terra nei passaggi corti | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
 | PO-3493 | 27/12 | giro 3266: festa: compagni di fianco, non davanti al viso | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
+| PO-3485 | 27/12 | giro 3258: cerimonia pronta senza fermarsi a costruire il mister | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3486 | 27/12 | giro 3259: slalom del ritiro senza scatti di lato | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3487 | 27/12 | giro 3260: secchio della festa fuori dai corpi | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3491 | 27/12 | giro 3264: colpo di testa in corsa: stacco vero | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3492 | 27/12 | giro 3265: scivolata vinta: l'eroe riparte | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3499 | 27/12 | giro 3272: scene 3D misurate sul percorso vero (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3500 | 27/12 | giro 3273: matrimonio con i volti degli invitati pronti | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3527 | 27/12 | giro 3300: niente donazione nell'app Play | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
