@@ -22,7 +22,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 async function apertura(NO, eroe) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript((no) => { window.__CPM_GLB = true; window.__CPM_PASSO854 = 1 / 30; /* [giro 1040] orologio a passo fisso: i testimoni per-fotogramma non dipendono dalla velocita' della macchina */ localStorage.setItem('cpm-intro-seen', '1'); if (no === 'g1500') window.__CPM_NO_G1500 = window.__CPM_NO_G2219 = 1;/* giro 2219: le mani sul secchio lo scostano dal viso di 1-2 cm anche con gli archi di prima (0,093 -> 0,11) */ else if (no) window.__CPM_NO_G895 = 1; }, NO);
+  await page.addInitScript((no) => { window.__CPM_GLB = true; window.__CPM_PASSO854 = 1 / 30; /* [giro 1040] orologio a passo fisso: i testimoni per-fotogramma non dipendono dalla velocita' della macchina */ localStorage.setItem('cpm-intro-seen', '1'); if (no === 'g1500') window.__CPM_NO_G1500 = window.__CPM_NO_G2219 = window.__CPM_NO_G3260 = window.__CPM_NO_G2977 = 1;/* giro 3260: il secchio vuoto tenuto di lato e l'omero piu' lungo del 2977 lo scostano dal viso anche con gli archi di prima *//* giro 2219: le mani sul secchio lo scostano dal viso di 1-2 cm anche con gli archi di prima (0,093 -> 0,11) */ else if (no) window.__CPM_NO_G895 = 1; }, NO);
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
@@ -40,14 +40,10 @@ const giudica = (r) => ({
   GETTO: !!r.getto && r.getto.n >= 2 && r.getto.media >= 0.85 && r.getto.allung >= 2,
   ERRORI: !(r.errs && r.errs.length) && !r.errore && r.fine === 'fine' });
 const esiti = {};
-for (const braccio of ['verde', 'rosso', 'rosso1500']) {
-  if (SOLO && SOLO !== braccio) continue; if (SOLO && braccio === 'rosso1500') continue; esiti[braccio] = {};
-  for (const eroe of [true, false]) {
-    const r = await apertura(braccio === 'rosso' ? true : braccio === 'rosso1500' ? 'g1500' : false, eroe), c = r.err ? { BANCO: false } : giudica(r);
-    esiti[braccio][eroe ? 'tu' : 'compagno'] = c;
-    console.log(`[${braccio} · ${eroe ? 'tu' : 'compagno'}]`, JSON.stringify(c), '\n   ', JSON.stringify(r));
-  }
-}
+const CASI = ['verde', 'rosso', 'rosso1500'].filter(x => !SOLO || SOLO === x).flatMap(x => { esiti[x] = {}; return [[x, true], [x, false]]; });
+await Promise.all([0, 1].map(async () => { while (CASI.length) { /* [giro 3260] due pagine insieme: l'orologio e' a passo fisso, la misura non dipende dal carico */
+  const [braccio, eroe] = CASI.shift(), r = await apertura(braccio === 'rosso' ? true : braccio === 'rosso1500' ? 'g1500' : false, eroe), c = r.err ? { BANCO: false } : giudica(r);
+  esiti[braccio][eroe ? 'tu' : 'compagno'] = c; console.log(`[${braccio} · ${eroe ? 'tu' : 'compagno'}]`, JSON.stringify(c), '\n   ', JSON.stringify(r)); } }));
 await browser.close(); srv.close();
 const tutti = (b) => b && Object.values(b).every(c => Object.values(c).every(Boolean));
 const rossi = (b) => b && Object.values(b).every(c => ['PETTO', 'VISO', 'MURO', 'GETTO'].every(k => c[k] === false) && c.ERRORI !== false);
