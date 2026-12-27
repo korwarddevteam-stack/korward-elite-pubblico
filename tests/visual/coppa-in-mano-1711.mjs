@@ -60,7 +60,7 @@ async function giro(q){if(/^parata/.test(q))return parata(q);const rosso=q==='ro
   if(process.env.DETT)console.log('eroe, tutti i campioni dall\'inizio dell\'alzata: '+ero.map(m=>dita(m,'l')+'+'+dita(m,'r')+' ('+m.sopra+')').join(' '));
   if(process.env.DETT)console.log(pas.map(p=>p.map(m=>m?m.g+' '+dita(m,'l')+'+'+dita(m,'r')+' '+Object.values(m.mani.l.D)+'|'+Object.values(m.mani.r.D):'-').join('  //  ')).join('\n'));const vis=pas.filter(p=>p[0]||p[1]);if(vis.length<4)di(false,'passaggio: NON GIUDICATO ('+vis.length+')');else{const n=vis.filter(p=>presa(p[0])||presa(p[1])).length;di(n/vis.length>=0.8,'passaggio: qualcuno la stringe in '+n+' campioni su '+vis.length);}
   if(AP.length<8)di(false,'applauso: NON GIUDICATO ('+AP.length+')');else{const mn=Math.min(...AP.map(s=>s[0])),mx=Math.max(...AP.map(s=>s[0]));const el=AP.map(s=>s[1]).sort((a,b)=>a-b)[AP.length>>1],inc=Math.min(...AP.map(s=>Math.min(s[2],s[3])));
-    di(mn<=6&&mx>=9&&el>=10&&inc>=-1,'applauso: palmi a '+mn.toFixed(1)+'-'+mx.toFixed(1)+' cm, avambracci in salita di '+el.toFixed(0)+' gradi, incrocio minimo '+inc.toFixed(1)+' cm (negativo = incrociati)');}
+    di(mn<=9/* [giro 3182] era 6: li' le dita delle due mani si intrecciavano (nocche a 4 cm); stessa soglia di applausi-3150 */&&mx>=14&&el>=10&&inc>=-1,'applauso: palmi a '+mn.toFixed(1)+'-'+mx.toFixed(1)+' cm, avambracci in salita di '+el.toFixed(0)+' gradi, incrocio minimo '+inc.toFixed(1)+' cm (negativo = incrociati)');}
   }catch(e){di(false,'ERRORE '+e.message);}finally{await b.close();}
   return {q,righe,guai};}
 const ris=[];const coda=[...QUALI];await Promise.all([0,1].map(async()=>{while(coda.length){const q=coda.shift();const r=await giro(q);ris.push(r);console.log(r.righe.join('\n'));}}));srv.close();

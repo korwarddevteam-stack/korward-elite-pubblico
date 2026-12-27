@@ -1578,7 +1578,7 @@ function _applauso1712(root,w,t,ph,lon){/* lon [giro 2587]: mani piu' avanti e d
     V.A.crossVectors(V.D,V.n).multiplyScalar(M.s).normalize();
     V.m1.makeBasis(V.A,V.n,V.D);V.m2.makeBasis(M.a,M.n,M.d);if(V.m2.determinant()<0||V.m1.determinant()<0){V.m1.makeBasis(V.n,V.A,V.D);V.m2.makeBasis(M.n,M.a,M.d);}
     V.q.setFromRotationMatrix(V.m1.multiply(V.m2.transpose())).normalize();
-    V.o.copy(M.off).applyQuaternion(V.q);V.t.copy(V.c).addScaledVector(V.r,s*(0.016+(root.userData.rig1108?0.036/* il bambino che si vede ha le braccia piu' lunghe del corpo che lo guida: senza, le mani si attraversano */:0)+0.36*sw*k)).addScaledVector(V.up,s*0.012+0.04*sw*k).sub(V.o);
+    V.o.copy(M.off).applyQuaternion(V.q);V.t.copy(V.c).addScaledVector(V.r,s*(0.016+(_g3164()&&!root.userData.rig1108?0.016/* [giro 3164, ripreso all'unione col 3127] nocche da 4 a 7 cm: a 4 le dita si intrecciavano */:0)+(root.userData.rig1108?0.036/* il bambino che si vede ha le braccia piu' lunghe del corpo che lo guida: senza, le mani si attraversano */:0)+0.36*sw*k)).addScaledVector(V.up,s*0.012+0.04*sw*k).sub(V.o);
     V.p.copy(V.up).multiplyScalar(-1).addScaledVector(V.r,s*0.45);_polo2772(B,V.t,V.p,w);if(!_ik1025(B,V.t,w,V.p))continue;n++;
     const H=M.H;H.updateWorldMatrix(true,true);H.parent.getWorldQuaternion(V.pw).normalize().invert();const o={b:H,qi:H.quaternion.clone(),qo:null};L.push(o);V.q.premultiply(V.pw);H.quaternion.slerp(V.q,w);H.updateMatrixWorld(true);o.qo=H.quaternion.clone();}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
@@ -2466,7 +2466,7 @@ function _nocca1618(H,l){return H.userData.n1618||(H.userData.n1618=H.getObjectB
    le nocche arrivavano a 1,6 cm e le dita uscivano dal dorso dell'altra mano. Ora anche il punto troppo stretto si apre fino al contatto. Rosso window.__CPM_NO_G3164. */
 const CONT3164=0.28,_g3164=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3164);
 function _batte1618(W,UL,UR,ML,MR,peso){if((typeof window!=='undefined'&&window.__CPM_NO_G1618)||!ML||!MR)return false;UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;
-  ML.getWorldPosition(W.c);MR.getWorldPosition(W.d);const k=W.c.distanceTo(W.d)/sw,z=Math.max(0,Math.min(1,(0.75-k)/0.3)),u=UL.userData,m=u.k1618=Math.min(k,(u.k1618==null?9:u.k1618)+0.0015),c3=_g3164()?Math.max(0,Math.min(CONT3164,0.11/sw)-m):0,ap=((0.9+2.6*c3)*(k-m)-0.5*Math.max(0,m-0.3)+0.5*c3)*z*z*(3-2*z)*peso*sw;if(!(Math.abs(ap)>1e-4))return false;
+  ML.getWorldPosition(W.c);MR.getWorldPosition(W.d);const k=W.c.distanceTo(W.d)/sw,z=Math.max(0,Math.min(1,(0.75-k)/0.3)),u=UL.userData,m=u.k1618=Math.min(k,(u.k1618==null?9:u.k1618)+0.0015),c3=_g3164()?Math.max(0,Math.min(CONT3164,0.11/sw)-m):0,ap=((0.9+2.6*c3)*(k-m)-0.5*Math.max(0,m-0.3)+0.5*c3)*z*z*(3-2*z)*peso*(u.q3180==null?1:u.q3180)*sw;if(!(Math.abs(ap)>1e-4))return false;
   W.e.subVectors(W.a,W.b).multiplyScalar(ap/sw);W.h0.l.add(W.e);W.h0.r.sub(W.e);return true;}
 function _mani1613(W,UL,UR,peso){UL.getWorldPosition(W.a);UR.getWorldPosition(W.b);const sw=W.a.distanceTo(W.b);if(!(sw>1e-4))return false;const dm=W.h0.l.distanceTo(W.h0.r)/sw,k=Math.max(0,Math.min(1,(1.7-dm)/0.8)),w=peso*k*k*(3-2*k);if(!(w>0))return false;
   const q=((W.h0.l.y+W.h0.r.y)-(W.a.y+W.b.y))/2/sw,giu=Math.min(0,-0.42-q)*w*sw;if(!(giu<-1e-4))return false;W.h0.l.y+=giu;W.h0.r.y+=giu;return true;}
@@ -4565,6 +4565,12 @@ function ThreeMatchView(props){
        scheda grafica restava sotto i 20 al secondo. Ora si misura il tempo del conto (dall'inizio del ciclo alla fine del disegno) contro il
        tempo del fotogramma: se il conto ne occupa piu' dell'80% la definizione non scende; se ne occupa meno di meta' e si e' ancora sotto 20 al
        secondo a 1,0, c'e' un ultimo gradino a 0,75, che risale come gli altri. Un telefono sopra 24 non cambia. Rosso __CPM_NO_G3045. */
+    /* [giro 3142 · PO-3369, Antonio 27/12 «Sbaglio o la qualita' del 3d e' minore e piu' scattosa?», foto dell'inno con la batteria all'8%] LA DEFINIZIONE
+       NON SCENDE SOTTO 1,0 E TORNA SU A 30 AL SECONDO. Nella foto il 3D era disegnato a ~260-300 punti di larghezza su 412: il gradino 0,75 del giro 3045.
+       E una volta scesa non tornava piu': la risalita del 547 voleva 45 fotogrammi al secondo, che un telefono da 30-40 non fa mai, e dal 3045 la
+       partita dopo riparte dalla definizione dell'ultima, quindi un momento di telefono lento (batteria, caldo) restava per tutta la seduta.
+       Ora: pavimento 1,0 sempre (niente gradino 0,75) e la soglia di «fluido» per risalire e' 30 al secondo (lento resta sotto 24: isteresi 24/30, e
+       l'attesa raddoppiata del 547 contro l'altalena resta). Rosso __CPM_NO_G3142 = come la 768. Guardiano pixel-3142. */
     try{if(typeof inizio1632==='function')inizio1632();}catch(_e1632){}/* [giro 1632] la qualita' della partita si fissa all'apertura della scena */
     const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4,t0:0,js:0,conto:0,fermato:0};
     try{if(typeof window!=='undefined')window.__CPM_ADA547=_a547;}catch(_e547){}
@@ -4576,8 +4582,8 @@ function ThreeMatchView(props){
       const A=_a547;let fx=raw;if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FT547>0)fx=+window.__CPM_FT547;/* solo collaudo: tempo del fotogramma dichiarato dalla sonda (il banco headless non ha un telefono fluido); le durate restano in tempo vero */
       A.ft=A.ft*0.9+fx*0.1;
       const _o45=!(typeof window!=='undefined'&&window.__CPM_NO_G3045),_t45=performance.now();if(A.t0&&_FINE3045.t>A.t0)A.js=A.js*0.9+(_FINE3045.t-A.t0)/1000*0.1;A.t0=_t45;A.conto=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_CONTO3045!=null)?+window.__CPM_CONTO3045:Math.min(1,A.js/Math.max(1e-4,A.ft));/* quota del fotogramma presa dal conto */
-      const _pav45=_o45&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
-      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<1/45){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
+      const _o42=!(typeof window!=='undefined'&&window.__CPM_NO_G3142);/* [giro 3142] */const _pav45=_o45&&!_o42&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
+      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<(_o42?1/30:1/45)){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
       if(now-A.ult<2000)return;
       if(_o45&&A.lento>=1.5&&A.conto>0.8&&A.pr>_pav45+1e-6){A.fermato++;A.lento=0;}/* lento per il conto: meno pixel non aiutano */
       else if(A.lento>=1.5&&A.pr>_pav45+1e-6){A.pr=Math.max(_pav45,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
@@ -7002,7 +7008,7 @@ function ThreeMatchView(props){
         /* [giro 1109 · PO-1339] i bambini dell'ingresso diventano il bambino vero (modello RenderHub del repo privato, come in reparto e alla
            scuola calcio, giro 1108): il corpo di prima resta pilota invisibile e muove il bimbo (_rig1108/_tieni1108, src/16), figlio del suo
            root (visibilita' e posizione seguono il root). Il modello si carica qui, la prima volta che servono i bambini, non a inizio partita. Rosso __CPM_NO_G1108. */
-        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
+        try{if(made.length&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&typeof bimbo1108==='function'){let _att3184=!window.__CPM_NO_G3184;made.forEach(a=>{a._att3184=()=>_att3184&&!a.rig1108;});const _p3184=loadGLB(URL_BIMBO_LOD1109).then(pB=>{if(!pB)return;let n=0;
           /* [giro 3057 · PO-3284] UN BAMBINO PER VOLTA, E SOLO SE L'INGRESSO C'E' ANCORA. Nascevano tutti in un compito solo appena arrivava il modello:
              380 ms di calcolo (processore x4). Con l'ingresso saltato, o su un telefono lento, cadeva dentro il primo highlight, per corpi che nessuno
              avrebbe visto e che non si liberavano piu' (libera1109 era gia' passato). Rosso __CPM_NO_G3057. */
@@ -7011,7 +7017,11 @@ function ThreeMatchView(props){
           const _fine=()=>{try{window.__CPM_MASCOT1108=(window.__CPM_MASCOT1108||0)+n;}catch(_e){}};
           if(_no3057){made.forEach(_uno);_fine();return;}
           if(_dopo()){W.saltati=made.length;return;}
-          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});}}catch(_e){}
+          /* [giro 3184] sotto il velo non si aspetta un giro di disegno fra un bambino e l'altro (sul banco 22 giri non finivano in tempo): un pezzo da
+             40 ms, poi la mano alla pagina. Appena la scena e' scoperta si torna al passo di prima, uno per fotogramma. */
+          if(!window.__CPM_NO_G3184&&window.__CPM_HYPER_COMPILED74!==true){const _vv=()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo();let _i=0;
+            return new Promise(ok=>{const giro=()=>{try{if(!_vv()){ok();return;}const t0=performance.now();while(_i<made.length&&performance.now()-t0<40)_uno(made[_i++]);if(_i<made.length){setTimeout(giro,0);return;}}catch(_e){}_fine();ok();};giro();});}
+          return _drena720a((function*(){for(const a of made){_uno(a);yield 1;}})(),()=>!!(sr.current&&!sr.current._tex16Stop)&&!_dopo(),'bimbi3057').then(_fine);}).catch(()=>{});_p3184.then(()=>{_att3184=false;});/* modello mancante: si vede il corpo di prima */if(sr.current)sr.current._bimbiP3184=_p3184;/* [giro 3184] la prova del primo fotogramma li aspetta */}}catch(_e){}
         try{window.__CPM_HYPER_MASCOTS={avatars:made.length,legacyVisible:mascots.filter(m=>m&&m.c&&m.c.visible).length};}catch(_e){}
         return made;
       };
@@ -7120,7 +7130,11 @@ function ThreeMatchView(props){
           if(_hyperFull){_replaceBenchWithHyper(pkg);try{window.__CPM_HYPER_MASCOT_BUILDER=list=>_replaceMascotsWithHyper(pkg,list);const pending=window.__CPM_HYPER_MASCOT_LIST;if(pending)window.__CPM_HYPER_MASCOT_BUILDER(pending);window.__CPM_HYPER_ASSISTANT_BUILDER=list=>_replaceAssistantsWithHyper(pkg,list);const assistantPending=window.__CPM_HYPER_ASSISTANT_LIST;if(assistantPending)window.__CPM_HYPER_ASSISTANT_BUILDER(assistantPending);}catch(_e){}}
           try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}
           try{if(!(typeof window!=='undefined'&&window.__CPM_NO_WALKHOLD74)){const _vai74=()=>_cedi714(()=>{_t714('prova');if(_a720&&sr.current&&sr.current._provaA720){sr.current._provaA720().then(()=>{try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}},()=>{try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});return;}/* [giro 720] a fette */try{if(sr.current&&sr.current._prova16)sr.current._prova16();}catch(_e74){}try{window.__CPM_HYPER_COMPILED74=true;}catch(_e74b){}});/* [giro 714] *//* [giro 219] il fotogramma di prova aspetta (al massimo 2,5 s) la copia nascosta del mister: MISURATO su PC che, arrivando dopo, i suoi due programmi si compilavano a ingresso gia' visibile (un compito da 983 ms) */
-            if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219)){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};sr.current._misterP219.then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
+            /* [giro 3184 · PO-3411] I BAMBINI VERI PRIMA DI SCOPRIRE LA SCENA. MISURATO sul banco: se il modello arriva tardi nascevano uno per volta a
+               velo gia' caduto, e per 1,3-2 s i 22 bambini si vedevano col corpo e la testa da adulto rimpiccioliti (il pilota). Ora la prova del primo
+               fotogramma aspetta anche loro, al massimo 2,5 s come il mister: cosi' si prova pure il loro disegno. Rosso __CPM_NO_G3184. */
+            const _q3184=[];if(sr.current&&sr.current._misterP219&&!(typeof window!=='undefined'&&window.__CPM_NO_G219))_q3184.push(sr.current._misterP219.catch(()=>{}));if(sr.current&&sr.current._bimbiP3184&&!(typeof window!=='undefined'&&window.__CPM_NO_G3184))_q3184.push(sr.current._bimbiP3184);
+            if(_q3184.length){let _f219=false;const _una=()=>{if(_f219)return;_f219=true;_vai74();};Promise.all(_q3184).then(_una,_una);setTimeout(_una,2500);}else setTimeout(_vai74,0);}}catch(_e74c){}/* [7.999.59] i corpi CGTrader arrivano DOPO la precompilazione CH38: si compilano subito fuori schermo (fotogramma di prova) invece che al primo disegno, a ingresso gia' partito (misurato: blocco da 6,7 s) */
           try{window.__CPM_HYPER_CASUAL_STATUS=_cgtraderAjaxReview?'ready-cgtrader-ajax-review':(_cgtraderReview?'ready-cgtrader-review':(_cgtraderSquadReview?'ready-cgtrader-lod2-benchmark':(_cgtraderMixedLodBenchmark?'ready-cgtrader-mixed-lod-benchmark':(_hyperFull?'ready-full':(_hyperIntro?'ready-lineup':'ready')))));}catch(_e){}
         }).catch(error=>{try{if(sr.current&&sr.current._corpiR720){sr.current._corpiR720();sr.current._corpiR720=null;}}catch(_e720){}try{window.__CPM_HYPER_CASUAL_STATUS='fallback:'+String(error&&error.message||'load failed');}catch(_e){}try{if(typeof benchFigs!=='undefined'&&benchFigs)benchFigs.forEach(f=>{if(f._nasc293){f.visible=true;f._nasc293=false;}});}catch(_e){}});
       }
@@ -8041,6 +8055,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _mkMascot=(pmesh,kitInt,casa)=>{const c=mkFig(kitInt,1.04);c._mascot196=true;c.visible=false;scene.add(c);_mascots.push({c,p:pmesh,casa:!!casa});};
     _homeMeshes.forEach(m=>_mkMascot(m,_aColInt,true));_awayMeshes.forEach(m=>_mkMascot(m,_hColInt,false));
     try{window.__CPM_HYPER_MASCOT_LIST=_mascots;if(window.__CPM_HYPER_MASCOT_BUILDER)window.__CPM_HYPER_MASCOT_BUILDER(_mascots);}catch(_e){}
+    /* [giro 3184] il modello del bimbo (300 KB) si chiede subito: chiesto alla nascita dei bambini arrivava quando il velo stava gia' cadendo. */
+    try{if(_useGLB&&!window.__CPM_NO_G3184&&typeof _g1108==='function'&&_g1108()&&typeof loadGLB==='function'&&!/^(playing|hl_|ended|ceremony)/.test((propsRef.current&&propsRef.current.matchPhase)||''))loadGLB(URL_BIMBO_LOD1109).catch(()=>{});}catch(_e){}
 
     // Sprint 3D-G3A / 3DV-8 / 3DV-11: bandiere bicolore animate + striscioni sulle curve
     // 3DV-11: _fez = faccia frontale della tribuna (endZ - endD/2) — era calcolato dentro la geometria!
@@ -14991,7 +15007,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               _ceremonyCarpet.rotation.z=_c;}}}
         for(const m of _mascots){const p=m.p;if(!p){continue;}const _hx=Math.sin(p.rotation.y),_hz=Math.cos(p.rotation.y);// "mano nella mano": di lato rispetto al verso di marcia
           const _av911=m.glb911;const _t911=(_av911&&_av911.root)?_av911.root:m.c;/* [7.911.0 C11] il corpo CH38 al posto della figura */
-          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=true;
+          m.c.visible=!_av911;if(_av911&&_av911.root)_av911.root.visible=!(_av911._att3184&&_av911._att3184());/* [giro 3184] mai il corpo d'adulto rimpicciolito al posto del bambino che sta arrivando */
           _t911.position.set(p.position.x+_hz*0.72,0,p.position.z-_hx*0.72);_t911.rotation.y=p.rotation.y;
           /* [giro 88 PO-294 «i bambini arrivati a destinazione devono stare fermi»] MISURATO (sonda del giro, GLB accesi): il bambino
              seguiva la mano del giocatore (posizione = giocatore + 0,72 di lato, ruotata con la rotazione del giocatore): il giocatore

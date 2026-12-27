@@ -1056,3 +1056,12 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - Il rosso fisso (B, -0,07) non era un difetto del gioco: il braccio verde spegneva il giro 2677 e pretendeva la mano dietro il petto. Nel gioco vero la mano da' la pacca sulla spalla (guardato in foto, gi78 seme 51).
 - Ora il verde gira col gioco com'e' e B chiede che la mano di ogni compagno stia sul corpo dell'eroe (mediana <= 0,33 u dall'asse del busto; misurato 0,13-0,29). Soglie di A e C non toccate. Il rosso resta su A e C: senza gruppo B non ha niente da misurare.
 - Verde due volte su due e braccio rosso come atteso. Gioco non modificato.
+
+## Giro 3196 · PO-3423 — riunione tecnica: «Correggi le braccia!» (Antonio, 27/12 09:51)
+- **Difetto** (dalla sua foto, riprodotto da vicino nei quattro momenti): chi indica lo schermo ha il gomito che cede e la mano piegata all'indietro col palmo in su; chi ascolta tiene le mani chiuse davanti ai pantaloni. Misurato: gomito di chi indica 119 gradi, polso piegato 41, mani giunte in 28 pose su 36.
+- **Causa.** Il polso di chi indica stava a un punto fisso di fianco alla spalla, piu' vicino della lunghezza del braccio; la posa ferma `idle` porta le mani davanti all'inguine.
+- **Correzione** (src/16, `AMB2576.riunione`): `indica` gira un poco il busto e distende il braccio verso il punto dello schermo di cui si parla, polso dritto, indice teso (`_dita3196`); poi accompagna le parole con la mano aperta. `_riposo3196`: braccia di chi ascolta, e braccio libero di chi parla, lungo i fianchi. Il terzo, che ha il vice fra se' e lo schermo, accompagna senza indicare (mano a 87-93 mm dal vice). Rosso `__CPM_NO_G3196`.
+- **Misura**: gomito 171 gradi, polso 0, mani giunte 0 su 72, sui due lati della sala.
+- **Controllo**: `mani-attesa-3152` ora guarda anche la riunione (quattro momenti, tre istanti, due lati, verde e rosso; `CPM_SOLO=riunione`). Ha trovato lui l'ultima piega (gomito a 142: la lunghezza del braccio cambia alzandolo, per le scale diverse sui tre assi).
+- `riunione-2789`: il braccio rosso KR spegne anche il 3196; il disegnatore parcheggiato dal giro 3033 non conta come rimasto acceso.
+- Verdi: mani-attesa-3152, riunione-2789 (K rifatto dopo la correzione del controllo), sedie-2876, spalle-146, mappa-unica, test:logic 81/0. Rosso non di questo giro: `felpa-seduti-3130`, solo il braccio rosso (il difetto vecchio non si riproduce piu', uguale anche spegnendo il 3196). Non girati: gate completo, partita-vera.

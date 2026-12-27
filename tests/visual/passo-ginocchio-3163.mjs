@@ -3,7 +3,7 @@
    Misurato: prima 10-15 cm a ogni passo, clip nuda 3, ora 4-5.
      A  salto del ginocchio  <= 7 cm     B  salto della caviglia <= 7 cm
      C  il piede d'appoggio non striscia piu' di 1,2 cm a fotogramma (mediana)     D  la punta non scende sotto il pavimento di oltre 2 cm piu' di prima
-   Braccio rosso __CPM_NO_G3163: A deve cadere (> 9 cm). Uso: node passo-ginocchio-3163.mjs (~1 min) */
+   Braccio rosso __CPM_NO_G3163 (piu' __CPM_NO_G3108: il passo corto della stanza nasconde meta' dello scatto): A deve cadere (> 9 cm). Uso: node passo-ginocchio-3163.mjs (~1 min) */
 import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs';
 const conta = `const P=window.__P1610;if(!P.s)return;const W=window.__G3163=window.__G3163||{n:0,L:[]};W.n++;P.s.updateMatrixWorld(true);if(!W.a)P.s.traverse(a=>{if(!W.a&&a.userData&&a.userData.chi240&&a.userData.chi240.nome==='Marco Ferrante')W.a=a;});if(!W.a)return;
   const v=new THREE.Vector3(),o={};W.a.traverse(b=>{if(b.isBone&&/^((foot|calf|ball)_[lr]|pelvis)$/.test(b.name)&&!o[b.name]){b.getWorldPosition(v);o[b.name]=[v.x*100,v.y*100,v.z*100];}});W.L.push(o);`;
@@ -19,7 +19,7 @@ async function braccio(flag) {
     str.push(Math.min(dist(c.foot_l, m.foot_l), dist(c.foot_r, m.foot_r))); }
   str.sort((x, y) => x - y); r.striscia = str[str.length >> 1] || 0; for (const k in r) r[k] = +r[k].toFixed(2); return r;
 }
-const [v, r] = await Promise.all([braccio([]), braccio(['__CPM_NO_G3163'])]);
+const [v, r] = await Promise.all([braccio([]), braccio(['__CPM_NO_G3163', '__CPM_NO_G3108'])]);
 await b.close(); srv.close();
 const giud = v.fot >= 50 && r.fot >= 50, A = v.ginocchio <= 7, B = v.caviglia <= 7, C = v.striscia <= 1.2, D = v.punta >= r.punta - 2, R = r.ginocchio > 9;
 console.log('verde', JSON.stringify(v)); console.log('rosso', JSON.stringify(r));

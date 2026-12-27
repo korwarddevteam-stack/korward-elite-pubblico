@@ -8,11 +8,11 @@ const ROSSO = process.argv.includes('--rosso'), cad = {}, cade = (k, t) => { (ca
 const FERMI = ['vista3d-box', 'campo2d', '#tela', '#porta', 'com661', 'salienti476', 'striscia', 'voto-barra'], FINE = +(process.env.CPM_MIN || 50)/* fino a dopo l'intervallo */;
 await Promise.all([[[384, 758], null], [[360, 640], '30']].map(async ([vp, testo]) => { const id = `${vp.join('x')} testo ${testo || 0}`; try {
   const r = await corsa({ vp, testo, rosso: ROSSO, fine: FINE }); r.errori.forEach(e => cade('errori', `${id}: ${e}`)); if (r.err) cade('errori', `${id}: ${r.err}`);
-  if (r.testi.length < 8 || r.q < 200) cade('non giudicato', `${id}: ${r.testi.length} righe, ${r.q} fotogrammi`);
+  if (r.testi.length < 8 || r.q < 200 || !(r.att > 10)) cade('non giudicato', `${id}: ${r.testi.length} righe, ${r.q} fotogrammi, ${r.att | 0} col campo in vista mentre si prepara la scena`);
   const mossi = {}; for (const e of r.ev) if (e.c === 'muove' && FERMI.includes(e.k) && !(e.k === '#porta' && e.r[0] - e.d[0] === 0)/* prima misura del campo */) { const s = mossi[e.k] = mossi[e.k] || { n: 0, max: 0 }; s.n++; s.max = Math.max(s.max, Math.abs(e.d[0]), Math.abs(e.d[1])); }
   /* il testo: conta solo l'inizio, le righe in piu' stanno sotto */
   const su = r.ev.filter(e => e.c === 'muove' && e.k === 'com661-testo' && Math.abs(e.d[0]) > 1).length; if (su) mossi['inizio del testo'] = { n: su, max: Math.max(...r.ev.filter(e => e.k === 'com661-testo' && e.d).map(e => Math.abs(e.d[0]))) };
-  console.log(`  ${id}: ${r.testi.length} righe in ${r.minuto} minuti, ${r.q} fotogrammi · spostamenti ${JSON.stringify(mossi)} · telecronaca sul campo ${r.sopra} fotogrammi · testo fuori dalla fascia ${r.fuori}`);
+  console.log(`  ${id}: ${r.testi.length} righe in ${r.minuto} minuti, ${r.q} fotogrammi (${r.att | 0} all'apertura dei momenti) · spostamenti ${JSON.stringify(mossi)} · telecronaca sul campo ${r.sopra} fotogrammi · testo fuori dalla fascia ${r.fuori}`);
   for (const [k, s] of Object.entries(mossi)) cade('A', `${id}: ${k} si muove ${s.n} volte, fino a ${s.max} px`); if (r.sopra) cade('B', `${id}: telecronaca sopra il campo in ${r.sopra} fotogrammi`); if (r.fuori) cade('C', `${id}: testo tagliato in ${r.fuori} fotogrammi`);
 } catch (e) { cade('errori', id + ': ' + String(e.message).slice(0, 160)); } }));
 for (const k in cad) console.log(`  ${k}: ${cad[k].join(' · ')}`);

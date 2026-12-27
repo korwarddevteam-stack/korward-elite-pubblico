@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.769",
-  "precedente": "7.999.768",
-  "quando": "2026-12-27T09:45:22Z",
+  "versione": "7.999.771",
+  "precedente": "7.999.770",
+  "quando": "2026-12-27T11:21:51Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3153-3154, 3168-3169, 3173, 3185, 3190, 3195: nell'abbraccio dopo il gol chi abbraccia scansa le braccia del marcatore e il quarto compagno arriva davvero; dopo un passaggio o un cross sbagliato la camera resta sull'azione e sul gol su passaggio tira il compagno scritto sul riquadro; nella partita 2D sul telefono la parte bassa non balza più; il salto settimane ha i numeri 1-4 sempre attivi; l'avvio su rete lenta è ancora più leggero",
+  "nota": "giri 3142, 3184, 3190, 3200: il 3D non resta sgranato (definizione mai sotto 1,0, risalita a 30 fotogrammi al secondo); chi corre palla al piede ha il pallone che rotola a terra davanti ai piedi; ai bambini dell'ingresso si aspetta il modello prima di mostrarli; nella partita 2D sul telefono la parte bassa resta ferma",
   "data": "2026-12-21T12:10:00Z"
 }
