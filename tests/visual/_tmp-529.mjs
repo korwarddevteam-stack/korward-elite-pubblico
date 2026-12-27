@@ -1,0 +1,5 @@
+import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs'; import fs from 'node:fs';
+const N=['Luca Ferri','Matteo Sala','Simone Leone'];
+const s=await startServer(),b=await launchBrowser();const r=await apri(b,s.address().port,'ritiro',{props:{nomi:{eroe:'Marco Ferrante',mister:'Carlo Bruni',compagni:N}},sec:0.3,prepara:N,pagina:p=>p.addInitScript(()=>{window.__CPM_TOD='day'}),
+conta:`const o=[];for(const [k,R] of Object.entries(TESTE470.rit)){if(!R||!R.pe||!R.tex)continue;const f=VOLTI23.idx.g.concat(VOLTI23.idx.s).find(x=>String(x.n)===String(k));const c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(R.tex.image,0,0);o.push([k,f&&f.k,f&&f.p,R.pe.map(Math.round).join(),c.toDataURL('image/jpeg',.85),f&&VOLTI23.idx.base+f.f]);}window.__B80.g1878={c:o}`});
+for(const x of r.g1878.c){fs.writeFileSync('/tmp/v/t'+x[0]+'.jpg',Buffer.from(x[4].split(',')[1],'base64'));console.log(x[0],x[1],x[2],x[3],x[5]);}await b.close();s.close();

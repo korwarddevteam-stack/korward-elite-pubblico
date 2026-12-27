@@ -1,0 +1,15 @@
+import fs from 'node:fs';import {startServer,launchBrowser,installCdnRoutes,sleep} from './lib/harness.mjs';
+const srv=await startServer(),b=await launchBrowser();const ctx=await b.newContext({viewport:{width:384,height:758},deviceScaleFactor:2,serviceWorkers:'block'}),p=await ctx.newPage();await installCdnRoutes(p);
+await p.addInitScript(()=>{window.__CPM_GLB=true;window.__CPM_INFERMERIA1018=1;});await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});
+await p.waitForFunction(()=>{try{return typeof InfermeriaStage1018==='function'&&(_caricaVolti23(),!!window.__CPM_FIG240('Kone','mister'))}catch(e){return false}},null,{timeout:90000});
+await p.evaluate(()=>{document.getElementById('root').style.display='none';window.__CPM_G240W={chiedi:false,scena:'x',esiti:[],foto:[],fotoMax:0};const M=window.misuraPelle240;window.misuraPelle240=function(sc,re,s,c){window.__S={re,s,c};return M.apply(this,arguments)};
+const el=document.createElement('div');el.style.cssText='position:fixed;inset:0;background:#000;z-index:9999';document.body.appendChild(el);ReactDOM.createRoot(el).render(React.createElement(InfermeriaStage1018,{tipo:'visita',club:{id:'prova1029',n:'Atletico Valdora',a:'ATV',c:'#8a1c2b',c2:'#f2d14b',p:70,lg:'ita',nat:'🇮🇹'},avatarId:3,nome:'Marco Ferrante',heroNum:9}));});
+await p.waitForFunction(()=>window.__S&&__CPM_VELO1029.rivelate>0,null,{timeout:60000});await sleep(2500);
+const R=await p.evaluate(()=>{const {re,s,c}=window.__S,o={};window.requestAnimationFrame=()=>0;const sh=t=>{re.render(s,c);o[t]=re.domElement.toDataURL('image/png');};sh('base');
+const L=[];s.traverse(x=>{if(x.isLight&&x.castShadow){L.push(x);x.castShadow=false}});sh('senzaombre');L.forEach(x=>x.castShadow=true);
+const N=[];s.traverse(x=>{if(x.isMesh&&!x.isSkinnedMesh&&x.name!=='camice2053'&&x.visible){N.push(x);x.visible=false}});sh('solocorpi');N.forEach(x=>x.visible=true);
+const G=[];s.traverse(x=>{if(x.isMesh){for(const m of [].concat(x.material)){if(m&&m.normalMap){G.push([m,m.normalMap]);m.normalMap=null;m.needsUpdate=true}}}});sh('senzanormali');G.forEach(([m,n])=>{m.normalMap=n;m.needsUpdate=true});
+const bg=s.background;s.background=new THREE.Color(0xff00ff);s.traverse(x=>{if(x.isMesh&&!x.isSkinnedMesh&&x.name!=='camice2053')x.visible=false});sh('viola');
+o.info=JSON.stringify({aa:re.getContext().getContextAttributes().antialias,near:c.near,far:c.far,w:re.domElement.width});return o});
+for(const k in R)if(k==='info')console.log(R[k]);else fs.writeFileSync(`/tmp/v/pt-${k}.png`,Buffer.from(R[k].split(',')[1],'base64'));
+await b.close();srv.close();process.exit(0);

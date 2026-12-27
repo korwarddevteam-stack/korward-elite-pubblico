@@ -70342,6 +70342,9 @@ function _campetto2414(T){const c=document.createElement('canvas');c.width=1024;
 /* la rete a maglie: un piano solo, tagliato a trasparenza */
 function _rete2414(T,w,h){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.strokeStyle='#8f9aa0';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(64,64);g.moveTo(64,0);g.lineTo(0,64);g.stroke();const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/0.11,h/0.11);t.anisotropy=2;
   const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,opacity:0.8,depthWrite:false}));m.name='rete2414';return m;}
+/* [giro 3161 · PO-3388] IL POLSO DI CHI TIENE IL MICROFONO. Dal giro 2977 l'omero e' lungo il 30% in piu': con la mano alla distanza di prima il gomito si chiudeva (138 -> 110
+   gradi) e il polso si piegava di 40 (tetto 35, prima 27). La mano va 5,8 cm piu' avanti (e 2 piu' giu') e il giornalista sta altrettanto piu' indietro: il microfono resta dov'era. */
+function _g3161(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3161);}catch(_e){return true;}}
 function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala416=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -70470,7 +70473,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
         const e=nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
         /* il giornalista e' un uomo del pacchetto dei corpi: se chi chiede e' una collega, il microfono lo tiene un altro inviato */
         const chi=giornalista3116(jName,sigle[0]&&sigle[0].s);
-        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:-0.51,z:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
+        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:_g3161()?-0.546:-0.51,z:_g3161()?0.235:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
         stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
         stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}});
@@ -70485,7 +70488,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
             /* [seconda correzione, Antonio 24/12 «mano al contrario, quasi spezzata»] LA PRESA DI CHI INTERVISTA. Il palmo guardava a destra di chi tiene il
                microfono (la mano destra girata sottosopra). Ora spalla, mano e bocca stanno sullo stesso piano verticale: il palmo guarda la SINISTRA di chi lo
                tiene, l'indice sta in alto verso il cubo e l'avambraccio arriva da dietro in linea con la mano; il gomito sta un po' in fuori. */
-            HO.subVectors(BOC,SP);HO.y=0;HO.normalize();G0.copy(SP).addScaledVector(HO,0.402+Math.sin(el*0.9)*0.004);G0.y+=-0.262+Math.sin(el*1.5)*0.004;
+            HO.subVectors(BOC,SP);HO.y=0;HO.normalize();G0.copy(SP).addScaledVector(HO,(_g3161()?0.46:0.402)+Math.sin(el*0.9)*0.004);G0.y+=(_g3161()?-0.282:-0.262)+Math.sin(el*1.5)*0.004;
             A0.subVectors(BOC,G0).normalize();mic.position.copy(G0);mic.quaternion.setFromUnitVectors(su,A0);N0.set(HO.z,0,-HO.x);const dr=typeof _g2049!=='function'||_g2049();if(!dr)N0.negate();/* rosso __CPM_NO_G2049: il palmo dall'altra parte, la mano al contrario di prima */polo.set(-HO.z,-0.35,HO.x);
             /* il manico sta un po' di traverso nel pugno (15 gradi): il polso non deve piegarsi per tutto l'angolo del microfono */
             A0.negate().applyAxisAngle(N0,TRAV);AX.set(0,1,0).applyQuaternion(mic.quaternion);G0.addScaledVector(_d.crossVectors(N0,A0).negate(),0.018);stato.presa=_impugna1711(q.av,'r',G0,A0,N0,0.0165,1,polo,'mic2048',false,null,dt);if(dr&&stato.presa&&!POL)POL=_pugno2048(q.av,mic.position,AX,0.0158,A0,N0);}}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);}}

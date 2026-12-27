@@ -6,10 +6,11 @@
    col testo normale e +30%; C la mano del giornalista e' sul microfono (palmo a meno di 9 cm dal manico) e le braccia dell'eroe stanno giu';
    D dopo la risposta la scena si smonta e il suo contesto grafico e' chiuso; E durante la corsa di «Vai al prossimo momento» non si monta
    (regola del sorgente); G i corpi hanno le proporzioni degli highlights (Antonio 24/12 «il giornalista ha braccio corto, spalle strette»):
-   spalle/anche 2,30-2,65, spalla non piu' giu' di 0,56 anche sotto il collo, omero 0,10-0,13 e avambraccio 0,12-0,155 della statura, e il
+   spalle/anche 2,30-2,65, spalla non piu' giu' di 0,56 anche sotto il collo, omero 0,135-0,16 (dal giro 2977 e' lungo 1,3 volte: 0,113 -> 0,147; prima la fascia era 0,10-0,13) e avambraccio 0,12-0,155 della statura, e il
    braccio che tiene il microfono ha il gomito piegato (105-155 gradi: quasi teso verso chi guarda si legge corto), su cinque istanti; H la mano col microfono non e' al contrario (Antonio 24/12 «quasi spezzata»): palmo verso la
    sinistra di chi lo tiene, indice verso la testata, polso entro 35 gradi, dita e pollice attorno al manico, testata verso la bocca; F dopo la partita resta la sala stampa. Rosso __CPM_NO_G2048: il riquadro senza scena, deve cadere.
-   Con CPM_FLAG=__CPM_NO_G2019 (spalle cadenti di prima) il punto G deve cadere. */
+   Con CPM_FLAG=__CPM_NO_G2019 (spalle cadenti di prima) il punto G deve cadere.
+   Con CPM_FLAG=__CPM_NO_G3161 (mano vicina di prima del 3161) deve cadere H, il polso. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -50,7 +51,7 @@ for (const c of CASI) {
   if (s) { const m = await p.evaluate(() => window.__CPM_ZM2048.prova()); no(m.presa < 0.09, `C mano del giornalista a ${(m.presa * 100).toFixed(1)} cm dal manico`); no(m.polsi.every(y => y < 1.05 && y > 0.6), `C polsi dell'eroe a ${m.polsi.map(y => y.toFixed(2)).join(' e ')} m da terra`); }
   if (s) { const L = [], MN = []; for (let i = 0; i < 5; i++) { { const o = await p.evaluate(() => window.__CPM_ZM2048.prova()); L.push(o.corpi); MN.push(o.mano); } await sleep(700); }
     for (const ru of ['eroe', 'giornalista']) { const C = L.map(x => x && x.find(q => q.ruolo === ru)).filter(Boolean), v = k => C.map(q => q[k]), da = k => Math.min(...v(k)), a = k => Math.max(...v(k)), n2 = x => x.toFixed(2);
-      no(C.length === 5 && da('spalle') >= 2.30 && a('spalle') <= 2.65 && da('quota') >= -0.56 && da('omero') >= 0.10 && a('omero') <= 0.13 && da('avambraccio') >= 0.12 && a('avambraccio') <= 0.155, `G ${ru}: spalle ${n2(da('spalle'))}-${n2(a('spalle'))} anche, quota ${n2(da('quota'))}, omero ${da('omero').toFixed(3)}, avambraccio ${da('avambraccio').toFixed(3)} della statura`);
+      no(C.length === 5 && da('spalle') >= 2.30 && a('spalle') <= 2.65 && da('quota') >= -0.56 && da('omero') >= 0.135 && a('omero') <= 0.16 && da('avambraccio') >= 0.12 && a('avambraccio') <= 0.155, `G ${ru}: spalle ${n2(da('spalle'))}-${n2(a('spalle'))} anche, quota ${n2(da('quota'))}, omero ${da('omero').toFixed(3)}, avambraccio ${da('avambraccio').toFixed(3)} della statura`);
       if (ru === 'giornalista') { const q = (k, g) => Math[g](...MN.map(m => m ? [].concat(m[k]) : [NaN]).flat()); no(MN.length === 5 && q('palmo', 'min') > 0.9 && q('indiceSu', 'min') > 0.85 && q('polso', 'max') < 35 && q('dita', 'min') > 70 && q('pollice', 'min') > 90 && q('bocca', 'max') < 12, `H mano sul microfono: palmo ${n2(q('palmo', 'min'))}, indice in alto ${n2(q('indiceSu', 'min'))}, polso ${q('polso', 'max').toFixed(0)} gradi, dita attorno al manico ${q('dita', 'min').toFixed(0)} gradi, pollice ${q('pollice', 'min').toFixed(0)}, verso la bocca ${q('bocca', 'max').toFixed(0)}`); }
       if (ru === 'giornalista') no(da('gomito') >= 105 && a('gomito') <= 155, `G gomito del braccio col microfono ${da('gomito').toFixed(0)}-${a('gomito').toFixed(0)} gradi`); } }
   no(!p._err.length, `nessun errore di pagina ${p._err.join(' | ')}`);

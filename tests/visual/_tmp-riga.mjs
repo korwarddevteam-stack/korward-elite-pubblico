@@ -1,0 +1,11 @@
+import fs from 'node:fs';import {startServer,launchBrowser,installCdnRoutes} from './lib/harness.mjs';
+const srv=await startServer(),b=await launchBrowser(),p=await (await b.newContext({viewport:{width:600,height:600},serviceWorkers:'block'})).newPage();await installCdnRoutes(p);p.on('pageerror',e=>console.log(e.message));
+await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});await p.waitForFunction(()=>typeof corpoCG23==='function'&&typeof kitCG489==='function',null,{timeout:90000});
+const F=process.env.ROSSO||'';
+const u=await p.evaluate(async F=>{const T=THREE,W=300,H=700,pkg=await loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'),re=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});re.setPixelRatio(1);re.setSize(W,H);re.outputEncoding=T.sRGBEncoding;
+  const A=[0,.5,1,1.57,2.3],cv=document.createElement('canvas');cv.width=W*A.length;cv.height=H*(F?2:1);const g=cv.getContext('2d');
+  for(let r=0;r<(F?2:1);r++){if(F)window[F]=r===0;const kit={shirt:'#8a1c2b',c2:'#ffd23c',shorts:'#8a1c2b',socks:'#8a1c2b',shoes:'#222222',pattern:'solid'},K=kitCG489(new Map()),av=corpoCG23(pkg,{...kit,altezza:1.8});K._applyHyperKit(av,kit,null);K._vesti573(av,'tuta',kit);
+    const o=av.isObject3D?av:av.root||av.visualRoot,s=new T.Scene();s.background=new T.Color(0x3a6ea8);s.add(new T.HemisphereLight(0xffffff,0xffffff,1.1));s.add(o);o.traverse(x=>{if(x.isMesh&&!/^Hyper(Leg|Shorts|Boots|Socks)/.test(x.material.name||''))x.visible=false});s.updateMatrixWorld(true);
+    const B={};o.traverse(x=>{if(x.isBone&&!B[x.name])B[x.name]=x});const P=n=>new T.Vector3().setFromMatrixPosition(B[n].matrixWorld),L=P('thigh_l'),R=P('thigh_r'),lt=L.clone().sub(R).setY(0).normalize(),dav=new T.Vector3().crossVectors(lt,new T.Vector3(0,1,0)),alt=L.y-P('foot_l').y,m=L.clone().add(R).multiplyScalar(.5);m.y=P('foot_l').y+alt*.5;
+    const h=alt*.66;A.forEach((a,i)=>{const k=new T.OrthographicCamera(-h*W/H,h*W/H,h,-h,.01,50*alt);k.position.copy(m).addScaledVector(dav,alt*6*Math.cos(a)).addScaledVector(lt,alt*6*Math.sin(a));k.lookAt(m);re.render(s,k);g.drawImage(re.domElement,i*W,r*H)});}
+  return cv.toDataURL()},F);await b.close();srv.close();fs.writeFileSync('/tmp/v/riga.png',Buffer.from(u.split(',')[1],'base64'));

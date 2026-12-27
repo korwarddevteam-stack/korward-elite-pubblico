@@ -1,0 +1,10 @@
+import {startServer,launchBrowser,installCdnRoutes} from './lib/harness.mjs';
+const srv=await startServer(),b=await launchBrowser(),p=await (await b.newContext({serviceWorkers:'block'})).newPage();await installCdnRoutes(p);
+await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`,{waitUntil:'load'});await p.waitForFunction(()=>typeof corpoCG23==='function',null,{timeout:90000});
+const R=await p.evaluate(async()=>{const out=[];for(const l of [0,1,2]){const pkg=await loadGLB(`./assets/cgtrader-review-lod${l}-kit-adapter.glb`),kit={shirt:'#8a1c2b',c2:'#ffd23c',shorts:'#ffffff',socks:'#b01024',shoes:'#ffffff',pattern:'solid'},K=kitCG489(new Map()),av=corpoCG23(pkg,{...kit,altezza:1.8});K._applyHyperKit(av,kit,null);
+const vis=new Set();(av.isObject3D?av:av.root||av.visualRoot).traverse(x=>{if(!x.isMesh||!/HyperLeg/.test((x.material.name||'')+x.name))return;const g=x.geometry,P=g.attributes.position,I=g.index;if(vis.has(g.uuid))return;vis.add(g.uuid);
+const T=[];for(let t=0;t<I.count;t+=3){const v=[0,1,2].map(k=>{const i=I.getX(t+k);return[Math.abs(P.getX(i)),P.getY(i),P.getZ(i)]});if(Math.min(v[0][1],v[1][1],v[2][1])<.135&&Math.max(v[0][1],v[1][1],v[2][1])>.055)T.push(v)}
+/* raggio r sul semipiano th alla quota y */const rag=(th,y)=>{const cz=-.087+(y-.12)*.125,dx=Math.sin(th),dz=Math.cos(th);let best=0;for(const v of T){const z=[];for(let j=0;j<3;j++){const a=v[j],b=v[(j+1)%3];if((a[1]<y)===(b[1]<y))continue;const k=(y-a[1])/(b[1]-a[1]);z.push([a[0]+(b[0]-a[0])*k-.13,a[2]+(b[2]-a[2])*k-cz])}if(z.length<2)continue;const f=z.map(q=>q[0]*dz-q[1]*dx);if((f[0]<0)===(f[1]<0))continue;const k=f[0]/(f[0]-f[1]),X=z[0][0]+(z[1][0]-z[0][0])*k,Z=z[0][1]+(z[1][1]-z[0][1])*k,r=X*dx+Z*dz;if(r>best)best=r}return best};
+const row=[];for(let i=0;i<36;i++){const t=-Math.PI+(i+.5)/18*Math.PI,k=_COLLO1842[i];row.push([.012,.008,.004,0,-.004,-.008,-.012].map(d=>+(rag(t,k+d)*1000).toFixed(1)))}out.push([l,(x.name||x.material.name)+' x='+P.getX(0).toFixed(3),T.length,row])})}return out});
+for(const [l,n,t,row] of R){console.log(l,n,t);if(l<2)row.forEach((r,i)=>console.log(i*10-175,r.join(' ')))}
+await b.close();srv.close();

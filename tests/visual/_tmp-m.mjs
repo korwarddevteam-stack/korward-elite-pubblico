@@ -1,0 +1,4 @@
+import './fluida-2588.mjs';import {SCENE} from './zfight-scene-1241.mjs';import {misura} from './viso-braccia-1879.mjs';import {startServer,launchBrowser} from './lib/harness.mjs';
+const CLUBN=process.env.CID||'';const base=SCENE.pres2588;const L=(process.argv[2]||'prova1241,a1,a2,a3').split(',');const s=await startServer(),b=await launchBrowser();
+for(const id of L)SCENE['pp'+id]=['DiscorsoStage2588',{...base[1],dati:{...base[1].dati,capNome:'presidente|'+id}},915];
+await Promise.all([0,1].map(async()=>{while(L.length){const id=L.shift();const m=await misura(b,s.address().port,'pp'+id,{passi:[100,120],foto:process.env.FT?[4]:[],eti:'-pp',flag:(process.env.FL||'').split(',').filter(Boolean),prepara:['presidente|'+id,'Marco Ferrante','Carlo Bruni','A. Marin','A. Bertelli','A. Costa','A. Ruggeri','A. Sala','A. Donadel']});console.log(id,JSON.stringify(m).slice(0,1500));}}));await b.close();s.close();

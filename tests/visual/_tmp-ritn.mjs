@@ -1,0 +1,5 @@
+import { startServer, launchBrowser, installCdnRoutes } from './lib/harness.mjs';import fs from 'node:fs';
+const srv=await startServer(),b=await launchBrowser(),p=await b.newPage();await installCdnRoutes(p);await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`);
+await p.waitForFunction(()=>{try{_caricaVolti23();return !!window.__CPM_FIG240('Kone','mister')}catch(e){return false}},null,{timeout:60000});
+for(const n of process.env.NM.split('|')){const r=await p.evaluate(async([n,t])=>{const f0=window.__CPM_FIG240("Kone","mister");const f={file:f0.file.replace(String(f0.n).padStart(4,"0"),n.padStart(4,"0")).replace("/"+f0.n+".","/"+n+".")};window.__F=[f0.file,f.file];const i=new Image();i.src=f.file;await i.decode();const c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(i,0,0,400,400);return c.toDataURL('image/png')},[n,process.env.TIPO||'mister']);console.log(await p.evaluate(()=>window.__F));fs.writeFileSync('/tmp/v/rit-'+n.replace(' ','_')+'.png',Buffer.from(r.split(',')[1],'base64'))}
+await b.close();srv.close();process.exit(0)

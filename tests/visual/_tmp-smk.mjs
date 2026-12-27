@@ -1,0 +1,10 @@
+import fs from 'fs';import { startServer, launchBrowser, installCdnRoutes } from './lib/harness.mjs';
+const server = await startServer(), port = server.address().port, browser = await launchBrowser();
+const ctx = await browser.newContext({ viewport: { width: 400, height: 400 } }); await installCdnRoutes(ctx); const page = await ctx.newPage();page.on('pageerror',e=>console.log(String(e)));
+await page.goto(`http://127.0.0.1:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
+const m=await page.evaluate(async()=>{const T=THREE,out=[];for(const [f,c] of [['actor-presenter.glb','m']]){const g=await loadGLB('./assets/'+f),av=T.SkeletonUtils.clone(g.scene),L=[];const es=vestiGala1902(av,c,L)();
+ const sc=new T.Scene();sc.add(av);sc.add(new T.HemisphereLight(0xffffff,0x888888,1.5));const dl=new T.DirectionalLight(0xffffff,1.6);dl.position.set(2,3,4);sc.add(dl);
+ av.traverse(o=>{if(o.isMesh){o.frustumCulled=false;const m=o.material;o.material=new T.MeshStandardMaterial({map:m.map,skinning:true,transparent:m.transparent,alphaTest:m.transparent?.5:0,roughness:.7,side:2});}});
+ const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(500,900);r.outputEncoding=T.sRGBEncoding;r.setClearColor(0x8090a0);
+ for(const [a,cy,h] of [[0,.9,1.9],[0,1.33,.62],[.7,1.33,.62],[3.14,.9,1.9]]){const k=new T.OrthographicCamera(-h*250/900,h*250/900,h/2,-h/2,.01,50);k.position.set(Math.sin(a)*5,cy,Math.cos(a)*5);k.lookAt(0,cy,0);r.render(sc,k);out.push(r.domElement.toDataURL('image/jpeg',.92));}out.push(JSON.stringify(es));}return out;});
+console.log(m.pop());m.forEach((x,i)=>fs.writeFileSync('/tmp/v/smk'+i+'.jpg',Buffer.from(x.split(',')[1],'base64')));await browser.close();server.close();
