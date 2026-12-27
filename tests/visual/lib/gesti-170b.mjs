@@ -21,7 +21,7 @@ export async function pagina170(b, port, { vw = 412, vh = 915, scala = 1, flags 
   page._errs = []; page.on('pageerror', e => page._errs.push(String(e.message).slice(0, 160)));
   await page.clock.install();
   await page.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC229 = 1; window.__CPM_DT60 = 1;
+    window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC229 = 1; window.__CPM_DT60 = 1; window.__CPM_NO_G1950 = 1; /* dal giro 1950 il gioco aggiorna le matrici senza passare da updateMatrixWorld della scena, dove questa sonda si aggancia: senza, 0 fotogrammi */
     for (const [k, v] of Object.entries(f.flags)) window[k] = v;
     { let a = f.seme >>> 0; window.__SEME170_RESET = n => { a = n >>> 0; }; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     const RX = { pel: /(Hips|^pelvis)$/i, chest: /(Spine2|^spine_03)$/i, head: /(Head|^head)$/i, shL: /(LeftArm|^upperarm_l)$/i, shR: /(RightArm|^upperarm_r)$/i, elL: /(LeftForeArm|^lowerarm_l)$/i, elR: /(RightForeArm|^lowerarm_r)$/i, haL: /(LeftHand|^hand_l)$/i, haR: /(RightHand|^hand_r)$/i, hiL: /(LeftUpLeg|^thigh_l)$/i, hiR: /(RightUpLeg|^thigh_r)$/i, knL: /(LeftLeg|^calf_l)$/i, knR: /(RightLeg|^calf_r)$/i, anL: /(LeftFoot|^foot_l)$/i, anR: /(RightFoot|^foot_r)$/i, toL: /(LeftToeBase|^ball_l)$/i, toR: /(RightToeBase|^ball_r)$/i };
