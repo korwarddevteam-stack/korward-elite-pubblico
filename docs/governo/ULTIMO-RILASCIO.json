@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.768",
-  "precedente": "7.999.767",
-  "quando": "2026-12-27T08:06:02Z",
+  "versione": "7.999.771",
+  "precedente": "7.999.770",
+  "quando": "2026-12-27T11:21:51Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3164-3167, 3171-3172, 3175: chi applaude non attraversa le dita dell'altra mano; negli highlights la camera non taglia l'eroe sul calcio d'angolo, resta su chi ha segnato dopo l'assist e non taglia l'avversario nell'esultanza; l'avvio su rete lenta è più rapido (carriera nel secondo file) e l'avviso «Rete lenta» non viene coperto; controlli riparati",
+  "nota": "giri 3142, 3184, 3190, 3200: il 3D non resta sgranato (definizione mai sotto 1,0, risalita a 30 fotogrammi al secondo); chi corre palla al piede ha il pallone che rotola a terra davanti ai piedi; ai bambini dell'ingresso si aspetta il modello prima di mostrarli; nella partita 2D sul telefono la parte bassa resta ferma",
   "data": "2026-12-21T12:10:00Z"
 }

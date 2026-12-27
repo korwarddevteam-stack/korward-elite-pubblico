@@ -70,7 +70,7 @@ const MISURA = riga => {
   const sal = sa && sa.height > 0 ? Math.max(0, Math.min(r.bottom, sa.bottom) - Math.max(r.top, sa.top)) * Math.max(0, Math.min(r.right, sa.right) - Math.max(r.left, sa.left)) : 0;
   const fs = parseFloat(getComputedStyle(testo).fontSize), lh = parseFloat(getComputedStyle(testo).lineHeight) || fs * 1.32;
   return { k: testo.dataset.scala533 || '-', suo: (testo.textContent || '').trim() === riga.trim(), fs, righe: Math.round(testo.scrollHeight / lh), visibili: Math.round(testo.clientHeight / lh),
-    tagliato: testo.scrollHeight > testo.clientHeight + 1, top: Math.round(r.top), bottom: Math.round(r.bottom), vTop: vr ? Math.round(vr.top) : null, vBot: vr ? Math.round(vr.bottom) : null, voci: Math.round(inter), H: innerHeight,
+    tagliato: testo.scrollHeight > testo.clientHeight + 1 || testo.getBoundingClientRect().bottom > r.bottom + 1/* [giro 3190] la fascia e' alta fissa: il testo deve starci dentro */, top: Math.round(r.top), bottom: Math.round(r.bottom), vTop: vr ? Math.round(vr.top) : null, vBot: vr ? Math.round(vr.bottom) : null, voci: Math.round(inter), H: innerHeight,
     lgBot: lg && lg.height > 0 ? Math.round(lg.bottom) : null, pannello: Math.round(pan), saTop: sa && sa.height > 0 ? Math.round(sa.top) : null, salta: Math.round(sal) };
 };
 

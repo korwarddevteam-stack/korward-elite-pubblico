@@ -9,12 +9,13 @@
    Per scena (fotogrammi dell'esito, dal pallone oltre x 20 al pallone oltre x 44): fermata piu' lunga = fotogrammi consecutivi in cui il
    pallone avanza meno di 0,6 u nei 12 fotogrammi dopo; verde <= 12 fotogrammi, quota minima >= 0,15, pallone in porta (x >= 48).
    Rosso CPM_ROSSO=1 (__CPM_NO_G2140): almeno una scena bocciata. ~2 minuti a braccio. */
+/* [giro 3169] nei due bracci il 3169 e' spento: col giro acceso chi riceve porta avanti il pallone e tira lui, la seconda consegna resta per lo scarico sulla fascia e per chi non arriva */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/consegna-2140' + (ROSSO ? '-rosso' : '');
 const LISTA = process.env.CPM_LISTA || '108:0,126:0';
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: LISTA, CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '9', CPM_FLAGS: ROSSO ? '__CPM_NO_G2140' : '' } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: LISTA, CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '9', CPM_FLAGS: ROSSO ? '__CPM_NO_G3169,__CPM_NO_G2140' : '__CPM_NO_G3169' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const S = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8')) || {};
 const esiti = [];

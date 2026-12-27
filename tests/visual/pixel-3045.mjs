@@ -7,13 +7,14 @@
    D fluido: nessun passo.
    E il conto vero si misura (fra 0 e 1, maggiore di zero) quando non lo dichiara la sonda.
    F la partita dopo parte dalla definizione lasciata dall'ultima (qui dichiarata 1,0 prima che la scena nasca) e, col telefono fluido, risale.
+   Dal giro 3142 gira con __CPM_NO_G3142 (pavimento 0,75 e risalita a 45 al secondo del 3045): il comportamento nuovo lo giudica pixel-3142.
    ROSSO (CPM_ROSSO3045=1, __CPM_NO_G3045): A si ferma a 1,0 e B scende a 1,0, com'era prima; F parte da 1,5. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const ROSSO = process.env.CPM_ROSSO3045 === '1', srv = await startServer(), b = await launchBrowser(); let ok = false; const R = {};
 try {
-  const { page } = await apriPartita780(b, srv.address().port, { name: 'Pixel3045' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, prepara: p => p.addInitScript(r => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_ADATTA547 = 1; window.__CPM_FT547 = 1 / 60; window.__CPM_CONTO3045 = 0.3; if (r) window.__CPM_NO_G3045 = 1; const iv = setInterval(() => { try { if (_FINE3045) { _FINE3045.pr = 1; clearInterval(iv); } } catch (e) {} }, 5); }, ROSSO) });
+  const { page } = await apriPartita780(b, srv.address().port, { name: 'Pixel3045' }, { pagina: { viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, prepara: p => p.addInitScript(r => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_ADATTA547 = 1; window.__CPM_FT547 = 1 / 60; window.__CPM_CONTO3045 = 0.3; window.__CPM_NO_G3142 = 1; if (r) window.__CPM_NO_G3045 = 1; const iv = setInterval(() => { try { if (_FINE3045) { _FINE3045.pr = 1; clearInterval(iv); } } catch (e) {} }, 5); }, ROSSO) });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.evaluate(() => window.__CPM_FORCE_SIT(50, true)); await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose' && window.__CPM_ADA547.n > 5, null, { timeout: 60000 });
   /* si aspetta l'evento (passi fermi per 6 s dopo almeno un tempo minimo), mai un tempo fisso soltanto */
