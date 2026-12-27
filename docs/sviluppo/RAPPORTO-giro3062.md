@@ -39,3 +39,5 @@ Rosse per la lentezza del runner, corrette nella prova (nessuna modifica al gioc
 Il braccio verde passava, il rosso no: «scossa 0 fotogrammi». La prova smetteva di guardare a 61 fotogrammi e sul runner lento il pallone non era ancora in porta.
 Ora aspetta che il pallone superi la linea (è lì che si arma la scossa) più 20 fotogrammi, in tutti e due i bracci; se il pallone non arriva è «non giudicato». Soglie uguali.
 Banco: verde 0 fotogrammi di scossa e 0 lampi passati; rosso 14 fotogrammi, potenza massima 0,55, 1 lampo passato.
+
+**Esito della ripetizione su GitHub (27/12):** 28 verdi su 33 al primo giro; i 5 rossi (intervista-231, tabellone-214, campo-2986, presentazione-522, riduci-909) erano della prova e, corretti, sono verdi (corse 52042649281 e 52046165801).
