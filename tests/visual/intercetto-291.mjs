@@ -54,7 +54,7 @@ export function analizza(sc) {
   const gx = GLX - a.h[0], gz = 0 - a.h[1], gl = Math.hypot(gx, gz) || 1;
   o.tPiede = +(T[car[car.length - 1]] - T[car[0]]).toFixed(2); o.sp = +sp.toFixed(1); o.dxE = +dx.toFixed(1); o.dzE = +dz.toFixed(1);
   o.cosP = sp > 0.05 ? +((dx * gx + dz * gz) / (sp * gl)).toFixed(2) : null; o.x0 = +a.h[0].toFixed(1);
-  if (wl && wl.rot != null) { const want = Math.atan2(gx, gz); let e = ((wl.rot - want + Math.PI * 3) % (Math.PI * 2)) - Math.PI; o.rotErr = +Math.abs(e * 180 / Math.PI).toFixed(0); }
+  if (wl && wl.rot != null) { const want = Math.atan2(gx, gz); const e = Math.atan2(Math.sin(wl.rot - want), Math.cos(wl.rot - want)); o.rotErr = +Math.abs(e * 180 / Math.PI).toFixed(0); }
   o.verdetto = sp < 1.0 ? 'ferma' : (o.cosP >= 0.5 ? 'avanti' : 'sbagliata');
   return o;
 }
