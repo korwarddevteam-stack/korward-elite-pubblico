@@ -29,7 +29,7 @@ const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 140)
 let avvisi = 0; page.on('console', m => { if (/Too many active WebGL contexts/i.test(m.text())) avvisi++; });
 await page.addInitScript(() => { window.__MFLOST = 0; const g = HTMLCanvasElement.prototype.getContext; /* conta i contesti 3D spenti davvero (l'evento non parte quando a spegnerli e' il GC) */
   HTMLCanvasElement.prototype.getContext = function (t, o) { const c = g.call(this, t, o); try { if (c && /webgl/.test(t) && !this.__mfL) { this.__mfL = 1; const rec = { sc: window.__MFSC, ev: 0, w: new WeakRef(this) }; (window.__MFREC = window.__MFREC || []).push(rec); this.addEventListener('webglcontextlost', () => { window.__MFLOST++; rec.ev++; }); } } catch (e) {} return c; }; });
-await page.addInitScript(r => { window.__CPM_GLB = true; if (r === '1') window.__CPM_NO_GMF1 = true; if (r === '2') window.__CPM_NO_GMF2 = true; }, process.env.CPM_PROVA_ROSSO || '');
+await page.addInitScript(r => { window.__CPM_GLB = true; if (r === '1') window.__CPM_NO_GMF1 = true; if (r === '2') { window.__CPM_NO_GMF2 = true; window.__CPM_NO_G3033 = true; }/* [giro 3033] senza il contesto riusato, che ha una tela sola */ }, process.env.CPM_PROVA_ROSSO || '');
 await page.goto(url, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
 await page.evaluate(() => { document.getElementById('root').style.display = 'none'; });
@@ -42,8 +42,8 @@ const attivi = async () => { let n = 0; for (const pr of ['WebGL2RenderingContex
 const gc = async () => { for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(300); } };
 const tele = async () => { const { result } = await cdp.send('Runtime.evaluate', { expression: 'HTMLCanvasElement.prototype', objectGroup: 'mf' });
   const q = await cdp.send('Runtime.queryObjects', { prototypeObjectId: result.objectId, objectGroup: 'mf' });
-  const { result: l } = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.filter(c=>c.width*c.height>=200000).length}', returnByValue: true });
-  await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'mf' }); return l.value; }; /* tele grandi come lo schermo (le cache piccole di maglie/capelli non contano) */
+  const { result: l } = await cdp.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.filter(c=>c.width===412&&c.height===915).length}', returnByValue: true });
+  await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'mf' }); return l.value; }; /* tele grandi ESATTAMENTE come lo schermo. [giro 3033] prima erano «tele da 200.000 punti in su»: con le teste 3D a 512x512 (cache voluta, tetto 48) il conto cresceva da solo e il controllo era rosso anche senza perdite (misurato: 8 → 17 → 27 tele vere col percorso di prima, 0 con quello di oggi) */
 await gc(); const a0 = await attivi(); let montate = 0; const teleGiro = [];
 for (let giro = 0; giro < GIRI; giro++) {
 for (const [nome, props] of SCENE) {
@@ -52,7 +52,7 @@ for (const [nome, props] of SCENE) {
   if (!ok) { console.log('non montabile', nome); continue; } montate++;
   await sleep(3000);
   await page.evaluate(() => { window.__MFR.unmount(); window.__MFR = null; document.getElementById('mf').remove();
-    for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(GLB|NO_GMF)/.test(k) && k !== '__MFREC') { try { window[k] = null; delete window[k]; } catch (e) {} } }); /* gli agganci di collaudo trattengono le scene (giro 1038): si tolgono in tutti i bracci */
+    for (const k of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(k) && !/^__CPM_(GLB|NO_GMF|NO_G3033)/.test(k) && k !== '__MFREC') { try { window[k] = null; delete window[k]; } catch (e) {} } }); /* gli agganci di collaudo trattengono le scene (giro 1038): si tolgono in tutti i bracci */
   await sleep(600);
 }
 await sleep(1500); { const tq = Date.now(); while (Date.now() - tq < 40000 && await page.evaluate(() => { try { return _TURNO496.q.length > 0 || _TURNO496.vivo; } catch (e) { return false; } }).catch(() => false)) await sleep(300); }/* [giro 1228] MISURATO: la lettura del 1° giro cadeva a volte a fila delle teste ancora piena (12-28 o 71-87 tele, bimodale) e il confronto fra i giri dipendeva da quando: si legge a fila vuota */
@@ -71,5 +71,6 @@ console.log(`[${ROSSO ? 'rosso' : 'verde'}] scene montate ${montate}/${GIRI * SC
 if (montate < GIRI * SCENE.length) { console.log('❌ FAIL: non giudicato, scene non montate'); process.exit(1); }
 const teleIn = teleGiro[GIRI - 1] - teleGiro[GIRI - 2];
 if (ROSSO2) { const ok = teleIn >= 8; console.log(ok ? '✅ PASS rosso 2: senza lo stacco i renderer restano appesi alle texture condivise' : '❌ FAIL rosso 2'); process.exit(ok ? 0 : 1); }
-if (ROSSO) { const ok = spenti <= 2; console.log(ok ? '✅ PASS rosso: senza la chiusura nessuna scena spegne il suo contesto (resta attivo finche\' non passa il GC)' : '❌ FAIL rosso: il braccio rosso non trattiene'); process.exit(ok ? 0 : 1); }
-const ok = creati === GIRI * SCENE.length && piu <= 1 && spenti >= GIRI * SCENE.length - 2 && avvisi === 0 && teleIn <= 1 && !pe.length; console.log(ok ? '✅ PASS contesti-mf: le scene chiuse spengono il loro contesto 3D' : '❌ FAIL contesti-mf'); process.exit(ok ? 0 : 1);
+if (ROSSO) { const ok = piu >= 10; /* [giro 3033] a 16 contesti e' il browser a spegnere i piu' vecchi: si giudica quanti restano accesi */ console.log(ok ? '✅ PASS rosso: senza la chiusura nessuna scena spegne il suo contesto (resta attivo finche\' non passa il GC)' : '❌ FAIL rosso: il braccio rosso non trattiene'); process.exit(ok ? 0 : 1); }
+/* [giro 3033 · PO-3260] le scene chiuse PASSANO il contesto alla successiva: se ne creano pochissimi (prima 36 su 36) e ne resta al massimo uno */
+const ok = creati >= 1 && creati <= 4 && piu <= 1 && avvisi === 0 && teleIn <= 1 && !pe.length; console.log(ok ? '✅ PASS contesti-mf: le scene chiuse liberano il loro contesto 3D e lo passano alla successiva' : '❌ FAIL contesti-mf'); process.exit(ok ? 0 : 1);
