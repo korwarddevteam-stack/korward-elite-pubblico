@@ -1384,6 +1384,9 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3409 | 26/12 | giro 3182: se la memoria grafica e piena la testa non diventa nera | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
 | PO-3410 | 26/12 | giro 3183: il capitano che parla non fa saltare le mani | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
 | PO-3423 | 26/12 | giro 3196: riunione tecnica: braccio dritto per chi indica, braccia lungo i fianchi per chi ascolta | giro (treno 26/12) | FATTO — su main con la 7.999.770 (26/12) | — | — | — | — |
+| PO-3369 | 26/12 | giro 3142: il 3D non resta sgranato: definizione minima 1,0 e risalita a 30 fotogrammi al secondo | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
+| PO-3411 | 26/12 | giro 3184: all ingresso in campo i bambini si mostrano solo quando il modello e pronto | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
+| PO-3427 | 26/12 | giro 3200: nella corsa palla al piede il pallone rotola a terra davanti ai piedi | giro (treno 26/12) | FATTO — su main con la 7.999.771 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
