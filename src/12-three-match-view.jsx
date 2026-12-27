@@ -12562,12 +12562,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          /* [giro 226 PO-491, rosso __CPM_NO_G226] il pallone stava a 1,35u nel verso in cui GUARDA il corpo: fermo l'eroe, restava di
             fianco (misurato 1,4-2,05u dal piede su gi30). Ora sta a 0,85u nel verso della CORSA, e a eroe fermo davanti a lui. */
          if(!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const _v6=sr.current._g226v;_fr6=0.85;if(_v6&&Math.hypot(_v6[0],_v6[1])>1.5){const _l6=Math.hypot(_v6[0],_v6[1]);_fx=_v6[0]/_l6;_fz=_v6[1]/_l6;sr.current._g226d=[_fx,_fz];}else{const _d6=sr.current._g226d||[1,0];_fx=_d6[0];_fz=_d6[1];}}
-         const _vv85=sr.current._g226v;if(_vv85&&!(typeof window!=='undefined'&&window.__CPM_NO_G3185)){const _u=((sr.current._tt85=(sr.current._tt85||0)+aDt)%0.5)/0.5;_fr6=0.72+0.5*clamp((Math.hypot(_vv85[0],_vv85[1])-1.5)/5,0,1)*4*_u*(1-_u);}
+         const _vv85=sr.current._g226v;if(_vv85&&!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){const _u=((sr.current._tt85=(sr.current._tt85||0)+aDt)%0.5)/0.5;_fr6=0.72+0.5*clamp((Math.hypot(_vv85[0],_vv85[1])-1.5)/5,0,1)*4*_u*(1-_u);}
          const _cx=hero.position.x+_fx*_fr6,_cz=hero.position.z+_fz*_fr6,_ck=Math.min(aDt*7,1);
-         /* [giro 3185] palla e corsa insieme: l'inseguimento da solo restava indietro di v/7 (a 9 u/s il pallone 0,5 u DIETRO l'eroe). Quando il pallone non e' piu' avanti del suo posto prende anche il passo dell'eroe */
-         if(!(typeof window!=='undefined'&&window.__CPM_NO_G3185)&&_vv85&&(ball.position.x-hero.position.x)*_fx+(ball.position.z-hero.position.z)*_fz<_fr6+0.05){ball.position.x+=_vv85[0]*aDt;ball.position.z+=_vv85[1]*aDt;}
+         /* [giro 3200] palla e corsa insieme: l'inseguimento da solo restava indietro di v/7 (a 9 u/s il pallone 0,5 u DIETRO l'eroe). Quando il pallone non e' piu' avanti del suo posto prende anche il passo dell'eroe */
+         if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)&&_vv85&&(ball.position.x-hero.position.x)*_fx+(ball.position.z-hero.position.z)*_fz<_fr6+0.05){ball.position.x+=_vv85[0]*aDt;ball.position.z+=_vv85[1]*aDt;}
          ball.position.x+=(_cx-ball.position.x)*_ck;ball.position.z+=(_cz-ball.position.z)*_ck;
-         ball.position.y+=(((typeof window!=='undefined'&&window.__CPM_NO_G3185)?0.42:0.22/* [giro 3185] a terra */)-ball.position.y)*Math.min(aDt*6,1);}      else{const _aY=(!isResult&&!P.hlDef&&typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))?null:aerialContactY(P,isHL,isResult,sr.current._preStrike);/* [7.999.26] mentre si sceglie il pallone e' sul piede del crossatore: niente quota di colpo */
+         ball.position.y+=(((typeof window!=='undefined'&&window.__CPM_NO_G3200)?0.42:0.22/* [giro 3200] a terra */)-ball.position.y)*Math.min(aDt*6,1);}      else{const _aY=(!isResult&&!P.hlDef&&typeof _ORIG26!=='undefined'&&_ORIG26&&_ORIG26.active&&!(typeof window!=='undefined'&&window.__CPM_NO_ORIG26))?null:aerialContactY(P,isHL,isResult,sr.current._preStrike);/* [7.999.26] mentre si sceglie il pallone e' sul piede del crossatore: niente quota di colpo */
         /* [7.389.0 collaudo PO #87 «il pallone deve essere a terra, tra i piedi dell'eroe, e non a mezza
            altezza all'inizio della scena»] UN PALLONE ADDOSSO A UN UOMO STA AI SUOI PIEDI.
            La riga qui sotto tiene in quota il pallone di una scena AEREA, e il suo argomento e' giusto: se
@@ -17244,8 +17244,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                di palla sull'erba ai piedi di chi doveva STACCARE, più il teleport al crossatore al via del cross.
                Ora la palla segue i piedi del PORTATORE VERO del beat (fromId/toId), e sull'ULTIMO passo verso una
                conclusione AEREA non scende mai a terra (è il cross che sta arrivando: resta in quota, formula sopra). */
-            /* [giro 3185] anche il tratto di DRIBBLING dell'eroe passa di qui: il pallone gli stava sotto il corpo, 0,3 u dietro, per tutto lo scatto. Il sombrero e' in volo e resta suo */
-            const _dr85=sg.kind==='dribble'&&(sg.fromId==='HERO'||sg.toId==='HERO')&&sg.tag!=='orig26'&&(_aerTL==null||_drb1721)&&!(sg.tag==='feint'&&sr.current._fnt39&&sr.current._fnt39.k===P.hlSitKey&&sr.current._fnt39.c==='sombrero')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3185);
+            /* [giro 3200] anche il tratto di DRIBBLING dell'eroe passa di qui: il pallone gli stava sotto il corpo, 0,3 u dietro, per tutto lo scatto. Il sombrero e' in volo e resta suo */
+            const _dr85=sg.kind==='dribble'&&(sg.fromId==='HERO'||sg.toId==='HERO')&&sg.tag!=='orig26'&&(_aerTL==null||_drb1721)&&!(sg.tag==='feint'&&sr.current._fnt39&&sr.current._fnt39.k===P.hlSitKey&&sr.current._fnt39.c==='sombrero')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3200);
             if(_dr85||sg.kind==='carry'&&!(bi===tlBuildN-1&&_aerTL!=null)){
               const _hid=(typeof sg.toId==='string')?sg.toId:((typeof sg.fromId==='string')?sg.fromId:null);
               const _hm=(_hid==='HERO')?hero:((tlMap&&_hid)?tlMap[_hid]:null);
@@ -17351,13 +17351,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 ball.position.x=_hm.position.x+Math.cos(_thN382)*0.95;
                 ball.position.z=_hm.position.z+Math.sin(_thN382)*0.95;
                 ball.position.y=0.42;
-                /* [giro 3185 · PO-3412. Rosso __CPM_NO_G3185, guardiano tocchi-corsa-3185] IL PALLONE CONDOTTO STA A TERRA E SI TOCCA. Era appeso a 0,42 u (20 cm sull'erba)
+                /* [giro 3200 · PO-3427. Rosso __CPM_NO_G3200, guardiano tocchi-corsa-3200] IL PALLONE CONDOTTO STA A TERRA E SI TOCCA. Era appeso a 0,42 u (20 cm sull'erba)
                    a distanza fissa, e al via saltava dal piede a 0,95 u in un fotogramma col corpo ancora fermo. Ora rotola (0,22), parte dal piede quando il corpo parte
                    davvero, e a ogni tocco (piede avanti, da mezzo secondo in su) scappa avanti e viene ripreso. Lo spostamento e' relativo al corpo: nessun ritardo da rincorrere. */
-                if(!(typeof window!=='undefined'&&window.__CPM_NO_G3185)){
-                  const _v85=_cdU0229/Math.max(aDt,1e-3),_n85=sr.current._n798;let q=_hm._q3185;
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){
+                  const _v85=_cdU0229/Math.max(aDt,1e-3),_n85=sr.current._n798;let q=_hm._q3200;
                   if(!q||q.f<_n85-1){const ox=(sr.current._f103x!=null?sr.current._f103x:ball.position.x)-_hm.position.x,oz=(sr.current._f103z!=null?sr.current._f103z:ball.position.z)-_hm.position.z,od=Math.hypot(ox,oz);
-                    q=_hm._q3185={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};}
+                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};}
                   q.f=_n85;q.v+=(Math.min(_v85,12)-q.v)*Math.min(aDt*8,1);const _r85=clamp((q.v-1.2)/5,0,1);q.tc+=aDt;
                   if(q.e<1)q.e=Math.min(1,q.e+aDt*clamp(q.v/2.5,0.12,1)/0.3);
                   let _pr=null;const _a85=(glbAvatars||[]).find(x=>x&&x.proc===_hm&&x._footL&&x._footR);
@@ -18695,7 +18695,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          if(!_q31.ok&&_arcSrcX!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2145)){const _sx=ballArcTgtX-_arcSrcX,_sz=ballArcTgtZ-_arcSrcZ,_sl=Math.hypot(_sx,_sz);
            if(_sl>0.5){{const _v9=Math.min(_sl/Math.max(ballArcDur,0.2),12)*0.8;_q31.r2709={x:_sx/_sl*_v9,z:_sz/_sl*_v9};}/* [giro 2709] velocita' con cui il tocco arriva a terra */_q31.win._tw2145={k:P.hlSitKey,x:ball.position.x-_sx/_sl*0.7,z:ball.position.z-_sz/_sl*0.7};_q31.win._carry526={x:_q31.win._tw2145.x,z:_q31.win._tw2145.z,t:0.6};}}}/* in volo: il vincitore va incontro al punto d'arrivo */
        else if(_q31&&ballArcActive&&_q31.win===hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;
-         /* [giro 2958 PO-3185, rosso __CPM_NO_G2958, guardiano passo-continuo-2958] anche il pallone che l'eroe ha rubato rotola e rallenta, vedi sotto */
+         /* [giro 2958 PO-3200, rosso __CPM_NO_G2958, guardiano passo-continuo-2958] anche il pallone che l'eroe ha rubato rotola e rallenta, vedi sotto */
          if(_q31.ok&&_arcSrcX!=null&&!_no2958()){const _sx=ballArcTgtX-_arcSrcX,_sz=ballArcTgtZ-_arcSrcZ,_sl=Math.hypot(_sx,_sz);if(_sl>0.5){const _v9=Math.min(_sl/Math.max(ballArcDur,0.2),10)*0.8;_q31.r2958={x:_sx/_sl*_v9,z:_sz/_sl*_v9};}}}
        else if(_q31&&!ballArcActive&&!hlPostArcType&&hero){_q31.t+=aDt;
          if(!_q31.win){let _bm=null,_bd=1e9;const _home=_q31.ok;
@@ -18709,7 +18709,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             chi arrivava e ripartiva a 5. Ora rotola rallentando finche' l'avversario in corsa non lo riprende. */
          const _no2709=typeof window!=='undefined'&&!!window.__CPM_NO_G2709;
          if(_wm&&_wm!==hero&&!_q31.ok&&!_q31.pres&&_q31.r2709&&!_no2709&&aDt>0&&(_q31.r2709.on||!(_q31.r2709.on=1)))/* nel fotogramma in cui il tocco finisce il pallone l'ha gia' mosso il volo */{const R9=_q31.r2709,f9=Math.exp(-2.4*aDt);ball.position.x=clamp(ball.position.x+R9.x*aDt,-46,46);ball.position.z=clamp(ball.position.z+R9.z*aDt,-31,31);R9.x*=f9;R9.z*=f9;}
-         /* [giro 2958 PO-3185] IL PALLONE RUBATO DALL'EROE NON SI PIANTA. Misurato in partita vera (seme 892 azione 2, «Chiusura immediata»): finito il tocco il pallone passava da 9,3 u/s a zero
+         /* [giro 2958 PO-3200] IL PALLONE RUBATO DALL'EROE NON SI PIANTA. Misurato in partita vera (seme 892 azione 2, «Chiusura immediata»): finito il tocco il pallone passava da 9,3 u/s a zero
             in un fotogramma, restava fermo un decimo e tornava da solo verso l'eroe a 6 u/s da 1,8 u. Ora rotola rallentando e l'eroe lo raggiunge di corsa. */
          if(_wm===hero&&_q31.ok&&!_q31.pres&&_q31.r2958&&aDt>0&&(_q31.r2958.on||!(_q31.r2958.on=1))){const R9=_q31.r2958,f9=Math.exp(-3.4*aDt);ball.position.x=clamp(ball.position.x+R9.x*aDt,-46,46);ball.position.z=clamp(ball.position.z+R9.z*aDt,-31,31);R9.x*=f9;R9.z*=f9;}
          if(_wm){const _dx=ball.position.x-_wm.position.x,_dz=ball.position.z-_wm.position.z,_dd=Math.hypot(_dx,_dz);
