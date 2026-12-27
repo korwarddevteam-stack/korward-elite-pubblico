@@ -11,7 +11,8 @@
    [giro 741 PO-981] verde: anche TUTTI i pali sul legno (fotogramma del contatto) · rosso741 (__CPM_NO_G741, solo pali): nessun palo sul legno.
    Misurato (giro 726): vedi docs/sviluppo/RAPPORTO-giro726.md.   Uso: node tiri-726.mjs [CPM_ARMI=verde,rosso] */
 import { spawn } from 'node:child_process';
-const ARMI = (process.env.CPM_ARMI || 'verde,rosso,rosso741,rosso1126').split(',');
+const ARMI = (process.env.CPM_ARMI || 'verde,rosso,rosso741').split(',');/* [giro 3031 PO-3258] rosso1126 non gira piu' da se': dal giro 1238 e' dichiarato non raggiungibile
+   (il difetto vecchio non nasce piu'), quindi poteva bocciare solo per «pochi tiri in scena» dopo sette minuti di runner. Il verde giudica sempre tutti i tiri fuori. Si riaccende con CPM_ARMI. */
 const corri = (arm) => new Promise((res) => {
   const env = { ...process.env, CPM_ESITO: arm === 'rosso741' ? 'post' : arm === 'rosso1126' ? 'wide' : 'giro', CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G726' : arm === 'rosso741' ? '__CPM_NO_G741' : arm === 'rosso1126' ? '__CPM_NO_G1126,__CPM_NO_G1165,__CPM_NO_G1165B,__CPM_NO_G1165C' : '' };
   const p = spawn(process.execPath, [new URL('./misura-726.mjs', import.meta.url).pathname], { env }); let out = '', err = '';

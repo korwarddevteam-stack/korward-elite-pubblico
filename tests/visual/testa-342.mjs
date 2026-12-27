@@ -157,6 +157,9 @@ export async function scena(b, port, gi, k, esito, opt = {}) {
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: ZAV ? 180000 : 40000 }).catch(() => {});/* [giro 473] col fotogramma lungo l'apertura della scena puo' superare 40 s d'orologio: si aspetta l'evento (tetto 180 s), mai risolvere fuori da hl_choose */
     await sleep(700);
     await page.evaluate(([a, e]) => { window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(a); }, [k, esito]);
+    /* [giro 3031 PO-3258] a banco carico la scelta puo' non essere presa (gi108 ferma in hl_choose per tutta la corsa, tre volte su tre; da sola passa): si guarda che la scena
+       esca davvero dalla scelta e, se dopo 8 s d'orologio e' ancora li', la si ripete (al massimo tre volte). Nessuna misura cambia. */
+    for (let r = 0; r < 3; r++) { const uscita = await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() !== 'hl_choose', null, { timeout: ZAV ? 30000 : 8000 }).then(() => true, () => false); if (uscita) break; await page.evaluate(a => window.__CPM_RESOLVE(a), k); }
     /* fine scena = il testimone non cresce piu' (evento, non tempo fisso) oppure ha superato il contatto di 1,5 s di scena */
     let prev = -1, fermo = 0; const t0 = Date.now();
     while (Date.now() - t0 < (PASSO === 'reale' ? 60000 : 240000)) {
