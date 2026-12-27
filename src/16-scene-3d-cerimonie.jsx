@@ -2248,10 +2248,20 @@ function abito2621(i,casa){return i%2?{stile:'giubbotto',shirt:'#6b4a35',camicia
 function abitoTifoso1902(i,casa,due){const A=[{stile:'felpa',shirt:casa,camicia:due,pantaloni:'#2c3a55',scarpe:'#e4e4e2'},{stile:'giubbotto',shirt:'#23304a',camicia:'#e6e3da',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'maglione',shirt:'#e2dccd',c2:casa,pantaloni:'#33415c',scarpe:'#5a4030'},
     {stile:'giubbotto',shirt:'#5b4632',camicia:casa,pantaloni:'#2b3140',scarpe:'#26221e'},{stile:'felpa',shirt:'#6b7280',c2:casa,banda:true,camicia:'#f2f2f2',pantaloni:'#1f2937',scarpe:'#dcdcda'},{stile:'giubbotto',shirt:'#39503f',camicia:'#d9d9d6',pantaloni:'#46423c',scarpe:'#3a2d22'}];return A[((i%6)+6)%6];}
 /* per ogni punto della trama la posizione sul corpo (posa di legame, metri) e il pezzo a cui appartiene; tipi[vertice] 0 = pezzo da non toccare */
-function _mappa2896(ix,U,P,tipi,W,H){const M=new Float32Array(W*H*3).fill(9),v=new Uint8Array(W*H),tp=new Uint8Array(W*H);for(let k=0;k<ix.count;k+=3){const t=[ix.getX(k),ix.getX(k+1),ix.getX(k+2)];if(!tipi[t[0]])continue;const x=t.map(i=>U.getX(i)*W-0.5),y=t.map(i=>U.getY(i)*H-0.5),D=(x[1]-x[0])*(y[2]-y[0])-(x[2]-x[0])*(y[1]-y[0]);if(Math.abs(D)<1e-6)continue;const m=2.5;
-      for(let b=Math.max(0,Math.floor(Math.min(...y)-m));b<=Math.min(H-1,Math.ceil(Math.max(...y)+m));b++)for(let a=Math.max(0,Math.floor(Math.min(...x)-m));a<=Math.min(W-1,Math.ceil(Math.max(...x)+m));a++){let w1=((a-x[0])*(y[2]-y[0])-(x[2]-x[0])*(b-y[0]))/D,w2=((x[1]-x[0])*(b-y[0])-(a-x[0])*(y[1]-y[0]))/D,w0=1-w1-w2;const dentro=w0>=-0.001&&w1>=-0.001&&w2>=-0.001,q=b*W+a;if(v[q]===2||(!dentro&&v[q]))continue;
-        if(!dentro){w0=Math.max(0,w0);w1=Math.max(0,w1);w2=Math.max(0,w2);const s=w0+w1+w2;w0/=s;w1/=s;w2/=s;const ex=w0*x[0]+w1*x[1]+w2*x[2]-a,ey=w0*y[0]+w1*y[1]+w2*y[2]-b;if(ex*ex+ey*ey>m*m*2)continue;}
-        v[q]=dentro?2:1;for(let c=0;c<3;c++)M[3*q+c]=w0*P[3*t[0]+c]+w1*P[3*t[1]+c]+w2*P[3*t[2]+c];tp[q]=tipi[t[0]];}}
+/* [giro 3226 · PO-3453] I PRESENTATORI DELLA NOTTE DEI PREMI A FETTE. Misurato (processore x4, scena gia' aperta): figura e abiti dei due si calcolavano in compiti
+   unici da 2,2 e 1,5 s, attaccati: lo schermo stava fermo 4-5 secondi, e a ogni apertura. Gli stessi calcoli ora sono generatori che cedono ogni poche righe
+   della trama; _fette3226 ne fa un pezzo e lascia passare fotogrammi e tocchi (il pezzo dura quanto
+   e' durato il resto dall'ultimo, fra 24 e 160 ms: meta' del tempo al disegno, meta' ai presentatori). La mappa della trama va anche piu' svelta (numeri sciolti al posto delle liste). Punti, colori e forme sono gli stessi. Rosso __CPM_NO_G3226. */
+const _g3226=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3226);
+function _fette3226(g,vivo){return new Promise(ok=>{let n=0,fine=0;const giro=()=>{if(!vivo())return ok(false);const t0=performance.now(),tetto=Math.max(24,Math.min(160,fine?t0-fine:0));let r;try{do{r=g.next();}while(!r.done&&performance.now()-t0<tetto);}catch(_e){r={done:true};}n++;fine=performance.now();
+  if(!r.done){setTimeout(giro,0);return;}ok(n);};setTimeout(giro,0);});}
+function _mappa2896(ix,U,P,tipi,W,H){return _drena720(_mappa2896g(ix,U,P,tipi,W,H));}
+function* _mappa2896g(ix,U,P,tipi,W,H){const M=new Float32Array(W*H*3).fill(9),v=new Uint8Array(W*H),tp=new Uint8Array(W*H),m=2.5;for(let k=0;k<ix.count;k+=3){if(k%600===0)yield 1;const ta=ix.getX(k),tb=ix.getX(k+1),tc=ix.getX(k+2);if(!tipi[ta])continue;
+      const x0=U.getX(ta)*W-0.5,x1=U.getX(tb)*W-0.5,x2=U.getX(tc)*W-0.5,y0=U.getY(ta)*H-0.5,y1=U.getY(tb)*H-0.5,y2=U.getY(tc)*H-0.5,D=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(D)<1e-6)continue;
+      const b1=Math.min(H-1,Math.ceil(Math.max(y0,y1,y2)+m)),a0=Math.max(0,Math.floor(Math.min(x0,x1,x2)-m)),a1=Math.min(W-1,Math.ceil(Math.max(x0,x1,x2)+m)),A=3*ta,B=3*tb,C=3*tc;
+      for(let b=Math.max(0,Math.floor(Math.min(y0,y1,y2)-m));b<=b1;b++)for(let a=a0;a<=a1;a++){const q=b*W+a;if(v[q]===2)continue;let w1=((a-x0)*(y2-y0)-(x2-x0)*(b-y0))/D,w2=((x1-x0)*(b-y0)-(a-x0)*(y1-y0))/D,w0=1-w1-w2;const dentro=w0>=-0.001&&w1>=-0.001&&w2>=-0.001;if(!dentro&&v[q])continue;
+        if(!dentro){w0=Math.max(0,w0);w1=Math.max(0,w1);w2=Math.max(0,w2);const s=w0+w1+w2;w0/=s;w1/=s;w2/=s;const ex=w0*x0+w1*x1+w2*x2-a,ey=w0*y0+w1*y1+w2*y2-b;if(ex*ex+ey*ey>m*m*2)continue;}
+        v[q]=dentro?2:1;for(let c=0;c<3;c++)M[3*q+c]=w0*P[A+c]+w1*P[B+c]+w2*P[C+c];tp[q]=tipi[ta];}}
   return {M,v,tp};}
 /* [giro 2896 · PO-3123] LA PRESENTATRICE HA GAMBE E SCARPE DA SERA. Con l'abito a lustrini portava gli stivali del modello dipinti di nero: sembravano calzettoni, col
    collo del piede grigio e il tacco verde. Il gambale rientra (il bordo si salda alla gamba, la caviglia si stringe) e diventa pelle, presa dalla gamba vera sopra; sul
@@ -2267,7 +2277,7 @@ function _piedi2896(o){try{const g=o.geometry,A=g.attributes.position,U=g.attrib
     if(T[i]==='gambale'&&z>0.34){let d=9,j=-1;for(let k=0;k<n;k++)if(T[k]==='gamba'&&P[3*k+2]<0.405&&P[3*k]*sg>0){const e=Math.hypot(P[3*k]-P[3*i],P[3*k+1]-P[3*i+1]);if(e<d){d=e;j=k;}}if(j>=0){for(let c=0;c<3;c++){Q[3*i+c]=P[3*j+c];N[3*i+c]=N[3*j+c];}saldati++;}continue;}
     if(z<0.055)continue;const f=li(st,z),y=P[3*i+1],yc=li(cy,z);if(y<-0.03)continue;/* il collo del piede resta dov'e' */Q[3*i]=sg*(0.111+(Math.abs(P[3*i])-0.111)*f);Q[3*i+1]=yc+(y-yc)*f;}
   const G=new THREE.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);G.setAttribute('position',new THREE.BufferAttribute(Q,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setIndex(ix);for(const x of g.groups)G.addGroup(x.start,x.count,x.materialIndex);G.boundingSphere=g.boundingSphere;G.boundingBox=g.boundingBox;o.geometry=G;
-  const tipi=T.map(t=>t==='piede'||t==='gambale'?1:0);return {saldati,G,mappa:(W,H)=>_mappa2896(ix,U,P,tipi,W,H)};}catch(_e){return null;}}
+  const tipi=T.map(t=>t==='piede'||t==='gambale'?1:0);return {saldati,G,mappa:(W,H)=>_mappa2896g(ix,U,P,tipi,W,H)};}catch(_e){return null;}}
 /* distanza (metri) dal bordo della scarpa: positiva = scarpa. Punta coperta con scollo tondo, fianchi bassi, contrafforte alto dietro */
 function _decollete2896(x,y,z){const ax=y>0.02?0.138-Math.min(0.03,(y-0.02)*0.35):0.138-y*0.13+0.0026,dx=x-ax,punta=Math.min(-0.055+0.034*(1-Math.exp(-dx*dx/0.0011))-y,0.10-z),t=Math.max(0,Math.min(1,(y-0.055)/0.075)),fianco=(0.040+0.052*t*t*(3-2*t)-Math.max(0,-y)*0.16)-z;const k=0.022,h=Math.max(0,Math.min(1,0.5+0.5*(punta-fianco)/k));return fianco+(punta-fianco)*h+k*h*(1-h);}
 /* [giro 2897 · PO-3124] IL PRESENTATORE E' IN SMOKING. Era il maglione del modello ridipinto: pettorina bianca fin sulle spalle, papillon disegnato in mezzo al petto,
@@ -2300,9 +2310,9 @@ function _smoking2897(o){try{const T3=THREE,g=o.geometry,A=g.attributes.position
     for(let k=0;k<ix.count;k+=3){const t=[ix.getX(k),ix.getX(k+1),ix.getX(k+2)];if(id[t[0]]<0)continue;const e=[0,1,2].map(j=>Q[3*t[1]+j]-Q[3*t[0]+j]),f=[0,1,2].map(j=>Q[3*t[2]+j]-Q[3*t[0]+j]),w=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];for(const i of t)for(let j=0;j<3;j++)W[id[i]][j]+=w[j];}
     const nn=G.attributes.normal;for(let i=0;i<n;i++)if(id[i]>=0&&tipi[i]===1){const w=W[id[i]],l=Math.hypot(...w);if(l>1e-9){const d=(w[0]*B.getX(i)+w[1]*B.getY(i)+w[2]*B.getZ(i))<0?-1:1;nn.setXYZ(i,d*w[0]/l,d*w[1]/l,d*w[2]/l);}}}
   const I=new (n+m>65535?Uint32Array:Uint16Array)(ix.count+F.length);for(let k=0;k<ix.count;k++)I[k]=ix.getX(k);for(let k=0;k<F.length;k++)I[ix.count+k]=n+F[k];G.setIndex(new T3.BufferAttribute(I,1));G.boundingSphere=g.boundingSphere;G.boundingBox=g.boundingBox;o.geometry=G;
-  return {G,colletto,papillon:F.length/3,mappa:(W,H)=>_mappa2896(ix,U,P,tipi,W,H)};}catch(_e){return null;}}
+  return {G,colletto,papillon:F.length/3,mappa:(W,H)=>_mappa2896g(ix,U,P,tipi,W,H)};}catch(_e){return null;}}
 /* il colore dello smoking nel punto (x,y,z) del pezzo t; y = luce della trama d'origine (pieghe) */
-function _tinta2897(t,x,y,z,lu){const ss=(a,b,v)=>{const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);},mix=(a,b,k)=>[0,1,2].map(j=>a[j]+(b[j]-a[j])*k),ax=Math.abs(x),PX=0.0013,cop=d=>Math.max(0,Math.min(1,0.5+d/(2*PX)));const LANA=[15,15,19],RASO=[31,31,38],BIANCO=[236,235,231],OMBRA=[5,5,7];
+function _tinta2897(t,x,y,z,lu){const ss=(a,b,v)=>{const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);},mix=(a,b,k)=>k===0?a:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k],ax=Math.abs(x),PX=0.0013,cop=d=>Math.max(0,Math.min(1,0.5+d/(2*PX)));const LANA=[15,15,19],RASO=[31,31,38],BIANCO=[236,235,231],OMBRA=[5,5,7];
   if(t===4){const k=0.7+Math.min(1,lu/190)*0.75;return z<0.012?[9,9,10]:[13*k,12*k,14*k];}
   if(t===3){const k=0.82+Math.min(0.5,lu/130),b=ax>0.12?cop(0.010-Math.abs(y+0.012)):0;if(!b)return [15*k,15*k,19*k];return mix(LANA.map(v=>v*k),RASO,0.75*b);}
   if(t===2){/* dalla spalla al polso */const s=ax*0.74-z*0.67+0.275,k=0.92+0.1*Math.min(1.4,lu/170);if(s<-0.002)return [15*k,15*k,19*k];return mix(LANA.map(v=>v*k),BIANCO,cop(s));}
@@ -2322,16 +2332,17 @@ function _tinta2897(t,x,y,z,lu){const ss=(a,b,v)=>{const k=Math.max(0,Math.min(1
 /* i presentatori del gala': lui in maglione chiaro e scarpe marroni, lei in abito di lana e stivali di cuoio. Si ridipinge la loro trama:
    smoking (raso sui revers, camicia, papillon) e abito verde a lustrini con scarpe nere. La maschera della stoffa si prende dalla trama
    d'origine, prima della tinta della pelle (giro 948); si dipinge dopo. */
-function vestiGala1902(av,chi,lista){try{const M=[],Y=(r,g,b)=>0.299*r+0.587*g+0.114*b;
-  av.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach((m,i)=>{const t=/_body/.test(m&&m.name||'')?'corpo':(/_head/.test(m&&m.name||'')&&chi==='f'&&!_g2898()?'testa':null);if(!t||!m.map||!m.map.image)return;const im=m.map.image,W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data,S=new Float32Array(W*H);
-    for(let q=0;q<W*H;q++){const r=d[4*q],g=d[4*q+1],b=d[4*q+2],u=(q%W)/W,v=Math.floor(q/W)/H,y=Y(r,g,b),pelle=r>g&&g>=b*0.9&&(r-b)>0.26*r&&(r-g)>0.13*r&&y>(chi==='f'?72:85);
+function vestiGala1902(av,chi,lista){const f=_drena720(vestiGala1902g(av,chi,lista));return f&&(()=>_drena720(f()));}
+function* vestiGala1902g(av,chi,lista){try{const M=[],O3226=[],Y=(r,g,b)=>0.299*r+0.587*g+0.114*b;
+  av.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach((m,i)=>O3226.push([o,m,i]));});for(const [o,m,i] of O3226){const t=/_body/.test(m&&m.name||'')?'corpo':(/_head/.test(m&&m.name||'')&&chi==='f'&&!_g2898()?'testa':null);if(!t||!m.map||!m.map.image)continue;yield 1;const im=m.map.image,W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data,S=new Float32Array(W*H);
+    for(let q=0;q<W*H;q++){if(q%16384===0)yield 1;const r=d[4*q],g=d[4*q+1],b=d[4*q+2],u=(q%W)/W,v=Math.floor(q/W)/H,y=Y(r,g,b),pelle=r>g&&g>=b*0.9&&(r-b)>0.26*r&&(r-g)>0.13*r&&y>(chi==='f'?72:85);
       if(t==='testa'){S[q]=(v>0.70&&u>0.30&&u<0.90&&y<70)?Math.max(1,y):0;continue;}
       const mani=chi==='m'&&v>0.835&&(u<0.25||u>0.75);S[q]=(pelle&&(chi==='f'||mani))||(mani&&y>95)?0:Math.max(1,y);}
-    M.push({o,i,arr:Array.isArray(o.material),t,W,H,S});});});
-  const pie=chi==='f'&&_g2896()?M.filter(e=>e.t==='corpo').map(e=>{const r=_piedi2896(e.o);if(r)Object.assign(e,{pie:r.mappa(e.W,e.H)});return r;}).find(Boolean):null;if(pie&&lista)lista.push(pie.G);const smk=chi==='m'&&_g2897()?M.filter(e=>e.t==='corpo').map(e=>{const r=_smoking2897(e.o);if(r)e.smk=r.mappa(e.W,e.H);return r;}).find(Boolean):null;if(smk&&lista)lista.push(smk.G);
-  return()=>{let n=0;for(const e of M){const m=e.arr?e.o.material[e.i]:e.o.material,{W,H,S}=e;if(!m||!m.map)continue;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(m.map.image,0,0,W,H);const D=x.getImageData(0,0,W,H),d=D.data;
+    M.push({o,i,arr:Array.isArray(o.material),t,W,H,S});}
+  let pie=null,smk=null;if(chi==='f'&&_g2896())for(const e of M.filter(e=>e.t==='corpo')){yield 1;const r=_piedi2896(e.o);if(r)e.pie=yield* r.mappa(e.W,e.H);pie=pie||r;}if(pie&&lista)lista.push(pie.G);if(chi==='m'&&_g2897())for(const e of M.filter(e=>e.t==='corpo')){yield 1;const r=_smoking2897(e.o);if(r)e.smk=yield* r.mappa(e.W,e.H);smk=smk||r;}if(smk&&lista)lista.push(smk.G);
+  return function*(){let n=0;for(const e of M){yield 1;const m=e.arr?e.o.material[e.i]:e.o.material,{W,H,S}=e;if(!m||!m.map)continue;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(m.map.image,0,0,W,H);const D=x.getImageData(0,0,W,H),d=D.data;
       const pel=e.pie?(()=>{/* la pelle della gamba sotto il ginocchio, una tinta per colonna */const L=[];for(let c=0;c<W;c++){const u=c/W,f=u<0.5?u:1-u,g=Math.max(0.112,Math.min(0.215,f)),cc=Math.round((u<0.5?g:1-g)*W),r=[0,0,0];let k=0;for(let b=Math.round(0.795*H);b<0.835*H;b+=2)for(let a=-10;a<=10;a+=2){const q=4*(b*W+cc+a);for(let j=0;j<3;j++)r[j]+=d[q+j];k++;}L.push(r.map(v=>v/k));}const C=[0,1,2].map(j=>{let t=0,k=0;for(let c=0;c<W;c++){const u=c/W,f=u<0.5?u:1-u;if(f>0.12&&f<0.21){t+=L[c][j];k++;}}return t/k;});return {C};})():null;
-      for(let q=0;q<W*H;q++){if(e.smk){const m=e.smk,u=q%W,b=Math.floor(q/W);if(m.v[q]){const C=_tinta2897(m.tp[q],m.M[3*q],m.M[3*q+1],m.M[3*q+2],S[q]);for(let j=0;j<3;j++)d[4*q+j]=Math.min(255,C[j]);n++;continue;}if(u>0.46*W&&u<0.54*W&&b>0.90*H&&b<0.98*H){/* la seta del papillon */const p=Math.abs(u/W-0.5),k=b>0.945*H?1.1:0.8+0.45*Math.exp(-Math.pow((b/H-0.926)/0.004,2))-0.35*Math.exp(-p/0.004);d[4*q]=20*k;d[4*q+1]=20*k;d[4*q+2]=26*k;continue;}}
+      for(let q=0;q<W*H;q++){if(q%8192===0)yield 1;if(e.smk){const m=e.smk,u=q%W,b=Math.floor(q/W);if(m.v[q]){const C=_tinta2897(m.tp[q],m.M[3*q],m.M[3*q+1],m.M[3*q+2],S[q]);for(let j=0;j<3;j++)d[4*q+j]=Math.min(255,C[j]);n++;continue;}if(u>0.46*W&&u<0.54*W&&b>0.90*H&&b<0.98*H){/* la seta del papillon */const p=Math.abs(u/W-0.5),k=b>0.945*H?1.1:0.8+0.45*Math.exp(-Math.pow((b/H-0.926)/0.004,2))-0.35*Math.exp(-p/0.004);d[4*q]=20*k;d[4*q+1]=20*k;d[4*q+2]=26*k;continue;}}
         if(pel&&e.pie.v[q]){const M=e.pie.M,px=Math.abs(M[3*q]),py=M[3*q+1],pz=M[3*q+2],s=_decollete2896(px,py,pz),a=Math.max(0,Math.min(1,0.5+s/0.0022)),K=pel.C,y=Math.min(120,S[q]||30),orlo=Math.exp(-Math.pow((s-0.0022)/0.0014,2)),om=1-0.30*Math.exp(-Math.max(0,-s)/0.0035)*(1-a),lu=0.80+y/150;for(let j=0;j<3;j++)d[4*q+j]=Math.min(255,K[j]*om*(1-a)+a*([15,14,18][j]*lu+orlo*26));n++;continue;}
         if(pel){const v=Math.floor(q/W)/H,u=(q%W)/W;if(v>0.80&&v<0.875&&(u<0.27||u>0.73)&&(S[q]||v>0.80)){const t=Math.min(1,(v-0.80)/0.036),f=S[q]?1:t*t*(3-2*t),K=pel.C;for(let j=0;j<3;j++)d[4*q+j]+=(K[j]-d[4*q+j])*f;continue;}}
         const y=S[q];if(!y)continue;const u=(q%W)/W,v=Math.floor(q/W)/H;let C,k;
@@ -2488,21 +2499,22 @@ function _pubblico1903(T,scene,tela,R){const v=_vivi1903(T),{gG,gT,cap,sedia,ciT
    dietro; i capelli di lei hanno una tinta sola, crocchia compresa, e l'attaccatura sfuma. Rosso __CPM_NO_G2898. */
 const _g2898=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2898);
 /* la chioma rientra sul cranio (posa di legame, metri: x di lato, -y davanti, z in alto); D = trama d'origine */
-function _cranio2898(o,D){try{const T3=THREE,g=o.geometry,A=g.attributes.position,B=g.attributes.normal,U=g.attributes.uv,ix=g.index;if(!A||!B||!U||!ix)return null;const n=A.count,P=new Float32Array(n*3),cap=new Uint8Array(n),nu=[];
+function* _cranio2898(o,D){try{const T3=THREE,g=o.geometry,A=g.attributes.position,B=g.attributes.normal,U=g.attributes.uv,ix=g.index;if(!A||!B||!U||!ix)return null;const n=A.count,P=new Float32Array(n*3),cap=new Uint8Array(n),nu=[];
   for(let i=0;i<n;i++){P[3*i]=A.getX(i);P[3*i+1]=A.getY(i);P[3*i+2]=A.getZ(i);const u=U.getX(i),v=U.getY(i),q=4*(Math.min(D.h-1,Math.max(0,Math.floor(v*D.h)))*D.w+Math.min(D.w-1,Math.max(0,Math.floor(u*D.w)))),y=0.299*D.d.data[q]+0.587*D.d.data[q+1]+0.114*D.d.data[q+2],l=Math.abs(u-0.5);
     if(v<0.5&&P[3*i+2]>1.57){if(y<75&&!(l<0.12&&v>0.2)&&!(l>0.23&&l<0.305&&v>0.317))cap[i]=1;else nu.push(i);}}
-  const Q=P.slice(),C=[0,-0.012,1.69];let mossi=0;
-  for(let i=0;i<n;i++){if(!cap[i])continue;const d=[P[3*i]-C[0],P[3*i+1]-C[1],P[3*i+2]-C[2]],k=1/Math.sqrt(Math.pow(d[0]/0.081,2)+Math.pow(d[1]/(d[1]<0?0.114:0.100),2)+Math.pow(d[2]/(d[2]>0?0.105:0.160),2));if(k>=1)continue;
+  const Q=P.slice(),C=[0,-0.012,1.69];let mossi=0,c3226=0;
+  for(let i=0;i<n;i++){if(!cap[i])continue;if(++c3226%40===0)yield 1;const d=[P[3*i]-C[0],P[3*i+1]-C[1],P[3*i+2]-C[2]],k=1/Math.sqrt(Math.pow(d[0]/0.081,2)+Math.pow(d[1]/(d[1]<0?0.114:0.100),2)+Math.pow(d[2]/(d[2]>0?0.105:0.160),2));if(k>=1)continue;
     let v=9;for(const j of nu){const e=Math.hypot(P[3*j]-P[3*i],P[3*j+1]-P[3*i+1],P[3*j+2]-P[3*i+2]);if(e<v)v=e;}const w=Math.min(1,0.75+v/0.03),f=1+(k-1)*w;for(let c=0;c<3;c++)Q[3*i+c]=C[c]+d[c]*f;mossi++;}
   if(!mossi)return null;const K=new Map(),id=new Int32Array(n),N=[];for(let i=0;i<n;i++){const k=Math.round(P[3*i]*4e3)+','+Math.round(P[3*i+1]*4e3)+','+Math.round(P[3*i+2]*4e3);if(!K.has(k)){K.set(k,N.length);N.push([0,0,0]);}id[i]=K.get(k);}
   for(let k=0;k<ix.count;k+=3){const t=[ix.getX(k),ix.getX(k+1),ix.getX(k+2)],e=[0,1,2].map(j=>Q[3*t[1]+j]-Q[3*t[0]+j]),f=[0,1,2].map(j=>Q[3*t[2]+j]-Q[3*t[0]+j]),w=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];for(const i of t)for(let j=0;j<3;j++)N[id[i]][j]+=w[j];}
   const nn=new Float32Array(n*3);for(let i=0;i<n;i++){const w=N[id[i]],l=Math.hypot(...w);const b=[B.getX(i),B.getY(i),B.getZ(i)],ok=l>1e-12&&(cap[i]||(U.getY(i)<0.3&&Q[3*i+2]>1.72)),s=ok&&(w[0]*b[0]+w[1]*b[1]+w[2]*b[2])<0?-1:1;for(let j=0;j<3;j++)nn[3*i+j]=ok?s*w[j]/l:b[j];}
   const G=new T3.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);G.setAttribute('position',new T3.BufferAttribute(Q,3));G.setAttribute('normal',new T3.BufferAttribute(nn,3));G.setIndex(ix);for(const x of g.groups)G.addGroup(x.start,x.count,x.materialIndex);G.boundingSphere=g.boundingSphere;G.boundingBox=g.boundingBox;o.geometry=G;
-  return {G,mossi,mappa:_mappa2896(ix,U,P,new Uint8Array(n).fill(1),D.w,D.h)};}catch(_e){return null;}}
-function tingiAttoreFigura948(av,asp,lista,resa){try{
+  return {G,mossi,mappa:yield* _mappa2896g(ix,U,P,new Uint8Array(n).fill(1),D.w,D.h)};}catch(_e){return null;}}
+function tingiAttoreFigura948(av,asp,lista,resa){return _drena720(tingiAttoreFigura948g(av,asp,lista,resa));}
+function* tingiAttoreFigura948g(av,asp,lista,resa){try{
   if(!av||!asp||typeof THREE==='undefined'||typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_FIG948))return null;
   const T=THREE,hx=h=>{const n=parseInt(String(h||'').replace('#',''),16);return isFinite(n)?[(n>>16)&255,(n>>8)&255,n&255]:null;};
-  let cap=asp.h==='brizzolati'?[138,133,128]:(asp.hair?hx(asp.hair):null);/* lo staff brizzolato resta grigio (il corpo della serata non ha la testa grigia, l'attore si') */pel=Array.isArray(asp.p)?asp.p:(asp.p?hx(asp.p):null);
+  let cap=asp.h==='brizzolati'?[138,133,128]:(asp.hair?hx(asp.hair):null);/* lo staff brizzolato resta grigio (il corpo della serata non ha la testa grigia, l'attore si') */const pel=Array.isArray(asp.p)?asp.p:(asp.p?hx(asp.p):null);
   const capPieno=cap;let capRas=null;if(cap&&pel&&asp.rasato)capRas=[0,1,2].map(c=>Math.round(cap[c]*0.35+pel[c]*0.65*0.8));/* rasato: ricrescita, il colore dei capelli velato dalla pelle */
   if(!capRas)capRas=cap;
   const fatte=new Map(),esito={capelli:!!cap,pelle:!!pel,rasato:!!asp.rasato,trame:0,pelleBase:null};
@@ -2513,12 +2525,12 @@ function tingiAttoreFigura948(av,asp,lista,resa){try{
   /* sul corpo serve un filtro largo: sotto la testa c'e' un pezzo di pelle del corpo che affiora lungo la mascella, e col filtro stretto restava
      chiaro (fascia sulla guancia, misurata nascondendo un materiale alla volta). Maglione chiaro (poco saturo) e stoffe scure restano fuori. */
   const pelleLarga=(r,g,b)=>r>g&&g>b&&(r-g)>0.17*r&&(r-b)>0.28*r&&Y(r,g,b)>85;/* misurato sulle trame: pelle (r-g)/r 0,25-0,36; maglione chiaro 0,11; vestito marrone sotto Y 85 */
-  const pelleMediana=D=>{const R=[],G=[],B=[];const d=D.d.data;for(let i=0;i<d.length;i+=16){const r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>200&&ePelle(r,g,b)){R.push(r);G.push(g);B.push(b);}}
-    if(R.length<50)return null;const m=a=>{a.sort((x,y)=>x-y);return a[a.length>>1];};return [m(R),m(G),m(B)];};
+  const pelleMediana=D=>{/* [giro 3226] la stessa mediana contando i 256 valori invece di ordinare tre liste */const R=new Uint32Array(256),G=new Uint32Array(256),B=new Uint32Array(256);let n=0;const d=D.d.data;for(let i=0;i<d.length;i+=16){const r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>200&&ePelle(r,g,b)){R[r]++;G[g]++;B[b]++;n++;}}
+    if(n<50)return null;const m=a=>{let k=n>>1,v=0;while(k>=a[v]){k-=a[v];v++;}return v;};return [m(R),m(G),m(B)];};
   const tingiCapelli=(d,i,w,Yref,cc)=>{const cap=cc||capRas,r=d[i],g=d[i+1],b=d[i+2],q=Math.min(1.7,Y(r,g,b)/Yref),k=(cc||!asp.rasato?q*0.84:0.85+0.15*q)*0.62;/* 0,84: sotto le luci del gala' il rosso pieno usciva arancione acceso *//* rasato: la trama delle ciocche dipinte si vede appena */
     d[i]=Math.round(r+(Math.min(255,cap[0]*k)-r)*w);d[i+1]=Math.round(g+(Math.min(255,cap[1]*k)-g)*w);d[i+2]=Math.round(b+(Math.min(255,cap[2]*k)-b)*w);};
   const tingiPelle=(d,i,f)=>{d[i]=Math.min(255,Math.round(d[i]*f[0]));d[i+1]=Math.min(255,Math.round(d[i+1]*f[1]));d[i+2]=Math.min(255,Math.round(d[i+2]*f[2]));};
-  const rifai=(m,tipo,ogg)=>{const src=m.map,img=src&&src.image;if(!img)return null;const D=leggi(img);if(!D)return null;const d=D.d.data,W=D.w,H=D.h;
+  const rifai=function*(m,tipo,ogg){yield 1;const src=m.map,img=src&&src.image;if(!img)return null;const D=leggi(img);if(!D)return null;const d=D.d.data,W=D.w,H=D.h;yield 1;
     let f=null;if(pel&&tipo!=='ciocche'){const b=pelleMediana(D);if(b){f=resa?[0,1,2].map(c=>Math.min(1.6,Math.pow(pel[c]/resa[c],1/GAM948[c]))):[0,1,2].map(c=>pel[c]/b[c]);if(tipo==='testa'){esito.pelleBase=b;esito.fattore=f.map(x=>+x.toFixed(3));
       /* rasato: la calotta prende la pelle gia' tinta della trama, appena piu' scura e velata dal colore dei capelli (ricrescita), riportata
          alla scala di tingiCapelli (che moltiplica per 0,62 alla luminosita' media) */
@@ -2527,17 +2539,17 @@ function tingiAttoreFigura948(av,asp,lista,resa){try{
          nero sotto l'alfa 0 (in origine grigio): li' si mette il colore medio dei capelli, perche' il filtro della trama non sporchi il bordo
          delle ciocche; e la copia va in una DataTexture (non premoltiplicata, come la carica il GLTFLoader), senza ripassare da una tela. */
       if(!cap)return null;let s=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>160){s+=Y(d[i],d[i+1],d[i+2]);n++;}const Yr=Math.max(20,n?s/n:60);
-      let mr=0,mg=0,mb=0,mn=0;for(let i=0;i<d.length;i+=4){const a=d[i+3];if(a>0)tingiCapelli(d,i,1,Yr,capPieno);if(a>160){mr+=d[i];mg+=d[i+1];mb+=d[i+2];mn++;}}
+      yield 1;let mr=0,mg=0,mb=0,mn=0;for(let i=0;i<d.length;i+=4){if(i%65536===0)yield 1;const a=d[i+3];if(a>0)tingiCapelli(d,i,1,Yr,capPieno);if(a>160){mr+=d[i];mg+=d[i+1];mb+=d[i+2];mn++;}}
       if(mn){mr=Math.round(mr/mn);mg=Math.round(mg/mn);mb=Math.round(mb/mn);for(let i=0;i<d.length;i+=4)if(d[i+3]===0){d[i]=mr;d[i+1]=mg;d[i+2]=mb;}}
       const t=new T.DataTexture(new Uint8Array(d.buffer.slice(0)),W,H,T.RGBAFormat);t.flipY=src.flipY;t.encoding=src.encoding;t.wrapS=src.wrapS;t.wrapT=src.wrapT;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;
       const m2=m.clone();m2.map=t;if(asp.rasato)m2.visible=false;/* testa rasata nel ritratto: niente ciocche, resta la calotta dipinta (capelli corti) */
       m2.needsUpdate=true;esito.trame++;if(lista){lista.push(t);lista.push(m2);}return m2;}
     else{/* testa: fuori dall'atlante di occhi e bocca (angolo in basso a sinistra, u<0,27 e v>0,6) i pixel scuri sono capelli */
-      let s=0,n=0;const n98=tipo==='testa'&&cap&&_g2898(),cr=n98&&asp.rasato?_cranio2898(ogg,D):null;if(cr){esito.cranio2898=cr.mossi;if(lista)lista.push(cr.G);}
+      let s=0,n=0;const n98=tipo==='testa'&&cap&&_g2898(),cr=n98&&asp.rasato?yield* _cranio2898(ogg,D):null;if(cr){esito.cranio2898=cr.mossi;if(lista)lista.push(cr.G);}
       const ehCap=n98?(x,y)=>{/* bocca e occhio, non tutto l'angolo: accanto ci sono il collo e la crocchia */const u=x/W,v=y/H;if(tipo!=='testa'||v<=0.6)return true;const i=(y*W+x)*4;if(Math.hypot(u-0.278,v-0.914)<0.078)return Math.hypot(u-0.262,v-0.932)>0.05&&d[i]-d[i+2]<26&&d[i]<70&&d[i]>8;return u>(v>0.82?0.225:0.152)||(v<0.66&&ePelle(d[i],d[i+1],d[i+2]));}:(x,y)=>!(tipo==='testa'&&x<W*0.27&&y>H*0.6);
       if(cap&&tipo==='testa')for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,v=Y(d[i],d[i+1],d[i+2]);if(v>6&&v<80&&ehCap(x,y)){s+=v;n++;}}
       const Yr=Math.max(20,n?s/n:50);
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2],v=Y(r,g,b);
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x===0&&y%8===0)yield 1;const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2],v=Y(r,g,b);
         if(n98){if(!ehCap(x,y))continue;const uu=Math.abs(x/W-0.5),vv=y/H;if(f)tingiPelle(d,i,f);const ras=asp.rasato&&vv<0.3&&uu>=0&&!(uu<0.125&&vv>0.2);if((ePelle(r,g,b)&&!ras)||v>=(ras?135:100)||(uu<0.125&&vv>0.262&&vv<0.6))continue;/* occhi, naso e bocca non sono capelli */
           const w0=Math.max(0,Math.min(1,ras?(135-v)/25:(100-v)/40)),w=w0*w0*(3-2*w0),cigli=uu<0.125&&vv>0.2;
           if(asp.rasato&&!cigli){const M=cr&&cr.mappa.v[y*W+x]?cr.mappa.M:null,q=3*(y*W+x),z=M?M[q+2]:1.7,yb=M?M[q+1]:0,t=Math.max(0,Math.min(1,(1.775-0.35*Math.max(0,-0.02-yb)-z)/0.045)),lato=t*t*(3-2*t),p=esito.pelleBase&&f?[0,1,2].map(c=>esito.pelleBase[c]*f[c]):pel,gr=0.97+0.06*((Math.imul(x*7919^y*104729,2654435761)>>>8)%256)/255,k=0.02+0.37*lato;
@@ -2547,10 +2559,10 @@ function tingiAttoreFigura948(av,asp,lista,resa){try{
         if(f&&(tipo==='testa'?ehCap(x,y):pelleLarga(r,g,b)))tingiPelle(d,i,f);}}/* sulla testa tutto cio' che non e' capelli ne' atlante degli occhi e' pelle: col solo filtro «pelle» restavano chiazze chiare */
     D.g.putImageData(D.d,0,0);const t=new T.CanvasTexture(D.c);t.flipY=src.flipY;t.encoding=src.encoding;t.wrapS=src.wrapS;t.wrapT=src.wrapT;t.anisotropy=src.anisotropy||1;t.needsUpdate=true;
     const m2=m.clone();m2.map=t;m2.needsUpdate=true;esito.trame++;if(lista){lista.push(t);lista.push(m2);}return m2;};
-  av.traverse(o=>{if(!o.isMesh||!o.material)return;const arr=Array.isArray(o.material)?o.material:[o.material];
-    const nuovi=arr.map(m=>{const nm=(m.name||'').toLowerCase(),tipo=nm.indexOf('opacity')>=0?'ciocche':nm.indexOf('head')>=0?'testa':nm.indexOf('body')>=0?'corpo':null;
-      if(!tipo||!m.map)return m;if(!fatte.has(m))fatte.set(m,rifai(m,tipo,o)||m);return fatte.get(m);});
-    o.material=Array.isArray(o.material)?nuovi:nuovi[0];});
+  const O3226=[];av.traverse(o=>{if(o.isMesh&&o.material)O3226.push(o);});for(const o of O3226){const arr=Array.isArray(o.material)?o.material:[o.material];
+    const nuovi=[];for(const m of arr){const nm=(m.name||'').toLowerCase(),tipo=nm.indexOf('opacity')>=0?'ciocche':nm.indexOf('head')>=0?'testa':nm.indexOf('body')>=0?'corpo':null;
+      if(!tipo||!m.map){nuovi.push(m);continue;}if(!fatte.has(m))fatte.set(m,(yield* rifai(m,tipo,o))||m);nuovi.push(fatte.get(m));}
+    o.material=Array.isArray(o.material)?nuovi:nuovi[0];}
   return esito;}catch(_e){return {errore:String(_e).slice(0,120)};}}
 /* [giro 1343 · PO-1570, coordinatore 22/12 «tempo di apertura di ogni scena fuori partita con CPU x4: quanto resta il velo, Salta toccabile
    da subito»] MISURATO (apertura-1343.mjs, 412x915, processore x4, corpi accesi): nelle 12 scene coi corpi (firma, spogliatoio, ufficio,
@@ -9118,7 +9130,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     envCard.position.set(0,0.01,-0.012);env.add(envCard);
     env.position.set(0.78,1.28,-0.72);env.rotation.y=-0.5;scene.add(env);env.visible=false;if(_g1757()){try{_gala1757({T:THREE,scene,warm:warmTheme,cones,colMs,carpet:scene.userData._moq1757,wall:scene.userData._wall1757,ring,floor,conf:confSys,busta:{corpo:envBody,lembo:envFlap}});}catch(_e){try{console.warn('gala1757',_e);}catch(_e2){}}}/* [7.85.0 opzione 2] busta nascosta: era pensata in mano al presentatore → senza persone floaterebbe orfana; la cerimonia resta trofeo + podio + faretti + coriandoli + pubblico in silhouette */
     // ── avatar CH38: PRESENTATORE elegante + (al reveal) VINCITORE = avatar carriera ──
-    const _glbRootsG=[];const _mixersG=[];const _tint948=[],_vivoG={morto:false};let luce3102=null;/* [giro 3102] i presentatori che entrano in luce */let presM=null,presF=null,heroAv=null,_heroLift=null,_heroLiftOn=false;
+    const _glbRootsG=[];const _mixersG=[];const _tint948=[],_vivoG={morto:false};let luce3102=null,coda3226=Promise.resolve();/* [giro 3102] i presentatori che entrano in luce */let presM=null,presF=null,heroAv=null,_heroLift=null,_heroLiftOn=false;
     const _gv=new THREE.Vector3(),_gv2=new THREE.Vector3();
     const _gq=new THREE.Quaternion(),_gq2=new THREE.Quaternion(),_ge=new THREE.Euler();/* [7.143.0] busta bone-parented */
     let _bodyG=null,_idleG=null,_liftG=null,_walkG=null,_kw51=false;/* [7.999.51] _kw51: _bodyG e' il corpo della partita (korward), vestito in smoking da mkTux51 */
@@ -9211,8 +9223,10 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       rec.axes={left:_axL,up:new THREE.Vector3(0,1,0)};
       rec.pose0={hq:rec.bones.head?rec.bones.head.quaternion.clone():null,sq:rec.bones.spine?rec.bones.spine.quaternion.clone():null};
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{(window.__CPM_ACTOR_G=window.__CPM_ACTOR_G||[]).push({hh:hh,sc:sc,bones:Object.keys(rec.bones)});}catch(_e){}}/* [7.144.0] array: uomo+donna */
-      const _ves1902=_g1902()&&o.gala1902?vestiGala1902(av,o.gala1902,_tint948):null;
-      if(o.chiave)rec.pronto3102=voltiPronti225(4000).then(()=>{if(_vivoG.morto)return;const asp=aspettoFigurina225(o.chiave,o.tipo);return rasato948(asp&&asp.file).then(ra=>{if(_vivoG.morto||!asp)return;asp.rasato=ra;rec.fig948={chiave:o.chiave,volto:asp&&asp.n,classe:asp&&asp.h,p:asp&&asp.p,file:asp&&asp.file,esito:tingiAttoreFigura948(av,asp,_tint948,o.resa948)};});}).catch(()=>{}).then(()=>{if(_ves1902&&!_vivoG.morto)stato1902.gala=_ves1902();});/* [richiesta PO 10/12] capelli e pelle dalla figurina */
+      const _ves1902=_g1902()&&o.gala1902&&!(o.chiave&&_g3226()&&_g3102())?vestiGala1902(av,o.gala1902,_tint948):null;
+      if(o.chiave&&_g3226()&&_g3102()){const fig=voltiPronti225(4000).then(()=>{const asp=_vivoG.morto?null:aspettoFigurina225(o.chiave,o.tipo);return rasato948(asp&&asp.file).then(ra=>{if(asp)asp.rasato=ra;return asp;});}).catch(()=>null);/* [giro 3226] uno dopo l'altro, a fette */
+        rec.pronto3102=coda3226=coda3226.then(()=>fig).then(asp=>_fette3226((function*(){const v=_g1902()&&o.gala1902?yield* vestiGala1902g(av,o.gala1902,_tint948):null;yield 1;if(asp)rec.fig948={chiave:o.chiave,volto:asp.n,classe:asp.h,p:asp.p,file:asp.file,esito:yield* tingiAttoreFigura948g(av,asp,_tint948,o.resa948)};yield 1;if(v)stato1902.gala=yield* v();/* le trame salgono sulla scheda grafica una alla volta, prima di mostrarsi */const tr=new Set();av.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m&&m.visible!==false&&m.map)tr.add(m.map);});});for(const t of tr){yield 1;try{renderer.initTexture(t);}catch(_e){}}})(),()=>!_vivoG.morto)).catch(()=>{});}
+      else if(o.chiave)rec.pronto3102=voltiPronti225(4000).then(()=>{if(_vivoG.morto)return;const asp=aspettoFigurina225(o.chiave,o.tipo);return rasato948(asp&&asp.file).then(ra=>{if(_vivoG.morto||!asp)return;asp.rasato=ra;rec.fig948={chiave:o.chiave,volto:asp&&asp.n,classe:asp&&asp.h,p:asp&&asp.p,file:asp&&asp.file,esito:tingiAttoreFigura948(av,asp,_tint948,o.resa948)};});}).catch(()=>{}).then(()=>{if(_ves1902&&!_vivoG.morto)stato1902.gala=_ves1902();});/* [richiesta PO 10/12] capelli e pelle dalla figurina */
       return rec;
     }catch(_e){return null;}};
     if(!senzaCorpi&&typeof loadGLB==="function"&&window.__CPM_GLB!==false){
@@ -9234,7 +9248,8 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
             const sz=renderer.getSize(new THREE.Vector2()),fw=new THREE.Vector3(0,0,1).applyQuaternion(p.rotQ),c2=new THREE.PerspectiveCamera(14,sz.x/sz.y,0.05,40);c2.position.copy(h).addScaledVector(fw,dist||0.9);c2.lookAt(h);
             renderer.render(scene,c2);const u=renderer.domElement.toDataURL('image/jpeg',0.9);_vis.forEach(([m,v])=>{m.visible=v;});return {u,w:sz.x,h:sz.y};};}catch(_e){}}/* [richiesta PO 10/12] solo banco: primo piano del presentatore, per la foto figurina accanto al 3D */
         if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_PRES516=()=>({presentatore:misura516(presM&&presM.root),presentatrice:misura516(presF&&presF.root)});}catch(_e){}}/* [giro 516] taglia dei presentatori, misurata sui vertici dopo la pelle */
-      }).catch(()=>{}).then(()=>pronti3102.length?Promise.all(pronti3102).catch(()=>{}).then(()=>{if(_vivoG.morto)return;const M=new Map();[presM,presF].forEach(p=>{if(!p)return;p.root.visible=true;p.root.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.color&&!M.has(m))M.set(m,[m.color.clone(),m.transparent,m.opacity]);});});});env.visible=true;luce3102={M,t:0};}):0).catch(()=>{});
+      }).catch(()=>{}).then(()=>pronti3102.length?Promise.all(pronti3102).catch(()=>{}).then(()=>{if(_vivoG.morto)return;const M=new Map();[presM,presF].forEach(p=>{if(!p)return;p.root.visible=!_g3226();p.root.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.color&&!M.has(m))M.set(m,[m.color.clone(),m.transparent,m.opacity]);});});});if(!_g3226()){env.visible=true;luce3102={M,t:0};return;}
+        /* [giro 3226] il primo disegno di un corpo prepara la scheda grafica (0,3 s l'uno a x4): uno per fotogramma, ancora trasparenti, poi la luce sale su tutti e due */M.forEach((v,m)=>{m.transparent=true;m.opacity=0;});const L=[presM,presF].filter(Boolean),su=()=>{if(_vivoG.morto)return;const p=L.shift();if(p){p.root.visible=true;requestAnimationFrame(()=>setTimeout(su,0));return;}env.visible=true;luce3102={M,t:0};};su();}):0).catch(()=>{});
       /* [7.999.51 PO «il momento in 3D», «in abito da sera»] l'eroe torna sul palco col CORPO DELLA PARTITA (lo stesso della festa di
          vittoria), vestito da mkTux51. Dal 7.85 _bodyG non veniva mai caricato: il vincitore non poteva salire. Rosso __CPM_NO_GALA51. */
       /* [7.999.52 PO «lascia perdere l'eroe nel gala' 3D, il risultato e' terribile… lascia solo i presentatori»] l'eroe in smoking
