@@ -13,7 +13,7 @@ const AV=window.__CPM_AV1029&&window.__CPM_AV1029();if(!AV)return;const h=AV.fin
 let best=null,bw=0;(h.mx._actions||[]).forEach(a=>{const w=a.getEffectiveWeight();if(w>bw){bw=w;best=a.getClip().name;}});
 if(window.__G2678R.length<5000)window.__G2678R.push([+(+window.__CPM_SCENET||0).toFixed(3),best,+bw.toFixed(2)]);}catch(e){window.__G2678E=String(e);}}requestAnimationFrame(step);})();`;
 const out = `/tmp/festa-2678-${ROSSO ? 'r' : 'v'}`; fs.rmSync(out, { recursive: true, force: true });
-const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '11', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2678R' };
+const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '12.1', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2678R' };
 if (ROSSO) env.CPM_FLAGS = '__CPM_NO_G2678';
 try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
 let F = []; try { F = JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) {}
