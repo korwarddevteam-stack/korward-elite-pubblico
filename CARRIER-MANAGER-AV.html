@@ -80360,7 +80360,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
                e la trama cotta e' una per volto, condivisa dai corpi che lo portano. Stesso indice dei giocatori (tipo «giocatore», come chiede
                il testimone 240 che rilegge la figurina dal nome). Rosso window.__CPM_NO_G968 = giro 701 (volto di base del corpo). */
             if(_g968())try{figurina240(av,'tifoso968/'+((i+seme)%_NV968),ora489,'compagno');}catch(_e){}
-            const k=alt/1.8;if(p.sed)av.position.set(p.x+0.12,p.y+0.15-0.68*k,p.z);else av.position.set(p.x,p.y,p.z);
+            const k=alt/1.8;if(p.sed)av.position.set(p.x+(window.__CPM_NO_G3117?0.12:0.36)/* [giro 3117 · PO-3344] seduti sul bordo del gradone: 24 cm piu' indietro polpacci e talloni stavano dentro il cemento. Rosso __CPM_NO_G3117 */,p.y+0.15-0.68*k,p.z);else av.position.set(p.x,p.y,p.z);
             av.rotation.y=Math.PI/2+(R(7800+i)-0.5)*(p.sed?0.3:0.7);av.userData.tifoso701=1;_nuovi1522.push(av);
             _tif1522.push({av,mx:new T.AnimationMixer(av),sed:!!p.sed,i,cur:null,f:null,o:{slot:900+i}});yield 1;}};
           const _fine1522=()=>{if(!alive)return;for(const av of _nuovi1522)scene.add(av);S.tif701=_tif1522;
