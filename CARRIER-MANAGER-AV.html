@@ -86,7 +86,10 @@ if(mm)w.matchMedia=function(q){if(/prefers-reduced-motion\s*:\s*reduce/.test(Str
         (performance.getEntriesByType('resource')||[]).forEach(function(x){if(x.name&&x.name.indexOf(o)===0)u.push(x.name.split('#')[0]);});
         sw.postMessage({tipo:'cpm-cache',urls:u});}catch(_e){}};
       /* subito se controlla gia', altrimenti al primo controllo; e di nuovo dopo 60 s (i GLB dell'intro arrivano dopo il «load») */
-      if(navigator.serviceWorker.controller)consegna();else navigator.serviceWorker.addEventListener('controllerchange',consegna);
+      /* [giro 3042 · PO-3269] anche a OGNI cambio di service worker, non solo al primo: dopo un aggiornamento il service worker nuovo
+         cancella la cache della versione di prima (pagina e file del gioco compresi) e, senza questa consegna, per il primo minuto la
+         pagina senza rete non si apriva (misurato: pagina d'errore del browser, anche col service worker della 757). Ritirata __CPM_NO_G3042. */
+      if(navigator.serviceWorker.controller){consegna();if(!window.__CPM_NO_G3042)navigator.serviceWorker.addEventListener('controllerchange',consegna);}else navigator.serviceWorker.addEventListener('controllerchange',consegna);
       setTimeout(consegna,60000);
     }catch(_e){}});
   }
