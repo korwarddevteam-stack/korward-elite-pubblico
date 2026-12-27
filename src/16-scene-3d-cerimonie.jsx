@@ -3256,9 +3256,14 @@ function _n3227(k){try{const W=window.__CPM_G3227||(window.__CPM_G3227={prese:0,
 function _sveglia3227(k){try{const A=_PRE502.attese[k];if(!A||!_g3227())return;delete _PRE502.attese[k];_n3227('svegliate');A.forEach(f=>{try{f();}catch(_e){}});}catch(_e){}}
 /* il mister che sta per arrivare (esonero): il suo primo colloquio si apre dallo stesso tasto */
 function scaldaMister3227(nome){try{if(!nome||!_g3227()||!_g3013()||!_g2356()||!_disco502ok())return;voltiPronti225(8000,false).then(()=>{const f=aspettoFigurina225(nome,'mister');if(f&&f.file)preparaTeste502([f],{casa:true});}).catch(()=>{});}catch(_e){}}
-/* al tetto del velo: vero se uno dei tre volti piu' grandi del quadro (almeno 26 punti: la zona mista li ha da 30-32, l'ufficio da 50) non e' ancora il suo */
-function _tiene3227(V,s,c,r){try{if(!_g3227()||c!==V.cam||_TIENI1521>0)return false;const a=performance.now();if(V.a3227&&a-V.a3227<250)return V.r3227;V.a3227=a;V.r3227=false;
-  if(_mancano3035(s,c,r)>0){const L=(window.__CPM_G3035||{}).L;V.r3227=!!(L&&L.slice(0,3).some(x=>!x[1]&&x[0]>=26));}if(V.r3227&&!V.n3227){V.n3227=true;_n3227('tenuti');}return V.r3227;}catch(_e){return false;}}
+/* [giro 3257 · PO-3484, Antonio 26/12 «Nelle scene 3D i volti devono essere già caricati!»] TUTTI I VOLTI CHE SI VEDONO, NON SOLO I PRIMI TRE. Agli autografi l'eroe e i
+   due tifosi piu' grandi erano pronti e il velo si alzava con altri sei visi provvisori da 26-32 punti, grandi quasi come i primi. E se al tetto la scena stava ancora
+   preparando i corpi (_TIENI1521), il velo si alzava senza nemmeno guardare i volti (misurato: 13,8 s, sei-sette visi provvisori): ora aspetta anche quelli. La soglia (26 punti) e il tetto (il doppio di
+   quello normale, 20 s) restano. Rosso window.__CPM_NO_G3257 */
+function _g3257(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3257);}catch(_e){return true;}}
+/* al tetto del velo: vero se uno dei volti del quadro (almeno 26 punti: la zona mista li ha da 30-32, l'ufficio da 50) non e' ancora il suo */
+function _tiene3227(V,s,c,r){try{if(!_g3227()||c!==V.cam)return false;if(_TIENI1521>0)return _g3257();/* [giro 3257] corpi ancora in preparazione */const a=performance.now();if(V.a3227&&a-V.a3227<250)return V.r3227;V.a3227=a;V.r3227=false;
+  if(_mancano3035(s,c,r)>0){const L=(window.__CPM_G3035||{}).L;V.r3227=!!(L&&(_g3257()?L:L.slice(0,3)).some(x=>!x[1]&&x[0]>=26));}if(V.r3227&&!V.n3227){V.n3227=true;_n3227('tenuti');}return V.r3227;}catch(_e){return false;}}
 /* quale dei tre corpi e' questa testa: lo dice il nome del file (_segna470, al caricamento). Il numero dei vertici resta solo per i corpi non passati di li': dal giro 1746 le saldature lo cambiano, la testa
    non era piu' riconosciuta e la trama del volto finiva sulla geometria sbagliata (volti a mosaico e senza capelli nelle scene fuori partita). Guardiano lod-testa-1749 */
 /* col braccio rosso __CPM_NO_LOD1749 i due conteggi aggiunti dal giro 1749 non valgono: coi corpi rifatti la tabella bastava da sola e il rosso non si accendeva piu' */
