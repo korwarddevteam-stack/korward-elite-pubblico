@@ -1327,6 +1327,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3343 | 26/12 | giro 3116: volti gia pronti alla firma, in zona mista e agli autografi | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
 | PO-3344 | 26/12 | giro 3117: tifosi del ritiro con le gambe intere | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
 | PO-3258 | 26/12 | giro 3031: prove di tiri e ripresa riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3345 | 26/12 | giro 3118: esultanza a figura intera con compagni e curva | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3346 | 26/12 | giro 3119: contrasti e cross con la camera piu bassa | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3351 | 26/12 | giro 3124: in parata le ombre stanno sotto le scarpe | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3352 | 26/12 | giro 3125: la bambina col pugno in alto sta dritta | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3353 | 26/12 | giro 3126: tuo figlio e i bimbi in ospedale con pantaloni lunghi veri | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3357 | 26/12 | giro 3130: la felpa dei seduti non e piu bucata | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3322 | 26/12 | giro 3095: quindici difetti trovati giocando due stagioni | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
