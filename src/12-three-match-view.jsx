@@ -8712,7 +8712,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        if(starN){for(let si=0;si<starN;si++){const a=-Math.PI/2+si*(6.283/starN);_star172(Math.cos(a)*385,Math.sin(a)*385,30,starCol);}}
        const _vg=c2.createRadialGradient(0,0,30,0,0,320);_vg.addColorStop(0,"rgba(5,8,18,0.55)");_vg.addColorStop(1,"rgba(5,8,18,0)");c2.fillStyle=_vg;c2.fillRect(-476,-476,952,952);
        c2.restore();};
-     const _isEuroNat172=/europeo/i.test(_compLbl),_isMondo172=/mondiale/i.test(_compLbl),_isNations172=/coppa delle nazioni/i.test(_compLbl),_isNatAmich172=_lk2==="nation"&&!_isEuroNat172&&!_isMondo172&&!_isNations172;
+     const _qualDisco=/qualif/i.test(_compLbl)&&!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF);/* [qualificazioni 27/12] la qualificazione non ha il disco della fase finale */const _isEuroNat172=!_qualDisco&&/europeo/i.test(_compLbl),_isMondo172=!_qualDisco&&/mondiale/i.test(_compLbl),_isNations172=/coppa delle nazioni/i.test(_compLbl),_isNatAmich172=_lk2==="nation"&&!_isEuroNat172&&!_isMondo172&&!_isNations172;
      const _isUCL172=/champions/i.test(_compLbl),_isUEL172=/europa cup/i.test(_compLbl),_isUECL172=/conference/i.test(_compLbl);
      const _flagCols158=flagColsOf(homeClub?.nat);
      if(_isEuroNat172){_discBrand172("#1b4fc0","#0c2a72",_emc,12,"#f5c542",false);}
