@@ -28678,6 +28678,12 @@ function ThreeMatchView(props){
        scheda grafica restava sotto i 20 al secondo. Ora si misura il tempo del conto (dall'inizio del ciclo alla fine del disegno) contro il
        tempo del fotogramma: se il conto ne occupa piu' dell'80% la definizione non scende; se ne occupa meno di meta' e si e' ancora sotto 20 al
        secondo a 1,0, c'e' un ultimo gradino a 0,75, che risale come gli altri. Un telefono sopra 24 non cambia. Rosso __CPM_NO_G3045. */
+    /* [giro 3142 · PO-3369, Antonio 27/12 «Sbaglio o la qualita' del 3d e' minore e piu' scattosa?», foto dell'inno con la batteria all'8%] LA DEFINIZIONE
+       NON SCENDE SOTTO 1,0 E TORNA SU A 30 AL SECONDO. Nella foto il 3D era disegnato a ~260-300 punti di larghezza su 412: il gradino 0,75 del giro 3045.
+       E una volta scesa non tornava piu': la risalita del 547 voleva 45 fotogrammi al secondo, che un telefono da 30-40 non fa mai, e dal 3045 la
+       partita dopo riparte dalla definizione dell'ultima, quindi un momento di telefono lento (batteria, caldo) restava per tutta la seduta.
+       Ora: pavimento 1,0 sempre (niente gradino 0,75) e la soglia di «fluido» per risalire e' 30 al secondo (lento resta sotto 24: isteresi 24/30, e
+       l'attesa raddoppiata del 547 contro l'altalena resta). Rosso __CPM_NO_G3142 = come la 768. Guardiano pixel-3142. */
     try{if(typeof inizio1632==='function')inizio1632();}catch(_e1632){}/* [giro 1632] la qualita' della partita si fissa all'apertura della scena */
     const _a547={base:renderer.getPixelRatio(),pr:renderer.getPixelRatio(),pav:Math.min(renderer.getPixelRatio(),1.0),ft:1/60,lento:0,fluido:0,ult:0,giu:0,su:0,tSu:-1e9,attesa:4,t0:0,js:0,conto:0,fermato:0};
     try{if(typeof window!=='undefined')window.__CPM_ADA547=_a547;}catch(_e547){}
@@ -28689,8 +28695,8 @@ function ThreeMatchView(props){
       const A=_a547;let fx=raw;if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FT547>0)fx=+window.__CPM_FT547;/* solo collaudo: tempo del fotogramma dichiarato dalla sonda (il banco headless non ha un telefono fluido); le durate restano in tempo vero */
       A.ft=A.ft*0.9+fx*0.1;
       const _o45=!(typeof window!=='undefined'&&window.__CPM_NO_G3045),_t45=performance.now();if(A.t0&&_FINE3045.t>A.t0)A.js=A.js*0.9+(_FINE3045.t-A.t0)/1000*0.1;A.t0=_t45;A.conto=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_CONTO3045!=null)?+window.__CPM_CONTO3045:Math.min(1,A.js/Math.max(1e-4,A.ft));/* quota del fotogramma presa dal conto */
-      const _pav45=_o45&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
-      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<1/45){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
+      const _o42=!(typeof window!=='undefined'&&window.__CPM_NO_G3142);/* [giro 3142] */const _pav45=_o45&&!_o42&&A.ft>1/20&&A.conto<0.5&&A.pr<=A.pav+1e-6?Math.min(A.pav,0.75):A.pav;
+      if(A.ft>1/24){A.lento+=raw;A.fluido=0;}else if(A.ft<(_o42?1/30:1/45)){A.fluido+=raw;A.lento=0;}else{A.lento=0;A.fluido=0;}
       if(now-A.ult<2000)return;
       if(_o45&&A.lento>=1.5&&A.conto>0.8&&A.pr>_pav45+1e-6){A.fermato++;A.lento=0;}/* lento per il conto: meno pixel non aiutano */
       else if(A.lento>=1.5&&A.pr>_pav45+1e-6){A.pr=Math.max(_pav45,+(A.pr-0.25).toFixed(2));renderer.setPixelRatio(A.pr);A.giu++;A.ult=now;A.lento=0;A.fluido=0;
