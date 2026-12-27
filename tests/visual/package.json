@@ -379,6 +379,8 @@
     "frena-2123": "node frena-2123.mjs",
     "protesta-2124": "node protesta-2124.mjs",
     "coro-2125": "node coro-2125.mjs",
+    "braccia-festa-3268": "node braccia-festa-3268.mjs",
+    "festa-ferma-3267": "node festa-ferma-3267.mjs",
     "compagni-2373": "node compagni-2373.mjs",
     "esultanze-2374": "node esultanze-2374.mjs",
     "cielo-2044": "node cielo-2044.mjs --giudica && CPM_FLAG=__CPM_NO_G2044 node cielo-2044.mjs --rosso",
