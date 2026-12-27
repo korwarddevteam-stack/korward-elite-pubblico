@@ -177,9 +177,30 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_DIST_INLINE) {
   } else
   _esterni1070.push([nLib, libCode], [nApp, compiled]);
 }
+/* [giro 3040 · PO-3267, Antonio 26/12 «spingi sulle ottimizzazioni»] I CARATTERI IN FILE A PARTE, CHE RESTANO SUL TELEFONO. I sette caratteri
+   (Barlow, Barlow Condensed, KWScript) stavano dentro la pagina in base64: 236 KB di testo (177 KB veri) riscaricati e riletti a OGNI
+   apertura, perche' la pagina passa sempre dalla rete per essere l'ultima versione. Qui, solo nel sito, ogni carattere diventa
+   font-<impronta>.woff2 (nome che cambia col contenuto, quindi il service worker lo tiene come app e lib) con un preload in testa: stessi
+   caratteri, stessa resa. Misurato sulla sonda della prima apertura: pagina 276 -> 40 KB, riaperture 1,2/1,2/0,9/0,7 -> 0,9/0,9/0,7/0,7 s.
+   Ritirata CPM_NO_G3040=1. Guardiano caratteri-3040. */
+if (WEB && !process.env.CPM_NO_G3040) {
+  const _cr3040 = await import('node:crypto'); const _pre3040 = []; let _b3040 = 0;
+  htmlOut = htmlOut.replace(/@font-face\{font-family:'([^']+)';([^}]*?)src:url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/g, (m, fam, mid, b64) => {
+    const buf = Buffer.from(b64, 'base64'); const nm = `font-${_cr3040.createHash('sha256').update(buf).digest('hex').slice(0, 12)}.woff2`;
+    _esterni1070.push([nm, buf]); _pre3040.push(nm); _b3040 += buf.length;
+    return `@font-face{font-family:'${fam}';${mid}src:url(./${nm}) format('woff2')`;
+  });
+  if (_pre3040.length) {
+    const _l3040 = _pre3040.map(x => `<link rel="preload" as="font" type="font/woff2" crossorigin href="./${x}">`).join('\n') + '\n';
+    const _at = htmlOut.indexOf('<link rel="preload" as="script"'), _h = htmlOut.indexOf('</head>');
+    const _dove = _at >= 0 ? _at : _h; if (_dove < 0) { console.error('FATAL [3040]: niente </head> per il preload dei caratteri'); process.exit(4); }
+    htmlOut = htmlOut.slice(0, _dove) + _l3040 + htmlOut.slice(_dove);
+    console.log(`[3040] caratteri in file a parte: ${_pre3040.length} file, ${(_b3040 / 1024) | 0} KB`);
+  }
+}
 fs.writeFileSync(path.join(DIST, 'index.html'), htmlOut);
 for (const [n, c] of _esterni1070) fs.writeFileSync(path.join(DIST, n), c);
-if (_esterni1070.length) console.log(`[1070] script esterni: ${_esterni1070.map(([n, c]) => `${n} ${(Buffer.byteLength(c) / 1024) | 0}KB`).join(' · ')} · pagina ${(Buffer.byteLength(htmlOut) / 1024) | 0}KB`);
+if (_esterni1070.length) console.log(`[1070] file esterni: ${_esterni1070.map(([n, c]) => `${n} ${(Buffer.byteLength(c) / 1024) | 0}KB`).join(' · ')} · pagina ${(Buffer.byteLength(htmlOut) / 1024) | 0}KB`);
 const assetsSrc = path.join(ROOT, 'assets');
 /* [giro 39 — PO-171] il CH38 vero (footballer*.glb + anim-*.glb in radice di assets/, 11,3 MB) non lo carica piu' nessuna scena:
    resta nel repo per i varchi di prova (__CPM_NO_CH38_PREFETCH, __CPM_SETBODY907) ma non entra nel pacchetto store.
