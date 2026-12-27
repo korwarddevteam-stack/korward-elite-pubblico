@@ -984,3 +984,12 @@ Antonio, guardando il video della campagna: «Occhio a braccia e mani, sembra of
 - **2982, mani alle orecchie**: le mani stavano larghe e davanti al viso (punta delle dita fino a 49 cm dal centro della testa). Ora sono dietro le orecchie, dita in su, 18 cm al massimo. `_orecchie2982`, rosso `__CPM_NO_G2982`.
 - **2983, scivolata sulle ginocchia**: il riferimento a terra si prendeva al primo fotogramma del gesto, dentro la corsa coi piedi staccati (0,194): ginocchia a 13-15 cm dal prato. Ora la pelle tocca (da -0,3 a +2 cm). Rosso `__CPM_NO_G2983`.
 - Guardiano `esultanza-vicino-2982` (e `:rosso`). Verdi: ginocchia-1406, esultanze-577, aereo-2381, spalle-2680, applauso-1582, cielo-1583, pugni-2981, mappa-unica, test:logic 81/0. Rosso anche senza questi giri: il braccio rosso di scivolata-2684 (3,43 s). Non girati: gate completo, partita-vera.
+
+## Giri 3108-3111 (PO-3335-3338) · spogliatoio e festa visti da vicino
+Antonio 26/12 23:54 «cura le scene 3d». Filmate a passi di mezzo secondo tutte le versioni dello spogliatoio (mister, cerchio, capitano), della festa (secchio, cerchio, selfie) e la premiazione (a posto).
+- **3108** passo di chi cammina: 83 cm fra le caviglie alla velocità di una stanza, sembravano affondi. `_passoCorto3108` (src/16): gambe al 70% verso la posa in piedi, bacino +2,8 cm perché le suole restino a terra; ora 66 cm, piede d'appoggio 0,13 m/s. Rosso `__CPM_NO_G3108`.
+- **3109** chi posa il secchio, e chi ondeggiava le braccia, nella foto applaude: prima un braccio di traverso o la mano davanti al viso. Rosso `__CPM_NO_G3109`.
+- **3110-3111** sguardi: il festeggiato guarda davanti a sé finché l'acqua non lo tocca (36 → 2 gradi); nel selfie e nella foto i compagni guardano l'obiettivo (peggiore 77 → 31 gradi). Rosso `__CPM_NO_G3110`.
+- Guardiano `spogliatoio-vicino-3108` (+ `:rosso`), riga src/16.
+- Bracci rossi aggiornati (il verde non cambia): `fluidita-2224` spogliatoio (+3108), `gavettone-887` acqua (+3110).
+- Rossi già sulla base (rifatti sulla versione senza questi giri): `festa-1616` (tre motivi, il braccio che sfiora il secchio balla fra 1 e 6 cm da un giro all'altro). `gavettone-895`: verde passa, il suo secondo rosso (`rosso1500`) è cieco; non rifatto sulla base. Non girati: gate completo, partita-vera.

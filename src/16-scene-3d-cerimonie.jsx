@@ -5203,6 +5203,16 @@ function _appoggio1718(av,opt){try{if(!_g1718())return null;const T=THREE,B={},O
    arretra il piede d'appoggio), avanti e indietro; peso della clip in dissolvenza alla partenza e all'arrivo; a ogni fotogramma il corpo
    si appoggia (il punto piu' basso fra punte e caviglie alla sua quota di riposo). */
 /* [giro 1718] metri al secondo del piede d'appoggio in una clip di corsa sul posto (la clip gira da sola su un mixer suo) */
+/* [giro 3108 · PO-3335, Antonio 26/12 «cura le scene 3d»] IL PASSO DI CHI CAMMINA IN UNA STANZA. MISURATO sulla clip 'walk' (corpo di 1,80 m): 84 cm fra le due caviglie a 1,9 m/s, la
+   marcia di chi ha fretta; rallentata alla velocita' dello spogliatoio (1-1,5 m/s) diventava una serie di affondi lenti. Qui le gambe restano piu' vicine alla posa in piedi
+   (`k` = quanto passo resta): 66 cm fra le caviglie. Stesso nome di clip, cache sulla clip. Rosso window.__CPM_NO_G3108. */
+function _passoCorto3108(walk,idle,k){if(!walk||!idle||(typeof window!=='undefined'&&window.__CPM_NO_G3108))return walk;if(walk._c3108)return walk._c3108;
+  try{const T=THREE,ti={};idle.tracks.forEach(t=>{ti[t.name]=t;});const a=new T.Quaternion(),b=new T.Quaternion();
+    const tr=walk.tracks.map(t=>{const m=/([a-z_0-9]+)\.(quaternion|position)$/i.exec(t.name),r=ti[t.name];if(!m||!r)return t;const gamba=/^(thigh|calf|foot|ball)_[lr]$/i.test(m[1]),q=m[2]==='quaternion';if(/^pelvis$/i.test(m[1])&&!q){const v=Array.from(t.values);for(let i=1;i<v.length;i+=3)v[i]*=1+0.098*(1-k);return new t.constructor(t.name,Array.from(t.times),v);}/* gambe piu' dritte = suole piu' basse: a k 0,7 il bacino sale di 2,8 cm (misurato) */
+      if(!gamba)return t;
+      const v=Array.from(t.values),n=t.getValueSize();for(let i=0;i<v.length;i+=n){if(!q)break;a.fromArray(r.values,0).normalize();b.fromArray(v,i).normalize();a.slerp(b,k).toArray(v,i);}
+      return new t.constructor(t.name,Array.from(t.times),v);});
+    const c=new T.AnimationClip(walk.name,walk.duration,tr);if(walk._root34)c._root34=walk._root34;return walk._c3108=c;}catch(_e){return walk;}}
 function _passoClip1718(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),act=mx.clipAction(clip),v=new T.Vector3(),q=new T.Quaternion(),B=[];av.traverse(o=>{if(o.isBone&&/^ball_[lr]$/.test(o.name))B.push(o);});if(B.length<2)return 0;
   const ini=[];av.traverse(o=>{if(o.isBone)ini.push([o,o.quaternion.clone(),o.position.clone()]);});act.play();const K=40,tab=[];av.getWorldQuaternion(q).invert();const o0=av.getWorldPosition(new T.Vector3());
   for(let k=0;k<K;k++){act.time=clip.duration*k/K;mx.update(0);av.updateMatrixWorld(true);tab.push(B.map(b=>{b.getWorldPosition(v).sub(o0).applyQuaternion(q);return[v.y,v.z];}));}
@@ -12453,7 +12463,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const _prR=(typeof loadGLB==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null);
     const _prP=Promise.resolve(null);
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,_prR,_prP]).then(([pkg,_v,rohr,po])=>{if(!alive)return;if(!pkg){G.errore=G.errore||'corpi';return;}
-      clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||(po&&(po.animations||[]).find(c=>c&&c.name===n))||null;
+      clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||(po&&(po.animations||[]).find(c=>c&&c.name===n))||null;{const cl=clipDi;clipDi=n=>n==='walk'?_passoCorto3108(cl('walk'),cl('idle'),0.7):cl(n);}/* [giro 3108] */
       const fai=(o)=>{const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
         const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
         const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;
@@ -12555,7 +12565,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       Hd.updateMatrixWorld(true);return Math.max(0,dl-dc);};/* la mano segue l'avambraccio (polso della clip): sopra la testa non resta girata verso il basso */
     const gav887Prima=(s,hx,hy,hz)=>{const A=_a887,Q=G.gav887,u=S.secchio;if(!Q)return;
       if(u&&typeof _ossa23==='function'){const B=_ossa23(u.av),ry=u.av.rotation.y,c=curva887(s);
-        if(s>=LASCIA&&!S.balla887){S.balla887=true;suona(u,DANZE882[1],{t:R(561)*2,vel:0.9,sfuma:0.35});}/* posato il secchio, torna a ballare */
+        if(s>=LASCIA&&!S.balla887){S.balla887=true;suona(u,(typeof window!=='undefined'&&window.__CPM_NO_G3109)?DANZE882[1]:GAV887.posa,{t:R(561)*2,vel:0.9,sfuma:0.35});/* [giro 3109 · PO-3336] posato il secchio applaude: la danza gli apriva un braccio di traverso con la mano molle dietro le spalle del festeggiato, per tutta la foto. Rosso __CPM_NO_G3109 */}/* posato il secchio, torna a ballare */
         u.av.updateMatrixWorld(true);piega887(u.B.spine_01,ry,c.lean*0.5);piega887(B.spine_03,ry,c.lean*0.5);
         if(_g931()){const P1=P931(),kp=sm882((s-GAV887.su0)/0.6)*(1-c.kg);u.punte931=P1.lift*(u.alt||1.8)/1.8*kp;for(const lt of ['l','r']){const fo=u.B['foot_'+lt],ba=u.B['ball_'+lt];piega887(fo,ry,kp>0.001?P1.fi*kp:0);piega887(ba,ry,kp>0.001?-P1.fi*kp:0);}/* il piede si stende, le dita restano piatte a terra (la palla del piede fa da cerniera) */
           if(u.punte931>(Q.punte931||0))Q.punte931=+u.punte931.toFixed(3);}/* [giro 931] sulle punte mentre alza e versa; giu' coi talloni quando riabbassa il secchio */
@@ -12796,6 +12806,22 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       if(GM1003.on){const x=Math.min(1,Math.max(0,(s-(TT.mister-0.1))/0.8));GM1003.k=x*x*(3-2*x);a.rotation.y=GM1003.ry0+(GM1003.ry1-GM1003.ry0)*GM1003.k;}
       if(!G.gira1003||(fot%3)===0){const dm=Math.atan2(m.av.position.x-a.position.x,m.av.position.z-a.position.z)-a.rotation.y,dc=Math.atan2(cam.position.x-a.position.x,cam.position.z-a.position.z)-a.rotation.y;const g=x=>+Math.abs(Math.atan2(Math.sin(x),Math.cos(x))*180/Math.PI).toFixed(1);
         G.gira1003={on:GM1003.on,k:+GM1003.k.toFixed(2),corpo:g(dm),cam:g(dc),s:+s.toFixed(2)};}};
+    /* [giri 3110-3111 · PO-3337-3338] CHI GUARDA DOVE, NELLA FESTA. Visto da vicino: il festeggiato aspettava il secchio a testa china (il collo spariva fra le spalle, e doveva non
+       accorgersi di nulla), e nella foto di gruppo i compagni guardavano ognuno per conto suo (il piu' alto di profilo, in primo piano). Ora il festeggiato guarda davanti a se' finche'
+       l'acqua non lo tocca; nel selfie tutti guardano il telefono e nella foto tutti l'obiettivo. Peso su in 0,5 s, giu' in 0,15 s sotto l'acqua; il bersaglio si insegue in 0,25 s.
+       Testimone G.guarda3110: per ogni corpo i gradi fra viso e bersaglio (err0 prima, err dopo). Rosso window.__CPM_NO_G3110. */
+    const FOTO3110=new T.Vector3(0.2,1.6,2.6),_g3110=new T.Vector3();
+    const GUARDA3110=(s,dt)=>{if(!F)return;const no=typeof window!=='undefined'&&window.__CPM_NO_G3110,W=G.guarda3110||(G.guarda3110={});
+      for(let i=0;i<uomini.length;i++){const u=uomini[i];if(u===S.mister||u.no3110)continue;let che=null,giu=0.35;
+        if(s>=TT.foto-0.5){che='foto';_g3110.copy(FOTO3110);if(!u.f3109){u.f3109=true;if(!(typeof window!=='undefined'&&window.__CPM_NO_G3109)&&u.cur&&/swaying/.test(u.cur.getClip().name))suona(u,GAV887.posa,{t:R(570+i)*2,vel:0.9,sfuma:0.45});}}/* [giro 3109] chi ondeggiava le braccia se le passava davanti al viso proprio nella foto: applaude */
+        else if(scF==='selfie'&&S.tel){if(u!==S.marc&&s>=TT.gav-0.2&&s<TT.mister-0.2){che='telefono';S.tel.getWorldPosition(_g3110);}}
+        else if(scF!=='cerchio'&&u===S.marc&&_g887()){const Q=G.gav887;giu=0.15;if(s>=GAV887.su0-1.05&&!(Q&&Q.reazT!=null)){che='avanti';const a=u.av;_g3110.set(a.position.x+Math.sin(a.rotation.y)*3,1.45,a.position.z+Math.cos(a.rotation.y)*3);}}
+        if(!che&&!u.g3110)continue;
+        if(!u.g3110){u.av.updateMatrixWorld(true);const f=_sguardo891(u.av);if(!f){u.no3110=true;continue;}u.g3110={f,w:0,t:_g3110.clone()};}
+        const A=u.g3110;A.w=che?Math.min(1,A.w+dt/0.5):Math.max(0,A.w-dt/giu);if(che)A.t.lerp(_g3110,Math.min(1,dt/0.25));
+        const k=A.w*A.w*(3-2*A.w),r=A.f(no?0:k,A.t);
+        if(A.w>=1&&che){A.f.head.getWorldPosition(_v);const v=A.f.vista(new T.Vector3()),e=Math.acos(Math.max(-1,Math.min(1,v.dot(_g3110.sub(_v).normalize()))))*180/Math.PI,N=W[che]||(W[che]={n:0,err:0,max:0,chi:{}});
+          N.n++;N.err=+((N.err*(N.n-1)+e)/N.n).toFixed(1);N.max=Math.max(N.max,+e.toFixed(1));N.chi[i]=Math.max(N.chi[i]||0,+e.toFixed(1));}}};
     const sm879=(x)=>{const k=Math.min(1,Math.max(0,x));return k*k*(3-2*k);};
     /* [giro 1718 · PO-1945] CHI SI ALZA VIENE AVANTI SOPRA I SUOI PIEDI. Misurato: la clip sit-to-stand ha il bacino inchiodato al sedile e tira
        indietro i piedi di 45 cm: l'eroe finiva in piedi dentro la panca e dentro gli scarpini. Il punto medio dei piedi resta quello di chi sta seduto. */
@@ -12838,7 +12864,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         if(!c.w){c.w={x0:p.x,z0:p.z,ry0:u.av.rotation.y,L:Math.hypot(c.x1-p.x,c.z1-p.z),ry:Math.atan2(c.x1-p.x,c.z1-p.z),ryC:Math.atan2(CERP.x-c.x1,CERP.z-c.z1),tp:null};if(_g2350())u.via2350=true;/* da qui la posizione la comanda la camminata: l'ancora dell'alzata non vale piu' */if(c.w.L>0.05){u.base=null;suona(u,'walk',{vel:0.3,sfuma:0.3});}}
         const D2=TT.stretti-TT.giro,k=Math.min(1,Math.max(0,(s-TT.giro)/D2)),e=k*k*(3-2*k);const nx=c.w.x0+(c.x1-c.w.x0)*e,nz=c.w.z0+(c.z1-c.w.z0)*e;
         const tn=performance.now();if(c.w.tp!=null&&tn>c.w.tp+1){const vv=Math.hypot(nx-p.x,nz-p.z)/((tn-c.w.tp)/1000);if(vv>W.vmax)W.vmax=+vv.toFixed(2);}c.w.tp=tn;
-        p.x=nx;p.z=nz;const v=c.w.L*6*k*(1-k)/D2;if(u.cur&&u.cur.getClip().name==='walk')u.cur.timeScale=Math.max(0.25,v/(1.83*u.alt/1.8));
+        p.x=nx;p.z=nz;const v=c.w.L*6*k*(1-k)/D2;if(u.cur&&u.cur.getClip().name==='walk'){if(u.v17==null)u.v17=(typeof window!=='undefined'&&window.__CPM_NO_G3108)?0:_passoClip1718(u.av,u.cur.getClip());u.cur.timeScale=Math.max(0.25,v/(u.v17>0.4?u.v17:1.83*u.alt/1.8));}
         const k0=sm879(k/0.2),kr=sm879((k-0.6)/0.4);u.av.rotation.y=c.w.L>0.05?la(la(c.w.ry0,c.w.ry,k0),c.w.ryC,kr):la(c.w.ry0,c.w.ryC,kr);
         if(k>=1&&!c.arr){c.arr=true;W.arrivati++;suona(u,'idle',{vel:0.7,sfuma:0.35});W.errMax=Math.max(W.errMax,+Math.hypot(p.x-c.x1,p.z-c.z1).toFixed(3));}
         if(c.arr){p.x=c.x1;p.z=c.z1;}
@@ -12895,7 +12921,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           G.cammina.d=+d.toFixed(2);G.cammina.dPorta=+Math.hypot(PORTA858.x-p.x,PORTA858.z-p.z).toFixed(2);if(G.beat>=4&&G.cammina.kNero==null)G.cammina.kNero=+(d/w.L).toFixed(2);}
         if(scP==='cerchio')cerchioPre(s);if(scP==='capitano')capPre(s);/* [Voce nuova] */
         if(S.marc&&S.marc.sf2218)_disfa2218(S.marc);if(S.secchio&&S.secchio.ms2219)_disfa2219(S.secchio);for(const u of uomini){if(u.ap17)u.ap17.disfa();_gambeGiu1821(u.av);_maniGiu1884(u.av);_respiraGiu2224(u.av);if(u===S.cap)CAPO2592(u,1);u.mx.update(dt);if(u===S.cap)CAPO2592(u,0);if(u===S.eroe)ALZATA17(u);}/* [giro 1718] in testa: via le gambe portate all'appoggio */
-        GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */
+        GIRA1003(s);/* [giro 1003] il corpo verso il marcatore, prima dello sguardo */SGUARDOM992(s);/* [giro 992] lo sguardo del mister prima della risata */GUARDA3110(s,dt);
         if(F){if(scF==='cerchio'||scF==='selfie')festaVar(s,dt);else festa882Fot(s,dt);}
         if(D&&S.cap){const a=S.cap.av,cx=S.cap.casa434?S.cap.casa434.x:-1.6,cz=S.cap.casa434?S.cap.casa434.z:0.6;if(G.capDeriva==null)G.capDeriva=0;G.capDeriva=Math.max(G.capDeriva,+Math.hypot(a.position.x-cx,a.position.z-cz).toFixed(2));a.position.x=cx;a.position.z=cz;/* [PO-434] dopo lo stacco il capitano uscente sta accanto a te */G.capQuota=Math.max(G.capQuota||0,+Math.abs(a.position.y).toFixed(3));}PARLA884();SGUARDO891();/* [giro 891] lo sguardo dopo le braccia *//* [giro 884] G.capQuota: quota del capitano (|y| dopo la suola del fotogramma prima), in tutti e due i bracci *//* [giro 879] il capitano resta sul suo punto anche se una clip porta la radice a spasso. Testimone G.capDeriva (prima del ritorno) */
         for(const u of uomini){if(u.chino){alza858(u);china(u);}terra(u);u.om.position.set(u.av.position.x,0.012,u.av.position.z+0.15);}
