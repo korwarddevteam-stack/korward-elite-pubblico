@@ -28,3 +28,10 @@ Esito, punto di arrivo del tiro, portiere e barriera non cambiano: barriera e po
 ## Non fatto
 - Le punizioni battute dai compagni e dagli avversari non passano da qui.
 - Il tocco corto usa lo stesso gesto di tiro in corsa.
+
+## Dopo la prima consegna sul ramo: controlli vicini
+- **Punizione respinta** (`barriera-respinge-2955`): a 30 fotogrammi al secondo l'arco si chiudeva col pallone 0,72 u prima della gamba dell'uomo di barriera. Vale la regola del giro 750: un fotogramma in più, fino al punto deciso. Ora 0,14 e 0,32 u. Esito invariato.
+- Prove adeguate, non il gioco: `barriera-tempo-2367` e `punizione-larga-2494` filmavano 2,6 s e il calcio arriva 1,1 s dopo (ora 4,2 e 3,7 s); in `punizione-larga-2494` il braccio rosso si confronta col verde (almeno 8 gradi in più); in `consegna-1861` l'avanzamento minimo passa da 6,5 a 5,5 u, perché prima ci stavano dentro 1,9 u di pallone trascinato indietro (braccio rosso 1,1 e 2,0 u).
+- `punizione-1272` era rosso solo con altre prove accanto: verde due volte su due da solo.
+- `rigore-area-3210`: sul runner lento la lettura durava 10 fotogrammi (ne servono 12). Ora la sonda sceglie solo dopo 16 fotogrammi letti. Verde e rosso ok.
+- Restano rossi: `cross-piazzato-2137` (a fine scena l'eroe è fuori quadro anche senza questo giro) e `abbraccio-2676` (la scena forzata ora ha tre compagni invece di due, e uno tiene la mano a 0,45 u dal corpo; senza questo giro è verde).
