@@ -26,8 +26,8 @@ const fileDi = n => '../../' + MAN.find(x => +x.id.replace(/\D/g, '') === +n).fi
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let rossi = 0, nonGiud = 0; const gruppi = {}, prova = (g, nome, val, ok, nota) => { const giud = !(val === null || val === undefined || Number.isNaN(val)); if (!giud) nonGiud++; const esito = giud && ok; if (!esito) rossi++; (gruppi[g] = gruppi[g] || []).push(esito); console.log(`  ${esito ? '·' : '✗'} ${g} ${nome}: ${giud ? val : 'non giudicato'}${nota ? ' · ' + nota : ''}`); };
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; }, pct = (a, q) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : NaN; };
-async function pagina() { const ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(([no, k]) => { if (no) window.__CPM_NO_G507 = 1; if (k) window.__CPM_K507 = JSON.parse(k); }, [NO, K507]);
+async function pagina(ext) { const ctx = await b.newContext({ viewport: { width: 500, height: 500 } }); await installCdnRoutes(ctx); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
+  await p.addInitScript(([no, k, e]) => { if (e) window[e] = 1; if (no) window.__CPM_NO_G507 = 1; if (k) window.__CPM_K507 = JSON.parse(k); }, [NO, K507, ext || null]);
   await p.goto(`http://localhost:${port}/tests/visual/teste-470.html`); await p.waitForFunction(() => window.LAB_PRONTO || window.LAB_ERR, null, { timeout: 60000 });
   { const e = await p.evaluate(() => window.LAB_ERR); if (e) { console.log(e); process.exit(1); } }
   await p.evaluate(() => new Promise(r => _prep470(r))); return { ctx, p, err }; }
@@ -70,7 +70,10 @@ if (!SOLO || SOLO === 'A') { const { ctx, p, err } = await pagina(); const tutte
   const bassa = at.filter(a => a < -1.0).length; prova('A3', 'attaccature finite piu\' in basso della figurina di oltre 1 mm', letti.length >= 700 ? bassa : null, bassa <= S.attBasse, `soglia <= ${S.attBasse}`); }
 
 if (!SOLO || SOLO === 'F') { const camp = (process.env.CPM_CAMP || '439,858,773,84,560,631,821,575,9,29,164,249,344,405,483,508,590,664,782,846,857,12,15,129,32,773').split(',').filter((x, i, a) => a.indexOf(x) === i);
-  const { ctx, p, err } = await pagina(); const F = {};
+  /* [giro 3196] LE PUNTE SI MISURANO SENZA LE CIOCCHE DEL 2764. P e' nata per i fili del 507 («punte scure regolari»); dal giro 2764 i corti e lisci hanno le
+     ciocche disegnate, volute, e la stessa misura le contava come punte: 2,68 con le ciocche, 1,41 senza (25 figurine, stesso codice). Seconda pagina, in
+     parallelo, solo sulle lisce; con le ciocche resta un tetto di non peggioramento (Pc, 2,68 misurato + 15 %). */
+  const raccogli = async (camp, ext) => { const { ctx, p, err } = await pagina(ext); const F = {};
   for (const n of camp) { F[n] = await p.evaluate(async ([n, file, pelle]) => { const L = 420; const qg = await (async () => { const S0 = TESTE470, r = S0.dati.t[n + ''], Rg = await new Promise(res => _leggi470(n, file, r, null, res)), hg = _att507(Rg); delete S0.rit[n + '']; const bo = (Rg.riga || r)[1]; return { q: hg === null ? null : (Rg.oy - hg) / (bo - Rg.oy), oy: Rg.oy, cx: Rg.cxo, bo }; })(); const c = await LAB.corpo('lod0'); LAB.mostra('lod0'); via470(c.av); testa470(c.av, { n, file, p: pelle }); const t0 = performance.now();
       while (!(c.av.userData.testa470 && c.av.userData.testa470.pronta && c.av.userData.testa470.geo) && performance.now() - t0 < 40000) await new Promise(r => setTimeout(r, 30));
       const U = c.av.userData.testa470; if (!U || !U.pronta) return null; LAB.luce('piatta'); LAB.scatta('lod0', 0, 0, 0.72, L);
@@ -82,7 +85,9 @@ if (!SOLO || SOLO === 'F') { const camp = (process.env.CPM_CAMP || '439,858,773,
       const e = pj(S0.CX, S0.EY, 0.095), mo = pj(S0.CX, S0.MY, 0.100), fr = pj(S0.CX, S0.EY + 0.030, 0.100);
       const fig = await new Promise(res => { const im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = L; const gg = cv.getContext('2d'); gg.drawImage(im, 0, 0, L, L); const dd = gg.getImageData(0, 0, L, L).data; res(Array.from({ length: L * L * 3 }, (_, i) => dd[Math.floor(i / 3) * 4 + i % 3])); }; im.src = file; });
       const r = S0.dati.t[n + '']; return { qGioco: qg.q, img: img.d, fig, L, e, mo, fr, cls: (U.rit && U.rit.mod && U.rit.mod.cls) || r[8], figE: [qg.cx * L / 1000, qg.oy * L / 1000]/* gli occhi come li trova il gioco (iridi, giro 488): il catalogo 467 sbaglia di 40 millesimi su 782 */, figM: qg.bo * L / 1000/* bocca letta dal gioco: il catalogo 467 la mette sulla base del naso su 483 */, iod: (r[0][1] - r[0][0]) * L / 1000 }; }, [+n, fileDi(n), PELLE[n] || null]); }
-  await ctx.close(); if (err.length) { console.log('errori di pagina F:', err.slice(0, 3)); rossi++; }
+  await ctx.close(); if (err.length) { console.log('errori di pagina F:', err.slice(0, 3)); rossi++; } return F; };
+  const LISCE = ['439', '773', '560', '631', '821', '29', '249', '508', '15', '32'].filter(n => camp.includes(n));
+  const [F, F0] = await Promise.all([raccogli(camp), raccogli(LISCE, '__CPM_NO_G2764')]);
   /* la regola: pelle = mediana di un riquadro sulla fronte bassa; si sale finche' 3 righe di fila (colonna ±w) si staccano dalla pelle */
   const lum = (A, i) => 0.3 * A[i * 3] + 0.59 * A[i * 3 + 1] + 0.11 * A[i * 3 + 2];
   const misura = (A, L, cx, yFr, yE, yM, w) => { const pel = [0, 0, 0]; let n0 = 0; for (let y = Math.round(yFr - 2); y <= Math.round(yFr + 2); y++) for (let x = Math.round(cx - w); x <= Math.round(cx + w); x++) { const i = y * L + x; pel[0] += A[i * 3]; pel[1] += A[i * 3 + 1]; pel[2] += A[i * 3 + 2]; n0++; } pel.forEach((_, k) => pel[k] /= n0);
@@ -98,7 +103,8 @@ if (!SOLO || SOLO === 'F') { const camp = (process.env.CPM_CAMP || '439,858,773,
     neg.sort((a, c) => a - c); return { q, hy, punte: neg.length ? neg[Math.floor(neg.length * 0.95)] / Math.max(1, lm / nl) : null }; };
   const righe = [], fogli = []; for (const n of camp) { const f = F[n]; if (!f) { console.log(`  ${n}: non cotta`); continue; }
     const mmF = (f.figM - f.figE[1]) / 72, rF = misura(f.fig, f.L, f.figE[0], f.figE[1] - 30 * mmF, f.figE[1], f.figM, Math.max(3, Math.round(0.10 * f.iod))), mmR = (f.mo[1] - f.e[1]) / 72, rR = misura(f.img, f.L, f.e[0], f.fr[1], f.e[1], f.mo[1], Math.max(3, Math.round(6 * mmR)));
-    if (process.env.CPM_FOGLIO) fogli.push({ n, f, rF, rR, mmF }); righe.push({ n, cls: f.cls, qg: f.qGioco, fq: rF && rF.q, rq: rR && rR.q, fp: rF && rF.punte, rp: rR && rR.punte }); }
+    const f0 = F0[n], mm0 = f0 && (f0.mo[1] - f0.e[1]) / 72, r0 = f0 && misura(f0.img, f0.L, f0.e[0], f0.fr[1], f0.e[1], f0.mo[1], Math.max(3, Math.round(6 * mm0)));
+    if (process.env.CPM_FOGLIO) fogli.push({ n, f, rF, rR, mmF }); righe.push({ n, cls: f.cls, qg: f.qGioco, fq: rF && rF.q, rq: rR && rR.q, fp: rF && rF.punte, rp: rR && rR.punte, r0: r0 ? r0.punte : null }); }
   righe.forEach(r => console.log(`    ${r.n} ${r.cls}: occhi→attaccatura/occhi→bocca figurina ${r.fq === null ? '—' : r.fq.toFixed(2)} (lettura del gioco ${r.qg === null || r.qg === undefined ? '—' : r.qg.toFixed(2)}) · resa ${r.rq === null ? '—' : r.rq.toFixed(2)} · punte figurina ${r.fp === null ? '—' : r.fp.toFixed(3)} resa ${r.rp === null ? '—' : r.rp.toFixed(3)}`));
   if (process.env.CPM_FOGLIO) { const { PNG } = await import('pngjs'); const L = 420, Wd = fogli.length * 2 * (L / 2), sh = new PNG({ width: Wd, height: L / 2 });
     fogli.forEach((g, k) => [[g.f.fig, g.rF, g.f.figE[1], g.f.figM, g.f.qGioco], [g.f.img, g.rR, g.f.e[1], g.f.mo[1], null]].forEach(([A, m, yE, yM, qg], c) => { for (let y = 0; y < L / 2; y++) for (let x = 0; x < L / 2; x++) { const i = (y * 2 * L + x * 2), o = (y * Wd + (k * 2 + c) * (L / 2) + x) * 4; sh.data[o] = A[i * 3]; sh.data[o + 1] = A[i * 3 + 1]; sh.data[o + 2] = A[i * 3 + 2]; sh.data[o + 3] = 255; }
@@ -109,7 +115,8 @@ if (!SOLO || SOLO === 'F') { const camp = (process.env.CPM_CAMP || '439,858,773,
   prova('F1', 'attaccatura fotografata, resa − figurina, mediana (quota occhi-bocca)', ok.length >= 18 ? +med(dq).toFixed(3) : null, med(dq) <= S.fMed, `${ok.length} lette · soglia <= ${S.fMed}`);
   const wq = ok.reduce((a, r) => (r.rq - r.fq) > (a.rq - a.fq) ? r : a, ok[0]); prova('F2', 'attaccatura fotografata, il peggiore (resa − figurina)', ok.length >= 18 ? +(wq.rq - wq.fq).toFixed(3) : null, wq.rq - wq.fq <= S.fMax, `figurina ${wq && wq.n} · soglia <= ${S.fMax}`);
   const sb = sc.length ? Math.min(...sc.map(r => r.rq - r.fq)) : null; prova('F3', 'stempiati/rasati: la fronte non si accorcia oltre la figurina (min resa − figurina)', sb === null ? null : +sb.toFixed(3), sb >= -S.fStemp, `${sc.length} figurine · soglia >= −${S.fStemp}`);
-  const lis = ok.filter(r => 'SDW'.includes(r.cls) && r.fp > 0 && r.rp !== null), pr = lis.map(r => r.rp / r.fp); prova('P', 'punte del ciuffo, resa/figurina, mediana sulle lisce', lis.length >= 6 ? +med(pr).toFixed(3) : null, med(pr) <= S.punte, `${lis.length} figurine · soglia <= ${S.punte}`); }
+  const lis = ok.filter(r => 'SDW'.includes(r.cls) && r.fp > 0 && r.rp !== null && r.r0 !== null), pr = lis.map(r => r.r0 / r.fp), pc = lis.map(r => r.rp / r.fp); prova('P', 'punte del ciuffo senza le ciocche del 2764, resa/figurina, mediana sulle lisce', lis.length >= 6 ? +med(pr).toFixed(3) : null, med(pr) <= S.punte, `${lis.length} figurine · soglia <= ${S.punte}`);
+  if (!NO) prova('Pc', 'le stesse con le ciocche (non peggioramento)', lis.length >= 6 ? +med(pc).toFixed(3) : null, med(pc) <= S.punteCiocche, `soglia <= ${S.punteCiocche}`); }
 
 await b.close(); srv.close();
 const attesi = SOLO ? Object.keys(gruppi) : ['N1', 'N2', 'N3', 'A1', 'A2', 'A3', 'F1', 'F2', 'F3', 'P'], devonoCadere = SOLO ? attesi.filter(g => !['N3', 'A3', 'F3'].includes(g)) : ['N1', 'N2', 'A1', 'A2', 'F1', 'F2', 'P'];

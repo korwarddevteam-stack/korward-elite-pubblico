@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* [giro 1029 · PO-1219 «scene 3D molto credibili e di qualita' alta»] GUARDIANO: L'INFERMERIA NON E' UN FONDO BIANCO. La scena
-   (InfermeriaStage1018, visita) si monta da sola sul banco (?cpmtest=1, corpi accesi, 412x915), pagina nuova per braccio; foto dopo 4 s.
+   (InfermeriaStage1018, visita) si monta da sola sul banco (?cpmtest=1, corpi accesi, 412x915), pagina nuova per braccio; foto 4 s dopo che
+   il velo si e' alzato (giro 3196: a tempo fisso si fotografava il velo in tutti e due i bracci; velo mai alzato = non giudicato, rosso).
    VERDE: (A) la stanza vestita c'e' (testimone __CPM_INF1018.stanza1029: piastrelle, battiscopa, vinile, controsoffitto con plafoniere);
    (B) la quota di pixel quasi bianchi (tutti i canali >= 228) scende almeno di un terzo rispetto al rosso; (C) nessun errore di pagina.
    ROSSO window.__CPM_NO_G1029I: la stanza di prima. Foto out/infermeria-1029/{prima,dopo}.jpg. */
@@ -20,6 +21,7 @@ async function braccio(rosso) {
   const R = { rosso, mont };
   if (mont === true) {
     await page.waitForFunction(() => window.__CPM_INF1018 && window.__CPM_INF1018.pronta, null, { timeout: 120000 }).catch(() => {});
+    R.velo = await page.waitForFunction(() => !_veloAttivo1029(), null, { timeout: 60000 }).then(() => false, () => true);
     await sleep(4000); const buf = await page.screenshot({ type: 'jpeg', quality: 80 }); fs.writeFileSync(new URL(rosso ? 'prima.jpg' : 'dopo.jpg', OUT), buf);
     R.bianco = await page.evaluate(async b64 => { const im = new Image(); im.src = 'data:image/jpeg;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
       const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] >= 228 && d[i + 1] >= 228 && d[i + 2] >= 228) n++; return +(n / (d.length / 4)).toFixed(3); }, buf.toString('base64'));
@@ -27,9 +29,9 @@ async function braccio(rosso) {
   }
   R.pe = pe; await ctx.close(); return R;
 }
-const V = await braccio(false), Ro = await braccio(true); await b.close(); srv.close();
+const [V, Ro] = await Promise.all([braccio(false), braccio(true)]); await b.close(); srv.close();
 console.log(JSON.stringify({ V, Ro }));
-const ok = x => x.mont === true && x.m && x.m.pronta;
+const ok = x => x.mont === true && x.m && x.m.pronta && !x.velo;
 const A = ok(V) && V.m.stanza, B = ok(V) && ok(Ro) && V.bianco <= Ro.bianco * 0.67, C = V.pe.length === 0;
 const rossoOk = ok(Ro) && !Ro.m.stanza;
 console.log('esiti', JSON.stringify({ A, B, C }), rossoOk ? 'rosso ok' : 'ROSSO NON SEPARA');

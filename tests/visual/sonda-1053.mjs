@@ -24,13 +24,16 @@ export async function ritiroFoto(b, port, tod, flags, nFoto) { const w = { __CPM
 import { PNG } from 'pngjs';
 import fs from 'node:fs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-export function macchie(resa, rit, soglia = 12) { const A = PNG.sync.read(Buffer.from(resa.split(',')[1], 'base64')), B = PNG.sync.read(Buffer.from(rit.split(',')[1], 'base64'));
+/* [giro 3196] opz.pelle: si giudica la sola PELLE DEL VISO. Fuori i capelli del ritratto (oltre 20 L* sotto la sua mediana: in partita li ridisegna lo shader a fili
+   veri del 2111, piu' scuri) e le orecchie (oltre il bordo del viso alle tempie, piu' 5 % del riquadro: hanno la loro luce in trasparenza). */
+export function macchie(resa, rit, soglia = 12, opz = {}) { const A = PNG.sync.read(Buffer.from(resa.split(',')[1], 'base64')), B = PNG.sync.read(Buffer.from(rit.split(',')[1], 'base64'));
   const W = B.width, H = B.height, px = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, r = [B.data[i], B.data[i + 1], B.data[i + 2]]; if (r[1] > 200 && r[0] < 60 && r[2] < 60) continue;
-    px.push([x / W, y / H, lab([A.data[i], A.data[i + 1], A.data[i + 2]])[0] - lab(r)[0]]); }
+    px.push([x / W, y / H, lab([A.data[i], A.data[i + 1], A.data[i + 2]])[0] - lab(r)[0], lab(r)[0]]); }
   if (px.length < 300) return null; const s = px.map(p => p[2]).sort((a, b) => a - b), m0 = s[s.length >> 1];
-  let n = 0, sc = 0, ch = 0, nl = [0, 0], cl = [0, 0];
-  for (const [u, v, d] of px) { const gu = v >= 0.25 && v < 0.95 && (u < 0.3 || u >= 0.7); if (!gu) continue; n++; const lato = u < 0.3 ? 0 : 1; nl[lato]++;
+  let n = 0, sc = 0, ch = 0, nl = [0, 0], cl = [0, 0], buio = -1, uS = -1, uD = 2;
+  if (opz.pelle) { const l = px.map(p => p[3]).sort((a, b) => a - b); buio = l[l.length >> 1] - 20; const te = px.filter(p => p[1] >= 0.2 && p[1] < 0.3).map(p => p[0]); if (te.length < 50) return null; uS = te.reduce((a, b) => Math.min(a, b)) + 0.05; uD = te.reduce((a, b) => Math.max(a, b)) - 0.05; }
+  for (const [u, v, d, l] of px) { if (l < buio || u < uS || u > uD) continue; const gu = v >= 0.25 && v < 0.95 && (u < 0.3 || u >= 0.7); if (!gu) continue; n++; const lato = u < 0.3 ? 0 : 1; nl[lato]++;
     if (d - m0 < -soglia) sc++; if (d - m0 > soglia) { ch++; cl[lato]++; } }
   const p = (a, b) => b >= 150 ? +(100 * a / b).toFixed(2) : null;
   return { scuri: p(sc, n), chiari: p(ch, n), chiariLato: [p(cl[0], nl[0]), p(cl[1], nl[1])], dL: +m0.toFixed(1), px: px.length }; }
