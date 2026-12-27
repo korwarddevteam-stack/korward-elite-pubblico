@@ -70710,7 +70710,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},kitE=(typeof buildKit==='function')?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kitE.stemma=club;
         const e=nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
         /* il giornalista e' un uomo del pacchetto dei corpi: se chi chiede e' una collega, il microfono lo tiene un altro inviato */
-        const donna=(typeof giornalistaDonna==='function')&&giornalistaDonna({name:jName}),chi=(jName&&!donna)?jName:'inviato '+(sigle[0]&&sigle[0].s);
+        const chi=giornalista3116(jName,sigle[0]&&sigle[0].s);
         giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:-0.51,z:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
         stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
@@ -74381,7 +74381,23 @@ function persone3013(p){try{if(!p||!p.club)return null;const cid=String(p.club.i
   if(_g3016())try{/* [giro 3016] la riunione tecnica della prossima partita importante: chi parla e' gia' deciso dai dati della riunione, si prepara il suo volto */const W=p.week||1,md=(p.calendar||[]).filter(m=>m&&!m.played&&!m.result&&(m.week||0)>=W&&(m.week||0)<=W+1).sort((x,y)=>(x.week||0)-(y.week||0)||(x.matchday||0)-(y.matchday||0)).find(m=>motivo2789(p,m)||(p.compito876&&p.compito876.w===m.week&&p.compito876.s===(p.season||1))),opp=md&&CLUBS.find(c=>c.id===md.opponentId);
     if(opp)(dati2789(p,md,opp,motivo2789(p,md)||{tipo:'big'},null).chiavi||[]).forEach(x=>{const f=F(x.chiave,x.fig);if(f)poi.unshift(f);});}catch(_e){}
   try{const S=typeof stato2588==='function'&&(p.proStatus||'u18')==='pro'?stato2588(p):null;if(S&&S.senza>=3&&S.perse>=2)for(let v=0;v<2;v++)for(let i=0;i<6;i++)poi.push('tifoso-contesta/'+cid+'/'+v+'/'+i);}catch(_e){}
+  if(_g3116())altri3116(p,poi,F);
   poi.push(...dopo);return {primi,poi};}catch(_e){return null;}}
+/* [giro 3116 · PO-3343] CHI RESTAVA FUORI DALLA LISTA. Censimento di 33 scene fuori dal campo coi volti della Home gia' pronti: chi cambiava ancora viso a
+   scena aperta era il presidente di un club nuovo (firma: la Home prepara solo quello di oggi), il giornalista della zona mista, i bambini degli autografi
+   (4 su 9 al tetto del velo) e i tifosi del ritiro. Ora giornalisti, bambini in arrivo e tifosi stanno nella lista della Home; presidente e medico del club
+   che fa l'offerta si preparano appena l'offerta arriva, prima della firma. Rosso window.__CPM_NO_G3116 */
+function _g3116(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3116);}catch(_e){return true;}}
+/* il microfono della zona mista lo tiene chi firma l'intervista: un cronista della carriera o una testata; se e' una donna, l'inviato della prima sigla */
+function giornalista3116(j,s){const donna=!!j&&typeof giornalistaDonna==='function'&&giornalistaDonna({name:j});return j&&!donna?j:'inviato '+(s||'');}
+function altri3116(p,poi,F){try{const J=p.journalists||[],s0=J.length?String(J[0].paper||J[0].name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase():(typeof EMITTENTI_1187!=='undefined'&&EMITTENTI_1187[0]&&EMITTENTI_1187[0].s),N=new Set();
+    J.concat(typeof NEWSPAPERS!=='undefined'?NEWSPAPERS:[]).forEach(j=>j&&j.name&&N.add(giornalista3116(j.name,s0)));N.forEach(n=>{const f=F(n,'giornalista');if(f)poi.push(f);});
+    if(typeof autografi883==='function'&&typeof gradinoPop883==='function'&&_g2621()){const d=autografi883(p),ora=gradinoPop883(p.popularity),g=d&&d.scena?d.scena:gradinoPop883((+p.popularity||0)+6)>ora?ora+1:0;/* la fila arriva quando la popolarita' passa la tacca: si prepara quando manca poco */
+      if(g){const chi=sceltaTifosi2715(semeAut2715(p.club,g,p.season||1,p.name||''),p.name||'');for(let i=0;i<8;i++)poi.push(chi(i));}}
+    if((p.week||1)<=2||(p.week||1)>=36)for(let i=0;i<_NV968;i++)poi.push('tifoso968/'+i);/* il ritiro apre la stagione */}catch(_e){}}
+/* l'offerta di un club: chi si incontra subito dopo la firma */
+function scaldaFirma3116(club){try{if(!_g3116()||!club||!_g3013()||!_g2356()||!_disco502ok()||typeof voltiPronti225!=='function')return null;const cid=String(club.id||club.n||'club');
+  return voltiPronti225(8000,false).then(()=>{const f=aspettoFigurina225(chiavePres2620(club),'dirigente'),L=[f&&f.file?f:null,'staff-medico/'+cid+'/visita'].filter(Boolean);try{window.__CPM_F3116=L.map(x=>typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});return L;}).catch(()=>null);}catch(_e){return null;}}
 function scaldaPersone3013(p,tutte){try{if(typeof window==='undefined'||!_g3013()||!_g2356()||!_disco502ok()||typeof voltiPronti225!=='function')return null;
   return voltiPronti225(8000,false).then(()=>{const Q=persone3013(p);if(!Q)return null;if(!tutte)_CARI3013.clear();const L=tutte?Q.poi:Q.primi;Q.primi.concat(Q.poi).forEach(x=>{const f=typeof x==='object'?x:aspettoFigurina225(x);if(f&&f.n!=null)_CARI3013.add(f.n+'');});
     try{const W=window.__CPM_G3013||(window.__CPM_G3013={});W[tutte?'poi':'primi']=L.map(x=>typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});return L;}).catch(()=>null);}catch(_e){return null;}}
@@ -80599,7 +80615,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
                e la trama cotta e' una per volto, condivisa dai corpi che lo portano. Stesso indice dei giocatori (tipo «giocatore», come chiede
                il testimone 240 che rilegge la figurina dal nome). Rosso window.__CPM_NO_G968 = giro 701 (volto di base del corpo). */
             if(_g968())try{figurina240(av,'tifoso968/'+((i+seme)%_NV968),ora489,'compagno');}catch(_e){}
-            const k=alt/1.8;if(p.sed)av.position.set(p.x+0.12,p.y+0.15-0.68*k,p.z);else av.position.set(p.x,p.y,p.z);
+            const k=alt/1.8;if(p.sed)av.position.set(p.x+(window.__CPM_NO_G3117?0.12:0.36)/* [giro 3117 · PO-3344] seduti sul bordo del gradone: 24 cm piu' indietro polpacci e talloni stavano dentro il cemento. Rosso __CPM_NO_G3117 */,p.y+0.15-0.68*k,p.z);else av.position.set(p.x,p.y,p.z);
             av.rotation.y=Math.PI/2+(R(7800+i)-0.5)*(p.sed?0.3:0.7);av.userData.tifoso701=1;_nuovi1522.push(av);
             _tif1522.push({av,mx:new T.AnimationMixer(av),sed:!!p.sed,i,cur:null,f:null,o:{slot:900+i}});yield 1;}};
           const _fine1522=()=>{if(!alive)return;for(const av of _nuovi1522)scene.add(av);S.tif701=_tif1522;
@@ -84435,7 +84451,7 @@ function _arredi1169(o){const {T,scene,box,homeHex,awayHex,club,legno,piano,muro
   /* portapenne con tre penne e una cornice di spalle (la foto la guarda il mister) a destra */
   {const pp=new T.Mesh(new T.CylinderGeometry(0.035,0.035,0.1,16,1,true),new T.MeshStandardMaterial({color:0x2a2d33,roughness:0.5,metalness:0.4,side:T.DoubleSide}));pp.position.set(0.68,0.835,-0.12);scene.add(ag(pp));
     [[0x1e3a8a,-0.01,0.12],[0xb91c1c,0.012,-0.1],[0x111111,0,0.02]].forEach(([c,dx,r])=>{const pe=new T.Mesh(new T.CylinderGeometry(0.005,0.005,0.15,6),new T.MeshStandardMaterial({color:c,roughness:0.4}));pe.position.set(0.68+dx,0.88,-0.12+dx*0.5);pe.rotation.z=r;scene.add(ag(pe));});
-    const cf=ag(box(0.12,0.09,0.01,new T.MeshStandardMaterial({color:0x5b3a22,roughness:0.45}),0.3,0.835,-0.22));cf.rotation.x=-0.2;cf.rotation.y=0.55;}
+    const cf=ag(box(0.12,0.09,0.01,new T.MeshStandardMaterial({color:0x5b3a22,roughness:0.45}),(typeof window!=='undefined'&&window.__CPM_NO_G3115)?0.3:0.56/* [giro 3115 · PO-3342] a 0,30 la cornice stava dentro l'avambraccio sinistro del mister */,0.835,-0.22));cf.rotation.x=-0.2;cf.rotation.y=0.55;cf.userData.cornice3115=1;}
   /* la boiserie bassa del muro di fondo (fino alla fascia del club) e l'intonaco con la grana */
   const tBoi=lv===0?tela(8,8,(g,w,h)=>{g.fillStyle='#8fa0a4';g.fillRect(0,0,w,h);}):venatura(512,128,L3('','#5a3c27','#4a4039'),'rgba(30,16,8,0.3)',L3('','rgba(150,104,64,0.2)','rgba(170,150,140,0.10)'),1);if(lv){const g=tBoi.image.getContext('2d');for(let x=0;x<512;x+=128){g.fillStyle='rgba(28,16,8,0.85)';g.fillRect(x,6,5,116);g.fillStyle='rgba(255,230,200,0.12)';g.fillRect(x+5,6,2,116);}g.fillStyle='rgba(28,16,8,0.6)';g.fillRect(0,0,512,4);tBoi.needsUpdate=true;}/* i montanti della boiserie dentro la tela: una chiamata sola */tBoi.wrapS=T.RepeatWrapping;tBoi.repeat.set(16,1);
   ag(box(8,1.0,0.03,new T.MeshStandardMaterial({map:tBoi,roughness:0.55}),0,0.5,-2.235));
@@ -99567,6 +99583,7 @@ const getThisWeekMatchday=()=>{
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
      3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
+  useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),_L=(player.calendar||[]).filter(x=>x&&x.played),_sim=_L.length&&_L[_L.length-1].simulated===true&&typeof _g3016==='function'&&_g3016(),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:_sim?3500:9000);
     return()=>{clearTimeout(a);clearTimeout(b);};},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,player.proStatus]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
