@@ -1,13 +1,16 @@
 /* [giro 3246] gli abbracci della convocazione non attraversano i corpi, e il bimbo ha le braccia di un bimbo.
    Antonio 27/12: «gli abbracci attraversano il corpo dell'eroe, bimbo con braccia lunghissime».
+   Nei passaggi fra un gesto e l'altro (dieci istanti al secondo attorno a «Convocato!», allo scatto e all'ingresso nell'abbraccio) le mani si disegnano intere
+   (il taglio che nasconde le gambe sotto la gonna le cancellava) e nessun polso si piega oltre i 55 gradi.
    Sul salotto montato da solo, a orologio fermo, conta i punti di mani e avambracci affondati piu' di 3,5 cm in busto, spalle, testa e gambe di un altro
    (una mano appoggiata su una felpa sta entro i 3 cm). Rosso: le stesse prese spinte 6 cm dentro, e le braccia del bimbo tese come nella clip. */
 import { installCdnRoutes, sleep } from './harness.mjs';
-import { contatti3246, braccia3246 } from './contatti-3246.mjs';
-export const TEMPI = [15.3, 15.6, 16.6, 17.3, 18.6, 20], TETTO = 120;
+import { contatti3246, braccia3246, giunti3246, maniTagliate3246 } from './contatti-3246.mjs';
+export const TEMPI = [15.3, 15.6, 16.6, 17.3, 18.6, 20], TETTO = 120, PASSAGGI = [13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.1, 14.9, 15, 15.1, 16.9, 17, 17.1, 17.2, 17.3], POLSO = 55;
 export async function abbracci3246(b, srv, caso, rosso) {
-  const c = await b.newContext({ viewport: { width: 300, height: 300 } }), page = await c.newPage(); await installCdnRoutes(page); const O = { caso, fondi: 0, dove: [], gomito: null, braccio: null };
+  const c = await b.newContext({ viewport: { width: 300, height: 300 } }), page = await c.newPage(); await installCdnRoutes(page); const O = { caso, fondi: 0, dove: [], gomito: null, braccio: null, polso: 0, tagliate: 0 };
   try {
+    if (rosso) await page.addInitScript(() => { window.__CPM_ROSSO_MANI3246 = true; });
     await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_G2794 = 1; window.__CPM_TIENI1095 = 1; window.__CPM_TETTO1050 = 90000; window.__CPM_T3246 = 0.5; });
     await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
     await page.evaluate(caso => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:9999'; document.body.appendChild(el);
@@ -19,8 +22,11 @@ export async function abbracci3246(b, srv, caso, rosso) {
       for (const [k, v] of Object.entries(R)) if (/^[^.]*\.(mano|avambraccio)/.test(k) && v.fondi) { O.fondi += v.fondi; O.dove.push(`${t}: ${k} ${v.cm} cm (${v.fondi})`); }
       if (caso === 'figlio' && t === 15.6) Object.assign(O, await page.evaluate(() => { const T = window.THREE, u = window.__CPM_VITA2570._chi.b, n = {}; u.rig.kid.traverse(o => { if (o.isBone && !n[o.name]) n[o.name] = o; }); const w = k => n[k].getWorldPosition(new T.Vector3());
         return { gomito: Math.max(...['L', 'R'].map(l => { const G = w(l + '_Forearm'); return Math.round(w(l + '_Upperarm').sub(G).angleTo(w(l + '_Hand').sub(G)) * 57.3); })) }; })); }
+    for (const t of PASSAGGI) { await page.evaluate(t => { window.__CPM_T3246 = t; }, t); await sleep(700); const J = await page.evaluate(giunti3246), Z = await page.evaluate(maniTagliate3246);
+      for (const [k, v] of Object.entries(J)) if (v.polso > O.polso) { O.polso = v.polso; O.quale = `${k} a ${t}`; } for (const k in Z) O.tagliate = Math.max(O.tagliate, Z[k][0]); }
     if (caso === 'figlio') { const B = (await page.evaluate(braccia3246)).b; O.braccio = +(Math.max(...['S', 'D'].map(l => B[l].omero + B[l].avambraccio + B[l].mano)) / B.alto).toFixed(3); }
   } catch (e) { O.err = String(e.message || e).slice(0, 200); }
   await c.close().catch(() => {}); return O; }
 export function motiviAbbracci(O) { const m = []; if (O.err) return ['errore: ' + O.err]; if (O.fondi > TETTO) m.push(`mani e braccia dentro i corpi: ${O.fondi} punti (tetto ${TETTO})`);
+  if (O.tagliate > 0) m.push(`mani disegnate a meta': ${O.tagliate} triangoli cancellati`); if (!(O.polso > 0 && O.polso <= POLSO)) m.push(`polso piegato di ${O.polso}° (${O.quale})`);
   if (O.caso === 'figlio') { if (!(O.gomito <= 138)) m.push(`braccia del bimbo tese nel salto: gomito ${O.gomito}°`); if (!(O.braccio >= 0.30 && O.braccio <= 0.42)) m.push(`braccio del bimbo ${O.braccio} della statura`); } return m; }

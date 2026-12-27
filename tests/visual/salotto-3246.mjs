@@ -7,7 +7,7 @@
    G  «Gioca», il tasto grande della Home, col papa' e la mamma (nessuna compagna): stesso salotto, poi si entra in campo;
    X  «Salta»: in 1,2 s la scena e' chiusa e la gara va avanti, senza lista;
    K  il 3D si rompe: resta la scena di prima, intera;
-   A  gli abbracci (figlio, genitori): mani e braccia appoggiate e non dentro i corpi, il bimbo salta coi gomiti piegati;
+   A  gli abbracci (figlio, genitori): mani e braccia appoggiate e non dentro i corpi, mani intere e polsi nel verso naturale nei passaggi, il bimbo salta coi gomiti piegati;
    I  infortunato con «Simula» e Q qualificazioni con «Simula»: nessuna scena.
    ROSSO window.__CPM_NO_G3246: su S niente scena (si simula in silenzio, com'era), su G la scena 2461 da sola; su A le prese spinte dentro i corpi.
    Uso: CPM_CHROME=/opt/pw-browsers/chromium node salotto-3246.mjs   (CPM_PARTE=verde|rosso · CPM_SOLO=S,G · CPM_FOTO=<cartella>) */
@@ -77,8 +77,8 @@ if (PARTE !== 'rosso') for (const C of scelti) { const O = await caso(C, {}), m 
 if (PARTE !== 'verde') for (const C of scelti.filter(c => c.k === 'S' || c.k === 'G')) { const O = await caso(C, { __CPM_NO_G3246: true }), V = O.V || {}, cade = !O.err && O.tasto === 'ok' && V.sal == null && (C.k === 'S' ? V.lista == null && O.idx === 1 : V.beats.join() === 'annuncio,lista,maglia,girone');
   console.log(riga('rosso ' + C.k, O) + ` → ${cade ? 'cade come deve (com\'era)' : 'NON cade ' + (O.err || '')}`); r = r && cade; }
 if (!SOLO || SOLO.includes('A')) { const srv = await startServer(), b = await launchBrowser();
-  for (const [ro, salta] of [[false, 'rosso'], [true, 'verde']]) if (PARTE !== salta) for (const k of ['figlio', 'genitori']) { const O = await abbracci3246(b, srv, k, ro), m = motiviAbbracci(O), cade = !O.err && m.length >= (k === 'figlio' ? 2 : 1);
-    console.log(`  ${ro ? 'rosso' : 'verde'} A · abbracci, ${k}: ${O.fondi} punti affondati${O.gomito != null ? ` · gomito ${O.gomito}° · braccio ${O.braccio} della statura` : ''} → ${ro ? (cade ? 'cade come deve' : 'NON cade ' + (O.err || '')) : m.length ? 'NO: ' + m.join(' · ') + ' · ' + O.dove.join(' · ') : 'ok'}`); if (ro) r = r && cade; else v = v && !m.length; }
+  for (const [ro, salta] of [[false, 'rosso'], [true, 'verde']]) if (PARTE !== salta) for (const k of ['figlio', 'genitori']) { const O = await abbracci3246(b, srv, k, ro), m = motiviAbbracci(O), cade = !O.err && m.length >= (k === 'figlio' ? 4 : 3);
+    console.log(`  ${ro ? 'rosso' : 'verde'} A · abbracci, ${k}: ${O.fondi} punti affondati · polso al massimo ${O.polso}° · mani cancellate ${O.tagliate}${O.gomito != null ? ` · gomito ${O.gomito}° · braccio ${O.braccio} della statura` : ''} → ${ro ? (cade ? 'cade come deve' : 'NON cade ' + (O.err || '')) : m.length ? 'NO: ' + m.join(' · ') + ' · ' + O.dove.join(' · ') : 'ok'}`); if (ro) r = r && cade; else v = v && !m.length; }
   await b.close(); srv.close(); }
 if (PARTE !== 'rosso') console.log(`VERDE: ${v ? 'PASSA' : 'NON PASSA'}`); if (PARTE !== 'verde') console.log(`ROSSO: ${r ? 'CADE come deve' : 'NON CADE'}`);
 process.exit((PARTE === 'rosso' || v) && (PARTE === 'verde' || r) ? 0 : 1);
