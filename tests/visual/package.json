@@ -584,6 +584,7 @@
     "ricevente-cross-3121": "node ricevente-cross-3121.mjs",
     "tiro-perso-3122": "node tiro-perso-3122.mjs",
     "marcatore-rete-3155": "node marcatore-rete-3155.mjs",
+    "area-finale-3156": "node area-finale-3156.mjs",
     "duello-quadro-3119": "node duello-quadro-3119.mjs",
     "compagno-camera-2971": "node compagno-camera-2971.mjs",
     "rincorsa-2638": "node rincorsa-2638.mjs",
