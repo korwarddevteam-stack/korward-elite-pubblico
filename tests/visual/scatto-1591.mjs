@@ -20,7 +20,9 @@
    [giro 1694 · PO-1921] RIPARATO: il seme 123 non da' piu' il tiro seguito dal disappunto nei primi highlight e il braccio rosso finiva
    a picco 3,91 (sotto 4): il guardiano usciva rosso sul treno. Ora al banco, una pagina per braccio: le scene CPM_SCENE (gi:azione:esito,
    default gi0 «Tiro angolato» fallito, gi8 «Tiro di potenza» fallito, di nuovo gi0) danno il cambio kick → miss sull'eroe; stessa misura
-   di prima. Misurato: verde picco 0,57 e 1113 gradi/s, rosso 4,83 e 2706. Durata ~2 minuti. */
+   di prima. Misurato: verde picco 0,57 e 1113 gradi/s, rosso 4,83 e 2706. Durata ~2 minuti.
+   [giro 3085 · PO-3312] RIPARATO: fra il calcio e il disappunto il nome del gesto ora resta vuoto per un fotogramma mentre il vecchio e' ancora in
+   corsa (peso 0,77): la sonda pretendeva il nome nel fotogramma prima e non vedeva nessun cambio. Ora conta il peso del vecchio nel fotogramma prima. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import('./lib/harness.mjs');
@@ -35,7 +37,7 @@ async function gioca(sd, rosso) {
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd; pl.position = 'Attaccante';
   await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'dusk';
     if (r) window.__CPM_NO_G1591 = window.__CPM_NO_G2314 = window.__CPM_NO_G2316 = window.__CPM_NO_G2271B = window.__CPM_NO_G2272 = 1; /* i giri 2316 e 2271 tolgono da soli una parte dello stesso scatto: nel rosso si spengono */
-    const W = window.__CPM_G1591 = { n: 0, cambi: [] }; let prev = null, act = null, gn = null, pend = null, lastJ = 0;
+    const W = window.__CPM_G1591 = { n: 0, cambi: [] }; let prev = null, act = null, gn = null, pend = null, lastJ = 0, pesoP = 0;
     const giro = () => { requestAnimationFrame(giro); try { const AV = window.__CPM_AV1029 && window.__CPM_AV1029(); if (!AV) return;
       const a = AV.find(x => x && x.proc && x.proc._isHero); if (!a || !a.root) return; const r = a.root;
       const B = r.userData._b1591 || (r.userData._b1591 = (() => { const o = {}; let sk = null; r.traverseVisible(x => { if (!sk && x.isSkinnedMesh && x.skeleton) sk = x.skeleton; }); if (sk) sk.bones.forEach(x => { if (/^(upperarm|lowerarm)_[lr]$/.test(x.name)) o[x.name] = x; }); return o; })());
@@ -46,8 +48,8 @@ async function gioca(sd, rosso) {
       if (pend) { if (pend.dopo == null) { pend.dopo = +j.toFixed(1); pend.picco = +(pend.j / Math.max(5, pend.prima, pend.dopo)).toFixed(2); }
         if (dT > 0.005) { pend.vel = Math.max(pend.vel || 0, Math.round(j / dT)); pend.seq.push(Math.round(j)); }
         if (T - pend.T >= 0.45) { W.cambi.push(pend); pend = null; } }
-      const nAct = a._gAct || null; if (nAct !== act) { if (act && gn && a._gName && (a._gw || 0) > 0.5) { if (pend) W.cambi.push(pend); pend = { da: gn, a: a._gName, j: +j.toFixed(1), prima: +lastJ.toFixed(1), T, seq: [Math.round(j)], vel: dT > 0.005 ? Math.round(j / dT) : 0 }; }; act = nAct; }
-      gn = a._gName || null; lastJ = j; } catch (e) { W.err = String(e && e.message || e); } };
+      const nAct = a._gAct || null; if (nAct !== act) { if (act && gn && a._gName && pesoP > 0.5) { if (pend) W.cambi.push(pend); pend = { da: gn, a: a._gName, j: +j.toFixed(1), prima: +lastJ.toFixed(1), T, seq: [Math.round(j)], vel: dT > 0.005 ? Math.round(j / dT) : 0 }; }; act = nAct; }
+      if (a._gName) gn = a._gName; else if ((a._gw || 0) < 0.05) gn = null; pesoP = a._gw || 0; lastJ = j; } catch (e) { W.err = String(e && e.message || e); } };
     requestAnimationFrame(giro); }, [sv, rosso]);
   await openMatch(page, srv.address().port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   const scena = () => page.evaluate(() => window.__CPM_SCENET || 0).catch(() => 0); let hl = 0, W = {};

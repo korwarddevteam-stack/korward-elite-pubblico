@@ -1311,6 +1311,22 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3311 | 26/12 | giro 3084: le schermate della carriera chiuse non restano in memoria | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
 | PO-3314 | 26/12 | giro 3087: a inizio stagione col presidente si parla davvero | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
 | PO-3315 | 26/12 | giro 3088: a ogni passo dell'apertura di stagione c'e l'immagine di cio di cui si parla | giro (treno 26/12) | FATTO — su main con la 7.999.757 (26/12) | — | — | — | — |
+| PO-3209 | 26/12 | giro 2982: esultanze con le mani dietro le orecchie e ginocchia sull'erba | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3320 | 26/12 | giro 3093: il viso grande dell'eroe resta solo quando la notizia e lui | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3321 | 26/12 | giro 3094: nelle finestre e nelle offerte si vede cio di cui si parla | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3300 | 26/12 | giro 3073: nel ritiro di giorno mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3340 | 26/12 | giro 3113: nel ritiro al tramonto mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3341 | 26/12 | giro 3114: alla festa nello spogliatoio mani e braccia hanno il colore del viso | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3312 | 26/12 | giro 3085: prove riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.758 (26/12) | — | — | — | — |
+| PO-3266 | 26/12 | giro 3039: il gioco in due file: Home a freddo da 9,7 a 5,4 s | giro (treno 26/12) | FATTO — su main con la 7.999.759 (26/12) | — | — | — | — |
+| PO-3267 | 26/12 | giro 3040: i caratteri in un file a parte, pagina da 269 a 40 KB | giro (treno 26/12) | FATTO — su main con la 7.999.759 (26/12) | — | — | — | — |
+| PO-3335 | 26/12 | giro 3108: spogliatoio e festa: passi naturali, tutti guardano in macchina | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3339 | 26/12 | giro 3112: zona mista: il giornalista tende il braccio col polso dritto | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3350 | 26/12 | giro 3123: chi parla da seduto tiene le gambe raccolte | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3342 | 26/12 | giro 3115: la cornice sulla scrivania non attraversa il braccio del mister | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3343 | 26/12 | giro 3116: volti gia pronti alla firma, in zona mista e agli autografi | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3344 | 26/12 | giro 3117: tifosi del ritiro con le gambe intere | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
+| PO-3258 | 26/12 | giro 3031: prove di tiri e ripresa riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.760 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

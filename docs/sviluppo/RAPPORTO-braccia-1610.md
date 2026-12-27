@@ -978,3 +978,24 @@ Antonio, guardando il video della campagna: «Occhio a braccia e mani, sembra of
 - Rossi che ci sono anche senza questo giro: `abbraccio-2676` (mano del compagno -0,08), `vita-2677` (sguardo dei compagni 39 con la bandiera spenta, soglia 35; piedi), `fiato-2683` (nessuna clip da giudicare).
 - Instabili: `abbraccio-1279` badge_tap (dipende da quali compagni arrivano: verde 4 volte su 6 qui, 5 su 8 sulla versione online, dove arriva a 0,45), `abbraccio-raccordo-2688` (il braccio rosso 2689 non e' caduto; il verde e' 0 e 0).
 - Non girati: gate completo, partita-vera.
+
+## Giri 2982-2983 · PO-3209, PO-3210 (Antonio 26/12 «Spingi di più … cura le scene 3d»)
+- Tutte le esultanze del catalogo riguardate da vicino, di notte, con la pesca imposta. A posto: braccia al cielo, corsa verso i compagni, corsa lunga, corsa sotto la curva, aeroplano, stemma, applauso, contenuta, pugni.
+- **2982, mani alle orecchie**: le mani stavano larghe e davanti al viso (punta delle dita fino a 49 cm dal centro della testa). Ora sono dietro le orecchie, dita in su, 18 cm al massimo. `_orecchie2982`, rosso `__CPM_NO_G2982`.
+- **2983, scivolata sulle ginocchia**: il riferimento a terra si prendeva al primo fotogramma del gesto, dentro la corsa coi piedi staccati (0,194): ginocchia a 13-15 cm dal prato. Ora la pelle tocca (da -0,3 a +2 cm). Rosso `__CPM_NO_G2983`.
+- Guardiano `esultanza-vicino-2982` (e `:rosso`). Verdi: ginocchia-1406, esultanze-577, aereo-2381, spalle-2680, applauso-1582, cielo-1583, pugni-2981, mappa-unica, test:logic 81/0. Rosso anche senza questi giri: il braccio rosso di scivolata-2684 (3,43 s). Non girati: gate completo, partita-vera.
+
+## Giri 3108-3111 (PO-3335-3338) · spogliatoio e festa visti da vicino
+Antonio 26/12 23:54 «cura le scene 3d». Filmate a passi di mezzo secondo tutte le versioni dello spogliatoio (mister, cerchio, capitano), della festa (secchio, cerchio, selfie) e la premiazione (a posto).
+- **3108** passo di chi cammina: 83 cm fra le caviglie alla velocità di una stanza, sembravano affondi. `_passoCorto3108` (src/16): gambe al 70% verso la posa in piedi, bacino +2,8 cm perché le suole restino a terra; ora 66 cm, piede d'appoggio 0,13 m/s. Rosso `__CPM_NO_G3108`.
+- **3109** chi posa il secchio, e chi ondeggiava le braccia, nella foto applaude: prima un braccio di traverso o la mano davanti al viso. Rosso `__CPM_NO_G3109`.
+- **3110-3111** sguardi: il festeggiato guarda davanti a sé finché l'acqua non lo tocca (36 → 2 gradi); nel selfie e nella foto i compagni guardano l'obiettivo (peggiore 77 → 31 gradi). Rosso `__CPM_NO_G3110`.
+- Guardiano `spogliatoio-vicino-3108` (+ `:rosso`), riga src/16.
+- Bracci rossi aggiornati (il verde non cambia): `fluidita-2224` spogliatoio (+3108), `gavettone-887` acqua (+3110).
+- Rossi già sulla base (rifatti sulla versione senza questi giri): `festa-1616` (tre motivi, il braccio che sfiora il secchio balla fra 1 e 6 cm da un giro all'altro). `gavettone-895`: verde passa, il suo secondo rosso (`rosso1500`) è cieco; non rifatto sulla base. Non girati: gate completo, partita-vera.
+
+## Giri 3112 e 3123 (PO-3339 e PO-3350) · zona mista e colloquio col mental coach
+Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala stampa.
+- **3112** zona mista: col braccio lungo il giusto (giro 2977) la mano del giornalista era rimasta al posto di prima, gomito 111 gradi e polso piegato di 37-41. Ora il braccio si tende: gomito ~133, polso ~22. Rosso `__CPM_NO_G3112`. `zona-mista-2048` (era rosso dal 2977): la fascia dell'omero segue la misura nuova (0,13-0,165 della statura), quella del polso non cambia; `orlo-2049` di nuovo verde.
+- **3123** mental coach: ginocchia in fuori 14 → 5 gradi, piede 25 → 7 (`_strette3123`, prima di posare le mani; vale per chiunque si sieda nelle scene di `StaffStage2576`, notte, riunione e mercato compresi); via il lembo strappato dei pantaloni sul fianco (`_seduta2804`) e il piede della sedia che bucava il sedile. Rosso `__CPM_NO_G3123`, guardiano `gambe-sedute-3123`.
+- Guardiani aggiornati: `seduti-2902` (il suo rosso con le gambe di prima, il riquadro guardava quella coscia), `grembo-2869` (giudica la stoffa a gambe aperte, il caso in cui si vede: a gambe raccolte restano pochi punti di bordo).
