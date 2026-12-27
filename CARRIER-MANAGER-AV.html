@@ -32833,7 +32833,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        if(starN){for(let si=0;si<starN;si++){const a=-Math.PI/2+si*(6.283/starN);_star172(Math.cos(a)*385,Math.sin(a)*385,30,starCol);}}
        const _vg=c2.createRadialGradient(0,0,30,0,0,320);_vg.addColorStop(0,"rgba(5,8,18,0.55)");_vg.addColorStop(1,"rgba(5,8,18,0)");c2.fillStyle=_vg;c2.fillRect(-476,-476,952,952);
        c2.restore();};
-     const _isEuroNat172=/europeo/i.test(_compLbl),_isMondo172=/mondiale/i.test(_compLbl),_isNations172=/coppa delle nazioni/i.test(_compLbl),_isNatAmich172=_lk2==="nation"&&!_isEuroNat172&&!_isMondo172&&!_isNations172;
+     const _qualDisco=/qualif/i.test(_compLbl)&&!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF);/* [qualificazioni 27/12] la qualificazione non ha il disco della fase finale */const _isEuroNat172=!_qualDisco&&/europeo/i.test(_compLbl),_isMondo172=!_qualDisco&&/mondiale/i.test(_compLbl),_isNations172=/coppa delle nazioni/i.test(_compLbl),_isNatAmich172=_lk2==="nation"&&!_isEuroNat172&&!_isMondo172&&!_isNations172;
      const _isUCL172=/champions/i.test(_compLbl),_isUEL172=/europa cup/i.test(_compLbl),_isUECL172=/conference/i.test(_compLbl);
      const _flagCols158=flagColsOf(homeClub?.nat);
      if(_isEuroNat172){_discBrand172("#1b4fc0","#0c2a72",_emc,12,"#f5c542",false);}
@@ -56615,7 +56615,7 @@ function marcatori1986(ev,eroeCasa,eroe,fino){const sx=[],dx=[];const _f=fino==n
 function Intervallo1986({d,isNarrow,occ}){const fermo=riduciScossa909();
   const lato=(t,lista,dx)=>{const c=(t&&(t.col||t.c))||"#2563eb";return(<div style={{flex:1,minWidth:0,background:c,color:inkSu945(c),padding:"4px 8px",textAlign:dx?"right":"left",fontSize:(typeof window!=='undefined'&&window.__CPM_NO_G1986B)?FS.small:FS.body,fontWeight:700,lineHeight:1.25,minHeight:18,...bordoStriscia1985(c,t&&(t.col2||t.c2))}}>{lista.length?lista.map((x,i)=><div key={i} style={{whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>⚽ {x}</div>):<div style={{opacity:0.75}}>—</div>}</div>);};
   const nome=(t,dx)=><NomeSquadra182 as="div" adatta team={t} fb="Squadra" style={{flex:1,minWidth:0,color:"#ffffff",fontWeight:800,fontSize:FS.bodyLg,textTransform:"uppercase",letterSpacing:.5,textAlign:dx?"right":"left"}}/>;
-  return(<div data-cpm="intervallo1986" style={{position:"absolute",left:isNarrow?10:"50%",right:isNarrow?10:"auto",width:isNarrow?"auto":520,marginLeft:isNarrow?0:-260,top:"18%",zIndex:22,pointerEvents:"none",fontFamily:FONT_TV,animation:(fermo?"ht1986f":"ht1986")+" 5s cubic-bezier(.16,.9,.3,1) both"}}>
+  return(<div data-cpm="intervallo1986" style={{position:"absolute",left:isNarrow?10:"50%",right:isNarrow?10:"auto",width:isNarrow?"auto":520,marginLeft:isNarrow?0:-260,top:"18%",zIndex:22,pointerEvents:"none",fontFamily:FONT_TV,animation:(fermo?"ht1986f":"ht1986")+" "+((d.dur||5000)/1000)+"s cubic-bezier(.16,.9,.3,1) both"}}>
     <style>{"@keyframes ht1986{0%{opacity:0;transform:translateY(-14px)}8%,90%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}@keyframes ht1986f{0%{opacity:0}6%,90%{opacity:1}100%{opacity:0}}"}</style>
     <div style={{overflow:"hidden",borderRadius:RAD.sm,boxShadow:"0 10px 28px rgba(0,0,0,0.55)",border:"1px solid rgba(255,255,255,0.16)"}}>
       <div data-cpm="intervallo1986-titolo" data-occ2411={occ?occ.k:undefined} style={{background:occ?occ.col:TINTE.oro,color:occ?inkSu945(occ.col):TINTE.bg,textAlign:"center",fontSize:FS.small,fontWeight:800,letterSpacing:2,padding:"3px 0"}}>{occ?(occ.t.toUpperCase()+" · "):""}FINE PRIMO TEMPO</div>{/* [giro 2411] la fascia dell'intervallo nel colore dell'occasione */}
@@ -57850,7 +57850,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     setTimeout(()=>setSovra1987(x=>(x&&x.key===key)?null:x),4600);}catch(_e){}};
   if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_SOVRA2750=_sovra1987;/* [giro 2750] solo banco: il guardiano lancia una linguetta quando vuole */
   useEffect(()=>{/* [giro 2750] finita la scelta, la linguetta rimasta in attesa scende (in campo, non sopra la carta) */if(_HL2750.test(phase)||phase==='ended')return;const q=att2750.current;if(!q)return;att2750.current=null;const t=setTimeout(()=>_sovra1987(q.k,q.nome,q.mio,q.min),700);return()=>clearTimeout(t);},[phase]);
-  const [ht1986,setHt1986]=useState(null);const mEv1986=useRef([]);useEffect(()=>{mEv1986.current=matchEvents;},[matchEvents]);/* [giro 1986] grafica dell'intervallo */
+  const [ht1986,setHt1986]=useState(null);const htFinoRef=useRef(0);/* [qualificazioni 27/12] fin quando la grafica dell'intervallo e' a schermo */const mEv1986=useRef([]);useEffect(()=>{mEv1986.current=matchEvents;},[matchEvents]);/* [giro 1986] grafica dell'intervallo */
   // [6.5.0 R2-residuo] LEDGER UNICO degli eventi partita: unica via di scrittura del match-event feed.
   //   Applica in UN SOLO posto il clamp MONOTÒNO del minuto (mai a ritroso / mai collisione) + cap 90' + slice(-12).
   //   Prima 6 siti duplicavano la logica con semantiche diverse (handleAction/handleRigore monotòni; bgMicro con
@@ -61678,7 +61678,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
           const _i2004=(typeof window!=='undefined'&&window.__CPM_NO_G2004)?0:(Math.abs(hashStr("ht2004"+_sm819()))%4);
           addCom(["⏸️ Duplice fischio: squadre negli spogliatoi.","⏸️ Finisce il primo tempo: si va al riposo.","⏸️ L'arbitro manda tutti negli spogliatoi: è l'intervallo.","⏸️ Fine del primo tempo: squadre verso il tunnel."][_i2004],"#93c5fd",45);
           if(!_no1986()){try{const _eC=isMatchHome!==false,_sc=scoreRef.current;const _M=marcatori1986(mEv1986.current,_eC,_surnBG(player.name||""));let _st=null;try{const _T=motoreRef.current&&motoreRef.current.tabellino&&motoreRef.current.tabellino();if(_T){const _O=ordineTabellino280(_T,isMatchHome!==false);_st={ps:_O.sx.possesso|0,pd:_O.dx.possesso|0,ts:_O.sx.tiri|0,td:_O.dx.tiri|0};}}catch(_e){}
-            const _d={key:Date.now(),sx:homeTeamObj,dx:awayTeamObj,gs:(_eC?_sc.home:_sc.away)|0,gd:(_eC?_sc.away:_sc.home)|0,/* il punteggio della partita e' dal lato dell'eroe (home = la sua squadra): la grafica va nel verso della barra */ms:_M.sx,md:_M.dx,st:_st};setHt1986(_d);try{if(typeof window!=='undefined')window.__CPM_HT1986={gs:_d.gs,gd:_d.gd,ms:_d.ms,md:_d.md,st:_st};}catch(_e){}setTimeout(()=>setHt1986(x=>(x&&x.key===_d.key)?null:x),5200);}catch(_e1986){}}/* [giro 1986] */
+            const _d={key:Date.now(),sx:homeTeamObj,dx:awayTeamObj,gs:(_eC?_sc.home:_sc.away)|0,gd:(_eC?_sc.away:_sc.home)|0,/* il punteggio della partita e' dal lato dell'eroe (home = la sua squadra): la grafica va nel verso della barra */ms:_M.sx,md:_M.dx,st:_st};/* [qualificazioni 27/12 · foto di Antonio: «Fine primo tempo 1-0» ancora sul campo al 59'] la fascia durava sempre 5 s: a 2x il gioco era ripreso da meta', nei soli salienti (140 ms al minuto) erano passati 30 minuti. Ora dura quanto la ripresa dal centro alla velocita' scelta, e nei salienti i minuti aspettano che se ne vada. Rosso __CPM_NO_GQUALIF */if(!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF)){_d.dur=_solo166?1800:Math.min(5000,Math.round(2.8*MATCH_TICK_MS/(matchSpeed||1)));htFinoRef.current=_solo166?performance.now()+_d.dur+80:0;}setHt1986(_d);try{if(typeof window!=='undefined')window.__CPM_HT1986={gs:_d.gs,gd:_d.gd,ms:_d.ms,md:_d.md,st:_st};}catch(_e){}setTimeout(()=>setHt1986(x=>(x&&x.key===_d.key)?null:x),(_d.dur||5000)+(_d.dur?40:200));}catch(_e1986){}}/* [giro 1986] */
           addCoach(_htD77>0?"⏸️ «Siamo in vantaggio — testa dritta nel secondo!»":_htD77<0?"⏸️ «Reagiamo nel secondo tempo — ci crediamo!»":"⏸️ «Tutto ancora aperto — il gol cambia tutto.»",45);/* [7.532.0 NO540] l'evento resta in telecronaca, il DISCORSO e' del mister */
           /* [giro 2250 PO-2477, test critico 24/12] «L'energia scende e non risale mai, neanche all'intervallo»: ogni giocata toglie 12,8 punti in media e dopo ~6 scene la barra e'
              rossa. All'intervallo si recuperano 25 punti (senza superare 100), con una riga che lo dice. Rosso __CPM_NO_G2250 = come prima. */
@@ -65352,7 +65352,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
        Ora un minuto dura PASSO2989 ms: il campo si vede correre in avanti fino al momento dopo. Stessi battiti, stesso ordine. Rosso __CPM_NO_G2989. */
     const _g2989=!(typeof window!=='undefined'&&window.__CPM_NO_G2989),_passo2986=()=>((_g2986()&&(clockRef.current|0)-passa2986.current.m0<LENTI2986)?(_g2986b()?PASSOB2986:PASSOL2986):PASSO2989)/_SUB898;let _u2989=performance.now();
     const _lotto166=()=>{const _t0=performance.now();let _n=0,_tetto=_max513;
-      if(_g2989){if(_CUT471&&_CUT471.at&&_t0<_CUT471.at+(_CUT471.dur||0)+80){_u2989=_t0;return;}/* i minuti aspettano che lo stacco nero si apra: prima un tratto corto passava tutto sotto il nero e il campo non compariva mai */const _msB2989=_passo2986(),_k=Math.floor((_t0-_u2989)/_msB2989);if(_k<1)return;_u2989=_k>_SUB898?_t0:_u2989+_k*_msB2989;/* mai recuperare piu' di un minuto: dopo un avviso o una pausa si riparte piano */_tetto=Math.min(_max513,_k,_SUB898);}
+      if(htFinoRef.current&&_t0<htFinoRef.current){_u2989=_t0;return;}/* [qualificazioni 27/12] */if(_g2989){if(_CUT471&&_CUT471.at&&_t0<_CUT471.at+(_CUT471.dur||0)+80){_u2989=_t0;return;}/* i minuti aspettano che lo stacco nero si apra: prima un tratto corto passava tutto sotto il nero e il campo non compariva mai */const _msB2989=_passo2986(),_k=Math.floor((_t0-_u2989)/_msB2989);if(_k<1)return;_u2989=_k>_SUB898?_t0:_u2989+_k*_msB2989;/* mai recuperare piu' di un minuto: dopo un avviso o una pausa si riparte piano */_tetto=Math.min(_max513,_k,_SUB898);}
       if(golFino173Ref.current){if(_t0<golFino173Ref.current)return;golFino173Ref.current=0;setGolAvv173(null);}/* [giro 173] l'avviso sul gol: si aspetta, poi si riparte */
       if(_g253&&benchStart&&onBenchRef.current&&!subbedOffRef.current&&(clockRef.current|0)>=(((_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_BENCH_MIN)||benchMinRef226.current)|0))return;/* [giro 253] al minuto d'ingresso la cronaca veloce aspetta la sostituzione */
       while(_vivo166&&phaseRef.current==="playing"&&_n<_tetto&&(performance.now()-_t0)<12&&!(_g253&&benchStart&&onBenchRef.current&&!subbedOffRef.current&&(clockRef.current|0)>=(((_CPM_TEST&&typeof window!=="undefined"&&window.__CPM_BENCH_MIN)||benchMinRef226.current)|0))){ReactDOM.flushSync(_batt166);_n++;if(!(typeof window!=='undefined'&&window.__CPM_NO_G2300)&&_d2199.bpN!=null){ballPosRef.current=_d2199.bpN;_d2199.bpN=null;}/* [giro 2300] vedi sotto */
@@ -67449,7 +67449,15 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _formIt=r=>r==="W"?"V":r==="D"?"N":"P";/* [7.922 · uniformita'] La striscia della forma della pre-partita scriveva W/D/L in inglese mentre il cruscotto (7.921) scrive V/N/P: due lingue per la stessa cosa, nello stesso gioco. La lettera si traduce qui, al disegno — il dato resta W/D/L per tutto il codice che lo usa. */
   // [6.88.0 collaudo PO «per ogni competizione, colore diverso anziché tutto verde»] identità COLORE per
   //   competizione — consumata da tappeto 3D a centrocampo (anello+tagline), pannello walkout e post-partita.
-  const _compCol=context==="cup"?"#f59e0b"
+  /* [qualificazioni 27/12 · Antonio 27/12 «Non è il mondiale, ma le qualificazioni mondiali»] LA QUALIFICAZIONE HA IL SUO NOME, ovunque e in forma
+     corta («Qualif. Mondiale», sta anche col testo grande): sia quella delle soste (contesto "national", voce di calendario con q440) sia
+     il girone "euroMondiale_qualif". Non usa il nome, il colore o il disco della fase finale. Rosso __CPM_NO_GQUALIF = come prima. */
+  const _gQualif=!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF);
+  const _sosta27=(_gQualif&&context==="national")?((player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440)||null):null;
+  const _qualif27=!_gQualif?null:context==="euroMondiale_qualif"?((player.euroMondiale?.type==="Mondiale")?"Mondiale":"Europeo")
+    :_sosta27?((/Qualificazioni (Mondiale|Europeo)/.exec(_sosta27.competition||"")||[])[1]||(player.cammino440&&player.cammino440.tipo)||"Europeo"):null;
+  const _gior27=_sosta27?((/giornata (\d+) di (\d+)/.exec(_sosta27.competition||"")||null)):null;
+  const _compCol=_qualif27?"#38bdf8":context==="cup"?"#f59e0b"
     :(context==="euro_group"||context==="euro_ko")?(({UCL:"#60a5fa",UEL:"#fb923c",UECL:"#a78bfa"})[player.euro?.competition]||"#60a5fa")
     :((context||"").indexOf("euroMondiale")>=0)?((player.euroMondiale?.type==="Mondiale")?"#fbbf24":"#818cf8")
     :context==="nationsCup"?"#2dd4bf"
@@ -67466,7 +67474,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      tier-aware: seconda divisione (lato basso di LEAGUE_PAIRS) → «Coppa Nazionale <Lega>» (il campo DATI competition
      resta "Coppa Nazionale" per il matching — qui cambia solo l'etichetta mostrata) */
   const _cupDisp=(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(pr=>pr[1]===(player.club?.lg)))?`Coppa Nazionale ${player.club.lg}`:"Coppa Nazionale";
-  const _compLabel=isNatCtx?((context||"").indexOf("euroMondiale")>=0?((context==="euroMondiale_qualif"?"Qualif. ":"")+((player.euroMondiale?.type==="Mondiale")?"Mondiale":"Europeo")):context==="nationsCup"?"Coppa delle Nazioni":"Nazionale")/* [6.47.0] nationsCup → etichetta specifica */
+  const _compLabel=_qualif27?"Qualif. "+_qualif27:isNatCtx?((context||"").indexOf("euroMondiale")>=0?((context==="euroMondiale_qualif"?"Qualif. ":"")+((player.euroMondiale?.type==="Mondiale")?"Mondiale":"Europeo")):context==="nationsCup"?"Coppa delle Nazioni":"Nazionale")/* [6.47.0] nationsCup → etichetta specifica */
     :context==="cup"?_cupDisp
     :(context==="euro_group"||context==="euro_ko")?({UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"}[player.euro?.competition]||"Coppa Continentale")
     :(player.club?.lg||(player.club?.isU18||context==="trial"?"Primavera":"Campionato"));
@@ -67496,14 +67504,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          cadevano nel ramo Europeo/Mondiale qui sotto (isNatCtx) appena il salvataggio portava un torneo GIA' CHIUSO (phase «done»,
          koPhase null) → «NAZIONALE · FASE A ELIMINAZIONE» sul giornale. L'amichevole ha la sua fase; la Coppa delle Nazioni va al suo ramo. */
       const _q440=(player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440);/* [PO-440] la gara della sosta e' una qualificazione */
-      _tvComp={phase:_q440?_q440.competition:"Amichevole internazionale",pts:null,played:0,form:[]};
+      _tvComp={phase:_q440?(_gior27?"Giornata "+_gior27[1]+" di "+_gior27[2]:_q440.competition):"Amichevole internazionale",pts:null,played:0,form:[]};
     } else if(isNatCtx&&player.euroMondiale&&(context!=="nationsCup"||(typeof window!=='undefined'&&window.__CPM_NO_GIORN244))){
       // [6.56.0 collaudo PO «le statistiche pre partita non sono veritiere»] il cammino contava SOLO le gare del
       //   girone → in FINALE mostrava «3 gare · WWW» ignorando i turni KO (ottavi/quarti/semifinale) già vinti.
       //   Ora somma girone + KO (le qualificazioni non hanno record per-gara → non conteggiabili).
       const em=player.euroMondiale,gr=em.groupResults||em.groupMatches||[],kr=em.koResults||[];
       const _allNat=[...gr,...kr];const form=_allNat.map(r=>r.won?"W":r.drew?"D":"L").slice(-5);
-      _tvComp={phase:em.phase==="qualificazioni"?`Qualificazioni · Gara ${(em.qualMatchIdx||0)+1}`:em.phase==="group"?`Fase a gironi · Giornata ${(em.groupMatchIdx||0)+1}/${(em.groupOpponents||[]).length||3}`:(EM_KO_LABEL[em.koPhase]||"Fase a eliminazione"),pts:em.phase==="group"?(em.groupPts||0):null,played:_allNat.length,form};
+      _tvComp={phase:em.phase==="qualificazioni"?`${_gQualif?"":"Qualificazioni · "}Gara ${(em.qualMatchIdx||0)+1}`:em.phase==="group"?`Fase a gironi · Giornata ${(em.groupMatchIdx||0)+1}/${(em.groupOpponents||[]).length||3}`:(EM_KO_LABEL[em.koPhase]||"Fase a eliminazione"),pts:em.phase==="group"?(em.groupPts||0):null,played:_allNat.length,form};
     } else if(context==="nationsCup"&&player.nationsCupQueue){
       // [7.72.2 collaudo PO «nel cammino diceva sempre esordio, e non specificava la FINALE»] la Coppa delle Nazioni
       //   cadeva nel fallback (played:0 → «Esordio» sempre; phase=nome competizione → «... · ...» duplicato). Ora ramo
@@ -67553,7 +67561,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       if(_sp&&!_diag49){try{window.__CPM_SPIA_G=_sp.trim();}catch(_e){}}
       return `Giornata ${cur.matchday} di ${lg.length}${_diag49?_sp:""}`;}
     if(context==="trial")return null;
-    if(context==="national"){const _q440=(player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440);return _q440?_q440.competition:"Amichevole internazionale";}/* [7.72.2] nationsCup: cade su _tvComp.phase (13798) → «Fase a gironi · Giornata N/3» o «Finale» (prima leggeva player.nationsCup inesistente → sempre «Giornata 1 di 3») */
+    if(context==="national"){const _q440=(player.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(player.week||1)&&m.q440);return _q440?(_gior27?"Giornata "+_gior27[1]+" di "+_gior27[2]:_q440.competition):"Amichevole internazionale";}/* [7.72.2] nationsCup: cade su _tvComp.phase (13798) → «Fase a gironi · Giornata N/3» o «Finale» (prima leggeva player.nationsCup inesistente → sempre «Giornata 1 di 3») */
     return(_tvComp&&_tvComp.phase&&_tvComp.phase!==_compLabel)?((typeof window!=="undefined"&&window.__CPM_NO_G1120)?_tvComp.phase:String(_tvComp.phase).replace(/Giornata (\d+)\/(\d+)$/,"Giornata $1 di $2")/* [giro 1120 · PO-1350] come il club: «Giornata 1 di 3», non «1/3». Rosso __CPM_NO_G1120 */):null;
   }catch(_e){return null;}})();
 
@@ -67586,7 +67594,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(phase==="walkout")return _n1439?"In campo":"Ingresso in campo";/* [giro 1439 · PO-1666] a 360 col testo al 130% «INGRESSO IN …» era tagliato (149 px in 118) */
     if(phase==="ceremony")return(ceremony&&ceremony.light&&!(typeof window!=='undefined'&&window.__CPM_NO_FESTA3D47))?"Fine partita":"Premiazione";/* [7.999.47] la festa leggera non premia nessuno */
     if(phase==="ended")return"Fine partita";
-    const _lbl=isNatCtx?((context||"").indexOf("euroMondiale")>=0?("🌍 "+((player.euroMondiale?.type)||"Mondiale")):"🌍 Nazionale"):(context==="euro_group"||context==="euro_ko"||context==="euro")?{UCL:"⭐ "+EURO_SIGLA.UCL,UEL:"🌍 "+EURO_SIGLA.UEL,UECL:"🌍 "+EURO_SIGLA.UECL}[player.euro?.competition||"UCL"]||"🌍 Europa":context==="cup"?"🏆 Coppa":(((player.leagueOverrides||{})[player.club?.id])||player.club?.lg||homeTeamObj?.lg||"Campionato");
+    const _lbl=_qualif27?"🌍 Qualif. "+_qualif27:(_gQualif&&context==="nationsCup")?"🌍 Coppa Nazioni":(_gQualif&&context==="national")?"🌍 Amichevole":isNatCtx?((context||"").indexOf("euroMondiale")>=0?("🌍 "+((player.euroMondiale?.type)||"Mondiale")):"🌍 Nazionale"):(context==="euro_group"||context==="euro_ko"||context==="euro")?{UCL:"⭐ "+EURO_SIGLA.UCL,UEL:"🌍 "+EURO_SIGLA.UEL,UECL:"🌍 "+EURO_SIGLA.UECL}[player.euro?.competition||"UCL"]||"🌍 Europa":context==="cup"?"🏆 Coppa":(((player.leagueOverrides||{})[player.club?.id])||player.club?.lg||homeTeamObj?.lg||"Campionato");
     return _lbl;
   })();/* stessa IIFE di prima (7.170.0), solo spostata qui per essere condivisa dai due markup della barra (vecchio e nuovo) */
   /* [giro 2077 / PO-2304 «un messaggio alla volta sul campo», coordinatore 24/12 dopo la foto di Antonio «troppa accozaglia»] REGIA DEI MESSAGGI.
@@ -68451,7 +68459,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div style={{fontSize:isNarrow?28:40,fontWeight:900,color:pressureCinema.col,letterSpacing:4,animation:"pressureDrop 1.8s ease-out forwards",textShadow:`0 0 24px ${pressureCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.5)"}}>{pressureCinema.text}</div>
               </div>}
               {sovra1987&&!_no1987()&&!_big2077/* [giro 2077] */&&(_no2750()||!_HL2750.test(phase))/* [giro 2750] */&&(()=>{const _mt=isMatchHome===false?awayTeamObj:homeTeamObj,_lt=isMatchHome===false?homeTeamObj:awayTeamObj;const _sxH=!_swap893;/* la squadra di casa sta a sinistra fino al 45' */if(_F2794()&&vis204&&phase==="playing")return null;/* le scritte del calcio piazzato stanno nello stesso punto */const _isH=sovra1987.mio?(isMatchHome!==false):(isMatchHome===false);return <Sovra1987 key={"sv"+sovra1987.key} d={{...sovra1987,team:sovra1987.mio?_mt:_lt,dx:_isH!==_sxH,punti:((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`}}/>;})()}{/* [giro 1987] */}
-              {rec2009&&!(phase==="ceremony"&&_F2794())&&!_no2009()&&!_big2077/* [giro 2077] */&&<Recupero2009 key={"rc"+rec2009.key} n={rec2009.n}/>}{/* [giro 2009] */}{ht1986&&!_no1986()&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow} occ={_occ2408}/>}{/* [giro 1986] */}
+              {rec2009&&!(phase==="ceremony"&&_F2794())&&!_no2009()&&!_big2077/* [giro 2077] */&&<Recupero2009 key={"rc"+rec2009.key} n={rec2009.n}/>}{/* [giro 2009] */}{ht1986&&!_no1986()&&!(ht1986.dur&&String(phase).indexOf("hl_")===0)/* [qualificazioni 27/12] mai sopra un'azione */&&<Intervallo1986 key={"ht"+ht1986.key} d={ht1986} isNarrow={isNarrow} occ={_occ2408}/>}{/* [giro 1986] */}
               {goalCinema&&!_no1704()&&!(typeof window!=="undefined"&&window.__CPM_NO_G99D9)&&<GraficaGol1704 key={"tv"+goalCinema.key} g={{...goalCinema,eroe:_surnBG(player.name||"")}} team={isMatchHome===false?awayTeamObj:homeTeamObj} punti={((isMatchHome===false)!==!!_swap893)?`${score.away}–${score.home}`:`${score.home}–${score.away}`/* nello stesso verso della barra, che dal 46' si specchia */} minuto={clock} isNarrow={isNarrow}/>}
               {goalCinema&&(_no1704()||(typeof window!=="undefined"&&window.__CPM_NO_G99D9))&&<div key={goalCinema.key} style={{position:"absolute",inset:0,zIndex:22,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:riduciScossa909()?"none":`goalShake 0.55s ease-out`}}>
                 {(typeof window!=="undefined"&&window.__CPM_NO_G99D9)?<div style={{fontSize:isNarrow?38:52,fontWeight:900,color:goalCinema.col,letterSpacing:6,animation:"goalDrop 2.6s ease-out forwards",textShadow:`0 0 30px ${goalCinema.col},0 0 60px ${goalCinema.col}`,fontStyle:"italic",WebkitTextStroke:"1px rgba(255,255,255,0.6)"}}>{goalCinema.text}</div>
@@ -70168,6 +70176,10 @@ function _sigla1360(n){const w=String(n||"").replace(/[^A-Za-z\u00C0-\u017F0-9 ]
   if(!w.length)return "C";if(w.length===1)return w[0].slice(0,3).toUpperCase();return w.slice(0,3).map(x=>/^\d+$/.test(x)?x:x[0]).join("").toUpperCase();}
 /* la competizione di una partita, dal contesto: nome come in partita (src/15 _compLabel), sigla, colore e forma dell'emblema */
 function compIntervista1360(player,context){try{if(!_g1360())return null;const p=player||{},cx=String(context||"");
+  /* [qualificazioni 27/12] la qualificazione (girone o sosta) ha il suo nome e non il logo della fase finale. Rosso __CPM_NO_GQUALIF */
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF)){let t=cx==="euroMondiale_qualif"?((p.euroMondiale&&p.euroMondiale.type)==="Mondiale"?"Mondiale":"Europeo"):null;
+    if(cx==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&m.q440&&m.week===(p.week||1));if(md)t=(/Qualificazioni (Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||"Europeo";}
+    if(t)return {nome:"Qualificazioni "+t,sigla:t==="Mondiale"?"Q·MND":"Q·EUR",col:"#3b3f8f",tipo:"nazioni"};}
   if(/^euroMondiale/.test(cx)){const mo=(p.euroMondiale&&p.euroMondiale.type)==="Mondiale";const nome=(cx==="euroMondiale_qualif"?"Qualificazioni ":"")+(mo?"Mondiale":"Europeo");
     return {nome,sigla:mo?"MND":"EURO",col:mo?"#f5c542":"#1b4fc0",tipo:mo?"mondiale":"europeo"};}
   if(cx==="nationsCup")return {nome:"Coppa delle Nazioni",sigla:"CdN",col:"#12756d",tipo:"nazioni"};
