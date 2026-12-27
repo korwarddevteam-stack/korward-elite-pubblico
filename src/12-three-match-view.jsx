@@ -19277,8 +19277,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 3266 PO-3493, rosso __CPM_NO_G3266, guardiano coro-2125] CHI ARRIVA DAVANTI GIRA DI FIANCO, NON TAGLIA. MISURATO (gol all'intensita' 3, gi0, gi44, gi64):
                  il compagno arrivato fra l'eroe e la camera andava dritto al suo posto passando a 0,5-1 u davanti al viso per 0,25-0,5 s; se il posto era dall'altra parte la spinta
                  attorno all'eroe lo faceva passare proprio davanti (da -22 a +53 gradi). Ora, finche' e' a meno di 70 gradi dalla retta eroe-camera, gira largo a 1,1 u dal SUO lato. */
-              if(_h2112&&!_mini2373&&_d<2.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3266)){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_q=Math.atan2(pp.mesh.position.x-hero.position.x,pp.mesh.position.z-hero.position.z)-_a0,_rel=Math.atan2(Math.sin(_q),Math.cos(_q));
-                if(Math.abs(_rel)<1.22){const _sa=_a0+(Math.sign(_rel)||1)*(Math.abs(_rel)+0.9);_tx=hero.position.x+1.1*Math.sin(_sa);_tz=hero.position.z+1.1*Math.cos(_sa);}}
+              if(_h2112&&!_mini2373&&_d<5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3266)){const _a0=Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z),_q=Math.atan2(pp.mesh.position.x-hero.position.x,pp.mesh.position.z-hero.position.z)-_a0,_rel=Math.atan2(Math.sin(_q),Math.cos(_q));
+                if(Math.abs(_rel)<1.22){const _sa=_a0+(Math.sign(_rel)||1)*(Math.abs(_rel)+0.9);const _r66=_d>1.6?1.4:_d>0.9?1.1:0.55;/* da 5 u, non da 2,5: a 6-7 u/s l'inerzia lo portava dentro lo stesso; chi e' gia' accanto (spinto davanti da un altro) scivola al fianco senza riallontanarsi */_tx=hero.position.x+_r66*Math.sin(_sa);_tz=hero.position.z+_r66*Math.cos(_sa);}}
               /* [giro 2373] nel gol normale l'esultanza dura 2,2-2,8 s e la regia stringe sull'eroe girandogli attorno (misurato seme 1 scena 1: camera da 23
                  a 32 e poi a 4,5 u, asse che ruota di oltre 90 gradi): posti e giro largo del coro, fissati sulla camera, facevano girare i compagni
                  attorno all'eroe o li lasciavano fermi davanti a lui. Qui il compagno va dritto accanto all'eroe dal SUO lato (lato fissato al primo
@@ -25490,6 +25490,12 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
              bacino, e fra lui a terra e un altro cede l'altro. */
           const _H30=sr.current._presa1022,_y=(_c&&a._b96&&!_no28())?a._b96:(a._isGk&&_H30&&_H30.h30&&_H30.m===a.proc)?[0,0]/* [giro 2030] chi passa accanto al portiere col pallone in mano gli gira intorno, non lo sposta */:null;a._y96=_y;if(_y){a._sx96+=_y[0];a._sz96+=_y[1];}_L96.push(a);}}/* [giro 1001 PO-1200] il portiere nel tuffo parte dal punto logico PIU' la correzione del gesto (giri 410 e 1001): senza, D5 la cancellava e il corpo disegnato andava dove lo portava la clip */
         const _MIN96=0.62;
+        /* [giro 3267 PO-3494, rosso __CPM_NO_G3267, guardiano festa-ferma-3267] CHI ABBRACCIA IL MARCATORE NON TREMA. MISURATO (gol di gi5 e gi8 all'intensita' 3): quattro compagni
+           stretti attorno all'eroe non ci stanno tutti alla distanza minima; il calcolo ripartiva ogni volta dalla posizione logica e trovava ogni volta una disposizione diversa:
+           corpi avanti e indietro di 0,5-1 u per fotogramma, per 0,3 s. Ora per chi festeggia riparte dalla disposizione del fotogramma prima, che si riassorbe piano. */
+        /* vale anche per il compagno che a esito mostrato passa di corsa sul punto dell'eroe (gi44, 1,1 u in un fotogramma): gli gira attorno, non salta dall'altra parte */
+        const _fe3267=P.matchPhase==='hl_result'&&!!hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G3267),_gr3267=m=>m._g2676===1||m._slot2112!=null,_in3267=a=>!!a.proc&&a.proc!==hero&&(_gr3267(a.proc)||(!a._isGk&&a._team==='home')),_fr3267=sr.current._n798;
+        if(_fe3267)for(const a of _L96){const q=a._o3267;if(q&&q.k===P.hlSitKey&&q.f===_fr3267-1&&_in3267(a)){const w=Math.exp(-aDt*2.5);a._sx96+=q.x*w;a._sz96+=q.z*w;}}
         const _on1411=!(typeof window!=='undefined'&&window.__CPM_NO_G1411)&&P.matchPhase==='hl_result'&&!!awayGkMesh&&!!hero&&(oppActType==='gk_catch'||oppActType==='gk_block'||oppActType==='gk_dive'||ballArcActive||sr.current._l1411===P.hlSitKey);
         if(_on1411)sr.current._l1411=P.hlSitKey;/* acceso una volta, resta acceso fino a fine esito: il gesto del portiere finisce prima della scena */
         /* [giro 1569 PO-1796 — rosso __CPM_NO_G1569] A AZIONE FINITA NESSUNO RESTA ATTACCATO ALL'EROE. MISURATO (gi14 punizione, presa alta
@@ -25575,6 +25581,9 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
           a._sx96+=px/d*(m-d);a._sz96+=pz/d*(m-d);}}}
         if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&P.matchPhase==='hl_result'&&P.hlType==='shot'&&!P.hlDef){const e=_L96.find(a=>a.proc===hero);if(e){let d=99,pd=99;(sr.current.players||[]).forEach((pp,ii)=>{const q=(P.allPlayers||[])[ii];if(!pp||!q||q.team!=='away'||q.gk)return;const a=_L96.find(x=>x.proc===pp.mesh);if(a&&!a._gName){d=Math.min(d,Math.hypot(a._sx96-e._sx96,a._sz96-e._sz96));pd=Math.min(pd,Math.hypot(a._sx96-ball.position.x,a._sz96-ball.position.z));}});
           const W=(window.__CPM_G2845=window.__CPM_G2845||[]);if(W.length<4000)W.push([P.hlSitKey,actType||'',ballArcActive?+ballArcT.toFixed(2):null,+d.toFixed(2),+pd.toFixed(2)]);}}
+        if(_fe3267)for(const a of _L96){if(!_in3267(a)||a._y96)continue;const c=(_k1200on&&a._k1200)||[0,0],bx=a.proc.position.x+c[0],bz=a.proc.position.z+c[1];let x=a._sx96-bx,z=a._sz96-bz;const q=a._o3267;
+          /* e lo scarto dal punto logico cambia al massimo a 3 u/s, passo di un compagno che si sistema */if(q&&q.k===P.hlSitKey&&q.f===_fr3267-1){const dx=x-q.x,dz=z-q.z,d=Math.hypot(dx,dz),m=(_gr3267(a.proc)?3:7)*Math.max(aDt,0.001);if(d>m){x=q.x+dx/d*m;z=q.z+dz/d*m;a._sx96=bx+x;a._sz96=bz+z;}}
+          a._o3267={k:P.hlSitKey,f:_fr3267,x,z};}
         for(const a of _L96){a.root.position.x=a._sx96-(a._y96?a._y96[0]:0);a.root.position.z=a._sz96-(a._y96?a._y96[1]:0);}
       }}catch(_e96s){}
       /* [giro 2406 PO-2633 «parate irreali». Rosso __CPM_NO_G2406, guardiano tuffo-basso-2406] SUL PALLONE RASO IL TUFFO E' RASO. MISURATO: al contatto il
