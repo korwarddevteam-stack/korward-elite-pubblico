@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.769",
-  "precedente": "7.999.768",
-  "quando": "2026-12-27T09:45:22Z",
+  "versione": "7.999.770",
+  "precedente": "7.999.769",
+  "quando": "2026-12-27T10:33:41Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3153-3154, 3168-3169, 3173, 3185, 3190, 3195: nell'abbraccio dopo il gol chi abbraccia scansa le braccia del marcatore e il quarto compagno arriva davvero; dopo un passaggio o un cross sbagliato la camera resta sull'azione e sul gol su passaggio tira il compagno scritto sul riquadro; nella partita 2D sul telefono la parte bassa non balza più; il salto settimane ha i numeri 1-4 sempre attivi; l'avvio su rete lenta è ancora più leggero",
+  "nota": "giri 3176-3183, 3190, 3196: nello spogliatoio e nella presentazione mani e piedi non scattano più (alzata dalla panca, cerchio, primo passo, capitano che parla, saluto); se la memoria grafica del telefono è piena la testa non diventa nera; nella riunione tecnica chi indica ha il braccio dritto e chi ascolta le braccia lungo i fianchi; sul telefono in verticale la partita 2D resta ferma in basso",
   "data": "2026-12-21T12:10:00Z"
 }
