@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const SCENE = process.env.CPM_SCENE || '44,33,133,134';
+const SCENE = process.env.CPM_SCENE || '44,33,132,134'/* la 133 non separa piu': nel rosso il pallone resta nel quadro per caso (0,87), la porta no */;
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gs1708-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE, CPM_FALLO: 'goal_against',
