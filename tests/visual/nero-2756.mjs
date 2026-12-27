@@ -22,7 +22,7 @@ const nero = (d, y0, y1) => { const p = PNG.sync.read(Buffer.from(d, 'base64'));
 function buio(fr, t0, t1, y0, y1, soglia) { let s = 0, visti = 0; for (let i = 0; i < fr.length; i++) { const a = Math.max(fr[i][0], t0), z = Math.min(i + 1 < fr.length ? fr[i + 1][0] : t1, t1); if (z <= a) continue; visti++; if (nero(fr[i][1], y0, y1) > soglia) s += z - a; } return { s: +s.toFixed(2), visti }; }
 async function pagina(b, rosso, altri) { const ctx = await b.newContext({ viewport: { width: 384, height: 758 } }), page = await ctx.newPage(); await installCdnRoutes(page); const err = [];
   page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([r, f]) => { Object.assign(window, f); if (r) window.__CPM_NO_G2756 = 1; }, [rosso, altri || {}]);
+  await page.addInitScript(([r, f]) => { Object.assign(window, f); if (r) window.__CPM_NO_G2756 = window.__CPM_NO_G2986 = 1;/* [giro 3229] dal giro 2986 l'ingresso nell'highlight non passa piu' dallo stacco: per rivedere il buio vanno spenti tutti e due */ }, [rosso, altri || {}]);
   await page.goto(URLG, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(800); return { ctx, page, err }; }
 async function scene(rosso) { const b = await launchBrowser(), R = [];
   for (const nome of NOMI) { const [comp, props] = SCENE[nome], { ctx, page, err } = await pagina(b, rosso), F = await film(page, ctx);
@@ -39,12 +39,15 @@ async function partita(rosso) { const b = await launchBrowser(), { ctx, page, er
   await page.evaluate(() => { const S = window.__S2756 = { avvio: null, in3d: null, scelta: null }; new MutationObserver(() => { const q = document.querySelector('[data-cpm="vista2d"]'), f = window.__CPM_PHASE && window.__CPM_PHASE(), t = Date.now() / 1000; if (q && !S.avvio) S.avvio = t; if (S.avvio && !q && /^hl_/.test(f || '') && !S.in3d) S.in3d = t; }).observe(document.body, { childList: true, subtree: true }); });
   const F = await film(page, ctx); clickByText(page, 'Inizia il provino', 30000).catch(() => {});
   const ok = await page.waitForFunction(() => window.__S2756.in3d && Date.now() / 1000 - window.__S2756.in3d > 4, null, { timeout: 110000, polling: 250 }).then(() => true, () => false);
-  const S = await page.evaluate(() => window.__S2756); await F.ferma();
-  const r = ok ? { nome: 'ingresso-highlight', ...buio(F.fr, S.in3d, S.in3d + 4, .13, .74, .9), riv: true, resto: 0, err: err.length } : { nome: 'ingresso-highlight', s: null, visti: 0, riv: false, resto: 0, err: err.length };
+  const S = await page.evaluate(() => ({ ...window.__S2756, passa: (window.__CPM_P2986 || [])[0] || null })); await F.ferma();
+  const r = ok ? { nome: 'ingresso-highlight', ...buio(F.fr, S.in3d, S.in3d + 4, .13, .74, .9), riv: true, resto: 0, err: err.length, passa: S.passa/* [giro 3229] quanto ha atteso il campo e se la scena era pronta */ } : { nome: 'ingresso-highlight', s: null, visti: 0, riv: false, resto: 0, err: err.length };
   if (ok) { let k = 0; for (const [t, d] of F.fr) if (t > S.in3d - .3 && t < S.in3d + 2.5 && k++ % 4 === 0) fs.writeFileSync(`${OUT}/${rosso ? 'rosso' : 'verde'}-hl-${Math.round((t - S.in3d) * 1000)}.png`, Buffer.from(d, 'base64')); }
   console.log(rosso ? 'rosso' : 'verde', JSON.stringify(r), err[0] || ''); await b.close(); return r; }
 let esito = 0;
-for (const rosso of SOLO) { const [S, P] = await Promise.all([scene(rosso), partita(rosso)]), T = [...S, P];
+for (const rosso of SOLO) { let [S, P] = await Promise.all([scene(rosso), partita(rosso)]);
+  /* [giro 3229] col banco carico il nero dello stacco puo' non arrivare mai allo schermo catturato: il braccio rosso della partita si ripete da solo, al massimo due volte. Il verde si ripete solo se la scena non era pronta al tetto di 12 s del giro 2986 (macchina troppo lenta: misurato, a processore x8 da sola e' pronta in 9,7 s); se al tetto non ci arriva mai, resta rosso */
+  for (let k = 0; k < 2 && (rosso ? !(P.s > TETTO) : P.passa && !P.passa.pronta); k++) { console.log((rosso ? 'rosso' : 'verde') + ': ingresso-highlight ripetuto da solo'); P = await partita(rosso); }
+  const T = [...S, P];
   const ciechi = T.filter(r => !r.riv || r.visti < 5), neri = T.filter(r => r.s > TETTO), sporchi = T.filter(r => r.resto || r.err);
   if (ciechi.length) { console.log('❌ NON GIUDICATO', ciechi.map(r => r.nome).join(' ')); esito = 1; }
   if (!rosso) { const ok = !neri.length && !sporchi.length; console.log(ok ? '✅ VERDE: nessuna scena si apre al buio' : `❌ VERDE fallito: buio ${neri.map(r => r.nome + ' ' + r.s + ' s').join(', ')} · schermate rimaste o errori ${sporchi.map(r => r.nome).join(' ')}`); if (!ok) esito = 1; }

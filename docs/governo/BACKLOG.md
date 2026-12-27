@@ -1411,6 +1411,18 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3439 | 27/12 | giro 3212: contrasto: arriva sul pallone coi passi | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
 | PO-3465 | 27/12 | giro 3238: le qualificazioni mondiali col nome giusto | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
 | PO-3466 | 27/12 | giro 3239: cartello dell intervallo non copre il gioco | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3440 | 27/12 | giro 3213: rigore con rincorsa vera | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3444 | 27/12 | giro 3217: misura dei tempi di comparsa delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3445 | 27/12 | giro 3218: tagli provati sui tempi delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3478 | 27/12 | giro 3251: dribbling perso, l'eroe parte subito e il pallone rubato resta basso | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3456 | 27/12 | giro 3229: polsino del guanto del portiere | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3457 | 27/12 | giro 3230: arbitro con il volto pronto all'ingresso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3458 | 27/12 | giro 3231: parata con una copia sola dei capelli | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3463 | 27/12 | giro 3236: conferenza stampa subito leggibile | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3419 | 27/12 | giro 3192: partita 2D col testo grande | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3479 | 27/12 | giro 3252: porta nel quadro dopo il tiro perso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3480 | 27/12 | giro 3253: pallone fra i piedi: tira o passa subito | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3481 | 27/12 | giro 3254: passaggio senza superare il pallone | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
