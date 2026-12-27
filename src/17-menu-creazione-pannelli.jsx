@@ -1717,7 +1717,7 @@ function Convocati2461({dati,onChiudi}){
   const righe=React.useMemo(()=>{const o=[];if(!S)return o;S.gruppi.forEach(g=>{if(!torneo&&g.r!==S.rep)return;g.l.forEach(x=>o.push({...x,r:g.r}));});return o;},[S,torneo]);
   const iE=righe.findIndex(x=>x.eroe);
   const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
-  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
+  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[...(S.dopoSalotto?[]:[["annuncio",2700]]),["lista",S.dopoSalotto?((S.compagni||[]).length?5200:3600):durLista],["maglia",2900],["girone",5200]]/* [giro 3246] dopo il salotto la lista e' gia' stata letta: si rivede intera */:[["telefono",2700],["lista",durLista],["maglia",3400]];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
@@ -1729,7 +1729,7 @@ function Convocati2461({dati,onChiudi}){
   const k=beats[b][0];
   /* lista: un nome ogni _PASSO2461 ms, sul tuo nome la lista si ferma _SOSTA2461 ms */
   let visti=righe.length,sosta=false;
-  if(k==="lista"){const tE=(iE+1)*_PASSO2461;if(t<tE)visti=Math.floor(t/_PASSO2461)+1;else if(t<tE+_SOSTA2461){visti=iE+1;sosta=true;}else visti=Math.min(righe.length,iE+1+Math.floor((t-tE-_SOSTA2461)/_PASSO2461));}
+  if(k==="lista"&&!S.dopoSalotto){const tE=(iE+1)*_PASSO2461;if(t<tE)visti=Math.floor(t/_PASSO2461)+1;else if(t<tE+_SOSTA2461){visti=iE+1;sosta=true;}else visti=Math.min(righe.length,iE+1+Math.floor((t-tE-_SOSTA2461)/_PASSO2461));}
   const flash=(n,seme)=>Array.from({length:n},(_, i)=>{const x=((i*53+seme*17)%86)+6,y=((i*31+seme*29)%60)+8,d=((i*7+seme)%10)/10;
     return <span key={"fl"+seme+i} style={{position:"absolute",left:x+"%",top:y+"%",width:34,height:34,borderRadius:RAD.pill,pointerEvents:"none",
       background:"radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 32%,rgba(255,255,255,0) 70%)",opacity:0,
@@ -1776,7 +1776,10 @@ function Convocati2461({dati,onChiudi}){
           </div>))}
       </div>
       <div style={{minHeight:64,display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center"}}>
-        {(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
+        {!sosta&&torneo&&(S.compagni||[]).length>0&&visti>=righe.length?<div key="amici3246" data-cpm="amici3246" style={{animation:"cpm2461In .35s ease-out"}}>
+          <div style={{...occh,color:_C2461.oro}}>Con te in Nazionale</div>
+          {S.compagni.slice(0,3).map(c=><div key={c.n} style={{fontSize:FS.body,lineHeight:1.35,color:_C2461.testo}}><b>{_nomeCorto2461(c.n)}</b> · {c.frase}</div>)}
+        </div>:(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
           <div style={{...occh,color:_C2461.oro}}>C'è il tuo nome</div>
           <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.eroe}</div>
         </div>}

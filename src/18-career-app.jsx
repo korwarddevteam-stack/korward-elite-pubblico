@@ -3401,6 +3401,9 @@ const getThisWeekMatchday=()=>{
   const par2716=typeof parataVicina2716==='function'&&screen==="dashboard"&&parataVicina2716(player);
   useEffect(()=>{if(typeof scaldaParata2716!=='function')return;const D=seasonEndData;if(D&&(screen==="seasonAwards"||screen==="seasonEnd")&&(D.isChampion||(D.euro&&D.euro.champion))){scaldaParata2716(D.club?{...player,club:D.club,season:D.season||player.season}:player,true);return;}
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
+  /* [giro 3246] la fase finale si conosce settimane prima: i volti del CT e del papa' si preparano adesso, sulla Home */
+  const em3246=player.euroMondiale,torneo3246=!!(em3246&&em3246.active&&!em3246.done&&em3246.phase==="group");
+  useEffect(()=>{if(!torneo3246||screen!=="dashboard"||typeof scaldaSala3246!=='function')return;const t=setTimeout(()=>{try{scaldaSala3246(player);}catch(_e){}},(+window.__CPM_MS2356)||5000);return()=>clearTimeout(t);},[torneo3246,screen,player.week,player.season]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
      3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
   useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
@@ -8592,6 +8595,13 @@ const getThisWeekMatchday=()=>{
     if(_ass1482)setTimeout(()=>notify(`🩹 ${em.type||"Torneo"}: ${player.nation||"Italia"} ${sim.homeScore}-${sim.awayScore} ${oppName}, giocata senza di te (sei infortunato).`,TH.warning),1300);
     onMatchEnd({goals:_ps.goals,assists:_ps.assists,homeScore:sim.homeScore,awayScore:sim.awayScore,won:sim.won,drew:sim.drew,opponent:oppName,oppAbbr:nd.a,oppCol:nd.c,rating,context:ctx,simulated:true,oppTactic:null,scoutReport:null,...(_ass1482?{assente1482:true}:{})});
   };
+  /* [giro 3246 · PO-3473, Antonio 27/12 «le convocazioni in nazionale delle fasi finali devono essere epiche»] chi SIMULA la prima gara
+     della fase finale non vedeva mai la convocazione: la scena stava solo sulla strada di «Gioca». Ora arriva anche con «Simula» (Home e
+     scheda del torneo; «Vai al prossimo momento» si ferma gia' li'), una volta per edizione, poi la gara si simula. Da infortunato no: non sei convocato. */
+  const simEM3246Ref=React.useRef(null);simEM3246Ref.current=simulateEuroMondialeMatch;
+  const simulaEM3246=()=>{const em=player.euroMondiale;try{if(_g3246()&&_g848()&&em&&em.active&&!em.done&&em.phase==="group"&&!assente1482(player)&&!festa848){const r=convocazione848(player,{tipo:"euroMondiale",opp:(em.groupOpponents||[])[em.groupMatchIdx||0]||"Avversario"});
+      if(r&&r.grande&&r.dati&&r.dati.scena2461&&r.dati.scena2461.tipo==="torneo"){setFesta848({dati:r.dati,chiavi:r.chiavi,poi:()=>{const f=simEM3246Ref.current;if(f)f();}});setScreen("convocazione848");return;}}}catch(_e){}
+    simulateEuroMondialeMatch();};
   // [7.9.0 direttiva PO] la COPPA DELLE NAZIONI era l'UNICA competizione non simulabile («ogni competizione
   //   giocabile O simulabile»): stesso pattern del 6.56.0 — risultato seedato via simulateMatch + statistiche
   //   eroe via _pSimStats, poi RIUSA onMatchEnd (context "nationsCup": cap/natHistory/coda/trofeo identici al
@@ -9096,7 +9106,7 @@ const getThisWeekMatchday=()=>{
   /* [giro 161 — decisione PO 11/11] fuori dalla partita la musica suona SOLO nelle cerimonie: premiazioni, serata/schermata di
      presentazione, fine stagione. Un solo effetto dichiara quale cerimonia e' in scena (null = nessuna) e l'AudioMgr accende o
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
-  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?"presentazione":/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
+  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?(festa848.sala3246===1?null:"presentazione")/* [giro 3246] in salotto si sente la TV, non la musica */:/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?"finestagione":null;
   useEffect(()=>{try{let _b=null;if(_cer161==="presentazione"&&screen!=="convocazione848"){const _arr=!presEvent&&!!presentationData,_c=(_arr?presentationData.club:player.club)||{};_b=AudioMgr.brano2562(livello2413(_c),Math.abs(hashStr(String(_c.id||_c.n||"x")))%2+(player.season|0)+(_arr?1:0));}/* [giro 2562] la musica segue il club; l'arrivo non ha quella della squadra dello stesso anno */AudioMgr.ceremony(_cer161,_b);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
   useTema2696((richiamo198||negoModal||cess870)&&screen==="dashboard"?"presidente":null);/* [giro 2696] richiami, trattativa e cessione */
   // Sprint 49: Season Awards screen (before SeasonEnd)
@@ -9386,10 +9396,10 @@ const getThisWeekMatchday=()=>{
 
   if(screen==="convocazione848"&&festa848){
     /* [giro 2804 · PO-3031] la notte prima della finale: si decide una volta sola, quando la vigilia si apre; se si vede prende il posto dell'ultima scheda e gli effetti arrivano prima della partita */
-    if(festa848.notte2804===undefined)festa848.notte2804=notte2804(player,festa848.dati);
+    if(festa848.notte2804===undefined)festa848.notte2804=notte2804(player,festa848.dati);if(festa848.sala3246===undefined)festa848.sala3246=typeof sala3246==='function'&&sala3246(player,festa848.dati)?1:0;/* [giro 3246 · PO-3473] fase finale: si comincia dal salotto di casa */
     const chiudi848=(k)=>{const n=festa848.notte2804;if(n)setPlayer(p=>effetti2804(p,n,k));const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");};
     return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
-    <div style={{minHeight:"100vh",background:TH.bg}}>{festa848.notte2804&&festa848.inNotte2804?<Rete2569 onFine={()=>chiudi848(null)}><Notte2804 n={festa848.notte2804} player={player} onFine={k=>chiudi848(k)}/></Rete2569>:<Convocazione848 dati={festa848.notte2804?{...festa848.dati,scena2461:{...festa848.dati.scena2461,notte2804:1}}:festa848.dati} onChiudi={()=>{if(festa848.notte2804){setFesta848(f=>f?{...f,inNotte2804:true}:f);return;}chiudi848();}}/>}</div>);}
+    <div style={{minHeight:"100vh",background:TH.bg}}>{festa848.sala3246===1?<Rete2569 onFine={()=>setFesta848(f=>f?{...f,sala3246:0}:f)}><Salotto3246 player={player} sc={festa848.dati.scena2461} onFine={k=>{if(k==="salta"){chiudi848();return;}setFesta848(f=>f?{...f,sala3246:0,dati:k==="tempo"?{...f.dati,scena2461:{...f.dati.scena2461,dopoSalotto:1}}:f.dati}:f);}}/></Rete2569>/* saltata: si va avanti; finita: lista completa, maglia e girone; se il 3D non parte: la scena di prima, intera */:festa848.notte2804&&festa848.inNotte2804?<Rete2569 onFine={()=>chiudi848(null)}><Notte2804 n={festa848.notte2804} player={player} onFine={k=>chiudi848(k)}/></Rete2569>:<Convocazione848 dati={festa848.notte2804?{...festa848.dati,scena2461:{...festa848.dati.scena2461,notte2804:1}}:festa848.dati} onChiudi={()=>{if(festa848.notte2804){setFesta848(f=>f?{...f,inNotte2804:true}:f);return;}chiudi848();}}/>}</div>);}
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
@@ -11846,7 +11856,7 @@ const getThisWeekMatchday=()=>{
               {(()=>{/* [PO-302 tappa 2 · decisione PO 02/11] GIOCA + SIMULA. Simula non salta le regole: apre lo stesso prompt (decisione del
                   mister, squalifica, infortunio) con la scelta gia' fatta. Quando non e' possibile resta spento e dice perche'. */
                 const _nq=player.nationsCupQueue,_em=player.euroMondiale;
-                const _natSim=(typeof window!=="undefined"&&window.__CPM_NO_GSIMHOME)?null:(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?simulateNationsCupMatch:(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?simulateEuroMondialeMatch:null;/* [giro Simula-Home, PO 13/12 «Il pulsante simula e' bloccato»: con una gara della Nazionale da giocare il Simula della Home la SIMULA, come il «Simula» della scheda del torneo. Rosso __CPM_NO_GSIMHOME] */
+                const _natSim=(typeof window!=="undefined"&&window.__CPM_NO_GSIMHOME)?null:(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?simulateNationsCupMatch:(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?simulaEM3246:null;/* [giro Simula-Home, PO 13/12 «Il pulsante simula e' bloccato»: con una gara della Nazionale da giocare il Simula della Home la SIMULA, come il «Simula» della scheda del torneo. Rosso __CPM_NO_GSIMHOME] */
                 const _mot=cs.disabled?(cs.sub||"non disponibile ora"):_natSim?null:player.injured?"sei infortunato":!player.weekLived?"prima vivi la settimana":(_nq?.active&&!_nq?.done&&!_ncqInAttesa(_nq,player))?"prima la Nazionale":(_em?.active&&!_em?.done&&!_emInAttesa(_em,player))?"prima il torneo della Nazionale":(_g2651()&&svincolato2100(player))?"senza squadra non c'è partita da simulare"/* [giro 2651] */:null;
                 /* [giro 263 · PO-514] i due pulsanti hanno la stessa larghezza (e la stessa altezza: la riga li stira). Rosso __CPM_NO_G263 = com'era. */
                 const _g263=!(typeof window!=="undefined"&&window.__CPM_NO_G263);
@@ -16769,7 +16779,7 @@ const getThisWeekMatchday=()=>{
                       ⚽ Gioca {em.phase==="qualificazioni"?`Qualificazione ${qual1662(player,em).g}/${qual1662(player,em).tot}`:em.phase==="group"?`Girone · Giornata ${(em.groupMatchIdx||0)+1}/3`:(EM_KO_LABEL[em.koPhase]||"Fase KO")}
                     </Btn>
                     {/* [6.56.0 collaudo PO «le partite della nazionale perché non si possono simulare??»] */}
-                    <Btn v="ghost" onClick={simulateEuroMondialeMatch} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
+                    <Btn v="ghost" onClick={simulaEM3246} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
                   </div>
                 )}
                 {!em.champion&&!em.eliminated&&!em.done&&!player.injured&&<AvvisoSalienti290 style={{marginTop:6}}/>/* [giro 290] */}
