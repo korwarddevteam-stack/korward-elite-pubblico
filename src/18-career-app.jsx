@@ -144,9 +144,10 @@ function DiarioSfoglia({diary,DTYPE}){
       {voci.map((entry,i)=>{const meta=DTYPE[entry.type]||{e:"⭐",color:TH.muted};
         return(<div key={i} style={{display:"flex",gap:8,marginBottom:i<voci.length-1?14:0,position:"relative",alignItems:"flex-start"}}>
           <div style={{width:24,height:24,borderRadius:"50%",background:meta.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,flexShrink:0,zIndex:1,boxShadow:"0 0 0 3px white, 0 0 0 4px "+meta.color+"44"}}>{meta.e}</div>
-          <div style={{flex:1,paddingTop:2}}>
+          <div style={{flex:1,minWidth:0,paddingTop:2}}>
             <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text,lineHeight:1.3}}>{titoloDiario2650(entry)}</div>
-            {(c=>c?<div data-cpm="corpo2650" style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{c}</div>:null)(corpoDiario2650(entry))}
+            {(Array.isArray(entry.r3243)&&entry.r3243.length>0&&_g3243v())?null/* [giro 3243 grafica] volti e righe dicono gia' tutto: niente muro di nomi */:(c=>c?<div data-cpm="corpo2650" style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{c}</div>:null)(corpoDiario2650(entry))}
+            {Array.isArray(entry.r3243)&&entry.r3243.length>0&&_g3243v()&&<Card3243 persone={entry.r3243.map(x=>({n:x.n,tipo:x.t==="ex"?"ex":"compagno",club:x.club,id:x.c,anni:x.anni||1}))}/>}{/* [giro 3243 grafica] volti e stemmi */}
             {entry.foto&&typeof entry.foto==="string"&&entry.foto.indexOf("data:image/")===0&&<img data-cpm="foto882" src={entry.foto} alt="Foto della festa" style={{display:"block",width:"100%",maxWidth:240,aspectRatio:"4/3",objectFit:"cover",marginTop:6,border:"4px solid #fff",borderRadius:RAD.xs,boxShadow:"0 2px 8px rgba(0,0,0,0.25)"}}/>}{/* [giro 882] la foto della festa nello spogliatoio */}
             <div style={{fontSize:FS.caption,color:TH.faint,marginTop:3}}>Settimana {entry.week}</div>
           </div></div>);})}
@@ -1408,7 +1409,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     _pp912Ref.current={src:pl,out};return out;};
   const[lastSaved,setLastSaved]=useState(null);           // timestamp
   const[nationalCallupData,setNationalCallupData]=useState(null);
-  const[festa848,setFesta848]=useState(null);const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);/* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
+  const[festa848,setFesta848]=useState(null);const[ritScena3243,setRitScena3243]=useState(null);const[arrivo3244,setArrivo3244]=useState(null);/* [giro 3243 grafica] */const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);/* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
   const[retirementData,setRetirementData]=useState(null);
   const[currentMatchDerby,setCurrentMatchDerby]=useState(null);
   const[interviewModal,setInterviewModal]=useState(null); // {q, paper, opponent, matchCtx}
@@ -4582,7 +4583,10 @@ const getThisWeekMatchday=()=>{
   ];
   /* la saga VISIBILE questa settimana: quella gia' in corso col suo episodio maturo, altrimenti la
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
-  try{partenzeSet878(partenze878(player));}catch(_e){}try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
+  try{partenzeSet878(partenze878(player));}catch(_e){}
+  useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
+    setPlayer(p=>applica3244(p,q));if(q.arrivo){if(_g3243v()){setArrivo3244(q.arrivo);return;}/* [giro 3243 grafica] l'arrivo si vede in faccia */const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
+  try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */
@@ -8531,10 +8535,26 @@ const getThisWeekMatchday=()=>{
   const _modo229=(resumeSnap,daStart)=>{if(!_g229())return;if(resumeSnap&&resumeSnap.v){soloHL166Ref.current=!!resumeSnap.s166;}else if(!daStart){soloHL166Ref.current=!!soloChiesta166Ref.current;}soloChiesta166Ref.current=false;};
   /* [giro 848 · PO-914] l'ultimo passo prima del campo per le tre porte della Nazionale: annuncio (e festa per prima chiamata ed
      Europeo/Mondiale) — mai sulla ripresa dopo il background. Le scelte stanno in convocazione848 (src/17). */
+  /* [giro 3243 · Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»] una pagina di diario per
+     ogni convocazione (mai per le gare successive dello stesso raduno) e, se non c'e' la scena grande, anche un avviso. Nessuno da
+     nominare = niente. Frasi e dati: convocati3243/frasi3243 (src/09). Rosso __CPM_NO_G3243. */
+  const racconta3243=(tipo,opp,grande)=>{try{const C=frasi3243(player,opp);if(!C.length)return;const testo=C.join(" ");
+    const sn=player.season||1,wk=player.week||1;
+    setPlayer(p=>{if((p.diary||[]).some(d=>d&&d.k3243===sn+"|"+wk))return p;
+      const r3243=_g3243v()?ritrovo3243(p).persone.map(x=>({n:x.n,t:x.tipo,club:x.club,c:x.id,anni:x.anni})):undefined;/* [giro 3243 grafica] volti e stemmi sulla pagina */
+      return{...p,diary:capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🤝",k3243:sn+"|"+wk,headline:"In Nazionale con te",body:testo,color:"#2563eb",...(r3243&&r3243.length?{r3243}:{})}])};});
+    if(!grande&&!(_g3243v()&&ritrovo3243(player).nuovi.length))avv3243Ref.current="🤝 "+C[0];/* [giro 3243 grafica] chi ritrovi per la prima volta ha la sua schermata *//* l'avviso porta una frase sola, il resto e' nel diario */}catch(_e){}};
+  /* la partita copre gli avvisi: questo aspetta che il giocatore ne sia uscito */
+  const avv3243Ref=useRef(null);
+  useEffect(()=>{if(screen==="match"||!avv3243Ref.current)return;const t=avv3243Ref.current;avv3243Ref.current=null;notify(t,TH.accent);},[screen]);// eslint-disable-line
   const _inCampo848=(tipo,opp,resumeSnap)=>{
     try{if(_g848()&&!(resumeSnap&&resumeSnap.v)){const r=convocazione848(player,{tipo,opp});
       try{if(typeof window!=='undefined')window.__CPM_ULT848={tipo,opp,r:r?(r.grande?"grande":"avviso"):"niente",chiavi:r&&r.chiavi||[]};}catch(_e){}
+      if(r)racconta3243(tipo,opp,!!r.grande);/* [giro 3243] chi del club e chi fra i vecchi compagni e' convocato con te */
+      const rit=(r&&_g3243v())?ritrovo3243(player):null;/* [giro 3243 grafica] la prima volta che ritrovi qualcuno in Nazionale */
+      if(rit&&rit.persone.length&&(r.grande||rit.nuovi.length)){const nomi=rit.persone.map(x=>x.n);setPlayer(p=>segnaRitrovo3243(p,nomi));}
       if(r&&r.grande){setFesta848({dati:r.dati,chiavi:r.chiavi});setScreen("convocazione848");return;}
+      if(rit&&rit.nuovi.length){const av=r.avviso;setRitScena3243({persone:rit.persone,poi:()=>{setScreen("match");if(av)setTimeout(()=>notify(av,TH.accent),50);}});setScreen("ritrovo3243");return;}
       if(r&&r.avviso)setTimeout(()=>notify(r.avviso,TH.accent),50);}}catch(_e){}
     setScreen("match");};
   const startNationalMatch=(resumeSnap=null,cu707=null)=>{/* [giro 707] cu707: dati della chiamata passati da startMatch (lo stato non e' ancora aggiornato) */
@@ -9409,6 +9429,8 @@ const getThisWeekMatchday=()=>{
     const chiudi848=(k)=>{const n=festa848.notte2804;if(n)setPlayer(p=>effetti2804(p,n,k));const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");};
     return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
     <div style={{minHeight:"100vh",background:TH.bg}}>{festa848.notte2804&&festa848.inNotte2804?<Rete2569 onFine={()=>chiudi848(null)}><Notte2804 n={festa848.notte2804} player={player} onFine={k=>chiudi848(k)}/></Rete2569>:<Convocazione848 dati={festa848.notte2804?{...festa848.dati,scena2461:{...festa848.dati.scena2461,notte2804:1}}:festa848.dati} onChiudi={()=>{if(festa848.notte2804){setFesta848(f=>f?{...f,inNotte2804:true}:f);return;}chiudi848();}}/>}</div>);}
+  if(screen==="ritrovo3243"&&ritScena3243)return(/* [giro 3243 grafica] chi ritrovi in Nazionale, prima della partita */
+    <div style={{minHeight:"100vh",background:TH.bg}}><Ritrovo3243 player={player} persone={ritScena3243.persone} onChiudi={()=>{const poi=ritScena3243.poi;setRitScena3243(null);if(poi)poi();else setScreen("dashboard");}}/></div>);
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
@@ -9992,9 +10014,12 @@ const getThisWeekMatchday=()=>{
   const _filaProc984=_g984?!!(careerMomentModal||misterDiscorsoModal||interviewModal||interviewFeedback||showMatchPrompt||negoModal||titleCeleb||jerseyPickModal||transferOffer||refuseEvent||(openingWiz&&(player.week||1)===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_CODA23):_fila23;
   if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_FILA1130={careerMomentModal:!!careerMomentModal,misterDiscorsoModal:!!misterDiscorsoModal,interviewModal:!!interviewModal,interviewFeedback:!!interviewFeedback,showMatchPrompt:!!showMatchPrompt,negoModal:!!negoModal,titleCeleb:!!titleCeleb,jerseyPickModal:!!jerseyPickModal,transferOffer:!!transferOffer,refuseEvent:!!refuseEvent,openingWiz:!!openingWiz,weekLiveModal:!!weekLiveModal,monthlyReviewModal:!!monthlyReviewModal,nationsCupModal:!!nationsCupModal,salta163:salta163?salta163.fase||'?':null,ivCtx:interviewModal?interviewModal.matchCtx||'?':null,proc:_proc984,fila:_filaProc984};/* [giro 1130 PO-1361] testimone solo-collaudo: cosa tiene in coda il confronto del procuratore */
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
+  /* [giro 3243 grafica] l'arrivo dell'ex compagno aspetta che le altre finestre di inizio stagione siano chiuse */
+  const vedi3244=!!arrivo3244&&screen==="dashboard"&&_g3243v()&&!_fila23&&!(modaliN256>0&&modaleAperto256());
   return(
     <div className="cpm-career">
-      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
+      {vedi3244&&<Arrivo3244 player={player} a={arrivo3244} onChiudi={()=>setArrivo3244(null)}/>}{/* [giro 3243 grafica] l'ex compagno comprato dal club */}
+      <Notif msg={vedi3244?null/* [giro 3243 grafica] niente avvisi sopra l'arrivo */:((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
       {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
@@ -11196,6 +11221,7 @@ const getThisWeekMatchday=()=>{
                     <span style={{marginLeft:"auto",color:TH.muted,fontSize:FS.caption}}>{mm.outN?`saluta ${mm.outN} 👋`:""}</span>
                   </div>))}
                   <div style={{fontSize:FS.caption,color:TH.faint,marginTop:4}}>Chi arriva prende il posto di chi parte — stretta di mano e benvenuto nello spogliatoio.</div>
+                  {ex3244(player).map(a=>_g3243v()?<div key={a.nome} data-cpm="ex3244"><Card3243 persone={[{n:a.nome,club:a.insieme,c:null}]} testo={testo3244(a).corpo}/></div>:<div key={a.nome} data-cpm="ex3244" style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:6}}>🤝 {testo3244(a).corpo}</div>)}
                 </div>):(<div style={{marginBottom:9,fontSize:FS.caption,color:TH.muted}}>Mercato tranquillo: il club conferma il <strong>blocco squadra</strong> della scorsa stagione — lo spogliatoio riparte compatto.</div>)}
                 <Btn data-azione1536="1" v="primary" fw onClick={()=>setPlayer(p=>({...p,mercatoSeen:p.season||1}))}>{_mv.length>0?"Benvenuti ai nuovi →":"Avanti tutta →"}</Btn>
               </div>);})()}
