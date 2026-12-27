@@ -103,7 +103,15 @@ async function flusso(browser, port, over, flags) {
       await sleep(1200);
     }
     if (res.davanti.length) console.log('    davanti al verdetto: ' + res.davanti.length + ' volte · ' + res.davanti[0]);
-    await page.getByText('Una stretta di mano', { exact: false }).first().click({ timeout: 8000 });
+    /* [giro 3089] la fiducia di partenza si legge QUI, col verdetto davanti: dal giro 2437 anche i voti delle partite muovono la fiducia,
+       e le sei gare finte della prova la alzavano prima del tocco (misurato 82 → 85,6: il +13 del patto sembrava +16,6) */
+    await sleep(1200); res.trust0 = await page.evaluate(() => window.__CPM_CAREER.snapshot().coachTrust);
+    /* una scelta narrativa della settimana («L'Ultimatum») puo' salire davanti fra lo sguardo e il tocco: si chiude e si ritocca */
+    let toccato = false;
+    for (let k = 0; k < 4 && !toccato; k++) {
+      toccato = await page.getByText('Una stretta di mano', { exact: false }).first().click({ timeout: k < 3 ? 2500 : 8000 }).then(() => true, e => { if (k === 3) throw e; return false; });
+      if (!toccato) { await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }).catch(() => {}); await sleep(800); }
+    }
     await sleep(700);
     const s2 = await page.evaluate(() => window.__CPM_CAREER.snapshot());
     res.premi = s2.premiPatto227 || null; res.trust1 = s2.coachTrust; res.stato = s2.coachPact && s2.coachPact.status; res.squadRole = s2.squadRole; res.ruoloPromesso = s2.ruoloPromesso94 || null;

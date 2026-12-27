@@ -29,7 +29,7 @@ import { S, INIT, catalogo, esegui, rigaBreve, violazioni, sleep } from './lib/c
 const OUT = path.join(LIBDIR, '..', 'out', 'camera-241'); fs.mkdirSync(OUT, { recursive: true });
 const T0 = Date.now();
 const PER_PAGINA = Math.max(1, +(process.env.CPM_PER_PAGINA || 3)), PER_FAM = Math.max(1, +(process.env.CPM_PER_FAM || 4)), ROSSO_MIN = +(process.env.CPM_ROSSO_MIN || 3), N55 = +(process.env.CPM_GI55 || 3);
-const TESTIMONI = (process.env.CPM_TESTIMONI || '109:0,89:0,16:0,61:0,182:0,142:0,30:0,6:0').split(',').filter(Boolean);
+const TESTIMONI = (process.env.CPM_TESTIMONI || '50:0,82:0,89:2,50:2,17:1,16:1,16:0'/* [27/12, dopo il giro 3121] solo cross: su tiri, passaggi e dribbling falliti le regole di camera venute dopo tengono l'eroe nel quadro anche senza il 241, e il rosso non si vedeva piu' (2 testimoni su 8) */).split(',').filter(Boolean);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function nuovaPagina(rosso) { let err; for (let i = 0; i < 3; i++) { try { return await nuovaPagina0(rosso); } catch (e) { err = e; console.log('  (apertura pagina fallita: ' + String(e.message || e).split('\n')[0].slice(0, 90) + ' — riprovo)'); await sleep(2000); } } throw err; }
 async function nuovaPagina0(rosso) {

@@ -1334,6 +1334,23 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3353 | 26/12 | giro 3126: tuo figlio e i bimbi in ospedale con pantaloni lunghi veri | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
 | PO-3357 | 26/12 | giro 3130: la felpa dei seduti non e piu bucata | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
 | PO-3322 | 26/12 | giro 3095: quindici difetti trovati giocando due stagioni | giro (treno 26/12) | FATTO — su main con la 7.999.761 (26/12) | — | — | — | — |
+| PO-3325 | 26/12 | giro 3098: meno viso dell eroe nelle scene fuori campo, piu luogo e persone | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3303 | 26/12 | giro 3076: dopo una partita le scene 3D si aprono prima | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3263 | 26/12 | giro 3036: i modelli gia controllati non tornano in rete | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3317 | 26/12 | giro 3090: il campo 2D non resta nero tornando nell app | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3316 | 26/12 | giro 3089: tasto Inizia Stagione a 360 px | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3347 | 26/12 | giro 3120: dopo il cross il compagno che tira resta nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3358 | 26/12 | giro 3131: il presidente alla cena ha il suo viso | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3359 | 26/12 | giro 3132: prove 3D riparate (nessun effetto sul gioco) | giro (treno 26/12) | FATTO — su main con la 7.999.762 (26/12) | — | — | — | — |
+| PO-3348 | 26/12 | giro 3121: nei cross lunghi pallone e ricevente restano nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3354 | 26/12 | giro 3127: consegna della fascia: inquadratura libera e applausi veri | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3372 | 26/12 | giro 3145: capelli chiari con la tinta giusta in ritiro e sul pullman | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3373 | 26/12 | giro 3146: mani del fisioterapista col colore della sua figurina | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3318 | 26/12 | giro 3091: controllo: la memoria resta ferma dopo la terza partita | giro (treno 26/12) | FATTO — su main con la 7.999.763 (26/12) | — | — | — | — |
+| PO-3349 | 26/12 | giro 3122: dopo un tiro fallito nei minuti decisivi la camera resta dietro l eroe | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3382 | 26/12 | giro 3155: sul gol del compagno chi segna portiere e porta restano nel quadro | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3374 | 26/12 | giro 3147: le mani nelle scene 3D senza salti di un fotogramma | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
+| PO-3360 | 26/12 | giro 3133: rigori: il cambio di tiratore ha sempre il suo stacco | giro (treno 26/12) | FATTO — su main con la 7.999.764 (26/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

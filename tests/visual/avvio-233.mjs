@@ -81,13 +81,14 @@ if (!PARTE || PARTE === '2') {
   const P = []; for (let i = 0; i < 8; i++) { P.push(await pg.evaluate(() => { const e = document.querySelector('[data-cpm="avanzamento233"]'); if (!e) return null; const b = e.getBoundingClientRect(); return { pct: +e.getAttribute('data-pct'), vis: getComputedStyle(e).display !== 'none' && b.width > 40 && b.top >= 0 && b.right <= innerWidth + 1, testo: e.innerText.trim() }; })); await sleep(200); }
   if (FOTO) await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-creazione-pillola.png` });
   const pil = P.filter(Boolean);
-  g(2, cl && pil.some(p => p.vis && /3D/.test(p.testo) && /%/.test(p.testo)), `creazione: pillola d'avanzamento visibile ${pil.length}/8 campioni${pil[0] ? ' · «' + pil[0].testo + '»' : ''} · richieste ${rete.L.filter(x => x.tappa === 'creazione').map(x => x.u.split('/').pop()).join(', ') || 'nessuna'}`);
+  g(2, cl && pil.some(p => p.vis && /giocatori/i.test(p.testo) && /%/.test(p.testo)), `creazione: pillola d'avanzamento visibile ${pil.length}/8 campioni${pil[0] ? ' · «' + pil[0].testo + '»' : ''} · richieste ${rete.L.filter(x => x.tappa === 'creazione').map(x => x.u.split('/').pop()).join(', ') || 'nessuna'}`);
   rete.tappa = 'intro'; const ci = await clickByText(pg, 'INIZIA I PROVINI');
   const C = []; const t0 = Date.now(); let fotoFatta = false;
   while (Date.now() - t0 < 45000) { const s = await pg.evaluate(() => { const a = document.querySelector('[data-cpm="attesa233"]'); const w = window.__CPM_G233 || {}; return { att: !!a, pct: a ? +a.getAttribute('data-pct') : null, glb: !!window.__CPM_INTRO_GLB, fant: !!w.introFantocci, salt: w.introSaltata || null, tela: !!document.querySelector('canvas'), salta: !!document.querySelector('[data-cpm="intro-salta"]') }; }).catch(() => null);
     if (s) { s.t = Date.now() - t0; C.push(s); if (s.att && !fotoFatta && s.t > 1500 && FOTO) { fotoFatta = true; await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-intro-attesa.png` }); } if (s.glb && C.filter(c => c.glb).length > 8) break; if (s.salt) break; } await sleep(200); }
   if (FOTO) await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-intro-corpi.png` });
-  const conTela = C.filter(c => c.tela && c.salta); const senza = conTela.filter(c => !c.glb && c.t > 700); const scoperti = senza.filter(c => !c.att); const arr = C.find(c => c.glb);
+  const conTela = C.filter(c => c.tela && c.salta); const senza = conTela.filter(c => !c.glb && c.t > 700); const primaAtt = C.find(c => c.att); /* [giro 3089] dal giro 1202 la copertura ha un TETTO di 20 s: con questa rete lenta i corpi arrivano a ~28 s, quindi oltre il tetto (20 s dalla comparsa, piu' 1 s di campionamento) la scena scoperta e' voluta e non si giudica */
+  const scoperti = senza.filter(c => !c.att && !(primaAtt && c.t - primaAtt.t > 19000)); const arr = C.find(c => c.glb);
   const pcts = [...new Set(C.filter(c => c.att).map(c => c.pct))];
   g(2, ci && conTela.length >= 5, `intro: scena 3D osservata (${conTela.length} campioni con la tela)`);
   g(2, !C.some(c => c.fant), `intro: fantocci di ripiego ${C.some(c => c.fant) ? 'COMPARSI' : 'mai comparsi'}`);
@@ -126,7 +127,7 @@ async function partita(nome, schermo, mobile) {
   console.log(`  [${nome}] fasi: ${C.filter((c, i) => i === 0 || c.ph !== C[i - 1].ph || c.att !== C[i - 1].att || c.pr !== C[i - 1].pr).map(c => `${(c.t / 1000).toFixed(0)}s ${c.ph}${c.att ? ' ATTESA ' + c.pct + '%' : ''} ${c.pr || ''}`).join(' → ').slice(0, 600)}`);
   g(3, prima === 0, `${nome}: modelli chiesti restando sul menu: ${prima}${prima ? ' (' + rete.L.filter(x => x.tappa === 'menu').slice(0, 3).map(x => x.u.split('/').pop()).join(', ') + '…)' : ''}`);
   g(3, Lp.filter(x => /\.glb$/.test(x.u)).length >= 5, `${nome}: modelli chiesti dall'ingresso in carriera in poi: ${Lp.length} file, ${MB(byte)} MB (${rete.L.filter(x => x.tappa === 'carriera').length} in carriera, ${rete.L.filter(x => x.tappa === 'partita').length} all'apertura della partita)`);
-  g(3, pilC.length >= 3 && pctC.length >= 2 && pctC[pctC.length - 1] > pctC[0] && /3D/.test(pilC[0].testo), `${nome}: in carriera la pillola d'avanzamento e' in vista ${pilC.length}/16 campioni, percentuale ${pctC.join('→') || '-'}${pilC[0] ? ' · «' + pilC[0].testo + '»' : ''}`);
+  g(3, pilC.length >= 3 && pctC.length >= 2 && pctC[pctC.length - 1] > pctC[0] && /giocatori/i.test(pilC[0].testo), `${nome}: in carriera la pillola d'avanzamento e' in vista ${pilC.length}/16 campioni, percentuale ${pctC.join('→') || '-'}${pilC[0] ? ' · «' + pilC[0].testo + '»' : ''}`);
   g(3, in3D.length >= 12 && nudi.length === 0, `${nome}: scena 3D in vista senza corpi pronti: ${nudi.length} campioni su ${in3D.length}${nudi[0] ? ' (primo: ' + nudi[0].ph + ' ' + nudi[0].pr + ')' : ''}`);
   g(3, !C.some(c => c.avv || c.d2), `${nome}: nessun avviso «3D non caricabile» ne' 2D`);
   g(3, visto >= 3 && pctA.length >= 2 && pctA[pctA.length - 1] > pctA[0], `${nome}: partita aperta a scaricamento in corso — schermata d'attesa in vista ${C.filter(c => c.att).length} campioni, percentuale ${pctA.join('→') || '-'}`);

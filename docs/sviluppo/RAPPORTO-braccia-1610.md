@@ -1008,3 +1008,10 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 - Verdi: i tre guardiani nuovi, orme-2900, figlio-2575, dettagli-2053, bimbo-1108, bimbo-1109, bimbi-pelle-1880, scuola-1770, ospedale-1170, ospedale-1772, arrivo-2447, parata-bus-2625, mappa-unica, test:logic 81/0; revisione-1775 (verde 15/15, rosso 0/15).
 - Rosso già sulla base: scuola-1172 (solo la voce dei fotogrammi: 25 contro 31,3 sulla versione di prima, 24,3 contro 28,7 qui).
 - Non girati: gate completo, partita-vera.
+
+## Giro 3127 · PO-3354 — la consegna della fascia e gli applausi (richiesta di Antonio 26/12 23:54 «cura le scene 3d»)
+- Difetti (src/16): dopo lo stacco il vecchio capitano finiva dove passa la telecamera, che per circa due secondi mostrava l'interno della sua maglia; la «C» della fascia era capovolta; l'eroe in piedi teneva le mani davanti ai calzoncini; chi applaudiva non batteva mai le mani (clip `sit-clap`: un pugno in aria e l'altra mano sulla pancia, mani mai a meno di 29 cm; `rohr-standing-clapping`: mani ferme a 13-15 cm).
+- Ora: capitano dal lato senza fascia; «C» dritta; braccia lungo i fianchi (`_lungo3127`); applauso guidato da `_applauso1712` (`BATTE3127`/`MANI3127`), anche nello spogliatoio prima della partita. Rosso `__CPM_NO_G3127`.
+- Guardiano `fascia-vicino-3127` (verde e rosso): telecamera dal corpo piu' vicino 99 cm (8 col rosso), mani dell'eroe a 29 cm dal centro (9), battono le mani 6 persone capitano compreso (0).
+- Verdi: fascia-434, spogliatoio-vicino-3108, seduti-2902, orme-2900, gesti-884, sguardo-891, cerchio-2350, mappa-unica, test:logic 81/0. Girati insieme ad altri, fascia-434, gesti-884, sguardo-891 e cerchio-2350 erano rossi: da soli sono verdi.
+- Rossi anche senza questo giro: `spogliatoio-1026` (cade solo il braccio rosso: 6,3 cm sulla base, 7,6 qui, soglia 8; il verde passa a 0 cm) e `ritmo-2051` (pullman e autografi, durate). Non girati: gate completo, partita-vera.

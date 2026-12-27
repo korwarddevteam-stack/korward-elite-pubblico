@@ -8,6 +8,7 @@
 import { chromium } from 'playwright';
 import { startServer, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 import { conPrivacy542 } from './lib/privacy-542.mjs'; /* [giro 542 PO-529] servizi del browser spenti */
+const PIANO3091 = process.env.CPM_PIANO3091 === '1'; /* [giro 3091] la memoria si ferma: penultima e ultima partita pulite a confronto */
 const ROSSO = process.env.CPM_ROSSO || '', GLB = process.env.CPM_GLB !== '0', PARTITE = +(process.env.CPM_PARTITE275 || 2);
 const srv = await startServer(); const port = srv.address().port;
 const opts = { headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--js-flags=--expose-gc'] };
@@ -18,7 +19,9 @@ const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => err
 await page.addInitScript(() => { /* [diagnosi] conta i callback rAF per sorgente: un ciclo di una partita smontata che gira ancora si vede qui */
   const raf = window.requestAnimationFrame.bind(window); window.__RAF275 = new Map();
   window.requestAnimationFrame = cb => { try { const k = String(cb).slice(0, 60); const m = window.__RAF275; const e = m.get(k) || { n: 0, fns: new WeakSet(), d: 0 }; e.n++; if (!e.fns.has(cb)) { e.fns.add(cb); e.d++; } m.set(k, e); } catch (e) {} return raf(cb); }; });
-await page.addInitScript(([g, r]) => { window.__CPM_GLB = g; window.__CPM_PRESENT = 1; if (r) r.split('+').forEach(k => window[k] = 1); }, [GLB, ROSSO]);
+/* [giro 3091 · PO-3318] CPM_DISCO502=1 accende il disco dei volti come sul telefono (sotto ?cpmtest=1 e' spento): il 3083 toglie lo spessore
+   dei capelli solo dopo che la testa e' sul disco, quindi senza disco il banco tiene ~12 MB che il telefono non tiene. */
+await page.addInitScript(([g, r, dsk]) => { window.__CPM_GLB = g; window.__CPM_PRESENT = 1; if (dsk) window.__CPM_DISCO502 = 1; if (r) r.split('+').forEach(k => window[k] = 1); }, [GLB, ROSSO, process.env.CPM_DISCO502 === '1']);
 const cdp = await ctx.newCDPSession(page);
 const PROTO = { O3D: 'THREE.Object3D.prototype', Mesh: 'THREE.Mesh.prototype', Skin: 'THREE.SkinnedMesh.prototype', Tex: 'THREE.Texture.prototype', Geo: 'THREE.BufferGeometry.prototype', Mat: 'THREE.Material.prototype', Mix: 'THREE.AnimationMixer.prototype', Rend: 'THREE.WebGLRenderer.prototype', Canvas: 'HTMLCanvasElement.prototype', Scene: 'THREE.Scene.prototype' };
 async function conta() {
@@ -155,6 +158,10 @@ for (let g = 0; g < PARTITE; g++) {
       await page.evaluate(s => { try { window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 300 }); } catch (e) {} }, 555 + g * 99); /* l'autoplay porta da solo la scheda prepartita e le formazioni fino al gioco */
       await sleep(4000); }
     await sleep(2000); }
+  if (PIANO3091 && g + 3 === PARTITE) { /* [giro 3091 · PO-3318] avvio della penultima: tolti gli agganci di collaudo TRANNE autoplay, fase e carriera (servono a giocarla e ad arrivare alla prossima);
+     quelli che il montaggio della prossima partita rimette si tolgono di nuovo al suo avvio. Cosi' la penultima e l'ultima si misurano entrambe pulite. */
+    const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key) && !/^__CPM_(AUTOPLAY|PHASE|CAREER)$/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
+    console.log('agganci __CPM* tolti (penultima, restano autoplay, fase e carriera)', n); T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
     console.log('agganci __CPM* tolti', n);
@@ -183,6 +190,15 @@ if (process.argv.includes('--guardiano')) {
   /* [giro 938] BUDGET DI MEMORIA su 3 partite di fila (CPM_MB938=<MB>): heap dopo GC all'avvio della 3ª, tolti gli agganci di collaudo.
      Misurato 317 MB sul 7.999.287 (prima delle correzioni 282-286: 581 MB gia' alla 2ª). Verde = una scena sola E heap <= budget;
      rosso (CPM_ROSSO=__CPM_NO_GLOFF o altra correzione tolta) = scene >= 2 O heap > budget. Blocca il rilascio se la memoria torna a crescere. */
+  if (PIANO3091) { /* [giro 3091 · PO-3318] LA MEMORIA SI FERMA. Misurato sulla 754: la cache dei volti si riempie (48 teste) alla 3ª partita, poi il robot
+       coi tocchi veri resta a 392-393 MB fino alla 7ª. Verde = all'avvio dell'ultima una scena sola e heap <= penultima + CPM_PIANO_MB3091 MB (10).
+       Rosso (CPM_ROSSO, es. __CPM_NO_G2482: la scena vecchia resta) = scene >= 2 o heap oltre la penultima + 10. */
+    const p = T.find(t => t.nome === `avvio-${PARTITE - 1}-senza-__CPM`), D = +(process.env.CPM_PIANO_MB3091 || 10);
+    if (!p) { console.log('❌ sonda cieca: penultima pulita non misurata'); await b.close(); srv.close(); process.exit(2); }
+    const v = g.Scene === 1 && g.post <= p.post + D, okP = ROSSO ? !v : v;
+    console.log(`${okP ? '✅' : '❌'} ${ROSSO ? (okP ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okP ? 'PASS piano-3091' : 'FAIL piano-3091')}: heap dopo GC ${PARTITE - 1}ª ${p.post} MB → ${PARTITE}ª ${g.post} MB (tetto +${D}) · scene ${p.Scene} → ${g.Scene} · ritratti ${p.rit && p.rit.n} → ${g.rit && g.rit.n} · avvio-1 ${a1.post} MB`);
+    await b.close(); srv.close(); process.exit(okP ? 0 : 1);
+  }
   if (process.env.CPM_MB938) {
     const B = +process.env.CPM_MB938, mbOk = g.post <= B, scOk = g.Scene === 1, v = scOk && mbOk;
     const okB = ROSSO ? !v : v;

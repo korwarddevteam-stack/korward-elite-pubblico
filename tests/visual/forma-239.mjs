@@ -88,14 +88,16 @@ async function parteA(init) {
   const A = await apriCarriera166({ vp: { width: 375, height: 667 }, mobile: true, init, nome: 'Collaudo Salienti' });
   let m = null, g = null;
   try {
+    /* [giro 3068] mentre la partita e' a schermo gli agganci __CPM_CAREER sono svuotati: patch si tiene da prima, il giocatore si legge dal salvataggio */
+    await A.page.evaluate(() => { window.__PATCH239 = window.__CPM_CAREER.patch; });
     await apriPrompt166(A.page); g = await gioca166(A.page, 'solo', { seme: 7304 }); await sleep(1200);
     if (g.finita) {
-      await A.page.evaluate(() => { const C = window.__CPM_CAREER; const p = C.snapshot(); const F = ['WWDLW', 'LDWWL', 'DDWLW', 'WLLDW', 'LWDWD'];
+      await A.page.evaluate(() => { const p = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}); const F = ['WWDLW', 'LDWWL', 'DDWLW', 'WLLDW', 'LWDWD'];
         const st = (p.standings || []).map((r, i) => { const f = F[i % F.length]; const w = 3 + (i % 3), d = 2, l = 5 - (i % 3); return { ...r, wins: w, draws: d, losses: l, played: w + d + l, pts: w * 3 + d, gf: 14 - i % 5, ga: 10, gd: 4 - i % 5, f239: f }; });
-        C.patch({ standings: st }); });
-      await sleep(600); await festa(A.page); await A.page.setViewportSize({ width: 375, height: 667 }); await sleep(600);
+        window.__PATCH239({ standings: st }); });
+      await A.page.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.standings.every(r => r.f239); } catch (e) { return false; } }, null, { timeout: 15000 }).catch(() => {}); await festa(A.page); await A.page.setViewportSize({ width: 375, height: 667 }); await sleep(600);
       await A.page.evaluate(() => { const d = document.querySelectorAll('[data-cpm="puntino200"]'); if (d[3]) d[3].click(); }); await sleep(600);
-      m = await A.page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); const wk = p.week || 1;
+      m = await A.page.evaluate(() => { const p = (JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {}); const wk = p.week || 1;
         const nx = [...(p.calendar || [])].filter(x => x && !x.played && (x.week | 0) > wk).sort((a, b) => (a.week | 0) - (b.week | 0))[0] || null;
         const r = nx ? (p.standings || []).find(x => x.id === nx.opponentId) : null; const q = document.querySelector('[data-cpm="anteprima224-forma"]');
         return { scheda: !!document.querySelector('[data-cpm="prossima200"]'), avv: nx ? nx.opponentName : null, avvId: nx ? nx.opponentId : null, f239: r ? r.f239 : null, played: r ? r.played : null,
@@ -103,7 +105,7 @@ async function parteA(init) {
       /* [giro 344] DECISIONE PO-609 (giro 336): la rassegna mostra la classifica DOPO la giornata, quindi la forma dell'avversario
          include il suo risultato di questa giornata. Il riferimento e' la forma che il gioco SALVA tornando alla carriera (come
          partita-336 F5), non quella del banco prima della giornata. Confronto esatto, soglie invariate. */
-      if (m && m.avvId) { await chiudi166(A.page); await sleep(1500);
+      if (m && m.avvId) { await chiudi166(A.page); await sleep(1500); await A.page.waitForFunction(() => window.__CPM_CAREER && typeof window.__CPM_CAREER.snapshot === 'function', null, { timeout: 20000 }).catch(() => {});
         const d = await A.page.evaluate((id) => { const r = (window.__CPM_CAREER.snapshot().standings || []).find(x => x.id === id); return r ? { f239: r.f239 || null, played: r.played } : null; }, m.avvId);
         m.f239Banco = m.f239; m.f239 = d ? d.f239 : null; m.played = d ? d.played : null; }
     }

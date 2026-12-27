@@ -24,7 +24,7 @@ function salva(over = {}) {
   const s = 78;
   return { name: 'Guardiano Cessione', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 3, week: 8, weekLived: false, age: 27, ovr: s, tutorialDone: true, position: 'CEN',
     club: CLUB, stats: { 'velocità': s, tecnica: s, fisico: s, 'mentalità': s, tiro: s, passaggio: s, dribbling: s, posizionamento: s },
-    form: 70, morale: 70, fatigue: 10, coachTrust: 70, teamChemistry: 60, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], matches: 0, goals: 0, assists: 0, bankBalance: 80000, u18Seasons: 1,
+    form: 70, morale: 70, fatigue: 10, coachTrust: 45/* [giro 3067] sotto 55: dal giro 2099 senza voti recenti i rialzi oltre 55 si fermano */, teamChemistry: 60, popularity: 40, contract: { duration: 3, wage: 9000, expiresAtSeason: 5 }, matchHistory: [], matches: 0, goals: 0, assists: 0, bankBalance: 80000, u18Seasons: 1,
     history: [], worldMemory: [], rival: null, totalMatches: 120, totalGoals: 20, log: [], diary: [], sagas: {}, ...AP, ...over };
 }
 async function apri(browser, port, player, flags, vw = 412) {
