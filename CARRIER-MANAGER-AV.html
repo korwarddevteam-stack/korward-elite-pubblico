@@ -96780,17 +96780,16 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
    memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
    Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
    cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
-const VERS3019={a:{foto:3,volto:0.425},b:{foto:4,alto:1}};
 function Titolo3019({onVai,onCrediti}){
-  const V=VERS3019[(typeof window!=='undefined'&&window.__CPM_T3019)||"a"],[ok,setOk]=useState(false),[mis,setMis]=useState(null);
-  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(V.foto):"";
+  const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
+  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
   /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
      testo grande, riga dell'installazione), quindi si misura e si rimisura quando cambia */
   React.useLayoutEffect(()=>{const f=()=>{try{const R=rad.current,T=testi.current;if(!R||!T)return;const n=[R.clientWidth,R.clientHeight,T.offsetTop].map(Math.round);setMis(p=>p&&p.every((x,i)=>x===n[i])?p:n);}catch(_e){}};
     f();const t=setTimeout(f,600);window.addEventListener("resize",f);let ro=null;try{ro=new ResizeObserver(f);ro.observe(testi.current);}catch(_e){}
     return()=>{clearTimeout(t);window.removeEventListener("resize",f);if(ro)ro.disconnect();};},[]);
   const L=mis?mis[0]:400,H=mis?mis[1]:760,su=mis?mis[2]:380,pc=L>=640,basso=H<660;
-  const lf=pc?Math.max(L*0.5,H*0.62):Math.max(L,V.alto?H/2:0),af=lf*2,topF=pc?-af*0.09:V.alto?Math.min(0,(H-af)*0.3):Math.min(0,Math.max(-af*0.2,su-14-V.volto*af));
+  const lf=pc?Math.max(L*0.5,H*0.62):L,af=lf*2,topF=pc?-af*0.09:Math.min(0,Math.max(-af*0.2,su-14-VOLTO*af));
   const om="0 2px 14px rgba(5,8,16,0.9)",dk=a=>"rgba(13,15,20,"+a+")";
   const kw=basso?58:pc?84:66;
   const marchio=<div style={{textAlign:"center"}}>
@@ -96808,13 +96807,11 @@ function Titolo3019({onVai,onCrediti}){
     {pc&&<img src={src} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(30px) brightness(.4)"}}/>}
     <div style={{position:"absolute",top:topF,height:af,width:lf,...(pc?{right:0,WebkitMaskImage:"linear-gradient(90deg,transparent 0%,#000 34%)",maskImage:"linear-gradient(90deg,transparent 0%,#000 34%)"}:{left:(L-lf)/2})}}>
       <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
-    {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:<>
-      {V.alto?<div style={{position:"absolute",left:0,right:0,top:0,height:"42%",background:"linear-gradient(180deg,"+dk(0.85)+" 0%,"+dk(0.5)+" 60%,"+dk(0)+" 100%)"}}/>:null}
-      <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-(V.alto?90:60),background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(V.alto?0.8:0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/></>}
+    {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:
+      <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-60,background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/>}
     <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
-    {V.alto&&!pc?<div style={{position:"absolute",left:16,right:16,top:basso?"7%":"9%",animation:"t3019s .5s ease-out both"}}>{marchio}</div>:null}
     <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
-      {(!V.alto||pc)&&<div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>}
+      <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
       {_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
         {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
           <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
