@@ -2528,7 +2528,7 @@ const LOCALE={
     pressReview:"📰 Rassegna Stampa",
     liveWeekSub:"allenamento, eventi e crescita",
     homeMatch:"Casa",awayMatch:"Trasferta",cup:"Coppa",
-    rehabWeeksLeft:"sett. rimanenti",stopWeeksLeft:"sett. di stop rimanenti",
+    rehabWeeksLeft:"sett. rimanenti",stopWeeksLeft:"sett. di stop rimanenti",stopWeekLeft:"sett. di stop rimanente",rehabWeekLeft:"sett. rimanente",
     advanceInjured:"⏭️ Avanza (infortunato)",
     matchPromptTitle:"Hai una partita!",matchPromptCup:"Gara di Coppa!",matchPromptWhat:"cosa vuoi fare?",
     understood:"✅ Capito",cannotPlayInjured:"Non puoi giocare (infortunato)",
@@ -4890,6 +4890,7 @@ const _css2794=()=>`[data-pan2940] button[style*="text-align: left"][style*="bac
 @media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
 .f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
 .cpm-velo150>.cpm-pan150{position:relative;z-index:1}.cpm-velo150[data-busto2797] [data-doppio2797]{display:none!important}
+.cpm-velo150[data-basso3095] [data-cpm="finestra-testa"]{min-height:0!important;padding:8px 16px 6px!important;background:none!important;border-bottom:0!important}
 .cpm-velo150{background:var(--v2940,${TINTE.bg})!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .cpm-pan150{box-shadow:none!important}
 .f2794-filo{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.f2794-filo::-webkit-scrollbar{display:none}
@@ -5182,6 +5183,7 @@ function cose3093(a,b,t,oro,pal){const om=(y,rx=70)=><ellipse cx="100" cy={y} rx
     tabellone:<>{om(192,60)}<path d="M52 128v62M148 128v62" stroke="#39424f" strokeWidth="9"/><rect x="10" y="26" width="180" height="104" rx="10" fill={buio} stroke="#5b6675" strokeWidth="4"/><path d="M20 36h160v20H20z" fill={a}/>{scudo(46,88,.95)}<path d="M138 70h32v18q0 14-16 22-16-8-16-22z" fill="#5b6675"/><text x="100" y="104" textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="800" fontSize="44" fill={oro}>VS</text></>};}
 /* di che cosa si parla, dalle parole della finestra o del momento: [parole, cosa, luogo]. La prima che c'e' vince: le cose precise prima delle generiche. */
 const TEMI3093=[
+  [/rivale|vuole il tuo posto/,"maglia","spogliatoio"],/* [giro 3095] «Il rivale in casa» parla del posto, non della fascia */
   [/vita privata|è nato|è nata|matrimoni|nozze|sposa|primo figlio|fidanzat/,"casa","citta"],
   [/infortun|infermeria|ospedale|pediatr|dottore|medico|fisioterap|massaggiator|crioterap|riabilita|stiramento|lesione|contrattura/,"medico","campo"],
   [/lettera|busta nel tuo/,"lettera","citta"],[/analisi video/,"lavagna","campo"],[/squadra del cuore/,"cuore","stadio"],
@@ -5231,17 +5233,23 @@ function quadro3088(k,p,extra){if(!_g3088())return k==="presidente"&&_g3087()?{l
   if(k==="maglia")return cosa("spogliatoio","maglia",{num:x.num||(p&&p.jerseyNum)||10,nome:String((p&&p.name)||"").trim().split(/\s+/).pop()});
   if(k==="addio")return cosa("campo","scarpini");if(k==="presentazione")return cosa("stadio","microfono");if(k==="sorteggi")return cosa("palco","urna");
   return cosa("stadio","pallone");}
-function Quadro2797({q,testa2797}){const rif=useRef(null),[h,setH]=useState(null),[par,setPar]=useState(""),p=DI2797.player,club=(p&&p.club)||club2940(),q0=q||{},chi0=q0.chi===undefined?(testa2797&&testa2797.chiave?{tipo:testa2797.tipo||"giocatore",chiave:testa2797.chiave,tinta:testa2797.tinta||((testa2797.tipo||"giocatore")==="giocatore"?club.c:"#27303f")}:p?chi2797("",p):null):q0.chi;
+/* [giro 3095 · PO-3322] SUI TELEFONI PICCOLI LA SCENA SOPRA LA FINESTRA SI RICONOSCE ANCORA. Sotto i 150 px restava una striscia di fondo
+   (sabbia, scrivania, piedi degli armadietti) e sotto di lei la testa della finestra con un altro stadio: due strisce e nessuna cosa. Ora la testa
+   si abbassa e perde il suo stadio, l'oggetto o il volto si vedono da poco piu' di 50 px e della scena si vede la parte alta. Quando e' «basso»
+   ci resta finche' lo spazio non torna largo (195): la testa piu' bassa allunga la scena, senza il margine le due misure si inseguirebbero.
+   Rosso window.__CPM_NO_G3095. */
+const _g3095=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3095);
+function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=useRef(null),[h,setH]=useState(null),[par,setPar]=useState(""),p=DI2797.player,club=(p&&p.club)||club2940(),q0=q||{},chi0=q0.chi===undefined?(testa2797&&testa2797.chiave?{tipo:testa2797.tipo||"giocatore",chiave:testa2797.chiave,tinta:testa2797.tinta||((testa2797.tipo||"giocatore")==="giocatore"?club.c:"#27303f")}:p?chi2797("",p):null):q0.chi;
   /* [giro 3093] il volto dell'eroe solo dove si parla di lui (quadro.eroe): altrove chi parla nella finestra o la cosa di cui si parla */
   const via=_g3093()&&!q0.eroe&&!q0.cosa&&(_eroe3093(chi0,p)||(!chi0&&q0.chi===undefined)),dett=q0.testo||par,parl=via?chi3093(dett,p):null,tm=via&&!parl?cosa3093(dett,p):null,chi=via?parl:chi0,v=via?{...q0,luogo:tm&&tm.certo?tm.luogo:q0.luogo||(parl?"ufficio":"stadio"),cosa:tm?tm.cosa:null}:q0;
   React.useLayoutEffect(()=>{const io=rif.current,velo=io&&io.parentElement,pan=velo&&velo.querySelector(".cpm-pan150");if(!pan)return;
-    const m=()=>{const z=velo.getBoundingClientRect(),r=pan.offsetTop;const k=velo.offsetHeight&&z.height?r:0;setH(x=>x!==null&&Math.abs(x-k)<2?x:k);if(_g3093()){const w=parole3093(pan);setPar(x=>x&&x.slice(0,24)===w.slice(0,24)?x:w);}};m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(pan);ro.observe(velo);}window.addEventListener("resize",m);return()=>{if(ro)ro.disconnect();window.removeEventListener("resize",m);};},[]);
-  const largo=typeof window!=="undefined"&&window.innerWidth>=900,busto=!!(chi&&chi.chiave&&!largo&&h>=150),mis=Math.round(Math.min(300,(h||0)*0.74));
-  React.useLayoutEffect(()=>{const w=rif.current&&rif.current.parentElement;if(w){if(busto||tm)w.setAttribute("data-busto2797","1");else w.removeAttribute("data-busto2797");}},[busto,!!tm]);
-  return(<div ref={rif} data-cpm="quadro2797" data-chi={chi?chi.tipo+":"+chi.chiave:undefined} data-luogo={v.luogo||"stadio"} data-cosa={v.cosa?v.cosa.che:undefined} data-certo={tm?tm.certo:undefined} data-alto={h||0} aria-hidden="true" style={{position:"absolute",top:0,left:0,right:0,height:largo?"100%":h==null?"60%":h+24,overflow:"hidden",pointerEvents:"none",background:luogo2797(v.luogo||"stadio",club)+(largo?" center bottom/auto 100% repeat-x,":" center bottom/cover no-repeat,")+TINTE.bg}}>
+    const m=()=>{const z=velo.getBoundingClientRect(),r=pan.offsetTop;const k=velo.offsetHeight&&z.height?r:0;setH(x=>x!==null&&Math.abs(x-k)<2?x:k);if(_g3095()&&k)setBasso(x=>window.innerWidth<900&&(x?k<195:k<150));if(_g3093()){const w=parole3093(pan);setPar(x=>x&&x.slice(0,24)===w.slice(0,24)?x:w);}};m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(pan);ro.observe(velo);}window.addEventListener("resize",m);return()=>{if(ro)ro.disconnect();window.removeEventListener("resize",m);};},[]);
+  const largo=typeof window!=="undefined"&&window.innerWidth>=900,busto=!!(chi&&chi.chiave&&!largo&&h>=(basso?84:150)),mis=Math.round(Math.min(300,(h||0)*(basso&&h<130?0.86:0.74)));
+  React.useLayoutEffect(()=>{const w=rif.current&&rif.current.parentElement;if(w){if(busto||tm)w.setAttribute("data-busto2797","1");else w.removeAttribute("data-busto2797");if(basso)w.setAttribute("data-basso3095","1");else w.removeAttribute("data-basso3095");}},[busto,!!tm,basso]);
+  return(<div ref={rif} data-cpm="quadro2797" data-chi={chi?chi.tipo+":"+chi.chiave:undefined} data-luogo={v.luogo||"stadio"} data-cosa={v.cosa?v.cosa.che:undefined} data-certo={tm?tm.certo:undefined} data-alto={h||0} aria-hidden="true" style={{position:"absolute",top:0,left:0,right:0,height:largo?"100%":h==null?"60%":h+24,overflow:"hidden",pointerEvents:"none",background:luogo2797(v.luogo||"stadio",club)+(largo?" center bottom/auto 100% repeat-x,":basso?" center "+(/^(ufficio|spogliatoio|stampa|palco)$/.test(v.luogo||"")?45:v.luogo==="mare"?93:78)+"%/cover no-repeat,":" center bottom/cover no-repeat,")+TINTE.bg}}>
     <span style={{position:"absolute",inset:0,background:largo?"rgba(8,11,17,.72)":"linear-gradient(180deg,rgba(8,11,17,.30) 0,transparent 30%,transparent 62%,rgba(8,11,17,.55) 100%)"}}/>
     {busto&&<span className="cpm-rise" style={{position:"absolute",left:"50%",bottom:23,width:mis,height:mis,marginLeft:-mis/2}}><Volto2797 tipo={chi.tipo} chiave={chi.chiave} tinta={chi.tinta} h={mis}/></span>}
-    {v.cosa&&!largo&&h>=90&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}</div>);}
+    {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}</div>);}
 /* chi ti parla in questo momento */
 function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#27303f";
   if(/^(procuratore|rinnovo|offert)/.test(k)&&p.agent&&p.agent.name)return{tipo:"procuratore",chiave:p.agent.name,tinta:ab};

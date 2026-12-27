@@ -847,7 +847,7 @@ const WEEKLY_IMPULSES=[
     {txt:"⛈️ All'aperto — il vero campo si gioca in tutte le condizioni",ef:{fisico:1,fatigue:13,form:5}},
     {txt:"🏋️ Al coperto — tecnica e tattica senza rischi",ef:{tecnica:1,fatigue:7,form:3}},
   ]},
-  {id:"wi_sponsor_auto",cond:_brandOk453/* [7.453.0] un brand non insegue un ragazzo della Primavera */,cat:"opportunità",txt:"Una casa automobilistica ti offre un accordo sponsorship. Macchina in cambio di 3 post social.",choices:[
+  {id:"wi_sponsor_auto",cond:_brandOk453/* [7.453.0] un brand non insegue un ragazzo della Primavera */,cat:"opportunità",txt:"Una casa automobilistica ti offre un accordo di sponsorizzazione. Macchina in cambio di 3 post social.",choices:[
     {txt:"🚗 Firmo — è un bel riconoscimento",ef:{popularity:8,value:0.08,morale:7}},
     {txt:"🤝 Passo — voglio restare autentico",ef:{morale:5,coachTrust:3}},
   ]},
@@ -2179,7 +2179,7 @@ const CAREER_MOMENTS=[
      {txt:"🙋 Cedo il tiro a un compagno. Non me la sento.",ef:{morale:-8,coachTrust:-6},mem:"Lasciasti il rigore decisivo. Alcune scelte non si dimenticano."},
    ]},
   {id:"cm_presidente_notte",name:"L'Offerta della Notte",
-   trigger:(p)=>p.proStatus==="pro"&&(p.value||0.8)>=2.0&&(p.season||1)>=3&&(p.renewalSeason||0)!==(p.season||1)/* [7.161.0 A2] non la settimana dopo un rinnovo vero */,
+   trigger:(p)=>p.proStatus==="pro"&&(p.value||0.8)>=2.0&&(p.season||1)>=3&&(p.renewalSeason||0)!==(p.season||1)&&((typeof window!=="undefined"&&window.__CPM_NO_G3095)||(!p.loan&&stagioniClub2384(p)>=1))/* [giro 3095] «il doppio, firma adesso» a chi era arrivato in prestito da una settimana *//* [7.161.0 A2] non la settimana dopo un rinnovo vero */,
    prob:0.04,
    txt:"📱 Il presidente ti convoca alle 22:00: «Ho un'offerta sul tavolo. Il doppio del tuo stipendio. Firma adesso o la ritiro.»",
    choices:[
@@ -2807,16 +2807,26 @@ const _g3087=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3087);
 const NOMI3087={rap:"Rapporto col presidente",morale:"Morale",fid:"Fiducia del mister",intesa:"Intesa con la squadra"};
 /* com'e' finita la risposta dell'anno scorso: {met,pos,d,txt} o null (altro club, nessun colloquio, piazzamento non archiviato) */
 function memoria3087(p){try{const S=p.season||1,m=p.pres3087,cid=cid1008(p);if(!m||m.s!==S-1||!m.imp||!m.t||m.cid!==cid)return null;
-  const a=(p.leagueArchive||[]).find(x=>x&&x.season===S-1&&x.playerClubId===cid&&x.playerPos>=1);if(!a)return null;
+  const a=(p.leagueArchive||[]).find(x=>x&&x.season===S-1&&x.playerClubId===cid&&x.playerPos>=1);
+  /* [giro 3095 · PO-3322] tornato da un prestito il presidente non ricordava niente: la classifica dell'anno era quella dell'altro club */
+  if(!a)return(!(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&(p.leagueArchive||[]).some(x=>x&&x.season===S-1&&x.playerClubId&&x.playerClubId!==cid))?{via:1,met:false,pos:0,d:0,txt:m.imp==="pazienza"?"Un anno fa mi chiedesti pazienza, poi sei andato a giocare altrove. Adesso sei di nuovo qui.":"Un anno fa mi hai dato la tua parola, poi sei andato a giocare altrove. Adesso sei di nuovo qui."}:null;
   const pos=a.playerPos,met=pos<=m.t,dove=pos===1?"abbiamo vinto il campionato":"siamo arrivati "+(typeof POSTI2588!=="undefined"&&POSTI2588[pos]||(pos===11?"all'":"al ")+pos+"° posto"),k=m.imp+(met?"1":"0");
   const V={parola1:[3,"Un anno fa mi hai dato la tua parola, e "+dove+". L'hai mantenuta."],parola0:[-3,"Un anno fa mi hai dato la tua parola. Volevo i primi "+m.t+", "+dove+". Me lo ricordo."],
     piu1:[5,"Un anno fa mi dicesti che potevi fare anche di più. Bene: "+dove+". Avevi ragione tu."],piu0:[-6,"Un anno fa mi hai promesso più di quanto ti chiedessi. Poi "+dove+". Le parole grosse si pagano."],
     pazienza1:[4,"Un anno fa mi chiedesti pazienza, e invece "+dove+". Queste sorprese mi piacciono."],pazienza0:[0,"Un anno fa mi chiedesti pazienza e l'ho avuta: "+dove+". Quest'anno ne ho di meno."]}[k];
   return V?{met,pos,d:V[0],txt:V[1]}:null;}catch(_e){return null;}}
 /* i tre scambi: [{k,q,ob?,r:[{id,t,re,fx}]}] — q = quello che dice lui, t = la tua risposta, re = come reagisce, fx = effetti */
+/* [giro 3095] vinta la coppa europea il presidente apriva con «non possiamo permetterci stagioni mediocri»: un trofeo di club dell'anno prima, vinto qui, si nomina */
+function _coppa3095(p){return !(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&(p.trophies||[]).some(t=>t&&t.season===(p.season||1)-1&&!t.isNational&&t.type!=="int"&&t.club&&p.club&&(t.club===p.club.n||t.club===p.club.name));}
 function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n=(typeof stagioniClub2384==="function"?stagioniClub2384(p):0),nuovo=S<=1||n===0,mem=memoria3087(p);
-  const frase=String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
-  if(mem)A={q:mem.txt,r:mem.met?[
+  const _ls3095=p.lastLeagueShift,_ls=!(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&_ls3095&&_ls3095.season===S-1&&(p.leagueArchive||[]).some(x=>x&&x.season===S-1&&x.playerClubId===cid1008(p))?_ls3095:null;
+  /* [giro 3095 · PO-3322] un mese dopo la retrocessione il presidente apriva con «Semplice: lavora, segna, vinci»: retrocessione e promozione le nomina lui per primo */
+  const frase=_ls&&_ls.playerRelegated?"Siamo retrocessi, e non l'ho ancora mandata giù. Quest'anno si risale.":_ls&&_ls.playerPromoted?"Siamo saliti, ed è stata una festa. Adesso viene il difficile: restarci.":_coppa3095(p)?"L'anno scorso abbiamo alzato un trofeo insieme. Adesso tutti vorranno batterci.":String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
+  if(mem&&mem.via)A={q:mem.txt,r:[
+      {id:"cresciuto",t:"Torno più forte di come sono partito",re:"È per questo che ti abbiamo lasciato andare.",fx:{morale:3}},
+      {id:"vale",t:"La parola che le ho dato vale ancora",re:"Allora ripartiamo da lì.",fx:{rap:2}},
+      {id:"posto",t:"Adesso voglio giocarmi il posto qui",re:"Il mister ti aspetta. Convincilo.",fx:{fid:2}}]};
+  else if(mem)A={q:mem.txt,r:mem.met?[
       {id:"squadra",t:"Il merito è di tutta la squadra",re:"Bravo. Così parla uno che nello spogliatoio conta.",fx:{intesa:3}},
       {id:"ancora",t:"E quest'anno facciamo meglio",re:"È quello che volevo sentire.",fx:{rap:2}},
       {id:"calma",t:"Ora si ricomincia da zero",re:"Giusto. L'anno scorso non dà punti.",fx:{fid:2}}]:[
