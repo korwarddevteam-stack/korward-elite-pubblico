@@ -18711,7 +18711,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          if(!_q31.ok&&_arcSrcX!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2145)){const _sx=ballArcTgtX-_arcSrcX,_sz=ballArcTgtZ-_arcSrcZ,_sl=Math.hypot(_sx,_sz);
            if(_sl>0.5){{const _v9=Math.min(_sl/Math.max(ballArcDur,0.2),12)*0.8;_q31.r2709={x:_sx/_sl*_v9,z:_sz/_sl*_v9};}/* [giro 2709] velocita' con cui il tocco arriva a terra */_q31.win._tw2145={k:P.hlSitKey,x:ball.position.x-_sx/_sl*0.7,z:ball.position.z-_sz/_sl*0.7};_q31.win._carry526={x:_q31.win._tw2145.x,z:_q31.win._tw2145.z,t:0.6};}}}/* in volo: il vincitore va incontro al punto d'arrivo */
        else if(_q31&&ballArcActive&&_q31.win===hero&&ballArcT>=0){_q31.tx=ballArcTgtX-(_q31.vx!=null?_q31.vx:(_q31.dir||1))*0.7;_q31.tz=ballArcTgtZ-(_q31.vz||0)*0.7;
-         /* [giro 2958 PO-3200, rosso __CPM_NO_G2958, guardiano passo-continuo-2958] anche il pallone che l'eroe ha rubato rotola e rallenta, vedi sotto */
+         /* [giro 2958 PO-3185, rosso __CPM_NO_G2958, guardiano passo-continuo-2958] anche il pallone che l'eroe ha rubato rotola e rallenta, vedi sotto */
          if(_q31.ok&&_arcSrcX!=null&&!_no2958()){const _sx=ballArcTgtX-_arcSrcX,_sz=ballArcTgtZ-_arcSrcZ,_sl=Math.hypot(_sx,_sz);if(_sl>0.5){const _v9=Math.min(_sl/Math.max(ballArcDur,0.2),10)*0.8;_q31.r2958={x:_sx/_sl*_v9,z:_sz/_sl*_v9};}}}
        else if(_q31&&!ballArcActive&&!hlPostArcType&&hero){_q31.t+=aDt;
          if(!_q31.win){let _bm=null,_bd=1e9;const _home=_q31.ok;
@@ -18725,7 +18725,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             chi arrivava e ripartiva a 5. Ora rotola rallentando finche' l'avversario in corsa non lo riprende. */
          const _no2709=typeof window!=='undefined'&&!!window.__CPM_NO_G2709;
          if(_wm&&_wm!==hero&&!_q31.ok&&!_q31.pres&&_q31.r2709&&!_no2709&&aDt>0&&(_q31.r2709.on||!(_q31.r2709.on=1)))/* nel fotogramma in cui il tocco finisce il pallone l'ha gia' mosso il volo */{const R9=_q31.r2709,f9=Math.exp(-2.4*aDt);ball.position.x=clamp(ball.position.x+R9.x*aDt,-46,46);ball.position.z=clamp(ball.position.z+R9.z*aDt,-31,31);R9.x*=f9;R9.z*=f9;}
-         /* [giro 2958 PO-3200] IL PALLONE RUBATO DALL'EROE NON SI PIANTA. Misurato in partita vera (seme 892 azione 2, «Chiusura immediata»): finito il tocco il pallone passava da 9,3 u/s a zero
+         /* [giro 2958 PO-3185] IL PALLONE RUBATO DALL'EROE NON SI PIANTA. Misurato in partita vera (seme 892 azione 2, «Chiusura immediata»): finito il tocco il pallone passava da 9,3 u/s a zero
             in un fotogramma, restava fermo un decimo e tornava da solo verso l'eroe a 6 u/s da 1,8 u. Ora rotola rallentando e l'eroe lo raggiunge di corsa. */
          if(_wm===hero&&_q31.ok&&!_q31.pres&&_q31.r2958&&aDt>0&&(_q31.r2958.on||!(_q31.r2958.on=1))){const R9=_q31.r2958,f9=Math.exp(-3.4*aDt);ball.position.x=clamp(ball.position.x+R9.x*aDt,-46,46);ball.position.z=clamp(ball.position.z+R9.z*aDt,-31,31);R9.x*=f9;R9.z*=f9;}
          if(_wm){const _dx=ball.position.x-_wm.position.x,_dz=ball.position.z-_wm.position.z,_dd=Math.hypot(_dx,_dz);
