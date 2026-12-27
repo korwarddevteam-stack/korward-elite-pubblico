@@ -1414,6 +1414,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3440 | 27/12 | giro 3213: rigore con rincorsa vera | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
 | PO-3444 | 27/12 | giro 3217: misura dei tempi di comparsa delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
 | PO-3445 | 27/12 | giro 3218: tagli provati sui tempi delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3478 | 27/12 | giro 3251: dribbling perso, l'eroe parte subito e il pallone rubato resta basso | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
