@@ -1001,7 +1001,7 @@ function _ik1025(B,tgt,w,giu,P2222){try{if(!B||!(w>0))return false;const T=THREE
   const _h80=giu&&giu.isVector3&&!(typeof window!=='undefined'&&window.__CPM_NO_G1580B);let hl=null;
   if(_h80){/* [giro 1580] la cerniera del gomito nella posa della clip, nel sistema dell'omero (prima di muoverlo) */const u=B.U.userData;const fo=new T.Vector3().subVectors(W.hn,W.el);hl=new T.Vector3().crossVectors(W.e2,fo);
     if(hl.length()>0.2*fo.length()){hl.normalize().applyQuaternion(W.uw.clone().normalize().invert());(u.h1580||(u.h1580=new T.Vector3())).copy(hl);}else hl=u.h1580||null;}
-  B.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));B.U.updateMatrixWorld(true);
+  if(_g3147())_mira3147(B.U,W.e2,W.nr);else B.U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));B.U.updateMatrixWorld(true);
   if(hl){/* [giro 1580] L'OMERO RUOTA SUL SUO ASSE finche' la cerniera del gomito non sta nel piano spalla-gomito-mano: senza, col gomito portato
      dal polo (sopra la spalla) l'avambraccio si piegava di lato e all'indietro rispetto al gomito (misurato: 14-22 fotogrammi rovesciati) */
     B.F.getWorldPosition(W.el);const a=W.el.clone().sub(W.s).normalize(),nd=new T.Vector3().crossVectors(a,W.t.clone().sub(W.el));
@@ -1009,7 +1009,7 @@ function _ik1025(B,tgt,w,giu,P2222){try{if(!B||!(w>0))return false;const T=THREE
     if(hw.lengthSq()>1e-8&&nd.lengthSq()>1e-8){hw.normalize();nd.normalize();const ang=Math.atan2(a.dot(new T.Vector3().crossVectors(hw,nd)),hw.dot(nd));
       B.U.getWorldQuaternion(W.uw);B.U.parent.getWorldQuaternion(W.pw);W.q.setFromAxisAngle(a,ang);B.U.quaternion.copy(W.pw.normalize().invert().multiply(W.q).multiply(W.uw.normalize())).normalize();B.U.updateMatrixWorld(true);}}
   B.F.getWorldPosition(W.el);B.H.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.e.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
-  if(W.e2.lengthSq()>1e-10&&W.e.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.e.normalize());B.F.getWorldQuaternion(W.lw);B.F.parent.getWorldQuaternion(W.pw);B.F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));B.F.updateMatrixWorld(true);}
+  if(W.e2.lengthSq()>1e-10&&W.e.lengthSq()>1e-10){if(_g3147())_mira3147(B.F,W.e2,W.e);else{W.q.setFromUnitVectors(W.e2.normalize(),W.e.normalize());B.F.getWorldQuaternion(W.lw);B.F.parent.getWorldQuaternion(W.pw);B.F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));}B.F.updateMatrixWorld(true);}
   for(const b of [B.U,B.F]){const u=b.userData;(u.q1025o||(u.q1025o=new T.Quaternion())).copy(b.quaternion);}return true;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1025=String(_e&&_e.message||_e);}catch(_e2){}return false;}}
 /* [giro 2000 PO-2227, rosso __CPM_NO_G2000, guardiano tuffo-braccio-2000] NEL TUFFO IL BRACCIO NON SCATTA. Le mani del portiere vanno sul
    pallone con l'IK a due ossa (MANI1680). MISURATO (banco gi55, tiro parato, corpi accesi): omero destro 150 e 178 gradi in un fotogramma
@@ -1475,7 +1475,7 @@ function _impugna1711(root,lato,G,A,N,r,w,polo,key,piatto,curva,dt){try{const T=
   if(_g1714()){C14=_cambio1714(root,lato,key,qv,polo,dt);if(C14.e<1){/* il palmo sullo stesso punto del manico, con la mano girata solo in parte */W.a.copy(M.n).applyQuaternion(qv);W.b.copy(M.d).applyQuaternion(qv);W.o.copy(M.off).applyQuaternion(qv);tv.copy(G).addScaledVector(W.a,-dietro).addScaledVector(W.b,su).sub(W.o);}}
   _ik1025(B,tv,w,polo);
   const L=root.userData.c1583||(root.userData.c1583=[]);const tieni=b=>{const o={b,qi:b.quaternion.clone(),qo:null};L.push(o);return o;};
-  const H=M.H;H.updateWorldMatrix(true,true);H.parent.getWorldQuaternion(W.pw).normalize().invert();const oh=tieni(H);W.q.copy(W.pw).multiply(qv);H.quaternion.slerp(W.q,w);H.updateMatrixWorld(true);oh.qo=H.quaternion.clone();
+  const H=M.H;H.updateWorldMatrix(true,true);(_g3147()?_qW908(H.parent,W.pw):H.parent.getWorldQuaternion(W.pw)).normalize().invert();const oh=tieni(H);W.q.copy(W.pw).multiply(qv);H.quaternion.slerp(W.q,w);H.updateMatrixWorld(true);oh.qo=H.quaternion.clone();
   /* dita: si chiudono finche' il segmento tocca il tubo. Il conto si fa una volta per tipo di presa, nel riferimento della mano; poi si rimette la posa trovata */
   let S=M.sol[key];const tutte=M.dita.concat([M.pol]);
   if(!S){S=M.sol[key]=[];H.getWorldPosition(W.h);H.getWorldQuaternion(W.qs).normalize();const rel=v=>v.clone().applyQuaternion(W.qh.clone().invert()).applyQuaternion(W.qs);
@@ -2410,6 +2410,13 @@ function _qW908(o,out){o.updateWorldMatrix(true,false);if(typeof window!=='undef
   for(let c=0;c<3;c++){const l=Math.hypot(e[3*c],e[3*c+1],e[3*c+2])||1;e[3*c]/=l;e[3*c+1]/=l;e[3*c+2]/=l;}
   for(let it=0;it<3;it++){W.b.copy(W.a).invert().transpose();const f=W.b.elements;for(let j=0;j<9;j++)e[j]=0.5*(e[j]+f[j]);}
   W.m.setFromMatrix3(W.a);return out.setFromRotationMatrix(W.m);}
+/* [giro 3147 · PO-3374] IL BRACCIO MIRA GIUSTO ANCHE SU OSSA DEFORMATE. Misurato: il fisioterapista che massaggia, l'eroe in beneficenza e alla firma avevano la mano che saltava di 1-2 cm in un
+   fotogramma col gomito fermo. Due cause, una radice: le ossa del braccio hanno assi non perpendicolari (taglia del corpo). (1) in `_mano1019` la rotazione letta da assi storti cambia formula di colpo;
+   (2) la mira calcolata nel mondo arrivava a ~1 cm dal punto, e in `_spalle146` si vedeva a ogni accensione della regola. Qui l'osso si gira nello spazio del padre: la direzione voluta e' esatta.
+   da/a = direzioni di mondo (com'e' ora l'osso, come deve stare). Rosso __CPM_NO_G3147, guardiano mano-scatti-3147. */
+const _g3147=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3147);let _w3147=null;
+function _mira3147(o,da,a){const T=THREE,W=_w3147||(_w3147={m:new T.Matrix3(),a:new T.Vector3(),b:new T.Vector3(),q:new T.Quaternion()});o.parent.updateWorldMatrix(true,false);W.m.setFromMatrix4(o.parent.matrixWorld).invert();
+  W.a.copy(da).applyMatrix3(W.m).normalize();W.b.copy(a).applyMatrix3(W.m).normalize();o.quaternion.premultiply(W.q.setFromUnitVectors(W.a,W.b)).normalize();}
 /* [giro 1610 · PO-1837, Antonio 23/12 «al movimento del braccio e relativa posizione umana, in molte scene sembrano contorcersi»]
    IL BRACCIO QUASI DISTESO NON SALTA FRA DUE GOMITI. La regola tiene la mano della clip e sposta la spalla: un braccio che nella clip e' disteso
    (rohr-swaying-arms, destro: piega 1-3 gradi) si deve piegare di 6-20 gradi, e il piano della piega era quello della clip. A 1-3 gradi quel
@@ -2603,10 +2610,10 @@ function _spalle146(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G
     if(_g1610()&&!_polo1610(W,U,a1,b1))continue;
     const ca=Math.max(-1,Math.min(1,(a1*a1+dl*dl-b1*b1)/(2*a1*dl))),sa=Math.sqrt(Math.max(0,1-ca*ca));
     W.e.copy(W.D).multiplyScalar(ca*a1).addScaledVector(W.pp,sa*a1);/* gomito nuovo, relativo alla spalla */
-    W.q.setFromUnitVectors(W.e2.normalize(),W.t.copy(W.e).normalize());_qW908(U,W.uw);_qW908(U.parent,W.pw);
-    U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));_umw1334(U);
+    if(_g3147())_mira3147(U,W.e2,W.e);else{W.q.setFromUnitVectors(W.e2.normalize(),W.t.copy(W.e).normalize());_qW908(U,W.uw);_qW908(U.parent,W.pw);
+    U.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.uw));}_umw1334(U);
     F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.e2.subVectors(W.hn,W.el);W.t.copy(W.s).addScaledVector(W.D,dl).sub(W.el);
-    if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));_umw1334(F);}
+    if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){if(_g3147())_mira3147(F,W.e2,W.t);else{W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));}_umw1334(F);}
     if(forza1613){F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.q.setFromUnitVectors(W.av0,W.hn.sub(W.el).normalize());W.lw.identity().slerp(W.q,0.7);W.hq[k].premultiply(W.lw);}/* [giro 1613] la mano accompagna l'avambraccio che scende: il polso non si spezza */
     _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
   _gomito1875(B);_polso1875(B);_torsione1875(B);if(typeof window!=='undefined'&&window.__CPM_W1878)window.__CPM_W1878(B);/* testimone del giro 1878: solo sul banco */
