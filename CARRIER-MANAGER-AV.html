@@ -67506,7 +67506,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
         const drby=isDerby(player.club?.id,opponent?.id);
         const isExCl=(player.history||[]).some(h=>h.club===opponent?.n||h.clubId===opponent?.id)||(player.worldMemory||[]).some(m=>m.type==="ex_club"&&m.clubId===opponent?.id);
         const rivalMatch=player.rival&&(player.rival.club?.id===opponent?.id||player.rival.club?.n===opponent?.n);
-        const mCtx=drby?`${drby.e} ${drby.name}`:isExCl?"🏠 Ritorno al passato — ex squadra":rivalMatch?`🆚 La squadra di ${player.rival?.name||"il tuo rivale"}`:(mw>=8)?"Partita decisiva per il titolo":(mw>=6)?"Scontro diretto in classifica":null;
+        const mCtx=drby?`${drby.e} ${drby.name}`:isExCl?"🏠 Ritorno al passato — ex squadra":rivalMatch?`🆚 La squadra di ${player.rival?.name||"il tuo rivale"}`:(!(typeof window!=="undefined"&&window.__CPM_NO_G3232)&&(context==="cup"||context==="euro_group"||context==="euro_ko"))?null/* [giro 3232 · PO-3459] in coppa niente frasi di campionato (titolo, classifica); il peso della gara e il distintivo restano quelli */:(mw>=8)?"Partita decisiva per il titolo":(mw>=6)?"Scontro diretto in classifica":null;
         /* [7.313.0 collaudo PO «dovrebbe specificare per dare maggiore pathos che e' contro la ex squadra»]
            l'avversario e' un club della STORIA dell'eroe? Si riconosce per id (robusto ai rinomini) o per
            nome, escludendo il club attuale — la stessa sorgente `player.history` con cui l'arco narrativo
