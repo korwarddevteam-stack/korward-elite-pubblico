@@ -9028,8 +9028,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _surf185=(t,home)=>{
       const D=_cg185?(home?_cg185.depthHome:_cg185.depthAway):16,H=_cg185?(home?_cg185.hHome:_cg185.hAway):11,N=_cg185?_cg185.tiers:2;
       if(N<=1){const a=-D/2+0.6,b=D*0.40;return{d:a+(b-a)*t,y:3.0+(H+0.6-3.0)*t};}
-      if(t<0.55){const u=t/0.55,a=-D/2+0.6,b=-D*0.10;return{d:a+(b-a)*u,y:3.0+(H*0.62-3.0)*u};}
-      const u=(t-0.55)/0.45,a=-D*0.02,b=D*0.32;return{d:a+(b-a)*u,y:H*0.68+(H+1.4-H*0.68)*u};
+      const A=(_cg185&&_cg185.anelli3528)||{z1:-0.10,y1:0.62,z2:-0.02,y2:0.68},k=A.rl&&A.rl!==1?0.28:0.55;/* [giro 3528, seguito] l'anello alto dell'Arechi comincia piu' in basso */
+      if(t<k){const u=t/k,a=-D/2+0.6,b=D*A.z1;return{d:a+(b-a)*u,y:3.0+(H*A.y1-3.0)*u};}
+      const u=(t-k)/(1-k),a=D*A.z2,b=D*0.32;return{d:a+(b-a)*u,y:H*A.y2+(H+1.4-H*A.y2)*u};
     };
     const _cxAt=(t,home)=>{const p=_surf185(t,home);return home?(_sideX+p.d):(-_sideX-p.d);};/* world-x sulla superficie */
     const _cyAt=(t,home)=>_surf185(t,home).y;
