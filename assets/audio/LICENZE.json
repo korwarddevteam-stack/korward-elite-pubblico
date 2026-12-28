@@ -4303,6 +4303,30 @@
     "ogg": 21817,
     "mp3": 23780
    }
+  },
+  "music/temi/2696-riscossa.ogg": {
+   "evento": "tema.riscossa: dopo una sconfitta o una retrocessione (a turno coi tamburi)",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 32.255,
+   "canali": 2,
+   "byte": {
+    "ogg": 316851,
+    "mp3": 452276
+   }
+  },
+  "music/temi/2696-riscossa.mp3": {
+   "evento": "tema.riscossa: dopo una sconfitta o una retrocessione (a turno coi tamburi)",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 32.255,
+   "canali": 2,
+   "byte": {
+    "ogg": 316851,
+    "mp3": 452276
+   }
   }
  }
 }
