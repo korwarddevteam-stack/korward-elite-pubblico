@@ -60,7 +60,7 @@ async function apri(vp, player, no173 = NO173) {
   await installCdnRoutes(page);
   const errors = []; page.on('pageerror', e => errors.push(String(e.message).slice(0, 200)));
   await page.addInitScript(([pl, rosso, n173]) => {
-    window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (rosso) window.__CPM_NO_G165B = 1; if (n173) window.__CPM_NO_G173 = 1;
+    window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_NO_G2254 = 1;/* [giro 3458] dal giro 2254 nelle prime due partite di una carriera nuova il tasto non c'e': qui si giudica il tasto, non chi lo vede */ if (rosso) window.__CPM_NO_G165B = 1; if (n173) window.__CPM_NO_G173 = 1;
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl }));
   }, [player, ROSSO, no173]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 60000 });

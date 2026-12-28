@@ -14,7 +14,7 @@ function conto() { const P = window.__P1610, S = P && P.s, c = P && P.c, I = win
   R.push(r); }
 const srv = await startServer(), b = await launchBrowser(), port = srv.address().port;
 const uno = async flag => { const r = await apri(b, port, 'beneficenza', { sec: 12, flag, conta: `(${conto})()`, eti: '-g2624' }), F = r.F2624 || [], M = F.filter(f => f.m).slice(10), L = F.slice(F.length >> 1), mx = k => +Math.max(...M.map(f => f[k])).toFixed(3), mn = k => +Math.min(...M.map(f => f[k])).toFixed(3);
-  const med = a => a.sort((x, y) => x - y)[a.length >> 1] || 0; return { n: F.length, mic: M.length, bocca: M.length ? [mn('boc'), mx('boc')] : null, presa: M.length ? mx('pre') : null, polso: M.length ? mx('pol') : null, gomito: M.length ? mn('gom') : null, palmo: M.length ? [mn('pal'), mx('pal')] : null, alto: +med(L.map(f => f.a)).toFixed(3), viso: L.every(f => f.d), saluto: +Math.max(...F.map(f => f.sal)).toFixed(2), pe: (r.pe || []).length }; };
+  const med = a => a.sort((x, y) => x - y)[a.length >> 1] || 0; return { n: F.length, mic: M.length, bocca: M.length ? [mn('boc'), mx('boc')] : null, presa: M.length ? mx('pre') : null, polso: M.length ? mx('pol') : null, gomito: M.length ? mn('gom') : null, palmo: M.length ? [mn('pal'), mx('pal')] : null, alto: +med(L.map(f => f.a)).toFixed(3), viso: L.every(f => f.d), saluto: +Math.max(...F.map(f => f.sal)).toFixed(3), pe: (r.pe || []).length }; };
 const [g, r] = await Promise.all([uno([]), uno(['__CPM_NO_G2624'])]); await b.close(); srv.close(); let ok = true; const V = (s, c) => { if (!c) ok = false; console.log((c ? '✅ ' : '❌ ') + s); };
 console.log('verde ' + JSON.stringify(g) + '\nrosso ' + JSON.stringify(r));
 V('misurato', g.n > 150 && r.n > 150 && !g.pe && g.mic > g.n * 0.9);

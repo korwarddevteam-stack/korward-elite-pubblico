@@ -26,15 +26,37 @@ TEMI = {
   'vittoria': dict(titolo='A Legend Will Rise', autore='CodeManu', pagina='content/a-legend-will-rise-orchestral', file='sites/default/files/A%20Legend%20Will%20Rise.mp3',
                   sha256='6c38472a541777c3ac2826e8623f1424a1d2ccc3757e16cafb270b004e64a65b', tratto=(0, 48, 0.02, 5), loop=False, quando='schermata di fine partita dopo una vittoria',
                   licenza=CC0 + ". L'autore: «No attribution required but always appreciated»"),
-  'sconfitta': dict(titolo='Sad Orchestral Theme', autore='Gichco (profilo «obscure music»)', pagina='content/sad-orchestral-theme', file='sites/default/files/mess.wav',
-                  sha256='ad0b17f5af2b71714731f0cbe6de58c254b1aa354c7998b38245fa146cbebcfe', tratto=(30, 74, 1.5, 5), loop=False, quando='schermata di fine partita dopo una sconfitta',
-                  licenza=CC0 + ". L'autore: «Released under Public Domain»"),
   'vita': dict(titolo='At Home - Orchestral', autore='Wolfgang_', pagina='content/at-home-orchestral', file='sites/default/files/cinematic-calm.wav',
                   sha256='2977b4e410edc2d21269406b0d464f3602c4678fbd81d81d6b8b36e30963360f', tratto=(0, 74, 0.3, 2.5), loop=True, quando='autografi, impegni fuori dal campo, infermeria',
                   licenza=CC0),
   'presidente': dict(titolo='Prologue Theme', autore='CleytonKauffman', pagina='content/prologue-theme', file='sites/default/files/Prologue%20Theme.zip', dentro='Prologue Theme.ogg',
                   sha256='2d8d2cb25f61cccb174f887e1b7db97de235d3513c3affc19510764766d411fe', tratto=(3.6, 79, 1.2, 4), loop=True, quando='firma, trattativa e richiami del presidente',
                   licenza=CC0 + '. Notice: «Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman/»'),
+  # [giro 3496 · PO-3723] le seconde tracce, alternate con le prime
+  'vigilia-b': dict(titolo='Cinematic percussion loop', autore='Marwan Antonios', pagina='content/cinematic-percussion-loop', file='sites/default/files/Cinematic%20percussion%20loop%202.wav',
+                  sha256='ade4b816c9cfd27993efac89e308f2646e2b0791dcbce521f67cfc3653b25559', tratto=(0, 12, 0.004, 0.004), giri=[(0, 0), (0, 0), (-9, 0), (0, 0)], loop=True, quando='riunione tecnica e prepartita di derby, finali e partite pesanti',
+                  licenza=CC0, letta='2026-12-28'),
+  # [giro 3497 · PO-3724] Antonio 28/12 sui tamburi: «I primi 9 seconda della musica sono fighissimi» → un secondo brano della stessa famiglia
+  'vigilia-c': dict(titolo='Pirates Incoming', autore='Eldritch Grim', pagina='content/pirates-incoming', file='sites/default/files/pirates_incoming_loop.wav',
+                  sha256='00d1ec0b442db60ade056fe24a72c18cc0f8deed23301f5ec961029f3eb810f9', tratto=(0, 11.61, 0.004, 0.004), giri=[(0, 0), (0, 0), (-9, 0), (0, 0)], loop=True, quando='prepartita di derby, finali e partite pesanti (a turno coi tamburi)',
+                  licenza=CC0, letta='2026-12-28'),
+  'vittoria-b': dict(titolo="Hero's Reprise", autore='nene', pagina='content/heros-reprise', file='sites/default/files/hero_reprise.ogg',
+                  sha256='d84fdd82d483ac6051973f051afee114d2ecc5dc4fd564bac2c12722eb172f92', tratto=(0, 29.8, 0.02, 3), loop=False, quando='schermata di fine partita dopo una vittoria (a turno)',
+                  licenza=CC0, letta='2026-12-28'),
+  'vita-b': dict(titolo='Silver Lining (2025 remix)', autore='Bobjt', pagina='content/silver-lining', file='sites/default/files/silver_lining_2025_loop.mp3',
+                  sha256='a02598a7a9da936ac45d7e452f5fe706bee612c9b3ffb2c4622a72fb0c69a51f', tratto=(0, 55, 0.3, 2.5), loop=True, quando='autografi, impegni fuori dal campo, infermeria (a turno)',
+                  licenza=CC0, letta='2026-12-28'),
+  # [giro 3513 · PO-3740] tre temi per le scene che erano mute
+  'tenera': dict(titolo='Happy moments (piano 1.4)', autore='Centurion_of_war', pagina='content/happy-moments', file='sites/default/files/piano1.4_0.ogg',
+                  sha256='c8a94e9bc928e6701784c6533a467392f7fee7490c53c65766401a71e5d5b496', tratto=(2, 44, 0.05, 3), loop=True, quando='nozze, nascita, brindisi di Natale',
+                  licenza=CC0, letta='2026-12-28'),
+  # [giro 3518 · PO-3745] Antonio 28/12: «Nessuna canzone / musica triste» → via «Sad Orchestral Theme», «A New Start» e «Piano & Drums, positive melancholy»
+  'riscatto': dict(titolo='Generic trailer music', autore='Emma_MA', pagina='content/generic-trailer-music', file='sites/default/files/Generic%20Trailer%20Music_0.mp3',
+                  sha256='f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682', tratto=(0, 44, 0.004, 3), loop=False, quando='dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)',
+                  licenza=CC0, letta='2026-12-28'),
+  'sfida': dict(titolo='Epic Trial', autore='Eldritch Grim', pagina='content/epic-trial', file='sites/default/files/epic_trial.mp3',
+                  sha256='8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8', tratto=(0, 47, 0.004, 1.5), loop=True, quando='arrivo in un club nuovo, murale, contestazione',
+                  licenza=CC0, letta='2026-12-28'),
 }
 
 
@@ -66,9 +88,13 @@ def lufs(x):
 
 def main():
     reg_p = os.path.join(OUT, 'LICENZE.json'); reg = json.load(open(reg_p, encoding='utf8'))
+    solo = [a for a in sys.argv[1:] if a in TEMI]  # nomi dei temi da rifare: senza, tutti
     for k, s in TEMI.items():
+        if solo and k not in solo: continue
         a, b, fi, fo = s['tratto']
         x = np.frombuffer(sh('ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(b - a), '-i', sorgente(k, s), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-').stdout, np.float32).reshape(-1, 2).copy()
+        if 'giri' in s:  # [giro 3497] il ciclo ripetuto con un respiro: per ogni giro i dB all'inizio e alla fine (rampa)
+            x = np.concatenate([x * (10 ** (np.linspace(u, v, len(x)) / 20))[:, None].astype(np.float32) for u, v in s['giri']])
         ni, no = int(fi * SR), int(fo * SR)
         x[:ni] *= np.sin(np.linspace(0, np.pi / 2, ni))[:, None]; x[-no:] *= np.cos(np.linspace(0, np.pi / 2, no))[:, None]
         x *= 10 ** ((-20 - lufs(x)) / 20); x *= min(1, 10 ** (-1.5 / 20) / np.abs(x).max())
@@ -78,8 +104,8 @@ def main():
         riga = {'evento': f"tema.{k}: {s['quando']}", 'cc0': True, 'titolo': s['titolo'], 'generatore': 'tools/audio-2696/prepara.py', 'formati': ['ogg', 'mp3'],
                 'durata_s': round(len(x) / SR, 2), 'canali': 2, 'lufs': round(lufs(x), 1), 'picco_dbfs': round(float(20 * np.log10(np.abs(x).max())), 1), 'loop': s['loop'],
                 'byte': {e: os.path.getsize(f'{base}.{e}') for e in ('ogg', 'mp3')},
-                'sorgente': {'pagina': OGA + s['pagina'], 'file': OGA + s['file'], 'autore': s['autore'], 'licenza': s['licenza'], 'letta': LETTA, 'sha256': s['sha256'],
-                             'taglio': f'tratto [{a:g}, {b:g}) s, sfumato in testa e in coda'}}
+                'sorgente': {'pagina': OGA + s['pagina'], 'file': OGA + s['file'], 'autore': s['autore'], 'licenza': s['licenza'], 'letta': s.get('letta', LETTA), 'sha256': s['sha256'],
+                             'taglio': f'tratto [{a:g}, {b:g}) s, sfumato in testa e in coda' + (f", ripetuto {len(s['giri'])} volte con un crescendo" if 'giri' in s else '')}}
         for e in ('ogg', 'mp3'): reg['altri'][f'{nome}.{e}'] = riga
         print(f"{k:11s} {riga['durata_s']:6.2f}s {riga['lufs']} LUFS picco {riga['picco_dbfs']} · {riga['byte']}")
     json.dump(reg, open(reg_p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)

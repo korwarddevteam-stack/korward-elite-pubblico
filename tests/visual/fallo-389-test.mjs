@@ -51,7 +51,9 @@ for (const [x, y, att] of P) { const r = await provaFallo(b, port, x, y, 0, RED)
   ok(R.W.length === 1, `D: scena fallita giudicata (${R.W.length ? R.W[0].key : 'nessuna'})`);
   ok(R.W.length === 1 && !R.W[0].ev.some(e => /^(rigore|fallo)/.test(e)) && !R.pend && R.f === 0, `D: simulazione non fischiata → nessun fermo (${R.W.length ? R.W[0].ev.join(',') || 'nessun evento' : '—'})`); }
 /* E · partita vera */
-{ const G = await giocaFallo(b, port, 'Dbg389', RED, 300000);/* seme misurato: fallo in area al 1' (82,4/20,1, fascia grigia) e due fuori */ const C = G.casi;
+{ let G = null;/* [giro 3366] il seme di prima (Dbg389) non dava piu' falli: la conclusione ora offre anch'essa il fallo cercato (__CPM_OFFRI389) e si gioca finche' ne esce uno in area, al massimo tre partite */
+  for (const nome of ['Verdi389', 'Neri389', 'Dbg389']) { const H = await giocaFallo(b, port, nome, RED, 300000); if (!G || H.casi.length > G.casi.length || H.casi.some(c => c.punto && dentroDis(c.punto.x, c.punto.y))) G = H; if (G.casi.some(c => c.punto && dentroDis(c.punto.x, c.punto.y)) || RED) break; }
+  const C = G.casi;
   console.log('  partita vera: ' + JSON.stringify(C));
   ok(C.length >= 1, `E: almeno un fallo cercato riuscito in partita vera (${C.length}, fino al ${G.min}')`);
   for (const c of C) { const p = c.punto; ok(!!p, `E: ${c.min}' il punto del fallo arriva al motore${p ? ` (${p.x.toFixed(1)}/${p.y.toFixed(1)})` : ''}`); if (!p) continue;

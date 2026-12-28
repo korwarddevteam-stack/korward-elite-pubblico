@@ -33,7 +33,8 @@ const mx = a => a.pz.length ? Math.max(...a.pz) : null;
 if (!ROSSO && !(mx(N) <= 0.6 * mx(V))) { console.log(`ripeto una volta: ${mx(N)} contro ${mx(V)} ms`); N = await braccio(ROSSO); V = await braccio(true); }
 await b.close(); srv.close();
 /* [giro 3229] il conto dei pezzi (abito573) si confronta a chiavi ordinate: nei due percorsi le stesse voci, coi valori uguali, sono scritte in ordine diverso e il controllo diceva «diversi» con le trame identiche */
-const imp = a => JSON.stringify((a.vesti || []).map(v => [Object.entries(JSON.parse(v.ab) || {}).sort((x, y) => x[0] < y[0] ? -1 : 1), v.t]));
+/* [giro 3475] br3312 (giro 3312) e' l'elenco dei materiali delle braccia: ognuno ha una sigla a caso, diversa a ogni apertura. Il conto si confronta senza. La trama della testa (KorwardNativeHair) non e' un vestito e arriva quando e' pronta: fuori anche lei. Le trame dei vestiti si confrontano tutte */
+const imp = a => JSON.stringify((a.vesti || []).map(v => [Object.entries(JSON.parse(v.ab) || {}).filter(x => x[0] !== 'br3312').sort((x, y) => x[0] < y[0] ? -1 : 1), v.t.split(',').filter(t => !/^KorwardNativeHair_/.test(t)).join(',')]));
 const uguali = !!N.vesti && N.vesti.length >= 2 && imp(N) === imp(V);
 console.log(`nuovo: fase ${N.fase} · pezzi panchina ${JSON.stringify(N.pz)} (max ${mx(N)} ms) · corpi vestiti ${N.vesti ? N.vesti.length : 0}`);
 console.log(`riferimento: fase ${V.fase} · pezzi panchina ${JSON.stringify(V.pz)} (max ${mx(V)} ms)`);

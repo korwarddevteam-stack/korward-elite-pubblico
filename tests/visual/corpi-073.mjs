@@ -66,11 +66,12 @@ if (QUALI.includes('282')) {
     await page.evaluate(([gi]) => window.__CPM_FORCE_SIT(gi, true), [S.gi]); await sleep(2200);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; });
     await page.evaluate((k) => window.__CPM_RESOLVE(k), S.k);
-    const fr = []; const t0 = Date.now(); while (Date.now() - t0 < 14000) { const c = await camp(page); fr.push(c); if (c.ph && !/^hl_/.test(c.ph) && fr.length > 20) break; await sleep(60); }
+    const fr = []; const t0 = Date.now(); while (Date.now() - t0 < 14000) { const c = await camp(page); c.ms = Date.now() - t0; fr.push(c); if (c.ph && !/^hl_/.test(c.ph) && fr.length > 20) break; await sleep(60); }
     const ins = fr.filter(f => f.e && f.e.tilt != null && f.ph === 'hl_result');
     const tmax = Math.max(0, ...ins.map(f => f.e.tilt)); const q = ins.length ? ins.filter(f => f.e.tilt > 45).length / ins.length : null;
     const clips = [...new Set(ins.map(f => f.e.cn || f.e.g).filter(Boolean))];
     console.log(`282 seme ${S.seme} «${S.label}» hl=${JSON.stringify(S.hl)} fotogrammi esito ${ins.length} · inclinazione max ${tmax.toFixed(0)}° · quota >45° ${q == null ? '-' : (q * 100).toFixed(0) + '%'} · clip ${clips.join(',')}`);
+    for (const f of ins.filter(f => f.e.tilt > 45).slice(0, 6)) console.log(`     inclinato ${f.e.tilt}° a ${(f.ms / 1000).toFixed(1)} s dalla scelta · clip ${f.e.cn || f.e.g} [${(f.e.act || []).join(';')}]`); /* [giro 3433] quando e con quale clip */
     if (process.env.VERB) console.log(ins.filter((f,i)=>i%4==0).map(f => `${f.e.tilt}/${f.e.hy} rx${f.e.rx} rz${f.e.rz} [${(f.e.act||[]).join(";")}]`).join("\n"));
     tot.esecuzioni.push({ seme: S.seme, n: ins.length, tmax, q, clips }); tot.tiltMax.push(tmax); if (q != null) tot.tiltQ.push(q);
     await ctx.close();
@@ -127,10 +128,12 @@ if (QUALI.includes('284f')) {
        ha l'origine, quindi la si spegne qui, altrimenti il pallone in volo dopo ~620 ms entra nella misura come «di nessuno». */
     const { ctx, page } = await pagina(() => { window.__CPM_NO554 = 1; window.__CPM_WS38_REC = 1; }); const S = await scena(page, 'angolo', '.', sd);
     if (!S) { console.log('284f: scena non costruita'); await ctx.close(); break; }
-    const t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
+    let t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
          posizione di partenza di oggi) il compagno messo a y 95,8 stava a 93 u dal punto e il rosso __CPM_NO_BATT073 non mordeva (battitore dichiarato
          dal flusso normale, 0/6 rossi). Il compagno si mette sul lato giusto, a 1,7 u dal punto come prima. */
       const ht = window.__CPM_STATE().heroTarget; window.__CPM_MP_PLACE073(k, 96.4, ht && ht.y != null && ht.y < 50 ? 4.2 : 95.8); window.__CPM_FORCE_SIT(gi, false); return n0; }, [S.gi]);
+    /* [giro 3430] il tempo parte dallo scatto di scena, non dalla richiesta: sul runner lento lo scatto arriva anche piu' di un secondo dopo e la finestra misurava ancora la scena di prima */
+    await page.waitForFunction((n) => (window.__CPM_SNAP42 || []).length > n, n0, { timeout: 15000, polling: 30 }).catch(() => {}); t0 = Date.now();
     const fr = []; while (Date.now() - t0 < 2600) { const s = await page.evaluate(() => { try { const st = window.__CPM_STATE(); return { ball: st.ball, hero: st.hero, pl: (st.players || []).filter(p => p.team === 'home' && !p.gk).map(p => ({ x: p.x, y: p.y })) }; } catch (e) { return null; } }); if (s) fr.push({ t: Date.now() - t0, ...s }); await sleep(60); }
     const sp = await page.evaluate(() => window.__CPM_SPOT073 && window.__CPM_SPOT073());
     /* [giro 79] PRIMO SCATTO DEL PALLONE: dove lo mette lo stacco di scena (registro __CPM_SNAP42, mondo → logico) rispetto al punto della scena */
@@ -140,7 +143,7 @@ if (QUALI.includes('284f')) {
     const W = fr.filter(f => f.t >= 750 && f.t <= 2400); const dw = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.68);
     let n001 = 0, mdMin = 1e9; for (const f of W) { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); const dh = dw(f.hero, f.ball); if (md > 3.5 && dh > 3.5) n001++; mdMin = Math.min(mdMin, md); }
     if (process.env.VERB) console.log(W.map(f => { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); return f.t + ':' + f.ball.x.toFixed(0) + ',' + f.ball.y.toFixed(0) + '/' + md.toFixed(1); }).join(' '));
-    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
+    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · pallone lontano dalla bandierina in ${W.filter(f => Math.min(dw(f.ball, { x: 97.5, y: 2.5 }), dw(f.ball, { x: 97.5, y: 97.5 })) > 3.5).length}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
     tot.push({ seme: S.seme, sd, prova, n: W.length, n001, dSnap, mdMin, taker: sp && sp.spot ? sp.spot.taker : null, codice001: W.length >= 4 && n001 >= W.length * 0.75 }); await ctx.close();
     if (W.length >= 4) misurate++; else console.log(`284f seme ${S.seme}: apertura non misurata (${W.length} campioni) — riprovo la scena`);
    }
@@ -187,7 +190,7 @@ const G = [], CIECO = [];
 if (R['282']) { const m = Math.max(0, ...R['282'].tiltMax); if (!R['282'].esecuzioni.length || R['282'].esecuzioni.some(e => !e.n)) CIECO.push('282 senza fotogrammi d\'esito');
   else if (!ROSSO && m > 45) G.push(`282 corpo sdraiato: inclinazione ${m.toFixed(0)}°`); else if (ROSSO && m < 70) G.push(`282 rosso non visibile: inclinazione max ${m.toFixed(0)}°`); }
 if (R['283']) { const T = R['283']; const m = Math.max(0, ...T.map(t => t.piede)); if (!T.length || T.some(t => !t.nDis || t.tMax < 1.0)) CIECO.push('283 disappunto mai montato o visto solo fino a ' + Math.min(...T.map(t => t.tMax || 0)).toFixed(2) + ' s (il picco sta a ~1,0-1,1 s)');
-  else if (T.some(t => !t.hl || t.hl.type !== 'header' || !t.clips.includes('header'))) G.push('283 la manovra non e\' un colpo di testa con la clip header');
+  else if (T.some(t => !t.hl || t.hl.type !== 'header' || !t.clips.some(c => /^(header|testa\d+)/.test(c)) /* dal giro 3296 il colpo di testa in tuffo ha la clip testa3296 */)) G.push('283 la manovra non e\' un colpo di testa con la clip header');
   else if (!ROSSO && m > 0.25) G.push(`283 corpo sospeso nel disappunto: piede a ${m.toFixed(2)} m`); else if (ROSSO && m < 0.40) G.push(`283 rosso non visibile: piede a ${m.toFixed(2)} m`); }
 if (R['284f']) { const T0 = R['284f'], T = T0.filter(t => t.n >= 4); const pochi = SEMI.filter(sd => T.filter(t => t.sd === sd).length < +(process.env.CPM_APERTURE073 || 2));
   if (!T0.length || pochi.length) CIECO.push('284f meno di ' + (process.env.CPM_APERTURE073 || 2) + ' aperture misurate per i semi ' + (pochi.join(',') || SEMI.join(',')));/* [giro 79] per seme, non nel totale */

@@ -22,5 +22,5 @@ const braccio = async (flag) => { const [a, b] = await Promise.all([film('0,1,5,
 const f = o => `scarto massimo in un fotogramma ${o.salto.toFixed(2)} u (${o.dove}) · compagni piu' vicini ${o.vicini.toFixed(2)} u · fotogrammi con almeno due compagni ${o.n}`;
 const solo = process.env.CPM_SOLO; let ok = true; const fin = [];
 if (solo !== 'rosso') { const V = await braccio(''), b = V.n >= 300 && V.salto <= 0.2 && V.vicini >= 0.5; ok = ok && b; fin.push(`VERDE ${b ? 'ok' : 'KO'}: ${f(V)}`); }
-if (solo !== 'verde') { const R = await braccio('__CPM_NO_G3267,__CPM_NO_G3214'), b = R.n >= 300 && R.salto >= 0.4; ok = ok && b; fin.push(`ROSSO ${b ? 'ok' : 'KO'}: ${f(R)}`); }
+if (solo !== 'verde') { const R = await braccio('__CPM_NO_G3267,__CPM_NO_G3214,__CPM_NO_G3366'), b = R.n >= 300 && R.salto >= 0.4; ok = ok && b; fin.push(`ROSSO ${b ? 'ok' : 'KO'}: ${f(R)}`); }
 for (const l of fin) console.log(l); console.log(ok ? '✅ festa-ferma-3267 VERDE' : '❌ festa-ferma-3267 ROSSO'); process.exit(ok ? 0 : 1);

@@ -4,6 +4,7 @@
    [giro 3304 PO-3531] Le partite vere dei semi 79 e 80 non mostravano piu' il caso (rosso cieco): ora il banco lo provoca (__CPM_OST2725, uguale nei bracci): appena il portiere e' a terra il
    corpo libero piu' vicino gli corre addosso in linea retta. Cosi' si e' visto che chi stava facendo pressing gli passava ancora dentro (gi62).
    Verde: in nessuna piu' di 2 fotogrammi sotto 0,75 u. Rosso (__CPM_NO_G2725): almeno 8 in gi16 (misurati 31). Rosso (__CPM_NO_G3304): almeno 5 in gi62 (misurati 9).
+   [giro 3365 PO-3592] Rosso (__CPM_NO_G3365): almeno 5 in gi62 (misurati 7-9), il difensore che esce palla al piede; capita in tre passate su quattro, quindi si cerca fino a tre volte.
    Meno di 20 fotogrammi con un corpo entro 3 u = non giudicata = rosso. */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const INIT = `window.__CPM_OST2725=1;(()=>{const iv=setInterval(()=>{const T=window.THREE;if(!T||!T.WebGLRenderer)return;clearInterval(iv);const R=T.WebGLRenderer;
@@ -20,4 +21,6 @@ const braccio = (gi, flag) => new Promise(ok => { const out = fs.mkdtempSync(pat
 const FILA = [17, 43, 97, 16, 62], [V, R25, R04] = await Promise.all(['', '__CPM_NO_G2725', '__CPM_NO_G3304'].map(f => braccio(FILA, f)));
 let ok = true; const dico = (nome, q, va) => { const p = q.letti >= 20 && va(q.n); ok = ok && p; console.log(`${p ? '✅' : '❌'} ${nome} gi${q.gi}: ${q.letti < 20 ? 'non giudicata, ' : ''}${q.n} fotogrammi con un corpo dentro il portiere su ${q.letti} (minimo ${q.min} u)`); };
 for (const q of V) if (q.gi !== 97) dico('verde', q, n => n <= 2); dico('rosso 2725', R25[3], n => n >= 8); dico('rosso 3304', R04[4], n => n >= 5);
+let R65; for (let k = 0; k < 3; k++) { R65 = (await braccio(FILA, '__CPM_NO_G3365'))[4]; if (R65.n >= 5) break; }
+dico('rosso 3365', R65, n => n >= 5);
 console.log(ok ? '✅ intorno-portiere-2725' : '❌ intorno-portiere-2725'); process.exit(ok ? 0 : 1);

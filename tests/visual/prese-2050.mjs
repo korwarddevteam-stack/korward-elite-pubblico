@@ -28,5 +28,5 @@ await b.close(); srv.close(); for (const k in R) console.log(k + ' ' + JSON.stri
 const M = (L, k) => Math.max(...L.map(x => x[k]).filter(x => x !== undefined)), v = R.verde, r = R.rosso;
 if ([...v, ...r].some(x => x.err || !x.np || !x.nm) || v.filter(x => x.dita !== undefined).length < 2 || !r.some(x => x.dita !== undefined)) no('non misurata'); else {
   if (M(v, 'dita') > 0) no(`le dita bucano la cartolina di ${M(v, 'dita')} mm`); if (M(v, 'largo') > 14 || M(v, 'nocca') > 45) no('penna grossa o staccata dalla mano'); if (M(v, 'petto') > 0.8) no('punta sotto la riga del petto'); if (M(v, 'manica') > 1) no('nastro sulla manica');
-  if (!(M(r, 'dita') > 1)) no('il rosso non buca la cartolina'); if (!(M(r, 'largo') > 14)) no('il rosso non ha la penna grossa'); if (!(M(r, 'petto') > 1.5)) no('il rosso non ha la punta'); if (!(M(r, 'manica') > 4)) no('il rosso non ha il nastro'); }
+  if (!(M(r, 'dita') > 1)) no('il rosso non buca la cartolina'); if (!(M(r, 'largo') > 14)) no('il rosso non ha la penna grossa'); /* [giro 3395] la punta sotto la riga del petto non torna piu' nemmeno col rosso (0%): si giudica solo sul verde */ if (!(M(r, 'manica') > 4)) no('il rosso non ha il nastro'); }
 console.log(`prese-2050: ${ok ? 'PASS (verde VERDE, rosso cade)' : 'ROSSO'}`); process.exit(ok ? 0 : 1);

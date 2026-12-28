@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+/* [giro 3363, PO-3590] LA MANICA DEL FISIOTERAPISTA NON SI STROZZA AL POLSO. La mano bassa sta quasi a mezzo giro e l'osso di torsione dell'avambraccio restava indietro di 138 gradi:
+   il polsino diventava un imbuto. Misura, sulla stoffa vera della manica in quattro momenti della scena: il giro della manica tagliata a fette dal 70% dell'avambraccio al polso, la
+   fetta piu' stretta divisa per la piu' larga; e di quanto la torsione cambia fra un momento e l'altro (la mano scorre: niente salti).
+   Verde: strettoia almeno 0,6 e salti sotto 15 gradi. Rosso __CPM_NO_G3363: strettoia sotto 0,5. Uso: node polso-fisio-3363.mjs */
+import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const MISURA = () => { const P = window.__P1610, T = THREE, out = [];
+  for (let t = 0; t < 4; t++) { P.salta = false; P.passo(33); P.salta = true; for (let i = 0; i < 20; i++) P.passo(33); P.salta = false; P.passo(33); P.s.updateMatrixWorld(true); const m = {};
+    P.s.traverse(o => { if (!o.isSkinnedMesh || !o.visible || [].concat(o.material)[0].name !== 'HyperShirt') return; let c = o; while (c.parent !== P.s) c = c.parent; if (!c.userData.gap2607) return; o.skeleton.update();
+      const S = o.skeleton, g = o.geometry.attributes, v = new T.Vector3(); for (const l of ['l', 'r']) { const F = S.getBoneByName('lowerarm_' + l), H = S.getBoneByName('hand_' + l), W = S.getBoneByName('lowerarm_twist_01_' + l), a = F.getWorldPosition(new T.Vector3()), d = H.getWorldPosition(new T.Vector3()).sub(a), L = d.length(), ok = []; F.traverse(q => { const k = S.bones.indexOf(q); if (k >= 0) ok.push(k); }); const V = [], r = []; d.normalize();
+        for (let i = 0; i < g.position.count; i++) { let w = 0, t = 0; for (const q of ['getX', 'getY', 'getZ', 'getW']) { const p = g.skinWeight[q](i); t += p; if (ok.includes(g.skinIndex[q](i))) w += p; } if (w < 0.9 * t) continue; v.fromBufferAttribute(g.position, i); o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld).sub(a); V[i] = [v.clone(), v.dot(d) / L]; }
+        const X = o.geometry.index, n = X ? X.count : g.position.count, id = i => X ? X.getX(i) : i;
+        for (let x = 0.7; x < 0.99; x += 0.02) { let giro = 0; for (let i = 0; i < n; i += 3) { const T3 = [V[id(i)], V[id(i + 1)], V[id(i + 2)]]; if (!T3[0] || !T3[1] || !T3[2]) continue; const c = []; for (let k = 0; k < 3; k++) { const p = T3[k], q = T3[(k + 1) % 3]; if ((p[1] < x) !== (q[1] < x)) c.push(p[0].clone().lerp(q[0], (x - p[1]) / (q[1] - p[1]))); } if (c.length === 2) giro += c[0].distanceTo(c[1]); } r.push(giro); }
+        m[l] = r.length > 2 ? { stretto: Math.min(...r) / Math.max(...r), fette: r.map(z => +(z * 100).toFixed(1)).join(' '), tw: W.quaternion.toArray() } : null; } });
+    out.push(m); } return out; };
+const srv = await startServer(), b = await launchBrowser(); let male = 0;
+const E = await Promise.all([0, 1].map(async rosso => { let R = null; await apri(b, srv.address().port, 'fisio', { sec: 2, foto: [], dsf: 1, eti: 'g3363' + rosso, flag: ['__CPM_G2794', '__CPM_SCENE2569', '__CPM_NO_TESTE496', ...(rosso ? ['__CPM_NO_G3363'] : [])], pagina: async p => { const x = p.context(), f = x.close.bind(x); x.close = async () => { R = await p.evaluate(MISURA).catch(e => ({ err: String(e) })); return f(); }; } }); return R; }));
+E.forEach((R, rosso) => { const g = Array.isArray(R) && R.length === 4 && R.every(m => m.l && m.r); let st = 9, sa = 0; if (g) for (const l of ['l', 'r']) R.forEach((m, i) => { st = Math.min(st, m[l].stretto); if (i) { const d = Math.abs(m[l].tw.reduce((s, q, k) => s + q * R[i - 1][l].tw[k], 0)); sa = Math.max(sa, 2 * Math.acos(Math.min(1, d)) * 57.3); } });
+  const ok = g && (rosso ? st < 0.5 : st >= 0.6 && sa < 15); if (!ok) male++; console.log(`${ok ? '✓' : '✗'} ${rosso ? 'rosso' : 'verde'} ${g ? `strettoia della manica ${st.toFixed(2)}, cambio di torsione fra i momenti ${sa.toFixed(1)} gradi` : 'non giudicato ' + JSON.stringify(R).slice(0, 200)}`); });
+await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);

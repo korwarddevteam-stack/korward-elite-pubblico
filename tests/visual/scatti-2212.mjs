@@ -26,7 +26,7 @@ function film(seme, flags) {
   return new Promise(res => {
     const out = fs.mkdtempSync('/tmp/scatti-2212-');
     const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],
-      env: { ...process.env, CPM_INIT: INIT, CPM_LEGGI: '__SC2212', CPM_ARRAY: '__SC2212A', CPM_OUT: out, CPM_SEME: seme.split(':')[0], ...(seme.includes(':') ? { CPM_POLITICA: seme.split(':')[1], CPM_ESITO: seme.split(':')[2], CPM_TOD: seme.split(':')[3] } : {}), CPM_HL: '1', CPM_OGNI: '1', CPM_TUTTO: '1', CPM_MAXF: '330', CPM_FLAGS: flags } });
+      env: { ...process.env, CPM_INIT: INIT, CPM_LEGGI: '__SC2212', CPM_ARRAY: '__SC2212A', CPM_OUT: out, CPM_SEME: seme.split(':')[0], ...(seme.includes(':') ? { CPM_POLITICA: seme.split(':')[1], CPM_ESITO: seme.split(':')[2], CPM_TOD: seme.split(':')[3] } : {}), CPM_HL: '1', CPM_OGNI: '1', CPM_TUTTO: '1', CPM_DSF: '0.4', CPM_MAXF: '330', CPM_FLAGS: flags } });
     let err = ''; p.stderr.on('data', d => { err += d; });
     const t = setTimeout(() => p.kill('SIGKILL'), 560000);
     p.on('close', code => { clearTimeout(t); const f = path.join(out, 'array.json');
@@ -50,7 +50,7 @@ function misura(A, soloPartenze) {
   return { n, tot, ex, nt, et };
 }
 console.log('[scatti-2212] nessun corpo raddoppia la velocita\' in un fotogramma, partita vera');
-const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333,__CPM_NO_G2334')]);
+const LAVORI = SEMI.flatMap(s => [() => film(s, ''), () => film(s, '__CPM_NO_G3366,__CPM_NO_G2212,__CPM_NO_G2213,__CPM_NO_G2214,__CPM_NO_G2215,__CPM_NO_G2216,__CPM_NO_G2217,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333,__CPM_NO_G2334')]);
 const bracci = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; bracci[j] = await LAVORI[j](); } };
   await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta: sei insieme finiscono la memoria */
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }

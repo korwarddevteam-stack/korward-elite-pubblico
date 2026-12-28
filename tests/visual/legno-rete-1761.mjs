@@ -4,18 +4,19 @@
      [giro 3270] conta solo lo spostamento contro il verso del tiro: dal giro 2957 il pallone continua la sua diagonale fino alla rete di lato (0,4 u)
    P palo (gi5, rigore sul legno)    arriva a meno di 0,45 u dal piano dei pali e la quota non cade (> 0,45 u    rosso __CPM_NO_G1763: si ferma prima (> 0,6 u)
                                      in 60 ms)      mentre va verso la porta                                       e la quota cade
-   A attesa (gi161 senza apertura)   il tiro parte entro 3 s di scena dall'armo                                    rosso __CPM_NO_G1762: resta in attesa
+   A attesa (gi161 senza apertura) [giro 3369] provocata uguale nei due bracci (__CPM_PROV1762: il volo si ferma a 0,05 s): nelle 190 scene il caso non nasce piu' da solo
+                                    il tiro parte entro 3 s di scena dall'armo                                    rosso __CPM_NO_G1762: resta in attesa
    B barriera (gi161 con apertura)   nessuno dei quattro si sposta di oltre 1 u in pianta nel secondo e mezzo      rosso __CPM_NO_G1764: > 2,5 u
                                      dopo il contatto
    Uso: node legno-rete-1761.mjs · CPM_SOLO=verde|rosso · CPM_CASI=R,P,A,B */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
 
-const CASI = { R: { gi: 5, kind: 'goal', no: 1761 }, P: { gi: 5, kind: 'post', no: 1763, passo: 20 }, A: { gi: 161, kind: 'post', no: 1762 }, B: { gi: 161, kind: 'post', no: 1764, intro: true } };
+const CASI = { R: { gi: 5, kind: 'goal', no: 1761 }, P: { gi: 5, kind: 'post', no: 1763, passo: 20 }, A: { gi: 161, kind: 'post', no: 1762, prov: true }, B: { gi: 161, kind: 'post', no: 1764, intro: true } };
 const SOLO = process.env.CPM_SOLO || '', SCELTI = (process.env.CPM_CASI || 'R,P,A,B').split(',');
 const srv = await startServer(); const port = srv.address().port;
 async function scena(c, rosso) {
   const b = await launchBrowser(); try {
-    const { page } = await apriPartita780(b, port, { name: 'Tiri367' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; if (r) window['__CPM_NO_G' + r] = 1; if (r === 1762) window.__CPM_NO_G3211 = 1; /* dal giro 3211 il pallone e' gia' al piede e il caso non capita piu' */ }, rosso ? c.no : 0); } });
+    const { page } = await apriPartita780(b, port, { name: 'Tiri367' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); if (c.prov) await p.addInitScript(() => { window.__CPM_PROV1762 = 1; }); await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; if (r) window['__CPM_NO_G' + r] = 1; if (r === 1762) window.__CPM_NO_G3211 = 1; if (r === 1764) { window.__CPM_NO_G2318 = 1; window.__CPM_NO_G2313 = 1; } /* dal giro 3211 il pallone e' gia' al piede e il caso non capita piu' */ }, rosso ? c.no : 0); } });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
     await page.evaluate(([g, i]) => { if (i) window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_SIT(g, true); }, [c.gi, !!c.intro]);
     if (c.intro) { await page.waitForFunction(() => /hl_(intro|move)/.test(window.__CPM_PHASE()), null, { timeout: 30000 }); await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(2500); } else await sleep(3500);

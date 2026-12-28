@@ -20,7 +20,7 @@ async function caso(b, url, n, flag) {
   const guasto = (re, ms) => x.route(re, async r => { if (++k > 1) return r.continue(); if (!ms) return r.abort(); await sleep(ms); return r.continue(); });
   if (n === 'dati') await guasto(/teste470\/figurine\.json/); if (n === 'indice') await guasto(/portraits\/ai\/indice\.json/, 7000);
   try {
-    await p.addInitScript(f => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_DISCO502: 1 }); f.forEach(k => window[k] = 1); }, flag);
+    await p.addInitScript(f => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1 }); f.forEach(k => window[k] = 1); }, flag);
     await p.goto(url, { waitUntil: 'load', timeout: 90000 }); await p.waitForFunction(() => document.getElementById('root').children.length > 0 && typeof UfficioStage862 === 'function', null, { timeout: 60000 });
     if (n !== 'indice') await p.evaluate(() => voltiPronti225(9000, false));
     if (n === 'ritratto') { const f = await p.evaluate(m => aspettoFigurina225(m, 'mister').file, NOME); await guasto(new RegExp(f.split('/').pop().replace(/[.?]/g, '\\$&'))); }

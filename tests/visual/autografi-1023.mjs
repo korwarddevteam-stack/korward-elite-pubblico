@@ -27,6 +27,9 @@ const page = await ctx.newPage(); const err = []; page.on('pageerror', e => err.
 const w = { __CPM_GLB: true, __CPM_AUTOGRAFI883: 1, ...(process.env.CPM_ROSSO === '1' ? { __CPM_NO_G1023: true } : {}) };
 await page.addInitScript(o => { if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('g', '1'); } localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, o.w);
   /* i campioni dell'apertura si prendono a ogni fotogramma, sull'orologio della scena: aspettare un tempo fisso misurava la camera gia' stretta */
+  /* [giro 3395] sul banco il primo fotogramma misurabile cadeva a 1,1-1,6 s: finche' non ci sono sei campioni l'orologio della scena va a un quarto */
+  { const vero = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window); let q = 1, base = 0, da = 0; const ora = () => base + (vero() - da) * q, vai = k => { if (k !== q) { base = ora(); da = vero(); q = k; } };
+    performance.now = ora; window.requestAnimationFrame = f => raf(() => { vai(window.__CPM_AUT883 && (window.__AP1023 || []).length < 6 ? 0.25 : 1); f(ora()); }); }
   const ap = window.__AP1023 = []; const gira = () => { try { const s = window.__CPM_AUT883; if (s && s.pronta && s.fase === 'fila' && ap.length < 60) { const m = s._mis(); if (m && m.bimbi) ap.push([Math.round(performance.now() - s.t0), m.bimbi.length, m.bimbi.filter(c => c.dentro).length]); } } catch (e) {} requestAnimationFrame(gira); }; requestAnimationFrame(gira); }, { s: save, w });
 await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1500);
