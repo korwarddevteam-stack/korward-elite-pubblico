@@ -1376,3 +1376,4 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Risultato.** Quota in guardia da 0,67 a 0. **Guardiano** `guardia-finita-3530`, rosso `__CPM_NO_G3530`.
 **Lasciato com'è.** Nel duello di testa l'avversario salta quando il pallone è partito: lo prescrive la regola del giro 343 (l'intervento parte al contatto).
 **Limiti.** Non girati gate completo, partita-vera, telefono.
+**Ripristino del 3471.** Nell'unione della 7.999.795 le due chiamate di `_attesa32` hanno perso l'argomento dell'esultanza: gambe-festa-3471 era rosso su main (guardia dopo il gol 0,32-0,40). Ora la funzione legge `S._esu3530`, scritto accanto al blocco 3472: niente argomenti da perdere. Dopo: 0.
