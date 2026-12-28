@@ -8982,7 +8982,10 @@ const privacy134On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G134P);
    Criterio unico __CPM_APP_TWA (src/00-head.html: ?app=twa, referrer android-app://, oppure il segno di sessione «cpm-app-twa» che sopravvive
    alla ricarica senza parametro). Tutti i punti (Servizi del filo, striscia, fine stagione) passano da questa funzione e da openDonation.
    Rosso: window.__CPM_NO_G3300 rimette il pulsante anche nell'app. Guardiano: tests/visual store-236 (S9). */
-const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&!window.__CPM_NO_G3300);
+/* [giro 3302 · Antonio 28/12 01:55, scheda «Subito, come Plinto»] SUPERA il giro 3300: «Sostieni il progetto» torna anche nell'app Play (TWA), come sul sito.
+   Rischio dichiarato ad Antonio: la regola Google sui pagamenti (answer/9858738) potrebbe essere contestata. Rosso: window.__CPM_NO_G3301 lo rinasconde nell'app
+   (comportamento del giro 3300). Ritirata a mano: tornare alla riga col solo __CPM_APP_TWA. */
+const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&window.__CPM_NO_G3301);
 const openDonation=()=>{try{if(!donazioneVisibile260())return;window.open(DONATION_URL,"_blank","noopener,noreferrer");}catch(e){}};
 // #6: indirizzo feedback OFFUSCATO (non in chiaro nel sorgente) — ricomposto a runtime dai char-code → niente scraping banale
 const _feedbackTo=()=>String.fromCharCode(107,111,114,119,97,114,100,46,100,101,118,116,101,97,109,64,103,109,97,105,108,46,99,111,109);/* [21/09 · direttiva PO: «la mail delle idee non deve essere inviata piu' alla mia mail, ma a korward.devteam@gmail.com»] La casella personale del PO esce dal gioco. Resta l'offuscamento in codici di carattere: e' li' perche' un indirizzo scritto in chiaro dentro una pagina pubblica viene raccolto dai raccoglitori di spam, e la casella nuova merita la stessa protezione della vecchia. */
@@ -97398,8 +97401,12 @@ function Settimana2794({cs,passi,gara,club}){const _av=gara&&CLUBS.find(x=>x.id=
    compare con la regola di sempre (`donazioneVisibile260`). Rosso __CPM_NO_G3005 = com'era. */
 const _g3005=()=>_F2794()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3005);
 const servizi3005=()=>[donazioneVisibile260()&&{k:"sostieni",ico:"cuore",t:"Sostieni il progetto",s:"Aiuti il gioco a crescere",f:openDonation,col:TINTE.oro},{k:"segnala",ico:"idea",t:"Problemi e idee",s:"Scrivi a chi fa il gioco",f:apriSegnala1573}].filter(Boolean);
-function Servizi3005(){return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",gap:SP.sm,marginBottom:_sb(SP.sm)}}>
-  {servizi3005().map(v=><button key={v.k} type="button" data-servizio={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"4px 8px",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"left",gap:7,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,lineHeight:1.2,cursor:"pointer"}}><Ico2797 k={v.ico} d={18} col={v.col||TINTE.sec}/><span style={{minWidth:0}}>{v.t}</span></button>)}</nav>);}
+/* [giro 3302 · Antonio 28/12 «sposta anche problemi ed idee che ha troppa importanza nella schermata»] i due servizi non sono piu' due riquadri sotto la
+   testata: in FONDO ad Adesso c'e' una riga sola, discreta, «Sostieni il progetto · Problemi e idee · versione» (come in Plinto): testo piccolo, senza riquadro,
+   area di tocco alta 44. Restano anche in Opzioni (Cima3005). Rosso __CPM_NO_G3005 = com'era. */
+function Servizi3005(){const v=servizi3005();return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",columnGap:2,marginTop:SP.md,marginBottom:_sb(SP.sm)}}>
+  {v.map((x,i)=><React.Fragment key={x.k}>{i>0&&<span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span>}<button type="button" data-servizio={x.k} onClick={x.f} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 10px",border:0,background:"transparent",color:TINTE.sec,fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,textDecoration:"underline",textUnderlineOffset:3,cursor:"pointer"}}>{x.t}</button></React.Fragment>)}
+  <span style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span><span data-cpm="versione3302" className="cpm-num" style={{padding:"0 10px",color:TINTE.sec,fontSize:FS.caption,lineHeight:1.2}}>v{GAME_VERSION}</span></span></nav>);}
 /* Una riga di Opzioni: disegno, nome, a cosa serve. Tutte uguali, alte almeno 52. */
 function Riga3005({v,prima}){return(<button type="button" data-cpm={v.cpm} data-riga3005={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:52,padding:"7px 14px",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
   <Ico2797 k={v.ico} d={22} col={TINTE.sec}/>
@@ -107873,7 +107880,7 @@ const getThisWeekMatchday=()=>{
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
     DI2797.player=player;return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+";--v2940:radial-gradient(120% 420px at 50% 0,"+tinta2797(c.c)+"73,transparent 100%),"+TINTE.bg+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
-      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}{tab==="dashboard"&&_g3005()&&<Servizi3005/>}
+      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
       {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}{tab==="tu"&&<PrimaVisita3004 k="tu" player={player}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}{tab==="squadra"&&<PrimaVisita3004 k="squadra" player={player}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
@@ -111312,6 +111319,7 @@ const getThisWeekMatchday=()=>{
 
       </>)}
       {_fil&&_sotto2794()}
+      {_fil&&tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto (anche le righe «La tua settimana»…), una riga sola */}
       {/* CALENDAR  (BUG 4 — shows real scheduled matches) */}
       {_fil&&tab==="calendar"&&<Calendario2795 player={player} morta={m=>{try{return _isStaleMd(player,m);}catch(_e){return false;}}}/>}{/* [giro 2795 · PO-3023] */}
       {!_fil&&tab==="calendar"&&(
