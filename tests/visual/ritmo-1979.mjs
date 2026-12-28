@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* [giro 1979 PO-2206] GUARDIANO: IL RITMO DI UNA PARTITA INTERA. Gioca una partita vera (seme 23, scelta «last», 384x758, corpi e teatro accesi) a passo
    fisso di 33 ms, senza disegnare, e per ogni fotogramma degli highlight legge la camera DISEGNATA, il nero dello stacco e l'eroe sul quadro.
-   Verde: 1) l'highlight entra a nero pieno; 2) uscendo dal primo piano d'apertura la camera non supera 65 u/s; 3) a vista non gira oltre 165 gradi/s;
-   4) l'eroe non sta fuori dal quadro durante la sua costruzione. Rosso con __CPM_NO_G1979: 1, 2 e 4 devono cadere (misurato: nero 0 · 85-104 u/s · 1,1 s fuori).
+   Verde: 1) l'highlight entra coperto (nero o, dal 2986, campo 2D); 2) uscendo dal primo piano d'apertura la camera non supera 65 u/s; 3) a vista non gira oltre 165 gradi/s;
+   4) l'eroe non sta fuori dal quadro durante la sua costruzione. Rosso con __CPM_NO_G1979: 2 e 4 devono cadere (l'ingresso ora lo copre il campo 2D anche nel rosso; misurato: 85-104 u/s · 1,1 s fuori).
    I bracci girano in due processi. CPM_SOLO=verde|rosso per uno solo; CPM_JSON=file salva i fotogrammi. */
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -48,7 +48,7 @@ const gioca = async rosso => {
   const t0 = Date.now(), R = []; let hl = 0, prev = '';
   while (Date.now() - t0 < 540000) { const inH = prev.startsWith('hl_');
     const q = await page.evaluate(async d => { window.__Q = null; await window.__FILM.passo(d, true); const g = window.__CPM_G96 ? window.__CPM_G96() : null, el = document.querySelector('[data-cut758]');
-      return { ph: window.__CPM_PHASE(), es: !![...document.querySelectorAll('button')].find(b => /^continua$/i.test(b.textContent.trim())), c: window.__Q, n: el && el.getAnimations().length ? +getComputedStyle(el).opacity : 0, hf: g && g.hf, hh: g && g.hh, ws: g && g.ws }; }, inH ? 33 : 50).catch(() => null);
+      return { ph: window.__CPM_PHASE(), es: !![...document.querySelectorAll('button')].find(b => /^continua$/i.test(b.textContent.trim())), c: window.__Q, n: (() => { const ph = window.__CPM_PHASE(); if (ph === 'hl_intro' && window.__F0 === 'playing') window.__I = (window.__I | 0) + 1; window.__F0 = ph; return ph === 'hl_intro' && (window.__CPM_P2986 || []).length < (window.__I | 0); })() ? 1 /* [giro 3304] dal 2986 il campo 2D resta sopra la scena finche' non e' pronta: coperta come col nero */ : el && el.getAnimations().length ? +getComputedStyle(el).opacity : 0, hf: g && g.hf, hh: g && g.hh, ws: g && g.ws }; }, inH ? 33 : 50).catch(() => null);
     if (!q) break; if (q.ph.startsWith('hl_') && !inH) hl++; prev = q.ph; q.hl = hl; R.push(q); if (q.ph === 'ended') break; }
   await b.close(); srv.close(); if (E.CPM_JSON) fs.writeFileSync(E.CPM_JSON + (rosso ? '-rosso' : '-verde'), JSON.stringify(R));
   let neroMin = 1, uscita = 0, giro = 0, fuori = 0, nIntro = 0, p = null, fila = 0;
@@ -67,6 +67,6 @@ const dice = (ok, t) => { console.log((ok ? '✅ ' : '❌ ') + t); if (!ok) ko++
 bracci.forEach((br, i) => { const r = esiti[i]; console.log(br, JSON.stringify(r));
   if (!r || r.fine !== 'ended' || r.nIntro < 3) return dice(false, br + ': partita non giudicata (servono la fine e almeno 3 highlight)');
   dice(!r.errori.length, br + ': nessun errore di pagina');
-  if (br === 'verde') { dice(r.neroMin >= 0.95, `ingresso a nero pieno (${r.neroMin})`); dice(r.uscita <= 65, `uscita dal primo piano ${r.uscita} u/s (max 65)`); dice(r.giro <= 165, `giro di camera a vista ${r.giro} gradi/s (max 165)`); dice(r.fuori <= 0.2, `eroe fuori dal quadro mentre costruisce ${r.fuori} s (max 0,2)`); }
-  else { dice(r.neroMin <= 0.3, `rosso: ingresso senza nero (${r.neroMin})`); dice(r.uscita >= 72, `rosso: uscita veloce ${r.uscita} u/s (min 72)`); dice(r.fuori >= 0.6, `rosso: eroe fuori dal quadro ${r.fuori} s (min 0,6)`); } });
+  if (br === 'verde') { dice(r.neroMin >= 0.95, `ingresso coperto (${r.neroMin})`); dice(r.uscita <= 65, `uscita dal primo piano ${r.uscita} u/s (max 65)`); dice(r.giro <= 165, `giro di camera a vista ${r.giro} gradi/s (max 165)`); dice(r.fuori <= 0.2, `eroe fuori dal quadro mentre costruisce ${r.fuori} s (max 0,2)`); }
+  else { dice(r.uscita >= 72, `rosso: uscita veloce ${r.uscita} u/s (min 72)`); dice(r.fuori >= 0.6, `rosso: eroe fuori dal quadro ${r.fuori} s (min 0,6)`); } });
 console.log(ko ? 'ritmo-1979 ❌' : 'ritmo-1979 ✅'); process.exit(ko ? 1 : 0);
