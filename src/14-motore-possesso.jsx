@@ -1440,7 +1440,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     /* [24/09 POC — BRAIN] LA PUNIZIONE DAL LIMITE NON E' SEMPRE UN TIRO. Banco 10 partite: 87 tiri su 236 (37 %) erano punizioni
        dirette, perche' ogni fallo oltre 72 di avanzamento e centrale diventava tiro al 70 %. Ora il tiro diretto si prova solo da
        vicino e centrale (>= 78 e entro 18: 45 %), altrimenti la palla va in mezzo o si gioca corta. Rosso __CPM_NO_PUNIZ23. */
-    const _p23=(_W14.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
+    const _p23=(_W14.__CPM_OST926&&(new URLSearchParams(window.location.search||'')).get('cpmtest')==='1')?((adv>=66&&Math.abs(f.y-50)<=26)?1:0)/* [giro 3305] solo banco: ogni punizione vicina si calcia in porta, cosi' punizione-926 trova quelle del compagno */:(_W14.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
     if(_p23>0&&rnd()<_p23){tira(T.p,{intent:"freekick"});return;}
     if(adv>=62&&rnd()<0.5){let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===T.p.i||q.gk)continue;const aq=advDi(q.x,l);if(aq<76&&!_bonusCross26(q,l))continue;const sc=aq+_bonusCross26(q,l)+rnd()*6;if(sc>bs){bs=sc;R=q;}}if(R){cross(T.p,R,{punizione:true});return;}}
     const R=scegliRicevente(T.p,{});if(R)passa(T.p,R,{sicuro:true});else tenuta(T.p,null);

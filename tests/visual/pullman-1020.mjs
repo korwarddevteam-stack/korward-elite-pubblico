@@ -23,10 +23,14 @@ const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./
 const SOLO = process.env.CPM_SOLO || '';
 const PROPS = { club: { id: 'parm', n: 'FC Parmense', a: 'PAR', c: '#1d4ed8', c2: '#f8fafc' }, opp: { id: 'tor', n: 'Torino Granata', a: 'TOR', c: '#7f1d1d', c2: '#f8fafc' }, stadio: 'Stadio Olimpico Granata' };
 const srv = await startServer(), port = srv.address().port, browser = await launchBrowser();
+const LENTO = 4;
 async function pagina(NO, init) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } }), page = await ctx.newPage();
   await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(([no, ini]) => { localStorage.setItem('cpm-intro-seen', '1'); for (const k of no) window[k] = 1; if (ini) { for (const k of ini.flag) window[k] = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(ini.save)); } }, [NO, init || null]);
+  /* [giro 3395] orologio della pagina rallentato di LENTO volte finche' c'e' la scena: sul banco un fotogramma dura piu' di mezzo secondo e la scena finiva con 6 campioni (o prima del tocco su «Salta») */
+  await page.addInitScript(k => { const vero = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window); let q = 1, base = 0, da = 0; const ora = () => base + (vero() - da) * q;
+    performance.now = ora; window.requestAnimationFrame = f => raf(() => f(ora())); window.__LENTO1020 = si => { base = ora(); da = vero(); q = si ? 1 / k : 1; }; }, LENTO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
   return { ctx, page, errs };
@@ -40,11 +44,11 @@ async function banco(NO) {
       return { trasferta: f({ context: 'career', isHome: false, peso: 7, player: pro }), casa: f({ context: 'career', isHome: true, peso: 9, player: pro }), leggera: f({ context: 'career', isHome: false, peso: 3, player: pro }),
         provino: f({ context: 'trial', isHome: false, peso: 9, player: pro }), nazionale: f({ context: 'national', isHome: false, peso: 9, player: pro }), u18: f({ context: 'career', isHome: false, peso: 9, player: { proStatus: 'u18' } }),
         europa: f({ context: 'euro_group', isHome: false, peso: 1, player: pro }) }; });
-    const ok = await page.evaluate(p => typeof window.__CPM_APRI1020 === 'function' ? window.__CPM_APRI1020(p) : 'assente', PROPS);
+    const ok = await page.evaluate(p => { window.__LENTO1020(true); return typeof window.__CPM_APRI1020 === 'function' ? window.__CPM_APRI1020(p) : 'assente'; }, PROPS);
     out.aperta = ok === true; if (!out.aperta) { out.motivo = 'banco: ' + ok; return out; }
     await page.waitForFunction(() => window.__CPM_G1020 && (window.__CPM_G1020.pronta || window.__CPM_G1020.errore), null, { timeout: 90000 }).catch(() => {});
     const t0 = Date.now();
-    while (Date.now() - t0 < 60000) {
+    while (Date.now() - t0 < 90000) {
       const c = await page.evaluate(() => { const G = window.__CPM_G1020 || {}, b = document.querySelector('[data-cpm="salta1020"]');
         const r = b && b.getBoundingClientRect(); const vis = !!(r && r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && getComputedStyle(b).visibility !== 'hidden' && +getComputedStyle(b).opacity > 0.5);
         return { fine: G.fine || null, vis }; });
@@ -60,7 +64,7 @@ async function banco(NO) {
     const bb = await page.evaluate(() => { const r = document.querySelector('[data-cpm="salta1020"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
     await page.mouse.click(bb.x, bb.y);
     await page.waitForFunction(() => window.__CPM_FINE1020 === 'salta', null, { timeout: 8000 }).catch(() => {});
-    out.salto = await page.evaluate(() => { const G = window.__CPM_G1020 || {}; return { come: window.__CPM_FINE1020, ms: (G.fine && G.fine.pn && window.__T1020) ? Math.round(G.fine.pn - window.__T1020) : null }; });
+    out.salto = await page.evaluate(k => { const G = window.__CPM_G1020 || {}; return { come: window.__CPM_FINE1020, ms: (G.fine && G.fine.pn && window.__T1020) ? Math.round((G.fine.pn - window.__T1020) * k) : null }; }, LENTO);
   } catch (e) { out.motivo = 'eccezione: ' + String(e.message).slice(0, 200); }
   finally { out.errori = errs; await ctx.close(); }
   return out;
@@ -79,7 +83,7 @@ async function vera(NO) {
       await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent !== null && /Vedi le formazioni|Gioca la partita|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(700); }
     v.pullman = await page.waitForSelector('[data-cpm="pullman1020"]', { timeout: 8000 }).then(() => true).catch(() => false);
     v.fase = await fase();
-    if (v.pullman) {
+    if (v.pullman) { await page.evaluate(() => window.__LENTO1020(true));
       await page.waitForFunction(() => window.__CPM_G1020 && window.__CPM_G1020.pronta, null, { timeout: 60000 }).catch(() => {});
       await sleep(1000);/* [giro 2051] la scena dura 6,9 s: a 2,5 s, sul banco carico, si chiudeva prima del tocco */
       v.sotto714 = await page.evaluate(() => !!window.__CPM_PRE714V);/* la scena della partita non si e' preparata sotto il pullman */

@@ -8,7 +8,7 @@ import { apri, gioca } from './misura-364.mjs';
 
 const s = await startServer(), b = await launchBrowser();
 async function braccio(rosso) {
-  const pg = await apri(b, s.address().port, rosso ? ['__CPM_NO_G3121'] : [], { __CPM_REC1281: 1 }), R = [];
+  const pg = await apri(b, s.address().port, rosso ? ['__CPM_NO_G3121'] : [], { __CPM_REC1281: 1 }, 0.4 /* [giro 3366] a tela piena il runner disegnava un solo fotogramma del volo */), R = [];
   for (const occ of [[72, 84, 1.2], [72, 16, 1.2]]) {
     await pg.evaluate(() => { window.__CPM_W1281 = []; });
     const r = await gioca(pg, { occ, seme: 7 }, 1, 'success'); if (r.err) { R.push({ n: 0, err: r.err }); continue; }

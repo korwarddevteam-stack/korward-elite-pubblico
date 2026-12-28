@@ -117,3 +117,10 @@ Antonio 14:27 UTC: «Tutto ok, tranne il viso deforme del CT».
 - **Guardiano** `viso-ct-3248` (verde + rosso, circa 70 s), rosso `__CPM_NO_G3248`.
 - **Resta:** la barba grigia di Catalano è un po' più chiara che nella figurina (la schiarisce la preparazione del volto, la cui modifica obbligherebbe a rifare i 1000 volti pronti).
 - riunione-2789: rosso alla prima corsa e verde alla seconda, stesso codice; il motivo del primo rosso non è stato visto.
+
+## 28/12, sera — il figlio col nuovo aspetto (giro 3249 / PO-3476)
+Antonio 15:13 UTC sul viso del CT e sui due video coi genitori: «Ok vanno bene».
+- **Unito** il ramo `claude/project-thread-vn6o6m` (giro 3460, bambini). Col corpo nuovo non si applicano più `propor3246` e `allegro3246`; le palpebre si scelgono sul viso di partenza e seguono la forma nuova.
+- **Abbraccio:** la mano bassa del papà più staccata (il pollice entrava nella maglia), camera più a lato perché la testa del bimbo copriva il viso del papà; nella scena «carica» il bimbo resta nel quadro.
+- **Lista dopo il salotto** e scena «chi ritrovi in Nazionale» (giro 3243) convivono: i compagni convocati arrivano da `compagniConvocati`.
+- **riunione-2789, prova K:** rossa su GitHub (0,23 invece di 0,59) perché campionava la bocca a millisecondi; ora aspetta cinque fotogrammi.

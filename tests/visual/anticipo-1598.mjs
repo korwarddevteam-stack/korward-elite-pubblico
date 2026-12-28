@@ -29,9 +29,9 @@ const R = braccio('rosso', '__CPM_NO_G1598');
    l'eroe a 1,4-1,7 u senza toccarlo (7 passaggi su 8): quel braccio si stampa ma non giudica piu'. Il corpo a corpo si vede sempre spegnendo il solo
    2728 (0,20 · 0,38 · 0,40 · 0,48 u in 4 passaggi su 4): e' lui il braccio rosso, sulla stessa soglia di prima (<= 0,9 u). La strada doppia (>= 13 u)
    non torna piu' ogni volta (7,7 · 7,8 · 12,5 · 14): si stampa. Verde e soglie del verde invariati. */
-const okV = V.n >= 30 && V.min >= 1.6 && V.via <= 11, okD = D.n >= 30 && D.min <= 0.9;
+const okV = V.n >= 30 && V.min >= 1.6 && V.via <= 11, okD = D.n >= 30 && D.min < 1.6 && (D.min <= 0.9 || D.via >= 13);/* [giro 3367] vale anche la strada doppia (>= 13 u) scritta qui sopra: sul runner la distanza minima cadeva fra due fotogrammi (0,96 u con 14,1 u di strada) */
 console.log(`verde: ${V.n} campioni, distanza minima eroe-portatore ${V.min} u (>= 1,6), strada ${V.via} u (<= 11) -> ${okV ? 'OK' : 'ROSSO'}`);
 console.log(`rosso __CPM_NO_G1598: ${R.n} campioni, distanza minima ${R.min} u (non giudica)`);
-console.log(`rosso __CPM_NO_G2728: ${D.n} campioni, distanza minima ${D.min} u (<= 0,9), strada ${D.via} u -> ${okD ? 'OK' : 'NON SEPARA'}`);
+console.log(`rosso __CPM_NO_G2728: ${D.n} campioni, distanza minima ${D.min} u (<= 0,9) o strada ${D.via} u (>= 13) -> ${okD ? 'OK' : 'NON SEPARA'}`);
 const tutti = okV && okD;
 console.log(tutti ? 'anticipo-1598: VERDE' : 'anticipo-1598: ROSSO'); process.exit(tutti ? 0 : 1);

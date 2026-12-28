@@ -43,6 +43,7 @@ const MODELLI1417 = 'korward-modelli-1';
 const segno3036 = u => { const x = new URL(u); return new URL('./__visto3036?u=' + encodeURIComponent(x.pathname + x.search), self.location.href).href; };
 const segna3036 = u => caches.open(CACHE).then(c => c.put(segno3036(u), new Response('1'))).catch(() => {});
 const pronto3036 = req => (req.cache === 'reload' || req.cache === 'no-store' || req.headers.has('range')) ? Promise.resolve(null)
+  : /\/copertina-[a-z]-[0-9a-f]{12}\.(avif|webp)$/.test(new URL(req.url).pathname) ? caches.open(MODELLI1417).then(c => c.match(req, { ignoreVary: true })).catch(() => null)/* [giro 2996] copertina: impronta nel nome, subito dalla memoria anche dopo un aggiornamento */
   : caches.open(CACHE).then(c => c.match(segno3036(req.url))).then(v => v ? caches.open(MODELLI1417).then(c => c.match(req, { ignoreVary: true })) : null).catch(() => null);
 const isModello1417 = u => { try { const x = new URL(u); return x.origin === self.location.origin && /\/assets\//.test(x.pathname); } catch (_e) { return false; } };
 

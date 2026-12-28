@@ -1484,7 +1484,7 @@ function generateLocalPressAnalysis(matchResult,playerPerf,playerCtx={}){
   const _mWin=[`"${name} ha fatto la differenza ${_stasera}. Sono orgoglioso della squadra."`,`"Prestazione maiuscola. Questo gruppo non smette mai di sorprendermi."`,`"Tre punti meritatissimi. ${name} ha giocato a un livello superiore."`,`"Avevamo preparato bene la partita e si è visto in campo."`,`"Non era semplice, ma i ragazzi hanno risposto presente. Bravi tutti."`,`"${name} è in un momento di grazia. Continuiamo così."`];
   const _pWin=[`"Vittoria di squadra. Andiamo avanti step by step."`,`"Tre punti fondamentali. Il lavoro paga sempre."`,`"Dedico questa vittoria ai tifosi che ci hanno sostenuto."`,`"Volevamo questi tre punti e li abbiamo conquistati con sacrificio."`,`"Stiamo crescendo come gruppo. È bello farne parte."`,`"Il mister ci ha dato le indicazioni giuste. Abbiamo eseguito alla perfezione."`];
   const _mDraw=[`"Ci mancava quel guizzo finale. Portiamo a casa un punto."`,`"Pareggio che può starci, ma sappiamo di poter fare di più."`,`"Non siamo stati cinici sotto porta. Dobbiamo migliorare lì."`,`"Un punto in trasferta ha il suo valore. Testa alla prossima."`,`"La squadra ha lottato fino alla fine. Posso rimproverare poco."`,`"Avremmo meritato di più, ma il calcio è anche questo."`];
-  const _pDraw=[`"Non sono soddisfatto del pareggio, ma la squadra ha lottato."`,`"Volevamo i tre punti. Dobbiamo essere più concreti."`,`"Un punto è un punto. Guardiamo avanti con fiducia."`,`"Mi aspettavo di vincere, ma rispetto il risultato. Prossima volta."`,`"Abbiamo creato tanto, ci è mancato il gol. Continueremo a provarci."`,`"Il pareggio brucia, ma la prestazione c'è stata. Testa bassa e lavoro."`];
+  const _pDraw=[`"Non sono soddisfatto del pareggio, ma la squadra ha lottato."`,`"Volevamo i tre punti. Dobbiamo essere più concreti."`,`"Un punto è un punto. Guardiamo avanti con fiducia."`,`"Mi aspettavo di vincere, ma rispetto il risultato. Prossima volta."`,`"Abbiamo creato tanto, ci è mancato il gol della vittoria. Continueremo a provarci."`,`"Il pareggio brucia, ma la prestazione c'è stata. Testa bassa e lavoro."`];
   const _mLoss=[`"Dobbiamo analizzare gli errori e reagire subito."`,`"Partita da dimenticare in fretta. Ci alleneremo duro questa settimana."`,`"Abbiamo subito gol evitabili. Serve più concentrazione difensiva."`,`"Non accetto prestazioni del genere. Parleremo chiaramente in spogliatoio."`,`"Sconfitta meritata. Prendiamoci le responsabilità e ripartiamo."`,`"Il risultato fa male, ma ci aiuterà a crescere. Torneremo più forti."`];
   const _pLoss=[`"Sconfitta che fa male. Ci rifaremo la prossima settimana."`,`"Non eravamo al 100%. Ma le scuse non servono, serve lavorare."`,`"Abbiamo deluso i tifosi. Ce lo meritiamo. Torneremo più cattivi."`,`"Partita storta. Succede. L'importante è rialzarsi subito."`,`"Non sono riuscito a incidere come volevo. Lavorerò per migliorare."`,`"Brucia tanto. Ma questa è la spinta giusta per la settimana di allenamento."`];
   /* [7.999.64 collaudo PO «c'e' poco da allenarsi dopo un'eliminazione dalle coppe / tornei con la nazionale»] dopo un'eliminazione
@@ -1927,7 +1927,8 @@ const _CAND947=new Map();
    (_maglieBase600 risale fino alla 1): ~200 club x 12 stagioni di rose solo per leggere nomi e ruoli. I candidati non usano il numero:
    ora la rosa si chiede senza. Le rose mostrate (club, Nazionale convocata) prendono i numeri come prima. Rosso __CPM_NO_G1236. */
 function _g1236(){return !(typeof window!=="undefined"&&window.__CPM_NO_G1236);}
-function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_PART878.length;if(_CAND947.has(key))return _CAND947.get(key);
+function _chiave3244(){let k=""+_PART878.length;for(const r of _PART878)if(r&&r.arr)k+=","+r.cl+r.slot+r.nome;return k;}
+function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_chiave3244();if(_CAND947.has(key))return _CAND947.get(key);
   const per={},visti=new Set();
   for(const c of CLUBS){if(!c||c.isU18||/-nt$/.test(String(c.id||"")))continue;
     let R=null;try{R=generateTeamRoster(c,ss,_g1236());}catch(_e){R=null;}if(!Array.isArray(R))continue;
@@ -1940,7 +1941,7 @@ function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_PART878.length;i
 const _MAXCLUB947=7;/* mai piu' di sette convocati dallo stesso club: la Nazionale non e' la copia del club piu' forte */
 function convocati947(nt,season,gen){try{
   const flag=nt&&nt.nat;if(!flag||typeof CLUBS==="undefined"||!Array.isArray(gen))return gen;
-  const ss=Math.max(1,season||1),key=flag+"|"+ss+"|"+(_EROE947||"")+"|"+_PART878.length;
+  const ss=Math.max(1,season||1),key=flag+"|"+ss+"|"+(_EROE947||"")+"|"+_chiave3244();
   if(_CACHE947.has(key))return _CACHE947.get(key).map(q=>q&&{...q});
   const tutti=(_candidati947(ss)[flag]||[]).slice().sort((a,b)=>(b.f-a.f)||(a.name<b.name?-1:1));
   const cand={P:[],D:[],C:[],A:[],J:[]};tutti.forEach(x=>cand[x.rep].push(x));
@@ -1972,14 +1973,16 @@ function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] sen
   const lastPool=seededShuffle([...names.last],base^0x9E3779B9);
   const ss=Math.max(1,season||1),_TEN=7;/* anni medi di permanenza in uno slot */
   const _usati49=new Set();
-  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s)_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
+  if(_PART878.length&&!_no878()){for(const r of _PART878)if(r&&r.nome&&r.cl===(club&&club.id)&&ss>=r.s&&(!r.arr||arr3244(club,r.slot,ss)===r))_usati49.add(r.nome);}/* [giro 878] il ceduto non rientra da un altro slot (il pool dei nomi gira di 13 per generazione) *//* [7.999.49 parte A] lo slot i e lo slot i+13 di generazioni diverse pescavano lo STESSO indice del pool:
      nella rosa del Club comparivano due «Sergio Monti» con ruoli diversi. Un nome gia' usato scala al cognome successivo (deterministico). */
   /* [giro 112b] i ruoli dei titolari seguono il modulo del club (rosso __CPM_NO_G112: i ruoli 4-3-3 di sempre, senza linee) */
   const _mod112=_no112()?null:moduliTab112()[moduloClub(club)];
   const _st886=slotStranieri886(club);/* [giro 886 PO-913] gli slot degli stranieri (null per le nazionali e col rosso) */
   const _gen947=roles.map((role0,i)=>{
     const _q112=(_mod112&&i>=1&&i<=10)?_mod112[i-1]:null;const role=_q112?_q112.ro:role0;
-    const _ph=Math.abs(hashStr((club?.id||"x")+"_ph_"+i))%_TEN;// fase d'ingaggio dello slot (sfalsa i rinnovi)
+    const _ph=Math.abs(hashStr((club?.id||"x")+"_ph_"+i))%_TEN;
+    const _a3244=arr3244(club,i,ss);/* [giro 3244] l'ex compagno che il club ha preso: tiene il posto fino al ricambio naturale dello slot */
+    // fase d'ingaggio dello slot (sfalsa i rinnovi)
     let _gen=Math.floor((ss+_ph)/_TEN);// "generazione" del titolare dello slot: cambia solo ogni ~7 stagioni
     {const _r878=_dep878(club,i,ss);if(_r878&&_gen===Math.floor((_r878.s+_ph)/_TEN))_gen+=1;}/* [giro 878] il senatore ceduto a gennaio: il suo slot passa in anticipo al titolare della generazione dopo */
     const _off=_gen*13;// offset nel pool → nome diverso SOLO quando cambia la generazione (mercato), altrimenti stabile
@@ -1987,6 +1990,8 @@ function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] sen
     if(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase()))_ln=lastPool[(i+_off+7)%lastPool.length];// [5.96.0 CR-1] mai un nome+cognome di calciatore reale in rosa
     if(!(typeof window!=='undefined'&&window.__CPM_NO_ROSA49)){for(let _k=1;_usati49.has(_fn+" "+_ln)&&_k<lastPool.length;_k++){_ln=lastPool[(i+_off+_k)%lastPool.length];if(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase()))continue;}}
     if(!_no368()){for(let _k=1;(_equivoco368(_ln)||_usati49.has(_fn+" "+_ln)||(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase())))&&_k<lastPool.length;_k++)_ln=lastPool[(i+_off+_k)%lastPool.length];}/* [giro 368 PO-417] un cognome che si legge come parola della cronaca («Testa», «Cross»: «Cross di Cross», «TESTA addosso») scala al cognome successivo del pool; tocca SOLO chi lo portava (rosso __CPM_NO_G368) */
+    if(_a3244){_usati49.add(_a3244.nome);if(_mod112&&i<=10)return{name:_a3244.nome,role,ln:i===0?0:_q112.ln,...(_a3244.naz&&_a3244.naz!==nat?{naz:_a3244.naz}:{})};
+      return{name:_a3244.nome,role,...(_a3244.naz&&_a3244.naz!==nat?{naz:_a3244.naz}:{})};}
     _usati49.add(_fn+" "+_ln);
     let _naz886=null;if(_st886&&_st886.has(i)){const _f=straniero886(club,i,_gen,_usati49);if(_f){_fn=_f.fn;_ln=_f.ln;_naz886=_f.naz;_usati49.add(_fn+" "+_ln);}}/* [giro 886] il nome locale resta fra gli usati: gli altri slot non scalano diversamente */
     if(_mod112&&i<=10)return{name:`${_fn} ${_ln}`,role,ln:i===0?0:_q112.ln,...(_naz886?{naz:_naz886}:{})};
@@ -2010,6 +2015,7 @@ function _no871(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G871
 function _mix871(x){x=(x>>>0);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return x>>>0;}
 function seme871(club,season){const h=_mix871(hashStr(((club&&club.id)||"x")+"|spogliatoio871|"+(season||1)));return{on:h%100<34,week:5+(h>>>8)%9};}
 function anniClub871(club,season,i){const ss=Math.max(1,season||1);const ph=Math.abs(hashStr((club?.id||"x")+"_ph_"+i))%7;
+  {const a=arr3244(club,i,ss);if(a)return ss-a.s+1;}
   {const r=_dep878(club,i,ss);if(r){const g=Math.floor((ss+ph)/7),g0=Math.floor((r.s+ph)/7);if(g<=g0+1)return ss-r.s+1;}}/* [giro 878] chi e' arrivato al posto del ceduto conta dalla stagione della cessione */
   return ((ss+ph)%7)+1;}
 function senatori871(club,season){try{
@@ -2046,8 +2052,9 @@ function _no878(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G878
 var _PART878=[];
 function partenzeSet878(L){_PART878=Array.isArray(L)?L:[];}
 function _dep878(club,i,ss){if(!_PART878.length||_no878())return null;const id=club&&club.id;if(!id)return null;
-  for(const r of _PART878){if(r&&r.cl===id&&r.slot===i&&ss>=r.s)return r;}return null;}
-function partenze878(p){try{const S=p&&p.sagas&&p.sagas.senatore878;if(!S||!S.done||!S.d||!S.d.cl||!(S.d.slot>=1))return[];
+  for(const r of _PART878){if(r&&!r.arr&&r.cl===id&&r.slot===i&&ss>=r.s)return r;}return null;}
+function partenze878(p){return partenzeSaga878(p).concat(registro3244(p));}
+function partenzeSaga878(p){try{const S=p&&p.sagas&&p.sagas.senatore878;if(!S||!S.done||!S.d||!S.d.cl||!(S.d.slot>=1))return[];
   return[{cl:S.d.cl,slot:S.d.slot,s:S.d.s||S.s||1,nome:S.d.L}];}catch(_e){return[];}}
 function senatore878(p){try{
   if(_no878()||!p||!p.club||!p.club.id)return null;if((p.proStatus||"u18")!=="pro"||p.loan)return null;
@@ -2098,6 +2105,110 @@ function testoArrivo889(a,d){const ru=String(a.ruolo||"").toLowerCase();
     corpo:`Al posto di ${d.L} il club ha preso ${a.nome}, ${ru}, in arrivo da ${a.da}. Si presenta allo spogliatoio con una stretta di mano a tutti: da questa settimana è in rosa.`};}
 if(typeof window!=='undefined'){try{window.__CPM_SENATORE878={avviso:avviso985,dati:senatore878,partenze:partenze878,registra:partenzeSet878,effetto:effetto878,dep:_dep878};}catch(_e){}}
 if(typeof window!=='undefined'){try{window.__CPM_ARRIVO889={arrivo:arrivo889,testo:testoArrivo889};}catch(_e){}}
+/* [giro 3244 · PO-3471, Antonio 27/12 «magari anche qualche nuovo acquisto di un ex compagno»] IL CLUB COMPRA UN TUO EX COMPAGNO, DAVVERO.
+   Le rose del gioco non si scambiano giocatori: per non raccontare una cosa finta, l'arrivo ENTRA nella rosa. Il record salvato
+   p.exArrivi=[{cl,slot,s,nome,naz,eta,da,daId,daSlot,insieme,anni}] (campo pigro, nessun bump di SAVE_VERSION) passa nel registro del
+   giro 878: arr:1 mette il nome nello slot del club nuovo fino al ricambio naturale, e se veniva ancora da una rosa (daSlot) da li' esce.
+   Candidati: i compagni dello spogliatoio ceduti (exCompagni437) e i nomi salvati in history[].mates che stanno ancora nel club dove li
+   avevi lasciati. Al massimo uno per stagione (35 su 100 quando c'e' un candidato), mai oltre i 33 anni, mai da un club molto piu' grande.
+   Se invece sei tu ad arrivare dove un ex ceduto gioca gia', lui compare in rosa senza racconto d'acquisto. Rosso window.__CPM_NO_G3244. */
+function _no3244(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G3244;}catch(_e){return false;}}
+const _ETAMAX3244=35;/* oltre, l'arrivato smette e il posto torna al ricambio della rosa */
+function arr3244(club,i,ss){if(!_PART878.length||_no3244())return null;const id=club&&club.id;if(!id)return null;
+  const ph=Math.abs(hashStr(id+"_ph_"+i))%7;
+  for(let k=_PART878.length-1;k>=0;k--){const r=_PART878[k];if(r&&r.arr&&r.cl===id&&r.slot===i&&ss>=r.s&&(r.eta||26)+(ss-r.s)<=_ETAMAX3244&&Math.floor((ss+ph)/7)===Math.floor((r.s+ph)/7))return r;}
+  return null;}
+function registro3244(p){try{if(_no3244())return[];const out=[];for(const r of (p&&p.exArrivi)||[]){if(!r||!r.cl||!(r.slot>=0)||!r.nome)continue;
+  out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome,a3244:1});}return out;}catch(_e){return[];}}
+function _club3244(id,n){return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&c.n===n)))||null;}
+function acquisto3244(p){try{
+  if(_no3244()||!p||!p.club||!p.club.id||(p.proStatus||"u18")!=="pro"||p.loan||(p.week||1)>2)return null;
+  const sn=p.season||1,cid=p.club.id,chiave=sn+"|"+cid;if(sn<2||p.exArriviS===chiave)return null;
+  const rosa=generateTeamRoster(p.club,sn,true)||[];const inRosa=new Set(rosa.map(q=>q&&q.name));
+  const presi=new Set((p.exArrivi||[]).map(r=>r.nome));const miei=new Set((p.teammates||[]).map(t=>t&&t.name));
+  const H=(p.history||[]).filter(h=>h&&h.clubId);
+  const insieme=(n)=>{const L=H.filter(h=>h.clubId!==cid&&Array.isArray(h.mates)&&h.mates.includes(n));return L.length?{club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length}:null;};
+  const cand=[];
+  for(const x of p.exCompagni437||[]){if(!x||x.tipo!=="ceduto"||!x.nome||presi.has(x.nome)||inRosa.has(x.nome)||x.nome===p.name)continue;
+    const da=_club3244(x.clubId,x.club);if(!da)continue;const eta=(x.eta||26)+Math.max(1,sn-(x.s||sn));if(eta>33)continue;
+    const vecchio=_club3244(null,x.da)||(H.find(h=>h.club===x.da)?_club3244(H.find(h=>h.club===x.da).clubId):null)||(p.club.n===x.da?p.club:null);if(!vecchio)continue;
+    const R=generateTeamRoster(vecchio,x.s||1,true)||[];const k=R.findIndex(q=>q&&q.name===x.nome);if(k<0)continue;
+    const st=insieme(x.nome);const anni=Math.max(1,H.filter(h=>h.clubId===vecchio.id&&(h.season||1)<=(x.s||sn)).length);
+    cand.push({nome:x.nome,eta,ruolo:R[k].role,naz:R[k].naz||vecchio.nat,da:da.n,daId:da.id,daSlot:0,insieme:vecchio.n,anni:st?st.anni:anni,gia:da.id===cid});}
+  for(const h of H){if(h.clubId===cid||!Array.isArray(h.mates))continue;const vc=_club3244(h.clubId);if(!vc)continue;
+    const ora=generateTeamRoster(vc,sn,true)||[];
+    for(const n of h.mates){if(!n||presi.has(n)||inRosa.has(n)||n===p.name||miei.has(n)||cand.some(c=>c.nome===n))continue;
+      const k=ora.findIndex(q=>q&&q.name===n);if(k<1||k===10)continue;const eta=etaRosa437(vc,sn,k);if(eta==null||eta>33)continue;
+      const st=insieme(n);cand.push({nome:n,eta,ruolo:ora[k].role,naz:ora[k].naz||vc.nat,da:vc.n,daId:vc.id,daSlot:k,insieme:h.club,anni:st?st.anni:1});}}
+  if(!cand.length)return{chiave};
+  const h=_mix871(hashStr((p.name||"x")+"|ex3244|"+chiave));
+  const gia=cand.filter(c=>c.gia);
+  const ok=gia.length?gia:cand.filter(c=>{const d=_club3244(c.daId);return d&&(d.p||60)<=(p.club.p||60)+12;});
+  if(!ok.length||(!gia.length&&h%100>=35))return{chiave};
+  const c=ok[(h>>>8)%ok.length];const rep=_rep947(c.ruolo);
+  const occupati=new Set((p.exArrivi||[]).filter(r=>r.cl===cid).map(r=>r.slot));
+  const slot=rosa.map((q,i)=>i).filter(i=>i!==0&&i!==10&&i!==22&&!occupati.has(i)&&!miei.has(rosa[i]&&rosa[i].name)&&rosa[i]&&_rep947(rosa[i].role)===rep);
+  if(!slot.length)return{chiave};
+  const s=slot[(h>>>16)%slot.length];
+  const rec={cl:cid,slot:s,s:sn,nome:c.nome,naz:c.naz,eta:c.eta,da:c.da,insieme:c.insieme,anni:c.anni,...(c.daSlot?{daId:c.daId,daSlot:c.daSlot}:{}),...(c.gia?{gia:1}:{}),posto:rosa[s].name};
+  return{chiave,rec,arrivo:rec};}catch(_e){return null;}}
+function testo3244(a){const n=a.anni>1?a.anni+" stagioni":"una stagione";
+  const corpo=a.gia?`Nello spogliatoio ritrovi ${a.nome}: avete giocato insieme ${artClub1426(a.insieme,"in")} per ${n}.`
+    :`Il club ha preso ${a.nome} ${artClub1426(a.da,"da")}. Lo conosci bene: avete giocato insieme ${artClub1426(a.insieme,"in")} per ${n}.`;
+  return{corpo,titolo:(a.gia?"Di nuovo insieme · ":"Torna un vecchio compagno · ")+a.nome,avviso:"🤝 "+corpo};}
+function applica3244(p,q){if(!p||p.exArriviS===q.chiave)return p;const o={...p,exArriviS:q.chiave};
+  if(!q.rec)return o;const t=testo3244(q.rec);
+  o.exArrivi=[...(p.exArrivi||[]),q.rec].slice(-10);
+  o.exCompagni437=(p.exCompagni437||[]).map(x=>x&&x.nome===q.rec.nome&&x.tipo==="ceduto"?{...x,tipo:"tornato"}:x);
+  o.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🤝",headline:t.titolo,body:t.corpo,color:"#2563eb"}]);
+  return o;}
+/* l'arrivo di QUESTA stagione nel club di adesso (per la presentazione del mercato) */
+function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[]).filter(a=>a&&a.cl===p.club.id&&a.s===(p.season||1));}catch(_e){return[];}}
+/* [giro 3243 · PO-3470, Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»]
+   CHI C'E' CON TE IN NAZIONALE. Fonte unica per diario, avviso, partita e scena dei convocati: la rosa vera della Nazionale
+   (generateTeamRoster sulla nazionale, giro 947: ogni convocato porta il suo club). Compagno = gioca nel tuo club di adesso; ex = lo
+   storico dice che sei stato nel suo club quando lui c'era (history[].mates, o la rosa di quella stagione). Nessun campo salvato.
+   Rosso window.__CPM_NO_G3243: liste vuote. */
+function _no3243(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G3243;}catch(_e){return false;}}
+function convocati3243(p){const vuoto={club:[],ex:[]};try{
+  if(_no3243()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return vuoto;
+  const nt=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[p.nation||"Italia"])||null;if(!nt)return vuoto;
+  const sn=p.season||1;const naz=generateTeamRoster(nt,sn,true)||[];
+  const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id);const memo={};
+  const rosaDi=(h)=>{const k=h.clubId+"|"+(h.season||1);if(!memo[k]){const c=_club3244(h.clubId);const R=c?generateTeamRoster(c,h.season||1,true)||[]:[];
+    memo[k]=new Set([...R.map(q=>q&&q.name),...(Array.isArray(h.mates)?h.mates:[])]);}return memo[k];};
+  const mio=generateTeamRoster(p.club,sn,true)||[];
+  const qui=(p.history||[]).filter(h=>h&&h.clubId===p.club.id).length+1;
+  const out={club:[],ex:[]};
+  for(const q of naz){if(!q||!q.clubId||q.name===p.name)continue;
+    if(q.clubId===p.club.id){const i=mio.findIndex(x=>x&&x.name===q.name);if(i<0)continue;
+      out.club.push({nome:q.name,club:p.club.n,id:p.club.id,anni:Math.min(qui,anniClub871(p.club,sn,i))});continue;}
+    const L=H.filter(h=>h.clubId===q.clubId&&rosaDi(h).has(q.name));
+    if(L.length)out.ex.push({nome:q.name,club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length});}
+  return out;}catch(_e){return vuoto;}}
+/* al massimo due frasi (compagni di club, ex compagni), diverse fra una convocazione e l'altra; [] se non c'e' nessuno */
+function frasi3243(p,opp){try{
+  const C=convocati3243(p);const out=[];if(!C.club.length&&!C.ex.length)return out;
+  const h=_mix871(hashStr((p.name||"x")+"|az3243|"+(p.season||1)+"|"+(p.week||1)+"|"+(p.nationalCaps||0)+"|"+(opp||"")));
+  const lista=(L)=>{const n=L.map(x=>x.nome);if(n.length===1)return n[0];if(n.length<=3)return n.slice(0,-1).join(", ")+" e "+n[n.length-1];
+    return n.slice(0,2).join(", ")+" e altri "+(n.length-2);};
+  const scegli=(L,x)=>L[x%L.length];
+  if(C.club.length){const c=C.club[0].club,l=lista(C.club);
+    out.push(C.club.length===1?scegli([`Con te parte anche ${l}, il tuo compagno ${artClub1426(c,"in")}.`,
+        `Non sei il solo a partire: c'è anche ${l}. Di solito vi allenate insieme, stavolta con la maglia della Nazionale.`,
+        `Il CT ha chiamato anche ${l}: un volto ${artClub1426(c,"di")} accanto a te.`],h)
+      :scegli([`Con te partono anche ${l}, tuoi compagni ${artClub1426(c,"in")}.`,
+        `Un pezzo ${artClub1426(c,"di")} si sposta in Nazionale: ci sono anche ${l}.`,
+        `Nella lista ci sono anche ${l}: lo spogliatoio lo conoscete già.`],h));}
+  if(C.ex.length){const x=C.ex[(h>>>8)%C.ex.length],n=x.anni>1?x.anni+" stagioni":"una stagione";
+    out.push(scegli([`In raduno ritrovi ${x.nome}: ${n} insieme ${artClub1426(x.club,"in")}.`,
+      `C'è anche ${x.nome}, tuo ex compagno ${artClub1426(x.club,"in")}: non vi allenavate insieme da un po'.`,
+      `${x.nome} ti aspetta al raduno: con lui hai diviso lo spogliatoio ${artClub1426(x.club,"di")} per ${n}.`],h>>>4));
+    if(C.ex.length>1){const a=C.ex.filter(y=>y!==x);out[out.length-1]+=` E non è l'unica vecchia conoscenza: ${a.length===1?"c'è":"ci sono"} anche ${lista(a)}.`;}}
+  return out;}catch(_e){return[];}}
+/* uno solo, per la partita: prima il compagno di club, altrimenti l'ex */
+function uno3243(p){const C=convocati3243(p);if(C.club.length)return{...C.club[0],ex:false};return C.ex.length?{...C.ex[0],ex:true}:null;}
+if(typeof window!=='undefined'){try{window.__CPM_AZZ3243={convocati:convocati3243,frasi:frasi3243,acquisto:acquisto3244,applica:applica3244,testo:testo3244,registro:registro3244,partenze:partenze878,registra:partenzeSet878};}catch(_e){}}
 if(typeof window!=='undefined'){try{window.__CPM_SPOGLIATOIO871={seme:seme871,senatori:senatori871,anni:anniClub871,dati:spogliatoio871,perdente:perdente871};}catch(_e){}}
 /* [giro 639 PO-823 · Antonio 05/12 «i numeri dei giocatori delle squadre devono essere personalizzati, non devono andare sempre
    dall'1 all'11»] MISURATO: formazioni (src/13 withNums), campo 2D (src/15, progressivo per squadra), pagelle (_uomo918: i+1),
@@ -2139,11 +2250,12 @@ function _prefMaglie600(cid,q,tit){/* ordine di preferenza FISSO della persona: 
   const seed=Math.abs(hashStr(cid+"_num600_"+((q&&q.name)||"x")))||7;
   return _moderni600(q&&q.role,tit).map(([c,w])=>{const h=(Math.imul((seed^Math.imul(c,0x9E3779B1))>>>0,2654435761)>>>0)%1000003;return[c,-Math.log((h+1)/1000004)/w];}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);}
 function _primoLibero600(pref,used,tit){for(const c of pref)if(!used.has(c))return c;const st=tit?2:24;for(let d=0;d<99;d++){const c=((st-1+d)%99)+1;if(!used.has(c))return c;}return 0;}
+function _segno3244(cid){let k="";for(const r of _PART878)if(r&&(r.arr||r.a3244)&&r.cl===cid)k+="|"+r.slot+r.nome+r.s;return k;}
 function _maglieBase600(club,ss,roster){
   /* IL NUMERO SI PRENDE QUANDO SI ARRIVA E NON SI CAMBIA PIU'. Stagione per stagione: chi era gia' nella rosa (stesso slot, stesso
      nome) tiene il numero della stagione prima; chi arriva sceglie fra quelli rimasti liberi. Misurato prima di questa regola: lo
      stesso giocatore cambiava numero nell'11% dei passaggi di stagione (quando partiva un compagno, prendeva il numero liberato). */
-  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss;
+  const cid=String((club&&(club.id||club.n))||"x"),C=_maglieBase600._c||(_maglieBase600._c=new Map()),k=cid+"|"+ss+_segno3244(cid);
   if(C.has(k))return C.get(k);
   const R=roster||generateTeamRoster(club,ss);if(C.has(k))return C.get(k);/* generateTeamRoster ha gia' chiamato noi */
   const prev=ss>1?_maglieBase600(club,ss-1,null):null,used=new Set(),out=new Array(R.length).fill(0),nuovi=[];

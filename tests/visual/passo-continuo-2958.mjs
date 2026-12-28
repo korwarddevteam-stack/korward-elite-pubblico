@@ -6,7 +6,7 @@
    Scena non trovata = non giudicato = rosso. CPM_SOLO=A|B, CPM_DUMP=1 */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const gira = (seme, hl, flag) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc2958-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2958', CPM_FLAGS: flag } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2958', CPM_FLAGS: '__CPM_NO_G3202,__CPM_NO_G3203' /* nei contrasti e nei cross il rallentatore non scende piu' a 0,28: il difetto si vede solo col tempo di prima */ + (flag ? ',' + flag : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     const k = A.length ? A[A.length - 1][0] : null; A = A.filter(r => r[0] === k); if (process.env.CPM_DUMP) console.log(flag || 'verde', JSON.stringify(A.map(r => r.slice(2)))); fine(A); }); });
 const calo = (A, i) => Math.max(...A.slice(1).map((r, j) => A[j][i] - r[i]));

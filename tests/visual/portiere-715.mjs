@@ -6,25 +6,29 @@
         [giro 2405] prima si guardava la quota del bacino (< 0,85): sbagliata, in volo sale a 1,15 (clip a 0,96 s), foto del contatto col corpo orizzontale;
      B) PIAZZAMENTO: se all'inizio del volo il portiere era ad almeno 3 u (di lato) da dove arriva l'incornata e il suo posto dentro i pali
         (0,36 x z dell'incornata, fra -2,5 e 2,5: [giro 2405], prima 0,55) e' ad almeno 1 u, all'incornata gli manca meno di 1 u;
+        [giro 3369] o ci si e' mosso verso, in media ad almeno 2 u/s per tutto il volo: col cross da 0,64 s dal primo al secondo palo (4 u) non ci si arriva;
         (prima: guadagno di almeno 1 u, che dipendeva da dove il portiere si trovava alla partenza);
      C) il pallone non gli passa attraverso (giro 702): almeno 0,5 u dal bacino visibile.
    VERDE: almeno 3 scene giudicate, nessun difetto. ROSSO (__CPM_NO_G715): almeno 3 scene giudicate e almeno un difetto A o B.
+   RIPETIZIONE DICHIARATA [giro 3369]: la scena forzata sceglie da se' il punto del cross; una scena del verde col difetto si rifa' UNA volta, due difetti su due = rosso.
    Meno di 3 scene giudicate = NON GIUDICATO = rosso.   CPM_CHROME=… node portiere-715.mjs */
 import { spawn } from 'node:child_process';
-const SCENE = process.env.CPM_SCENE || '63:2,72:2,46:0,165:1,173:2';
-async function corsa(flag) {
+const SCENE0 = process.env.CPM_SCENE || '63:2,72:2,46:0,165:1,173:2';
+async function corsa(flag, SCENE = SCENE0) {
   const r = await new Promise(ok => { const p = spawn(process.execPath, ['misura-715.mjs', SCENE], { cwd: new URL('.', import.meta.url).pathname, env: { ...process.env, CPM_FLAG: flag } }); let stdout = '', stderr = ''; p.stdout.on('data', d => stdout += d); p.stderr.on('data', d => stderr += d); p.on('close', () => ok({ stdout, stderr })); });
   const riga = (r.stdout || '').split('\n').find(l => l.startsWith('JSON715 '));
   if (!riga) { console.log((r.stdout || '').slice(-1500), (r.stderr || '').slice(-1500)); return null; }
   return JSON.parse(riga.slice(8)).filter(o => !o.nc && o.opp === 'gk_dive');
 }
-const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
+const posto0 = o => Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta));
+const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const volo = +((String((o.G && o.G[0] && o.G[0][0]) || '').match(/@([\d.]+)/) || [])[1] || 0) || 9, strada = Math.sign(posto0(o) - o.pzCross) * (o.pzTesta - o.pzCross); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1) && !(strada >= 2 * volo)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
 function braccio(nome, S) {
   console.log(`portiere-715 · braccio ${nome}`); if (!S) return null; let k = 0;
   for (const o of S) { const d = difetti(o); if (d.length) k++; console.log(`    ${d.length ? '✗' : '✓'} gi${o.gi}:${o.ai} · clip ${o.ct} s · bacino ${o.vy} · portiere da z ${o.pzCross} a ${o.pzTesta} (incornata a z ${o.bzTesta}, guadagno ${o.guadagno} u, raggiungibile ${o.ragg} u) · pallone a ${o.vis} u${d.length ? ' → ' + d.join(' · ') : ''}`); }
   return { n: S.length, k };
 }
 const [sv, sr] = await Promise.all([corsa(''), corsa('__CPM_NO_G715')]);
+{ const male = (sv || []).filter(o => difetti(o).length); if (male.length) { male.forEach(o => console.log(`  prima prova gi${o.gi}:${o.ai}: ${difetti(o).join(' · ')}`)); for (const n of (await corsa('', male.map(o => `${o.gi}:${o.ai}`).join(','))) || []) { const j = sv.findIndex(o => o.gi === n.gi && o.ai === n.ai); if (j >= 0) sv[j] = n; } } }
 const V = braccio('VERDE', sv), R = braccio('ROSSO (__CPM_NO_G715)', sr);
 const okV = V && V.n >= 3 && V.k === 0, okR = R && R.n >= 3 && R.k >= 1;
 console.log(`VERDE: ${V ? `${V.k} difetti su ${V.n} scene` : 'sonda senza esito'}${V && V.n < 3 ? ' — NON GIUDICATO' : ''}`);

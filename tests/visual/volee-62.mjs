@@ -8,7 +8,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 700 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; if (r) window.__CPM_NO_VOLEE62 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; if (r) window.__CPM_NO_VOLEE62 = window.__CPM_NO_G2129 = window.__CPM_NO_G2539 = 1; /* i giri 2129 e 2539 correggono la stessa quota: nel rosso si spengono */ }, rosso);
   await openMatch(page, port, { skipLoadAll: true, name: 'Volee62' }); await sleep(1500);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   await page.evaluate(() => { window.__CPM_TIRO34 = null; window.__CPM_FORCE_SIT(9, true); window.__CPM_FROZEN = false; });

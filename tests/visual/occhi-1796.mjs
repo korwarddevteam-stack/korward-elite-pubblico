@@ -4,13 +4,15 @@
    velo   = luminosita' dell'iride contro la fronte (percento): slavata se alta;
    tinta  = saturazione dell'iride nella trama (percento): gialla nei biondi e rossa nei rossi se la ricolorazione dei capelli ha preso anche l'occhio.
    Misurato: velo 30-56 -> 5-24; tinta biondi 69 -> 49, rossi 87 -> 49.
-   La tinta dipende dai file del repo degli asset (tools/occhi-1796/rifai.py). Rosso FL=__CPM_NO_G1796 (solo il velo). */
+   La tinta dipende dai file del repo degli asset (tools/occhi-1796/rifai.py). Rosso FL=__CPM_NO_G1796 (solo il velo).
+   [giro 3229] si giudica la testa di base del pacchetto (teste delle figurine spente: hanno un'altra trama, e chi aspettava a lungo leggeva quella, velo 128%); in questa scena
+   i corpi in vista oggi sono 8, l'attesa di 15 finiva sempre al tetto di 150 s. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const E = process.env, SC = 'gi30', FLAG = (E.FL || '').split(',').filter(Boolean), ROSSO = FLAG.includes('__CPM_NO_G1796'), [VW, VH] = [384, 758];
 const srv = await startServer(), b = await launchBrowser();
-const prepara = p => p.addInitScript(([f, tod, kit]) => { if (kit) window.__CPM_KITPAT061 = { home: kit[0], away: kit[1] }; window.__CPM_GLB = true; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = tod; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, [FLAG, 'day', E.KIT ? E.KIT.split(',') : null]);
+const prepara = p => p.addInitScript(([f, tod, kit]) => { if (kit) window.__CPM_KITPAT061 = { home: kit[0], away: kit[1] }; window.__CPM_GLB = true; window.__CPM_NO_TESTE496 = 1; window.__CPM_CER_HOLD = 1; window.__CPM_TOD = tod; const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const O = T.WebGLRenderer; const N = function (o) { const rr = new O(o); const r0 = rr.render.bind(rr); rr.render = (s, c) => { if (s && s.isScene && c && c.isPerspectiveCamera) { window.__RR = rr; window.__SC = s; window.__CAM = c; } return r0(s, c); }; return rr; }; N.prototype = O.prototype; T.WebGLRenderer = N; }, 5); for (const k of f) window[k] = 1; }, [FLAG, 'day', E.KIT ? E.KIT.split(',') : null]);
 const { page } = await apriPartita780(b, srv.address().port, { skipLoadAll: true, name: 'Vicino Prova' }, { pagina: { viewport: { width: VW, height: VH }, deviceScaleFactor: 2 }, prepara });
 page.on('pageerror', e => console.log('errore', String(e).slice(0, 200)));
 await page.waitForFunction(() => window.__CPM_PHASE && ['matchday', 'formations', 'walkout', 'playing'].includes(window.__CPM_PHASE()), null, { timeout: 90000 });
@@ -19,7 +21,7 @@ await page.waitForFunction(() => window.__CPM_PHASE() === 'playing', null, { tim
 await page.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(600);
 if (SC === 'coppa') await page.evaluate(() => window.__CPM_FORCE_CEREMONY({ kind: 'cup', name: 'COPPA NAZIONALE' }));
 else { const n = +SC.replace(/\D/g, ''); await page.evaluate(n => window.__CPM_FORCE_SIT(n, true), n); if (SC.startsWith('esito')) { await sleep(5000); await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(0); }); } }
-await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); return !!A && A.filter(a => a && a.root && a.root.visible).length >= 15 && !!window.__RR; }, null, { timeout: 150000 }).catch(() => console.log('corpi non pronti'));
+await page.waitForFunction(() => { const A = window.__CPM_AV1029 && window.__CPM_AV1029(); const n = A ? A.filter(a => a && a.root && a.root.visible).length : 0, z = window.__z3229 = window.__z3229 || { n: -1, t: 0 }, ora = performance.now(); if (n !== z.n) { z.n = n; z.t = ora; } return !!window.__RR && (n >= 15 || (n >= 4 && ora - z.t > 6000))/* [giro 3229] oggi in questa scena se ne vedono 7-8: basta che il numero sia fermo da 6 s, prima si aspettava il tetto di 150 s */; }, null, { timeout: 150000 }).catch(() => console.log('corpi non pronti'));
 await sleep(+(E.CPM_ATTESA || 9000));
 const r = await page.evaluate(() => { const T = window.THREE, rr = window.__RR, W = rr.domElement.width, H = rr.domElement.height, out = {}; window.__CPM_FROZEN = true;
   const visti = {}; for (const a of window.__CPM_AV1029().filter(a => a && a.root)) a.root.traverse(o => { if (!o.isSkinnedMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { const k = (/^KorwardNativeHair_(\w+)/.exec(m && m.name || '') || [])[1]; if (k && !visti[k] && m.userData.pelle225 && m.userData.masc240 && m.map && m.map.image && (m.map.image.width | 0) > 0) visti[k] = m; } });

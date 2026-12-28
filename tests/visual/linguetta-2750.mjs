@@ -36,7 +36,9 @@ try {
       await page.evaluate(n => window.__CPM_SOVRA2750 && window.__CPM_SOVRA2750('ammonizione', n, false, 30), nome); await sleep(250);
       let sopra = null; for (let i = 0; i < 12; i++) { const q = await ph(); if (!/^hl_(intro|move|choose)$/.test(q)) break; const s = await sv(); if (s && s.t.includes(nome)) { sopra = s; break; } await sleep(200); }
       if (sopra) { guasti.push(`A scena ${giudA + 1}: la linguetta «${sopra.t}» compare con la carta aperta`); if (!giudA) await page.screenshot({ path: `out/linguetta-2750-${BR}-scena.png` }); }
-      else { let scesa = false; const t1 = Date.now(); while (Date.now() - t1 < 10000) { const q = await ph(); const s = await sv(); if (s && s.t.includes(nome) && !/^hl_(intro|move|choose)$/.test(q)) { scesa = true; break; } if (q === 'ended') break; await sleep(250); }
+      else { let scesa = false, fuori = 0, ultimo = Date.now(); const t1 = Date.now(); while (Date.now() - t1 < 10000) { const q = await ph(); const s = await sv(); const dentro = /^hl_(intro|move|choose)$/.test(q); const ora = Date.now(); if (!dentro) fuori += ora - ultimo; ultimo = ora; if (s && s.t.includes(nome) && !dentro) { scesa = true; break; } if (q === 'ended') break; await sleep(250); }
+        /* [giro 1325] la scena dopo si apre subito (pilota in catena): la carta e' di nuovo aperta, la linguetta aspetta come deve e non ha avuto il tempo di scendere (700 ms + lettura): scena non giudicabile, se ne prova un'altra */
+        if (!scesa && fuori < 2500 && (await ph()) !== 'ended') { note.push(`A scena ${giudA + 1}: la scena seguente si e' aperta prima (fuori dalla carta ${fuori} ms), non giudicata`); await sleep(1500); continue; }
         if (!scesa) guasti.push(`A scena ${giudA + 1}: finita la scelta la linguetta ${nome} non e' mai scesa`); else note.push(`A scena ${giudA + 1}: linguetta dopo la scelta`); }
       giudA++; await sleep(1500); continue;
     }
