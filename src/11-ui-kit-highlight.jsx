@@ -6260,6 +6260,9 @@ function buildHLTimeline(hl,o){
   if(!(typeof window!=='undefined'&&window.__CPM_NO_G2762)&&beats.length&&!/CROSS|CUTBACK|PENALTY|SET_PIECE/.test(String(pat))){
     const _lb=beats[beats.length-1].ball,_id=_lb&&_lb.kind==='shot'&&typeof _lb.from==='string'?_lb.from:null;
     if(_id&&A[_id]){const x0=A.HERO[0];let e=A[_id];beats.forEach(b=>b.moves.forEach(m=>{if(m.who===_id)e=m.to;}));
+      /* [giro 3510 PO-3737] conta il punto PIU' VICINO ALLA PORTA di tutta la corsa, non l'ultimo: in gi0 «Solo davanti al portiere!» il filtrante portava l'eroe da x 86 a 94 e la
+         conduzione lo riportava a 88; il limite guardava 88 e non scattava, l'eroe calciava a 6,5 u dalla porta. Rosso __CPM_NO_G3510 */
+      const _d3510=q=>Math.hypot(98.6-q[0],(q[1]-50)*0.68);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3510))beats.forEach(b=>b.moves.forEach(m=>{if(m.who===_id&&_d3510(m.to)<_d3510(e))e=m.to;}));
       const _h=Math.abs(Math.sin(sx*12.9898+sy*78.233)*43758.5453)%1,_dz=(e[1]-50)*0.68,_R=15+3*_h,_xM=Math.max(98.6-Math.sqrt(Math.max(36,_R*_R-_dz*_dz)),x0+1.5);
       if(e[0]>_xM+0.5){const k=(_xM-x0)/(e[0]-x0),f=(q,w)=>{if(w!=='GK'&&q[0]>x0)q[0]=x0+(q[0]-x0)*k;};
         Object.keys(A).forEach(w=>f(A[w],w));beats.forEach(b=>{b.moves.forEach(m=>f(m.to,m.who));const g=beats.indexOf(b)<beats.length-1;[b.ball.from,b.ball.to].forEach(r=>{if(g&&r&&r.pt){r.pt=r.pt.slice();f(r.pt);}});});}}}
