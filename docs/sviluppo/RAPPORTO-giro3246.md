@@ -99,3 +99,11 @@ non convocato, dispiaciuto ma carico a convincere il CT per le prossime convocaz
 - **Prova del controllo sul braccio:** con la presa vecchia 8,3 cm e viene bocciata; ora 2,5-3,2 cm (tetto 5).
 - **Girati verdi sulla versione finale:** salotto-3246, fuori-3247, design-system, test:logic, save-compat, convocati-2461, chiusura-2464, scelte-2569, vita-2570,
   career-critical, notte-2804, volti-casa-3013, audit-copyright. **Mai girati:** gate completo, partita-vera. Mai provati: suono, telefono vero.
+
+## 28/12, secondo pomeriggio (giro 3247, seguito)
+Antonio 13:32 UTC: «il braccio della madre attraversa nell'abbraccio il corpo dell'eroe, il mister CT ha volti diversi nei vari video. Migliorali tutti, l'idea è super OK!»
+- **Braccio della mamma:** la manica tagliava la spalla di lui (26 punti affondati). Ora passa sotto il suo braccio e gli cinge la schiena, l'altra mano sta sul petto (16 punti, tetto 20 in abbracci-3246).
+- **Compagna:** la mano dell'eroe per un decimo entrava nel fianco (7,8 cm, poi 5): gira piu' larga.
+- **CT:** non era un difetto del gioco. I video erano di stagioni diverse (6 e 9) e il CT cambia ogni 4 stagioni. Misurato: nello stesso incarico la lista e la panchina usano la stessa figurina; ora lo prova fuori-3247.
+- **Verdi:** salotto-3246, fuori-3247, design-system, test:logic; dopo l'ultimo spostamento del padre (1,5 cm piu' vicino) rifatto solo l'abbraccio coi genitori. Mai girati: gate completo, partita-vera.
+- **Aperto:** l'aspetto del bimbo lo rifa' un altro lavoro (`bimbo1108`); poi video col figlio.

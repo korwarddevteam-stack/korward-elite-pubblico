@@ -6,6 +6,7 @@
       nella lista, poi si torna alla Home, una riga di diario, chiamata segnata, e la scena non torna;
    P  una sola presenza, valore sopra la soglia: stessa scena coi genitori, motivo = le presenze; «Salta» la chiude entro 1,2 s;
    I  infortunato · L lontano dalla Nazionale (mai chiamato, molto sotto) · N Nazione non qualificata · C convocato (fase finale in corso) · V edizione gia' vista: niente.
+   Il CT ha un volto solo: quello della lista e' quello in panchina con la Nazionale, per tutti e quattro gli anni del suo incarico (Antonio 28/12).
    ROSSO window.__CPM_NO_G3247 su F: estate in silenzio, com'era.
    Uso: CPM_CHROME=/opt/pw-browsers/chromium node fuori-3247.mjs   (CPM_PARTE=verde|rosso · CPM_SOLO=F,P) */
 import { apriCarriera166, sleep } from './lib/partita-166.mjs';
@@ -35,12 +36,13 @@ async function giro(C, init) {
     await P.evaluate(p => window.__CPM_CAREER.patch({ week: 39, weekLived: true, ...p }), C.patch); await sleep(500); await casa();
     const t0 = Date.now(); while (Date.now() - t0 < (C.scena && !init.__CPM_NO_G3247 ? 240000 : 7000)) { const v = await P.evaluate(() => ({ V: window.__V3247, w: window.__CPM_VELO1029 })); if (v.V.fine != null) { await sleep(1200); break; }
       if (C.salta && v.V.tocco == null && v.V.sal != null && v.w && v.w.velate > 0 && v.w.rivelate >= v.w.velate) { await sleep(900); await P.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /salta/i.test(x.innerText || '')); if (b) { b.click(); window.__V3247.tocco = performance.now(); } }); } await sleep(150); }
-    Object.assign(O, await P.evaluate(() => { const p = window.__CPM_CAREER.snapshot(), g = window.__CPM_G3246 || {}; return { V: window.__V3247, visti: (g.visti || []).join(), fine: g.fine, chiavi: ((p.convocazioni848 || {}).tornei || []).join(), diario: (p.diary || []).filter(d => d.type === 'fuori3247').map(d => d.headline + ': ' + d.body), casa: !!document.querySelector('.cpm-nav-bar'), qui: document.body.innerText.replace(/\s+/g, ' ').slice(0, 120) }; }));
+    Object.assign(O, await P.evaluate(() => { const p = window.__CPM_CAREER.snapshot(), g = window.__CPM_G3246 || {}; return { V: window.__V3247, visti: (g.visti || []).join(), fine: g.fine, ct: (() => { const f = [1, 2, 3, 4].map(q => { const c = misterInPartita({ ...p, season: q }, 'euroMondiale_ko').name, s = staff553(c, 'x'); return [(aspettoFigurina225(c, 'mister') || {}).n, s && s.casaM && s.casaM.fg.n]; }).flat(); return f[0] != null && f.every(x => x === f[0]); })(), chiavi: ((p.convocazioni848 || {}).tornei || []).join(), diario: (p.diary || []).filter(d => d.type === 'fuori3247').map(d => d.headline + ': ' + d.body), casa: !!document.querySelector('.cpm-nav-bar'), qui: document.body.innerText.replace(/\s+/g, ' ').slice(0, 120) }; }));
     if (C.k === 'F' && O.V.sal != null) { await P.evaluate(() => { window.__V3247.sal = null; window.__V3247.fine = null; }); await casa(); await sleep(4000); O.torna = await P.evaluate(() => window.__V3247.sal != null); }
   } catch (e) { O.err = String(e.message || e).slice(0, 200); }
   O.errs = (A.errs || []).slice(0, 3); await A.b.close().catch(() => {}); A.srv.close(); return O; }
 const motivi = (C, O) => { const m = [], V = O.V || {}, no = (c, t) => { if (!c) m.push(t); }; no(!O.err, 'errore: ' + O.err); no(!O.errs.length, 'errori di pagina: ' + O.errs.join(' · ')); if (O.err) return m;
   if (!C.scena) { no(V.sal == null, 'la scena e\' comparsa'); no(!O.diario.length, 'riga di diario di troppo'); return m; }
+  no(O.ct, 'il CT della lista e quello in panchina hanno volti diversi nello stesso ciclo');
   no(V.sal != null, 'niente scena, si vede: ' + O.qui); no(O.chiavi === 'Mondiale|2|fuori', 'chiamata non segnata: ' + O.chiavi); no(O.diario.length === 1 && C.motivo.test(O.diario[0]), 'diario: ' + O.diario.join(' / ')); no(O.casa, 'non si torna alla Home'); no(V.larga <= 384, 'esce a destra: ' + V.larga);
   if (C.salta) no(V.tocco != null && V.fine - V.tocco <= 1200, 'Salta: chiusa dopo ' + Math.round(V.fine - V.tocco) + ' ms');
   else { no(O.visti === STACCHI, 'stacchi ' + O.visti); no(O.fine === 'tempo', 'finita per ' + O.fine); no(C.motivo.test(V.testi), 'motivo non mostrato'); no(!/Collaudini/i.test(V.testi), 'il suo nome compare nella lista'); no(/Il tuo nome non c'è/.test(V.testi), 'non dice che manca il nome'); no(O.torna === false, 'la scena torna'); }
