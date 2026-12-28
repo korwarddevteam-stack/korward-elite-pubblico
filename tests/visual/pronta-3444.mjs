@@ -7,7 +7,7 @@
      C · comincia dall'inizio (orologio della scena sotto 3 s), coi suoi corpi, e «Salta» porta all'ingresso in campo
      D · all'ingresso in campo dello spogliatoio non resta niente
    Stampa anche quanto dura l'attesa «Si entra in campo» dopo «Salta»: la preparazione non deve spostarla li'.
-   Uso: npm run pronta-3444 · CPM_ROSSO=1 (__CPM_NO_G3444) deve bocciare A. */
+   CPM_CASA=secondi nella Home prima (predefinito nessuno). Uso: npm run pronta-3444 · CPM_ROSSO=1 (__CPM_NO_G3444) deve bocciare A. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
@@ -21,6 +21,7 @@ try {
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(3000);
+  if (process.env.CPM_CASA) { await sleep(+process.env.CPM_CASA * 1000); console.log('  Home', await page.evaluate(() => JSON.stringify([window.__CPM_W2356, window.__CPM_PRE502]))); }/* tempo passato nella Home: i volti della prossima partita vanno sul disco */
   const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.playMatch(); });
   const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null), tocca = re => page.evaluate(r => { const x = [...document.querySelectorAll('button')].find(q => q.offsetParent !== null && !q.closest('[data-pronta3441]') && new RegExp(r, 'i').test(q.textContent || '')); if (x) x.click(); return !!x; }, re);
@@ -29,13 +30,13 @@ try {
   if ((await fase()) !== 'formations') { await page.screenshot({ path: '/tmp/pronta-3444-fermo.png' }); throw new Error('formazioni non raggiunte, fase ' + await fase()); }; await sleep(LEGGE * 1000);
   if (FOTO) await page.screenshot({ path: `${FOTO}/form-${ROSSO ? 'rosso' : 'verde'}.png` });
   const W = await page.evaluate(() => ({ w: window.__CPM_W3441 && window.__CPM_W3441.spogliatoio, ora: performance.now() })), mx = W.w ? await page.evaluate(([a, z]) => window.__L41.filter(x => x[0] >= a && x[0] < z).map(x => x[1]).sort((p, q) => q - p).slice(0, 5), [W.w.t0, W.ora]) : [];
-  await page.evaluate(() => { addEventListener('click', () => { if (window.__C41) return; window.__C41 = performance.now(); const g = () => { const e = [...document.querySelectorAll('[data-cpm="spogliatoio854"]')].find(x => !x.closest('[data-pronta3441="attesa"]')), c = e && e.querySelector('canvas'), v = e && [...document.querySelectorAll('[data-att2756],.a1029v')].filter(x => getComputedStyle(x).display !== 'none' && +getComputedStyle(x).opacity > .5 && !x.closest('[data-pronta3441="attesa"]')).length; if (c && !v && !/brightness\(0\)/.test(c.style.filter || '')) { window.__V41 = performance.now(); return; } requestAnimationFrame(g); }; requestAnimationFrame(g); }, true); });
+  await page.evaluate(() => { addEventListener('click', () => { if (window.__C41) return; window.__C41 = performance.now(); const g = () => { const e = [...document.querySelectorAll('[data-cpm="spogliatoio854"]')].find(x => !x.closest('[data-pronta3441="attesa"]')), c = e && e.querySelector('canvas'), v = e && [...document.querySelectorAll('[data-att2756],.a1029v')].filter(x => getComputedStyle(x).display !== 'none' && +getComputedStyle(x).opacity > .5 && !x.closest('[data-pronta3441="attesa"]')).length; if (c && !v && !/brightness\(0\)/.test(c.style.filter || '')) { window.__V41 = performance.now(); window.__T41 = window.__CPM_G854 && window.__CPM_G854.tScena; return; } requestAnimationFrame(g); }; requestAnimationFrame(g); }, true); });
   await page.locator('button').filter({ hasText: /Ingresso in campo/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__V41, null, { timeout: 90000, polling: 100 });
-  const R = await page.evaluate(() => ({ s: (window.__V41 - window.__C41) / 1000, corpi: window.__CPM_G854 && window.__CPM_G854.corpi, tipo: window.__CPM_G854 && window.__CPM_G854.tipo, t: window.__CPM_G854 && window.__CPM_G854.tScena, mancano: window.__CPM_G3035 && window.__CPM_G3035.mancano })); if (FOTO) await page.screenshot({ path: `${FOTO}/spog-${ROSSO ? 'rosso' : 'verde'}.png` });
+  const R = await page.evaluate(() => ({ s: (window.__V41 - window.__C41) / 1000, corpi: window.__CPM_G854 && window.__CPM_G854.corpi, tipo: window.__CPM_G854 && window.__CPM_G854.tipo, t: window.__T41, mancano: window.__CPM_G3035 && window.__CPM_G3035.mancano })); if (FOTO) await page.screenshot({ path: `${FOTO}/spog-${ROSSO ? 'rosso' : 'verde'}.png` });
   console.log('  dati', JSON.stringify({ W, mx, R }));
   ok('A', R.s <= TETTO, `dal tocco allo spogliatoio ${R.s.toFixed(2)} s (tetto ${TETTO})`);
   if (!ROSSO) ok('B', !!W.w && (mx[0] || 0) <= MASSIMO, `mentre si prepara, fermo piu' lungo ${mx[0] || 0} ms (tetto ${MASSIMO})`);
-  await sleep(1500); const t0 = Date.now(); await page.locator('[data-cpm="salta854"]').first().click({ timeout: 20000 }); let f = null; for (let k = 0; k < 240; k++) { f = await fase(); if (f === 'walkout' || f === 'playing') break; await sleep(250); }
+  await sleep(+(process.env.CPM_GUARDA || 1.5) * 1000); await page.locator('[data-cpm="salta854"]').first().click({ timeout: 20000 }); let f = null; for (let k = 0; k < 240; k++) { f = await fase(); if (f === 'walkout' || f === 'playing') break; await sleep(250); }
   await page.waitForFunction(() => window.__CPM_ATT703V && window.__CPM_ATT703V.tolta, null, { timeout: 120000, polling: 200 }).catch(() => {}); const at = await page.evaluate(() => { const v = window.__CPM_ATT703V; return v && v.tolta ? (v.tolta - v.clic) / 1000 : null; });
   ok('C', R.t != null && R.t < 3 && R.corpi >= 5 && R.tipo === 'derby' && (f === 'walkout' || f === 'playing'), `orologio ${R.t} s, corpi ${R.corpi}, ${R.tipo}, volti in arrivo ${R.mancano}, dopo «Salta» ${f}`);
   console.log(`  attesa «Si entra in campo» dopo «Salta»: ${at == null ? '?' : at.toFixed(1)} s`);

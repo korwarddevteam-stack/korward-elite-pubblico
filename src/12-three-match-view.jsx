@@ -3628,6 +3628,15 @@ const _DISEGNO2925=`void disegno2925(inout vec3 d){vec3 c=vC1790;if(c.y>0.110||c
  d*=1.0-0.55*CL(0.0010-abs(c.y-0.0212));}
 `;
 const _lacci2925=()=>_g2925()?_un2862(_lacci2862(),'in0=min(w-ax,0.060-c.z)','in0=min(w-ax,0.0128-(c.z*0.866-c.y*0.5)-26.0*x*x)').replace(/$/,()=>_DISEGNO2925):_lacci2862();
+/* [giro 3463 · PO-3690, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] LA CONTROLUCE NON TIENE VIVA LA PARTITA FINITA. avvolgi (giro 1705) scriveva
+   lo shader anche su un materiale del modello condiviso (_glbCache, resta per tutta la sessione) con una funzione nata dentro la scena: chiusa la partita, il modello teneva
+   scena, stadio e disegnatore (istantanea: _glbCache → materiale → onBeforeCompile → scena), circa 100 MB in piu' a ogni partita, e a ogni partita un altro involucro sopra
+   quello vecchio. Ora la funzione nasce qui e tiene solo cio' che le serve; un involucro di una partita prima si sostituisce. Rosso __CPM_NO_G3463 (rimette il legame con la scena). Guardiano memoria-2483 parte B. */
+function _vesteLuce3463(q,pre,pk,fu,c1705){const proto=THREE.Material.prototype;if(pre&&pre._pre3463)pre=pre._pre3463;
+  const f=function(sh,re){if(pre&&pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.uniforms.c1705){sh.uniforms.f1705=fu;return;}/* la testa 470 nasce dal materiale del corpo gia' preparato: due volte = shader rotto, eroe senza testa (visto) */if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;
+    sh.uniforms.f1705=fu;sh.uniforms.c1705=c1705;sh.fragmentShader='uniform float f1705;\nuniform vec3 c1705;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',
+      '{vec3 n5=normalize(normal);float e5=1.0-clamp(abs(dot(n5,normalize(vViewPosition))),0.0,1.0);float s5=0.30+0.70*smoothstep(-0.35,0.75,(vec4(n5,0.0)*viewMatrix).y);gl_FragColor.rgb+=c1705*(f1705*s5*smoothstep(0.42,1.0,e5)*e5);}\n#include <tonemapping_fragment>');};
+  f._pre3463=pre||proto.onBeforeCompile;f._g1741=(pre===proto.onBeforeCompile)||!!(pre&&pre._g1741);q.onBeforeCompile=f;q.customProgramCacheKey=()=>pk.indexOf('l1705')>=0?pk:'l1705|'+pk;}
 function _iniettaScarpa1790(sh,t,lineare){sh.uniforms.s1790={value:t.map(h=>{const k=new THREE.Color(h);return lineare?k.convertSRGBToLinear():k;})};sh.uniforms.c1790={value:_g1842()?_COLLO1842:_COLLO1745};
   sh.vertexShader='varying vec3 vC1790;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC1790=position;');
   const su=!(typeof window!=='undefined'&&window.__CPM_NO_G1794);sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+_scarpa2862()+(_g1842()?_lacci2925():'')+(su?_suola2025():'')).replace('#include <color_fragment>','#include <color_fragment>\nscarpa1790(diffuseColor.rgb);'+(_g2925()?'disegno2925(diffuseColor.rgb);':'')+(_g1842()?'lacci1842(diffuseColor.rgb);':'')+(su?'suola1794(diffuseColor.rgb);':''));}
@@ -9354,10 +9363,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          (la prima stesura, solo sull'eroe, ne aggiungeva 6 da compilare: budget-1631) */
       const avvolgi=(m,eroe)=>{if(visti.has(m)||(!eroe&&visti0.has(m)))return m;const kit=_KIT866.test(m.name||''),proto=THREE.Material.prototype,pre=m.onBeforeCompile,pk=m.customProgramCacheKey===proto.customProgramCacheKey?(pre===proto.onBeforeCompile?'':String(pre)):m.customProgramCacheKey();
         const cl=kit&&eroe,q=cl?m.clone():m,fu=eroe?(kit?U.f1705:U.p1705):Z;if(cl)q.extensions=Object.assign({},m.extensions);
-        const f=function(sh,re){if(pre&&pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.uniforms.c1705){sh.uniforms.f1705=fu;return;}/* la testa 470 nasce dal materiale del corpo gia' preparato: due volte = shader rotto, eroe senza testa (visto) */if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;
-          sh.uniforms.f1705=fu;sh.uniforms.c1705=U.c1705;sh.fragmentShader='uniform float f1705;\nuniform vec3 c1705;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',
-            '{vec3 n5=normalize(normal);float e5=1.0-clamp(abs(dot(n5,normalize(vViewPosition))),0.0,1.0);float s5=0.30+0.70*smoothstep(-0.35,0.75,(vec4(n5,0.0)*viewMatrix).y);gl_FragColor.rgb+=c1705*(f1705*s5*smoothstep(0.42,1.0,e5)*e5);}\n#include <tonemapping_fragment>');};
-        f._g1741=(pre===proto.onBeforeCompile)||!!(pre&&pre._g1741);q.onBeforeCompile=f;q.customProgramCacheKey=()=>pk.indexOf('l1705')>=0?pk:'l1705|'+pk;q.needsUpdate=true;(eroe?visti:visti0).add(q);return q;};
+        _vesteLuce3463(q,pre,pk,fu,U.c1705);if(typeof window!=='undefined'&&window.__CPM_NO_G3463)q.onBeforeCompile._tiene3463=scene;/* rosso: il legame di prima */q.needsUpdate=true;(eroe?visti:visti0).add(q);return q;};
       return{U,n:0,
         prepara(v,eroe){if(!v)return;const T=this;if(v.userData.l2194!==true)v.userData.l2194=!!eroe;/* [giro 2194] */v.traverse(o=>{if(!o.isMesh||!o.material)return;const w=m=>{if(!m||m.transparent||m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile/* capi senza shader proprio (calzettoni, scarpe): niente variante in piu' */||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshToonMaterial)||visti.has(m)||(!eroe&&visti0.has(m)))return m;if(eroe)T.n++;return avvolgi(m,eroe);};
           o.material=Array.isArray(o.material)?o.material.map(w):w(o.material);});},
