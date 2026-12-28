@@ -5890,9 +5890,9 @@ function _pres1179(o){const {T,scene,pitch,homeHex,awayHex,club,tema}=o;const W=
     pm.customProgramCacheKey=()=>'fili1179'+(_g2054()?'b':'');pm.needsUpdate=true;W.erba=true;}
   /* lo stemma del club dipinto nel cerchio di centrocampo (l'erba sotto si vede: e' vernice, non un telo) */
   if(!tema||tema.lv)/* [giro 2559] il club piccolo non dipinge il prato */{const t=tela(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);const cx=w/2,cy=h/2;g.globalAlpha=0.88;
-      g.fillStyle=homeHex;g.beginPath();g.moveTo(cx-120,cy-150);g.lineTo(cx+120,cy-150);g.lineTo(cx+120,cy-10);g.quadraticCurveTo(cx+120,cy+110,cx,cy+170);g.quadraticCurveTo(cx-120,cy+110,cx-120,cy-10);g.closePath();g.fill();
-      g.lineWidth=18;g.strokeStyle=awayHex;g.stroke();g.fillStyle=_ink3309(homeHex,awayHex);g.font="900 112px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(sig.slice(0,3),cx,cy-14);
-      g.font="800 34px 'Barlow Condensed',Arial,sans-serif";if(nome){if(_g1758()){g.font="800 30px 'Barlow Condensed',Arial,sans-serif";g.fillText(nome.slice(0,20),cx,cy+58,172);}else g.fillText(nome.slice(0,20),cx,cy+92,200);}
+      const s54=_scudo3354(g,club,cx,cy+8,3.3,awayHex);if(!s54){g.fillStyle=homeHex;g.beginPath();g.moveTo(cx-120,cy-150);g.lineTo(cx+120,cy-150);g.lineTo(cx+120,cy-10);g.quadraticCurveTo(cx+120,cy+110,cx,cy+170);g.quadraticCurveTo(cx-120,cy+110,cx-120,cy-10);g.closePath();g.fill();
+      g.lineWidth=18;g.strokeStyle=awayHex;g.stroke();}g.fillStyle=_ink3309(homeHex,awayHex);g.font="900 112px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";if(!s54)g.fillText(sig.slice(0,3),cx,cy-14);
+      g.font="800 34px 'Barlow Condensed',Arial,sans-serif";if(nome&&!s54){if(_g1758()){g.font="800 30px 'Barlow Condensed',Arial,sans-serif";g.fillText(nome.slice(0,20),cx,cy+58,172);}else g.fillText(nome.slice(0,20),cx,cy+92,200);}
       g.globalCompositeOperation='destination-out';for(let i=0;i<2600;i++){g.fillStyle='rgba(0,0,0,'+(0.15+rn()*0.35)+')';g.fillRect(rn()*w,rn()*h,1+rn()*2,2+rn()*3);}});
     const m=new T.Mesh(new T.PlaneGeometry(16,16),new T.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:0.95,polygonOffset:true,polygonOffsetFactor:-2}));
     m.rotation.x=-Math.PI/2;/* letto dalle camere della serata, che guardano verso -z */m.position.set(0,0.012,_g1758()?-4:0);m.renderOrder=1;scene.add(m);W.stemma=true;/* [giro 1758] arretrato: la passerella copriva la punta e il nome */}
@@ -12603,7 +12603,7 @@ function _spog1896(o){const {T,scene,homeHex,awayHex,sig,scuro,tela,bx,cy,ag,L,B
   /* il baule da trasferta: spigoli di metallo, chiusure, stemma sul fronte, asciugamani puliti sopra */
   if(!pic){const X=-5.12,Z=3.14,w=1.15,h=0.72,d=0.6;bx(w,h,d,mC,X,h/2+0.09,Z);for(const y of [0.1,0.55,h+0.08])bx(w+0.03,0.035,d+0.03,mA,X,y,Z);for(const a of [-1,1])for(const b of [-1,1]){bx(0.045,h,0.045,mA,X+a*w/2,h/2+0.09,Z+b*d/2);cy(0.045,0.045,0.04,10,mN,X+a*(w/2-0.1),0.045,Z+b*(d/2-0.1)).rotation.z=Math.PI/2;}
     for(const a of [-0.36,0.36]){bx(0.1,0.12,0.02,mA,X+a,0.55,Z-d/2-0.02);bx(0.05,0.05,0.03,mN,X+a,0.55,Z-d/2-0.025);}
-    const t=tela(160,96,(g,W0,H0)=>{g.fillStyle=homeHex;g.fillRect(0,0,W0,H0);g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(80,48,38,0,Math.PI*2);g.stroke();g.fillStyle=_ink3309(homeHex,awayHex);g.textAlign="center";g.textBaseline="middle";g.font="900 34px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),80,50);});
+    const t=tela(160,96,(g,W0,H0)=>{g.fillStyle=homeHex;g.fillRect(0,0,W0,H0);if(!_scudo3354(g,o.club,80,48,0.82,awayHex)){g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(80,48,38,0,Math.PI*2);g.stroke();g.fillStyle=_ink3309(homeHex,awayHex);g.textAlign="center";g.textBaseline="middle";g.font="900 34px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),80,50);}});
     const p=new T.Mesh(new T.PlaneGeometry(0.62,0.37),new T.MeshLambertMaterial({map:t}));p.position.set(X,0.33,Z-d/2-0.004);p.rotation.y=Math.PI;ag(p);
     for(let k=0;k<3;k++)bx(0.36,0.065,0.3,k%2?mB:mW,X-0.28,0.87+k*0.068,Z);for(let k=0;k<2;k++)bx(0.36,0.065,0.3,k%2?mW:mB,X+0.2,0.87+k*0.068,Z+0.02);W.oggetti++;}
   /* il frigo delle bevande: vetro acceso, tre ripiani di bottiglie */
@@ -12669,7 +12669,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   /* sul muro del fianco, sopra i palloni: il quadro del club con il motto (prima era intonaco nudo) */
   {bx(0.05,1.0,1.36,mNer,-5.77,1.85,2.2);const q=new T.Mesh(new T.PlaneGeometry(1.26,0.9),new T.MeshLambertMaterial({map:tela(320,228,(g,w,h)=>{const s=g.createLinearGradient(0,0,w,h);s.addColorStop(0,homeHex);s.addColorStop(1,"#"+scuro.getHexString());g.fillStyle=s;g.fillRect(0,0,w,h);
       g.fillStyle="rgba(255,255,255,0.07)";for(let k=0;k<9;k++){g.beginPath();g.moveTo(k*44-40,h);g.lineTo(k*44+40,0);g.lineTo(k*44+58,0);g.lineTo(k*44-22,h);g.fill();}
-      g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(w/2,82,46,0,Math.PI*2);g.stroke();g.fillStyle=_ink3309(homeHex,awayHex,0.8);g.textAlign="center";g.textBaseline="middle";g.font="900 38px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,84);
+      const s54=_scudo3354(g,club,w/2,82,1.08,awayHex);if(!s54){g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(w/2,82,46,0,Math.PI*2);g.stroke();}g.fillStyle=_ink3309(homeHex,awayHex,0.8);g.textAlign="center";g.textBaseline="middle";g.font="900 38px 'Barlow Condensed',Arial,sans-serif";if(!s54)g.fillText(sig.slice(0,3),w/2,84);
       g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.fillText("UNA SQUADRA",w/2,160);g.font="700 20px 'Barlow Condensed',Arial,sans-serif";g.fillStyle=_ink3334(homeHex,"#ffffff",0.72);g.fillText("UN SOLO CUORE",w/2,192);})}));
     q.position.set(-5.74,1.85,2.2);q.rotation.y=Math.PI/2;ag(q);}
   /* la sacca dei palloni e i coni, accanto alla panca del fianco */
@@ -12682,7 +12682,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   if(sf2){[-3.2,0,3.2].forEach(x=>{bx(1.72,0.03,0.34,L(0xd9dcdf),x,3.085,1.9);bx(1.6,0.02,0.24,B(0xfff6e6),x,3.068,1.9);});
     if(!pic)[-2.0,2.0].forEach(x=>{const g=bx(0.6,0.02,0.6,L(0xb3b8bf),x,3.09,-2.2);});}
   if(on1752){try{_spog1752({T,scene,homeHex,awayHex,posti,SEDE,R,sf2,nome,tela,bx,ag,L,B,sig,scuro,lv});}catch(_e){try{console.warn('spog1752',_e);}catch(_e2){}}}
-  if(on1752&&_g1896()){try{_spog1896({T,scene,homeHex,awayHex,nome,sig,scuro,tela,bx,cy,ag,L,B,R,lv});}catch(_e){try{console.warn('spog1896',_e);}catch(_e2){}}}
+  if(on1752&&_g1896()){try{_spog1896({T,club,scene,homeHex,awayHex,nome,sig,scuro,tela,bx,cy,ag,L,B,R,lv});}catch(_e){try{console.warn('spog1896',_e);}catch(_e2){}}}
   if(on1752&&(pic||lv===2))try{_spog2415({T,scene,homeHex,awayHex,nome,sig,tela,bx,cy,ag,L,B,pic});}catch(_e){try{console.warn('spog2415',_e);}catch(_e2){}}
   /* GEOMETRIE UNITE: i pezzi piccoli fermi (armadietti, panche corte, sacche, scarpini, cornici) Standard o Lambert a tinta unita diventano UNA
      maglia Lambert coi colori nei vertici, le luci Basic UNA maglia, i palloni UNA. Le superfici grandi restano come sono. */
@@ -14070,7 +14070,7 @@ function _bus2623(o){const {T,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno,scocca,
       g.strokeStyle='#f6faff';g.lineWidth=11;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(X(272),124);g.lineTo(X(480),92);g.lineTo(X(490),200);g.stroke();
       for(const v of [330,414]){const c=g.createRadialGradient(X(v),164,2,X(v),164,33);c.addColorStop(0,'#ffffff');c.addColorStop(0.45,'#fff4d6');c.addColorStop(0.75,'#8d96a4');c.addColorStop(1,'#2a313c');g.fillStyle=c;g.beginPath();g.arc(X(v),164,33,0,Math.PI*2);g.fill();}}
     const st=k=>{g.beginPath();g.moveTo(512-56*k,58-40*k+20);g.lineTo(512+56*k,58-40*k+20);g.lineTo(512+56*k,96);g.quadraticCurveTo(512+50*k,96+56*k,512,96+82*k);g.quadraticCurveTo(512-50*k,96+56*k,512-56*k,96);g.closePath();};
-    g.fillStyle='#f2f4f7';st(1);g.fill();g.fillStyle=noi;st(0.86);g.fill();g.fillStyle=ink;g.font="900 48px 'Barlow Condensed',Arial,sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(sigla,512,94);});
+    if(!_scudo3354(g,o.club,512,106,1.42,'#f2f4f7')){g.fillStyle='#f2f4f7';st(1);g.fill();g.fillStyle=noi;st(0.86);g.fill();g.fillStyle=ink;g.font="900 48px 'Barlow Condensed',Arial,sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(sigla,512,94);}});
   const gm=new T.PlaneGeometry(Wd-0.10,0.70,24,1),pm=gm.attributes.position,wm=(Wd-0.10)/2;for(let i=0;i<pm.count;i++){const u=pm.getX(i)/wm;pm.setZ(i,0.13*(1-Math.pow(Math.abs(u),2.4)));}gm.computeVertexNormals();
   const ms=new T.Mesh(gm,new T.MeshStandardMaterial({map:mk,roughness:0.18,metalness:0.4,emissive:0xffffff,emissiveMap:mk,emissiveIntensity:giorno?0.45:0.75}));ms.position.set(HL+0.09,1.02,0);ms.rotation.y=Math.PI/2;bus.add(ms);
   {/* il bordo fra mascherina e carrozzeria: chiuso sopra e sotto */const b=lastra(wm-0.01,0.10,0.085,0.1,0.60,0.03);const m=new T.Mesh(b,new T.MeshStandardMaterial({color:0x090b0f,roughness:0.35}));m.position.set(HL-0.012,1.02-0.30,0);bus.add(m);}
@@ -14435,7 +14435,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
         msk.position.set(HL+0.085,1.0,0);msk.rotation.y=Math.PI/2;if(!gB)bus.add(msk);G.bus1401.pezzi+=3;}
       const fascio=new T.SpotLight(0xfff2d0,1.8,45,0.45,0.6,1.2);fascio.position.set(HL+0.2,1,0);const fb=new T.Object3D();fb.position.set(HL+14,0,0);bus.add(fb);fascio.target=fb;bus.add(fascio);
       const mR=new T.MeshStandardMaterial({color:0x111215,roughness:0.85}),mC=new T.MeshStandardMaterial({color:0xc4cad3,roughness:0.25,metalness:0.8});
-      if(gB){bus.userData.bus2623=1;G.bus2623=_bus2623({T,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno:ora1362==='day',scocca,ruote});}
+      if(gB){bus.userData.bus2623=1;G.bus2623=_bus2623({T,club,bus,HL,Wd,Z,noi,noi2,ink,sigla,tela,giorno:ora1362==='day',scocca,ruote});}
       else for(const x of RUOTE)for(const z of [-1.12,1.12]){const rr=new T.Group();rr.position.set(x,0.54,z);const g1=new T.Mesh(new T.CylinderGeometry(0.54,0.54,0.3,24),mR);g1.rotation.x=Math.PI/2;rr.add(g1);
         const g2=new T.Mesh(new T.CylinderGeometry(0.3,0.3,0.32,12),mC);g2.rotation.x=Math.PI/2;rr.add(g2);for(let k=0;k<5;k++){const ra=new T.Mesh(new T.BoxGeometry(0.05,0.5,0.33),mR);ra.rotation.z=k*Math.PI/5;rr.add(ra);}
         bus.add(rr);ruote.push(rr);}
@@ -15391,6 +15391,9 @@ function _g1771(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G177
    club) mentre sulla tuta del mister c'era quello vero; e nella foto di squadra le maglie erano tinta unita anche per i club a strisce, a meta' o con la fascia. Ora lo scudo e' quello del club
    col bordo dorato, e le maglie della foto hanno il loro disegno. Stesse tele, nessun disegno in piu'. Rosso window.__CPM_NO_G3352. */
 const _g3352=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3352);
+/* [giro 3354 · PO-3581] LO STESSO STEMMA ANCHE SUL PULLMAN, NELLO SPOGLIATOIO, SUL GAGLIARDETTO DELLA FIRMA E SUL PRATO DELLA PRESENTAZIONE (erano scudi lisci o cerchi con la sigla).
+   Rosso window.__CPM_NO_G3354. */
+const _scudo3354=(g,club,x,y,k,bordo)=>!(typeof window!=='undefined'&&window.__CPM_NO_G3354)&&_scudo3352(g,club,x,y,k,bordo);
 function _scudo3352(g,club,x,y,k,bordo){if(!_g3352()||!club||!(club.c||club.col)||typeof _disegna1838!=='function')return false;const W=typeof window!=='undefined'&&(window.__CPM_SCUDI3352=window.__CPM_SCUDI3352||[]);
   g.save();g.translate(x,y);g.scale(k*0.9,k*0.9);g.translate(-50,-55);const f=Math.abs(hashStr((club.id||club.n||'x')+'_bdg'))%3;let p;if(f<2)p=new Path2D(f?'M50 4 Q74 4 92 12 L92 58 Q92 90 50 106 Q8 90 8 58 L8 12 Q26 4 50 4 Z':'M50 4 L92 16 L92 56 Q92 88 50 106 Q8 88 8 56 L8 16 Z');else{p=new Path2D();p.ellipse(50,55,43,48,0,0,Math.PI*2);}/* le tre forme di _disegna1838 */
   g.lineJoin='round';g.lineWidth=22;g.strokeStyle=bordo||'#d9b65c';g.stroke(p);_disegna1838(g,club,true);g.restore();if(W&&W.length<40)W.push(club.id||club.n);return true;}
@@ -17944,7 +17947,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
     {const cart=box(0.25,0.012,0.33,std(0x2a2f3a,0.6),0.62,DY+0.006,0.06);cart.rotation.y=-0.2;}
     if(_g1754()){/* il gagliardetto: scudo a punta appeso alla traversa, bordo e sigla del club */const L=std(0xb08a3e,0.28,1);if(oro.envMap)L.envMap=oro.envMap;const gx=-0.3,gz=-0.3;mesh(new T.CylinderGeometry(0.04,0.045,0.014,18),L,gx,DY+0.007,gz);mesh(new T.CylinderGeometry(0.004,0.004,0.3,8),L,gx,DY+0.15,gz);const tr=mesh(new T.CylinderGeometry(0.003,0.003,0.16,6),L,gx,DY+0.285,gz+0.006);tr.rotation.z=Math.PI/2;
       const f=new T.Shape();f.moveTo(-0.07,0);f.lineTo(0.07,0);f.lineTo(0.07,-0.13);f.lineTo(0,-0.2);f.lineTo(-0.07,-0.13);f.closePath();const gg=new T.ShapeGeometry(f),P=gg.attributes.position,U=gg.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,(P.getX(i)+0.07)/0.14,(P.getY(i)+0.2)/0.2);
-      const tg=tela(112,160,(g,w,h)=>{g.fillStyle=awayHex;g.fillRect(0,0,w,h);const sg=d=>{g.beginPath();g.moveTo(d,d);g.lineTo(w-d,d);g.lineTo(w-d,h*0.65-d*0.4);g.lineTo(w/2,h-d*1.4);g.lineTo(d,h*0.65-d*0.4);g.closePath();};sg(7);g.fillStyle=homeHex;g.fill();g.fillStyle=_ink3309(homeHex,awayHex);g.font="900 40px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(sigla.slice(0,3),w/2,h*0.36,w-26);});
+      const tg=tela(112,160,(g,w,h)=>{g.fillStyle=awayHex;g.fillRect(0,0,w,h);const sg=d=>{g.beginPath();g.moveTo(d,d);g.lineTo(w-d,d);g.lineTo(w-d,h*0.65-d*0.4);g.lineTo(w/2,h-d*1.4);g.lineTo(d,h*0.65-d*0.4);g.closePath();};sg(7);g.fillStyle=homeHex;g.fill();if(!_scudo3354(g,club,w/2,h*0.41,0.86,awayHex)){g.fillStyle=_ink3309(homeHex,awayHex);g.font="900 40px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(sigla.slice(0,3),w/2,h*0.36,w-26);}});
       mesh(gg,new T.MeshStandardMaterial({map:tg,side:T.DoubleSide,roughness:0.75}),gx,DY+0.283,gz+0.008);window.__CPM_FIRMA1754.gagliardetto=1;}
     else{const asta=mesh(new T.CylinderGeometry(0.004,0.004,0.3,6),telaio,-0.32,DY+0.15,-0.32);const gag=mesh(new T.PlaneGeometry(0.17,0.12),new T.MeshStandardMaterial({color:homeHex,side:T.DoubleSide,roughness:0.8}),-0.235,DY+0.24,-0.32);void asta;void gag;}
     /* il contratto e la penna (posati sotto la mano dell'eroe quando lui e' pronto): il foglio ha intestazione, righe e la linea della firma */
