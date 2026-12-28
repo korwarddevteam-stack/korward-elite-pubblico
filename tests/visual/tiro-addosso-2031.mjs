@@ -2,7 +2,7 @@
 /* [giro 2031 PO-2258 · Antonio 23/12 «le parate dei portieri» irreali]
    GUARDIANO «il portiere non va addosso a chi tira». Corpi accesi, tre tiri dal limite parati (gi0, gi10, gi12): al calcio si legge
    la distanza in pianta fra il pallone e il portiere (testimone __CPM_GKACT.d148). Prima: 0,2-1,5 u su gi10 e gi12, il pallone non volava.
-   Verde: ogni tiro parte ad almeno 2,3 u dal portiere. Rosso (__CPM_NO_G2031): almeno un tiro a meno di 1,8 u.
+   Verde: ogni tiro parte ad almeno 2,3 u dal portiere. Rosso (__CPM_NO_G2031 e __CPM_NO_G2762: dal giro 2762 si tira gia' da piu' lontano e il caso da solo non capita piu'): almeno un tiro a meno di 1,8 u.
    Meno di 2 tiri giudicati = non giudicato = rosso. CPM_CASI="gi:azione,..." per scene nominate. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -12,7 +12,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const MIN = 2.3, ROSSO = 1.8;
 
 async function scena(gi, az, flag) {
-  const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; if (f) window[f] = 1; }, flag);
+  const prepara = p => p.addInitScript(f => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; if (f) for (const n of f.split(',')) window[n] = 1; }, flag);
   const { page } = await apriPartita780(b, port, { name: 'Tiro' + gi }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara });
   let d = null;
   try {
@@ -31,7 +31,7 @@ async function scena(gi, az, flag) {
   return d;
 }
 const braccio = async flag => { const r = await Promise.all(CASI.map(([g, a]) => scena(g, a, flag))); for (let i = 0; i < r.length; i++) if (r[i] == null) { console.log('  (scena non giudicata: la rifaccio una volta da sola)'); r[i] = await scena(...CASI[i], flag); } return r.filter(x => x != null); };
-const V = await braccio(''), R = await braccio('__CPM_NO_G2031');
+const V = await braccio(''), R = await braccio('__CPM_NO_G2031,__CPM_NO_G2762');
 await b.close(); srv.close();
 const okV = V.length >= 2 && Math.min(...V) >= MIN, okR = R.length >= 2 && Math.min(...R) < ROSSO;
 console.log(`verde: ${V.join(' · ')} u — rosso: ${R.join(' · ')} u`);

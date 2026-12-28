@@ -1789,7 +1789,7 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{compagni:compagniConvocati(p),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
@@ -5443,8 +5443,12 @@ function Settimana2794({cs,passi,gara,club}){const _av=gara&&CLUBS.find(x=>x.id=
    compare con la regola di sempre (`donazioneVisibile260`). Rosso __CPM_NO_G3005 = com'era. */
 const _g3005=()=>_F2794()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3005);
 const servizi3005=()=>[donazioneVisibile260()&&{k:"sostieni",ico:"cuore",t:"Sostieni il progetto",s:"Aiuti il gioco a crescere",f:openDonation,col:TINTE.oro},{k:"segnala",ico:"idea",t:"Problemi e idee",s:"Scrivi a chi fa il gioco",f:apriSegnala1573}].filter(Boolean);
-function Servizi3005(){return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",gap:SP.sm,marginBottom:_sb(SP.sm)}}>
-  {servizi3005().map(v=><button key={v.k} type="button" data-servizio={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"4px 8px",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"left",gap:7,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,lineHeight:1.2,cursor:"pointer"}}><Ico2797 k={v.ico} d={18} col={v.col||TINTE.sec}/><span style={{minWidth:0}}>{v.t}</span></button>)}</nav>);}
+/* [giro 3302 · Antonio 28/12 «sposta anche problemi ed idee che ha troppa importanza nella schermata»] i due servizi non sono piu' due riquadri sotto la
+   testata: in FONDO ad Adesso c'e' una riga sola, discreta, «Sostieni il progetto · Problemi e idee · versione» (come in Plinto): testo piccolo, senza riquadro,
+   area di tocco alta 44. Restano anche in Opzioni (Cima3005). Rosso __CPM_NO_G3005 = com'era. */
+function Servizi3005(){const v=servizi3005();return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",columnGap:2,marginTop:SP.md,marginBottom:_sb(SP.sm)}}>
+  {v.map((x,i)=><React.Fragment key={x.k}>{i>0&&<span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span>}<button type="button" data-servizio={x.k} onClick={x.f} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 10px",border:0,background:"transparent",color:TINTE.sec,fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,textDecoration:"underline",textUnderlineOffset:3,cursor:"pointer"}}>{x.t}</button></React.Fragment>)}
+  <span style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span><span data-cpm="versione3302" className="cpm-num" style={{padding:"0 10px",color:TINTE.sec,fontSize:FS.caption,lineHeight:1.2}}>v{GAME_VERSION}</span></span></nav>);}
 /* Una riga di Opzioni: disegno, nome, a cosa serve. Tutte uguali, alte almeno 52. */
 function Riga3005({v,prima}){return(<button type="button" data-cpm={v.cpm} data-riga3005={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:52,padding:"7px 14px",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
   <Ico2797 k={v.ico} d={22} col={TINTE.sec}/>

@@ -101,6 +101,13 @@ function stringi3192(el,riparti){if(!el||_no3192())return;try{const w=el.clientW
         if(k<1){el.style.height=getComputedStyle(el).height;el.style.setProperty('--k3192',String(k));el.__k3192=k;}}}
     let k=el.__k3192;if(el.scrollWidth<=el.clientWidth)return;if(k===1)el.style.height=getComputedStyle(el).height;
     while(el.scrollWidth>el.clientWidth&&k>0.45){k-=0.04;el.style.setProperty('--k3192',String(k));}el.__k3192=k;}catch(_e){}}
+/* [giro 3194 · PO-3421, Antonio 28/12 «Il box momenti salienti deve altezza fissa, con i testi più lunghi fa effetto scalino»] la fascia dei momenti salienti
+   e' alta sempre uguale (alt3194) e il testo ha due righe gia' previste: una frase piu' lunga riduce il carattere, non allarga il riquadro. MISURATO prima:
+   minHeight 72 e testo libero, coi nomi e i titoli lunghi cresceva sopra il campo. Rosso __CPM_NO_G3194, guardiano fascia-3194. */
+const _no3194=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3194;
+const alt3194=()=>testoGrande1545()?108:72;
+function testo3194(el){if(!el||_no3194())return;try{const q=el.firstElementChild;if(!q)return;const k=q.textContent+'|'+el.clientWidth+'|'+el.clientHeight+'|'+scalaTesto1545();if(el.__k3194===k)return;el.__k3194=k;
+  q.style.fontSize='';const f0=parseFloat(getComputedStyle(q).fontSize)/(scalaTesto1545()||1);let f=f0;while((q.scrollHeight>el.clientHeight||q.scrollWidth>el.clientWidth)&&f>f0*0.45){f-=0.5;q.style.fontSize=f+'px';}}catch(_e){}}
 function riga3192(el){if(!el||_no3192())return;stringi3192(el);try{if(!el.__ro3192&&typeof ResizeObserver!=='undefined'){el.__ro3192=new ResizeObserver(()=>requestAnimationFrame(()=>{if(el.isConnected)stringi3192(el);}));el.__ro3192.observe(el);for(const c of el.children)el.__ro3192.observe(c);}}catch(_e){}}
 function adatta3190(el){if(!el)return;const fai=()=>{try{const box=el.closest('[data-cpm="com661"]');if(!box||!box.isConnected)return;const v=box.closest('[data-cpm="vista3d-box"]');if(!v)return;
     /* a sinistra del tasto che sta nella fascia: «Salienti», oppure «Salta» in panchina e da sostituito */
@@ -261,8 +268,8 @@ const SCHEDE226={
  pari_75:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Pari "+al2797(c.mn)+"': il mister chiede di provarci, «questa si può vincere».",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" chiama la palla e la squadra spinge: si cerca la porta più spesso."},{et:"Faccio di testa mia",es:c=>c.eroe+" preferisce non sbilanciarsi: un punto non si butta."},
    {et:"Ci provo, ma solo sulle palle giuste",es:c=>c.eroe+" aspetta il momento: si tira quando c'è lo spazio, non prima."}]},
- avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 Due gol di vantaggio "+al2797(c.mn)+"': il mister abbassa le mani, «gestiamo».",
-  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" fa girare palla e abbassa il ritmo: la squadra amministra."},{et:"Faccio di testa mia",es:c=>c.eroe+" vuole il terzo: continua ad attaccare lo spazio."},
+ avanti_2:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+(typeof window!=='undefined'&&window.__CPM_NO_G3193?"Due gol":golScarto10(c.diff,true)+(c.diff>9?" gol":""))+" di vantaggio "+al2797(c.mn)+"': il mister abbassa le mani, «gestiamo».",
+  sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" fa girare palla e abbassa il ritmo: la squadra amministra."},{et:"Faccio di testa mia",es:c=>c.eroe+" vuole un altro gol: continua ad attaccare lo spazio."},
    {et:"Gestisco, ma resto pericoloso",es:c=>c.eroe+" abbassa il ritmo ma non smette di guardare la porta: se si apre lo spazio, si riparte."}]},
  eroe_stanco:{fam:"MISTER",ordine:1,txt:c=>"\ud83d\udce2 "+c.eroe+" ha il fiato corto "+al2797(c.mn)+"': il mister gli fa segno di gestirsi.",
   sc:[{et:"Seguo le indicazioni",es:c=>c.eroe+" si risparmia e resta in posizione: la squadra gli copre le spalle."},{et:"Faccio di testa mia",es:c=>c.eroe+" stringe i denti e continua a pressare: la squadra lo segue."},
@@ -338,11 +345,11 @@ const INTX669=[
   txt:c=>"\u270a Occasione buttata, e il compagno resta a terra a mangiarsi le mani: "+c.eroe+" lo va a tirare su.",cons:{},
   sc:[{et:"«La prossima entra»",es:c=>"Due parole e una pacca: il compagno si rialza e torna a chiamarla — la prossima la vuole lui.",cons:{intesa:2,fiducia:1}},{et:"«Dovevi darmela»",es:c=>c.eroe+" glielo dice in faccia. Ha ragione, ma da adesso quel compagno lo cerca meno.",cons:{coinv:1,intesa:-2}},{et:"Non dico niente e vado",es:c=>c.eroe+" torna in posizione senza fermarsi: c è ancora mezz ora da giocare.",cons:{}}]},
  {id:"er_richiama",fam:"EROE",cond:c=>c.diff<0&&c.mn>=70,
-  txt:c=>"\u270a Sotto di un gol a venti minuti dalla fine: "+c.eroe+" raduna i compagni prima della rimessa.",cons:{},
+  txt:c=>"\u270a Sotto di "+(typeof window!=='undefined'&&window.__CPM_NO_G3193?"un gol a venti minuti dalla fine":gol3193(c.diff)+" "+al2797(c.mn)+"'")+": "+c.eroe+" raduna i compagni prima della rimessa.",cons:{},
   sc:[{et:"«Alziamo tutti di venti metri»",es:c=>"La squadra sale e comincia a pressare alto: rischioso, ma gli avversari non escono più.",cons:{coinv:1,intesa:1}},{et:"«Palla a me e state larghi»",es:c=>c.eroe+" si prende la responsabilità e chiede spazio: la squadra lo asseconda.",cons:{coinv:2,fiducia:-1}},{et:"«Con calma, c è tempo»",es:c=>c.eroe+" invita tutti a non buttarla lunga: la manovra si ordina e il gioco torna a filare.",cons:{intesa:2,fiducia:1}}]},
  {id:"er_difesa",fam:"EROE",cond:c=>c.diff>=1&&c.mn>=80,
   txt:c=>"\u270a Si difende un vantaggio, e "+c.eroe+" vede due compagni che non rientrano: li chiama con un gesto secco.",cons:{},
-  sc:[{et:"Li rimetto in riga",es:c=>"Rientrano tutti: la squadra si compatta, e adesso gli ultimi minuti si difendono in undici.",cons:{intesa:2,fiducia:1}},{et:"Rientro io per loro",es:c=>c.eroe+" copre lui lo spazio scoperto: corre il doppio, ma il risultato regge.",cons:{fiducia:1,coinv:-1}},{et:"Li lascio avanti a cercare il secondo",es:c=>c.eroe+" fa segno di restare alti: chi vince la partita non la difende, la chiude.",cons:{coinv:1}}]},
+  sc:[{et:"Li rimetto in riga",es:c=>"Rientrano tutti: la squadra si compatta, e adesso gli ultimi minuti si difendono in undici.",cons:{intesa:2,fiducia:1}},{et:"Rientro io per loro",es:c=>c.eroe+" copre lui lo spazio scoperto: corre il doppio, ma il risultato regge.",cons:{fiducia:1,coinv:-1}},{et:"Li lascio avanti a cercare un altro gol",es:c=>c.eroe+" fa segno di restare alti: chi vince la partita non la difende, la chiude.",cons:{coinv:1}}]},
  {id:"er_giovane",fam:"EROE",cond:c=>c.mn>=25&&c.giocate>=1&&c.intesa<=0,
   txt:c=>"\u270a Un compagno più giovane sbaglia due appoggi di fila e comincia a nascondersi: "+c.eroe+" se ne accorge e va da lui.",cons:{},
   sc:[{et:"«Chiedimela ancora»",es:c=>"Il ragazzo torna a farsi vedere: la testa è di nuovo alta, e adesso la palla la chiama lui.",cons:{intesa:2}},{et:"Gli semplifico il compito",es:c=>c.eroe+" gli si mette accanto e gli offre sempre l appoggio corto: niente più scelte difficili.",cons:{intesa:1,coinv:1}},{et:"Lo lascio sfogare da solo",es:c=>c.eroe+" decide che deve cavarsela: il ragazzo resta in ombra fino alla fine.",cons:{coinv:1}}]},
@@ -380,7 +387,7 @@ const INTX669=[
  {id:"av_fin",fam:"AVVERSARI",cond:c=>c.mn>=74&&Math.abs(c.diff)<=1,
   txt:c=>"😠 Ultimi venti minuti e il gioco si è fatto ruvido: il difensore lo aspetta un metro più avanti, adesso ogni pallone è un duello.",cons:{marcatura:1},sc:[{et:"Gli tengo testa",es:c=>c.eroe+" non arretra di un metro: il primo pallone lo protegge di corpo e si prende il fallo.",cons:{fiducia:1,marcatura:1}},{et:"Mi allargo, cerco spazio",es:c=>c.eroe+" si sfila e va a cercarsi il pallone lontano dal duello: il difensore lo segue meno volentieri.",cons:{zona:1,marcatura:-1}},{et:"Cerco il fallo",es:c=>c.eroe+" si mette col corpo davanti e aspetta il contatto: fallo, e la squadra rifiata.",cons:{coinv:1}}]},
  {id:"er_prende",fam:"EROE",cond:c=>c.mn>=60&&c.diff<0,
-  txt:c=>"✊ Sotto di un gol, "+c.eroe+" comincia a scendere a prendersi il pallone da solo: se la partita non passa da lui, ce la porta lui.",cons:{coinv:2},sc:[{et:"Me la prendo io",es:c=>c.eroe+" scende a prendersi ogni pallone: la squadra passa da lui, nel bene e nel male.",cons:{coinv:2}},{et:"Resto avanti e aspetto",es:c=>c.eroe+" resta alto: se arriva, arriva buona. Ma per qualche minuto non arriva niente.",cons:{coinv:-1,zona:1}},{et:"Parlo col centrocampo",es:c=>c.eroe+" chiede ai mediani di alzare il ritmo invece di scendere lui: la squadra accelera.",cons:{intesa:2}}]},
+  txt:c=>"✊ Sotto di "+(typeof window!=='undefined'&&window.__CPM_NO_G3193?"un gol":gol3193(c.diff))+", "+c.eroe+" comincia a scendere a prendersi il pallone da solo: se la partita non passa da lui, ce la porta lui.",cons:{coinv:2},sc:[{et:"Me la prendo io",es:c=>c.eroe+" scende a prendersi ogni pallone: la squadra passa da lui, nel bene e nel male.",cons:{coinv:2}},{et:"Resto avanti e aspetto",es:c=>c.eroe+" resta alto: se arriva, arriva buona. Ma per qualche minuto non arriva niente.",cons:{coinv:-1,zona:1}},{et:"Parlo col centrocampo",es:c=>c.eroe+" chiede ai mediani di alzare il ritmo invece di scendere lui: la squadra accelera.",cons:{intesa:2}}]},
  {id:"mi_acc",fam:"MISTER",cond:c=>c.mn>=68&&c.diff===0,
   txt:c=>"📣 Il mister a bordo campo: «Così non basta! Alzate il baricentro, "+c.eroe+", vai a prendertela tu la palla!»",cons:{coinv:1},sc:[{et:"Alzo il baricentro",es:c=>c.eroe+" sale di venti metri: la squadra lo segue e la partita si sposta.",cons:{coinv:1,fiducia:1}},{et:"Gioco come so",es:c=>c.eroe+" fa spallucce e continua a giocare la sua partita. Dalla panchina non arrivano più indicazioni.",cons:{fiducia:-1}},{et:"Alzo io, ma da solo",es:c=>c.eroe+" sale senza aspettare nessuno: si ritrova spesso isolato, ma il difensore ora ha paura.",cons:{coinv:1,marcatura:1}}]},
  {id:"mi_ges",fam:"MISTER",cond:c=>c.mn>=78&&c.diff>=1,
@@ -448,22 +455,22 @@ const INTX669=[
   sc:[{et:"Gli batto la mano e torno a giocare",es:c=>c.eroe+" gli dà una pacca sulla spalla: «Dopo ti offro la cena. Adesso però perdi.»",cons:{fiducia:1}},{et:"Nessuno sconto: il duello è vero",es:c=>c.eroe+" lo affronta a ogni pallone come un avversario qualsiasi: "+c.exComp+" ride, ma non molla un centimetro.",cons:{coinv:2}},{et:"Lo provoco come ai vecchi tempi",es:c=>c.eroe+" gli ricorda quella volta in allenamento: "+c.exComp+" scuote la testa e lo indica. Il pubblico non capisce, loro due sì.",cons:{coinv:1,intesa:1}}]},
  {id:"co_gol",ev:1,fam:"COMPAGNI",cond:c=>c.golFattoDaPoco&&!c.eroeGolDaPoco,
   txt:c=>"🤝 Gol della squadra: "+c.compagno+" esce dal mucchio dell'esultanza e va a cercare "+c.eroe+". «Adesso ne facciamo un altro, e lo fai tu.»",cons:{intesa:1},
-  sc:[{et:"«Portamela, ci penso io»",es:c=>c.eroe+" gli risponde battendo la mano sul petto: da adesso "+c.compagno+" lo cercherà per primo.",cons:{coinv:2,intesa:1}},{et:"«Prima la teniamo»",es:c=>c.eroe+" gli chiede calma: il vantaggio si gestisce, il secondo gol si cerca senza scoprirsi.",cons:{fiducia:1,intesa:1}},{et:"Esulto e basta",es:c=>c.eroe+" ride e corre al centro: nessuna promessa, solo la voglia di ricominciare.",cons:{fiducia:1}}]},
+  sc:[{et:"«Portamela, ci penso io»",es:c=>c.eroe+" gli risponde battendo la mano sul petto: da adesso "+c.compagno+" lo cercherà per primo.",cons:{coinv:2,intesa:1}},{et:"«Prima la teniamo»",es:c=>c.eroe+" gli chiede calma: "+(c.diff>0?"il vantaggio si gestisce, un altro gol si cerca senza scoprirsi.":"un altro gol si cerca, ma senza scoprirsi."),cons:{fiducia:1,intesa:1}},{et:"Esulto e basta",es:c=>c.eroe+" ride e corre al centro: nessuna promessa, solo la voglia di ricominciare.",cons:{fiducia:1}}]},
  {id:"mi_gol",ev:1,fam:"MISTER",cond:c=>c.golFattoDaPoco&&c.diff>=1&&!(c.exClub&&c.eroeGolDaPoco),
   txt:c=>"📣 Il mister non esulta: batte le mani due volte e indica il centrocampo. «Non è finita. "+c.eroe+", riparti come prima.»",cons:{},
   sc:[{et:"Riparto come prima",es:c=>c.eroe+" annuisce e si rimette in posizione senza guardare il tabellone: la panchina lo apprezza.",cons:{fiducia:2}},{et:"Chiedo di abbassarci",es:c=>c.eroe+" propone di gestire: il mister scuote la testa, ma l'idea la tiene in mente.",cons:{fiducia:-1,intesa:1}},{et:"Carico i compagni",es:c=>c.eroe+" gira fra i compagni battendo le mani: il gol è fatto, ora si difende in avanti.",cons:{intesa:2,coinv:1}}]},
  {id:"av_gol",ev:1,fam:"AVVERSARI",cond:c=>c.golFattoDaPoco&&c.mn>=30&&!(c.exClub&&c.eroeGolDaPoco),
   txt:c=>"😠 Dopo il gol il difensore che lo marca spinge il pallone verso il centro con rabbia e gli dice qualcosa passando: per lui la partita è diventata personale.",cons:{marcatura:1},
-  sc:[{et:"Lo ignoro",es:c=>c.eroe+" non lo guarda nemmeno: chi è in vantaggio non ha bisogno di rispondere.",cons:{fiducia:1}},{et:"Gli sorrido",es:c=>c.eroe+" gli sorride e indica il tabellone: il difensore adesso gioca con il sangue agli occhi.",cons:{marcatura:1,coinv:1}},{et:"Gli tendo la mano",es:c=>c.eroe+" gli batte una mano sulla spalla: il difensore la scansa, ma il tono si abbassa.",cons:{marcatura:-1,fiducia:1}}]},
+  sc:[{et:"Lo ignoro",es:c=>c.eroe+" non lo guarda nemmeno: chi ha appena segnato non ha bisogno di rispondere.",cons:{fiducia:1}},{et:"Gli sorrido",es:c=>c.eroe+" gli sorride e indica il tabellone: il difensore adesso gioca con il sangue agli occhi.",cons:{marcatura:1,coinv:1}},{et:"Gli tendo la mano",es:c=>c.eroe+" gli batte una mano sulla spalla: il difensore la scansa, ma il tono si abbassa.",cons:{marcatura:-1,fiducia:1}}]},
  {id:"co_pari",ev:1,fam:"COMPAGNI",cond:c=>c.golFattoDaPoco&&c.diff===0&&c.golSub>=1&&!(c.exClub&&c.eroeGolDaPoco),
   txt:c=>"🤝 Pareggio riacciuffato: il capitano raduna tutti mentre gli avversari battono. «Adesso la vinciamo. "+c.eroe+", stai alto.»",cons:{coinv:1},
-  sc:[{et:"Sto alto e la chiamo",es:c=>c.eroe+" resta sul difensore centrale e chiede ogni pallone: la squadra sa dove guardare.",cons:{coinv:2}},{et:"«Non prendiamo il terzo»",es:c=>c.eroe+" chiede prima l'equilibrio: un punto in tasca, poi si vede.",cons:{fiducia:1,coinv:-1}},{et:"Chiedo il cambio di ritmo",es:c=>c.eroe+" fa segno di accelerare: si prova a spingere finché gli avversari sono storditi.",cons:{intesa:1,coinv:1}}]},
- {id:"er_rimonta",fam:"EROE",cond:c=>c.diff>0&&c.golSub>=1&&c.golFatti>=2&&c.mn>=60,
+  sc:[{et:"Sto alto e la chiamo",es:c=>c.eroe+" resta sul difensore centrale e chiede ogni pallone: la squadra sa dove guardare.",cons:{coinv:2}},{et:"«Non prendiamone un altro»",es:c=>c.eroe+" chiede prima l'equilibrio: un punto in tasca, poi si vede.",cons:{fiducia:1,coinv:-1}},{et:"Chiedo il cambio di ritmo",es:c=>c.eroe+" fa segno di accelerare: si prova a spingere finché gli avversari sono storditi.",cons:{intesa:1,coinv:1}}]},
+ {id:"er_rimonta",fam:"EROE",cond:c=>c.diff>0&&c.golSub>=1&&c.golFatti>=2&&c.mn>=60&&(c.eraSotto||(typeof window!=='undefined'&&window.__CPM_NO_G3193)),/* [giro 3193] «erano andati sotto» solo se e' successo */
   txt:c=>"✊ Erano andati sotto e adesso sono avanti: "+c.eroe+" guarda il tabellone e capisce che questi minuti valgono una stagione.",cons:{fiducia:1},
   sc:[{et:"Chiudo io la partita",es:c=>c.eroe+" chiede ogni pallone in uscita: vuole essere lui la sponda che fa passare i minuti.",cons:{coinv:2,fiducia:1}},{et:"Tutti dietro la linea della palla",es:c=>c.eroe+" richiama i compagni a rientrare: si difende in undici, e lui è il primo.",cons:{intesa:2,coinv:-1}},{et:"Cerco il gol che chiude",es:c=>c.eroe+" resta alto a cercare il colpo che spegne la partita: rischio e coraggio.",cons:{coinv:1,zona:1}}]},
  {id:"mi_dom",fam:"MISTER",cond:c=>c.diff>=2&&c.mn>=55&&c.mn<=75,
   txt:c=>"📣 "+golScarto10(c.diff,true)+" di vantaggio e il mister chiama "+c.eroe+" a bordo campo: «Adesso non regaliamo niente: tieni la palla, fai respirare la squadra.»",cons:{},
-  sc:[{et:"Gestisco il ritmo",es:c=>c.eroe+" rallenta il gioco e tiene il pallone lontano dall'area: il mister annuisce.",cons:{fiducia:2,coinv:-1}},{et:"Voglio il terzo",es:c=>c.eroe+" fa segno che vuole ancora attaccare: il mister allarga le braccia, ma non lo ferma.",cons:{coinv:2,fiducia:-1}},{et:"Faccio giocare gli altri",es:c=>c.eroe+" comincia a servire chi ha toccato meno palloni: la squadra cresce tutta insieme.",cons:{intesa:2}}]},
+  sc:[{et:"Gestisco il ritmo",es:c=>c.eroe+" rallenta il gioco e tiene il pallone lontano dall'area: il mister annuisce.",cons:{fiducia:2,coinv:-1}},{et:"Voglio un altro gol",es:c=>c.eroe+" fa segno che vuole ancora attaccare: il mister allarga le braccia, ma non lo ferma.",cons:{coinv:2,fiducia:-1}},{et:"Faccio giocare gli altri",es:c=>c.eroe+" comincia a servire chi ha toccato meno palloni: la squadra cresce tutta insieme.",cons:{intesa:2}}]},
  {id:"av_nerv",fam:"AVVERSARI",cond:c=>c.diff>=2&&c.mn>=70,
   txt:c=>"😠 Sotto di "+golScarto10(c.diff)+", gli avversari hanno smesso di parlarsi: il loro capitano urla contro il terzino, e "+c.eroe+" lo sente.",cons:{marcatura:-1},/* [7.999.10 collaudo PO: «sotto di due» sul 3-0] lo scarto e' quello vero */
   sc:[{et:"Ci vado sopra",es:c=>c.eroe+" punta proprio quel terzino: chi litiga con i suoi non difende con la testa.",cons:{coinv:2,marcatura:-1}},{et:"Rispetto: gioco pulito",es:c=>c.eroe+" abbassa i toni e gioca semplice: nessuna provocazione, nessun rischio.",cons:{fiducia:1}},{et:"Tengo palla vicino alla bandierina",es:c=>c.eroe+" porta il pallone all'angolo e li fa correre: i nervi degli avversari fanno il resto.",cons:{fiducia:1,coinv:1}}]},
@@ -1994,7 +2001,7 @@ function mister2990(o){const{vinta,pari,voto,gol,assist,mai,elim,nat}=o;
   if(mai)return vinta?"Bella vittoria. Oggi eri in panchina: tieniti pronto.":"Oggi sei rimasto fuori. Allenati forte, il tuo momento arriva.";
   if(elim)return voto>=7.5?"Usciamo, ma tu hai dato tutto.":"Usciamo dal torneo. Fa male, dobbiamo reagire.";
   if(vinta)return voto>=8?(gol?"Giocate così ci portano lontano.":"Hai fatto girare tutta la squadra."):voto>=6.5?(gol||assist?"Bravo, sei stato decisivo.":"Buon lavoro, continua così."):"Abbiamo vinto, ma da te mi aspetto di più.";
-  if(pari)return voto>=7.5?"Un punto che porta la tua firma.":gol?"Il tuo gol vale un punto. Ci è mancato il secondo.":assist?"Il tuo assist vale un punto. Ci è mancato il secondo gol.":"Partita bloccata: serve più coraggio davanti.";
+  if(pari)return voto>=7.5?"Un punto che porta la tua firma.":gol?"Il tuo gol vale il pari. Ci è mancato quello della vittoria.":assist?"Il tuo assist vale il pari. Ci è mancato il gol della vittoria.":"Un pari che sta stretto: serve più coraggio davanti.";
   return voto>=7.5?"Tu ci hai provato fino alla fine.":gol?"Il tuo gol non è bastato. Dobbiamo fare meglio.":nat?"Serata storta. Torna al club e fatti trovare pronto.":"Sotto le aspettative. Domani si torna al lavoro.";}
 function Sez210({id,titolo,icona,children}){
   if(typeof window!=='undefined'&&window.__CPM_NO_POST210)return(<>
@@ -3174,7 +3181,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      (una riga d'enfasi in quattro partite: la porta seedata <0.12 su momentum >=80/<=20 scatta di rado), quindi la
      tabella si misura DIRETTAMENTE su tutta la griglia degli stati (tabella-830): nessuna frase puo' contraddire il
      tabellone. Rosso __CPM_NO811S = le due terne originali, cieche allo stato. */
-  const _frasi811=useCallback((sd,fin,alto)=>{
+  const _frasi811=useCallback((sd,fin,alto,sc3193)=>{const _L=(()=>{
     const _noS3=(typeof window!=='undefined'&&window.__CPM_NO811S);
     if(alto){
       if(_noS3)return ["🔥 Stiamo dominando — teniamo alta l'intensità!","💪 La squadra è in fiamme, il pubblico è in piedi!","⚡ Momento magico — ogni pallone è nostro!"];
@@ -3192,7 +3199,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                        :["😤 Reggiamo! Difendiamo compatti e aspettiamo il momento.","⚠️ Stanno spingendo forte, ma noi teniamo duro!"];
     return fin?["🛡️ Avanti nel finale e sotto assedio: si difende il risultato.","😤 Ultimi minuti di sofferenza: il vantaggio va portato a casa."]
               :["🛡️ Avanti ma sotto pressione: si difende il vantaggio.","⚠️ Spingono forte, noi teniamo il risultato."];
-  },[]);
+  })();return sc3193?vere3193(_L,sc3193):_L;/* [giro 3193] */},[]);
   if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC)){try{window.__CPM_ENFASI811=_frasi811;}catch(_e){}}/* test-only: la tabella si misura da fuori */
   const wasBehindRef=useRef(false);/* [7.8.28 QA] «eri in svantaggio a un certo punto» — serve all'achievement Rimonta (prima confrontava won&&homeScore<awayScore = contraddizione, mai sbloccabile) */
   useEffect(()=>{scoreRef.current=score;if(score.away>score.home)wasBehindRef.current=true;},[score]);
@@ -3753,6 +3760,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      compagni ed avversari zero». Questo e' lo STATO NARRATIVO della proposta (docs/PROPOSTA-EROE-
      PROTAGONISTA.md §1), tenuto leggero: quel che serve per scegliere con criterio e non ripetersi.
      Nessun campo tocca il punteggio: il microsim resta l'unica autorita' del risultato. */
+  const azz3243Ref=useRef(undefined);if(azz3243Ref.current===undefined){azz3243Ref.current=null;try{if(/^(national|nationsCup|euroMondiale)/.test(String(context||"")))azz3243Ref.current=uno3243(player,opponent);}catch(_e){}}
   const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);const exComp437Ref=useRef(null);exComp437Ref.current=(typeof exCompagno437==="function"&&!/^(national|euroMondiale)/.test(String(context||"")))?exCompagno437(player,opponent):null;/* [PO-437] l'ex compagno ceduto che gioca nell'avversario *//* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
   const narrRef669=useRef({duelliV:0,duelliP:0,occFallite:0,giocate:0,golSub:0,golFatti:0,
     ultima:-99,fatte:[],marcatura:0,intesa:0});
@@ -5443,6 +5451,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(sc&&typeof window!=='undefined'){try{window.__CPM_SC681_IN=(window.__CPM_SC681_IN||0)+1;}catch(_e){}}/* [7.721 strumentazione] righe con scelta ENTRATE nel banner */
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:(t??clockRef.current)|0,txt:String(text||""),sc:sc?1:0});}catch(_e802){}}/* [strumento PLAYTEST] ogni riga che ENTRA nel banner, con il suo minuto: e' l'unica cosa che il player legge davvero. Il registro `chronicle` non porta il testo (solo le righe-fatto lo fanno), quindi ritmo, ripetitivita' ed enfasi della telecronaca non erano misurabili — e cio' che non si misura, nel red team, diventa opinione. Sola lettura sotto __CPM_REC: non tocca stato ne' render. */if(sc)scVista618Ref.current=sc;/* [giro 618] la riga con la scelta e' entrata: da qui la scheda e' a schermo */if(sc)setScFreeze681(true);/* [7.682.0] la partita si ferma qui, e riparte quando la scelta e' presa */setComs(p=>[{text,color,t:t??clockRef.current,sc:sc||null,sci:null,fam:(opts&&opts.fam)||null,chi:(opts&&opts.chi)||null/* [7.919] la riga sa CHI PARLA: senza, il pop-up della scelta non puo' mettere una faccia sulla frase */},...p].slice(0,16));},[]);
   addComRef681.current=addCom;scegli681Ref.current=scegli681;
+  /* [giro 3243] in Nazionale con un compagno di club o un ex: UNA riga di cronaca nei primi minuti, senza fermare la partita (le schede
+     a scelta sono solo le «poche ma decisive» del PO-259). Non dice che gioca: e' fra i convocati. Rosso __CPM_NO_G3243 (nessun dato). */
+  const azz3243Detto=useRef(false);
+  useEffect(()=>{const a=azz3243Ref.current;if(!a||azz3243Detto.current||phase!=="playing"||clock<8||(coms[0]&&clock-coms[0].t<1))return;/* aspetta un minuto senza altre righe, se no viene coperta subito */azz3243Detto.current=true;
+    addCom(a.ex?("🤝 In questa Nazionale c'è anche "+a.nome+": vi conoscete dai tempi "+artClub1426(a.club,"di")+".")
+      :("🤝 Con la maglia della Nazionale c'è anche "+a.nome+", tuo compagno "+artClub1426(a.club,"a")+"."),TH.accent,clock);},[phase,clock]);// eslint-disable-line
   /* [giro 44 PO-260 — rosso __CPM_NO_POP260] COLLAUDO 3D 169: al fischio era ancora aperta la scheda «Due gol di vantaggio al 84'», sopra
      «Salta premiazione». Una scheda ancora in sospeso quando la partita esce dal gioco per finire (cerimonia o fischio) si chiude con la
      scelta NEUTRA dichiarata «scelta da sola» (stessa via del timer di scadenza), cosi' la scelta arriva al motore e non resta appesa. */
@@ -6929,7 +6943,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
         if(ord0.poss!==0)setPossession(function(p){return clamp(p+ord0.poss,20,80);});
         setMomentum(function(m){return clamp(m+(ord0.mom||0),0,100);});
         if(ord0.drift&&DRIFT_PRESETS[ord0.drift])driftTargetsRef.current=DRIFT_PRESETS[ord0.drift];
-        addCoach("📢 "+ord0.e+" «"+coachSay(ord0,String(bgSimSeedRef.current)+"|"+ck+"|0")+"»",ck);/* [7.788.0] la formulazione varia col seme, la decisione no */
+        addCoach("📢 "+ord0.e+" «"+coachSay(ord0,String(bgSimSeedRef.current)+"|"+ck+"|0",scoreRef.current)+"»",ck);/* [7.788.0] la formulazione varia col seme, la decisione no */
       }
       if(ck>=63&&!tacticFiredRef.current[1]&&!_no226o){
         tacticFiredRef.current[1]=true;
@@ -6939,7 +6953,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
         if(ord1.poss!==0)setPossession(function(p){return clamp(p+ord1.poss,20,80);});
         setMomentum(function(m){return clamp(m+(ord1.mom||0),0,100);});
         if(ord1.drift&&DRIFT_PRESETS[ord1.drift])driftTargetsRef.current=DRIFT_PRESETS[ord1.drift];
-        addCoach("📢 "+ord1.e+" «"+coachSay(ord1,String(bgSimSeedRef.current)+"|"+ck+"|1")+"»",ck);/* [7.788.0] */
+        addCoach("📢 "+ord1.e+" «"+coachSay(ord1,String(bgSimSeedRef.current)+"|"+ck+"|1",scoreRef.current)+"»",ck);/* [7.788.0] */
       }
       /* [7.494.0 F0] SEEDATO: questo ramo sta FUORI dal callback di setClock, quindi non vede `_rndM`
          (dichiarato la' dentro) — e con `Math.random()` era il buco piu' costoso dei cinque, perche' muove
@@ -6955,7 +6969,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
            questa voce veniva da un altro mondo). */
         const sub=_gapS>0?{txt:"🛡️ Il mister chiede di gestire il vantaggio: equilibrio e attenzione.",com:"🔁 Cambio in campo: si passa alla gestione del vantaggio.",coach:"«Equilibrio e attenzione — questo vantaggio ce lo teniamo!»",energy:5,mom:4}
           :_gapS<0?{txt:"🎯 Cambio offensivo: serve il gol, spingi sull'acceleratore!",com:"🔁 Cambio offensivo: entra forza fresca davanti.",coach:"«Serve il gol — spingete sull'acceleratore!»",energy:10,mom:12}
-          :(_momS>=55?{txt:"🔥 Il momento è nostro: il mister chiede l'ultimo sforzo per il gol!",com:"🔁 Cambio mentre la squadra spinge: forze fresche in avanti.",coach:"«Il momento è nostro: ancora uno sforzo e la sblocchiamo!»",energy:8,mom:10}
+          :(_momS>=55?{txt:"🔥 Il momento è nostro: il mister chiede l'ultimo sforzo per il gol!",com:"🔁 Cambio mentre la squadra spinge: forze fresche in avanti.",coach:"«Il momento è nostro: ancora uno sforzo e "+((_scS.home|0)===0||(typeof window!=='undefined'&&window.__CPM_NO_G3193)?"la sblocchiamo":"la vinciamo")+"!»",energy:8,mom:10}
                      :{txt:"💪 Cambio per dare energia fresca alla manovra.",com:"🔁 Cambio: gambe fresche in mezzo al campo.",coach:"«Dentro energia nuova — muovete palla più veloce!»",energy:8,mom:8});
         /* [7.536.0 collaudo PO «c'e' un'indicazione del mister che compare a meta' schermo ogni tanto, che
            non rientra nel flusso specifico» — rosso __CPM_NO549] LA SETTIMA VOCE TORNA NEL CORO DELLE TRE.
@@ -6981,7 +6995,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
         if(ord2.poss!==0)setPossession(function(p){return clamp(p+ord2.poss,20,80);});
         setMomentum(function(m){return clamp(m+(ord2.mom||0),0,100);});
         if(ord2.drift&&DRIFT_PRESETS[ord2.drift])driftTargetsRef.current=DRIFT_PRESETS[ord2.drift];
-        addCoach("📢 "+ord2.e+" «"+coachSay(ord2,String(bgSimSeedRef.current)+"|"+ck+"|2")+"»",ck);/* [7.788.0] */
+        addCoach("📢 "+ord2.e+" «"+coachSay(ord2,String(bgSimSeedRef.current)+"|"+ck+"|2",scoreRef.current)+"»",ck);/* [7.788.0] */
         if(_diff75<=0)chantTimersRef.current.push(setTimeout(()=>chantFor("urgenza",2600),400));
       }
       // Sprint 113 — 85' coach order (final assault if close game)
@@ -6994,7 +7008,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
           if(ord3.poss!==0)setPossession(function(p){return clamp(p+ord3.poss,20,80);});
           setMomentum(function(m){return clamp(m+(ord3.mom||0),0,100);});
           if(ord3.drift&&DRIFT_PRESETS[ord3.drift])driftTargetsRef.current=DRIFT_PRESETS[ord3.drift];
-          addCoach("📢 "+ord3.e+" «"+coachSay(ord3,String(bgSimSeedRef.current)+"|"+ck+"|3")+"»",ck);/* [7.788.0] */
+          addCoach("📢 "+ord3.e+" «"+coachSay(ord3,String(bgSimSeedRef.current)+"|"+ck+"|3",scoreRef.current)+"»",ck);/* [7.788.0] */
         }
       }
       // Dynamic HL — process reactive queue (e.g. queued after opp_goal)
@@ -7005,7 +7019,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
           // [5.75.0 BLK-1] _sctx76 era fuori scope (vive solo nel callback di setClock) → ReferenceError = clock congelato al primo HL reattivo. Contesto calcolato inline.
           var _scRQ=scoreRef.current;var _ctxRQ=_scRQ.home>_scRQ.away?"winning":_scRQ.home<_scRQ.away?"losing":"drawing";
           var _exRQ=situationsRef.current.map(function(s2){return s2&&s2.text;}).filter(Boolean);// [6.76.0 LMV-L2] anti-ripetizione anche sugli HL dinamici
-          var extras=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^(ck*8191))>>>0),{scoreCtx:_ctxRQ,clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_exRQ});// [5.79.0] seed deterministico + contesto vivo
+          var extras=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^(ck*8191))>>>0),{sc:scoreRef.current,scoreCtx:_ctxRQ,clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_exRQ});// [5.79.0] seed deterministico + contesto vivo
           if(extras.length>0){
             // [6.76.0 LMV-L1] inserimento ORDINATO all'indice corrente (come le catene), non append in coda:
             //   prima la «risposta immediata» del 30' finiva DOPO l'ultimo HL scriptato (giocata all'80' col
@@ -7023,7 +7037,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
         var sc60=scoreRef.current;
         if(sc60.away-sc60.home===1){
           earlyDespRef.current=true;
-          var eextra=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^60607)>>>0),{scoreCtx:"losing",clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.map(function(s2){return s2&&s2.text;}).filter(Boolean)});
+          var eextra=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^60607)>>>0),{sc:scoreRef.current,scoreCtx:"losing",clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.map(function(s2){return s2&&s2.text;}).filter(Boolean)});
           if(eextra.length>0){
             var etime=63+Math.floor(_rndTick(ck,0x60a1)*5);/* [7.494.0 F0] seedato: il MINUTO di un highlight e' un evento (stessa regola del 7.489 su hlTimes) *//* [6.76.0 LMV-L1] inserimento ordinato (vedi HL reattivi) */
             setSituations(function(prev){var c=[...prev];c.splice(hlIdx,0,eextra[0]);return c;});
@@ -7038,7 +7052,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
         var sc=scoreRef.current;
         if(sc.away-sc.home>=2){
           desperateFiredRef.current=true;
-          var dextra=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^72997)>>>0),{scoreCtx:"losing",clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.map(function(s2){return s2&&s2.text;}).filter(Boolean)});
+          var dextra=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^72997)>>>0),{sc:scoreRef.current,scoreCtx:"losing",clock:ck,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.map(function(s2){return s2&&s2.text;}).filter(Boolean)});
           if(dextra.length>0){
             var dtime=76+Math.floor(_rndTick(ck,0x72a1)*5);/* [7.494.0 F0] seedato, come sopra *//* [6.76.0 LMV-L1] inserimento ordinato (vedi HL reattivi) */
             setSituations(function(prev){var c=[...prev];c.splice(hlIdx,0,dextra[0]);return c;});
@@ -7330,7 +7344,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                  __CPM_OST3054 (solo collaudo): sposta il pallone messo in scena, per provocare il caso. */
               const _bx3054=()=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3054)&&MOTORE870&&motoreRef.current){try{const _p=motoreRef.current.stato().palla;if(_p&&_p.x!=null)return clamp(_p.x,0,100);}catch(_e){}}
                 return (ballTargetRef.current||ballPosRef.current||{}).x-(_CPM_TEST&&typeof window!=='undefined'&&+window.__CPM_OST3054||0);};
-              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:_bx3054(),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
+              const _fresh79=selectContextualSituations([...SITUATIONS],((typeof window!=='undefined'&&window.__CPM_NO880)||!occEroe879Ref.current)?1:16,player,_lzSeed,{sc:scoreRef.current,scoreCtx:_realCtx,clock:nx,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:_bx3054(),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:_used79});
               /* [7.880] LA SITUAZIONE SI SCEGLIE DOVE STA L'EROE. Rosso __CPM_NO880.
                  Misurato sulla 7.879: il pallone non salta piu' all'apertura (0u) ma l'EROE si' (fino a
                  21,7u), perche' la scena lo CLAMPA dentro la `startZone` pre-autorata della situazione
@@ -8777,7 +8791,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                quando la panchina se ne accorge. E' cio' che trasforma tre momenti sparsi in un filo. */
             const _c669={mn:nx,diff:_mio-_suo,duelliV:_N.duelliV,duelliP:_N.duelliP,occFallite:_N.occFallite,
               giocate:_N.giocate,marcatura:_N.marcatura,golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),eroe:"",compagno:"",
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),eraSotto:!!wasBehindRef.current,golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0,/* [7.721.0] il tabellone nel contesto delle schede */
               fatte:(_N.fatte||[]),scelte:(_N.scelte||[]),
               scelto:(id,ramo)=>{try{return (_N.scelte||[]).indexOf(id+"#"+ramo)>=0;}catch(_e){return false;}},
               haFatto:(id)=>{try{return (_N.fatte||[]).indexOf(id)>=0;}catch(_e){return false;}},
@@ -8875,7 +8889,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
              pesca, non peso): con un fermo vivo le righe con bpos oltre 15u dal punto escono dal
              sorteggio; passano le righe senza destinazione (commento) e quelle vicine. */
           const _fermo656=(!(typeof window!=='undefined'&&window.__CPM_NO656)&&fermoRef.current)?fermoRef.current:null;
-          let eligible=BG_MATCH.filter(e=>_noGoal77(e)&&(!_spOff570||!e.sp)&&(!_fermo656||!e.bpos||Math.hypot(e.bpos.x-_fermo656.x,e.bpos.y-_fermo656.y)<=15)&&((typeof window!=='undefined'&&window.__CPM_NO646)||!pendingGoalRef.current||!e.poss||((e.poss>0?1:-1)===pendingGoalRef.current.dir))&&/* [7.646.0] durante la costruzione una riga che sposta il possesso all'ALTRO lato sarebbe una bugia (e prima del writer-guard ribaltava il turno): fuori dal sorteggio, come i piazzati del 7.570 — filtro, non peso: sono ~31 righe su 223 */(!e.minClock||nx>=e.minClock)&&(!e.maxClock||nx<=e.maxClock)&&(!e.derbyOnly||!!drby)&&(!e.ctx||e.ctx===_sctx76)&&!_lastBG.includes(e.txt)&&(!onBenchRef.current||!e.txt.includes("{P}"))&&(!e.momThreshold||(momentumRef.current>=e.momThreshold[0]&&momentumRef.current<=e.momThreshold[1])))
+          let eligible=BG_MATCH.filter(e=>_noGoal77(e)&&(!_spOff570||!e.sp)&&(!_fermo656||!e.bpos||Math.hypot(e.bpos.x-_fermo656.x,e.bpos.y-_fermo656.y)<=15)&&((typeof window!=='undefined'&&window.__CPM_NO646)||!pendingGoalRef.current||!e.poss||((e.poss>0?1:-1)===pendingGoalRef.current.dir))&&/* [7.646.0] durante la costruzione una riga che sposta il possesso all'ALTRO lato sarebbe una bugia (e prima del writer-guard ribaltava il turno): fuori dal sorteggio, come i piazzati del 7.570 — filtro, non peso: sono ~31 righe su 223 */(!e.minClock||nx>=e.minClock)&&(!e.maxClock||nx<=e.maxClock)&&(!e.derbyOnly||!!drby)&&(!e.ctx||e.ctx===_sctx76)&&puo3193(e.txt,_sc76)&&!_lastBG.includes(e.txt)&&(!onBenchRef.current||!e.txt.includes("{P}"))&&(!e.momThreshold||(momentumRef.current>=e.momThreshold[0]&&momentumRef.current<=e.momThreshold[1])))
             .map(e=>{if(!_activeDriftKey||!e.pd)return e;if(_isAtkTactic&&_atkPd.includes(e.pd))return{...e,w:e.w*1.8};if(_isDefTactic&&_defPd.includes(e.pd))return{...e,w:e.w*1.8};return e;})
             /* [7.486.0 direttiva PO «la cronaca deve descrivere effettivamente cio' che accade»] LA RIGA
                SI SCEGLIE DA DOVE SI STA GIOCANDO. Fino a qui la selezione guardava minuto, punteggio,
@@ -9354,7 +9368,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             const _ctx={mn:nx,diff:_mio-_suo,eroe:_eroe,compagno:_cmp,duelliV:_N.duelliV,duelliP:_N.duelliP,finK:(_intxK669&&_intxK669.finK)||null,
               occFallite:_N.occFallite,giocate:_N.giocate,marcatura:_N.marcatura,
               golSubDaPoco:(_N.golSub>0&&(nx-(_N.golSubMn|0))<=6),
-              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
+              golFatti:(_N.golFatti|0),golSub:(_N.golSub|0),eroeGol:(_N.eroeGol|0),eraSotto:!!wasBehindRef.current,golFattoDaPoco:((_N.golFatti|0)>0&&(nx-(_N.golFattoMn|0))<=6),eroeGolDaPoco:((_N.eroeGol|0)>0&&(nx-(_N.eroeGolMn|0))<=6),exComp:(exComp437Ref.current?exComp437Ref.current.nome:""),exCompArch:(exComp437Ref.current?exComp437Ref.current.arch:""),exClub:!!ex1017Ref.current,exNome:ex1017Ref.current?ex1017Ref.current.nome:"",exFischi:!!(ex1017Ref.current&&ex1017Ref.current.fischi),exGol:ex1017Ref.current?ex1017Ref.current.gol:0};/* [7.721.0] stessi campi del contesto di selezione, cosi' txt/es non divergono */
             try{intxCtxRef681.current=_ctx;}catch(_e681){}
             let _t=null;try{_t=_intxK669.txt(_ctx);}catch(_e){_t=null;}
             if(_t){
@@ -9706,7 +9720,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
             if(reactOrd){
               tacticBonusRef.current=reactOrd.bonus;
               if(reactOrd.drift&&DRIFT_PRESETS[reactOrd.drift])driftTargetsRef.current=DRIFT_PRESETS[reactOrd.drift];
-              fxTimeout(function(){addCoach("📢 "+reactOrd.e+" «"+coachSay(reactOrd,String(bgSimSeedRef.current)+"|"+nx+"|r")+"»",nx);/* [7.788.0] */},300);/* [7.532.0 NO540] reazione del mister → riquadro panchina */
+              fxTimeout(function(){addCoach("📢 "+reactOrd.e+" «"+coachSay(reactOrd,String(bgSimSeedRef.current)+"|"+nx+"|r",scoreRef.current)+"»",nx);/* [7.788.0] */},300);/* [7.532.0 NO540] reazione del mister → riquadro panchina */
             }
             return{...s,away:newAway};
           });setPossession(p=>clamp(p-4,20,80));flashScreen({col:"rgba(239,68,68,0.22)",dur:500});
@@ -10067,10 +10081,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 cifra interna; il player giudica dai fatti che ha letto. Se in cronaca non c'e' un tiro nostro negli ultimi dodici
                 minuti, la riga alta cambia registro: possesso senza pericolo, detto per quello che e'. */
              const _senzaTiro827=!(typeof window!=='undefined'&&window.__CPM_NO827)&&(nx-(lastTiro827Ref.current|0))>12;
-             const _p94=_senzaTiro827?["🔁 Tanto possesso e nessun tiro: la squadra gira palla, manca l'ultimo passaggio.","⚙️ Comandiamo il gioco senza pungere: serve un guizzo negli ultimi trenta metri."]:_frasi811(_sd811,_fin811,true);
+             const _p94=_senzaTiro827?["🔁 Tanto possesso e nessun tiro: la squadra gira palla, manca l'ultimo passaggio.","⚙️ Comandiamo il gioco senza pungere: serve un guizzo negli ultimi trenta metri."]:_frasi811(_sd811,_fin811,true,scoreRef.current);
              addCom(_p94[Math.floor(_rndM()*_p94.length)],"#22c55e",nx);}
            else if(momentumRef.current<=20&&_rndM()<0.12){
-             const _p94b=_frasi811(_sd811,_fin811,false);
+             const _p94b=_frasi811(_sd811,_fin811,false,scoreRef.current);
              addCom(_p94b[Math.floor(_rndM()*_p94b.length)],"#f87171",nx);}}
           // Sprint 17: momentum swings from BG events
           if(ev.ef==="team_goal")setMomentum(m=>clamp(m+25,0,100));
@@ -10134,7 +10148,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
           if(typeof window!=='undefined'&&window.__CPM_REC){try{window.__CPM_GK823={h:String(gkH).replace(/\s*\(.*$/,""),a:String(gkA).replace(/\s*\(.*$/,"")};}catch(_e){}}
           const hN3=_pickN(_ourR170,_ourAb170,ev.pd,[_surnBG(String(hN).replace(/\s*\(.*$/,"")),_surnBG(String(hN2).replace(/\s*\(.*$/,""))]);/* [7.824.0] il terzo uomo della riga */
           let evTxt=ev.txt.replace(/{H3}/g,hN3).replace(/{H2}/g,hN2).replace(/{H}/g,hN).replace(/{A}/g,aN).replace(/{GKH}/g,gkH).replace(/{GKA}/g,gkA).replace(/{P}/g,_pN76).replace(/{DERBY}/g,drby?.name||"Derby");
-          if(ev.ef==="team_goal"){const _h4=((scoreRef.current&&scoreRef.current.home)||0)+1,_a4=(scoreRef.current&&scoreRef.current.away)||0;const _no821=(typeof window!=='undefined'&&window.__CPM_NO821);const _mg4=_h4-_a4;evTxt=evTxt.replace("Squadra in vantaggio!",(_no821||_mg4===1)?"Squadra in vantaggio!":_mg4===2?"Raddoppio: due gol di margine!":_mg4>=3?"Partita in mano: "+_h4+"-"+_a4+"!":_mg4===0?"Pareggio ristabilito!":"La riapriamo!");}/* [7.821.0 — LA RIGA DEL GOL GUARDA IL MARGINE. Rosso __CPM_NO821] Playtest n°5 (V): «Squadra in vantaggio!» sul 2-0, sul 3-0 e sul 4-0 (Conti). Il 7.178 distingueva solo avanti/pari/sotto: «in vantaggio» sul 4-0 e' vero e suona falso, perche' il telecronista lo direbbe solo al primo gol. *//* [7.178.0 RC-4] il template unico diceva «in vantaggio!» anche sotto 1-3 */
+          if(ev.ef==="team_goal"){const _h4=((scoreRef.current&&scoreRef.current.home)||0)+1,_a4=(scoreRef.current&&scoreRef.current.away)||0;const _no821=(typeof window!=='undefined'&&window.__CPM_NO821),_no3193=(typeof window!=='undefined'&&window.__CPM_NO_G3193);const _mg4=_h4-_a4;evTxt=evTxt.replace("Squadra in vantaggio!",(_no821||_mg4===1)?"Squadra in vantaggio!":_mg4===2?(_a4===0||_no3193?"Raddoppio: due gol di margine!":"Due gol di margine!"):_mg4>=3?"Partita in mano: "+(isMatchHome===false&&!_no3193?_a4+"-"+_h4:_h4+"-"+_a4)+"!":_mg4===0?"Pareggio ristabilito!":_mg4===-1||_no3193?"La riapriamo!":"Accorciamo le distanze!");}/* [7.821.0 — LA RIGA DEL GOL GUARDA IL MARGINE. Rosso __CPM_NO821] Playtest n°5 (V): «Squadra in vantaggio!» sul 2-0, sul 3-0 e sul 4-0 (Conti). Il 7.178 distingueva solo avanti/pari/sotto: «in vantaggio» sul 4-0 e' vero e suona falso, perche' il telecronista lo direbbe solo al primo gol. *//* [7.178.0 RC-4] il template unico diceva «in vantaggio!» anche sotto 1-3 */
           // ATE-3: colore commentary tipo-specifico + C: il testo appare all'APICE ESATTO dell'arco → delay = metà della
           //   durata REALE dell'arco (ATE3_TYPEMS[arco]/2), derivata dal tipo d'azione risolto (con 'at') invece della vecchia
           //   tabella per-pd → label, arco e cronaca combaciano nel tempo anche quando 'at' cambia il tipo rispetto a 'pd'.
@@ -12434,13 +12448,17 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     setEnergy(e=>clamp(e-(opt.nrg||8),0,100));
     setMxStats(st=>({...st,shots:st.shots+1}));
     const _tx=(pool)=>pool[(Math.abs(hashStr("tx|"+opt.id+"|"+_seed))>>>0)%pool.length];
+    /* [giro 3301] anche «PARATA!», «PALO!» e «Fuori!» aspettano che il pallone arrivi (onOutcomeShown, come il tiro su azione), con la stessa riserva */
+    const _errore3301=(dico)=>{setResultReveal(false);
+      if(typeof window!=='undefined'&&window.__CPM_NO_G3301){fxTimeout(()=>setResultReveal(true),1450);fxTimeout(dico,1000);return;}
+      const _o={fired:false,minAt:Date.now()+1000,cb:()=>{setResultReveal(true);dico();}},_k=ckNow103();outcomeRevealRef.current=_o;
+      fxTimeout(()=>revealRiserva95(Date.now(),null,undefined,_k,_o),2600);};
     if(res.outKind==="saved"){
       const txt=opt.chip&&res.chipStay
         ?`🧤 Il portiere NON si muove! Legge il cucchiaio e raccoglie il pallone — che freddezza la SUA.`
         :(_dir35==="tc"||_dir35==="bc")?_tx([`🧤 PARATA! Forte ma centrale: il portiere resta in piedi e respinge.`,`🧤 Respinge! Il portiere non si muove e la ferma al centro della porta.`,`🧤 C'è arrivato! Gran botta, ma addosso al portiere.`])
         :_tx([`🧤 PARATA! Il portiere vola ${gkLabel} e ci arriva!`,`🧤 Respinge! Intervento super del portiere, disteso ${gkLabel}.`,`🧤 C'è arrivato! Il portiere legge la traiettoria e la toglie ${gkLabel}.`]);
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.4)",dur:500});},1000);
+      _errore3301(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.4)",dur:500});});
       setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:"saved",outKey:"save",spDir:_dir35});setChosenAct({label:shotLabel,stat:"tiro",nrg:opt.nrg||8});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:"saved"});}catch(_e){}
       try{const _af=_missKindNorm("saved");cpmEmit("CoherenceCheck",{gi:hlIdxRef.current,kind:"overlay_arc",outKey:"miss",outKind:"saved",arcFam:_af,overlayFam:_af,ok:true});}catch(_e){}
@@ -12463,15 +12481,23 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          che mette l'eroe dietro il pallone, lo trascinava dentro la porta; la clip di gioia partiva a 0,47 s col pallone
          ancora sul dischetto. Ora le tre cose aspettano che il pallone entri davvero (onGoalInNet, come il gol su azione),
          con un ripiego a 4 s se il segnale non arriva. */
-      const _fk62=()=>{try{buildCelebPlan({by:"hero",setPiece:_spKind373,key:Date.now()});}catch(_e373){}
+      /* [giro 3301 PO-3528, visto nel filmato del trailer: il tabellone passa a 1-0 appena si preme il tasto. Rosso __CPM_NO_G3301] Punteggio, cronaca,
+         boato e pannello uscivano 1,45 s dopo la SCELTA: con le rincorse dei giri 3211 e 3213 il pallone a quel punto e' ancora fermo. Ora escono
+         tutti quando il pallone entra in rete, insieme alla festa. Niente velo bianco ne' stacco nero in quell'istante: coprirebbero la rete. */
+      const _g3301=!(typeof window!=='undefined'&&window.__CPM_NO_G3301);
+      const _segna3301=()=>{setResultReveal(true);try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}addCom(txt,"#16a34a",clock);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));};
+      const _fk62=()=>{if(_g3301)_segna3301();try{buildCelebPlan({by:"hero",setPiece:_spKind373,key:Date.now()});}catch(_e373){}
         try{setWaveEvent({t:Date.now(),home:true,stadiumHome:isMatchHome});}catch(_e374){}
         try{_golInRete811("home");}catch(_e811s){}};
       if(typeof window!=='undefined'&&window.__CPM_NO_FK62)_fk62();
-      else{spNet62Ref.current=_fk62;fxTimeout(()=>{const _f=spNet62Ref.current;if(_f===_fk62){spNet62Ref.current=null;_f();}},4000);}
+      else{spNet62Ref.current=_fk62;const _t62=Date.now(),_k62=ckNow103();const _rip62=()=>{if(spNet62Ref.current!==_fk62)return;
+        /* [giro 3301] il ripiego aspetta la scena: finche' il 3D mostra il tiro non si dichiara il gol (tetto 9 s di scena, 30 s di parete) */
+        const _c=cineBusyRef.current,_k=ckNow103();if(_g3301&&_c&&_c.on&&(_c.tl||_c.arc||_c.pa||(_k!=null&&_k62!=null&&_k-_k62<4))&&(_k==null||_k62==null||_k-_k62<9)&&Date.now()-_t62<30000){fxTimeout(_rip62,180);return;}
+        spNet62Ref.current=null;_fk62();};fxTimeout(_rip62,4000);}
       golScena235Ref.current=1;cpmEv("goal",{min:clockRef.current,side:"home",src:"setpiece"});/* [7.496.0 F1b] il gol dell'EROE su palla ferma: e' l'UNICO che non passa da `handleContinue` (nota 7.392), quindi va registrato qui */
       scoreRef.current={home:(scoreRef.current.home||0)+1,away:scoreRef.current.away||0};/* [7.113.0 audit massivo · fix C1] il gol da set-piece incrementa il punteggio LOGICO (scoreRef) SUBITO, non solo col setScore differito a 1450ms: prima, se la punizione/rigore era l'ULTIMO HL di un KO in parità e si toccava «Continua» nella finestra 800-1450ms, `_goEndOrCeremony` leggeva ancora il pari → RIGORI FASULLI o risultato registrato incoerente (goals:1 ma homeScore:0/pari). Il setScore resta a 1450 per la sincronia visiva col pallone in rete */
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}/* [7.62.0 AUDIO] boato sul gol da rigore (non passa da fireGoalCeleb) */addCom(txt,"#16a34a",clock);flashScreen({col:"rgba(255,255,255,0.42)",dur:500});chiediStacco811(560);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));},1450);
+      setResultReveal(false);if(!_g3301)fxTimeout(()=>setResultReveal(true),1450);
+      if(!_g3301)fxTimeout(()=>{try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}/* [7.62.0 AUDIO] boato sul gol da rigore (non passa da fireGoalCeleb) */addCom(txt,"#16a34a",clock);flashScreen({col:"rgba(255,255,255,0.42)",dur:500});chiediStacco811(560);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));},1450);
       pushMatchEvent(clockRef.current,"player_goal",em=>momentoPiazzato224(_kickWordLow,em));/* [giro 224] accordo: «Tuo gol su punizione» */
       if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_PEN94=window.__CPM_PEN94||[]).push({min:clockRef.current|0,t:'scena_gol',kind:_spKind373});}catch(_e94s){}}
       setMStats(st=>({...st,goals:st.goals+1,rb:st.rb+5}));
@@ -12486,8 +12512,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       const txt=_missK==="post"?_tx([`❌ PALO! Un urlo strozzato — centimetri dal gol.`,`❌ TRAVERSA piena! Che sfortuna.`,`❌ Sul legno! Il portiere era battuto${_no35?` ${gkLabel}`:""}.`])
         :opt.chip?`❌ Cucchiaio LUNGO — scavalca anche la traversa. Coraggio sprecato.`
         :_tx([`❌ Fuori! La cerca troppo precisa e la manda a lato.`,`❌ Alta! La potenza c'era, la mira no.`,`❌ Non trova lo specchio — occasione sprecata.`]);
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.3)",dur:400});},1000);
+      _errore3301(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.3)",dur:400});});
       setMStats(st=>({...st,rb:st.rb-2}));
       setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:_missK,outKey:_missK,woodwork:_no35?null:_missK==="post"?(/TRAVERSA/.test(txt)?"bar":/PALO/.test(txt)?"post":null):(/Alta!|scavalca anche la traversa/.test(txt)?"alto":null)/* [giro 2035] «Traversa», «Palo» e «Alta» della frase li obbedisce il 3D */});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:_missK});}catch(_e){}
@@ -12554,6 +12579,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     //   il gol e fai partire l'esultanza ora (idempotente via g.fired) → niente gol non contato né tabellone «fermo».
     if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _h=(window.__CPM_CONT461=window.__CPM_CONT461||[]);if(_h.length<40)_h.push({ph:phaseRef.current||null,st:(new Error()).stack.split('\n').slice(1,5).join(' | ').slice(0,300)});}catch(_e){}}
     if(goalCelebRef.current&&!goalCelebRef.current.fired)fireGoalCeleb();
+    if(spNet62Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G3301)){const _f=spNet62Ref.current;spNet62Ref.current=null;_f();}/* [giro 3301] «Continua» prima che il rigore entri: il gol si segna adesso, come su azione */
     /* [7.392.0 collaudo PO «continuo a non vedere esultanze, l'unica e' quella su rigore»] IL PIANO
        APPARTIENE ALL'ESULTANZA, NON ALLA TRANSIZIONE DI SCENA.
        La frase del PO e' la diagnosi: il rigore e' l'UNICO gol che non passa da qui. Su un piazzato il
@@ -12648,7 +12674,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
         var _slotCH=(hlTimesRef.current[nx]&&hlTimesRef.current[nx]<9000)?hlTimesRef.current[nx]:clockRef.current;
         var _ckCH=Math.max(clockRef.current,_slotCH);
         try{
-          var _reCH=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^(_ckCH*331+nx*17))>>>0),{scoreCtx:_ctxCH,clock:_ckCH,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.slice(0,nx).map(function(x){return x&&x.text;})});
+          var _reCH=selectContextualSituations([...SITUATIONS],1,player,((bgSimSeedRef.current^(_ckCH*331+nx*17))>>>0),{sc:scoreRef.current,scoreCtx:_ctxCH,clock:_ckCH,momentum:momentumRef.current,possession:possessionRef.current,opponentId:opponent?.id||opponent?.n||null,weatherFx:(weather&&weather.pitchFx)||null,oppRed:oppRedRef.current,ballX:((ballTargetRef.current||ballPosRef.current||{}).x),/* [7.204.0] continuità territoriale: la prossima azione nasce vicino a dove il gioco si è fermato */exclude:situationsRef.current.slice(0,nx).map(function(x){return x&&x.text;})});
           if(_reCH&&_reCH.length>0)setSituations(function(prev){var c=[...prev];c[nx]=_reCH[0];return c;});
         }catch(_e){}
         setClock(function(c){return Math.max(c,_ckCH);});
@@ -13237,6 +13263,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const pct=Math.round((clock/90)*100);
   const show3D=["playing","hl_move","hl_choose","hl_result","hl_intro","ceremony","shootout"].includes(phase);
   const _tempo143=(typeof window!=='undefined'&&_CPM_TEST&&(window.__CPM_TEMPO420===1||window.__CPM_TEMPO420===2))?window.__CPM_TEMPO420:(clock>=45?2:1);/* [giro 420] gancio solo collaudo: il tempo imposto dalla sonda dell'esultanza *//* [giro 143] il tempo di gioco: UNA espressione per lo stadio 3D (half) e per gli spalti 2D (tempo) */
+  if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_TAB3301=()=>({home:score.home,esito:!!resultReveal});/* [giro 3301, solo sonde] il punteggio e il pannello d'esito a schermo in questo disegno */
   if(phase!=="ceremony")striscia96bRef.current=!["hl_move","hl_choose","hl_result","hl_intro"].includes(phase);/* [giro 96b D14] stato della striscia nella fase prima della cerimonia *//* [7.2.0] ceremony: il 3D resta montato per la premiazione · [7.31.0] shootout: rigori 3D dal dischetto */
   const matchPhase3D=["walkout","hl_move","hl_choose","hl_result","hl_intro","playing"].includes(phase)?phase:"match";
   const hlZone=situations[hlIdx]?.zones?.[0]||null; // ATE-4: zona corrente per zone ring
@@ -13933,7 +13960,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 if(!_c2d&&!tiene2986)return null;/* [giro 2986] sotto il campo la scena 3D si prepara: non e' sospesa */
                 if(modo2D196&&(phase==="shootout"||phase==="ceremony")&&!(typeof window!=='undefined'&&window.__CPM_NO_G205))return(<Riserva2D205 fase={phase} soState={soState} soFx={soFx} ceremony={ceremony} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} siglaCasa={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"").toString().slice(0,3).toUpperCase()} siglaOsp={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"").toString().slice(0,3).toUpperCase()} squadra={(_heroClubObj&&(_heroClubObj.n||_heroClubObj.name))||""} stretto={isNarrow}/>);/* [giro 205] in 2D rigori e premiazione hanno la loro vista, non il campo congelato */
                 const _f1545=_f1545b;
-                return(<div data-cpm="vista2d" data-fascia1545={(_f1545||_f3190)?"1":undefined} data-fascia3190={_f3190?_h3190:undefined} ref={el=>{if(!el||!_f3190)return;const t=tettoFascia3190(el);if(t!=null&&t!==tetto3190)setTetto3190(t);}} style={_f3190?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_h3190,background:"#071019"}:(_f1545||_fs2989)?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_fs2989?`calc(${_b2989} + ${testoGrande1545()?116:80}px)`:Math.max(88,ris1545),background:"#071019"}:{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
+                return(<div data-cpm="vista2d" data-fascia1545={(_f1545||_f3190)?"1":undefined} data-fascia3190={_f3190?_h3190:undefined} ref={el=>{if(!el||!_f3190)return;const t=tettoFascia3190(el);if(t!=null&&t!==tetto3190)setTetto3190(t);}} style={_f3190?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_h3190,background:"#071019"}:(_f1545||_fs2989)?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_fs2989?`calc(${_b2989} + ${_no3194()?(testoGrande1545()?116:80):alt3194()+8}px)`:Math.max(88,ris1545),background:"#071019"}:{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
                   {/* [7.918.0 — LA MAGLIA GIUSTA AL PALLINO GIUSTO] Nel motore «casa» non e' la squadra di casa
                       dello stadio: e' il verso del campo, cioe' SEMPRE la squadra dell'eroe (per questo
                       `homeKitCol` e' `heroKitCol`). La prima stesura passava i colori e le sigle dello
@@ -14310,12 +14337,19 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {/* Sprint 97 — pressure border */}
               {/* [giro 166] SOLI HIGHLIGHT: mentre il gioco fluido scorre, il campo sta dietro un velo che dice dove si sta andando. Tabellone, minuto e cronaca restano leggibili sopra. */}
               {_solo166&&(phase==="playing"||tiene2986)&&!(_g253&&onBench&&benchPhase==="entering")/* [giro 253] la sostituzione si vede */&&<div data-cpm="solo-166-velo" style={(typeof window!=='undefined'&&window.__CPM_NO_G2989)?{position:"absolute",inset:0,zIndex:2,pointerEvents:"none",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:SP.xs,background:TINTE.bg,opacity:0.92,textAlign:"center",padding:SP.md}
-                :{position:"absolute",left:SP.sm,right:SP.sm,bottom:`calc(${_b2989})`,minHeight:72,boxSizing:"border-box",zIndex:25,pointerEvents:"none",display:"flex",flexDirection:"column",justifyContent:"center",gap:2,background:"rgba(13,15,20,0.9)",borderRadius:RAD.sm,padding:`${SP.sm}px 50% ${SP.sm}px ${SP.md}px`}/* [giro 2989] una fascia in basso, non piu' un velo su tutto: il campo sopra resta a piena luce */}>
+                :{position:"absolute",left:SP.sm,right:SP.sm,bottom:`calc(${_b2989})`,...(_no3194()?{minHeight:72}:{height:alt3194(),overflow:"hidden"}),boxSizing:"border-box",zIndex:25,pointerEvents:"none",display:"flex",flexDirection:"column",justifyContent:"center",gap:2,background:"rgba(13,15,20,0.9)",borderRadius:RAD.sm,padding:`${SP.sm}px 50% ${SP.sm}px ${SP.md}px`}/* [giro 2989] una fascia in basso, non piu' un velo su tutto: il campo sopra resta a piena luce */}>
+                {_no3194()?<>
                 <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.oro,letterSpacing:"0.16em",textTransform:"uppercase"}}>Momenti salienti</div>
                 <div style={{fontSize:(typeof window!=="undefined"&&window.__CPM_NO_G2989)?FS.display:FS.h,fontWeight:FW.black,color:TINTE.testo,fontFamily:FONT_TV,fontVariantNumeric:"tabular-nums",lineHeight:1}}>{clock}'</div>
+                </>:<div data-cpm="testa3194" ref={riga3192} style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:SP.sm,flexShrink:0,overflow:"hidden",whiteSpace:"nowrap"}}>
+                  <span style={{fontSize:f3192(FS.caption),fontWeight:FW.bold,color:TINTE.oro,letterSpacing:"0.06em",textTransform:"uppercase",flexShrink:0}}>Momenti salienti</span>
+                  <span style={{fontSize:f3192(FS.h),fontWeight:FW.black,color:TINTE.testo,fontFamily:FONT_TV,fontVariantNumeric:"tabular-nums",lineHeight:1,flexShrink:0,minWidth:"2.2em",textAlign:"right"}}>{clock}'</span>
+                </div>}
+                <div data-cpm="testo3194" ref={testo3194b=>testo3194(testo3194b)} style={_no3194()?undefined:{flex:"1 1 0",minHeight:0,overflow:"hidden",fontSize:golAvv173&&_sh173?FS.subhead:FS.small,lineHeight:1.25}}><div>
                 {golAvv173&&_sh173
-                  ?<div data-cpm="gol-173" data-lato={golAvv173.lato} role="status" style={{fontSize:FS.subhead,fontWeight:FW.black,color:golAvv173.lato==="noi"?TINTE.oro:TINTE.testo,lineHeight:1.3}}>{golAvv173.lato==="noi"?("GOL! "+golAvv173.nome+" "+golAvv173.min+"'"):("Gol subito · "+golAvv173.nome+" "+golAvv173.min+"'")}</div>
-                  :<div data-cpm="solo-253-testo" style={{fontSize:FS.small,color:TINTE.testo}}>{(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?(_g2986b()&&curSit?titoloScena2821(curSit,_scoreDiff,clock,_cx2418()):"Eccolo: tocca a te"):"Si va al prossimo momento"}</div>}
+                  ?<div data-cpm="gol-173" data-lato={golAvv173.lato} role="status" style={{fontSize:_no3194()?FS.subhead:"inherit",fontWeight:FW.black,color:golAvv173.lato==="noi"?TINTE.oro:TINTE.testo,lineHeight:_no3194()?1.3:"inherit"}}>{golAvv173.lato==="noi"?("GOL! "+golAvv173.nome+" "+golAvv173.min+"'"):("Gol subito · "+golAvv173.nome+" "+golAvv173.min+"'")}</div>
+                  :<div data-cpm="solo-253-testo" style={{fontSize:_no3194()?FS.small:"inherit",color:TINTE.testo}}>{_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FASCIA3194?String(window.__CPM_FASCIA3194)/* solo collaudo: la frase piu' lunga */:(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?(_g2986b()&&curSit?titoloScena2821(curSit,_scoreDiff,clock,_cx2418()):"Eccolo: tocca a te"):"Si va al prossimo momento"}</div>}
+                </div></div>
               </div>}
               {/* [giro 476 · PO-706] il pulsante del passaggio a caldo 2D <-> momenti salienti. Stessa famiglia dei comandi della testata
                  (giro 475): fondo TINTE.tasto, testo TINTE.testo, raggio RAD.xs, stato attivo in oro; alto 44 (area di tocco piena con ogni

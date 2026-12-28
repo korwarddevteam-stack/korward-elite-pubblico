@@ -20,7 +20,7 @@ export async function partite926(nomi = NOMI, { rosso = ROSSO, par = PAR } = {})
     /* [giro 1147] dalla gerarchia dei tiratori (giro 416, PO-416) l'eroe del salvataggio di prova e' primo nelle punizioni: le partite non
        avevano piu' punizioni del COMPAGNO (0 su 3, «non giudicato»). Tecnica e tiro piu' bassi lo mettono dietro ai compagni: il percorso resta quello del gioco. */
     if (!process.env.CPM_EROE_PUN1147 && pl.stats) { pl.stats.tecnica = Math.min(+pl.stats.tecnica || 60, 40); pl.stats.tiro = Math.min(+pl.stats.tiro || 60, 40); }
-    await page.addInitScript(([s, sp, r]) => { window.__CPM_GLB = false; window.__CPM_REC = true; window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G926 = 1;
+    await page.addInitScript(([s, sp, r]) => { window.__CPM_GLB = false; window.__CPM_REC = true; window.__CPM_PRESENT = 1; window.__CPM_OST926 = 1;/* [giro 3305] ogni punizione vicina si calcia in porta (solo banco, uguale nei due bracci): nelle partite di prova ne capitava una sola */ if (r) window.__CPM_NO_G926 = 1;
       localStorage.setItem('cpm-match-speed', sp); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, SPEED, rosso]);
     const t0 = Date.now();
     try {
