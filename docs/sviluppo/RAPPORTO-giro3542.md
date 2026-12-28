@@ -14,3 +14,6 @@
 
 **Resta.** Un giallo dato dal motore all'eroe nella partita giocata non entra nel suo conto dei cartellini: visto nel codice, non toccato.
 
+**Verdi.** espulso-nascosto-3542 (anche dopo l'unione con 7.999.797), bilancio-310, cartellino, cronaca-1390, simula-1520, motore-1336 (rosso sotto carico per un confronto di tempi, 0,87 su 0,85; rifatto da solo verde), test:logic, mappa-unica; dopo l'unione anche limite-porta-3541, battuto-largo-3540, rincorsa-corpo-3539, padrone-visibile-3487.
+
+**Non girati.** Gate completo, partita-vera, career-critical. gol-eroe-154 e replay non conclusi: tempo scaduto.
