@@ -8061,7 +8061,7 @@ function _parata1755(o){const {T,scene,worldGrp,bus,homeHex,awayHex,PERIOD,R,roa
       for(const s of [0,1]){g.save();if(s){g.translate(w,0);g.scale(-1,1);}g.fillStyle='#10131a';g.beginPath();g.moveTo(22,30);g.lineTo(232,46);g.quadraticCurveTo(246,92,222,132);g.lineTo(34,132);g.quadraticCurveTo(14,90,22,30);g.closePath();g.fill();g.strokeStyle='#aeb6c4';g.lineWidth=3;g.stroke();
         for(const [x,r] of [[82,33],[166,28]]){const q=g.createRadialGradient(x,88,0,x,88,r);q.addColorStop(0,'#ffffff');q.addColorStop(0.55,'#fff2cf');q.addColorStop(0.8,'#c8b88c');q.addColorStop(1,'#4a4f5a');g.fillStyle=q;g.beginPath();g.arc(x,88,r,0,7);g.fill();}
         g.strokeStyle='#ffffff';g.lineWidth=6;g.beginPath();g.moveTo(32,42);g.lineTo(224,57);g.stroke();g.fillStyle='#ff9d2e';g.fillRect(208,92,14,30);g.restore();}
-      g.fillStyle='#151922';g.fillRect(0,168,w,88);g.fillStyle='#262c38';g.fillRect(0,168,w,8);g.fillStyle='#f1f1ec';rr(412,186,200,46,6);g.fill();g.fillStyle='#1b3c8c';g.fillRect(414,188,20,42);g.fillRect(590,188,20,42);g.fillStyle='#16181d';g.font="800 36px 'Barlow Condensed',Arial,sans-serif";g.fillText(sigla.slice(0,3)+' 1 26',512,211,150);
+      g.fillStyle='#151922';g.fillRect(0,168,w,88);g.fillStyle='#262c38';g.fillRect(0,168,w,8);g.fillStyle='#f1f1ec';rr(412,186,200,46,6);g.fill();g.fillStyle='#1b3c8c';g.fillRect(414,188,20,42);g.fillRect(590,188,20,42);g.fillStyle='#16181d';g.font="800 36px 'Barlow Condensed',Arial,sans-serif";/* [giro 3373 · PO-3600] la scritta della targa si centra da se': dal giro 3352 lo stemma vero chiude il suo disegno e l'allineamento che la targa ereditava da li' non c'era piu' (scritta a destra, tagliata sul bordo). Rosso __CPM_NO_G3373 */if(!(typeof window!=='undefined'&&window.__CPM_NO_G3373)){g.textAlign='center';g.textBaseline='middle';}g.fillText(sigla.slice(0,3)+' 1 26',512,211,150);
       for(const x of [150,874]){g.fillStyle='#05070b';rr(x-62,188,124,44,20);g.fill();const q=g.createRadialGradient(x,210,0,x,210,20);q.addColorStop(0,'#fffbe8');q.addColorStop(1,'#6b6552');g.fillStyle=q;g.beginPath();g.arc(x,210,17,0,7);g.fill();}});
     const pezzo=(h,v0,v1,y,z)=>{const q=new T.PlaneGeometry(6.3,h),u=q.attributes.uv;for(let i=0;i<4;i++)u.setY(i,v0+u.getY(i)*(v1-v0));const m=new T.Mesh(q,basic(mu,{transparent:true}));m.position.set(0,y,z);bus.add(m);W.muso++;};
     pezzo(0.95,96/256,1,1.84,8.012);pezzo(0.48,0,88/256,1.1,8.212);
@@ -12758,7 +12758,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
     q.position.set(-5.74,1.85,2.2);q.rotation.y=Math.PI/2;ag(q);}
   /* la sacca dei palloni e i coni, accanto alla panca del fianco */
   {const pt=_pallaTex1797(T)||tela(128,64,(g,w,h)=>{g.fillStyle="#f2f2ee";g.fillRect(0,0,w,h);g.fillStyle="#1d2026";for(let k=0;k<12;k++){const x=(k%6)*22+(k>5?11:0)+6,y=k>5?44:18;g.beginPath();for(let a=0;a<5;a++){const an=a*Math.PI*2/5;g.lineTo(x+Math.cos(an)*6,y+Math.sin(an)*6);}g.fill();}});
-    const mp=new T.MeshLambertMaterial({map:pt});[[0,0.11,0],[0.2,0.11,0.04],[0.09,0.11,0.19],[0.1,0.3,0.07],[-0.12,0.11,0.15]].forEach((q,k)=>{const s=new T.Mesh(new T.SphereGeometry(0.11,12,8),mp);s.position.set(-4.75+q[0],q[1],1.35+q[2]);s.rotation.set(k,k*1.7,0);ag(s);});
+    const mp=new T.MeshLambertMaterial({map:pt});[[0,0.11,0],[0.2,0.11,0.04],[0.09,0.11,0.19],[0.1,0.3,0.07],[-0.12,0.11,0.15]].forEach((q,k)=>{const s=new T.Mesh(new T.SphereGeometry(0.11,_g3364()?20:12,_g3364()?14:8),mp);s.position.set(-4.75+q[0],q[1],1.35+q[2]);s.rotation.set(k,k*1.7,0);ag(s);});
     const rete=new T.Mesh(new T.CylinderGeometry(0.2,0.26,0.36,10,1,true),new T.MeshLambertMaterial({map:tela(64,64,g=>{g.clearRect(0,0,64,64);g.strokeStyle="#141414";g.lineWidth=2;for(let k=0;k<64;k+=8){g.beginPath();g.moveTo(k,0);g.lineTo(k+16,64);g.stroke();g.beginPath();g.moveTo(k+16,0);g.lineTo(k,64);g.stroke();}},4,2),transparent:true,alphaTest:0.4,side:T.DoubleSide}));
     rete.position.set(-4.67,0.19,1.45);ag(rete);
     const mCo=L(0xff7a1a),mCb=L(0xf2f2ee);for(let k=0;k<4;k++){cy(0.012,0.09,0.24,10,mCo,-4.1,0.12+k*0.045,2.3,null);}cy(0.1,0.1,0.02,10,mCo,-4.1,0.01,2.3,null);cy(0.03,0.055,0.04,10,mCb,-4.1,0.215+0.135,2.3,null);}
@@ -15477,6 +15477,11 @@ function _g1771(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G177
 const _g3352=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3352);
 /* [giro 3354 · PO-3581] LO STESSO STEMMA ANCHE SUL PULLMAN, NELLO SPOGLIATOIO, SUL GAGLIARDETTO DELLA FIRMA E SUL PRATO DELLA PRESENTAZIONE (erano scudi lisci o cerchi con la sigla).
    Rosso window.__CPM_NO_G3354. */
+/* [giro 3371 · PO-3598] IL SIPARIO DEI CLUB IN NERO. Alla serata di beneficenza il sipario prende il primo colore del club: col nero diventava un buco senza pieghe e l'eroe in tuta scura ci spariva
+   dentro. Se il primo colore e' quasi nero il sipario prende il secondo; se lo sono tutti e due, un grigio blu. Rosso __CPM_NO_G3371. */
+function _sipario3371(a,b){if(typeof window!=='undefined'&&window.__CPM_NO_G3371)return a;const nero=h=>Math.max(..._rgb573(h))<56;return !nero(a)?a:b&&!nero(b)?b:'#4a5570';}
+/* [giro 3364 · PO-3591] I PALLONI SONO TONDI. Alla scuola calcio il pallone in primo piano aveva sedici spicchi: da vicino il bordo era un poligono. Spicchi secondo quanto e' vicino. Rosso __CPM_NO_G3364. */
+const _g3364=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3364);
 const _scudo3354=(g,club,x,y,k,bordo)=>!(typeof window!=='undefined'&&window.__CPM_NO_G3354)&&_scudo3352(g,club,x,y,k,bordo);
 function _scudo3352(g,club,x,y,k,bordo){if(!_g3352()||!club||!(club.c||club.col)||typeof _disegna1838!=='function')return false;const W=typeof window!=='undefined'&&(window.__CPM_SCUDI3352=window.__CPM_SCUDI3352||[]);
   g.save();g.translate(x,y);g.scale(k*0.9,k*0.9);g.translate(-50,-55);const f=Math.abs(hashStr((club.id||club.n||'x')+'_bdg'))%3;let p;if(f<2)p=new Path2D(f?'M50 4 Q74 4 92 12 L92 58 Q92 90 50 106 Q8 90 8 58 L8 12 Q26 4 50 4 Z':'M50 4 L92 16 L92 56 Q92 88 50 106 Q8 88 8 56 L8 16 Z');else{p=new Path2D();p.ellipse(50,55,43,48,0,0,Math.PI*2);}/* le tre forme di _disegna1838 */
@@ -16531,12 +16536,12 @@ function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTe
     for(let i=0;i<5;i++){const x=2.3+(i%2)*0.25,z=-1.4-i*0.85;met(IC,x,0.8,z,0.032,1.6,0.032,0,i%2?ross:giallo);met(IC,x,0.025,z,0.24,0.05,0.24,0,0x2a2d33);}
     const mk=(geo,L)=>{const im=new T.InstancedMesh(geo,M(0xffffff,{roughness:0.6}),L.length);L.forEach(([x,y,z,sx,sy,sz,ry,c],i)=>{o3.position.set(x,y,z);o3.rotation.set(0,ry,0);o3.scale.set(sx,sy,sz);o3.updateMatrix();im.setMatrixAt(i,o3.matrix);col.set(c).convertSRGBToLinear();im.setColorAt(i,col);});ag(im);};
     mk(new T.BoxGeometry(1,1,1),IB);mk(new T.CylinderGeometry(0.5,0.5,1,12),IC);
-    const mp=new T.MeshLambertMaterial({map:pallaTex});const sg=new T.SphereGeometry(0.11,16,12);
+    const mp=new T.MeshLambertMaterial({map:pallaTex});const g3364=_g3364(),sg=new T.SphereGeometry(0.11,g3364?24:16,g3364?16:12);
     {const g=new T.Group();g.position.set(-0.72,0,2.5);ag(g);[[0,0.12,0],[0.2,0.12,0.04],[0.1,0.12,-0.17],[-0.08,0.12,0.17],[0.09,0.31,0.02],[-0.02,0.3,-0.08]].forEach(([x,y,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,y,z);b.rotation.set(x*9,z*7,y*5);g.add(b);});
       const tn=tela(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='rgba(225,228,232,0.85)';c.lineWidth=1.2;for(let i=-w;i<w*2;i+=14){c.beginPath();c.moveTo(i,0);c.lineTo(i+h,h);c.stroke();c.beginPath();c.moveTo(i,h);c.lineTo(i+h,0);c.stroke();}});tn.wrapS=tn.wrapT=T.RepeatWrapping;tn.repeat.set(3,2);
       const net=new T.Mesh(new T.SphereGeometry(0.3,14,10),new T.MeshLambertMaterial({map:tn,transparent:true,depthWrite:false}));net.position.set(0.06,0.22,0);net.scale.set(1,0.9,1);g.add(net);if(S70)S70.rete=net;
       const cor=new T.Mesh(new T.TorusGeometry(0.09,0.012,6,14),M(0x1e1e22));cor.rotation.x=Math.PI/2;cor.position.set(0.06,0.49,0);g.add(cor);if(S70)S70.cordino=cor;}
-    [[-0.12,3.85],[1.05,1.9]].forEach(([x,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,0.11,z);b.rotation.set(x*3,z*2,1);ag(b);});
+    [[-0.12,3.85],[1.05,1.9]].forEach(([x,z],i)=>{const b=new T.Mesh(g3364?new T.SphereGeometry(0.11,i?32:48,i?22:32):sg,mp);b.position.set(x,0.11,z);b.rotation.set(x*3,z*2,1);ag(b);});
     {const g=new T.Group();g.position.set(3.4,0,-8.4);g.rotation.y=-0.08;ag(g);const leg=M(0x9b7a52,{roughness:0.85}),fe=M(0x30343a,{metalness:0.5,roughness:0.5});
       const s=new T.Mesh(new T.BoxGeometry(2.2,0.05,0.38),leg);s.position.y=0.45;g.add(s);const sc=new T.Mesh(new T.BoxGeometry(2.2,0.32,0.04),leg);sc.position.set(0,0.75,-0.17);g.add(sc);for(const x of [-0.95,0.95]){const l=new T.Mesh(new T.BoxGeometry(0.05,0.45,0.34),fe);l.position.set(x,0.22,0);g.add(l);}
       [[-0.55,homeHex],[0.3,'#2b2f36']].forEach(([x,c])=>{const b=new T.Mesh(new T.CylinderGeometry(0.16,0.16,0.55,12),M(c,{roughness:0.7}));b.rotation.z=Math.PI/2;b.position.set(x,0.64,0);g.add(b);});
@@ -16685,8 +16690,9 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
-    const testo=(txt,w,h,bg,fg,font)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
-      g.fillStyle=_ink3309(bg,fg);g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
+    /* [giro 3380 · PO-3607] `mx`: la scritta sta in quella parte del cartello, rimpicciolita e non schiacciata. Coi club dal nome lungo «FONDAZIONE MANCHESTER ROVERS» usciva dal quadro per tutta la seconda meta' della serata di beneficenza. Rosso __CPM_NO_G3380 */
+    const testo=(txt,w,h,bg,fg,font,mx)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+      g.fillStyle=_ink3309(bg,fg);g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");if(mx&&!(typeof window!=='undefined'&&window.__CPM_NO_G3380)){const l=g.measureText(txt).width;if(l>c.width*mx)g.font="900 "+Math.floor(c.height*0.5*c.width*mx/l)+"px 'Barlow Condensed',Arial,sans-serif";}g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
     const box=(w,h,d,col,x,y,z,opz)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.8},opz||{})));m.position.set(x,y,z);scene.add(m);return m;};
     /* ── luci: una sola regia per le quattro scene (la compensazione della pelle e' una) ── */
@@ -16750,7 +16756,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       [-1.5,1.5].forEach(x=>{const p=new T.Mesh(new T.CylinderGeometry(0.05,0.05,1.5,8),bianco);p.position.set(x,0.75,0);pg.add(p);});{const tr=new T.Mesh(new T.CylinderGeometry(0.05,0.05,3.0,8),bianco);tr.rotation.z=Math.PI/2;tr.position.y=1.5;pg.add(tr);}
       const cg=new T.ConeGeometry(0.12,0.26,10),cm=[new T.MeshStandardMaterial({color:0xff7a1a,roughness:0.8}),new T.MeshStandardMaterial({color:0xfacc15,roughness:0.8})];
       for(let i=0;i<8;i++){const m=new T.Mesh(cg,cm[i%2]);m.position.set(-3.5+i,0.13,-3.2+((i%2)?0.6:0));scene.add(m);}
-      const nome=String((club&&(club.n||club.a))||"").toUpperCase();const st=testo(("SCUOLA CALCIO "+nome).trim(),7,0.9,homeHex,awayHex);st.position.set(0,1.0,-9.2);scene.add(st);
+      const nome=String((club&&(club.n||club.a))||"").toUpperCase();const st=testo(("SCUOLA CALCIO "+nome).trim(),7,0.9,homeHex,awayHex);st.position.set(0,1.0,-9.2);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3381)){st.position.y=1.82;st.scale.setScalar(0.72);}/* [giro 3381 · PO-3608] lo striscione stava ad altezza d'uomo, dietro l'eroe che palleggia e i bambini: «SCUOLA … CIO», col nome che usciva dal quadro. Ora e' appeso in alto alla recinzione, sopra la porticina, piu' piccolo e tutto leggibile. Rosso __CPM_NO_G3381 */st.name='striscione3381';scene.add(st);
       const rec=new T.Mesh(new T.PlaneGeometry(30,1.4),new T.MeshStandardMaterial({color:0x2f3a40,transparent:true,opacity:0.55}));rec.position.set(0,0.7,-9.3);scene.add(rec);
       if(!_g1172())for(let i=0;i<14;i++){const a=new T.Mesh(new T.ConeGeometry(1.4,4.2,7),new T.MeshStandardMaterial({color:[0x2c6a2e,0x356f33,0x24572a][i%3],roughness:1}));a.position.set(-14+i*2.2,2.4,-14-R(40+i)*4);scene.add(a);}
       if(_g1172()){try{const r=_scuola1172({T,scene,R,homeHex,awayHex,terra,campo:stato._campo1172,rec,pallaTex,asp:W()/H(),club});stato.scuola1172=r.n;}catch(_e){stato.scuola1172={errore:String(_e&&_e.message||_e).slice(0,80)};}}else stato.scuola1172=0;/* [giro 1172] */
@@ -16760,11 +16766,11 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const _pal=box(7,0.4,3.6,0x2a2f3d,0,0.2,-1.2,{roughness:0.5});if(_g1903()&&_pal&&_pal.material){_pal.material.dispose();_pal.material=new T.MeshLambertMaterial({color:0x343a4a});}/* moquette del palco: opaca, e paga il pubblico in sala */const bordo=box(7.02,0.06,0.06,0xd4a017,0,0.4,0.6,{emissive:0x6a4d0a,emissiveIntensity:0.4});void bordo;
       const nomeC=String((club&&(club.n||club.a))||"").toUpperCase();
       const s0=testo("INSIEME PER",4.0,0.62,homeHex,awayHex);s0.position.set(0,3.75,-2.9);scene.add(s0);const s1=testo("IL QUARTIERE",4.0,0.62,homeHex,awayHex);s1.position.set(0,3.15,-2.9);scene.add(s1);
-      const s2=testo(("FONDAZIONE "+nomeC).trim(),4.0,0.42,"#f4f4f4",homeHex);s2.position.set(0,2.62,-2.88);scene.add(s2);
+      const s2=testo(("FONDAZIONE "+nomeC).trim(),4.0,0.42,"#f4f4f4",homeHex,null,0.56);s2.position.set(0,2.62,-2.88);scene.add(s2);
       if(!_g1903())box(4.6,4.2,0.1,0x10141f,0,2.3,-3.0);
       else{/* [giro 1903] sipario a pieghe dietro il palco, leggio col pannello del club, pubblico in sala */
         const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;};
-        const tS=tela(512,128,(g,w,h)=>{const im=g.createImageData(w,h),c=_rgb573(_mix573(homeHex,'#120d12',0.45));for(let x=0;x<w;x++){const u=x/w,p=0.5+0.5*Math.sin(u*2*Math.PI*17+1.6*Math.sin(u*23)+0.8*Math.sin(u*61)),pi=0.42+0.62*Math.pow(p,1.4);for(let y=0;y<h;y++){const v=y/h,k=pi*(0.42+0.75*Math.sin(Math.min(1,v*1.15)*Math.PI*0.62))*(0.55+0.55*Math.exp(-Math.pow((u-0.5)/0.24,2))),i=4*(y*w+x);for(let j=0;j<3;j++)im.data[i+j]=Math.min(255,c[j]*k*1.5);im.data[i+3]=255;}}g.putImageData(im,0,0);});
+        const tS=tela(512,128,(g,w,h)=>{const im=g.createImageData(w,h),c=_rgb573(_mix573(_sipario3371(homeHex,awayHex),'#120d12',0.45));for(let x=0;x<w;x++){const u=x/w,p=0.5+0.5*Math.sin(u*2*Math.PI*17+1.6*Math.sin(u*23)+0.8*Math.sin(u*61)),pi=0.42+0.62*Math.pow(p,1.4);for(let y=0;y<h;y++){const v=y/h,k=pi*(0.42+0.75*Math.sin(Math.min(1,v*1.15)*Math.PI*0.62))*(0.55+0.55*Math.exp(-Math.pow((u-0.5)/0.24,2))),i=4*(y*w+x);for(let j=0;j<3;j++)im.data[i+j]=Math.min(255,c[j]*k*1.5);im.data[i+3]=255;}}g.putImageData(im,0,0);});
         const sp=new T.Mesh(new T.PlaneGeometry(11,5.6),new T.MeshBasicMaterial({map:tS}));sp.position.set(0,3.0,-3.0);scene.add(sp);
         stato.vivi1903=_pubblico1903(T,scene,tela,R);stato.pubblico=stato.vivi1903.n;}
       /* leggio col microfono, due fari a cono e una fila di luci in basso */
@@ -17108,6 +17114,7 @@ function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Q
      lungo la gamba, 1,8 cm su e giu' in 2,8 s, la mano bassa un po' dopo l'alta, restando sulla fascia (il raggio cambia con la pendenza fra i due punti). Rosso __CPM_NO_G2627. */
   let sc=null;if(_g2627()){if(av.userData.t2627==null)av.userData.t2627=performance.now();const el=(performance.now()-av.userData.t2627)/1000,k=Math.min(1,el/1.2),[A,B]=fis.punti,d=B.p.clone().sub(A.p),h=d.dot(fis.dir),rag=P=>{const x=P.p.clone().sub(fis.a1);return x.addScaledVector(fis.dir,-x.dot(fis.dir)).length();},pend=Math.abs(h)>0.01?(rag(B)-rag(A))/h:0;
     sc=(i)=>{const x=0.018*k*k*(3-2*k)*Math.sin(el*2*Math.PI/2.8-(i?0.25:0));return[x,pend*x];};}
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G3363)){const R=_riposo1875(_ossa23(av));if(R)R.pieno3363=true;}/* [giro 3363] torsione piena dell'avambraccio, vedi _torsione1875 */
   let i27=0;for(const [l,P] of [[su,fis.punti[0]],[giu,fis.punti[1]]]){const nrm=P.nrm,giro=l===su?F.giu:_g3387()&&fis.eroe?F3387().giuG:F.giuG,a=giro?P.tan.clone().addScaledVector(fis.dir,giro).normalize():P.tan,t=P.p.clone().addScaledVector(nrm,F.palmo).addScaledVector(a,-F.polso);if(sc){const [x,y]=sc(i27++);t.addScaledVector(fis.dir,x).addScaledVector(nrm,y);}/* il polso mezzo palmo prima del punto, le dita che girano attorno alla gamba */
     const c=new T.Vector3().crossVectors(nrm,a).normalize().multiplyScalar((l==='l'?1:-1)*F.sx);
     let r=null;const z87=_g3387()&&fis.eroe?(fis.g3387||(fis.g3387={}))[l]:null;
