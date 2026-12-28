@@ -867,6 +867,15 @@ function Privacy134({onClose}){
       return <p key={i} style={P}>{riga(v)}</p>;})}</div>
   </Modal>);
 }
+/* [giro 3410 · PO-3637] la lingua: due tasti, si riparte da dove si era (il salvataggio e' lo stesso nelle due lingue) */
+function Lingua3410(){
+  const l=window.__CPM_LANG||"it",vai=v=>{if(v===l)return;try{localStorage.setItem("cpm-lang",v);}catch(_e){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
+  const c=<div role="radiogroup" aria-label="Lingua" data-cpm="lingua3410" style={{display:"flex",gap:6}}>
+    {[["it","Italiano"],["en","English"]].map(([v,t])=><button key={v} role="radio" aria-checked={l===v} data-senza-lingua="1" onClick={()=>vai(v)} className="cpm-press cpm-t40"
+      style={{flex:"1 1 0",minWidth:0,minHeight:44,borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,background:l===v?TINTE.testo:TINTE.tasto,color:l===v?TINTE.bg:TINTE.testo,border:"1px solid "+(l===v?TINTE.testo:TINTE.bordo)}}>{t}</button>)}
+  </div>;
+  return _g3005()?<Gruppo3005 t="Lingua"><Card style={{padding:"12px 14px"}}>{c}</Card></Gruppo3005>:<Card style={{padding:"12px 14px"}}>{c}</Card>;
+}
 function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
   const _o=_g3005()&&_g234();/* [giro 3005 · PO-3233] nel filo: due riquadri in cima, poi gruppi di righe tutte uguali */
   const[privacy134,setPrivacy134]=useState(false);/* [giro 134 PO-334] */
@@ -890,6 +899,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
         {_o&&<Cima3005/>}
         {_o&&gruppi&&<Gruppo3005 t="La tua carriera" ordine={-2} righe={[...gruppi.carriera,onExitToMenu&&{k:"menu",ico:"esci",t:"Torna al menu principale",s:"Per cambiare salvataggio o iniziare da capo",f:()=>{onClose&&onClose();onExitToMenu();}}]}/>}
         {_o&&gruppi&&<Gruppo3005 t="Guida" ordine={-2} righe={gruppi.guida}/>}
+        {window.__CPM_LINGUA_APERTA&&<Lingua3410/>}
         {_F2794()&&_g234()&&(_o?<Gruppo3005 t="Lettura"><Lettura234/></Gruppo3005>:<Lettura234/>)}
         {_o?<Gruppo3005 t="Suono e vibrazione"><AudioSettings/></Gruppo3005>:<AudioSettings/>}
         {!_F2794()&&_g234()&&<Lettura234/>}
@@ -1919,5 +1929,6 @@ function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStora
   const pianifica=()=>{if(!att){att=true;requestAnimationFrame(giro);}};
   new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
 }catch(_e){}})();
+try{if(window.__LINGUA)window.__LINGUA.installa(React);}catch(_e){}/* [giro 3410] solo in inglese: si traduce cio' che va a schermo */
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);
