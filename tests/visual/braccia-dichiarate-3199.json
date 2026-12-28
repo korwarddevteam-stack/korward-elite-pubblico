@@ -1,81 +1,29 @@
 {
- "base/volley": {
-  "dev": 8
- },
  "base/throwin": {
   "pron": 17
  },
  "base/slide-tackle": {
-  "dev": 4,
   "rot": 3
  },
  "base/run-look-back": {
   "rot": 9
  },
  "base/recovery-run": {
-  "dev": 9
+  "dev": 0
  },
  "base/missed-chance": {
-  "dev": 12,
+  "dev": 0,
   "rot": 2
- },
- "base/gk-ready": {
-  "dev": 4
  },
  "base/change-direction": {
   "rot": 2
  },
- "mixamo/mx-goalkeeper-directing": {
-  "dev": 2
- },
- "mixamo/mx-goalkeeper-diving-save-2": {
-  "dev": 1
- },
- "mixamo/mx-goalkeeper-drop-kick": {
-  "dev": 2
- },
- "mixamo/mx-goalkeeper-idle-2": {
-  "dev": 3
- },
- "mixamo/mx-goalkeeper-overhand-throw": {
-  "dev": 2
- },
- "mixamo/mx-goalkeeper-pass": {
-  "dev": 2
- },
- "mixamo/mx-goalkeeper-placing-ball-2": {
-  "dev": 2
- },
- "mixamo/mx-goalkeeper-placing-ball": {
-  "dev": 2
- },
- "mixamo/mx-jog-backward-diagonal-2": {
-  "dev": 4
- },
  "mixamo/mx-jog-forward-diagonal-2": {
   "rot": 8
- },
- "mixamo/mx-jog-forward": {
-  "dev": 4
- },
- "mixamo/mx-jog-strafe-right": {
-  "dev": 2
- },
- "mixamo/mx-soccer-tackle-2": {
-  "dev": 5
  },
  "mixamo/mx-soccer-tackle-3": {
   "pron": 2,
   "rot": 32
- },
- "mixamo/mx-soccer-tackle": {
-  "dev": 3
- },
- "mixamo/mx-soccer-trip": {
-  "dev": 3
- },
- "mixamo/mx-throw-in": {
-  "dev": 3
  },
  "rohr/rohr-hands-up-swaying": {
   "pron": 4

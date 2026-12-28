@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
-const CASI = (process.env.CPM_CASI || '97:0:Par,17:0:Par,43:0:Par,16:0:Par').split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
+const CASI = (process.env.CPM_CASI || '17:0:Par,17:1:Par,16:0:Par,16:1:Par,165:0:Par'/* [giro 3304] in gi97 e gi43 ora il portiere e' gia' al suo posto e non si muove (8 e 0 fotogrammi) */).split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 
 async function scena(gi, az, nome, flag) {

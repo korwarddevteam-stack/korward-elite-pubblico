@@ -20,6 +20,7 @@ const f = (x, n = 2) => x == null ? '—' : (+x).toFixed(n);
 if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0; const righe = [];
   for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso'; const motivi = [];
+   for (let giro = 1; giro <= 3; giro++) { const ultimo = giro === 3;
     const A = await scene605(b, port, { flags: rosso ? '__CPM_NO_G644' : '', scene: SCENE, esiti: ['fail'], nome: 'TiroEroe644' + nome });
     const senzaInb = new Set(A.righe.filter(r => r.og && r.inb == null).map(r => r.g));
     const g644 = new Map(); for (const r of A.righe) if (r.g644) g644.set(r.g, r.g644);
@@ -27,6 +28,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const buone = I.filter(x => x.radice >= 1.0 && !x.toccata).length, tocc = I.filter(x => x.toccata);
     console.log(`\n[${nome}] corpi accesi ${A.glb} · errori ${A.errori.length} · gol subiti senza consegna: ${[...senzaInb].join(' ') || 'nessuno'}`);
     for (const x of I) console.log(`[${nome}]   ${x.g.padEnd(12)} pallone-radice minimo ${f(x.radice)} u · al passaggio u ${f(x.u)} · angolo ${x.ang}° · piede fuori ${f(x.fuori)} · minimo 3D piede-pallone ${f(x.min)} · pancia ${g644.get(x.g) || '—'} ${x.toccata ? 'TOCCATA' : x.radice >= 1.0 ? 'buona' : 'DENTRO'}`);
+    /* [giro 3305] su un banco lento l'eroe puo' trovarsi gia' di lato e il tiro non gli passa addosso nemmeno senza la riparazione: il caso si cerca
+       su una pagina nuova, al piu' tre volte; se non capita mai il braccio rosso resta fallito */
+    if (rosso && !ultimo && A.glb && !A.errori.length && !A.err && I.length && buone === I.length) { console.log(`[rosso] giro ${giro}: il caso non e' capitato, riprovo su una pagina nuova`); continue; }
     console.log(`[${nome}] giudicate ${I.length}: buone ${buone} · toccate ${tocc.length}`);
     if (!A.glb) motivi.push('corpi GLB non accesi: non giudicato');
     if (A.errori.length) motivi.push('errori di pagina: ' + A.errori[0]);
@@ -34,6 +38,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!I.length) motivi.push('non giudicato: nessun gol subito senza consegna');
     else if (!rosso) { if (buone < I.length) motivi.push(`buone solo ${buone}/${I.length}`); if (tocc.length) motivi.push(`gol subito toccato: ${tocc.map(x => x.g).join(' ')}`); }
     else if (buone === I.length) motivi.push(`il rosso non riproduce: nessun tiro dentro l'eroe (${buone}/${I.length} buone)`);
+    break; }
     righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? "senza la riparazione il tiro passa dentro l'eroe" : "il gol subito passa di fianco all'eroe"}`);
     if (motivi.length) esito = 1; }
   console.log('\n' + righe.join('\n')); console.log(esito ? '\n❌ tiro-eroe-644 ROSSO' : '\n✅ tiro-eroe-644 VERDE (verde + rosso)');

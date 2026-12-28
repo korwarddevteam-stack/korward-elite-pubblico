@@ -97,7 +97,7 @@ async function braccio(rosso) {
   const dif = []; let n = 0, batt = 0;
   console.log(`\n— braccio ${rosso ? 'ROSSO (__CPM_NO_G286)' : 'VERDE'} —`);
   for (const sc of SCENE) { n++; const nome = process.env.CPM_NOME || ('Prova' + 'ABCDEFGHIJKLMNOP'[n % 16] + (rosso ? 'r' : 'v'));
-    const o = await caso(sc, rosso, nome), id = sc.f ? `flusso vero #${n} (${nome})` : `gi${sc.gi} ${sc.k === 'b' ? 'battitore' : 'difensiva'} #${n}`;
+    let o = await caso(sc, rosso, nome); if (o.nonGiud) { console.log(`  gi${sc.gi ?? 'vero'} #${n}: non giudicato (${o.nonGiud}), una seconda pagina`); o = await caso(sc, rosso, nome); }/* [giro 3305] sul runner lento la scena si chiudeva a 2,0 s di scena su 2,5: si rifa' una volta sola, soglie invariate */ const id = sc.f ? `flusso vero #${n} (${nome})` : `gi${sc.gi} ${sc.k === 'b' ? 'battitore' : 'difensiva'} #${n}`;
     if (o.nonGiud) { console.log(`  ⚠ ${id}: NON GIUDICATO (${o.nonGiud})`); dif.push(`${id}: non giudicato (${o.nonGiud})`); continue; }
     const d = []; if (o.invS > INV_MAX) d.push(`avanti e indietro (${o.invS} inversioni al secondo di scena)`); if (o.amp > AMP_MAX) d.push(`si sposta (${o.amp} u fra due inversioni)`);
     console.log(`  ${d.length ? '✗' : '·'} ${id}: portatore ${o.pi === 23 ? 'eroe' : o.pi} (vicino al pallone ${o.quota}%; tratti col pallone ${Object.entries(o.chi).map(([k, v]) => (k === '23' ? 'eroe' : k) + ' ' + v + ' s').join(', ')}) · fasi ${o.fasi} · ${o.fot} fotogrammi in ${o.dur} s di scena · inversioni ${o.inv} (${o.invS}/s) · escursione massima ${o.amp} u · strada ${o.strada} u${d.length ? ' → ' + d.join(', ') : ''}`);
