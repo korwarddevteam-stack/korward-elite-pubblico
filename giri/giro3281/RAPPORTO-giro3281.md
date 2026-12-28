@@ -27,3 +27,6 @@ Rosso: `window.__CPM_NO_G3281`. `match-speed-test` lo accende (misura la velocit
 ## Esito
 - Catena `node ci-runner.mjs giro ritmo-3281` su 7.999.778 + questo giro: **18/18 verdi**.
 - `match-speed` (con `__CPM_NO_G3281`): 1715 / 1179 / 922 ms per minuto contro 1700 / 1133 / 850, verde.
+
+## Sopra main 786 (28/12, scelta di Antonio 09:30 UTC «Sì, veloci fino al primo»)
+Riportato su main 786: conflitti solo nelle righe di elenco di ci-runner e package.json. ritmo-3281 verde 890/1747 ms al minuto, rosso 1720 prima del primo highlight; match-speed verde; catena `giro ritmo-3281` **18/18 verdi**.
