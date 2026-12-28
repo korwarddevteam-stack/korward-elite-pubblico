@@ -1417,3 +1417,12 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Non girati**: gate completo, partita-vera, telefono.
 - **Visto e non toccato**: gi140 «Porta palla nell'angolo» fallita, il pallone e' fuori quadro per quattro quinti della scena.
 - Prima e dopo: `/mnt/project-files/giri/braccia-1610/saltato-spalle-3555-prima-dopo.jpg`.
+
+## Giro 3556 · PO-3783 — Chi porta palla non la passa
+- Difetto (film gi140 «Porta palla nell'angolo», semi 7 e 61): pallone sullo schermo in un fotogramma su quattro, fino a 23 u dall'eroe.
+- Causa: le azioni di sola conduzione (tipo `build`, premio recovery) cadevano nel ramo generico di `buildHLTimeline`: scarico 7 u indietro, terzo uomo, ritorno. L'eroe correva avanti senza pallone. Sei azioni: gi29/2, 60/2, 118/2, 123/0, 124/1, 140/0.
+- Correzione: `_solo3556` (src/11) riconosce queste azioni; due tratti di corsa col pallone ai piedi (verso la bandierina se l'azione lo dice). Persa: contrasto già collaudato delle conduzioni (7.235, 3251). Riuscita: nessun arco (finiva sui piedi del difensore), porta avanti la guida 7.999.93, e la scritta arriva appena il pallone è suo.
+- Scritte (src/05, src/15): «Letta alla perfezione / Intercetto netto» su un pallone tenuto, «Passaggio intercettato» su una conduzione persa: ora testi propri. «Riconquista e conserva» tiene quelli del recupero.
+- Misure: distanza eroe-pallone in corsa da 19-22 u a 1-1,7 u; pallone sullo schermo, riuscita da 63-84% a 100%, fallita da 19-25% a 72-74% (poi se lo porta via l'avversario). Esiti e probabilità non cambiano.
+- Guardiano `porta-palla-3556`, rosso `__CPM_NO_G3556`. Riparato `conduzione-70`: leggeva la pagina prima che l'esito comparisse, rosso anche sulla 795.
+- Rosso già sulla 795: `conduzione` (1 scena su 5 con conduzione). Non giudicati (oltre 9 minuti sul banco): `finale-persa-1563`, `riserva-103`, `esiti-218`, `buildup-sync`. Non girati: gate completo, partita-vera, telefono.
