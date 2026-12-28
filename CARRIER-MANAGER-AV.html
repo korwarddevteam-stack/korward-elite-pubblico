@@ -43589,7 +43589,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _r49=!(typeof window!=='undefined'&&window.__CPM_NO_G2749)&&_v6>6&&Math.hypot(hero.position.x-S6.x0,hero.position.z-S6.z0)>=7;/* [giro 2749] a velocita' umana la corsa fino al bersaglio mangiava la scivolata (in ginocchio 96 fotogrammi -> 57): dopo 7 u di rincorsa si scivola */
                 if((_d6<3.2&&_v6>2.5)||_d6<0.9||_r49||!_tgt152){S6.t=0;S6.v0=clamp(Math.max(_v6,4.5),4.5,7);if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G1406T={d:+_d6.toFixed(2),v:+_v6.toFixed(2),ct:+celebT.toFixed(2),tg:!!_tgt152,run:+Math.hypot(hero.position.x-(S6.x0!=null?S6.x0:hero.position.x),hero.position.z-(S6.z0!=null?S6.z0:hero.position.z)).toFixed(2)};S6.dx=_n6>1e-3?_dx6/_n6:1;S6.dz=_n6>1e-3?_dz6/_n6:0;}
                 S6.px=hero.position.x;S6.pz=hero.position.z;}
-              if(S6.t>=0){const _T6=1.0,_u6=Math.min(S6.t/_T6,1),_sp6=S6.v0*(1-_u6);S6.t+=aDt;
+              /* [giro 3302 PO-3529, rosso __CPM_NO_G3302, guardiano festa-corsa-2749] LA SCIVOLATA NON COMINCIA CON UNO SCATTO. MISURATO (gol di gi2 e gi9, u/s fotogramma per fotogramma): 7,2 · 14,2 · 9,4 · 8,5 · 7,6 · 6,7. Nel fotogramma in cui
+                 si cade sulle ginocchia il corpo era mosso due volte (dalla corsa e dalla scivolata) e per altri quattro l'avanzo della corsa si sommava. Ora il primo fotogramma e' ancora della corsa, poi guida solo la scivolata. */
+              const _g3302=!(typeof window!=='undefined'&&window.__CPM_NO_G3302),_via3302=_g3302&&S6.t===0&&!S6.via;if(_via3302)S6.via=1;
+              if(S6.t>=0&&!_via3302){const _T6=1.0,_u6=Math.min(S6.t/_T6,1),_sp6=S6.v0*(1-_u6);S6.t+=aDt;if(_g3302){hero._hvx=0;hero._hvz=0;}
                 if(_sp6>0){hero.position.x=clamp(hero.position.x+S6.dx*_sp6*aDt,-GOAL_LINE_X+4,GOAL_LINE_X-3);hero.position.z=clamp(hero.position.z+S6.dz*_sp6*aDt,-28,28);hero._px=hero.position.x;hero._pz=hero.position.z;hero._vx=0;hero._vz=0;}
                 hero.rotation.y=Math.atan2(S6.dx,S6.dz);_K6._celLift371=1;_K6._g577='ginocchia577';}}}
           /* (c) CORPO — quota: salto e scivolata si vedono anche col GLB (sono posizione) */
@@ -48711,6 +48714,10 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
              (misurato sui falli gi31 e gi137: omero 95-99 gradi in un fotogramma). Ora il peso sale e scende al massimo di 1 ogni 0,3 s di scena;
              fuori dall'esito si azzera subito (cambio di scena). Rosso __CPM_NO_G2324. */
           if(_ra){if(!(typeof window!=='undefined'&&window.__CPM_NO_G2324)){if(String((propsRef.current||{}).matchPhase||'')!=='hl_result')_kF=0;else{const _p24=_ra._k2324||0;if(_kF<_p24)_kF=Math.max(_kF,_p24-aDt/0.3);}}_ra._k2324=_kF;}
+          /* [giro 3303 PO-3530, rosso __CPM_NO_G3303, guardiano arbitro-braccio-2324] IL BRACCIO DELL'ARBITRO NON VA AVANTI E INDIETRO. MISURATO (fallo di gi137, una corsa su due): mentre il braccio sale o scende l'omero saltava di 20-60 gradi
+             a fotogrammi alterni. Quando il corpo lontano salta un aggiornamento della clip, le ossa restano quelle gia' puntate e si puntavano una seconda volta. Ora, se nessuno ha riscritto l'osso, si riparte dalla posa della clip. */
+          const _g3303=!(typeof window!=='undefined'&&window.__CPM_NO_G3303),_q3303=_ra&&_ra._q3303;
+          if(_g3303&&_q3303&&_ra._b9)for(const k of ['u','l'])if(_ra._b9[k].quaternion.equals(_q3303[k][1]))_ra._b9[k].quaternion.copy(_q3303[k][0]);
           if(_kF>0.01){try{const R=_ra.visualRoot||_ra.root;
             if(_ra._b9===undefined){const f=re=>_findBone904(R,re);const u=f(/^(upperarm_r|(mixamorig:?)?RightArm)$/i),l=f(/^(lowerarm_r|(mixamorig:?)?RightForeArm)$/i),h=f(/^(hand_r|(mixamorig:?)?RightHand)$/i);_ra._b9=(u&&l&&h)?{u,l,h}:null;_ra._h9=_altezza7(_ra)||1.8;}
             const B=_ra._b9;if(B){const v=sr.current._v9||(sr.current._v9={a:new THREE.Vector3(),b:new THREE.Vector3(),d:new THREE.Vector3(),t:new THREE.Vector3(),q:new THREE.Quaternion(),pw:new THREE.Quaternion()});
@@ -48718,7 +48725,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               const aim=(bone,child)=>{bone.updateMatrixWorld(true);bone.getWorldPosition(v.a);child.getWorldPosition(v.b);v.d.subVectors(v.b,v.a).normalize();
                 const dir=v.d.clone().lerp(v.t,_kF).normalize();v.q.setFromUnitVectors(v.d,dir);bone.parent.updateMatrixWorld(true);bone.parent.getWorldQuaternion(v.pw);
                 bone.quaternion.copy(v.pw.clone().invert().multiply(v.q).multiply(v.pw).multiply(bone.quaternion.clone()));bone.updateMatrixWorld(true);};
-              R.updateMatrixWorld(true);aim(B.u,B.l);aim(B.l,B.h);
+              const Q3=_ra._q3303||(_ra._q3303={u:[new THREE.Quaternion(),new THREE.Quaternion()],l:[new THREE.Quaternion(),new THREE.Quaternion()]});Q3.u[0].copy(B.u.quaternion);Q3.l[0].copy(B.l.quaternion);
+              R.updateMatrixWorld(true);aim(B.u,B.l);aim(B.l,B.h);Q3.u[1].copy(B.u.quaternion);Q3.l[1].copy(B.l.quaternion);
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_FIS2112=window.__CPM_FIS2112||{f:0});W.f++;B.u.getWorldPosition(v.a);B.h.getWorldPosition(v.b);v.d.subVectors(v.b,v.a).normalize();W.dir=Math.max(W.dir||-1,+(-v.d.x).toFixed(2));
                 const _Vv=sr.current._vit1022;W.dist=_Vv?+Math.hypot(refMesh.position.x-_Vv.p.x,refMesh.position.z-_Vv.p.z).toFixed(2):null;
                 const _pp=refMesh.position.clone();_pp.y=1.2;_pp.project(camera);if(Math.abs(_pp.x)<=1&&_pp.y>-0.45&&_pp.y<=1&&_pp.z<1)W.inQuadro=(W.inQuadro|0)+1;W.vis=_ra.root.visible?1:0;}catch(_e){}}}

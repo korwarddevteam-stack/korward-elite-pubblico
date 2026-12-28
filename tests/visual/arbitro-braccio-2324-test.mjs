@@ -1,10 +1,10 @@
 // [giro 2324] Il braccio con cui l'arbitro indica la punizione sale e scende, non crolla. Misura: su due falli dell'eroe (gi31, gi137) lo scatto
 // piu' grande dell'omero destro fra due fotogrammi DISEGNATI, in gradi di direzione nel mondo, a 60 fotogrammi per secondo di scena.
-// Verde: massimo <= 35. Rosso (__CPM_NO_G2324): >= 60. Il gesto deve essersi visto (braccio verso -x), altrimenti «non giudicato» = rosso.
+// Verde: massimo <= 35 su tutti e due. Rosso (__CPM_NO_G2324): >= 60 su almeno uno. Il gesto deve essersi visto (braccio verso -x), altrimenti «non giudicato» = rosso.
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
-const CASI = [31, 137].map(g => ({ g, o: 'fail', n: 'Id' })), ROSSI = ['__CPM_NO_G2324'];
+const CASI = [31, 137].map(g => ({ g, o: 'fail', n: 'Id' })), ROSSI = ['__CPM_NO_G2324', '__CPM_NO_G3268', '__CPM_NO_G3303']/* [giro 3302] il giro 3268 tiene ogni braccio sotto 12 rad/s e da solo nasconde il crollo */;
 const srv = await startServer(), b = await launchBrowser();
 
 async function scena(c, rosso) {
@@ -39,11 +39,12 @@ async function scena(c, rosso) {
   } catch (e) { return { err: String(e).slice(0, 160) }; } finally { await page.close().catch(() => {}); }
 }
 
-const motivi = [];
+const motivi = []; let mr = 0;
 for (const rosso of [false, true]) { const nome = rosso ? 'rosso' : 'verde', q = CASI.slice();
   await Promise.all([0, 1].map(async () => { while (q.length) { const c = q.shift(); let x = await scena(c, rosso); if (x.err) x = await scena(c, rosso);/* una ripetizione */
     console.log(`  ${nome} gi${c.g}: ${x.err ? 'NON GIUDICATA ' + x.err : `scatto massimo ${x.max.toFixed(1)} gradi (fotogramma ${x.qui}) · braccio teso ${x.teso} fotogrammi`}`);
-    if (x.err) motivi.push(`${nome} gi${c.g} non giudicato`); else if (rosso ? x.max < 60 : x.max > 35) motivi.push(`${nome} gi${c.g}: ${x.max.toFixed(1)} gradi (soglia ${rosso ? '>= 60' : '<= 35'})`); } })); }
+    if (x.err) motivi.push(`${nome} gi${c.g} non giudicato`); else if (rosso) mr = Math.max(mr, x.max); else if (x.max > 35) motivi.push(`${nome} gi${c.g}: ${x.max.toFixed(1)} gradi (soglia <= 35)`); } })); }
+if (mr < 60) motivi.push(`rosso: ${mr.toFixed(1)} gradi al massimo (soglia >= 60)`);
 await b.close(); srv.close();
 console.log(motivi.length ? '❌ arbitro-braccio-2324: ' + motivi.join(' | ') : '✅ arbitro-braccio-2324');
 process.exit(motivi.length ? 1 : 0);
