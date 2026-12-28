@@ -45,7 +45,7 @@ const TETTO_MS = +(process.env.CPM_TETTO || 300000);
    minuto, 7.489, la partita e' la stessa). Le partite a soli highlight restano sul telefono 412x915. CPM_INTERE=0 le toglie. */
 const INTERE = process.env.CPM_INTERE !== '0';
 const VW = +(process.env.CPM_VW || 360), VH = +(process.env.CPM_VH || 360), VEL = process.env.CPM_VEL || '2';
-const P601B = (process.env.CPM_P601B ?? '0,6').split(',').filter(x => x !== '').map(Number);
+const P601B = (process.env.CPM_P601B ?? '2,11,12').split(',').filter(x => x !== '').map(Number);
 const BRACCI = process.env.CPM_BRACCIO ? [process.env.CPM_BRACCIO] : ['verde', 'rosso', ...(P601B.length ? ['rosso601b'] : [])];
 const MIN_GOL = +(process.env.CPM_MIN_GOL || 6), MIN_MOTORE = +(process.env.CPM_MIN_MOTORE || 3);
 const MIN_EROE = +(process.env.CPM_MIN_EROE || 6), MIN_ASS = +(process.env.CPM_MIN_ASS || 1);

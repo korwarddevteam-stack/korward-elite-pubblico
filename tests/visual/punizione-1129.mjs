@@ -13,7 +13,7 @@ import fs from 'node:fs';
 const SOLO = process.env.CPM_SOLO || '', OUT = process.env.CPM_TMP || '/tmp';
 const NOMI = (process.env.CPM_NOMI || 'q2,q3,q4').split(',');
 const gioca = (rosso) => new Promise((ok) => { const f = `${OUT}/punizione-1129-${rosso ? 'rosso' : 'verde'}.json`; try { fs.unlinkSync(f); } catch (e) {}
-  const p = spawn('node', ['sonda-rigore-139.mjs'], { env: { ...process.env, CPM_NOMI: NOMI.join(','), CPM_PAR: String(NOMI.length), CPM_K: '0', CPM_PROD: '1', CPM_PROVA204: '1', CPM_PROVA1129: '1', CPM_ROSSO1129: rosso ? '1' : '', CPM_PIAZ: '1', CPM_OUT: f }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn('node', ['sonda-rigore-139.mjs'], { env: { ...process.env, CPM_NOMI: NOMI.join(','), CPM_PAR: String(NOMI.length), CPM_K: '0', CPM_PROD: '1', CPM_PROVA204: '1', CPM_PROVA1040: '1'/* [giro 3305] il motore calcia il piazzato al terzo passo, come in piazzato-204: senza, la scena lo trovava sempre ancora da battere */, CPM_PROVA1129: '1', CPM_ROSSO1129: rosso ? '1' : '', CPM_PIAZ: '1', CPM_OUT: f }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
   p.on('close', () => { let J = null; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) {} ok({ J, log }); }); });
 function giudica(r, rosso) {
