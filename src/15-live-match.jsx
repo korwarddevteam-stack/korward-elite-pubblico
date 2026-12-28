@@ -4425,26 +4425,37 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      non si prepara (giro 714): due scene 3D insieme sul telefono. Sotto ?cpmtest=1 solo con window.__CPM_PUL1020_ON
      (__CPM_PUL1020_FORZA = anche fuori dalle trasferte che contano). Rosso __CPM_NO_G1020. */
   /* [giro 1251] la stessa decisione del pullman senza aprirlo: la usa la preparazione della scena sul pre-partita */
-  function _vuole1020(){try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return false;
-    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return false;if(_g294&&tattica294Ref.current)return false;
+  function _vuole1020(apre){try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return false;
+    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return false;if(!apre&&_g294&&tattica294Ref.current)return false;/* tornando dalle formazioni non si rivede */
     if(_CPM_TEST&&!!window.__CPM_PUL1020_FORZA)return true;
     const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
     return !!pullman1020({context,isHome:isMatchHome,peso,player,opp:opponent?.id||opponent?.n,finale:!!_isNeutralFinal});}catch(_e){return false;}}
-  const _apri1020=()=>{try{if(typeof pullman1020!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G1020))return;
-    if(_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_PUL1020_ON))return;
-    const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
-    const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
-    if(!forza&&!pullman1020({context,isHome:isMatchHome,peso,player,opp:opponent?.id||opponent?.n,finale:!!_isNeutralFinal}))return;
+  /* [giro 3464 · PO-3691, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] L'ARRIVO ALLO STADIO E' PRONTO QUANDO SI APRE: il pullman (o l'aereo) partiva 5 secondi
+     dopo il tocco. Ora la scena si monta di nascosto (giro 3441) mentre si legge il pre-partita; lo spogliatoio della stessa partita si prepara dopo. Rosso __CPM_NO_G3464. */
+  const _dati1020=()=>{const forza=_CPM_TEST&&!!window.__CPM_PUL1020_FORZA;
     const noi=isMatchHome===false?awayTeamObj:homeTeamObj,loro=isMatchHome===false?homeTeamObj:awayTeamObj;
     let st="";try{st=_stadio368(stadium)||"";}catch(_e){}
     const aereo=(typeof aereo1348==='function')&&(aereo1348({context,isHome:isMatchHome})||(forza&&!!window.__CPM_AEREO1348_FORZA&&_g1348()));/* [giro 1117 · PO-1348] le trasferte europee arrivano in aereo */
     let cp1361=null;try{cp1361=_isNeutralFinal&&typeof compIntervista1360==='function'?compIntervista1360(player,context):null;}catch(_e){}/* [giro 1361] finale in campo neutro */
-    setBus1020({club:noi||player.club||null,opp:loro||opponent||null,stadio:st,aereo,neutro:!!_isNeutralFinal,comp:cp1361,tod:timeOfDay});/* [giro 1362] l'ora della partita */nota2593('arrivo');nota2593('arrivo.'+(opponent?.id||opponent?.n||'x'));try{window.__CPM_BUS1020={aperto:performance.now(),peso};}catch(_e){}}catch(_e){}};
+    return {club:noi||player.club||null,opp:loro||opponent||null,stadio:st,aereo,neutro:!!_isNeutralFinal,comp:cp1361,tod:timeOfDay};};/* [giro 1362] l'ora della partita */
+  const _firma3464=d=>{try{return JSON.stringify([d.aereo,d.club&&(d.club.id||d.club.n),d.opp&&(d.opp.id||d.opp.n),d.stadio,d.neutro,d.comp&&d.comp.col,d.tod]);}catch(_e){return '';}};
+  const _arrivo1020=(d,fine)=>d.aereo?<Aereo1348 club={d.club} opp={d.opp} stadio={d.stadio} onFine={(come)=>{fine();try{window.__CPM_FINE1020=come;window.__CPM_FINE1348=come;}catch(_e){}}}/>/* [giro 1117 · PO-1348] */
+    :<Pullman1020 club={d.club} opp={d.opp} stadio={d.stadio} neutro={!!d.neutro} comp={d.comp||null} tod={d.tod||null} onFine={(come)=>{fine();try{window.__CPM_FINE1020=come;}catch(_e){}}}/>;/* [giro 1020 · PO-1209] */
+  const arr3464Ref=useRef(false);
+  useEffect(()=>{if(phase!=="matchday"||typeof preparaScena3441!=='function'||(typeof window!=='undefined'&&window.__CPM_NO_G3464)||!_vuole1020())return;
+    arr3464Ref.current=true;const via=dopoVelo3441(()=>{const d=_dati1020();if(!preparaScena3441('arrivo',_arrivo1020(d,()=>{}),_firma3464(d)))arr3464Ref.current=false;});
+    return()=>{arr3464Ref.current=false;via();};},[phase]);// eslint-disable-line
+  useEffect(()=>{if(phase!=="matchday"&&!bus1020&&typeof buttaScena3441==='function')buttaScena3441('arrivo');},[phase,!!bus1020]);
+  useEffect(()=>()=>{try{buttaScena3441('arrivo');}catch(_e){}},[]);
+  /* lo spogliatoio aspetta: prima l'arrivo e' pronto (o e' passato) */
+  const _libero3464=()=>{if(bus1020Ref.current)return false;if(!arr3464Ref.current)return true;const w=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.arrivo;return !!(w&&w.pronta);};
+  const _apri1020=()=>{try{if(!_vuole1020(true))return;const peso=context==="trial"?1:calcMatchWeight(player,opponent?.id||opponent?.n,player.standings||[],player.week||1);
+    setBus1020(_dati1020());nota2593('arrivo');nota2593('arrivo.'+(opponent?.id||opponent?.n||'x'));try{window.__CPM_BUS1020={aperto:performance.now(),peso};}catch(_e){}}catch(_e){}};
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   /* [giro 3444] prep3444Ref e' riempito piu' sotto, a ogni disegno, coi dati della partita */
   const prep3444Ref=useRef(null),fatto3444Ref=useRef('');
   useEffect(()=>{if(typeof preparaScena3441!=='function')return;const P=prep3444Ref.current;if(!P)return;if(!P.pre){fatto3444Ref.current='';buttaScena3441('spogliatoio');return;}
-    if(!P.tp||fatto3444Ref.current===P.f)return;fatto3444Ref.current=P.f;const via=dopoVelo3441(()=>{const Q=prep3444Ref.current;if(Q&&Q.pre&&Q.tp)preparaScena3441('spogliatoio',Q.el(Q.tp),Q.f);});via3444Ref.current=via;});
+    if(!P.tp||fatto3444Ref.current===P.f)return;fatto3444Ref.current=P.f;let iv=0;const vai=()=>{const Q=prep3444Ref.current;if(Q&&Q.pre&&Q.tp)preparaScena3441('spogliatoio',Q.el(Q.tp),Q.f);},v0=dopoVelo3441(()=>{if(_libero3464())vai();else iv=setInterval(()=>{if(_libero3464()){clearInterval(iv);vai();}},400);});via3444Ref.current=()=>{v0();clearInterval(iv);};});
   const via3444Ref=useRef(null);useEffect(()=>()=>{try{if(via3444Ref.current)via3444Ref.current();if(typeof buttaScena3441==='function')buttaScena3441('spogliatoio');}catch(_e){}},[]);
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const [rit2812,setRit2812]=useState(false);/* [giro 2812 · PO-3039] il ritorno dopo l'infortunio lungo: prima dell'ingresso, al posto dello spogliatoio */
@@ -13696,8 +13707,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {phase==="matchday"&&showScout&&<ScoutReportScreen report={scoutReport} opponent={opponent?{...opponent,lg:(((player.leagueOverrides||{})[opponent.id])||opponent.lg)}:opponent}/* [7.170.0] lega avversaria override-aware (neopromosse/retrocesse) anche nell'analisi prematch */ loading={scoutLoading} onClose={()=>setShowScout(false)} mister={(()=>{try{return misterInPartita(player,context);}catch(_e){return null;}})()/* [PO-217] la voce del consiglio: il mister di QUESTA partita (CT in Nazionale) */} mine={(homeTeamObj&&opponent&&homeTeamObj.id===opponent.id)?awayTeamObj:homeTeamObj/* lo stemma che NON e' l'avversario (in Nazionale home e' sempre la tua) */}/>}
       {sc882&&<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo="festa" festa={sc882.festa} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc882.rosa} mister={sc882.mister} onFine={(come,_k,foto)=>{const f=sc882.festa;setSc882(null);try{window.__CPM_FINE882={come,foto:!!foto};}catch(_e){}onMatchEnd({..._buildEndResult(),festa882:{...f,foto:foto||null,come}});}}/>}{/* [giro 882 · PO-1009] */}
       {sc879&&<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo="sconfitta" dopo={sc879.dopo} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc879.rosa} onFine={(come,k)=>{const d=sc879.dopo;setSc879(null);let es='taci';try{es=esito879(k,d);}catch(_e){}try{window.__CPM_FINE879={come,k,es};}catch(_e){}onMatchEnd({..._buildEndResult(),spog879:{k:es,scelta:k,come}});}}/>}{/* [giro 879 · PO-1008] */}
-      {bus1020&&bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Aereo1348 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;window.__CPM_FINE1348=come;}catch(_e){}}}/>}{/* [giro 1117 · PO-1348] */}
-      {bus1020&&!bus1020.aereo&&(phase==="formations"||phase==="matchday")&&<Pullman1020 club={bus1020.club} opp={bus1020.opp} stadio={bus1020.stadio} neutro={!!bus1020.neutro} comp={bus1020.comp||null} tod={bus1020.tod||null} onFine={(come)=>{setBus1020(null);try{window.__CPM_FINE1020=come;}catch(_e){}}}/>}{/* [giro 1020 · PO-1209] */}
+      {bus1020&&(phase==="formations"||phase==="matchday")&&<ScenaPronta3441 key={bus1020.aereo?'aereo':'pullman'} k="arrivo" firma={_firma3464(bus1020)}>{_arrivo1020(bus1020,()=>setBus1020(null))}</ScenaPronta3441>}
       {(phase==="formations"||phase==="matchday")&&rit2812==="ritorno"&&<Ritorno2812 player={player} club={homeTeamObj} ora={timeOfDay} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} compagni={homeRoster} panchina={!!benchStart} onFine={()=>{setRit2812(false);_avvia703(dest2812Ref.current);}}/>}{/* [giro 2812 · PO-3039] */}
       {(phase==="formations"||phase==="matchday")&&rit2812==="addio"&&<Addio2813 player={player} club={homeTeamObj} ora={timeOfDay} onFine={()=>{setRit2812(false);_avvia703(dest2812Ref.current);}}/>}{/* [giro 2813 · PO-3040] */}
       {phase==="formations"&&spog854&&<ScenaPronta3441 k="spogliatoio" firma={firma3444(spog854)}>{stage3444(spog854)}</ScenaPronta3441>}{/* [giro 854 · PO-975] */}
