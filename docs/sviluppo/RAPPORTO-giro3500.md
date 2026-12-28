@@ -33,3 +33,6 @@ Ogni «Avanti» cambia scena senza velo e senza attese: in 8 pagine il fermo pi�
 
 ## Unione con la 797
 Il giro 3527 fa prendere un viso in prestito a compagni e tifosi, che quindi non spariscono più: nel ritiro, rimisurate 9 pagine, non manca nessuno (0 su 33 corpi) in nessun momento. La regola delle ombre resta per chi il prestito non lo prende (eroe, mister, presidente, chi parla da vicino); chi ha il viso in prestito tiene la sua ombra (provato). Il guardiano spegne il prestito nei due bracci, altrimenti non avrebbe corpi in attesa da giudicare.
+
+## Unione con la fila del 3559 (41825c37a)
+Il ramo contiene anche il giro 3559. Pullman e campo del ritiro restano pronti insieme dentro la fila: `pronta-3499` 0,8 s, `pronta-3498` 0,57 s.
