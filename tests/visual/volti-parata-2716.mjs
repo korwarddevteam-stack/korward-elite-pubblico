@@ -19,7 +19,7 @@ const SAVE = { phase: 'career', player: { name: 'Marco Ferrante', nation: 'Itali
 async function braccio(b, url, nome, rosso, primo) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: FOTO ? 3 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(ctx);
   await page.addInitScript(o => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); localStorage.setItem('cpm-intro-seen', '1');
-    Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_MS2356: 4000/* prima si posa la classifica */ }, o.r ? { __CPM_NO_G2716: 1, __CPM_NO_G3013: 1 } : {}); }, { s: SAVE, r: rosso });
+    Object.assign(window, { __CPM_GLB: true, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1, __CPM_MS2356: 4000/* prima si posa la classifica */ }, o.r ? { __CPM_NO_G2716: 1, __CPM_NO_G3013: 1 } : {}); }, { s: SAVE, r: rosso });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => typeof ParataBus3D === 'function' && document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1000);
   await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 });
