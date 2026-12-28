@@ -12796,9 +12796,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const titolari=[];{const cg=(compagni||[]).filter(c=>c&&c.name&&c.name!==heroName&&!(D&&c.name===D.capNome)&&!(scP==='capitano'&&V.cap&&c.name===V.cap.name)).slice(0,10);/* [giro 879] il capitano sta in piedi al centro, non sulla panca */let k=0;for(let i=0;i<11;i++){if(i===P_EROE)titolari.push({name:heroName||"",num:heroNum||10,eroe:true});else titolari.push(cg[k++]||{name:"",num:null});}}
     const mLeg=new T.MeshStandardMaterial({color:0x7a5534,roughness:0.75}),mDen=new T.MeshStandardMaterial({color:0x3a2a1c,roughness:0.85}),mGan=new T.MeshStandardMaterial({color:0x9aa0a8,roughness:0.3,metalness:0.8});scene.userData._leg1752={mLeg,mDen,mGan};
     const maglia=(num,nome)=>tela(256,300,g=>{const c=homeHex,c2=awayHex;g.clearRect(0,0,256,300);g.fillStyle=c;g.beginPath();
-      g.moveTo(78,20);g.lineTo(178,20);g.lineTo(250,62);g.lineTo(226,118);g.lineTo(198,104);g.lineTo(198,292);g.lineTo(58,292);g.lineTo(58,104);g.lineTo(30,118);g.lineTo(6,62);g.closePath();g.fill();
+      g.moveTo(78,20);g.lineTo(178,20);g.lineTo(250,62);g.lineTo(226,118);g.lineTo(198,104);g.lineTo(198,292);g.lineTo(58,292);g.lineTo(58,104);g.lineTo(30,118);g.lineTo(6,62);g.closePath();g.fill();const q33=_appesa3393(g,c,c2,club);
       g.fillStyle=c2;g.fillRect(58,284,140,8);g.beginPath();g.ellipse(128,22,26,10,0,0,Math.PI);g.fill();
-      g.textAlign="center";g.textBaseline="middle";g.lineWidth=5;g.strokeStyle="rgba(0,0,0,0.35)";g.fillStyle=c2;
+      g.textAlign="center";g.textBaseline="middle";g.lineWidth=5;g.strokeStyle="rgba(0,0,0,0.35)";g.fillStyle=c2;if(q33){g.fillStyle=q33[0];g.strokeStyle=q33[1];g.lineWidth=7;g.lineJoin="round";}
       g.font="800 26px 'Barlow Condensed',Arial,sans-serif";const cn=_cognome854(nome).slice(0,12);if(cn){g.strokeText(cn,128,74,130);g.fillText(cn,128,74,130);}
       if(num!=null){g.font="900 118px 'Barlow Condensed',Arial,sans-serif";g.strokeText(String(num),128,176);g.fillText(String(num),128,176);}});
     posti.forEach((p,i)=>{const gr=new T.Group();gr.position.set(p.x,0,p.z);gr.rotation.y=p.ry;scene.add(gr);
@@ -12810,7 +12810,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const targa=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:tela(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=homeHex;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(homeHex,"#ffffff");g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ti.num!=null?String(ti.num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px 'Barlow Condensed',Arial,sans-serif";g.fillText(cn.slice(0,13),62,30,186);})}));
       _targa3360(targa);gr.add(targa);G.targhe.push((ti.num!=null?ti.num+" ":"")+cn);
       if(SEDE.indexOf(i)<0&&ti.name!==undefined){/* il titolare non e' in quadro: la sua maglia e' appesa, girata col numero */
-        const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;m.userData.maglia1752=1;gr.add(m);
+        const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;m.userData.maglia1752=1;m.name='appesa3393';gr.add(m);
         G.maglie.push({num:ti.num,nome:cn});}
       /* scarpini e borsa a terra davanti all'armadietto: piccoli, scuri */
       const bo=new T.Mesh(new T.BoxGeometry(0.42,0.2,0.24),new T.MeshStandardMaterial({color:0x1b1e25,roughness:0.9}));bo.position.set((R(300+i)-0.5)*0.4,0.1,0.05);gr.add(bo);});
@@ -15950,6 +15950,12 @@ function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.
   else if(p==='band'&&_g3353())for(const [q,c] of [[6,'#111111'],[4.3,'#f4f4f4'],[2.1,c2]]){x.fillStyle=c;x.fillRect(0,Y(103-q),w,Y(103+q)-Y(103-q));}
   else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
   else if(p==='band')x.fillRect(0,Y(104),w,Y(114)-Y(104));}
+/* [giro 3393 · PO-3620] LE MAGLIE APPESE NEGLI ARMADIETTI PORTANO IL DISEGNO DEL CLUB. Erano tinta unita anche quando i giocatori accanto sono a strisce. Stesso disegno dei bambini (_maglia1109), visto
+   da dietro, dentro la sagoma appena tracciata; numero e nome bianchi o neri, quello che stacca da tutti e due i colori, col bordo opposto. Tinta unita: nulla cambia. Rosso window.__CPM_NO_G3393. */
+function _appesa3393(g,c,c2,club){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3393)return null;const p=(club&&typeof kitPatternFor==='function'&&kitPatternFor(club))||'solid';if(p==='solid')return null;
+  const K=4.12,X=_X1109,Y=_Y1109;g.save();g.clip();g.translate(128,20+136*K);g.scale(-1,-1);g.translate(X[0]*K,Y[0]*K);_maglia1109(g,(X[1]-X[0])*K,(Y[1]-Y[0])*K,{shirt:c,c2,pattern:p});g.restore();
+  const l=h=>{const m=/^#([0-9a-f]{6})$/i.exec(String(h)),n=m?parseInt(m[1],16):0x808080;return [n>>16&255,n>>8&255,n&255].reduce((a,v,i)=>a+Math.pow(v/255,2.2)*[0.2126,0.7152,0.0722][i],0.05);},A=p==='sleeves'||p==='sash'?[l(c)]:[l(c),l(c2)]/* li' il numero sta quasi tutto sul primo colore */,bia=Math.min(...A.map(v=>1.05/v))>=Math.min(...A.map(v=>v/0.05));
+  return bia?['#ffffff','#10151e']:['#10151e','#ffffff'];}catch(e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('appesa3393',e);return null;}}
 /* [giro 1881 · PO-2108] L'EROE IN VISITA E SUL PALCO: STA IN PIEDI RILASSATO E SALUTA. Le clip di applauso Rohr sul corpo in tuta tenevano per tutta la scena le mani congiunte sulla pancia,
    le spalle alte e squadrate e i gomiti larghi: una statua contratta. Ora: clip di attesa, braccia lungo i fianchi, sguardo che passa da un bambino all'altro (o sulla platea) e un saluto con la
    destra: mano all'altezza dell'orecchio, gomito basso, palmo verso chi guarda, avambraccio che ondeggia sul gomito. Tutto funzione del tempo di scena, nessun sorteggio; la posa della clip si
