@@ -21,7 +21,7 @@ const giraBraccio = async braccio => {
   /* la scrittura sul disco e la compressione tengono ancora copie per un attimo: si guarda finche' due letture di fila sono uguali e non piu' alte (al massimo 6) */
   const fermi = async () => { let v = await vivi(); for (let i = 0; i < 5; i++) { await new Promise(r => setTimeout(r, 1200)); const w = await vivi(); if (w === v && i > 0) break; v = Math.min(v, w); } return v; };
   await page.evaluate(([FIG, rosso]) => {
-    window.__CPM_GLB = true; window.__CPM_DISCO502 = 1; if (rosso) window.__CPM_NO_G3083 = 1; window.__CPM_FASE496 = '';
+    window.__CPM_GLB = true; window.__CPM_DISCO502 = 1; window.__CPM_NO_G3396 = 1;/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */ if (rosso) window.__CPM_NO_G3083 = 1; window.__CPM_FASE496 = '';
     const h = a => { let v = 2166136261; for (let i = 0; i < a.length; i++) v = Math.imul(v ^ a[i], 16777619) >>> 0; return v.toString(36); }, by = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
     window.__giro3083 = async (scritte) => { const P = _PRE502, S = TESTE470; for (const f of FIG) { delete P.stato[f.n]; delete S.rit[f.n]; } P.chiesti = P.pronti = 0;
       const t0 = performance.now(), sc0 = _DB502.scritti; if (!preparaTeste502(FIG.map(f => Object.assign({}, f)))) return { ko: 'preparaTeste502 non parte' };
