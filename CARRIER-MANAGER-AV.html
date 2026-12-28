@@ -82248,6 +82248,8 @@ function _festa1185(o){const {T,scene,homeHex,awayHex,posti,tipo}=o;const R=n=>{
     const m=new T.InstancedMesh(g,mt,N);const id=new T.Matrix4();for(let i=0;i<N;i++){m.setMatrixAt(i,id);m.setColorAt(i,cc[(i+2)%cc.length]);}
     m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;const t0=performance.now();m.onBeforeRender=()=>{U.uT.value=(performance.now()-t0)/1000;};scene.add(m);W.volo=N;}
   W.tipo=tipo||null;try{window.__CPM_FESTA1185=W;}catch(_e){}return W;}
+/* [giro 3361 · PO-3588] IL TAPPETO DELLO SPOGLIATOIO: al centro due cerchi inventati con la sigla, ora lo stemma vero del club (come maglie, baule e pannello). Rosso __CPM_NO_G3361. */
+function _g3361(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3361);}catch(_e){return true;}}
 /* [giro 3360 · PO-3587] LE TARGHETTE SUGLI ARMADIETTI: stavano sospese 4,5 cm sopra il legno e, viste dal basso, finivano addosso al nome del club sulla fascia. Ora sono avvitate sul
    bordo dell'armadietto, un quarto piu' piccole. Rosso __CPM_NO_G3360. */
 function _g3360(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3360);}catch(_e){return true;}}
@@ -82407,8 +82409,8 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   /* il tappeto del club al centro, con lo stemma */
   if(!pic){const t=tela(640,400,(g,w,h)=>{g.fillStyle=awayHex;g.fillRect(0,0,w,h);g.fillStyle="#"+scuro.getHexString();g.fillRect(14,14,w-28,h-28);g.fillStyle=homeHex;g.fillRect(26,26,w-52,h-52);
       g.strokeStyle=awayHex;g.lineWidth=5;g.strokeRect(44,44,w-88,h-88);
-      g.beginPath();g.arc(w/2,h/2-14,98,0,Math.PI*2);g.fillStyle="#"+scuro.getHexString();g.fill();g.lineWidth=10;g.stroke();g.beginPath();g.arc(w/2,h/2-14,80,0,Math.PI*2);g.lineWidth=3;g.stroke();
-      g.fillStyle=_ink3309("#"+scuro.getHexString(),awayHex);g.textAlign="center";g.textBaseline="middle";g.font="900 74px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,h/2-10);
+      if(!(_g3361()&&_scudo3354(g,club,w/2,h/2-24,1.9,awayHex))){g.beginPath();g.arc(w/2,h/2-14,98,0,Math.PI*2);g.fillStyle="#"+scuro.getHexString();g.fill();g.lineWidth=10;g.stroke();g.beginPath();g.arc(w/2,h/2-14,80,0,Math.PI*2);g.lineWidth=3;g.stroke();
+      g.fillStyle=_ink3309("#"+scuro.getHexString(),awayHex);g.textAlign="center";g.textBaseline="middle";g.font="900 74px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,h/2-10);}else{g.textAlign="center";g.textBaseline="middle";g.fillStyle=awayHex;}
       g.font="800 30px 'Barlow Condensed',Arial,sans-serif";g.fillStyle=_ink3334(homeHex,g.fillStyle);if(nome)g.fillText(nome.slice(0,26),w/2,h-74,w-140);
       for(let k=0;k<5200;k++){const x=(k*97)%w,y=(k*61+k*k*3)%h,a=((k*29)%7)/100;g.fillStyle=(k%2)?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a+0.03})`;g.fillRect(x,y,1,2);}});
     const ta=new T.Mesh(new T.PlaneGeometry(4.0,2.5),new T.MeshStandardMaterial({map:t,roughness:1}));ta.rotation.x=-Math.PI/2;ta.position.set(0.15,0.014,-0.4);ag(ta);
