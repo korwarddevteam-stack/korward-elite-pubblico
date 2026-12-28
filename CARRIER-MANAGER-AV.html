@@ -87481,6 +87481,8 @@ const _g1883=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1883);
 /* [giro 2777 · PO-3004] LA SCIARPA DELLA FIRMA SI TIENE, NON SI APPOGGIA. Nella foto le dita stavano dritte dietro il tessuto e spuntavano
    sopra il bordo: la sciarpa galleggiava 4 cm davanti ai palmi. Ora le quattro dita scavalcano il bordo e lo chiudono contro il palmo, il
    pollice resta dietro. Torna il punto dove passa il bordo. Rosso __CPM_NO_G2777. */
+/* [giro 3395 · PO-3622] col braccio alla sua misura (giro 2977) l'indice del presidente entrava di 3 mm nella tuta: la mano si posa 4-8 mm piu' in alto. Rosso __CPM_NO_G3395 */
+function _g3395(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3395);}
 function _g2778(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2778);}
 function _g2777(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2777);}
 const _ANG2777=[0.4,1.2,0.75];/* con la mano inclinata di 49 gradi in avanti le ultime falangi pendono a piombo davanti al tessuto */
@@ -87880,7 +87882,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
       /* il presidente: la mano interna sulla spalla dell'eroe (sopra la spalla, poco dietro), dita verso il collo */
       const sp=B.upperarm_r.getWorldPosition(new T.Vector3());/* la spalla dell'eroe dal lato del presidente */sp.y+=0.08;sp.addScaledVector(fw,-0.04);
       if(_g2778()){/* [giro 2778 · PO-3005] il braccio passa DIETRO il collo dell'eroe (gomito indietro) e la mano si posa di piatto sull'altra spalla, dita verso il braccio: prima la mano era sepolta nella spalla e il polso piegato di 80 gradi */
-        const k=(typeof window!=='undefined'&&window.__CPM_K2778)||{x:0.092,z:-0.035,g:[-0.075,0.035],s:0.038,d:0.058};B.upperarm_r.getWorldPosition(sp);const M=[];E0.av.traverseVisible(o=>{if(o.isSkinnedMesh)M.push(o);});
+        const k=(typeof window!=='undefined'&&window.__CPM_K2778)||{x:0.092,z:-0.035,g:[-0.075,0.035],s:_g3395()?0.042:0.038,d:_g3395()?0.066:0.058};B.upperarm_r.getWorldPosition(sp);const M=[];E0.av.traverseVisible(o=>{if(o.isSkinnedMesh)M.push(o);});
         /* la quota vera della tuta sotto il polso e sotto le nocche: i vertici della spalla con le ossa applicate */
         const V=[],v=new T.Vector3();for(const o of M){const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){if(P.getY(i)<1.2)continue;v.fromBufferAttribute(P,i);o.boneTransform(i,v);v.applyMatrix4(o.matrixWorld);if(v.y<sp.y+0.14&&v.distanceTo(sp)<0.25)V.push(v.clone());}}
         const su=(x,z)=>{const o=sp.clone().addScaledVector(dx,x).addScaledVector(fw,z);let y=-9;for(const q of V)if(Math.hypot(q.x-o.x,q.z-o.z)<0.03&&q.y>y)y=q.y;o.y=y;return y>-9?o:null;};
