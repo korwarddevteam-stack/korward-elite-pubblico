@@ -32,7 +32,7 @@ const B = parseCasi(['P:Piazzato:wide' + PO, '62:1:wide', 'P:Piazzato:nat' + PO,
 const GOL = parseCasi(['P:Piazzato:gol' + PO, '1:0:gol', '9:0:gol', '11:0:gol', '3:0:gol', '90:0:gol'].join(','));
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 async function giro(casi, rosso) { const out = new Array(casi.length); let nx = 0;
-  await Promise.all(Array.from({ length: Math.min(PAR, casi.length) }, async () => { while (nx < casi.length) { const i = nx++; out[i] = await caso(b, port, casi[i], rosso, GLB); console.log(riga(out[i])); } })); return out; }
+  await Promise.all(Array.from({ length: Math.min(PAR, casi.length) }, async () => { while (nx < casi.length) { const i = nx++; out[i] = await caso(b, port, casi[i], rosso, GLB); if (!giud(out[i])) { console.log(`  ${casi[i].id}: non giudicato, una seconda volta`); out[i] = await caso(b, port, casi[i], rosso, GLB); }/* [giro 3305] runner lento */ console.log(riga(out[i])); } })); return out; }
 const giud = o => !o.err && o.out && o.fineOk && o.A.n >= 5;
 const fail = [];
 if (!SOLO || SOLO === 'A') { console.log(`\n── BRACCIO A · il gioco com'e' (verde) · ${A.length} tiri non-gol`);

@@ -41,6 +41,8 @@ async function scena(c, rosso) {
 let ok = true; const fin = [];
 for (const br of process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso']) {
   const L = await Promise.all(SCENE.map(c => scena(c, br === 'rosso')));
+  /* [giro 3305] una scena NON GIUDICATA (contatto non visto, runner lento) si rifa' una volta da sola, su pagina nuova; se resta non giudicata e' rosso come prima */
+  for (let k = 0; k < L.length; k++) if (L[k].err) { console.log(`  ${br} scena ${L[k].c}: non giudicata (${L[k].err}), la rifaccio`); L[k] = await scena(L[k].c, br === 'rosso'); }
   for (const o of L) console.log(`  ${br} scena ${o.c}: ` + (o.err ? 'NON GIUDICATA ' + o.err : `bacino minimo ${o.min.toFixed(2)} u · alla fine ${o.fine.toFixed(2)} · salita massima per passo ${o.sale.toFixed(3)}`));
   const giud = L.every(o => !o.err), buoni = L.filter(o => !o.err && o.min <= 0.35 && o.fine >= (o.c.endsWith('goal') ? 0.75 : 0.8) && o.sale <= 0.16).length, alti = L.filter(o => !o.err && o.min > 0.6).length;
   const v = giud && (br === 'verde' ? buoni === L.length : alti === L.length); ok = ok && v;

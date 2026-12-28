@@ -94,6 +94,8 @@ async function partita(modo, init, opz, nome) {
   await A.b.close(); A.srv.close();
   return { ...r, c, lm, velo, seq: seq166(r.ev || []) };
 }
+/* [giro 3305] le scene sono le stesse nelle due partite: sul runner lento durano 93 e 97 s su 138 e 255 e nascondono il risparmio */
+const scene166 = P => (P.fasi.hl_intro || 0) + (P.fasi.hl_move || 0) + (P.fasi.hl_choose || 0) + (P.fasi.hl_result || 0);
 const passo = P => ((P.fasi.playing || 0) / Math.max(1, P.minMax || 0));
 const sec = ms => (ms / 1000).toFixed(1) + ' s';
 const tempi = P => `partita ${sec(P.tPartita || 0)} · gioco fluido ${sec(P.fasi.playing || 0)} · scene ${sec((P.fasi.hl_intro || 0) + (P.fasi.hl_move || 0) + (P.fasi.hl_choose || 0) + (P.fasi.hl_result || 0))} · prepartita ${sec((P.fasi.matchday || 0) + (P.fasi.formations || 0) + (P.fasi.walkout || 0))}`;
@@ -119,7 +121,7 @@ const passiC = (P, eRosso) => {
   const pa = passo(P);
   return [
     { nome: '7 la partita e\' in modalita\' soli highlight e il velo copre il gioco fluido', ok: !!P.lm && P.lm.attiva === true && P.velo, info: `testimone ${JSON.stringify(P.lm)} · velo visto ${P.velo} · bottone «${P.bottone || ''}»` },
-    { nome: '8 gioco fluido saltato (<= 400 ms reali per minuto di gioco)', ok: (P.minMax || 0) >= 15 && pa <= 400 && !!P.g166 && P.g166.battiti > 100, info: `${pa.toFixed(0)} ms/minuto (minuto raggiunto ${P.minMax}) · lotto ${JSON.stringify(P.g166 ? { battiti: P.g166.battiti, lotti: P.g166.lotti, ms: Math.round(P.g166.ms) } : null)} · intera ${passo(intera).toFixed(0)} ms/minuto` },
+    { nome: '8 gioco fluido saltato (<= 400 ms reali per minuto di gioco, o meno di un terzo della partita intera)', ok: (P.minMax || 0) >= 15 && (pa <= 400 || pa < passo(intera) / 3)/* [giro 3305] sul runner lento il lotto costa 467 ms a minuto contro 1696: si guarda anche il rapporto sulla stessa macchina */ && !!P.g166 && P.g166.battiti > 100, info: `${pa.toFixed(0)} ms/minuto (minuto raggiunto ${P.minMax}) · lotto ${JSON.stringify(P.g166 ? { battiti: P.g166.battiti, lotti: P.g166.lotti, ms: Math.round(P.g166.ms) } : null)} · intera ${passo(intera).toFixed(0)} ms/minuto` },
     ...(eRosso ? [] : [
       { nome: '9 fischio finale oltre il 90\' con almeno una scena', ok: P.finita && P.minMax >= 90 && P.scene >= 1, info: `finita=${P.finita} · minuto ${P.minMax} · scene ${P.scene}${P.scene ? '' : ' · NON GIUDICATO'} · ${(P.note || []).join(' ')}` },
       { nome: '10 libro mastro e risultato identici alla partita intera', ok: giudicabile && div < 0 && intera.seq.length === P.seq.length && JSON.stringify(intera.score) === JSON.stringify(P.score) && !!P.score,
@@ -128,7 +130,7 @@ const passiC = (P, eRosso) => {
         info: `schermata finale ${(intera.finale || '').length} vs ${(P.finale || '').length} car., uguale ${intera.finale === P.finale} · voce ${JSON.stringify(P.c.voce || null).slice(0, 200)}` },
       { nome: '12 interviste uguali a quelle della partita intera, con lo stesso seme', ok: giudicabile && ivUguali(intera, P), info: ivInfo(intera, P) },
       { nome: `12b caso con intervista (sorpresa seedata, «${NOME_SORPRESA}»): chiesta in entrambe e uguale`, ok: interaS.finita && soloS.finita && (interaS.c.iv231 | 0) >= 1 && (soloS.c.iv231 | 0) >= 1 && ivUguali(interaS, soloS) && ivDi(interaS).si === true && (interaS.errs || []).length === 0 && (soloS.errs || []).length === 0, info: ivInfo(interaS, soloS) + ` · finite ${interaS.finita}/${soloS.finita} · minuto ${interaS.minMax}/${soloS.minMax}` },
-      { nome: '13 dura meno della meta\' della partita intera', ok: giudicabile && P.tPartita > 0 && P.tPartita < intera.tPartita * 0.5, info: `soli highlight: ${tempi(P)} || intera: ${tempi(intera)}` }]),
+      { nome: '13 dura meno della meta\' della partita intera, tolte le scene (che sono le stesse)', ok: giudicabile && P.tPartita > 0 && P.tPartita < intera.tPartita && (P.tPartita - scene166(P)) < (intera.tPartita - scene166(intera)) * 0.5, info: `soli highlight: ${tempi(P)} || intera: ${tempi(intera)}` }]),
     { nome: '  errori di pagina (partita)', ok: (P.errs || []).length === 0, info: JSON.stringify(P.errs || []) }];
 };
 const V = [...verdeB, ...passiC(solo, false)], R = [...rossoB, ...passiC(rosso, true)];
