@@ -1377,3 +1377,11 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Lasciato com'è.** Nel duello di testa l'avversario salta quando il pallone è partito: lo prescrive la regola del giro 343 (l'intervento parte al contatto).
 **Limiti.** Non girati gate completo, partita-vera, telefono.
 **Ripristino del 3471.** Nell'unione della 7.999.795 le due chiamate di `_attesa32` hanno perso l'argomento dell'esultanza: gambe-festa-3471 era rosso su main (guardia dopo il gol 0,32-0,40). Ora la funzione legge `S._esu3530`, scritto accanto al blocco 3472: niente argomenti da perdere. Dopo: 0.
+
+## Giro 3531 · PO-3758 — saltato l'uomo la camera resta dietro l'eroe
+**Richiesta** (Antonio, 27/12): «non far vedere spesso il viso dell'eroe, cura le scene 3d».
+**Misura** (film a passo fisso, seme 52, highlight normale). gi30: dopo il dribbling riuscito la camera supera l'eroe di 5-6 u e lo guarda in viso nel 56 % dei fotogrammi, porta fuori quadro. A fine corsa l'eroe supera il punto d'arrivo e torna indietro di 0,61-0,85 u, anche dopo un pallone recuperato (gi31, gi32).
+**Correzione** (src/12). Il finale «uomo saltato» usa la vista da dietro verso la porta, come gli altri finali normali (nei momenti decisivi resta com'era; la punizione conquistata pure). `_supera3531`: se il punto d'arrivo è già alle spalle e vicino, l'eroe si ferma dov'è.
+**Risultato.** Viso 0,56 → 0; passo indietro 0,85 → 0. **Guardiano** `dribbling-spalle-3531`, rosso `__CPM_NO_G3531`. `recupero-dietro-3158`: il braccio rosso spegne anche la regola nuova, soglie invariate.
+**Rossi già su main 795.** contrasto-1978 (gi155 coperto 0,3) e recupero-viso-2783 (braccio rosso cieco), stessi numeri.
+**Limiti.** dribbling-226 non finito in 580 s (scene giocate tutte verdi). Non girati gate completo, partita-vera, telefono.

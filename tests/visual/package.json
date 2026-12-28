@@ -2776,6 +2776,7 @@
     "festa-libera-3472": "node festa-libera-3472.mjs",
     "testa-scoperta-3529": "node testa-scoperta-3529.mjs",
     "guardia-finita-3530": "node guardia-finita-3530.mjs",
+    "dribbling-spalle-3531": "node dribbling-spalle-3531.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
