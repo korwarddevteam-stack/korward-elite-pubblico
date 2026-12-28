@@ -55617,6 +55617,12 @@ if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_LIB_REN
    prima per chi lo preferisce — la scelta resta in mano a chi gioca. __CPM_NO564 ripristina i 900 ms per la
    prova del rosso e per le sonde tarate sul mondo vecchio. */
 const GOCCIA899=2;/* [giro 899 PO-802] righe accodate dalla scheda che escono insieme: alla chiusura e poi a ogni minuto */
+/* [giro 3281 · PO-3508] FINO AL PRIMO HIGHLIGHT I MINUTI CORRONO A 2x ANCHE IN CARRIERA (o alla velocita' scelta, se piu' alta),
+   come gia' nel primo provino (giro 115). MISURATO (giro 3280, CPU 4x): dopo l'ingresso in campo il campo 2D restava 12-14 s prima del
+   primo highlight, di cui 9,5-13,6 s erano i minuti fino all'8' a 1,7 s l'uno; a 2x 15,1 -> 11,2 s su una pagina, la cronaca resta
+   leggibile (una riga ogni ~1,9 s). Mai per chi parte dalla panchina (entra a partita avviata). Rosso: window.__CPM_NO_G3281.
+   Guardiano ritmo-3281. */
+const _g3281=(ctx,prov,panca)=>{try{if(panca)return false;return !(typeof window!=='undefined'&&window.__CPM_NO_G3281);}catch(_e){return true;}};
 const MATCH_TICK_MS=(typeof window!=='undefined'&&window.__CPM_NO564)?900:1700;
 const MIN2986=2500,LENTI2986=5,PASSOL2986=400;/* [giro 2986] il campo fra due momenti si vede almeno 2,5 s; nei soli salienti i primi 5 minuti di ogni tratto durano 0,4 s l'uno */
 const _g2986=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2986);
@@ -61874,7 +61880,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const _specDeb175=(_M175,_ev175)=>{if(!_g175)return;try{
       if(phaseRef.current==='playing'&&(!stagedRef45.current||(typeof window!=='undefined'&&!!window.__CPM_NO_STACCO45))){const _st175=_M175.stato();_specchi898(_st175,_ev175);
         if(!_st175.scena&&_st175.poss.stato!=="volo")setBallPos(b=>({x:clamp(_st175.palla.x,0,100),y:clamp(_st175.palla.y,0,100)}));}}catch(_e175){}};
-    const _per115=Math.max(40,Math.round(MATCH_TICK_MS/_SUB898/((typeof window!=='undefined'&&window.__CPM_NO484)?1:((context==="trial"&&primoProvino&&(hlIdx|0)===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G115_22))?Math.max(2,matchSpeed||1):(matchSpeed||1)))));/* [giro 115] il periodo del battito, calcolato una volta (prima stava in coda al setInterval) */
+    const _per115=Math.max(40,Math.round(MATCH_TICK_MS/_SUB898/((typeof window!=='undefined'&&window.__CPM_NO484)?1:(((context==="trial"&&primoProvino&&!(typeof window!=='undefined'&&window.__CPM_NO_G115_22))||_g3281(context,primoProvino,benchStart))&&(hlIdx|0)===0?Math.max(2,matchSpeed||1):(matchSpeed||1)))));/* [giro 115] il periodo del battito, calcolato una volta (prima stava in coda al setInterval) */
     const _batt166=()=>{/* [giro 166] il battito ha un nome: lo chiama l'intervallo (partita intera) o il lotto (soli highlight) */
       /* [giro 712 PO-935 — UN BATTITO FUORI ORDINE NON ARRIVA AL MOTORE. Rosso __CPM_NO_G712]
          MISURATO (sonda-712, «Collaudo Salienti» seme 7300, partita intera con battute doppie, braccio rosso di battito-264): il battito
