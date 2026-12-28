@@ -8,7 +8,7 @@ async function braccio(rosso) {
   try {
     const page = await b.newPage({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     await installCdnRoutes(page);
-    await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_SOSP917 = 1; if (r) { window.__CPM_NO_G3326 = true; window.__CPM_NO_G3327 = true; } try { localStorage.setItem('cpm-v3', JSON.stringify(s)); localStorage.setItem('cpm-match-speed', '1'); } catch (_e) {} }, [base, rosso]);
+    await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_SOSP917 = 1; if (r) { window.__CPM_NO_G3326 = true; } try { localStorage.setItem('cpm-v3', JSON.stringify(s)); localStorage.setItem('cpm-match-speed', '1'); } catch (_e) {} }, [base, rosso]);
     const premi = r => page.evaluate(r => { const x = [...document.querySelectorAll('button')].find(q => q.offsetParent && !q.disabled && new RegExp(r, 'i').test((q.innerText || '').trim())); if (x) x.click(); return !!x; }, r);
     await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=1`, { waitUntil: 'load', timeout: 120000 });
     for (let k = 0; k < 60; k++) { if (await page.evaluate(() => !!document.querySelector('[data-cpm="prepartita23"]'))) break; await premi('^Continua') || await premi('^(Chiudi|Annulla|Salta|Rimanda a dopo|Avanti)') || await page.evaluate(() => { const x = document.querySelector('[data-cpm="gioca2794"]'); if (x) x.click(); }); await sleep(600); }
