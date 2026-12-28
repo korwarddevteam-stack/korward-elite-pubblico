@@ -581,6 +581,19 @@ const CHIAVI3295C=[
   {f:0.86,o:{thigh_r:{R:14,U:-26},calf_r:{R:-4},foot_r:{U:-22},spine_02:{R:-4},upperarm_l:{F:15},upperarm_r:{F:-10}}},
   {f:1.00,o:{thigh_r:{R:30,U:-26},calf_r:{R:-8},foot_r:{U:-20},spine_02:{R:-2},upperarm_l:{F:12},upperarm_r:{F:-8}}},
   {f:2.00,o:{thigh_r:{R:28,U:-20},calf_r:{R:-8},foot_r:{U:-14}}}];
+/* [giro 3296 PO-3523, rosso __CPM_NO_G3296, guardiano frustata-testa-3296] IL COLPO DI TESTA HA LA FRUSTATA. La clip `header` colpisce col busto
+   all'indietro (13 gradi), le braccia tese davanti e le gambe diritte, e dopo il colpo resta cosi'. Tabella sopra la stessa clip, fase 1 = contatto
+   (0,79 s, _TC342): la schiena si arca e le gambe si piegano dietro, il busto scatta in avanti sul pallone, le braccia si aprono e scendono. */
+const UH3296=0.79;
+const CHIAVI3296=[
+  {f:0.00},
+  {f:0.35,o:{upperarm_l:{R:-20,F:8},upperarm_r:{R:-20,F:-8}}},
+  {f:0.55,o:{thigh_l:{R:-4},thigh_r:{R:-5},calf_l:{R:-8},calf_r:{R:-12},upperarm_l:{R:-22,F:24},upperarm_r:{R:-22,F:-24}}},
+  {f:0.80,o:{spine_02:{R:10},head:{R:4},thigh_l:{R:-26},thigh_r:{R:-30},calf_l:{R:-42},calf_r:{R:-55},upperarm_l:{R:-20,F:40},upperarm_r:{R:-20,F:-40}}},
+  {f:1.00,o:{spine_02:{R:-24},head:{R:-6},thigh_l:{R:-6},thigh_r:{R:-12},calf_l:{R:-30},calf_r:{R:-45},upperarm_l:{R:-65,F:35},upperarm_r:{R:-65,F:-35}}},
+  {f:1.18,o:{spine_02:{R:-30},head:{R:-4},thigh_l:{R:10},thigh_r:{R:4},calf_l:{R:-18},calf_r:{R:-28},upperarm_l:{R:-85,F:28},upperarm_r:{R:-85,F:-28}}},
+  {f:1.50,o:{spine_02:{R:-12},upperarm_l:{R:-60,F:18},upperarm_r:{R:-60,F:-18}}},
+  {f:2.00,o:{spine_02:{R:-4},upperarm_l:{R:-25,F:6},upperarm_r:{R:-25,F:-6}}}];
 const PASSI576=(typeof window!=='undefined'&&window.__CPM_NO_G3295)?{shortPass:['corto576',CHIAVI576C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]}:{pass:['pass3295',CHIAVI3295P],shortPass:['corto576',CHIAVI3295C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]};
 const UC576={pass:0.96,strike:0.33};/* contatto della base: `pass` CONTATTO_CLIP u 0,96 · tiro in corsa _C34 0,43 s su 1,30 */
 function _fasi576(K,uc){return K.map(c=>({u:c.f<=1?c.f*uc:uc+(c.f-1)*(1-uc),o:c.o}));}
@@ -2047,6 +2060,17 @@ const CHIAVI582={
   put(A[2],{pelvis:{U:-6},spine_01:{R:-6},spine_02:{R:-12},spine_03:{R:-5},thigh_r:{R:36},calf_r:{R:-10},foot_r:{R:-10},thigh_l:{R:-16},calf_l:{R:-28},foot_l:{R:10}});
   put(A[3],{pelvis:{U:-5},spine_01:{R:-5},spine_02:{R:-11},spine_03:{R:-4},thigh_r:{R:34},calf_r:{R:-10},foot_r:{R:-8},thigh_l:{R:-14},calf_l:{R:-26},foot_l:{R:9}});
   try{window.__CPM_G2530=1;}catch(_e){}})();
+/* [giro 3297 PO-3524, rosso __CPM_NO_G3297, guardiano guardia-contrasto-3297] PRIMA DEL CONTRASTO IL DIFENSORE SI ABBASSA, DOPO SI RIALZA SUBITO. MISURATO (partite vere, semi 458 hl 3, 459 hl 1 e
+   461 hl 2, corpi accesi): per 0,3-0,45 s dopo la scelta l'eroe restava dritto (bacino a 0,98), poi si apriva di colpo e teneva la posa larga quasi immobile per 0,4-0,5 s. Ora i sei interventi in piedi
+   cominciano dalla guardia (ginocchia piegate, busto avanti, braccia larghe), la posa del contatto si tiene la meta' e il rialzo porta gia' avanti la gamba dietro. Il contatto resta allo stesso istante. */
+(function _guardia3297(){if(typeof window!=='undefined'&&window.__CPM_NO_G3297)return;
+  const G={spine_01:{R:-15},spine_02:{R:-20},spine_03:{R:-6},neck_01:{R:18},thigh_l:{R:28,F:-5},calf_l:{R:-54},foot_l:{R:26},thigh_r:{R:24,F:5},calf_r:{R:-50},foot_r:{R:26},upperarm_l:{F:26,R:10},upperarm_r:{F:-24,R:10},lowerarm_l:{R:34},lowerarm_r:{R:34}};
+  for(const k of ['contrasto','chiusura','anticipo','spalla','corto','allungo']){const A=CHIAVI582[k];if(!A||A.length!==6)continue;
+    const c=A[1],o={};for(const b in G){o[b]={};const x=c.o[b]||{};for(const e of ['R','F','U']){const v=(G[b][e]||0)*0.85+(x[e]||0)*0.3;if(v)o[b][e]=v;}}
+    c.u=0.24;c.o=o;A.splice(1,0,{u:0.11,o:G});
+    A[4].u=0.53;const r={},P=A[4].o;for(const b in P){r[b]={};for(const e in P[b])r[b][e]=P[b][e]*0.5;}
+    r.spine_01={R:-8};r.spine_02={R:-16};r.thigh_l={R:24};r.calf_l={R:-44};r.foot_l={R:14};A[5]={u:0.72,o:r};A.splice(6,0,{u:0.87,o:{spine_02:{R:-6},thigh_l:{R:16},calf_l:{R:-26},thigh_r:{R:-4},calf_r:{R:-10},upperarm_l:{F:10},upperarm_r:{F:-10},lowerarm_l:{R:20},lowerarm_r:{R:20}}});}
+  try{window.__CPM_G3297=1;}catch(_e){}})();
 /* [giro 1697 PO-1924 — stessa richiesta di Antonio sulle braccia] MISURATO (corpo in campo, banco): nella chiamata ai compagni
    (chiamata582, base corsetta) il braccio alzato si portava dietro l'oscillazione della corsa: il gomito del braccio in alto passava da
    54 a 100-112 gradi e ritorno a ogni passo, cioe' l'avambraccio sventolava sopra la testa e a tratti finiva dietro la nuca. Le chiavi
@@ -6781,6 +6805,9 @@ function ThreeMatchView(props){
         /* [giro 587 PO-759] la rabona: tabella CHIAVI587 con la funzione dei passaggi (_passo576) su `pass` (sinistro) e `pass~m` (destro), come il cross
            del giro 576; il piede dell'eroe sceglie fra le due (_PIEDE_CLIP31). Senza le basi o col rosso __CPM_NO_G587 non c'e' (la variante torna al cross). */
         yield 1;out.rabona=null;yield 1;if(av._gVar&&_mxG2167.length&&!(typeof window!=='undefined'&&window.__CPM_NO_G587)){try{const _pb=_clip1(map.pass),_pm=_mxG2167.find(x=>x&&x.name==='pass~m');if(_pb&&_pm){const _rt=av.mx.getRoot();if(!_pb._rb587)_pb._rb587={L:_rabona587(_pb,_rt,-1),R:_rabona587(_pm,_rt,1)};const _mk587=c=>{if(!c)return null;const a=av.mx.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.setEffectiveWeight(0);return a;};const aL=_mk587(_pb._rb587.L),aR=_mk587(_pb._rb587.R);if(aL&&aR){out.rabona=aL;av._gVar.rabona=[aL,aR];}}}catch(_e587){}}
+        /* [giro 3296 PO-3523] il colpo di testa con la frustata, sopra la stessa clip (una volta per clip di base) */
+        yield 1;if(out.header&&!(typeof window!=='undefined'&&window.__CPM_NO_G3296)){try{const _hb=_clip1(map.header);if(_hb&&_hb.duration>UH3296){if(!_hb._te3296)_hb._te3296=_passo576(_hb,av.mx.getRoot(),1,'testa3296',CHIAVI3296,UH3296/_hb.duration);const c=_hb._te3296;
+          if(c){const a=av.mx.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.setEffectiveWeight(0);out.header=a;}}}catch(_e3296){}}
         yield 1;try{const M=(window.__CPM_MKG23=window.__CPM_MKG23||{chiamate:0,conVarianti:0,clip:0});M.chiamate++;M.clip=_mxG2167.length;if(av._gVar&&Object.keys(av._gVar).length)M.conVarianti++;}catch(_e){}};
       /* [giro 1550 · PO-1777] la preparazione dei gesti di un corpo e' un generatore: fra un blocco e l'altro (yield) _drena720a puo' cedere il filo al tocco. Qui la forma di sempre, tutto in un colpo: stessi passi, stesso ordine, stesso risultato. */
       const _mkGestures=(av,map)=>{const _g=_mkGesturesG1550(av,map);let _r=_g.next();while(!_r.done)_r=_g.next();return _r.value;};
@@ -22566,7 +22593,7 @@ sr.current._c1272v=true;
            if(_CPM_TEST&&Array.isArray(window.__CPM_G2636)){const hA=(glbAvatars||[]).find(a=>a&&a.proc===hero),yw=hA?(typeof _yaw650==='function'?_yaw650(hA):null)??hA.root.rotation.y:hero.rotation.y;window.__CPM_G2636.push([P.hlSitKey,+O9.t.toFixed(2),C78?1:0,+_d9(yw-Math.atan2(camera.position.x-hero.position.x,camera.position.z-hero.position.z)).toFixed(2)]);}/* testimone: angolo fra il davanti dell'eroe e la camera (0 = viso, 3,14 = schiena) */
            if(O9.tg===1){O9.th=O9.psi+O9.off+(O9.off>0?0.35:-0.35);O9.r=R9+1.6;O9.y=Y9+0.5;}/* dopo il nero si parte gia' davanti all'eroe, con un carrello corto */
            if(_CPM_TEST&&Array.isArray(window.__CPM_W2783)&&_at9===0){const v=(glbAvatars||[]).find(a=>a&&a.proc===hero);if(v&&typeof _yaw650==='function')window.__CPM_W2783.push([P.hlSitKey,+Math.abs(_d9(O9.th-_yaw650(v))).toFixed(2),+O9.th.toFixed(3),O9.c78?1:0]);}/* testimone (giro 2783): angolo fra camera e viso dell'eroe (0 = davanti), giro della camera, fase del contrasto */
-          const d=_d9(O9.psi+O9.off-O9.th);O9.v=Math.min(O9.v+dt*(_no9(1979)?7:C78&&!_no9(2491)?16/* [giro 2491] chi copre l'eroe nel contrasto si aggira subito */:5),_at9?Math.min(_no9(1979)?2.8:2,24/O9.r):_no9(1979)?2.8:2/* [giro 1979] girava a 150-170 gradi al secondo: una frustata */,Math.abs(d)*4);O9.th+=Math.sign(d)*Math.min(Math.abs(d),O9.v*dt*(C78||O9.tg||_no9(2277)?1:Math.min(1,Math.max(0,(O9.t-0.1)/0.5))))/* [giro 2277] prima lo sguardo torna sull'eroe, poi la camera gli gira attorno: insieme facevano 190 gradi al secondo (partita vera seme 23) */;
+          const d=_d9(O9.psi+O9.off-O9.th);O9.v=Math.min(O9.v+dt*(_no9(1979)?7:C78&&!_no9(2491)?16/* [giro 2491] chi copre l'eroe nel contrasto si aggira subito */:_p93>2&&!_no9(3297)?9:5),_at9?Math.min(_no9(1979)?2.8:2,24/O9.r):_no9(1979)?2.8:_p93>2&&!_no9(3297)?2.4/* [giro 3297] col pallone alle spalle dell'eroe il giro comincia prima ed e' un poco piu' svelto: il pallone restava fuori quadro fino a 2,2 s (banco gi155 az.0) */:2/* [giro 1979] girava a 150-170 gradi al secondo: una frustata */,Math.abs(d)*4);O9.th+=Math.sign(d)*Math.min(Math.abs(d),O9.v*dt*(C78||O9.tg||_no9(2277)?1:_p93>2&&!_no9(3297)?Math.min(1,O9.t/0.35):Math.min(1,Math.max(0,(O9.t-0.1)/0.5))))/* [giro 2277] prima lo sguardo torna sull'eroe, poi la camera gli gira attorno: insieme facevano 190 gradi al secondo (partita vera seme 23) */;
            const e=Math.min(1,dt*2.6);O9.r+=(R9-O9.r)*(_g40?Math.min(1,dt*6):e);O9.y+=(Math.max(Y9,Y9+(6-O9.r)*1.6)-O9.y)*e;
            const u=O9.tg?1:Math.min(1,O9.t/0.35),w=u*u*(3-2*u),hx=hero.position.x+O9.vx*0.12+_mx78,hz=hero.position.z+O9.vz*0.12+_mz78;O9.psi=_psi78;
            const _z35=clamp(hz+Math.cos(O9.th)*O9.r,-33,33),_q35=clamp((Math.abs(_z35)-6)/3,0,1),_m35=_no9(2135)?52:46.6+5.4*_q35*_q35*(3-2*_q35);tPx+=(clamp(hx+Math.sin(O9.th)*O9.r,-_m35,_m35)-tPx)*w;tPz+=(_z35-tPz)*w;tPy+=(O9.y-tPy)*w;tLx+=(hx-tLx)*w;tLz+=(hz-tLz)*w;
