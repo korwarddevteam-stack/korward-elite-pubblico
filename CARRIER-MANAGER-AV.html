@@ -25236,6 +25236,8 @@ function _raro1031(L,s,w,chi,campione){try{if(typeof window!=='undefined'&&windo
   const h=(typeof hashStr==='function'?hashStr:(x=>{let k=5381;for(let i=0;i<x.length;i++)k=((k<<5)+k)^x.charCodeAt(i)>>>0;return k>>>0;}))('maglia1031|'+s+'|'+w+'|'+String(chi||''));
   return (h%100)<(campione?50:34);}catch(_e){return true;}}
 function _g1031(){try{return _g1025()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1031);}catch(_e){return false;}}
+/* [giro 3323 · PO-3550, Antonio 28/12 «Migliora l'abbraccio, sembrano manichini»] rosso __CPM_NO_G3323 = abbraccio del giro 1580 */
+function _g3323(){try{return _g1031()&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3323||window.__CPM_NO_G1580/* il rosso A di braccia-1580 = bersagli del giro 1031 */));}catch(_e){return false;}}
 if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031))){
   const _st=JSON.parse(JSON.stringify(CHIAVI868.stretta868[CHIAVI868.stretta868.length-1].o||{}));
   CHIAVI868.togli868=[{u:0,o:_st},
@@ -25263,6 +25265,29 @@ if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031)
     {u:0.30,o:{upperarm_r:{R:80,F:-10},lowerarm_r:{R:56},upperarm_l:{R:46,F:12},lowerarm_l:{R:66},spine_01:{R:-8},spine_02:{R:-10,F:-6,U:-5},spine_03:{R:-6,F:-4},head:{R:4,F:-12,U:30}}},
     {u:1.00,o:{upperarm_r:{R:80,F:-10},lowerarm_r:{R:58},upperarm_l:{R:46,F:12},lowerarm_l:{R:66},spine_01:{R:-8},spine_02:{R:-10,F:-6,U:-5},spine_03:{R:-6,F:-4},head:{R:4,F:-12,U:30}}}];/* [giro 1031, 18:48] busto quasi dritto come nel 1025: si abbraccia stando vicini, non piegandosi */
   CHIAVI868.fermi868=[{u:0},{u:1}];/* la posa ferma dei gesti, gambe comprese: davanti alla stretta e dopo l'abbraccio */}
+/* [giro 3323 · PO-3550, Antonio 28/12 «Migliora l'abbraccio, sembrano manichini»] IL CORPO DELL'ABBRACCIO VIVE NELLA CLIP. MISURATO sulle
+   foto da quattro lati: busti dritti come assi, teste dritte una contro l'altra, nessun movimento per un secondo intero (petti a 0,35 u,
+   teste a 0,27). Una posa scritta dopo il mixer su busto e testa non teneva (la vita del corpo la ripassa e la rotazione si sommava: teste
+   che andavano avanti e indietro di 10 cm in 0,2 s), quindi la posa e' nelle chiavi, come ogni gesto della scena: ci si viene incontro col
+   busto (si piega dall'anca, non da tutto il corpo), la testa gira alla propria sinistra e passa accanto a quella dell'altro, appena chinata;
+   poi i due dondolano insieme da una parte e dall'altra (stesso gesto, quindi stesso verso nel mondo) e al congedo il busto torna su.
+   Durata della clip 2,4 s: u 0,10 = 0,24 s. Le braccia le portano a destinazione _abbraccio1025 e il giro 3323 (bersagli dalle spalle). */
+if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031||window.__CPM_NO_G3323))){
+  const _i3323=JSON.parse(JSON.stringify(CHIAVI868.indossa868[CHIAVI868.indossa868.length-1].o||{}));
+  /* al distacco (t 8,0-8,3 = u 0,58-0,71) il peso della presa scende a zero: le braccia della clip devono essere GIA' lungo i fianchi, o al rilascio
+     restano quelle alzate dell'abbraccio e le mani salgono davanti ai visi (misurato a 8,5 s nel filmato v5) */
+  const _br3323={};/* braccia lungo i fianchi (fermi868 = zero), gomiti appena piegati */
+  const _b3323=(sp1,sp2,sp3,nU,hU,hR,hF,sF,sU)=>({upperarm_r:{R:74,F:-14},lowerarm_r:{R:62},upperarm_l:{R:42,F:16},lowerarm_l:{R:70},
+    spine_01:{R:sp1*0.85},spine_02:{R:sp2*0.85,F:sF,U:sU},spine_03:{R:sp3*0.85},neck_01:{U:nU*1.3,R:Math.max(0,hR)},head:{U:hU*1.4,R:hR,F:hF*0.6}});/* inclinata poco di lato: le due teste restano a >= 0,2 u (scambio-1025: 0,197 a F pieno, 0,195 a F x1,35) *//* busto chino dall'anca, ma lo sguardo resta all'orizzonte: collo e testa ripagano la piega (R positivo = mento su) */
+  CHIAVI868.abbraccio868=[{u:0,o:_i3323},
+    {u:0.10,o:{upperarm_r:{R:34,F:-10},lowerarm_r:{R:78},upperarm_l:{R:26,F:10},lowerarm_l:{R:74},spine_01:{R:-4},head:{U:8}}},/* ci si viene incontro coi gomiti piegati e le mani all'altezza del petto (a braccia aperte era una T, giudizio cieco del 28/12) *//* le braccia si aprono avanti */
+    {u:0.24,o:_b3323(-9,-8,-4,10,20,8,-6,0,-3)},/* ci si viene incontro: busto dall'anca, la testa comincia a girare */
+    {u:0.36,o:_b3323(-11,-9,-5,14,24,11,-9,-4,-6)},/* stretti: testa di lato accanto a quella dell'altro, appena chinata */
+    {u:0.48,o:_b3323(-11,-9,-5,15,25,10,-10,3,-1)},/* dondolio */
+    {u:0.60,o:_b3323(-11,-10,-5,14,24,11,-9,-5,-7)},
+    {u:0.62,o:Object.assign(_b3323(-10,-9,-5,13,22,10,-8,-3,-5),{upperarm_r:{R:40,F:-12},lowerarm_r:{R:40},upperarm_l:{R:30,F:12},lowerarm_l:{R:42}})},
+    {u:0.67,o:Object.assign(_b3323(-7,-6,-3,9,15,6,-5,-1,-3),_br3323)},/* si scioglie: braccia gia' giu' (quelle della fine dell'infilata), il busto torna su */
+    {u:1.00,o:Object.assign(_b3323(-3,-2,-1,4,6,2,-2,0,-1),_br3323)}];}
 Object.assign(CHIAVI577,CHIAVI868);
 /* [giro 1406 PO-1633] LA SCIVOLATA SULLE GINOCCHIA. «knee_slide» non aveva clip: col corpo acceso l'eroe correva e poi restava in piedi
    fermo (la quota -0,35 del corpo procedurale non arriva al corpo: la sua radice non scende mai sotto zero, src/12 ~17080). Qui la posa:
@@ -25607,17 +25632,17 @@ function _gamba1031(root,lato){if(!root)return null;const u=root.userData||(root
   root.traverse(o=>{if(R||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const B={vis:o};for(const b of o.skeleton.bones){if(b.name==='thigh_'+lato)B.U=b;else if(b.name==='calf_'+lato)B.F=b;else if(b.name==='foot_'+lato)B.H=b;else if(b.name==='pelvis')B.P=b;}
     if(B.U&&B.F&&B.H&&B.F.parent===B.U&&B.H.parent===B.F)R=B;});_nc2168(u,K,R);return R;}
 let _wg1031=null;
-function _gambe1031(root,dx,dz){try{if(!root)return 0;const T=THREE;const W=_wg1031||(_wg1031={t:new T.Vector3(),fq:new T.Quaternion(),pq:new T.Quaternion()});let k=0;const fermo=!(Math.abs(dx)+Math.abs(dz)>1e-4);
-  {const B0=_gamba1031(root,'l');const P=B0&&B0.P;if(P&&P.parent&&!fermo){/* la gamba tesa non arriva: sporgendosi il bacino scende (4,5 cm a 14 cm di sporgenza), le ginocchia si piegano appena */const up=P.userData;(up.p1031i||(up.p1031i=new T.Vector3())).copy(P.position);P.parent.updateWorldMatrix(true,false);P.getWorldPosition(W.t);W.t.y-=0.045*Math.min(1,Math.hypot(dx,dz)/0.14);P.parent.worldToLocal(W.t);P.position.copy(W.t);P.updateMatrixWorld(true);(up.p1031o||(up.p1031o=new T.Vector3())).copy(P.position);}}/* da fermo si annota dove sta il piede; sporgendosi lo si tiene li' (la radice disegnata puo' seguire il corpo con un fotogramma di ritardo: misurato 2,9 mm col calcolo dallo spostamento) */
+function _gambe1031(root,dx,dz,pas){try{/* [giro 3323] pas = {r:{x,y},cala}: il piede destro fa un passo verso l'altro (x nel mondo, y alzata), cala riduce l'abbassarsi del bacino */if(!root)return 0;const T=THREE;const W=_wg1031||(_wg1031={t:new T.Vector3(),fq:new T.Quaternion(),pq:new T.Quaternion()});let k=0;const fermo=!(Math.abs(dx)+Math.abs(dz)>1e-4);
+  {const B0=_gamba1031(root,'l');const P=B0&&B0.P;if(P&&P.parent&&!fermo){/* la gamba tesa non arriva: sporgendosi il bacino scende (4,5 cm a 14 cm di sporgenza), le ginocchia si piegano appena */const up=P.userData;(up.p1031i||(up.p1031i=new T.Vector3())).copy(P.position);P.parent.updateWorldMatrix(true,false);P.getWorldPosition(W.t);W.t.y-=0.045*Math.min(1,Math.hypot(dx,dz)/0.14)*(pas&&pas.cala!=null?pas.cala:1);P.parent.worldToLocal(W.t);P.position.copy(W.t);P.updateMatrixWorld(true);(up.p1031o||(up.p1031o=new T.Vector3())).copy(P.position);}}/* da fermo si annota dove sta il piede; sporgendosi lo si tiene li' (la radice disegnata puo' seguire il corpo con un fotogramma di ritardo: misurato 2,9 mm col calcolo dallo spostamento) */
   for(const l of ['l','r']){const B=_gamba1031(root,l);if(!B)continue;B.U.parent.updateWorldMatrix(true,true);const uh=B.H.userData;(uh.q1031gi||(uh.q1031gi=new T.Quaternion())).copy(B.H.quaternion);
     if(fermo||!uh.p1031){B.H.updateWorldMatrix(true,false);(uh.p1031||(uh.p1031=new T.Vector3())).setFromMatrixPosition(B.H.matrixWorld);B.H.getWorldQuaternion(uh.r1031||(uh.r1031=new T.Quaternion()));if(fermo){uh.q1031go=null;continue;}}
-    W.t.copy(uh.p1031);W.fq.copy(uh.r1031);
+    W.t.copy(uh.p1031);W.fq.copy(uh.r1031);if(pas&&pas[l]){W.t.x+=pas[l].x;W.t.y+=pas[l].y;}
     if(_ik1025(B,W.t,1)){k++;for(const b of [B.U,B.F]){const u=b.userData;(u.q1031gi||(u.q1031gi=new T.Quaternion())).copy(u.q1025i);}for(let it=0;it<30;it++)for(const b of [B.F,B.U]){/* una passata dell'IK lascia 2-5 mm (misurato, ossa con scala non uniforme): rifinitura ciclica nello spazio del genitore */const W2=_wg1031;const pa=b.parent;B.H.getWorldPosition(W2.b||(W2.b=new T.Vector3()));pa.worldToLocal(W2.b).sub(b.position);(W2.c||(W2.c=new T.Vector3())).copy(W.t);pa.worldToLocal(W2.c).sub(b.position);if(W2.b.lengthSq()<1e-12||W2.c.lengthSq()<1e-12)continue;(W2.q||(W2.q=new T.Quaternion())).setFromUnitVectors(W2.b.normalize(),W2.c.normalize());b.quaternion.premultiply(W2.q);b.updateMatrixWorld(true);}for(const b of [B.U,B.F]){const u=b.userData;(u.q1031go||(u.q1031go=new T.Quaternion())).copy(b.quaternion);u.q1025o=null;}}
     B.F.getWorldQuaternion(W.pq);B.H.quaternion.copy(W.pq.invert().multiply(W.fq));B.H.updateMatrixWorld(true);(uh.q1031go||(uh.q1031go=new T.Quaternion())).copy(B.H.quaternion);}
   return k;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1031=String(_e&&_e.message||_e);}catch(_e2){}return 0;}}
 function _disG1031(root){try{if(!root||!root.userData)return;{const B0=root.userData.g1031l,P=B0&&B0.P;if(P){const u=P.userData;if(u.p1031o){if(P.position.equals(u.p1031o))P.position.copy(u.p1031i);u.p1031o=null;}}}for(const K of ['g1031l','g1031r']){const B=root.userData[K];if(!B)continue;for(const b of [B.H,B.F,B.U]){const u=b.userData;if(u.q1031go){if(b.quaternion.equals(u.q1031go))b.quaternion.copy(u.q1031gi);u.q1031go=null;}}}}catch(_e){}}
 /* A abbraccia B: rA/rB radici disegnate, w peso, t tempo di scena (pacche) */
-function _abbraccio1025(rA,rB,w,t,ry,basso,mix){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
+function _abbraccio1025(rA,rB,w,t,ry,basso,mix,sc){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
   const b=PB.pe.getWorldPosition(new T.Vector3());const n=new T.Vector3(Math.sin(ry),0,Math.cos(ry));/* dove guarda A (la schiena di B sta oltre il suo petto lungo questa retta) */
   const dx=new T.Vector3(-n.z,0,n.x);/* destra di A: guardando +x la destra e' +z */
   const pat=(t>7.35&&t<8.05)?0.035*Math.max(0,Math.sin((t-7.35)/0.35*Math.PI*2)):0;
@@ -25632,6 +25657,24 @@ function _abbraccio1025(rA,rB,w,t,ry,basso,mix){try{const T=THREE,PB=_ossa1025(r
      fuori, sotto la sua ascella. Rosso __CPM_NO_G1580: bersagli e gomiti del giro 1031. */
   let pR=_n31,pL=_n31;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1580)){tR.copy(b).addScaledVector(n,0.10).addScaledVector(dx,0.13);tR.y+=0.05+pat;tL.copy(b).addScaledVector(n,0.09).addScaledVector(dx,-0.15);tL.y-=0.10;
     pR=new T.Vector3(0,1,0).addScaledVector(dx,0.7);pL=new T.Vector3(0,-0.6,0).addScaledVector(dx,-1);}
+  /* [giro 3323 · PO-3550] L'ABBRACCIO DI DUE CHE SI RISPETTANO. MISURATO (sonda abbraccio-3323-foto, quattro viste): la destra andava sulla
+     scapola sinistra dell'altro a 5 cm SOPRA il suo petto col gomito spinto in alto e in fuori (polo del giro 1580): gomito sopra la testa,
+     avambraccio a uncino attorno al collo («presa al collo»); la sinistra restava di lato al fianco col gomito largo (ali). Ora i bersagli
+     nascono dalle SPALLE disegnate dell'altro: la destra scavalca la sua spalla sinistra (gomito appena sopra e fuori di lei, non piu' su)
+     e scende sulla parte alta della schiena, fra spalla e colonna; la sinistra passa sotto il suo braccio destro (gomito basso, vicino al
+     fianco) e si posa a meta' schiena vicino alla colonna. Le pacche staccano la mano DALLA SCHIENA (indietro), non in alto. */
+  let M3323=null;if(sc&&_g3323()){const SL=_braccio1025(rB,'l'),SR=_braccio1025(rB,'r');const sl=SL&&SL.U.getWorldPosition(new T.Vector3()),srr=SR&&SR.U.getWorldPosition(new T.Vector3());
+    const BAr=_braccio1025(rA,'r'),BAl=_braccio1025(rA,'l');const ar=BAr&&BAr.U.getWorldPosition(new T.Vector3()),al=BAl&&BAl.U.getWorldPosition(new T.Vector3());
+    if(sl&&srr&&ar&&al){const su=new T.Vector3(0,1,0),p2=(t>7.45&&t<8.05)?0.025*Math.max(0,Math.sin((t-7.45)/0.3*Math.PI*2)):0;
+      /* la mano e' un palmo, non un polso: si sceglie dove posare il PALMO (sulla schiena dell'altro) e da che parte puntano le dita, il polso sta 8 cm prima */
+      const DR=new T.Vector3().addScaledVector(dx,-0.7).addScaledVector(su,-0.6).normalize(),DL=new T.Vector3().addScaledVector(dx,0.8).addScaledVector(su,0.45).normalize();
+      const PR=b.clone().lerp(sl,0.4).addScaledVector(n,0.105);PR.y=sl.y-0.11;/* giudizio cieco: la mano sopra la spalla «galleggia oltre la schiena» e il braccio e' troppo orizzontale: piu' bassa e appoggiata */const PL=b.clone().lerp(srr,0.15).addScaledVector(n,0.13);PL.y=b.y-0.13;
+      tR.copy(PR).addScaledVector(DR,-0.08).addScaledVector(n,0.02+p2);tL.copy(PL).addScaledVector(DL,-0.08).addScaledVector(n,0.02);
+      /* sciogliersi: prima di lasciare le mani scivolano sui fianchi dell'altro verso di se' (non gli passano dentro), poi il peso cala */
+      {const x=Math.max(0,Math.min(1,(t-7.9)/0.3)),r=x*x*(3-2*x);if(r>0){tR.addScaledVector(dx,0.10*r).addScaledVector(n,-0.16*r);tR.y-=0.10*r;tL.addScaledVector(dx,-0.10*r).addScaledVector(n,-0.16*r);tL.y-=0.02*r;}}
+      const eR=sl.clone().addScaledVector(dx,0.07).addScaledVector(n,-0.02);eR.y+=0.03;pR=eR.sub(ar);
+      const eL=srr.clone().addScaledVector(dx,-0.04).addScaledVector(n,-0.10);eL.y-=0.24;pL=eL.sub(al);
+      M3323={DR,DL,N:n.clone().negate()};}}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
   let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}
   /* [giro 2376 PO-2603, rosso __CPM_NO_G2376, guardiano abbraccio-2376] NEL CORO IL BRACCIO ENTRA NELL'ABBRACCIO SENZA SCATTO. MISURATO (partita vera seme 605
@@ -25640,7 +25683,18 @@ function _abbraccio1025(rA,rB,w,t,ry,basso,mix){try{const T=THREE,PB=_ossa1025(r
      anche col bersaglio quasi sulla mano della clip. Col coro (mix) l'IK si risolve a bersaglio pieno e omero e avambraccio si mescolano per rotazione
      dalla posa della clip a quella dell'IK col peso: a peso piccolo il braccio e' quello della clip. Lo scambio di maglia resta com'era. */
   if(mix&&!(typeof window!=='undefined'&&window.__CPM_NO_G2376)){const mx=(B,tg,p)=>{if(!_ik1025(B,tg,1,p))return false;const s=Math.max(0,Math.min(1,w)),e=s*s*(3-2*s);for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;if(!u.q1025o)u.q1025o=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(u.q1025o,e);u.q1025o.copy(b.quaternion);}B.U.updateMatrixWorld(true);return true;};if(mx(BR,tR,pR))k++;if(mx(BL,tL,pL))k++;return k;}
-  if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;return k;}catch(_e){return 0;}}
+  if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;
+  if(M3323){_mano3323(rA,'r',BR,M3323.DR,M3323.N,w);_mano3323(rA,'l',BL,M3323.DL,M3323.N,w);}return k;}catch(_e){return 0;}}
+/* [giro 3323] il palmo si posa sulla schiena dell'altro: dita lungo la schiena, palmo verso di lei, dita appena piegate (non un pugno).
+   Scrive mano e dita (si disfano in testa al fotogramma, _dis3323) e la torsione dell'avambraccio (rientra nel disfare di _dis1025). */
+function _mano3323(root,l,B,D,N,w){try{if(!B||!(w>0.02)||typeof _palmo2583!=='function')return 0;const M=_ossaMano1711(root,l);if(!M)return 0;const T=THREE;
+  if(!_t2583)_t2583={a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),n:new T.Vector3(),d1:new T.Vector3(),d2:new T.Vector3(),x:new T.Vector3(),f:new T.Vector3(),u:new T.Vector3(0,1,0),D:new T.Vector3(),N:new T.Vector3(),P:new T.Vector3(),W:new T.Vector3(),S:new T.Vector3(),J:new T.Vector3(),L:new T.Vector3(),dr:new T.Vector3(),dn:new T.Vector3(),q:new T.Quaternion(),qr:new T.Quaternion(),qt:new T.Quaternion(),pw:new T.Quaternion(),g:new T.Quaternion(),h:new T.Quaternion(),m1:new T.Matrix4(),m2:new T.Matrix4()};
+  const L=[M.H].concat(...M.dita,M.pol);const u=root.userData,K='s3323'+l;const S=u[K]&&u[K].L===L?u[K]:(u[K]={L,i:L.map(()=>new T.Quaternion()),o:L.map(()=>new T.Quaternion()),on:0});
+  if(!S.on)L.forEach((b,i)=>S.i[i].copy(b.quaternion));
+  const e=w*w*(3-2*w);_palmo2583(root,l,D,N,0.22,e);
+  const uf=B.F.userData;if(uf.q1025o)uf.q1025o.copy(B.F.quaternion);/* la torsione dell'avambraccio: la rimette a posto _dis1025 */
+  L.forEach((b,i)=>S.o[i].copy(b.quaternion));S.on=1;return 1;}catch(_e){try{window.__CPM_E3323=String(_e&&_e.message||_e);}catch(_e2){}return 0;}}
+function _dis3323(root){try{const u=root&&root.userData;if(!u)return;for(const K of ['s3323r','s3323l']){const S=u[K];if(!S||!S.on)continue;S.L.forEach((b,i)=>{if(b.quaternion.equals(S.o[i]))b.quaternion.copy(S.i[i]);});S.on=0;}}catch(_e){}}
 /* [giro 2676 PO-2903, Antonio 25/12 «Le esultanze con i compagni migliorale», rosso __CPM_NO_G2676] ABBRACCIO DI FIANCO: A sta accanto a B
    (tutti e due verso la camera) e gli passa il braccio vicino dietro la schiena. tipo 'spalla' = mano sulla spalla lontana di B, gomito in alto
    e indietro; 'vita' = mano sul fianco lontano, gomito in basso; 'dietro' = A sta alle spalle di B e gli posa le due mani sulle spalle. Il braccio
@@ -49253,10 +49307,21 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         if(sr.current._m868){try{const _S=sr.current._m868,_om=_S.om;const _ah=(glbAvatars||[]).find(a=>a&&a.proc===hero),_ao=_om?(glbAvatars||[]).find(a=>a&&a.proc===_om):null;
           const _rh=_ah&&(_ah.visualRoot||_ah.root),_ro=_ao&&(_ao.visualRoot||_ao.root);
           if(_rh&&_ro){_dis874(_rh);_dis874(_ro);const _w=_S.w874||0;const _sx=(_om&&hero&&_om.position.x>=hero.position.x)?1:-1;
-            _dis1031(_rh);_dis1031(_ro);_dis1025(_rh);_dis1025(_ro);/* [giro 1031] all'inverso dell'ordine di scrittura: abbraccio, vita, presa */
-            if(_g1031()&&_sv868()){const _b31=x=>x<0?-0.31:0.31;_S.gambe1031=(hero?_gambe1031(_rh,hero.position.x-_b31(hero.position.x),0):0)+(_om?_gambe1031(_ro,_om.position.x-_b31(_om.position.x),0):0);}/* [giro 1031] piedi piantati mentre il corpo si sporge */
+            _dis1031(_rh);_dis1031(_ro);_dis3323(_rh);_dis3323(_ro);_dis1025(_rh);_dis1025(_ro);/* [giro 1031] all'inverso dell'ordine di scrittura: abbraccio, vita, presa */
+            if(_g1031()&&_sv868()){const _b31=x=>x<0?-0.31:0.31;
+              /* [giro 3323, Antonio 28/12 09:38 «gli abbracci restano poco naturali»] a piedi piantati a 0,62 per abbracciarsi i due si sporgevano
+                 dalle caviglie: busti dritti ma corpi a V rovesciata, bacini lontani, braccia tese. Ora ognuno fa mezzo passo col destro verso
+                 l'altro (0,15 u, il piede si alza 5 cm a meta' passo) mentre il corpo si avvicina, e al congedo lo riporta indietro: i piedi non
+                 strisciano (si alzano), il bacino sta fra i due piedi e non si abbassa. Rosso __CPM_NO_G3323. */
+              let _pa=null;if(_g3323()){const T8=TEMPI868,t=_S.t||0,_sm3=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+                const g=t<T8.abbraccio?_sm3((t-T8.indossa-0.02)/0.4):1-_sm3((t-T8.abbraccio+0.05)/0.4);const su=(g>0.02&&g<0.98)?0.05*Math.sin(Math.PI*g):0;
+                if(g>0)_pa={r:{x:0.15*g,y:su},cala:1-0.7*g};}
+              const _pv=(m,pa)=>pa?{r:{x:pa.r.x*(m.position.x<0?1:-1),y:pa.r.y},cala:pa.cala}:undefined;
+              _S.gambe1031=(hero?_gambe1031(_rh,hero.position.x-_b31(hero.position.x),0,_pv(hero,_pa)):0)+(_om?_gambe1031(_ro,_om.position.x-_b31(_om.position.x),0,_pv(_om,_pa)):0);}/* [giro 1031] piedi piantati mentre il corpo si sporge */
             {const T8=TEMPI868,t=_S.t||0;const wA=(_g1025()&&_sv868()&&_S.fase1025==='abbraccio')?(x=>x*x*(3-2*x))(Math.min(1,Math.max(0,(t-T8.indossa-(_g1031()?0.2:0.55))/(_g1031()?0.65:0.4))))/* [giro 1031] la scia delle braccia (vita) chiede 0,35 s in piu' */*Math.min(1,Math.max(0,(T8.abbraccio-t)/0.3)):0;_S.w1025=wA;
-              if(wA>0){_S.ik1025=_abbraccio1025(_rh,_ro,wA,t,hero.rotation.y)+_abbraccio1025(_ro,_rh,wA,t,_om.rotation.y);}
+              /* [giro 3323] non a specchio: l'avversario arriva un decimo dopo (le braccia dell'eroe gia' attorno, poi le sue) */
+              const wB=_g3323()?wA*Math.min(1,Math.max(0,(t-T8.indossa-0.3)/0.4)):wA;
+              if(wA>0){_S.ik1025=_abbraccio1025(_rh,_ro,wA,t,hero.rotation.y,0,0,1)+(wB>0?_abbraccio1025(_ro,_rh,wB,t,_om.rotation.y,0,0,1):0);}
               if(typeof window!=='undefined'&&window.__CPM_G868&&(_CPM_TEST||_SIT_TEST)){window.__CPM_G868.ik1025=_S.ik1025||0;window.__CPM_G868.w1025=+wA.toFixed(2);window.__CPM_G868.e1025=window.__CPM_E1025||null;}}
             /* [giro 1031] la vita del corpo DOPO l'abbraccio (anche le braccia che lasciano la schiena dell'altro seguono la scia) e prima della presa */
             if(_g1031()&&_sv868()){const _t31=_S.t||0,_dt31=(_S.t31!=null)?Math.max(0,_t31-_S.t31):0,_rs31=_S.t31==null||_t31<_S.t31;_S.t31=_t31;const _lt31=(_t31>=TEMPI868.abbraccio-0.3&&_t31<TEMPI868.abbraccio+0.9)?4:1;/* sciogliere l'abbraccio: le braccia scendono piano, non cadono */_S.vita1031=_vita1031(_rh,hero.rotation.y,_t31,_dt31,0,_rs31,_lt31)+_vita1031(_ro,_om.rotation.y,_t31,_dt31,1,_rs31,_lt31);}
