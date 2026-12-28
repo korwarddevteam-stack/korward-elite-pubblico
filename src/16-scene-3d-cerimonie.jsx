@@ -335,6 +335,7 @@ const SCATOLA416={w:503,h:338};
 function _oriz2041(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G2041)&&W>=640&&W>=1.25*H&&H<600;}
 function pc416(W,H){return !(typeof window!=='undefined'&&window.__CPM_NO_G416)&&((W>=1100&&W>=1.25*H)||_oriz2041(W,H));}
 function Intervista416({attiva=false,children}){
+  useAmbiente3494(attiva?'sala':null);
   const [vp,setVp]=React.useState(()=>({w:(typeof window!=='undefined'&&window.innerWidth)||0,h:(typeof window!=='undefined'&&window.innerHeight)||0}));
   React.useEffect(()=>{const f=()=>setVp({w:window.innerWidth,h:window.innerHeight});window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
   if(!attiva||!pc416(vp.w,vp.h))return(<>{children}</>);
@@ -11384,6 +11385,7 @@ function _paes1911(plan){const c=String((plan&&plan.loc&&plan.loc.clima)||"")+" 
   if(/lago|mare|insulare|atlantic|brezza|costa|isola/i.test(c))return "acqua";if(/pini|pineta|ombroso/i.test(c))return "pini";
   if(/caldo|asciutto|termale/i.test(c))return "caldo";if(/umido|valle/i.test(c))return "valle";return "collina";}
 function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",comando=null,stagione=1,onFoto=null,nomi=null,heroNum=0,pausa=false}){
+  useAmbiente3494(pausa?null:'prato');
   const ref=React.useRef(null);const st=React.useRef({cmd:null,onFoto:null,modo:"vivo",pausa:false});st.current.cmd=comando;st.current.onFoto=onFoto;st.current.modo=modo;st.current.pausa=!!pausa;st.current.nomi=nomi;
   React.useEffect(()=>{
     const campoV=idea==="campo";/* [giro 489] il campo vivo + la foto: una tela sola */
@@ -12907,6 +12909,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
   try{window.__CPM_SPOG1177=W;}catch(_e){}
   return W;}
 function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,tipo="derby",onFine=null,dopo=null,festa=null,cap854=null,fascia=null,memo2397=null,trofei=null}){
+  useAmbiente3494('spogliatoio');
   const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;
   const [scelta,setScelta]=React.useState(null);const sceltaRef=React.useRef(null);const D=(fascia&&fascia.f434&&_g434s())?fascia:_g879()?dopo:null;/* [PO-434] la fascia usa lo scheletro della scena 879 *//* [giro 879] la scena dopo la sconfitta pesante */const F=(!D&&_g882())?festa:null;const fotoRef=React.useRef(null);const [foto882,setFoto882]=React.useState(null);/* [giro 882] la festa dopo la vittoria in coppa o nel derby */
   const stile=(mister&&mister.style)||"Bilanciato",nomeMister=(mister&&mister.name)||"Il mister";const [capOra,setCapOra]=React.useState(false);
@@ -14338,7 +14341,7 @@ function imbarco3342({T,scene,bus,tela,HL,Z,ZB,club,noi,noi2,nomi,ora,vivo,scocc
     if(P.sali&&!P.fuori()){P.porta=Math.max(0,P.porta-dt/0.8);P.chiusa=P.porta<=0;posaAnta();}};
   return P;}
 function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp=null,tod=null,parte=null}){
-  const parteRef=React.useRef(parte);parteRef.current=parte;const PAR=!!parte,[visto3342,setVisto3342]=React.useState(!parte);
+  const parteRef=React.useRef(parte);parteRef.current=parte;const PAR=!!parte;useAmbiente3494(PAR?null:'pullman');const [visto3342,setVisto3342]=React.useState(!parte);
   /* [giro 1362 · PO-1589] il pullman arriva all'ORA della partita (timeOfDay di LiveMatch: day/dusk/night): prima era sempre notte
      con «stasera», anche prima di una partita alle 15 col sole. Rosso __CPM_NO_G1362 (sempre notte, come prima). */
   const ora1362=(typeof window!=='undefined'&&window.__CPM_NO_G1362)?"night":((tod==="day"||tod==="dusk")?tod:"night");
@@ -14990,6 +14993,7 @@ function _aereo2903({T,scene,aereo,tela,R,cA,cB,RF,YF}){const W={porte:0,finestr
     t.wrapS=T.RepeatWrapping;o.material.map=t;o.material.needsUpdate=true;try{old.dispose();}catch(_e){}});
   try{window.__CPM_V2903=W;}catch(_e){}return W;}
 function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
+  useAmbiente3494('aereo');
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1348;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
@@ -15285,6 +15289,7 @@ function stemmaTela1021(team,T,px,onOk){const c=document.createElement("canvas")
    Rosso __CPM_NO_G2904. Guardiano npm run sorteggio-vicino-2904. */
 function _g2904(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2904);}catch(_e){return true;}}
 function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFine=null}){
+  useAmbiente3494('sala');
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);const [visti,setVisti]=React.useState(0);
   const coppia=forma==="coppia";const TT=coppia?TEMPI1021.coppia:TEMPI1021.girone;
   const _cl=(o)=>{if(!o)return null;try{const v=(typeof CLUBS!=='undefined'&&CLUBS.find(c=>(o.id&&c.id===o.id)||c.n===o.n||c.n===o.name))||null;return v?{...v,...o,c:o.c||v.c,c2:o.c2||v.c2,a:o.a||v.a}:o;}catch(_e){return o;}};
@@ -18973,7 +18978,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
 }
 /* la cornice: scena sopra (se possibile e non saltata), sotto le parole del mister e il compito; senza scena la stessa scheda in una Modal */
 function BordoCampo876({compito=null,club=null,coachName="mister",onOk=null}){
-  const [salta,setSalta]=React.useState(false);
+  const [salta,setSalta]=React.useState(false);useAmbiente3494(compito&&!salta?'prato':null);
   if(!compito)return null;
   const on=!salta&&_scena876();
   const corpo=(
@@ -20331,7 +20336,7 @@ function carrozzina2570(T,colore){const L=[],put=(...a)=>L.push(a),TO=(r,t)=>new
   const culla=new T.SphereGeometry(1,22,12,0,Math.PI*2,Math.PI/2,Math.PI/2);put(culla,colore,0,0.74,0,0,0,0,[0.21,0.22,0.40]);put(new T.SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),'#f6f2ea',0,0.735,0.02,0,0,0,[0.195,0.07,0.36]);put(new T.TorusGeometry(1,0.045,6,30),'#f6f2ea',0,0.745,0,Math.PI/2,0,0,[0.21,0.40,0.3]);
   const cap=new T.SphereGeometry(1,20,14,0,Math.PI,0,Math.PI);put(cap,colore,0,0.75,-0.05,-0.42,Math.PI,0,[0.212,0.30,0.36]);return _unisci1772(T,L,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));}
 /* il palco comune: renderer, camera, ciclo, pulizia. `monta(S)` costruisce e ritorna {camA,camB,guarda,guardaB,passo(dt,t)} o una promessa di aggiunte */
-function Palco2570({nome,monta,durata=7000,sfondo="#a9d3ee"}){const ref=React.useRef(null);
+function Palco2570({nome,monta,durata=7000,sfondo="#a9d3ee",amb=null}){const ref=React.useRef(null);useAmbiente3494(amb||AMBPALCO3494[nome]||null);
   React.useEffect(()=>{const host=ref.current;if(!host||typeof THREE==='undefined')return;const T=THREE;let vivo=true,raf=0;const stato={nome,pronta:false,corpi:0,fotogrammi:0,t0:performance.now()};try{window.__CPM_VITA2570=stato;}catch(_e){}
     let r;try{r=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));r.setSize(W(),H());host.appendChild(r.domElement);r.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
     const scene=new T.Scene();scene.userData.oriz1914=72;sviluppoColore178(r,scene,{luce:1.6,nome:'vita2570'});const cam=new T.PerspectiveCamera(40,W()/H(),0.1,260);const fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};fov();
@@ -21963,7 +21968,7 @@ function testiEpisodio2951(p,E){const f=famEstate2951(p),n=f.compagna,g=!!f.figl
   if(E==='gara')return g?["Chi arriva primo?","Hai rallentato all'ultimo metro. Lui giura di no."]:["Chi perde paga",`Fino all'ultimo ombrellone. Stasera la cena la offre ${tp}.`];
   if(E==='ruoli')return g?["Oggi para lui","«Tira forte», ha detto. Adesso dice che non valeva."]:["In porta ci vai tu",`${tp} aspettava questo rigore da tutta la stagione.`];
   if(E==='sfida')return ["Una partitella, solo una",`L'avevi promesso a ${n}. Poi è passato ${tp} con un pallone.`];return testiEstate2950(p,'vacanza');}
-function EstateStage2950({player,k,v,ep}){const E=ep|0,sera=k!=='preparazione'&&E===3;return <Palco2570 nome={sera?"estatesera2950":"estate2950"} monta={S=>k==='preparazione'?(E?montaCorsa2951(S,{player,v,dove:E}):montaAlba2950(S,{player,v})):montaEpisodio2951(S,{player,v,ep:EPISODI2951[E]?E:0})} durata={9000} sfondo={k==='preparazione'?"#e9c9cf":sera?"#2a3563":"#a9d3ee"}/>;}
+function EstateStage2950({player,k,v,ep}){const E=ep|0,sera=k!=='preparazione'&&E===3;return <Palco2570 amb={(k==="preparazione"?PREPARA2951[E]==="sentiero":(EPISODI2951[E]||{}).id==="monti")?"prato":null} nome={sera?"estatesera2950":"estate2950"} monta={S=>k==='preparazione'?(E?montaCorsa2951(S,{player,v,dove:E}):montaAlba2950(S,{player,v})):montaEpisodio2951(S,{player,v,ep:EPISODI2951[E]?E:0})} durata={9000} sfondo={k==='preparazione'?"#e9c9cf":sera?"#2a3563":"#a9d3ee"}/>;}
 /* i testi dicono chi c'e' davvero */
 function testiEstate2950(p,k){if(k==='preparazione')return ["Prima di tutti gli altri","La spiaggia alle sei è vuota. Restano la riva, quattro coni e un cronometro."];
   const f=famiglia2570(p),n=f.compagna,tp=(p.teammates||[]).map(x=>x&&x.name).filter(Boolean)[0],fa=!!p.injured;

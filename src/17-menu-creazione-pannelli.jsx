@@ -192,6 +192,12 @@ const CREDITI254=[
     {n:"«Sad Orchestral Theme»",d:"Musica della sconfitta. Fonte: opengameart.org",aut:"Gichco",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
+    /* [giro 3496] le seconde tracce, CC0: voci di cortesia */
+    ...((typeof window!=='undefined'&&window.__CPM_NO_G3496)?[]:[
+    {n:"«Cinematic percussion loop»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
+    {n:"«Hero's Reprise»",d:"Seconda musica della vittoria. Fonte: opengameart.org",aut:"nene",lic:"CC0 (pubblico dominio)"},
+    {n:"«A New Start (short solo piano)»",d:"Seconda musica della sconfitta. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
+    {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 161] le tre sorgenti nuove: l'«ohh» dello stadio e i due brani delle cerimonie (voci assenti col rosso __CPM_NO_G161) */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G161)?[]:[
     {n:"«Match amical France-USA — 58241 spectateurs — Action ratée sur faute»",d:((typeof window!=='undefined'&&window.__CPM_NO_G172)?"«Ohh» del pubblico":"Brusio e «ohh» del pubblico")/* [giro 172] il letto della folla viene da questa registrazione */+". Fonte: Wikimedia Commons",aut:"Romainbehar",lic:"CC0 1.0 (pubblico dominio)"},

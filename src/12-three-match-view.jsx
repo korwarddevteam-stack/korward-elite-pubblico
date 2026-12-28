@@ -10602,6 +10602,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     _t714('montaggio-fine');
     /* [giro 3258] un pezzo del mister per fotogramma del campo 2D, dal minuto 80: al massimo 8 ms, o un pezzo solo se e' piu' lungo */
     const _pezzo3258=()=>{const S=sr.current;if(!S._gen3258||S._cerCoachGrp||!propsRef.current||!propsRef.current.fine3258)return;try{const c=S._mis3258||(S._mis3258={g:S._gen3258(),v:null,usato:0,pezzi:0,msMax:0,ms:[]});if(!c.g||c.usato)return;const t=performance.now();let r;do{r=c.g.next();}while(!r.done&&performance.now()-t<8);c.pezzi++;c.msMax=Math.max(c.msMax,performance.now()-t);c.ms.push(Math.round(performance.now()-t));if(r.done){c.g=null;c.v=r.value||null;}if(_CPM_TEST)window.__CPM_G3258=c;}catch(_e){S._gen3258=null;}};
+    {const v95=new THREE.Vector3();try{AudioMgr.dove(()=>{v95.copy(ball.position).project(camera);return v95.z<1?v95.x:0;});}catch(_e){}}/* [giro 3495] dove sta il pallone nel quadro (-1 sinistra, 1 destra): si legge solo quando parte un suono */
     const loop=()=>{
       sr.current.raf=requestAnimationFrame(loop);
       if(_l1713.length)_dis1713();if(_g1715()&&glbAvatars)for(const _a of glbAvatars)if(_a&&_a._ik1711){const _r=_a.visualRoot||_a.root;if(_r){_dis1583(_r);_dis1025(_r);}_a._ik1711=0;}if(sr.current._c2583&&glbAvatars)for(const _a of glbAvatars)_disfa2583(_a);/* [giro 2583] *//* [giro 1715] la presa si disfa PRIMA di clip e regola delle spalle: a clip ferma la regola prendeva per posa della clip la spalla gia' spostata, e la allargava a ogni fotogramma *//* [giro 1713] prima di ogni altra posa */
@@ -26727,6 +26728,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       if(!(typeof window!=='undefined'&&window.__CPM_NO_G1840))try{window.__CPM_CGTRADER_LOD_RUNTIME=null;
         if(!_CPM_TEST)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'&&!(_deb2482?_prima1840.has(window[k]):_prima1840.get(k)===window[k])&&!/^__CPM_(BUGCTX|ENDRESULT20|FPS907|FORCE_SAL691|MOTORE|MOTORE_OBJ|AVVIA1075|TIMELINE|EV|BACK_APP|BACK_CAREER|GUARDIA2797)$/.test(k))window[k]=null;}catch(_e){}
       if(!(typeof window!=='undefined'&&window.__CPM_NO_GLOFF)){try{if(_off535)_off535();}catch(_e){}}/* [giro rallentamenti] prima della perdita forzata del contesto: niente ripristino chiesto da una vista smontata */
+      try{AudioMgr.dove(null);}catch(_e){}/* [giro 3495] */
       cancelAnimationFrame(sr.current.raf);
       /* [giro 219 · PO-484] LO SMONTAGGIO NON STA PIU' DENTRO IL TOCCO. MISURATO (profilo del salto, telefono emulato CPU x4): il
          compito che chiude festa/premiazione durava 1,3-1,5 s, di cui 1,17-1,27 s in forceContextLoss e il resto nel rilascio di
