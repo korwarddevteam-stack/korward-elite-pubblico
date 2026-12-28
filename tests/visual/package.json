@@ -160,6 +160,7 @@
     "volume-921": "node volume-921.mjs",
     "musica-316": "node musica-316.mjs",
     "musica-2562": "node musica-2562.mjs",
+    "persone-svelte-3453": "node persone-svelte-3453.mjs",
     "calze-svelte-3452": "node calze-svelte-3452.mjs",
     "posa-svelta-3451": "node posa-svelta-3451.mjs",
     "scorta-3450": "node scorta-3450.mjs && node scorta-3450.mjs --rosso",

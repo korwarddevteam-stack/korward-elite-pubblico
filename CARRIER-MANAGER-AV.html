@@ -73614,6 +73614,19 @@ function* _cranio2898(o,D){try{const T3=THREE,g=o.geometry,A=g.attributes.positi
   const nn=new Float32Array(n*3);for(let i=0;i<n;i++){const w=N[id[i]],l=Math.hypot(...w);const b=[B.getX(i),B.getY(i),B.getZ(i)],ok=l>1e-12&&(cap[i]||(U.getY(i)<0.3&&Q[3*i+2]>1.72)),s=ok&&(w[0]*b[0]+w[1]*b[1]+w[2]*b[2])<0?-1:1;for(let j=0;j<3;j++)nn[3*i+j]=ok?s*w[j]/l:b[j];}
   const G=new T3.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);G.setAttribute('position',new T3.BufferAttribute(Q,3));G.setAttribute('normal',new T3.BufferAttribute(nn,3));G.setIndex(ix);for(const x of g.groups)G.addGroup(x.start,x.count,x.materialIndex);G.boundingSphere=g.boundingSphere;G.boundingBox=g.boundingBox;o.geometry=G;
   return {G,mossi,mappa:yield* _mappa2896g(ix,U,P,new Uint8Array(n).fill(1),D.w,D.h)};}catch(_e){return null;}}
+/* [giro 3453 · PO-3680, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] COLORARE UNA PERSONA COSTA MENO. Misurato: la compagna, gli invitati e lo staff si
+   colorano da capo a ogni scena, 0,15 s l'uno su un computer, quasi tutto nel ciclo sui pixel di testa e corpo (sei funzioncine e due radici per punto). Qui gli stessi conti
+   in fila, con la tinta della pelle gia' pronta in una tabella: stessi pixel. Teste rasate: strada di prima. Rosso __CPM_NO_G3453. Testimone __CPM_G3453 {righe}. */
+const _g3453=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3453),_W3453={righe:0};if(typeof window!=='undefined')window.__CPM_G3453=_W3453;
+function _tinta3453(f){return f&&f.map(k=>{const L=new Uint8Array(256);for(let v=0;v<256;v++)L[v]=Math.min(255,Math.round(v*k));return L;});}
+function _corpo3453(d,a,b,L){const [R,G,B]=L;for(let i=a*4;i<b*4;i+=4){const r=d[i],g=d[i+1],l=d[i+2];if(r>g&&g>l&&(r-g)>0.17*r&&(r-l)>0.28*r&&0.299*r+0.587*g+0.114*l>85){d[i]=R[r];d[i+1]=G[g];d[i+2]=B[l];}}}
+/* e' testa (true) o occhio, bocca e collo nell'angolo in basso (false): solo sotto lo 0,6 */
+function _angolo3453(d,i,u,v){const a=u-0.278,b=v-0.914;if(a*a+b*b<0.0061&&Math.hypot(a,b)<0.078)return Math.hypot(u-0.262,v-0.932)>0.05&&d[i]-d[i+2]<26&&d[i]<70&&d[i]>8;if(u>(v>0.82?0.225:0.152))return true;if(v>=0.66)return false;const r=d[i],g=d[i+1],l=d[i+2];return r>g&&g>=l*0.85&&(r-l)>22&&0.299*r+0.587*g+0.114*l>95;}
+function _media3453(d,W,H){let s=0,n=0;for(let y=0;y<H;y+=2){const vv=y/H,giu=vv>0.6;for(let x=0;x<W;x+=2){const i=(y*W+x)*4,v=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];if(v>6&&v<80&&(!giu||_angolo3453(d,i,x/W,vv))){s+=v;n++;}}}return [s,n];}
+function _testa3453(d,W,H,y0,y1,L,cap,Yr){const c0=cap[0]*0.94,c1=cap[1]*1.10,c2=cap[2]*1.12;_W3453.righe+=y1-y0;for(let y=y0;y<y1;y++){const vv=y/H,giu=vv>0.6,viso=vv>0.262&&vv<0.6;for(let x=0,i=y*W*4;x<W;x++,i+=4){if(giu&&!_angolo3453(d,i,x/W,vv))continue;
+    const r=d[i],g=d[i+1],b=d[i+2],v=0.299*r+0.587*g+0.114*b;if(L){d[i]=L[0][r];d[i+1]=L[1][g];d[i+2]=L[2][b];}if(v>=100||(r>g&&g>=b*0.85&&(r-b)>22&&v>95)||(viso&&Math.abs(x/W-0.5)<0.125))continue;
+    const w0=Math.max(0,Math.min(1,(100-v)/40)),w=w0*w0*(3-2*w0),q=(0.80+0.42*Math.min(1.5,v/Yr)*(1-0.8*Math.max(0,Math.min(1,(v-40)/35))))*0.84*0.62*(1-0.12*(1-w));
+    d[i]=Math.round(d[i]+(Math.min(255,c0*q)-d[i])*w);d[i+1]=Math.round(d[i+1]+(Math.min(255,c1*q)-d[i+1])*w);d[i+2]=Math.round(d[i+2]+(Math.min(255,c2*q)-d[i+2])*w);}}}
 function tingiAttoreFigura948(av,asp,lista,resa){return _drena720(tingiAttoreFigura948g(av,asp,lista,resa));}
 function* tingiAttoreFigura948g(av,asp,lista,resa){try{
   if(!av||!asp||typeof THREE==='undefined'||typeof document==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_FIG948))return null;
@@ -73651,9 +73664,10 @@ function* tingiAttoreFigura948g(av,asp,lista,resa){try{
     else{/* testa: fuori dall'atlante di occhi e bocca (angolo in basso a sinistra, u<0,27 e v>0,6) i pixel scuri sono capelli */
       let s=0,n=0;const n98=tipo==='testa'&&cap&&_g2898(),cr=n98&&asp.rasato?yield* _cranio2898(ogg,D):null;if(cr){esito.cranio2898=cr.mossi;if(lista)lista.push(cr.G);}
       const ehCap=n98?(x,y)=>{/* bocca e occhio, non tutto l'angolo: accanto ci sono il collo e la crocchia */const u=x/W,v=y/H;if(tipo!=='testa'||v<=0.6)return true;const i=(y*W+x)*4;if(Math.hypot(u-0.278,v-0.914)<0.078)return Math.hypot(u-0.262,v-0.932)>0.05&&d[i]-d[i+2]<26&&d[i]<70&&d[i]>8;return u>(v>0.82?0.225:0.152)||(v<0.66&&ePelle(d[i],d[i+1],d[i+2]));}:(x,y)=>!(tipo==='testa'&&x<W*0.27&&y>H*0.6);
-      if(cap&&tipo==='testa')for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,v=Y(d[i],d[i+1],d[i+2]);if(v>6&&v<80&&ehCap(x,y)){s+=v;n++;}}
+      const sv=_g3453()&&(tipo==='corpo'||(n98&&!asp.rasato));/* [giro 3453] */if(sv&&tipo==='testa')[s,n]=_media3453(d,W,H);else if(cap&&tipo==='testa')for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4,v=Y(d[i],d[i+1],d[i+2]);if(v>6&&v<80&&ehCap(x,y)){s+=v;n++;}}
       const Yr=Math.max(20,n?s/n:50);
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x===0&&y%8===0)yield 1;const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2],v=Y(r,g,b);
+      if(sv){const L=_tinta3453(f);for(let y=0;y<H;y+=32){yield 1;const z=Math.min(H,y+32);if(tipo==='testa')_testa3453(d,W,H,y,z,L,capPieno,Yr);else if(L)_corpo3453(d,y*W,z*W,L);}}
+      else for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x===0&&y%8===0)yield 1;const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2],v=Y(r,g,b);
         if(n98){if(!ehCap(x,y))continue;const uu=Math.abs(x/W-0.5),vv=y/H;if(f)tingiPelle(d,i,f);const ras=asp.rasato&&vv<0.3&&uu>=0&&!(uu<0.125&&vv>0.2);if((ePelle(r,g,b)&&!ras)||v>=(ras?135:100)||(uu<0.125&&vv>0.262&&vv<0.6))continue;/* occhi, naso e bocca non sono capelli */
           const w0=Math.max(0,Math.min(1,ras?(135-v)/25:(100-v)/40)),w=w0*w0*(3-2*w0),cigli=uu<0.125&&vv>0.2;
           if(asp.rasato&&!cigli){const M=cr&&cr.mappa.v[y*W+x]?cr.mappa.M:null,q=3*(y*W+x),z=M?M[q+2]:1.7,yb=M?M[q+1]:0,t=Math.max(0,Math.min(1,(1.775-0.35*Math.max(0,-0.02-yb)-z)/0.045)),lato=t*t*(3-2*t),p=esito.pelleBase&&f?[0,1,2].map(c=>esito.pelleBase[c]*f[c]):pel,gr=0.97+0.06*((Math.imul(x*7919^y*104729,2654435761)>>>8)%256)/255,k=0.02+0.37*lato;
