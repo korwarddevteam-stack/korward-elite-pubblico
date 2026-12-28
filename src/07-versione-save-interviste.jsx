@@ -119,7 +119,10 @@ const privacy134On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G134P);
    Criterio unico __CPM_APP_TWA (src/00-head.html: ?app=twa, referrer android-app://, oppure il segno di sessione «cpm-app-twa» che sopravvive
    alla ricarica senza parametro). Tutti i punti (Servizi del filo, striscia, fine stagione) passano da questa funzione e da openDonation.
    Rosso: window.__CPM_NO_G3300 rimette il pulsante anche nell'app. Guardiano: tests/visual store-236 (S9). */
-const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&!window.__CPM_NO_G3300);
+/* [giro 3302 · Antonio 28/12 01:55, scheda «Subito, come Plinto»] SUPERA il giro 3300: «Sostieni il progetto» torna anche nell'app Play (TWA), come sul sito.
+   Rischio dichiarato ad Antonio: la regola Google sui pagamenti (answer/9858738) potrebbe essere contestata. Rosso: window.__CPM_NO_G3301 lo rinasconde nell'app
+   (comportamento del giro 3300). Ritirata a mano: tornare alla riga col solo __CPM_APP_TWA. */
+const donazioneVisibile260=()=>!!DONATION_URL&&!(typeof window!=="undefined"&&window.__CPM_APP_TWA&&window.__CPM_NO_G3301);
 const openDonation=()=>{try{if(!donazioneVisibile260())return;window.open(DONATION_URL,"_blank","noopener,noreferrer");}catch(e){}};
 // #6: indirizzo feedback OFFUSCATO (non in chiaro nel sorgente) — ricomposto a runtime dai char-code → niente scraping banale
 const _feedbackTo=()=>String.fromCharCode(107,111,114,119,97,114,100,46,100,101,118,116,101,97,109,64,103,109,97,105,108,46,99,111,109);/* [21/09 · direttiva PO: «la mail delle idee non deve essere inviata piu' alla mia mail, ma a korward.devteam@gmail.com»] La casella personale del PO esce dal gioco. Resta l'offuscamento in codici di carattere: e' li' perche' un indirizzo scritto in chiaro dentro una pagina pubblica viene raccolto dai raccoglitori di spam, e la casella nuova merita la stessa protezione della vecchia. */
