@@ -8,6 +8,9 @@
    CAMPIONE: gi17 a giro (±11 provocato), gi62 di prima (provocato e naturale), gi3 potenza, gi8 da fuori, gi86 testa.
    VERDE: ogni tiro chiude l'arco a <= 0,05 m dal bersaglio e arriva sul fondo a <= 0,05 m da esso.
    ROSSO (window.__CPM_NO_G750): almeno 4 tiri su 7 chiudono l'arco a piu' di 0,05 m dal bersaglio. Un tiro non giudicabile e' ROSSO.
+   [giro 3304] Dal 1165 il pallone passa la linea e prosegue: nel primo fotogramma dopo l'arco e' gia' OLTRE il punto, e la prova leggeva 0,4-0,9 m di scarto
+   su tiri giusti. Ora si misura la distanza del bersaglio dalla STRADA del pallone (i tratti attorno alla chiusura dell'arco): misurato 0,00-0,02 m. L'arrivo sul
+   fondo si stampa e non si giudica (stesso motivo). Il rosso spegne anche il 1165, che da solo fa passare il pallone dal punto (misurati 0,07-0,28 m).
      CPM_CHROME=… node arrivo-750.mjs   CPM_SOLO=verde|rosso   CPM_PAR=n (default 3) */
 import { startServer } from './lib/harness.mjs';
 import { tiro, misura } from './misura-367.mjs';
@@ -20,15 +23,15 @@ async function braccio(port, nome) { const ris = []; let nx = 0;
     let o = await tiro(null, port, L.sc, op); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, L.sc, op);
     const m = misura(o); let chiusura = null, nonG = m.nonGiud || (m.nonLinea ? 'il pallone non arriva alla linea' : null);
     if (!nonG) { const R = o.R; const iK = R.findIndex(r => r.at && r.aT >= 0); const T = R.slice(iK); const iA = T.findIndex(r => !r.at);
-      if (iA <= 0) nonG = 'arco non chiuso'; else chiusura = Math.hypot(T[iA].bx - T[0].atx, T[iA].bz - T[0].atz); }
+      if (iA <= 0) nonG = 'arco non chiuso'; else chiusura = Math.min(...[iA - 2, iA - 1, iA].map(k => { const a = T[k], c = T[k + 1], x = T[0].atx, z = T[0].atz; if (!a || !c) return 99; const dx = c.bx - a.bx, dz = c.bz - a.bz, u = Math.max(0, Math.min(1, ((x - a.bx) * dx + (z - a.bz) * dz) / ((dx * dx + dz * dz) || 1))); return Math.hypot(a.bx + u * dx - x, a.bz + u * dz - z); })); }
     ris.push({ L, m, chiusura, nonG });
-    console.log(`  [${nome}] gi${L.sc.gi} ${L.sc.fam.padEnd(13)} ${L.pz == null ? 'naturale ' : 'pz ' + String(L.pz).padEnd(6)} ` + (nonG ? 'NON GIUDICATO: ' + nonG : `arco chiuso a ${f(chiusura, 3)} m dal bersaglio · arrivo sul fondo a ${f(m.daBersaglio)} m · esce a ${f(m.lato)} m dal palo · fps ${o.sc680 && o.sc680.fps}`)); } }));
+    console.log(`  [${nome}] gi${L.sc.gi} ${L.sc.fam.padEnd(13)} ${L.pz == null ? 'naturale ' : 'pz ' + String(L.pz).padEnd(6)} ` + (nonG ? 'NON GIUDICATO: ' + nonG : `il pallone passa a ${f(chiusura, 3)} m dal bersaglio · arrivo sul fondo a ${f(m.daBersaglio)} m · esce a ${f(m.lato)} m dal palo · fps ${o.sc680 && o.sc680.fps}`)); } }));
   return ris; }
 const srv = await startServer(); const port = srv.address().port; let esito = 0; const righe = [];
 for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue;
   const ris = await braccio(port, nome); const motivi = [];
   for (const r of ris) { const chi = `gi${r.L.sc.gi} ${r.L.sc.fam}`; if (r.nonG) { motivi.push(`${chi}: non giudicato (${r.nonG})`); continue; }
-    if (nome === 'verde') { if (r.chiusura > SOGLIA) motivi.push(`${chi}: arco chiuso a ${f(r.chiusura, 3)} m dal bersaglio (tetto ${SOGLIA})`); if (r.m.daBersaglio > SOGLIA) motivi.push(`${chi}: arriva sul fondo a ${f(r.m.daBersaglio)} m dal bersaglio (tetto ${SOGLIA})`); } }
+    if (nome === 'verde') { if (r.chiusura > SOGLIA) motivi.push(`${chi}: il pallone passa a ${f(r.chiusura, 3)} m dal bersaglio (tetto ${SOGLIA})`); } }
   if (nome === 'rosso') { const n = ris.filter(r => !r.nonG && r.chiusura > SOGLIA).length; if (n < 4) motivi.push(`il rosso non riproduce: ${n} tiri su ${ris.length} chiudono l'arco oltre ${SOGLIA} m dal bersaglio (servono 4)`); }
   righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${nome === 'rosso' ? 'senza la correzione l\'arco del tiro fuori si chiude prima del bersaglio' : 'ogni tiro fuori chiude l\'arco e arriva sul fondo sul punto deciso'}`);
   if (motivi.length) esito = 1; }

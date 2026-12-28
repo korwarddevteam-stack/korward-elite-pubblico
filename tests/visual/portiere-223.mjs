@@ -135,6 +135,9 @@ function analizza(o) {
     return null;
   };
   const Li = passa(() => SOGLIA_X);
+  /* [giro 3304] dove il pallone arriva davvero in fondo (x piu' avanti che raggiunge): su un pallone molto obliquo la soglia, 1,2 u prima della linea, lo vede
+     ancora largo (gi86 «Stacco sul secondo palo» sul palo: z 6,0 alla soglia, 3,7 sul legno) e il tuffo giusto verso il palo sembrava su un pallone lontano. */
+  let zFine = null; { let mx = -1e9; for (let i = iK; i < R.length; i++) if (R[i].bx > mx) { mx = R[i].bx; zFine = R[i].bz; } }
   /* PASSAGGIO DAL PORTIERE = minimo avvicinamento del pallone al punto in cui il portiere stava al calcio (x,z), fra il calcio e
      la linea: regge anche i tiri da posizione defilata, dove il pallone corre parallelo al piano del portiere. Si raffina
      fra i due fotogrammi a cavallo del minimo con l'interpolazione lineare. */
@@ -152,7 +155,7 @@ function analizza(o) {
   if (P.passo > 0.15) return { ...o, nonGiud: `passaggio dal portiere fra due fotogrammi distanti ${P.passo.toFixed(2)}s di scena` };
   const dPiano = dist({ bx: R[iP].bx, bz: P.z }) , portata = Math.abs(P.z - P.gz) <= PORTATA && P.y <= 2.6 && dPiano <= PORTATA + 1;
   const r = { ...o, ckKick, ckPiano: P.ck, zPiano: +P.z.toFixed(2), yPiano: +P.y.toFixed(2), dPiano: +dPiano.toFixed(2), portata,
-    ckLinea: Li ? Li.ck : null, zLinea: Li ? +Li.z.toFixed(2) : null, arcD: R[i0].aD };
+    ckLinea: Li ? Li.ck : null, zFine, zLinea: Li ? +Li.z.toFixed(2) : null, arcD: R[i0].aD };
   /* gesto del portiere: il primo armato dall'inizio dell'arco; PARTENZA del corpo = primo spostamento laterale oltre 5 cm */
   /* [giro 223] ATTRAVERSO: fra il calcio e la linea (o 1,5 s), distanza orizzontale minima fra il pallone (sotto i 2u di quota) e il
      corpo del portiere nella sua posizione di QUEL fotogramma. Su un tiro sbagliato il pallone non puo' passare dentro il portiere. */
@@ -207,7 +210,7 @@ for (const r of giud) {
   if (r.sc.geo && r.lato === 0) errori.push(`${id}: geometria forzata ma verso non giudicabile (il braccio non guarda)`);
   if (r.ckF != null && r.ckF - r.ckPiano < -PRESTO) errori.push(`${id}: ${r.gesto} gia' disteso ${(r.ckPiano - r.ckF).toFixed(2)}s PRIMA che il pallone arrivi (troppo presto)`);
   if (r.gesto && !r.gestoAlPiano && r.portata) errori.push(`${id}: ${r.gesto} gia' finito quando il pallone gli passa (rialzato troppo presto)`);
-  if (r.gesto === 'gk_dive' && !r.portata && r.zLinea != null && Math.abs(r.zLinea) > LONTANO) errori.push(`${id}: tuffo su un pallone largo (passa a ${r.dPiano}u, esce a ${Math.abs(r.zLinea).toFixed(1)}u dal centro)`);
+  if (r.gesto === 'gk_dive' && !r.portata && r.zLinea != null && Math.abs(r.zLinea) > LONTANO && Math.abs(r.zFine) > LONTANO) errori.push(`${id}: tuffo su un pallone largo (passa a ${r.dPiano}u, esce a ${Math.abs(r.zLinea).toFixed(1)}u dal centro)`);
 }
 const con = giud.filter(r => r.gesto && r.ckS != null && r.ckPiano - r.ckKick >= REAZIONE);
 console.log(`\n=== ${giud.length} tiri sbagliati giudicati · ${giud.filter(r => r.gesto).length} con un gesto del portiere · ${giud.filter(r => r.portata).length} a portata ===`);

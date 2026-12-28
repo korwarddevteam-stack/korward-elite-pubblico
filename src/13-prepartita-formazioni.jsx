@@ -1485,12 +1485,14 @@ function selectContextualSituations(all,numHL,player,seed,opts){
   //   (prima il mismatch veniva scoperto solo al trigger e l'highlight andava perso).
   var _mom=opts&&opts.momentum!=null?opts.momentum:50;
   var _poss=opts&&opts.possession!=null?opts.possession:50;
+  var _sc3193=(opts&&opts.sc)||null;/* [giro 3193] il tabellone di adesso: «La rimonta è iniziata» non esce sullo 0-4 */
   var _excl=(opts&&opts.exclude)||[];
   var _ballX=(opts&&opts.ballX!=null)?opts.ballX:null;/* [7.204.0] dove si è fermato il gioco (0-100): pesa la continuità territoriale */
   var pool=all.filter(function(sit){
     if(typeof sitSospesa==="function"&&sitSospesa(sit))return false;/* [7.999.97 PO-086] scheda che promette un gesto senza clip: sospesa dalla pesca */
     if(sit.ctx==="losing"&&scoreCtx!=="losing")return false;
     if(sit.ctx==="winning"&&scoreCtx!=="winning")return false;
+    if(_sc3193&&!puo3193((sit.text||"")+" "+(sit.intro||""),_sc3193))return false;
     var _tc=sit.tactic||{};
     if(_tc.minClock&&clockCtx<_tc.minClock)return false;
     if(_tc.maxClock&&clockCtx>_tc.maxClock)return false;
@@ -1596,7 +1598,7 @@ const COACH_ORDERS={
   pressing:  {e:"🔴",txt:"Pressing alto",    ctx:"Recuperate palla alta, non lasciate costruire. Intensità massima.",  bonus:0.07,poss:-3,mom:9, drift:"midfield",alt:["Addosso a loro, non li fate ragionare. Palla alta, subito.","Aggredite la prima costruzione: il primo passaggio non deve partire."]},
   possesso:  {e:"🔵",txt:"Tieni palla",      ctx:"Rallenta, costruisci dal basso. Non regalare nulla.",                bonus:0.04,poss:8, mom:-3,drift:"midfield",alt:["Facciamola girare. Nessuna verticale forzata, aspettiamo il varco.","Palla a terra e pazienza: chi corre dietro si stanca prima."]},
   verticale: {e:"⚡",txt:"Gioco verticale",  ctx:"Cerca subito la profondità. L'attaccante è libero.",                bonus:0.09,poss:-4,mom:7, drift:"attack",alt:["Appena vedete lo spazio, dentro. Niente giri inutili.","Prima palla in avanti: l’attaccante parte, cercatelo."]},
-  all_in:    {e:"⚔️",txt:"Attacco totale",   ctx:"Tutti avanti. Il pareggio non serve — vuoi i 3 punti.",             bonus:0.11,poss:-7,mom:14,drift:"attack_goal",alt:["Non ci interessa il pareggio. Salite tutti, si vince o si perde.","Ultimo assalto: portiere a parte, voglio tutti dall’altra parte."]},
+  all_in:    {e:"⚔️",txt:"Attacco totale",   ctx:"Tutti avanti: serve un gol, e serve adesso.",             bonus:0.11,poss:-7,mom:14,drift:"attack_goal",alt:["Salite tutti: riaprirla dipende solo da noi.","Ultimo assalto: portiere a parte, voglio tutti dall’altra parte."]},
   consolida: {e:"🔒",txt:"Consolida",        ctx:"Chiudi gli spazi, non rischiare. Un gol subito adesso è un disastro.", bonus:0.03,poss:8,mom:-6,drift:"retreat",alt:["Da adesso zero rischi. Compatti, e la palla lontano dalla nostra area.","Difesa stretta e nessuna giocata di fantasia dietro. Reggiamo."]},
   cerca_gol: {e:"🎯",txt:"Cerca il gol",     ctx:"Un gol e torniamo in gioco. Muoviti nelle zone giuste.",            bonus:0.10,poss:-5,mom:11,drift:"attack_goal",alt:["Serve un gol per rientrarci: occupate l’area, qualcuno la tocca.","Alzate il baricentro, cercate l’uomo in area. Ci serve adesso."]},
   cavalca:   {e:"🔥",txt:"Cavalca il momento",ctx:"Stiamo dominando. Continua così, hai l'uomo libero.",              bonus:0.12,poss:3, mom:8, drift:"attack",alt:["Li abbiamo in pugno: insistete finche’ sono in difficolta’.","Non mollate ora, sono lunghi: c'è spazio fra le linee."]},
@@ -1613,12 +1615,13 @@ const COACH_ORDERS={
    PAROLE, fra la frase storica dell'ordine e le sue alternative, con un seme deterministico — stesso
    seme, stessa partita, stesse parole: due giri con lo stesso dado restano identici, come pretende il
    gate. Rosso __CPM_NO788C: torna alla frase unica. */
-function coachSay(ord,seme){
+function coachSay(ord,seme,sc){
   try{
     if(!ord)return "";
     if(typeof window!=='undefined'&&window.__CPM_NO788C)return ord.ctx||"";
-    const pool=[ord.ctx].concat(ord.alt||[]).filter(Boolean);
-    if(pool.length<2)return ord.ctx||"";
+    let pool=[ord.ctx].concat(ord.alt||[]).filter(Boolean);
+    if(sc)pool=vere3193(pool,sc);/* [giro 3193] «Un gol di vantaggio» non sul 4-0 */
+    if(pool.length<2)return pool[0]||"";
     let h=2166136261>>>0;const k=String(seme);
     for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
     return pool[h%pool.length];
@@ -1751,7 +1754,7 @@ function coachPostMatch(won,drew,goals,assists,rating,opponentPrestige,o){
   else if(won&&goals===1&&assists>=1)base="Vittoria meritata. Un gol e un assist: prestazione da leader.";
   else if(won)base=goals===0&&assists===0?_c2990&&rating>=6.5?"Buon lavoro, continua così. Adesso cerca anche il gol.":"Abbiamo vinto ma mi aspetto di più da te. Sii più decisivo.":"Bravo. Vittoria importante — continuiamo su questa strada.";
   else if(drew&&pR>=80)base="Pari contro una big? Rispetto, ma la vittoria era alla nostra portata.";
-  else if(drew)base=goals>=1?"Un punto solo con un tuo gol. Ci è mancato il raddoppio.":_c2990&&assists>=1?"Un punto che passa dal tuo assist. Ci è mancato il secondo gol.":"Partita bloccata. Devi trovare soluzioni diverse quando si fatica a segnare.";
+  else if(drew)base=goals>=1?"Un pari con un tuo gol. Ci è mancato quello della vittoria.":_c2990&&assists>=1?"Un pari che passa dal tuo assist. Ci è mancato il gol della vittoria.":"Un pari che sta stretto. Devi trovare soluzioni diverse quando si fatica a fare male.";
   else base=goals>=1?"Sconfitta che brucia. Il tuo gol non è bastato — dobbiamo fare meglio.":_c2990&&rating>=7?"Sconfitta che brucia, ma tu ci hai provato fino alla fine.":"Prestazione sotto le aspettative. Domani in campo — c'è molto su cui lavorare.";
   /* [7.999.64 collaudo PO «c'e' poco da allenarsi dopo un'eliminazione dalle coppe / tornei con la nazionale». Rosso __CPM_NO_ELIM64]
      «Domani in campo» e' la frase del campionato: dopo un'eliminazione il torneo e' finito, dopo la Nazionale si torna al club. */

@@ -33,11 +33,11 @@ try {
 } finally { await b.close(); srv.close(); }
 console.log(JSON.stringify(out));
 const L = out.lontano, V = out.vicino;
-if (!L || !V || L.d == null || V.d == null || !V.ch || !L.ch || V.d >= 4 || L.d >= 4) { console.log('❌ NON GIUDICATO: tiro del compagno parato non trovato (o distanze fuori dai due casi)'); process.exit(1); }
+if (!L || !V || L.d == null || V.d == null || !V.ch || !L.ch || V.d >= 4) { console.log('❌ NON GIUDICATO: tiro del compagno parato non trovato (o distanze fuori dai due casi)'); process.exit(1); }
 let ok, msg;
 if (ROSSO) { ok = V.ym > 2.5; msg = `ROSSO (pallonetto da vicino): quota ${V.ym} m a ${V.d} u`; }
 else {
-  const okL = L.ym <= 0.22 + clampJ(0.18 * L.d) + 0.25, okV = V.ym <= 0.22 + clampJ(0.18 * V.d) + 0.25 && V.blk && L.blk;
+  const okL = L.ym <= 0.22 + clampJ(0.18 * L.d) + 0.25, okV = V.ym <= 0.22 + clampJ(0.18 * V.d) + 0.25 && V.blk && (L.blk || (L.d >= 4 && L.dive));/* [giro 3304] il compagno ora tira da 6 u: oltre 4 u il tuffo e' giusto, il muro serve da vicino */
   ok = okL && okV; msg = `VERDE: scena com'e' ${L.d} u quota ${L.ym} m muro ${L.blk} · portiere a 3 u: quota ${V.ym} m muro ${V.blk}`;
 }
 function clampJ(v) { return Math.max(0.5, Math.min(3.2, v)); }
