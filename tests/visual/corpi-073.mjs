@@ -127,10 +127,12 @@ if (QUALI.includes('284f')) {
        ha l'origine, quindi la si spegne qui, altrimenti il pallone in volo dopo ~620 ms entra nella misura come «di nessuno». */
     const { ctx, page } = await pagina(() => { window.__CPM_NO554 = 1; window.__CPM_WS38_REC = 1; }); const S = await scena(page, 'angolo', '.', sd);
     if (!S) { console.log('284f: scena non costruita'); await ctx.close(); break; }
-    const t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
+    let t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
          posizione di partenza di oggi) il compagno messo a y 95,8 stava a 93 u dal punto e il rosso __CPM_NO_BATT073 non mordeva (battitore dichiarato
          dal flusso normale, 0/6 rossi). Il compagno si mette sul lato giusto, a 1,7 u dal punto come prima. */
       const ht = window.__CPM_STATE().heroTarget; window.__CPM_MP_PLACE073(k, 96.4, ht && ht.y != null && ht.y < 50 ? 4.2 : 95.8); window.__CPM_FORCE_SIT(gi, false); return n0; }, [S.gi]);
+    /* [giro 3430] il tempo parte dallo scatto di scena, non dalla richiesta: sul runner lento lo scatto arriva anche piu' di un secondo dopo e la finestra misurava ancora la scena di prima */
+    await page.waitForFunction((n) => (window.__CPM_SNAP42 || []).length > n, n0, { timeout: 15000, polling: 30 }).catch(() => {}); t0 = Date.now();
     const fr = []; while (Date.now() - t0 < 2600) { const s = await page.evaluate(() => { try { const st = window.__CPM_STATE(); return { ball: st.ball, hero: st.hero, pl: (st.players || []).filter(p => p.team === 'home' && !p.gk).map(p => ({ x: p.x, y: p.y })) }; } catch (e) { return null; } }); if (s) fr.push({ t: Date.now() - t0, ...s }); await sleep(60); }
     const sp = await page.evaluate(() => window.__CPM_SPOT073 && window.__CPM_SPOT073());
     /* [giro 79] PRIMO SCATTO DEL PALLONE: dove lo mette lo stacco di scena (registro __CPM_SNAP42, mondo → logico) rispetto al punto della scena */

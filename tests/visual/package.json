@@ -194,7 +194,7 @@
     "testa-342": "node testa-342.mjs --guardiano && CPM_ROSSO=__CPM_NO_G342 node testa-342.mjs --guardiano --eti=rosso",
     "prestacco-422": "node prestacco-422.mjs && CPM_ROSSO=__CPM_NO_G422 node prestacco-422.mjs && CPM_ROSSO=__CPM_NO_G442 node prestacco-422.mjs && CPM_LENTO452=1 node prestacco-422.mjs && CPM_LENTO452=1 CPM_ROSSO=__CPM_NO_G452 node prestacco-422.mjs",
     "testa-380": "node misura-380.mjs --guardiano && CPM_ROSSO=__CPM_NO_G380 node misura-380.mjs --guardiano",
-    "salti-274": "node salti-274.mjs --guardiano && CPM_ROSSO=__CPM_NO_G274 node salti-274.mjs --guardiano",
+    "salti-274": "node salti-274.mjs --guardiano && CPM_ROSSO=__CPM_NO_G274 node salti-274.mjs --guardiano && CPM_SENZA_PARTITE=1 CPM_ROSSO=__CPM_NO_VOLO274 node salti-274.mjs --guardiano",
     "memoria-275": "CPM_STOP275=1 CPM_VIAHOOK275=1 node memoria-275.mjs --guardiano",
     "campo2d-939": "node campo2d-939.mjs",
     "memoria-938": "CPM_DISCO502=1 CPM_MB938=400 CPM_PARTITE275=3 CPM_VIAHOOK275=1 node memoria-275.mjs --guardiano",
