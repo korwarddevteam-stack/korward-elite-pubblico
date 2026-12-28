@@ -1457,3 +1457,18 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Controllo:** inchiodati-2616, il braccio rosso spegne anche il 3533 e deve trovarne almeno 2.
 - **Controlli riallineati alla 797:** giravolta-3558 (escluso l'eroe, che si gira davvero verso il pallone), saltato-spalle-3555 (braccio rosso giudicato su gi155).
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3569 · PO-3796 — dopo il gol subito nessuno resta in guardia
+- **Difetto:** gi33 e gi44, seme 1: col pallone in rete i compagni restano accovacciati con le braccia avanti fino a fine scena.
+- **Causa:** la fine dell'azione era riconosciuta dopo il gol (3471) e dopo l'occasione sprecata (3530), non dopo il gol subito.
+- **Correzione** (`src/12`, `_attesa32`): da quando il pallone entra nella nostra porta (`_og3569`) si rialzano. Rosso `__CPM_NO_G3569`.
+- **Misura** (guardiano `subito-guardia-3569`, 1.089 letture): in guardia 66 % prima, 0 % dopo.
+
+## Giro 3570 · PO-3797 — gol subito: porta ed eroe al centro del quadro
+- **Difetto:** gi44: traversa a 0,67 di quadro (visibile fino a 0,61, sotto il tabellino) e piedi dell'eroe a -0,12: sotto, solo prato.
+- **Causa:** il limite sugli spalti del giro 1703, nato per i rigori, inclinava la camera in giu'.
+- **Correzione** (`src/12`, blocco 1703): per il solo gol subito il riquadro {eroe, pallone, porta} si centra nella parte che resta visibile. Rosso `__CPM_NO_G3570`, guardiano `subito-quadro-3570`.
+- **Misura:** gi44 traversa 0,67 → 0,26, piedi -0,12 → -0,51; gi33 traversa 0,42 → 0,19, piedi -0,25 → -0,49.
+- **Controlli vicini verdi:** gol-subito-1708, gol-subito-spalle-3554, guardia-finita-3530, volo-1703, saltato-subito-2722, gambe-festa-3471, camera-difesa-3557, testa-prato-2493, squad-react, guardia-1683, mappa-unica, test:logic 81/0.
+- **Non girati:** gate completo, partita-vera, telefono.
+- **Segnalato:** quadro-tiro-1804 verde sul gioco, ma il suo braccio rosso (gi77 palo) da 8 fotogrammi contro 10 anche sulla 797 pulita: da ritarare a parte.
