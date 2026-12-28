@@ -107,3 +107,13 @@ Antonio 13:32 UTC: «il braccio della madre attraversa nell'abbraccio il corpo d
 - **CT:** non era un difetto del gioco. I video erano di stagioni diverse (6 e 9) e il CT cambia ogni 4 stagioni. Misurato: nello stesso incarico la lista e la panchina usano la stessa figurina; ora lo prova fuori-3247.
 - **Verdi:** salotto-3246, fuori-3247, design-system, test:logic; dopo l'ultimo spostamento del padre (1,5 cm piu' vicino) rifatto solo l'abbraccio coi genitori. Mai girati: gate completo, partita-vera.
 - **Aperto:** l'aspetto del bimbo lo rifa' un altro lavoro (`bimbo1108`); poi video col figlio.
+
+## 28/12, sera — il viso del CT (giro 3248 / PO-3475)
+Antonio 14:27 UTC: «Tutto ok, tranne il viso deforme del CT».
+- **Cause:** (1) la testa 3D ha la fronte alta e il mento corto rispetto alla figurina (mento 1,47 contro 1,66-1,75 distanze occhi-bocca), più evidente su Catalano;
+  (2) leggeva col viso in giù fino a 51 gradi e piegato di lato fino a 6; (3) la luce calda del salotto valeva anche nello studio: pelle arancione, barba cancellata.
+- **Correzione:** `FORMA3248`/`_alto3248` in `_chioma470` (fuori dalle funzioni che danno la firma dei volti già pronti): mento e bocca più lunghi, fronte più bassa, solo per i 19 volti
+  dei mister, quindi anche in riunione, panchina e colloquio. Nello studio luce bianca, sguardo alla camera con un cenno al foglio, testa tenuta dritta (`dritta3248`: ora 1 grado di lato, 7 in giù).
+- **Guardiano** `viso-ct-3248` (verde + rosso, circa 70 s), rosso `__CPM_NO_G3248`.
+- **Resta:** la barba grigia di Catalano è un po' più chiara che nella figurina (la schiarisce la preparazione del volto, la cui modifica obbligherebbe a rifare i 1000 volti pronti).
+- riunione-2789: rosso alla prima corsa e verde alla seconda, stesso codice; il motivo del primo rosso non è stato visto.
