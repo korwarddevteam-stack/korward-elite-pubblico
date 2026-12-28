@@ -1327,3 +1327,12 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Guardiano** `corpi-partita-3468` (rosso `__CPM_NO_G3468`): conta i disegni veri dei corpi, verde e rosso insieme.
 - **Controllo riparato**: `abbraccio-gol-3429` guarda 40 secondi invece di 20; coi corpi sempre disegnati il banco è più lento e il compagno non faceva in tempo ad arrivare.
 - **Girati**: corpi-partita-3468, abbraccio-gol-3429, volti-pronti-3396, viso-pacchetto-3397 sulle scene autografi, natale, presentazione (non l'elenco intero), mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.
+
+## Giro 3469 · PO-3696 — La mano del compagno arriva sulla spalla del marcatore
+
+- **Difetto**: nel gruppo dopo il gol il compagno di lato, se un po' lontano, lasciava il braccio alla clip (giro 3008, oltre il 105% del braccio) e la mano restava a 30-40 cm dal marcatore. Dipende da dove sta il compagno: visto in parte delle partite di prova (gi64 seme 52, mano a 0,31 e 0,39 u), peso della presa 0,40-0,72.
+- **Correzione** (src/12, `_cingi2676`): chi non arriva fra le scapole appoggia la mano sulla spalla vicina (`_porta3469`), e il polso si ferma fino a 10 cm prima, perché a toccarla è la mano (`_vicino3469`). Passaggio graduale con la distanza.
+- **Misura** (gi0 seme 55, gi78 seme 51): peso della presa da 0,67 a 1; mano-spalla da 0,16-0,19 a 0,07 u. Su gi64 seme 52: da 0,31-0,39 a 0,06-0,09 u.
+- **Guardiano** `abbraccio-portata-3469` (rosso `__CPM_NO_G3469`), 46 secondi.
+- **Controllo riparato**: `abbraccio-gol-3429` ora gira a passo fisso (film-1700, ~25 s); a orologio, col banco carico, usciva «non giudicato». Se in una scena nessuno abbraccia passa al seme dopo (al massimo quattro). Il rosso cade se cade una delle due prove del verde.
+- **Girati**: abbraccio-portata-3469, abbraccio-gol-3429, abbraccio-2676, abbraccio-1279, abbraccio-2112, vita-2677, pugni-2981, coro-2679, braccia-tese-3008, corpi-partita-3468, mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.
