@@ -18817,13 +18817,17 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
        e «applaude due volte e alza la mano», e gli altri prendono clip diverse fra loro (il telefono del 5 ora e' alzato indicando, non nel pugno). Una clip sola per corpo, salvo i pugni col telefono dei due agli estremi (2 e 7). Rosso __CPM_NO_G1346. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1346)){FE1023[0]='rohr-clapping-and-agree';FE1023[3]='rohr-clap-twice-hand-up';FE1023[4]='rohr-swaying-arms';FE1023[5]='rohr-pointing-up-cheering';FE1023[6]='rohr-hands-up-swaying';}/* i telefoni alzati nel pugno */
     if(_g1877()&&!(typeof window!=="undefined"&&window.__CPM_NO_G1346)){FE1023[2]='rohr-swaying-arms';FE1023[3]='rohr-fist-up-cheering';FE1023[4]='rohr-clapping-hands-up';FE1023[5]='rohr-clap-twice-hand-up';FE1023[6]='rohr-swaying-arms';}/* [giro 1877] nella foto nessuno tiene le mani davanti al viso, suo o del vicino (misurato clip per clip e posto per posto) */
+    /* [giro 3285 · PO-3512] il 5 sta subito dietro l'eroe col telefono in mano: battendo due volte le mani in alto lo portava sopra i capelli dell'eroe e nella foto
+       sembrava un cappello nero. Ora tiene le braccia basse (provate cinque clip: pugno alzato e indice alzato finiscono sulla testa del vicino). Rosso __CPM_NO_G3285. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G3285))FE1023[5]='rohr-swaying-arms';
     const TUTA1023=[homeHex,'#1f3a5f','#3b3b46',awayHex,'#7a1f2b','#2f4f3a',homeHex,'#8a6d3b'];
     const attacca=(av,osso,mesh,pos)=>{try{let b=null;av.traverse(o=>{if(!b&&o.isBone&&o.name===osso)b=o;});if(!b)return false;av.updateMatrixWorld(true);const ws=new T.Vector3();b.getWorldScale(ws);
       mesh.scale.set(mesh.scale.x/(ws.x||1),mesh.scale.y/(ws.y||1),mesh.scale.z/(ws.z||1));mesh.position.set(pos[0]/(ws.x||1),pos[1]/(ws.y||1),pos[2]/(ws.z||1));b.add(mesh);return true;}catch(_e){return false;}};
     /* [giro 2621 · PO-2848] AGLI AUTOGRAFI NESSUN GEMELLO: visi e abiti erano sei per otto tifosi, quindi due coppie identiche, vicine nella foto.
        Ora otto visi (mai lo stesso ritratto due volte, ne' quello dell'eroe) e due abiti in piu'. Rosso __CPM_NO_G2621. */
     const chi2621=sceltaTifosi2715(seme,nome);
-    const postoFoto3222=(u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);suona(u,FE1023[k%FE1023.length],0.8+R(120+k)*0.3,R(130+k)*1.5);};
+    const postoFoto3222=(u,k)=>{const p=F1023[k%F1023.length];sposta(u,p[0],p[1],Math.atan2(CAM.foto.a[0]-p[0],CAM.foto.a[2]-p[1])*0.7);const n85=FE1023[k%FE1023.length],T85=n85==='rohr-swaying-arms'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3285||window.__CPM_NO_G3285B))?((clipDi(n85)||{}).duration||0)*[2,5,6].indexOf(k)/3:-1;/* [giro 3285] in tre con la stessa clip: stesso passo e un terzo di giro l'uno dall'altro, mai due gemelli. Rosso __CPM_NO_G3285B */
+      suona(u,n85,T85<0?0.8+R(120+k)*0.3:0.95,T85<0?R(130+k)*1.5:T85);};
     const tifosi1023=function*(pkg){stato.vestiti=[];stato.sciarpe=0;stato.telefoni=0;/* [giro 1521] un tifoso per pezzo */
       for(let i=0;i<P1023.length;i++){const col=TUTA1023[(i+seme)%TUTA1023.length],alt=1.64+R(60+i)*0.22;
         const b=corpoCG23(pkg,{shirt:col,shorts:col,socks:col,altezza:alt});if(!b)continue;
