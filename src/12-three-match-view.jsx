@@ -897,6 +897,10 @@ function _spoglia868(av,S,cache){let n=0;try{_vis868(av).forEach(r=>r.traverse(o
 /* centro fra le due mani del corpo disegnato (mondo) */
 function _mani868(root,out){try{if(!root)return null;const u=root.userData||(root.userData={});let B=u.m868;if(!(B&&B.vis&&B.vis.visible)){B=null;root.traverse(o=>{if(B||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;let l=null,r=null;for(const b of o.skeleton.bones){if(b.name==='hand_l')l=b;else if(b.name==='hand_r')r=b;}if(l&&r)B={l,r,vis:o};});u.m868=B;}
   if(!B)return null;const T=THREE,a=u.v868a||(u.v868a=new T.Vector3());B.l.getWorldPosition(out);B.r.getWorldPosition(a);return out.add(a).multiplyScalar(0.5);}catch(_e){return null;}}
+/* [giro 3353 · PO-3580] LA BANDA HA GLI STESSI COLORI SU TUTTE LE MAGLIE. Con la banda verticale il fondo e' il secondo colore e la banda quello del club (cosi' sui corpi, nelle schermate e nello
+   stemma): le maglie dei bambini e quella scambiata a fine partita erano al contrario. La fascia orizzontale sul petto ha i filetti neri e bianchi come sui corpi. Rosso window.__CPM_NO_G3353. */
+const _g3353=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3353);
+function _banda3353(x,p,c,c2){if(p==='vband'){x.fillStyle=c2;x.fillRect(0,0,64,64);x.fillStyle=c;x.fillRect(22,0,20,64);}else for(const [q,k] of [[7,'#111111'],[5,'#f4f4f4'],[2.5,c2]]){x.fillStyle=k;x.fillRect(0,32-q,64,2*q);}x.fillStyle=p==='vband'?c:c2;/* colletto e polsini */}
 /* la maglia in mano: sagoma a T (busto e maniche) nel colore della divisa, colletto nel secondo colore; il bordo alto e' fra le mani */
 function _tee868(scene,colore,accento,pat){const T=THREE,g=new T.Group();const s=new T.Shape();
   s.moveTo(-0.13,0);s.lineTo(-0.30,-0.06);s.lineTo(-0.38,-0.22);s.lineTo(-0.27,-0.27);s.lineTo(-0.21,-0.18);s.lineTo(-0.21,-0.62);s.lineTo(0.21,-0.62);s.lineTo(0.21,-0.18);s.lineTo(0.27,-0.27);s.lineTo(0.38,-0.22);s.lineTo(0.30,-0.06);s.lineTo(0.13,0);s.quadraticCurveTo(0,-0.09,-0.13,0);
@@ -907,6 +911,7 @@ function _tee868(scene,colore,accento,pat){const T=THREE,g=new T.Group();const s
   const p=String(pat||'solid');if(p==='stripes'||p==='stripesw'){const w=p==='stripesw'?10:6;for(let k=w;k<64;k+=2*w)x.fillRect(k,0,w,64);}
   else if(p==='hoops'){for(let k=6;k<64;k+=14)x.fillRect(0,k,64,7);}else if(p==='halves')x.fillRect(32,0,32,64);
   else if(p==='sash'){x.beginPath();x.moveTo(0,8);x.lineTo(12,0);x.lineTo(64,52);x.lineTo(52,64);x.closePath();x.fill();}
+  else if(_g3353()&&(p==='vband'||p==='band'))_banda3353(x,p,colore,accento);
   else if(p==='vband')x.fillRect(26,0,12,64);else if(p==='band')x.fillRect(0,26,64,12);else if(p==='sleeves'){x.fillRect(0,0,14,30);x.fillRect(50,0,14,30);}
   x.fillRect(22,0,20,3);/* colletto */
   const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.magFilter=T.NearestFilter;
@@ -1678,6 +1683,7 @@ function _stoffa1031(scene,colore,accento,pat){const T=THREE,NX=_NX1031,NY=_NY10
   const p=String(pat||'solid');if(p==='stripes'||p==='stripesw'){const w=p==='stripesw'?10:6;for(let k=w;k<64;k+=2*w)x.fillRect(k,0,w,64);}
   else if(p==='hoops'){for(let k=6;k<64;k+=14)x.fillRect(0,k,64,7);}else if(p==='halves')x.fillRect(32,0,32,64);
   else if(p==='sash'){x.beginPath();x.moveTo(0,8);x.lineTo(12,0);x.lineTo(64,52);x.lineTo(52,64);x.closePath();x.fill();}
+  else if(_g3353()&&(p==='vband'||p==='band'))_banda3353(x,p,colore,accento);
   else if(p==='vband')x.fillRect(26,0,12,64);else if(p==='band')x.fillRect(0,26,64,12);else if(p==='sleeves'){x.fillRect(0,0,16,26);x.fillRect(48,0,16,26);}
   x.fillRect(24,0,16,3);x.fillRect(0,23,15,2);x.fillRect(49,23,15,2);/* colletto e polsini */
   x.fillStyle='rgba(0,0,0,0.10)';for(let k=1;k<64;k+=2)x.fillRect(0,k,64,1);x.fillStyle='rgba(255,255,255,0.05)';for(let k=0;k<64;k+=3)x.fillRect(k,0,1,64);/* trama del tessuto */

@@ -15927,6 +15927,8 @@ function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.
   else if(p==='sash'&&_g3351()){x.beginPath();x.moveTo(X(11),Y(70));x.lineTo(X(4),Y(70));x.lineTo(X(-12.8),Y(124));x.lineTo(X(-12.8),Y(136));x.lineTo(X(-5.8),Y(136));x.lineTo(X(-5.8),Y(124));x.closePath();x.fill();}
   else if(p==='sash'){x.beginPath();x.moveTo(X(-16),Y(80));x.lineTo(X(-8),Y(80));x.lineTo(X(16),Y(126));x.lineTo(X(8),Y(126));x.closePath();x.fill();}
   else if(p==='sleeves'){x.fillRect(0,0,X(-17),h);x.fillRect(X(17),0,w-X(17),h);}
+  else if(p==='vband'&&_g3353()){x.fillRect(0,0,w,h);x.fillStyle=s;x.fillRect(X(-6.5),0,X(6.5)-X(-6.5),h);}/* [giro 3353] come l'eroe: il fondo e' il secondo colore, la banda quello del club */
+  else if(p==='band'&&_g3353())for(const [q,c] of [[6,'#111111'],[4.3,'#f4f4f4'],[2.1,c2]]){x.fillStyle=c;x.fillRect(0,Y(103-q),w,Y(103+q)-Y(103-q));}
   else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
   else if(p==='band')x.fillRect(0,Y(104),w,Y(114)-Y(104));}
 /* [giro 1881 · PO-2108] L'EROE IN VISITA E SUL PALCO: STA IN PIEDI RILASSATO E SALUTA. Le clip di applauso Rohr sul corpo in tuta tenevano per tutta la scena le mani congiunte sulla pancia,
