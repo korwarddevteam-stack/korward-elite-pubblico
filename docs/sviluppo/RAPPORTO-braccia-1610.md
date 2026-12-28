@@ -1336,3 +1336,19 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Guardiano** `abbraccio-portata-3469` (rosso `__CPM_NO_G3469`), 46 secondi.
 - **Controllo riparato**: `abbraccio-gol-3429` ora gira a passo fisso (film-1700, ~25 s); a orologio, col banco carico, usciva «non giudicato». Se in una scena nessuno abbraccia passa al seme dopo (al massimo quattro). Il rosso cade se cade una delle due prove del verde.
 - **Girati**: abbraccio-portata-3469, abbraccio-gol-3429, abbraccio-2676, abbraccio-1279, abbraccio-2112, vita-2677, pugni-2981, coro-2679, braccia-tese-3008, corpi-partita-3468, mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.
+
+## Giro 3470 · PO-3697 — in partita nessuno porta il viso del pacchetto
+**Richiesta** (Antonio, 28/12): «Il viso del pacchetto deve comparire solo quando c'è la folla, può essere utilizzato per personaggi secondari in scene secondarie, altrimenti non deve mai comparire».
+**Misura.** Rete normale: 23 volti pronti 0,4 s dopo i corpi. Rete lenta (3 s a file): circa 5 s, tutti mentre si vede il campo 2D. Senza i file dei volti: alla prima azione 10 su 23, tutti dopo circa 60 s.
+**Correzione.** Chi aspetta il suo volto ne prende in prestito uno già pronto di un compagno di partita (mai quello dell'eroe), con la carnagione più vicina e il meno usato; quando arriva il suo, il prestito si toglie (`_presta3470`, `_rende3470`, src/16; chiamata dal ciclo della partita, src/12). Nessuna cottura in più: 40 ms in tutto sul banco per 19 corpi con le loro tre forme.
+**Due difetti trovati prima della consegna.** 1) Il prestito girava dentro il disegno, quando i corpi piccoli hanno per un istante la forma leggera (giro 2232): il ritratto finiva sulla testa del pacchetto, viso mezzo scuro. Ora gira prima. 2) Le altre forme dello stesso corpo (lod) restavano con la testa del pacchetto: da lontano lo stesso mosaico. Lo ha trovato leggeri-2232, rosso 3 volte su 4 col ramo e verde 2 su 2 con la 793. Ora si vestono tutte insieme con lo stesso volto: verde 3 su 3.
+**Guardiano** `viso-partita-3470` (verde e rosso insieme, guarda tutte le forme del corpo). Rosso `__CPM_NO_G3470`.
+**Limiti.** Finché nessun volto è pronto non c'è niente da prestare. Senza rete due giocatori possono avere per un po' lo stesso viso. Da vicino ho guardato cinque visi per partita, gli altri li copre il conteggio. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3471 · PO-3698 — dopo il gol nessuno resta in guardia e nessuno si pianta a gambe larghe
+**Da dove viene.** Difetto visto nei film dell'abbraccio (giro 3469). **Misura** (film a passo fisso, gi64, seme 52): chi si sposta piano di lato suona il passo laterale intero con la cadenza già al minimo, piedi fino a 1,11 u l'uno dall'altro; il 30-43 % dei fotogrammi degli avversari dopo il gol è in posa di guardia, uno a 2,7 u da chi festeggia per tutta l'esultanza.
+**Correzione** (src/12). Sotto il minimo di cadenza il passo laterale si accorcia (il resto del peso va alla posa ferma): piedi al massimo a 0,74 u e solo mentre si muove. Dal gol alla fine della scena la posa di guardia si spegne per i giocatori di movimento, i portieri restano com'erano.
+**Guardiano** `gambe-festa-3471` (film vero, due bracci sulla stessa scena, fino a cinque semi per il rosso del passo). Rosso `__CPM_NO_G3471`.
+**Limiti.** Una scena misurata (gi64) su cinque semi; non girati gate completo, partita-vera, telefono.
+
+**Nota memoria (giri 3470-3471).** memoria-938 è rosso sul ramo (430 MB alla terza partita, limite 400) e uguale sulla 7.999.793 senza queste modifiche (432 MB): resta viva una scena per ogni partita giocata. Non dipende da questi giri.
