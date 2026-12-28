@@ -41746,6 +41746,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(!(typeof window!=='undefined'&&window.__CPM_NO_G3347)){if(sr.current._r3347!==P.hlSitKey){sr.current._r3347=P.hlSitKey;hero._vx=(hero._vx||0)*0.3;hero._vz=(hero._vz||0)*0.3;}/* con chi lo ha saltato ancora addosso il punto «2,5 u dietro di lui» cadeva ALLE SPALLE dell'eroe, che faceva mezzo passo indietro: finche' e' vicino si corre verso il pallone, di lato a chi lo porta */
                 const _bx=ball.position.x-hero.position.x,_bz=ball.position.z-hero.position.z,_bl=Math.hypot(_bx,_bz);
                 if(_dl<5.5&&_bl>1.2&&Math.hypot(hero.position.x-_hold31.x,hero.position.z-_hold31.z)<11){const _L7=_dl<3&&Math.hypot(hero._vx||0,hero._vz||0)>5?(_dl<2.1?1.6:2.2):3,_w7=clamp((5.5-_dl)/2,0,1),_ux=_bx/_bl,_uz=_bz/_bl,_sd=(_dx*_uz-_dz*_ux)>0?-1:1;_px+=(hero.position.x+_ux*_L7+_uz*_sd*0.7-_px)*_w7;_pz+=(hero.position.z+_uz*_L7-_ux*_sd*0.7-_pz)*_w7;_hx95=_px;_hz95=_pz;}
+                /* [giro 3539 PO-3766, rosso __CPM_NO_G3539, guardiano rincorsa-corpo-3539] CHI RINCORRE RESTA UN PASSO DIETRO, NON DENTRO IL CORPO DI CHI SCAPPA. MISURATO (partite vere, semi 515 hl 2 e 512 hl 1, «Anticipa sul primo controllo»
+                   perso): l'eroe andava a 9-10 u/s, l'altro col pallone a 6-8: lo raggiungeva a 1,5 s e per quasi un secondo gli correva addosso, a 0,2-0,5 u, col pallone fra i suoi piedi sotto la scritta «Saltato secco».
+                   Staccati i due corpi, quando e' vicino punta 1,5 u dietro all'altro, dal lato in cui si trova, e corre alla sua velocita'. */
+                if(!(typeof window!=='undefined'&&window.__CPM_NO_G3539)){let R=sr.current._r3539;if(!R||R.k!==P.hlSitKey)R=sr.current._r3539={k:P.hlSitKey,t:0,on:0,s:0,x:_wx,z:_wz,u:0,w:0};R.t+=aDt;
+                  if(aDt>0){const g=Math.min(1,aDt*8);R.u+=((_wx-R.x)/aDt-R.u)*g;R.w+=((_wz-R.z)/aDt-R.w)*g;R.x=_wx;R.z=_wz;}
+                  if(!R.on&&(_dl>1.9||R.t>0.5))R.on=1;const sp=Math.hypot(R.u,R.w);
+                  if(R.on&&sp>1.5&&_dl<3.6){const u=R.u/sp,w=R.w/sp,al=-(_dx*u+_dz*w),la=-_dx*w+_dz*u;if(!R.s)R.s=la<0?-1:1;const fi=al>-0.7,A=fi?al-0.6:-1.5,L=(fi?1.7:0.9)*R.s,k=clamp((3.6-_dl)/0.9,0,1),ff=Math.min(sp,9)*0.3;
+                    const X=_wx+u*(A+ff)+w*L,Z=_wz+w*(A+ff)-u*L;_px+=(X-_px)*k;_pz+=(Z-_pz)*k;const ex=_px-_hold31.x,ez=_pz-_hold31.z,el=Math.hypot(ex,ez);if(el>12){_px=_hold31.x+ex/el*12;_pz=_hold31.z+ez/el*12;}_hx95=_px;_hz95=_pz;}}
                 try{if(_CPM_TEST){const W=(window.__CPM_G3347=window.__CPM_G3347||[]);if(W.length<400)W.push([+performance.now().toFixed(0),+_dl.toFixed(2),+Math.hypot(hero._vx||0,hero._vz||0).toFixed(1)]);}}catch(_e){}
                 if(!(sr.current._r2638&&sr.current._r2638.k===P.hlSitKey&&sr.current._r2638.f)){hero._ctx=_px;hero._ctz=_pz;}}
               /* [giro 2638 PO-2865, rosso __CPM_NO_G2638, guardiano rincorsa-2638] FINITA LA RINCORSA CI SI FERMA, NON SI TORNA INDIETRO. Misurato (partite vere semi 146, 149, 160, 171 hl 1): in corsa superava di slancio
@@ -41753,6 +41761,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               if(!(typeof window!=='undefined'&&window.__CPM_NO_G2638)){const _r38=sr.current._r2638&&sr.current._r2638.k===P.hlSitKey?sr.current._r2638:(sr.current._r2638={k:P.hlSitKey,x:hero.position.x,z:hero.position.z,f:0});
                 const _hx=hero.position.x,_hz=hero.position.z,_mx=_hx-_r38.x,_mz=_hz-_r38.z,_mv=Math.hypot(_mx,_mz)/Math.max(aDt,1e-3);
                 if(!_r38.f&&Math.hypot(_hx-_hold31.x,_hz-_hold31.z)>(_mx47===12?10.8:2)&&((_px-_hx)*_dx+(_pz-_hz)*_dz<=0))_r38.f=1;
+                if(!_r38.f&&!(typeof window!=='undefined'&&window.__CPM_NO_G3539)){const m=Math.hypot(_hx-_hold31.x,_hz-_hold31.z);if(m>7&&Math.hypot(_px-_hold31.x,_pz-_hold31.z)<m+0.15)_r38.f=1;}/* [giro 3539] chi scappava ha svoltato: non lo si segue tornando sui propri passi */
                 _r38.x=_hx;_r38.z=_hz;if(_r38.f===1){if(_mv<0.6&&_r38.v)_r38.f=2;_r38.v=1;_r38.px=_hx;_r38.pz=_hz;}if(_r38.f){_hx95=_r38.px;_hz95=_r38.pz;}}}
             /* [giro 3265 PO-3492, rosso __CPM_NO_G3265, guardiano scivolata-riparte-3265] VINTO IL PALLONE E DATO AL COMPAGNO, L'EROE RIPARTE. MISURATO (partita vera, seme 442 hl 2, scivolata riuscita): il pallone
                andava a 10 u, lo portava via un compagno e l'eroe, rialzato, restava fermo e di spalle all'azione fino alla fine. Ora accompagna la ripartenza: fino a 7 u avanti, passando di lato al battuto. */
@@ -41806,6 +41815,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               const dx=pi.mesh.position.x-pj.mesh.position.x,dz=pi.mesh.position.z-pj.mesh.position.z,d=Math.hypot(dx,dz);
               if(d<_MINSEP&&d>0.001){const push=(_MINSEP-d)*0.25,ux=dx/d,uz=dz/d;
                 pi.mesh.position.x+=ux*push;pi.mesh.position.z+=uz*push;pj.mesh.position.x-=ux*push;pj.mesh.position.z-=uz*push;}}}}
+        /* [giro 3539 PO-3766] E I COMPAGNI CHE RIENTRANO GLI GIRANO AL LARGO: chi porta via il pallone non sta nella separazione qui sopra e due o tre corpi gli passavano attraverso (0,1-0,4 u). Spinta di lato, al massimo 8 u/s, che sale di 45 u/s al secondo. */
+        {const _q9=sr.current._post31;if(isResult&&aDt>0&&P.hlSuccess!==true&&_q9&&_q9.k===P.hlSitKey&&_q9.win&&_q9.win!==hero&&!_q9.ok&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3539)){
+          const c=_q9.win,o=_q9.o3539||(_q9.o3539={x:c.position.x,z:c.position.z}),cu=(c.position.x-o.x)/aDt,cw=(c.position.z-o.z)/aDt;o.x=c.position.x;o.z=c.position.z;
+          for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||m===c||(all[i]&&all[i].gk))continue;let q=m._q3539;if(!q||q.k!==P.hlSitKey)q=m._q3539={k:P.hlSitKey,x:m.position.x,z:m.position.z,u:0,w:0,s:0};
+            const rx=m.position.x-c.position.x,rz=m.position.z-c.position.z,d=Math.hypot(rx,rz),vx=(m.position.x-q.x)/aDt-cu,vz=(m.position.z-q.z)/aDt-cw,w=Math.hypot(vx,vz);let tu=0,tw=0;
+            if(d<10&&w<30){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;if(tc>-0.02&&tc<1){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=1.6-la*q.s;if(manca>0){const t=Math.min(8,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
+              if(d<1.5&&d>0.01){const t=Math.min(8,(1.5-d)*14);tu+=rx/d*t;tw+=rz/d*t;}}
+            const du=tu-q.u,dw=tw-q.w,dl=Math.hypot(du,dw),a=45*aDt;if(dl>a){q.u+=du/dl*a;q.w+=dw/dl*a;}else{q.u=tu;q.w=tw;}
+            m.position.x+=q.u*aDt;m.position.z+=q.w*aDt;q.x=m.position.x;q.z=m.position.z;}}}
         /* [giro 3255 PO-3482, rosso __CPM_NO_G3255, guardiano largo-eroe-3255] CHI CORRE DOPO IL CALCIO GIRA AL LARGO DELL'EROE. La separazione qui sopra non conta l'eroe: misurato (partite vere, semi 427-429, tre azioni su tre) un avversario in
            corsa gli passava a 0,55-0,6 u, spalla dentro spalla. Partito il pallone, chi arriverebbe a meno di 1,3 u entro 0,8 s allarga la corsa dal lato in cui gia' passa: spinta laterale al massimo di 4 u/s, che sale e scende di 20 u/s al secondo. */
         {const _S5=sr.current;let _o5=_S5._o3255;if(!isResult||P.hlDef||celebT>=0||P.ceremony||P.shootout){if(_o5)_S5._o3255=null;}
