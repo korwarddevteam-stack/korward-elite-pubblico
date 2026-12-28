@@ -189,7 +189,6 @@ const CREDITI254=[
     ...((typeof window!=='undefined'&&window.__CPM_NO_G2696)?[]:[
     {n:"«The Ancient Legend»",d:"Musica della notte prima della finale. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
     {n:"«A Legend Will Rise»",d:"Musica della vittoria. Fonte: opengameart.org",aut:"CodeManu",lic:"CC0 (pubblico dominio)"},
-    {n:"«Sad Orchestral Theme»",d:"Musica della sconfitta. Fonte: opengameart.org",aut:"Gichco",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 3496] le seconde tracce, CC0: voci di cortesia */
@@ -197,8 +196,9 @@ const CREDITI254=[
     {n:"«Cinematic percussion loop»",d:"Musica della riunione tecnica e della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
     {n:"«Pirates Incoming»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"},
     {n:"«Hero's Reprise»",d:"Seconda musica della vittoria. Fonte: opengameart.org",aut:"nene",lic:"CC0 (pubblico dominio)"},
-    {n:"«A New Start (short solo piano)»",d:"Seconda musica della sconfitta. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
-    {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"}]),
+    {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"},
+    /* [giro 3513] */{n:"«Happy moments (piano 1.4)»",d:"Musica di nozze e nascita. Fonte: opengameart.org",aut:"Centurion_of_war",lic:"CC0 (pubblico dominio)"},
+    {n:"«Epic Trial»",d:"Musica dell'arrivo in un club nuovo e dei momenti di tensione. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 161] le tre sorgenti nuove: l'«ohh» dello stadio e i due brani delle cerimonie (voci assenti col rosso __CPM_NO_G161) */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G161)?[]:[
     {n:"«Match amical France-USA — 58241 spectateurs — Action ratée sur faute»",d:((typeof window!=='undefined'&&window.__CPM_NO_G172)?"«Ohh» del pubblico":"Brusio e «ohh» del pubblico")/* [giro 172] il letto della folla viene da questa registrazione */+". Fonte: Wikimedia Commons",aut:"Romainbehar",lic:"CC0 1.0 (pubblico dominio)"},
@@ -324,7 +324,19 @@ async function salvaCopia331(){
   return{n,nome};
 }
 function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1204)?SP.sm:SP.box;}catch(_e){return SP.box;}}
+/* [giro 3473 · PO-3700] «CONTINUA» PREPARATO MENTRE LA SCHERMATA ASPETTA. Dentro il tocco cadevano la creazione del contesto audio e la prima esecuzione della
+   migrazione del salvataggio (codice mai eseguito, elenchi dei nomi e delle rose ancora vuoti): 100-150 ms a x4. Ora si fanno a schermata ferma, in due compiti
+   separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
+   Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
+let _fatto3473=false;
+function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
+  let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
+  const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
+  const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;});}).catch(()=>{});}),500);
+  return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
+  useEffect(()=>scaldaContinua3473(slots),[slots]);
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
   const[confirmDel,setConfirmDel]=useState(null);
@@ -1410,6 +1422,7 @@ function nuoviTraguardi441(p){
 }
 function addioAperto441(p){return !_no441()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age|0)>=32&&(p.nationalCaps|0)>=20&&!p.addioNaz441&&(p.week||1)<=6&&!(p.addioChiesto441===(p.season||1));}
 function CardTraguardo441({player,onChiudi}){
+  useMomento3514(!_no441()&&player&&player.trag441Nuovo?'career.milestone':null);
   if(_no441())return null;const id=player&&player.trag441Nuovo;const t=id&&TRAG441.find(x=>x.id===id);if(!t)return null;
   const a=albo441(player.nation);const flag=(NAT_CLUB_DATA[player.nation]||{}).nat||"🏳";
   const extra=id==="recPres"?`Superato ${a.pres[0].nome} (${a.pres[0].n}).`:id==="recGol"?`Superato ${a.gol[0].nome} (${a.gol[0].n} gol).`:"";
@@ -1550,6 +1563,7 @@ function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=
   return{...p,convocazioni848:{prima,tornei:tornei.slice(-12)}};}
 function Convocazione848({dati,onChiudi}){
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  useMomento3514(dati&&!(dati.scena2461&&_g2461())?'career.callup':null);
   if(!dati)return null;
   return(<div data-cpm="convocazione848">
     <style>{"@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}"}</style>
@@ -1826,6 +1840,9 @@ function Convocati2461({dati,onChiudi}){
       if(dt>=beats[b][1]){clearInterval(id);if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
     try{if(typeof window!=='undefined')window.__CPM_SCENA2461={tipo:S&&S.tipo,beat:beats[b][0],nBeat:beats.length,righe:righe.length,iEroe:iE};}catch(_e){}
     return()=>clearInterval(id);},[b]);// eslint-disable-line
+  /* [giro 3514] la lista si legge sui tamburi, coi fotografi in sala; la sigla parte quando il lettore arriva al tuo nome */
+  useTema2696(S&&_g3514()?(chi?'vita':vig?'notte':'riunione'):null);useAmbiente3494(S&&_g3514()&&!vig&&!chi?'sala':null);
+  useMomento3514(S&&beats[b][0]==='lista'&&t>=(iE+1)*_PASSO2461?'career.callup':null);
   if(!S)return null;
   const k=beats[b][0];
   /* lista: un nome ogni _PASSO2461 ms, sul tuo nome la lista si ferma _SOSTA2461 ms */
@@ -2240,6 +2257,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   // [6.58.0] CERIMONIA DI RITIRO — tributo d'addio animato (flash-safe) prima del riepilogo. Saltata con reduced-motion.
   const _reduceCer=(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [cer,setCer]=useState(!_reduceCer);
+  useRitiro3516(cer);/* [giro 3516] */
   const [cer2,setCer2]=useState(false);// [7.20.0] atto II: la lettera d'addio + maglia ritirata
   const bio=generateRetirementBio(p,legacyScore);
   /* [7.20.0 L'ADDIO AL CALCIO — backlog favola] atto II della cerimonia: LETTERA D'ADDIO in prima persona
@@ -3970,6 +3988,7 @@ function TutorialOverlay({name,step,onNext,onSkip,rivista,player,onParti,onPassi
 }
 /* Sprint 217 — MilestoneCelebrationModal: overlay per milestone big (g50,g100,m100,ovr90) */
 function MilestoneCelebrationModal({milestone:_m0,onDismiss}){
+  useMomento3514(_m0?(/record/i.test(_m0.txt||'')?'career.record':/❌|💔|spezzat|mancat|tradit/i.test(_m0.txt||'')?'notify.neg172':'career.milestone'):null);
   const milestone=_F2794()?{..._m0,color:TINTE.oro}:_m0;/* [giro 2943] un oro solo per tutte le tappe: prima rosso, viola o verde secondo la tappa */
   const _f97=_F2794();React.useEffect(()=>{if(_f97)return;/* [giro 2797] si chiude da te: sparendo da sola, il dito finiva su «Tienila per dopo» della carta sotto */const t=setTimeout(onDismiss,4500);return()=>clearTimeout(t);},[]);
   const icon=milestone.txt.split(" ")[0];

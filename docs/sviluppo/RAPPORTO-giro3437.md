@@ -44,7 +44,7 @@ Rossi già sulla 790 pubblicata, non toccati: `rari-2594` e `regia-2596` (scritt
 ## Giro 3439 (PO-3666): dopo ogni partita restavano tre scene 3D in memoria
 Difetto già presente nella 790 pubblicata, trovato con `memoria-2483`. La controluce del giro 1705 scrive una funzione sui materiali dei corpi, che restano in cache fra una partita e
 l'altra: la funzione nasceva dentro ThreeMatchView e si portava dietro tutta la scena (percorso letto nell'istantanea della memoria: cache dei modelli → materiale → `onBeforeCompile` → scena).
-Ora nasce fuori (`_luceF3439`, src/12) e a ogni partita sostituisce quella di prima invece di avvolgerla. Lo shader è lo stesso testo.
+Ora nasce fuori (`_luceF3439`, src/12) e a ogni partita sostituisce quella di prima invece di avvolgerla. Lo shader è lo stesso testo. Lo stesso difetto è stato corretto in parallelo dal giro 3463 (PO-3690, `_vesteLuce3463`): nell'unione resta quella correzione e questa è stata tolta; qui restano le misure e `memoria-2483` nella riga di src/12.
 
 | Home dopo la 1ª partita | 790 | dopo |
 |---|---|---|

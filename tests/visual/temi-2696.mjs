@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const st = [], ok = (n, c, i = '') => st.push([n, !!c, i]);
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8');
 const guai = []; let peso = 0;
-for (const k of TEMI) for (const e of ['ogg', 'mp3']) {
+for (const k of TEMI.map(k => k === 'sconfitta' ? 'vigilia-c' : k)/* [giro 3520] */) for (const e of ['ogg', 'mp3']) {
   const n = `music/temi/2696-${k}.${e}`, r = reg[n], f = path.join(ROOT, 'assets/audio', n), b = fs.existsSync(f) ? fs.statSync(f).size : 0; peso += b;
   if (!r || !b || r.byte[e] !== b) { guai.push(n + ' peso'); continue; }
   const s = r.sorgente || {}; if (r.cc0 !== true || !/^CC0/.test(s.licenza || '') || !/^https:\/\/opengameart\.org\/content\//.test(s.pagina || '') || !s.autore || !/^\d{4}-\d\d-\d\d$/.test(s.letta || '') || !/^[0-9a-f]{64}$/.test(s.sha256 || '')) guai.push(n + ' licenza');
@@ -33,7 +33,7 @@ async function scene(rosso) {
   await p.evaluate(() => { AudioMgr.setOn('music', false); }); R.spento = await p.evaluate(() => !AudioMgr.getCfg().on.music); await p.evaluate(() => { AudioMgr.setOn('music', true); });
   await p.evaluate(() => __CPM_CAREER.dismiss()); R.chiuso = await aspetta(p, null, 5000);
   await p.evaluate(() => { AudioMgr.setOn('music', false); __CPM_CAREER.nego1008(); }); await sleep(1500); R.muto = !(await T(p)).suona; await p.evaluate(() => { AudioMgr.setOn('music', true); __CPM_CAREER.dismiss(); }); await aspetta(p, null, 5000);
-  await p.evaluate(() => __CPM_CAREER.patch({ popularity: 78, autografi883: 1 })); R.autografi = await p.waitForFunction(() => __CPM_TEMA2696().pila.includes('vita'), null, { timeout: 20000 }).then(() => true).catch(() => false);
+  await p.evaluate(() => __CPM_CAREER.patch({ popularity: 78, autografi883: 1, week: 6, weekLived: 6 })/* [giro 3513] dal giro 2593 nelle prime due settimane gli autografi aspettano: il salvataggio di prova stava alla seconda */); R.autografi = await p.waitForFunction(() => __CPM_TEMA2696().pila.includes('vita'), null, { timeout: 20000 }).then(() => true).catch(() => false);
   R.vita = await aspetta(p, 'vita', rosso ? 4000 : 15000);
   R.cer = await p.evaluate(async () => { AudioMgr.ceremony('premiazioni'); const a = __CPM_TEMA2696().ora; AudioMgr.ceremony(null); return a; });
   R.vitaFine = await p.waitForFunction(() => !__CPM_TEMA2696().pila.length, null, { timeout: 60000 }).then(() => true).catch(() => false);

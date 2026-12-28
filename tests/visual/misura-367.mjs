@@ -110,6 +110,9 @@ export function misura(o) {
   /* l'uscita e' l'arrivo sul fondo: primo fotogramma col pallone a x >= piano dei pali - 0,15 (il pallone si ferma a 48,5); punizione e
      rigore si fermano un decimo prima (misurato 48,4): per loro vale il primo fotogramma entro mezza unita' dal piano */
   let iX = -1; for (const soglia of [0.15, 0.5]) { const i = T.findIndex(r => r.bx >= GLX - soglia); if (i >= 0) { iX = i; cross = { z: T[i].bz, y: T[i].by, ck: T[i].ck - k0.ck, inArco: !!T[i].at }; break; } }
+  /* [giro 3512 PO-3739] dal giro 1165 il pallone non si ferma sul fondo: il primo fotogramma «oltre» puo' stare gia' 0,7 u dietro la linea e, su un tiro obliquo, un metro piu' largo (gi0: bersaglio
+     e volo a 6,19, fotogramma letto a 6,98). Il punto d'uscita e' quello sulla retta fra i due fotogrammi, dove il pallone passa a x = piano dei pali - 0,1, il punto in cui l'arco finisce. */
+  if (iX > 0) { const p = T[iX - 1], q = T[iX], xf = GLX - 0.1; if (p.bx < xf && q.bx > xf) { const w = (xf - p.bx) / (q.bx - p.bx); cross.z = p.bz + (q.bz - p.bz) * w; cross.y = p.by + (q.by - p.by) * w; } }
   const L = T[T.length - 1];
   /* |z| massima DOPO l'uscita (prima conta il punto del calcio: un tiro dalla fascia parte gia' largo) */
   const D = iX >= 0 ? T.slice(iX) : [];
