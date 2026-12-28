@@ -3416,6 +3416,10 @@ const getThisWeekMatchday=()=>{
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
   useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
+  /* [giro 3466 · PO-3693] la serata dei premi: pronta dalla Home a campionato finito (o a ultima gara giocata). Se non sei sul podio resta per «La notte dei premi» della sintesi */
+  const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
+  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466)return dopoVelo3441(()=>preparaGala3466(player));
+    if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3442 · PO-3669] la serata di presentazione si prepara mentre si leggono i passi d'apertura che la precedono; dopo il ritiro e le scelte d'estate, che cambiano la squadra o
      hanno una scena loro. Se poi si cambia numero di maglia la firma cambia e si riprepara. Rosso __CPM_NO_G3442 */
   const firmaPres3442=()=>{try{return JSON.stringify([player.club&&player.club.id,player.season||1,player.proStatus,player.avatarId||0,player.jerseyNum||0,player.name,presBeats().map(b=>b&&b.n)]);}catch(_e){return '';}};
