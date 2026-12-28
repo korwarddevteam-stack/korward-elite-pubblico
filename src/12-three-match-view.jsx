@@ -13036,6 +13036,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          let _V=sr.current._volo274;
          if(!_V||_V.k!==P.hlSitKey||_V.dur!==ballArcDur){const _d0=Math.hypot(_cx-ball.position.x,_cz-ball.position.z);const _lon=_d0>4&&ballArcT<-0.05;
            _V=sr.current._volo274={k:P.hlSitKey,dur:ballArcDur,on:_lon&&!_no274,sx:ball.position.x,sz:ball.position.z,sy:ball.position.y,t0:ballArcT,f:0,tr:0,d0:_d0,D:Math.max(Math.abs(ballArcT),_d0/32),H:Math.min(5,0.12*_d0),w:null};
+           if(_V.on&&P.hlType==='pass'&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3403)){_V.p03=true;_V.D=Math.max(Math.abs(ballArcT),_d0/28);if(P.hlVariant!=='pass_lofted')_V.H=Math.min(0.5,0.03*_d0);}/* [giro 3403] passaggio ricevuto rasoterra */
            /* testimone in ENTRAMBI i bracci: ogni conclusione armata col pallone lontano, e la velocita' di scena massima del pallone nel caricamento */
            if(_lon&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_VOLO274=window.__CPM_VOLO274||[]);if(W.length<100){_V.w={d0:+_d0.toFixed(1),D:+_V.D.toFixed(2),t0:+ballArcT.toFixed(2),vmax:0,rosso:_no274?1:0};W.push(_V.w);}}catch(_e){}}}
          /* [giro 2129 PO-2356, rosso __CPM_NO_G2129, guardiano piede-pallone-2129] IL PALLONE ASPETTA DOVE ARRIVA IL PIEDE. Antonio 24/12 «I tiri devono essere piu'
@@ -13069,6 +13070,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            let _F=sr.current._f2539;if(!_F||_F.k!==P.hlSitKey||_F.dur!==ballArcDur)_F=sr.current._f2539={k:P.hlSitKey,dur:ballArcDur,y0:ball.position.y,T:Math.max(0.05,-ballArcT)};
            const _u9=clamp(1+ballArcT/_F.T,0,1);_y2539=_F.y0+(_cy23-_F.y0)*_u9+(_ac3291(P)?0.7/* [giro 3291] sulla rovesciata il pallone sale e spiove sul piede: fermo alla vita, il corpo gli passava attraverso */:Math.min(0.5,0.5*_F.T*_F.T))*4*_u9*(1-_u9);}
          const _px274=ball.position.x,_pz274=ball.position.z;
+         if(_V.p03&&_V.on&&_V.f<_V.D-Math.abs(_V.t0)&&_cgAvatar._gAct)_cgAvatar._gAct.time=Math.min(+_cgAvatar._gAct.time||0,0.02);/* [giro 3403] il gesto resta al primo fotogramma finche' il pallone non e' vicino */
          if(_V.on&&_V.f<_V.D){_V.f+=aDt;_V.tr+=(sr.current._dtReal708||aDt);const _u=Math.min(_V.f/_V.D,1);
            ball.position.x=_V.sx+(_cx-_V.sx)*_u;ball.position.z=_V.sz+(_cz-_V.sz)*_u;ball.position.y=_V.sy+(_cy23-_V.sy)*_u+_V.H*Math.sin(_u*Math.PI);
            _vol274=true;if(sr.current._bj0){sr.current._bj0.src='volo274';sr.current._bj0.srcs.push('volo274');}}
@@ -14975,6 +14977,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   let _c=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];const _c0=_c;_c+=(g.dur||0)/_durT;g.before={...g.before,[id]:[_sx+(_ex-_sx)*_c0,_sy+(_ey-_sy)*_c0]};g.after={...g.after,[id]:[_sx+(_ex-_sx)*_c,_sy+(_ey-_sy)*_c]};}});
                 sr.current._g364={k:P.hlSitKey,fin:_fin,due:_due,tw:_tw,t2:_t2,sg:_G.sg,fase:null,set:_set,cw:[G2X(_G.xC),G2Z(_G.yW)]};}
             }catch(_e364){}}
+            /* [giro 3404 PO-3631, rosso __CPM_NO_G3404, guardiano pallone-piede-3404] IL LANCIO GIA' ARRIVATO NON SI RIGIOCA. «Conclusione di prima» (partite vere, semi 489 e 490 hl 7): il pallone e'
+               gia' fra i piedi dell'eroe, ma il primo tratto e' il lancio del compagno verso un punto 2,6 u piu' avanti (oltre la soglia dei tratti gia' avvenuti, 2,4 u): il pallone faceva un saltello di
+               0,6 u da solo, prima che l'eroe si muovesse. Ora quel tratto e' una conduzione dell'eroe: stessa corsa, stessa durata, pallone ai piedi. */
+            if(tlBuildN>1&&tlSeg[0].kind==='through'&&tlSeg[0].fromId!=='HERO'&&tlSeg[1].toId==='HERO'&&hero&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3404)&&ball.position.y<0.6&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<1.2){
+              const g=tlSeg[0],_pr=[hero.position.x+50,hero.position.z/0.68+50],_ar=(g.after&&g.after.HERO)||g.to;
+              tlSeg=[{...g,g3404:1,kind:'carry',fromId:'HERO',toId:'HERO',from:_pr,to:_ar},{...tlSeg[1],fromId:'HERO',from:_ar},...tlSeg.slice(2)];}
             /* [giro 2542 PO-2769, rosso __CPM_NO_G2542, guardiano tiro-diretto-2542] CHI HA IL PALLONE E SCEGLIE IL TIRO, TIRA. La costruzione del tiro passa da un
                compagno (appoggio e ritorno), ma l'uomo vero puo' essere a 20-30 u alle spalle, fuori quadro. MISURATO su «Ricevi fra le linee» → «Tiro da fuori»: il pallone
                tornava indietro di 17-28 u verso nessuno e poi rientrava, prima di un tiro da x 37 invece che da dove si era scelto. Se l'uomo dello scambio e' oltre
@@ -15672,6 +15680,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 3253 PO-3480, rosso __CPM_NO_G3253, guardiano passaggio-piedi-3253] CHI PASSA NON SUPERA IL PALLONE PRIMA DI CALCIARLO. MISURATO (partita vera seme 426 hl 3 e banco gi25, 105, 120): l'eroe
              partiva subito e al calcio era 0,4-0,6 u oltre il pallone, che usciva da dietro i talloni e gli passava accanto. Col pallone gia' fra i piedi la corsa in avanti comincia al calcio. */
           let _at53=actT;if(actType==="pass"&&!P.hlDef&&!_cineTest&&ball&&!(typeof window!=='undefined'&&window.__CPM_NO_G3253)){const F=sr.current._f3253&&sr.current._f3253.k===P.hlSitKey?sr.current._f3253:(sr.current._f3253={k:P.hlSitKey,on:Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<0.7&&ball.position.y<0.5,t:null});
+            const _v03=sr.current._volo274;if(!F.on&&F.v==null&&_v03&&_v03.k===P.hlSitKey){F.v=!!_v03.p03;}if(F.v){if(F.t==null&&ballArcT>0)F.t=Math.max(0,actT-dt);_at53=F.t==null?0:actT-F.t;}
             if(F.on){if(F.t==null&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>0.55)F.t=Math.max(0,actT-dt);_at53=F.t==null?0:actT-F.t;}}
           const _ap=Math.min((_at53/_T2)/0.5,1);// avvicinamento completo entro il contatto (~metà gesto), poi tiene
           if(P.hlDef&&(actType==="tackle"||actType==="dribble"||actType==="build")){
@@ -17979,7 +17988,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){
                   const _v85=_cdU0229/Math.max(aDt,1e-3),_n85=sr.current._n798;let q=_hm._q3200;
                   if(!q||q.f<_n85-1){const ox=(sr.current._f103x!=null?sr.current._f103x:ball.position.x)-_hm.position.x,oz=(sr.current._f103z!=null?sr.current._f103z:ball.position.z)-_hm.position.z,od=Math.hypot(ox,oz);
-                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};}
+                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};
+                    if(sg.g3404&&od<0.4){q.e=0;q.d0=od;if(od<=0.15)q.a0=_thN382;}}/* [giro 3404] pallone proprio sotto il corpo: parte da li', non da 0,7 u piu' avanti */
                   q.f=_n85;q.v+=(Math.min(_v85,12)-q.v)*Math.min(aDt*8,1);const _r85=clamp((q.v-1.2)/5,0,1);q.tc+=aDt;
                   if(q.e<1)q.e=Math.min(1,q.e+aDt*clamp(q.v/2.5,0.12,1)/0.3);
                   let _pr=null;const _a85=(glbAvatars||[]).find(x=>x&&x.proc===_hm&&x._footL&&x._footR);
@@ -18930,7 +18940,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const _hold121=actType==="header"&&P.matchPhase==="hl_result"&&sr.current._w146k===P.hlSitKey&&sr.current._l146===false&&actT>=gwOf("header","vita")-0.15&&!(typeof window!=='undefined'&&window.__CPM_NO_G121H);
           const _hold665=actType==="dribble"&&actT>=0.40&&!!(sr.current._c665&&sr.current._c665.k===P.hlSitKey);/* [giro 665] il dribbling perso resta vivo finche' arriva chi lo chiude */
           const _hold3211=(actType==='freekick'||actType==='penalty')&&!!(sr.current._r3211&&sr.current._r3211.on&&sr.current._r3211.k===P.hlSitKey);
-          if(!_hold415&&!_hold121&&!_hold665&&!_hold3211){actT+=aDt;sr.current._tkW415=0;}
+          /* [giro 3403 PO-3630, rosso __CPM_NO_G3403, guardiano calcio-attende-3403] IL PASSAGGIO ASPETTA IL PALLONE. Partita vera, seme 488 hl 3 «Dai e vai corto»: alla scelta il pallone e' di un
+             compagno a 17 u; il volo 274 lo porta all'eroe in 0,53 s, ma il gesto partiva subito (calcio a vuoto) e la corsa pure: al contatto l'eroe era gia' 2 u piu' avanti. Ora gesto e corsa
+             aspettano il pallone, che arriva rasoterra. */
+          const _v03=sr.current._volo274,_hold3403=actType==='pass'&&!!(_v03&&_v03.p03&&_v03.on&&_v03.k===P.hlSitKey&&ballArcActive&&ballArcT<0&&_v03.f<_v03.D-Math.abs(_v03.t0));
+          if(!_hold415&&!_hold121&&!_hold665&&!_hold3211&&!_hold3403){actT+=aDt;sr.current._tkW415=0;}
           /* [giro 342 PO-629] ATTERRATO, SI RIPARTE. MISURATO (testa-342, difensivi gi44/gi134): dopo un colpo di testa l'eroe riprende a correre
              (fino a 7,8 u/s) mentre la clip da fermo resta montata fino alla fine della sua vita: piedi a terra che pattinano 2,1 u. Col pre-stacco
              (discesa balistica di durata L) il gesto si chiude all'atterraggio se l'eroe si sta gia' muovendo (oltre 1,5 u/s): riparte la corsa.
