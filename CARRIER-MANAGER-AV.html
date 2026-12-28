@@ -26719,7 +26719,10 @@ function _filaSu2150(av,m,dt,sc){const T=THREE,v=av.visualRoot||av.root,W=_filaS
 function _ultima1875(){try{for(let i=0;i<_vivi1875.length;i++){const R=_vivi1875[i].deref();if(R){R.vivo=false;_torsione1875(null,R);R.vivo=false;}}}catch(_e){}_vivi1875.length=0;}
 function _torsione1875(B,R){if(!_g1875())return;R=R||_riposo1875(B);if(!R)return;if(B&&!R.vivo&&typeof WeakRef!=='undefined'){R.vivo=true;if(_vivi1875.length>80)_vivi1875.length=0;_vivi1875.push(R.wr||(R.wr=new WeakRef(R)));}const T=THREE,q=_torsione1875.q||(_torsione1875.q=new T.Quaternion()),z=(a,m)=>{const v=Math.abs(a);return Math.sign(a)*(v<=m?v:m*Math.max(0,(180-v)/(180-m)));};/* oltre il massimo torna a zero verso il mezzo giro: nessun salto */
   for(const k of ['l','r']){const b=R[k];
-    if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);const a=z(_tors1875(q,b.aF),130)*0.8;b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
+    if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);let a=_tors1875(q,b.aF);
+      if(R.pieno3363){/* [giro 3363 · PO-3590] mani ferme al loro posto (fisioterapista): il palmo sta quasi a mezzo giro (-166 gradi) e li' la regola tornava verso zero, cosi' l'avambraccio restava indietro di 138 gradi e il polsino si strozzava. Qui la mano non attraversa il mezzo giro da un lato all'altro: il verso e' quello del primo fotogramma e la torsione resta piena. Rosso __CPM_NO_G3363 */
+        const c=b.v3363||(b.v3363=a<0?-90:90);if(a<c-180)a+=360;else if(a>c+180)a-=360;a=Math.max(-130,Math.min(130,a))*0.8;}else a=z(a,130)*0.8;
+      b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
     if(b.UT){q.copy(b.uI).multiply(b.U.quaternion).normalize();const a=z(_tors1875(q,b.aU),90)*-0.6;b.UT.quaternion.setFromAxisAngle(b.aU,a/57.29578).multiply(b.ut);}}}
 /* [giro 2289 · PO-2516] IN PANCHINA OGNUNO SIEDE A MODO SUO. Le dodici riserve erano la stessa posa dodici volte, busto chino e viso dritto. Ora ognuna ha la sua inclinazione del busto (chi appoggiato allo
    schienale, chi in avanti), due compagni vicini si guardano e gli altri seguono il gioco da una parte o dall'altra. Posa ferma, calcolata una volta: nessun costo per fotogramma. Rosso __CPM_NO_G2289.
@@ -86770,6 +86773,7 @@ function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Q
      lungo la gamba, 1,8 cm su e giu' in 2,8 s, la mano bassa un po' dopo l'alta, restando sulla fascia (il raggio cambia con la pendenza fra i due punti). Rosso __CPM_NO_G2627. */
   let sc=null;if(_g2627()){if(av.userData.t2627==null)av.userData.t2627=performance.now();const el=(performance.now()-av.userData.t2627)/1000,k=Math.min(1,el/1.2),[A,B]=fis.punti,d=B.p.clone().sub(A.p),h=d.dot(fis.dir),rag=P=>{const x=P.p.clone().sub(fis.a1);return x.addScaledVector(fis.dir,-x.dot(fis.dir)).length();},pend=Math.abs(h)>0.01?(rag(B)-rag(A))/h:0;
     sc=(i)=>{const x=0.018*k*k*(3-2*k)*Math.sin(el*2*Math.PI/2.8-(i?0.25:0));return[x,pend*x];};}
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G3363)){const R=_riposo1875(_ossa23(av));if(R)R.pieno3363=true;}/* [giro 3363] torsione piena dell'avambraccio, vedi _torsione1875 */
   let i27=0;for(const [l,P] of [[su,fis.punti[0]],[giu,fis.punti[1]]]){const nrm=P.nrm,a=F.giu&&l===su?P.tan.clone().addScaledVector(fis.dir,F.giu).normalize():P.tan,t=P.p.clone().addScaledVector(nrm,F.palmo).addScaledVector(a,-F.polso);if(sc){const [x,y]=sc(i27++);t.addScaledVector(fis.dir,x).addScaledVector(nrm,y);}/* il polso mezzo palmo prima del punto, le dita che girano attorno alla gamba */
     const c=new T.Vector3().crossVectors(nrm,a).normalize().multiplyScalar((l==='l'?1:-1)*F.sx);
     const r=_mano1019(av,l,t,loc(a),loc(c),pole(l),true);try{_ditaSF5(av.userData.nb1019,l);}catch(_e){}out[l]=r&&r.scarto;
