@@ -20,3 +20,5 @@
 **Guardiano** `scritte-muri-3334` (quattro club, ~40 s), rosso `__CPM_NO_G3334`.
 
 **Controlli verdi:** scritte-club-3309, spogliatoio-1177, riunione-2789, copie-1952, mappa-unica. **Rossi già sulla base 760**, con gli stessi punti: spogliatoio-2415 (B) e spogliatoio-1752 (B e C): misurano una scena vuota (1 disegno, 0 corpi). **Non girati:** gate, partita-vera, sentinelle (al treno).
+
+**Aggiunta: i due controlli ciechi.** spogliatoio-2415 e spogliatoio-1752 aspettavano la fine del velo nero guardando la luce della foto; il velo di oggi è un disegno di stadio, già luminoso, e fotografavano quello. Ora chiedono al gioco (`_veloAttivo1029`). 2415 verde (differenze fra i livelli 30-70, prima 0,2). 1752: foto a posto (soffitto x2,3, armadi x1,2, ombra 9,8 contro 26,9), ma il punto D ora misura davvero ed è rosso in tre giri: disegno 91-103 ms contro 75-85 (+21%, tetto +17,6%), 79 chiamate contro 75. Causa non trovata; nessuna soglia toccata.
