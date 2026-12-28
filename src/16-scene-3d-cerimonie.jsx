@@ -15399,6 +15399,9 @@ function _g1771(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G177
 const _g3352=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3352);
 /* [giro 3354 · PO-3581] LO STESSO STEMMA ANCHE SUL PULLMAN, NELLO SPOGLIATOIO, SUL GAGLIARDETTO DELLA FIRMA E SUL PRATO DELLA PRESENTAZIONE (erano scudi lisci o cerchi con la sigla).
    Rosso window.__CPM_NO_G3354. */
+/* [giro 3371 · PO-3598] IL SIPARIO DEI CLUB IN NERO. Alla serata di beneficenza il sipario prende il primo colore del club: col nero diventava un buco senza pieghe e l'eroe in tuta scura ci spariva
+   dentro. Se il primo colore e' quasi nero il sipario prende il secondo; se lo sono tutti e due, un grigio blu. Rosso __CPM_NO_G3371. */
+function _sipario3371(a,b){if(typeof window!=='undefined'&&window.__CPM_NO_G3371)return a;const nero=h=>Math.max(..._rgb573(h))<56;return !nero(a)?a:b&&!nero(b)?b:'#4a5570';}
 /* [giro 3364 · PO-3591] I PALLONI SONO TONDI. Alla scuola calcio il pallone in primo piano aveva sedici spicchi: da vicino il bordo era un poligono. Spicchi secondo quanto e' vicino. Rosso __CPM_NO_G3364. */
 const _g3364=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3364);
 const _scudo3354=(g,club,x,y,k,bordo)=>!(typeof window!=='undefined'&&window.__CPM_NO_G3354)&&_scudo3352(g,club,x,y,k,bordo);
@@ -16664,7 +16667,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       if(!_g1903())box(4.6,4.2,0.1,0x10141f,0,2.3,-3.0);
       else{/* [giro 1903] sipario a pieghe dietro il palco, leggio col pannello del club, pubblico in sala */
         const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;};
-        const tS=tela(512,128,(g,w,h)=>{const im=g.createImageData(w,h),c=_rgb573(_mix573(homeHex,'#120d12',0.45));for(let x=0;x<w;x++){const u=x/w,p=0.5+0.5*Math.sin(u*2*Math.PI*17+1.6*Math.sin(u*23)+0.8*Math.sin(u*61)),pi=0.42+0.62*Math.pow(p,1.4);for(let y=0;y<h;y++){const v=y/h,k=pi*(0.42+0.75*Math.sin(Math.min(1,v*1.15)*Math.PI*0.62))*(0.55+0.55*Math.exp(-Math.pow((u-0.5)/0.24,2))),i=4*(y*w+x);for(let j=0;j<3;j++)im.data[i+j]=Math.min(255,c[j]*k*1.5);im.data[i+3]=255;}}g.putImageData(im,0,0);});
+        const tS=tela(512,128,(g,w,h)=>{const im=g.createImageData(w,h),c=_rgb573(_mix573(_sipario3371(homeHex,awayHex),'#120d12',0.45));for(let x=0;x<w;x++){const u=x/w,p=0.5+0.5*Math.sin(u*2*Math.PI*17+1.6*Math.sin(u*23)+0.8*Math.sin(u*61)),pi=0.42+0.62*Math.pow(p,1.4);for(let y=0;y<h;y++){const v=y/h,k=pi*(0.42+0.75*Math.sin(Math.min(1,v*1.15)*Math.PI*0.62))*(0.55+0.55*Math.exp(-Math.pow((u-0.5)/0.24,2))),i=4*(y*w+x);for(let j=0;j<3;j++)im.data[i+j]=Math.min(255,c[j]*k*1.5);im.data[i+3]=255;}}g.putImageData(im,0,0);});
         const sp=new T.Mesh(new T.PlaneGeometry(11,5.6),new T.MeshBasicMaterial({map:tS}));sp.position.set(0,3.0,-3.0);scene.add(sp);
         stato.vivi1903=_pubblico1903(T,scene,tela,R);stato.pubblico=stato.vivi1903.n;}
       /* leggio col microfono, due fari a cono e una fila di luci in basso */
