@@ -268,6 +268,7 @@ const FONT_TV="'Barlow Condensed','Barlow','Segoe UI',sans-serif";/* titoli e nu
 
 /* ===== UX/UI OVERHAUL · scale del Design System (FASE 1) =====
    Token additivi consumati dalle ondate successive; nessun uso qui → zero regressione. */
+const PARI3410=typeof window!=="undefined"&&window.__CPM_LANG==="en"?"D":"P"; // [giro 3410 · PO-3637] pari nello schema V/P/S: altrove «P» vuol dire persa, in inglese la lettera va detta qui
 const FS={caption:12,small:12,body:13,bodyLg:15,subhead:17,title:20,h:24,display:32,displayLg:44,hero:64}; // type scale (floor 12px)
 /* [giro 234 PO-393 · G181-22] TESTO GRANDE: interruttore delle Opzioni (localStorage «cpm-testo-grande», preferenza del browser, non del
    salvataggio). Porta ogni corpo della scala ×1,3 (il minimo 12 diventa 16) PRIMA del primo disegno; dalle Opzioni si applica subito

@@ -1253,3 +1253,22 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Correzione** (src/16, `tiene3389`, `_dito3389`, `_verso3389`). Mano del padre dritta sull'avambraccio col palmo indietro; mano del bambino palmo contro palmo, nel verso del suo avambraccio; ogni dito si piega finche' tocca; il pollice per ultimo. La ricerca si fa una volta (al piu' sei prove, circa 0,1-0,2 s sul banco nei primi fotogrammi), poi la presa e' rigida nella mano del padre. Il padre di un ragazzo alto piega un poco il gomito; il figlio piccolo cammina qualche centimetro piu' in fuori.
 - **Controllo.** `npm run mano-figlio-3389` (verde e rosso `__CPM_NO_G3389` insieme): dentro, presa, polsi, stabilita' fra cammino e fermo. Verde per undici eta'. Verdi anche `ritorno-addio-2812` (casi addio e vivaio), mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle, braccia-sempre-3199; pelle-240 non finisce entro 290 s su questo banco.
 - Foto: `giri/braccia-1610/addio-3389-prima-dopo.jpg`.
+
+## Giro 3405 · PO-3632 — I bambini dell'ingresso in campo senza buchi nella maglia
+
+- **Difetto.** Il bambino leggero (22 all'ingresso in campo, piu' i tifosi della parata) mostrava i pantaloncini attraverso la maglia sul fianco, il braccio attraverso la manica e chiazze di pelle fra i capelli sulla fronte.
+- **Causa.** Sotto la maglia ci sono pochi triangoli lunghi fino a 12 cm, con pesi delle ossa diversi da quelli della stoffa: appena il corpo si muove la bucano. Sulla fronte la calotta dei capelli stava piu' bassa della pelle.
+- **Correzione** (`_dentro3405` e `_prepara3405` in src/16, una volta sola per modello): cio' che sta sotto va 13 mm dentro la stoffa e ne prende i pesi; i lati lunghi che passano da scoperto a coperto si dividono; quel che resta tutto in fondo si toglie. In `_fronte2047` i capelli si alzano sulla fronte. Il modello intero, visto da vicino, non cambia.
+- **Peso.** 4.887 triangoli per bambino in gioco, limite 5.000 (la prima stesura ne aveva 5.327 ed e' stata respinta da `bimbo-1109`: riscritto il taglio, soglia intatta).
+- **Guardiano** `npm run bimbo-coperto-3405` (4 s), rosso `__CPM_NO_G3405`: pantaloncini 0,01% contro 2,80%, braccio 0,00% contro 0,25%, fronte 0,01% contro 22,40% della sagoma.
+- **Girati verdi:** bimbo-1109 (tre bracci), bimbo-1108, ingresso-2149 (col banco carico il braccio rosso a volte non e' giudicato, da solo verde), viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356, mappa-unica, test:logic. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giri 3406 e 3407 · PO-3633 e PO-3634 — Controllo dell'ingresso affidabile, colletto dei bambini senza macchia
+
+- **3406.** `ingresso-2149` col banco carico finiva l'ingresso prima delle letture e usciva «rosso non giudicato» (visto tre volte in parallelo, sempre verde da solo). Ora il braccio rimasto con meno di 10 coppie si rigioca una volta, da solo, e lo scrive. I limiti non cambiano; ripetizione provata forzandola.
+- **3407, difetto.** Sotto il colletto dei bambini dell'ingresso e della parata c'era una macchia chiara, grigia sulle maglie nere.
+- **Causa.** Le normali della maglia leggera erano ancora quelle del modello intero, con le pieghe del colletto: in quel punto guardavano all'indietro e prendevano la luce di dietro.
+- **Correzione** (`_prepara3405`, src/16): normali ricalcolate sulla forma vera, una volta per modello, nessun triangolo in piu'. Rosso `__CPM_NO_G3407`.
+- **Guardiano:** prova N di `bimbo-coperto-3405`: scarto di luce fra colletto e petto 1,17% contro 39,19%, limite 10%.
+- **Misurato e lasciato:** il braccio libero del bambino in cammino resta sempre di lato (mano ad almeno 0,65 larghezze di spalla dal centro). La faccetta scura vicino al polso dei calciatori sta solo nel braccio usato da lontano (303 triangoli) e dalle telecamere del gioco non si distingue.
+- **Girati verdi:** bimbo-coperto-3405, ingresso-2149, bimbo-1108, viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356. **Non girati:** gate completo, partita-vera, sentinelle.
