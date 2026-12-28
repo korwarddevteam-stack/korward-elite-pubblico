@@ -20118,16 +20118,25 @@ function Pannello2804({cpm,k,vai,fine,scelte,fx,chiudi,voci}){
         {k&&fx&&<div data-cpm="effetti2804" style={{display:"flex",flexWrap:"wrap",gap:SP.sm,animation:"cpm2804Su .4s ease-out 1.6s both"}}>{Object.entries(fx).map(([c,v])=>{const [nome,s]=NOMIFX2804[c];return <span key={c} style={{padding:"5px 12px",borderRadius:RAD.pill,background:v*s>0?"rgba(16,122,72,0.92)":"rgba(159,38,38,0.92)",color:"#ffffff",fontSize:FS.body,fontWeight:FW.bold,whiteSpace:"nowrap"}}>{nome} {v>0?"+"+v:"−"+(-v)}</span>;})}</div>}
         {k&&<button data-cpm="vai2804" onClick={fine} style={{...btn,justifyContent:"center",background:"#f3f6fb",color:"#0b1222",border:"none"}}>{chiudi}</button>}
       </div></div></React.Fragment>;}
-function Notte2804({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);
-  if(!X.current){X.current=val2576(p);X.current.notte={ora:"23:48",compagno:n.compagno,atto:null};}
-  const club={...(p.club||{}),c:n.club?((p.club&&p.club.c)||n.col):n.col,c2:n.club?((p.club&&p.club.c2)||n.col2):n.col2,...(n.club?{}:{a:String(p.nation||"").slice(0,3).toUpperCase()})};
+/* [giro 3535 · PO-3762, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] la camera d'albergo si monta di nascosto mentre scorre la
+   vigilia della finale, che non e' in 3D. La scena legge la scelta dal vivo: chi prepara e chi apre usano lo stesso oggetto (X). Rosso window.__CPM_NO_G3535. */
+let _NOT3535=null;
+function firma3535(n,p){try{return JSON.stringify([n,p.name,p.avatarId|0,p.jerseyNum||0,p.club&&p.club.id,p.nation||'']);}catch(_e){return String(Math.random());}}
+function val3535(n,p){const f=firma3535(n,p);if(_NOT3535&&_NOT3535.f===f&&!_NOT3535.usato)return _NOT3535;const X=val2576(p);X.notte={ora:"23:48",compagno:n.compagno,atto:null};return {f,X};}
+function camera3535(n,p,X){const club={...(p.club||{}),c:n.club?((p.club&&p.club.c)||n.col):n.col,c2:n.club?((p.club&&p.club.c2)||n.col2):n.col2,...(n.club?{}:{a:String(p.nation||"").slice(0,3).toUpperCase()})};
+  return <StaffStage2576 tipo="notte2804" liv={2} club={club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={X}/>;}
+function prepara3535(n,p){try{if(!n||!p||(typeof window!=='undefined'&&window.__CPM_NO_G3535))return false;const K=val3535(n,p);if(!preparaScena3441('notte',camera3535(n,p,K.X),K.f))return false;_NOT3535=K;return true;}catch(_e){return false;}}
+function butta3535(){_NOT3535=null;buttaScena3441('notte');}
+function Notte2804({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),F3535=React.useRef(''),fatto=React.useRef(false),scelta=React.useRef(null);
+  if(!X.current){const K=val3535(n,p);K.usato=true;X.current=K.X;F3535.current=K.f;}
+  React.useEffect(()=>()=>{_NOT3535=null;},[]);
   const fine=()=>{if(fatto.current)return;fatto.current=true;try{const W=window.__CPM_N2804=window.__CPM_N2804||{};W.fine=scelta.current||'salta';}catch(_e){}onFine&&onFine(scelta.current);};
   const vai=q=>{if(k)return;scelta.current=q;X.current.notte.atto=q;setK(q);};
   React.useEffect(()=>{try{window.__CPM_N2804={n,k,vai,X:X.current};}catch(_e){}if(!k)return;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)return;const t=setTimeout(fine,k==='telefono'?14000:k==='dormi'?9000:11000);return ()=>clearTimeout(t);},[k]);
   const corto=String(n.compagno).trim().split(/\s+/).pop(),ap=NOTTE2804.apre[n.variante%3],co=NOTTE2804.compagno[n.variante%3];
   const voci=!k?[[corto,ap[0],0],[null,ap[1],1,true]]:k==='compagno'?[[corto,co[0],0],[null,co[1],1.6,true]]:k==='telefono'?n.tifosi.slice(0,3).map((x,i)=>[x[0],x[1],i+0.6]):[[corto,NOTTE2804.dormi[0],0],[null,NOTTE2804.dormi[1],1,true]];
   return <Velo2569 titolo="La notte prima della finale" sopra={n.torneo+" · contro "+n.opp} durata={3600000} fondo="#070d22" onFine={fine}>
-    <StaffStage2576 tipo="notte2804" liv={2} club={club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={X.current}/>
+    <ScenaPronta3441 k="notte" firma={F3535.current}>{camera3535(n,p,X.current)}</ScenaPronta3441>
     <Pannello2804 cpm="notte2804" k={k} vai={vai} fine={fine} scelte={NOTTE2804.scelte} fx={k?NOTTE2804.fx[k]:null} chiudi="Domani si gioca ›" voci={voci}/>
   </Velo2569>;}
 if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P2804={notte:notte2804,effetti:effetti2804,stanza:stanza2804,Scena:Notte2804,K:K2804};}catch(_e){}}

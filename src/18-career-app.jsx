@@ -3453,6 +3453,10 @@ const getThisWeekMatchday=()=>{
     iv=setInterval(()=>{const C=com3534Ref.current;if(!C)return;try{const q=C.q();if(performance.now()-t0>45000||prontaRiu3534(C.p,q))return apri();
       if(!v0&&serveRiu3504(C.p,q))v0=dopoVelo3441(()=>{v0=null;const Z=com3534Ref.current;if(Z&&!preparaRiu3504(Z.p,Z.q()))apri();});}catch(_e){apri();}},500);
     return()=>{clearInterval(iv);if(v0)v0();};},[comK3534]);// eslint-disable-line
+  /* [giro 3535 · PO-3762] la notte prima della finale: la camera si prepara mentre scorre la vigilia. Rosso __CPM_NO_G3535 */
+  const vig3535=screen==="convocazione848"&&!!festa848&&!festa848.inNotte2804;
+  useEffect(()=>{if(!vig3535||typeof prepara3535!=='function')return;const t=setTimeout(()=>prepara3535(festa848&&festa848.notte2804,player),500);return()=>clearTimeout(t);},[vig3535]);// eslint-disable-line
+  useEffect(()=>{if(screen!=="convocazione848"&&typeof butta3535==='function')butta3535();},[screen]);// eslint-disable-line
   /* [giro 3505 · PO-3732] la conferenza prima della partita (o la presentazione al club nuovo): la sala stampa si prepara nella Home; se prima c'e' la riunione tecnica, mentre il mister parla.
      Rosso __CPM_NO_G3505 */
   const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
