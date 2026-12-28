@@ -49,7 +49,7 @@ async function presentazione() {
   if (err.length) ok('P errori', false, err.slice(0, 3).join(' | ')); await ctx.close();
 }
 async function autografi() {
-  const { ctx, page, err } = await apri(salva('save-1457-sett5-chiave.json', () => ({ popularity: 45, autografi883: 2, tutorialDone: true })), { __CPM_AUTOGRAFI883: 1 });
+  const { ctx, page, err } = await apri(salva('save-1457-sett5-chiave.json', () => ({ popularity: 45, autografi883: 2, tutorialDone: true })), { __CPM_AUTOGRAFI883: 1, __CPM_ATT3443: 1 });
   await page.evaluate(() => { window.__A0 = performance.now(); const g = () => { if (!window.__A1 && document.querySelector('[data-cpm=autografi883]')) window.__A1 = performance.now(); if (window.__A1 && window.__SI41()) { window.__A2 = performance.now(); return; } requestAnimationFrame(g); }; requestAnimationFrame(g); });
   await page.waitForFunction(() => window.__A2, null, { timeout: 120000, polling: 100 });
   const R = await page.evaluate(() => ({ arrivo: (window.__A1 - window.__A0) / 1000, s: (window.__A2 - window.__A1) / 1000, a0: window.__A0, a1: window.__A1, st: window.__CPM_AUT883 && { corpi: window.__CPM_AUT883.corpi, bambini: window.__CPM_AUT883.bambini, el: performance.now() - window.__CPM_AUT883.t0 }, mancano: window.__CPM_G3035 && window.__CPM_G3035.mancano, w: window.__CPM_W3441 && window.__CPM_W3441.autografi }));

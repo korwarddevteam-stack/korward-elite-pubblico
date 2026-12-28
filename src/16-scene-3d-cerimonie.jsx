@@ -6817,7 +6817,8 @@ const _AT3443={k:'',t:0};
 function firmaAut3443(g,p){return [g,p.club&&p.club.id,p.season||1,p.jerseyNum||0,p.avatarId||0,p.name||''].join('|');}
 function stageAut3443(g,p,onFoto){return <AutografiStage883 club={p.club} avatarId={p.avatarId||0} nome={p.name||""} heroNum={p.jerseyNum||0} stagione={p.season||1} gradino={g} onFoto={onFoto}/>;}
 function preparaAut3443(g,p){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3443)&&preparaScena3441('autografi',stageAut3443(g,p,()=>{}),firmaAut3443(g,p));}catch(_e){return false;}}
-function aspettaAut3443(g,p){try{const f=firmaAut3443(g,p),Q=_PR3441.get('autografi');if(!Q||Q.firma!==f){if(!preparaAut3443(g,p))return false;_AT3443.k=f;_AT3443.t=performance.now();return true;}
+/* sul banco solo se il guardiano lo chiede (__CPM_ATT3443): le altre sonde aprono la scena subito e la giudicano mentre si prepara */
+function aspettaAut3443(g,p){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_ATT3443))return false;const f=firmaAut3443(g,p),Q=_PR3441.get('autografi');if(!Q||Q.firma!==f){if(!preparaAut3443(g,p))return false;_AT3443.k=f;_AT3443.t=performance.now();return true;}
   const W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.autografi;if(_AT3443.k!==f){_AT3443.k=f;_AT3443.t=performance.now();}return !(W&&W.pronta)&&performance.now()-_AT3443.t<60000;}catch(_e){return false;}}
 /* le due facce della parata: chi la prepara (alle premiazioni) e chi la mostra danno gli stessi dati */
 function parataDa3441(data,player){const club=data&&data.club,euro=data&&data.euro,pp=club?{...player,club,season:(data&&data.season)||(player&&player.season)}:player;
