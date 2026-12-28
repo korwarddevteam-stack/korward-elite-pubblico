@@ -28382,9 +28382,12 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
    preparatori nella riunione tecnica, l'assistente dell'allenatore personale e, nei club bianchi, trainer e tattico. Ora la chiede chi veste il medico o il
    fisioterapista (cura:1). Rosso window.__CPM_NO_G3333 */
 function _cura3333(C){return !!C.cura||(typeof window!=='undefined'&&!!window.__CPM_NO_G3333);}
+/* [giro 3372 · PO-3599] I PANTALONI DELLA TUTA DEI CLUB IN NERO. Il colore dei pantaloni e' quello del club scurito del 70%: col nero restava 14 su 255 e la gamba era una sagoma piatta, senza pieghe, sotto
+   una felpa che invece si legge (la felpa scura viene schiarita da sempre). Sotto 38 il canale piu' forte sale a 38 verso un grigio come quello della felpa: resta nero ma con le pieghe. Rosso __CPM_NO_G3372. */
+function _panta3372(h){const m=Math.max(..._rgb573(h));return m>=38||(typeof window!=='undefined'&&window.__CPM_NO_G3372)?h:_mix573(h,'#33373d',(38-m)/(61-m));}
 function coloriAbito573_(abito,club){const k=club||{};if(k.stile&&_g1902())return{abito,stile:k.stile,cura:k.cura?1:0,lontano:!!k.lontano,banda:k.banda,giacca:k.shirt,pantaloni:k.pantaloni||'#1c2230',cintura:k.pantaloni||'#1c2230',profilo:k.c2||'#f2f2f2',camicia:k.camicia||'#f4f4f2',cravatta:k.cravatta||'#7a1f2b',scarpe:k.scarpe||'#24262b'};const c=k.shirt||'#1f3a5f';const L=(x=>0.2126*x[0]+0.7152*x[1]+0.0722*x[2])(_rgb573(c));
   if(abito==='tuta'){const giacca=L>185?_mix573(c,'#1b2230',0.45):(L<28?_mix573(c,'#2a3342',0.35):_mix573(c,'#141821',0.40));
-    const c2=k.c2&&k.c2!==c?k.c2:(L>150?'#1b2230':'#f2f2f2');const pantaloni=_mix573(c,'#0b0e14',typeof window!=='undefined'&&window.__CPM_NO_G2858?0.82:0.70);/* [giro 2858] un tono piu' chiari: all'ombra diventavano neri e le pieghe non si vedevano */return{abito,giacca,pantaloni,cintura:_mix573(pantaloni,'#000000',0.45),profilo:c2,camicia:'#f2f2f2',cravatta:c,scarpe:'#24262b'};}
+    const c2=k.c2&&k.c2!==c?k.c2:(L>150?'#1b2230':'#f2f2f2');const pantaloni=_panta3372(_mix573(c,'#0b0e14',typeof window!=='undefined'&&window.__CPM_NO_G2858?0.82:0.70));/* [giro 2858] un tono piu' chiari: all'ombra diventavano neri e le pieghe non si vedevano */return{abito,giacca,pantaloni,cintura:_mix573(pantaloni,'#000000',0.45),profilo:c2,camicia:'#f2f2f2',cravatta:c,scarpe:'#24262b'};}
   const lum=h=>(x=>0.2126*x[0]+0.7152*x[1]+0.0722*x[2])(_rgb573(h)),G='#2a2f3a';
   let cravatta=L>170?(k.c2&&lum(k.c2)<150?k.c2:'#1f3a5f'):_mix573(c,'#000000',0.12);
   const dist=(p,q)=>{const A=_rgb573(p),B=_rgb573(q);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]);};
