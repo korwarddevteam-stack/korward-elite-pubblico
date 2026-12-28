@@ -3486,6 +3486,21 @@ const getThisWeekMatchday=()=>{
   const corre3227=!!(salta163&&salta163.fase==="corsa");
   useEffect(()=>{if(corre3227&&typeof _g3227==='function'&&_g3227())scaldaPersone3013(player,false);},[corre3227,player.coach&&player.coach.name,player.club&&player.club.id]);// eslint-disable-line
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaMister3227!=='function')return;try{const v=sackView(player);if(v&&v.st==="sack")scaldaMister3227(v.newName);}catch(_e){}},[screen,player.week,player.season]);// eslint-disable-line
+  /* [giro 3492 · PO-3719] l'ufficio del mister si prepara prima del colloquio (src/16). Aperta la verifica la settimana risulta gia' fatta: la scena resta finche' il colloquio e' in coda */
+  const uf3492=useRef({k:"",s:"",via:null,sub:false});
+  useEffect(()=>{const R=uf3492.current,salto=!!salta163,s=(player.season||1)+"|"+(player.week||1);let k="",n="";try{if(screen==="dashboard"&&!coachModal&&typeof colloquio3492==="function"&&!document.querySelector('[data-cpm="ufficio862"]')){const sv=sackView(player);
+      n=colloquio3492(player,sv&&sv.st==="sack"&&_g1014()?sv.newName:"",salto);if(n)k=chiave3492(player.club,n);else if(R.k&&(player.lastMonthlyReview||0)===(player.week||1)&&(R.s===s||monthlyReviewModal))k=R.k;}}catch(_e){}
+    if(k)R.s=s;if(k===R.k&&!(k&&n&&salto&&!R.sub&&!_PR3441.has('ufficio')))return;if(R.via)R.via();R.k=k;R.sub=salto;R.via=k?preparaPoi3489('ufficio',()=><UfficioStage862 club={player.club} coachName={n} tema="fiducia"/>,k,salto):null;});
+  useEffect(()=>()=>{const R=uf3492.current;if(R.via)R.via();},[]);
+  /* [giro 3524 · PO-3751] l'intervista della settimana (15 su 100 da professionista, 4 in Primavera) si sorteggiava toccando «Vivi la settimana»: ora il sorteggio e' fatto
+     quando la settimana comincia, con le stesse probabilita', e se esce la zona mista si prepara mentre si guarda la Home. Settimana vissuta senza intervista = smontata dopo 6 s. */
+  const tiro3524Ref=useRef(null),s3524=(player.season||1)+"|"+(player.week||1);
+  const tiro3524=()=>{if(typeof _g3524!=='function'||!_g3524())return null;const R=tiro3524Ref.current;if(R&&R.s===s3524)return R;const J=player.journalists||[];
+    return tiro3524Ref.current={s:s3524,si:sorte3524(player),pJ:J.length>0&&Math.random()<0.55?pick(J):null,paper:pick(NEWSPAPERS)};};
+  const [via3524,setVia3524]=useState("");useEffect(()=>{if(!player.weekLived)return;const t=setTimeout(()=>setVia3524(s3524),6000);return()=>clearTimeout(t);},[player.weekLived,s3524]);
+  const t3524=screen==="dashboard"&&!salta163&&via3524!==s3524?tiro3524():null;
+  const z3524=t3524&&t3524.si?{avatarId:player.avatarId||0,club:player.club||null,eroe:player.name||"",testate:testate3524(player),jName:(t3524.pJ||t3524.paper||{}).name||null,trofei:player.trophies||null}:null,kz3524=z3524?firma3524(z3524):"";
+  useEffect(()=>{if(!kz3524)return;return preparaPoi3489('zona',()=><ZonaMista2048 {...z3524}/>,kz3524);},[kz3524]);// eslint-disable-line
   const inv3257=!!weekLiveModal&&weekLiveModal.impId==='wi_murale';/* [giro 3257] mentre si legge l'invito al murale i volti dei tifosi si preparano */
   useEffect(()=>{if(inv3257&&typeof scaldaMurale3257==='function')scaldaMurale3257(player);},[inv3257]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
@@ -7102,7 +7117,7 @@ const getThisWeekMatchday=()=>{
        la routine che annoia), salvo la settimana-intervista (~15%, resta come variante) e il momento
        spogliatoio (12%, ramo sopra). Anti-ripetizione allargata 16→24 (cadenza settimanale, pool 60);
        le `cond` contestuali restano il filtro di sensatezza. Evento classico = solo fallback a pool vuoto. */
-    const _doInterview35=Math.random()<(((player.proStatus||"u18")!=="pro")?0.04:0.15);/* [7.455.0] anche l'intervista SETTIMANALE si dirada in Primavera: la stampa non passa ogni settimana dal settore giovanile */
+    const _t3524=tiro3524(),_doInterview35=_t3524?_t3524.si:sorte3524(player);/* [7.455.0] anche l'intervista SETTIMANALE si dirada in Primavera: la stampa non passa ogni settimana dal settore giovanile */
     if(!_doInterview35&&!_f873on){
       const _seenImp85=(player.recentImpulses||[]);
       // [7.8.5 collaudo PO «la settimana pre-derby è finta»] il picker degli impulsi ora onora `cond` (come WEEKLY_EVENTS)
@@ -7183,10 +7198,10 @@ const getThisWeekMatchday=()=>{
         upd={...upd,...extras,stats:newStats,ovr:calcOvr(newStats),log:[_resolvedEvTxt,...(p.log||[])].slice(0,60)};
         if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
-        const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
+        const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=_t3524?_t3524.pJ:(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;if(_t3524&&_t3524.paper)iw.paper=_t3524.paper;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
         else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:!ev.pres873&&!ev.studio392}),50);
       }else{
-        const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
+        const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=_t3524?_t3524.pJ:(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;if(_t3524&&_t3524.paper)iw.paper=_t3524.paper;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
         else setTimeout(()=>setWeekLiveModal({event:{txt:"⚽ Settimana di allenamento regolare. Nessun evento particolare."},changes:{},coachMsg:_liveCoachMsg,quieta2459:1}),50);
       }
       return{...p,...upd};

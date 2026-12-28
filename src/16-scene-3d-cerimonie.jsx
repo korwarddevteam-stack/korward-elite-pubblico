@@ -384,7 +384,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
      TRE per riga a 412 px: con cinque si tagliavano sul bordo (misurato sullo scatto della v1). */
   const _rid=React.useMemo(()=>{const a=[];for(let r=0;r<6;r++){const n=(r%2)?2:3;const q=[];
     for(let k=0;k<n;k++)q.push(((r+k)%2)===0);a.push(q);}return a;},[]);
-  if(ctx==="weekly"&&_g2048())return(<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>);/* [giro 2048] la settimanale ha la sua zona mista */
+  if(ctx==="weekly"&&_g2048()){const zona=<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>;return _g3524()?<ScenaPronta3441 k="zona" firma={firma3524({avatarId,club,eroe,testate,jName,trofei})}>{zona}</ScenaPronta3441>:zona;}/* [giro 2048] la settimanale ha la sua zona mista */
   if(_g1187())return(<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416} casa={casa} comp={comp} trofei={trofei}/>);/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
   return(
     <div aria-hidden="true" data-cpm-scena="intervista2d" style={{position:"absolute",...(scala416?{left:0,top:0,width:SCATOLA416.w,height:SCATOLA416.h,transform:"scale("+scala416+")",transformOrigin:"top left"}/* [giro 416] su PC la scatola del telefono, ingrandita intera */:(_v24&&!(typeof window!=='undefined'&&window.__CPM_NO_IV25))?((typeof window!=="undefined"&&window.__CPM_NO_IV12)?{left:0,right:0,top:0,height:"40%"}:{left:"-14.5%",width:"129%",top:0,height:"40%",transform:"scale(0.775)",transformOrigin:"top center"})/* [7.999.12 collaudo PO «schermata scrollabile, rimpicciolisci qualcosa»] la scena resta com'e' ma in scala: occupa il 31% invece del 40%, senza deformarsi */:{inset:0}),/* [7.998.0 PO «schermata tagliata»] la scena sta nel 40% alto: le risposte hanno lo spazio che serve */overflow:"hidden",pointerEvents:"none",
@@ -1161,6 +1161,13 @@ function _rete2414(T,w,h){const c=document.createElement('canvas');c.width=c.hei
 /* [giro 3161 · PO-3388] IL POLSO DI CHI TIENE IL MICROFONO. Dal giro 2977 l'omero e' lungo il 30% in piu': con la mano alla distanza di prima il gomito si chiudeva (138 -> 110
    gradi) e il polso si piegava di 40 (tetto 35, prima 27). La mano va 5,8 cm piu' avanti (e 2 piu' giu') e il giornalista sta altrettanto piu' indietro: il microfono resta dov'era. */
 function _g3161(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3161);}catch(_e){return true;}}
+/* [giro 3524 · PO-3751] la zona mista dell'intervista della settimana si prepara di nascosto nella Home quando il sorteggio dice che ci sara' (chiave 'zona'); i corpi si
+   vestono a pezzi. La firma e' quella della sala piu' chi fa la domanda (il suo volto e' nella scena). Rosso __CPM_NO_G3524. */
+const _g3524=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3524);
+/* esce l'intervista questa settimana? Solo banco: __CPM_SORTE3524 = true/false decide il sorteggio */
+const sorte3524=p=>{const f=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'?window.__CPM_SORTE3524:null;return f!=null?!!f:Math.random()<(((p.proStatus||"u18")!=="pro")?0.04:0.15);};
+const testate3524=p=>((p&&p.journalists)||[]).slice(0,1).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));
+const firma3524=({avatarId=0,club:c=null,eroe="",testate=[],jName=null,trofei=null})=>[c?[c.id,c.n||c.name,c.a,c.c,c.c2,c.p,c.isU18?1:0].join(","):"",eroe,avatarId|0,(testate||[]).slice(0,1).map(t=>t.s+t.c).join(","),jName||"",trofei?hashStr(JSON.stringify(trofei)):0].join("|");
 function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala416=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   _useScena3474(ref,()=>{
@@ -1285,21 +1292,21 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     const U=[];let giorn=null,POL=null;const G0=new T.Vector3(),A0=new T.Vector3(),SP=new T.Vector3(),HO=new T.Vector3(),TRAV=0.27,AX=new T.Vector3(),N0=new T.Vector3(),polo=new T.Vector3(-0.35,-0.9,0.35);
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}
-      try{stato.dita=_dita2048(pkg.scene);const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-        const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;try{if(K)K._applyHyperKit(av,o.kit,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}
-          try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'zona2048',o.ruolo,o.tipo):null;
-          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,alt:o.alt,ruolo:o.ruolo,fg:!!fg};U.push(u);return u;};
+      const monta=function*(){try{stato.dita=_dita2048(pkg.scene);yield 1;const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+        const N=[];/* [giro 3524] i due corpi cominciano a muoversi insieme, a scena montata */const nuovo=function*(o){const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;yield 1;try{if(K)K._applyHyperKit(av,o.kit,null);}catch(_e){}yield 1;try{if(K&&K._vesti573g)yield* K._vesti573g(av,'tuta',o.kit);else if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}yield 1;
+          try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}yield 1;const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'zona2048',o.ruolo,o.tipo):null;
+          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,alt:o.alt,ruolo:o.ruolo,fg:!!fg};N.push(u);return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},kitE=(typeof buildKit==='function')?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kitE.stemma=club;
-        const e=nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
+        const e=yield* nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});yield 1;if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
         /* il giornalista e' un uomo del pacchetto dei corpi: se chi chiede e' una collega, il microfono lo tiene un altro inviato */
         const chi=giornalista3116(jName,sigle[0]&&sigle[0].s);
-        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:_g3161()?-0.546:-0.51,z:_g3161()?0.235:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
-        stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
+        giorn=yield* nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:_g3161()?-0.546:-0.51,z:_g3161()?0.235:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
+        U.push(...N);stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
-        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}});
+        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}};if(_g3524())_pezzi1521(monta(),()=>alive,'zona2048');else{const g=monta();while(!g.next().done);}});
     const clock=new T.Clock(),VL=_vl2055();let el=0,t0=null,fot=0,qPrec=null,lt0=false;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
-      if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;if(t0!=null)el+=dt;stato.t=+el.toFixed(2);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(typeof _ferma3441==='function'&&_ferma3441(renderer))return;fot++;stato.fot=fot;
+      if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;if(t0!=null)el+=dt;if(typeof _attesa3441==='function'&&_attesa3441(renderer.domElement)){t0=null;el=0;}stato.t=+el.toFixed(2);
       const [k,u]=stato.ferma||inq(el);metti(k,u);if(k!==qPrec){if(qPrec)stato.stacchi++;qPrec=k;stato.inq=k;}{const v=el>4.2&&el<10.4;if(v!==lt0){lt0=v;setLt(v);}}
       for(const q of U){try{if(typeof _dis1583==='function')_dis1583(q.av);if(q.v)q.v.disfa();_gambeGiu1821(q.av);q.mx.update(dt);_gambeSu1821(q.av,q.ruolo==='eroe'?0.30:0.24,1);if(q.ruolo==='eroe'&&typeof braccia_SF3==='function')braccia_SF3(q.av,7);/* le braccia dell'eroe pendono accanto ai fianchi, non larghe */_spalle146(_ossa23(q.av));
           if(q.v===undefined)q.v=_vivo1881(q.av,'zonamista',q.mete)||null;if(q.v)q.v.posa(el,dt);
@@ -15863,6 +15870,14 @@ function _uff1771(o){const {T,scene,S,homeHex,awayHex,club}=o,W=window.__CPM_UFF
   /* l'alone caldo della lampada sul piano: dipinto, non una luce */
   {const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,4,64,64,63);q.addColorStop(0,'rgba(255,214,140,0.62)');q.addColorStop(0.5,'rgba(255,196,110,0.2)');q.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new T.CanvasTexture(c),m=new T.Mesh(new T.PlaneGeometry(0.56,0.46),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(-0.62,0.7885,-0.1);scene.add(m);W.alone=1;}
   scene.add(_unisci1772(T,L));scene.add(_unisci1772(T,O,new T.MeshStandardMaterial({vertexColors:true,metalness:0.75,roughness:0.32})));W.pezzi=L.length+O.length;}
+/* [giro 3492 · PO-3719, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] IL COLLOQUIO COL MISTER E' PRONTO QUANDO SI APRE. La verifica trimestrale (settimane 8, 16,
+   24, 32) e il mister che arriva dopo un esonero si sanno prima: l'ufficio si monta dietro la Home, o mentre corrono le settimane di «Vai al prossimo momento», con la macchina
+   del giro 3441. colloquio3492 torna il nome del mister da preparare, o '' se nessun colloquio e' in arrivo. Rosso __CPM_NO_G3492. */
+const _g3492=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3492);
+function chiave3492(club,nome){return JSON.stringify([club&&(club.id||club.n)||'',nome||'mister']);}
+/* salto = si legge la conferma di «Vai al prossimo momento» o le settimane corrono (circa mezzo secondo l'una): si guarda piu' avanti, e si conta anche il mister che ti cerca se forma o morale sono a terra */
+function colloquio3492(p,nuovo,salto){try{if(!_g3492()||!_scena862()||!p||(p.proStatus||'u18')!=='pro'||!p.club)return '';if(nuovo)return nuovo;if(p.injured)return '';
+  const w=p.week||1,nome=(p.coach&&p.coach.name)||'mister',v=[8,16,24,32].find(x=>x>=w&&x!==(p.lastMonthlyReview||0));if(salto&&((p.form||70)<48||(p.morale||70)<35))return nome;if(!v||v-w>(salto?6:0))return '';return ufficio862('verifica',{perf:perfVerifica1393(p)})?nome:'';}catch(_e){return '';}}
 function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
   const ref=React.useRef(null);
   _useScena3474(ref,()=>{
@@ -15932,11 +15947,11 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
     let corpo=null,mx=null,baseSed=null;const base869={},_hp869=new T.Vector3();
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
-      try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
-        const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;
+      const fai=function*(){try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
+        const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;yield 1;
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
         const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
-        try{if(K){K._applyHyperKit(av,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},null);const ab=K._vesti573&&K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);stato.abito=ab&&ab.abito||null;/* [mister in tuta 09/12] */}}catch(_e){}
+        try{if(K){K._applyHyperKit(av,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},null);yield 1;const _ab3492=(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',ab=K._vesti573g&&_g3492()?yield* K._vesti573g(av,_ab3492,kitCasa):K._vesti573&&K._vesti573(av,_ab3492,kitCasa);yield 1;stato.abito=ab&&ab.abito||null;/* [mister in tuta 09/12] */}}catch(_e){}
         const ap=(m&&m.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(chiave))):null);
         try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
         const fg=(typeof figurina240==='function')?figurina240(av,chiave,'ufficio','mister','mister'):null;
@@ -15962,10 +15977,10 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
           try{mx.stopAllAction();}catch(_e){}mx=null;stato.clip='seduto';
           stato.seduto={bacino:+pv.y.toFixed(3),bacinoZ:+pv.z.toFixed(3),sedile:sedile?+(sedile.position.y+0.04).toFixed(3):null,piedi:+(0.126*alt/1.8).toFixed(3),corpoY:+av.position.y.toFixed(3)};}
         else if(clip){const a=mx.clipAction(clip);a.timeScale=(window.__CPM_NO_G876F)?0.6:0.02;a.play();stato.clip='idle';}/* [tuta 14/12, PO «si muove mentre parla»] la posa d'attesa a 0,6 faceva dondolare mani e testa mentre il mister parla (a bordo campo misurato 22 e 10 cm in 3 s): ora a 0,02: mani e testa sotto il mezzo centimetro in 3 s, un respiro appena (la clip non va in pausa: invariante 261). Rosso __CPM_NO_G876F */
-        stato.pronta=true;}catch(_e){try{console.warn('[CPM-862] mister',_e&&_e.message);}catch(_ee){}}});
+        stato.pronta=true;}catch(_e){try{console.warn('[CPM-862] mister',_e&&_e.message);}catch(_ee){}}};if(_g3492())_pezzi1521(fai(),()=>alive,'ufficio');else for(const _ of fai());});/* [giro 3492] il mister si prepara a pezzi: davanti si continua a giocare */
     const clock=new T.Clock();let el=0,fot=0;const _cp=new T.Vector3();
     const PQ={f:null,off:false,w:0,el:0,da:0.8,a:7.5,pv:null,su:{r:false,l:false}},SQ={f:null,off:false};/* [giro 992] gesto e sguardo */
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());el+=dt;fot++;stato.t=+el.toFixed(2);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(_ferma3441(renderer))return;/* [giro 3492] dietro la Home l'orologio resta all'inizio */el=_attesa3441(renderer.domElement)?0:el+dt;fot++;stato.t=+el.toFixed(2);
       const k=Math.min(1,el/6),e=k*k*(3-2*k);_cp.set(SEDC[0]-SEDC[3]*e,SEDC[1]-SEDC[4]*e,SEDC[2]-SEDC[5]*e);cam.position.copy(_cp);cam.lookAt(guarda);/* un avvicinamento lento, poi ferma */
       if(corpo&&baseSed){for(const e of baseSed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* [mister seduto] tutta la posa riscritta in assoluto: fermo, nessuna deriva */
       else if(corpo){for(const k in base869)base869[k].b.quaternion.copy(base869[k].q);}/* [giro 869] collo e testa riscritti in assoluto: la correzione non si somma mai a quella del fotogramma prima */
@@ -16013,7 +16028,8 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
       try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{if(window.__CPM_UFF862===stato)window.__CPM_UFF862=null;}catch(_e){}};
-  },[tema,coachName]);
+  },[_g3492()?'':tema,coachName]);// eslint-disable-line — [giro 3492] la stanza e' la stessa per ogni tema: cambiare tema non la rimonta
+  React.useEffect(()=>{try{if(window.__CPM_UFF862)window.__CPM_UFF862.tema=tema;}catch(_e){}},[tema]);
   return <div ref={ref} data-tit2756="L'ufficio del mister" style={{position:"absolute",inset:0,overflow:"hidden",background:sf2756("#1a1d24")}}/>;
 }
 /* la cornice: con un tema e la scena possibile, schermo pieno con la stanza sopra e la finestra del colloquio sotto; altrimenti (o dopo
@@ -16031,7 +16047,7 @@ function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,s
   return ReactDOM.createPortal(
     <div data-cpm="ufficio862" data-tema={tema} style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
       <div style={{position:"relative",...(_g1578()?{flex:"1 1 auto",minHeight:"max(180px, 40%)"}:{flex:"0 0 42%",minHeight:180}),overflow:"hidden"}}>
-        <UfficioStage862 club={club} coachName={coachName} tema={tema}/>
+        <ScenaPronta3441 k="ufficio" firma={chiave3492(club,coachName)}><UfficioStage862 club={club} coachName={coachName} tema={tema}/></ScenaPronta3441>
         {!via2549(2643)&&<div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Ufficio del mister · {UFFICIO862_TEMI[tema]||""}</div>}{/* [giro 2643 · PO-2870] l'ufficio si vede, il tema e' scritto subito sotto. Rosso __CPM_NO_G2643 */}
         <button data-cpm="ufficio862-salta" onClick={()=>setSalta(true)} style={{position:"absolute",right:10,top:8,minHeight:36,padding:"6px 14px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.5)",background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer",fontFamily:"inherit"}}>Salta ›</button>
       </div>
@@ -18836,7 +18852,7 @@ const _g3489=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3489);
 function chiave3489(club,tipo,p){return JSON.stringify([tipo,club&&(club.id||club.n),p&&p.name,p&&p.avatarId||0,p&&p.jerseyNum||0,(p&&p.trophies||[]).length]);}
 function stageFirma3489(club,tipo,p,onNero,onFase){return <FirmaStage1019 club={club} tipo={tipo} nome={p.name||""} avatarId={p.avatarId||0} heroNum={p.jerseyNum||0} onNero={onNero} onFase={onFase} trofei={p.trophies||null}/>;}
 /* prepara quando la schermata e' calma; torna la funzione che annulla, e che smonta la scena se nessuno l'ha aperta */
-function preparaPoi3489(k,elemento,firma){if(!_g3489())return undefined;const via=dopoVelo3441(()=>{if(!_dietro3441())preparaScena3441(k,elemento(),firma);});return()=>{via();const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
+function preparaPoi3489(k,elemento,firma,subito){if(!_g3489())return undefined;const f=()=>{if(!_dietro3441())preparaScena3441(k,elemento(),firma);},via=subito?(f(),()=>{}):dopoVelo3441(f);return()=>{via();const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
 function FirmaScena1019({firma,player,onFine}){
   useTema2696(firma?"presidente":null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
