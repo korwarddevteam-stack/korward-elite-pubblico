@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+/* [giro 3362, PO-3589] IL FIANCO DEL FISIOTERAPISTA SEDUTO PRENDE LA LUCE DALLA PARTE GIUSTA. Da seduto la coscia e' girata di 90 gradi e la forma liscia dell'inguine puntava al contrario:
+   dal quadro del gioco la coscia era una lastra piatta con uno strappo nero accanto alla felpa, di lato era tutta nera. Misura (solo il fisioterapista, luci della scena, fondo grigio):
+   dalla camera del gioco il rilievo della stoffa blu attorno al bacino, chiaro/scuro (90esimo su 10imo centile del blu); di lato i punti quasi neri (sotto 14 su 255) ogni mille della figura.
+   Verde: rilievo almeno 1,8 e non oltre 30 neri. Rosso __CPM_NO_G3362: rilievo sotto 1,5 e oltre 50 neri. Uso: node fisio-fianco-3362.mjs */
+import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const MISURA = () => { const P = window.__P1610, T = THREE, r = P.r, s = P.s, N = 500; P.salta = false; s.updateMatrixWorld(true);
+  let pv = null, bac = null; s.traverse(q => { if (q.isBone && q.name === 'pelvis') { const w = q.getWorldPosition(new T.Vector3()); if (!pv || w.y < pv.y) { pv = w; bac = q; } } }); if (!pv) return null;
+  let corpo = bac; while (corpo.parent && corpo.parent !== s) corpo = corpo.parent;
+  const nasc = []; s.children.forEach(o => { if (o !== corpo && !o.isLight && o.visible) { let luce = false; o.traverse(q => { if (q.isLight) luce = true; }); if (!luce) { o.visible = false; nasc.push(o); } } });
+  const fondo = s.background, nebbia = s.fog; s.background = new T.Color(0x808080); s.fog = null; const c = new T.PerspectiveCamera(20, 1, 0.01, 50), rt = new T.WebGLRenderTarget(N, N), b = new Uint8Array(N * N * 4), R = {}; rt.texture.encoding = r.outputEncoding;
+  for (const [n, d, giu] of [['quadro', null, 0.13], ['lato', [-0.2, -0.1, 1.3], 0.03]]) { if (d) c.position.copy(pv).add(new T.Vector3(...d)); else P.c.getWorldPosition(c.position); c.fov = d ? 20 : 2 * Math.atan(0.23 / c.position.distanceTo(pv)) * 180 / Math.PI; c.updateProjectionMatrix(); c.lookAt(pv.x, pv.y, pv.z); c.updateMatrixWorld(true); r.setRenderTarget(rt); r.clear(); r.render(s, c); r.readRenderTargetPixels(rt, 0, 0, N, N, b);
+    const y0 = Math.round((pv.clone().add(new T.Vector3(0, -giu, 0)).project(c).y + 1) / 2 * N); let nero = 0, fig = 0; const blu = []; const f = [b[0], b[1], b[2]];
+    for (let y = y0; y < N; y++) for (let x = 0; x < N; x++) { const i = 4 * (y * N + x), m = Math.max(b[i], b[i + 1], b[i + 2]); if (m === Math.min(b[i], b[i + 1], b[i + 2]) && Math.abs(m - f[0]) < 3) continue; fig++; if (m < 14) nero++; if (b[i + 2] > 1.4 * b[i] && b[i + 2] < 140) blu.push(b[i + 2]); } blu.sort((p, q) => p - q); R[n] = [1000 * nero / Math.max(1, fig), fig, blu.length > 5000 ? blu[Math.floor(blu.length * 0.9)] / Math.max(1, blu[Math.floor(blu.length * 0.1)]) : null]; }
+  r.setRenderTarget(null); s.background = fondo; s.fog = nebbia; nasc.forEach(o => { o.visible = true; }); P.salta = true; return R; };
+const srv = await startServer(), b = await launchBrowser(); let male = 0;
+const E = await Promise.all([0, 1].map(async rosso => { let R = null; await apri(b, srv.address().port, 'fisio', { sec: 3, foto: [], dsf: 1, eti: 'g3362' + rosso, flag: ['__CPM_G2794', '__CPM_SCENE2569', '__CPM_NO_TESTE496', ...(rosso ? ['__CPM_NO_G3362'] : [])], pagina: async p => { const x = p.context(), f = x.close.bind(x); x.close = async () => { R = await p.evaluate(MISURA).catch(e => ({ err: String(e) })); return f(); }; } }); return R; }));
+E.forEach((R, rosso) => { const g = R && R.lato && R.lato[1] > 20000 && R.quadro[1] > 20000, ok = g && (R.quadro[2] != null && (rosso ? R.lato[0] > 50 && R.quadro[2] < 1.5 : R.lato[0] <= 30 && R.quadro[2] >= 1.8)); if (!ok) male++;
+  console.log(`${ok ? '✓' : '✗'} ${rosso ? 'rosso' : 'verde'} ${g ? `rilievo della coscia dal quadro del gioco ${R.quadro[2] == null ? '-' : R.quadro[2].toFixed(2)}, punti neri di lato ${R.lato[0].toFixed(1)} per mille (figura ${R.quadro[1]} e ${R.lato[1]} punti)` : 'non giudicato ' + JSON.stringify(R)}`); });
+await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);
