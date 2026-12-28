@@ -3753,6 +3753,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      compagni ed avversari zero». Questo e' lo STATO NARRATIVO della proposta (docs/PROPOSTA-EROE-
      PROTAGONISTA.md §1), tenuto leggero: quel che serve per scegliere con criterio e non ripetersi.
      Nessun campo tocca il punteggio: il microsim resta l'unica autorita' del risultato. */
+  const azz3243Ref=useRef(undefined);if(azz3243Ref.current===undefined){azz3243Ref.current=null;try{if(/^(national|nationsCup|euroMondiale)/.test(String(context||"")))azz3243Ref.current=uno3243(player,opponent);}catch(_e){}}
   const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);const exComp437Ref=useRef(null);exComp437Ref.current=(typeof exCompagno437==="function"&&!/^(national|euroMondiale)/.test(String(context||"")))?exCompagno437(player,opponent):null;/* [PO-437] l'ex compagno ceduto che gioca nell'avversario *//* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
   const narrRef669=useRef({duelliV:0,duelliP:0,occFallite:0,giocate:0,golSub:0,golFatti:0,
     ultima:-99,fatte:[],marcatura:0,intesa:0});
@@ -5443,6 +5444,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(sc&&typeof window!=='undefined'){try{window.__CPM_SC681_IN=(window.__CPM_SC681_IN||0)+1;}catch(_e){}}/* [7.721 strumentazione] righe con scelta ENTRATE nel banner */
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:(t??clockRef.current)|0,txt:String(text||""),sc:sc?1:0});}catch(_e802){}}/* [strumento PLAYTEST] ogni riga che ENTRA nel banner, con il suo minuto: e' l'unica cosa che il player legge davvero. Il registro `chronicle` non porta il testo (solo le righe-fatto lo fanno), quindi ritmo, ripetitivita' ed enfasi della telecronaca non erano misurabili — e cio' che non si misura, nel red team, diventa opinione. Sola lettura sotto __CPM_REC: non tocca stato ne' render. */if(sc)scVista618Ref.current=sc;/* [giro 618] la riga con la scelta e' entrata: da qui la scheda e' a schermo */if(sc)setScFreeze681(true);/* [7.682.0] la partita si ferma qui, e riparte quando la scelta e' presa */setComs(p=>[{text,color,t:t??clockRef.current,sc:sc||null,sci:null,fam:(opts&&opts.fam)||null,chi:(opts&&opts.chi)||null/* [7.919] la riga sa CHI PARLA: senza, il pop-up della scelta non puo' mettere una faccia sulla frase */},...p].slice(0,16));},[]);
   addComRef681.current=addCom;scegli681Ref.current=scegli681;
+  /* [giro 3243] in Nazionale con un compagno di club o un ex: UNA riga di cronaca nei primi minuti, senza fermare la partita (le schede
+     a scelta sono solo le «poche ma decisive» del PO-259). Non dice che gioca: e' fra i convocati. Rosso __CPM_NO_G3243 (nessun dato). */
+  const azz3243Detto=useRef(false);
+  useEffect(()=>{const a=azz3243Ref.current;if(!a||azz3243Detto.current||phase!=="playing"||clock<8||(coms[0]&&clock-coms[0].t<1))return;/* aspetta un minuto senza altre righe, se no viene coperta subito */azz3243Detto.current=true;
+    addCom(a.ex?("🤝 In questa Nazionale c'è anche "+a.nome+": vi conoscete dai tempi "+artClub1426(a.club,"di")+".")
+      :("🤝 Con la maglia della Nazionale c'è anche "+a.nome+", tuo compagno "+artClub1426(a.club,"a")+"."),TH.accent,clock);},[phase,clock]);// eslint-disable-line
   /* [giro 44 PO-260 — rosso __CPM_NO_POP260] COLLAUDO 3D 169: al fischio era ancora aperta la scheda «Due gol di vantaggio al 84'», sopra
      «Salta premiazione». Una scheda ancora in sospeso quando la partita esce dal gioco per finire (cerimonia o fischio) si chiude con la
      scelta NEUTRA dichiarata «scelta da sola» (stessa via del timer di scadenza), cosi' la scelta arriva al motore e non resta appesa. */
