@@ -3,6 +3,7 @@
    Apre il ritiro (dischi morbidi) la presentazione (ombre di _ombre1029 e luce vera) e gli autografi coi volti trattenuti: a ogni disegno a velo alzato conta le ombre DISEGNATE senza un corpo disegnato
    entro 60 cm (piu' le sagome della luce vera, _luce1895, e le impronte delle scarpe, _orme2900), e le ombre di chi si vede. Poi libera i volti: le ombre devono tornare tutte.
      A · ombre senza persona: 0 · B · chi si vede ha la sua ombra · C · la prova ha visto davvero corpi spenti · D · a volti arrivati nessuna ombra e' rimasta spenta
+   Il viso in prestito (giro 3527) resta spento in tutti e due i bracci: con lui quasi nessuno aspetta piu', e la regola vale per chi il prestito non lo prende (eroe, mister, presidente).
    Uso: npm run ombre-sole-3500 · CPM_ROSSO=1 (__CPM_NO_G3500) deve bocciare A. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -13,7 +14,7 @@ const ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO || '', 
 const ok = (l, c, m) => { if (!c) ko.add(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 for (const n of scelte) { if (!SCENE[n]) { ok('C', false, 'scena sconosciuta ' + n); continue; }
   const x = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await x.newPage(), err = []; await installCdnRoutes(x); p.on('pageerror', e => err.push(String(e.message).slice(0, 120)));
-  await p.addInitScript(r => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_SCENE2569: 1, __CPM_UFFICIO862: 1 }, r ? { __CPM_NO_G3500: 1 } : {}); }, ROSSO);
+  await p.addInitScript(r => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_SCENE2569: 1, __CPM_UFFICIO862: 1, __CPM_NO_G3527: 1 }, r ? { __CPM_NO_G3500: 1 } : {}); }, ROSSO);
   await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
   await p.evaluate(([comp, props]) => { const T = THREE, W = T.WebGLRenderer, G = window.__O35 = { dis: 0, sole: 0, maxSole: 0, spentiMax: 0, conOmbra: 0, senza: 0, ombre: 0, blocca: true }, a = new T.Vector3(), c = new T.Vector3();
     const disegnato = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };

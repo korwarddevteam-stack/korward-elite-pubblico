@@ -30,3 +30,6 @@ Guardiano `ombre-sole-3500` (ritiro, presentazione, autografi; braccio rosso com
 
 ## Pagine del ritiro
 Ogni «Avanti» cambia scena senza velo e senza attese: in 8 pagine il fermo più lungo è stato 0,5 s (foto di squadra), con altre prove in corso sul banco. Nessun intervento.
+
+## Unione con la 797
+Il giro 3527 fa prendere un viso in prestito a compagni e tifosi, che quindi non spariscono più: nel ritiro, rimisurate 9 pagine, non manca nessuno (0 su 33 corpi) in nessun momento. La regola delle ombre resta per chi il prestito non lo prende (eroe, mister, presidente, chi parla da vicino); chi ha il viso in prestito tiene la sua ombra (provato). Il guardiano spegne il prestito nei due bracci, altrimenti non avrebbe corpi in attesa da giudicare.

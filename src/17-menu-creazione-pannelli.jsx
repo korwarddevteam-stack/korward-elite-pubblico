@@ -189,7 +189,6 @@ const CREDITI254=[
     ...((typeof window!=='undefined'&&window.__CPM_NO_G2696)?[]:[
     {n:"«The Ancient Legend»",d:"Musica della notte prima della finale. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
     {n:"«A Legend Will Rise»",d:"Musica della vittoria. Fonte: opengameart.org",aut:"CodeManu",lic:"CC0 (pubblico dominio)"},
-    {n:"«Generic trailer music»",d:"Musica della rivincita, dopo una sconfitta. Fonte: opengameart.org",aut:"Emma_MA",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 3496] le seconde tracce, CC0: voci di cortesia */

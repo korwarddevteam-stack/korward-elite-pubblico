@@ -4160,60 +4160,148 @@
     "taglio": "tratto [0, 47) s, sfumato in testa e in coda"
    }
   },
-  "music/temi/2696-riscatto.ogg": {
-   "evento": "tema.riscatto: dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)",
+  "sfx/premio/riuscita-1.ogg": {
+   "evento": "premio.riuscita-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
    "cc0": true,
-   "titolo": "Generic trailer music",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 44.0,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.494,
    "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -9.4,
-   "loop": false,
    "byte": {
-    "ogg": 399810,
-    "mp3": 528788
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/generic-trailer-music",
-    "file": "https://opengameart.org/sites/default/files/Generic%20Trailer%20Music_0.mp3",
-    "autore": "Emma_MA",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682",
-    "taglio": "tratto [0, 44) s, sfumato in testa e in coda"
+    "ogg": 13090,
+    "mp3": 15620
    }
   },
-  "music/temi/2696-riscatto.mp3": {
-   "evento": "tema.riscatto: dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)",
+  "sfx/premio/riuscita-1.mp3": {
+   "evento": "premio.riuscita-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
    "cc0": true,
-   "titolo": "Generic trailer music",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 44.0,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.494,
    "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -9.4,
-   "loop": false,
    "byte": {
-    "ogg": 399810,
-    "mp3": 528788
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/generic-trailer-music",
-    "file": "https://opengameart.org/sites/default/files/Generic%20Trailer%20Music_0.mp3",
-    "autore": "Emma_MA",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682",
-    "taglio": "tratto [0, 44) s, sfumato in testa e in coda"
+    "ogg": 13090,
+    "mp3": 15620
+   }
+  },
+  "sfx/premio/riuscita-2.ogg": {
+   "evento": "premio.riuscita-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.575,
+   "canali": 2,
+   "byte": {
+    "ogg": 14499,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/riuscita-2.mp3": {
+   "evento": "premio.riuscita-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.575,
+   "canali": 2,
+   "byte": {
+    "ogg": 14499,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/riuscita-3.ogg": {
+   "evento": "premio.riuscita-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.584,
+   "canali": 2,
+   "byte": {
+    "ogg": 15193,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/riuscita-3.mp3": {
+   "evento": "premio.riuscita-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.584,
+   "canali": 2,
+   "byte": {
+    "ogg": 15193,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/riuscita-4.ogg": {
+   "evento": "premio.riuscita-4",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.577,
+   "canali": 2,
+   "byte": {
+    "ogg": 15808,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/riuscita-4.mp3": {
+   "evento": "premio.riuscita-4",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 1.577,
+   "canali": 2,
+   "byte": {
+    "ogg": 15808,
+    "mp3": 16340
+   }
+  },
+  "sfx/premio/gol.ogg": {
+   "evento": "premio.gol",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 3.095,
+   "canali": 2,
+   "byte": {
+    "ogg": 25764,
+    "mp3": 31460
+   }
+  },
+  "sfx/premio/gol.mp3": {
+   "evento": "premio.gol",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 3.095,
+   "canali": 2,
+   "byte": {
+    "ogg": 25764,
+    "mp3": 31460
+   }
+  },
+  "sfx/premio/traguardo.ogg": {
+   "evento": "premio.traguardo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 2.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 21817,
+    "mp3": 23780
+   }
+  },
+  "sfx/premio/traguardo.mp3": {
+   "evento": "premio.traguardo",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3520/genera.py, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3520/genera.py",
+   "durata_s": 2.306,
+   "canali": 2,
+   "byte": {
+    "ogg": 21817,
+    "mp3": 23780
    }
   }
  }

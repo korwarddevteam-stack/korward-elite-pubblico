@@ -27,7 +27,7 @@ async function braccio(rosso) {
       await b.close(); }),
     async () => { const { b, p } = await apri();
       await p.evaluate(() => { AudioMgr.scene('home'); }); await sleep(1500);
-      for (const k of SIGLE) { R.sigle[k] = await p.evaluate(async k => { AudioMgr.momento && AudioMgr.momento(k); AudioMgr.momento && AudioMgr.momento('career.milestone'); await new Promise(r => setTimeout(r, 250)); return { n: __CPM_AUDIO149().plays[k] || 0, mus: __CPM_REGIA3493().mus, log: __CPM_MOMENTI3514().log.length }; }, k); await sleep(2100); }
+      for (const k of SIGLE) { R.sigle[k] = await p.evaluate(async k => { AudioMgr.momento && AudioMgr.momento(k); AudioMgr.momento && AudioMgr.momento('career.milestone'); await new Promise(r => setTimeout(r, 250)); return { n: (__CPM_AUDIO149().plays[k] || 0) + (k === 'career.milestone' && window.__CPM_PREMIO3521 ? __CPM_PREMIO3521().log.filter(x => x[0] === 'traguardo').length : 0),/* giro 3521: le campane */ mus: __CPM_REGIA3493().mus, log: __CPM_MOMENTI3514().log.length }; }, k); await sleep(2100); }
       await b.close(); },
     async () => { const { b, p } = await apri();
       await p.evaluate(() => { AudioMgr.enterMatch(77); AudioMgr.tifo({ crowd: { attendance: 42000 }, casa: true }); AudioMgr.tifoFase('playing'); AudioMgr.crowd(0.4); }); await sleep(2500);

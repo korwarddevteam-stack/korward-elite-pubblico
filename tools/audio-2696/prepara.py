@@ -51,9 +51,6 @@ TEMI = {
                   sha256='c8a94e9bc928e6701784c6533a467392f7fee7490c53c65766401a71e5d5b496', tratto=(2, 44, 0.05, 3), loop=True, quando='nozze, nascita, brindisi di Natale',
                   licenza=CC0, letta='2026-12-28'),
   # [giro 3518 · PO-3745] Antonio 28/12: «Nessuna canzone / musica triste» → via «Sad Orchestral Theme», «A New Start» e «Piano & Drums, positive melancholy»
-  'riscatto': dict(titolo='Generic trailer music', autore='Emma_MA', pagina='content/generic-trailer-music', file='sites/default/files/Generic%20Trailer%20Music_0.mp3',
-                  sha256='f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682', tratto=(0, 44, 0.004, 3), loop=False, quando='dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)',
-                  licenza=CC0, letta='2026-12-28'),
   'sfida': dict(titolo='Epic Trial', autore='Eldritch Grim', pagina='content/epic-trial', file='sites/default/files/epic_trial.mp3',
                   sha256='8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8', tratto=(0, 47, 0.004, 1.5), loop=True, quando='arrivo in un club nuovo, murale, contestazione',
                   licenza=CC0, letta='2026-12-28'),
