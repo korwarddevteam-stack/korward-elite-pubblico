@@ -105,7 +105,7 @@ for (const nome of [...(NO736 ? [] : ['verde626']), 'rosso626']) { if (SOLO && S
 for (const nome of ['verde607', 'rosso607']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso607'; const motivi = [];
   /* [giro 781 PO-988] un intercetto che manca si PROVOCA: la pagina nuova rifa' le due scene (fino a 3 tentativi in tutto) finche' gli intercetti
      giudicabili (n >= 5 fotogrammi a peso >= 0,5) sono 2; soglie invariate, e se dopo 3 pagine ne mancano ancora resta NON GIUDICATO col conto. */
-  let R = null; const tent607 = []; for (let t = 0; t < (NO781 ? 1 : 3); t++) { R = await intercetti607(b, port, { flags: rosso ? '__CPM_NO_G607' : '', scene: [158], clip: ['mx-soccer-tackle-3'], ...TS });
+  let R = null; const tent607 = []; for (let t = 0; t < (NO781 ? 1 : 3); t++) { R = await intercetti607(b, port, { flags: '__CPM_NO_G2430' + (rosso ? ',__CPM_NO_G607' : '') /* [giro 3298] sul banco l'intercettore parte da 25 u: ci arriva solo se corre gia' durante il caricamento, come prima del giro 2430 (ora parte col calcio; in partita e' a 2,6-3,5 u). Qui si misura il passo del 607: 2430 spento in entrambi i bracci */, scene: [158], clip: ['mx-soccer-tackle-3'], ...TS });
     const nI = R.righe.filter(x => x.clip === 'mx-soccer-tackle-3').length, nA = (R.arrivi || []).length; tent607.push(`${nI} intercetti/${nA} archi`); if (nI >= 2 && (!rosso || nA >= 2 || NO663)) break; }
   if (tent607.length > 1) console.log(`[${nome}] tentativi (giro 781): ${tent607.join(' · ')}`);
   const A = (R.arrivi || []).map(x => x.fd), pegA = A.length ? Math.max(...A) : null; /* [giro 663] piede-bersaglio all'arrivo del pallone */
