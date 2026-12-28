@@ -1426,3 +1426,13 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - Misure: distanza eroe-pallone in corsa da 19-22 u a 1-1,7 u; pallone sullo schermo, riuscita da 63-84% a 100%, fallita da 19-25% a 72-74% (poi se lo porta via l'avversario). Esiti e probabilità non cambiano.
 - Guardiano `porta-palla-3556`, rosso `__CPM_NO_G3556`. Riparato `conduzione-70`: leggeva la pagina prima che l'esito comparisse, rosso anche sulla 795.
 - Rosso già sulla 795: `conduzione` (1 scena su 5 con conduzione). Non giudicati (oltre 9 minuti sul banco): `finale-persa-1563`, `riserva-103`, `esiti-218`, `buildup-sync`. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3557 · PO-3784 — Vicino alla nostra porta la camera non guarda più dall'alto
+- Difetto (film gi33, 44, 134, 138, seme 7): alla scelta e per circa un secondo dopo si vedeva quasi solo prato; il gesto difensivo era ripreso da 10-11 u d'altezza, eroe alto 0,10 dello schermo.
+- Causa: la curva ferma la camera a x -49; restano 12 u di distanza dall'eroe ma l'altezza è quella pensata per 20. Inclinazione 41-42 gradi, contro i 26-29 delle scene d'attacco.
+- Correzione (src/12, prima dello spostamento della camera, rosso `__CPM_NO_G3557`): entro 17 u l'altezza segue la distanza. Sul banco delle situazioni (`?cpmtest=1` senza presentazione) non agisce.
+- Dopo: 28-29 gradi, eroe 0,14 dello schermo (+35% in gi33 e gi44, +10% in gi134 e gi138), stadio visibile da subito; eroe sempre nel quadro. Scene d'attacco gi1, 14, 20, 30, 140, 161 invariate.
+- Guardiano `camera-difesa-3557` (~15 s), verde e rosso. `duello-quadro-3119`: il suo braccio rosso ora spegne anche il 3557, che da solo teneva bassa la camera; soglie invariate.
+- Vicini verdi: vinto-quadro-3421, giro-eroe-3401, duello-quadro-3119, coperto-2743, saltato-spalle-3555, contrasto-perso-2761, porta-palla-3556, contrasto-camera-1280, fuori-quadro-3256, contrasto-terra-3202, difesa-persa-1975, gol-subito-spalle-3554, saltato-subito-2722, dribbling-spalle-3531, mappa-unica, test:logic 81/0.
+- Non girati: gate completo, partita-vera, telefono.
+- Prima (sopra) e dopo (sotto): `/mnt/project-files/giri/braccia-1610/camera-difesa-3557-prima-dopo.jpg`.
