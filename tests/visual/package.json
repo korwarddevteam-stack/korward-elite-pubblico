@@ -2809,6 +2809,7 @@
     "saltato-spalle-3555": "node saltato-spalle-3555.mjs",
     "porta-palla-3556": "node porta-palla-3556.mjs",
     "camera-difesa-3557": "node camera-difesa-3557.mjs",
+    "giravolta-3558": "node giravolta-3558.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

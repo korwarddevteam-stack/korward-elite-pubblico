@@ -9731,7 +9731,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          o.campo=+(inP/n).toFixed(3);o.cielo=+(cielo/n).toFixed(3);
          {const fw=new V();camera.getWorldDirection(fw);const hz=Math.hypot(fw.x,fw.z)||1;const v=new V(cp.x+fw.x/hz*1000,cp.y,cp.z+fw.z/hz*1000).project(camera);o.oriz=+Math.max(0,Math.min(1,(1-v.y)/2)).toFixed(3);}}
         const corpi=[];const gl=(typeof glbAvatars!=='undefined'&&glbAvatars&&glbAvatars.length)?glbAvatars:null;
-        if(gl){gl.forEach((a,i)=>{if(a&&a.root&&a.root.visible)corpi.push([+a.root.position.x.toFixed(2),+a.root.position.z.toFixed(2),a.proc===hero?'E':(a._isGk?'G'+i:i)]);});}
+        if(gl){gl.forEach((a,i)=>{if(a&&a.root&&a.root.visible)corpi.push([+a.root.position.x.toFixed(2),+a.root.position.z.toFixed(2),a.proc===hero?'E':(a._isGk?'G'+i:i),+a.root.rotation.y.toFixed(2)/* [giro 3558] verso del corpo disegnato */]);});}
         else{(sr.current.players||[]).forEach((pp,i)=>{const m=pp&&pp.mesh;if(m&&m!==hero&&m.visible!==false)corpi.push([+m.position.x.toFixed(2),+m.position.z.toFixed(2),i]);});if(hero&&hero.visible!==false)corpi.push([+hero.position.x.toFixed(2),+hero.position.z.toFixed(2),'E']);}
         o.corpi=corpi;
         {const et=[];const tg=sr.current._tag51||[];const fw=new V();camera.getWorldDirection(fw);const th=Math.tan(camera.fov*Math.PI/360);
@@ -10700,6 +10700,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(d>0.5&&(!mesh._isGk||(typeof window!=='undefined'&&window.__CPM_NO635)))ta=Math.atan2(dx,dz);
       else if(bx!==undefined){const fx=bx-mesh.position.x,fz=bz-mesh.position.z;if(Math.hypot(fx,fz)>0.6)ta=Math.atan2(fx,fz);}
       let _rotApplied=0;
+      if(Math.abs(mesh.rotation.y)>5.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3558))mesh.rotation.y=Math.atan2(Math.sin(mesh.rotation.y),Math.cos(mesh.rotation.y));/* [giro 3558] vedi il ciclo dei corpi */
       /* [7.611.0] il lucchetto dell'acrobazia: se un gesto ha appena dichiarato di possedere l'imbardata
          (entro 300 ms), il facing di corsa NON la tocca. E' il rimedio al ping-pong misurato col testimone
          sulla proprieta' — 22 scritture del gesto contro 21 di questa riga, alternate una a una. */
@@ -24138,6 +24139,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           }}
         for(const _a of glbAvatars)if(_a&&_a._k2832>0){const _r=_a.visualRoot||_a.root;if(_r&&_r.userData.giu1821)_gambeGiu1821(_r);}/* [giro 2832] prima della clip si tolgono le gambe del fotogramma scorso */
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
+          /* [giro 3558 PO-3785, rosso __CPM_NO_G3558, guardiano giravolta-3558] NESSUNO FA UN GIRO SU SE STESSO PER VOLTARSI DI POCO. L'angolo del corpo si sommava a ogni voltata senza mai tornare dentro un giro (letti fino a
+             22 radianti); la formula del verso piu' breve ((t-y+3pi)%2pi)-pi, usata in decine di punti, oltre un giro da' il verso LUNGO: per voltarsi di 35 gradi il corpo ne faceva 325, quasi fermo sul posto. Si riporta
+             l'angolo dentro un giro: il disegno e' identico, cambia solo il numero. A gesto in corso solo se serve, perche' i gesti ricordano l'angolo di partenza. */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST3558&&isResult&&_a._o58!==P.hlSitKey){_a._o58=P.hlSitKey;_a.root.rotation.y+=4*Math.PI;}/* solo banco: due giri interi gia' sommati, il disegno non cambia */
+          {const _y58=_a.root.rotation.y,_m58=Math.abs(_y58);if((_m58>6||(_m58>3.5&&!_a._gName))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3558))_a.root.rotation.y=Math.atan2(Math.sin(_y58),Math.cos(_y58));}
           /* [7.999.7] TESTIMONE DEL PATTINAMENTO DEI PIEDI (sola lettura, acceso solo da __CPM_PIEDI_REC). Definizione da OmniControl
              (ICLR 2024): quota di fotogrammi in cui un piede a terra (sotto 5 cm) scivola oltre 2,5 cm. Tradotta in velocita' perche' qui
              i fotogrammi al secondo cambiano: piede a terra (dita sotto 6 cm) che scorre oltre 0,5 m/s (= 2,5 cm a 20 fps). Scala: altezza
