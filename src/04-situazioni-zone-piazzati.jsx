@@ -1368,6 +1368,7 @@ function scenaDalMotoreConclusione(occ,player,seed){
     const _as=P6_CONCLUSIONE.find(t=>t.k==='assist');for(let k=scelte.length-1;k>=0;k--){if(scelte[k].rew==='goal'&&scelte.filter(t=>t.rew==='goal').length<2)continue;scelte[k]=_as;break;}}
   if(!_no2822()&&!scelte.some(t=>t.rew==='goal')&&occ.gia2822&&Object.keys(occ.gia2822).length){const _g=P6_CONCLUSIONE.filter(t=>t.rew==='goal'&&t.w(c)>0).sort((a,b)=>b.w(c)*_peso2822(occ,'conclusione',b)-a.w(c)*_peso2822(occ,'conclusione',a))[0];const _i=scelte.map(t=>t.rew!=='assist').lastIndexOf(true);if(_g&&_i>=0)scelte[_i]=_g;}/* [giro 2822] il peso ridotto non deve togliere alla scena la sua conclusione */
   if(!scelte.some(t=>t.rew==='goal'))return null;
+  if(_offri389()&&scelte.length>1&&!scelte.some(t=>t.k==='fallo')){const _f389=P6_SPALLE.find(t=>t.k==='fallo');if(_f389)scelte[scelte.length-1]=_f389;}/* [giro 3366] solo collaudo, come in _p6Costruisci: anche la conclusione offre il fallo cercato */
   const actions=scelte.map(t=>A(typeof t.l==='function'?t.l(c):t.l,t.st,t.b,t.rew,t.fail,t.n));
   const TIT=uno?['⚡ Solo davanti a '+(gk||'al portiere')+'!','⚡ Hai solo il portiere davanti!']
     :limite?['💥 Spazio per il tiro dal limite!','💥 Palla buona al limite dell\'area!']
