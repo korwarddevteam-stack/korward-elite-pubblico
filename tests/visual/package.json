@@ -2825,6 +2825,7 @@
     "viso-partita-3470": "node viso-partita-3470.mjs",
     "scatti-apertura-3551": "node scatti-apertura-3551.mjs",
     "programmi-apertura-3552": "node programmi-apertura-3552.mjs",
+    "corpi-apertura-3553": "node corpi-apertura-3553.mjs",
     "conti-ossa-3550": "node conti-ossa-3550.mjs",
     "corpi-3549": "node corpi-3549.mjs",
     "viso-prestito-3527": "node viso-prestito-3527.mjs",
