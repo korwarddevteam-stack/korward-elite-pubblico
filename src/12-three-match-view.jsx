@@ -1380,6 +1380,10 @@ let _w2676=null;const W3008={k:1,s:new THREE.Vector3(),f:new THREE.Vector3(),h:n
    mano verso meta' schiena (oltre il 105% del braccio) il giro 3008 lasciava il braccio alla clip, teso nel vuoto: mano a 0,45-0,47 u dall'eroe.
    Ora gli mette la mano sulla spalla vicina, dove arriva: 0,15 u. Il posto resta a 0,74 u: piu' vicino i piedi si toccano (vita-2677). */
 function _no3214(){return typeof window!=='undefined'&&!!window.__CPM_NO_G3214;}
+/* [giro 3469] quanto del braccio serve per arrivare a t (1 = braccio dritto); e il polso si ferma fino a 10 cm prima della spalla, perche' a toccarla e' la mano e non il polso */
+const _P3469={a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3()};function _no3469(){return typeof window!=='undefined'&&!!window.__CPM_NO_G3469;}
+function _porta3469(t,B){const s=B.U.getWorldPosition(_P3469.a),g=B.F.getWorldPosition(_P3469.b),L=s.distanceTo(g)+g.distanceTo(B.H.getWorldPosition(_P3469.c));return L>1e-4?t.distanceTo(s)/L:0;}
+function _vicino3469(t,B){const k=Math.max(0,Math.min(1,(_porta3469(t,B)-0.75)/0.2)),d=t.distanceTo(_P3469.a);if(k>0&&d>0.2)t.lerp(_P3469.a,0.10*k*k*(3-2*k)/d);return t;}
 function _cingi2676(rA,rB,w,tipo){try{if(!(w>0.02)||!rA||!rB)return 0;const T=THREE;const W=_w2676||(_w2676={a:new T.Vector3(),b:new T.Vector3(),f:new T.Vector3(),r:new T.Vector3(),t:new T.Vector3(),p:new T.Vector3(),q:new T.Quaternion(),l:new T.Vector3(),g:new T.Vector3()});
   const PB=_ossa1025(rB),BLb=_braccio1025(rB,'l'),BRb=_braccio1025(rB,'r');if(!PB||!BLb||!BRb)return 0;rB.updateMatrixWorld(true);rA.updateMatrixWorld(true);
   rB.getWorldQuaternion(W.q);W.f.set(0,0,1).applyQuaternion(W.q);W.f.y=0;W.f.normalize();/* davanti di B */
@@ -1389,9 +1393,12 @@ function _cingi2676(rA,rB,w,tipo){try{if(!(w>0.02)||!rA||!rB)return 0;const T=TH
   /* il braccio di A dal lato di B, la spalla di B lontana da A */
   W.r.subVectors(W.b,W.a);W.r.y=0;BLb.U.getWorldPosition(W.l);BRb.U.getWorldPosition(W.g);const farB=(W.l.distanceToSquared(W.a)>W.g.distanceToSquared(W.a))?W.l:W.g;
   const BAl=_braccio1025(rA,'l'),BAr=_braccio1025(rA,'r');if(!BAl||!BAr)return 0;BAl.U.getWorldPosition(W.t);BAr.U.getWorldPosition(W.p);const BA=(W.t.distanceToSquared(W.b)<W.p.distanceToSquared(W.b))?BAl:BAr;
-  if(tipo==='pacca'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(nearB);W.t.y+=0.07;W.t.addScaledVector(W.f,-0.05);W.p.set(0,-1,0).addScaledVector(W.f,-0.5);}/* [giro 2677] la mano sulla spalla vicina dell'eroe (con i saltelli e' una pacca): stretti alla vita i piedi aperti si compenetravano */
+  if(tipo==='pacca'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(nearB);W.t.y+=0.07;W.t.addScaledVector(W.f,-0.05);W.p.set(0,-1,0).addScaledVector(W.f,-0.5);if(!_no3469())_vicino3469(W.t,BA);}/* [giro 2677] la mano sulla spalla vicina dell'eroe (con i saltelli e' una pacca): stretti alla vita i piedi aperti si compenetravano */
   else if(tipo==='vita'){PB.ba.getWorldPosition(W.t);W.t.lerp(farB,0.0);W.t.y=W.t.y+0.12;W.r.copy(farB).sub(W.b);W.r.y=0;if(W.r.lengthSq()>1e-8)W.r.normalize();W.t.addScaledVector(W.r,_no2981()?0.12:-0.02).addScaledVector(W.f,-0.19);/* [giro 2981] la mano attorno alla vita si ferma a meta' schiena: oltre toccava il gomito dell'altro braccio */W.p.set(0,-1,0).addScaledVector(W.f,-0.8);}
-  else if(!_no2677()&&tipo!=='spallaC'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(W.b).lerp(nearB,0.45);W.t.y=farB.y-0.12;W.t.addScaledVector(W.f,-0.11);W.p.set(0,-0.5,0).addScaledVector(W.f,-1);}/* [giro 2677] la mano piu' vicina, fra le scapole e un po' sotto: il gomito si piega e va dietro-in basso (prima braccio dritto a croce) */
+  else if(!_no2677()&&tipo!=='spallaC'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(W.b).lerp(nearB,0.45);W.t.y=farB.y-0.12;W.t.addScaledVector(W.f,-0.11);W.p.set(0,-0.5,0).addScaledVector(W.f,-1);
+    /* [giro 3469 · PO-3696, rosso __CPM_NO_G3469] chi e' troppo lontano per arrivare fra le scapole appoggia la mano sulla spalla vicina, dove arriva: oltre il 105% del braccio il giro 3008
+       lasciava il braccio alla clip e la mano restava a 0,44-0,50 u dal marcatore (gi64 seme 52). Passaggio graduale con la distanza, niente scatti. */
+    if(!_no3469()){const k=(_porta3469(W.t,BA)-0.88)/0.12;if(k>0){const e=Math.min(1,k);W3008.h.copy(nearB);W3008.h.y+=0.07;W3008.h.addScaledVector(W.f,-0.05);_vicino3469(W3008.h,BA);W.t.lerp(W3008.h,e*e*(3-2*e));}}}
   else{W.t.copy(W.b).lerp(farB,0.55);W.t.y=farB.y+0.02;W.t.addScaledVector(W.f,-0.15);W.p.set(0,_no3429()?0.5:0,0).addScaledVector(W.f,-1);/* [giro 3429] gomito alla quota della spalla, non sopra: l'omero girava di 100 gradi */}/* la mano sulla scapola lontana, DIETRO la schiena: sulla spalla vera il braccio teso passava davanti al collo */
   return mx(BA,W.t,W.p);}catch(_e){return 0;}}
 /* [giro 2677] IL PUGNO ALTO del braccio libero (quello lontano da B): la mano sopra la spalla di 0,40 u, un po' in fuori, gomito piegato in
