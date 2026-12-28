@@ -19,7 +19,7 @@ if (!SCENE || process.env.CPM_ELENCO) {
 const out = [];
 for (const sc of SCENE) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: process.env.CPM_FOTO ? 1 : 0.5 });/* [giro 3430] meta' punti, stessa impaginazione: sul runner di GitHub in 120 s il cross non arrivava (0 scene giudicate su 5) */ await installCdnRoutes(page);
-  await page.addInitScript(([fl, fd]) => { if (fd) window.__CPM_FOTO715DIR = 1; window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_REC = true; window.__CPM_CINE = 1; (fl || '').split(',').forEach(k => { if (k) window[k] = 1; });
+  await page.addInitScript(([fl, fd]) => { if (fd) window.__CPM_FOTO715DIR = 1; window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_NO_ESIT2112 = 1;/* [giro 3510] sul runner lento 1 s di scena dura 16 s veri: il tempo per scegliere (di parete) scadeva prima della scelta della sonda */ (fl || '').split(',').forEach(k => { if (k) window[k] = 1; });
     window.__T715 = []; const f = () => { try { const R = window.__CPM_GKTL; if (R && R.length) { for (const q of R) if (q.gx > 20 && window.__ON715) { window.__T715.push(q); if (window.__FOTO715 === 1 && q.bx >= q.gx - 0.3) { window.__CPM_FROZEN = true; window.__FOTO715 = 2; } } window.__CPM_GKTL = []; } } catch (e) {} requestAnimationFrame(f); }; requestAnimationFrame(f); }, [flag, process.env.CPM_FOTO || '']);
   try {
     await openMatch(page, port); await sleep(800);
