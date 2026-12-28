@@ -739,9 +739,23 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
     if(!r.done)setTimeout(giro,0);else if(att){_viaSchermo2756(att);att=null;}};
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(giro,0)));
   return()=>{via();try{if(att)att.remove();}catch(_e){}};}
+/* [giro 3474 · PO-3701, Antonio 28/12 «cerca di ottimizzare le prestazioni il più possibile! spingi spingi spingi!»] IL TASTO CHE APRE UNA SCENA RISPONDE SUBITO.
+   MISURATO (build del sito, CPU x4, fine stagione): React esegue l'effetto di montaggio DENTRO il tocco, e li' ogni scena costruisce tutto (contesto grafico, luogo, corpi) prima
+   che lo schermo si ridisegni. «Salta il galà» teneva ferma la schermata vecchia per 5 secondi, «Chiudi la stagione» quasi 3. Ora il tocco mostra la schermata nuova con la sua
+   attesa (la stessa del giro 2756, che pulsa anche a processore occupato) e la scena si costruisce subito dopo quel disegno. La scena e' la stessa, comincia un fotogramma dopo.
+   Se si chiude prima, la costruzione non parte. diretto = le scene preparate di nascosto (il pullman a parti), dove non c'e' un tocco che aspetta.
+   Rosso window.__CPM_NO_G3474, guardiano tocco-scena-3474, testimone __CPM_S3474 {dopo,subito,annullate}. */
+function _useScena3474(ref,monta,deps,diretto){React.useEffect(()=>{const W=window.__CPM_S3474||(window.__CPM_S3474={dopo:0,subito:0,annullate:0});
+  if(diretto||window.__CPM_NO_G3474){W.subito++;return monta();}
+  let fine=null,fatto=false,via=null,a=0,b=0,c=0;const host=ref.current;
+  try{if(host){const s=document.createElement('div');s.style.cssText='position:absolute;inset:0';host.appendChild(s);via=_schermo2756(s);host.removeChild(s);}}catch(_e){}
+  const togli=()=>{_viaSchermo2756(via,true);via=null;};
+  const va=()=>{if(fatto)return;fatto=true;clearTimeout(b);clearTimeout(c);W.dopo++;try{fine=monta();}finally{setTimeout(togli,0);}};/* l'attesa della tela (giro 2756) e' gia' al suo posto quando questa va via */
+  a=requestAnimationFrame(()=>{b=setTimeout(va,0);});c=setTimeout(va,400);/* a schermo spento i fotogrammi non arrivano */
+  return()=>{cancelAnimationFrame(a);clearTimeout(b);clearTimeout(c);togli();if(!fatto){fatto=true;W.annullate++;}if(typeof fine==='function')fine();};},deps);}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     /* [giro 3236] rosso: tutto in un colpo dentro il clic, come prima */
     const S3236={vivo:true,chiudi:null},via3236=()=>{S3236.vivo=false;const f=S3236.chiudi;S3236.chiudi=null;if(f)f();};
@@ -1149,7 +1163,7 @@ function _rete2414(T,w,h){const c=document.createElement('canvas');c.width=c.hei
 function _g3161(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3161);}catch(_e){return true;}}
 function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala416=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
     const W=()=>host.clientWidth||384,H=()=>host.clientHeight||240;
@@ -1324,7 +1338,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
 const _g3098=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3098),_g3099=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3099);
 function InterviewStage3D({avatarId=0,club=null,ctx="win",seed=7,jName=null,senzaCorpi=false}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host)return;
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(_e){return;}
@@ -6304,7 +6318,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
      la scena costruisce lo STADIO VERO e salta i corpi, e le facce arrivano dal 2D sopra. */
   const ref=React.useRef(null);const st=React.useRef({beat:0,total:6});
   st.current.beat=beat|0;st.current.total=Math.max(1,total|0);st.current.nomi=nomi;
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host)return;
     const t225={folla:null,modo:'',rifai:null,pres192:null,tetti:null,prova:null,fot:0};/* [giro 225] tifo, tetti e prova di disegno */
     const sr470={};/* [7.470.0] contenitore persistente degli oggetti di appoggio dell'orientamento del palmo: quaternioni e vettori si allocano UNA volta, non a ogni fotogramma */
@@ -8473,7 +8487,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
      che respirano, coppa con i MANICI. GLB-ON: squadra vera sul tetto (posa ferma + saluto additivo
      7.419); GLB-OFF: omini low-poly. */
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const el=ref.current;if(!el||typeof THREE==="undefined")return;
     const W=()=>el.clientWidth||360,H=()=>el.clientHeight||640;
     let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(_e581){return;}renderer.setPixelRatio((typeof window!=='undefined'&&window.__CPM_NO_G547)?Math.min(2,window.devicePixelRatio||1):Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());el.appendChild(renderer.domElement);/* [giro 547 · PO-581, dal giro 404] la parata si allinea alle altre scene: costruttore WebGL in try/catch (ritorno pulito senza WebGL) e tetto di nitidezza 1,6 (era 2); rosso __CPM_NO_G547 = tetto 2 come prima */
@@ -9376,7 +9390,7 @@ const _g3102=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3102);
 function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   const ref=React.useRef(null);const st=React.useRef({beat:0,heroWins:false,act:0});
   st.current.beat=beat;st.current.heroWins=!!heroWins;st.current.act=act|0;/* [7.144.0] atto corrente → alternanza presentatori */
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host)return;
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(_e){return;}
@@ -11502,7 +11516,7 @@ function _paes1911(plan){const c=String((plan&&plan.loc&&plan.loc.clima)||"")+" 
 function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",comando=null,stagione=1,onFoto=null,nomi=null,heroNum=0,pausa=false}){
   useAmbiente3494(pausa?null:'prato');
   const ref=React.useRef(null);const st=React.useRef({cmd:null,onFoto:null,modo:"vivo",pausa:false});st.current.cmd=comando;st.current.onFoto=onFoto;st.current.modo=modo;st.current.pausa=!!pausa;st.current.nomi=nomi;
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const campoV=idea==="campo";/* [giro 489] il campo vivo + la foto: una tela sola */
     const host=ref.current;if(!host||!(campoV?(_g489()||_g481()):_g481())||typeof THREE==='undefined')return;
     const a489=campoV&&_g489();/* aspetto dalla figurina + maglie della partita + seme dell'ora (rosso: come la bozza 481) */
@@ -13039,7 +13053,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G854;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(F)AudioMgr.festa882(false);}catch(_e){}try{if(cbRef.current)cbRef.current(come,sceltaRef.current||'taci',fotoRef.current);}catch(_e){}},[]);/* [giro 882] + la foto della festa *//* [giro 879] la scelta (Salta = silenzio) */
   const scegli879=(k)=>{if(sceltaRef.current||fineRef.current)return;sceltaRef.current=k;setScelta(k);try{const g=window.__CPM_G854;if(g){g.scelta=k;g.esito=esito879(k,D);g.tScelta=g.tScena;}}catch(_e){}};
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;const G={tipo,dopo:!!D,festa:!!F,stile,frase,scena:F?V.fe:D?(D.f434?'fascia':'sconfitta'):V.pre,pronta:false,corpi:0,figurine:0,maglie:[],targhe:[],beat:0,t0:performance.now(),tScena:0,eroe:[],piedi:{max:0,n:0},spalle:0,ceduti:0,errore:null,fine:null,gambe1026:_g1026()?{}:null};/* [giro 1026] chi ha le gambe ferme e con quale clip */
     try{window.__CPM_G854=G;}catch(_e){}
     if(F){try{AudioMgr.festa882(true);G.musica=true;}catch(_e){G.musica=false;}}/* [giro 882] la musica della festa (si spegne a fine scena o all'uscita) */
@@ -13851,7 +13865,7 @@ function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="
   const conScelta=!!(D.scelte&&D.scelte.length);
   const finisci=React.useCallback(come=>{if(fineRef.current)return;fineRef.current=true;try{if(window.__CPM_G2588)window.__CPM_G2588.fine=come;}catch(_e){}try{if(cb.current)cb.current(come,sRef.current);}catch(_e){}},[]);
   const scegli=k=>{if(sRef.current||fineRef.current)return;sRef.current=k;setScelta(k);try{if(window.__CPM_G2588)window.__CPM_G2588.scelta=k;}catch(_e){}};
-  React.useEffect(()=>{const host=ref.current,TT=TEMPI2588,lv=livello2413(club);
+  _useScena3474(ref,()=>{const host=ref.current,TT=TEMPI2588,lv=livello2413(club);
     const G={tipo:D.tipo,luogo:D.luogo||'club',liv:lv,pronta:false,corpi:0,beat:0,beats:[0],tScena:0,errore:null,mani:{},presi:0,fine:null,fot:0};try{window.__CPM_G2588=G;}catch(_e){}
     let alive=true,raf=0,t0=-1,avvio=performance.now(),virt=avvio;const VL=_vl2055();
     const ritmo=()=>{const p=_passo1040(),d=_fermoVelo1029(VL);let now;if(p){if(!(d>0))virt+=p*1000;now=virt;}else{now=performance.now();avvio+=d;if(t0>=0)t0+=d;}
@@ -14471,7 +14485,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1020;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(cbRef.current)cbRef.current(come);}catch(_e){}},[]);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
@@ -14871,7 +14885,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap&&x.emissiveMap!==x.map)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
       try{renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}if(lascia3341){imb=null;G.imbarco3342=null;lascia3341();}};
-  },[]);
+  },[],PAR);
   return <div data-cpm="pullman1020" style={parte?{position:"absolute",inset:0,overflow:"hidden",opacity:visto3342?1:0,transition:"opacity .45s"}:{position:"fixed",inset:0,zIndex:1000,background:sf2756("#0d1428"),overflow:"hidden"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
     {(!parte||parte.parti)&&<div style={{position:"absolute",left:0,right:0,top:0,padding:"calc(env(safe-area-inset-top,0px) + 12px) 16px 0",display:"flex",alignItems:"center",justifyContent:"space-between",pointerEvents:"none"}}>
@@ -15117,7 +15131,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
   const nomeClub=(club&&(club.n||club.name))||"La squadra",nomeStadio=String(stadio||(opp&&((opp.n||opp.name)?"Stadio "+(opp.n||opp.name):""))||"Lo stadio");
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1348;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(cbRef.current)cbRef.current(come);}catch(_e){}},[]);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,aereo:[],quadro:[],stadio:nomeStadio,club:nomeClub,lampi:0,luciBlu:0,errore:null,fine:null,fineS:null,pezzi:0};
     try{window.__CPM_G1348=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
@@ -15418,7 +15432,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
   const nomeDi=(o)=>(o&&(o.n||o.name))||"?";
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1021;if(w)w.fine={come,t:w.tScena};}catch(_e){}
     try{if(cbRef.current)cbRef.current(come);}catch(_e){}},[]);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;const G={pronta:false,forma,tScena:0,rivelate:[],quadro:[],stemmi:0,stemmiAttesi:1+loro.length,caselle:loro.length,nomi:loro.map(nomeDi),club:nomeDi(noi),errore:null,fine:null,fot:0};
     try{window.__CPM_G1021=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();let nv=0;
@@ -15851,7 +15865,7 @@ function _uff1771(o){const {T,scene,S,homeHex,awayHex,club}=o,W=window.__CPM_UFF
   scene.add(_unisci1772(T,L));scene.add(_unisci1772(T,O,new T.MeshStandardMaterial({vertexColors:true,metalness:0.75,roughness:0.32})));W.pezzi=L.length+O.length;}
 function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
@@ -17170,7 +17184,7 @@ function _gambeDritte3125(su,giu){if(!su||!giu||(typeof window!=='undefined'&&wi
   return new THREE.AnimationClip(su.name,su.duration,su.tracks.filter(k=>!G.test(k.name)).concat(giu.tracks.filter(k=>G.test(k.name)).map(k=>new k.constructor(k.name,[0],k.values.slice(0,k.getValueSize())))));}
 function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,stagione=1}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     const stato={tipo,pronta:false,corpi:0,figurina:false,marchio:tipo==='spot'?marchio863(nome):null,clip:null,fotogrammi:0,palla:null,t0:performance.now()};
@@ -17633,7 +17647,7 @@ function _maniFisio2607(av,fis,F){const T=THREE,qi=av.getWorldQuaternion(new T.Q
   out.gap=av.userData.gap2607;out.su=su;return out;}
 function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum=0}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     const stato={tipo,pronta:false,corpi:0,figurina:false,t0:performance.now(),fotogrammi:0,clip:{},lettino:null,dentro:null,strada:null,sacca:null};
@@ -18511,7 +18525,7 @@ const _g3100=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3100);
 const PRIMO2037={p:[1.0,1.42,-0.18],p2:[0.92,1.34,-0.1],g:[0.22,0.71,0.2]};/* la camera resta dov'era, lo sguardo scende di 9 cm e va verso il foglio */
 function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroNum=0,onNero=null,onFase=null,trofei=null}){
   const ref=React.useRef(null);const dice3489=React.useRef({});dice3489.current={onNero,onFase};/* [giro 3489] la scena puo' essere montata prima di chi l'ascolta */
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
@@ -19068,7 +19082,7 @@ function _bordo1173(o){const {T,scene,homeHex,prato,chiome}=o;const W={pezzi:0,s
   return W;}
 function BordoCampoStage876({club=null,coachName="mister"}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
@@ -19443,7 +19457,7 @@ function scaldaAutografi2715(p,q){try{if(!q||typeof window==='undefined'||window
     try{window.__CPM_AUT2715={n:q.n,ora:q.ora,nomi:L};}catch(_e){}preparaTeste502(L,q.ora?undefined:{casa:true});return L;});}catch(_e){return null;}}
 function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gradino=2,onFoto}){
   const ref=React.useRef(null);const fotoCb=React.useRef(onFoto);fotoCb.current=onFoto;
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE;let alive=true,raf=0;
     const stato={pronta:false,corpi:0,bambini:0,figurina:false,figBambini:0,numero:heroNum||0,maglie:[],fase:'fila',clipEroe:[],foto:null,fotogrammi:0,insegna:null,t0:performance.now()};
@@ -19963,7 +19977,7 @@ function _grembo2870(av,B){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
 const GREMBO2870={x:0.95,y:0.100,z:0.12,a:0.028,s:-0.004,su:0.815};
 function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=0,val=null,fuoco=null,variante=0}){
   const ref=React.useRef(null);
-  React.useEffect(()=>{
+  _useScena3474(ref,()=>{
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE,V=(x,y,z)=>new T.Vector3(x||0,y||0,z||0);let alive=true,raf=0;const L=Math.max(1,Math.min(3,liv|0));const X=val||val2576(null),P=!AMB2576[tipo];/* P = la sala della valutazione; le altre scene hanno il loro ambiente in AMB2576 */
     const stato={tipo,liv:L,pronta:false,corpi:0,t0:performance.now(),fotogrammi:0,val:X};try{window.__CPM_S2576=stato;}catch(_e){}
@@ -20590,7 +20604,7 @@ function carrozzina2570(T,colore){const L=[],put=(...a)=>L.push(a),TO=(r,t)=>new
   const cap=new T.SphereGeometry(1,20,14,0,Math.PI,0,Math.PI);put(cap,colore,0,0.75,-0.05,-0.42,Math.PI,0,[0.212,0.30,0.36]);return _unisci1772(T,L,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));}
 /* il palco comune: renderer, camera, ciclo, pulizia. `monta(S)` costruisce e ritorna {camA,camB,guarda,guardaB,passo(dt,t)} o una promessa di aggiunte */
 function Palco2570({nome,monta,durata=7000,sfondo="#a9d3ee",amb=null}){const ref=React.useRef(null);useAmbiente3494(amb||AMBPALCO3494[nome]||null);
-  React.useEffect(()=>{const host=ref.current;if(!host||typeof THREE==='undefined')return;const T=THREE;let vivo=true,raf=0;const stato={nome,pronta:false,corpi:0,fotogrammi:0,t0:performance.now()};try{window.__CPM_VITA2570=stato;}catch(_e){}
+  _useScena3474(ref,()=>{const host=ref.current;if(!host||typeof THREE==='undefined')return;const T=THREE;let vivo=true,raf=0;const stato={nome,pronta:false,corpi:0,fotogrammi:0,t0:performance.now()};try{window.__CPM_VITA2570=stato;}catch(_e){}
     let r;try{r=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));r.setSize(W(),H());host.appendChild(r.domElement);r.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
     const scene=new T.Scene();scene.userData.oriz1914=72;sviluppoColore178(r,scene,{luce:1.6,nome:'vita2570'});const cam=new T.PerspectiveCamera(40,W()/H(),0.1,260);const fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};fov();
     const lista=[],tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return new T.CanvasTexture(c);};

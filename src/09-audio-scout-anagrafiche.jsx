@@ -238,11 +238,14 @@ const AudioMgr=(function(){
     let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.0;}// rumore brownish
     return b;
   }
+  /* [giro 3473] il contesto audio nasce mentre la schermata d'avvio aspetta (scaldaContinua3473, src/17): crearlo costa 40-60 ms a x4 e cadeva dentro
+     il primo tocco. Resta in attesa e senza nodi: collegarlo, sbloccarlo e caricare i suoni e' ancora il primo tocco a farlo, come prima */
+  let _pre3473=null;function prepara3473(){try{if(ctx||_pre3473||SILENT())return;const AC=window.AudioContext||window.webkitAudioContext;if(AC)_pre3473=new AC();}catch(_e){_pre3473=null;}}
   function ensureCtx(){
     if(ready||SILENT())return ready;
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-      ctx=new AC();
+      ctx=_pre3473||new AC();_pre3473=null;
       master=ctx.createGain();master.gain.value=cfg.mute?0:cfg.master;
       let _out402=master;/* [giro 402] ultimo nodo prima dell'uscita: il limitatore, o il master nel rosso */
       if(!_no402()){try{const P=_p402();const lim=(src,thr,att,rel)=>{const L=ctx.createDynamicsCompressor();L.threshold.value=thr;L.knee.value=P.knee;L.ratio.value=P.ratio;L.attack.value=att;L.release.value=rel;const C=ctx.createGain();C.gain.value=_comp402({thr,ratio:P.ratio});src.connect(L);L.connect(C);return C;};
@@ -1020,7 +1023,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,dove,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,prepara3473,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,dove,intro,tifo,tifoFase,ritmo,campo,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();

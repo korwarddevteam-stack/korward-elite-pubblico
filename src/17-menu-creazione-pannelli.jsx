@@ -324,7 +324,19 @@ async function salvaCopia331(){
   return{n,nome};
 }
 function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1204)?SP.sm:SP.box;}catch(_e){return SP.box;}}
+/* [giro 3473 · PO-3700] «CONTINUA» PREPARATO MENTRE LA SCHERMATA ASPETTA. Dentro il tocco cadevano la creazione del contesto audio e la prima esecuzione della
+   migrazione del salvataggio (codice mai eseguito, elenchi dei nomi e delle rose ancora vuoti): 100-150 ms a x4. Ora si fanno a schermata ferma, in due compiti
+   separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
+   Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
+let _fatto3473=false;
+function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
+  let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
+  const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
+  const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;});}).catch(()=>{});}),500);
+  return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
+  useEffect(()=>scaldaContinua3473(slots),[slots]);
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
   const[confirmDel,setConfirmDel]=useState(null);
