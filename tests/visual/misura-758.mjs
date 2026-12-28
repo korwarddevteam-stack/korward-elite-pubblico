@@ -9,7 +9,7 @@ const TARGET = +(process.env.CPM_SCENES || 6), BUDGET = +(process.env.CPM_BUDGET
 const DT = process.env.CPM_DT758 === '1', CPU = +(process.env.CPM_CPU || 3), NO = process.env.CPM_NO_G758 === '1';
 const srv = await startServer(); const port = srv.address().port;
 const b = await launchBrowser();
-const page = await b.newPage({ viewport: { width: 412, height: 915 } });
+const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: +(process.env.CPM_DSF || 1) });
 await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
 if (CPU > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
@@ -51,4 +51,4 @@ if (attese.length) console.log(`attese del ri-taglio: ${attese.length} · ${atte
 const nRs = sc.filter(r => r.rs).length, nBall = sc.length - nRs;
 console.log(`\nri-tagli dei corpi ${nRs} · scatti del pallone ${nBall} · SCOPERTI ${scop} · fotogrammi d'apertura ${righe.length} · scene ${scene} · partite ${partita}${NO ? ' · BRACCIO ROSSO' : ''}${DT ? ' · tempo di scena reale' : ''} · errori ${errs.length}`);
 if (process.env.CPM_JSON) fs.writeFileSync(process.env.CPM_JSON, JSON.stringify(righe));
-process.exit(nRs < 2 ? 2 : (scop ? 1 : 0));
+process.exit(scop ? 1 : nRs < 2 ? 2 : 0); /* [giro 3366] un salto scoperto si e' visto anche se i ri-tagli dei corpi sono meno di 2 (braccio rosso di salto-scena-1231 su GitHub: 4 scoperti, 0 ri-tagli) */

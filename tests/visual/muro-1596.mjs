@@ -26,9 +26,9 @@ const braccio = (gi, flags) => new Promise(fine => { const dir = fs.mkdtempSync(
       for (let j = 1; j < P.length; j++) { const s = d(P[j - 1], P[j]); strada += s; if (P[j][0] - P[0][0] > 0.55) coda += s; const a = (P[j][1] - P[j - 1][1]) * ex + (P[j][2] - P[j - 1][2]) * ez; if (a < 0) indietro -= a; } }
     const r = { gi, strada: +strada.toFixed(2), coda: +coda.toFixed(2), indietro: +indietro.toFixed(2), campioniMuro: P.length, g96b: (A.__CPM_G1596B || []).length };
     console.log(`  ${flags.length ? 'rosso' : 'verde'} gi${gi}: ${JSON.stringify(r)}`); fine(r); }); });
-const [V50, V0, R50] = await Promise.all([braccio(50, []), braccio(0, []), braccio(50, ['__CPM_NO_G1596', '__CPM_NO_G1596B', '__CPM_NO_G2128'])]);
+const [V50, V0, R50] = await Promise.all([braccio(50, []), braccio(0, []), braccio(50, ['__CPM_NO_G3366', '__CPM_NO_G1596', '__CPM_NO_G1596B', '__CPM_NO_G2128'])]);
 const buono = (r, coda) => r.campioniMuro >= 15 && r.strada <= 8 && r.coda <= coda && r.indietro <= 0.4;
-const okV = buono(V50, 2) && V50.g96b >= 1 && buono(V0, 1.5);
-const okR = R50.campioniMuro >= 15 && R50.coda >= 3;
+const okV = buono(V50, 0.8) && V50.g96b >= 1 && buono(V0, 1.5);
+const okR = R50.campioniMuro >= 15 && R50.coda >= 0.9 && R50.coda >= 2 * V50.coda;/* [giro 3366] il rosso va da 0,95 a 6,7 di coda secondo dove parte il difensore (dieci corse), il verde sta a 0,43-0,48: il limite del verde scende da 2 a 0,8 e il rosso deve valere almeno il doppio. Spenta anche la regola del 3366, che ammorbidisce lo stesso scatto */
 console.log(okV && okR ? 'MURO-1596 VERDE' : `MURO-1596 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);
