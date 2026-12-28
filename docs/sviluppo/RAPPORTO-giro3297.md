@@ -10,4 +10,10 @@
 
 **Guardiano** `npm run guardia-contrasto-3297` (~45 s; `CPM_CASI=1` per il secondo caso), rosso `__CPM_NO_G3297`.
 
-@@VERDI@@
+**Verdi** (dopo l'unione della 7.999.782): guardia-contrasto-3297, anticipo-riparte-3293, contrasto-terra-3202, contrasto-perso-2761, contrasti-2379, contrasto-1690, gesti-difesa-2321, allungo-2431, anticipo-2530, recupero-dietro-3158, dribbling-perso-3251, scivolata-riparte-3265, frustata-testa-3296, test:logic, mappa-unica, check-src.
+
+**Verdi prima dell'unione, non rifatti dopo:** piede-pallone-3289, difesa-582, braccia-contrasto-1696.
+
+**Al limite:** affondo-2335, prima dell'unione e prima del ritocco alla camera, rosso in un giro insieme ad altri controlli (4 fotogrammi contro 3 ammessi) e verde (0) rifatto da solo.
+
+**Non girati:** gate completo, partita-vera, mappa intera, allungo-629, spalla-1599.
