@@ -60,3 +60,8 @@ Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata 
 - `memoria-938`: tre partite senza passare dalla Home, 248 MB (tetto 400). Diceva rosso perche' pretendeva una scena sola, ma gia' all'avvio della 1ª partita ce ne sono 3 (due piccole, di
   preparazione, non identificate per nome; a fine partita ne resta 1) e alla 3ª sono di nuovo 3, con gli stessi oggetti (13.354 e 13.368). Ora la 3ª non deve averne piu' della 1ª.
   Il giudizio nuovo e' ricalcolato sui numeri della corsa, la prova intera non e' stata rifatta.
+
+## Unione con la 794
+
+Lo stesso difetto del 3476 era gia' corretto nella 794 dal giro 3463 (`_vesteLuce3463`), nello stesso punto e allo stesso modo. Il 3476 e' quindi TOLTO dal gioco: resta la correzione 3463, e
+del 3476 restano solo i controlli (`memoria-938` che confronta con la 1ª partita, il braccio rosso di `memoria-2483`, ora `CPM_ROSSO=3463`). Il numero 3476 / PO-3703 non porta codice.
