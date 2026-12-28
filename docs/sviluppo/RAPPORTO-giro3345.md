@@ -12,9 +12,9 @@
 
 **Guardiano.** `salto-gol-3345` (verde + rosso insieme, circa 2,5 minuti).
 
-**Verdi.** VERDI_QUI
+**Verdi.** salto-gol-3345 e finta-resta-3298 rifatti dopo l'unione con la 7.999.784; esultanze-577, abbraccio-2112, festa-larga-3118, festa-vicino-2448, festa-avversario-3167 (prima dell'unione); test:logic, mappa-unica.
 
-**Rossi non di questo giro.** abbraccio-raccordo-2688: il braccio rosso 2689 non separa, identico col 3345 spento.
+**Rossi non di questo giro.** abbraccio-raccordo-2688: il braccio rosso 2689 non separa, identico col 3345 spento. esultanza-152 (girati solo i gol forzati, braccio verde: per intero supera i 16 minuti): 12 esultanze su 14 a posto, rosse le due scivolate in ginocchio (gi6, gi13: piedi a 0,55 u nella clip `ginocchia577`), stessi numeri col 3345 spento.
 
 **Non giudicato.** Il braccio ESULTANZA di prestacco-422 (non è in nessuno script): la provocazione 473 non scatta in 0 scene su 3; ora gira col 3345 spento perché imita il salto di allora.
 
