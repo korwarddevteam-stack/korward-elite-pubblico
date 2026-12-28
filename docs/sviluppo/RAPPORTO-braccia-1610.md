@@ -1384,4 +1384,5 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Correzione** (src/12). Il finale «uomo saltato» usa la vista da dietro verso la porta, come gli altri finali normali (nei momenti decisivi resta com'era; la punizione conquistata pure). `_supera3531`: se il punto d'arrivo è già alle spalle e vicino, l'eroe si ferma dov'è.
 **Risultato.** Viso 0,56 → 0; passo indietro 0,85 → 0. **Guardiano** `dribbling-spalle-3531`, rosso `__CPM_NO_G3531`. `recupero-dietro-3158`: il braccio rosso spegne anche la regola nuova, soglie invariate.
 **Rossi già su main 795.** contrasto-1978 (gi155 coperto 0,3) e recupero-viso-2783 (braccio rosso cieco), stessi numeri.
-**Limiti.** dribbling-226 non finito in 580 s (scene giocate tutte verdi). Non girati gate completo, partita-vera, telefono.
+dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori dallo stacco, 5 prove su 7 qui e 6 su 7 su main: non viene da questo giro, si guarda nel 3532.
+**Limiti.** dribbling-226 non finito in 580 s (25 esecuzioni verdi, una rossa: gi18; braccio rosso non girato). Non girati gate completo, partita-vera, telefono.
