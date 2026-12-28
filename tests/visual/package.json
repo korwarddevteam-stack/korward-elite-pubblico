@@ -2632,7 +2632,7 @@
     "braccia-vere-3197": "node braccia-vere-3197.mjs",
     "braccia-sempre-3199": "node braccia-sempre-3199.mjs",
     "gomito-luce-3311": "node gomito-luce-3311.mjs",
-    "gomito-luce-3311": "node gomito-luce-3311.mjs",
+    "polsino-3312": "node polsino-3312.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

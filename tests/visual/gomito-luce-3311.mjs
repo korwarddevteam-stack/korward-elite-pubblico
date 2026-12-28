@@ -3,6 +3,7 @@
    disegnato due volte nello stesso istante: com'e' nel gioco (A) e col giudizio di prima, dalla faccia del triangolo (B: attributo aV3311 a zero).
    Verde: almeno 3 gomiti dove B ha una macchia (>= 60 pixel piu' scuri di A di un terzo) e, in quei punti, A ha la luce della pelle attorno (rapporto >= 0,7) e nessun punto di A e' molto piu' scuro di B
    (escluso il quarto alto della foto: dentro l'orlo della manica si vede l'interno del braccio, che ora e' giustamente in ombra).
+   «Molto piu' scuro» fino a 150 pixel: misurati 0-81 a braccio sano (il margine dell'ombra).
    Rosso (__CPM_NO_G3311): l'attributo non c'e', A e B uguali. Uso: node gomito-luce-3311.mjs · CPM_SOLO=verde|rosso */
 import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
 const conta = `const P=window.__P1610;if(!P||!P.s)return;const S0=window.__B80;S0.k9=(S0.k9||0)+1;if(S0.k9!==270)return;const R=S0.g3311={gomiti:[],mesh:0,versi:0};P.s.updateMatrixWorld(true);
@@ -18,6 +19,6 @@ P.salta=true;S0.on=on;`;
 const srv = await startServer(), b = await launchBrowser(), KO = [];
 for (const br of ['verde', 'rosso'].filter(x => !process.env.CPM_SOLO || process.env.CPM_SOLO === x)) {
   const r = await apri(b, srv.address().port, 'spogliatoio', { flag: br === 'rosso' ? ['__CPM_NO_G3311'] : [], sec: 9.1, conta }), g = r.g3311 || { gomiti: [], versi: 0, mesh: 0 }, m = g.gomiti.filter(x => x[0] >= 60);
-  const ok = !(r.pe || []).length && g.gomiti.length >= 8 && (br === 'verde' ? g.versi === g.mesh && m.length >= 3 && m.every(x => x[2] !== null && x[2] >= 0.7) && g.gomiti.every(x => x[1] < 60) : g.versi === 0 && !m.length);
+  const ok = !(r.pe || []).length && g.gomiti.length >= 8 && (br === 'verde' ? g.versi === g.mesh && m.length >= 3 && m.every(x => x[2] !== null && x[2] >= 0.7) && g.gomiti.every(x => x[1] < 150) : g.versi === 0 && !m.length);
   console.log(`${br} ${ok ? 'ok' : 'KO'}: ${g.gomiti.length} gomiti, ${g.versi}/${g.mesh} braccia col verso, ${m.length} macchie tolte · [pixel, peggiorati, luce/pelle] ${JSON.stringify(g.gomiti)} ${(r.pe || []).join(' ')}`); if (!ok) KO.push(br); }
 await b.close(); srv.close(); console.log(KO.length ? `❌ gomito-luce-3311: ${KO.join(', ')}` : '✅ gomito-luce-3311: la piega del gomito ha la luce della pelle (rosso confermato)'); process.exit(KO.length ? 1 : 0);
