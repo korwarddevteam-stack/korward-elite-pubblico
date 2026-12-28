@@ -13,7 +13,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8'), ROSSO = process.env.CPM_ROSSO === '1';
 const srv = await startServer(), b = await launchBrowser(), x = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await x.newPage(), errori = [];
 await installCdnRoutes(x); p.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-await p.addInitScript(r => { localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1 }, r ? { __CPM_NO_G3069: 1 } : {}); }, ROSSO);
+await p.addInitScript(r => { localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, { __CPM_GLB: true, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1 }, r ? { __CPM_NO_G3069: 1 } : {}); }, ROSSO);
 await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
 await p.waitForFunction(() => typeof InfermeriaStage1018 === 'function', null, { timeout: 90000 }); await sleep(500);
 const cd = await x.newCDPSession(p), aspetta = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms; await sleep(300)) if (await p.evaluate(f)) return true; return false; };
