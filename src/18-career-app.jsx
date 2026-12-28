@@ -1630,6 +1630,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(!t0){if(occupata||coda2569.current)return;t0=ora;prepara3438(k,d,player);}/* una scena alla volta */
       const st=corsa3437.current?'manca':statoScelta3437(k);if(st==='monta'&&ora-t0<25000)return;if(occupata||(modaleAperto256()&&!corsa3437.current))return;/* mai sopra una domanda che stai leggendo */visto=true;clearInterval(iv);setAttesa3438(null);mostra3438(k,d);},120);
     return()=>{clearInterval(iv);if(!visto)buttaScena3441(k);};},[attesa3438,screen==="match"||screen==="seasonEnd"]);// eslint-disable-line
+  /* [giro 3544 · PO-3771] le visite mediche dopo la firma del trasferimento si preparano mentre scorre la firma. Rosso __CPM_NO_G3544 */
+  const poi3544=screen==="clubPresentation"&&firma1019&&firma1019.poi||null;
+  useEffect(()=>{if(!poi3544||typeof _g3544!=='function'||!_g3544())return;return dopoVelo3441(()=>prepara3438('infermeria',poi3544,player));},[poi3544]);// eslint-disable-line
   /* [giro 3437 · PO-3664] la scena scelta si monta qui, DOPO gli effetti della scelta (il giocatore e' gia' quello nuovo). Se intanto parte la partita o finisce la stagione si smonta
      e va nella coda della regia (giro 2593): torna la settimana dopo. */
   useEffect(()=>{if(!attesa3437||typeof preparaScelta3437!=='function')return;const via=()=>!document.querySelector(SCENE1308)&&(preparaScelta3437(attesa3437,player),true);if(via())return;const iv=setInterval(()=>{if(via())clearInterval(iv);},200);/* mai due scene che caricano insieme */return()=>clearInterval(iv);},[attesa3437]);// eslint-disable-line
@@ -3504,8 +3507,20 @@ const getThisWeekMatchday=()=>{
     preparaStampa3505({...player,club:clubIntervista94(player,res.context)||player.club},{ctx:"win",casa:res.casa1360,comp:compIntervista1360(player,res.context)});}catch(_e){}};
   useEffect(()=>{if(screen!=="dashboard"&&!interviewModal)buttaScena3441('stampa');},[screen]);// eslint-disable-line
   const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
-  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466)return dopoVelo3441(()=>preparaGala3466(player));
-    if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,screen,player.season,player.avatarId]);// eslint-disable-line
+  /* [giro 3545 · PO-3772] campione senza nessun podio personale: il gala non si apre (giro 2992) e si va dritti alla parata, che cosi' si preparava solo al tocco. I premi sono
+     una funzione dei dati della stagione, nessun sorteggio: qui si sa gia' come finira'. In quel caso dietro la Home si monta la parata al posto del gala. Rosso __CPM_NO_G3545 */
+  const fin3545=React.useMemo(()=>{try{if(!gala3466||(typeof window!=='undefined'&&window.__CPM_NO_G3545)||!_g2992())return null;
+    const fs=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),id=player.club?.id||player.club?.n,pos=fs.findIndex(t=>t.id===id||(t.n||t.name)===(player.club?.n||player.club?.name));
+    if(pos!==0&&!(player.euro&&player.euro.champion))return null;const aw=(player.lastAwards&&player.lastAwards.season===(player.season||1)&&player.lastAwards.aw)||generateSeasonAwards(player,fs);
+    return {podio:podio2992(aw),club:player.club,season:player.season,isChampion:pos===0,euro:player.euro||null};}catch(_e){return null;}},[gala3466,player.standings,player.season,player.goals]);// eslint-disable-line
+  const par3545=fin3545&&!fin3545.podio?fin3545:null;
+  /* [giro 3547 · PO-3774] col podio c'e' prima il gala, ma chi lo salta in fretta trovava la parata ancora da montare: quando il gala e' pronto e la Home e' ancora davanti, da 6 GB in su si
+     prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
+  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
+    const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
+  useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player));return()=>via();},[!!par3545,player.season]);// eslint-disable-line
+  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player));
+    if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
   const firma3489=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null,kf3489=firma3489?chiave3489(firma3489.club,firma3489.tipo,player):"";
@@ -9440,9 +9455,9 @@ const getThisWeekMatchday=()=>{
 
   if(screen==="clubPresentation"&&presentationData)return(
     <div style={{width:"100%"}}>
-      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>{const _poi=firma1019&&firma1019.poi;setFirma1019(null);if(_poi)setInf1018(_poi);}}/>}{/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
-      <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} player={player} attesa={!!(firma1019||infScena1018)} onContinue={(tema)=>{if(typeof tema==="string")setPlayer(p=>({...p,arrivi2560:[...(p.arrivi2560||[]),tema].slice(-4)}));/* [giro 2560] la prossima presentazione non ripete questa */setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
-      {infScena1018&&typeof InfermeriaScena1018==='function'&&<ScenaPronta3441 k="infermeria" firma={firma3438(infScena1018,player)}>{scena3438("infermeria",infScena1018,player,()=>setInf1018(null))}</ScenaPronta3441>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
+      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={(come)=>{const _poi=firma1019&&firma1019.poi;tieni3544(come,_poi?'infermeria':'arrivoclub',()=>{setFirma1019(null);if(_poi)setInf1018(_poi);});}}/>}{/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
+      <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} player={player} attesa={!!(firma1019||infScena1018)} prepara={!!(infScena1018||(firma1019&&!firma1019.poi))} onContinue={(tema)=>{if(typeof tema==="string")setPlayer(p=>({...p,arrivi2560:[...(p.arrivi2560||[]),tema].slice(-4)}));/* [giro 2560] la prossima presentazione non ripete questa */setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<ScenaPronta3441 k="infermeria" firma={firma3438(infScena1018,player)}>{scena3438("infermeria",infScena1018,player,(come)=>tieni3544(come,'arrivoclub',()=>setInf1018(null)))}</ScenaPronta3441>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
     </div>
   );
 
