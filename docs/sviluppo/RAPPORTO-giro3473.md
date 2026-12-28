@@ -50,3 +50,9 @@ Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata 
 - Banco, percorso vero, Home dopo la partita (raccolta forzata): 1ª 309 → 138 MB (230 sulla 792), 2ª 410 → 154 MB; scene vive 3 → 0. Sul telefono di Antonio non misurato.
 - Guardiano `memoria-2483`, nuovo braccio rosso `CPM_ROSSO=3476` (`__CPM_NO_G3476`).
 - Regola: una funzione messa su un materiale (`onBeforeCompile`, `customProgramCacheKey`) nasce a livello di modulo, mai dentro la partita: il materiale puo' essere di un modello in cache.
+
+## Catena sulla punta (b392e636, con la 792)
+
+- 17 sentinelle verdi su 17. Verdi anche tocchi-3473, pronta-3441, pronta-3442, vesti-1252, abiti-2975, abiti-3435, tuta-1106, parata-705, gala-3d, memoria-scene-3398, autista-3317,
+  velo-3318, velo-2668, luce-1705. `memoria-2483`: parte B verde sulla correzione e rossa col braccio nuovo; parte A verde prima della correzione, non rifatta dopo.
+- `budget-1631` rosso su un punto solo, i file scaricati (35,4 MB contro 31,8). Questi giri non toccano `assets/`; la pagina cresce di 24 KB. Non rifatto sulla 792 da sola.
