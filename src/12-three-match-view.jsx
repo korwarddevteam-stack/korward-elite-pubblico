@@ -915,14 +915,27 @@ const _salto3345=(s,jmp)=>{const H=jmp>0.5?0.46:0.20,k=jmp>0.5?1:0.7,S=x=>{x=Mat
 const _w3345={};
 function _via3345(av){const L=av&&av._g3345;if(L&&L.on){L.on=0;for(const o of L.b)if(o.b&&o.b.quaternion.equals(o.out))o.b.quaternion.copy(o.inp);}}
 function _gambe3345(av,J,_trova){if(!av||!J||!(J.c>0.001||J.a>0.001))return;const T=THREE,W=_w3345.a?_w3345:Object.assign(_w3345,{a:new T.Vector3(),b:new T.Vector3(),q:new T.Quaternion(),r:new T.Quaternion(),s:new T.Quaternion()});
-  const L=av._g3345||(av._g3345={on:0,b:['thigh_l','calf_l','foot_l','thigh_r','calf_r','foot_r','spine_01'].map(n=>({b:_trova(av.visualRoot||av.root,new RegExp('^'+n+'$','i')),inp:new T.Quaternion(),out:new T.Quaternion()}))});
+  const L=av._g3345||(av._g3345={on:0,b:['thigh_l','calf_l','foot_l','thigh_r','calf_r','foot_r','spine_01','upperarm_l','lowerarm_l','upperarm_r','lowerarm_r'].map(n=>({b:_trova(av.visualRoot||av.root,new RegExp('^'+n+'$','i')),inp:new T.Quaternion(),out:new T.Quaternion()}))});
   const B=L.b;if(B.some((o,i)=>i<6&&!o.b))return;av.root.updateMatrixWorld(true);
   B[0].b.getWorldPosition(W.a);B[1].b.getWorldPosition(W.b);const l1=W.a.distanceTo(W.b);B[2].b.getWorldPosition(W.a);const l2=W.a.distanceTo(W.b);
   B[3].b.getWorldPosition(W.a);B[0].b.getWorldPosition(W.b);W.a.sub(W.b);W.a.y=0;if(W.a.lengthSq()<1e-8)return;W.a.normalize();/* la destra del corpo: ruotare intorno a lei porta la gamba avanti */
   const c=J.c*0.70,A=J.a,G=[c+A*0.20,-2*c-A*1.15,c-A*0.45];
   for(let i=0;i<7;i++){const o=B[i];if(!o.b)continue;const g=i<6?G[i%3]:-(J.c*0.30-A*0.08);o.inp.copy(o.b.quaternion);
     o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(W.a,g);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}
+  if(J.b>0){W.b.set(0,1,0).cross(W.a);/* indietro del corpo */for(let i=7;i<11;i++){const o=B[i];if(!o.b)continue;const lato=i<9?-1:1,su=(i-7)%2===0;o.inp.copy(o.b.quaternion);
+      for(const p of su?[[W.b,lato*0.30],[W.a,0.12]]:[[W.a,0.75]]){o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(p[0],p[1]*J.b);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);}
+      o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}}
+  else for(let i=7;i<11;i++){const o=B[i];if(o.b){o.inp.copy(o.b.quaternion);o.out.copy(o.b.quaternion);}}
   L.on=1;av.root.position.y-=(l1+l2)*(1-Math.cos(c));av.root.updateMatrixWorld(true);}
+/* [giro 3346 · PO-3573, rosso __CPM_NO_G3346, guardiano molla-testa-3346] IL COLPO DI TESTA HA LA MOLLA. Misurato (semi 468 hl 5, 469 hl 6, 470 hl 2, corpi accesi): l'eroe aspettava il cross impalato
+   con le braccia lungo i fianchi, staccava senza piegarsi (la testa ferma a 1,60 u, poi 1,93 il fotogramma dopo) e toccava terra con le gambe dritte. Ora aspetta sulle gambe, si carica prima dello
+   stacco e ammortizza l'atterraggio. Solo ossa delle gambe e delle braccia sopra la clip: salto, istante del colpo, corsa ed esito non cambiano. Torna {c,a,b}: piega, raccolta in volo, braccia pronte. */
+function _testa3346(S,chiave,av,vel,dt,basso){let K=S._t3346;const tt=S._tt3346&&S._tt3346.k===chiave?S._tt3346.v:9;if(!K||K.k!==chiave)K=S._t3346={k:chiave,w:0,aria:0,at:-1,J:{c:0,a:0,b:0}};
+  const J=K.J,g=av._gAct,su=!!g&&av._gName==='header',ct=su?(g.time||0):-1,L=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+  const vuole=!su&&!K.aria&&vel<2.2?1:0;K.w+=(vuole-K.w)*Math.min(1,dt*(vuole?14:7));
+  if(!K.aria&&su&&ct>0.3&&basso>0.14){K.aria=1;K.su=0;}else if(K.aria===1){K.su+=dt;if(K.su>0.3&&basso<0.08){K.aria=2;K.at=0;}}else if(K.at>=0)K.at+=dt;
+  const carico=!K.aria&&tt<0.32?0.8*L((0.32-tt)/0.20)*L(tt/0.10):0,at=K.at>=0?0.62*(K.at<0.09?L(K.at/0.09):1-L((K.at-0.09)/0.26)):0;
+  J.b=K.w>0.02?K.w:0;J.c=Math.max(0.30*J.b,carico,at);J.a=0;return J;}
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
 const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
 const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;const _no2878=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2878;
@@ -17278,8 +17291,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           
           if(P.hlType==='header'&&(P.hlVariant!=='header_diving'||_tuffo109||(typeof _angolo2698==='function'&&_angolo2698()))&&!actType&&tlBuildN>0&&!_prova422()&&(_on342?(bi>=tlBuildN-2&&bi<tlBuildN):bi===tlBuildN-1)&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA33)){
             const _rem33=_end342-tlT,_PRE33=0.5*gwOf('header','vita');
+            {const S3=sr.current,q=S3._pre33;S3._tt3346={k:P.hlSitKey,v:_rem33-(q&&q.k===P.hlSitKey&&q.L||0.40)};}/* [giro 3346] quanto manca allo stacco */
             if(_rem33<=_PRE33){const S33=sr.current;
-              if(!S33._pre33||S33._pre33.k!==P.hlSitKey){let _hs=1.67;try{const _hav=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hav&&_findBone904(_hav.visualRoot||_hav.root,/^(head|(mixamorig:?)?Head)$/i);if(_hb){const _v=new THREE.Vector3();_hb.getWorldPosition(_v);_hs=_v.y-(hero.position.y||0);}}catch(_e){}
+              if(!S33._pre33||S33._pre33.k!==P.hlSitKey){let _hs=1.67;try{const _hav=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hav&&_findBone904(_hav.visualRoot||_hav.root,/^(head|(mixamorig:?)?Head)$/i);if(_hb){const _v=new THREE.Vector3();_hb.getWorldPosition(_v);_hs=_v.y-(hero.position.y||0)+(S33._giu3346&&S33._giu3346.k===P.hlSitKey?S33._giu3346.v:0);/* [giro 3346] la testa di chi si carica e' piu' bassa: la quota del salto si calcola da ritto, com'era */}}catch(_e){}
                 S33._pre33={k:P.hlSitKey,t:0,rem0:Math.max(0.12,_rem33),H:_tuffo109?clamp(((_aerTL!=null?_aerTL:2.2)-_hs)+0.05,_g342On()?0.08:0.15,0.45)/* [giro 342] il tuffo sale appena: MISURATO gi171, minimo 0,15 = testa a 1,82 col pallone a 1,35 (0,47 u al contatto); minimo 0 = corpo mai staccato e piedi che pattinano 1,5-1,7 u sotto la clip. 0,08: si stacca, testa sul pallone */:clamp(((_aerTL!=null?_aerTL:2.2)-_hs)+(_alto01?-0.1/* il pallone sulla fronte, non dentro la testa */:0.05),0.25,0.9)};}
               S33._pre33.t+=aDt;S33._pre33.rem=_rem33;
               if(_on342){const _L342=clamp(Math.sqrt(2*S33._pre33.H/9.8),0.16,0.42);S33._pre33.L=_L342;S33._pre33.lead=_L342;/* la clip entra con lo stacco: prima di staccare l'eroe corre con la sua corsa (MISURATO: montata 0,59 s prima, i piedi a terra scivolavano 1,3-1,6 u sotto una clip da fermo) */
@@ -24429,6 +24443,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             {const _gTot=Math.min(1,_a._gw*(_a._w89!=null?_a._w89:1)+(_a._gPw||0)),_lbW=_lb*_lb*(3-2*_lb);/* [7.49.0 BL-06] smoothstep sul blend idle↔corsa (estremi morbidi) + il totale gesto include il prev in fade → pesi sempre ≈1 */
             {const _ws=((_ai===0||!(typeof window!=='undefined'&&window.__CPM_NO_G2208))&&_a._spr252)?(_a._ws252||0):0;if(_a.run){_a.run.weight=_lbW*(1-_gTot)*(1-_ws);_cambio2272(_a);}if(_ws||(_a._spr252&&_a._spr252.weight))_a._spr252.weight=_lbW*(1-_gTot)*_ws;}/* [PO-252/1] la corsa si divide fra jog e scatto */if(_a.idle)_a.idle.weight=(1-_lbW)*(1-_gTot);_attesa32(_a,P,aDt,sr.current);}
             if(_ai===0)_via3345(_a);_updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);if(_ai===0&&celebT>=0&&isResult)_gambe3345(_a,sr.current._j3345,_findBone904);
+            if(_ai===0&&isResult&&celebT<0&&P.hlType==='header'&&!P.hlDef&&(P.hlVariant!=='header_diving'||(typeof _angolo2698==='function'&&_angolo2698()))&&_a._footL&&_a._footR){const S=sr.current,_v=S._v3346||(S._v3346=new THREE.Vector3());_a._footL.getWorldPosition(_v);const _f1=_v.y;_a._footR.getWorldPosition(_v);
+              const _b=Math.min(_f1,_v.y)-(_a._fs203!=null?_a._fs203:0.118),_x=S._p3346,_vl=_x&&aDt>0?Math.hypot(hero.position.x-_x[0],hero.position.z-_x[1])/aDt:0;S._p3346=[hero.position.x,hero.position.z];
+              const J=_testa3346(S,P.hlSitKey,_a,_vl,aDt,_b);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3346)){const _hb=S._hb3346||(S._hb3346=_findBone904(_a.visualRoot||_a.root,/^(head|(mixamorig:?)?Head)$/i));let _y=0;if(_hb){_hb.getWorldPosition(_v);_y=_v.y;}
+                _gambe3345(_a,J,_findBone904);const G=S._giu3346||(S._giu3346={k:null,v:0});G.k=P.hlSitKey;G.v=0;if(_hb&&J.c>0.001){_hb.getWorldPosition(_v);G.v=Math.max(0,_y-_v.y);}}
+              if(_CPM_TEST&&typeof window!=='undefined'){const W=window.__CPM_T3346=window.__CPM_T3346||[];if(W.length<4000)W.push([+(window.__CPM_SCENET||0).toFixed(3),_a._gName||'',_a._gAct?+(_a._gAct.time||0).toFixed(3):-1,+_b.toFixed(3),+_vl.toFixed(1),+J.c.toFixed(2),+J.b.toFixed(2),+(_a._gw||0).toFixed(2)]);}}
             if(_ai===0&&(_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&window.__CPM_S3345&&celebT>=0&&isResult&&window.__CPM_S3345.length<1500){try{/* testimone, nei due bracci: tempo dell'esultanza, quota della radice, piede piu' basso, piega del ginocchio (gradi) */
               const V=n=>{const b=_findBone904(_a.visualRoot||_a.root,new RegExp('^'+n+'$','i'));return b?b.getWorldPosition(new THREE.Vector3()):null;};_a.root.updateMatrixWorld(true);let g=0,p=9;
               for(const l of ['l','r']){const T=V('thigh_'+l),C=V('calf_'+l),F=V('foot_'+l);p=Math.min(p,F.y);g=Math.max(g,C.clone().sub(T).angleTo(F.clone().sub(C))*180/Math.PI);}
