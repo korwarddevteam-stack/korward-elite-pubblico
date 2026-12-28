@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* [giro 3340 · PO-3567] GLI ALBERI STANNO A TERRA. Per ogni abete delle scene all'aperto (chioma di `_abete1759`, che comincia a 2,4 di quota sua) si cercano i vertici degli oggetti fermi entro 60 cm dal suo asse:
+   sotto i rami ci vuole un tronco che parte da terra (entro 15 cm) e arriva alla chioma. Verde: nessun albero sospeso. Rosso (__CPM_NO_G3340): sospesi tutti quelli del preparatore. Uso: node alberi-terra-3340.mjs [scena,scena] */
+import './braccia-scene-3199.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const conta = `const P=window.__P1610;if(!P||!P.s||window.__T3340F)return;const W=window.__T3340N=(window.__T3340N||0)+1;if(W<30)return;window.__T3340F=1;P.s.updateMatrixWorld(true);
+const v=new THREE.Vector3(),M=new THREE.Matrix4(),A=[],O=[];P.s.traverseVisible(o=>{if(!o.isMesh||o.isSkinnedMesh||!o.geometry||!o.geometry.attributes.position)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;
+if(o.isInstancedMesh&&g.attributes.color&&b.min.y>1.8&&b.min.y<2.8&&b.max.y>8&&b.max.y<11){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);v.set(0,b.min.y,0).applyMatrix4(M);A.push([v.x,v.y,v.z]);}return;}O.push(o);});
+const E=A.map(()=>[99,-99]);if(A.length)for(const o of O){const p=o.geometry.attributes.position,n=o.isInstancedMesh?o.count:1;if(p.count*n>400000)continue;for(let i=0;i<n;i++){if(o.isInstancedMesh){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);}else M.copy(o.matrixWorld);for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).applyMatrix4(M);for(let a=0;a<A.length;a++){const q=A[a];if(Math.abs(v.x-q[0])<0.6&&Math.abs(v.z-q[2])<0.6&&v.y<q[1]+3){if(v.y<E[a][0])E[a][0]=v.y;if(v.y>E[a][1])E[a][1]=v.y;}}}}}
+window.__T3340=A.map((q,a)=>[+q[1].toFixed(2),+E[a][0].toFixed(2),+E[a][1].toFixed(2)]);`;
+const L = (process.argv[2] || 'xtrainer1,xtrainer3,ritiro').split(','), srv = await startServer(), b = await launchBrowser(); let ko = 0;
+const lavori = L.flatMap(k => /^xtrainer/.test(k) ? [[k, false], [k, true]] : [[k, false]]);
+const uno = async ([k, rosso]) => { let Q = null; const r = await apri(b, srv.address().port, k, { sec: 3, conta, foto: [], flag: rosso ? ['__CPM_NO_G3340'] : [], eti: '-3340', pagina: async p => { const c = p.context(), f = c.close.bind(c); c.close = async () => { Q = await p.evaluate(() => window.__T3340 || null).catch(() => null); return f(); }; } }).catch(e => ({ err: String(e.message).slice(0, 90), pe: [] }));
+  const S = (Q || []).filter(([ch, da, a]) => da > 0.15 || a < ch), ok = Q && Q.length >= 10 && !r.err && !(r.pe || []).length && (rosso ? S.length >= Q.length * 0.8 : !S.length); if (!ok) ko++;
+  console.log(`${ok ? '✓' : '✗'} ${rosso ? 'ROSSO' : 'verde'} ${k}: ${Q ? `${S.length} alberi sospesi su ${Q.length}` : 'NON GIUDICATO'}${S.length ? ' · rami, tronco da, a: ' + S.slice(0, 3).join(' | ') : ''}${r.err ? ' · ' + r.err : ''}${(r.pe || []).length ? ' · ' + r.pe[0] : ''}`); };
+await Promise.all([0, 1].map(async () => { while (lavori.length) await uno(lavori.shift()); }));
+await b.close(); srv.close(); console.log(ko ? '✗ alberi-terra-3340' : '✅ alberi-terra-3340'); process.exit(ko ? 1 : 0);
