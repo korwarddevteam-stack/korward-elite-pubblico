@@ -2641,6 +2641,12 @@ const _MASC240={u:{value:null},stato:0,cap:null};
    ritratto, due in fila nello stesso compito delle Formazioni a CPU x4, e il tocco su «Ingresso in campo» aspettava). Maschera identica (impronta dei
    pixel uguale nei due bracci). Se fetch o la decodifica falliscono, si torna all'<img>. Rosso __CPM_NO_G1551: <img> come prima. */
 function _g1551(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1551);}catch(_e){return true;}}
+/* [giro 3399 · PO-3626, Antonio 28/12 «ottimizzazione delle scene 3D perche' il caricamento e' molto lento»] LA PRIMA SCENA SCARICAVA 5 MB IN PIU'.
+   La maschera qui sotto (256x256, dove stanno i capelli) nasce dal confronto di due ritratti. Se il menu non li aveva gia' presi, e dal giro 233 non li prende piu',
+   si scaricavano i due PNG originali (2,5 MB l'uno) invece dei webp da 0,2 MB che usa tutto il resto del gioco: piu' di meta' del peso della prima scena, davanti
+   ai corpi e ai volti. Ora i webp. Rosso window.__CPM_NO_G3399, guardiano capelli-leggeri-3399. */
+function _g3399(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3399);}catch(_e){return true;}}
+function _url3399(v){return _g3399()&&typeof urlTesta233==='function'?urlTesta233(v):'./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';}
 function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);t.needsUpdate=true;_MASC240.u.value=t;}
   if(_MASC240.stato||typeof document==='undefined')return _MASC240.u;_MASC240.stato=1;
   const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const _bm=typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap,g=c.getContext('2d',_bm?{willReadFrequently:true}:undefined);if(_bm)g.imageSmoothingQuality='medium';/* [giro 1551] dal ritratto decodificato a parte: tela «da leggere» (niente attesa della scheda grafica in getImageData, misurato su Chrome 161) e riduzione 'medium', che rende la stessa maschera dell'<img> su Chrome 158 (0 byte diversi su 262.144) */g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
@@ -2654,9 +2660,9 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
       const Z=boxa(D,10);for(let j=0;j<Z.length;j++)Z[j]=Z[j]>=0.6?1:0;const Zd=boxa(Z,6);
       for(let i=0,j=0;i<A.length;i+=4,j++){const v=(D[j]&&Zd[j]>0)?0:255;if(!v)cap++;O.data[i]=O.data[i+1]=O.data[i+2]=v;O.data[i+3]=255;}
       g.putImageData(O,0,0);const t=new T.CanvasTexture(cv);t.flipY=false;t.needsUpdate=true;_MASC240.u.value=t;_MASC240.cap=+(cap/(N*N)).toFixed(4);_MASC240.stato=2;}catch(_e){_MASC240.stato=3;}};
-  const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';});
-  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||('./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png');return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
-  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
+  const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=_url3399(v);});
+  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||_url3399(v);return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
+  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;if(_g3399())for(const x of [a,b])try{if(x&&x.close)x.close();}catch(_e){}/* due immagini da 16 MB l'una aperte: usate una volta sola */});
   return _MASC240.u;}catch(_e){return _MASC240.u;}}
 /* [giro 276 · riparazione di memoria-275, rosso window.__CPM_NO_G276] LA MASCHERA DEL VISO TRATTENEVA LA PARTITA SMONTATA. Dal giro 240 la
    maschera e' una texture di MODULO (una per pagina) passata allo shader della testa come uniform: il renderer della partita la carica e
@@ -4994,7 +5000,7 @@ function _giro3396(){const Q=_Q3396;while(Q.vivi<4&&Q.coda.length){const e=Q.m.g
 function _avanti3396(n){try{const Q=_Q3396,k=n+'';if(!_g3396()||typeof DecompressionStream==='undefined'||Q.mancano>=3||TESTE470.rit[k]||Q.m.has(k))return;Q.m.forEach((e,q)=>{if(e.t&&Date.now()-e.t>20000)Q.m.delete(q);});/* chi non e' piu' stato vestito (scena chiusa) */if(Q.m.size>=40)return;_byte3396(k);Q.coda.push(k);_giro3396();}catch(_e){}}
 function _g3396(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G3396||window.__CPM_X502));}catch(_e){return true;}}
 /* la ricetta: sul banco tutto (codice e interruttori: chi cambia la cottura deve rifare i file), sul sito solo gli interruttori (li' il codice e' minificato) */
-function _ricetta3396(f){const a=String(f).split('.');return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST)?a.join('.'):a.slice(2).join('.');}
+function _ricetta3396(f){const a=String(f).split('.');return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_APP2_3039&&!window.__CPM_STORE_BUILD/* [giro 3399] il sito aperto dal banco e' sempre il sito: col codice minificato la ricetta intera non torna mai, e ogni misura dei tempi cuoceva volti che in gioco sono gia' pronti */)?a.join('.'):a.slice(2).join('.');}
 function _pronta3396(n,riga,pelle,tieni){if(!_g3396()||typeof DecompressionStream==='undefined'||typeof createImageBitmap!=='function'||_Q3396.mancano>=3)return Promise.resolve(null);
   const W=window.__CPM_G3396||(window.__CPM_G3396={chieste:0,arrivate:0,no:[]}),no=p=>{W.no.push([n,p]);if(W.no.length>40)W.no.shift();return null;};W.chieste++;
   const e=_byte3396(n);e.via();
