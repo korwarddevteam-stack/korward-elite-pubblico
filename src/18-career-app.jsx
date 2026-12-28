@@ -3236,7 +3236,15 @@ const getThisWeekMatchday=()=>{
   const _saltaAvvia163=(fino)=>{if(!_saltaOn163()||_saltaMotivo163())return;
     _salta163Ref.current={fermo:0,firma:"",passi:0};ferma163Ref.current=0;setFermaChiesta163(false);setSaltaFine163(null);
     setSalta163({fase:"corsa",...(typeof fino==="number"?{fino2797:fino}:{}),prev1013:typeof fino==="number"?{w:fino,scelta:1}:(()=>{try{return _saltaPrev163(player).chiave;}catch(_e){return null;}})(),ps0:player.proStatus||"u18",s0:player.season||1,w0:player.week||1,mh0:(player.matchHistory||[]).length,inj0:!!player.injured,scelte:[],foto1243:fotoCorsa1243(player)});};
-  useEffect(()=>{if(!salta163||salta163.fase!=="corsa")return;const t=setTimeout(()=>setSaltaTick163(x=>x+1),(typeof window!=="undefined"&&window.__CPM_SALTA_MS)||(_CPM_TEST||!(typeof window!=="undefined"&&window.__CPM_NO_G1071)?220:320));/* [giro 1071 PO-1301, provvisori] il passo della corsa sul telefono e' quello del banco (220 ms, era 320): ogni settimana sono 4 passi, -0,4 s a settimana (~15 s a stagione); i guardiani della corsa girano da sempre a 220. Rosso __CPM_NO_G1071 = 320. __CPM_SALTA_MS solo per le sonde. */return()=>clearTimeout(t);});
+  /* [giro 3449 · PO-3676] questo effetto gira a ogni ridisegno: l'attesa del passo ripartiva da capo ogni volta (3-4 ridisegni per
+     passo), e i 220 ms diventavano 330-370. Ora si conta dall'ultimo passo, lasciando sempre almeno 60 ms liberi dopo l'ultimo
+     ridisegno (il tasto «Ferma» e gli stati che arrivano subito dopo). Testimone __CPM_P3449 [tick, ora]. Rosso __CPM_NO_G3449. */
+  const _passo3449=useRef({k:-1,t:0});
+  useEffect(()=>{if(!salta163||salta163.fase!=="corsa"){_passo3449.current.k=-1;return;}
+    let _ms=(typeof window!=="undefined"&&window.__CPM_SALTA_MS)||(_CPM_TEST||!(typeof window!=="undefined"&&window.__CPM_NO_G1071)?220:320);
+    {const P=_passo3449.current,_o=performance.now();if(P.k!==saltaTick163){P.k=saltaTick163;P.t=_o;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_P3449=window.__CPM_P3449||[]).push([saltaTick163,Math.round(_o)]);}
+     if(!(typeof window!=='undefined'&&window.__CPM_NO_G3449))_ms=Math.max(Math.min(60,_ms),_ms-(_o-P.t));}
+    const t=setTimeout(()=>setSaltaTick163(x=>x+1),_ms);/* [giro 1071 PO-1301, provvisori] il passo della corsa sul telefono e' quello del banco (220 ms, era 320): ogni settimana sono 4 passi, -0,4 s a settimana (~15 s a stagione); i guardiani della corsa girano da sempre a 220. Rosso __CPM_NO_G1071 = 320. __CPM_SALTA_MS solo per le sonde. */return()=>clearTimeout(t);});
   /* [giro 1013] all'avvio della corsa il pannello si porta al centro dello schermo: il «Ferma» e le righe non restano sotto la barra di navigazione */
   useEffect(()=>{if(!_g1013()||!salta163||salta163.fase!=="corsa"||typeof document==='undefined')return;const t=setTimeout(()=>{try{const e=document.querySelector('[data-cpm="salta1013-corsa"]');if(e){const r=e.getBoundingClientRect(),h=window.innerHeight||800;if(r.top<60||r.bottom>h-90)e.scrollIntoView({block:"center"});}}catch(_e){}},60);return()=>clearTimeout(t);},[salta163&&salta163.fase]);// eslint-disable-line
   /* [Antonio 15/12 «Le scene 3D devono interrompere il vai al prossimo momento. Finita la scena, può riprendere.»] una scena 3D

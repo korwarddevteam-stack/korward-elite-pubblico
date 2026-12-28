@@ -3328,10 +3328,48 @@ function _atlante470(geo){const S=TESTE470.S,P=geo.attributes.position,N=geo.att
       if(U1){A.uv1[i*2]=w0*U1.getX(a)+w1*U1.getX(b)+w2*U1.getX(c);A.uv1[i*2+1]=w0*U1.getY(a)+w1*U1.getY(b)+w2*U1.getY(c);}
       const q=Cc.itemSize;A.sc[i]=(w0*Cc.array[a*q]+w1*Cc.array[b*q]+w2*Cc.array[c*q])/255;A.or[i]=(w0*Cc.array[a*q+1]+w1*Cc.array[b*q+1]+w2*Cc.array[c*q+1])/255;}}
   const L=[];for(let i=0;i<S*S;i++)if(A.cop[i])L.push(i);A.lista=new Uint32Array(L);return A;}
+/* [giro 3446 · PO-3673] LA TESTA DI TUTTI SI PREPARA A TRATTI. Misurato (sito costruito, CPU x4): 3-4 s dopo «Continua» la Home restava ferma 700-800 ms in un compito solo (_prep470:
+   atlante 100-135, cuoio 80, spianatura 450), e altri 431 ms all'arrivo di ogni altro livello di dettaglio (_geo470). Qui le STESSE istruzioni nello stesso ordine, in generatori che cedono il
+   passo: tratti di ~10 ms (40 sotto un velo, dove nessuno tocca e conta solo finire), nella fila delle teste (_dopo496). Le funzioni di prima NON si toccano: il loro testo e' nella firma delle teste sul disco (_firma502),
+   cambiarlo farebbe ricuocere i volti a tutti. ⚠️ Chi cambia _atlante470, _liscio2186 o _tondo2186 cambia anche la gemella qui sotto: il guardiano testa-tratti-3446 le confronta
+   bit per bit. Rosso __CPM_NO_G3446. */
+function _g3446(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3446);}catch(_e){return true;}}
+function _aFette3446(g){return new Promise((ok,ko)=>{let pz=0,mx=0;const giro=()=>{const t0=_ora502(),F=(typeof _veloAttivo1029==='function'&&_veloAttivo1029())?40:10;let r;try{do{r=g.next();}while(!r.done&&_ora502()-t0<F);}catch(e){ko(e);return;}pz++;mx=Math.max(mx,_ora502()-t0);
+  if(!r.done){_dopo496(giro);return;}try{(window.__CPM_W3446=window.__CPM_W3446||[]).push([pz,Math.round(mx)]);}catch(_e){}ok(r.value);};_dopo496(giro);});}
+function* _atlante3446g(geo){const S=TESTE470.S,P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,Cc=geo.attributes.color,I=geo.index.array;
+  const A={pos:new Float32Array(S*S*3),nor:new Float32Array(S*S*3),sc:new Float32Array(S*S),or:new Float32Array(S*S),cop:new Uint8Array(S*S),lista:null},U1=geo.attributes.uvPrima||null;if(U1)A.uv1=new Float32Array(S*S*2);
+  for(let t=0;t<I.length;t+=3){if(t%96===0&&t)yield;const a=I[t],b=I[t+1],c=I[t+2],ax=U.getX(a)*S,ay=U.getY(a)*S,bx=U.getX(b)*S,by=U.getY(b)*S,cx=U.getX(c)*S,cy=U.getY(c)*S;
+    const den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(den)<1e-9)continue;
+    const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(S-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(S-1,Math.ceil(Math.max(ay,by,cy)));
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+0.5,py=y+0.5,w0=((by-cy)*(px-cx)+(cx-bx)*(py-cy))/den,w1=((cy-ay)*(px-cx)+(ax-cx)*(py-cy))/den,w2=1-w0-w1;
+      if(w0<-0.03||w1<-0.03||w2<-0.03)continue;const i=y*S+x;if(A.cop[i]&&(w0<0||w1<0||w2<0))continue;A.cop[i]=1;
+      for(let k=0;k<3;k++){A.pos[i*3+k]=w0*P.array[a*3+k]+w1*P.array[b*3+k]+w2*P.array[c*3+k];A.nor[i*3+k]=w0*N.array[a*3+k]+w1*N.array[b*3+k]+w2*N.array[c*3+k];}
+      if(U1){A.uv1[i*2]=w0*U1.getX(a)+w1*U1.getX(b)+w2*U1.getX(c);A.uv1[i*2+1]=w0*U1.getY(a)+w1*U1.getY(b)+w2*U1.getY(c);}
+      const q=Cc.itemSize;A.sc[i]=(w0*Cc.array[a*q]+w1*Cc.array[b*q]+w2*Cc.array[c*q])/255;A.or[i]=(w0*Cc.array[a*q+1]+w1*Cc.array[b*q+1]+w2*Cc.array[c*q+1])/255;}}
+  yield;const L=[];for(let i=0;i<S*S;i++)if(A.cop[i])L.push(i);A.lista=new Uint32Array(L);return A;}
+function* _liscio3446g(geo){const S=TESTE470,F=S.cuoio2186;if(!F)return null;const P=geo.attributes.position,C=geo.attributes.color,K=C.itemSize,q=C.array instanceof Float32Array?1:255,n=P.count,rep=_salda470(geo),pos=new Float32Array(n*3),peso=new Float32Array(n),G=LISCIO2186,lim=(3*G)*(3*G),B=new Float64Array(6),A=new Float64Array(42);
+  for(let i=0;i<n;i++){pos[i*3]=P.getX(i);pos[i*3+1]=P.getY(i);pos[i*3+2]=P.getZ(i);}
+  for(let i=0;i<n;i++){const j=rep[i],w=_ss470(0.25,0.8,C.array[i*K]/q)*(1-_ss470(0,0.03,C.array[i*K+1]/q));if(j===i)peso[i]=w;else peso[j]=Math.min(peso[j],w);}
+  {yield;const fe=_fermi2186(geo);for(let i=0;i<n;i++)if(fe[i])peso[i]=0;yield;}
+  for(let i=0;i<n;i++){if(rep[i]!==i||peso[i]<=0)continue;if(i%16===0)yield;const x=pos[i*3]-S.CX,y=pos[i*3+1]-S.CY,z=pos[i*3+2]-S.CZ,R=Math.hypot(x,y,z),a=x/R,b=y/R,c=z/R;
+    let ux=b>0.9||b<-0.9?1:0,uy=ux?0:1,uz=0;{const d=ux*a+uy*b;ux-=d*a;uy-=d*b;uz-=d*c;const l=Math.hypot(ux,uy,uz);ux/=l;uy/=l;uz/=l;}const vx=b*uz-c*uy,vy=c*ux-a*uz,vz=a*uy-b*ux;A.fill(0);
+    for(let k=0;k<F.length;k+=5){const co=F[k]*a+F[k+1]*b+F[k+2]*c;if(co<0.6)continue;const u=(F[k]*ux+F[k+1]*uy+F[k+2]*uz)*R,v=(F[k]*vx+F[k+1]*vy+F[k+2]*vz)*R,d2=u*u+v*v;if(d2>lim)continue;const w=F[k+4]*Math.exp(-d2/(2*G*G)),s=u/G,t=v/G,r=F[k+3]-R;B[0]=1;B[1]=s;B[2]=t;B[3]=s*s;B[4]=s*t;B[5]=t*t;for(let e=0;e<6;e++){const m=w*B[e];for(let f=e;f<6;f++)A[e*7+f]+=m*B[f];A[e*7+6]+=m*r;}}
+    if(A[0]<=0)continue;for(let e=0;e<6;e++){A[e*7+e]+=A[0]*1e-3*(e?1:0);for(let f=0;f<e;f++)A[e*7+f]=A[f*7+e];}
+    for(let e=0;e<6;e++){const p=A[e*7+e];if(Math.abs(p)<1e-14)continue;for(let g=e+1;g<6;g++){const m=A[g*7+e]/p;for(let f=e;f<7;f++)A[g*7+f]-=m*A[e*7+f];}}
+    for(let e=5;e>=0;e--){let t=A[e*7+6];for(let f=e+1;f<6;f++)t-=A[e*7+f]*B[f];B[e]=t/(A[e*7+e]||1);}
+    const d=Math.max(-0.004,Math.min(0.004,B[0]))*peso[i];pos[i*3]+=a*d;pos[i*3+1]+=b*d;pos[i*3+2]+=c*d;}
+  for(let i=0;i<n;i++){const j=rep[i];if(j!==i)for(let k=0;k<3;k++)pos[i*3+k]=pos[j*3+k];}return pos;}
+function* _tondo3446g(geo,lod){if(!_g2186()||!geo.index||!geo.attributes.color)return geo;const T=THREE,neu=_neutro474(geo),P=geo.attributes.position,n=P.count,D=new Float32Array(n*3),g=geo.clone();for(let i=0;i<n;i++){D[i*3]=P.getX(i)-neu[i*3];D[i*3+1]=P.getY(i)-neu[i*3+1];D[i*3+2]=P.getZ(i)-neu[i*3+2];}
+  g.userData=Object.assign({},geo.userData);delete g.userData.rep470;delete g.userData.neu474;g.setAttribute('position',new T.BufferAttribute(new Float32Array(neu),3));g.setAttribute('d2186',new T.BufferAttribute(D,3));
+  yield;const L=yield* _liscio3446g(g);if(L)g.setAttribute('position',new T.BufferAttribute(L,3));yield;let o=_gira2186(g);yield;for(let k=0,m=lod==='lod1'?2:1;k<m;k++){o=_spezza2186(o,lod);yield;const L=yield* _liscio3446g(o);if(L)o.setAttribute('position',new T.BufferAttribute(L,3));}/* anche i punti nuovi sulla superficie media */
+  const N=o.attributes.position.array,E=o.attributes.d2186.array,F=new Float32Array(N.length);for(let i=0;i<F.length;i++)F[i]=N[i]+E[i];o.deleteAttribute('d2186');o.setAttribute('position',new T.BufferAttribute(F,3));o.userData=Object.assign({},o.userData);delete o.userData.rep470;o.userData.neu474=N;if(geo.boundingSphere)o.boundingSphere=geo.boundingSphere.clone();return o;}
+/* tutto quello che _prep470 fa sulla geometria del file; cuoio e file si consegnano insieme (un altro livello che arriva a meta' non deve trovare l'uno senza l'altro) */
+function* _testa3446g(geo,W){const S=TESTE470;S.atl=yield* _atlante3446g(geo);yield;if(_g2186()){_neutro474(geo);yield;const c=_cuoio2186(geo);S.file2186=geo;S.cuoio2186=c;yield;}const g0=yield* _tondo3446g(geo,'lod0');S.geo.lod0=g0;yield;
+  if(S.atl.uv1){const N=S.S,d=S.pelle,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){if(a%4096===4095)yield;const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}}
 function _prep470(poi){const S=TESTE470;if(S.stato===2){poi();return;}S.attese.push(poi);if(S.stato===1)return;S.stato=1;const b=_base470();
   Promise.all([fetch(b+'assets/teste470/figurine.json').then(r=>r.json()),_img470(b+'assets/teste470/pelle.webp',_v488()?1024:S.S),_glb470(b+'assets/teste470/testa-lod0.glb'),_v488()?fetch(b+'assets/teste470/volti-488.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null),_v491()?fetch(b+'assets/teste470/visi-491.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null),_v493()?fetch(b+'assets/teste470/visi-493.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null)])
-    .then(([j,pelle,geo,volti,visi,visi493])=>{if(visi493&&visi493.t){S.visi493=visi493.t;S.visi493m=visi493.mediana;}S.dati=j;S.volti=(volti&&volti.t)||null;S.visi=(visi&&visi.t)||null;S.pelle=pelle.data;S.atl=_atlante470(geo);if(_g2186()){S.file2186=geo;S.cuoio2186=_cuoio2186(geo);}S.geo.lod0=_tondo2186(geo,'lod0');
-      if(S.atl.uv1){/* pelle.webp e' disegnata nella PRIMA impaginazione: si riporta nella seconda, texel per texel (bilineare sul 1024²) */const N=S.S,W=pelle.width,d=pelle.data,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}S.stato=2;S.attese.splice(0).forEach(f=>{try{f();}catch(_e){}});})
+    .then(([j,pelle,geo,volti,visi,visi493])=>{if(visi493&&visi493.t){S.visi493=visi493.t;S.visi493m=visi493.mediana;}S.dati=j;S.volti=(volti&&volti.t)||null;S.visi=(visi&&visi.t)||null;S.pelle=pelle.data;const pronta=()=>{S.stato=2;S.attese.splice(0).forEach(f=>{try{f();}catch(_e){}});};if(_g3446())return _aFette3446(_testa3446g(geo,pelle.width)).then(pronta);S.atl=_atlante470(geo);if(_g2186()){S.file2186=geo;S.cuoio2186=_cuoio2186(geo);}S.geo.lod0=_tondo2186(geo,'lod0');
+      if(S.atl.uv1){/* pelle.webp e' disegnata nella PRIMA impaginazione: si riporta nella seconda, texel per texel (bilineare sul 1024²) */const N=S.S,W=pelle.width,d=pelle.data,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}pronta();})
     .then(()=>{S.t3227=0;},e=>{try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}if(_g3227()&&(S.t3227=(S.t3227|0)+1)<=4){setTimeout(()=>{S.stato=0;_prep470(()=>{});},500*Math.pow(2,S.t3227));return;}/* [giro 3227] chi aspetta resta in lista: prima un file perso toglieva il volto a tutta la scena */S.t3227=0;S.stato=0;S.attese.length=0;});}
 /* [giro 3227 · PO-3454, Antonio 27/12 «il viso non era quello del mister ma del giocatore di default del pacchetto. È importante che il viso venga caricato bene»]
    IL VOLTO CHIESTO DA UNA SCENA ARRIVA SEMPRE. Riprodotto (ufficio del mister, processore x2, la Home che sta ancora preparando i volti come dopo «Vai al prossimo
@@ -3429,7 +3467,7 @@ function _spezza2186(geo,lod){const SO=TONDO2186[lod];if(!SO)return geo;const S=
       const L=[...u].sort((x,y)=>y[1]-x[1]||x[0]-y[0]).slice(0,4),tot=L.reduce((x,y)=>x+y[1],0)||1;for(let k=0;k<4;k++){oi.array[(n+i)*4+k]=L[k]?L[k][0]:0;const w=L[k]?L[k][1]/tot*pieno:0;ow.array[(n+i)*4+k]=pieno===1?w:Math.round(w);}});}
   o.setIndex(new T.BufferAttribute(M>65535?new Uint32Array(J):new Uint16Array(J),1));o.computeBoundingSphere();o.name=geo.name;const ud=Object.assign({},geo.userData);delete ud.rep470;o.userData=ud;o.userData.tondo2186={prima:(geo.userData.tondo2186||{prima:I.length/3}).prima,dopo:J.length/3,punti:nuovi.length+((geo.userData.tondo2186||{}).punti|0)};return o;}
 function _geo470(lod,poi){const S=TESTE470,g=S.geo[lod];if(g&&g.isBufferGeometry){poi(g);return;}if(g&&g.q){g.q.push(poi);return;}S.geo[lod]={q:[poi]};
-  _glb470(_base470()+'assets/teste470/testa-'+lod+'.glb').then(geo=>{geo=_tondo2186(geo,lod);const q=S.geo[lod].q;S.geo[lod]=geo;q.forEach(f=>{try{f(geo);}catch(_e){}});}).catch(()=>{delete S.geo[lod];});}
+  _glb470(_base470()+'assets/teste470/testa-'+lod+'.glb').then(geo=>_g3446()?_aFette3446(_tondo3446g(geo,lod)):_tondo2186(geo,lod)).then(geo=>{const q=S.geo[lod].q;S.geo[lod]=geo;q.forEach(f=>{try{f(geo);}catch(_e){}});}).catch(()=>{delete S.geo[lod];});}
 /* zona dei capelli di una testa qualunque (0..1): sopra la linea anatomica dell'attaccatura (tabella di tools/teste-470.py, in figurine.json) */
 function _zona470(px,py,pz){const S=TESTE470,D60=_att2360(),a=D60[0],y=D60[1],az=Math.atan2(Math.abs(px-S.CX),pz-S.CZ)*180/Math.PI;let k=0;while(k<a.length-2&&az>a[k+1])k++;const t=Math.min(1,Math.max(0,(az-a[k])/(a[k+1]-a[k])));return _ss470(-0.004,0.004,py-(y[k]*(1-t)+y[k+1]*t));}
 /* [giro 474 · difetti 1 e 2] QUALI PIXEL DEL RITRATTO SONO CAPELLI. Il giro 470 lo decideva per luminosita' lungo la retta pelle→capelli:
@@ -4305,7 +4343,17 @@ function _dopo496(f){try{if(!_MC496&&typeof MessageChannel!=='undefined'){_MC496
 const _K534={b:100,r:0,h:150};/* raffica massima e respiro (ms); sul banco window.__CPM_K534 */
 const _RES534={b0:0,ult:0,fase:'',tf:0,tin:0,debito:0,timer:0,resp:false,respiri:0,attese:0,raffica:0,tocco:false};
 function _v534(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G534);}catch(_e){return true;}}
-function _attende534(a){const R=_RES534;try{if(!_v534())return 0;const f=String(window.__CPM_FASE496||'');if(f!==R.fase){R.fase=f;R.tf=a;}if(f!=='matchday'&&f!=='formations')return 0;let K=_K534;try{const w=window.__CPM_K534;if(w&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)K=Object.assign({},K,w);}catch(_e){}
+/* [giro 3445 · PO-3672] NEI MENU IL DITO PASSA PRIMA. Misurato (sito costruito, CPU x4, carriera di 12 stagioni): dopo «Continua» i volti da preparare occupano il processore al 100% per oltre
+   25 s, un tratto dietro l'altro, e il tocco e lo scorrimento si mettevano in coda; la regola del 534 valeva solo in scheda partita e formazioni. Ora, a partita chiusa, le teste aspettano
+   200 ms dopo ogni tocco o tasto (giu' e su: il clic parte quando il dito si alza) e finche' la pagina scorre (anche lo slancio, fino a 1,5 s dopo il dito). Mai sotto un velo:
+   li' chi gioca aspetta proprio i volti. Uno scorrimento mosso dal gioco (senza dito) non conta. Testimone __CPM_RES534.menu. Rosso __CPM_NO_G3445. */
+const _T3445={t:-1e9,s:-1e9,on:false,n:0,h:200};
+function _menu3445(a){const K=_T3445;try{if((typeof _veloAttivo1029==='function'&&_veloAttivo1029()))return 0;
+  if(window.__CPM_NO_G3445)return 0;
+  if(!K.on){K.on=true;const c={capture:true,passive:true},su=()=>{K.t=_ora502();},mossa=e=>{if(e.pointerType!=='mouse'||e.buttons)K.t=_ora502();};for(const n of ['pointerdown','pointerup','keydown','wheel','touchmove'])window.addEventListener(n,su,c);window.addEventListener('pointermove',mossa,c);
+    window.addEventListener('scroll',()=>{const b=_ora502();if(b-K.t<1500)K.s=b;},c);}
+  const w=K.h-(a-Math.max(K.t,K.s));if(w>0){K.n++;return w;}return 0;}catch(_e){return 0;}}
+function _attende534(a){const R=_RES534;try{if(!_v534())return 0;const f=String(window.__CPM_FASE496||'');if(f!==R.fase){R.fase=f;R.tf=a;}if(!f)return _menu3445(a);if(f!=='matchday'&&f!=='formations')return 0;let K=_K534;try{const w=window.__CPM_K534;if(w&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST)K=Object.assign({},K,w);}catch(_e){}
   if(!R.tocco){R.tocco=true;try{const su=()=>{R.tin=_ora502();};window.addEventListener('pointerdown',su,{capture:true,passive:true});window.addEventListener('keydown',su,{capture:true,passive:true});}catch(_e){}}
   if(a-R.tf<K.h){R.attese++;return K.h-(a-R.tf);}if(R.tin&&a-R.tin<K.h){R.attese++;return K.h-(a-R.tin);}
   
@@ -4315,7 +4363,7 @@ function _fetta534(){try{if(!_v534())return 0;const f=String(window.__CPM_FASE49
 function _msg534(){const R=_RES534,a=_ora502(),w=_attende534(a);
   if(w>0){R.debito++;if(!R.timer)R.timer=setTimeout(()=>{R.timer=0;const n=R.debito;R.debito=0;for(let i=0;i<n;i++){try{_MC496.port2.postMessage(0);}catch(_e){}}},w);return;}
   const g=_MCQ496.shift();if(!g)return;if(a-R.ult>2||R.resp){R.b0=a;if(R.resp){R.resp=false;try{const T=window.__CPM_RESP534;if(T&&T.length<5000)T.push(Math.round(a*10)/10);}catch(_e){}}}try{g();}finally{R.ult=_ora502();const f=R.fase;if(f==='matchday'||f==='formations'){const d=R.ult-R.b0;if(d>R.raffica)R.raffica=Math.round(d);}
-    try{if(typeof window!=='undefined')window.__CPM_RES534={respiri:R.respiri,attese:R.attese,raffica:R.raffica};}catch(_e){}}}
+    try{if(typeof window!=='undefined')window.__CPM_RES534={respiri:R.respiri,attese:R.attese,raffica:R.raffica,menu:_T3445.n};}catch(_e){}}}
 /* [giro 474 · difetto 5] IL RILIEVO DEL VISO. La testa ripulita conserva l'ESPRESSIONE del modello del pacchetto: arcata sopraccigliare
    a spigolo e inclinata verso il naso, bocca piegata in giu', e sulla fronte i resti delle ciocche scolpite. Sotto una luce radente
    (la notte) quel rilievo fa ombra e ogni volto, anche il piu' sereno, sembra accigliato. Qui il rilievo si NEUTRALIZZA nella geometria:
