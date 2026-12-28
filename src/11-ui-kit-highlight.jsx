@@ -6237,6 +6237,14 @@ function buildHLTimeline(hl,o){
      const _fw67=_tre775&&!(typeof window!=='undefined'&&window.__CPM_NO_CTRL67);
      B('control',0.30,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',_fw67?sx+8:sx+3,sy,true),mv('DEF1',_fw67?sx+9:sx+4,sy)]);}
     concl('HERO',headerFinish?'header':'shot');
+  } else if(o.lbl&&_solo3556(type,reward,o.lbl)){
+    /* [giro 3556 PO-3783] CHI PORTA PALLA NON LA PASSA. «Porta palla nell'angolo», «Giratone e conduci», «Avanza col pallone e conserva», «Riconquista e conserva», «Stop di petto e
+       conserva», «Scatto diagonale» cadevano nel ramo qui sotto: scarico 7 u indietro, terzo uomo, ritorno. MISURATO (gi140, semi 7 e 61): l'eroe correva avanti da solo e il pallone, dietro
+       la camera, era sullo schermo in un fotogramma su quattro. Ora resta ai suoi piedi: due tratti di corsa, verso la bandierina se l'azione lo dice, altrimenti in avanti aggirando chi chiude. */
+    const _ang=/angolo/i.test(o.lbl),_dy=_ang?_sg364:side,_y1=clamp(sy+_dy*(_ang?7:3),6,94),_y2=clamp(sy+_dy*(_ang?17:4),6,94);
+    set('DEF1',sx+9,clamp(sy-_dy*4,6,94));
+    B('carry',0.75,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+5,_y1,true),mv('DEF1',sx+7,clamp(_y1-_dy*5,6,94))]);
+    B('drive',1.10,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+13,_y2,true),mv('DEF1',sx+11,clamp(_y2-_dy*4.5,6,94),true)]);
   } else {// BUILDUP / fallback: scambio breve poi conclusione
     set('MATE1',sx-6,clamp(sy+side*7,6,94));
     B('pass',0.40,{from:'HERO',to:'MATE1',kind:'pass'},[mv('HERO',sx+8,sy,true)]);
@@ -6271,6 +6279,8 @@ function buildHLTimeline(hl,o){
         Object.keys(A).forEach(w=>f(A[w],w));beats.forEach(b=>{b.moves.forEach(m=>f(m.to,m.who));const g=beats.indexOf(b)<beats.length-1;[b.ball.from,b.ball.to].forEach(r=>{if(g&&r&&r.pt){r.pt=r.pt.slice();f(r.pt);}});});}}}
   return{actors:A,beats,meta:{pattern:pat,type,variant,pre:hl.pre||null,...(_m364?{g364:_m364}:{})}};
 }
+/* [giro 3556 PO-3783, rosso __CPM_NO_G3556] l'eroe tiene il pallone da solo: conduzioni e palloni difesi che non finiscono in tiro ne' in assist */
+function _solo3556(type,reward,lbl){return type==='build'&&reward!=='goal'&&reward!=='assist'&&/conserva|conduci|porta palla|esci dal raddoppio/i.test(lbl||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3556);}
 // Validatore delle INVARIANTI calcistiche (le "regole obbligatorie" come check logici).
 // Ritorna un array di violazioni (vuoto = timeline coerente).
 function validateHLTimeline(tl,hl){
