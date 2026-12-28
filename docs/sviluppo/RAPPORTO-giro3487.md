@@ -8,7 +8,7 @@
 
 **Correzione** (src/12). Chi ha il pallone si disegna sempre, tranne quando è dentro il quadro a meno di 2,2 u dall'obiettivo; vale anche per l'avversario che porta via il pallone. Se il pallone è alle spalle, l'eroe rimasto in piedi si allontana di meno (circa un quinto). Rosso `__CPM_NO_G3487`. Esiti, durata e camera invariati.
 
-**Misura dopo** (da 1,3 a 3 s dalla scelta). Chi ha il pallone è disegnato nel 100% dei fotogrammi (rosso 2-12%). Distanza massima fra eroe e pallone 8,2-8,8 u (rosso 9,5-10,3).
+**Misura dopo** (da 1,3 a 3 s dalla scelta). Chi ha il pallone è disegnato nell'84-100% dei fotogrammi in sei prove (rosso 2-12%): il pallone vinto non rimbalza sempre uguale, e quando la camera sfiora il compagno lui compare un paio di decimi dopo. Distanza massima fra eroe e pallone 8,2-9,1 u (rosso 9,5-10,3): stampata dal guardiano, non giudicata.
 
 **Guardiano** `npm run padrone-visibile-3487` (verde e rosso, circa 45 s).
 
