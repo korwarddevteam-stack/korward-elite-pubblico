@@ -12478,6 +12478,10 @@ function _festa1185(o){const {T,scene,homeHex,awayHex,posti,tipo}=o;const R=n=>{
     const m=new T.InstancedMesh(g,mt,N);const id=new T.Matrix4();for(let i=0;i<N;i++){m.setMatrixAt(i,id);m.setColorAt(i,cc[(i+2)%cc.length]);}
     m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;const t0=performance.now();m.onBeforeRender=()=>{U.uT.value=(performance.now()-t0)/1000;};scene.add(m);W.volo=N;}
   W.tipo=tipo||null;try{window.__CPM_FESTA1185=W;}catch(_e){}return W;}
+/* [giro 3360 · PO-3587] LE TARGHETTE SUGLI ARMADIETTI: stavano sospese 4,5 cm sopra il legno e, viste dal basso, finivano addosso al nome del club sulla fascia. Ora sono avvitate sul
+   bordo dell'armadietto, un quarto piu' piccole. Rosso __CPM_NO_G3360. */
+function _g3360(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3360);}catch(_e){return true;}}
+function _targa3360(m){m.name='targa3360';if(_g3360()){m.scale.setScalar(0.76);m.position.set(0,2.115,0.268);}else m.position.set(0,2.27,0.26);}
 function _g1177(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1177);}catch(_e){return true;}}
 /* [giro 1177 · PO-1403, Antonio 21/12 14:27 «alle scene 3D aumenta e migliora i dettagli, devono essere di qualita', credibili e realistici»;
    coordinatore 17:43 «stesso metodo e stesso tetto di costo»] LO SPOGLIATOIO. Prima: meta' del quadro era un pavimento a scacchi grigi lisci,
@@ -12797,7 +12801,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const gan=new T.Mesh(new T.CylinderGeometry(0.012,0.012,0.5,6),mGan);gan.rotation.z=Math.PI/2;gan.position.set(0,1.66,-0.05);gr.add(gan);
       const ti=titolari[i]||{},cn=_cognome854(ti.name);
       const targa=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:tela(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=homeHex;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(homeHex,"#ffffff");g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ti.num!=null?String(ti.num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px 'Barlow Condensed',Arial,sans-serif";g.fillText(cn.slice(0,13),62,30,186);})}));
-      targa.position.set(0,2.27,0.26);gr.add(targa);G.targhe.push((ti.num!=null?ti.num+" ":"")+cn);
+      _targa3360(targa);gr.add(targa);G.targhe.push((ti.num!=null?ti.num+" ":"")+cn);
       if(SEDE.indexOf(i)<0&&ti.name!==undefined){/* il titolare non e' in quadro: la sua maglia e' appesa, girata col numero */
         const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;m.userData.maglia1752=1;gr.add(m);
         G.maglie.push({num:ti.num,nome:cn});}
@@ -20660,7 +20664,7 @@ function stanza2809(c,rosa){const {T,scene,casa,due,club,stato}=c,H=(w,h,f)=>{co
     g.fillStyle="rgba(0,0,0,0.14)";for(const [x,y,w,h] of [[84,120,6,150],[104,170,5,110],[150,150,6,130],[174,110,5,160]])g.fillRect(x,y,w,h);})});
   posti.forEach((p,i)=>{const G=new T.Group(),q=rosa[i]||{};{const m=new T.Mesh(new T.PlaneGeometry(0.62,0.775),fel);m.position.set((_r1770(i+61)-0.5)*0.12,1.27,-0.02);m.rotation.set(0.03,0,(_r1770(i+71)-0.5)*0.05);m.userData.maglia1752=1;G.add(m);}G.position.set(p.x,0,p.z);G.rotation.y=p.ry;scene.add(G);bx(G,1.04,2.1,0.05,mDen,0,1.05,-0.24);for(const x of [-0.51,0.51])bx(G,0.04,2.1,0.5,mLeg,x,1.05,0);bx(G,1.06,0.05,0.5,mLeg,0,2.1,0);bx(G,1.0,0.03,0.46,mLeg,0,1.78,0);
     const num=q.jerseyNum,cn=typeof _cognome854==='function'?_cognome854(q.name||""):"";
-    const tg=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:H(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=casa;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(casa,"#ffffff");g.font="900 30px "+F1;g.textAlign="center";g.textBaseline="middle";g.fillText(num!=null?String(num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px "+F1;g.fillText(cn.slice(0,13),62,30,186);})}));tg.position.set(0,2.27,0.26);G.add(tg);});
+    const tg=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:H(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=casa;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(casa,"#ffffff");g.font="900 30px "+F1;g.textAlign="center";g.textBaseline="middle";g.fillText(num!=null?String(num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px "+F1;g.fillText(cn.slice(0,13),62,30,186);})}));_targa3360(tg);G.add(tg);});
   for(const [w,x,z,ry] of [[9.6,0,-2.35,0],[2.6,-5.1,-0.6,Math.PI/2]]){const G=new T.Group();G.position.set(x,0,z);G.rotation.y=ry;scene.add(G);bx(G,w,0.06,0.42,mLeg,0,0.42,0);for(const k of [-1,1])bx(G,0.06,0.4,0.36,mDen,k*(w/2-0.2),0.2,0);}
   const sm=Math.abs(hashStr(String((club&&club.id)||"x")+"|s854|lite")),R=n=>(((Math.imul((sm+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
   try{_spogliatoio1177({T,scene,homeHex:casa,awayHex:due,club,posti,SEDE:[],sf2:true,R,lv:typeof livello2413==='function'?livello2413(club):1});}catch(e){stato.errStanza=String(e&&e.message||e);}
