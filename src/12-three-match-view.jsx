@@ -1277,6 +1277,7 @@ function _gambe1031(root,dx,dz,pas){try{/* [giro 3323] pas = {r:{x,y},cala}: il 
   return k;}catch(_e){try{if(typeof window!=='undefined')window.__CPM_E1031=String(_e&&_e.message||_e);}catch(_e2){}return 0;}}
 function _disG1031(root){try{if(!root||!root.userData)return;{const B0=root.userData.g1031l,P=B0&&B0.P;if(P){const u=P.userData;if(u.p1031o){if(P.position.equals(u.p1031o))P.position.copy(u.p1031i);u.p1031o=null;}}}for(const K of ['g1031l','g1031r']){const B=root.userData[K];if(!B)continue;for(const b of [B.H,B.F,B.U]){const u=b.userData;if(u.q1031go){if(b.quaternion.equals(u.q1031go))b.quaternion.copy(u.q1031gi);u.q1031go=null;}}}}catch(_e){}}
 /* A abbraccia B: rA/rB radici disegnate, w peso, t tempo di scena (pacche) */
+function _no3429(){return typeof window!=='undefined'&&!!window.__CPM_NO_G3429;}
 function _abbraccio1025(rA,rB,w,t,ry,basso,mix,sc){try{const T=THREE,PB=_ossa1025(rB);if(!PB)return 0;
   const b=PB.pe.getWorldPosition(new T.Vector3());const n=new T.Vector3(Math.sin(ry),0,Math.cos(ry));/* dove guarda A (la schiena di B sta oltre il suo petto lungo questa retta) */
   const dx=new T.Vector3(-n.z,0,n.x);/* destra di A: guardando +x la destra e' +z */
@@ -1317,6 +1318,12 @@ function _abbraccio1025(rA,rB,w,t,ry,basso,mix,sc){try{const T=THREE,PB=_ossa102
      (_w2112) sale in rampa, ma qui spostava solo il BERSAGLIO della mano: il gomito andava subito dal lato imposto (sopra la spalla dell'altro, giro 1580)
      anche col bersaglio quasi sulla mano della clip. Col coro (mix) l'IK si risolve a bersaglio pieno e omero e avambraccio si mescolano per rotazione
      dalla posa della clip a quella dell'IK col peso: a peso piccolo il braccio e' quello della clip. Lo scambio di maglia resta com'era. */
+  /* [giro 3429 · PO-3656, rosso __CPM_NO_G3429] L'ABBRACCIO DEL COMPAGNO DOPO IL GOL CON DUE BRACCIA VERE. MISURATO (arms_up, partita vera): le mani andavano dietro la schiena del marcatore,
+     oltre la lunghezza del braccio (gomiti a 7-15 gradi, tesi), e il polo teneva il gomito destro in alto anche con la mano scesa alla vita: omero girato di 150-161 gradi, un braccio vero arriva a 80.
+     Ora le mani si posano sui suoi fianchi, il gomito scende con la mano, e il braccio non si stende mai oltre il 90%. */
+  if(mix&&!_no3429()){const h=Math.max(0,Math.min(1,(basso||0)/0.25));tR.copy(b).addScaledVector(n,0.05).addScaledVector(dx,0.17);tR.y+=0.03-(basso||0);tL.copy(b).addScaledVector(n,0.05).addScaledVector(dx,-0.18);tL.y-=0.10+(basso||0)*0.8;
+    pR=new T.Vector3(0,0.25-1.25*h,0).addScaledVector(dx,0.8);pL=new T.Vector3(0,-0.8,0).addScaledVector(dx,-0.8);
+    for(const [B,tg] of [[BR,tR],[BL,tL]]){if(!B)continue;const s0=B.U.getWorldPosition(new T.Vector3()),e0=B.F.getWorldPosition(new T.Vector3()),L=(s0.distanceTo(e0)+e0.distanceTo(B.H.getWorldPosition(new T.Vector3())))*0.9,D=tg.distanceTo(s0);if(D>L&&L>1e-4)tg.sub(s0).multiplyScalar(L/D).add(s0);}}
   if(mix&&!(typeof window!=='undefined'&&window.__CPM_NO_G2376)){const mx=(B,tg,p)=>{if(!_ik1025(B,tg,1,p))return false;const s=Math.max(0,Math.min(1,w)),e=s*s*(3-2*s);for(const b of [B.U,B.F]){const u=b.userData;if(!u.q1025i)continue;if(!u.q1025o)u.q1025o=b.quaternion.clone();b.quaternion.copy(u.q1025i).slerp(u.q1025o,e);u.q1025o.copy(b.quaternion);}B.U.updateMatrixWorld(true);return true;};if(mx(BR,tR,pR))k++;if(mx(BL,tL,pL))k++;return k;}
   if(_ik1025(BR,tR,w,pR))k++;if(_ik1025(BL,tL,w,pL))k++;
   if(M3323){_mano3323(rA,'r',BR,M3323.DR,M3323.N,w);_mano3323(rA,'l',BL,M3323.DL,M3323.N,w);}return k;}catch(_e){return 0;}}
@@ -1385,7 +1392,7 @@ function _cingi2676(rA,rB,w,tipo){try{if(!(w>0.02)||!rA||!rB)return 0;const T=TH
   if(tipo==='pacca'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(nearB);W.t.y+=0.07;W.t.addScaledVector(W.f,-0.05);W.p.set(0,-1,0).addScaledVector(W.f,-0.5);}/* [giro 2677] la mano sulla spalla vicina dell'eroe (con i saltelli e' una pacca): stretti alla vita i piedi aperti si compenetravano */
   else if(tipo==='vita'){PB.ba.getWorldPosition(W.t);W.t.lerp(farB,0.0);W.t.y=W.t.y+0.12;W.r.copy(farB).sub(W.b);W.r.y=0;if(W.r.lengthSq()>1e-8)W.r.normalize();W.t.addScaledVector(W.r,_no2981()?0.12:-0.02).addScaledVector(W.f,-0.19);/* [giro 2981] la mano attorno alla vita si ferma a meta' schiena: oltre toccava il gomito dell'altro braccio */W.p.set(0,-1,0).addScaledVector(W.f,-0.8);}
   else if(!_no2677()&&tipo!=='spallaC'){const nearB=(farB===W.l)?W.g:W.l;W.t.copy(W.b).lerp(nearB,0.45);W.t.y=farB.y-0.12;W.t.addScaledVector(W.f,-0.11);W.p.set(0,-0.5,0).addScaledVector(W.f,-1);}/* [giro 2677] la mano piu' vicina, fra le scapole e un po' sotto: il gomito si piega e va dietro-in basso (prima braccio dritto a croce) */
-  else{W.t.copy(W.b).lerp(farB,0.55);W.t.y=farB.y+0.02;W.t.addScaledVector(W.f,-0.15);W.p.set(0,0.5,0).addScaledVector(W.f,-1);}/* la mano sulla scapola lontana, DIETRO la schiena: sulla spalla vera il braccio teso passava davanti al collo */
+  else{W.t.copy(W.b).lerp(farB,0.55);W.t.y=farB.y+0.02;W.t.addScaledVector(W.f,-0.15);W.p.set(0,_no3429()?0.5:0,0).addScaledVector(W.f,-1);/* [giro 3429] gomito alla quota della spalla, non sopra: l'omero girava di 100 gradi */}/* la mano sulla scapola lontana, DIETRO la schiena: sulla spalla vera il braccio teso passava davanti al collo */
   return mx(BA,W.t,W.p);}catch(_e){return 0;}}
 /* [giro 2677] IL PUGNO ALTO del braccio libero (quello lontano da B): la mano sopra la spalla di 0,40 u, un po' in fuori, gomito piegato in
    fuori; con il saltello il pugno sale e scende (pompa). Stesso mescolamento per rotazione dell'abbraccio di fianco; si disfa con _dis1025. */
@@ -1947,6 +1954,12 @@ function _braccia3197(clip,root,K){try{if(!clip||!root||typeof THREE==='undefine
   for(const n in out){let z=null;const v=[];for(const q of out[n]){if(z&&z.dot(q)<0)q.set(-q.x,-q.y,-q.z,-q.w);z=q;v.push(q.x,q.y,q.z,q.w);}clip.tracks=clip.tracks.filter(t=>t.name!==n+'.quaternion');clip.tracks.push(new T.QuaternionKeyframeTrack(n+'.quaternion',TT,v));}
   clip.b3197=1;return clip;}catch(_e){if(typeof window!=='undefined')window.__CPM_E3197=String(_e&&_e.stack||_e);return clip;}}
 const B3197={
+  /* [giro 3429 · PO-3656, rosso __CPM_NO_G3429] l'abbraccio del compagno dopo il gol: prima le due braccia quasi tese, la destra girata di 161 gradi nella spalla (un braccio vero arriva a 80).
+     Ora un braccio alto attorno alle spalle e uno basso alla vita, gomiti piegati, palmi verso chi si abbraccia */
+  abbraccio577:[{u:0},{u:0.26,cl:-2,l:{u:[0.55,-0.25,0.80],p:[-0.55,0.45,0.70],g:42,t:14},r:{u:[0.45,-0.70,0.55],p:[-0.35,0.40,0.85],g:48,t:14}},
+    {u:0.52,cl:-2,l:{u:[0.42,0.02,0.91],p:[-0.88,0.30,0.36],g:62,t:28},r:{u:[0.40,-0.62,0.68],p:[-0.78,0.30,0.55],g:62,t:20}},
+    {u:0.75,cl:-2,l:{u:[0.40,0.00,0.92],p:[-0.90,0.28,0.34],g:68,t:30},r:{u:[0.38,-0.62,0.69],p:[-0.80,0.28,0.53],g:68,t:22}},
+    {u:1.00,cl:-2,l:{u:[0.41,0.01,0.91],p:[-0.89,0.29,0.35],g:65,t:29},r:{u:[0.39,-0.62,0.68],p:[-0.79,0.29,0.54],g:65,t:20}}],
   /* braccia al cielo: si aprono di lato (palmi avanti), poi su a V, piega del gomito verso la testa, palmi avanti; due spinte */
   cielo577:[{u:0},{u:0.24,cl:-3,l:{u:[0.93,0.25,0.28],p:[-0.2,0.75,0.6],g:38,t:12},r:{u:[0.93,0.18,0.32],p:[-0.2,0.75,0.6],g:42,t:12}},
     {u:0.55,cl:-3,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}},
@@ -2029,7 +2042,7 @@ function _rimetti3198(R){for(const A of R){if(A.kt){const t=A.TL.matrixWorld.ele
   P.update=function(){let R=this._r3198;if(R===undefined)R=this._r3198=_prep3198(this);const no=typeof window!=='undefined'&&window.__CPM_NO_G3198,T=typeof _CPM_TEST!=='undefined'&&_CPM_TEST;if(!R||no){prima.call(this);if(T&&R&&window.__CPM_VEDI3198)window.__CPM_VEDI3198(this,R);return;}
     _regola3198(R,(T&&window.__CPM_ORA3198)||performance.now());prima.call(this);if(T&&window.__CPM_VEDI3198)window.__CPM_VEDI3198(this,R);_rimetti3198(R);};})();
 const K2981={pugni577:PUGNI2981,fiato577:FIATO2981,applauso577:APPLAUSO2981};
-function _esulta577(idle,root,nome){const _k81=!_no2981()&&K2981[nome];const c=_sterzata570(_fermo577(idle),root,1,nome,_k81||(_no2381()&&PRIMA2381[nome])||(nome==='sconforto577'?CHIAVI577.fiato577:CHIAVI577[nome])||CHIAVI2326[nome]);if(!_no3197()&&B3197[nome])_braccia3197(c,root,B3197[nome]);return !_no2981()&&/^(pugni|fiato|grinta)577$/.test(nome)?_chiudi2981(c,'lr'):c;}/* la grinta (pugni al petto) aveva le stesse mani aperte */
+function _esulta577(idle,root,nome){const _k81=!_no2981()&&K2981[nome];const c=_sterzata570(_fermo577(idle),root,1,nome,_k81||(_no2381()&&PRIMA2381[nome])||(nome==='sconforto577'?CHIAVI577.fiato577:CHIAVI577[nome])||CHIAVI2326[nome]);if(!_no3197()&&B3197[nome]&&!(nome==='abbraccio577'&&_no3429()))_braccia3197(c,root,B3197[nome]);return !_no2981()&&/^(pugni|fiato|grinta)577$/.test(nome)?_chiudi2981(c,'lr'):c;}/* la grinta (pugni al petto) aveva le stesse mani aperte */
 /* ESULTANZE577-FINE */
 /* VELO578-INIZIO */
 /* [giro 578 PO-759 — IL VELO FATTO DA NOI, censimento gesti PO-754 del 04/12] Il velo non aveva clip: la scena «Fai il velo per il
@@ -4877,7 +4890,7 @@ function ThreeMatchView(props){
     else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;if(_g1678()){fogNear*=0.55;fogCol=tod==="day"?0x8f9ba5:tod==="dusk"?0x4a4450:0x27303c;}}/* [giro 1678] un velo d'umidita' davanti agli spalti */
     else if(wfx==="storm"){fogNear=Math.max(fogNear*0.65,60);fogFar*=0.62;ambInt*=0.65;sunInt*=0.45;if(tod==="day")skyCol=0x3c4756;}// FOG-1: fogNear era *0.55 (→52) → campo invisibile; ora min 60
     else if(wfx==="snow"){fogNear*=0.90;fogFar*=0.97;ambInt*=1.05;if(tod==="day")skyCol=0xa8b6c4;}/* [7.0.0] nebbia neve meno aggressiva · [7.6.1 collaudo PO «sparite le porte con la neve»] fog ancora più lontano (0.85/0.92→0.90/0.97) + cielo overcast più SCURO (0xc8d8e8→0xa8b6c4) → i pali bianchi non affogano più nel fondo biancastro */
-    const scene=new THREE.Scene();scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
+    const scene=new THREE.Scene();scene.userData.partita3468=true;scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
     /* [7.941 — IL CAMPO IN STILE CARTONE ANIMATO. Richiesta del PO: «una libreria cartoon anche per la
        partita 3D, per la massima coerenza» coi visi piatti fuori partita.]
        Non serve un'altra libreria: Three.js ha gia' MeshToonMaterial, che al posto della luce sfumata usa
