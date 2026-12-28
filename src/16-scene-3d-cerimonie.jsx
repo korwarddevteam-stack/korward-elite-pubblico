@@ -383,7 +383,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
      TRE per riga a 412 px: con cinque si tagliavano sul bordo (misurato sullo scatto della v1). */
   const _rid=React.useMemo(()=>{const a=[];for(let r=0;r<6;r++){const n=(r%2)?2:3;const q=[];
     for(let k=0;k<n;k++)q.push(((r+k)%2)===0);a.push(q);}return a;},[]);
-  if(ctx==="weekly"&&_g2048())return(<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>);/* [giro 2048] la settimanale ha la sua zona mista */
+  if(ctx==="weekly"&&_g2048()){const zona=<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>;return _g3524()?<ScenaPronta3441 k="zona" firma={firma3524({avatarId,club,eroe,testate,jName,trofei})}>{zona}</ScenaPronta3441>:zona;}/* [giro 2048] la settimanale ha la sua zona mista */
   if(_g1187())return(<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416} casa={casa} comp={comp} trofei={trofei}/>);/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
   return(
     <div aria-hidden="true" data-cpm-scena="intervista2d" style={{position:"absolute",...(scala416?{left:0,top:0,width:SCATOLA416.w,height:SCATOLA416.h,transform:"scale("+scala416+")",transformOrigin:"top left"}/* [giro 416] su PC la scatola del telefono, ingrandita intera */:(_v24&&!(typeof window!=='undefined'&&window.__CPM_NO_IV25))?((typeof window!=="undefined"&&window.__CPM_NO_IV12)?{left:0,right:0,top:0,height:"40%"}:{left:"-14.5%",width:"129%",top:0,height:"40%",transform:"scale(0.775)",transformOrigin:"top center"})/* [7.999.12 collaudo PO «schermata scrollabile, rimpicciolisci qualcosa»] la scena resta com'e' ma in scala: occupa il 31% invece del 40%, senza deformarsi */:{inset:0}),/* [7.998.0 PO «schermata tagliata»] la scena sta nel 40% alto: le risposte hanno lo spazio che serve */overflow:"hidden",pointerEvents:"none",
@@ -1146,6 +1146,13 @@ function _rete2414(T,w,h){const c=document.createElement('canvas');c.width=c.hei
 /* [giro 3161 · PO-3388] IL POLSO DI CHI TIENE IL MICROFONO. Dal giro 2977 l'omero e' lungo il 30% in piu': con la mano alla distanza di prima il gomito si chiudeva (138 -> 110
    gradi) e il polso si piegava di 40 (tetto 35, prima 27). La mano va 5,8 cm piu' avanti (e 2 piu' giu') e il giornalista sta altrettanto piu' indietro: il microfono resta dov'era. */
 function _g3161(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3161);}catch(_e){return true;}}
+/* [giro 3524 · PO-3751] la zona mista dell'intervista della settimana si prepara di nascosto nella Home quando il sorteggio dice che ci sara' (chiave 'zona'); i corpi si
+   vestono a pezzi. La firma e' quella della sala piu' chi fa la domanda (il suo volto e' nella scena). Rosso __CPM_NO_G3524. */
+const _g3524=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3524);
+/* esce l'intervista questa settimana? Solo banco: __CPM_SORTE3524 = true/false decide il sorteggio */
+const sorte3524=p=>{const f=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'?window.__CPM_SORTE3524:null;return f!=null?!!f:Math.random()<(((p.proStatus||"u18")!=="pro")?0.04:0.15);};
+const testate3524=p=>((p&&p.journalists)||[]).slice(0,1).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));
+const firma3524=({avatarId=0,club:c=null,eroe="",testate=[],jName=null,trofei=null})=>[c?[c.id,c.n||c.name,c.a,c.c,c.c2,c.p,c.isU18?1:0].join(","):"",eroe,avatarId|0,(testate||[]).slice(0,1).map(t=>t.s+t.c).join(","),jName||"",trofei?hashStr(JSON.stringify(trofei)):0].join("|");
 function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala416=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -1270,21 +1277,21 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     const U=[];let giorn=null,POL=null;const G0=new T.Vector3(),A0=new T.Vector3(),SP=new T.Vector3(),HO=new T.Vector3(),TRAV=0.27,AX=new T.Vector3(),N0=new T.Vector3(),polo=new T.Vector3(-0.35,-0.9,0.35);
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){stato.errore='pacchetto';stato.pronta=true;return;}
-      try{stato.dita=_dita2048(pkg.scene);const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
-        const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;try{if(K)K._applyHyperKit(av,o.kit,null);}catch(_e){}try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}
-          try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'zona2048',o.ruolo,o.tipo):null;
-          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,alt:o.alt,ruolo:o.ruolo,fg:!!fg};U.push(u);return u;};
+      const monta=function*(){try{stato.dita=_dita2048(pkg.scene);yield 1;const idle=(pkg.animations||[]).find(c=>c&&c.name==='idle'),K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
+        const N=[];/* [giro 3524] i due corpi cominciano a muoversi insieme, a scena montata */const nuovo=function*(o){const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;yield 1;try{if(K)K._applyHyperKit(av,o.kit,null);}catch(_e){}yield 1;try{if(K&&K._vesti573g)yield* K._vesti573g(av,'tuta',o.kit);else if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}yield 1;
+          try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}yield 1;const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'zona2048',o.ruolo,o.tipo):null;
+          av.position.set(o.x,0,o.z);av.rotation.y=o.ry;av.traverse(q=>{if(q.isMesh)q.frustumCulled=false;});scene.add(av);const mx=new T.AnimationMixer(av);if(idle){const a=mx.clipAction(idle);a.play();a.timeScale=0.45;a.time=o.t0||0;}const u={av,mx,alt:o.alt,ruolo:o.ruolo,fg:!!fg};N.push(u);return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},kitE=(typeof buildKit==='function')?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kitE.stemma=club;
-        const e=nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
+        const e=yield* nuovo({kit:kitE,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,chiave:eroe||'eroe',ruolo:'eroe',x:0,z:-0.35,ry:-0.04});yield 1;if(!e){stato.errore='corpo';stato.pronta=true;return;}stato.figurina=e.fg;
         /* il giornalista e' un uomo del pacchetto dei corpi: se chi chiede e' una collega, il microfono lo tiene un altro inviato */
         const chi=giornalista3116(jName,sigle[0]&&sigle[0].s);
-        giorn=nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:_g3161()?-0.546:-0.51,z:_g3161()?0.235:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
-        stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
+        giorn=yield* nuovo({kit:{stile:'giubbotto',shirt:'#3b4a63',c2:'#26314a',shorts:'#2b3140',socks:'#2b3140',camicia:'#e8e6df',pantaloni:'#4a4238',scarpe:'#2a2622',shoes:'#2a2622',pattern:'solid'},alt:1.77,girth:1,chiave:chi,tipo:'giornalista',ruolo:'giornalista',x:_g3161()?-0.546:-0.51,z:_g3161()?0.235:0.19,ry:Math.atan2(0.50,-0.62),t0:1.3});
+        U.push(...N);stato.corpi=U.length;const VT=(x,y,z)=>new T.Vector3(x,y,z);
         e.mete=[VT(-0.62,1.62,0.55),VT(-0.62,1.62,0.55),VT(0.7,1.55,2.2),VT(-0.62,1.62,0.55),VT(1.2,1.5,0.7)];if(giorn)giorn.mete=[VT(0,1.7,-0.3)];
-        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}});
+        stato.pronta=true;}catch(_e){stato.errore=String(_e&&_e.message||_e).slice(0,120);stato.pronta=true;try{console.warn('[CPM-2048]',_e);}catch(_ee){}}};if(_g3524())_pezzi1521(monta(),()=>alive,'zona2048');else{const g=monta();while(!g.next().done);}});
     const clock=new T.Clock(),VL=_vl2055();let el=0,t0=null,fot=0,qPrec=null,lt0=false;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
-      if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;if(t0!=null)el+=dt;stato.t=+el.toFixed(2);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(typeof _ferma3441==='function'&&_ferma3441(renderer))return;fot++;stato.fot=fot;
+      if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;if(t0!=null)el+=dt;if(typeof _attesa3441==='function'&&_attesa3441(renderer.domElement)){t0=null;el=0;}stato.t=+el.toFixed(2);
       const [k,u]=stato.ferma||inq(el);metti(k,u);if(k!==qPrec){if(qPrec)stato.stacchi++;qPrec=k;stato.inq=k;}{const v=el>4.2&&el<10.4;if(v!==lt0){lt0=v;setLt(v);}}
       for(const q of U){try{if(typeof _dis1583==='function')_dis1583(q.av);if(q.v)q.v.disfa();_gambeGiu1821(q.av);q.mx.update(dt);_gambeSu1821(q.av,q.ruolo==='eroe'?0.30:0.24,1);if(q.ruolo==='eroe'&&typeof braccia_SF3==='function')braccia_SF3(q.av,7);/* le braccia dell'eroe pendono accanto ai fianchi, non larghe */_spalle146(_ossa23(q.av));
           if(q.v===undefined)q.v=_vivo1881(q.av,'zonamista',q.mete)||null;if(q.v)q.v.posa(el,dt);
