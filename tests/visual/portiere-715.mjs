@@ -8,6 +8,7 @@
         (0,36 x z dell'incornata, fra -2,5 e 2,5: [giro 2405], prima 0,55) e' ad almeno 1 u, all'incornata gli manca meno di 1 u;
         [giro 3369] o ci si e' mosso verso, in media ad almeno 2 u/s per tutto il volo: col cross da 0,64 s dal primo al secondo palo (4 u) non ci si arriva;
         (prima: guadagno di almeno 1 u, che dipendeva da dove il portiere si trovava alla partenza);
+     A2) [giro 3564] non ancora a terra (clip <= 1,3 s, la clip e' in volo fino a 1,25) e tuffo dalla parte in cui passa il pallone;
      C) il pallone non gli passa attraverso (giro 702): almeno 0,5 u dal bacino visibile.
    VERDE: almeno 3 scene giudicate, nessun difetto. ROSSO (__CPM_NO_G715): almeno 3 scene giudicate e almeno un difetto A o B.
    RIPETIZIONE DICHIARATA [giro 3369]: la scena forzata sceglie da se' il punto del cross; una scena del verde col difetto si rifa' UNA volta, due difetti su due = rosso.
@@ -22,7 +23,7 @@ async function corsa(flag, SCENE = SCENE0) {
   return Q;
 }
 const posto0 = o => Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta));
-const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const volo = +((String((o.G && o.G[0] && o.G[0][0]) || '').match(/@([\d.]+)/) || [])[1] || 0) || 9, strada = Math.sign(posto0(o) - o.pzCross) * (o.pzTesta - o.pzCross); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1) && !(strada >= 2 * volo)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
+const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); if (o.ct > 1.3) d.push(`gia' a terra al passaggio (clip ${o.ct} s)`); if (o.bz != null && Math.abs(o.bz - o.pzTesta) >= 0.6 && Math.sign(o.bz - o.pzTesta) * (o.pzc - o.pzTesta) < -0.3) d.push(`si tuffa dalla parte opposta (da z ${o.pzTesta} a ${o.pzc}, pallone a z ${o.bz})`); const volo = +((String((o.G && o.G[0] && o.G[0][0]) || '').match(/@([\d.]+)/) || [])[1] || 0) || 9, strada = Math.sign(posto0(o) - o.pzCross) * (o.pzTesta - o.pzCross); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1) && !(strada >= 2 * volo)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
 function braccio(nome, S) {
   console.log(`portiere-715 · braccio ${nome}`); if (!S) return null; let k = 0;
   for (const o of S) { const d = difetti(o); if (d.length) k++; console.log(`    ${d.length ? '✗' : '✓'} gi${o.gi}:${o.ai} · clip ${o.ct} s · bacino ${o.vy} · portiere da z ${o.pzCross} a ${o.pzTesta} (incornata a z ${o.bzTesta}, guadagno ${o.guadagno} u, raggiungibile ${o.ragg} u) · pallone a ${o.vis} u${d.length ? ' → ' + d.join(' · ') : ''}`); }

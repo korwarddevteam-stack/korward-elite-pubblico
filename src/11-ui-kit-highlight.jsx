@@ -5234,17 +5234,19 @@ function _gomito3308(g){if(!g||!g.scene||g._k3308||(typeof window!=='undefined'&
       const L=Z.map(([j,w])=>[j,giu[j]?n*w/gi:(1-n)*w/su]);if(!(gi>0)&&n>0)L.push([iL,n]);if(!(su>0)&&n<1)L.push([iU,1-n]);const [si,sw]=quattro(L);A.skinIndex[i]=si;A.skinWeight[i]=sw;});
     for(const n of N){const z=G.attributes[n].itemSize;G.setAttribute(n,new T.BufferAttribute(n==='skinIndex'?new Uint16Array(A[n].flat()):new Float32Array(A[n].flat()),z));}G.setIndex(I);});
   return nuovi;}
+/* [giro 3553] quanti modelli stanno arrivando adesso e quando e' arrivato l'ultimo: lo legge il velo delle scene (_arrivano3553, src/16) */
+const _VOLO3553={n:0,t:0};
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
   //   del match) riceveva lo stesso rifiuto → soldatini per tutta la sessione. Ora il fallimento evince la
   //   cache → il match ri-scarica da zero. I successi restano cachati (il prefetch continua a giovare).
-  if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
+  if(!_glbCache[url]){_VOLO3553.n++;const via=()=>{_VOLO3553.n--;_VOLO3553.t=performance.now();};_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
 
       (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _finali3447=[()=>{try{_giunta2285(g);}catch(_e2285){}},()=>{try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}},()=>{try{_polsi2375(g);}catch(_e2375){}},()=>{try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}},()=>{try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);_polsiFesta2980(g);}if(/cgtrader/i.test(url))_lato3198(g);if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}},()=>{try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}},/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */()=>{try{if(/cgtrader/i.test(url))_omero2977(g);}catch(_e2977){try{window.__CPM_E2977=String(_e2977);}catch(_){}}},()=>{try{if(/cgtrader/i.test(url))_gomito3427(g);}catch(_e3427){try{window.__CPM_E3427=String(_e3427);}catch(_){}}},()=>{try{if(/cgtrader-review-lod1/i.test(url))_gomito3308(g);}catch(_e3308){try{window.__CPM_E3308=String(_e3308);}catch(_){}}},()=>{try{if(/cgtrader/i.test(url))_verso3311(g);}catch(_e3311){try{window.__CPM_E3311=String(_e3311);}catch(_){}}}];const _fine1942=()=>{for(const f of _finali3447)f();res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];const _g3447=!(typeof window!=='undefined'&&window.__CPM_NO_G3447);if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};/* [giro 3447 · PO-3674] I RITOCCHI RIMASTI IN BLOCCO. Misurato (sito costruito, CPU x4, nei primi secondi dopo «Continua»): la sotto-maglia 412-427 ms in un compito e i ritocchi finali (polsi, braccia, gomito) 320-328: la Home restava ferma. Ora si lavora a tratti di ~8 ms, stesso ordine e stessa geometria; il modello si consegna quando sono finiti tutti. Rosso __CPM_NO_G3447 = i passi del 1942. */if(_passi1942.length&&_g3447){const L=[..._passi1942,..._finali3447],n1=_passi1942.length;L[3]=()=>_sotto1740g(g.scene);let i=0,it=null;const va=()=>{const t0=performance.now();for(;;){if(!it&&i>=L.length){res(g);return;}try{if(it){if(it.next().done){it=null;i++;}}else{const x=L[i]();if(x&&typeof x.next==='function')it=x;else i++;}}catch(_e3447){it=null;i=i<n1?n1:i+1;}if(performance.now()-t0>8)break;}setTimeout(va,0);};setTimeout(va,0);}else if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
-  }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
+  }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});_glbCache[url].then(via,via);}
   return _glbCache[url];
 }
 /* [giro 233 · PO-453 «primo avvio leggero»] MISURATO (tests/visual/misura-233.mjs, telefono 375x667, primo avvio): entro 2,5 s dal
@@ -6240,6 +6242,14 @@ function buildHLTimeline(hl,o){
      const _fw67=_tre775&&!(typeof window!=='undefined'&&window.__CPM_NO_CTRL67);
      B('control',0.30,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',_fw67?sx+8:sx+3,sy,true),mv('DEF1',_fw67?sx+9:sx+4,sy)]);}
     concl('HERO',headerFinish?'header':'shot');
+  } else if(o.lbl&&_solo3556(type,reward,o.lbl)){
+    /* [giro 3556 PO-3783] CHI PORTA PALLA NON LA PASSA. «Porta palla nell'angolo», «Giratone e conduci», «Avanza col pallone e conserva», «Riconquista e conserva», «Stop di petto e
+       conserva», «Scatto diagonale» cadevano nel ramo qui sotto: scarico 7 u indietro, terzo uomo, ritorno. MISURATO (gi140, semi 7 e 61): l'eroe correva avanti da solo e il pallone, dietro
+       la camera, era sullo schermo in un fotogramma su quattro. Ora resta ai suoi piedi: due tratti di corsa, verso la bandierina se l'azione lo dice, altrimenti in avanti aggirando chi chiude. */
+    const _ang=/angolo/i.test(o.lbl),_dy=_ang?_sg364:side,_y1=clamp(sy+_dy*(_ang?7:3),6,94),_y2=clamp(sy+_dy*(_ang?17:4),6,94);
+    set('DEF1',sx+9,clamp(sy-_dy*4,6,94));
+    B('carry',0.75,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+5,_y1,true),mv('DEF1',sx+7,clamp(_y1-_dy*5,6,94))]);
+    B('drive',1.10,{from:'HERO',to:'HERO',kind:'carry'},[mv('HERO',sx+13,_y2,true),mv('DEF1',sx+11,clamp(_y2-_dy*4.5,6,94),true)]);
   } else {// BUILDUP / fallback: scambio breve poi conclusione
     set('MATE1',sx-6,clamp(sy+side*7,6,94));
     B('pass',0.40,{from:'HERO',to:'MATE1',kind:'pass'},[mv('HERO',sx+8,sy,true)]);
@@ -6274,6 +6284,8 @@ function buildHLTimeline(hl,o){
         Object.keys(A).forEach(w=>f(A[w],w));beats.forEach(b=>{b.moves.forEach(m=>f(m.to,m.who));const g=beats.indexOf(b)<beats.length-1;[b.ball.from,b.ball.to].forEach(r=>{if(g&&r&&r.pt){r.pt=r.pt.slice();f(r.pt);}});});}}}
   return{actors:A,beats,meta:{pattern:pat,type,variant,pre:hl.pre||null,...(_m364?{g364:_m364}:{})}};
 }
+/* [giro 3556 PO-3783, rosso __CPM_NO_G3556] l'eroe tiene il pallone da solo: conduzioni e palloni difesi che non finiscono in tiro ne' in assist */
+function _solo3556(type,reward,lbl){return type==='build'&&reward!=='goal'&&reward!=='assist'&&/conserva|conduci|porta palla|esci dal raddoppio/i.test(lbl||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3556);}
 // Validatore delle INVARIANTI calcistiche (le "regole obbligatorie" come check logici).
 // Ritorna un array di violazioni (vuoto = timeline coerente).
 function validateHLTimeline(tl,hl){
