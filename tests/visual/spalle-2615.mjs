@@ -6,7 +6,8 @@
    Misura: contrasti falliti forzati (film-1700, passo fisso 30 fps, corpi accesi; 33 di riscaldamento, poi 34, 35, 136, 138), solo
    fotogrammi dell'esito: ogni corpo di movimento senza gesto, oltre 7 u/s e col corpo a piu' di 100 gradi dalla corsa. Due bracci sulle
    stesse scene: verde e rosso (window.__CPM_NO_G2615). [27/12] Prima erano due partite vere: coi salienti spostati una non dava piu' il caso.
-   GIUDICA: verde al piu' 3 fotogrammi (una svolta vera) · rosso almeno 20. Meno di 60 fotogrammi di corsa veloce in un braccio = 2.
+   GIUDICA solo i tratti di oltre 5 fotogrammi di fila (0,17 s) dello stesso corpo: verde al piu' 3 fotogrammi · rosso almeno 20. [giro 3270] Prima
+   contava anche la svolta secca di 4 fotogrammi, il tempo che un corpo ci mette a girarsi quando inverte la corsa; il difetto durava 15-21. Meno di 60 fotogrammi di corsa veloce in un braccio = 2.
    USO: node spalle-2615.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,13 +31,13 @@ const film = flags => new Promise(res => {
     const A = JSON.parse(fs.readFileSync(f)); fs.rmSync(out, { recursive: true, force: true }); res(A); });
 });
 function misura(A) {
-  let n = 0, f = 0; const ex = []; const prev = new Map();
+  let n = 0, f = 0; const ex = []; const prev = new Map(), tr = new Map();
   for (let k = 0; k < A.length; k++) { const fr = A[k]; const vivo = fr.p === 'hl_result';
     for (const r of fr.o) { const q = prev.get(r[0]); prev.set(r[0], { k, r });
       if (!vivo || !q || q.k !== k - 1 || A[k - 1].s !== fr.s || r[7]) continue;
       const vx = (r[1] - q.r[1]) * 30, vz = (r[2] - q.r[2]) * 30, v = Math.hypot(vx, vz); if (v <= 7 || v > 40) continue; n++;
       const off = Math.abs(Math.atan2(Math.sin(Math.atan2(vx, vz) - r[3]), Math.cos(Math.atan2(vx, vz) - r[3]))) * 57.3/* [27/12] col resto della divisione un corpo che aveva fatto piu' di un giro su se stesso leggeva 277 gradi */;
-      if (off > 100) { f++; if (ex.length < 4) ex.push(`f${k} c${r[0]} ${r[4]} ${v.toFixed(1)} u/s ${off.toFixed(0)}°`); } } }
+      if (off > 100) { const T = tr.get(r[0]); const m = T && T.k === k - 1 ? T.m + 1 : 1; tr.set(r[0], { k, m }); if (m === 6) f += 6; else if (m > 6) f++; if (ex.length < 4) ex.push(`f${k} c${r[0]} ${r[4]} ${v.toFixed(1)} u/s ${off.toFixed(0)}°`); } } }
   return { n, f, ex };
 }
 console.log('[spalle-2615] chi scappa di corsa guarda dove va');

@@ -9567,7 +9567,14 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          (con memoria: non si cambia piede finche' quello di prima e' ancora giu'); in volo si conserva l'ultimo passo */
       let st=0,d0=0,d1=0,d2=0;for(let i=1;i<=N;i++){const l=HL[i]-g<0.07,r=HR[i]-g<0.07;let f=0;if(l&&r)f=(HL[i]<=HR[i])?1:2;else if(l)f=1;else if(r)f=2;if((st===1&&l)||(st===2&&r))f=st;
         if(f){const P=f===1?PL:PR,a=3*i;d0=-(P[a]-P[a-3]);d1=-(P[a+1]-P[a-2]);d2=-(P[a+2]-P[a-1]);}st=f;Q[3*i]=Q[3*i-3]+d0;Q[3*i+1]=Q[3*i-2]+d1;Q[3*i+2]=Q[3*i-1]+d2;}
-      const K=kc.dx?PR:PL,pr={clip:clip,nome:clip.name,dur:dur,N:N,tc:kc.u*dur,dx:!!kc.dx,K:K,Q:Q,HK:kc.dx?HR:HL,HS:kc.dx?HL:HR,g:g};
+      /* [giro 3270 PO-3497, rosso __CPM_NO_G3270, guardiano gesto-177] NEL RIGORE IL PIEDE D'APPOGGIO STA A TERRA E FERMO. MISURATO (gi5, 1/60 s): la clip tiene i piedi 6-16 cm sopra la quota di riposo; oltre
+         0,07 u la regola qui sopra credeva il corpo in volo e lo faceva avanzare di 8 cm a fotogramma col piede d'appoggio che strisciava (2-4 cm) sollevato di 12 cm mentre l'altro calciava. Ora il corpo scende di
+         quanto il piede piu' basso sta sopra il prato (Y) e chi tiene fermo il passo e' sempre il piede piu' basso. */
+      let Y=null;if(/^penalty/.test(clip.name)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3270)){const lo=new Float32Array(N+1);Y=new Float32Array(N+1);for(let i=0;i<=N;i++)lo[i]=Math.min(HL[i],HR[i])-g;
+        for(let i=0;i<=N;i++){let a=0,w=0;for(let j=-5;j<=5;j++){const k=clamp(i+j,0,N),q=6-Math.abs(j);a+=lo[k]*q;w+=q;}const e=(i/N*dur-kc.u*dur)/0.09;Y[i]=clamp(a/w,0,0.16)*(1-0.38*Math.exp(-e*e));}/* al tocco scende un po' meno: la punta prende il pallone sotto il centro, non sotto il pallone */
+        const D=new Float32Array(3*(N+1));let f=0;for(let i=1;i<=N;i++){if(!f||(f===1?HL[i]-HR[i]:HR[i]-HL[i])>0.02)f=HL[i]<=HR[i]?1:2;const P=f===1?PL:PR;for(let c=0;c<3;c++)D[3*i+c]=-(P[3*i+c]-P[3*i-3+c]);}
+        for(let c=0;c<3;c++)D[c]=D[3+c];for(let i=1;i<=N;i++)for(let c=0;c<3;c++){const x=D[3*i-3+c],y=D[3*i+c],z=D[3*Math.min(N,i+1)+c];Q[3*i+c]=Q[3*i-3+c]+(x+2*y+z)/4;}}
+      const K=kc.dx?PR:PL,pr={clip:clip,nome:clip.name,Y:Y,dur:dur,N:N,tc:kc.u*dur,dx:!!kc.dx,K:K,Q:Q,HK:kc.dx?HR:HL,HS:kc.dx?HL:HR,g:g};
       /* il contatto e' il PICCO di velocita' vera (piede + radice) del piede che calcia, letto su questo profilo a passo 1/60 s. La tabella
          CONTATTO_CLIP lo aveva misurato su 25 istanti (passo 0,04 della clip): si raffina solo dentro quella tolleranza (±0,08), altrimenti vale la tabella */
       {let vm=0,im=0;for(let i=1;i<=N;i++){const a=3*i;const s=Math.hypot(K[a]-K[a-3]+Q[a]-Q[a-3],K[a+1]-K[a-2]+Q[a+1]-Q[a-2],K[a+2]-K[a-1]+Q[a+2]-Q[a-1]);if(s>vm){vm=s;im=i;}}pr.uPicco=+((im-0.5)/N).toFixed(3);pr.uTab=kc.u;if(/^mx-strike-foward-jog/.test(clip.name))pr.tc=Math.min(_C34,dur);/* il tiro in corsa ha gia' il suo contatto dichiarato (7.999.34): una fonte sola */else if(Math.abs(pr.uPicco-kc.u)<=0.08)pr.tc=pr.uPicco*dur;}
@@ -9575,6 +9582,9 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       {const S=new Float32Array(N+1);for(let i=1;i<=N;i++){const a=3*i;S[i]=S[i-1]+Math.hypot(Q[a]-Q[a-3],Q[a+1]-Q[a-2],Q[a+2]-Q[a-1]);}pr.S=S;pr.sc=_g177S(pr,pr.tc);}/* strada fatta dalla radice (unita' locali), per sapere a che punto della rincorsa si e' */
       {const h=0.03,a=_g177V(K,pr,pr.tc-h),b=_g177V(K,pr,pr.tc+h),qa=_g177V(Q,pr,pr.tc-h),qb=_g177V(Q,pr,pr.tc+h);pr.vk=[b[0]-a[0]+qb[0]-qa[0],b[1]-a[1]+qb[1]-qa[1],b[2]-a[2]+qb[2]-qa[2]];}
       C[key]=pr;return pr;}catch(_e){return null;}};
+    /* [giro 3270] di quanto il corpo scende adesso, sfumato col peso del gesto */
+    const _giu3270=av=>{try{if(!av._gAct)return 0;const pr=_g177Prof(av,av._gAct);if(!pr||!pr.Y)return 0;
+      const x=clamp((+av._gAct.time||0)/pr.dur,0,1)*pr.N,i=Math.min(pr.N-1,Math.floor(x));return (pr.Y[i]+(pr.Y[i+1]-pr.Y[i])*(x-i))*clamp(av._gw==null?1:av._gw,0,1);}catch(_e){return 0;}};
     /* [giro 342 PO-629 strumento di collaudo, solo cpmtest] PROFILO DI UNA CLIP SUL CORPO DELL'EROE: campiona su una copia dello scheletro
        (come _g177Prof) testa, bacino e punte dei piedi nel riferimento del corpo, a passo 1/60 s. Serve a sapere DOVE sta il contatto
        in una clip di testa (picco di quota e di avanzamento della testa) prima di sincronizzarla col pallone. */
@@ -23491,7 +23501,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                 for(const D of J.dopo){if(D.ai===_ai&&D.left>0){D.post.push(fr);D.left--;}}
                 const dL=P7.prev?Math.hypot(L.x-P7.prev.L.x,L.z-P7.prev.L.z):0,dR=P7.prev?Math.hypot(Rr.x-P7.prev.R.x,Rr.z-P7.prev.R.z):0;const rj9=P7.prevR?Math.hypot(_a.root.position.x-P7.prevR.x,_a.root.position.z-P7.prevR.z):0;if(dentro){const C=J.cad||(J.cad={});const c=_a._mx469?_a._mx469.c:0;C[c]=(C[c]||0)+1;}if(dentro&&Math.max(dL,dR)>0.4&&rj9<0.05&&J.salti.length<80){const D={ai:_ai,cl:_a._isGk?'portiere':(_a._team||'?'),dL:+dL.toFixed(3),dR:+dR.toFixed(3),pre:RG.slice(),post:[],left:3};J.salti.push(D);J.dopo.push(D);}J.dopo=J.dopo.filter(D=>D.left>0);}catch(_e9){window.__CPM_J469E=String(_e9);}}
               P7.prev={L,R:Rr};P7.prevR={x:_a.root.position.x,z:_a.root.position.z};P7.prevY=_a.root.rotation.y;{if(!P7.hp455)P7.hp455=_findBone904(_a.root,/(Hips|pelvis)$/i);if(P7.hp455){const _h=new THREE.Vector3().setFromMatrixPosition(P7.hp455.matrixWorld);P7.hipD455=P7.hipP455?Math.hypot(_h.x-P7.hipP455.x,_h.z-P7.hipP455.z):null;P7.hipP455=_h;}}}}catch(_e7){}}
-          _a.root.position.set(_p.position.x,(_ai===0&&_p.position.y<0)?0:_p.position.y,_p.position.z);
+          _a.root.position.set(_p.position.x,(_ai===0&&_p.position.y<0)?0:_p.position.y,_p.position.z);if(_p===hero&&_a._gName==='penalty')_a.root.position.y-=_giu3270(_a);/* [giro 3270] il piede d'appoggio tocca il prato */
           /* [giro 410 PO-676 «sembrano gol perche' il portiere si butta prima». Rosso __CPM_NO_G410, guardiano portiere-410] _rad410: LA CLIP NON SPOSTA IL PORTIERE DI LATO.
              Le clip del tuffo e del riflesso portano il bacino di lato per conto loro (gk-dive +3,1 m, gk-block +1,4 m: nota del 23/09 sul lato) e il gioco
              sposta GIA' il corpo verso il pallone (driver del tuffo, _diveToZ): le due spinte si sommavano. MISURATO (misura-410, testimone del bacino
