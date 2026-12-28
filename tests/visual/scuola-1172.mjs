@@ -15,6 +15,7 @@ import { PNG } from 'pngjs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const OUT = new URL('./out/scuola-1172/', import.meta.url); fs.mkdirSync(OUT, { recursive: true });
 const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
+const PROVA = process.env.CPM_ROSSO1172 || '';/* [giro 3370] prova del rosso del punto D: 'triangoli' = una maglia della scena disegnata due volte · 'chiamate' = otto oggetti in piu' */
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser({ args: ['--js-flags=--expose-gc'] });
 function gradiente(png, y0, y1, x0 = 0, x1 = 1) {
   const { width: w, height: h, data: d } = png; const L = (x, y) => { const i = (y * w + x) * 4; return 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; };
@@ -37,6 +38,7 @@ async function braccio(rosso) {
     document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(ImpegnoStage863, { tipo: 'scuola', club, avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, stagione: 1 })); return true;
   }, CLUB);
   await page.waitForFunction(() => window.__CPM_IMP863 && window.__CPM_IMP863.pronta && performance.now() - window.__CPM_IMP863.t0 > 10000, null, { timeout: 120000 }).catch(() => {});
+  if (!rosso && PROVA) await page.evaluate(q => { const s = window.__R1172.sc; if (q === 'triangoli') { let k = null; s.traverseVisible(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh) { const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3; if (n > 3000 && n < 9000 && (!k || n > k[1])) k = [o, n]; } }); s.add(k[0].clone()); } else for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), new THREE.MeshBasicMaterial()); m.position.set(-1 + i * 0.25, 0.1, 0); m.frustumCulled = false; s.add(m); } }, PROVA);
   const f = new URL(rosso ? 'rosso.png' : 'verde.png', OUT).pathname;
   await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 412, height: 915 } });
   const png = PNG.sync.read(fs.readFileSync(f));
