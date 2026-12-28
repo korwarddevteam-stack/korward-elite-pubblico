@@ -27126,8 +27126,10 @@ function _supera3531(m,P,dx,dz,d,salto){
   return m._su3531!=null&&m._su3531===P.hlSitKey;}
 /* [giro 3530 · PO-3757, rosso __CPM_NO_G3530, guardiano guardia-finita-3530] ANCHE L'OCCASIONE SPRECATA FINISCE. Misurato in film (gi80, gi6, seme 52): col pallone fuori da due secondi e l'eroe gia' con le mani alla
    testa, 7-10 avversari su 10 restavano accovacciati in guardia, spesso in primo piano. Dal disappunto dell'eroe (_mis2121, chiave di scena) si rialzano, come dopo il gol. */
+/* [giro 3569 · PO-3796, rosso __CPM_NO_G3569, guardiano subito-guardia-3569] ANCHE IL GOL SUBITO. Film di gi33 e gi44 (seme 1): col pallone gia' in rete i compagni restavano accovacciati con le braccia avanti per tutto il
+   finale. Da quando il pallone entra nella nostra porta (_og3569, chiave di scena) si rialzano. */
 const _no3530=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3530;
-function _attesa32(a,P,aDt,S){try{if(!a||!a._idleDif||!a.idle)return;let gol=!!(S&&S._esu3530);if(S&&P){if(P.matchPhase!=='hl_result')S._go3471=0;else if(gol)S._go3471=1;gol=!!S._go3471||(P.matchPhase==='hl_result'&&S._mis2121!=null&&S._mis2121===P.hlSitKey&&!_no3530());}/* vale fino alla fine della scena, anche finita l'esultanza */
+function _attesa32(a,P,aDt,S){try{if(!a||!a._idleDif||!a.idle)return;let gol=!!(S&&S._esu3530);if(S&&P){if(P.matchPhase!=='hl_result')S._go3471=0;else if(gol)S._go3471=1;gol=!!S._go3471||(P.matchPhase==='hl_result'&&S._mis2121!=null&&S._mis2121===P.hlSitKey&&!_no3530())||(P.matchPhase==='hl_result'&&S._og3569!=null&&S._og3569===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G3569));}/* vale fino alla fine della scena, anche finita l'esultanza */
   const hl=P&&/^hl_/.test(String(P.matchPhase||''));const dif=hl&&!(a.proc&&a.proc._mur1760)&&(!a._isGk||_guardia83(a,P,S))&&!a._isRef&&!a._isHero&&a._team===(P.hlDef?'home':'away')&&!(typeof window!=='undefined'&&window.__CPM_NO_ATTESA32)&&!(gol&&!a._isGk&&!_no3471())||!!(a._isGk&&S&&S._g85===a.proc)/* [giro 1685] in guardia anche nella serie dei rigori, fino al calcio */;
   a._dif32=(a._dif32||0)+((dif?1:0)-(a._dif32||0))*Math.min(aDt*3,1);const w=a.idle.weight;a._idleDif.weight=w*a._dif32;a.idle.weight=w*(1-a._dif32);
   if(typeof window!=='undefined'&&hl){const W=(window.__CPM_ATTESA32=window.__CPM_ATTESA32||{campioni:0,inAttesa:0,home:0,away:0,sbagliati:0});W.campioni++;if(a._dif32>0.7&&w>0.3){W.inAttesa++;W[a._team]=(W[a._team]|0)+1;if(!dif)W.sbagliati++;}}}catch(_e){}}
@@ -34424,7 +34426,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          o.campo=+(inP/n).toFixed(3);o.cielo=+(cielo/n).toFixed(3);
          {const fw=new V();camera.getWorldDirection(fw);const hz=Math.hypot(fw.x,fw.z)||1;const v=new V(cp.x+fw.x/hz*1000,cp.y,cp.z+fw.z/hz*1000).project(camera);o.oriz=+Math.max(0,Math.min(1,(1-v.y)/2)).toFixed(3);}}
         const corpi=[];const gl=(typeof glbAvatars!=='undefined'&&glbAvatars&&glbAvatars.length)?glbAvatars:null;
-        if(gl){gl.forEach((a,i)=>{if(a&&a.root&&a.root.visible)corpi.push([+a.root.position.x.toFixed(2),+a.root.position.z.toFixed(2),a.proc===hero?'E':(a._isGk?'G'+i:i)]);});}
+        if(gl){gl.forEach((a,i)=>{if(a&&a.root&&a.root.visible)corpi.push([+a.root.position.x.toFixed(2),+a.root.position.z.toFixed(2),a.proc===hero?'E':(a._isGk?'G'+i:i),+a.root.rotation.y.toFixed(2)/* [giro 3558] verso del corpo disegnato */]);});}
         else{(sr.current.players||[]).forEach((pp,i)=>{const m=pp&&pp.mesh;if(m&&m!==hero&&m.visible!==false)corpi.push([+m.position.x.toFixed(2),+m.position.z.toFixed(2),i]);});if(hero&&hero.visible!==false)corpi.push([+hero.position.x.toFixed(2),+hero.position.z.toFixed(2),'E']);}
         o.corpi=corpi;
         {const et=[];const tg=sr.current._tag51||[];const fw=new V();camera.getWorldDirection(fw);const th=Math.tan(camera.fov*Math.PI/360);
@@ -35402,6 +35404,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(d>0.5&&(!mesh._isGk||(typeof window!=='undefined'&&window.__CPM_NO635)))ta=Math.atan2(dx,dz);
       else if(bx!==undefined){const fx=bx-mesh.position.x,fz=bz-mesh.position.z;if(Math.hypot(fx,fz)>0.6)ta=Math.atan2(fx,fz);}
       let _rotApplied=0;
+      if(Math.abs(mesh.rotation.y)>5.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3558))mesh.rotation.y=Math.atan2(Math.sin(mesh.rotation.y),Math.cos(mesh.rotation.y));/* [giro 3558] vedi il ciclo dei corpi */
       /* [7.611.0] il lucchetto dell'acrobazia: se un gesto ha appena dichiarato di possedere l'imbardata
          (entro 300 ms), il facing di corsa NON la tocca. E' il rimedio al ping-pong misurato col testimone
          sulla proprieta' — 22 scritture del gesto contro 21 di questa riga, alternate una a una. */
@@ -37228,7 +37231,7 @@ const S94=sr.current;let q94=S94._t1894;
           ball.position.y+=(_tgtY-ball.position.y)*Math.min(aDt*3,1);}
           if(!hlInNetFlashed&&ball.position.x>GOAL_LINE_X-0.05){hlInNetFlashed=true;contactFlashT=0;shakePow=0.15;}
           if(hlPostArcT>1.9){hlPostArcT=-1;hlPostArcType=null;hlInNetFlashed=false;}}
-        else if(hlPostArcType==="in_net_own"){/* [7.530.0 NO535] gemello speculare di in_net per la PROPRIA porta:
+        else if(hlPostArcType==="in_net_own"){sr.current._og3569=P.hlSitKey;/* [giro 3569] letto da _attesa32 *//* [7.530.0 NO535] gemello speculare di in_net per la PROPRIA porta:
           moto continuo oltre la linea (-48,6), convergenza NELLO specchio (z clampato ±3,35 sul verso del tiro),
           poi si assesta bassa nella rete. Finche' il canale vive, tiene la palla in rete: e' anche il tappo
           contro lo scrittore anonimo che la trascinava di lato (z 2,2→5,6 misurato). */
@@ -42135,11 +42138,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         /* [giro 3472 · PO-3699, rosso __CPM_NO_G3472, guardiano festa-libera-3472] NESSUN AVVERSARIO DAVANTI ALLA CAMERA DELLA FESTA. MISURATO (film a passo fisso, 14 scene di gol): la spinta attorno all'eroe
            (1414) li fa girare al largo, ma la camera gli gira attorno piu' vicino di loro: gi64 seme 52, un avversario a 9 u/s passa a 2,4 u dall'obiettivo e copre l'eroe. Chi si trova nel corridoio fra la camera
            (dov'e' e dove sara' fra un terzo di secondo) e l'eroe si ferma sul bordo, dalla parte in cui sta: largo quanto il quadro da vicino, poco piu' di un corpo da lontano. */
-        {const S=sr.current;S._esu3530=celebT>=0&&isResult;/* [giro 3530] letto da _attesa32: passato come argomento si era perso in un'unione (795) */if(!(celebT>=0&&isResult&&!P.ceremony&&!P.shootout))S._cc3472=null;else{const C=S._cc3472||(S._cc3472={x:camera.position.x,z:camera.position.z,vx:0,vz:0,s:new Map()}),dt=Math.max(aDt,0.001);
+        {const S=sr.current;S._esu3530=celebT>=0&&isResult;/* [giro 3530] letto da _attesa32: passato come argomento si era perso in un'unione (795) */if(!(celebT>=0&&isResult&&!P.ceremony&&!P.shootout))S._cc3472=null;else{const C=S._cc3472||(S._cc3472={x:camera.position.x,z:camera.position.z,vx:0,vz:0,s:new Map(),m:new Map(),n:0}),dt=Math.max(aDt,0.001);C.n++;
           let vx=(camera.position.x-C.x)/dt,vz=(camera.position.z-C.z)/dt;if(Math.hypot(vx,vz)>60){vx=vz=0;}C.vx+=(vx-C.vx)*Math.min(1,aDt*12);C.vz+=(vz-C.vz)*Math.min(1,aDt*12);C.x=camera.position.x;C.z=camera.position.z;
           if(!(typeof window!=='undefined'&&window.__CPM_NO_G3472))for(const f of [0.33,0]){const cx=C.x+C.vx*f,cz=C.z+C.vz*f,dx=hero.position.x-cx,dz=hero.position.z-cz,L=Math.hypot(dx,dz);if(L<2.5)continue;const ux=dx/L,uz=dz/L;
             for(let i=0;i<_players.length;i++){const pi=_players[i],q=all[i],m=pi&&pi.mesh;if(!m||!q||q.gk||m===hero)continue;const _co=q.team!=='away';/* il compagno che corre ad abbracciare gira al largo solo dall'obiettivo, poi arriva dall'eroe */const rx=m.position.x-cx,rz=m.position.z-cz,d=rx*ux+rz*uz,la=rz*ux-rx*uz;if(d<-0.5||d>(_co?Math.min(L-3,5):L-0.8))continue;
-              const need=d<5?0.6+0.23*Math.max(d,0):Math.max(1.1,1.75-(d-5)*0.16);let sg=C.s.get(m);if(!sg||la*sg<-0.35){sg=la>=0?1:-1;C.s.set(m,sg);}const g=Math.min(need-la*sg,14*aDt);if(g>0){m.position.x-=uz*sg*g;m.position.z+=ux*sg*g;}}}}}
+              const need=d<5?0.6+0.23*Math.max(d,0):Math.max(1.1,1.75-(d-5)*0.16);let sg=C.s.get(m);if(!sg||la*sg<-0.35){sg=la>=0?1:-1;C.s.set(m,sg);}const _r33=need-la*sg;if(typeof window!=='undefined'&&window.__CPM_NO_G3533){const g=Math.min(_r33,14*aDt);if(g>0){m.position.x-=uz*sg*g;m.position.z+=ux*sg*g;}}
+              else if(_r33>0){let M=C.m.get(m);if(!M)C.m.set(m,M={x:0,z:0,v:0,r:0,f:0,p:-1});if(M.f!==C.n){M.p=M.f===C.n-1?M.r:-1;}if(M.f!==C.n||_r33>M.r){M.r=_r33;M.f=C.n;M.x=-uz*sg;M.z=ux*sg;}}}}
+          /* [giro 3533 PO-3760, rosso __CPM_NO_G3533, guardiano inchiodati-2616] CHI SI SCOSTA PARTE E FRENA COME UNA PERSONA. MISURATO (partita vera seme 61, primo gol): un compagno fermo veniva spostato di 31 cm in un solo
+             fotogramma, da 0 a 9,3 u/s e di nuovo a 0. Ora la spinta sale di 140 u/s al secondo (tre fotogrammi) e cala di 90 avvicinandosi al bordo. */
+          C.m.forEach((M,m)=>{const w=M.f===C.n?Math.min(14,Math.sqrt(2*80*M.r)+(M.p<0?0:clamp(M.v+(M.r-M.p)/dt,0,9))):0;/* il secondo termine: quanto in fretta sta entrando da solo */M.v+=clamp(w-M.v,-90*aDt,140*aDt);if(M.v<0.02){M.v=0;return;}const g=M.v*aDt;m.position.x+=M.x*g;m.position.z+=M.z*g;});}}
         /* [giro 3529 · PO-3756, rosso __CPM_NO_G3529, guardiano testa-scoperta-3529] NEL COLPO DI TESTA IL MARCATORE NON COPRE L'EROE. MISURATO (gi6 seme 52): chi contrasta resta fermo 1,6 u dietro l'eroe, 0,57 u di
            lato; la camera girando se lo mette esattamente davanti proprio quando il pallone e' partito. Dal gesto all'esultanza chi sta fra camera ed eroe, vicino a lui, si scosta fino a 1,1 u di lato, a non piu' di 1,8 u/s. */
         if(isResult&&celebT<0&&P.hlType==='header'&&!P.hlDef&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3529)){const cx=camera.position.x,cz=camera.position.z,dx=hero.position.x-cx,dz=hero.position.z-cz,L=Math.hypot(dx,dz);
@@ -48886,6 +48893,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           }}
         for(const _a of glbAvatars)if(_a&&_a._k2832>0){const _r=_a.visualRoot||_a.root;if(_r&&_r.userData.giu1821)_gambeGiu1821(_r);}/* [giro 2832] prima della clip si tolgono le gambe del fotogramma scorso */
         for(let _ai=0;_ai<glbAvatars.length;_ai++){const _a=glbAvatars[_ai],_p=_a.proc,_gdx=_p.position.x-_a.lx,_gdz=_p.position.z-_a.lz,_gsp=Math.hypot(_gdx,_gdz);
+          /* [giro 3558 PO-3785, rosso __CPM_NO_G3558, guardiano giravolta-3558] NESSUNO FA UN GIRO SU SE STESSO PER VOLTARSI DI POCO. L'angolo del corpo si sommava a ogni voltata senza mai tornare dentro un giro (letti fino a
+             22 radianti); la formula del verso piu' breve ((t-y+3pi)%2pi)-pi, usata in decine di punti, oltre un giro da' il verso LUNGO: per voltarsi di 35 gradi il corpo ne faceva 325, quasi fermo sul posto. Si riporta
+             l'angolo dentro un giro: il disegno e' identico, cambia solo il numero. A gesto in corso solo se serve, perche' i gesti ricordano l'angolo di partenza. */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_OST3558&&isResult&&_a._o58!==P.hlSitKey){_a._o58=P.hlSitKey;_a.root.rotation.y+=4*Math.PI;}/* solo banco: due giri interi gia' sommati, il disegno non cambia */
+          {const _y58=_a.root.rotation.y,_m58=Math.abs(_y58);if((_m58>6||(_m58>3.5&&!_a._gName))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3558))_a.root.rotation.y=Math.atan2(Math.sin(_y58),Math.cos(_y58));}
           /* [7.999.7] TESTIMONE DEL PATTINAMENTO DEI PIEDI (sola lettura, acceso solo da __CPM_PIEDI_REC). Definizione da OmniControl
              (ICLR 2024): quota di fotogrammi in cui un piede a terra (sotto 5 cm) scivola oltre 2,5 cm. Tradotta in velocita' perche' qui
              i fotogrammi al secondo cambiano: piede a terra (dita sotto 6 cm) che scorre oltre 0,5 m/s (= 2,5 cm a 20 fps). Scala: altezza
@@ -50994,7 +51006,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
               if(!ok)break;if(!g)fu=Math.max(Math.max(-x0,x1,_l2205?-b0:0,_l2205?b1:0)/(t0*as),y1/t0,-y0/t0/0.76);
               /* quadro libero: |x| <= 0,86, y fra -0,70 e 0,55. Quando si apre il riquadro dell'esito la tela sale di 165 px (misurato a 412x915): cio' che si vede passa da [-0,76 · 1] a [-0,88 · 0,61]; dentro questa fascia porta ed eroe restano visibili prima e dopo */
               T=Math.max((x1-x0)/(2*0.86*as),(y1-y0)/1.25,t0/(_conta2178?2.2:1.35)/* [giro 2178] appena un avvicinamento */)/* [seconda stesura] se la regia lascia fuori un palo, l'eroe o il pallone (misurato: 11 fotogrammi su 14 nel tiro da vicino) si ricentra e, se serve, si allarga fino a 1,4 volte: vale piu' vedere tutto che stare stretti */;if(_l2205)T=Math.max(T,Math.max(b1-x0,x1-b0)/(1.77*as),(b1-b0)/(1.82*as));let cy=(y0+y1)/2+0.075*T,cx=(x0+x1)/2;if(_l2205){const h=T*as;cx=Math.max(Math.min(cx,x0+0.86*h,b0+0.91*h),x1-0.86*h,b1-0.91*h);}
-              {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
+              {const d=camera.getWorldDirection(Z7.v),h=Math.hypot(d.x,d.z)||1;Z7.v.set(d.x/h,0,d.z/h).transformDirection(camera.matrixWorldInverse);if(_og7&&!window.__CPM_NO_G3570)cy=(y0+y1)/2+0.13*T;/* [giro 3570 · PO-3797, rosso __CPM_NO_G3570, guardiano subito-quadro-3570] NEL GOL SUBITO PORTA ED EROE STANNO AL CENTRO DI CIO' CHE SI VEDE. Misurato (gi44): il limite sugli spalti, nato per i rigori, spingeva tutto in alto: traversa sotto il tabellino e meta' schermo di prato */else if(Z7.v.z<-0.1)cy=Math.min(cy,Z7.v.y/-Z7.v.z-0.7*T);}/* [scena3d-96 D8] sopra l'orizzonte al piu' il 15% del quadro: sui rigori il riquadro centrato mostrava il 21-28% di spalti */
               /* [giro 1804 PO-2031, rosso __CPM_NO_G1804, guardiano quadro-tiro-1804] SE NON CI STA TUTTO, RESTA L'EROE. MISURATO (gi77 finita sul palo): eroe e porta agli estremi, riquadro
                  piu' largo dell'apertura massima (1,4): centrandolo l'eroe usciva dal quadro per 0,9 s, tocco compreso. Ora il centro si sposta finche' l'eroe intero e' dentro; esce la porta. */
               if(_g1804){const Tc=Math.min(T,t0/0.7),mx=0.84*Tc*as;cx=Math.max(Math.min(cx,hv[0]+mx),hv[1]-mx);if(_l2205){const m5=0.91*Tc*as;cx=Math.max(Math.min(cx,b0+m5),b1-m5);}cy=Math.max(Math.min(cy,hv[2]+0.72*Tc),hv[3]-(window.__CPM_NO_G2493?0.8:0.8-0.45*clamp((Tc/t0-1)/0.1,0,1))*Tc);
