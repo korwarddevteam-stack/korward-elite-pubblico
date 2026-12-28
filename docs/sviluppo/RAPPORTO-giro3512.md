@@ -13,3 +13,5 @@
 | gi98 Tunnel in area | 10,0 u | 16,2 u |
 
 **Prova:** `distanza-tiro-2762`, misura «bordo della zona» (verde 0 su 83, rosso 24). La parte «scambio e tiro» usa otto scene che hanno lo scambio in tutti e due i bracci: 6 coppie, prima 2. Firme golden rigenerate perché le scene partono da un altro punto.
+
+**Altre prove riparate, soglie invariate.** `tiri-367`: leggeva il primo fotogramma già dietro la linea di fondo, fino a un metro più largo del punto vero; ora il punto d'uscita sta sulla retta fra i due fotogrammi (gi0: scarto dal bersaglio da 0,79 a 0,00). `parata-vicina-2712`: gi57 e gi60 non mostravano più il difetto nel braccio rosso (identico con i giri 3510-3512 spenti); sostituite con gi24 e gi25.
