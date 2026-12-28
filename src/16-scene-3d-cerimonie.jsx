@@ -1231,7 +1231,7 @@ function ZonaMista2048({avatarId=0,club=null,jName=null,eroe="",testate=[],scala
     const pav=new T.Mesh(new T.PlaneGeometry(pic?11:7.9,6.5),new T.MeshStandardMaterial({map:pT,roughness:pic?0.95:gra?0.25:0.42}));pav.rotation.x=-Math.PI/2;pav.position.set(0,0,0.5);scene.add(pav);
     /* ── il pannello: tessera chiara ripetuta, stemma vero (TeamBadge) e logo dello sponsor vero (lo stesso della maglia) ── */
     let stemma=null;const TW=512,TA=352;const tessera=g=>{g.fillStyle='#f7f8fa';g.fillRect(0,0,TW,TA);
-      if(stemma)g.drawImage(stemma,72,22,118,130);else{g.fillStyle=c1;g.beginPath();g.arc(131,88,50,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 34px '+FONT;g.fillText(String((club&&club.a)||'').slice(0,3).toUpperCase(),131,88);}
+      if(stemma)g.drawImage(stemma,72,22,118,130);else{g.fillStyle=c1;g.beginPath();g.arc(131,88,50,0,7);g.fill();g.fillStyle=_ink3334(c1,'#ffffff');g.textAlign='center';g.textBaseline='middle';g.font='900 34px '+FONT;g.fillText(String((club&&club.a)||'').slice(0,3).toUpperCase(),131,88);}
       const nm=nomeClub.toUpperCase();g.textAlign='center';g.textBaseline='middle';
       const sp=(x,y,w)=>{if(typeof _g1926==='function'&&_g1926()&&typeof disegnaMarchio1926==='function')disegnaMarchio1926(g,spons,x,y,w,false,'#f7f8fa');else{g.fillStyle='#1f2937';const f=fit(g,spons,w*0.8,42);g.font='700 italic '+f+'px '+FONT;g.fillText(spons,x,y);}};
       sp(384,88,232);g.fillStyle=cScr;const f=fit(g,nm,224,46);g.font='900 '+f+'px '+FONT;g.fillText(nm,384,264);sp(131,264,226);};
@@ -2281,6 +2281,8 @@ function _g2534(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2534);}
 /* [giro 3309 · PO-3536] LA SCRITTA SUL COLORE DEL CLUB SI LEGGE. Nomi e sigle nelle scene (sciarpa della firma, cartelli, striscioni, tappeti, scudi) erano scritti col secondo colore sopra il primo:
    49 club su 252 hanno i due colori quasi uguali per luminosita' (rosso su blu 1,4, bianco su celeste 1,8, blu su nero 2,9) e il nome spariva. Contrasto sotto 3 (soglia WCAG per le scritte grandi)
    = bianco o quasi nero, quello che stacca di piu'; sopra resta il colore del club. scala: il fondo scurito da un velo. Rosso __CPM_NO_G3309, guardiano scritte-club-3309. */
+/* [giro 3334 · PO-3561] scritte e pallini dello spogliatoio e della riunione leggibili con ogni colore del club. Rosso: window.__CPM_NO_G3334. */
+function _ink3334(fondo,testo,scala){try{if(window.__CPM_NO_G3334)return testo;}catch(_e){}return _ink3309(fondo,testo,scala);}
 function _ink3309(fondo,testo,scala){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3309)return testo;const lu=(h,s)=>{const m=/^#([0-9a-f]{6})$/i.exec(String(h));if(!m)return -1;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255].map(v=>{v=v*s/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}).reduce((a,v,i)=>a+v*[0.2126,0.7152,0.0722][i],0);},
   k=(a,b)=>(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05),f=lu(fondo,scala||1),t=lu(testo,1);if(f<0||t<0||k(f,t)>=3)return testo;return k(f,1)>=k(f,lu('#10151e',1))?'#ffffff':'#10151e';}catch(_e){return testo;}}
 function geoSciarpa2534(){const P=[],U=[],I=[],n=12,m=5;
@@ -12620,7 +12622,7 @@ function _spog1752(o){const {T,scene,homeHex,awayHex,posti,R,tela,bx,ag,L,B,sig,
   {const mu=scene.userData._dx1752;if(mu){const nm=String(o.nome||"").slice(0,22);const t=tela(1024,396,(g,w,h)=>{const y=h*0.64;if(pic||gra)_muro2415(g,w,h,{pic,homeHex,awayHex,passo:w/64,luce:0});else{g.fillStyle="#9aa2ae";g.fillRect(0,0,w,h);g.fillStyle="#8d6138";g.fillRect(0,y,w,h-y);
       for(let k=0;k<64;k++){g.fillStyle=(k%2)?"rgba(255,220,170,0.08)":"rgba(40,20,6,0.10)";g.fillRect(k*16,y,16,h);g.fillStyle="rgba(20,9,2,0.6)";g.fillRect(k*16,y,1.5,h);}}
       g.fillStyle=homeHex;g.fillRect(0,y-14,w,14);g.fillStyle=awayHex;g.fillRect(0,y-18,w,4);g.fillStyle="#23262c";g.fillRect(0,h-12,w,12);const q=g.createLinearGradient(0,h-60,0,h);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(0,0,0,0.5)");g.fillStyle=q;g.fillRect(0,h-60,w,60);
-      g.textAlign="center";g.textBaseline="middle";g.fillStyle=gra?"#f4f6f8":"#"+scuro.getHexString();if(gra){g.shadowColor=homeHex;g.shadowBlur=26;}g.font="900 92px 'Barlow Condensed',Arial,sans-serif";g.fillText("SEMPRE INSIEME",w/2,118,w-120);g.shadowBlur=0;g.fillStyle=gra?"#c3cad3":"#4a515c";g.font="700 40px 'Barlow Condensed',Arial,sans-serif";g.fillText(nm,w/2,188,w-200);});
+      g.textAlign="center";g.textBaseline="middle";g.fillStyle=gra?"#f4f6f8":_ink3334("#9aa2ae","#"+scuro.getHexString());if(gra){g.shadowColor=homeHex;g.shadowBlur=26;}g.font="900 92px 'Barlow Condensed',Arial,sans-serif";g.fillText("SEMPRE INSIEME",w/2,118,w-120);g.shadowBlur=0;g.fillStyle=gra?"#c3cad3":"#4a515c";g.font="700 40px 'Barlow Condensed',Arial,sans-serif";g.fillText(nm,w/2,188,w-200);});
     t.anisotropy=2;mu.material=new T.MeshLambertMaterial({map:t});W.muro=1;}}
   /* le ombre di contatto: sotto le panche, sotto gli armadietti, lungo i muri e intorno al tappeto, in una tela sola */
   {const S=40,X=x=>(x+6)*S,Z=z=>(z+4)*S;const t=tela(480,320,(g,w,h)=>{const f=(x0,z0,x1,z1,b,a)=>{g.save();g.shadowColor=`rgba(0,0,0,${a})`;g.shadowBlur=b*S;g.shadowOffsetX=4000;g.fillStyle="#000";g.fillRect(X(x0)-4000,Z(z0),(x1-x0)*S,(z1-z0)*S);g.restore();};
@@ -12687,7 +12689,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
       g.strokeStyle=awayHex;g.lineWidth=5;g.strokeRect(44,44,w-88,h-88);
       g.beginPath();g.arc(w/2,h/2-14,98,0,Math.PI*2);g.fillStyle="#"+scuro.getHexString();g.fill();g.lineWidth=10;g.stroke();g.beginPath();g.arc(w/2,h/2-14,80,0,Math.PI*2);g.lineWidth=3;g.stroke();
       g.fillStyle=_ink3309("#"+scuro.getHexString(),awayHex);g.textAlign="center";g.textBaseline="middle";g.font="900 74px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,h/2-10);
-      g.font="800 30px 'Barlow Condensed',Arial,sans-serif";if(nome)g.fillText(nome.slice(0,26),w/2,h-74,w-140);
+      g.font="800 30px 'Barlow Condensed',Arial,sans-serif";g.fillStyle=_ink3334(homeHex,g.fillStyle);if(nome)g.fillText(nome.slice(0,26),w/2,h-74,w-140);
       for(let k=0;k<5200;k++){const x=(k*97)%w,y=(k*61+k*k*3)%h,a=((k*29)%7)/100;g.fillStyle=(k%2)?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a+0.03})`;g.fillRect(x,y,1,2);}});
     const ta=new T.Mesh(new T.PlaneGeometry(4.0,2.5),new T.MeshStandardMaterial({map:t,roughness:1}));ta.rotation.x=-Math.PI/2;ta.position.set(0.15,0.014,-0.4);ag(ta);
     bx(4.04,0.012,2.54,L(0x23262c),0.15,0.006,-0.4);}
@@ -12715,14 +12717,14 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
     o.position.set(1.65,2.55,3.575);o.rotation.y=Math.PI;ag(o);
     if(!pic){bx(1.36,0.8,0.06,mNer,-4.15,1.85,3.56);const tv=new T.Mesh(new T.PlaneGeometry(1.26,0.7),new T.MeshBasicMaterial({map:tela(320,180,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,"#0f3a24");s.addColorStop(1,"#0a2617");g.fillStyle=s;g.fillRect(0,0,w,h);
       g.strokeStyle="rgba(255,255,255,0.5)";g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.beginPath();g.moveTo(w/2,14);g.lineTo(w/2,h-14);g.stroke();g.beginPath();g.arc(w/2,h/2,20,0,Math.PI*2);g.stroke();
-      g.fillStyle=homeHex;[[40,90],[85,45],[85,135],[100,90],[140,60],[140,120],[175,90],[205,40],[205,140],[240,90],[70,90]].forEach(q=>{g.beginPath();g.arc(q[0],q[1],7,0,Math.PI*2);g.fill();});
+      g.fillStyle=homeHex;[[40,90],[85,45],[85,135],[100,90],[140,60],[140,120],[175,90],[205,40],[205,140],[240,90],[70,90]].forEach(q=>{g.beginPath();g.arc(q[0],q[1],7,0,Math.PI*2);g.fill();if(!window.__CPM_NO_G3334){g.strokeStyle=_ink3334(homeHex,'#ffffff');g.stroke();}});
       g.fillStyle="#fff";g.font="700 14px Arial,sans-serif";g.fillText(sig.slice(0,3)+"  4-3-3",20,12);})}));tv.position.set(-4.15,1.85,3.525);tv.rotation.y=Math.PI;ag(tv);}
     bx(0.5,0.26,0.36,L(0x2f6db0),2.45,0.13,3.3);for(let a=0;a<3;a++)for(let b=0;b<2;b++){cy(0.04,0.04,0.2,8,L(0x9fd0e8),2.3+a*0.15,0.36,3.22+b*0.16);cy(0.018,0.018,0.03,6,L(0x2f6db0),2.3+a*0.15,0.475,3.22+b*0.16);}}
   /* sul muro del fianco, sopra i palloni: il quadro del club con il motto (prima era intonaco nudo) */
   {bx(0.05,1.0,1.36,mNer,-5.77,1.85,2.2);const q=new T.Mesh(new T.PlaneGeometry(1.26,0.9),new T.MeshLambertMaterial({map:tela(320,228,(g,w,h)=>{const s=g.createLinearGradient(0,0,w,h);s.addColorStop(0,homeHex);s.addColorStop(1,"#"+scuro.getHexString());g.fillStyle=s;g.fillRect(0,0,w,h);
       g.fillStyle="rgba(255,255,255,0.07)";for(let k=0;k<9;k++){g.beginPath();g.moveTo(k*44-40,h);g.lineTo(k*44+40,0);g.lineTo(k*44+58,0);g.lineTo(k*44-22,h);g.fill();}
       g.strokeStyle=awayHex;g.lineWidth=5;g.beginPath();g.arc(w/2,82,46,0,Math.PI*2);g.stroke();g.fillStyle=_ink3309(homeHex,awayHex,0.8);g.textAlign="center";g.textBaseline="middle";g.font="900 38px 'Barlow Condensed',Arial,sans-serif";g.fillText(sig.slice(0,3),w/2,84);
-      g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.fillText("UNA SQUADRA",w/2,160);g.font="700 20px 'Barlow Condensed',Arial,sans-serif";g.fillStyle="#ffffff";g.fillText("UN SOLO CUORE",w/2,192);})}));
+      g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.fillText("UNA SQUADRA",w/2,160);g.font="700 20px 'Barlow Condensed',Arial,sans-serif";g.fillStyle=_ink3334(homeHex,"#ffffff",0.72);g.fillText("UN SOLO CUORE",w/2,192);})}));
     q.position.set(-5.74,1.85,2.2);q.rotation.y=Math.PI/2;ag(q);}
   /* la sacca dei palloni e i coni, accanto alla panca del fianco */
   {const pt=_pallaTex1797(T)||tela(128,64,(g,w,h)=>{g.fillStyle="#f2f2ee";g.fillRect(0,0,w,h);g.fillStyle="#1d2026";for(let k=0;k<12;k++){const x=(k%6)*22+(k>5?11:0)+6,y=k>5?44:18;g.beginPath();for(let a=0;a<5;a++){const an=a*Math.PI*2/5;g.lineTo(x+Math.cos(an)*6,y+Math.sin(an)*6);}g.fill();}});
@@ -12848,7 +12850,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const tet=new T.Mesh(new T.BoxGeometry(1.06,0.05,0.5),mLeg);tet.position.set(0,2.1,0);gr.add(tet);const rip=new T.Mesh(new T.BoxGeometry(1.0,0.03,0.46),mLeg);rip.position.set(0,1.78,0);gr.add(rip);
       const gan=new T.Mesh(new T.CylinderGeometry(0.012,0.012,0.5,6),mGan);gan.rotation.z=Math.PI/2;gan.position.set(0,1.66,-0.05);gr.add(gan);
       const ti=titolari[i]||{},cn=_cognome854(ti.name);
-      const targa=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:tela(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=homeHex;g.fillRect(0,0,52,56);g.fillStyle="#fff";g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ti.num!=null?String(ti.num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px 'Barlow Condensed',Arial,sans-serif";g.fillText(cn.slice(0,13),62,30,186);})}));
+      const targa=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:tela(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=homeHex;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(homeHex,"#ffffff");g.font="900 30px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ti.num!=null?String(ti.num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px 'Barlow Condensed',Arial,sans-serif";g.fillText(cn.slice(0,13),62,30,186);})}));
       targa.position.set(0,2.27,0.26);gr.add(targa);G.targhe.push((ti.num!=null?ti.num+" ":"")+cn);
       if(SEDE.indexOf(i)<0&&ti.name!==undefined){/* il titolare non e' in quadro: la sua maglia e' appesa, girata col numero */
         const m=new T.Mesh(new T.PlaneGeometry(0.64,0.75),new T.MeshStandardMaterial({map:maglia(ti.num,ti.name),transparent:true,alphaTest:0.5,roughness:0.85,side:T.DoubleSide}));m.position.set(0,1.27,-0.02);m.rotation.x=0.03;m.userData.maglia1752=1;gr.add(m);
@@ -15050,6 +15052,10 @@ function stemmaTela1021(team,T,px,onOk){const c=document.createElement("canvas")
   g.fillStyle=col;g.beginPath();g.arc(px/2,px*0.55,px*0.44,0,Math.PI*2);g.fill();g.lineWidth=px*0.05;g.strokeStyle="rgba(255,255,255,0.85)";g.stroke();
   g.fillStyle="#fff";g.font="900 "+Math.round(px*0.28)+"px Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(ab,px/2,px*0.56);
   const t=new T.CanvasTexture(c);t.anisotropy=8;
+  /* [giro 3335 · PO-3562] LA SIGLA SI LEGGE ANCHE SULLE STRISCE: lo stesso disegno dello stemma sulle maglie (fascia scura dietro la sigla quando il club ha righe o fasce),
+     fatto subito sulla tela invece di passare da un'immagine. Gli altri club restano com'erano. Rosso window.__CPM_NO_G3335. */
+  if(team&&typeof _disegna1838==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3335)){try{const ri=_righe2455((team.id&&typeof kitPatternFor==='function'&&kitPatternFor(team))||'solid',true),k=px/100*0.9;
+    if(ri){g.clearRect(0,0,c.width,c.height);g.save();g.setTransform(k,0,0,k,px*0.05,px*0.055);_disegna1838(g,team,true);g.restore();if(onOk)setTimeout(()=>{t.needsUpdate=true;onOk();},0);return t;}}catch(_e){try{g.restore();}catch(_e2){}}}
   try{if(typeof TeamBadge!=='function'||!team||typeof ReactDOM==='undefined'||!ReactDOM.createRoot)return t;
     const d=document.createElement("div");d.style.cssText="position:fixed;left:-4000px;top:0;width:10px;height:10px;overflow:hidden;pointer-events:none;";document.body.appendChild(d);
     const r=ReactDOM.createRoot(d);r.render(React.createElement(TeamBadge,{team,size:px}));let n=0;
@@ -15371,7 +15377,7 @@ function _vista2416(g,w,h,lv,c1,c2,sigla,club,scena){const r=i=>{const a=Math.si
 /* il colore del club acceso: se e' troppo scuro per fare luce si prende il secondo */
 function _luce2416(T,a,b){const l=h=>{const c=new T.Color(h);return c.r*0.3+c.g*0.59+c.b*0.11;};const c=new T.Color(l(a)>0.12?a:l(b)>0.12?b:'#e2e8f0');const m=Math.max(c.r,c.g,c.b);if(m>0)c.multiplyScalar(1/m);return c.lerp(new T.Color(0xffffff),0.18);}
 /* la lavagna: bianca coi pennarelli nel piccolo, uno schermo acceso nel grande */
-function _lavagna2416(g,w,h,lv,c1){g.fillStyle=lv?'#0b1526':'#f3f5f5';g.fillRect(0,0,w,h);if(lv){for(let i=0;i<8;i++){g.fillStyle=i%2?'#123a2a':'#154532';g.fillRect(24+i*(w-48)/8,48,(w-48)/8+1,h-68);}g.fillStyle=c1;g.fillRect(0,0,w,34);g.fillStyle='#fff';g.font="800 22px 'Barlow Condensed',Arial";g.textAlign='left';g.textBaseline='middle';g.fillText('ANALISI AVVERSARIO',14,18);g.textAlign='right';g.fillText('4-3-3',w-14,18);}
+function _lavagna2416(g,w,h,lv,c1){g.fillStyle=lv?'#0b1526':'#f3f5f5';g.fillRect(0,0,w,h);if(lv){for(let i=0;i<8;i++){g.fillStyle=i%2?'#123a2a':'#154532';g.fillRect(24+i*(w-48)/8,48,(w-48)/8+1,h-68);}g.fillStyle=c1;g.fillRect(0,0,w,34);g.fillStyle=_ink3334(c1,'#ffffff');g.font="800 22px 'Barlow Condensed',Arial";g.textAlign='left';g.textBaseline='middle';g.fillText('ANALISI AVVERSARIO',14,18);g.textAlign='right';g.fillText('4-3-3',w-14,18);}
   const y0=lv?48:20,H=h-y0-20,Y=v=>y0+v*H;g.strokeStyle=lv?'rgba(235,245,255,0.8)':'#20303c';g.lineWidth=lv?2:3;g.strokeRect(24,y0,w-48,H);g.beginPath();g.moveTo(w/2,y0);g.lineTo(w/2,y0+H);g.stroke();g.beginPath();g.arc(w/2,Y(0.5),lv?34:38,0,7);g.stroke();g.strokeRect(24,Y(0.27),58,H*0.46);g.strokeRect(w-82,Y(0.27),58,H*0.46);
   const P=[[0.2,0.2],[0.2,0.42],[0.2,0.62],[0.2,0.84],[0.36,0.3],[0.36,0.7],[0.45,0.5],[0.6,0.18],[0.66,0.5],[0.6,0.82]],Q=[[0.78,0.26],[0.78,0.5],[0.78,0.76],[0.7,0.36]];
   P.forEach(([x,y])=>{if(lv){g.fillStyle=c1;g.beginPath();g.arc(x*w,Y(y),9,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();}else{g.strokeStyle='#1d4fa8';g.lineWidth=3.4;g.beginPath();g.arc(x*w,Y(y),8,0,7);g.stroke();}});
@@ -20708,7 +20714,7 @@ function stanza2809(c,rosa){const {T,scene,casa,due,club,stato}=c,H=(w,h,f)=>{co
     g.fillStyle="rgba(0,0,0,0.14)";for(const [x,y,w,h] of [[84,120,6,150],[104,170,5,110],[150,150,6,130],[174,110,5,160]])g.fillRect(x,y,w,h);})});
   posti.forEach((p,i)=>{const G=new T.Group(),q=rosa[i]||{};{const m=new T.Mesh(new T.PlaneGeometry(0.62,0.775),fel);m.position.set((_r1770(i+61)-0.5)*0.12,1.27,-0.02);m.rotation.set(0.03,0,(_r1770(i+71)-0.5)*0.05);m.userData.maglia1752=1;G.add(m);}G.position.set(p.x,0,p.z);G.rotation.y=p.ry;scene.add(G);bx(G,1.04,2.1,0.05,mDen,0,1.05,-0.24);for(const x of [-0.51,0.51])bx(G,0.04,2.1,0.5,mLeg,x,1.05,0);bx(G,1.06,0.05,0.5,mLeg,0,2.1,0);bx(G,1.0,0.03,0.46,mLeg,0,1.78,0);
     const num=q.jerseyNum,cn=typeof _cognome854==='function'?_cognome854(q.name||""):"";
-    const tg=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:H(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=casa;g.fillRect(0,0,52,56);g.fillStyle="#fff";g.font="900 30px "+F1;g.textAlign="center";g.textBaseline="middle";g.fillText(num!=null?String(num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px "+F1;g.fillText(cn.slice(0,13),62,30,186);})}));tg.position.set(0,2.27,0.26);G.add(tg);});
+    const tg=new T.Mesh(new T.PlaneGeometry(0.9,0.2),new T.MeshBasicMaterial({map:H(256,56,g=>{g.fillStyle="#16181d";g.fillRect(0,0,256,56);g.fillStyle=casa;g.fillRect(0,0,52,56);g.fillStyle=_ink3334(casa,"#ffffff");g.font="900 30px "+F1;g.textAlign="center";g.textBaseline="middle";g.fillText(num!=null?String(num):"",26,30);g.textAlign="left";g.fillStyle="#eceef2";g.font="700 26px "+F1;g.fillText(cn.slice(0,13),62,30,186);})}));tg.position.set(0,2.27,0.26);G.add(tg);});
   for(const [w,x,z,ry] of [[9.6,0,-2.35,0],[2.6,-5.1,-0.6,Math.PI/2]]){const G=new T.Group();G.position.set(x,0,z);G.rotation.y=ry;scene.add(G);bx(G,w,0.06,0.42,mLeg,0,0.42,0);for(const k of [-1,1])bx(G,0.06,0.4,0.36,mDen,k*(w/2-0.2),0.2,0);}
   const sm=Math.abs(hashStr(String((club&&club.id)||"x")+"|s854|lite")),R=n=>(((Math.imul((sm+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
   try{_spogliatoio1177({T,scene,homeHex:casa,awayHex:due,club,posti,SEDE:[],sf2:true,R,lv:typeof livello2413==='function'?livello2413(club):1});}catch(e){stato.errStanza=String(e&&e.message||e);}
