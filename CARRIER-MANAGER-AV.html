@@ -89728,6 +89728,19 @@ function _riposo3196(av,lati){const T=THREE,B=_ossa23(av);if(!B||!B.thigh_l||!B.
    del pollice alzato di mezzo palmo, dita dritte e aperte, nessuna ombra): sembravano sospese. Ora la mano e' in piano, le dita accostate si piegano un poco come in una mano a
    riposo, e il polso scende finche' la PELLE (vertici della mano disegnata, non le ossa) tocca il piano. Sotto, un'ombra di contatto morbida. Rosso __CPM_NO_G1882. */
 const _g1882=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1882);
+/* [giro 3480 · PO-3707] LA PELLE DELLA MANO SI CERCA SOLO DOVE STA LA MANO. Misurato (percorso vero, «Gioca vs» toccato subito, processore x8): dei ~49 s
+   dell'attesa «Si entra in campo» 1,7 s stavano in _posaMano1882 dei seduti in panchina, che per ogni mano chiama questa funzione fino a 16 volte (8 passi della posa,
+   poi 2 per dito in _polpastrelli3314) e ogni volta scorreva TUTTI i vertici del corpo per tenere quelli legati per almeno il 60% alle ossa della mano. Quali vertici
+   passano dipende solo da pesi e nomi delle ossa, che non cambiano: ora l'elenco si fa una volta per maglia e per gruppo d'ossa e si scorrono solo quelli, con gli
+   stessi conti nello stesso ordine (risultati identici cifra per cifra). Si calcolano anche solo le matrici delle ossa che servono. Rosso window.__CPM_NO_G3480,
+   testimone window.__CPM_W3480 {c chiamate, v vertici scorsi, s vertici saltati}, guardiano `npm run mani-3480`. */
+const _W3480={c:0,v:0,s:0};try{if(typeof window!=='undefined')window.__CPM_W3480=_W3480;}catch(_e){}
+function _g3480(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3480);}
+const _L3480=new WeakMap();
+function _lista3480(g,si,sw,ok,src){let M=_L3480.get(g);if(!M||M.si!==si||M.sw!==sw||M.vi!==si.version||M.vw!==sw.version){M={si,sw,vi:si.version,vw:sw.version,m:new Map()};_L3480.set(g,M);}
+  const k=src+'|'+ok.map(x=>x?1:0).join('');let L=M.m.get(k);if(L)return L;const I=[],U=new Set(),W=new THREE.Vector4(),J=new THREE.Vector4();
+  for(let i=0;i<si.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let j=0;j<4;j++)if(ok[h[j]])w+=q[j]/tot;if(!(w>=0.6))continue;I.push(i);for(let j=0;j<4;j++)if(q[j])U.add(h[j]);}
+  L={i:Int32Array.from(I),b:[...U]};M.m.set(k,L);return L;}
 /* pelle della mano: quota minima, quota media delle ultime falangi (y del mondo) e centro in pianta */
 /* [giro 3454 · PO-3681, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] I PUNTI DELLA MANO SI CERCANO UNA VOLTA. Per posare una mano si misura la sua pelle fino a
    16 volte, e ogni volta si ripassavano i pesi di tutti i punti del corpo per ritrovare quelli della mano: 0,2-0,4 s nello spogliatoio e nelle scene coi compagni seduti. L'elenco
@@ -89745,6 +89758,8 @@ function _pelle3454(av,l,re,ch,quota){const T=THREE,y=[],M=new T.Matrix4();let c
   if(!n)return null;const Y=Float64Array.from(y).sort();return {n,min:Y[0],q10:Y[Math.floor(n*0.1)],med:Y[n>>1],x:cx/n,z:cz/n};}
 function _pelleMano1882(av,l,pezzo,quota){if(!(typeof window!=='undefined'&&window.__CPM_NO_G3454))return _pelle3454(av,l,new RegExp('^('+(pezzo||'hand|index|middle|ring|pinky|thumb')+')(_0[1-3])?_'+l+'$'),(pezzo||'')+l+'|',quota);/* quota(x,z): superficie sotto la mano, se non e' un piano */const T=THREE,re=new RegExp('^('+(pezzo||'hand|index|middle|ring|pinky|thumb')+')(_0[1-3])?_'+l+'$'),v=new T.Vector3(),y=[];let cx=0,cz=0,n=0;av.updateMatrixWorld(true);
   av.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!o.skeleton)return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ps=g.attributes.position;if(!si||!sw)return;const ok=o.skeleton.bones.map(b=>re.test(b.name));if(!ok.some(Boolean))return;
+    if(_g3480()){const L=_lista3480(g,si,sw,ok,re.source);_W3480.c++;_W3480.v+=L.i.length;_W3480.s+=ps.count-L.i.length;if(!L.i.length)return;const B=[],a=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();for(const k of L.b)B[k]=new T.Matrix4().multiplyMatrices(o.skeleton.bones[k].matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix);
+      for(let x=0;x<L.i.length;x++){const i=L.i[x];J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(quota?v.y-quota(v.x,v.z):v.y);cx+=v.x;cz+=v.z;n++;}return;}/* [giro 3480] stessi vertici, stessi conti, nello stesso ordine */
     const B=o.skeleton.bones.map((b,k)=>new T.Matrix4().multiplyMatrices(b.matrixWorld,o.skeleton.boneInverses[k]).multiply(o.bindMatrix)),a=new T.Vector3(),W=new T.Vector4(),J=new T.Vector4();/* a mano: i pesi sono interi non normalizzati, boneTransform li prende com'erano */
     for(let i=0;i<ps.count;i++){J.fromBufferAttribute(si,i);W.fromBufferAttribute(sw,i);const q=[W.x,W.y,W.z,W.w],h=[J.x,J.y,J.z,J.w],tot=q[0]+q[1]+q[2]+q[3];let w=0;for(let k=0;k<4;k++)if(ok[h[k]])w+=q[k]/tot;if(!(w>=0.6))continue;v.set(0,0,0);for(let k=0;k<4;k++)if(q[k])v.addScaledVector(a.fromBufferAttribute(ps,i).applyMatrix4(B[h[k]]),q[k]/tot);y.push(quota?v.y-quota(v.x,v.z):v.y);cx+=v.x;cz+=v.z;n++;}});
   if(!n)return null;y.sort((a,b)=>a-b);return {n,min:y[0],q10:y[Math.floor(n*0.1)],med:y[n>>1],x:cx/n,z:cz/n};}
