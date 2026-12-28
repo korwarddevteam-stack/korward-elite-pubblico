@@ -36,3 +36,8 @@ Ora si ferma ad almeno 0,95 u, dalla sua parte: 0,97 e 0,96. Il tuffo vero si ri
 | portiere-lato-2867 | idem | sequenza provocata gi46, 3, 46, 97 |
 | portiere-702 | idem: il braccio rosso non mostrava piu' il difetto | zona di partenza di prima nei due bracci |
 | tiro-portiere-1621 | idem, piu' il difetto vero del 3566 | zona di prima, niente deviazione del difensore (il portiere spostato dalla prova finiva su di lui) |
+
+## Giro 3567 (PO-3794): due prove che su GitHub non riuscivano a misurare (solo prove)
+- `gesture-window` («sonda cieca»): aspettava secondi veri, e quattro delle otto scene di passaggio oggi sono tiri (triangoli, combinazioni).
+  Ora aspetta secondi di scena, usa otto passaggi veri e confronta la durata di ognuno con la sua distanza (verde 3 corse su 3; rosso `__CPM_NO512`, giocato insieme).
+- `tiri-367` (due tiri «non giudicati»): la rete d'attesa all'avvio era di 60 s veri, sul runner coi corpi in caricamento non bastava: 180 s.

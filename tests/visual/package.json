@@ -796,7 +796,7 @@
     "finisher-facing": "node finisher-facing-test.mjs",
     "taccuino-ai": "node taccuino-ai.mjs",
     "ball-attended": "node ball-attended-test.mjs",
-    "gesture-window": "node gesture-window-test.mjs",
+    "gesture-window": "node gesture-window-test.mjs && CPM_ROSSO=1 node gesture-window-test.mjs",
     "passaggio-795": "node passaggio-795-test.mjs",
     "tiro-801": "node tiro-801-test.mjs",
     "frozen-mate": "node frozen-mate-test.mjs",
