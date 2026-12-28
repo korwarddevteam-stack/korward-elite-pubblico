@@ -511,6 +511,7 @@
     "capelli-pubblico-3310": "node capelli-pubblico-3310.mjs",
     "mister-pronto-3331": "node mister-pronto-3331.mjs",
     "stessa-tuta-3332": "node stessa-tuta-3332.mjs",
+    "croce-3333": "node croce-3333.mjs",
     "budget-1631": "node budget-1631.mjs && CPM_ROSSO1631=1 CPM_COND1631=notte node budget-1631.mjs",
     "fluidita-1331": "node fluidita-1331.mjs && CPM_ROSSO1331=1 node fluidita-1331.mjs",
     "recupero-1418": "node recupero-1418.mjs && ! CPM_ROSSO1418=1 node recupero-1418.mjs",

@@ -17197,7 +17197,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(ch)):null;
         const av=corpoCG23(pkg,{shirt:'#eef2f5',shorts:'#dfe6eb',socks:'#eef2f5',altezza:1.72+((hashStr(ch)>>>0)%10)/100});
         if(av){const kitM={shirt:'#eef2f5',shorts:'#dfe6eb',socks:'#eef2f5',shoes:'#f4f4f4',pattern:'solid'};
-          try{if(K){K._applyHyperKit(av,kitM,null);if(K._vesti573)K._vesti573(av,'tuta',_g1902()?(tipo==='fisio'?{stile:'polo',shirt:'#eef1f4',c2:homeHex,pantaloni:'#26334a',scarpe:'#e9ecef'}:{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}):kitM);}}catch(_e){}
+          try{if(K){K._applyHyperKit(av,kitM,null);if(K._vesti573)K._vesti573(av,'tuta',_g1902()?(tipo==='fisio'?{stile:'polo',cura:1/* [giro 3333] */,shirt:'#eef1f4',c2:homeHex,pantaloni:'#26334a',scarpe:'#e9ecef'}:{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}):kitM);}}catch(_e){}
           try{if(ap)cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}
           if(tipo==='fisio'&&CORPO1879['infermeria-fisio'])av.userData.corpo1879='infermeria-fisio';/* [giro 3146] mani sotto la lampada: la loro taratura */
           const fg=(typeof figurina240==='function')?figurina240(av,ch,'infermeria','medico','giocatore'):null;if(!fg){try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
@@ -19384,7 +19384,7 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
       if(!P)try{amb.staff(aiuti(pkg,clip),cid);}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}
       else try{const pol={stile:'polo',shirt:L===1?'#59616b':casa,c2:L===1?'#7b848e':due,pantaloni:L===1?'#3b4046':'#1c2433',scarpe:'#e9ecef'};
         const a=persona(pkg,'staff-prep/'+cid+'/'+L,pol,1.80,-0.86,-0.72,0.12,0.1);if(a){reggi(a,L>1);G.push({av:a,mira:'eroe',alt:L>1?'eroe':'eroe'});}
-        if(L>=2){const cam2=L===3?{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}:{stile:'polo',shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'};const b=persona(pkg,'staff-medico/'+cid+'/visita',cam2,1.75,1.0,-0.95,0.12,0.1);if(b){if(L===3)try{_falda2053(b);}catch(_e){}reggi(b,true);G.push({av:b,mira:'schermo'});}}
+        if(L>=2){const cam2=L===3?{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}:{stile:'polo',cura:1/* [giro 3333] */,shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'};const b=persona(pkg,'staff-medico/'+cid+'/visita',cam2,1.75,1.0,-0.95,0.12,0.1);if(b){if(L===3)try{_falda2053(b);}catch(_e){}reggi(b,true);G.push({av:b,mira:'schermo'});}}
         if(L===3){const c=persona(pkg,'staff-analista/'+cid,{stile:'felpa',shirt:'#33415a',c2:casa,camicia:'#e8edf3',pantaloni:'#1f2937',scarpe:'#dcdcda'},1.77,-0.62,-2.02,-0.5,1.0,'seduto');if(c){const B=ossa(c);try{_seduto1710(c,B);}catch(_e){}c.updateMatrixWorld(true);const pv=B.pelvis.getWorldPosition(V());c.position.y+=0.55-pv.y;c.updateMatrixWorld(true);
           for(const l of ['l','r']){const s=l==='l'?1:-1;_mano1019(c,l,V(-0.62+s*0.15,0.835,-1.62),[-s*0.15,-0.1,1],[-s*1,0,0],[s*0.5,-0.8,-0.3],true);try{_ditaSF5(c.userData.nb1019,l);}catch(_e){}}G.push({av:c,mira:'tavolo',seduto:1});}}
       }catch(e){stato.errStaff=String(e&&e.message||e);}
