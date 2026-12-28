@@ -17032,11 +17032,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         {const _S5=sr.current;let _o5=_S5._o3255;if(!isResult||P.hlDef||celebT>=0||P.ceremony||P.shootout){if(_o5)_S5._o3255=null;}
           else{if(!_o5||_o5.k!==P.hlSitKey)_o5=_S5._o3255={k:P.hlSitKey,on:false,hx:hero.position.x,hz:hero.position.z,min:9};
             if(!_o5.on&&ballArcActive&&ballArcT>0.05&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>2)_o5.on=true;
+            /* [giro 3379 PO-3606, rosso __CPM_NO_G3379, guardiano compagno-largo-3379] LO STESSO MENTRE L'EROE PORTA PALLA DOPO UN DRIBBLING RIUSCITO, E I COMPAGNI RESTANO SUL LORO LATO. MISURATO (partita vera, seme 484 hl 2, «Finta e cambio di
+               passo»): un compagno correva dentro il corpo dell'eroe (0,05-1,2 u) da 1,1 a 2,7 s. La regola qui sopra partiva solo a pallone calciato. Il compagno affiancato (entro 4,5 u in lunghezza) resta a 2,4 u di lato, dalla parte in cui era: non taglia la strada. */
+            const _c79=_S5._ric92,_p79=!!(_c79&&_c79.d94&&_c79.m===hero)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3379);
             if(aDt>0){const _hu=(hero.position.x-_o5.hx)/aDt,_hw=(hero.position.z-_o5.hz)/aDt,_no5=typeof window!=='undefined'&&!!window.__CPM_NO_G3255;_o5.hx=hero.position.x;_o5.hz=hero.position.z;
               for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk))continue;let q=m._q3255;if(!q||q.k!==P.hlSitKey)q=m._q3255={k:P.hlSitKey,x:m.position.x,z:m.position.z,u:0,w:0,s:0};
                 const rx=m.position.x-hero.position.x,rz=m.position.z-hero.position.z,d=Math.hypot(rx,rz),vx=(m.position.x-q.x)/aDt-_hu,vz=(m.position.z-q.z)/aDt-_hw,w=Math.hypot(vx,vz);let tu=0,tw=0;
                 if(_o5.on&&d<_o5.min)_o5.min=d;
-                if(_o5.on&&!_no5&&d<9&&w<25){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
+                const _m79=_p79&&all[i]&&all[i].team==='home';if(_m79){if(Math.abs(rx)<4.5){if(!q.l79)q.l79=rz<0?-1:1;const manca=2.4-rz*q.l79;if(manca>0)tw=q.l79*Math.min(5,manca*6);}}else if((_o5.on||_p79)&&!_no5&&d<9&&w<25){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
                   if(tc>-0.02&&tc<0.8){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=1.3-la*q.s;if(manca>0){const t=Math.min(4,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
                   if(d<1.2&&d>0.01){const t=Math.min(4,(1.2-d)*12);tu+=rx/d*t;tw+=rz/d*t;}}
                 const du=tu-q.u,dw=tw-q.w,dl=Math.hypot(du,dw),a=20*aDt;if(dl>a){q.u+=du/dl*a;q.w+=dw/dl*a;}else{q.u=tu;q.w=tw;}

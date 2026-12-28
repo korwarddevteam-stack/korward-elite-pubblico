@@ -14,6 +14,6 @@
 
 **Guardiano** `npm run lancio-riparte-3378` (verde e rosso, circa 45 s).
 
-**Verdi:** lancio-riparte-3378, dopo-passaggio-3204, gamba-lancio-3262, gamba-passaggio-3295, passaggio-piedi-3253, campanile-vicino-3377, test:logic, mappa-unica.
+**Verdi:** lancio-riparte-3378, dopo-passaggio-3204, gamba-lancio-3262, gamba-passaggio-3295, passaggio-piedi-3253, campanile-vicino-3377, passaggi-576, test:logic, mappa-unica.
 
-**Non girati:** gate completo, partita-vera, passaggi-576 (circa 8 minuti).
+**Non girati:** gate completo, partita-vera.
