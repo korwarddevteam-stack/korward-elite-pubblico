@@ -171,7 +171,6 @@
     "mani-svelte-3454": "node mani-svelte-3454.mjs",
     "corpi-3491": "node pronta-3489.mjs --solo=N && CPM_ROSSO=3491 node pronta-3489.mjs --solo=N",
     "pezzi-3490": "CPM_LEGGE=45 node pronta-3441.mjs && CPM_ROSSO=3490 CPM_LEGGE=45 node pronta-3441.mjs",
-    "pronta-3523": "node pronta-3523.mjs",
     "pronta-3492": "node pronta-3492.mjs",
     "pronta-3489": "node pronta-3489.mjs && CPM_ROSSO=1 node pronta-3489.mjs",
     "discesa-mani-3488": "node discesa-mani-3488.mjs",
