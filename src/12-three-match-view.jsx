@@ -24196,6 +24196,12 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
                e il gesto durava fino a 1,7 s. Ora, passato il contatto e partito il corpo, la posa si scioglie. */
             if(_ai===0&&_want&&_a._gName===_want&&_a._gAct&&(_a._spS||0)>1.8&&!(typeof window!=='undefined'&&window.__CPM_NO_G3348)){const _q48=sr.current._post31,_c48=_a._gAct.getClip();
               if(_q48&&_q48.win===hero&&_q48.k===(propsRef.current&&propsRef.current.hlSitKey)&&/(contrasto|chiusura|anticipo|spalla|corto|allungo)582/.test(_c48.name||'')&&_a._gAct.time>_c48.duration*0.5)_a._via3348=_q48.k;}
+            /* [giro 3378 PO-3605, rosso __CPM_NO_G3378, guardiano lancio-riparte-3378] DOPO IL LANCIO SI RIPARTE QUANDO LA GAMBA E' SCESA. MISURATO (partita vera, seme 482 hl 2, «Lancio smarcante»): calcio a 0,45 s,
+               piede di nuovo a terra a 0,95, ma il gesto teneva il corpo fino a 1,35: l'eroe avanzava a 2,4 u/s quasi in piedi per 0,8 s e poi scattava a 8. Il passaggio corto si scioglie gia' 0,15 s dopo il calcio.
+               Ora la posa si scioglie appena il piede torna giu'; una volta per calcio. Il cross no: li' il corpo corre gia' a 5 u/s (banco gi16, gi84). */
+            if(_ai===0&&_a._via3378&&_want!=='longPass')_a._via3378=false;
+            if(_ai===0&&_want&&_a._gName===_want&&_a._gAct&&_want==='longPass'&&isResult&&!(ballArcActive&&ballArcT<0)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3378)&&/^lancio576/.test((_a._gAct.getClip()||{}).name||'')&&_a._gAct.time>0.88)_a._via3378=true;
+            if(_ai===0&&_a._via3378)_want=null;
             if(_ai===0&&_want&&_a._via3348!=null&&_a._via3348===(propsRef.current&&propsRef.current.hlSitKey)&&/^(tackle|allungo|contrasto|lunge)$/.test(_want))_want=null;/* [7.999.8] la caduta resta sull'ultima posa della clip finche' non tocca alla successiva: senza, fra inciampo e a terra l'eroe tornava in piedi */
             if(_ai===0)_a._fermo3349=!!(!actType&&sr.current._fnt39&&sr.current._fnt39.fermo&&sr.current._fnt39.k===(propsRef.current&&propsRef.current.hlSitKey));
             if(_ai===0&&_want==='doppio'&&_a._gName==='doppio'&&_a._gAct&&_a._fermo3349&&sr.current._h226&&sr.current._h226.on)_a._gAct.time=Math.min(_a._gAct.time,0.07);/* [giro 3349] finche' l'uomo non e' arrivato resta caricato, coi piedi a terra */
