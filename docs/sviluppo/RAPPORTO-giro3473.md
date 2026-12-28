@@ -56,3 +56,7 @@ Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata 
 - 17 sentinelle verdi su 17. Verdi anche tocchi-3473, pronta-3441, pronta-3442, vesti-1252, abiti-2975, abiti-3435, tuta-1106, parata-705, gala-3d, memoria-scene-3398, autista-3317,
   velo-3318, velo-2668, luce-1705. `memoria-2483`: parte B verde sulla correzione e rossa col braccio nuovo; parte A verde prima della correzione, non rifatta dopo.
 - `budget-1631` rosso su un punto solo, i file scaricati (35,4 MB contro 31,8). Questi giri non toccano `assets/`; la pagina cresce di 24 KB. Non rifatto sulla 792 da sola.
+- `memoria-2483` parte A rifatta sulla punta: verde.
+- `memoria-938`: tre partite senza passare dalla Home, 248 MB (tetto 400). Diceva rosso perche' pretendeva una scena sola, ma gia' all'avvio della 1ª partita ce ne sono 3 (due piccole, di
+  preparazione, non identificate per nome; a fine partita ne resta 1) e alla 3ª sono di nuovo 3, con gli stessi oggetti (13.354 e 13.368). Ora la 3ª non deve averne piu' della 1ª.
+  Il giudizio nuovo e' ricalcolato sui numeri della corsa, la prova intera non e' stata rifatta.
