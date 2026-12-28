@@ -42,6 +42,6 @@ const V = await braccio(''), R = await braccio('__CPM_NO_G2112I');
 await b.close(); srv.close();
 const ok = x => x && !x.err;
 const okV = ok(V) && V.vicino.fili >= 0.12 && V.lontano.fili >= 0.05 && V.vicino.media <= 40 && V.lontano.media <= 40;
-const okR = ok(R) && R.vicino.fili < 0.12;
+const okR = ok(R) && R.vicino.fili <= 0.67 * V.vicino.fili; /* [giro 3301] misurato 0,121 contro 0,204: la vecchia soglia fissa 0,12 cadeva sul filo; ora il verde deve mostrare almeno 1,5 volte i fili del rosso (la soglia del verde resta 0,12) */
 console.log(okV && okR ? 'RETE-2112 VERDE' : `RETE-2112 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);

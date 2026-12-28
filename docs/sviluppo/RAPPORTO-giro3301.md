@@ -28,3 +28,6 @@ Errori: pannello a 2,67 (parata) e 2,71 (fuori) nel rigore, 2,31 nella punizione
 | tiro-addosso-2031 | prova: il braccio rosso era coperto dal giro 2762 | spento anche quello |
 | gol-diversi-1977 | prova: misurava la camera mentre arriva | si misura da 1,35 s |
 | rigore-verso-2035 | prova: 60 s reali non bastano a macchina carica | tetto a 150 s, stesse soglie |
+| rete-2112 | prova: soglia fissa del rosso sul filo (0,121 contro 0,12) | il verde deve mostrare 1,5 volte i fili del rosso (0,204 contro 0,121) |
+
+Controllo completo sulla versione unita con la 781: PASS, impronta 00001505, 191 scene.
