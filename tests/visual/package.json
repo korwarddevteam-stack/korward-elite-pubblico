@@ -2825,6 +2825,7 @@
     "giravolta-3558": "node giravolta-3558.mjs",
     "subito-guardia-3569": "node subito-guardia-3569.mjs",
     "subito-quadro-3570": "node subito-quadro-3570.mjs",
+    "parata-tiratore-3571": "node parata-tiratore-3571.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
