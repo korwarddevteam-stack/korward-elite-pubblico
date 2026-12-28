@@ -5,7 +5,7 @@
    clip destre (kick~m, pass~m, penalty). Rosso: CPM_RED=1 accende __CPM_NO_PIEDE31 → torna il sorteggio → deve FALLIRE. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 const RED = process.env.CPM_RED === '1', N = +(process.env.CPM_N || 6);
-const PIEDE = { 'kick': 'L', 'kick~m': 'R', 'pass': 'L', 'pass~m': 'R', 'penalty': 'R', 'penalty~m': 'L', 'mx-kick-soccerball': 'L', 'mx-kick-soccerball-2': 'R' };
+const PIEDE = { 'kick': 'L', 'kick~m': 'R', 'pass': 'L', 'pass~m': 'R', 'pass3295': 'L', 'pass3295~m': 'R', 'corto576': 'L', 'corto576~m': 'R', 'penalty': 'R', 'penalty~m': 'L', 'mx-kick-soccerball': 'L', 'mx-kick-soccerball-2': 'R' };
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const err = []; const ok = (c, m) => { if (!c) err.push(m); console.log((c ? 'ok   ' : 'NO   ') + m); };
 for (const F of ['L', 'R']) {

@@ -25,7 +25,8 @@ async function giro(k, w, h, { senza = false, salta = false, grande = false } = 
   try {
     await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
     await p.waitForFunction(() => [...document.querySelectorAll('button')].some(x => x.offsetParent && /NUOVA CARRIERA/i.test(x.innerText || '')), null, { timeout: 90000 }); await sleep(1500);
-    if (rete.length) no(`file dell'apertura chiesti all'avvio: ${rete.map(r => r.f).join(', ')}`);
+    const presto = rete.filter(r => !/^copertina-/.test(r.f));/* [giro 2996] la copertina della schermata di caricamento sta nella stessa cartella e all'avvio ci vuole */
+    if (presto.length) no(`file dell'apertura chiesti all'avvio: ${presto.map(r => r.f).join(', ')}`);
     tappa = 'creazione'; await p.evaluate(() => [...document.querySelectorAll('button')].filter(x => x.offsetParent && /NUOVA CARRIERA/i.test(x.innerText || '')).pop().click());
     await p.waitForSelector('[data-cpm="crea-avanti-v2"]', { timeout: 30000 }); await sleep(2500);
     if (!rete.some(r => r.tappa === 'creazione' && r.f === 'apertura.mp4')) no('il filmato non viene chiesto mentre si crea il giocatore');
