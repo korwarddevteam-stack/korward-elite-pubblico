@@ -3416,6 +3416,12 @@ const getThisWeekMatchday=()=>{
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
   useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
+  /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
+  const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
+  const firma3489=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null,kf3489=firma3489?chiave3489(firma3489.club,firma3489.tipo,player):"";
+  useEffect(()=>{if(kf3489)return preparaPoi3489('firma',()=>stageFirma3489(firma3489.club,firma3489.tipo,player,null,null),kf3489);},[kf3489]);// eslint-disable-line
+  const dp3489=React.useMemo(()=>{try{if(!(screen==="dashboard"&&tab==="dashboard")||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&!d.f2588?d:null;}catch(_e){return null;}},[player,screen,tab,pres2588,salta163]),kp3489=dp3489&&!kf3489?chiavePres3489(dp3489,player):"";
+  useEffect(()=>{if(kp3489)return preparaPoi3489('presidente',()=><DiscorsoStage2588 dati={dp3489} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}))} mister={player.coach||null} trofei={player.trophies||null}/>,kp3489);},[kp3489]);// eslint-disable-line
   /* [giro 3442 · PO-3669] la serata di presentazione si prepara mentre si leggono i passi d'apertura che la precedono; dopo il ritiro e le scelte d'estate, che cambiano la squadra o
      hanno una scena loro. Se poi si cambia numero di maglia la firma cambia e si riprepara. Rosso __CPM_NO_G3442 */
   const firmaPres3442=()=>{try{return JSON.stringify([player.club&&player.club.id,player.season||1,player.proStatus,player.avatarId||0,player.jerseyNum||0,player.name,presBeats().map(b=>b&&b.n)]);}catch(_e){return '';}};
@@ -11610,7 +11616,7 @@ const getThisWeekMatchday=()=>{
           <Btn v="outline" fw onClick={_vai} style={{border:"1px solid "+TH.goldText,color:TH.text,fontWeight:800}}>🚪 Vai nello spogliatoio</Btn>
         </Card>);})()}
       {pres2588&&(()=>{const f=pres2588,fine=(come,k)=>{setPres2588(null);try{window.__CPM_FINE2588={come,k:k||null};}catch(_e){}setPlayer(p=>applica2588(p,f.dati,come,k));},io={club:player.club||null,avatarId:player.avatarId|0,heroNum:player.jerseyNum||10,heroName:player.name||"",compagni:f.rosa,mister:player.coach||null,trofei:player.trophies||null};
-        return f.dati.f2588?<Spogliatoio854 {...io} tipo="sconfitta" dopo={f.dati} onFine={come=>fine(come,null)}/>:<DiscorsoStage2588 {...io} dati={f.dati} onFine={fine}/>;})()}
+        return f.dati.f2588?<Spogliatoio854 {...io} tipo="sconfitta" dopo={f.dati} onFine={come=>fine(come,null)}/>:<ScenaPronta3441 k="presidente" firma={chiavePres3489(f.dati,player)}><DiscorsoStage2588 {...io} dati={f.dati} onFine={fine}/></ScenaPronta3441>;})()}
       {tab==="dashboard"&&(()=>{/* [PO-394] SALVI ALL'ULTIMA GIORNATA: riquadro in cima alla Home e festa nello spogliatoio (stessa strada del titolo, PO-387) */
         if(typeof lottaSalvezza394!=="function"||!_g394())return null;
         const sv=player.salv394;if(!sv||sv.s!==(player.season||1)||sv.festa)return null;
