@@ -2009,6 +2009,7 @@
     "nero-2756:rosso": "node nero-2756.mjs --rosso",
     "nero-3219": "node nero-3219.mjs",
     "tela-3279": "node tela-3279.mjs",
+    "abiti-3435": "node abiti-3435.mjs && (CPM_ROSSO=1 node abiti-3435.mjs; test $? -eq 1)",
     "ingresso-3283": "node ingresso-3283.mjs && CPM_ROSSO=1 node ingresso-3283.mjs",
     "ritmo-3281": "node ritmo-3281.mjs && CPM_ROSSO=1 node ritmo-3281.mjs",
     "crescita-2567": "node crescita-2567.mjs",
