@@ -24824,6 +24824,19 @@ const CHIAVI3295C=[
   {f:0.86,o:{thigh_r:{R:14,U:-26},calf_r:{R:-4},foot_r:{U:-22},spine_02:{R:-4},upperarm_l:{F:15},upperarm_r:{F:-10}}},
   {f:1.00,o:{thigh_r:{R:30,U:-26},calf_r:{R:-8},foot_r:{U:-20},spine_02:{R:-2},upperarm_l:{F:12},upperarm_r:{F:-8}}},
   {f:2.00,o:{thigh_r:{R:28,U:-20},calf_r:{R:-8},foot_r:{U:-14}}}];
+/* [giro 3296 PO-3523, rosso __CPM_NO_G3296, guardiano frustata-testa-3296] IL COLPO DI TESTA HA LA FRUSTATA. La clip `header` colpisce col busto
+   all'indietro (13 gradi), le braccia tese davanti e le gambe diritte, e dopo il colpo resta cosi'. Tabella sopra la stessa clip, fase 1 = contatto
+   (0,79 s, _TC342): la schiena si arca e le gambe si piegano dietro, il busto scatta in avanti sul pallone, le braccia si aprono e scendono. */
+const UH3296=0.79;
+const CHIAVI3296=[
+  {f:0.00},
+  {f:0.35,o:{upperarm_l:{R:-20,F:8},upperarm_r:{R:-20,F:-8}}},
+  {f:0.55,o:{thigh_l:{R:-4},thigh_r:{R:-5},calf_l:{R:-8},calf_r:{R:-12},upperarm_l:{R:-22,F:24},upperarm_r:{R:-22,F:-24}}},
+  {f:0.80,o:{spine_02:{R:10},head:{R:4},thigh_l:{R:-26},thigh_r:{R:-30},calf_l:{R:-42},calf_r:{R:-55},upperarm_l:{R:-20,F:40},upperarm_r:{R:-20,F:-40}}},
+  {f:1.00,o:{spine_02:{R:-24},head:{R:-6},thigh_l:{R:-6},thigh_r:{R:-12},calf_l:{R:-30},calf_r:{R:-45},upperarm_l:{R:-65,F:35},upperarm_r:{R:-65,F:-35}}},
+  {f:1.18,o:{spine_02:{R:-30},head:{R:-4},thigh_l:{R:10},thigh_r:{R:4},calf_l:{R:-18},calf_r:{R:-28},upperarm_l:{R:-85,F:28},upperarm_r:{R:-85,F:-28}}},
+  {f:1.50,o:{spine_02:{R:-12},upperarm_l:{R:-60,F:18},upperarm_r:{R:-60,F:-18}}},
+  {f:2.00,o:{spine_02:{R:-4},upperarm_l:{R:-25,F:6},upperarm_r:{R:-25,F:-6}}}];
 const PASSI576=(typeof window!=='undefined'&&window.__CPM_NO_G3295)?{shortPass:['corto576',CHIAVI576C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]}:{pass:['pass3295',CHIAVI3295P],shortPass:['corto576',CHIAVI3295C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]};
 const UC576={pass:0.96,strike:0.33};/* contatto della base: `pass` CONTATTO_CLIP u 0,96 · tiro in corsa _C34 0,43 s su 1,30 */
 function _fasi576(K,uc){return K.map(c=>({u:c.f<=1?c.f*uc:uc+(c.f-1)*(1-uc),o:c.o}));}
@@ -30994,6 +31007,9 @@ function ThreeMatchView(props){
         /* [giro 587 PO-759] la rabona: tabella CHIAVI587 con la funzione dei passaggi (_passo576) su `pass` (sinistro) e `pass~m` (destro), come il cross
            del giro 576; il piede dell'eroe sceglie fra le due (_PIEDE_CLIP31). Senza le basi o col rosso __CPM_NO_G587 non c'e' (la variante torna al cross). */
         yield 1;out.rabona=null;yield 1;if(av._gVar&&_mxG2167.length&&!(typeof window!=='undefined'&&window.__CPM_NO_G587)){try{const _pb=_clip1(map.pass),_pm=_mxG2167.find(x=>x&&x.name==='pass~m');if(_pb&&_pm){const _rt=av.mx.getRoot();if(!_pb._rb587)_pb._rb587={L:_rabona587(_pb,_rt,-1),R:_rabona587(_pm,_rt,1)};const _mk587=c=>{if(!c)return null;const a=av.mx.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.setEffectiveWeight(0);return a;};const aL=_mk587(_pb._rb587.L),aR=_mk587(_pb._rb587.R);if(aL&&aR){out.rabona=aL;av._gVar.rabona=[aL,aR];}}}catch(_e587){}}
+        /* [giro 3296 PO-3523] il colpo di testa con la frustata, sopra la stessa clip (una volta per clip di base) */
+        yield 1;if(out.header&&!(typeof window!=='undefined'&&window.__CPM_NO_G3296)){try{const _hb=_clip1(map.header);if(_hb&&_hb.duration>UH3296){if(!_hb._te3296)_hb._te3296=_passo576(_hb,av.mx.getRoot(),1,'testa3296',CHIAVI3296,UH3296/_hb.duration);const c=_hb._te3296;
+          if(c){const a=av.mx.clipAction(c);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.setEffectiveWeight(0);out.header=a;}}}catch(_e3296){}}
         yield 1;try{const M=(window.__CPM_MKG23=window.__CPM_MKG23||{chiamate:0,conVarianti:0,clip:0});M.chiamate++;M.clip=_mxG2167.length;if(av._gVar&&Object.keys(av._gVar).length)M.conVarianti++;}catch(_e){}};
       /* [giro 1550 · PO-1777] la preparazione dei gesti di un corpo e' un generatore: fra un blocco e l'altro (yield) _drena720a puo' cedere il filo al tocco. Qui la forma di sempre, tutto in un colpo: stessi passi, stesso ordine, stesso risultato. */
       const _mkGestures=(av,map)=>{const _g=_mkGesturesG1550(av,map);let _r=_g.next();while(!_r.done)_r=_g.next();return _r.value;};
