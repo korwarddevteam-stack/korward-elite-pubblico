@@ -1465,6 +1465,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
 | PO-3522 | 27/12 | giro 3295: passaggi: la gamba carica e colpisce | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3528 | 27/12 | giro 3301: tabellone del rigore e della punizione sincronizzato col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3508 | 28/12 | giro 3281: in carriera i minuti corrono veloci fino al primo highlight (Antonio 28/12, scheda «Sì, veloci fino al primo») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3568-3569 | 28/12 | giri 3341-3342: conferenza d'apertura e partenza del pullman per il ritiro in 3D (Antonio 28/12 «perfetto!») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3550 | 28/12 | giro 3323: abbraccio allo scambio di maglia, mezzo passo e gomiti piegati (Antonio 28/12 «ok!») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3616 e PO-3622 | 28/12 | giri 3389 e 3395: padre e figlio per mano nell'addio; mano del presidente sulla spalla alla firma; 18 controlli del treno grande riparati | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3629 | 28/12 | giro 3402: il compagno vicino si scansa quando l'eroe fa la finta e parte | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
 | PO-3602-3606 e PO-3627-3628 | 28/12 | giri 3375-3379 e 3400-3401: finte e velo a un piede a terra, pallone alto che scende con calma, lancio e chiusura vinta che ripartono, camera che tiene l'eroe nello schermo | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
 | PO-3592-3593 | 28/12 | giri 3365-3366: nessuno scatto o sterzata di colpo in partita, chi va sul pallone resta largo dal portiere | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
 | PO-3585-3586 e PO-3612-3615 | 28/12 | giri 3358-3359 e 3385-3388: mano sulla spalla, bouquet, fisioterapista che tocca la gamba, valigia, maniche chiuse, occhi e sopracciglia dei bambini | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
