@@ -17215,7 +17215,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(I.s20){const e=Math.max(aDt,1e-3),kv=Math.min(aDt*8,1);I.vx+=((wx-I.px)/e-I.vx)*kv;I.vz+=((wz-I.pz)/e-I.vz)*kv;I.px=wx;I.pz=wz;
                   const bx0=ball.position.x,bz0=ball.position.z,hx0=hero.position.x-bx0,hz0=hero.position.z-bz0,hl0=Math.hypot(hx0,hz0)||1,sp=Math.hypot(I.vx,I.vz);if(!I.c&&Math.hypot(wx-bx0,wz-bz0)<1.3&&sp>1.5&&!ballArcActive&&!oppActType&&(I.t20=(I.t20||0)+aDt)>0.12)I.c=1;/* raccolto davvero, non il tocco che glielo toglie */
                   if(!I.c){const k0=Math.min(hl0,1.2),g0=hl0<1.2?0.2:0;tx=bx0+hx0/hl0*k0+(hero._hvx||0)*g0;tz=bz0+hz0/hl0*k0+(hero._hvz||0)*g0;}/* si avvicina soltanto: a pallone ancora vicino frena, non arretra */
-                  else{if(sp>1){I.ux=I.vx/sp;I.uz=I.vz/sp;}const ux=I.ux||0,uz=I.uz||0;if(!I.l)I.l=(-dx*-uz+-dz*ux)<0?-1:1;tx=wx-ux*1.6-uz*I.l*0.7;tz=wz-uz*1.6+ux*I.l*0.7;}
+                  else{if(sp>1){I.ux=I.vx/sp;I.uz=I.vz/sp;}const ux=I.ux||0,uz=I.uz||0;if(!I.l)I.l=(-dx*-uz+-dz*ux)<0?-1:1;const p83=(typeof window!=='undefined'&&window.__CPM_NO_G3483)?0:0.5*Math.min(sp,8);/* [giro 3483] l'eroe punta dove l'altro sara' fra mezzo secondo: scatta insieme a lui */tx=wx-ux*(1.6-p83)-uz*I.l*0.7;tz=wz-uz*(1.6-p83)+ux*I.l*0.7;}
                   const qx=tx-I.x0,qz=tz-I.z0,ql=Math.hypot(qx,qz);if(ql>12){tx=I.x0+qx/ql*12;tz=I.z0+qz/ql*12;}}
                 I.tx=tx;I.tz=tz;I.n++;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_G2322={k:String(I.k),n:I.n,corsa:+Math.hypot(hero.position.x-I.x0,hero.position.z-I.z0).toFixed(2),d:+Math.hypot(dx,dz).toFixed(2)};}catch(_e){}}}}
             else if(S22._ins2322&&!isResult)S22._ins2322=null;}
@@ -18699,14 +18699,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(_a98>0.05){_q.vx=_ax98/_a98;_q.vz=_az98/_a98;}else{_q.vx=_nx98;_q.vz=_nz98;}
                 if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{const _W98=(window.__CPM_G1598=window.__CPM_G1598||{});const _e98=(_W98[String(_q.k)]=_W98[String(_q.k)]||{min:99,sd:0});const _d98=Math.hypot(_ex98,_ez98);if(_d98<_e98.min)_e98.min=+_d98.toFixed(2);_e98.sd=_q.sd98||0;}catch(_e){}}}
               const _run=Math.hypot(_pc415.position.x-_q.p0x,_pc415.position.z-_q.p0z);
-              if(!_q.f&&(_run>=8||_q.t>3.5)){_q.f=1;_q.fx=_pc415.position.x;_q.fz=_pc415.position.z;}
-              let _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*3,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*3,-31,31);
+              /* [giro 3483 PO-3710, rosso __CPM_NO_G3483] CHI TI RUBA IL PALLONE SCAPPA VIA. MISURATO (partita vera, seme 500 hl 5): se ne andava a 3,4 u/s, a passeggio, perche' puntava un posto solo 3 u avanti e rallentava per arrivarci; l'eroe che lo rincorre restava quasi fermo. Ora punta 7 u avanti e corre fino a 14 u. */
+              const _i83=sr.current._ins2322,_v83=!!(_i83&&_i83.s20&&_i83.k===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G3483)),_av83=_v83?7:3;
+              if(!_q.f&&(_run>=(_v83?14:8)||_q.t>3.5)){_q.f=1;_q.fx=_pc415.position.x;_q.fz=_pc415.position.z;}
+              let _tx=_q.f?_q.fx:clamp(_pc415.position.x+_q.vx*_av83,-47,47),_tz=_q.f?_q.fz:clamp(_pc415.position.z+_q.vz*_av83,-31,31);
               if(!_q.f&&_q.aq98){_tx=clamp(_q.aq98.x,-47,47);_tz=clamp(_q.aq98.z,-31,31);}/* [giro 1598] finche' l'eroe e' davanti il corpo corre al punto a lato di lui, non 3 u avanti: la corsa di prima non lo trascina piu' addosso */
-              if(!_q.f)animOne(_pc415,_tx,_tz,aDt,ak,_tx,_tz);
+              const _x83=_v83&&_q.e83?_q.e83[0]:_pc415.position.x,_z83=_v83&&_q.e83?_q.e83[1]:_pc415.position.z;if(!_q.f)animOne(_pc415,_tx,_tz,aDt,ak,_tx,_tz);
               /* [giro 2728] il corpo curva in ritardo sul punto a lato e poteva sfiorare l'eroe a 1,1-1,3 u: sotto 2,1 u la corsa si apre da quel lato, al massimo 8 u/s */
               if(!_q.f&&hero&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2728||window.__CPM_NO_G1598))){const _rx28=_pc415.position.x-hero.position.x,_rz28=_pc415.position.z-hero.position.z,_d28=Math.hypot(_rx28,_rz28);
                 /* [giro 3420] se e' l'eroe a tornargli addosso dopo la finta persa, basta la larghezza di due corpi e senza strappi: a 8 u/s il pallone al piede scattava a 12 u/s */const _i20=sr.current._ins2322,_v20=!!(_i20&&_i20.s20&&_i20.k===P.hlSitKey),_m28=_v20?1.2:2.1;if(_d28<_m28&&_d28>1e-3){const _s28=Math.min(_m28-_d28,(_v20?2.5:8)*aDt);_pc415.position.x+=_rx28/_d28*_s28;_pc415.position.z+=_rz28/_d28*_s28;}}
               if(!_q.f&&_q.gk65){const _rx=_pc415.position.x-_q.gk65.x,_rz=_pc415.position.z-_q.gk65.z,_d=Math.hypot(_rx,_rz);if(_d<1.5&&_d>1e-3){const _s=Math.min(1.5-_d,8*aDt);_pc415.position.x+=_rx/_d*_s;_pc415.position.z+=_rz/_d*_s;}}/* [giro 3365] */
+              if(_v83&&!_q.f){const _dx=_pc415.position.x-_x83,_dz=_pc415.position.z-_z83,_d=Math.hypot(_dx,_dz),_m=7.5*aDt;if(_d>_m&&_d>1e-4){_pc415.position.x=_x83+_dx/_d*_m;_pc415.position.z=_z83+_dz/_d*_m;}_q.e83=[_pc415.position.x,_pc415.position.z];}/* [giro 3483] col pallone al piede non oltre 7,5 u/s, spinte degli altri corpi comprese (si conta dal fotogramma prima) */
               {const _o=Math.hypot(_q.ox,_q.oz);if(_o>1e-4){const _k=Math.max(0,_o-6*aDt)/_o;_q.ox*=_k;_q.oz*=_k;}}
               ball.position.x=_pc415.position.x+_q.vx*0.6+_q.ox;ball.position.z=_pc415.position.z+_q.vz*0.6+_q.oz;
               if((sr.current._ws524=63)&&sr.current._bj0){sr.current._bj0.src='raccoglitore1263';sr.current._bj0.srcs.push('raccoglitore1263');}
