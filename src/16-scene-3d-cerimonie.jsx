@@ -18819,8 +18819,14 @@ const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si
 const _g3489=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3489);
 function chiave3489(club,tipo,p){return JSON.stringify([tipo,club&&(club.id||club.n),p&&p.name,p&&p.avatarId||0,p&&p.jerseyNum||0,(p&&p.trophies||[]).length]);}
 function stageFirma3489(club,tipo,p,onNero,onFase){return <FirmaStage1019 club={club} tipo={tipo} nome={p.name||""} avatarId={p.avatarId||0} heroNum={p.jerseyNum||0} onNero={onNero} onFase={onFase} trofei={p.trophies||null}/>;}
+/* [giro 3526] una scena 3D che si sta guardando non deve dividere il processore con una che si prepara: si aspetta che finisca, e se un'altra e' gia' in attesa si riprova dopo */
+function _davanti3526(){try{for(const c of document.querySelectorAll('canvas'))if(!c.closest('[data-pronta3441="attesa"]')){const r=c.getBoundingClientRect();if(r.width>innerWidth*0.6&&r.height>innerHeight*0.5)return true;}}catch(_e){}return false;}
 /* prepara quando la schermata e' calma; torna la funzione che annulla, e che smonta la scena se nessuno l'ha aperta */
-function preparaPoi3489(k,elemento,firma,subito){if(!_g3489())return undefined;const f=()=>{if(!_dietro3441())preparaScena3441(k,elemento(),firma);},via=subito?(f(),()=>{}):dopoVelo3441(f);return()=>{via();const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
+function preparaPoi3489(k,elemento,firma,subito){if(!_g3489())return undefined;let iv=0,mia=null;const f=()=>{if(!window.__CPM_NO_G3526&&k!=='zona'){const z=_PR3441.get('zona');if(z&&!z.preso)buttaScena3441('zona');}/* anche l'ufficio passa davanti all'intervista */if(!_dietro3441())preparaScena3441(k,elemento(),firma);},
+  /* [giro 3526] una scena per volta: chi ha una card da toccare sulla Home (presidente, festa, firma) passa davanti all'intervista della settimana, che riprende quando il posto si libera */
+  libero=()=>{for(const[q,P]of _PR3441)if(!P.preso&&(k==='zona'||q!=='zona'))return false;return !_davanti3526();},
+  h=()=>{if(mia&&mia.preso){clearInterval(iv);return;}const Q=_PR3441.get(k);if(Q){if(!Q.preso)mia=Q;return;}if(libero()&&preparaScena3441(k,elemento(),firma))mia=_PR3441.get(k);},
+  g=()=>{if(window.__CPM_NO_G3526){f();return;}h();iv=setInterval(h,700);},via=subito?(f(),()=>{}):dopoVelo3441(g);return()=>{via();clearInterval(iv);const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
 /* [giro 3525 · PO-3752, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA FESTA CON LA SQUADRA E' PRONTA QUANDO SI TOCCA. Il riquadro del titolo, della promozione o
    della salvezza resta sulla Home finche' non si festeggia: lo spogliatoio in festa si monta intanto dietro, senza musica e con l'orologio fermo. Rosso __CPM_NO_G3525. */
 function festa3525(p){try{if(typeof THREE==='undefined'||!_g387()||(typeof window!=='undefined'&&window.__CPM_NO_G3525)||(_CPM_TEST&&!window.__CPM_FESTA387))return null;const s=p.season||1,mi=p.coach||null,tc=titleClinchedNow(p);let f=null;
@@ -18830,6 +18836,9 @@ function festa3525(p){try{if(typeof THREE==='undefined'||!_g387()||(typeof windo
 function rosaFesta3525(p){return (generateTeamRoster(p.club||{},p.season||1)||[]).filter(x=>x&&x.name&&x.name!==p.name);}
 function firmaFesta3525(o,p){return JSON.stringify([o.festa.tipo,o.festa.etichetta,o.festa.seme,p.club&&p.club.id,p.jerseyNum||10,p.avatarId|0,p.name,o.mister&&o.mister.name,(p.trophies||[]).length,o.rosa.slice(0,8).map(x=>x.name)]);}
 function stageFesta3525(o,p,onFine){return <Spogliatoio854 trofei={p.trophies||null} tipo="festa" festa={o.festa} club={p.club||null} avatarId={p.avatarId|0} heroNum={p.jerseyNum||10} heroName={p.name||""} compagni={o.rosa} mister={o.mister} onFine={onFine}/>;}
+/* [giro 3526 · PO-3753] anche il conforto nei momenti neri (il presidente entra nello spogliatoio) si prepara mentre la sua card sta sulla Home. Rosso __CPM_NO_G3526 */
+function stagePres3526(d,p,rosa,fine){const io={club:p.club||null,avatarId:p.avatarId|0,heroNum:p.jerseyNum||10,heroName:p.name||"",compagni:rosa,mister:p.coach||null,trofei:p.trophies||null};
+  return d.f2588?<Spogliatoio854 {...io} tipo="sconfitta" dopo={d} onFine={fine?come=>fine(come,null):null}/>:<DiscorsoStage2588 {...io} dati={d} onFine={fine}/>;}
 function FirmaScena1019({firma,player,onFine}){
   useTema2696(firma?"presidente":null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');

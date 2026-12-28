@@ -174,7 +174,7 @@
     "pronta-3492": "node pronta-3492.mjs",
     "pronta-3524": "node pronta-3524.mjs",
     "pronta-3525": "node pronta-3525.mjs && CPM_ROSSO=1 node pronta-3525.mjs",
-    "pronta-3489": "node pronta-3489.mjs && CPM_ROSSO=1 node pronta-3489.mjs",
+    "pronta-3489": "node pronta-3489.mjs && CPM_ROSSO=1 node pronta-3489.mjs && CPM_ROSSO=3526 node pronta-3489.mjs --solo=K",
     "discesa-mani-3488": "node discesa-mani-3488.mjs",
     "persone-svelte-3453": "node persone-svelte-3453.mjs",
     "calze-svelte-3452": "node calze-svelte-3452.mjs",
