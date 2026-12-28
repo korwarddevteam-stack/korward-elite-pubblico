@@ -39283,6 +39283,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   let _c=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];const _c0=_c;_c+=(g.dur||0)/_durT;g.before={...g.before,[id]:[_sx+(_ex-_sx)*_c0,_sy+(_ey-_sy)*_c0]};g.after={...g.after,[id]:[_sx+(_ex-_sx)*_c,_sy+(_ey-_sy)*_c]};}});
                 sr.current._g364={k:P.hlSitKey,fin:_fin,due:_due,tw:_tw,t2:_t2,sg:_G.sg,fase:null,set:_set,cw:[G2X(_G.xC),G2Z(_G.yW)]};}
             }catch(_e364){}}
+            /* [giro 3404 PO-3631, rosso __CPM_NO_G3404, guardiano pallone-piede-3404] IL LANCIO GIA' ARRIVATO NON SI RIGIOCA. «Conclusione di prima» (partite vere, semi 489 e 490 hl 7): il pallone e'
+               gia' fra i piedi dell'eroe, ma il primo tratto e' il lancio del compagno verso un punto 2,6 u piu' avanti (oltre la soglia dei tratti gia' avvenuti, 2,4 u): il pallone faceva un saltello di
+               0,6 u da solo, prima che l'eroe si muovesse. Ora quel tratto e' una conduzione dell'eroe: stessa corsa, stessa durata, pallone ai piedi. */
+            if(tlBuildN>1&&tlSeg[0].kind==='through'&&tlSeg[0].fromId!=='HERO'&&tlSeg[1].toId==='HERO'&&hero&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3404)&&ball.position.y<0.6&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<1.2){
+              const g=tlSeg[0],_pr=[hero.position.x+50,hero.position.z/0.68+50],_ar=(g.after&&g.after.HERO)||g.to;
+              tlSeg=[{...g,g3404:1,kind:'carry',fromId:'HERO',toId:'HERO',from:_pr,to:_ar},{...tlSeg[1],fromId:'HERO',from:_ar},...tlSeg.slice(2)];}
             /* [giro 2542 PO-2769, rosso __CPM_NO_G2542, guardiano tiro-diretto-2542] CHI HA IL PALLONE E SCEGLIE IL TIRO, TIRA. La costruzione del tiro passa da un
                compagno (appoggio e ritorno), ma l'uomo vero puo' essere a 20-30 u alle spalle, fuori quadro. MISURATO su «Ricevi fra le linee» → «Tiro da fuori»: il pallone
                tornava indietro di 17-28 u verso nessuno e poi rientrava, prima di un tiro da x 37 invece che da dove si era scelto. Se l'uomo dello scambio e' oltre
@@ -42288,7 +42294,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(!(typeof window!=='undefined'&&window.__CPM_NO_G3200)){
                   const _v85=_cdU0229/Math.max(aDt,1e-3),_n85=sr.current._n798;let q=_hm._q3200;
                   if(!q||q.f<_n85-1){const ox=(sr.current._f103x!=null?sr.current._f103x:ball.position.x)-_hm.position.x,oz=(sr.current._f103z!=null?sr.current._f103z:ball.position.z)-_hm.position.z,od=Math.hypot(ox,oz);
-                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};}
+                    q=_hm._q3200={f:_n85,v:0,tc:0,e:od<2.2&&od>0.05?0:1,d0:clamp(od,0.4,2.2),a0:Math.atan2(oz,ox)};
+                    if(sg.g3404&&od<0.4){q.e=0;q.d0=od;if(od<=0.15)q.a0=_thN382;}}/* [giro 3404] pallone proprio sotto il corpo: parte da li', non da 0,7 u piu' avanti */
                   q.f=_n85;q.v+=(Math.min(_v85,12)-q.v)*Math.min(aDt*8,1);const _r85=clamp((q.v-1.2)/5,0,1);q.tc+=aDt;
                   if(q.e<1)q.e=Math.min(1,q.e+aDt*clamp(q.v/2.5,0.12,1)/0.3);
                   let _pr=null;const _a85=(glbAvatars||[]).find(x=>x&&x.proc===_hm&&x._footL&&x._footR);
