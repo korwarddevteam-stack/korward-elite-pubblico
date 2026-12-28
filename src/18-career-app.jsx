@@ -3442,7 +3442,8 @@ const getThisWeekMatchday=()=>{
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
   const firma3489=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null,kf3489=firma3489?chiave3489(firma3489.club,firma3489.tipo,player):"";
   useEffect(()=>{if(kf3489)return preparaPoi3489('firma',()=>stageFirma3489(firma3489.club,firma3489.tipo,player,null,null),kf3489);},[kf3489]);// eslint-disable-line
-  const dp3489=React.useMemo(()=>{try{if(!(screen==="dashboard"&&tab==="dashboard")||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&!d.f2588?d:null;}catch(_e){return null;}},[player,screen,tab,pres2588,salta163]),kp3489=dp3489&&!kf3489?chiavePres3489(dp3489,player):"";
+  const dp3489=React.useMemo(()=>{try{if(!(screen==="dashboard"&&tab==="dashboard")||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&!d.f2588?d:null;}catch(_e){return null;}},[player,screen,tab,pres2588,salta163]),d3525=React.useMemo(()=>screen==="dashboard"&&tab==="dashboard"&&!festa387&&!salta163?festa3525(player):null,[player,screen,tab,festa387,salta163]),k3525=d3525&&!kf3489?firmaFesta3525(d3525,player):""/* [giro 3525] la festa col suo riquadro sulla Home: prima del discorso */,kp3489=dp3489&&!kf3489&&!k3525?chiavePres3489(dp3489,player):"";
+  useEffect(()=>{if(k3525)return preparaPoi3489('festa',()=>stageFesta3525(d3525,player,null),k3525);},[k3525]);// eslint-disable-line
   useEffect(()=>{if(kp3489)return preparaPoi3489('presidente',()=><DiscorsoStage2588 dati={dp3489} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}))} mister={player.coach||null} trofei={player.trophies||null}/>,kp3489);},[kp3489]);// eslint-disable-line
   /* [giro 3442 · PO-3669] la serata di presentazione si prepara mentre si leggono i passi d'apertura che la precedono; dopo il ritiro e le scelte d'estate, che cambiano la squadra o
      hanno una scena loro. Se poi si cambia numero di maglia la firma cambia e si riprepara. Rosso __CPM_NO_G3442 */
@@ -11592,8 +11593,7 @@ const getThisWeekMatchday=()=>{
           e player.standings/goals/assists/matchHistory come gia' fanno le card sotto; il bottone chiama handleContinua(),
           la stessa strada del CTA. Nessuna logica nuova. Se non c'e' una partita servita, la card non compare. */}
       {/* [7.288.0] LA FESTA DEL TITOLO — 2D, sulla dashboard, su OGNI percorso (live/simula/avanza) · [7.999.110 collaudo PO 02/10 «deve comparire sopra e deve essere più leggibile»] in CIMA alla home, subito sotto il pulsante principale; sul fondo chiaro della grafica uniforme i testi crema (#fef3c7) erano illeggibili: ora oro scuro / testo pieno */}
-      {festa387&&<Spogliatoio854 trofei={player.trophies||null} tipo="festa" festa={festa387.festa} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={festa387.rosa} mister={festa387.mister}
-        onFine={(come,_k,foto)=>{const f=festa387;setFesta387(null);try{window.__CPM_FINE387={come,foto:!!foto};}catch(_e){}try{f.applica(foto||null);}catch(_e){}}}/>}{/* [PO-387] la festa del titolo nello spogliatoio */}
+      {festa387&&<ScenaPronta3441 k="festa" firma={firmaFesta3525(festa387,player)}>{stageFesta3525(festa387,player,(come,_k,foto)=>{const f=festa387;setFesta387(null);try{window.__CPM_FINE387={come,foto:!!foto};}catch(_e){}try{f.applica(foto||null);}catch(_e){}})}</ScenaPronta3441>}{/* [giro 3525] */}{/* [PO-387] la festa del titolo nello spogliatoio */}
       {tab==="dashboard"&&(()=>{
         const tc=titleClinchedNow(player);if(!tc)return null;
         if((player.titleCelebSeason||0)===(player.season||1))return null;
@@ -11609,7 +11609,7 @@ const getThisWeekMatchday=()=>{
         /* [PO-387 «"Festeggia con la squadra" mostra davvero una festa»] il tasto apre la festa nello spogliatoio (src/16 datiFestaTitolo387 +
            Spogliatoio854): gli effetti partono alla fine della scena (o a «Salta»), con la foto nel diario. Rosso __CPM_NO_G387 = subito, senza scena. */
         const _festeggia=()=>{if(festa387)return;let ok=false;try{ok=typeof _g387==='function'&&_g387()&&typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FESTA387);}catch(_e){ok=false;}
-          if(ok){try{const rosa=(generateTeamRoster(player.club||{},player.season||1)||[]).filter(x=>x&&x.name&&x.name!==player.name);const mi=player.coach||null;
+          if(ok){try{const rosa=rosaFesta3525(player);const mi=player.coach||null;
             setFesta387({festa:datiFestaTitolo387(player,tc,mi&&mi.name),rosa,mister:mi,applica:_applica387});try{window.__CPM_SC387={tipo:_tit?"titolo":"promozione"};}catch(_e){}return;}catch(_e){}}
           _applica387(null);};
         return(<>
@@ -11666,7 +11666,7 @@ const getThisWeekMatchday=()=>{
             color:TH.txGreen,...((typeof foto==="string"&&foto.indexOf("data:image/")===0)?{foto}:{})}])),
           log:[`🫂 SALVEZZA ALL'ULTIMA GIORNATA! ${_cn} resta in ${player.club?.lg||"categoria"}.`,...(p.log||[])].slice(0,60)}));
         const _festeggia=()=>{if(festa387)return;let ok=false;try{ok=typeof _g387==='function'&&_g387()&&typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FESTA387);}catch(_e){ok=false;}
-          if(ok){try{const rosa=(generateTeamRoster(player.club||{},player.season||1)||[]).filter(x=>x&&x.name&&x.name!==player.name);const mi=player.coach||null;
+          if(ok){try{const rosa=rosaFesta3525(player);const mi=player.coach||null;
             setFesta387({festa:datiFestaSalvezza394(player,mi&&mi.name),rosa,mister:mi,applica:_applica394});try{window.__CPM_SC387={tipo:"salvezza"};}catch(_e){}return;}catch(_e){}}
           _applica394(null);};
         return(<Card data-cpm="salvi394" style={{marginBottom:8,padding:"16px 16px 14px",background:TH.card,border:"1px solid "+TH.success,textAlign:"center"}}>
