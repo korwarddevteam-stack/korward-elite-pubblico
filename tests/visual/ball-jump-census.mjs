@@ -317,9 +317,9 @@ console.log(`\ncopertura: ${scene}/${TARGET} scene giocate su ${partite} partite
   /* il giudizio resta alla soglia vera (6 u): sotto, a soglia abbassata, ci sono anche gli armi dell'arco (sorgente dell'arco a 2-3 u
      dal pallone, misurato), veri ma sotto la soglia del censimento — si stampano, non si giudicano */
   /* [giro 3301] il giro 2372 dichiara che sotto i 6 fotogrammi al secondo il pallone va al suo posto sotto il velo della domanda senza aspettare il nero:
-     il gioco firma quel caso «velo1565-lento». Si conta a parte: su un telefono vero (oltre 6) resta un salto scoperto come gli altri. */
-  const lenti = sc.filter(s => s.v && s.v.src === 'velo1565-lento').length; if (lenti) console.log(`  sotto il velo della domanda a meno di 6 fotogrammi al secondo (dichiarato, giro 2372): ${lenti}`);
-  const estranei = sc.filter(s => s.d >= 6 && !(SALTO691 && daProva(s)) && !(s.v && s.v.src === 'velo1565-lento')), prove = sc.filter(s => SALTO691 && daProva(s)).length, vel = salti.filter(s => s.cl === 'velocita').length;
+     il gioco firma quel caso «velo1565-lento». [giro 3305] lo stesso per lo scatto di scena quando il tetto d'attesa del nero (2,5 s o due stacchi, giro 1231) e' finito: «scena-lento». Si conta a parte: su un telefono vero (oltre 6) resta un salto scoperto come gli altri. */
+  const lenti = sc.filter(s => s.v && /^(velo1565|scena)-lento$/.test(s.v.src)).length; if (lenti) console.log(`  sotto il velo della domanda a meno di 6 fotogrammi al secondo (dichiarato, giro 2372): ${lenti}`);
+  const estranei = sc.filter(s => s.d >= 6 && !(SALTO691 && daProva(s)) && !(s.v && /^(velo1565|scena)-lento$/.test(s.v.src))), prove = sc.filter(s => SALTO691 && daProva(s)).length, vel = salti.filter(s => s.cl === 'velocita').length;
   const motivi = [];
   if (estranei.length) motivi.push(`${estranei.length} salti veri SCOPERTI (${estranei.slice(0, 4).map(s => `${s.d}u ${s.v ? s.v.src : '?'}`).join(', ')})`);
   if (ng.length) motivi.push(`${ng.length} coppie senza il varco del loro fotogramma (non giudicate)`);

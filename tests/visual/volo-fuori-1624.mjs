@@ -6,6 +6,7 @@
    3 u/s in un fotogramma (la gravita' ne toglie 0,7) finche' vola; 3) il «rasoterra» resta sotto 0,7 u; 4) dopo il tocco del difensore non accelera
    (al massimo 1,2 volte prima del tocco); 5) il tiro alto passa il muretto e arriva sui gradoni (x > 53). Alla fine il pallone sta entro x 52.
    ROSSO (__CPM_NO_G1624): almeno 4 delle 5 misure devono fallire. Una scena non giudicabile e' rossa. ~3 min.
+   [giro 3305] Terzo braccio (__CPM_NO_G3305), solo il colpo di testa alto: il pallone che sfiora il muretto si ferma a mezz'aria, non arriva sui gradoni.
    CPM_CHROME=… node volo-fuori-1624.mjs   (CPM_SOLO=verde|rosso) */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
 const SCENE = [
@@ -22,7 +23,7 @@ async function gioca(br, s) {
   try {
     const { page } = await apriPartita780(b, port, { name: 'Tiri367' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => {
       await p.clock.install();
-      await p.addInitScript(([alto, rosso]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_ALTO1165 = alto; if (rosso) window.__CPM_NO_G1624 = 1; }, [s.alto, br === 'rosso']);
+      await p.addInitScript(([alto, rosso]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'day'; window.__CPM_ALTO1165 = alto; if (rosso) window[rosso] = 1; }, [s.alto, br === 'rosso' ? '__CPM_NO_G1624' : br === 'rosso3305' ? '__CPM_NO_G3305' : '']);
     } });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), s.gi); await sleep(3500);
@@ -49,14 +50,15 @@ function misura(fr, s) {
   if (s.cose.includes('tribuna')) { const x = Math.max(...V.map(v => v.x)); e.tribuna = { v: x, ok: x > 53 }; }
   e.fine = { v: fr[fr.length - 1].x, ok: fr[fr.length - 1].x <= 52 }; return e;
 }
-const lavori = []; for (const br of ['verde', 'rosso']) if (!SOLO || SOLO === br) for (const s of SCENE) lavori.push([br, s]);
+const lavori = SOLO === 'verde' ? [] : [['rosso3305', SCENE[3]]]; let visto3305 = false; for (const br of ['verde', 'rosso']) if (!SOLO || SOLO === br) for (const s of SCENE) lavori.push([br, s]);
 await Promise.all([0, 1].map(async () => { while (lavori.length) {
   const [br, s] = lavori.shift(), chi = `${br} gi${s.gi} ${s.chi}`; let e = null;
   for (let n = 0; n < 2 && !e; n++) { try { e = misura(await gioca(br, s), s); } catch (x) { console.log(`  [${chi}] errore ${String(x).slice(0, 140)}`); } }
   if (!e) { motivi.push(`${chi}: non giudicato`); continue; }
   console.log(`  [${chi}] ` + Object.entries(e).map(([k, m]) => `${k} ${m.v}${m.ok ? '' : ' ✗'}`).join(' · '));
-  for (const [k, m] of Object.entries(e)) if (!m.ok) { if (br === 'rosso') cattivi.add(k); else motivi.push(`${chi}: ${k} ${m.v}`); }
+  for (const [k, m] of Object.entries(e)) if (!m.ok) { if (br === 'rosso') cattivi.add(k); else if (br === 'rosso3305') { if (k === 'tribuna') visto3305 = true; } else motivi.push(`${chi}: ${k} ${m.v}`); }
 } }));
 cattivi.delete('fine'); if (SOLO !== 'verde' && cattivi.size < 4) motivi.push(`il rosso non riproduce: solo ${[...cattivi].join(', ') || 'niente'}`);
+if (SOLO !== 'verde' && !visto3305) motivi.push('il rosso 3305 non riproduce: il pallone arriva sui gradoni');
 srv.close(); motivi.forEach(m => console.log('  · ' + m));
 console.log(motivi.length ? '❌ volo-fuori-1624 ROSSO' : `✅ volo-fuori-1624 VERDE (verde + rosso: senza la correzione falliscono ${[...cattivi].join(', ')})`); process.exit(motivi.length ? 1 : 0);

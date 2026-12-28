@@ -46,7 +46,7 @@ await raccogli(); await b.close(); srv.close();
    tranne la prima immagine della scena (`ap`: il fotogramma prima non era a schermo). Coperto = opacita' >= 0,9. */
 const sc = righe.filter(r => !r.ap && (r.rs || (/(^|\+)scena(\+|$)/.test(r.src) && r.d >= 2)));
 let scop = 0;
-for (const r of sc) { const v = r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
+for (const r of sc) { const v = r.d < 0.5/* [giro 3305] un ri-taglio che non sposta nessuno (0 u) non ha niente da coprire: sul runner lento il nero non c'era e la prova usciva rossa su uno spostamento di 0 u */ || r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
 if (attese.length) console.log(`attese del ri-taglio: ${attese.length} · ${attese.map(a => a.att + ' ms/' + a.r + (a.pieno ? '' : ' FORZATO')).join(' · ')}`);
 const nRs = sc.filter(r => r.rs).length, nBall = sc.length - nRs;
 console.log(`\nri-tagli dei corpi ${nRs} · scatti del pallone ${nBall} · SCOPERTI ${scop} · fotogrammi d'apertura ${righe.length} · scene ${scene} · partite ${partita}${NO ? ' · BRACCIO ROSSO' : ''}${DT ? ' · tempo di scena reale' : ''} · errori ${errs.length}`);

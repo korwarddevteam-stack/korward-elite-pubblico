@@ -141,10 +141,14 @@ function giudicaB(res, rosso) {
     const racc = (r.vis || []).filter(v => /CALCIO DI PUNIZIONE/.test(v.txt));
     for (const q of M) {
       if (rosso) { if (q.aperta || q.perche !== 'rosso') mot.push(`${q.min}' aperta ${q.aperta} (${q.perche})`); continue; }
+      if (!q.aperta && q.perche === 'scena') { viste--; continue; }/* [giro 3305] calciata mentre un'altra scena era gia' aperta: non si puo' vedere e non si giudica (non conta fra le viste) */
       if (!q.aperta) { mot.push(`${q.min}' ${q.nome} ${q.esito}: NON aperta (${q.perche})`); continue; }
       const es = racc.find(v => /!/.test(v.txt) && v.ph === 'playing' && Math.abs(+((v.txt.match(/· (\d+)'/) || [])[1]) - q.min) <= 2);
       if (!es) mot.push(`${q.min}': nessun esito scritto in gioco fluido`); else if (!es.txt.includes(ESITO_TXT[q.esito])) mot.push(`${q.min}': esito scritto «${es.txt}» contro ${q.esito}`);
-      const W = (r.w || []).filter(w => w.esito === q.esito);
+      /* [giro 3305] due punizioni con lo stesso esito nella stessa partita sono due scene (chiave diversa): prima il punto della prima si
+         misurava contro la barriera della seconda («barriera a 3,9/3,4/2,9/2,4») */
+      const chiavi = [...new Set((r.w || []).filter(w => w.esito === q.esito).map(w => w.key))], nEs = M.slice(0, M.indexOf(q)).filter(o => o.aperta && o.esito === q.esito).length;
+      const W = (r.w || []).filter(w => w.esito === q.esito && w.key === chiavi[nEs]);
       if (!W.length) { mot.push(`${q.min}': nessun campione 3D`); continue; }
       const sp = W[0].spot; const pre = W.filter(w => w.u < 1.1); const mu = (pre[pre.length - 1] || W[0]).muro || [];
       const dm = mu.map(a => Math.hypot(a[0] - sp[0], a[1] - sp[1]));
