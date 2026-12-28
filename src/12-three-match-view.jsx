@@ -23480,12 +23480,18 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            in 4 un giocatore passava dentro il corpo del portiere a terra o che si rialza (seme 79: bacini a 0,16 u, 19 fotogrammi in piena inquadratura): la
            separazione salta i portieri e il D5 allarga solo il disegno, a 0,62 u dal bacino. Nell'esito il passo di chi arriva si piega di lato, sempre di piu'
            fra 2,4 e 1,0 u dal corpo (il tratto testa-piedi letto dalle ossa), a velocita' uguale: nessuno viene spinto o fermato. Fuori l'eroe (giro 1411),
-           chi e' nel gesto, chi ha il pallone (o ci sta andando: per lui vale il giro 2662; col pallone accanto al portiere non ci arrivava piu', respinta-1686). */
-        if(isResult&&!P.ceremony&&!P.shootout&&aDt>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2725))try{for(const g of glbAvatars){if(!g||!g._isGk||!g.root||!g.root.visible||!g.proc)continue;
+           chi e' nel gesto ([giro 3304 PO-3531, rosso __CPM_NO_G3304] non il pressing e la chiamata: li' si corre, e chi pressava passava dentro il portiere a 0,60 u, 9 fotogrammi, banco gi62), chi ha il pallone (o ci sta andando: per lui vale il giro 2662; col pallone accanto al portiere non ci arrivava piu', respinta-1686). */
+        /* solo banco (__CPM_OST2725): appena il portiere avversario e' a terra, il corpo libero piu' vicino gli corre addosso in linea retta da 3 u, a 5 u/s (in partita capita in 4 azioni su 12) */
+        if(_CPM_TEST&&window.__CPM_OST2725&&isResult&&aDt>0&&awayGkMesh)try{const g=glbAvatars.find(a=>a&&a.proc===awayGkMesh&&a.root&&a.root.visible);let R=sr.current._ost25;if(R&&R.k!==P.hlSitKey)R=sr.current._ost25=null;
+            if(!g)R=null;else if(!R){const h=_findBone904(g.visualRoot||g.root,/^head$|Head$/i),c=_findBone904(g.visualRoot||g.root,/^pelvis$|Hips$/i);if(h&&c){const H=h.getWorldPosition(new THREE.Vector3()),C=c.getWorldPosition(new THREE.Vector3());if(H.y<0.9){let m=1e9,w=null;
+                for(const a of glbAvatars){if(!a||a._isGk||a._isRef||!a.proc||a.proc===hero||a._gName||a.lx==null||!a.root||!a.root.visible)continue;const d=Math.hypot(a.proc.position.x-C.x,a.proc.position.z-C.z);if(d<m){m=d;w=a;}}
+                if(w){w.proc.position.x=w.lx=C.x-3;w.proc.position.z=w.lz=C.z;R=sr.current._ost25={k:P.hlSitKey,a:w,t:0};}}}}
+            if(R&&R.t<1.2){R.t+=aDt;R.a.proc.position.x=R.a.lx+5*aDt;R.a.proc.position.z=R.a.lz;}}catch(_e){window.__CPM_E2725=String(_e);}
+        if(isResult&&!P.ceremony&&!P.shootout&&aDt>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2725))try{const _n04=!(typeof window!=='undefined'&&window.__CPM_NO_G3304);for(const g of glbAvatars){if(!g||!g._isGk||!g.root||!g.root.visible||!g.proc)continue;
             const _r25=g.visualRoot||g.root;if(!g._oss25||g._oss25.r!==_r25)g._oss25={r:_r25,h:_findBone904(_r25,/^head$|Head$/i),l:_findBone904(_r25,/^foot_l$|LeftFoot$/i),q:_findBone904(_r25,/^foot_r$|RightFoot$/i),a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3()};
             const O=g._oss25;if(!O.h||!O.l||!O.q)continue;O.a.setFromMatrixPosition(O.h.matrixWorld);O.b.setFromMatrixPosition(O.l.matrixWorld);O.c.setFromMatrixPosition(O.q.matrixWorld);O.b.add(O.c).multiplyScalar(0.5);
             const ex=O.b.x-O.a.x,ez=O.b.z-O.a.z,eq=ex*ex+ez*ez;
-            for(const a of glbAvatars){if(!a||a===g||a._isGk||a._isRef||!a.proc||a.proc===hero||a._gName||a.lx==null||a.proc._carry526!=null||(sr.current._pkCol415&&sr.current._pkCol415.m===a.proc))continue;const m=a.proc.position,sx=m.x-a.lx,sz=m.z-a.lz,s=Math.hypot(sx,sz);
+            for(const a of glbAvatars){if(!a||a===g||a._isGk||a._isRef||!a.proc||a.proc===hero||(a._gName&&!(_n04&&/^(pressing|chiamata)$/.test(a._gName)))||a.lx==null||a.proc._carry526!=null||(sr.current._pkCol415&&sr.current._pkCol415.m===a.proc))continue;const m=a.proc.position,sx=m.x-a.lx,sz=m.z-a.lz,s=Math.hypot(sx,sz);
               if(s<0.004||s>1||(ball&&Math.hypot(ball.position.x-m.x,ball.position.z-m.z)<1.3))continue;
               const f=eq>1e-4?clamp(((a.lx-O.a.x)*ex+(a.lz-O.a.z)*ez)/eq,0,1):0;let nx=a.lx-(O.a.x+ex*f),nz=a.lz-(O.a.z+ez*f);const d=Math.hypot(nx,nz);if(d>2.4||d<1e-3)continue;nx/=d;nz/=d;
               const en=-(sx*nx+sz*nz);if(en<=0)continue;/* si allontana: libero */
