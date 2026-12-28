@@ -10,7 +10,7 @@ const FOTO = process.env.CPM_FOTO === '1', RITARDO = 6000, CLUB = 'alm', EROE = 
 async function braccio(b, url, rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: FOTO ? 2 : 1, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(page); let mappe = 0;
   await page.route('**/hair-colors/**', async r => { await sleep(RITARDO); await r.continue().catch(() => {}); mappe++; });
-  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, ...(rosso ? { __CPM_NO_G2622: 1, __CPM_NO_G3396: 1/* [giro 3396] il difetto nasce mentre il telefono prepara il volto */ } : {}) });
+  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, ...(rosso ? { __CPM_NO_G2622: 1, __CPM_NO_G3396: 1, __CPM_NO_G3397: 1/* [giro 3396] il difetto nasce mentre il telefono prepara il volto */ } : {}) });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { try { return typeof AutografiStage883 === 'function' && (_caricaVolti23(), !!window.__CPM_FIG240('Kone', 'mister')) && document.getElementById('root').children.length > 0; } catch (e) { return false; } }, null, { timeout: 90000 });
   await page.evaluate(([cid, nome]) => { document.getElementById('root').style.display = 'none'; const seme = Math.abs(hashStr(cid + '|a883|2|1|' + nome)); preparaTeste502([nome].concat(Array.from({ length: 8 }, (_, i) => aspettoFigurina225('tifoso1023|' + seme + '|' + i)))); }, [CLUB, EROE]);
