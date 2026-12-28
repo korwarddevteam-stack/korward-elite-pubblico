@@ -11102,6 +11102,13 @@ if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||"
 /* [giro 2560 · PO-2787] le tre riprese dell'arrivo: lo stadio, la maglia vista da dietro, il saluto. Le parole che stavano nei riquadri (contratto, mister,
    atmosfera) stanno qui, una per ripresa. `attesa`: firma e visite mediche passano prima, e due scene 3D insieme non si montano. */
 function _g3544(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3544);}
+/* [giro 3548 · PO-3775, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] CHI SALTA LA FIRMA NON ASPETTA. Le visite si montavano a firma aperta e l'arrivo a visite aperte: chi toccava
+   «Salta» subito le trovava ancora da montare. Da 6 GB in su le visite si preparano mentre si legge l'offerta, appena la firma e' pronta, e l'arrivo durante la firma, appena lo sono le visite.
+   Rosso window.__CPM_NO_G3548 */
+function _g3548(){return _g3544()&&_g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3548)&&_pari3559()>1;}
+/* torna la funzione che smette di aspettare; se il posto e' preso dall'intervista della settimana, che col club nuovo non serve piu', glielo toglie */
+function preparaVisite3548(club,p){const d={tipo:'visita',club},q={...p,club},iv=setInterval(()=>{if(_PR3441.has('infermeria')){clearInterval(iv);return;}if(statoScelta3437('firma')!=='pronta'||_VELATI1029>0)return;
+    if(!posto3559('infermeria')){const z=_PR3441.get('zona');if(z&&!z.preso)buttaScena3441('zona');return;}clearInterval(iv);prepara3438('infermeria',d,q);},400);return()=>clearInterval(iv);}
 /* la scena in corso e' finita da sola ma la prossima si sta ancora montando: resta sull'ultima inquadratura, viva, al massimo 6 s. Un tocco qualunque passa subito avanti */
 function tieni3544(come,k,vai){if(come!=='tempo'||!_g3544()||statoScelta3437(k)!=='monta')return vai();const t0=performance.now();let iv=0;const via=()=>{clearInterval(iv);document.removeEventListener('click',via,true);vai();};
   iv=setInterval(()=>{if(statoScelta3437(k)!=='monta'||performance.now()-t0>6000)via();},100);document.addEventListener('click',via,true);}
@@ -11110,7 +11117,7 @@ function ArrivoScena2560({club,contractType,player,attesa,prepara,onContinue}){
   const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
   /* [giro 3544 · PO-3771] `prepara`: la scena che copre questa e' l'ultima (le visite, o la firma se le visite non ci sono), e intanto lo stadio si monta di nascosto. Rosso window.__CPM_NO_G3544 */
   useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),_PR3441.has('arrivoclub')?30:450);return()=>clearTimeout(t);},[attesa,su]);
-  useEffect(()=>{if(!prepara||su||!_g3544())return;const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai);},[!!prepara]);// eslint-disable-line
+  useEffect(()=>{if(!prepara||su||!_g3544())return;if(prepara==='firma'){/* [giro 3548] */if(!_g3548())return;const iv=setInterval(()=>{if(statoScelta3437('infermeria')!=='pronta')return;clearInterval(iv);preparaScena3441('arrivoclub',palco(0),fir);},400);return()=>clearInterval(iv);}const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai);},[prepara]);// eslint-disable-line
   useEffect(()=>()=>buttaScena3441('arrivoclub'),[]);
   const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
   const V=VOCI2560[T.lv],i=T.seme,ult=b===2,stadio=getStadiumName(club),q=QUOTES2560[Math.abs(hashStr((club?.id||"x")+n))%QUOTES2560.length];
