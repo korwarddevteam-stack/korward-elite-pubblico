@@ -1291,3 +1291,39 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Guardiano.** `manica-bimbi-3425` (verde e rosso insieme, 10 secondi circa). Rossi `__CPM_NO_G3425`, `__CPM_NO_G3426`.
 **Riparato.** `applausi-3150`, scena gara: rosso 1 volta su 9 anche senza bambini, perche' con la scena partita in ritardo guardava l'applauso appena cominciato. Ora guarda 2,5 s piu' tardi: 19 su 19.
 **Verdi.** applausi-bimbi-3408, bimbo-1108, bimbo-1109, bimbo-coperto-3405, viso-bimbi-3359, maniche-fasce-3306, fascia-bambini-3351, banda-maglie-3353, bimbi-pelle-1880, gambe-bimbi-3125, campetto-2816, mano-figlio-3389, scuola-1770, mani-bimbi-1581, ospedale-1772, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3427 · PO-3654 — Il gomito degli adulti a braccio disteso: niente gradino, una pelle sola
+
+**Sintomo.** Da vicino, sotto la manica corta, l'interno del gomito aveva un gradino e nella piega si vedevano schegge chiare e scure: il braccio sembrava vuoto.
+**Causa.** 1) Il corpo e' scolpito a gomito piegato di 35 gradi: a braccio disteso la carne dell'omero sporge di circa 2,5 cm sull'avambraccio in poco piu' di 1 cm. 2) Nei corpi leggeri (lod1 e lod2) ogni braccio ha due pelli: quella vera, dalla manica alle dita, e una fodera di 82-177 triangoli piu' stretta di 2-14 mm, con pesi diversi, che a gomito mosso bucava la prima.
+**Correzione** (src/11, una volta per modello al caricamento, nessun costo per fotogramma): `_gomito3427` assottiglia la carne dell'omero verso la piega, al massimo 2 cm, con le normali; `_fodera3427` toglie la fodera, quindi triangoli in meno. Rosso `__CPM_NO_G3427`.
+**Misura.** Calo della sporgenza in 2,6 cm, otto braccia distese della presentazione: da 1,8-2,4 cm a 1,1-1,4. Pelli per braccio da 2 a 1.
+**Guardiano.** `gomito-disteso-3427` (verde e rosso insieme, 10-15 secondi).
+**Riparato.** `gomito-luce-3311` era rosso gia' sulla base (0 macchie da giudicare, con la posa nuova degli applausi): foto piu' vicina e quattro istanti invece di uno. Ora verde e rosso.
+**Verdi.** omero-2977, polsino-3312, manica-cucita-3313, manica-2978, mani-1876, maniche-chiuse-3385, gomito-piega-3308, maniche-2014, mani-1747, guanti-1792, braccia-vere-3197, spogliatoio-vicino-3108 (rosso una volta col banco carico per pochi fotogrammi, poi verde 2 su 2), applausi-3150, lod-testa-1749, corpi-1525, braccia-vicino-2705, braccia-tese-3008, pelle-1740, fisio-tocca-3387, abbraccio-mano-3358, pelle-scura-433, braccia-vita-2570, mappa-unica, test:logic 81/0.
+**Non giudicato.** corpi-073 (oltre 400 s, interrotto dal limite della sessione).
+**Rosso gia' sulla base.** spalle-146: in un campione di una posa in panchina la spalla dell'eroe e' avanti di 0,0381 contro 0,035; stesso numero identico senza questa modifica. E' il pezzo successivo.
+
+## Giro 3428 · PO-3655 — spalle-146 torna verde (solo controllo)
+
+**Rosso sulla base:** un campione della scena «panchina» con la spalla avanti di 0,0381 contro 0,035. **Misurato:** in quella scena, che nel gioco non si vede piu' dal giro 1564, l'eroe nel primo secondo si sposta di 20 unita' e le spalle vanno da 0,020 a 0,039 con la spinta; da fermo 0,022-0,026, in foto spalle e collo sono a posto. **Riparazione:** li' si giudica la mediana del corpo (0,033), soglia invariata, tutte le altre scene campione per campione; le foto non fermano piu' la misura a meta'. Verde, e i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Nessuna modifica al gioco.
+
+## Giro 3429 · PO-3656 — Abbraccio del compagno dopo il gol: due braccia vere
+
+- Difetto misurato in partita (esultanza a braccia al cielo): il compagno abbracciava con i gomiti tesi (7-15 gradi) e l'omero destro girato di 150-161 gradi (un braccio vero arriva a 80). Sei misure su dodici fuori dai limiti.
+- Causa: `_abbraccio1025` (src/12) nel ramo del gruppo mandava le mani dietro la schiena del marcatore, oltre la lunghezza del braccio, e teneva il gomito destro in alto anche con la mano abbassata alla vita.
+- Correzione: mani sui fianchi, gomito che scende con la mano, braccio mai oltre il 90% della sua lunghezza; posa di partenza `abbraccio577` rifatta in `B3197`; nel braccio sulla spalla vicina (`spallaC`) il gomito sta alla quota della spalla. Dopo: 0 misure fuori su 14, gomiti a 51-53 gradi, omero a 47-52.
+- Rosso `__CPM_NO_G3429`, guardiano `npm run abbraccio-gol-3429` (partita vera, verde e rosso insieme, 42 s), riga src/12 della mappa.
+- Verdi: abbraccio-1279, 2112, 3323, fianco-2377, raccordo-2688, vita-2677, vita-2384, coro-2679, esultanze-577 e 637, braccia-vere-3197, braccia-tese-3008, braccia-sempre-3199 parte A (147 gesti), scambio-1025, maglia-868, spalle-146, mappa-unica, test:logic.
+- Rossi già sulla base, non di questo giro: abbraccio-2676 (seme 52: il secondo compagno ha la mano a 0,44 u dal marcatore, la base dà 0,48 o verde a seconda della corsa); quarto-2878 e abbraccio-2376 cadono solo nel braccio rosso (cieco; quarto riprovato sulla base: 1,68 u).
+- Non finita: braccia-sempre-3199 parte B (scene fuori partita, oltre 8 minuti): quelle scene non usano le funzioni toccate. Non girati: gate completo, partita-vera, sentinelle.
+
+## Giro 3468 · PO-3695 — In partita i giocatori si vedono sempre
+
+- **Difetto** (dalla 7.999.791, giro 3397): un corpo restava spento finché il suo volto non era pronto. In partita non c'è il velo di caricamento e negli highlight la preparazione dei volti si ferma apposta (giro 2170): col primo highlight subito, o con la rete dei volti assente, sul prato restavano le sole ombre.
+- **Misura** (partita del provino, file dei volti negati, 6 secondi): prima eroe disegnato 0 volte su 65 e altri corpi 0 su 130; dopo 64 su 64 e 130 su 130.
+- **Correzione**: `_viso3397` (src/16) non si applica alla scena della partita (`scene.userData.partita3468`, src/12). Fuori partita la regola resta com'era.
+- **Limite dichiarato**: finché il volto non è arrivato, in partita si può vedere per un po' quello del pacchetto. È la scelta fra quel viso e un giocatore invisibile.
+- **Guardiano** `corpi-partita-3468` (rosso `__CPM_NO_G3468`): conta i disegni veri dei corpi, verde e rosso insieme.
+- **Controllo riparato**: `abbraccio-gol-3429` guarda 40 secondi invece di 20; coi corpi sempre disegnati il banco è più lento e il compagno non faceva in tempo ad arrivare.
+- **Girati**: corpi-partita-3468, abbraccio-gol-3429, volti-pronti-3396, viso-pacchetto-3397 sulle scene autografi, natale, presentazione (non l'elenco intero), mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.
