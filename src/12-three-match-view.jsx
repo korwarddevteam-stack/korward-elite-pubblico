@@ -17472,6 +17472,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(_u569&&_x569&&_x569.kind==='cross'&&_u569.tag!=="orig26"&&(_u569.kind==='carry'||_u569.kind==='control')&&!_u569._s569&&(_u569.dur||0)>0.02){_u569._s569=1;
               const _dd569=(_u569.dur||0)-0.02;_x569.dur=(_x569.dur||0)+_dd569;_u569.dur=0.02;
               if(typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_G569=window.__CPM_G569||[]).push({k:P.hlSitKey,cross:+_x569.dur.toFixed(3),ctrl:_u569.dur,dd:+_dd569.toFixed(3)});}catch(_e){}}}}
+          /* [giro 3430 PO-3657 — rosso __CPM_NO_G3430, guardiano testa-569] UN PALLONE CHE ARRIVA DA LONTANO SI PRENDE IL SUO TEMPO. Dal giro 2189
+             il volo della costruzione va al massimo a 32 u/s e il racconto lo aspetta fino a 0,4 s: oltre i 35 u circa non bastava. MISURATO (gi86,
+             due corse su tre): cross da 43 u, l'eroe colpiva di testa col pallone ancora a 7,6-8,3 u e il pallone saltava di 4-5 u in un fotogramma.
+             Una volta, sul primo fotogramma dell'ultimo volo della costruzione (un passaggio prima arriva solo un po' in ritardo): se la strada vera non ci sta nemmeno con l'attesa, il tratto dura quanto serve. */
+          {const _v3430=bi<tlBuildN&&bi>=tlBuildN-2?tlSeg[bi]:null;
+            if(_v3430&&!_v3430._s3430&&(_v3430.kind==='cross'||_v3430.kind==='pass'||_v3430.kind==='through'||_v3430.kind==='give')&&_v3430.to&&!(typeof window!=='undefined'&&window.__CPM_NO_G3430)){_v3430._s3430=1;
+              const _l3430=Math.hypot(ball.position.x-G2X(_v3430.to[0]),ball.position.z-G2Z(_v3430.to[1])),_n3430=_l3430/32-0.35;/* il resto lo copre l'attesa del giro 2189: con tutto il tempo pieno il pallone arrivava lento sulla testa (6,9 u/s) */
+              if(_n3430>(_v3430.dur||0)+0.1){if(typeof window!=='undefined'&&_CPM_TEST)(window.__CPM_T3430=window.__CPM_T3430||[]).push({k:P.hlSitKey,bi,kind:_v3430.kind,l:+_l3430.toFixed(1),da:+(_v3430.dur||0).toFixed(2),a:+Math.min(_n3430,1.9).toFixed(2)});_v3430.dur=Math.min(_n3430,1.9);}}}
           const _on342=_g342On();let _end342=acc+((tlSeg[bi]&&tlSeg[bi].dur)||0);if(_on342){_end342=0;for(let j=0;j<tlBuildN;j++)_end342+=tlSeg[j].dur;}
           
           if(P.hlType==='header'&&(P.hlVariant!=='header_diving'||_tuffo109||(typeof _angolo2698==='function'&&_angolo2698()))&&!actType&&tlBuildN>0&&!_prova422()&&(_on342?(bi>=tlBuildN-2&&bi<tlBuildN):bi===tlBuildN-1)&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA33)){
