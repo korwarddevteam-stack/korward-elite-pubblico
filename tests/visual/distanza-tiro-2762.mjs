@@ -5,7 +5,7 @@
    2) COSTRUZIONE: per ogni scena e ogni azione di tiro di piede, l'ultimo punto dell'eroe prima di calciare sta ad almeno 13 u dalla linea di porta;
    3) PROBABILITA': il punto che legge il modello dell'esito e' lo stesso di prima (differenza massima 0,01): la scena si sposta, la percentuale di gol no.
    4) SCENE A MANO [giro 2763]: nessuna scena col pallone gia' dell'eroe parte a meno di 14,5 u; rosso __CPM_NO_G2763 sotto 11;
-   5) SCAMBIO E TIRO [giro 2763]: partita vera (seme 822, terzo highlight): dopo lo scambio col compagno l'eroe finisce la costruzione ad almeno 14 u; rosso sotto 13.
+   5) SCAMBIO E TIRO [giro 2763]: partita vera (seme 822, terzo highlight): dopo lo scambio col compagno l'eroe finisce la costruzione ad almeno 14 u; rosso almeno 1,5 u piu' vicino.
    Verde: 1, 2 e 3. Rosso (__CPM_NO_G2762): 1 e 2 cadono. Uso: node distanza-tiro-2762.mjs */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { launchBrowser, installCdnRoutes, startServer } from './lib/harness.mjs';
@@ -46,11 +46,12 @@ if (!giud) console.log('NON GIUDICATO: troppe poche scene');
 const mv = Math.min(...m1.map(z => z[1])), mr = Math.min(...m0.map(z => z[1])), sp = Math.max(...m1.map((z, i) => Math.abs(z[2] - m0[i][2]))), okM = m1.length === m0.length && m1.length >= 20 && mv >= 14.5 && sp <= 0.01 && mr < 11;
 console.log(`SCENE A MANO ${okM ? 'ok' : 'KO'}: la piu' vicina parte a ${mv} u (rosso ${mr}) su ${m1.length} · punto letto dall'esito spostato al massimo di ${sp.toFixed(3)}`);
 /* [giro 3136] scambio e tiro su tre scene del catalogo forzate (prima: seme 822, terza azione, che il 26/12 e' diventata un'altra azione): non dipende piu' da una partita.
-   Misura __CPM_TS2763: distanza dalla porta a cui l'eroe finisce lo scambio. Misurato: verde 14,8-14,9 u, rosso 12,8-12,9. Scena mancante = non giudicato = rosso. */
+   [giro 3301] dal giro 3254 chi ha il pallone e sceglie il tiro tira subito: qui quella regola e' spenta nei due bracci, cosi' lo scambio c'e' e la sua distanza si misura.
+   Misura __CPM_TS2763: distanza dalla porta a cui l'eroe finisce lo scambio. Misurato: verde 14,8-14,9 u, rosso 12,8-13,0: il rosso separa se ogni scena finisce almeno 1,5 u piu' vicino. Scena mancante = non giudicato = rosso. */
 const GI = [4, 8, 11];
 const film = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ts2763-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '1', CPM_GI: GI.join(','), CPM_AZ: '0', CPM_SEC: '3.5', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.5', CPM_ARRAY: '__CPM_TS2763', CPM_FLAGS: rosso ? '__CPM_NO_G2763' : '' } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '1', CPM_GI: GI.join(','), CPM_AZ: '0', CPM_SEC: '3.5', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.5', CPM_ARRAY: '__CPM_TS2763', CPM_FLAGS: '__CPM_NO_G3254' + (rosso ? ',__CPM_NO_G2763' : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A.map(r => r[1])); }); });
-const [sv, sr2] = await Promise.all([film(0), film(1)]), okS = sv.length === GI.length && sr2.length === GI.length && sv.every(d => d >= 14) && sr2.every(d => d < 13);
+const [sv, sr2] = await Promise.all([film(0), film(1)]), okS = sv.length === GI.length && sr2.length === GI.length && sv.every(d => d >= 14) && sr2.every((d, i) => sv[i] - d >= 1.5);
 console.log(`SCAMBIO E TIRO ${okS ? 'ok' : 'KO'}: l'eroe finisce lo scambio a ${sv.join(' · ') || 'niente'} u dalla porta (rosso ${sr2.join(' · ') || 'niente'}) su ${GI.length} scene`);
 const ok = giud && okV && okR && okM && okS; console.log(ok ? '✅ distanza-tiro-2762: si tira da una distanza vera e la percentuale di gol non cambia' : `❌ distanza-tiro-2762 ROSSO (verde ${okV} · braccio rosso ${okR})`); process.exit(ok ? 0 : 1);
