@@ -8,7 +8,7 @@ Misure sull'uscita vera del gioco (dist-web), interruttori accesi e spenti. `npm
 |---|---|---|
 | Suoni arrivati durante la pausa, al ritorno (picco di volume, LUFS) | −14,0 (tutti insieme, più forti di un boato: −17,6) | sotto −40, nessuno scoppio |
 | Audio fermato dal telefono | resta fermo fino a un nuovo tocco | riparte da solo |
-| Musica spenta, scena aperta, musica riaccesa | muta | −38,7 e in salita |
+| Musica spenta, scena aperta, musica riaccesa | muta | −38,7 nei primi 2,5 s |
 | Stadio negli spogliatoi prima della partita | uguale al campo (−19,8) | −26, attutito |
 | Fanfara sulla musica / inno sul pubblico | nessuna precedenza | 10 dB e 8 dB di spazio |
 | Pioggia, temporale, vento, mare, prato, sera, pullman, aereo, sala, stadio lontano | muti | fra −27 e −42, tacciono alla chiusura |
