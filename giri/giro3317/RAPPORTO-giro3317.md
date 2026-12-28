@@ -27,3 +27,6 @@ Autista identico: stesse maglie, materiali e trame (stesso insieme nei due bracc
 
 ## Guardiano
 `npm run autista-3317` (= `carico-3033.mjs --autista`, ~2 min): pullman ad app riaperta, l'autista in >= 3 pezzi e nessun pezzo oltre 400 ms. Verde 5 pezzi / 201 ms; rosso `CPM_ROSSO3317=1` 1 pezzo / 758 ms → esce 1. Riga MAPPA src/16.
+
+## Esito
+Catena `node ci-runner.mjs giro autista-3317`: **18/18 verdi**.
