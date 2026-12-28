@@ -4,13 +4,14 @@
 // Misura: quota media della camera prima del finale e, nei duelli, |x| dell'eroe sul quadro. Cross: fotogrammi 36-44 dell'esito.
 // [giro 3422] Riparato: ogni scena su pagina propria (in fila gi135 usciva a 0,44, da sola 0,18). Nei duelli vinti il finale «dietro l'eroe» (giro 3156) parte gia' a ~32 fotogrammi: si misura prima, 25-31.
 // Verde: cross quota al massimo 6; duelli al massimo 6,7 ed eroe entro 0,35 dal centro. Rosso (__CPM_NO_G3119): cross almeno 6,4, duelli almeno 7. gi148 si giudica solo nel verde: oggi un'altra regola la tiene bassa anche senza il 3119. Meno di 55 fotogrammi = «non giudicato» = rosso.
+// [giro 3557] Il braccio rosso spegne anche il 3557, che vicino alla nostra porta tiene bassa la camera da solo.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const GI = [31, 36, 135, 50, 148], CROSS = [50, 148];
 const scena = (gi, rosso) => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'g3119-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: String(gi), CPM_AZ: '0', CPM_ESITO: 'success', CPM_SEC: '2', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G3119' : '') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: String(gi), CPM_AZ: '0', CPM_ESITO: 'success', CPM_SEC: '2', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G3119,__CPM_NO_G3557' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     const F = S[gi] || [], T = CROSS.includes(gi) ? F.slice(36, 45) : F.slice(25, 32);
     ok({ gi, rosso, n: F.length, quota: T.length ? +(T.reduce((a, q) => a + q.c[1], 0) / T.length).toFixed(1) : null, x: +Math.max(0, ...T.map(q => q.hf ? Math.abs(q.hf[0]) : 9)).toFixed(2) }); }); });

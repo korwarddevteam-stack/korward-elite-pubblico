@@ -2,12 +2,12 @@
 
 Antonio, 28/12/2026 (19:40 UTC), sul brano dopo una sconfitta: «più grintoso...è ciclaminico». Poi, per tutto l'audio: «i suoni e le musiche devono essere "droga" buona per il cervello».
 
-- Voce nuova: PO-3747 (giro 3520) via «Generic trailer music», dopo una sconfitta solo tamburi
+- Voce nuova: PO-3747 (giro 3520) via «Generic trailer music», dopo una sconfitta «Tamburi di battaglia»
 - Voce nuova: PO-3748 (giro 3521) i suoni del premio
 
 ## 3520
 Misurato: «Generic trailer music» aveva 3 secondi di silenzio in testa e 2,2 colpi al secondo, il meno ritmato dei brani (gli altri 3,0-5,2). Tolti file, registro, credito e riga del generatore.
-- Sconfitta e retrocessione: i due brani di tamburi, a turno. Provvisorio: Antonio sceglie fra tre campioni (giri/giro3520). «Tamburi di battaglia» e' nostro: `python3 tools/audio-3520/genera.py --riscossa` lo scrive nel gioco.
+- Sconfitta e retrocessione: «Tamburi di battaglia», nostro (`tools/audio-3520/genera.py`), 32 s, -20 LUFS, a turno coi tamburi. Scelta nostra: Antonio, 28/12 20:46 UTC, sui tre campioni: «Scegli tu».
 - Arrivo e rientro: «Epic Trial» a turno coi tamburi. Stagione senza traguardi: «Epic Trial» al posto del brano sereno. Ritiro: resta «Hero's Reprise» (4,4 colpi al secondo).
 
 ## 3521 (rosso `__CPM_NO_G3521`, guardiano `premio-3521`)

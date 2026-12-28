@@ -9,7 +9,7 @@
       Rosso __CPM_NO_G3519: riunione e prepartita con gli stessi tamburi. */
 import fs from 'node:fs'; import path from 'node:path';
 import { sito, apriSito, sleep, ROOT } from './lib/audio-172.mjs';
-const UMORE = { vigilia: 'solenne', 'vigilia-b': 'tamburi', 'vigilia-c': 'tamburi', vittoria: 'festa', 'vittoria-b': 'festa', sfida: 'grinta', vita: 'sereno', 'vita-b': 'sereno', presidente: 'neutro', tenera: 'sereno' };
+const UMORE = { vigilia: 'solenne', 'vigilia-b': 'tamburi', 'vigilia-c': 'tamburi', vittoria: 'festa', 'vittoria-b': 'festa', riscossa: 'grinta', sfida: 'grinta', vita: 'sereno', 'vita-b': 'sereno', presidente: 'neutro', tenera: 'sereno' };
 const VIA = ['Sad Orchestral Theme', 'A New Start', 'positive melancholy', 'Generic trailer music'/* giro 3520: «più grintoso» */], leggi = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), st = [], ok = (n, c, i = '') => st.push([n, !!c, i]);
 const src = fs.readdirSync(path.join(ROOT, 'src')).filter(f => /\.jsx$/.test(f)).map(f => leggi('src/' + f)), tutto = src.join('\n'), reg = leggi('assets/audio/LICENZE.json');
 const file = [...new Set(fs.readdirSync(path.join(ROOT, 'assets/audio/music/temi')).map(f => f.replace(/^2696-|\.(ogg|mp3)$/g, '')))];
