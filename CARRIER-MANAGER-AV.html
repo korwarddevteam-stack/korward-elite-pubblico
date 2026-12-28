@@ -37483,7 +37483,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
          let _vol274=false;const _no274=!!(typeof window!=='undefined'&&window.__CPM_NO_VOLO274);
          let _V=sr.current._volo274;
          if(!_V||_V.k!==P.hlSitKey||_V.dur!==ballArcDur){const _d0=Math.hypot(_cx-ball.position.x,_cz-ball.position.z);const _lon=_d0>4&&ballArcT<-0.05;
-           _V=sr.current._volo274={k:P.hlSitKey,dur:ballArcDur,on:(_lon||!!(_CPM_TEST&&window.__CPM_PROV1762))&&!_no274,sx:ball.position.x,sz:ball.position.z,sy:ball.position.y,t0:ballArcT,f:0,tr:0,d0:_d0,D:Math.max(Math.abs(ballArcT),_d0/32),H:Math.min(5,0.12*_d0),w:null};
+           _V=sr.current._volo274={k:P.hlSitKey,dur:ballArcDur,on:(_lon||!!(_CPM_TEST&&window.__CPM_PROV1762))&&!_no274,sx:ball.position.x,sz:ball.position.z,sy:ball.position.y,t0:ballArcT,f:0,tr:0,d0:_d0,D:Math.max(Math.abs(ballArcT)+((_CPM_TEST&&window.__CPM_PROV1762)?0.4:0)/* solo banco: la provocazione vale anche col pallone gia' vicino al piede */,_d0/32),H:Math.min(5,0.12*_d0),w:null};
            if(_V.on&&P.hlType==='pass'&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3403)){_V.p03=true;_V.D=Math.max(Math.abs(ballArcT),_d0/28);if(P.hlVariant!=='pass_lofted')_V.H=Math.min(0.5,0.03*_d0);}/* [giro 3403] passaggio ricevuto rasoterra */
            /* testimone in ENTRAMBI i bracci: ogni conclusione armata col pallone lontano, e la velocita' di scena massima del pallone nel caricamento */
            if(_lon&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const W=(window.__CPM_VOLO274=window.__CPM_VOLO274||[]);if(W.length<100){_V.w={d0:+_d0.toFixed(1),D:+_V.D.toFixed(2),t0:+ballArcT.toFixed(2),vmax:0,rosso:_no274?1:0};W.push(_V.w);}}catch(_e){}}}
@@ -40897,7 +40897,16 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 let _ax94=_tx94,_az94=_tz94;/* la strada non passa dentro l'eroe: se l'eroe sta sulla linea della corsa (entro 1,4 u), si gira attorno a lui di 1,8 u dal lato in cui gia' si trova */
                 if(hero){const _sx=_tx94-_m94.position.x,_sz=_tz94-_m94.position.z,_sl=Math.hypot(_sx,_sz);if(_sl>0.5){const _ux=_sx/_sl,_uz=_sz/_sl,_hx=hero.position.x-_m94.position.x,_hz=hero.position.z-_m94.position.z,_pr=_hx*_ux+_hz*_uz,_pe=_hx*(-_uz)+_hz*_ux;
                   if(_pr>0&&_pr<_sl&&Math.abs(_pe)<1.4){const _sg=_pe>=0?-1:1;_ax94=hero.position.x+(-_uz)*_sg*1.8;_az94=hero.position.z+_ux*_sg*1.8;}}}
-                if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1594={k:String(P.hlSitKey),i:S.i,r:+_r94.toFixed(2),corsa:+Math.hypot(_m94.position.x-S.p94.x,_m94.position.z-S.p94.z).toFixed(2)};}catch(_e94){}}
+                /* [giro 3431 PO-3658, rosso __CPM_NO_G3431] CHI HA PERSO IL PALLONE LASCIA LIBERA LA STRADA DELL'EROE. Misurato (gi31 «Chiusura», seme 8): l'eroe ripartiva
+                   col pallone e la sua corsa tagliava quella dell'avversario, che gli finiva addosso (0,60 u fra i due corpi). Ora, finche' l'eroe deve ancora
+                   passare, non gli corre davanti: aspetta e si sposta di lato fino a 2,3 u dalla retta su cui corre l'eroe, dalla parte in cui gia' sta. Passato l'eroe, lo rincorre. */
+                if(hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G3431)&&_st94===3.6){const _q31=S.p94,_gx=(hero._htx!=null?hero._htx:hero.position.x)-hero.position.x,_gz=(hero._htz!=null?hero._htz:hero.position.z)-hero.position.z,_gl=Math.hypot(_gx,_gz);
+                  if(_gl>1){const _ux=_gx/_gl,_uz=_gz/_gl,_wx=_m94.position.x-hero.position.x,_wz=_m94.position.z-hero.position.z,_al=_wx*_ux+_wz*_uz,_pp=-_wx*_uz+_wz*_ux;
+                    if(_al>-1.2&&_al<_gl+1){if(!_q31.s)_q31.s=_pp>=0?1:-1;/* il lato si sceglie una volta: con la curva dell'eroe cambiava e il corpo tornava sulla sua strada */
+                      const _k31=Math.max(0,2.3-_pp*_q31.s);_ax94=_m94.position.x-_uz*_q31.s*_k31;_az94=_m94.position.z+_ux*_q31.s*_k31;
+                      /* se la regola che libera la vista della camera (giro 1806) lo sta gia' spostando, va dalla stessa parte: due spinte opposte lo tenevano davanti all'eroe */
+                      if(_m94._d2216&&Math.abs(_m94._s2216||0)>1&&_m94._f2216>=(sr.current._n798|0)-1){const _v31=_m94._s2216>0?2.6:-2.6;_q31.d=[_m94._d2216[0]*_v31,_m94._d2216[1]*_v31];}if(_q31.d){_ax94=_m94.position.x+_q31.d[0];_az94=_m94.position.z+_q31.d[1];}}}}
+                if(typeof window!=='undefined'&&_CPM_TEST){try{window.__CPM_G1594={k:String(P.hlSitKey),i:S.i,r:+_r94.toFixed(2),b:[+_ax94.toFixed(2),+_az94.toFixed(2)],corsa:+Math.hypot(_m94.position.x-S.p94.x,_m94.position.z-S.p94.z).toFixed(2)};}catch(_e94){}}
                 return {i:S.i,x:clamp(_ax94+50,2,98),y:clamp(_az94/0.68+50,3,97)};}}}
           return {i:S.i,x:clamp(hx+S.d,2,98),y:clamp(hy,3,97)};}catch(_e){return null;}})();
         /* [giro 99 — IL COMPAGNO NOMINATO E' QUELLO CHE RICEVE. Rosso __CPM_NO_G99RIC] MISURATO (assist-nome-98, giro 98): il 3D serviva il
@@ -50663,6 +50672,8 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
                compagno ripartiva 0,4 s prima del corpo, restava 1,8 u avanti e il corpo lo riprendeva a 14-16 u/s. Dopo l'abbraccio, fino a fine scena, il corpo corre al massimo a 10,5 u/s. */
             if(_gr3267(a.proc))a._ab68=P.hlSitKey;else if(ok&&q.v&&a._ab68!=null&&a._ab68===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G3368)){const v2=Math.hypot(x-q.x,z-q.z)/aDt;if(v2>10.5&&v2<40){vx=(x-q.x)/aDt*10.5/v2;vz=(z-q.z)/aDt*10.5/v2;x=q.x+vx*aDt;z=q.z+vz*aDt;}}
             a._u66={k:P.hlSitKey,f:_fr3267,x,z,vx,vz,v:ok&&Math.hypot(vx,vz)<40};}
+          else if(_tu66&&P.matchPhase!=='hl_result'&&a.proc&&a.proc!==hero&&!a._isGk&&aDt>0.002&&!(typeof window!=='undefined'&&window.__CPM_NO_G3432)){/* [giro 3432 PO-3659, rosso __CPM_NO_G3432] IL LIMITE VALE DAL PRIMO FOTOGRAMMA DELL'ESITO. La velocita' si ricordava solo dentro l'esito e i suoi primi due fotogrammi restavano senza limite: il corpo di un compagno saltava di 0,58 u (gi6, sul runner di GitHub) */
+            const q=a._u66,ok=q&&q.k===P.hlSitKey&&q.f===_fr3267-1,vx=ok?(x-q.x)/aDt:0,vz=ok?(z-q.z)/aDt:0;a._u66={k:P.hlSitKey,f:_fr3267,x,z,vx,vz,v:ok&&Math.hypot(vx,vz)<40};}
           a.root.position.x=x;a.root.position.z=z;}
         if((_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'){const o=sr.current._o3255,e=o&&o.on&&_L96.find(a=>a.proc===hero);if(e&&P.matchPhase==='hl_result'){const W=(window.__CPM_D3255=window.__CPM_D3255||[]);let d=99;for(const a of _L96)if(a!==e&&!a._isGk&&!a._gName)d=Math.min(d,Math.hypot(a._sx96-e._sx96,a._sz96-e._sz96));if(W.length<3000)W.push(+d.toFixed(2));}}/* corpi disegnati: distanza dall'eroe a pallone partito */
       }}catch(_e96s){}

@@ -18,7 +18,8 @@ async function corsa(flag, SCENE = SCENE0) {
   const r = await new Promise(ok => { const p = spawn(process.execPath, ['misura-715.mjs', SCENE], { cwd: new URL('.', import.meta.url).pathname, env: { ...process.env, CPM_FLAG: flag } }); let stdout = '', stderr = ''; p.stdout.on('data', d => stdout += d); p.stderr.on('data', d => stderr += d); p.on('close', () => ok({ stdout, stderr })); });
   const riga = (r.stdout || '').split('\n').find(l => l.startsWith('JSON715 '));
   if (!riga) { console.log((r.stdout || '').slice(-1500), (r.stderr || '').slice(-1500)); return null; }
-  return JSON.parse(riga.slice(8)).filter(o => !o.nc && o.opp === 'gk_dive');
+  const Q = JSON.parse(riga.slice(8)).filter(o => !o.nc && o.opp === 'gk_dive'); if (Q.length < 3 && SCENE === SCENE0) console.log((r.stdout || '').split('\n').filter(l => /^gi/.test(l)).map(l => '    sonda: ' + l.slice(0, 220)).join('\n'));/* perche' una scena non e' giudicata */
+  return Q;
 }
 const posto0 = o => Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta));
 const difetti = o => { const d = []; if (!(o.ct >= 0.8 && o.hy - o.vy < 0.45)) d.push(`in piedi al contatto (clip ${o.ct} s, bacino a ${o.vy}, testa a ${o.hy})`); const volo = +((String((o.G && o.G[0] && o.G[0][0]) || '').match(/@([\d.]+)/) || [])[1] || 0) || 9, strada = Math.sign(posto0(o) - o.pzCross) * (o.pzTesta - o.pzCross); const posto = Math.max(-2.5, Math.min(2.5, 0.36 * o.bzTesta)), manca = +Math.abs(posto - o.pzTesta).toFixed(2); if (o.gap0 >= 3 && Math.abs(posto - o.pzCross) >= 1 && !(manca < 1) && !(strada >= 2 * volo)) d.push(`fermo nel volo (lontano ${o.gap0} u, dal suo posto a z ${posto.toFixed(1)} gli mancano ${manca} u)`); if (o.vis != null && o.vis < 0.5) d.push(`pallone attraverso il corpo (${o.vis} u)`); return d; };
@@ -27,7 +28,7 @@ function braccio(nome, S) {
   for (const o of S) { const d = difetti(o); if (d.length) k++; console.log(`    ${d.length ? '✗' : '✓'} gi${o.gi}:${o.ai} · clip ${o.ct} s · bacino ${o.vy} · portiere da z ${o.pzCross} a ${o.pzTesta} (incornata a z ${o.bzTesta}, guadagno ${o.guadagno} u, raggiungibile ${o.ragg} u) · pallone a ${o.vis} u${d.length ? ' → ' + d.join(' · ') : ''}`); }
   return { n: S.length, k };
 }
-const [sv, sr] = await Promise.all([corsa(''), corsa('__CPM_NO_G715')]);
+const sv = await corsa(''), sr = await corsa('__CPM_NO_G715');/* [giro 3430] un braccio alla volta: due pagine insieme sul runner non finivano una scena */
 { const male = (sv || []).filter(o => difetti(o).length); if (male.length) { male.forEach(o => console.log(`  prima prova gi${o.gi}:${o.ai}: ${difetti(o).join(' · ')}`)); for (const n of (await corsa('', male.map(o => `${o.gi}:${o.ai}`).join(','))) || []) { const j = sv.findIndex(o => o.gi === n.gi && o.ai === n.ai); if (j >= 0) sv[j] = n; } } }
 const V = braccio('VERDE', sv), R = braccio('ROSSO (__CPM_NO_G715)', sr);
 const okV = V && V.n >= 3 && V.k === 0, okR = R && R.n >= 3 && R.k >= 1;
