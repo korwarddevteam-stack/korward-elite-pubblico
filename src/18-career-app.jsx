@@ -3435,6 +3435,13 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
   /* [giro 3466 · PO-3693] la serata dei premi: pronta dalla Home a campionato finito (o a ultima gara giocata). Se non sei sul podio resta per «La notte dei premi» della sintesi */
+  /* [giro 3504 · PO-3731] settimana di una partita pesante: la sala della riunione tecnica si prepara nella Home, quando nessun'altra scena sta aspettando. Rosso __CPM_NO_G3504 */
+  const riu3504=(()=>{try{if(screen!=="dashboard"||riun2789||player.injured||player.isSuspended||(player.compito876&&!player.compito876.visto)||typeof preparaRiu3504!=='function'||!_g2789())return null;const md=getThisWeekMatchday();if(!md||fatta2789(player,md))return null;const m=motivo2789(player,md);return m?{md,m}:null;}catch(_e){return null;}})();
+  const riu3504Ref=useRef(null),riuK3504=riu3504?chiave2789(player,riu3504.md):'';
+  riu3504Ref.current=riu3504?(solo)=>{const md=riu3504.md,opp=/^euro/.test(md.type||"")?(md.opponentData||CLUBS.find(c=>c.id===md.opponentId)||CLUBS.find(c=>c.n===md.opponentName)):avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return false;const q=dati2789(player,md,opp,riu3504.m,null);return solo?serveRiu3504(player,q):serveRiu3504(player,q)&&preparaRiu3504(player,q);}:null;
+  useEffect(()=>{if(!riuK3504)return;let v0=()=>{};const vai=()=>{const R=riu3504Ref.current;try{if(!R||!R(true))return;}catch(_e){return;}v0();v0=dopoVelo3441(()=>{const Q=riu3504Ref.current;if(Q)Q(false);});};
+    vai();const iv=setInterval(vai,8000);/* un'altra scena puo' averne preso il posto, o l'allenamento ha cambiato i dati */return()=>{clearInterval(iv);v0();};},[riuK3504]);// eslint-disable-line
+  useEffect(()=>{if(screen!=="dashboard"&&!riun2789&&typeof buttaRiu3504==='function')buttaRiu3504();},[screen]);// eslint-disable-line
   const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
   useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466)return dopoVelo3441(()=>preparaGala3466(player));
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,screen,player.season,player.avatarId]);// eslint-disable-line
