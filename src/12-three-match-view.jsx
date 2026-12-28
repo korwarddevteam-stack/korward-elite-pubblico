@@ -2745,6 +2745,16 @@ function _spalle146(B,F,petto){const R=B&&(B.r3150||(B.r3150=_radice3150(B)));if
   const g=Math.max(0,Math.min(1,petto||0)),d=Math.max(0,t-b.t)/0.35;b.t=t;b.w=b.w<g?Math.min(g,b.w+d):Math.max(g,b.w-d);/* entra ed esce in un terzo di secondo: chi smette di applaudire non scatta */
   if(b.w>0){let N=null;if(R.userData.rig1108){N=b.nas;if(!N){N=b.nas=[];R.traverse(o=>{if(o.isSkinnedMesh&&!o.visible&&o.skeleton&&o.skeleton.bones.indexOf(B.upperarm_l)>=0)N.push(o);});}for(const o of N)o.visible=true;}/* i bambini: il corpo che si vede copia quello nascosto sotto, il gesto si fa su quello */
     if(_applauso1712(R,b.w*b.w*(3-2*b.w),t*(0.90+0.03*((b.i*5)%8)),b.i*2.39))b.f=1;if(N)for(const o of N)o.visible=false;}return m;}
+/* [giro 3199 · PO-3426] IL POLSO DI LATO, DOPO LA SPALLA. _lato3198 (src/11) raccoglie la mano nella clip, ma quando la regola delle spalle sposta l'omero la mano resta girata com'era nel mondo e
+   l'avambraccio no: il polso tornava a storcersi (misurato in missed-chance: 21 gradi nella clip, 44 sul corpo). Qui, ultimo passo: oltre 26 gradi verso il pollice o 34 verso il mignolo la mano segue
+   l'avambraccio, con un tetto dolce a 32 e 42. Gira solo la mano intorno al polso. Le prese gia' disegnate dalla scena (perno1875) non si toccano. Rosso __CPM_NO_G3198. */
+const _m3199=typeof WeakMap!=='undefined'?new WeakMap():null;let _w3199=null;
+function _lato3199(HA){if(!_m3199||(typeof window!=='undefined'&&window.__CPM_NO_G3198))return;const T=THREE,W=_w3199||(_w3199={h:new T.Vector3(),w:new T.Vector3(),f:new T.Vector3(),a:new T.Vector3(),r:new T.Quaternion()});
+  for(const k of ['l','r']){const H=HA[k];if(!H||H.userData.perno1875!=null)continue;let R=_m3199.get(H);
+    if(R===undefined){R=null;const riposo=n=>{let b=H.getObjectByName(n+k);if(!b)return null;const v=new T.Vector3();while(b&&b!==H){v.multiply(b.scale).applyQuaternion(b.quaternion).add(b.position);b=b.parent;}return v;};const m=riposo('middle_01_'),i=riposo('index_01_'),p=riposo('pinky_01_');if(m&&i&&p)R={m:m.normalize(),W:i.sub(p)};_m3199.set(H,R);}
+    if(!R)continue;W.f.copy(H.position).normalize();W.h.copy(R.m).applyQuaternion(H.quaternion);W.w.copy(R.W).applyQuaternion(H.quaternion);W.w.addScaledVector(W.h,-W.w.dot(W.h));W.w.addScaledVector(W.f,-W.w.dot(W.f));if(W.w.lengthSq()<1e-8)continue;W.w.normalize();
+    const d=Math.asin(Math.max(-1,Math.min(1,W.h.dot(W.w))))*57.29578,z=d>26?26+6*(1-Math.exp(-(d-26)/6)):d<-34?-34-8*(1-Math.exp((d+34)/8)):d;if(Math.abs(z-d)<0.05)continue;
+    W.a.crossVectors(W.f,W.w).normalize();W.r.setFromAxisAngle(W.a,(z-d)/57.29578);H.quaternion.premultiply(W.r).normalize();_umw1334(H);}}
 function _spalle146c(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -2806,7 +2816,7 @@ function _spalle146c(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_
     if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){if(_g3147())_mira3147(F,W.e2,W.t);else{W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));}_umw1334(F);}
     if(forza1613){F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.q.setFromUnitVectors(W.av0,W.hn.sub(W.el).normalize());W.lw.identity().slerp(W.q,0.7);W.hq[k].premultiply(W.lw);}/* [giro 1613] la mano accompagna l'avambraccio che scende: il polso non si spezza */
     _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
-  _gomito1875(B);_polso1875(B);_torsione1875(B);if(typeof window!=='undefined'&&window.__CPM_W1878)window.__CPM_W1878(B);/* testimone del giro 1878: solo sul banco */
+  _gomito1875(B);_polso1875(B);_torsione1875(B);_lato3199(HA);if(typeof window!=='undefined'&&window.__CPM_W1878)window.__CPM_W1878(B);/* testimone del giro 1878: solo sul banco */
   for(const U of [UL,UR]){const u=U.userData;if(u.f146b)u.p23o.copy(U.position);else u.p146bo.copy(U.position);}/* l'uscita la registra chi ha preso l'ingresso */
   for(const b of tutte){const u=b.userData;if(!u.q146bo)u.q146bo=new T.Quaternion();u.q146bo.copy(b.quaternion);}
   try{if(typeof window!=='undefined'&&window.__CPM_N146)window.__CPM_N146[mosso?1:0]++;}catch(_e3){}
