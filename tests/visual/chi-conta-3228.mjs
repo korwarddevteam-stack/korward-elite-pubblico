@@ -13,7 +13,7 @@ const CHI = process.argv[2] ? process.argv[2].split(',') : ['spogliatoio', 'nata
 async function caso(b, url, n, flag) {
   const x = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await x.newPage(); await installCdnRoutes(x);
   try {
-    await p.addInitScript(f => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_DISCO502: 1 }); f.forEach(k => window[k] = 1); }, flag);
+    await p.addInitScript(f => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1 }); f.forEach(k => window[k] = 1); }, flag);
     await p.goto(url, { waitUntil: 'load', timeout: 90000 }); await p.waitForFunction(() => document.getElementById('root').children.length > 0 && typeof Spogliatoio854 === 'function', null, { timeout: 60000 });
     await p.evaluate(() => voltiPronti225(9000, false));
     await p.evaluate(([comp, props]) => {

@@ -17,7 +17,7 @@ const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.met
 async function braccio(b, url, rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(ctx);
   await page.addInitScript(o => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', o.s); localStorage.setItem('cpm-intro-seen', '1');
-    Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_MS2356: 500, __CPM_NO_G2716: 1, __CPM_NO_G2715: 1 }, o.r ? { __CPM_NO_G3013: 1, __CPM_NO_G3014: 1 } : {}); }, { s: SAVE, r: rosso });
+    Object.assign(window, { __CPM_GLB: true, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1, __CPM_MS2356: 500, __CPM_NO_G2716: 1, __CPM_NO_G2715: 1 }, o.r ? { __CPM_NO_G3013: 1, __CPM_NO_G3014: 1 } : {}); }, { s: SAVE, r: rosso });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => typeof InfermeriaStage1018 === 'function' && document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(800);
   await page.evaluate(() => { window.nomiPartita2356 = () => null; });/* le teste della prossima partita hanno il loro guardiano (casa-2356) */
   await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
