@@ -1368,3 +1368,40 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Risultato.** 0 % su entrambi i semi. **Guardiano** `testa-scoperta-3529`, rosso `__CPM_NO_G3529`.
 **Rossi già sulla base.** testa-libera-2866: braccio verde a posto, braccio rosso cieco (testa64 a 0,65-0,71 u contro 0,5), uguale sul commit c48befa46.
 **Limiti.** Solo esiti di gol; non girati gate completo, partita-vera, telefono.
+
+## Giro 3530 · PO-3757 — anche dopo l'occasione sprecata nessuno resta in guardia
+**Misura** (film a passo fisso, seme 52, 7 azioni fallite). In gi80 e gi6 (testa) 7-10 avversari su 10 restano accovacciati in guardia con il pallone fuori e l'eroe già disperato, fino a fine scena; nelle altre 1-5.
+**Causa.** Il 3471 scioglieva la guardia solo dopo il gol.
+**Correzione** (src/12, `_attesa32`): dal disappunto dell'eroe (`_mis2121`, legato alla scena) la guardia si scioglie nella posa ferma. Portieri invariati.
+**Risultato.** Quota in guardia da 0,67 a 0. **Guardiano** `guardia-finita-3530`, rosso `__CPM_NO_G3530`.
+**Lasciato com'è.** Nel duello di testa l'avversario salta quando il pallone è partito: lo prescrive la regola del giro 343 (l'intervento parte al contatto).
+**Limiti.** Non girati gate completo, partita-vera, telefono.
+**Ripristino del 3471.** Nell'unione della 7.999.795 le due chiamate di `_attesa32` hanno perso l'argomento dell'esultanza: gambe-festa-3471 era rosso su main (guardia dopo il gol 0,32-0,40). Ora la funzione legge `S._esu3530`, scritto accanto al blocco 3472: niente argomenti da perdere. Dopo: 0.
+
+## Giro 3531 · PO-3758 — saltato l'uomo la camera resta dietro l'eroe
+**Richiesta** (Antonio, 27/12): «non far vedere spesso il viso dell'eroe, cura le scene 3d».
+**Misura** (film a passo fisso, seme 52, highlight normale). gi30: dopo il dribbling riuscito la camera supera l'eroe di 5-6 u e lo guarda in viso nel 56 % dei fotogrammi, porta fuori quadro. A fine corsa l'eroe supera il punto d'arrivo e torna indietro di 0,61-0,85 u, anche dopo un pallone recuperato (gi31, gi32).
+**Correzione** (src/12). Il finale «uomo saltato» usa la vista da dietro verso la porta, come gli altri finali normali (nei momenti decisivi resta com'era; la punizione conquistata pure). `_supera3531`: se il punto d'arrivo è già alle spalle e vicino, l'eroe si ferma dov'è.
+**Risultato.** Viso 0,56 → 0; passo indietro 0,85 → 0. **Guardiano** `dribbling-spalle-3531`, rosso `__CPM_NO_G3531`. `recupero-dietro-3158`: il braccio rosso spegne anche la regola nuova, soglie invariate.
+**Rossi già su main 795.** contrasto-1978 (gi155 coperto 0,3) e recupero-viso-2783 (braccio rosso cieco), stessi numeri.
+dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori dallo stacco, 5 prove su 7 qui e 6 su 7 su main: non viene da questo giro, si guarda nel 3532.
+**Limiti.** dribbling-226 non finito in 580 s (25 esecuzioni verdi, una rossa: gi18; braccio rosso non girato). Non girati gate completo, partita-vera, telefono.
+
+## Giro 3532 · PO-3759 — sul gol del compagno la camera non scatta
+**Da dove.** dribbling-226, gi18 riuscito (dribbling + assist): «1 salto di camera fuori dagli stacchi», 6 prove su 7 anche su main 795.
+**Causa misurata** (sentinella sulla posizione della camera). Nel blocco del giro 1807 (camera dietro il compagno), quando il tiro entra il soggetto diventa il pallone; la regola 2779 lo rende subito al compagno, ma solo oltre x 47,6, e il pallone tocca la linea a x 47,6 esatto. Per un fotogramma la camera parte verso un punto a 20 u, poi torna: 4,1-4,8 u di scatto. Dipende dal passo: a 50 ms per fotogramma (telefono lento) si vede, a 33 ms in questa scena non capita, a 17 ms vale 0,18 u.
+**Correzione** (src/12): la regola 2779 vale da x 47.
+**Risultato** (film a passo fisso, 50 ms): scatto 4,76 → 0,19 u. dribbling-226 su gi18: 2 su 2 verdi, zero salti.
+**Guardiano** `gol-compagno-fermo-3532`, rosso `__CPM_NO_G3532`. Vicini verdi: gol-compagno-2779, compagno-1807, pallone-vista-2084, palo-compagno-2273, assist-fuori-2179, marcatore-rete-3155, dribbling-spalle-3531, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera, telefono; dribbling-226 solo su gi18.
+
+## Giro 3554 · PO-3781 — Gol subito dopo un intervento a vuoto: l'eroe resta di spalle, chi segna non sta addosso alla camera
+
+- **Difetto** (film-1700, seme 61, highlight normali gi33, 44, 132, 134 con esito «goal_against»): dall'ingresso in rete il viso dell'eroe era verso la camera nel 91% dei fotogrammi in gi33 e nel 72% in gi132 (91% nel giro del guardiano). In gi33 il marcatore esultava a 1,4 u dall'obiettivo e copriva un quarto dell'immagine.
+- **Causa**: dopo l'intervento l'eroe tornava al suo punto logico, verso il campo, e la corsa lo girava; la camera (giro 1708) era alle sue spalle rispetto alla porta, quindi lo prendeva in viso.
+- **Correzione** (src/12, `_subito3554`, rosso `__CPM_NO_G3554`): se il punto logico e' verso il campo l'eroe non ci torna; si gira verso il pallone in rete; la camera sceglie il lato libero restando entro 0,3 rad (oltre 0,45 eroe, pallone e pali non stanno insieme su un telefono); il marcatore si sposta di lato fuori dal cono dell'obiettivo prima di esultare.
+- **Dopo**: viso gi33 0%, gi132 9-10%, gi44 11%, gi134 22% (prima 10% e 21%: invariati); pallone e pali nel quadro in 16 scene su 16.
+- **Guardiano** `gol-subito-spalle-3554` (~20 s), verde e rosso.
+- **Vicini verdi**: gol-subito-1708, gol-subito-2121, perso-subito-3422, difesa-persa-1975, portiere-nostro-2036, anticipo-tuffo-2785, dribbling-spalle-3531, guardia-finita-3530, mappa-unica, test:logic 81/0.
+- **Rosso gia' su main 795**: saltato-subito-2722 («verde null, rosso null»: non giudica nessuno dei due bracci).
+- **Non girati**: gate completo, partita-vera, telefono.
+- Prima e dopo: `/mnt/project-files/giri/braccia-1610/gol-subito-spalle-3554-prima-dopo.jpg`.

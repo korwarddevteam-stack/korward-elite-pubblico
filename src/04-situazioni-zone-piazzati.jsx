@@ -965,6 +965,15 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
   SITUATIONS.forEach(s=>{if(!s||s._s2762||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,x=(z.x[0]+z.x[1])/2;if(!(x>83.5))return;
     const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
     if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
+/* [giro 3512 PO-3739 · seguito del 2763, rosso __CPM_NO_G3512, guardiano distanza-tiro-2762] CONTA IL BORDO DELLA ZONA, NON IL CENTRO. La regola qui sopra guardava il centro
+   della zona di partenza: una zona larga (x 78-88) passava, e l'eroe poteva nascere a 88. MISURATO nel gioco com'e' (36 scene di tiro): calcio a 9,6-10 u dalla porta in gi98 e gi145,
+   4,9 in gi97, 8 in gi160 secondo il sorteggio. Le scene col pallone gia' dell'eroe arretrano finche' il bordo vicino alla porta sta a x 84 (14,6 u). Zona di prima e spostamento
+   restano in `_s2762`: scelta della scena e probabilita' non cambiano. Deviazioni, controbalzi e cross restano sotto porta. */
+(()=>{try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2763||window.__CPM_NO_G3512))return;
+  const T=[/Solo davanti al portiere!/,/Difensore di fronte — come lo superi/,/Con palla in area — un difensore/,/Sponda e rimorchio in area/,/Tiro ad incrociare sul palo lontano/,/Controllo e tiro fulmineo/,/Tiro col mancino a sorpresa/,/Spalle alla porta in area — come ti giri/,/Cucchiaio in area!/,/Finta di esterno e tiro interno/,/Tiro di potenza sul palo corto/,/Elastico in area/,/Scarta il portiere in uscita/,/Tunnel in area! Passa in mezzo/,/Dribbling in spazio ristretto/,/Davanti alla tua ex squadra/,/Stadio in delirio! Fai il gol/,/Guadagna una punizione!/,/Portiere in uscita — scartalo/,/Taglio dal lato (destro|sinistro) verso il centro/,/Slalom in area! Tre difensori/,/CI CREDIAMO! La rimonta/,/Ultima linea difensiva da superare/,/Cucchiaio a giro sul palo lontano/];
+  SITUATIONS.forEach(s=>{if(!s||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,dx=z.x[1]-84;if(!(dx>0.5))return;const p=s._s2762;
+    s._s2762={dx:(p?p.dx:0)+dx,dy:p?p.dy:0,z:p?p.z:z};s.startZone={...z,x:[z.x[0]-dx,84]};
+    if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],z.x[0]-dx),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
 /* [giro 2821 PO-3048, richiesta coordinatore 26/12 «cerca le ripetizioni negli highlights»] IL TITOLO DELLA SCENA NON TORNA. Misurato su 18 partite vere di fila (117
    highlights): un titolo su tre si era gia' visto nella stessa partita (16) o in quella prima (23), perche' ogni tipo ne aveva due («Fra le linee, X esce in ritardo!»
