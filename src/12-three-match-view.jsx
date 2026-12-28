@@ -17632,7 +17632,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                (il cambio di campo resta alto). Il moto in pianta non cambia. */
             const _d1568=(sg.kind==="pass"||sg.kind==="give")&&_f0387&&sg.to?Math.hypot(sg.to[0]-_f0387[0],(sg.to[1]-_f0387[1])*0.68):0;
             const _h1568=(typeof window!=='undefined'&&window.__CPM_NO_G1568)?1.0:(_d1568<=16?0.08:Math.min(1.0,0.08+(_d1568-16)/18*0.92));
-            const _arcH=sg.kind==="cross"?4.2:sg.kind==="through"?0.35:(sg.kind==="pass"||sg.kind==="give")?_h1568:0.0;
+            /* [giro 3377 · PO-3604. Rosso __CPM_NO_G3377, guardiano campanile-vicino-3377] il pallone di un compagno vicino e' un tocco sopra l'erba, non un campanile: da 4,6 u saliva a 5,1 e ricadeva in 0,6 s (seme 481 hl 6). La parabola piena resta da 20 u in su. */
+             const _arcH=(sg.kind==="cross"&&sg.tag==="orig26"&&sg.from&&sg.to&&!(typeof window!=='undefined'&&window.__CPM_NO_G3377))?clamp(0.5+Math.hypot(sg.to[0]-sg.from[0],(sg.to[1]-sg.from[1])*0.68)*0.185,0.5,4.2):sg.kind==="cross"?4.2:sg.kind==="through"?0.35:(sg.kind==="pass"||sg.kind==="give")?_h1568:0.0;
             /* [giro 342 PO-629] l'ultimo tratto prima di un colpo di testa porta il pallone ALLA quota del colpo senza gobba: MISURATO (gi108
                spizzata) col seno di 0,35 sul tratto di controllo il pallone passava sopra la testa (0,15 u a -0,04 s), poi scendeva sotto e il
                colpo partiva a 0,41-0,46 u; e sui cross il pallone «galleggiava» accanto alla testa (velocita' minima 0-0,4 u/s). */
