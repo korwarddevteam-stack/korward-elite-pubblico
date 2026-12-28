@@ -14,6 +14,8 @@
     "attesa-3467:rosso": "CPM_ROSSO=1 node attesa-3467.mjs",
     "pronta-3544": "node pronta-3544.mjs",
     "pronta-3544:rosso": "CPM_ROSSO=1 node pronta-3544.mjs",
+    "pronta-3547": "CPM_CASO=podio CPM_HOME=50 node pronta-3545.mjs",
+    "pronta-3547:rosso": "CPM_CASO=podio CPM_ROSSO=1 CPM_HOME=30 node pronta-3545.mjs",
     "pronta-3545": "node pronta-3545.mjs",
     "pronta-3545:rosso": "CPM_ROSSO=1 node pronta-3545.mjs",
     "pronta-3545:colore": "CPM_ROSSO=colore node pronta-3545.mjs",

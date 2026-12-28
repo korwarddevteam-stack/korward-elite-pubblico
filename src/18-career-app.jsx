@@ -3487,10 +3487,15 @@ const getThisWeekMatchday=()=>{
   const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
   /* [giro 3545 · PO-3772] campione senza nessun podio personale: il gala non si apre (giro 2992) e si va dritti alla parata, che cosi' si preparava solo al tocco. I premi sono
      una funzione dei dati della stagione, nessun sorteggio: qui si sa gia' come finira'. In quel caso dietro la Home si monta la parata al posto del gala. Rosso __CPM_NO_G3545 */
-  const par3545=React.useMemo(()=>{try{if(!gala3466||(typeof window!=='undefined'&&window.__CPM_NO_G3545)||!_g2992())return null;
+  const fin3545=React.useMemo(()=>{try{if(!gala3466||(typeof window!=='undefined'&&window.__CPM_NO_G3545)||!_g2992())return null;
     const fs=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),id=player.club?.id||player.club?.n,pos=fs.findIndex(t=>t.id===id||(t.n||t.name)===(player.club?.n||player.club?.name));
     if(pos!==0&&!(player.euro&&player.euro.champion))return null;const aw=(player.lastAwards&&player.lastAwards.season===(player.season||1)&&player.lastAwards.aw)||generateSeasonAwards(player,fs);
-    return podio2992(aw)?null:{club:player.club,season:player.season,isChampion:pos===0,euro:player.euro||null};}catch(_e){return null;}},[gala3466,player.standings,player.season,player.goals]);// eslint-disable-line
+    return {podio:podio2992(aw),club:player.club,season:player.season,isChampion:pos===0,euro:player.euro||null};}catch(_e){return null;}},[gala3466,player.standings,player.season,player.goals]);// eslint-disable-line
+  const par3545=fin3545&&!fin3545.podio?fin3545:null;
+  /* [giro 3547 · PO-3774] col podio c'e' prima il gala, ma chi lo salta in fretta trovava la parata ancora da montare: quando il gala e' pronto e la Home e' ancora davanti, da 6 GB in su si
+     prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
+  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
+    const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
   useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player));return()=>via();},[!!par3545,player.season]);// eslint-disable-line
   useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player));
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
