@@ -212,7 +212,7 @@
 "giornata {0}: {1} {2}-{3} {4}": "matchday {0}: {1} {2}-{3} {4}",
 "🌍 Qualificazioni {0}, {1}.": "🌍 {0} qualifiers: {1}.",
 "🌍 Sorteggiato il girone di qualificazione {0}: {1}. Otto giornate nelle soste, passano le prime due.": "🌍 Qualifying group drawn, with a place {0} at stake: {1}. Eight matchdays in the international breaks, the top two go through.",
-"🌍 Girone di qualificazione {0}: {1}. Passano le prime due.": "🌍 Qualifying group for a place {0}: {1}. The top two go through.",
+"🌍 Girone di qualificazione {0}: {1}. Passano le prime due.": "🌍 Qualifying group for {0}: {1}. The top two go through.",
 "🌍 {0} qualificata {1}!": "🌍 {0} will be {1}!",
 "😔 {0} fuori: {1}ª nel girone.": "😔 {0} out: {1#} in the group.",
 "{0} Nazionale: {1}.": "{0} National team: {1}.",

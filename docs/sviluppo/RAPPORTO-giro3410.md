@@ -27,3 +27,5 @@
 
 **Controlli girati sulla 788 unita (28/12):** check-src identico · lingua-3410 verde e rosso · mappa-unica · design-system, un-byte-3082, privacy-542, trenino-317 verdi (questi quattro prima dell'unione con la 788) · build web ok.
 **righe-perse-3321:** rosso nel mio clone (58 righe), ma e' rosso anche su origin/main da solo (75): il clone e' parziale. Le uniche due righe di codice che questo giro toglie da src/ sono lo schema V/P/S in src/11 e src/18, modificate apposta. Da rifare sul clone completo del treno.
+
+**Secondo giro di prove (28/12, provini e partita con corpi 3D accesi in inglese):** trovate e corrette le scritte che un componente restituisce come testo semplice (`EmoText`: nome della giocata, titolo dell'esito, umore della curva), che restavano in italiano: il motore ora copre anche `document.createTextNode`. Elenchi di nazioni, frasi tra virgolette dentro una frase, passaggi «per te», avviso di rinnovo. Dopo la correzione: 0 errori di pagina su tre partite-robot; restano in italiano nomi, marchi e cori. lingua-3410 rifatto: verde e rosso.

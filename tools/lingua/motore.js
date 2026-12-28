@@ -42,7 +42,8 @@
   /* un valore puo' arrivare con la sua preposizione italiana («al Milan», «del Milan»): in inglese la mette la frase se ce l'ha gia', altrimenti si traduce */
   var PREP=/^(?:(a|al|allo|alla|ai|agli|alle|di|del|dello|della|dei|degli|delle|da|dal|dallo|dalla|dai|dagli|dalle|in|nel|nello|nella|nei|negli|nelle|su|sul|sullo|sulla|con|col|contro|per|il|lo|la|i|gli|le) |(all|dell|dall|nell|sull|l)['’])(?=.)/i;
   var PEN={a:'to',d:'of',D:'from',n:'in',s:'on',c:'with',k:'against',p:'for',l:''};
-  var valore=function(c,prima,p){if(c==='Rosa')return c;if(c in ES)return ES[c];var m=PREP.exec(c);if(!m)return tr(c,p+1);
+  var valore=function(c,prima,p){if(c==='Rosa')return c;if(c in ES)return ES[c];
+    if(c.indexOf(', ')>0){var L=c.split(/, | e (?=\S+$)/);if(L.every(function(x){return x in ES||x in NO;})&&L.length>1)return c.replace(/[^,]+?(?=, | e \S+$|$)/g,function(x){var y=x.replace(/^\s+|^,\s*| e /g,'');return y in ES?x.replace(y,ES[y]):y in NO?x.replace(y,NO[y]):x;}).replace(/ e (?=\S+$)/,' and ');}/* elenco (nazioni, ruoli) */var m=PREP.exec(c);if(!m)return tr(c,p+1);
     var t=c.trim();if(modelli(t,p+1,true)!=null)return tr(c,p+1);
     var w=(m[1]||m[2]).toLowerCase(),q=/^(il|lo|la|i|gli|le|l)$/.test(w)?'l':/^da/.test(w)?'D':w==='contro'?'k':w==='in'?'n':w[0],r=tr(c.slice(m[0].length),p+1);
     var x=PEN[q];if(!x||/\b(to|at|of|from|in|by|for|against|with|the|on|off|into|beat|face|facing|over|join|joining|leave|leaving|than)\s+(the\s+)?$/i.test(prima))return r;return x+' '+r;};
@@ -53,7 +54,7 @@
     c=c.filter(function(o,i){return c.indexOf(o)===i&&(deboli||o.n>8);}).sort(function(a,b){return b.n-a.n;});
     var best=null,bv=1e9;for(var i=0;i<c.length;i++){SPESA++;var m=rx(c[i]).exec(s);if(!m||!conti(c[i],m)||(!deboli&&m.slice(1).some(function(x){return x&&FRASE.test(x);})))continue;var r=riempi(c[i],m,p),v=resti(r);if(v<bv){best=r;bv=v;if(!v)break;}}return best;};
   /* si divide dal separatore piu' forte al piu' debole; il punto resta attaccato alla sua frase */
-  var SEP=[/(\n+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)(?<![\s(]\p{Lu}\.)(?<!^\p{Lu}\.)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
+  var SEP=[/(\n+)/,/(\s+(?=[«“])|(?<=[»”])\s+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)(?<![\s(]\p{Lu}\.)(?<!^\p{Lu}\.)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
   /* a pezzi, ma prima si cerca il tratto piu' lungo che nel dizionario sta intero */
   var INT=new Map();
   var intero=function(t,p){var c=INT.get(t);if(c!==undefined)return c;c=intero0(t,p);if(INT.size>5000)INT.clear();INT.set(t,c);return c;};
@@ -89,7 +90,7 @@
   };
   var MEM=new Map(),REV=new Map();
   function tr(s,p){
-    if(typeof s!=='string'||!s)return s;var c=MEM.get(s);if(c!==undefined)return c;
+    if(typeof s!=='string'||!s)return s;var c=MEM.get(s);if(c!==undefined)return c;if(s.length>12&&REV.has(s.trim()))return s;/* e' gia' una nostra traduzione */
     p=p||0;if(!p)SPESA=0;var r;if(!LET.test(s))r=numeri(s);else{r=cerca(s,p);if(r==null)r=s;r=numeri(r);if(r!==s)r=r.replace(/«\s*/g,'“').replace(/\s*»/g,'”');}
     if(MEM.size>20000)MEM.clear();MEM.set(s,r);
     if(r!==s){if(REV.size>40000)REV.clear();var a=s.trim(),b=r.trim();if(!REV.has(b))REV.set(b,a);var x=nucleo(b)[1],y=nucleo(a)[1];if(x&&!REV.has(x))REV.set(x,y);
@@ -135,6 +136,8 @@
     var fuori=function(e){var g=e.nodeName;return g==='STYLE'||g==='SCRIPT'||g==='TEXTAREA';};
     Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:true,get:function(){if(this.nodeType!==1||fuori(this))return dT.get.call(this);var s='';testi(this,function(x){s+=indietro(x);});return s;},
       set:function(v){dT.set.call(this,this.nodeType===1&&typeof v==='string'&&!fuori(this)?tr(v):v);}});
+    /* un componente che restituisce una stringa (EmoText) non passa da createElement: React ne fa un nodo di testo */
+    var cT=Document.prototype.createTextNode;Document.prototype.createTextNode=function(v){return cT.call(this,typeof v==='string'&&v.length>1?tr(v):v);};
     var dV=Object.getOwnPropertyDescriptor(Node.prototype,'nodeValue');Object.defineProperty(Node.prototype,'nodeValue',{configurable:true,enumerable:true,get:dV.get,set:function(v){dV.set.call(this,typeof v==='string'&&v.length>1&&!(this.parentNode&&fuori(this.parentNode))?tr(v):v);}});
     Object.defineProperty(HTMLElement.prototype,'innerText',{configurable:true,enumerable:true,get:function(){var s=dI.get.call(this);if(!LET.test(s))return s;testi(this,function(x){var a=x.trim(),b=a&&indietro(a);if(b&&b!==a){if(s.indexOf(a)>=0)s=s.replace(a,function(){return b;});else if(s.indexOf(a.toUpperCase())>=0)s=s.replace(a.toUpperCase(),function(){return b.toUpperCase();});}});return s;},
       set:function(v){dI.set.call(this,typeof v==='string'?tr(v):v);}});
