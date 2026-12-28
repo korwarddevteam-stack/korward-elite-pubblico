@@ -3927,6 +3927,406 @@
     "sha256": "00d1ec0b442db60ade056fe24a72c18cc0f8deed23301f5ec961029f3eb810f9",
     "taglio": "tratto [0, 11.61) s, sfumato in testa e in coda, ripetuto 4 volte con un crescendo"
    }
+  },
+  "sfx/ambiente/ufficio.ogg": {
+   "evento": "ambiente.ufficio",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 8.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 36442,
+    "mp3": 68564
+   },
+   "ciclo_s": [
+    0.25,
+    8.25
+   ]
+  },
+  "sfx/ambiente/ufficio.mp3": {
+   "evento": "ambiente.ufficio",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 8.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 36442,
+    "mp3": 68564
+   },
+   "ciclo_s": [
+    0.25,
+    8.25
+   ]
+  },
+  "sfx/ambiente/infermeria.ogg": {
+   "evento": "ambiente.infermeria",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 8.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 36795,
+    "mp3": 68564
+   },
+   "ciclo_s": [
+    0.25,
+    8.25
+   ]
+  },
+  "sfx/ambiente/infermeria.mp3": {
+   "evento": "ambiente.infermeria",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 8.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 36795,
+    "mp3": 68564
+   },
+   "ciclo_s": [
+    0.25,
+    8.25
+   ]
+  },
+  "sfx/ambiente/palestra.ogg": {
+   "evento": "ambiente.palestra",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 9.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 40097,
+    "mp3": 76436
+   },
+   "ciclo_s": [
+    0.25,
+    9.25
+   ]
+  },
+  "sfx/ambiente/palestra.mp3": {
+   "evento": "ambiente.palestra",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 9.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 40097,
+    "mp3": 76436
+   },
+   "ciclo_s": [
+    0.25,
+    9.25
+   ]
+  },
+  "sfx/ambiente/casa.ogg": {
+   "evento": "ambiente.casa",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 16.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 71693,
+    "mp3": 132500
+   },
+   "ciclo_s": [
+    0.25,
+    16.25
+   ]
+  },
+  "sfx/ambiente/casa.mp3": {
+   "evento": "ambiente.casa",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 16.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 71693,
+    "mp3": 132500
+   },
+   "ciclo_s": [
+    0.25,
+    16.25
+   ]
+  },
+  "sfx/ambiente/strada.ogg": {
+   "evento": "ambiente.strada",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 16.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 73538,
+    "mp3": 132500
+   },
+   "ciclo_s": [
+    0.25,
+    16.25
+   ]
+  },
+  "sfx/ambiente/strada.mp3": {
+   "evento": "ambiente.strada",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 16.5,
+   "canali": 2,
+   "byte": {
+    "ogg": 73538,
+    "mp3": 132500
+   },
+   "ciclo_s": [
+    0.25,
+    16.25
+   ]
+  },
+  "sfx/ambiente/peso-1.ogg": {
+   "evento": "ambiente.peso-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 4574,
+    "mp3": 5828
+   }
+  },
+  "sfx/ambiente/peso-1.mp3": {
+   "evento": "ambiente.peso-1",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 4574,
+    "mp3": 5828
+   }
+  },
+  "sfx/ambiente/peso-2.ogg": {
+   "evento": "ambiente.peso-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 4549,
+    "mp3": 5828
+   }
+  },
+  "sfx/ambiente/peso-2.mp3": {
+   "evento": "ambiente.peso-2",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 4549,
+    "mp3": 5828
+   }
+  },
+  "sfx/ambiente/peso-3.ogg": {
+   "evento": "ambiente.peso-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 3839,
+    "mp3": 5828
+   }
+  },
+  "sfx/ambiente/peso-3.mp3": {
+   "evento": "ambiente.peso-3",
+   "licenza": "nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3513, seme fisso)",
+   "cc0": true,
+   "generatore": "tools/audio-3494/genera.py",
+   "durata_s": 0.9,
+   "canali": 1,
+   "byte": {
+    "ogg": 3839,
+    "mp3": 5828
+   }
+  },
+  "music/temi/2696-tenera.ogg": {
+   "evento": "tema.tenera: nozze, nascita, brindisi di Natale",
+   "cc0": true,
+   "titolo": "Happy moments (piano 1.4)",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 41.99,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -4.5,
+   "loop": true,
+   "byte": {
+    "ogg": 411277,
+    "mp3": 504596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/happy-moments",
+    "file": "https://opengameart.org/sites/default/files/piano1.4_0.ogg",
+    "autore": "Centurion_of_war",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "c8a94e9bc928e6701784c6533a467392f7fee7490c53c65766401a71e5d5b496",
+    "taglio": "tratto [2, 44) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-tenera.mp3": {
+   "evento": "tema.tenera: nozze, nascita, brindisi di Natale",
+   "cc0": true,
+   "titolo": "Happy moments (piano 1.4)",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 41.99,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -4.5,
+   "loop": true,
+   "byte": {
+    "ogg": 411277,
+    "mp3": 504596
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/happy-moments",
+    "file": "https://opengameart.org/sites/default/files/piano1.4_0.ogg",
+    "autore": "Centurion_of_war",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "c8a94e9bc928e6701784c6533a467392f7fee7490c53c65766401a71e5d5b496",
+    "taglio": "tratto [2, 44) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-ricordo.ogg": {
+   "evento": "tema.ricordo: rientro da un lungo infortunio e addio al pubblico",
+   "cc0": true,
+   "titolo": "Piano & Drums, positive melancholy [2:12]",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 40.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.2,
+   "loop": true,
+   "byte": {
+    "ogg": 418999,
+    "mp3": 480692
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/piano-drums-positive-melancholy-212",
+    "file": "https://opengameart.org/sites/default/files/Valentin.ogg",
+    "autore": "Dizzy Crow",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "07edf39dc2409fb1afc78da821b3e5992940a5903cef4015b1aa8905c9b72c83",
+    "taglio": "tratto [0, 40) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-ricordo.mp3": {
+   "evento": "tema.ricordo: rientro da un lungo infortunio e addio al pubblico",
+   "cc0": true,
+   "titolo": "Piano & Drums, positive melancholy [2:12]",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 40.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.2,
+   "loop": true,
+   "byte": {
+    "ogg": 418999,
+    "mp3": 480692
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/piano-drums-positive-melancholy-212",
+    "file": "https://opengameart.org/sites/default/files/Valentin.ogg",
+    "autore": "Dizzy Crow",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "07edf39dc2409fb1afc78da821b3e5992940a5903cef4015b1aa8905c9b72c83",
+    "taglio": "tratto [0, 40) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-sfida.ogg": {
+   "evento": "tema.sfida: arrivo in un club nuovo, murale, contestazione",
+   "cc0": true,
+   "titolo": "Epic Trial",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 47.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.1,
+   "loop": true,
+   "byte": {
+    "ogg": 361491,
+    "mp3": 564788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/epic-trial",
+    "file": "https://opengameart.org/sites/default/files/epic_trial.mp3",
+    "autore": "Eldritch Grim",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8",
+    "taglio": "tratto [0, 47) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-sfida.mp3": {
+   "evento": "tema.sfida: arrivo in un club nuovo, murale, contestazione",
+   "cc0": true,
+   "titolo": "Epic Trial",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 47.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -7.1,
+   "loop": true,
+   "byte": {
+    "ogg": 361491,
+    "mp3": 564788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/epic-trial",
+    "file": "https://opengameart.org/sites/default/files/epic_trial.mp3",
+    "autore": "Eldritch Grim",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8",
+    "taglio": "tratto [0, 47) s, sfumato in testa e in coda"
+   }
   }
  }
 }

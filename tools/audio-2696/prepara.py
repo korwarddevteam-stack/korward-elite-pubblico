@@ -52,6 +52,16 @@ TEMI = {
   'vita-b': dict(titolo='Silver Lining (2025 remix)', autore='Bobjt', pagina='content/silver-lining', file='sites/default/files/silver_lining_2025_loop.mp3',
                   sha256='a02598a7a9da936ac45d7e452f5fe706bee612c9b3ffb2c4622a72fb0c69a51f', tratto=(0, 55, 0.3, 2.5), loop=True, quando='autografi, impegni fuori dal campo, infermeria (a turno)',
                   licenza=CC0, letta='2026-12-28'),
+  # [giro 3513 · PO-3740] tre temi per le scene che erano mute
+  'tenera': dict(titolo='Happy moments (piano 1.4)', autore='Centurion_of_war', pagina='content/happy-moments', file='sites/default/files/piano1.4_0.ogg',
+                  sha256='c8a94e9bc928e6701784c6533a467392f7fee7490c53c65766401a71e5d5b496', tratto=(2, 44, 0.05, 3), loop=True, quando='nozze, nascita, brindisi di Natale',
+                  licenza=CC0, letta='2026-12-28'),
+  'ricordo': dict(titolo='Piano & Drums, positive melancholy [2:12]', autore='Dizzy Crow', pagina='content/piano-drums-positive-melancholy-212', file='sites/default/files/Valentin.ogg',
+                  sha256='07edf39dc2409fb1afc78da821b3e5992940a5903cef4015b1aa8905c9b72c83', tratto=(0, 40, 0.02, 3), loop=True, quando='rientro da un lungo infortunio e addio al pubblico',
+                  licenza=CC0, letta='2026-12-28'),
+  'sfida': dict(titolo='Epic Trial', autore='Eldritch Grim', pagina='content/epic-trial', file='sites/default/files/epic_trial.mp3',
+                  sha256='8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8', tratto=(0, 47, 0.004, 1.5), loop=True, quando='arrivo in un club nuovo, murale, contestazione',
+                  licenza=CC0, letta='2026-12-28'),
 }
 
 

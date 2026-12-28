@@ -33,7 +33,7 @@ async function scene(rosso) {
   await p.evaluate(() => { AudioMgr.setOn('music', false); }); R.spento = await p.evaluate(() => !AudioMgr.getCfg().on.music); await p.evaluate(() => { AudioMgr.setOn('music', true); });
   await p.evaluate(() => __CPM_CAREER.dismiss()); R.chiuso = await aspetta(p, null, 5000);
   await p.evaluate(() => { AudioMgr.setOn('music', false); __CPM_CAREER.nego1008(); }); await sleep(1500); R.muto = !(await T(p)).suona; await p.evaluate(() => { AudioMgr.setOn('music', true); __CPM_CAREER.dismiss(); }); await aspetta(p, null, 5000);
-  await p.evaluate(() => __CPM_CAREER.patch({ popularity: 78, autografi883: 1 })); R.autografi = await p.waitForFunction(() => __CPM_TEMA2696().pila.includes('vita'), null, { timeout: 20000 }).then(() => true).catch(() => false);
+  await p.evaluate(() => __CPM_CAREER.patch({ popularity: 78, autografi883: 1, week: 6, weekLived: 6 })/* [giro 3513] dal giro 2593 nelle prime due settimane gli autografi aspettano: il salvataggio di prova stava alla seconda */); R.autografi = await p.waitForFunction(() => __CPM_TEMA2696().pila.includes('vita'), null, { timeout: 20000 }).then(() => true).catch(() => false);
   R.vita = await aspetta(p, 'vita', rosso ? 4000 : 15000);
   R.cer = await p.evaluate(async () => { AudioMgr.ceremony('premiazioni'); const a = __CPM_TEMA2696().ora; AudioMgr.ceremony(null); return a; });
   R.vitaFine = await p.waitForFunction(() => !__CPM_TEMA2696().pila.length, null, { timeout: 60000 }).then(() => true).catch(() => false);
