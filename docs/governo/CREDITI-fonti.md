@@ -70,15 +70,13 @@ Righe prese da `docs/sviluppo/RAPPORTO-giro3513.md`: licenza letta sulla pagina 
 - Musica «Fever Stadium (bpm165)» — giro 429 e 2562 (`music/menu/429-c-stadio`) · MintoDog · CC0 · opengameart.org/content/fever-stadium, letta il 27/11
 - Musica «The Ancient Legend» — giro 2696 (`music/temi/2696-vigilia`) · vitalezzz · CC0 · opengameart.org/content/the-ancient-legend, letta il 25/12
 - Musica «A Legend Will Rise» — giro 2696 (`music/temi/2696-vittoria`) · CodeManu · CC0 · opengameart.org/content/a-legend-will-rise-orchestral, letta il 25/12
-- Musica «Sad Orchestral Theme» — giro 2696 (`music/temi/2696-sconfitta`) · Gichco (profilo «obscure music») · CC0 · opengameart.org/content/sad-orchestral-theme, letta il 25/12
 - Musica «At Home - Orchestral» — giro 2696 (`music/temi/2696-vita`) · Wolfgang_ · CC0 · opengameart.org/content/at-home-orchestral, letta il 25/12
 - Musica «Prologue Theme» — giro 2696 (`music/temi/2696-presidente`) · CleytonKauffman · CC0 · opengameart.org/content/prologue-theme, letta il 25/12
 - Musica «Cinematic percussion loop» — giro 3497 (`music/temi/2696-vigilia-b`) · Marwan Antonios · CC0 · opengameart.org/content/cinematic-percussion-loop, letta il 28/12
 - Musica «Hero's Reprise» — giro 3496 (`music/temi/2696-vittoria-b`) · nene · CC0 · opengameart.org/content/heros-reprise, letta il 28/12
-- Musica «A New Start (short solo piano)» — giro 3496 (`music/temi/2696-sconfitta-b`) · Wolfgang_ · CC0 · opengameart.org/content/a-new-start-short-solo-piano, letta il 28/12
 - Musica «Silver Lining (2025 remix)» — giro 3496 (`music/temi/2696-vita-b`) · Bobjt · CC0 · opengameart.org/content/silver-lining, letta il 28/12
 - Musica «Pirates Incoming» — giro 3497 (`music/temi/2696-vigilia-c`) · Eldritch Grim · CC0 · opengameart.org/content/pirates-incoming, letta il 28/12
 - Musica «Happy moments (piano 1.4)» — giro 3513 (`music/temi/2696-tenera`) · Centurion_of_war · CC0 · opengameart.org/content/happy-moments, letta il 28/12
-- Musica «Piano & Drums, positive melancholy [2:12]» — giro 3513 (`music/temi/2696-ricordo`) · Dizzy Crow · CC0 · opengameart.org/content/piano-drums-positive-melancholy-212, letta il 28/12
 - Musica «Epic Trial» — giro 3513 (`music/temi/2696-sfida`) · Eldritch Grim · CC0 · opengameart.org/content/epic-trial, letta il 28/12
+- Musica «Generic trailer music» — giro 3518 · Emma_MA · CC0 · opengameart.org/content/generic-trailer-music, letta il 28/12
 - Suoni di tamburi, cori, campo e ambienti — giri 2693-2695, 3494, 3513 · generati per Korward Elite · nostri: nessun campione di terzi (la sala parte dal letto CC0 `sfx/crowd/letto-2`) · tools/audio-2693/, tools/audio-3494/genera.py
