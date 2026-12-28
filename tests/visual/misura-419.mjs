@@ -38,7 +38,7 @@ export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso =
     /* foto (foto-419): la scena si ferma nel fotogramma in cui parte l'arco del colpo di testa, la foto non dipende dalla latenza dello scatto */
     if (foto) { const ok = await page.waitForFunction(() => { if ((window.__CPM_CONT121 || []).some(x => x.act === 'header')) { window.__CPM_FROZEN = true; return true; } return false; }, null, { timeout: 40000, polling: 'raf' }).catch(() => false);
       if (ok) { await sleep(500); await page.screenshot({ path: foto }); } await page.evaluate(() => { window.__CPM_FROZEN = false; }); }
-    for (let w = 0; w < 60; w++) { await sleep(250); const f = await page.evaluate(() => ({ n: (window.__CPM_CONT121 || []).length, ph: window.__CPM_PHASE ? window.__CPM_PHASE() : null })); if (f.n && f.ph !== 'hl_result') break; }
+    for (let w = 0; w < 200; w++) { await sleep(250);/* [giro 3366] si aspetta il contatto, non 15 s: con la macchina carica la scena non era finita */ const f = await page.evaluate(() => ({ n: (window.__CPM_CONT121 || []).length, ph: window.__CPM_PHASE ? window.__CPM_PHASE() : null })); if (f.n && f.ph !== 'hl_result') break; }
     const T = await page.evaluate(() => ({ c121: (window.__CPM_CONT121 || []).slice(), c53: (window.__CPM_CONT53 || []).slice(), o26: (window.__CPM_ORIG26 || []).length }));
     const c = T.c121.find(x => x.act === 'header') || null; const c53 = T.c53.find(x => x.tipo) || T.c53[0] || null;
     return { k: caso.k, seed: pr.seed, lab: pr.lab, hl: pr.hl.type + '/' + pr.hl.variant, ang: c ? c.a : null, palla: c ? c.db : null, porta: c ? c.gx : null, x: c ? c.x : null, z: c ? c.z : null,

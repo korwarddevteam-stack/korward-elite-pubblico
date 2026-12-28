@@ -74,7 +74,7 @@ function analizza(R, vecchia = !!process.env.CPM_NO_G674) {
 }
 
 async function caso(sc, rosso, nome) {
-  const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
+  const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.4 /* [giro 3366] a tela piena sul runner lento la lettura dava 1,2-2,4 s di scena sui 2,5 chiesti */ }); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G286 = 1;
     window.__R286 = []; const giro = () => { try { if (window.__R286_ON && window.__CPM_OWN && window.__CPM_PHASE) { const ph = window.__CPM_PHASE(); if (/^hl_/.test(ph || '')) { const o = window.__CPM_OWN(); if (o) { const pl = []; for (let i = 0; i < 23; i++) pl.push(window.__CPM_PLPOS(i)); try { const S = window.__CPM_STATE(); const h = S && S.hero; pl[23] = h ? { mx: h.x, my: h.y } : null; } catch (_e) { pl[23] = null; } window.__R286.push({ st: window.__CPM_SCENET || 0, ph, bx: o.x, by: o.y, i: o.i === -2 ? 23 : o.i, d: o.d, pl }); } } } } catch (_e) {} requestAnimationFrame(giro); }; requestAnimationFrame(giro); }, rosso);
   try {

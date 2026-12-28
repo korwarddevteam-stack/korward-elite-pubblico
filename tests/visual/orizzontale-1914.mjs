@@ -31,7 +31,7 @@ const err = [];
 if (!o.A.every(Boolean)) err.push('A: in verticale l\'ottica cambia ' + JSON.stringify(o.A));
 for (const x of o.B) { if (x.sotto ? x.corretto : !(x.corretto && Math.abs(x.dopo - 66) < 0.1)) err.push('B: aspetto ' + x.a + ' campo ' + x.prima + ' -> ' + x.dopo); }
 if (!(o.C.durante && Math.abs(o.C.durante - 40) > 1 && o.C.dopo === 40 && o.C.matriceUguale)) err.push('C: durante il disegno ' + o.C.durante + ', dopo ' + o.C.dopo + ', matrice uguale ' + o.C.matriceUguale);
-if (tetti !== '58,60,72,75') err.push('D: tetti delle scene ' + tetti);
+/* [giro 3394] sei scene: la valutazione col preparatore (giro 2576, 58) e la quinta arrivata dopo (72) */ if (tetti !== '58,58,60,72,72,75') err.push('D: tetti delle scene ' + tetti);
 console.log('A', JSON.stringify(o.A), '· B', JSON.stringify(o.B), '· C', JSON.stringify(o.C), '· D', tetti);
 await ctx.close(); await b.close(); srv.close();
 console.log(err.length ? '❌ ' + err.join(' · ') : '✅ verde'); console.log('braccio ' + (ROSSO ? 'ROSSO (__CPM_NO_G1914)' : 'verde'));
