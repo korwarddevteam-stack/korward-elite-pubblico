@@ -6875,9 +6875,13 @@ function _fette3441(V,s,c,R){let F=V.f41;if(!F){const L=[];s.traverseVisible(o=>
 function _ferma3441(r){const V=r&&r.__velo1029;if(!V||!_attesa3441(r.domElement))return false;return !!V.ferma3441||(!V.f41&&!V.ok&&(V.k41=(V.k41|0)+1)%4!==0);}/* mentre si prepara, un giro di conti su quattro: nessuno vede il movimento */
 function _dietro3441(){for(const P of _PR3441.values())if(!P.preso)return true;return false;}
 function _attesa3441(tela){try{if(!_PR3441.size)return false;for(const P of _PR3441.values())if(!P.preso&&P.el.contains(tela))return true;}catch(_e){}return false;}
+/* [giro 3464 · PO-3691] le scene senza velo (pullman, aereo). Mentre stanno dietro la schermata, quando i corpi ci sono si disegnano a fette, anche gli oggetti ancora fuori
+   quadro (il pullman arriva da lontano: i suoi programmi si compilavano a scena aperta). st.ok = tutto pronto, non si disegna piu' niente finche' non si apre */
+function _prepara3464(r,s,c,st,pronti){if(st.ok||(!pronti&&performance.now()-(st.t0||(st.t0=performance.now()))<12000)||(st.n=(st.n|0)+1)%2)return;const V=[];s.traverse(o=>{if(o.frustumCulled){V.push(o);o.frustumCulled=false;}});
+  try{if(_fette3441(st,s,c,(a,b)=>r.render(a,b))){st.ok=true;_pronta3441(r.domElement);}}catch(_e){st.ok=true;}finally{for(const o of V)o.frustumCulled=true;}}
 function buttaScena3441(k){const P=_PR3441.get(k);if(!P)return;_PR3441.delete(k);setTimeout(()=>{try{P.root.unmount();}catch(_e){}try{P.el.remove();}catch(_e){}},0);}
 function preparaScena3441(k,elemento,firma=''){try{const Q=_PR3441.get(k);if(Q&&!Q.preso&&Q.firma!==firma)buttaScena3441(k);if(!_g3441()||typeof document==='undefined'||typeof ReactDOM==='undefined'||!ReactDOM.createRoot||_PR3441.has(k)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<4)||(typeof window!=='undefined'&&window.__CPM_GLB===false))return false;
-  for(const [k2,P] of [..._PR3441])if(!P.preso)buttaScena3441(k2);
+  const _due3464=!(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6);for(const [k2,P] of [..._PR3441])if(!P.preso&&!(_due3464&&k==='spogliatoio'&&k2==='arrivo'))buttaScena3441(k2);/* [giro 3464] l'arrivo e poi lo spogliatoio della stessa partita possono aspettare insieme, da 6 GB in su */
   const el=document.createElement('div');el.setAttribute('data-pronta3441','attesa');el.setAttribute('aria-hidden','true');
   el.style.cssText='position:fixed;inset:0;overflow:hidden;z-index:-1;opacity:0.001;pointer-events:none;';/* non a zero: a zero il browser non compone la tela e il lavoro della scheda slitta a dopo il tocco */
   document.body.appendChild(el);const root=ReactDOM.createRoot(el);_PR3441.set(k,{el,root,firma,preso:false});_w3441(k,{t0:Math.round(performance.now()),pronta:null,presa:null});root.render(elemento);return true;}catch(_e){return false;}}
@@ -14391,7 +14395,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
   React.useEffect(()=>{
     const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
-    let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();
+    let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
     const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1020!=null&&s>+window.__CPM_FERMA1020){s=+window.__CPM_FERMA1020;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1020.fermo&&!G.nero){G.nero=true;setNero(true);}
@@ -14403,7 +14407,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       G.tScena=+s.toFixed(2);if(s>=4.5&&!G.nero){G.nero=true;setNero(true);}if(s>=5.3)finisci('fine');return s;};
     const T=(typeof THREE!=='undefined')?THREE:null;let renderer=null;
     if(T&&host){try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){renderer=null;G.errore='webgl';}}
-    if(!T||!renderer){const iv=setInterval(()=>{if(!alive)return;ritmo();},120);return()=>{alive=false;clearInterval(iv);};}
+    if(!T||!renderer){const iv=setInterval(()=>{if(!alive)return;if(_attesa3441(host)){tAvvio=performance.now();return;}ritmo();},120);return()=>{alive=false;clearInterval(iv);};}
     const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());renderer.setClearColor(0x0d1428,1);
     host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
@@ -14764,7 +14768,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       if(C26)/* la citta' resta nel quadro mentre il pullman le passa davanti, poi si va all'insegna */mira.x=Math.min(16,Math.max(8.5,x*0.6+1.5))*(1-kpe)-4.9*kpe;else mira.x=Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe;mira.set(mira.x,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);cam.lookAt(mira);};
     if(_CPM_TEST&&G)try{for(let q=0;q<TEMPI1020.fermo;q+=0.05){posa26(q,posBus(q));cam.updateMatrixWorld(true);_v.set(186,34,-74).project(cam);if(_v.z<1&&Math.abs(_v.x)<0.92&&Math.abs(_v.y)<0.92)G.finoCitta2601=+q.toFixed(2);}}catch(_e){}/* [giro 2601] fino a quando il centro della citta' sta nel quadro: letto dalla regia a passi di 0,05 s, non dai fotogrammi (sul banco uno ogni due secondi) */
     let fot=0,tPrec=performance.now(),giro=0,wP=W(),hP=H();const onR=()=>{try{cam.aspect=W()/H();cam.fov=fovV();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(0.1,(now-tPrec)/1000);tPrec=now;
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(0.1,(now-tPrec)/1000);tPrec=now;const n3464=!PAR&&_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=now;if(st3464.ok)return;}/* [giro 3464] */
       const s=ritmo();const sc=Math.max(0,s);if(PAR){const w=W(),h=H();if(w!==wP||h!==hP){wP=w;hP=h;onR();}if(imb&&imb.passo)imb.passo(dt);}const sv=PAR?(now-tAvvio)/1000:sc;/* il tempo della piazza (folla, bandiere, fumo) */
       const x=posBus(sc);const vx=PAR?(sc>0?2.7*sc:0):sc>0&&sc<TEMPI1020.arrivo?(posBus(sc)-posBus(sc+0.02))/0.02:0;giro+=vx*dt/0.52;
       bus.position.x=x;bus.position.y=Math.max(0,0.03*Math.sin(sc*9)*Math.min(1,vx/6));bus.rotation.z=PAR?0.008*Math.sin(Math.min(1,sc/1.2)*Math.PI):sc>=TEMPI1020.arrivo&&sc<TEMPI1020.arrivo+0.5?-0.012*Math.sin((sc-TEMPI1020.arrivo)*Math.PI*4)*(1-(sc-TEMPI1020.arrivo)/0.5):0;/* il beccheggio della frenata */
@@ -14776,7 +14780,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       for(const t of tifo1738)t.passo(sv,0.6);if(fumo1738){const a=PAR?0/* [giro 3342] si saluta con le bandiere, niente fumogeni */:Math.min(1,Math.max(0,(sv-0.3)/1.2));fumo1738.m.visible=a>0.01;fumo1738.U.uT.value=sv+9;fumo1738.U.uA.value.set(a,0);}
       for(let i=0;i<folle.length;i++){const U=folle[i].U;U.uT.value=sv;U.uEx.value=0.55+0.25*Math.sin(sv*1.3)+(sc>TEMPI1020.arrivo-0.5?0.2:0);}
       if(gente35&&gente35.passo)gente35.passo(sc,dt,x);
-      _antiZ1241(scene,'pullman',renderer);renderer.render(scene,cam);fot++;try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('pullman-'+ora1362,renderer,scene,cam);}catch(_e){}
+      _antiZ1241(scene,'pullman',renderer);if(n3464){_prepara3464(renderer,scene,cam,st3464,!attesa2450&&(!gente35||gente35.pronti));return;}renderer.render(scene,cam);fot++;try{if(window.__CPM_G240W&&typeof misuraPelle240==='function')misuraPelle240('pullman-'+ora1362,renderer,scene,cam);}catch(_e){}
       if(aut2450&&aut2450.passo)aut2450.passo(sv);if(!G.pronta&&(!imb||imb.pronti)&&(!attesa2450||performance.now()-tAvvio>400)&&(!gente35||gente35.pronti||now-(G.tPrimo||(G.tPrimo=performance.now()))>1400)){/* [giro 2623] l'autista si aspetta al massimo 0,4 s (erano 3) */G.pronta=true;if(PAR)setVisto3342(true);G.attesa2535=Math.round(now-(G.tPrimo||now));}/* [giro 2535] la gente in primo piano, se fa in tempo: al massimo 1,4 s dalla fine del primo fotogramma, quello che compila */
       if(s>=0&&(fot%3===0||!G.bus.length)){cam.updateMatrixWorld(true);_v.set(x,1.9,ZB).project(cam);_t.set(x,3.9,ZB).project(cam);_b.set(x,0,ZB).project(cam);
         G.bus.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3)]);
@@ -15036,18 +15040,18 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
   React.useEffect(()=>{
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,aereo:[],quadro:[],stadio:nomeStadio,club:nomeClub,lampi:0,luciBlu:0,errore:null,fine:null,fineS:null,pezzi:0};
     try{window.__CPM_G1348=G;}catch(_e){}
-    let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();
+    let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
     const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1348!=null&&s>+window.__CPM_FERMA1348){s=+window.__CPM_FERMA1348;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1348.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1348.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
     const T=(typeof THREE!=='undefined')?THREE:null;let renderer=null;
     if(T&&host){try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){renderer=null;G.errore='webgl';}}
-    if(!T||!renderer){const iv=setInterval(()=>{if(!alive)return;ritmo();},120);return()=>{alive=false;clearInterval(iv);};}
+    if(!T||!renderer){const iv=setInterval(()=>{if(!alive)return;if(_attesa3441(host)){tAvvio=performance.now();return;}ritmo();},120);return()=>{alive=false;clearInterval(iv);};}
     const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());renderer.setClearColor(0x0b1226,1);
     host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
-    const scene=new T.Scene();scene.background=new T.Color(0x0b1226);scene.fog=new T.Fog(0x0b1226,70,230);
+    const scene=new T.Scene();scene.background=new T.Color(0x0b1226);scene.fog=new T.Fog(0x0b1226,70,230);scene.userData.noVelo1029=true;/* [giro 3464] qui non c'e' nessun volto: il velo aspettava i corpi preparati da un'altra parte e «Si parte» copriva tutto l'arrivo */
     const fovV=()=>{const a=W()/H();return a<1?Math.min(76,2*Math.atan(Math.tan(25*Math.PI/180)/a)*180/Math.PI):46;};
     const cam=new T.PerspectiveCamera(fovV(),W()/H(),0.1,600);
     const noi=(club&&club.c)||"#1d4ed8",noi2=(club&&club.c2)||"#f8fafc";
@@ -15233,7 +15237,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     const camA=new T.Vector3(-28,1.5,19),camB=_g1900()?new T.Vector3(-27.4,1.6,20.6):new T.Vector3(-34,2.3,17),mira=new T.Vector3(),camP=new T.Vector3();
     const _v=new T.Vector3(),_t=new T.Vector3(),_b=new T.Vector3();
     let fot=0;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const n3464=_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=performance.now();if(st3464.ok)return;}/* [giro 3464] */
       const s=ritmo();const sc=Math.max(0,s);
       const x=posA(sc);const vx=sc>0&&sc<TEMPI1348.arrivo?(posA(sc)-posA(sc+0.02))/0.02:0;
       aereo.position.x=x;aereo.rotation.z=sc>=TEMPI1348.arrivo&&sc<TEMPI1348.arrivo+0.6?-0.008*Math.sin((sc-TEMPI1348.arrivo)*Math.PI*3.3)*(1-(sc-TEMPI1348.arrivo)/0.6):0;/* il beccheggio della frenata sul carrello anteriore */
@@ -15251,7 +15255,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
       const kp=Math.min(1,Math.max(0,(sc-2.2)/(TEMPI1348.arrivo-2.2))),kpe=kp*kp*(3-2*kp);camP.lerpVectors(camA,camB,kpe);cam.position.copy(camP);
       mira.set(Math.min(30,Math.max(-4,x*0.7))*(1-kpe)-2*kpe,4.2+(_g1900()?0.3:0.7)*kpe,0);if(_g1900())mira.x-=2.2*kpe;cam.lookAt(mira);
       try{const cl=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM2608;if(cl){cam.position.set(cl[0],cl[1],cl[2]);cam.lookAt(cl[3],cl[4],cl[5]);}}catch(_e){}/* solo banco: camera libera */
-      _antiZ1241(scene,'aereo',renderer);renderer.render(scene,cam);fot++;
+      _antiZ1241(scene,'aereo',renderer);if(n3464){_prepara3464(renderer,scene,cam,st3464,true);return;}renderer.render(scene,cam);fot++;
       if(!G.pronta){G.pronta=true;}
       if(s>=0&&(fot%3===0||!G.aereo.length)){cam.updateMatrixWorld(true);_v.set(x,YF,0).project(cam);_t.set(x+16,YF+RF+6,0).project(cam);_b.set(x,0,0).project(cam);
         G.aereo.push([+sc.toFixed(2),+x.toFixed(2)]);G.quadro.push([+sc.toFixed(2),Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1&&_v.z<1?1:0,+((_t.y-_b.y)/2).toFixed(3),+_v.x.toFixed(3),+_v.y.toFixed(3)]);
