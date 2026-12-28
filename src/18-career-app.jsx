@@ -9989,7 +9989,6 @@ const getThisWeekMatchday=()=>{
           {!_el&&_voci.map(({k,...v})=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{v.node||_sc199[k]}</div>))}
         </section>);}}/>
       )}
-      {tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto, una riga sola */}
   </>);
   const _o3005=_g3005();/* [giro 3005 · PO-3233] Opzioni per gruppi */
   const _copiaRie=()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}};
@@ -13353,6 +13352,7 @@ const getThisWeekMatchday=()=>{
 
       </>)}
       {_fil&&_sotto2794()}
+      {_fil&&tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto (anche le righe «La tua settimana»…), una riga sola */}
       {/* CALENDAR  (BUG 4 — shows real scheduled matches) */}
       {_fil&&tab==="calendar"&&<Calendario2795 player={player} morta={m=>{try{return _isStaleMd(player,m);}catch(_e){return false;}}}/>}{/* [giro 2795 · PO-3023] */}
       {!_fil&&tab==="calendar"&&(

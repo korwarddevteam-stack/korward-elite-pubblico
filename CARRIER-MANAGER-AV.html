@@ -97177,7 +97177,7 @@ const servizi3005=()=>[donazioneVisibile260()&&{k:"sostieni",ico:"cuore",t:"Sost
    area di tocco alta 44. Restano anche in Opzioni (Cima3005). Rosso __CPM_NO_G3005 = com'era. */
 function Servizi3005(){const v=servizi3005();return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",columnGap:2,marginTop:SP.md,marginBottom:_sb(SP.sm)}}>
   {v.map((x,i)=><React.Fragment key={x.k}>{i>0&&<span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span>}<button type="button" data-servizio={x.k} onClick={x.f} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 10px",border:0,background:"transparent",color:TINTE.sec,fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,textDecoration:"underline",textUnderlineOffset:3,cursor:"pointer"}}>{x.t}</button></React.Fragment>)}
-  <span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span><span data-cpm="versione3302" className="cpm-num" style={{padding:"0 10px",color:TINTE.sec,fontSize:FS.caption,lineHeight:1.2}}>v{GAME_VERSION}</span></nav>);}
+  <span style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span><span data-cpm="versione3302" className="cpm-num" style={{padding:"0 10px",color:TINTE.sec,fontSize:FS.caption,lineHeight:1.2}}>v{GAME_VERSION}</span></span></nav>);}
 /* Una riga di Opzioni: disegno, nome, a cosa serve. Tutte uguali, alte almeno 52. */
 function Riga3005({v,prima}){return(<button type="button" data-cpm={v.cpm} data-riga3005={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:52,padding:"7px 14px",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
   <Ico2797 k={v.ico} d={22} col={TINTE.sec}/>
@@ -107724,7 +107724,6 @@ const getThisWeekMatchday=()=>{
           {!_el&&_voci.map(({k,...v})=>(<div key={k} data-cpm={"scelta199-"+k}>{(k==="serie"||k==="fase")&&<div data-cpm="nuova1037" style={{display:"inline-block",marginBottom:4,...fsTV(FS.caption,FW.bold),letterSpacing:"0.1em",textTransform:"uppercase",padding:"1px 8px",borderRadius:RAD.pill,background:TINTE.oro,color:TINTE.bg}}>✨ Nuova storia</div>}{v.node||_sc199[k]}</div>))}
         </section>);}}/>
       )}
-      {tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto, una riga sola */}
   </>);
   const _o3005=_g3005();/* [giro 3005 · PO-3233] Opzioni per gruppi */
   const _copiaRie=()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}};
@@ -111088,6 +111087,7 @@ const getThisWeekMatchday=()=>{
 
       </>)}
       {_fil&&_sotto2794()}
+      {_fil&&tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto (anche le righe «La tua settimana»…), una riga sola */}
       {/* CALENDAR  (BUG 4 — shows real scheduled matches) */}
       {_fil&&tab==="calendar"&&<Calendario2795 player={player} morta={m=>{try{return _isStaleMd(player,m);}catch(_e){return false;}}}/>}{/* [giro 2795 · PO-3023] */}
       {!_fil&&tab==="calendar"&&(
