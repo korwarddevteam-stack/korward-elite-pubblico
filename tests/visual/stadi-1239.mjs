@@ -17,7 +17,7 @@ const NUOVE = ['quattro', 'ferro', 'vela', 'collina'], CAP = { quattro: 20000, f
 async function apri(o) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.r) { window.__CPM_NO_G1239 = 1; window.__CPM_NO_G1239C = 1; window.__CPM_NO_G1239D = 1; window.__CPM_NO_G1239E = 1; } }, o);
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.r) { window.__CPM_NO_G3528 = 1;/* gli stadi veri dei grandi club sono venuti dopo: nel mondo di prima non ci sono */ window.__CPM_NO_G1239 = 1; window.__CPM_NO_G1239C = 1; window.__CPM_NO_G1239D = 1; window.__CPM_NO_G1239E = 1; } }, o);
   await openMatch(page, port, { skipLoadAll: true, name: 'Xstadi' }); await sleep(600);
   return { page, errs };
 }

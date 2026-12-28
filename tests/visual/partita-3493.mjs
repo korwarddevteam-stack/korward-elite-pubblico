@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /* [giri 3493-3496] SONDA (non guardiano): una partita vera col pilota seedato, si registra l'uscita audio dal tunnel in poi.
-   node partita-3493.mjs <fuori.mp3> [prima] [meteo] [secondi] — «prima» = interruttori 3493-3496. Stampa regia e lati dei colpi ogni 200 ms. */
+   node partita-3493.mjs <fuori.mp3> [prima] [meteo] [secondi] — «prima» = interruttori 3493-3496, «prima3515» = 3513-3515. Stampa regia e lati dei colpi ogni 200 ms. */
 import { apriCarriera166, apriPrompt166, gioca166, sleep } from './lib/partita-166.mjs';
 import { HOOK, aMp3 } from './lib/audio-172.mjs';
 const [fuori, br = 'dopo', wx = 'heavy_rain', sec = '60'] = process.argv.slice(2), prima = br === 'prima', init = { __CPM_AUDIO402: true, __CPM_G2794: 1 };
 if (prima) ['3', '4', '5', '6'].forEach(k => { init['__CPM_NO_G349' + k] = true; });
+if (br === 'prima3515') init.__CPM_NO_G3513 = init.__CPM_NO_G3514 = init.__CPM_NO_G3515 = true;
 const { page, ctx, b, srv, errs } = await apriCarriera166({ init, vel: '1', nome: 'Aldo Rossi' });
 await sleep(1500); await ctx.addInitScript(HOOK); await page.goto(page.url().replace(/[?].*/, '') + '?cpmtest=1&cpmwx=' + wx, { waitUntil: 'load' });/* si ricarica col gancio di registrazione: il salvataggio e' gia' alla settimana giusta */
 await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 30000 }); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(800); await page.mouse.click(4, 4);
