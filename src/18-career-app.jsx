@@ -2463,6 +2463,7 @@ const getThisWeekMatchday=()=>{
      comunque dopo 10 s: 5 compagni su 12 si vedevano con la testa del pacchetto, uguale per tutti. Ora i volti si mettono in fila appena si apre
      il percorso d'apertura della stagione, mentre si legge la scheda (preparaTeste502, le stesse fette piccole del prepartita). Nessun volto
      cambia: solo quando e' pronto. Rosso window.__CPM_NO_G2228. */
+  const [parte3342,setParte3342]=useState(false);/* [giro 3342] il pullman e' in partenza per il ritiro */
   const nomiRitiro2228=()=>{try{let ros=[];try{ros=generateTeamRoster(player.club,player.season||1)||[];}catch(_e){}try{if(typeof disponibili919==="function")ros=disponibili919(ros,player)||ros;}catch(_e){}/* [PO-1119] la foto di squadra del ritiro non mette un compagno infortunato (stessa lista dei rigori e della serata, giro 918); rosso __CPM_NO_G919 */const io=String(player.name||"");
       return {eroe:io||"eroe",mister:(player.coach&&player.coach.name)||"mister",compagni:ros.slice(0,12).map(x=>x&&x.name).filter(n=>n&&n!==io).slice(0,10)};}catch(_e){return null;}};
   const _teste2907=N=>{const L=[N.eroe].concat(N.compagni,[aspettoFigurina225(N.mister,'mister')]);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2907))for(let k=0;k<_NV968;k++)L.push('tifoso968/'+k);try{window.__CPM_RIT2907=L.length;}catch(_e){}return L;};
@@ -11171,7 +11172,7 @@ const getThisWeekMatchday=()=>{
           return _mv;})();
         const _ecNW=nomeEC1665(_euW?.competition)||"Coppa Europea";
         return(
-        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null,parte3342:k==="ritiro"&&_g3342()?(()=>{const pl=ritiroPlan(player);return{parti:parte3342,luogo:pl.loc.n,giorni:pl.days,nomi:nomiRitiro2228(),stadio:(()=>{try{return stadiumConfigFor(player.club).name||"";}catch(_e){return "";}})(),onFine:()=>{setParte3342(false);setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}};})():null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             {/* [giro 1536 · PO-1763] col testo al 200% un passo della settimana d'apertura (mercato: arrivi e partenze) e' piu' alto dello
                schermo e il tasto per andare avanti stava in fondo alla finestra, da scorrere: ora il gruppo dei tasti del passo resta attaccato
                al fondo della finestra (sticky), col testo normale non si muove. Le scelte che SONO il contenuto (estate, conferenza) scorrono.
@@ -11197,7 +11198,7 @@ const getThisWeekMatchday=()=>{
             {k==="ritiro"&&(()=>{const _pl=ritiroPlan(player);return(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{!via2549(2557)&&_pl.loc.e+" "}La società ha scelto: <strong style={{color:TH.text}}>{_pl.days} giorni a {_pl.loc.n}</strong> ({_pl.loc.clima}). {via2549(2557)?"Preparazione decisa dallo staff, gerarchie del mister, amichevoli.":<>Il pullman parte per il <strong>ritiro pre-campionato</strong>: preparazione decisa dallo staff, gerarchie del mister, amichevoli. Tu pensa a farti trovare pronto.</>}</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
-                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
+                <Btn v="primary" fw onClick={()=>{if(_g3342()&&window.__CPM_G1020&&window.__CPM_G1020.pronta&&document.querySelector('[data-cpm="pullman1020"]')){setParte3342(true);return;}/* [giro 3342] la scena e' gia' li': il foglio si toglie e il pullman parte */setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
                 <Btn v="ghost" onClick={()=>doRitiro2(null)} style={{flexShrink:0}}>Salta il racconto</Btn>
               </div>
               <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>Anche saltando, ritiro e amichevoli si giocano lo stesso: perdi solo il racconto (e la tua scelta di atteggiamento).</div>
@@ -11727,7 +11728,7 @@ const getThisWeekMatchday=()=>{
               const voci=[...mh.map((m,i)=>({k:((m.season||sn)*100+(m.week||0))*10+1,id:"m"+i,m})),...(st.scelte||[]).map((c,i)=>({k:((c.s||sn)*100+(c.w||0))*10+2,id:"c"+i,c}))].sort((a,b)=>a.k-b.k).slice(-4).reverse();
               const _cc=(player.club&&player.club.c)||TH.primary;
               const adesso=(scena163&&_g2120())?"⏸ In pausa per una scena":showMatchPrompt?("⚽ In campo contro "+(showMatchPrompt.opponentName||"l'avversario")):coachDecision?"📋 Il mister fa la formazione":weekLiveModal?"📅 Settimana in corso: una scelta da fare":(!player.weekLived?"🏃 Allenamenti della settimana":"➡️ Passo alla settimana dopo");
-              const esito=(m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"];
+              const esito=(m)=>m.won?["V","#4ade80"]:m.drew?[PARI3410,"#e5e7eb"]:["S","#fca5a5"];
               return(<div data-cpm="salta1013-corsa" data-g1013="corsa" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:12,borderRadius:RAD.md,background:TH.card,border:"1px solid "+TH.cardBorder}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm}}>
                   <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.2,textTransform:"uppercase",color:TINTE.sec}}>⏩ Scorro le settimane</span>

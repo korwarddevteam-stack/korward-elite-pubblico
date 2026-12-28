@@ -1245,3 +1245,49 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - Misure dopo: dita a 20-24 mm dall'asse, polso 49 gradi. Rosso `__CPM_NO_G3388`: cinque dita fuori misura, niente ombra.
 - Verdi: valigia-presa-3388, mercato-2805, notte-2804, piedi-notte-2877, mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle.
 - Guardati senza trovare difetti: felpe dei tifosi della parata (la fascia ondula di 1 cm nella posa), primi secondi della parata (il nero e' il velo di caricamento, nel gioco coperto dalla schermata d'attesa).
+
+## Giro 3389 · PO-3616 — L'ultima in casa: padre e figlio si tengono davvero per mano
+
+- **Difetto.** Nella scena dell'addio il polso del bambino passava dentro il palmo del padre, le dita grandi gli bucavano il braccio e da fermo il polso del padre si torceva. Misurato sulla pelle disegnata: 0,3-1,1 mm fra l'osso di una mano e la pelle dell'altra, cioe' una dentro l'altra, a tutte le eta' provate (vivaio, 2-9, 11 e 14 anni); polso del figlio fino a 87 gradi.
+- **Causa.** `mani2813` chiudeva le dita dei due di angoli fissi e metteva la mano piccola sotto un punto del dito medio, senza deciderne il verso ne' guardare la pelle.
+- **Correzione** (src/16, `tiene3389`, `_dito3389`, `_verso3389`). Mano del padre dritta sull'avambraccio col palmo indietro; mano del bambino palmo contro palmo, nel verso del suo avambraccio; ogni dito si piega finche' tocca; il pollice per ultimo. La ricerca si fa una volta (al piu' sei prove, circa 0,1-0,2 s sul banco nei primi fotogrammi), poi la presa e' rigida nella mano del padre. Il padre di un ragazzo alto piega un poco il gomito; il figlio piccolo cammina qualche centimetro piu' in fuori.
+- **Controllo.** `npm run mano-figlio-3389` (verde e rosso `__CPM_NO_G3389` insieme): dentro, presa, polsi, stabilita' fra cammino e fermo. Verde per undici eta'. Verdi anche `ritorno-addio-2812` (casi addio e vivaio), mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle, braccia-sempre-3199; pelle-240 non finisce entro 290 s su questo banco.
+- Foto: `giri/braccia-1610/addio-3389-prima-dopo.jpg`.
+
+## Giro 3405 · PO-3632 — I bambini dell'ingresso in campo senza buchi nella maglia
+
+- **Difetto.** Il bambino leggero (22 all'ingresso in campo, piu' i tifosi della parata) mostrava i pantaloncini attraverso la maglia sul fianco, il braccio attraverso la manica e chiazze di pelle fra i capelli sulla fronte.
+- **Causa.** Sotto la maglia ci sono pochi triangoli lunghi fino a 12 cm, con pesi delle ossa diversi da quelli della stoffa: appena il corpo si muove la bucano. Sulla fronte la calotta dei capelli stava piu' bassa della pelle.
+- **Correzione** (`_dentro3405` e `_prepara3405` in src/16, una volta sola per modello): cio' che sta sotto va 13 mm dentro la stoffa e ne prende i pesi; i lati lunghi che passano da scoperto a coperto si dividono; quel che resta tutto in fondo si toglie. In `_fronte2047` i capelli si alzano sulla fronte. Il modello intero, visto da vicino, non cambia.
+- **Peso.** 4.887 triangoli per bambino in gioco, limite 5.000 (la prima stesura ne aveva 5.327 ed e' stata respinta da `bimbo-1109`: riscritto il taglio, soglia intatta).
+- **Guardiano** `npm run bimbo-coperto-3405` (4 s), rosso `__CPM_NO_G3405`: pantaloncini 0,01% contro 2,80%, braccio 0,00% contro 0,25%, fronte 0,01% contro 22,40% della sagoma.
+- **Girati verdi:** bimbo-1109 (tre bracci), bimbo-1108, ingresso-2149 (col banco carico il braccio rosso a volte non e' giudicato, da solo verde), viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356, mappa-unica, test:logic. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giri 3406 e 3407 · PO-3633 e PO-3634 — Controllo dell'ingresso affidabile, colletto dei bambini senza macchia
+
+- **3406.** `ingresso-2149` col banco carico finiva l'ingresso prima delle letture e usciva «rosso non giudicato» (visto tre volte in parallelo, sempre verde da solo). Ora il braccio rimasto con meno di 10 coppie si rigioca una volta, da solo, e lo scrive. I limiti non cambiano; ripetizione provata forzandola.
+- **3407, difetto.** Sotto il colletto dei bambini dell'ingresso e della parata c'era una macchia chiara, grigia sulle maglie nere.
+- **Causa.** Le normali della maglia leggera erano ancora quelle del modello intero, con le pieghe del colletto: in quel punto guardavano all'indietro e prendevano la luce di dietro.
+- **Correzione** (`_prepara3405`, src/16): normali ricalcolate sulla forma vera, una volta per modello, nessun triangolo in piu'. Rosso `__CPM_NO_G3407`.
+- **Guardiano:** prova N di `bimbo-coperto-3405`: scarto di luce fra colletto e petto 1,17% contro 39,19%, limite 10%.
+- **Misurato e lasciato:** il braccio libero del bambino in cammino resta sempre di lato (mano ad almeno 0,65 larghezze di spalla dal centro). La faccetta scura vicino al polso dei calciatori sta solo nel braccio usato da lontano (303 triangoli) e dalle telecamere del gioco non si distingue.
+- **Girati verdi:** bimbo-coperto-3405, ingresso-2149, bimbo-1108, viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3408 · PO-3635 e giro 3409 · PO-3636 — i bambini battono le mani, e sorridono
+
+**Difetto.** Alla scuola calcio, in ospedale e fra i tifosi della parata chi applaudiva non batteva. I bambini tenevano i polsi fermi a 6 cm, incrociati, con le dita che si infilavano fra loro.
+**Causa misurata.** 1) Queste scene chiamavano la regola delle spalle senza dire che la clip era un applauso: il gesto vero del giro 3150 non entrava. 2) Il bambino copia le rotazioni del corpo pilota ma le sue mani hanno altri assi: i palmi guardavano in basso (33-48 gradi di scarto). 3) Al modello intero mancano sei triangolini di pelle per braccio fra pollice e nocche: a dita aperte si vedeva attraverso. 4) Applaudivano con gli angoli della bocca in giu'.
+**Correzione.** `_batte3408`/`_clip3408` (la scena dichiara l'applauso), `_palmi3408` (palmi uno verso l'altro, dita distese, contatto, avambraccio che divide il giro del polso), `_fori3408` (chiude i buchi una volta per modello), viso sorridente del 2582 per i bambini di scuola e ospedale. Tutto in src/16, una costante in src/12.
+**Misure (ultimi 2 s).** Battono 3 bambini su 4 a scuola (il quarto alza il pugno, e' la sua clip), 3 su 3 in ospedale, 2 alla parata; col rosso 0. Distanza fra le nocche da 3,5 a 21 cm (prima 1,5-10). Buchi 24 e 18 col rosso, 0 ora. Angoli della bocca piu' alti di 0,56-0,72 cm.
+**Guardiano** `npm run applausi-bimbi-3408` (circa 50 s, verde e rosso). Rossi `__CPM_NO_G3408`, `__CPM_NO_G3409`. `mani-bimbi-1581`: al suo braccio rosso si aggiunge la bandiera 3408, perche' la correzione nuova copre anche quel difetto; il verde non cambia.
+**Verdi** applausi-3150, bimbo-1108, bimbo-1109, viso-bimbi-3359, bimbo-coperto-3405, mani-bimbi-1581, mano-figlio-3389, viso-impegni-2663, bimbi-saltati-3057, gambe-bimbi-3125, bimbi-pelle-1880, ospedale-1772, scuola-1770, parata-cordolo-3356, tifosi-parata-2830, bimbi-1095, braccia-sempre-3199 (scene: 249 persone, 0 fuori), mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera, sentinelle.
+
+## Giri 3425-3426 · PO-3652/PO-3653 — Le maglie dei bambini da vicino: manica corta vera e strisce nitide
+
+**Sintomo.** Da vicino (ospedale, scuola calcio, campetto, addio) il gomito piegato dei bambini bucava la manica, l'orlo si riduceva a un filo staccato; le strisce della maglia sfumavano l'una nell'altra.
+**Causa.** La manica del modello arriva sotto il gomito e segue in parte l'avambraccio. Nel modello l'osso «Upperarm» ha un riposo girato di 30 gradi rispetto a pelle e stoffa: vanno agganciate a «UpperarmTwist02». La trama della maglia era di 128 punti senza livelli ridotti.
+**Correzione** (src/16, una volta per modello, solo il modello intero): `_manica3425` porta l'orlo a 0,82 della strada spalla-gomito, prolunga la pelle dentro la manica e da' all'orlo la faccia interna; `_nitida3426` disegna la trama a 512 punti con livelli ridotti (8 punti sulle tinte unite). Il modello leggero (ingresso, parata) non cambia.
+**Misura.** Orlo da 1,9-2,2 a 0,82; pelle fuori dalla stoffa 0 punti su circa 100 per braccio, sei braccia piegate fra 107 e 125 gradi; trama da 128 a 512.
+**Guardiano.** `manica-bimbi-3425` (verde e rosso insieme, 10 secondi circa). Rossi `__CPM_NO_G3425`, `__CPM_NO_G3426`.
+**Riparato.** `applausi-3150`, scena gara: rosso 1 volta su 9 anche senza bambini, perche' con la scena partita in ritardo guardava l'applauso appena cominciato. Ora guarda 2,5 s piu' tardi: 19 su 19.
+**Verdi.** applausi-bimbi-3408, bimbo-1108, bimbo-1109, bimbo-coperto-3405, viso-bimbi-3359, maniche-fasce-3306, fascia-bambini-3351, banda-maglie-3353, bimbi-pelle-1880, gambe-bimbi-3125, campetto-2816, mano-figlio-3389, scuola-1770, mani-bimbi-1581, ospedale-1772, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.

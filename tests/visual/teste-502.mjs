@@ -32,8 +32,8 @@ const med = v => { const w = v.filter(x => x != null).sort((a, b) => a - b); ret
     return { h, hp, np, disco: !!U.rit.disco502, js }; }, [n, file(n), PELLE[n] || null]);
   const FIG = [773, 575, 439]; /* grigio (analisi del grigio nella lettura), riccio, liscio */
   if (!NO) { const c1 = await b.newContext({ viewport: { width: 520, height: 520 } }); await installCdnRoutes(c1);
-    const pA = await lab(c1, () => { window.__CPM_DISCO502 = 1; }), A = {}; for (const n of FIG) A[n] = await cuoci(pA, n); await pA.close();
-    const pB = await lab(c1, () => { window.__CPM_DISCO502 = 1; }), B = {}; for (const n of FIG) B[n] = await cuoci(pB, n); await pB.close(); await c1.close();
+    const pA = await lab(c1, () => { window.__CPM_DISCO502 = window.__CPM_NO_G3396 = 1;/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */ }), A = {}; for (const n of FIG) A[n] = await cuoci(pA, n); await pA.close();
+    const pB = await lab(c1, () => { window.__CPM_DISCO502 = window.__CPM_NO_G3396 = 1;/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */ }), B = {}; for (const n of FIG) B[n] = await cuoci(pB, n); await pB.close(); await c1.close();
     const c2 = await b.newContext({ viewport: { width: 520, height: 520 } }); await installCdnRoutes(c2); const pF = await lab(c2, () => { window.__CPM_X502 = 'F'; }), F = {}; for (const n of FIG) F[n] = await cuoci(pF, n); await c2.close();
     const fette = FIG.filter(n => A[n] && F[n] && A[n].h === F[n].h).length, disco = FIG.filter(n => A[n] && B[n] && B[n].disco && A[n].h === B[n].h && A[n].hp === B[n].hp && B[n].np === 3).length;
     giudica('I', fette === FIG.length && disco === FIG.length, `lettura a fette = in un colpo ${fette}/${FIG.length} · testa dal disco = testa cotta (trama + chioma sui 3 livelli) ${disco}/${FIG.length} ${JSON.stringify({ A, B })}`);

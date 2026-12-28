@@ -619,6 +619,12 @@ if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_LIB_REN
    prima per chi lo preferisce — la scelta resta in mano a chi gioca. __CPM_NO564 ripristina i 900 ms per la
    prova del rosso e per le sonde tarate sul mondo vecchio. */
 const GOCCIA899=2;/* [giro 899 PO-802] righe accodate dalla scheda che escono insieme: alla chiusura e poi a ogni minuto */
+/* [giro 3281 · PO-3508] FINO AL PRIMO HIGHLIGHT I MINUTI CORRONO A 2x ANCHE IN CARRIERA (o alla velocita' scelta, se piu' alta),
+   come gia' nel primo provino (giro 115). MISURATO (giro 3280, CPU 4x): dopo l'ingresso in campo il campo 2D restava 12-14 s prima del
+   primo highlight, di cui 9,5-13,6 s erano i minuti fino all'8' a 1,7 s l'uno; a 2x 15,1 -> 11,2 s su una pagina, la cronaca resta
+   leggibile (una riga ogni ~1,9 s). Mai per chi parte dalla panchina (entra a partita avviata). Rosso: window.__CPM_NO_G3281.
+   Guardiano ritmo-3281. */
+const _g3281=(ctx,prov,panca)=>{try{if(panca)return false;return !(typeof window!=='undefined'&&window.__CPM_NO_G3281);}catch(_e){return true;}};
 const MATCH_TICK_MS=(typeof window!=='undefined'&&window.__CPM_NO564)?900:1700;
 const MIN2986=2500,LENTI2986=5,PASSOL2986=400;/* [giro 2986] il campo fra due momenti si vede almeno 2,5 s; nei soli salienti i primi 5 minuti di ogni tratto durano 0,4 s l'uno */
 const _g2986=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2986);
@@ -955,6 +961,9 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     const bordoC=LC>0.55?"rgba(15,23,42,0.70)":"rgba(255,255,255,0.72)";
     const bordoO=LO>0.55?"rgba(15,23,42,0.70)":"rgba(255,255,255,0.72)";
     const testoC=LC>0.55?"#0f172a":"#ffffff",testoO=LO>0.55?"#0f172a":"#ffffff";
+    /* [giro 3328] il secondo colore del club diventa il bordo della maglia, solo se la maglia e' quella del club (non l'alternativa scelta contro il prato o l'avversario) e se si stacca dalla tinta principale */
+    const _sec3328=(kit,c1,c2)=>{try{if(!_g3328()||!c2)return null;const a=_rgb917(kit),b=_rgb917(c1||kit),c=_rgb917(c2);if(!a||!b||!c)return null;if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])>30)return null;if(Math.abs(a[0]-c[0])+Math.abs(a[1]-c[1])+Math.abs(a[2]-c[2])<90)return null;return "rgb("+c.join(",")+")";}catch(_e){return null;}};
+    const SEC={casa:_sec3328(KIT.casa,tifoCasa||kitCasa,tifoCasa2),osp:_sec3328(KIT.osp,tifoOsp||kitOspiti,tifoOsp2)};
     /* il campo vero: 105 × 68 metri. Tutte le misure qui sotto sono quelle del regolamento. */
     const LUN=105,LAR=68;
     /* [giro 939 · «ridisegnare il campo 2D meno spesso»] il giro di disegno girava a OGNI fotogramma dello schermo (60-120 al secondo):
@@ -1000,7 +1009,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         let st=document.querySelector('[data-cpm="striscia918"]'),li=document.querySelector('[data-cpm="linguette918"]');
         if(!(window.__CPM_NO_LARGO292)){const _pa=cv.parentElement;if(st&&_pa&&!_pa.contains(st))st=null;if(li&&_pa&&!_pa.contains(li))li=null;}/* [giro 90 PO-292] il pannello nella colonna a destra non riserva spazio nel campo */
         /* [giro 3190] all'intervallo il pannello esce di scena per 3 minuti e il campo saliva di 132 px per poi riscendere: a parita' di tela tiene il margine che aveva */
-        const _tieni3190=!st&&!li&&M.t12>0&&M.wh3190===W+'x'+H&&!window.__CPM_NO_G3190;M.wh3190=W+'x'+H;
+        const _tieni3190=((!st&&!li)||(_g2d()&&li&&li.getAttribute('data-aperto')==='1'&&M.t12>0)/* [grafica 2D 28/12] aprire Statistiche/Pagelle non ridisegna il campo piu' grande: il pannello gli passa sopra e il campo resta fermo dov'era */)&&M.t12>0&&M.wh3190===W+'x'+H&&!window.__CPM_NO_G3190;M.wh3190=W+'x'+H;
         if(!_tieni3190){M.t12=st?Math.max(0,(st.getBoundingClientRect().bottom-rc.top)*sc+4):0;M.b12=li?Math.max(0,(rc.bottom-li.getBoundingClientRect().top)*sc+4):0;
         if(li&&li.getAttribute('data-cima297')==='1'){M.t12=Math.max(M.t12,(li.getBoundingClientRect().bottom-rc.top)*sc+4);M.b12=0;}}/* [giro 92 PO-297 B] la barra chiusa sta in cima, sotto la striscia: il campo comincia sotto di lei */
         /* [7.999.19 collaudo PO «il campo 2D sovrascrive in parte le statistiche brevi, non vedo i numeri»] sul telefono del PO le
@@ -1130,12 +1139,15 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         const luce=o.createRadialGradient(W/2,H*0.42,Math.min(W,H)*0.10,W/2,H*0.5,Math.max(W,H)*0.78);
         luce.addColorStop(0,"rgba(255,255,255,0.07)");luce.addColorStop(0.55,"rgba(255,255,255,0)");luce.addColorStop(1,_sp297?"rgba(0,0,0,0.20)":"rgba(0,0,0,0.34)");/* [giro 92 PO-297] coi tifosi l'ombra dei bordi e' piu' leggera: a 0,34 gli spalti tornavano neri negli angoli */
         o.fillStyle=luce;o.fillRect(0,0,W,H);
+        if(_g3328()){/* [giro 3328] i quattro riflettori: una pozza di luce calda su ogni angolo del prato */
+          for(const [fx,fy] of [[0,0],[LUN,0],[0,LAR],[LUN,LAR]]){const X=PX(fx,fy),Y=PY(fx,fy),rr=Math.max(pw,ph)*0.55;const q=o.createRadialGradient(X,Y,0,X,Y,rr);q.addColorStop(0,"rgba(255,248,220,0.10)");q.addColorStop(1,"rgba(255,248,220,0)");o.fillStyle=q;o.fillRect(ox,oy,pw,ph);}}
         /* ——— LA SEGNATURA ——— */
         const L=(x1,y1,x2,y2)=>{o.beginPath();o.moveTo(PX(x1,y1),PY(x1,y1));o.lineTo(PX(x2,y2),PY(x2,y2));o.stroke();};
         const R=(x1,y1,x2,y2)=>{o.beginPath();o.moveTo(PX(x1,y1),PY(x1,y1));o.lineTo(PX(x2,y1),PY(x2,y1));o.lineTo(PX(x2,y2),PY(x2,y2));o.lineTo(PX(x1,y2),PY(x1,y2));o.closePath();o.stroke();};
         const ARC=(cx,cy,r,a0,a1)=>{o.beginPath();const n=26;for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,mx=cx+Math.cos(a)*r,my=cy+Math.sin(a)*r;const X=PX(mx,my),Y=PY(mx,my);if(i===0)o.moveTo(X,Y);else o.lineTo(X,Y);}o.stroke();};
         const PUNTO=(mx,my,r)=>{o.beginPath();o.arc(PX(mx,my),PY(mx,my),r,0,Math.PI*2);o.fill();};
-        o.strokeStyle="rgba(255,255,255,0.62)";o.lineWidth=Math.max(1,s*0.13);o.lineJoin="round";
+        const _lc28=_g3328()?"rgba(255,255,255,0.80)":"rgba(255,255,255,0.62)",_lw28=_g3328()?Math.max(1.2,s*0.15):Math.max(1,s*0.13);/* [giro 3328] segnatura piu' netta */
+        o.strokeStyle=_lc28;o.lineWidth=_lw28;o.lineJoin="round";
         R(0,0,LUN,LAR);                                   /* le linee laterali e di fondo */
         L(LUN/2,0,LUN/2,LAR);                             /* la linea di meta' campo */
         ARC(LUN/2,LAR/2,9.15,0,Math.PI*2);                /* il cerchio di centrocampo */
@@ -1152,12 +1164,13 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
           if(lato)ARC(cx,cy,rr,Math.PI-ap,Math.PI+ap);else ARC(cx,cy,rr,-ap,ap);
           /* la porta: 7,32 metri, con la rete */
           const gx=seg,gy0=(LAR-7.32)/2,gy1=(LAR+7.32)/2,prof=2.1;
+          if(_g3328()){o.fillStyle="rgba(226,232,240,0.16)";const xa=PX(gx,gy0),ya=PY(gx,gy0),xb=PX(gx-dir*prof,gy1),yb=PY(gx-dir*prof,gy1);o.fillRect(Math.min(xa,xb),Math.min(ya,yb),Math.abs(xb-xa),Math.abs(yb-ya));}/* [giro 3328] la rete si vede */
           o.strokeStyle="rgba(255,255,255,0.90)";o.lineWidth=Math.max(1.4,s*0.19);
           R(gx,gy0,gx-dir*prof,gy1);
           o.strokeStyle="rgba(255,255,255,0.30)";o.lineWidth=Math.max(0.6,s*0.055);
           for(let i=1;i<7;i++){const q=gy0+(gy1-gy0)*i/7;L(gx,q,gx-dir*prof,q);}
           for(let i=1;i<3;i++){const q=gx-dir*prof*i/3;L(q,gy0,q,gy1);}
-          o.strokeStyle="rgba(255,255,255,0.62)";o.lineWidth=Math.max(1,s*0.13);
+          o.strokeStyle=_lc28;o.lineWidth=_lw28;
         }
         /* gli archi delle bandierine */
         ARC(0,0,1,0,Math.PI/2);ARC(0,LAR,1,-Math.PI/2,0);
@@ -1238,7 +1251,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       }
       /* dalle coordinate del motore (0..100 × 0..100) ai metri del campo */
       const CX=(q)=>PX((q.x/100)*LUN,(q.y/100)*LAR),CY=(q)=>PY((q.x/100)*LUN,(q.y/100)*LAR);
-      const r=Math.max(7,Math.min(12,s*1.16));/* [7.926 collaudo PO: nella partita 2D si devono vedere i numeri degli altri giocatori] col pannello delle statistiche davanti il campo si schiaccia, la scala scende e i pallini restavano a 5 px di raggio: il numero non ci entrava e sparivano tutti. Pavimento a 7. *//* [7.918] i pallini portano il NUMERO: sotto i 6 px di raggio il numero non entra e la fotografia del 16/09 mostrava ventidue dischi muti */
+      const r=_g3328()?Math.max(7.5,Math.min(13,s*1.25)):Math.max(7,Math.min(12,s*1.16));/* [giro 3328] pedine un po' piu' grandi: numero e maglia si leggono *//* [7.926 collaudo PO: nella partita 2D si devono vedere i numeri degli altri giocatori] col pannello delle statistiche davanti il campo si schiaccia, la scala scende e i pallini restavano a 5 px di raggio: il numero non ci entrava e sparivano tutti. Pavimento a 7. *//* [7.918] i pallini portano il NUMERO: sotto i 6 px di raggio il numero non entra e la fotografia del 16/09 mostrava ventidue dischi muti */
       const padrone=(st.poss&&st.poss.padrone!=null)?st.poss.padrone:-1;
       /* [giro 92 PO-297] testimone di collaudo (inerte, solo se la sonda lo arma): campo, erba esterna, spicchio ospiti e i ventidue in
          coordinate dello SCHERMO, per misurare il nero fuori dal campo e chi finisce sotto la barra Statistiche/Pagelle */
@@ -1320,10 +1333,19 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         /* la maglia, con la luce che prende da sopra */
         const gr=g.createRadialGradient(X-R*0.36,Y-R*0.42,R*0.12,X,Y,R*1.06);
         gr.addColorStop(0,_sca917(kit,1.34));gr.addColorStop(0.62,_rgba917(kit,1));gr.addColorStop(1,_sca917(kit,0.78));
+        if(grande&&_g3328()){/* [giro 3328] l'eroe: alone d'oro che respira, si trova a colpo d'occhio */
+          g.beginPath();g.arc(X,Y,R*1.9,0,Math.PI*2);g.fillStyle="rgba(251,191,36,"+(0.10+0.08*puls).toFixed(3)+")";g.fill();
+          g.beginPath();g.arc(X,Y,R*1.45,0,Math.PI*2);g.fillStyle="rgba(251,191,36,0.16)";g.fill();}
         g.beginPath();g.arc(X,Y,R,0,Math.PI*2);g.fillStyle=gr;g.fill();
-        g.lineWidth=grande?2:1.1;g.strokeStyle=grande?"#ffffff":bordo;g.stroke();
-        if(num&&R>=5.2){g.fillStyle=testo;g.font="700 "+Math.max(9,Math.round(R*0.98))+"px system-ui,-apple-system,sans-serif";
-          g.textAlign="center";g.textBaseline="middle";g.fillText(String(num),X,Y+R*0.04);g.textBaseline="alphabetic";}
+        if(_g3328()){const sec=kit===KIT.casa?SEC.casa:kit===KIT.osp?SEC.osp:null;
+          if(sec){g.beginPath();g.arc(X,Y,R*0.86,0,Math.PI*2);g.lineWidth=R*0.26;g.strokeStyle=sec;g.stroke();}/* il secondo colore del club come bordo della maglia */
+          g.beginPath();g.arc(X,Y,R,0,Math.PI*2);g.lineWidth=grande?2.2:1;g.strokeStyle=grande?"#fbbf24":"rgba(5,10,20,0.55)";g.stroke();
+          if(!grande&&!sec){g.beginPath();g.arc(X,Y,R-1,0,Math.PI*2);g.lineWidth=0.9;g.strokeStyle=bordo;g.stroke();}}
+        else{g.lineWidth=grande?2:1.1;g.strokeStyle=grande?"#ffffff":bordo;g.stroke();}
+        if(num&&R>=5.2){const _n28=_g3328();g.font=(_n28?"800 ":"700 ")+Math.max(9,Math.round(R*(_n28?0.92:0.98)))+"px system-ui,-apple-system,sans-serif";
+          g.textAlign="center";g.textBaseline="middle";
+          if(_n28){g.lineWidth=2;g.lineJoin="round";g.strokeStyle=testo==="#ffffff"?"rgba(5,10,20,0.55)":"rgba(255,255,255,0.45)";g.strokeText(String(num),X,Y+R*0.06);}
+          g.fillStyle=testo;g.fillText(String(num),X,Y+R*0.06);g.textBaseline="alphabetic";}
         if(nome){
           /* [7.927 collaudo PO: «in partita 2D il numero dell'eroe deve stare NEL PALLINO come gli altri»]
              L'etichetta portava «Vairo 77» e il pallino restava vuoto: l'eroe era l'unico dei ventidue
@@ -1333,7 +1355,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
           g.font="700 "+Math.max(9,Math.round(r*1.05))+"px system-ui,-apple-system,sans-serif";g.textAlign="center";
           const lw=g.measureText(et).width,hh=Math.max(13,r*1.7),yy=Y-R-hh-3;
           g.fillStyle="rgba(2,6,23,0.76)";
-          if(g.roundRect){g.beginPath();g.roundRect(X-lw/2-6,yy,lw+12,hh,hh/2);g.fill();}
+          if(g.roundRect){g.beginPath();g.roundRect(X-lw/2-6,yy,lw+12,hh,hh/2);g.fill();if(_g3328()){g.lineWidth=1.2;g.strokeStyle="rgba(251,191,36,0.85)";g.stroke();}}
           else g.fillRect(X-lw/2-6,yy,lw+12,hh);
           g.fillStyle="#ffffff";g.textBaseline="middle";g.fillText(et,X,yy+hh/2);g.textBaseline="alphabetic";
         }
@@ -1526,8 +1548,29 @@ function _uomo918(i,rosaCasa,rosaOsp,nomeEroe,numEroe){
   if(i<10)return{num:N(rosaCasa,i)||(i===0?1:i+1),nome:R(rosaCasa,i),eroe:false};
   return{num:N(rosaOsp,i-10)||(i===10?1:(i-9)),nome:R(rosaOsp,i-10),eroe:false};
 }
+/* [grafica 2D 28/12, Antonio «Migliora anche la grafica 2D e le relative schermate pagelle statistiche»] rosso __CPM_NO_G3326 = disegno di prima (giro 3326 · PO-3553) */
+function _g2d(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3326);}
+/* [giro 3328 · PO-3555, Antonio 28/12 10:55 «spingi di piu' sulla grafica 2D»] pedine con la maglia a due colori, eroe con l'alone, segnatura piu' netta. Rosso __CPM_NO_G3328 */
+function _g3328(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3328);}
+/* [giro 3329 · PO-3556] statistiche a gruppi e migliore in campo nelle pagelle. Rosso __CPM_NO_G3329 */
+function _g3329(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3329);}
 function Riga918({et,sx,dx,colSx,colDx,fmt,fitta}){
   const a=+sx||0,b=+dx||0,tot=a+b;
+  if(_g2d()){/* stesso disegno del tabellino di fine partita: chi e' avanti in bianco pieno, l'altro attenuato; voce in minuscolo leggibile; barra piena con lo stacco al centro */
+    const qa2=tot>0?Math.round(100*a/tot):50,F2=fmt||_num918,eq=a===b;
+    const num=(v,su,al)=>(<span style={{fontSize:FS.small,fontWeight:FW.black,color:su?_COL918.testo:_COL918.fioco,minWidth:38,textAlign:al,fontVariantNumeric:"tabular-nums"}}>{F2(v)}</span>);
+    return(
+      <div style={{padding:"3px 0"}}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:SP.sm,lineHeight:1.1}}>
+          {num(sx,eq||a>b,"left")}
+          <span style={{fontSize:FS.caption,fontWeight:FW.bold,color:_COL918.fioco,textAlign:"center",minWidth:0}}>{String(et||"").charAt(0).toUpperCase()+String(et||"").slice(1)}</span>
+          {num(dx,eq||b>a,"right")}
+        </div>
+        <div style={{display:"flex",gap:3,height:5,marginTop:3}}>
+          <div style={{flex:1,display:"flex",justifyContent:"flex-end",borderRadius:RAD.pill,overflow:"hidden",background:"rgba(148,163,184,0.14)"}}><div style={{width:(tot>0?qa2:0)+"%",background:colSx,borderRadius:RAD.pill,transition:"width .4s ease"}}/></div>
+          <div style={{flex:1,display:"flex",justifyContent:"flex-start",borderRadius:RAD.pill,overflow:"hidden",background:"rgba(148,163,184,0.14)"}}><div style={{width:(tot>0?100-qa2:0)+"%",background:colDx,borderRadius:RAD.pill,transition:"width .4s ease"}}/></div>
+        </div>
+      </div>);}
   const qa=tot>0?Math.round(100*a/tot):50;
   const F=fmt||_num918;
   return(
@@ -1543,7 +1586,7 @@ function Riga918({et,sx,dx,colSx,colDx,fmt,fitta}){
       </div>
     </div>);
 }
-function Pagella918({r,u,colTeam}){
+function Pagella918({r,u,colTeam,mvp}){
   return(
     <div style={{display:"flex",alignItems:"center",gap:6,padding:"2px 4px",borderRadius:RAD.xs,
       background:r.eroe?(_no108("22")?"rgba(142,31,51,0.38)":((typeof window!=="undefined"&&window.__CPM_NO_G456)?fondoClub106(colTeam||TINTE.sup):TINTE.tasto/* [giro 456 · PO-667] la riga dell'eroe sul tasto del tema, non sul colore del club smorzato (un oro diventava marrone): resta il filo d'oro */)):"transparent",boxShadow:(r.eroe&&!_no108("22"))?"inset 2px 0 0 "+TINTE.oro:"none"}}>{/* [giro 108 G180-22] la riga dell'eroe nel colore del club smorzato (fondoClub106) col filo d'oro, non nel granata V1 */}
@@ -1555,7 +1598,7 @@ function Pagella918({r,u,colTeam}){
       {r.amm>0&&<span style={{width:5,height:8,borderRadius:3,background:"#facc15"}}/>}
       {r.esp>0&&<span style={{width:5,height:8,borderRadius:3,background:"#ef4444"}}/>}
       <span style={{minWidth:26,textAlign:"center",fontSize:FS.caption,fontWeight:FW.black,color:"#07101d",
-        background:_voto918(r.voto),borderRadius:RAD.xs,padding:"1px 3px",fontVariantNumeric:"tabular-nums"}}>{r.voto.toFixed(1).replace(".",",")}</span>
+        background:_voto918(r.voto),borderRadius:RAD.xs,padding:"1px 3px",fontVariantNumeric:"tabular-nums",...(mvp?{boxShadow:"0 0 0 2px "+TINTE.oro}:{})}} {...(mvp?{"data-cpm":"mvp3329",title:"Migliore in campo"}:{})}>{r.voto.toFixed(1).replace(".",",")}</span>{/* [giro 3329] il migliore in campo: cornice d'oro sul voto, nessuno spazio tolto al nome */}
     </div>);
 }
 /* ===== [7.919 — C12: LA SCELTA DIVENTA UNA SCENA] ======================================================
@@ -2050,6 +2093,7 @@ function _brainIn82(action,sit,pPos,stats,ex){ex=ex||{};if(sit&&sit._s2762&&pPos
   const fam=rew==="goal"?"tiro":rew==="assist"?"assist":((sit&&sit.type==="def")||rew==="recovery")?"difesa":(st==="dribbling"?"dribbling":"altro");
   return{fam,stat:st,intent,x:(pPos&&pPos.x)||60,y:(pPos&&pPos.y)||50,stats:stats||{},mods:+ex.mods||0,mult:ex.mult==null?1:ex.mult,alta:!!ex.alta};}
 if(typeof window!=='undefined'&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||''))window.__CPM_F2762={tl:buildHLTimeline,concl:scenaDalMotoreConclusione,cross:scenaDalMotoreCross,spalle:scenaDalMotoreSpalle,brain:_brainIn82,hl:deriveHL,palla:hlBallState};/* [giro 2762] solo collaudo: punti di tiro e punto letto dall'esito */
+const _GRUPPO3329={"Possesso":"Gioco","Azioni dalle fasce":"Gioco","Cross":"Gioco","Dribbling riusciti":"Gioco","Passaggi":"Gioco","Precisione passaggi":"Gioco","Tiri":"Gioco","Tiri in porta":"Gioco","Gol attesi (xG)":"Gioco","Recuperi":"Difesa","Parate":"Difesa","Calci d'angolo":"Palle ferme","Rimesse laterali":"Palle ferme","Falli":"Disciplina","Ammonizioni":"Disciplina","Espulsioni":"Disciplina"};/* [giro 3329] le statistiche in partita divise in quattro gruppi */
 const _DOPPIE77={"Gol":1,"Possesso":1,"Tiri":1,"Tiri in porta":1,"Gol attesi (xG)":1};
 /* [giri 3048-3052 · PO-429 (194 difetti, G189-17), Antonio 26/12 «chiudi tutto il backlog entro le 20:00»] PARTITA SU PC A TUTTO SCHERMO: la scheda occupa
    tutta la finestra e la colonna a destra tiene insieme la cronaca viva e le pagelle, anche durante le azioni. Solo nel filo e solo da 1100 px in su:
@@ -2153,7 +2197,8 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
   /* nel motore «casa» e' SEMPRE la squadra dell'eroe (e' il verso del campo, non lo stadio): l'eroe sta
      gia' dentro il suo lato, e la colonna di sinistra segue il punteggio in alto. */
   const perLato=(l)=>(_dati189.p||[]).filter(r=>r.team===l).sort((a,b)=>b.voto-a.voto||a.i-b.i).slice(0,11);
-  const colonna=(l,col)=>perLato(l).map(r=><Pagella918 key={"pg"+r.i} r={r} u={_uomo918(r.i,rosaCasa,rosaOsp,nomeEroe,numEroe)} colTeam={col}/>);
+  const _mvp3329=(()=>{if(!_g3329())return -1;let b=null;for(const r of (_dati189.p||[]))if(!b||r.voto>b.voto)b=r;return b&&b.voto>=7?b.i:-1;})();/* [giro 3329] il migliore in campo, solo se ha almeno 7 */
+  const colonna=(l,col)=>perLato(l).map(r=><Pagella918 key={"pg"+r.i} r={r} mvp={r.i===_mvp3329} u={_uomo918(r.i,rosaCasa,rosaOsp,nomeEroe,numEroe)} colTeam={col}/>);
   const tasto=(id,et)=>(
     <button onClick={()=>{setVista(id);if(_g107c&&!aperto){_MEM927.scelto=true;setAperto(true);}}} aria-pressed={vista===id} style={{flex:1,padding:_tocco292()?"15px 4px":"6px 4px",...(_g107b?{minHeight:44}:{}),border:"none",cursor:"pointer",
       background:vista===id?"rgba(148,163,184,0.20)":"transparent",color:vista===id?_COL918.testo:_COL918.fioco,
@@ -2161,7 +2206,7 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
       borderRadius:RAD.xs}}>{et}</button>);
   return(
     <div data-cpm="pannello918" style={{position:intero?"relative":"absolute",...(intero?{flex:cronaca?"1 1 0":"0 0 auto",minHeight:0}:{inset:0}),zIndex:6,pointerEvents:"none",
-      display:"flex",flexDirection:"column",justifyContent:(inColonna||_cima297)?"flex-start":"space-between"}}>
+      display:"flex",flexDirection:"column",justifyContent:(inColonna||_cima297||(_g2d()&&!intero&&aperto&&!(typeof window!=="undefined"&&window.__CPM_NO_BARRA297)))?"flex-start":"space-between"}}>{/* [giro 3326] aperto, il pannello scende dal posto della barra chiusa: il campo resta fermo e sopra non resta un buco di spalti */}
       {/* LA STRISCIA ALTA: il possesso e le quattro voci che dicono l'andamento in un colpo d'occhio */}
       {!cronaca&&<div data-cpm="striscia918" style={{margin:SP.sm,padding:"7px "+SP.md+"px",borderRadius:RAD.md,background:_COL918.vetro,
         border:"1px solid "+_COL918.bordo,pointerEvents:"auto"}}>
@@ -2186,7 +2231,7 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
         </div>
       </div>}
       {/* IL PANNELLO: statistiche o pagelle, col campo che si vede dietro */}
-      <div data-cpm="linguette918" data-cima297={_cima297?"1":"0"} style={{margin:SP.sm,marginTop:_cima297?0:SP.sm,marginBottom:_cima297?SP.sm:spazio,/* MISURATO (sonda geometrica 16/09, 412x915): il riquadro del campo va da 99 a 878, il sottopancia della cronaca (com661) da 741 a 792 e le voci da 850 a 866. Con 104 il pannello arrivava a 774 e le ultime due pagelle finivano sotto la voce del telecronista — fotografato. Con 152 si ferma a 726 e la cronaca ha la sua fascia. */borderRadius:RAD.md,background:_COL918.vetro,
+      <div data-cpm="linguette918" data-cima297={_cima297?"1":"0"} data-aperto={aperto?"1":"0"} style={{margin:SP.sm,marginTop:(_cima297||(_g2d()&&!intero&&!inColonna&&aperto&&!(typeof window!=="undefined"&&window.__CPM_NO_BARRA297)))?0:SP.sm,marginBottom:_cima297?SP.sm:spazio,/* MISURATO (sonda geometrica 16/09, 412x915): il riquadro del campo va da 99 a 878, il sottopancia della cronaca (com661) da 741 a 792 e le voci da 850 a 866. Con 104 il pannello arrivava a 774 e le ultime due pagelle finivano sotto la voce del telecronista — fotografato. Con 152 si ferma a 726 e la cronaca ha la sua fascia. */borderRadius:RAD.md,background:(aperto&&_g3328())?"rgba(20,24,33,0.95)"/* [giro 3328] aperto, il pannello copre il campo: dietro ai numeri non passano piu' i pallini */:_COL918.vetro,
         border:"1px solid "+_COL918.bordo,
         pointerEvents:"auto",overflow:"hidden",display:"flex",flexDirection:"column",maxHeight:"62%",...((aperto&&!(typeof window!=="undefined"&&window.__CPM_NO_PANNELLO61))?{height:_lungo80?"calc(43% + 40px)":"43%",maxHeight:_lungo80?"calc(43% + 40px)":"43%"}:{}),...(inColonna?{marginBottom:SP.sm,height:"auto",maxHeight:"none",flex:(aperto&&!(intero&&!cronaca))?"1 1 0":"0 0 auto",minHeight:0,...(intero&&!cronaca?{marginTop:0}:{})}:{})}}>{/* [7.999.64 collaudo PO «posizione troppo alta del pannello statistiche/pagelle»] MISURATO a 412x915: col 55% il bordo alto stava a 235, cioe' sopra porta (205-230) e area avversaria (fino a ~320). Col 43% scende a ~330, sotto l'area; le 11 pagelle ci stanno senza scorrere */}{/* [7.999.61 PO «evita che il pannello si sovrapponga alla porta, meglio solo sul campo»] 55%: a 412x915 il bordo alto scende da 185 a ~239 px, sotto la porta (205-225) */}{/* [7.999.61 collaudo PO «altezza e posizione tra pagelle e statistiche differenti»] l'altezza la dava il contenuto: statistiche al tetto del 62%, pagelle piu' corte e quindi linguette piu' in basso. Aperto, il pannello ha sempre la stessa altezza; il contenuto scorre dentro */}
         <div style={{display:"flex",alignItems:"center",gap:SP.xs,padding:_g107b?"0 6px":"4px 6px",borderBottom:aperto?"1px solid "+_COL918.riga:"none"}}>
@@ -2210,7 +2255,7 @@ function PannelloLive2D({motore,latoSx,siglaSx,siglaDx,colSx,colDx,rosaCasa,rosa
             <Riga918 et="calci d'angolo" sx={A.corner} dx={B.corner} colSx={colSx} colDx={colDx}/>
             <Riga918 et="falli" sx={A.falli} dx={B.falli} colSx={colSx} colDx={colDx}/>
             <Riga918 et="ammonizioni" sx={A.ammonizioni} dx={B.ammonizioni} colSx={colSx} colDx={colDx}/>
-            </>):righeTabellino23(A,{...B,possesso:100-(A.possesso||50)}).filter(r=>!_stat77||!_DOPPIE77[r.et]).filter(r=>!(_poco110&&r.et==="Possesso")).map(r=>(<Riga918 key={r.et} fitta={_stat77} et={r.et.toLowerCase()} sx={r.sx} dx={r.dx} colSx={colSx} colDx={colDx} fmt={r.pct?((v)=>_num918(v)+"%"):r.dec?_dec918:undefined}/>))}
+            </>):righeTabellino23(A,{...B,possesso:100-(A.possesso||50)}).filter(r=>!_stat77||!_DOPPIE77[r.et]).filter(r=>!(_poco110&&r.et==="Possesso")).map((r,ix,arr)=>{const _gr=_g3329()?_GRUPPO3329[r.et]:null,_pv=ix>0&&_g3329()?_GRUPPO3329[arr[ix-1].et]:null;return(<React.Fragment key={r.et}>{_gr&&_gr!==_pv&&<div data-cpm="gruppo3329" style={{fontSize:FS.caption,fontWeight:FW.black,color:TINTE.oro,letterSpacing:.8,textTransform:"uppercase",margin:ix?"8px 0 1px":"0 0 1px"}}>{_gr}</div>}<Riga918 fitta={_stat77} et={r.et.toLowerCase()} sx={r.sx} dx={r.dx} colSx={colSx} colDx={colDx} fmt={r.pct?((v)=>_num918(v)+"%"):r.dec?_dec918:undefined}/></React.Fragment>);})}
           </div>)}
         {aperto&&vista==="pag"&&(
           <div style={{display:"flex",gap:SP.sm,padding:"6px "+SP.sm+"px 9px",overflowY:"auto",flex:1,minHeight:0,alignItems:"flex-start"}}>
@@ -6876,7 +6921,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const _specDeb175=(_M175,_ev175)=>{if(!_g175)return;try{
       if(phaseRef.current==='playing'&&(!stagedRef45.current||(typeof window!=='undefined'&&!!window.__CPM_NO_STACCO45))){const _st175=_M175.stato();_specchi898(_st175,_ev175);
         if(!_st175.scena&&_st175.poss.stato!=="volo")setBallPos(b=>({x:clamp(_st175.palla.x,0,100),y:clamp(_st175.palla.y,0,100)}));}}catch(_e175){}};
-    const _per115=Math.max(40,Math.round(MATCH_TICK_MS/_SUB898/((typeof window!=='undefined'&&window.__CPM_NO484)?1:((context==="trial"&&primoProvino&&(hlIdx|0)===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G115_22))?Math.max(2,matchSpeed||1):(matchSpeed||1)))));/* [giro 115] il periodo del battito, calcolato una volta (prima stava in coda al setInterval) */
+    const _per115=Math.max(40,Math.round(MATCH_TICK_MS/_SUB898/((typeof window!=='undefined'&&window.__CPM_NO484)?1:(((context==="trial"&&primoProvino&&!(typeof window!=='undefined'&&window.__CPM_NO_G115_22))||_g3281(context,primoProvino,benchStart))&&(hlIdx|0)===0?Math.max(2,matchSpeed||1):(matchSpeed||1)))));/* [giro 115] il periodo del battito, calcolato una volta (prima stava in coda al setInterval) */
     const _batt166=()=>{/* [giro 166] il battito ha un nome: lo chiama l'intervallo (partita intera) o il lotto (soli highlight) */
       /* [giro 712 PO-935 — UN BATTITO FUORI ORDINE NON ARRIVA AL MOTORE. Rosso __CPM_NO_G712]
          MISURATO (sonda-712, «Collaudo Salienti» seme 7300, partita intera con battute doppie, braccio rosso di battito-264): il battito
@@ -15633,7 +15678,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               <div style={(typeof window!=='undefined'&&window.__CPM_NO_POST210)?{background:TH.surface2,border:`1px solid ${TH.divider}`,borderRadius:RAD.md,padding:"8px 10px"}:{padding:"2px 2px",..._g224()?{maxWidth:560,margin:"0 auto"}:{}}}>{/* [7.999.139] dentro la card della fisarmonica niente seconda cornice · [giro 224] su PC le righe non superano 560 px: numero e voce restano vicini */}
                 <div data-cpm="tab280" data-eroe={_ord.eroeSx?"sx":"dx"} style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:_g202()?4:6,fontSize:FS.caption,fontWeight:800,color:TH.muted,letterSpacing:.5}}>
                   {/* [giro 1232 · PO-1459] col testo grande del telefono (130%) a 360 px «SELEZIONE GRA…»: i nomi passano dalla scala dei nomi (intero → corto → sigla), mai tagliati. Rosso __CPM_NO_G1232 */}{_g1232()?<NomeSquadra182 as="span" cpm="tab280-sx" team={_tSx1232} fb={_nSx} style={{flex:"1 1 0",minWidth:0,textAlign:"left",color:_t286.sx}}/>:<span data-cpm="tab280-sx" style={{flex:"1 1 0",textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.sx}}>{_nSx}</span>}
-                  <span style={{flex:"0 0 auto",padding:"0 8px"}}>—</span>
+                  <span data-cpm="tab3326" style={{flex:"0 0 auto",padding:"0 8px",...(_g2d()?{color:TH.text,fontSize:FS.body,fontVariantNumeric:"tabular-nums"}:{})}}>{_g2d()?((_mine.gol|0)+" – "+(_loro.gol|0)):"—"}</span>{/* [giro 3326] al posto del trattino il risultato, nello stesso ordine delle colonne */}
                   {_g1232()?<NomeSquadra182 as="span" cpm="tab280-dx" team={_tDx1232} fb={_nDx} style={{flex:"1 1 0",minWidth:0,textAlign:"right",color:_t286.dx}}/>:<span data-cpm="tab280-dx" style={{flex:"1 1 0",textAlign:"right",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",color:_t286.dx}}>{_nDx}</span>}
                 </div>
                 {_g224()&&(()=>{const _no2079=typeof window!=='undefined'&&window.__CPM_NO_G2079;

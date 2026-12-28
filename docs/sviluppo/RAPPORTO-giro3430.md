@@ -40,7 +40,6 @@ Corse GitHub 52284495334 (21 controlli) e 52287275187 (18 controlli), entrambe s
 | passaggio-coppa-137 | braccia del capitano a 1,89 u su 1,9 dopo 8 s: la clip non era finita | fino a 24 s, si ferma prima se arriva a 2,0 |
 | perde-palla-1594 | difetto vero, giro 3431 | distanza richiesta da 0,8 a 1 u, corsa massima da 7 a 8,3 (si aggiunge lo scarto di lato), rosso 1594 da 1 a 1,5 (la regola della camera lo sposta anche da fermo), braccio rosso 3431 |
 | muro-735 | troppo pochi tiri murati in un braccio | se mancano si giocano altre due partite e si sommano |
-| salti-274 | in due partite nessun calcio col pallone lontano: non giudicato | il caso si provoca (`__CPM_CALCIO274_LONTANO`), terzo braccio col rosso del volo |
 | portiere-715 | 0 scene giudicate sul runner lento in 120 s | un braccio alla volta e metà dei punti da disegnare; se una scena non si giudica scrive perché |
 | deviazione-628 | nel rosso una sola scivolata sul tiro, ne servono 4 | la seconda pagina dichiarata vale anche per il braccio rosso |
 | scatto-305 | la finestra partiva dalla richiesta, sul runner lo scatto di scena arrivava dopo | parte dallo scatto di scena |

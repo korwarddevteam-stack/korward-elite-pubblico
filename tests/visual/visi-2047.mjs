@@ -21,6 +21,8 @@ async function braccio(nm, rosso, foto) {
     ReactDOM.createRoot(el).render(React.createElement(C, { ...p, onDone: f, onClose: f, onFine: f, onChiudi: f }));
   }, Z[nm]);
   await page.waitForFunction(() => window.__SC, null, { timeout: 60000 }); await sleep(ATTESA[nm]);
+  /* [giro 3395] i bambini arrivano dopo il resto della scena: a computer carico, a tempo fisso, in parata se ne contavano zero */
+  if (nm !== 'firma') await page.waitForFunction(() => { let n = 0; window.__SC[0].traverse(o => { const m = o.isSkinnedMesh && [].concat(o.material)[0]; if (m && m.name === 'Std_Skin_Head') n++; }); if (n !== window.__N47) { window.__N47 = n; window.__T47 = performance.now(); } return n >= 2 && performance.now() - window.__T47 > 2500; }, null, { timeout: 60000, polling: 250 }).catch(() => {});
   const r = await page.evaluate(v => {
     let [s, k, r, R] = window.__SC; if (v) { k = k.clone(); k.position.set(v[0], v[1], v[2]); k.lookAt(v[3], v[4], v[5]); k.fov = v[6]; k.updateProjectionMatrix(); k.updateMatrixWorld(true); R(s, k); } const G = r.getContext(), px = new Uint8Array(4), t = [], T = THREE;
     for (let i = 0; i < 25; i++) { const t0 = performance.now(); R(s, k); G.readPixels(0, 0, 1, 1, G.RGBA, G.UNSIGNED_BYTE, px); t.push(performance.now() - t0); }

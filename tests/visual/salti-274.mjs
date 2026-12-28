@@ -3,14 +3,14 @@
    intere, GLB acceso, teatro attivo, autoplay seedato; il registratore __CPM_BALLSET274 (solo diagnosi) annota ogni singolo assegnamento
    che sposta il pallone di oltre 6u con la sua pila di chiamate; alla fine si estrae dal codice trasformato la riga che l'ha scritto.
    Uso: CPM_NOMI=a,b node salti-274.mjs */
-import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
+import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs'; import { piedeLontano274 } from './salti-274-piede.mjs';
 const NOMI = (process.env.CPM_NOMI || 'Ivo Mansi,Nando Orsi').split(','), TETTO = +(process.env.CPM_TETTO || 330000), ROSSO = process.env.CPM_ROSSO || '';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let TOT = 0, VOLI = 0; const VV = [];
 /* [giro 274 PO-516] braccio rosso del SOLO colpo di testa (__CPM_NO_G274 senza __CPM_NO_VOLO274): si giudica sulle scene provocate qui sotto,
    le partite intere non servono (il loro rosso e' quello del volo al piede) e si saltano, dichiarandolo. */
-const R_VOLO = /__CPM_NO_VOLO274/.test(ROSSO), R_TESTA = /__CPM_NO_G274\b/.test(ROSSO), SOLO_TESTA = !!process.env.CPM_SOLO_TESTA/* solo diagnosi: col guardiano una corsa parziale NON vale (uscita 3) */, CALCIO = !SOLO_TESTA && (!ROSSO || R_VOLO || !R_TESTA), PARTITE = CALCIO && !R_VOLO && !process.env.CPM_SENZA_PARTITE;
-if (!PARTITE) console.log('partite intere saltate (si giudicano le scene provocate)');
+const R_VOLO = /__CPM_NO_VOLO274/.test(ROSSO), R_TESTA = /__CPM_NO_G274\b/.test(ROSSO), SOLO_TESTA = !!process.env.CPM_SOLO_TESTA/* solo diagnosi: col guardiano una corsa parziale NON vale (uscita 3) */, PARTITE = !SOLO_TESTA && (!ROSSO || R_VOLO || !R_TESTA);
+if (!PARTITE) console.log('braccio rosso del colpo di testa: partite intere saltate (si giudicano le scene provocate)');
 for (const [k, nome] of (PARTITE ? NOMI : []).entries()) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_BALLSET274 = 1; if (r) r.split('+').forEach(x => window[x] = 1); }, ROSSO);
@@ -66,34 +66,17 @@ for (const gi of GI) {
   console.log(`### testa provocata gi${gi}: ${riga.w ? `armo a ${riga.w.d0}u dalla testa · velocita' massima ${riga.w.vmax} u/s · all'avvio dell'arco ${riga.w.arrivo}u` : 'NON GIUDICATA (nessun testimone)'} · salti non spiegati ${riga.tele.length}: ${riga.tele.map(x => `${x.src}:${x.d}u/${x.dt}s`).join(' ')} · salti prima dell'armo (costruzione, fuori da questo controllo) ${riga.prima || 0}${riga.err ? ' · errore ' + riga.err : ''}`);
   if (process.env.CPM_PILE) console.log('  ' + JSON.stringify(riga.tele)); TT.push(riga); await ctx.close();
 }
-/* [giro 3430] anche il CALCIO col pallone lontano si provoca: due partite intere non lo producono piu' con certezza («sonda cieca», 0 casi). Stesse
-   soglie di prima (<= 60 u/s, rosso oltre 60), pallone messo sulla bandierina quando il calcio si arma (__CPM_CALCIO274_LONTANO, solo cpmtest). */
-for (const gi of !CALCIO ? [] : (process.env.CPM_GI_CALCIO || '0,8').split(',').map(Number)) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; window.__CPM_CALCIO274_LONTANO = 1; if (r) r.split('+').forEach(x => window[x] = 1); }, ROSSO);
-  let v = [], sal = [];
-  try {
-    await openMatch(page, port, { skipLoadAll: true, name: 'Calcio 274' }); await sleep(1500);
-    await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
-    await page.evaluate(gi => { window.__CPM_BJ478 = []; window.__CPM_VOLO274 = []; window.__CPM_FORCE_SIT(gi, false); window.__CPM_FROZEN = false; }, gi);
-    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {}); await sleep(700);
-    const k = await page.evaluate(gi => { const s = SITUATIONS[gi]; return (s.actions || s.a || []).findIndex(a => { try { return (deriveHL(s, a) || {}).type === 'shot'; } catch (e) { return false; } }); }, gi);
-    await page.evaluate(k => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(k); }, Math.max(0, k));
-    /* si aspetta la fine del volo: la velocita' massima smette di cambiare e la scena d'esito e' partita */
-    let n = -1, pari = 0; for (let i = 0; i < 60 && pari < 6; i++) { await sleep(700); const q = await page.evaluate(() => { const w = (window.__CPM_VOLO274 || [])[0]; return w ? w.vmax : -1; }); pari = q > 0 && q === n ? pari + 1 : 0; n = q; }
-    [v, sal] = await page.evaluate(() => [(window.__CPM_VOLO274 || []).slice(), (window.__CPM_BJ478 || []).filter(x => !x.mask && !x.nascosto && x.ph === 'hl_result')]);
-  } catch (e) { console.log('  errore: ' + String(e && e.message || e).slice(0, 160)); }
-  const te = sal.filter(x => x.dt > 0 && (x.src === 'arco' && x.al != null && x.ad > 0 ? x.d > 2 * (x.al * x.dt / x.ad) + 1 : x.d / x.dt > 50));
-  console.log(`### calcio provocato gi${gi}: ${v.length ? `armo a ${v[0].d0}u dal piede · velocita' massima ${v[0].vmax} u/s` : 'pallone lontano non visto'} · salti non spiegati ${te.length}: ${te.map(x => `${x.src}:${x.d}u/${x.dt}s`).join(' ')}`);
-  VV.push(...v); TOT += te.length; VOLI += v.length; await ctx.close();
-}
 const T_GIUD = TT.length > 0 && TT.every(t => t.w && t.w.d0 > 4 && t.w.arrivo != null), T_SALTI = TT.reduce((a, t) => a + t.tele.length, 0), T_VM = TT.filter(t => t.w).map(t => t.w.vmax);
 const T_VERDE = T_GIUD && T_SALTI === 0 && T_VM.every(v => v <= 60) && TT.every(t => t.w.arrivo <= 1.0), T_ROSSO = T_GIUD && T_VM.every(v => v > 150);
 console.log(`\nTESTA col pallone lontano: scene ${TT.length}, giudicate ${TT.filter(t => t.w && t.w.arrivo != null).length} · salti non spiegati ${T_SALTI} · velocita' massima ${T_VM.length ? Math.max(...T_VM) : null} u/s`);
 await b.close(); srv.close();
+/* [giro 3403] il calcio col pallone lontano si giudica su una scena FISSA (salti-274-piede.mjs), non piu' su quante ne capitano in due partite a tempo reale (0 o 1, secondo il carico).
+   Verde: caricamento e pallone disegnato <= 60 u/s (misurato 29). Rosso (__CPM_NO_VOLO274): caricamento >= 70 u/s (misurato 86). Scena assente o pallone vicino = non giudicato. */
+const PL = PARTITE ? await piedeLontano274(ROSSO.replace(/\+/g, ',')) : null, PL_G = !!PL && PL.d0 > 4;
+if (PARTITE) console.log(`\nPIEDE col pallone lontano, scena fissa: ${JSON.stringify(PL)}`);
 const VM = VV.length ? Math.max(...VV.map(v => v.vmax)) : null;
 console.log(`\nTOTALE salti non spiegati in conclusione: ${TOT} · conclusioni col pallone lontano ${VOLI} · velocita' massima del pallone nel caricamento ${VM} u/s`);
-if (process.argv.includes('--guardiano')) { if ((SOLO_TESTA || process.env.CPM_SENZA_PARTITE) && !ROSSO) { console.log('❌ corsa parziale (CPM_SOLO_TESTA): non vale come verde'); process.exit(3); }
+if (process.argv.includes('--guardiano')) { if (SOLO_TESTA && !ROSSO) { console.log('❌ corsa parziale (CPM_SOLO_TESTA): non vale come verde'); process.exit(3); }
   if (!T_GIUD) { console.log('❌ non giudicato: una scena del colpo di testa non ha il testimone (pallone lontano all\'armo e arco partito)'); process.exit(2); }
-  if (CALCIO && VV.length < 1) { console.log('❌ sonda cieca: nessuna conclusione col pallone lontano'); process.exit(2); }
-  const ok = ROSSO ? ((!CALCIO || VM > 60/* [giro 3430] era 150: oggi un'altra regola frena il pallone trascinato (82 u/s misurati, col verde 40). Rosso = oltre la soglia del verde */) && (!R_TESTA || T_ROSSO)) : (TOT === 0 && VM <= 60 && T_VERDE); console.log(ok ? `✅ ${ROSSO ? 'ROSSO come atteso' : 'PASS salti-274'}` : `❌ ${ROSSO ? 'il rosso non riproduce' : 'FAIL salti-274'}`); process.exit(ok ? 0 : 1); }
+  if (PARTITE && !PL_G) { console.log('❌ non giudicato: la scena fissa del piede non ha il pallone lontano'); process.exit(2); }
+  const ok = ROSSO ? ((!PARTITE || !(R_VOLO || !R_TESTA) || PL.vmax >= 70) && (!R_TESTA || T_ROSSO)) : (TOT === 0 && (VM == null || VM <= 60) && PL.vmax <= 60 && PL.passo <= 60 && T_VERDE); console.log(ok ? `✅ ${ROSSO ? 'ROSSO come atteso' : 'PASS salti-274'}` : `❌ ${ROSSO ? 'il rosso non riproduce' : 'FAIL salti-274'}`); process.exit(ok ? 0 : 1); }
