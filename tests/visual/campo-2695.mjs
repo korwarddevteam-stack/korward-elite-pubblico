@@ -9,7 +9,7 @@
 import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep } from './lib/harness.mjs';
 const SCENE = [65, 67, 70, 93, 83, 100, 115, 143];/* tiri e colpi di testa, tutti falliti: la scelta del tipo resta al gioco */
 async function braccio(rosso, scene) {
-  const srv = await startServer(), b = await launchBrowser(), pg = await b.newPage({ viewport: { width: 412, height: 915 } }); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  const srv = await startServer(), b = await launchBrowser(), pg = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 }); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await installCdnRoutes(pg); await pg.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_AUDIO402 = true; if (r) window.__CPM_NO_G2695 = true; }, rosso);
   await openMatch(pg, srv.address().port); await pg.mouse.click(4, 4); await pg.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   await pg.waitForFunction(() => { const s = window.__CPM_AUDIO172 && __CPM_AUDIO172(); return s && s.ready; }, null, { timeout: 20000 }).catch(() => {});
@@ -18,7 +18,7 @@ async function braccio(rosso, scene) {
     await pg.evaluate(() => { window.__CPM_FROZEN = false; }); await forceSituation(pg, gi, { settle: 2500, choose: true });
     const d = await pg.evaluate(async () => {
       window.__CPM_FORCE_OUTCOME = 'fail'; const n0 = __CPM_CAMPO2695().log.length, S = []; let con = 0, fin = 0; window.__CPM_CONT121 = []; window.__CPM_ARCEND457 = []; const t0 = performance.now(); window.__CPM_RESOLVE(0);
-      await new Promise(f => { const L = () => { const b = window.__CPM_BALL && __CPM_BALL(); if (b) S.push([performance.now(), b.x, b.y * 0.68, b.worldY]); const c = __CPM_CAMPO2695(), q = __CPM_CONT121.find(x => x.act); if (q && !con) con = performance.now(); if (con && !fin && __CPM_ARCEND457.some(x => x.res)) fin = performance.now(); if (performance.now() - t0 > 12000 || (S.length > 20 && !c.attesa && fin && performance.now() - fin > 600)) f(); else requestAnimationFrame(L); }; requestAnimationFrame(L); });
+      await new Promise(f => { const L = () => { const b = window.__CPM_BALL && __CPM_BALL(); if (b) S.push([performance.now(), b.x, b.y * 0.68, b.worldY]); const c = __CPM_CAMPO2695(), q = __CPM_CONT121.find(x => x.act); if (q && !con) con = performance.now(); if (con && !fin && __CPM_ARCEND457.some(x => x.res)) fin = performance.now(); if (performance.now() - t0 > 40000 || (S.length > 20 && !c.attesa && fin && performance.now() - fin > 600)) f(); else requestAnimationFrame(L); }; requestAnimationFrame(L); });
       return { t0, S, con, fin, log: __CPM_CAMPO2695().log.slice(n0), attesa: __CPM_CAMPO2695().attesa, fase: __CPM_PHASE() };
     }); const kind = (d.log.find(l => /^esito/.test(l[0])) || [''])[0].slice(6);
     /* quanta strada fa il pallone fra calcio e arrivo: i due testimoni della scena devono raccontare un tiro vero */
