@@ -11,4 +11,4 @@ Solo in verticale; sul PC resta il quadro di prima. Il disegno 2D sta sotto finc
 
 **Guardiano:** `npm run apertura-3d-3341` (verde + rosso 3/3), nella riga `src/16-` della MAPPA.
 **Rifatti:** immagini-3088, presidente-3087, autista-3317, prematch-3235, test:logic, design-system, save-compat verdi; mappa-unica verde.
-**Da sapere:** `pullman-1020` e' instabile anche su main (QUADRO pretende 10 campioni, il banco ne da' 9 o 10: 1 rosso su 3 sulla base). `sala-1751` rosso su «dettaglio in basso», gia' annotato rosso su main il 27/12. Non girati: sentinelle, memoria-2483, gate completo (li fa il treno).
+**Da sapere:** `pullman-1020` e' instabile anche su main (QUADRO pretende 10 campioni, il banco ne da' 8-10; bracci alternati MBBMMBBM: 3 rossi su 4 con la modifica, 3 su 4 su main). `sala-1751` rosso su «dettaglio in basso», gia' annotato rosso su main il 27/12. Non girati: sentinelle, memoria-2483, gate completo (li fa il treno).
