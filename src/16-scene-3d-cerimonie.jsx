@@ -617,7 +617,9 @@ function _orme2900(scene,nome){if(nome==='intro'||typeof THREE==='undefined'||!s
       if(k0.m){if(!Q.W.has(k0.m)){Q.W.add(k0.m);k0.m.updateWorldMatrix(true,false);}k0.y=v.copy(k0.p).applyMatrix4(k0.m.matrixWorld).y;}
       const y=k0.y!=null?k0.y:ym,dx=b.x-a.x,dz=b.z-a.z,L=Math.min(0.17,Math.hypot(dx,dz,b.y-a.y)),k=Math.max(0,Math.min(1,(0.18-(b.y-y))/0.11));if(k<=0.02)continue;
       o.position.set(a.x*0.45+b.x*0.55,y+0.014,a.z*0.45+b.z*0.55);o.rotation.set(-Math.PI/2,Math.atan2(dx,dz),0);o.scale.set(L*1.45*k,L*2.7*k,1);o.updateMatrix();IP.setMatrixAt(n++,o.matrix);}}
-  IP.count=n;IP.visible=n>0;IP.instanceMatrix.needsUpdate=true;}
+  /* [giro 3552 · PO-3779] LE ORME SI PREPARANO SOTTO IL VELO. Finche' nessun piede toccava terra l'oggetto era nascosto, e chi prepara i programmi salta cio' che non si vede: la scheda grafica lo
+     preparava alla prima orma, a scena aperta. Ora resta acceso con zero orme (non disegna niente) fino alla prima. Rosso __CPM_NO_G3552 */
+  IP.count=n;IP.visible=n>0||(!Q.gia&&!(typeof window!=='undefined'&&window.__CPM_NO_G3552));if(n>0)Q.gia=1;IP.instanceMatrix.needsUpdate=true;}
 /* [giro 3551 · PO-3778, Antonio 28/12 «i player si annoiano … le prestazioni del gioco devono essere davvero importanti»] LA PASSATA ANTI-SFARFALLIO A PEZZI. Ogni passata (fino a 8 per scena, la prima
    0,8 s dopo l'apertura) stava in un fotogramma solo: 45-57 ms in ritiro, parata e presentazione (banco, processore pieno), uno scatto proprio quando la scena si apre. Ora lavora al massimo 4 ms a
    fotogramma e riprende a quello dopo. Le matrici si fotografano all'inizio, quindi coppie e strati sono gli stessi di prima anche se nel frattempo la via scorre. Rosso __CPM_NO_G3551 */
