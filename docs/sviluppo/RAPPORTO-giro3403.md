@@ -17,3 +17,5 @@
 **Rosso.** salti-274 «sonda cieca»: nelle sue due partite fisse nessuna conclusione parte col pallone lontano (salti 0, colpi di testa provocati a posto).
 
 **Non girati.** Gate completo, partita-vera.
+
+**salti-274 riparato.** Con le due partite a tempo reale la sonda trovava 0 o 1 conclusioni col pallone lontano e con 0 usciva «sonda cieca». Non dipende dal giro: il testimone è scritto prima della modifica e nello stesso punto nei due bracci; il conteggio cambia da una corsa all'altra. Ora il calcio col pallone lontano si giudica anche su una scena fissa (`salti-274-piede.mjs`, seme 488 hl 3, pallone a 16,7 u): velocità nel caricamento 29 u/s (42 col giro spento, 86 col volo spento). Verde intero dopo la riparazione: 0 salti, exit 0.
