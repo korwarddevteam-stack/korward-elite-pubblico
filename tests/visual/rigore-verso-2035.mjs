@@ -41,7 +41,7 @@ async function scena(c, rosso) {
       } };
     }, c);
     const t0 = Date.now(); let m = null;
-    while (Date.now() - t0 < 60000) { await sleep(400); m = await page.evaluate(id => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__F2035 = 1; if (!window.__F2035) window.__R2035 = window.__CPM_SETPIECE(id); /* un tocco dato mentre la scena si apre non vale: si ripete finche' parte */ return { c: window.__M2035.c || null, n: window.__M2035.n, r: window.__R2035, err: window.__M2035.err, tx: (window.__CPM_OUTCOME || {}).text }; }, c.id); if (m.c || m.n > 500) break; }
+    while (Date.now() - t0 < 150000 /* [giro 3301] a macchina carica 60 s non bastavano a far partire la scena */) { await sleep(400); m = await page.evaluate(id => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__F2035 = 1; if (!window.__F2035) window.__R2035 = window.__CPM_SETPIECE(id); /* un tocco dato mentre la scena si apre non vale: si ripete finche' parte */ return { c: window.__M2035.c || null, n: window.__M2035.n, r: window.__R2035, err: window.__M2035.err, tx: (window.__CPM_OUTCOME || {}).text }; }, c.id); if (m.c || m.n > 500) break; }
     out = { ...out, ...m };
     if (m.c && m.tx) {
       const [, y, z] = m.c.palla, L = z > 0.9 ? 'destra' : z < -0.9 ? 'sinistra' : 'centro', H = y >= 1.3 ? 'alto' : y <= 0.95 ? 'basso' : '';

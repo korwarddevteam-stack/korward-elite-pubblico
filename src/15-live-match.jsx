@@ -3753,6 +3753,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      compagni ed avversari zero». Questo e' lo STATO NARRATIVO della proposta (docs/PROPOSTA-EROE-
      PROTAGONISTA.md §1), tenuto leggero: quel che serve per scegliere con criterio e non ripetersi.
      Nessun campo tocca il punteggio: il microsim resta l'unica autorita' del risultato. */
+  const azz3243Ref=useRef(undefined);if(azz3243Ref.current===undefined){azz3243Ref.current=null;try{if(/^(national|nationsCup|euroMondiale)/.test(String(context||"")))azz3243Ref.current=uno3243(player,opponent);}catch(_e){}}
   const ex1017Ref=useRef(null);ex1017Ref.current=exAvv1017(player,opponent);const exComp437Ref=useRef(null);exComp437Ref.current=(typeof exCompagno437==="function"&&!/^(national|euroMondiale)/.test(String(context||"")))?exCompagno437(player,opponent):null;/* [PO-437] l'ex compagno ceduto che gioca nell'avversario *//* [giro 1017 PO-1206] il club ex dell'avversario, se c'e' */
   const narrRef669=useRef({duelliV:0,duelliP:0,occFallite:0,giocate:0,golSub:0,golFatti:0,
     ultima:-99,fatte:[],marcatura:0,intesa:0});
@@ -5443,6 +5444,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(sc&&typeof window!=='undefined'){try{window.__CPM_SC681_IN=(window.__CPM_SC681_IN||0)+1;}catch(_e){}}/* [7.721 strumentazione] righe con scelta ENTRATE nel banner */
     if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_CRO802=window.__CPM_CRO802||[]).push({t:(t??clockRef.current)|0,txt:String(text||""),sc:sc?1:0});}catch(_e802){}}/* [strumento PLAYTEST] ogni riga che ENTRA nel banner, con il suo minuto: e' l'unica cosa che il player legge davvero. Il registro `chronicle` non porta il testo (solo le righe-fatto lo fanno), quindi ritmo, ripetitivita' ed enfasi della telecronaca non erano misurabili — e cio' che non si misura, nel red team, diventa opinione. Sola lettura sotto __CPM_REC: non tocca stato ne' render. */if(sc)scVista618Ref.current=sc;/* [giro 618] la riga con la scelta e' entrata: da qui la scheda e' a schermo */if(sc)setScFreeze681(true);/* [7.682.0] la partita si ferma qui, e riparte quando la scelta e' presa */setComs(p=>[{text,color,t:t??clockRef.current,sc:sc||null,sci:null,fam:(opts&&opts.fam)||null,chi:(opts&&opts.chi)||null/* [7.919] la riga sa CHI PARLA: senza, il pop-up della scelta non puo' mettere una faccia sulla frase */},...p].slice(0,16));},[]);
   addComRef681.current=addCom;scegli681Ref.current=scegli681;
+  /* [giro 3243] in Nazionale con un compagno di club o un ex: UNA riga di cronaca nei primi minuti, senza fermare la partita (le schede
+     a scelta sono solo le «poche ma decisive» del PO-259). Non dice che gioca: e' fra i convocati. Rosso __CPM_NO_G3243 (nessun dato). */
+  const azz3243Detto=useRef(false);
+  useEffect(()=>{const a=azz3243Ref.current;if(!a||azz3243Detto.current||phase!=="playing"||clock<8||(coms[0]&&clock-coms[0].t<1))return;/* aspetta un minuto senza altre righe, se no viene coperta subito */azz3243Detto.current=true;
+    addCom(a.ex?("🤝 In questa Nazionale c'è anche "+a.nome+": vi conoscete dai tempi "+artClub1426(a.club,"di")+".")
+      :("🤝 Con la maglia della Nazionale c'è anche "+a.nome+", tuo compagno "+artClub1426(a.club,"a")+"."),TH.accent,clock);},[phase,clock]);// eslint-disable-line
   /* [giro 44 PO-260 — rosso __CPM_NO_POP260] COLLAUDO 3D 169: al fischio era ancora aperta la scheda «Due gol di vantaggio al 84'», sopra
      «Salta premiazione». Una scheda ancora in sospeso quando la partita esce dal gioco per finire (cerimonia o fischio) si chiude con la
      scelta NEUTRA dichiarata «scelta da sola» (stessa via del timer di scadenza), cosi' la scelta arriva al motore e non resta appesa. */
@@ -12434,13 +12441,17 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     setEnergy(e=>clamp(e-(opt.nrg||8),0,100));
     setMxStats(st=>({...st,shots:st.shots+1}));
     const _tx=(pool)=>pool[(Math.abs(hashStr("tx|"+opt.id+"|"+_seed))>>>0)%pool.length];
+    /* [giro 3301] anche «PARATA!», «PALO!» e «Fuori!» aspettano che il pallone arrivi (onOutcomeShown, come il tiro su azione), con la stessa riserva */
+    const _errore3301=(dico)=>{setResultReveal(false);
+      if(typeof window!=='undefined'&&window.__CPM_NO_G3301){fxTimeout(()=>setResultReveal(true),1450);fxTimeout(dico,1000);return;}
+      const _o={fired:false,minAt:Date.now()+1000,cb:()=>{setResultReveal(true);dico();}},_k=ckNow103();outcomeRevealRef.current=_o;
+      fxTimeout(()=>revealRiserva95(Date.now(),null,undefined,_k,_o),2600);};
     if(res.outKind==="saved"){
       const txt=opt.chip&&res.chipStay
         ?`🧤 Il portiere NON si muove! Legge il cucchiaio e raccoglie il pallone — che freddezza la SUA.`
         :(_dir35==="tc"||_dir35==="bc")?_tx([`🧤 PARATA! Forte ma centrale: il portiere resta in piedi e respinge.`,`🧤 Respinge! Il portiere non si muove e la ferma al centro della porta.`,`🧤 C'è arrivato! Gran botta, ma addosso al portiere.`])
         :_tx([`🧤 PARATA! Il portiere vola ${gkLabel} e ci arriva!`,`🧤 Respinge! Intervento super del portiere, disteso ${gkLabel}.`,`🧤 C'è arrivato! Il portiere legge la traiettoria e la toglie ${gkLabel}.`]);
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.4)",dur:500});},1000);
+      _errore3301(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.4)",dur:500});});
       setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:"saved",outKey:"save",spDir:_dir35});setChosenAct({label:shotLabel,stat:"tiro",nrg:opt.nrg||8});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:"saved"});}catch(_e){}
       try{const _af=_missKindNorm("saved");cpmEmit("CoherenceCheck",{gi:hlIdxRef.current,kind:"overlay_arc",outKey:"miss",outKind:"saved",arcFam:_af,overlayFam:_af,ok:true});}catch(_e){}
@@ -12463,15 +12474,23 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
          che mette l'eroe dietro il pallone, lo trascinava dentro la porta; la clip di gioia partiva a 0,47 s col pallone
          ancora sul dischetto. Ora le tre cose aspettano che il pallone entri davvero (onGoalInNet, come il gol su azione),
          con un ripiego a 4 s se il segnale non arriva. */
-      const _fk62=()=>{try{buildCelebPlan({by:"hero",setPiece:_spKind373,key:Date.now()});}catch(_e373){}
+      /* [giro 3301 PO-3528, visto nel filmato del trailer: il tabellone passa a 1-0 appena si preme il tasto. Rosso __CPM_NO_G3301] Punteggio, cronaca,
+         boato e pannello uscivano 1,45 s dopo la SCELTA: con le rincorse dei giri 3211 e 3213 il pallone a quel punto e' ancora fermo. Ora escono
+         tutti quando il pallone entra in rete, insieme alla festa. Niente velo bianco ne' stacco nero in quell'istante: coprirebbero la rete. */
+      const _g3301=!(typeof window!=='undefined'&&window.__CPM_NO_G3301);
+      const _segna3301=()=>{setResultReveal(true);try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}addCom(txt,"#16a34a",clock);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));};
+      const _fk62=()=>{if(_g3301)_segna3301();try{buildCelebPlan({by:"hero",setPiece:_spKind373,key:Date.now()});}catch(_e373){}
         try{setWaveEvent({t:Date.now(),home:true,stadiumHome:isMatchHome});}catch(_e374){}
         try{_golInRete811("home");}catch(_e811s){}};
       if(typeof window!=='undefined'&&window.__CPM_NO_FK62)_fk62();
-      else{spNet62Ref.current=_fk62;fxTimeout(()=>{const _f=spNet62Ref.current;if(_f===_fk62){spNet62Ref.current=null;_f();}},4000);}
+      else{spNet62Ref.current=_fk62;const _t62=Date.now(),_k62=ckNow103();const _rip62=()=>{if(spNet62Ref.current!==_fk62)return;
+        /* [giro 3301] il ripiego aspetta la scena: finche' il 3D mostra il tiro non si dichiara il gol (tetto 9 s di scena, 30 s di parete) */
+        const _c=cineBusyRef.current,_k=ckNow103();if(_g3301&&_c&&_c.on&&(_c.tl||_c.arc||_c.pa||(_k!=null&&_k62!=null&&_k-_k62<4))&&(_k==null||_k62==null||_k-_k62<9)&&Date.now()-_t62<30000){fxTimeout(_rip62,180);return;}
+        spNet62Ref.current=null;_fk62();};fxTimeout(_rip62,4000);}
       golScena235Ref.current=1;cpmEv("goal",{min:clockRef.current,side:"home",src:"setpiece"});/* [7.496.0 F1b] il gol dell'EROE su palla ferma: e' l'UNICO che non passa da `handleContinue` (nota 7.392), quindi va registrato qui */
       scoreRef.current={home:(scoreRef.current.home||0)+1,away:scoreRef.current.away||0};/* [7.113.0 audit massivo · fix C1] il gol da set-piece incrementa il punteggio LOGICO (scoreRef) SUBITO, non solo col setScore differito a 1450ms: prima, se la punizione/rigore era l'ULTIMO HL di un KO in parità e si toccava «Continua» nella finestra 800-1450ms, `_goEndOrCeremony` leggeva ancora il pari → RIGORI FASULLI o risultato registrato incoerente (goals:1 ma homeScore:0/pari). Il setScore resta a 1450 per la sincronia visiva col pallone in rete */
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}/* [7.62.0 AUDIO] boato sul gol da rigore (non passa da fireGoalCeleb) */addCom(txt,"#16a34a",clock);flashScreen({col:"rgba(255,255,255,0.42)",dur:500});chiediStacco811(560);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));},1450);
+      setResultReveal(false);if(!_g3301)fxTimeout(()=>setResultReveal(true),1450);
+      if(!_g3301)fxTimeout(()=>{try{AudioMgr.event({type:'GoalTeam'});}catch(_a){}/* [7.62.0 AUDIO] boato sul gol da rigore (non passa da fireGoalCeleb) */addCom(txt,"#16a34a",clock);flashScreen({col:"rgba(255,255,255,0.42)",dur:500});chiediStacco811(560);setFloatGoal({text:"⚽ GOL!",col:"#f59e0b",key:Date.now()});setScore(sc=>({...sc,home:sc.home+1}));},1450);
       pushMatchEvent(clockRef.current,"player_goal",em=>momentoPiazzato224(_kickWordLow,em));/* [giro 224] accordo: «Tuo gol su punizione» */
       if(typeof window!=='undefined'&&window.__CPM_REC){try{(window.__CPM_PEN94=window.__CPM_PEN94||[]).push({min:clockRef.current|0,t:'scena_gol',kind:_spKind373});}catch(_e94s){}}
       setMStats(st=>({...st,goals:st.goals+1,rb:st.rb+5}));
@@ -12486,8 +12505,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       const txt=_missK==="post"?_tx([`❌ PALO! Un urlo strozzato — centimetri dal gol.`,`❌ TRAVERSA piena! Che sfortuna.`,`❌ Sul legno! Il portiere era battuto${_no35?` ${gkLabel}`:""}.`])
         :opt.chip?`❌ Cucchiaio LUNGO — scavalca anche la traversa. Coraggio sprecato.`
         :_tx([`❌ Fuori! La cerca troppo precisa e la manda a lato.`,`❌ Alta! La potenza c'era, la mira no.`,`❌ Non trova lo specchio — occasione sprecata.`]);
-      setResultReveal(false);fxTimeout(()=>setResultReveal(true),1450);
-      fxTimeout(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.3)",dur:400});},1000);
+      _errore3301(()=>{addCom(txt,"#f87171",clock);flashScreen({col:"rgba(239,68,68,0.3)",dur:400});});
       setMStats(st=>({...st,rb:st.rb-2}));
       setOutcome({text:txt,ok:false,actionLabel:shotLabel,revealMs:1450,outKind:_missK,outKey:_missK,woodwork:_no35?null:_missK==="post"?(/TRAVERSA/.test(txt)?"bar":/PALO/.test(txt)?"post":null):(/Alta!|scavalca anche la traversa/.test(txt)?"alto":null)/* [giro 2035] «Traversa», «Palo» e «Alta» della frase li obbedisce il 3D */});
       try{cpmEmit("ActionResolved",{gi:hlIdxRef.current,intent:_aimIntent,label:shotLabel,stat:"tiro",ok:false,key:"miss",outKind:_missK});}catch(_e){}
@@ -12554,6 +12572,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     //   il gol e fai partire l'esultanza ora (idempotente via g.fired) → niente gol non contato né tabellone «fermo».
     if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{const _h=(window.__CPM_CONT461=window.__CPM_CONT461||[]);if(_h.length<40)_h.push({ph:phaseRef.current||null,st:(new Error()).stack.split('\n').slice(1,5).join(' | ').slice(0,300)});}catch(_e){}}
     if(goalCelebRef.current&&!goalCelebRef.current.fired)fireGoalCeleb();
+    if(spNet62Ref.current&&!(typeof window!=='undefined'&&window.__CPM_NO_G3301)){const _f=spNet62Ref.current;spNet62Ref.current=null;_f();}/* [giro 3301] «Continua» prima che il rigore entri: il gol si segna adesso, come su azione */
     /* [7.392.0 collaudo PO «continuo a non vedere esultanze, l'unica e' quella su rigore»] IL PIANO
        APPARTIENE ALL'ESULTANZA, NON ALLA TRANSIZIONE DI SCENA.
        La frase del PO e' la diagnosi: il rigore e' l'UNICO gol che non passa da qui. Su un piazzato il
@@ -13237,6 +13256,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const pct=Math.round((clock/90)*100);
   const show3D=["playing","hl_move","hl_choose","hl_result","hl_intro","ceremony","shootout"].includes(phase);
   const _tempo143=(typeof window!=='undefined'&&_CPM_TEST&&(window.__CPM_TEMPO420===1||window.__CPM_TEMPO420===2))?window.__CPM_TEMPO420:(clock>=45?2:1);/* [giro 420] gancio solo collaudo: il tempo imposto dalla sonda dell'esultanza *//* [giro 143] il tempo di gioco: UNA espressione per lo stadio 3D (half) e per gli spalti 2D (tempo) */
+  if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_TAB3301=()=>({home:score.home,esito:!!resultReveal});/* [giro 3301, solo sonde] il punteggio e il pannello d'esito a schermo in questo disegno */
   if(phase!=="ceremony")striscia96bRef.current=!["hl_move","hl_choose","hl_result","hl_intro"].includes(phase);/* [giro 96b D14] stato della striscia nella fase prima della cerimonia *//* [7.2.0] ceremony: il 3D resta montato per la premiazione · [7.31.0] shootout: rigori 3D dal dischetto */
   const matchPhase3D=["walkout","hl_move","hl_choose","hl_result","hl_intro","playing"].includes(phase)?phase:"match";
   const hlZone=situations[hlIdx]?.zones?.[0]||null; // ATE-4: zona corrente per zone ring
