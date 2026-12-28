@@ -80,3 +80,22 @@ corpo, soprattutto il bambino».
   la colonna (`az` 176-184), non sul lato vicino: con 146 i punti salivano a 663. Ora 27-63 col figlio, 154 coi genitori.
 - **Girati verdi:** salotto-3246 (rosso cade), design-system, test:logic, save-compat, convocati-2461, chiusura-2464, scelte-2569, vita-2570, career-critical, notte-2804, volti-casa-3013.
   **Mai girati:** gate completo, partita-vera. Mai provati: suono, telefono vero.
+
+## 28/12, pomeriggio — il braccio nella mamma e la lista senza il suo nome (giro 3247 / PO-3474)
+Antonio (13:06): «il braccio dell'eroe attraversa il corpo della madre al momento dell'abbraccio, l'altro video è OK. Fai anche la versione da
+non convocato, dispiaciuto ma carico a convincere il CT per le prossime convocazioni!».
+- **Causa del braccio:** l'azimut positivo è il lato SINISTRO di chi riceve. La mano sinistra dell'eroe era a +162, oltre la colonna sull'altro
+  lato: l'avambraccio passava dentro il busto (fino a 10 cm). Ora arriva dal suo lato (−158) e le gira attorno. Il guardiano contava i punti
+  affondati (154, tetto 200) e non lo vedeva: ora misura anche la profondità massima di omero e avambraccio dell'eroe nel busto di lei (tetto 5 cm).
+- **Manica di lei** che affondava nella spalla di lui dopo 4 s di dondolio: presa più alta (`alza` 0,035).
+- **Scena «non convocato»** (`sc.fuori`, stacchi `altro`, `spento`, `conforto`, `carica`; `deluso3247`, `vicina3247`, `manoB3247`): stesso salotto e stessa
+  lista vera; l'ultimo nome del reparto è di un altro; lui abbassa la testa; compagna o mamma gli mette la mano sull'avambraccio, il figlio sul
+  braccio; si alza, pugno sul petto, «Gli farò cambiare idea», e sotto il motivo vero. Niente fuochi, messaggi o festa.
+- **Quando** (`fuoriLista3247`, src/17): estate, sulla Home, Nazione qualificata davvero (`cammino440`), nessuna fase finale in corso per lui, da
+  professionista con contratto, non infortunato, non ritirato dalla Nazionale; valore a non più di 6 punti dalla soglia del CT, oppure già presenze.
+  Una volta per edizione (`convocazioni848.tornei`, chiave `|fuori`), con una riga di diario. **Le regole di convocazione non cambiano**, morale e
+  altri valori nemmeno. Dove il 3D non parte resta la riga di diario.
+- **Guardiano** `fuori-3247`: due casi con la scena, cinque senza; rosso `__CPM_NO_G3247`.
+- **Prova del controllo sul braccio:** con la presa vecchia 8,3 cm e viene bocciata; ora 2,5-3,2 cm (tetto 5).
+- **Girati verdi sulla versione finale:** salotto-3246, fuori-3247, design-system, test:logic, save-compat, convocati-2461, chiusura-2464, scelte-2569, vita-2570,
+  career-critical, notte-2804, volti-casa-3013, audit-copyright. **Mai girati:** gate completo, partita-vera. Mai provati: suono, telefono vero.

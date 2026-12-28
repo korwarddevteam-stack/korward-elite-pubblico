@@ -11,7 +11,7 @@
    (una mano appoggiata su una felpa sta entro i 3 cm). Rosso: le stesse prese spinte 6 cm dentro, e le braccia del bimbo tese come nella clip. */
 import { installCdnRoutes, sleep } from './harness.mjs';
 import { contatti3246, braccia3246, giunti3246, maniTagliate3246, alzata3246, lista3246 } from './contatti-3246.mjs';
-export const TEMPI = [15.3, 15.95, 16.6, 17.3, 17.9, 18.2, 18.6, 19.4, 20.4, 21.5], TETTO = 200, PASSAGGI = [13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.1, 14.9, 15, 15.1, 15.2, 15.4, 16.9, 17, 17.1, 17.2, 17.3, 17.6, 17.8, 18, 18.2, 18.35, 18.5, 18.75], POLSO = 55;
+export const TEMPI = [15.3, 15.95, 16.6, 17.3, 17.9, 18.2, 18.6, 19.4, 20.4, 21.5], TETTO = 200, PASSA = 5, PASSAGGI = [13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.1, 14.9, 15, 15.1, 15.2, 15.4, 16.9, 17, 17.1, 17.2, 17.3, 17.6, 17.8, 18, 18.2, 18.35, 18.5, 18.75], POLSO = 55;
 export async function abbracci3246(b, srv, caso, rosso) {
   const c = await b.newContext({ viewport: { width: 300, height: 300 } }), page = await c.newPage(); await installCdnRoutes(page); const O = { caso, fondi: 0, dove: [], gomito: null, braccio: null, polso: 0, tagliate: 0 };
   try {
@@ -29,6 +29,7 @@ export async function abbracci3246(b, srv, caso, rosso) {
     /* le braccia non si distendono mai, ne' esultando ne' andando ad abbracciare: tese e viste di profilo sembravano lunghissime (Antonio 28/12) */
     O.teso = 0; for (const t of [15.3, 15.6, 16, 16.3, 16.6, 16.9, 17, 17.1, 17.2]) { await page.evaluate(t => { window.__CPM_T3246 = t; }, t); await sleep(700); const x = await page.evaluate(teso3246); if (x.v > O.teso) { O.teso = x.v; O.tesoDove = `${x.chi} a ${t}`; } }
     for (const t of TEMPI) { await page.evaluate(t => { window.__CPM_T3246 = t; }, t); await sleep(1600); const R = await page.evaluate(contatti3246, {});
+      for (const [k, v] of Object.entries(R)) if (/^e\.(avambraccio|omero).*d\.busto/.test(k) && v.cm > (O.passa || 0)) { O.passa = v.cm; O.passaDove = `${t}: ${k}`; } /* il braccio che attraversa: pochi punti ma profondi, il conto da solo non lo vedeva (Antonio 28/12) */
       for (const [k, v] of Object.entries(R)) if (/^[^.]*\.(mano|avambraccio)/.test(k) && v.fondi) { O.fondi += v.fondi; O.dove.push(`${t}: ${k} ${v.cm} cm (${v.fondi})`); }
       if (caso === 'figlio' && t === 15.95) Object.assign(O, await page.evaluate(() => { const T = window.THREE, u = window.__CPM_VITA2570._chi.b, n = {}; u.rig.kid.traverse(o => { if (o.isBone && !n[o.name]) n[o.name] = o; }); const w = k => n[k].getWorldPosition(new T.Vector3());
         return { gomito: Math.max(...['L', 'R'].map(l => { const G = w(l + '_Forearm'); return Math.round(w(l + '_Upperarm').sub(G).angleTo(w(l + '_Hand').sub(G)) * 57.3); })) }; })); }
@@ -48,6 +49,7 @@ export function vivo3246() { const T = window.THREE, X = window.__CPM_VITA2570._
   return { petti: piano(pe, pd), teste: te.distanceTo(td), quote: te.y - td.y, testa: td.toArray(), mano: w(E.hand_r).sub(pd).toArray(), terzo: h ? piano(h, pe) : 9, occhi: !!(O && O.h.material.map === O.c && D.leyeblinktop.userData.p3246 && D.leyeblinktop.position.distanceTo(D.leyeblinktop.userData.p3246) > 0.001) }; }
 export function motiviAbbracci(O) { const m = []; if (O.err) return ['errore: ' + O.err];
   if (!(O.petti <= 36)) m.push(`busti staccati: ${O.petti} cm`); if (!(O.teste <= 34 && O.quote >= 5)) m.push(`teste non appoggiate: ${O.teste} cm, quota ${O.quote}`); if (!O.occhi) m.push('occhi aperti'); if (!(O.dondola >= 2.5)) m.push(`corpi fermi: ${O.dondola} cm`); if (!(O.manoMuove >= 1.5)) m.push(`mani ferme: ${O.manoMuove} cm`); if (!(O.terzo <= 42)) m.push(`chi arriva resta staccato: ${O.terzo} cm`); if (!(O.teso > 0 && O.teso <= 0.86)) m.push(`braccia distese: ${O.teso} (${O.tesoDove})`); if (O.fondi > TETTO) m.push(`mani e braccia dentro i corpi: ${O.fondi} punti (tetto ${TETTO})`);
+  if (O.passa > PASSA) m.push(`il braccio dell'eroe attraversa lei: ${O.passa} cm (${O.passaDove})`);
   if (O.tagliate > 0) m.push(`mani disegnate a meta': ${O.tagliate} triangoli cancellati`); if (!(O.polso > 0 && O.polso <= POLSO)) m.push(`polso piegato di ${O.polso}° (${O.quale})`);
   if (!(O.taglia === 0)) m.push(`mani del CT attraverso il foglio: ${O.taglia} triangoli (${(O.foglioDove || []).join(', ')})`); if (O.pollice || O.ditaZ) m.push(`presa del foglio persa: pollice ${O.pollice}, dita ${O.ditaZ}`);
   if (!(O.maniTesta <= 32)) m.push(`si alza con le mani a ${O.maniTesta} cm dalla testa`); if (!(O.salita <= 50)) m.push(`si alza di scatto: ${O.salita}% della salita in un quarto di secondo`);

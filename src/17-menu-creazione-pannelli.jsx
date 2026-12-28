@@ -1538,6 +1538,21 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
     if(!inizio)return null;
     return{avviso:"📞 Convocato dal CT: "+nation+" contro "+opp+" · "+comp};
   }catch(_e){return null;}}
+/* [giro 3247 · PO-3474, Antonio 28/12 «Fai anche la versione da non convocato, dispiaciuto ma carico a convincere il CT per le prossime
+   convocazioni!»] la tua nazione gioca la fase finale (cammino440 chiuso e qualificata) ma tu non sei nel gruppo: in estate la lista si vede
+   lo stesso dal divano, una volta per edizione. Solo se il posto era alla portata (sei a meno di 6 punti dalla soglia del CT, o hai gia'
+   giocato in Nazionale), mai da infortunato, svincolato, in Primavera o dopo l'addio. Il perche' e' la regola vera del gioco: sotto la
+   soglia di OVR, oppure meno di tre presenze (natTournamentPatch). Pura. Rosso __CPM_NO_G3247. */
+function _g3247(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3247);}catch(_e){return true;}}
+function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38)return null;if(p.contractExpired||p.addioNaz441||(p.injured&&(p.injuryWeeks||0)>0))return null;
+    const s=p.season||1,c=p.cammino440;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||(c.tipo!=="Mondiale"&&c.tipo!=="Europeo"))return null;
+    const em=p.euroMondiale;if(em&&em.season===s)return null;if((p.worldMemory||[]).some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;
+    const k=c.tipo+"|"+s+"|fuori";if(((p.convocazioni848||{}).tornei||[]).includes(k))return null;
+    const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
+    const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
+    const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+  return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
   return{...p,convocazioni848:{prima,tornei:tornei.slice(-12)}};}
@@ -1692,11 +1707,11 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const rep0=_rep947(p.position||"Attaccante"),rep=rep0==="J"?"C":rep0;
   const G={P:[],D:[],C:[],A:[]};
   ros.forEach(q=>{if(!q||!q.name||q.name===p.name)return;const r=_rep947(q.role);G[r==="J"?"C":r].push({n:q.name,c:q.club||""});});
-  if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */
-  const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
+  if(info.fuori){/* [giro 3247] fuori dalla lista: la rosa resta intera, il suo posto e' di un altro */}else{if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */
+  const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});}
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
