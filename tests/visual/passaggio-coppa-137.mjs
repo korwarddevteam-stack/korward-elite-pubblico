@@ -24,8 +24,8 @@ async function braccio(rosso) {
   const warp = async t => { await p.evaluate(v => { window.__CPM_CERT_SET = v; }, t); await sleep(2500); };
   const cap = t0('captain');
   /* in headless il clock di scena va a 1/10-1/30 del reale: la clip d'alzata arriva all'apice quando arriva. Si tiene il tempo di
-     cerimonia FERMO a meta' beat (riarmandolo) e si campiona fino a 8 s: conta il massimo, non l'istante */
-  if (cap) { const m = []; for (let k = 0; k < 8; k++) { await p.evaluate(v => { window.__CPM_CERT_SET = v; }, cap.a + cap.d * 0.5); await sleep(1000); const q = await p.evaluate(() => window.__CPM_PREMIO23 || null); if (q && q.beat === 'captain' && q.maniY != null) m.push(q.maniY); if (m.length && Math.max(...m) >= 2.0) break; }
+     cerimonia FERMO a meta' beat (riarmandolo) e si campiona fino a 24 s (giro 3430: con 8 il runner di GitHub si fermava a 1,89 u su 1,9, a clip non finita): conta il massimo, non l'istante */
+  if (cap) { const m = []; for (let k = 0; k < 24; k++) { await p.evaluate(v => { window.__CPM_CERT_SET = v; }, cap.a + cap.d * 0.5); await sleep(1000); const q = await p.evaluate(() => window.__CPM_PREMIO23 || null); if (q && q.beat === 'captain' && q.maniY != null) m.push(q.maniY); if (m.length && Math.max(...m) >= 2.0) break; }
     o.maniCap = m.length ? Math.max(...m) : null; }
   const pa = t0('pass');
   if (pa) { await p.evaluate(() => { window.__CPM_PASSA137 = { campioni: [] }; });

@@ -127,10 +127,12 @@ if (QUALI.includes('284f')) {
        ha l'origine, quindi la si spegne qui, altrimenti il pallone in volo dopo ~620 ms entra nella misura come «di nessuno». */
     const { ctx, page } = await pagina(() => { window.__CPM_NO554 = 1; window.__CPM_WS38_REC = 1; }); const S = await scena(page, 'angolo', '.', sd);
     if (!S) { console.log('284f: scena non costruita'); await ctx.close(); break; }
-    const t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
+    let t0 = Date.now(); const n0 = await page.evaluate(([gi]) => { const n0 = (window.__CPM_SNAP42 || []).length; const mp = window.__CPM_MP(); let k = -1; mp.forEach((q, i) => { if (k < 0 && i > 0 && q && q.t === 'home' && i !== 0 && !q.gk && q.x < 70) k = i; }); /* [giro 89] il lato della bandierina lo decide hlBallSpot dalla y dell'eroe (< 50 → bandierina a y 2,5, altrimenti 97,5): con l'eroe a ~43 (la
          posizione di partenza di oggi) il compagno messo a y 95,8 stava a 93 u dal punto e il rosso __CPM_NO_BATT073 non mordeva (battitore dichiarato
          dal flusso normale, 0/6 rossi). Il compagno si mette sul lato giusto, a 1,7 u dal punto come prima. */
       const ht = window.__CPM_STATE().heroTarget; window.__CPM_MP_PLACE073(k, 96.4, ht && ht.y != null && ht.y < 50 ? 4.2 : 95.8); window.__CPM_FORCE_SIT(gi, false); return n0; }, [S.gi]);
+    /* [giro 3430] il tempo parte dallo scatto di scena, non dalla richiesta: sul runner lento lo scatto arriva anche piu' di un secondo dopo e la finestra misurava ancora la scena di prima */
+    await page.waitForFunction((n) => (window.__CPM_SNAP42 || []).length > n, n0, { timeout: 15000, polling: 30 }).catch(() => {}); t0 = Date.now();
     const fr = []; while (Date.now() - t0 < 2600) { const s = await page.evaluate(() => { try { const st = window.__CPM_STATE(); return { ball: st.ball, hero: st.hero, pl: (st.players || []).filter(p => p.team === 'home' && !p.gk).map(p => ({ x: p.x, y: p.y })) }; } catch (e) { return null; } }); if (s) fr.push({ t: Date.now() - t0, ...s }); await sleep(60); }
     const sp = await page.evaluate(() => window.__CPM_SPOT073 && window.__CPM_SPOT073());
     /* [giro 79] PRIMO SCATTO DEL PALLONE: dove lo mette lo stacco di scena (registro __CPM_SNAP42, mondo → logico) rispetto al punto della scena */
@@ -140,7 +142,7 @@ if (QUALI.includes('284f')) {
     const W = fr.filter(f => f.t >= 750 && f.t <= 2400); const dw = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.68);
     let n001 = 0, mdMin = 1e9; for (const f of W) { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); const dh = dw(f.hero, f.ball); if (md > 3.5 && dh > 3.5) n001++; mdMin = Math.min(mdMin, md); }
     if (process.env.VERB) console.log(W.map(f => { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); return f.t + ':' + f.ball.x.toFixed(0) + ',' + f.ball.y.toFixed(0) + '/' + md.toFixed(1); }).join(' '));
-    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
+    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · pallone lontano dalla bandierina in ${W.filter(f => Math.min(dw(f.ball, { x: 97.5, y: 2.5 }), dw(f.ball, { x: 97.5, y: 97.5 })) > 3.5).length}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
     tot.push({ seme: S.seme, sd, prova, n: W.length, n001, dSnap, mdMin, taker: sp && sp.spot ? sp.spot.taker : null, codice001: W.length >= 4 && n001 >= W.length * 0.75 }); await ctx.close();
     if (W.length >= 4) misurate++; else console.log(`284f seme ${S.seme}: apertura non misurata (${W.length} campioni) — riprovo la scena`);
    }

@@ -2401,6 +2401,7 @@ const getThisWeekMatchday=()=>{
   const riprendi2389Ref=useRef(false);
   // Handler CONDIVISI card⟷wizard (una sola logica di effetti):
   /* [7.292.0 direttiva PO] LA SERATA DI PRESENTAZIONE, evento pre-campionato: stato dei beat + chiusura. */
+  const[giro3443,setGiro3443]=useState(0);
   const[presEvent,setPresEvent]=useState(null);/* {beat} */
   /* [giro 299 PO-567, PO 20/11 «sì, il tasto audio anche nella presentazione» — rosso window.__CPM_NO_G299] la serata di presentazione non
      ha la barra della partita: lo stesso altoparlante (giro 172/294) sta in alto a destra e apre lo STESSO pannello (PannelloAudio172,
@@ -3415,6 +3416,15 @@ const getThisWeekMatchday=()=>{
   /* [giro 3246] la fase finale si conosce settimane prima: i volti del CT e del papa' si preparano adesso, sulla Home */
   const em3246=player.euroMondiale,torneo3246=!!(em3246&&em3246.active&&!em3246.done&&em3246.phase==="group");
   useEffect(()=>{if(!torneo3246||screen!=="dashboard"||typeof scaldaSala3246!=='function')return;const t=setTimeout(()=>{try{scaldaSala3246(player);}catch(_e){}},(+window.__CPM_MS2356)||5000);return()=>clearTimeout(t);},[torneo3246,screen,player.week,player.season]);// eslint-disable-line
+  /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
+  useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
+    if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
+  /* [giro 3442 · PO-3669] la serata di presentazione si prepara mentre si leggono i passi d'apertura che la precedono; dopo il ritiro e le scelte d'estate, che cambiano la squadra o
+     hanno una scena loro. Se poi si cambia numero di maglia la firma cambia e si riprepara. Rosso __CPM_NO_G3442 */
+  const firmaPres3442=()=>{try{return JSON.stringify([player.club&&player.club.id,player.season||1,player.proStatus,player.avatarId||0,player.jerseyNum||0,player.name,presBeats().map(b=>b&&b.n)]);}catch(_e){return '';}};
+  const _ap3442=screen==="dashboard"&&!presEvent&&!ritiroEvent&&(player.week||1)===1&&openingWiz?openingPending():[],pres3442=_ap3442.includes("presentazione")&&!_ap3442.includes("ritiro")&&!_ap3442.includes("estate")&&!(typeof window!=='undefined'&&window.__CPM_NO_G3442)?firmaPres3442():'';
+  useEffect(()=>{if(pres3442&&typeof preparaScena3441==='function')return dopoVelo3441(()=>preparaScena3441('presentazione',stagePres3442(0),pres3442));},[pres3442]);// eslint-disable-line
+  useEffect(()=>{if(typeof buttaScena3441==='function'&&!presEvent&&((player.week||1)!==1||screen!=="dashboard"))buttaScena3441('presentazione');},[presEvent,player.week,screen]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
      3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
   useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
@@ -3436,8 +3446,10 @@ const getThisWeekMatchday=()=>{
     if(d.init!=null){setPlayer(p=>(typeof p.autografi883==='number')?p:{...p,autografi883:d.init});return;}
     if(autScena883||weekLiveModal||showMatchPrompt||careerMomentModal||transferOffer||milestoneModal||negoModal||screen==="match"||screen==="seasonEnd"||screen==="clubPresentation")return;
     if(_g2593()&&(impScena863||infScena1018||scelta2569||coda2569.current||Date.now()-scenaInArrivo1242.current<1500||(player.week||1)>=37||(player.week||1)<=2||!puo2593(player,"autografi883",{ogni:0,dist:3}).si))return;/* [giro 2593] aspetta la prima settimana libera, mai addosso al gala'. MISURATO: la visita in ospedale alza la popolarita' e gli autografi si aprivano SOPRA, due scene 3D insieme */
+    if(typeof aspettaAut3443==='function'&&aspettaAut3443(d.scena,player)){const t=setTimeout(()=>setGiro3443(x=>x+1),500);return()=>clearTimeout(t);}/* [giro 3443] si apre quando e' pronta: intanto la Home resta tua */
     setPlayer(p=>({...p,autografi883:Math.max(d.scena,(typeof p.autografi883==='number')?p.autografi883:0)}));
-    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,impScena863,infScena1018,scelta2569,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen]);// eslint-disable-line
+    scenaInArrivo1242.current=Date.now();setTimeout(()=>setAut883({gradino:d.scena}),400);}catch(_e){}},[player.popularity,player.week,player.autografi883,autScena883,impScena863,infScena1018,scelta2569,weekLiveModal,showMatchPrompt,careerMomentModal,transferOffer,milestoneModal,negoModal,screen,giro3443]);// eslint-disable-line
+  useEffect(()=>{if(typeof buttaScena3441==='function'&&!autScena883&&(screen!=="dashboard"||impScena863||infScena1018||scelta2569))buttaScena3441('autografi');},[screen,autScena883,impScena863,infScena1018,scelta2569]);// eslint-disable-line
 
   // [6.1.0 ARC-19/§11] HARNESS CARRIERA (test-only, MAI nella store build): espone il giro-settimana
   //   REALE per la suite di non-regressione — abilita il test «N stagioni» che l'audit QA v2 dichiarava
@@ -4941,6 +4953,9 @@ const getThisWeekMatchday=()=>{
   /* [giro 3273] mentre la scelta del matrimonio e' in Home, i volti degli invitati si preparano */
   const noz3273=tab==="dashboard"&&screen!=="match"&&(()=>{try{const v=lifeView(player);return !!v&&v.st==="matrimonio";}catch(_e){return false;}})();
   useEffect(()=>{if(!noz3273)return;try{window.__CPM_N3273=(window.__CPM_N3273|0)+1;}catch(_e){}/* testimone: la scelta e' in Home, anche col rosso */if(typeof scaldaNozze3273==='function')scaldaNozze3273(player);},[noz3273]);// eslint-disable-line
+  /* [giro 3436 · PO-3663] e gli abiti: quelli del matrimonio subito, quelli del club quando la Home e' tranquilla. Fuori dalla Home la fila si ferma */
+  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaAbiti3436!=='function')return;const t=setTimeout(()=>{try{scaldaAbiti3436((noz3273?abitiNozze3436():[]).concat(abitiClub3436(player.club)));}catch(_e){}},noz3273?600:(+window.__CPM_MS2356)||6000);
+    return()=>{clearTimeout(t);fermaAbiti3436();};},[screen,noz3273,player.club&&player.club.id]);// eslint-disable-line
   // [7.29.0 ONDA 4 — §S5] IL PROCURATORE CON UNA FACCIA: la filosofia d'agenzia è una SCELTA con effetti
   //   reali — boutique: commissione 10%→8% (pochi assistiti, tanta cura) · global: le fasce sponsor si
   //   aprono 6 punti di popolarità prima. p.agentStyle lazy.
@@ -9185,12 +9200,13 @@ const getThisWeekMatchday=()=>{
 
   /* [7.292.0 direttiva PO] LA SERATA DI PRESENTAZIONE — overlay a tutto schermo sopra qualunque schermata:
      stadio 3D, speaker che chiama i giocatori uno a uno, fuochi d'artificio sull'eroe. Skippabile. */
+  const stagePres3442=beat=>{const _bs=presBeats();return <PresentationStage3D club={player.club||{}} stagione={player.season||1} beat={beat} total={_bs.length} seed={_semeVario1912(Math.abs(hashStr(((player.club||{}).id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_bs.length-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>;};
   const _presOverlay=presEvent?(()=>{
     const _bs=presBeats(),_n=_bs.length,_i=Math.min(presEvent.beat|0,_n-1),_b=_bs[_i],_last=_i>=_n-1;
     const _cl=player.club||{};
     return(
     <div style={{position:"fixed",inset:0,zIndex:9997,background:"#050810"}}>
-      <PresentationStage3D club={_cl} stagione={player.season||1} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={[]} nomi={[..._bs.slice(2,_n-1).map(b=>b&&b.n),...((typeof window!=='undefined'&&window.__CPM_NO_G535)?[null]:[])/* [giro 535] niente piu' posto vuoto: rosso __CPM_NO_G535 */,player.name||"eroe"]/* [giro 225] chi sta in ogni posto della fila (stesse chiavi della targhetta): i chiamati nell'ordine dei battiti, poi il posto che nessun battito chiama, poi l'eroe */} senzaCorpi={!!(typeof window!=='undefined'&&window.__CPM_NO_PRES200)&&!(typeof window!=='undefined'&&window.__CPM_NO947)}/>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
+      <ScenaPronta3441 k="presentazione" firma={firmaPres3442()}>{stagePres3442(_i)}</ScenaPronta3441>{/* [7.999.124 PO-200] corpi CGTrader accesi; rosso __CPM_NO_PRES200 */}
       <PresentazioneScena2D club={_cl} beat={_i} total={_n} seed={_semeVario1912(Math.abs(hashStr((_cl.id||"x")+"pres"+(player.season||1))))} youth={(player.proStatus||"u18")!=="pro"} avatarId={player.avatarId||0} heroNum={player.jerseyNum||0} gkIdx={_bs.map((b,k)=>(b&&b.gk)?k-2:-1).filter(k=>k>=0)} annunci={_bs.map((b,k)=>k===_n-1?{...b,eroe:true}:b)} heroChiave={player.name||"eroe"}/* il beat b inquadra il clone b-2 (0=stadio · 1=la squadra) *//>
       {!(typeof window!=='undefined'&&(window.__CPM_NO_G299||window.__CPM_NO_G172))&&<button data-cpm="audio-serata299" onClick={()=>setAudio299(true)} aria-label="Audio" title="Audio" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 6px)",right:8,zIndex:2,minWidth:44,minHeight:44,background:"none",border:"none",cursor:"pointer",fontSize:FS.body,color:"rgba(255,255,255,0.7)",lineHeight:1,fontFamily:"inherit"}}>{(()=>{let m=false;try{m=!!AudioMgr.getCfg().mute;}catch(_e){}return m?"🔇":"🔊";})()}</button>}{/* [giro 299 PO-567] stesso altoparlante della barra di partita (giro 172), stessa icona e stesso inchiostro */}
       {audio299&&<PannelloAudio172 onClose={()=>setAudio299(false)} nota="Le scelte valgono anche nelle Impostazioni" chiudi="Chiudi" etichetta="Audio"/>}

@@ -13,7 +13,7 @@ const b = await launchBrowser(), es = {}, errori = [], c = n => `[data-cpm="${n}
 async function apri(ls, riep) {
   const x = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), p = await x.newPage();
   await installCdnRoutes(p); p.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-  await p.addInitScript(([ls, r, rosso]) => {
+  await p.addInitScript(([ls, r, rosso]) => { window.__CPM_NO_G3396 = 1;/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */
     if (rosso) window.__CPM_NO_G3017 = 1; if (r) window.__CPM_RIEPILOGO915 = 1; window.__CPM_NO_G3018 = 1;
     if (sessionStorage.getItem('p3017')) return;
     sessionStorage.setItem('p3017', '1'); localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-guida2655', JSON.stringify({ attiva: false, visti: {} }));
@@ -76,7 +76,7 @@ const prep = p => p.evaluate(() => window.__CPM_N3017 ? window.__num(window.__CP
   for (const caso of ['prima', 'simulata']) {
     const cal = caso === 'prima' ? P.calendar.filter(m => (m.week || 0) >= W && !m.played) : P.calendar.map(m => m.played ? { ...m, simulated: true } : m), save = JSON.stringify({ ...S, player: { ...P, calendar: cal } });
     const x = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await x.newPage(); await installCdnRoutes(p); p.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-    await p.addInitScript(([s, r]) => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_MS2356: 700, __CPM_NO_G2716: 1, __CPM_NO_G2715: 1, __CPM_NO_G3013: 1 }, r ? { __CPM_NO_G3017: 1 } : {}); }, [save, ROSSO]);
+    await p.addInitScript(([s, r]) => { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); Object.assign(window, { __CPM_GLB: true, __CPM_NO_G3396: 1/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */, __CPM_DISCO502: 1, __CPM_MS2356: 700, __CPM_NO_G2716: 1, __CPM_NO_G2715: 1, __CPM_NO_G3013: 1 }, r ? { __CPM_NO_G3017: 1 } : {}); }, [save, ROSSO]);
     await p.goto(url.replace('filo=1', 'cpmtest=1'), { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => typeof window.motivo2789 === 'function' && document.getElementById('root').children.length > 0, null, { timeout: 90000 });
     await p.evaluate(() => { window.motivo2789 = () => null; });/* una partita qualunque, non una di quelle importanti (giro 3016) */ await sleep(800);
     await p.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }).catch(() => {}); await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800); await p.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} });

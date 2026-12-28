@@ -65,7 +65,7 @@ if (G === '2235') {
   console.log('letti: ' + JSON.stringify(r));
   if (r.err || !r.ev || !r.tv) motivo = 'non giudicato: ' + (r.err || (!r.ev ? 'notizia mixed zone non trovata' : 'targhetta non trovata'));
   else { const ko = [];
-    if (!/La clip diventa una gif/.test(r.ev) || /Il clip|un gif/.test(r.ev)) ko.push('notizia: ' + r.ev.slice(-40));
+    if (!/Il video gira dappertutto/.test(r.ev)/* il testo e' stato riscritto dopo il 2236 */ || /Il clip|un gif/.test(r.ev)) ko.push('notizia: ' + r.ev.slice(-40));
     if (/!/.test(r.tv) || !/MARCO BELLINI/.test(r.tv)) ko.push('targhetta «' + r.tv + '»');
     ok = !ko.length; motivo = ok ? 'notizia e targhetta in italiano corretto' : ko.join(' · '); }
 }
