@@ -470,6 +470,9 @@ const STADI_VERI_3528={
   ajax:{cap:55865,tpl:"arena",corner:"closed",roof:"full",tinta:4},feye:{cap:51117,tpl:"olandese",corner:"closed",roof:"full",tinta:4},
   gal:{cap:52280,tpl:"moderno_it",corner:"closed",roof:"full",tinta:4},fenk:{cap:50530,tpl:"olandese",corner:"closed",roof:"full",tinta:1},
   bes:{cap:42590,tpl:"moderno_it",corner:"closed",roof:"full",tinta:0},
+  /* [giro 3528, seguito — Antonio 28/12 «lo stadio arechi di Salerno, fallo please»] quattro tribune di cemento scoperte e staccate, senza raccordi negli angoli,
+     vicine al campo (nessuna pista), due anelli con quello alto molto piu' grande. E' l'impianto del 1990, non quello dei lavori iniziati nel 2026. */
+  sal:{cap:37180,tpl:"storico_it",corner:"open",roof:"none",tinta:2,dist:0.95,altoGrande:1},
 };
 function stadioVero3528(club){if(!club||club.isU18||/Primavera|Provini|Nazionale/.test(club.lg||"")||(typeof window!=='undefined'&&window.__CPM_NO_G3528))return null;
   return Object.prototype.hasOwnProperty.call(STADI_VERI_3528,club.id)?STADI_VERI_3528[club.id]:null;}
@@ -523,7 +526,7 @@ function stadiumConfigFor(club,evo){
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
     screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
-  if(vero){cfg.vero=true;cfg.corner=vero.corner;cfg.roof=vero.roof;cfg.tinta1239=vero.tinta;cfg.bassa=vero.bassa||null;if(vero.sedili!=null)cfg.seatScheme=vero.sedili;
+  if(vero){cfg.vero=true;cfg.corner=vero.corner;cfg.roof=vero.roof;cfg.tinta1239=vero.tinta;cfg.bassa=vero.bassa||null;if(vero.dist)cfg.dist=vero.dist;if(vero.altoGrande)cfg.altoGrande=1;if(vero.sedili!=null)cfg.seatScheme=vero.sedili;
     if(vero.da){cfg.style=getStadiumStyle({id:vero.da,n:vero.da});cfg.seatScheme=0;}/* impianto condiviso: niente che dipenda da quale dei due club ospita */}
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
