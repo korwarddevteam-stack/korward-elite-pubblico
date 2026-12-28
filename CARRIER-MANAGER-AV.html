@@ -82453,7 +82453,7 @@ function _spogliatoio1177(o){const {T,scene,homeHex,awayHex,club,posti,SEDE,sf2,
     q.position.set(-5.74,1.85,2.2);q.rotation.y=Math.PI/2;ag(q);}
   /* la sacca dei palloni e i coni, accanto alla panca del fianco */
   {const pt=_pallaTex1797(T)||tela(128,64,(g,w,h)=>{g.fillStyle="#f2f2ee";g.fillRect(0,0,w,h);g.fillStyle="#1d2026";for(let k=0;k<12;k++){const x=(k%6)*22+(k>5?11:0)+6,y=k>5?44:18;g.beginPath();for(let a=0;a<5;a++){const an=a*Math.PI*2/5;g.lineTo(x+Math.cos(an)*6,y+Math.sin(an)*6);}g.fill();}});
-    const mp=new T.MeshLambertMaterial({map:pt});[[0,0.11,0],[0.2,0.11,0.04],[0.09,0.11,0.19],[0.1,0.3,0.07],[-0.12,0.11,0.15]].forEach((q,k)=>{const s=new T.Mesh(new T.SphereGeometry(0.11,12,8),mp);s.position.set(-4.75+q[0],q[1],1.35+q[2]);s.rotation.set(k,k*1.7,0);ag(s);});
+    const mp=new T.MeshLambertMaterial({map:pt});[[0,0.11,0],[0.2,0.11,0.04],[0.09,0.11,0.19],[0.1,0.3,0.07],[-0.12,0.11,0.15]].forEach((q,k)=>{const s=new T.Mesh(new T.SphereGeometry(0.11,_g3364()?20:12,_g3364()?14:8),mp);s.position.set(-4.75+q[0],q[1],1.35+q[2]);s.rotation.set(k,k*1.7,0);ag(s);});
     const rete=new T.Mesh(new T.CylinderGeometry(0.2,0.26,0.36,10,1,true),new T.MeshLambertMaterial({map:tela(64,64,g=>{g.clearRect(0,0,64,64);g.strokeStyle="#141414";g.lineWidth=2;for(let k=0;k<64;k+=8){g.beginPath();g.moveTo(k,0);g.lineTo(k+16,64);g.stroke();g.beginPath();g.moveTo(k+16,0);g.lineTo(k,64);g.stroke();}},4,2),transparent:true,alphaTest:0.4,side:T.DoubleSide}));
     rete.position.set(-4.67,0.19,1.45);ag(rete);
     const mCo=L(0xff7a1a),mCb=L(0xf2f2ee);for(let k=0;k<4;k++){cy(0.012,0.09,0.24,10,mCo,-4.1,0.12+k*0.045,2.3,null);}cy(0.1,0.1,0.02,10,mCo,-4.1,0.01,2.3,null);cy(0.03,0.055,0.04,10,mCb,-4.1,0.215+0.135,2.3,null);}
@@ -85172,6 +85172,8 @@ function _g1771(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G177
 const _g3352=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3352);
 /* [giro 3354 · PO-3581] LO STESSO STEMMA ANCHE SUL PULLMAN, NELLO SPOGLIATOIO, SUL GAGLIARDETTO DELLA FIRMA E SUL PRATO DELLA PRESENTAZIONE (erano scudi lisci o cerchi con la sigla).
    Rosso window.__CPM_NO_G3354. */
+/* [giro 3364 · PO-3591] I PALLONI SONO TONDI. Alla scuola calcio il pallone in primo piano aveva sedici spicchi: da vicino il bordo era un poligono. Spicchi secondo quanto e' vicino. Rosso __CPM_NO_G3364. */
+const _g3364=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3364);
 const _scudo3354=(g,club,x,y,k,bordo)=>!(typeof window!=='undefined'&&window.__CPM_NO_G3354)&&_scudo3352(g,club,x,y,k,bordo);
 function _scudo3352(g,club,x,y,k,bordo){if(!_g3352()||!club||!(club.c||club.col)||typeof _disegna1838!=='function')return false;const W=typeof window!=='undefined'&&(window.__CPM_SCUDI3352=window.__CPM_SCUDI3352||[]);
   g.save();g.translate(x,y);g.scale(k*0.9,k*0.9);g.translate(-50,-55);const f=Math.abs(hashStr((club.id||club.n||'x')+'_bdg'))%3;let p;if(f<2)p=new Path2D(f?'M50 4 Q74 4 92 12 L92 58 Q92 90 50 106 Q8 90 8 58 L8 12 Q26 4 50 4 Z':'M50 4 L92 16 L92 56 Q92 88 50 106 Q8 88 8 56 L8 16 Z');else{p=new Path2D();p.ellipse(50,55,43,48,0,0,Math.PI*2);}/* le tre forme di _disegna1838 */
@@ -86202,12 +86204,12 @@ function _scuola1172(o){const {T,scene,R,homeHex,awayHex,terra,campo,rec,pallaTe
     for(let i=0;i<5;i++){const x=2.3+(i%2)*0.25,z=-1.4-i*0.85;met(IC,x,0.8,z,0.032,1.6,0.032,0,i%2?ross:giallo);met(IC,x,0.025,z,0.24,0.05,0.24,0,0x2a2d33);}
     const mk=(geo,L)=>{const im=new T.InstancedMesh(geo,M(0xffffff,{roughness:0.6}),L.length);L.forEach(([x,y,z,sx,sy,sz,ry,c],i)=>{o3.position.set(x,y,z);o3.rotation.set(0,ry,0);o3.scale.set(sx,sy,sz);o3.updateMatrix();im.setMatrixAt(i,o3.matrix);col.set(c).convertSRGBToLinear();im.setColorAt(i,col);});ag(im);};
     mk(new T.BoxGeometry(1,1,1),IB);mk(new T.CylinderGeometry(0.5,0.5,1,12),IC);
-    const mp=new T.MeshLambertMaterial({map:pallaTex});const sg=new T.SphereGeometry(0.11,16,12);
+    const mp=new T.MeshLambertMaterial({map:pallaTex});const g3364=_g3364(),sg=new T.SphereGeometry(0.11,g3364?24:16,g3364?16:12);
     {const g=new T.Group();g.position.set(-0.72,0,2.5);ag(g);[[0,0.12,0],[0.2,0.12,0.04],[0.1,0.12,-0.17],[-0.08,0.12,0.17],[0.09,0.31,0.02],[-0.02,0.3,-0.08]].forEach(([x,y,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,y,z);b.rotation.set(x*9,z*7,y*5);g.add(b);});
       const tn=tela(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='rgba(225,228,232,0.85)';c.lineWidth=1.2;for(let i=-w;i<w*2;i+=14){c.beginPath();c.moveTo(i,0);c.lineTo(i+h,h);c.stroke();c.beginPath();c.moveTo(i,h);c.lineTo(i+h,0);c.stroke();}});tn.wrapS=tn.wrapT=T.RepeatWrapping;tn.repeat.set(3,2);
       const net=new T.Mesh(new T.SphereGeometry(0.3,14,10),new T.MeshLambertMaterial({map:tn,transparent:true,depthWrite:false}));net.position.set(0.06,0.22,0);net.scale.set(1,0.9,1);g.add(net);if(S70)S70.rete=net;
       const cor=new T.Mesh(new T.TorusGeometry(0.09,0.012,6,14),M(0x1e1e22));cor.rotation.x=Math.PI/2;cor.position.set(0.06,0.49,0);g.add(cor);if(S70)S70.cordino=cor;}
-    [[-0.12,3.85],[1.05,1.9]].forEach(([x,z])=>{const b=new T.Mesh(sg,mp);b.position.set(x,0.11,z);b.rotation.set(x*3,z*2,1);ag(b);});
+    [[-0.12,3.85],[1.05,1.9]].forEach(([x,z],i)=>{const b=new T.Mesh(g3364?new T.SphereGeometry(0.11,i?32:48,i?22:32):sg,mp);b.position.set(x,0.11,z);b.rotation.set(x*3,z*2,1);ag(b);});
     {const g=new T.Group();g.position.set(3.4,0,-8.4);g.rotation.y=-0.08;ag(g);const leg=M(0x9b7a52,{roughness:0.85}),fe=M(0x30343a,{metalness:0.5,roughness:0.5});
       const s=new T.Mesh(new T.BoxGeometry(2.2,0.05,0.38),leg);s.position.y=0.45;g.add(s);const sc=new T.Mesh(new T.BoxGeometry(2.2,0.32,0.04),leg);sc.position.set(0,0.75,-0.17);g.add(sc);for(const x of [-0.95,0.95]){const l=new T.Mesh(new T.BoxGeometry(0.05,0.45,0.34),fe);l.position.set(x,0.22,0);g.add(l);}
       [[-0.55,homeHex],[0.3,'#2b2f36']].forEach(([x,c])=>{const b=new T.Mesh(new T.CylinderGeometry(0.16,0.16,0.55,12),M(c,{roughness:0.7}));b.rotation.z=Math.PI/2;b.position.set(x,0.64,0);g.add(b);});

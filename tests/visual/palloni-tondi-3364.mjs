@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+/* [giro 3364, PO-3591] I PALLONI SONO TONDI. Alla scuola calcio il pallone in primo piano aveva sedici spicchi e da vicino il bordo era un poligono. Misura sui triangoli disegnati, camera del gioco:
+   per i palloni fermi vicini (due sciolti alla scuola, cinque nella sacca dello spogliatoio) di quanti punti di schermo il lato piu' lungo taglia dentro il cerchio (schermo 412x915, densita' 3).
+   Verde: sotto 0,5 punti. Rosso __CPM_NO_G3364: oltre 1 punto in tutt'e due le scene. Uso: node palloni-tondi-3364.mjs */
+import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const PALLE = { scuola: [[-0.12, 0.11, 3.85], [1.05, 0.11, 1.9]], spogliatoio: [[-4.75, 0.11, 1.35], [-4.55, 0.11, 1.39], [-4.65, 0.3, 1.42]] };
+const MISURA = PP => { const P = window.__P1610, T = THREE, c = P.c, R = 0.11; P.s.updateMatrixWorld(true); const occhio = c.getWorldPosition(new T.Vector3()), f = 915 * 3 / (2 * Math.tan(c.fov * Math.PI / 360));
+  return PP.map(k => { const C = new T.Vector3(...k), v = [0, 1, 2].map(() => new T.Vector3()), m = new T.Vector3(); let n = 0, freccia = 0;
+    P.s.traverseVisible(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || !o.material.map) return; const g = o.geometry, p = g.attributes.position, X = g.index, N = X ? X.count : p.count; if (!g.boundingSphere) g.computeBoundingSphere(); m.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld); if (m.distanceTo(C) > g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis() + 0.05) return;
+      for (let i = 0; i < N; i += 3) { for (let q = 0; q < 3; q++) v[q].fromBufferAttribute(p, X ? X.getX(i + q) : i + q).applyMatrix4(o.matrixWorld); if (v.some(z => Math.abs(z.distanceTo(C) - R) > 0.0015)) continue; n++; for (let q = 0; q < 3; q++) freccia = Math.max(freccia, R - m.copy(v[q]).add(v[(q + 1) % 3]).multiplyScalar(0.5).distanceTo(C)); } });
+    return { n, punti: freccia * f / occhio.distanceTo(C) }; }); };
+const srv = await startServer(), b = await launchBrowser(); let male = 0;
+await Promise.all([0, 1].map(async rosso => { for (const sc of Object.keys(PALLE)) { let R = null; await apri(b, srv.address().port, sc, { sec: 1, foto: [], dsf: 1, eti: 'g3364' + rosso, flag: ['__CPM_G2794', '__CPM_SCENE2569', '__CPM_NO_TESTE496', ...(rosso ? ['__CPM_NO_G3364'] : [])], pagina: async p => { const x = p.context(), f = x.close.bind(x); x.close = async () => { R = await p.evaluate(MISURA, PALLE[sc]).catch(e => ({ err: String(e) })); return f(); }; } });
+  const g = Array.isArray(R) && R.every(z => z.n > 50), mx = g ? Math.max(...R.map(z => z.punti)) : null, ok = g && (rosso ? mx > 1 : mx < 0.5); if (!ok) male++; console.log(`${ok ? '✓' : '✗'} ${rosso ? 'rosso' : 'verde'} ${sc}: ${g ? `spigolo piu' grande ${mx.toFixed(2)} punti (${R.map(z => z.punti.toFixed(2)).join(' ')}), triangoli ${R.map(z => z.n).join(' ')}` : 'non giudicato ' + JSON.stringify(R)}`); } }));
+await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);
