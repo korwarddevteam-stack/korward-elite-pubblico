@@ -767,8 +767,8 @@ const AudioMgr=(function(){
      prima riunione e prepartita della stessa gara avevano gli stessi tamburi. Rosso window.__CPM_NO_G3519: sempre il primo della lista. */
   const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
   /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
-     secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
-  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['vigilia-c','vigilia-b'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
+     secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
+  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
     sfida:['sfida','vigilia-c'],addio:['vittoria-b']};let _ult96={},_nult96=0;
   const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
