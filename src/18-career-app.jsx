@@ -838,6 +838,10 @@ function BarraGioca1939({cs,onGo}){
 function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLang,onNewGamePlusCB,onExitToMenu}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] entrando nella carriera (non all'apertura del menu) si chiedono i corpi della partita, con la pillola d'avanzamento: arrivano prima della prima scena 3D */
   const L=LOCALE[lang]||LOCALE.IT;
+  /* [giro 3456 · PO-3683] le aperture in ritardo di questa schermata (40-800 ms) lasciano scritto fino a quando farsi aspettare: «Vai al
+     prossimo momento» non cambia settimana prima (vedi _presto3456). Salvataggio e preparazioni usano window.setTimeout: non si aspettano. Il conto e' solo un orario: chi annulla il ritardo non deve dirlo. */
+  const _att3456=useRef(0),_g3456=()=>!(window.__CPM_NO_G3456||window.__CPM_NO_G3449);
+  const setTimeout=(f,ms,...a)=>{if(ms>=40&&ms<=800)_att3456.current=Math.max(_att3456.current,performance.now()+ms+20);return window.setTimeout(f,ms,...a);};
   const _dk=window.innerWidth>=640; // desktop = keyboard hints visible
   const[player,setPlayer]=useState(init);
   /* [giro 2564 · PO-2791] il prestigio dei club di QUESTA carriera, prima di ogni lettura (caricamento, cambio di stagione); uscendo si torna all'albo */
@@ -1934,7 +1938,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   }catch(_e){}};
   useEffect(()=>{
     if(saveTimerRef.current)clearTimeout(saveTimerRef.current);
-    saveTimerRef.current=setTimeout(()=>{
+    saveTimerRef.current=window.setTimeout(()=>{
       storage.save({phase:"career",player},currentSlot).then(ok=>{if(ok){setLastSaved(Date.now());_mrCleanup(player);}else notify(storage.msgFallito(currentSlot),TH.danger);});/* [PO-167] avviso chiaro, senza testo tecnico */
     },600);
     return()=>{if(saveTimerRef.current)clearTimeout(saveTimerRef.current);};
@@ -3240,11 +3244,16 @@ const getThisWeekMatchday=()=>{
      passo), e i 220 ms diventavano 330-370. Ora si conta dall'ultimo passo, lasciando sempre almeno 60 ms liberi dopo l'ultimo
      ridisegno (il tasto «Ferma» e gli stati che arrivano subito dopo). Testimone __CPM_P3449 [tick, ora]. Rosso __CPM_NO_G3449. */
   const _passo3449=useRef({k:-1,t:0});
+  /* [giro 3456 · PO-3683] il passo dentro la settimana dura 110 ms invece di 220. Prima i 220 servivano anche ad aspettare cio' che una
+     settimana apre in ritardo (l'offerta dopo 600 ms, il momento di carriera dopo 450, scene e impulsi dopo 250-400): ora lo si aspetta
+     per davvero, cioe' la settimana non cambia finche' un'apertura annunciata (setTimeout in testa a questa schermata, 40-800 ms) non e' arrivata.
+     «Nessun progresso» resta 14 passi E 3 secondi. Testimone __CPM_W3456 (passi spesi ad aspettare); collaudo __CPM_ROTTO3456 = passo corto senza attesa. Rosso __CPM_NO_G3456. */
+  const _presto3456=()=>{if(!_g3456())return false;const v=performance.now()<_att3456.current&&!((_CPM_TEST||_SIT_TEST)&&window.__CPM_ROTTO3456);if(v&&typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_W3456=(window.__CPM_W3456||0)+1;return v;};
   useEffect(()=>{if(!salta163||salta163.fase!=="corsa"){_passo3449.current.k=-1;return;}
-    let _ms=(typeof window!=="undefined"&&window.__CPM_SALTA_MS)||(_CPM_TEST||!(typeof window!=="undefined"&&window.__CPM_NO_G1071)?220:320);
+    let _ms=(typeof window!=="undefined"&&window.__CPM_SALTA_MS)||(_CPM_TEST||!(typeof window!=="undefined"&&window.__CPM_NO_G1071)?(_g3456()?110:220):320);
     {const P=_passo3449.current,_o=performance.now();if(P.k!==saltaTick163){P.k=saltaTick163;P.t=_o;if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_P3449=window.__CPM_P3449||[]).push([saltaTick163,Math.round(_o)]);}
      if(!(typeof window!=='undefined'&&window.__CPM_NO_G3449))_ms=Math.max(Math.min(60,_ms),_ms-(_o-P.t));}
-    const t=setTimeout(()=>setSaltaTick163(x=>x+1),_ms);/* [giro 1071 PO-1301, provvisori] il passo della corsa sul telefono e' quello del banco (220 ms, era 320): ogni settimana sono 4 passi, -0,4 s a settimana (~15 s a stagione); i guardiani della corsa girano da sempre a 220. Rosso __CPM_NO_G1071 = 320. __CPM_SALTA_MS solo per le sonde. */return()=>clearTimeout(t);});
+    const t=window.setTimeout(()=>setSaltaTick163(x=>x+1),_ms);/* [giro 1071 PO-1301, provvisori] il passo della corsa sul telefono e' quello del banco (220 ms, era 320): ogni settimana sono 4 passi, -0,4 s a settimana (~15 s a stagione); i guardiani della corsa girano da sempre a 220. Rosso __CPM_NO_G1071 = 320. __CPM_SALTA_MS solo per le sonde. */return()=>clearTimeout(t);});
   /* [giro 1013] all'avvio della corsa il pannello si porta al centro dello schermo: il «Ferma» e le righe non restano sotto la barra di navigazione */
   useEffect(()=>{if(!_g1013()||!salta163||salta163.fase!=="corsa"||typeof document==='undefined')return;const t=setTimeout(()=>{try{const e=document.querySelector('[data-cpm="salta1013-corsa"]');if(e){const r=e.getBoundingClientRect(),h=window.innerHeight||800;if(r.top<60||r.bottom>h-90)e.scrollIntoView({block:"center"});}}catch(_e){}},60);return()=>clearTimeout(t);},[salta163&&salta163.fase]);// eslint-disable-line
   /* [Antonio 15/12 «Le scene 3D devono interrompere il vai al prossimo momento. Finita la scena, può riprendere.»] una scena 3D
@@ -3276,7 +3285,10 @@ const getThisWeekMatchday=()=>{
   }catch(_e){return true;}return false;};
   useEffect(()=>{if(!saltaTick163||!salta163||salta163.fase!=="corsa")return;
     try{
-      const R=_salta163Ref.current;const _chiede2797=_F2794()&&!!(monthlyReviewModal||careerMomentModal);/* [giro 2797] nel filo la verifica del mister e i momenti della tua storia li decidi tu anche durante il salto: la corsa aspetta la risposta e riparte */const _p3d=_chiede2797||_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
+      const R=_salta163Ref.current;/* [giro 3456] se insieme c'e' anche un impulso della settimana, che durante la corsa non si vede, il momento e la verifica restano
+         in coda dietro di lui e la corsa aspettava per sempre una finestra che non si apriva: prima si chiude l'impulso, poi si aspetta. */
+      const _coda3456=_g3456()&&_F2794()&&!!weekLiveModal&&!!(monthlyReviewModal||careerMomentModal);
+      const _chiede2797=_F2794()&&!!(monthlyReviewModal||careerMomentModal)&&!_coda3456;/* [giro 2797] nel filo la verifica del mister e i momenti della tua storia li decidi tu anche durante il salto: la corsa aspetta la risposta e riparte */const _p3d=_chiede2797||_scena3dViva();setScena163(_p3d?((_g2120()&&!_scenaVista2120())?"nascosta":true):false);
       /* [giro 2120] il «Ferma» fisso compare solo se quello della card e' coperto da qualcosa (una finestra, una scena): prima bastava
          una finestra APERTA nello stato, anche quella che la corsa sceglie da sola senza mostrarla, e i «Ferma» a schermo erano due */
       if(_g2120()){try{const fb=document.querySelector(_F2794()?'[data-cpm="ferma2794"]':'[data-cpm="salta163-ferma"]');let cop=true;if(fb){const r=fb.getBoundingClientRect(),H=window.innerHeight,W=window.innerWidth;
@@ -3288,8 +3300,9 @@ const getThisWeekMatchday=()=>{
         if(_p3d||_pul||Date.now()-ferma163Ref.current>4000){ferma163Ref.current=0;setFermaChiesta163(false);return _saltaStop163("fermato da te");}}
       if(!_p3d){R.passi++;
       const firma=[player.season,player.week,player.weekLived?1:0,weekLiveModal?1:0,showMatchPrompt?1:0,coachDecision?1:0,(player.matchHistory||[]).length].join("|");
-      if(firma===R.firma){if(++R.fermo>=14)return _saltaStop163("nessun progresso");}else{R.fermo=0;R.firma=firma;}
-      if(R.passi>600)return _saltaStop163("nessun progresso");}
+      if(firma===R.firma){if(++R.fermo>=14&&(!_g3456()||performance.now()-(R.tf3456||0)>=3080))return _saltaStop163("nessun progresso");}else{R.fermo=0;R.firma=firma;R.tf3456=performance.now();}
+      if(R.passi>(_g3456()?1200:600))return _saltaStop163("nessun progresso");}
+      const _pr3456=_presto3456();
       if(!_saltaOn163())return _saltaStop163("spento");
       if((player.proStatus||"u18")!==(salta163.ps0||"u18"))return _saltaStop163((salta163.ps0||"u18")==="u18"?"fuori dalla Primavera":"cambio di stato");
       if((salta163.ps0||"u18")==="pro"&&!_pro165(player))return _saltaStop163("spento");
@@ -3342,13 +3355,13 @@ const getThisWeekMatchday=()=>{
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_IV194=window.__CPM_IV194||[]).push({s:player.season||1,w:player.week||1,tono:_t194,risposta:_a194.tone,q:String((interviewModal.q&&interviewModal.q.q)||"").slice(0,60)});}catch(_e){}}}
           applyInterviewAnswer(_a194,true);return;}
         return _saltaStop163("intervista");}
-      if(careerMomentModal&&!milestoneModal&&!presEvent&&!ritiroEvent&&_g660()){/* [giro 660 · PO 05/12 21:59 «Quasi tutto da solo»] anche il momento di carriera passa da solo */
+      if(careerMomentModal&&!_coda3456&&!milestoneModal&&!presEvent&&!ritiroEvent&&_g660()){/* [giro 660 · PO 05/12 21:59 «Quasi tutto da solo»] anche il momento di carriera passa da solo */
         if(!_no2386()&&(careerMomentModal.choices||[]).some(_firma2386)&&(player.rinnRif165b||0)!==(player.season||1))return _saltaStop163("momento importante",{chi:"momento con firma "+(careerMomentModal.id||"")});/* [giro 2386] */
         const _c=_pick660(careerMomentModal.choices,"momento660|"+(careerMomentModal.id||""));
         if(_c){setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:(careerMomentModal.name?careerMomentModal.name+": ":"")+String(_c.txt||"")}]}:s);
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G660=window.__CPM_G660||[]).push({tipo:"momento",id:careerMomentModal.id||null,w:player.week||1});}catch(_e){}}
           handleCareerMoment(_c);return;}}
-      if(monthlyReviewModal&&!milestoneModal&&!careerMomentModal&&!presEvent&&!ritiroEvent&&_g660()){/* [giro 660] la verifica del mister passa da sola */
+      if(monthlyReviewModal&&!_coda3456&&!milestoneModal&&!careerMomentModal&&!presEvent&&!ritiroEvent&&_g660()){/* [giro 660] la verifica del mister passa da sola */
         const _c=_pick660(monthlyReviewModal.choices,"verifica660");
         if(_c){setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:"Verifica del mister: "+String(_c.txt||"")}]}:s);
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G660=window.__CPM_G660||[]).push({tipo:"verifica",w:player.week||1});}catch(_e){}}
@@ -3357,7 +3370,7 @@ const getThisWeekMatchday=()=>{
         const _mt=String(milestoneModal.txt||milestoneModal.title||"Traguardo");setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:"Traguardo: "+_mt}]}:s);
         if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G1060=window.__CPM_G1060||[]).push({tipo:"traguardo",w:player.week||1});}catch(_e){}}
         setMilestoneModal(null);return;}
-      if(milestoneModal||careerMomentModal||presEvent||ritiroEvent||monthlyReviewModal)return _saltaStop163("momento importante",{chi:milestoneModal?"traguardo":careerMomentModal?"momento di carriera":presEvent?"presentazione":ritiroEvent?"ritiro":"verifica del mister"});
+      if(milestoneModal||(careerMomentModal&&!_coda3456)||presEvent||ritiroEvent||(monthlyReviewModal&&!_coda3456))return _saltaStop163("momento importante",{chi:milestoneModal?"traguardo":careerMomentModal?"momento di carriera":presEvent?"presentazione":ritiroEvent?"ritiro":"verifica del mister"});
       if(!salta163.inj0&&player.injured)return _saltaStop163("infortunio");
       /* [giro 165] da professionista: qualunque altra finestra in primo piano (il confronto col procuratore, il patto col mister,
          lo spogliatoio, un momento della storia) ferma la corsa con la finestra davanti. Misurato (momento-165): il confronto col
@@ -3397,15 +3410,16 @@ const getThisWeekMatchday=()=>{
       if(showMatchPrompt){
         {const _c=chiamata912(player);if(_c&&!_c.giocata)return _saltaStop163("chiamata",{chi:"prima squadra"});}/* [giro 912] la chiamata in prima squadra ferma la corsa (D5) */
         if(_chiave165(player,showMatchPrompt))return _saltaStop163("partita chiave",{perche:_chiave165(player,showMatchPrompt)});
-        if(!coachDecision)return;/* la decisione del mister arriva col suo effetto: si aspetta il passo dopo */
+        if(!coachDecision||_pr3456)return;/* la decisione del mister arriva col suo effetto: si aspetta il passo dopo */
         if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_SALTA153_SIM=window.__CPM_SALTA153_SIM||[]).push({s:player.season||1,w:player.week||1,opp:showMatchPrompt.opponentName,md:showMatchPrompt.matchday,chiave:_chiave165(player,showMatchPrompt),pro:(player.proStatus||"u18")==="pro",dec:coachDecision.status});}catch(_e){}}/* testimone: ogni gara simulata dal tasto, con la regola letta nell'istante */
         if(player.isSuspended)setPlayer(p=>({...p,isSuspended:false}));
         simulateAndAdvance();return;}
       if((player.week||1)>38)return _saltaStop163("fine stagione");
-      if(player.injured){if(!player.weekLived){liveCurrentWeek();return;}doAdvanceWeek();return;}
+      if(player.injured){if(!player.weekLived){liveCurrentWeek();return;}if(_pr3456)return;doAdvanceWeek();return;}
       if(!player.weekLived){liveCurrentWeek();return;}
       const md=getThisWeekMatchday();
       if(md){{const _c=chiamata912(player);if(_c&&!_c.giocata){setSimula302(false);setShowMatchPrompt(_g1006()?{...md,_salta1006:true}:md);return _saltaStop163("chiamata",{chi:"prima squadra"});}}/* [giro 912] */const k=_chiave165(player,md);setSimula302(!k||(typeof window!=='undefined'&&!!window.__CPM_NO_G188));setShowMatchPrompt(_g1006()?{...md,_salta1006:true}:md);if(k)return _saltaStop163("partita chiave",{perche:k});return;}/* [giro 188 PO-400] alla fermata per partita chiave il riquadro e' quello di sempre (Gioca + Simula, con le regole convocato/infortunio/squalifica); le gare senza posta restano in modalita' Simula e le chiude il tasto da solo. Rosso __CPM_NO_G188 */
+      if(_pr3456)return;
       doAdvanceWeek();
     }catch(_e){_saltaStop163("errore");}
   },[saltaTick163]);// eslint-disable-line
@@ -3422,12 +3436,12 @@ const getThisWeekMatchday=()=>{
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
      3 s), dopo 9 s staff, compagni e tifosi. Mai con una scena aperta: la fila cede comunque il passo a ogni altra testa. */
-  useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
+  useEffect(()=>{const c=transferOffer&&!transferOffer.isRenewal?transferOffer.club:player.offerta201&&!player.offerta201.isRenewal?player.offerta201.club:null;if(!c||typeof scaldaFirma3116!=='function'||(player.club&&c.id===player.club.id))return;const t=window.setTimeout(()=>scaldaFirma3116(c),400);return()=>clearTimeout(t);},[transferOffer&&transferOffer.club&&transferOffer.club.id,player.offerta201&&player.offerta201.club&&player.offerta201.club.id]);// eslint-disable-line — [giro 3116 PO-3343] il presidente e il medico del club che ti cerca
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaPersone3013!=='function')return;const m=(+window.__CPM_MS2356)||0,a=setTimeout(()=>scaldaPersone3013(player,false),m||2000),_L=(player.calendar||[]).filter(x=>x&&x.played),_sim=_L.length&&_L[_L.length-1].simulated===true&&typeof _g3016==='function'&&_g3016(),b=setTimeout(()=>scaldaPersone3013(player,true),m?m+1200:_sim?3500:9000);
     return()=>{clearTimeout(a);clearTimeout(b);};},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,player.proStatus]);// eslint-disable-line
   /* [giro 3331 · PO-3558] la settimana di una partita importante: il volto del mister (o del CT) e di chi parla nella riunione tecnica gia' in memoria */
   const _em3331=player.euroMondiale,naz3331=_em3331&&_em3331.active&&_em3331.phase==="ko"?_em3331.koPhase+"|"+_em3331.koOpponent:"";
-  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaRiunione3331!=='function')return;const t=setTimeout(()=>scaldaRiunione3331(player),400);return()=>clearTimeout(t);},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,naz3331]);// eslint-disable-line
+  useEffect(()=>{if(screen!=="dashboard"||typeof scaldaRiunione3331!=='function')return;const t=window.setTimeout(()=>scaldaRiunione3331(player),400);return()=>clearTimeout(t);},[screen,player.week,player.season,player.club&&player.club.id,player.coach&&player.coach.name,naz3331]);// eslint-disable-line
   /* [giro 3227 · PO-3454] «Vai al prossimo momento» puo' fermarsi su un colloquio dopo pochi secondi, prima dei 2 s di quiete della Home: i volti delle persone della
      carriera si chiedono appena parte la corsa. E il mister che arriva dopo un esonero si prepara quando il club lo annuncia. Rosso __CPM_NO_G3227 */
   const corre3227=!!(salta163&&salta163.fase==="corsa");
