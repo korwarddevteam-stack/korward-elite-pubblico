@@ -82036,7 +82036,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
            meta' di loro, testa alta; a coppie si voltano a parlarsi e ogni tanto guardano il campo; il pantaloncino e' quello di chi e' seduto. Rosso __CPM_NO_G2287. */
         if(_g2287()){const V87=new T.Quaternion(),W87=new T.Quaternion(),U87=new T.Vector3(),Q87=new T.Quaternion(),D87=[[13,1],[3,0],[8,1],[15,1],[0,0],[10,1]],C87=[1,-1,1,-1,1,-1];let pronti=0;
           const gira=(b,ax,a)=>{if(!b||!b.parent||!a)return;b.parent.getWorldQuaternion(V87).normalize();W87.copy(V87).invert().multiply(Q87.setFromAxisAngle(ax,a)).multiply(V87);b.quaternion.premultiply(W87);b.updateMatrixWorld(true);};
-          const os=sed.map((u,i)=>{const B={},tutte=[];u.av.userData.giu1884=0.035;u.av.userData.cavallo2287=1;u.av.traverse(o=>{if(o.isBone){B[o.name]=o;tutte.push(o);}});return {u,i,B,tutte,base:null,y:0,v:0};});
+          const os=sed.map((u,i)=>{const B={},tutte=[];u.av.userData.giu1884=_g3314()?0.004:0.035;/* [giro 3314] i 3,5 cm toglievano l'aria sotto le dita ad artiglio: col palmo disteso lo mandavano dentro la stoffa */u.av.userData.cavallo2287=1;u.av.traverse(o=>{if(o.isBone){B[o.name]=o;tutte.push(o);}});return {u,i,B,tutte,base:null,y:0,v:0};});
           sc.via=()=>{for(const c of os){_maniGiu1884(c.u.av);c.u.av.userData.m1884=null;c.u.av.userData.giu1884=0;_gambale2012(c.u.av,0);c.u.av.userData.g2012=null;c.u.av.userData.cavallo2287=0;_gambale2012(c.u.av,0);c.u.av.userData.g2012=null;if(c.base)for(const [b,q] of c.base)b.quaternion.copy(q);c.u.av.userData.posa2287=null;}};
           sc.dopo=(dt)=>{const t=el-sc.t0;for(const c of os){const av=c.u.av;if(!c.base){c.base=c.tutte.map(b=>[b,b.quaternion.clone()]);}
               for(const [b,q] of c.base)b.quaternion.copy(q);av.updateMatrixWorld(true);const d=D87[c.i%6];U87.set(0,0,1);/* seduti verso -x: indietro = attorno a +z negativo */gira(c.B.spine_01,U87,-d[0]*Math.PI/180*0.6);gira(c.B.spine_03,U87,-d[0]*Math.PI/180*0.4);
@@ -87768,7 +87768,18 @@ function _posaMano1882(av,l,tW,aL,cL,pole,piano,piega,quota){const T=THREE,t=tW.
     {const a=N['thumb_01_'+l],c=N['thumb_03_'+l];if(a&&c)for(let k=0;k<2;k++){const pa=a.getWorldPosition(new T.Vector3()),d=c.getWorldPosition(new T.Vector3()).sub(pa).normalize(),m=v.clone().multiplyScalar(0.86).addScaledVector(asse,0.55);m.y=0;m.normalize();m.y=0.02;m.normalize();
       const qb=a.getWorldQuaternion(new T.Quaternion()).normalize(),qp=a.parent.getWorldQuaternion(new T.Quaternion()).normalize();a.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromUnitVectors(d,m)).multiply(qb)).normalize();a.updateMatrixWorld(true);}}
     P=_pelleMano1882(av,l,null,quota);if(!P)return null;const d=piano+0.0015-P.min-(quota&&!(typeof window!=='undefined'&&window.__CPM_NO_G2442)?Math.max(0,Math.min(0.009,P.q10-P.min-0.009)):0);/* [giro 2442 · PO-2669] sulla coscia il tessuto cede: il punto piu' sporgente (pollice, nocca) affonda fino a 9 mm e il palmo appoggia. Con le mani rifatte restava alto 2 cm. Rosso __CPM_NO_G2442 */if(Math.abs(d)<0.0006)break;t.y+=g<2?d:d*0.4;/* smorzata, o rimbalza fra due quote */}
+  if(quota&&_g3314())try{_polpastrelli3314(av,l,quota);}catch(_e){}
   return P;}
+/* [giro 3314 · PO-3541] DA SEDUTI LA MANO SI APPOGGIA, NON STA IN PUNTA DI DITA. Le dita piegate di 60 gradi in tutto toccavano la coscia coi soli polpastrelli: il palmo restava 3 cm piu' su e le
+   nocche 4, una mano ad artiglio sospesa sopra il pantaloncino. Ora le dita restano quasi distese, il palmo scende sulla coscia, e poi ogni dito gira alla nocca finche' il suo polpastrello
+   tocca la coscia sotto di lui (che e' tonda: il mignolo la trova piu' in basso). Si calcola una volta, con la posa. Rosso __CPM_NO_G3314. */
+/* la faccia davanti della coscia (asse k, normalizzato), la stessa direzione di _fuori3176 */
+function _davanti3314(av,l,k,out){out.set(l==='l'?0.35:-0.35,0,0.7).applyQuaternion(av.getWorldQuaternion(new THREE.Quaternion()));out.y+=0.75;return out.addScaledVector(k,-out.dot(k)).normalize();}
+function _g3314(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3314);}
+function _polpastrelli3314(av,l,quota){const T=THREE,N=av.userData.nb1019,p=n=>new T.Vector3().setFromMatrixPosition(N[n+'_'+l].matrixWorld);
+  for(const f of ['index','middle','ring','pinky'])for(let g=0;g<2;g++){const P=_pelleMano1882(av,l,f,quota);if(!P)break;const d=P.min-0.0015;if(Math.abs(d)<0.001)break;const b=N[f+'_01_'+l],v=p(f+'_03').sub(p(f+'_01')),L=v.length()*1.35;
+    const asse=new T.Vector3().crossVectors(v,new T.Vector3(0,-1,0)).normalize(),qb=b.getWorldQuaternion(new T.Quaternion()).normalize(),qp=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();
+    b.quaternion.copy(qp.invert().multiply(new T.Quaternion().setFromAxisAngle(asse,Math.max(-0.3,Math.min(0.3,d/L)))).multiply(qb)).normalize();b.updateMatrixWorld(true);}}
 /* [giro 1884 · PO-2111] DA SEDUTI LE MANI STANNO SULLE COSCE. Nello spogliatoio la clip lasciava la destra tesa a mezz'aria fra le gambe e la sinistra
    sollevata sul ginocchio. Ora ogni mano e' posata sulla sua coscia, dita accostate e un poco piegate, finche' la pelle tocca la gamba disegnata.
    Il corpo seduto e' fermo: la posa si calcola una volta e poi si ripete, con una rampa in entrata e in uscita. Rosso __CPM_NO_G1884. */
@@ -87821,18 +87832,19 @@ function _g3177(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3177);}
 function _disfa3176(av){const S=av.userData.f3176;if(S&&S.pre){for(const [b,q] of S.pre)b.quaternion.copy(q);S.pre=null;}}
 function _fuori3176(av,dt,k/* 0 = lascia andare la mano, con la stessa molla */){if(!_g3176())return;const T=THREE,V=_v3176;if(!V.h){for(const n of ['h','k','m','x','d','o','e','p','s'])V[n]=new T.Vector3();V.q=new T.Quaternion();V.w=new T.Quaternion();V.c=new T.Quaternion();}
   let S=av.userData.f3176;if(!S){S=av.userData.f3176={B:{},pre:null,l:{x:0,v:0,d:{x:0,v:0}},r:{x:0,v:0,d:{x:0,v:0}}};av.traverse(o=>{if(o.isBone&&/^(thigh|calf|hand|upperarm|lowerarm|middle_03)_[lr]$/.test(o.name)&&!S.B[o.name])S.B[o.name]=o;});}
-  const B=S.B;av.updateWorldMatrix(true,true);const pre=[];
+  const B=S.B,c14=av.userData.m1884&&av.userData.m1884.c3314;/* [giro 3314] mai piu' in fuori di dove la mano poggia da seduto: il palmo disteso sta piu' vicino all'asse e le dita venivano rialzate di 12 mm */av.updateWorldMatrix(true,true);const pre=[];
   for(const l of ['l','r']){const H=B['hand_'+l],A=B['thigh_'+l],K=B['calf_'+l],U=B['upperarm_'+l],F=B['lowerarm_'+l],m=S[l];if(!H||!A||!K||!U||!F)continue;
     V.h.setFromMatrixPosition(A.matrixWorld);V.k.setFromMatrixPosition(K.matrixWorld).sub(V.h);V.m.setFromMatrixPosition(H.matrixWorld);const L2=V.k.lengthSq();
     /* la faccia davanti della coscia: in su da seduto, in avanti da in piedi, un poco in fuori */V.d.set(l==='l'?0.35:-0.35,0,0.7).applyQuaternion(av.getWorldQuaternion(V.q));V.d.y+=0.75;V.d.addScaledVector(V.k,-V.d.dot(V.k)/L2).normalize();
+    const c14l=c14&&c14[l],g14=c14l?1-Math.max(0,Math.min(1,(Math.abs(V.k.y/Math.sqrt(L2)-c14l.y)-0.04)/0.2)):0,r14=(R,n,q)=>g14?R+(Math.min(R,c14l[n])-R)*g14*(q==null?1:q):R;/* solo finche' coscia e mano (q) stanno com'erano da seduto: alzandosi torna la distanza piena */
     const quanto=(p,R)=>{const t=V.x.subVectors(p,V.h).dot(V.k)/L2;V.x.addScaledVector(V.k,-Math.max(0,Math.min(1,t)));const su=V.x.dot(V.d),lato=Math.sqrt(Math.max(0,V.x.lengthSq()-su*su));
       return (k==null?1:k)*(t>-0.1&&t<1.25&&lato<R&&su>-R?Math.max(0,Math.sqrt(R*R-lato*lato)-su):0);};
     /* molla smorzata, 60 ms, in forma implicita: con quella esplicita a 30 fotogrammi al secondo il polso oscillava sempre piu' largo */
     const molla=(o,vol)=>{const w=26,h=Math.min(0.05,dt||0);o.v=(o.v+h*w*w*(vol-o.x))/((1+w*h)*(1+w*h));o.x+=o.v*h;if(o.x<0){o.x=0;o.v=0;}return o.x>1e-4;};
-    if(molla(m,quanto(V.m,R3176))){pre.push([U,U.quaternion.clone()],[F,F.quaternion.clone()],[H,H.quaternion.clone()]);H.getWorldQuaternion(V.w).normalize();V.s.setFromMatrixPosition(U.matrixWorld);V.e.setFromMatrixPosition(F.matrixWorld);
+    if(molla(m,quanto(V.m,r14(R3176,'m')))){pre.push([U,U.quaternion.clone()],[F,F.quaternion.clone()],[H,H.quaternion.clone()]);H.getWorldQuaternion(V.w).normalize();V.s.setFromMatrixPosition(U.matrixWorld);V.e.setFromMatrixPosition(F.matrixWorld);
       V.p.copy(V.e).sub(V.s).sub(V.o.subVectors(V.m,V.s).multiplyScalar(0.5));V.m.addScaledVector(V.d,m.x);_ik2570(U,F,H,V.m,V.p);H.parent.getWorldQuaternion(V.c).normalize();H.quaternion.copy(V.c.invert().multiply(V.w)).normalize();H.updateWorldMatrix(false,true);}
     /* [giro 3177] le dita: il polso sta fuori ma la mano tiene il verso che aveva da seduto, e mentre la coscia gira le punte affondavano fino a 3 cm dall'asse. La mano ruota sul polso */
-    const D=B['middle_03_'+l];if(!D||!_g3177())continue;V.o.setFromMatrixPosition(D.matrixWorld);if(!molla(m.d,quanto(V.o,k==null?0.085:0.098)))continue;pre.push([H,H.quaternion.clone()]);
+    const D=B['middle_03_'+l];if(!D||!_g3177())continue;V.o.setFromMatrixPosition(D.matrixWorld);if(!molla(m.d,quanto(V.o,r14(k==null?0.085:0.098,'d',c14l?1-Math.max(0,Math.min(1,(Math.abs(V.e.setFromMatrixPosition(D.matrixWorld).sub(V.s.setFromMatrixPosition(H.matrixWorld)).normalize().dot(V.d)-c14l.p)-0.02)/0.06)):0))))continue;pre.push([H,H.quaternion.clone()]);
     V.m.setFromMatrixPosition(H.matrixWorld);V.e.subVectors(V.o,V.m).normalize();V.s.copy(V.o).addScaledVector(V.d,m.d.x).sub(V.m).normalize();V.q.setFromUnitVectors(V.e,V.s);H.getWorldQuaternion(V.w).normalize();H.parent.getWorldQuaternion(V.c).normalize();
     H.quaternion.copy(V.c.invert().multiply(V.q).multiply(V.w)).normalize();H.updateWorldMatrix(false,true);}
   if(pre.length)S.pre=pre.reverse();}
@@ -87844,12 +87856,12 @@ function _maniSu1884(av,w,gomito/* quanto il gomito va in fuori, se diverso da M
     for(const l of ['l','r']){const H=B['thigh_'+l],K=B['calf_'+l];if(!H||!K)continue;const h=H.getWorldPosition(new T.Vector3()),k=K.getWorldPosition(new T.Vector3()),d=k.clone().sub(h),s=l==='l'?1:-1,W=M1884();
       const t=h.clone().addScaledVector(d,W.t),a=d.clone().normalize();{const p=h.clone().addScaledVector(d,W.t+0.22);a.copy(p).sub(t);a.y=Math.max(W.pend,Math.min(0.1,(quota(p.x,p.z)-quota(t.x,t.z))/Math.max(0.02,Math.hypot(a.x,a.z))))*Math.hypot(a.x,a.z);}a.normalize().applyQuaternion(qa);a.x-=s*W.dentro;a.normalize();
       const P=_posaMano1882(av,l,t,[a.x,a.y,a.z],[-s,W.lato,0.1],[s*(gomito==null?W.gomito:gomito),-0.6,-0.75],0,W.piega,quota);S.r[l]=P&&{min:P.min,q10:P.q10,med:P.med};}
-    av.updateMatrixWorld(true);S.su2442={};for(const l of ['l','r'])if(B['thigh_'+l]&&B['hand_'+l])S.su2442[l]=B['thigh_'+l].worldToLocal(B['hand_'+l].getWorldPosition(new T.Vector3()));
+    av.updateMatrixWorld(true);if(_g3314()){S.c3314={};const w=n=>new T.Vector3().setFromMatrixPosition(n.matrixWorld);for(const l of ['l','r']){const A=B['thigh_'+l],K=B['calf_'+l],H=B['hand_'+l],D=(av.userData.nb1019||{})['middle_03_'+l];if(!A||!K||!H||!D)continue;const asse=new T.Line3(w(A),w(K)),d=o=>{const q=w(o);return asse.closestPointToPoint(q,false,new T.Vector3()).distanceTo(q)-0.002;};const kk=w(K).sub(w(A)).normalize(),su=_davanti3314(av,l,kk,new T.Vector3());S.c3314[l]={m:d(H),d:d(D),y:kk.y,p:w(D).sub(w(H)).normalize().dot(su)};}}S.su2442={};for(const l of ['l','r'])if(B['thigh_'+l]&&B['hand_'+l])S.su2442[l]=B['thigh_'+l].worldToLocal(B['hand_'+l].getWorldPosition(new T.Vector3()));
     S.posa=sal.map(([b])=>[b,b.quaternion.clone()]);for(const [b,q] of sal)b.quaternion.copy(q);}
   if(!S.posa)return null;S.pre=S.posa.map(([b])=>[b,b.quaternion.clone()]);const k=w*w*(3-2*w);for(const [b,q] of S.posa){b.quaternion.normalize();if(k>=0.999||_g3178())b.quaternion.copy(q);else b.quaternion.slerp(q,k);}
   if(k>=0.999||_g3178())_segueCoscia2442(av,S);if(k<0.999&&_g3178())for(const [b,q] of S.pre)b.quaternion.normalize().slerp(q,1-k);
   for(const l of ['l','r'])if(S.B['hand_'+l])S.B['hand_'+l].userData.perno1875=w>0.5?0:undefined;av.updateMatrixWorld(true);return S.r;}
-const M1884=()=>(typeof window!=='undefined'&&window.__CPM_M1884)||{t:0.56,dentro:0.05,lato:0.05,gomito:0.55,piega:1.1,pend:-0.12};
+const M1884=()=>(typeof window!=='undefined'&&window.__CPM_M1884)||{t:0.56,dentro:0.05,lato:0.05,gomito:0.55,piega:_g3314()?0.15:1.1,pend:-0.12};
 /* [giro 2012 · PO-2239] DA SEDUTI IL PANTALONCINO NON E' UN TUBO. Disegnato per chi sta in piedi, l'orlo sta a 3-4 cm dalla coscia: piegata la gamba restava rigido e
    dalla camera si vedeva dentro. Qui, solo per chi e' seduto, il gambale si avvicina alla gamba disegnata (1 cm), misurata nella posa seduta. k: 0 in piedi, 1 seduto. Rosso __CPM_NO_G2012. */
 /* [giro 2156 · PO-2383] lo stesso pantaloncino da seduti anche in infermeria e in fisioterapia (qui sotto l'eroe sul lettino): era rimasto il tubo di chi sta in piedi,
