@@ -1350,3 +1350,5 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Correzione** (src/12). Sotto il minimo di cadenza il passo laterale si accorcia (il resto del peso va alla posa ferma): piedi al massimo a 0,74 u e solo mentre si muove. Dal gol alla fine della scena la posa di guardia si spegne per i giocatori di movimento, i portieri restano com'erano.
 **Guardiano** `gambe-festa-3471` (film vero, due bracci sulla stessa scena, fino a cinque semi per il rosso del passo). Rosso `__CPM_NO_G3471`.
 **Limiti.** Una scena misurata (gi64) su cinque semi; non girati gate completo, partita-vera, telefono.
+
+**Nota memoria (giri 3470-3471).** memoria-938 è rosso sul ramo (430 MB alla terza partita, limite 400) e uguale sulla 7.999.793 senza queste modifiche (432 MB): resta viva una scena per ogni partita giocata. Non dipende da questi giri.
