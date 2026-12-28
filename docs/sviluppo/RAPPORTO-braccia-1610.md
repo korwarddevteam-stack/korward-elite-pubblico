@@ -1262,3 +1262,13 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Peso.** 4.887 triangoli per bambino in gioco, limite 5.000 (la prima stesura ne aveva 5.327 ed e' stata respinta da `bimbo-1109`: riscritto il taglio, soglia intatta).
 - **Guardiano** `npm run bimbo-coperto-3405` (4 s), rosso `__CPM_NO_G3405`: pantaloncini 0,01% contro 2,80%, braccio 0,00% contro 0,25%, fronte 0,01% contro 22,40% della sagoma.
 - **Girati verdi:** bimbo-1109 (tre bracci), bimbo-1108, ingresso-2149 (col banco carico il braccio rosso a volte non e' giudicato, da solo verde), viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356, mappa-unica, test:logic. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giri 3406 e 3407 · PO-3633 e PO-3634 — Controllo dell'ingresso affidabile, colletto dei bambini senza macchia
+
+- **3406.** `ingresso-2149` col banco carico finiva l'ingresso prima delle letture e usciva «rosso non giudicato» (visto tre volte in parallelo, sempre verde da solo). Ora il braccio rimasto con meno di 10 coppie si rigioca una volta, da solo, e lo scrive. I limiti non cambiano; ripetizione provata forzandola.
+- **3407, difetto.** Sotto il colletto dei bambini dell'ingresso e della parata c'era una macchia chiara, grigia sulle maglie nere.
+- **Causa.** Le normali della maglia leggera erano ancora quelle del modello intero, con le pieghe del colletto: in quel punto guardavano all'indietro e prendevano la luce di dietro.
+- **Correzione** (`_prepara3405`, src/16): normali ricalcolate sulla forma vera, una volta per modello, nessun triangolo in piu'. Rosso `__CPM_NO_G3407`.
+- **Guardiano:** prova N di `bimbo-coperto-3405`: scarto di luce fra colletto e petto 1,17% contro 39,19%, limite 10%.
+- **Misurato e lasciato:** il braccio libero del bambino in cammino resta sempre di lato (mano ad almeno 0,65 larghezze di spalla dal centro). La faccetta scura vicino al polso dei calciatori sta solo nel braccio usato da lontano (303 triangoli) e dalle telecamere del gioco non si distingue.
+- **Girati verdi:** bimbo-coperto-3405, ingresso-2149, bimbo-1108, viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356. **Non girati:** gate completo, partita-vera, sentinelle.

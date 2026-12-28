@@ -86814,6 +86814,9 @@ function _dentro3405(root,COP,SOT){const T=THREE,su=COP.test('MainShirt'),V=()=>
     {/* piu' di un dito sopra l'orlo la stoffa di sotto non si vede mai: via */const I=g.index.array,J=[];for(let t=0;t<I.length;t+=3)if(!(fondo[I[t]]&&fondo[I[t+1]]&&fondo[I[t+2]]))J.push(I[t],I[t+1],I[t+2]);g.setIndex(J);}
     P.needsUpdate=true;o.geometry=g;});return mossi;}
 function _prepara3405(pkgB){if(!_g3405())return;let lod=true;pkgB.scene.traverse(o=>{if(o.isMesh&&/Eyelash/.test([].concat(o.material).map(m=>m.name).join()))lod=false;});/* il modello intero, visto da vicino, ha le ciglia e la stoffa fitta: non ne ha bisogno */
+  /* [giro 3407 · PO-3634] LA MACCHIA SOTTO IL COLLETTO. Le normali della maglia leggera erano rimaste quelle del modello intero, con le pieghe del colletto: li' sotto guardavano all'indietro, prendevano la luce
+     di dietro e restava una macchia, grigia sulle maglie nere. Si ricalcolano sulla forma vera. Rosso window.__CPM_NO_G3407. */
+  if(lod&&!(typeof window!=='undefined'&&window.__CPM_NO_G3407))pkgB.scene.traverse(o=>{if(o.isMesh&&o.geometry.index&&/Shirt/.test([].concat(o.material).map(m=>m.name).join())){o.geometry=_sciolta2047(o.geometry);_normali2047(o.geometry);}});
   if(lod)pkgB.m3405=[_dentro3405(pkgB.scene,/Shirt/,/Shorts|Skin_Arm/),_dentro3405(pkgB.scene,/Shorts/,/Skin_Leg/)];}
 function _sottoVestiti1108(root,COP,SOT){COP=COP||/Shirt|Shorts/;SOT=SOT||/Skin_(Arm|Leg|Head)/;const T=THREE;root.updateMatrixWorld(true);const C=[],N=[];const v=new T.Vector3(),n=new T.Vector3();const nm=new T.Matrix3();
   root.traverse(o=>{if(!o.isMesh)return;const mn=[].concat(o.material).map(m=>m.name).join();if(!COP.test(mn))return;const P=o.geometry.attributes.position,Nn=o.geometry.attributes.normal;nm.getNormalMatrix(o.matrixWorld);
