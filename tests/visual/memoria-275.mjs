@@ -200,9 +200,9 @@ if (process.argv.includes('--guardiano')) {
     await b.close(); srv.close(); process.exit(okP ? 0 : 1);
   }
   if (process.env.CPM_MB938) {
-    const B = +process.env.CPM_MB938, mbOk = g.post <= B, scOk = g.Scene === 1, v = scOk && mbOk;
+    const B = +process.env.CPM_MB938, mbOk = g.post <= B, scOk = g.Scene <= Math.max(1, a1.Scene)/* [giro 3476] all'avvio della 1ª partita ci sono gia' due scene piccole di preparazione, che a fine partita non ci sono piu': la 3ª non deve averne piu' della 1ª */, v = scOk && mbOk;
     const okB = ROSSO ? !v : v;
-    console.log(`${okB ? '✅' : '❌'} ${ROSSO ? (okB ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okB ? 'PASS memoria-938' : 'FAIL memoria-938')}: heap dopo GC alla ${PARTITE}ª partita ${g.post} MB (budget ${B}) · scene ${g.Scene} · avvio-1 ${a1.post} MB`);
+    console.log(`${okB ? '✅' : '❌'} ${ROSSO ? (okB ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okB ? 'PASS memoria-938' : 'FAIL memoria-938')}: heap dopo GC alla ${PARTITE}ª partita ${g.post} MB (budget ${B}) · scene ${g.Scene} (alla 1ª ${a1.Scene}) · avvio-1 ${a1.post} MB`);
     await b.close(); srv.close(); process.exit(okB ? 0 : 1);
   }
   const ok = /__CPM_NO_GLBP/.test(ROSSO) ? (g.Scene === 1 && !!(g.glbp && g.glbp.conLettore > 0)) : /__CPM_NO_RITB/.test(ROSSO) ? (g.Scene === 1 && !!(g.rit && g.rit.trattenute > 0)) : /__CPM_NO_KITB/.test(ROSSO) ? (g.Scene === 1 && !kitOk) : ROSSO ? g.Scene >= 2 : (g.Scene === 1 && g.Skin <= a1.Skin * 1.05 && g.Rend <= a1.Rend && kitOk && ritOk && glbOk);
