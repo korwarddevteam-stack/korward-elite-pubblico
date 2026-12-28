@@ -17,3 +17,5 @@ Provato e scartato: contare anche il bacino oltre al tratto testa-piedi; piegare
 
 ## Seconda parte: chi va a prendere il pallone passa largo dal portiere
 Anche il raccoglitore del pallone viene spinto fuori quando passa a meno di 1,2 u dal portiere (prima 0,67-0,93 u, ora 1,20-1,25). Stesso rosso `__CPM_NO_G3365`; guardiani `intorno-portiere-2725` e `pallone-libero-2660`.
+
+**Trovato dalla prova completa:** coi corpi 3D non caricati la regola del 3365 leggeva una lista vuota e il disegno dava errore a ogni fotogramma. Corretto prima della pubblicazione.
