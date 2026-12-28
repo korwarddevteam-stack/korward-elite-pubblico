@@ -10916,18 +10916,26 @@ if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||"
 ======================================== */
 /* [giro 2560 · PO-2787] le tre riprese dell'arrivo: lo stadio, la maglia vista da dietro, il saluto. Le parole che stavano nei riquadri (contratto, mister,
    atmosfera) stanno qui, una per ripresa. `attesa`: firma e visite mediche passano prima, e due scene 3D insieme non si montano. */
-function ArrivoScena2560({club,contractType,player,attesa,onContinue}){
+function _g3544(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3544);}
+/* la scena in corso e' finita da sola ma la prossima si sta ancora montando: resta sull'ultima inquadratura, viva, al massimo 6 s. Un tocco qualunque passa subito avanti */
+function tieni3544(come,k,vai){if(come!=='tempo'||!_g3544()||statoScelta3437(k)!=='monta')return vai();const t0=performance.now();let iv=0;const via=()=>{clearInterval(iv);document.removeEventListener('click',via,true);vai();};
+  iv=setInterval(()=>{if(statoScelta3437(k)!=='monta'||performance.now()-t0>6000)via();},100);document.addEventListener('click',via,true);}
+function ArrivoScena2560({club,contractType,player,attesa,prepara,onContinue}){
   const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
-  useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),450);return()=>clearTimeout(t);},[attesa,su]);
+  /* [giro 3544 · PO-3771] `prepara`: la scena che copre questa e' l'ultima (le visite, o la firma se le visite non ci sono), e intanto lo stadio si monta di nascosto. Rosso window.__CPM_NO_G3544 */
+  useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),_PR3441.has('arrivoclub')?30:450);return()=>clearTimeout(t);},[attesa,su]);
+  useEffect(()=>{if(!prepara||su||!_g3544())return;const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai);},[!!prepara]);// eslint-disable-line
+  useEffect(()=>()=>buttaScena3441('arrivoclub'),[]);
   const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
   const V=VOCI2560[T.lv],i=T.seme,ult=b===2,stadio=getStadiumName(club),q=QUOTES2560[Math.abs(hashStr((club?.id||"x")+n))%QUOTES2560.length];
   const fine=()=>onContinue&&onContinue(T.id),R=[
     {t:"🎉 Ufficiale · "+(contractType||"Nuovo contratto"),n:club?.n||club?.name||"",s:`🏟️ ${stadio} · ${String(T.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} ${T.lv?"spettatori":"persone"}`},
     {t:V.m[i%3],n:"Numero "+T.arrivo.num,s:`💬 Il mister: «${q}»`},
     {t:V.t[(i>>>2)%3],n,s:V.g[(i>>>4)%V.g.length]}][b];
-  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"};
+  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"},fir=[club&&club.id,n,T.id,i,T.arrivo.num].join('|');
+  const palco=q=><PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={q} total={3} seed={Math.abs(i)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[n||"eroe"]}/>;
   return(<div data-cpm="arrivo2560" data-tema={T.id} data-lv={T.lv} style={{position:"fixed",inset:0,zIndex:9000,background:sf2756("#050810")}}>
-    {su&&<PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={b} total={3} seed={Math.abs(i)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[n||"eroe"]}/>}
+    {su&&<ScenaPronta3441 k="arrivoclub" firma={fir}>{palco(b)}</ScenaPronta3441>}
     <div style={{position:"absolute",left:0,right:0,top:0,display:"flex",justifyContent:"center",padding:"calc(env(safe-area-inset-top, 0px) + 44px) 18px 64px",background:"linear-gradient(180deg,rgba(5,8,16,0.74) 0%,rgba(5,8,16,0.6) 68%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}>{/* il velo segue l'altezza delle parole: col testo ingrandito resta sotto tutte */}
       <div key={b} data-cpm="arrivo2560-voce" style={{textAlign:"center",animation:"logoIn 0.45s ease-out",maxWidth:460,color:"#fff"}}>
         {b===0&&<div style={{display:"flex",justifyContent:"center",marginBottom:8}}><TeamBadge team={club} size={64}/></div>}
@@ -17217,7 +17225,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine,dietro=false}){const chiudiR=React.useRef(onFine);chiudiR.current=onFine;/* [giro 3538] */const die=React.useRef(dietro);die.current=dietro;/* [giro 3438] */
   useTema2696(imp&&!dietro?"vita":null);
-  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F();};
+  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F(come);};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA863;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_IMP3438={tApre:performance.now(),VL};}catch(_e){}/* [giro 3438] testimone solo banco: da quando il timer conta (come il 1213 dell'infermeria) */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(die.current&&!_presa3438('impegno')){lim=performance.now()+DURATA863;VL.ms=0;try{if(window.__CPM_IMP3438)window.__CPM_IMP3438.tApre=performance.now();}catch(_e){}}if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
   return(
@@ -17769,7 +17777,7 @@ function _fascia2441(T,scene,av,a1,a2,fuori,sacca){if(typeof window!=='undefined
 }catch(_e){try{console.warn('[CPM-2441]',_e&&_e.message);}catch(_ee){}return null;}}
 function InfermeriaScena1018({inf,player,onFine,dietro=false}){const chiudiR=React.useRef(onFine);chiudiR.current=onFine;/* [giro 3538] */const die=React.useRef(dietro);die.current=dietro;/* [giro 3438] */
   useTema2696(inf&&!dietro?"vita":null);
-  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F();};
+  const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F(come);};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1018;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_INF1213={tApre:performance.now(),VL,velo0:_veloMs1029(),velo:_veloMs1029};}catch(_e1213){}/* [giro 1213] testimone solo banco: da quando il timer conta e quanto velo ha saltato */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(die.current&&!_presa3438('infermeria')){lim=performance.now()+DURATA1018;VL.ms=0;try{if(window.__CPM_INF1213)window.__CPM_INF1213.tApre=performance.now();}catch(_e){}}if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!inf)return null;const club=inf.club||(player&&player.club)||null;
   const sotto=inf.tipo==="visita"?(club&&club.n?"Il primo giorno "+artClub1426(club.n,"a"):"Il primo giorno al club nuovo"):(inf.label?inf.label+" · il primo giorno di cure":"Il primo giorno di cure");
@@ -18618,7 +18626,7 @@ const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si
 function FirmaScena1019({firma,player,onFine}){
   useTema2696(firma?"presidente":null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
-  const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine();};
+  const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine(come);};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
   React.useEffect(()=>{if(fase!=='foto')return;const t=setTimeout(()=>chiudi('tempo'),DURATA1019-TEMPI1019.foto*1000);return ()=>clearTimeout(t);},[fase]);
   if(!firma)return null;
@@ -19509,7 +19517,7 @@ const _tit2943=()=>_F2794()?{fontFamily:"'Barlow Condensed',sans-serif",fontSize
    la prima: la scena spariva ma per il gioco restava aperta, e quelle dopo non si aprivano piu'. Chi chiude legge la chiusura di ADESSO. Rosso window.__CPM_NO_G3538 */
 function _fine3538(ref,vecchia){return typeof window!=='undefined'&&window.__CPM_NO_G3538?vecchia:ref.current;}
 function Velo2569({titolo,sopra=null,riga=null,durata=7000,attesa=null,onFine,children,fondo="#0d1220"}){const chiudiR=React.useRef(onFine);chiudiR.current=onFine;/* attesa() = true finche' la scena aspetta una scelta: il tempo non corre (giro 2808) */
-  const die=React.useContext(Dietro3437),dieR=React.useRef(die);dieR.current=die;/* [giro 3437] */const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=come;W.tFine=performance.now();}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F();};
+  const die=React.useContext(Dietro3437),dieR=React.useRef(die);dieR.current=die;/* [giro 3437] */const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=come;W.tFine=performance.now();}catch(_e){}const F=_fine3538(chiudiR,onFine);F&&F(come);};
   React.useEffect(()=>{const VL=_vl2055();const t0=performance.now();let lim=t0+durata;try{const W=window.__CPM_G2569W=window.__CPM_G2569W||{};W.fine=null;W.t0=t0;W.titolo=titolo;}catch(_e){}
     const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(dieR.current||(attesa&&attesa()))lim=performance.now()+durata;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);
   return(

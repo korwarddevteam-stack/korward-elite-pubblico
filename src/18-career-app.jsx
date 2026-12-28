@@ -1626,6 +1626,9 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(!t0){if(occupata||coda2569.current)return;t0=ora;prepara3438(k,d,player);}/* una scena alla volta */
       const st=corsa3437.current?'manca':statoScelta3437(k);if(st==='monta'&&ora-t0<25000)return;if(occupata||(modaleAperto256()&&!corsa3437.current))return;/* mai sopra una domanda che stai leggendo */visto=true;clearInterval(iv);setAttesa3438(null);mostra3438(k,d);},120);
     return()=>{clearInterval(iv);if(!visto)buttaScena3441(k);};},[attesa3438,screen==="match"||screen==="seasonEnd"]);// eslint-disable-line
+  /* [giro 3544 · PO-3771] le visite mediche dopo la firma del trasferimento si preparano mentre scorre la firma. Rosso __CPM_NO_G3544 */
+  const poi3544=screen==="clubPresentation"&&firma1019&&firma1019.poi||null;
+  useEffect(()=>{if(!poi3544||typeof _g3544!=='function'||!_g3544())return;return dopoVelo3441(()=>prepara3438('infermeria',poi3544,player));},[poi3544]);// eslint-disable-line
   /* [giro 3437 · PO-3664] la scena scelta si monta qui, DOPO gli effetti della scelta (il giocatore e' gia' quello nuovo). Se intanto parte la partita o finisce la stagione si smonta
      e va nella coda della regia (giro 2593): torna la settimana dopo. */
   useEffect(()=>{if(!attesa3437||typeof preparaScelta3437!=='function')return;const via=()=>!document.querySelector(SCENE1308)&&(preparaScelta3437(attesa3437,player),true);if(via())return;const iv=setInterval(()=>{if(via())clearInterval(iv);},200);/* mai due scene che caricano insieme */return()=>clearInterval(iv);},[attesa3437]);// eslint-disable-line
@@ -9385,9 +9388,9 @@ const getThisWeekMatchday=()=>{
 
   if(screen==="clubPresentation"&&presentationData)return(
     <div style={{width:"100%"}}>
-      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={()=>{const _poi=firma1019&&firma1019.poi;setFirma1019(null);if(_poi)setInf1018(_poi);}}/>}{/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
-      <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} player={player} attesa={!!(firma1019||infScena1018)} onContinue={(tema)=>{if(typeof tema==="string")setPlayer(p=>({...p,arrivi2560:[...(p.arrivi2560||[]),tema].slice(-4)}));/* [giro 2560] la prossima presentazione non ripete questa */setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
-      {infScena1018&&typeof InfermeriaScena1018==='function'&&<ScenaPronta3441 k="infermeria" firma={firma3438(infScena1018,player)}>{scena3438("infermeria",infScena1018,player,()=>setInf1018(null))}</ScenaPronta3441>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
+      {firma1019&&typeof FirmaScena1019==="function"&&<FirmaScena1019 firma={firma1019} player={player} onFine={(come)=>{const _poi=firma1019&&firma1019.poi;tieni3544(come,_poi?'infermeria':'arrivoclub',()=>{setFirma1019(null);if(_poi)setInf1018(_poi);});}}/>}{/* nello stesso aggiornamento: la presentazione sotto non si scopre fra le due scene */}{/* [giro 1019 · PO-1208] la firma nell'ufficio del presidente */}
+      <ClubPresentationScreen club={presentationData.club} contractType={presentationData.contractType} playerName={presentationData.playerName} player={player} attesa={!!(firma1019||infScena1018)} prepara={!!(infScena1018||(firma1019&&!firma1019.poi))} onContinue={(tema)=>{if(typeof tema==="string")setPlayer(p=>({...p,arrivi2560:[...(p.arrivi2560||[]),tema].slice(-4)}));/* [giro 2560] la prossima presentazione non ripete questa */setPresentationData(null);setScreen("dashboard");setTab("dashboard");}}/>
+      {infScena1018&&typeof InfermeriaScena1018==='function'&&<ScenaPronta3441 k="infermeria" firma={firma3438(infScena1018,player)}>{scena3438("infermeria",infScena1018,player,(come)=>tieni3544(come,'arrivoclub',()=>setInf1018(null)))}</ScenaPronta3441>}{/* [giro 1018 · PO-1207] firmato: le visite mediche sopra la presentazione, che resta sotto e riparte quando la scena finisce o tocchi «Salta» */}
     </div>
   );
 
