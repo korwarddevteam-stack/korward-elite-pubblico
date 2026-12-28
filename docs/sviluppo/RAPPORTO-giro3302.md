@@ -27,7 +27,10 @@ Trovati rifacendo i controlli rossi sul 3D in partita.
 | festa-corsa-2749 | in quelle partite l'eroe festeggia vicino | aggiunti due gol forzati con la scivolata (hanno mostrato il difetto 3302) |
 | inseguimento-1495, scivolata-1497 | partite dove il caso non capita piu' (non giudicati) | scene forzate, circa un minuto invece di dieci |
 | arbitro-braccio-2324 | il rosso era coperto dal giro 3268 | spento anche quello |
+| duello-davanti-2495 | il caso capita in una corsa su due | il banco lo provoca (`__CPM_OST2495`): verde 0 fotogrammi coperti, rosso 14 |
+| pressing-fermo-2690 | il caso capita in una corsa su quattro | il banco lo provoca (`__CPM_OST2690`): peso delle gambe 0,00 contro 0,95 |
+
+I due ganci valgono solo sotto `?cpmtest=1`: in partita non cambia niente.
 
 ## Aperti
-- duello-davanti-2495 e pressing-fermo-2690: il caso capita solo in alcune corse, le prove vanno rese ripetibili.
 - dribbling-226 (finta nel vuoto su gi21 e gi3), camera-252, piede-598: area dell'eroe. portiere-223, parata-100, portiere-1232, piedi-portiere-2029, intorno-portiere-2725: portieri. gigante-212, spazio-296, ritiro-1774, ritmo-2051: fuori dal 3D in partita.
