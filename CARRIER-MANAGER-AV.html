@@ -24708,7 +24708,7 @@ function _lenta2317(base,K,lato){if(!base||(typeof window!=='undefined'&&window.
   const D=base.duration,NF=Math.max(2,Math.round(D*30)+1),T=[];for(let i=0;i<NF;i++)T.push(Math.min(D,i/30));
   const tr=base.tracks.map(t=>{const f=t.createInterpolant(),v=[];T.forEach(x=>{const r=f.evaluate(Math.min(D,off+x*0.42));for(let j=0;j<r.length;j++)v.push(r[j]);});return new t.constructor(t.name,T.slice(),v);});
   return base[c0]=new THREE.AnimationClip(base.name,D,tr);}
-function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(base,K,lato);/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
+function _sterzata570v(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(base,K,lato);/* [giro 572] la tabella delle chiavi e' un parametro: il doppio passo passa CHIAVI572 */
   if(!base||!root)return null;const B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});
   /* [giro 1347 PO-1574] il corpo di riserva («regular») chiama la testa «Head»: senza questo nessun gesto costruito qui nasceva su di lui
      (scambio di maglia, esultanze: stava fermo nella sua idle). La riga «head» delle tabelle vale per «Head». Rosso __CPM_NO_G1347B. */
@@ -24741,6 +24741,49 @@ function _sterzata570(base,root,lato,nome,K){try{K=K||CHIAVI570;base=_lenta2317(
   try{(window.__CPM_G570C=window.__CPM_G570C||{})[c.name]={fotogrammi:NF,ossa:Object.keys(out).length,durata:+D.toFixed(3)};}catch(_e){}
   return c;}catch(e){try{(window.__CPM_G570C=window.__CPM_G570C||{}).errore=String(e&&e.message||e);}catch(_e){}return null;}}
 /* STERZATA570-FINE */
+/* [giro 3320 · PO-3547, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] I GESTI COSTRUITI SI CALCOLANO UNA VOLTA SOLA.
+   Misurato (profilo del velo «Si entra in campo», percorso vero, gioco riaperto, CPU 8x): sotto il velo la formazione spende 4,9 s a costruire
+   i gesti dai fotogrammi chiave (finte, esultanze, difesa), e 2,7 s di questi sono _sterzata570, rifatta a ogni apertura del gioco perche' il
+   risultato viveva solo in memoria. Ora la clip costruita si conserva sul telefono (cpm-gesti3320: le piste create, tempi e valori cosi'
+   come sono, senza arrotondare; al massimo 2 MB) e alla riapertura si rilegge invece di ricalcolarla. Chiave: versione del gioco, nome, lato, impronta bit per bit della clip di
+   partenza, della tabella delle chiavi e delle ossa del corpo (nomi, genitori, posa), interruttori accesi. Rosso __CPM_NO_G3320.
+   Testimone __CPM_W3320 {calcolate, riprese, scritte, ms di calcolo, msr di ripresa, msm di preparazione per il disco; con imp=[] anche l'impronta di ogni clip, calcolata e ripresa}. */
+const _M3320={ram:new Map(),kb:0,TETTO:2048,CAP:240,db:null,su:null,coda:[],vivo:false,ic:(typeof WeakMap!=='undefined')?new WeakMap():null,ik:(typeof WeakMap!=='undefined')?new WeakMap():null,fl:null,flT:0},_W3320={calcolate:0,riprese:0,scritte:0,ms:0,msr:0,msm:0,kb:0,imp:null};try{if(typeof window!=='undefined')window.__CPM_W3320=_W3320;}catch(_e){}
+function _g3320(){try{return typeof window!=='undefined'&&!window.__CPM_NO_G3320&&typeof indexedDB!=='undefined'&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_DISCO3320);}catch(_e){return false;}}/* sul banco (?cpmtest=1) si accende a richiesta, come gli abiti del 3034 */
+function _h3320(h,A){const U=A.byteLength%4===0&&A.byteOffset%4===0?new Uint32Array(A.buffer,A.byteOffset,A.byteLength>>2):new Uint8Array(A.buffer,A.byteOffset,A.byteLength);let a=h[0],b=h[1];for(let i=0;i<U.length;i++){a=Math.imul(a^U[i],0x01000193);b=Math.imul(b^U[i],0x85ebca6b);b^=b>>>13;}h[0]=Math.imul(a^U.length,0x01000193);h[1]=b;}
+function _hs3320(h,str){str=String(str);let a=h[0],b=h[1];for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,0x01000193);b=Math.imul(b^c,0x85ebca6b);b^=b>>>13;}h[0]=Math.imul(a^0xff,0x01000193);h[1]=b;}
+function _fine3320(h){return (h[0]>>>0).toString(36)+(h[1]>>>0).toString(36);}
+const _IP3320=[2300,2301,2302];/* discreta, lineare, morbida: le sole che si possono rifare dai numeri */
+function _impClip3320(c){const M=_M3320;let v=M.ic&&M.ic.get(c);if(v)return v;const h=[0x811c9dc5,0x9e3779b9];_hs3320(h,c.name);_h3320(h,new Float64Array([c.duration,c.blendMode|0]));
+  for(const t of c.tracks){const ip=t.getInterpolation&&t.getInterpolation();if(_IP3320.indexOf(ip)<0||!(t.times instanceof Float32Array)||!(t.values instanceof Float32Array))return null;_hs3320(h,t.name+'|'+t.ValueTypeName+'|'+ip);_h3320(h,t.times);_h3320(h,t.values);}
+  v=_fine3320(h);if(M.ic)M.ic.set(c,v);return v;}
+function _impK3320(K){const M=_M3320;let v=M.ik&&M.ik.get(K);if(v)return v;const h=[0x811c9dc5,0x9e3779b9];_hs3320(h,JSON.stringify(K));v=_fine3320(h);if(M.ik)M.ik.set(K,v);return v;}
+function _impOssa3320(root){const h=[0x811c9dc5,0x9e3779b9],B={},N=[];root.traverse(o=>{if(o.isBone&&!B[o.name]){B[o.name]=o;N.push(o);}});
+  for(const o of N){_hs3320(h,o.name+'<'+(o.parent&&o.parent.isBone?o.parent.name:''));_h3320(h,new Float64Array([o.quaternion.x,o.quaternion.y,o.quaternion.z,o.quaternion.w,o.position.x,o.position.y,o.position.z]));}return _fine3320(h);}
+function _fl3320(){const M=_M3320,n=performance.now();if(M.fl!==null&&n-M.flT<500)return M.fl;let fl='';for(const k of Object.keys(window))if(/^__CPM_NO_/.test(k)&&window[k])fl+=k;M.fl=fl;M.flT=n;return fl;}
+function _chiave3320(base,root,lato,nome,K){try{if(!_g3320()||!base||!root||!base.tracks)return null;const hb=_impClip3320(base);if(!hb)return null;return [GAME_VERSION,nome||'',lato,hb,_impK3320(K||CHIAVI570),_impOssa3320(root),_fl3320()].join('|');}catch(_e){return null;}}
+const _TIPI3320={quaternion:'QuaternionKeyframeTrack',vector:'VectorKeyframeTrack',number:'NumberKeyframeTrack',color:'ColorKeyframeTrack'};
+function _apri3320(){const M=_M3320;if(M.su)return M.su;M.su=new Promise(ok=>{try{if(typeof indexedDB==='undefined'){ok(0);return;}const q=indexedDB.open('cpm-gesti3320',1);q.onupgradeneeded=()=>{q.result.createObjectStore('clip',{keyPath:'k'}).createIndex('t','t');};q.onerror=q.onblocked=()=>ok(0);
+    q.onsuccess=()=>{const db=M.db=q.result;try{const st=db.transaction('clip','readwrite').objectStore('clip'),r=st.getAll();r.onerror=()=>ok(0);/* tutte in una lettura sola: col cursore, a telefono lento, le prime partite arrivavano prima delle ultime clip */
+      r.onsuccess=()=>{const L=(r.result||[]).sort((x,y)=>y.t-x.t);let n=0;for(const v of L){if(++n>M.CAP||!v.k.startsWith(GAME_VERSION+'|')){try{st.delete(v.k);}catch(_e){}continue;}if(!M.ram.has(v.k)&&M.kb+v.kb<=M.TETTO){M.ram.set(v.k,v);M.kb+=v.kb;}}_W3320.kb=M.kb;_W3320.pronto=Math.round(performance.now());ok(n);};}catch(_e){ok(0);}};}catch(_e){ok(0);}});return M.su;}
+/* Si conservano solo le piste che la funzione crea (le ossa mosse dalla tabella): le altre sono copie della clip di partenza rallentata
+   (_lenta2317), che si rifa' in memoria come prima. Prima di scrivere, la clip si ricostruisce dal riassunto e si confronta bit per bit
+   con quella calcolata: se non coincide non si conserva. */
+function _rifai3320(v,base,K,lato){const b2=_lenta2317(base,K||CHIAVI570,lato),via=new Set(v.tr.map(x=>x[0]));const tr=b2.tracks.filter(t=>!via.has(t.name)).map(t=>t.clone());
+  for(const [nm,ty,ip,T,V] of v.tr){const t=new THREE[_TIPI3320[ty]](nm,T.slice(),V.slice());if(t.getInterpolation()!==ip)t.setInterpolation(ip);tr.push(t);}return new THREE.AnimationClip(v.n,v.d,tr,v.b);}
+function _prendi3320(k,base,K,lato){try{const v=_M3320.ram.get(k);if(!v)return null;const t0=performance.now(),c=_rifai3320(v,base,K,lato);_W3320.riprese++;_W3320.msr+=performance.now()-t0;try{(window.__CPM_G570C=window.__CPM_G570C||{})[c.name]=Object.assign({},v.m);}catch(_e){}try{if(_W3320.imp)_W3320.imp.push(['r',k,_impClip3320(c)]);}catch(_e){}
+    if(!v.toccata){v.toccata=1;try{if(_M3320.db)_M3320.db.transaction('clip','readwrite').objectStore('clip').put(Object.assign({},v,{t:Date.now()}));}catch(_e){}}return c;}catch(_e){return null;}}
+function _metti3320(k,c,base,K,lato){const M=_M3320;_W3320.calcolate++;M.coda.push([k,c,base,K,lato]);if(M.vivo)return;M.vivo=true;/* il riassunto, la verifica e il disco a partita avviata, una clip ogni 60 ms */
+  const giro=()=>{const e=M.coda.shift();if(!e){M.vivo=false;return;}const v=_riassunto3320(...e);if(!v){setTimeout(giro,60);return;}
+    if(M.ram.has(v.k))M.kb-=M.ram.get(v.k).kb;M.ram.set(v.k,v);M.kb+=v.kb;for(const [q,w] of M.ram){if(M.kb<=M.TETTO)break;M.ram.delete(q);M.kb-=w.kb;}_W3320.kb=M.kb;
+    _apri3320().then(()=>{try{if(M.db){const tr=M.db.transaction('clip','readwrite');tr.objectStore('clip').put(v);tr.oncomplete=()=>{_W3320.scritte++;};}}catch(_e){}setTimeout(giro,60);});};setTimeout(giro,4000);}
+function _riassunto3320(k,c,base,K,lato){try{const hc=_impClip3320(c);if(hc===null){_W3320.scarte=(_W3320.scarte|0)+1;return null;}const b2=_lenta2317(base,K||CHIAVI570,lato);
+    let i=0;for(const t of b2.tracks){const q=c.tracks[i];if(q&&q.name===t.name&&q.values.length===t.values.length&&q.times.length===t.times.length)i++;}/* le copie della partenza vengono prima, nello stesso ordine */
+    let kb=0;const tr=c.tracks.slice(i).map(t=>{kb+=t.times.byteLength+t.values.byteLength;return [t.name,t.ValueTypeName,t.getInterpolation(),t.times.slice(),t.values.slice()];});if(tr.some(x=>!_TIPI3320[x[1]])){_W3320.scarte=(_W3320.scarte|0)+1;return null;}
+    const v={k,n:c.name,d:c.duration,b:c.blendMode,tr,kb:Math.ceil(kb/1024),t:Date.now()};if(_impClip3320(_rifai3320(v,base,K,lato))!==hc){_W3320.scarte=(_W3320.scarte|0)+1;return null;}
+    try{if(_W3320.imp)_W3320.imp.push(['d',k,hc]);}catch(_e){}v.m=(()=>{try{return Object.assign({},(window.__CPM_G570C||{})[c.name]);}catch(_e){return {};}})();return v;}catch(_e){return null;}}
+function _sterzata570(base,root,lato,nome,K){if(!_W3320.primo)_W3320.primo=Math.round(performance.now());const k=_chiave3320(base,root,lato,nome,K);if(k){const c=_prendi3320(k,base,K,lato);if(c)return c;}const t0=performance.now(),c=_sterzata570v(base,root,lato,nome,K);_W3320.ms+=performance.now()-t0;if(k&&c){const t1=performance.now();_metti3320(k,c,base,K,lato);_W3320.msm+=performance.now()-t1;}return c;}
+try{if(_g3320())setTimeout(_apri3320,2500);}catch(_e){}
 /* DOPPIOPASSO572-INIZIO */
 /* [giro 572 PO-505 — IL DOPPIO PASSO FATTO DA NOI, decisione PO 18/11 07:10: «Fatta da noi», doppio passo a fotogrammi chiave]
    Il doppio passo montava `change-direction` (giro 226: un giro su se stessi di 179 gradi), lo stesso gesto di rientro e finta.
