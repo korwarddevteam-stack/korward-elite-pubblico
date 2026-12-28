@@ -21714,6 +21714,10 @@ function sala3504(p,K){return <StaffStage2576 tipo="riunione" liv={K.d.liv} club
 function preparaRiu3504(p,q){if((typeof window!=='undefined'&&window.__CPM_NO_G3504)||!_scena876())return false;const K=pacchetto3504(p,q);if(!preparaScena3441('riunione',sala3504(p,K),K.f,'bottom:auto;top:64px;height:62%;'))return false;_RIU3504=K;return true;}
 /* vero se la sala va (ri)montata adesso: nessun'altra scena in attesa, e quella pronta non e' gia' questa */
 function serveRiu3504(p,q){if(typeof window!=='undefined'&&window.__CPM_NO_G3504)return false;for(const [k,P] of _PR3441)if(!P.preso&&(k!=='riunione'||P.firma===firmaRiu3504(p,q)))return false;return true;}
+/* [giro 3534 · PO-3761] nella settimana del big match la riunione si apre da sola sulla Home: aspetta di essere pronta, mentre si continua a giocare. Sul banco solo se il guardiano lo chiede
+   (__CPM_ATT3534): le altre sonde aprono la riunione subito. Rosso window.__CPM_NO_G3534 */
+const _g3534=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3534||window.__CPM_NO_G3504))&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST||!!(typeof window!=='undefined'&&window.__CPM_ATT3534))&&_g3441()&&_scena876();
+function prontaRiu3534(p,q){const P=_PR3441.get('riunione'),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.riunione;return !!(P&&!P.preso&&P.firma===firmaRiu3504(p,q)&&W&&W.pronta);}
 function buttaRiu3504(){_RIU3504=null;buttaScena3441('riunione');}
 function Riunione2789({dati,player,onFine}){const D=React.useRef(null),K=React.useRef(null);if(!D.current){const q=typeof dati==='function'?dati():dati;K.current=pacchetto3504(player,q);K.current.usato=true;D.current=K.current.d;}
   const d=D.current,[passo,setPasso]=React.useState(0),fatto=React.useRef(false),t3=_scena876(),P=d.passi[passo],ult=passo===d.passi.length-1;

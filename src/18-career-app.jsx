@@ -2620,7 +2620,7 @@ const getThisWeekMatchday=()=>{
     /* [giro 2789 · PO-3016] la riunione tecnica prima delle partite importanti (motivo2789, src/16): una volta per partita, al posto del discorso
        del mister. Alla chiusura si riparte da qui con le stesse scelte, come la vigilia qui sopra; la chiave vista sta anche nel ref. */
     const _k2789=chiave2789(player,md),_vista2789=_g2789()&&(fatta2789(player,md)||riun2789Ref.current===_k2789);
-    if(_g2789()&&!_vista2789){const _m2789=motivo2789(player,md);if(_m2789){riun2789Ref.current=_k2789;const _m903=modo903Ref.current,_s166=soloHL166Ref.current;
+    if(_g2789()&&!_vista2789){const _m2789=motivo2789(player,md)||(_daLeggere876?{tipo:'big',etichetta:"Big match"}:null);if(_m2789){riun2789Ref.current=_k2789;const _m903=modo903Ref.current,_s166=soloHL166Ref.current;
       setRiun2789({md,opp,motivo:_m2789,poi:()=>{modoChiesto903Ref.current=_m903;soloChiesta166Ref.current=_s166;startMatch();}});return;}}
     // Sprint 24A + 25C: pre-match speech based on match weight + captain status
     const mw=calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1);
@@ -3442,10 +3442,21 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!riuK3504)return;let v0=()=>{};const vai=()=>{const R=riu3504Ref.current;try{if(!R||!R(true))return;}catch(_e){return;}v0();v0=dopoVelo3441(()=>{const Q=riu3504Ref.current;if(Q)Q(false);});};
     vai();const iv=setInterval(vai,8000);/* un'altra scena puo' averne preso il posto, o l'allenamento ha cambiato i dati */return()=>{clearInterval(iv);v0();};},[riuK3504]);// eslint-disable-line
   useEffect(()=>{if(screen!=="dashboard"&&!riun2789&&typeof buttaRiu3504==='function')buttaRiu3504();},[screen]);// eslint-disable-line
+  /* [giro 3534 · PO-3761] il big match col compito del mister: la riunione che si apre da sola aspetta che la sala sia pronta (al massimo 45 s), intanto la Home resta tua. Chi tocca «Gioca» prima
+     la trova li', col suo compito. Rosso __CPM_NO_G3534 */
+  const _daLeggere876=player.compito876&&!player.compito876.visto&&player.compito876.s===(player.season||1)&&player.compito876.w===(player.week||1);
+  const _dati3534=(md,opp)=>dati2789(player,md,opp,motivo2789(player,md)||{tipo:'big',etichetta:"Big match"},player.compito876);
+  const com3534=(()=>{try{if(!_daLeggere876||screen!=="dashboard"||riun2789||!_on876()||!_g2789())return null;const md=getThisWeekMatchday(),opp=md&&CLUBS.find(c=>c.id===md.opponentId);return opp?{md,opp,k:chiave2789(player,md)}:null;}catch(_e){return null;}})();
+  const[ok3534,setOk3534]=useState('');const com3534Ref=useRef(null);com3534Ref.current=com3534&&{q:()=>_dati3534(com3534.md,com3534.opp),p:player};const comK3534=com3534?com3534.k:'';
+  useEffect(()=>{if(!comK3534)return;if(typeof _g3534!=='function'||!_g3534()){setOk3534(comK3534);return;}
+    const t0=performance.now();let v0=null,iv=0;const apri=()=>{clearInterval(iv);if(v0)v0();setOk3534(comK3534);};
+    iv=setInterval(()=>{const C=com3534Ref.current;if(!C)return;try{const q=C.q();if(performance.now()-t0>45000||prontaRiu3534(C.p,q))return apri();
+      if(!v0&&serveRiu3504(C.p,q))v0=dopoVelo3441(()=>{v0=null;const Z=com3534Ref.current;if(Z&&!preparaRiu3504(Z.p,Z.q()))apri();});}catch(_e){apri();}},500);
+    return()=>{clearInterval(iv);if(v0)v0();};},[comK3534]);// eslint-disable-line
   /* [giro 3505 · PO-3732] la conferenza prima della partita (o la presentazione al club nuovo): la sala stampa si prepara nella Home; se prima c'e' la riunione tecnica, mentre il mister parla.
      Rosso __CPM_NO_G3505 */
   const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
-  sta3505Ref.current=()=>{try{if(riu3504||interviewModal||player.injured||player.isSuspended)return null;const md=getThisWeekMatchday();if(!md||md.type==="national")return null;
+  sta3505Ref.current=()=>{try{if(riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured||player.isSuspended)return null;const md=getThisWeekMatchday();if(!md||md.type==="national")return null;
     const opp=/^euro/.test(md.type||"")?(md.opponentData||CLUBS.find(c=>c.id===md.opponentId)||CLUBS.find(c=>c.n===md.opponentName)):avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return null;
     if(!(typeof window!=='undefined'&&window.__CPM_NO_PRES214)&&presentazioneView(player))return ()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null});
     if(player.tutorialDone!==true||!_g3235()||calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1)<7)return null;
@@ -10606,10 +10617,12 @@ const getThisWeekMatchday=()=>{
         &&!(transferOffer||richiamo198||svinc198||negoModal||weekLiveModal||interviewModal||monthlyReviewModal||careerMomentModal||agentIntro||coachModal||showMatchPrompt)&&!_att354()&&(
         (()=>{const _ok876=()=>setPlayer(p=>p.compito876?{...p,compito876:{...p.compito876,visto:true}}:p),md=_g2789()?getThisWeekMatchday():null,opp=md&&(CLUBS.find(c=>c.id===md.opponentId)||null);
           /* [giro 2789 · PO-3016] il big match di campionato: la riunione tecnica prende il posto del mister a bordo campo, col suo stesso compito */
-          if(md&&opp)return <Riunione2789 dati={()=>dati2789(player,md,opp,motivo2789(player,md)||{tipo:'big',etichetta:"Big match"},player.compito876)} player={player} onFine={r=>{_ok876();segnaRiun2789(md,r);}}/>;
+          if(md&&opp&&(riun2789||ok3534!==chiave2789(player,md)))return null;/* [giro 3534] non e' ancora pronta, o si sta gia' vedendo da «Gioca» */
+          if(!md&&_g2789()&&typeof _g3534==='function'&&_g3534())return null;/* la partita e' gia' passata: il compito non ha piu' senso */
+          if(md&&opp)return <Riunione2789 dati={()=>_dati3534(md,opp)} player={player} onFine={r=>{_ok876();segnaRiun2789(md,r);}}/>;
           return <BordoCampo876 compito={player.compito876} club={player.club} coachName={player.coach?.name||"mister"} onOk={_ok876}/>;})()
       )}
-      {riun2789&&<Riunione2789 dati={()=>dati2789(riun2789.player||player,riun2789.md,riun2789.opp,riun2789.motivo,null)} player={riun2789.player||player} onFine={r=>{const q=riun2789;setRiun2789(null);segnaRiun2789(q.md,r);q.poi();}}/>}
+      {riun2789&&<Riunione2789 dati={()=>dati2789(riun2789.player||player,riun2789.md,riun2789.opp,riun2789.motivo,_daLeggere876&&!riun2789.player?player.compito876:null)} player={riun2789.player||player} onFine={r=>{const q=riun2789;setRiun2789(null);if(!q.player)setPlayer(p=>p.compito876&&!p.compito876.visto?{...p,compito876:{...p.compito876,visto:true}}:p);/* [giro 3534] il compito si e' letto qui */segnaRiun2789(q.md,r);q.poi();}}/>}
       {/* == Coach Dialogue Modal == */}
       {coachModal&&!coachModal.chosen&&!_att354()&&(
         <UfficioColloquio862 tema={ufficio862("mister",coachModal)} club={player.club} coachName={player.coach?.name||"mister"} width={420}>{/* [giro 862 · PO-976] i colloqui importanti nell'ufficio del mister; gli altri nella Modal standard (7.993.0) */}
