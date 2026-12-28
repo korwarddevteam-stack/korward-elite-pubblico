@@ -698,7 +698,7 @@ const AudioMgr=(function(){
   /* [giro 430] il video intro suona A sopra qualunque schermata (riascolto dalla home o dalle Opzioni); alla chiusura torna la scena di prima */
   function intro(on){on=!!on;if(!_g430On()||on===_intro430)return;_intro430=on;if(SILENT()||!ready||inMatch)return;if(on){_mus23('intro');ambienceStop();}else scene(_curPhase);}
   if(typeof window!=='undefined')window.__CPM_FINE3516=()=>({cer:_cer161,mus:musScene});/* [giro 3516] testimone */
-  function _cerStart161(){if(!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
+  function _cerStart161(){if(_cor22||!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
   // [giro 161] la cerimonia accende il suo brano all'ingresso e lo spegne in dissolvenza all'uscita (CareerApp, un solo effetto)
   function ceremony(k,brano){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;_br2562=v?(brano||null):null;
     _scegli96();if(SILENT()||!_g161On()||!ready)return;
@@ -707,7 +707,10 @@ const AudioMgr=(function(){
      esultanze (file gia' nel gioco, CC0). Bus 'crowd': valgono cursore Pubblico, muto e pausa. I file si caricano all'ingresso e si liberano all'uscita.
      L'ordine dipende dal club, nessun Math.random. Testimone __CPM_CORTEO2757. Rosso window.__CPM_NO_G2757. */
   const cor57={on:false,gen:0,g:null,vivi:[],t:null,log:[]},FILE57={letto:['sfx/crowd/letto-1',0.14],coro0:['sfx/tifo/coro-1',0.20],coro1:['sfx/tifo/coro-2',0.20],coro2:['sfx/tifo/coro-3',0.20],mani:['sfx/crowd/applausi-1',0.17],urlo:['sfx/crowd/esulta-1',0.17]};
-  function corteo2757(on,id){if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
+  /* [giro 3522 · PO-3749] SUL PULLMAN SCOPERTO SI BALLA: finche' c'e' la parata il brano delle premiazioni lascia il posto a «Notte», e torna quando si scende.
+     Rosso window.__CPM_NO_G3522 (anche festa nello spogliatoio, palestra ed estate tornano alle musiche di prima). */
+  let _cor22=false;function _corteo22(on){on=!!on&&_g3522On()&&_g3513On();if(on===_cor22)return;_cor22=on;if(on&&mus&&String(musScene).indexOf('cer:')===0)musicStop(true);tema('corteo',on);if(!on)_cerStart161();}
+  function corteo2757(on,id){_corteo22(on);if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
       if(g)try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.25);setTimeout(()=>{V.forEach(s=>{try{s.stop();s.disconnect();}catch(_e){}});try{g.disconnect();}catch(_e){}},1300);}catch(_e){}return;}
     if(cor57.on||(typeof window!=='undefined'&&window.__CPM_NO_G2757)||SILENT())return;const G=++cor57.gen,B={};let prox=0,n=0;Object.assign(cor57,{on:true,log:[],vivi:[]});const seme=hashStr('corteo2757|'+id)>>>0;
     const parti=(k,t,ciclo)=>{const b=B[k];if(!b||!cor57.g)return 0;const s=ctx.createBufferSource(),a=ctx.createGain();s.buffer=b;s.loop=!!ciclo;a.gain.value=FILE57[k][1];s.connect(a);a.connect(cor57.g);s.start(t);cor57.vivi.push(s);cor57.log.push([k,+t.toFixed(2)]);
@@ -734,12 +737,12 @@ const AudioMgr=(function(){
   //   «altri», mai usato) in loop sul bus della musica, caricato SOLO alla prima festa (800 KB: non entra nel precaricamento di _load149).
   //   Indipendente dalla musica di scena (mus/musScene): la festa si apre col fischio gia' dato, dentro la partita, e si spegne in
   //   dissolvenza alla fine della scena. Rispetta muto, cursore Musica e SILENT. Testimone __CPM_FES882A. Rosso window.__CPM_NO_G882: muta.
-  const FES882='music/menu/429-b-elettronica';const _fes882={on:false,buf:null,src:null,g:null,n:0,chieste:0};
+  const FES882='music/menu/429-b-elettronica',FES22='music/temi/2696-bonghi';/* [giro 3522] «Notte», a turno con «Virtual Rush»: la prima festa e' sua; si libera a fine scena */const _fes882={on:false,buf:null,src:null,g:null,n:0,chieste:0};
   function festa882(on){try{const W=(typeof window!=='undefined')?window:{};W.__CPM_FES882A=_fes882;if(W.__CPM_NO_G882)return;
-    if(on){_fes882.chieste++;_fes882.on=true;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
-      const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(0.5,now(),0.25);
+    if(on){_fes882.chieste++;_fes882.on=true;if(!_fes882.src)_fes882.f=_g3522On()&&_fes882.n%2===0?FES22:FES882;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
+      const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(_fes882.f===FES22?0.57:0.5,now(),0.25);
         const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;};
-      if(_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+FES882+'.ogg',A149+FES882+'.mp3'],0,b=>{_fes882.buf=b;go(b);});}
+      const F=_fes882.f;if(F===FES882&&_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+F+'.ogg',A149+F+'.mp3'],0,b=>{if(F===FES882)_fes882.buf=b;if(F===_fes882.f)go(b);});}
     else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}_scegli96();}catch(_e){}}
   // [giro 1010 — PO-476] L'INNO A CENTROCAMPO ha la sua musica: «Aeitian National Anthem» (Spring, CC0, opengameart.org), tagliato ai primi 9 s
   //   con dissolvenza (tools: ffmpeg, riga in LICENZE.json «altri» e in docs/governo/CREDITI-fonti.md). Parte quando la scena 3D alza
@@ -769,16 +772,16 @@ const AudioMgr=(function(){
   /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
      secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
   const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
-    sfida:['sfida','vigilia-c'],addio:['vittoria-b']};let _ult96={},_nult96=0;
+    sfida:['sfida','vigilia-c'],addio:['vittoria-b'],/* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
   const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
     if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
-  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1}};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1},estate:{g:0.38,loop:true,n:1},bonghi:{g:0.38,loop:true,n:1},corteo:{g:0.55,loop:true,n:1}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
   function _scegli96(){try{let k=_t96.pila.length?_t96.pila[_t96.pila.length-1]:null;
-    if(_fes882.on||_cer161||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
+    if(_fes882.on||(_cer161&&!_cor22)||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
     if(k===_t96.ora)return;_spegni96();if(!k||_t96.finito[k]||SILENT()||!ready||!ctx||!cfg.on.music)return;
     const D=T96[k],gen=_t96.gen,F=_file96(k);_t96.ora=k;_t96.file=F;
     _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
@@ -1123,6 +1126,7 @@ const AudioMgr=(function(){
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
 /* [giro 2696] il tema di una scena: parte quando la scena si apre, si spegne quando si chiude */
+const _g3522On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3522);/* [giro 3522] */
 function useTema2696(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.tema(k,true);}catch(_e){}return()=>{try{AudioMgr.tema(k,false);}catch(_e){}};},[k]);}
 /* [giro 3494] l'ambiente di una scena: comincia quando la scena si apre, finisce quando si chiude */
 function useAmbiente3494(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.ambiente(k,true);}catch(_e){}return()=>{try{AudioMgr.ambiente(k,false);}catch(_e){}};},[k]);}
