@@ -16,7 +16,7 @@ const srv = await startServer(), port = srv.address().port, b = await launchBrow
 for (const braccio of ['buono', 'lento', 'rosso']) {
   const { ctx, page } = await apriBancoV2(b, port, { k: 't412', w: 412, h: 915, touch: true }, { errs });
   R[braccio] = await page.evaluate(async ([FIG, braccio]) => {
-    window.__CPM_GLB = true; window.__CPM_BASSO3046 = 1; window.__CPM_DISCO502 = 1; if (braccio === 'rosso') window.__CPM_NO_G3046 = 1;
+    window.__CPM_GLB = true; window.__CPM_BASSO3046 = 1; window.__CPM_DISCO502 = 1; window.__CPM_NO_G3396 = 1;/* [giro 3396] si prova la strada di riserva: il telefono che prepara il volto da se' */ if (braccio === 'rosso') window.__CPM_NO_G3046 = 1;
     BASSO3046.soglia = braccio === 'buono' ? 1e9 : 1;
     const media = R => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.drawImage(R.tex.image, 0, 0, 32, 32); return Array.from(g.getImageData(0, 0, 32, 32).data); };
     const giro = async (fase, scritte) => { window.__CPM_FASE496 = fase; const P = _PRE502, S = TESTE470; for (const f of FIG) { delete P.stato[f.n]; delete S.rit[f.n]; } P.chiesti = P.pronti = 0;
