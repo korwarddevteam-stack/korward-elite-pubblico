@@ -7212,7 +7212,10 @@ let _N3397=0;
 function _senza3397(av,ruolo,chiave){const u=av.userData;if(chiave==null&&u.senza3397==null)u.senza3397=_N3397++%64;return 'persona3397/'+(ruolo||'-')+'/'+(chiave!=null?chiave:u.senza3397);}
 /* una testa e' del pacchetto finche' il materiale con quel nome non e' uno dei nostri (la trama dei capelli, arrivando tardi, puo' rimetterlo anche a volto gia' pronto) */
 function _pacchetto3397(m){const L=Array.isArray(m.material)?m.material:[m.material];for(const b of L){if(!b)continue;const n=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(n==='Material.002'){const f=TESTE470.fatti.get(b);if(!(f&&f.K))return true;}}return false;}
-function _viso3397(r,s){try{if(!s||!s.isScene||!_g3397()||!_g470())return null;let U=r.__v3397;if(!U||U.s!==s)U=r.__v3397={s,k:0,n:-1,L:[],via:[]};
+/* [giro 3468 · PO-3695, rosso __CPM_NO_G3468, guardiano corpi-partita-3468] IN PARTITA IL CORPO SI DISEGNA SEMPRE. La partita non ha il velo che copre l'attesa e negli highlight la
+   preparazione dei volti si ferma apposta (giro 2170): chi aspettava il suo volto restava spento per tutta l'azione. MISURATO: provino, 20 secondi di gol e festa con le sole ombre
+   sul prato, eroe compreso; senza i file dei volti (rete assente) i compagni dell'abbraccio non si vedevano mai. Fuori partita la regola del 3397 resta com'e'. */
+function _viso3397(r,s){try{if(!s||!s.isScene||!_g3397()||!_g470())return null;if(s.userData.partita3468&&!window.__CPM_NO_G3468)return null;let U=r.__v3397;if(!U||U.s!==s)U=r.__v3397={s,k:0,n:-1,L:[],via:[]};
   if(U.n!==_AR1073.n||U.k%60===0){U.n=_AR1073.n;const L=[];s.traverse(o=>{const u=o.userData;if(!u||!u.testa470||!u.chi240)return;const T=[];o.traverse(m=>{if(m.isSkinnedMesh&&(_pacchetto3397(m)||_lod470(m.userData.geo0_470||m.geometry)))T.push(m);});L.push([o,T]);});U.L=L;}U.k++;
   U.via.length=0;for(const e of U.L){const o=e[0],t=o.userData.testa470;if(!t||!o.visible)continue;let q=!t.pronta;if(!q){for(const m of e[1])if(m.visible&&_pacchetto3397(m)){_veste470(o);q=e[1].some(x=>x.visible&&_pacchetto3397(x));break;}}if(q){o.visible=false;U.via.push(o);}}
   if(U.via.length&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_G3397||(window.__CPM_G3397={spenti:0});W.spenti+=U.via.length;}return U.via.length?U:null;}catch(_e){return null;}}
