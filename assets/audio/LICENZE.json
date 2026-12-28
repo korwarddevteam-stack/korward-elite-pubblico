@@ -3104,62 +3104,6 @@
     "taglio": "tratto [0, 48) s, sfumato in testa e in coda"
    }
   },
-  "music/temi/2696-sconfitta.ogg": {
-   "evento": "tema.sconfitta: schermata di fine partita dopo una sconfitta",
-   "cc0": true,
-   "titolo": "Sad Orchestral Theme",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 44.0,
-   "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -7.3,
-   "loop": false,
-   "byte": {
-    "ogg": 395561,
-    "mp3": 528788
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/sad-orchestral-theme",
-    "file": "https://opengameart.org/sites/default/files/mess.wav",
-    "autore": "Gichco (profilo «obscure music»)",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «Released under Public Domain»",
-    "letta": "2026-12-25",
-    "sha256": "ad0b17f5af2b71714731f0cbe6de58c254b1aa354c7998b38245fa146cbebcfe",
-    "taglio": "tratto [30, 74) s, sfumato in testa e in coda"
-   }
-  },
-  "music/temi/2696-sconfitta.mp3": {
-   "evento": "tema.sconfitta: schermata di fine partita dopo una sconfitta",
-   "cc0": true,
-   "titolo": "Sad Orchestral Theme",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 44.0,
-   "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -7.3,
-   "loop": false,
-   "byte": {
-    "ogg": 395561,
-    "mp3": 528788
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/sad-orchestral-theme",
-    "file": "https://opengameart.org/sites/default/files/mess.wav",
-    "autore": "Gichco (profilo «obscure music»)",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt). L'autore: «Released under Public Domain»",
-    "letta": "2026-12-25",
-    "sha256": "ad0b17f5af2b71714731f0cbe6de58c254b1aa354c7998b38245fa146cbebcfe",
-    "taglio": "tratto [30, 74) s, sfumato in testa e in coda"
-   }
-  },
   "music/temi/2696-vita.ogg": {
    "evento": "tema.vita: autografi, impegni fuori dal campo, infermeria",
    "cc0": true,
@@ -3760,62 +3704,6 @@
     "taglio": "tratto [0, 29.8) s, sfumato in testa e in coda"
    }
   },
-  "music/temi/2696-sconfitta-b.ogg": {
-   "evento": "tema.sconfitta-b: schermata di fine partita dopo una sconfitta (a turno)",
-   "cc0": true,
-   "titolo": "A New Start (short solo piano)",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 22.0,
-   "canali": 2,
-   "lufs": -21.9,
-   "picco_dbfs": -1.5,
-   "loop": false,
-   "byte": {
-    "ogg": 231067,
-    "mp3": 264692
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/a-new-start-short-solo-piano",
-    "file": "https://opengameart.org/sites/default/files/anewstart-short_0.wav",
-    "autore": "Wolfgang_",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "6cdb3014048a3cb24b0dd6f5b4e11bf75d51dffaa2c1da92a8e4a91de6046997",
-    "taglio": "tratto [0, 22) s, sfumato in testa e in coda"
-   }
-  },
-  "music/temi/2696-sconfitta-b.mp3": {
-   "evento": "tema.sconfitta-b: schermata di fine partita dopo una sconfitta (a turno)",
-   "cc0": true,
-   "titolo": "A New Start (short solo piano)",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 22.0,
-   "canali": 2,
-   "lufs": -21.9,
-   "picco_dbfs": -1.5,
-   "loop": false,
-   "byte": {
-    "ogg": 231067,
-    "mp3": 264692
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/a-new-start-short-solo-piano",
-    "file": "https://opengameart.org/sites/default/files/anewstart-short_0.wav",
-    "autore": "Wolfgang_",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "6cdb3014048a3cb24b0dd6f5b4e11bf75d51dffaa2c1da92a8e4a91de6046997",
-    "taglio": "tratto [0, 22) s, sfumato in testa e in coda"
-   }
-  },
   "music/temi/2696-vita-b.ogg": {
    "evento": "tema.vita-b: autografi, impegni fuori dal campo, infermeria (a turno)",
    "cc0": true,
@@ -4216,62 +4104,6 @@
     "taglio": "tratto [2, 44) s, sfumato in testa e in coda"
    }
   },
-  "music/temi/2696-ricordo.ogg": {
-   "evento": "tema.ricordo: rientro da un lungo infortunio e addio al pubblico",
-   "cc0": true,
-   "titolo": "Piano & Drums, positive melancholy [2:12]",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 40.0,
-   "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -7.2,
-   "loop": true,
-   "byte": {
-    "ogg": 418999,
-    "mp3": 480692
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/piano-drums-positive-melancholy-212",
-    "file": "https://opengameart.org/sites/default/files/Valentin.ogg",
-    "autore": "Dizzy Crow",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "07edf39dc2409fb1afc78da821b3e5992940a5903cef4015b1aa8905c9b72c83",
-    "taglio": "tratto [0, 40) s, sfumato in testa e in coda"
-   }
-  },
-  "music/temi/2696-ricordo.mp3": {
-   "evento": "tema.ricordo: rientro da un lungo infortunio e addio al pubblico",
-   "cc0": true,
-   "titolo": "Piano & Drums, positive melancholy [2:12]",
-   "generatore": "tools/audio-2696/prepara.py",
-   "formati": [
-    "ogg",
-    "mp3"
-   ],
-   "durata_s": 40.0,
-   "canali": 2,
-   "lufs": -20.0,
-   "picco_dbfs": -7.2,
-   "loop": true,
-   "byte": {
-    "ogg": 418999,
-    "mp3": 480692
-   },
-   "sorgente": {
-    "pagina": "https://opengameart.org/content/piano-drums-positive-melancholy-212",
-    "file": "https://opengameart.org/sites/default/files/Valentin.ogg",
-    "autore": "Dizzy Crow",
-    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
-    "letta": "2026-12-28",
-    "sha256": "07edf39dc2409fb1afc78da821b3e5992940a5903cef4015b1aa8905c9b72c83",
-    "taglio": "tratto [0, 40) s, sfumato in testa e in coda"
-   }
-  },
   "music/temi/2696-sfida.ogg": {
    "evento": "tema.sfida: arrivo in un club nuovo, murale, contestazione",
    "cc0": true,
@@ -4326,6 +4158,62 @@
     "letta": "2026-12-28",
     "sha256": "8bd1c41225dfbe5b555fb4ebc4bd5040bf93a7c25ace22d75e988ce7aaf581b8",
     "taglio": "tratto [0, 47) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-riscatto.ogg": {
+   "evento": "tema.riscatto: dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)",
+   "cc0": true,
+   "titolo": "Generic trailer music",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 44.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -9.4,
+   "loop": false,
+   "byte": {
+    "ogg": 399810,
+    "mp3": 528788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/generic-trailer-music",
+    "file": "https://opengameart.org/sites/default/files/Generic%20Trailer%20Music_0.mp3",
+    "autore": "Emma_MA",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682",
+    "taglio": "tratto [0, 44) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-riscatto.mp3": {
+   "evento": "tema.riscatto: dopo una sconfitta o una retrocessione, arrivo e rientro (a turno)",
+   "cc0": true,
+   "titolo": "Generic trailer music",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 44.0,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -9.4,
+   "loop": false,
+   "byte": {
+    "ogg": 399810,
+    "mp3": 528788
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/generic-trailer-music",
+    "file": "https://opengameart.org/sites/default/files/Generic%20Trailer%20Music_0.mp3",
+    "autore": "Emma_MA",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "f1bbeeaa8155afc180fba14e0a3b127ffdc157ad3c0b35e7e679265306fad682",
+    "taglio": "tratto [0, 44) s, sfumato in testa e in coda"
    }
   }
  }

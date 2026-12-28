@@ -189,7 +189,7 @@ const CREDITI254=[
     ...((typeof window!=='undefined'&&window.__CPM_NO_G2696)?[]:[
     {n:"«The Ancient Legend»",d:"Musica della notte prima della finale. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
     {n:"«A Legend Will Rise»",d:"Musica della vittoria. Fonte: opengameart.org",aut:"CodeManu",lic:"CC0 (pubblico dominio)"},
-    {n:"«Sad Orchestral Theme»",d:"Musica della sconfitta. Fonte: opengameart.org",aut:"Gichco",lic:"CC0 (pubblico dominio)"},
+    {n:"«Generic trailer music»",d:"Musica della rivincita, dopo una sconfitta. Fonte: opengameart.org",aut:"Emma_MA",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 3496] le seconde tracce, CC0: voci di cortesia */
@@ -197,10 +197,8 @@ const CREDITI254=[
     {n:"«Cinematic percussion loop»",d:"Musica della riunione tecnica e della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
     {n:"«Pirates Incoming»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"},
     {n:"«Hero's Reprise»",d:"Seconda musica della vittoria. Fonte: opengameart.org",aut:"nene",lic:"CC0 (pubblico dominio)"},
-    {n:"«A New Start (short solo piano)»",d:"Seconda musica della sconfitta. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"},
     /* [giro 3513] */{n:"«Happy moments (piano 1.4)»",d:"Musica di nozze e nascita. Fonte: opengameart.org",aut:"Centurion_of_war",lic:"CC0 (pubblico dominio)"},
-    {n:"«Piano & Drums, positive melancholy»",d:"Musica del rientro in campo e dell'addio al pubblico. Fonte: opengameart.org",aut:"Dizzy Crow",lic:"CC0 (pubblico dominio)"},
     {n:"«Epic Trial»",d:"Musica dell'arrivo in un club nuovo e dei momenti di tensione. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 161] le tre sorgenti nuove: l'«ohh» dello stadio e i due brani delle cerimonie (voci assenti col rosso __CPM_NO_G161) */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G161)?[]:[

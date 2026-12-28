@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* [giro 3516 · PO-3743] GUARDIANO della musica che segue la fine — `npm run fine-3516` (verde e rosso insieme, ~1 minuto e mezzo).
    Carriera vera sul salvataggio di prova, audio acceso:
-   A. fine stagione: primo, promosso o in Europa = la musica di festa; a meta' classifica = il tema quieto; retrocesso = il tema triste con la sua sigla.
+   A. fine stagione: primo, promosso o in Europa = la musica di festa; a meta' classifica = il tema quieto; retrocesso = il brano grintoso, senza sigla (giro 3518: niente musica triste).
       L'esito della musica e' quello scritto sulla schermata.
    B. titolo vinto: fanfara e tema della vittoria, poi silenzio alla chiusura.
-   C. ritiro: lo stadio, gli applausi e il tema dei ricordi.
+   C. ritiro: lo stadio, gli applausi e il tema dell'addio.
    Il rosso (__CPM_NO_G3516) deve fallire in ogni riga: stessa festa per tutti, titolo e ritiro muti. Cio' che non si riesce a provocare = rosso. */
 import { apriCarriera166, sleep } from './lib/partita-166.mjs';
 const CASI = [['primo', 'Lega A', 0, 'festa', /CAMPIONE/], ['Europa', 'Lega A', 3, 'festa', /IN EUROPA/i], ['meta', 'Lega A', 9, 'cosi', /Fine stagione/i], ['ultimo', 'Lega A', 17, 'giu', /RETROCESSIONE/], ['promosso', 'Lega B', 1, 'festa', /PROMOZIONE/], ['metaB', 'Lega B', 9, 'cosi', /Fine stagione/i]];
-const VUOLE = { festa: x => x.cer === 'finestagione' && !x.tema, cosi: x => !x.cer && x.tema === 'ricordo' && x.suona, giu: x => !x.cer && x.tema === 'sconfitta' && x.suona && x.sigle.includes('season.relegation') };
+const VUOLE = { festa: x => x.cer === 'finestagione' && !x.tema, cosi: x => !x.cer && x.tema === 'vita' && x.suona, giu: x => !x.cer && x.tema === 'sconfitta' && x.suona && !x.sigle.includes('season.relegation') };
 async function braccio(rosso) {
   const { page: p, b, srv, errs } = await apriCarriera166({ glb: false, init: { __CPM_AUDIO402: true, ...(rosso ? { __CPM_NO_G3516: true } : {}) }, vel: '2', patch: { week: 6, weekLived: 6 } }), R = { fine: {}, errs };
   await p.mouse.click(4, 4); R.pronto = await p.waitForFunction(() => { const s = window.__CPM_AUDIO172 && __CPM_AUDIO172(); return s && s.ready; }, null, { timeout: 30000 }).then(() => true).catch(() => false);
@@ -29,7 +29,7 @@ async function braccio(rosso) {
 }
 const [v, r] = await Promise.all([braccio(false), braccio(true)]), st = [];
 for (const [k, , , e, re] of CASI) { st.push([`A ${k}: musica «${e}», come dice la schermata`, VUOLE[e](v.fine[k]) && re.test(v.fine[k].scritta)]); if (e !== 'festa') st.push([`A ${k} · il rosso si vede`, !VUOLE[e](r.fine[k])]); }
-const T = x => x.titolo.vista && x.titolo.tema === 'vittoria' && x.titolo.sigle.includes('career.trophy') && !x.titoloChiuso, C = x => x.ritiro.tema === 'ricordo' && x.ritiro.suona && x.ritiro.amb.includes('stadio') && x.ritiro.applausi >= 1;
+const T = x => x.titolo.vista && x.titolo.tema === 'vittoria' && x.titolo.sigle.includes('career.trophy') && !x.titoloChiuso, C = x => x.ritiro.tema === 'addio' && x.ritiro.suona && x.ritiro.amb.includes('stadio') && x.ritiro.applausi >= 1;
 st.push(['B titolo vinto: fanfara, tema, silenzio alla chiusura', T(v)], ['B · il rosso si vede', r.titolo.vista && !T(r)], ['C ritiro: stadio, applausi e tema', C(v)], ['C · il rosso si vede', !C(r)], ['audio pronto, pagine senza errori ' + [...v.errs, ...r.errs].join(), v.pronto && r.pronto && ![...v.errs, ...r.errs].length]);
 for (const x of [v, r]) for (const k in x.fine) x.fine[k].scritta = (x.fine[k].scritta.match(/CAMPIONE!|IN EUROPA|PROMOZIONE|RETROCESSIONE|Fine stagione/i) || [''])[0];
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r)); st.forEach(([n, o]) => console.log((o ? '✓ ' : '✗ ') + n));

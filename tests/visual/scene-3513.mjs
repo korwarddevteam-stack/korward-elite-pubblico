@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { sito, apriSito, registra, aMp3, loud, sleep, ROOT } from './lib/audio-172.mjs';
 const CAMP = process.env.CPM_CAMPIONI || '', TMP = CAMP || fs.mkdtempSync(path.join(os.tmpdir(), 'scene3513-')); fs.mkdirSync(TMP, { recursive: true });
-const AMB = ['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta'], TEMI = ['tenera', 'ricordo', 'sfida'];
+const AMB = ['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta'], TEMI = ['tenera', 'addio', 'sfida'], FILE = { tenera: 'tenera', addio: 'vittoria-b', sfida: 'sfida' };/* [giro 3518] niente brani tristi */
 const SIGLE = ['career.contract', 'career.renew', 'career.callup', 'career.milestone', 'career.record'];
 async function braccio(rosso) {
   const n0 = rosso ? 'prima' : 'dopo', { srv, url } = sito(), R = { errs: [], amb: {}, temi: {}, sigle: {}, crono: {} }, extra = rosso ? () => { ['3', '4', '5'].forEach(k => { window['__CPM_NO_G351' + k] = true; }); } : null;
@@ -44,7 +44,7 @@ async function braccio(rosso) {
 const v = await braccio(false), r = await braccio(true);
 const G = {
   'A1 le stanze si sentono, piano, e si chiudono': x => AMB.every(k => x.amb[k].vivo && x.amb[k].db > -54 && x.amb[k].db < -26 && x.amb[k].chiuso),
-  'A2 i tre temi nuovi': x => TEMI.every(k => x.temi[k] === k),
+  'A2 i tre temi nuovi': x => TEMI.every(k => x.temi[k] === FILE[k]),
   'C1 ogni momento ha la sua sigla, una alla volta': x => SIGLE.every((k, i) => x.sigle[k].n >= 1 && x.sigle[k].log === i + 1),
   'C2 la musica si abbassa sotto la sigla': x => SIGLE.every(k => x.sigle[k].mus <= -8),
   'D1 le azioni della cronaca si sentono': x => Object.values(x.crono).every(d => d != null && d > -36),
@@ -59,7 +59,7 @@ const mute = ['StaffScena2576', 'VitaScena2570', 'Mercato2805', 'GenteScena2580'
 st.push(['B nessuna delle scene censite e\' rimasta muta ' + mute.join(), !mute.length]);
 const s15 = fs.readFileSync(path.join(ROOT, 'src/15-live-match.jsx'), 'utf8'); st.push(['B la cronaca e il fischio d\'inizio sono collegati', (s15.match(/AudioMgr\.cronaca\(/g) || []).length >= 4]);
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8'), guai = [];
-for (const f of [...['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'peso-1', 'peso-2', 'peso-3'].map(k => 'sfx/ambiente/' + k), ...TEMI.map(k => 'music/temi/2696-' + k)].flatMap(n => [n + '.ogg', n + '.mp3'])) {
+for (const f of [...['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'peso-1', 'peso-2', 'peso-3'].map(k => 'sfx/ambiente/' + k), ...TEMI.map(k => 'music/temi/2696-' + FILE[k])].flatMap(n => [n + '.ogg', n + '.mp3'])) {
   const q = reg[f], s = q && q.sorgente; if (!q || q.cc0 !== true || !(s ? s.licenza && s.autore && s.pagina && s.letta : q.licenza && q.generatore) || fs.statSync(path.join(ROOT, 'assets/audio', f)).size !== q.byte[f.slice(-3)] || (s && !cred.includes(s.autore))) guai.push(f); }
 st.push(['registro e crediti ' + guai.join(), !guai.length]); st.push(['pagine senza errori ' + [...v.errs, ...r.errs].join(), ![...v.errs, ...r.errs].length]);
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r));

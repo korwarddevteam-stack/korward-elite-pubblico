@@ -141,8 +141,22 @@ const AudioMgr=(function(){
   const BRANI2562=[['music/career/avventura-loop','music/ceremony/il-mondo-e-nostro'],['music/ceremony/cacciatori-di-tempeste','music/ceremony/il-mondo-e-nostro'],['music/ceremony/cacciatori-di-tempeste','music/menu/429-c-stadio']],GUAD2562=[0.38,0.48,0.6];
   const brano2562=(lv,i)=>{const L=BRANI2562[lv];return(L&&_g316On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2562))?{f:L[Math.abs(i|0)%L.length],g:GUAD2562[lv],loop:true}:null;};
   let _br2562=null;
-  function _suona2562(key,b){const go=buf=>{if(_br2562!==b||mus||inMatch||!cfg.on.music||!buf)return;try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(b.g,now(),0.5);
-      const s=ctx.createBufferSource();s.buffer=buf;s.loop=b.loop;s.connect(g);s.start();musScene=key;mus={g,S:null,step:0,key,src:s,mk:b.f,vol:b.g};}catch(_e){}};
+  /* [giro 3517 · PO-3744, Antonio 28/12 «Spingi tanto su gestione audio e relativi audio, suoni e musighe»] MISURATO: (1) i tamburi della vigilia perdono 19 dB
+     sull'altoparlante di un telefono, che sotto i 350 Hz rende quasi niente: dai bassi si ricavano gli armonici (420-2600 Hz) e si sommano al brano, che resta
+     intero; (2) i brani cominciano piano e le scene durano pochi secondi: l'apertura sale di APRE dB per 9 s, poi torna al volume di sempre; (3) musica e brusio
+     venivano spenti a dissolvenza non finita (da -14 a -20 dB): un taglio; (4) il brusio della Home
+     di carriera era forte quanto la musica del menu. Rosso window.__CPM_NO_G3517. Guardiano volumi-3517. */
+  const _g3517=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3517);
+  const CORPO3517={'vigilia-b':1.2,'vigilia-c':0.2,sfida:0.4,'music/career/avventura-loop':0.4};
+  const APRE3517={vigilia:3,riscatto:3,presidente:2,tenera:4,sfida:4,'music/ceremony/cacciatori-di-tempeste':6,'music/ceremony/il-mondo-e-nostro':5};
+  let _curva3517=null;
+  function _corpo3517(src,g,F){const q=_g3517()&&CORPO3517[F];if(!q)return;try{const l=ctx.createBiquadFilter(),w=ctx.createWaveShaper(),h=ctx.createBiquadFilter(),t=ctx.createBiquadFilter(),k=ctx.createGain();
+    if(!_curva3517){const n=1024;_curva3517=new Float32Array(n);for(let i=0;i<n;i++)_curva3517[i]=Math.tanh(9*(i/(n-1)*2-1)+0.35)-Math.tanh(0.35);}
+    l.type='lowpass';l.frequency.value=200;w.curve=_curva3517;w.oversample='2x';h.type='highpass';h.frequency.value=420;h.Q.value=1;t.type='lowpass';t.frequency.value=2600;k.gain.value=q;
+    src.connect(l);l.connect(w);w.connect(h);h.connect(t);t.connect(k);k.connect(g);}catch(_e){}}
+  function _apre3517(p,v,F,t,tau){const d=_g3517()&&APRE3517[F];p.setTargetAtTime(d?v*Math.pow(10,d/20):v,t,tau);if(d)p.setTargetAtTime(v,t+9,3);}
+  function _suona2562(key,b){const go=buf=>{if(_br2562!==b||mus||inMatch||!cfg.on.music||!buf)return;try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));_apre3517(g.gain,b.g,b.f,now(),0.5);
+      const s=ctx.createBufferSource();s.buffer=buf;s.loop=b.loop;s.connect(g);_corpo3517(s,g,b.f);s.start();musScene=key;mus={g,S:null,step:0,key,src:s,mk:b.f,vol:b.g};}catch(_e){}};
     const k=Object.keys(F149).find(x=>F149[x].f[0]===b.f&&_pronta2974(x));if(k)_decod2974(k,go);else _tryFetchDecode([A149+b.f+'.ogg',A149+b.f+'.mp3',A149+'music/ceremony/cacciatori-di-tempeste.ogg'/* senza rete e mai scaricato: il brano di sempre, che e' nel precaricamento */],0,go);}
   let _cer161=null,_ga161=0;
   // [giro 172 — PO-369 «l'audio del pubblico e' terribile» (finto/sporco · troppo forte · sempre uguale) e PO-370 «effetti nel menu»
@@ -188,7 +202,7 @@ const AudioMgr=(function(){
   function _decod2974(k,go,no){const b=_buf149[k]&&_buf149[k][0],c=_comp2974[k];if(b){go(b);return;}if(!c||!ctx){if(no)no();return;}
     ctx.decodeAudioData(c.ab.slice(0)).then(go,()=>_tryFetchDecode(c.urls,0,go,no));}
   /* accende il brano k dentro la musica m gia' dichiarata; se nel frattempo m e' stata spenta non parte niente */
-  function _suona2974(k,m,loop,tau){_decod2974(k,b=>{if(mus!==m||m.src)return;try{const s=ctx.createBufferSource();s.buffer=b;s.loop=loop;s.connect(m.g);m.g.gain.setTargetAtTime(F149[k].g,now(),tau);s.start();m.src=s;}catch(_e){}},
+  function _suona2974(k,m,loop,tau){_decod2974(k,b=>{if(mus!==m||m.src)return;try{const s=ctx.createBufferSource();s.buffer=b;s.loop=loop;s.connect(m.g);_apre3517(m.g.gain,F149[k].g,F149[k].f[0],now(),tau);s.start();m.src=s;}catch(_e){}},
     ()=>{if(mus===m&&!m.src){mus=null;musScene=null;}});}
   function _load149(){if(_g430On())F149['music.home'].f=[MENU430];/* [giro 430] brano A */Object.keys(F149).forEach(k=>{if(K161[k]&&!_g161On())return;if(k==='music.presentazione'&&!_g316On())return;if(K172[k]&&!_g172On())return;F149[k].f.forEach((n,i)=>{if(N172[n]&&!_g172On())return;_carica3003(k,[A149+n+'.ogg',A149+n+'.mp3'],buf=>{if(buf&&buf.ab)_comp2974[k]=buf;else(_buf149[k]||(_buf149[k]=[]))[i]=buf;if(_cer161&&CER161[_cer161]===k&&!mus)_cerStart161();
       if(k==='music.home'&&_g430On()&&!inMatch&&!_cer161&&(_intro430||_MENU430.test(String(_curPhase))))musicStart('home');/* [giro 430] il file arriva dopo lo sblocco: parte appena decodificato */
@@ -520,13 +534,13 @@ const AudioMgr=(function(){
   //   AMBIENCE nei MENU (fuori dal match): letto SOTTILE di brusio "da stadio/club" (molto più basso del letto-folla
   //   della partita) + eventi lontani sparsi (applauso/coro ovattato ogni ~18-36s) → le schermate non sono più mute
   //   sotto la musica, ma vive. Categoria 'crowd' (rispetta il toggle Folla delle Impostazioni). Mai durante il match.
-  let amb=null,ambTimer=null;const AMBG3493=0.16;
+  let amb=null,ambTimer=null;const AMBG3493=0.16,_ambG3517=()=>_g3517()?0.1:AMBG3493;
   function ambienceStart(){
     if(!ready||amb||inMatch)return;
     if(_g3493On()&&_g172On()&&_g149On()){/* [giro 3493] il brusio fuori dalla partita era rumore sintetico con applausi sintetici: ora e' lo stadio vero (file gia' in memoria), lontano */
       const b=_buf149['crowd.bed']&&_buf149['crowd.bed'][0];if(!b)return;/* il file arriva fra poco: riparte da _load149 */
       try{const src=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;src.loop=true;src.playbackRate.value=0.9;lp.type='lowpass';lp.frequency.value=520;lp.Q.value=0.3;g.gain.value=0.0001;src.connect(lp);lp.connect(g);g.connect(dest('crowd'));src.start(0,_seed149%15);
-        g.gain.setTargetAtTime(_amb94n?0.0001:AMBG3493,now(),2.2);amb={src,g,vero:true};let n=0;
+        g.gain.setTargetAtTime(_amb94n?0.0001:_ambG3517(),now(),2.2);amb={src,g,vero:true};let n=0;
         const _fire=()=>{if(!amb||inMatch)return;if(!_sosp&&!_amb94n&&cfg.on.crowd&&!cfg.mute&&ready){const h=hashStr('amb3493|'+_seed149+'|'+(++n))>>>0;_onda94(h%3?'crowd.applause':'crowd.cheer',{g:0.09,sale:0.6,tieni:1.1,coda:1.1,lp:900});}ambTimer=setTimeout(_fire,24000+(hashStr('ambt|'+n)>>>0)%20000);};
         ambTimer=setTimeout(_fire,14000);}catch(_e){}return;}
     try{
@@ -544,7 +558,7 @@ const AudioMgr=(function(){
   function ambienceStop(){
     if(ambTimer){clearTimeout(ambTimer);ambTimer=null;}
     if(!amb)return;try{const a=amb;amb=null;a.g.gain.setTargetAtTime(0.0001,now(),0.8);
-      setTimeout(()=>{try{a.src.stop();a.src.disconnect();a.g.disconnect();}catch(_e){}},1500);}catch(_e){}
+      setTimeout(()=>{try{a.src.stop();a.src.disconnect();a.g.disconnect();}catch(_e){}},_g3517()?4200:1500);}catch(_e){}
   }
 
   // ---- MUSICA MENU — [7.96.0 collaudo PO «musica stile FIFA 98, energica»] LOOP RITMICO generativo (era un pad
@@ -578,7 +592,7 @@ const AudioMgr=(function(){
     if(String(key).indexOf('cer:')===0){const mk=_cerMk316(key.slice(4)),L=mk&&_buf149[mk];
       if(mk&&!(L&&L[0])&&_pronta2974(mk))try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));_plays149[mk]=(_plays149[mk]|0)+1;mus={g,S:null,step:0,key,src:null,mk};_suona2974(mk,mus,false,0.5);return;}catch(_e){mus=null;musScene=null;return;}
       if(!L||!L[0]){musScene=null;return;}
-      try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(F149[mk].g,now(),0.5);
+      try{const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));_apre3517(g.gain,F149[mk].g,F149[mk].f[0],now(),0.5);
         const s=ctx.createBufferSource();s.buffer=L[0];s.loop=false;s.connect(g);s.start();_plays149[mk]=(_plays149[mk]|0)+1;
         mus={g,S:null,step:0,key,src:s,mk};}catch(_e){musScene=null;}
       return;}
@@ -613,9 +627,10 @@ const AudioMgr=(function(){
   function musicStop(fade){
     if(!mus){if(musTimer){clearInterval(musTimer);musTimer=null;}return;}
     try{const m=mus;mus=null;musScene=null;if(musTimer){clearInterval(musTimer);musTimer=null;}
+      const fin=_g3517()?(fade?2200:850):(fade?900:300);if(_g3517())m.g.gain.cancelScheduledValues(now());/* [giro 3517] la dissolvenza finisce prima dello stop */
       m.g.gain.setTargetAtTime(0.0001,now(),fade?0.4:0.15);
-      if(m.src)setTimeout(()=>{try{m.src.stop();m.src.disconnect();}catch(_e){}},fade?900:300);
-      setTimeout(()=>{try{m.g.disconnect();}catch(_e){}},fade?900:300);// le note sono one-shot e si auto-dispongono
+      if(m.src)setTimeout(()=>{try{m.src.stop();m.src.disconnect();}catch(_e){}},fin);
+      setTimeout(()=>{try{m.g.disconnect();}catch(_e){}},fin);// le note sono one-shot e si auto-dispongono
     }catch(_e){}
   }
 
@@ -743,13 +758,20 @@ const AudioMgr=(function(){
      (tools/audio-2696/prepara.py, LICENZE.json «altri»). Chi apre una scena chiama tema(nome,true) e alla chiusura tema(nome,false): suona
      l'ultima aperta. Cerimonie, festa e inno hanno la precedenza. Bus 'music' (cursore, muto e telefonate valgono gia'); il file si scarica
      alla prima apertura e la memoria si libera appena smette. Testimone __CPM_TEMA2696. Rosso window.__CPM_NO_G2696: nessun tema. */
-  const _p96=(k)=>(_g3493On()?{vigilia:0.55,vittoria:0.62,sconfitta:0.52,vita:0.47,presidente:0.44,tenera:0.48,ricordo:0.46,sfida:0.42}[k]:0)||T96[k].g;/* [giro 3493] i temi stavano da 3 a 7 dB sotto menu e cerimonie */
-  /* [giro 3496 · PO-3723] SECONDE TRACCE: quattro temi hanno due brani e si alternano (mai lo stesso due volte di fila; da un giorno all'altro si parte da quello
-     che non toccava). CC0, tools/audio-2696/prepara.py. Rosso window.__CPM_NO_G3496: sempre il primo. */
+  const _p96=(k)=>(_g3493On()?{vigilia:0.55,vittoria:0.62,sconfitta:0.52,vita:0.47,presidente:0.44,tenera:0.48,addio:0.5,sfida:0.42}[k]:0)||T96[k].g;/* [giro 3493] i temi stavano da 3 a 7 dB sotto menu e cerimonie */
+  /* [giro 3496 · PO-3723] SECONDE TRACCE · [giro 3497 · PO-3724, Antonio 28/12 sui tamburi «I primi 9 seconda della musica sono fighissimi»] tamburi alla vigilia e alla
+     riunione tecnica, «The Ancient Legend» la notte prima della finale. [giro 3518 · PO-3745, Antonio 28/12 «Nessuna canzone / musica triste»] tolti dal gioco i tre brani
+     tristi: dopo una sconfitta o una retrocessione c'e' il brano grintoso «Generic trailer music» (dell'autrice della musica del menu), a turno coi tamburi; all'addio
+     «Hero's Reprise». Un brano triste non entra in questa tabella (guardiano momenti-3519).
+     [giro 3519 · PO-3746, Antonio 28/12 «usali nei momenti giusti!»] ogni tema sceglie fra i suoi brani quello che non si sente da piu' tempo, contando TUTTE le scene:
+     prima riunione e prepartita della stessa gara avevano gli stessi tamburi. Rosso window.__CPM_NO_G3519: sempre il primo della lista. */
   const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
-  const DUE96={riunione:1,notte:1,vigilia:1,vittoria:1,sconfitta:1,vita:1};let _giro96={};
-  const _file96=k=>{if(!DUE96[k]||(typeof window!=='undefined'&&window.__CPM_NO_G3496))return k;/* [giro 3497 · PO-3724, Antonio 28/12 sui tamburi «I primi 9 seconda della musica sono fighissimi»] i tamburi aprono sempre la vigilia, a turno con un brano della stessa famiglia; la riunione tecnica ha sempre i tamburi; «The Ancient Legend» passa alla notte prima della finale. Rosso window.__CPM_NO_G3497 */if(_g3497On()){if(k==='riunione')return 'vigilia-b';if(k==='notte')return 'vigilia';if(k==='vigilia'){const n=_giro96[k]==null?0:_giro96[k]+1;_giro96[k]=n;return n%2?'vigilia-c':'vigilia-b';}}const n=_giro96[k]==null?Math.floor(Date.now()/864e5):_giro96[k]+1;_giro96[k]=n;return n%2?k+'-b':k;};
-  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · rientro e addio · arrivo e contestazione */tenera:{g:0.34,loop:true,n:1},ricordo:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1}};
+  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscatto','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
+    sfida:['sfida','riscatto'],addio:['vittoria-b']};let _ult96={},_nult96=0;
+  const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
+    const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
+    if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
@@ -758,7 +780,7 @@ const AudioMgr=(function(){
     if(k===_t96.ora)return;_spegni96();if(!k||_t96.finito[k]||SILENT()||!ready||!ctx||!cfg.on.music)return;
     const D=T96[k],gen=_t96.gen,F=_file96(k);_t96.ora=k;_t96.file=F;
     _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
-      g.gain.setValueAtTime(0.0001,now());g.gain.setTargetAtTime(_p96(k),t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
+      g.gain.setValueAtTime(0.0001,now());_apre3517(g.gain,_p96(k),F,t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);_corpo3517(s,g,F);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
       _t96.log.push(k);if(_t96.log.length>40)_t96.log.shift();if(!D.loop)s.onended=()=>{if(_t96.src!==s)return;_t96.finito[k]=1;_spegni96();};},()=>{if(gen===_t96.gen&&!_t96.src)_t96.ora=null;}/* [giro 3493] rete assente: si ritenta alla prossima scena */);}catch(_e){}}
   function tema(k,su){if(!T96[k]||(T96[k].solo97&&!_g3497On())||(T96[k].n&&!_g3513On()))return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
   if(typeof window!=='undefined')window.__CPM_TEMA2696=()=>({ora:_t96.ora,file:_t96.file||null,pila:_t96.pila.slice(),suona:!!_t96.src,s:_t96.src&&_t96.src.buffer?_t96.src.buffer.duration:0,n:{..._t96.n},log:_t96.log.slice()});
@@ -787,7 +809,7 @@ const AudioMgr=(function(){
       if(_g3493On()){if(D.pub)_giu3493('crowd','amb:'+k,D.pub,0.3);if(D.ova)_ovatta3493('amb:'+k,D.ova,0.4);}
       if(amb&&D.f)try{amb.g.gain.setTargetAtTime(0.0001,now(),0.6);}catch(_e){}_apri94(k);return;}
     if(!A||--A.n>0)return;delete amb94[k];if(D.f)_amb94n--;clearTimeout(A.t);if(D.pub)_giu3493('crowd','amb:'+k,0,0.6);if(D.ova)_ovatta3493('amb:'+k,0,0.5);
-    if(amb&&amb.vero&&!_amb94n)try{amb.g.gain.setTargetAtTime(AMBG3493,now(),1.5);}catch(_e){}
+    if(amb&&amb.vero&&!_amb94n)try{amb.g.gain.setTargetAtTime(_ambG3517(),now(),1.5);}catch(_e){}
     if(A.src)try{const s=A.src,g=A.g;g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.3);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.6);}catch(_e){}}
   function _apri94(k){const D=AMB94[k],A=amb94[k];if(!A||A.chiesto||!D.f||SILENT()||!ready)return;A.chiesto=true;if(D.da){const b=_buf149[D.da]&&_buf149[D.da][0];if(!b){A.chiesto=false;return;}try{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0.0001;g.gain.setTargetAtTime(D.g,now(),0.9);s.connect(g);g.connect(dest('crowd'));s.start(0,_seed149%12);A.src=s;A.g=g;}catch(_e){}return;}
     const f=n=>['ogg','mp3'].map(e=>A149+(n.indexOf('/')<0?'sfx/ambiente/':'')+n+'.'+e);
@@ -1005,10 +1027,21 @@ const AudioMgr=(function(){
   function momento(k){if(!_g3514On()||SILENT()||!ready||!F149[k])return;const t=performance.now();if(t-mo14.t<1800)return;mo14.t=t;const b=(_buf149[k]||[])[0];_ui172=Date.now()+900;/* l'avviso scritto insieme al momento resta zitto */
     _sopra3493(b?Math.min(4,b.duration*0.8):1.5);if(!_play149(k,0.8))play(k);if(mo14.log.length<100)mo14.log.push(k);}
   if(typeof window!=='undefined')window.__CPM_MOMENTI3514=()=>({on:_g3514On(),log:mo14.log.slice()});
+  /* [giro 3519 · PO-3746] IL SUONO DELL'AVVISO SEGUE LA NOTIZIA. MISURATO sui 186 avvisi del gioco: la fanfara del trofeo partiva a ogni 🏆 o parola «campion…», quindi anche
+     per un turno passato o una semifinale; un rientro dall'infortunio suonava come una brutta notizia; «respinta», «eliminato» con la coppa davanti come una buona.
+     Fanfara solo a trofeo vinto; il resto nell'ordine: ripresa, cattiva, primato, buona, informazione. Rosso window.__CPM_NO_G3519. */
+  function _avviso3519(m,male){
+    if(/HAI VINTO|COPPA VINTA|COPPA NAZIONALE VINTA|VINTO!|🏆 CAMPION|🏆 DOPPIO|SCUDETTO|ASTRO NASCENTE/.test(m)&&!/❌/.test(m))return 'career.trophy';
+    if(/recuperat|guarit|di nuovo disponibile|sei tornato/i.test(m)&&!/❌/.test(m))return 'notify.pos';
+    if(male||/❌|⚠️|⛔|😔|💔|eliminat|sconfitt|retroces|mancat|respin[gt]|fallit|squalificat|sei (svincolat|infortunat)|per infortunio/i.test(m))return 'notify.neg';
+    if(/RECORD/.test(m))return 'career.record';
+    return /✅|🏆|🎯|🌟|in finale|firma|contratt|rinnov|convocat|promoss|qualificat/i.test(m)?'notify.pos':null;}
+  if(typeof window!=='undefined')window.__CPM_AVVISO3519=_avviso3519;
   function notifyCue(msg,color){
     if(SILENT()||!ready||_muto3493())return;
     if(_g172On()){const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;}/* [giro 172] mai due notifiche sonore a raffica */
     try{const m=String(msg||'');const TC=(typeof TH!=='undefined')?TH:{};
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G3519)){play(_avviso3519(m,color===TC.danger)||(color===TC.success?'notify.pos':'notify.info'));return;}
       if(color===TC.danger||/❌|⚠️|infortun|svincol|retroces|eliminat|sconfitt|mancat/i.test(m))play('notify.neg');
       else if(/🏆|trofeo|campion|scudetto|record/i.test(m))play('career.trophy');
       else if(/✅|firma|contratt|rinnov|convocat|promoss|qualificat/i.test(m)||color===TC.success)play('notify.pos');
@@ -1082,7 +1115,7 @@ function useScena3513(amb,tema=null){const v=!(typeof window!=='undefined'&&wind
    e il ritiro erano muti (nemmeno un applauso all'addio). Ora la stagione segue l'esito, il titolo ha la fanfara, il ritiro ha lo stadio, gli applausi e il suo tema.
    Rosso window.__CPM_NO_G3516. */
 const _g3516=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3516);
-function useRitiro3516(stadio){const v=_g3516();useTema2696(v?'ricordo':null);useAmbiente3494(v&&stadio?'stadio':null);
+function useRitiro3516(stadio){const v=_g3516();useTema2696(v?'addio':null);useAmbiente3494(v&&stadio?'stadio':null);
   React.useEffect(()=>{if(!v||!stadio)return;const L=[700,3600].map(ms=>setTimeout(()=>{try{AudioMgr.play('crowd.applause');}catch(_e){}},ms));return()=>L.forEach(clearTimeout);},[]);}// eslint-disable-line
 const AMBPALCO3494={nascita2572:'infermeria',acquisto2573:'strada',mare2570:'mare',nozze2571:'prato',estate2950:'mare',estatesera2950:'sera','stadio2812-night':'stadio','stadio2812-dusk':'stadio','stadio2812-day':'stadio'};/* le scene di Palco2570 */
 const AMBMETEO3494={rain:'pioggia',storm:'temporale',wind:'vento'};
