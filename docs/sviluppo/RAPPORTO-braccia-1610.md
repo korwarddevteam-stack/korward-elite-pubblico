@@ -1307,3 +1307,13 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 ## Giro 3428 · PO-3655 — spalle-146 torna verde (solo controllo)
 
 **Rosso sulla base:** un campione della scena «panchina» con la spalla avanti di 0,0381 contro 0,035. **Misurato:** in quella scena, che nel gioco non si vede piu' dal giro 1564, l'eroe nel primo secondo si sposta di 20 unita' e le spalle vanno da 0,020 a 0,039 con la spinta; da fermo 0,022-0,026, in foto spalle e collo sono a posto. **Riparazione:** li' si giudica la mediana del corpo (0,033), soglia invariata, tutte le altre scene campione per campione; le foto non fermano piu' la misura a meta'. Verde, e i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Nessuna modifica al gioco.
+
+## Giro 3429 · PO-3656 — Abbraccio del compagno dopo il gol: due braccia vere
+
+- Difetto misurato in partita (esultanza a braccia al cielo): il compagno abbracciava con i gomiti tesi (7-15 gradi) e l'omero destro girato di 150-161 gradi (un braccio vero arriva a 80). Sei misure su dodici fuori dai limiti.
+- Causa: `_abbraccio1025` (src/12) nel ramo del gruppo mandava le mani dietro la schiena del marcatore, oltre la lunghezza del braccio, e teneva il gomito destro in alto anche con la mano abbassata alla vita.
+- Correzione: mani sui fianchi, gomito che scende con la mano, braccio mai oltre il 90% della sua lunghezza; posa di partenza `abbraccio577` rifatta in `B3197`; nel braccio sulla spalla vicina (`spallaC`) il gomito sta alla quota della spalla. Dopo: 0 misure fuori su 14, gomiti a 51-53 gradi, omero a 47-52.
+- Rosso `__CPM_NO_G3429`, guardiano `npm run abbraccio-gol-3429` (partita vera, verde e rosso insieme, 42 s), riga src/12 della mappa.
+- Verdi: abbraccio-1279, 2112, 3323, fianco-2377, raccordo-2688, vita-2677, vita-2384, coro-2679, esultanze-577 e 637, braccia-vere-3197, braccia-tese-3008, braccia-sempre-3199 parte A (147 gesti), scambio-1025, maglia-868, spalle-146, mappa-unica, test:logic.
+- Rossi già sulla base, non di questo giro: abbraccio-2676 (seme 52: il secondo compagno ha la mano a 0,44 u dal marcatore, la base dà 0,48 o verde a seconda della corsa); quarto-2878 e abbraccio-2376 cadono solo nel braccio rosso (cieco; quarto riprovato sulla base: 1,68 u).
+- Non finita: braccia-sempre-3199 parte B (scene fuori partita, oltre 8 minuti): quelle scene non usano le funzioni toccate. Non girati: gate completo, partita-vera, sentinelle.
