@@ -8,7 +8,7 @@
    Il rosso (__CPM_NO_G3516) deve fallire in ogni riga: stessa festa per tutti, titolo e ritiro muti. Cio' che non si riesce a provocare = rosso. */
 import { apriCarriera166, sleep } from './lib/partita-166.mjs';
 const CASI = [['primo', 'Lega A', 0, 'festa', /CAMPIONE/], ['Europa', 'Lega A', 3, 'festa', /IN EUROPA/i], ['meta', 'Lega A', 9, 'cosi', /Fine stagione/i], ['ultimo', 'Lega A', 17, 'giu', /RETROCESSIONE/], ['promosso', 'Lega B', 1, 'festa', /PROMOZIONE/], ['metaB', 'Lega B', 9, 'cosi', /Fine stagione/i]];
-const VUOLE = { festa: x => x.cer === 'finestagione' && !x.tema, cosi: x => !x.cer && x.tema === 'vita' && x.suona, giu: x => !x.cer && x.tema === 'sconfitta' && x.suona && !x.sigle.includes('season.relegation') };
+const VUOLE = { festa: x => x.cer === 'finestagione' && !x.tema, cosi: x => !x.cer && x.tema === 'sfida' && x.suona, giu: x => !x.cer && x.tema === 'sconfitta' && x.suona && !x.sigle.includes('season.relegation') };
 async function braccio(rosso) {
   const { page: p, b, srv, errs } = await apriCarriera166({ glb: false, init: { __CPM_AUDIO402: true, ...(rosso ? { __CPM_NO_G3516: true } : {}) }, vel: '2', patch: { week: 6, weekLived: 6 } }), R = { fine: {}, errs };
   await p.mouse.click(4, 4); R.pronto = await p.waitForFunction(() => { const s = window.__CPM_AUDIO172 && __CPM_AUDIO172(); return s && s.ready; }, null, { timeout: 30000 }).then(() => true).catch(() => false);

@@ -2303,6 +2303,7 @@
     "fine-3516": "node fine-3516.mjs",
     "volumi-3517": "node volumi-3517.mjs",
     "momenti-3519": "node momenti-3519.mjs",
+    "premio-3521": "node premio-3521.mjs",
     "tamburi-2693": "node tamburi-2693.mjs && ! CPM_ROSSO=1 node tamburi-2693.mjs",
     "serata-492": "node serata-492.mjs",
     "torri-497": "node torri-497.mjs",
