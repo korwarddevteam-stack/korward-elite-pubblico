@@ -32,7 +32,7 @@ ok('A2 ci corre col canale del giro 42 (animOne, niente teletrasporto)', /\?pp\.
 ok('A3 col motore che ha deciso, il tiro corto si puo\' deviare e il punto si cerca lungo la corda dove il suo uomo arriva', /for\(let u=0\.12;u<=0\.701;u\+=0\.04\)\{const v=valuta\(m,u\);if\(v\.ok\)/.test(s12) && /if\(L<\(\(mot796!=null&&!\(typeof window!=='undefined'&&window\.__CPM_NO_G804\)\)\?2\.5:5\)/.test(s12));
 
 /* ---------------- B. partite ---------------- */
-const CASI = [{ nome: 'Paolo Riva', largo: 3, ferma: 23 }, { nome: 'Aldo Conti', largo: 3, ferma: 72 }, { nome: 'Collaudo Salienti', largo: 6, ferma: 56 }];
+const CASI = [{ nome: 'Paolo Riva', largo: 9, ferma: 88 }, { nome: 'Luca Neri', largo: 9, ferma: 88 }, { nome: 'Collaudo Salienti', largo: 6, ferma: 88 }];
 async function partita(c, rosso, k) {
   const init = { __CPM_PRESENT: 1, __CPM_CINE: 1, __CPM_DEV804_LARGO: c.largo, __CPM_VIS804: [], __CPM_REC: 1 };
   if (rosso) init.__CPM_NO_G804 = true;
