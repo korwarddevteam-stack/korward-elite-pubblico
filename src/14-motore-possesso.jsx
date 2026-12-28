@@ -942,7 +942,15 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        evento della vita del giocatore, al 2'). I sorteggi restano gli stessi in numero e ordine: il rosso diretto esce come prima
        (return, senza il secondo rnd), solo senza cartellino; il secondo giallo resta un giallo. Rosso __CPM_NO_G115_22. */
     const _calma115=(cfg.calmaRossi|0)>0&&(S.min|0)<(cfg.calmaRossi|0);
-    if(V2&&rnd()<K2.rossoDiretto){if(_calma115)return;_st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"rosso diretto",lato:W.team});return;}
+    /* [giro 3542 · PO-3769] NELLA PARTITA GIOCATA IL MOTORE NON ESPELLE L'EROE DI NASCOSTO. Misurato al seme 522: rosso diretto del
+       motore all'eroe al 4', che il gioco non dichiara (i cartellini dell'eroe nascono dai suoi falli negli highlight, src/15 7.137):
+       il motore lo toglie dal campo (`attivo`) e per 90 minuti nessuna azione sua, mentre la schermata lo da' in campo. Con brainLive
+       il rosso va al compagno di movimento piu' vicino non espulso: la squadra resta in dieci uguale, nessun sorteggio in piu'. Nelle
+       partite simulate (brainLive spento) resta com'era: li' il rosso dell'eroe si conta. Rosso __CPM_NO_G3542. */
+    const _suo3542=!!(W.eroe&&cfg.brainLive&&!_W14.__CPM_NO_G3542);
+    if(V2&&rnd()<K2.rossoDiretto){if(_calma115)return;
+      if(_suo3542){const T=piuVicino(W.x,W.y,W.team,{noGk:true,escl:W.i});if(!T)return;W=T.p;_st=S.cartellini[W.i]||(S.cartellini[W.i]={g:0,r:false});}
+      _st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"rosso diretto",lato:W.team});return;}
     if(rnd()>=_p)return;
     /* [giro 310 · decisione PO 21/11, rosso __CPM_NO_G310E] L'EROE NON E' IL PARAFULMINE DELL'ARBITRO. Misurato al giro 309: l'eroe prendeva
        0,275 gialli a partita contro ~0,15 di un giocatore medio (2,07 a squadra su ~14), perche' il motore lo cerca e lo mette spesso nel
@@ -955,6 +963,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
         if(T&&T.p){const _s2=S.cartellini[T.p.i]||(S.cartellini[T.p.i]={g:0,r:false});if(_s2.g===0&&!_s2.r){W=T.p;_st=_s2;}}}}
     _st.g++;
     if(_st.g>=2&&_calma115){_st.g=1;ev("ammonizione",{chi:chi(W),su:chi(P),lato:W.team});}
+    else if(_st.g>=2&&_suo3542)_st.g=1;/* [giro 3542] il secondo giallo dell'eroe, dal vivo, nasce solo dai suoi falli */
     else if(_st.g>=2){_st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"seconda ammonizione",lato:W.team});}
     else ev("ammonizione",{chi:chi(W),su:chi(P),lato:W.team});
   }catch(_e){}};
