@@ -3457,6 +3457,10 @@ const getThisWeekMatchday=()=>{
   const vig3535=screen==="convocazione848"&&!!festa848&&!festa848.inNotte2804;
   useEffect(()=>{if(!vig3535||typeof prepara3535!=='function')return;const t=setTimeout(()=>prepara3535(festa848&&festa848.notte2804,player),500);return()=>clearTimeout(t);},[vig3535]);// eslint-disable-line
   useEffect(()=>{if(screen!=="convocazione848"&&typeof butta3535==='function')butta3535();},[screen]);// eslint-disable-line
+  /* [giro 3536 · PO-3763] l'ultima notte di mercato: il salotto delle 23 si prepara mentre scorrono le ore. Rosso __CPM_NO_G3536 */
+  const mer3536=!!notte867&&notte867.ora<23;
+  useEffect(()=>{if(typeof prepara3536!=='function'||!mer3536)return;const t=setTimeout(()=>prepara3536(player),500);return()=>clearTimeout(t);},[mer3536]);// eslint-disable-line
+  useEffect(()=>{if(!(notte867&&(notte867.ora<23||notte867.sc2805))&&typeof butta3536==='function')butta3536();},[notte867]);// eslint-disable-line
   /* [giro 3505 · PO-3732] la conferenza prima della partita (o la presentazione al club nuovo): la sala stampa si prepara nella Home; se prima c'e' la riunione tecnica, mentre il mister parla.
      Rosso __CPM_NO_G3505 */
   const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */

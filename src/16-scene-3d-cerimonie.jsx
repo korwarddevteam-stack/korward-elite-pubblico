@@ -20218,12 +20218,21 @@ const MERCATO2805={
 function mercato2805(p,ch){try{if(!_g2805()||!_g2569()||typeof THREE==='undefined'||!p)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE2569)return null;const c=(ch||[]).filter(x=>x.stato==="aperta"&&x.o&&x.o.club).pop();if(!c)return null;const d=puo2593(p,"mercato.ultimo",{ogni:60,dist:2,varianti:3});return d.si?{h:c.h,club:c.o.club.n,variante:d.variante||0}:null;}catch(_e){return null;}}
 function effettiMercato2805(p,n,k){let q={...p,regia2593:segna2593(p,"mercato.ultimo",n.variante)||p.regia2593};if(k!=="resto")return q;q.coachTrust=clamp((p.coachTrust!=null?p.coachTrust:60)+2,0,100);
   q.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🧳",headline:"La valigia è rimasta a casa",body:`Ultimo giorno di mercato, quasi mezzanotte: hai detto no ${artClub1426(n.club,"a")}. Il mister l'ha saputo.`,color:"#6366f1"}]);return q;}
-function Mercato2805({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);if(!X.current){X.current=val2576(p);X.current.mercato={atto:null};}
+/* [giro 3536 · PO-3763] il salotto dell'ultima notte di mercato si monta di nascosto mentre scorrono le ore, dalle 18. Stesso oggetto per chi prepara e chi apre, come la notte in albergo (giro 3535).
+   Rosso window.__CPM_NO_G3536. */
+let _MER3536=null;
+function firma3536(p){try{return JSON.stringify([p.name,p.avatarId|0,p.jerseyNum||0,p.club&&p.club.id]);}catch(_e){return String(Math.random());}}
+function val3536(p){const f=firma3536(p);if(_MER3536&&_MER3536.f===f&&!_MER3536.usato)return _MER3536;const X=val2576(p);X.mercato={atto:null};return {f,X};}
+function salotto3536(p,X){return <StaffStage2576 tipo="mercato2805" liv={2} club={p.club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={X}/>;}
+function prepara3536(p){try{if(!p||(typeof window!=='undefined'&&window.__CPM_NO_G3536)||!mercato2805(p,[{h:23,stato:"aperta",o:{club:{n:""}}}]))return false;const K=val3536(p);if(!preparaScena3441('mercato',salotto3536(p,K.X),K.f))return false;_MER3536=K;return true;}catch(_e){return false;}}
+function butta3536(){_MER3536=null;buttaScena3441('mercato');}
+function Mercato2805({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),F3536=React.useRef(''),fatto=React.useRef(false),scelta=React.useRef(null);if(!X.current){const K=val3536(p);K.usato=true;X.current=K.X;F3536.current=K.f;}
+  React.useEffect(()=>()=>{_MER3536=null;},[]);
   const fine=()=>{if(fatto.current)return;fatto.current=true;onFine&&onFine(scelta.current);},vai=q=>{if(k)return;scelta.current=q;X.current.mercato.atto=q;setK(q);};
   React.useEffect(()=>{try{window.__CPM_N2804={n,k,vai,X:X.current};}catch(_e){}if(!k)return;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)return;const t=setTimeout(fine,9000);return ()=>clearTimeout(t);},[k]);
   const ag=(p.agent&&p.agent.name)||((typeof agentNameFor==="function")?agentNameFor(p):"")||"Il procuratore",sale=React.useMemo(()=>{try{const f=p.coachTrust!=null?p.coachTrust:60,q={...p,coachTrust:clamp(f+2,0,100)};return (typeof frenoFid2099==="function"?frenoFid2099(q):q).coachTrust>f;}catch(_e){return true;}},[])/* la fiducia ha il tetto dei risultati (giro 2099): se non sale non lo si dice */,ap=MERCATO2805.apre[n.variante%3],dopo=k&&MERCATO2805[k];
   return <Velo2569 titolo="L'ultimo giorno di mercato" sopra={"Si chiude a mezzanotte"} durata={3600000} fondo="#0b141c" onFine={fine}>
-    <StaffStage2576 tipo="mercato2805" liv={2} club={p.club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={X.current}/>
+    <ScenaPronta3441 k="mercato" firma={F3536.current}>{salotto3536(p,X.current)}</ScenaPronta3441>
     <Pannello2804 cpm="mercato2805" k={k} vai={vai} fine={fine} scelte={MERCATO2805.scelte} fx={k==='resto'&&sale?MERCATO2805.fx.resto:null} chiudi={k==='parto'?"Leggi l'offerta ›":"Buonanotte ›"}
       voci={k?[[null,dopo[0],0,true],[ag,dopo[1],1]]:[[ag,ap[0].replace("{c}",n.club),0],[null,ap[1],1,true]]}/>
   </Velo2569>;}
