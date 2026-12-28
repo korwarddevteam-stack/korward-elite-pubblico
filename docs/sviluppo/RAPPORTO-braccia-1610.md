@@ -1405,3 +1405,15 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Rosso gia' su main 795**: saltato-subito-2722 («verde null, rosso null»: non giudica nessuno dei due bracci).
 - **Non girati**: gate completo, partita-vera, telefono.
 - Prima e dopo: `/mnt/project-files/giri/braccia-1610/gol-subito-spalle-3554-prima-dopo.jpg`.
+
+## Giro 3555 · PO-3782 — L'avversario ti salta: la camera passa subito alle spalle dell'eroe
+
+- **Difetto** (film-1700, highlight normali, azione difensiva fallita): il finale partiva col riquadro dell'esito, 1,4 s dopo il sorpasso, e la camera girava di 120-170 gradi attorno all'eroe per prenderlo di fianco o in viso; dietro la tribuna, e in gi155 l'eroe finiva sul bordo da solo.
+- **Correzione** (src/12, finale 1800, `_s55`, rosso `__CPM_NO_G3555`): appena il pallone supera l'eroe di 1,2 u la camera gira dietro di lui (fino a 3,6 rad/s), a 10,5 u, sguardo a meta' fra lui e chi scappa, con la nostra porta davanti. Esclusi i falli e i momenti che contano (li' resta il finale di prima).
+- **Dopo**: attesa 0,13 s (prima 1,39); nell'ultima parte camera dietro l'eroe 100% dei fotogrammi in gi138 e gi155 (prima 34% e 0%).
+- **Guardiano nuovo** `saltato-spalle-3555`, verde e rosso.
+- **Guardiani riparati**, rossi gia' sulla 795: `saltato-subito-2722` (null in tutti e due i bracci: la partita vera non dava piu' quel contrasto) ora misura l'attesa fra sorpasso e finale su scene forzate; `saltato-fuga-2640` (rosso 0,38 contro 0,3) stessa misura e stesse soglie su scene forzate, rosso 0.
+- **Vicini verdi**: difesa-persa-1975, saltato-prato-2491, coperto-2743, duello-davanti-2495, contrasto-perso-2761, recupero-dietro-3158, finale-gira-2972, duello-quadro-3119, gol-subito-1708, dribbling-spalle-3531, gol-subito-spalle-3554, mappa-unica, test:logic 81/0.
+- **Non girati**: gate completo, partita-vera, telefono.
+- **Visto e non toccato**: gi140 «Porta palla nell'angolo» fallita, il pallone e' fuori quadro per quattro quinti della scena.
+- Prima e dopo: `/mnt/project-files/giri/braccia-1610/saltato-spalle-3555-prima-dopo.jpg`.
