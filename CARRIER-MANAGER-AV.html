@@ -6286,6 +6286,15 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
   SITUATIONS.forEach(s=>{if(!s||s._s2762||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,x=(z.x[0]+z.x[1])/2;if(!(x>83.5))return;
     const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
     if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
+/* [giro 3512 PO-3739 · seguito del 2763, rosso __CPM_NO_G3512, guardiano distanza-tiro-2762] CONTA IL BORDO DELLA ZONA, NON IL CENTRO. La regola qui sopra guardava il centro
+   della zona di partenza: una zona larga (x 78-88) passava, e l'eroe poteva nascere a 88. MISURATO nel gioco com'e' (36 scene di tiro): calcio a 9,6-10 u dalla porta in gi98 e gi145,
+   4,9 in gi97, 8 in gi160 secondo il sorteggio. Le scene col pallone gia' dell'eroe arretrano finche' il bordo vicino alla porta sta a x 84 (14,6 u). Zona di prima e spostamento
+   restano in `_s2762`: scelta della scena e probabilita' non cambiano. Deviazioni, controbalzi e cross restano sotto porta. */
+(()=>{try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2763||window.__CPM_NO_G3512))return;
+  const T=[/Solo davanti al portiere!/,/Difensore di fronte — come lo superi/,/Con palla in area — un difensore/,/Sponda e rimorchio in area/,/Tiro ad incrociare sul palo lontano/,/Controllo e tiro fulmineo/,/Tiro col mancino a sorpresa/,/Spalle alla porta in area — come ti giri/,/Cucchiaio in area!/,/Finta di esterno e tiro interno/,/Tiro di potenza sul palo corto/,/Elastico in area/,/Scarta il portiere in uscita/,/Tunnel in area! Passa in mezzo/,/Dribbling in spazio ristretto/,/Davanti alla tua ex squadra/,/Stadio in delirio! Fai il gol/,/Guadagna una punizione!/,/Portiere in uscita — scartalo/,/Taglio dal lato (destro|sinistro) verso il centro/,/Slalom in area! Tre difensori/,/CI CREDIAMO! La rimonta/,/Ultima linea difensiva da superare/,/Cucchiaio a giro sul palo lontano/];
+  SITUATIONS.forEach(s=>{if(!s||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,dx=z.x[1]-84;if(!(dx>0.5))return;const p=s._s2762;
+    s._s2762={dx:(p?p.dx:0)+dx,dy:p?p.dy:0,z:p?p.z:z};s.startZone={...z,x:[z.x[0]-dx,84]};
+    if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],z.x[0]-dx),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
 /* [giro 2821 PO-3048, richiesta coordinatore 26/12 «cerca le ripetizioni negli highlights»] IL TITOLO DELLA SCENA NON TORNA. Misurato su 18 partite vere di fila (117
    highlights): un titolo su tre si era gia' visto nella stessa partita (16) o in quella prima (23), perche' ogni tipo ne aveva due («Fra le linee, X esce in ritardo!»
@@ -35743,6 +35752,13 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          ci arrivava a tempo pieno, il piede faceva 0,37 u a fotogramma. Finita la corsa il tempo scende a 0,6 in un quarto di secondo e risale dopo il colpo. */
       if(isResult&&P.hlType==="penalty"&&sr.current._r3211&&sr.current._r3211.k===P.hlSitKey&&!sr.current._r3211.on&&!(typeof window!=='undefined'&&window.__CPM_NO_G3213)){
         const _Q=sr.current._r3211,_w=_Q.w=(_Q.w||0)+dt,_l=v=>{v=clamp(v,0,1);return v*v*(3-2*v);};slow=Math.min(slow,1-0.4*_l(_w/0.25)*(1-_l((_w-0.65)/0.8)));}
+      /* [giro 3511 PO-3738 · Antonio 25/12 «le conclusioni sono veramente poco naturali», rosso __CPM_NO_G3511, guardiano tiro-vivo-3511] CALCIATO IL PALLONE, IL TEMPO TORNA VERO.
+         MISURATO (28 tiri di piede forzati): il volo e' giusto nel tempo della scena (24-32 u/s), ma quando il tiro arriva dopo la costruzione il rallentatore era ancora a 0,35-0,55 per
+         tutto il volo: da vicino il pallone correva sullo schermo a 5-13 u/s e sembrava rotolare. La preparazione resta al rallentatore; dal contatto si sale a 1 in 0,15 s. */
+      if(isResult&&P.hlType==='shot'&&!P.hlDef&&!tlOn&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3511)){
+        if(ballArcActive&&ballArcT>0&&!(sr.current._v3511&&sr.current._v3511.k===P.hlSitKey))sr.current._v3511={k:P.hlSitKey,t:0};
+        const _V=sr.current._v3511;if(_V&&_V.k===P.hlSitKey){_V.t+=dt;slow+=(1-slow)*Math.min(1,_V.t/0.15);}
+      }else if(!isResult)sr.current._v3511=null;
       const aDt=dt*slow,ak=Math.min(1,aDt*6.5);
       /* [7.461.0] LA DICHIARAZIONE DELLA SCENA, statement ISOLATO fuori da ogni catena if/else (la trappola
          del registratore infilato davanti a un `else if` e' gia' stata pagata nel 7.457). Il renderer non
@@ -38816,6 +38832,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               else if((t==="shot"||t==="penalty"||t==="header")&&!P.hlDef&&(P.hlSuccess===true||P.hlOutcomeKind==="saved")&&ball&&ball.position&&!(typeof window!=='undefined'&&window.__CPM_NO_G2131)){
                 const _l31=Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z);
                 if(t!=="header")ballArcDur=clamp(_l31/(_vRef*0.85)*_shape,Math.max(0.3,ballArcDur*0.67),Math.max(0.3,ballArcDur));
+                if(t==="shot"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3511))ballArcDur=Math.max(ballArcDur,_l31/32);/* [giro 3511] a tempo vero il tiro di prima volava a 38-44 u/s (gi93, gi69): tetto 32, quello dei tiri fuori */
                 ballArcProf='parabola';ballArcH=clamp(1.35*ballArcDur*ballArcDur,0.05,2.2);}
             }
             /* [giro 801] TESTIMONE del bersaglio di tiro e testa (solo banco): lato seminato, bersaglio finale, durata, esito */
