@@ -1227,3 +1227,14 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Guardiano:** `npm run bouquet-3386` (verde 4+4 dita a 2, 5 e 8 s; rosso meno di 4 su 8). `abbraccio-mano-3358` aspetta che la mano sia posata prima di misurare.
 - **Girati verdi:** bouquet-3386, abbraccio-mano-3358 (3 volte), braccia-vita-2570, vita-2570, figlio-2575, viso-bimbi-3359, nozze-finestra-2575 (prima dell'ultimo ritocco alla mano dello sposo), mappa-unica, test:logic 81/0.
 - **Non girati:** gate completo, partita-vera, sentinelle. Nota: il braccio rosso di memoria-2570 e' cieco (non controllato sulla base).
+
+## Giro 3387 · PO-3614 — Le mani del fisioterapista toccano la gamba
+
+- **Censimento:** 60 scene, ogni mano con un oggetto vicino al palmo, distanza delle punte dall'oggetto. Prese a posto quasi ovunque; foto di squadra riguardata da vicino, a posto. Difetto vero solo in fisioterapia.
+- **Difetto (misura):** punte a 4,1-6,9 cm dalla gamba, polsi a 2 cm uno dall'altro (una manica dentro l'altra), i due cavi dello stimolatore attraversavano la coscia del fisioterapista.
+- **Correzione (src/16, `_g3387`, rosso `__CPM_NO_G3387`):** ogni mano cerca una volta la posa su fascia e calza vere (`_posa3358`, che ora sa lavorare anche con un corpo girato: `gira`), le mani stanno ai due capi della fascia, gli elettrodi sul lato interno, i cavi scendono dietro la gamba, passano a terra sotto il lettino e risalgono allo strumento.
+- **Dopo:** in ogni mano almeno due punte entro 2 cm (di solito tre), polsi a 9,2-9,7 cm, nessun punto dei cavi nel corpo.
+- **Guardiano:** `npm run fisio-tocca-3387` (verde e rosso, 45 s).
+- **Girati verdi:** fisio-mani-2627, fisio-mani-3146, fisio-fianco-3362, fisio-schiena-2836, spalla-fisio-3315, fascia-2441, infermeria-1018, infermeria-pelle-2506, abbraccio-mano-3358, bouquet-3386, figlio-2575, braccia-sempre-3199 (parte scene), mappa-unica, test:logic 81/0.
+- **Rosso al limite:** infermeria-1753, controllo «lastra» (soglia 1,3): qui 1,29 e poi 1,65 nella ripetizione; su una versione precedente 1,30. Balla sulla soglia, la lastra al muro non e' stata toccata.
+- **Non girati:** gate completo, partita-vera, sentinelle.
