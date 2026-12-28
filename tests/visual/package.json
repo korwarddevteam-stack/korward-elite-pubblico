@@ -2706,6 +2706,7 @@
     "bouquet-3386": "node bouquet-3386.mjs",
     "fisio-tocca-3387": "node fisio-tocca-3387.mjs",
     "valigia-presa-3388": "node valigia-presa-3388.mjs",
+    "mano-figlio-3389": "node mano-figlio-3389.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
