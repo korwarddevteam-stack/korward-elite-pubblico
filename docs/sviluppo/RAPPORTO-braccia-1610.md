@@ -1093,3 +1093,43 @@ Riguardate da vicino e a posto: presentazione, ufficio del mister, firma, sala s
 
 ## Giro 3311 · PO-3538 — il triangolo scuro nella piega del gomito
 Visto dal giudizio cieco sulle foto. Su ogni corpo a maniche corte, a gomito piegato, una macchia scura netta nella piega. Causa misurata: nel modello la metà bassa del braccio e la mano sono costruite a rovescio (908 triangoli su 1.080, normali e verso d'accordo ma verso dentro); il materiale a due facce le raddrizza guardando il triangolo, e i triangoli che si girano davvero nella piega prendevano la luce al contrario. Ora ogni vertice impara il suo verso una volta al caricamento (`_verso3311`, src/11) e la luce usa quello: geometria intatta. Guardiano `npm run gomito-luce-3311` (nello stesso istante disegna col verso nuovo e con quello di prima: 9 macchie tolte su 14 gomiti, luce/pelle 0,89-0,97; rosso `__CPM_NO_G3311`). Verdi anche mani-1876, mani-1747, guanti-1792, omero-2977, spogliatoio-vicino-3108, test:logic, mappa-unica. Non girati: gate completo, partita-vera.
+
+## Giro 3312 · PO-3539 — la punta di pelle sul polsino
+Mano appoggiata sul tavolo alla firma, tuta e giacca: la pelle del polso usciva dal polsino e finiva in una punta. Il bordo mani/manica era quello della trama del modello, a triangoli grossi. Ora la pelle prima del polso (1,05 della lunghezza, bordo sfumato di un pixel) prende il colore della manica: bordo tondo, seguendo il polso. Provato prima a non disegnarla: si aprivano fessure nere fra mano e polsino, scartato. Guardiano `npm run polsino-3312` (firma e beneficenza: tutte le braccia col taglio, 17.807 e 12.286 pixel di pelle coperti, zero buchi; col buco rimesso apposta diventa rosso; rosso `__CPM_NO_G3312`). Verdi: gomito-luce-3311, mani-1876, mani-1747, guanti-1792, maniche-1799, pieghe-maniche-2860, tuta-dritta-2938, test:logic, mappa-unica. maniche-2014: verde a posto, il suo braccio rosso non cade nello spogliatoio (0,57), identico senza questo giro. gomito-luce-3311: tolleranza dei punti piu' scuri portata da 60 a 150 pixel (sotto carico un gomito sano era a 81). Non girati: gate completo, partita-vera, tute in partita.
+
+## Giro 3313 · PO-3540 — lo scalino della manica con tuta e giacca
+A mezzo braccio, dal lato interno, la manica faceva uno scalino e nella tuta la riga bianca si spezzava. Causa misurata: la manica lunga era un secondo tubo infilato sopra la manica corta; a braccio mosso le due stoffe si staccavano da -9 a +10 mm. Provati e scartati: pesi presi dal triangolo sotto (restavano -7/+10 mm), bordi della riga ricalcolati a ogni quota. Ora la manica corta e' tagliata su un anello e il tubo parte dagli stessi punti, con gli stessi pesi e la stessa luce: una stoffa sola in ogni posa (`cuci` in `_maniche2014`, src/12). Un calcolo per forma del corpo, come prima. Se l'anello non si chiude resta il modo di prima; e' riuscito su tutti i 31 corpi contati in 11 scene. Guardiano `npm run manica-cucita-3313` (ufficio, spogliatoio, beneficenza: 46 punti per braccio, scarto 0, dal polso si arriva al collo; rosso `__CPM_NO_G3313`). Foto `manica-3313-prima-dopo.jpg`. Verdi: maniche-1799, pieghe-maniche-2860, polsino-3312, gomito-luce-3311, tuta-dritta-2938, tuta-tasche-2893, abiti-2975, omero-2977, mappa-unica. maniche-2014: verde a posto, il suo braccio rosso nello spogliatoio non cade (0,44), com'era prima del 3312. Non girati: gate completo, partita-vera.
+
+## Giro 3314 · PO-3541 — Da seduti la mano appoggia sulla coscia
+- Difetto: nello spogliatoio, al riposo del ritiro e in infermeria chi siede con le mani sulle cosce toccava coi soli polpastrelli. Misurato nello spogliatoio: base del palmo 28-33 mm sopra la coscia, nocche 43-50.
+- Causa: `M1884.piega` 1,1 piegava le dita di circa 60 gradi in tutto; la ricerca della quota si fermava al primo contatto, cioe' alle punte.
+- Correzione (src/16): dita quasi distese (0,15), il palmo scende, poi ogni dito gira alla nocca finche' il polpastrello tocca (`_polpastrelli3314`). Ora palmo 5-8 mm, nocche 20-26, polpastrelli da -3 a +3.
+- La guardia di chi si alza (`_fuori3176`) rialzava le dita dell'eroe di 12 mm: da seduto la sua distanza ora e' quella dell'appoggio, e torna piena appena coscia o mano si muovono.
+- Ritiro: `giu1884` da 35 a 4 mm; i 35 toglievano l'aria sotto le dita ad artiglio e col palmo disteso lo mandavano dentro la stoffa (l'ha trovato riposo-2287).
+- Guardiano `npm run mano-coscia-3314` (verde + rosso `__CPM_NO_G3314`).
+- Verdi: mani-cosce-1884, mani-cerchio-3177, mani-alzata-3176, spogliatoio-vicino-3108, panchina-2015, mani-staff-2873, seduti-2902, seduto-1710, mani-2354, riposo-2287, staff-2576, mani-attesa-3152, mani-firma-1882, presidente-2588 (gli ultimi, tranne riposo-2287, prima del solo ritocco al ritiro), mappa-unica, test:logic 81/0.
+- Non girati: gate completo, partita-vera, spogliatoio-854.
+
+## Giro 3315 · PO-3542 — La spalla del fisioterapista
+- Difetto: seduto a massaggiare, la spalla sinistra della maglia usciva a spigolo e la manica le rientrava sotto.
+- Causa: la direzione data al gomito (`polo`, giro 2836) lo spingeva oltre il mezzo del petto. Omero a 133-136 gradi dalla posa di costruzione.
+- Correzione (src/16, `F2607`): gomito davanti al petto e verso il basso, mano alta un poco girata (`giu` -0,15). Omero 104-105, polso entro i limiti dei guardiani gia' esistenti (la prima stesura portava il polso a 70 gradi: bocciata da fisio-mani-2627 e fisio-schiena-2836).
+- Guardiano `npm run spalla-fisio-3315` (verde + rosso `__CPM_NO_G3315`).
+- Verdi: fisio-mani-2627, fisio-schiena-2836, infermeria-1753, mappa-unica, test:logic 81/0; fisio-mani-3146 verde prima dell'ultima taratura del gomito.
+- Braccia rimisurate (braccia-scene-3199) in 56 scene fuori partita: una sola fuori dai limiti del controllo unico, un tifoso della parata (`tifoso2831/1`, gomito destro +27-30 gradi per l'8-17% del tempo, due corse su tre). Scena non toccata dai giri 3311-3315: da correggere a parte.
+- Non girati: gate completo, partita-vera, infermeria-1018/1029/1183.
+
+## Giro 3336 · PO-3563 — Il tifoso della parata che entra in quadro col braccio storto
+
+**Causa.** I tifosi lontani sono fermi per risparmiare; quando uno entra in quadro il corpo si vedeva con la posa vecchia per un fotogramma e poi saltava (gomito da 31 a 90 gradi), e la correzione della cerniera, che ha una velocità limitata, restava indietro. In più il controllo faceva avanzare la regola con l'orologio della macchina invece che con quello della scena.
+**Correzione.** In src/16 la posa e la regola delle spalle si aggiornano nello stesso fotogramma in cui il tifoso entra (rosso `__CPM_NO_G3336`); in `braccia-scene-3199` la regola segue l'orologio della scena.
+**Misure.** 9 corse verdi: scarto massimo 4,5 gradi. Col rosso il difetto torna in 1 corsa su 3 (+22 gradi per l'8% del tempo): è intermittente, lo sorveglia `braccia-sempre-3199`, senza un guardiano suo.
+
+## Giro 3337 · PO-3564 — «T pose e volano» (Antonio, 28/12), ritiro
+
+**Causa.** Fra una pagina e l'altra del ritiro `suona` riavvia la clip con `reset()`, che non rimette il peso. Chi nella pagina prima aveva camminato o corso (`loco2343`) lasciava la clip da fermo a peso zero: il corpo restava nella posa di costruzione, braccia a T e gambe ferme, e se doveva spostarsi scivolava sul prato. A parte, la guardia del portiere e lo sguardo di lato del preparatore tenevano i piedi 12 e 6-7 cm sopra il prato.
+**Correzione (src/16).** Peso rimesso a 1 a ogni avvio; per le due pose il bacino scende istante per istante di quanto serve (copia locale della clip). Rosso `__CPM_NO_G3337`.
+**Misure.** Stagione 9: figure senza animazione 44 → 0, ferme a T oltre un secondo 32 → 0. Stagione 6: 11 → 0 e 7 → 0. Punta del piede di portiere e preparatore da 9-15 cm a 2,8-3,2 cm (come gli altri).
+**Perché il controllo delle braccia non l'aveva visto.** Apre ogni scena da sola: il difetto nasce solo passando da una pagina con movimento alla successiva. E le braccia a T sono dentro i limiti di un braccio vero. Il guardiano nuovo `ritiro-pose-3337` percorre tutte le pagine dal percorso vero.
+**Stessa causa altrove.** Somma dei pesi delle clip e distanza dalla posa di costruzione misurate su 60 scene fuori partita: nessun caso. Restano fuori da questa misura i passaggi fra pagine delle altre scene (letti solo nel codice: rimettono il peso).
+**Controlli.** Verdi ritiro-pose-3337, riposo-2287, passo-ritiro-2343, passo-ritiro-2834, ritiro-971, ritiro-1514, ritiro-1905, ritiro-701, mappa-unica, test:logic 81/0. `ritiro-2417` rosso a tratti: confronta i triangoli di due aperture uguali e oscilla fra 245, 252 e 301 chiamate; sulla base 1b48afad oscilla allo stesso modo (245 contro 252). Non girati: gate completo, partita-vera.

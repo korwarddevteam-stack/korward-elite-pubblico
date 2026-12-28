@@ -5161,11 +5161,16 @@ function _omero2977(g){if(!g||!g.scene||g._k2977||(typeof window!=='undefined'&&
    ogni corpo a maniche corte. Qui, una volta al caricamento, ogni vertice impara il suo verso (per pezzo di superficie, dal volume che racchiude) e la luce usa quello. Geometria, normali e
    triangoli intatti. Nessun costo per fotogramma. L'attributo ha due numeri perche' `_mani1747` ne legge almeno due. Rosso __CPM_NO_G3311. */
 function _no3311(){return typeof window!=='undefined'&&!!window.__CPM_NO_G3311;}
-function _inietta3311(sh){if(sh.fragmentShader.indexOf('vV3311')>=0||sh.fragmentShader.indexOf('#include <normal_fragment_begin>')<0)return;
-  sh.vertexShader='attribute vec2 aV3311;\nvarying float vV3311;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvV3311=aV3311.x;');
-  sh.fragmentShader='varying float vV3311;\n'+sh.fragmentShader.replace('#include <normal_fragment_begin>',THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','abs(vV3311)>0.5?sign(vV3311):(gl_FrontFacing?1.0:-1.0)'));}
+/* [giro 3312 · PO-3539] IL POLSO SENZA PUNTA DI PELLE. A mano piegata la pelle del polso bucava il polsino e finiva in una punta. Il secondo numero dell'attributo dice dove sta il vertice lungo
+   l'avambraccio (0 gomito, 1 polso): chi ha la manica lunga di stoffa (maniche2014) ha la pelle prima del polso del colore della stoffa
+   (non bucata: tagliandola si aprivano fessure nere fra mano e polsino). Rosso __CPM_NO_G3312. */
+const POLSO3312=1.05;
+function _taglia3312(L,hex){if(typeof window!=='undefined'&&window.__CPM_NO_G3312)return;const q=new THREE.Color(hex).convertSRGBToLinear(),c=new THREE.Vector3(q.r,q.g,q.b);for(const m of L||[]){m.userData=Object.assign({},m.userData,{taglia3312:c});m.needsUpdate=true;}}
+function _inietta3311(sh,taglia){if(sh.fragmentShader.indexOf('vV3311')>=0||sh.fragmentShader.indexOf('#include <normal_fragment_begin>')<0)return;
+  sh.vertexShader='attribute vec2 aV3311;\nvarying float vV3311;\nvarying float vL3312;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvV3311=aV3311.x;vL3312=aV3311.y;');
+  sh.fragmentShader='varying float vV3311;\nvarying float vL3312;\n'+sh.fragmentShader.replace('#include <normal_fragment_begin>',THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','abs(vV3311)>0.5?sign(vV3311):(gl_FrontFacing?1.0:-1.0)'));if(taglia){sh.uniforms.uT3312={value:taglia};sh.fragmentShader='uniform vec3 uT3312;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(abs(vV3311)>0.5){float w3312=max(fwidth(vL3312),0.0015);diffuseColor.rgb=mix(uT3312,diffuseColor.rgb,smoothstep(-w3312,w3312,vL3312-'+POLSO3312.toFixed(3)+'));}');}}
 function _luce3311(m){if(!m||_no3311()||(m.userData&&m.userData.luce3311))return m;const P=THREE.Material.prototype,pre=m.onBeforeCompile,vuoto=!pre||pre===P.onBeforeCompile,pk=m.customProgramCacheKey!==P.customProgramCacheKey?m.customProgramCacheKey():vuoto?'':String(pre);
-  const f=function(sh,r){if(!vuoto)pre.call(this,sh,r);_inietta3311(sh);};f._g1741=vuoto||!!pre._g1741;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'v3311|'+pk;m.needsUpdate=true;return m;}
+  const f=function(sh,r){if(!vuoto)pre.call(this,sh,r);_inietta3311(sh,m.userData&&m.userData.taglia3312);};f._g1741=vuoto||!!pre._g1741;m.onBeforeCompile=f;m.customProgramCacheKey=()=>'v3311|'+(m.userData&&m.userData.taglia3312?'T|':'')+pk;m.needsUpdate=true;return m;}
 function _verso3311(g){if(!g||!g.scene||_no3311())return 0;let n=0;const T=THREE;g.scene.traverse(o=>{const m=o.isSkinnedMesh&&o.material;if(!m||Array.isArray(m)||m.name!=='Material.001')return;_luce3311(m);const F=o.geometry,p=F.attributes.position,ix=F.index;if(!p||!ix||F.attributes.aV3311)return;
   F.computeBoundingBox();const q=F.boundingBox.getSize(new T.Vector3()).length()/20000,M=new Map(),id=new Int32Array(p.count);for(let i=0;i<p.count;i++){const k=Math.round(p.getX(i)/q)+','+Math.round(p.getY(i)/q)+','+Math.round(p.getZ(i)/q);if(!M.has(k))M.set(k,M.size);id[i]=M.get(k);}
   const nT=ix.count/3,E=new Map(),vic=[];for(let t=0;t<nT;t++)for(let k=0;k<3;k++){const a=id[ix.getX(t*3+k)],b=id[ix.getX(t*3+(k+1)%3)];if(a===b)continue;const e=Math.min(a,b)*1e6+Math.max(a,b),L=E.get(e)||[];L.push([t,a<b?1:-1]);E.set(e,L);}
@@ -5175,7 +5180,10 @@ function _verso3311(g){if(!g||!g.scene||_no3311())return 0;let n=0;const T=THREE
     if(L.length<20)continue;/* schegge: restano al giudizio della faccia */me.set(0,0,0);for(const t of L)for(let k=0;k<3;k++)me.add(a.fromBufferAttribute(p,ix.getX(t*3+k)));me.multiplyScalar(1/(L.length*3));
     let vol=0;for(const t of L){a.fromBufferAttribute(p,ix.getX(t*3)).sub(me);b.fromBufferAttribute(p,ix.getX(t*3+1)).sub(me);c.fromBufferAttribute(p,ix.getX(t*3+2)).sub(me);vol+=S[t]*a.dot(b.cross(c));}
     for(const t of L)for(let k=0;k<3;k++)V[ix.getX(t*3+k)*2]+=S[t]*(vol<0?-1:1);}
-  for(let i=0;i<p.count;i++)V[i*2]=Math.sign(V[i*2]);F.setAttribute('aV3311',new T.BufferAttribute(V,2));n++;});return n;}
+  for(let i=0;i<p.count;i++)V[i*2]=Math.sign(V[i*2]);V.forEach((_,i)=>{if(i&1)V[i]=9;});
+  {const s=o.skeleton,P=n=>{const i=s?s.bones.findIndex(x=>x&&x.name===n):-1;return i<0?null:new T.Vector3().setFromMatrixPosition(s.boneInverses[i].clone().invert());};for(const l of ['l','r']){const e=P('lowerarm_'+l),h=P('hand_'+l);if(!e||!h)continue;h.sub(e);const L2=h.lengthSq();
+    for(let i=0;i<p.count;i++){a.fromBufferAttribute(p,i).applyMatrix4(o.bindMatrix);if(a.x*e.x>0)V[i*2+1]=a.sub(e).dot(h)/L2;}}}
+  F.setAttribute('aV3311',new T.BufferAttribute(V,2));n++;});return n;}
 /* [giro 3308 · PO-3535] IL GOMITO PIEGATO. MISURATO in infermeria (braccio a 90 gradi): l'anello del gomito ha triangoli lunghi fino a 14 cm e il peso passa dall'omero all'avambraccio di colpo; piegando,
    qualche triangolo si rovescia e resta uno spicchio scuro, che da lontano e' una fila di puntini. Qui, una volta sola sul modello in cache e solo sul corpo delle scene (lod1: il lod0 e' gia' fitto, il lod2 si vede da lontano): entro 9 cm dal gomito
    i lati piu' lunghi di 4,5 cm si dividono a meta', e il peso passa da un osso all'altro in 16 cm lungo la bisettrice del gomito. Punti di prima, mano e manica non cambiano; +584 triangoli per corpo, 4-10 ms una volta sola. Rosso __CPM_NO_G3308. */
