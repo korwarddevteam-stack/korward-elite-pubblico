@@ -16,8 +16,8 @@ export const CASI419 = [
   { k: 'cross-sx-ok', tipo: 'cross', x: 90, y: 44, out: 'success', s0: 180 },
   { k: 'cross-sx-fail', tipo: 'cross', x: 88, y: 40, out: 'fail', s0: 210 },
 ];
-export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso = [], orig = true, foto = null } = {}) {
-  const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: foto ? 2 : 1 }); await installCdnRoutes(page);
+export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso = [], orig = true, foto = null, gira = +(process.env.CPM_GIRA || 0) } = {}) {
+  const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: foto ? 2 : 0.5 }); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; for (const f of r) window[f] = 1; }, rosso);
   try {
     await openMatch(page, port, { skipLoadAll: true, name: 'Testa 419' }); await sleep(1500);
@@ -34,11 +34,16 @@ export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso =
     if (orig) await page.evaluate(({ gi, caso }) => { const ang = caso.tipo === 'angolo'; _ORIG26 = { sit: SITUATIONS[gi], kind: caso.tipo, at: ang ? 'corner' : 'wing', x: ang ? 97 : 88, y: ang ? (caso.y < 50 ? 2.5 : 97.5) : (caso.y < 50 ? 8 : 92), hl: 999, min: 20, active: true }; }, { gi: pr.gi, caso });
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
     await sleep(700);
+    /* [giro 3367] PROVA DELLO STRUMENTO (gira = gradi). Oggi l'eroe attacca il cross correndo verso la porta: anche senza la regola del giro 419 il corpo arriva girato di 0-8 gradi (angoli e cross da
+       sette posizioni) e quel difetto non si puo' piu' far nascere dal gioco. Col braccio rosso la sonda tiene il corpo girato fino al contatto: la misura deve vederlo oltre la soglia. */
+    if (gira) await page.evaluate(g => { const giro = () => { if ((window.__CPM_CONT121 || []).some(x => x.act === 'header')) return; try { const a = (window.__CPM_AV1029() || []).find(a => a && a.proc && a.proc._isHero); if (a) { const p = a.proc.position; a.root.rotation.y = Math.atan2(48.6 - p.x, -p.z) - g * Math.PI / 180; } } catch (e) { } requestAnimationFrame(giro); }; requestAnimationFrame(giro); }, gira);
     await page.evaluate(({ k, out }) => { window.__CPM_FORCE_OUTCOME = out; window.__CPM_RESOLVE(k); }, { k: pr.k, out: caso.out });
     /* foto (foto-419): la scena si ferma nel fotogramma in cui parte l'arco del colpo di testa, la foto non dipende dalla latenza dello scatto */
     if (foto) { const ok = await page.waitForFunction(() => { if ((window.__CPM_CONT121 || []).some(x => x.act === 'header')) { window.__CPM_FROZEN = true; return true; } return false; }, null, { timeout: 40000, polling: 'raf' }).catch(() => false);
       if (ok) { await sleep(500); await page.screenshot({ path: foto }); } await page.evaluate(() => { window.__CPM_FROZEN = false; }); }
-    for (let w = 0; w < 200; w++) { await sleep(250);/* [giro 3366] si aspetta il contatto, non 15 s: con la macchina carica la scena non era finita */ const f = await page.evaluate(() => ({ n: (window.__CPM_CONT121 || []).length, ph: window.__CPM_PHASE ? window.__CPM_PHASE() : null })); if (f.n && f.ph !== 'hl_result') break; }
+    { /* [giro 3367] si aspetta il contatto di testa in secondi di SCENA (8, tetto 150 s di orologio): coi 50 s di prima, con la macchina carica, quattro casi su otto restavano senza contatto */
+      const s0 = await page.evaluate(() => window.__CPM_SCENET || 0), t1 = Date.now();
+      while (Date.now() - t1 < 150000) { await sleep(250); const f = await page.evaluate(() => ({ n: (window.__CPM_CONT121 || []).some(x => x.act === 'header'), s: window.__CPM_SCENET || 0 })); if (f.n || f.s - s0 > 8) break; } }
     const T = await page.evaluate(() => ({ c121: (window.__CPM_CONT121 || []).slice(), c53: (window.__CPM_CONT53 || []).slice(), o26: (window.__CPM_ORIG26 || []).length }));
     const c = T.c121.find(x => x.act === 'header') || null; const c53 = T.c53.find(x => x.tipo) || T.c53[0] || null;
     return { k: caso.k, seed: pr.seed, lab: pr.lab, hl: pr.hl.type + '/' + pr.hl.variant, ang: c ? c.a : null, palla: c ? c.db : null, porta: c ? c.gx : null, x: c ? c.x : null, z: c ? c.z : null,

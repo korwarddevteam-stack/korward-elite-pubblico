@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, sleep } from './lib/harness.mjs';
-import { attendiSalvataggio543 } from './lib/attese-543.mjs';/* [giro 560 · PO-749] si aspetta il salvataggio, non un tempo fisso */
+import { attendiSalvataggio543, attendiEvento543 } from './lib/attese-543.mjs';/* [giro 560 · PO-749] si aspetta il salvataggio, non un tempo fisso */
 import { apriCarriera166, apriPrompt166, gioca166 } from './lib/partita-166.mjs';
 import { misuraFine } from './misura-200.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -96,9 +96,10 @@ console.log('B) verde — partita intera (velocita\' 2)');
     /* dalla 4 si torna alla 2 coi puntini, poi Salta */
     await p.evaluate(() => { const d = document.querySelectorAll('[data-cpm="puntino200"]'); if (d[1]) d[1].click(); }); await sleep(400);
     const t2 = (await misuraFine(p) || {}).scheda;
-    await sleep(800);/* [giro 3068] la carriera non e' montata durante la rassegna: attendiSalvataggio543 qui scade sempre. La partita salvata si controlla sotto, contando lo storico dopo Salta */
+    await attendiEvento543(p, () => !!document.querySelector('[data-cpm="salta200"]'), { motivo: 'tasto Salta a schermo' });/* [giro 1325] evento al posto di sleep(800) · [giro 3068] la carriera non e' montata durante la rassegna: attendiSalvataggio543 qui scade sempre. La partita salvata si controlla sotto, contando lo storico dopo Salta */
     const n0 = await storia(p); const salta = await clic(p, '[data-cpm="salta200"]');
     let n1 = n0, f1 = null; for (let i = 0; i < 30; i++) { await sleep(500); n1 = await storia(p); if (n1 > n0) break; }
+    await attendiSalvataggio543(p, { motivo: 'dopo Salta (carriera montata)' });/* [giro 1325] il salvataggio dopo Salta e' l'evento che chiude la rassegna */
     await sleep(800); f1 = await p.evaluate(() => document.querySelector('[data-cpm="rassegna200"]') ? 'rassegna ancora a schermo' : 'carriera');/* __CPM_PHASE resta all\'ultimo valore dopo lo smontaggio: si guarda il DOM */
     ok(verde, /^2\/4/.test(t2 || '') && salta && n1 === n0 + 1 && f1 === 'carriera' && A.errs.length === 0, `puntino → «${t2}»; Salta torna alla carriera e salva (matchHistory ${n0}→${n1}, fase ${f1}) · errori ${A.errs.length}`);
   } catch (e) { ok(verde, false, 'non giudicato: ' + String(e.message).slice(0, 160)); }
