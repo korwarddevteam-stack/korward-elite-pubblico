@@ -64,3 +64,19 @@ Antonio, sui filmati: «gli abbracci attraversano il corpo dell'eroe, bimbo con 
 - **Abbraccio vivo (28/12, Antonio 02:47 Roma: «Migliora l'abbraccio, sembrano manichini»):** rifatto da capo. Causa: busti a 46 cm, visi fermi a occhi aperti, braccia tese verso punti fissi. Ora: arrivo a gomiti piegati (`apri`), busti a 35 cm, teste appoggiate a quote diverse, occhi chiusi, dondolio, respiro sfasato, mani che scorrono; padre e figlio arrivano dopo; il papa' apre il braccio e il bimbo ci entra sotto, lei gli accarezza il braccio. Le mani si appoggiano a punti cercati sulla pelle una volta sola (`prepara3246`, sotto il velo) e legati all'osso di chi le riceve. La testa parte dal collo dritto (`dritta`): la clip da fermo la faceva ciondolare e il viso spariva. Abbraccio 5 s (erano 4). Misure: 46 punti di mani e braccia nei corpi (figlio) e 38 (genitori), tetto 200 sulla somma di 10 istanti; il rosso (staccati, fermi, occhi aperti, mani affondate) ne fa 5565 e oltre. Giudizio di un sub-agente ignaro: 6 / 6,5, poi 5 / 6; corretti dopo i rilievi principali, la versione finale non l'ha rivista. Restano pieghe di manica che si toccano per 4-5 cm.
 - **Scatto della mano del CT (28/12):** il guardiano, a banco carico, ha visto 144 triangoli di mano nel foglio in un istante su undici. Difetto vero: quando il respiro porta la spalla destra avanti il gomito e' quasi chiuso, il passo intero della correzione del polso rimbalzava e la mano scattava di 3 cm per singoli fotogrammi. Ora il passo si smorza e si tiene il migliore: scarto massimo 1 mm e 0 triangoli in 550 fotogrammi. Il guardiano misura sei fotogrammi per istante invece di uno.
 - **Resta:** contatti leggeri di 3-4 cm fra mano e felpa, gambe che sfiorano la gonna lunga in basso; maniche a contatto sul divano.
+
+## 28/12 — braccia e abbraccio, da capo
+Antonio (09:38): «I video degli abbracci restano poco naturali, nelle convocazioni i protagonisti hanno le braccia troppo lunghe rispetto al
+corpo, soprattutto il bambino».
+- **Misura:** nessun osso si allunga. Eroe omero 26-27 cm, avambraccio 24-25, mano 15 su 1,80 m. Sembravano lunghe perché tese e viste di
+  profilo, con una camera vicina e larga (44°); nel bimbo anche per la testa piccola e le braccia penzoloni.
+- **Bimbo** (solo qui, `propor3246`): braccio ×0,90 e testa ×1,10; aspetta con le mani giunte davanti (`attesaB3246`).
+- **Esultanza e arrivo nell'abbraccio:** il braccio non si distende mai oltre l'86% (`piegate3246`, tetto in `vU`; misurato 72%).
+- **Abbraccio nuovo** (`ABB3246`, `stretti3246`): petti vicini e sfalsati di lato, le teste stanno accanto e non davanti; una mano sopra e una
+  sotto; camera alle spalle di uno dei due con ottica 28-30, così si vedono un viso e le mani sulla schiena. Col figlio si stacca: papà in
+  ginocchio, il bimbo gli salta al collo ripreso di tre quarti, lei si abbassa e li stringe. Coi genitori ripresa unica: mamma, poi il padre.
+- **Guardiano** (`lib/abbracci-3246.mjs`): nuova prova «braccia distese» (rosso 100%), abbraccio col figlio giudicato nei suoi due tempi.
+- **Prese sulla schiena:** il guardiano ha trovato 225 punti affondati col figlio (tetto 200): l'avambraccio tagliava il fianco. La mano va oltre
+  la colonna (`az` 176-184), non sul lato vicino: con 146 i punti salivano a 663. Ora 27-63 col figlio, 154 coi genitori.
+- **Girati verdi:** salotto-3246 (rosso cade), design-system, test:logic, save-compat, convocati-2461, chiusura-2464, scelte-2569, vita-2570, career-critical, notte-2804, volti-casa-3013.
+  **Mai girati:** gate completo, partita-vera. Mai provati: suono, telefono vero.
