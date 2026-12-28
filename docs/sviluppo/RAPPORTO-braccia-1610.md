@@ -1144,3 +1144,45 @@ Antonio 26/12 «cura le scene 3d». Percorse le 18 pagine del ritiro (stagioni 6
 - Guardiano `npm run ritiro-foto-3338` (verde e rosso, stagioni 6 e 9), rosso `__CPM_NO_G3338`.
 - Rifatti e verdi: ritiro-pose-3337, 971, 489, 1514, 1905, viso-3073, riposo-2287, test:logic 81/0, mappa-unica. **ritiro-1774 rosso già sulla base 1b48afad** (colline −47,5 contro −10,9): non di questo giro. ritiro-489 al tramonto: i tifosi (22-26) erano rossi anche sulla base.
 - Non girati: gate completo, partita-vera.
+
+## Giro 3339 · PO-3566 — Chi corre guarda avanti (tapis roulant e scatti)
+
+Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): difetto vero solo dove l'eroe corre. La clip `running` tiene il viso 28-33 gradi verso i piedi. Le altre teste chine sono giuste: chi si allaccia le scarpe nello spogliatoio, chi firma, chi palleggia, il papà col neonato, il fisioterapista.
+- src/16 `StaffStage2576`: durante la corsa il viso sta 7 gradi sotto l'orizzonte (`alzaTesta564`), prima di maschera e tubo. Rosso `__CPM_NO_G3339`.
+- Guardiano `npm run corsa-sguardo-3339` (quattro scene, verde e rosso, 32 s).
+- Rifatti e verdi: maschera-2773, staff-2576, prova-2579, croce-3333, mercato-2805, mappa-unica, test:logic 81/0. Non girati: gate, partita-vera.
+
+## Giro 3340 · PO-3567 — Alberi sospesi dal preparatore, due controlli del ritiro
+- Sintomo: `ritiro-1774` rosso anche sulla base (colline «rosso meno blu» −47,5 contro −10,9).
+- Causa misurata sulla foto: l'inquadratura dell'arrivo è cambiata e il riquadro fisso (0,20-0,26 dell'altezza) leggeva il cielo. Le colline nel gioco sono verdi.
+- Correzione: riquadro 0,29-0,33 × 0,66-0,74, stesse soglie. Verde +7,2, rosso −36,4: `ritiro-1774` VERDE per intero.
+- Censimento dei piedi (60 scene, 12 s l'una; piede a terra oltre 0,25 m/s): nessuna correzione. La corsa di gruppo del ritiro è già misurata da `passo-ritiro-2834` (tetto 8 cm per appoggio); il tapis roulant ha il nastro che si muove. NON verificati da vicino: tifosi della parata (probabile effetto della strada che scorre), sprint dal preparatore, valori piccoli sotto il 12% dei fotogrammi in altre scene.
+- DIFETTO DI GIOCO, scena del personal trainer (tutti i livelli): gli abeti oltre la rete erano la sola chioma (`_abete1759` comincia a 2,4 di quota sua), senza tronco, sospesi a 1-2,3 m da terra (19 su 20). Ora rami bassi a 0,7 m e tronco piantato nel prato, una chiamata di disegno in più. Rosso `__CPM_NO_G3340`.
+- Guardiano nuovo `alberi-terra-3340` (verde 0 su 20, rosso 19 su 20; ritiro 0 su 100). Scuola calcio, autografi e parata non usano questi alberi.
+- `ritiro-1182` rosso anche sulla base (160 chiamate contro 147): i due bracci leggevano istanti diversi della ripresa. Nello stesso istante 185 contro 180. Ora si confronta il picco della finestra: 186 contro 181, verde 3 volte su 3. Stessa correzione in `ritiro-1774` (186 contro 184). Soglie invariate.
+- Lo sprint del preparatore riguardato in fotogrammi: piedi credibili, non toccato.
+- Giocati: alberi-terra-3340, staff-2576, corsa-sguardo-3339, ritiro-1774, 1182, 518, 968, 1029, 1911, passo-ritiro-2834, mappa-unica, test:logic 81/0. NON giocati: gate completo, partita-vera, catena delle sentinelle.
+
+## Giro 3355 · PO-3582 — Drone del preparatore con le eliche staccate; censimento degli oggetti sospesi
+- Censimento: 60 scene, ogni pezzo di ogni oggetto fermo; sono «sospesi» i gruppi di pezzi che non toccano terra, un muro, un altro oggetto o un corpo (scatole con 3 cm di margine, quindi per difetto). I sospetti sono stati guardati: quadri, pannelli, lampade, uccelli, sciarpe alzate e paracadute sono giusti. Parata nera per 5 s nella sonda = schermata di attesa presente nella pagina: giusta.
+- Difetto vero: drone del campo di livello 3 (`AMB2576.trainer`), segno sbagliato nella rotazione dei bracci: stavano di traverso e i quattro motori con le eliche volavano staccati. Rosso `__CPM_NO_G3355`.
+- Guardiano: `alberi-terra-3340` giudica anche il drone (verde 4 motori su 4 attaccati, rosso 0 su 4).
+- NON giocati: gate completo, partita-vera, sentinelle.
+
+## Giro 3356 · PO-3583 — Tifosi della parata dentro il cordolo; censimento dei corpi dentro gli oggetti
+- Censimento: 60 scene, 12 s l'una, ossa di mani, piedi, gambe, tronco e testa contro ogni pezzo chiuso e CONVESSO (oltre 1,5 cm; gli oggetti concavi non sono giudicati). Falsi: il guscio di luce dello spot, camici e strascico, tribuna lontana del ritiro. 
+- Difetto vero: la seconda fila dei tifosi del marciapiede della parata stava a x −11,85, dentro il cordolo (−12,40 … −11,90, alto 0,42): piedi tagliati. Ora a −11,52, sull'asfalto fra cordolo e transenna. Rosso `__CPM_NO_G3356`.
+- Guardiano nuovo `parata-cordolo-3356`: verde 0 su 25 visti, rosso 6 su 24 (fino a 23 cm).
+- Vicini verdi: parata-gente-2534, tifosi-parata-2830, parata-bus-2625, parata-969, parata-pulita-2757. Rossi anche sulla base 1b48afad: parata-vicina-2712 (mano oltre soglia: gi41, gi80, gi57, gi60) e parata-1193 (fotogrammi al secondo). parata-1755 rosso sui fotogrammi con tre browser insieme, rifatto da solo: VERDE.
+- Secondo difetto vero: nella corsa estiva in montagna (`estate.preparazione.1`) il compagno passava col piede dentro un sasso (corsie a z −1,85 e −2,47). I sassi delle corsie ora stanno più in là; stesso rosso, stesso guardiano.
+- Stessa scena: il prato saliva fino a 21 cm oltre x ±3,2 e copriva il piano dell'ombra (quota 1 cm): ombra tagliata di netto e poi assente. Il sentiero ora resta in piano. Il palo del cartello, a 28 cm dal fianco di chi corre, è arretrato di 62 cm. Vale anche per la vacanza in montagna. Vicini verdi: estate-2950, estate-2951, corsa-sguardo-3339.
+- NON giocati: gate completo, partita-vera, sentinelle.
+
+## Giro 3357 · PO-3584 — cappuccio e colletto storti sulla schiena dei tifosi
+
+- **Visto**: da dietro il cappuccio delle felpe era un trapezio storto senza cucitura, il colletto del maglione un labirinto invece che a coste.
+- **Causa**: `_shirtGeoMap` (src/12) mescolava sui triangoli il valore assoluto della distanza dal centro; sui triangoli a cavallo della schiena in mezzo veniva circa 6 cm invece di zero. Ora si mescola la distanza col segno e il valore assoluto si prende dopo. Vale per felpa, giubbotto, maglione, giacca, camice, polo e tuta, davanti e dietro.
+- **Rosso**: `__CPM_NO_G3357`. **Guardiano**: `npm run abiti-schiena-3357` (bordo del cappuccio a 0,70 del busto nelle tre colonne in mezzo: 2 felpe su 2 nel verde, 0 nel rosso).
+- `parata-cordolo-3356` rifa' una volta la prova se sotto carico non ha visto nessun tifoso.
+- **Vicini verdi**: schiena-tuta-2928, schiena-abiti-2926, giubbotto-felpa-2892, camice-polo-2891, giacca-risvolti-2890, cuciture-abiti-2856, abiti-2975, manica-cucita-3313, tifosi-parata-2830, parata-gente-2534, omero-2977, persone-1902 (in due corse), parata-cordolo-3356, mappa-unica, test:logic 81/0. **Rosso anche sulla base**: maniche-2014 (braccio rosso dello spogliatoio che non cade). **Non girati**: gate completo, partita-vera, sentinelle.
+- **Resta**: la fascia sul petto fa un gradino di circa 1 cm su un lato della schiena.
