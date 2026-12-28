@@ -99,12 +99,12 @@ async function provocata(gi, rosso, pass) {
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
     await sleep(500);
     await page.evaluate(k => { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_SPRECA174 = 'saved'; window.__CPM_RESOLVE(k); }, k);
-    for (let w = 0; w < 40; w++) { await sleep(500); const ph = await page.evaluate(() => window.__CPM_PHASE()); if (!/^hl_/.test(ph || '')) break; }
+    for (let w = 0, s0 = null; w < 240; w++) { await sleep(500); const q = await page.evaluate(() => ({ ph: window.__CPM_PHASE(), rv: window.__CPM_REVAT95 || 0, s: window.__CPM_SCENET })); if (!/^hl_/.test(q.ph || '')) break;/* [giro 3304] si aspetta l'esito rivelato piu' 2 s di scena, non 20 s di parete: sul runner lento il tiro del compagno partiva dopo */ if (q.rv && s0 == null) s0 = q.s; if (s0 != null && q.s - s0 > 2) break; }
     const r = await page.evaluate(() => { const R = window.__CPM_RES218 || []; const L = window.__P100 || []; const x = R[R.length - 1] || {};
       const rev = (L.find(f => f[4] > 0) || [])[4] || 0; const fRev = rev ? L.find(f => f[0] >= rev) : null; const lim = fRev && fRev[5] != null ? fRev[5] + 1.5 : null;
       let m = 99; for (const f of L) if ((lim != null && f[5] != null ? f[5] <= lim : true) && f[2] != null) m = Math.min(m, f[2]);
       return { lab: x.label, ovl: String(x.ovl || ''), sp: x.sp298 || null, pas: [...new Set(L.map(f => f[3]))].join('>'), minGB: m, rev: !!rev }; });
-    if (!RE_PARATA.test(r.ovl) || r.sp !== 'saved') return { ...r, nonParata: true };
+    if (!RE_PARATA.test(r.ovl) || r.sp !== 'saved' || !r.rev) return { ...r, nonParata: true };
     return r;
   } catch (e) { return null; } finally { await page.close().catch(() => {}); }
 }
