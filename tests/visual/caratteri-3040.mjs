@@ -33,7 +33,7 @@ const SPIA = () => { window.__F3040 = null; const t0 = performance.now(); const 
     const usate = new Set(); for (const el of document.querySelectorAll('body *')) { if (!el.childNodes.length || el.offsetParent === null) continue; if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
       const cs = getComputedStyle(el); usate.add(cs.fontFamily.split(',')[0].replace(/['"]/g, '').trim() + '|' + cs.fontWeight); }
     const u2 = [...usate].filter(u => /Barlow|KWScript/.test(u));/* check(): vero se il carattere che serve a quel peso e' gia' caricato */
-    window.__F3040 = { ms: Math.round(performance.now() - t0), usate: u2, np: u2.filter(u => { const [f, w] = u.split('|'); return !document.fonts.check(`${w} 16px "${f}"`); }) }; return; } requestAnimationFrame(giro); }; requestAnimationFrame(giro); };
+    window.__F3040 = { ms: Math.round(performance.now() - t0), usate: u2, np: u2.filter(u => { const [f, w] = u.split('|'); return ![...document.fonts].some(k => k.family.replace(/['"]/g, '') === f)/* [giro 2996] check() dice vero anche se il carattere NON e' dichiarato: cosi' il format doppio e' passato per 21 versioni */ || !document.fonts.check(`${w} 16px "${f}"`); }) }; return; } requestAnimationFrame(giro); }; requestAnimationFrame(giro); };
 const nonPronte = s => s.np || [];
 { const ctx = await browser.newContext({ viewport: { width: 412, height: 816 }, serviceWorkers: 'block' }); const pg = await ctx.newPage(); await pg.addInitScript(SPIA);
   await pg.goto(URLB, { waitUntil: 'domcontentloaded' }); await pg.waitForFunction(() => window.__F3040, null, { timeout: 60000 }); const s = await pg.evaluate(() => window.__F3040);
