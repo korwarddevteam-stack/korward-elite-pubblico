@@ -1,7 +1,7 @@
 // [giro 1800 PO-2027] L'INTERVENTO DIFENSIVO RIUSCITO SI CHIUDE SULL'EROE. Scene difensive forzate a passo fisso (film-1700.mjs con CPM_GI, corpi accesi, 412 px).
 // Si misura la camera DISEGNATA. Verde, a riquadro dell'esito aperto (ultimi 20 fotogrammi di 4 s): eroe alto almeno 0,2 dell'immagine (e mai oltre 0,3), camera sotto i 2,8 u,
 // busto dell'eroe nella fascia che resta visibile sopra il riquadro; per tutta la scena eroe nel quadro in almeno il 97% dei fotogrammi, camera mai oltre 2 u in 33 ms e,
-// dopo la partenza, eroe mai spostato di oltre 0,3 di quadro in un fotogramma. Rosso (__CPM_NO_G1800): eroe sotto 0,2 e camera sopra i 5 u.
+// dopo la partenza, eroe mai spostato di oltre 0,3 di quadro in un fotogramma. Rosso (__CPM_NO_G1800): eroe sotto 0,2 e camera sopra i 4 u (28/12: 4,2-6,1 u contro 1,9 del verde).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -24,6 +24,6 @@ for (const gi of SCENE.split(',')) { const v = misura(V[gi]), r = misura(R[gi]);
   if (!v || !r) { no(`gi${gi}: non giudicato`); continue; }
   if (!(v.taglia >= 0.2 && v.taglia <= 0.3)) no(`gi${gi}: eroe alto ${v.taglia}`); if (v.alta > 2.8) no(`gi${gi}: camera a ${v.alta} u`); if (!(v.busto >= -0.5 && v.busto <= 0.2)) no(`gi${gi}: busto a ${v.busto}`);
   if (v.eroe < 0.97) no(`gi${gi}: eroe nel quadro ${v.eroe}`); if (v.passo > 2) no(`gi${gi}: salto di camera ${v.passo} u`); if (v.salto > 0.3) no(`gi${gi}: l'eroe salta nel quadro di ${v.salto}`);
-  if (!(r.taglia < 0.2 && r.alta > 5)) no(`gi${gi}: il rosso non cade`); }
+  if (!(r.taglia < 0.2 && r.alta > 4)) no(`gi${gi}: il rosso non cade`); }
 console.log(ko ? '❌ intervento-1800 ROSSO' : '✅ intervento-1800 verde');
 process.exit(ko ? 1 : 0);

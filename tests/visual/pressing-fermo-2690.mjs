@@ -3,7 +3,7 @@
    Misurato (banco gi14 «Cross basso teso», seme 42, esito riuscito, 7.999.721): il difensore accanto al pallone libero monta pressing582
    per 6 s quasi fermo (0-0,6 u/s); la clip ha per base la corsetta, il giro 2617 ne tiene il ritmo almeno a 0,5: le gambe calciano l'aria.
    Testimone del gioco __CPM_G2690 (solo banco): fotogrammi del gesto col corpo sotto 0,6 u/s (fermo) e somma del peso del gesto su quei
-   fotogrammi (gambe). Bracci: verde e rosso (window.__CPM_NO_G2690), due film ciascuno (la messa in scena del banco cambia fra corse).
+   fotogrammi (gambe). Bracci: verde e rosso (window.__CPM_NO_G2690), un film ciascuno (il caso e' provocato).
    GIUDICA: peso medio da fermo, verde <= 0,1 e rosso >= 0,5. Meno di 10 fotogrammi da fermo in un braccio = non giudicato.
    USO: node pressing-fermo-2690.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
@@ -12,13 +12,14 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const INIT = 'window.__G2690A=[];(function L(){try{const W=window.__CPM_G2690;window.__G2690A[0]=W?{n:W.n,fermo:W.fermo,gambe:W.gambe}:null;}catch(e){};requestAnimationFrame(L)})();';
+// Nel gioco il pressing da fermo capita in una corsa su quattro: il banco lo chiede (__CPM_OST2690, il primo corpo fermo monta pressing582), uguale nei due bracci.
+const INIT = 'window.__CPM_OST2690=1;window.__G2690A=[];(function L(){try{const W=window.__CPM_G2690;window.__G2690A[0]=W?{n:W.n,fermo:W.fermo,gambe:W.gambe}:null;}catch(e){};requestAnimationFrame(L)})();';
 function film(flags) {
   return new Promise(res => {
     const out = fs.mkdtempSync('/tmp/pressing-fermo-2690-');
     const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],
       env: { ...process.env, CPM_INIT: INIT, CPM_ARRAY: '__G2690A', CPM_OUT: out, CPM_SEME: '42', CPM_GI: '14', CPM_ESITO: 'success',
-        CPM_SEC: '10.1', CPM_OGNI: '6', CPM_W: '384', CPM_H: '758', CPM_FLAGS: flags } });
+        CPM_SEC: '6', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_DSF: '0.4', CPM_FLAGS: flags } });
     let err = ''; p.stderr.on('data', d => { err += d; });
     const t = setTimeout(() => p.kill('SIGKILL'), 560000);
     p.on('close', code => { clearTimeout(t); const f = path.join(out, 'array.json');
@@ -28,7 +29,7 @@ function film(flags) {
   });
 }
 console.log('[pressing-fermo-2690] pressing da fermo: gambe alla posa da fermo, banco gi14 seme 42');
-const LAVORI = [() => film(''), () => film('__CPM_NO_G2690'), () => film(''), () => film('__CPM_NO_G2690')];
+const LAVORI = [() => film(''), () => film('__CPM_NO_G2690')];
 const B = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; B[j] = await LAVORI[j](); } };
   await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta */
 if (B.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }

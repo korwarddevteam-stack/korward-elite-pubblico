@@ -12,7 +12,7 @@ const conta = `const P=window.__P1610;if(!P.s||!P.r)return;const N=window.__n72=
  const p=nk.getWorldPosition(new T.Vector3()),q=p.clone();q.y+=0.2;const a=p.project(P.c),z=q.project(P.c),x=(a.x+1)/2*W,y=(a.y+1)/2*H,u=Math.abs(z.y-a.y)/2*H/0.2,x0=Math.round(x-0.34*u),y0=Math.round(y-0.24*u),w=Math.round(0.68*u),h=Math.round(0.30*u),d=new Uint8Array(w*h*4);gl.readPixels(x0,y0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,d);
  let gi=0;for(let i=0;i<d.length;i+=4)if(d[i]>120&&d[i+1]>0.80*d[i]&&d[i+2]<0.70*d[i+1])gi++;
  const c=mp.image,X=document.createElement('canvas');X.width=c.width;X.height=c.height;const g=X.getContext('2d');g.drawImage(c,0,0);const D=g.getImageData(0,0,X.width,X.height).data;let cr=0;for(let i=0;i<D.length;i+=4)if(Math.abs(D[i]-205)<14&&Math.abs(D[i+1]-32)<14&&Math.abs(D[i+2]-44)<14)cr++;
- const L=strati1902({stile:'polo'},{G:[238,241,244],P:[138,28,43],W:[255,255,255],K:[0,0,0]}).some(l=>l.c[0]===205);O={punti:w*h,gi,mille:+(gi/(w*h)*1000).toFixed(1),cr,bianca:L};}catch(e){O={ecc:String(e)};}P.salta=s0;if(S0)S0.on=on;window.__M72=O;`;
+ const L=strati1902({stile:'polo',cura:1},{G:[238,241,244],P:[138,28,43],W:[255,255,255],K:[0,0,0]}).some(l=>l.c[0]===205);O={punti:w*h,gi,mille:+(gi/(w*h)*1000).toFixed(1),cr,bianca:L};}catch(e){O={ecc:String(e)};}P.salta=s0;if(S0)S0.on=on;window.__M72=O;`;
 const srv = await startServer(), b = await launchBrowser(); let ko = 0;
 for (const rosso of [0, 1]) { let R = null;
   const r = await apri(b, srv.address().port, 'tattico2872', { sec: 4, eti: 'g2872' + (rosso ? 'r' : ''), conta, flag: rosso ? ['__CPM_NO_G2872'] : [], pagina: p => { const c = p.context(), z = c.close.bind(c); c.close = async () => { R = await p.evaluate(() => window.__M72 || null).catch(() => null); return z(); }; } });
