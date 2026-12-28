@@ -1352,3 +1352,19 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Limiti.** Una scena misurata (gi64) su cinque semi; non girati gate completo, partita-vera, telefono.
 
 **Nota memoria (giri 3470-3471).** memoria-938 è rosso sul ramo (430 MB alla terza partita, limite 400) e uguale sulla 7.999.793 senza queste modifiche (432 MB): resta viva una scena per ogni partita giocata. Non dipende da questi giri.
+
+## Giro 3472 · PO-3699 — dopo il gol nessuno passa davanti alla camera
+**Difetto.** Subito dopo il gol un avversario attraversava l'inquadratura a tutto schermo e copriva chi esulta.
+**Misura** (film a passo fisso, sette scene di gol per quattro semi, 28 in tutto): in gi64 seme 52 un avversario a 9 u/s passa a 2,2-2,4 u dall'obiettivo. **Causa.** La spinta del giro 1414 tiene gli avversari a 3,4 u dall'eroe, ma la camera della festa gli gira attorno anche più vicino.
+**Correzione** (src/12, accanto al 1414). Chi si trova nel corridoio fra la camera (dov'è e dove sarà fra un terzo di secondo) e l'eroe si ferma sul bordo, dalla parte in cui sta. I compagni che corrono ad abbracciare girano al largo solo dall'obiettivo.
+**Risultato.** Camera libera in tutte e 28 le scene (prima 14 corpi-fotogrammi addosso all'obiettivo).
+**Guardiano** `festa-libera-3472`, rosso `__CPM_NO_G3472`. In `esultanza-avversari-1414` il braccio rosso spegne anche questa regola, che da sola copriva il suo difetto; soglie invariate.
+**Limiti.** Il difetto grosso esce solo nel seme 52. Sullo stesso ramo memoria-938: 246 MB alla terza partita (793: 432), ma ancora rosso per il conteggio delle scene vive (3): lo cura il giro 3476. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3529 · PO-3756 — nel colpo di testa il marcatore non copre l'eroe
+**Censimento** (26 scene di gol, film a passo fisso): nel tiro l'eroe resta scoperto; nel colpo di testa no. In gi6 l'avversario sta sulla linea camera-eroe nel 52-79 % dei fotogrammi fra la salita e l'esultanza (semi 52 e 5).
+**Causa.** Chi contrasta resta fermo 1,6 u dietro l'eroe e 0,57 u di lato; la camera girando se lo ritrova davanti quando il pallone è partito.
+**Correzione** (src/12). Dal gesto all'esultanza l'avversario vicino all'eroe e sulla linea della camera si scosta fino a 1,1 u di lato, a non più di 1,8 u/s: è lo spostamento di chi salta.
+**Risultato.** 0 % su entrambi i semi. **Guardiano** `testa-scoperta-3529`, rosso `__CPM_NO_G3529`.
+**Rossi già sulla base.** testa-libera-2866: braccio verde a posto, braccio rosso cieco (testa64 a 0,65-0,71 u contro 0,5), uguale sul commit c48befa46.
+**Limiti.** Solo esiti di gol; non girati gate completo, partita-vera, telefono.
