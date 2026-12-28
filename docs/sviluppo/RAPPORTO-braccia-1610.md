@@ -1393,3 +1393,15 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 **Correzione** (src/12): la regola 2779 vale da x 47.
 **Risultato** (film a passo fisso, 50 ms): scatto 4,76 → 0,19 u. dribbling-226 su gi18: 2 su 2 verdi, zero salti.
 **Guardiano** `gol-compagno-fermo-3532`, rosso `__CPM_NO_G3532`. Vicini verdi: gol-compagno-2779, compagno-1807, pallone-vista-2084, palo-compagno-2273, assist-fuori-2179, marcatore-rete-3155, dribbling-spalle-3531, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera, telefono; dribbling-226 solo su gi18.
+
+## Giro 3554 · PO-3781 — Gol subito dopo un intervento a vuoto: l'eroe resta di spalle, chi segna non sta addosso alla camera
+
+- **Difetto** (film-1700, seme 61, highlight normali gi33, 44, 132, 134 con esito «goal_against»): dall'ingresso in rete il viso dell'eroe era verso la camera nel 91% dei fotogrammi in gi33 e nel 72% in gi132 (91% nel giro del guardiano). In gi33 il marcatore esultava a 1,4 u dall'obiettivo e copriva un quarto dell'immagine.
+- **Causa**: dopo l'intervento l'eroe tornava al suo punto logico, verso il campo, e la corsa lo girava; la camera (giro 1708) era alle sue spalle rispetto alla porta, quindi lo prendeva in viso.
+- **Correzione** (src/12, `_subito3554`, rosso `__CPM_NO_G3554`): se il punto logico e' verso il campo l'eroe non ci torna; si gira verso il pallone in rete; la camera sceglie il lato libero restando entro 0,3 rad (oltre 0,45 eroe, pallone e pali non stanno insieme su un telefono); il marcatore si sposta di lato fuori dal cono dell'obiettivo prima di esultare.
+- **Dopo**: viso gi33 0%, gi132 9-10%, gi44 11%, gi134 22% (prima 10% e 21%: invariati); pallone e pali nel quadro in 16 scene su 16.
+- **Guardiano** `gol-subito-spalle-3554` (~20 s), verde e rosso.
+- **Vicini verdi**: gol-subito-1708, gol-subito-2121, perso-subito-3422, difesa-persa-1975, portiere-nostro-2036, anticipo-tuffo-2785, dribbling-spalle-3531, guardia-finita-3530, mappa-unica, test:logic 81/0.
+- **Rosso gia' su main 795**: saltato-subito-2722 («verde null, rosso null»: non giudica nessuno dei due bracci).
+- **Non girati**: gate completo, partita-vera, telefono.
+- Prima e dopo: `/mnt/project-files/giri/braccia-1610/gol-subito-spalle-3554-prima-dopo.jpg`.

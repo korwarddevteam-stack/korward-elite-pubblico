@@ -26925,8 +26925,13 @@ function _guardia83(a,P,S){if((typeof window!=='undefined'&&window.__CPM_NO_G168
 const _no3471=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3471;
 /* [giro 3531 · PO-3758, rosso __CPM_NO_G3531, guardiano dribbling-spalle-3531] SALTATO L'UOMO L'EROE NON TORNA INDIETRO. Misurato in film (gi30, seme 52): alla fine dello scatto supera di 0,5-0,9 u il punto d'arrivo e
    ci tornava camminando: il corpo si girava da 90 a 257 gradi e la camera, che gli sta dietro, lo prendeva in viso per il resto della scena. Dopo un pallone recuperato lo stesso passo indietro (0,85 u). Se il punto e' gia' alle spalle ed e' vicino, si ferma dov'e'. */
+/* [giro 3554 · PO-3781, rosso __CPM_NO_G3554, guardiano gol-subito-spalle-3554] GOL SUBITO: L'EROE GUARDA LA SUA PORTA, NON LA CAMERA. Misurato in film (seme 61, gi33 e gi132): dopo l'allungo a vuoto tornava indietro di
+   0,9 u verso il campo, il corpo si girava per camminare e restava col viso in camera, mani in testa, per il 91% e il 72% del finale. Ora si ferma dov'e' arrivato e si volta verso il pallone in rete; e la camera, che
+   arriva alle sue spalle (giro 1708), sceglie il lato senza un avversario a un passo dall'obiettivo (gi33: chi esultava a 2,1 u copriva un quarto dell'immagine). */
+const _subito3554=P=>P.matchPhase==='hl_result'&&!!P.hlDef&&P.hlSuccess===false&&!!(P.hlDefTraj&&P.hlDefTraj.toOwnGoal)&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3554);
 function _supera3531(m,P,dx,dz,d,salto){
-  if(P.matchPhase!=='hl_result'||P.hlSuccess!==true||!(P.hlDef||P.hlType==='dribble')||(typeof window!=='undefined'&&window.__CPM_NO_G3531)){m._su3531=null;return false;}
+  const W=typeof window!=='undefined'?window:{},vinta=P.hlSuccess===true&&(P.hlDef||P.hlType==='dribble')&&!W.__CPM_NO_G3531,subito=_subito3554(P)&&dx>0/* il punto sta verso il campo: verso la porta ci torna, e' gia' il verso giusto */;
+  if(P.matchPhase!=='hl_result'||!(vinta||subito)){m._su3531=null;return false;}
   if(d>1.8||salto>0.5){m._su3531=null;return false;}
   if(m._su3531!==P.hlSitKey&&salto<0.02&&d>0.06&&d<1.2&&Math.hypot(m._hvx||0,m._hvz||0)>0.8&&(m._hvx||0)*dx+(m._hvz||0)*dz<0)m._su3531=P.hlSitKey;
   return m._su3531!=null&&m._su3531===P.hlSitKey;}
@@ -41874,7 +41879,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             for(let i=0;i<_players.length;i++){const pi=_players[i],q=all[i];if(!pi||!pi.mesh||!q||q.gk||q.team!=='away')continue;const d=Math.hypot(pi.mesh.position.x-_o[0],pi.mesh.position.z-_o[1]);if(d<_bd){_bd=d;G.m=pi.mesh;}}
             if(G.m){G.x=G.m.position.x;G.z=G.m.position.z;const _cc=[];for(let i=0;i<_players.length;i++){const pi=_players[i],q=all[i];if(!pi||!pi.mesh||!q||q.gk||q.team!=='away'||pi.mesh===G.m)continue;const d=Math.hypot(pi.mesh.position.x-G.x,pi.mesh.position.z-G.z);if(d<18)_cc.push([d,pi.mesh]);}
               _cc.sort((a,b)=>a[0]-b[0]);G.c=_cc.slice(0,2).map(e=>e[1]);}}
-          if(G.in&&G.m){G.t+=aDt;const M=G.m;M.position.x=G.x;M.position.z=G.z;M._hvx=0;M._hvz=0;M._px=G.x;M._pz=G.z;if(G.t>0.25)M._cel577='cielo577';
+          if(G.in&&G.m){G.t+=aDt;const M=G.m;
+            /* [giro 3554] chi ha segnato si ferma fuori dal cono dell'obiettivo: la camera che finisce alle spalle dell'eroe gli arrivava addosso (gi33: testa e braccio in primo piano per tutta la scena) */
+            const _o8=_subito3554(P)?sr.current._o1708:null;let _fuori=true;if(_o8&&_o8.o54!=null){const a=Math.atan2(hero.position.x+48.6,hero.position.z)+_o8.o54,ux=Math.sin(a),uz=Math.cos(a),rx=G.x-hero.position.x,rz=G.z-hero.position.z,al=rx*ux+rz*uz,la=-rx*uz+rz*ux,c=_o8.r-al;
+              if(G.sg==null)G.sg=la<0?-1:1;const m=(al>0.3&&c>-1.4&&c<6?Math.max(1.5,c*0.4+1):0)-la*G.sg;if(m>0.02){G.v=Math.min(4.2,(G.v||0)+aDt*14,m*6+0.3);const q=Math.min(m,G.v*aDt)*G.sg;G.x-=uz*q;G.z+=ux*q;if(m>0.25)_fuori=false;}else G.v=0;}
+            M.position.x=G.x;M.position.z=G.z;M._hvx=0;M._hvz=0;M._px=G.x;M._pz=G.z;if(G.t>0.25&&_fuori)M._cel577='cielo577';
             for(const m of G.c){const pv=m._p2121c;const v=(pv&&aDt>0)?Math.hypot(m.position.x-pv[0],m.position.z-pv[1])/aDt:9;m._p2121c=[m.position.x,m.position.z];m._v2121c=(m._v2121c==null?v:m._v2121c+(v-m._v2121c)*Math.min(1,aDt*6));
               m._cel577=(G.t>0.5&&m._v2121c<1.2)?'applauso577':(m._cel577==='applauso577'?null:m._cel577);}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_G2121C={in:G.in,t:+G.t.toFixed(2),src:G.src?G.src.map(v=>+v.toFixed(1)):null,m:G.m?[+G.m.position.x.toFixed(1),+G.m.position.z.toFixed(1),G.m._cel577||'']:null,c:G.c.map(m=>m._cel577||'')};}catch(_e){}}}
@@ -47458,7 +47467,12 @@ sr.current._c1272v=true;
          O8=S8._o1708={k:_k8,t:0,th:Math.atan2(dx,dz),r:Math.min(16,Math.hypot(dx,dz)),y:camera.position.y,v:0,lato:0,res:9};}
        if(O8){const _d8=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};O8.t+=dt;
          const ux=hero.position.x+48.6,uz=hero.position.z,dg=Math.hypot(ux,uz)||1,th0=Math.atan2(ux,uz);
-         if(!O8.lato)O8.lato=_d8(O8.th-th0)>=0?1:-1;const d=_d8(th0+O8.lato*0.3-O8.th);/* 0,3 rad di lato: l'eroe non copre la porta */
+         if(!O8.lato){O8.lato=_d8(O8.th-th0)>=0?1:-1;O8.o54=O8.lato*0.3;
+           if(_subito3554(P)){/* [giro 3554] fra i due lati, quello coi primi 6 u davanti all'obiettivo liberi */const R=clamp(17-dg,6,10.5);let b=1e9;for(const q8 of [0.3,0.2,-0.3,-0.2]/* oltre 0,45 rad eroe, pallone e pali non stanno insieme in un telefono */){const o=q8*O8.lato;const a=th0+o,cx=hero.position.x+Math.sin(a)*R,cz=hero.position.z+Math.cos(a)*R,ux8=-Math.sin(a),uz8=-Math.cos(a);let c=Math.abs(Math.abs(o)-0.3)*1.5+(q8<0?0.4:0);
+             for(const q of (S8.players||[])){const m=q&&q.mesh;if(!m||m===hero||m.visible===false)continue;const x=m.position.x-cx,z=m.position.z-cz,al=x*ux8+z*uz8,la=Math.abs(-x*uz8+z*ux8);if(al>-0.5&&al<6)c+=Math.max(0,1.3+Math.max(0,al)*0.2-la)*(7-al)*0.5;}
+             if(q8===0.3&&c<1.2){O8.o54=o;break;}/* il lato piu' vicino e' gia' libero: si resta li', il giro piu' lungo arriverebbe dopo il pallone */if(c<b){b=c;O8.o54=o;}}
+             O8.lato=O8.o54>=0?1:-1;if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_O54=[O8.o54,+b.toFixed(2)];}}
+         const d=_d8(th0+O8.o54-O8.th);/* 0,3 rad di lato: l'eroe non copre la porta */
          if(!O8.vm){const vp=(S8._bx1708-_dp8)/Math.max(dt,1e-3);O8.vm=vp>3?clamp(1.35*Math.abs(d)/Math.max(0.1,(_dp8-1)/vp-0.08),3.4,5.6):4.2;}/* arriva in posto prima del pallone: velocita' scelta alla partenza da quanto manca alla porta */
          else if(!(typeof window!=='undefined'&&window.__CPM_NO_G3214)&&ballArcActive&&_dp8>1){const vp=(S8._bx1708-_dp8)/Math.max(dt,1e-3);if(vp>3)O8.vm=Math.max(O8.vm,clamp(1.35*Math.abs(d)/Math.max(0.1,(_dp8-1)/vp-0.08),3.4,5.6));}/* [giro 3214 PO-3441, rosso __CPM_NO_G3214, guardiano gol-subito-1708] il pallone parte piano e accelera (gi44: da 10 a 33 u/s): col conto fatto solo alla partenza la camera arrivava 0,3 s dopo e l'ingresso in rete restava fuori quadro */
          O8.v=Math.min(O8.v+dt*32,O8.vm,Math.abs(d)*8);O8.th+=Math.sign(d)*Math.min(Math.abs(d),O8.v*dt);O8.res=Math.abs(d);
@@ -48790,6 +48804,9 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           else if(_du650!=null){const _cy=_yaw650(_a);let _d=((_du650-(_cy==null?_a.root.rotation.y:_cy))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_d*Math.min(dt*8,1);}
           else if(_df650!=null){const _cy650=_yaw650(_a);let _da650=((_df650-(_cy650==null?_a.root.rotation.y:_cy650))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=_da650*Math.min(dt*10,1);if(_a._gName){_a._tgt517=_df650;_a._aim517=_df650;}}
           else if(_tst419){const _ta419=Math.atan2(GOAL_LINE_X-_p.position.x,0-_p.position.z);let _da419=((_ta419-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da419*Math.min(dt*9,1);}
+          else if(_ai===0&&sr.current._gs2121&&sr.current._gs2121.in&&(!_a._gName||_a._gName==='testa577')&&!(_a._v2121>0.8)&&_subito3554(propsRef.current||{})){/* [giro 3554] verso il pallone in rete, col tempo dei passi (come il portiere del 2270) */
+            const _t54=Math.atan2(-49-_p.position.x,clamp(ball.position.z,-3.4,3.4)-_p.position.z),_d54=Math.atan2(Math.sin(_t54-_a.root.rotation.y),Math.cos(_t54-_a.root.rotation.y)),_w54=clamp(_d54*4,-3.6,3.6),_v54=_a._v3554||0;
+            _a._v3554=_v54+clamp(_w54-_v54,-dt*16,dt*16);_a.root.rotation.y+=Math.abs(_d54)<Math.abs(_a._v3554*dt)?_d54:_a._v3554*dt;}
           else if(_ai===0&&_a._gName==='miss'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G1050G||window.__CPM_NO_G1029E))){/* [giro 1050 PO-1253, rosso __CPM_NO_G1050G] IL DISAPPUNTO
             NON GIRA IL CORPO: ha le gambe ferme (giro 1029, _idleCalmo1029) e qui il corpo ruotava lo stesso (mira o direzione di corsa):
             misurato (eroe-gambe-1029, partita vera seme 11) ~130 gradi in 2,5 s al 36' e al 76', i piedi strisciavano in tondo sul prato
