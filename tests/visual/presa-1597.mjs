@@ -1,63 +1,29 @@
 #!/usr/bin/env node
 /* GUARDIANO presa-1597 — giro 1597, PO-1824 (Antonio 23/12: «le chiusure dei difensori sembrano irreali e sbilenche»).
-   Contrasto dell'eroe perso (esito beaten): il pallone schizza via di lato e chi ha vinto il duello lo raggiunge a 1,3-1,4 u e si ferma li'
-   ~0,35 s prima di prenderlo, perche' il suo punto (0,6 u dietro il pallone nel suo verso) gli resta a piu' di 0,8 u e la presa del giro 1593
-   non scatta. Ora la presa scatta anche mentre frena sul suo punto (src/12, blocco _post31). Partita vera: salvataggio S12 come difensore,
-   notte, pilota automatico «first», semi CPM_SEMI, primo highlight. Misura in tempo di scena durante l'esito: tempo con il
-   vincitore (l'avversario che a fine finestra ha il pallone) fra 0,9 e 2,2 u dal pallone e quasi fermo (sotto 1,5 u/s), dopo che il pallone si
-   e' mosso e allontanato oltre 2,2 u, e prima che lo prenda (entro 0,9 u).
-   VERDE: fermo <= 0,15 s. ROSSO (window.__CPM_NO_G1597): fermo >= 0,25 s. Esce 0 solo con verde verde E rosso rosso. */
-import fs from 'node:fs';
-if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-/* [giro 3031] un seme solo invecchia a ogni modifica del motore (col 145 il duello non lascia piu' il pallone lontano): si prova il rosso sui semi in ordine
-   finche' il difetto si vede, poi si giudica il verde su QUELLA partita. Nessun seme che lo mostri = prova cieca = rosso. */
-const SEMI = String(process.env.CPM_SEMI || '149,145,152,153,154,155').split(',').map(Number); let SD = SEMI[0];
-const srv = await startServer(); const b = await launchBrowser();
-async function gioca(rosso) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.5 /* [giro 3031] si misurano posizioni: piu' fotogrammi */ });
-  const page = await ctx.newPage(); await installCdnRoutes(page);
-  const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
-  const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + SD; pl.position = 'Difensore';
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'night';
-    window.__CPM_REC = 1; if (r) window.__CPM_NO_G1597 = 1; localStorage.setItem('cpm-match-speed', '1');
-    if (!sessionStorage.getItem('__p1597')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1597', '1'); } }, [sv, rosso]);
-  await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
-  try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
-  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
-  try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
-  await page.evaluate(() => window.__CPM_CAREER.playMatch());
-  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
-  await page.evaluate(([s]) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'first', tickMs: 150 }), [SD]);
-  const t0 = Date.now(); const R = []; let visto = false, kind = null;
-  while (Date.now() - t0 < 300000) {
-    let o = null; try { o = await page.evaluate(() => { const ph = window.__CPM_PHASE && window.__CPM_PHASE(); if (ph !== 'hl_result') return { ph };
-      const S = window.__CPM_STATE(); const B = window.__CPM_BALL();
-      return { ph, t: window.__CPM_SCENET || 0, b: [B.x, B.y], P: S.players.map(q => [q.x, q.y, q.team === 'away' && !q.gk ? 1 : 0]), k: window.__CPM_LASTKIND || null }; }); } catch (e) { break; }
-    if (!o) break;
-    if (o.ph === 'hl_result') { visto = true; R.push(o); if (o.k) kind = o.k; }
-    else if (visto || o.ph === 'ended') break;
-    await sleep(30);
-  }
-  await ctx.close().catch(() => {});
-  // vincitore: l'avversario piu' vicino al pallone all'ultimo campione
-  let fermo = 0, presa = null, mosso = null, win = -1, lontano = false;
-  if (R.length > 5) { const L = R[R.length - 1]; let bd = 1e9; L.P.forEach((p, i) => { if (!p[2]) return; const d = Math.hypot(p[0] - L.b[0], (p[1] - L.b[1]) * 0.68); if (d < bd) { bd = d; win = i; } });
-    for (let j = 1; j < R.length; j++) { const o = R[j], q = R[j - 1], p = o.P[win], pq = q.P[win]; if (!p || !pq) continue; const dt = o.t - q.t; if (dt <= 0) continue;
-      if (mosso == null && Math.hypot(o.b[0] - q.b[0], o.b[1] - q.b[1]) > 0.05) mosso = o.t;
-      const dd = Math.hypot(p[0] - o.b[0], (p[1] - o.b[1]) * 0.68), v = Math.hypot(p[0] - pq[0], (p[1] - pq[1]) * 0.68) / dt;
-      if (mosso != null && dd > 2.2) lontano = true;
-      if (lontano && presa == null && dd < 0.9) presa = o.t;
-      if (lontano && presa == null && dd > 0.9 && dd < 2.2 && v < 1.5) fermo += dt; } }
-  const r = { campioni: R.length, vincitore: win, fermo: +fermo.toFixed(2), presa: presa != null, errori: errori.length };
-  console.log(`  ${rosso ? 'ROSSO' : 'VERDE'}: ${JSON.stringify(r)}`); return r;
+   Contrasto dell'eroe perso: il pallone schizza via di lato e chi ha vinto il duello lo raggiunge a 1,3-1,4 u e si ferma li' prima di prenderlo,
+   perche' il suo punto (0,6 u dietro il pallone nel suo verso) gli resta a piu' di 0,8 u e la presa del giro 1593 non scatta. Ora la presa scatta
+   anche mentre frena sul suo punto (src/12, blocco _post31).
+   [giro 3365 PO-3592] Le partite vere a seme fisso non mostravano piu' il caso (rosso cieco su sei semi, dieci minuti): scene forzate (film-1700), un minuto.
+   Misura in tempo di scena durante l'esito, fra il pallone che scappa (oltre 1,2 u da chi vince, cioe' l'avversario che a fine scena
+   gli e' piu' vicino) e la presa (entro 0,9 u).
+   VERDE: preso, e fermo accanto (sotto 1,5 u/s entro 2,2 u) al massimo 0,15 s, in ogni scena (misurato 0). ROSSO (window.__CPM_NO_G1597): fermo almeno 0,25 s in 4 scene su 5 (misurati 0,30-1,45). */
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const FILA = (process.env.CPM_GI || '130,138,139,183,189').split(',').map(Number);
+const INIT = `window.__V97=[];(()=>{let u=-1;setInterval(()=>{try{if(window.__CPM_PHASE()!=='hl_result')return;const t=window.__CPM_SCENET||0;if(t===u)return;u=t;const S=window.__CPM_STATE(),B=window.__CPM_BALL();
+window.__V97.push([(window.__CPM_CURSIT()||{}).gi,+t.toFixed(3),+B.x.toFixed(2),+B.y.toFixed(2),S.players.map(q=>q.team==='away'&&!q.gk?[+q.x.toFixed(2),+q.y.toFixed(2)]:0)]);}catch(e){}},16)})();`;
+const braccio = flag => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'r1597-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: INIT, CPM_ARRAY: '__V97', CPM_SEME: '42', CPM_GI: FILA.join(','), CPM_AZ: '0', CPM_ESITO: 'fail', CPM_SEC: '4', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.4', CPM_OUT: out, CPM_FLAGS: flag } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true }); ok(FILA.map(gi => misura(gi, A.filter(q => q[0] === gi)))); }); });
+function misura(gi, R) {
+  if (R.length < 60) return { gi, campioni: R.length };
+  const L = R[R.length - 1], dist = (q, i) => Math.hypot(q[4][i][0] - q[2], (q[4][i][1] - q[3]) * 0.6); let win = -1, bd = 1e9, via = null, presa = null, fermo = 0, u = null;
+  L[4].forEach((p, i) => { if (p && dist(L, i) < bd) { bd = dist(L, i); win = i; } });
+  for (const q of R) { if (!q[4][win]) continue; const d = dist(q, win); if (via == null) { if (d > 1.2) via = q[1]; } else if (presa == null) { const dt = q[1] - u[1]; if (d < 0.9) presa = q[1]; else if (d < 2.2 && dt > 0 && Math.hypot(q[4][win][0] - u[4][win][0], (q[4][win][1] - u[4][win][1]) * 0.6) / dt < 1.5) fermo += dt; } u = q; }
+  return { gi, campioni: R.length, scappa: via != null, fermo: +fermo.toFixed(2), presaDopo: via != null && presa != null ? +(presa - via).toFixed(2) : null, fine: +dist(L, win).toFixed(2) };
 }
-let Rr = null;
-for (const x of SEMI) { SD = x; Rr = await gioca(true); if (Rr.fermo >= 0.25) break; console.log(`  seme ${x}: il difetto non si presenta`); }
-const V = await gioca(false);
-await b.close(); srv.close();
-const okV = V.campioni > 20 && V.presa && V.fermo <= 0.15, okR = Rr.campioni > 20 && Rr.presa && Rr.fermo >= 0.25;
-console.log(okV && okR ? '✅ presa-1597 VERDE (verde col verde, rosso col rosso)' : `❌ presa-1597 ROSSO (verde ${okV} · rosso separa ${okR})`);
-process.exit(okV && okR ? 0 : 1);
+const [V, R] = await Promise.all([braccio(''), braccio('__CPM_NO_G1597')]); let ok = true, cade = 0;
+const dico = q => q.scappa ? `fermo accanto al pallone ${q.fermo} s, ${q.presaDopo == null ? 'mai preso' : `preso dopo ${q.presaDopo} s`}` : `non giudicata (${q.campioni} campioni, pallone mai scappato)`;
+for (const q of V) { const p = !!q.scappa && q.presaDopo != null && q.fermo <= 0.15; ok = ok && p; console.log(`${p ? '✅' : '❌'} verde gi${q.gi}: ${dico(q)}`); }
+for (const q of R) { const c = !!q.scappa && q.fermo >= 0.25; if (c) cade++; console.log(`${c ? '✅' : '·'} rosso gi${q.gi}: ${dico(q)}`); }
+if (cade < 4) ok = false;
+console.log(ok ? '✅ presa-1597 VERDE (verde col verde, rosso col rosso)' : `❌ presa-1597 ROSSO (il rosso cade in ${cade} scene su ${R.length}, ne servono 4)`); process.exit(ok ? 0 : 1);
