@@ -4048,6 +4048,7 @@ function kitCG489(_hyperKitMaterialCache){
         const t=new THREE.CanvasTexture(cf);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData={disegnati573:disegnati,mappa573:!!g,campioni581:SS581*SS581,dettagli581:D581};_abitoTex573.set(key,t);if(k34&&g)_metti3034(k34,t);return t;};
       /* copia ricolorata delle trame del corpo (tramaTuta457 del giro 457/465) + la MASCHERA di cio' che e' stato vestito, per la pelle */
       const _trama573=(base,colore,tipo,scarpa,mesh)=>{try{const im=base&&base.image;if(!im||!(im.width>0))return null;const _mm=((tipo==='braccia'&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_GMANI))||(tipo==='gambe'&&scarpa&&mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G1049)))?mesh:null;/* [giro 1049] anche le gambe: la scarpa si prende dalle ossa del piede (vedi sotto) */const _mms=Array.isArray(_mm)?_mm:(_mm?[_mm]:[]);/* [giro 1087 · PO-1318 provv.] gambe sinistra e destra insieme: una trama sola per le due (le scarpe di entrambe dalle ossa dei piedi), non una a testa. Rosso __CPM_NO_G1087 */const key=[base.uuid,colore,tipo,scarpa||'',_mms.map(q=>{const g=q&&((q.userData&&q.userData.geo581)||q.geometry);return g?g.uuid:'';}).sort().join('+')].join('|');if(_abitoTex573.has(key))return _abitoTex573.get(key);
+        const k78=_chiave3478(im,colore,tipo,scarpa,_mms);if(k78){const t78=_prendi3478(k78,base,t=>_abitoTex573.set(key,t),()=>{_abitoTex573.delete(key);_salta3478=true;try{return _trama573(base,colore,tipo,scarpa,mesh);}finally{_salta3478=false;}});if(t78)return t78;}const t0_3478=performance.now();/* [giro 3478] gia' dipinta in un'altra apertura del gioco */
         const S=Math.min(512,im.width),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.drawImage(im,0,0,S,S);
         const mc=document.createElement('canvas');mc.width=mc.height=S;const mx=mc.getContext('2d');const mimg=mx.createImageData(S,S),M=mimg.data;
         const img=x.getImageData(0,0,S,S),D=img.data,A=_hexRGB(colore),SC=scarpa?_hexRGB(scarpa):null;let n=0;
@@ -4116,7 +4117,7 @@ function kitCG489(_hyperKitMaterialCache){
         x.putImageData(img,0,0);mx.putImageData(mimg,0,0);
         const t=new THREE.CanvasTexture(c);t.flipY=base.flipY;t.encoding=base.encoding;t.wrapS=base.wrapS;t.wrapT=base.wrapT;t.anisotropy=4;
         const m=new THREE.CanvasTexture(mc);m.flipY=base.flipY;m.wrapS=base.wrapS;m.wrapT=base.wrapT;try{_MASC573.set(t,m);}catch(_e){}
-        t.userData={vestiti573:n,mano:MANO?(v76?_somma2976(MANO):MANO.reduce((s,v)=>s+v,0)):0};if(MANO&&typeof window!=='undefined'&&window.__CPM_T1105)t.userData[tipo==='braccia'?'mano1105':'piede2185']={M:MANO,S,F:FR1105};/* [giro 1105] solo banco: la maschera della pelle per il guardiano polsini-1105 */_abitoTex573.set(key,t);return t;}catch(_e){return null;}};
+        t.userData={vestiti573:n,mano:MANO?(v76?_somma2976(MANO):MANO.reduce((s,v)=>s+v,0)):0};if(MANO&&typeof window!=='undefined'&&window.__CPM_T1105)t.userData[tipo==='braccia'?'mano1105':'piede2185']={M:MANO,S,F:FR1105};/* [giro 1105] solo banco: la maschera della pelle per il guardiano polsini-1105 */_abitoTex573.set(key,t);try{_W3478.ms+=performance.now()-t0_3478;if(k78)_metti3478(k78,t,m);}catch(_e78){}return t;}catch(_e){return null;}};
       /* [giro 1252 · PO-1479] il vestito si fa UN PEZZO PER MAGLIA: _vesti573g cede (yield) dopo ogni maglia che ha dovuto disegnare una trama
          nuova, e la panchina della partita (generatore _b720, spezzato da _drena720a) lo percorre con yield*. Misurato (banco, CPU x2): il
          vestito del mister e del vice era un compito unico di ~0,5 s per corpo, ora che la scena si prepara sul pre-partita (giro 1251) cadeva
@@ -4197,6 +4198,43 @@ function _metti3319(k,t){const M=_M3319;_W3319.dipinte++;try{if(_W3319.imp)_W331
   const giro=()=>{const e=M.coda.shift();if(!e){M.vivo=false;return;}try{e[1].toBlob(png=>{if(png){const v={k:e[0],S:e[1].width,png,kb:Math.ceil(png.size/1024),t:Date.now()};if(M.ram.has(v.k))M.kb-=M.ram.get(v.k).kb;M.ram.set(v.k,v);M.kb+=v.kb;for(const [q,w] of M.ram){if(M.kb<=M.TETTO)break;M.ram.delete(q);M.kb-=w.kb;}_W3319.kb=M.kb;
         _apri3319().then(()=>{try{if(M.db){const tr=M.db.transaction('calze','readwrite');tr.objectStore('calze').put(v);tr.oncomplete=()=>{_W3319.scritte++;};}}catch(_e){}});}setTimeout(giro,60);},'image/png');}catch(_e){setTimeout(giro,60);}};setTimeout(giro,4000);}
 try{if(_g3319())setTimeout(_apri3319,2500);}catch(_e){}
+/* [giro 3478 · PO-3705, Antonio 28/12 «il caricamento è molto lento»] LA TRAMA DEI VESTITI SI DIPINGE UNA VOLTA SOLA. Sotto il velo «Si entra in
+   campo» (CPU 8x) la panchina costava 6,9 s e la trama di giacca e pantaloni (_trama573: maniche e gambe ricolorate, mani e scarpe lasciate a
+   pelle) 1,3 s: identica a ogni apertura del gioco. Come i calzettoni del 3319 la trama dipinta e la sua maschera si conservano sul telefono
+   (IndexedDB cpm-trame3478, due PNG); in memoria resta solo l'elenco delle chiavi, le immagini si leggono dal disco quando servono. Chiave:
+   versione del gioco, colore, tipo, scarpa, impronta dei punti della trama di partenza a S×S (esattamente quelli che la funzione legge),
+   impronta delle geometrie con ossa e pesi, interruttori __CPM_NO_* accesi. Finche' il disco non risponde la scena resta sotto il velo
+   (_TIENI1521); se il disco non da' l'immagine la trama si dipinge come prima sulla stessa tela. Sul banco spenta salvo __CPM_DISCO3034.
+   Rosso __CPM_NO_G3478. Testimone __CPM_W3478. */
+let _salta3478=false;
+const _M3478={chiavi:new Map(),CAP:64,db:null,su:null,coda:[],vivo:false,impI:new WeakMap(),impG:new WeakMap()},_W3478={dipinte:0,riprese:0,ripiego:0,scritte:0,ms:0,lat:0,fine:0,kb:0,imp:null};try{if(typeof window!=='undefined')window.__CPM_W3478=_W3478;}catch(_e){}
+function _g3478(){try{return _g3034()&&!window.__CPM_NO_G3478&&!window.__CPM_T1105;}catch(_e){return false;}}
+function _fnv3478(A,a){const U=(A.byteLength%4===0&&A.byteOffset%4===0)?new Uint32Array(A.buffer,A.byteOffset,A.byteLength/4):new Uint8Array(A.buffer,A.byteOffset,A.byteLength);for(let i=0;i<U.length;i++)a=Math.imul(a^U[i],0x01000193);return a>>>0;}
+function _impI3478(im,S){let m=_M3478.impI.get(im);if(!m){m=new Map();_M3478.impI.set(im,m);}let h=m.get(S);if(h)return h;const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.drawImage(im,0,0,S,S);h=_fnv3478(x.getImageData(0,0,S,S).data,0x811c9dc5).toString(36)+'.'+S;m.set(S,h);return h;}
+function _impG3478(q){const g=(q.userData&&q.userData.geo581)||q.geometry;if(!g)return null;let h=_M3478.impG.get(g);if(!h){let a=0x811c9dc5;for(const nm of ['position','uv','skinIndex','skinWeight']){const at=g.attributes[nm];if(!at)continue;const A=at.array||(at.data&&at.data.array);if(!A)return null;a=_fnv3478(A,a);a=Math.imul(a^at.itemSize,0x01000193);}if(g.index)a=_fnv3478(g.index.array,a);h=(a>>>0).toString(36);_M3478.impG.set(g,h);}
+  const B=q.skeleton&&q.skeleton.bones;return h+':'+(B?B.map(b=>b&&b.name).join(','):'');}
+function _chiave3478(im,colore,tipo,scarpa,mms){try{if(_salta3478||!_g3478()||!im)return null;const S=Math.min(512,im.width);const gg=[];for(const q of mms){const h=_impG3478(q);if(!h)return null;gg.push(h);}gg.sort();
+    let fl='';for(const k of Object.keys(window))if(/^__CPM_NO_/.test(k)&&window[k])fl+=k;return [GAME_VERSION,'trama3478',colore,tipo,scarpa||'',_impI3478(im,S),gg.join('+'),fl].join('|');}catch(_e){return null;}}
+function _apri3478(){const M=_M3478;if(M.su)return M.su;M.su=new Promise(ok=>{try{if(typeof indexedDB==='undefined'){ok(0);return;}const q=indexedDB.open('cpm-trame3478',1);q.onupgradeneeded=()=>{q.result.createObjectStore('trame',{keyPath:'k'});};q.onerror=q.onblocked=()=>ok(0);
+    q.onsuccess=()=>{const db=M.db=q.result;try{const st=db.transaction('trame','readwrite').objectStore('trame'),r=st.getAll();r.onerror=()=>ok(0);/* le immagini sono Blob: leggerle tutte ne tiene solo il riferimento, i byte restano sul disco fino alla decodifica */
+      r.onsuccess=()=>{const L=(r.result||[]).sort((x,y)=>y.t-x.t);let n=0;for(const v of L){if(++n>M.CAP||!v.k.startsWith(GAME_VERSION+'|')){try{st.delete(v.k);}catch(_e){}continue;}M.chiavi.set(v.k,{S:v.S,n:v.n,mano:v.mano,kb:v.kb,png:v.png,pm:v.pm});}_W3478.kb=L.reduce((s,v)=>s+(v.kb|0),0);ok(n);};}catch(_e){ok(0);}};}catch(_e){ok(0);}});return M.su;}
+function _prendi3478(k,base,metti,rifai){try{const M=_M3478,v=M.chiavi.get(k),im=base&&base.image;if(!v||!im)return null;const t0=performance.now();
+    const c=document.createElement('canvas');c.width=c.height=v.S;const x=c.getContext('2d');x.drawImage(im,0,0,v.S,v.S);/* per i pochi millesimi della lettura: il disegno di partenza */
+    const mc=document.createElement('canvas');mc.width=mc.height=v.S;const mx=mc.getContext('2d');
+    const t=new THREE.CanvasTexture(c);t.flipY=base.flipY;t.encoding=base.encoding;t.wrapS=base.wrapS;t.wrapT=base.wrapT;t.anisotropy=4;
+    const m=new THREE.CanvasTexture(mc);m.flipY=base.flipY;m.wrapS=base.wrapS;m.wrapT=base.wrapT;try{_MASC573.set(t,m);}catch(_e){}
+    t.userData={vestiti573:v.n,mano:v.mano,ripresa3478:1};metti(t);
+    const tieni=typeof _TIENI1521!=='undefined';if(tieni)_TIENI1521++;
+    const ripiego=()=>{M.chiavi.delete(k);try{const tv=rifai();if(tv&&tv.image){x.clearRect(0,0,v.S,v.S);x.drawImage(tv.image,0,0);const mv=_MASC573&&_MASC573.get(tv);if(mv&&mv.image){mx.clearRect(0,0,v.S,v.S);mx.drawImage(mv.image,0,0);}t.userData=Object.assign({},tv.userData);t.needsUpdate=true;m.needsUpdate=true;metti(t);}}catch(_e){}_W3478.ripiego++;};
+    Promise.resolve(v).then(w=>{if(!w.png||!w.pm)throw 0;return w;}).then(w=>Promise.all([createImageBitmap(w.png),createImageBitmap(w.pm)])).then(([b,bm])=>{x.clearRect(0,0,v.S,v.S);x.drawImage(b,0,0);b.close();mx.drawImage(bm,0,0);bm.close();t.needsUpdate=true;m.needsUpdate=true;_W3478.riprese++;
+        if(_W3478.imp)_W3478.imp.push(['r',k,_imp3319(c)+'/'+_imp3319(mc)+'/'+v.n+'/'+v.mano]);try{M.db.transaction('trame','readwrite').objectStore('trame').get(k).onsuccess=function(){if(this.result){this.result.t=Date.now();this.source.put(this.result);}};}catch(_e){}})
+      .catch(ripiego).then(()=>{const t1=performance.now();_W3478.lat=Math.max(_W3478.lat,t1-t0);_W3478.fine=Math.round(t1);if(tieni)_TIENI1521=Math.max(0,_TIENI1521-1);});
+    return t;}catch(_e){return null;}}
+function _metti3478(k,t,m){const M=_M3478;_W3478.dipinte++;const ud=t.userData||{};try{if(_W3478.imp)_W3478.imp.push(['d',k,_imp3319(t.image)+'/'+_imp3319(m.image)+'/'+ud.vestiti573+'/'+ud.mano]);}catch(_e){}M.coda.push([k,t.image,m.image,ud.vestiti573,ud.mano]);if(M.vivo)return;M.vivo=true;/* a partita avviata, una alla volta */
+  const png=c=>new Promise(ok=>{try{c.toBlob(b=>ok(b),'image/png');}catch(_e){ok(null);}});
+  const giro=()=>{const e=M.coda.shift();if(!e){M.vivo=false;return;}Promise.all([png(e[1]),png(e[2])]).then(([a,b])=>{if(!a||!b)return;const v={k:e[0],S:e[1].width,png:a,pm:b,n:e[3],mano:e[4],kb:Math.ceil((a.size+b.size)/1024),t:Date.now()};
+      return _apri3478().then(()=>{try{if(M.db){const tr=M.db.transaction('trame','readwrite');tr.objectStore('trame').put(v);tr.oncomplete=()=>{_W3478.scritte++;_W3478.kb+=v.kb;M.chiavi.set(v.k,{S:v.S,n:v.n,mano:v.mano,kb:v.kb,png:v.png,pm:v.pm});};}}catch(_e){}});}).catch(()=>{}).then(()=>setTimeout(giro,60));};setTimeout(giro,4000);}
+try{if(_g3478())setTimeout(_apri3478,2500);}catch(_e){}
 /* [giro 573] colori dell'abito del mister: 'giacca' = antracite, camicia bianca, cravatta nel colore del club (scurito se troppo chiaro);
    'tuta' = coloriTuta457 (giacca nel colore del club scurito, pantaloni quasi neri tinti del club, profili col secondo colore). Puri. */
 const _MASC573=(typeof WeakMap!=='undefined')?new WeakMap():null;/* trama vestita -> maschera (bianco = vestito: la pelle non si tinge li') */
