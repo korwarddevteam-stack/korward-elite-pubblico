@@ -30,3 +30,6 @@ ottengono sul banco (che gira a 3-6 fps): provato a 4,8 e 2,9 fps, caso peggiore
 ## Guardiano
 `npm run ingresso-3283` (verde + rosso, percorso vero da fixtures/carriera-2483.json, CPU 4×, ~3 min per braccio): rapporto
 (scena/orologio) / min(1, 0,12 × fps) verde 0,98, rosso 0,42, soglia 0,85; sopra 18 fps «non giudicato». Riga MAPPA src/12-13.
+
+## Esito
+Catena `node ci-runner.mjs giro ingresso-3283` su 7.999.778 + questo giro: **18/18 verdi**.
