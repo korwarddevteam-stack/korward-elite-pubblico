@@ -1,0 +1,33 @@
+# Giri 3473-3475 · PO-3700, PO-3701, PO-3702 — il lavoro pesante esce dal tocco
+
+Richiesta di Antonio, 28/12: «cerca di ottimizzare le prestazioni il più possibile! spingi spingi spingi!».
+Banco: build del sito, telefono 384x758, processore rallentato quattro volte, carriera alla stagione 12.
+Telefono vero non misurato. Nessuna scena, regola o dato di gioco cambia.
+
+## 3473 · «Continua» (src/09, src/17)
+Dentro il tocco cadevano la nascita dell'audio e la prima prova della carriera salvata. Ora si preparano mentre la
+schermata d'avvio aspetta (0,5 s dopo il titolo, a processore libero, mai se c'e' gia' stato un tocco); il risultato della
+prova si butta, il salvataggio non si tocca. Primo disegno dopo il tocco: 0,91 -> 0,68 s (media di quattro coppie alternate).
+
+## 3474 · I tasti che aprono una scena (src/16)
+Camminata di una stagione intera a tocchi: tutte le schermate normali rispondono in 40-200 ms; le peggiori sono a fine stagione.
+Causa: React esegue l'effetto di montaggio dentro il tocco, e li' la scena costruiva tutto prima del disegno. `_useScena3474`
+mette subito l'attesa del giro 2756 e costruisce la scena dopo quel disegno: venti scene fuori partita (tranne il pullman
+preparato di nascosto). Film dello schermo, tocco -> prima immagine nuova:
+
+| Tocco | prima | ora |
+|---|---|---|
+| Chiudi la stagione | 3,8 s | 0,25-0,38 s |
+| Salta il galà | 6,8 s | 0,5-0,6 s |
+
+Il tempo totale per avere la scena pronta NON cambia: cambia cio' che si vede intanto. Le scene della partita non sono toccate.
+Attenzione alla misura: due requestAnimationFrame di fila cadono dopo la costruzione e dicono ancora «5 s»; vale il film.
+
+## 3475 · Le giacche a strisce (src/12)
+Mentre la parata si riempie, ogni giacca nuova era un colpo solo e un tocco aspettava. Ora `_giaccaTexG573` cede il passo dopo
+la mappa del busto, dopo la lisciatura e ogni 64 righe, e il vestito cede dopo ogni maglia. Otto abiti confrontati: trame
+identiche punto per punto. Blocco piu' lungo dei tifosi della parata: 1252 -> 371 ms alla prima apertura, 358 -> 252 alla seconda.
+Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata d'attesa.
+
+## Controllo
+`npm run tocchi-3473`: non usa cronometri, guarda dove cade il lavoro. Rosso `CPM_ROSSO=1` (`__CPM_NO_G3473/3474/3475`): cadono tutti e tre i bracci.
