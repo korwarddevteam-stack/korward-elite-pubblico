@@ -3461,6 +3461,11 @@ const getThisWeekMatchday=()=>{
   const mer3536=!!notte867&&notte867.ora<23;
   useEffect(()=>{if(typeof prepara3536!=='function'||!mer3536)return;const t=setTimeout(()=>prepara3536(player),500);return()=>clearTimeout(t);},[mer3536]);// eslint-disable-line
   useEffect(()=>{if(!(notte867&&(notte867.ora<23||notte867.sc2805))&&typeof butta3536==='function')butta3536();},[notte867]);// eslint-disable-line
+  /* [giro 3537 · PO-3764] la fascia di capitano: lo spogliatoio della consegna si prepara nella Home finche' la card aspetta, dopo riunione e conferenza. Rosso __CPM_NO_G3537 */
+  const fas3537=screen==="dashboard"&&!fascia434&&typeof _g434==='function'&&_g434()&&player.isCaptain===true&&!!player.fascia434&&!player.fascia434.vista&&player.fascia434.s===(player.season||1)&&!(player.fascia434.club&&player.club&&player.fascia434.club!==player.club.id),fasRef3537=useRef(null);
+  fasRef3537.current=()=>!riu3504&&!(com3534&&ok3534!==comK3534)&&!sta3505Ref.current()&&!gala3466?player:null;
+  useEffect(()=>{if(!fas3537||typeof prepara3537!=='function')return;let v0=()=>{};const vai=()=>{v0();if(fasRef3537.current())v0=dopoVelo3441(()=>{const p=fasRef3537.current();if(p)prepara3537(p);});};const t=setTimeout(vai,1200),iv=setInterval(vai,8000);return()=>{clearTimeout(t);clearInterval(iv);v0();};},[fas3537]);// eslint-disable-line
+  useEffect(()=>{if(!fas3537&&!fascia434&&typeof buttaScena3441==='function')buttaScena3441('fascia');},[fas3537,!!fascia434]);// eslint-disable-line
   /* [giro 3505 · PO-3732] la conferenza prima della partita (o la presentazione al club nuovo): la sala stampa si prepara nella Home; se prima c'e' la riunione tecnica, mentre il mister parla.
      Rosso __CPM_NO_G3505 */
   const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
@@ -11658,8 +11663,7 @@ const getThisWeekMatchday=()=>{
             <Btn v="outline" fw onClick={_festeggia} style={{background:_n30("rgba(0,0,0,0.32)","transparent"),border:`1px solid ${_n30(_oro[2],_oro[1])}`,color:_n30("#fff",TH.text),fontWeight:800}}>🎉 Festeggia con la squadra</Btn>
           </Card>
         </>);})()}
-      {fascia434&&<Spogliatoio854 trofei={player.trophies||null} tipo="fascia" fascia={fascia434.fascia} club={player.club||null} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={fascia434.rosa} mister={fascia434.mister}
-        onFine={(come)=>{const f=fascia434;setFascia434(null);try{window.__CPM_FINE434={come};}catch(_e){}try{f.applica();}catch(_e){}}}/>}{/* [PO-434] la consegna della fascia nello spogliatoio */}
+      {fascia434&&<ScenaPronta3441 k="fascia" firma={firma3537(player,fascia434)}>{stage3537(player,fascia434,(come)=>{const f=fascia434;setFascia434(null);try{window.__CPM_FINE434={come};}catch(_e){}try{f.applica();}catch(_e){}})}</ScenaPronta3441>}{/* [PO-434] la consegna della fascia nello spogliatoio */}
       {tab==="dashboard"&&(()=>{/* [PO-434] IL MISTER TI ASPETTA NELLO SPOGLIATOIO: la fascia appena guadagnata, con la consegna in 3D */
         if(typeof _g434!=="function"||!_g434())return null;const fa=player.fascia434;
         if(!fa||fa.vista||fa.s!==(player.season||1)||player.isCaptain!==true||(fa.club&&player.club&&fa.club!==player.club.id))return null;
@@ -11667,8 +11671,7 @@ const getThisWeekMatchday=()=>{
         const _applica434=()=>setPlayer(p=>({...p,fascia434:{...(p.fascia434||{}),vista:true},morale:clamp((p.morale||70)+4,0,100),
           diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🎖️",headline:`Capitano ${artClub1426(_cn,"di")}`,body:`${fa.ex||"Il capitano"} ti consegna la fascia davanti a tutto lo spogliatoio. Te la sei presa con gli anni, le partite e il rispetto dei compagni.`,color:TH.goldText}])}));
         const _vai=()=>{if(fascia434)return;let ok=false;try{ok=typeof THREE!=='undefined'&&(!_CPM_TEST||!!window.__CPM_FASCIA434);}catch(_e){ok=false;}
-          if(ok){try{const rosa=rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum}));
-            setFascia434({fascia:datiFascia434(player,fa.ex,fa.exNum),rosa,mister:player.coach||null,applica:_applica434});return;}catch(_e){}}
+          if(ok){try{setFascia434({...dati3537(player),applica:_applica434});return;}catch(_e){}}
           _applica434();};
         return(<Card data-cpm="fascia434-card" style={{marginBottom:8,padding:"16px 16px 14px",background:TH.card,border:"1px solid "+TH.goldText,textAlign:"center"}}>
           <div style={{fontSize:34,lineHeight:1,marginBottom:4}}>🎖️</div>

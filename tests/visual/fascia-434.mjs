@@ -65,6 +65,7 @@ async function giro(rosso) {
   const btn = page.locator('[data-cpm="fascia434-card"]').getByRole('button', { name: /Vai nello spogliatoio/ }).first();
   o.tasto = await btn.count() > 0;
   if (!o.tasto) { o.motivo = 'riquadro «NUOVO CAPITANO» assente'; await ctx.close(); return o; }
+  for (let k = 0; k < 4 && await page.$('[role=dialog]'); k++) { await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(500); }/* [giro 3537] un evento della settimana puo' coprire il riquadro: si chiude prima del tocco */
   await btn.scrollIntoViewIfNeeded().catch(() => {}); await sleep(300);
   if (FOTO && !rosso) await page.screenshot({ path: DIR + '434-2-home-nuovo-capitano.jpg', type: 'jpeg', quality: 82 });
   const P0 = await page.evaluate(() => window.__CPM_CAREER.snapshot());

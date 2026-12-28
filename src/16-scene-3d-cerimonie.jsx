@@ -6867,6 +6867,14 @@ function ScenaPronta3441({k,firma='',children}){const ref=React.useRef(null);con
     P.el.style.cssText='position:absolute;inset:0;overflow:hidden;';_w3441(k,{presa:Math.round(performance.now())});if(P.el.clientWidth!==w||P.el.clientHeight!==h)try{window.dispatchEvent(new Event('resize'));}catch(_e){}
     return()=>buttaScena3441(k);},[]);// eslint-disable-line
   return P?<div ref={ref} style={{position:"absolute",inset:0}}/>:<React.Fragment>{children}</React.Fragment>;}
+/* [giro 3537 · PO-3764] la consegna della fascia: la card «Nuovo capitano» aspetta nella Home, e intanto lo spogliatoio si prepara. Chi prepara e chi apre danno gli stessi dati.
+   Rosso window.__CPM_NO_G3537 */
+function dati3537(p){const fa=p.fascia434||{};return {fascia:datiFascia434(p,fa.ex,fa.exNum),rosa:rosaClub434(p).filter(x=>x&&x.name&&x.name!==p.name).map(x=>({...x,num:x.jerseyNum})),mister:p.coach||null};}
+function stage3537(p,d,onFine){return <Spogliatoio854 trofei={p.trophies||null} tipo="fascia" fascia={d.fascia} club={p.club||null} avatarId={p.avatarId|0} heroNum={p.jerseyNum||10} heroName={p.name||""} compagni={d.rosa} mister={d.mister} onFine={onFine}/>;}
+function firma3537(p,d){try{return JSON.stringify([p.club&&p.club.id,p.avatarId|0,p.jerseyNum||10,p.name,d.mister,d.fascia,d.rosa.map(c=>[c.name,c.num])]);}catch(_e){return '';}}
+/* ultima della fila: se un'altra scena sta gia' aspettando (riunione, conferenza) le lascia il posto. false = da ritentare */
+function prepara3537(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3537)return false;for(const [k,P] of _PR3441)if(!P.preso&&k!=='fascia')return false;const d=dati3537(p),f=firma3537(p,d),Q=_PR3441.get('fascia');
+  if(Q&&Q.firma===f)return true;return preparaScena3441('fascia',stage3537(p,d,()=>{}),f);}catch(_e){return false;}}
 /* [giro 3443 · PO-3670] gli autografi si aprono da soli sulla Home: si aspetta che siano pronti, mentre si continua a giocare. Vero finche' conviene aspettare (al massimo 60 s) */
 const _AT3443={k:'',t:0};
 function firmaAut3443(g,p){return [g,p.club&&p.club.id,p.season||1,p.jerseyNum||0,p.avatarId||0,p.name||''].join('|');}

@@ -12,6 +12,8 @@
     "pronta-3442:rosso": "CPM_ROSSO=1 CPM_LEGGE=5 node pronta-3442.mjs",
     "attesa-3467": "node attesa-3467.mjs",
     "attesa-3467:rosso": "CPM_ROSSO=1 node attesa-3467.mjs",
+    "pronta-3537": "node pronta-3537.mjs",
+    "pronta-3537:rosso": "CPM_ROSSO=1 node pronta-3537.mjs",
     "pronta-3536": "node pronta-3536.mjs",
     "pronta-3536:rosso": "CPM_ROSSO=1 node pronta-3536.mjs",
     "pronta-3535": "node pronta-3535.mjs",
