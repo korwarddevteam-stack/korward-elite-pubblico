@@ -10,13 +10,17 @@
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { pagina252, scena252, kDi } from './lib/scena-252.mjs';
 const SEQ = [{ gi: 0, e: 'murata' }, { gi: 66, e: 'gol' }, { gi: 66, e: 'sbaglia' }, { gi: 66, e: 'parata' }];
+/* [giro 3298] Dal giro 96 la camera del tiro (blocco 96D3) scrive il suo bersaglio DOPO la taglia e copriva il difetto: il braccio rosso era cieco (0,2 u). Col 96D3 spento il salto c'e' ancora, 25 u nel
+   punto di controllo «lerp» (il bersaglio della regia, prima delle correzioni finali), 3,4 u nel verde. Rosso: 96D3 spento. Verde: una pagina com'e' il gioco, una col 96D3 spento. Soglie invariate. */
+const punto = q => { const m = /lerp:([-\d.]+),([-\d.]+),([-\d.]+)/.exec(q.tr || ''); return m ? [+m[1], +m[3]] : null; };
+const regia = (a, z) => { const p = punto(a), q = punto(z); return p && q ? Math.hypot(q[0] - p[0], q[1] - p[1]) : 0; };
 const PAGINE = +(process.env.CPM_PAGINE || 2);
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const esito = {};
 for (const br of ['verde', 'rosso']) {
   let cambi = 0, maxP = 0, oltre15 = 0, isolati = 0; const righe = [];
   for (let pg = 0; pg < PAGINE; pg++) {
-    const page = await pagina252(b, port, br === 'rosso' ? { __CPM_NO_TAGLIA252: 1, __CPM_NO_SNAP252: 1 } : {});
+    const page = await pagina252(b, port, { ...(br === 'rosso' ? { __CPM_NO_TAGLIA252: 1, __CPM_NO_SNAP252: 1 } : {}), ...(br === 'rosso' || pg % 2 ? { __CPM_NO_G96D3: 1 } : {}) });
     for (const c of SEQ) {
       const out = c.e === 'gol' ? 'success' : 'fail';
       const kind = { parata: 'saved', murata: 'blocked' }[c.e] || null;
@@ -27,7 +31,7 @@ for (const br of ['verde', 'rosso']) {
         for (let i = 0; i < st.length; i++) { const z = j[i + 1]; if (st[i] <= 2.5 || z.ph !== 'hl_result' || z.cl || j[i].cl) continue; const v = Math.max(st[i - 1] || 0, st[i + 1] || 0); if (st[i] > 2.5 * v) { isolati++; righe.push(`gi${c.gi} ${c.e}: SALTO ISOLATO della camera ${st[i].toFixed(1)}u (vicini <= ${v.toFixed(1)}u) mani[${z.h}]`); } } }
       for (let i = 1; i < j.length; i++) { const a = j[i - 1], z = j[i];
         if (z.ph !== 'hl_result' || a.sb === z.sb || z.cs || z.sc2) continue;
-        cambi++; const d = Math.hypot(z.t[0] - a.t[0], z.t[2] - a.t[2]); if (d > maxP) maxP = d; if (d > 15) oltre15++;
+        cambi++; const d = Math.max(Math.hypot(z.t[0] - a.t[0], z.t[2] - a.t[2]), regia(a, z)); if (d > maxP) maxP = d; if (d > 15) oltre15++;
         righe.push(`gi${c.gi} ${c.e}: soggetto ${a.sb ? 'palla→eroe' : 'eroe→palla'} · bersaglio ${d.toFixed(1)}u (peso taglia ${a.w}→${z.w})`); }
     }
     await page.close();
