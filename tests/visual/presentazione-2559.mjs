@@ -24,6 +24,8 @@ async function scena(id, sn, rosso) {
     ReactDOM.createRoot(el).render(React.createElement(PresentationStage3D, { club, stagione: sn, beat: 1, total: nc + 3, seed: 7, avatarId: 3, heroNum: 9, nomi }));
   }, [id, sn]);
   await page.waitForFunction(() => window.__CPM_PRES200 && window.__CPM_PRES200.cg > 0 && (window.__CPM_PRES142 || {}).el > 4 && window.__W.n > 6, null, { timeout: 120000 }).catch(() => page.pe.push('corpi mai arrivati')); await sleep(6000);/* le trame dei corpi arrivano dopo */
+  /* [giro 3390] si aspetta che non arrivino piu' tele (ferme per 3 s): con un tempo fisso un braccio aveva una tela dei capelli in piu' dell'altro */
+  for (let k = 0, fermo = 0, prima = -1; k < 20 && fermo < 3; k++) { const n = await page.evaluate(() => { const S = new Set(); window.__W.sc.traverse(o => { for (const q of [].concat(o.material || [])) for (const j in q) if (q[j] && q[j].isTexture && q[j].image) S.add(q[j].image); }); return S.size; }); fermo = n === prima ? fermo + 1 : 0; prima = n; await sleep(1000); }
   const R = await page.evaluate(async () => {
     const W = window.__W, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; const c = W.cam.clone(); c.fov = 46; c.position.set(8, 6, 34); c.lookAt(0, 5, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(true);/* posa uguale nei due bracci */
     for (let j = 0; j < 9; j++) { const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); T.push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
@@ -44,13 +46,13 @@ try {
   }
   if (SOLO.includes('B')) { const V = [];
     for (const [id, sn] of [['sal', 1], ['gen', 1], ['juve', 1]]) {
-      const r1 = await scena(id, sn, true), v1 = await scena(id, sn, false), v2 = await scena(id, sn + 1, false); V.push(v1);
-      for (const x of [r1, v1, v2]) if (x.pe.length) no(`B ${id}: ${x.pe[0]}`); if (r1.t) no(`B ${id}: il rosso non spegne`); if (!v1.t || !v2.t) { no(`B ${id}: testimone assente`); continue; }
+      const r1 = await scena(id, sn, true), v1 = await scena(id, sn, false), v2 = await scena(id, sn + 1, false), r2 = await scena(id, sn + 1, true);/* [giro 3390] ogni stagione col suo rosso: da un anno all'altro cambiano le teste */ V.push(v1);
+      for (const x of [r1, v1, v2, r2]) if (x.pe.length) no(`B ${id}: ${x.pe[0]}`); if (r1.t) no(`B ${id}: il rosso non spegne`); if (!v1.t || !v2.t) { no(`B ${id}: testimone assente`); continue; }
       if (v1.t.tema === v2.t.tema) no(`B ${id}: due anni uguali (${v1.t.tema})`);
-      for (const v of [v1, v2]) { const q = `C ${id} ${v.t.tema}`; if (v.folla > v.t.spettatori) no(`B ${id}: ${v.folla} sagome per ${v.t.spettatori} spettatori`); if (v.tri > r1.tri * 1.02) no(`${q}: triangoli ${v.tri} contro ${r1.tri}`); if (v.calls > r1.calls + (v.t.lv ? 6 : 26)) no(`${q}: chiamate ${v.calls} contro ${r1.calls}`); if (v.mpx > r1.mpx * 1.02) no(`${q}: tele ${v.mpx} contro ${r1.mpx}`);
-        if (v.ms > r1.ms * 1.15) { // macchina contesa: una sola rimisura, dei due bracci di fila
-          const r = await scena(id, sn, true), w = await scena(id, v === v1 ? sn : sn + 1, false); console.log(`${q}: rimisurato ${w.ms} contro ${r.ms} ms (prima ${v.ms} contro ${r1.ms})`);
-          if (w.ms > r.ms * 1.15) no(`${q}: disegno ${w.ms} contro ${r.ms} ms`); } } }
+      for (const [v, r] of [[v1, r1], [v2, r2]]) { const q = `C ${id} ${v.t.tema}`; if (v.folla > v.t.spettatori) no(`B ${id}: ${v.folla} sagome per ${v.t.spettatori} spettatori`); if (v.tri > r.tri * 1.02) no(`${q}: triangoli ${v.tri} contro ${r.tri}`); if (v.calls > r.calls + (v.t.lv ? 6 : 26)) no(`${q}: chiamate ${v.calls} contro ${r.calls}`); if (v.mpx > r.mpx * 1.02) no(`${q}: tele ${v.mpx} contro ${r.mpx}`);
+        if (v.ms > r.ms * 1.15) { // macchina contesa: una sola rimisura, dei due bracci di fila
+          const a = v === v1 ? sn : sn + 1, rr = await scena(id, a, true), w = await scena(id, a, false); console.log(`${q}: rimisurato ${w.ms} contro ${rr.ms} ms (prima ${v.ms} contro ${r.ms})`);
+          if (w.ms > rr.ms * 1.15) no(`${q}: disegno ${w.ms} contro ${rr.ms} ms`); } } }
     if (!(V[0].folla * 2 < V[1].folla && V[1].folla < V[2].folla)) no(`B sagome ${V.map(v => v.folla)}`);
   }
   if (SOLO.includes('D')) for (const [id, attesi] of [['sal', 3], ['gen', 4], ['juve', 5]]) for (const rosso of [false, true]) {

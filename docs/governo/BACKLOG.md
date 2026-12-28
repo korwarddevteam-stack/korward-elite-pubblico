@@ -1465,6 +1465,10 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
 | PO-3522 | 27/12 | giro 3295: passaggi: la gamba carica e colpisce | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3528 | 27/12 | giro 3301: tabellone del rigore e della punizione sincronizzato col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3602-3606 e PO-3627-3628 | 28/12 | giri 3375-3379 e 3400-3401: finte e velo a un piede a terra, pallone alto che scende con calma, lancio e chiusura vinta che ripartono, camera che tiene l'eroe nello schermo | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3592-3593 | 28/12 | giri 3365-3366: nessuno scatto o sterzata di colpo in partita, chi va sul pallone resta largo dal portiere | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3585-3586 e PO-3612-3615 | 28/12 | giri 3358-3359 e 3385-3388: mano sulla spalla, bouquet, fisioterapista che tocca la gamba, valigia, maniche chiuse, occhi e sopracciglia dei bambini | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3607-3611 e PO-3617-3621 | 28/12 | giri 3380-3384 e 3390-3394: scritte dentro lo schermo, bambini biondi, maglie appese, firma del contratto, mister più leggero, controlli riparati | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
 | PO-3574-3576 | 28/12 | giri 3347-3349: battuto che parte senza scivolare, contrasto vinto portando via il pallone correndo, doppio passo da fermo | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
 | PO-3582-3584 | 28/12 | giri 3355-3357: eliche del drone, parata e corsa estiva sul cordolo, cappuccio e colletto dritti | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
 | PO-3590-3592 | 28/12 | giri 3363-3365: polso del fisioterapista, palloni tondi, difensore che gira intorno al portiere | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
