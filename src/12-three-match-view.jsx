@@ -2825,7 +2825,10 @@ function _filaSu2150(av,m,dt,sc){const T=THREE,v=av.visualRoot||av.root,W=_filaS
 function _ultima1875(){try{for(let i=0;i<_vivi1875.length;i++){const R=_vivi1875[i].deref();if(R){R.vivo=false;_torsione1875(null,R);R.vivo=false;}}}catch(_e){}_vivi1875.length=0;}
 function _torsione1875(B,R){if(!_g1875())return;R=R||_riposo1875(B);if(!R)return;if(B&&!R.vivo&&typeof WeakRef!=='undefined'){R.vivo=true;if(_vivi1875.length>80)_vivi1875.length=0;_vivi1875.push(R.wr||(R.wr=new WeakRef(R)));}const T=THREE,q=_torsione1875.q||(_torsione1875.q=new T.Quaternion()),z=(a,m)=>{const v=Math.abs(a);return Math.sign(a)*(v<=m?v:m*Math.max(0,(180-v)/(180-m)));};/* oltre il massimo torna a zero verso il mezzo giro: nessun salto */
   for(const k of ['l','r']){const b=R[k];
-    if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);const a=z(_tors1875(q,b.aF),130)*0.8;b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
+    if(b.LT){q.copy(b.H.quaternion).normalize().multiply(b.hI);let a=_tors1875(q,b.aF);
+      if(R.pieno3363){/* [giro 3363 · PO-3590] mani ferme al loro posto (fisioterapista): il palmo sta quasi a mezzo giro (-166 gradi) e li' la regola tornava verso zero, cosi' l'avambraccio restava indietro di 138 gradi e il polsino si strozzava. Qui la mano non attraversa il mezzo giro da un lato all'altro: il verso e' quello del primo fotogramma e la torsione resta piena. Rosso __CPM_NO_G3363 */
+        const c=b.v3363||(b.v3363=a<0?-90:90);if(a<c-180)a+=360;else if(a>c+180)a-=360;a=Math.max(-130,Math.min(130,a))*0.8;}else a=z(a,130)*0.8;
+      b.LT.quaternion.setFromAxisAngle(b.aF,a/57.29578).multiply(b.lt);}
     if(b.UT){q.copy(b.uI).multiply(b.U.quaternion).normalize();const a=z(_tors1875(q,b.aU),90)*-0.6;b.UT.quaternion.setFromAxisAngle(b.aU,a/57.29578).multiply(b.ut);}}}
 /* [giro 2289 · PO-2516] IN PANCHINA OGNUNO SIEDE A MODO SUO. Le dodici riserve erano la stessa posa dodici volte, busto chino e viso dritto. Ora ognuna ha la sua inclinazione del busto (chi appoggiato allo
    schienale, chi in avanti), due compagni vicini si guardano e gli altri seguono il gioco da una parte o dall'altra. Posa ferma, calcolata una volta: nessun costo per fotogramma. Rosso __CPM_NO_G2289.
@@ -4518,9 +4521,15 @@ function strati1902(C,{G,P,W,K}){const mul=(c,k)=>c.map(v=>Math.max(0,Math.min(2
    preparatori nella riunione tecnica, l'assistente dell'allenatore personale e, nei club bianchi, trainer e tattico. Ora la chiede chi veste il medico o il
    fisioterapista (cura:1). Rosso window.__CPM_NO_G3333 */
 function _cura3333(C){return !!C.cura||(typeof window!=='undefined'&&!!window.__CPM_NO_G3333);}
+/* [giro 3372 · PO-3599] I PANTALONI DELLA TUTA DEI CLUB IN NERO. Il colore dei pantaloni e' quello del club scurito del 70%: col nero restava 14 su 255 e la gamba era una sagoma piatta, senza pieghe, sotto
+   una felpa che invece si legge (la felpa scura viene schiarita da sempre). Sotto 38 il canale piu' forte sale a 38 verso un grigio come quello della felpa: resta nero ma con le pieghe. Rosso __CPM_NO_G3372. */
+function _panta3372(h){const m=Math.max(..._rgb573(h));return m>=38||(typeof window!=='undefined'&&window.__CPM_NO_G3372)?h:_mix573(h,'#33373d',(38-m)/(61-m));}
+/* [giro 3374 · PO-3601] LA TUTA DEI CLUB GIALLI E ARANCIONI NON E' MARRONE. La felpa e' il colore del club scurito del 40%, i pantaloni del 70%: rosso, blu e verde diventano rosso, blu e verde scuri,
+   il giallo e l'arancione diventano marrone, un colore che il club non ha. Per loro la felpa resta del suo colore (scurita del 12%) e i pantaloni sono antracite. Rosso __CPM_NO_G3374. */
+function _oro3374(h){if(typeof window!=='undefined'&&window.__CPM_NO_G3374)return false;const [r,g,b]=_rgb573(h);return r>=190&&b<r*0.45&&g>r*0.38&&g<r*0.97;}
 function coloriAbito573_(abito,club){const k=club||{};if(k.stile&&_g1902())return{abito,stile:k.stile,cura:k.cura?1:0,lontano:!!k.lontano,banda:k.banda,giacca:k.shirt,pantaloni:k.pantaloni||'#1c2230',cintura:k.pantaloni||'#1c2230',profilo:k.c2||'#f2f2f2',camicia:k.camicia||'#f4f4f2',cravatta:k.cravatta||'#7a1f2b',scarpe:k.scarpe||'#24262b'};const c=k.shirt||'#1f3a5f';const L=(x=>0.2126*x[0]+0.7152*x[1]+0.0722*x[2])(_rgb573(c));
-  if(abito==='tuta'){const giacca=L>185?_mix573(c,'#1b2230',0.45):(L<28?_mix573(c,'#2a3342',0.35):_mix573(c,'#141821',0.40));
-    const c2=k.c2&&k.c2!==c?k.c2:(L>150?'#1b2230':'#f2f2f2');const pantaloni=_mix573(c,'#0b0e14',typeof window!=='undefined'&&window.__CPM_NO_G2858?0.82:0.70);/* [giro 2858] un tono piu' chiari: all'ombra diventavano neri e le pieghe non si vedevano */return{abito,giacca,pantaloni,cintura:_mix573(pantaloni,'#000000',0.45),profilo:c2,camicia:'#f2f2f2',cravatta:c,scarpe:'#24262b'};}
+  if(abito==='tuta'){const oro=_oro3374(c),giacca=oro?_mix573(c,'#141821',0.12):L>185?_mix573(c,'#1b2230',0.45):(L<28?_mix573(c,'#2a3342',0.35):_mix573(c,'#141821',0.40));
+    const c2=k.c2&&k.c2!==c?k.c2:(L>150?'#1b2230':'#f2f2f2');const pantaloni=oro?'#262a31':_panta3372(_mix573(c,'#0b0e14',typeof window!=='undefined'&&window.__CPM_NO_G2858?0.82:0.70));/* [giro 2858] un tono piu' chiari: all'ombra diventavano neri e le pieghe non si vedevano */return{abito,giacca,pantaloni,cintura:_mix573(pantaloni,'#000000',0.45),profilo:c2,camicia:'#f2f2f2',cravatta:c,scarpe:'#24262b'};}
   const lum=h=>(x=>0.2126*x[0]+0.7152*x[1]+0.0722*x[2])(_rgb573(h)),G='#2a2f3a';
   let cravatta=L>170?(k.c2&&lum(k.c2)<150?k.c2:'#1f3a5f'):_mix573(c,'#000000',0.12);
   const dist=(p,q)=>{const A=_rgb573(p),B=_rgb573(q);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]);};
