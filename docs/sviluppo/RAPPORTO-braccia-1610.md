@@ -1368,3 +1368,11 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Risultato.** 0 % su entrambi i semi. **Guardiano** `testa-scoperta-3529`, rosso `__CPM_NO_G3529`.
 **Rossi già sulla base.** testa-libera-2866: braccio verde a posto, braccio rosso cieco (testa64 a 0,65-0,71 u contro 0,5), uguale sul commit c48befa46.
 **Limiti.** Solo esiti di gol; non girati gate completo, partita-vera, telefono.
+
+## Giro 3530 · PO-3757 — anche dopo l'occasione sprecata nessuno resta in guardia
+**Misura** (film a passo fisso, seme 52, 7 azioni fallite). In gi80 e gi6 (testa) 7-10 avversari su 10 restano accovacciati in guardia con il pallone fuori e l'eroe già disperato, fino a fine scena; nelle altre 1-5.
+**Causa.** Il 3471 scioglieva la guardia solo dopo il gol.
+**Correzione** (src/12, `_attesa32`): dal disappunto dell'eroe (`_mis2121`, legato alla scena) la guardia si scioglie nella posa ferma. Portieri invariati.
+**Risultato.** Quota in guardia da 0,67 a 0. **Guardiano** `guardia-finita-3530`, rosso `__CPM_NO_G3530`.
+**Lasciato com'è.** Nel duello di testa l'avversario salta quando il pallone è partito: lo prescrive la regola del giro 343 (l'intervento parte al contatto).
+**Limiti.** Non girati gate completo, partita-vera, telefono.
