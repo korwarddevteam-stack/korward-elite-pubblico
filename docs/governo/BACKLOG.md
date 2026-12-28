@@ -1465,7 +1465,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
 | PO-3522 | 27/12 | giro 3295: passaggi: la gamba carica e colpisce | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3528 | 27/12 | giro 3301: tabellone del rigore e della punizione sincronizzato col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
-| PO-3548 | 28/12 | giro 3321: righe dei compagni convocati perse dall'unione «ours» della 779 rimesse; guardiano righe-perse-3321 (nessuna riga aggiunta da un giro sparisce senza essere tolta da un commit vero) | giro (treno 28/12) | IN CORSA — sul ramo della 7.999.783 | —
+| PO-3548 | 28/12 | giro 3321: righe dei compagni convocati perse dall'unione «ours» della 779 rimesse; guardiano righe-perse-3321 (nessuna riga aggiunta da un giro sparisce senza essere tolta da un commit vero) | giro (treno 28/12) | FATTO — su main con la 7.999.783 (28/12) | —
 | PO-3514 | 27/12 | giro 3287: pantaloni delle tute chiare non strappati | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3515 | 27/12 | giro 3288: orlo dritto dei pigiami dei bambini | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3533 | 27/12 | giro 3306: fasce delle maglie dei bambini attorno alla manica | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
