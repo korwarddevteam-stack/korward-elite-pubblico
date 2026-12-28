@@ -58,7 +58,10 @@ async function braccio(rosso) {
   if (L.length) ko.push(`spalle ALTE da fermi (quota/anche > ${QFERMO}, mediana del corpo) su ${L.length}: ` + lista(L, g => `${g.k} ${r3(g.m)}${g.n > 1 ? ` [${r3(g.lo)}..${r3(g.hi)} su ${g.n}]` : ''}`));
   L = ok.filter(x => alz(x) && !(x.qS <= QALZ && x.collo >= COLLOALZ)); if (L.length) ko.push(`alzata: spalle verso le orecchie (quota ${L[0].qS} > ${QALZ} o collo ${L[0].collo} < ${COLLOALZ})`);
   if (!ok.some(alz)) ko.push('non giudicato: alzata del trofeo non misurata');
-  L = ok.filter(x => !piegato(x) && !(x.pro <= PROMAX)); if (L.length) ko.push(`spalle PROTRATTE (pro > ${PROMAX}) su ${L.length}: ` + lista(L, x => `${x.scena}/${x.chi} ${x.pro}`));
+  /* [giro 3428] nella scena «panchina» (che nel gioco non si vede piu' dal giro 1564) l'eroe nel primo secondo non e' fermo: misurato, si sposta di 20 unita' e le spalle vanno avanti e indietro con la spinta
+     (0,020-0,039); un istante solo e' un sorteggio. Li' si giudica la mediana del corpo, come al giro 571. Soglia invariata, tutte le altre scene campione per campione. */
+  const PN = ok.filter(x => x.scena === 'panchina' && x.chi === 'eroe' && x.pro != null), mPN = PN.length ? { ...PN[0], pro: r3(med(PN.map(x => x.pro))) } : null;
+  L = [...ok.filter(x => !PN.includes(x)), ...(mPN ? [mPN] : [])].filter(x => !piegato(x) && !(x.pro <= PROMAX)); if (L.length) ko.push(`spalle PROTRATTE (pro > ${PROMAX}) su ${L.length}: ` + lista(L, x => `${x.scena}/${x.chi} ${x.pro}`));
   L = ok.filter(x => x.scena === 'presentazione' && !(x.pro >= PROPRES)); if (L.length) ko.push(`presentazione: spalle ARRETRATE dietro il torace (pro < ${PROPRES}) su ${L.length}: ` + lista(L, x => `${x.chi} ${x.pro}`));
   /* [giro 2019] nell'intro l'eroe corre col busto inclinato in avanti: la testa davanti alle spalle e' la corsa, non la gobba (gli highlight, stesso numero 0,02-0,03, non erano giudicati) */
   for (const sc of ['presentazione', 'panchina']) { const E = ok.filter(x => x.scena === sc && x.chi === 'eroe' && x.nuca != null).map(x => x.nuca); if (!E.length) { ko.push(`non giudicato: nuca ${sc}`); continue; }
