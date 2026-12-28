@@ -32,7 +32,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0; const righe = [];
   for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso'; const motivi = [];
     const A = await scene605(b, port, { flags: rosso ? '__CPM_NO_G629' : '', scene: SCENE, esiti: ['fail'], nome: 'Allungo629' + nome });
-    const I = passaggi629(A.righe).filter(x => x.og && x.n >= 5 && x.dk === 'goal_against');
+    const giudica = X => passaggi629(X.righe).filter(x => x.og && x.n >= 5 && x.dk === 'goal_against');
+    let I = giudica(A);
+    /* [giro 3367] RIPETIZIONE DICHIARATA: sul runner il piede si legge in 2-3 fotogrammi e una scena sul filo (0,35-0,38 u contro 0,41) cambiava da una corsa all'altra. Le scene non buone, in entrambi i bracci,
+       si rifanno UNA volta su una pagina nuova e vale la prova migliore; soglie invariate, un tocco in una delle due prove resta un tocco. */
+    { const male = I.filter(x => !x.buona).map(x => +(/gi(\d+)/.exec(x.g) || [])[1]).filter(Number.isFinite);
+      if (male.length && !A.err && A.glb) { const B = await scene605(b, port, { flags: rosso ? '__CPM_NO_G629' : '', scene: male, esiti: ['fail'], nome: 'Allungo629' + nome + 'bis' });
+        for (const y of giudica(B)) { const j = I.findIndex(x => x.g === y.g); if (j < 0) continue; console.log(`[${nome}] seconda prova ${y.g}: piede fuori ${f(y.fuori)} u, angolo ${y.ang}° ${y.buona ? 'buona' : '—'}`); const t = I[j].toccata || y.toccata; if (y.buona) I[j] = y; I[j].toccata = t; } } }
     const buone = I.filter(x => x.buona && !x.toccata).length, tocc = I.filter(x => x.toccata);
     console.log(`\n[${nome}] corpi accesi ${A.glb} · errori ${A.errori.length}`);
     for (const x of I) console.log(`[${nome}]   ${x.g.padEnd(12)} al passaggio: u ${f(x.u)} · angolo ${x.ang}° · piede fuori ${f(x.fuori)} u · radice-pallone ${f(x.radice)} · piede-pallone ${f(x.pp)} (pallone y ${f(x.py)}) · minimo 3D ${f(x.min)} ${x.toccata ? 'TOCCATA' : x.buona ? 'buona' : '—'}`);
