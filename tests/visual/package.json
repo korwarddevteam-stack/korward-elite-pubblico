@@ -18,6 +18,8 @@
     "fila-3559": "node fila-3559.mjs",
     "fila-3559:rosso": "CPM_ROSSO=1 node fila-3559.mjs",
     "censo-3559": "node censo-3559.mjs",
+    "pronta-3562": "node pronta-3562.mjs",
+    "pronta-3562:rosso": "CPM_ROSSO=1 node pronta-3562.mjs",
     "pronta-3561": "node pronta-3561.mjs",
     "pronta-3561:rosso": "CPM_ROSSO=1 node pronta-3561.mjs",
     "pronta-3548": "node pronta-3548.mjs",
