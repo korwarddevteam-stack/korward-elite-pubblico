@@ -15,7 +15,7 @@ const OUT = path.resolve(process.argv[2] || path.join(QUI, 'out', 'provini-572')
 const SRC = fs.readFileSync(path.join(REPO, 'src/12-three-match-view.jsx'), 'utf8');
 const i0 = SRC.indexOf('/* STERZATA570-INIZIO */'), i1 = SRC.indexOf('/* DOPPIOPASSO572-FINE */');
 if (i0 < 0 || i1 < 0) { console.log('marcatori STERZATA570/DOPPIOPASSO572 assenti in src/12'); process.exit(2); }
-const FN = SRC.slice(i0, i1) + SRC.slice(SRC.indexOf('/* DIFESA582-INIZIO */'), SRC.indexOf('/* DIFESA582-FINE */')) + '\nwindow._doppio3349=_doppio3349;'/* [giro 3349] la clip del gioco nasce sul corpo fermo */;
+const FN = SRC.slice(i0, i1) + '\nwindow._doppio572=_doppio572;';
 const CORPO = path.join(REPO, 'assets/cgtrader-review-lod1-kit-adapter.glb');
 export async function provini(out = OUT) {
   fs.mkdirSync(out, { recursive: true });
@@ -47,7 +47,7 @@ export async function provini(out = OUT) {
       for (let i = 0; i < pos.count; i += 7) { v.fromBufferAttribute(pos, i); s.boneTransform(i, v); v.applyMatrix4(s.matrixWorld); if (v.y < y) y = v.y; } } return y; };
     const clip = n => g.animations.find(c => c.name === n);
     const base = clip('dribble');
-    const st = rosso ? null : window._doppio3349(clip('idle'), m, 1), stm = rosso ? null : window._doppio3349(clip('idle'), m, -1);
+    const st = rosso ? null : window._doppio572(base, m, 1), stm = rosso ? null : window._doppio572(base, m, -1);
     const idle = mix.clipAction(clip('idle')); idle.play(); mix.setTime(0.1); m.updateMatrixWorld(true); const y0 = minY();
     const _pw = n => { const q = new THREE.Vector3(); osso(n).getWorldPosition(q); return q; };
     const hf0 = { r: _pw('foot_r').y, l: _pw('foot_l').y }; idle.stop();
