@@ -1,0 +1,18 @@
+/* [giro 3471 · PO-3698] Dopo il gol nessun avversario resta accovacciato in guardia accanto a chi festeggia, e chi si sposta piano di lato non pianta le gambe a compasso.
+   Film a passo fisso di un gol vero (film-1700), un braccio verde e uno rosso sulla stessa scena. Si misurano, su tutti i corpi di movimento nell'esito:
+   A) quota di avversari in posa di guardia (peso > 0,5) da un secondo dopo l'inizio dell'esultanza;
+   B) passi laterali piu' lunghi di quanto serve alla velocita' vera (peso oltre 0,3 sopra il giusto) per almeno cinque fotogrammi di fila.
+   Un braccio rosso che non produce uno dei due difetti si rifa' con un altro seme (fino a 5: chi si sposta piano di lato cambia da una prova all'altra); il verde deve essere pulito in ogni prova. Rosso: window.__CPM_NO_G3471. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFile } from 'node:child_process';
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const SONDA = `(function(){let g0=null;function step(){requestAnimationFrame(step);try{if(!window.__G71||window.__CPM_PHASE()!=='hl_result')return;const t=+window.__CPM_SCENET,A=window.__CPM_AV1029().filter(a=>a&&a.root&&a.proc&&!a._isGk&&!a._isRef);if(!A.length)return;
+  const h=A.find(a=>a.proc._isHero);if(g0==null&&h&&h._gName&&/577|celebrate|lift|salto|vittoria|disappunto/.test(h._gName))g0=t;let av=0,gu=0;const B=[];A.forEach((a,i)=>{if(a._team==='away'){av++;if((a._dif32||0)>.5&&a._idleDif&&a._idleDif.getEffectiveWeight()>.5)gu++;}if(a._k3471!=null)B.push([i,+a._k3471.toFixed(2),+a.run.getEffectiveWeight().toFixed(2)]);});window.__G71.push([+t.toFixed(3),g0==null?-1:+(t-g0).toFixed(2),av,gu,B]);}catch(e){window.__E71=String(e)}}requestAnimationFrame(step);})();`;
+const film = (seme, flag) => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'g3471-')); execFile('node', ['film-1700.mjs'], { cwd: new URL('.', import.meta.url), env: { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: '64', CPM_ESITO: 'success', CPM_SEC: '10', CPM_OGNI: '60', CPM_INIT: SONDA, CPM_ARRAY: '__G71', CPM_FLAGS: '__CPM_NO_G2986=0' + (flag ? ',' + flag : '') }, timeout: 280000 }, () => {
+  let F = []; try { F = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
+  let av = 0, gu = 0, lunghi = 0, lenti = 0; const K = {}; for (const [, dg, a, g, B] of F) { if (dg > 1) { av += a; gu += g; } const visti = new Set(); for (const [i, k, w] of B) { visti.add(i); K[i] = w - k > .3 ? (K[i] || 0) + 1 : 0; if (k < .5) lenti++; if (K[i] >= 5) lunghi++; } for (const i in K) if (!visti.has(+i)) K[i] = 0; }
+  ok({ fot: F.length, avversari: av, guardia: av ? +(gu / av).toFixed(3) : null, lenti, lunghi }); }); });
+const V = [], R = []; let ga = false, gb = false;
+for (const seme of [55, 53, 52, 56, 58]) { const [v, r] = await Promise.all([film(seme, ''), film(seme, '__CPM_NO_G3471')]); V.push(v); R.push(r); console.log('seme', seme, 'verde', JSON.stringify(v), 'rosso', JSON.stringify(r)); ga = ga || r.guardia > .15; gb = gb || r.lunghi >= 3; if ((v.guardia > .02 || v.lunghi > 0) || (ga && gb)) break; }
+const nd = V.some(v => v.fot < 100 || !v.avversari), male = V.some(v => v.guardia > .02 || v.lunghi > 0);
+console.log(`verde: ${nd ? 'non giudicato' : male ? 'guardia o passo lungo dopo il gol' : 'nessuno in guardia, nessun passo a compasso'} · rosso: guardia ${ga ? 'si' : 'CIECO'}, passo lungo ${gb ? 'si' : 'CIECO'}`);
+const ok = !nd && !male && ga && gb; console.log(ok ? '✅ gambe-festa-3471' : '❌ gambe-festa-3471'); process.exit(ok ? 0 : 1);
