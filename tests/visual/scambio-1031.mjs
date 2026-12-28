@@ -34,12 +34,15 @@ const raro = page => page.evaluate(() => { if (typeof _raro1031 !== 'function') 
     let gap = 99; for (let i = 0; i + 1 < L.length; i++) if (L[i].s === L[i + 1].s) gap = Math.min(gap, L[i].w - L[i + 1].w); return { per, gap, firma: L.map(x => x.s + ':' + x.w).join(',') }; };
   const a = giro(), b = giro(); return { per: a.per, gap: a.gap, uguale: a.firma === b.firma }; });
 
+/* [giro 3323, Antonio 28/12 «I video degli abbracci restano poco naturali»] nell'abbraccio ognuno fa mezzo passo avanti col piede destro
+   (t 6,6-8,8) e poi lo riporta: quel piede in quel tratto lo giudica abbraccio-3323 (passo), qui resta fermo tutto il resto. */
+const PASSO3323 = !process.env.CPM_NO_PASSO3323;
 function giudica(R) {
   const ko = [], L = R.raw || [], N = {};
   if (!(R.fotogrammi > 300) || !(R.tMax >= 8.6)) ko.push(`P: scena non giocata fino in fondo (${R.fotogrammi} fotogrammi, t ${R.tMax}) — non giudicato`);
   /* P */
   let piedi = 0, nP = 0; for (const bi of [3, 4]) { const v = L.filter(r => r[0] >= 0.03 && r[bi] && r[bi].foot_l); if (!v.length) continue;
-    for (const k of ['foot_l', 'foot_r', 'ball_l', 'ball_r']) { if (!v[0][bi][k]) continue; nP++; for (const r of v) piedi = Math.max(piedi, d3(r[bi][k], v[0][bi][k])); } }
+    for (const k of ['foot_l', 'foot_r', 'ball_l', 'ball_r']) { if (!v[0][bi][k]) continue; nP++; for (const r of v) { if (PASSO3323 && (k === 'foot_r' || k === 'ball_r') && r[0] >= 6.55 && r[0] <= 8.85) continue; piedi = Math.max(piedi, d3(r[bi][k], v[0][bi][k])); } } }
   N.piediMm = +(piedi * 1000).toFixed(2); N.puntiPiedi = nP;
   if (nP < 8) ko.push(`P: piedi non misurati (${nP} punti su 8) — non giudicato`); else if (!(N.piediMm <= PIEDI_MAX)) ko.push(`P: piedi che si spostano di ${N.piediMm} mm (max ${PIEDI_MAX})`);
   /* F */
