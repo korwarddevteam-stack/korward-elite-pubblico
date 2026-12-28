@@ -4883,7 +4883,7 @@ function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||type
           if(R.tex){fine();fatto();return;}if(R.cuoce){R.cuoce.push(fine);fatto();return;}R.cuoce=[fine];
           _cotto496(R.mod,U.pelle,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});fatto();_salva502(R,U.pelle);});
         }catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}fatto();}}));});};j3014._n3014=n+'';_turno496(j3014);};
-    if(!_subito502(wav1222,U,n,tc502,coda502))coda502();
+    if(!_subito502(wav1222,U,n,tc502,coda502)){_avanti3396(n);/* [giro 3396] */coda502();}
     return true;}catch(_e){return false;}}
 function via470(av){try{if(!av)return;const L=[];av.traverse(o=>{if(o.userData&&(o.userData.nodo470||o.userData.ricci478||o.userData.tenda624))L.push(o);});L.forEach(o=>o.parent&&o.parent.remove(o));delete av.userData.testa470;
     av.traverse(m=>{if(!m.isMesh||!m.material)return;if(m.userData.geo0_470){m.geometry=m.userData.geo0_470;delete m.userData.chioma470;}const f=b=>{const g=b&&TESTE470.fatti.get(b);return (g&&g.sotto)||b;};m.material=Array.isArray(m.material)?m.material.map(f):f(m.material);});}catch(_e){}}
@@ -4966,17 +4966,50 @@ async function _zip502(parti){const tot=parti.reduce((s,a)=>s+a.byteLength,0),u=
 async function _unzip502(b){return new Uint8Array(await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
 /* lettura: se la testa e' gia' in memoria o il disco non c'e', poi() subito; se c'e' sul disco la mette in S.rit (pronta, con la trama) e poi() */
 function _disco502(n,riga,pelle,poi){const S=TESTE470,k=n+'';let chiamato=false;const via=()=>{if(chiamato)return;chiamato=true;poi();};
-  if(S.rit[k]||!_disco502ok()){via();return;}const t0=_ora502();
-  _apri502(db=>{if(!db||S.rit[k]){via();return;}let ch='';try{ch=_chiave502(n,riga,pelle);}catch(_e){via();return;}_DB502.letti++;let basso=false;
-    const leggi=chiave=>{try{const tx=db.transaction('teste','readonly'),rq=tx.objectStore('teste').get(chiave);rq.onerror=()=>via();rq.onsuccess=()=>{const v=rq.result;if(!v&&!S.rit[k]&&!basso&&_faseB3046(n)){basso=true;leggi(ch+'|b');return;}/* [giro 3046] la testa intera non c'e': quella a meta' definizione di una partita prima */if(!v||S.rit[k]){via();return;}
-      (async()=>{const bm=await createImageBitmap(v.png),u=await _unzip502(v.bin),m=v.meta,NN=S.S*S.S,cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);try{bm.close();}catch(_e){}
+  if(S.rit[k]){via();return;}const t0=_ora502(),pronta=()=>_pronta3396(n,riga,pelle,true).then(v=>{if(!v||S.rit[k]){via();return;}veste(v,false);},via);/* [giro 3396] */if(!_disco502ok()){pronta();return;}
+  _apri502(db=>{if(S.rit[k]){via();return;}if(!db){pronta();return;}let ch='';try{ch=_chiave502(n,riga,pelle);}catch(_e){via();return;}_DB502.letti++;let basso=false;
+    const leggi=chiave=>{try{const tx=db.transaction('teste','readonly'),rq=tx.objectStore('teste').get(chiave);rq.onerror=()=>via();rq.onsuccess=()=>{const v=rq.result;if(!v&&!S.rit[k]&&!basso&&_faseB3046(n)){basso=true;leggi(ch+'|b');return;}/* [giro 3046] la testa intera non c'e': quella a meta' definizione di una partita prima */if(!v&&!S.rit[k]){pronta();return;}if(S.rit[k]){via();return;}
+      veste(v,basso);};}catch(_e){via();}};leggi(ch);});
+  /* v = {png,bin,meta} del disco o del file gia' pronto (giro 3396, meta.d16) */
+  function veste(v,basso){(async()=>{const bm=await createImageBitmap(v.png),u=await _unzip502(v.bin),m=v.meta,NN=S.S*S.S,G16=m.d16?await _basi3396(m):null,cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);try{bm.close();}catch(_e){}
         if(S.rit[k]){via();return;}let o=0;const cov8=u.slice(o,o+NN);o+=NN;let den8=null;if(m.den){den8=u.slice(o,o+NN);o+=NN;}const pos502={};
-        for(const l of ['lod0','lod1','lod2']){const nb=m.pos[l];if(!nb)continue;const f=new Float32Array(u.buffer.slice(o,o+nb*4));o+=nb*4;pos502[l]={pos:f,mosso:m.mosso[l]};}
+        for(const l of ['lod0','lod1','lod2']){const nb=m.pos[l];if(!nb)continue;let f;if(G16){const q=new Int16Array(u.buffer.slice(o,o+nb*2)),b16=G16[l],e16=m.d16[l];o+=nb*2;f=new Float32Array(nb);for(let i=0;i<nb;i++)f[i]=b16[i]+q[i]*e16;}else{f=new Float32Array(u.buffer.slice(o,o+nb*4));o+=nb*4;}pos502[l]={pos:f,mosso:m.mosso[l]};}
         const R={ok:true,n,L:S.RL,pe:m.pe,ca:m.ca,riga,lim:m.lim?true:null,disco502:true,q:[]};R.basso3046=basso;R.cotta={cov8,den8,cv:null,lato:m.lato,bc:m.bc,bMento:m.bMento};
         R.mod={R,cls:m.cls,clsCat:m.clsCat,V:m.V,tm:m.tm,passo:m.passo,pos502};if(m.k496!=null)R.mod.k496=m.k496;if(m.tLati!=null)R.mod.tLati=m.tLati;if(m.t624!==undefined)R.mod.t624=m.t624;
         _sgombra3083(R);const t=new THREE.CanvasTexture(cv);t.flipY=false;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;R.tex=t;
-        S.rit[k]=R;_lru496(n,R);_DB502.trovati++;_DB502.msLettura.push(Math.round(_ora502()-t0));try{const w=db.transaction('teste','readwrite');w.objectStore('teste').put(Object.assign({},v,{t:Date.now()}));}catch(_e){}
-        _testim502();via();})().catch(e=>{try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}via();});};}catch(_e){via();}};leggi(ch);});}
+        S.rit[k]=R;_lru496(n,R);_DB502.trovati++;_DB502.msLettura.push(Math.round(_ora502()-t0));if(!m.d16)try{const w=_DB502.db.transaction('teste','readwrite');w.objectStore('teste').put(Object.assign({},v,{t:Date.now()}));}catch(_e){}
+        _testim502();via();})().catch(e=>{try{window.__CPM_ERR502=String(e&&e.stack||e);}catch(_e){}via();});}}
+/* [giro 3396 · PO-3623, Antonio 28/12 «Il viso del pacchetto deve comparire solo quando c'è la folla [...] altrimenti non deve mai comparire. Mi raccomando, all'ottimizzazione 3D»]
+   I VOLTI ARRIVANO GIA' COTTI. Ogni telefono cuoceva da se' ogni testa dal ritratto: circa 2 s di processore l'una sul banco, una alla volta; con tante persone in scena
+   (parata: 23) la scena finiva prima dei volti, e nell'attesa si vedeva quello del pacchetto. Le figurine sono mille e il risultato e' sempre lo stesso: tools/volti-pronti-3396.mjs
+   le cuoce una volta con QUESTO codice e scrive un file per volto (circa 75 KB: trama webp, maschera, spostamenti dei punti a 16 bit), nello stesso formato della memoria su disco
+   (giro 502). Qui, se la testa non e' ne' in memoria ne' sul disco, si scarica; il service worker la tiene sul telefono. File assente, rete muta, altra pelle o altra
+   ricetta: si cuoce come prima. I file stanno nel magazzino privato (contengono la forma della testa del pacchetto). Rosso window.__CPM_NO_G3396.
+   Testimone __CPM_G3396 {chieste,arrivate,no}. Guardiano volti-pronti-3396. */
+const _Q3396={m:new Map(),coda:[],vivi:0,mancano:0};
+/* la rete prende quattro volti insieme mentre la fila ne veste uno alla volta: con la rete di un telefono (0,1 s ad andare e tornare) 23 volti in fila erano 2-4 s di sola attesa. I byte si lasciano appena letti */
+function _byte3396(n){const Q=_Q3396,k=n+'';let e=Q.m.get(k);if(!e){e={};e.p=new Promise(ok=>{e.ok=ok;});e.via=()=>{if(e.su)return;e.su=true;Q.vivi++;const ac=typeof AbortController==='function'?new AbortController():null,tm=(()=>{let k=0;const iv=setInterval(()=>{if(++k>=16){clearInterval(iv);try{ac&&ac.abort();}catch(_e){}}},500);return iv;})()/* otto secondi di pagina libera: con un conto solo, un fermo lungo del telefono scartava un file gia' arrivato */,fine=x=>{clearInterval(tm);Q.vivi--;e.t=Date.now();e.ok(x);_giro3396();};
+      try{fetch(_base470()+'assets/teste470/pronte/'+k+'.bin',ac?{signal:ac.signal}:undefined).then(r=>{if(r.ok)return r.arrayBuffer().then(b=>fine({b}));if(r.status===404)Q.mancano++;fine({no:'http '+r.status});}).catch(x=>fine({no:String(x&&x.message||x).slice(0,60)}));}catch(x){fine({no:String(x)});}};Q.m.set(k,e);}return e;}
+function _giro3396(){const Q=_Q3396;while(Q.vivi<4&&Q.coda.length){const e=Q.m.get(Q.coda.shift());if(e)e.via();}}
+function _avanti3396(n){try{const Q=_Q3396,k=n+'';if(!_g3396()||typeof DecompressionStream==='undefined'||Q.mancano>=3||TESTE470.rit[k]||Q.m.has(k))return;Q.m.forEach((e,q)=>{if(e.t&&Date.now()-e.t>20000)Q.m.delete(q);});/* chi non e' piu' stato vestito (scena chiusa) */if(Q.m.size>=40)return;_byte3396(k);Q.coda.push(k);_giro3396();}catch(_e){}}
+function _g3396(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G3396||window.__CPM_X502));}catch(_e){return true;}}
+/* la ricetta: sul banco tutto (codice e interruttori: chi cambia la cottura deve rifare i file), sul sito solo gli interruttori (li' il codice e' minificato) */
+function _ricetta3396(f){const a=String(f).split('.');return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST)?a.join('.'):a.slice(2).join('.');}
+function _pronta3396(n,riga,pelle,tieni){if(!_g3396()||typeof DecompressionStream==='undefined'||typeof createImageBitmap!=='function'||_Q3396.mancano>=3)return Promise.resolve(null);
+  const W=window.__CPM_G3396||(window.__CPM_G3396={chieste:0,arrivate:0,no:[]}),no=p=>{W.no.push([n,p]);if(W.no.length>40)W.no.shift();return null;};W.chieste++;
+  const e=_byte3396(n);e.via();
+  return e.p.then(x=>{_Q3396.m.delete(n+'');const b=x.b;if(!b)return no(x.no);_Q3396.mancano=0;
+    const D=new DataView(b),h=D.getUint32(0,true),t=D.getUint32(4,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,h)));
+    if(_ricetta3396(meta.firma)!==_ricetta3396(_firma502()))return no('ricetta');if(meta.chi!==_chi3396(n,riga,pelle))return no('dati');W.arrivate++;
+    return tieni?{n,meta,png:new Blob([new Uint8Array(b,8+h,t)],{type:'image/webp'}),bin:new Blob([new Uint8Array(b,8+h+t)])}:true;}).catch(e=>no(String(e&&e.message||e).slice(0,60)));}
+function _chi3396(n,riga,pelle){const a=_chiave502(n,riga,pelle).split('|');return a[0]+'|'+a[a.length-2]+'|'+a[a.length-1];}
+function _basi3396(m){return new Promise((ok,ko)=>{const o={},L=['lod0','lod1','lod2'];let k=0;setTimeout(()=>ko(new Error('forme 3396')),15000);L.forEach(l=>_geo470(l,g=>{const a=g.attributes.position.array;if(a.length!==m.pos[l]){ko(new Error('punti 3396 '+l));return;}o[l]=a;if(++k===3)ok(o);}));});}
+/* solo per l'attrezzo: una testa appena cotta (R, da _leggi470 + _cuoci470 + _tex502) diventa un file */
+async function impacchetta3396(R,pelle){const S=TESTE470,M=R.mod,NN=S.S*S.S,L=['lod0','lod1','lod2'],e16={},pos={},mosso={},parti=[R.cotta.cov8.slice(0,NN)];for(const l of L){const g=await new Promise(ok=>_geo470(l,ok)),P=_pos502(g,M),b=g.attributes.position.array,n=P.pos.length;let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(P.pos[i]-b[i]));
+    const e=Math.max(1e-7,mx/32000),q=new Int16Array(n);for(let i=0;i<n;i++)q[i]=Math.round((P.pos[i]-b[i])/e);e16[l]=e;pos[l]=n;mosso[l]=P.mosso;parti.push(q);}
+  const png=await new Promise(ok=>R.tex.image.toBlob(ok,'image/webp',0.93)),bin=await _zip502(parti);
+  const meta={firma:_firma502(),chi:_chi3396(R.n,S.dati.t[R.n+''],pelle),d16:e16,pe:R.pe,ca:R.ca,lim:!!R.lim,lato:R.cotta.lato,bc:R.cotta.bc,bMento:R.cotta.bMento,cls:M.cls,clsCat:M.clsCat,V:M.V,tm:M.tm,passo:M.passo,k496:M.k496==null?null:M.k496,tLati:M.tLati==null?null:M.tLati,t624:M.t624!==undefined?M.t624:(M.R&&M.R.t624!==undefined?M.R.t624:null),den:false,pos,mosso};
+  const j=new TextEncoder().encode(JSON.stringify(meta)),h=new Uint8Array(8);new DataView(h.buffer).setUint32(0,j.length,true);new DataView(h.buffer).setUint32(4,png.size,true);return new Uint8Array(await new Blob([h,j,png,bin]).arrayBuffer());}
 /* [giro 3083 · PO-3310] GLI APPUNTI DELLA COTTURA NON RESTANO IN MEMORIA. Misurato (istantanea dopo due partite vere, 45 volti pronti): lo spessore
    dei capelli (den8, 262 KB) serve solo a calcolare le posizioni della chioma dei tre livelli (_pos502x) e a scrivere la testa sul disco; dopo non lo
    legge piu' nessuno. E la fila del riempimento dello sfondo (_leggi470, vuota) teneva ~200 KB. Con 48 volti in memoria: ~12,5 + fino a ~10 MB.
@@ -5006,7 +5039,7 @@ function _subito502(wav,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE4
   if(_PRE502.stato[k]==='coda'&&_g3227()&&_PRE502.casa2356[k]){_PRE502.casa2356[k]=0;try{_W2356.promosse++;}catch(_e){}_n3227('prese');
     (_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{const av=wav.deref();if(av&&av.userData.testa470===U&&!U.pronta&&pronta(S.rit[k]))_dopo496(()=>{const a=wav.deref();if(a&&!U.pronta&&pronta(S.rit[k]))_indossa502(a,U,S.rit[k],tc);});});/* se finisce prima la cottura della Home, si indossa subito quella */}/* [giro 3227] la sta preparando la Home: la scena non aspetta il suo turno, se la prepara (stessa cottura se e' gia' cominciata) */
   else if(_PRE502.stato[k]==='coda'){(_PRE502.attese[k]=_PRE502.attese[k]||[]).push(()=>{const av=wav.deref();if(av&&av.userData.testa470===U)_dopo496(()=>lavoro(()=>{}));});return true;}
-  if(_g3015()&&_disco502ok()&&!_lento508()){_letti3015(k,n,U.pelle,()=>{const av=wav.deref();if(!av||av.userData.testa470!==U)return;if(pronta(S.rit[k]))_dopo496(()=>lavoro(()=>{}));else coda();});return true;}
+  if(_g3015()&&(_disco502ok()||_g3396())&&!_lento508()){_letti3015(k,n,U.pelle,()=>{const av=wav.deref();if(!av||av.userData.testa470!==U)return;if(pronta(S.rit[k]))_dopo496(()=>lavoro(()=>{}));else coda();});return true;}
   return false;}catch(_e){return false;}}
 /* [giro 3069 · PO-3296] LA SCENA CHIUSA PRESTO NON BUTTA I VOLTI. Misurato (infermeria aperta da zero e chiusa dopo 2,5 s, processore x5): i corpi escono dalla
    memoria e i loro turni si saltano, 0 volti su 2 cotti; alla riapertura si aspettava tutto da capo. Ora ogni volto chiesto da una scena fuori partita si
@@ -5082,12 +5115,13 @@ function preparaTeste502(nomi,opz2356){try{const casa=!!(opz2356&&opz2356.casa)&
   const P=_PRE502,L=[];(nomi||[]).forEach(x=>{if(x&&typeof x==='object'){if(x.n!=null&&x.file&&!L.some(y=>y&&typeof y==='object'&&y.n===x.n))L.push(x);return;}/* [giro 553] una figurina gia' risolta (lo staff della panchina: figurine «mister») */const s=String(x||'').trim();if(s&&L.indexOf(s)<0)L.push(s);});if(!L.length)return P;
   const testim=()=>{try{window.__CPM_PRE502={chiesti:P.chiesti,pronti:P.pronti,disco:P.disco,memoria:P.memoria,cotti:P.cotti,msDaInizio:P.t0?Math.round(_ora502()-P.t0):0,msTutte:P.tFine?Math.round(P.tFine-P.t0):null,avvio:Math.round(P.t0)};}catch(_e){}};
   const vai=()=>{const ord3017=[];L.forEach((nome,i3046)=>{const fg=(nome&&typeof nome==='object')?nome:aspettoFigurina225(nome);if(!fg||!fg.file)return;const k=fg.n+'';if(!i3046)P.eroe3046=k;/* [giro 3046] il primo nome e' l'eroe: mai a meta' definizione */ord3017.push(k);if(P.stato[k]){if(!casa&&P.casa2356[k]){P.casa2356[k]=0;try{_W2356.promosse++;}catch(_e){}}/* [giro 2356] la partita vuole la testa chiesta dalla Home: resta in memoria e in fila normale */return;}P.stato[k]='coda';P.chiesti++;if(casa){P.casa2356[k]=P.gen2356;_W2356.chieste++;}if(!P.t0)P.t0=_ora502();P.tFine=0;testim();
-      if(!casa&&_g3015()&&_disco502ok()&&!_lento508())_letti3015(k,fg.n,fg.p,()=>{const R=TESTE470.rit[k];if(R&&R.ok&&R.tex&&P.stato[k]==='coda')chiudi(R.disco502?'disco':'memoria',()=>{});});/* [giro 3015] chi e' gia' sul disco non aspetta il suo turno */
+      if(!casa&&_g3015()&&(_disco502ok()||_g3396())&&!_lento508())_letti3015(k,fg.n,fg.p,()=>{const R=TESTE470.rit[k];if(R&&R.ok&&R.tex&&P.stato[k]==='coda')chiudi(R.disco502?'disco':'memoria',()=>{});});/* [giro 3015] chi e' gia' sul disco non aspetta il suo turno */
       const chiudi=(st,fatto)=>{P.stato[k]=st;{const A=P.attese[k];if(A){delete P.attese[k];A.forEach(f=>{try{f();}catch(_e){}});}}/* i corpi che aspettavano questa testa passano davanti */if(st!=='senza'){P.pronti++;if(st==='disco')P.disco++;else if(st==='memoria')P.memoria++;else P.cotti++;}if(P.pronti>=P.chiesti)P.tFine=_ora502();testim();fatto();};
+      if(!casa)_avanti3396(k);/* [giro 3396] */
       const job=fatto=>{if(P.stato[k]!=='coda'){fatto();return;}if(P.casa2356[k]){if(P.casa2356[k]!==P.gen2356){delete P.casa2356[k];delete P.stato[k];P.chiesti--;_W2356.annullate++;_t2356();_sveglia3227(k);fatto();return;}/* [giro 2356] simulata: la fila della Home si ferma */
           if(_TURNO496.q.some(j=>!j._c2356)){fatto();_turno496(job);return;}if(_velo3077()){fatto();setTimeout(()=>_turno496(job),400);return;}/* [giro 3077] *//* la Home cede il passo a ogni altra testa in fila (cerimonie, partita) */}
         _prep470(()=>{const S=TESTE470,riga=S.dati&&S.dati.t[k];if(!riga){chiudi('senza',fatto);return;}const R0=S.rit[k];if(R0&&R0.ok&&R0.tex){_lru496(fg.n,R0);chiudi('memoria',fatto);return;}
-        if(P.casa2356[k]){_su2356(fg.n,riga,fg.p,c=>{if(c){delete P.casa2356[k];delete P.stato[k];P.chiesti--;_W2356.gia++;_t2356();_sveglia3227(k);fatto();return;}/* gia' sul disco: niente da fare (e niente in memoria) */
+        if(P.casa2356[k]){_su2356(fg.n,riga,fg.p,async c=>{if(!c&&_g3396())c=!!(await _pronta3396(fg.n,riga,fg.p,false));/* [giro 3396] scaricata: resta sul telefono, niente da cuocere */if(c){delete P.casa2356[k];delete P.stato[k];P.chiesti--;_W2356.gia++;_t2356();_sveglia3227(k);fatto();return;}/* gia' sul disco: niente da fare (e niente in memoria) */
           _leggi470(fg.n,fg.file,riga,fg.p,R=>{try{if(!R.mod)R.mod=_modello470(R);_lru496(fg.n,R);if(R.tex){chiudi('memoria',fatto);return;}if(R.cuoce){R.cuoce.push(()=>{});chiudi('cotta',fatto);return;}R.cuoce=[];
             _cotto496(R.mod,fg.p,c=>{_tex502(R,c);const q=R.cuoce;R.cuoce=null;(q||[]).forEach(f=>{try{f();}catch(_e){}});chiudi('cotta',fatto);_salva502(R,fg.p,P.casa2356[k]?(ok=>_lascia2356(k,R,ok)):undefined);},Object.assign(()=>_velo3077()&&!!P.casa2356[k]&&!(R.cuoce&&R.cuoce.length)&&!P.attese[k],{libera:fatto}));}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}chiudi('senza',fatto);}});});return;}
         _disco502(fg.n,riga,fg.p,()=>{const R1=S.rit[k];if(R1&&R1.ok&&R1.tex){chiudi(R1.disco502?'disco':'memoria',fatto);return;}
@@ -5745,7 +5779,7 @@ function resaCorpo1879(scena,ruolo,luci){const r=resa240(luci||scena,null,ruolo)
 /* [giro 3227] l'indice delle figurine non e' ancora arrivato: il corpo resta segnato «volto in arrivo» (il velo lo aspetta) e si veste appena arriva */
 function _tardi3227(av,chiave,scena,ruolo,tipo){try{if(!_g3227()||!_g470()||VOLTI23.idx||(VOLTI23.stato!=='in-corso'&&VOLTI23.stato!=='da-caricare'))return;const w=_rif1222(av),U=_nasc508(av.userData,'testa470',{n:null,pelle:null,tex:null,mod:null,rit:null});_arrivo1073(U,av,'testa470');
   const f=()=>{VOLTI23.ascolta.delete(f);const a=w.deref();if(!a||a.userData.testa470!==U)return;if(!VOLTI23.idx){delete a.userData.testa470;return;}figurina240(a,chiave,scena,ruolo,tipo);if(a.userData.testa470===U)delete a.userData.testa470;};VOLTI23.ascolta.add(f);_caricaVolti23();}catch(_e){}}
-function figurina240(av,chiave,scena,ruolo,tipo){try{if(!av)return null;av.userData.chi240={nome:chiave||null,ruolo:ruolo||null};if(!_g240()||!chiave)return null;const fg=aspettoFigurina225(chiave,tipo);if(!fg){_tardi3227(av,chiave,scena,ruolo,tipo);return null;}
+function figurina240(av,chiave,scena,ruolo,tipo){try{if(!av)return null;av.userData.chi240={nome:chiave||null,ruolo:ruolo||null};if(!_g240())return null;if(!chiave){if(!_g3397())return null;chiave=_senza3397(av,ruolo);}let fg=aspettoFigurina225(chiave,tipo);if(!fg&&VOLTI23.idx&&_g3397())fg=aspettoFigurina225(_senza3397(av,ruolo,chiave),tipo);/* [giro 3397] */if(!fg){_tardi3227(av,chiave,scena,ruolo,tipo);return null;}
   av.userData.fig240=fg;av.userData.scena240=scena;if(fg.hair){try{cgCapelli142(av,{hair:fg.hair});}catch(_e){}}if(fg.p)_pelle225(av,fg.p,true,resaCorpo1879(av.userData.corpo1879||scena,ruolo,scena),true,ESP240,fg.k);if(_g470())testa470(av,fg);/* [giro 470] testa definitiva anche nelle cerimonie (accesa di default dal 496) */return fg;/* come la serata: materiali in lineare (_linMat178) + compensazione delle luci della scena */}catch(_e){return null;}}
 /* la mappa dei capelli puo' arrivare dopo e sostituire il materiale della testa: si richiama ogni tanto (costa un confronto) */
 function rifaiPelle240(av){try{const u=av&&av.userData;if(u&&u.fig240&&u.fig240.p)_pelle225(av,u.fig240.p,true,resaCorpo1879(u.corpo1879||u.scena240,u.chi240&&u.chi240.ruolo,u.scena240),true,ESP240,u.fig240.k);}catch(_e){}}
@@ -6323,7 +6357,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(!isGk&&!K2229)try{const _sp88=(typeof sponsorMaglia1090==='function')?sponsorMaglia1090(club):null;const K88=_sp88&&(typeof kitCG489==='function')?(window.__K1588||(window.__K1588=kitCG489(new Map()))):null;
             if(K88&&K88._decal1588)av.traverse(m=>{const b=m.material;if(m.isSkinnedMesh&&m.visible&&b&&!Array.isArray(b)&&b.name==='HyperShirt')K88._decal1588(m,_sp88,homeHex,b);});}catch(_e88){}
           /* [giro 225] capelli e pelle dalla figurina di chi sta in questo posto della fila (nomi[i]: i chiamati nell'ordine dei battiti, l'eroe per ultimo) */
-          const fg225=_g225()?aspettoFigurina225((st.current.nomi||[])[i]):null;av.userData.fig225=fg225;av.userData.chi240={nome:(st.current.nomi||[])[i]||null,ruolo:isHero?'eroe':'fila'};/* [giro 240] per il testimone misuraPelle240 */
+          const n3397=(st.current.nomi||[])[i],fg225=_g225()?(aspettoFigurina225(n3397)||(_g3397()?aspettoFigurina225('persona3397/'+(isHero?'eroe':'fila')+'/'+(n3397||i)):null)):null;av.userData.fig225=fg225;av.userData.chi240={nome:(st.current.nomi||[])[i]||null,ruolo:isHero?'eroe':'fila'};/* [giro 240] per il testimone misuraPelle240 */
           const apC=(ap142&&fg225&&fg225.hair)?Object.assign({},ap142,{hair:fg225.hair}):ap142;
           if(apC){try{cgCorporatura(av,apC);cgCapelli142(av,apC);av.userData.aspetto142={girth:apC.girth,hair:apC.hair,variante:cgVarianteCapelli(apC.hair)};}catch(_e){}}
           if(fg225&&fg225.p){try{av.userData.lin225=_lin225;if(_g240()&&_lin225)_pelle225(av,fg225.p,true,resaSerata2835(tema25),true,ESP240,fg225.k);else _pelle225(av,fg225.p,_lin225);if(_g470()){if(!window.__CPM_NO_G2230)av.userData.scena240='serata';/* [giro 2230] */testa470(av,fg225);}}catch(_e){}}/* [giro 240] la serata con la stessa compensazione tarata delle altre scene (rosso __CPM_NO_G240: le costanti del giro 225) */
@@ -7053,6 +7087,21 @@ function _fuori3256(r,s,c){try{if(!s||!s.isScene||!c||!c.isPerspectiveCamera||r.
     for(const o of e.m){if(!o.visible)continue;const m=o.material,t=m&&m.map,q=U.visti.get(o);if(q&&q.m===m&&q.t===t&&(!t||q.v===t.version)){if(via){o.visible=false;U.spente.push(o);}}else U.nuove.push(o);}}
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_F3256||(window.__CPM_F3256={disegni:0,spente:0});W.disegni++;W.spente+=U.spente.length;}
   return U.spente.length+U.nuove.length;}catch(_e){try{_dentro3256(r);}catch(_e2){}return 0;}}
+/* [giro 3397 · PO-3624, Antonio 28/12 «Il viso del pacchetto deve comparire solo quando c'è la folla, può essere utilizzato per personaggi secondari in scene secondarie, altrimenti non deve
+   mai comparire»] MAI IL VISO DEL PACCHETTO SU UNA PERSONA DELLA SCENA. Il censimento delle 58 scene fuori partita (a velo alzato, testa per testa) lo trovava in tre modi: chi non aveva un
+   nome o ne aveva uno senza figurina non chiedeva mai un volto; lo staff del ritiro non lo chiedeva affatto; e quando il velo arrivava al suo tetto chi aspettava ancora si vedeva
+   con la testa generica fino a che la sua non era pronta. Ora chi non ha una figurina ne prende una (sempre la stessa per quel posto), e chi l'aspetta ancora entra in scena quando il suo volto e'
+   pronto: si spegne solo per la durata del disegno, l'attesa della scena non cambia. La folla non ha un'etichetta (chi240) e resta com'e'. Rosso window.__CPM_NO_G3397,
+   guardiano viso-pacchetto-3397. Testimone __CPM_G3397 {spenti}. */
+function _g3397(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3397);}catch(_e){return true;}}
+let _N3397=0;
+function _senza3397(av,ruolo,chiave){const u=av.userData;if(chiave==null&&u.senza3397==null)u.senza3397=_N3397++%64;return 'persona3397/'+(ruolo||'-')+'/'+(chiave!=null?chiave:u.senza3397);}
+/* una testa e' del pacchetto finche' il materiale con quel nome non e' uno dei nostri (la trama dei capelli, arrivando tardi, puo' rimetterlo anche a volto gia' pronto) */
+function _pacchetto3397(m){const L=Array.isArray(m.material)?m.material:[m.material];for(const b of L){if(!b)continue;const n=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(n==='Material.002'){const f=TESTE470.fatti.get(b);if(!(f&&f.K))return true;}}return false;}
+function _viso3397(r,s){try{if(!s||!s.isScene||!_g3397()||!_g470())return null;let U=r.__v3397;if(!U||U.s!==s)U=r.__v3397={s,k:0,n:-1,L:[],via:[]};
+  if(U.n!==_AR1073.n||U.k%60===0){U.n=_AR1073.n;const L=[];s.traverse(o=>{const u=o.userData;if(!u||!u.testa470||!u.chi240)return;const T=[];o.traverse(m=>{if(m.isSkinnedMesh&&(_pacchetto3397(m)||_lod470(m.userData.geo0_470||m.geometry)))T.push(m);});L.push([o,T]);});U.L=L;}U.k++;
+  U.via.length=0;for(const e of U.L){const o=e[0],t=o.userData.testa470;if(!t||!o.visible)continue;let q=!t.pronta;if(!q){for(const m of e[1])if(m.visible&&_pacchetto3397(m)){_veste470(o);q=e[1].some(x=>x.visible&&_pacchetto3397(x));break;}}if(q){o.visible=false;U.via.push(o);}}
+  if(U.via.length&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_G3397||(window.__CPM_G3397={spenti:0});W.spenti+=U.via.length;}return U.via.length?U:null;}catch(_e){return null;}}
 function _dentro3256(r){const U=r.__f3256;if(!U)return;for(const o of U.spente)o.visible=true;U.spente.length=0;
   for(const o of U.nuove){let su=true;for(let q=o;q&&su;q=q.parent)su=q.visible;if(su){const m=o.material,t=m&&m.map;U.visti.set(o,{m,t,v:t?t.version:0});}}U.nuove.length=0;}
 function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,velato:false,k:0};
@@ -7067,7 +7116,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
     if(V.fatto&&c===V.cam&&_g3035())_ordina3014(c);/* [giro 3035] */
     if(V.s2756&&!V.velato&&s&&s.isScene){_viaSchermo2756(V.s2756,true);V.s2756=null;}/* [giro 2756] una scena che non si vela si vede dal primo disegno */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
-    const _f1914=_oriz1914(s,c),_n3256=V.fatto?_fuori3256(r,s,c):0;if(_f1914===null&&!_n3256)return R(s,c);try{return R(s,c);}finally{if(_n3256)_dentro3256(r);if(_f1914!==null){c.fov=_f1914;c.updateProjectionMatrix();}}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
+    const _u3397=V.velato?null:_viso3397(r,s),_f1914=_oriz1914(s,c),_n3256=V.fatto?_fuori3256(r,s,c):0;if(_f1914===null&&!_n3256&&!_u3397)return R(s,c);try{return R(s,c);}finally{if(_u3397)for(const o of _u3397.via)o.visible=true;if(_n3256)_dentro3256(r);if(_f1914!==null){c.fov=_f1914;c.updateProjectionMatrix();}}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
   const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);return D2668.apply(r,arguments);};/* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
@@ -11431,7 +11480,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
           av.userData.kit489={pattern:kit.pattern||'solid',shirt:kit.shirt,c2:kit.c2||null};
           const ap=o.eroe&&heroAppr?heroAppr:((typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(tuta?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||(key+'_'+o.slot))))):null);
           try{cgCorporatura(av,{girth:o.eroe?ce431.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
-          const fg=(o.ruolo!=='staff'&&typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,ora489,o.eroe?'eroe':(tuta?'mister':'compagno'),tuta?'mister':undefined):null;
+          const st3397=o.ruolo==='staff'&&_g3397(),fg=((o.ruolo!=='staff'||st3397)&&typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):st3397?('staff3397/'+o.slot):o.nome,ora489,o.eroe?'eroe':(tuta?'mister':'compagno'),tuta?'mister':st3397?'staff':undefined):null;
           if(fg)stato.figurine++;else{try{if(ap)cgCapelli142(av,ap);}catch(_e){}}
           if(tuta&&av.userData.chi240)av.userData.chi240.tipo='mister';
           av.userData.alt489=alt;

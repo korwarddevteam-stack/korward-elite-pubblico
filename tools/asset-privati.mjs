@@ -27,6 +27,7 @@ const REGOLE = [
   /\.(glb|gltf|fbx|blend|obj|mtl)$/i,
   /^assets\/hair-colors\//,
   /^assets\/teste470\/pelle\.webp$/,
+  /^assets\/teste470\/pronte\//,/* [giro 3396] volti gia' cotti: contengono la forma della testa del pacchetto */
   /^assets\/cgtrader-/,
   /^assets\/bimbo-renderhub\//,/* 21/12: il bimbo (RenderHub, Extended Use: va bene nel gioco, non si ridistribuisce il file) e la sua licenza stanno solo nel repo privato */
 ];
