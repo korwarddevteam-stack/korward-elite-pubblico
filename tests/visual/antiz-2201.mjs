@@ -20,7 +20,7 @@ let ok = true; const motivi = [];
 for (const [nome, [comp, props]] of Object.entries(SCENE)) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
-  await page.addInitScript(() => { window.__CPM_GLB = true; });
+  await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_NO_G3551 = 1;/* [giro 3551] qui si misura la passata intera, senza dividerla a pezzi */ });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(800);
   const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });

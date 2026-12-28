@@ -1,0 +1,38 @@
+# Giro 3564 · PO-3791: sul colpo di testa del compagno il portiere si tuffa in tempo e dalla parte giusta
+
+**Da dove nasce.** La prova `portiere-715` era rossa sul computer lento di GitHub nell'azione 165 («in piedi al contatto»).
+
+**Misura** (azione 165, 6 pagine, un campione per fotogramma): incornata a gol da 13 m, il pallone impiega 0,9 s ad arrivare al portiere.
+
+| | prima | ora |
+|---|---|---|
+| clip del tuffo quando il pallone lo supera (in volo fra 0,8 e 1,25 s) | 1,35-1,75 s: già a terra; 1 volta su 6 a 0,75 s: ancora in piedi | 1,01-1,10 s: in volo |
+| lato del tuffo | spesso opposto (da z -1,7 a -0,4 col pallone a -2,7) | dalla parte del pallone |
+| distanza del pallone dal corpo | 0,2-2,1 u | 1,6-1,75 u |
+
+**Cause.**
+1. Il pallone entrava a meno di un metro dal portiere: per non farselo passare attraverso si buttava dall'altra parte, o lo guardava passare in piedi.
+2. Senza arco la distesa seguiva un orologio suo (finita in 0,65 s) e non il pallone.
+3. A metà distesa la clip si staccava dal pallone e finiva in 0,25 s fissi.
+
+**Correzione** (`src/12-three-match-view.jsx`, solo gol di testa del compagno su cross): il punto del gol, sempre dentro i pali, fa passare il pallone ad almeno 2 u dal portiere quando la porta lo permette; il tuffo va da quella parte, battuto di un braccio; distesa e clip seguono la strada del pallone fino in fondo. Esito e probabilità non cambiano.
+
+**Rosso:** `__CPM_NO_G3564`. **Guardiano:** `portiere-715`, con due controlli in più: non ancora a terra al passaggio (clip al massimo 1,3 s) e mai dalla parte opposta.
+
+## Giro 3565 (PO-3792): il gol col tiro a giro non attraversa il petto del portiere
+Rosso `__CPM_NO_G3565`, guardiano `guanti-gol-3137`. La regola del 3137 sceglieva una volta sola da che parte scostare il corpo;
+sul tiro a giro il pallone poi cambia parte e il corpo veniva spinto dentro al pallone (gi98 seme 7: 0,25 u). Ora la parte si rivede
+finche' lo scarto e' piccolo: 0,61 u.
+
+## Giro 3566 (PO-3793): sul tiro fuori il portiere vicino si ferma accanto al pallone
+Rosso `__CPM_NO_G3566`, guardiano `tiro-portiere-1621`. Col portiere a 2,6 u dal tiratore il riflesso sul posto (`gk_block`, giro 229)
+andava proprio dove passa il pallone e il tiro fuori lo attraversava: 0,13 u (pallonetto) e 0,65 u (uno contro uno) dal corpo.
+Ora si ferma ad almeno 0,95 u, dalla sua parte: 0,97 e 0,96. Il tuffo vero si ricalcola al calcio, non al caricamento.
+
+## Prove riparate
+| prova | perche' era rossa | cosa cambia |
+|---|---|---|
+| guanti-gol-3137 | scene spostate dal giro 3512 | gi11 e gi98, semi 3 e 7 |
+| portiere-lato-2867 | idem | sequenza provocata gi46, 3, 46, 97 |
+| portiere-702 | idem: il braccio rosso non mostrava piu' il difetto | zona di partenza di prima nei due bracci |
+| tiro-portiere-1621 | idem, piu' il difetto vero del 3566 | zona di prima, niente deviazione del difensore (il portiere spostato dalla prova finiva su di lui) |

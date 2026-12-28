@@ -1,19 +1,20 @@
 #!/usr/bin/env node
-/* [giro 2867 · PO-3094] PRIMA DEL TIRO IL PORTIERE STA DAL LATO DI CHI CALCIA. Partite vere: seme 841 h7 (tiro a giro due azioni dopo un cross) e 861 h4 (conclusione di prima da sinistra).
+/* [giro 2867 · PO-3094] PRIMA DEL TIRO IL PORTIERE STA DAL LATO DI CHI CALCIA. Il difetto nasceva cosi': il posto preso sul cross (_x715) restava valido nella costruzione della scena dopo.
+   [giro 3564] prima erano due partite vere (semi 841 e 861): cambiato il gioco, in una il cross prima del tiro non c'era piu' e il rosso non mostrava niente. Ora la sequenza e' PROVOCATA:
+   cross a gol (gi46), tiro (gi3), cross (gi46), tiro (gi97) sulla stessa pagina, a passo fisso.
    Testimone __CPM_V2867: dall'inizio del gesto al contatto, distanza di lato del portiere dalla linea fra l'eroe e il centro della porta.
-   Verde: mai oltre 1,7 u. Rosso (__CPM_NO_G2867): oltre 2 u. Nessun fotogramma = non giudicato = rosso. CPM_CASI=seme:hl,… */
+   Verde: mai oltre 1,7 u nei due tiri. Rosso (__CPM_NO_G2867): oltre 2 u in tutt'e due. Meno di due tiri misurati = non giudicato = rosso.   (~1 minuto) */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const CASI = (process.env.CPM_CASI || '841:7,861:4').split(',').map(x => x.split(':'));
-const gira = ([seme, hl], rosso) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv2867-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_V2867', CPM_FLAGS: rosso ? '__CPM_NO_G2867' : '' } });
+const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv2867-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: '3', CPM_GI: '46,3,46,97', CPM_AZ: '0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '4', CPM_W: '256', CPM_H: '505', CPM_DSF: '0.5',
+    CPM_INIT: 'window.__CPM_V2867=[]', CPM_ARRAY: '__CPM_V2867', CPM_FLAGS: rosso ? '__CPM_NO_G2867' : '' } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
-    if (A.length) A = A.filter(r => r[0] === A[A.length - 1][0]);/* solo l'highlight chiesto */
-    fine({ n: A.length, max: A.length ? Math.max(...A.map(r => Math.abs(r[1]))) : null }); }); });
-const g = [];
-for (const c of CASI) { const [v, r] = await Promise.all([gira(c, 0), gira(c, 1)]);
-  console.log(`seme ${c[0]} hl ${c[1]} · verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
-  if (!v.n || !r.n) g.push(`${c}: non giudicato`); else { if (v.max > 1.7) g.push(`${c}: verde, portiere a ${v.max} u dalla linea del tiro`); if (r.max < 2) g.push(`${c}: il rosso non mostra il difetto (${r.max} u)`); } }
+    const T = {}; for (const r of A) (T[r[0]] ??= []).push(Math.abs(r[1])); fine(Object.values(T).filter(v => v.length >= 5).map(v => Math.max(...v))); }); });
+const [v, r] = await Promise.all([gira(0), gira(1)]), g = [], s = a => a.map(x => x.toFixed(2)).join(' · ') || 'nessun tiro';
+console.log(`verde  ${s(v)}\nrosso  ${s(r)}`);
+if (v.length < 2 || r.length < 2) g.push('non giudicato: servono due tiri per braccio');
+else { if (v.some(x => x > 1.7)) g.push(`verde, portiere a ${Math.max(...v)} u dalla linea del tiro`); if (r.some(x => x < 2)) g.push(`il rosso non mostra il difetto (${Math.min(...r)} u)`); }
 console.log(g.length ? '❌ portiere-lato-2867 ROSSO: ' + g.join(' · ') : '✅ portiere-lato-2867: il portiere copre il lato di chi tira'); process.exit(g.length ? 1 : 0);
