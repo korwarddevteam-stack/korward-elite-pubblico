@@ -1458,6 +1458,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3424 | 27/12 | giro 3197: esultanze con le braccia nel verso giusto | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
 | PO-3425 | 27/12 | giro 3198: una regola sola per le braccia | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
 | PO-3426 | 27/12 | giro 3199: braccia sempre coerenti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3223 | 27/12 | giro 2996: copertina come schermata di apertura e caratteri del sito | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3497 | 27/12 | giro 3270: rigore: piede d appoggio sul prato | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3512 | 27/12 | giro 3285: foto autografi: telefono non sembra un cappello | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3513 | 27/12 | giro 3286: bandierine con l asta | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
