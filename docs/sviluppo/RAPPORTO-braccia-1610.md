@@ -1133,3 +1133,14 @@ A mezzo braccio, dal lato interno, la manica faceva uno scalino e nella tuta la 
 **Perché il controllo delle braccia non l'aveva visto.** Apre ogni scena da sola: il difetto nasce solo passando da una pagina con movimento alla successiva. E le braccia a T sono dentro i limiti di un braccio vero. Il guardiano nuovo `ritiro-pose-3337` percorre tutte le pagine dal percorso vero.
 **Stessa causa altrove.** Somma dei pesi delle clip e distanza dalla posa di costruzione misurate su 60 scene fuori partita: nessun caso. Restano fuori da questa misura i passaggi fra pagine delle altre scene (letti solo nel codice: rimettono il peso).
 **Controlli.** Verdi ritiro-pose-3337, riposo-2287, passo-ritiro-2343, passo-ritiro-2834, ritiro-971, ritiro-1514, ritiro-1905, ritiro-701, mappa-unica, test:logic 81/0. `ritiro-2417` rosso a tratti: confronta i triangoli di due aperture uguali e oscilla fra 245, 252 e 301 chiamate; sulla base 1b48afad oscilla allo stesso modo (245 contro 252). Non girati: gate completo, partita-vera.
+
+## Giro 3338 · PO-3565 — Ritiro: foto di squadra, allungamento, pausa
+
+Antonio 26/12 «cura le scene 3d». Percorse le 18 pagine del ritiro (stagioni 6 e 9) a misura di telefono.
+- **Foto di squadra** (resta nel diario): dodici teste chine sul prato, sguardo 25-49 gradi in giù, gambe di chi sta in piedi aperte fino a 0,53 m. Ora sguardo verso l'obiettivo (−4…+2 gradi), seduti col busto dritto e le mani sulle cosce, chi sta in piedi coi piedi a 0,25 m e le braccia lungo i fianchi.
+- **Pelle nella foto**: a testa alta i visi prendono più luce e uscivano troppo chiari (13,5 dal ritratto, soglia 12). Compensazione solo per questa scena e solo sulle teste cotte, tolta all'uscita: giorno al massimo 10,5, tramonto 10,7.
+- **Allungamento**: braccio libero da 38-40 gradi, uguale per undici, a 18-26 diversi per ognuno.
+- **Pausa**: i due che parlano erano uno dietro l'altro (0,90-0,95 spalle a schermo), ora 2,2.
+- Guardiano `npm run ritiro-foto-3338` (verde e rosso, stagioni 6 e 9), rosso `__CPM_NO_G3338`.
+- Rifatti e verdi: ritiro-pose-3337, 971, 489, 1514, 1905, viso-3073, riposo-2287, test:logic 81/0, mappa-unica. **ritiro-1774 rosso già sulla base 1b48afad** (colline −47,5 contro −10,9): non di questo giro. ritiro-489 al tramonto: i tifosi (22-26) erano rossi anche sulla base.
+- Non girati: gate completo, partita-vera.

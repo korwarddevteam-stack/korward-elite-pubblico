@@ -11561,7 +11561,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const cl518=(u,n,o)=>{if(!u||u._c518===n)return;u._c518=n;suona(u,n,Object.assign({sfuma:0.25},o||{}));};
     const rot518=(u,ry,dt)=>{u._ry=(u._ry==null||dt<0)?ry:u._ry+_ang518(ry-u._ry)*Math.min(1,dt*7);return u._ry;};
     const v518=new T.Vector3(),g518=new T.Vector3(),d518=new T.Vector3();
-    const azzera518=(m)=>{if(S.sc&&S.sc.via)try{S.sc.via();}catch(_e){}S.sc=null;S.cor=null;
+    const azzera518=(m)=>{if(S.sc&&S.sc.via)try{S.sc.via();}catch(_e){}S.sc=null;if(S.f3338){try{S.f3338.via();}catch(_e){}S.f3338=null;}S.cor=null;
       for(const u of uomini){u._c518=null;u._ry=null;u.tuffo=null;u.av.visible=true;u.om.visible=true;u.av.scale.x=Math.abs(u.av.scale.x);}
       if(S.staff){S.staff.av.visible=false;S.staff.om.visible=false;}
       for(const k in A518.props)A518.props[k].visible=false;
@@ -11721,7 +11721,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
                  ferma, perche' fra una fase e l'altra del ritiro lo stacco non passa dal nero. Ora ci scendono in mezzo secondo. Rosso __CPM_NO_G2348. */
               const g48=!(typeof window!=='undefined'&&window.__CPM_NO_G2348);c.w48=c.w48==null?(g48?0.04:1):Math.min(1,c.w48+Math.max(0,Math.min(0.05,el-(c.e48==null?el:c.e48)))/0.5);c.e48=el;_maniSu1884(av,c.w48);}}};}
         const cam5=[altri[5],altri[6]].filter(Boolean);cam5.forEach((u,i)=>{u._s=i*7;cl518(u,'walk',{t:R(6100+i),vel:0.8,sfuma:0});});
-        fermo(altri[7],21.9,15.2,verso(21.9,15.2,22.6,16.0));fermo(gk,22.6,16.0,verso(22.6,16.0,21.9,15.2));
+        /* [giro 3338] i due che parlano stavano uno dietro l'altro rispetto alla camera e sembravano un corpo solo: ora si vedono di fianco */{const [a7,ag]=(typeof window!=='undefined'&&window.__CPM_NO_G3338)?[[21.9,15.2],[22.6,16.0]]:[[22.55,15.0],[21.95,16.0]];fermo(altri[7],a7[0],a7[1],verso(a7[0],a7[1],ag[0],ag[1]));fermo(gk,ag[0],ag[1],verso(ag[0],ag[1],a7[0],a7[1]));}
         fermo(altri[8],20.8,25.2,-0.6,_g701()?'idle':'look-over-shoulder',{vel:0.4});fermo(sf,27.7,20.2,-Math.PI/2);fermo(mi,22.2,27.4,verso(22.2,27.4,25.4,20));
         const g7r=_g701();if(g7r)cam5.forEach((u,i)=>{u._s=0;if(_g1905()){const A=[19.2+i*1.3,9.5+i*1.6],B=[22.9+i*0.75,23.3+i*0.7];u._s=0.55*Math.hypot(B[0]-A[0],B[1]-A[1]);}/* [giro 1905] partono a meta' strada: all'inizio passavano davanti alla camera, tagliati dal bordo */u._a701=[19.2+i*1.3,9.5+i*1.6];u._b701=[22.9+i*0.75,23.3+i*0.7];});
         sc.upd=(dt)=>{if(g7r){cam5.forEach((u,i)=>{const A=u._a701,B=u._b701,L=Math.hypot(B[0]-A[0],B[1]-A[1]);u._s=Math.min(L,u._s+dt*1.0);const k=u._s/L;
@@ -11807,6 +11807,18 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         davanti.forEach((u,i)=>{metti(u,(i-(davanti.length-1)/2)*0.98,-0.58,3.5,0);suona(u,'sit-to-stand',{t:0.02,ferma:true,una:true,sfuma:0});});
         if(S.mister){metti(S.mister,((dietro.length-1)/2)*0.86+0.72,0,2.35,-0.22);suona(S.mister,'idle',{t:R(50)*7,vel:0.5,sfuma:0});}
         if(S.panca)S.panca.visible=true;if(S.pfoto)S.pfoto.visible=true;
+        /* [giro 3338 · PO-3565 «cura tutte le scene 3d»] NELLA FOTO SI GUARDA L'OBIETTIVO. Undici teste chine sul prato (sguardo 25-40 gradi in giu'): e' la posa delle clip `idle` e `sit-to-stand`. La foto resta nel diario. Ora testa alta
+           verso la camera; chi sta seduto ha il busto dritto e le mani sulle cosce; chi sta in piedi ha i piedi sotto le anche e le braccia lungo i fianchi. Rosso __CPM_NO_G3338. */
+        if(!(typeof window!=='undefined'&&window.__CPM_NO_G3338)&&typeof alzaTesta564==='function'){const Vp=new T.Quaternion(),Wp=new T.Quaternion(),Qp=new T.Quaternion(),Xp=new T.Vector3(1,0,0);
+          const gira=(b,a)=>{if(!b||!b.parent||!a)return;b.parent.getWorldQuaternion(Vp).normalize();Wp.copy(Vp).invert().multiply(Qp.setFromAxisAngle(Xp,a*Math.PI/180)).multiply(Vp);b.quaternion.premultiply(Wp);b.updateMatrixWorld(true);};
+          const giu=davanti.map((u,i)=>{const B={},q=[];u.av.traverse(o=>{if(o.isBone){if(!B[o.name])B[o.name]=o;q.push(o);}});u.av.userData.giu1884=0.004;u.av.userData.cavallo2287=1;return {u,i,B,q,base:null};}),su=dietro.concat([S.mister]).filter(Boolean);
+          /* a testa alta il viso prende piu' luce: la compensazione del ritiro (D532) era tarata a testa china e i visi uscivano troppo chiari (13,5 dal ritratto). Solo qui, solo le teste cotte, tolta all'uscita */
+          const LUCE=[0.88,0.88,0.82],toccati=[];let giri=0;const luce=()=>{if((giri++)%15||typeof TESTE470==='undefined'||!TESTE470.fatti)return;for(const u of davanti.concat(su)){if(u===er&&_tod==='day')continue;/* l'eroe di giorno era gia' giusto (4,7), al tramonto no (13,3) */u.av.traverse(o=>{if(!o.isMesh||!o.material)return;for(const mt of (Array.isArray(o.material)?o.material:[o.material])){const f=mt&&TESTE470.fatti.get(mt);if(f&&f.d532&&!f.l3338){f.l3338=1;f.d532.set(f.d532.x*LUCE[0],f.d532.y*LUCE[1],f.d532.z*LUCE[2]);toccati.push(f);}}});}};
+          S.f3338={prima:()=>{luce();for(const u of su)_gambeGiu1821(u.av);},
+            dopo:()=>{for(const c of giu){if(!c.base)c.base=c.q.map(b=>[b,b.quaternion.clone()]);for(const [b,q] of c.base)b.quaternion.copy(q);c.u.av.updateMatrixWorld(true);const d=9+(c.i%3)*2;gira(c.B.spine_01,-d*0.6);gira(c.B.spine_03,-d*0.4);alzaTesta564(c.u.av,c.u.av,-2);alzaTesta564(c.u.av,c.u.av,-2);}
+              for(const u of su){_gambeSu1821(u.av,0.24,1);_lungo3127(u.av);alzaTesta564(u.av,u.av,1);alzaTesta564(u.av,u.av,1);}},
+            fine:()=>{for(const c of giu){_gambale2012(c.u.av,1);_maniSu1884(c.u.av,1);}},
+            via:()=>{for(const f of toccati){f.l3338=0;f.d532.set(f.d532.x/LUCE[0],f.d532.y/LUCE[1],f.d532.z/LUCE[2]);}for(const u of su)_gambeGiu1821(u.av);for(const c of giu){const av=c.u.av;_maniGiu1884(av);av.userData.m1884=null;av.userData.giu1884=0;_gambale2012(av,0);av.userData.g2012=null;av.userData.cavallo2287=0;_gambale2012(av,0);av.userData.g2012=null;if(c.base)for(const [b,q] of c.base)b.quaternion.copy(q);}}};}
         cam.position.set(0.3,1.66,13.6);S.guarda.set(0.3,1.0,2.9);cam.fov=30;cam.updateProjectionMatrix();}
       else{S.cor=[];const run=altri.slice(0,7).concat([er]).filter(Boolean);
         run.forEach((u,i)=>{u.s0=(Math.floor(i/2))*2.2+(i%2)*0.35;u.lato=(i%2)?0.62:-0.62;u.vel=VJ*(0.98+R(60+i)*0.05);suona(u,'jog',{t:_g2221()?passo2221(i,'jog'):R(70+i),vel:1.0,sfuma:0});S.cor.push(u);});
@@ -11865,11 +11877,14 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
       if(idea==="foto"){const zz=10.2-Math.min(1,el/6)*1.5;cam.position.z+=(zz-cam.position.z)*Math.min(1,dt*2);}
       if(campoV&&((S.cor&&!S.sc)||(S.sc&&(S.sc.id==='coni'||S.sc.id==='arrivo'))))ritmo2834(dt);
       const g2020=campoV&&_g2020();if(g2020)for(const u of uomini)_guarda2020(u,dt,true);
+      if(S.f3338)S.f3338.prima();
       for(let i=0;i<uomini.length;i++){_maniGiu1884(uomini[i].av);_respiraGiu2224(uomini[i].av);uomini[i].mx.update(dt);}
+      if(S.f3338)S.f3338.dopo();
       if(S.sc&&S.sc.dopo)S.sc.dopo(dt);/* [giro 971] pose per ossa dopo il mixer, prima di _spalle146 */
       if(S.tif701){if(!S.sc&&S.tif701[0]&&S.tif701[0].f==null){for(const u of S.tif701){u.f=false;suona(u,u.sed?'rohr-sitting-phone-video':'rohr-swaying-arms',{t:R(7900+u.i)*3,vel:0.5,sfuma:0});}}
         for(const u of S.tif701){u.mx.update(dt);if(typeof _spalle146==='function'&&typeof _ossa23==='function'){try{_spalle146(_ossa23(u.av));}catch(_e){}}}}
       if(typeof _spalle146==='function'&&typeof _ossa23==='function')for(let i=0;i<uomini.length;i++){const sp26=uomini[i].av.scale.x<0&&_g2226();try{const u=uomini[i];let pt=0;if(sp26)u.av.scale.x*=-1;/* [giro 2226] il portiere che si tuffa dall'altro lato e' specchiato (scala negativa): i quaternioni di mondo di un corpo specchiato non sono rotazioni e la regola delle spalle gli allungava un braccio fino a coprire lo schermo per un fotogramma. Si calcola sul corpo dritto, poi si rispecchia */if(_g1822()&&u===S.mister){const v=_petto1613(u._c518);pt=u.pt1822=u.pt1822==null?v:u.pt1822+Math.max(-dt/0.3,Math.min(dt/0.3,v-u.pt1822));}/* [giro 1822] */if(FERMI2224(u))_respira2224(u.av,{mani:true});_spalle146(_ossa23(u.av),null,pt);_piedi1716(u.av,0);}catch(_e){}if(sp26){uomini[i].av.scale.x*=-1;uomini[i].av.updateMatrixWorld(true);}}
+      if(S.f3338)try{S.f3338.fine();}catch(_e){}
       if(S.sc&&S.sc.fine)try{S.sc.fine(dt);}catch(_e){}/* [giro 2287] mani sulle cosce e pantaloncino, dopo la regola delle spalle */
       if(g2020)for(const u of uomini)if(u.av.visible)_guarda2020(u,dt,false);/* [giro 2020] */
       if(S.guarda)cam.lookAt(S.guarda);
@@ -12052,8 +12067,9 @@ function _stretch971(av){const T=THREE,B={};
         punta('calf_'+s,'foot_'+s,dir(0.92,-0.40,0.04),w);
         if(B['ball_'+s])punta('foot_'+s,'ball_'+s,dir(0.45,-0.89,0),w);
         wp('foot_'+s,S.tg);S.tg.addScaledVector(S.sd,0.06).addScaledVector(S.fwd,-0.02).addScaledVector(S.up,0.02);S.pl.copy(S.fwd).multiplyScalar(-1).addScaledVector(S.sd,0.5);ik(s,w);
-        punta('upperarm_'+o,'lowerarm_'+o,dir(-0.82,0.06,0.55,fuori),w);
-        punta('lowerarm_'+o,'hand_'+o,dir(-0.55,0.32,0.55,fuori),w);}
+        /* [giro 3338 · PO-3565] il braccio libero restava a mezz'aria a 57 gradi, uguale per undici: da lontano una fila di mezze T. Ora sta giu', poco staccato dal corpo, ognuno a modo suo. */
+        if(typeof window!=='undefined'&&window.__CPM_NO_G3338){punta('upperarm_'+o,'lowerarm_'+o,dir(-0.82,0.06,0.55,fuori),w);punta('lowerarm_'+o,'hand_'+o,dir(-0.55,0.32,0.55,fuori),w);}
+        else{const v=Math.abs(Math.sin((av.position.x*3.1+av.position.z*5.7)));punta('upperarm_'+o,'lowerarm_'+o,dir(-0.95,-0.08+0.10*v,0.22+0.14*v,fuori),w);punta('lowerarm_'+o,'hand_'+o,dir(-0.93,0.18+0.24*v,0.10+0.10*v,fuori),w);}}
       else if(es==='petto'){/* braccio `s` teso attraverso il petto, l'altra mano lo tiene sopra il gomito */
         punta('upperarm_'+s,'lowerarm_'+s,dir(-0.50,0.62,-0.60),w);
         punta('lowerarm_'+s,'hand_'+s,dir(-0.12,0.30,-0.95),w);
