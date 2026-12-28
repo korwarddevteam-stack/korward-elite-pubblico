@@ -13009,6 +13009,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                mentre l'eroe conduce il pallone al piede e tiene vivo il gesto (tetto 1,3 s), e scivola solo quando gli e' addosso: il pallone
                se ne va al contatto (0,20 s dopo l'arrivo, come il giro 226 da 1,5-2,5 u). La regia di corsa e' piu' sotto (_c665). */
             const _on665=t==="dribble"&&!P.hlDef&&!(typeof window!=='undefined'&&(window.__CPM_NO_G665||window.__CPM_NO_G226));
+            if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LONT3298&&_on665){let _q98=0;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&!src.gk){const m=pp.mesh;m.position.x=hero.position.x-24-(_q98++%4);m._px=m.position.x;m._ctx=m.position.x;}});_nd=24;}/* [giro 3298] gancio di collaudo: tutti gli avversari lontani, 24-27 u */
             if(_on665){let _ad=99,_am=null;sr.current.players.forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&!src.gk&&pp.mesh.visible!==false){const _dx=pp.mesh.position.x-hero.position.x,d=Math.hypot(_dx,pp.mesh.position.z-hero.position.z);if(_dx>-0.5&&d<16&&d<_ad){_ad=d;_am=pp.mesh;}}});if(_am){_nm=_am;_nd=_ad;}}
             _nm=_castDif23(_nm,hero.position.x,hero.position.z,14);if(_nm){oppActType="opp_tackle";oppActT=0;oppMesh=_nm;oppMesh._divePz=_nm.position.z;oppDiveDir=_nm.position.z>=0?1:-1;oppMesh._slideToX=hero.position.x+0.5;oppMesh._slideToZ=hero.position.z;
               /* [7.249.0 gi38 misurato: il «tocco» del duello volava 28u fino a un raccoglitore lontano = ancora
@@ -14768,7 +14769,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               const _si54=!(typeof window!=='undefined'&&window.__CPM_NO_G3254);if(!P.hlDef&&!P.hlSetPiece&&(_tlKind==='shot'||(_si54&&_tlKind==='pass'&&P.hlVariant!=='one_two'))&&tlBuildN>0&&tlMap&&_it42!=='onetwo'&&hero&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<4){
                 let _dm=0;for(let _i=0;_i<tlBuildN;_i++){const g=tlSeg[_i];if(!g||(g.kind!=='pass'&&g.kind!=='give'))continue;[g.fromId,g.toId].forEach(id=>{const m=typeof id==='string'&&id[0]==='M'?tlMap[id]:null;if(m)_dm=Math.max(_dm,Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z));});}
                 const _no42=typeof window!=='undefined'&&!!window.__CPM_NO_G2542,_s42=_dm>12||(_si54&&_dm>0);
-                if(_s42&&!_no42){tlBuildN=0;tlOn=false;}
+                if(_s42&&!_no42){tlBuildN=0;tlOn=false;
+                  /* [giro 3298 PO-3525, rosso __CPM_NO_G3298, guardiano finta-resta-3298] LO SCAMBIO SI SALTA, LA FINTA NO. Con lo scambio (giri 2542 e 3254) spariva anche il tratto di
+                     finta: «Velo e tiro», «Doppio passo e tiro», «Roulette e tiro» finivano in un calcio secco, senza il gesto scelto (banco gi110 az.0: nessun tratto di finta, 6 esecuzioni
+                     su 6). Resta quel tratto solo, portato dov'e' l'eroe adesso; i compagni della costruzione saltata non hanno piu' una guida, il difensore del duello e' il piu' vicino. */
+                  const _f98=tlSeg.find(g=>g&&g.tag==='feint');if(_f98&&!(typeof window!=='undefined'&&window.__CPM_NO_G3298)){
+                    const _o98=(_f98.before&&_f98.before.HERO)||_f98.from,_dx98=hero.position.x+50-_o98[0],_dy98=hero.position.z/0.68+50-_o98[1],_p98=q=>q?[q[0]+_dx98,q[1]+_dy98]:q,_h98=o=>(o&&o.HERO?{HERO:_p98(o.HERO)}:{});
+                    tlSeg=[{..._f98,from:_p98(_f98.from),to:_p98(_f98.to),before:_h98(_f98.before),after:_h98(_f98.after)}];tlBuildN=1;tlOn=true;}}
                 if(_CPM_TEST&&typeof window!=='undefined'){const L=(window.__CPM_G2542=window.__CPM_G2542||[]);if(L.length<300)L.push({k:P.hlSitKey,d:+_dm.toFixed(1),salta:_s42?1:0,it:_it42||null,pat:(_tlc.meta&&_tlc.meta.pattern)||null});}
               }}catch(_e2542){}
             /* [giro 1566 PO-1793] IL VOLO DURA QUANTO SERVE PER ARRIVARE ALL'UOMO. Il beat di passaggio ha una durata del piano (0,32-0,45 s),
@@ -17156,6 +17163,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(_tn6||!(_hb&&_ha)||Math.hypot(_ha[0]-_hb[0],_ha[1]-_hb[1])<0.5){const H6=(S6._h226&&S6._h226.k===P.hlSitKey)?S6._h226:(S6._h226={k:P.hlSitKey,t:0,on:false});
               if(H6.t<(_tn6?1.2:0.45)){const _dm=(S6._du226&&S6._du226.k===P.hlSitKey&&S6._du226.m)?S6._du226.m:null;const _dd=_dm?Math.hypot(_dm.position.x-hero.position.x-(_tn6?3.2:2.3),_dm.position.z-hero.position.z):(H6.t>0?0:99);
                 const _vv=(_tn6&&_dm&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Z))?Math.hypot(_dm._vx||0,_dm._vz||0):0;if(_dd>1.5||_vv>1.2){tlT=Math.max(acc,tlT-aDt);H6.t+=aDt;H6.on=true;}else H6.t=9;}}}
+          /* [giro 3298 PO-3525, rosso __CPM_NO_G3298] LA FINTA NON PARTE PRIMA DELL'UOMO. Il giro 1491 chiede lo stacco e mette il difensore al suo posto a nero pieno, ma il copione non
+             aspettava: col disegno lento la finta cominciava con lui ancora lontano (dribbling-226: gi30 6,3 u, sul treno gi21 14 u). Finche' la messa a posto e' in attesa il copione resta
+             all'inizio della finta, al massimo 0,8 s di scena; su un telefono normale lo stacco e' gia' passato e non si aspetta nulla. */
+          if(bi<tlBuildN&&tlSeg[bi]&&tlSeg[bi].tag==='feint'&&hero&&!P.hlDef&&(tlT-acc)<0.07&&!(typeof window!=='undefined'&&window.__CPM_NO_G3298)){const S9=sr.current,D9=S9._du226;
+            if(D9&&D9.k===P.hlSitKey&&D9.pc1491&&(D9.w3298||0)<0.8){D9.w3298=(D9.w3298||0)+aDt;tlT=Math.max(acc,tlT-aDt);if(S9._h226&&S9._h226.k===P.hlSitKey)S9._h226.on=true;else S9._h226={k:P.hlSitKey,t:0,on:true};
+              if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_W3298=(window.__CPM_W3298||0)+aDt;}}
           /* [giro 657 PO-772 — IL VELO NON SI GIOCA AL BUIO. Rosso __CPM_NO_G657] MISURATO (dribbling-226, gi110 velo riuscito): l'azione
              riuscita apre l'esito con lo stacco nero (src/15, 360-560 ms) e la finta d'apertura partiva a tempo zero, cioe' DENTRO il nero:
              dei 9 fotogrammi del velo 8 erano coperti (sul fallito, senza stacco, 0). Il copione resta sull'inizio della finta finche' il nero
@@ -24763,7 +24776,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            parte il contrasto: scivolata, clip, raccolta e tocco del pallone 0,20 s dopo, verso di lui. Fuori dal dribbling perso non fa nulla. */
         {const C5=S6._c665;if(C5&&(C5.k!==P.hlSitKey||!isResult||(typeof window!=='undefined'&&window.__CPM_NO_G665)))S6._c665=null;
          else if(C5&&C5.m){try{C5.t+=aDt;const m=C5.m;const _ex=hero.position.x-m.position.x,_ez=hero.position.z-m.position.z,_ed=Math.hypot(_ex,_ez)||1;
-           if(_ed>2.7&&C5.t<1.3){C5.v=Math.min(12,C5.v+22*aDt);const _st=Math.min(_ed-2.6,C5.v*aDt);if(_st>0){m.position.x+=_ex/_ed*_st;m.position.z+=_ez/_ed*_st;}
+           if(_ed>2.7&&C5.t<(_ed>3.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3298)?2.4:1.3)/* [giro 3298 PO-3525] chi parte da oltre 16 u (nessuno davanti all'eroe) a 1,3 s era ancora a 10-12 u e il contrasto partiva nel vuoto: la corsa continua finche' arriva, al massimo 2,4 s */){C5.v=Math.min(12,C5.v+22*aDt);const _st=Math.min(_ed-2.6,C5.v*aDt);if(_st>0){m.position.x+=_ex/_ed*_st;m.position.z+=_ez/_ed*_st;}
              m._px=m.position.x;m._pz=m.position.z;m._ctx=m.position.x;m._ctz=m.position.z;m._hvx=_ex/_ed*C5.v;m._hvz=_ez/_ed*C5.v;m.rotation.y=Math.atan2(_ex,_ez);
              ball.position.x=hero.position.x+0.75;ball.position.z=hero.position.z;if((S6._ws524=33)&&S6._bj0){S6._bj0.src='chiusura665';S6._bj0.srcs.push('chiusura665');}
              if(ballArcActive&&ballArcT<0)ballArcT=Math.min(ballArcT,-0.25);}
