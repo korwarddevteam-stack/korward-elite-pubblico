@@ -11,16 +11,16 @@
    (una mano appoggiata su una felpa sta entro i 3 cm). Rosso: le stesse prese spinte 6 cm dentro, e le braccia del bimbo tese come nella clip. */
 import { installCdnRoutes, sleep } from './harness.mjs';
 import { contatti3246, braccia3246, giunti3246, maniTagliate3246, alzata3246, lista3246 } from './contatti-3246.mjs';
-export const TEMPI = [15.3, 15.95, 16.6, 17.3, 17.9, 18.2, 18.6, 19.4, 20.4, 21.5], TETTO = 200, PASSA = 5, LEI = 20, PASSAGGI = [13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.1, 14.9, 15, 15.1, 15.2, 15.4, 16.9, 17, 17.1, 17.2, 17.3, 17.6, 17.8, 18, 18.2, 18.35, 18.5, 18.75], POLSO = 55;
-export async function abbracci3246(b, srv, caso, rosso) {
+export const TEMPI = [15.3, 15.95, 16.6, 17.3, 17.9, 18.2, 18.6, 19.4, 20.4, 21.5], TETTO = 120, PASSA = 5, LEI = 20, PASSAGGI = [13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 14.1, 14.9, 15, 15.1, 15.2, 15.4, 16.9, 17, 17.1, 17.2, 17.3, 17.6, 17.8, 18, 18.2, 18.35, 18.5, 18.75], POLSO = 55;
+export async function abbracci3246(b, srv, caso, rosso, stagione = 9) {
   const c = await b.newContext({ viewport: { width: 300, height: 300 } }), page = await c.newPage(); await installCdnRoutes(page); const O = { caso, fondi: 0, dove: [], gomito: null, braccio: null, polso: 0, tagliate: 0 };
   try {
     if (rosso) await page.addInitScript(() => { window.__CPM_ROSSO_MANI3246 = true; });
     await page.addInitScript(() => { window.__CPM_GLB = true; window.__CPM_G2794 = 1; window.__CPM_TIENI1095 = 1; window.__CPM_TETTO1050 = 90000; window.__CPM_T3246 = 0.5; });
     await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
-    await page.evaluate(caso => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:9999'; document.body.appendChild(el);
-      const p = { name: 'Marco Ferrante', avatarId: 3, nation: 'Italia', position: 'Attaccante', season: 9, age: 24, jerseyNum: 9, club: CLUBS[0], nationalCaps: 7, matches: 31, goals: 14, life: caso === 'genitori' ? {} : { name: 'Giulia', stage: 'genitore', since: { s: 1, w: 1 } } };
-      ReactDOM.createRoot(el).render(React.createElement(Salotto3246, { player: p, sc: scena2461(p, { opp: 'Belgio' }, { torneo: 'Mondiale', host: 'Germania', gruppo: ['Belgio', 'Croazia', 'Scozia'] }), onFine: () => {} })); }, caso);
+    await page.evaluate(([caso, stagione]) => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:9999'; document.body.appendChild(el);
+      const p = { name: 'Marco Ferrante', avatarId: 3, nation: 'Italia', position: 'Attaccante', season: stagione, age: 24, jerseyNum: 9, club: CLUBS[0], nationalCaps: 7, matches: 31, goals: 14, life: caso === 'genitori' ? {} : { name: 'Giulia', stage: 'genitore', since: { s: 1, w: 1 } } };
+      ReactDOM.createRoot(el).render(React.createElement(Salotto3246, { player: p, sc: scena2461(p, { opp: 'Belgio' }, { torneo: 'Mondiale', host: 'Germania', gruppo: ['Belgio', 'Croazia', 'Scozia'] }), onFine: () => {} })); }, [caso, stagione]);
     await page.waitForFunction(() => { const v = window.__CPM_VELO1029, s = window.__CPM_VITA2570; return s && s.pronta && v && v.velate > 0 && v.rivelate >= v.velate; }, null, { timeout: 100000 });
     if (rosso) await page.evaluate(() => { const H = window.__CPM_P3246.stretti; H.affonda = 0.06; H.fermo = 1; H.gap = 0.46; H.tese = true; window.__CPM_P3246.lista.molle = 1; });
     { O.taglia = 0; O.pollice = 0; O.ditaZ = 0; for (const t of [4.95, 5.6, 6.3, 7, 7.7, 8.4, 9.1, 9.8, 12.2, 12.6, 13.2]) { await page.evaluate(t => { window.__CPM_T3246 = t; }, t); await sleep(300); for (let giro = 0; giro < 6; giro++) { /* piu' fotogrammi per istante: la mano destra scattava solo quando il respiro porta la spalla avanti */ await sleep(110); const R = await page.evaluate(lista3246); if (R.taglia) (O.foglioDove = O.foglioDove || []).push(`${t}: ${R.taglia}`); O.taglia = Math.max(O.taglia, R.taglia);

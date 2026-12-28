@@ -124,3 +124,13 @@ Antonio 15:13 UTC sul viso del CT e sui due video coi genitori: «Ok vanno bene�
 - **Abbraccio:** la mano bassa del papà più staccata (il pollice entrava nella maglia), camera più a lato perché la testa del bimbo copriva il viso del papà; nella scena «carica» il bimbo resta nel quadro.
 - **Lista dopo il salotto** e scena «chi ritrovi in Nazionale» (giro 3243) convivono: i compagni convocati arrivano da `compagniConvocati`.
 - **riunione-2789, prova K:** rossa su GitHub (0,23 invece di 0,59) perché campionava la bocca a millisecondi; ora aspetta cinque fotogrammi.
+
+## Giro 3250 / PO-3477: l'abbraccio col figlio a ogni età (28/12)
+
+- **Difetto trovato dai controlli, non da Antonio:** l'abbraccio era costruito sul figlio di 8 anni (stagione 9). A 3 anni la mano destra del papà restava nel vuoto; a 12 le mani entravano nei corpi. Punti di mani e braccia oltre 3,5 cm dentro un altro: stagione 4 = 1117, 6 = 696, 9 = da 80 a 443 secondo la corsa, 13 = 449.
+- **Correzione:** altezza del corpo e delle mani calcolate sulla statura del figlio (da 0,98 a 1,50 m): il piccolo viene sollevato da terra, col grande ci si abbassa meno; la mano sinistra del papà arriva più larga.
+- **Dopo:** stagione 4 = 19, 6 = 46, 9 = 36, 13 = 46 punti, nessun altro motivo di rosso. Scena da non convocato guardata a 3, 5 e 12 anni: nessun difetto.
+- **Guardiano `salotto-3246`:** prova A alle stagioni 4, 9 e 13 (era una sola), tetto da 200 a 120 punti; accetta la scena del ritrovo (giro 3243) fra la lista e la maglia.
+- **Corsa 52325747201 su fb133afd (prima di questo giro):** 18 verdi su 19, fra cui career-critical, partita-vera, save-compat, test:logic, design-system, riunione-2789, viso-ct-3248, aspetto-bimbi-3460; rosso solo salotto-3246, per i due motivi corretti qui.
+- **Corsa 52319583432 su b588d75c:** 19 verdi su 21; panchina-2015 rossa perché il suo braccio rosso non cadeva sul computer di GitHub (il verde passa, e al banco passano entrambi), riunione-2789 riparata nel 3249.
+- **Non provati:** gate completo, suono, telefono vero.
