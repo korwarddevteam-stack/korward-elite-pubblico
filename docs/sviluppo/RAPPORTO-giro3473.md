@@ -31,3 +31,12 @@ Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata 
 
 ## Controllo
 `npm run tocchi-3473`: non usa cronometri, guarda dove cade il lavoro. Rosso `CPM_ROSSO=1` (`__CPM_NO_G3473/3474/3475`): cadono tutti e tre i bracci.
+
+## Unione con la 792
+
+- `src/11` (ritocchi del corpo a tratti 3447 e gomiti 3427) e `src/12` (vestito a tratti 3475 e pittore a parte 3435) erano in conflitto: tenuti entrambi. `_giaccaTex573` non chiama
+  `_drena720`, perche' il processo a parte del 3435 porta con se' solo il codice di quella funzione. `abiti-3435` verde e con la prova del rosso.
+- `pronta-3441`, punto C: col vestito a strisce i volti del pullman sono tutti pronti prima che il velo faccia il primo conto, quindi l'elenco dei volti misurati resta vuoto e il controllo
+  diceva rosso con 18 teste pronte su 18. Ora l'elenco vuoto vale solo se nessuna testa e' provvisoria. Nessuna soglia cambiata.
+- `vesti-1252` era rosso su «identici»: dal giro 3312 il conto del vestito porta i materiali delle braccia, con sigle a caso diverse a ogni apertura. Il controllo ora li salta,
+  e salta la trama della testa, che arriva quando e' pronta. Le trame dei vestiti si confrontano tutte come prima.

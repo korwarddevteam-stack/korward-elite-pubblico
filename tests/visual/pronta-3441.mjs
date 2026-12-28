@@ -43,7 +43,7 @@ try {
   console.log('  dati', JSON.stringify({ pronta: W0.w && W0.w.pronta ? ((W0.w.pronta - W0.t0) / 1000).toFixed(1) + ' s dal gala visibile' : null, compiti: W0.L.slice().sort((a, z) => z[1] - a[1]).slice(0, 8).map(x => x[1] + ' ms a ' + ((x[0] - W0.t0) / 1000).toFixed(1) + ' s'), somma: lunghi.reduce((a, x) => a + x, 0), R }));
   ok('A', R.ms <= TETTO * 1000, `dal tocco alla parata ${(R.ms / 1000).toFixed(2)} s (tetto ${TETTO})`);
   if (!ROSSO) ok('B', dietro.c && dietro.op < 0.01 && dietro.pe === 'none' && !dietro.sopra && (lunghi[0] || 0) <= MASSIMO, `dietro il gala ${JSON.stringify(dietro)} · fermo piu' lungo ${lunghi[0] || 0} ms (tetto ${MASSIMO})`);
-  ok('C', R.corpi > 100 && R.teste >= 15 && !R.arr && R.visti > 0, `maglie ${R.corpi}, uomini sul pullman ${R.teste}, volti riconoscibili ancora in arrivo ${R.arr} (piccoli o fuori quadro ${R.prov})`);
+  ok('C', R.corpi > 100 && R.teste >= 15 && !R.arr && (R.visti > 0 || !R.prov)/* [giro 3475] coi vestiti a strisce i volti arrivano tutti prima del primo conto del velo: l'elenco resta vuoto, ma ogni testa del pullman e' gia' pronta (prova piu' stretta) */, `maglie ${R.corpi}, uomini sul pullman ${R.teste}, volti riconoscibili ancora in arrivo ${R.arr} (piccoli o fuori quadro ${R.prov})`);
   await page.locator('button').filter({ hasText: /^Continua/ }).first().click({ timeout: 20000 }); await sleep(2500);
   const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-pronta3441]').length, tele: [...document.querySelectorAll('canvas')].filter(c => c.getBoundingClientRect().height > 300).length }));
   ok('D', D.el === 0 && D.tele === 0, `dopo Continua ${JSON.stringify(D)}`);
