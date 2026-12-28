@@ -2678,6 +2678,7 @@
     "abbraccio-mano-3358": "node abbraccio-mano-3358.mjs",
     "viso-bimbi-3359": "node viso-bimbi-3359.mjs",
     "maniche-chiuse-3385": "node maniche-chiuse-3385.mjs",
+    "bouquet-3386": "node bouquet-3386.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
