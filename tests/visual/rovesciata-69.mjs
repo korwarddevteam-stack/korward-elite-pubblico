@@ -21,7 +21,7 @@ async function braccio(rosso) {
   await page.close(); return r;
 }
 let ok = true;
-const buono = r => !!(r.m && r.m.montata && r.kt && /foot/i.test(String(r.kt.anchor)) && r.kt.u >= 0.2 && r.kt.u <= 0.4);
+const buono = r => !!(r.m && r.m.montata && r.kt && /foot|piede/i.test(String(r.kt.anchor)) && r.kt.u >= 0.2 && r.kt.u <= 0.4);
 const desc = r => `montata ${r.m ? r.m.montata : 0} · aggancio ${r.kt ? r.kt.anchor : 'nessuno'} · clip u ${r.kt ? r.kt.u : '—'} (arcT ${r.kt ? r.kt.arcT : '—'})`;
 if (!process.env.CPM_ROSSO) { const v = await braccio(false); console.log('VERDE: ' + desc(v)); if (!buono(v)) { ok = false; console.log('✗ verde fallito'); } }
 const r = await braccio(true); console.log('ROSSO (__CPM_NO_ROV69): ' + desc(r));

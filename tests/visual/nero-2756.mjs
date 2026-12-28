@@ -2,6 +2,8 @@
    dall'apertura fino alla rivelazione e si sommano i secondi in cui piu' del 93% dello schermo e' quasi nero (luminanza < 22/255).
    Scene fuori dal campo: --scene=a,b (predefinite autografi, firma, parata, spogliatoio). Partita: dal provino fino al primo highlight; si giudicano
    l'attesa del fischio e l'ingresso nell'highlight. Verde: ogni scena al buio per meno di 0,3 s. --rosso arma __CPM_NO_G2756 e deve fallire.
+   [giro 3284] l'ingresso nell'highlight si guarda per 14 s, non 4: senza il giro 2986 la pagina resta ferma a preparare la scena con l'ultima immagine del campo, e il
+   nero arriva dopo (misurato 1,33 s di buio nel rosso, 0 nel verde).
    Senza argomenti gioca i due bracci e pretende verde + rosso. Il banco va a meno di 10 fotogrammi al secondo: un singolo fotogramma vale fino a 0,2 s. */
 import { PNG } from 'pngjs'; import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep, clickByText } from './lib/harness.mjs';
@@ -38,9 +40,9 @@ async function partita(rosso) { const b = await launchBrowser(), { ctx, page, er
   /* l'istante in cui la scena 3D prende il posto del campo dall'alto lo segna la pagina, dal suo stesso albero */
   await page.evaluate(() => { const S = window.__S2756 = { avvio: null, in3d: null, scelta: null }; new MutationObserver(() => { const q = document.querySelector('[data-cpm="vista2d"]'), f = window.__CPM_PHASE && window.__CPM_PHASE(), t = Date.now() / 1000; if (q && !S.avvio) S.avvio = t; if (S.avvio && !q && /^hl_/.test(f || '') && !S.in3d) S.in3d = t; }).observe(document.body, { childList: true, subtree: true }); });
   const F = await film(page, ctx); clickByText(page, 'Inizia il provino', 30000).catch(() => {});
-  const ok = await page.waitForFunction(() => window.__S2756.in3d && Date.now() / 1000 - window.__S2756.in3d > 4, null, { timeout: 110000, polling: 250 }).then(() => true, () => false);
+  const ok = await page.waitForFunction(() => window.__S2756.in3d && Date.now() / 1000 - window.__S2756.in3d > 14, null, { timeout: 110000, polling: 250 }).then(() => true, () => false);
   const S = await page.evaluate(() => ({ ...window.__S2756, passa: (window.__CPM_P2986 || [])[0] || null })); await F.ferma();
-  const r = ok ? { nome: 'ingresso-highlight', ...buio(F.fr, S.in3d, S.in3d + 4, .13, .74, .9), riv: true, resto: 0, err: err.length, passa: S.passa/* [giro 3229] quanto ha atteso il campo e se la scena era pronta */ } : { nome: 'ingresso-highlight', s: null, visti: 0, riv: false, resto: 0, err: err.length };
+  const r = ok ? { nome: 'ingresso-highlight', ...buio(F.fr, S.in3d, S.in3d + 14, .13, .74, .9), riv: true, resto: 0, err: err.length, passa: S.passa/* [giro 3229] quanto ha atteso il campo e se la scena era pronta */ } : { nome: 'ingresso-highlight', s: null, visti: 0, riv: false, resto: 0, err: err.length };
   if (ok) { let k = 0; for (const [t, d] of F.fr) if (t > S.in3d - .3 && t < S.in3d + 2.5 && k++ % 4 === 0) fs.writeFileSync(`${OUT}/${rosso ? 'rosso' : 'verde'}-hl-${Math.round((t - S.in3d) * 1000)}.png`, Buffer.from(d, 'base64')); }
   console.log(rosso ? 'rosso' : 'verde', JSON.stringify(r), err[0] || ''); await b.close(); return r; }
 let esito = 0;
