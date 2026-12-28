@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+/* [giro 3351, PO-3578] FASCIA DIAGONALE DEI BAMBINI COME QUELLA DELL'EROE. Prima andava dalla spalla sinistra al fianco destro (il contrario dell'eroe) e sul fianco si allargava lungo l'orlo.
+   Misura, sulla maglia di ogni bambino della scuola calcio con un club a fascia diagonale: si leggono i punti del busto nel disegno; di quelli colorati, sul davanti, la posizione media
+   (cm, meno = destra di chi la porta) nel terzo alto e nel terzo basso; e quanta parte del giro dell'orlo e' colorata. Verde: alto < -3, basso > 3, orlo <= 30%. Rosso __CPM_NO_G3351: verso
+   contrario. Uso: node fascia-bambini-3351.mjs */
+import { SCENE } from './zfight-scene-1241.mjs'; import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
+const conta = `const P=window.__P1610;if(!P||!P.s||window.__M3351)return;const O=[];P.s.traverse(o=>{const mt=[].concat(o.material||[])[0]||{};if(!o.isSkinnedMesh||!/MainShirt/.test(mt.name||'')||!mt.map||!mt.map.image)return;const c=mt.map.image,D=c.getContext('2d').getImageData(0,0,c.width,c.height).data,g=o.geometry.attributes,p=g.position,J=g.skinIndex,W=g.skinWeight,B=o.skeleton.bones,q=['getX','getY','getZ','getW'],V=[];
+const base=D.slice(0,3);for(let i=0;i<p.count;i++){let w=0;for(const f of q)if(/^[LR]_(Upperarm|Forearm|Elbow)/.test((B[J[f](i)]||{}).name||''))w+=W[f](i);if(w>0.02)continue;const a=4*(Math.min(c.height-1,Math.max(0,Math.floor(g.uv.getY(i)*c.height)))*c.width+Math.min(c.width-1,Math.max(0,Math.floor(g.uv.getX(i)*c.width))));V.push({x:p.getX(i),y:p.getY(i),z:p.getZ(i),c:Math.abs(D[a]-base[0])+Math.abs(D[a+1]-base[1])+Math.abs(D[a+2]-base[2])>200});}
+const ys=V.map(v=>v.y),a=Math.min(...ys),b=Math.max(...ys),zs=V.map(v=>v.z),zc=(Math.min(...zs)+Math.max(...zs))/2,med=L=>L.length?L.reduce((s,v)=>s+v.x,0)/L.length:null,col=V.filter(v=>v.c&&v.z>zc),S=new Set(),T=new Set(),rx=Math.max(...V.map(v=>Math.abs(v.x))),rz=Math.max(...zs)-zc;for(const v of V)if(v.y<a+4){const k=Math.floor((Math.atan2(v.x/rx,(v.z-zc)/rz)+Math.PI)/(Math.PI/12));T.add(k);if(v.c)S.add(k);}
+const al=col.filter(v=>v.y>b-(b-a)/3),ba=col.filter(v=>v.y<a+(b-a)/3);O.push({n:[al.length,ba.length,T.size],alto:med(al),basso:med(ba),orlo:Math.round(100*S.size/T.size),y:[a,b]});});if(O.length>=4)window.__M3351=O;`;
+const srv = await startServer(), b = await launchBrowser(); let male = 0; const [comp, pr, cam] = SCENE.scuola;
+SCENE.m3351 = [comp, { ...pr, club: { ...pr.club, c: '#ffffff', c2: '#dc2626', n: 'Prova', a: 'PRV', id: 'ray' } }, cam];/* ray: la fascia diagonale */
+const braccio = async (eti, flag) => { let R = null; await apri(b, srv.address().port, 'm3351', { sec: 5, conta, foto: [], dsf: 1, flag: ['__CPM_G2794', '__CPM_NO_TESTE496', ...flag], eti, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { R = await p.evaluate(() => window.__M3351).catch(() => null); return k(); }; } }); return R || []; };
+const [v, r] = await Promise.all([braccio('v', []), braccio('r', ['__CPM_NO_G3351'])]); const f = x => x == null ? '—' : x.toFixed(1);
+const dillo = (n, R, ok) => { console.log(`${ok ? '✓' : '✗'} ${n}: ${R.length} bambini · ${R.map(g => `alto ${f(g.alto)} basso ${f(g.basso)} cm, orlo ${g.orlo}% (punti ${g.n.join('/')}, y ${g.y.map(Math.round).join('-')})`).join(' · ')}`); if (!ok) male++; };
+const piene = R => R.length >= 4 && R.every(g => g.n[0] >= 3 && g.n[1] >= 3 && g.n[2] >= 12);
+dillo('verde', v, piene(v) && v.every(g => g.alto < -3 && g.basso > 3 && g.orlo <= 30)); dillo('rosso', r, piene(r) && r.every(g => g.alto > 0 && g.basso < -3));
+await b.close(); srv.close(); console.log(male ? 'ROSSO' : 'VERDE'); process.exit(male ? 1 : 0);
