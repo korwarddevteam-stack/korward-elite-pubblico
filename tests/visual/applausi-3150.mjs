@@ -13,7 +13,7 @@ const l=g(b.middle_01_l),r=g(b.middle_01_r),h=g(b.head).distanceTo(g(b.pelvis))/
 const vuoi = (process.argv[2] || Object.keys(TUTTE).join(',')).split(',').filter(n => TUTTE[n]);
 const srv = await startServer(), b = await launchBrowser(); let ko = 0;
 const giro = async (n, rosso) => { let W = null; SCENE[n] = TUTTE[n][0]; const vuole = TUTTE[n][1];
-  await apri(b, srv.address().port, n, { sec: 9, conta, foto: [], flag: rosso ? ['__CPM_NO_G3150'] : [], eti: '-3150' + rosso, pagina: async p => { const c = p.context(), q = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__K3150).catch(() => null); return q(); }; } });
+  await apri(b, srv.address().port, n, { sec: 11.5/* [giro 3425] era 9: quando la scena parte in ritardo l'applauso era appena cominciato (rosso 1 volta su 9) */, conta, foto: [], flag: rosso ? ['__CPM_NO_G3150'] : [], eti: '-3150' + rosso, pagina: async p => { const c = p.context(), q = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__K3150).catch(() => null); return q(); }; } });
   const F = (W && W.F) || [], t1 = F.length ? F[F.length - 1][0] : 0, C = {}; for (const [t, R] of F) if (t > t1 - 2) for (const [id, d, y, b] of R) (C[id] = C[id] || []).push([d, y, b]);
   const corpi = Object.values(C).map(v => { let su = 0, k = 0; for (const [d, , b] of v) { if (d > 0.18) su = 1; else if (d < (b ? 0.16 : 0.09) && su) { k++; su = 0; } } const d = v.map(x => x[0]); return { k, m: Math.min(...d), M: Math.max(...d), y: v.reduce((a, x) => a + x[1], 0) / v.length }; });
   const batte = corpi.filter(c => c.k >= 3 && c.y > 0.35).length, ok = F.length > 60 && (rosso ? batte === 0 : batte >= vuole); if (!ok) ko = 1;
