@@ -694,6 +694,7 @@
     "compagno-cede-3402": "node compagno-cede-3402.mjs",
     "calcio-attende-3403": "node calcio-attende-3403.mjs",
     "finta-passi-3485": "node finta-passi-3485.mjs",
+    "finta-pallone-3486": "node finta-pallone-3486.mjs",
     "molla-compagno-3484": "node molla-compagno-3484.mjs",
     "ladro-scappa-3483": "node ladro-scappa-3483.mjs",
     "marcatore-esulta-3423": "node marcatore-esulta-3423.mjs",
