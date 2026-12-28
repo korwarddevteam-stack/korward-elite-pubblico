@@ -1481,3 +1481,11 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Vicini verdi:** parato-porta-3159, compagno-1807, palo-compagno-2273, pallone-vista-2084, tiro-compagno-2721, cross-area-1281, gol-compagno-2779, gol-compagno-fermo-3532, assist-fuori-2179 (gli ultimi tre sulla stesura prima dell'ultimo ritocco, che restringe la regola), mappa-unica, test:logic 81/0.
 - **Provato e ritirato:** centrare il quadro anche nel secondo dopo il tiro fallito: l'eroe scendeva e risaliva di 0,2 di quadro in mezzo secondo.
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3572 · PO-3799 — in trasferta il riquadro dopo l'azione rovesciava il risultato
+
+- **Sintomo.** Finita l'azione, mentre la partita riprende, compare un riquadro coi dati della gara. Fuori casa, dopo un gol nostro, diceva «FC Tyneside 1 - 0 FC Merseyside» col tabellone a 0-1.
+- **Causa.** `score.home` e `possession` sono della squadra del protagonista, non di chi gioca in casa; `schedeAttesa241` li abbinava ai nomi casa/ospiti. Inoltre il possesso era quello interno che guida il ritmo (80%), non quello delle statistiche (54%).
+- **Correzione** (`src/15`): in trasferta i numeri si scambiano; il possesso si legge dal tabellino del motore. Rosso `__CPM_NO_G3572`.
+- **Guardiano** `risultato-attesa-3572` (40 s): verde 0-1 e 54% come sullo schermo, rosso 1-0 e 80%.
+- **Non girati:** gate completo, partita-vera, telefono.
