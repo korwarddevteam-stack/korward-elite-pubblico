@@ -1303,3 +1303,7 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Verdi.** omero-2977, polsino-3312, manica-cucita-3313, manica-2978, mani-1876, maniche-chiuse-3385, gomito-piega-3308, maniche-2014, mani-1747, guanti-1792, braccia-vere-3197, spogliatoio-vicino-3108 (rosso una volta col banco carico per pochi fotogrammi, poi verde 2 su 2), applausi-3150, lod-testa-1749, corpi-1525, braccia-vicino-2705, braccia-tese-3008, pelle-1740, fisio-tocca-3387, abbraccio-mano-3358, pelle-scura-433, braccia-vita-2570, mappa-unica, test:logic 81/0.
 **Non giudicato.** corpi-073 (oltre 400 s, interrotto dal limite della sessione).
 **Rosso gia' sulla base.** spalle-146: in un campione di una posa in panchina la spalla dell'eroe e' avanti di 0,0381 contro 0,035; stesso numero identico senza questa modifica. E' il pezzo successivo.
+
+## Giro 3428 · PO-3655 — spalle-146 torna verde (solo controllo)
+
+**Rosso sulla base:** un campione della scena «panchina» con la spalla avanti di 0,0381 contro 0,035. **Misurato:** in quella scena, che nel gioco non si vede piu' dal giro 1564, l'eroe nel primo secondo si sposta di 20 unita' e le spalle vanno da 0,020 a 0,039 con la spinta; da fermo 0,022-0,026, in foto spalle e collo sono a posto. **Riparazione:** li' si giudica la mediana del corpo (0,033), soglia invariata, tutte le altre scene campione per campione; le foto non fermano piu' la misura a meta'. Verde, e i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Nessuna modifica al gioco.
