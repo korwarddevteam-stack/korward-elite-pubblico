@@ -60,13 +60,13 @@ function giudica(fr) {
       if (v > vMax) vMax = v;
       /* (a) si SPOSTA senza passi: braccia al cielo montate (congelate o no), oppure nessun gesto e corsa sotto R_MIN */
       const senzaPassi = (f.rw == null ? 0 : f.rw) < R_MIN;
-      const glide = v > V_MAX && (lift || senzaPassi);
+      const glide = v > V_MAX && (lift || senzaPassi) && f.gn !== 'ginocchia577'; /* [giro 3346] scivolare sulle ginocchia e' il gesto, non un volo senza passi */
       if (v > V_MAX && lift) movLift++;
       if (glide) { scia += v * dt; voliA++; if (scia > sciaMax) sciaMax = scia; if (esempi.length < 3 && scia > D_VOLO) esempi.push(`v ${v.toFixed(1)} clip ${f.gn}@${f.gt}${f.gp ? 'P' : ''} gesto ${f.g} gw ${f.gw} corsa ${f.rw}`); } else scia = 0;
       /* (b) SOSPESO: piede piu' basso oltre F_MAX con la clip FERMA (tempo che non avanza) o mentre si sposta.
          Escluso il salto previsto: la quota procedurale del corpo (y, mezzo secondo per costruzione) e il saltello della clip
          mentre la clip SUONA (e' il suo movimento, non un corpo appeso) */
-      const salto = (f.y || 0) > 0.02;
+      const salto = (f.y || 0) > 0.02 || f.gn === 'ginocchia577'; /* [giro 3346] in ginocchio la radice scende fin sul prato (giri 1406 e 2983): `f` misura il piede dalla radice, 0,55 u, e lo chiamava sospeso con le ginocchia a terra. Le ginocchia le giudica il 2983 */
       const ferma = f.gt != null && p.gt != null && f.gn === p.gn && Math.abs(f.gt - p.gt) < 1e-3;
       if (f.f != null && f.f > F_MAX && !salto && (ferma || v > V_MAX)) { aria += dt; if (aria > ariaMax) ariaMax = aria; } else aria = 0;
     }

@@ -25267,6 +25267,37 @@ const LOOP2381={aereo577:0.48,cielo577:0.55,ginocchia577:0.62,orecchie577:0.42};
 const _no2381=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2381;
 const _no2676=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2676;
 const _no2681=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2681;
+/* [giro 3345 · PO-3572, rosso __CPM_NO_G3345, guardiano salto-gol-3345] IL SALTO DOPO IL GOL. Misurato (seme 466 hl 7 e 467 hl 4, corpi accesi): dopo il gol l'eroe saliva dritto come una
+   statua coi piedi a 1,1 u dal prato, in 0,5 s, senza piegarsi ne' prima ne' dopo. Ora: si piega (0,18 s), si distende e stacca, vola sulla parabola vera (0,46 u il salto, 0,20 il saltello) con le
+   gambe raccolte dietro, atterra piegandosi. La quota della radice e' solo quella del volo; il piegamento abbassa il corpo di quanto si accorciano le gambe, i piedi restano sul prato. */
+const _salto3345=(s,jmp)=>{const H=jmp>0.5?0.46:0.20,k=jmp>0.5?1:0.7,S=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);},T=2*Math.sqrt(2*H/9.8),t=s-0.28,a=t-T;
+  if(s<=0||!(jmp>0))return{y:0,c:0,a:0};if(t<0)return{y:0,c:k*(s<0.18?S(s/0.18):1-S((s-0.18)/0.10)),a:0};
+  if(a<0){const u=t/T;return{y:4*H*u*(1-u),c:0,a:k*S(u/0.4)*(1-S((u-0.55)/0.45))};}
+  return{y:0,c:k*0.75*(a<0.09?S(a/0.09):1-S((a-0.09)/0.26)),a:0};};
+const _w3345={};
+function _via3345(av){const L=av&&av._g3345;if(L&&L.on){L.on=0;for(const o of L.b)if(o.b&&o.b.quaternion.equals(o.out))o.b.quaternion.copy(o.inp);}}
+function _gambe3345(av,J,_trova){if(!av||!J||!(J.c>0.001||J.a>0.001))return;const T=THREE,W=_w3345.a?_w3345:Object.assign(_w3345,{a:new T.Vector3(),b:new T.Vector3(),q:new T.Quaternion(),r:new T.Quaternion(),s:new T.Quaternion()});
+  const L=av._g3345||(av._g3345={on:0,b:['thigh_l','calf_l','foot_l','thigh_r','calf_r','foot_r','spine_01','upperarm_l','lowerarm_l','upperarm_r','lowerarm_r'].map(n=>({b:_trova(av.visualRoot||av.root,new RegExp('^'+n+'$','i')),inp:new T.Quaternion(),out:new T.Quaternion()}))});
+  const B=L.b;if(B.some((o,i)=>i<6&&!o.b))return;av.root.updateMatrixWorld(true);
+  B[0].b.getWorldPosition(W.a);B[1].b.getWorldPosition(W.b);const l1=W.a.distanceTo(W.b);B[2].b.getWorldPosition(W.a);const l2=W.a.distanceTo(W.b);
+  B[3].b.getWorldPosition(W.a);B[0].b.getWorldPosition(W.b);W.a.sub(W.b);W.a.y=0;if(W.a.lengthSq()<1e-8)return;W.a.normalize();/* la destra del corpo: ruotare intorno a lei porta la gamba avanti */
+  const c=J.c*0.70,A=J.a,G=[c+A*0.20,-2*c-A*1.15,c-A*0.45];
+  for(let i=0;i<7;i++){const o=B[i];if(!o.b)continue;const g=i<6?G[i%3]:-(J.c*0.30-A*0.08);o.inp.copy(o.b.quaternion);
+    o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(W.a,g);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}
+  if(J.b>0){W.b.set(0,1,0).cross(W.a);/* indietro del corpo */for(let i=7;i<11;i++){const o=B[i];if(!o.b)continue;const lato=i<9?-1:1,su=(i-7)%2===0;o.inp.copy(o.b.quaternion);
+      for(const p of su?[[W.b,lato*0.30],[W.a,0.12]]:[[W.a,0.75]]){o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(p[0],p[1]*J.b);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);}
+      o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}}
+  else for(let i=7;i<11;i++){const o=B[i];if(o.b){o.inp.copy(o.b.quaternion);o.out.copy(o.b.quaternion);}}
+  L.on=1;av.root.position.y-=(l1+l2)*(1-Math.cos(c));av.root.updateMatrixWorld(true);}
+/* [giro 3346 · PO-3573, rosso __CPM_NO_G3346, guardiano molla-testa-3346] IL COLPO DI TESTA HA LA MOLLA. Misurato (semi 468 hl 5, 469 hl 6, 470 hl 2, corpi accesi): l'eroe aspettava il cross impalato
+   con le braccia lungo i fianchi, staccava senza piegarsi (la testa ferma a 1,60 u, poi 1,93 il fotogramma dopo) e toccava terra con le gambe dritte. Ora aspetta sulle gambe, si carica prima dello
+   stacco e ammortizza l'atterraggio. Solo ossa delle gambe e delle braccia sopra la clip: salto, istante del colpo, corsa ed esito non cambiano. Torna {c,a,b}: piega, raccolta in volo, braccia pronte. */
+function _testa3346(S,chiave,av,vel,dt,basso){let K=S._t3346;const tt=S._tt3346&&S._tt3346.k===chiave?S._tt3346.v:9;if(!K||K.k!==chiave)K=S._t3346={k:chiave,w:0,aria:0,at:-1,J:{c:0,a:0,b:0}};
+  const J=K.J,g=av._gAct,su=!!g&&av._gName==='header',ct=su?(g.time||0):-1,L=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+  const vuole=!su&&!K.aria&&vel<2.2?1:0;K.w+=(vuole-K.w)*Math.min(1,dt*(vuole?14:7));
+  if(!K.aria&&su&&ct>0.3&&basso>0.14){K.aria=1;K.su=0;}else if(K.aria===1){K.su+=dt;if(K.su>0.3&&basso<0.08){K.aria=2;K.at=0;}}else if(K.at>=0)K.at+=dt;
+  const carico=!K.aria&&tt<0.32?0.8*L((0.32-tt)/0.20)*L(tt/0.10):0,at=K.at>=0?0.62*(K.at<0.09?L(K.at/0.09):1-L((K.at-0.09)/0.26)):0;
+  J.b=K.w>0.02?K.w:0;J.c=Math.max(0.30*J.b,carico,at);J.a=0;return J;}
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
 const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
 const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;const _no2878=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2878;
@@ -41651,8 +41682,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           
           if(P.hlType==='header'&&(P.hlVariant!=='header_diving'||_tuffo109||(typeof _angolo2698==='function'&&_angolo2698()))&&!actType&&tlBuildN>0&&!_prova422()&&(_on342?(bi>=tlBuildN-2&&bi<tlBuildN):bi===tlBuildN-1)&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA33)){
             const _rem33=_end342-tlT,_PRE33=0.5*gwOf('header','vita');
+            {const S3=sr.current,q=S3._pre33;S3._tt3346={k:P.hlSitKey,v:_rem33-(q&&q.k===P.hlSitKey&&q.L||0.40)};}/* [giro 3346] quanto manca allo stacco */
             if(_rem33<=_PRE33){const S33=sr.current;
-              if(!S33._pre33||S33._pre33.k!==P.hlSitKey){let _hs=1.67;try{const _hav=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hav&&_findBone904(_hav.visualRoot||_hav.root,/^(head|(mixamorig:?)?Head)$/i);if(_hb){const _v=new THREE.Vector3();_hb.getWorldPosition(_v);_hs=_v.y-(hero.position.y||0);}}catch(_e){}
+              if(!S33._pre33||S33._pre33.k!==P.hlSitKey){let _hs=1.67;try{const _hav=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hav&&_findBone904(_hav.visualRoot||_hav.root,/^(head|(mixamorig:?)?Head)$/i);if(_hb){const _v=new THREE.Vector3();_hb.getWorldPosition(_v);_hs=_v.y-(hero.position.y||0)+(S33._giu3346&&S33._giu3346.k===P.hlSitKey?S33._giu3346.v:0);/* [giro 3346] la testa di chi si carica e' piu' bassa: la quota del salto si calcola da ritto, com'era */}}catch(_e){}
                 S33._pre33={k:P.hlSitKey,t:0,rem0:Math.max(0.12,_rem33),H:_tuffo109?clamp(((_aerTL!=null?_aerTL:2.2)-_hs)+0.05,_g342On()?0.08:0.15,0.45)/* [giro 342] il tuffo sale appena: MISURATO gi171, minimo 0,15 = testa a 1,82 col pallone a 1,35 (0,47 u al contatto); minimo 0 = corpo mai staccato e piedi che pattinano 1,5-1,7 u sotto la clip. 0,08: si stacca, testa sul pallone */:clamp(((_aerTL!=null?_aerTL:2.2)-_hs)+(_alto01?-0.1/* il pallone sulla fronte, non dentro la testa */:0.05),0.25,0.9)};}
               S33._pre33.t+=aDt;S33._pre33.rem=_rem33;
               if(_on342){const _L342=clamp(Math.sqrt(2*S33._pre33.H/9.8),0.16,0.42);S33._pre33.L=_L342;S33._pre33.lead=_L342;/* la clip entra con lo stacco: prima di staccare l'eroe corre con la sua corsa (MISURATO: montata 0,59 s prima, i piedi a terra scivolavano 1,3-1,6 u sotto una clip da fermo) */
@@ -43847,7 +43879,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 hero.rotation.y=Math.atan2(S6.dx,S6.dz);_K6._celLift371=1;_K6._g577='ginocchia577';}}}
           /* (c) CORPO — quota: salto e scivolata si vedono anche col GLB (sono posizione) */
           const _jmp=(_pl&&_pl.jump)?_pl.jump:((_pl&&_pl.run>0)?0:((_pl&&_pl.quiet)?0.35:1.2));
-          if(_act&&!(_pl&&_pl.slide))hero.position.y=Math.sin(Math.min(Math.max(celebT-_cdel,0)/0.5,1)*Math.PI)*_jmp*(1-_cp3);
+          const _q45=!(typeof window!=='undefined'&&window.__CPM_NO_G3345)&&!!hero._glbDriven;sr.current._j3345=null;
+          if(_q45&&_act&&!(_pl&&_pl.slide)){const J=_salto3345(celebT-_cdel,_jmp);sr.current._j3345=J;hero.position.y=J.y;}
+          else if(_act&&!(_pl&&_pl.slide))hero.position.y=Math.sin(Math.min(Math.max(celebT-_cdel,0)/0.5,1)*Math.PI)*_jmp*(1-_cp3);
           else if(_act&&_pl&&_pl.slide)hero.position.y=-0.35*Math.min(Math.max(celebT-_cdel,0)/0.35,1)*(1-_cp3);/* ginocchia: il corpo si abbassa */
           /* (d) rete di sicurezza GLB-OFF: la posa procedurale di sempre */
           hero._aL.rotation.x=-2.2*Math.min(_cp1,1-_cp3*0.8);hero._aR.rotation.x=-2.2*Math.min(_cp1,1-_cp3*0.8);
@@ -48805,7 +48839,16 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             if(_ai===0&&(sr.current._cerLift===1||sr.current._celLift371===1)&&_a._gName==='lift'&&_a._gAct){/* [7.384.0] il congelamento all'apice esisteva SOLO per la cerimonia: senza, la clip d'esultanza arrivava in fondo, veniva rilasciata e ri-armata al fotogramma dopo — misurato un ri-armo per esultanza anche a scala corretta. Braccia al cielo si TENGONO. */const _ld=_a._gAct.getClip().duration||1;if(sr.current._cerLift===1&&P.ceremony&&P.ceremony.light&&!(typeof window!=='undefined'&&window.__CPM_NO_FESTA57)){/* [7.999.57 collaudo PO «l'eroe rimane freezato per un po'» nella festa di fine partita] MISURATO (sonda festa coi corpi): nella festa LEGGERA (niente trofeo) la clip mx-victory-jump restava in pausa al 34% — a meta' salto — per tutti i festeggiamenti (>10 s). Il congelamento all'apice serve a tenere la COPPA in mano: senza coppa l'esultanza si suona intera e riparte. Rosso __CPM_NO_FESTA57. */_a._gAct.paused=false;if((_a._gAct.time||0)>=_ld*0.97)_a._gAct.time=0.02*_ld;}else{_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*((typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_LIFTFR!=null)?+window.__CPM_LIFTFR:((typeof window!=='undefined'&&window.__CPM_NO_POSA191)?0.34:0.45)));}}/* [7.999.118 collaudo PO-191 «eroe in posa sbagliata (gamba alzata)»] MISURATO scorrendo mx-victory (testimone __CPM_CER476.mani.pL/pR): al 34% l'eroe e' a META' SALTO — piedi 0,25-0,39 sul piano, gambe divaricate, braccia piegate; al 45% e' in piedi (piedi 0,20 contro 0,12-0,16 da fermo) con le braccia tese al massimo (mani 2,14 sopra i piedi) e la coppa in presa (0,05). Si congela li'. Rosso __CPM_NO_POSA191. __CPM_LIFTFR: solo collaudo, per scorrere la clip *//* [7.24.1] avanza fino all'APICE della rimessa (mani sopra la testa) e CONGELA — niente lancio */
             {const _gTot=Math.min(1,_a._gw*(_a._w89!=null?_a._w89:1)+(_a._gPw||0)),_lbW=_lb*_lb*(3-2*_lb);/* [7.49.0 BL-06] smoothstep sul blend idle↔corsa (estremi morbidi) + il totale gesto include il prev in fade → pesi sempre ≈1 */
             {const _ws=((_ai===0||!(typeof window!=='undefined'&&window.__CPM_NO_G2208))&&_a._spr252)?(_a._ws252||0):0;if(_a.run){_a.run.weight=_lbW*(1-_gTot)*(1-_ws);_cambio2272(_a);}if(_ws||(_a._spr252&&_a._spr252.weight))_a._spr252.weight=_lbW*(1-_gTot)*_ws;}/* [PO-252/1] la corsa si divide fra jog e scatto */if(_a.idle)_a.idle.weight=(1-_lbW)*(1-_gTot);_attesa32(_a,P,aDt,sr.current);}
-            _updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);/* [giro 469] eroe, portieri e compagni coi gesti: piedi piantati da fermi, la presa si scioglie quando parte un gesto */
+            if(_ai===0)_via3345(_a);_updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);if(_ai===0&&celebT>=0&&isResult)_gambe3345(_a,sr.current._j3345,_findBone904);
+            if(_ai===0&&isResult&&celebT<0&&P.hlType==='header'&&!P.hlDef&&(P.hlVariant!=='header_diving'||(typeof _angolo2698==='function'&&_angolo2698()))&&_a._footL&&_a._footR){const S=sr.current,_v=S._v3346||(S._v3346=new THREE.Vector3());_a._footL.getWorldPosition(_v);const _f1=_v.y;_a._footR.getWorldPosition(_v);
+              const _b=Math.min(_f1,_v.y)-(_a._fs203!=null?_a._fs203:0.118),_x=S._p3346,_vl=_x&&aDt>0?Math.hypot(hero.position.x-_x[0],hero.position.z-_x[1])/aDt:0;S._p3346=[hero.position.x,hero.position.z];
+              const J=_testa3346(S,P.hlSitKey,_a,_vl,aDt,_b);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3346)){const _hb=S._hb3346||(S._hb3346=_findBone904(_a.visualRoot||_a.root,/^(head|(mixamorig:?)?Head)$/i));let _y=0;if(_hb){_hb.getWorldPosition(_v);_y=_v.y;}
+                _gambe3345(_a,J,_findBone904);const G=S._giu3346||(S._giu3346={k:null,v:0});G.k=P.hlSitKey;G.v=0;if(_hb&&J.c>0.001){_hb.getWorldPosition(_v);G.v=Math.max(0,_y-_v.y);}}
+              if(_CPM_TEST&&typeof window!=='undefined'){const W=window.__CPM_T3346=window.__CPM_T3346||[];if(W.length<4000)W.push([+(window.__CPM_SCENET||0).toFixed(3),_a._gName||'',_a._gAct?+(_a._gAct.time||0).toFixed(3):-1,+_b.toFixed(3),+_vl.toFixed(1),+J.c.toFixed(2),+J.b.toFixed(2),+(_a._gw||0).toFixed(2)]);}}
+            if(_ai===0&&(_CPM_TEST||_SIT_TEST)&&typeof window!=='undefined'&&window.__CPM_S3345&&celebT>=0&&isResult&&window.__CPM_S3345.length<1500){try{/* testimone, nei due bracci: tempo dell'esultanza, quota della radice, piede piu' basso, piega del ginocchio (gradi) */
+              const V=n=>{const b=_findBone904(_a.visualRoot||_a.root,new RegExp('^'+n+'$','i'));return b?b.getWorldPosition(new THREE.Vector3()):null;};_a.root.updateMatrixWorld(true);let g=0,p=9;
+              for(const l of ['l','r']){const T=V('thigh_'+l),C=V('calf_'+l),F=V('foot_'+l);p=Math.min(p,F.y);g=Math.max(g,C.clone().sub(T).angleTo(F.clone().sub(C))*180/Math.PI);}
+              window.__CPM_S3345.push([+celebT.toFixed(3),+hero.position.y.toFixed(3),+p.toFixed(3),+g.toFixed(1)]);}catch(_e3345){}}/* [giro 469] eroe, portieri e compagni coi gesti: piedi piantati da fermi, la presa si scioglie quando parte un gesto */
             if(_ai===0&&_a.gestures&&_a.gestures.ginocchia577&&_a.gestures.ginocchia577.getEffectiveWeight()>0.002&&!(typeof window!=='undefined'&&window.__CPM_NO_G1406)){try{/* [giro 1406 PO-1633] GINOCCHIA A TERRA. La radice dell'eroe non scende mai sotto zero
                  (sopra): con le gambe piegate dalla posa le ginocchia restavano a mezz'aria e i piedi salivano. Dopo il mixer si misura il punto piu' basso
                  del corpo (ginocchio meno il suo raggio, oppure punta e tallone) e la radice scende di quanto quel punto e' salito rispetto alla posa in piedi
