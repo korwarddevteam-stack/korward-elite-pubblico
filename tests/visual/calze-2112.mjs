@@ -13,7 +13,11 @@ await page.addInitScript(r => { window.__CPM_PRESENT = 1; if (r) window.__CPM_NO
 await openMatch(page, port, { skipLoadAll: true, name: 'Calze Righe' }); await sleep(12000);
 const w = await page.evaluate(() => (window.__CPM_SOCKS061 || []).slice());
 await b.close(); srv.close();
-const righe = w.filter(x => !x.liscio && typeof x.oro === 'number'); const mx = righe.reduce((a, x) => Math.max(a, x.oro), 0);
+/* [giro 3452] un club coi calzettoni gialli (#facc15) passa la stessa prova di tinta dell'oro: 19373 pixel anche col disegno giusto. L'avversario e'
+   sorteggiato, quindi il controllo era rosso a caso. Quelle trame non si giudicano (si dichiarano); la soglia resta 40. */
+const oroPer = h => { const n = parseInt(h.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3'), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return r > 70 && r >= g && g > b && g - b >= 0.9 * (r - g) && r - b > 28; };
+const gialle = w.filter(x => !x.liscio && oroPer(x.socks)); if (gialle.length) console.log(`non giudicate, calzettone giallo od oro: ${gialle.map(x => x.socks + '/' + x.band).join(' ')}`);
+const righe = w.filter(x => !x.liscio && typeof x.oro === 'number' && !gialle.includes(x)); const mx = righe.reduce((a, x) => Math.max(a, x.oro), 0);
 console.log(`${ROSSO ? 'rosso' : 'verde'} — trame di calzettone a righe ${righe.length} · pixel oro rimasti ${righe.map(x => x.socks + '/' + x.band + ':' + x.oro).join(' ')} · errori ${E.length}`);
 const fails = [];
 if (righe.length < 2) fails.push(`solo ${righe.length} trame di calzettone misurate (strumento cieco)`);
