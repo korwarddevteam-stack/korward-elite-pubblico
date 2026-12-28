@@ -2723,6 +2723,7 @@
     "bimbo-coperto-3405": "node bimbo-coperto-3405.mjs",
     "applausi-bimbi-3408": "node applausi-bimbi-3408.mjs",
     "manica-bimbi-3425": "node manica-bimbi-3425.mjs",
+    "gomito-disteso-3427": "node gomito-disteso-3427.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
