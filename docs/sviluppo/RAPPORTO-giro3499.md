@@ -20,6 +20,11 @@ Al tocco si montava la piazza col pullman: il primo disegno partiva dentro il mo
 
 Pronta dietro la Home, volti compresi, in circa 20 s.
 
+Memoria con piazza e campo pronti dietro la Home: +12 MB di oggetti e +4 di trame (la scheda grafica non è misurata). Dopo due partite 183 MB, 0 scene vive. `memoria-2483` parte A, 30 scene di fila: +20 MB qui e +20 MB su main 795, tetto 20: è al limite anche senza questo giro, e una corsa su due qui ha dato 21 (rossa).
+
+## Prove
+Catena `giro` 18/18 verdi. Verdi anche `pronta-3498`, `pronta-3441`, `pronta-3464`, `pronta-3437` (braccio verde), `apertura-3d-3341`, `ritiro-foto-3338` (due volte). Quest'ultimo era diventato instabile: il banco leggeva il campo ancora nascosto dietro il pullman; `apriRitiro` (`misura-489.mjs`) ora aspetta quello che si vede.
+
 ## Provato e scartato
 Toccato in fretta: disegno a pezzi o attesa dei programmi. La pagina non si fermava, ma il pullman arrivava 1-3 s dopo.
 
