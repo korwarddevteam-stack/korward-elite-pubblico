@@ -1849,7 +1849,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
   window.__CPM_AVVIA1075=avvia;if(localStorage.getItem('cpm-misura1075')!=='1')return;avvia();
   function avvia(){if(window.__CPM_M1075&&!window.__CPM_M1075.spento)return;
   const M=window.__CPM_M1075={t0:performance.now(),k:{},mem:0,ultimo3d:-1e9,v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),avvii:[]};
-  try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();if(window.__CPM_NO_G1466)return R.apply(this,arguments);/* [giro 1466 · PO-1693] compilazione grafica: un fotogramma che aggiunge programmi li compila dentro render (prova del primo fotogramma, sala stampa: giri 1463/1465); qui si misura sul telefono vero */const PG=r.info&&r.info.programs,p0=PG?PG.length:0,t=performance.now();try{return R.apply(this,arguments);}finally{try{const p1=PG?PG.length:0;if(p1>p0){const d=performance.now()-t,L=M.comp1466||(M.comp1466={}),k=chiave(),e=L[k]||(L[k]={f:0,p:0,tot:0,max:0});e.f++;e.p+=p1-p0;e.tot+=d;if(d>e.max)e.max=d;}}catch(_e){}}};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
+  try{const O=THREE&&THREE.WebGLRenderer;if(O&&!O.__m1075){const N=function(o){const r=new O(o);try{(M.tele3560=M.tele3560||new WeakSet()).add(r.domElement);}catch(_e){}const R=r.render;r.render=function(sc,c){if(sc&&sc.isScene)M.ultimo3d=performance.now();if(window.__CPM_NO_G1466)return R.apply(this,arguments);/* [giro 1466 · PO-1693] compilazione grafica: un fotogramma che aggiunge programmi li compila dentro render (prova del primo fotogramma, sala stampa: giri 1463/1465); qui si misura sul telefono vero */const PG=r.info&&r.info.programs,p0=PG?PG.length:0,t=performance.now();try{return R.apply(this,arguments);}finally{try{const p1=PG?PG.length:0;if(p1>p0){const d=performance.now()-t,L=M.comp1466||(M.comp1466={}),k=chiave(),e=L[k]||(L[k]={f:0,p:0,tot:0,max:0});e.f++;e.p+=p1-p0;e.tot+=d;if(d>e.max)e.max=d;}}catch(_e){}}};return r;};N.prototype=O.prototype;N.__m1075=true;Object.keys(O).forEach(k=>{try{N[k]=O[k];}catch(_e){}});THREE.WebGLRenderer=N;}}catch(_e){}
   const chiave=()=>{let f='';try{f=String(window.__CPM_FASE496||'');}catch(_e){}const tre=performance.now()-M.ultimo3d<250;
     if(f==='playing')return 'partita · gioco fluido';if(/^hl_/.test(f))return 'partita · highlight';if(f)return 'partita · '+f;return tre?'scena 3D':'menu';};
   const voce=k=>M.k[k]||(M.k[k]={n:0,ms:0,b:[0,0,0,0],lt:0,ltMs:0,ltMax:0});/* b: >33 · >50 · >100 · >250 ms */
@@ -1867,6 +1867,15 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
       avv(window.WebGLRenderingContext&&WebGLRenderingContext.prototype,'readPixels','3D');
       avv(window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype,'readPixels','3D');
       const F=M.ferma;M.ferma=()=>{(M.tolti1461||[]).forEach(x=>{try{x();}catch(_e){}});F();};}catch(_e){}}
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G3560)){/* [giro 3560 · PO-3787, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] QUANTO ASPETTA CHI APRE UNA SCENA 3D, SUL TELEFONO VERO. I tempi delle scene
+       si conoscono solo dal banco, che ha la scheda video simulata. Per ogni tela 3D che compare davanti: secondi da quando compare a quando il velo si alza, e se era gia' preparata. Solo con la misura accesa. Rosso window.__CPM_NO_G3560 */
+    try{M.tele3560=M.tele3560||new WeakSet();const S=M.sc3560={},viste=new WeakMap(),att='[data-pronta3441="attesa"]';
+      timers.push(setInterval(()=>{try{if(document.hidden)return;for(const c of document.querySelectorAll('canvas')){if(viste.get(c)===c.parentNode||c.closest(att))continue;const b=c.getBoundingClientRect();if(b.width<150||b.height<150)continue;
+        if(!M.tele3560.has(c))continue;/* solo le tele dei disegnatori 3D: chiedere il contesto a una tela nuova la renderebbe inservibile a chi disegna in 2D */
+        viste.set(c,c.parentNode);const Q=c.closest('[data-pronta3441="presa"]'),P=Q&&[..._PR3441].find(([,x])=>x.el===Q),W=P&&window.__CPM_W3441&&window.__CPM_W3441[P[0]];let e=c,nome=P?P[0]:'';while(e&&!nome){nome=(e.dataset&&(e.dataset.cpmScena||e.dataset.cpm))||'';e=e.parentElement;}
+        const v=S[nome||'altra']||(S[nome||'altra']={n:0,tot:0,max:0,pronte:0}),t=performance.now();if(W&&W.pronta&&W.pronta<=W.presa)v.pronte++;
+        const g=()=>{if(M.spento||document.hidden)return;/* pagina in sottofondo o misura spenta: non e' un'attesa */const su=/brightness\(0\)/.test(c.style.filter||'')||[...document.querySelectorAll('[data-att2756]')].some(x=>!x.closest(att)),d=performance.now()-t;
+          if(su&&d<60000&&c.isConnected)return setTimeout(g,60);v.n++;v.tot+=d;if(d>v.max)v.max=d;};setTimeout(g,60);}}catch(_e){}},120));}catch(_e){}}
   timers.push(setInterval(()=>{try{const m=performance.memory&&performance.memory.usedJSHeapSize;if(m&&m>M.mem)M.mem=m;}catch(_e){}},5000));
   const testo=()=>{const r=[];const n=navigator;r.push('Korward Elite '+M.v+' · misura giro 1075');
     r.push('telefono: '+(n.userAgent||'').replace(/^Mozilla\/5\.0 \(/,'').slice(0,90));
@@ -1880,6 +1889,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
       const G=M.glb1416;if(G)r.push('modelli 3D: '+G.tel+' dal telefono, '+G.rete+' dalla rete ('+(G.mb).toFixed(1)+' MB)'+(G.lenti?' · '+G.lenti+' file oltre 10 s':''));
       if(window.__CPM_VIA1200)r.push(t1665('partita avviata','partita partita')+' dopo 20 s di attesa coi modelli quasi pronti: '+window.__CPM_VIA1200+' volte');if(window.__CPM_GLLOST)r.push('contesto grafico perso: '+window.__CPM_GLLOST+' volte, ripristinato '+(window.__CPM_GLRESTORED|0));}
     if(M.comp1466){const P=Object.entries(M.comp1466);r.push(P.length?'compilazione grafica: '+P.map(([k,e])=>k+' '+e.p+' programmi in '+e.f+' fotogrammi, totale '+(e.tot/1000).toFixed(1)+' s, max '+Math.round(e.max)+' ms').join(' · '):'compilazione grafica: nessuna');}else if(!window.__CPM_NO_G1466)r.push('compilazione grafica: nessuna');
+    if(M.sc3560){const P=Object.entries(M.sc3560).filter(([,e])=>e.n).sort((x,y)=>y[1].max-x[1].max);r.push('attesa delle scene 3D: '+(P.length?P.map(([k,e])=>k+' '+(e.tot/e.n/1000).toFixed(1)+' s'+(e.n>1?' (max '+(e.max/1000).toFixed(1)+', '+e.n+' volte)':'')+(e.pronte?' gia\' pronta'+(e.n>1?' '+e.pronte+' volte':''):'')).join(' · '):'nessuna'));}
     if(M.pix1461){const P=Object.entries(M.pix1461);r.push(P.length?'letture di pixel: '+P.map(([k,e])=>k+' prima '+Math.round(e.prima)+' ms ('+e.dove+') · '+e.n+' volte, max '+Math.round(e.max)+' ms, totale '+(e.tot/1000).toFixed(1)+' s').join(' · '):'letture di pixel: nessuna');}
     (M.avvii||[]).forEach((a,i)=>r.push('avvio partita '+(i+1)+': attesa '+a.s.toFixed(1)+' s · dopo il tocco: '+pz(a.dp)+' · prima del tocco: '+pz(a.pr)));
     return r.join('\n');};
@@ -1892,7 +1902,7 @@ function _g1250m(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1250M)
       const riga=document.createElement('div');riga.style.cssText='display:flex;gap:8px;margin-top:8px';
       const t=(lab,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=lab;x.style.cssText='flex:1;min-height:44px;font-size:15px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,.35)';x.onclick=fn;riga.appendChild(x);};
       t('Copia',()=>{const s=testo();const ok=()=>{pre.textContent=s+'\n\n✔ copiato: incollalo in chat';};try{navigator.clipboard.writeText(s).then(ok,()=>{pre.textContent=s+'\n\n(tieni premuto sul testo per copiarlo)';});}catch(_e){}});
-      t('Azzera',()=>{M.k={};M.mem=0;M.t0=performance.now();pre.textContent=testo();});t('Chiudi',()=>pn.remove());
+      t('Azzera',()=>{M.k={};M.mem=0;if(M.sc3560)for(const k in M.sc3560)delete M.sc3560[k];M.t0=performance.now();pre.textContent=testo();});t('Chiudi',()=>pn.remove());
       pn.appendChild(riga);document.body.appendChild(pn);};
     document.body.appendChild(b);};
   if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);timers.push(setInterval(monta,3000));

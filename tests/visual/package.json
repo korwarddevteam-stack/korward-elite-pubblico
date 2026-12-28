@@ -621,6 +621,8 @@
     "contesti-mf": "node contesti-mf.mjs && CPM_PROVA_ROSSO=1 node contesti-mf.mjs && CPM_PROVA_ROSSO=2 node contesti-mf.mjs",
     "parata-1074": "node parata-1074.mjs && CPM_PROVA_ROSSO=1 node parata-1074.mjs",
     "misura-1075": "node misura-1075.mjs && CPM_PROVA_ROSSO=1 node misura-1075.mjs",
+    "attese-3560": "node attese-3560.mjs",
+    "attese-3560:rosso": "CPM_ROSSO=1 node attese-3560.mjs",
     "misura-1250": "node misura-1250.mjs && CPM_PROVA_ROSSO=1 node misura-1250.mjs",
     "pixel-1461": "node pixel-1461.mjs && CPM_PROVA_ROSSO=1 node pixel-1461.mjs",
     "compila-1466": "node compila-1466.mjs && CPM_PROVA_ROSSO=1 node compila-1466.mjs",
