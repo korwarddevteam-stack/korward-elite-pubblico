@@ -1307,3 +1307,32 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 ## Giro 3428 · PO-3655 — spalle-146 torna verde (solo controllo)
 
 **Rosso sulla base:** un campione della scena «panchina» con la spalla avanti di 0,0381 contro 0,035. **Misurato:** in quella scena, che nel gioco non si vede piu' dal giro 1564, l'eroe nel primo secondo si sposta di 20 unita' e le spalle vanno da 0,020 a 0,039 con la spinta; da fermo 0,022-0,026, in foto spalle e collo sono a posto. **Riparazione:** li' si giudica la mediana del corpo (0,033), soglia invariata, tutte le altre scene campione per campione; le foto non fermano piu' la misura a meta'. Verde, e i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Nessuna modifica al gioco.
+
+## Giro 3429 · PO-3656 — Abbraccio del compagno dopo il gol: due braccia vere
+
+- Difetto misurato in partita (esultanza a braccia al cielo): il compagno abbracciava con i gomiti tesi (7-15 gradi) e l'omero destro girato di 150-161 gradi (un braccio vero arriva a 80). Sei misure su dodici fuori dai limiti.
+- Causa: `_abbraccio1025` (src/12) nel ramo del gruppo mandava le mani dietro la schiena del marcatore, oltre la lunghezza del braccio, e teneva il gomito destro in alto anche con la mano abbassata alla vita.
+- Correzione: mani sui fianchi, gomito che scende con la mano, braccio mai oltre il 90% della sua lunghezza; posa di partenza `abbraccio577` rifatta in `B3197`; nel braccio sulla spalla vicina (`spallaC`) il gomito sta alla quota della spalla. Dopo: 0 misure fuori su 14, gomiti a 51-53 gradi, omero a 47-52.
+- Rosso `__CPM_NO_G3429`, guardiano `npm run abbraccio-gol-3429` (partita vera, verde e rosso insieme, 42 s), riga src/12 della mappa.
+- Verdi: abbraccio-1279, 2112, 3323, fianco-2377, raccordo-2688, vita-2677, vita-2384, coro-2679, esultanze-577 e 637, braccia-vere-3197, braccia-tese-3008, braccia-sempre-3199 parte A (147 gesti), scambio-1025, maglia-868, spalle-146, mappa-unica, test:logic.
+- Rossi già sulla base, non di questo giro: abbraccio-2676 (seme 52: il secondo compagno ha la mano a 0,44 u dal marcatore, la base dà 0,48 o verde a seconda della corsa); quarto-2878 e abbraccio-2376 cadono solo nel braccio rosso (cieco; quarto riprovato sulla base: 1,68 u).
+- Non finita: braccia-sempre-3199 parte B (scene fuori partita, oltre 8 minuti): quelle scene non usano le funzioni toccate. Non girati: gate completo, partita-vera, sentinelle.
+
+## Giro 3468 · PO-3695 — In partita i giocatori si vedono sempre
+
+- **Difetto** (dalla 7.999.791, giro 3397): un corpo restava spento finché il suo volto non era pronto. In partita non c'è il velo di caricamento e negli highlight la preparazione dei volti si ferma apposta (giro 2170): col primo highlight subito, o con la rete dei volti assente, sul prato restavano le sole ombre.
+- **Misura** (partita del provino, file dei volti negati, 6 secondi): prima eroe disegnato 0 volte su 65 e altri corpi 0 su 130; dopo 64 su 64 e 130 su 130.
+- **Correzione**: `_viso3397` (src/16) non si applica alla scena della partita (`scene.userData.partita3468`, src/12). Fuori partita la regola resta com'era.
+- **Limite dichiarato**: finché il volto non è arrivato, in partita si può vedere per un po' quello del pacchetto. È la scelta fra quel viso e un giocatore invisibile.
+- **Guardiano** `corpi-partita-3468` (rosso `__CPM_NO_G3468`): conta i disegni veri dei corpi, verde e rosso insieme.
+- **Controllo riparato**: `abbraccio-gol-3429` guarda 40 secondi invece di 20; coi corpi sempre disegnati il banco è più lento e il compagno non faceva in tempo ad arrivare.
+- **Girati**: corpi-partita-3468, abbraccio-gol-3429, volti-pronti-3396, viso-pacchetto-3397 sulle scene autografi, natale, presentazione (non l'elenco intero), mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.
+
+## Giro 3469 · PO-3696 — La mano del compagno arriva sulla spalla del marcatore
+
+- **Difetto**: nel gruppo dopo il gol il compagno di lato, se un po' lontano, lasciava il braccio alla clip (giro 3008, oltre il 105% del braccio) e la mano restava a 30-40 cm dal marcatore. Dipende da dove sta il compagno: visto in parte delle partite di prova (gi64 seme 52, mano a 0,31 e 0,39 u), peso della presa 0,40-0,72.
+- **Correzione** (src/12, `_cingi2676`): chi non arriva fra le scapole appoggia la mano sulla spalla vicina (`_porta3469`), e il polso si ferma fino a 10 cm prima, perché a toccarla è la mano (`_vicino3469`). Passaggio graduale con la distanza.
+- **Misura** (gi0 seme 55, gi78 seme 51): peso della presa da 0,67 a 1; mano-spalla da 0,16-0,19 a 0,07 u. Su gi64 seme 52: da 0,31-0,39 a 0,06-0,09 u.
+- **Guardiano** `abbraccio-portata-3469` (rosso `__CPM_NO_G3469`), 46 secondi.
+- **Controllo riparato**: `abbraccio-gol-3429` ora gira a passo fisso (film-1700, ~25 s); a orologio, col banco carico, usciva «non giudicato». Se in una scena nessuno abbraccia passa al seme dopo (al massimo quattro). Il rosso cade se cade una delle due prove del verde.
+- **Girati**: abbraccio-portata-3469, abbraccio-gol-3429, abbraccio-2676, abbraccio-1279, abbraccio-2112, vita-2677, pugni-2981, coro-2679, braccia-tese-3008, corpi-partita-3468, mappa-unica, test:logic 81/0. **Non girati**: gate completo, partita-vera, sentinelle. Non provato sul telefono.

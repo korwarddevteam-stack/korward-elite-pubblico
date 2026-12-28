@@ -34,7 +34,7 @@ async function braccio(rosso) {
       await sleep(800); try { await page.locator('[data-cpm="salta1348"]').click({ timeout: 10000 }); } catch (e) {}
       await sleep(400); o.salta = await page.evaluate(() => window.__CPM_FINE1348);
       { const h = fs.readFileSync(new URL('../../src/15-live-match.jsx', import.meta.url), 'utf8');
-        o.flusso = h.includes('bus1020&&bus1020.aereo&&(phase==="formations"') && h.includes('<Aereo1348 ') && h.includes('bus1020&&!bus1020.aereo&&(phase==="formations"') && h.includes('aereo1348({context,isHome:isMatchHome})'); }
+        o.flusso = h.includes('d.aereo?<Aereo1348 ') && h.includes(':<Pullman1020 ') && h.includes('{bus1020&&(phase==="formations"')/* [giro 3464] la scelta sta in _arrivo1020, usata dalla preparazione e dalla scena */ && h.includes('aereo1348({context,isHome:isMatchHome})'); }
     }
   } catch (e) { o.motivo = String(e.message).slice(0, 200); }
   o.errs = errs; await ctx.close(); return o;

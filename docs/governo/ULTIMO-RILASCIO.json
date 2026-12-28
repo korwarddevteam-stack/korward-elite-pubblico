@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.792",
-  "precedente": "7.999.791",
-  "quando": "2026-12-28T14:30:00Z",
+  "versione": "7.999.794",
+  "precedente": "7.999.793",
+  "quando": "2026-12-28T16:10:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "Le scene 3D si aprono prima: parata, serata di presentazione e autografi si montano prima del tocco, gli abiti si dipingono in un processo a parte e restano dopo un aggiornamento, la prima scena scarica 5 MB in meno (giri 3441-3443, 3435-3436, 3399); le scene chiuse non restano più in memoria (giro 3398); sotto il velo «Si entra in campo» il giro 3D si ferma (giro 3318); dopo una chiusura riuscita l'eroe riparte senza sfiorare chi ha perso il pallone, e se l'intervento fallisce l'avversario riparte mentre l'eroe si allunga (giri 3422 e chiusura); le braccia sono lisce anche da vicino, senza gradino al gomito (giro 3427)",
+  "nota": "I bambini delle scene 3D hanno viso, capelli e proporzioni da bambini, diversi per età (giro 3460); la partita finita non resta più in memoria e le scene si aprono prima (spogliatoio, pullman e aereo pronti al tocco, calzettoni e abiti conservati sul telefono, persone e mani più rapide, file scaricati dalla Home: giri 3444, 3450-3454, 3463-3464, 3319); tocco, Home e «Vai al prossimo momento» più rapidi, motore della partita più leggero (giri 3445-3459); quando un compagno segna sul cross alza le braccia e segna chi è sul cartello ASSIST (giri 3423-3424); dopo il gol la mano del compagno arriva sulla spalla del marcatore (giro 3469); chi ruba il pallone su una finta scappa di corsa e l'eroe lo insegue subito (giro 3483); nello spogliatoio le mani dei compagni scendono da sopra la coscia (giro 3488)",
   "data": "2026-12-21T12:10:00Z"
 }
