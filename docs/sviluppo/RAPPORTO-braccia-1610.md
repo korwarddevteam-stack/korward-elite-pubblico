@@ -1186,3 +1186,62 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - `parata-cordolo-3356` rifa' una volta la prova se sotto carico non ha visto nessun tifoso.
 - **Vicini verdi**: schiena-tuta-2928, schiena-abiti-2926, giubbotto-felpa-2892, camice-polo-2891, giacca-risvolti-2890, cuciture-abiti-2856, abiti-2975, manica-cucita-3313, tifosi-parata-2830, parata-gente-2534, omero-2977, persone-1902 (in due corse), parata-cordolo-3356, mappa-unica, test:logic 81/0. **Rosso anche sulla base**: maniche-2014 (braccio rosso dello spogliatoio che non cade). **Non girati**: gate completo, partita-vera, sentinelle.
 - **Resta**: la fascia sul petto fa un gradino di circa 1 cm su un lato della schiena.
+
+## Giro 3358 · PO-3585 — la mano che abbraccia si posa sulla spalla
+
+**Difetto.** Vista da vicino, la mano dell'eroe sulla spalla della compagna stava piatta e sospesa, con le dita piegate ad artiglio in aria. Sul figlio di 6 e 10 anni le dita erano rigide.
+**Causa misurata.** Posizione della mano e piega delle dita erano numeri fissi, scelti a occhio: nessuno guardava la superficie. Polpastrelli a 4,7 cm o più dalla stoffa (il metro arriva a 5), nocche in media a 4,8 cm.
+**Correzione** (src/16, `_posa3358`): una volta sola (meno di 0,1 s sul banco), dopo tre fotogrammi, si prende la superficie disegnata del corpo toccato, si cerca l'inclinazione del palmo che la segue meglio, si avvicina la mano e si piega ogni dito finché tocca; le quattro dita si muovono insieme. La ricerca scarta le prove che piegano il polso oltre 33 gradi o lo allontanano dalla spalla. Poi la mano ruota con la spalla di lei quando si gira. Il figlio sotto 1,02 m (mano sulla nuca) resta com'era.
+**Prima stesura bocciata.** Più avvolgente, ma `braccia-vita-2570` l'ha segnata rossa: polso a 64-75 gradi (limite 50) e a 13-14 cm dalla spalla (limite 12). Soglie non toccate, posa rifatta.
+**Dopo.** Tutti e quattro i polpastrelli a 1,2-1,7 cm (la misura parte dal centro del dito); polso sotto i 50 gradi in tutte le scene.
+**Guardiano** `npm run abbraccio-mano-3358` (vita.pallone, estate.vacanza.0, vita.matrimonio; a mano anche beni.casamare), rosso `__CPM_NO_G3358`. Giudica i polpastrelli; la distanza delle nocche è solo stampata. La mano sul figlio è controllata solo in foto.
+**Girati.** abbraccio-mano-3358, braccia-vita-2570, nozze-2922, figlio-2575, mani-attesa-3152, mappa-unica, test:logic 81/0; misura delle braccia su quattro scene senza letture fuori limite. Prima degli ultimi due ritocchi (rotazione con la spalla, limite del polso): estate-2950, estate-2951, omero-2977.
+**Non girati.** Gate completo, partita-vera, sentinelle, braccia-sempre-3199 completo.
+
+## Giro 3359 · PO-3586 — il viso dei bambini da vicino
+
+**Sintomo.** Attorno agli occhi del figlio (6-10 anni) una riga scura sottile, staccata dal viso, visibile di profilo e di fronte. Guardando da vicino anche gli altri: i bambini di scuola e ospedale erano senza sopracciglia e con le labbra del colore della pelle; il figlio aveva le sopracciglia a sagoma di carta (cinque pezzi, bordi netti).
+
+**Causa.** La trama delle ciglia e' nera e piena fuori dal ritaglio; il filtro della trama la prende lungo l'orlo (37,8% dei punti dell'orlo con nero pieno entro un punto). Sopracciglia e labbra: il modello le ha del colore della pelle e il rimedio del 2575 valeva solo per il figlio.
+
+**Correzione** (`src/16`, `_ciglia3359`, `_sopracciglia3359`, `_viso2047`): una volta per modello l'opacita' delle ciglia resta solo dentro il ritaglio stretto di circa 4 punti; tutti i bambini pieni hanno una striscia curva coi peli disegnati, del colore dei capelli (un disegno in piu' per bambino, una trama 256x64 per modello); labbra tinte nella forma del viso. Il bimbo leggero visto da lontano non cambia. Rosso `__CPM_NO_G3359`.
+
+**Guardiano** `npm run viso-bimbi-3359` (ospedale, scuola, primo pallone): orlo scuro 0% contro 37,8%, sopracciglia su tutti e otto i bambini, labbra 12-36% meno verdi della pelle.
+
+**Controlli verdi:** figlio-2575, visi-2047, bimbo-1108, bimbo-1109, bimbi-pelle-1880, bimbi-pronti-3184, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3385 · PO-3612 — Spacchi sottili lungo le maniche lunghe
+- Difetto: file di puntini e una riga del colore sotto (rossa sulla giacca bianca) lungo la manica, da vicino (tifosi della parata).
+- Causa misurata: la griglia della manica (`_maniche2014`, src/12) tiene doppie le colonne dove cambia il colore della riga; la media coi vicini del filo dell'orlo dava alle due copie raggi diversi (fino a 0,6 mm) e la stoffa restava aperta. 32 lembi aperti per maglia.
+- Correzione: `pari` rimette le due copie sullo stesso punto. Rosso `__CPM_NO_G3385`. Vale per tutte le tute e giacche a manica lunga.
+- Misura: spacchi 32 -> 0 per maglia; pixel che si vedono attraverso la manica 197 e 211 -> 5 e 10 (questi ultimi sul bordo della sciarpa).
+- Guardiano `npm run maniche-chiuse-3385` (parata e spogliatoio), verde e rosso.
+- Lasciato: il filo di luce sul contorno della manica e' la luce radente sulla stoffa, non un'apertura; si vede solo a un metro.
+- Girati: manica-cucita-3313, manica-tuta-3307, maniche-fasce-3306, abiti-schiena-3357, manica-2978, mappa-unica, test:logic 81/0. Rosso gia' noto: maniche-2014. Non girati: gate completo, partita-vera, sentinelle.
+
+## Giro 3386 · PO-3613 — La sposa tiene davvero il bouquet
+
+- **Difetto:** al matrimonio le mani della sposa erano aperte dietro i fiori: nessuna delle otto dita toccava il manico (4-14 cm), il mazzo galleggiava, con foglie staccate; macchie marroni in vita (bottoni e fibbia dell'abito di base).
+- **Correzione (src/16):** `stringe3386` chiude ogni mano sul manico, le mani stanno una sopra l'altra, il mazzo e' agganciato alla mano destra; manico piu' lungo, calice verde e foglie attaccate; `_stoffa2570` tratta da stoffa le piccole macchie circondate da stoffa. Rosso `__CPM_NO_G3386`.
+- **Mano dello sposo sulla spalla (giro 3358):** circa 1 pagina su 9 restava aperta. Causa: la ricerca della posa partiva da un polso spostato di 5-10 mm dal respiro del corpo e la posa buona stava sul limite d'angolo. Ora il braccio si rimette sul punto esatto prima della ricerca, il limite e' 38 gradi con un costo oltre i 33, e le dita in su costano. Misura: 18 pagine su 18 con quattro polpastrelli appoggiati (1,0-3,1 cm). Effetto anche su vacanza, pallone e figlio, che usano la stessa ricerca.
+- **Guardiano:** `npm run bouquet-3386` (verde 4+4 dita a 2, 5 e 8 s; rosso meno di 4 su 8). `abbraccio-mano-3358` aspetta che la mano sia posata prima di misurare.
+- **Girati verdi:** bouquet-3386, abbraccio-mano-3358 (3 volte), braccia-vita-2570, vita-2570, figlio-2575, viso-bimbi-3359, nozze-finestra-2575 (prima dell'ultimo ritocco alla mano dello sposo), mappa-unica, test:logic 81/0.
+- **Non girati:** gate completo, partita-vera, sentinelle. Nota: il braccio rosso di memoria-2570 e' cieco (non controllato sulla base).
+
+## Giro 3387 · PO-3614 — Le mani del fisioterapista toccano la gamba
+
+- **Censimento:** 60 scene, ogni mano con un oggetto vicino al palmo, distanza delle punte dall'oggetto. Prese a posto quasi ovunque; foto di squadra riguardata da vicino, a posto. Difetto vero solo in fisioterapia.
+- **Difetto (misura):** punte a 4,1-6,9 cm dalla gamba, polsi a 2 cm uno dall'altro (una manica dentro l'altra), i due cavi dello stimolatore attraversavano la coscia del fisioterapista.
+- **Correzione (src/16, `_g3387`, rosso `__CPM_NO_G3387`):** ogni mano cerca una volta la posa su fascia e calza vere (`_posa3358`, che ora sa lavorare anche con un corpo girato: `gira`), le mani stanno ai due capi della fascia, gli elettrodi sul lato interno, i cavi scendono dietro la gamba, passano a terra sotto il lettino e risalgono allo strumento.
+- **Dopo:** in ogni mano almeno due punte entro 2 cm (di solito tre), polsi a 9,2-9,7 cm, nessun punto dei cavi nel corpo.
+- **Guardiano:** `npm run fisio-tocca-3387` (verde e rosso, 45 s).
+- **Girati verdi:** fisio-mani-2627, fisio-mani-3146, fisio-fianco-3362, fisio-schiena-2836, spalla-fisio-3315, fascia-2441, infermeria-1018, infermeria-pelle-2506, abbraccio-mano-3358, bouquet-3386, figlio-2575, braccia-sempre-3199 (parte scene), mappa-unica, test:logic 81/0.
+- **Rosso al limite:** infermeria-1753, controllo «lastra» (soglia 1,3): qui 1,29 e poi 1,65 nella ripetizione; su una versione precedente 1,30. Balla sulla soglia, la lastra al muro non e' stata toccata.
+- **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3388 · PO-3615 — La mano sul manico della valigia (ultimo giorno di mercato)
+- Difetto: nell'atto «Parto» il manico passava attraverso le dita (dito piu' vicino a 3-7 mm dall'asse, raggio 13 mm), il pollice stava aperto a 72 mm; sotto la valigia nessuna ombra. La scena non era nel censimento delle 60 (si apre dalla notte del mercato).
+- Correzione (src/16): `_manico3388` usa la presa vera (`_impugna1711` + `_pugno2048`), gira la mano attorno al manico per tenere il polso piu' dritto e posa il pollice senza farlo entrare; si calcola una volta alla posa. Il corpo della valigia e' 2,5 cm piu' basso sotto il manico per far posto alle dita. Ombra morbida a terra.
+- Misure dopo: dita a 20-24 mm dall'asse, polso 49 gradi. Rosso `__CPM_NO_G3388`: cinque dita fuori misura, niente ombra.
+- Verdi: valigia-presa-3388, mercato-2805, notte-2804, piedi-notte-2877, mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle.
+- Guardati senza trovare difetti: felpe dei tifosi della parata (la fascia ondula di 1 cm nella posa), primi secondi della parata (il nero e' il velo di caricamento, nel gioco coperto dalla schermata d'attesa).
