@@ -1162,3 +1162,9 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - `ritiro-1182` rosso anche sulla base (160 chiamate contro 147): i due bracci leggevano istanti diversi della ripresa. Nello stesso istante 185 contro 180. Ora si confronta il picco della finestra: 186 contro 181, verde 3 volte su 3. Stessa correzione in `ritiro-1774` (186 contro 184). Soglie invariate.
 - Lo sprint del preparatore riguardato in fotogrammi: piedi credibili, non toccato.
 - Giocati: alberi-terra-3340, staff-2576, corsa-sguardo-3339, ritiro-1774, 1182, 518, 968, 1029, 1911, passo-ritiro-2834, mappa-unica, test:logic 81/0. NON giocati: gate completo, partita-vera, catena delle sentinelle.
+
+## Giro 3355 · PO-3582 — Drone del preparatore con le eliche staccate; censimento degli oggetti sospesi
+- Censimento: 60 scene, ogni pezzo di ogni oggetto fermo; sono «sospesi» i gruppi di pezzi che non toccano terra, un muro, un altro oggetto o un corpo (scatole con 3 cm di margine, quindi per difetto). I sospetti sono stati guardati: quadri, pannelli, lampade, uccelli, sciarpe alzate e paracadute sono giusti. Parata nera per 5 s nella sonda = schermata di attesa presente nella pagina: giusta.
+- Difetto vero: drone del campo di livello 3 (`AMB2576.trainer`), segno sbagliato nella rotazione dei bracci: stavano di traverso e i quattro motori con le eliche volavano staccati. Rosso `__CPM_NO_G3355`.
+- Guardiano: `alberi-terra-3340` giudica anche il drone (verde 4 motori su 4 attaccati, rosso 0 su 4).
+- NON giocati: gate completo, partita-vera, sentinelle.
