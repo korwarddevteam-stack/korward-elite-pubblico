@@ -1197,3 +1197,15 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Guardiano** `npm run abbraccio-mano-3358` (vita.pallone, estate.vacanza.0, vita.matrimonio; a mano anche beni.casamare), rosso `__CPM_NO_G3358`. Giudica i polpastrelli; la distanza delle nocche è solo stampata. La mano sul figlio è controllata solo in foto.
 **Girati.** abbraccio-mano-3358, braccia-vita-2570, nozze-2922, figlio-2575, mani-attesa-3152, mappa-unica, test:logic 81/0; misura delle braccia su quattro scene senza letture fuori limite. Prima degli ultimi due ritocchi (rotazione con la spalla, limite del polso): estate-2950, estate-2951, omero-2977.
 **Non girati.** Gate completo, partita-vera, sentinelle, braccia-sempre-3199 completo.
+
+## Giro 3359 · PO-3586 — il viso dei bambini da vicino
+
+**Sintomo.** Attorno agli occhi del figlio (6-10 anni) una riga scura sottile, staccata dal viso, visibile di profilo e di fronte. Guardando da vicino anche gli altri: i bambini di scuola e ospedale erano senza sopracciglia e con le labbra del colore della pelle; il figlio aveva le sopracciglia a sagoma di carta (cinque pezzi, bordi netti).
+
+**Causa.** La trama delle ciglia e' nera e piena fuori dal ritaglio; il filtro della trama la prende lungo l'orlo (37,8% dei punti dell'orlo con nero pieno entro un punto). Sopracciglia e labbra: il modello le ha del colore della pelle e il rimedio del 2575 valeva solo per il figlio.
+
+**Correzione** (`src/16`, `_ciglia3359`, `_sopracciglia3359`, `_viso2047`): una volta per modello l'opacita' delle ciglia resta solo dentro il ritaglio stretto di circa 4 punti; tutti i bambini pieni hanno una striscia curva coi peli disegnati, del colore dei capelli (un disegno in piu' per bambino, una trama 256x64 per modello); labbra tinte nella forma del viso. Il bimbo leggero visto da lontano non cambia. Rosso `__CPM_NO_G3359`.
+
+**Guardiano** `npm run viso-bimbi-3359` (ospedale, scuola, primo pallone): orlo scuro 0% contro 37,8%, sopracciglia su tutti e otto i bambini, labbra 12-36% meno verdi della pelle.
+
+**Controlli verdi:** figlio-2575, visi-2047, bimbo-1108, bimbo-1109, bimbi-pelle-1880, bimbi-pronti-3184, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.

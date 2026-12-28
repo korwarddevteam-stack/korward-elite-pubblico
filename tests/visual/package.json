@@ -2676,6 +2676,7 @@
     "parata-cordolo-3356": "node parata-cordolo-3356.mjs",
     "abiti-schiena-3357": "node abiti-schiena-3357.mjs",
     "abbraccio-mano-3358": "node abbraccio-mano-3358.mjs",
+    "viso-bimbi-3359": "node viso-bimbi-3359.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
