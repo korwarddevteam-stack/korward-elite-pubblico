@@ -4,7 +4,7 @@
    almeno 44 e larghe uguali) e fanno quello che dicono. ROSSO CPM_ROSSO=1 (__CPM_NO_G3005). CPM_FOTO=cartella salva le foto. */
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-const ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO || '', cad = [];
+const A_ok = v => /^v\d+\.\d+\.\d+/.test(v), ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO || '', cad = [];
 const j = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1541-sett35.json', import.meta.url))), save = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'career', player: j };
 save.player.coachPactSeason = save.player.season; save.player.tutorialDone = true;
 const srv = await startServer(), b = await launchBrowser();
@@ -21,6 +21,9 @@ for (const [nome, W, H, testo] of [['384x758', 384, 758, ''], ['360x640 testo gr
   await sleep(2600); await page.evaluate(() => window.__CPM_CAREER.dismiss && window.__CPM_CAREER.dismiss()); await sleep(500);
   const foto = async k => { if (FOTO) { fs.mkdirSync(FOTO, { recursive: true }); await page.screenshot({ path: path.join(FOTO, `${W}-${ROSSO ? 'rosso-' : ''}${k}.png`) }); } };
   await foto('adesso');
+  /* [giro 3302] la riga sta in FONDO ad Adesso: si scorre fin li' e si giudica li' (sopra la barra, tasti alti 44, versione scritta) */
+  await page.evaluate(() => { const n = document.querySelector('[data-cpm="servizi3005"]'); if (n) n.scrollIntoView({ block: 'end' }); }); await sleep(400); await foto('adesso-fondo');
+  const ver = await page.evaluate(() => (document.querySelector('[data-cpm="versione3302"]') || {}).innerText || ''); if (!A_ok(ver)) dice('manca la versione in fondo ad Adesso: «' + ver + '»');
   const A = await vista(page, '[data-cpm="servizi3005"] button'), barra = await page.evaluate(() => { const e = document.querySelector('[data-cpm="barra2794"]'); return e ? Math.round(e.getBoundingClientRect().top) : 0; });
   console.log(nome, 'Adesso', JSON.stringify(A), 'barra', barra);
   if (A.map(x => x.t).join('|') !== 'Sostieni il progetto|Problemi e idee') dice('in Adesso mancano i due servizi: ' + (A.map(x => x.t).join('|') || 'nessuno'));
