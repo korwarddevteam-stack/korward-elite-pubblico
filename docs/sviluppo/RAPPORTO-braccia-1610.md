@@ -1109,3 +1109,12 @@ A mezzo braccio, dal lato interno, la manica faceva uno scalino e nella tuta la 
 - Guardiano `npm run mano-coscia-3314` (verde + rosso `__CPM_NO_G3314`).
 - Verdi: mani-cosce-1884, mani-cerchio-3177, mani-alzata-3176, spogliatoio-vicino-3108, panchina-2015, mani-staff-2873, seduti-2902, seduto-1710, mani-2354, riposo-2287, staff-2576, mani-attesa-3152, mani-firma-1882, presidente-2588 (gli ultimi, tranne riposo-2287, prima del solo ritocco al ritiro), mappa-unica, test:logic 81/0.
 - Non girati: gate completo, partita-vera, spogliatoio-854.
+
+## Giro 3315 · PO-3542 — La spalla del fisioterapista
+- Difetto: seduto a massaggiare, la spalla sinistra della maglia usciva a spigolo e la manica le rientrava sotto.
+- Causa: la direzione data al gomito (`polo`, giro 2836) lo spingeva oltre il mezzo del petto. Omero a 133-136 gradi dalla posa di costruzione.
+- Correzione (src/16, `F2607`): gomito davanti al petto e verso il basso, mano alta un poco girata (`giu` -0,15). Omero 104-105, polso entro i limiti dei guardiani gia' esistenti (la prima stesura portava il polso a 70 gradi: bocciata da fisio-mani-2627 e fisio-schiena-2836).
+- Guardiano `npm run spalla-fisio-3315` (verde + rosso `__CPM_NO_G3315`).
+- Verdi: fisio-mani-2627, fisio-schiena-2836, infermeria-1753, mappa-unica, test:logic 81/0; fisio-mani-3146 verde prima dell'ultima taratura del gomito.
+- Braccia rimisurate (braccia-scene-3199) in 56 scene fuori partita: una sola fuori dai limiti del controllo unico, un tifoso della parata (`tifoso2831/1`, gomito destro +27-30 gradi per l'8-17% del tempo, due corse su tre). Scena non toccata dai giri 3311-3315: da correggere a parte.
+- Non girati: gate completo, partita-vera, infermeria-1018/1029/1183.
