@@ -2033,6 +2033,7 @@
     "abiti-3435": "node abiti-3435.mjs && (CPM_ROSSO=1 node abiti-3435.mjs; test $? -eq 1)",
     "ingresso-3283": "node ingresso-3283.mjs && CPM_ROSSO=1 node ingresso-3283.mjs",
     "velo-3318": "node velo-3318.mjs && CPM_ROSSO=1 node velo-3318.mjs",
+    "calze-3319": "node calze-3319.mjs && CPM_ROSSO=1 node calze-3319.mjs",
     "ritmo-3281": "node ritmo-3281.mjs && CPM_ROSSO=1 node ritmo-3281.mjs",
     "crescita-2567": "node crescita-2567.mjs",
     "scalata-2564": "node scalata-2564.mjs",
