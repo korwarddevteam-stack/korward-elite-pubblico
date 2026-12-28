@@ -2453,8 +2453,11 @@ function schedeAttesa241({player,home,away,homeRoster,awayRoster,isMatchHome,clo
   const mio=isMatchHome===false?away:home,loro=isMatchHome===false?home:away;
   const mioXI=isMatchHome===false?awayRoster:homeRoster,loroXI=isMatchHome===false?homeRoster:awayRoster;
   if((clock|0)>0&&score){
-    out.push({t:"La partita al "+(clock|0)+"'",v:nm(home)+" "+(score.home|0)+" - "+(score.away|0)+" "+nm(away)});
-    if(typeof possession==="number")out.push({t:"Possesso palla",v:nm(home)+" "+possession+"% · "+nm(away)+" "+(100-possession)+"%"});
+    /* [giro 3572 PO-3799] `score.home` e `possession` sono della MIA squadra, non di chi gioca in casa: in trasferta il riquadro
+       dopo il gol diceva «Tyneside 1 - 0 Merseyside» col tabellone 0-1. Rosso __CPM_NO_G3572: l'ordine di prima. */
+    const _f72=isMatchHome===false&&!(typeof window!=='undefined'&&window.__CPM_NO_G3572);
+    out.push({t:"La partita al "+(clock|0)+"'",v:nm(home)+" "+((_f72?score.away:score.home)|0)+" - "+((_f72?score.home:score.away)|0)+" "+nm(away)});
+    if(typeof possession==="number")out.push({t:"Possesso palla",v:nm(home)+" "+(_f72?100-possession:possession)+"% · "+nm(away)+" "+(_f72?possession:100-possession)+"%"});
   }
   const _f279=stat279On()?(function(){try{return scegli279(P,opponent||loro,context);}catch(_e){return [];}})():null;
   if(_f279)_f279.forEach(f=>out.push({t:f.t,v:f.v,k:f.k}));/* [giro 56 PO-279] i fatti della carriera vengono prima */
@@ -14691,7 +14694,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   </div>
                 </div>);})()}
               {corpiHold232&&!att196&&!kickoffHold&&!paused&&phase==="playing"&&!vis204&&(attesa241On()?(()=>{/* [giro 20 PO-241] schede vere al posto della scritta tecnica */
-                const _sc=schedeAttesa241({player,home:homeTeamObj,away:awayTeamObj,homeRoster,awayRoster,isMatchHome,clock,score,possession,opponent,context});
+                let _ps72=possession;if(!(typeof window!=='undefined'&&window.__CPM_NO_G3572))try{const _T=motoreRef.current&&motoreRef.current.tabellino?motoreRef.current.tabellino():null;const _v=_T&&_T.home&&_T.away?latiTabellino10(_T,isMatchHome).mine.possesso:null;_ps72=typeof _v==="number"?_v:null;}catch(_e){}/* [giro 3572] il possesso delle statistiche qui sopra, non quello interno che guida il ritmo (80% contro 54%) */
+                const _sc=schedeAttesa241({player,home:homeTeamObj,away:awayTeamObj,homeRoster,awayRoster,isMatchHome,clock,score,possession:_ps72,opponent,context});
                 if(!_sc.length)return null;const _x=_sc[att241%_sc.length];
                 return(<div data-cpm="attesa241" style={{position:"absolute",top:"36%",left:"50%",transform:"translate(-50%,-50%)",minWidth:200,zIndex:39,background:"rgba(5,8,20,0.82)",border:"1px solid rgba(255,255,255,0.14)",borderRadius:RAD.md,padding:"6px 14px",maxWidth:"calc(100% - 32px)",textAlign:"center",pointerEvents:"none"}}>
                   <div style={{fontSize:FS.caption,color:"rgba(255,255,255,0.6)",letterSpacing:0.4,overflowWrap:"anywhere"}}>{_x.t}</div>
