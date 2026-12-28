@@ -869,7 +869,7 @@ function Privacy134({onClose}){
 }
 /* [giro 3410 · PO-3637] la lingua: due tasti, si riparte da dove si era (il salvataggio e' lo stesso nelle due lingue) */
 function Lingua3410(){
-  const l=window.__CPM_LANG||"it",vai=v=>{if(v===l)return;try{localStorage.setItem("cpm-lang",v);}catch(_e){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
+  const l=window.__CPM_LANG||"it",vai=v=>{if(v===l)return;try{localStorage.setItem("cpm-lingua",v);}catch(_e){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const c=<div role="radiogroup" aria-label="Lingua" data-cpm="lingua3410" style={{display:"flex",gap:6}}>
     {[["it","Italiano"],["en","English"]].map(([v,t])=><button key={v} role="radio" aria-checked={l===v} data-senza-lingua="1" onClick={()=>vai(v)} className="cpm-press cpm-t40"
       style={{flex:"1 1 0",minWidth:0,minHeight:44,borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,background:l===v?TINTE.testo:TINTE.tasto,color:l===v?TINTE.bg:TINTE.testo,border:"1px solid "+(l===v?TINTE.testo:TINTE.bordo)}}>{t}</button>)}

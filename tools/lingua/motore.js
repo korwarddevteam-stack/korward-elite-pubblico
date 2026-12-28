@@ -3,12 +3,14 @@
    (React.createElement sugli elementi veri, canvas, innerHTML/textContent scritti a mano) e chi rilegge il testo dal DOM
    riceve l'italiano di partenza. Generato in assets/lingua/en.js da tools/lingua-build.mjs: non modificare quello. */
 (function(){
-  var W=window,D=W.__CPM_EN||{},ES=Object.create(null),NO=Object.create(null),MI=Object.create(null),IDX=Object.create(null),GEN=[];
+  var W=window,D=W.__CPM_EN||{},ES=Object.create(null),NO=Object.create(null),CAPS=Object.create(null),MI=Object.create(null),IDX=Object.create(null),GEN=[];
   var LET=/\p{L}/u,SLOT=/\{(\w+)\}/g,CORE=/^([^\p{L}\p{N}{]*)([\s\S]*?)([^\p{L}\p{N}}]*)$/u;
   var nucleo=function(s){var m=s.length<4000?CORE.exec(s):null;return m?[m[1],m[2],m[3]]:['',s,''];};
   var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');};
   var parole=function(s){return s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];};
-  (function(){for(var k in D){var v=D[k];
+  /* le frasi con valori entrano due volte: intere e senza i segni ai bordi (il gioco a volte toglie la faccina o aggiunge un punto) */
+  var voci=[];(function(){for(var k in D){voci.push([k,D[k]]);if(/\{\w+\}/.test(k)){var a=nucleo(k),b=nucleo(D[k]);if(a[1]&&b[1]&&(a[0]||a[2]))voci.push([a[1],b[1]]);}}})();
+  (function(){for(var z=0;z<voci.length;z++){var k=voci[z][0],v=voci[z][1];
     if(/\{\w+\}/.test(k)){
       var lit=k.replace(SLOT,'\u0000'),pz=lit.split('\u0000'),best='',n=0;
       pz.forEach(function(p,i){n+=(p.match(/\p{L}/gu)||[]).length;var ws=p.match(/[\p{L}\p{N}]+/gu)||[];ws.forEach(function(w,j){
@@ -17,7 +19,7 @@
       var nomi=[];k.replace(SLOT,function(_,a){nomi.push(a);return '';});
       var o={k:k,v:v,n:n,nomi:nomi,pz:pz,re:null};
       if(n<2)continue;if(best){best=best.toLowerCase();(IDX[best]=IDX[best]||[]).push(o);}else GEN.push(o);
-    }else{ES[k]=v;var a=nucleo(k),b=nucleo(v);if(a[1]&&b[1]){if(!(a[1] in NO))NO[a[1]]=b[1];var l=a[1].toLowerCase();if(!(l in MI))MI[l]=b[1];}}
+    }else{ES[k]=v;var a=nucleo(k),b=nucleo(v);if(a[1]&&b[1]){if(!(a[1] in NO))NO[a[1]]=b[1];var l=a[1].toLowerCase();var cap=a[1].length>1&&a[1]===a[1].toUpperCase();if(!(l in MI)||(CAPS[l]&&!cap)){MI[l]=cap?b[1].toLowerCase():b[1];CAPS[l]=cap;}}}
   }})();
   /* parole che nel dizionario stanno solo dalla parte italiana: quante ne restano in una frase tradotta dice quanto la traduzione e' riuscita */
   var ITA=Object.create(null);
@@ -26,12 +28,13 @@
   var resti=function(s){var n=0;(s.match(/[a-zà-ùA-ZÀ-Ù]+/g)||[]).forEach(function(w,i){if(ITA[w]||(i===0&&ITA[w.toLowerCase()]))n++;});return n;};
   var rx=function(o){return o.re||(o.re=new RegExp('^'+o.pz.map(function(x,i){return (i?(/\p{L}$/u.test(o.pz[i-1])||/^\p{L}/u.test(x)?'(\\S*?)':'([\\s\\S]*?)'):'')+esc(x);}).join('')+'$'));};
   var ordinale=function(x){var n=parseInt(x,10);if(isNaN(n))return x;var r=n%100,u=n%10;return n+(r>10&&r<14?'th':u===1?'st':u===2?'nd':u===3?'rd':'th');};
-  var numeri=function(s){if(!/\d/.test(s)||/\bv\s*\d+\.\d{3}\.\d{3}\b/i.test(s)||/^7\.999\.\d{3}$/.test(s.trim()))return s;
+  var numeri=function(s){if(!/\d/.test(s)||/\b(?:v|versione|version)\s*\d+\.\d{3}\.\d{3}\b/i.test(s)||/^7\.999\.\d{3}$/.test(s.trim()))return s;
     return s.replace(/(\d),(\d{1,2})(?![\d,])/g,'$1.$2').replace(/(^|[^\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d.,]\d|\d)/g,function(_,a,b){return a+b.replace(/\./g,',');})
-      .replace(/(\d)\s*mln\b/g,'$1M').replace(/(\d)\s*mila\b/g,'$1k').replace(/(\d+)ª/g,function(_,a){return ordinale(a);});};
+      .replace(/([−-]?)(\d[\d.,]*)(?:\s*(mln|mila|[KM])\b)?\s?€(?!\s?\d)/g,function(_,a,b,c){return a+'€'+b+(c?(c==='mln'?'M':c==='mila'?'K':c):'');}).replace(/(\d)\s*mln\b/g,'$1M').replace(/(\d)\s*mila\b/g,'$1K').replace(/(\d+)ª/g,function(_,a){return ordinale(a);});};
   var maiu=function(s){return s===s.toUpperCase()&&s!==s.toLowerCase();};
   /* «{0|goal|goals}» vuole un numero in quel posto: senza, la frase trovata non e' quella */
-  var conti=function(o,m){var ok=true;o.v.replace(/\{(\w+)\|/g,function(_,a){var c=m[o.nomi.indexOf(a)+1];if(c==null||!/^\W*(\d|un[oa']?\b|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)/i.test(c))ok=false;return '';});return ok;};
+  var conti=function(o,m){var ok=true;o.v.replace(/\{(\w+)\|/g,function(_,a){var c=m[o.nomi.indexOf(a)+1];if(c==null||c.length>16||!/^\W*(\d|un[oa']?\b|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)/i.test(c))ok=false;return '';});
+    o.v.replace(/\{(\w+)#\}/g,function(_,a){var c=m[o.nomi.indexOf(a)+1];if(!/^\D{0,3}\d+\D{0,3}$/.test(c))ok=false;return '';});return ok;};
   var riempi=function(o,m,p){return o.v.replace(/\{(\w+)(?:\|([^{}|]*)\|([^{}|]*))?(#)?\}/g,function(t,a,uno,tanti,ord,off){
     var i=o.nomi.indexOf(a);if(i<0)return t;var c=m[i+1];
     if(uno!==undefined){var q=parseFloat(String(c).replace(',','.'));return (q===1?uno:tanti);}
@@ -39,37 +42,55 @@
   /* un valore puo' arrivare con la sua preposizione italiana («al Milan», «del Milan»): in inglese la mette la frase se ce l'ha gia', altrimenti si traduce */
   var PREP=/^(?:(a|al|allo|alla|ai|agli|alle|di|del|dello|della|dei|degli|delle|da|dal|dallo|dalla|dai|dagli|dalle|in|nel|nello|nella|nei|negli|nelle|su|sul|sullo|sulla|con|col|contro|per|il|lo|la|i|gli|le) |(all|dell|dall|nell|sull|l)['’])(?=.)/i;
   var PEN={a:'to',d:'of',D:'from',n:'in',s:'on',c:'with',k:'against',p:'for',l:''};
-  var valore=function(c,prima,p){if(c in ES)return ES[c];var m=PREP.exec(c);if(!m)return tr(c,p+1);
+  var valore=function(c,prima,p){if(c==='Rosa')return c;if(c in ES)return ES[c];var m=PREP.exec(c);if(!m)return tr(c,p+1);
     var t=c.trim();if(modelli(t,p+1,true)!=null)return tr(c,p+1);
     var w=(m[1]||m[2]).toLowerCase(),q=/^(il|lo|la|i|gli|le|l)$/.test(w)?'l':/^da/.test(w)?'D':w==='contro'?'k':w==='in'?'n':w[0],r=tr(c.slice(m[0].length),p+1);
     var x=PEN[q];if(!x||/\b(to|at|of|from|in|by|for|against|with|the|on|off|into|beat|face|facing|over|join|joining|leave|leaving|than)\s+(the\s+)?$/i.test(prima))return r;return x+' '+r;};
-  var modelli=function(s,p,deboli){var c=GEN.slice(),visti={};parole(s).forEach(function(w){if(!visti[w]&&IDX[w]){visti[w]=1;c=c.concat(IDX[w]);}});
+  var FRASE=/(?<![\s(]\p{Lu}|^\p{Lu})[.!?…][»”"')]*\s+[^\s\p{Ll}]/u;/* un valore non contiene la fine di una frase */
+  /* una scritta lunghissima non deve fermare il telefono: oltre un tetto di prove ci si accontenta di quel che si e' trovato */
+  var SPESA=0,TETTO=6000;
+  var modelli=function(s,p,deboli){if(SPESA>TETTO)return null;var c=GEN.slice(),visti={};parole(s).forEach(function(w){if(!visti[w]&&IDX[w]){visti[w]=1;c=c.concat(IDX[w]);}});
     c=c.filter(function(o,i){return c.indexOf(o)===i&&(deboli||o.n>8);}).sort(function(a,b){return b.n-a.n;});
-    var best=null,bv=1e9;for(var i=0;i<c.length;i++){var m=rx(c[i]).exec(s);if(!m)continue;if(!conti(c[i],m))continue;var r=riempi(c[i],m,p),v=resti(r);if(v<bv){best=r;bv=v;if(!v)break;}}return best;};
+    var best=null,bv=1e9;for(var i=0;i<c.length;i++){SPESA++;var m=rx(c[i]).exec(s);if(!m||!conti(c[i],m)||(!deboli&&m.slice(1).some(function(x){return x&&FRASE.test(x);})))continue;var r=riempi(c[i],m,p),v=resti(r);if(v<bv){best=r;bv=v;if(!v)break;}}return best;};
   /* si divide dal separatore piu' forte al piu' debole; il punto resta attaccato alla sua frase */
-  var SEP=[/(\n+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
-  var a_pezzi=function(s,sep,p){var q=s.split(sep);if(q.length<3||q.length>80)return null;var ok=false;
-    var r=q.map(function(x,i){if(i%2||!LET.test(x))return x;var y=tr(x,p+1);if(y!==x)ok=true;return y;});return ok?r.join(''):null;};
+  var SEP=[/(\n+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)(?<![\s(]\p{Lu}\.)(?<!^\p{Lu}\.)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
+  /* a pezzi, ma prima si cerca il tratto piu' lungo che nel dizionario sta intero */
+  var INT=new Map();
+  var intero=function(t,p){var c=INT.get(t);if(c!==undefined)return c;c=intero0(t,p);if(INT.size>5000)INT.clear();INT.set(t,c);return c;};
+  var intero0=function(t,p){var n=nucleo(t),x;if(t in ES)return ES[t];if(n[1] in NO)return n[0]+NO[n[1]]+n[2];x=modelli(t,p+1);if(x!=null&&!resti(x))return x;x=modelli(n[1],p+1);return x!=null&&!resti(x)?n[0]+x+n[2]:null;};
+  var a_pezzi=function(s,sep,p){var q=s.split(sep);if(q.length<3||q.length>80)return null;var ok=false,out='',i=0,N=q.length;
+    while(i<N){if(i%2||!LET.test(q[i])){out+=q[i];i++;continue;}
+      var fatto=false;for(var j=Math.min(N-1,i+8);j>i&&N>3;j--){if(j%2||(i===0&&j===N-1))continue;var x=intero(q.slice(i,j+1).join(''),p);if(x!=null){out+=x;i=j+1;ok=fatto=true;break;}}
+      if(fatto)continue;var y=tr(q[i],p+1);if(y!==q[i])ok=true;out+=y;i++;}
+    return ok?out:null;};
+  var troncata=function(s){var m=/^(.{12,}?)\s*(…|\.\.\.)$/.exec(s);if(!m)return null;for(var k in ES)if(k.length>m[1].length&&k.lastIndexOf(m[1],0)===0){var v=ES[k];return v.length>s.length?v.slice(0,s.length-1).trim()+'…':v;}return null;};
   var cerca=function(s,p){
     if(s in ES)return ES[s];
+    var g;if(/^[VNP](?: [VNP])+$/.test(s))return s.replace(/[VNP]/g,function(c){return {V:'W',N:'D',P:'L'}[c];});
+    if(/^\d+V \d+N \d+P$/.test(s))return s.replace('V','W').replace('N','D').replace('P','L');
+    if((g=/^(\d\d) anni$/.exec(s))&&+g[1]>14)return 'aged '+g[1];
+    if((g=/^([^.!?:·]+?)(\s+\d+\s?[-–]\s?\d+\s+)([^.!?:·\d]+)$/.exec(s))&&!/ [a-zà-ù]/.test(s))return tr(g[1],p+1)+g[2]+tr(g[3],p+1);
     var t=s.trim(),pre,post;if(t!==s){pre=s.slice(0,s.indexOf(t));post=s.slice(pre.length+t.length);return pre+tr(t,p)+post;}
     var n=nucleo(s);if(n[1] in NO)return n[0]+NO[n[1]]+n[2];
     var l=n[1].toLowerCase();
-    if(l in MI){var v=MI[l];if(maiu(n[1]))v=n[1].length>1?v.toUpperCase():v;else if(n[1][0]===l[0]&&!/^(I|[A-Z]{2,})\b/.test(v))v=v[0].toLowerCase()+v.slice(1);else v=v[0].toUpperCase()+v.slice(1);return n[0]+v+n[2];}
+    if(l.length>1&&l in MI&&!(n[1].length<5&&maiu(n[1]))){var v=MI[l];if(maiu(n[1]))v=n[1].length>1?v.toUpperCase():v;else if(n[1][0]===l[0]&&!/^(I|[A-Z]{2,})\b/.test(v))v=v[0].toLowerCase()+v.slice(1);else v=v[0].toUpperCase()+v.slice(1);return n[0]+v+n[2];}
     /* si provano le strade in ordine e si tiene quella che lascia meno italiano */
-    var m,best=null,bv=1e9,prova=function(x){if(x==null||bv===0)return;var y=resti(x);if(y<bv){best=x;bv=y;}};
+    var q,m,best=null,bv=1e9,prova=function(x){if(x==null||bv===0)return;var y=resti(x);if(y<bv){best=x;bv=y;}};
     prova(modelli(s,p));
+    if(bv&&!resti(s)&&/\p{L}+[ ,.'’]+\p{L}+[ ,.'’]+\p{L}+/u.test(s)&&!/[ìòù]|\b(di|il|per|con|del|la|un|una|le|gli|al|alla|dal|nel|su)\b/i.test(s))return best;/* gia' in inglese */
     if(bv&&(n[0]||n[2])){m=modelli(n[1],p);if(m!=null)prova(n[0]+m+n[2]);var u=/^[.!?…]+/.exec(n[2]);if(bv&&u){m=modelli(n[1]+u[0],p);if(m!=null)prova(n[0]+m+n[2].slice(u[0].length));}}
     if(p>7){prova(modelli(s,p,true));return best;}
-    var q=/^(\d[\d.,]*\s+)(\p{L}.*)$/u.exec(s);if(bv&&q&&!PREP.test(q[2])){m=tr(q[2],p+1);if(m!==q[2])prova(q[1]+m);}
+    prova(troncata(s));q=/^(.*\p{L})(\s+[+−-]?\d[\d.,%]*)$/u.exec(s);if(bv&&q){m=tr(q[1],p+1);if(m!==q[1])prova(m+q[2]);}
+    q=/^(\d[\d.,]*\s+)(\p{L}.*)$/u.exec(s);if(bv&&q&&!PREP.test(q[2])&&!maiu(q[2])){m=tr(q[2],p+1);if(q[1].trim()==='1')m=m.replace(/^(goal|assist|point|match|win|draw|defeat|week|season|cap|app|appearance|shot|save|foul|corner)(?:e?s)\b/i,'$1');if(m!==q[2])prova(q[1]+m);}
     for(var i=0;i<SEP.length&&bv;i++)prova(a_pezzi(s,SEP[i],p));
     if(bv)prova(modelli(s,p,true));
+    if(bv&&(n[0]||n[2])){m=modelli(n[1],p,true);if(m!=null)prova(n[0]+m+n[2]);}
     return best;
   };
   var MEM=new Map(),REV=new Map();
   function tr(s,p){
     if(typeof s!=='string'||!s)return s;var c=MEM.get(s);if(c!==undefined)return c;
-    p=p||0;var r;if(!LET.test(s))r=numeri(s);else{r=cerca(s,p);if(r==null)r=s;r=numeri(r);}
+    p=p||0;if(!p)SPESA=0;var r;if(!LET.test(s))r=numeri(s);else{r=cerca(s,p);if(r==null)r=s;r=numeri(r);if(r!==s)r=r.replace(/«\s*/g,'“').replace(/\s*»/g,'”');}
     if(MEM.size>20000)MEM.clear();MEM.set(s,r);
     if(r!==s){if(REV.size>40000)REV.clear();var a=s.trim(),b=r.trim();if(!REV.has(b))REV.set(b,a);var x=nucleo(b)[1],y=nucleo(a)[1];if(x&&!REV.has(x))REV.set(x,y);
       if(!MEM.has(r))MEM.set(r,r);}
@@ -114,6 +135,7 @@
     var fuori=function(e){var g=e.nodeName;return g==='STYLE'||g==='SCRIPT'||g==='TEXTAREA';};
     Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:true,get:function(){if(this.nodeType!==1||fuori(this))return dT.get.call(this);var s='';testi(this,function(x){s+=indietro(x);});return s;},
       set:function(v){dT.set.call(this,this.nodeType===1&&typeof v==='string'&&!fuori(this)?tr(v):v);}});
+    var dV=Object.getOwnPropertyDescriptor(Node.prototype,'nodeValue');Object.defineProperty(Node.prototype,'nodeValue',{configurable:true,enumerable:true,get:dV.get,set:function(v){dV.set.call(this,typeof v==='string'&&v.length>1&&!(this.parentNode&&fuori(this.parentNode))?tr(v):v);}});
     Object.defineProperty(HTMLElement.prototype,'innerText',{configurable:true,enumerable:true,get:function(){var s=dI.get.call(this);if(!LET.test(s))return s;testi(this,function(x){var a=x.trim(),b=a&&indietro(a);if(b&&b!==a){if(s.indexOf(a)>=0)s=s.replace(a,function(){return b;});else if(s.indexOf(a.toUpperCase())>=0)s=s.replace(a.toUpperCase(),function(){return b.toUpperCase();});}});return s;},
       set:function(v){dI.set.call(this,typeof v==='string'?tr(v):v);}});
     Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,enumerable:true,get:dH.get,set:function(v){dH.set.call(this,fuori(this)?v:html(v));}});
