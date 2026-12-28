@@ -20148,6 +20148,19 @@ function invitatiNozze3273(p){const F=(n,t)=>{try{const f=aspettoFigurina225(n,t
 function scaldaNozze3273(p){try{if(!p||!_g3273()||typeof voltiPronti225!=='function')return null;const L=invitatiNozze3273(p);
   try{window.__CPM_G3273={L:L.map(x=>typeof x==='string'?x:(x.nome||x.file||'?')),t:performance.now()};}catch(_e){}
   return voltiPronti225(8000,false).then(()=>{preparaTeste502(L);return L;}).catch(()=>null);}catch(_e){return null;}}
+/* [giro 3436 · PO-3663, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] GLI ABITI DELLE PERSONE CHE INCONTRI SONO GIA' DIPINTI. Dalla Home, uno alla volta e
+   nel processo a parte del 3435 (la pagina non se ne accorge), si preparano gli abiti dei colori del tuo club: preparatore, medico, assistente, analista, mentale, il presidente alla
+   firma, i sei tifosi, e quelli del matrimonio mentre la scelta e' in Home. Restano sul telefono: si fa una volta sola per club. Chi cambia un abito qui sotto lo cambia anche
+   nella sua scena (se non combacia la scena lo chiede come prima, e abiti-3435 diventa rosso). Rosso __CPM_NO_G3436. Testimone __CPM_G3436 {elenco, chiesti} */
+function abitiNozze3436(){const a=(c,cr)=>({stile:'giacca',shirt:c,c2:c,pantaloni:c,camicia:'#fbfbf8',cravatta:cr,scarpe:'#14110f'});return [a('#1c2a4a','#e9e4da'),a('#5b6472','#c2525c'),a('#7a5a44','#d9b25a'),a('#3f5b4c','#8fb0cf'),a('#4a4f5a','#b98b3a')];}
+function abitiClub3436(club){const casa=(club&&club.c)||'#6c1f2e',due=(club&&club.c2)||'#f5f5f5',L=[{stile:'polo',shirt:casa,c2:due,pantaloni:'#1c2433',scarpe:'#e9ecef'},{stile:'polo',shirt:casa,c2:due,camicia:'#e8e6df',pantaloni:'#1c2433',scarpe:'#e9ecef'},{stile:'polo',cura:1,shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'},{stile:'felpa',shirt:casa,c2:due,camicia:'#eef1f4',pantaloni:'#1c2433',scarpe:'#e9ecef'},
+    {stile:'polo',shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'},{stile:'giacca',shirt:'#6a5647',camicia:'#f3f1ea',pantaloni:'#2a3038',scarpe:'#2a2019'},{stile:'felpa',shirt:'#6d7f74',c2:'#56665d',camicia:'#e8e6df',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}];
+  try{L.push(kitPres1902(casa,due));for(let i=0;i<6;i++)L.push(abitoTifoso1902(i,casa,due));}catch(_e){}return L;}
+let _GIRO3436=0;function fermaAbiti3436(){_GIRO3436++;}
+function scaldaAbiti3436(elenco){try{if(window.__CPM_NO_G3436||!_g3034()||!_g3435()||window.__CPM_GLB===false||!elenco||!elenco.length)return null;const io=++_GIRO3436,vivo=()=>io===_GIRO3436&&!document.hidden,W=window.__CPM_G3436=window.__CPM_G3436||{elenco:0,chiesti:0,fine:0};
+  return _apri3034().then(()=>vivo()?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):null).then(async pkg=>{if(!pkg)return 0;let g=null;pkg.scene.traverse(o=>{if(g||!o.isMesh||!o.material)return;if((Array.isArray(o.material)?o.material:[o.material]).some(m=>m&&m.name==='HyperShirt'))g=o.geometry;});if(!g)return 0;g=_ORIG2014.get(g)||g;W.elenco=elenco.length;let n=0;
+    for(const a of elenco){if(!vivo()||!_g3435())break;const C=coloriAbito573('tuta',a),k=_chiave3034(C,'tuta',g);if(!k||_M3034.ram.has(k))continue;try{await _dipingi3435(k,C,g);n++;W.chiesti++;}catch(_e){break;}}
+    W.fine++;return n;}).catch(()=>0);}catch(_e){return null;}}
 function famiglia2570(p){const L=(p&&p.life)||{},s=(p&&p.season)||1,st=L.stage||null;let padre=null;try{const d=(typeof padre852==='function')?padre852(p):null;if(d&&d.nome)padre=d;}catch(_e){}
   return {compagna:(st==='coppia'||st==='sposato'||st==='genitore')&&L.name?L.name:null,sposati:st==='sposato'||st==='genitore',figlio:st==='genitore'?{anni:Math.max(0,s-((L.since&&L.since.s)||s))}:null,padre};}
 /* braccio a due ossa per scheletri qualunque (attori Rocketbox): spalla-gomito-polso al punto W, gomito verso il polo */
