@@ -2688,6 +2688,12 @@ const _MASC240={u:{value:null},stato:0,cap:null};
    ritratto, due in fila nello stesso compito delle Formazioni a CPU x4, e il tocco su «Ingresso in campo» aspettava). Maschera identica (impronta dei
    pixel uguale nei due bracci). Se fetch o la decodifica falliscono, si torna all'<img>. Rosso __CPM_NO_G1551: <img> come prima. */
 function _g1551(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1551);}catch(_e){return true;}}
+/* [giro 3399 · PO-3626, Antonio 28/12 «ottimizzazione delle scene 3D perche' il caricamento e' molto lento»] LA PRIMA SCENA SCARICAVA 5 MB IN PIU'.
+   La maschera qui sotto (256x256, dove stanno i capelli) nasce dal confronto di due ritratti. Se il menu non li aveva gia' presi, e dal giro 233 non li prende piu',
+   si scaricavano i due PNG originali (2,5 MB l'uno) invece dei webp da 0,2 MB che usa tutto il resto del gioco: piu' di meta' del peso della prima scena, davanti
+   ai corpi e ai volti. Ora i webp. Rosso window.__CPM_NO_G3399, guardiano capelli-leggeri-3399. */
+function _g3399(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3399);}catch(_e){return true;}}
+function _url3399(v){return _g3399()&&typeof urlTesta233==='function'?urlTesta233(v):'./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';}
 function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);t.needsUpdate=true;_MASC240.u.value=t;}
   if(_MASC240.stato||typeof document==='undefined')return _MASC240.u;_MASC240.stato=1;
   const fai=(a,b)=>{try{const N=256,mk=im=>{const c=document.createElement('canvas');c.width=N;c.height=N;const _bm=typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap,g=c.getContext('2d',_bm?{willReadFrequently:true}:undefined);if(_bm)g.imageSmoothingQuality='medium';/* [giro 1551] dal ritratto decodificato a parte: tela «da leggere» (niente attesa della scheda grafica in getImageData, misurato su Chrome 161) e riduzione 'medium', che rende la stessa maschera dell'<img> su Chrome 158 (0 byte diversi su 262.144) */g.drawImage(im,0,0,N,N);return g.getImageData(0,0,N,N).data;};
@@ -2701,9 +2707,9 @@ function _maschera240(){try{const T=THREE;if(!_MASC240.u.value){const t=new T.Da
       const Z=boxa(D,10);for(let j=0;j<Z.length;j++)Z[j]=Z[j]>=0.6?1:0;const Zd=boxa(Z,6);
       for(let i=0,j=0;i<A.length;i+=4,j++){const v=(D[j]&&Zd[j]>0)?0:255;if(!v)cap++;O.data[i]=O.data[i+1]=O.data[i+2]=v;O.data[i+3]=255;}
       g.putImageData(O,0,0);const t=new T.CanvasTexture(cv);t.flipY=false;t.needsUpdate=true;_MASC240.u.value=t;_MASC240.cap=+(cap/(N*N)).toFixed(4);_MASC240.stato=2;}catch(_e){_MASC240.stato=3;}};
-  const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png';});
-  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||('./assets/hair-colors/source-textures/HEAD_hair_'+v+'.png');return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
-  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;});
+  const P=(typeof window!=='undefined'&&window.__CPM_TESTE237)||{},carica=v=>new Promise(res=>{const p=P[v];if(p&&p.complete&&p.naturalWidth>0)return res(p);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=_url3399(v);});
+  const _bm1551=v=>{try{if(_g1551()&&typeof createImageBitmap==='function'&&typeof fetch==='function'){const p=P[v];const u=(p&&(p.currentSrc||p.src))||_url3399(v);return fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject(0)).then(b=>createImageBitmap(b)).catch(()=>carica(v));}}catch(_e){}return carica(v);};
+  Promise.all([_bm1551('black'),_bm1551('blond')]).then(([a,b])=>{if(a&&b)fai(a,b);else _MASC240.stato=3;if(_g3399())for(const x of [a,b])try{if(x&&x.close)x.close();}catch(_e){}/* due immagini da 16 MB l'una aperte: usate una volta sola */});
   return _MASC240.u;}catch(_e){return _MASC240.u;}}
 /* [giro 276 · riparazione di memoria-275, rosso window.__CPM_NO_G276] LA MASCHERA DEL VISO TRATTENEVA LA PARTITA SMONTATA. Dal giro 240 la
    maschera e' una texture di MODULO (una per pagina) passata allo shader della testa come uniform: il renderer della partita la carica e
@@ -5042,7 +5048,7 @@ function _giro3396(){const Q=_Q3396;while(Q.vivi<4&&Q.coda.length){const e=Q.m.g
 function _avanti3396(n){try{const Q=_Q3396,k=n+'';if(!_g3396()||typeof DecompressionStream==='undefined'||Q.mancano>=3||TESTE470.rit[k]||Q.m.has(k))return;Q.m.forEach((e,q)=>{if(e.t&&Date.now()-e.t>20000)Q.m.delete(q);});/* chi non e' piu' stato vestito (scena chiusa) */if(Q.m.size>=40)return;_byte3396(k);Q.coda.push(k);_giro3396();}catch(_e){}}
 function _g3396(){try{return !(typeof window!=='undefined'&&(window.__CPM_NO_G3396||window.__CPM_X502));}catch(_e){return true;}}
 /* la ricetta: sul banco tutto (codice e interruttori: chi cambia la cottura deve rifare i file), sul sito solo gli interruttori (li' il codice e' minificato) */
-function _ricetta3396(f){const a=String(f).split('.');return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST)?a.join('.'):a.slice(2).join('.');}
+function _ricetta3396(f){const a=String(f).split('.');return (typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_APP2_3039&&!window.__CPM_STORE_BUILD/* [giro 3399] il sito aperto dal banco e' sempre il sito: col codice minificato la ricetta intera non torna mai, e ogni misura dei tempi cuoceva volti che in gioco sono gia' pronti */)?a.join('.'):a.slice(2).join('.');}
 function _pronta3396(n,riga,pelle,tieni){if(!_g3396()||typeof DecompressionStream==='undefined'||typeof createImageBitmap!=='function'||_Q3396.mancano>=3)return Promise.resolve(null);
   const W=window.__CPM_G3396||(window.__CPM_G3396={chieste:0,arrivate:0,no:[]}),no=p=>{W.no.push([n,p]);if(W.no.length>40)W.no.shift();return null;};W.chieste++;
   const e=_byte3396(n);e.via();
@@ -7196,11 +7202,27 @@ function _fuori3256(r,s,c){try{if(!s||!s.isScene||!c||!c.isPerspectiveCamera||r.
    pronto: si spegne solo per la durata del disegno, l'attesa della scena non cambia. La folla non ha un'etichetta (chi240) e resta com'e'. Rosso window.__CPM_NO_G3397,
    guardiano viso-pacchetto-3397. Testimone __CPM_G3397 {spenti}. */
 function _g3397(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3397);}catch(_e){return true;}}
+/* [giro 3398 · PO-3625, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] UNA SCENA CHIUSA LASCIA LA MEMORIA. I testimoni window.__CPM_*
+   tengono i corpi e gli oggetti che descrivono, e un oggetto tiene il suo genitore: basta uno e la scena intera resta viva fino alla prossima dello stesso tipo
+   (parata: circa 8900 oggetti 3D). Quando il disegnatore si chiude, ogni riferimento a un oggetto che sta dentro una SUA scena si toglie dai testimoni; numeri e testi
+   restano, le altre scene non si toccano.  Al banco (?cpmtest=1) i testimoni servono ai controlli e restano. Rosso __CPM_NO_G3398, guardiano memoria-scene-3398. */
+const FUN3398={__CPM_G1020:1,__CPM_AUT2450:1};/* testimoni con dentro una funzione della scena (che si porta dietro tutto): si toglie anche quella. Solo questi: altri __CPM_* hanno funzioni che il gioco chiama */
+function _lascia3398(S){if(!S||!S.size)return 0;let tolti=0,nodi=0;const visti=new Set();const suo=o=>{let q=o;while(q.parent)q=q.parent;return S.has(q);};
+  const ospita=v=>{const P=Object.getPrototypeOf(v);if(P===Object.prototype||P===null||Array.isArray(v)||ArrayBuffer.isView(v))return false;const b=v.isSkeleton?v.bones[0]:v._root;return !!(b&&b.isObject3D&&suo(b));};/* mixer e scheletri: tengono un corpo senza esserlo */
+  const gira=(o,d,nuovo)=>{if(visti.has(o)||nodi++>20000)return;visti.add(o);const arr=Array.isArray(o);if(!arr&&Object.getPrototypeOf(o)!==Object.prototype)return;
+    for(const k of Object.keys(o)){let v;try{const p=Object.getOwnPropertyDescriptor(o,k);if(!p||!('value' in p))continue;v=p.value;}catch(_e){continue;}if(nuovo&&typeof v==='function'){try{o[k]=null;tolti++;}catch(_e){}continue;}if(!v||typeof v!=='object')continue;
+      if(v.isObject3D){if(suo(v)){try{o[k]=null;tolti++;}catch(_e){}}}else if(ospita(v)){try{o[k]=null;tolti++;}catch(_e){}}else if(d<5)gira(v,d+1,nuovo);}};
+  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]);}catch(_e){}}
+  return tolti;}
+function _g3398(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3398);}catch(_e){return true;}}
 let _N3397=0;
 function _senza3397(av,ruolo,chiave){const u=av.userData;if(chiave==null&&u.senza3397==null)u.senza3397=_N3397++%64;return 'persona3397/'+(ruolo||'-')+'/'+(chiave!=null?chiave:u.senza3397);}
 /* una testa e' del pacchetto finche' il materiale con quel nome non e' uno dei nostri (la trama dei capelli, arrivando tardi, puo' rimetterlo anche a volto gia' pronto) */
 function _pacchetto3397(m){const L=Array.isArray(m.material)?m.material:[m.material];for(const b of L){if(!b)continue;const n=(b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name);if(n==='Material.002'){const f=TESTE470.fatti.get(b);if(!(f&&f.K))return true;}}return false;}
-function _viso3397(r,s){try{if(!s||!s.isScene||!_g3397()||!_g470())return null;let U=r.__v3397;if(!U||U.s!==s)U=r.__v3397={s,k:0,n:-1,L:[],via:[]};
+/* [giro 3468 · PO-3695, rosso __CPM_NO_G3468, guardiano corpi-partita-3468] IN PARTITA IL CORPO SI DISEGNA SEMPRE. La partita non ha il velo che copre l'attesa e negli highlight la
+   preparazione dei volti si ferma apposta (giro 2170): chi aspettava il suo volto restava spento per tutta l'azione. MISURATO: provino, 20 secondi di gol e festa con le sole ombre
+   sul prato, eroe compreso; senza i file dei volti (rete assente) i compagni dell'abbraccio non si vedevano mai. Fuori partita la regola del 3397 resta com'e'. */
+function _viso3397(r,s){try{if(!s||!s.isScene||!_g3397()||!_g470())return null;if(s.userData.partita3468&&!window.__CPM_NO_G3468)return null;let U=r.__v3397;if(!U||U.s!==s)U=r.__v3397={s,k:0,n:-1,L:[],via:[]};
   if(U.n!==_AR1073.n||U.k%60===0){U.n=_AR1073.n;const L=[];s.traverse(o=>{const u=o.userData;if(!u||!u.testa470||!u.chi240)return;const T=[];o.traverse(m=>{if(m.isSkinnedMesh&&(_pacchetto3397(m)||_lod470(m.userData.geo0_470||m.geometry)))T.push(m);});L.push([o,T]);});U.L=L;}U.k++;
   U.via.length=0;for(const e of U.L){const o=e[0],t=o.userData.testa470;if(!t||!o.visible)continue;let q=!t.pronta;if(!q){for(const m of e[1])if(m.visible&&_pacchetto3397(m)){_veste470(o);q=e[1].some(x=>x.visible&&_pacchetto3397(x));break;}}if(q){o.visible=false;U.via.push(o);}}
   if(U.via.length&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const W=window.__CPM_G3397||(window.__CPM_G3397={spenti:0});W.spenti+=U.via.length;}return U.via.length?U:null;}catch(_e){return null;}}
@@ -7210,7 +7232,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
   const W=()=>{try{return window.__CPM_VELO1029||(window.__CPM_VELO1029={velate:0,rivelate:0,tetto:0,msMax:0,frSenza:0});}catch(_e){return {};}};
   const mostra=(tetto)=>{V.fatto=true;try{if(V.attesa&&V.attesa.parentNode)V.attesa.parentNode.removeChild(V.attesa);}catch(_e){}V.attesa=null;if(V.velato){V.velato=false;const s2756=V.s2756;V.s2756=null;_viaSchermo2756(s2756);if(V.conta41){V.conta41=false;if(_VELATI1029===1)_VT1029.ms+=performance.now()-_VT1029.da;_VELATI1029=Math.max(0,_VELATI1029-1);}const c=r.domElement;c.style.transition=s2756?'none':'filter .25s ease-out';/* [giro 2756] la scena entra in dissolvenza da sotto la schermata */c.style.filter='';const w=W();w.rivelate++;if(tetto)w.tetto++;const ms=performance.now()-V.t0;if(ms>w.msMax)w.msMax=Math.round(ms);}};
   if(_g2756())Promise.resolve().then(()=>{if(!V.v2756&&!V.fatto){V.s2756=_schermo2756(r.domElement);if(V.s2756)setTimeout(()=>{if(!V.velato&&V.s2756){_viaSchermo2756(V.s2756);V.s2756=null;}},12000);}});/* [giro 2756] la schermata c'e' da quando nasce la tela, non dal primo disegno */
-  r.render=function(s,c){try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
+  r.render=function(s,c){if(s&&s!==V.u3398&&s.isScene){V.u3398=s;(V.S3398||(V.S3398=new Set())).add(s);}try{if(!V.fatto&&s&&s.isScene&&!s.userData.noVelo1029&&_g1029v()){
       if(!V.velato&&!V.v1343){V.v1343=true;if(_g1343()&&_VP1343.t>0&&performance.now()-_VP1343.t<5000&&typeof window!=='undefined'&&window.__CPM_GLB!==false){_VP1343.t=0;V.a1343=true;}}/* [giro 1343] scena coi corpi: velo dal primo fotogramma */
       if(!V.velato){if(V.a1343||_voltiInArrivo1029(s)){V.v2756=true;V.cam=c;V.velato=true;V.t0=performance.now();V.at41=_attesa3441(r.domElement);if(!V.at41)_conta3441(V);r.domElement.style.filter='brightness(0)';/* nero, non trasparente: a opacita' 0 il browser non compone la tela e la prima resa vera (materiali delle teste) slitta a velo alzato */W().velate++;V.s2756=V.s2756||_schermo2756(r.domElement);V.attesa=_attesa1029(r.domElement,!!V.s2756);if(_g2668()){const iv=setInterval(()=>{if(V.velato&&!r.domElement.isConnected)mostra(false);if(!V.velato)clearInterval(iv);},250);}/* [giro 2668] */if(V.at41)return;}}
       else if(V.velato){if(c===V.cam)_ordina3014(c,s);/* [giro 3014] */if(V.a1343&&!V.c1343&&(V.k%4===0||_g3017()/* [giro 3017] col telefono occupato dai volti i disegni sono rari: il tetto parte dal primo che trova i corpi */)&&_corpiVisti1343(s)){V.c1343=true;V.tc1343=performance.now();}
@@ -7220,7 +7242,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
     if(V.s2756&&!V.velato&&s&&s.isScene){_viaSchermo2756(V.s2756,true);V.s2756=null;}/* [giro 2756] una scena che non si vela si vede dal primo disegno */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
     const _u3397=V.velato?null:_viso3397(r,s),_f1914=_oriz1914(s,c),_n3256=V.fatto?_fuori3256(r,s,c):0;if(_f1914===null&&!_n3256&&!_u3397)return R(s,c);try{return R(s,c);}finally{if(_u3397)for(const o of _u3397.via)o.visible=true;if(_n3256)_dentro3256(r);if(_f1914!==null){c.fov=_f1914;c.updateProjectionMatrix();}}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
-  const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);return D2668.apply(r,arguments);};/* [giro 2668] */
+  const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);const z=D2668.apply(r,arguments);if(_g3398()){r.__v3397=r.__f3256=null;V.cam=null;try{if(V.S3398&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST))_lascia3398(V.S3398);}catch(_e){}V.S3398=V.u3398=null;}return z;};/* [giro 3398] un disegnatore chiuso puo' restare in memoria (lo tiene un materiale comune): non deve tenere la scena *//* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
   const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
@@ -8715,7 +8737,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       try{eg.computeBoundingBox();const bb=eg.boundingBox;window.__CPM_BUS1029={sagoma:true,nascosti:nasc.length,dettaglio:nasc.join(','),ingombro:[bb.min.x,bb.max.x,bb.min.y,bb.max.y,bb.min.z,bb.max.z].map(v=>+v.toFixed(2))};}catch(_e){}
     }catch(_e1029p){try{window.__CPM_BUS1029={errore:String(_e1029p&&_e1029p.message||_e1029p).slice(0,120)};}catch(_e){}}}
     if(_g1755()&&_g705){try{_parata1755({T:THREE,club,scene,worldGrp,bus,homeHex,awayHex,PERIOD,R,road,sigla:String((club&&club.a)||(club&&club.n)||'FC').slice(0,3).toUpperCase()});}catch(_e1755){try{console.warn('parata1755',_e1755);window.__CPM_PAR1755={errore:String(_e1755&&_e1755.message||_e1755)};}catch(_e){}}}
-    if(_g2625()&&_N23&&_g705){try{window.__CPM_BUS2625=_busFesta2625({T:THREE,scene,bus,wheels,awayHex,sigla:String((club&&club.a)||(club&&club.n)||'FC').slice(0,3).toUpperCase()});}catch(_e2625){try{console.warn('bus2625',_e2625&&_e2625.message);}catch(_e){}}}
+    if(_g2625()&&_N23&&_g705){try{const _b2625=_busFesta2625({T:THREE,scene,bus,wheels,awayHex,sigla:String((club&&club.a)||(club&&club.n)||'FC').slice(0,3).toUpperCase()});if(!_g3398()||(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))window.__CPM_BUS2625=_b2625;/* [giro 3398] solo banco: in gioco teneva in memoria la parata chiusa */}catch(_e2625){try{console.warn('bus2625',_e2625&&_e2625.message);}catch(_e){}}}
     scene.add(bus);
     /* [7.429.0 collaudo PO «sul pullman c'e' un trofeo che gira ma non e' lo scudetto vinto»] IL TROFEO
        A PRUA E' QUELLO DELLA COMPETIZIONE: prima girava sempre la coppetta generica. Scudetto = il
@@ -20185,6 +20207,19 @@ function invitatiNozze3273(p){const F=(n,t)=>{try{const f=aspettoFigurina225(n,t
 function scaldaNozze3273(p){try{if(!p||!_g3273()||typeof voltiPronti225!=='function')return null;const L=invitatiNozze3273(p);
   try{window.__CPM_G3273={L:L.map(x=>typeof x==='string'?x:(x.nome||x.file||'?')),t:performance.now()};}catch(_e){}
   return voltiPronti225(8000,false).then(()=>{preparaTeste502(L);return L;}).catch(()=>null);}catch(_e){return null;}}
+/* [giro 3436 · PO-3663, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] GLI ABITI DELLE PERSONE CHE INCONTRI SONO GIA' DIPINTI. Dalla Home, uno alla volta e
+   nel processo a parte del 3435 (la pagina non se ne accorge), si preparano gli abiti dei colori del tuo club: preparatore, medico, assistente, analista, mentale, il presidente alla
+   firma, i sei tifosi, e quelli del matrimonio mentre la scelta e' in Home. Restano sul telefono: si fa una volta sola per club. Chi cambia un abito qui sotto lo cambia anche
+   nella sua scena (se non combacia la scena lo chiede come prima, e abiti-3435 diventa rosso). Rosso __CPM_NO_G3436. Testimone __CPM_G3436 {elenco, chiesti} */
+function abitiNozze3436(){const a=(c,cr)=>({stile:'giacca',shirt:c,c2:c,pantaloni:c,camicia:'#fbfbf8',cravatta:cr,scarpe:'#14110f'});return [a('#1c2a4a','#e9e4da'),a('#5b6472','#c2525c'),a('#7a5a44','#d9b25a'),a('#3f5b4c','#8fb0cf'),a('#4a4f5a','#b98b3a')];}
+function abitiClub3436(club){const casa=(club&&club.c)||'#6c1f2e',due=(club&&club.c2)||'#f5f5f5',L=[{stile:'polo',shirt:casa,c2:due,pantaloni:'#1c2433',scarpe:'#e9ecef'},{stile:'polo',shirt:casa,c2:due,camicia:'#e8e6df',pantaloni:'#1c2433',scarpe:'#e9ecef'},{stile:'polo',cura:1,shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'},{stile:'felpa',shirt:casa,c2:due,camicia:'#eef1f4',pantaloni:'#1c2433',scarpe:'#e9ecef'},
+    {stile:'polo',shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'},{stile:'giacca',shirt:'#6a5647',camicia:'#f3f1ea',pantaloni:'#2a3038',scarpe:'#2a2019'},{stile:'felpa',shirt:'#6d7f74',c2:'#56665d',camicia:'#e8e6df',pantaloni:'#3a3f49',scarpe:'#2a2622'},{stile:'camice',shirt:'#f1f4f7',camicia:'#a9c8e6',pantaloni:'#2b3a52',scarpe:'#e9ecef'}];
+  try{L.push(kitPres1902(casa,due));for(let i=0;i<6;i++)L.push(abitoTifoso1902(i,casa,due));}catch(_e){}return L;}
+let _GIRO3436=0;function fermaAbiti3436(){_GIRO3436++;}
+function scaldaAbiti3436(elenco){try{if(window.__CPM_NO_G3436||!_g3034()||!_g3435()||window.__CPM_GLB===false||!elenco||!elenco.length)return null;const io=++_GIRO3436,vivo=()=>io===_GIRO3436&&!document.hidden,W=window.__CPM_G3436=window.__CPM_G3436||{elenco:0,chiesti:0,fine:0};
+  return _apri3034().then(()=>vivo()?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):null).then(async pkg=>{if(!pkg)return 0;let g=null;pkg.scene.traverse(o=>{if(g||!o.isMesh||!o.material)return;if((Array.isArray(o.material)?o.material:[o.material]).some(m=>m&&m.name==='HyperShirt'))g=o.geometry;});if(!g)return 0;g=_ORIG2014.get(g)||g;W.elenco=elenco.length;let n=0;
+    for(const a of elenco){if(!vivo()||!_g3435())break;const C=coloriAbito573('tuta',a),k=_chiave3034(C,'tuta',g);if(!k||_M3034.ram.has(k))continue;try{await _dipingi3435(k,C,g);n++;W.chiesti++;}catch(_e){break;}}
+    W.fine++;return n;}).catch(()=>0);}catch(_e){return null;}}
 function famiglia2570(p){const L=(p&&p.life)||{},s=(p&&p.season)||1,st=L.stage||null;let padre=null;try{const d=(typeof padre852==='function')?padre852(p):null;if(d&&d.nome)padre=d;}catch(_e){}
   return {compagna:(st==='coppia'||st==='sposato'||st==='genitore')&&L.name?L.name:null,sposati:st==='sposato'||st==='genitore',figlio:st==='genitore'?{anni:Math.max(0,s-((L.since&&L.since.s)||s))}:null,padre};}
 /* braccio a due ossa per scheletri qualunque (attori Rocketbox): spalla-gomito-polso al punto W, gomito verso il polo */

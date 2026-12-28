@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.791",
-  "precedente": "7.999.790",
-  "quando": "2026-12-28T13:30:00Z",
+  "versione": "7.999.793",
+  "precedente": "7.999.792",
+  "quando": "2026-12-28T15:10:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "Nelle scene 3D i volti arrivano già pronti (1000 file, il sito cresce di 80 MB) e nessun personaggio ha più il viso predefinito (giri 3396-3397); dopo una finta persa l'eroe torna subito sul pallone e insegue, e dopo un contrasto vinto non resta più sul bordo dello schermo (giri 3420-3421); sui bambini applausi veri, maniche corte sopra il gomito e strisce nitide (giri 3408-3409, 3425-3426); sul cross da lontano l'eroe colpisce di testa quando il pallone arriva",
+  "nota": "In partita i giocatori si vedono sempre, anche se il volto non è ancora pronto (giro 3468); l'avversario non scatta più al via dell'esito e a fine azione nessun corpo salta (giro 3432); nell'abbraccio del compagno dopo il gol gomiti piegati e mani ai fianchi (giro 3429)",
   "data": "2026-12-21T12:10:00Z"
 }

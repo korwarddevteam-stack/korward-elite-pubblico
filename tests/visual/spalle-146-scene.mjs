@@ -151,8 +151,8 @@ export async function scenaPanchina(browser, port, vp, rosso, tag) {
     while (Date.now() - t0 < 60000 && k < 16) { await sleep(120);/* [giro 1715] fitto: da fermo l'eroe sta meno di un secondo di scena */ if (!(await page.evaluate(() => { const g = window.__CPM_G127 ? window.__CPM_G127() : null; return g && g.se >= 0; }))) break;
       const r = await page.evaluate(() => { const L = (window.__CPM_CORPI146 && window.__CPM_CORPI146()) || []; const out = [];
         L.filter(a => a.panca).slice(0, 6).forEach((a, i) => out.push({ chi: 'panca' + i, ...window.__misura146(a.v) }));
-        const e = L.find(a => a.eroe); if (e) out.push({ chi: 'eroe', se: window.__CPM_G127().se, ...window.__misura146(e.v) }); return out; });
-      S.push(...r.map(x => ({ ...x, fase: 'panca' + k }))); if (k === 1) { await foto(page, `${tag}-panchina`); await provino(page, "(((window.__CPM_CORPI146()||[]).find(a=>a.panca))||((window.__CPM_CORPI146()||[]).find(a=>a.eroe))||{}).v", `${tag}-panchina`); } k++; }
+        const e = L.find(a => a.eroe); if (e) out.push({ chi: 'eroe', se: window.__CPM_G127().se, px: +e.v.getWorldPosition(new THREE.Vector3()).x.toFixed(3), pz: +e.v.getWorldPosition(new THREE.Vector3()).z.toFixed(3), ...window.__misura146(e.v) }); return out; });
+      S.push(...r.map(x => ({ ...x, fase: 'panca' + k }))); if (k === 8/* [giro 3428] le foto dopo: a k 1 fermavano la misura per mezzo secondo di scena, proprio quando l'eroe e' ancora fermo */) { await foto(page, `${tag}-panchina`); await provino(page, "(((window.__CPM_CORPI146()||[]).find(a=>a.panca))||((window.__CPM_CORPI146()||[]).find(a=>a.eroe))||{}).v", `${tag}-panchina`); } k++; }
   } catch (e) { S.push({ errore: 'panchina: ' + String(e.message || e).slice(0, 140) }); }
   await page._ctx.close(); return S.map(x => ({ scena: 'panchina', ...x }));
 }
