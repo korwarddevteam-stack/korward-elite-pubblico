@@ -21,3 +21,5 @@
 | marcatore-325 | nelle partite 0 e 6 il braccio rosso601b non perdeva più nessuna riga | partite 2, 11 e 12 (misurato: 2 righe perse) |
 
 Verdi in locale: volo-fuori-1624, punizione-62, punizione-926, punizione-1129, tiro-eroe-644, addosso-668, allungo-629, portiere-715, marcatore-325 (rosso601b).
+
+Gate completo dopo l'unione con la 785: PASS, fingerprint 00001505. mappa-unica e righe-perse-3321 verdi. Corsa GitHub 52229687513 (24 controlli) ancora in corsa alla consegna.
