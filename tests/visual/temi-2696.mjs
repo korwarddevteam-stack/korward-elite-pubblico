@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const st = [], ok = (n, c, i = '') => st.push([n, !!c, i]);
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8');
 const guai = []; let peso = 0;
-for (const k of TEMI) for (const e of ['ogg', 'mp3']) {
+for (const k of TEMI.map(k => k === 'sconfitta' ? 'riscatto' : k)/* [giro 3518] */) for (const e of ['ogg', 'mp3']) {
   const n = `music/temi/2696-${k}.${e}`, r = reg[n], f = path.join(ROOT, 'assets/audio', n), b = fs.existsSync(f) ? fs.statSync(f).size : 0; peso += b;
   if (!r || !b || r.byte[e] !== b) { guai.push(n + ' peso'); continue; }
   const s = r.sorgente || {}; if (r.cc0 !== true || !/^CC0/.test(s.licenza || '') || !/^https:\/\/opengameart\.org\/content\//.test(s.pagina || '') || !s.autore || !/^\d{4}-\d\d-\d\d$/.test(s.letta || '') || !/^[0-9a-f]{64}$/.test(s.sha256 || '')) guai.push(n + ' licenza');

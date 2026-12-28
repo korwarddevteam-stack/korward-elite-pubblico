@@ -67,12 +67,12 @@ const G = {
   'C1 il colpo esce dal lato del pallone': x => x.sinistra >= 3 && x.destra <= -3,
   'C2 pubblico largo': x => x.letto.cor < 0.8,
   'D temi a turno': x => Object.values(x.temi).every(l => l[0] && l[1] && l[0] !== l[1]),
-  'D2 vigilia: aprono i tamburi': x => x.temi.vigilia[0] === 'vigilia-b' && x.temi.vigilia[1] === 'vigilia-c',
+  'D2 vigilia coi tamburi, diversi da quelli della riunione appena sentita': x => x.temi.vigilia[0] === 'vigilia-c' && x.temi.vigilia[1] === 'vigilia-b',
   'D3 riunione coi tamburi, notte col brano calmo': x => x.riunione === 'vigilia-b' && x.notte === 'vigilia',
 };
 const st = []; for (const [n, f] of Object.entries(G)) { let a = false, c = true; try { a = f(v); } catch (e) { a = false; } try { c = f(r); } catch (_e) { c = false; } st.push([n + ' · verde', a]); st.push([n + ' · il rosso si vede', !c]); }
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8'), guai = [];
-const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia', 'vittoria', 'sconfitta', 'vita'].concat('vigilia-c').flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}${/-/.test(k) ? '' : '-b'}.${e}`))]) {
+const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia-b', 'vigilia-c', 'vittoria-b', 'vita-b', 'riscatto'].flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}.${e}`))]) {
   const q = reg[f], s = q && q.sorgente; if (!q || q.cc0 !== true || !(s ? s.licenza && s.autore : q.licenza && q.generatore) || fs.statSync(path.join(ROOT, 'assets/audio', f)).size !== q.byte[f.slice(-3)]) guai.push(f); else if (/temi/.test(f) && !cred.includes(`«${q.titolo}»`)) guai.push(f + ' crediti'); }
 st.push(['registro e crediti ' + guai.join(), !guai.length]); st.push(['pagine senza errori ' + [...v.errs, ...r.errs].join(), ![...v.errs, ...r.errs].length]);
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r));

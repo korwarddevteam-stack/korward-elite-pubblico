@@ -50,7 +50,7 @@ const MAPPA = [/* [giro 308 PO-527] MAPPA UNICA: una riga per gruppo di file (le
   [/^assets\/(anim-|korward-regular-anims\/|mixamo\/)/, ['clip-180', 'via-ch38-171', 'ingresso-277', 'simula-215', 'avviso3d-209', 'sw-cache-120']],
   [/^assets\/(teste470\/|portraits\/|aspetto\/|avatar-|hero-highlight)/, ['teste-470', 'teste-488', 'teste-496', 'teste-502', 'teste-597', 'teste-624', 'visi-491', 'visi-493', 'volti-507', 'basetta-620', 'pizzetto-667', 'senza-scipy-776', 'ritratto-171-72', 'presentazione-225', 'store-236', 'misura-412', 'misura-433', 'misura-414', 'sw-cache-120']],
   [/^assets\/apertura\//, ['apertura-2995', 'copertina-2996'/* [giro 2996 PO-3223] schermata di caricamento con la copertina */]],/* [giro 2995] il filmato d'apertura */
-  [/^assets\/(audio\/|dicebear)/, ['scene-3513', 'fine-3516', 'musica-2974', 'musica-2562', 'audio-149', 'audio-161', 'audio-161b', 'audio-172', 'brusio-238', 'musica-316', 'musica-menu-429', 'sw-cache-120', 'tamburi-2693','boati-2694','campo-2695', 'temi-2696', 'regia-3493']],
+  [/^assets\/(audio\/|dicebear)/, ['volumi-3517', 'momenti-3519', 'scene-3513', 'fine-3516', 'musica-2974', 'musica-2562', 'audio-149', 'audio-161', 'audio-161b', 'audio-172', 'brusio-238', 'musica-316', 'musica-menu-429', 'sw-cache-120', 'tamburi-2693','boati-2694','campo-2695', 'temi-2696', 'regia-3493']],
   [/^tests\/visual\/festa-larga-3118\.mjs$/, ['festa-larga-3118']],
   [/^tests\/visual\/duello-quadro-3119\.mjs$/, ['duello-quadro-3119']],
   [/^tests\/visual\/ricevente-cross-3121\.mjs$/, ['ricevente-cross-3121']],
