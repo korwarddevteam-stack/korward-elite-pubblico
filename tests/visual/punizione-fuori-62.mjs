@@ -1,36 +1,28 @@
 #!/usr/bin/env node
 /* [7.999.62 guardiano — taccuino PO #78 «punizione fuori: il portiere non si tuffa»] Dal 5.83.0 il portiere non reagiva ai tiri
    fuori, compresa la punizione che esce di poco. Ora sul piazzato vicino ai pali (e sul rigore fuori) si tuffa, corto.
-   VERDE → sulle punizioni «Bordata potente» uscite (percorso vero handleSetPiece, GLB-ON) il portiere monta gk_dive;
-   ROSSO → con __CPM_NO_FKGK62 le stesse uscite non hanno alcun gesto del portiere (il guardiano deve accorgersene).
-   Uso: node punizione-fuori-62.mjs   ·   CPM_ROSSO=1 per il solo braccio rosso. */
-import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
-const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
-async function braccio(rosso) {
-  const page = await b.newPage({ viewport: { width: 412, height: 700 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; if (r) window.__CPM_NO_FKGK62 = 1; }, rosso);
-  await openMatch(page, port, { skipLoadAll: true, name: 'FKW' + (rosso ? 'R' : 'V') }); await sleep(1500);
-  await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
-  const fuori = [];
-  for (let k = 0; k < 16 && fuori.length < 2; k++) {
-    await page.evaluate(() => { window.__CPM_SP3 = []; window.__CPM_GKACT = {}; window.__CPM_FORCE_SIT(13, true); window.__CPM_FROZEN = false; });
-    await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
-    await sleep(600);
-    await page.evaluate(() => window.__CPM_SETPIECE('fk_power'));
-    await sleep(3500);
-    const r = await page.evaluate(() => ({ e: ((window.__CPM_SP3 || []).slice(-1)[0] || {}).dopo, g: (window.__CPM_GKACT || {}).last || null }));
-    if (r.e === 'wide') fuori.push(r.g);
-  }
-  await page.close(); return fuori;
+   [giro 3508] La prova aspettava 3,5 s veri dopo il tocco e sul banco lento leggeva l'esito prima del tiro (dal giro 3211 c'e' la rincorsa):
+   0 punizioni giudicate su 16. Ora due punizioni «Bordata potente» col pulsante vero e l'esito fuori imposto, a tempo di scena (film-1700).
+   VERDE → mentre il pallone e' in volo il portiere si sposta di almeno 0,3 u verso il lato del tiro, in tutte e due le scene;
+   ROSSO → con __CPM_NO_FKGK62 resta fermo (meno di 0,05 u) in tutte e due. Scena senza tiro fuori = non giudicata = rosso.
+   Uso: node punizione-fuori-62.mjs   ·   CPM_SOLO=verde|rosso */
+import { spawn } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
+const GI = ['13', '161'], base = fs.mkdtempSync(path.join(os.tmpdir(), 'pf62-'));
+const gira = rosso => new Promise(ok => { const dir = path.join(base, rosso ? 'r' : 'v');
+  spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: GI.join(), CPM_AZ: '0', CPM_SP: 'fk_power:wide', CPM_OGNI: '0', CPM_SEC: '5', CPM_W: '384', CPM_H: '758', CPM_FLAGS: rosso ? '__CPM_NO_FKGK62' : '' } })
+    .on('close', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(path.join(dir, 'scene.json'))); } catch (e) {}
+      ok(GI.map(gi => { const F = S[gi] || [], b0 = F[0] && F[0].bw, gk = f => (f.corpi || []).find(c => String(c[2]).startsWith('G') && c[0] > 40);
+        const fine = b0 ? F.findIndex(f => f.bw[0] >= 48.5) : -1; /* il pallone arriva al fondo */
+        if (fine < 0 || Math.abs(F[fine].bw[2]) <= 3.7) return { gi, no: 'nessun tiro fuori' };
+        const g0 = gk(F[0]); if (!g0) return { gi, no: 'portiere non letto' };
+        const lato = Math.sign(F[fine].bw[2] - g0[1]); let sp = 0;
+        for (const f of F.slice(0, fine + 1)) { const g = gk(f); if (g) sp = Math.max(sp, (g[1] - g0[1]) * lato); }
+        return { gi, z: F[fine].bw[2], sp }; })); }); });
+let bene = true; const fin = [];
+for (const br of process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso']) {
+  const L = await gira(br === 'rosso'), giud = L.every(o => !o.no);
+  const v = giud && L.every(o => br === 'verde' ? o.sp >= 0.3 : o.sp < 0.05); bene = bene && v;
+  fin.push(`${br.toUpperCase()} ${v ? 'ok' : giud ? 'KO' : 'NON GIUDICATO'}: ` + L.map(o => `gi${o.gi} ` + (o.no || `pallone fuori a z ${o.z.toFixed(1)}, portiere ${o.sp.toFixed(2)} u verso il pallone`)).join(' · '));
 }
-let ok = true;
-if (!process.env.CPM_ROSSO) {
-  const v = await braccio(false);
-  console.log(`VERDE: ${v.length} punizioni fuori · gesti del portiere ${JSON.stringify(v)}`);
-  if (!v.length || v.some(g => g !== 'gk_dive')) { ok = false; console.log('✗ verde fallito'); }
-}
-const r = await braccio(true);
-console.log(`ROSSO (__CPM_NO_FKGK62): ${r.length} punizioni fuori · gesti del portiere ${JSON.stringify(r)}`);
-if (!r.length || r.some(g => g === 'gk_dive')) { ok = false; console.log('✗ il rosso non mostra il difetto: il guardiano sarebbe cieco'); }
-await b.close(); srv.close();
-console.log(ok ? '✅ punizione-fuori-62 verde (e il rosso si vede)' : '❌ punizione-fuori-62 ROSSO'); process.exit(ok ? 0 : 1);
+fs.rmSync(base, { recursive: true, force: true });
+console.log(fin.join('\n')); console.log(bene ? '✅ punizione-fuori-62 verde (e il rosso si vede)' : '❌ punizione-fuori-62 ROSSO'); process.exit(bene ? 0 : 1);

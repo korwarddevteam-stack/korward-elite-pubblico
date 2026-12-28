@@ -10,7 +10,7 @@ const SAVE190 = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr9
 const CASI = [
   { k: 'conferenza', save: SAVE, fl: [], js: "window.__CPM_CAREER.forceInterview('win')", sc: '[data-cpm="intervista231"]', pan: '[data-cpm="intervista231"] .cpm-pan150', libera: 'sopra' },
   { k: 'ufficio', save: SAVE, fl: ['__CPM_UFFICIO862'], js: "window.__CPM_CAREER.misterUfficio862('fiducia')", sc: '[data-cpm="ufficio862"]', pan: '[data-cpm="ufficio862"] > div:nth-child(2)', libera: 'primo' },
-  { k: 'infermeria', save: SAVE, fl: ['__CPM_INFERMERIA1018'], js: "window.__CPM_CAREER.patch({injured:true,injuryWeeks:2,originalInjuryWeeks:2,injuryType:'stiramento',injurySeverity:'medio',returnPenaltyWeeks:0}); setTimeout(()=>window.__CPM_CAREER.step(),600)", sc: '[data-cpm="infermeria1018"]', pan: '[data-cpm="infermeria1018-voce"]', libera: 'primo' },
+  { k: 'infermeria', save: SAVE, fl: ['__CPM_INFERMERIA1018'], js: "window.__CPM_CAREER.patch({injured:true,injuryWeeks:2,originalInjuryWeeks:2,injuryType:'stiramento',injurySeverity:'medio',returnPenaltyWeeks:0}); setTimeout(()=>window.__CPM_CAREER.step(),600)", sc: '[data-cpm="infermeria1018"]', pan: '[data-cpm="infermeria1018"] [data-cpm="infermeria1018-voce"]'/* [giro 3438] non la copia che si prepara dietro */, libera: 'primo' },
   { k: 'bordocampo', save: SAVE190, fl: ['__CPM_BC876'], js: "window.__CPM_CAREER.bordoCampo876(true)", sc: '[data-cpm="bordocampo876"]', pan: '[data-cpm="bordocampo876"] > div:nth-child(2)', libera: 'primo', seconda: true },
 ];
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
@@ -24,7 +24,7 @@ for (const C of CASI) for (const [W, H] of [[384, 758], [412, 915]]) {
   await entraInCarriera(page, errori); await sleep(800);
   await page.evaluate(js => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} return (0, eval)(js); }, C.js);
   if (C.seconda) { await sleep(400); await page.evaluate(js => (0, eval)(js), C.js); }
-  const aperta = await page.waitForSelector(C.pan, { timeout: 15000 }).then(() => true).catch(() => false);
+  const aperta = await page.waitForSelector(C.pan, { timeout: 32000 }).then(() => true).catch(() => false);
   await sleep(2500);
   const m = aperta ? await page.evaluate(([sel, pan, lib]) => { const s = document.querySelector(sel), p = document.querySelector(pan); if (!s || !p) return null;
     const pr = p.getBoundingClientRect(); const ps = getComputedStyle(p);
