@@ -1267,9 +1267,29 @@ function coroPatto872(pp,tipo,r){if(!pp||!/^(home|winning|comeback|derby|pressur
   if(pp.tipo==="contro"&&r<0.45){const C=[frase2945("fischi",pp.nat,U),frase2945("verg",pp.nat,U),frase2945("prom",pp.nat,U)+"!","BUUUUU! "+U+"!"];return C[Math.floor(r*1000)%C.length];}
   return null;}
 try{if(typeof window!=="undefined")window.__CPM_PATTO872={proposta:pattoProposta872,verdetto:pattoVerdetto872,applica:pattoApplica872,partita:pattoInPartita872,coro:coroPatto872,capo:capoCurva872,sconfitta:pattoSconfitta872};}catch(_e){}
+/* [giro 3193 · PO-3420, Antonio 28/12 «è uscito un messaggio uno a zero ma era il gol del 4 a 0»] UNA FRASE CHE NOMINA UN RISULTATO VIENE DAL TABELLONE.
+   MISURATO: «UNO A ZERO!» era uno dei 20 cori del gol, pescato a caso a ogni gol (tolto). Per cronaca, cori, mister e scene la regola e' questa funzione:
+   vero se la frase puo' uscire col punteggio di adesso (h = la squadra dell'eroe). Chi scrive una frase nuova con un risultato, un vantaggio o una rimonta
+   aggiunge qui la sua riga. Rosso __CPM_NO_G3193, guardiano punteggio-3193. */
+const REGOLE3193=[
+  [/uno a zero|\b1 ?- ?0\b/i,(h,a)=>h===1&&a===0||h===0&&a===1],
+  [/sotto di un gol|sotto di uno\b/i,(h,a)=>a-h===1],
+  [/un gol di vantaggio|un gol basta|sfiora il pari\b/i,(h,a)=>h-a===1],
+  [/due gol di vantaggio/i,(h,a)=>h-a===2],
+  [/ricerca del pareggio|serve il pareggio|il pareggio è lì|rimette in piedi|un gol e torniamo|un gol per rientrarci|rimonta è (iniziata|viva)|la riapriamo/i,(h,a)=>a-h===1],
+  [/rimonta è (iniziata|viva)/i,(h)=>h>=1],
+  [/sblocc|manca solo la rete/i,(h,a)=>h===0&&a===0],
+  [/sfiora il vantaggio|gol partita|sul pari\b|pareggio va difeso/i,(h,a)=>h===a],
+  [/(siamo|avanti) in vantaggio|si difende il vantaggio|gestire il vantaggio|vantaggio va portato/i,(h,a)=>h>a]];
+function puo3193(t,sc){if(!sc||(typeof window!=='undefined'&&window.__CPM_NO_G3193))return true;const h=sc.home|0,a=sc.away|0;t=String(t||"");
+  for(const [r,ok] of REGOLE3193)if(r.test(t)&&!ok(h,a))return false;return true;}
+/* fra piu' formulazioni restano quelle vere adesso (mai un elenco vuoto) */
+function vere3193(L,sc){const v=(L||[]).filter(x=>puo3193(x,sc));return v.length?v:L;}
+const gol3193=n=>{n=Math.abs(n|0);return n===1?"un gol":(["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove"][n]||n)+" gol";};
+try{if(typeof window!=="undefined")window.__CPM_PUO3193=puo3193;}catch(_e){}
 // Sprint 16 — Crowd chants (expanded Sprint 22)
 const CROWD_CHANTS={
-  goal:["GOOOOOL! 🎉","SÌ SÌ SÌ!!","FANTASTICO!","CHE GOL!!! ⭐","INCREDIBILEEE!","GOL! GOL! GOL! 🎉","MAGNIFICO! 🌟","CHE GOL! 🔥","EUROGOL! ⚡","FENOMENALE! 🔥","CHE BELLO! 😍","GOLAZO! 💥","UNO A ZERO! ✊","RETE! RETEEEE!!! 🥅","CHE BOLIDE! 💣","SIGNORI, IL GOL! 🎺","MAGICOOO! ✨","CAPOLAVORO! 🖼️","BOMBAAA! 💥","SPETTACOLO PURO! 🌟"],
+  goal:["GOOOOOL! 🎉","SÌ SÌ SÌ!!","FANTASTICO!","CHE GOL!!! ⭐","INCREDIBILEEE!","GOL! GOL! GOL! 🎉","MAGNIFICO! 🌟","CHE GOL! 🔥","EUROGOL! ⚡","FENOMENALE! 🔥","CHE BELLO! 😍","GOLAZO! 💥","RETE! RETEEEE!!! 🥅","CHE BOLIDE! 💣","SIGNORI, IL GOL! 🎺","MAGICOOO! ✨","CAPOLAVORO! 🖼️","BOMBAAA! 💥","SPETTACOLO PURO! 🌟"],
   near_miss:["Ohhhhh! 😱","Che peccato!","QUASIIII!!","Nooo!!","OH NO! 😩","INCREDIBILE! 😤","PAZZESCO! 😱","STREGATO! 😤","IL PALO! 😱","LA TRAVERSA! 😱","MIRACOLO DEL PORTIERE! 🧤","SULLA RIGA! 😰","SPRECATO! 😤","MANNAGGIA! 😤"],
   save:["MIRACOLO! 🧤","Che parata!","PORTIEROOOO!","Strepitoso!","SALVA! 🧤","MAMMA MIA! 😰","CHE INTERVENTO! 🧤","FENOMENALE! 🧤","IMBATTIBILE! 🦁","CHE RIFLESSI! ⚡","IMPERABILE! 🛡️"],
   pressure:["Dai dai daiii! 💪","FORZA FORZA!","Spingiii! 🔥","Alè alè alè!","Non mollare!","FORZA! 💪","ANDIAMO! ⚡","CAMPIONI! 🏆","DAI! DAI! DAI! 🔥","SPINGI! SPINGI! 💪","NON MOLLARE MAI! ⚡","CORRI! CORRI! 🏃","AGGREDISCI! 🔥","DAI CHE CE LA FAI! 💙","MUOVITI! ⚡","TUTTI SU! 🙌","ANCORA! ANCORA! 🔥"],
