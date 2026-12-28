@@ -1360,3 +1360,11 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Risultato.** Camera libera in tutte e 28 le scene (prima 14 corpi-fotogrammi addosso all'obiettivo).
 **Guardiano** `festa-libera-3472`, rosso `__CPM_NO_G3472`. In `esultanza-avversari-1414` il braccio rosso spegne anche questa regola, che da sola copriva il suo difetto; soglie invariate.
 **Limiti.** Il difetto grosso esce solo nel seme 52. Sullo stesso ramo memoria-938: 246 MB alla terza partita (793: 432), ma ancora rosso per il conteggio delle scene vive (3): lo cura il giro 3476. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3529 · PO-3756 — nel colpo di testa il marcatore non copre l'eroe
+**Censimento** (26 scene di gol, film a passo fisso): nel tiro l'eroe resta scoperto; nel colpo di testa no. In gi6 l'avversario sta sulla linea camera-eroe nel 52-79 % dei fotogrammi fra la salita e l'esultanza (semi 52 e 5).
+**Causa.** Chi contrasta resta fermo 1,6 u dietro l'eroe e 0,57 u di lato; la camera girando se lo ritrova davanti quando il pallone è partito.
+**Correzione** (src/12). Dal gesto all'esultanza l'avversario vicino all'eroe e sulla linea della camera si scosta fino a 1,1 u di lato, a non più di 1,8 u/s: è lo spostamento di chi salta.
+**Risultato.** 0 % su entrambi i semi. **Guardiano** `testa-scoperta-3529`, rosso `__CPM_NO_G3529`.
+**Rossi già sulla base.** testa-libera-2866: braccio verde a posto, braccio rosso cieco (testa64 a 0,65-0,71 u contro 0,5), uguale sul commit c48befa46.
+**Limiti.** Solo esiti di gol; non girati gate completo, partita-vera, telefono.

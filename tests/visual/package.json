@@ -2760,6 +2760,7 @@
     "viso-partita-3470": "node viso-partita-3470.mjs",
     "gambe-festa-3471": "node gambe-festa-3471.mjs",
     "festa-libera-3472": "node festa-libera-3472.mjs",
+    "testa-scoperta-3529": "node testa-scoperta-3529.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
