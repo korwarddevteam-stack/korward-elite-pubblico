@@ -1386,3 +1386,10 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Rossi già su main 795.** contrasto-1978 (gi155 coperto 0,3) e recupero-viso-2783 (braccio rosso cieco), stessi numeri.
 dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori dallo stacco, 5 prove su 7 qui e 6 su 7 su main: non viene da questo giro, si guarda nel 3532.
 **Limiti.** dribbling-226 non finito in 580 s (25 esecuzioni verdi, una rossa: gi18; braccio rosso non girato). Non girati gate completo, partita-vera, telefono.
+
+## Giro 3532 · PO-3759 — sul gol del compagno la camera non scatta
+**Da dove.** dribbling-226, gi18 riuscito (dribbling + assist): «1 salto di camera fuori dagli stacchi», 6 prove su 7 anche su main 795.
+**Causa misurata** (sentinella sulla posizione della camera). Nel blocco del giro 1807 (camera dietro il compagno), quando il tiro entra il soggetto diventa il pallone; la regola 2779 lo rende subito al compagno, ma solo oltre x 47,6, e il pallone tocca la linea a x 47,6 esatto. Per un fotogramma la camera parte verso un punto a 20 u, poi torna: 4,1-4,8 u di scatto. Dipende dal passo: a 50 ms per fotogramma (telefono lento) si vede, a 33 ms in questa scena non capita, a 17 ms vale 0,18 u.
+**Correzione** (src/12): la regola 2779 vale da x 47.
+**Risultato** (film a passo fisso, 50 ms): scatto 4,76 → 0,19 u. dribbling-226 su gi18: 2 su 2 verdi, zero salti.
+**Guardiano** `gol-compagno-fermo-3532`, rosso `__CPM_NO_G3532`. Vicini verdi: gol-compagno-2779, compagno-1807, pallone-vista-2084, palo-compagno-2273, assist-fuori-2179, marcatore-rete-3155, dribbling-spalle-3531, mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera, telefono; dribbling-226 solo su gi18.
