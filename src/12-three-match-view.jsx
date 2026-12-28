@@ -1805,7 +1805,7 @@ function _braccio3197(k,u,p,g,t,d,v,H,o){const T=THREE,s=k==='r'?1:-1,D=Math.PI/
   const hd=f.multiplyScalar(Math.cos(d*D)*Math.cos(v*D)).addScaledVector(n,-Math.sin(d*D)*Math.cos(v*D)).addScaledVector(w,Math.sin(v*D)).normalize();w.addScaledVector(hd,-w.dot(hd)).normalize();
   const a=H.h.clone().normalize(),b=H.w.clone().addScaledVector(a,-H.w.dot(a)).normalize(),A=new T.Matrix4().makeBasis(a,b,V().crossVectors(a,b));M.makeBasis(hd,w,V().crossVectors(hd,w));
   o.H=new T.Quaternion().setFromRotationMatrix(M.multiply(A.transpose()));return o;}
-/* riscrive le braccia di una clip: K = [{u, l:{u,p,g,t,d,v}, r:{...}, cl}] ; un lato assente nella chiave resta com'e' nella clip; cl = gradi di cui sale la clavicola */
+/* riscrive le braccia di una clip: K = [{u, l:{u,p,g,t,d,v}, r:{...}, cl}] ; un lato assente nella chiave resta com'e' nella clip; cl = gradi di cui sale la clavicola (mai su: a braccia al cielo la spalla saliva di 0,3 larghezze d'anca, visto da spalle-146 nella premiazione) */
 function _braccia3197(clip,root,K){try{if(!clip||!root||typeof THREE==='undefined')return clip;const T=THREE,B={};root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});if(!B.pelvis||!B.neck_01||!B.lowerarm_twist_01_l||!B.middle_metacarpal_l)return clip;
   const I={};clip.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');(I[t.name.slice(0,i)]||(I[t.name.slice(0,i)]={}))[t.name.slice(i+1)]=t.createInterpolant();});const D=clip.duration,N=Math.max(2,Math.round(D*30)+1),TT=[],E=1/57.29578;for(let i=0;i<N;i++)TT.push(Math.min(D,i/30));
   const loc=(n,t)=>{const x=I[n]||{};return {q:x.quaternion?new T.Quaternion().fromArray(x.quaternion.evaluate(t)).normalize():B[n].quaternion.clone().normalize(),p:x.position?new T.Vector3().fromArray(x.position.evaluate(t)):B[n].position.clone()};};
@@ -1824,40 +1824,40 @@ function _braccia3197(clip,root,K){try{if(!clip||!root||typeof THREE==='undefine
   clip.b3197=1;return clip;}catch(_e){if(typeof window!=='undefined')window.__CPM_E3197=String(_e&&_e.stack||_e);return clip;}}
 const B3197={
   /* braccia al cielo: si aprono di lato (palmi avanti), poi su a V, piega del gomito verso la testa, palmi avanti; due spinte */
-  cielo577:[{u:0},{u:0.24,cl:8,l:{u:[0.93,0.25,0.28],p:[-0.2,0.75,0.6],g:38,t:12},r:{u:[0.93,0.18,0.32],p:[-0.2,0.75,0.6],g:42,t:12}},
-    {u:0.55,cl:22,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}},
-    {u:0.70,cl:18,l:{u:[0.50,0.85,0.14],p:[-0.86,0.3,0.42],g:30,t:10,d:4},r:{u:[0.46,0.87,0.18],p:[-0.88,0.3,0.38],g:36,t:14,d:2}},
-    {u:0.85,cl:24,l:{u:[0.37,0.92,0.09],p:[-0.90,0.2,0.36],g:10,t:16,d:8},r:{u:[0.31,0.94,0.12],p:[-0.92,0.2,0.32],g:12,t:20,d:6}},
-    {u:1.00,cl:22,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}}],
+  cielo577:[{u:0},{u:0.24,cl:-3,l:{u:[0.93,0.25,0.28],p:[-0.2,0.75,0.6],g:38,t:12},r:{u:[0.93,0.18,0.32],p:[-0.2,0.75,0.6],g:42,t:12}},
+    {u:0.55,cl:-3,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}},
+    {u:0.70,cl:-3,l:{u:[0.50,0.85,0.14],p:[-0.86,0.3,0.42],g:30,t:10,d:4},r:{u:[0.46,0.87,0.18],p:[-0.88,0.3,0.38],g:36,t:14,d:2}},
+    {u:0.85,cl:-3,l:{u:[0.37,0.92,0.09],p:[-0.90,0.2,0.36],g:10,t:16,d:8},r:{u:[0.31,0.94,0.12],p:[-0.92,0.2,0.32],g:12,t:20,d:6}},
+    {u:1.00,cl:-3,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.34,0.93,0.14],p:[-0.92,0.2,0.34],g:16,t:18,d:4}}],
   /* in ginocchio: braccia larghe in alto, palmi avanti e un po' in su */
-  ginocchia577:[{u:0},{u:0.05,cl:4,l:{u:[0.90,-0.30,0.32],p:[-0.1,0.35,0.93],g:30,t:15},r:{u:[0.90,-0.34,0.28],p:[-0.1,0.35,0.93],g:34,t:15}},
-    {u:0.13,cl:12,l:{u:[0.86,0.48,0.16],p:[-0.40,0.70,0.60],g:24,t:28,d:8},r:{u:[0.84,0.52,0.18],p:[-0.42,0.70,0.58],g:28,t:26,d:6}},
-    {u:0.62,cl:16,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}},
-    {u:0.81,cl:12,l:{u:[0.84,0.52,0.14],p:[-0.46,0.68,0.56],g:30,t:28,d:8},r:{u:[0.81,0.56,0.16],p:[-0.48,0.66,0.56],g:34,t:26,d:6}},
-    {u:1.00,cl:16,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}}],
+  ginocchia577:[{u:0},{u:0.05,cl:-3,l:{u:[0.90,-0.30,0.32],p:[-0.1,0.35,0.93],g:30,t:15},r:{u:[0.90,-0.34,0.28],p:[-0.1,0.35,0.93],g:34,t:15}},
+    {u:0.13,cl:-3,l:{u:[0.86,0.48,0.16],p:[-0.40,0.70,0.60],g:24,t:28,d:8},r:{u:[0.84,0.52,0.18],p:[-0.42,0.70,0.58],g:28,t:26,d:6}},
+    {u:0.62,cl:-3,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}},
+    {u:0.81,cl:-3,l:{u:[0.84,0.52,0.14],p:[-0.46,0.68,0.56],g:30,t:28,d:8},r:{u:[0.81,0.56,0.16],p:[-0.48,0.66,0.56],g:34,t:26,d:6}},
+    {u:1.00,cl:-3,l:{u:[0.76,0.64,0.10],p:[-0.58,0.62,0.52],g:18,t:26,d:10},r:{u:[0.72,0.68,0.12],p:[-0.60,0.60,0.52],g:22,t:24,d:8}}],
   /* mano destra sullo stemma (due colpi), sinistra al cielo */
-  petto577:[{u:0},{u:0.24,cl:4,l:{u:[0.92,0.20,0.32],p:[-0.2,0.75,0.6],g:36,t:12},r:{u:[0.50,-0.80,0.34],p:[-0.55,0.35,0.76],g:85,t:22}},
-    {u:0.40,cl:14,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}},
-    {u:0.52,cl:14,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.42,-0.62,0.56],p:[-0.84,0.12,0.46],g:117,t:34,d:4}},
-    {u:0.64,cl:14,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}},
-    {u:0.76,cl:14,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.42,-0.62,0.56],p:[-0.84,0.12,0.46],g:117,t:34,d:4}},
-    {u:1.00,cl:14,l:{u:[0.39,0.91,0.10],p:[-0.90,0.2,0.38],g:13,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}}],
+  petto577:[{u:0},{u:0.24,cl:-3,l:{u:[0.92,0.20,0.32],p:[-0.2,0.75,0.6],g:36,t:12},r:{u:[0.50,-0.80,0.34],p:[-0.55,0.35,0.76],g:85,t:22}},
+    {u:0.40,cl:-3,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}},
+    {u:0.52,cl:-3,l:{u:[0.40,0.91,0.10],p:[-0.90,0.2,0.38],g:14,t:14,d:6},r:{u:[0.42,-0.62,0.56],p:[-0.84,0.12,0.46],g:117,t:34,d:4}},
+    {u:0.64,cl:-3,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}},
+    {u:0.76,cl:-3,l:{u:[0.37,0.92,0.10],p:[-0.90,0.2,0.38],g:12,t:14,d:6},r:{u:[0.42,-0.62,0.56],p:[-0.84,0.12,0.46],g:117,t:34,d:4}},
+    {u:1.00,cl:-3,l:{u:[0.39,0.91,0.10],p:[-0.90,0.2,0.38],g:13,t:14,d:6},r:{u:[0.38,-0.62,0.50],p:[-0.90,0.10,0.28],g:130,t:36,d:-2}}],
   /* mani sulla testa: gomiti in fuori e avanti, avambracci che rientrano */
   testa577:[{u:0},{u:0.16,l:{u:[0.35,-0.75,0.56],p:[-0.35,0.60,0.72],g:85,t:15},r:{u:[0.35,-0.75,0.56],p:[-0.35,0.60,0.72],g:85,t:15}},
-    {u:0.30,cl:8,l:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30},r:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30}},
-    {u:0.55,cl:14,l:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14},r:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14}},
-    {u:1.00,cl:12,l:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14},r:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14}}],
+    {u:0.30,cl:-3,l:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30},r:{u:[0.62,0.05,0.78],p:[-0.55,0.80,0.10],g:122,t:30}},
+    {u:0.55,cl:-3,l:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14},r:{u:[0.78,0.42,0.46],p:[-0.55,0.76,-0.10],g:140,t:50,d:-14}},
+    {u:1.00,cl:-3,l:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14},r:{u:[0.76,0.36,0.54],p:[-0.55,0.80,-0.06],g:141,t:50,d:-14}}],
   /* «ma cosa ho fatto?»: gomiti ai fianchi, avambracci avanti e in fuori, palmi in su */
-  protesta577:[{u:0},{u:0.18,cl:2,l:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:66,t:62,d:6},r:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:70,t:62,d:6}},
-    {u:0.34,cl:8,l:{u:[0.34,-0.93,0.08],p:[0.34,0.05,0.94],g:82,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.30,0.05,0.95],g:86,t:74,d:12}},
-    {u:0.50,cl:2,l:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:58,t:60,d:6},r:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:62,t:60,d:6}},
-    {u:0.66,cl:8,l:{u:[0.34,-0.93,0.08],p:[0.36,0.05,0.93],g:84,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.32,0.05,0.94],g:80,t:74,d:12}},
+  protesta577:[{u:0},{u:0.18,cl:-3,l:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:66,t:62,d:6},r:{u:[0.28,-0.95,0.02],p:[0.10,0.02,0.99],g:70,t:62,d:6}},
+    {u:0.34,cl:-3,l:{u:[0.34,-0.93,0.08],p:[0.34,0.05,0.94],g:82,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.30,0.05,0.95],g:86,t:74,d:12}},
+    {u:0.50,cl:-3,l:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:58,t:60,d:6},r:{u:[0.28,-0.95,0.02],p:[0.14,0.02,0.99],g:62,t:60,d:6}},
+    {u:0.66,cl:-3,l:{u:[0.34,-0.93,0.08],p:[0.36,0.05,0.93],g:84,t:74,d:12},r:{u:[0.34,-0.93,0.08],p:[0.32,0.05,0.94],g:80,t:74,d:12}},
     {u:0.84,l:{u:[0.26,-0.96,0.02],p:[0.05,0.02,0.99],g:50,t:40},r:{u:[0.26,-0.96,0.02],p:[0.05,0.02,0.99],g:50,t:40}},
     {u:1.00,l:{u:[0.26,-0.96,0.02],p:[-0.05,0.02,0.99],g:40,t:25},r:{u:[0.26,-0.96,0.02],p:[-0.05,0.02,0.99],g:40,t:25}}],
   /* mani alle orecchie: le mette in posto _orecchie2982, qui il braccio ci arriva da solo */
-  orecchie577:[{u:0},{u:0.24,cl:4,l:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5},r:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5}},
-    {u:0.42,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}},
-    {u:1.00,cl:10,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}}]};
+  orecchie577:[{u:0},{u:0.24,cl:-3,l:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5},r:{u:[0.88,-0.20,0.42],p:[-0.2,0.80,0.56],g:80,t:5}},
+    {u:0.42,cl:-3,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}},
+    {u:1.00,cl:-3,l:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10},r:{u:[0.92,0.12,0.36],p:[-0.35,0.90,0.10],g:128,t:-10,d:10}}]};
 /* [giro 3198 · PO-3425, Antonio 27/12 21:46 «Riesci a risolvere definitivamente la questione braccia??»] UNA REGOLA SOLA PER I GOMITI, IN OGNI SCENA.
    Misurato prima (braccia-censimento-3197): 94 gesti su 147 fuori dai limiti di un braccio vero, 80 perche' l'avambraccio esce di lato dal piano del gomito. In partita lo correggeva
    _gomito1592 solo mentre dura un gesto, fuori partita quasi nessuno. Qui la correzione sta nell'ultimo punto per cui passa OGNI corpo prima di essere disegnato: l'aggiornamento dello
@@ -2763,6 +2763,16 @@ function _spalle146(B,F,petto){const R=B&&(B.r3150||(B.r3150=_radice3150(B)));if
   const g=Math.max(0,Math.min(1,petto||0)),d=Math.max(0,t-b.t)/0.35;b.t=t;b.w=b.w<g?Math.min(g,b.w+d):Math.max(g,b.w-d);/* entra ed esce in un terzo di secondo: chi smette di applaudire non scatta */
   if(b.w>0){let N=null;if(R.userData.rig1108){N=b.nas;if(!N){N=b.nas=[];R.traverse(o=>{if(o.isSkinnedMesh&&!o.visible&&o.skeleton&&o.skeleton.bones.indexOf(B.upperarm_l)>=0)N.push(o);});}for(const o of N)o.visible=true;}/* i bambini: il corpo che si vede copia quello nascosto sotto, il gesto si fa su quello */
     if(_applauso1712(R,b.w*b.w*(3-2*b.w),t*(0.90+0.03*((b.i*5)%8)),b.i*2.39))b.f=1;if(N)for(const o of N)o.visible=false;}return m;}
+/* [giro 3199 · PO-3426] IL POLSO DI LATO, DOPO LA SPALLA. _lato3198 (src/11) raccoglie la mano nella clip, ma quando la regola delle spalle sposta l'omero la mano resta girata com'era nel mondo e
+   l'avambraccio no: il polso tornava a storcersi (misurato in missed-chance: 21 gradi nella clip, 44 sul corpo). Qui, ultimo passo: oltre 26 gradi verso il pollice o 34 verso il mignolo la mano segue
+   l'avambraccio, con un tetto dolce a 32 e 42. Gira solo la mano intorno al polso. Le prese gia' disegnate dalla scena (perno1875) non si toccano. Rosso __CPM_NO_G3198. */
+const _m3199=typeof WeakMap!=='undefined'?new WeakMap():null;let _w3199=null;
+function _lato3199(HA){if(!_m3199||(typeof window!=='undefined'&&window.__CPM_NO_G3198))return;const T=THREE,W=_w3199||(_w3199={h:new T.Vector3(),w:new T.Vector3(),f:new T.Vector3(),a:new T.Vector3(),r:new T.Quaternion()});
+  for(const k of ['l','r']){const H=HA[k];if(!H||H.userData.perno1875!=null)continue;let R=_m3199.get(H);
+    if(R===undefined){R=null;const riposo=n=>{let b=H.getObjectByName(n+k);if(!b)return null;const v=new T.Vector3();while(b&&b!==H){v.multiply(b.scale).applyQuaternion(b.quaternion).add(b.position);b=b.parent;}return v;};const m=riposo('middle_01_'),i=riposo('index_01_'),p=riposo('pinky_01_');if(m&&i&&p)R={m:m.normalize(),W:i.sub(p)};_m3199.set(H,R);}
+    if(!R)continue;W.f.copy(H.position).normalize();W.h.copy(R.m).applyQuaternion(H.quaternion);W.w.copy(R.W).applyQuaternion(H.quaternion);W.w.addScaledVector(W.h,-W.w.dot(W.h));W.w.addScaledVector(W.f,-W.w.dot(W.f));if(W.w.lengthSq()<1e-8)continue;W.w.normalize();
+    const d=Math.asin(Math.max(-1,Math.min(1,W.h.dot(W.w))))*57.29578,z=d>26?26+6*(1-Math.exp(-(d-26)/6)):d<-34?-34-8*(1-Math.exp((d+34)/8)):d;if(Math.abs(z-d)<0.05)continue;
+    W.a.crossVectors(W.f,W.w).normalize();W.r.setFromAxisAngle(W.a,(z-d)/57.29578);H.quaternion.premultiply(W.r).normalize();_umw1334(H);}}
 function _spalle146c(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_G146)return false;const FS=F||_SPALLE146;if(typeof window!=='undefined'&&window.__CPM_NO_G146B)return _spalle146a(B);
   let _fin=null,_gel=null;try{if(!B||typeof THREE==='undefined')return false;
   const CL=B.clavicle_l,CR=B.clavicle_r,UL=B.upperarm_l,UR=B.upperarm_r,TL=B.thigh_l,TR=B.thigh_r,NK=B.neck_01;if(!CL||!CR||!UL||!UR||!TL||!TR||!TL.parent||!NK)return false;
@@ -2824,7 +2834,7 @@ function _spalle146c(B,F,petto){if(typeof window!=='undefined'&&window.__CPM_NO_
     if(W.e2.lengthSq()>1e-10&&W.t.lengthSq()>1e-10){if(_g3147())_mira3147(F,W.e2,W.t);else{W.q.setFromUnitVectors(W.e2.normalize(),W.t.normalize());_qW908(F,W.lw);_qW908(F.parent,W.pw);F.quaternion.copy(W.pw.invert().multiply(W.q).multiply(W.lw));}_umw1334(F);}
     if(forza1613){F.getWorldPosition(W.el);Hd.getWorldPosition(W.hn);W.q.setFromUnitVectors(W.av0,W.hn.sub(W.el).normalize());W.lw.identity().slerp(W.q,0.7);W.hq[k].premultiply(W.lw);}/* [giro 1613] la mano accompagna l'avambraccio che scende: il polso non si spezza */
     _qW908(Hd.parent,W.pw);Hd.quaternion.copy(W.pw.invert().multiply(W.hq[k]));_umw1334(Hd);}
-  _gomito1875(B);_polso1875(B);_torsione1875(B);if(typeof window!=='undefined'&&window.__CPM_W1878)window.__CPM_W1878(B);/* testimone del giro 1878: solo sul banco */
+  _gomito1875(B);_polso1875(B);_torsione1875(B);_lato3199(HA);if(typeof window!=='undefined'&&window.__CPM_W1878)window.__CPM_W1878(B);/* testimone del giro 1878: solo sul banco */
   for(const U of [UL,UR]){const u=U.userData;if(u.f146b)u.p23o.copy(U.position);else u.p146bo.copy(U.position);}/* l'uscita la registra chi ha preso l'ingresso */
   for(const b of tutte){const u=b.userData;if(!u.q146bo)u.q146bo=new T.Quaternion();u.q146bo.copy(b.quaternion);}
   try{if(typeof window!=='undefined'&&window.__CPM_N146)window.__CPM_N146[mosso?1:0]++;}catch(_e3){}
@@ -4025,7 +4035,7 @@ function kitCG489(_hyperKitMaterialCache){
                 _riga2858(r,C,abito);_bacino2050(r,'1.0-smoothstep(0.86,0.92,vY2050)');conta.bacino2050=1;if(abito==='tuta'){const f38=_fianco2938(mesh.geometry);if(f38){_nc1952(mesh.userData,'geo581',mesh.userData.geo581||mesh.geometry);mesh.geometry=f38;}}}
               const _k49=(_g2049()?'g2049':'')+(_g2050()?'g2050':'');r.customProgramCacheKey=()=>'vita573_'+_q876.toFixed(4)+'c'+_cx876.toFixed(4)+_k49;conta.vita++;if(_t876&&_g2183())conta.fuori2183=1;if(_t876&&!(typeof window!=='undefined'&&window.__CPM_NO_G1049)&&!_g2183()/* [giro 2183] non sono piu' una sull'altra */){r.polygonOffset=true;r.polygonOffsetFactor=4;r.polygonOffsetUnits=60;conta.dietro1049=1;}/* [giro 1049 · PO-1251, Antonio 17/12 «L'infermiera luccica in alcuni punti»] nella tuta la fascia dei calzoncini (dal giro 876 scende a 0,78) e i pantaloni stanno quasi sulla stessa superficie della coscia e si davano il cambio pixel per pixel: macchie chiare/scure su cosce e ginocchia del medico (e di ogni corpo in tuta), con le pieghe dei calzoncini illuminate in modo diverso. La fascia viene disegnata un poco DIETRO: dove i pantaloni la coprono vincono loro, dove esce (vita, cavallo) resta. Misura a colori pieni nella sonda misura-1049. Rosso __CPM_NO_G1049 */}
             else if(/^HyperLeg(Left|Right)$/.test(n)&&m.map){const t=_trama573(m.map,C.pantaloni,'gambe',C.scarpe,(_gambe1087.length>1&&_gambe1087.includes(mesh)&&_mappa1087.size===1&&_mappa1087.has(m.map.uuid))?_gambe1087:mesh);if(t){r=m.clone();r.map=t;r.color=new THREE.Color('#ffffff');conta.gambe++;if(_g2050()){_riga2858(r,C,abito);_bacino2050(r,_GAMBA3287());r.customProgramCacheKey=()=>'gamba2050';r.extensions=Object.assign({},r.extensions,{derivatives:true});}/* [giro 2050] stessa forma liscia dei calzoncini all'attacco della coscia */const lg=_pantaloni581(mesh.geometry,abito==='tuta'&&!(typeof window!=='undefined'&&window.__CPM_NO_G957));/* [giro 957 PO-1163 «ali sulla tuta»] il pantalone largo del 581 e' dell'abito: nella tuta allargava la cima della coscia a 0,10 e faceva due ali sui fianchi sotto la giacca. La tuta ha il suo profilo (_PANT957): pantalone da allenamento dritto fino al ginocchio, che sopra la coscia torna alla gamba (niente calzamaglia, niente ali). Rosso __CPM_NO_G957 */if(lg&&mesh.geometry!==lg){_nc1952(mesh.userData,'geo581',mesh.userData.geo581||mesh.geometry);mesh.geometry=lg;conta.larghi=(conta.larghi||0)+1;if(!(typeof window!=='undefined'&&window.__CPM_NO_G1049)){r.side=THREE.FrontSide;conta.fronte1049=(conta.fronte1049||0)+1;}/* [giro 1049 · PO-1251] allargando la gamba a pantalone dritto, i triangoli dell'incavo del ginocchio si ribaltano (vertici della piega spinti uno oltre l'altro); col materiale a due facce del pacchetto si vedevano dal rovescio, scuri: le chiazze «a lettere» dietro il ginocchio del medico. La stoffa si vede solo dal dritto: i triangoli ribaltati spariscono sotto quelli giusti. Rosso __CPM_NO_G1049 */}}}
-            else if(n==='Material.001'&&m.map){const t=_trama573(m.map,C.giacca,'braccia',null,mesh);if(t){r=m.clone();r.map=t;r.color=new THREE.Color('#ffffff');conta.maniche++;}}
+            else if(n==='Material.001'&&m.map){const t=_trama573(m.map,C.giacca,'braccia',null,mesh);if(t){r=m.clone();r.map=t;r.color=new THREE.Color('#ffffff');_luce3311(r);conta.maniche++;}}
             if(r){r.name=n;r.userData=Object.assign({},m.userData||{},r.userData&&r.userData.stemma1838?{stemma1838:r.userData.stemma1838}:{},r.userData&&r.userData.riga2858?{riga2858:r.userData.riga2858,avanti2899:r.userData.avanti2899}:{},r.userData&&r.userData.man2860?{man2860:r.userData.man2860}:{});delete r.userData.scarpa1790;/* [giro 1791] chi e' vestito ha le scarpe dipinte dall'abito */if(!r.map&&r.color&&r.color.convertSRGBToLinear)r.color.convertSRGBToLinear();/* tinta unita nello stesso spazio delle trame (sRGB decodificate): senza, la fascia della vita usciva grigio chiaro sopra i pantaloni scuri (misurato nel ritiro) */r.needsUpdate=true;return r;}return m;});
           mesh.material=one?next[0]:next;_nuova1252=_abitoTex573.size!==_sz1252;if(_nuova1252)yield 1;}
         if(abito==='tuta'&&!(typeof window!=='undefined'&&window.__CPM_NO_G957)&&typeof calzoncini863==='function'){try{conta.vita957=calzoncini863(visual,true);}catch(_e){}}/* [giro 957 PO-1163] la fascia della vita si stringe sulla gamba (era la «gonna» a spigoli sui fianchi): stessa correzione dell'eroe negli impegni, ora per ogni corpo in tuta (mister, vice, ritiro) */
