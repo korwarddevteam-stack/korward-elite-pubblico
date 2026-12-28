@@ -105,6 +105,12 @@ fs.mkdirSync(DIST, { recursive: true });
    esterno a nome fisso lo serve il service worker dalla cache (sw.js, ramo 1070) e il browser ne tiene il codice gia' compilato.
    Il nome cambia quando cambia il contenuto: una versione nuova non puo' mai prendere il file vecchio. Solo il sito (--web): la build
    store resta una pagina sola. Rosso/ritirata: CPM_DIST_INLINE=1 (pagina unica come prima). */
+/* [giro 3448 · PO-3675] LA CARRIERA E' GIA' TRADOTTA QUANDO SI TOCCA «CONTINUA». Il browser traduce una funzione la prima volta che la chiama: CareerApp e' 1,4 MB di codice, e quella traduzione
+   cadeva dentro il tocco. Misurato (sito costruito, CPU x4, carriera di 12 stagioni, 3 coppie alternate): prima schermata 1008-1112 ms -> 820-864, compito piu' lungo 724-832 -> 566-653, e nessun
+   compito in piu' mentre si guarda il titolo. Una funzione fra parentesi si traduce subito, mentre il file si carica (di solito fuori dal filo principale). Solo il sito, solo CareerApp: tradurre tutto
+   costerebbe memoria per codice che magari non serve. Stesso nome globale, stesso codice. Rosso/ritirata: CPM_NO_G3448=1. */
+const _SUBITO3448 = process.env.CPM_NO_G3448 ? [] : ['CareerApp'];
+function _subito3448(st, t) { return st.type === 'FunctionDeclaration' && _SUBITO3448.includes(st.id.name) ? `var ${st.id.name}=(${t});` : t; }
 /* [giro 3039] divide il codice tradotto in app1 (Home) e app2 (src/12, 15, 16 meno cio' che app1 usa). null = un file solo. */
 function _spezza3039(jsxSrc, code) {
   try {
@@ -137,7 +143,7 @@ function _spezza3039(jsxSrc, code) {
       if (par && /Function/.test(par.type) && (par.id === q || (par.params || []).includes(q))) return; if (par && par.type === 'VariableDeclarator' && par.id === q) return; rep.push(q); });
       let t = code.slice(st.start, st.end); rep.sort((x, y) => y.start - x.start).forEach(q => { tagli.add(q.name); t = t.slice(0, q.start - st.start) + `__pz2("${q.name}")` + t.slice(q.end - st.start); }); return t; };
     const a = [], b = []; let fine = 0;
-    ast.forEach((st, i) => { const tra = code.slice(fine, st.start); fine = st.end; if (inA.has(i)) a.push(tra + riscrivi(st)); else b.push(tra + code.slice(st.start, st.end)); });
+    ast.forEach((st, i) => { const tra = code.slice(fine, st.start); fine = st.end; if (inA.has(i)) a.push(tra + riscrivi(st)); else b.push(tra + _subito3448(st, code.slice(st.start, st.end))); });
     a.push(code.slice(fine));
     const testa = "var __pz2=(function(){var C={};var vero=function(n){return window.__CPM_PEZZO2&&typeof window[n]==='function'?window[n]:null;};"
       + "return function(n){var v=vero(n);if(v)return v;if(C[n])return C[n];var W=function(p){var s=React.useState(0);React.useEffect(function(){if(vero(n))return;var f=function(){s[1](1);};window.addEventListener('cpm-pezzo2',f);return function(){window.removeEventListener('cpm-pezzo2',f);};},[]);"

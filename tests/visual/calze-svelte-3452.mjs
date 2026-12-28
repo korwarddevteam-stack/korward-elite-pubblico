@@ -12,7 +12,7 @@ const srv = await startServer(), b = await launchBrowser(), SC = ['infermeria', 
 async function pagina(rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), page = await ctx.newPage(), err = [], F = {};
   page.on('pageerror', e => err.push(e.message.slice(0, 160))); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_NO_TESTE496 = 1; if (r) window.__CPM_NO_G3452 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_NO_TESTE496 = 1; window.__CPM_NO_G3319 = 1; /* [unione 3319] le calze conservate sul telefono toglierebbero i calcoli di entrambi i bracci: qui si misura la sola forma della gamba */ if (r) window.__CPM_NO_G3452 = 1; }, rosso);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.React && window.THREE && document.getElementById('root').children.length, null, { timeout: 60000 });
   await page.evaluate(() => { const c = _calza1745, a = _antiZ1241; window.__N = 0; _calza1745 = (...x) => { window.__N++; return c(...x); }; _antiZ1241 = (s, ...x) => { window.__SC = s; return a(s, ...x); }; });
