@@ -9,7 +9,7 @@ const ROSSO = process.env.CPM_ROSSO === '1', SAVE = JSON.parse(fs.readFileSync(n
 const srv = await startServer(), b = await launchBrowser(), guai = [], errs = [];
 const ctx = await b.newContext({ viewport: { width: 412, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p);
 p.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-await p.addInitScript(([s, r]) => { if (r) window.__CPM_NO_G2705 = 1; window.__CPM_TOD = 'day'; window.__CPM_G171 = {}; window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: 0.8, awayFill: 0.8, intensity: 0.7, capacity: 30000, attendance: 24000, seed: 7, meteo23: '' }; window.__CPM_STADIUM_TPL_FORCE = 'inglese'; window.__CPM_STADIUM_CAP_FORCE = 30000; try { localStorage.setItem('cpm-v3', JSON.stringify(s)); } catch (e) {} }, [SAVE, ROSSO]);
+await p.addInitScript(([s, r]) => { window.__CPM_FOLLA_FN3398 = 1; if (r) window.__CPM_NO_G2705 = 1; window.__CPM_TOD = 'day'; window.__CPM_G171 = {}; window.__CPM_CROWD_OVERRIDE = { tier: 'league', fill: 0.8, awayFill: 0.8, intensity: 0.7, capacity: 30000, attendance: 24000, seed: 7, meteo23: '' }; window.__CPM_STADIUM_TPL_FORCE = 'inglese'; window.__CPM_STADIUM_CAP_FORCE = 30000; try { localStorage.setItem('cpm-v3', JSON.stringify(s)); } catch (e) {} }, [SAVE, ROSSO]);
 await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
 await p.waitForFunction(() => [...document.querySelectorAll('button')].some(x => /Continua/.test(x.textContent || '')), null, { timeout: 90000 });
 await sleep(800); await p.evaluate(() => [...document.querySelectorAll('button')].find(x => /Continua/.test(x.textContent || '')).click());

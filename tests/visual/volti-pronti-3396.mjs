@@ -4,6 +4,8 @@
         node tools/volti-pronti-3396.mjs);
      B  quattro volti: scaricati = cotti sul posto (trama: scarto medio <= 2,5 su 255; punti entro 0,02 mm; maschera identica);
      C  nel gioco: otto persone chieste dalla scena si vestono scaricando, senza cuocere nemmeno un volto.
+     D  [giro 3399] il sito aperto dal banco (dist-web?cpmtest=1, codice minificato) confronta la ricetta del sito: prima scartava tutti i file e le misure dei tempi
+        cuocevano volti che in gioco arrivano pronti;
    ROSSO (__CPM_NO_G3396): in C si torna a cuocere, nessun file chiesto. «Non giudicato» = rosso. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes } from './lib/harness.mjs';
@@ -27,6 +29,8 @@ try {
       const R = await new Promise(ok => _leggi470(f.n, f.file, riga, f.p, ok)); R.mod = _modello470(R); _tex502(R, _cuoci470(R.mod, f.p)); const px = c => c.getContext('2d').getImageData(0, 0, 512, 512).data, a = px(A.tex.image), c = px(R.tex.image); let d = 0, q = 0; for (let j = 0; j < a.length; j++) if (j % 4 < 3) { d += Math.abs(a[j] - c[j]); q++; }
       let cov = 0; for (let j = 0; j < 262144; j++) if (A.cotta.cov8[j] !== R.cotta.cov8[j]) cov++; let mm = 0; for (const l of ['lod0', 'lod1', 'lod2']) { const P = _pos502(S.geo[l], R.mod).pos, Q = A.mod.pos502[l].pos; for (let j = 0; j < P.length; j++) mm = Math.max(mm, Math.abs(P[j] - Q[j]) * 1000); }
       o.push({ n: f.n, trama: +(d / q).toFixed(2), maschera: cov, mm: +mm.toFixed(4) }); } return o; });
+  const D = await p.evaluate(() => { const f = _firma502(), banco = _ricetta3396(f); window.__CPM_APP2_3039 = 'prova'; const sito = _ricetta3396(f); delete window.__CPM_APP2_3039; return { banco: banco === f, sito: sito !== f && f.endsWith(sito) }; });
+  console.log('D · ' + JSON.stringify(D)); if (!D.banco || !D.sito) no('D: la ricetta non distingue banco e sito');
   console.log('B · ' + JSON.stringify(B)); for (const r of B) if (r.err || r.trama > 2.5 || r.maschera || r.mm > 0.02) no('B: diverso da quello cotto ' + JSON.stringify(r));
   await x.close();
   const v = await pagina({}), Vv = await v.p.evaluate(scena()); await v.x.close(); const r = await pagina({ __CPM_NO_G3396: 1 }), Rr = await r.p.evaluate(scena()); await r.x.close();
