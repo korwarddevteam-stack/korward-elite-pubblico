@@ -24,3 +24,6 @@
 **Non provato:** telefono vero; partita intera con corpi 3D accesi in inglese; pagina `privacy.html` esterna (resta in italiano, dentro il gioco è tradotta); gate completo.
 
 **Per accendere:** `APERTA=true` in `src/00-head.html`, poi `node tools/build-src.mjs`.
+
+**Controlli girati sulla 788 unita (28/12):** check-src identico · lingua-3410 verde e rosso · mappa-unica · design-system, un-byte-3082, privacy-542, trenino-317 verdi (questi quattro prima dell'unione con la 788) · build web ok.
+**righe-perse-3321:** rosso nel mio clone (58 righe), ma e' rosso anche su origin/main da solo (75): il clone e' parziale. Le uniche due righe di codice che questo giro toglie da src/ sono lo schema V/P/S in src/11 e src/18, modificate apposta. Da rifare sul clone completo del treno.
