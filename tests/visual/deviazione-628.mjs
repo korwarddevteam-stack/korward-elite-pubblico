@@ -5,7 +5,7 @@
    Misura (sonda misura-598 + testimone __CPM_DEV628): scene di tiro forzate, corpi GLB accesi, teatro acceso, esito riuscito e fallito.
      VERDE: almeno 5 deviazioni toccate; piede-pallone al tocco (3D) mediana <= 0,30 u e nessuna oltre 0,60 u; angolo di deviazione mediano
             >= 8 gradi; il pallone deviato arriva sul bersaglio del motore (dove l'arco si chiude: tutte entro 0,30 u).
-     ROSSO: nessuna deviazione e la reazione al tiro (riga 519) col piede lontano: mediana >= 1,0 u su almeno 4 scivolate
+     ROSSO: nessuna deviazione e la reazione al tiro (riga 519) col piede lontano: mediana oltre 0,60 u (il massimo ammesso nel verde) su almeno 4 scivolate, fino a tre pagine [giro 3433: sul banco lento i difensori partono piu' vicini, 0,73-1,70]
             (prima del giro: 0,9-14 u, mediana ~2,5).
      Meno del minimo: NON GIUDICATO = rosso.
    Non giudicati per scelta: tiri cortissimi (corda < 5 u) e tiri al volo (pallone sopra 0,8 u al contatto), dove nessuno scivola sul pallone.
@@ -50,7 +50,7 @@ const alti675 = R => (R.dev628 || []).filter(d => !d.no && d.fd != null && d.fy 
 for (const nome of ['verde', 'rosso', 'verde675', 'rosso675']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso', r675 = nome === 'rosso675', v675 = nome === 'verde675'; const motivi = [];
   const gioca = () => scene598(b, port, { flags: rosso ? '__CPM_NO_G628' : r675 ? '__CPM_NO_G675' + T1017 : v675 ? T1017.slice(1) : '', scene: SCENE, fedele: FEDELE966 && !(r675 || v675), esiti: ['success', 'fail'], nome: 'Dev628' + (r675 || v675 ? 'verde' : nome), ...TS });
   let R = await gioca(); const tocchi = X => (X.dev628 || []).filter(d => !d.no && d.fd != null).length, tiri519 = X => interventi598(X.righe).filter(x => !x.e && x.src === '519' && x.n >= 3).length;
-  if ((nome === 'verde' && tocchi(R) < 5) || (rosso && tiri519(R) < 4) || (r675 && !alti675(R).length) || (v675 && !sopra757(R).length)) { console.log(`\n[${nome}] ripetizione dichiarata: ${nome === 'verde' ? tocchi(R) + ' tocchi (servono 5)' : rosso ? tiri519(R) + ' scivolate sul tiro (servono 4)' : v675 ? 'nessun tocco col piede alzato' : 'nessun piede alzato al tocco'}, seconda pagina con le stesse scene`); R = unisci675(R, await gioca()); }
+  if ((nome === 'verde' && tocchi(R) < 5) || (rosso && tiri519(R) < 4) || (r675 && !alti675(R).length) || (v675 && !sopra757(R).length)) { console.log(`\n[${nome}] ripetizione dichiarata: ${nome === 'verde' ? tocchi(R) + ' tocchi (servono 5)' : rosso ? tiri519(R) + ' scivolate sul tiro (servono 4)' : v675 ? 'nessun tocco col piede alzato' : 'nessun piede alzato al tocco'}, seconda pagina con le stesse scene`); R = unisci675(R, await gioca()); if (rosso && tiri519(R) < 4) { console.log(`[${nome}] terza pagina: ${tiri519(R)} scivolate sul tiro`); R = unisci675(R, await gioca()); } }
   const D = (R.dev628 || []).filter(d => !d.no), T = D.filter(d => d.fd != null), tiro = interventi598(R.righe).filter(x => !x.e && x.src === '519' && x.n >= 3);
   const Lf = T.map(d => d.fd), La = T.map(d => d.ang), Lfine = T.map(d => d.fine).filter(x => x != null);
   console.log(`\n[${nome}] scene: ${R.giri.join(' ')} · corpi accesi ${R.glb} · errori ${R.errori.length} · fps ${R.fps ?? '—'} · esito in s di scena ${(R.attese || []).join(' ') || '—'}`);
@@ -71,7 +71,7 @@ for (const nome of ['verde', 'rosso', 'verde675', 'rosso675']) { if (SOLO && SOL
     else { if (med(Lf) > 0.30) motivi.push(`piede-pallone mediana ${f(med(Lf))} u > 0,30`); if (Math.max(...Lf) > 0.60) motivi.push(`piede-pallone max ${f(Math.max(...Lf))} u > 0,60`);
       if (med(La) < 8) motivi.push(`angolo mediano ${med(La)}° < 8`); if (Lfine.length && Math.max(...Lfine) > 0.30) motivi.push(`il pallone deviato arriva a ${f(Math.max(...Lfine))} u dal bersaglio del motore`); } }
   else { if (D.length) motivi.push(`col rosso ${D.length} deviazioni: l'interruttore non spegne`);
-    if (tiro.length < 4) motivi.push(`non giudicato: ${tiro.length} scivolate sul tiro (servono 4)`); else if (med(tiro.map(x => x.min)) < 1.0) motivi.push(`il rosso non riproduce: mediana ${f(med(tiro.map(x => x.min)))} u (attesa >= 1,0)`); }
+    if (tiro.length < 4) motivi.push(`non giudicato: ${tiro.length} scivolate sul tiro (servono 4)`); else if (med(tiro.map(x => x.min)) <= 0.60) motivi.push(`il rosso non riproduce: mediana ${f(med(tiro.map(x => x.min)))} u (attesa > 0,60)`); }
   righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? 'senza la riparazione il difensore scivola lontano dal tiro' : v675 ? 'col piede alzato al tocco il pallone sale fino al piede' : r675 ? 'senza la riparazione del giro 675 il pallone passa sotto la gamba alzata' : 'il difensore arriva sul pallone e devia il tiro'}`);
   if (motivi.length) esito = 1; }
 console.log('\n' + righe.join('\n')); console.log(esito ? '\n❌ deviazione-628 ROSSO' : '\n✅ deviazione-628 VERDE (verde + rosso + verde675 + rosso675)');

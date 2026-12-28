@@ -66,11 +66,12 @@ if (QUALI.includes('282')) {
     await page.evaluate(([gi]) => window.__CPM_FORCE_SIT(gi, true), [S.gi]); await sleep(2200);
     await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; });
     await page.evaluate((k) => window.__CPM_RESOLVE(k), S.k);
-    const fr = []; const t0 = Date.now(); while (Date.now() - t0 < 14000) { const c = await camp(page); fr.push(c); if (c.ph && !/^hl_/.test(c.ph) && fr.length > 20) break; await sleep(60); }
+    const fr = []; const t0 = Date.now(); while (Date.now() - t0 < 14000) { const c = await camp(page); c.ms = Date.now() - t0; fr.push(c); if (c.ph && !/^hl_/.test(c.ph) && fr.length > 20) break; await sleep(60); }
     const ins = fr.filter(f => f.e && f.e.tilt != null && f.ph === 'hl_result');
     const tmax = Math.max(0, ...ins.map(f => f.e.tilt)); const q = ins.length ? ins.filter(f => f.e.tilt > 45).length / ins.length : null;
     const clips = [...new Set(ins.map(f => f.e.cn || f.e.g).filter(Boolean))];
     console.log(`282 seme ${S.seme} «${S.label}» hl=${JSON.stringify(S.hl)} fotogrammi esito ${ins.length} · inclinazione max ${tmax.toFixed(0)}° · quota >45° ${q == null ? '-' : (q * 100).toFixed(0) + '%'} · clip ${clips.join(',')}`);
+    for (const f of ins.filter(f => f.e.tilt > 45).slice(0, 6)) console.log(`     inclinato ${f.e.tilt}° a ${(f.ms / 1000).toFixed(1)} s dalla scelta · clip ${f.e.cn || f.e.g} [${(f.e.act || []).join(';')}]`); /* [giro 3433] quando e con quale clip */
     if (process.env.VERB) console.log(ins.filter((f,i)=>i%4==0).map(f => `${f.e.tilt}/${f.e.hy} rx${f.e.rx} rz${f.e.rz} [${(f.e.act||[]).join(";")}]`).join("\n"));
     tot.esecuzioni.push({ seme: S.seme, n: ins.length, tmax, q, clips }); tot.tiltMax.push(tmax); if (q != null) tot.tiltQ.push(q);
     await ctx.close();
@@ -189,7 +190,7 @@ const G = [], CIECO = [];
 if (R['282']) { const m = Math.max(0, ...R['282'].tiltMax); if (!R['282'].esecuzioni.length || R['282'].esecuzioni.some(e => !e.n)) CIECO.push('282 senza fotogrammi d\'esito');
   else if (!ROSSO && m > 45) G.push(`282 corpo sdraiato: inclinazione ${m.toFixed(0)}°`); else if (ROSSO && m < 70) G.push(`282 rosso non visibile: inclinazione max ${m.toFixed(0)}°`); }
 if (R['283']) { const T = R['283']; const m = Math.max(0, ...T.map(t => t.piede)); if (!T.length || T.some(t => !t.nDis || t.tMax < 1.0)) CIECO.push('283 disappunto mai montato o visto solo fino a ' + Math.min(...T.map(t => t.tMax || 0)).toFixed(2) + ' s (il picco sta a ~1,0-1,1 s)');
-  else if (T.some(t => !t.hl || t.hl.type !== 'header' || !t.clips.includes('header'))) G.push('283 la manovra non e\' un colpo di testa con la clip header');
+  else if (T.some(t => !t.hl || t.hl.type !== 'header' || !t.clips.some(c => /^(header|testa\d+)/.test(c)) /* dal giro 3296 il colpo di testa in tuffo ha la clip testa3296 */)) G.push('283 la manovra non e\' un colpo di testa con la clip header');
   else if (!ROSSO && m > 0.25) G.push(`283 corpo sospeso nel disappunto: piede a ${m.toFixed(2)} m`); else if (ROSSO && m < 0.40) G.push(`283 rosso non visibile: piede a ${m.toFixed(2)} m`); }
 if (R['284f']) { const T0 = R['284f'], T = T0.filter(t => t.n >= 4); const pochi = SEMI.filter(sd => T.filter(t => t.sd === sd).length < +(process.env.CPM_APERTURE073 || 2));
   if (!T0.length || pochi.length) CIECO.push('284f meno di ' + (process.env.CPM_APERTURE073 || 2) + ' aperture misurate per i semi ' + (pochi.join(',') || SEMI.join(',')));/* [giro 79] per seme, non nel totale */

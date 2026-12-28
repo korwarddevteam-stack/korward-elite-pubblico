@@ -41,11 +41,12 @@ const scena = async (page, nome) => { const a = await conti(page); await page.ev
 let page = await apri();
 { const R = await page.evaluate(async rosso => { const pkg = await loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'); let g = null; pkg.scene.traverse(o => { if (!g && o.isMesh && (Array.isArray(o.material) ? o.material : [o.material]).some(m => m && m.name === 'HyperShirt')) g = o.geometry; });
     const club = { c: '#dc2626', c2: '#f5f5f5' }, base = (typeof abitiClub3436 === 'function' ? abitiClub3436(club) : []), stili = {}, out = []; for (const a of base.concat([{ stile: 'camicia', shirt: '#9dbfd8', c2: '#9dbfd8', camicia: '#c3dbea', pantaloni: '#c9b48e' }, { stile: 'giacca', shirt: '#2d3038', camicia: '#fbfbf8', cravatta: '#7a2430', lontano: true }])) stili[a.stile + (a.cura ? '-cura' : '') + (a.lontano ? '-lontano' : '') + (a.banda ? '-banda' : '')] = a;
+    for (const [n, c, d] of [['tuta', '#dc2626', '#f5f5f5'], ['tuta nera', '#0f0f0f', '#f5f5f5'], ['tuta gialla', '#facc15', '#1d4ed8']]) stili[n] = { shirt: c, c2: d };/* [giro 3489] la tuta del club, senza «stile» */
     const punti = async v => { const b = await createImageBitmap(v.png), c = document.createElement('canvas'); c.width = c.height = v.S; const x = c.getContext('2d'); x.drawImage(b, 0, 0); return x.getImageData(0, 0, v.S, v.S).data; };
     for (const n in stili) { const C = coloriAbito573('tuta', stili[n]); let A = null, err = null; try { if (rosso) throw new Error('spento'); A = await _dipingi3435('prova|' + n, C, g); } catch (e) { err = String(e && e.message || e); }
       window.__CPM_NO_G3435 = 1; const t = kitCG489(new Map())._giaccaTex573(C, 'tuta', g); if (!rosso) delete window.__CPM_NO_G3435; const Q = t.image.getContext('2d').getImageData(0, 0, t.image.width, t.image.width).data; let d = -1; if (A) { const P = await punti(A); d = P.length === Q.length ? 0 : 1e9; if (!d) for (let i = 0; i < P.length; i++) if (P[i] !== Q[i]) d++; } out.push([n, d, t.image.width, err]); }
     _M3034.ram.clear(); _M3034.kb = 0; return out; }, ROSSO);
-  for (const [n, d, S, err] of R) ok(d === 0, `abito «${n}» a ${S}: ${d < 0 ? 'non dipinto a parte (' + err + ')' : d + ' valori diversi'}`); ok(R.length >= 8, `stili provati ${R.length}`); }
+  for (const [n, d, S, err] of R) ok(d === 0, `abito «${n}» a ${S}: ${d < 0 ? 'non dipinto a parte (' + err + ')' : d + ' valori diversi'}`); ok(R.length >= 11, `stili provati ${R.length}`); }
 await page.close();
 
 /* 3 · percorso vero */

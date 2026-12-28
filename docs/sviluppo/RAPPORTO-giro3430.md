@@ -49,3 +49,19 @@ Corse GitHub 52284495334 (21 controlli) e 52287275187 (18 controlli), entrambe s
 Soglie invariate in tutti e quattro.
 
 contrasto-camera-1280 passato a chi cura la camera dell'eroe: in gi138 l'eroe sta troppo in basso per 1,2 s (13 campioni su 20 ben inquadrati).
+
+## Seguito: giri 3433 (PO-3660) e 3434 (PO-3661)
+
+Corsa GitHub 52314275567 sul commit 3a4dba577: 5 rossi, due difetti veri.
+
+- **3434, portiere fuori dai pali sul colpo di testa.** gi86, eroe defilato a z 20: il punto del motore mandava il portiere a z 5,8 (palo a 3,66); alla scelta usciva dalla porta di corsa, 2,5 u/s al colpo. La regola del giro 3369 valeva solo per il cross, ora anche per il colpo di testa. Dopo: punto a z 2,9, 0 u/s al colpo. Rosso `__CPM_NO_G3434`, guardiano `portiere-265`.
+- **3433, il pallone che vola al piede fa uno scatto.** La mira passa dal punto logico all'osso del piede a pochi fotogrammi dal calcio e la retta era ricalcolata da capo: tutta la differenza in un fotogramma (60,1 u/s in partita, 50,3 a passo fisso). Ora si spalma sul volo che resta: 32,0-32,2 u/s. Rosso `__CPM_NO_G3433`, guardiano `salti-274` (sei scene a passo fisso, gancio solo banco `__CPM_CALCIO3433`).
+
+| Prova | Perche' era rossa | Cosa e' cambiato |
+|---|---|---|
+| portiere-265 | contava come «giro largo» la frenata di traverso; sceglieva 0,1 s dopo lo stacco | la retta parte da fine frenata; si sceglie dopo 1,2 s di scena; nuovo controllo «fra i pali» |
+| corpi-073 | cercava la clip `header`, dal giro 3296 si chiama `testa3296` | accetta le due; scrive quando e con quale clip il corpo e' inclinato |
+| festa-libera-1806 | gi82 non da' piu' il primo piano; rosso 6,8% contro 7% | tre scene al posto di gi82; il rosso deve superare il 5,5% e tre volte il verde (limite del verde invariato, 4%) |
+| deviazione-628 | rosso con 3 scivolate su 4 richieste, piede a 0,73-1,70 u | fino a tre pagine; il rosso deve superare il massimo ammesso nel verde (0,60 u) |
+
+Aperto: corpi-073, una volta su GitHub l'eroe era inclinato di 63 gradi nel 2% dei fotogrammi di un tiro con la clip `mx-soccer-tackle-2`; tre giri sul banco 16-40 gradi. Non riprodotto.

@@ -75,11 +75,14 @@ if (!process.env.CPM_SOLO_ROSSO) {
 if (!process.env.CPM_SOLO_VERDE) {
   console.log('\n== ROSSO (__CPM_NO_G665) ==');
   const a = puri.find(x => x.gi === 30) || puri[0];
-  const r = await una(a, true, TOT); const v = violazioni(r);
-  console.log(`  ${r.m ? rigaBreve(r) : 'gi' + a.gi} · regia ${JSON.stringify(r.c665)}`); for (const x of v) console.log('      ✗ ' + x);
-  const visto = v.some(x => x.startsWith('1 nessuno chiude'));
-  rap.rosso = { gi: a.gi, v, duello: r.m ? r.m.duello : null };
-  console.log(`ROSSO: finta nel vuoto ${visto ? 'VISTA' : 'NON vista'} su gi${a.gi} fallito`);
+  /* [giro 3509] La finta nel vuoto oltre 3,5 u non capita piu': regole venute dopo portano comunque qualcuno li' vicino. MISURATO su gi30, sei corse
+     per braccio (anche con gli avversari spinti a 9, 13 e 16 u): correzione accesa 1,69-1,94 u, spenta 2,61-3,07 u. Il rosso si vede cosi': senza
+     la corsa a chiudere (registro vuoto) il duello resta almeno 0,4 u piu' largo che con la corsa, stessa scena e stesso giro. La pretesa del verde non cambia. */
+  const g = await una(a, false, TOT), r = await una(a, true, TOT); const v = violazioni(r), dg = g.m && g.m.duello, dr = r.m && r.m.duello;
+  for (const [n, x] of [['con la corsa', g], ['senza', r]]) console.log(`  ${n}: ${x.m ? rigaBreve(x) : 'gi' + a.gi} · regia ${JSON.stringify(x.c665)}`);
+  const visto = g.giudicata && r.giudicata && dg != null && dr != null && g.c665.some(e => e.ev === 'contrasto') && !r.c665.length && dr - dg >= 0.4;
+  rap.rosso = { gi: a.gi, v, duello: dr, conCorsa: dg };
+  console.log(`ROSSO: difensore ${visto ? '' : 'NON '}piu' lontano senza la corsa a chiudere su gi${a.gi} fallito (${dr} u contro ${dg} u)`);
   if (!visto) { console.log('  ✗ il braccio rosso NON e\' rosso: il guardiano non vede il difetto che dichiara di guardare'); rc = 1; }
 }
 await b.close(); srv.close();
