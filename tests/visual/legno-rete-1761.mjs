@@ -15,7 +15,7 @@ const SOLO = process.env.CPM_SOLO || '', SCELTI = (process.env.CPM_CASI || 'R,P,
 const srv = await startServer(); const port = srv.address().port;
 async function scena(c, rosso) {
   const b = await launchBrowser(); try {
-    const { page } = await apriPartita780(b, port, { name: 'Tiri367' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; if (r) window['__CPM_NO_G' + r] = 1; if (r === 1762) window.__CPM_NO_G3211 = 1; /* dal giro 3211 il pallone e' gia' al piede e il caso non capita piu' */ }, rosso ? c.no : 0); } });
+    const { page } = await apriPartita780(b, port, { name: 'Tiri367' }, { pagina: { viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }, prepara: async p => { await p.clock.install(); await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; if (r) window['__CPM_NO_G' + r] = 1; if (r === 1762) window.__CPM_NO_G3211 = 1; if (r === 1764) { window.__CPM_NO_G2318 = 1; window.__CPM_NO_G2313 = 1; } /* dal giro 3211 il pallone e' gia' al piede e il caso non capita piu' */ }, rosso ? c.no : 0); } });
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
     await page.evaluate(([g, i]) => { if (i) window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_SIT(g, true); }, [c.gi, !!c.intro]);
     if (c.intro) { await page.waitForFunction(() => /hl_(intro|move)/.test(window.__CPM_PHASE()), null, { timeout: 30000 }); await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(2500); } else await sleep(3500);

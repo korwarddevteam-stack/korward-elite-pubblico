@@ -42783,7 +42783,15 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                  scelto una volta sola, come l'eroe vincitore del giro 291 aggira il battuto; il verso di base e la strada di 8 u restano quelli di prima. */
               if(!_q.f&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G1598)){
                 if(_q.bx==null){_q.bx=_q.vx;_q.bz=_q.vz;}
-                const _ex98=hero.position.x-_pc415.position.x,_ez98=hero.position.z-_pc415.position.z;
+                /* [giro 3365 PO-3592, rosso __CPM_NO_G3365, guardiano intorno-portiere-2725] LO STESSO INTORNO AL PORTIERE A TERRA. MISURATO (banco gi62, tiro sbagliato): il difensore che
+                   usciva palla al piede passava dentro il portiere che si stava rialzando, 0,61 u fra i bacini, 7 fotogrammi. Conta chi dei due e' piu' vicino lungo la corsa;
+                   il portiere sta dov'e' il suo corpo disegnato (a meta' fra testa e piedi, fotogramma prima), non dove sta il punto logico. */
+                let _ox65=hero.position.x,_oz65=hero.position.z,_gk65=false;_q.gk65=null;
+                if(awayGkMesh&&_pc415!==awayGkMesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G3365)){const _g=glbAvatars.find(a=>a&&a.proc===awayGkMesh),_O=_g&&_g._oss25,_gx=_O?(_O.a.x+_O.b.x)/2:awayGkMesh.position.x,_gz=_O?(_O.a.z+_O.b.z)/2:awayGkMesh.position.z;
+                  _q.gk65={x:_gx,z:_gz};const _al=(x,z)=>{const ex=x-_pc415.position.x,ez=z-_pc415.position.z,al=ex*_q.bx+ez*_q.bz;return al>-0.3&&al<8&&Math.abs(-ex*_q.bz+ez*_q.bx)<3.2?al:99;};
+                  if(_al(_gx,_gz)<_al(_ox65,_oz65)){_ox65=_gx;_oz65=_gz;_gk65=true;}}
+                if(_gk65!==!!_q.eg65){const _t=_q.sd98;_q.sd98=_q.sa65;_q.sa65=_t;_q.eg65=_gk65;}/* un lato per ciascuno, scelto una volta sola */
+                const _ex98=_ox65-_pc415.position.x,_ez98=_oz65-_pc415.position.z;
                 const _al98=_ex98*_q.bx+_ez98*_q.bz,_lt98=_ex98*(-_q.bz)+_ez98*_q.bx;
                 let _nx98=_q.bx,_nz98=_q.bz;
                 _q.aq98=null;if(_al98>-0.3&&_al98<8&&Math.abs(_lt98)<3.2){if(!_q.sd98)_q.sd98=Math.abs(_lt98)>0.3?(_lt98>0?-1:1):(_pc415.position.z>=0?-1:1);
@@ -42800,6 +42808,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 2728] il corpo curva in ritardo sul punto a lato e poteva sfiorare l'eroe a 1,1-1,3 u: sotto 2,1 u la corsa si apre da quel lato, al massimo 8 u/s */
               if(!_q.f&&hero&&!(typeof window!=='undefined'&&(window.__CPM_NO_G2728||window.__CPM_NO_G1598))){const _rx28=_pc415.position.x-hero.position.x,_rz28=_pc415.position.z-hero.position.z,_d28=Math.hypot(_rx28,_rz28);
                 if(_d28<2.1&&_d28>1e-3){const _s28=Math.min(2.1-_d28,8*aDt);_pc415.position.x+=_rx28/_d28*_s28;_pc415.position.z+=_rz28/_d28*_s28;}}
+              if(!_q.f&&_q.gk65){const _rx=_pc415.position.x-_q.gk65.x,_rz=_pc415.position.z-_q.gk65.z,_d=Math.hypot(_rx,_rz);if(_d<1.5&&_d>1e-3){const _s=Math.min(1.5-_d,8*aDt);_pc415.position.x+=_rx/_d*_s;_pc415.position.z+=_rz/_d*_s;}}/* [giro 3365] */
               {const _o=Math.hypot(_q.ox,_q.oz);if(_o>1e-4){const _k=Math.max(0,_o-6*aDt)/_o;_q.ox*=_k;_q.oz*=_k;}}
               ball.position.x=_pc415.position.x+_q.vx*0.6+_q.ox;ball.position.z=_pc415.position.z+_q.vz*0.6+_q.oz;
               if((sr.current._ws524=63)&&sr.current._bj0){sr.current._bj0.src='raccoglitore1263';sr.current._bj0.srcs.push('raccoglitore1263');}
@@ -47999,13 +48008,16 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
            in 4 un giocatore passava dentro il corpo del portiere a terra o che si rialza (seme 79: bacini a 0,16 u, 19 fotogrammi in piena inquadratura): la
            separazione salta i portieri e il D5 allarga solo il disegno, a 0,62 u dal bacino. Nell'esito il passo di chi arriva si piega di lato, sempre di piu'
            fra 2,4 e 1,0 u dal corpo (il tratto testa-piedi letto dalle ossa), a velocita' uguale: nessuno viene spinto o fermato. Fuori l'eroe (giro 1411),
-           chi e' nel gesto ([giro 3304 PO-3531, rosso __CPM_NO_G3304] non il pressing e la chiamata: li' si corre, e chi pressava passava dentro il portiere a 0,60 u, 9 fotogrammi, banco gi62), chi ha il pallone (o ci sta andando: per lui vale il giro 2662; col pallone accanto al portiere non ci arrivava piu', respinta-1686). */
+           chi e' nel gesto ([giro 3304 PO-3531, rosso __CPM_NO_G3304] non il pressing e la chiamata: li' si corre, e chi pressava passava dentro il portiere a 0,60 u, 9 fotogrammi, banco gi62), chi ha il pallone (o ci sta andando: per lui vale il giro 2662; col pallone accanto al portiere non ci arrivava piu', respinta-1686). Chi se lo porta via lo fa la sua guida (giro 3365). */
         /* solo banco (__CPM_OST2725): appena il portiere avversario e' a terra, il corpo libero piu' vicino gli corre addosso in linea retta da 3 u, a 5 u/s (in partita capita in 4 azioni su 12) */
         if(_CPM_TEST&&window.__CPM_OST2725&&isResult&&aDt>0&&awayGkMesh)try{const g=glbAvatars.find(a=>a&&a.proc===awayGkMesh&&a.root&&a.root.visible);let R=sr.current._ost25;if(R&&R.k!==P.hlSitKey)R=sr.current._ost25=null;
             if(!g)R=null;else if(!R){const h=_findBone904(g.visualRoot||g.root,/^head$|Head$/i),c=_findBone904(g.visualRoot||g.root,/^pelvis$|Hips$/i);if(h&&c){const H=h.getWorldPosition(new THREE.Vector3()),C=c.getWorldPosition(new THREE.Vector3());if(H.y<0.9){let m=1e9,w=null;
                 for(const a of glbAvatars){if(!a||a._isGk||a._isRef||!a.proc||a.proc===hero||a._gName||a.lx==null||!a.root||!a.root.visible)continue;const d=Math.hypot(a.proc.position.x-C.x,a.proc.position.z-C.z);if(d<m){m=d;w=a;}}
                 if(w){w.proc.position.x=w.lx=C.x-3;w.proc.position.z=w.lz=C.z;R=sr.current._ost25={k:P.hlSitKey,a:w,t:0};}}}}
             if(R&&R.t<1.2){R.t+=aDt;R.a.proc.position.x=R.a.lx+5*aDt;R.a.proc.position.z=R.a.lz;}}catch(_e){window.__CPM_E2725=String(_e);}
+        /* solo banco (__CPM_OST1411): col portiere avversario nel suo gesto l'eroe gli corre addosso in 0,6 s e resta li' (nelle scene forzate non ci arriva piu' da solo; corpi-portiere-1411) */
+        if(_CPM_TEST&&window.__CPM_OST1411&&isResult&&aDt>0&&hero&&awayGkMesh&&!ballArcActive&&(oppActType||(sr.current._ost14&&sr.current._ost14.k===P.hlSitKey))){let R=sr.current._ost14;if(!R||R.k!==P.hlSitKey)R=sr.current._ost14={k:P.hlSitKey,t:0,x:hero.position.x,z:hero.position.z};
+            R.t+=aDt;const u=clamp(R.t/0.6,0,1);hero.position.x=R.x+(awayGkMesh.position.x-0.3-R.x)*u;hero.position.z=R.z+(awayGkMesh.position.z-R.z)*u;}
         if(isResult&&!P.ceremony&&!P.shootout&&aDt>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2725))try{const _n04=!(typeof window!=='undefined'&&window.__CPM_NO_G3304);for(const g of glbAvatars){if(!g||!g._isGk||!g.root||!g.root.visible||!g.proc)continue;
             const _r25=g.visualRoot||g.root;if(!g._oss25||g._oss25.r!==_r25)g._oss25={r:_r25,h:_findBone904(_r25,/^head$|Head$/i),l:_findBone904(_r25,/^foot_l$|LeftFoot$/i),q:_findBone904(_r25,/^foot_r$|RightFoot$/i),a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3()};
             const O=g._oss25;if(!O.h||!O.l||!O.q)continue;O.a.setFromMatrixPosition(O.h.matrixWorld);O.b.setFromMatrixPosition(O.l.matrixWorld);O.c.setFromMatrixPosition(O.q.matrixWorld);O.b.add(O.c).multiplyScalar(0.5);
