@@ -4858,7 +4858,7 @@ function ThreeMatchView(props){
     else if(wfx==="rain"){fogNear*=0.7;fogFar*=0.7;ambInt*=0.82;sunInt*=0.6;if(tod==="day")skyCol=0x5a6b78;if(_g1678()){fogNear*=0.55;fogCol=tod==="day"?0x8f9ba5:tod==="dusk"?0x4a4450:0x27303c;}}/* [giro 1678] un velo d'umidita' davanti agli spalti */
     else if(wfx==="storm"){fogNear=Math.max(fogNear*0.65,60);fogFar*=0.62;ambInt*=0.65;sunInt*=0.45;if(tod==="day")skyCol=0x3c4756;}// FOG-1: fogNear era *0.55 (→52) → campo invisibile; ora min 60
     else if(wfx==="snow"){fogNear*=0.90;fogFar*=0.97;ambInt*=1.05;if(tod==="day")skyCol=0xa8b6c4;}/* [7.0.0] nebbia neve meno aggressiva · [7.6.1 collaudo PO «sparite le porte con la neve»] fog ancora più lontano (0.85/0.92→0.90/0.97) + cielo overcast più SCURO (0xc8d8e8→0xa8b6c4) → i pali bianchi non affogano più nel fondo biancastro */
-    const scene=new THREE.Scene();scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
+    const scene=new THREE.Scene();scene.userData.partita3468=true;scene.userData.noVelo1029=true;/* [giro 1029] la partita non si vela: ha i suoi tempi */
     /* [7.941 — IL CAMPO IN STILE CARTONE ANIMATO. Richiesta del PO: «una libreria cartoon anche per la
        partita 3D, per la massima coerenza» coi visi piatti fuori partita.]
        Non serve un'altra libreria: Three.js ha gia' MeshToonMaterial, che al posto della luce sfumata usa
