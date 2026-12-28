@@ -384,7 +384,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
   const _rid=React.useMemo(()=>{const a=[];for(let r=0;r<6;r++){const n=(r%2)?2:3;const q=[];
     for(let k=0;k<n;k++)q.push(((r+k)%2)===0);a.push(q);}return a;},[]);
   if(ctx==="weekly"&&_g2048())return(<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>);/* [giro 2048] la settimanale ha la sua zona mista */
-  if(_g1187())return(<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416} casa={casa} comp={comp} trofei={trofei}/>);/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
+  if(_g1187()){const q3505={avatarId,club,ctx,jName,partita,opp,eroe,testate,scala416,casa,comp,trofei};return(<ScenaPronta3441 k="stampa" firma={firmaStampa3505(q3505)}><SalaStampa1187 {...q3505}/></ScenaPronta3441>);}/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
   return(
     <div aria-hidden="true" data-cpm-scena="intervista2d" style={{position:"absolute",...(scala416?{left:0,top:0,width:SCATOLA416.w,height:SCATOLA416.h,transform:"scale("+scala416+")",transformOrigin:"top left"}/* [giro 416] su PC la scatola del telefono, ingrandita intera */:(_v24&&!(typeof window!=='undefined'&&window.__CPM_NO_IV25))?((typeof window!=="undefined"&&window.__CPM_NO_IV12)?{left:0,right:0,top:0,height:"40%"}:{left:"-14.5%",width:"129%",top:0,height:"40%",transform:"scale(0.775)",transformOrigin:"top center"})/* [7.999.12 collaudo PO «schermata scrollabile, rimpicciolisci qualcosa»] la scena resta com'e' ma in scala: occupa il 31% invece del 40%, senza deformarsi */:{inset:0}),/* [7.998.0 PO «schermata tagliata»] la scena sta nel 40% alto: le risposte hanno lo spazio che serve */overflow:"hidden",pointerEvents:"none",
       background:_n108?"linear-gradient(180deg,"+TINTE.sup+" 0%,"+TINTE.inc+" 44%,"+TINTE.bg+" 100%)":"linear-gradient(180deg,#eceff5 0%,#e6eaf2 44%,#dde2ec 100%)"}}>
@@ -735,9 +735,17 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
   try{segna.style.cssText='position:absolute;inset:0';host.appendChild(segna);att=_schermo2756(segna);segna.remove();}catch(_e){}
   const giro=()=>{if(!S.vivo)return;const t0=performance.now();let r;try{do{r=g.next();}while(!r.done&&performance.now()-t0<16);}catch(e){r={done:true};try{console.warn('[CPM-3236]',e);}catch(_e){}}
     if(att&&host.querySelectorAll('[data-att2756]').length>1){att.remove();att=null;}/* da qui l'attesa e' quella della tela (giro 2756) */
-    if(!r.done)setTimeout(giro,0);else if(att){_viaSchermo2756(att);att=null;}};
+    if(!r.done)setTimeout(giro,_g3505()&&_dietro3441()?24:0);else if(att){_viaSchermo2756(att);att=null;}};
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(giro,0)));
   return()=>{via();try{if(att)att.remove();}catch(_e){}};}
+/* [giro 3505 · PO-3732, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] la sala della conferenza prima della partita si monta di
+   nascosto nella Home (o durante la riunione tecnica, se c'e'). Domanda, testata e avversario sono scritte sopra la scena: non entrano nella firma. Rosso window.__CPM_NO_G3505. */
+function _g3505(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3505);}catch(_e){return true;}}
+function firmaStampa3505(q){try{const c=x=>x===undefined?'-':x===null?null:[x.id,x.n||x.name,x.c,x.c2,x.p||x.prestige];return JSON.stringify([q.avatarId|0,q.eroe,c(q.club),c(q.casa),q.comp||null,q.trofei||null,q.testate]);}catch(_e){return String(Math.random());}}
+function testate3505(p){return ((p&&p.journalists)||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));}
+function preparaStampa3505(p,x){if(!_g3505()||!_g1187())return false;const q={avatarId:p.avatarId||0,club:p.club||null,ctx:x.ctx,eroe:p.name||"",testate:testate3505(p),casa:x.casa,comp:x.comp||null,trofei:p.trophies||null},f=firmaStampa3505(q);
+  for(const [k,P] of _PR3441)if(!P.preso&&(k!=='stampa'||P.firma===f))return false;/* un'altra scena sta aspettando, o e' gia' questa */
+  return preparaScena3441('stampa',<SalaStampa1187 {...q}/>,f,'--pan1577:61%;');}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -755,7 +763,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const scene=new T.Scene();scene.background=new T.Color(0x06080d);scene.fog=new T.Fog(0x06080d,9,22);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1,nome:'sala1187'});
     const cam=new T.PerspectiveCamera(32,W()/H(),0.05,40);
-    const onR=()=>{try{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};let ro=null;
+    let taglia3505=W()+'x'+H();const onR=()=>{try{const t=W()+'x'+H();if(_g3505()&&t===taglia3505)return;taglia3505=t;cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());if(_g3505()&&stato.pronta&&!_attesa3441(renderer.domElement)&&!_veloAttivo1029())renderer.render(scene,cam);/* cambiare misura vuota la tela: senza questo un fotogramma nero */}catch(_e){}};let ro=null;
     /* la chiusura esiste da subito: chi risponde e passa oltre a sala ancora a meta' non lascia niente acceso */
     S3236.chiudi=()=>{alive=false;try{setTimeout(()=>_spoglia2482(stato),0);}catch(_e2482){}/* [giro 2482b] a smontaggio finito il testimone resta coi soli valori semplici */cancelAnimationFrame(raf);window.removeEventListener('resize',onR);try{if(ro)ro.disconnect();}catch(_e){}
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
@@ -1028,7 +1036,7 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const gz=new T.Vector3(-0.55,1.2,2.4),gzT=new T.Vector3(),GZ=[[-0.55,1.2,2.4],[0.9,1.2,2.2],[-0.2,1.3,3.0],[-1.2,1.15,2.0]];
     const tLampi=[];{let t=1.6;while(t<60){tLampi.push(t);t+=(1.1+rn()*2.6)*(pic?3:lv===1?1.6:1);}}
     const clock=new T.Clock();let el=0,t0=null,fot=0,qPrec=null,lt0=false,iL=0,tL=-9;const VL=_vl2055();
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(_ferma3441(renderer))return;/* [giro 3505] */fot++;stato.fot=fot;
       if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);
       const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;
       if(t0!=null){el+=dt;}stato.t=+el.toFixed(2);
