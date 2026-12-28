@@ -68,8 +68,9 @@ for (const [tipo, come] of prove) {
   const w = { __CPM_GLB: true, __CPM_INFERMERIA1018: 1, ...(ROSSO === '1' ? { __CPM_NO_G1018: true } : {}), ...(ROSSO === 'F' ? { __CPM_NO_G1018F: true, __CPM_NO_G1018A: true } : {}), ...(ROSSO === 'P' ? { __CPM_NO_G1029P: true } : {}), ...(RESA ? { __CPM_RESA240: RESA } : {}) };
   const { ctx, page, err } = await apri(b, port, tipo, w); const E = { tipo, come, guasti: [] };
   const av = await avvia(page, tipo); E.avvio = av;
+  if (tipo === 'fisio') { await sleep(900); await page.evaluate(() => window.__CPM_CAREER.dismiss()); }/* [giro 3438] la fisioterapia si apre quando hai chiuso la finestra della settimana, non piu' sopra */
   const t0 = Date.now(); let velo = false;
-  while (Date.now() - t0 < 6000) { velo = await page.evaluate(t => { const d = document.querySelector('[data-cpm=infermeria1018]'); return !!d && d.getAttribute('data-tipo') === t; }, tipo); if (velo) break; await sleep(150); }
+  while (Date.now() - t0 < 32000/* [giro 3438] prima si monta dietro la Home, al massimo 25 s */) { velo = await page.evaluate(t => { const d = document.querySelector('[data-cpm=infermeria1018]'); return !!d && d.getAttribute('data-tipo') === t; }, tipo); if (velo) break; await sleep(150); }
   E.velo = velo; if (!velo) E.guasti.push('A: scena non partita');
   if (tipo === 'visita') { await attendiSalvataggio543(page, { motivo: 'infermeria-1018: trasferimento salvato' }); const cl = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('cpm-v3')).player.club.id; } catch (e) { return null; } });
     E.clubDopo = cl; if (!av || cl !== av.club) E.guasti.push('G: trasferimento non avvenuto ' + JSON.stringify({ av, cl })); }
