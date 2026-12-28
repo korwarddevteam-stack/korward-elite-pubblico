@@ -964,6 +964,7 @@ function _gambe3345(av,J,_trova){if(!av||!J||!(J.c>0.001||J.a>0.001))return;cons
   const B=L.b;if(B.some((o,i)=>i<6&&!o.b))return;av.root.updateMatrixWorld(true);
   B[0].b.getWorldPosition(W.a);B[1].b.getWorldPosition(W.b);const l1=W.a.distanceTo(W.b);B[2].b.getWorldPosition(W.a);const l2=W.a.distanceTo(W.b);
   B[3].b.getWorldPosition(W.a);B[0].b.getWorldPosition(W.b);W.a.sub(W.b);W.a.y=0;if(W.a.lengthSq()<1e-8)return;W.a.normalize();/* la destra del corpo: ruotare intorno a lei porta la gamba avanti */
+  const _pb=()=>Math.min(B[2].b.getWorldPosition(W.b).y,B[5].b.getWorldPosition(W.b).y),_p0=_pb();
   const c=J.c*0.70,A=J.a,G=[c+A*0.20,-2*c-A*1.15,c-A*0.45];
   for(let i=0;i<7;i++){const o=B[i];if(!o.b)continue;const g=i<6?G[i%3]:-(J.c*0.30-A*0.08);o.inp.copy(o.b.quaternion);
     o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(W.a,g);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}
@@ -971,7 +972,7 @@ function _gambe3345(av,J,_trova){if(!av||!J||!(J.c>0.001||J.a>0.001))return;cons
       for(const p of su?[[W.b,lato*0.30],[W.a,0.12]]:[[W.a,0.75]]){o.b.parent.updateWorldMatrix(true,false);o.b.parent.getWorldQuaternion(W.q).normalize();W.r.setFromAxisAngle(p[0],p[1]*J.b);W.s.copy(W.q).invert().multiply(W.r).multiply(W.q);o.b.quaternion.premultiply(W.s);}
       o.out.copy(o.b.quaternion);o.b.updateMatrixWorld(true);}}
   else for(let i=7;i<11;i++){const o=B[i];if(o.b){o.inp.copy(o.b.quaternion);o.out.copy(o.b.quaternion);}}
-  L.on=1;av.root.position.y-=(l1+l2)*(1-Math.cos(c));av.root.updateMatrixWorld(true);}
+  L.on=1;av.root.position.y-=(A>0.001||(typeof window!=='undefined'&&window.__CPM_NO_G3484))?(l1+l2)*(1-Math.cos(c)):Math.max(0,_pb()-_p0);/* [giro 3484] il corpo scende di quanto salgono i piedi: con le ginocchia gia' piegate dalla clip la vecchia formula lasciava i piedi 13 cm sopra il prato */av.root.updateMatrixWorld(true);}
 /* [giro 3346 · PO-3573, rosso __CPM_NO_G3346, guardiano molla-testa-3346] IL COLPO DI TESTA HA LA MOLLA. Misurato (semi 468 hl 5, 469 hl 6, 470 hl 2, corpi accesi): l'eroe aspettava il cross impalato
    con le braccia lungo i fianchi, staccava senza piegarsi (la testa ferma a 1,60 u, poi 1,93 il fotogramma dopo) e toccava terra con le gambe dritte. Ora aspetta sulle gambe, si carica prima dello
    stacco e ammortizza l'atterraggio. Solo ossa delle gambe e delle braccia sopra la clip: salto, istante del colpo, corsa ed esito non cambiano. Torna {c,a,b}: piega, raccolta in volo, braccia pronte. */
@@ -981,6 +982,19 @@ function _testa3346(S,chiave,av,vel,dt,basso){let K=S._t3346;const tt=S._tt3346&
   if(!K.aria&&su&&ct>0.3&&basso>0.14){K.aria=1;K.su=0;}else if(K.aria===1){K.su+=dt;if(K.su>0.3&&basso<0.08){K.aria=2;K.at=0;}}else if(K.at>=0)K.at+=dt;
   const carico=!K.aria&&tt<0.32?0.8*L((0.32-tt)/0.20)*L(tt/0.10):0,at=K.at>=0?0.62*(K.at<0.09?L(K.at/0.09):1-L((K.at-0.09)/0.26)):0;
   J.b=K.w>0.02?K.w:0;J.c=Math.max(0.30*J.b,carico,at);J.a=0;return J;}
+/* [giro 3484 · PO-3711, rosso __CPM_NO_G3484, guardiano molla-compagno-3484] ANCHE CHI NON E' L'EROE HA LA MOLLA SUL COLPO DI TESTA. Misurato (semi 494 hl 7, 495 hl 6, 503 hl 6): il compagno che segna sul
+   cross passava da terra a mezzo metro in un decimo di secondo senza piegarsi e toccava terra con le gambe dritte. Ora si piega negli ultimi 0,4 s del cross e ammortizza l'atterraggio (chiunque suoni la
+   clip di testa). Solo ossa delle gambe sopra la clip: salto, istante del colpo, corsa ed esito non cambiano. */
+function _molla3484(av,rem,dt,basso){const K=av._m3484||(av._m3484={aria:0,su:0,at:-1,c:0,J:{c:0,a:0,b:0}}),J=K.J,su=av._gName==='header',L=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+  if(!K.aria){if(su&&basso>0.20){K.aria=1;K.su=0;}}else if(K.aria===1){K.su+=dt;if(K.su>0.3&&basso<0.10){K.aria=2;K.at=0;}else if(K.su>2)K.aria=0;}else{K.at+=dt;if(K.at>0.45&&!su){K.aria=0;K.at=-1;}}
+  const c=!K.aria&&rem>=0?0.62*L((0.42-rem)/0.16)*L((rem-0.10)/0.10):0,a=K.at>=0?0.62*(K.at<0.10?L(K.at/0.10):1-L((K.at-0.10)/0.30)):0;
+  J.c=Math.max(a,c);return J;}
+function _salto3484(S,P,av,dt,_trova){if(av._isGk)return;const R=S._ar3484,q=R&&R.k===P.hlSitKey&&R.m===av.proc?R.r:-1;if(!((q>0&&q<0.42)||av._gName==='header'||(av._m3484&&av._m3484.aria)))return;
+  const T=THREE,v=S._v3484||(S._v3484=new T.Vector3());let b=0;if(av._footL&&av._footR){av._footL.getWorldPosition(v);const f=v.y;av._footR.getWorldPosition(v);b=Math.min(f,v.y)-(av._fs203||0.118);}
+  const J=_molla3484(av,q,dt,b);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3484))_gambe3345(av,J,_trova);
+  if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_T3484&&window.__CPM_T3484.length<4000){av.root.updateMatrixWorld(true);const V=n=>_trova(av.visualRoot||av.root,new RegExp('^'+n+'$','i')).getWorldPosition(new T.Vector3());let g=0,p=9;/* testimone, nei due bracci: attesa, quota del piede e della testa, piega del ginocchio */
+    for(const l of ['l','r']){const C=V('calf_'+l),F=V('foot_'+l);p=Math.min(p,F.y);g=Math.max(g,C.clone().sub(V('thigh_'+l)).angleTo(F.sub(C))*180/Math.PI);}
+    window.__CPM_T3484.push([+(performance.now()/1000).toFixed(3),av.proc._nf||'',av._gName||'',+q.toFixed(2),+(av._gw||0).toFixed(2),+(p-0.118).toFixed(3),+J.c.toFixed(2),+V('head').y.toFixed(3),+g.toFixed(0),+av.proc.position.x.toFixed(2),+av.proc.position.z.toFixed(2)]);}}
 const _no2683=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2683;
 const _no2684=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2684;
 const _no2685=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2685;const _no2878=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G2878;
@@ -11787,7 +11801,7 @@ const S94=sr.current;let q94=S94._t1894;
           /* [giro 2969 PO-3196, rosso __CPM_NO_G2969, guardiano incornata-al-volo-2969] IL COMPAGNO CARICA MENTRE IL PALLONE ARRIVA. MISURATO (caccia-2543, 28 cross finiti
              di testa su 28): la clip di testa partiva solo ad arrivo avvenuto, quindi il pallone saliva di colpo da 1,4 a 1,7-1,9 e restava attaccato alla fronte 5-6
              fotogrammi (0,17-0,2 s) prima di ripartire. Ora il gesto si arma negli ultimi 0,24 s del volo e la frustata cade sull'arrivo. */
-          const _r9=Math.max(0,_uF8-u)*ballArcDur;if(_hy8!==0.35&&_g380On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2969)&&_r9<=0.24){const S9=sr.current;let M9=S9._m380;
+          const _r9=Math.max(0,_uF8-u)*ballArcDur;sr.current._ar3484=_hy8!==0.35?{k:P.hlSitKey,m:_M8,r:_r9}:null;/* [giro 3484] quanto manca all'incornata del compagno: si carica prima di staccare */if(_hy8!==0.35&&_g380On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2969)&&_r9<=0.24){const S9=sr.current;let M9=S9._m380;
             if(!M9||M9.k!==P.hlSitKey){M9=S9._m380={k:P.hlSitKey,mesh:_M8,j:0,rem:_r9,pre:1,y0:_hy8};S9._mateFx={mesh:_M8,name:"header",t:_r9+0.55};}
             if(M9.mesh===_M8&&M9.pre){M9.rem=_r9;M9.j+=aDt;if(_M8._rcvT==null){const _a9=(glbAvatars||[]).find(a=>a&&a.proc===_M8);if((_a9&&_a9.gestures?(_a9._gName==='header'&&(+_a9._gw||0)>=0.5):M9.j>=0.05)||M9.j>=0.15){_M8._rcvT=0;S9._j380m=_M8;}}
             if(M9.pre&&M9.y0!=null)_hy8=Math.max(_hy8,M9.y0+0.75*(1-_r9/0.24));/* la fronte sale di circa 0,7 u nel salto: il pallone la aspetta li' */}}
@@ -24749,7 +24763,8 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             if(_ai===0&&(sr.current._cerLift===1||sr.current._celLift371===1)&&_a._gName==='lift'&&_a._gAct){/* [7.384.0] il congelamento all'apice esisteva SOLO per la cerimonia: senza, la clip d'esultanza arrivava in fondo, veniva rilasciata e ri-armata al fotogramma dopo — misurato un ri-armo per esultanza anche a scala corretta. Braccia al cielo si TENGONO. */const _ld=_a._gAct.getClip().duration||1;if(sr.current._cerLift===1&&P.ceremony&&P.ceremony.light&&!(typeof window!=='undefined'&&window.__CPM_NO_FESTA57)){/* [7.999.57 collaudo PO «l'eroe rimane freezato per un po'» nella festa di fine partita] MISURATO (sonda festa coi corpi): nella festa LEGGERA (niente trofeo) la clip mx-victory-jump restava in pausa al 34% — a meta' salto — per tutti i festeggiamenti (>10 s). Il congelamento all'apice serve a tenere la COPPA in mano: senza coppa l'esultanza si suona intera e riparte. Rosso __CPM_NO_FESTA57. */_a._gAct.paused=false;if((_a._gAct.time||0)>=_ld*0.97)_a._gAct.time=0.02*_ld;}else{_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*((typeof window!=='undefined'&&_CPM_TEST&&window.__CPM_LIFTFR!=null)?+window.__CPM_LIFTFR:((typeof window!=='undefined'&&window.__CPM_NO_POSA191)?0.34:0.45)));}}/* [7.999.118 collaudo PO-191 «eroe in posa sbagliata (gamba alzata)»] MISURATO scorrendo mx-victory (testimone __CPM_CER476.mani.pL/pR): al 34% l'eroe e' a META' SALTO — piedi 0,25-0,39 sul piano, gambe divaricate, braccia piegate; al 45% e' in piedi (piedi 0,20 contro 0,12-0,16 da fermo) con le braccia tese al massimo (mani 2,14 sopra i piedi) e la coppa in presa (0,05). Si congela li'. Rosso __CPM_NO_POSA191. __CPM_LIFTFR: solo collaudo, per scorrere la clip *//* [7.24.1] avanza fino all'APICE della rimessa (mani sopra la testa) e CONGELA — niente lancio */
             {const _gTot=Math.min(1,_a._gw*(_a._w89!=null?_a._w89:1)+(_a._gPw||0)),_lbW=_lb*_lb*(3-2*_lb);/* [7.49.0 BL-06] smoothstep sul blend idle↔corsa (estremi morbidi) + il totale gesto include il prev in fade → pesi sempre ≈1 */
             {const _ws=((_ai===0||!(typeof window!=='undefined'&&window.__CPM_NO_G2208))&&_a._spr252)?(_a._ws252||0):0;if(_a.run){_a.run.weight=_lbW*(1-_gTot)*(1-_ws);_cambio2272(_a);}if(_ws||(_a._spr252&&_a._spr252.weight))_a._spr252.weight=_lbW*(1-_gTot)*_ws;}/* [PO-252/1] la corsa si divide fra jog e scatto */if(_a.idle)_a.idle.weight=(1-_lbW)*(1-_gTot);_attesa32(_a,P,aDt,sr.current);}
-            if(_ai===0)_via3345(_a);_updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);if(_ai===0&&celebT>=0&&isResult)_gambe3345(_a,sr.current._j3345,_findBone904);
+            if(_ai===0||_a._g3345)_via3345(_a);_updateAvatarMixerLod(_a,aDt,_ai,true);_passi469(_a,aDt,true);if(_ai===0&&celebT>=0&&isResult)_gambe3345(_a,sr.current._j3345,_findBone904);
+            if(_ai>0&&isResult&&!P.ceremony)_salto3484(sr.current,P,_a,aDt,_findBone904);
             if(_ai===0&&isResult&&celebT<0&&P.hlType==='header'&&!P.hlDef&&(P.hlVariant!=='header_diving'||(typeof _angolo2698==='function'&&_angolo2698()))&&_a._footL&&_a._footR){const S=sr.current,_v=S._v3346||(S._v3346=new THREE.Vector3());_a._footL.getWorldPosition(_v);const _f1=_v.y;_a._footR.getWorldPosition(_v);
               const _b=Math.min(_f1,_v.y)-(_a._fs203!=null?_a._fs203:0.118),_x=S._p3346,_vl=_x&&aDt>0?Math.hypot(hero.position.x-_x[0],hero.position.z-_x[1])/aDt:0;S._p3346=[hero.position.x,hero.position.z];
               const J=_testa3346(S,P.hlSitKey,_a,_vl,aDt,_b);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3346)){const _hb=S._hb3346||(S._hb3346=_findBone904(_a.visualRoot||_a.root,/^(head|(mixamorig:?)?Head)$/i));let _y=0;if(_hb){_hb.getWorldPosition(_v);_y=_v.y;}
@@ -24802,7 +24817,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             }
             continue;// [6.76.0 LMV-A2] il gesto rispetta il bullet-time (aDt, non dt): prima la gamba calciava a 3.5× mentre corpo+palla andavano in slow-mo
           }
-          if(_a.mx){const _lbW=_lb*_lb*(3-2*_lb);const _ws08=_a._spr252?(_a._ws252||0):0;/* [giro 2208] la corsa si divide fra jog e scatto anche fuori dal ramo dei gesti */if(_a.run){_a.run.weight=_lbW*(1-_ws08);_cambio2272(_a);}if(_a._spr252&&(_ws08||_a._spr252.weight))_a._spr252.weight=_lbW*_ws08;if(_a.idle)_a.idle.weight=1-_lbW;_attesa32(_a,P,aDt,sr.current);_updateAvatarMixerLod(_a,aDt,_ai,false);_passi469(_a,aDt,true);/* [giro 469] piedi piantati e passi a radice ferma */}/* [7.49.0 BL-06] smoothstep anche sugli off-ball */
+          if(_a.mx){const _lbW=_lb*_lb*(3-2*_lb);const _ws08=_a._spr252?(_a._ws252||0):0;/* [giro 2208] la corsa si divide fra jog e scatto anche fuori dal ramo dei gesti */if(_a.run){_a.run.weight=_lbW*(1-_ws08);_cambio2272(_a);}if(_a._spr252&&(_ws08||_a._spr252.weight))_a._spr252.weight=_lbW*_ws08;if(_a.idle)_a.idle.weight=1-_lbW;_attesa32(_a,P,aDt,sr.current);if(_a._g3345)_via3345(_a);_updateAvatarMixerLod(_a,aDt,_ai,false);_passi469(_a,aDt,true);if(isResult&&!P.ceremony)_salto3484(sr.current,P,_a,aDt,_findBone904);/* [giro 469] piedi piantati e passi a radice ferma */}/* [7.49.0 BL-06] smoothstep anche sugli off-ball */
         }
         /* [7.999.33 strumento, sola lettura — collaudo PO «i colpi di testa non sono sincronizzati con la velocita' del cross, salta troppo presto»]
             Nelle scene di testa registra a ogni fotogramma: tempo di scena, quota della testa dell'eroe, distanza pallone-testa, gesto montato.
