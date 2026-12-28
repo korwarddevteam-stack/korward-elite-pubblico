@@ -2660,6 +2660,7 @@
     "corsa-sguardo-3339": "node corsa-sguardo-3339.mjs",
     "alberi-terra-3340": "node alberi-terra-3340.mjs",
     "parata-cordolo-3356": "node parata-cordolo-3356.mjs",
+    "abiti-schiena-3357": "node abiti-schiena-3357.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
