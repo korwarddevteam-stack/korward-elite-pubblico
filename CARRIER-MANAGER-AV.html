@@ -36026,6 +36026,10 @@ const S94=sr.current;let q94=S94._t1894;
                  vicino la caviglia stava a 0,34 dal pallone, 2 cm oltre la soglia: niente tocco, e per mezzo secondo gamba tesa e pallone fermi mentre l'eroe arretrava. Se il piede comincia ad
                  allontanarsi dopo essere arrivato entro 0,5, quello era il tocco. */
               else if(!(typeof window!=='undefined'&&window.__CPM_NO_G3289)&&_un605>=0.36&&G.fm<=0.5&&_fd>G.fm+0.004){G.tocco=true;G.via='sfiora';}
+              /* [giro 3422 PO-3649, rosso __CPM_NO_G3422, guardiano perso-subito-3422] INTERVENTO PERSO: L'AVVERSARIO RIPARTE MENTRE L'EROE SI ALLUNGA. MISURATO (partite vere, semi 491 hl 2 e 492 hl 2,
+                 «Chiusura immediata» persa): il piede non arriva mai (minimo 0,59-0,67), il gesto si scioglie a 0,55 s ma pallone e avversario aspettavano la fine della clip, 1,05 s: mezzo secondo
+                 fermi in piedi l'uno davanti all'altro. Se l'intervento e' fallito e a gamba distesa il pallone e' ancora fuori portata, l'attesa finisce li'. */
+              else if(!(typeof window!=='undefined'&&window.__CPM_NO_G3422)&&P.hlSuccess!==true&&_un605>=0.42/* prima il piede puo' ancora arrivare: gi54 lo tocca a 0,40 */&&G.fm>0.5)G.via='perso';
               else if(ballArcT+aDt>=0){if(_un605<(_sc3202?0.48:0.66)&&G.w<1.3){G.w+=aDt;ballArcT=-aDt;}else G.via=(_un605>=0.66?'clip':'tetto');}}
             else if(!G.tocco&&ballArcActive&&ballArcT>0&&!G.via)G.via='partito';
             if(typeof window!=='undefined'&&window.__CPM_REC&&G.via&&!G.rec){G.rec=1;try{const W=(window.__CPM_G605=window.__CPM_G605||[]);if(W.length<400)W.push({k:String(P.hlSitKey),via:G.via,fd:G.fd,w:+G.w.toFixed(2),u:+_un605.toFixed(2),n:G.n});}catch(_eW){}}}
