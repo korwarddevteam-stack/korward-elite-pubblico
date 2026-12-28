@@ -18116,6 +18116,13 @@ function _fuori3176(av,dt,k/* 0 = lascia andare la mano, con la stessa molla */)
 /* [giro 3178 · PO-3405] LA MANO CHE LASCIA LA COSCIA NON SALTA. A regola piena la mano segue la coscia (giro 2442); appena cominciava il rilascio quella correzione spariva tutta insieme e
    restava la posa calcolata da seduto: chi si era alzato aveva le mani di colpo 26 cm piu' su. Ora si sfuma la posa GIA' corretta. Rosso __CPM_NO_G3178. */
 function _g3178(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3178);}
+/* [giro 3488 · PO-3715] LE MANI SCENDONO SULLE COSCE DA SOPRA. Finito un gesto, chi e' seduto riporta le mani giu' in 0,45 s: il percorso tagliava dentro la coscia, fino a 4 cm per un
+   terzo di secondo (misurato a ogni spogliatoio su due compagni). Ora nel mezzo della rampa il braccio intero gira dalla spalla e tiene la mano ALZA3488 metri piu' su; partenza e
+   arrivo invariati. Provato e scartato: una posa di mezzo rialzata, la mano svolazzava. Rosso __CPM_NO_G3488. */
+const ALZA3488=0.03;
+function _alza3488(S,k){const h=4*k*(1-k)*ALZA3488,T=THREE;if(!(h>1e-4)||(typeof window!=='undefined'&&window.__CPM_NO_G3488))return;for(const [b] of S.posa){if(!/^upperarm_/.test(b.name))continue;const H=S.B['hand_'+b.name.slice(-1)];if(!H)continue;b.updateWorldMatrix(true,true);
+  const d=H.getWorldPosition(new T.Vector3()).sub(b.getWorldPosition(new T.Vector3())),o=Math.hypot(d.x,d.z);if(o<0.08)continue;const asse=new T.Vector3().crossVectors(d,new T.Vector3(0,1,0)).normalize(),qp=b.parent.getWorldQuaternion(new T.Quaternion()).normalize();/* solo la differenza, nel sistema del padre: rileggere la rotazione intera di un osso con scala non uniforme dava scatti di 3 cm */
+  b.quaternion.premultiply(qp.clone().invert().multiply(new T.Quaternion().setFromAxisAngle(asse,Math.min(0.3,h/o))).multiply(qp)).normalize();}}
 function _maniSu1884(av,w,gomito/* quanto il gomito va in fuori, se diverso da M1884 */){if(!_g1884()||!(w>0))return null;let S=av.userData.m1884;const T=THREE;
   if(!S){S=av.userData.m1884={pre:null,posa:null,B:{}};av.traverse(o=>{if(o.isBone&&/^(thigh|calf|hand)_[lr]$/.test(o.name))S.B[o.name]=o;});const B=S.B;const quota=_coscia1884(av),qa=av.getWorldQuaternion(new T.Quaternion()).normalize().invert(),sal=[];av.traverse(o=>{if(o.isBone&&CATENA1884.test(o.name))sal.push([o,o.quaternion.clone()]);});S.r={};
     for(const l of ['l','r']){const H=B['thigh_'+l],K=B['calf_'+l];if(!H||!K)continue;const h=H.getWorldPosition(new T.Vector3()),k=K.getWorldPosition(new T.Vector3()),d=k.clone().sub(h),s=l==='l'?1:-1,W=M1884();
@@ -18124,7 +18131,7 @@ function _maniSu1884(av,w,gomito/* quanto il gomito va in fuori, se diverso da M
     av.updateMatrixWorld(true);if(_g3314()){S.c3314={};const w=n=>new T.Vector3().setFromMatrixPosition(n.matrixWorld);for(const l of ['l','r']){const A=B['thigh_'+l],K=B['calf_'+l],H=B['hand_'+l],D=(av.userData.nb1019||{})['middle_03_'+l];if(!A||!K||!H||!D)continue;const asse=new T.Line3(w(A),w(K)),d=o=>{const q=w(o);return asse.closestPointToPoint(q,false,new T.Vector3()).distanceTo(q)-0.002;};const kk=w(K).sub(w(A)).normalize(),su=_davanti3314(av,l,kk,new T.Vector3());S.c3314[l]={m:d(H),d:d(D),y:kk.y,p:w(D).sub(w(H)).normalize().dot(su)};}}S.su2442={};for(const l of ['l','r'])if(B['thigh_'+l]&&B['hand_'+l])S.su2442[l]=B['thigh_'+l].worldToLocal(B['hand_'+l].getWorldPosition(new T.Vector3()));
     S.posa=sal.map(([b])=>[b,b.quaternion.clone()]);for(const [b,q] of sal)b.quaternion.copy(q);}
   if(!S.posa)return null;S.pre=S.posa.map(([b])=>[b,b.quaternion.clone()]);const k=w*w*(3-2*w);for(const [b,q] of S.posa){b.quaternion.normalize();if(k>=0.999||_g3178())b.quaternion.copy(q);else b.quaternion.slerp(q,k);}
-  if(k>=0.999||_g3178())_segueCoscia2442(av,S);if(k<0.999&&_g3178())for(const [b,q] of S.pre)b.quaternion.normalize().slerp(q,1-k);
+  if(k>=0.999||_g3178())_segueCoscia2442(av,S);if(k<0.999&&_g3178()){for(const [b,q] of S.pre)b.quaternion.normalize().slerp(q,1-k);_alza3488(S,k);}
   for(const l of ['l','r'])if(S.B['hand_'+l])S.B['hand_'+l].userData.perno1875=w>0.5?0:undefined;av.updateMatrixWorld(true);return S.r;}
 const M1884=()=>(typeof window!=='undefined'&&window.__CPM_M1884)||{t:0.56,dentro:0.05,lato:0.05,gomito:0.55,piega:_g3314()?0.15:1.1,pend:-0.12};
 /* [giro 2012 · PO-2239] DA SEDUTI IL PANTALONCINO NON E' UN TUBO. Disegnato per chi sta in piedi, l'orlo sta a 3-4 cm dalla coscia: piegata la gamba restava rigido e
