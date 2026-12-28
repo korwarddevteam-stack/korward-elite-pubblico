@@ -4826,6 +4826,18 @@ function _spoglia2482(o,d){try{if(!o||typeof o!=='object'||(typeof window!=='und
     try{delete o[k];}catch(_e){}}}catch(_e){}return o;}
 (function(){try{if(typeof THREE==='undefined'||typeof WeakRef==='undefined')return;for(const P of [THREE.BufferGeometry.prototype,THREE.Material.prototype,THREE.Texture.prototype]){const a0=P.addEventListener;if(!a0||a0._p2482)continue;
   const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}return a0.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
+/* [giro 3476 · PO-3703, Antonio 28/12 «cerca di ottimizzare le prestazioni il più possibile!»] LA PARTITA FINITA NON RESTA IN MEMORIA DENTRO UN MATERIALE. La controluce del giro 1705
+   avvolge lo shader dei materiali; alcuni sono dei modelli in cache, condivisi da tutte le partite. La funzione nasceva dentro la partita e se la tirava dietro intera (scena, disegnatore):
+   circa +100 MB a partita, misurato con l'istantanea. In piu' ogni partita avvolgeva l'involucro di quella prima. Ora la funzione nasce qui, fuori, e l'involucro vecchio si sostituisce.
+   Shader e chiave del programma sono gli stessi. Rosso __CPM_NO_G3476, guardiano memoria-2483 (parte B). */
+function _avvolgi3476(_KIT866,U,Z,visti,visti0,rosso){
+  return (m,eroe)=>{if(visti.has(m)||(!eroe&&visti0.has(m)))return m;const kit=_KIT866.test(m.name||''),proto=THREE.Material.prototype,pre0=m.onBeforeCompile,pk=m.customProgramCacheKey===proto.customProgramCacheKey?(pre0===proto.onBeforeCompile?'':String(pre0)):m.customProgramCacheKey(),pre=!rosso&&pre0._pre3476||pre0;/* il giro di prima (o la partita di prima) si toglie, non si avvolge */
+        const cl=kit&&eroe,q=cl?m.clone():m,fu=eroe?(kit?U.f1705:U.p1705):Z;if(cl)q.extensions=Object.assign({},m.extensions);
+        const f=function(sh,re){if(pre&&pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.uniforms.c1705){sh.uniforms.f1705=fu;return;}/* la testa 470 nasce dal materiale del corpo gia' preparato: due volte = shader rotto, eroe senza testa (visto) */if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;
+          sh.uniforms.f1705=fu;sh.uniforms.c1705=U.c1705;sh.fragmentShader='uniform float f1705;\nuniform vec3 c1705;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',
+            '{vec3 n5=normalize(normal);float e5=1.0-clamp(abs(dot(n5,normalize(vViewPosition))),0.0,1.0);float s5=0.30+0.70*smoothstep(-0.35,0.75,(vec4(n5,0.0)*viewMatrix).y);gl_FragColor.rgb+=c1705*(f1705*s5*smoothstep(0.42,1.0,e5)*e5);}\n#include <tonemapping_fragment>');};
+        f._g1741=(pre===proto.onBeforeCompile)||!!(pre&&pre._g1741);f._pre3476=pre;if(rosso)f._scena3476=rosso;q.onBeforeCompile=f;q.customProgramCacheKey=()=>pk.indexOf('l1705')>=0?pk:'l1705|'+pk;q.needsUpdate=true;(eroe?visti:visti0).add(q);return q;};
+}
 function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(),g=(o,k)=>{if(!o||V.has(o))return;V.add(o);const L=o._listeners&&o._listeners.dispose;if(L)for(const f of L)C[k].set(f,(C[k].get(f)||0)+1);};
   try{scene.traverse(o=>{g(o.geometry,0);const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m)continue;g(m,1);for(const k in m){const v=m[k];if(v&&v.isTexture)g(v,2);}}});}catch(_e){}
   const F=[];for(const M of C){let b=null,n=0;for(const [f,c] of M)if(c>n){n=c;b=f;}if(b&&n>=5)F.push(b);}return F;}
@@ -9390,12 +9402,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     const _lu1705=(typeof window!=='undefined'&&window.__CPM_NO_G1705)?null:(()=>{const Z={value:0},U={f1705:{value:0},p1705:{value:0},c1705:{value:new THREE.Color().setHex(tod==='dusk'?0xffc58a:tod==='day'?0xfff6e4:0xd6e6ff)}},forza=tod==='day'?0.45:tod==='dusk'?0.85:0.95,visti=new WeakSet(),visti0=new WeakSet();
       /* tutti i corpi in campo passano di qui con la controluce a ZERO e l'eroe con la sua: stesso shader per tutti, nessun programma in piu'
          (la prima stesura, solo sull'eroe, ne aggiungeva 6 da compilare: budget-1631) */
-      const avvolgi=(m,eroe)=>{if(visti.has(m)||(!eroe&&visti0.has(m)))return m;const kit=_KIT866.test(m.name||''),proto=THREE.Material.prototype,pre=m.onBeforeCompile,pk=m.customProgramCacheKey===proto.customProgramCacheKey?(pre===proto.onBeforeCompile?'':String(pre)):m.customProgramCacheKey();
-        const cl=kit&&eroe,q=cl?m.clone():m,fu=eroe?(kit?U.f1705:U.p1705):Z;if(cl)q.extensions=Object.assign({},m.extensions);
-        const f=function(sh,re){if(pre&&pre!==proto.onBeforeCompile)pre.call(this,sh,re);if(sh.uniforms.c1705){sh.uniforms.f1705=fu;return;}/* la testa 470 nasce dal materiale del corpo gia' preparato: due volte = shader rotto, eroe senza testa (visto) */if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;
-          sh.uniforms.f1705=fu;sh.uniforms.c1705=U.c1705;sh.fragmentShader='uniform float f1705;\nuniform vec3 c1705;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',
-            '{vec3 n5=normalize(normal);float e5=1.0-clamp(abs(dot(n5,normalize(vViewPosition))),0.0,1.0);float s5=0.30+0.70*smoothstep(-0.35,0.75,(vec4(n5,0.0)*viewMatrix).y);gl_FragColor.rgb+=c1705*(f1705*s5*smoothstep(0.42,1.0,e5)*e5);}\n#include <tonemapping_fragment>');};
-        f._g1741=(pre===proto.onBeforeCompile)||!!(pre&&pre._g1741);q.onBeforeCompile=f;q.customProgramCacheKey=()=>pk.indexOf('l1705')>=0?pk:'l1705|'+pk;q.needsUpdate=true;(eroe?visti:visti0).add(q);return q;};
+      const avvolgi=_avvolgi3476(_KIT866,U,Z,visti,visti0,(typeof window!=='undefined'&&window.__CPM_NO_G3476)?()=>scene:null);
       return{U,n:0,
         prepara(v,eroe){if(!v)return;const T=this;if(v.userData.l2194!==true)v.userData.l2194=!!eroe;/* [giro 2194] */v.traverse(o=>{if(!o.isMesh||!o.material)return;const w=m=>{if(!m||m.transparent||m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile/* capi senza shader proprio (calzettoni, scarpe): niente variante in piu' */||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshToonMaterial)||visti.has(m)||(!eroe&&visti0.has(m)))return m;if(eroe)T.n++;return avvolgi(m,eroe);};
           o.material=Array.isArray(o.material)?o.material.map(w):w(o.material);});},

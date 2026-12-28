@@ -40,3 +40,13 @@ Resta: il montaggio della scena stessa, 1,2-3 s in un colpo, sotto la schermata 
   diceva rosso con 18 teste pronte su 18. Ora l'elenco vuoto vale solo se nessuna testa e' provvisoria. Nessuna soglia cambiata.
 - `vesti-1252` era rosso su «identici»: dal giro 3312 il conto del vestito porta i materiali delle braccia, con sigle a caso diverse a ogni apertura. Il controllo ora li salta,
   e salta la trama della testa, che arriva quando e' pronta. Le trame dei vestiti si confrontano tutte come prima.
+
+## 3476 · PO-3703 · la partita finita restava in memoria
+
+- Trovato dalla catena: `memoria-2483` parte B rossa, e lo era gia' sulla 792 senza questi giri (dopo la 1ª partita 1 scena viva e 230 MB).
+- Causa, letta nell'istantanea della memoria: la controluce del giro 1705 avvolge lo shader dei materiali; uno e' del modello in cache `cgtrader-review-lod2`, comune a tutte le
+  partite. La funzione nasceva dentro la partita e se la tirava dietro intera, e ogni partita avvolgeva l'involucro della precedente.
+- Correzione: `_avvolgi3476` (src/12) nasce fuori dalla partita e sostituisce l'involucro vecchio. Shader e chiavi dei programmi non cambiano (`luce-1705` verde).
+- Banco, percorso vero, Home dopo la partita (raccolta forzata): 1ª 309 → 138 MB (230 sulla 792), 2ª 410 → 154 MB; scene vive 3 → 0. Sul telefono di Antonio non misurato.
+- Guardiano `memoria-2483`, nuovo braccio rosso `CPM_ROSSO=3476` (`__CPM_NO_G3476`).
+- Regola: una funzione messa su un materiale (`onBeforeCompile`, `customProgramCacheKey`) nasce a livello di modulo, mai dentro la partita: il materiale puo' essere di un modello in cache.

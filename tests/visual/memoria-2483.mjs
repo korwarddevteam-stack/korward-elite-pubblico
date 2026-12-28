@@ -7,10 +7,11 @@
    B · percorso vero: dal salvataggio fixtures/carriera-2483.json il robot gioca CPM_PARTITE2483 partite (predefinito 2) con tocchi
        veri, senza ?cpmtest, a 2x; nella Home dopo ogni partita nessuna scena viva e heap sotto CPM_MB2483 MB (predefinito 260).
    Rosso: CPM_ROSSO=1 accende window.__CPM_NO_G2482 (testimoni non spogliati, ascoltatori non staccati): il guardiano deve cadere.
+   CPM_ROSSO=3476 [giro 3476 PO-3703]: la controluce torna a tenere la partita finita dentro un materiale condiviso; cade la parte B (basta una partita).
    CPM_PARTE2483=A|B per una parte sola. */
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-const ROSSO = process.env.CPM_ROSSO === '1', PARTE = process.env.CPM_PARTE2483 || 'AB';
+const ROSSO = process.env.CPM_ROSSO === '3476' ? 3476 : process.env.CPM_ROSSO === '1', PARTE = process.env.CPM_PARTE2483 || 'AB';
 const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || 2), MB = +(process.env.CPM_MB2483 || 260);
 const guai = []; const ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
 const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
@@ -18,7 +19,7 @@ const srv = await startServer(), b = await launchBrowser(), port = srv.address()
 async function pagina(url) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([s, r]) => { if (r) window.__CPM_NO_G2482 = 1; try { localStorage.setItem('cpm-match-speed', '2'); } catch (e) {}
+  await page.addInitScript(([s, r]) => { if (r === 3476) window.__CPM_NO_G3476 = 1; else if (r) window.__CPM_NO_G2482 = 1; try { localStorage.setItem('cpm-match-speed', '2'); } catch (e) {}
     if (!sessionStorage.getItem('i2483')) { localStorage.setItem('cpm-v3', s); sessionStorage.setItem('i2483', '1'); } }, [SAVE, ROSSO]);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${url}`, { waitUntil: 'load', timeout: 120000 });
