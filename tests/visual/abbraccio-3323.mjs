@@ -5,6 +5,7 @@
      A  nessuna mano all'altezza della testa dell'altro: almeno 14 cm sotto (prima: avambraccio agganciato al collo, gomito sopra la testa);
      B  una mano alta (spalle/scapole) e una bassa (vita): quote diverse di almeno 8 cm per ciascuno;
      F  nessuna mano sulla faccia dell'altro (>= 0,22 u dalla testa);
+     P  (28/12, «restano poco naturali») mezzo passo: ciascuno porta avanti il piede destro di 5-25 cm, il sinistro resta fermo (<= 1,5 mm);
      V  le mani non saltano (velocita' massima dopo la messa in scena <= 4 u/s, la soglia di scambio-1031).
    Verde: tutto rispettato. Rosso `CPM_ROSSO=1` (bandiera __CPM_NO_G3323 = abbraccio del giro 1580): deve fallire S o A. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
@@ -24,10 +25,15 @@ try {
       aMin = Math.min(aMin, B.te[1] - h[1]); fMin = Math.min(fMin, d3(h, B.te)); }
     bMin = Math.min(bMin, Math.abs(A.hl[1] - A.hr[1]));
   }
+  /* P passo: nell'abbraccio ciascuno porta avanti il piede destro di 5-25 cm, il sinistro resta fermo (<= 1,5 mm) */
+  let pMin = 9, pMax = 0, sx = 0;
+  for (const bi of [3, 4]) { const v = R.raw.filter(r => r[0] >= 0.03 && r[bi] && r[bi].foot_r); if (!v.length) { pMin = 0; continue; }
+    let m = 0; for (const r of v) { m = Math.max(m, d3(r[bi].foot_r, v[0][bi].foot_r)); if (r[bi].foot_l) sx = Math.max(sx, d3(r[bi].foot_l, v[0][bi].foot_l)); }
+    pMin = Math.min(pMin, m); pMax = Math.max(pMax, m); }
   const V = R.saltoScena ?? 99;
-  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4 };
+  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4, P: pMin >= 0.05 && pMax <= 0.25 && sx <= 0.0015 };
   const f = x => x.toFixed(3);
-  console.log(`campioni ${W.length} (t ${T0}-${T1}) · S mani oltre il petto min ${f(sMin)} · A sotto la testa min ${f(aMin)} · B dislivello min ${f(bMin)} · F faccia min ${f(fMin)} · V ${V}`);
+  console.log(`campioni ${W.length} (t ${T0}-${T1}) · S mani oltre il petto min ${f(sMin)} · A sotto la testa min ${f(aMin)} · B dislivello min ${f(bMin)} · F faccia min ${f(fMin)} · V ${V} · P passo ${f(pMin)}-${f(pMax)} sinistro ${(sx*1000).toFixed(2)} mm`);
   const ok = W.length >= 20 && Object.values(c).every(Boolean);
   if (!(W.length >= 20)) console.log('NON GIUDICATO: troppo pochi campioni nell\'abbraccio');
   if (ROSSO) { esito = (W.length >= 20 && (!c.S || !c.A)) ? 0 : 1; console.log(`braccio ROSSO (__CPM_NO_G3323): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }

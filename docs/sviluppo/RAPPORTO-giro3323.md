@@ -29,3 +29,12 @@ davanti ai visi al distacco (anche nella versione di prima), cosa che nel gioco 
 (`__CPM_PAUSA1944`): sonde `abbraccio-3323-video.mjs` e `abbraccio-3323-foto.mjs`.
 
 Filmati: /mnt/project-files/giri/3323/ (abbraccio-prima-dopo-gioco.mp4, abbraccio-prima-dopo-tre4.mp4).
+
+## Seconda strada (28/12, dopo «I video degli abbracci restano poco naturali»)
+- Causa misurata, vista di lato: piedi piantati a 62 cm, bacini lontani, corpi a V rovesciata; nell'arrivo braccia aperte a T (giudizio cieco).
+- Mezzo passo: nell'abbraccio ciascuno porta avanti il piede destro di 15 cm verso l'altro e il bacino scende meno (`_gambe1031` parametro `pas`), poi lo riporta.
+- Arrivo coi gomiti piegati e le mani all'altezza del petto (chiave u0.10); fine abbraccio senza la posa a braccia basse (`_br3323` vuota).
+- Non a specchio: l'avversario arriva un decimo dopo l'eroe (`wB`); teste piu' girate (collo ×1,3, testa ×1,4).
+- Controlli: abbraccio-3323 verde con la nuova voce P (passo 0,150 su entrambi, sinistro 0,87 mm), rosso cade (S, A, F, P); scambio-1031 verde (il piede destro nel tratto 6,55-8,85 lo giudica abbraccio-3323; `CPM_NO_PASSO3323` torna alla regola di prima), scambio-1025 verde, braccia-1580 verde e rossi.
+- Non girati: gate completo, partita-vera.
+- Filmati: /mnt/project-files/giri/3323/abbraccio-v2-gioco.mp4 e abbraccio-v2-tre4.mp4 (stanotte accanto al nuovo).
