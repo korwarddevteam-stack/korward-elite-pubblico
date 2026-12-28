@@ -384,7 +384,7 @@ function InterviewScena2D({avatarId=0,club=null,ctx="win",seed=7,jName=null,part
   const _rid=React.useMemo(()=>{const a=[];for(let r=0;r<6;r++){const n=(r%2)?2:3;const q=[];
     for(let k=0;k<n;k++)q.push(((r+k)%2)===0);a.push(q);}return a;},[]);
   if(ctx==="weekly"&&_g2048())return(<ZonaMista2048 trofei={trofei} avatarId={avatarId} club={club} jName={jName} eroe={eroe} testate={testate} scala416={scala416}/>);/* [giro 2048] la settimanale ha la sua zona mista */
-  if(_g1187())return(<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416} casa={casa} comp={comp} trofei={trofei}/>);/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
+  if(_g1187()){const sala=<SalaStampa1187 avatarId={avatarId} club={club} ctx={ctx} jName={jName} partita={partita} opp={opp} eroe={eroe} testate={testate} scala416={scala416} casa={casa} comp={comp} trofei={trofei}/>;return _g3523()?<ScenaPronta3441 k="sala" firma={firma3523({avatarId,club,eroe,testate,casa,comp,trofei})}>{sala}</ScenaPronta3441>:sala;}/* [giro 1187] la sala stampa in 3D (solo con __CPM_SI1187 finche' Antonio non approva) */
   return(
     <div aria-hidden="true" data-cpm-scena="intervista2d" style={{position:"absolute",...(scala416?{left:0,top:0,width:SCATOLA416.w,height:SCATOLA416.h,transform:"scale("+scala416+")",transformOrigin:"top left"}/* [giro 416] su PC la scatola del telefono, ingrandita intera */:(_v24&&!(typeof window!=='undefined'&&window.__CPM_NO_IV25))?((typeof window!=="undefined"&&window.__CPM_NO_IV12)?{left:0,right:0,top:0,height:"40%"}:{left:"-14.5%",width:"129%",top:0,height:"40%",transform:"scale(0.775)",transformOrigin:"top center"})/* [7.999.12 collaudo PO «schermata scrollabile, rimpicciolisci qualcosa»] la scena resta com'e' ma in scala: occupa il 31% invece del 40%, senza deformarsi */:{inset:0}),/* [7.998.0 PO «schermata tagliata»] la scena sta nel 40% alto: le risposte hanno lo spazio che serve */overflow:"hidden",pointerEvents:"none",
       background:_n108?"linear-gradient(180deg,"+TINTE.sup+" 0%,"+TINTE.inc+" 44%,"+TINTE.bg+" 100%)":"linear-gradient(180deg,#eceff5 0%,#e6eaf2 44%,#dde2ec 100%)"}}>
@@ -738,6 +738,13 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
     if(!r.done)setTimeout(giro,0);else if(att){_viaSchermo2756(att);att=null;}};
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(giro,0)));
   return()=>{via();try{if(att)att.remove();}catch(_e){}};}
+/* [giro 3523 · PO-3750, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] la sala stampa del dopo partita si montava quando
+   l'intervista era gia' davanti: ora si prepara di nascosto mentre si legge il fischio finale (macchina del giro 3441, chiave 'sala'). La firma e' cio' che
+   la stanza disegna: chi ospita, la competizione, il nome e il volto, le due testate, i trofei. Risultato e titoli sono scritte sopra: arrivano dopo. Rosso __CPM_NO_G3523. */
+const _g3523=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3523);
+const testate3523=p=>((p&&p.journalists)||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));
+function firma3523({avatarId=0,club=null,eroe="",testate=[],casa,comp=null,trofei=null}){const s=c=>c?[c.id,c.n||c.name,c.a,c.c,c.c2,c.p,c.isU18?1:0].join(","):String(c);
+  return [s(club),s(casa),comp?[comp.nome,comp.sigla,comp.col,comp.tipo].join(","):"",eroe,avatarId|0,(testate||[]).slice(0,2).map(t=>t.s+t.c).join(","),trofei?hashStr(JSON.stringify(trofei)):0].join("|");}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
   React.useEffect(()=>{
@@ -1028,10 +1035,10 @@ function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,
     const gz=new T.Vector3(-0.55,1.2,2.4),gzT=new T.Vector3(),GZ=[[-0.55,1.2,2.4],[0.9,1.2,2.2],[-0.2,1.3,3.0],[-1.2,1.15,2.0]];
     const tLampi=[];{let t=1.6;while(t<60){tLampi.push(t);t+=(1.1+rn()*2.6)*(pic?3:lv===1?1.6:1);}}
     const clock=new T.Clock();let el=0,t0=null,fot=0,qPrec=null,lt0=false,iL=0,tL=-9;const VL=_vl2055();
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());fot++;stato.fot=fot;
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(typeof _ferma3441==='function'&&_ferma3441(renderer))return;fot++;stato.fot=fot;
       if(typeof _fermoVelo1029==='function')_fermoVelo1029(VL);
       const velo=(typeof _veloAttivo1029==='function')&&_veloAttivo1029();if(stato.pronta&&!velo&&t0==null)t0=0;
-      if(t0!=null){el+=dt;}stato.t=+el.toFixed(2);
+      if(t0!=null){el+=dt;}if(typeof _attesa3441==='function'&&_attesa3441(renderer.domElement)){t0=null;el=0;}/* [giro 3523] nascosta: la regia comincia quando la si vede */stato.t=+el.toFixed(2);
       if(viva1903&&(fot&1))viva1903.passo(el);
       const [k,u]=inq(el);metti(k,u);if(viva1903&&viva1903.g2053)viva1903.vedi(cam);if(k!==qPrec){if(qPrec)stato.stacchi++;qPrec=k;stato.inq=k;}
       {const v=el>4.2&&el<9.6;if(v!==lt0){lt0=v;setLt(v);}}/* il sottopancia entra col primo mezzo busto ed esce prima del tre quarti */
