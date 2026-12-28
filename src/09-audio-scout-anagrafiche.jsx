@@ -740,9 +740,10 @@ const AudioMgr=(function(){
   const _p96=(k)=>(_g3493On()?{vigilia:0.55,vittoria:0.62,sconfitta:0.52,vita:0.47,presidente:0.44}[k]:0)||T96[k].g;/* [giro 3493] i temi stavano da 3 a 7 dB sotto menu e cerimonie */
   /* [giro 3496 · PO-3723] SECONDE TRACCE: quattro temi hanno due brani e si alternano (mai lo stesso due volte di fila; da un giorno all'altro si parte da quello
      che non toccava). CC0, tools/audio-2696/prepara.py. Rosso window.__CPM_NO_G3496: sempre il primo. */
-  const DUE96={vigilia:1,vittoria:1,sconfitta:1,vita:1};let _giro96={};
-  const _file96=k=>{if(!DUE96[k]||(typeof window!=='undefined'&&window.__CPM_NO_G3496))return k;const n=_giro96[k]==null?Math.floor(Date.now()/864e5):_giro96[k]+1;_giro96[k]=n;return n%2?k+'-b':k;};
-  const T96={vigilia:{g:0.42,loop:true},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true}};
+  const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
+  const DUE96={riunione:1,notte:1,vigilia:1,vittoria:1,sconfitta:1,vita:1};let _giro96={};
+  const _file96=k=>{if(!DUE96[k]||(typeof window!=='undefined'&&window.__CPM_NO_G3496))return k;/* [giro 3497 · PO-3724, Antonio 28/12 sui tamburi «I primi 9 seconda della musica sono fighissimi»] i tamburi aprono sempre la vigilia, a turno con un brano della stessa famiglia; la riunione tecnica ha sempre i tamburi; «The Ancient Legend» passa alla notte prima della finale. Rosso window.__CPM_NO_G3497 */if(_g3497On()){if(k==='riunione')return 'vigilia-b';if(k==='notte')return 'vigilia';if(k==='vigilia'){const n=_giro96[k]==null?0:_giro96[k]+1;_giro96[k]=n;return n%2?'vigilia-c':'vigilia-b';}}const n=_giro96[k]==null?Math.floor(Date.now()/864e5):_giro96[k]+1;_giro96[k]=n;return n%2?k+'-b':k;};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
@@ -753,7 +754,7 @@ const AudioMgr=(function(){
     _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
       g.gain.setValueAtTime(0.0001,now());g.gain.setTargetAtTime(_p96(k),t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
       _t96.log.push(k);if(_t96.log.length>40)_t96.log.shift();if(!D.loop)s.onended=()=>{if(_t96.src!==s)return;_t96.finito[k]=1;_spegni96();};},()=>{if(gen===_t96.gen&&!_t96.src)_t96.ora=null;}/* [giro 3493] rete assente: si ritenta alla prossima scena */);}catch(_e){}}
-  function tema(k,su){if(!T96[k])return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
+  function tema(k,su){if(!T96[k]||(T96[k].solo97&&!_g3497On()))return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
   if(typeof window!=='undefined')window.__CPM_TEMA2696=()=>({ora:_t96.ora,file:_t96.file||null,pila:_t96.pila.slice(),suona:!!_t96.src,s:_t96.src&&_t96.src.buffer?_t96.src.buffer.duration:0,n:{..._t96.n},log:_t96.log.slice()});
   /* [giro 3494 · PO-3721] GLI AMBIENTI. Il tempo in campo si vedeva e non si sentiva (pioggia, temporale, vento), e pullman, aereo, sala stampa, campo
      d'allenamento, mare e sera d'estate erano muti. Chi apre la scena chiama ambiente(nome,true) e alla chiusura ambiente(nome,false) (gancio

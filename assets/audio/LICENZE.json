@@ -3649,7 +3649,7 @@
    }
   },
   "music/temi/2696-vigilia-b.ogg": {
-   "evento": "tema.vigilia-b: prepartita di derby, finali e partite pesanti (a turno)",
+   "evento": "tema.vigilia-b: riunione tecnica e prepartita di derby, finali e partite pesanti",
    "cc0": true,
    "titolo": "Cinematic percussion loop",
    "generatore": "tools/audio-2696/prepara.py",
@@ -3657,14 +3657,14 @@
     "ogg",
     "mp3"
    ],
-   "durata_s": 12.0,
+   "durata_s": 48.0,
    "canali": 2,
    "lufs": -20.0,
-   "picco_dbfs": -11.7,
+   "picco_dbfs": -11.0,
    "loop": true,
    "byte": {
-    "ogg": 85952,
-    "mp3": 144596
+    "ogg": 345896,
+    "mp3": 576596
    },
    "sorgente": {
     "pagina": "https://opengameart.org/content/cinematic-percussion-loop",
@@ -3673,11 +3673,11 @@
     "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
     "letta": "2026-12-28",
     "sha256": "ade4b816c9cfd27993efac89e308f2646e2b0791dcbce521f67cfc3653b25559",
-    "taglio": "tratto [0, 12) s, sfumato in testa e in coda"
+    "taglio": "tratto [0, 12) s, sfumato in testa e in coda, ripetuto 4 volte con un crescendo"
    }
   },
   "music/temi/2696-vigilia-b.mp3": {
-   "evento": "tema.vigilia-b: prepartita di derby, finali e partite pesanti (a turno)",
+   "evento": "tema.vigilia-b: riunione tecnica e prepartita di derby, finali e partite pesanti",
    "cc0": true,
    "titolo": "Cinematic percussion loop",
    "generatore": "tools/audio-2696/prepara.py",
@@ -3685,14 +3685,14 @@
     "ogg",
     "mp3"
    ],
-   "durata_s": 12.0,
+   "durata_s": 48.0,
    "canali": 2,
    "lufs": -20.0,
-   "picco_dbfs": -11.7,
+   "picco_dbfs": -11.0,
    "loop": true,
    "byte": {
-    "ogg": 85952,
-    "mp3": 144596
+    "ogg": 345896,
+    "mp3": 576596
    },
    "sorgente": {
     "pagina": "https://opengameart.org/content/cinematic-percussion-loop",
@@ -3701,7 +3701,7 @@
     "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
     "letta": "2026-12-28",
     "sha256": "ade4b816c9cfd27993efac89e308f2646e2b0791dcbce521f67cfc3653b25559",
-    "taglio": "tratto [0, 12) s, sfumato in testa e in coda"
+    "taglio": "tratto [0, 12) s, sfumato in testa e in coda, ripetuto 4 volte con un crescendo"
    }
   },
   "music/temi/2696-vittoria-b.ogg": {
@@ -3870,6 +3870,62 @@
     "letta": "2026-12-28",
     "sha256": "a02598a7a9da936ac45d7e452f5fe706bee612c9b3ffb2c4622a72fb0c69a51f",
     "taglio": "tratto [0, 55) s, sfumato in testa e in coda"
+   }
+  },
+  "music/temi/2696-vigilia-c.ogg": {
+   "evento": "tema.vigilia-c: prepartita di derby, finali e partite pesanti (a turno coi tamburi)",
+   "cc0": true,
+   "titolo": "Pirates Incoming",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 46.44,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -4.5,
+   "loop": true,
+   "byte": {
+    "ogg": 348686,
+    "mp3": 557876
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/pirates-incoming",
+    "file": "https://opengameart.org/sites/default/files/pirates_incoming_loop.wav",
+    "autore": "Eldritch Grim",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "00d1ec0b442db60ade056fe24a72c18cc0f8deed23301f5ec961029f3eb810f9",
+    "taglio": "tratto [0, 11.61) s, sfumato in testa e in coda, ripetuto 4 volte con un crescendo"
+   }
+  },
+  "music/temi/2696-vigilia-c.mp3": {
+   "evento": "tema.vigilia-c: prepartita di derby, finali e partite pesanti (a turno coi tamburi)",
+   "cc0": true,
+   "titolo": "Pirates Incoming",
+   "generatore": "tools/audio-2696/prepara.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 46.44,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -4.5,
+   "loop": true,
+   "byte": {
+    "ogg": 348686,
+    "mp3": 557876
+   },
+   "sorgente": {
+    "pagina": "https://opengameart.org/content/pirates-incoming",
+    "file": "https://opengameart.org/sites/default/files/pirates_incoming_loop.wav",
+    "autore": "Eldritch Grim",
+    "licenza": "CC0 (campo License(s) della pagina OpenGameArt)",
+    "letta": "2026-12-28",
+    "sha256": "00d1ec0b442db60ade056fe24a72c18cc0f8deed23301f5ec961029f3eb810f9",
+    "taglio": "tratto [0, 11.61) s, sfumato in testa e in coda, ripetuto 4 volte con un crescendo"
    }
   }
  }

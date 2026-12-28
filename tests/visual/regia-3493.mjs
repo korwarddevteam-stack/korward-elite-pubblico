@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* [giri 3493-3496 · PO-3720/3721/3722/3723] GUARDIANO della regia dei suoni — `npm run regia-3493` (verde e rosso insieme, pagine nuove, ~2 minuti).
+/* [giri 3493-3497 · PO-3720/3721/3722/3723/3724] GUARDIANO della regia dei suoni — `npm run regia-3493` (verde e rosso insieme, pagine nuove, ~2 minuti).
    Suona il gioco vero (dist-web) e misura l'uscita registrata:
    A. 3493 pause: gli eventi arrivati mentre il gioco e' fermo non scoppiano tutti insieme al ritorno; fermato dal telefono riparte da solo;
       la musica spenta e riaccesa torna subito; sotto l'inno e la fanfara il resto si abbassa; negli spogliatoi lo stadio e' oltre il muro.
@@ -21,7 +21,7 @@ function canali(f, da = 0) {
   return { diff: +(10 * Math.log10((l + 1e-12) / (r + 1e-12))).toFixed(1), cor: +(lr / Math.sqrt(l * r + 1e-18)).toFixed(3) };
 }
 async function braccio(rosso) {
-  const n0 = rosso ? 'prima' : 'dopo', { srv, url } = sito(), R = {}, extra = rosso ? () => { ['3', '4', '5', '6'].forEach(k => { window['__CPM_NO_G349' + k] = true; }); } : null;
+  const n0 = rosso ? 'prima' : 'dopo', { srv, url } = sito(), R = {}, extra = rosso ? () => { ['3', '4', '5', '6', '7'].forEach(k => { window['__CPM_NO_G349' + k] = true; }); } : null;
   const apri = async () => { const s = await apriSito(url, { extra }); R.errs = [...(R.errs || []), ...s.errs]; return s; };
   const suona = async (p, nome, codice, ms, opz) => { const f = aMp3(await registra(p, codice, ms, opz), path.join(TMP, `${nome}-${n0}.mp3`)); return f; };
   const partita = 'AudioMgr.enterMatch(77);AudioMgr.tifo({crowd:{attendance:42000},casa:true});AudioMgr.tifoFase("playing");AudioMgr.crowd(0.5);';
@@ -42,7 +42,8 @@ async function braccio(rosso) {
       await b.close(); },
     async () => { const { b, p } = await apri();
       for (const [k, x] of [['sinistra', -1], ['destra', 1]]) R[k] = canali(await suona(p, k, `AudioMgr.enterMatch(77);AudioMgr.hushMatch();AudioMgr.setOn('crowd',false);if(AudioMgr.dove)AudioMgr.dove(()=>${x});for(let i=0;i<5;i++)setTimeout(()=>AudioMgr.campo('compagno'),i*400)`, 2600)).diff;
-      /* D */ R.temi = {}; for (const k of ['vigilia', 'vittoria', 'sconfitta', 'vita']) { R.temi[k] = []; for (let i = 0; i < 2; i++) { await p.evaluate(k => AudioMgr.tema(k, true), k);
+      /* D */ R.temi = {}; for (const k of ['riunione', 'notte']) { await p.evaluate(k => AudioMgr.tema(k, true), k); await p.waitForFunction(() => __CPM_TEMA2696().suona, null, { timeout: rosso ? 2500 : 15000 }).catch(() => {}); R[k] = await p.evaluate(() => { const s = __CPM_TEMA2696(); return s.suona ? s.file : null; }); await p.evaluate(k => AudioMgr.tema(k, false), k); await sleep(300); }
+        for (const k of ['vigilia', 'vittoria', 'sconfitta', 'vita']) { R.temi[k] = []; for (let i = 0; i < 2; i++) { await p.evaluate(k => AudioMgr.tema(k, true), k);
         await p.waitForFunction(() => __CPM_TEMA2696().suona, null, { timeout: 15000 }).catch(() => {}); R.temi[k].push(await p.evaluate(() => { const s = __CPM_TEMA2696(); return s.suona ? s.file || 'uno' : null; }));
         await p.evaluate(k => AudioMgr.tema(k, false), k); await sleep(300); } }
       await b.close(); },
@@ -66,10 +67,12 @@ const G = {
   'C1 il colpo esce dal lato del pallone': x => x.sinistra >= 3 && x.destra <= -3,
   'C2 pubblico largo': x => x.letto.cor < 0.8,
   'D temi a turno': x => Object.values(x.temi).every(l => l[0] && l[1] && l[0] !== l[1]),
+  'D2 vigilia: aprono i tamburi': x => x.temi.vigilia[0] === 'vigilia-b' && x.temi.vigilia[1] === 'vigilia-c',
+  'D3 riunione coi tamburi, notte col brano calmo': x => x.riunione === 'vigilia-b' && x.notte === 'vigilia',
 };
 const st = []; for (const [n, f] of Object.entries(G)) { let a = false, c = true; try { a = f(v); } catch (e) { a = false; } try { c = f(r); } catch (_e) { c = false; } st.push([n + ' · verde', a]); st.push([n + ' · il rosso si vede', !c]); }
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8'), guai = [];
-const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia', 'vittoria', 'sconfitta', 'vita'].flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}-b.${e}`))]) {
+const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia', 'vittoria', 'sconfitta', 'vita'].concat('vigilia-c').flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}${/-/.test(k) ? '' : '-b'}.${e}`))]) {
   const q = reg[f], s = q && q.sorgente; if (!q || q.cc0 !== true || !(s ? s.licenza && s.autore : q.licenza && q.generatore) || fs.statSync(path.join(ROOT, 'assets/audio', f)).size !== q.byte[f.slice(-3)]) guai.push(f); else if (/temi/.test(f) && !cred.includes(`«${q.titolo}»`)) guai.push(f + ' crediti'); }
 st.push(['registro e crediti ' + guai.join(), !guai.length]); st.push(['pagine senza errori ' + [...v.errs, ...r.errs].join(), ![...v.errs, ...r.errs].length]);
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r));

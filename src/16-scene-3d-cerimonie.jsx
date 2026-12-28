@@ -20078,7 +20078,7 @@ function Pannello2804({cpm,k,vai,fine,scelte,fx,chiudi,voci}){
         {k&&fx&&<div data-cpm="effetti2804" style={{display:"flex",flexWrap:"wrap",gap:SP.sm,animation:"cpm2804Su .4s ease-out 1.6s both"}}>{Object.entries(fx).map(([c,v])=>{const [nome,s]=NOMIFX2804[c];return <span key={c} style={{padding:"5px 12px",borderRadius:RAD.pill,background:v*s>0?"rgba(16,122,72,0.92)":"rgba(159,38,38,0.92)",color:"#ffffff",fontSize:FS.body,fontWeight:FW.bold,whiteSpace:"nowrap"}}>{nome} {v>0?"+"+v:"−"+(-v)}</span>;})}</div>}
         {k&&<button data-cpm="vai2804" onClick={fine} style={{...btn,justifyContent:"center",background:"#f3f6fb",color:"#0b1222",border:"none"}}>{chiudi}</button>}
       </div></div></React.Fragment>;}
-function Notte2804({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);
+function Notte2804({n,player,onFine}){useTema2696('notte');/* [giro 3497] */const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);
   if(!X.current){X.current=val2576(p);X.current.notte={ora:"23:48",compagno:n.compagno,atto:null};}
   const club={...(p.club||{}),c:n.club?((p.club&&p.club.c)||n.col):n.col,c2:n.club?((p.club&&p.club.c2)||n.col2):n.col2,...(n.club?{}:{a:String(p.nation||"").slice(0,3).toUpperCase()})};
   const fine=()=>{if(fatto.current)return;fatto.current=true;try{const W=window.__CPM_N2804=window.__CPM_N2804||{};W.fine=scelta.current||'salta';}catch(_e){}onFine&&onFine(scelta.current);};
@@ -21664,7 +21664,7 @@ AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,ca
 if(C2230.staff2576)C2230.staff2576.mister=C2230.staff2576.medico;if(CORPO1879.staff2576)CORPO1879.staff2576.mister=CORPO1879.staff2576.medico;
 
 /* la finestra: la scena sopra, sotto chi parla e cosa dice; va avanti da sola (il tempo sotto il velo di caricamento non conta) o col tasto; l'ultimo momento aspetta te */
-function Riunione2789({dati,player,onFine}){const D=React.useRef(null);if(!D.current){const q=typeof dati==='function'?dati():dati;D.current={...q,passo:0,compagni:compagni2789(player,q.h)};}
+function Riunione2789({dati,player,onFine}){useTema2696('riunione');/* [giro 3497] i tamburi, sotto la voce del mister */const D=React.useRef(null);if(!D.current){const q=typeof dati==='function'?dati():dati;D.current={...q,passo:0,compagni:compagni2789(player,q.h)};}
   const d=D.current,[passo,setPasso]=React.useState(0),fatto=React.useRef(false),t3=_scena876(),P=d.passi[passo],ult=passo===d.passi.length-1,stand=React.useMemo(()=>{const v=val2576(player);v.riunione=d;return v;},[]);
   d.passo=passo;const chiudi=(come)=>{if(fatto.current)return;fatto.current=true;try{(window.__CPM_R2789W=window.__CPM_R2789W||{}).fine=come;}catch(_e){}onFine&&onFine({vista:come==='fine',variante:d.vr});};
   const avanti=()=>{if(ult)chiudi('fine');else setPasso(q=>Math.min(d.passi.length-1,q+1));},salta=()=>{if(d.compito&&!ult)setPasso(d.passi.length-1);else chiudi(ult?'fine':'salta');};/* il compito va letto: «Salta» porta li' */

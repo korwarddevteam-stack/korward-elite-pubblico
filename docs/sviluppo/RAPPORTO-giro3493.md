@@ -35,3 +35,12 @@ Voce nuova: PO-3720 Regia dei suoni: pause, precedenze, spogliatoi
 Voce nuova: PO-3721 Ambienti: meteo, viaggi, scene
 Voce nuova: PO-3722 Stadio attorno e colpi dal lato giusto
 Voce nuova: PO-3723 Seconde tracce dei temi musicali
+
+## Giro 3497 (PO-3724) · più spazio ai tamburi
+
+Antonio 28/12 16:29 UTC, dopo i campioni: «I primi 9 seconda della musica sono fighissimi» (nel campione dei brani nuovi, i primi 10 secondi sono «Cinematic percussion loop»; lettura nostra).
+- Il brano passa da 12 a 48 secondi con un calo e un crescendo; apre sempre la vigilia delle partite pesanti e accompagna la riunione tecnica (`tema('riunione')`).
+- Gli si alterna «Pirates Incoming» (Eldritch Grim, CC0), solo tamburi. «The Ancient Legend» passa alla notte prima della finale (`tema('notte')`).
+- Rosso `__CPM_NO_G3497`. regia-3493 24/24, riunione-2789 e notte-2804 verdi; temi-2696 col solo rosso noto degli autografi.
+
+Voce nuova: PO-3724 Tamburi nella riunione tecnica e nella vigilia

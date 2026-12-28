@@ -14080,9 +14080,10 @@ const AudioMgr=(function(){
   const _p96=(k)=>(_g3493On()?{vigilia:0.55,vittoria:0.62,sconfitta:0.52,vita:0.47,presidente:0.44}[k]:0)||T96[k].g;/* [giro 3493] i temi stavano da 3 a 7 dB sotto menu e cerimonie */
   /* [giro 3496 · PO-3723] SECONDE TRACCE: quattro temi hanno due brani e si alternano (mai lo stesso due volte di fila; da un giorno all'altro si parte da quello
      che non toccava). CC0, tools/audio-2696/prepara.py. Rosso window.__CPM_NO_G3496: sempre il primo. */
-  const DUE96={vigilia:1,vittoria:1,sconfitta:1,vita:1};let _giro96={};
-  const _file96=k=>{if(!DUE96[k]||(typeof window!=='undefined'&&window.__CPM_NO_G3496))return k;const n=_giro96[k]==null?Math.floor(Date.now()/864e5):_giro96[k]+1;_giro96[k]=n;return n%2?k+'-b':k;};
-  const T96={vigilia:{g:0.42,loop:true},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true}};
+  const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
+  const DUE96={riunione:1,notte:1,vigilia:1,vittoria:1,sconfitta:1,vita:1};let _giro96={};
+  const _file96=k=>{if(!DUE96[k]||(typeof window!=='undefined'&&window.__CPM_NO_G3496))return k;/* [giro 3497 · PO-3724, Antonio 28/12 sui tamburi «I primi 9 seconda della musica sono fighissimi»] i tamburi aprono sempre la vigilia, a turno con un brano della stessa famiglia; la riunione tecnica ha sempre i tamburi; «The Ancient Legend» passa alla notte prima della finale. Rosso window.__CPM_NO_G3497 */if(_g3497On()){if(k==='riunione')return 'vigilia-b';if(k==='notte')return 'vigilia';if(k==='vigilia'){const n=_giro96[k]==null?0:_giro96[k]+1;_giro96[k]=n;return n%2?'vigilia-c':'vigilia-b';}}const n=_giro96[k]==null?Math.floor(Date.now()/864e5):_giro96[k]+1;_giro96[k]=n;return n%2?k+'-b':k;};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
@@ -14093,7 +14094,7 @@ const AudioMgr=(function(){
     _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
       g.gain.setValueAtTime(0.0001,now());g.gain.setTargetAtTime(_p96(k),t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
       _t96.log.push(k);if(_t96.log.length>40)_t96.log.shift();if(!D.loop)s.onended=()=>{if(_t96.src!==s)return;_t96.finito[k]=1;_spegni96();};},()=>{if(gen===_t96.gen&&!_t96.src)_t96.ora=null;}/* [giro 3493] rete assente: si ritenta alla prossima scena */);}catch(_e){}}
-  function tema(k,su){if(!T96[k])return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
+  function tema(k,su){if(!T96[k]||(T96[k].solo97&&!_g3497On()))return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
   if(typeof window!=='undefined')window.__CPM_TEMA2696=()=>({ora:_t96.ora,file:_t96.file||null,pila:_t96.pila.slice(),suona:!!_t96.src,s:_t96.src&&_t96.src.buffer?_t96.src.buffer.duration:0,n:{..._t96.n},log:_t96.log.slice()});
   /* [giro 3494 · PO-3721] GLI AMBIENTI. Il tempo in campo si vedeva e non si sentiva (pioggia, temporale, vento), e pullman, aereo, sala stampa, campo
      d'allenamento, mare e sera d'estate erano muti. Chi apre la scena chiama ambiente(nome,true) e alla chiusura ambiente(nome,false) (gancio
@@ -91242,7 +91243,7 @@ function Pannello2804({cpm,k,vai,fine,scelte,fx,chiudi,voci}){
         {k&&fx&&<div data-cpm="effetti2804" style={{display:"flex",flexWrap:"wrap",gap:SP.sm,animation:"cpm2804Su .4s ease-out 1.6s both"}}>{Object.entries(fx).map(([c,v])=>{const [nome,s]=NOMIFX2804[c];return <span key={c} style={{padding:"5px 12px",borderRadius:RAD.pill,background:v*s>0?"rgba(16,122,72,0.92)":"rgba(159,38,38,0.92)",color:"#ffffff",fontSize:FS.body,fontWeight:FW.bold,whiteSpace:"nowrap"}}>{nome} {v>0?"+"+v:"−"+(-v)}</span>;})}</div>}
         {k&&<button data-cpm="vai2804" onClick={fine} style={{...btn,justifyContent:"center",background:"#f3f6fb",color:"#0b1222",border:"none"}}>{chiudi}</button>}
       </div></div></React.Fragment>;}
-function Notte2804({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);
+function Notte2804({n,player,onFine}){useTema2696('notte');/* [giro 3497] */const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);
   if(!X.current){X.current=val2576(p);X.current.notte={ora:"23:48",compagno:n.compagno,atto:null};}
   const club={...(p.club||{}),c:n.club?((p.club&&p.club.c)||n.col):n.col,c2:n.club?((p.club&&p.club.c2)||n.col2):n.col2,...(n.club?{}:{a:String(p.nation||"").slice(0,3).toUpperCase()})};
   const fine=()=>{if(fatto.current)return;fatto.current=true;try{const W=window.__CPM_N2804=window.__CPM_N2804||{};W.fine=scelta.current||'salta';}catch(_e){}onFine&&onFine(scelta.current);};
@@ -92828,7 +92829,7 @@ AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,ca
 if(C2230.staff2576)C2230.staff2576.mister=C2230.staff2576.medico;if(CORPO1879.staff2576)CORPO1879.staff2576.mister=CORPO1879.staff2576.medico;
 
 /* la finestra: la scena sopra, sotto chi parla e cosa dice; va avanti da sola (il tempo sotto il velo di caricamento non conta) o col tasto; l'ultimo momento aspetta te */
-function Riunione2789({dati,player,onFine}){const D=React.useRef(null);if(!D.current){const q=typeof dati==='function'?dati():dati;D.current={...q,passo:0,compagni:compagni2789(player,q.h)};}
+function Riunione2789({dati,player,onFine}){useTema2696('riunione');/* [giro 3497] i tamburi, sotto la voce del mister */const D=React.useRef(null);if(!D.current){const q=typeof dati==='function'?dati():dati;D.current={...q,passo:0,compagni:compagni2789(player,q.h)};}
   const d=D.current,[passo,setPasso]=React.useState(0),fatto=React.useRef(false),t3=_scena876(),P=d.passi[passo],ult=passo===d.passi.length-1,stand=React.useMemo(()=>{const v=val2576(player);v.riunione=d;return v;},[]);
   d.passo=passo;const chiudi=(come)=>{if(fatto.current)return;fatto.current=true;try{(window.__CPM_R2789W=window.__CPM_R2789W||{}).fine=come;}catch(_e){}onFine&&onFine({vista:come==='fine',variante:d.vr});};
   const avanti=()=>{if(ult)chiudi('fine');else setPasso(q=>Math.min(d.passi.length-1,q+1));},salta=()=>{if(d.compito&&!ult)setPasso(d.passi.length-1);else chiudi(ult?'fine':'salta');};/* il compito va letto: «Salta» porta li' */
@@ -93309,14 +93310,15 @@ const CREDITI254=[
     {n:"«Happy Adventure (Loop)»",d:"Musica della carriera. Fonte: opengameart.org",aut:"TinyWorlds",lic:"CC0 1.0 (pubblico dominio)"},
     /* [giro 2696] i cinque temi, CC0: attribuzione non richiesta, voci di cortesia */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G2696)?[]:[
-    {n:"«The Ancient Legend»",d:"Musica della vigilia di una grande partita. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
+    {n:"«The Ancient Legend»",d:"Musica della notte prima della finale. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
     {n:"«A Legend Will Rise»",d:"Musica della vittoria. Fonte: opengameart.org",aut:"CodeManu",lic:"CC0 (pubblico dominio)"},
     {n:"«Sad Orchestral Theme»",d:"Musica della sconfitta. Fonte: opengameart.org",aut:"Gichco",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 3496] le seconde tracce, CC0: voci di cortesia */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G3496)?[]:[
-    {n:"«Cinematic percussion loop»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
+    {n:"«Cinematic percussion loop»",d:"Musica della riunione tecnica e della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
+    {n:"«Pirates Incoming»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"},
     {n:"«Hero's Reprise»",d:"Seconda musica della vittoria. Fonte: opengameart.org",aut:"nene",lic:"CC0 (pubblico dominio)"},
     {n:"«A New Start (short solo piano)»",d:"Seconda musica della sconfitta. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"}]),

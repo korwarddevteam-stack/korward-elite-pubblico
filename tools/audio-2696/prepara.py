@@ -37,7 +37,11 @@ TEMI = {
                   licenza=CC0 + '. Notice: «Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman/»'),
   # [giro 3496 · PO-3723] le seconde tracce, alternate con le prime
   'vigilia-b': dict(titolo='Cinematic percussion loop', autore='Marwan Antonios', pagina='content/cinematic-percussion-loop', file='sites/default/files/Cinematic%20percussion%20loop%202.wav',
-                  sha256='ade4b816c9cfd27993efac89e308f2646e2b0791dcbce521f67cfc3653b25559', tratto=(0, 12, 0.004, 0.004), loop=True, quando='prepartita di derby, finali e partite pesanti (a turno)',
+                  sha256='ade4b816c9cfd27993efac89e308f2646e2b0791dcbce521f67cfc3653b25559', tratto=(0, 12, 0.004, 0.004), giri=[(0, 0), (0, 0), (-9, 0), (0, 0)], loop=True, quando='riunione tecnica e prepartita di derby, finali e partite pesanti',
+                  licenza=CC0, letta='2026-12-28'),
+  # [giro 3497 · PO-3724] Antonio 28/12 sui tamburi: «I primi 9 seconda della musica sono fighissimi» → un secondo brano della stessa famiglia
+  'vigilia-c': dict(titolo='Pirates Incoming', autore='Eldritch Grim', pagina='content/pirates-incoming', file='sites/default/files/pirates_incoming_loop.wav',
+                  sha256='00d1ec0b442db60ade056fe24a72c18cc0f8deed23301f5ec961029f3eb810f9', tratto=(0, 11.61, 0.004, 0.004), giri=[(0, 0), (0, 0), (-9, 0), (0, 0)], loop=True, quando='prepartita di derby, finali e partite pesanti (a turno coi tamburi)',
                   licenza=CC0, letta='2026-12-28'),
   'vittoria-b': dict(titolo="Hero's Reprise", autore='nene', pagina='content/heros-reprise', file='sites/default/files/hero_reprise.ogg',
                   sha256='d84fdd82d483ac6051973f051afee114d2ecc5dc4fd564bac2c12722eb172f92', tratto=(0, 29.8, 0.02, 3), loop=False, quando='schermata di fine partita dopo una vittoria (a turno)',
@@ -84,6 +88,8 @@ def main():
         if solo and k not in solo: continue
         a, b, fi, fo = s['tratto']
         x = np.frombuffer(sh('ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(b - a), '-i', sorgente(k, s), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-').stdout, np.float32).reshape(-1, 2).copy()
+        if 'giri' in s:  # [giro 3497] il ciclo ripetuto con un respiro: per ogni giro i dB all'inizio e alla fine (rampa)
+            x = np.concatenate([x * (10 ** (np.linspace(u, v, len(x)) / 20))[:, None].astype(np.float32) for u, v in s['giri']])
         ni, no = int(fi * SR), int(fo * SR)
         x[:ni] *= np.sin(np.linspace(0, np.pi / 2, ni))[:, None]; x[-no:] *= np.cos(np.linspace(0, np.pi / 2, no))[:, None]
         x *= 10 ** ((-20 - lufs(x)) / 20); x *= min(1, 10 ** (-1.5 / 20) / np.abs(x).max())
@@ -94,7 +100,7 @@ def main():
                 'durata_s': round(len(x) / SR, 2), 'canali': 2, 'lufs': round(lufs(x), 1), 'picco_dbfs': round(float(20 * np.log10(np.abs(x).max())), 1), 'loop': s['loop'],
                 'byte': {e: os.path.getsize(f'{base}.{e}') for e in ('ogg', 'mp3')},
                 'sorgente': {'pagina': OGA + s['pagina'], 'file': OGA + s['file'], 'autore': s['autore'], 'licenza': s['licenza'], 'letta': s.get('letta', LETTA), 'sha256': s['sha256'],
-                             'taglio': f'tratto [{a:g}, {b:g}) s, sfumato in testa e in coda'}}
+                             'taglio': f'tratto [{a:g}, {b:g}) s, sfumato in testa e in coda' + (f", ripetuto {len(s['giri'])} volte con un crescendo" if 'giri' in s else '')}}
         for e in ('ogg', 'mp3'): reg['altri'][f'{nome}.{e}'] = riga
         print(f"{k:11s} {riga['durata_s']:6.2f}s {riga['lufs']} LUFS picco {riga['picco_dbfs']} · {riga['byte']}")
     json.dump(reg, open(reg_p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
