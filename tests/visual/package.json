@@ -626,7 +626,6 @@
     "cottura-2170": "node cottura-2170.mjs",
     "casa-2356": "node casa-2356.mjs && CPM_ROSSO2356=1 node casa-2356.mjs",
     "mani-2354": "node mani-2354.mjs && CPM_ROSSO2354=1 node mani-2354.mjs",
-    "mani-3480": "node mani-3480.mjs && CPM_ROSSO=1 node mani-3480.mjs",
     "maschera-1551": "node maschera-1551.mjs",
     "gz-1552": "node gz-1552.mjs && ! CPM_ROSSO1552=1 CPM_GZ_NOBUILD=1 node gz-1552.mjs",
     "simula-1520": "node simula-1520.mjs",
