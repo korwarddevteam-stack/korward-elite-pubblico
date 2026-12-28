@@ -6,6 +6,7 @@ Richiesta di Antonio, 28/12: «Spingi tanto sull'ottimizzazione delle scene 3D p
 La scena vera (stessi corpi, abiti, volti, programmi) si monta in anticipo dietro la schermata che si sta leggendo, ferma e senza disegnare; al tocco la stessa tela passa davanti.
 - 3441: la parata si prepara durante il gala dei premi.
 - 3442: la serata di presentazione si prepara mentre si leggono i passi d'apertura che la precedono (dopo estate e ritiro).
+- (sul banco gli altri controlli aprono gli autografi subito; l'attesa si accende con `__CPM_ATT3443`)
 - 3443: gli autografi, che arrivano da soli sulla Home, compaiono quando sono pronti (al massimo 60 s); intanto la Home resta libera.
 
 ## Misure (banco, processore 2 volte più lento, scheda grafica simulata; telefono vero non misurato)

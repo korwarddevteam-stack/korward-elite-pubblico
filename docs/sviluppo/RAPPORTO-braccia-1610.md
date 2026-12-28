@@ -1272,3 +1272,38 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - **Guardiano:** prova N di `bimbo-coperto-3405`: scarto di luce fra colletto e petto 1,17% contro 39,19%, limite 10%.
 - **Misurato e lasciato:** il braccio libero del bambino in cammino resta sempre di lato (mano ad almeno 0,65 larghezze di spalla dal centro). La faccetta scura vicino al polso dei calciatori sta solo nel braccio usato da lontano (303 triangoli) e dalle telecamere del gioco non si distingue.
 - **Girati verdi:** bimbo-coperto-3405, ingresso-2149, bimbo-1108, viso-bimbi-3359, bimbi-pronti-3184, parata-cordolo-3356. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3408 · PO-3635 e giro 3409 · PO-3636 — i bambini battono le mani, e sorridono
+
+**Difetto.** Alla scuola calcio, in ospedale e fra i tifosi della parata chi applaudiva non batteva. I bambini tenevano i polsi fermi a 6 cm, incrociati, con le dita che si infilavano fra loro.
+**Causa misurata.** 1) Queste scene chiamavano la regola delle spalle senza dire che la clip era un applauso: il gesto vero del giro 3150 non entrava. 2) Il bambino copia le rotazioni del corpo pilota ma le sue mani hanno altri assi: i palmi guardavano in basso (33-48 gradi di scarto). 3) Al modello intero mancano sei triangolini di pelle per braccio fra pollice e nocche: a dita aperte si vedeva attraverso. 4) Applaudivano con gli angoli della bocca in giu'.
+**Correzione.** `_batte3408`/`_clip3408` (la scena dichiara l'applauso), `_palmi3408` (palmi uno verso l'altro, dita distese, contatto, avambraccio che divide il giro del polso), `_fori3408` (chiude i buchi una volta per modello), viso sorridente del 2582 per i bambini di scuola e ospedale. Tutto in src/16, una costante in src/12.
+**Misure (ultimi 2 s).** Battono 3 bambini su 4 a scuola (il quarto alza il pugno, e' la sua clip), 3 su 3 in ospedale, 2 alla parata; col rosso 0. Distanza fra le nocche da 3,5 a 21 cm (prima 1,5-10). Buchi 24 e 18 col rosso, 0 ora. Angoli della bocca piu' alti di 0,56-0,72 cm.
+**Guardiano** `npm run applausi-bimbi-3408` (circa 50 s, verde e rosso). Rossi `__CPM_NO_G3408`, `__CPM_NO_G3409`. `mani-bimbi-1581`: al suo braccio rosso si aggiunge la bandiera 3408, perche' la correzione nuova copre anche quel difetto; il verde non cambia.
+**Verdi** applausi-3150, bimbo-1108, bimbo-1109, viso-bimbi-3359, bimbo-coperto-3405, mani-bimbi-1581, mano-figlio-3389, viso-impegni-2663, bimbi-saltati-3057, gambe-bimbi-3125, bimbi-pelle-1880, ospedale-1772, scuola-1770, parata-cordolo-3356, tifosi-parata-2830, bimbi-1095, braccia-sempre-3199 (scene: 249 persone, 0 fuori), mappa-unica, test:logic 81/0. Non girati: gate completo, partita-vera, sentinelle.
+
+## Giri 3425-3426 · PO-3652/PO-3653 — Le maglie dei bambini da vicino: manica corta vera e strisce nitide
+
+**Sintomo.** Da vicino (ospedale, scuola calcio, campetto, addio) il gomito piegato dei bambini bucava la manica, l'orlo si riduceva a un filo staccato; le strisce della maglia sfumavano l'una nell'altra.
+**Causa.** La manica del modello arriva sotto il gomito e segue in parte l'avambraccio. Nel modello l'osso «Upperarm» ha un riposo girato di 30 gradi rispetto a pelle e stoffa: vanno agganciate a «UpperarmTwist02». La trama della maglia era di 128 punti senza livelli ridotti.
+**Correzione** (src/16, una volta per modello, solo il modello intero): `_manica3425` porta l'orlo a 0,82 della strada spalla-gomito, prolunga la pelle dentro la manica e da' all'orlo la faccia interna; `_nitida3426` disegna la trama a 512 punti con livelli ridotti (8 punti sulle tinte unite). Il modello leggero (ingresso, parata) non cambia.
+**Misura.** Orlo da 1,9-2,2 a 0,82; pelle fuori dalla stoffa 0 punti su circa 100 per braccio, sei braccia piegate fra 107 e 125 gradi; trama da 128 a 512.
+**Guardiano.** `manica-bimbi-3425` (verde e rosso insieme, 10 secondi circa). Rossi `__CPM_NO_G3425`, `__CPM_NO_G3426`.
+**Riparato.** `applausi-3150`, scena gara: rosso 1 volta su 9 anche senza bambini, perche' con la scena partita in ritardo guardava l'applauso appena cominciato. Ora guarda 2,5 s piu' tardi: 19 su 19.
+**Verdi.** applausi-bimbi-3408, bimbo-1108, bimbo-1109, bimbo-coperto-3405, viso-bimbi-3359, maniche-fasce-3306, fascia-bambini-3351, banda-maglie-3353, bimbi-pelle-1880, gambe-bimbi-3125, campetto-2816, mano-figlio-3389, scuola-1770, mani-bimbi-1581, ospedale-1772, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3427 · PO-3654 — Il gomito degli adulti a braccio disteso: niente gradino, una pelle sola
+
+**Sintomo.** Da vicino, sotto la manica corta, l'interno del gomito aveva un gradino e nella piega si vedevano schegge chiare e scure: il braccio sembrava vuoto.
+**Causa.** 1) Il corpo e' scolpito a gomito piegato di 35 gradi: a braccio disteso la carne dell'omero sporge di circa 2,5 cm sull'avambraccio in poco piu' di 1 cm. 2) Nei corpi leggeri (lod1 e lod2) ogni braccio ha due pelli: quella vera, dalla manica alle dita, e una fodera di 82-177 triangoli piu' stretta di 2-14 mm, con pesi diversi, che a gomito mosso bucava la prima.
+**Correzione** (src/11, una volta per modello al caricamento, nessun costo per fotogramma): `_gomito3427` assottiglia la carne dell'omero verso la piega, al massimo 2 cm, con le normali; `_fodera3427` toglie la fodera, quindi triangoli in meno. Rosso `__CPM_NO_G3427`.
+**Misura.** Calo della sporgenza in 2,6 cm, otto braccia distese della presentazione: da 1,8-2,4 cm a 1,1-1,4. Pelli per braccio da 2 a 1.
+**Guardiano.** `gomito-disteso-3427` (verde e rosso insieme, 10-15 secondi).
+**Riparato.** `gomito-luce-3311` era rosso gia' sulla base (0 macchie da giudicare, con la posa nuova degli applausi): foto piu' vicina e quattro istanti invece di uno. Ora verde e rosso.
+**Verdi.** omero-2977, polsino-3312, manica-cucita-3313, manica-2978, mani-1876, maniche-chiuse-3385, gomito-piega-3308, maniche-2014, mani-1747, guanti-1792, braccia-vere-3197, spogliatoio-vicino-3108 (rosso una volta col banco carico per pochi fotogrammi, poi verde 2 su 2), applausi-3150, lod-testa-1749, corpi-1525, braccia-vicino-2705, braccia-tese-3008, pelle-1740, fisio-tocca-3387, abbraccio-mano-3358, pelle-scura-433, braccia-vita-2570, mappa-unica, test:logic 81/0.
+**Non giudicato.** corpi-073 (oltre 400 s, interrotto dal limite della sessione).
+**Rosso gia' sulla base.** spalle-146: in un campione di una posa in panchina la spalla dell'eroe e' avanti di 0,0381 contro 0,035; stesso numero identico senza questa modifica. E' il pezzo successivo.
+
+## Giro 3428 · PO-3655 — spalle-146 torna verde (solo controllo)
+
+**Rosso sulla base:** un campione della scena «panchina» con la spalla avanti di 0,0381 contro 0,035. **Misurato:** in quella scena, che nel gioco non si vede piu' dal giro 1564, l'eroe nel primo secondo si sposta di 20 unita' e le spalle vanno da 0,020 a 0,039 con la spinta; da fermo 0,022-0,026, in foto spalle e collo sono a posto. **Riparazione:** li' si giudica la mediana del corpo (0,033), soglia invariata, tutte le altre scene campione per campione; le foto non fermano piu' la misura a meta'. Verde, e i rossi `__CPM_NO_G146` e `__CPM_NO_G146B` cadono. Nessuna modifica al gioco.

@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.790",
-  "precedente": "7.999.789",
-  "quando": "2026-12-28T12:30:00Z",
+  "versione": "7.999.792",
+  "precedente": "7.999.791",
+  "quando": "2026-12-28T14:30:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "Salti-274 giudica il calcio col pallone lontano e la «Conclusione di prima» tiene il pallone ai piedi dell'eroe (giri 3403, 3404); sui bambini niente macchia sotto il colletto e l'ingresso si giudica sempre (giri 3405-3407); tredici controlli del 3D riparati, abbraccio più dolce e portiere puntuale sul cross e sul colpo di testa (giri 3367-3369); il gioco in inglese è pronto ma spento (giro 3410); la grafica 2D della partita è più pulita (giri 3326, 3328, 3329)",
+  "nota": "Le scene 3D si aprono prima: parata, serata di presentazione e autografi si montano prima del tocco, gli abiti si dipingono in un processo a parte e restano dopo un aggiornamento, la prima scena scarica 5 MB in meno (giri 3441-3443, 3435-3436, 3399); le scene chiuse non restano più in memoria (giro 3398); sotto il velo «Si entra in campo» il giro 3D si ferma (giro 3318); dopo una chiusura riuscita l'eroe riparte senza sfiorare chi ha perso il pallone, e se l'intervento fallisce l'avversario riparte mentre l'eroe si allunga (giri 3422 e chiusura); le braccia sono lisce anche da vicino, senza gradino al gomito (giro 3427)",
   "data": "2026-12-21T12:10:00Z"
 }

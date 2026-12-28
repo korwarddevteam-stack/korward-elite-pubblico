@@ -51,7 +51,7 @@ Ora nasce fuori (`_luceF3439`, src/12) e a ogni partita sostituisce quella di pr
 | scene vive | 3-4 | 0 |
 | memoria | 343-417 MB | 153 MB |
 
-Sul ramo prima della correzione: 672 MB e 6 scene dopo due partite. `memoria-2483` entra anche nella riga di src/12 della MAPPA: prima una modifica a src/12 non la faceva girare.
+Sul ramo prima della correzione: 672 MB e 6 scene dopo due partite. Dopo la correzione, due partite di fila: 141 MB e 179 MB, 0 scene. `memoria-2483` entra anche nella riga di src/12 della MAPPA: prima una modifica a src/12 non la faceva girare.
 
 ## Fuori da questo giro
 Visite mediche dopo la firma: prepararle durante la firma avrebbe fermato fino a un secondo una scena che si sta guardando.
