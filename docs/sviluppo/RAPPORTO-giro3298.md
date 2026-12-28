@@ -14,7 +14,7 @@
 
 **Guardiano.** `finta-resta-3298` (verde + rosso, circa 1 minuto).
 
-**Verdi.** VERDI_QUI
+**Verdi.** Sul ramo unito alla 7.999.783: finta-resta-3298, tiro-diretto-2542, passaggio-piedi-3253, dribbling-suo-3294, guardia-contrasto-3297, camera-252, piede-598 (solo il braccio verde607), uno-due-1566, test:logic, mappa-unica. dribbling-perso-3251: 1 rosso su 3 (gi30, pallone a 9,6 u/s contro il limite di 9, con altre prove in corso), verde nelle due ripetizioni da solo. dribbling-226: prima dell'unione, solo sulle azioni toccate.
 
 **Non riprodotto.** Finta nel vuoto su gi21 e gi3: 9 prove su 9 a posto, anche a macchina carica (1,0-2,0 u). gi110 fallito: una volta su tre il pallone murato resta vicino all'eroe a fine scena.
 
