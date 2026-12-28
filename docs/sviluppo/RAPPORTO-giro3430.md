@@ -25,7 +25,8 @@ semi. Rosso `__CPM_NO_G3431`. Le probabilità non cambiano.
 ## Giro 3432 (PO-3659): il limite di velocità dei corpi vale dal primo fotogramma dell'esito
 
 `abbraccio-raccordo-2688`, rosso solo su GitHub: un compagno saltava di 0,58 u in un fotogramma (gi6). Il limite del giro 3366 ricordava
-la velocità solo dentro l'esito, quindi i primi due fotogrammi restavano senza. Ora la ricorda anche prima. In locale il salto non si è
+la velocità solo dentro l'esito, quindi i primi due fotogrammi restavano senza. Ora la ricorda anche prima. Il primo tentativo faceva scattare un avversario in partita vera (`scatti-2212`, seme 1: 2,5 → 9,2 u/s): al via dell'esito il
+passo di un fotogramma scende a 0,009 s mentre il corpo ha già corso col passo intero. Il limite usa il più lungo fra il passo di adesso e quello prima. In locale il salto non si è
 mai ripetuto: la conferma è la corsa su GitHub. Rosso `__CPM_NO_G3432`.
 
 ## Prove
@@ -42,7 +43,7 @@ Corse GitHub 52284495334 (21 controlli) e 52287275187 (18 controlli), entrambe s
 | muro-735 | troppo pochi tiri murati in un braccio | se mancano si giocano altre due partite e si sommano |
 | portiere-715 | 0 scene giudicate sul runner lento in 120 s | un braccio alla volta e metà dei punti da disegnare; se una scena non si giudica scrive perché |
 | deviazione-628 | nel rosso una sola scivolata sul tiro, ne servono 4 | la seconda pagina dichiarata vale anche per il braccio rosso |
-| scatto-305 | la finestra partiva dalla richiesta, sul runner lo scatto di scena arrivava dopo | parte dallo scatto di scena |
+| scatto-305 | la finestra partiva dalla richiesta, sul runner lo scatto di scena arrivava dopo; nel rosso un compagno era per caso vicino al pallone | parte dallo scatto di scena; si conta il pallone lontano dalla bandierina, che è il difetto |
 | legno-rete-1761 | rosso A: la provocazione non partiva col pallone già vicino al piede | la provocazione vale sempre (solo collaudo) |
 
 Soglie invariate in tutti e quattro.

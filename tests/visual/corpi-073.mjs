@@ -142,7 +142,7 @@ if (QUALI.includes('284f')) {
     const W = fr.filter(f => f.t >= 750 && f.t <= 2400); const dw = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.68);
     let n001 = 0, mdMin = 1e9; for (const f of W) { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); const dh = dw(f.hero, f.ball); if (md > 3.5 && dh > 3.5) n001++; mdMin = Math.min(mdMin, md); }
     if (process.env.VERB) console.log(W.map(f => { const md = Math.min(...f.pl.filter(p => dw(p, f.hero) > 0.3).map(p => dw(p, f.ball))); return f.t + ':' + f.ball.x.toFixed(0) + ',' + f.ball.y.toFixed(0) + '/' + md.toFixed(1); }).join(' '));
-    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
+    console.log(`284f seme ${S.seme} campioni ${W.length} · 001 in ${n001}/${W.length} · pallone lontano dalla bandierina in ${W.filter(f => Math.min(dw(f.ball, { x: 97.5, y: 2.5 }), dw(f.ball, { x: 97.5, y: 97.5 })) > 3.5).length}/${W.length} · compagno piu' vicino >= ${mdMin.toFixed(1)} u · battitore ${JSON.stringify(sp && sp.spot && sp.spot.taker)} · primo scatto del pallone a ${dSnap == null ? '-' : dSnap.toFixed(1)} u dal punto`);
     tot.push({ seme: S.seme, sd, prova, n: W.length, n001, dSnap, mdMin, taker: sp && sp.spot ? sp.spot.taker : null, codice001: W.length >= 4 && n001 >= W.length * 0.75 }); await ctx.close();
     if (W.length >= 4) misurate++; else console.log(`284f seme ${S.seme}: apertura non misurata (${W.length} campioni) — riprovo la scena`);
    }
