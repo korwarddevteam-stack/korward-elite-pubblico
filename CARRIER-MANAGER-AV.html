@@ -87011,6 +87011,14 @@ function _uff1771(o){const {T,scene,S,homeHex,awayHex,club}=o,W=window.__CPM_UFF
   /* l'alone caldo della lampada sul piano: dipinto, non una luce */
   {const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,4,64,64,63);q.addColorStop(0,'rgba(255,214,140,0.62)');q.addColorStop(0.5,'rgba(255,196,110,0.2)');q.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new T.CanvasTexture(c),m=new T.Mesh(new T.PlaneGeometry(0.56,0.46),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(-0.62,0.7885,-0.1);scene.add(m);W.alone=1;}
   scene.add(_unisci1772(T,L));scene.add(_unisci1772(T,O,new T.MeshStandardMaterial({vertexColors:true,metalness:0.75,roughness:0.32})));W.pezzi=L.length+O.length;}
+/* [giro 3492 · PO-3719, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] IL COLLOQUIO COL MISTER E' PRONTO QUANDO SI APRE. La verifica trimestrale (settimane 8, 16,
+   24, 32) e il mister che arriva dopo un esonero si sanno prima: l'ufficio si monta dietro la Home, o mentre corrono le settimane di «Vai al prossimo momento», con la macchina
+   del giro 3441. colloquio3492 torna il nome del mister da preparare, o '' se nessun colloquio e' in arrivo. Rosso __CPM_NO_G3492. */
+const _g3492=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3492);
+function chiave3492(club,nome){return JSON.stringify([club&&(club.id||club.n)||'',nome||'mister']);}
+/* salto = si legge la conferma di «Vai al prossimo momento» o le settimane corrono (circa mezzo secondo l'una): si guarda piu' avanti, e si conta anche il mister che ti cerca se forma o morale sono a terra */
+function colloquio3492(p,nuovo,salto){try{if(!_g3492()||!_scena862()||!p||(p.proStatus||'u18')!=='pro'||!p.club)return '';if(nuovo)return nuovo;if(p.injured)return '';
+  const w=p.week||1,nome=(p.coach&&p.coach.name)||'mister',v=[8,16,24,32].find(x=>x>=w&&x!==(p.lastMonthlyReview||0));if(salto&&((p.form||70)<48||(p.morale||70)<35))return nome;if(!v||v-w>(salto?6:0))return '';return ufficio862('verifica',{perf:perfVerifica1393(p)})?nome:'';}catch(_e){return '';}}
 function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
   const ref=React.useRef(null);
   React.useEffect(()=>{
@@ -87080,11 +87088,11 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
     let corpo=null,mx=null,baseSed=null;const base869={},_hp869=new T.Vector3();
     const _pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?(window.__CPM_NO_G1202B?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'):loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null)):Promise.resolve(null);/* [giro 1202b · scene-sito-1202] modello mancante: niente promessa non gestita nel registro errori, la scena resta senza corpo (rosso __CPM_NO_G1202B) */
     Promise.all([_pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null]).then(([pkg])=>{if(!pkg||!alive)return;
-      try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
-        const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;
+      const fai=function*(){try{const chiave=String(coachName||'mister');const sf=(typeof staff553==='function')?staff553(chiave,null):null;const m=sf&&sf.casaM;
+        const alt=(m&&m.h)||1.78;const av=corpoCG23(pkg,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',altezza:alt});if(!av)return;yield 1;
         const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
         const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
-        try{if(K){K._applyHyperKit(av,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},null);const ab=K._vesti573&&K._vesti573(av,(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',kitCasa);stato.abito=ab&&ab.abito||null;/* [mister in tuta 09/12] */}}catch(_e){}
+        try{if(K){K._applyHyperKit(av,{shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},null);yield 1;const _ab3492=(typeof abitoMister==='function')?abitoMister('giacca'):'giacca',ab=K._vesti573g&&_g3492()?yield* K._vesti573g(av,_ab3492,kitCasa):K._vesti573&&K._vesti573(av,_ab3492,kitCasa);yield 1;stato.abito=ab&&ab.abito||null;/* [mister in tuta 09/12] */}}catch(_e){}
         const ap=(m&&m.ap)||((typeof appearanceFromSeed==='function'&&typeof _slugVolto==='function')?appearanceFromSeed(hashStr('mister/'+_slugVolto(chiave))):null);
         try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:(ap&&ap.girth)||1});}catch(_e){}
         const fg=(typeof figurina240==='function')?figurina240(av,chiave,'ufficio','mister','mister'):null;
@@ -87110,10 +87118,10 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
           try{mx.stopAllAction();}catch(_e){}mx=null;stato.clip='seduto';
           stato.seduto={bacino:+pv.y.toFixed(3),bacinoZ:+pv.z.toFixed(3),sedile:sedile?+(sedile.position.y+0.04).toFixed(3):null,piedi:+(0.126*alt/1.8).toFixed(3),corpoY:+av.position.y.toFixed(3)};}
         else if(clip){const a=mx.clipAction(clip);a.timeScale=(window.__CPM_NO_G876F)?0.6:0.02;a.play();stato.clip='idle';}/* [tuta 14/12, PO «si muove mentre parla»] la posa d'attesa a 0,6 faceva dondolare mani e testa mentre il mister parla (a bordo campo misurato 22 e 10 cm in 3 s): ora a 0,02: mani e testa sotto il mezzo centimetro in 3 s, un respiro appena (la clip non va in pausa: invariante 261). Rosso __CPM_NO_G876F */
-        stato.pronta=true;}catch(_e){try{console.warn('[CPM-862] mister',_e&&_e.message);}catch(_ee){}}});
+        stato.pronta=true;}catch(_e){try{console.warn('[CPM-862] mister',_e&&_e.message);}catch(_ee){}}};if(_g3492())_pezzi1521(fai(),()=>alive,'ufficio');else for(const _ of fai());});/* [giro 3492] il mister si prepara a pezzi: davanti si continua a giocare */
     const clock=new T.Clock();let el=0,fot=0;const _cp=new T.Vector3();
     const PQ={f:null,off:false,w:0,el:0,da:0.8,a:7.5,pv:null,su:{r:false,l:false}},SQ={f:null,off:false};/* [giro 992] gesto e sguardo */
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());el+=dt;fot++;stato.t=+el.toFixed(2);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const dt=Math.min(0.05,clock.getDelta());if(_ferma3441(renderer))return;/* [giro 3492] dietro la Home l'orologio resta all'inizio */el=_attesa3441(renderer.domElement)?0:el+dt;fot++;stato.t=+el.toFixed(2);
       const k=Math.min(1,el/6),e=k*k*(3-2*k);_cp.set(SEDC[0]-SEDC[3]*e,SEDC[1]-SEDC[4]*e,SEDC[2]-SEDC[5]*e);cam.position.copy(_cp);cam.lookAt(guarda);/* un avvicinamento lento, poi ferma */
       if(corpo&&baseSed){for(const e of baseSed){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}}/* [mister seduto] tutta la posa riscritta in assoluto: fermo, nessuna deriva */
       else if(corpo){for(const k in base869)base869[k].b.quaternion.copy(base869[k].q);}/* [giro 869] collo e testa riscritti in assoluto: la correzione non si somma mai a quella del fotogramma prima */
@@ -87161,7 +87169,8 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
       try{renderer.dispose();chiudiContestoMF(renderer);}catch(_e){}
       try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}
       try{if(window.__CPM_UFF862===stato)window.__CPM_UFF862=null;}catch(_e){}};
-  },[tema,coachName]);
+  },[_g3492()?'':tema,coachName]);// eslint-disable-line — [giro 3492] la stanza e' la stessa per ogni tema: cambiare tema non la rimonta
+  React.useEffect(()=>{try{if(window.__CPM_UFF862)window.__CPM_UFF862.tema=tema;}catch(_e){}},[tema]);
   return <div ref={ref} data-tit2756="L'ufficio del mister" style={{position:"absolute",inset:0,overflow:"hidden",background:sf2756("#1a1d24")}}/>;
 }
 /* la cornice: con un tema e la scena possibile, schermo pieno con la stanza sopra e la finestra del colloquio sotto; altrimenti (o dopo
@@ -87179,7 +87188,7 @@ function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,s
   return ReactDOM.createPortal(
     <div data-cpm="ufficio862" data-tema={tema} style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
       <div style={{position:"relative",...(_g1578()?{flex:"1 1 auto",minHeight:"max(180px, 40%)"}:{flex:"0 0 42%",minHeight:180}),overflow:"hidden"}}>
-        <UfficioStage862 club={club} coachName={coachName} tema={tema}/>
+        <ScenaPronta3441 k="ufficio" firma={chiave3492(club,coachName)}><UfficioStage862 club={club} coachName={coachName} tema={tema}/></ScenaPronta3441>
         {!via2549(2643)&&<div style={{position:"absolute",left:12,top:10,padding:"3px 10px",borderRadius:RAD.pill,background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1,textTransform:"uppercase"}}>Ufficio del mister · {UFFICIO862_TEMI[tema]||""}</div>}{/* [giro 2643 · PO-2870] l'ufficio si vede, il tema e' scritto subito sotto. Rosso __CPM_NO_G2643 */}
         <button data-cpm="ufficio862-salta" onClick={()=>setSalta(true)} style={{position:"absolute",right:10,top:8,minHeight:36,padding:"6px 14px",borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.5)",background:"rgba(0,0,0,0.55)",color:"#fff",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer",fontFamily:"inherit"}}>Salta ›</button>
       </div>
@@ -89984,7 +89993,7 @@ const _g3489=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3489);
 function chiave3489(club,tipo,p){return JSON.stringify([tipo,club&&(club.id||club.n),p&&p.name,p&&p.avatarId||0,p&&p.jerseyNum||0,(p&&p.trophies||[]).length]);}
 function stageFirma3489(club,tipo,p,onNero,onFase){return <FirmaStage1019 club={club} tipo={tipo} nome={p.name||""} avatarId={p.avatarId||0} heroNum={p.jerseyNum||0} onNero={onNero} onFase={onFase} trofei={p.trophies||null}/>;}
 /* prepara quando la schermata e' calma; torna la funzione che annulla, e che smonta la scena se nessuno l'ha aperta */
-function preparaPoi3489(k,elemento,firma){if(!_g3489())return undefined;const via=dopoVelo3441(()=>{if(!_dietro3441())preparaScena3441(k,elemento(),firma);});return()=>{via();const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
+function preparaPoi3489(k,elemento,firma,subito){if(!_g3489())return undefined;const f=()=>{if(!_dietro3441())preparaScena3441(k,elemento(),firma);},via=subito?(f(),()=>{}):dopoVelo3441(f);return()=>{via();const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
 function FirmaScena1019({firma,player,onFine}){
   useTema2696(firma?"presidente":null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
@@ -102684,7 +102693,7 @@ const getThisWeekMatchday=()=>{
     if(!(typeof window!=='undefined'&&window.__CPM_NO_G1242)){if(impScena863||scelta2569||infScena1018||autScena883)return true;
       if(Date.now()-(scenaInArrivo1242.current||0)<1500)return true;
       try{if(document.querySelector('[data-cpm="impegno863"],[data-cpm="scelta2569"],[data-cpm="infermeria1018"],[data-cpm="autografi883"],[data-cpm="firma1019"]'))return true;}catch(_e){}}
-    try{const cs=document.getElementsByTagName('canvas');for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected)continue;const r=c.getBoundingClientRect();if(r.width>0&&r.height>0)return true;}}catch(_e){}return false;};
+    try{const cs=document.getElementsByTagName('canvas');for(let i=0;i<cs.length;i++){const c=cs[i];if(!c.isConnected||(c.closest('[data-pronta3441="attesa"]')&&!window.__CPM_NO_G3438))continue;/* [giro 3438] una scena che si prepara dietro non e' una scena a schermo: teneva in pausa «Vai al prossimo momento» */const r=c.getBoundingClientRect();if(r.width>0&&r.height>0)return true;}}catch(_e){}return false;};
   /* [giro 2120 · PO-2347, foto di Antonio 24/12: la pillola «Salto in pausa · Riparte da solo a fine scena» sulla Home, nessuna scena a
      schermo, due «Ferma» e la card che dice «Passo alla settimana dopo»] la pillola serve SOLO quando una scena copre la card: si mostra
      se la scena si vede davvero (il centro della tela non e' coperto da altro); altrimenti la pausa la dice la card, col suo unico «Ferma». */
@@ -102874,6 +102883,12 @@ const getThisWeekMatchday=()=>{
   const corre3227=!!(salta163&&salta163.fase==="corsa");
   useEffect(()=>{if(corre3227&&typeof _g3227==='function'&&_g3227())scaldaPersone3013(player,false);},[corre3227,player.coach&&player.coach.name,player.club&&player.club.id]);// eslint-disable-line
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaMister3227!=='function')return;try{const v=sackView(player);if(v&&v.st==="sack")scaldaMister3227(v.newName);}catch(_e){}},[screen,player.week,player.season]);// eslint-disable-line
+  /* [giro 3492 · PO-3719] l'ufficio del mister si prepara prima del colloquio (src/16). Aperta la verifica la settimana risulta gia' fatta: la scena resta finche' il colloquio e' in coda */
+  const uf3492=useRef({k:"",s:"",via:null,sub:false});
+  useEffect(()=>{const R=uf3492.current,salto=!!salta163,s=(player.season||1)+"|"+(player.week||1);let k="",n="";try{if(screen==="dashboard"&&!coachModal&&typeof colloquio3492==="function"&&!document.querySelector('[data-cpm="ufficio862"]')){const sv=sackView(player);
+      n=colloquio3492(player,sv&&sv.st==="sack"&&_g1014()?sv.newName:"",salto);if(n)k=chiave3492(player.club,n);else if(R.k&&(player.lastMonthlyReview||0)===(player.week||1)&&(R.s===s||monthlyReviewModal))k=R.k;}}catch(_e){}
+    if(k)R.s=s;if(k===R.k&&!(k&&n&&salto&&!R.sub&&!_PR3441.has('ufficio')))return;if(R.via)R.via();R.k=k;R.sub=salto;R.via=k?preparaPoi3489('ufficio',()=><UfficioStage862 club={player.club} coachName={n} tema="fiducia"/>,k,salto):null;});
+  useEffect(()=>()=>{const R=uf3492.current;if(R.via)R.via();},[]);
   const inv3257=!!weekLiveModal&&weekLiveModal.impId==='wi_murale';/* [giro 3257] mentre si legge l'invito al murale i volti dei tifosi si preparano */
   useEffect(()=>{if(inv3257&&typeof scaldaMurale3257==='function')scaldaMurale3257(player);},[inv3257]);// eslint-disable-line
   /* [giro 883 · PO-1010] la popolarita' sale a un gradino nuovo (20/40/60/80, le tacche della Home): la fila degli autografi al centro sportivo.
