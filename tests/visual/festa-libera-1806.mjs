@@ -5,7 +5,9 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const SCENE = ['76', '80', '82', '109', '117', '142'];
+// [giro 3433] gi82 non da' piu' il primo piano dell'eroe (0 fotogrammi nei due bracci): al suo posto gi45, gi88 e gi0, in coda. Con piu' scene il rosso misura 7-8%, a pari del vecchio limite del 7%:
+// ora il rosso deve violare la regola del verde (oltre il 4%, con un margine: 5,5%) e valere almeno 3 volte il verde. Il limite del verde non cambia. Verde misurato 1,2-1,3%.
+const SCENE = ['76', '80', '109', '117', '142', '45', '88', '0'];
 const film = (gi, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fl1806-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
@@ -23,6 +25,7 @@ let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
 const [V, R] = (await Promise.all([film(SCENE.join(','), false), film(SCENE.join(','), true)])).map(misura);
 console.log('  verde ' + JSON.stringify(V)); console.log('  rosso ' + JSON.stringify(R));
 if (V.n < 600 || R.n < 600) no('non giudicato: troppo pochi fotogrammi di primo piano');
-else { if (V.quota > 0.04) no(`eroe coperto nel ${(V.quota * 100).toFixed(1)}% del primo piano`); if (R.quota < 0.07) no('il rosso non cade'); }
+else { if (V.quota > 0.04) no(`eroe coperto nel ${(V.quota * 100).toFixed(1)}% del primo piano`); if (R.quota < 0.055 || R.quota < 3 * V.quota) no('il rosso non cade');
+  for (const D of [V, R]) for (const g in D.per) if (+D.per[g].split('/')[1] < 60) no('non giudicato: ' + g + ' senza primo piano'); }
 console.log(ko ? '❌ festa-libera-1806 ROSSO' : '✅ festa-libera-1806 verde');
 process.exit(ko ? 1 : 0);

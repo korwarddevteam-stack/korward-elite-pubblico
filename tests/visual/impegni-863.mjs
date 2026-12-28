@@ -60,7 +60,7 @@ for (const [id, tipo, attese] of CASI) {
       const c = bt.find(x => /Firmo|Ci vado con|Vado —|Lo pago io/.test(x.textContent || '')); if (!c) return false; c.click(); return true; });
     if (!ok) E.guasti.push('risposta che accetta non trovata');
     const t0 = Date.now(); let velo = false;
-    while (Date.now() - t0 < 6000) { velo = await page.evaluate(t => { const d = document.querySelector('[data-cpm=impegno863]'); return !!d && d.getAttribute('data-tipo') === t; }, tipo); if (velo) break; await sleep(150); }
+    while (Date.now() - t0 < 32000/* [giro 3438] prima si monta dietro la Home, al massimo 25 s */) { velo = await page.evaluate(t => { const d = document.querySelector('[data-cpm=impegno863]'); return !!d && d.getAttribute('data-tipo') === t; }, tipo); if (velo) break; await sleep(150); }
     E.velo = velo; if (!velo) E.guasti.push('A: scena non partita');
     if (velo) {
       await page.waitForFunction(() => window.__CPM_IMP863 && window.__CPM_IMP863.pronta, null, { timeout: 60000 }).catch(() => {});
@@ -100,11 +100,11 @@ for (const [id, tipo, attese] of CASI) {
           /* H [giro 957 PO-1164 «puntini chiari sul numero»]: le due gambe dell'eroe in divisa rientrano sotto i calzoncini (copia della geometria) */
           const pz = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.pelle957); E.pelle957 = pz; if (pz !== 2) E.guasti.push('H: coscia non rientrata sotto i calzoncini ' + pz); }
         await page.waitForFunction(() => !document.querySelector('[data-cpm=impegno863]'), null, { timeout: 20000 }).catch(() => {});
-        const d = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
+        const d = await page.evaluate(() => { const s = window.__CPM_IMP863, A = window.__CPM_IMP3438; return s && s.tFine ? { durata: Math.round(A ? s.tFine - A.tApre - ((A.VL && A.VL.ms) || 0) : s.tFine - s.t0), daT0: Math.round(s.tFine - s.t0), velo: A && A.VL && Math.round(A.VL.ms || 0), fine: s.fine } : null; });/* [giro 3438] come la conta il gioco: dal timer, meno il tempo sotto il velo (giro 1213) */
         E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 6000/* [giro 2051] 7 s, erano 9 */ || d.durata > 8000) E.guasti.push('C: chiusura a tempo ' + JSON.stringify(d));
       } else {
         await sleep(1200); await page.click('[data-cpm=salta863]');
-        await sleep(400); const via = await page.evaluate(() => !document.querySelector('[data-cpm=impegno863]')); const d = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
+        await sleep(400); const via = await page.evaluate(() => !document.querySelector('[data-cpm=impegno863]')); const d = await page.evaluate(() => { const s = window.__CPM_IMP863, A = window.__CPM_IMP3438; return s && s.tFine ? { durata: Math.round(A ? s.tFine - A.tApre - ((A.VL && A.VL.ms) || 0) : s.tFine - s.t0), daT0: Math.round(s.tFine - s.t0), velo: A && A.VL && Math.round(A.VL.ms || 0), fine: s.fine } : null; });/* [giro 3438] come la conta il gioco: dal timer, meno il tempo sotto il velo (giro 1213) */
         E.durata = d; if (!via || !d || d.fine !== 'salta' || d.durata > 5000) E.guasti.push('C: «Salta» non chiude ' + JSON.stringify(d));
       }
     } else await attendiSalvataggio543(page, { motivo: 'impegni-863: esito salvato' });

@@ -3,7 +3,7 @@
    intere, GLB acceso, teatro attivo, autoplay seedato; il registratore __CPM_BALLSET274 (solo diagnosi) annota ogni singolo assegnamento
    che sposta il pallone di oltre 6u con la sua pila di chiamate; alla fine si estrae dal codice trasformato la riga che l'ha scritto.
    Uso: CPM_NOMI=a,b node salti-274.mjs */
-import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs'; import { piedeLontano274 } from './salti-274-piede.mjs';
+import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs'; import { piedeLontano274, mira3433 } from './salti-274-piede.mjs';
 const NOMI = (process.env.CPM_NOMI || 'Ivo Mansi,Nando Orsi').split(','), TETTO = +(process.env.CPM_TETTO || 330000), ROSSO = process.env.CPM_ROSSO || '';
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 let TOT = 0, VOLI = 0; const VV = [];
@@ -74,9 +74,12 @@ await b.close(); srv.close();
    Verde: caricamento e pallone disegnato <= 60 u/s (misurato 29). Rosso (__CPM_NO_VOLO274): caricamento >= 70 u/s (misurato 86). Scena assente o pallone vicino = non giudicato. */
 const PL = PARTITE ? await piedeLontano274(ROSSO.replace(/\+/g, ',')) : null, PL_G = !!PL && PL.d0 > 4;
 if (PARTITE) console.log(`\nPIEDE col pallone lontano, scena fissa: ${JSON.stringify(PL)}`);
+const MV = PARTITE && !ROSSO ? await mira3433(false) : null, MR = MV ? await mira3433(true) : null;
+const MIRA = !MV || (MV.length >= 3 && MR.length >= 3 && Math.max(...MV) <= 35 && Math.max(...MR) > 42);
+if (MV) console.log(`\nMIRA CHE CAMBIA IN VOLO: verde ${MV.join(' ')} u/s (massimo ammesso 35) · senza la regola ${MR.join(' ')} u/s (almeno una oltre 42) ${MIRA ? '✓' : '✗'}`);
 const VM = VV.length ? Math.max(...VV.map(v => v.vmax)) : null;
 console.log(`\nTOTALE salti non spiegati in conclusione: ${TOT} · conclusioni col pallone lontano ${VOLI} · velocita' massima del pallone nel caricamento ${VM} u/s`);
 if (process.argv.includes('--guardiano')) { if (SOLO_TESTA && !ROSSO) { console.log('❌ corsa parziale (CPM_SOLO_TESTA): non vale come verde'); process.exit(3); }
   if (!T_GIUD) { console.log('❌ non giudicato: una scena del colpo di testa non ha il testimone (pallone lontano all\'armo e arco partito)'); process.exit(2); }
   if (PARTITE && !PL_G) { console.log('❌ non giudicato: la scena fissa del piede non ha il pallone lontano'); process.exit(2); }
-  const ok = ROSSO ? ((!PARTITE || !(R_VOLO || !R_TESTA) || PL.vmax >= 70) && (!R_TESTA || T_ROSSO)) : (TOT === 0 && (VM == null || VM <= 60) && PL.vmax <= 60 && PL.passo <= 60 && T_VERDE); console.log(ok ? `✅ ${ROSSO ? 'ROSSO come atteso' : 'PASS salti-274'}` : `❌ ${ROSSO ? 'il rosso non riproduce' : 'FAIL salti-274'}`); process.exit(ok ? 0 : 1); }
+  const ok = ROSSO ? ((!PARTITE || !(R_VOLO || !R_TESTA) || PL.vmax >= 70) && (!R_TESTA || T_ROSSO)) : (TOT === 0 && (VM == null || VM <= 60) && PL.vmax <= 60 && PL.passo <= 60 && T_VERDE && MIRA); console.log(ok ? `✅ ${ROSSO ? 'ROSSO come atteso' : 'PASS salti-274'}` : `❌ ${ROSSO ? 'il rosso non riproduce' : 'FAIL salti-274'}`); process.exit(ok ? 0 : 1); }
