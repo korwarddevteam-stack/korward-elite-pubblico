@@ -19244,6 +19244,7 @@ function pallone2258(g){const W=g.parameters.widthSegments,H=g.parameters.height
   return (re,cam,m)=>{let rado=false;if(!_pieno2258()&&cam.isPerspectiveCamera){re.getDrawingBufferSize(z);w.setFromMatrixPosition(cam.matrixWorld);
       const e=m.matrixWorld.elements,dist=Math.hypot(w.x-e[12],w.y-e[13],w.z-e[14]);rado=0.20*m.scale.y*z.y/(2*Math.max(0.1,dist)*Math.tan(cam.fov*Math.PI/360))<24;}
     if(rado)g.setDrawRange(n,I.length-n);else g.setDrawRange(0,n);};}
+const _g3286=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3286);
 function _folla499Geo(acc,lontano){
   const G16=_g1670();
   const P=[],N=[],R=[],A=[],I=[];
@@ -19777,6 +19778,10 @@ function buildFolla129(scene,planes,o){
         G37?"if(aArm.y>1.5&&aReg>1.5&&aReg<2.5)vAu1670=cSh*ao1670;if(aArm.y>0.5&&aArm.y<1.5)vP1670.w=1.3;":"",
         "vBi4=iB.x>0.5?uBiH:uBiO;vec3 objectNormal=nn499;"].join("\n")).replace("#include <begin_vertex>","vec3 transformed=p499;");
       sh.uniforms.uBiH=_biU2704[0];sh.uniforms.uBiO=_biU2704[1];sh.vertexShader="uniform vec3 uBiH;uniform vec3 uBiO;varying vec3 vBi4;\n"+sh.vertexShader;/* [giro 2704] */
+      /* [giro 3286 · PO-3513 — rosso __CPM_NO_G3286] L'ASTA DELLA BANDIERINA. Il telo comincia 20 cm oltre il pugno e senza asta stava per aria, staccato dalla mano (si vedeva
+         all'arrivo del pullman). Nessun triangolo in piu': a chi porta la bandierina l'anello della sciarpa, che lui non ha, diventa l'asta nel pugno (aA86, P86, aR86 = aArm, position, aReg). */
+      if(_g3286()&&G16){const X=sh.vertexShader.split("void main() {"),c=t=>t.replace(/\baArm\b(?!;)/g,"aA86").replace(/\baReg\b(?!;)/g,"aR86").replace(/vec3\(position\)/g,"P86").replace("vec4(position,","vec4(P86,");
+        sh.vertexShader=X[0]+"vec3 aA86,P86;float aR86;\nvoid main() {\naA86=aArm;P86=position;aR86=aReg;if(aArm.z>0.5&&aArm.z<1.5&&iA.x>21.5&&iA.x<23.5){aA86=vec3(1.0,2.0,2.0);P86=vec3(0.205+0.016*sign(position.x),position.y>1.42?0.86:0.26,0.016*sign(position.z));aR86=4.5;}\n"+c(X[1]);}
       sh.fragmentShader="#define K499 1.0\nvarying vec3 vBi4;varying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+sh.fragmentShader.replace("#include <map_fragment>",G16?[
         "vec3 c16=vCol499;if(vP1670.w>0.5&&vP1670.w<"+(G37?"1.1":"1.5")+"&&abs(vP1670.x)<0.2){float ty=vTy1670,ax=abs(vP1670.x),y=vP1670.y;float k16=max(vCol499.r,max(vCol499.g,vCol499.b));",
         " vec3 bi=vBi4*clamp((y-0.55)*1.5,0.3,1.0);vec3 te=vAu1670*clamp((y-0.55)*1.5,0.3,1.0);",
@@ -19788,7 +19793,7 @@ function buildFolla129(scene,planes,o){
         " else if(ty<5.5)c16=(ax<0.10&&y>0.86&&y<1.0)?c16*0.7:c16;",/* felpa: tasca */
         " else if(ty<6.5)c16*=mod(y,0.13)<0.03?0.62:1.0;",/* piumino: trapunte */
         " else if(ty<7.5)c16*=ax<0.012?0.55:1.0;}",/* camicia: abbottonatura */
-        "if(vP1670.w>3.5){float y=vP1670.y,x=vP1670.x;if(y<0.7)c16=((y>0.385&&y<0.475)?vBi4*0.975:c16)*(0.80+0.20*sin(x*17.0+vP1670.y*3.0));else if(y<1.6)c16=mod(x+0.03,0.09)<0.035?vBi4*0.90:c16;else c16*=0.72+0.28*step(0.0,sin(atan(x,vP1670.z-0.08)*4.0));}",/* bandierina a bande con la piega, sciarpa a righe, spicchi dell'ombrello */
+        (_g3286()?"if(vP1670.w>4.2)c16=vec3(0.86,0.83,0.78);else ":"")+"if(vP1670.w>3.5){float y=vP1670.y,x=vP1670.x;if(y<0.7)c16=((y>0.385&&y<0.475)?vBi4*0.975:c16)*(0.80+0.20*sin(x*17.0+vP1670.y*3.0));else if(y<1.6)c16=mod(x+0.03,0.09)<0.035?vBi4*0.90:c16;else c16*=0.72+0.28*step(0.0,sin(atan(x,vP1670.z-0.08)*4.0));}",/* bandierina a bande con la piega, sciarpa a righe, spicchi dell'ombrello */
         G36?VISO2536:"",G37?MANI2537:"","diffuseColor.rgb*=c16*K499;"].join("\n"):"diffuseColor.rgb*=vCol499*K499;");
       if(G36){sh.uniforms.uLu36=U.uLu36;sh.fragmentShader="uniform float uLu36;\n"+sh.fragmentShader.replace("#include <envmap_fragment>",LUCE2536);}
     };
