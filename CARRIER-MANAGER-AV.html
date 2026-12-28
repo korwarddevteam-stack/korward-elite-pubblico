@@ -85666,11 +85666,21 @@ function _maniche3306(o,g,k){try{if(!_g3306()||k.pattern!=='hoops'||!o.skeleton)
   const lato=S.bones.map(b=>/^[LR]_(Upperarm|Forearm|Elbow)/.test(b.name)?b.name[0]:null),v=new T.Vector3(),q=['getX','getY','getZ','getW'];let n=0;
   for(let i=0;i<P.count;i++){let w=0,l=null;for(const f of q){const c=lato[J[f](i)];if(c){w+=W[f](i);l=c;}}if(!l||w<=0)continue;const z=L[l],t=Math.min(1,w),y0=P.getY(i),y1=z.a.y-v.fromBufferAttribute(P,i).sub(z.a).dot(z.u),y=y0+(y1-y0)*t*t*(3-2*t);U.setY(i,(y-_Y1109[0])/(_Y1109[1]-_Y1109[0]));n++;}
   g.userData=Object.assign({},g.userData,{maniche3306:n});return g;}catch(e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('maniche3306',e);return g;}}
+/* [giro 3351 · PO-3578] LA FASCIA DIAGONALE DEI BAMBINI VA COME QUELLA DELL'EROE: dalla spalla destra al fianco sinistro di chi la porta. Era disegnata al contrario e, stesa di fronte,
+   sul fianco si allargava in una macchia lungo l'orlo. Ora sul busto la larghezza si legge girando attorno al corpo (davanti e dietro si incontrano sul fianco); sulla manica resta quella
+   di prima, fuori dalla fascia. Solo le maglie con la fascia diagonale. Rosso window.__CPM_NO_G3351. */
+const _g3351=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3351);
+function _fascia3351(o,g,k){try{if(!_g3351()||k.pattern!=='sash'||!o.skeleton)return g;const A=g.attributes,P=A.position,J=A.skinIndex,W=A.skinWeight,U=A.uv,q=['getX','getY','getZ','getW'],br=o.skeleton.bones.map(b=>/^[LR]_(Upperarm|Forearm|Elbow)/.test(b.name)),w=new Float32Array(P.count);
+  let rx=0,z0=1e9,z1=-1e9;for(let i=0;i<P.count;i++){for(const f of q)if(br[J[f](i)])w[i]+=W[f](i);if(w[i]>0.02)continue;rx=Math.max(rx,Math.abs(P.getX(i)));z0=Math.min(z0,P.getZ(i));z1=Math.max(z1,P.getZ(i));}
+  if(!rx||z1<=z0)return g;const zc=(z0+z1)/2,rz=(z1-z0)/2;
+  for(let i=0;i<P.count;i++){const x=P.getX(i),t=Math.min(1,w[i]),s=Math.max(0,Math.min(1,(P.getY(i)-118)/8))/* in cima alla spalla la profondita' e' nulla: li' vale la larghezza vera */,a=Math.atan2(x/rx,Math.abs(P.getZ(i)-zc)/rz)/(Math.PI/2)*rx*(1-s)+x*s;U.setX(i,(a+((Math.abs(x)>rx?x:Math.sign(x)*rx)-a)*t*t*(3-2*t)-_X1109[0])/(_X1109[1]-_X1109[0]));}
+  g.userData=Object.assign({},g.userData,{fascia3351:rx});return g;}catch(e){if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('fascia3351',e);return g;}}
 function _maglia1109(x,w,h,k){const s=k.shirt||'#cccccc',c2=k.c2||'#f0f0f0',p=k.pattern||'solid',X=v=>(v-_X1109[0])/(_X1109[1]-_X1109[0])*w,Y=v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])*h;
   x.fillStyle=s;x.fillRect(0,0,w,h);x.fillStyle=c2;
   if(p==='halves')x.fillRect(X(0),0,w-X(0),h);
   else if(p==='stripes'||p==='stripesw'){const L=p==='stripes'?4.5:9;for(let v=-L/2+L;v<_X1109[1];v+=2*L){x.fillRect(X(v),0,X(v+L)-X(v),h);x.fillRect(X(-v-L),0,X(v+L)-X(v),h);}}
   else if(p==='hoops'){const L=6;for(let v=_Y1109[0]+L;v<_Y1109[1];v+=2*L)x.fillRect(0,Y(v),w,Y(v+L)-Y(v));}
+  else if(p==='sash'&&_g3351()){x.beginPath();x.moveTo(X(11),Y(70));x.lineTo(X(4),Y(70));x.lineTo(X(-12.8),Y(124));x.lineTo(X(-12.8),Y(136));x.lineTo(X(-5.8),Y(136));x.lineTo(X(-5.8),Y(124));x.closePath();x.fill();}
   else if(p==='sash'){x.beginPath();x.moveTo(X(-16),Y(80));x.lineTo(X(-8),Y(80));x.lineTo(X(16),Y(126));x.lineTo(X(8),Y(126));x.closePath();x.fill();}
   else if(p==='sleeves'){x.fillRect(0,0,X(-17),h);x.fillRect(X(17),0,w-X(17),h);}
   else if(p==='vband')x.fillRect(X(-5),0,X(5)-X(-5),h);
@@ -85774,7 +85784,7 @@ function _divisa1109(kid,pkgB,kit,pelle,forte){try{const k=kit||{},C=pkgB.userDa
   const chiave=n=>n+'|'+(n==='m'?[k.shirt,k.c2,k.pattern].join(','):[socks,pel,k.lisce1095?'L':''].join(','));
   kid.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];const nome=(mats[0]&&mats[0].name)||'';const m=/MainShirt/.test(nome)?'m':/Std_Skin_Leg/.test(nome)?'g':null;if(!m)return;
     const key=chiave(m)+'|'+o.geometry.uuid;let e=C.get(key);
-    if(!e){e={g:m==='m'?_maniche3306(o,_uvPiana1109(o.geometry,v=>(v-_X1109[0])/(_X1109[1]-_X1109[0]),v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])),k):(k.lisce1095&&_g2053()?_pigiama2053(kid,_uvPiana1109(o.geometry,()=>0.5,v=>v/70)):_uvPiana1109(o.geometry,()=>0.5,v=>v/70)),
+    if(!e){e={g:m==='m'?_fascia3351(o,_maniche3306(o,_uvPiana1109(o.geometry,v=>(v-_X1109[0])/(_X1109[1]-_X1109[0]),v=>(v-_Y1109[0])/(_Y1109[1]-_Y1109[0])),k),k):(k.lisce1095&&_g2053()?_pigiama2053(kid,_uvPiana1109(o.geometry,()=>0.5,v=>v/70)):_uvPiana1109(o.geometry,()=>0.5,v=>v/70)),
       t:m==='m'?_trama1109(128,128,(x,w,h)=>_maglia1109(x,w,h,k)):_trama1109(4,64,(x,w,h)=>{x.fillStyle=pel;x.fillRect(0,0,w,h);x.fillStyle=socks;x.fillRect(0,0,w,Math.round((k.lisce1095?_g3126()?70:54:_GIN1109)/70*h));})};/* in reparto (pigiama, lisce1095) la gamba e' il pantalone lungo del pigiama, fin sotto i pantaloncini */C.set(key,e);}
     if(m==='g'&&kid.userData.calzoni3126&&!e.c)e.c=kid.userData.calzoni3126;delete kid.userData.calzoni3126;let cal=null;if(e.c)kid.traverse(q=>{const z=[].concat(q.material||[])[0]||{};if(q.isMesh&&/Shorts/.test(z.name||'')&&!q.userData.gamba3126){q.geometry=e.c;cal=z;}});
     o.geometry=e.g;const mm=mats[0];mm.map=e.t;mm.color.set(0xffffff);if(m==='g'&&mm.normalMap&&_g1777()){mm.normalMap=null;_rev1775('gambe',1);}if(m==='g')_gambe1880(o,mm,kid,k,socks,C,forte);/* [giro 1777] la trama dei rilievi seguiva le coordinate di prima: con quelle piane le gambe diventavano grigie */mm.needsUpdate=true;if(cal){o.material=cal;kid.traverse(q=>{if(q.isMesh&&q.material===cal)q.receiveShadow=o.receiveShadow;});o.userData.gamba3126=true;}/* una stoffa sola anche alla luce: la pelle rifletteva in un altro modo */});
