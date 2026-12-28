@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """[giro 3494 · PO-3721] GLI AMBIENTI: pioggia, tuono, vento, mare, prato, grilli, pullman, aereo, sala stampa. Generati da noi con seme fisso
 (la sala parte dalla registrazione CC0 dello stadio gia' nel gioco, resa un brusio di stanza).
-Uso: python3 tools/audio-3494/genera.py  (numpy, ffmpeg). Scrive assets/audio/sfx/ambiente/*.{ogg,mp3} e le righe «altri» di LICENZE.json.
+Uso: python3 tools/audio-3494/genera.py [nomi]  (numpy, ffmpeg). Scrive assets/audio/sfx/ambiente/*.{ogg,mp3} e le righe «altri» di LICENZE.json.
 I cicli sono periodici per costruzione: rumore filtrato nel dominio delle frequenze (il filtro e' circolare) e inviluppi con un numero intero di
 periodi. Il file porta 0,25 s in piu' in testa e in coda, presi dal ciclo stesso: il gioco ripete fra 0,25 e 0,25 + P e il ritardo che la
 compressione aggiunge in testa non apre un buco nel giunto."""
@@ -123,17 +123,81 @@ def scatto(sm):
     return np.stack([x, x])
 
 
+# [giro 3513 · PO-3740] le stanze
+def stanza(sm, sec, basso=90, alto=520):
+    """aria di una stanza chiusa: ventilazione lontana, senza toni riconoscibili"""
+    n = sec * SR; return stereo(lambda r: rumore(r, n, banda(basso, alto, -.7)) * onda(r, n, (1, 2), .06) + .10 * rumore(r, n, banda(900, 3500, -.3)), sm)
+
+
+def ufficio():
+    """la stanza del presidente: aria e un orologio a pendolo discreto (un colpo al secondo, tic e tac diversi)"""
+    x = stanza(61, 8); r = np.random.default_rng(61)
+    for i in range(8):
+        t = np.arange(int(.09 * SR)) / SR; f = 1750 if i % 2 else 2150
+        y = (np.sin(2 * np.pi * f * t) * np.exp(-t / .010) + .6 * np.sin(2 * np.pi * f * .43 * t) * np.exp(-t / .018) + .5 * r.normal(size=len(t)) * np.exp(-t / .002)) * .85
+        for c, q in ((0, .55), (1, .9)): posa(x[c], y * q, int((i + .2) * SR))
+    return x
+
+
+def infermeria():
+    """corridoio di clinica: aria e un segnale lontano ogni due secondi"""
+    x = stanza(62, 8, 110, 700)
+    for i in range(4):
+        t = np.arange(int(.16 * SR)) / SR; y = np.sin(2 * np.pi * 880 * t) * np.sin(np.pi * np.clip(t / .16, 0, 1)) ** .5 * .30
+        for d, h in ((0, 1), (.06, .35), (.13, .18)):
+            posa(x[0], y * h * .8, int((2 * i + .6 + d) * SR)); posa(x[1], y * h * .5, int((2 * i + .61 + d) * SR))
+    return x
+
+
+def palestra():
+    """sala pesi: aria, tapis roulant che gira"""
+    x = stanza(63, 9, 80, 900); r = np.random.default_rng(63)
+    for i in range(27):
+        t = np.arange(int(.14 * SR)) / SR; y = (np.sin(2 * np.pi * (78 if i % 2 else 86) * t) * np.exp(-t / .03) * 1.5 + .5 * r.normal(size=len(t)) * np.exp(-t / .008)) * .8
+        posa(x[0], y * .35, int(i / 3 * SR)); posa(x[1], y, int(i / 3 * SR))
+    return x
+
+
+def peso(sm):
+    """un disco di ghisa che torna al suo posto: modi inarmonici smorzati e il tonfo del tappeto"""
+    r = np.random.default_rng(sm); n = int(.9 * SR); t = np.arange(n) / SR; x = np.zeros(n); f0 = r.uniform(420, 620)
+    for o, a in ((0, 1), (r.uniform(.07, .13), .45)):
+        u = np.maximum(0, t - o); v = sum(np.sin(2 * np.pi * f0 * k * u + r.uniform(0, 6)) * np.exp(-u / d) * g for k, d, g in ((1, .10, .7), (1.83, .16, .8), (2.71, .12, .6), (4.13, .07, .5), (5.9, .04, .4)))
+        x += a * (t >= o) * (v + 1.2 * np.sin(2 * np.pi * 95 * u) * np.exp(-u / .05) + .8 * rumore(r, n, banda(500, 5000)) * np.exp(-u / .006))
+    return np.stack([x, x])
+
+
+def casa():
+    """la casa: aria quieta e il giardino oltre la finestra"""
+    x = stanza(64, 16, 70, 360); g = prato()[:, :16 * SR].copy(); xf = SR; u = np.linspace(0, np.pi / 2, xf); y = prato()[:, 16 * SR:17 * SR]
+    g[:, :xf] = g[:, :xf] * np.sin(u) + y * np.cos(u); f = np.fft.rfftfreq(16 * SR, 1 / SR)
+    return .8 * x + 2.2 * np.fft.irfft(np.fft.rfft(g) * banda(200, 2600)(np.maximum(f, 1)), 16 * SR)
+
+
+def strada():
+    """una strada di quartiere: il fondo della citta' e quattro macchine che passano da un lato all'altro"""
+    n = 16 * SR; t = np.arange(n) / SR; x = stereo(lambda r: rumore(r, n, banda(50, 420, -.7)) * onda(r, n, (1, 2, 3), .12), 65); r = np.random.default_rng(65)
+    for t0, v in ((1.8, 1), (6.1, -1), (9.6, 1), (13.4, -1)):
+        u = (t - t0 + 8) % 16 - 8; larg = r.uniform(.8, 1.3); e = 1 / (1 + (u / larg) ** 2) ** 1.2; p = np.clip(.5 + v * u / 4, .08, .92); y = rumore(r, n, banda(160, r.uniform(1100, 1900), -.35)) * e * r.uniform(1.1, 1.7)
+        x[0] += y * np.cos(p * np.pi / 2); x[1] += y * np.sin(p * np.pi / 2)
+    return x
+
+
 # nome: (funzione, ciclo?, canali)
 ELENCO = {'pioggia': (pioggia, 1, 2), 'vento': (vento, 1, 2), 'mare': (mare, 1, 2), 'prato': (prato, 1, 2), 'grilli': (grilli, 1, 2), 'pullman': (lambda: motore(29, .75, 6), 1, 2), 'aereo': (aereo, 1, 2),
-          'sala': (sala, 1, 2), 'tuono-1': (lambda: tuono(11), 0, 2), 'tuono-2': (lambda: tuono(12), 0, 2), 'scatto-1': (lambda: scatto(21), 0, 1), 'scatto-2': (lambda: scatto(22), 0, 1), 'scatto-3': (lambda: scatto(23), 0, 1)}
+          'sala': (sala, 1, 2), 'tuono-1': (lambda: tuono(11), 0, 2), 'tuono-2': (lambda: tuono(12), 0, 2), 'scatto-1': (lambda: scatto(21), 0, 1), 'scatto-2': (lambda: scatto(22), 0, 1), 'scatto-3': (lambda: scatto(23), 0, 1),
+          'ufficio': (ufficio, 1, 2), 'infermeria': (infermeria, 1, 2), 'palestra': (palestra, 1, 2), 'casa': (casa, 1, 2), 'strada': (strada, 1, 2),
+          'peso-1': (lambda: peso(71), 0, 1), 'peso-2': (lambda: peso(72), 0, 1), 'peso-3': (lambda: peso(73), 0, 1)}
+GIRO3513 = ('ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'peso-1', 'peso-2', 'peso-3')
 
 
 def ff(*a, x=None): return subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', *a], input=None if x is None else x.T.astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
 
 
 def main():
-    p = os.path.join(OUT, 'LICENZE.json'); reg = json.load(open(p, encoding='utf8')); os.makedirs(os.path.join(OUT, 'sfx/ambiente'), exist_ok=True); tot = 0
+    p = os.path.join(OUT, 'LICENZE.json'); reg = json.load(open(p, encoding='utf8')); os.makedirs(os.path.join(OUT, 'sfx/ambiente'), exist_ok=True); tot = 0; solo = [a for a in sys.argv[1:] if a in ELENCO]  # nomi da rifare: senza, tutti
     for k, (f, ciclo, ch) in ELENCO.items():
+        if solo and k not in solo: continue
         x = f(); per = x.shape[1] / SR
         if ciclo: b = int(BORDO * SR); x = np.concatenate([x[:, -b:], x, x[:, :b]], 1)
         raw = ('-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-')
@@ -143,7 +207,7 @@ def main():
         for est, cod in (('ogg', ['-c:a', 'libopus', '-b:a', '40k' if ch == 2 else '32k', '-vbr', 'on', '-serial_offset', '3494']), ('mp3', ['-c:a', 'libmp3lame', '-b:a', '64k' if ch == 2 else '48k'])):
             ff(*raw, '-ac', str(ch), *cod, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', f'{base}.{est}', x=x)
         by = {e: os.path.getsize(f'{base}.{e}') for e in ('ogg', 'mp3')}; tot += sum(by.values())
-        riga = {'evento': f'ambiente.{k}', 'licenza': 'nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro 3494, seme fisso)' + (', dalla registrazione CC0 sfx/crowd/letto-2 (vedi la sua riga)' if k == 'sala' else ''),
+        riga = {'evento': f'ambiente.{k}', 'licenza': f'nessuna di terzi: generato da noi (tools/audio-3494/genera.py, giro {3513 if k in GIRO3513 else 3494}, seme fisso)' + (', dalla registrazione CC0 sfx/crowd/letto-2 (vedi la sua riga)' if k == 'sala' else ''),
                 'cc0': True, 'generatore': 'tools/audio-3494/genera.py', 'durata_s': round(x.shape[1] / SR, 3), 'canali': ch, 'byte': by}
         if ciclo: riga['ciclo_s'] = [BORDO, round(BORDO + per, 3)]
         for e in by: reg['altri'][f'{nome}.{e}'] = riga

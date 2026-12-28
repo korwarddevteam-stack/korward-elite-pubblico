@@ -10248,6 +10248,11 @@ function RigaCoppa666({c,color}){const n=(c.w&&(c.w.n||c.w.name))||"";
     <span style={{flex:1,color:c.me?TH.primary:TH.text,fontWeight:c.me?700:400}}>{n}{c.me?" 👈":""}</span>
     <span style={{color:TH.muted,fontSize:FS.caption}}>Coppa Nazionale</span>
   </div>);}
+/* [giro 3516] com'e' finita la stagione, per la musica: 'festa' (titolo, coppa europea, promozione, posto in Europa), 'giu' (retrocessione), 'cosi' (tutto il resto).
+   Stesse regole dell'etichetta della schermata qui sotto (il guardiano le confronta). */
+function esito3516(d,player){const lg=(d.club&&d.club.lg)||"",pos=d.playerPos,n=(d.finalStandings&&d.finalStandings.length)||18,cop=LEAGUE_PAIRS.find(([u,l])=>u===lg||l===lg)||null,gio=/^Primavera/i.test(lg),alta=!!cop&&cop[0]===lg;
+  if(d.isChampion||(d.euro&&d.euro.champion)||(player&&player.cup&&player.cup.champion))return 'festa';if(gio)return pos>=0&&pos<=2?'festa':'cosi';if(alta&&pos>=n-3)return 'giu';
+  if(cop&&!alta)return pos>=0&&pos<=2?'festa':'cosi';return pos>=0&&pos<postiEuropa530(lg)?'festa':'cosi';}
 function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,avvisi1548,onChiudiAvvisi1548}){/* [7.432.0] farewell = ritiro ANNUNCIATO a inizio stagione: la fine stagione onora l'annuncio */
   /* [giro 1296 · PO-1523] lo scorritore .cpm-scroll tiene 80 px in fondo per la barra delle schede, che qui non c'e': il piede fisso
      «Inizia stagione» si fermava 90 px sopra il bordo e sotto il tasto scorreva la fine stagione (misurato a 360/130%). Come la
@@ -10891,6 +10896,7 @@ if(typeof window!=="undefined"&&/[?&]cpmtest=1\b/.test(window.location.search||"
 /* [giro 2560 · PO-2787] le tre riprese dell'arrivo: lo stadio, la maglia vista da dietro, il saluto. Le parole che stavano nei riquadri (contratto, mister,
    atmosfera) stanno qui, una per ripresa. `attesa`: firma e visite mediche passano prima, e due scene 3D insieme non si montano. */
 function ArrivoScena2560({club,contractType,player,attesa,onContinue}){
+  useScena3513(attesa?null:'stadio',attesa?null:'sfida');/* [giro 3513] */
   const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
   useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),450);return()=>clearTimeout(t);},[attesa,su]);
   const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
@@ -11385,7 +11391,7 @@ function _paes1911(plan){const c=String((plan&&plan.loc&&plan.loc.clima)||"")+" 
   if(/lago|mare|insulare|atlantic|brezza|costa|isola/i.test(c))return "acqua";if(/pini|pineta|ombroso/i.test(c))return "pini";
   if(/caldo|asciutto|termale/i.test(c))return "caldo";if(/umido|valle/i.test(c))return "valle";return "collina";}
 function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",comando=null,stagione=1,onFoto=null,nomi=null,heroNum=0,pausa=false}){
-  useAmbiente3494(pausa?null:'prato');
+  useAmbiente3494(pausa?null:'campo');
   const ref=React.useRef(null);const st=React.useRef({cmd:null,onFoto:null,modo:"vivo",pausa:false});st.current.cmd=comando;st.current.onFoto=onFoto;st.current.modo=modo;st.current.pausa=!!pausa;st.current.nomi=nomi;
   React.useEffect(()=>{
     const campoV=idea==="campo";/* [giro 489] il campo vivo + la foto: una tela sola */
@@ -13731,7 +13737,7 @@ function _festone2588(T,x0,x1,y,giu,z,oro,luci){const n=Math.max(14,Math.round((
 function _fondi2588(T,L){const G=new T.BufferGeometry(),A={position:[],normal:[],uv:[]};for(const g0 of L){const g=g0.toNonIndexed();for(const k in A)A[k].push(...g.attributes[k].array);g.dispose();g0.dispose();}for(const k in A)G.setAttribute(k,new T.Float32BufferAttribute(A[k],k==='uv'?2:3));return G;}
 const _g3101=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3101);
 function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,trofei=null,onFine=null}){
-  const D=dati||{},nat=D.tipo==='natale'&&!D.cena/* addobbi */,tr=D.luogo==='trattoria',con=D.tipo==='conforto'||!!D.cena;const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const [scelta,setScelta]=React.useState(null);const sRef=React.useRef(null),fineRef=React.useRef(false),cb=React.useRef(onFine);cb.current=onFine;
+  useScena3513('gente',(dati||{}).tipo==='natale'?'tenera':(dati||{}).tipo==='conforto'?'vita':'presidente');const D=dati||{},nat=D.tipo==='natale'&&!D.cena/* addobbi */,tr=D.luogo==='trattoria',con=D.tipo==='conforto'||!!D.cena;const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const [scelta,setScelta]=React.useState(null);const sRef=React.useRef(null),fineRef=React.useRef(false),cb=React.useRef(onFine);cb.current=onFine;
   const conScelta=!!(D.scelte&&D.scelte.length);
   const finisci=React.useCallback(come=>{if(fineRef.current)return;fineRef.current=true;try{if(window.__CPM_G2588)window.__CPM_G2588.fine=come;}catch(_e){}try{if(cb.current)cb.current(come,sRef.current);}catch(_e){}},[]);
   const scegli=k=>{if(sRef.current||fineRef.current)return;sRef.current=k;setScelta(k);try{if(window.__CPM_G2588)window.__CPM_G2588.scelta=k;}catch(_e){}};
@@ -15893,7 +15899,7 @@ function UfficioStage862({club=null,coachName="mister",tema="fiducia"}){
 function _g1578(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1578);}catch(_e){return true;}}
 function UfficioColloquio862({tema=null,club=null,coachName="mister",width=420,style=null,children}){
   const [salta,setSalta]=React.useState(false);
-  const on=!!tema&&!salta&&_scena862();useTema2696(on?"presidente":null);
+  const on=!!tema&&!salta&&_scena862();useTema2696(on?"presidente":null);useScena3513(on?'ufficio':null);
   if(!on)return <Modal open dismissable={false} width={width} style={style||{}}>{children}</Modal>;
   return ReactDOM.createPortal(
     <div data-cpm="ufficio862" data-tema={tema} style={{position:"fixed",inset:0,zIndex:9998,background:TH.bg,display:"flex",flexDirection:"column",paddingTop:"env(safe-area-inset-top)",paddingBottom:"env(safe-area-inset-bottom)"}}>
@@ -17190,7 +17196,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
 }
 /* il velo a tutto schermo: titolo, scena, «Salta» in alto a destra; si chiude da solo dopo DURATA863 (orologio della pagina) */
 function ImpegnoScena863({imp,player,onFine}){
-  useTema2696(imp?"vita":null);
+  useTema2696(imp?"vita":null);useScena3513(imp?'gente':null);
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_IMP863;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA863;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)lim=performance.now()+1000;/* [giro 1095] solo banco: la sonda dei primi piani tiene aperta la scena */if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!imp)return null;
@@ -17742,7 +17748,7 @@ function _fascia2441(T,scene,av,a1,a2,fuori,sacca){if(typeof window!=='undefined
     const cu=new T.CatmullRomCurve3([p.clone(),A,S,new T.Vector3(S.x-0.02-d,0.2,S.z-0.2),new T.Vector3(S.x-0.02-d,0.012,S.z-0.36+d),new T.Vector3(0.1,0.012,-0.16+d),new T.Vector3(0.66,0.012,-0.24+d),new T.Vector3(fine.x-0.22,0.16,fine.z+0.2+d),new T.Vector3(fine.x-0.02,0.62,fine.z+0.1),fine],false,'centripetal'),gp=cu.getPoint.bind(cu);cu.getPoint=(t,o)=>{const q=gp(t,o);q.y=Math.max(0.016,q.y);return q;};return cu;}const giu=Math.max(0.05,0.09+i*0.03),A=p.clone().addScaledVector(n,0.035);A.y-=0.012;const B=A.clone().addScaledVector(n,0.05);B.y=giu+(A.y-giu)*0.3;const M=B.clone().lerp(fine,0.4);M.y=giu;const F=fine.clone().lerp(B,0.12);F.y=giu+(fine.y-giu)*0.45;return new T.CatmullRomCurve3([p.clone(),A,B,M,F,fine],false,'centripetal');}};
 }catch(_e){try{console.warn('[CPM-2441]',_e&&_e.message);}catch(_ee){}return null;}}
 function InfermeriaScena1018({inf,player,onFine}){
-  useTema2696(inf?"vita":null);
+  useTema2696(inf?"vita":null);useScena3513(inf?'infermeria':null);
   const fine=React.useRef(false);const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_INF1018;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1018;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_INF1213={tApre:performance.now(),VL,velo0:_veloMs1029(),velo:_veloMs1029};}catch(_e1213){}/* [giro 1213] testimone solo banco: da quando il timer conta e quanto velo ha saltato */const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);return ()=>clearInterval(t);},[]);/* [giro 1029] il tempo sotto il velo non conta */
   if(!inf)return null;const club=inf.club||(player&&player.club)||null;
@@ -18590,11 +18596,12 @@ function _g2620(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G262
 function chiavePres2620(club){if(!_g2620())return "presidente-"+(club||"");const c=club||"";return "presidente-"+(typeof c==='object'?String(c.id||c.n||c.name||""):String(c)).replace(/[-_ ]?u18$/i,"");}
 const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si scrive la storia: firma pure.","Ti volevamo da tempo. Ora sei dei nostri."],rinnovo:["Contento che tu resti con noi.","Altri anni insieme: la città sarà felice.","Hai scelto di restare. Lo ricorderemo."]};
 function FirmaScena1019({firma,player,onFine}){
-  useTema2696(firma?"presidente":null);
+  useTema2696(firma?"presidente":null);useScena3513(firma?'ufficio':null);
   const fine=React.useRef(false);const [nero,setNero]=React.useState(false);const [fase,setFase]=React.useState('carica');
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_F1019;if(s){s.fine=come;}window.__CPM_FINE1019=come;}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+DURATA1019+4000;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim)chiudi('tempo');},100);/* tetto: anche se i corpi tardano a caricare (il tempo sotto il velo, giro 1029, non conta) */return ()=>clearInterval(t);},[]);
   React.useEffect(()=>{if(fase!=='foto')return;const t=setTimeout(()=>chiudi('tempo'),DURATA1019-TEMPI1019.foto*1000);return ()=>clearTimeout(t);},[fase]);
+  useMomento3514(firma&&fase==='foto'?(firma.tipo==='rinnovo'?'career.renew':'career.contract'):null);
   if(!firma)return null;
   const club=firma.club||player.club||{};const tipo=firma.tipo==='rinnovo'?'rinnovo':'trasferimento';
   const L=FRASI1019[tipo];const frase=L[Math.abs(hashStr(String(club.n||'')+'|'+(player.season||1)+'|'+tipo))%L.length];
@@ -18978,7 +18985,7 @@ function BordoCampoStage876({club=null,coachName="mister"}){
 }
 /* la cornice: scena sopra (se possibile e non saltata), sotto le parole del mister e il compito; senza scena la stessa scheda in una Modal */
 function BordoCampo876({compito=null,club=null,coachName="mister",onOk=null}){
-  const [salta,setSalta]=React.useState(false);useAmbiente3494(compito&&!salta?'prato':null);
+  const [salta,setSalta]=React.useState(false);useAmbiente3494(compito&&!salta?'campo':null);
   if(!compito)return null;
   const on=!salta&&_scena876();
   const corpo=(
@@ -19405,7 +19412,7 @@ const MAX3222=9000;
 function _g3222(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3222);}catch(_e){return true;}}
 function _tieni3222(st,o,el,d){if(!st||st.pronta||!(d>0)||el<FASE883-600||(o.ms||0)>=MAX3222||!_g3222())return 0;const k=Math.min(d,el-(FASE883-600),MAX3222-(o.ms||0));o.ms=(o.ms||0)+k;return k;}
 function AutografiScena883({aut,player,onFine}){
-  useTema2696("vita");
+  useTema2696("vita");useScena3513('gente');
   const fine=React.useRef(false);const[foto,setFoto]=React.useState(null);const[lampo,setLampo]=React.useState(false);const[stacco,setStacco]=React.useState(false);
   const chiudi=(come)=>{if(fine.current)return;fine.current=true;try{const s=window.__CPM_AUT883;if(s){s.fine=come;s.tFine=performance.now();}}catch(_e){}onFine&&onFine();};
   React.useEffect(()=>{/* [giro 1029] stessi tempi, contati solo a velo alzato */const VL=_vl2055(),t0=performance.now(),TN3222={u:t0};let off=0;const fatti={};const ev=[[FASE883-170,()=>setStacco(true)],[FASE883+90,()=>setStacco(false)],[FLASH883-40,()=>{setLampo(true);setTimeout(()=>setLampo(false),70);}],[DURATA883,()=>chiudi('tempo')]];
@@ -19943,7 +19950,7 @@ function esitoInv2576(p){try{const s=(p.season||1)-1,H=(p.investHist24||[]).filt
   if(Math.abs(gain)<1000||(q<0.12&&q>-0.10))return null;return {amt,gain:Math.round(gain)};}catch(_e){return null;}}
 const casa2576=p=>{const b=p.bankBalance||0;return b>=5e6?3:b>=5e5?2:1;};
 const STAFF2576={perkTrainer:'trainer',perkNutrition:'prep',perkMental:'mental'};
-function StaffScena2576({sc,player,onFine}){const p=player||{},L=Math.max(1,Math.min(3,(sc&&sc.liv)|0||1)),tipo=(sc&&sc.tipo)||'prep',D=React.useRef(null);if(!D.current)D.current=scenaDati2576(p,tipo,sc&&sc.prova);const {X,f,modo}=D.current;
+function StaffScena2576({sc,player,onFine}){useScena3513(sc&&sc.tipo==='inv'?'ufficio':sc&&sc.tipo==='mental'?'casa':'palestra',sc&&(sc.tipo==='inv'||sc.tipo==='mental')?'vita':'riunione');const p=player||{},L=Math.max(1,Math.min(3,(sc&&sc.liv)|0||1)),tipo=(sc&&sc.tipo)||'prep',D=React.useRef(null);if(!D.current)D.current=scenaDati2576(p,tipo,sc&&sc.prova);const {X,f,modo}=D.current;
   if(tipo==='inv'){const I=(sc&&sc.inv)||{amt:0,gain:0},ok=I.gain>=0,eu=n=>Math.abs(Math.round(n)).toLocaleString("it-IT")+" €",vr=(sc.variante|0)%2;X.inv=I;
     return <Velo2569 titolo={ok?(vr?"Colpo riuscito!":"L'investimento ha reso, eccome"):(vr?"Soldi andati":"L'investimento è andato male")} sopra={null} riga={"Avevi messo "+eu(I.amt)+"."} durata={6800} onFine={onFine}><StaffStage2576 tipo="inv" liv={L} variante={vr} club={p.club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={X}/></Velo2569>;}
   const pv=X.prova?parole2579(X,tipo,f,L):null,tx=pv||(TESTI2576[modo]||TESTI2576.prep)[L-1],riga=pv?pv[1]:tx[1];
@@ -20169,7 +20176,7 @@ const MERCATO2805={
 function mercato2805(p,ch){try{if(!_g2805()||!_g2569()||typeof THREE==='undefined'||!p)return null;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE2569)return null;const c=(ch||[]).filter(x=>x.stato==="aperta"&&x.o&&x.o.club).pop();if(!c)return null;const d=puo2593(p,"mercato.ultimo",{ogni:60,dist:2,varianti:3});return d.si?{h:c.h,club:c.o.club.n,variante:d.variante||0}:null;}catch(_e){return null;}}
 function effettiMercato2805(p,n,k){let q={...p,regia2593:segna2593(p,"mercato.ultimo",n.variante)||p.regia2593};if(k!=="resto")return q;q.coachTrust=clamp((p.coachTrust!=null?p.coachTrust:60)+2,0,100);
   q.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🧳",headline:"La valigia è rimasta a casa",body:`Ultimo giorno di mercato, quasi mezzanotte: hai detto no ${artClub1426(n.club,"a")}. Il mister l'ha saputo.`,color:"#6366f1"}]);return q;}
-function Mercato2805({n,player,onFine}){const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);if(!X.current){X.current=val2576(p);X.current.mercato={atto:null};}
+function Mercato2805({n,player,onFine}){useScena3513('ufficio','riunione');const p=player||{},[k,setK]=React.useState(null),X=React.useRef(null),fatto=React.useRef(false),scelta=React.useRef(null);if(!X.current){X.current=val2576(p);X.current.mercato={atto:null};}
   const fine=()=>{if(fatto.current)return;fatto.current=true;onFine&&onFine(scelta.current);},vai=q=>{if(k)return;scelta.current=q;X.current.mercato.atto=q;setK(q);};
   React.useEffect(()=>{try{window.__CPM_N2804={n,k,vai,X:X.current};}catch(_e){}if(!k)return;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095)return;const t=setTimeout(fine,9000);return ()=>clearTimeout(t);},[k]);
   const ag=(p.agent&&p.agent.name)||((typeof agentNameFor==="function")?agentNameFor(p):"")||"Il procuratore",sale=React.useMemo(()=>{try{const f=p.coachTrust!=null?p.coachTrust:60,q={...p,coachTrust:clamp(f+2,0,100)};return (typeof frenoFid2099==="function"?frenoFid2099(q):q).coachTrust>f;}catch(_e){return true;}},[])/* la fiducia ha il tetto dei risultati (giro 2099): se non sale non lo si dice */,ap=MERCATO2805.apre[n.variante%3],dopo=k&&MERCATO2805[k];
@@ -20494,7 +20501,7 @@ const CRESCITA2575=[
   {a:6,k:'scuola',e:"🎒",t:"Il primo giorno di scuola",d:n=>`Zaino più grande di lui e tu e ${n} fermi al cancello. La maestra gli chiede che lavoro fa il suo papà: «Corre», risponde.`,b:"Accompagnalo dentro →",h:"Il primo giorno di scuola",c:"«Che lavoro fa il tuo papà?» «Corre.»"},
   {a:10,k:'partita',e:"🥅",t:"La sua prima partita",d:n=>`Campetto, sabato mattina, linee storte. Stavolta in tribuna ci sei tu, con ${n} e il cappello calato: nessun consiglio, l'hai promesso.`,b:"Resta a guardare →",h:"La prima partita di tuo figlio",c:"Stavolta in tribuna c'eri tu. Hai mantenuto la promessa: nessun consiglio."}];
 function cresce2575(p){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2575B)return null;const L=(p&&p.life)||{};if(L.stage!=='genitore'||!L.since)return null;const anni=(p.season||1)-(L.since.s||1);let q=null;for(const x of CRESCITA2575)if(anni>=x.a)q=x;return q&&(L.cresc||0)<q.a?{...q,anni}:null;}catch(_e){return null;}}
-function VitaScena2570({sc,player,onFine}){if(sc.k==='casamare'){const f=famiglia2570(player),n=f.compagna;
+function VitaScena2570({sc,player,onFine}){useScena3513(null,sc.k==='matrimonio'||sc.k==='nascita'||sc.k==='pallone'?'tenera':'vita');if(sc.k==='casamare'){const f=famiglia2570(player),n=f.compagna;
     return <Velo2569 titolo="La casa al mare" sopra="Le chiavi sono tue" durata={8500} onFine={onFine} riga={n?(f.figlio?"Tu, "+n+(f.figlio.anni>=2?" e il piccolo":" e la carrozzina")+": la prima sera qui si resta a guardare il mare.":"Tu e "+n+": la prima sera qui si resta a guardare il mare."):(f.padre?"La prima persona che ci hai portato è tuo padre.":"Le valigie possono aspettare: prima il mare.")}><CasaMareStage2570 player={player}/></Velo2569>;}
   if(sc.k==='matrimonio'){const n=famiglia2570(player).compagna||((player.life||{}).name)||"la tua compagna",l=luogoNozze2571(player);
     return <Velo2569 titolo={"Tu e "+n} sopra="Oggi sposi" durata={9000} onFine={onFine} riga={l==='mare'?"Il sì davanti al mare, sulla terrazza di casa vostra. In prima fila c'è lo spogliatoio.":l==='chiesa'?"Fuori dalla chiesetta piovono petali. In prima fila c'è lo spogliatoio.":"Il sindaco ha appena chiuso il registro. Fuori vi aspetta lo spogliatoio."}><NozzeStage2571 player={player}/></Velo2569>;}
@@ -21118,7 +21125,7 @@ AMB2576.campetto=(c)=>{const {T,V,scene,X,bx,cl,F,tela,piano,casa,due,stato,vari
 const TESTI2580={murale:[["Il quartiere ti ha dipinto","I tifosi lo hanno voluto dove passano tutti, ogni giorno."],["Quel muro adesso sei tu","Lo vedrà chi va a scuola, chi torna dal lavoro, chi va allo stadio."]],
   campetto:[["Il campetto dove hai cominciato","Ti riconoscono subito. Zaini per terra, una porta dipinta sul muro e si gioca finché fa buio."],["Ancora cinque minuti","Si accendono i lampioni e nessuno vuole andare a casa. Nemmeno tu."]],
   accademia:[["I cancelli si aprono","Un campo, uno spogliatoio e i primi ragazzi che non vedono l'ora."],["Non è più solo un campetto","Aule, palestra e campi illuminati: qui si cresce sul serio."],["Adesso hanno anche una casa","Chi viene da lontano dorme qui: due ragazzi a stagione, invece di uno."]]};
-function GenteScena2580({sc,player,onFine}){const p=player||{},tipo=(sc&&sc.tipo)||'murale',L=Math.max(1,Math.min(3,(sc&&sc.liv)|0||1)),vr=((sc&&sc.variante)|0)%2,D=React.useRef(null);if(!D.current)D.current={...val2576(p),num:p.jerseyNum|0,insegna:(p.academy24&&p.academy24.name)||(typeof academyName24==='function'?academyName24(p):'Accademia')};
+function GenteScena2580({sc,player,onFine}){const t13=(sc&&sc.tipo)||'murale';useScena3513(t13==='murale'?'strada':/^campetto/.test(t13)?'cortile':'campo',t13==='murale'?'sfida':'vita');const p=player||{},tipo=(sc&&sc.tipo)||'murale',L=Math.max(1,Math.min(3,(sc&&sc.liv)|0||1)),vr=((sc&&sc.variante)|0)%2,D=React.useRef(null);if(!D.current)D.current={...val2576(p),num:p.jerseyNum|0,insegna:(p.academy24&&p.academy24.name)||(typeof academyName24==='function'?academyName24(p):'Accademia')};
   if(sc&&sc.vivaio)D.current.vivaio=sc.vivaio;if(tipo==='campetto')D.current.origine=primoClub2816(p);const tx=sc&&sc.txs?sc.txs[vr]:sc&&sc.tx?sc.tx:tipo==='vivaio'?[(sc.vivaio||{}).n+" ce l'ha fatta","Entrò da questi cancelli da ragazzino. Oggi si allena con te, in prima squadra."]:TESTI2580[tipo][tipo==='murale'||tipo==='campetto'?vr:L-1];return <Velo2569 titolo={tx[0]} sopra={null} riga={tx[1]} durata={tipo==='campetto'?9400:7800} onFine={onFine}><StaffStage2576 tipo={tipo} liv={L} variante={vr} club={p.club} avatarId={p.avatarId} nome={p.name} heroNum={p.jerseyNum} val={D.current}/></Velo2569>;}
 registraScene2569('gente',GenteScena2580,{murale:{varianti:2,rimanda:true},accademia1:{rimanda:true},accademia2:{rimanda:true},accademia3:{rimanda:true},vivaio:{},campetto:{varianti:2,ogni:70}});
 /* ══ [giri 2808-2811 · PO-3035-3038, Antonio 25/12 «Devi pensare alla vita del calciatore. Che cosa succede?»] LE SCENE DI TENSIONE, CON UNA SCELTA ══
@@ -21255,7 +21262,7 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
     camera:(t)=>{const u=passo(t);if(u<0){const e=r(t,0,4.0);return [0.65-0.35*e,1.62,4.75-0.65*e,0.14,1.10,-0.8];}const e=r(u,0,6.5);return R.s===0?[0.30-0.10*e,1.60,4.10-0.55*e,0.16,1.12,-0.7]:R.s===1?[0.34+0.06*e,1.62,4.10-0.75*r(u,2.6,6.0),0.16-0.22*r(u,2.8,5.6),1.12,-0.8]:[0.30-0.12*e,1.62,4.10+0.2*e,0.16,1.12,-0.9];}};};
 /* il velo delle scene con la scelta: titolo, il fatto vero, i tasti dopo un attimo di scena; dopo la scelta il titolo e la riga cambiano e la scena va avanti da sola.
    onScelta(i) porta la scelta in carriera (src/18) una volta sola; «Salta» prima di scegliere non sceglie niente. */
-function ScenaScelta2808({tipo,sc,player,prima,tasti,poi,val,durata=7600,onFine,onScelta}){const p=player||{},R=React.useRef(null);if(!R.current)R.current={s:null,t1:null};const X=React.useRef(null);if(!X.current)X.current={...val2576(p),insegna:(p.club&&(p.club.n||p.club.name))||'Centro sportivo',...(val||{}),regia:R.current};
+function ScenaScelta2808({tipo,sc,player,prima,tasti,poi,val,durata=7600,onFine,onScelta}){useScena3513(tipo==='contesta'?'contesta':'gente','sfida');const p=player||{},R=React.useRef(null);if(!R.current)R.current={s:null,t1:null};const X=React.useRef(null);if(!X.current)X.current={...val2576(p),insegna:(p.club&&(p.club.n||p.club.name))||'Centro sportivo',...(val||{}),regia:R.current};
   const [scelto,setScelto]=React.useState(null),[pronti,setPronti]=React.useState(false);
   React.useEffect(()=>{const VL=_vl2055();let lim=performance.now()+2300;const t=setInterval(()=>{lim+=_fermoVelo1029(VL);if(performance.now()>=lim){clearInterval(t);setPronti(true);}},100);return ()=>clearInterval(t);},[]);
   const tocca=i=>{if(R.current.s!=null)return;const S=window.__CPM_S2576;R.current.s=i;R.current.t1=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_S2576_T!=null?+window.__CPM_S2576_T:S?(performance.now()-S.t0)/1000:0;setScelto(i);try{onScelta&&onScelta(i);}catch(_e){}};
@@ -21345,7 +21352,7 @@ function RitornoStage2812(q){return <Palco2570 nome={'stadio2812-'+(q.ora||'nigh
 const GARE2812=['career','cup','euro_group','euro_ko'];
 function rientro2812(p,o){try{o=o||{};if(!_g2812()||typeof THREE==='undefined'||!p)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE2569)return false;
   if(GARE2812.indexOf(o.context||'career')<0||o.casa===false||o.neutro||p.injured||!p.justRecovered||!((p.returnPenaltyWeeks||0)>0)||(p.originalInjuryWeeks||0)<6)return false;return puo2593(p,'rientro2812',{ogni:20,dist:0}).si;}catch(_e){return false;}}
-function Ritorno2812({player,club,ora,mister,compagni,panchina,onFine}){const n=(player&&player.originalInjuryWeeks)|0,q=React.useRef(null);if(!q.current)q.current={player:player||{},club,ora,mister,compagni:(compagni||[]).filter(c=>c&&(c.name||c)!==(player||{}).name)};
+function Ritorno2812({player,club,ora,mister,compagni,panchina,onFine}){useScena3513(null,'ricordo');const n=(player&&player.originalInjuryWeeks)|0,q=React.useRef(null);if(!q.current)q.current={player:player||{},club,ora,mister,compagni:(compagni||[]).filter(c=>c&&(c.name||c)!==(player||{}).name)};
   return <Rete2569 onFine={onFine}><Velo2569 titolo="Sei tornato" sopra={n>=6?n+" settimane dopo":null} durata={12000} fondo="#0a0f1c" onFine={onFine} riga={panchina?"«Oggi parti dalla panchina, ma sei tornato.» Lo speaker legge il tuo nome e si alzano tutti.":"Il mister ti chiama: «Tocca a te». Lo speaker dice il tuo nome e si alzano tutti."}><RitornoStage2812 {...q.current}/></Velo2569></Rete2569>;}
 if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P2812={rientro:rientro2812,Ritorno:Ritorno2812};}catch(_e){}}
 /* ── 2813, l'addio: l'ultima di campionato in casa della stagione d'addio. Entri dal tunnel con tuo figlio per mano (dai 2 anni; altrimenti un bambino del
@@ -21437,7 +21444,7 @@ function AddioStage2813(q){return <Palco2570 nome={'stadio2812-'+(q.ora||'dusk')
 function addio2813(p,o){try{o=o||{};if(!_g2813()||typeof THREE==='undefined'||!p)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE2569)return false;
   if((o.context||'career')!=='career'||o.casa===false||p.injured||p.retired||p.retireAnnounced!==(p.season||1))return false;const w=p.week||1,C=p.calendar||[];
   if(!C.some(m=>m&&m.isHome&&m.week===w)||C.some(m=>m&&m.isHome&&!m.played&&m.week>w))return false;return puo2593(p,'addio2813',{ogni:30,dist:0}).si;}catch(_e){return false;}}
-function Addio2813({player,club,ora,onFine}){const q=React.useRef(null);if(!q.current)q.current={player:player||{},club,ora,suo:piccolo2813(player).suo};
+function Addio2813({player,club,ora,onFine}){useScena3513(null,'ricordo');const q=React.useRef(null);if(!q.current)q.current={player:player||{},club,ora,suo:piccolo2813(player).suo};
   return <Rete2569 onFine={onFine}><Velo2569 titolo="L'ultima in casa" sopra="Il tuo stadio, un'altra volta" durata={13500} fondo="#0a0f1c" onFine={onFine} riga={q.current.suo?"Tuo figlio ti stringe la mano e non dice niente. Sono tutti in piedi per te.":"Un bambino del vivaio ti prende per mano: da grande vuole il tuo numero. Sono tutti in piedi per te."}><AddioStage2813 {...q.current}/></Velo2569></Rete2569>;}
 if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P2813={addio:addio2813,Addio:Addio2813,piccolo:piccolo2813};}catch(_e){}}
 
@@ -21977,7 +21984,7 @@ function testiEstate2950(p,k){if(k==='preparazione')return ["Prima di tutti gli 
   if(n)return ["Tre settimane di mare",`Tu e ${n}. Il telefono è rimasto in fondo alla borsa.`];
   if(f.padre)return fa?["Al mare con tuo padre","Niente partitelle, quest'anno. Solo voi due e il rumore dell'acqua."]:["Come una volta","In porta c'è tuo padre. Dice che si è spostato apposta."];
   return fa||!tp?["Tre settimane di mare","Nessuna sveglia, nessun fischietto. Per un po' va bene così."]:["Due canne e un pallone",`Dovevate stare fermi tre settimane. ${tp} si tuffa come se ci fosse la coppa in palio.`];}
-function EstateScena2950({sc,player,onFine}){const p=player||{},k=sc&&sc.k==='preparazione'?'preparazione':'vacanza',E=(sc&&sc.variante)|0,tx=React.useRef(null);if(!tx.current)tx.current=k==='preparazione'?(E===1?["Il giro del lago","Sei del mattino, otto chilometri di sentiero. Le mucche non fanno il tifo."]:E===2?["Il lungomare è tuo","A quest'ora ci sono solo i gabbiani e un cronometro."]:testiEstate2950(p,k)):testiEpisodio2951(p,(EPISODI2951[E]||EPISODI2951[0]).id);
+function EstateScena2950({sc,player,onFine}){useScena3513(null,'vita');const p=player||{},k=sc&&sc.k==='preparazione'?'preparazione':'vacanza',E=(sc&&sc.variante)|0,tx=React.useRef(null);if(!tx.current)tx.current=k==='preparazione'?(E===1?["Il giro del lago","Sei del mattino, otto chilometri di sentiero. Le mucche non fanno il tifo."]:E===2?["Il lungomare è tuo","A quest'ora ci sono solo i gabbiani e un cronometro."]:testiEstate2950(p,k)):testiEpisodio2951(p,(EPISODI2951[E]||EPISODI2951[0]).id);
   return <Velo2569 titolo={tx.current[0]} sopra="L'estate" riga={tx.current[1]} durata={9600} onFine={onFine}><EstateStage2950 player={p} k={k} ep={E} v={((p.season||1)|0)%2}/></Velo2569>;}
 registraScene2569('estate',EstateScena2950,{vacanza:{varianti:EPISODI2951.length,ogni:30,scegli:p=>scegliEstate2951(p,'estate.vacanza',ammessi2951(p))},preparazione:{varianti:3,ogni:30,scegli:p=>scegliEstate2951(p,'estate.preparazione',[0,1,2])}});
 registraScene2569('gente',GenteScena2580,{campettoestate:{varianti:2,ogni:30}});/* la scuola calcio puo' tornare ogni estate, alternando */
