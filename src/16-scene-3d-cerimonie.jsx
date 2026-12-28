@@ -16588,8 +16588,9 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
     const R=n=>(((Math.imul((seme+Math.imul(n,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);
     const homeHex=(club&&club.c)||"#6c1f2e",awayHex=(club&&club.c2)||"#f5f5f5";
     const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;_motivo2451(kitCasa,club,awayHex);
-    const testo=(txt,w,h,bg,fg,font)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
-      g.fillStyle=_ink3309(bg,fg);g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
+    /* [giro 3380 · PO-3607] `mx`: la scritta sta in quella parte del cartello, rimpicciolita e non schiacciata. Coi club dal nome lungo «FONDAZIONE MANCHESTER ROVERS» usciva dal quadro per tutta la seconda meta' della serata di beneficenza. Rosso __CPM_NO_G3380 */
+    const testo=(txt,w,h,bg,fg,font,mx)=>{const c=document.createElement("canvas");c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+      g.fillStyle=_ink3309(bg,fg);g.font=font||("900 "+Math.round(c.height*0.5)+"px 'Barlow Condensed',Arial,sans-serif");if(mx&&!(typeof window!=='undefined'&&window.__CPM_NO_G3380)){const l=g.measureText(txt).width;if(l>c.width*mx)g.font="900 "+Math.floor(c.height*0.5*c.width*mx/l)+"px 'Barlow Condensed',Arial,sans-serif";}g.textAlign="center";g.textBaseline="middle";g.fillText(txt,c.width/2,c.height*0.54,c.width*0.92);
       return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:0.85}));};
     const box=(w,h,d,col,x,y,z,opz)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial(Object.assign({color:col,roughness:0.8},opz||{})));m.position.set(x,y,z);scene.add(m);return m;};
     /* ── luci: una sola regia per le quattro scene (la compensazione della pelle e' una) ── */
@@ -16663,7 +16664,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
       const _pal=box(7,0.4,3.6,0x2a2f3d,0,0.2,-1.2,{roughness:0.5});if(_g1903()&&_pal&&_pal.material){_pal.material.dispose();_pal.material=new T.MeshLambertMaterial({color:0x343a4a});}/* moquette del palco: opaca, e paga il pubblico in sala */const bordo=box(7.02,0.06,0.06,0xd4a017,0,0.4,0.6,{emissive:0x6a4d0a,emissiveIntensity:0.4});void bordo;
       const nomeC=String((club&&(club.n||club.a))||"").toUpperCase();
       const s0=testo("INSIEME PER",4.0,0.62,homeHex,awayHex);s0.position.set(0,3.75,-2.9);scene.add(s0);const s1=testo("IL QUARTIERE",4.0,0.62,homeHex,awayHex);s1.position.set(0,3.15,-2.9);scene.add(s1);
-      const s2=testo(("FONDAZIONE "+nomeC).trim(),4.0,0.42,"#f4f4f4",homeHex);s2.position.set(0,2.62,-2.88);scene.add(s2);
+      const s2=testo(("FONDAZIONE "+nomeC).trim(),4.0,0.42,"#f4f4f4",homeHex,null,0.56);s2.position.set(0,2.62,-2.88);scene.add(s2);
       if(!_g1903())box(4.6,4.2,0.1,0x10141f,0,2.3,-3.0);
       else{/* [giro 1903] sipario a pieghe dietro il palco, leggio col pannello del club, pubblico in sala */
         const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;};
