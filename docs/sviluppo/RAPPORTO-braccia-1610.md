@@ -1209,3 +1209,12 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 **Guardiano** `npm run viso-bimbi-3359` (ospedale, scuola, primo pallone): orlo scuro 0% contro 37,8%, sopracciglia su tutti e otto i bambini, labbra 12-36% meno verdi della pelle.
 
 **Controlli verdi:** figlio-2575, visi-2047, bimbo-1108, bimbo-1109, bimbi-pelle-1880, bimbi-pronti-3184, mappa-unica, test:logic 81/0. **Non girati:** gate completo, partita-vera, sentinelle.
+
+## Giro 3385 · PO-3612 — Spacchi sottili lungo le maniche lunghe
+- Difetto: file di puntini e una riga del colore sotto (rossa sulla giacca bianca) lungo la manica, da vicino (tifosi della parata).
+- Causa misurata: la griglia della manica (`_maniche2014`, src/12) tiene doppie le colonne dove cambia il colore della riga; la media coi vicini del filo dell'orlo dava alle due copie raggi diversi (fino a 0,6 mm) e la stoffa restava aperta. 32 lembi aperti per maglia.
+- Correzione: `pari` rimette le due copie sullo stesso punto. Rosso `__CPM_NO_G3385`. Vale per tutte le tute e giacche a manica lunga.
+- Misura: spacchi 32 -> 0 per maglia; pixel che si vedono attraverso la manica 197 e 211 -> 5 e 10 (questi ultimi sul bordo della sciarpa).
+- Guardiano `npm run maniche-chiuse-3385` (parata e spogliatoio), verde e rosso.
+- Lasciato: il filo di luce sul contorno della manica e' la luce radente sulla stoffa, non un'apertura; si vede solo a un metro.
+- Girati: manica-cucita-3313, manica-tuta-3307, maniche-fasce-3306, abiti-schiena-3357, manica-2978, mappa-unica, test:logic 81/0. Rosso gia' noto: maniche-2014. Non girati: gate completo, partita-vera, sentinelle.
