@@ -43,3 +43,38 @@ Antonio, 28/12 21:54Z: «lo stadio arechi di Salerno, fallo please».
   da rifare quando il nuovo sara' pronto.
 - Non confermati dalle fonti: colore dei seggiolini e forma delle torri faro. Restano quelli del gioco.
 - Interruttore `__CPM_NO_G3528` e guardiano `stadi-veri-3528`, lo stesso del giro (33 stadi, piu' il controllo degli anelli).
+
+## Seguito del 28-29/12: tutti gli altri stadi (219 club, 252 su 252)
+
+Antonio, 28/12 23:10Z: «riesci a fare tutti gli stadi?».
+
+- `src/10`: una riga di testo per club (id, posti, modello, angoli, tribune coperte lato per lato, tinta, anelli). `src/11`: `_roofFor` legge i lati nominati
+  (`tetti3528`) prima delle regole di sagoma. `src/16`: la facciata all'arrivo del pullman viene dalla stessa riga (prima dalla modernità estratta a sorte).
+- Per uno stadio vero il minimo di 9.000 posti non vale più (Bolzano 5.539, Pau 4.031). Per i club con la riga il resto dell'affluenza è invariato.
+- Impianti condivisi: Marassi (`sam`, `gen`), Jan Breydel (`club`, `krc`).
+
+### Posti: fonti lette il 28/12/2026
+en.wikipedia.org, tabelle «Stadiums» delle stagioni 2026–27 di Serie A, Serie B, Premier League, Championship, La Liga, Segunda División, Bundesliga, 2. Bundesliga, Ligue 1,
+Ligue 2, Primeira Liga, Eredivisie, Belgian Pro League, Süper Lig; per i club fuori da quei campionati «List of football stadiums in Italy / England / Spain / France / Portugal /
+the Netherlands / Belgium / Turkey / Germany». Singole: Pendik 4.105, Niort 10.886, Leicester 32.262, Luton 12.056, Bilbao 53.331, Betis 60.721, PSV 35.119 (pagine Wikipedia), Zaragoza 20.071
+e Cittadella 7.623 (stadiumdb.com). Cifre in conflitto: Cremona 15.191 (it.wikipedia, dopo i lavori 2022) contro 20.641; Mallorca 23.142 contro 27.142; Villa Park 43.205
+a impianto intero (36.887 nel 2026-27 con la North Stand chiusa per lavori); Middlesbrough 34.742 contro 33.746; Wolfsburg 30.000 e West Bromwich 26.850 dalle tabelle.
+
+### Coperture e angoli confermati da una fonte
+Coperture: Firenze, Torino, Bologna (tribuna), Udine, Sassuolo, Genova, Verona, Monza, Parma (curve scoperte, angoli chiusi), Cremona, Modena, Palermo, Catanzaro, La Spezia, Bari, Venezia,
+Frosinone, Cesena, Cosenza, Brescia, Como (it./en.wikipedia), Cittadella (stadiumdb), Leicester (coperto, angoli chiusi), Middlesbrough (coperto, tre angoli chiusi), Ipswich (coperto), Braga
+(due tribune coperte), Malaga, Cadice, Getafe, Girona, Mallorca, Zaragoza. Angoli: QPR, Norwich, Burnley, PSV chiusi.
+
+### NON confermato dalle fonti lette
+Tutto il resto delle coperture e degli angoli, i modelli e tutte le tinte: scritti a memoria, non misurati. Vale in particolare per Germania, Francia, Olanda, Belgio, Turchia, Portogallo e per la maggior parte
+di Inghilterra e Spagna: lì è verificato solo il numero dei posti. Si corregge una riga in `src/10` e una nel guardiano.
+
+### Limiti noti
+- Il gioco costruisce sempre quattro tribune dritte: Braga (due tribune e una parete di roccia) e Vallecas (un fondo senza tribuna) sono solo avvicinati.
+- Lecce: copertura integrale in montaggio, fine lavori prevista a dicembre 2026 (calcioefinanza.it, 06/10/2026): messo coperto. Betis: impianto suo, anche se ora gioca alla Cartuja. Karagümrük: Olimpico Atatürk
+  da 77.563 posti, a memoria (pagina del club non letta).
+- Molti stadi portoghesi piccoli si somigliano (una tribuna coperta, circa 5.000 posti).
+
+### Verifiche
+- `stadi-veri-3528`: 252 stadi costruiti, posti, tetti lato per lato, angoli; quattro pagine insieme; `CPM_FOTO=cartella` scrive la foto dall'alto di ognuno. Guardati tutti.
+- Ritoccati: `stadi-1239` (la regola di assegnazione si misura senza la tabella, nei due bracci) e `pullman-1401` (la collina di Braga è dichiarata dalla sua riga).

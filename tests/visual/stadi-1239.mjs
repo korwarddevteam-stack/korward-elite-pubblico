@@ -17,7 +17,7 @@ const NUOVE = ['quattro', 'ferro', 'vela', 'collina'], CAP = { quattro: 20000, f
 async function apri(o) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } if (o.r) { window.__CPM_NO_G3528 = 1;/* gli stadi veri dei grandi club sono venuti dopo: nel mondo di prima non ci sono */ window.__CPM_NO_G1239 = 1; window.__CPM_NO_G1239C = 1; window.__CPM_NO_G1239D = 1; window.__CPM_NO_G1239E = 1; } }, o);
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'day'; if (o.tpl) { window.__CPM_STADIUM_TPL_FORCE = o.tpl; window.__CPM_STADIUM_CAP_FORCE = o.cap; } window.__CPM_NO_G3528 = 1;/* [giro 3528] ora ogni club ha lo stadio vero (guardiano stadi-veri-3528): qui si misura la regola di assegnazione, che resta per un club senza riga, quindi nei due bracci senza la tabella */ if (o.r) { window.__CPM_NO_G1239 = 1; window.__CPM_NO_G1239C = 1; window.__CPM_NO_G1239D = 1; window.__CPM_NO_G1239E = 1; } }, o);
   await openMatch(page, port, { skipLoadAll: true, name: 'Xstadi' }); await sleep(600);
   return { page, errs };
 }
@@ -41,7 +41,7 @@ async function braccio(rosso) {
     out.errori.push(...e); await p.close(); }
   if (out.cens.vela || rosso) { const club = out.cens.vela || (await (async () => null)());
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(ctx); const p = await ctx.newPage();
-    await p.addInitScript(o => { window.__CPM_GLB = false; if (o.r) window.__CPM_NO_G1239 = 1; }, { r: rosso });
+    await p.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_NO_G3528 = 1; if (o.r) window.__CPM_NO_G1239 = 1; }, { r: rosso });
     await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => typeof window.__CPM_APRI1020 === 'function', null, { timeout: 60000 }).catch(() => {});
     const opp = club || (await p.evaluate(() => (window.__CPM_CLUBS || []).find(c => { try { return window.stadiumConfigFor(c).template === 'vela'; } catch (e) { return false; } }) || null));
