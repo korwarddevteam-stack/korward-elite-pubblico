@@ -20,4 +20,6 @@
 
 **Verdi**: esulta-compagno-1995, marcatore-rete-3155, assist-marcatore-3166, marcatore-vero-3169, gol-compagno-2779, festa-ferma-3267, ricevente-cross-3121, secondo-palo-2780, test:logic, mappa-unica.
 
+**assist-nome-98**: supera il quarto d'ora e non è mai arrivato al giudizio finale. Giocate a parte le sue tre partite «assist»: 10 assist con compagno nominato, 10 col nome giusto. Non giudicati D4, parte B e braccio rosso.
+
 **Non girati**: gate completo, partita-vera. Resta: se il compagno scelto è fuori portata, colpisce ancora il più vicino e il nome può non coincidere.
