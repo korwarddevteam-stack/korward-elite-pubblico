@@ -24690,7 +24690,24 @@ const CHIAVI576T=[
 if(!(typeof window!=='undefined'&&window.__CPM_NO_G3262)){
   Object.assign(CHIAVI576L[5].o,{thigh_r:{R:-6},calf_r:{R:-22}});Object.assign(CHIAVI576L[6].o,{thigh_r:{R:0},calf_r:{R:-10}});
   Object.assign(CHIAVI576X[4].o,{thigh_r:{R:-4,F:24,U:-10},calf_r:{R:-22}});Object.assign(CHIAVI576X[5].o,{thigh_r:{R:0,F:18},calf_r:{R:-8}});}
-const PASSI576={shortPass:['corto576',CHIAVI576C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]};
+/* [giro 3295 PO-3522, rosso __CPM_NO_G3295, guardiano gamba-passaggio-3295] IL PASSAGGIO HA IL SUO CARICAMENTO E IL SUO ACCOMPAGNAMENTO. Il pallone parte a u 0,60 della clip `pass` (caricamento 0,27 s), non a 0,96. */
+const CHIAVI3295P=[
+  {f:0.00},
+  {f:0.25,o:{thigh_r:{R:-26},calf_r:{R:-24},spine_02:{R:-3},upperarm_l:{F:8}}},
+  {f:0.46,o:{thigh_r:{R:-54},calf_r:{R:-34},spine_02:{R:-5},upperarm_l:{F:22},upperarm_r:{F:-10}}},
+  {f:0.70,o:{thigh_r:{R:-14,U:-10},calf_r:{R:-6},foot_r:{U:-12},spine_02:{R:-6},upperarm_l:{F:26},upperarm_r:{F:-14}}},
+  {f:0.86,o:{thigh_r:{R:16,U:-10},calf_r:{R:-2},foot_r:{U:-10},spine_02:{R:-3},upperarm_l:{F:20},upperarm_r:{F:-12}}},
+  {f:1.00,o:{thigh_r:{R:34,U:-8},calf_r:{R:-8},upperarm_l:{F:12},upperarm_r:{F:-8}}},
+  {f:2.00,o:{thigh_r:{R:32},calf_r:{R:-10},upperarm_l:{F:10}}}];
+const CHIAVI3295C=[
+  {f:0.00},
+  {f:0.25,o:{thigh_r:{R:-24,U:-10},calf_r:{R:-20},foot_r:{U:-10},spine_02:{R:-4},upperarm_l:{F:8}}},
+  {f:0.46,o:{thigh_r:{R:-48,U:-18},calf_r:{R:-28},foot_r:{U:-18},spine_02:{R:-6},upperarm_l:{F:16},upperarm_r:{F:-10}}},
+  {f:0.70,o:{thigh_r:{R:-14,U:-26},calf_r:{R:-6},foot_r:{U:-24},spine_02:{R:-6},upperarm_l:{F:18},upperarm_r:{F:-12}}},
+  {f:0.86,o:{thigh_r:{R:14,U:-26},calf_r:{R:-4},foot_r:{U:-22},spine_02:{R:-4},upperarm_l:{F:15},upperarm_r:{F:-10}}},
+  {f:1.00,o:{thigh_r:{R:30,U:-26},calf_r:{R:-8},foot_r:{U:-20},spine_02:{R:-2},upperarm_l:{F:12},upperarm_r:{F:-8}}},
+  {f:2.00,o:{thigh_r:{R:28,U:-20},calf_r:{R:-8},foot_r:{U:-14}}}];
+const PASSI576=(typeof window!=='undefined'&&window.__CPM_NO_G3295)?{shortPass:['corto576',CHIAVI576C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]}:{pass:['pass3295',CHIAVI3295P],shortPass:['corto576',CHIAVI3295C],longPass:['lancio576',CHIAVI576L],cross:['cross576',CHIAVI576X],heel:['tacco576',CHIAVI576T]};
 const UC576={pass:0.96,strike:0.33};/* contatto della base: `pass` CONTATTO_CLIP u 0,96 · tiro in corsa _C34 0,43 s su 1,30 */
 function _fasi576(K,uc){return K.map(c=>({u:c.f<=1?c.f*uc:uc+(c.f-1)*(1-uc),o:c.o}));}
 function _passo576(base,root,lato,nome,K,uc){const c=_sterzata570(base,root,lato,nome,_fasi576(K,uc));if(c&&base&&base._root34)c._root34=base._root34;return c;}
@@ -36726,7 +36743,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           MISURATO (gesto-eroe-review, CPM_INTENT=shot, 21 fotogrammi): distanza minima piede-palla 0,739 m — il piede non toccava mai la
           palla. Durante il caricamento (ballArcT<0) la palla sta davanti all'eroe e nell'ultimo tratto della clip (u 0,72-0,98, contatto
           misurato sull'asset a u=0,9) si aggancia all'osso del piede sinistro. Solo il pallone DISEGNATO: esito, arco e stato intatti. */
-       const _cgKickContact=!!(typeof window!=="undefined"&&window.__CPM_CGTRADER_HIGHLIGHT_OPTIMIZED&&!window.__CPM_NO_KICKREV&&ballArcActive&&ballArcT<0&&hero&&_cgAvatar&&((_cgAvatar._gName==="kick"&&!(actType==="freekick"&&sr.current._g177s&&sr.current._g177s.t==="freekick"&&sr.current._g177s.k===(propsRef.current&&propsRef.current.hlSitKey)&&_g177On()))/* [giro 177, solo punizione di prova] il pallone resta sul punto di battuta fino al calcio: misurato, l'aggancio del tiro (pensato per il gioco aperto) lo tira indietro verso l'eroe in rincorsa (fino a 1,9 u) e la battuta parte da un altro punto */||((_cgAvatar._gName==="pass"||_cgAvatar._gName==="cross"||_cgAvatar._gName==="longPass")&&!window.__CPM_NO_P1B2)||(!(typeof window!=="undefined"&&window.__CPM_NO_ROV69)&&_cgAvatar._gScissor&&_cgAvatar._gAct===_cgAvatar._gScissor))&&_cgAvatar._gAct);/* [7.999.68 taccuino PO #1 «Rovesciata» (000). Rosso __CPM_NO_ROV69] la sforbiciata si monta col nome «volley» e l'aggancio al piede non scattava mai: il pallone cadeva a 0,4 e l'eroe lo superava di 3u. La clip ha gia' la sua taratura (contatto u 0,29, alto). */
+       const _cgKickContact=!!(typeof window!=="undefined"&&window.__CPM_CGTRADER_HIGHLIGHT_OPTIMIZED&&!window.__CPM_NO_KICKREV&&ballArcActive&&ballArcT<0&&hero&&_cgAvatar&&((_cgAvatar._gName==="kick"&&!(actType==="freekick"&&sr.current._g177s&&sr.current._g177s.t==="freekick"&&sr.current._g177s.k===(propsRef.current&&propsRef.current.hlSitKey)&&_g177On()))/* [giro 177, solo punizione di prova] il pallone resta sul punto di battuta fino al calcio: misurato, l'aggancio del tiro (pensato per il gioco aperto) lo tira indietro verso l'eroe in rincorsa (fino a 1,9 u) e la battuta parte da un altro punto */||((_cgAvatar._gName==="pass"||(_cgAvatar._gName==="shortPass"&&!window.__CPM_NO_G3295)||_cgAvatar._gName==="cross"||_cgAvatar._gName==="longPass")&&!window.__CPM_NO_P1B2)||(!(typeof window!=="undefined"&&window.__CPM_NO_ROV69)&&_cgAvatar._gScissor&&_cgAvatar._gAct===_cgAvatar._gScissor))&&_cgAvatar._gAct);/* [7.999.68 taccuino PO #1 «Rovesciata» (000). Rosso __CPM_NO_ROV69] la sforbiciata si monta col nome «volley» e l'aggancio al piede non scattava mai: il pallone cadeva a 0,4 e l'eroe lo superava di 3u. La clip ha gia' la sua taratura (contatto u 0,29, alto). */
        /* [7.999.143 misura PO-068 P1-b, solo sotto test] distanza pallone-piede (sinistro e destro) per fotogramma durante i gesti che calciano */
        if(typeof window!=='undefined'&&window.__CPM_P1B2&&_cgAvatar&&_cgAvatar._gAct&&_cgAvatar._gName){try{const _c=_cgAvatar._gAct.getClip&&_cgAvatar._gAct.getClip();const _d=(_c&&_c.duration)||1;const _v=new THREE.Vector3();const _bl=_cgAvatar._ballL||_cgAvatar._footL,_br=_cgAvatar._ballR||_cgAvatar._footR;if(_bl&&_br&&window.__CPM_P1B2.length<6000){_bl.getWorldPosition(_v);const dl=_v.distanceTo(ball.position);_br.getWorldPosition(_v);const dr=_v.distanceTo(ball.position);let dh=-1;try{const _hb=_cgAvatar._head145||(_cgAvatar._head145=_findBone904(_cgAvatar.visualRoot||_cgAvatar.root,/^head$/i));if(_hb){_hb.getWorldPosition(_v);dh=+_v.distanceTo(ball.position).toFixed(3);}}catch(_eh){}window.__CPM_P1B2.push([String(_cgAvatar._gName),(_c&&_c.name)||'?',+((+_cgAvatar._gAct.time||0)/_d).toFixed(3),+dl.toFixed(3),+dr.toFixed(3),ballArcActive?1:0,+(+ballArcT).toFixed(3),String((propsRef.current&&propsRef.current.hlSitKey)||''),dh]);}}catch(_e){}}
        if(_cgDribbleTouch){
@@ -36791,6 +36808,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            if(_q&&_cl._root34){_q.applyMatrix4(_R.matrixWorld);const _y=_R.rotation.y,_sn=Math.sin(_y),_cs=Math.cos(_y),_av=Math.max(0,(_tiro34D(_cl._root34,_tc)-_tiro34D(_cl._root34,+_ac.time||0))*_S.sc)+0.2;/* + il raggio: il piede arriva dietro al pallone */
              if(Number.isFinite(_q.x)&&Number.isFinite(_q.z)&&Math.hypot(_q.x-hero.position.x,_q.z-hero.position.z)<2.5){_cx=_q.x+_sn*_av;_cz=_q.z+_cs*_av;_p29=true;_anchor="piede-2129";sr.current._k2129=P.hlSitKey;
                if(P.hlVariant==='shot_volley'){_cy23=Math.max(0.34,_q.y+0.18);ballArcY0=_cy23;}/* al volo il pallone scende fino al piede (stava a 0,45-1,1 u, sopra la gamba) */}}}catch(_e2129){}
+         /* [giro 3295 PO-3522, rosso __CPM_NO_G3295] PASSAGGIO CORTO E FILTRANTE: come il 2129, il pallone aspetta dove arriva il piede. Misurato (semi 452, 454, 455): partiva da sotto il bacino
+            (uno-due) o a 0,3-0,5 u di lato dal piede (filtrante: l'aggancio lo portava 0,78 u verso il fondo del campo, non davanti al corpo). */
+         if(!_p29&&!_V.on&&_kb23&&_cgAvatar.root&&ballArcT<0&&(_cgAvatar._gName==='pass'||_cgAvatar._gName==='shortPass')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3295))try{
+           const _ac=_cgAvatar._gAct,_R=_cgAvatar.root,_tc=Math.min(_clipDur-0.02,0.05/* il corpo si disegna dopo il pallone */+(+_ac.time||0)+(-ballArcT)*(+_ac.getEffectiveTimeScale()||1));
+           const _q=_ossoClip2129(_ac.getClip(),_kb23,_R,_tc,sr.current._v2129||(sr.current._v2129=new THREE.Vector3()));
+           if(_q){_q.applyMatrix4(_R.matrixWorld);const _y=_R.rotation.y;if(Number.isFinite(_q.x)&&Number.isFinite(_q.z)&&Math.hypot(_q.x-hero.position.x,_q.z-hero.position.z)<2.5){
+             _cx=_q.x+Math.sin(_y)*0.15;_cz=_q.z+Math.cos(_y)*0.15;_p29=true;_anchor="piede-3295";}}}catch(_e3295){}
          /* [giro 2187 PO-2414, rosso __CPM_NO_G2187] ROVESCIATA: stesso difetto, piede e pallone a 0,54-0,63 u al colpo. Il pallone aspetta in aria nel punto in cui il
             piede sara' all'istante del calcio (la clip non ha avanzamento proprio). */
          if(!_p29&&_kc23.alto&&!_V.on&&_kb23&&_cgAvatar.root&&ballArcT<0&&!(typeof window!=='undefined'&&window.__CPM_NO_G2187))try{
@@ -48290,7 +48314,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               if(typeof window!=='undefined'&&window.__CPM_P1887)window.__CPM_P1887.push({k:String(P87.k),via:P87.via,rem:+(+P87.rem).toFixed(3),t:+(+_a._gAct.time).toFixed(3)});}catch(_e1887){}}}
             {const P93=sr.current._p1893;if(_ai!==0&&P93&&_a.proc===P93.m&&P93.k===(propsRef.current&&propsRef.current.hlSitKey)&&_a._gName&&_a._gName.split('~')[0]==='pass'&&_a._gAct&&!P93.fatto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1893)){try{
               /* [giro 1893] la clip «pass» del pacchetto (0,458 s) tocca il pallone al 36%: misurata sul corpo in campo, il piede che calcia e' piu' veloce fra 0,14 e 0,20 s */
-              const _ts93=+_a._gAct.getEffectiveTimeScale()||1,_kc93=((_a._gAct.getClip()||{}).duration||0.458)*0.36;
+              const _ts93=+_a._gAct.getEffectiveTimeScale()||1,_kc93=((_a._gAct.getClip()||{}).duration||0.458)*(/^(pass3295|corto576)/.test((_a._gAct.getClip()||{}).name||'')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3295)?0.64/* [giro 3295] ora la gamba carica prima: il piede arriva al pallone piu' tardi */:0.36);
               if(P93.rem>0)_a._gAct.time=clamp(_kc93-P93.rem*_ts93,0,_kc93);else{_a._gAct.time=Math.max(+_a._gAct.time||0,_kc93-aDt*_ts93);P93.fatto=1;}
               if(typeof window!=='undefined'&&window.__CPM_G1893)window.__CPM_G1893.push({k:String(P93.k),i:P93.i,rem:+(+P93.rem).toFixed(3),t:+(+_a._gAct.time).toFixed(3)});}catch(_e1893){}}}
             if(_ai!==0&&sr.current._capLift137&&_a.proc===sr.current._capLift137&&_a._gName==='lift'&&_a._gAct){const _ld=_a._gAct.getClip().duration||1;_a._gAct.paused=true;_a._gAct.time=Math.min((_a._gAct.time||0)+aDt*1.4,_ld*0.45);}/* [giro 47 · PO-002] il CAPITANO tiene la coppa al cielo: stesso congelamento all'apice dell'eroe (45%), solo mentre la cerimonia glielo chiede */

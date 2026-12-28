@@ -14,7 +14,7 @@ const film = (gi, az, es, flags) => new Promise(ok => { const d = fs.mkdtempSync
     const a = F[k - 1], b = F[k + 4], x = b.bw[0] - a.bw[0], z = b.bw[2] - a.bw[2], l = Math.hypot(x, z) || 1, hz = a.hw.length > 2 ? a.hw[2] : a.hw[1];
     ok({ n: F.length, via: +(k / 30).toFixed(2), oltre: +(((a.hw[0] - a.bw[0]) * x + (hz - a.bw[2]) * z) / l).toFixed(2), indietro: +(F[0].bw[0] - Math.min(...F.map(f => f.bw[0]))).toFixed(1) }); }); });
 let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
-const [v25, r25] = await Promise.all([film('25', '0', 'fail', ''), film('25', '0', 'fail', '__CPM_NO_G3254')]), [v105, r105] = await Promise.all([film('105', '2', 'success', ''), film('105', '2', 'success', '__CPM_NO_G3253')]);
+const [v25, r25] = await Promise.all([film('25', '0', 'fail', ''), film('25', '0', 'fail', '__CPM_NO_G3254')]), [v105, r105] = await Promise.all([film('105', '2', 'success', ''), film('105', '2', 'success', '__CPM_NO_G3295,__CPM_NO_G3253')]);
 for (const [g, v, r] of [['25', v25, r25], ['105', v105, r105]]) { console.log(`  gi${g} verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
   if (!v || !r || v.via == null || r.via == null) { no(`gi${g}: non giudicato`); continue; }
   if (!(v.via <= 0.6)) no(`gi${g}: il pallone parte a ${v.via} s`); if (!(v.oltre <= 0.25)) no(`gi${g}: eroe ${v.oltre} u oltre il pallone`); if (!(v.indietro < 1)) no(`gi${g}: il pallone va indietro di ${v.indietro} u`);
