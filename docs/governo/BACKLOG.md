@@ -1465,6 +1465,11 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
 | PO-3522 | 27/12 | giro 3295: passaggi: la gamba carica e colpisce | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-3528 | 27/12 | giro 3301: tabellone del rigore e della punizione sincronizzato col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3574-3576 | 28/12 | giri 3347-3349: battuto che parte senza scivolare, contrasto vinto portando via il pallone correndo, doppio passo da fermo | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3582-3584 | 28/12 | giri 3355-3357: eliche del drone, parata e corsa estiva sul cordolo, cappuccio e colletto dritti | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3590-3592 | 28/12 | giri 3363-3365: polso del fisioterapista, palloni tondi, difensore che gira intorno al portiere | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3597-3601 | 28/12 | giri 3370-3374: serata di beneficenza (sipario, pantaloni), targa pullman, tuta gialla, controllo scuola-1172 | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3607-3608 | 28/12 | giri 3380-3381: scritta «Fondazione» dentro lo schermo, striscione della scuola calcio | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
 | PO-3549 | 28/12 | giro 3322: «Sostieni il progetto» riacceso nell'app Android, riga piccola con «Problemi e idee» e versione in fondo ad Adesso (Antonio 28/12 01:54-01:55 UTC) | giro (treno 28/12) | FATTO — su main con la 7.999.784 (28/12) | —
 | PO-3548 | 28/12 | giro 3321: righe dei compagni convocati perse dall'unione «ours» della 779 rimesse; guardiano righe-perse-3321 (nessuna riga aggiunta da un giro sparisce senza essere tolta da un commit vero) | giro (treno 28/12) | FATTO — su main con la 7.999.783 (28/12) | —
 | PO-3514 | 27/12 | giro 3287: pantaloni delle tute chiare non strappati | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
