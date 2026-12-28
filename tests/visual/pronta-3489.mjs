@@ -69,7 +69,7 @@ async function firma() {
   const { ctx, page, err } = await apri(); await offerta(page); const si = page.locator('button:visible').filter({ hasText: /Accett|Firma/ }).last(); await si.waitFor({ timeout: 20000 });
   const r = await tocca(page, 'firma', si); comuni('F', r, r.R.f); await page.waitForFunction(() => window.__CPM_F1019 && window.__CPM_F1019.t > 1, null, { timeout: 30000 }); await sleep(500); if (FOTO) await page.screenshot({ path: `${FOTO}/firma-${ROSSO ? 'rosso' : 'verde'}.png` });
   const o = await page.evaluate(() => { const e = document.querySelector('[data-cpm="frase1019"]'); return e ? +getComputedStyle(e).opacity : -1; }); ok('F frase', o > 0.5, `la frase del presidente si vede (opacita' ${o})`);
-  await page.locator('[data-cpm="salta1019"]').first().click({ timeout: 20000 }); await sleep(2000); const n = await page.evaluate(() => document.querySelectorAll('[data-pronta3441]').length); ok('F chiusa', n === 0, `scene preparate rimaste ${n}`); if (err.length) ok('F errori', false, err.slice(0, 3).join(' | ')); await ctx.close();
+  await page.locator('[data-cpm="salta1019"]').first().click({ timeout: 20000 }); await sleep(2000); const n = await page.evaluate(() => document.querySelectorAll('[data-k3441="firma"]').length); ok('F chiusa', n === 0, `scene preparate rimaste ${n}`); if (err.length) ok('F errori', false, err.slice(0, 3).join(' | ')); await ctx.close();
 }
 async function rimandata() {
   const { ctx, page, err } = await apri(); await offerta(page); if (!ROSSO) await page.waitForFunction(() => document.querySelector('[data-pronta3441="attesa"] canvas'), null, { timeout: 40000 });
