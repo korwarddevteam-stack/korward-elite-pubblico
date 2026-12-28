@@ -19,7 +19,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const gioca = async (s) => {
   const [gi, ai] = s.split(':').map(Number);
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night'; window.__CPM_FORCE_OUTCOME = 'success'; if (r) window.__CPM_NO_G1282 = 1; }, ROSSO);
+  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_NO_G3200 = 1; /* [giro 3264] dal 3200 il pallone a terra lo firma un altro scrittore (14, non 13) */ window.__CPM_TOD = 'night'; window.__CPM_FORCE_OUTCOME = 'success'; if (r) window.__CPM_NO_G1282 = 1; }, ROSSO);
   await openMatch(page, port); await sleep(800);
   await page.evaluate(g => { window.__CPM_WS38_REC = 1; window.__CPM_WS38 = []; window.__CPM_G1282 = []; window.__CPM_FORCE_SIT(g, true); }, gi).catch(() => {});
   const t0 = Date.now(); let resolved = false, tRes = 0;

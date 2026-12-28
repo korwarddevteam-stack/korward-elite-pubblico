@@ -69,12 +69,14 @@ function analizza(R, vecchia = !!process.env.CPM_NO_G674) {
   if (fot < 12) return { nonGiud: 'portatore non campionato' };
   if (!(durG >= MIN)) return { nonGiud: `solo ${durG.toFixed(2)} s di scena col pallone a un portatore (minimo ${MIN})` };
   if (process.env.CPM_TRACCIA) for (const p of P) console.log(`     ${(p.st - st0).toFixed(2)} ${p.ph} portatore ${p.i} corpo(${p.x.toFixed(2)};${p.z.toFixed(2)}) pallone(${p.bx.toFixed(2)};${p.bz.toFixed(2)})`);
+  /* [giro 3367] se il portatore fa un balzo oltre 5 u in un fotogramma si stampano i fotogrammi intorno: sul runner gi36 e' andato a 51 u e tornato, qui non capita */
+  for (let i = 1; i < P.length; i++) if (P[i].i === P[i - 1].i && Math.hypot(P[i].x - P[i - 1].x, P[i].z - P[i - 1].z) > 5) { console.log(`     balzo del corpo ${P[i].i}: ` + P.slice(Math.max(0, i - 2), i + 3).map(p => `${(p.st - st0).toFixed(2)} ${p.ph} corpo(${p.x.toFixed(1)};${p.z.toFixed(1)}) pallone(${p.bx.toFixed(1)};${p.bz.toFixed(1)})`).join(' · ')); break; }
   const fasi = [...new Set(P.map(p => p.ph.replace('hl_', '')))].join('+'), pi = +Object.entries(chi).sort((a, b) => b[1] - a[1])[0][0];
   return { pi, chi, quota, fot, dur: +durG.toFixed(2), inv: n, invS: +(n / durG).toFixed(2), amp: +amp.toFixed(2), strada: +strada.toFixed(2), fasi };
 }
 
 async function caso(sc, rosso, nome) {
-  const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
+  const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 0.4 /* [giro 3366] a tela piena sul runner lento la lettura dava 1,2-2,4 s di scena sui 2,5 chiesti */ }); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G286 = 1;
     window.__R286 = []; const giro = () => { try { if (window.__R286_ON && window.__CPM_OWN && window.__CPM_PHASE) { const ph = window.__CPM_PHASE(); if (/^hl_/.test(ph || '')) { const o = window.__CPM_OWN(); if (o) { const pl = []; for (let i = 0; i < 23; i++) pl.push(window.__CPM_PLPOS(i)); try { const S = window.__CPM_STATE(); const h = S && S.hero; pl[23] = h ? { mx: h.x, my: h.y } : null; } catch (_e) { pl[23] = null; } window.__R286.push({ st: window.__CPM_SCENET || 0, ph, bx: o.x, by: o.y, i: o.i === -2 ? 23 : o.i, d: o.d, pl }); } } } } catch (_e) {} requestAnimationFrame(giro); }; requestAnimationFrame(giro); }, rosso);
   try {
@@ -97,7 +99,7 @@ async function braccio(rosso) {
   const dif = []; let n = 0, batt = 0;
   console.log(`\n— braccio ${rosso ? 'ROSSO (__CPM_NO_G286)' : 'VERDE'} —`);
   for (const sc of SCENE) { n++; const nome = process.env.CPM_NOME || ('Prova' + 'ABCDEFGHIJKLMNOP'[n % 16] + (rosso ? 'r' : 'v'));
-    const o = await caso(sc, rosso, nome), id = sc.f ? `flusso vero #${n} (${nome})` : `gi${sc.gi} ${sc.k === 'b' ? 'battitore' : 'difensiva'} #${n}`;
+    let o = await caso(sc, rosso, nome); if (o.nonGiud) { console.log(`  gi${sc.gi ?? 'vero'} #${n}: non giudicato (${o.nonGiud}), una seconda pagina`); o = await caso(sc, rosso, nome); }/* [giro 3305] sul runner lento la scena si chiudeva a 2,0 s di scena su 2,5: si rifa' una volta sola, soglie invariate */ const id = sc.f ? `flusso vero #${n} (${nome})` : `gi${sc.gi} ${sc.k === 'b' ? 'battitore' : 'difensiva'} #${n}`;
     if (o.nonGiud) { console.log(`  ⚠ ${id}: NON GIUDICATO (${o.nonGiud})`); dif.push(`${id}: non giudicato (${o.nonGiud})`); continue; }
     const d = []; if (o.invS > INV_MAX) d.push(`avanti e indietro (${o.invS} inversioni al secondo di scena)`); if (o.amp > AMP_MAX) d.push(`si sposta (${o.amp} u fra due inversioni)`);
     console.log(`  ${d.length ? '✗' : '·'} ${id}: portatore ${o.pi === 23 ? 'eroe' : o.pi} (vicino al pallone ${o.quota}%; tratti col pallone ${Object.entries(o.chi).map(([k, v]) => (k === '23' ? 'eroe' : k) + ' ' + v + ' s').join(', ')}) · fasi ${o.fasi} · ${o.fot} fotogrammi in ${o.dur} s di scena · inversioni ${o.inv} (${o.invS}/s) · escursione massima ${o.amp} u · strada ${o.strada} u${d.length ? ' → ' + d.join(', ') : ''}`);

@@ -26,7 +26,9 @@ for (const sc of SCENE) {
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { console.log(`gi${sc.gi}: force fallito`); await page.close(); continue; }
     await sleep(300);
     await page.evaluate(() => { window.__CPM_GKTL = []; window.__T715 = []; window.__CPM_G715 = []; window.__CPM_GK799 = []; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_FORCE_KIND = undefined; window.__ON715 = 1; if (window.__CPM_FOTO715DIR) window.__FOTO715 = 1; });
-    await sleep(400); await page.evaluate(a => window.__CPM_RESOLVE(a), sc.ai);
+    /* [giro 3367] si sceglie dopo 1 s di SCENA, non dopo 0,4 s di orologio: sul runner lento erano 2-3 fotogrammi, il portiere stava ancora andando al suo posto e in gi165 restava fermo nel volo */
+    { const s0 = await page.evaluate(() => window.__CPM_SCENET || 0), t1 = Date.now(); while (Date.now() - t1 < 60000 && (await page.evaluate(() => window.__CPM_SCENET || 0)) - s0 < 1) await sleep(100); }
+    await page.evaluate(a => window.__CPM_RESOLVE(a), sc.ai);
     const t0 = Date.now();
     while (Date.now() - t0 < 120000) { await sleep(600); if (process.env.CPM_FOTO && await page.evaluate(() => window.__FOTO715 === 2)) { await sleep(700); fs.mkdirSync(process.env.CPM_FOTO, { recursive: true }); await page.screenshot({ path: `${process.env.CPM_FOTO}/gi${sc.gi}${flag ? '-prima' : '-dopo'}.png` }); await page.evaluate(() => { window.__FOTO715 = 3; window.__CPM_FROZEN = false; }); } const d = await page.evaluate(() => { const T = window.__T715; return T.some(q => q.bx >= q.gx - 0.3) || (window.__CPM_PHASE && window.__CPM_PHASE() !== 'hl_result' && T.length > 20); }); if (d) { await sleep(1500); break; } }
     const [T, G] = await page.evaluate(() => [window.__T715, [(window.__CPM_GK799 || []).map(g => g.tag + "@" + g.t), window.__CPM_G715 || []]]);

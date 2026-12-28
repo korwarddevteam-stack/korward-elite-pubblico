@@ -84,7 +84,7 @@ async function giocaCarriera(nome, prof) {
   if (process.env.CPM_ETA) prof = { ...prof, eta: +process.env.CPM_ETA };
   if (process.env.CPM_OVR) prof = { ...prof, ovr: +process.env.CPM_OVR };
   const player = { name: 'Carriera ' + nome, nation: 'Italia', avatarId: 0, proStatus: prof.u18 ? 'u18' : 'pro', season: +(process.env.CPM_SEASON0 || 1), week: 1, age: prof.eta, ovr: prof.ovr, tutorialDone: true,
-    club: cl, stats: STATS(prof.ovr), form: 70, morale: 72, fatigue: 10,
+    club: cl, stats: STATS(prof.ovr), form: 70, coachTrust: 60, morale: 72, fatigue: 10,
     ...(prof.u18 ? { u18Seasons: 0 } : { contract: { duration: prof.contratto, wage: 4000 + prof.ovr * 80, expiresAtSeason: prof.contratto } }) };
   if (process.env.CPM_CONTR != null && player.contract) { player.contract = { ...player.contract, duration: +process.env.CPM_CONTR, expiresAtSeason: +process.env.CPM_CONTR + (+process.env.CPM_SEASON0 || 1) - 1 }; }
   if (process.env.CPM_POS) player.position = process.env.CPM_POS;
@@ -220,6 +220,7 @@ async function giocaCarriera(nome, prof) {
       if (v && v.sx > 2) dif('scroll-orizzontale', `${where} (${scr}): la pagina esce di ${v.sx}px a destra`);
     }
     /* eventi della carriera: ogni tanto un infortunio e un'offerta di trasferimento, come capita a un giocatore */
+    if (process.env.CPM_FIDUCIA0 && C.passi % 61 === 5 && stagFatte >= 1) { await page.evaluate(() => window.__CPM_CAREER.patch({ coachTrust: 0 })); console.log('FIDUCIA0 forzata, passo ' + C.passi); } /* [giro 3206] prova: la fiducia scende a 0 e la carriera deve continuare */
     if (C.passi % 47 === 0 && !process.env.CPM_SENZA_INFORTUNI && !prof.u18 && stagFatte >= 1 && !process.env.CPM_PARTITE_SUBITO) { await page.evaluate(() => window.__CPM_CAREER.patch({ injury: { type: 'Distorsione', severity: 2, weeksRemaining: 3, name: 'Distorsione alla caviglia' }, injured: true })).catch(() => {}); C.eventi = (C.eventi || 0) + 1; }
     if (C.passi % 61 === 0 && !prof.u18 && stagFatte >= 1) {
       const o = await page.evaluate(() => { try { return window.__CPM_CAREER.forceOffer(); } catch (e) { return 'error:' + e.message; } }).catch(() => null);

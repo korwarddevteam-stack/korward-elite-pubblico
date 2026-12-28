@@ -47,7 +47,7 @@ const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: LARG[0], height: ALT[LARG[0]] || 812 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 120)));
 await installCdnRoutes(page);
-await page.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G533 = true; }, ROSSO);
+await page.addInitScript(r => { window.__CPM_GLB = false; if (r) { window.__CPM_NO_G533 = true; window.__CPM_NO_G3190 = true;/* [giro 3192] la fascia del 3190 stringe il testo da se': senza questo il taglio non torna */ } }, ROSSO);
 await openMatch(page, port, { skipLoadAll: true, name: 'Cronaca Grande' });
 await page.waitForFunction(() => { try { return window.__CPM_PHASE() === 'playing'; } catch (e) { return false; } }, null, { timeout: 60000 }).catch(() => {});
 

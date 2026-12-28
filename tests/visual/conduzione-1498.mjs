@@ -5,55 +5,24 @@
    sta davanti entro 9 u, l'eroe conduce lontano da lui, nella direzione portiere->eroe fissata quando scatta, e resta nel quadro della
    camera alle sue spalle (src/12, verso del giro 291, latch _q31.l1498).
    Testimone __CPM_G1494 {chiave: {eroe, p0x, corsa, dB, fermo, dGK (distanza dal portiere), lat}} scritto dal driver _post31.
-   Partita vera (salvataggio S12 da ala, pilota automatico «assist», corpi accesi, teatro e costruzione accesi), semi CPM_SEMI
-   (default 120), primi CPM_MAXHL highlight (default 2).
-   VERDE: ogni presa dell'eroe oltre il limite (p0x >= 80) ferma finisce con dGK >= 5 u, corsa >= 4 u e dB >= 3 u (almeno una, o non giudicato).
-   ROSSO (window.__CPM_NO_G1498, la conduzione di prima): almeno una finisce con dGK < 3,5 u. Esce 0 solo con verde verde E rosso rosso.
-   USO: CPM_CHROME=/opt/pw-browsers/chromium node conduzione-1498.mjs   (CPM_SOLO_VERDE=1 / CPM_SOLO_ROSSO=1) */
-import fs from 'node:fs';
+   [giro 3366 PO-3593] Il seme 120 non porta piu' l'eroe a rubare palla in area e la prova usciva «non giudicata»: quattro duelli vinti forzati nel punto dove
+   capitava (CPM_POS di film-1700, x 88 y 46), a passo fisso, i due bracci insieme, meno di un minuto.
+   VERDE: in tutte e quattro la presa oltre il limite (p0x >= 80) finisce ferma con dGK >= 5 u, corsa >= 4 u e dB >= 3 u (misurati 7,8-9,5 · 5,2-5,5 · 3,1-3,2).
+   ROSSO (window.__CPM_NO_G1498, la conduzione di prima): almeno una finisce con dGK < 3,5 u (misurati 2,5 · 2,8 · 3,7 · 5,7). Esce 0 solo con verde verde E rosso rosso.
+   USO: node conduzione-1498.mjs */
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-const SEMI = (process.env.CPM_SEMI || '120').split(',').map(Number), MAXHL = +(process.env.CPM_MAXHL || 2);
-const srv = await startServer(); const b = await launchBrowser();
-
-async function gioca(sd, rosso) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 } });
-  const page = await ctx.newPage(); await installCdnRoutes(page);
-  const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 160)));
-  const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd; pl.position = 'Ala';
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1; window.__CPM_TOD = 'day';
-    window.__CPM_REC1494 = 1; if (r) window.__CPM_NO_G1498 = 1; localStorage.setItem('cpm-match-speed', '1');
-    if (!sessionStorage.getItem('__p1498')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1498', '1'); } }, [sv, rosso]);
-  await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
-  try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
-  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
-  try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
-  await page.evaluate(() => window.__CPM_CAREER.playMatch());
-  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
-  await page.evaluate(([s]) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'assist', tickMs: 150 }), [sd]);
-  const t0 = Date.now(); let hl = 0, prev = '', W = {};
-  while (Date.now() - t0 < 420000) {
-    let ph = ''; try { ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); Object.assign(W, await page.evaluate(() => window.__CPM_G1494 || {})); } catch (e) { break; }
-    if (ph === 'ended' || ph === 'ceremony') break;
-    if (ph && ph.startsWith('hl_') && !prev.startsWith('hl_')) { hl++; if (hl > MAXHL) break; }
-    prev = ph || ''; await sleep(400);
-  }
-  await ctx.close().catch(() => {});
-  return { sd, hl: Math.min(hl, MAXHL), W, errori };
-}
-function braccio(rosso) { return (async () => { const tutti = []; let hl = 0, err = 0; for (const sd of SEMI) { const r = await gioca(sd, rosso); hl += r.hl; err += r.errori.length;
-  for (const k in r.W) tutti.push(Object.assign({ sd, k }, r.W[k])); }
-  const nome = rosso ? 'ROSSO' : 'VERDE', oltre = tutti.filter(e => e.eroe && e.p0x >= 80 && e.fermo && e.dGK != null);
-  console.log(`${nome}: highlight ${hl} · errori ${err} · prese del vincitore ${JSON.stringify(tutti)}`);
-  const buone = oltre.filter(e => e.dGK >= 5 && e.corsa >= 4 && e.dB != null && e.dB >= 3).length, addosso = oltre.filter(e => e.dGK < 3.5).length;
-  const ok = rosso ? addosso >= 1 : (oltre.length >= 1 && buone === oltre.length);
-  console.log(`${nome}: prese dell'eroe in area ${oltre.length} · lontano dal portiere ${buone} · addosso al portiere ${addosso} → ${ok ? 'come atteso' : (oltre.length ? (rosso ? 'il rosso non si vede' : 'eroe addosso al portiere') : 'NON GIUDICATO: nessuna presa in area')}`);
-  return ok; })(); }
-let ok = true;
-if (!process.env.CPM_SOLO_ROSSO) ok = (await braccio(false)) && ok;
-if (!process.env.CPM_SOLO_VERDE) ok = (await braccio(true)) && ok;
-await b.close(); srv.close();
-console.log(ok ? '✅ conduzione-1498 VERDE (verde col verde, rosso col rosso)' : '❌ conduzione-1498 ROSSO');
-process.exit(ok ? 0 : 1);
+const FILA = (process.env.CPM_GI || '130,139,168,183').split(',').map(Number);
+const INIT = `window.__C98=[];window.__CPM_REC1494=1;(()=>{let u=-1;setInterval(()=>{try{const t=window.__CPM_SCENET||0,W=window.__CPM_G1494;if(t===u||!W||window.__CPM_PHASE()!=="hl_result")return;u=t;
+window.__C98.push([(window.__CPM_CURSIT()||{}).gi,JSON.parse(JSON.stringify(W))]);}catch(e){}},8)})();`;
+const braccio = flag => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'c1498-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_POS: '88,46', CPM_INIT: INIT, CPM_ARRAY: '__C98', CPM_SEME: '42', CPM_GI: FILA.join(','), CPM_AZ: '0', CPM_ESITO: 'success', CPM_SEC: '4', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.4', CPM_OUT: out, CPM_FLAGS: flag } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
+    ok(FILA.map(gi => { let u = null, prima = new Set(), visto = false; for (const [g, W] of A) { const K = Object.keys(W); if (g !== gi) { if (!visto) K.forEach(k => prima.add(k)); continue; } visto = true; for (const k of K) if (!prima.has(k)) u = W[k]; } return { gi, w: u }; })); }); });
+const [V, R] = await Promise.all([braccio(''), braccio('__CPM_NO_G1498')]);
+const oltre = q => !!(q.w && q.w.eroe && q.w.p0x >= 80 && q.w.fermo && q.w.dGK != null), dice = q => q.w ? `presa a x ${q.w.p0x} · corsa ${q.w.corsa} · eroe-battuto ${q.w.dB} · dal portiere ${q.w.dGK} u` : 'nessuna presa';
+let ok = true; for (const q of V) { const p = oltre(q) && q.w.dGK >= 5 && q.w.corsa >= 4 && q.w.dB >= 3; ok = ok && p; console.log(`${p ? '✅' : '❌'} verde gi${q.gi}: ${oltre(q) ? '' : 'NON GIUDICATA, '}${dice(q)}`); }
+for (const q of R) console.log(`· rosso gi${q.gi}: ${dice(q)}`);
+const okR = R.some(q => oltre(q) && q.w.dGK < 3.5);
+console.log(ok && okR ? '✅ conduzione-1498 VERDE (verde col verde, rosso col rosso)' : `❌ conduzione-1498 ROSSO${okR ? '' : ' (il rosso non si vede)'}`);
+process.exit(ok && okR ? 0 : 1);

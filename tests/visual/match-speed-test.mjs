@@ -26,9 +26,11 @@
      CPM_CHROME=… PLAYWRIGHT_BROWSERS_PATH=… node match-speed-test.mjs [CPM_ROSSO=1]                  */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 
-const ATTESO = { 1: 900, 1.5: 600, 2: 450 };
+/* [giro 3190] LA PROVA ERA INVECCHIATA: la base e' MATCH_TICK_MS = 1700 (era 900), e dal giro 115 il primo provino, che e' la partita di questa prova,
+   corre sempre almeno a 2x fino al primo momento: le tre velocita' davano lo stesso numero. Qui quella corsa si spegne e si misura la scelta. */
+const ATTESO = { 1: 1700, 1.5: 1133, 2: 850 };
 const BANDA = 10;
-const FIN = +(process.env.CPM_FIN || 26000);
+const FIN = +(process.env.CPM_FIN || 34000);
 const ROSSO = !!process.env.CPM_ROSSO;
 
 const srv = await startServer(); const port = srv.address().port;
@@ -38,7 +40,7 @@ for (const v of [1, 1.5, 2]) {
   const page = await b.newPage({ viewport: { width: 900, height: 900 } });
   await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(String(e.message).slice(0, 110)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.r) window.__CPM_NO484 = 1; try { localStorage.setItem('cpm-match-speed', String(o.v)); } catch (e) {} }, { v, r: ROSSO });
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_NO_G115_22 = true; window.__CPM_NO_G3281 = true;/* [giro 3281] anche la corsa a 2x fino al primo highlight della carriera */ if (o.r) window.__CPM_NO484 = 1; try { localStorage.setItem('cpm-match-speed', String(o.v)); } catch (e) {} }, { v, r: ROSSO });
   try {
     await openMatch(page, port, { skipLoadAll: true });
     await sleep(1000);

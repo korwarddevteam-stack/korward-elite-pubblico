@@ -26,3 +26,9 @@ Nel rosso di `telecronaca-1545` servono i due interruttori insieme (`G1545` e `G
 
 ## Prova riparata
 `freccia-107` cercava il tasto Pausa dal simbolo, che ora è un disegno: non fermava più il gioco e a volte al 46' si apriva un'azione (un formato diverso ogni volta). Ora gioca l'azione e misura quando il campo torna; nessuna soglia cambiata.
+
+## Giro 3191 (PO-3418), dopo la ripetizione su GitHub
+- `cronaca-testo-533` a 360 px col testo al 130% trovava una riga tagliata: un cambio di misura arrivato mentre la riga si adattava andava perso. Ora si riprende dopo.
+- `match-speed` era invecchiata (base 1700 ms, primo provino sempre almeno a 2x): tarata su 1700/1133/850, banda del 10% invariata; misurato 1611/1161/881.
+- `salienti-2987`: verde anche là; il braccio rosso sul runner lento non fa vedere i minuti sotto il nero (parti B e C), sul banco sì.
+- `panca-64` rossa: aperta, non dipende da qui.

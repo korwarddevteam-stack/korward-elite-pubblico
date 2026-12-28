@@ -11,7 +11,7 @@ const ok = (c, t) => { console.log((c ? '  ✓ ' : '  ✗ ') + t); if (!c) cad.p
 if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 async function apri(ls, riepilogo) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p); p.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-  await p.addInitScript(([ls, r, rosso, tg]) => { window.__CPM_GLB = false; if (rosso) for (const n of [3000, 3001, 3002, 3003, 3004, 3018]) window['__CPM_NO_G' + n] = 1; if (r) window.__CPM_RIEPILOGO915 = 1;
+  await p.addInitScript(([ls, r, rosso, tg]) => { window.__CPM_GLB = false; if (rosso) for (const n of [3000, 3001, 3002, 3003, 3004, 3018, 3019]) window['__CPM_NO_G' + n] = 1; if (r) window.__CPM_RIEPILOGO915 = 1;
     if (!sessionStorage.getItem('p3000')) { sessionStorage.setItem('p3000', '1'); localStorage.setItem('cpm-intro-seen', '1'); if (tg) localStorage.setItem('cpm-testo-grande', tg); for (const k in ls) localStorage.setItem(k, ls[k]); } }, [ls, !!riepilogo, ROSSO, TG]);
   await p.goto(url, { waitUntil: 'load', timeout: 120000 }); return p; }
 const c = n => `[data-cpm="${n}"]`, c_e = (p, s, t = 15000) => p.waitForSelector(s, { timeout: ROSSO ? 5000 : t }).then(() => true).catch(() => false);
@@ -24,6 +24,13 @@ async function misura(p, nome, cpm) { await sleep(700); if (FOTO) await p.screen
 const voce = async (p, chi, nome) => ok(await p.$eval(c('voce3018') + ' ' + c('volto3018'), e => e.dataset.chi).catch(() => null) === String(chi), `E ${nome}: parla ${chi ? 'Nadia Fracassi' : 'Corrado Bertelli'}`);
 /* A · creazione */
 let p = await apri({}), prova = null;
+/* T · [giro 3019] il titolo di chi non ha una carriera: scena del gioco a tutto schermo, un tasto principale, niente da scorrere, niente sotto la barra */
+if (ok(await c_e(p, c('titolo3019') + '[data-foto="1"]', 90000), 'T il titolo e\' una scena del gioco a tutto schermo')) { await misura(p, 'titolo', 'titolo3019');
+  const t = await p.evaluate(() => { const T = document.querySelector('[data-cpm="titolo3019"]'), nav = document.querySelector('.cpm-nav-tabs').getBoundingClientRect(), alto = document.querySelector('[data-cpm="home401-titolo"]').getBoundingClientRect().top;
+    const cop = [...T.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.bottom - 3); return !e.contains(x) || r.bottom > nav.top + 1; }).map(e => e.innerText);
+    return { cop, alto: Math.round(alto), passi: T.querySelectorAll('[data-cpm="home401-come"] li').length, voci: [...document.querySelectorAll('.cpm-nav-tabs button')].map(e => e.innerText.trim().toLowerCase()).join(), sc: document.querySelector('.cpm-scroll').scrollHeight - document.querySelector('.cpm-scroll').clientHeight }; });
+  ok(!t.cop.length && t.alto >= 60 && t.passi === 3 && t.voci === 'home,rivedi intro,importa,opzioni' && t.sc <= 1, 'T marchio, tre passi e tasti in vista, stesse voci nella barra ' + JSON.stringify(t));
+  await tocca(p, c('crediti254-pulsante')); ok(await p.waitForFunction(() => /Le risorse di terze parti/.test(document.body.innerText), null, { timeout: 8000 }).then(() => 1).catch(() => 0), 'T Crediti si apre'); await p.evaluate(() => window.__CPM_BACK_APP()); await sleep(600); }
 await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].filter(e => e.offsetWidth && /nuova carriera/i.test(e.innerText)).pop(); if (x) x.click(); return !!document.querySelector('#cpm-nome401,[data-cpm="benvenuto3018"]'); }, null, { timeout: 90000, polling: 1200 });
 if (!ROSSO && ok(await c_e(p, c('benvenuto3018')), 'E i cronisti danno il benvenuto')) { const t = await p.$eval(c('benvenuto3018'), e => e.innerText); ok(/Corrado Bertelli/.test(t) && /Nadia Fracassi/.test(t), 'E si presentano coi loro nomi'); await misura(p, 'benvenuto-1', 'benvenuto3018');
   await tocca(p, c('benvenuto3018-avanti')); await sleep(500); await misura(p, 'benvenuto-2', 'benvenuto3018'); ok(/scegli tu la giocata/.test(await p.$eval(c('benvenuto3018'), e => e.innerText)), 'E dicono cosa si fa');

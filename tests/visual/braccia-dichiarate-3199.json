@@ -1,0 +1,37 @@
+{
+ "base/throwin": {
+  "pron": 17
+ },
+ "base/slide-tackle": {
+  "rot": 3
+ },
+ "base/run-look-back": {
+  "rot": 9
+ },
+ "base/recovery-run": {
+  "dev": 0
+ },
+ "base/missed-chance": {
+  "dev": 0,
+  "rot": 2
+ },
+ "base/change-direction": {
+  "rot": 2
+ },
+ "mixamo/mx-jog-forward-diagonal-2": {
+  "rot": 8
+ },
+ "mixamo/mx-soccer-tackle-3": {
+  "pron": 2,
+  "rot": 32
+ },
+ "rohr/rohr-hands-up-swaying": {
+  "pron": 4
+ },
+ "rohr/rohr-standing-selfie": {
+  "rot": 25
+ },
+ "mano/sconforto577": {
+  "rot": 2
+ }
+}

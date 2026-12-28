@@ -144,9 +144,10 @@ function DiarioSfoglia({diary,DTYPE}){
       {voci.map((entry,i)=>{const meta=DTYPE[entry.type]||{e:"⭐",color:TH.muted};
         return(<div key={i} style={{display:"flex",gap:8,marginBottom:i<voci.length-1?14:0,position:"relative",alignItems:"flex-start"}}>
           <div style={{width:24,height:24,borderRadius:"50%",background:meta.color,display:"flex",alignItems:"center",justifyContent:"center",fontSize:FS.caption,flexShrink:0,zIndex:1,boxShadow:"0 0 0 3px white, 0 0 0 4px "+meta.color+"44"}}>{meta.e}</div>
-          <div style={{flex:1,paddingTop:2}}>
+          <div style={{flex:1,minWidth:0,paddingTop:2}}>
             <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text,lineHeight:1.3}}>{titoloDiario2650(entry)}</div>
-            {(c=>c?<div data-cpm="corpo2650" style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{c}</div>:null)(corpoDiario2650(entry))}
+            {(Array.isArray(entry.r3243)&&entry.r3243.length>0&&_g3243v())?null/* [giro 3243 grafica] volti e righe dicono gia' tutto: niente muro di nomi */:(c=>c?<div data-cpm="corpo2650" style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{c}</div>:null)(corpoDiario2650(entry))}
+            {Array.isArray(entry.r3243)&&entry.r3243.length>0&&_g3243v()&&<Card3243 persone={entry.r3243.map(x=>({n:x.n,tipo:x.t==="ex"?"ex":"compagno",club:x.club,id:x.c,anni:x.anni||1}))}/>}{/* [giro 3243 grafica] volti e stemmi */}
             {entry.foto&&typeof entry.foto==="string"&&entry.foto.indexOf("data:image/")===0&&<img data-cpm="foto882" src={entry.foto} alt="Foto della festa" style={{display:"block",width:"100%",maxWidth:240,aspectRatio:"4/3",objectFit:"cover",marginTop:6,border:"4px solid #fff",borderRadius:RAD.xs,boxShadow:"0 2px 8px rgba(0,0,0,0.25)"}}/>}{/* [giro 882] la foto della festa nello spogliatoio */}
             <div style={{fontSize:FS.caption,color:TH.faint,marginTop:3}}>Settimana {entry.week}</div>
           </div></div>);})}
@@ -452,6 +453,15 @@ const KO_NOME659={r16:"Ottavi di Finale",quarti:"Quarti di Finale",sf:"Semifinal
 if(typeof window!=="undefined"){window.__CPM_RIGA298=(p,st)=>rigaObiettivo298(p,st);window.__CPM_QUARTO659=quarto659;}
 /* [giro 904 · PO-594 punto 1, decisione PO sui dubbi 298/301] LA TESTATA DICE LA GIORNATA E LA SETTIMANA: «G. 25/34 · Sett. 28» (prima «Sett. 28/38»).
    Giornata = partite di lega giocate dal club in classifica · totale = 2×(squadre−1). Senza classifica resta solo «Sett. N». Rosso __CPM_NO_G904 = «Sett. N/38». */
+/* [giro 3235 · PO-3462, Antonio 27/12 dal telefono «Perché intervista pre partita così?»] L'INTERVISTA PRIMA DELLA PARTITA STA NELLA SALA STAMPA 3D.
+   Era l'unica rimasta fuori dall'elenco delle interviste con la scena (vittoria, pari, sconfitta, presentazione, settimanale): al suo posto il disegno
+   generico coi marchi finti. Ora stessa sala del dopo partita, di chi ospita (regola del giro 1360) e col logo della competizione; campo neutro = null.
+   Il rilancio non chiede piu' com'e' andata «oggi» prima di giocare. Rosso window.__CPM_NO_G3235. */
+const _g3235=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3235);
+function casa3235(player,md,opp){try{if(!_g3235()||!md)return undefined;
+  if((md.type==="cup"&&((player.cup&&player.cup.round)||1)>=4)||(md.type==="euro"&&player.euro&&player.euro.phase==="final"))return null;
+  const h=md.isHome===false?opp:player.club;if(!h)return undefined;
+  return {id:h.id||null,n:h.n||h.name||"",a:h.a||null,c:h.c||null,c2:h.c2||null,p:h.p||null,lg:h.lg||null,nat:h.nat||null,isU18:!!h.isU18};}catch(_e){return undefined;}}
 const _g1369=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1369);
 const _g1436=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1436);const _n1436=()=>_g1436()&&typeof window!=='undefined'&&(window.innerWidth||412)<400;const _b1436=()=>_g1436()&&typeof window!=='undefined'&&(window.innerHeight||900)<760;
 const _b1431=()=>typeof window!=='undefined'&&!window.__CPM_NO_G1431&&(window.innerHeight||900)<760;
@@ -1399,7 +1409,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     _pp912Ref.current={src:pl,out};return out;};
   const[lastSaved,setLastSaved]=useState(null);           // timestamp
   const[nationalCallupData,setNationalCallupData]=useState(null);
-  const[festa848,setFesta848]=useState(null);const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);/* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
+  const[festa848,setFesta848]=useState(null);const[ritScena3243,setRitScena3243]=useState(null);const[arrivo3244,setArrivo3244]=useState(null);/* [giro 3243 grafica] */const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);/* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
   const[retirementData,setRetirementData]=useState(null);
   const[currentMatchDerby,setCurrentMatchDerby]=useState(null);
   const[interviewModal,setInterviewModal]=useState(null); // {q, paper, opponent, matchCtx}
@@ -1794,7 +1804,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
        risposta si applicano subito, come prima: chiudere la finestra non li annulla. Rosso __CPM_NO_IV24. */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_IV24)&&interviewModal){
       const _m=interviewModal,_t0=_m.tot||{},_tot={m:(_t0.m||0)+(ef.m||0),p:(_t0.p||0)+(ef.p||0),t:(_t0.t||0)+(ef.t||0),f:(_t0.f||0)+(ef.f||0)};
-      if(_m.step!=="rilancio"){const _ril2888=(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly",(player.log||[]).filter(x=>typeof x==="string"&&x.indexOf("🎙️ [")===0),player.rilMem2888||[])/* [giro 1982] risposte recenti · [giro 2888] i rilanci recenti */ /* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */;if(_ril2888&&_ril2888.h2888!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2888))setPlayer(p=>({...p,rilMem2888:[...(p.rilMem2888||[]),_ril2888.h2888].slice(-12)}));setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:_ril2888,tot:_tot});return;}
+      if(_m.step!=="rilancio"){const _ril2888=(_m.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))?rilPres214(ans.tone,(player.club&&player.club.id)||"c"):rilancio24(ans.tone,((_m.q&&_m.q.q)||"")+((typeof window!=='undefined'&&window.__CPM_NO_RIL12)?"":"|"+(player.season||1)+"|"+(player.week||1)),_m.esito222||(campionatoNonIniziato1024(player)?{nonIniziato:true}:null),_m.matchCtx==="weekly"||(_m.matchCtx==="prematch"&&_g3235())/* [giro 3235] prima di giocare niente «cosa ti è piaciuto di te oggi» */,(player.log||[]).filter(x=>typeof x==="string"&&x.indexOf("🎙️ [")===0),player.rilMem2888||[])/* [giro 1982] risposte recenti · [giro 2888] i rilanci recenti */ /* [giro 1555] [giro 1024] [7.999.12 collaudo PO «seconda domanda sempre uguale»] il seme cambia a ogni partita */;if(_ril2888&&_ril2888.h2888!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G2888))setPlayer(p=>({...p,rilMem2888:[...(p.rilMem2888||[]),_ril2888.h2888].slice(-12)}));setInterviewModal({..._m,step:"rilancio",tone1:ans.tone,q0:_m.q,q:_ril2888,tot:_tot});return;}
       setInterviewModal({..._m,step:"esito",tone2:ans.tone,tot:_tot});return;
     }
     setInterviewFeedback({tone:ans.tone,label:toneLabel,ef});
@@ -2453,6 +2463,7 @@ const getThisWeekMatchday=()=>{
      comunque dopo 10 s: 5 compagni su 12 si vedevano con la testa del pacchetto, uguale per tutti. Ora i volti si mettono in fila appena si apre
      il percorso d'apertura della stagione, mentre si legge la scheda (preparaTeste502, le stesse fette piccole del prepartita). Nessun volto
      cambia: solo quando e' pronto. Rosso window.__CPM_NO_G2228. */
+  const [parte3342,setParte3342]=useState(false);/* [giro 3342] il pullman e' in partenza per il ritiro */
   const nomiRitiro2228=()=>{try{let ros=[];try{ros=generateTeamRoster(player.club,player.season||1)||[];}catch(_e){}try{if(typeof disponibili919==="function")ros=disponibili919(ros,player)||ros;}catch(_e){}/* [PO-1119] la foto di squadra del ritiro non mette un compagno infortunato (stessa lista dei rigori e della serata, giro 918); rosso __CPM_NO_G919 */const io=String(player.name||"");
       return {eroe:io||"eroe",mister:(player.coach&&player.coach.name)||"mister",compagni:ros.slice(0,12).map(x=>x&&x.name).filter(n=>n&&n!==io).slice(0,10)};}catch(_e){return null;}};
   const _teste2907=N=>{const L=[N.eroe].concat(N.compagni,[aspettoFigurina225(N.mister,'mister')]);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2907))for(let k=0;k<_NV968;k++)L.push('tifoso968/'+k);try{window.__CPM_RIT2907=L.length;}catch(_e){}return L;};
@@ -2630,7 +2641,7 @@ const getThisWeekMatchday=()=>{
         const _paper=NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)];
         pendingMisterDiscorsoRef.current=_disc; // mister talk deferred until conference closes
         if(_g183())setPlayer(p=>memIv183(p,_pq));
-        setInterviewModal({q:_pq,paper:_paper,opponent:opp.n,matchCtx:"prematch"});
+        setInterviewModal({q:_pq,paper:_paper,opponent:opp.n,matchCtx:"prematch",casa1360:casa3235(player,md,opp),comp1360:(_g3235()&&typeof compIntervista1360==="function")?compIntervista1360(player,md.type==="cup"?"cup":md.type==="euro"?"euro_ko":md.type==="euro_group"?"euro_group":"career"):null/* [giro 3235] la sala di chi ospita */});
         _pressShown=true;
       }
     }
@@ -3535,7 +3546,7 @@ const getThisWeekMatchday=()=>{
       toast1666:(m,v)=>{notifQRef.current.push({msg:m,color:TH.primary,prio:false,wk:notifWkRef.current,iv247:true,...(v?{visto1667:true}:{})});setNotifPending(true);return notifWkRef.current;},/* [giro 1666] solo sonda: un avviso rimasto in coda per un'intervista *//* [giro 1664] accoda un avviso (guardiano testi-1664) */
       forceIv1660:(q)=>{try{setInterviewModal({q,paper:NEWSPAPERS[0],opponent:"FC Test",matchCtx:"weekly"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 1660] apre un'intervista con la domanda data (guardiano testi-1660) */
       forceIv183:(i,ctx,part)=>{try{const q=IV_FATTI183[i|0];if(!q)return "nessuna";setInterviewModal({q,paper:NEWSPAPERS[(i|0)%NEWSPAPERS.length],opponent:(part&&part.opp)||"FC Test",matchCtx:ctx||"win",partita24:part||{hs:2,as:1,casa:true,voto:7.9,gol:2},...(part&&part.casa1360?{casa1360:part.casa1360}:{})/* [giro 2850] solo sonde: avversario e squadra di casa della foto */});return q.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 183] foto delle domande nuove sui fatti (solo sonde) */
-      forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,...(x1360&&x1360.notable?{notable:x1360.notable}:{})/* [giro 1577] solo banco: etichetta della partita */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
+      forceInterview:(ctx,fuori,x1360)=>{try{const iw=pickInterviewByCtx({...player,lastMatchCtx:ctx||"win"});setInterviewModal({...(x1360?{casa1360:x1360.casa,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,x1360.context||"league"):null}:{})/* [giro 1360] solo banco: chi ospita e competizione */,...(x1360&&x1360.notable?{notable:x1360.notable}:{})/* [giro 1577] solo banco: etichetta della partita */,q:iw.q,paper:(player.journalists||[])[0]||null,journalistId:((player.journalists||[])[0]||{}).id,opponent:"FC Test",matchCtx:ctx||"win",partita24:ctx==="prematch"?null/* [giro 3235] prima della partita nessun risultato */:(ctx||"win")==="loss"?{hs:0,as:2,casa:true,voto:5.5,gol:0}:(ctx==="draw")?{hs:1,as:1,casa:true,voto:6.5,gol:1}:{hs:2,as:1,casa:true,voto:7.5,gol:1},...(fuori?{partita24:{hs:2,as:1,casa:false,voto:7.5,gol:1}}:{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [7.43.0] collaudo mixed zone 3D */
       notify247:(m)=>{try{notify(m||"💪 +3 ⚡+14 ⭐+12");return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 19 PO-247] solo il guardiano toast-247 */
       apriIntro253:()=>{try{setAgentIntro({fee:agentHireFee(player),amb:null});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 24 PO-253] solo il guardiano procuratore-253: apre il primo incontro col procuratore */
       apriNC243:()=>{try{const q=player.nationsCupQueue;if(!q||!q.active||q.done)return "no-nc";startNationsCupMatch();return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 19 PO-243] solo il guardiano intervista-231 (braccio Nazionale) */
@@ -4577,7 +4588,10 @@ const getThisWeekMatchday=()=>{
   ];
   /* la saga VISIBILE questa settimana: quella gia' in corso col suo episodio maturo, altrimenti la
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
-  try{partenzeSet878(partenze878(player));}catch(_e){}try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
+  try{partenzeSet878(partenze878(player));}catch(_e){}
+  useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
+    setPlayer(p=>applica3244(p,q));if(q.arrivo){if(_g3243v()){setArrivo3244(q.arrivo);return;}/* [giro 3243 grafica] l'arrivo si vede in faccia */const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
+  try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */
@@ -4922,6 +4936,9 @@ const getThisWeekMatchday=()=>{
     if(lf.stage==="genitore"&&quiet&&((sn*7+wk)%3)===0){const c=typeof cresce2575==='function'?cresce2575(p):null;if(c)return{st:"cresce",name:lf.name,e:c.e,t:c.t,d:c.d(lf.name||"La mamma"),c};}/* [25/12] prima, dopo la nascita, la vita privata taceva per tutta la carriera. Rosso __CPM_NO_G2575B */
     return null;
   }catch(_e){return null;}};
+  /* [giro 3273] mentre la scelta del matrimonio e' in Home, i volti degli invitati si preparano */
+  const noz3273=tab==="dashboard"&&screen!=="match"&&(()=>{try{const v=lifeView(player);return !!v&&v.st==="matrimonio";}catch(_e){return false;}})();
+  useEffect(()=>{if(!noz3273)return;try{window.__CPM_N3273=(window.__CPM_N3273|0)+1;}catch(_e){}/* testimone: la scelta e' in Home, anche col rosso */if(typeof scaldaNozze3273==='function')scaldaNozze3273(player);},[noz3273]);// eslint-disable-line
   // [7.29.0 ONDA 4 — §S5] IL PROCURATORE CON UNA FACCIA: la filosofia d'agenzia è una SCELTA con effetti
   //   reali — boutique: commissione 10%→8% (pochi assistiti, tanta cura) · global: le fasce sponsor si
   //   aprono 6 punti di popolarità prima. p.agentStyle lazy.
@@ -8523,10 +8540,26 @@ const getThisWeekMatchday=()=>{
   const _modo229=(resumeSnap,daStart)=>{if(!_g229())return;if(resumeSnap&&resumeSnap.v){soloHL166Ref.current=!!resumeSnap.s166;}else if(!daStart){soloHL166Ref.current=!!soloChiesta166Ref.current;}soloChiesta166Ref.current=false;};
   /* [giro 848 · PO-914] l'ultimo passo prima del campo per le tre porte della Nazionale: annuncio (e festa per prima chiamata ed
      Europeo/Mondiale) — mai sulla ripresa dopo il background. Le scelte stanno in convocazione848 (src/17). */
+  /* [giro 3243 · Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»] una pagina di diario per
+     ogni convocazione (mai per le gare successive dello stesso raduno) e, se non c'e' la scena grande, anche un avviso. Nessuno da
+     nominare = niente. Frasi e dati: convocati3243/frasi3243 (src/09). Rosso __CPM_NO_G3243. */
+  const racconta3243=(tipo,opp,grande)=>{try{const C=frasi3243(player,opp);if(!C.length)return;const testo=C.join(" ");
+    const sn=player.season||1,wk=player.week||1;
+    setPlayer(p=>{if((p.diary||[]).some(d=>d&&d.k3243===sn+"|"+wk))return p;
+      const r3243=_g3243v()?ritrovo3243(p).persone.map(x=>({n:x.n,t:x.tipo,club:x.club,c:x.id,anni:x.anni})):undefined;/* [giro 3243 grafica] volti e stemmi sulla pagina */
+      return{...p,diary:capDiary([...(p.diary||[]),{season:sn,week:wk,type:"story",e:"🤝",k3243:sn+"|"+wk,headline:"In Nazionale con te",body:testo,color:"#2563eb",...(r3243&&r3243.length?{r3243}:{})}])};});
+    if(!grande&&!(_g3243v()&&ritrovo3243(player).nuovi.length))avv3243Ref.current="🤝 "+C[0];/* [giro 3243 grafica] chi ritrovi per la prima volta ha la sua schermata *//* l'avviso porta una frase sola, il resto e' nel diario */}catch(_e){}};
+  /* la partita copre gli avvisi: questo aspetta che il giocatore ne sia uscito */
+  const avv3243Ref=useRef(null);
+  useEffect(()=>{if(screen==="match"||!avv3243Ref.current)return;const t=avv3243Ref.current;avv3243Ref.current=null;notify(t,TH.accent);},[screen]);// eslint-disable-line
   const _inCampo848=(tipo,opp,resumeSnap)=>{
     try{if(_g848()&&!(resumeSnap&&resumeSnap.v)){const r=convocazione848(player,{tipo,opp});
       try{if(typeof window!=='undefined')window.__CPM_ULT848={tipo,opp,r:r?(r.grande?"grande":"avviso"):"niente",chiavi:r&&r.chiavi||[]};}catch(_e){}
+      if(r)racconta3243(tipo,opp,!!r.grande);/* [giro 3243] chi del club e chi fra i vecchi compagni e' convocato con te */
+      const rit=(r&&_g3243v())?ritrovo3243(player):null;/* [giro 3243 grafica] la prima volta che ritrovi qualcuno in Nazionale */
+      if(rit&&rit.persone.length&&(r.grande||rit.nuovi.length)){const nomi=rit.persone.map(x=>x.n);setPlayer(p=>segnaRitrovo3243(p,nomi));}
       if(r&&r.grande){setFesta848({dati:r.dati,chiavi:r.chiavi});setScreen("convocazione848");return;}
+      if(rit&&rit.nuovi.length){const av=r.avviso;setRitScena3243({persone:rit.persone,poi:()=>{setScreen("match");if(av)setTimeout(()=>notify(av,TH.accent),50);}});setScreen("ritrovo3243");return;}
       if(r&&r.avviso)setTimeout(()=>notify(r.avviso,TH.accent),50);}}catch(_e){}
     setScreen("match");};
   const startNationalMatch=(resumeSnap=null,cu707=null)=>{/* [giro 707] cu707: dati della chiamata passati da startMatch (lo stato non e' ancora aggiornato) */
@@ -9401,6 +9434,8 @@ const getThisWeekMatchday=()=>{
     const chiudi848=(k)=>{const n=festa848.notte2804;if(n)setPlayer(p=>effetti2804(p,n,k));const ch=festa848.chiavi,dopo=festa848.dati&&festa848.dati.dopo,iv=festa848.iv;const poi=festa848.poi;setFesta848(null);if(poi){setPlayer(p=>segnaConvocazione848(p,ch));setScreen("dashboard");setTimeout(()=>{try{poi();}catch(_e){}},0);return;}/* [giro 2513] dopo la vigilia della finale si riprende l'ingresso in campo */if(dopo){setScreen(dopo);setTab("dashboard");if(iv)setTimeout(()=>{try{iv();}catch(_e){}},0);return;}/* [giro 2464] la chiusura del torneo torna alla Home */setPlayer(p=>segnaConvocazione848(p,ch));setScreen("match");};
     return(/* [giro 848 PO-914] la festa della convocazione: una schermata sua, cosi' nessun'altra finestra la copre */
     <div style={{minHeight:"100vh",background:TH.bg}}>{festa848.notte2804&&festa848.inNotte2804?<Rete2569 onFine={()=>chiudi848(null)}><Notte2804 n={festa848.notte2804} player={player} onFine={k=>chiudi848(k)}/></Rete2569>:<Convocazione848 dati={festa848.notte2804?{...festa848.dati,scena2461:{...festa848.dati.scena2461,notte2804:1}}:festa848.dati} onChiudi={()=>{if(festa848.notte2804){setFesta848(f=>f?{...f,inNotte2804:true}:f);return;}chiudi848();}}/>}</div>);}
+  if(screen==="ritrovo3243"&&ritScena3243)return(/* [giro 3243 grafica] chi ritrovi in Nazionale, prima della partita */
+    <div style={{minHeight:"100vh",background:TH.bg}}><Ritrovo3243 player={player} persone={ritScena3243.persone} onChiudi={()=>{const poi=ritScena3243.poi;setRitScena3243(null);if(poi)poi();else setScreen("dashboard");}}/></div>);
   if(screen==="nationalCallup"&&nationalCallupData)return(
     <div style={{width:"100%"}}>
       <NationalCallupScreen data={nationalCallupData} onPlay={startNationalMatch}/>
@@ -9883,7 +9918,7 @@ const getThisWeekMatchday=()=>{
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
     DI2797.player=player;return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+";--v2940:radial-gradient(120% 420px at 50% 0,"+tinta2797(c.c)+"73,transparent 100%),"+TINTE.bg+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
-      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}{tab==="dashboard"&&_g3005()&&<Servizi3005/>}
+      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
       {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}{tab==="tu"&&<PrimaVisita3004 k="tu" player={player}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}{tab==="squadra"&&<PrimaVisita3004 k="squadra" player={player}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
@@ -9984,9 +10019,12 @@ const getThisWeekMatchday=()=>{
   const _filaProc984=_g984?!!(careerMomentModal||misterDiscorsoModal||interviewModal||interviewFeedback||showMatchPrompt||negoModal||titleCeleb||jerseyPickModal||transferOffer||refuseEvent||(openingWiz&&(player.week||1)===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_CODA23):_fila23;
   if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_FILA1130={careerMomentModal:!!careerMomentModal,misterDiscorsoModal:!!misterDiscorsoModal,interviewModal:!!interviewModal,interviewFeedback:!!interviewFeedback,showMatchPrompt:!!showMatchPrompt,negoModal:!!negoModal,titleCeleb:!!titleCeleb,jerseyPickModal:!!jerseyPickModal,transferOffer:!!transferOffer,refuseEvent:!!refuseEvent,openingWiz:!!openingWiz,weekLiveModal:!!weekLiveModal,monthlyReviewModal:!!monthlyReviewModal,nationsCupModal:!!nationsCupModal,salta163:salta163?salta163.fase||'?':null,ivCtx:interviewModal?interviewModal.matchCtx||'?':null,proc:_proc984,fila:_filaProc984};/* [giro 1130 PO-1361] testimone solo-collaudo: cosa tiene in coda il confronto del procuratore */
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
+  /* [giro 3243 grafica] l'arrivo dell'ex compagno aspetta che le altre finestre di inizio stagione siano chiuse */
+  const vedi3244=!!arrivo3244&&screen==="dashboard"&&_g3243v()&&!_fila23&&!(modaliN256>0&&modaleAperto256());
   return(
     <div className="cpm-career">
-      <Notif msg={((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
+      {vedi3244&&<Arrivo3244 player={player} a={arrivo3244} onChiudi={()=>setArrivo3244(null)}/>}{/* [giro 3243 grafica] l'ex compagno comprato dal club */}
+      <Notif msg={vedi3244?null/* [giro 3243 grafica] niente avvisi sopra l'arrivo */:((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
       {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
@@ -10386,7 +10424,7 @@ const getThisWeekMatchday=()=>{
 
       {/* == Sprint 15 — Interview Modal == */}
       {(typeof window!=='undefined'&&(window.__CPM_IVBLK231=interviewModal?[transferOffer&&'mercato',weekLiveModal&&'settimana',careerMomentModal&&'momento',monthlyReviewModal&&'mese'].filter(Boolean).join(','):null),null)}
-      {interviewModal&&!(salta163&&salta163.fase==="corsa"&&interviewModal.matchCtx==="weekly"&&!(typeof window!=='undefined'&&window.__CPM_NO_G194A))/* [giro 194] la risposta da sola non lampeggia a schermo */&&((typeof window!=='undefined'&&window.__CPM_NO_CODA23)||!((transferOffer&&!_ivPrimaOfferta483(interviewModal))/* [giro 483] l'intervista gia' in coda passa prima dell'offerta */||(weekLiveModal&&!_cerchio1130)||careerMomentModal||(monthlyReviewModal&&!_cerchio1130)||(!(typeof window!=='undefined'&&window.__CPM_NO_IV243)&&nationsCupModal)))&&(()=>{/* [7.999.49 parte A] l'intervista e' l'ultima della coda: risultato, momento, mister, poi i giornalisti *//* [24/09 POC] l'intervista aspetta che il procuratore/l'offerta abbiano finito: mai due finestre impilate. Rosso __CPM_NO_CODA23 */const _iv3d=["win","draw","loss"].includes(interviewModal.matchCtx||"")||(interviewModal.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))||(interviewModal.matchCtx==="weekly"&&typeof _g2048==="function"&&_g2048())/* [giro 2048 · PO-2275] la settimanale ha la sua scena: la zona mista */;/* [7.999.135 PO-214] la presentazione nella sala stampa del post partita *//* [7.48.1 collaudo PO «la scena 3D è completamente ricoperta dalle opzioni!»] con la mixed zone montata il modal diventa un BOTTOM-SHEET: card ancorata in basso (max 58vh, scroll interno) → la fascia alta resta libera per la scena 3D (che inquadra eroe+giornalista lassù); pre-partita/settimanali (senza 3D) restano centrati */
+      {interviewModal&&!(salta163&&salta163.fase==="corsa"&&interviewModal.matchCtx==="weekly"&&!(typeof window!=='undefined'&&window.__CPM_NO_G194A))/* [giro 194] la risposta da sola non lampeggia a schermo */&&((typeof window!=='undefined'&&window.__CPM_NO_CODA23)||!((transferOffer&&!_ivPrimaOfferta483(interviewModal))/* [giro 483] l'intervista gia' in coda passa prima dell'offerta */||(weekLiveModal&&!_cerchio1130)||careerMomentModal||(monthlyReviewModal&&!_cerchio1130)||(!(typeof window!=='undefined'&&window.__CPM_NO_IV243)&&nationsCupModal)))&&(()=>{/* [7.999.49 parte A] l'intervista e' l'ultima della coda: risultato, momento, mister, poi i giornalisti *//* [24/09 POC] l'intervista aspetta che il procuratore/l'offerta abbiano finito: mai due finestre impilate. Rosso __CPM_NO_CODA23 */const _iv3d=["win","draw","loss"].includes(interviewModal.matchCtx||"")||(interviewModal.matchCtx==="presentazione"&&!(typeof window!=="undefined"&&window.__CPM_NO_PRES214))||(interviewModal.matchCtx==="weekly"&&typeof _g2048==="function"&&_g2048())||(interviewModal.matchCtx==="prematch"&&_g3235())/* [giro 3235] *//* [giro 2048 · PO-2275] la settimanale ha la sua scena: la zona mista */;/* [7.999.135 PO-214] la presentazione nella sala stampa del post partita *//* [7.48.1 collaudo PO «la scena 3D è completamente ricoperta dalle opzioni!»] con la mixed zone montata il modal diventa un BOTTOM-SHEET: card ancorata in basso (max 58vh, scroll interno) → la fascia alta resta libera per la scena 3D (che inquadra eroe+giornalista lassù); pre-partita/settimanali (senza 3D) restano centrati */
     /* [7.302.0 collaudo PO «ci sono scritte erroneamente sovrapposte»] il modal viveva DENTRO `.cpm-scroll`,
        che porta `zoom:1.12` (fix zoom mobile): un ancestor con zoom diventa BLOCCO CONTENITORE dei
        discendenti `position:fixed` e apre un contesto di impilamento → su alcuni browser mobili le righe
@@ -10414,11 +10452,11 @@ const getThisWeekMatchday=()=>{
                   cioe' l'altezza che l'emoji da 20 px occupava con la sua riga: la testata non cresce. */}
               <Figurina tipo={giornalistaDonna(interviewModal.paper)?"giornalista_f":"giornalista"} chiave={interviewModal.paper?.name} larg={44} col={interviewModal.paper?.color||TH.primary}/>{/* [24/09 POC] figurina del giornalista piu' grande e intera (collaudo PO: il contorno non deve tagliare i volti) */}
               <div>
-                <div data-cpm="iv-occhiello-v2" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.goldText,textTransform:"uppercase",letterSpacing:"0.16em"}}>{interviewModal.step==="rilancio"?"Il giornalista incalza":interviewModal.step==="esito"?"Com\u0027è andata":interviewModal.matchCtx==="prematch"?"📰 Conferenza Stampa":interviewModal.matchCtx==="presentazione"?"🎙️ Conferenza stampa":"Intervista"}</div>
+                <div data-cpm="iv-occhiello-v2" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.goldText,textTransform:"uppercase",letterSpacing:"0.16em"}}>{interviewModal.step==="rilancio"?"Il giornalista incalza":interviewModal.step==="esito"?(_g3235()?"Intervista finita":"Com\u0027è andata")/* [giro 3235] prima di una partita «com'e' andata» si leggeva come il risultato */:interviewModal.matchCtx==="prematch"?"📰 Conferenza Stampa":interviewModal.matchCtx==="presentazione"?"🎙️ Conferenza stampa":"Intervista"}</div>
                 <div data-cpm="giornalista1577" style={{fontSize:FS.body,fontWeight:800,color:(_g1577()&&interviewModal.paper?.color)?legCol944(interviewModal.paper.color,TH.surface3):(interviewModal.paper?.color||TH.brandText)}}>{interviewModal.paper?.name||"Giornalista"}</div>
               </div>
               <div style={{marginLeft:"auto",display:"flex",flexDirection:"column",alignItems:"flex-end",gap:3}}>
-                {interviewModal.matchCtx&&!(via2549(2641)&&(interviewModal.matchCtx==="weekly"||/^(bigwin|bigloss)$/.test(interviewModal.notable||"")))/* [giro 2641 · PO-2868] «SETTIMANALE» non dice niente al giocatore; «VITTORIA» sopra «GRANDE VITTORIA» era lo stesso fatto due volte. Rosso __CPM_NO_G2641 */&&!(_iv3d&&interviewModal.partita24&&interviewModal.partita24.hs!=null&&interviewModal.matchCtx!=="prematch")&&<div style={{fontSize:FS.caption,padding:"3px 9px",borderRadius:RAD.xl,background:interviewModal.matchCtx==="win"?TH.bgGreen:interviewModal.matchCtx==="loss"?TH.bgRed:interviewModal.matchCtx==="prematch"?TH.bgBlue:TH.bgAmber,color:interviewModal.matchCtx==="win"?TH.txGreen:interviewModal.matchCtx==="loss"?TH.txRed:interviewModal.matchCtx==="prematch"?"#2563eb":TH.txAmber,fontWeight:700}}>{interviewModal.matchCtx==="win"?"VITTORIA":interviewModal.matchCtx==="loss"?"SCONFITTA":interviewModal.matchCtx==="draw"?"PAREGGIO":interviewModal.matchCtx==="prematch"?"PRE-PARTITA":interviewModal.matchCtx==="presentazione"?"PRESENTAZIONE":"SETTIMANALE"}</div>}
+                {interviewModal.matchCtx&&!(via2549(2641)&&(interviewModal.matchCtx==="weekly"||/^(bigwin|bigloss)$/.test(interviewModal.notable||"")))/* [giro 2641 · PO-2868] «SETTIMANALE» non dice niente al giocatore; «VITTORIA» sopra «GRANDE VITTORIA» era lo stesso fatto due volte. Rosso __CPM_NO_G2641 */&&!(_iv3d&&interviewModal.partita24&&interviewModal.partita24.hs!=null&&interviewModal.matchCtx!=="prematch")&&<div style={{fontSize:FS.caption,padding:"3px 9px",borderRadius:RAD.xl,background:interviewModal.matchCtx==="win"?TH.bgGreen:interviewModal.matchCtx==="loss"?TH.bgRed:interviewModal.matchCtx==="prematch"?TH.bgBlue:TH.bgAmber,color:interviewModal.matchCtx==="win"?TH.txGreen:interviewModal.matchCtx==="loss"?TH.txRed:interviewModal.matchCtx==="prematch"?(_g3235()?TH.txBlue:"#2563eb")/* [giro 3235] blu leggibile sul fondo scuro */:TH.txAmber,fontWeight:700}}>{interviewModal.matchCtx==="win"?"VITTORIA":interviewModal.matchCtx==="loss"?"SCONFITTA":interviewModal.matchCtx==="draw"?"PAREGGIO":interviewModal.matchCtx==="prematch"?"PRE-PARTITA":interviewModal.matchCtx==="presentazione"?"PRESENTAZIONE":"SETTIMANALE"}</div>}
                 {interviewModal.notable&&<div style={{fontSize:FS.caption,padding:"2px 7px",borderRadius:RAD.xl,background:TH.bgAmber,color:TH.txAmber,fontWeight:700}}>{interviewModal.notable==="hattrick"?((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"⚽ HAT-TRICK":"⚽ TRIPLETTA"):interviewModal.notable==="bigwin"?((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"🏆 BIG WIN":"🏆 GRANDE VITTORIA"):((typeof window!=="undefined"&&window.__CPM_NO_G1577)?"💢 BIG LOSS":"💢 SCONFITTA PESANTE")}</div>}
               </div>
             </div>
@@ -10446,7 +10484,7 @@ const getThisWeekMatchday=()=>{
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",borderBottom:"2px solid "+TH.text,paddingBottom:4,marginBottom:8}}>
                     <span style={{fontSize:FS.subhead,fontWeight:FW.black,color:TH.text,letterSpacing:.3}}>{testata}</span>
                     {!via2549(2641)&&<span className="cpm-num" style={{fontSize:FS.caption,color:TH.muted}}>St. {player.season||1} · Sett. {player.week||1}</span>}</div>
-                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:3,fontWeight:_W1380}}>Domani in edicola{pt&&pt.hs!=null?(" · "+(((interviewModal&&interviewModal.club)||player.club)?.a||((interviewModal&&interviewModal.club)||player.club)?.n||"")+" "+pt.hs+"-"+pt.as+" "+(interviewModal.opponent||"")):""}</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,marginBottom:3,fontWeight:_W1380}}>{interviewModal.matchCtx==="prematch"&&_g3235()?"In prima pagina":"Domani in edicola"}{pt&&pt.hs!=null?(" · "+(((interviewModal&&interviewModal.club)||player.club)?.a||((interviewModal&&interviewModal.club)||player.club)?.n||"")+" "+pt.hs+"-"+pt.as+" "+(interviewModal.opponent||"")):""}</div>
                   <div style={{fontSize:FS.title,fontWeight:FW.black,color:TH.text,lineHeight:1.2,textWrap:"balance",marginBottom:4}}>{pp.titolo}</div>
                   <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.5}}>{pp.sotto}</div>
                   {!via2549(2641)&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:6}}>di {interviewModal.paper?.name||"la redazione"}</div>}{/* [giro 2641] il giornalista e' gia' in testa alla finestra */}
@@ -10963,7 +11001,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{player.club?.n||"–"} · S.{player.season||1}</div>
               </div>
               {/* Offer summary */}
-              <div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
+              {!(step==="refused"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3205))&&(<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Proposta del club</div>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                   <div>
@@ -10973,7 +11011,7 @@ const getThisWeekMatchday=()=>{
                   </div>
                   <div style={{fontSize:FS.title,fontWeight:900,color:TH.txGreen}}>✔</div>
                 </div>
-              </div>
+              </div>)}{/* [giro 3205 · PO-3432] quando il club rifiuta, il riquadro con la cifra non si mostra: contraddiceva il rifiuto. Rosso __CPM_NO_G3205 */}
 
               {step==="choose"&&(
                 <div>
@@ -11135,7 +11173,7 @@ const getThisWeekMatchday=()=>{
           return _mv;})();
         const _ecNW=nomeEC1665(_euW?.competition)||"Coppa Europea";
         return(
-        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+        <Modal open dismissable={false} width={430} quadro={quadro3088(k,player,{acquisto:k==="mercato"?((_mov3088.find(m=>m.inN)||{}).inN||null):null,parte3342:k==="ritiro"&&_g3342()?(()=>{const pl=ritiroPlan(player);return{parti:parte3342,luogo:pl.loc.n,giorni:pl.days,nomi:nomiRitiro2228(),stadio:(()=>{try{return stadiumConfigFor(player.club).name||"";}catch(_e){return "";}})(),onFine:()=>{setParte3342(false);setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}};})():null})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
             {/* [giro 1536 · PO-1763] col testo al 200% un passo della settimana d'apertura (mercato: arrivi e partenze) e' piu' alto dello
                schermo e il tasto per andare avanti stava in fondo alla finestra, da scorrere: ora il gruppo dei tasti del passo resta attaccato
                al fondo della finestra (sticky), col testo normale non si muove. Le scelte che SONO il contenuto (estate, conferenza) scorrono.
@@ -11161,7 +11199,7 @@ const getThisWeekMatchday=()=>{
             {k==="ritiro"&&(()=>{const _pl=ritiroPlan(player);return(<div>
               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.5,marginBottom:8}}>{!via2549(2557)&&_pl.loc.e+" "}La società ha scelto: <strong style={{color:TH.text}}>{_pl.days} giorni a {_pl.loc.n}</strong> ({_pl.loc.clima}). {via2549(2557)?"Preparazione decisa dallo staff, gerarchie del mister, amichevoli.":<>Il pullman parte per il <strong>ritiro pre-campionato</strong>: preparazione decisa dallo staff, gerarchie del mister, amichevoli. Tu pensa a farti trovare pronto.</>}</div>
               <div data-azione1536="1" style={{display:"flex",gap:8}}>
-                <Btn v="primary" fw onClick={()=>{setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
+                <Btn v="primary" fw onClick={()=>{if(_g3342()&&window.__CPM_G1020&&window.__CPM_G1020.pronta&&document.querySelector('[data-cpm="pullman1020"]')){setParte3342(true);return;}/* [giro 3342] la scena e' gia' li': il foglio si toglie e il pullman parte */setOpeningWiz(false);riprendi2389Ref.current=true;setRitiroEvent({beat:0});}}>🚌 Parti per il ritiro</Btn>
                 <Btn v="ghost" onClick={()=>doRitiro2(null)} style={{flexShrink:0}}>Salta il racconto</Btn>
               </div>
               <div style={{fontSize:FS.caption,color:TH.faint,marginTop:6}}>Anche saltando, ritiro e amichevoli si giocano lo stesso: perdi solo il racconto (e la tua scelta di atteggiamento).</div>
@@ -11188,6 +11226,7 @@ const getThisWeekMatchday=()=>{
                     <span style={{marginLeft:"auto",color:TH.muted,fontSize:FS.caption}}>{mm.outN?`saluta ${mm.outN} 👋`:""}</span>
                   </div>))}
                   <div style={{fontSize:FS.caption,color:TH.faint,marginTop:4}}>Chi arriva prende il posto di chi parte — stretta di mano e benvenuto nello spogliatoio.</div>
+                  {ex3244(player).map(a=>_g3243v()?<div key={a.nome} data-cpm="ex3244"><Card3243 persone={[{n:a.nome,club:a.insieme,c:null}]} testo={testo3244(a).corpo}/></div>:<div key={a.nome} data-cpm="ex3244" style={{fontSize:FS.small,color:TH.text,lineHeight:1.4,marginTop:6}}>🤝 {testo3244(a).corpo}</div>)}
                 </div>):(<div style={{marginBottom:9,fontSize:FS.caption,color:TH.muted}}>Mercato tranquillo: il club conferma il <strong>blocco squadra</strong> della scorsa stagione — lo spogliatoio riparte compatto.</div>)}
                 <Btn data-azione1536="1" v="primary" fw onClick={()=>setPlayer(p=>({...p,mercatoSeen:p.season||1}))}>{_mv.length>0?"Benvenuti ai nuovi →":"Avanti tutta →"}</Btn>
               </div>);})()}
@@ -11690,7 +11729,7 @@ const getThisWeekMatchday=()=>{
               const voci=[...mh.map((m,i)=>({k:((m.season||sn)*100+(m.week||0))*10+1,id:"m"+i,m})),...(st.scelte||[]).map((c,i)=>({k:((c.s||sn)*100+(c.w||0))*10+2,id:"c"+i,c}))].sort((a,b)=>a.k-b.k).slice(-4).reverse();
               const _cc=(player.club&&player.club.c)||TH.primary;
               const adesso=(scena163&&_g2120())?"⏸ In pausa per una scena":showMatchPrompt?("⚽ In campo contro "+(showMatchPrompt.opponentName||"l'avversario")):coachDecision?"📋 Il mister fa la formazione":weekLiveModal?"📅 Settimana in corso: una scelta da fare":(!player.weekLived?"🏃 Allenamenti della settimana":"➡️ Passo alla settimana dopo");
-              const esito=(m)=>m.won?["V","#4ade80"]:m.drew?["P","#e5e7eb"]:["S","#fca5a5"];
+              const esito=(m)=>m.won?["V","#4ade80"]:m.drew?[PARI3410,"#e5e7eb"]:["S","#fca5a5"];
               return(<div data-cpm="salta1013-corsa" data-g1013="corsa" style={{display:"flex",flexDirection:"column",gap:SP.sm,padding:12,borderRadius:RAD.md,background:TH.card,border:"1px solid "+TH.cardBorder}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm}}>
                   <span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.2,textTransform:"uppercase",color:TINTE.sec}}>⏩ Scorro le settimane</span>
@@ -11774,8 +11813,13 @@ const getThisWeekMatchday=()=>{
         const comp=_naz35?(md.competition||"Amichevole Internazionale"):md.type==="euro_group"||md.type==="euro"?"Coppa Europea":md.type==="cup"?"Coppa Nazionale":(player.club?.lg||"Campionato");
         const st=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);
         const _viva371=classificaViva371(st,me.id,me.n);/* [giro 371 · PO-420] alla 1ª giornata nessuna posizione: c'e' il pronostico */
-        const myPos=(_naz35||!_viva371)?-1:st.findIndex(t=>t.id===me.id||(t.n||t.name)===me.n);
-        const oppPos=(_naz35||!_viva371)?-1:st.findIndex(t=>t.id===opp.id||(t.n||t.name)===opp.n);
+        /* [giro 3232 · PO-3459, Antonio 27/12 «nella Coppa europea non ha senso la classifica di campionato»] in coppa niente classifica, record e forma del
+           campionato. Eliminazione diretta: niente. Girone europeo: posizione e V/P/S del girone (euroGroupTable), per tutte e due, dopo la
+           prima giornata; l'ordine dei risultati dell'avversario nel girone non e' salvato, quindi niente quadratini. Rosso __CPM_NO_G3232 = com'era. */
+        const _coppa=!_naz35&&!(typeof window!=="undefined"&&window.__CPM_NO_G3232)&&(md.type==="cup"||md.type==="euro"||md.type==="euro_group");
+        const _gir=(_coppa&&md.type==="euro_group"&&((player.euro&&player.euro.groupResults)||[]).length)?euroGroupTable(player.euro,player.club||{}):null;
+        const myPos=_gir?_gir.findIndex(r=>r.isPlayer):(_naz35||_coppa||!_viva371)?-1:st.findIndex(t=>t.id===me.id||(t.n||t.name)===me.n);
+        const oppPos=_gir?_gir.findIndex(r=>!r.isPlayer&&(r.fullName===opp.n||r.fullName===md.opponentName)):(_naz35||_coppa||!_viva371)?-1:st.findIndex(t=>t.id===opp.id||(t.n||t.name)===opp.n);
         const cs=getContinuaState();
         const lab=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:TH.muted}}>{t}</div>;
         const lab2=(t)=><div style={{fontSize:FS.caption,fontWeight:FW.semibold,color:TH.muted,whiteSpace:"nowrap"}}>{t}</div>;
@@ -11792,7 +11836,7 @@ const getThisWeekMatchday=()=>{
           const _giu=(_fo!=null&&_fm!=null)?(_fo-_fm>=8?"più forte":_fm-_fo>=8?"più debole":"alla pari"):null;
           let _imp=null;const _der=_naz35?null:isDerby(player.club?.id,opp.id||md.opponentId);
           if(_der)_imp=`${_der.e} ${_der.name}`;
-          else if(myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
+          else if(!_coppa&&myPos>=0&&oppPos>=0&&st.length>0){const pp=myPos+1,op=oppPos+1;
             if(pp<=3&&op<=3)_imp="⚔️ Scontro al vertice";else if(pp>=st.length-2&&op>=st.length-2&&!(typeof window!=="undefined"&&window.__CPM_NO_G2065))_imp="🆘 Scontro salvezza";/* [giro 2065] tutte e due in zona retrocessione: era «Avversario in zona retrocessione» con la tua squadra ultima. Rosso __CPM_NO_G2065 */else if(op<=3)_imp=(op===1||(typeof window!=="undefined"&&window.__CPM_NO_GBUG2))?"🏆 Sfida alla capolista":"🏆 Sfida a una delle prime tre";/* [giro bug-ovunque] la 3ª in classifica non e' la capolista */else if(op>=st.length-2)_imp=(typeof window!=="undefined"&&window.__CPM_NO_G106D)?"⚠️ Zona retrocessione":"⚠️ Avversario in zona retrocessione";/* [giro 106 D] la frase parla dell'AVVERSARIO (op = sua posizione): da sola finiva sotto la colonna del club del giocatore. Rosso __CPM_NO_G106D */else if(Math.abs(pp-op)<=2)_imp="🎯 Scontro diretto";}
           if(!_imp&&!_viva371&&!_naz35)_imp=pronostico371(_fm,_fo,home);/* [giro 371 · PO-420] */
           const _h2h=(player.matchHistory||[]).filter(m=>m&&m.opponent===(opp.n||md.opponentName));
@@ -11801,7 +11845,7 @@ const getThisWeekMatchday=()=>{
           /* [giro 834 · PO-727] la forma dell'avversario: le ultime (fino a 5) di campionato VERE salvate nella sua riga di classifica (f239, src/09); null se il salvataggio non le copre */
           const _g834=!(typeof window!=="undefined"&&window.__CPM_NO_G834);
           const _f834=(_g834&&!_naz35&&!_nz131&&oppPos>=0&&typeof forma239==="function")?(()=>{const f=forma239(st[oppPos]);return f?f.map(x=>({won:x==="W",drew:x==="D"})):null;})():null;
-          const _h834=_g834&&(!!_f834||(!md._g131&&!_am133&&(player.matchHistory||[]).length>0));
+          const _h834=_g834&&!_coppa&&(!!_f834||(!md._g131&&!_am133&&(player.matchHistory||[]).length>0));
           /* [giro 1936 · PO-2163] a 360x640 col testo grande la riga «Avvia Stagione / Simula» della prima settimana finiva per 58 px sotto la
              striscia in basso: alla prima occhiata si vedeva mezzo tasto. Sugli schermi bassi (altezza <= 700) la card stringe margini, stemmi
              e nomi quanto basta perche' il comando principale stia tutto a vista. Rosso __CPM_NO_G1936 = com'era. */
@@ -11811,12 +11855,12 @@ const getThisWeekMatchday=()=>{
             {(()=>{const _tn=t.n||t.name||"";const _pl=Math.max(0,..._tn.split(/\s+/).map(w=>w.length));const _no=typeof window!=="undefined"&&!!window.__CPM_NO_G106A;
               /* [giro 106 A] «FC WOLVERHAMPTO / N»: overflowWrap anywhere spezzava la parola a 360 px. Va a capo solo fra parole; la parola piu' lunga decide il gradino (>=13 lettere 13 px, >=11 15 px) */
               return <span data-cpm="squadra-nome106" style={{...fsTV(_no?FS.subhead:((_pl>=13||_b1936)?FS.body:_pl>=11?FS.bodyLg:FS.subhead),FW.bold),...(_b1936?{lineHeight:1.1}:{}),textTransform:"uppercase",letterSpacing:"0.04em",textAlign:"center",overflowWrap:_no?"anywhere":"normal",maxWidth:"100%"}}>{_tn}</span>;})()}
-            {_ch2753?null:_g834?<div data-cpm="forma834" data-chi834={_io(t)?"mia":"avv"} style={{minHeight:_h834?18:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{_io(t)?(!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null):(_f834?<FormaV2 lista={_f834} vps/>:null)}</div>
-            :(_io(t)&&!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null)}{/* [giro 131] la forma e' quella del CLUB: sotto la Nazionale non va · [giro 834 · PO-727] l'avversario ha la sua (forma239 della classifica) in un posto di altezza fissa, cosi' le due «ª in classifica» stanno alla stessa altezza; rosso __CPM_NO_G834 */}
-            {pos>=0&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85)}}>{pos+1}ª in classifica</span>}
+            {_ch2753?null:_g834?<div data-cpm="forma834" data-chi834={_io(t)?"mia":"avv"} style={{minHeight:_h834?18:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{_coppa?null:_io(t)?(!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null):(_f834?<FormaV2 lista={_f834} vps/>:null)}</div>
+            :(_io(t)&&!_coppa&&!md._g131&&!_am133?<FormaV2 lista={player.matchHistory} vps/>:null)}{/* [giro 131] la forma e' quella del CLUB: sotto la Nazionale non va · [giro 834 · PO-727] l'avversario ha la sua (forma239 della classifica) in un posto di altezza fissa, cosi' le due «ª in classifica» stanno alla stessa altezza; rosso __CPM_NO_G834 */}
+            {pos>=0&&<span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85)}}>{pos+1}ª {_gir?"nel girone":"in classifica"}</span>}
             {(()=>{/* [giro 1009 · PO-555] il record della stagione di campionato (V-P-S) dalla riga di classifica: quella che la classifica stessa mostra, quindi i due numeri non possono divergere. Rosso __CPM_NO_G1009 = senza. */
-              const _r=(pos>=0&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009))?st[pos]:null;if(!_r||!((_r.played|0)>0))return null;
-              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:_fil?"normal":"nowrap",textAlign:_fil?"center":undefined}}>{_fil?(_r.wins|0)+(_r.wins===1?" vinta · ":" vinte · ")+(_r.draws|0)+" pari · "+(_r.losses|0)+(_r.losses===1?" persa":" perse"):"Stagione "+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
+              const _g=_gir&&pos>=0?_gir[pos]:null;/* [giro 3232] nel girone il record e' quello del girone */const _r=_g?{wins:_g.w,draws:_g.d,losses:_g.l,played:_g.w+_g.d+_g.l}:(pos>=0&&!(typeof window!=="undefined"&&window.__CPM_NO_G1009))?st[pos]:null;if(!_r||!((_r.played|0)>0))return null;
+              return <span data-cpm="record1009" data-chi1009={_io(t)?"mia":"avv"} className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.semibold,color:_v(0.85),whiteSpace:_fil?"normal":"nowrap",textAlign:_fil?"center":undefined}}>{_fil?(_r.wins|0)+(_r.wins===1?" vinta · ":" vinte · ")+(_r.draws|0)+" pari · "+(_r.losses|0)+(_r.losses===1?" persa":" perse"):(_g?"Girone ":"Stagione ")+(_r.wins|0)+"V "+(_r.draws|0)+"P "+(_r.losses|0)+"S"}</span>;})()}
           </div>);
           /* [giro 200 · PO-448, rilievo del giro 198] da svincolato la partita del calendario e' del CLUB, non tua: la card lo dice in testa e
              con una riga. Le regole (Gioca/Simula e i loro motivi) restano quelle di sempre. Rosso __CPM_NO_G200 = la card di prima. */
@@ -13313,6 +13357,7 @@ const getThisWeekMatchday=()=>{
 
       </>)}
       {_fil&&_sotto2794()}
+      {_fil&&tab==="dashboard"&&_g3005()&&<Servizi3005/>}{/* [giro 3302] in fondo ad Adesso, dopo tutto (anche le righe «La tua settimana»…), una riga sola */}
       {/* CALENDAR  (BUG 4 — shows real scheduled matches) */}
       {_fil&&tab==="calendar"&&<Calendario2795 player={player} morta={m=>{try{return _isStaleMd(player,m);}catch(_e){return false;}}}/>}{/* [giro 2795 · PO-3023] */}
       {!_fil&&tab==="calendar"&&(

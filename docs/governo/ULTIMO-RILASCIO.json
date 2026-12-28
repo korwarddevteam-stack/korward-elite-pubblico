@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.771",
-  "precedente": "7.999.770",
-  "quando": "2026-12-27T11:21:51Z",
+  "versione": "7.999.791",
+  "precedente": "7.999.790",
+  "quando": "2026-12-28T13:30:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "giri 3142, 3184, 3190, 3200: il 3D non resta sgranato (definizione mai sotto 1,0, risalita a 30 fotogrammi al secondo); chi corre palla al piede ha il pallone che rotola a terra davanti ai piedi; ai bambini dell'ingresso si aspetta il modello prima di mostrarli; nella partita 2D sul telefono la parte bassa resta ferma",
+  "nota": "Nelle scene 3D i volti arrivano già pronti (1000 file, il sito cresce di 80 MB) e nessun personaggio ha più il viso predefinito (giri 3396-3397); dopo una finta persa l'eroe torna subito sul pallone e insegue, e dopo un contrasto vinto non resta più sul bordo dello schermo (giri 3420-3421); sui bambini applausi veri, maniche corte sopra il gomito e strisce nitide (giri 3408-3409, 3425-3426); sul cross da lontano l'eroe colpisce di testa quando il pallone arriva",
   "data": "2026-12-21T12:10:00Z"
 }

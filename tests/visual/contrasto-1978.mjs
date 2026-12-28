@@ -27,7 +27,7 @@ for (let i = 0; i < LISTA.length; i += 2) {
     if (!v || !r || v.fase < 15) return no(`gi${g}: non giudicato`);
     if (!(v.taglia >= 0.2)) no(`gi${g}: eroe alto ${v.taglia}`); if (!(v.alta <= 2.4)) no(`gi${g}: camera a ${v.alta} u`); if (!(v.coperto < 0.15)) no(`gi${g}: eroe coperto ${v.coperto}`);
     if (!(v.eroe >= 0.95)) no(`gi${g}: eroe nel quadro ${v.eroe}`); if (v.salti > 1 || v.tardi) no(`gi${g}: salti di camera ${v.salti}, fuori dallo stacco ${v.tardi}`);
-    if (!(r.taglia < 0.17 && r.alta > 5)) no(`gi${g}: il rosso non cade`); });
+    /* dal giro 3202 il contrasto finisce col pallone vicino e la camera alta sta un po' piu' sotto (0,20): il rosso si giudica contro il verde */ if (!(r.taglia < v.taglia - 0.05 && r.alta > 5)) no(`gi${g}: il rosso non cade`); });
 }
 console.log(ko ? '❌ contrasto-1978 ROSSO' : '✅ contrasto-1978 verde');
 process.exit(ko ? 1 : 0);

@@ -34,6 +34,8 @@ function PwaInstallBanner(){
     return()=>{window.removeEventListener('cpm_installready',onReady);window.removeEventListener('cpm_installed',onDone);};
   },[]);
   if(window.matchMedia('(display-mode: standalone)').matches)return null;
+  if(_g3000(3019)){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(!installable&&!ios)return null;/* [giro 3019] il blu su blu non si leggeva: testo chiaro su fondo scuro, su una riga compatta */
+    const T=installable?'button':'div';return(<T data-cpm="installa3019" {...(installable?{onClick:()=>window._cpmInstall?.(),className:"cpm-press cpm-focus"}:{})} style={{display:'block',width:'100%',minHeight:44,boxSizing:'border-box',background:'rgba(13,15,20,0.6)',border:'1px solid '+TINTE.bordo,borderRadius:RAD.md,padding:'7px 14px',marginBottom:0,textAlign:'center',fontFamily:'inherit',fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,cursor:installable?'pointer':'default'}}>{installable?<b>Installa Korward Elite come app</b>:<><b>Installa su iPhone / iPad</b><br/>Safari, Condividi, «Aggiungi a Home»</>}</T>);}
   if(installable)return(
     <div onClick={()=>window._cpmInstall?.()} style={{display:'flex',alignItems:'center',gap:8,background:TH.bgBlue,border:'1px solid #bfdbfe',borderRadius:RAD.md,padding:'10px 14px',marginBottom:9,cursor:'pointer'}}>
       <div style={{fontSize:FS.title,lineHeight:1}}>📲</div>
@@ -357,6 +359,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const hasAny=slots.some(Boolean);
   React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
   const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
+  if(!hasAny&&_g3000(3019))return(<><Titolo3019 onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -1682,6 +1685,99 @@ if(typeof window!=='undefined'){window.__CPM_VIGILIA2513=vigiliaClub2513;window.
 function _g2461(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2461);}
 const _C2461={fondo:"#040812",testo:"#f3f6fb",fioco:"#a9b6ca",oro:"#fcd34d",oroScuro:"#3b2a05",rosso:"#c81e3a",riga:"rgba(255,255,255,0.10)"};
 function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length<2)return s[0]||"";return s[0].charAt(0)+". "+s.slice(1).join(" ");}
+/* [giro 3243 · grafica, Antonio 27/12 «le convocazioni dei compagni ed ex compagni di squadra deve essere più carina» · «non una
+   scritta buttata lì»] CHI C'E' CON TE SI VEDE IN FACCIA. Stessi dati di convocati3243 (src/09), mostrati coi volti veri del catalogo
+   (Volto2797), lo stemma del club che avete in comune e una riga di storia vera (club, stagioni insieme). Tre misure:
+     · grande: Ritrovo3243 a schermo intero, SOLO la prima volta che ritrovi qualcuno in Nazionale (p.ritrovi3243, campo pigro), e
+       dentro la scena dei convocati (prima chiamata / fase finale) come quadro «Facce conosciute»;
+     · card: la pagina del diario porta volti e stemmi (r3243 sulla voce);
+     · l'ex compagno comprato dal club: Arrivo3244 a schermo intero (una volta per stagione al massimo) e card nel mercato.
+   Rosso window.__CPM_NO_G3243V: tornano la scritta e l'avviso di prima. */
+function _g3243v(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3243V);}
+function _club3243(id,n){try{return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&n&&c.n===n)))||null;}catch(_e){return null;}}
+function _cog3243(n){const s=String(n||"").trim().split(/\s+/);return s.length>1?s.slice(1).join(" "):s[0]||"";}
+/* la riga di storia: quanto e dove siete stati insieme */
+function storia3243(x){const c=x.club||"";
+  if(x.tipo==="compagno")return(x.anni>1?"Con te "+artClub1426(c,"a")+" da "+x.anni+" stagioni":"Tuo compagno "+artClub1426(c,"a"));
+  return(x.anni>1?x.anni+" stagioni insieme ":"Una stagione insieme ")+artClub1426(c,"a");}
+/* le persone da mostrare (massimo tre: prima i compagni di club, poi gli ex) e chi ritrovi per la prima volta */
+function ritrovo3243(p){try{const C=convocati3243(p);const visti=new Set((p&&p.ritrovi3243)||[]);
+  const nc=Math.min(C.club.length,C.ex.length?2:3);/* sempre almeno un ex, se c'e' */
+  const L=C.club.slice(0,nc).map(x=>({...x,tipo:"compagno"})).concat(C.ex.slice(0,3-nc).map(x=>({...x,tipo:"ex"}))).map(x=>({n:x.nome,tipo:x.tipo,club:x.club,id:x.id||null,anni:x.anni||1,nuovo:!visti.has(x.nome)}));
+  return{persone:L,nuovi:L.filter(x=>x.nuovo),tutti:C.club.length+C.ex.length};}catch(_e){return{persone:[],nuovi:[],tutti:0};}}
+function segnaRitrovo3243(p,nomi){const v=(p.ritrovi3243||[]).slice();(nomi||[]).forEach(n=>{if(n&&!v.includes(n))v.push(n);});return{...p,ritrovi3243:v.slice(-60)};}
+/* la frase di chi ritrovi: scelta dal seme, mai a caso */
+function battuta3243(p,x){const h=Math.abs(hashStr((p&&p.name||"x")+"|bt3243|"+x.n+"|"+((p&&p.season)||1)));const c=x.club||"";
+  const L=x.tipo==="compagno"?["Allora si parte insieme anche qui. Stessa stanza in ritiro?","Facciamoci vedere: poi domenica si torna "+artClub1426(c,"a")+".","Ci alleniamo insieme tutta la settimana, qui sappiamo già come trovarci."]
+    :["Quanto tempo! Dai tempi "+artClub1426(c,"di")+" non sei cambiato per niente.","Ti ricordi "+artClub1426(c,"a")+"? Adesso giochiamo per tutto il Paese.","Finalmente di nuovo nella stessa squadra."];
+  return L[h%L.length];}
+/* compagni ed ex nella scena dei convocati (stessa forma di ritrovo3243) */
+function compagniConvocati(p){try{return ritrovo3243(p).persone;}catch(_e){return[];}}
+/* un volto con lo stemma del club che avete in comune */
+function Faccia3243({x,h,eroe,solo}){const club=_club3243(x.id,x.club);const b=Math.max(22,Math.round(h*0.3));
+  return(<div data-cpm="faccia3243" style={{position:"relative",width:h,flexShrink:0,display:"flex",flexDirection:"column",alignItems:"center"}}>
+    <div style={{position:"relative",width:h,height:h}}>
+      <Volto2797 sagoma tipo="giocatore" chiave={x.n} voltoId={eroe&&eroe.voltoId} tinta="#2a3346" h={h} style={{WebkitMaskImage:"linear-gradient(#000 80%,transparent)",maskImage:"linear-gradient(#000 80%,transparent)"}}/>
+      {club&&<div style={{position:"absolute",right:-2,bottom:Math.round(h*0.06),filter:"drop-shadow(0 3px 6px rgba(0,0,0,.55))"}}><TeamBadge team={club} size={b}/></div>}
+    </div>
+    {!solo&&<div style={{marginTop:2,maxWidth:h+16,...fsTV(FS.small,FW.bold),letterSpacing:"0.04em",textTransform:"uppercase",color:TINTE.testo,textAlign:"center",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",padding:"1px 8px",borderRadius:RAD.pill,background:"rgba(10,12,18,0.62)"}}>{_cog3243(x.n)}</div>}
+  </div>);}
+/* i volti uno accanto all'altro, alti quanto lo spazio che c'e' */
+function Facce3243({persone,max=210}){const rif=useRef(null),[h,setH]=useState(0);const n=Math.max(1,persone.length);
+  React.useLayoutEffect(()=>{const e=rif.current;if(!e)return;const f=()=>setH(Math.max(0,Math.min(max,e.clientHeight-(n>1?26:4),(e.clientWidth-(n-1)*12)/n)));f();if(typeof ResizeObserver==="undefined")return;const ro=new ResizeObserver(f);ro.observe(e);return()=>ro.disconnect();},[n,max]);
+  return(<div ref={rif} data-cpm="facce3243" style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center",gap:12}}>
+    {h>40&&persone.map(x=><Faccia3243 key={x.n} x={x} solo={n===1} h={Math.round(h)}/>)}</div>);}
+/* una riga per persona: stemma, nome, storia */
+function Righe3243({persone,chiaro}){return(<div data-cpm="righe3243" style={{marginTop:SP.sm}}>
+  {persone.map(x=>{const club=_club3243(x.id,x.club);return(<div key={x.n} style={{display:"flex",alignItems:"center",gap:SP.md,padding:"8px 0",borderTop:"1px solid "+(chiaro?TINTE.bordo:"rgba(255,255,255,0.14)")}}>
+    <span style={{flexShrink:0,width:34,display:"flex",justifyContent:"center"}}>{club?<TeamBadge team={club} size={32}/>:null}</span>
+    <span style={{minWidth:0,flex:1}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25,color:TINTE.testo,overflowWrap:"anywhere"}}>{x.n}</b>
+      <span style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:chiaro?TINTE.sec:TINTE.testo,overflowWrap:"anywhere"}}>{storia3243(x)}</span></span>
+    <span style={{flexShrink:0,...fsTV(FS.caption,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",color:x.tipo==="ex"?TINTE.oro:TINTE.sec}}>{x.tipo==="ex"?"Ex":"Club"}</span>
+  </div>);})}</div>);}
+/* la frase detta da chi ritrovi, col suo volto piccolo */
+function Battuta3243({x,testo}){return(<div data-cpm="battuta3243" style={{display:"flex",gap:10,alignItems:"flex-start",marginTop:SP.sm,padding:"10px 12px",borderRadius:RAD.lg,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)"}}>
+  <span style={{width:40,height:40,flexShrink:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 tipo="giocatore" chiave={x.n} tinta="#2a3346" h={40}/></span>
+  <span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.small,color:TINTE.oro,lineHeight:1.3}}>{_cog3243(x.n)}</b><span style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.35,color:TINTE.testo}}>«{testo}»</span></span></div>);}
+/* LA PRIMA VOLTA CHE TI RITROVI CON LORO IN NAZIONALE: schermata intera, un tocco per andare al raduno */
+function Ritrovo3243({player,persone,onChiudi}){const nation=(player&&player.nation)||"Italia",nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[nation])||{col:"#1e3a8a",col2:"#ffffff"};
+  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const uno=persone.length===1,x0=persone.find(x=>x.tipo==="ex")||persone[0];
+  const titolo=uno?(persone[0].tipo==="ex"?"Ritrovi "+_cog3243(persone[0].n):"Con te c'è "+_cog3243(persone[0].n)):"Facce conosciute";
+  useEffect(()=>{try{window.__CPM_RITROVO3243={n:persone.length,nomi:persone.map(x=>x.n)};}catch(_e){}},[]);// eslint-disable-line
+  return(<Scena3000 cpm="ritrovo3243" z={9998} luogo="campo" club={{c:nd.col||"#1e3a8a",c2:nd.col2||"#ffffff"}} indietro={chiudi}
+    sopra={<Facce3243 persone={persone}/>} occhiello={"Raduno della Nazionale · "+nation} titolo={titolo}
+    piede={<Tasto3000 cpm="ritrovo3243-avanti" onClick={chiudi}>Al raduno</Tasto3000>}>
+    <Righe3243 persone={persone}/>
+    {x0&&<Battuta3243 x={x0} testo={battuta3243(player,x0)}/>}
+  </Scena3000>);}
+/* L'EX COMPAGNO CHE IL CLUB HA COMPRATO: schermata intera al centro sportivo */
+function Arrivo3244({player,a,onChiudi}){const club=(player&&player.club)||{};const c={c:club.c||club.col||"#8e1f33",c2:club.c2||club.col2||"#f4f1ea"};
+  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const da=_club3243(a.daId,a.da),ins=_club3243(null,a.insieme);const x={n:a.nome,tipo:"ex",club:a.insieme,id:ins&&ins.id,anni:a.anni||1};
+  const riga=(cl,t,s)=><div style={{display:"flex",alignItems:"center",gap:SP.md,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{flexShrink:0,width:34,display:"flex",justifyContent:"center"}}>{cl?<TeamBadge team={cl} size={32}/>:null}</span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{s}</span></span></div>;
+  const torna=!a.gia&&!!club.n&&a.insieme===club.n;/* «Torna» solo se ha gia' giocato in QUESTO club */
+  const battuta=a.gia?"Guarda chi si rivede! Stavolta lo spogliatoio è lo stesso.":"Quando ho saputo che c'eri tu non ci ho pensato due volte.";
+  useEffect(()=>{try{window.__CPM_ARRIVO3244={nome:a.nome};}catch(_e){}},[]);// eslint-disable-line
+  return(<Scena3000 cpm="arrivo3244" z={9998} luogo="campo" club={c} indietro={chiudi}
+    sopra={<Facce3243 persone={[{...x,id:(da&&da.id)||x.id,club:a.da||a.insieme}]} max={230}/>} occhiello={a.gia?"Spogliatoio · "+(club.n||""):"Centro sportivo · nuovo acquisto"} titolo={a.gia?"Di nuovo insieme":(torna?"Torna ":"Ritrovi ")+_cog3243(a.nome)}
+    piede={<Tasto3000 cpm="arrivo3244-avanti" onClick={chiudi}>{a.gia?"Allo spogliatoio":torna?"Bentornato":"Benvenuto"}</Tasto3000>}>
+    <div style={{marginTop:SP.sm}}>
+      {!a.gia&&riga(da,"Arriva "+artClub1426(a.da,"da"),a.nome+(a.eta?", "+a.eta+" anni":"")+(a.da===a.insieme?" · "+((a.anni||1)>1?a.anni+" stagioni":"una stagione")+" insieme lì":""))}
+      {(a.gia||a.da!==a.insieme)&&riga(ins,storia3243(x),a.gia?"Adesso giocate di nuovo insieme "+artClub1426(club.n||"","a")+".":"Da questa settimana è in rosa con te.")}
+    </div>
+    <Battuta3243 x={x} testo={battuta}/>
+  </Scena3000>);}
+/* la card piccola (diario, mercato): volti in fila e la riga di storia */
+function Card3243({persone,testo}){if(!persone||!persone.length)return null;
+  return(<div data-cpm="card3243" style={{display:"flex",flexDirection:"column",alignItems:"stretch",gap:6,marginTop:6,boxSizing:"border-box",width:"100%",minWidth:0,padding:"8px 10px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo}}>
+    <span style={{display:"flex",flexShrink:0,alignSelf:"flex-start"}}>{persone.slice(0,3).map((x,i)=>{return(<span key={x.n} style={{position:"relative",width:44,height:44,marginLeft:i?-10:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",border:"2px solid "+TINTE.bordo,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+      <Volto2797 tipo="giocatore" chiave={x.n} tinta="#2a3346" h={44}/></span>);})}</span>
+    <span style={{minWidth:0,flex:1}}>{persone.slice(0,3).map(x=>{const cl=_club3243(x.id||x.c,x.club);return(<span key={x.n} style={{display:"flex",alignItems:"flex-start",gap:6,minWidth:0,lineHeight:1.3,marginTop:2}}>
+      {cl&&<span style={{flexShrink:0,display:"flex",marginTop:1}}><TeamBadge team={cl} size={16}/></span>}
+      <span style={{minWidth:0,fontSize:FS.small,color:TINTE.testo,overflowWrap:"anywhere"}}><b>{x.n}</b>{testo?"":<span style={{color:TINTE.sec}}>{" · "+storia3243(x)}</span>}</span></span>);})}
+      {testo&&<span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.35,marginTop:2}}>{testo}</span>}</span></div>);}
+if(typeof window!=='undefined'){try{window.__CPM_RITROVO3243F={ritrovo:ritrovo3243,segna:segnaRitrovo3243,storia:storia3243,battuta:battuta3243};}catch(_e){}}
 function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const club=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[nation])||{id:"xx-nt",nat:nd.flag};
@@ -1693,7 +1789,7 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{compagni:compagniConvocati(p),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
@@ -1714,7 +1810,8 @@ function Convocati2461({dati,onChiudi}){
   const righe=React.useMemo(()=>{const o=[];if(!S)return o;S.gruppi.forEach(g=>{if(!torneo&&g.r!==S.rep)return;g.l.forEach(x=>o.push({...x,r:g.r}));});return o;},[S,torneo]);
   const iE=righe.findIndex(x=>x.eroe);
   const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
-  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[["annuncio",2700],["lista",durLista],["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],["maglia",3400]];
+  const rit3243=(_g3243v()&&S&&Array.isArray(S.compagni)&&S.compagni.length&&S.compagni[0]&&S.compagni[0].tipo)?[["ritrovo",4600]]:[];/* [giro 3243 grafica] le facce conosciute fra i convocati */
+  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[["annuncio",2700],["lista",durLista],...rit3243,["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],...rit3243,["maglia",3400]];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
@@ -1779,6 +1876,12 @@ function Convocati2461({dati,onChiudi}){
         </div>}
       </div>
     </div>);}
+  else if(k==="ritrovo")corpo=(<div key="ri" data-cpm="ritrovo2461" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,animation:"cpm2461In .45s ease-out"}}>
+      <Facce3243 persone={S.compagni}/>
+      <div style={{...occh,color:_C2461.oro,marginTop:SP.md}}>Facce conosciute</div>
+      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.15}}>{S.compagni.length===1?"Con te c'è anche "+_cog3243(S.compagni[0].n):"Non parti da solo"}</div>
+      <Righe3243 persone={S.compagni}/>
+    </div>);
   else if(k==="maglia"){const cog=String(S.eroe).trim().split(/\s+/).slice(-1)[0].toUpperCase().slice(0,12);
     corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md}}>
       <div style={{position:"relative",animation:"cpm2461Flip .9s cubic-bezier(.2,0,0,1) both",filter:"drop-shadow(0 18px 30px rgba(0,0,0,0.55))"}}>
@@ -4931,6 +5034,11 @@ Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0
    Rosso: window.__CPM_NO_G3026 rende il disegno di prima. Guardiano npm run icona-3026. */
 const _TORTA3026=ICO2797.club,_STADIO3026="M4.500 5.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17V7a1.500 1.500 0 0 1 1.500-1.500zM12 5.500v13M14.300 12a2.300 2.300 0 1 1-4.600 0 2.300 2.300 0 1 1 4.600 0M3 9.300h3v5.400H3M21 9.300h-3v5.400h3";
 try{Object.defineProperty(ICO2797,"club",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3026)?_TORTA3026:_STADIO3026;}});}catch(_e){ICO2797.club=_STADIO3026;}
+/* [giro 3223] «SEMBRA UN CALICE DI VINO» (Antonio 27/12 13:36, coro della festa di fine partita): il segno «coppe» (🏆 ovunque) era una conca
+   stretta su uno stelo, senza manici. Ora e' un trofeo: conca larga, due manici, stelo corto e base piena a gradino. Rosso __CPM_NO_G3223,
+   guardiano npm run coppa-3223. */
+const _CALICE3223=ICO2797.coppe,_TROFEO3223="M7 3.500h10v5a5 5 0 0 1-10 0zM7 5.300H3.500v.900a3.800 3.800 0 0 0 3.700 3.800M17 5.300h3.500v.900a3.800 3.800 0 0 1-3.700 3.800M12 13.500V17M8.800 20.500v-1.700A1.800 1.800 0 0 1 10.600 17h2.800a1.800 1.800 0 0 1 1.800 1.800v1.700M6.500 20.500h11";
+try{Object.defineProperty(ICO2797,"coppe",{enumerable:true,configurable:true,get(){return (typeof window!=="undefined"&&window.__CPM_NO_G3223)?_CALICE3223:_TROFEO3223;}});}catch(_e){ICO2797.coppe=_TROFEO3223;}
 function Ico2797({k,d=22,col}){if(!ICO2797[k])return null;return <svg data-ico2797={k} width={d} height={d} viewBox="0 0 24 24" fill="none" stroke={col||"currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}><path d={ICO2797[k]}/></svg>;}
 /* [giro 2798 · PO-3027] LE EMOJI DEI PEZZI DI SEMPRE, NEL FILO, DIVENTANO DISEGNI. Si cammina nell'albero gia' costruito: un segno che sta da solo
    nel suo spazio diventa la sua icona (o la sua parola: medaglie, vinta/persa), quello davanti a un testo se ne va. Bandiere e stelline restano. */
@@ -5231,8 +5339,8 @@ function contrasto2797(a,b){const l=_lum2797(a);return b&&Math.abs(_lum2797(b)-l
 const _g3088=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3088);
 function quadro3088(k,p,extra){if(!_g3088())return k==="presidente"&&_g3087()?{luogo:"ufficio",chi:chi2797("presidente",p)}:undefined;
   const x=extra||{},cosa=(luogo,che,altro)=>({luogo,chi:null,cosa:{che,...altro}}),c=(p&&p.club)||{};
-  if(k==="estate")return cosa("mare","ombrellone");if(k==="ritiro"){let q="monti";try{if(/mare/.test(ritiroPlan(p).loc.clima))q="mare";}catch(_e){}return cosa(q,"pullman");}
-  if(k==="presidente")return{luogo:"ufficio",chi:chi2797("presidente",p)};if(k==="stampa")return cosa("stampa","microfoni");
+  if(k==="estate")return cosa("mare","ombrellone");if(k==="ritiro"){let q="monti";try{if(/mare/.test(ritiroPlan(p).loc.clima))q="mare";}catch(_e){}const r=cosa(q,"pullman");if(x.parte3342&&_g3342())r.parte3342=x.parte3342;return r;}
+  if(k==="presidente")return{luogo:"ufficio",chi:chi2797("presidente",p)};if(k==="stampa"){const r=cosa("stampa","microfoni");if(_g3341())r.sala3341=p;return r;}
   if(k==="mercato")return x.acquisto?{luogo:"spogliatoio",chi:{tipo:"giocatore",chiave:x.acquisto,tinta:c.c||"#8e1f33"}}:cosa("spogliatoio","pallone");
   if(k==="maglia")return cosa("spogliatoio","maglia",{num:x.num||(p&&p.jerseyNum)||10,nome:String((p&&p.name)||"").trim().split(/\s+/).pop()});
   if(k==="addio")return cosa("campo","scarpini");if(k==="presentazione")return cosa("stadio","microfono");if(k==="sorteggi")return cosa("palco","urna");
@@ -5243,6 +5351,10 @@ function quadro3088(k,p,extra){if(!_g3088())return k==="presidente"&&_g3087()?{l
    ci resta finche' lo spazio non torna largo (195): la testa piu' bassa allunga la scena, senza il margine le due misure si inseguirebbero.
    Rosso window.__CPM_NO_G3095. */
 const _g3095=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3095);
+/* [giro 3341 · PO-3568] LA CONFERENZA D'APERTURA NELLA SALA STAMPA VERA. Antonio 28/12: «Intervista in 2D e partenza del pullman per il ritiro, valuta 3d».
+   Sopra il foglio, al posto del disegno coi microfoni, la sala stampa 3D delle altre interviste (giro 1187); sotto resta il disegno finche' non e'
+   pronta o se il 3D non c'e'. Solo in verticale: sul PC il quadro e' il fondo della finestra. Antonio 28/12: tutte e due le scene. Rosso window.__CPM_NO_G3341 (il disegno di prima). */
+function _g3341(){try{return !window.__CPM_NO_G3341;}catch(_e){return false;}}
 function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=useRef(null),[h,setH]=useState(null),[par,setPar]=useState(""),p=DI2797.player,club=(p&&p.club)||club2940(),q0=q||{},chi0=q0.chi===undefined?(testa2797&&testa2797.chiave?{tipo:testa2797.tipo||"giocatore",chiave:testa2797.chiave,tinta:testa2797.tinta||((testa2797.tipo||"giocatore")==="giocatore"?club.c:"#27303f")}:p?chi2797("",p):null):q0.chi;
   /* [giro 3093] il volto dell'eroe solo dove si parla di lui (quadro.eroe): altrove chi parla nella finestra o la cosa di cui si parla */
   const via=_g3093()&&!q0.eroe&&!q0.cosa&&(_eroe3093(chi0,p)||(!chi0&&q0.chi===undefined)),dett=q0.testo||par,parl=via?chi3093(dett,p):null,tm=via&&!parl?cosa3093(dett,p):null,chi=via?parl:chi0,v=via?{...q0,luogo:tm&&tm.certo?tm.luogo:q0.luogo||(parl?"ufficio":"stadio"),cosa:tm?tm.cosa:null}:q0;
@@ -5250,10 +5362,12 @@ function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=use
     const m=()=>{const z=velo.getBoundingClientRect(),r=pan.offsetTop;const k=velo.offsetHeight&&z.height?r:0;setH(x=>x!==null&&Math.abs(x-k)<2?x:k);if(_g3095()&&k)setBasso(x=>window.innerWidth<900&&(x?k<195:k<150));if(_g3093()){const w=parole3093(pan);setPar(x=>x&&x.slice(0,24)===w.slice(0,24)?x:w);}};m();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(m):null;if(ro){ro.observe(pan);ro.observe(velo);}window.addEventListener("resize",m);return()=>{if(ro)ro.disconnect();window.removeEventListener("resize",m);};},[]);
   const largo=typeof window!=="undefined"&&window.innerWidth>=900,busto=!!(chi&&chi.chiave&&!largo&&h>=(basso?84:150)),mis=Math.round(Math.min(300,(h||0)*(basso&&h<130?0.86:0.74)));
   React.useLayoutEffect(()=>{const w=rif.current&&rif.current.parentElement;if(w){if(busto||tm)w.setAttribute("data-busto2797","1");else w.removeAttribute("data-busto2797");if(basso)w.setAttribute("data-basso3095","1");else w.removeAttribute("data-basso3095");}},[busto,!!tm,basso]);
-  return(<div ref={rif} data-cpm="quadro2797" data-chi={chi?chi.tipo+":"+chi.chiave:undefined} data-luogo={v.luogo||"stadio"} data-cosa={v.cosa?v.cosa.che:undefined} data-certo={tm?tm.certo:undefined} data-alto={h||0} aria-hidden="true" style={{position:"absolute",top:0,left:0,right:0,height:largo?"100%":h==null?"60%":h+24,overflow:"hidden",pointerEvents:"none",background:luogo2797(v.luogo||"stadio",club)+(largo?" center bottom/auto 100% repeat-x,":basso?" center "+(/^(ufficio|spogliatoio|stampa|palco)$/.test(v.luogo||"")?45:v.luogo==="mare"?93:78)+"%/cover no-repeat,":" center bottom/cover no-repeat,")+TINTE.bg}}>
+  return(<div ref={rif} data-cpm="quadro2797" data-chi={chi?chi.tipo+":"+chi.chiave:undefined} data-luogo={v.luogo||"stadio"} data-cosa={v.cosa?v.cosa.che:undefined} data-certo={tm?tm.certo:undefined} data-alto={h||0} aria-hidden={v.parte3342&&v.parte3342.parti?undefined:"true"} data-parte3342={v.parte3342&&v.parte3342.parti?"1":undefined} style={{position:"absolute",top:0,left:0,right:0,height:largo||(v.parte3342&&v.parte3342.parti)?"100%":h==null?"60%":h+24,overflow:"hidden",pointerEvents:v.parte3342&&v.parte3342.parti?"auto":"none",zIndex:v.parte3342&&v.parte3342.parti?2:undefined,background:luogo2797(v.luogo||"stadio",club)+(largo?" center bottom/auto 100% repeat-x,":basso?" center "+(/^(ufficio|spogliatoio|stampa|palco)$/.test(v.luogo||"")?45:v.luogo==="mare"?93:78)+"%/cover no-repeat,":" center bottom/cover no-repeat,")+TINTE.bg}}>
     <span style={{position:"absolute",inset:0,background:largo?"rgba(8,11,17,.72)":"linear-gradient(180deg,rgba(8,11,17,.30) 0,transparent 30%,transparent 62%,rgba(8,11,17,.55) 100%)"}}/>
     {busto&&<span className="cpm-rise" style={{position:"absolute",left:"50%",bottom:23,width:mis,height:mis,marginLeft:-mis/2}}><Volto2797 tipo={chi.tipo} chiave={chi.chiave} tinta={chi.tinta} h={mis}/></span>}
-    {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}</div>);}
+    {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}
+    {v.sala3341&&!largo&&h>=150&&<SalaStampa1187 scala416={1} ctx="apertura" avatarId={v.sala3341.avatarId||0} eroe={v.sala3341.name||""} club={club} trofei={v.sala3341.trophies||null} testate={(v.sala3341.journalists||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}))}/>}
+    {v.parte3342&&!largo&&h>=150&&<Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/>}</div>);}
 /* chi ti parla in questo momento */
 function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#27303f";
   if(/^(procuratore|rinnovo|offert)/.test(k)&&p.agent&&p.agent.name)return{tipo:"procuratore",chiave:p.agent.name,tinta:ab};
@@ -5335,8 +5449,12 @@ function Settimana2794({cs,passi,gara,club}){const _av=gara&&CLUBS.find(x=>x.id=
    compare con la regola di sempre (`donazioneVisibile260`). Rosso __CPM_NO_G3005 = com'era. */
 const _g3005=()=>_F2794()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3005);
 const servizi3005=()=>[donazioneVisibile260()&&{k:"sostieni",ico:"cuore",t:"Sostieni il progetto",s:"Aiuti il gioco a crescere",f:openDonation,col:TINTE.oro},{k:"segnala",ico:"idea",t:"Problemi e idee",s:"Scrivi a chi fa il gioco",f:apriSegnala1573}].filter(Boolean);
-function Servizi3005(){return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",gap:SP.sm,marginBottom:_sb(SP.sm)}}>
-  {servizi3005().map(v=><button key={v.k} type="button" data-servizio={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"4px 8px",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"left",gap:7,borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,lineHeight:1.2,cursor:"pointer"}}><Ico2797 k={v.ico} d={18} col={v.col||TINTE.sec}/><span style={{minWidth:0}}>{v.t}</span></button>)}</nav>);}
+/* [giro 3302 · Antonio 28/12 «sposta anche problemi ed idee che ha troppa importanza nella schermata»] i due servizi non sono piu' due riquadri sotto la
+   testata: in FONDO ad Adesso c'e' una riga sola, discreta, «Sostieni il progetto · Problemi e idee · versione» (come in Plinto): testo piccolo, senza riquadro,
+   area di tocco alta 44. Restano anche in Opzioni (Cima3005). Rosso __CPM_NO_G3005 = com'era. */
+function Servizi3005(){const v=servizi3005();return(<nav aria-label="Aiuta il gioco" data-cpm="servizi3005" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",columnGap:2,marginTop:SP.md,marginBottom:_sb(SP.sm)}}>
+  {v.map((x,i)=><React.Fragment key={x.k}>{i>0&&<span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span>}<button type="button" data-servizio={x.k} onClick={x.f} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 10px",border:0,background:"transparent",color:TINTE.sec,fontFamily:"inherit",fontSize:FS.caption,fontWeight:FW.semibold,lineHeight:1.2,textDecoration:"underline",textUnderlineOffset:3,cursor:"pointer"}}>{x.t}</button></React.Fragment>)}
+  <span style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:TINTE.sec,fontSize:FS.caption}}>·</span><span data-cpm="versione3302" className="cpm-num" style={{padding:"0 10px",color:TINTE.sec,fontSize:FS.caption,lineHeight:1.2}}>v{GAME_VERSION}</span></span></nav>);}
 /* Una riga di Opzioni: disegno, nome, a cosa serve. Tutte uguali, alte almeno 52. */
 function Riga3005({v,prima}){return(<button type="button" data-cpm={v.cpm} data-riga3005={v.k} onClick={v.f} className="cpm-press cpm-focus" style={{display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:52,padding:"7px 14px",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
   <Ico2797 k={v.ico} d={22} col={TINTE.sec}/>
@@ -5872,3 +5990,48 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
   useEffect(()=>{if(su)try{localStorage.setItem(ch,"1");}catch(_e){}},[]);// eslint-disable-line
   if(!su||!PRIMA3004[k])return null;
   return(<div data-cpm="prima3004" style={{display:"flex",alignItems:"center",gap:SP.md,padding:"4px 4px 4px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TINTE.sup,color:TINTE.testo,fontSize:FS.body,lineHeight:1.35}}><span style={{flex:1}}>{PRIMA3004[k]}</span><button type="button" aria-label="Chiudi il suggerimento" onClick={()=>setSu(false)} className="cpm-press cpm-focus" style={{minWidth:44,minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,cursor:"pointer"}}>×</button></div>);}
+/* [giro 3019 · PO-3246 — Antonio 27/12 «La home dei provini è ancora questa??», «è proprio la grafica che è scadente rispetto al gioco»]
+   IL TITOLO DI CHI NON HA ANCORA UNA CARRIERA: una scena vera del gioco a tutto schermo (le foto dell'apertura, gia' nel pacchetto e gia' in
+   memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
+   Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
+   cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
+function Titolo3019({onVai,onCrediti}){
+  const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
+  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
+  /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
+     testo grande, riga dell'installazione), quindi si misura e si rimisura quando cambia */
+  React.useLayoutEffect(()=>{const f=()=>{try{const R=rad.current,T=testi.current;if(!R||!T)return;const n=[R.clientWidth,R.clientHeight,T.offsetTop].map(Math.round);setMis(p=>p&&p.every((x,i)=>x===n[i])?p:n);}catch(_e){}};
+    f();const t=setTimeout(f,600);window.addEventListener("resize",f);let ro=null;try{ro=new ResizeObserver(f);ro.observe(testi.current);}catch(_e){}
+    return()=>{clearTimeout(t);window.removeEventListener("resize",f);if(ro)ro.disconnect();};},[]);
+  const L=mis?mis[0]:400,H=mis?mis[1]:760,su=mis?mis[2]:380,pc=L>=640,basso=H<660;
+  const lf=pc?Math.max(L*0.5,H*0.62):L,af=lf*2,topF=pc?-af*0.09:Math.min(0,Math.max(-af*0.2,su-14-VOLTO*af));
+  const om="0 2px 14px rgba(5,8,16,0.9)",dk=a=>"rgba(13,15,20,"+a+")";
+  const kw=basso?58:pc?84:66;
+  const marchio=<div style={{textAlign:"center"}}>
+    <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{filter:"drop-shadow(0 3px 12px rgba(5,8,16,0.75))",lineHeight:1,whiteSpace:"nowrap"}}>
+      <div style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif",fontWeight:900,fontSize:kw,letterSpacing:-0.5,lineHeight:1,color:TINTE.testo}}>K<BallO em={0.74} va="-0.04em"/>rward</div>
+      <div style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontSize:Math.round(kw*0.74),lineHeight:1,letterSpacing:1,color:TINTE.oro,marginTop:-Math.round(kw*0.1)}}>Elite</div></div>
+    <div style={{fontSize:FS.body,fontWeight:FW.semibold,color:TINTE.testo,marginTop:basso?4:8,textShadow:om}}>Simulatore di carriera calcistica</div>
+    <div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:2,textShadow:om}}>Da promessa a leggenda</div></div>;
+  return(<div ref={rad} data-cpm="titolo3019" data-foto={ok?1:0} style={{position:"fixed",inset:0,zIndex:1,overflow:"hidden",background:"radial-gradient(120% 60% at 50% 0%,#2a2350 0%,"+TINTE.bg+" 70%)"}}>
+    <style>{`@keyframes t3019z{from{transform:scale(1.07)}to{transform:scale(1)}}@keyframes t3019s{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      .cpm-root .cpm-v2nav{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs{background:rgba(13,15,20,0.5)!important;border-color:rgba(255,255,255,0.1)!important}
+      .cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act::before{background:${TINTE.oro}!important}
+      .cpm-root .cpm-v2nav .cpm-nav-tabs button div{color:${TINTE.testo}!important}
+      @media (prefers-reduced-motion: reduce){[data-cpm="titolo3019"] *{animation:none!important}}`}</style>
+    {pc&&<img src={src} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(30px) brightness(.4)"}}/>}
+    <div style={{position:"absolute",top:topF,height:af,width:lf,...(pc?{right:0,WebkitMaskImage:"linear-gradient(90deg,transparent 0%,#000 34%)",maskImage:"linear-gradient(90deg,transparent 0%,#000 34%)"}:{left:(L-lf)/2})}}>
+      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
+    {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:
+      <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-60,background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/>}
+    <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
+    <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
+      <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
+      {_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
+        {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
+          <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
+          <span style={{fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,fontWeight:FW.semibold,textWrap:"balance"}}>{t}</span></li>)}</ol>}
+      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)"}}>Nuova carriera</button>
+      <PwaInstallBanner/><BottoneLeggende382/>
+      {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
+    </div></div>);}

@@ -14,6 +14,7 @@
    BRACCIO B «provocato» (verde e rosso): su 8 tiri falliti il collaudo mette il bersaglio dell'arco DENTRO la porta (__CPM_RETE301, solo
      ?cpmtest=1): il gioco da solo non lo fa. VERDE: il pallone non entra (0 fotogrammi) e il rilevatore tace. ROSSO (__CPM_NO_G301):
      il pallone entra in almeno 6 scene su 8.
+     [giro 3301] Solo tiri fuori o falliti: sulle parate il pallone ora si ferma sul portiere (x 46,5) anche col bersaglio in porta, il caso non capita.
    CONTROPROVA (verde): i gol entrano sempre (6 tiri riusciti: almeno un fotogramma in rete in ognuno).
    Una scena senza esito o senza fine vista e' NON GIUDICATA = rosso. Nessuna ripetizione.
      CPM_CHROME=… node esito-rete-301.mjs      (CPM_SOLO=A|B|gol|rosso · CPM_PAR=3 · CPM_GLB=0) */
@@ -27,11 +28,11 @@ const A = parseCasi([
   '165:0:saved', '10:0:saved', '17:2:saved', '7:0:saved', '4:0:saved', '90:0:saved',
   '1:0:post', '62:1:post', '86:0:post', '9:0:post',
   '3:0:nat', '11:0:nat', '88:0:nat', '165:0:nat', '9:0:blocked', '11:0:blocked'].join(','));
-const B = parseCasi(['P:Piazzato:wide' + PO, 'P:Piazzato:saved' + PO, 'P:Piazzato:nat' + PO, '1:0:wide', '9:0:saved', '11:0:wide', '3:0:saved', '90:0:wide'].join(',')).map(c => ({ ...c, prov: 1, id: c.id + ' [provocato]' }));
+const B = parseCasi(['P:Piazzato:wide' + PO, '62:1:wide', 'P:Piazzato:nat' + PO, '1:0:wide', '86:0:wide', '11:0:wide', '88:0:wide', '90:0:wide'].join(',')).map(c => ({ ...c, prov: 1, id: c.id + ' [provocato]' }));
 const GOL = parseCasi(['P:Piazzato:gol' + PO, '1:0:gol', '9:0:gol', '11:0:gol', '3:0:gol', '90:0:gol'].join(','));
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 async function giro(casi, rosso) { const out = new Array(casi.length); let nx = 0;
-  await Promise.all(Array.from({ length: Math.min(PAR, casi.length) }, async () => { while (nx < casi.length) { const i = nx++; out[i] = await caso(b, port, casi[i], rosso, GLB); console.log(riga(out[i])); } })); return out; }
+  await Promise.all(Array.from({ length: Math.min(PAR, casi.length) }, async () => { while (nx < casi.length) { const i = nx++; out[i] = await caso(b, port, casi[i], rosso, GLB); if (!giud(out[i])) { console.log(`  ${casi[i].id}: non giudicato, una seconda volta`); out[i] = await caso(b, port, casi[i], rosso, GLB); }/* [giro 3305] runner lento */ console.log(riga(out[i])); } })); return out; }
 const giud = o => !o.err && o.out && o.fineOk && o.A.n >= 5;
 const fail = [];
 if (!SOLO || SOLO === 'A') { console.log(`\n── BRACCIO A · il gioco com'e' (verde) · ${A.length} tiri non-gol`);

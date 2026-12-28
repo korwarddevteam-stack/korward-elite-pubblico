@@ -25,10 +25,10 @@ AV.forEach((a,i)=>{if(!a||a===h||!a.proc||!a.root)return;const m=a.proc;const d=
   for(const k of ['l','r']){const H=P(Bh,'hand_'+k);if(!hh||H.distanceTo(cc)<hh.distanceTo(cc))hh=H;const C=P(Bc,'hand_'+k);if(!ch||C.distanceTo(hc)<ch.distanceTo(hc))ch=C;}
   c.push(+hh.clone().sub(cc).dot(fw(a)).toFixed(3),+ch.clone().sub(hc).dot(fw(h)).toFixed(3));{const S=new T.Line3(P(Bh,'pelvis'),P(Bh,'neck_01')),q=new T.Vector3();let md=9;for(const k of ['l','r']){const C=P(Bc,'hand_'+k);S.closestPointToPoint(C,true,q);md=Math.min(md,q.distanceTo(C));}c.push(+md.toFixed(3));}}}
  r.push(c);});if(window.__G2676R.length<5000)window.__G2676R.push(r);}catch(e){}}requestAnimationFrame(step);})();`;
-function film(gi, seme) {
+function film(gi, seme, solo) {
   const out = `/tmp/abbraccio-2676-${ROSSO ? 'r' : 'v'}-${gi}`; fs.rmSync(out, { recursive: true, force: true });
-  const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '11', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
-  env.CPM_FLAGS = '__CPM_NO_G2986=0,'/* tarato col 2986 acceso */ + (ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_X');/* [giro 3195] il gioco com'e': prima il verde spegneva il 2677, una scena che nessuno vede */
+  const env = { ...process.env, CPM_OUT: out, CPM_SEME: String(seme), CPM_GI: String(gi), CPM_ESITO: 'success', CPM_SEC: '12.2', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2676R' };
+  env.CPM_FLAGS = '__CPM_NO_G2986=0,'/* tarato col 2986 acceso */ + (solo || (ROSSO ? '__CPM_NO_G2676' : '__CPM_NO_X'));/* [giro 3195] il gioco com'e': prima il verde spegneva il 2677, una scena che nessuno vede */
   try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
   try { return JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) { return []; }
 }
@@ -55,6 +55,7 @@ if (!ROSSO) {
   ok(ab === 0, `C nessun abbraccio a braccia tese durante l'assolo (${ab})`); ok(g64.tw >= 0.5, `C gruppo anche sul gol normale (${g64.tw} s)`);
 } else {
   ok(giud, `ROSSO giudicato (fotogrammi ${F78.length}/${F64.length})`);
+  const g14 = gruppo(film(78, 51, '__CPM_NO_G3214')); ok(g14.ntocca >= 2 && g14.tocca >= 0.4, `ROSSO 3214 la mano del compagno dall'altro lato resta nel vuoto (${g14.tocca} u su ${g14.ntocca})`);/* [giro 3214] */
   ok(g78.tw < 0.8, `ROSSO A cade (peso pieno ${g78.tw} s)`); ok(ab > 0, `ROSSO C cade (abbraccio577 ${ab})`);
 }
 console.log(`\n${why.length ? '❌ ABBRACCIO-2676: FALLITO' : '✅ ABBRACCIO-2676: PASS'}\nBRACCIO ${ROSSO ? 'rosso' : 'verde'} · MOTIVO ${why.length ? why.join(' · ') : 'tutto come atteso'}`);

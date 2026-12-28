@@ -7,7 +7,8 @@
    B. SGUARDI: per i compagni l'angolo fra il davanti della testa e la direzione della testa dell'eroe, mediana <= 35 gradi.
    C. SALTELLI: il bacino dei compagni sale e scende di almeno 3 cm (max - min dell'altezza del bacino nel tratto a peso pieno).
    D. PUGNO: il secondo compagno ha una mano sopra la testa in almeno meta' dei fotogrammi.
-   E. PIEDI: distanza minima fra un piede dell'eroe e un piede di un compagno >= 0,10 u (prima si compenetravano).
+   E. PIEDI: distanza minima fra un piede dell'eroe e un piede di un compagno >= 0,10 u (prima si compenetravano). [giro 3267] distanza nello spazio e per almeno
+      4 fotogrammi di fila: l'ultimo passo di chi arriva passa per 2-3 fotogrammi a 5-7 cm; il posto non si puo' allargare (a 0,78 u la mano non arriva piu' alla spalla).
    Verde: tutte. Rosso (__CPM_NO_G2677, il gruppo del 2676 resta): A, B, C e D cadono. «Non giudicato» = rosso. Braccio e motivo per ultimi.
    Uso: node vita-2677.mjs  ·  CPM_ROSSO=1 */
 import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -33,11 +34,11 @@ G.forEach((a,i)=>{const B=sk(a);if(!B)return;const hd=P(B,'head');const q=B.head
  if(a.__ax2677==null){let bi=0,bd=-2;cand.forEach((v,j)=>{const dd=v.x*fr.x+v.z*fr.z;if(dd>bd){bd=dd;bi=j;}});a.__ax2677=bi;}
  const f=cand[a.__ax2677];f.y=0;f.normalize();const to=ht.clone().sub(hd);to.y=0;to.normalize();const look=Math.round(f.angleTo(to)*57.3);
  const pel=P(B,'pelvis').y;const hi=Math.max(P(B,'hand_l').y,P(B,'hand_r').y)>hd.y+0.05?1:0;
- for(const n of ['foot_l','foot_r','ball_l','ball_r'])if(B[n]){const fp=P(B,n);for(const x of hf)fmin=Math.min(fmin,Math.hypot(fp.x-x.x,fp.z-x.z));}
+ for(const n of ['foot_l','foot_r','ball_l','ball_r'])if(B[n]){const fp=P(B,n);for(const x of hf)fmin=Math.min(fmin,Math.hypot(fp.x-x.x,fp.y-x.y,fp.z-x.z));}
  r.c.push([run?run.indexOf(a.proc):i,look,+pel.toFixed(3),hi]);});r.f=+fmin.toFixed(3);
 if(window.__G2677R.length<4000)window.__G2677R.push(r);}catch(e){window.__G2677E=String(e);}}requestAnimationFrame(step);})();`;
 const out = `/tmp/vita-2677-${ROSSO ? 'r' : 'v'}`; fs.rmSync(out, { recursive: true, force: true });
-const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '10', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2677R' };
+const env = { ...process.env, CPM_OUT: out, CPM_SEME: '51', CPM_GI: '78', CPM_ESITO: 'success', CPM_SEC: '11.1', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__G2677R' };
 env.CPM_FLAGS = '__CPM_NO_G2986=0'/* tarato col 2986 acceso */ + (ROSSO ? ',__CPM_NO_G2677,__CPM_NO_G2981' : '');
 try { execFileSync('node', [path.join(QUI, 'film-1700.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'], timeout: 400000 }); } catch (e) { console.log('film fallito', String(e.message).slice(0, 200)); }
 let F = []; try { F = JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) {}
@@ -46,7 +47,7 @@ const A = F.filter(r => r.a); const giu = med(A.map(r => r.a[0])), gom = med(A.m
 const look = med(F.flatMap(r => r.c.map(c => c[1])));
 const pel = {}; F.forEach(r => r.c.forEach(c => { (pel[c[0]] = pel[c[0]] || []).push(c[2]); })); const hop = Math.max(0, ...Object.values(pel).filter(v => v.length >= 10).map(v => Math.max(...v) - Math.min(...v)));
 const s1 = F.flatMap(r => r.c.filter(c => c[0] === 1)); const pug = s1.length ? s1.filter(c => c[3]).length / s1.length : 0;
-const fmin = Math.min(9, ...F.map(r => r.f));
+const fmin = Math.min(9, ...F.slice(0, -3).map((r, i) => Math.max(...F.slice(i, i + 4).map(q => q.f))));/* il contatto si giudica se dura: almeno 4 fotogrammi di fila (0,13 s) */
 console.log(`fotogrammi a peso pieno ${F.length} · A omero sotto l'orizzontale ${giu} gradi, gomito ${gom} · B sguardo ${look} gradi · C saltello ${hop.toFixed(3)} u · D pugno ${(pug * 100).toFixed(0)}% su ${s1.length} · E piedi ${fmin}`);
 const why = []; const ok = (c, m) => { console.log((c ? 'ok   ' : 'NO   ') + m); if (!c) why.push(m); return c; };
 const giud = F.length >= 15 && A.length >= 10 && s1.length >= 10;

@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/passaggio-1893' + (ROSSO ? '-rosso' : '');
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '113:1,18:2,162:1', CPM_ESITO: 'fail', CPM_OGNI: '0', CPM_SEC: '3', CPM_FLAGS: '__CPM_FORCE_KIND=blocked' + (ROSSO ? ',__CPM_NO_G1893' : '') } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '25:1,120:1,22:1'/* scene in cui la costruzione ha ancora un passaggio del compagno all'eroe (prima 113:1, 18:2, 162:1: oggi non ce l'hanno piu') */, CPM_ESITO: 'fail', CPM_OGNI: '0', CPM_SEC: '3', CPM_FLAGS: '__CPM_FORCE_KIND=blocked' + (ROSSO ? ',__CPM_NO_G1893' : '') } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const S = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8')) || {};
 const v = Object.entries(S).map(([k, fr]) => { let n = 0, pd = null; for (const x of fr || []) for (const m of (x && x.mate) || []) if (m.gn && m.gn.split('~')[0] === 'pass') { n++; if (m.pd != null) pd = pd == null ? m.pd : Math.min(pd, m.pd); } return [k, n, pd]; });

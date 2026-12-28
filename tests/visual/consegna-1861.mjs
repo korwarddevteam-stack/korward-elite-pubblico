@@ -4,7 +4,7 @@
    svoltava da solo a meta' volo e finiva sul palo passando nel piede del portiere (gi51). «Intercettato» rimbalzava in aria a 2-3 u da chi calcia,
    «fuori» restava in campo. Sulla punizione centrale, tolta la barriera, nessun avversario stava fra il pallone e la porta.
    VERDE: (A) quattro consegne fallite col loro esito vero: lente cross/onetwo, mai «palo», «parata» o «fuori» da tiro;
-          (B) gi51 e gi13 intercettate: il pallone avanza verso la porta di almeno 6,5 u e arriva a meno di 4 u da un avversario fuori dalla barriera;
+          (B) gi51 e gi13 intercettate: il pallone avanza verso la porta di almeno 5,5 u (6,5 fino al giro 3211: ci stavano dentro 1,9 u di pallone trascinato indietro prima del calcio) e arriva a meno di 4 u da un avversario fuori dalla barriera;
           (C) gi51 «fuori»: il pallone passa la linea di fondo e ci resta; il portiere non si tuffa in B e C;
           (D) gi13 alla scelta: almeno 4 avversari di movimento fuori dalla barriera oltre il pallone, nessuno nel corridoio del tiro.
    ROSSO (__CPM_NO_G1861 + __CPM_NO_G1862): lente «shot» in A, pallone respinto prima di 5 u in B (conta l'avanzamento: la strada totale somma anche il rotolo dopo il rimbalzo), in campo in C, al massimo 1 avversario in D.
@@ -41,7 +41,7 @@ for (const br of ['verde', 'rosso']) {
   met('A lente', A.every(o => !o.err), A.every(o => /cross|onetwo/.test(o.d.lente) && !/post|saved|wide/.test(o.d.tipo)), A.every(o => o.d && o.d.lente === 'shot'), A.map(o => o.err || `${o.c} ${o.d.lente}/${o.d.tipo}`).join(' · '));
   for (const c of ['51:0:intercepted', '13:2:intercepted']) { const o = E[c]; if (o.err) { met('B ' + c, false, 0, 0, o.err); continue; }
     const b0 = o.v[0].b, s = Math.max(...o.v.map(f => f.b[0])) - b0[0];
-    met('B ' + c, true, s >= 6.5 && o.g && o.g.d < 8 && o.g.r < 4 && !o.v.some(f => f.gk === 'dive'), s < 5, `avanzamento verso la porta ${s.toFixed(1)} u · avversario all'arrivo ${o.g ? o.g.r + ' u' : 'nessuno'}`); }
+    met('B ' + c, true, s >= 5.5 && o.g && o.g.d < 8 && o.g.r < 4 && !o.v.some(f => f.gk === 'dive'), s < 5, `avanzamento verso la porta ${s.toFixed(1)} u · avversario all'arrivo ${o.g ? o.g.r + ' u' : 'nessuno'}`); }
   { const o = E['51:0:out']; if (o.err) met('C fuori', false, 0, 0, o.err); else { const x = o.v[o.v.length - 1].b[0]; met('C fuori', true, x > 48.6 && !o.v.some(f => f.gk === 'dive'), x < 48, `pallone alla fine a x ${x.toFixed(1)} (linea 48,6)`); } }
   { const o = E['13:2:intercepted']; if (o.err || !o.scelta.corpi.some(c => c[4])) met('D difesa', false, 0, 0, o.err || 'squadre non lette'); else {
     const L = o.scelta.corpi.filter(c => c[4] === 'away' && !c[2] && !c[3] && c[0] > o.scelta.b[0] + 2), cor = L.filter(c => Math.abs(c[1]) < 6).length;
