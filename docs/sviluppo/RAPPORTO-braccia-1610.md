@@ -1245,3 +1245,11 @@ Censimento dello sguardo in 60 scene fuori partita (7 s di scena ciascuna): dife
 - Misure dopo: dita a 20-24 mm dall'asse, polso 49 gradi. Rosso `__CPM_NO_G3388`: cinque dita fuori misura, niente ombra.
 - Verdi: valigia-presa-3388, mercato-2805, notte-2804, piedi-notte-2877, mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle.
 - Guardati senza trovare difetti: felpe dei tifosi della parata (la fascia ondula di 1 cm nella posa), primi secondi della parata (il nero e' il velo di caricamento, nel gioco coperto dalla schermata d'attesa).
+
+## Giro 3389 · PO-3616 — L'ultima in casa: padre e figlio si tengono davvero per mano
+
+- **Difetto.** Nella scena dell'addio il polso del bambino passava dentro il palmo del padre, le dita grandi gli bucavano il braccio e da fermo il polso del padre si torceva. Misurato sulla pelle disegnata: 0,3-1,1 mm fra l'osso di una mano e la pelle dell'altra, cioe' una dentro l'altra, a tutte le eta' provate (vivaio, 2-9, 11 e 14 anni); polso del figlio fino a 87 gradi.
+- **Causa.** `mani2813` chiudeva le dita dei due di angoli fissi e metteva la mano piccola sotto un punto del dito medio, senza deciderne il verso ne' guardare la pelle.
+- **Correzione** (src/16, `tiene3389`, `_dito3389`, `_verso3389`). Mano del padre dritta sull'avambraccio col palmo indietro; mano del bambino palmo contro palmo, nel verso del suo avambraccio; ogni dito si piega finche' tocca; il pollice per ultimo. La ricerca si fa una volta (al piu' sei prove, circa 0,1-0,2 s sul banco nei primi fotogrammi), poi la presa e' rigida nella mano del padre. Il padre di un ragazzo alto piega un poco il gomito; il figlio piccolo cammina qualche centimetro piu' in fuori.
+- **Controllo.** `npm run mano-figlio-3389` (verde e rosso `__CPM_NO_G3389` insieme): dentro, presa, polsi, stabilita' fra cammino e fermo. Verde per undici eta'. Verdi anche `ritorno-addio-2812` (casi addio e vivaio), mappa-unica, test:logic 81/0. Non girati: gate, partita-vera, sentinelle, braccia-sempre-3199; pelle-240 non finisce entro 290 s su questo banco.
+- Foto: `giri/braccia-1610/addio-3389-prima-dopo.jpg`.
