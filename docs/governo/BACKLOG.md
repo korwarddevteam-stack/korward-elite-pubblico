@@ -1441,6 +1441,23 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3499 | 27/12 | giro 3272: scene 3D misurate sul percorso vero (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
 | PO-3500 | 27/12 | giro 3273: matrimonio con i volti degli invitati pronti | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
 | PO-3527 | 27/12 | giro 3300: niente donazione nell'app Play | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3470 | 27/12 | giro 3243: compagni ed ex compagni convocati: volti e stemmi | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3471 | 27/12 | giro 3244: il club compra un tuo ex compagno | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3501 | 27/12 | giro 3274: compagni ed ex convocati con i volti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3494 | 27/12 | giro 3267: festa del gol: compagni fermi | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3495 | 27/12 | giro 3268: festa del gol: braccia senza scatti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3496 | 27/12 | giro 3269: nessuno sparisce a fine azione | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3506 | 27/12 | giro 3279: scena 3D senza lampo nero | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3507 | 27/12 | giro 3280: misura: campo 2D prima del primo highlight (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3511 | 27/12 | giro 3284: corpi copiati senza dati inutili | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3516 | 27/12 | giro 3289: contrasto: pallone al tocco del piede | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3517 | 27/12 | giro 3290: nessuno attraversa pali e reti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3518 | 27/12 | giro 3291: rovesciata credibile | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3519 | 27/12 | giro 3292: colpo di testa: il pallone arriva dall alto | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3520 | 27/12 | giro 3293: dopo un anticipo vinto l eroe riparte | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3424 | 27/12 | giro 3197: esultanze con le braccia nel verso giusto | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3425 | 27/12 | giro 3198: una regola sola per le braccia | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3426 | 27/12 | giro 3199: braccia sempre coerenti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

@@ -85,7 +85,9 @@ async function corsa(rossi, etichetta) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
     try { await page.addInitScript(INIT, [rossi]); await page.addInitScript(HOOK);
       await openMatch(page, port, { name: 'G291 ' + gi + '-' + k }); await page.evaluate(() => window.__CPM_LOAD_ALL && window.__CPM_LOAD_ALL()); await sleep(500);
-      await page.evaluate(([g]) => window.__CPM_FORCE_SIT(g, true), [gi]); await sleep(+(process.env.SETTLE || 2500));
+      await page.evaluate(([g]) => window.__CPM_FORCE_SIT(g, true), [gi]); const tS = await page.evaluate(() => window.__CPM_SCENET || 0); await sleep(+(process.env.SETTLE || 2500));
+      /* [giro 3267] sul runner lento 2,5 s veri sono pochi fotogrammi e la scelta arrivava con l'eroe ancora a 34 u dal pallone (gi127): si aspettano 2 s di scena */
+      await page.waitForFunction(t => (window.__CPM_SCENET || 0) - t > 2, tS, { timeout: 60000 });
       sc.lbl = S[gi] && S[gi].actions[k] && S[gi].actions[k].label; sc.titolo = S[gi] && (S[gi].title || S[gi].t || '').slice(0, 40);
       await page.evaluate(() => { window.__MY_DRAIN(); window.__CPM_G291W = []; });
       await page.evaluate(([kk]) => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(kk); }, [k]);

@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+/* GUARDIANO giro 3197: le esultanze scritte a mano (braccia al cielo, scivolata sulle ginocchia, stemma, mani in testa, protesta) stanno nei limiti di un braccio vero (lib/braccio-vero.mjs, fonti nel file)
+   in 11 momenti, e chi alza le braccia ha i palmi in avanti e i pollici verso la testa. ROSSO __CPM_NO_G3197: le pose di prima. «Non misurato» = rosso. */
+import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import { fuori, NOMI } from './lib/braccio-vero.mjs';
+const U = '0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1', G = ['cielo577', 'ginocchia577', 'petto577', 'testa577', 'protesta577'];
+const giro = flag => { fs.rmSync('out/g3197/censimento.json', { force: true }); spawnSync('node', ['braccia-censimento-3197.mjs', `^mano/(${G.join('|')})$`], { env: { ...process.env, U, CPM_FLAG: flag }, encoding: 'utf8', timeout: 240000 }); let R = []; try { R = JSON.parse(fs.readFileSync('out/g3197/censimento.json')); } catch (e) {} const ko = [];
+  for (const n of G) { const g = R.find(x => x.nome === 'mano/' + n); if (!g || !g.m || g.m.length < 10) { ko.push(n + ': non misurato'); continue; } const v = {}; for (const m of g.m) for (const k of ['l', 'r']) for (const [c, z] of fuori(m[k])) v[c] = Math.max(v[c] || 0, z); for (const c in v) ko.push(`${n}: ${NOMI[c]} (+${Math.round(v[c])}°)`);
+    if (/cielo|ginocchia/.test(n)) for (const m of g.m.filter(x => x.u >= 0.5)) for (const k of ['l', 'r']) if (m[k].palmo[2] < 0.5 || m[k].pollice[0] > -0.4) { ko.push(`${n}: palmo o pollice al contrario (avanti ${m[k].palmo[2].toFixed(2)}, pollice ${m[k].pollice[0].toFixed(2)})`); break; } } return [...new Set(ko)]; };
+const v = giro(''), r = giro('__CPM_NO_G3197'); console.log('verde', v.length ? v.join(' · ') : 'tutte nei limiti'); console.log('rosso', r.join(' · ')); const ok = !v.length && r.filter(x => !/non misurato/.test(x)).length >= 4;
+console.log(ok ? '✅ braccia-vere-3197 VERDE (e il rosso cade)' : `❌ braccia-vere-3197 ROSSO: ${v.length ? 'pose fuori limite' : 'il braccio rosso non cade'}`); process.exit(ok ? 0 : 1);
