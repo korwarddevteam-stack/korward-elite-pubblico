@@ -14,10 +14,12 @@ const ATTESA = { firma: 7000, infermeria: 7000, fisio: 7000, autografi: 12000, p
 /* la firma cambia inquadratura da sola: per il tempo e la foto si usa un punto fermo */
 const CAM = { firma: [1.9, 1.75, 2.2, 0.1, 0.85, -0.1, 42] }, STILI = { firma: ['giacca'], infermeria: ['camice'], fisio: ['polo'] }, nomi = (process.argv[2] || Object.keys(ATTESA).join(',')).split(',');
 const srv = await startServer(), b = await launchBrowser(); let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
+/* [giro 3284] i quattro bracci di una scena si aprono insieme (in fila il guardiano superava i 12 minuti e finiva tagliato); per il tempo di un disegno le pagine si fermano
+   tutte e si misurano una alla volta, V-R-R-V come prima. braccio() prepara la scena e rende la misura da chiamare. */
 async function braccio(nm, rosso, foto) {
   const S = nm === 'sala' ? SALA : Z[nm], ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, deviceScaleFactor: 1.5 }), page = await ctx.newPage(); await installCdnRoutes(page);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(r => { window.__CPM_GLB = true; if (r) window.__CPM_NO_G1902 = window.__CPM_NO_G1903 = window.__CPM_NO_G1904 = window.__CPM_NO_G2053 = 1; }, rosso);/* giro 2053: luci e cartelli piu' leggeri pagano il pubblico vero, il confronto e' con la sala di prima */
+  await page.addInitScript(r => { const Q = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => Q(t => { if (window.__FERMA3284) window.requestAnimationFrame(f); else f(t); }); window.__CPM_GLB = true; if (r) window.__CPM_NO_G1902 = window.__CPM_NO_G1903 = window.__CPM_NO_G1904 = window.__CPM_NO_G2053 = 1; }, rosso);/* giro 2053: luci e cartelli piu' leggeri pagano il pubblico vero, il confronto e' con la sala di prima */
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400);
   await page.evaluate(([c, p, bimbi]) => {
     const Or = THREE.WebGLRenderer; THREE.WebGLRenderer = function (o) { const r = new Or(o), R = r.render.bind(r); r.render = (s, k) => { if (k.isPerspectiveCamera && s.isScene) window.__SC = [s, k, r, R]; return R(s, k); }; return r; };
@@ -27,8 +29,12 @@ async function braccio(nm, rosso, foto) {
     ReactDOM.createRoot(el).render(React.createElement(C, { ...p, onDone: f, onClose: f, onFine: f, onChiudi: f }));
   }, [S[0], S[1], /scuola|ospedale/.test(nm)]);
   await page.waitForFunction(() => window.__SC, null, { timeout: 60000 }); await sleep(ATTESA[nm]);
+  /* con quattro pagine insieme la scena si riempie piu' tardi: si aspetta che il numero di pezzi disegnati sia fermo da 6 s (al massimo altri 40) */
+  for (let n0 = -1, f = 0, k = 0; f < 6 && k < 40; k++) { const n1 = await page.evaluate(() => { let n = 0; window.__SC[0].traverseVisible(o => { if (o.isMesh) n += o.isInstancedMesh ? o.count : 1; }); return n; }); f = n1 === n0 ? f + 1 : 0; n0 = n1; await sleep(1000); }
   const teste = () => page.evaluate(() => { const o = window.__CPM_PLATEA1903; return o ? o.gente.map(g => Array.from(g.t.instanceMatrix.array.slice(g.i * 16, g.i * 16 + 11))) : null; });
-  const T0 = await teste(); await sleep(3000); const T1 = await teste(); await sleep(2000); const T2 = T1 && await teste();
+  const ferma = si => page.evaluate(v => { window.__FERMA3284 = v; }, si);
+  return { ferma, misura: async () => {
+  let T0 = null, T1, T2; if (/sala|beneficenza/.test(nm)) { await ferma(false); await sleep(1000); T0 = await teste(); await sleep(4500); T1 = await teste(); await sleep(4500);/* sul banco carico il tempo di scena corre meno di quello vero: 9 s qui ne valgono circa 5 */ T2 = T1 && await teste(); await ferma(true); await sleep(200); }
   const r = await page.evaluate(v => {
     let [s, k, r, R] = window.__SC; if (v) { k = k.clone(); k.position.set(v[0], v[1], v[2]); k.lookAt(v[3], v[4], v[5]); k.fov = v[6]; k.updateProjectionMatrix(); k.updateMatrixWorld(true); R(s, k); } const G = r.getContext(), px = new Uint8Array(4), t = [], O = window.__CPM_PLATEA1903; let passo = 0;
     for (let i = 0; i < 25; i++) { const t0 = performance.now(); R(s, k); G.readPixels(0, 0, 1, 1, G.RGBA, G.UNSIGNED_BYTE, px); t.push(performance.now() - t0); }
@@ -39,10 +45,11 @@ async function braccio(nm, rosso, foto) {
   if (foto) fs.writeFileSync(new URL(`${nm}-${rosso ? 'rosso' : 'verde'}.jpg`, OUT), Buffer.from(r.foto.split(',')[1], 'base64')); delete r.foto;
   /* due vicini sincroni lo sono sempre: la coppia conta solo se fa la stessa mossa in tutti e due gli intervalli (in uno solo capita per caso, 2 volte su 4 in sala stampa) */
   if (T0 && T1 && T2) { const n = v => Math.hypot(...v), D = (A, B) => A.map((a, i) => a.map((v, j) => B[i][j] - v)), d = D(T0, T1), d2 = D(T1, T2), pari = (q, i) => n(q[i]) > 0.03 && n(q[i].map((x, j) => x - q[i - 1][j])) < 0.15 * n(q[i]); r.mosse = d.filter((v, i) => n(v) > 0.01 || n(d2[i]) > 0.01).length / d.length; r.doppie = d.filter((v, i) => i && pari(d, i) && pari(d2, i)).length; }
-  if (pe.length) no(nm + ' errore di pagina: ' + pe[0]); await ctx.close(); return r;
+  if (pe.length) no(nm + ' errore di pagina: ' + pe[0]); await ctx.close(); return r; } };
 }
 for (const nm of nomi) try {
-  const V = await braccio(nm, false, 1), R = await braccio(nm, true, 1), R2 = await braccio(nm, true), V2 = await braccio(nm, false), mv = Math.min(V.ms, V2.ms), mr = Math.min(R.ms, R2.ms), p0 = ok;
+  const Q = await Promise.all([braccio(nm, false, 1), braccio(nm, true, 1), braccio(nm, true), braccio(nm, false)]); for (const q of Q) await q.ferma(true); await sleep(400);
+  const V = await Q[0].misura(), R = await Q[1].misura(), R2 = await Q[2].misura(), V2 = await Q[3].misura(), mv = Math.min(V.ms, V2.ms), mr = Math.min(R.ms, R2.ms), p0 = ok;
   for (const s of STILI[nm] || []) if (!V.stili.includes(s)) no(`${nm} A manca ${s}: ${V.stili}`);
   if (/autografi|parata/.test(nm) && V.stili.length < 3) no(`${nm} A solo ${V.stili.length} capi`); if (nm === 'gala' && !V.gala) no('gala A abiti da sera assenti'); if (R.stili.length || R.gala) no(nm + ' A rosso: abiti ancora presenti');
   if (/sala|beneficenza/.test(nm)) { if (!(V.mosse >= 0.9 && V.doppie === 0)) no(`${nm} B teste mosse ${V.mosse}, vicini uguali ${V.doppie}`); if (R.mosse) no(nm + ' B rosso: la platea si muove'); if (!(V.passo < 1)) no(`${nm} D passo ${V.passo} ms`); }

@@ -195,7 +195,7 @@ if (WEB && !process.env.CPM_NO_G3040) {
   htmlOut = htmlOut.replace(/@font-face\{font-family:'([^']+)';([^}]*?)src:url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/g, (m, fam, mid, b64) => {
     const buf = Buffer.from(b64, 'base64'); const nm = `font-${_cr3040.createHash('sha256').update(buf).digest('hex').slice(0, 12)}.woff2`;
     _esterni1070.push([nm, buf]); _pre3040.push(nm); _b3040 += buf.length;
-    return `@font-face{font-family:'${fam}';${mid}src:url(./${nm}) format('woff2')`;
+    return `@font-face{font-family:'${fam}';${mid}src:url(./${nm})${process.env.CPM_ROSSO_2996 ? " format('woff2')" : ''}`;/* [giro 2996] il sorgente ha gia' il suo format('woff2') dopo l'indirizzo: scriverne un secondo rendeva la regola non valida e il browser buttava via tutti e sette i caratteri (misurato sul sito 759-780: document.fonts vuoto, testi e «Elite» nel carattere di sistema). Rosso CPM_ROSSO_2996=1 */
   });
   if (_pre3040.length) {
     const _l3040 = _pre3040.map(x => `<link rel="preload" as="font" type="font/woff2" crossorigin href="./${x}">`).join('\n') + '\n';

@@ -20,6 +20,7 @@ const ORE = (process.env.CPM_ORE || 'day,dusk').split(','), SOLO = (process.env.
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); const out = {}, ko = [];
 async function braccio(flags) { const per = { foto: [], corpi: [], err: [] };
   for (const tod of ORE) { try { const r = await partitaFoto(b, port, tod, flags, N, { raggio: 0.28 });
+      if (process.env.CPM_FOTO) r.foto.forEach((f, i) => { fs.mkdirSync(process.env.CPM_FOTO, { recursive: true }); for (const t of ['resa', 'ritratto']) fs.writeFileSync(`${process.env.CPM_FOTO}/${flags.includes('__CPM_NO_G1053') ? 'rosso' : 'verde'}-${tod}-${i}-${t}.png`, Buffer.from(f[t].split(',')[1], 'base64')); });
       const m = r.foto.map(f => macchie(f.resa, f.ritratto, 8, { pelle: true })).filter(x => x && x.scuri != null);
       if (m.length < MIN) per.err.push(`${tod}: foto misurate ${m.length} < ${MIN}`);
       per.foto.push(...m.map(x => Object.assign({ tod }, x))); per.corpi.push(...r.corpi.map(c => c.dL)); per.err.push(...r.err.map(e => `${tod}: errore di pagina ${e}`));
@@ -32,8 +33,8 @@ async function braccio(flags) { const per = { foto: [], corpi: [], err: [] };
    righe 0,8-0,95 (sotto la mascella) 4,3/0,7 e 5,6/0,5. Con 1056 accesa la mediana del verde saliva a 4,52 % (soglia 2,2; treno 18/12 rosso),
    spenta 1,45 %. L'ombra del mento ha il suo guardiano (ombra-1056); qui si misura solo l'ombra del ritratto contata due volte. */
 const SENZA1056 = ['__CPM_NO_G1056'];
-if (SOLO.includes('verde')) out.verde = await braccio(SENZA1056);
-if (SOLO.includes('rosso')) out.rosso = await braccio(['__CPM_NO_G1053', ...SENZA1056]);
+/* [giro 3284] i due bracci insieme (in fila il guardiano superava i 12 minuti e finiva non giudicato) */
+await Promise.all([SOLO.includes('verde') && braccio(SENZA1056).then(r => { out.verde = r; }), SOLO.includes('rosso') && braccio(['__CPM_NO_G1053', ...SENZA1056]).then(r => { out.rosso = r; })]);
 await b.close(); srv.close();
 fs.mkdirSync('out/g1053', { recursive: true }); fs.writeFileSync('out/g1053/volti-1053.json', JSON.stringify(out, null, 1));
 for (const k in out) { const o = out[k]; console.log(`${k}: foto ${o.n} · scuri mediana ${o.scuriMed} % ${JSON.stringify(o.scuri)} · chiari max ${o.chiariMax} % · dL corpi mediana ${o.dLcorpi}${o.err.length ? ' · ' + o.err.join(' | ') : ''}`); }
