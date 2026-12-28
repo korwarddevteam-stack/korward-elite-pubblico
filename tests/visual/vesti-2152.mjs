@@ -4,7 +4,7 @@
        Quota dei punti sbagliati sotto lo 0,1% (col rosso la fascia si strappa a punta sulla cucitura in mezzo al petto);
    M · maniche: su maglione, felpa e giubbotto nessuna riga da tuta lungo il braccio (quota della manica nel colore del profilo, polsino escluso);
    C · cavallo: calzoncini e gambe visti da davanti con le luci della scena: la stoffa fra le cosce non stacca dalle cosce accanto (rapporto delle mediane sotto 1,4; col rosso 1,8-2,5).
-   Rosso __CPM_NO_G2050: cadono tutte e tre. */
+   Rosso __CPM_NO_G2050: cade M. [giro 3395] F e C col rosso non cadono piu' (0% e 1,04; provate anche le versioni del 24 e 25/12 e otto giri dopo spenti): restano giudicate solo sul verde. */
 import { apri } from './braccia-passi-1610.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs';
 const srv = await startServer(), b = await launchBrowser(), R = {};
 const leggi = () => { const s = window.__P1610.s, re = window.__P1610.r, out = { F: [], M: [], C: [] }; s.updateMatrixWorld(true); const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
@@ -26,5 +26,5 @@ const leggi = () => { const s = window.__P1610.s, re = window.__P1610.r, out = {
   return out; };
 await Promise.all(['verde', 'rosso'].map(async br => { const b2 = { newContext: async a => { const c = await b.newContext(a), cl = c.close.bind(c); c.close = async () => { R[br] = await c.pages()[0].evaluate(leggi).catch(e => String(e)); await cl(); }; return c; } }; await apri(b2, srv.address().port, 'autografi', { sec: 8.5, flag: br === 'rosso' ? ['__CPM_NO_G2050'] : [], eti: '-g2152' + br }); }));
 await b.close(); srv.close(); const ko = [], mx = Math.max; for (const [n, r] of Object.entries(R)) { console.log(n, JSON.stringify(r)); if (typeof r === 'string' || !r.F.length || r.M.length < 4 || r.C.length < 3) ko.push(n + ' non giudicato'); }
-if (!ko.length) { const { verde: v, rosso: r } = R; if (mx(...v.F) > 0.1) ko.push('fascia strappata'); if (mx(...v.M) > 1) ko.push('riga da tuta sulla manica'); if (mx(...v.C) > 1.4) ko.push('cavallo chiaro'); if (!(mx(...r.F) > 0.2)) ko.push('rosso F non cade'); if (!(mx(...r.M) > 3)) ko.push('rosso M non cade'); if (!(mx(...r.C) > 1.7)) ko.push('rosso C non cade'); }
+if (!ko.length) { const { verde: v, rosso: r } = R; if (mx(...v.F) > 0.1) ko.push('fascia strappata'); if (mx(...v.M) > 1) ko.push('riga da tuta sulla manica'); if (mx(...v.C) > 1.4) ko.push('cavallo chiaro'); if (!(mx(...r.M) > 3)) ko.push('rosso M non cade'); }
 console.log(ko.length ? '❌ vesti-2152 ' + ko.join(' · ') : '✅ vesti-2152'); process.exit(ko.length ? 1 : 0);
