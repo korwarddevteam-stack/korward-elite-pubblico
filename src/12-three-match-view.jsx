@@ -4959,15 +4959,6 @@ function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(
   const F=[];for(const M of C){let b=null,n=0;for(const [f,c] of M)if(c>n){n=c;b=f;}if(b&&n>=5)F.push(b);}return F;}
 function _stacca2482(F){if(!F||!F.length)return 0;let n=0;const R=[];for(const w of _REG2482){const o=w.deref();if(!o)continue;R.push(w);const L=o._listeners&&o._listeners.dispose;if(!L)continue;for(const f of F)if(L.indexOf(f)>=0){o.removeEventListener('dispose',f);n++;}}
   _REG2482.length=0;for(const w of R)_REG2482.push(w);try{if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_T2482={staccati:n,funzioni:F.length,annotati:R.length};}catch(_e){}return n;}
-/* [giro 3439 · PO-3666] LA PARTITA FINITA SE NE VA DAVVERO DALLA MEMORIA. La controluce 1705 si scrive sui materiali dei corpi, che sono condivisi fra una partita e l'altra (i modelli
-   restano in cache): la funzione nasceva dentro ThreeMatchView e si portava dietro la scena intera. MISURATO (memoria-2483, 7.999.790): 3 scene vive e 343 MB nella Home dopo una
-   partita, 6 scene e 672 MB dopo due. Qui fuori la funzione tiene solo cio' che usa, e a ogni partita SOSTITUISCE quella di prima invece di avvolgerla. */
-function _luceF3439(pre0,fu,c1705){const pre=pre0&&pre0._pre3439!==undefined?pre0._pre3439:pre0;
-  const f=function(sh,re){if(pre&&pre!==THREE.Material.prototype.onBeforeCompile)pre.call(this,sh,re);if(sh.uniforms.c1705){sh.uniforms.f1705=fu;return;}/* la testa 470 nasce dal materiale del corpo gia' preparato: due volte = shader rotto, eroe senza testa (visto) */if(sh.fragmentShader.indexOf('#include <normal_fragment_maps>')<0||sh.fragmentShader.indexOf('#include <tonemapping_fragment>')<0)return;
-    sh.uniforms.f1705=fu;sh.uniforms.c1705=c1705;sh.fragmentShader='uniform float f1705;\nuniform vec3 c1705;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',
-      '{vec3 n5=normalize(normal);float e5=1.0-clamp(abs(dot(n5,normalize(vViewPosition))),0.0,1.0);float s5=0.30+0.70*smoothstep(-0.35,0.75,(vec4(n5,0.0)*viewMatrix).y);gl_FragColor.rgb+=c1705*(f1705*s5*smoothstep(0.42,1.0,e5)*e5);}\n#include <tonemapping_fragment>');};
-  f._pre3439=pre;return f;}
-function _luceK3439(pk){return ()=>pk.indexOf('l1705')>=0?pk:'l1705|'+pk;}
 function ThreeMatchView(props){
   const {heroFoot=null,playerX,playerY,homeCol,oppCol,allPlayers,brain=null,castBrain=null,homeClub,heroClub=null,oppClub=null,heroKitCol,avatarId=0,heroNum=10,subEntry=0,
     scoreHome=0,scoreAway=0,homeAbbr="HOM",awayAbbr="AWA",competitionLabel,
