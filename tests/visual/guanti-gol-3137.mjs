@@ -12,7 +12,8 @@ import { spawn } from 'node:child_process';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 /* due film [scene, seme]: il tiro cambia col seme e con quello che c'e' prima; in tutt'e due senza la regola il pallone finisce sulle dita (0,40 e 0,39 u).
    Il 27/12 i semi di prima (3, scene 11-98 e 98-172) si fermavano a 0,46-0,59 anche nel rosso: scelti di nuovo fra quattordici semi (coi semi 9 e 10 anche il verde passa a 0,46-0,50: vicino, non sulle dita). */
-const FILM = [[98], [98]], SEMI = ['16', '17'];
+/* [giro 3564] gi98 ora parte da 16 u (giro 3512) e coi semi 16-17 il rosso si fermava a 0,44-0,50: scelti di nuovo fra sei semi su cinque scene (rosso 0,31 e 0,27). */
+const FILM = [[11, 98], [11, 98]], SEMI = ['3', '7'];
 const INIT = `window.__R3137=[];(function(){let c=null;function st(){requestAnimationFrame(st);try{if(window.__CPM_PHASE()!=='hl_result'){c=null;return;}
   if(!c){c={m:9,t:0,gol:0};window.__R3137.push(c);}if(c.gol)return;const b=window.__CPM_G96().bw;if(b[0]>48.6){c.gol=1;return;}
   const k=window.__CPM_AV1029().find(a=>a&&a._isGk&&a._team==='away');if(!k||!/dive|block/.test(k._gName||''))return;c.t++;

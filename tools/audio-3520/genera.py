@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """[giro 3520] TAMBURI DI BATTAGLIA E SUONI DEL PREMIO, generati da noi: nessun campione di terzi, seme fisso.
-Uso: python3 tools/audio-3520/genera.py [--riscossa]  (numpy, scipy, ffmpeg). Scrive assets/audio/sfx/premio/* e le righe «altri» di LICENZE.json.
+Uso: python3 tools/audio-3520/genera.py  (numpy, scipy, ffmpeg). Scrive assets/audio/sfx/premio/*, music/temi/2696-riscossa e le righe «altri» di LICENZE.json.
 Il MOTIVO e' uno solo, sol-do-re-sol (quinta, tonica, seconda, quinta: nessuna terza minore, quindi mai triste). Ogni giocata riuscita di fila ne suona
 una nota in piu', il gol lo suona intero con gli ottoni, il traguardo con le campane, il brano della riscossa lo porta sui tamburi."""
-import json, os, subprocess, sys
+import json, os, subprocess
 import numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 SR = 48000; MOTIVO = [67, 72, 74, 79]
@@ -100,8 +100,8 @@ def riscossa(giri=2, bpm=126):
     return chiudi(bagna(D * .8, GRANDE, .22)[:, :B.shape[1]] + bagna(B, GRANDE, .18)[:, :B.shape[1]], .89, .9)
 PREMI = {**{f'riuscita-{k}': (lambda k=k: riuscita(k)) for k in (1, 2, 3, 4)}, 'gol': gol, 'traguardo': traguardo}
 def ff(*a, x): return subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', *a], input=x.T.astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
-def scrivi(nome, x, evento, reg, k):
-    I = float([l for l in ff('-af', 'ebur128', '-f', 'null', '-', x=x).splitlines() if l.strip().startswith('I:')][-1].split()[1]); x = x * min(10 ** ((-16 - I) / 20), .84 / np.abs(x).max())
+def scrivi(nome, x, evento, reg, k, vol=-16):
+    I = float([l for l in ff('-af', 'ebur128', '-f', 'null', '-', x=x).splitlines() if l.strip().startswith('I:')][-1].split()[1]); x = x * min(10 ** ((vol - I) / 20), .84 / np.abs(x).max())
     v = np.abs(x).max(0); fine = min(x.shape[1], np.nonzero(v > 10 ** (-50 / 20))[0][-1] + int(.05 * SR)); x = x[:, :fine]; x[:, -int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); base = os.path.join(OUT, nome); os.makedirs(os.path.dirname(base), exist_ok=True)
     for e, c in (('ogg', ['-c:a', 'libopus', '-b:a', f'{k}k', '-vbr', 'on', '-serial_offset', '3520']), ('mp3', ['-c:a', 'libmp3lame', '-b:a', f'{k * 3 // 2}k'])): ff(*c, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', f'{base}.{e}', x=x)
     by = {e: os.path.getsize(f'{base}.{e}') for e in ('ogg', 'mp3')}
@@ -110,5 +110,5 @@ def scrivi(nome, x, evento, reg, k):
 if __name__ == '__main__':
     OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/audio'); p = os.path.join(OUT, 'LICENZE.json'); reg = json.load(open(p, encoding='utf8'))
     for n, f in PREMI.items(): scrivi('sfx/premio/' + n, f(), 'premio.' + n, reg, 56)
-    if '--riscossa' in sys.argv: scrivi('music/temi/3520-riscossa', riscossa(), 'tema.sconfitta', reg, 72)
+    scrivi('music/temi/2696-riscossa', riscossa(), 'tema.riscossa: dopo una sconfitta o una retrocessione (a turno coi tamburi)', reg, 72, -20)
     json.dump(reg, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)

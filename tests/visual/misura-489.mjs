@@ -33,6 +33,8 @@ export async function apriRitiro(b, port, init, vp, save) {
     try { await page.locator('button', { hasText: /Avvia Stagione/i }).last().click({ timeout: 8000 }); } catch (e) {}/* clic vero (pointerdown); il primo, appena caricata la home, va spesso a vuoto: si riprova finche' il wizard non c'e' */
     await sleep(1500); }
   let ok = false; try { await page.locator('button', { hasText: /Parti per il ritiro/i }).last().click({ timeout: 8000 }); ok = true; } catch (e) {} await sleep(1000);
+  /* [giro 3499] il campo del ritiro si prepara anche dietro la Home e dietro il pullman, e scrive i suoi testimoni: si parte quando e' quello che si vede */
+  await page.waitForFunction(() => { const r = [...document.querySelectorAll('[data-cpm=ritiro489]')]; return r.length === 1 && !r[0].closest('[data-pronta3441="attesa"]'); }, null, { timeout: 60000, polling: 200 }).catch(() => {});
   return { ctx, page, err, ok };
 }
 export const statoR = (page) => page.evaluate(() => { const s = window.__CPM_R481; return s ? { ...s } : null; });

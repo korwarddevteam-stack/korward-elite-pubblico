@@ -1184,7 +1184,7 @@ function makeCrowdTex(spec){
   const colsLow=Math.max(26,Math.round((spec.width||100)*q.colsPerUnit*_dK129));
   const colsUp=F129?colsLow:Math.round(colsLow*1.3);/* [giro 129] in 3D la prospettiva la fa la camera: stesse colonne nei due anelli */
   const _rm92=Math.max(0.5,spec.rowsMul||1);// [5.92→6.2 CROWD-SCALE] file ∝ altezza reale del settore (anche <1 sugli impianti piccoli: tifoso-target costante)
-  const rowsUp=Math.round(q.rowsUp*_rm92),rowsLow=Math.round(q.rowsLow*_rm92*_rK129);
+  const _a3528=spec.anelli3528,rowsUp=Math.round(q.rowsUp*_rm92*(_a3528?_a3528.ru:1)),rowsLow=Math.max(2,Math.round(q.rowsLow*_rm92*_rK129*(_a3528?_a3528.rl:1)));
   const uH=splitY/rowsUp,cWU=W/colsUp,cWL=W/colsLow;
   /* [6.2.0 CROWD-SCALE] scala prospettica PARAMETRICA su rowsLow: l array fisso da 6 file rendeva
      lw[r]=undefined per r>=6 → rH=NaN → le file extra del fix 5.92 erano INVISIBILI (anello basso
@@ -3272,6 +3272,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _sudH=sideH*((T&&T.megaCurva)?1.28:1)*_hmX.su;
   const _estH=endH*_hmX.es,_nordH=sideH*_hmX.no;// tedesco: il "muro" — curva di casa alta ma NON esagerata [6.5.1 Polish D: 1.5→1.28, ~-15%, segnalazione PO]
   const _tiers=T?(!stadCfg.isDesktop?Math.min(T.rings,2):T.rings):2;// mobile cap: max 2 anelli
+  /* [giro 3528, seguito: l'Arechi] dove finisce l'anello basso (z1,y1), dove sta il camminamento (zw,yw), dove comincia l'alto (z2,y2), in quote di profondita' e
+     altezza della tribuna; rl/ru = file in proporzione alla nuova lunghezza. Senza altoGrande i numeri sono quelli di sempre. */
+  const _an3528=(T&&T.altoGrande)?{z1:-0.27,y1:0.38,zw:-0.23,yw:0.405,z2:-0.19,y2:0.44,rl:0.55,ru:1.5}:{z1:-0.10,y1:0.62,zw:-0.06,yw:0.645,z2:-0.02,y2:0.68,rl:1,ru:1};
   const _roofT=T?T.roof:"legacy";// none | west | partial | full | legacy
   const _fenceT=T?T.fence:"legacy";
   const _towerT=T?T.tower:"legacy";
@@ -3354,7 +3357,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _seat1239=(typeof window!=='undefined'&&window.__CPM_NO_G1239C)?0:(typeof window!=='undefined'&&window.__CPM_SEAT1239!=null)?(window.__CPM_SEAT1239|0)/* solo sonde */:T?(T.seatScheme|0):0;/* [giro 1239 parte 3] */
   const _tifi2704=_g314?(t=>({casa:t.casa,osp:t.casa}))(tifi2704(homeHex,stadCfg.casa2_2704,homeHex,null)):(f=>f?tifi2704(f[0],f[1],f[2],f[3]):tifi2704(homeHex,stadCfg.casa2_2704,awayHex,stadCfg.osp2_2704))(_CPM_TEST&&window.__CPM_TIFI2704F||null);
   const mkSpec=(key,sec,isAway,width,fillOv,rowsMul)=>({key,homeHex,awayHex,tifi2704:_tifi2704,width,isMobile:isMob,soloCasa314:_g314,cnt192:stadCfg.cnt192||null,seedKey:key+"_"+(crowd.seed||0),f129:_F129,
-    fill:fillOv!=null?fillOv:crowd.fill,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
+    fill:fillOv!=null?fillOv:crowd.fill,anelli3528:_an3528.rl!==1?_an3528:null,intensity:Math.max(0,Math.min(1,(crowd.intensity||0.6)*((sec&&sec.heat)||1))),isAway,sector:sec,wedgeFill:crowd.awayFill,rowsMul:rowsMul||1,/* [7.187.0] calore PER SETTORE */
     passion:_pssC,ultras:!!(sec&&sec.ultras)&&_ultrasOn,meteo23:crowd.meteo23||"",seatScheme:_seat1239,seatCol:homeHex,seatCol2:(T&&T.seatCol2&&T.seatCol2!=="#3a3a44")?T.seatCol2:"#e6e7ea",grass:K46==="borgo"&&key!=="tribunaOvest"});
   /* [6.2.0 CROWD-SCALE, collaudo PO «tifosi giganti»] file derivate dall ALTEZZA REALE coperta dalla
      texture con TIFOSO-TARGET ~0.9u (giocatori ~1.9u): anello unico = muro intero con texFull (fronte
@@ -3462,7 +3465,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     /* [giro 2260 · PO-2487 — rosso __CPM_NO_G2260] IL MURO DIETRO NON BUCA PIU' LA GRADINATA. Lo spigolo alto davanti di questo blocco stava sopra il piano dei
        posti e usciva fra le file come una striscia bianca a denti di sega, lunga quanto la tribuna. Lo spigolo arretra fin dove il piano dei posti e' gia' piu' alto del
        blocco: stessa sagoma da dietro e di lato, nessun triangolo in piu'. */
-    if(!(typeof window!=='undefined'&&window.__CPM_NO_G2260)){const [a0,b0,a1,b1]=_nt===1?[-standD/2+0.6,3.0,standD*0.40,standH+0.6]:[-standD*0.02,standH*0.68,standD*0.32,standH+1.4];
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G2260)){const [a0,b0,a1,b1]=_nt===1?[-standD/2+0.6,3.0,standD*0.40,standH+0.6]:[standD*_an3528.z2,standH*_an3528.y2,standD*0.32,standH+1.4];
       const zf=Math.min(standD*0.47,a0+(a1-a0)*(standH+0.15-b0)/(b1-b0)+0.35)-standD*0.36,P=back.geometry.attributes.position;
       if(zf>-standD*0.13){for(let i=0;i<P.count;i++)if(P.getY(i)>0&&P.getZ(i)<0)P.setZ(i,zf);back.geometry.computeVertexNormals();}}
     if(_bank46){/* il fianco esterno del terrapieno scende verso la campagna */
@@ -3487,10 +3490,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
       mLow=mkTier(-standD/2+0.6,3.0,standD*0.40,standH+0.6,crowdObj.texFull,"full");/* [6.2.0 CROWD-SCALE] muro intero = canvas INTERA · [6.5.1 Polish D] top arretrato 0.30→0.40 + cap +1.0→+0.6 → RAKE più dolce (stessa altezza distribuita su più profondità = incline meno ripido) */
       mUp=mkTier(standD*0.40,standH+0.6,standD*0.44,standH+0.8,crowdObj.texUp,"up");// fascia sommitale minima (tiene vivo texUp) · [6.5.1] start allineato al nuovo top di mLow
     }else{
-      mLow=mkTier(-standD/2+0.6,3.0,-standD*0.10,standH*0.62,crowdObj.texLow,"low");
-      mUp=mkTier(-standD*0.02,standH*0.68,standD*0.32,standH+1.4,crowdObj.texUp,"up");
+      mLow=mkTier(-standD/2+0.6,3.0,standD*_an3528.z1,standH*_an3528.y1,crowdObj.texLow,"low");
+      mUp=mkTier(standD*_an3528.z2,standH*_an3528.y2,standD*0.32,standH+1.4,crowdObj.texUp,"up");
       const walk=new THREE.Mesh(new THREE.BoxGeometry(standW,0.5,standD*0.10),cM);
-      walk.position.set(0,standH*0.645,-standD*0.06);g.add(walk);
+      walk.position.set(0,standH*_an3528.yw,standD*_an3528.zw);g.add(walk);
       if(_nt>=3){// terzo anello (spagnolo/sudamericano): riusa texUp, arretrato e più alto
         mkTier(standD*0.34,standH+1.6,standD*0.52,standH*1.34+2.2,crowdObj.texUp,"up");
         const walk2=new THREE.Mesh(new THREE.BoxGeometry(standW,0.5,standD*0.08),cM);
@@ -3504,18 +3507,18 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     if(!_bank46){const _lvS=opts.lvl!=null?opts.lvl:_lvl437;
       const _mkRail=(y,z)=>{if(_railM1672){const q=new THREE.Mesh(new THREE.PlaneGeometry(standW,1),_railM1672);q.position.set(0,y+0.36,z);q.name='ringhiera1672';g.add(q);return;}const r=new THREE.Mesh(new THREE.BoxGeometry(standW,0.34,0.12),stM);r.position.set(0,y,z);g.add(r);};
       _mkRail(3.15,-standD/2+0.55);/* balaustra fronte-campo dell'anello basso */
-      if(_nt>1)_mkRail(standH*0.68+0.2,-standD*0.02-0.05);/* fronte anello alto */
+      if(_nt>1)_mkRail(standH*_an3528.y2+0.2,standD*_an3528.z2-0.05);/* fronte anello alto */
       const _mkAisle=(z0,y0,z1,y1)=>{const dz=z1-z0,dy=y1-y0,L=Math.hypot(dz,dy);
         const _na=Math.max(3,Math.round(standW/18));
         for(let ai=0;ai<_na;ai++){const ax=-standW/2+(ai+0.5)*standW/_na;
           const st2=new THREE.Mesh(new THREE.PlaneGeometry(0.9,L*0.96),_aisleM437);
           st2.position.set(ax,(y0+y1)/2+0.06,(z0+z1)/2-0.03);st2.rotation.x=Math.atan2(dz,dy);g.add(st2);}};
       if(_nt===1)_mkAisle(-standD/2+0.6,3.0,standD*0.40,standH+0.6);
-      else{_mkAisle(-standD/2+0.6,3.0,-standD*0.10,standH*0.62);_mkAisle(-standD*0.02,standH*0.68,standD*0.32,standH+1.4);}
+      else{_mkAisle(-standD/2+0.6,3.0,standD*_an3528.z1,standH*_an3528.y1);_mkAisle(standD*_an3528.z2,standH*_an3528.y2,standD*0.32,standH+1.4);}
       if(_nt>1){const _nv=Math.max(2,Math.round(standW/26));
         for(let vi=0;vi<_nv;vi++){const vx=-standW/2+(vi+0.7)*standW/_nv;
           const vm=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.15,0.6),_vomM437);
-          vm.position.set(vx,standH*0.645+0.85,-standD*0.06);g.add(vm);}}
+          vm.position.set(vx,standH*_an3528.yw+0.85,standD*_an3528.zw);g.add(vm);}}
     }
     if(_bank46&&_railM1672&&_g2478()){const q=new THREE.Mesh(new THREE.PlaneGeometry(standW,1),_railM1672);q.position.set(0,3.51,-standD/2+0.55);q.name='ringhiera2478';g.add(q);}
     const _bm2478=_bank46&&!_g2478()?_grassM46:cM;/* [giro 2478] il muretto davanti e' di cemento come quello delle tribune */
@@ -3661,7 +3664,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     /* [giro hl2112 N] profilo della tribuna per le TESTATE (muri di fianco): costruite piu' sotto, dopo gli angoli (_testate2112) */
     if(!_bank46){const D=standD,H=standH,P=[[-(D/2+1.5),0],[-(D/2+1.5),3],[-D/2+0.6,3]],E=[];
       if(_nt===1){P.push([D*0.40,H+0.6],[D*0.44,H+0.8],[D*0.49,H+0.8]);E.push([-D/2+0.6,3,D*0.40,H+0.6]);}
-      else{P.push([-D*0.10,H*0.62],[-D*0.02,H*0.68],[D*0.32,H+1.4]);E.push([-D/2+0.6,3,-D*0.10,H*0.62],[-D*0.02,H*0.68,D*0.32,H+1.4]);
+      else{const a=_an3528;P.push([D*a.z1,H*a.y1],[D*a.z2,H*a.y2],[D*0.32,H+1.4]);E.push([-D/2+0.6,3,D*a.z1,H*a.y1],[D*a.z2,H*a.y2,D*0.32,H+1.4]);
         if(_nt>=3){P.push([D*0.34,H+1.6],[D*0.52,H*1.34+2.2],[D*0.55,H*1.34+2.2]);E.push([D*0.34,H+1.6,D*0.52,H*1.34+2.2]);}
         else P.push([D*0.49,H+1.4]);}
       const zb=P[P.length-1][0];P.push([zb,3],[D/2+1.5,3],[D/2+1.5,0]);
@@ -3689,13 +3692,13 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      dentro il palco (largo +-0,1 x endW) e fuori dal varco del tunnel (+-4,77, giro 245). Il gruppo della tribuna gira con lo stadio
      alla ripresa (7.732): chi ci siede sopra ne e' figlio. */
   let _vip860=null;try{if(_ovStand&&_ovStand.g&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){const nt=_tiers||2;
-    const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:-endD*0.10,y1=nt===1?endH+0.6:endH*0.62,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
+    const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:endD*_an3528.z1,y1=nt===1?endH+0.6:endH*_an3528.y1,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
     _vip860={g:_ovStand.g,x:Math.min(6,endW*0.09),y:+(y0+f*(y1-y0)).toFixed(3),z:+(z0+f*(z1-z0)).toFixed(3),pend:Math.atan2(y1-y0,z1-z0)};}}catch(_e860){_vip860=null;}
   const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,_fi('est',crowd.fill),true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
   const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,_fi('sud',crowd.fill),true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
   const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,_fi('nord',crowd.awayFill),false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
-  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239,tetti:['ovest','est','sud','nord'].filter(_roofFor).join(' ')/* [giro 3528] */};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
+  try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239,tetti:['ovest','est','sud','nord'].filter(_roofFor).join(' ')/* [giro 3528] */,anelli:_tiers===2?+((1-_an3528.y2)/_an3528.y1).toFixed(2):0};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
       const _cv=new THREE.QuadraticBezierCurve3(new THREE.Vector3(_axX,0,-_ax),new THREE.Vector3(_axX,_ay*2-0.5,0),new THREE.Vector3(_axX,0,_ax));
       const _arc=new THREE.Mesh(new THREE.TubeGeometry(_cv,40,1.3,8,false),_wM);_arc.userData.s1239="arco";scene.add(_arc);
@@ -4441,7 +4444,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     const on=_roofFor("sud"),lv=_lvl437;let roofTop=null,roofFrontX=null;
     if(on){roofTop=(nt>=3)?_sudH*1.34+2.4:_sudH+1.8;const zb=D*((nt>=3)?0.52:(lv<=0?0.34:0.36)),dp=(lv<=0)?D*0.20:D*(lv>=3?0.62:lv>=2?0.52:0.40);roofFrontX=sideX+((lv<=0)?(zb-dp/2):(zb-dp));}
     return {h:+_sudH.toFixed(2),tiers:nt,baseX:+(sideX-(D+3)/2).toFixed(2),frontX:+(sideX-D/2+0.6).toFixed(2),top:+top.toFixed(2),topX:+topX.toFixed(2),roofTop:roofTop==null?null:+roofTop.toFixed(2),roofFrontX:roofFrontX==null?null:+roofFrontX.toFixed(2)};}catch(_e){return null;}})();
-  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo,insegna:_ins2262};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
+  const _curveGeo={sideX,sideW,depthHome:(_sudH>sideH?sideD*1.15:sideD),anelli3528:_an3528,depthAway:sideD,hHome:_sudH,hAway:_nordH,tiers:_tiers,endZ,depthEnd:endD,hEnd:endH,roofEnd:_roofEnd,sud:_sudGeo,insegna:_ins2262};/* [7.189.0] + tribune Est/Ovest: servono per appoggiare gli striscioni al loro MURO */
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
@@ -5231,17 +5234,19 @@ function _gomito3308(g){if(!g||!g.scene||g._k3308||(typeof window!=='undefined'&
       const L=Z.map(([j,w])=>[j,giu[j]?n*w/gi:(1-n)*w/su]);if(!(gi>0)&&n>0)L.push([iL,n]);if(!(su>0)&&n<1)L.push([iU,1-n]);const [si,sw]=quattro(L);A.skinIndex[i]=si;A.skinWeight[i]=sw;});
     for(const n of N){const z=G.attributes[n].itemSize;G.setAttribute(n,new T.BufferAttribute(n==='skinIndex'?new Uint16Array(A[n].flat()):new Float32Array(A[n].flat()),z));}G.setIndex(I);});
   return nuovi;}
+/* [giro 3553] quanti modelli stanno arrivando adesso e quando e' arrivato l'ultimo: lo legge il velo delle scene (_arrivano3553, src/16) */
+const _VOLO3553={n:0,t:0};
 function loadGLB(url){
   // [7.8.1 collaudo PO «mai burattini»] NON cachare i FALLIMENTI: prima un errore transitorio (rete mobile
   //   durante il prefetch al boot) restava cachato come promise RIFIUTATA → ogni retry (incluso il caricamento
   //   del match) riceveva lo stesso rifiuto → soldatini per tutta la sessione. Ora il fallimento evince la
   //   cache → il match ri-scarica da zero. I successi restano cachati (il prefetch continua a giovare).
-  if(!_glbCache[url])_glbCache[url]=new Promise((res,rej)=>{
+  if(!_glbCache[url]){_VOLO3553.n++;const via=()=>{_VOLO3553.n--;_VOLO3553.t=performance.now();};_glbCache[url]=new Promise((res,rej)=>{
     if(typeof THREE.GLTFLoader==='undefined'){rej(new Error('no GLTFLoader'));return;}
     _carica1552(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e233){}/* [ottimizzazione memoria 12/12, rosso __CPM_NO_GLBP] il modello in cache teneva il suo lettore (g.parser) e con lui il file GLB intero
 
       (KHR_binary_glTF body: misurato ~10 MB con l'istantanea dell'heap, piu' json e cache del lettore). Nessuno lo usa dopo il caricamento: le geometrie hanno copie loro. */try{if(g&&!window.__CPM_NO_GLBP)delete g.parser;}catch(_eP){}_marcaGLTF178(g);/* [giro 1942 · PO-2169] I RITOCCHI DEL CORPO A COMPITI SEPARATI. Sul corpo con la maglia (kit-adapter) saldature, orlo, sotto-maglia e colletto (giri 1586-1817) giravano nello stesso compito del caricamento: misurato a CPU x2 aperta la scheda partita, un compito unico di 1,7 s. Ora ogni ritocco ha il suo compito (setTimeout 0), nello stesso ordine e sulla stessa geometria: il modello in cache esce identico, solo piu' tardi di qualche fotogramma. Rosso __CPM_NO_G1942 = tutti in un colpo. */const _finali3447=[()=>{try{_giunta2285(g);}catch(_e2285){}},()=>{try{if(/cgtrader/i.test(url))_giro1611(g);}catch(_e1611){}},()=>{try{_polsi2375(g);}catch(_e2375){}},()=>{try{if(/kit-adapter/i.test(url))_piede1744(g);}catch(_e1744){}},()=>{try{if(/cgtrader-clip-rohr/i.test(url)){_pugno2021(g);_indice2151(g);_polsiFesta2980(g);}if(/cgtrader/i.test(url))_lato3198(g);if(/cgtrader/i.test(url))_idleCalmo1029(g);else if(/regular-anim-idle\.glb/i.test(url)&&!(typeof window!=='undefined'&&window.__CPM_NO_G1345))_idleCalmo1029(g,1);}catch(_e1029){}},()=>{try{const _cg196=/cgtrader/i.test(url)||(!(typeof window!=='undefined'&&window.__CPM_NO_G1200)&&/bimbo-renderhub/i.test(url));/* [giro 1200 provvisorio] il bambino delle mascotte (giro 1109) e' un modello voluto, non un corpo di riserva: senza la marca l'ingresso in campo restava al 95% (rosso __CPM_NO_G1200) */if(g&&g.scene)g.scene.traverse(o=>{if(o.isBone)o.userData.rq196=o.quaternion.toArray();if(_cg196)o.userData.cg196=1;});}catch(_e196){}},/* [giro 196 PO-449] marca d'origine (corpo CGTrader si/no) e rotazione di riposo di ogni osso: la copiano i cloni (userData), e il testimone __CPM_T196W riconosce la T-pose (ossa ferme sulla posa di riposo) e i corpi non CGTrader */()=>{try{if(/cgtrader/i.test(url))_omero2977(g);}catch(_e2977){try{window.__CPM_E2977=String(_e2977);}catch(_){}}},()=>{try{if(/cgtrader/i.test(url))_gomito3427(g);}catch(_e3427){try{window.__CPM_E3427=String(_e3427);}catch(_){}}},()=>{try{if(/cgtrader-review-lod1/i.test(url))_gomito3308(g);}catch(_e3308){try{window.__CPM_E3308=String(_e3308);}catch(_){}}},()=>{try{if(/cgtrader/i.test(url))_verso3311(g);}catch(_e3311){try{window.__CPM_E3311=String(_e3311);}catch(_){}}}];const _fine1942=()=>{for(const f of _finali3447)f();res(g);};const _passi1942=(/kit-adapter/i.test(url)&&g&&g.scene)?[()=>_segna470(g.scene,url),()=>_buchi1745(g.scene),()=>_orlo1586(g.scene),()=>_sotto1740(g.scene),()=>_colletto1817(g.scene)]:[];const _g3447=!(typeof window!=='undefined'&&window.__CPM_NO_G3447);if(typeof window!=='undefined'&&window.__CPM_NO_G1942){try{for(const f of _passi1942)f();}catch(_e1586){}_fine1942();}else{let _i1942=0;const _va1942=()=>{if(_i1942>=_passi1942.length){_fine1942();return;}const f=_passi1942[_i1942++];try{f();}catch(_e1586){_i1942=_passi1942.length;}setTimeout(_va1942,0);};/* [giro 3447 · PO-3674] I RITOCCHI RIMASTI IN BLOCCO. Misurato (sito costruito, CPU x4, nei primi secondi dopo «Continua»): la sotto-maglia 412-427 ms in un compito e i ritocchi finali (polsi, braccia, gomito) 320-328: la Home restava ferma. Ora si lavora a tratti di ~8 ms, stesso ordine e stessa geometria; il modello si consegna quando sono finiti tutti. Rosso __CPM_NO_G3447 = i passi del 1942. */if(_passi1942.length&&_g3447){const L=[..._passi1942,..._finali3447],n1=_passi1942.length;L[3]=()=>_sotto1740g(g.scene);let i=0,it=null;const va=()=>{const t0=performance.now();for(;;){if(!it&&i>=L.length){res(g);return;}try{if(it){if(it.next().done){it=null;i++;}}else{const x=L[i]();if(x&&typeof x.next==='function')it=x;else i++;}}catch(_e3447){it=null;i=i<n1?n1:i+1;}if(performance.now()-t0>8)break;}setTimeout(va,0);};setTimeout(va,0);}else if(_passi1942.length)setTimeout(_va1942,0);else _fine1942();}},e=>{try{if(e&&typeof window!=='undefined')(window.__CPM_GLBP196=window.__CPM_GLBP196||{})[url]=[e.loaded||0,e.total||0];}catch(_e196p){}}/* [giro 196] byte arrivati per file: la barra della schermata d'attesa */,rej);
-  }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});
+  }).catch(e=>{try{delete _glbCache[url];}catch(_){}throw e;});_glbCache[url].then(via,via);}
   return _glbCache[url];
 }
 /* [giro 233 · PO-453 «primo avvio leggero»] MISURATO (tests/visual/misura-233.mjs, telefono 375x667, primo avvio): entro 2,5 s dal

@@ -26,3 +26,20 @@ Capienze: stadiumdb.com (pagina di ogni stadio) e Wikipedia «List of European s
 - Ritoccati due guardiani: `stadi-1239` spegne gli stadi veri nel braccio rosso (il mondo di prima non li aveva); `led-appoggiato-2732` non conta come copertura ciò che sta a meno di un'unità dal punto di vista (un punto cadeva a 4 cm dietro l'insegna, dentro la tribuna).
 - Prestazioni, budget-1631 di giorno a bracci alternati (3 giri col nuovo, 3 senza): programmi 65 contro 64-67, memoria 105-108 contro 105-109 MB, tempo per fotogramma dentro la stessa oscillazione. Stadio München: 28.426 triangoli contro 26.474.
 - Non girati: gate completo, partita-vera, mappa intera, telefono vero.
+
+## Seguito del 28/12 sera: lo stadio di Salerno
+
+Antonio, 28/12 21:54Z: «lo stadio arechi di Salerno, fallo please».
+
+- Prima: modello `storico_it` con angoli pieni e coperture su tutti i lati, 36.000 posti usciti dall'hash.
+- Fonti: 37.180 posti, quattro tribune senza raccordi negli angoli, nessuna pista e quindi spalti vicini
+  (it.wikipedia.org/wiki/Stadio_Arechi, copia del 08/04/2025); tribune scoperte, a due anelli, con «a much larger upper tier» e varchi
+  negli angoli (stadiumdb.com/designs/ita/stadio_arechi).
+- Ora: riga `sal` in `STADI_VERI_3528` (angoli aperti, nessuna copertura, `dist` 0,95) e campo nuovo `altoGrande`: in `buildStadium` i confini dei
+  due anelli stanno in `_an3528`; senza il campo i numeri sono quelli di sempre. La tela della folla riceve le file in proporzione e
+  bandiere e sciarpe della curva (src/12, `_surf185`) seguono gli stessi confini.
+- Peso: 21.532 triangoli e 233 oggetti contro 25.120 e 296 di prima.
+- E' l'impianto del 1990. Dal 2026 la Curva Nord e' in demolizione (salernonotizie.it, 03/12/2026) e il progetto prevede anello unico, angoli chiusi e copertura:
+  da rifare quando il nuovo sara' pronto.
+- Non confermati dalle fonti: colore dei seggiolini e forma delle torri faro. Restano quelli del gioco.
+- Interruttore `__CPM_NO_G3528` e guardiano `stadi-veri-3528`, lo stesso del giro (33 stadi, piu' il controllo degli anelli).
