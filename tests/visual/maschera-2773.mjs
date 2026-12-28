@@ -34,7 +34,7 @@ async function braccio(volto, rosso) {
         if (!guscio) return { err: 'niente palla' }; const C = new T.Vector3().setFromMatrixPosition(guscio.matrixWorld); viso = L.sort((a, c) => mondo(a, 0).distanceTo(C) - mondo(c, 0).distanceTo(C))[0]; }
       const P = viso.geometry.attributes.position, ix = viso.geometry.index, W = []; for (let k = 0; k < P.count; k++) W.push(mondo(viso, k));
       const tri = []; for (let k = 0; k < (ix ? ix.count : P.count); k += 3) tri.push([0, 1, 2].map(e => W[ix ? ix.getX(k + e) : k + e]));
-      const tr = new T.Triangle(), c = new T.Vector3(), dist = p => { let d = 9; for (const t of tri) { if (t[0].distanceTo(p) > 0.12) continue; tr.set(...t); tr.closestPointToPoint(p, c); d = Math.min(d, c.distanceTo(p)); } return d; };
+      const tr = new T.Triangle(), c = new T.Vector3(), dist = p => { let d = 9; for (const t of tri) { if (t[0].distanceTo(p) > 0.12) continue; tr.set(...t); tr.closestPointToPoint(p, c); const e = c.distanceTo(p); if (e < d) d = e; /* un triangolo senza area da' NaN e cancellava tutta la misura */ } return d; };
       const G = guscio.geometry.attributes.position;
       // assi della testa nel mondo: avanti dell'osso, dalla maschera stessa
       const B = viso.skeleton.bones.findIndex(x => x.name === 'head'), M = viso.skeleton.bones[B].matrixWorld.clone().multiply(viso.skeleton.boneInverses[B]).multiply(viso.bindMatrix), I = M.clone().invert(), scala = new T.Vector3().setFromMatrixColumn(M, 2).length();
