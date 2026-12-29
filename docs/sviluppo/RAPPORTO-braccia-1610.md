@@ -1665,3 +1665,4 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - Guardiano intercetto-quadro-3734: verde 0,96-1,00, rosso 0,08-0,40.
 - Ritocco al 3733 (duello perso, stesso interruttore): lo sguardo segue prima e di piu' il pallone durante il giro; duello-giro-3733 usciva rosso a tratti (38-40 fotogrammi col pallone fuori), ora 3 su 3 verde (26-32). Resta circa un terzo di secondo col pallone oltre il bordo in due scene.
 - NON GIRATI: gate completo, partita-vera, telefono; cross-area-1281 oltre il tempo (290 s).
+- Dopo l'unione con main: festa-libera-3472 (1-4 fotogrammi) e recupero-pallone-3640 (una scena a 0,63-0,68) escono rossi a tratti; rifatti sulla versione prima del 3734 fanno lo stesso (2 rossi su 3 ciascuno). Si riparano col 3735.
