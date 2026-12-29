@@ -20,6 +20,7 @@
     "pronta-3544": "node pronta-3544.mjs",
     "pronta-3544:rosso": "CPM_ROSSO=1 node pronta-3544.mjs",
     "fila-3559": "node fila-3559.mjs",
+    "pullman-3675": "CPM_ROSSO=1 node pullman-3675.mjs && node pullman-3675.mjs && CPM_GB=2 node pullman-3675.mjs",
     "poca-memoria-3658": "node poca-memoria-3658.mjs && CPM_ROSSO=1 node poca-memoria-3658.mjs",
     "fila-3559:rosso": "CPM_ROSSO=1 node fila-3559.mjs",
     "censo-3559": "node censo-3559.mjs",
