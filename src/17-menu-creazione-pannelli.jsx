@@ -183,6 +183,7 @@ const CREDITI254=[
     {n:"«Interface Sounds» e «85 Short Music Jingles»",d:"Suoni dell'interfaccia e jingle della carriera. Fonte: opengameart.org",aut:"Kenney (kenney.nl)",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Victory Fanfare Short»",d:"Fanfara di trofei e cerimonie. Fonte: opengameart.org",aut:"cynicmusic",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Beach Sports Theme (Loop)»",d:"Musica dei menu. Fonte: opengameart.org",aut:"Trex0n (Cal McEachern)",lic:"CC0 1.0 (pubblico dominio)"},
+    ...((typeof window!=='undefined'&&window.__CPM_NO_G3584)?[]:[/* [giro 3584] la sigla */{n:"«Tutti in campo»",d:"Sigla del gioco. Basso e batteria registrati dal vero da Karoryfer Samples e Versilian Studios, CC0",aut:"Realizzata per Korward Elite"}]),
     {n:"«Aeitian National Anthem»",d:"Inno a centrocampo (primi 9 secondi, con dissolvenza). Fonte: opengameart.org",aut:"Spring",lic:"CC0 (pubblico dominio)"},
     {n:"«Happy Adventure (Loop)»",d:"Musica della carriera. Fonte: opengameart.org",aut:"TinyWorlds",lic:"CC0 1.0 (pubblico dominio)"},
     /* [giro 2696] i cinque temi, CC0: attribuzione non richiesta, voci di cortesia */

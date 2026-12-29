@@ -13485,7 +13485,9 @@ const AudioMgr=(function(){
   //   dissolvenza del giro 161 (musicStart/musicStop), SENZA il brusio sotto; la musica continua senza ripartire passando da una di queste
   //   schermate all'altra (una sola scena 'home'); si ferma entrando in carriera o in partita. Rosso: window.__CPM_NO_G430 → la 7.999.217.
   const _g430On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G430);
-  const MENU430='music/menu/429-a-orchestra';
+  /* [giro 3584 · PO-3811, Antonio 29/12 «crea una sigla del gioco…», e sulla schermata iniziale: «Si»] LA SCHERMATA INIZIALE SUONA LA SIGLA «Tutti in campo» (nostra):
+     stesse schermate, volume, dissolvenze e regole del giro 430, file piu' leggero del brano d'orchestra che sostituisce. Rosso window.__CPM_NO_G3584. Guardiano sigla-3584. */
+  const MENU430=(typeof window!=='undefined'&&window.__CPM_NO_G3584)?'music/menu/429-a-orchestra':'music/menu/3584-tutti-in-campo';
   const _MENU430=/^(home|offers|create|trial|cinematic)$/;
   let _intro430=false;
   let _suona429=null;
@@ -14131,7 +14133,7 @@ const AudioMgr=(function(){
   /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
      secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
   const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
-    sfida:['sfida','vigilia-c'],addio:['vittoria-b'],/* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
+    sfida:['sfida','vigilia-c'],addio:['vittoria-b','vita-b'],/* [giro 3584] un brano solo si ripeteva subito dopo una vittoria, a giorni alterni *//* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
   const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
     if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
@@ -95517,6 +95519,7 @@ const CREDITI254=[
     {n:"«Interface Sounds» e «85 Short Music Jingles»",d:"Suoni dell'interfaccia e jingle della carriera. Fonte: opengameart.org",aut:"Kenney (kenney.nl)",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Victory Fanfare Short»",d:"Fanfara di trofei e cerimonie. Fonte: opengameart.org",aut:"cynicmusic",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Beach Sports Theme (Loop)»",d:"Musica dei menu. Fonte: opengameart.org",aut:"Trex0n (Cal McEachern)",lic:"CC0 1.0 (pubblico dominio)"},
+    ...((typeof window!=='undefined'&&window.__CPM_NO_G3584)?[]:[/* [giro 3584] la sigla */{n:"«Tutti in campo»",d:"Sigla del gioco. Basso e batteria registrati dal vero da Karoryfer Samples e Versilian Studios, CC0",aut:"Realizzata per Korward Elite"}]),
     {n:"«Aeitian National Anthem»",d:"Inno a centrocampo (primi 9 secondi, con dissolvenza). Fonte: opengameart.org",aut:"Spring",lic:"CC0 (pubblico dominio)"},
     {n:"«Happy Adventure (Loop)»",d:"Musica della carriera. Fonte: opengameart.org",aut:"TinyWorlds",lic:"CC0 1.0 (pubblico dominio)"},
     /* [giro 2696] i cinque temi, CC0: attribuzione non richiesta, voci di cortesia */
