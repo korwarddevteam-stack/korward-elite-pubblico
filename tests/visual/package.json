@@ -940,6 +940,7 @@
     "viso-3093": "node viso-3093.mjs && CPM_CASO=A CPM_FINESTRE=12 CPM_NO_G3093=1 node viso-3093.mjs",
     "viso-3094": "node viso-3094.mjs && CPM_NO_G3094=1 node viso-3094.mjs",
     "apertura-3d-3341": "node apertura-3d-3341.mjs && CPM_ROSSO3341=1 node apertura-3d-3341.mjs",
+    "apertura-pc": "node apertura-pc.mjs && ! CPM_NO_CINEMA=1 node apertura-pc.mjs",
     "immagini-3088": "node immagini-3088.mjs && ! CPM_NO_G3088=1 node immagini-3088.mjs",
     "carriera-3095": "node carriera-3095.mjs && ! CPM_NO_G3095=1 node carriera-3095.mjs",
     "presidente-3087": "node presidente-3087.mjs && ! CPM_NO_G3087=1 node presidente-3087.mjs",
