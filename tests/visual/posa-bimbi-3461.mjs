@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+/* [giro 3461 · PO-3688] I BAMBINI STANNO DRITTI E HANNO GLI ARTI DELLA LORO ETA' («I bambini sono ancora deformati, arti troppo lunghi rispetto al corpo», Antonio 29/12).
+   Scene vere (scuola, ospedale, famiglia in piazza a 4 e 9 anni), ossa lette nel disegno a due istanti.
+   P) chi sta in piedi: ginocchia piegate non oltre 8 gradi, busto fra -7 e +8 gradi, collo in avanti non oltre 14; S) chi sta seduto sul letto resta seduto (ginocchia oltre 80);
+   L) lunghezze su statura: femore+tibia fra 0,40 e 0,47, omero+avambraccio+mano fino al medio fra 0,33 e 0,38 (sotto le medie vere CDC, Series 11 n. 249, mai sopra).
+   ROSSO __CPM_NO_G3461: in ogni scena almeno un bambino in piedi con ginocchia oltre 9 gradi e collo oltre 14. Nessun bambino letto = non giudicato = rosso. */
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+await import('./braccia-scene-3199.mjs'); const { apri } = await import('./braccia-passi-1610.mjs'), { SCENE } = await import('./zfight-scene-1241.mjs'), { startServer, launchBrowser } = await import('./lib/harness.mjs');
+const conta = `const P=window.__P1610;if(!P||!P.s)return;const Q=window.__Q3461||(window.__Q3461={T:[2,6],R:[]});if(!Q.T.length||P.t-(window.__B80.t0||0)<Q.T[0]*1000)return;const t=Q.T.shift(),T=THREE,visti=new Set();P.s.updateMatrixWorld(true);
+P.s.traverseVisible(o=>{if(!o.isSkinnedMesh||!/Skin_Head/.test(([].concat(o.material)[0]||{}).name||''))return;let k=o;while(k&&!k.userData.bimbo1108)k=k.parent;if(!k||visti.has(k))return;visti.add(k);const B={};k.traverse(b=>{if(b.isBone&&!B[b.name])B[b.name]=b;});const h=k.userData.bimbo1108.alt,q=k.getWorldQuaternion(new T.Quaternion()).invert(),W=n=>B[n].getWorldPosition(new T.Vector3()),D=(a,b)=>W(b).sub(W(a)).applyQuaternion(q),G=57.2958,av=(a,b)=>{const d=D(a,b);return Math.atan2(d.z,d.y)*G;},l=(a,b)=>D(a,b).length()/h,r=x=>+x.toFixed(3),pi=s=>D(s+'Thigh',s+'Calf').angleTo(D(s+'Calf',s+'Foot'))*G;
+Q.R.push({t,anni:(k.userData.forma3460||{}).anni,gin:r(Math.max(pi('L_'),pi('R_'))),busto:r(av('Hip','NeckTwist01')),collo:r(av('NeckTwist01','Head')),gamba:r(l('R_Thigh','R_Calf')+l('R_Calf','R_Foot')),braccio:r(l('R_Upperarm','R_Forearm')+l('R_Forearm','R_Hand')+l('R_Hand','R_Mid1')+l('R_Mid1','R_Mid2')+2*l('R_Mid2','R_Mid3'))});});`;
+const eta = (k, n) => { if (!n) return {}; const pl = SCENE[k][1].player, season = Math.max(n + 1, pl.season || 1); return { player: { ...pl, season, life: { ...(pl.life || {}), stage: 'genitore', name: (pl.life || {}).name || 'Elena', since: { s: season - n } } } }; };
+const srv = await startServer(), b = await launchBrowser(); let ko = 0; const dice = (ok, x) => { if (!ok) ko++; console.log(`${ok ? '  ok' : '  NO'} ${x}`); };
+for (const [k, n, N] of [['scuola', 0, 4], ['ospedale', 0, 3], ['vita.pallone', 4, 1], ['vita.pallone', 9, 1]]) for (const rosso of [0, 1]) { let Q = null;
+  const r = await apri(b, srv.address().port, k, { props: eta(k, n), sec: 6.4, conta, foto: [], subito: true, flag: rosso ? ['__CPM_NO_G3461'] : [], eti: '-3461', pagina: async p => { const c = p.context(), f = c.close.bind(c); c.close = async () => { Q = await p.evaluate(() => window.__Q3461).catch(() => null); return f(); }; } }).catch(e => ({ err: String(e.message).slice(0, 100) }));
+  const R = Q ? Q.R : [], su = R.filter(x => x.gin < 60), giu = R.filter(x => x.gin >= 60), nome = `${k}${n ? ' a ' + n + ' anni' : ''}`, M = (L, f) => L.length ? Math.max(...L.map(f)).toFixed(1) : '-';
+  if (R.length !== N * 2 || !su.length) { dice(false, `${nome}: non giudicato, ${R.length} letture ${r.err || ''} ${(r.pe || [])[0] || ''}`); continue; }
+  const riga = `ginocchia ${M(su, x => x.gin)}, busto ${M(su, x => Math.abs(x.busto))}, collo ${M(su, x => x.collo)}`;
+  if (rosso) dice(su.some(x => x.gin > 9 && x.collo > 14), `ROSSO ${nome}: ${riga}`);
+  else { dice(su.every(x => x.gin <= 8 && x.busto >= -7 && x.busto <= 8 && x.collo <= 14), `P ${nome}: ${riga}`); if (k === 'ospedale') dice(giu.length === 2 && giu.every(x => x.gin > 80), `S ${nome}: seduto, ginocchia ${giu.map(x => x.gin.toFixed(0))}`);
+    dice(R.every(x => x.gamba >= 0.40 && x.gamba <= 0.47 && x.braccio >= 0.33 && x.braccio <= 0.38), `L ${nome}: gamba ${[...new Set(R.map(x => x.gamba))]} · braccio ${[...new Set(R.map(x => x.braccio))]} della statura`); } }
+await b.close(); srv.close(); console.log(`${ko ? 'ROSSO' : 'VERDE'} posa-bimbi-3461${ko ? ': ' + ko + ' prove cadute' : ''}`); process.exit(ko ? 1 : 0);
