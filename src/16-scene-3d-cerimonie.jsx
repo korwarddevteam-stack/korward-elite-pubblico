@@ -26,6 +26,8 @@
 function ProTransitionScreen({player,onChoose}){
   const _dk=window.innerWidth>=640;
   const{offers,forced,perf}=React.useMemo(()=>generateProContracts(player),[player.name,player.season,player.club?.id,player.u18Seasons,player.ovr,player.hasAgent,player.squadRole]);/* [7.262.0] doppia rete: il seed rende le offerte stabili anche dopo un reload, il memo evita di rigenerarle a ogni render */
+  const preso3594=useRef(false),scegli3594=o=>{preso3594.current=!!(o&&!o.isStayU18);onChoose(o);};
+  useEffect(()=>{const via=preparaArrivo3594(offers,player);return()=>{if(via)via();if(!preso3594.current)buttaScena3441('arrivoclub');};},[offers]);// eslint-disable-line -- [giro 3594] l'arrivo dell'offerta principale si monta mentre si legge
   const u18S=player.u18Seasons||0;
   const _n85=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?u18S+1:Math.min(2,Math.max(1,u18S));/* [giro 85 bassa] u18Seasons e' GIA' incrementato alla chiusura (1 dopo la prima stagione): la barra contava una stagione in piu' («2 di 2» dopo una sola). Rosso __CPM_NO_PICCOLI85 */
   const[selIdx,setSelIdx]=useState(0);
@@ -34,8 +36,8 @@ function ProTransitionScreen({player,onChoose}){
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
       if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();setSelIdx(i=>Math.min(offers.length-1,i+1));return;}
       if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();setSelIdx(i=>Math.max(0,i-1));return;}
-      if(e.key==="Enter"){e.preventDefault();if(offers[selIdx])onChoose(offers[selIdx]);return;}
-      if(["1","2","3"].includes(e.key)){const i=parseInt(e.key)-1;if(offers[i])onChoose(offers[i]);}
+      if(e.key==="Enter"){e.preventDefault();if(offers[selIdx])scegli3594(offers[selIdx]);return;}
+      if(["1","2","3"].includes(e.key)){const i=parseInt(e.key)-1;if(offers[i])scegli3594(offers[i]);}
     };
     window.addEventListener("keydown",h);return()=>window.removeEventListener("keydown",h);
   },[offers,selIdx,onChoose]);// eslint-disable-line
@@ -99,7 +101,7 @@ function ProTransitionScreen({player,onChoose}){
                 {o.isNonConfirmed&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.lossBg,color:TH.danger}}>❌ Non confermato</span>}
               </div>
             </div>
-            <Btn onClick={()=>onChoose(o)} v={o.isMain?"primary":o.isStayU18?"secondary":"ghost"} style={{flexShrink:0,padding:"9px 12px",fontSize:FS.small,...(typeof _F2794==='function'&&_F2794()?{flex:"1 1 100%",minHeight:48,fontSize:FS.bodyLg}:{})}}>
+            <Btn onClick={()=>scegli3594(o)} v={o.isMain?"primary":o.isStayU18?"secondary":"ghost"} style={{flexShrink:0,padding:"9px 12px",fontSize:FS.small,...(typeof _F2794==='function'&&_F2794()?{flex:"1 1 100%",minHeight:48,fontSize:FS.bodyLg}:{})}}>
               {o.isStayU18?"Resta →":"Accetta →"}
             </Btn>
           </div>
@@ -6532,7 +6534,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(!av)continue;av.position.set((i-(N-1)/2)*SP,0,LZ);av.rotation.y=0;line.add(av);men.push(av);
           /* [giro 1588 · PO-1815] lo sponsor di maglia del club sul petto, nitido come in partita: la maglia della serata era a tinta unita,
              senza marchio (misurato: nessuna trama sulle 4 maglie dei primi piani). Il portiere ha la sua divisa e non lo porta. */
-          if(K2229)try{const n29=(st.current.nomi||[])[i],k29=isGk?kitP2229:kitS2229;K2229._applyHyperKit(av,(!isHero&&num2229[n29]==null)?Object.assign({},k29,{scarpa1790:scarpe2229(num2229,n29)||undefined}):k29,null,isHero?(heroNum||10):num2229[n29]);}catch(_e2229){}
+          if(K2229)try{const n29=(st.current.nomi||[])[i],k29=isGk?kitP2229:kitS2229;K2229._applyHyperKit(av,(!isHero&&num2229[n29]==null)?Object.assign({},k29,{scarpa1790:scarpe2229(num2229,n29)||undefined}):k29,null,isHero?(heroNum||10):num2229[n29],undefined,_nm3610(n29));}catch(_e2229){}
           else try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt')_stemma1838(b,club);});}catch(_e1838){}/* [giro 1838] lo stemma, portieri compresi */
           if(!isGk&&!K2229)try{const _sp88=(typeof sponsorMaglia1090==='function')?sponsorMaglia1090(club):null;const K88=_sp88&&(typeof kitCG489==='function')?(window.__K1588||(window.__K1588=kitCG489(new Map()))):null;
             if(K88&&K88._decal1588)av.traverse(m=>{const b=m.material;if(m.isSkinnedMesh&&m.visible&&b&&!Array.isArray(b)&&b.name==='HyperShirt')K88._decal1588(m,_sp88,homeHex,b);});}catch(_e88){}
@@ -9054,7 +9056,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const _re208=(typeof window!=='undefined'&&window.__CPM_NO_G208)?/^Hyper(Shirt|Shorts|Socks)$/:/^HyperShirt$/;/* [giro 208 PO-469 — rosso __CPM_NO_G208] decisione PO 15/11: la correzione del colore vale SOLO per la maglia; pantaloncini e calzettoni tornano come prima del giro 204 (misurato pullman-204: pantaloncini bianchi luminosita' 0,890 col 204 contro 0,984 prima) */
           for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
         const K2451=(_g2451()&&_g1615()&&!(typeof window!=='undefined'&&(window.__CPM_NO_G204||window.__CPM_NO_G208))&&typeof kitCG489==='function'&&typeof buildKit==='function')?kitCG489(new Map()):null,kit2451=K2451?kitParata2451(club,homeHex,awayHex,_LUCE1615):null;
-        let gk2452=null;/* [giro 2452] */const _veste2451=(av,i)=>{const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);K2451._applyHyperKit(av,q&&q.gk?gk2452:kit2451,null,n);
+        let gk2452=null;/* [giro 2452] */const _veste2451=(av,i)=>{const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);K2451._applyHyperKit(av,q&&q.gk?gk2452:kit2451,null,n,undefined,_nm3610(i===0?nome:q&&q.n));
           av.traverse(m=>{if(!m.isMesh||!m.material)return;for(const c of (Array.isArray(m.material)?m.material:[m.material])){if(!c||c._k204||!/^HyperShirt$/.test(c.name||''))continue;c._k204=1;_opaca1615(c);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
         const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
@@ -11125,6 +11127,7 @@ function _g3544(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3544);}
 /* [giro 3548 · PO-3775, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] CHI SALTA LA FIRMA NON ASPETTA. Le visite si montavano a firma aperta e l'arrivo a visite aperte: chi toccava
    «Salta» subito le trovava ancora da montare. Da 6 GB in su le visite si preparano mentre si legge l'offerta, appena la firma e' pronta, e l'arrivo durante la firma, appena lo sono le visite.
    Rosso window.__CPM_NO_G3548 */
+function _g3563(){return typeof _g3562==='function'&&_g3562()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3563);}/* [giro 3563 · PO-3790] firma aperta: visite e arrivo cominciano a montarsi appena il velo si alza (0,3 s, prima 1,5) */
 function _g3548(){return _g3544()&&_g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3548)&&_pari3559()>1;}
 /* torna la funzione che smette di aspettare; se il posto e' preso dall'intervista della settimana, che col club nuovo non serve piu', glielo toglie */
 function preparaVisite3548(club,p){const d={tipo:'visita',club},q={...p,club},iv=setInterval(()=>{if(_PR3441.has('infermeria')){clearInterval(iv);return;}if(statoScelta3437('firma')!=='pronta'||_VELATI1029>0)return;
@@ -11132,21 +11135,29 @@ function preparaVisite3548(club,p){const d={tipo:'visita',club},q={...p,club},iv
 /* la scena in corso e' finita da sola ma la prossima si sta ancora montando: resta sull'ultima inquadratura, viva, al massimo 6 s. Un tocco qualunque passa subito avanti */
 function tieni3544(come,k,vai){if(come!=='tempo'||!_g3544()||statoScelta3437(k)!=='monta')return vai();const t0=performance.now();let iv=0;const via=()=>{clearInterval(iv);document.removeEventListener('click',via,true);vai();};
   iv=setInterval(()=>{if(statoScelta3437(k)!=='monta'||performance.now()-t0>6000)via();},100);document.addEventListener('click',via,true);}
+/* [giro 3594 · PO-3821, Antonio 28/12 «Spingi tutta la notte!»] IL PRIMO CLUB DA PROFESSIONISTA. Dalla Primavera si passa all'arrivo senza firma ne' visite davanti, quindi nessuno preparava lo stadio:
+   3,4-5,5 s sotto il velo (robot, CPU x2). Ora si monta mentre si leggono le offerte, col club dell'offerta principale; chi ne sceglie un'altra lo apre come prima. Rosso window.__CPM_NO_G3594 */
+function temaArrivo3594(club,contractType,p0){const p=p0||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});}
+function firmaArrivo3594(club,n,T){return [club&&club.id,n,T.id,T.seme,T.arrivo.num].join('|');}
+function palcoArrivo3594(club,player,T,q){return <PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={q} total={3} seed={Math.abs(T.seme)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[String((player&&player.name)||'')||"eroe"]}/>;}
+function _g3594(){return _g3544()&&_g3441()&&arrivo2560On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3594);}
+/* il giocatore e' ancora quello della stagione che finisce: l'arrivo lo vede nella prossima */
+function preparaArrivo3594(offers,p){try{const o=(offers||[]).find(x=>x&&x.club&&!x.isStayU18);if(!o||!_g3594())return;return dopoVelo3441(()=>{const q={...p,season:(p.season||1)+1},T=temaArrivo3594(o.club,o.contractType,q);preparaScena3441('arrivoclub',palcoArrivo3594(o.club,q,T,0),firmaArrivo3594(o.club,String(p.name||''),T));},1);}catch(_e){}}
 function ArrivoScena2560({club,contractType,player,attesa,prepara,onContinue}){
   useScena3513(attesa?null:'stadio',attesa?null:'sfida');/* [giro 3513] */
   const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
   /* [giro 3544 · PO-3771] `prepara`: la scena che copre questa e' l'ultima (le visite, o la firma se le visite non ci sono), e intanto lo stadio si monta di nascosto. Rosso window.__CPM_NO_G3544 */
   useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),_PR3441.has('arrivoclub')?30:450);return()=>clearTimeout(t);},[attesa,su]);
-  useEffect(()=>{if(!prepara||su||!_g3544())return;if(prepara==='firma'){/* [giro 3548] */if(!_g3548())return;const iv=setInterval(()=>{if(statoScelta3437('infermeria')!=='pronta')return;clearInterval(iv);preparaScena3441('arrivoclub',palco(0),fir);},400);return()=>clearInterval(iv);}const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai);},[prepara]);// eslint-disable-line
+  useEffect(()=>{if(!prepara||su||!_g3544())return;if(prepara==='firma'){/* [giro 3548] */if(!_g3548())return;const iv=setInterval(()=>{if(statoScelta3437('infermeria')!=='pronta')return;clearInterval(iv);preparaScena3441('arrivoclub',palco(0),fir);},400);return()=>clearInterval(iv);}const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai,_g3563()?1:0);},[prepara]);// eslint-disable-line
   useEffect(()=>()=>buttaScena3441('arrivoclub'),[]);
-  const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
+  const T=React.useMemo(()=>temaArrivo3594(club,contractType,player),[]);
   const V=VOCI2560[T.lv],i=T.seme,ult=b===2,stadio=getStadiumName(club),q=QUOTES2560[Math.abs(hashStr((club?.id||"x")+n))%QUOTES2560.length];
   const fine=()=>onContinue&&onContinue(T.id),R=[
     {t:"🎉 Ufficiale · "+(contractType||"Nuovo contratto"),n:club?.n||club?.name||"",s:`🏟️ ${stadio} · ${String(T.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} ${T.lv?"spettatori":"persone"}`},
     {t:V.m[i%3],n:"Numero "+T.arrivo.num,s:`💬 Il mister: «${q}»`},
     {t:V.t[(i>>>2)%3],n,s:V.g[(i>>>4)%V.g.length]}][b];
-  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"},fir=[club&&club.id,n,T.id,i,T.arrivo.num].join('|');
-  const palco=q=><PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={q} total={3} seed={Math.abs(i)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[n||"eroe"]}/>;
+  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"},fir=firmaArrivo3594(club,n,T);
+  const palco=q=>palcoArrivo3594(club,player,T,q);
   return(<div data-cpm="arrivo2560" data-tema={T.id} data-lv={T.lv} style={{position:"fixed",inset:0,zIndex:9000,background:sf2756("#050810")}}>
     {su&&<ScenaPronta3441 k="arrivoclub" firma={fir}>{palco(b)}</ScenaPronta3441>}
     <div style={{position:"absolute",left:0,right:0,top:0,display:"flex",justifyContent:"center",padding:"calc(env(safe-area-inset-top, 0px) + 44px) 18px 64px",background:"linear-gradient(180deg,rgba(5,8,16,0.74) 0%,rgba(5,8,16,0.6) 68%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}>{/* il velo segue l'altezza delle parole: col testo ingrandito resta sotto tutte */}
@@ -11856,7 +11867,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
           const kit=o.ruolo==='staff'?kitSt518:(tuta?kitMi:(o.ruolo==='gk'?kitGk:kitCasa));
           const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;
           const s2229=(!o.eroe&&!tuta&&o.ruolo!=='staff')?scarpe2229(num2229,o.nome):null;/* [giro 2229] gli scarpini della partita anche a chi in ritiro non porta il numero */
-          try{if(K489)K489._applyHyperKit(av,s2229?Object.assign({},kit,{scarpa1790:s2229}):kit,null,o.eroe&&heroNum?heroNum:undefined);}catch(_e){}
+          try{if(K489)K489._applyHyperKit(av,s2229?Object.assign({},kit,{scarpa1790:s2229}):kit,null,o.eroe&&heroNum?heroNum:undefined,undefined,o.eroe&&heroNum?_nm3610(o.nome||NM.eroe):undefined);}catch(_e){}
           if(tuta){try{if(K489&&K489._vesti573)K489._vesti573(av,'tuta',kitCasa);}catch(_e){}}/* [giro 573 · decisione PO 04/12 «tuta in ritiro»] il mister del ritiro in tuta del club */
           av.userData.kit489={pattern:kit.pattern||'solid',shirt:kit.shirt,c2:kit.c2||null};
           const ap=o.eroe&&heroAppr?heroAppr:((typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(tuta?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||(key+'_'+o.slot))))):null);
@@ -12732,6 +12743,9 @@ function datiFestaSalvezza394(player,misterNome){const io=String((player&&player
     minuto:null,misterNome:misterNome||"Il mister",risata:RISATE394[h%RISATE394.length],avv:"",seme:h,scena:'cerchio'};}
 /* le foto pesano nel salvataggio: restano solo sulle 4 feste piu' recenti (la voce resta, la foto no) */
 function capFoto882(a){try{if(!Array.isArray(a))return a;let n=0;const out=a.slice();for(let i=out.length-1;i>=0;i--){const e=out[i];if(e&&e.foto){n++;if(n>4){const c={...e};delete c.foto;out[i]=c;}}}return out;}catch(_e){return a;}}
+/* [giro 3610 · PO-3837, Antonio 29/12 «manca il nome sulla maglia con la nazionale»] fuori dalla partita le scene passavano al pittore della maglia il numero e non il nome:
+   dietro restava il numero da solo (Nazionale e club). Il cognome si passa ovunque si passa il numero. Rosso __CPM_NO_G3610. */
+function _nm3610(n){return(!n||n==='eroe'||(typeof window!=='undefined'&&window.__CPM_NO_G3610))?undefined:_cognome854(n);}
 function _cognome854(n){const s=String(n||"").trim().split(/\s+/);return (s.length>1?s.slice(1).join(" "):s[0]||"").toUpperCase();}
 /* [PO-434] LA CONSEGNA DELLA FASCIA (Antonio 21/12 09:09 sul questionario: «quando diventa capitano, consegna della fascia nello
    spogliatoio con scena 3D»). Stessa stanza, stessi corpi e stessa regia della scena dopo la sconfitta (giro 879, gia' collaudata:
@@ -13314,7 +13328,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const fai=function*(o){const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
         const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
         const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;if(pz3549)yield;
-        try{if(K&&mi)K._sotto3577(av,kit);else if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined));}catch(_e){}if(pz3549)yield;
+        try{if(K&&mi)K._sotto3577(av,kit);else if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined),undefined,mi||o.num==null?undefined:_nm3610(o.nome));}catch(_e){}if(pz3549)yield;
         if(mi){try{const ab=(typeof abitoMister==='function')?abitoMister('giacca'):'giacca';if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,ab,kitCasa);else if(K&&K._vesti573)K._vesti573(av,ab,kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         if(pres)try{if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,'tuta',kit);else if(K&&K._vesti573)K._vesti573(av,'tuta',kit);}catch(_e){}/* l'abito lo da' il kit (giro 1902) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
@@ -14221,6 +14235,8 @@ function facciata1315(opp){let c=null;try{c=(opp&&typeof stadiumConfigFor==='fun
      rampe (le torri con le rampe a spirale). Rosso window.__CPM_NO_G1400 = come prima. */
   const g14=_g1400();
   if(g14){if(k==="ferro")stile="ferro";else if(k==="collina")stile="collina";else if(!k&&tp==="storico_it")stile="rampe";}
+  /* [giro 3528] stadio vero: la facciata viene da misura, sagoma e materiali della sua riga (src/10); la modernita' a sorte metteva la stessa a mezzo campionato */
+  if(g14&&c&&c.vero){const t=c.tinta1239|0;stile=c.fac3528||(k==="vela"?"vetro":k==="mattoni"||k==="arena"||k==="ferro"?k:cap<9000?"borgo":tp==="storico_it"?"rampe":t===4?"ferro":t===2?"catino":t===0?"mattoni":t===3?(tw==="tetto"?"arena":"mattoni"):c.roof==="full"?"vetro":"catino");}
   const h=stile==="collina"?Math.max(11,Math.min(15,8+cap/6000)):stile==="borgo"?11:Math.max(13,Math.min(26,9+cap/5500)),r=Math.max(52,Math.min(76,48+cap/3000));
   const torri=stile==="arena"?"tetto":stile==="borgo"?"traliccio":(tw==="tetto"&&stile!=="vetro")?"perimetrali":tw==="tetto"?"tetto":tw;
   const out={stile,h:+h.toFixed(1),r:+r.toFixed(1),torri,cap,tpl:tp,kind:k||null};
@@ -17476,7 +17492,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
          a meta' della sua statura). Qui l'eroe torna alla sua statura vera e i bambini crescono di 1,08 (dopo SCALE1234: 1,15-1,27 m).
          Rosso __CPM_NO_G1095. */
       const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()&&!(typeof _g1096==='function'&&_g1096())?CIMA1095:1)});/* [giro 1096] la cima della testa ora la misura corpoCG23 */
-      if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}yield;
+      if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}yield;
         try{if(K&&K._vesti573g&&(tipo==="ospedale"||tipo==="beneficenza"))yield* K._vesti573g(av,(tipo==="beneficenza"&&typeof window!=='undefined'&&window.__CPM_NO_GV863)?'giacca':'tuta',kitCasa);}catch(_e){}/* [vestito eroe 14/12] sul palco della fondazione niente abito: la giacca del pacchetto (la stessa del mister, «terribile», sostituita dalla tuta il 09/12) diventa la tuta di rappresentanza del club, come in ospedale. Rosso __CPM_NO_GV863 */
         stato.abito=(av.userData&&av.userData.abito573&&av.userData.abito573.abito)||'kit';stato.calzoncini=calzoncini863(av,stato.abito==='tuta');
         try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
@@ -17975,7 +17991,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       try{/* l'eroe, seduto sul bordo del lettino, in divisa del club */
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
         const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});
-        if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}yield;
+        if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}yield;
           stato.calzoncini=(typeof calzoncini863==='function')?calzoncini863(av,false):0;
           try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','infermeria','eroe'):null;stato.figurina=!!fg;
@@ -19763,7 +19779,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
       const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
       const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)});
-      if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
+      if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}
         try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
         const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','autografi-883','eroe'):null;stato.figurina=!!fg;
         if(!fg){try{const a2=(typeof AVATARS!=='undefined')&&AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
@@ -19787,7 +19803,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       for(let i=0;i<6;i++){const kb=N80?{shirt:MAGL[(i+(seme%3))%6],c2:'#f2f2f2',shorts:PANT[(i+(seme%5))%6],socks:'#f2f2f2',shoes:SCARPE[i],pattern:'solid'}:kitCasa;
         const b=corpoCG23(pkg,{shirt:kb.shirt,shorts:kb.shorts,socks:kb.socks,shoes:kb.shoes,altezza:N80?1.02+R(60+i)*0.2:1.16+R(60+i)*0.22});if(!b)continue;
         if(N80){try{if(K)K._applyHyperKit(b,kb,null,undefined);stato.maglie.push(null);stato.vestiti.push({maglia:kb.shirt,pant:kb.shorts});}catch(_e){}try{cgCorporatura(b,{girth:0.9});}catch(_e){}}/* [giro 991 · PO-1191] vestiti da tifosi: nessun numero, pantaloncini da passeggio */
-        else{try{if(K)K._applyHyperKit(b,kitCasa,null,heroNum||undefined);stato.maglie.push(heroNum||0);}catch(_e){}}/* la TUA maglia: colori del club e il tuo numero */
+        else{try{if(K)K._applyHyperKit(b,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);stato.maglie.push(heroNum||0);}catch(_e){}}/* la TUA maglia: colori del club e il tuo numero */
         const fb=(typeof figurina240==='function')?figurina240(b,'bimbo883|'+seme+'|'+i,'autografi-883','bambino'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi883/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(N80?1.32:1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
@@ -20288,7 +20304,7 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     Promise.all([pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,...altri]).then(([pkg,_v,...ex])=>{if(!pkg||!alive)return;const clip=n=>{for(const q of [pkg,...ex]){const c=q&&(q.animations||[]).find(c=>c&&c.name===n);if(c)return c;}return null;};
       const cid=String((club&&(club.id||club.n))||'club');
       const eroeG=function*(){try{const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},alt=Math.min(1.95,ce.height||1.86);const abE=amb&&amb.abito,av=corpoCG23(pkg,{shirt:kitE.shirt,shorts:kitE.shorts,socks:kitE.socks,altezza:alt});
-        if(av){yield 1;try{if(abE)K._sotto3577(av,kitE);else K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined));yield 1;if(abE)yield* K._vesti573g(av,'tuta',abE);}catch(_e){}yield 1;if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+        if(av){yield 1;try{if(abE)K._sotto3577(av,kitE);else K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined),undefined,abE||!heroNum?undefined:_nm3610(nome));yield 1;if(abE)yield* K._vesti573g(av,'tuta',abE);}catch(_e){}yield 1;if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
           if(!figurina240(av,nome||'eroe',PN,'eroe'))try{const a2=AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}
           if(!abE)try{_pelle957(_gambe957(av));}catch(_e){}
           scene.add(av);const B=ossa(av);eroe=av;stato.corpi++;
@@ -20768,7 +20784,7 @@ function _g2922(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__C
 function uomo2570(scene,pkg,K,o){return _drena720(uomo2570g(scene,pkg,K,o));}
 function* uomo2570g(scene,pkg,K,o){const T=THREE,ce=o.avatarId!=null&&typeof corpoEroe431==='function'?corpoEroe431(o.avatarId):{height:o.h||1.80,girth:1},k=o.abito;
   const av=corpoCG23(pkg,{shirt:k.shirt,shorts:k.pantaloni||k.shorts,socks:k.socks||k.pantaloni,shoes:k.scarpe,altezza:Math.min(1.95,ce.height||1.8)});if(!av)return null;const kk=Object.assign({shorts:k.pantaloni,socks:k.pantaloni,shoes:k.scarpe,pattern:'solid'},k);
-  try{if(K&&K._vesti573g&&(k.stile||o.vesti))K._sotto3577(av,kk);else if(K)K._applyHyperKit(av,kk,null,o.num);}catch(_e){}yield 1;try{if(K&&K._vesti573g&&(k.stile||o.vesti))yield* K._vesti573g(av,o.lungo||'tuta',kk);}catch(_e){}yield 1;if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+  try{if(K&&K._vesti573g&&(k.stile||o.vesti))K._sotto3577(av,kk);else if(K)K._applyHyperKit(av,kk,null,o.num,undefined,o.num?_nm3610(o.nome):undefined);}catch(_e){}yield 1;try{if(K&&K._vesti573g&&(k.stile||o.vesti))yield* K._vesti573g(av,o.lungo||'tuta',kk);}catch(_e){}yield 1;if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
   const fg=o.nome?figurina240(av,o.nome,o.scena,o.ruolo||'eroe',o.tipo):null;if(!fg&&o.avatarId!=null){try{const a2=AVATARS[((o.avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
   av.position.set(o.x,o.y||0,o.z);av.rotation.y=o.ry||0;scene.add(av);av.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});const c=(pkg.animations||[]).find(a=>a&&a.name===(o.clip||'idle')),mx=new T.AnimationMixer(av);if(c){const a=mx.clipAction(c);a.play();a.timeScale=o.vel==null?0.35:o.vel;a.time=o.t||0;}
   const u={av,mx,fig:!!fg,mani:[],sorriso:0};let sg=null,ns=0;
@@ -21724,7 +21740,7 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
   const giu3151=av=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3151))try{_lungo3127(av);}catch(_e){}};
   const somma=(w,g)=>{const k=1-(w.walk?w.walk[0]:0),o={...w};for(const n in g)o[n]=[g[n][0]*k,g[n][1]];return o;};
   const giocatore=function*(A,q,i,pos){const K=A.K,kit=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:c.due,socks:casa,shoes:'#141418'};kit.stemma=club;try{_motivo2451(kit,club,c.due);}catch(_e){}const ap=appearanceFromSeed(hashStr(q.name||('lite'+i)));const alt=1.76+_r1770(hashStr(q.name||'')%997)*0.13;
-    const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;yield 1;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}yield 1;if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
+    const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;yield 1;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined,undefined,q.jerseyNum&&!/^Compagno/.test(q.name||'')?_nm3610(q.name):undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}yield 1;if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
     scene.add(av);const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}stato.corpi++;giu3151(av);const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(t=>dove(i,t),vw,()=>i===1&&R.s===1&&passo(t0)>2?1:0.55);let t0=0;
     return attore2808(T,A,av,['walk','missed-chance'],t=>{t0=t;return somma(cam(t),gesti(i,t));},{punto:V(),B:A.ossa(av)});};
   /* una mano nel mondo, mescolata alla posa di sotto con peso k; le ossa si rimettono a posto al fotogramma dopo */

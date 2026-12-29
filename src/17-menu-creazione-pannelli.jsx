@@ -3994,7 +3994,7 @@ function MilestoneCelebrationModal({milestone:_m0,onDismiss}){
   const icon=milestone.txt.split(" ")[0];
   const title=milestone.txt.split(" ").slice(1).join(" ");
   return(
-    <div onClick={onDismiss} style={{position:"fixed",inset:0,background:_f97?`radial-gradient(90% 60% at 50% 34%, ${milestone.color}30, ${TINTE.bg} 72%), ${TINTE.bg}`:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
+    <div data-cpm="traguardo3598" onClick={onDismiss} style={{position:"fixed",inset:0,background:_f97?`radial-gradient(90% 60% at 50% 34%, ${milestone.color}30, ${TINTE.bg} 72%), ${TINTE.bg}`:"rgba(0,0,0,0.88)",zIndex:10000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"pointer"}}>
       <div style={{textAlign:"center",maxWidth:320,width:"100%"}} onClick={e=>e.stopPropagation()}>
         <div style={{fontSize:68,marginBottom:8,color:_f97?TINTE.oro:undefined,filter:_f97?undefined:`drop-shadow(0 0 18px ${milestone.color}aa)`}}>{icon}</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",marginBottom:8,lineHeight:1.25,textShadow:_f97?undefined:`0 2px 20px ${milestone.color}`}}>{title}</div>

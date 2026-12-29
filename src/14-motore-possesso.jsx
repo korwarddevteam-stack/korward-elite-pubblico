@@ -2258,4 +2258,25 @@ function preparaSimula1520(fn,fine){if(!_g1520())return false;
     if(!x.done){setTimeout(passo,0);return;}
     _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
   setTimeout(passo,0);return true;}
+/* [giro 3477 · PO-3704] L'OFFERTA DI UN CLUB DELLA TUA STESSA LEGA. Alla firma le giornate passate del club nuovo si giocano tutte col motore
+   dentro il tocco «Accetta». Qui si giocano prima, mentre leggi l'offerta: una fetta da _BUD3477 ms per volta, poi si lascia respirare la
+   pagina. Il risultato entra nella memoria di legaDopoTrasferimento212: la firma trova gia' fatto cio' che e' pronto e gioca il resto. Ritorna
+   la funzione che ferma la preparazione. Rosso __CPM_NO_G3477. */
+const _BUD3477=10;
+function preparaOfferta3477(p,club,ov){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3477)return null;
+  const _lg=c=>c&&(((ov||{})[c.id])||c.lg);if(!p||!p.club||!club||_lg(club)!==_lg(p.club))return null;
+  const L=legaDopoTrasferimento212(p,club,ov,true);const M=L.mancanti;if(!L.gioca||!M.length)return null;
+  let k=0,g=null,ch=null,vivo=true,pz=0;
+  const passo=()=>{if(!vivo)return;const t0=performance.now();
+    try{
+      if(!g){if(k>=M.length)return;_catt1520={o:null};let preso=false;try{L.gioca(M[k]);}catch(e){if(e!==_TOK1520)throw e;preso=true;}
+        const o=_catt1520.o;_catt1520=null;if(!preso){k++;setTimeout(passo,8);return;}
+        ch=JSON.stringify(o);g=_simMotoreG1520(o);}
+      let x;do{x=g.next();}while(!x.done&&performance.now()-t0<_BUD3477);pz++;
+      if(x.done){_pronti1520.set(ch,x.value);L.gioca(M[k]);_pronti1520.delete(ch);g=null;k++;
+        if(typeof window!=='undefined')window.__CPM_W3477={giornate:k,di:M.length,pezzi:pz};}
+    }catch(_e){_catt1520=null;return;}
+    setTimeout(passo,8);};
+  setTimeout(passo,400);return()=>{vivo=false;};}
 /* CMAV-MOTORE-END */

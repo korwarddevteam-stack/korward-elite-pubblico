@@ -3677,8 +3677,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // FIX rotazioni tribune di fondo: con rotY 0/π invertite il fronte (recinzione+anelli) guardava FUORI
   // dallo stadio — invisibile coi vecchi box-folla a 6 facce, evidente con le gradinate inclinate.
   // [5.88.0 S2] tetto per settore: none=nessuno · west=solo Ovest · partial=Est+Ovest · full/legacy=tutti
-  const _roofFor=k=>{if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
-    if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";if(K46==="collina")return k==="ovest";/* [giro 1239 PO-1466] la copertura fa parte della sagoma */
+  const _roofFor=k=>{if(T&&T.tetti3528)return T.tetti3528.includes(k);/* [giro 3528] stadio vero coperto solo in parte: i lati nominati nella sua riga */if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
+    if(T&&T.vero&&_roofT==="full")return true;if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";if(K46==="collina")return k==="ovest";/* [giro 1239 PO-1466] la copertura fa parte della sagoma */
     if(T&&T.vero&&_roofT==="west")return k==="ovest";/* [giro 3528 PO-3755] stadio vero coperto solo sulla tribuna principale: la regola qui sotto lo copriva tutto */
     if(_lvl437>=2)return true;/* [7.438.0 collaudo PO «la copertura, soprattutto negli stadi importanti, deve esserci anche in curva!»] dal livello importante l'anello di copertura e' COMPLETO: le curve non restano scoperte */
     return _roofT==="legacy"||_roofT==="full"?true:_roofT==="west"?k==="ovest":(_roofT==="partial"?(k==="ovest"||k==="est"):true);};
@@ -6611,6 +6611,9 @@ const _ERR389={miss_easy:"occasione sprecata",miss:"tiro fuori",intercept:"palla
    leggevano tre volte, ogni provino si apriva con due schermate di sfida di fila, l'esito di una giocata ripeteva la stessa frase nel titolo e
    sotto. Regola: una cosa da fare, un tasto, ogni spiegazione una volta sola e quando serve. Rosso __CPM_NO_G2653. */
 function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2653);}catch(_e){return true;}}
+/* [giro 3592 PO-3819, rosso __CPM_NO_G3592] «Legno!» SOLO SE IL PALLONE HA PRESO IL LEGNO. `woodwork` porta anche "alto" (sopra la traversa): il rigore calciato alto usciva col titolo «Legno!» sopra la riga
+   «Alta! La potenza c'era, la mira no». E la riga «Sul legno! Il portiere era battuto» (nessun legno nominato) usciva col titolo «Fallito». */
+function _legno3592(o){if(!_g2653())return false;if(typeof window!=="undefined"&&window.__CPM_NO_G3592)return !!o.woodwork;return !o.ok&&(o.woodwork==="post"||o.woodwork==="bar"||(o.outKind==="post"&&o.woodwork!=="alto"));}
 /* [giro 2654 · PO-2881] dalla scelta del club alla prima partita in Primavera: quattro schede di guida, tre nuvolette, e tre finestre per aprire
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
