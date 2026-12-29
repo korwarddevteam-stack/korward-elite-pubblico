@@ -29968,7 +29968,10 @@ function _stacca2482(F){if(!F||!F.length)return 0;let n=0;const R=[];for(const w
    blocco dei corpi GLB: da li' in poi partono caricamenti con .then e timer, che fra due pezzi potrebbero leggere costanti
    non ancora dichiarate. Se la partita si smonta a meta', il montaggio si finisce subito e poi si pulisce come prima.
    Rosso __CPM_NO_G3587: tutto in un colpo come prima. Testimone __CPM_W3587 {pezzi, max ms del pezzo piu' lungo, fine, dur ms dal primo pezzo all'ultimo}. */
-const _g3587=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3587);}catch(_e){return true;}};
+/* [giro 3587, seguito · 29/12] SPENTO DI DEFAULT: sulla build del sito della 799 la partita restava ferma all'ingresso in campo
+   (prova-sito salienti: walkout per 240 s; con __CPM_NO_G3587 verde in 76 s). Finche' la causa non e' corretta e un controllo
+   sulla build di produzione non prende il blocco, il montaggio a pezzi si accende solo con __CPM_SI_G3587 (collaudo). */
+const _g3587=()=>{try{return typeof window!=='undefined'&&!!window.__CPM_SI_G3587&&!window.__CPM_NO_G3587;}catch(_e){return false;}};
 function _corre3587(gen){
   const W=(typeof window!=='undefined')?(window.__CPM_W3587={pezzi:0,max:0,fine:false,t0:performance.now(),dur:null}):{};
   let cl=null,fin=false,vivo=true;
