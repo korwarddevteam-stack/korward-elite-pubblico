@@ -14,7 +14,7 @@ const { startServer } = await import('./lib/harness.mjs');
 const { tiro } = await import('./misura-367.mjs');
 const SC = (process.env.CPM_SCENE || '8:0:tiro-da-fuori,11:0:tiro-da-fuori,165:0:tiro-potenza,62:1:di-prima,0:0:uno-contro-uno,12:0:a-giro,0:2:pallonetto,169:1:pallonetto,58:2:rigore,58:1:rigore'/* [pezzo 5] + due rigori comodi (gi58, col portiere sulla linea: __CPM_PRESENT) *//* le otto scene con riga comoda su 14 di misura-367 (misurato: col rosso 8 su 8 a 3,7-6,4 u dal portiere) */).split(',').map(s => { const [gi, ai, fam] = s.split(':'); return { gi, ai, fam }; });
 const ARMI = (process.env.CPM_ARMI || 'verde,rosso').split(','), PAR = +(process.env.CPM_PAR || 3);
-const srv = await startServer(); const port = srv.address().port;
+const srv = await startServer(); /* le scene di tiro */ const port = srv.address().port;
 const lavori = []; for (const arm of ARMI) for (const sc of SC) lavori.push({ arm, sc });
 const ris = []; let nx = 0;
 await Promise.all(Array.from({ length: PAR }, async () => { while (nx < lavori.length) { const L = lavori[nx++];
@@ -29,6 +29,16 @@ await Promise.all(Array.from({ length: PAR }, async () => { while (nx < lavori.l
 } }));
 srv.close();
 const g = [];
+/* [giro 3591 PO-3818] IL CUCCHIAIO LETTO DAL PORTIERE: la riga dice «raccoglie il pallone»; prima il pallone cadeva e rotolava fino a chi aveva tirato. Tasto vero del rigore (film-1700, CPM_SP),
+   passo fisso. Verde: 1,2 s dopo l'arrivo il pallone e' in mano (entro 0,9 u, quota sopra 0,5) fino a fine scena. Rosso __CPM_NO_G3591: a piu' di 2 u. */
+if (!process.env.CPM_SCENE) {
+  const { spawn } = await import('node:child_process');
+  const cucchiaio = rosso => new Promise(ok => { const dir = fs.mkdtempSync('/tmp/presa3591-'); const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: '5', CPM_SP: 'pen_chip:saved', CPM_SEME: '11', CPM_OGNI: '0', CPM_SEC: '6', CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_GK229', CPM_FLAGS: '__CPM_REC229' + (rosso ? ',__CPM_NO_G3591' : '') } });
+    p.on('exit', () => { let r = null; try { const A = JSON.parse(fs.readFileSync(dir + '/array.json')), L = (Array.isArray(A) ? A : Object.values(A)).flat(9).filter(q => q && q.bx != null && q.gx != null), f = L.map(q => q.at).lastIndexOf(1), D = L.slice(f + 1).filter(q => q.ck - L[f].ck > 1.2); r = { n: D.length, max: +Math.max(...D.map(q => Math.hypot(q.bx - q.gx, q.bz - q.gz))).toFixed(2), by: +Math.min(...D.map(q => q.by)).toFixed(2) }; } catch (_e) { } fs.rmSync(dir, { recursive: true, force: true }); ok(r); }); });
+  const [cv, cr] = await Promise.all([cucchiaio(false), cucchiaio(true)]); console.log('cucchiaio · verde', JSON.stringify(cv), '· rosso', JSON.stringify(cr));
+  if (!cv || !cr || cv.n < 10 || cr.n < 10) g.push('cucchiaio: non giudicato');
+  else { if (cv.max > 0.9 || cv.by < 0.5) g.push(`cucchiaio: il portiere non tiene il pallone (${cv.max} u, quota ${cv.by})`); if (cr.max < 2) g.push('cucchiaio rosso: il difetto non si vede'); }
+}
 for (const arm of ARMI) {
   const R = ris.filter(r => r.arm === arm && !r.skip && r.d != null), C = R.filter(r => r.comodo), err = ris.filter(r => r.arm === arm && r.errs.length).length;
   const tenuti = C.filter(r => r.d <= 0.9 && r.by >= 0.5).length, mani = C.filter(r => r.M && r.M.k === 2 && r.M.dl <= 0.2 && r.M.dr <= 0.2).length, lontani = C.filter(r => r.d > 2).length;

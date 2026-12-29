@@ -21,8 +21,11 @@ function corsa(nome, env) { return new Promise((ok) => { const json = dir + nome
 function confronta(A, B) { const m = {}; for (const p of B) m[p.tk] = p; let n = 0, diff = 0, primo = null;
   for (const p of A) { const q = m[p.tk]; if (!q) continue; n++; if (p.sc !== q.sc || p.r !== q.r) { diff++; if (!primo) primo = { tk: p.tk, min: p.m, a: `${p.sc ? 'scena' : 'gioco'}/${p.r}`, b: `${q.sc ? 'scena' : 'gioco'}/${q.r}` }; } }
   return { n, diff, primo, fine: [A.length ? A[A.length - 1].tk : 0, B.length ? B[B.length - 1].tk : 0] }; }
+/* [giro 3589] Senza flushSync due battute nello stesso compito leggono la posizione del pallone tenuta dal giro 2200 prima che il suo microtask la scriva, e la ripresa dopo la scena
+   parte dal pallone di una battuta prima (primo passo diverso: 88, minuto 4). E' un incrocio che esiste solo nei due bracci del banco (il gioco ha flushSync e una battuta per compito):
+   la tenuta del 2200 si spegne in tutti e due, cosi' si misura la sola guardia del giro 712. */
 const t0 = Date.now();
-const [RIF, VER, ROS] = await Promise.all([corsa('riferimento', { CPM_ROSSO: '0' }), corsa('verde', { CPM_ROSSO: '1' }), corsa('rosso', { CPM_ROSSO: '1', CPM_INIT: '__CPM_NO_G712' })]);
+const [RIF, VER, ROS] = await Promise.all([corsa('riferimento', { CPM_ROSSO: '0' }), corsa('verde', { CPM_ROSSO: '1', CPM_INIT: '__CPM_NO_G2200' }), corsa('rosso', { CPM_ROSSO: '1', CPM_INIT: '__CPM_NO_G712,__CPM_NO_G2200' })]);
 let esito = true;
 for (const k of [RIF, VER, ROS]) if (!k.P || !k.P.length) { console.log(`✗ ${k.nome}: nessun passo registrato (uscita ${k.c}) ${k.out}`); esito = false; }
 if (esito) {

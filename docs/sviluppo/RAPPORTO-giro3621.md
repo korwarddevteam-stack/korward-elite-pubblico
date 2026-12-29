@@ -13,3 +13,5 @@ Rosso `__CPM_NO_G3621` = una partita per compito. Riguarda solo i salvataggi con
 
 Seconda carriera giocata da sola dopo il 3619/3620: fuori dalle scene 3D e dalla cottura dei volti non resta altro sopra 330 ms attribuibile a
 schermate o motore, a parte l'apertura della carriera (0,6 s).
+
+Catena `giro`: 22 passi su 22 verdi sopra la 799; dopo l'unione con la 801 rifatti attesa-3619, recupero-1418, offerta-3477, mappa-unica e test:logic. Gate completo da 191 scene non girato qui.
