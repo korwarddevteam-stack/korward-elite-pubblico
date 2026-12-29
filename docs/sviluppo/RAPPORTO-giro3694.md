@@ -10,6 +10,6 @@ Antonio 28/12: «Spingi tanto sull'ottimizzazione delle scene 3D perché il cari
 
 **Guardiano.** `npm run pronta-3694`: sala pronta col colloquio aperto (7,9 s), da «Gioca» alla sala 0,11 s.
 
-**Visto e non toccato qui.** Con un impegno di settimana in arrivo la sala stampa pronta viene buttata proprio mentre l'intervista si apre (3,6 s): giro 3695.
+**Visto e lasciato.** Con un impegno di settimana in arrivo la sala stampa pronta cede il posto e l'intervista si apre in 3,6 s (una volta, robot). I posti sono due: tenere lei vuol dire rimontare l'ufficio del mister, con la stessa attesa.
 
 **Non misurato.** Telefono vero. Non girati: gate completo, partita-vera, mappa intera.
