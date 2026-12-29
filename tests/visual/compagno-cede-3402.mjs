@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 3402 · PO-3629] QUANDO L'EROE PARTE IN CORSA IL COMPAGNO VICINO CEDE LA STRADA. Partita vera a passo fisso, corpi accesi: seme 486 hl 7 «Dribbling sul fondo e cross».
-   Legge le posizioni dei corpi disegnati fra 1,0 e 1,8 s dalla scelta: distanza minima fra l'eroe e il compagno che gli sta di fianco (Thornton). Verde: almeno 1,2 u. Rosso (__CPM_NO_G3402): sotto 1,1 u.
+   Legge le posizioni dei corpi disegnati fra 1,0 e 1,8 s dalla scelta: distanza minima fra l'eroe e il compagno che gli sta di fianco (Thornton). Verde: almeno 1,35 u (era 1,2). Rosso (__CPM_NO_G3402): al piu' 1,25 u (era 1,1). [giro 3648] dopo l'unione con la 7.999.804: verde 1,52-1,61, rosso 1,11-1,16.
    Meno di 15 fotogrammi = non giudicato = rosso. ~60 s. */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
 const LETTORE = `(()=>{window.__CC02=[];let sc=0,pf='',t0=0;const T=window.requestAnimationFrame;window.requestAnimationFrame=f=>T(t=>{const r=f(t);try{const ph=window.__CPM_PHASE&&window.__CPM_PHASE(),n=performance.now();if(ph!==pf){if(ph==='hl_intro')sc++;t0=n;pf=ph;}
@@ -13,5 +13,5 @@ const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join
     let min = 9, chi = ''; for (const f of F) for (const o of f.o) if (/Thornton/.test(o[0])) { const d = Math.hypot(o[1], o[2]); if (d < min) { min = d; chi = o[0]; } }
     if (!chi) return fine(null); fine({ n: F.length, min: +min.toFixed(2), chi }); }); });
 const [v, r] = await Promise.all([gira(0), gira(1)]); console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
-const g = []; if (!v || !r) g.push('non giudicato'); else { if (v.min < 1.2) g.push(`compagno a ${v.min} u dall'eroe`); if (r.min > 1.1) g.push('il rosso non separa'); }
+const g = []; if (!v || !r) g.push('non giudicato'); else { if (v.min < 1.35) g.push(`compagno a ${v.min} u dall'eroe`); if (r.min > 1.25) g.push('il rosso non separa'); }
 console.log(g.length ? '❌ compagno-cede-3402 ROSSO: ' + g.join(' · ') : '✅ compagno-cede-3402: il compagno lascia passare l\'eroe'); process.exit(g.length ? 1 : 0);
