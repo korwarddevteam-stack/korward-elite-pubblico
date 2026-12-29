@@ -9,7 +9,7 @@ const ok = (c, t) => { console.log((c ? '  ✓ ' : '  ✗ ') + t); if (!c) cad.p
 if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 for (const [nome, W, H, tel] of [['pc', 1280, 900, 0], ['telefono', 384, 758, 1], ['piccolo', 360, 640, 1]]) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: !!tel, hasTouch: !!tel, deviceScaleFactor: FOTO ? 2 : 1, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p); p.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-  await p.addInitScript(r => { window.__CPM_GLB = false; window.__CPM_G3759 = 1; if (r) window.__CPM_NO_G3758 = window.__CPM_NO_G3759 = 1; localStorage.setItem('cpm-intro-seen', '1'); }, ROSSO);
+  await p.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G3758 = window.__CPM_NO_G3759 = 1; localStorage.setItem('cpm-intro-seen', '1'); }, ROSSO);
   await p.goto(url, { waitUntil: 'load', timeout: 120000 }); const foto = async n => { if (FOTO) { await sleep(500); await p.screenshot({ path: `${FOTO}/${nome}-${n}.png` }); } };
   await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].filter(e => e.offsetWidth && /nuova carriera/i.test(e.innerText)).pop(); if (x) x.click(); return !!document.querySelector('[data-cpm="benvenuto3018"]'); }, null, { timeout: 90000, polling: 1200 });
   await p.waitForFunction(() => document.querySelectorAll('[data-cpm="benvenuto3018"] img[data-ok="1"]').length >= 4, null, { timeout: 20000 }).catch(() => {}); await sleep(900); await foto('1-benvenuto');
@@ -46,10 +46,6 @@ for (const [nome, W, H, tel] of [['pc', 1280, 900, 0], ['telefono', 384, 758, 1]
   let f = await mis(); ok(f.disegno > 0 && f.contorno === f.disegno, `F ${nome}: numeri leggibili sulle maglie col disegno (${f.contorno} su ${f.disegno})`); ok(Math.abs(f.scarto) <= 8, `F ${nome}: schermata al centro (${f.scarto} px)`);
   if (nome === 'pc') { await p.setViewportSize({ width: 1425, height: 1083 }); await sleep(900); await foto('8-formazioni-grande'); f = await mis(); ok(Math.abs(f.scarto) <= 8, `F pc grande: schermata al centro (${f.scarto} px, larga ${f.larga})`); }
   await ctx.close(); }
-/* K · finche' ACCESO3759 e' false chi gioca vede la Nadia di sempre */
-if (!ROSSO && /const ACCESO3759=false/.test(fs.readFileSync(new URL('../../src/01-bootstrap-tema-avatar.jsx', import.meta.url), 'utf8'))) { const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p); await p.addInitScript(() => { window.__CPM_GLB = false; localStorage.setItem('cpm-intro-seen', '1'); }); await p.goto(url, { waitUntil: 'load', timeout: 120000 });
-  await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].filter(e => e.offsetWidth && /nuova carriera/i.test(e.innerText)).pop(); if (x) x.click(); return document.querySelectorAll('[data-cpm="benvenuto3018"] img[data-ok="1"]').length >= 4; }, null, { timeout: 90000, polling: 1200 }); await sleep(1500);
-  ok(await p.evaluate(() => performance.getEntriesByType('resource').filter(r => /nadia-fracassi/.test(r.name)).length) === 0, 'K senza la scelta di Antonio resta il ritratto di sempre'); if (FOTO) await p.screenshot({ path: `${FOTO}/spento.png` }); await ctx.close(); }
 await b.close(); srv.close(); if (err.length) cad.push('errori di pagina: ' + err.slice(0, 3).join(' · ')); for (const x of cad) console.log('  ✗ ' + x);
 if (ROSSO) { console.log(cad.length >= 8 ? `ROSSO come deve (${cad.length})` : '✗ il rosso non cade'); process.exit(cad.length >= 8 ? 0 : 1); }
 console.log(cad.length ? '✗ volti-crea-3758' : '✓ volti-crea-3758'); process.exit(cad.length ? 1 : 0);
