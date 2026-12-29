@@ -4,7 +4,7 @@
    VERDE: chi batte corre (peso della corsa >= 0,8 e almeno 3 u di strada prima del calcio); nessuno a meno di 1,2 u dai quattro della barriera e
    nessuna coppia in area sotto 0,75 u; almeno sette di quelli in area fanno 1,5 u o piu' verso la porta; nessuno di loro sta sulla strada del
    pallone (a meno di 0,45 u in pianta quando il pallone e' sotto 1,9 u, portiere escluso).
-   Punizione dell'eroe (scene 13 e 78): dal tiro in poi l'arbitro resta a piu' di 2 u dai quattro della barriera (rosso: sotto 1,6; era 1,2, sul runner lento il minimo filmato e' 1,40).
+   Punizione dell'eroe (scene 13 e 78): dal tiro in poi l'arbitro resta a piu' di 2 u dai quattro della barriera (rosso: sotto 1,2 in almeno una delle due scene; giro 3650: sul runner lento la 13 cambia di volta in volta, 1,40 e 2,58).
    ROSSO: rincorsa senza corsa, area ferma e (caso centrale) un corpo a meno di 0,6 u dalla barriera.
    Uso: node barriera-area-1769.mjs · CPM_SOLO=verde|rosso */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, matchPhase, apriPartita780, sleep } from './lib/harness.mjs';
@@ -61,9 +61,10 @@ function giudica(r, rosso) {
 }
 const [v, r] = await Promise.all([SOLO === 'rosso' ? null : braccio(false), SOLO === 'verde' ? null : braccio(true)]);
 let a = v ? giudica(v, false) : true, q = r ? giudica(r, true) : true;
-const coda = [[13, 'blocked', 'fail'], [78, 'goal', 'success']].flatMap(c => [false, true].filter(x => !SOLO || (SOLO === 'rosso') === x).map(x => [...c, x]));
+let rossoVisto = false; const coda = [[13, 'blocked', 'fail'], [78, 'goal', 'success']].flatMap(c => [false, true].filter(x => !SOLO || (SOLO === 'rosso') === x).map(x => [...c, x]));
 await Promise.all([0, 1].map(async () => { while (coda.length) { const [gi, k, e, rosso] = coda.shift(); let x; try { x = await arbitro(gi, k, e, rosso); } catch (err) { x = { min: null, n: 0, err: String(err).slice(0, 120) }; }
-  const pass = x.n >= 15 && (rosso ? x.min < 1.6 : x.min > 2); if (!pass) { if (rosso) q = false; else a = false; }
+  const pass = x.n >= 15 && (rosso ? true : x.min > 2); if (!pass) { if (rosso) q = false; else a = false; } if (rosso && x.n >= 15 && x.min < 1.2) rossoVisto = true;
   console.log(`${pass ? '✅' : '❌'} ${rosso ? 'rosso' : 'verde'} · arbitro gi${gi} ${k}: ${x.n >= 15 ? `minimo ${x.min.toFixed(2)} u dalla barriera` : `NON GIUDICATO (${x.n} campioni) ${x.err || ''}`}`); } }));
+if (SOLO !== 'verde' && !rossoVisto) { q = false; console.log('❌ rosso · arbitro: in nessuna delle due scene passa a meno di 1,2 u dalla barriera'); }
 srv.close();
 console.log(a && q ? '✅ barriera-area-1769: VERDE' : `❌ barriera-area-1769: ROSSO (verde ${a}, prova del rosso ${q})`); process.exit(a && q ? 0 : 1);

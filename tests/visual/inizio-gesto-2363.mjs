@@ -4,6 +4,8 @@
    Quando parte il gesto il piede d'appoggio si stacca da terra: il piede si girava di 48-58 gradi in un fotogramma (33 ms). Quattro scene filmate
    a passo fisso (film-1700, corpi accesi): calcio (gi9, gi49), rovesciata (gi1), colpo di testa (gi7). Nei primi 14 fotogrammi del gesto si legge la
    rotazione locale di cosce, polpacci e piedi dell'eroe e si contano i fotogrammi oltre 42 gradi.
+   [giro 3650] il difetto vecchio resta solo sulla rovesciata (74 gradi contro 36; provate altre 5 scene): il rosso chiede quello scatto, da 55 gradi in su.
+   Il verde non cambia: nessun fotogramma oltre 42 in nessuna scena.
    Bracci: verde · rosso (__CPM_NO_G2363, __CPM_NO_G2364), in parallelo. CPM_GI per altre scene. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -31,5 +33,5 @@ for (const [n, x] of [['verde', v], ['rosso', r]]) console.log(n, x.map(k => `${
 const N = GI.split(',').length, errori = [];
 if (v.length < N || r.length < N) errori.push(`NON GIUDICATO: gesti trovati ${v.length} e ${r.length}, attesi ${N}`); else {
   if (som(v)) errori.push(`verde: ${som(v)} scatti all'inizio del gesto`);
-  if (som(r) < 2) errori.push(`rosso: solo ${som(r)} scatti, il controllo non separa`); }
+  if (!som(r) || Math.max(...r.map(k => k.max)) < 55) errori.push(`rosso: ${som(r)} scatti, massimo ${Math.max(...r.map(k => k.max))} gradi (atteso 55 o piu'), il controllo non separa`); }
 console.log(errori.length ? 'ROSSO · ' + errori.join(' · ') : 'VERDE · inizio-gesto-2363'); process.exit(errori.length ? 1 : 0);
