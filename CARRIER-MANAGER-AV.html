@@ -21248,7 +21248,14 @@ function falda2732(g,x,w,verso,colmo){
     for(const o of M)THREE.Mesh.prototype.raycast.call(o,rc,h);if(!h.length)return null;let y=-1e9;for(const q of h)if(q.point.y>y)y=q.point.y;if(y>max)max=y;if(y<min)min=y;}
   return {max,min};
 }
-function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
+/* [giro 3588 · PO-3815] lo stadio si costruisce a pezzi: buildStadiumG3588 e' il corpo di sempre con dei punti di cessione
+   (gli yield marcati 3588: fra le quattro tele della folla, prima delle tribune, del bordo e della folla 3D; nessun
+   caricamento asincrono dentro). buildStadium lo fa girare tutto in un colpo, identico a prima, per chi lo chiama da fuori
+   (serate, cerimonie); il montaggio della partita (src/12) lo fa avanzare a pezzi con _stadio3588. Rosso __CPM_NO_G3588. */
+const _g3588=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3588);}catch(_e){return true;}};
+function buildStadium(...a){const g=buildStadiumG3588(...a);let r;do{r=g.next();}while(!r.done);return r.value;}
+function* _stadio3588(...a){if(!_g3588())return buildStadium(...a);const g=buildStadiumG3588(...a);let W={cessioni:0};try{if(typeof window!=='undefined')W=window.__CPM_W3588={cessioni:0};}catch(_e){}let r;while(!(r=g.next()).done){W.cessioni++;yield;}return r.value;}
+function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // Scale by prestige: XL(>88) / LG(>72) / MD(>55) / SM(<55)
   const p=typeof stadCfg==="number"?stadCfg:stadCfg.prestige||65;
   const style=typeof stadCfg==="object"?stadCfg.style||0:0;
@@ -21328,7 +21335,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _plexiM=new THREE.MeshLambertMaterial({color:0xcfe4f2,transparent:true,opacity:0.18,side:THREE.DoubleSide});
   const _ledM437=new THREE.MeshBasicMaterial({color:0xdfe9f5});/* fascia luminosa sottocopertura (basic = sempre accesa) */
   const _aisleM437=new THREE.MeshLambertMaterial({color:0x9aa3ad});/* scale/corridoi radiali */
-  const _steelDark437=new THREE.MeshLambertMaterial({color:0x3a4048});/* [7.438.0 collaudo PO «cosa sono questi fili bianchi sulla copertura?? brutti!»] travi e stralli in acciaio SCURO: i cilindri sottili in stM chiaro, a bassa risoluzione, diventavano fili bianchi sulla falda */
+  yield;/*3588*/const _steelDark437=new THREE.MeshLambertMaterial({color:0x3a4048});/* [7.438.0 collaudo PO «cosa sono questi fili bianchi sulla copertura?? brutti!»] travi e stralli in acciaio SCURO: i cilindri sottili in stM chiaro, a bassa risoluzione, diventavano fili bianchi sulla falda */
   const _vomM437=new THREE.MeshLambertMaterial({color:0x14161c});/* vomitori (accessi scuri) */
   const _railM1672=_g1672()&&!_lieve1675()?_ringhiera1672():null;
   if(_g1672()){_det1672(cM,K46==="mattoni"?"mattoni":"cemento");_det1672(stM,"acciaio");_det1672(roofM,"tetto");_roofDarkM.color.setHex(0x4a4f57);_det1672(_roofDarkM,"sotto");_aisleM437.color.setHex(0xa39e93);_det1672(_aisleM437,"scala");}
@@ -21380,10 +21387,10 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   //   tifoserie (wedge 0.5, colonne lato Nord = ospiti), curve invariate (Sud casa piena, Nord ospiti piena).
   const _finE=crowd.isFinal?{...SEC.tribunaEst,wedge:0.5}:SEC.tribunaEst;
   const _finO=crowd.isFinal?{...SEC.tribunaOvest,wedge:0.5,wedgeDx:!(typeof window!=='undefined'&&window.__CPM_NO_G2473)/* [giro 2473] le colonne delle due tribune corrono in versi opposti: qui la meta' ospite finiva accanto alla curva di casa */}:SEC.tribunaOvest;
-  const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fi('sud',_fillCurva),_sudRM));/* [7.187.0] curva compatta */
-  const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fi('nord',_fillCurvaAw),_nrdRM));
-  const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fi('est',_fillTrib),_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
-  const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fi('ovest',_fillTrib),_ovRM));
+  yield;/*3588*/const _sud=makeCrowdTex(mkSpec("curvaSud",SEC.curvaSud,false,sideW,_fi('sud',_fillCurva),_sudRM));/* [7.187.0] curva compatta */
+  yield;/*3588*/const _nord=makeCrowdTex(mkSpec("curvaNord",SEC.curvaNord,true,sideW,_fi('nord',_fillCurvaAw),_nrdRM));
+  yield;/*3588*/const _est=makeCrowdTex(mkSpec("tribunaEst",_finE,false,endW,_fi('est',_fillTrib),_endRM));/* [7.187.0] tribune: le prime a svuotarsi */
+  yield;/*3588*/const _ovest=makeCrowdTex(mkSpec("tribunaOvest",_finO,false,endW,_fi('ovest',_fillTrib),_ovRM));
   const crowdAnims=_F129?null:[_ovest.redraw,_est.redraw,_sud.redraw,_nord.redraw];/* [giro 129] a sagome nessuna tela si ridisegna: il tifo e' nel vertex shader */
 
   // Helper: gradinata a DUE ANELLI inclinati verso il campo (§1 profondità reale, via muro piatto)
@@ -21463,7 +21470,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
   const _ins2262={};/* [giro 2262] dove si appoggia l'insegna col nome dello stadio, tribuna per tribuna: sul filo della copertura o sul bordo alto dei posti */
-  const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
+  yield;/*3588*/const addStand=(cx,cz,rotY,standW,standD,standH,crowdObj,frontFill,isHome,isAway,opts)=>{
     opts=opts||{};const _nt=opts.tiers||2,_roofOn=opts.roofOn!==false;// anelli variabili + tetto per-settore (S2)
     const g=new THREE.Group();
     // struttura posteriore in cemento (chiude la sagoma dello stadio dietro l'anello alto)
@@ -21685,7 +21692,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // FIX rotazioni tribune di fondo: con rotY 0/π invertite il fronte (recinzione+anelli) guardava FUORI
   // dallo stadio — invisibile coi vecchi box-folla a 6 facce, evidente con le gradinate inclinate.
   // [5.88.0 S2] tetto per settore: none=nessuno · west=solo Ovest · partial=Est+Ovest · full/legacy=tutti
-  const _roofFor=k=>{if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
+  yield;/*3588*/const _roofFor=k=>{if(_roofT==="none")return false;/* catino aperto: identita' (sudamericano) */
     if(K46==="quattro")return k==="ovest"||k==="sud";if(K46==="ferro")return k!=="sud";if(K46==="vela")return k==="ovest";if(K46==="collina")return k==="ovest";/* [giro 1239 PO-1466] la copertura fa parte della sagoma */
     if(T&&T.vero&&_roofT==="west")return k==="ovest";/* [giro 3528 PO-3755] stadio vero coperto solo sulla tribuna principale: la regola qui sotto lo copriva tutto */
     if(_lvl437>=2)return true;/* [7.438.0 collaudo PO «la copertura, soprattutto negli stadi importanti, deve esserci anche in curva!»] dal livello importante l'anello di copertura e' COMPLETO: le curve non restano scoperte */
@@ -21694,7 +21701,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      luce della bocca (5,4), profondo fin davanti alla struttura posteriore della tribuna, al massimo 14. Rosso __CPM_NO_G411. */
   const _G411=!(typeof window!=='undefined'&&(window.__CPM_NO_G411||window.__CPM_NO_STADI246||window.__CPM_NO_G245));
   const _v411=_G411?{w:5.4,d:Math.max(4,Math.min(14,(endD+3)/2+0.23*endD-0.15))}:null;
-  const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,_fi('ovest',crowd.fill),true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
+  yield;/*3588*/const _ovStand=addStand(0,-endZ,Math.PI, endW,endD,endH,_ovest,_fi('ovest',crowd.fill),true,false,{tiers:_tiers,roofOn:_roofFor("ovest"),gable:K46==="mattoni",varco411:_v411});   // Tribuna Ovest — casa/famiglie/VIP
   /* [giro 860 · PO-1087] il PALCO VIP della Tribuna Ovest (campata centrale della fila alta dell'anello basso, x fra 40 e 60% della
      tribuna): un punto sulla gradinata, nel riferimento della tribuna (il fronte guarda -z), per il padre del figlio d'arte. x locale +6:
      dentro il palco (largo +-0,1 x endW) e fuori dal varco del tunnel (+-4,77, giro 245). Il gruppo della tribuna gira con lo stadio
@@ -21702,9 +21709,9 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   let _vip860=null;try{if(_ovStand&&_ovStand.g&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){const nt=_tiers||2;
     const z0=-endD/2+0.6,y0=3.0,z1=nt===1?endD*0.40:endD*_an3528.z1,y1=nt===1?endH+0.6:endH*_an3528.y1,f=nt===1?Math.max(0.2,((_ovest&&_ovest.tierSplit)||0.62)-0.05):0.93;
     _vip860={g:_ovStand.g,x:Math.min(6,endW*0.09),y:+(y0+f*(y1-y0)).toFixed(3),z:+(z0+f*(z1-z0)).toFixed(3),pend:Math.atan2(y1-y0,z1-z0)};}}catch(_e860){_vip860=null;}
-  const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,_fi('est',crowd.fill),true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
-  const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,_fi('sud',crowd.fill),true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
-  const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,_fi('nord',crowd.awayFill),false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
+  yield;/*3588*/const _esStand=addStand(0, endZ,0,       endW,endD,_estH,_est,_fi('est',crowd.fill),true,false,{tiers:((T&&T.asym)||_hmX.es1)?1:_tiers,roofOn:_roofFor("est"),bank:K46==="borgo"||K46==="collina"});     // Tribuna Est — casa + spicchio ospiti (asym: bassa a 1 anello)
+  yield;/*3588*/const _sudStand=addStand(sideX, 0, Math.PI/2, sideW,(_sudH>sideH?sideD*1.15:sideD),_sudH,_sud,_fi('sud',crowd.fill),true,false,{tiers:((T&&T.megaCurva)||_hmX.su1)?1:_tiers,roofOn:_roofFor("sud"),gable:K46==="quattro",bank:K46==="borgo"||K46==="ferro"});// [5.89.1 HOTFIX] un argomento in PIÙ (sideD duplicato) scalava tutti i parametri → crowdObj arrivava come NUMERO → curva Sud BIANCA senza tifosi/bandiere in ogni partita (segnalazione PO con screenshot)   // Curva Sud (tabellone) — SOLO casa · tedesco: MURO a 1 anello
+  yield;/*3588*/const _nordStand=addStand(-sideX,0,-Math.PI/2, sideW,sideD,_nordH,_nord,_fi('nord',crowd.awayFill),false,true,{tiers:_hmX.no1?1:_tiers,roofOn:_roofFor("nord"),bank:K46==="borgo"});
   /* [giro 1239 PO-1466] i segni delle tipologie nuove: l'ARCO della vela e il TABELLONE su tralicci dietro il terrapieno del ferro di cavallo */
   try{if(typeof window!=='undefined')window.__CPM_X1239={kind:K46,seat:_seat1239,tetti:['ovest','est','sud','nord'].filter(_roofFor).join(' ')/* [giro 3528] */,anelli:_tiers===2?+((1-_an3528.y2)/_an3528.y1).toFixed(2):0};if(K46==="vela"){const _wM=new THREE.MeshLambertMaterial({color:0xf2f4f6,emissive:0x2a2e34});
       const _ax=sideW/2+7,_axX=sideX+sideD*0.2,_g2296=!(typeof window!=="undefined"&&window.__CPM_NO_G2296),_ay=_sudH+(_g2296?19:11);/* [giro 2296 PO-2523] l'arco passava davanti al tabellone: ora lo incornicia */
@@ -21794,7 +21801,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     else{[-1,1].forEach(sd=>_box2112(g,_steelDark437,0.3,2.2,0.3,ux+sd*(W*0.3),yb-1.1,zl-0.2));}/* staffe sul muro */
     _ang2112n.schermi++;};
   /* tribunetta d'angolo: gradinata bassa larga W, profonda run, dal fronte zF verso l'esterno, alta rise */
-  const _tribunetta2112=(g,x,W,zF,run,rise,steel)=>{const y0=1.1,zB=zF-run,th=Math.atan2(rise,run),L=Math.hypot(run,rise);
+  yield;/*3588*/const _tribunetta2112=(g,x,W,zF,run,rise,steel)=>{const y0=1.1,zB=zF-run,th=Math.atan2(rise,run),L=Math.hypot(run,rise);
     const ramp=new THREE.Mesh(new THREE.PlaneGeometry(W,L),new THREE.MeshLambertMaterial({color:0xffffff,map:x>0?_sud.texFull:_nord.texFull}));
     ramp.position.set(0,y0+rise/2,(zF+zB)/2);ramp.rotation.x=-(Math.PI/2-th);g.add(ramp);
     if(_F129)_f129Planes.push({mesh:ramp,obj:x>0?_sud:_nord,band:"full",W,L});
@@ -21876,7 +21883,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     if(_G2112M)_dett2112(x,z,ry,cH,true,undefined,_chiuso2112&&_roofT==="full"&&!_arena1);
     if(_chiuso2112)_ang2112n.alti=(_ang2112n.alti|0)+1;
   });
-  if(!hasCorners&&_G2112M)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry],ci)=>_dett2112(x,z,ry,0,false,ci));
+  yield;/*3588*/if(!hasCorners&&_G2112M)[[-sideX,-endZ,Math.PI/4],[sideX,-endZ,-Math.PI/4],[-sideX,endZ,3*Math.PI/4],[sideX,endZ,-3*Math.PI/4]].forEach(([x,z,ry],ci)=>_dett2112(x,z,ry,0,false,ci));
   /* [giro hl2112 N — coordinatore 21/12 «poi tribune, tetto, cartelloni e panchine visti dagli highlights»] TESTATE DELLE TRIBUNE.
      MISURATO (galleria e partite vere a 412 px, giorno e notte): le gradinate erano piani appesi senza fianchi; dove una tribuna
      finisce (angoli aperti, varchi, inquadrature di sbieco del cross) si vedeva il taglio della gradinata e sotto il vuoto, o il
@@ -21977,7 +21984,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      stadi con le luci sul tetto e in quelli coi pali perimetrali la testata era una scatola bianca senza alone, di notte come di giorno.
      Di notte (stadCfg.notte206) ogni testata ha il suo alone (sprite additivo, la stessa trama del giro 23: una texture sola, nessuna
      luce nuova) e gli aloni delle torri moderne sono piu' larghi e pieni. Testimone __CPM_FARI206 (teste, aloni). */
-  const _N206=!!stadCfg.notte206;let _nAl206=0;
+  yield;/*3588*/const _N206=!!stadCfg.notte206;let _nAl206=0;
   const _a73=_g1673(),_giorno73=_a73&&stadCfg.tod1673==="day";
   /* bagliore: nucleo stretto, caduta esponenziale e sei raggi sottili — niente disco dal bordo netto */
   const _tAlone1673=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),D=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x+0.5)/n*2-1,v=(y+0.5)/n*2-1,d=Math.hypot(u,v),a=Math.atan2(v,u),b=Math.max(0,1-d);
@@ -22107,7 +22114,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
     // Soft fill PointLight at lower intensity
     const fl=new THREE.PointLight(lightColor,0.50*_k504(x,z,4,280,1),280);fl.position.set(x+(x>0?-5:5),floodH2+4,z);scene.add(fl);// 3DV-10: 1.0→0.50
   });
-  try{if(typeof window!=='undefined'&&window.__CPM_LUCI504&&floodH2!==_fH2)window.__CPM_LUCI504.k=_towPos.map(q=>[+_k504(q[0],q[1],5,180,1.2).toFixed(3),+_k504(q[0],q[1],4,280,1).toFixed(3)]);}catch(_e504k){}
+  yield;/*3588*/try{if(typeof window!=='undefined'&&window.__CPM_LUCI504&&floodH2!==_fH2)window.__CPM_LUCI504.k=_towPos.map(q=>[+_k504(q[0],q[1],5,180,1.2).toFixed(3),+_k504(q[0],q[1],4,280,1).toFixed(3)]);}catch(_e504k){}
   try{if(typeof window!=='undefined')window.__CPM_FARI206={notte:_N206,tipo:_onRoof?'tetto':_towerT,teste:_banchi73||_roofLit.length,banchi1673:_banchi73,aloni:_nAl206};}catch(_e206w){}
 
   // Goal nets (wireframe-style transparent planes)
@@ -22197,7 +22204,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      semitrasparente: scurisce quello che sta dietro (i pali bianchi hanno sempre un fondo piu' scuro)
      senza coprirlo. Misura: fotografia dalla camera di cronaca col pallone in area, ON vs rosso —
      pixel quasi neri (lum<32) nella zona della porta e luminanza media dietro i pali. */
-  if(G79)bordo1679(scene,(typeof homeHex==='string'?homeHex:'')+'|'+(typeof awayHex==='string'?awayHex:''));
+  yield;/*3588*/if(G79)bordo1679(scene,(typeof homeHex==='string'?homeHex:'')+'|'+(typeof awayHex==='string'?awayHex:''));
   const _bd768=!(typeof window!=='undefined'&&window.__CPM_NO768);
   /* ⚠️ SECONDA DIAGNOSI, PROVATA CON LA VERNICE: il piano e' a UNA FACCIA (FrontSide, normale +x per entrambe
      le porte) — dal campo lo si vede solo dietro la porta a -x. Alla ripresa lo stadio ruota di 180 gradi (7.732)
@@ -22282,7 +22289,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
      Ora la bocca e' a x 0, fra le due panchine (gia' simmetriche a ±14), larga 6 invece di 5,2; il varco nei cartelloni e'
      quello davanti alla bocca (qui il pannello x -4,5..4,5; in src/12 il pannello LED centrale e i due segmenti centrali
      della striscia). */
-  const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
+  yield;/*3588*/const _g245=!(typeof window!=='undefined'&&window.__CPM_NO_G245);
   /* [giro hl2112 pezzo 18 — rosso __CPM_NO_G2112Q] davanti alle due panchine (x ±7,5..±20,5) la fila si apre anche qui: i pannelli a x ±11
      coprivano seduta e panchinari dal campo (stesso varco del board LED e della striscia in src/12). */
   const _pan2112=_tun46&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112Q);
@@ -22374,7 +22381,7 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   // [5.88.0 S2] INSEGNA col nome dello stadio (canvas wordmark) sopra la Tribuna Ovest — identità immediata
   // [7.661.0] PO: «il vecchio pannello/cartellone con il nome dello stadio deve essere eliminato» — il nome
   //   vive sul LED a scorrimento (7.658+); questa insegna resta solo sotto il rosso __CPM_NO662 (confronto).
-  if(T&&stadCfg.tpl&&stadCfg.tpl.name&&(typeof window!=='undefined'&&window.__CPM_NO662)){
+  yield;/*3588*/if(T&&stadCfg.tpl&&stadCfg.tpl.name&&(typeof window!=='undefined'&&window.__CPM_NO662)){
     try{const _sc2=document.createElement('canvas');_sc2.width=1024;_sc2.height=128;
       const _g2=_sc2.getContext('2d');_g2.fillStyle="#0e1420";_g2.fillRect(0,0,1024,128);
       _g2.fillStyle=homeHex;_g2.fillRect(0,116,1024,12);
@@ -22456,8 +22463,8 @@ function buildStadium(scene,homeHex,awayHex,stadCfg={prestige:65,style:0}){
   try{if(typeof window!=='undefined'){/* [giro 46] testimone: tipologia e costo dell'impianto (mesh = tetto dei draw call, indipendente dalla camera) */
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
-  let _folla129=null;
-  if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  yield;/*3588*/let _folla129=null;
+  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
@@ -30330,7 +30337,7 @@ function ThreeMatchView(props){
        allo stadio: una sola fonte, cosi' il muretto non puo' dire una competizione diversa dal resto. */
     const _cmpLbl301=String(props.competitionLabel||club?.lg||"CAMPIONATO").toUpperCase();
     const _cmpCol301=props.competitionColor||(/coppa|cup|champions|europa|conference|continental/i.test(_cmpLbl301)?"#f5c542":/mondiale|europeo|nazional/i.test(_cmpLbl301)?"#34d399":"#d27f8c");
-    yield;/*3587*/try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=buildStadium(_root732,sHome,sAway,{casa2_2704:(homeClub&&homeClub.c2)||null,osp2_2704:stadiumAwayCol2||null,/* [giro 2704] i secondi colori veri dei due club */padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */tod1673:tod,notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
+    yield;/*3587*/try{/* [7.732.0 — IL CAMBIO CAMPO SI VEDE: LO STADIO GIRA ALLA RIPRESA. Rosso __CPM_NO732] Collaudo PO 02/09 «non avviene il cambio campo», scelta A. Il frame di gioco e' eroe-centrico (l'eroe attacca sempre verso x 97, la camera sta sempre dietro la sua direzione d'attacco): con questa regia il cambio campo VISIBILE e' lo stadio che si scambia le curve dietro le porte — il 7.561 ruotava di 180 gradi solo la camera del flusso, e negli highlight l'eroe attaccava sempre la stessa curva. Ora TUTTO lo stadio (tribune, curve, striscioni, bandiere, tabelloni) vive in un gruppo-radice che alla ripresa ruota di 180 gradi intorno al centro: pallone, ventidue, eroe, archi e camere restano nel loro frame, la simulazione non e' toccata. */const _root732=(sr.current.stadiumRoot=sr.current.stadiumRoot||(function(){const g=new THREE.Group();g.name='stadiumRoot732';scene.add(g);return g;})());const _sc=yield* _stadio3588(/* [giro 3588] lo stadio a pezzi dentro il montaggio a pezzi */_root732,sHome,sAway,{casa2_2704:(homeClub&&homeClub.c2)||null,osp2_2704:stadiumAwayCol2||null,/* [giro 2704] i secondi colori veri dei due club */padre860:!!((propsRef.current||{}).padre860)&&!(typeof window!=='undefined'&&window.__CPM_NO_G860),/* [giro 860] posti liberi davanti al padre */tod1673:tod,notte206:_N206,comp:{lbl:_cmpLbl301,col:_cmpCol301},prestige:club.p||club.prestige||65,style:stadiumStyle,floodColor:pal.flood,crowd:_crowdCtx,isDesktop,tpl:(function(){let _c=(_crowdCtx&&_crowdCtx.stadiumTpl)||((typeof stadiumConfigFor==="function")?stadiumConfigFor(club):null);// [5.89.0 S3] config con evoluzione/atmo dal LiveMatch
       // [5.88.0 S2] hook di COLLAUDO template (test-only, spento nella build store): window.__CPM_STADIUM_TPL_FORCE
       if(_c&&typeof window!=="undefined"&&!window.__CPM_STORE_BUILD&&window.__CPM_STADIUM_TPL_FORCE&&STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE]){
         const _ft=STADIUM_TEMPLATES[window.__CPM_STADIUM_TPL_FORCE];
