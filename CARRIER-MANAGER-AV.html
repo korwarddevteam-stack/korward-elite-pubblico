@@ -27508,6 +27508,7 @@ const _no3471=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3471;
 /* [giro 3554 · PO-3781, rosso __CPM_NO_G3554, guardiano gol-subito-spalle-3554] GOL SUBITO: L'EROE GUARDA LA SUA PORTA, NON LA CAMERA. Misurato in film (seme 61, gi33 e gi132): dopo l'allungo a vuoto tornava indietro di
    0,9 u verso il campo, il corpo si girava per camminare e restava col viso in camera, mani in testa, per il 91% e il 72% del finale. Ora si ferma dov'e' arrivato e si volta verso il pallone in rete; e la camera, che
    arriva alle sue spalle (giro 1708), sceglie il lato senza un avversario a un passo dall'obiettivo (gi33: chi esultava a 2,1 u copriva un quarto dell'immagine). */
+const _c3697=P=>P.matchPhase==='hl_result'&&!!P.hlDef&&P.hlSuccess===false&&!!(P.hlDefTraj&&P.hlDefTraj.toOwnGoal)&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3697);/* [giro 3697] il tiro che ci segnano */
 const _subito3554=P=>P.matchPhase==='hl_result'&&!!P.hlDef&&P.hlSuccess===false&&!!(P.hlDefTraj&&P.hlDefTraj.toOwnGoal)&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3554);
 /* [giro 3600 · PO-3827, rosso __CPM_NO_G3600, guardiano errore-spalle-3600] DOPO UN ERRORE L'EROE NON SI GIRA VERSO L'OBIETTIVO. Misurato sulle 191 scene forzate (seme 61, esito sbagliato, highlight normale): in 53 il viso
    restava in camera per oltre il 30% degli ultimi 2,5 s, mani sui fianchi, in 18 per tutto il tempo. Due cause: finita la giocata tornava indietro di 1-4 u al suo punto e il corpo si girava per camminare; e dopo una
@@ -36354,7 +36355,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 3511 PO-3738 · Antonio 25/12 «le conclusioni sono veramente poco naturali», rosso __CPM_NO_G3511, guardiano tiro-vivo-3511] CALCIATO IL PALLONE, IL TEMPO TORNA VERO.
          MISURATO (28 tiri di piede forzati): il volo e' giusto nel tempo della scena (24-32 u/s), ma quando il tiro arriva dopo la costruzione il rallentatore era ancora a 0,35-0,55 per
          tutto il volo: da vicino il pallone correva sullo schermo a 5-13 u/s e sembrava rotolare. La preparazione resta al rallentatore; dal contatto si sale a 1 in 0,15 s. */
-      if(isResult&&P.hlType==='shot'&&!P.hlDef&&!tlOn&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3511)){
+      if(isResult&&(P.hlType==='shot'||P.hlType==='header'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3698)/* [giro 3698 PO-3925, rosso __CPM_NO_G3698, guardiano testa-viva-3698] anche il colpo di testa: si vedeva a 8-12 u/s, 0,44-0,58 della velocita' vera (gi6, gi7, gi80, gi86, gi171) */)&&!P.hlDef&&!tlOn&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3511)){
+        if(ballArcActive&&ballArcT>0&&!(sr.current._v3511&&sr.current._v3511.k===P.hlSitKey))sr.current._v3511={k:P.hlSitKey,t:0};
+        const _V=sr.current._v3511;if(_V&&_V.k===P.hlSitKey){_V.t+=dt;slow+=(1-slow)*Math.min(1,_V.t/0.15);}
+      }else if(_c3697(P)&&!_cineTest){/* [giro 3697 PO-3924, rosso __CPM_NO_G3697, guardiano tiro-subito-3697] LO STESSO SUL GOL SUBITO. MISURATO (gi33, gi45, gi138, da 9-12 m): il tiro
+           dell'avversario partiva col rallentatore a 0,3-0,6 e sullo schermo correva a 6-12 u/s accelerando fino alla rete. Dal calcio si sale a tempo vero in 0,15 s. */
         if(ballArcActive&&ballArcT>0&&!(sr.current._v3511&&sr.current._v3511.k===P.hlSitKey))sr.current._v3511={k:P.hlSitKey,t:0};
         const _V=sr.current._v3511;if(_V&&_V.k===P.hlSitKey){_V.t+=dt;slow+=(1-slow)*Math.min(1,_V.t/0.15);}
       }else if(!isResult)sr.current._v3511=null;
@@ -36619,7 +36624,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
            const _S47=sr.current;let _g47=_S47._g2847;
            if(ballArcT<=0||!_g47||_g47.k!==P.hlSitKey){
              let _s1=slow;for(let i=0;i<3;i++)_s1=tlOn?slow:Math.min(1,slow+0.45*Math.max(0,ballArcDur-Math.max(ballArcT,0))/Math.max(0.3,(slow+_s1)/2));
-             const _r=1.3*_s1/Math.max(0.2,slow);_g47=_S47._g2847={k:P.hlSitKey,q:clamp((_r-1)/(_r+1),0.05,0.45)};}
+             const _r=1.3*_s1/Math.max(0.2,slow);_g47=_S47._g2847={k:P.hlSitKey,q:P.hlType==='header'&&!tlOn&&!_cineTest&&!(typeof window!=='undefined'&&window.__CPM_NO_G3698)?0.14/* [giro 3698] il tempo torna vero subito: niente piu' da compensare, resta l'aria */:clamp((_r-1)/(_r+1),0.05,0.45)};}
            if(!_S47._dev628)_au=_au*(1+_g47.q*(1-_au));}
          if(_CPM_TEST&&isResult&&!P.hlDef&&ballArcT>0&&typeof window!=='undefined'){const W=window.__CPM_G2847=window.__CPM_G2847||[];if(W.length<4000)W.push([P.hlSitKey,P.hlType,+_au.toFixed(4),+Math.hypot(_btX-_arcSrcX,_btZ-_arcSrcZ).toFixed(1),+dt.toFixed(4),P.hlOutcomeKind||null]);}/* solo banco: strada fatta e tempo visto */
          {const p=sr.current._p2967||(sr.current._p2967={x:0,z:0});p.x=ball.position.x;p.z=ball.position.z;}/* [giro 2967] dov'era al fotogramma prima */
@@ -37030,7 +37035,7 @@ const S94=sr.current;let q94=S94._t1894;
            su tre, e in partita non arriva mai sotto 2,6 u: l'arco del colpo parte subito (senza caricamento) dal punto di consegna del cross, 3 u prima della testa (7.237), e da li' va in porta. Ora il colpo
            aspetta il pallone: finche' e' oltre 0,9 u dalla testa l'arco resta in attesa (tetto 0,8 s) e nell'ultimo tratto il pallone
            converge sulla testa. */
-        if(_preT74<=0.05&&ballArcT+aDt>=0&&isResult&&P.hlType==='header'&&hero&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA146)){try{
+        if(_preT74<=0.05&&ballArcT+aDt>=0&&isResult&&P.hlType==='header'&&hero&&!(_c3697(P)&&!_cineTest)/* [giro 3697] gi134, gi44: l'eroe manca il pallone e segna l'avversario; qui il pallone tornava indietro di 2 u sulla testa dell'eroe e il gol sembrava un autogol */&&!(typeof window!=='undefined'&&window.__CPM_NO_TESTA146)){try{
           const _hv=(glbAvatars||[]).find(a=>a&&a.proc===hero);const _hb=_hv&&(_hv._head145||(_hv._head145=_findBone904(_hv.visualRoot||_hv.root,/^head$/i)));
           const _hp=sr.current._hp146||(sr.current._hp146=new THREE.Vector3());if(_hb)_hb.getWorldPosition(_hp);else _hp.set(hero.position.x,(hero.position.y||0)+2.0,hero.position.z);
           let _d146=_hp.distanceTo(ball.position);const S=sr.current;
@@ -37213,6 +37218,10 @@ const S94=sr.current;let q94=S94._t1894;
         _sulCorpo1863(P,aDt);/* [giro 1863] */
         if(_preT74<=0&&ballArcT>0&&isResult&&actType)AudioMgr.campo('contatto');/* [giro 2695] il suono del calcio nel fotogramma del contatto */
         if(_preT74<0&&ballArcT>=0)contactFlashT=0;if(_g1701&&_preT74<0&&ballArcT>=0&&isResult&&ball.position.y<0.6&&P.hlType!=='header'){const _tx=ballArcTgtX-ball.position.x,_tz=ballArcTgtZ-ball.position.z;_fx1701.spara(ball.position.x,ball.position.z,_tx,_tz,P.hlType==='pass'||P.hlType==='cross'?14:26,P.hlType==='pass'?0.75:1);}if(_preT74<0&&ballArcT>=0&&P.hlType==='header'&&typeof window!=='undefined'&&window.__CPM_TESTA33_REC){try{(window.__CPM_Y063=window.__CPM_Y063||[]).push(+(+ballArcY0).toFixed(2));}catch(_e){}}/* [7.999.64] testimone: quota del pallone all'impatto di testa */// [6.74.0 3D-8] flash all'IMPATTO reale (fine wind-up), non al frame 0
+        /* [giro 3698] gol di testa da 5 m (gi80): 0,51 s di volo, 9 u/s fino alla linea e poi 19 in rete, il pallone accelerava da solo. Almeno 15 u/s, mai piu' lungo di prima */
+        if(_preT74<=0&&ballArcT>0&&isResult&&ballArcActive&&!_cineTest&&P.hlType==='header'&&!P.hlDef&&P.hlSuccess===true&&P.hlReward==='goal'&&P.hlOutcomeKind!=='chance'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3698))ballArcDur=Math.min(ballArcDur,Math.max(0.3,Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z)/15));
+        /* [giro 3697] la durata segue la distanza: 0,55 s per tutti voleva dire 43 u/s da 24 m e 17 da 9 m. Circa 25 u/s, da vicino mai sotto 0,44 s (il portiere deve poter partire). */
+        if(_preT74<=0&&ballArcT>0&&isResult&&ballArcActive&&!_cineTest&&_c3697(P))ballArcDur=clamp(Math.hypot(ballArcTgtX-ball.position.x,ballArcTgtZ-ball.position.z)/25,0.44,0.95);
         const u=Math.min(Math.max(ballArcT,0)/ballArcDur,1);
         /* [7.534.0 MP-1] LA PANCIA HA UN PROFILO: «tesa» = sin^0.7 (spalle larghe, il tiro sale presto e
            viaggia piatto), «campana» = sin(u^0.72·π) (apice anticipato a u~0,38, discesa lunga del
