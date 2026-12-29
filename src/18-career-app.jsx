@@ -3491,10 +3491,6 @@ const getThisWeekMatchday=()=>{
   /* [giro 3246] la fase finale si conosce settimane prima: i volti del CT e del papa' si preparano adesso, sulla Home */
   const em3246=player.euroMondiale,torneo3246=!!(em3246&&em3246.active&&!em3246.done&&em3246.phase==="group");
   useEffect(()=>{if(!torneo3246||screen!=="dashboard"||typeof scaldaSala3246!=='function')return;const t=setTimeout(()=>{try{scaldaSala3246(player);}catch(_e){}},(+window.__CPM_MS2356)||5000);return()=>clearTimeout(t);},[torneo3246,screen,player.week,player.season]);// eslint-disable-line
-  /* [giro 3702 · PO-3929] il salotto della convocazione si monta dietro la Home quando la prossima gara e' la prima della fase finale. Rosso __CPM_NO_G3702 */
-  const sal3702=torneo3246&&(screen==="dashboard"||screen==="nazionale"/* da qui parte «Simula» */)&&!festa848&&!_emInAttesa(em3246,player)&&!player.injured;
-  useEffect(()=>{if(typeof prepara3702!=='function'||!sal3702)return;return dopoVelo3441(()=>prepara3702(player));},[sal3702,player.week,player.season,em3246&&em3246.groupMatchIdx,player.jerseyNum,player.life]);// eslint-disable-line
-  useEffect(()=>{if(!sal3702&&screen!=="convocazione848"&&typeof butta3702==='function')butta3702();},[sal3702,screen]);// eslint-disable-line
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
   useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player),presto3625);/* [giro 3625 · PO-3852] 0,9 s dopo l'apertura del gala invece di 3,6: chi salta in fretta la serata trovava la parata ancora da montare */
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
