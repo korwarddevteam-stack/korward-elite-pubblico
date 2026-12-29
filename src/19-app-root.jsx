@@ -839,7 +839,7 @@ function Segnala1573(){
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(testo).then(ok,()=>{if(_copiaVecchia1573(testo))ok();});return;}}catch(_e){}
     if(_copiaVecchia1573(testo))ok();};
   const scheda=(k,et)=><button data-cpm={"segnala1573-"+k} aria-pressed={tipo===k} onClick={()=>{setTipo(k);setCopiato(false);}} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"8px 10px",borderRadius:RAD.md,border:"1px solid "+(tipo===k?TH.brandText:TH.divider),background:tipo===k?TH.surface3:"transparent",color:TH.text,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>{et}</button>;
-  return(<Modal open onClose={()=>setAperta(false)} title="Segnala un problema" width={480} z={10001} cpm="segnala1573" pannelloCpm="segnala1573-pannello" foglio
+  return(<Modal open quadro={{cinema:0}} onClose={()=>setAperta(false)} title="Segnala un problema" width={480} z={10001} cpm="segnala1573" pannelloCpm="segnala1573-pannello" foglio
     footer={<div style={{display:"flex",flexDirection:"column",gap:SP.sm,width:"100%"}}>
       <Btn data-cpm="segnala1573-copia" onClick={copia} v="primary" fw>{copiato?"✓ Copiato: incollalo dove vuoi":"📋 Copia il testo"}</Btn>
       <Btn data-cpm="segnala1573-mail" onClick={()=>{try{(window.__CPM_G1573=window.__CPM_G1573||[]).push({a:"mail",tipo});}catch(_e){}mailSegnala1573(tipo);}} v="secondary" fw>✉️ Scrivi una mail</Btn>
@@ -858,7 +858,7 @@ function Privacy134({onClose}){
   const riga=v=>Array.isArray(v)?v.map(seg):v;
   const titolo=(PRIVACY134.find(b=>b[0]==="h1")||[0,"Informativa sulla privacy"])[1];
   const P={fontSize:FS.small,color:TH.text,lineHeight:1.6,margin:`0 0 ${SP.sm}px`};
-  return(<Modal open onClose={onClose} title={titolo} width={620} z={9999} cpm="privacy134" pannelloCpm="privacy134-pannello"
+  return(<Modal open quadro={{cinema:0}} onClose={onClose} title={titolo} width={620} z={9999} cpm="privacy134" pannelloCpm="privacy134-pannello"
     footer={<Btn data-cpm="privacy134-chiudi" onClick={onClose} v="primary">Chiudi</Btn>}>
     <div data-cpm="privacy134-testo">{PRIVACY134.map((b,i)=>{const[t,v]=b;
       if(t==="h1")return null;
@@ -1002,7 +1002,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
         {_g234()&&!pag3757&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}{!_s&&!(typeof window!=='undefined'&&window.__CPM_NO_G3075)&&<Ingresso3075/>}{/* [giro 3075] i tempi dell'ultimo ingresso in campo, da fotografare */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
-      {chiedi471&&<Modal open onClose={()=>setChiedi471(false)} width={360} z={10000}>
+      {chiedi471&&<Modal open quadro={{cinema:0}} onClose={()=>setChiedi471(false)} width={360} z={10000}>
         <div data-cpm="collaudo471-chiedi" style={{textAlign:'center'}}>
           <div style={{fontSize:FS.display,marginBottom:SP.sm}}>🐞</div>
           <div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text,marginBottom:SP.sm}}>Attivare gli strumenti di collaudo?</div>
@@ -1675,13 +1675,13 @@ function App(){
     return wrap(<ReviewWizard onExit={()=>{try{window.__CPM_REVIEW=false;window.__CPM_FORCED_MODE=false;if(typeof AudioMgr!=="undefined")AudioMgr.setSuspended(false);}catch(_e){}setPhase("home");}}/>);}
   if(phase==="loading")return wrap(<div style={{textAlign:"center",paddingTop:80,color:TH.faint}}>Caricamento…</div>);
   if(phase==="home")return wrap(<><HomeScreen slots={slots} onNew={startNew} onLoad={loadSave} onDelete={deleteSlot} onImport={importSave}/>
-    {nuovo399&&<Modal open cpm="nuovo-399" pannelloCpm="nuovo-399-pannello" onClose={()=>setNuovo399(null)} title="Salvataggio di una versione più nuova"
+    {nuovo399&&<Modal open quadro={{cinema:0}} cpm="nuovo-399" pannelloCpm="nuovo-399-pannello" onClose={()=>setNuovo399(null)} title="Salvataggio di una versione più nuova"
       footer={<Btn v="primary" onClick={()=>setNuovo399(null)}>Ho capito</Btn>}>{/* [giro 399 PO-573] messaggio del rifiuto, grafica unica (Modal + TH) */}
       <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{nuovo399.slot!=null?`Il salvataggio ${nuovo399.slot+1}`:"Questo salvataggio"} è stato creato con una versione più nuova del gioco. Questa versione non lo può aprire.</div>
       <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>La tua carriera è al sicuro: non abbiamo cambiato niente.</div>
       <div style={{fontSize:FS.small,color:TH.muted,marginTop:SP.sm}}>Aggiorna il gioco per riprenderla.</div>
     </Modal>}
-    {_ris167&&<Modal open cpm="riserva-167" pannelloCpm="riserva-167-pannello" dismissable={false} title="Copia di riserva trovata"
+    {_ris167&&<Modal open quadro={{cinema:0}} cpm="riserva-167" pannelloCpm="riserva-167-pannello" dismissable={false} title="Copia di riserva trovata"
       footer={<><Btn v="secondary" onClick={()=>setRiservaNo(a=>[...a,_ris167.slot])}>Non ora</Btn><Btn v="primary" onClick={()=>ripristinaSlot(_ris167.slot)}>Ripristina</Btn></>}>
       <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{_ris167.motivo==="corrotto"?`Il salvataggio ${_ris167.slot+1} non si riesce a leggere.`:`Il salvataggio ${_ris167.slot+1} risulta vuoto.`} C'è una copia di riserva della tua carriera:</div>
       <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginTop:SP.sm}}>{_ris167.name} · {_renameClub6(_ris167.club)}</div>
