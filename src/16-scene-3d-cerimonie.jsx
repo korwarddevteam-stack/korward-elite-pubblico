@@ -774,7 +774,10 @@ function _g3505(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G350
 function firmaStampa3505(q){try{const c=x=>x===undefined?'-':x===null?null:[x.id,x.n||x.name,x.c,x.c2,x.p||x.prestige];return JSON.stringify([q.avatarId|0,q.eroe,c(q.club),c(q.casa),q.comp||null,q.trofei||null,q.testate]);}catch(_e){return String(Math.random());}}
 function testate3505(p){return ((p&&p.journalists)||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));}
 function preparaStampa3505(p,x){if(!_g3505()||!_g1187())return false;const q={avatarId:p.avatarId||0,club:p.club||null,ctx:x.ctx,eroe:p.name||"",testate:testate3505(p),casa:x.casa,comp:x.comp||null,trofei:p.trophies||null},f=firmaStampa3505(q);
-  const Q3559=_PR3441.get('stampa');if((Q3559&&!Q3559.preso&&Q3559.firma===f)||!posto3559('stampa'))return false;/* un'altra scena sta aspettando, o e' gia' questa */
+  const Q3559=_PR3441.get('stampa');if(Q3559&&!Q3559.preso&&Q3559.firma===f)return false;/* e' gia' questa */
+  /* [giro 3711 · PO-3938, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] POSTO OCCUPATO: LA SALA SI METTE IN FILA. Prima rinunciava e riprovava ogni 6 s: appena arrivati in un club nuovo l'ufficio del mister
+     occupava il posto e «Vai in sala stampa» si apriva fredda (3,4-3,7 s, robot, processore a meta'). Ora si monta appena l'ufficio ha finito. Rosso window.__CPM_NO_G3711 */
+  if(!posto3559('stampa')){if(typeof window!=='undefined'&&window.__CPM_NO_G3711||!_g3559())return false;const C=_CODA3559.get('stampa');if(!C||C.firma!==f)_inFila3559('stampa',{elemento:<SalaStampa1187 {...q}/>,firma:f,misura:'--pan1577:61%;'});return true;}
   return preparaScena3441('stampa',<SalaStampa1187 {...q}/>,f,'--pan1577:61%;');}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
