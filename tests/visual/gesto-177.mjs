@@ -10,7 +10,7 @@
 
    VERDE (gioco com'e'), 3 scene x 2 semi = 6 esecuzioni, tutte valide (una non valida = «non giudicato» = rosso). Ogni esecuzione deve
    rispettare TUTTE le soglie:
-     1 sincronia       |dtPicco| <= 2 fotogrammi (picco di velocita' del piede che calcia ↔ partenza del pallone)
+     1 sincronia       |dtPicco| <= 2 fotogrammi, oppure entro 4 col piede ancora al 90% del picco (picco di velocita' del piede che calcia ↔ partenza del pallone)
      2 contatto        punta - punto di battuta nel fotogramma di partenza <= 20 cm in 3D e <= 15 cm in pianta
                        (il piede fa 27 cm per fotogramma: a 60 fotogrammi al secondo meglio di ±14 cm in pianta non si puo' garantire;
                         la punta passa ~9 cm sotto il centro del pallone, quindi in 3D il massimo geometrico e' ~17 cm)
@@ -42,7 +42,7 @@ const SOLO = process.env.CPM_SOLO || ''; const EXTRA = process.env.CPM_FLAGS ? J
 const S = { dt: 2, d3: 20, dp: 15, cav: 8, scorre: 3, fermo: 15, saltoVia: 12, giroVia: 8, giro: 12, rossoDt: 6, rossoD: 60 };
 
 async function braccio(b, port, rosso, flag = '__CPM_NO_G177', casi = CASI) {
-  const flags = { ...EXTRA }; if (rosso) flags[flag] = true;
+  const flags = { ...EXTRA }; if (rosso) { flags[flag] = true; if (flag === '__CPM_NO_G3270') flags.__CPM_NO_G3593 = true; }
   const out = []; let page = null, n = 0;
   for (const seme of (rosso ? [SEMI[0]] : SEMI)) for (const [gi, k] of casi) {
     try {
@@ -61,7 +61,7 @@ async function braccio(b, port, rosso, flag = '__CPM_NO_G177', casi = CASI) {
 const giudicaVerde = x => { const f = [];
   if (x.errore) return ['non valida: ' + x.errore]; if (!x.glb) f.push('corpi 3D non caricati'); if (x.errs && x.errs.length) f.push('errore di pagina: ' + x.errs[0]);
   if (x.gesto !== 'penalty') f.push('gesto alla partenza: ' + x.gesto);
-  if (!(Math.abs(x.dtPiccoF) <= S.dt)) f.push(`sincronia ${x.dtPiccoF} f (soglia ±${S.dt})`);
+  if (!(Math.abs(x.dtPiccoF) <= S.dt || (Math.abs(x.dtPiccoF) <= 4 && x.vAlTocco >= 0.9))) f.push(`sincronia ${x.dtPiccoF} f (soglia ±${S.dt}), piede al ${Math.round(x.vAlTocco * 100)}% del picco`);/* [giro 3593] la clip a velocita' vera tiene il picco per 3-4 fotogrammi: il pallone puo' partire in fondo a quel tratto purche' il piede vada ancora almeno al 90% */
   if (!(x.dContattoCm <= S.d3)) f.push(`contatto ${x.dContattoCm} cm (soglia ${S.d3})`); if (!(x.dPiantaCm <= S.dp)) f.push(`contatto in pianta ${x.dPiantaCm} cm (soglia ${S.dp})`);
   if (!(x.appoggioCavigliaSuCm != null && x.appoggioCavigliaSuCm <= S.cav)) f.push(`caviglia d'appoggio +${x.appoggioCavigliaSuCm} cm (soglia ${S.cav})`);
   if (!(x.appoggioScorreCmF <= S.scorre)) f.push(`appoggio scorre ${x.appoggioScorreCmF} cm/f (soglia ${S.scorre})`);
@@ -74,7 +74,7 @@ const giudicaVerde = x => { const f = [];
 const srv = await startServer(); const b = await launchBrowser(); const port = srv.address().port; const t0 = Date.now();
 const verde = SOLO === 'rosso' ? null : await braccio(b, port, false);
 const rosso = SOLO === 'verde' ? null : await braccio(b, port, true);
-const rosso3270 = SOLO ? null : await braccio(b, port, true, '__CPM_NO_G3270', [[5, 0], [58, 0]]);
+const rosso3270 = SOLO ? null : await braccio(b, port, true, '__CPM_NO_G3270', /* col 3593 il corpo ha la sua tabella: per rivedere quel difetto serve anche la rincorsa di prima */ [[5, 0], [58, 0]]);
 await b.close(); srv.close();
 const stampa = (nome, L) => { const r = riassunto177(L); console.log(`\n${nome}: valide ${r.valide}/${r.esecuzioni} · clip ${r.clip.join(',')}\n  sincronia dtPicco ${fmt(r.dtPiccoF)} f · contatto ${fmt(r.dContattoCm)} cm · in pianta ${fmt(r.dPiantaCm)} cm · quota punta ${fmt(r.puntaQuotaCm)} cm\n  appoggio: caviglia +${fmt(r.appoggioCavigliaSuCm)} cm · quota punta ${fmt(r.appoggioQuotaCm)} cm · scorre ${fmt(r.appoggioScorreCmF)} cm/f\n  pallone fermo ${fmt(r.palloneFermoCm)} cm · giro del busto ${fmt(r.giroMaxGradiF)}°/f (dopo: ${fmt(r.giroDopoGradiF)}) · salto bacino ${fmt(r.saltoBacinoMaxCmF)} cm/f`); return r; };
 const rv = verde ? stampa('VERDE', verde) : null, rr = rosso ? stampa('ROSSO (__CPM_NO_G177)', rosso) : null;

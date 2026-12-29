@@ -3625,7 +3625,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     return{key:1000+_n*10,side:"H",dir:_ty<48.5?-1:(_ty>51.5?1:0),high:false,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",blocked:_e==="blocked",
       nome:(t.chi&&t.chi.nome)||null,esito:_e,min:min|0,eroe:false,pun926:{x:+x.toFixed(1),y:+y.toFixed(1),ty:+_ty.toFixed(1)},t0:Date.now()};};
   useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS926_FORCE=(e,x,y,ty,eroe)=>{try{const _v=vis926Da({esito:e||'saved',from:{x:(x!=null?+x:79)-1.2,y:(y!=null?+y:58)},to:{y:(ty!=null?+ty:46)},chi:{nome:eroe?((player&&player.name)||"PROVA"):"PROVA"}},clockRef.current|0);if(eroe&&!(window.__CPM_NO_G932)){_v.eroe=true;_v.eroe932=true;}/* [giro 932] eroe=true: la punizione dell'eroe (solo collaudo) */vis204Ref.current=_v;setVis204(_v);setCutFx({key:Date.now(),dur:520});return _v.pun926;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 926] solo collaudo (?cpmtest=1)
-  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,d,h,er)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:"H",dir:d==null?1:d,high:!!h,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
+  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,d,h,er,sd)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:sd||"H",dir:d==null?1:d,high:!!h,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
   /* [giro 191 PO-403 B — stacco «breve col tabellone» fra un rigore e l'altro. Rosso __CPM_NO_G191B] Al cambio di rigore (dal secondo in
      poi) lo schermo va al nero per STACCO191_MS col tabellino ✓ ✗ sopra; sotto il nero il 3D rifa' la scena (src/12, _sh191) e la
      rincorsa parte dopo lo stacco. Solo presentazione: la serie, gli esiti e i tempi del tabellino restano quelli di prima. */
@@ -3715,7 +3715,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     }
     const st=soState.step+1;
     const kickN=Math.floor(Math.max(0,st)/2);
-    const delay=soState.step<-1?1500:(soState.step<0?1500:(st%2===0?1250:1950+((kickN>=1&&!(typeof window!=='undefined'&&window.__CPM_NO_G191B))?SPOSTA191_MS:0)));/* [giro 191 B] dal secondo rigore l'esito arriva dopo lo stacco: il tiro e' spostato di tanto quanto */
+    const delay=soState.step<-1?1500:(soState.step<0?1500:(st%2===0?1250:1950+((kickN>=1&&!(typeof window!=='undefined'&&window.__CPM_NO_G191B))?SPOSTA191_MS:0)+((typeof window!=='undefined'&&(window.__CPM_NO_G3593||window.__CPM_NO_G1767))?0:_EX3593*1000)/* [giro 3593] la rincorsa vera */));/* [giro 191 B] dal secondo rigore l'esito arriva dopo lo stacco: il tiro e' spostato di tanto quanto */
     const t=setTimeout(()=>{
       if(st>=0&&kickN>=soState.seq.length){setSoState(s=>({...s,step:st,cur:null,done:true}));return;}
       if(st<0){setSoState(s=>({...s,step:st}));return;}
