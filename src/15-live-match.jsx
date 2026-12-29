@@ -4415,8 +4415,20 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      l'ingresso e i momenti salienti, a pagina davanti e partita non in pausa, se la tela 3D non finisce un disegno da 8 s (12 s nell'ingresso), o ha la grafica persa da 3 s,
      o la schermata d'attesa resta sopra da 30 s (60 s nell'ingresso), il 3D si rimonta da capo (stessa strada di «Riprova», glbTry); se si ferma di nuovo nella stessa
      partita si gioca nel campo 2D (_vai2D196). Traccia window.__CPM_G3707.log / localStorage cpm-rete3707 (src/16). Rosso window.__CPM_NO_G3707. */
-  const rete3707Ref=useRef({n:0,da:0,va:0,pp:0});const paused3707Ref=useRef(false);paused3707Ref.current=!!paused;
+  const rete3707Ref=useRef({n:0,da:0,va:0,pp:0,v10:0,n10:0});const paused3707Ref=useRef(false);paused3707Ref.current=!!paused;
   useEffect(()=>{const S=rete3707Ref.current;const iv=setInterval(()=>{try{if(typeof _on3707!=='function'||!_on3707())return;const f=phaseRef.current,ora=performance.now(),ing=f==='walkout';
+      /* [giro 3726 · PO-3953, Antonio 29/12 «L'ha rifatto»: «Ci siamo quasi» sopra la partita al 4' e al 20', coi comandi attivi, e la rete non scattava] MISURATO SUL CODICE: il tempo
+         dell'attesa ripartiva da zero a ogni ritorno al gioco fluido e un momento saliente dura meno di 30 s. Ora il velo si conta finche' resta (anche in gioco fluido) e, se la tela
+         sotto disegna gia' (almeno 10 disegni finiti da quando c'e'), si TOGLIE da solo: 5 s nei momenti salienti (li' il velo non c'e' mai, la partita si e' gia' scoperta all'ingresso),
+         25 s nell'ingresso (il tetto del velo e' 20 s). Mai il campo 2D per questo. Rosso window.__CPM_NO_G3726 */
+      if(_g3726()&&!document.hidden){const r9=window.__CPM_R3707,V9=r9&&r9.__velo1029,cv9=r9&&r9.domElement;
+        const su9=!!(cv9&&cv9.isConnected&&((V9&&V9.velato)||(cv9.parentElement&&cv9.parentElement.querySelector('[data-att2756]'))));
+        if(!su9){S.v10=0;}else{if(!S.v10){S.v10=ora;S.n10=r9.__n3707|0;}
+          const vivo=(r9.__n3707|0)-S.n10>=10&&ora-(r9.__ult3707||0)<3000,lim=ing?25000:5000;
+          if(vivo&&(ing||/^hl_/.test(f))&&!paused3707Ref.current&&ora-S.v10>lim){const ms=Math.round(ora-S.v10);S.v10=0;S.va=0;
+            try{if(V9&&typeof V9.mostra3726==='function')V9.mostra3726(false);}catch(_e){}
+            try{const pa=cv9.parentElement;if(pa)pa.querySelectorAll('[data-att2756]').forEach(e=>e.remove());cv9.style.filter='';}catch(_e){}
+            _diario3707({dove:'partita',fase:f,perche:'velo sopra la partita che disegna',ms,min:clockRef.current|0});}}}
       if(!(ing||/^hl_/.test(f))||document.hidden||paused3707Ref.current||modo2D196Ref.current||avviso209Ref.current){S.da=S.va=S.pp=0;return;}
       const r=window.__CPM_R3707,cv=r&&r.domElement;if(!cv||!cv.isConnected){S.da=S.va=S.pp=0;return;}if(!S.da)S.da=ora;
       const persa=_persa3707(r);S.pp=persa?(S.pp||ora):0;const att=cv.parentElement&&cv.parentElement.querySelector('[data-att2756]');S.va=att?(S.va||ora):0;
