@@ -331,16 +331,30 @@ function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G12
 /* [giro 3627 · PO-3854, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PRIMA SCENA DOPO «CONTINUA» COMINCIA QUI. Il corpo dei calciatori (3,7 MB) e i volti di eroe, mister,
    presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai con poca memoria, risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
 function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<4)||(n.connection&&n.connection.saveData))return;
-  const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);}).catch(()=>{});}catch(_e){}}
+  const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);sospesa3667(p);}).catch(()=>{});}catch(_e){}}
+/* [giro 3667 · PO-3894, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] L'INTERVISTA (O IL COLLOQUIO COL MISTER) LASCIATA A META' SI PREPARA DAL MENU. Chi chiude il gioco davanti a una domanda la ritrova appena tocca
+   «Continua» (giro 201): nessuna Home prima, quindi nessun momento per prepararla, e la sala partiva da zero (5 s sul banco). La domanda e' scritta nel salvataggio: si monta qui, con le stesse chiavi e la stessa
+   firma della carriera. Se entro 8 s dall'uscita dal menu nessuno l'ha presa (altra carriera, carriera nuova) si butta. Rosso window.__CPM_NO_G3667 */
+let _mia3667=null;
+function sospesa3667(p){try{if(window.__CPM_NO_G3667||_via3667||!p)return;const sc=p.scelte201,m=sc&&sc.m&&sc.s===(p.season||1)&&sc.w===(p.week||1)?sc.m:null;if(!m||window.__CPM_NO_G201)return;
+  /* il colloquio col mister e la verifica trimestrale passano prima dell'intervista: stesso ufficio */if(_g3492()&&_scena862()&&(m.mister&&ufficio862('mister',m.mister)||m.verifica&&ufficio862('verifica',m.verifica))){const n=(p.coach&&p.coach.name)||'mister';preparaScena3441('ufficio',<UfficioStage862 club={p.club} coachName={n} tema="fiducia"/>,chiave3492(p.club,n));_mia3667=_PR3441.has('ufficio')?['ufficio',_PR3441.get('ufficio')]:null;return;}
+  const iv=m.intervista;if(!iv)return;
+  const club=iv.club||p.club||null,k=iv.matchCtx==='weekly'?'zona':'stampa';
+  if(k==='zona'){if(!_g2048()||!_g3524())return;const z={avatarId:p.avatarId||0,club,eroe:p.name||"",testate:testate3505(p),jName:(iv.paper&&iv.paper.name)||null,trofei:p.trophies||null};preparaScena3441(k,<ZonaMista2048 {...z}/>,firma3524(z));}
+  else preparaStampa3505({...p,club},{ctx:iv.matchCtx,casa:iv.casa1360,comp:iv.comp1360||null});
+  _mia3667=_PR3441.has(k)?[k,_PR3441.get(k)]:null;}catch(_e){}}
+let _via3667=false;
+function lascia3667(){_via3667=true;setTimeout(()=>{const M=_mia3667;_mia3667=null;if(M&&_PR3441.get(M[0])===M[1]&&!M[1].preso)buttaScena3441(M[0]);},8000);}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
   let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
   const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
-    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(d.player));});}).catch(()=>{});}),500);
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
+  useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
   const[confirmDel,setConfirmDel]=useState(null);
