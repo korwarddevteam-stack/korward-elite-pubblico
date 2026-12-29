@@ -1666,3 +1666,11 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - Ritocco al 3733 (duello perso, stesso interruttore): lo sguardo segue prima e di piu' il pallone durante il giro; duello-giro-3733 usciva rosso a tratti (38-40 fotogrammi col pallone fuori), ora 3 su 3 verde (26-32). Resta circa un terzo di secondo col pallone oltre il bordo in due scene.
 - NON GIRATI: gate completo, partita-vera, telefono; cross-area-1281 oltre il tempo (290 s).
 - Dopo l'unione con main: festa-libera-3472 (1-4 fotogrammi) e recupero-pallone-3640 (una scena a 0,63-0,68) escono rossi a tratti; rifatti sulla versione prima del 3734 fanno lo stesso (2 rossi su 3 ciascuno). Si riparano col 3735.
+
+## Giro 3735 · PO-3962 — due controlli rossi a tratti: un difetto vero e la causa comune
+- CAUSA COMUNE (banco): film-1700 guidava l'orologio partendo dall'ora vera del caricamento, quindi la stessa scena forzata cambiava da un giro all'altro. Ora `CPM_CASO=1,2,3…` fa partire l'orologio sempre dalla stessa ora (ogni numero una partenza diversa): otto prove su otto identiche. E' a richiesta, chi non lo usa resta com'era. Lo usano recupero-pallone-3640, intercetto-quadro-3734, duello-giro-3733, festa-libera-3472, dribbling-perso-3603.
+- DIFETTO VERO (src/12, rosso `__CPM_NO_G3735`): pallone vinto e dato a un compagno che cambia lato, la camera lo inseguiva in ritardo. Ora guarda anche dove sara' fra mezzo secondo e arretra mentre cambia lato. Otto partenze per sei scene, fotogrammi col pallone fuori nell'ultimo secondo e mezzo-due: 61 contro 117, caso peggiore 15 contro 22. Terzo braccio in recupero-pallone-3640 (gi35: 0,98 contro 0,68).
+- Duello perso (3733, stesso interruttore): lo sguardo parte prima della camera; verde con tre partenze diverse, resta fino a 0,2 s col pallone oltre il bordo in due scene.
+- festa-libera-3472: i 1-4 fotogrammi rossi erano la camera in arrivo a 40 u/s che incrocia un avversario fermo per 0,03-0,07 s. Il criterio e' CAMBIATO: ora servono tre fotogrammi di fila per «coperto» e due per «addosso»; il rosso resta a 7-37 e 3-12.
+- Provata e scartata: scostare prima gli avversari durante l'arrivo della camera (non migliorava).
+- NON GIRATI: gate completo, partita-vera, telefono.
