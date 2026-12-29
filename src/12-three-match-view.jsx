@@ -11615,6 +11615,14 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          if(dl>0.25&&dl<3){dx/=dl;dz/=dl;if(!S2._l3202||S2._l3202.k!==P.hlSitKey){let best=-1e9,sg=1;for(const c of [1,-1]){const tx=ball.position.x-dz*c*2.4,tz=ball.position.z+dx*c*2.4;let m=9;
                (S2.players||[]).forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(src&&src.team==='away'&&pp.mesh)m=Math.min(m,Math.hypot(pp.mesh.position.x-tx,pp.mesh.position.z-tz));});
                const v=Math.min(m,5)+(-dz*c)*1.2-(Math.abs(tz)>28?6:0);if(v>best){best=v;sg=c;}}S2._l3202={k:P.hlSitKey,sg};}
+           /* [giro 3722 PO-3949, rosso __CPM_NO_G3722, guardiano contrasto-davanti-3722] VINTO IL CONTRASTO, L'EROE NON PASSA DIETRO AL BATTUTO. MISURATO (partita vera, seme 598 hl 3, «Contrasto pulito senza fallo» riuscito): il pallone usciva dal lato
+              opposto alla camera del contrasto e la corsa (sd291) voleva superare l'avversario dall'altro: l'eroe gli girava dietro, coperto proprio mentre prendeva il pallone, e poi tornava indietro. Ora il pallone esce verso la camera, se li' non c'e' un altro
+              avversario e non si e' sulla linea laterale, e la corsa riparte dallo stesso lato. */
+           if(!(typeof window!=='undefined'&&window.__CPM_NO_G3722)){const L=S2._l3202,O=S2._o1800;if(!L.g22&&O&&O.c78&&O.off!=null){L.g22=1;const a=O.psi+O.off,lc=Math.cos(a)*dx-Math.sin(a)*dz,c=lc>0?1:-1;
+               if(Math.abs(lc)>0.4&&c!==L.sg){const tx=ball.position.x-dz*c*2.4,tz=ball.position.z+dx*c*2.4,i31=S2._c31?S2._c31.i:-1;let m=9;(S2.players||[]).forEach((pp,ii)=>{const src=(P.allPlayers||[])[ii];if(ii!==i31&&src&&src.team==='away'&&pp.mesh)m=Math.min(m,Math.hypot(pp.mesh.position.x-tx,pp.mesh.position.z-tz));});
+                 if(m>2.5&&Math.abs(tz)<28)L.sg=c;}
+               if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G3722=[P.hlSitKey,L.sg,+lc.toFixed(2)];}
+             if(dx>0)_q2.sd291=L.sg;}
            const c=S2._l3202.sg;ballArcTgtX=clamp(ball.position.x-dz*c*2.2+0.6,-47,Math.max(G2X(68),Math.min(46,ball.position.x+1.5)));ballArcTgtZ=clamp(ball.position.z+dx*c*2.2,-30,30);ballArcDur=Math.max(ballArcDur,0.4);}}}
        /* [giro 3251] finche' il piede del difensore non arriva il pallone resta al piede dell'eroe che corre: prima si fermava un quarto di secondo e l'eroe gli passava sopra */
        {const p=sr.current._persa3251;if(p&&_useTgt&&isResult&&hero&&ballArcActive&&ballArcT<=0&&p.k===P.hlSitKey&&!sr.current._c665){
