@@ -14,6 +14,8 @@
 
 **Verdi.** muro-tocca-1863, testa-murata-2933, murato-corpo-1855, barriera-respinge-2955, finta-reagisce-3420, ladro-scappa-3483, tiro-perso-3122, murale-pronto-3257, mappa-unica, test:logic.
 
+**Adeguato.** compagno-cross-3582: il solo braccio rosso balla (0,13 e 0,79 s fra due giri uguali), ora si ripete una volta; soglie e verde invariati.
+
 **Rosso già prima.** muro-1596: rosso anche col giro spento (gi0, strada del difensore 9,9 u contro 8).
 
 **Non girati.** Gate completo, partita-vera, career-critical.

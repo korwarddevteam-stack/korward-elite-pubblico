@@ -13,6 +13,6 @@ const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join
     const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), F = S.filter(a => a.t <= 2.6 && a.c.length); if (F.length < 50) return fine(null);
     let dentro = 0, min = 99; for (let i = 1; i < F.length; i++) { const d = Math.min(...F[i].c.map(c => dist(c, F[i].h))); min = Math.min(min, d); if (d < 0.8) dentro += F[i].t - F[i - 1].t; }
     fine({ n: F.length, dentro: +dentro.toFixed(2), min: +min.toFixed(2) }); }); });
-const [v, r] = await Promise.all([gira(0), gira(1)]); console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
+let [v, r] = await Promise.all([gira(0), gira(1)]); if (r && r.dentro < 0.4) { console.log(`rosso ${JSON.stringify(r)}: lo ripeto`); r = await gira(1); } /* [giro 3630] il braccio rosso balla fra due giri uguali (0,13 e 0,79 s): si ripete una volta sola; il verde mai */ console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
 const g = []; if (!v || !r) g.push('non giudicato'); else { if (v.dentro > 0.05) g.push(`un compagno sta dentro l'eroe ${v.dentro} s`); if (r.dentro < 0.4) g.push('il rosso non separa'); }
 console.log(g.length ? '❌ compagno-cross-3582 ROSSO: ' + g.join(' · ') : "✅ compagno-cross-3582: l'eroe controlla e tira senza nessuno addosso"); process.exit(g.length ? 1 : 0);
